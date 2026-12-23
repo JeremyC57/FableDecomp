@@ -1,0 +1,10 @@
+C2DVector.h
+CAIStateGroup_HoverHornetQueen.h
+CAudioFormat.h
+CCodaSource.h
+CEnvironmentSpellEffectInterpolator.h
+CFader.h
+CGridCursorOwners.h
+CSalOpenAL.h
+CSalSw3DVoice.h
+CUserProfileManager.h

@@ -1,0 +1,16 @@
+CAbilityTrackLevelDef.h
+CFrameRateSmoother.h
+CGameJoystickManager.h
+CGamePlayerInterface.h
+CNetworkClient.h
+CPlayer.h
+CPlayerGui.h
+CPlayerManager.h
+CQuestManager.h
+CTCHeroOpinionDeedLog.h
+CTCHeroStats.h
+CTCQuestCard.h
+CUserProfileManager.h
+CWorld.h
+NGraphicAppearance_CTCGraphicAppearanceAnimatedMesh.h
+NGraphicAppearance_CTCGraphicAppearanceStaticMesh.h

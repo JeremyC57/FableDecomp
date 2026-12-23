@@ -1,0 +1,1125 @@
+--- a/rebuild/src/compiled/00/7d/CTCFish_scalardeletingdestructor_007dfc80.cpp
++++ b/rebuild/src/compiled/00/7d/CTCFish_scalardeletingdestructor_007dfc80.cpp
+@@ -1,13 +1,13 @@
+-class CTCFish { public:
++class CTCFish { public: virtual ~CTCFish(); public:
+     void* vftable;
+ };
+ 
+-void __fastcall CTCFish_dtor(CTCFish* fish);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CTCFish_scalar_deleting_destructor(CTCFish* fish, int edx_unused, unsigned int flags)
+ {
+-    CTCFish_dtor(fish);
++    ((CTCFish*)(fish))->CTCFish::~CTCFish();
+     if (flags & 1)
+         operator delete(fish);
+     return fish;
+--- a/rebuild/src/compiled/00/7e/CTCTeleporter_scalardeletingdestructor_007e0600.cpp
++++ b/rebuild/src/compiled/00/7e/CTCTeleporter_scalardeletingdestructor_007e0600.cpp
+@@ -1,8 +1,8 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CTCTeleporter { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++class CTCTeleporter { public: virtual ~CTCTeleporter(); public:  void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CTCTeleporter::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    this->CTCTeleporter::~CTCTeleporter();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/7e/CTCFishingRod_scalardeletingdestructor_007e24b0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCFishingRod_scalardeletingdestructor_007e24b0.cpp
+@@ -1,13 +1,13 @@
+-class CTCFishingRod { public:
++class CTCFishingRod { public: virtual ~CTCFishingRod(); public:
+     void* vftable;
+ };
+ 
+-void __fastcall CTCFishingRod_dtor(CTCFishingRod* rod);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CTCFishingRod_scalar_deleting_destructor(CTCFishingRod* rod, int edx_unused, unsigned int flags)
+ {
+-    CTCFishingRod_dtor(rod);
++    ((CTCFishingRod*)(rod))->CTCFishingRod::~CTCFishingRod();
+     if (flags & 1)
+         operator delete(rod);
+     return rod;
+--- a/rebuild/src/compiled/00/7e/CTCCameraCollision_scalardeletingdestructor_007e3350.cpp
++++ b/rebuild/src/compiled/00/7e/CTCCameraCollision_scalardeletingdestructor_007e3350.cpp
+@@ -1,13 +1,13 @@
+-class CTCCameraCollision { public:
++class CTCCameraCollision { public: virtual ~CTCCameraCollision(); public:
+     void* vftable;
+ };
+ 
+-void __fastcall CTCCameraCollision_dtor(CTCCameraCollision* collision);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CTCCameraCollision_scalar_deleting_destructor(CTCCameraCollision* collision, int edx_unused, unsigned int flags)
+ {
+-    CTCCameraCollision_dtor(collision);
++    ((CTCCameraCollision*)(collision))->CTCCameraCollision::~CTCCameraCollision();
+     if (flags & 1)
+         operator delete(collision);
+     return collision;
+--- a/rebuild/src/compiled/00/7e/CTCWillResponse_scalardeletingdestructor_007e48c0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCWillResponse_scalardeletingdestructor_007e48c0.cpp
+@@ -1,13 +1,13 @@
+-class CTCWillResponse { public:
++class CTCWillResponse { public: virtual ~CTCWillResponse(); public:
+     void* vftable;
+ };
+ 
+-void __fastcall CTCWillResponse_dtor(CTCWillResponse* response);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CTCWillResponse_scalar_deleting_destructor(CTCWillResponse* response, int edx_unused, unsigned int flags)
+ {
+-    CTCWillResponse_dtor(response);
++    ((CTCWillResponse*)(response))->CTCWillResponse::~CTCWillResponse();
+     if (flags & 1)
+         operator delete(response);
+     return response;
+--- a/rebuild/src/compiled/00/7e/CTCCreditsUI_scalardeletingdestructor_007e4c50.cpp
++++ b/rebuild/src/compiled/00/7e/CTCCreditsUI_scalardeletingdestructor_007e4c50.cpp
+@@ -1,13 +1,13 @@
+-class CTCCreditsUI { public:
++class CTCCreditsUI { public: virtual ~CTCCreditsUI(); public:
+     void* vftable;
+ };
+ 
+-void __fastcall CTCCreditsUI_dtor(CTCCreditsUI* creditsUI);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CTCCreditsUI_scalar_deleting_destructor(CTCCreditsUI* creditsUI, int edx_unused, unsigned int flags)
+ {
+-    CTCCreditsUI_dtor(creditsUI);
++    ((CTCCreditsUI*)(creditsUI))->CTCCreditsUI::~CTCCreditsUI();
+     if (flags & 1)
+         operator delete(creditsUI);
+     return creditsUI;
+--- a/rebuild/src/compiled/00/7e/CTCOracleMinigame_scalardeletingdestructor_007e7010.cpp
++++ b/rebuild/src/compiled/00/7e/CTCOracleMinigame_scalardeletingdestructor_007e7010.cpp
+@@ -1,13 +1,13 @@
+-class CTCOracleMinigame { public:
++class CTCOracleMinigame { public: virtual ~CTCOracleMinigame(); public:
+     void* vftable;
+ };
+ 
+-void __fastcall CTCOracleMinigame_dtor(CTCOracleMinigame* minigame);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CTCOracleMinigame_scalar_deleting_destructor(CTCOracleMinigame* minigame, int edx_unused, unsigned int flags)
+ {
+-    CTCOracleMinigame_dtor(minigame);
++    ((CTCOracleMinigame*)(minigame))->CTCOracleMinigame::~CTCOracleMinigame();
+     if (flags & 1)
+         operator delete(minigame);
+     return minigame;
+--- a/rebuild/src/compiled/00/7e/CTCSmashableBase_scalardeletingdestructor_007eef60.cpp
++++ b/rebuild/src/compiled/00/7e/CTCSmashableBase_scalardeletingdestructor_007eef60.cpp
+@@ -1,8 +1,8 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CTCSmashableBase { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++class CTCSmashableBase { public: virtual ~CTCSmashableBase(); public:  void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CTCSmashableBase::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    this->CTCSmashableBase::~CTCSmashableBase();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/7f/CTCParticleAttacher_HandleMessage_007f8b60.cpp
++++ b/rebuild/src/compiled/00/7f/CTCParticleAttacher_HandleMessage_007f8b60.cpp
+@@ -12,6 +12,11 @@
+ // P4A_R11B2: the self is the virtual override of CTCBase slot 27 at vftable 0x0124176C (Ego_r + FableWin
+ // ?HandleMessage@CTCParticleAttacher@@UAEXABVCMessageBase@NTCMessages@@@Z; anchor 0x006869B0 ?HandleMessage@CTCBase@@UAEXABVCMessageBase@NTCMessages@@@Z);
+ // the message is the PDB's const NTCMessages::CMessageBase& (was the stand-in CTCMessage*).
++#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#include "stlport/fable_containers.h"
++class CThing;
++namespace std { template <class T1> class allocator; }
+ namespace NTCMessages {
+ class CMessageBase {                                // Ego_r + FableWin: virtual ~CMessageBase (slot 0), virtual GetType (slot 1)
+ public:
+@@ -32,8 +37,7 @@
+     CParticlePointer* m_pFirst;
+     CParticlePointer* m_pLast;
+     CParticlePointer* m_pEnd;
+-    CParticlePointer* erase(CParticlePointer* first, CParticlePointer* last);   // 0x004AC0F0
+-    void clear() { erase(m_pFirst, m_pLast); }
++    void clear() { ((std::vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing> > >*)this)->erase((CIntelligentPointer<CThing>*)m_pFirst, (CIntelligentPointer<CThing>*)m_pLast); }
+ };
+ 
+ struct CTCBase_007f8b60 {
+--- a/rebuild/src/compiled/00/7f/CVectorCompareBestForTargeting_GetCompareValueForPoint_007f9660.cpp
++++ b/rebuild/src/compiled/00/7f/CVectorCompareBestForTargeting_GetCompareValueForPoint_007f9660.cpp
+@@ -26,7 +26,7 @@
+     float     OverrideShortDistanceFactor;         // +0x20
+     float     OverrideShortDistanceFalloff;        // +0x24
+     bool      CompareInXYPlane;                    // +0x28
+-    float ComputeValue(float sqrDist, float angle) const;   // 0x007F9480
++    float GetCompareValue(float, float) const;   // 0x007F9480
+     float GetCompareValueForPoint(const C3DVector& point) const;
+ };
+ float CVectorCompare_BestForTargeting::GetCompareValueForPoint(const C3DVector& point) const
+@@ -37,5 +37,5 @@
+     float sqrDist = d.GetLengthSquared();
+     if (sqrDist > 1e-4f)
+         d *= 1.0f / (float)sqrt(sqrDist);
+-    return ComputeValue(sqrDist, d.Dot(PreferredLine));
++    return GetCompareValue(sqrDist, d.Dot(PreferredLine));
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/7f/CTCUserActionPointBase_scalardeletingdestructor_007fefa0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCUserActionPointBase_scalardeletingdestructor_007fefa0.cpp
+@@ -1,13 +1,13 @@
+-struct CTCUserActionPointBase {
++struct CTCUserActionPointBase { virtual ~CTCUserActionPointBase();
+     void* vftable;
+ };
+ 
+-void __fastcall CTCUserActionPointBase_dtor(CTCUserActionPointBase* point);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CTCUserActionPointBase_scalar_deleting_destructor(CTCUserActionPointBase* point, int edx_unused, unsigned int flags)
+ {
+-    CTCUserActionPointBase_dtor(point);
++    ((CTCUserActionPointBase*)(point))->CTCUserActionPointBase::~CTCUserActionPointBase();
+     if (flags & 1)
+         operator delete(point);
+     return point;
+--- a/rebuild/src/compiled/00/80/CTCTargetingPlayer_SetAsPickUpNewLockTarget_008023a0.cpp
++++ b/rebuild/src/compiled/00/80/CTCTargetingPlayer_SetAsPickUpNewLockTarget_008023a0.cpp
+@@ -1,6 +1,6 @@
+ // SetAsPickUpNewLockTarget @ 008023a0
+ // Leaf: ?CTCTargetingPlayer_SetAsPickUpNewLockTarget@@YIXPAVCTCTargetingPlayer@@@Z
+-class CTCTargetingPlayer { public:
++class CTCTargetingPlayer { public: void SetAsPickUpNewLockTarget(); public:
+     char pad[0x3c];
+     unsigned char f3c;   // +0x3c
+     char pad2[3];        // align to +0x40
+@@ -10,9 +10,9 @@
+ 
+ class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
+ 
+-void __fastcall CTCTargetingPlayer_SetAsPickUpNewLockTarget(CTCTargetingPlayer* player)
++void CTCTargetingPlayer::SetAsPickUpNewLockTarget()
+ {
+-    player->f3c = 1;
+-    player->f40 = 0;
+-    player->f44 = ((unsigned int)CWorld::GetFrame());
++    this->f3c = 1;
++    this->f40 = 0;
++    this->f44 = ((unsigned int)CWorld::GetFrame());
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/80/global_UninitCopyCTargetPoint00806c00_00806c00.cpp
++++ b/rebuild/src/compiled/00/80/global_UninitCopyCTargetPoint00806c00_00806c00.cpp
+@@ -51,7 +51,9 @@
+ 
+ struct __false_type { __false_type() { } };
+ 
+-CTargetPoint* __fastcall UninitCopy_CTargetPoint_00806c00(const CTargetPoint* first, const CTargetPoint* last, CTargetPoint* result, const __false_type&)
++namespace std { struct __false_type; }
++namespace std { template <class T1, class T2> T1 __fastcall __uninitialized_copy(T1, T1, T1, std::__false_type const&); }
++template <> NPlayerTargeting::CTargetPoint* __fastcall std::__uninitialized_copy< NPlayerTargeting::CTargetPoint*,NPlayerTargeting::CTargetPoint* >(NPlayerTargeting::CTargetPoint* first, NPlayerTargeting::CTargetPoint* last, NPlayerTargeting::CTargetPoint* result, std::__false_type const&)
+ {
+     CTargetPoint* cur = result;
+     for (; first != last; ++first, ++cur)
+--- a/rebuild/src/compiled/00/80/global_CopyCTargetPoint00806e10_00806e10.cpp
++++ b/rebuild/src/compiled/00/80/global_CopyCTargetPoint00806e10_00806e10.cpp
+@@ -52,7 +52,9 @@
+ 
+ struct random_access_iterator_tag { random_access_iterator_tag() { } };
+ 
+-CTargetPoint* __fastcall Copy_CTargetPoint_00806e10(const CTargetPoint* first, const CTargetPoint* last, CTargetPoint* result, const random_access_iterator_tag& category, int* distance)
++namespace std { struct random_access_iterator_tag; }
++namespace std { template <class T1, class T2, class T3> T1 __fastcall __copy(T1, T1, T1, std::random_access_iterator_tag const&, T3 *); }
++template <> NPlayerTargeting::CTargetPoint* __fastcall std::__copy< NPlayerTargeting::CTargetPoint*,NPlayerTargeting::CTargetPoint*,int >(NPlayerTargeting::CTargetPoint* first, NPlayerTargeting::CTargetPoint* last, NPlayerTargeting::CTargetPoint* result, std::random_access_iterator_tag const& category, int* distance)
+ {
+     for (int n = int(last - first); n > 0; --n) {
+         *result = *first;
+--- a/rebuild/src/compiled/00/80/global_CopyCTargetPoint00806ea0_00806ea0.cpp
++++ b/rebuild/src/compiled/00/80/global_CopyCTargetPoint00806ea0_00806ea0.cpp
+@@ -53,7 +53,9 @@
+ 
+ struct random_access_iterator_tag { random_access_iterator_tag() { } };
+ 
+-CTargetPoint* __fastcall Copy_CTargetPoint_00806ea0(const CTargetPoint* first, const CTargetPoint* last, CTargetPoint* result, const random_access_iterator_tag& category, int* distance)
++namespace std { struct random_access_iterator_tag; }
++namespace std { template <class T1, class T2, class T3> T2 __fastcall __copy(T1, T1, T2, std::random_access_iterator_tag const&, T3 *); }
++template <> NPlayerTargeting::CTargetPoint* __fastcall std::__copy< NPlayerTargeting::CTargetPoint const*,NPlayerTargeting::CTargetPoint*,int >(NPlayerTargeting::CTargetPoint const* first, NPlayerTargeting::CTargetPoint const* last, NPlayerTargeting::CTargetPoint* result, std::random_access_iterator_tag const& category, int* distance)
+ {
+     for (int n = int(last - first); n > 0; --n) {
+         *result = *first;
+--- a/rebuild/src/compiled/00/80/global_UninitCopyCTargetPoint00807980_00807980.cpp
++++ b/rebuild/src/compiled/00/80/global_UninitCopyCTargetPoint00807980_00807980.cpp
+@@ -51,7 +51,9 @@
+ 
+ struct __false_type { __false_type() { } };
+ 
+-CTargetPoint* __fastcall UninitCopy_CTargetPoint_00807980(const CTargetPoint* first, const CTargetPoint* last, CTargetPoint* result, const __false_type&)
++namespace std { struct __false_type; }
++namespace std { template <class T1, class T2> T2 __fastcall __uninitialized_copy(T1, T1, T2, std::__false_type const&); }
++template <> NPlayerTargeting::CTargetPoint* __fastcall std::__uninitialized_copy< NPlayerTargeting::CTargetPoint const*,NPlayerTargeting::CTargetPoint* >(NPlayerTargeting::CTargetPoint const* first, NPlayerTargeting::CTargetPoint const* last, NPlayerTargeting::CTargetPoint* result, std::__false_type const&)
+ {
+     CTargetPoint* cur = result;
+     for (; first != last; ++first, ++cur)
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventShownItem_scalardeletingdestructor_00812130.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventShownItem_scalardeletingdestructor_00812130.cpp
+@@ -1,13 +1,14 @@
+ struct CEventShownItem {
+     void* vftable;
+-};
++};namespace NEntityEvents { class CEventShownItem { public: virtual ~CEventShownItem(); }; }
+ 
+-void __fastcall CEventShownItem_dtor(CEventShownItem* event);
++
++
+ void operator delete(void*);
+ 
+ void* __fastcall CEventShownItem_scalar_deleting_destructor(CEventShownItem* event, int edx_unused, unsigned int flags)
+ {
+-    CEventShownItem_dtor(event);
++    ((NEntityEvents::CEventShownItem*)event)->NEntityEvents::CEventShownItem::~CEventShownItem();
+     if (flags & 1)
+         operator delete(event);
+     return event;
+--- a/rebuild/src/compiled/00/81/global_SortSElement3200818c20_00818c20.cpp
++++ b/rebuild/src/compiled/00/81/global_SortSElement3200818c20_00818c20.cpp
+@@ -28,16 +28,17 @@
+ }
+ 
+ void __fastcall IntrosortLoop_00818b00(SElement32* first, SElement32* last, SElement32* valueType, long depthLimit, SCompare comp);   // 0x00818B00
+-void __fastcall InsertionSort_008183e0(SElement32* first, SElement32* last, SCompare comp);   // 0x008183E0
++struct SPair;
++void __fastcall InsertionSort_008183e0(SPair*, SPair*, SCompare);   // 0x008183E0
+ void __fastcall UnguardedInsertionSortAux_00817540(SElement32* first, SElement32* last, SElement32* valueType, SCompare comp);   // 0x00817540
+ FABLE_FORCEINLINE void FinalInsertionSort(SElement32* first, SElement32* last, SCompare comp)
+ {
+     if (last - first > 16) {
+-        InsertionSort_008183e0(first, first + 16, comp);
++        InsertionSort_008183e0((SPair*)first, (SPair*)(first + 16), comp);
+         UnguardedInsertionSortAux_00817540(first + 16, last, (SElement32*)0, comp);
+     }
+     else
+-        InsertionSort_008183e0(first, last, comp);
++        InsertionSort_008183e0((SPair*)first, (SPair*)last, comp);
+ }
+ void __fastcall Sort_SElement32_00818c20(SElement32* first, SElement32* last, SCompare comp)
+ {
+--- a/rebuild/src/compiled/00/81/global_linearinsert_0081bda0.cpp
++++ b/rebuild/src/compiled/00/81/global_linearinsert_0081bda0.cpp
+@@ -31,7 +31,7 @@
+ 
+ SKeyedRecord* __fastcall __copy_backward_00819670(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord* result,
+                                          const SRandomAccessIteratorTag& category, long* distance);   // 0x00819670
+-void __fastcall __unguarded_linear_insert_00819940(SKeyedRecord* last, SKeyedRecord value, SKeyLess comp);   // 0x00819940
++namespace std { template <class T1, class T2, class T3> void __fastcall __unguarded_linear_insert(T1, T2, T3); }   // 0x00819940
+ 
+ static inline SKeyedRecord* copy_backward(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord* result)
+ {
+@@ -45,5 +45,5 @@
+         *first = value;
+     }
+     else
+-        __unguarded_linear_insert_00819940(last, value, comp);
++        std::__unguarded_linear_insert< SKeyedRecord*,SKeyedRecord,SKeyLess >(last, value, comp);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/82/CThingCreature_EndCutFade_0082fe00.cpp
++++ b/rebuild/src/compiled/00/82/CThingCreature_EndCutFade_0082fe00.cpp
+@@ -13,16 +13,17 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHINGAICREATURE_FORCEAIRESET_DECL
+ #include "fable_string.h"
+ #include "engine/CThing.h"
++#include "engine/CThingAICreature.h"
+ 
+ struct CThingCreature {
+-    void NotifyManager();                           // 0x006D5AB0
+     void EndCutFade();
+ };
+ 
+ void CThingCreature::EndCutFade()
+ {
+-    NotifyManager();
++    ((CThingAICreature*)this)->ForceAIReset();
+     reinterpret_cast<CThing*>(this)->RemoveTC(TCI_FIRE_RANGED_WEAPON_ON_LEAVING_STATE_GROUP);
+ }
+--- a/rebuild/src/compiled/00/83/CThingAICreature_InitialiseMovementSpeeds_00830dd0.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_InitialiseMovementSpeeds_00830dd0.cpp
+@@ -29,7 +29,7 @@
+     float         SpeedVariation;                    // +0xb0
+ };
+ class CThingCreatureBase
+-{
++{ public: void InitialiseMovementSpeed(float&, CCharString const&);
+ public:
+     bool HasAnim(const CCharString&, const CAnimFilterBase&) const;   // 0x00662C70
+ };
+@@ -42,7 +42,6 @@
+     float         MaxJoggingSpeed;                   // +0x1bc
+     float         MaxRunningSpeed;                   // +0x1c0
+     float         MaxFlyingSpeed;                    // +0x1c4
+-    void InitialiseMovementSpeed(float* speed, const CCharString& name);   // 0x00663510 (CThingCreatureBase)
+ protected: void RandomiseMovementSpeed(float& speed); public:   // 0x00830260 (Ego_r + FableWin: protected, float&)
+     void InitialiseMovementSpeeds();
+ };
+@@ -56,7 +55,7 @@
+     }
+     if (hasFlyAnim) {
+         CCharString flyAnim("STANDARD_FLY", -1);
+-        InitialiseMovementSpeed(&MaxFlyingSpeed, flyAnim);
++        ((CThingCreatureBase*)this)->InitialiseMovementSpeed(*(float*)(&MaxFlyingSpeed), flyAnim);
+     } else {
+         MaxFlyingSpeed = 0.0f;
+     }
+--- a/rebuild/src/compiled/00/83/CThingAICreature_OnLevelUnload_00833ba0.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_OnLevelUnload_00833ba0.cpp
+@@ -11,6 +11,13 @@
+ // Shape: the inline AddSuspender(0) keeps the key (0) and the unused pair result in a 12-byte frame; the
+ // AISuspended bit (bit 1) is rewritten from `size != 0` with the setne/shl/xor/and/xor bitfield store;
+ // the brain is the counted pointer's object word, null-tested before the call.
++#include "stlport/fable_map.h"
++namespace std { template <class T1> struct _Identity; }
++namespace std { template <class T1> struct less; }
++namespace std { template <class T1> class allocator; }
++namespace std { template <class T1, class T2> struct pair; }
++namespace std { template <class T1, class T2> struct _Rb_tree_iterator; }
++namespace std { template <class T1> struct _Nonconst_traits; }
+ struct SSuspenderNode;
+ 
+ struct SSuspenderIterator {
+@@ -27,7 +34,6 @@
+ struct CSuspenderSet {                              // STLport set<void*>: {header, size}
+     SSuspenderNode* m_header;                       // +0
+     unsigned long   m_size;                         // +4
+-    SSuspenderInsertResult InsertUnique(void* const& value);   // 0x00835560
+     bool empty() const { return m_size == 0; }
+ };
+ 
+@@ -50,7 +56,7 @@
+     CSuspenderSet Suspenders;                       // +0x1cc (PDB +0x1fc)
+     void AddSuspender(void* suspender)
+     {
+-        Suspenders.InsertUnique(suspender);
++        ((std::_Rb_tree<void*,void*,std::_Identity<void*>,std::less<void*>,std::allocator<void*> >*)&Suspenders)->insert_unique(suspender);
+         AISuspended = !Suspenders.empty();
+     }
+     virtual void OnLevelUnload();
+--- a/rebuild/src/compiled/00/83/CThingAICreature_scalardeletingdestructor_008359c0.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_scalardeletingdestructor_008359c0.cpp
+@@ -9,15 +9,14 @@
+ // inline them away -- the compiler must emit a real `call`.
+ 
+ class CThingAICreature
+-{ public:
+-    void Destroy();                 // @0x838a00
++{ public: virtual ~CThingAICreature(); public:
+     void FreeSelf();                // @0x4c73b0
+     void *ScalarDeletingDestructor(unsigned int flags);
+ };
+ 
+ void *CThingAICreature::ScalarDeletingDestructor(unsigned int flags)
+ {
+-    Destroy();
++    this->CThingAICreature::~CThingAICreature();
+     if (flags & 1)
+         FreeSelf();
+     return this;
+--- a/rebuild/src/compiled/00/83/CThingDeadCreature_scalardeletingdestructor_00836680.cpp
++++ b/rebuild/src/compiled/00/83/CThingDeadCreature_scalardeletingdestructor_00836680.cpp
+@@ -9,15 +9,14 @@
+ // inline them away -- the compiler must emit a real `call`.
+ 
+ class CThingDeadCreature
+-{ public:
+-    void Destroy();                 // @0x838a00
++{ public: virtual ~CThingDeadCreature(); public:
+     void FreeSelf();                // @0x4c73b0
+     void *ScalarDeletingDestructor(unsigned int flags);
+ };
+ 
+ void *CThingDeadCreature::ScalarDeletingDestructor(unsigned int flags)
+ {
+-    Destroy();
++    this->CThingDeadCreature::~CThingDeadCreature();
+     if (flags & 1)
+         FreeSelf();
+     return this;
+--- a/rebuild/src/compiled/00/83/LHNetworkLibLHHttp2_ResetRequest_0083f980.cpp
++++ b/rebuild/src/compiled/00/83/LHNetworkLibLHHttp2_ResetRequest_0083f980.cpp
+@@ -8,14 +8,17 @@
+ // PreparedRequest +0x14, RequestBytesSent +0x20, RequestLength +0x24, DocumentEstimatedLength +0x894, DocumentLength +0x898.
+ // Shape: operator=(const char*) inline over the out-of-line range assign, then four zeros from one register.
+ #include <string.h>
++#include "stlport/fable_string.h"
++namespace std { template <class T1> class char_traits; }
++namespace std { template <class T1> class allocator; }
++namespace std { template <class T1, class T2, class T3> class basic_string; }
+ struct LSocket;                                    // global, as the landed LSocket rows bind it
+ 
+ struct CRetailString {                             // STLport basic_string<char>, 12 bytes in retail (global, the landed 0x00841E90 name)
+     char* _M_start;
+     char* _M_finish;
+     char* _M_end_of_storage;
+-    CRetailString& Assign(const char* first, const char* last);   // 0x005693B0
+-    CRetailString& operator=(const char* text) { return Assign(text, text + strlen(text)); }
++    CRetailString& operator=(const char* text) { return ((CRetailString&)((std::basic_string<char,std::char_traits<char>,std::allocator<char> >*)this)->assign(text, text + strlen(text))); }
+ };
+ 
+ namespace LHNetworkLib {
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_scalardeletingdestructor_0084b670.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_scalardeletingdestructor_0084b670.cpp
+@@ -2,12 +2,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CEventExpressionPerformedTo_dtor(CEventExpressionPerformedTo* event);
++class CEvent_0084b690 { public: virtual ~CEvent_0084b690(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CEventExpressionPerformedTo_scalar_deleting_destructor(CEventExpressionPerformedTo* event, int edx_unused, unsigned int flags)
+ {
+-    CEventExpressionPerformedTo_dtor(event);
++    ((CEvent_0084b690*)(event))->CEvent_0084b690::~CEvent_0084b690();
+     if (flags & 1)
+         operator delete(event);
+     return event;
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleFullTransition_scalardeletingdestructor_008545b0.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleFullTransition_scalardeletingdestructor_008545b0.cpp
+@@ -1,13 +1,14 @@
++#include "engine/NCameraModes_CScriptModuleBase.h"
+ struct CScriptModuleFullTransition {
+     void* vftable;
+ };
+ 
+-void __fastcall CScriptModuleFullTransition_dtor(CScriptModuleFullTransition* transition);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CScriptModuleFullTransition_scalar_deleting_destructor(CScriptModuleFullTransition* transition, int edx_unused, unsigned int flags)
+ {
+-    CScriptModuleFullTransition_dtor(transition);
++    ((NCameraModes::CScriptModuleBase*)(transition))->NCameraModes::CScriptModuleBase::~CScriptModuleBase();
+     if (flags & 1)
+         operator delete(transition);
+     return transition;
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleSpline_scalardeletingdestructor_008545d0.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleSpline_scalardeletingdestructor_008545d0.cpp
+@@ -1,13 +1,14 @@
++#include "engine/NCameraModes_CScriptModuleBase.h"
+ struct CScriptModuleSpline {
+     void* vftable;
+ };
+ 
+-void __fastcall CScriptModuleSpline_dtor(CScriptModuleSpline* spline);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CScriptModuleSpline_scalar_deleting_destructor(CScriptModuleSpline* spline, int edx_unused, unsigned int flags)
+ {
+-    CScriptModuleSpline_dtor(spline);
++    ((NCameraModes::CScriptModuleBase*)(spline))->NCameraModes::CScriptModuleBase::~CScriptModuleBase();
+     if (flags & 1)
+         operator delete(spline);
+     return spline;
+--- a/rebuild/src/compiled/00/85/CCreatureActionHeroJump_FinishAction_0085baf0.cpp
++++ b/rebuild/src/compiled/00/85/CCreatureActionHeroJump_FinishAction_0085baf0.cpp
+@@ -11,10 +11,17 @@
+ //   0x00859A20 ?FinishAction@CCombatActionBase@@MAEXXZ (was ?outer@FableDestVal_0085baf0_t@@QAIXXZ)
+ extern "C" void FABLE_FASTCALL CCreatureActionHeroJump_FinishAction(FableDestVal_0085baf0_t* action);
+ class CCombatActionBase { protected: virtual void FinishAction(); friend void FABLE_FASTCALL CCreatureActionHeroJump_FinishAction(FableDestVal_0085baf0_t* action); };
+-extern "C" void FABLE_FASTCALL CCreatureActionHeroJump_FinishAction(FableDestVal_0085baf0_t* action)
++class CCreatureActionHeroJump { public: virtual void FinishAction(); };
++__forceinline void FABLE_FASTCALL CCreatureActionHeroJump_FinishAction(FableDestVal_0085baf0_t* action)
+ {
+     FableDestVal_0085baf0_t* inner_this = (FableDestVal_0085baf0_t*)((char*)action + 0x8);
+     ((CBaseIntelligentPointer*)inner_this)->GetPItem();
+     reinterpret_cast<CCombatActionBase*>(action)->CCombatActionBase::FinishAction();
+ }
++
++void CCreatureActionHeroJump::FinishAction()
++{
++    CCreatureActionHeroJump_FinishAction((FableDestVal_0085baf0_t*)this);
++}
++
+ // Stand-in (owner rule 2026-11-05): CCreatureActionHeroJump_FinishAction for CCreatureActionHeroJump::FinishAction; RTTI vtable slot ?FinishAction@CCreatureActionHeroJump@@UAEXXZ + PDB name set (egor/fablewin).
+--- a/rebuild/src/compiled/00/87/NCameraModesCFirstPerson_scalardeletingdestructor_00873b40.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCFirstPerson_scalardeletingdestructor_00873b40.cpp
+@@ -1,13 +1,14 @@
++#include "engine/NCameraModes_CBase.h"
+ struct CFirstPerson {
+     void* vftable;
+ };
+ 
+-void __fastcall CFirstPerson_dtor(CFirstPerson* person);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CFirstPerson_scalar_deleting_destructor(CFirstPerson* person, int edx_unused, unsigned int flags)
+ {
+-    CFirstPerson_dtor(person);
++    ((NCameraModes::CBase*)(person))->NCameraModes::CBase::~CBase();
+     if (flags & 1)
+         operator delete(person);
+     return person;
+--- a/rebuild/src/compiled/00/87/NCameraModesCPCMouseLook_scalardeletingdestructor_00874e70.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCPCMouseLook_scalardeletingdestructor_00874e70.cpp
+@@ -1,5 +1,6 @@
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_00874cc0(void* member);
++struct TreeList;
++void __fastcall dtor_00874cc0(TreeList*);
+ namespace NCameraModes {
+ struct CBase {                                         // RTTI base of every camera mode
+     virtual ~CBase();                                  // 0x0056E0E0 (Ego_r ??1CBase@NCameraModes@@UAE@XZ)
+@@ -7,7 +8,7 @@
+ }
+ void* __fastcall CPCMouseLook_CompositeScalarDeletingDestructor(void* look, int, unsigned int flags)
+ {
+-    DestructMember_00874cc0(static_cast<unsigned char*>(look) + 164);
++    dtor_00874cc0((TreeList*)(static_cast<unsigned char*>(look) + 164));
+     ((NCameraModes::CBase*)look)->NCameraModes::CBase::~CBase();   // the base destructor (namepass CAM2)
+     if (flags & 1)
+         operator delete(look);
+--- a/rebuild/src/compiled/00/88/CTCPhysicsBase_HasCollidedWithThingAt_00880800.cpp
++++ b/rebuild/src/compiled/00/88/CTCPhysicsBase_HasCollidedWithThingAt_00880800.cpp
+@@ -5,6 +5,9 @@
+ // Shape: `if (info) return false;` (an `xor al,al` exit with its own epilogue) then the forwarded call; bool result.
+ // Leaf: HasCollidedWithThingAt
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++class C3DVector;
++class CPhysicsCollideResponse;
++#define FABLE_RETAIL_CTCPHYSICSBASE_HASSPHERESPHERECOLLIDEDAT_DECL
+ #include "engine/CTCPhysicsBase.h"
+ 
+ #include "engine/C3DVector.h"
+@@ -32,7 +35,6 @@
+ };
+ 
+ struct CTCPhysicsBase_Methods : CTCPhysicsBase {
+-    bool HasSphereSphereCollidedAt(CTCPhysicsBase_Methods* other, const C3DVector& pos, const C3DVector& otherPos);   // 0x008803E0
+     bool HasCollidedWithThingAt(CTCPhysicsBase_Methods* other, const C3DVector& pos, const C3DVector& otherPos);
+ };
+ 
+@@ -40,5 +42,5 @@
+ {
+     if (reinterpret_cast<CTCPhysicsBaseVirtuals*>(other)->GetPhysicsMeshInfo())
+         return false;
+-    return HasSphereSphereCollidedAt(other, pos, otherPos);
++    return ((CTCPhysicsBase*)this)->HasSphereSphereCollidedAt((CTCPhysicsBase const*)other, pos, (CPhysicsCollideResponse*)&otherPos);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/88/CAIBrain_scalardeletingdestructor_0088cf00.cpp
++++ b/rebuild/src/compiled/00/88/CAIBrain_scalardeletingdestructor_0088cf00.cpp
+@@ -1,13 +1,13 @@
+-class CAIBrain { public:
++class CAIBrain { public: virtual ~CAIBrain(); public:
+     void* vftable;
+ };
+ 
+-void __fastcall CAIBrain_dtor(CAIBrain* brain);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CAIBrain_scalar_deleting_destructor(CAIBrain* brain, int edx_unused, unsigned int flags)
+ {
+-    CAIBrain_dtor(brain);
++    ((CAIBrain*)(brain))->CAIBrain::~CAIBrain();
+     if (flags & 1)
+         operator delete(brain);
+     return brain;
+--- a/rebuild/src/compiled/00/88/CGameScriptInterface_EntityGetSex_0088ea50.cpp
++++ b/rebuild/src/compiled/00/88/CGameScriptInterface_EntityGetSex_0088ea50.cpp
+@@ -58,14 +58,15 @@
+     void ResetMaxWalkingSpeedToDefault();          // 0x006A9B70 (CThingPlayerCreature; the manifest repeats the running label)
+     void RemoveMovementBlockingModes();            // 0x0085F600
+     void SetCutscenePauseBehaviour(long behaviour);   // 0x004C78A0 (CThing)
+-    long GetSex();                                 // 0x00661FF0 (CThingCreatureBase; the label "CPixelShader::CountReferences" is propagated)
+     void PreloadBasicAnimations();                 // 0x00663610 (CThingCreatureBase)
+     void SetInLimbo(bool inLimbo);                 // 0x004C8CF0 (CThing)
+ };
++#define FABLE_RETAIL_CTHINGCREATUREBASE_GETSEX_DECL
+ #include "engine/CCountedPointer.h"
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptThing.h"
++#include "engine/CThingCreatureBase.h"
+ class CGameScriptInterface { public:
+     virtual void v000();
+     CWorld*                 World;                           // +0x04 (engine/CGameScriptInterface.h)
+@@ -83,7 +84,7 @@
+     if (thing.IsAlive()) {
+         CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
+         if (t->m_flags & 8)
+-            return t->GetSex();
++            return ((long)((CThingCreatureBase*)t)->GetSex());
+     }
+     return 0;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_IsEntityWieldingRangedWeapon_00890250.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_IsEntityWieldingRangedWeapon_00890250.cpp
+@@ -1,4 +1,7 @@
++#define FABLE_RETAIL_CTCCARRYING_ISTHINGCARRYINGRANGEDWEAPON_DECL
++#include "engine/CTCCarrying.h"
+ struct Entity;
++class CThing;
+ struct GSI_vt {
+     void* slot[0xb]; // 0x00..0x28
+     Entity* (__fastcall *getEntity)(void*); // +0x2c
+@@ -7,13 +10,13 @@
+     unsigned char _pad[0x91];
+     unsigned char flags; // +0x91
+ };
+-extern bool __fastcall EntityWieldsRanged(Entity* e);
++
+ 
+ bool __stdcall CGameScriptInterface_IsEntityWieldingRangedWeapon(void* self)
+ {
+     GSI_vt** vt = (GSI_vt**)self;
+     Entity* e = (*vt)->getEntity(self);
+     if (e != 0 && (((*(unsigned char*)((char*)e + 0x91)) & 1) == 0))
+-        return EntityWieldsRanged(e);
++        return CTCCarrying::IsThingCarryingRangedWeapon(*(CThing const*)e);
+     return false;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_AddPersonToConversation_00890710.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_AddPersonToConversation_00890710.cpp
+@@ -62,10 +62,12 @@
+     void PreloadBasicAnimations();                 // 0x00663610 (CThingCreatureBase)
+     void SetInLimbo(bool inLimbo);                 // 0x004C8CF0 (CThing)
+ };
++#define FABLE_RETAIL_CSCRIPTCONVERSATIONMANAGER_ADDPERSONTOCONVERSATION_DECL
+ #include "engine/CCountedPointer.h"
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptThing.h"
++#include "engine/CScriptConversationManager.h"
+ class CCharString;
+ struct CRegion_Retail {
+     unsigned char _pad[0x18];
+@@ -100,7 +102,6 @@
+ };
+ struct CScriptConversationManager_Retail {
+     long MakeNewConversation(CThing_Retail* thing, bool a, bool b);   // 0x006E61A0
+-    void AddPersonToConversation(long conversation, CThing_Retail* thing);   // 0x006E5800
+ };
+ class CWorld { public:
+     virtual void v000(); virtual void v001(); virtual void v002();
+@@ -133,6 +134,6 @@
+ {
+     if (thing.IsAlive()) {
+         CScriptConversationManager_Retail* conversations = World->PScriptConversationManager_ptr;
+-        conversations->AddPersonToConversation(conversation, ((CThing_Retail*)thing.GetPThing()));
++        ((CScriptConversationManager*)conversations)->AddPersonToConversation(conversation, *(CThing*)(((CThing_Retail*)thing.GetPThing())));
+     }
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroInTavernGame_008913c0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_IsHeroInTavernGame_008913c0.cpp
+@@ -1,10 +1,10 @@
++enum EPlayerMode { EPlayerMode_Force32 = 0x7fffffff };
+ struct CResult {
+-    bool Method2(int n);
+ };
+-class CPlayer;
+ // CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
+ //   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
+ //   GetMainPlayerNumber 0x00449700).
++#define FABLE_RETAIL_CPLAYER_HASMODE_DECL
+ #include "engine/CPlayerManager.h"
+  /* 0x00449970 CPlayerManager::GetMainPlayer (Ego_r 0x004450F0) */
+ // NF47 (round 7): 0x013B86A0 is ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static, read through the inline
+@@ -13,12 +13,13 @@
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
+ #include "engine/CMainGameComponent.h"
++#include "engine/CPlayer.h"
+ 
+ int __fastcall CGameScriptInterface_IsHeroInTavernGame(void* self)
+ {
+     (void)self;
+     CResult* r = ((CResult*)&CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer());
+-    if (r && !r->Method2(0x1a))
++    if (r && !((CPlayer*)r)->HasMode((EPlayerMode)0x1a))
+         return 0;
+     return 1;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_GetMostRecentValidUsedTarget_00891610.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_GetMostRecentValidUsedTarget_00891610.cpp
+@@ -39,10 +39,10 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-class CVillageTaskCarryCrate
++class CClass_0084b1c0
+ {
+ public:
+-    void AssignCreatureToTask(CThing* thing);
++    void AssignTarget_0084b1c0(CBaseObject*);
+ 
+ private:
+     unsigned char m_Unused[0xA8];
+@@ -74,15 +74,15 @@
+ CGameScriptInterface::GetMostRecentValidUsedTarget() const
+ {
+     CBaseObject* const item =
+-        reinterpret_cast<CVillageTaskCarryCrate*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())
++        reinterpret_cast<CClass_0084b1c0*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())
+             ->m_MostRecentTarget.GetPItem();
+     if (item != 0 &&
+         (reinterpret_cast<
+             const CGSIGetMostRecentValidUsedTarget_BaseObject*>(
+                 item)->m_Flags & 1) == 0)
+     {
+-        reinterpret_cast<CVillageTaskCarryCrate*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())
+-            ->AssignCreatureToTask(0);
++        reinterpret_cast<CClass_0084b1c0*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())
++            ->AssignTarget_0084b1c0(0);
+         return reinterpret_cast<const CThing*>(item)->GetScriptThing();
+     }
+ 
+--- a/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDolly_scalardeletingdestructor_008aaed0.cpp
++++ b/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDolly_scalardeletingdestructor_008aaed0.cpp
+@@ -1,13 +1,14 @@
++#include "engine/NCameraModes_CScriptModuleBase.h"
+ struct CScriptModuleDolly {
+     void* vftable;
+ };
+ 
+-void __fastcall CScriptModuleDolly_dtor(CScriptModuleDolly* dolly);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CScriptModuleDolly_scalar_deleting_destructor(CScriptModuleDolly* dolly, int edx_unused, unsigned int flags)
+ {
+-    CScriptModuleDolly_dtor(dolly);
++    ((NCameraModes::CScriptModuleBase*)(dolly))->NCameraModes::CScriptModuleBase::~CScriptModuleBase();
+     if (flags & 1)
+         operator delete(dolly);
+     return dolly;
+--- a/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDollyThing_scalardeletingdestructor_008aaf30.cpp
++++ b/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDollyThing_scalardeletingdestructor_008aaf30.cpp
+@@ -1,8 +1,9 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CScriptModuleDollyThing { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++#include "engine/NCameraModes_CScriptModuleBase.h"
++struct CScriptModuleDollyThing {  void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CScriptModuleDollyThing::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    ((NCameraModes::CScriptModuleBase*)this)->NCameraModes::CScriptModuleBase::~CScriptModuleBase();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8a/global_UninitFillNCScriptThing008ac180_008ac180.cpp
++++ b/rebuild/src/compiled/00/8a/global_UninitFillNCScriptThing008ac180_008ac180.cpp
+@@ -41,7 +41,9 @@
+     virtual ~CScriptThing();
+ };
+ 
+-CScriptThing* __fastcall UninitFillN_CScriptThing_008ac180(CScriptThing* first, unsigned int n, const CScriptThing& x, const __false_type&)
++namespace std { struct __false_type; }
++namespace std { template <class T1, class T2, class T3> T1 __fastcall __uninitialized_fill_n(T1, T2, T3 const&, std::__false_type const&); }
++template <> CScriptThing* __fastcall std::__uninitialized_fill_n< CScriptThing*,unsigned int,CScriptThing >(CScriptThing* first, unsigned int n, CScriptThing const& x, std::__false_type const&)
+ {
+     CScriptThing* cur = first;
+     for (; n > 0; --n, ++cur)
+--- a/rebuild/src/compiled/00/8a/CCreatureActionInterruptableMidAttack_CCreatureActionInterruptableMidAttack_008ae160.cpp
++++ b/rebuild/src/compiled/00/8a/CCreatureActionInterruptableMidAttack_CCreatureActionInterruptableMidAttack_008ae160.cpp
+@@ -24,7 +24,6 @@
+ class CCreatureAction_InterruptableMidAttack : public CCombatActionBase {
+ public:
+     CCreatureAction_InterruptableMidAttack(CThingCreatureBase& owner, CThing& target);
+-    virtual ~CCreatureAction_InterruptableMidAttack();
+ };
+ CCreatureAction_InterruptableMidAttack::CCreatureAction_InterruptableMidAttack(CThingCreatureBase& owner, CThing& target)
+     : CCombatActionBase(owner, target, 150, CSoundPair())
+--- a/rebuild/src/compiled/00/8b/CCreatureActionScreamerDrainOutOf_CCreatureActionScreamerDrainOutOf_008b9190.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionScreamerDrainOutOf_CCreatureActionScreamerDrainOutOf_008b9190.cpp
+@@ -24,7 +24,6 @@
+ class CCreatureAction_ScreamerDrainOutOf : public CCombatActionBase {
+ public:
+     CCreatureAction_ScreamerDrainOutOf(CThingCreatureBase& owner, CThing& target);
+-    virtual ~CCreatureAction_ScreamerDrainOutOf();
+ };
+ CCreatureAction_ScreamerDrainOutOf::CCreatureAction_ScreamerDrainOutOf(CThingCreatureBase& owner, CThing& target)
+     : CCombatActionBase(owner, target, 150, CSoundPair())
+--- a/rebuild/src/compiled/00/8c/CCombatActionWillForcePushInto_CCombatActionWillForcePushInto_008c38b0.cpp
++++ b/rebuild/src/compiled/00/8c/CCombatActionWillForcePushInto_CCombatActionWillForcePushInto_008c38b0.cpp
+@@ -29,7 +29,6 @@
+ class CCombatAction_WillForcePushInto : public CCombatActionBase {
+ public:
+     CCombatAction_WillForcePushInto(CThingCreatureBase& owner);
+-    virtual ~CCombatAction_WillForcePushInto();
+ };
+ CCombatAction_WillForcePushInto::CCombatAction_WillForcePushInto(CThingCreatureBase& owner)
+     : CCombatActionBase(owner, 150, GetSoundPair(owner, "SWORD_SWING"))
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingThrowWeapons_PerformAction_008c89d0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingThrowWeapons_PerformAction_008c89d0.cpp
+@@ -149,8 +149,7 @@
+ class CTCCarrying { public:                                    // interface 0x46
+     CThing* RemoveThingInCarrySlot(long slot, bool drop);   // 0x006A16A0
+ };
+-CThing* __fastcall CreateShot(CThing* shot, CThing* shooter, CThing* origin, CThing* target, float accuracy, float a, float b,
+-                              CAbilityPointer<CMeleeCombatAbilityDef>* ability, long d);   // 0x007C0E80
++namespace NThingShot { CThing* __fastcall CreateShot(CThing&, CThing*, CThing*, CThing const*, float, float, float, CDefPointer<CMeleeCombatAbilityDef const> const&, long); }   // 0x007C0E80
+ 
+ class CBaseObject;
+ class CBaseObjectPointer;
+@@ -223,8 +222,7 @@
+                 CAbilityPointer<CMeleeCombatAbilityDef> ability;
+                 CThing* target = PTarget.GetPItem();
+                 CThing* creature = PCreature.GetPItem();
+-                shot = CreateShot(weapon, creature, weapon, target, (float)PCreature.GetPItem()->GetShotAccuracyPercentage(),
+-                                  1.0f, 1.0f, &ability, -1);
++                shot = NThingShot::CreateShot(*(CThing*)weapon, creature, weapon, (CThing const*)target, (float)PCreature.GetPItem()->GetShotAccuracyPercentage(), 1.0f, 1.0f, *(CDefPointer<CMeleeCombatAbilityDef const> const*)(&ability), -1);
+             }
+             if (shot) {
+                 shot->GetPhysics()->SetPhysicsState(2);
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonHover_OnActivate_008d6a30.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonHover_OnActivate_008d6a30.cpp
+@@ -1,6 +1,10 @@
++#define FABLE_RETAIL_CTCWILLRESPONSE_SETTHINGISEPICSPELLABLE_DECL
++#define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "rebuild_abi.h"
++#include "engine/CTCWillResponse.h"
+ // std::_Dest_val (variant) @ 0x008d6a30
+ // push esi; mov esi,ecx; call h1; mov ecx,[esi+4]; xor dl,dl; pop esi; jmp h2
++class CThing;
+ struct FableDestValV_008d6a30_t
+ {
+     void* field_0;   // +0x00
+@@ -8,7 +12,6 @@
+ };
+ struct FableDestValV_008d6a30_inner
+ {
+-    void FABLE_FASTCALL h2(char flag);
+ };
+ // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+@@ -16,6 +19,5 @@
+ class CModeStandBase { public: virtual void OnActivate(); };
+ extern "C" void FABLE_FASTCALL FableDestValV_008d6a30(FableDestValV_008d6a30_t* mode)
+ {
+-    reinterpret_cast<CModeStandBase*>(mode)->CModeStandBase::OnActivate();
+-    ((FableDestValV_008d6a30_inner*)mode->field_4)->h2(0);
++    reinterpret_cast<CModeStandBase*>(mode)->CModeStandBase::OnActivate();CTCWillResponse::SetThingIsEpicSpellable((CThing*)((FableDestValV_008d6a30_inner*)mode->field_4), (bool)0);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_CCreatureActionForcePushOutOf_008e4800.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_CCreatureActionForcePushOutOf_008e4800.cpp
+@@ -8,5 +8,5 @@
+ class CThingCreatureBase;
+ class CSoundPair {public:long FirstSound,LastSound;CSoundPair(long first=0,long last=0):FirstSound(first),LastSound(last){}};
+ class CCombatActionBase {public:virtual ~CCombatActionBase();unsigned char BaseState[0x110];CCombatActionBase(CThingCreatureBase&,long,const CSoundPair&);};
+-class CCreatureAction_ForcePushOutOf:public CCombatActionBase {public:bool OnlyHitEnemies;virtual ~CCreatureAction_ForcePushOutOf();CCreatureAction_ForcePushOutOf(CThingCreatureBase&);};
++class CCreatureAction_ForcePushOutOf:public CCombatActionBase {public:bool OnlyHitEnemies; CCreatureAction_ForcePushOutOf(CThingCreatureBase&);};
+ CCreatureAction_ForcePushOutOf::CCreatureAction_ForcePushOutOf(CThingCreatureBase& thing):CCombatActionBase(thing,150,CSoundPair()),OnlyHitEnemies(false){}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8e/CTCDegradableBase_scalardeletingdestructor_008ece80.cpp
++++ b/rebuild/src/compiled/00/8e/CTCDegradableBase_scalardeletingdestructor_008ece80.cpp
+@@ -1,8 +1,8 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CTCDegradableBase { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++class CTCDegradableBase { public: virtual ~CTCDegradableBase(); public:  void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CTCDegradableBase::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    this->CTCDegradableBase::~CTCDegradableBase();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_scalardeletingdestructor_008f2ac0.cpp
++++ b/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_scalardeletingdestructor_008f2ac0.cpp
+@@ -1,13 +1,13 @@
+-struct CTCTavernGameCardBase {
++struct CTCTavernGameCardBase { virtual ~CTCTavernGameCardBase();
+     void* vftable;
+ };
+ 
+-void __fastcall CTCTavernGameCardBase_dtor(CTCTavernGameCardBase* card);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CTCTavernGameCardBase_scalar_deleting_destructor(CTCTavernGameCardBase* card, int edx_unused, unsigned int flags)
+ {
+-    CTCTavernGameCardBase_dtor(card);
++    ((CTCTavernGameCardBase*)(card))->CTCTavernGameCardBase::~CTCTavernGameCardBase();
+     if (flags & 1)
+         operator delete(card);
+     return card;
+--- a/rebuild/src/compiled/00/8f/LHNetworkLibLSocket_CreateSocket_008f87a0.cpp
++++ b/rebuild/src/compiled/00/8f/LHNetworkLibLSocket_CreateSocket_008f87a0.cpp
+@@ -61,10 +61,10 @@
+ class LSocket {
+ public:
+     static bool __fastcall ResolveHost(LAddress& address, unsigned long& ip);          // 0x008F86F0
+-    static unsigned int __fastcall CreateSocket(const LAddress& address, LSOCKET_PROTOCOL protocol);
++    private: static unsigned int __fastcall CreateSocket(LHNetworkLib::LAddress const&, LHNetworkLib::LSOCKET_PROTOCOL); public:
+ };
+ 
+-unsigned int __fastcall LSocket::CreateSocket(const LAddress& address, LSOCKET_PROTOCOL protocol)
++unsigned int __fastcall LHNetworkLib::LSocket::CreateSocket(LHNetworkLib::LAddress const& address, LHNetworkLib::LSOCKET_PROTOCOL protocol)
+ {
+     sockaddr_in sa;
+     unsigned int s;
+--- a/rebuild/src/compiled/00/8f/LHNetworkLibLSocket_ConvertSockaddr2LAddress_008f8bb0.cpp
++++ b/rebuild/src/compiled/00/8f/LHNetworkLibLSocket_ConvertSockaddr2LAddress_008f8bb0.cpp
+@@ -54,10 +54,10 @@
+ 
+ class LSocket {
+ public:
+-    static bool __fastcall ConvertSockaddr2LAddress(const sockaddr_in& sa, LAddress& address);
++    private: static bool __fastcall ConvertSockaddr2LAddress(sockaddr_in const&, LHNetworkLib::LAddress&); public:
+ };
+ 
+-bool __fastcall LSocket::ConvertSockaddr2LAddress(const sockaddr_in& sa, LAddress& address)
++bool __fastcall LHNetworkLib::LSocket::ConvertSockaddr2LAddress(sockaddr_in const& sa, LHNetworkLib::LAddress& address)
+ {
+     address.ServerName = inet_ntoa(sa.sin_addr);
+     address.ServerIP = sa.sin_addr.S_addr;
+--- a/rebuild/src/compiled/00/90/CAIStateGroupNymphFloatAround_scalardeletingdestructor_009005d0.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupNymphFloatAround_scalardeletingdestructor_009005d0.cpp
+@@ -1,8 +1,8 @@
+ #pragma optimize("s", on)
+-extern void __fastcall CAIStateGroup_NymphFloatAround_Destruct(void* stateGroup);
++class CAggregate_009005ec { public: ~CAggregate_009005ec(); };
+ void* __fastcall CAIStateGroup_NymphFloatAround_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+ {
+-    CAIStateGroup_NymphFloatAround_Destruct(stateGroup);
++    ((CAggregate_009005ec*)(stateGroup))->~CAggregate_009005ec();
+     if (flags & 1)
+         operator delete(stateGroup);
+     return stateGroup;
+--- a/rebuild/src/compiled/00/90/CAIStateGroupRecoverStealableItem_scalardeletingdestructor_00901619.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupRecoverStealableItem_scalardeletingdestructor_00901619.cpp
+@@ -1,8 +1,8 @@
+ #pragma optimize("s", on)
+-extern void __fastcall CAIStateGroup_RecoverStealableItem_Destruct(void* stateGroup);
++class CAggregate_00901635 { public: ~CAggregate_00901635(); };
+ void* __fastcall CAIStateGroup_RecoverStealableItem_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+ {
+-    CAIStateGroup_RecoverStealableItem_Destruct(stateGroup);
++    ((CAggregate_00901635*)(stateGroup))->~CAggregate_00901635();
+     if (flags & 1)
+         operator delete(stateGroup);
+     return stateGroup;
+--- a/rebuild/src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_scalardeletingdestructor_0090169a.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_scalardeletingdestructor_0090169a.cpp
+@@ -1,8 +1,8 @@
+ #pragma optimize("s", on)
+-extern void __fastcall CAIStateGroup_CarryCrateAndFollow_Destruct(void* stateGroup);
++class CAggregate_009016b6 { public: ~CAggregate_009016b6(); };
+ void* __fastcall CAIStateGroup_CarryCrateAndFollow_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+ {
+-    CAIStateGroup_CarryCrateAndFollow_Destruct(stateGroup);
++    ((CAggregate_009016b6*)(stateGroup))->~CAggregate_009016b6();
+     if (flags & 1)
+         operator delete(stateGroup);
+     return stateGroup;
+--- a/rebuild/src/compiled/00/90/CAIStateGroupThunder_scalardeletingdestructor_009018f3.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupThunder_scalardeletingdestructor_009018f3.cpp
+@@ -1,8 +1,8 @@
+ #pragma optimize("s", on)
+-extern void __fastcall CAIStateGroup_Thunder_Destruct(void* stateGroup);
++class CAggregate_0090190f { public: ~CAggregate_0090190f(); };
+ void* __fastcall CAIStateGroup_Thunder_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+ {
+-    CAIStateGroup_Thunder_Destruct(stateGroup);
++    ((CAggregate_0090190f*)(stateGroup))->~CAggregate_0090190f();
+     if (flags & 1)
+         operator delete(stateGroup);
+     return stateGroup;
+--- a/rebuild/src/compiled/00/90/CAIStateGroupGuildmaster_scalardeletingdestructor_00903312.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupGuildmaster_scalardeletingdestructor_00903312.cpp
+@@ -1,8 +1,8 @@
+ #pragma optimize("s", on)
+-extern void __fastcall CAIStateGroup_Guildmaster_Destruct(void* stateGroup);
++class CAggregate_0090332e { public: ~CAggregate_0090332e(); };
+ void* __fastcall CAIStateGroup_Guildmaster_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+ {
+-    CAIStateGroup_Guildmaster_Destruct(stateGroup);
++    ((CAggregate_0090332e*)(stateGroup))->~CAggregate_0090332e();
+     if (flags & 1)
+         operator delete(stateGroup);
+     return stateGroup;
+--- a/rebuild/src/compiled/00/90/CAIStateGroupScorpionKing_scalardeletingdestructor_0090343a.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupScorpionKing_scalardeletingdestructor_0090343a.cpp
+@@ -1,8 +1,8 @@
+ #pragma optimize("s", on)
+-extern void __fastcall CAIStateGroup_ScorpionKing_Destruct(void* stateGroup);
++class CAggregate_00903456 { public: ~CAggregate_00903456(); };
+ void* __fastcall CAIStateGroup_ScorpionKing_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+ {
+-    CAIStateGroup_ScorpionKing_Destruct(stateGroup);
++    ((CAggregate_00903456*)(stateGroup))->~CAggregate_00903456();
+     if (flags & 1)
+         operator delete(stateGroup);
+     return stateGroup;
+--- a/rebuild/src/compiled/00/90/CCreatureActionTrollWhackGroundBase_CCreatureActionTrollWhackGroundBase_00907fb0.cpp
++++ b/rebuild/src/compiled/00/90/CCreatureActionTrollWhackGroundBase_CCreatureActionTrollWhackGroundBase_00907fb0.cpp
+@@ -24,7 +24,6 @@
+ class CCreatureAction_TrollWhackGroundBase : public CCombatActionBase {
+ public:
+     CCreatureAction_TrollWhackGroundBase(CThingCreatureBase& owner, CThingCreatureBase& target);
+-    virtual ~CCreatureAction_TrollWhackGroundBase();
+ };
+ CCreatureAction_TrollWhackGroundBase::CCreatureAction_TrollWhackGroundBase(CThingCreatureBase& owner, CThingCreatureBase& target)
+     : CCombatActionBase(owner, target, 150, CSoundPair())
+--- a/rebuild/src/compiled/00/91/CAIStateGroupBuyFromSeller_scalardeletingdestructor_0091a570.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupBuyFromSeller_scalardeletingdestructor_0091a570.cpp
+@@ -1,8 +1,8 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CAIStateGroup_BuyFromSeller { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++struct CAIStateGroup_BuyFromSeller { public: virtual ~CAIStateGroup_BuyFromSeller(); public:  void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CAIStateGroup_BuyFromSeller::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    this->CAIStateGroup_BuyFromSeller::~CAIStateGroup_BuyFromSeller();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackInto_FinishAction_00924a90.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackInto_FinishAction_00924a90.cpp
+@@ -56,7 +56,7 @@
+ };
+ }
+ struct CCreatureAction_KrakenHighAttackOutOf : CCombatActionBase {   // vtable 0x012911DC
+-    CCreatureAction_KrakenHighAttackOutOf(CThingCreatureBase& creature);   // 0x00925820
++    CCreatureAction_KrakenHighAttackOutOf(CThingCreatureBase*);   // 0x00925820
+ };
+ struct CCreatureAction_KrakenHighAttackInto : CCombatActionBase {    // vtable 0x01290F1C
+     virtual void FinishAction();
+@@ -68,5 +68,5 @@
+     if (IsTargetAlive())
+         Creature().SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_KrakenHighAttackLoop(Creature(), *PTarget.Get(), 0, false))));
+     else
+-        Creature().SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_KrakenHighAttackOutOf(Creature()))));
++        Creature().SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_KrakenHighAttackOutOf((CThingCreatureBase*)&(Creature())))));
+ }
+\ No newline at end of file

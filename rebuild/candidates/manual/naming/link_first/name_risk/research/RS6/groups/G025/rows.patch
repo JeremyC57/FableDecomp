@@ -1,0 +1,756 @@
+--- a/rebuild/src/compiled/00/4e/global_ConstructShopItemDef004e9c39_004e9c39.cpp
++++ b/rebuild/src/compiled/00/4e/global_ConstructShopItemDef004e9c39_004e9c39.cpp
+@@ -38,7 +38,8 @@
+     FABLE_FORCEINLINE CShopItemDef(const CShopItemDef& o) : CDefClassBase(o), Type(o.Type), Item(o.Item) { }
+ };
+ 
+-void __fastcall Construct_ShopItemDef_004e9c39(CShopItemDef* p, const CShopItemDef& value)
++namespace std { template <class T1, class T2> void __fastcall _Construct(T1 *, T1 const&); }
++template <> void __fastcall std::_Construct< CShopItemDef,CShopItemDef >(CShopItemDef* p, CShopItemDef const& value)
+ {
+     new (p) CShopItemDef(value);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/4e/stdvectorCShopItemDef_Mallocateandcopy_004e9c63.cpp
++++ b/rebuild/src/compiled/00/4e/stdvectorCShopItemDef_Mallocateandcopy_004e9c63.cpp
+@@ -12,12 +12,12 @@
+ #include "engine/CShopItemDef.h"
+ namespace std {
+ struct __false_type { };
+-template <class T> void __fastcall _Construct(T* p, const T& val);                     // 0x004E9C39
++template <class T1, class T2> void __fastcall _Construct(T1 *, T1 const&);                     // 0x004E9C39
+ template <class T> FABLE_FORCEINLINE T* __uninitialized_copy(const T* first, const T* last, T* result, const __false_type&)
+ {
+     T* cur = result;
+     for (; first != last; ++first, ++cur)
+-        _Construct(cur, *first);
++        std::_Construct< CShopItemDef,CShopItemDef >(cur, *first);
+     return cur;
+ }
+ template <class T> class vector {
+--- a/rebuild/src/compiled/00/4e/STLvectorCShopItemDef_Minsertoverflow_004ed353.cpp
++++ b/rebuild/src/compiled/00/4e/STLvectorCShopItemDef_Minsertoverflow_004ed353.cpp
+@@ -23,14 +23,14 @@
+ 
+ namespace std {
+ struct __false_type { __false_type() { } };
+-template <class T> void __fastcall _Construct(T* p, const T& value);   // 0x004E9C39
++template <class T1, class T2> void __fastcall _Construct(T1 *, T1 const&);   // 0x004E9C39
+ template <class T> FABLE_FORCEINLINE const T& (max)(const T& a, const T& b) { return a < b ? b : a; }
+ template <class InputIter, class ForwardIter>
+ FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
+ {
+     ForwardIter cur = result;
+     for (; first != last; ++first, ++cur)
+-        _Construct(&*cur, *first);
++        std::_Construct< CShopItemDef,CShopItemDef >(&*cur, *first);
+     return cur;
+ }
+ template <class ForwardIter, class Size, class T>
+@@ -38,7 +38,7 @@
+ {
+     ForwardIter cur = first;
+     for (; n > 0; --n, ++cur)
+-        _Construct(&*cur, x);
++        std::_Construct< CShopItemDef,CShopItemDef >(&*cur, x);
+     return cur;
+ }
+ template <class T> struct allocator {           // STLport allocator<T>: empty
+@@ -67,7 +67,7 @@
+     T* new_finish = new_start;
+     new_finish = __uninitialized_copy(_M_start, position, new_start, __false_type());
+     if (fill_len == 1) {
+-        _Construct(new_finish, x);
++        std::_Construct< CShopItemDef,CShopItemDef >(new_finish, x);
+         ++new_finish;
+     }
+     else
+--- a/rebuild/src/compiled/00/4e/std_uninitializedfilln_004ed437.cpp
++++ b/rebuild/src/compiled/00/4e/std_uninitializedfilln_004ed437.cpp
+@@ -12,13 +12,13 @@
+ #include "engine/CShopItemDef.h"
+ namespace std {
+ struct __false_type { };
+-template <class T> void __fastcall _Construct(T* p, const T& val);                     // 0x004E9C39
++template <class T1, class T2> void __fastcall _Construct(T1 *, T1 const&);                     // 0x004E9C39
+ template <class _ForwardIter, class _Size, class _Tp>
+ FABLE_FORCEINLINE _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+ {
+     _ForwardIter __cur = __first;
+     for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
++        std::_Construct< CShopItemDef,CShopItemDef >(&*__cur, __x);
+     return __cur;
+ }
+ template <class _ForwardIter, class _Size, class _Tp>
+--- a/rebuild/src/compiled/00/6a/CTCRegionFollower_IsRegionFollower_006aeb60.cpp
++++ b/rebuild/src/compiled/00/6a/CTCRegionFollower_IsRegionFollower_006aeb60.cpp
+@@ -39,10 +39,10 @@
+     bool    ToBeRemoved;                                    // +0x08
+     bool    IsInGlobalUpdateTCs;                            // +0x09
+     CRetailList<CBaseIntelligentPointer> Followers;         // +0x0c CIntelligentPointer<CThing>
+-    bool IsRegionFollower(CThing* thing);
++    bool IsRegionFollower(CThing const*) const;
+ };
+ 
+-bool CTCRegionFollower::IsRegionFollower(CThing* thing)
++bool CTCRegionFollower::IsRegionFollower(CThing const* thing) const
+ {
+     if (thing) {
+         for (CRetailList<CBaseIntelligentPointer>::iterator it = Followers.begin(); it != Followers.end(); ++it) {
+--- a/rebuild/src/compiled/00/6a/CTCPhysicsBase_SetThingStandingOn_006af6d0.cpp
++++ b/rebuild/src/compiled/00/6a/CTCPhysicsBase_SetThingStandingOn_006af6d0.cpp
+@@ -7,6 +7,7 @@
+ // engine/CTCPhysicsBase.h: +0x04 is the owning CThing (retail-only member `sub`). Forwards to the
+ // owning thing's virtual slot 37 with the other component's owning thing (or null): VC7.1 turns
+ // both branches into argument-slot overwrite + tail jump through the vtable.
++#define FABLE_RETAIL_CTCPHYSICSBASE_SETTHINGSTANDINGON_DECL
+ #include "engine/CTCPhysicsBase.h"
+ 
+ struct CThingCalls;
+@@ -28,11 +29,16 @@
+     void SetThingStandingOn(CTCPhysicsBase_Methods* other);
+ };
+ 
+-void CTCPhysicsBase_Methods::SetThingStandingOn(CTCPhysicsBase_Methods* other)
++__forceinline void CTCPhysicsBase_Methods::SetThingStandingOn(CTCPhysicsBase_Methods* other)
+ {
+     CThingVirtuals* thing = reinterpret_cast<CThingVirtuals*>(this->sub);
+     if (other)
+         thing->SetThingStandingOn(reinterpret_cast<CThingVirtuals*>(other->sub));
+     else
+         thing->SetThingStandingOn(0);
+-}
+\ No newline at end of file
++}
++
++void CTCPhysicsBase::SetThingStandingOn(CTCPhysicsBase const* a1) const
++{
++    ((CTCPhysicsBase_Methods*)this)->SetThingStandingOn((CTCPhysicsBase_Methods*)a1);
++}
+--- a/rebuild/src/compiled/00/72/CTCPhysicsStandard_SetPhysicsEnabled_00723630.cpp
++++ b/rebuild/src/compiled/00/72/CTCPhysicsStandard_SetPhysicsEnabled_00723630.cpp
+@@ -34,7 +34,7 @@
+     bool Moving : 1;                            // +0x3c bit 0
+     bool OldMoving : 1;                         // +0x3c bit 1
+     void SetAsMoving(bool moving);              // 0x006B0130
+-    void SetThingStandingOn(CTCPhysicsBase* standingOn);   // 0x006AF6D0
++    void SetThingStandingOn(CTCPhysicsBase const*) const;   // 0x006AF6D0
+ };
+ struct CTCPhysicsStandard : CTCPhysicsBase {
+     CThingPhysicsMeshInfo* PPhysicsMeshInfo;    // +0x40
+--- a/rebuild/src/compiled/00/72/CTCPhysicsControlled_UpdateOnSurface_00725290.cpp
++++ b/rebuild/src/compiled/00/72/CTCPhysicsControlled_UpdateOnSurface_00725290.cpp
+@@ -69,7 +69,7 @@
+     CWorldMap& GetWorldMap();   // 0x006AF620 Ego_r.pdb (was GetWorldMap)
+     void ModifyResponseForNearVerticalSlopes(CPhysicsCollideResponse& response) const;   // 0x006B0610 (Ego_r 0x006ED540 + FableWin: protected const, reference; NF33)
+ public:
+-    void SetThingStandingOn(CTCPhysicsBase* other);     // 0x006AF6D0
++    void SetThingStandingOn(CTCPhysicsBase const*) const;     // 0x006AF6D0
+ };
+ struct CTCPhysicsStandard : CTCPhysicsBase {
+     unsigned char _pad38[0x84 - 0x38];
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeSitChair_scalardeletingdestructor_0073ff40.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeSitChair_scalardeletingdestructor_0073ff40.cpp
+@@ -1,11 +1,13 @@
++#define FABLE_RETAIL_CANIMFILTEROF2GROUPS_CANIMFILTEROF2GROUPS_DECL
++#include "engine/CAnimFilterOf2Groups.h"
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739dd0(void* member);
++
+ // Naming (NF423 gen, 2026-11-25): the callee 0x008D71D0 now binds its PDB spelling ??1CModeSitBase@NCreatureMode@@UAE@XZ (the T1 tracker target; the self row's
+ //   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CModeSitChair_Destruct@@YIXPAX@Z.
+ namespace NCreatureMode { class CModeSitBase { public: virtual ~CModeSitBase(); }; }
+ void* __fastcall CModeSitChair_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739dd0(static_cast<unsigned char*>(mode) + 44);
++    ((CAnimFilterOf2Groups*)(static_cast<unsigned char*>(mode) + 44))->CAnimFilterOf2Groups::~CAnimFilterOf2Groups();
+     reinterpret_cast<NCreatureMode::CModeSitBase*>(mode)->NCreatureMode::CModeSitBase::~CModeSitBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/7f/CThingCompareBestForTargeting2_GetThingCompareMultiplier_007f9e70.cpp
++++ b/rebuild/src/compiled/00/7f/CThingCompareBestForTargeting2_GetThingCompareMultiplier_007f9e70.cpp
+@@ -33,17 +33,17 @@
+     CThing* Hero;                               // +0x00
+     CVectorCompare_BestForTargeting VectorCompare;  // +0x04
+     float EnemyPreferenceFactor;                // +0x30
+-    float GetThingCompareMultiplier(CThing* thing) const;
++    private: float GetThingCompareMultiplier(CThing const*) const; public:
+ };
+ 
+-float CThingCompare_BestForTargeting2::GetThingCompareMultiplier(CThing* thing) const
++float CThingCompare_BestForTargeting2::GetThingCompareMultiplier(CThing const* thing) const
+ {
+-    if (!IS_THING_ALIVE(thing))
++    if (!IS_THING_ALIVE(((CThing*)thing)))
+         return 0.0f;
+     const CTCInterface9* tc;
+-    if (thing->PeekTC(TCI_TARGETED, &tc) && (tc->m_flags & 4))
++    if (((CThing*)thing)->PeekTC(TCI_TARGETED, &tc) && (tc->m_flags & 4))
+         return 0.1f;
+-    if (CTCEnemy::AreThingsEnemies(*Hero, *thing))
++    if (CTCEnemy::AreThingsEnemies(*Hero, *((CThing*)thing)))
+         return EnemyPreferenceFactor;
+     return 1.0f;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/7f/CThingCompareBestForTargeting2_operator_007f9f00.cpp
++++ b/rebuild/src/compiled/00/7f/CThingCompareBestForTargeting2_operator_007f9f00.cpp
+@@ -25,7 +25,7 @@
+     CThing* Hero;                                       // +0x00
+     CVectorCompare_BestForTargeting VectorCompare;      // +0x04
+     float EnemyPreferenceFactor;                        // +0x30
+-    float GetThingCompareMultiplier(CThing* thing);     // 0x007F9E70
++    private: float GetThingCompareMultiplier(CThing const*) const; public:     // 0x007F9E70
+     bool operator()(CThing* a, CThing* b);
+ };
+ 
+--- a/rebuild/src/compiled/00/7f/std_unguardedpartition_007f9ff0.cpp
++++ b/rebuild/src/compiled/00/7f/std_unguardedpartition_007f9ff0.cpp
+@@ -39,7 +39,7 @@
+     CThing* Hero;                                               // +0x00
+     CVectorCompare_BestForTargeting VectorCompare;              // +0x04
+     float EnemyPreferenceFactor;                                // +0x30
+-    float GetThingCompareMultiplier(CThing* thing);             // 0x007F9E70
++    private: float GetThingCompareMultiplier(CThing const*) const; public:             // 0x007F9E70
+     bool operator()(CThing* a, CThing* b)                       // the landed 0x007F9F00 body, inlined here
+     {
+         float multiplierA = GetThingCompareMultiplier(a);
+--- a/rebuild/src/compiled/00/7f/std_unguardedlinearinsert_007fa0e0.cpp
++++ b/rebuild/src/compiled/00/7f/std_unguardedlinearinsert_007fa0e0.cpp
+@@ -38,7 +38,7 @@
+     CThing* Hero;                                               // +0x00
+     CVectorCompare_BestForTargeting VectorCompare;              // +0x04
+     float EnemyPreferenceFactor;                                // +0x30
+-    float GetThingCompareMultiplier(CThing* thing);             // 0x007F9E70
++    private: float GetThingCompareMultiplier(CThing const*) const; public:             // 0x007F9E70
+     bool operator()(CThing* a, CThing* b)                       // the landed 0x007F9F00 body, inlined here
+     {
+         float multiplierA = GetThingCompareMultiplier(a);
+--- a/rebuild/src/compiled/00/7f/std_pushheap_007fa160.cpp
++++ b/rebuild/src/compiled/00/7f/std_pushheap_007fa160.cpp
+@@ -23,7 +23,7 @@
+     CThing* Hero;                                               // +0x00
+     CVectorCompare_BestForTargeting VectorCompare;              // +0x04
+     float EnemyPreferenceFactor;                                // +0x30
+-    float GetThingCompareMultiplier(CThing* thing);             // 0x007F9E70
++    private: float GetThingCompareMultiplier(CThing const*) const; public:             // 0x007F9E70
+     bool operator()(CThing* a, CThing* b)
+     {
+         float multiplierA = GetThingCompareMultiplier(a);
+--- a/rebuild/src/compiled/00/80/std_medianCThingCThingCompareBestForTargeting2_0080a140.cpp
++++ b/rebuild/src/compiled/00/80/std_medianCThingCThingCompareBestForTargeting2_0080a140.cpp
+@@ -17,7 +17,7 @@
+     CThing* Hero;                               // +0x00
+     CVectorCompare_BestForTargeting VectorCompare;  // +0x04
+     float EnemyPreferenceFactor;                // +0x30
+-    bool operator()(CThing* a, CThing* b);      // 0x008098B0
++    bool operator()(CThing const*, CThing const*) const;      // 0x008098B0
+ };
+ 
+ namespace std {
+--- a/rebuild/src/compiled/00/8e/CTCPhysicsStandard_UpdateOnSurface_008e55e0.cpp
++++ b/rebuild/src/compiled/00/8e/CTCPhysicsStandard_UpdateOnSurface_008e55e0.cpp
+@@ -26,7 +26,7 @@
+     bool Moving : 1;                            // +0x3c bit 0
+     bool OldMoving : 1;                         // +0x3c bit 1
+     void SetAsMoving(bool moving);              // 0x006B0130
+-    void SetThingStandingOn(CTCPhysicsBase* standingOn);   // 0x006AF6D0
++    void SetThingStandingOn(CTCPhysicsBase const*) const;   // 0x006AF6D0
+ };
+ struct CTCPhysicsStandard : CTCPhysicsBase {
+     CThingPhysicsMeshInfo* PPhysicsMeshInfo;    // +0x40
+--- a/rebuild/src/compiled/00/93/NCreatureModeCModeSitChairBored_scalardeletingdestructor_00938180.cpp
++++ b/rebuild/src/compiled/00/93/NCreatureModeCModeSitChairBored_scalardeletingdestructor_00938180.cpp
+@@ -1,11 +1,13 @@
++#define FABLE_RETAIL_CANIMFILTEROF2GROUPS_CANIMFILTEROF2GROUPS_DECL
++#include "engine/CAnimFilterOf2Groups.h"
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739dd0(void* member);
++
+ // Naming (NF423 gen, 2026-11-25): the callee 0x008D71D0 now binds its PDB spelling ??1CModeSitBase@NCreatureMode@@UAE@XZ (the T1 tracker target; the self row's
+ //   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CModeSitChairBored_Destruct@@YIXPAX@Z.
+ namespace NCreatureMode { class CModeSitBase { public: virtual ~CModeSitBase(); }; }
+ void* __fastcall CModeSitChairBored_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739dd0(static_cast<unsigned char*>(mode) + 44);
++    ((CAnimFilterOf2Groups*)(static_cast<unsigned char*>(mode) + 44))->CAnimFilterOf2Groups::~CAnimFilterOf2Groups();
+     reinterpret_cast<NCreatureMode::CModeSitBase*>(mode)->NCreatureMode::CModeSitBase::~CModeSitBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/93/NCreatureModeCModeSitChairSleeping_scalardeletingdestructor_00938250.cpp
++++ b/rebuild/src/compiled/00/93/NCreatureModeCModeSitChairSleeping_scalardeletingdestructor_00938250.cpp
+@@ -1,11 +1,13 @@
++#define FABLE_RETAIL_CANIMFILTEROF2GROUPS_CANIMFILTEROF2GROUPS_DECL
++#include "engine/CAnimFilterOf2Groups.h"
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739dd0(void* member);
++
+ // Naming (NF423 gen, 2026-11-25): the callee 0x008D71D0 now binds its PDB spelling ??1CModeSitBase@NCreatureMode@@UAE@XZ (the T1 tracker target; the self row's
+ //   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CModeSitChairSleeping_Destruct@@YIXPAX@Z.
+ namespace NCreatureMode { class CModeSitBase { public: virtual ~CModeSitBase(); }; }
+ void* __fastcall CModeSitChairSleeping_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739dd0(static_cast<unsigned char*>(mode) + 44);
++    ((CAnimFilterOf2Groups*)(static_cast<unsigned char*>(mode) + 44))->CAnimFilterOf2Groups::~CAnimFilterOf2Groups();
+     reinterpret_cast<NCreatureMode::CModeSitBase*>(mode)->NCreatureMode::CModeSitBase::~CModeSitBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_IsRunnable_0094c900.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_IsRunnable_0094c900.cpp
+@@ -71,7 +71,7 @@
+     bool IsFollower(const CThing* thing) const;      // 0x006D4D70 (Ego_r.pdb)
+ };
+ class CTCRegionFollower { public:                      // interface 0x7a
+-    bool IsRegionFollower(CThing* thing);       // 0x006AEB60
++    bool IsRegionFollower(CThing const*) const;       // 0x006AEB60
+ };
+ class CTCVillage;
+ class CTCVillageMember { public:                       // interface 0x23
+--- a/rebuild/src/compiled/00/95/CIsOpinionSourceWithReaction_CIsOpinionSourceWithReaction_0095f9a0.cpp
++++ b/rebuild/src/compiled/00/95/CIsOpinionSourceWithReaction_CIsOpinionSourceWithReaction_0095f9a0.cpp
+@@ -46,7 +46,7 @@
+     bool IsFollower(const CThing* thing) const;     // 0x006D4D70 (Ego_r.pdb)
+ };
+ class CTCRegionFollower { public:
+-    bool IsRegionFollower(CThing* thing);           // 0x006AEB60
++    bool IsRegionFollower(CThing const*) const;           // 0x006AEB60
+ };
+ class CTCCreatureOpinionOfHero;                     // PTCOpinion (interface 0x4f); only its pointer is stored here
+ class CThingPlayerCreature : public CThing { };
+--- a/rebuild/src/compiled/00/c1/SPKPlaybackRequest_SPKPlaybackRequest_00c108a0.cpp
++++ b/rebuild/src/compiled/00/c1/SPKPlaybackRequest_SPKPlaybackRequest_00c108a0.cpp
+@@ -10,17 +10,12 @@
+ //   catalogued as the propagated `CNavigationLayer::CNavigationLayer`).
+ // Layout: +0x00 id (0), +0x04 the 0x10-byte handle, +0x14..+0x1f left for the caller, +0x20 / +0x24 zeroed words.
+ // Shape: member-init list in declaration order; the id store is scheduled between the `lea ecx` and the call.
+-struct SEventRecord {                                  // 0x10 bytes; constructor out of line
+-    void*         m_pObject;                        // +0x0
+-    unsigned long m_id;                             // +0x4
+-    unsigned long m_extra;                          // +0x8
+-    bool          m_valid;                          // +0xc
+-    SEventRecord();                                    // 0x00C20390
+-};
+ 
++
++#include "libpk/CSoundPosition.h"
+ struct SPKPlaybackRequest {
+     unsigned long m_eventId;                        // +0x00
+-    SEventRecord     m_handle;                         // +0x04
++    CSoundPosition     m_handle;                         // +0x04
+     float         m_volume;                         // +0x14 (set by the caller)
+     float         m_pitch;                          // +0x18 (set by the caller)
+     unsigned long m_flags;                          // +0x1c (set by the caller)
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_Shutdown_00c123b0.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_Shutdown_00c123b0.cpp
+@@ -23,25 +23,26 @@
+ //   ebx/ebp are pushed inside the guarded block, `lea esp,[esp]` aligns the loop; the listener loop loads the set's
+ //   vtable before forming its address (`mov eax,[esi+2Ch] ; lea edi,[esi+2Ch]`).
+ // Label correction: the catalog's `C3DMesh2_OnDestructorCleanup` is propagated.
++#define FABLE_RETAIL_CPOOLEDRESOURCE_DEACTIVATE_DECL
+ #include "libpk/PKCProtectionInstance.h"
++#include "libpk/CPooledResource.h"
++#include "libpk/PKCFrallocStatic.h"
+ extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+ 
+ 
+ struct CSoundEventManager;
+ 
+ struct CSoundEvent {                  // 0xb4 bytes
+-    long IsActive();                       // 0x00C20840
++    long IsActive() const;                       // 0x00C20840
+     void Stop(CSoundEventManager* manager);   // 0x00C21620
+ };
+ 
+ struct CSoundEventPool {                   // +0x5c: PKCFrallocStatic<CSoundEvent>
+     long m_0;
+     unsigned long m_count;                 // +4 (= +0x60)
+-    CSoundEvent* Get(unsigned long index);   // 0x00C13620
+ };
+ 
+ struct CListener_00c123b0 {
+-    void Detach(CSoundEventManager* manager);   // 0x00C26580
+ };
+ 
+ struct CSoundEventSet {                    // +0x2c (polymorphic)
+@@ -57,7 +58,7 @@
+     CSoundEventSet m_eventSet;              // +0x2c
+     CSoundEventPool m_events;               // +0x5c
+     unsigned long GetNumEvents() { return m_events.m_count; }
+-    CSoundEvent* GetEvent(unsigned long index) { return m_events.Get(index); }
++    CSoundEvent* GetEvent(unsigned long index) { return ((PKCFrallocStatic<CSoundEvent>*)&m_events)->Get(index); }
+     void Shutdown();
+ };
+ 
+@@ -70,5 +71,5 @@
+             event->Stop(this);
+     }
+     for (CListener_00c123b0* listener = m_eventSet.GetFirstListener(); listener; listener = m_eventSet.GetFirstListener())
+-        listener->Detach(this);
++        ((CPooledResource*)listener)->Deactivate(this);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_CountWaitingEvents_00c125e0.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_CountWaitingEvents_00c125e0.cpp
+@@ -14,18 +14,18 @@
+ //   "IsBound"/"IsSelected") while its `// Leaf:` named the manifest's propagated "GetTexturesInUse", which matched no
+ //   symbol (the grade fell back to the largest function); the catalog's "CVtable_012b2748::vfunc_30" is the slot.
+ #include "libpk/PKCProtectionInstance.h"
++#include "libpk/PKCFrallocStatic.h"
+ extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+ 
+ 
+ struct CSoundEvent {                        // 0xb4 bytes
+-    long IsActive();                        // 0x00C20840
++    long IsActive() const;                        // 0x00C20840
+     long IsWaiting();                       // 0x00C20EF0 (state 2..4)
+ };
+ 
+ struct CSoundEventPool {                    // +0x5c: PKCFrallocStatic<CSoundEvent>
+     long m_0;
+     unsigned long m_count;                  // +4 (= +0x60)
+-    CSoundEvent* Get(unsigned long index);  // 0x00C13620
+ };
+ 
+ struct CSoundEventManager {
+@@ -39,7 +39,7 @@
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+     unsigned long count = 0;
+     for (unsigned long i = 0; i < m_events.m_count; ++i) {
+-        CSoundEvent* event = m_events.Get(i);
++        CSoundEvent* event = ((PKCFrallocStatic<CSoundEvent>*)&m_events)->Get(i);
+         if (event->IsActive() && event->IsWaiting())
+             ++count;
+     }
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_CountPlayingEvents_00c12680.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_CountPlayingEvents_00c12680.cpp
+@@ -23,6 +23,7 @@
+ //   `a && (b || c)` gives the je/jne/je chain into the shared increment.
+ // Label correction: the catalog's `Inventory_CountEquippedItems` is propagated.
+ #include "libpk/PKCProtectionInstance.h"
++#include "libpk/PKCFrallocStatic.h"
+ extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+ 
+ 
+@@ -36,14 +37,13 @@
+ struct CSoundEventPool {                   // +0x5c: PKCFrallocStatic<CSoundEvent>
+     long m_0;
+     unsigned long m_count;                 // +4 (= +0x60)
+-    CSoundEvent* Get(unsigned long index);   // 0x00C13620
+ };
+ 
+ struct CSoundEventManager {
+     unsigned char _pad[0x5c];              // vtable 0x012B2748, the event set at +0x2c
+     CSoundEventPool m_events;               // +0x5c
+     unsigned long GetNumEvents() { return m_events.m_count; }
+-    CSoundEvent* GetEvent(unsigned long index) { return m_events.Get(index); }
++    CSoundEvent* GetEvent(unsigned long index) { return ((PKCFrallocStatic<CSoundEvent>*)&m_events)->Get(index); }
+     long CountPlayingEvents();
+ };
+ 
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_TraceEvents_00c12720.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_TraceEvents_00c12720.cpp
+@@ -22,6 +22,7 @@
+ //   the zero index is the state word and the first count test is a memory compare after the refresh call.
+ // Label correction: the catalog's `Inventory_DebugLogState` is propagated.
+ #include "libpk/PKCProtectionInstance.h"
++#include "libpk/PKCFrallocStatic.h"
+ extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+ extern char* _afxPchNil;            // 0x0139C900
+ 
+@@ -37,21 +38,20 @@
+ struct CSoundEventManager;
+ 
+ struct CSoundEvent {                  // 0xb4 bytes
+-    long IsActive();                       // 0x00C20840
++    long IsActive() const;                       // 0x00C20840
+     CString Describe(CSoundEventManager* manager);   // 0x00C21040
+ };
+ 
+ struct CSoundEventPool {                   // +0x5c: PKCFrallocStatic<CSoundEvent>
+     long m_0;
+     unsigned long m_count;                 // +4 (= +0x60)
+-    CSoundEvent* Get(unsigned long index);   // 0x00C13620
+ };
+ 
+ struct CSoundEventManager {
+     unsigned char _pad[0x5c];              // vtable 0x012B2748, the event set at +0x2c
+     CSoundEventPool m_events;               // +0x5c
+     unsigned long GetNumEvents() { return m_events.m_count; }
+-    CSoundEvent* GetEvent(unsigned long index) { return m_events.Get(index); }
++    CSoundEvent* GetEvent(unsigned long index) { return ((PKCFrallocStatic<CSoundEvent>*)&m_events)->Get(index); }
+     void UpdateItems();                   // 0x00C11CB0
+     void TraceEvents();
+ };
+--- a/rebuild/src/compiled/00/c1/CSoundEventManager_Update_00c12880.cpp
++++ b/rebuild/src/compiled/00/c1/CSoundEventManager_Update_00c12880.cpp
+@@ -20,18 +20,18 @@
+ 
+ struct CSoundEventManager;
+ struct CSoundEvent {
+-    long IsActive();                       // 0x00C20840
++    long IsActive() const;                       // 0x00C20840
+     void Update(CSoundEventManager* manager, unsigned long flags);   // 0x00C21A50
+ };
+ 
+ struct CSoundEventPool {             // +0x5c
+     long m_a;
+     unsigned long m_count;                 // +4 (= +0x60)
+-    CSoundEvent* Get(unsigned long index);   // 0x00C13620
+     unsigned long GetCount() const { return m_count; }
+ };
+ 
+ #include "libpk/CAudioResources.h"
++#include "libpk/PKCFrallocStatic.h"
+    // 0x00C1C6A0
+ 
+ struct CSoundEventManager {
+@@ -50,7 +50,7 @@
+ {
+     PKCProtectionInstance lock(&g_lock_0143bb14);
+     for (unsigned long i = 0; i < m_events.GetCount(); ++i) {
+-        CSoundEvent* event = m_events.Get(i);
++        CSoundEvent* event = ((PKCFrallocStatic<CSoundEvent>*)&m_events)->Get(i);
+         if (event->IsActive())
+             event->Update(this, m_flags);
+     }
+--- a/rebuild/src/compiled/00/c3/CSoundLoop00c37840_Update_00c37840.cpp
++++ b/rebuild/src/compiled/00/c3/CSoundLoop00c37840_Update_00c37840.cpp
+@@ -17,14 +17,9 @@
+ // with the scalar initialisers in declaration order around them; the caller's own assignments follow.
+ #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+ #include "libpk/CSoundPlayParameterOverride.h"   // CSoundPlayParameterOverride (0x1c bytes, constructor 0x00C203A0; best-guess name)
++#include "libpk/CSoundPosition.h"
+ 
+-struct SEventRecord {                               // 16 bytes
+-    void* m_pFirst;                                     // +0x00
+-    void* m_pSecond;                                    // +0x04
+-    void* m_pThird;                                     // +0x08
+-    unsigned char m_flag;                               // +0x0c
+-    SEventRecord();                                 // 0x00C20390
+-};
++
+ 
+ struct CPKVoiceParams {                      // 0x50 bytes
+     CSoundPlayParameterOverride m_filter;               // +0x00 .. +0x1c (constructor 0x00C203A0)
+@@ -33,7 +28,7 @@
+     float m_volume;                                     // +0x24
+     float m_pitch;                                      // +0x28
+     long  m_priority;                                   // +0x2c
+-    SEventRecord m_links;                           // +0x30
++    CSoundPosition m_links;                           // +0x30
+     long  m_flags;                                      // +0x40
+     short m_group;                                      // +0x44
+     long  m_owner;                                      // +0x48
+@@ -41,7 +36,6 @@
+     CPKVoiceParams()
+         : m_loopCount(0), m_delay(0), m_volume(1.0f), m_pitch(1.0f), m_priority(0),
+           m_flags(0), m_group(0), m_owner(0), m_user(0) {}
+-    void SetFilter_00c20440(long filter);               // 0x00C20440 (thiscall: ecx + one stack argument)
+ };
+ 
+ struct CSoundEventManager {
+@@ -81,7 +75,7 @@
+         CPKVoiceParams params;
+         params.m_loopCount = -1;
+         params.m_priority = 0;
+-        params.SetFilter_00c20440(-1);
++        ((CSoundPlayParameterOverride*)&params)->SetLoopCount((int)-1);
+         params.m_volume = m_volume;
+         m_voice = GetEventManager()->Play(m_soundID, 0, &params);
+     } else {
+--- a/rebuild/src/compiled/00/c4/SContext00c62500_ClearChannels_00c471c0.cpp
++++ b/rebuild/src/compiled/00/c4/SContext00c62500_ClearChannels_00c471c0.cpp
+@@ -5,10 +5,10 @@
+ class CPKEmitter;struct SContext_00c62500;
+ class CPKVoiceHandle{public:unsigned long SoundId,Time;bool Unscaled;long Handle;void Release(CPKEmitter*);~CPKVoiceHandle();};
+ struct CHandleOwner_00c62500{unsigned long SoundId,Time;long Handle;float Offset[3];void RemoveHandle(SContext_00c62500*);~CHandleOwner_00c62500();};
+-struct CHandleOwner_00c62180{unsigned long SoundId;long Handle;void ReleaseHandle(SContext_00c62500*);~CHandleOwner_00c62180();};
++struct CHandleOwner_00c62180{ public: void ReleaseHandle(long); public:unsigned long SoundId;long Handle;~CHandleOwner_00c62180();};
+ class CPKList{public:virtual ~CPKList();virtual void Unused1(){}virtual void Unused2(){}virtual void Unused3(){}virtual void Unused4(){}virtual void Unused5(){}virtual void Unused6(){}virtual void Unused7(){}virtual void Remove(void*);virtual void Add(void*){}virtual void Unused10(){}virtual void* GetHead();void* Impl;};
+ template<class T>class PKCTRList:public CPKList{public:unsigned char UnmodeledImpl[40];T* GetFirst(){return (T*)GetHead();}void RemoveItem(T* p){Remove(p);}};
+ // Layout: genuine libpk PKCTRList48 (CPKList vptr/implementation8 plus40-byte member implementation). Emitter list32; source triggers8 and channels56. No shared headers. Existing helper owner/record spellings retained for stable symbols, roles identified by own constructors/callers. Empty record destructors16/24/8 remain real out-of-line calls.
+ class CPKEmitter{public:unsigned char Unmodeled00[32];PKCTRList<CPKVoiceHandle> Events;void ClearEvents();};
+ struct SContext_00c62500{unsigned char Unmodeled00[8];PKCTRList<CHandleOwner_00c62500> Triggers;PKCTRList<CHandleOwner_00c62180> Channels;void ClearTriggers();void ClearChannels();};
+-void SContext_00c62500::ClearChannels(){while(CHandleOwner_00c62180* item=Channels.GetFirst()){Channels.RemoveItem(item);item->ReleaseHandle(this);delete item;}}
+\ No newline at end of file
++void SContext_00c62500::ClearChannels(){while(CHandleOwner_00c62180* item=Channels.GetFirst()){Channels.RemoveItem(item);((CHandleOwner_00c62180*)item)->ReleaseHandle((long)this);delete item;}}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c6/CAmbientChannel_Update_00c621b0.cpp
++++ b/rebuild/src/compiled/00/c6/CAmbientChannel_Update_00c621b0.cpp
+@@ -46,7 +46,6 @@
+         : m_loopCount(0), m_delay(0), m_volume(1.0f), m_pitch(1.0f), m_priority(0),
+           m_flags(0), m_group(0), m_owner(0), m_user(0) {}
+     void SetScale(float value);                    // 0x00C20420
+-    void SetFilter_00c20440(long value);                // 0x00C20440
+ };
+ struct CSoundEventManager {
+     long Play(long soundID, long flags, const CPKVoiceParams* params);   // 0x00C13140
+@@ -62,10 +61,9 @@
+     virtual void SetPosition(long handle, const C3DVector* position);   // slot 27 (+0x6C)
+ };
+ struct SContext_00c62500;
+-struct CHandleOwner_00c62180 {
++struct CHandleOwner_00c62180 { public: void ReleaseHandle(long); public:
+     unsigned char _pad[0x4];
+     long          m_handle;                             // +0x4
+-    void ReleaseHandle(SContext_00c62500* context);     // 0x00C62180
+ };
+ struct CAmbientDef {
+     CPKVoiceParams& ApplyTo(CPKVoiceParams& params, bool alternate, bool withRange);   // 0x00C383D0 (descriptive, pass 33 kit g65)
+@@ -76,11 +74,11 @@
+     unsigned char _pad10[4];
+     C3DVector m_position;                               // +0x14
+ };
++class CScaledQuery_Retail { public: float ScaledQuery(); };
+ class CAmbientSource {
+ public:
+     CAmbientOwner_00c62530*  m_pOwner;                  // +0x00
+     CAmbientDef*             Definition;                // +0x04
+-    float GetVolume();                                  // 0x00C46F40
+ };
+ class CAmbientChannel {
+ public:
+@@ -92,9 +90,8 @@
+ 
+ void CAmbientChannel::Update(CAmbientSource* source)
+ {
+-    float volume = source->GetVolume();
+-    if (volume <= 0.0f) {
+-        ((CHandleOwner_00c62180*)this)->ReleaseHandle((SContext_00c62500*)source);
++    float volume = ((CScaledQuery_Retail*)source)->ScaledQuery();
++    if (volume <= 0.0f) {((CHandleOwner_00c62180*)(((CHandleOwner_00c62180*)this)))->ReleaseHandle((long)((SContext_00c62500*)source));
+         return;
+     }
+     long handle = m_handle;
+@@ -104,7 +101,7 @@
+         params.m_loopCount = source->m_pOwner->m_id;
+         params.m_priority = 1;
+         params.SetScale(1.0f);
+-        params.SetFilter_00c20440(-1);
++        ((CSoundPlayParameterOverride*)&params)->SetLoopCount((int)-1);
+         source->Definition->ApplyTo(params, false, true);
+         params.m_links.m_position = source->m_pOwner->m_position;
+         params.m_links.m_flag = 0;
+--- a/rebuild/src/compiled/00/c6/CAmbientTrigger_UpdateVolume_00c624c0.cpp
++++ b/rebuild/src/compiled/00/c6/CAmbientTrigger_UpdateVolume_00c624c0.cpp
+@@ -12,9 +12,9 @@
+ //   owner set's +0x10 scale), the table's slot 25 (+0x64, (handle, float)).
+ // Shape: the table is fetched into a named local first (its vptr hoisted into ebp), then the float argument is computed
+ //   (`push ecx ; fstp [esp]`) and the handle re-read and pushed.
++class CScaledQuery_Retail { public: float ScaledQuery(); };
+ class CAmbientSource {
+ public:
+-    float GetVolume();                                  // 0x00C46F40
+ };
+ class CHandleTable {
+ public:
+@@ -39,6 +39,6 @@
+ {
+     if (m_handle >= 0) {
+         CHandleTable* table = GetHandleTable(source);
+-        table->SetVolume(m_handle, source->GetVolume());
++        table->SetVolume(m_handle, ((CScaledQuery_Retail*)source)->ScaledQuery());
+     }
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c6/CAmbientTrigger_Play_00c62530.cpp
++++ b/rebuild/src/compiled/00/c6/CAmbientTrigger_Play_00c62530.cpp
+@@ -78,6 +78,8 @@
+ };
+ #include "libpk/CAmbientSource.h"
+ class CHandleTable;
++struct SContext_00c62500;
++class CHandleOwner_00c62500 { public: void RemoveHandle(SContext_00c62500*); };
+ class CAmbientTrigger {
+ public:
+     CAmbientSoundDef_00c62530* m_pSound;                // +0x00
+@@ -85,7 +87,6 @@
+     long          m_handle;                             // +0x08
+     C3DVector     m_offset;                             // +0x0c
+     CHandleTable* GetHandleTable(CAmbientSource* source);   // 0x00C62440
+-    void RemoveHandle(CAmbientSource* source);          // 0x00C62500
+     void Play(CAmbientSource* source);
+ };
+ 
+@@ -100,7 +101,7 @@
+ 
+ void CAmbientTrigger::Play(CAmbientSource* source)
+ {
+-    RemoveHandle(source);
++    ((CHandleOwner_00c62500*)this)->RemoveHandle((SContext_00c62500*)source);
+     if (source->GetVolume() <= 0.0f)
+         return;
+     CPKVoiceParams params;
+--- a/rebuild/src/compiled/00/cd/CLevelScriptBase_CLevelScriptBase_00cdd190.cpp
++++ b/rebuild/src/compiled/00/cd/CLevelScriptBase_CLevelScriptBase_00cdd190.cpp
+@@ -13,6 +13,7 @@
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44;
+ //   its ctor is inline (wave 7): this row is the explicit instantiation of it, the five retail copies 0x00CDD160..0x00CDD220).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript { class CalextestData; }
+ template CLevelScriptBase<NScript::CalextestData >::CLevelScriptBase(CScriptDataBase*, CGameScriptInterfaceBase&);
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/cd/CLevelScriptBase_CLevelScriptBase_00cdd1f0.cpp
++++ b/rebuild/src/compiled/00/cd/CLevelScriptBase_CLevelScriptBase_00cdd1f0.cpp
+@@ -13,6 +13,7 @@
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44;
+ //   its ctor is inline (wave 7): this row is the explicit instantiation of it, the five retail copies 0x00CDD160..0x00CDD220).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript { class Cjoss_test_scriptsData; }
+ template CLevelScriptBase<NScript::Cjoss_test_scriptsData >::CLevelScriptBase(CScriptDataBase*, CGameScriptInterfaceBase&);
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/ee/NScriptCalextestScript_CalextestScript_00eed0b0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCalextestScript_CalextestScript_00eed0b0.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CalextestScript : public CLevelScriptBase<NScript::CalextestData> {
+--- a/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScript_CPersonalScriptalextestScript_00eed280.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScript_CPersonalScriptalextestScript_00eed280.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class CPersonalScript_alextestScript : public CLevelScriptBase<NScript::CalextestData> {
+--- a/rebuild/src/compiled/00/ef/NScriptCjosstestscriptsScript_CjosstestscriptsScript_00ef9190.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCjosstestscriptsScript_CjosstestscriptsScript_00ef9190.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class Cjoss_test_scriptsScript : public CLevelScriptBase<NScript::Cjoss_test_scriptsData> {
+--- a/rebuild/src/compiled/00/ef/NScriptCguyscriptScript_CguyscriptScript_00ef9f40.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCguyscriptScript_CguyscriptScript_00ef9f40.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class Cguy_scriptScript : public CLevelScriptBase<NScript::Cjoss_test_scriptsData> {
+--- a/rebuild/src/compiled/00/ef/NScriptCbanditlevelcutsceneScript_CbanditlevelcutsceneScript_00efa420.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCbanditlevelcutsceneScript_CbanditlevelcutsceneScript_00efa420.cpp
+@@ -21,6 +21,7 @@
+ // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+ class Cbandit_level_cutsceneScript : public CLevelScriptBase<NScript::Cjoss_test_scriptsData> {

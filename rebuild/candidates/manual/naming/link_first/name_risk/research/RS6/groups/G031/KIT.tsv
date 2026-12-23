@@ -1,0 +1,21 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00431f10	RS6_G031	binder	binder	hand_port	??4CDefClassBase@@QAEAAV0@ABV0@@Z	004ebbf2	
+00439ab0	RS6_G031	self	self	hand_port	?GetButtonAlpha@CPlayerGui@@QBEMJ_N00@Z	00439ab0	
+00471832	RS6_G031	binder	binder	hand_port	??4CAnimationSet@@QAEAAV0@ABV0@@Z	004ebbf2	
+00471865	RS6_G031	binder	binder	hand_port	??4CAnimationVector@@QAEAAU0@ABU0@@Z	00471832	
+004e8997	RS6_G031	binder	binder	hand_port	??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	004e8987	
+00581d2a	RS6_G031	binder	binder	hand_port	?GetContextSensitiveFadeAlpha@CTCInventory@@QBEMJ@Z	00439ab0	
+005da7f0	RS6_G031	binder	binder	hand_port	?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ	008d9530	
+005e3920	RS6_G031	binder	binder	hand_port	?DeallocateUnusedMemory@?$CArray@USAnimationPair@@@@QAEXXZ	005dedc0	
+005e3cd0	RS6_G031	binder	binder	hand_port	??$sort@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z	005dedc0	
+00692380	RS6_G031	self	self	hand_port	?InitialiseActionPause@CCreatureActionBase@@AAEXXZ	00692380	
+006a1440	RS6_G031	binder	binder	hand_port	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	008d9530	
+006e4b90	RS6_G031	binder	binder	hand_port	?clear@?$_List_base@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAEXXZ	006e4d10,006e4e60	
+006f90b0	RS6_G031	binder	binder	hand_port	?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ	00692380,006923a0,00856a20	
+006f9720	RS6_G031	binder	binder	hand_port	?AnimHasEvent@CManager@NAnimationEvents@@QBE_NKABVCCharString@@@Z	00692380,006923a0,00856a20	
+006f9790	RS6_G031	binder	binder	hand_port	?GetEventTimeInSeconds@CManager@NAnimationEvents@@QBEMKABVCCharString@@@Z	006923a0,00856a20	
+0073d7c0	RS6_G031	binder	binder	hand_port	??$__adjust_heap@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@HU12@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@HHU10@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z	00743470	
+0073df30	RS6_G031	binder	binder	hand_port	??$__make_heap@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@U12@H@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@0V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@0PAH@Z	00743470	
+0088b870	RS6_G031	binder	binder	hand_port	?FindNextStateGroupToUse@CAIBrain@@AAEPAVCAIStateGroupBase@@J@Z	0088bcb0	
+0088b910	RS6_G031	binder	binder	hand_port	?GetUpdateZone@CAIBrain@@ABEPBVCBrainUpdateZone@@J@Z	0088bac0,0088bcb0	
+008fcf50	RS6_G031	binder	binder	hand_port	?M@C008fcf50@@QAEXXZ	0088bac0,0088bcb0	

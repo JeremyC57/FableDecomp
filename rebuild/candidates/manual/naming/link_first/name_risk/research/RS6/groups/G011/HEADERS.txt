@@ -1,0 +1,11 @@
+CAIStateGroup_MeleeCombatNearby2.h
+CCombatAbilityData.h
+CCreatureActionBase.h
+CHeroAbilityStatWeight.h
+CInputProcessGameBase.h
+CTCDoor.h
+CTCPerceiveThing.h
+CTCVillage.h
+CTCWeapon.h
+CThingAICreature.h
+CThingCreatureBase.h

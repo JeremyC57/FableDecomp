@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0042d930	RS6_G030	binder	binder	hand_port	?Delete@CIVCountedPointeeBase@@UBEXXZ	00a3be70,00a3c260,00a3d330,00a5c670,00a5c6e0,00a5c9b0	
+00706640	RS6_G030	binder	binder	hand_port	?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXW4EHeroAttachableAppearanceModifierType@@@Z	005b3d7a,005b406d,005b425b,005b43a2	
+0073eac0	RS6_G030	binder	binder	hand_port	??0CModeBase@CTCCreatureModeManager@@QAE@PAVCThing@@@Z	00867010,008d7ca0,008e72d0	

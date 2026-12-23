@@ -1,0 +1,1675 @@
+--- a/rebuild/src/compiled/00/40/CModeBlock_GetAnimFilter_00406880.cpp
++++ b/rebuild/src/compiled/00/40/CModeBlock_GetAnimFilter_00406880.cpp
+@@ -1,5 +1,15 @@
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_GETDISPLAYMODES_DECL
++class CDisplayModeDesc;
++namespace std { template <class T1> class allocator; }
++namespace std { template <class T1, class T2> class vector; }
++#include "engine/CUserProfileManager.h"
+ class CAnimFilterBase;
+ struct CModeBlock { char pad[0x80]; CAnimFilterBase* filter; };
+-CAnimFilterBase* __fastcall CModeBlock_GetAnimFilter(CModeBlock* self) {
++__forceinline CAnimFilterBase* __fastcall CModeBlock_GetAnimFilter(CModeBlock* self) {
+     return (CAnimFilterBase*)((char*)self + 0x80);
+-}
+\ No newline at end of file
++}
++
++std::vector<CDisplayModeDesc,std::allocator<CDisplayModeDesc> > const& CUserProfileManager::GetDisplayModes() const
++{
++    return *(std::vector<CDisplayModeDesc,std::allocator<CDisplayModeDesc> > const*)(CModeBlock_GetAnimFilter((CModeBlock*)this));
++}
+--- a/rebuild/src/compiled/00/40/CUserProfileManager_GetAutoSavePathName_00406f70.cpp
++++ b/rebuild/src/compiled/00/40/CUserProfileManager_GetAutoSavePathName_00406f70.cpp
+@@ -21,7 +21,7 @@
+ // 0x406e30
+ extern "C" long __fastcall CreateSaveGame(CCharString* a, CWideString* b, long c, long d, wchar16* e, long f);
+ 
+-class CUserProfileManager { public:
++class CUserProfileManager { public: CWideString GetAutoSavePathName() const; public:
+     char pad[8];
+     CWideString field8;
+     CWideString GetAutoSavePathName();
+@@ -29,7 +29,7 @@
+ 
+ // Literal (NF413, 2026-11-25): HEAD cast three retail addresses held in named constants (LIT_C / LIT_A / LIT_B); each is now the literal spelled from
+ //   retail's bytes, at its use site: 0x0122E05C narrow "U:\\" (55 3A 5C 00), 0x0122DE9C wide L"AutoSave", 0x0122D70C wide L"".
+-CWideString CUserProfileManager::GetAutoSavePathName()
++__forceinline CWideString CUserProfileManager::GetAutoSavePathName()
+ {
+     wchar16 buf[0x104];
+     bool ok;
+@@ -42,4 +42,9 @@
+         return WConcat(buf, suf);
+     }
+     return CWideString((const wchar16*)L"");
+-}
+\ No newline at end of file
++}
++
++CWideString CUserProfileManager::GetAutoSavePathName() const
++{
++    return ((CUserProfileManager*)this)->GetAutoSavePathName();
++}
+--- a/rebuild/src/compiled/00/40/CTCInventoryBase_GetCategoryWithIndex_00407360.cpp
++++ b/rebuild/src/compiled/00/40/CTCInventoryBase_GetCategoryWithIndex_00407360.cpp
+@@ -1,8 +1,17 @@
++class CWideString;
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_GETSAVESLOTFILENAME_DECL
++#include "engine/CUserProfileManager.h"
++class CWideString;
+ struct CCategory { int dummy; };
+ struct CTCInventoryBase {
+     char pad[0xc0];
+     CCategory* categories;
+ };
+-CCategory* __fastcall CTCInventoryBase_GetCategoryWithIndex(CTCInventoryBase* self, void* /*edx*/, int index) {
++__forceinline CCategory* __fastcall CTCInventoryBase_GetCategoryWithIndex(CTCInventoryBase* self, void* /*edx*/, int index) {
+     return self->categories + index;
+-}
+\ No newline at end of file
++}
++
++CWideString const& CUserProfileManager::GetSaveSlotFileName(long a1) const
++{
++    return *(CWideString const*)(CTCInventoryBase_GetCategoryWithIndex((CTCInventoryBase*)this, 0, (int)a1));
++}
+--- a/rebuild/src/compiled/00/40/CPlayerGui_ForceClose_00408360.cpp
++++ b/rebuild/src/compiled/00/40/CPlayerGui_ForceClose_00408360.cpp
+@@ -1,3 +1,5 @@
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_SETDEFAULTVALUESGAMEPLAY_DECL
++#include "engine/CUserProfileManager.h"
+ class CPlayerGui { public:
+   char pad0[0x0d];
+   unsigned char b0d;
+@@ -25,7 +27,7 @@
+   float f7c;
+ };
+ extern void __fastcall CPlayerGui_Reset(CPlayerGui* self);
+-void __fastcall CPlayerGui_ForceClose(CPlayerGui* self)
++__forceinline void __fastcall CPlayerGui_ForceClose(CPlayerGui* self)
+ {
+   self->b0d = 1;
+   self->b0e = 1;
+@@ -46,4 +48,9 @@
+   self->b79 = 1;
+   self->f7c = 0.5f;
+   CPlayerGui_Reset(self);
+-}
+\ No newline at end of file
++}
++
++void CUserProfileManager::SetDefaultValuesGameplay()
++{
++    CPlayerGui_ForceClose((CPlayerGui*)this);
++}
+--- a/rebuild/src/compiled/00/41/ListconstiteratorstdListvalCVsyncCallbackTimerCPendingQuery_operator_0041c7b0.cpp
++++ b/rebuild/src/compiled/00/41/ListconstiteratorstdListvalCVsyncCallbackTimerCPendingQuery_operator_0041c7b0.cpp
+@@ -6,4 +6,10 @@
+ };
+ struct Iter { Node* node; void Step(); };
+ #pragma pack(pop)
+-void Iter::Step() { this->node = this->node->link; }
+\ No newline at end of file
++namespace std { class _List_iterator_base { public: void _M_decr(); }; }
++__forceinline void Iter::Step() { this->node = this->node->link; }
++
++void std::_List_iterator_base::_M_decr()
++{
++    ((Iter*)this)->Step();
++}
+--- a/rebuild/src/compiled/00/43/CPlayerGui_HideScreenshotMessage_004379f0.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_HideScreenshotMessage_004379f0.cpp
+@@ -1,6 +1,7 @@
+ // Store -1 into a field of the object pointed to by this+0x248. __fastcall this=ecx.
+ // Layout: engine/CPlayerGui.h (retail STLport 4.6 layout) has PDrawNPCName_Data at +0x248 (PDrawMouseCursor_Data is +0x240;
+ //   the Ego_r layout had it at +0x248).
++#define FABLE_RETAIL_CPLAYERGUI_HIDESCREENSHOTMESSAGE_DECL
+ #include "engine/CPlayerGui.h"  // retyped onto the PDB layout; byte parity re-verified
+ #pragma pack(push,1)
+ struct CDrawNPCName { char pad[0x2c]; int field; };
+@@ -8,4 +9,9 @@
+     void Hide();
+ };
+ #pragma pack(pop)
+-void CPlayerGui_Methods::Hide() { this->PDrawNPCName_Data->field = -1; }
+\ No newline at end of file
++__forceinline void CPlayerGui_Methods::Hide() { this->PDrawNPCName_Data->field = -1; }
++
++void CPlayerGui::HideScreenshotMessage()
++{
++    ((CPlayerGui_Methods*)this)->Hide();
++}
+--- a/rebuild/src/compiled/00/44/CGamePlayerInterface_IsToggleSpells_00445b90.cpp
++++ b/rebuild/src/compiled/00/44/CGamePlayerInterface_IsToggleSpells_00445b90.cpp
+@@ -1,6 +1,13 @@
++#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISTOGGLESPELLS_DECL
++#include "engine/CGamePlayerInterface.h"
+ struct CTCShotSub { char pad[0x49]; bool flag; };
+ // Leaf: CanBeHitByMeleeStrike
+ struct CTCShotDefinitionBase { char pad[0x7a0]; CTCShotSub* sub; };
+-bool __fastcall CTCShotDefinitionBase_CanBeHitByMeleeStrike(const CTCShotDefinitionBase* self) {
++__forceinline bool __fastcall CTCShotDefinitionBase_CanBeHitByMeleeStrike(const CTCShotDefinitionBase* self) {
+     return self->sub->flag;
+-}
+\ No newline at end of file
++}
++
++bool CGamePlayerInterface::IsToggleSpells() const
++{
++    return CTCShotDefinitionBase_CanBeHitByMeleeStrike((CTCShotDefinitionBase const*)this);
++}
+--- a/rebuild/src/compiled/00/44/CGamePlayerInterface_GetToggleSneak_00445ba0.cpp
++++ b/rebuild/src/compiled/00/44/CGamePlayerInterface_GetToggleSneak_00445ba0.cpp
+@@ -6,6 +6,7 @@
+ // (engine/CGamePlayerInterface.h); CControlsDef::ToggleSneak is PDB +0x52, retail +0x4a (def layouts sit 4 below the
+ // PDB and the Controls vector is a 12-byte STLport vector: ToggleZTarget +0x48 .. FlourishNeedsAttackButtonHeld +0x4d).
+ // Shape: reading the def through the counted def pointer's inline operator->.
++#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISTOGGLESNEAK_DECL
+ #include "engine/CGamePlayerInterface.h"
+ 
+ class CControlsDef { public:                                    // retail layout
+@@ -23,7 +24,12 @@
+     bool GetToggleSneak() const;
+ };
+ 
+-bool CGamePlayerInterface_Methods::GetToggleSneak() const
++__forceinline bool CGamePlayerInterface_Methods::GetToggleSneak() const
+ {
+     return GetControlsDef()->ToggleSneak;
+-}
+\ No newline at end of file
++}
++
++bool CGamePlayerInterface::IsToggleSneak() const
++{
++    return ((CGamePlayerInterface_Methods*)this)->GetToggleSneak();
++}
+--- a/rebuild/src/compiled/00/44/CGamePlayerInterface_GetToggleExpressionShift_00445bb0.cpp
++++ b/rebuild/src/compiled/00/44/CGamePlayerInterface_GetToggleExpressionShift_00445bb0.cpp
+@@ -6,6 +6,7 @@
+ // (engine/CGamePlayerInterface.h); CControlsDef::ToggleExpressionShift is PDB +0x54, retail +0x4c (def layouts sit 4 below the
+ // PDB and the Controls vector is a 12-byte STLport vector: ToggleZTarget +0x48 .. FlourishNeedsAttackButtonHeld +0x4d).
+ // Shape: reading the def through the counted def pointer's inline operator->.
++#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISTOGGLEEXPRESSIONSHIFT_DECL
+ #include "engine/CGamePlayerInterface.h"
+ 
+ class CControlsDef { public:                                    // retail layout
+@@ -23,7 +24,12 @@
+     bool GetToggleExpressionShift() const;
+ };
+ 
+-bool CGamePlayerInterface_Methods::GetToggleExpressionShift() const
++__forceinline bool CGamePlayerInterface_Methods::GetToggleExpressionShift() const
+ {
+     return GetControlsDef()->ToggleExpressionShift;
+-}
+\ No newline at end of file
++}
++
++bool CGamePlayerInterface::IsToggleExpressionShift() const
++{
++    return ((CGamePlayerInterface_Methods*)this)->GetToggleExpressionShift();
++}
+--- a/rebuild/src/compiled/00/44/CGamePlayerInterface_GetFlourishNeedsAttackButtonHeld_00445bc0.cpp
++++ b/rebuild/src/compiled/00/44/CGamePlayerInterface_GetFlourishNeedsAttackButtonHeld_00445bc0.cpp
+@@ -6,6 +6,7 @@
+ // (engine/CGamePlayerInterface.h); CControlsDef::FlourishNeedsAttackButtonHeld is PDB +0x55, retail +0x4d (def layouts sit 4 below the
+ // PDB and the Controls vector is a 12-byte STLport vector: ToggleZTarget +0x48 .. FlourishNeedsAttackButtonHeld +0x4d).
+ // Shape: reading the def through the counted def pointer's inline operator->.
++#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_ISREQUIREATTACKBUTTONHELDFORFLOURISH_DECL
+ #include "engine/CGamePlayerInterface.h"
+ 
+ class CControlsDef { public:                                    // retail layout
+@@ -23,7 +24,12 @@
+     bool GetFlourishNeedsAttackButtonHeld() const;
+ };
+ 
+-bool CGamePlayerInterface_Methods::GetFlourishNeedsAttackButtonHeld() const
++__forceinline bool CGamePlayerInterface_Methods::GetFlourishNeedsAttackButtonHeld() const
+ {
+     return GetControlsDef()->FlourishNeedsAttackButtonHeld;
+-}
+\ No newline at end of file
++}
++
++bool CGamePlayerInterface::IsRequireAttackButtonHeldForFlourish() const
++{
++    return ((CGamePlayerInterface_Methods*)this)->GetFlourishNeedsAttackButtonHeld();
++}
+--- a/rebuild/src/compiled/00/44/CEngine_GetEditorAnimation_00449b40.cpp
++++ b/rebuild/src/compiled/00/44/CEngine_GetEditorAnimation_00449b40.cpp
+@@ -1,12 +1,21 @@
++#define FABLE_RETAIL_CPLAYERMANAGER_REMOVEPLAYERCHARACTER_DECL
++#define FABLE_RETAIL_CPLAYER_UNINITCHARACTER_DECL
+ #include "rebuild_abi.h"
++#include "engine/CPlayerManager.h"
++#include "engine/CPlayer.h"
+ // CSpellContainerList::AddChild @ 0x006a4dd0
+ // mov eax,[esp+4]; push eax; call h1; mov ecx,eax; call h2; ret 4
+ // Wrap the argument via a __cdecl factory, then pass the result (in ecx) to a __fastcall consumer.
+ struct CSpellNode;
+ extern "C" CSpellNode *FABLE_STDCALL FableSpellWrap_6a4dd0(void *arg);
+-extern "C" void FABLE_FASTCALL FableSpellConsume_6a4dd0_00487bd0(CSpellNode *node);
++
+ struct CSpellContainerList { void AddChild(void *arg); };
+-void CSpellContainerList::AddChild(void *arg)
++__forceinline void CSpellContainerList::AddChild(void *arg)
+ {
+-    FableSpellConsume_6a4dd0_00487bd0(FableSpellWrap_6a4dd0(arg));
+-}
+\ No newline at end of file
++    ((CPlayer*)(FableSpellWrap_6a4dd0(arg)))->UninitCharacter();
++}
++
++void CPlayerManager::RemovePlayerCharacter(long a1)
++{
++    ((CSpellContainerList*)this)->AddChild((void*)a1);
++}
+--- a/rebuild/src/compiled/00/44/CPlayerManager_GetMultiplayerColour_00449b60.cpp
++++ b/rebuild/src/compiled/00/44/CPlayerManager_GetMultiplayerColour_00449b60.cpp
+@@ -7,6 +7,8 @@
+ // B, G, R, A }, D3DCOLOR byte order); VC keeps 0 in dl and 0xFF in cl and orders the byte stores per arm.
+ // Layout: `this` is the engine header CPlayerManager (unused); the member function is declared on a header-derived
+ // view because the generated header is data-only.
++class CRGBColour;
++#define FABLE_RETAIL_CPLAYERMANAGER_GETMULTIPLAYERCOLOUR_DECL
+ #include "engine/CPlayerManager.h"
+ 
+ class CRGBColour {
+@@ -19,7 +21,7 @@
+     CRGBColour GetMultiplayerColour(long player) const;
+ };
+ 
+-CRGBColour CPlayerManager_Methods::GetMultiplayerColour(long player) const
++__forceinline CRGBColour CPlayerManager_Methods::GetMultiplayerColour(long player) const
+ {
+     switch (player) {
+     case 0: return CRGBColour(255, 0, 0, 255);
+@@ -28,4 +30,9 @@
+     case 3: return CRGBColour(0, 255, 0, 255);
+     }
+     return CRGBColour(255, 255, 255, 255);
+-}
+\ No newline at end of file
++}
++
++CRGBColour CPlayerManager::GetMultiplayerColour(long a1) const
++{
++    return ((CPlayerManager_Methods*)this)->GetMultiplayerColour(a1);
++}
+--- a/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_0045071a.cpp
++++ b/rebuild/src/compiled/00/45/LTextTreeWalkThrough_BuildTreeArray_0045071a.cpp
+@@ -1,3 +1,10 @@
++enum EWorldMapNameGraphic { EWorldMapNameGraphic_Force32 = 0x7fffffff };
++namespace std { template <class T1, class T2> struct pair; }
++namespace std { template <class T1> struct _Select1st; }
++namespace std { template <class T1> struct less; }
++namespace std { template <class T1> class allocator; }
++namespace std { template <class T1> struct _Rb_tree_node; }
++#include "stlport/fable_map.h"
+ #pragma optimize("s",on)
+ struct Node {
+     char pad0[8];
+@@ -11,7 +18,7 @@
+ 
+ extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+ 
+-void __fastcall LTextTreeWalkThrough_BuildTreeArray(CTree* self, void* edx, Node* node)
++__forceinline void __fastcall LTextTreeWalkThrough_BuildTreeArray(CTree* self, void* edx, Node* node)
+ {
+     (void)edx;
+     while (node != 0) {
+@@ -20,4 +27,9 @@
+         free(node);
+         node = nxt;
+     }
+-}
+\ No newline at end of file
++}
++
++template <> void std::_Rb_tree<EWorldMapNameGraphic,std::pair<EWorldMapNameGraphic const,unsigned long>,std::_Select1st<std::pair<EWorldMapNameGraphic const,unsigned long> >,std::less<EWorldMapNameGraphic>,std::allocator<std::pair<EWorldMapNameGraphic const,unsigned long> > >::_M_erase(std::_Rb_tree_node<std::pair<EWorldMapNameGraphic const,unsigned long> >* a1)
++{
++    LTextTreeWalkThrough_BuildTreeArray((CTree*)this, 0, (Node*)a1);
++}
+--- a/rebuild/src/compiled/00/45/std_map_T_0045336d_map_0045336d.cpp
++++ b/rebuild/src/compiled/00/45/std_map_T_0045336d_map_0045336d.cpp
+@@ -20,7 +20,8 @@
+ };
+ }
+ 
+-std::map_T_0045336d* std::map_T_0045336d::map()
++class CBlendedEffectsMap { public: CBlendedEffectsMap(); };
++__forceinline std::map_T_0045336d* std::map_T_0045336d::map()
+ {
+     char* p;
+     char* q;
+@@ -28,4 +29,9 @@
+     { char b; q = &b; }
+     _Rb_tree_00451835(p, q);
+     return (map_T_0045336d*)this;
+-}
+\ No newline at end of file
++}
++
++CBlendedEffectsMap::CBlendedEffectsMap()
++{
++    ((std::map_T_0045336d*)this)->map();
++}
+--- a/rebuild/src/compiled/00/45/std_map_T_004534a6_map_004534a6.cpp
++++ b/rebuild/src/compiled/00/45/std_map_T_004534a6_map_004534a6.cpp
+@@ -20,7 +20,8 @@
+ };
+ }
+ 
+-std::map_T_004534a6* std::map_T_004534a6::map()
++class CAttitudeEnabledMap { public: CAttitudeEnabledMap(); };
++__forceinline std::map_T_004534a6* std::map_T_004534a6::map()
+ {
+     char* p;
+     char* q;
+@@ -28,4 +29,9 @@
+     { char b; q = &b; }
+     _Rb_tree_004519d9(p, q);
+     return (map_T_004534a6*)this;
+-}
+\ No newline at end of file
++}
++
++CAttitudeEnabledMap::CAttitudeEnabledMap()
++{
++    ((std::map_T_004534a6*)this)->map();
++}
+--- a/rebuild/src/compiled/00/45/CVillagePeopleDef_Alloc_00453ae0.cpp
++++ b/rebuild/src/compiled/00/45/CVillagePeopleDef_Alloc_00453ae0.cpp
+@@ -9,12 +9,18 @@
+ // landed-trusted), null-checks the block and tail-jumps into the out-of-line default constructor
+ // (which returns `this`). The class is named from the constructor's manifest label when that label
+ // is unique. One of 12 bodies of this shape.
+-class CVillagePeopleDef { public:
++class CDefClassBase;
++class CVillagePeopleDef { public: static CDefClassBase* __fastcall Alloc(); public:
+     unsigned char _body[0xc4];       // sizeof(CVillagePeopleDef) = 0xc4
+     CVillagePeopleDef();                               // 0x004525B3
+ };
+ 
+-CVillagePeopleDef* CVillagePeopleDef_Alloc()
++__forceinline CVillagePeopleDef* CVillagePeopleDef_Alloc()
+ {
+     return new CVillagePeopleDef;
+-}
+\ No newline at end of file
++}
++
++CDefClassBase* __fastcall CVillagePeopleDef::Alloc()
++{
++    return (CDefClassBase*)(CVillagePeopleDef_Alloc());
++}
+--- a/rebuild/src/compiled/00/45/std_map_T_00454ad1_map_00454ad1.cpp
++++ b/rebuild/src/compiled/00/45/std_map_T_00454ad1_map_00454ad1.cpp
+@@ -20,7 +20,8 @@
+ };
+ }
+ 
+-std::map_T_00454ad1* std::map_T_00454ad1::map()
++class CConversationCameraMap { public: CConversationCameraMap(); };
++__forceinline std::map_T_00454ad1* std::map_T_00454ad1::map()
+ {
+     char* p;
+     char* q;
+@@ -28,4 +29,9 @@
+     { char b; q = &b; }
+     _Rb_tree_0045170f(p, q);
+     return (map_T_00454ad1*)this;
+-}
+\ No newline at end of file
++}
++
++CConversationCameraMap::CConversationCameraMap()
++{
++    ((std::map_T_00454ad1*)this)->map();
++}
+--- a/rebuild/src/compiled/00/45/std_map_T_00454aef_map_00454aef.cpp
++++ b/rebuild/src/compiled/00/45/std_map_T_00454aef_map_00454aef.cpp
+@@ -20,7 +20,8 @@
+ };
+ }
+ 
+-std::map_T_00454aef* std::map_T_00454aef::map()
++class CGameActionMap { public: CGameActionMap(); };
++__forceinline std::map_T_00454aef* std::map_T_00454aef::map()
+ {
+     char* p;
+     char* q;
+@@ -28,4 +29,9 @@
+     { char b; q = &b; }
+     _Rb_tree_004517bb(p, q);
+     return (map_T_00454aef*)this;
+-}
+\ No newline at end of file
++}
++
++CGameActionMap::CGameActionMap()
++{
++    ((std::map_T_00454aef*)this)->map();
++}
+--- a/rebuild/src/compiled/00/45/CSoundThemeDef_Alloc_0045c5ab.cpp
++++ b/rebuild/src/compiled/00/45/CSoundThemeDef_Alloc_0045c5ab.cpp
+@@ -9,12 +9,18 @@
+ // landed-trusted), null-checks the block and tail-jumps into the out-of-line default constructor
+ // (which returns `this`). The class is named from the constructor's manifest label when that label
+ // is unique. One of 12 bodies of this shape.
+-class CSoundThemeDef { public:
++class CDefClassBase;
++class CSoundThemeDef { public: static CDefClassBase* __fastcall Alloc(); public:
+     unsigned char _body[0x64];       // sizeof(CSoundThemeDef) = 0x64
+     CSoundThemeDef();                               // 0x00455EAC
+ };
+ 
+-CSoundThemeDef* CSoundThemeDef_Alloc()
++__forceinline CSoundThemeDef* CSoundThemeDef_Alloc()
+ {
+     return new CSoundThemeDef;
+-}
+\ No newline at end of file
++}
++
++CDefClassBase* __fastcall CSoundThemeDef::Alloc()
++{
++    return (CDefClassBase*)(CSoundThemeDef_Alloc());
++}
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesMultiStrikeDef_Alloc_0045f7a9.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesMultiStrikeDef_Alloc_0045f7a9.cpp
+@@ -9,12 +9,18 @@
+ // landed-trusted), null-checks the block and tail-jumps into the out-of-line default constructor
+ // (which returns `this`). The class is named from the constructor's manifest label when that label
+ // is unique. One of 12 bodies of this shape.
+-class CSpecialAbilitiesMultiStrikeDef { public:
++class CDefClassBase;
++class CSpecialAbilitiesMultiStrikeDef { public: static CDefClassBase* __fastcall Alloc(); public:
+     unsigned char _body[0x9c];       // sizeof(CSpecialAbilitiesMultiStrikeDef) = 0x9c
+     CSpecialAbilitiesMultiStrikeDef();                               // 0x00457178
+ };
+ 
+-CSpecialAbilitiesMultiStrikeDef* CSpecialAbilitiesMultiStrikeDef_Alloc()
++__forceinline CSpecialAbilitiesMultiStrikeDef* CSpecialAbilitiesMultiStrikeDef_Alloc()
+ {
+     return new CSpecialAbilitiesMultiStrikeDef;
+-}
+\ No newline at end of file
++}
++
++CDefClassBase* __fastcall CSpecialAbilitiesMultiStrikeDef::Alloc()
++{
++    return (CDefClassBase*)(CSpecialAbilitiesMultiStrikeDef_Alloc());
++}
+--- a/rebuild/src/compiled/00/46/CPersistContext_TransferBinary00463f3c_00463f3c.cpp
++++ b/rebuild/src/compiled/00/46/CPersistContext_TransferBinary00463f3c_00463f3c.cpp
+@@ -22,9 +22,9 @@
+ #include "engine/EWeaponClass.h"
+ template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);   // 0x00463F6A for T = EWeaponClass
+ template<> void __fastcall GFSerialiseVectorBinaryOut<EWeaponClass>(CDataOutputStream& stream, std::vector<EWeaponClass, std::allocator<EWeaponClass> >& value);   // declared, not defined: the object references the retail instance
+-void __fastcall GFSerialiseVectorBinaryIn_CRGBColour_00463f9c(CMemoryDataInputStream* stream, SValue* value);   // 0x00463F9C
++template <class T1> void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream&, std::vector< T1 ,std::allocator< T1 > >&);   // 0x00463F9C
+ 
+-class CPersistContext { public:
++class CPersistContext { public: template <class T1> void TransferVector(std::vector< T1 ,std::allocator< T1 > >&); public:
+     unsigned char _pad0[0x18];
+     long m_mode;                           // +0x18 (EMode: 2 = save)
+     unsigned char _pad1[8];
+@@ -34,15 +34,20 @@
+     void TransferBinary_00463f3c(SValue* value);
+ };
+ 
+-void CPersistContext::TransferBinary_00463f3c(SValue* value)
++__forceinline void CPersistContext::TransferBinary_00463f3c(SValue* value)
+ {
+     CheckCRC("");
+     switch (m_mode) {
+     case 2:                                // load: the stream at +0x24
+-        GFSerialiseVectorBinaryIn_CRGBColour_00463f9c(m_pLoadStream, value);
++        GFSerialiseVectorBinaryIn< EWeaponClass >(*(CMemoryDataInputStream*)m_pLoadStream, *(std::vector<EWeaponClass,std::allocator<EWeaponClass> >*)value);
+         break;
+     default:                               // save: the stream at +0x28
+         GFSerialiseVectorBinaryOut<EWeaponClass>(*m_pSaveStream, *reinterpret_cast<std::vector<EWeaponClass>*>(value));
+         break;
+     }
+-}
+\ No newline at end of file
++}
++
++template <> void CPersistContext::TransferVector< EWeaponClass >(std::vector<EWeaponClass,std::allocator<EWeaponClass> >& a1)
++{
++    ((CPersistContext*)this)->TransferBinary_00463f3c((SValue*)&a1);
++}
+--- a/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_0046bd11.cpp
++++ b/rebuild/src/compiled/00/46/global_Fillnunsignedlongunsignedintunsignedlong_0046bd11.cpp
+@@ -6,10 +6,17 @@
+ #pragma optimize("s",on)
+ struct V12 { unsigned long a, b, c; };
+ 
+-V12* __fastcall Fill_n(V12* dest, unsigned int count, const V12* val)
++class CMusicSetEntry;
++namespace std { template <class T1, class T2, class T3> T1 __fastcall uninitialized_fill_n(T1, T2, T3 const&); }
++__forceinline V12* __fastcall Fill_n(V12* dest, unsigned int count, const V12* val)
+ {
+     for (; count > 0; --count, ++dest)
+         if (dest)
+             *dest = *val;
+     return dest;
+-}
+\ No newline at end of file
++}
++
++template <> CMusicSetEntry* __fastcall std::uninitialized_fill_n< CMusicSetEntry*,unsigned int,CMusicSetEntry >(CMusicSetEntry* a1, unsigned int a2, CMusicSetEntry const& a3)
++{
++    return (CMusicSetEntry*)(Fill_n((V12*)a1, a2, (V12 const*)&a3));
++}
+--- a/rebuild/src/compiled/00/46/CPersistContext_TransferBinary0046ca94_0046ca94.cpp
++++ b/rebuild/src/compiled/00/46/CPersistContext_TransferBinary0046ca94_0046ca94.cpp
+@@ -22,9 +22,9 @@
+ #include "engine/EActionRegisteredType.h"
+ template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);   // 0x0046CAC2 for T = EActionRegisteredType
+ template<> void __fastcall GFSerialiseVectorBinaryOut<EActionRegisteredType>(CDataOutputStream& stream, std::vector<EActionRegisteredType, std::allocator<EActionRegisteredType> >& value);   // declared, not defined: the object references the retail instance
+-void __fastcall GFSerialiseVectorBinaryIn_CRGBColour_0046caf4(CMemoryDataInputStream* stream, SValue* value);   // 0x0046CAF4
++template <class T1> void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream&, std::vector< T1 ,std::allocator< T1 > >&);   // 0x0046CAF4
+ 
+-class CPersistContext { public:
++class CPersistContext { public: template <class T1> void Transfer(T1 &); public:
+     unsigned char _pad0[0x18];
+     long m_mode;                           // +0x18 (EMode: 2 = save)
+     unsigned char _pad1[8];
+@@ -34,15 +34,20 @@
+     void TransferBinary_0046ca94(SValue* value);
+ };
+ 
+-void CPersistContext::TransferBinary_0046ca94(SValue* value)
++__forceinline void CPersistContext::TransferBinary_0046ca94(SValue* value)
+ {
+     CheckCRC("");
+     switch (m_mode) {
+     case 2:                                // load: the stream at +0x24
+-        GFSerialiseVectorBinaryIn_CRGBColour_0046caf4(m_pLoadStream, value);
++        GFSerialiseVectorBinaryIn< EActionRegisteredType >(*(CMemoryDataInputStream*)m_pLoadStream, *(std::vector<EActionRegisteredType,std::allocator<EActionRegisteredType> >*)value);
+         break;
+     default:                               // save: the stream at +0x28
+         GFSerialiseVectorBinaryOut<EActionRegisteredType>(*m_pSaveStream, *reinterpret_cast<std::vector<EActionRegisteredType>*>(value));
+         break;
+     }
+-}
+\ No newline at end of file
++}
++
++template <> void CPersistContext::Transfer< std::vector<EActionRegisteredType,std::allocator<EActionRegisteredType> > >(std::vector<EActionRegisteredType,std::allocator<EActionRegisteredType> >& a1)
++{
++    ((CPersistContext*)this)->TransferBinary_0046ca94((SValue*)&a1);
++}
+--- a/rebuild/src/compiled/00/47/global_UninitFillNCElement72004787f600478ebc_00478ebc.cpp
++++ b/rebuild/src/compiled/00/47/global_UninitFillNCElement72004787f600478ebc_00478ebc.cpp
+@@ -11,16 +11,22 @@
+ // constructor @ 0x004787F6 and returns the advanced destination. `ret 4` pops the value
+ // reference. The element type is named from the copy constructor's label when
+ // unique. One of 26 bodies.
++#define FABLE_RETAIL_CABILITYTRACKLEVELDEF_CABILITYTRACKLEVELDEF_DECL
+ #include <new>
++#include "engine/CAbilityTrackLevelDef.h"
+ 
+-struct CElement72_004787f6 {
+-    unsigned char _body[0x48];
+-    CElement72_004787f6(const CElement72_004787f6& other);           // 0x004787F6
+-};
+ 
+-CElement72_004787f6* __fastcall UninitFillN_CElement72_004787f6_00478ebc(CElement72_004787f6* first, unsigned long count, const CElement72_004787f6& value)
++
++class CAbilityTrackLevelDef;
++namespace std { template <class T1, class T2, class T3> T1 __fastcall uninitialized_fill_n(T1, T2, T3 const&); }
++__forceinline CAbilityTrackLevelDef* __fastcall UninitFillN_CElement72_004787f6_00478ebc(CAbilityTrackLevelDef* first, unsigned long count, const CAbilityTrackLevelDef& value)
+ {
+     for (; 0 < count; --count, ++first)
+-        new (first) CElement72_004787f6(value);
++        new (first) CAbilityTrackLevelDef((CAbilityTrackLevelDef const&)value);
+     return first;
+-}
+\ No newline at end of file
++}
++
++template <> CAbilityTrackLevelDef* __fastcall std::uninitialized_fill_n< CAbilityTrackLevelDef*,unsigned int,CAbilityTrackLevelDef >(CAbilityTrackLevelDef* a1, unsigned int a2, CAbilityTrackLevelDef const& a3)
++{
++    return (CAbilityTrackLevelDef*)(UninitFillN_CElement72_004787f6_00478ebc((CAbilityTrackLevelDef*)a1, (unsigned long)a2, (CAbilityTrackLevelDef const&)a3));
++}
+--- a/rebuild/src/compiled/00/47/global_UninitFillNCEngineLocalDetailLayerDef00479c94_00479c94.cpp
++++ b/rebuild/src/compiled/00/47/global_UninitFillNCEngineLocalDetailLayerDef00479c94_00479c94.cpp
+@@ -18,9 +18,15 @@
+     CEngineLocalDetailLayerDef(const CEngineLocalDetailLayerDef& other);           // 0x004773F1
+ };
+ 
+-CEngineLocalDetailLayerDef* __fastcall UninitFillN_CEngineLocalDetailLayerDef_00479c94(CEngineLocalDetailLayerDef* first, unsigned long count, const CEngineLocalDetailLayerDef& value)
++namespace std { template <class T1, class T2, class T3> T1 __fastcall uninitialized_fill_n(T1, T2, T3 const&); }
++__forceinline CEngineLocalDetailLayerDef* __fastcall UninitFillN_CEngineLocalDetailLayerDef_00479c94(CEngineLocalDetailLayerDef* first, unsigned long count, const CEngineLocalDetailLayerDef& value)
+ {
+     for (; 0 < count; --count, ++first)
+         new (first) CEngineLocalDetailLayerDef(value);
+     return first;
+-}
+\ No newline at end of file
++}
++
++template <> CEngineLocalDetailLayerDef* __fastcall std::uninitialized_fill_n< CEngineLocalDetailLayerDef*,unsigned int,CEngineLocalDetailLayerDef >(CEngineLocalDetailLayerDef* a1, unsigned int a2, CEngineLocalDetailLayerDef const& a3)
++{
++    return UninitFillN_CEngineLocalDetailLayerDef_00479c94(a1, (unsigned long)a2, a3);
++}
+--- a/rebuild/src/compiled/00/48/CPlayer_GetFreeCamera_00487180.cpp
++++ b/rebuild/src/compiled/00/48/CPlayer_GetFreeCamera_00487180.cpp
+@@ -13,6 +13,8 @@
+ // RHSet +0xc = CRightHandedSet {Up +0, Forward +0xc}).
+ // Shape: C3DVector inline operators `(cur - old) * t + old`, the landed inline fast Normalise (as the landed
+ // CTCAssassinRush::SetupFacingDirection 0x007A6E20), the camera built straight into the hidden result.
++class CCamera;
++#define FABLE_RETAIL_CPLAYER_GETFREECAMERA_DECL
+ #include "fable_compiler.h"
+ #include "engine/CPlayer.h"
+ extern unsigned long GFastOneOverSqrtTable[128];   // 0x013CE558
+@@ -55,7 +57,7 @@
+     CCamera GetFreeCamera(float t) const;
+ };
+ 
+-CCamera CPlayer_Methods::GetFreeCamera(float t) const
++__forceinline CCamera CPlayer_Methods::GetFreeCamera(float t) const
+ {
+     C3DVector position = (FreeCam().WorldPosition - OldCam().WorldPosition) * t + OldCam().WorldPosition;
+     C3DVector forward = (FreeCam().RHSet.Forward - OldCam().RHSet.Forward) * t + OldCam().RHSet.Forward;
+@@ -63,4 +65,9 @@
+     C3DVector up = (FreeCam().RHSet.Up - OldCam().RHSet.Up) * t + OldCam().RHSet.Up;
+     up.Normalise();
+     return CCamera(position, forward, up, FreeCam().GetFOV(), 0.0f);
+-}
+\ No newline at end of file
++}
++
++CCamera CPlayer::GetFreeCamera(float a1) const
++{
++    return ((CPlayer_Methods*)this)->GetFreeCamera(a1);
++}
+--- a/rebuild/src/compiled/00/48/CPlayer_InitPlayerGui_00487fb0.cpp
++++ b/rebuild/src/compiled/00/48/CPlayer_InitPlayerGui_00487fb0.cpp
+@@ -10,6 +10,7 @@
+ // the null result passed as 0 (`xor eax,eax` arm). The player interface and the graphic bank are assigned to locals
+ // inside the argument list: retail loads bank/manager/interface into edi/ecx/ebx (ebx pushed in the arm) after the
+ // null test and before the pushes; locals declared before `new` load before the call, plain arguments interleave.
++#define FABLE_RETAIL_CPLAYER_INITPLAYERGUI_DECL
+ #include "engine/CPlayer.h"
+ 
+ class CGraphicDataBank;
+@@ -46,7 +47,7 @@
+     void InitPlayerGui();
+ };
+ 
+-void CPlayer_Methods::InitPlayerGui()
++__forceinline void CPlayer_Methods::InitPlayerGui()
+ {
+     long number = Number;
+     if (number == PlayerManager->GetMainPlayerNumber()) {
+@@ -56,4 +57,9 @@
+                                          *(bank = reinterpret_cast<CMainGameComponentBank*>(Component)->GraphicDataBank)));
+         CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Open();
+     }
+-}
+\ No newline at end of file
++}
++
++void CPlayer::InitPlayerGui()
++{
++    ((CPlayer_Methods*)this)->InitPlayerGui();
++}
+--- a/rebuild/src/compiled/00/49/global_DrawGetSeaLevel_0049b990.cpp
++++ b/rebuild/src/compiled/00/49/global_DrawGetSeaLevel_0049b990.cpp
+@@ -1,4 +1,11 @@
+-double __fastcall DrawGetSeaLevel(const unsigned char* self)
++#define FABLE_RETAIL_CFRAMERATESMOOTHER_GETSMOOTHEDTIME_DECL
++#include "engine/CFrameRateSmoother.h"
++__forceinline double __fastcall DrawGetSeaLevel(const unsigned char* self)
+ {
+     return *reinterpret_cast<const double*>(self + 40);
+-}
+\ No newline at end of file
++}
++
++double CFrameRateSmoother::GetSmoothedTime() const
++{
++    return DrawGetSeaLevel((unsigned char const*)this);
++}
+--- a/rebuild/src/compiled/00/49/CGameJoystickManager_SetMainPlayerJoystickDeviceNumber_0049bb30.cpp
++++ b/rebuild/src/compiled/00/49/CGameJoystickManager_SetMainPlayerJoystickDeviceNumber_0049bb30.cpp
+@@ -1,8 +1,14 @@
+ // Leaf: ?CGameJoystickManager_SetMainPlayerJoystickDeviceNumber@@YIXPAVCGameJoystickManager@@PAXH@Z
+ 
++#define FABLE_RETAIL_CGAMEJOYSTICKMANAGER_SETMAINPLAYERJOYSTICKDEVICENUMBER_DECL
+ #include "engine/CGameJoystickManager.h"  // retyped onto the PDB layout; byte parity re-verified
+-void __fastcall CGameJoystickManager_SetMainPlayerJoystickDeviceNumber(CGameJoystickManager *manager, void * /*edx*/, int deviceNumber)
++__forceinline void __fastcall CGameJoystickManager_SetMainPlayerJoystickDeviceNumber(CGameJoystickManager *manager, void * /*edx*/, int deviceNumber)
+ {
+     manager->MainPlayerJoystickDeviceNumber = deviceNumber;
+     manager->MainPlayerJoystickDeviceNumberSet = true;
+-}
+\ No newline at end of file
++}
++
++void CGameJoystickManager::SetMainPlayerJoystickDeviceNumber(long a1)
++{
++    CGameJoystickManager_SetMainPlayerJoystickDeviceNumber((CGameJoystickManager*)this, 0, (int)a1);
++}
+--- a/rebuild/src/compiled/00/49/CWorld_IsDiskSpaceForSaveGame_0049d4b0.cpp
++++ b/rebuild/src/compiled/00/49/CWorld_IsDiskSpaceForSaveGame_0049d4b0.cpp
+@@ -12,7 +12,9 @@
+ // Lane feedback: the directory is an unnamed temporary (`mov ecx,eax` straight from the by-value return) and
+ // the getter is __stdcall; a named local re-derives the address and a __cdecl call adds
+ // `add esp,4`. RELOCATION_MATCH.
++#define FABLE_RETAIL_CWORLD_ISDISKSPACEFORSAVEGAME_DECL
+ #include <stddef.h>
++#include "engine/CWorld.h"
+ 
+ class CWideString { public:
+     void* PStringData;       // +0x00
+@@ -34,9 +36,14 @@
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+ //   0x00999AB0 ?IsRoomForFile@CAFile@@SI_NJABVCWideString@@@Z (was ?IsRoomForFile@@YI_NJPBG@Z)
+ class CAFile { public: static bool __fastcall IsRoomForFile(long, CWideString const&); };
+-bool CWorld_Methods::IsDiskSpaceForSaveGame()
++__forceinline bool CWorld_Methods::IsDiskSpaceForSaveGame()
+ {
+     // Is there room for a 600 KiB save in the profile's save directory? The directory string is
+     // a temporary that lives until the full expression ends (destroyed after the space check).
+     return CAFile::IsRoomForFile(SAVE_GAME_RESERVED_BYTES, *reinterpret_cast<CWideString const*>(GFGetSaveGameDirectoryName().GetText()));
+-}
+\ No newline at end of file
++}
++
++bool CWorld::IsDiskSpaceForSaveGame() const
++{
++    return ((CWorld_Methods*)this)->IsDiskSpaceForSaveGame();
++}
+--- a/rebuild/src/compiled/00/49/CWorld_GetChecksum_0049e200.cpp
++++ b/rebuild/src/compiled/00/49/CWorld_GetChecksum_0049e200.cpp
+@@ -6,6 +6,7 @@
+ // Retail bytes:  mov ecx,[ecx+50h] ; call CThingManager::GetNonLocalThingChecksum ; mov ecx,[013B89BCh] ; add eax,ecx ; ret
+ // engine/CWorld.h (PDB): +0x50 scoped_ptr<CThingManager> PThingManager. The world checksum is the
+ // thing manager's non-local-thing checksum plus a global salt in .data (0x013B89BC).
++#define FABLE_RETAIL_CWORLD_GETCHECKSUM_DECL
+ #include "engine/CWorld.h"
+ 
+ extern unsigned long g_WorldChecksumSalt;   // 0x013B89BC (.data; name from use)
+@@ -21,10 +22,15 @@
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+ //   0x0051E530 ?GetNonLocalThingChecksum@CThingManager@@QBEKXZ (was ?GetNonLocalThingChecksum@CThingManagerCalls@@QAEKXZ)
+ class CThingManager { public: unsigned long GetNonLocalThingChecksum() const; };
+-unsigned long CWorld_Methods::GetChecksum()
++__forceinline unsigned long CWorld_Methods::GetChecksum()
+ {
+     // Two named locals: a one-expression sum folds the salt into `add eax,[salt]` (15 bytes).
+     unsigned long checksum = reinterpret_cast<const CThingManager*>(reinterpret_cast<CThingManagerCalls*>(this->PThingManager_ptr))->GetNonLocalThingChecksum();
+     unsigned long salt = g_WorldChecksumSalt;
+     return checksum + salt;
+-}
+\ No newline at end of file
++}
++
++unsigned long CWorld::GetChecksum() const
++{
++    return ((CWorld_Methods*)this)->GetChecksum();
++}
+--- a/rebuild/src/compiled/00/4a/CWorld_ClearRegisteredQuests_004a08d0.cpp
++++ b/rebuild/src/compiled/00/4a/CWorld_ClearRegisteredQuests_004a08d0.cpp
+@@ -27,8 +27,10 @@
+ #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+ #define FABLE_RETAIL_STLP_COPY_NOINLINE
+ #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_CWORLD_CLEARREGISTEREDQUESTS_DECL
+ #include "stlport/fable_containers.h"
+ #include "engine/CArray.h"
++#include "engine/CWorld.h"
+ class CCharString { public:
+     void* PStringData;
+ };
+@@ -69,9 +71,14 @@
+     void ClearRegisteredQuests();
+ };
+ 
+-void CWorld_RetailLayout::ClearRegisteredQuests()
++__forceinline void CWorld_RetailLayout::ClearRegisteredQuests()
+ {
+     RegisteredQuests.clear();
+     InitialActiveQuests.clear();
+     ActiveTestQuests.clear();
+-}
+\ No newline at end of file
++}
++
++void CWorld::ClearRegisteredQuests()
++{
++    ((CWorld_RetailLayout*)this)->ClearRegisteredQuests();
++}
+--- a/rebuild/src/compiled/00/4a/global_ListNodeAllocateSelfLinked_004ab470.cpp
++++ b/rebuild/src/compiled/00/4a/global_ListNodeAllocateSelfLinked_004ab470.cpp
+@@ -1,3 +1,10 @@
+ #include <stdlib.h>
+ struct ListSentinel_004ab470 { ListSentinel_004ab470* next; ListSentinel_004ab470* previous; unsigned long reserved; };
+-void** __fastcall ListNode_AllocateSelfLinked(void** owner, void* unusedRegister, void* unusedStack) { (void)unusedRegister; (void)unusedStack; *owner = 0; ListSentinel_004ab470* node = (ListSentinel_004ab470*)malloc(0x0c); node->next = node; node->previous = node; *owner = node; return owner; }
+\ No newline at end of file
++struct SAllocator;
++class CLevitatedItemList { public: CLevitatedItemList(SAllocator const&); };
++__forceinline void** __fastcall ListNode_AllocateSelfLinked(void** owner, void* unusedRegister, void* unusedStack) { (void)unusedRegister; (void)unusedStack; *owner = 0; ListSentinel_004ab470* node = (ListSentinel_004ab470*)malloc(0x0c); node->next = node; node->previous = node; *owner = node; return owner; }
++
++CLevitatedItemList::CLevitatedItemList(SAllocator const& a1)
++{
++    ListNode_AllocateSelfLinked((void**)this, 0, (void*)&a1);
++}
+--- a/rebuild/src/compiled/00/4a/CNetworkClient_Update_004ae9d0.cpp
++++ b/rebuild/src/compiled/00/4a/CNetworkClient_Update_004ae9d0.cpp
+@@ -1,12 +1,18 @@
+ // CNetworkClient::Update @ 0x004ae9d0  (__fastcall, ret 0xc)
+ // Leaf: ?CNetworkClient_Update@@YIXPAUCNetworkClient@@PAXHHH@Z
+ 
++#define FABLE_RETAIL_CNETWORKCLIENT_UPDATE_DECL
+ #include "engine/CNetworkClient.h"  // retyped onto the PDB layout; byte parity re-verified
+-void __fastcall CNetworkClient_Update(CNetworkClient *client, void * /*edx*/, int a, int b, int c)
++__forceinline void __fastcall CNetworkClient_Update(CNetworkClient *client, void * /*edx*/, int a, int b, int c)
+ {
+     if (client->LocalGame) {
+         client->LocalFrame = a;
+         client->Checksum1 = b;
+         client->Checksum2 = c;
+     }
+-}
+\ No newline at end of file
++}
++
++void CNetworkClient::Update(long a1, unsigned long a2, unsigned long a3)
++{
++    CNetworkClient_Update((CNetworkClient*)this, 0, (int)a1, (int)a2, (int)a3);
++}
+--- a/rebuild/src/compiled/00/4b/CQuestManager_GetActiveExclusiveQuestName_004b0540.cpp
++++ b/rebuild/src/compiled/00/4b/CQuestManager_GetActiveExclusiveQuestName_004b0540.cpp
+@@ -5,6 +5,8 @@
+ class CBaseObject;
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CQUESTMANAGER_GETACTIVEEXCLUSIVEQUESTNAME_DECL
++#define FABLE_RETAIL_CTCQUESTCARD_ISEXCLUSIVE_DECL
+ #include "engine/CIntelligentPointer.h"
+ class CCharString;
+ 
+@@ -21,6 +23,8 @@
+ //   so the call binds the established ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@...@@QBE spelling at 0x004365B0.
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CVectorMap.h"
++#include "engine/CQuestManager.h"
++#include "engine/CTCQuestCard.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > Sub;
+ 
+ struct QData {
+@@ -41,10 +45,9 @@
+     TNode*           treehdr; // +0x5c
+ };
+ 
+-extern bool __fastcall SubCheck(SubNode* self);      // 0x251d60
+ extern CCharString g_defaultQuestName;               // object @ 0x13bd804
+ 
+-CCharString* __fastcall CQuestManager_GetActiveExclusiveQuestName(QManager* self)
++__forceinline CCharString* __fastcall CQuestManager_GetActiveExclusiveQuestName(QManager* self)
+ {
+     union { ETCInterfaceType scratch; SubNode* found; } u; // single local (the push ecx slot)
+     TNode* node = *(TNode**)self->treehdr;
+@@ -63,7 +66,7 @@
+                     found = (SubNode*)r->second;
+                 }
+                 if (found) {
+-                    if (SubCheck(found))
++                    if (((CTCQuestCard*)found)->IsExclusive())
+                         return (CCharString*)&found->name;
+                 }
+             }
+@@ -71,4 +74,9 @@
+         } while (node != self->treehdr);
+     }
+     return &g_defaultQuestName;
+-}
+\ No newline at end of file
++}
++
++CCharString const& CQuestManager::GetActiveExclusiveQuestName() const
++{
++    return *(CCharString const*)(CQuestManager_GetActiveExclusiveQuestName((QManager*)this));
++}
+--- a/rebuild/src/compiled/00/4b/CManager_RemoveThingActionParam_004b14f0.cpp
++++ b/rebuild/src/compiled/00/4b/CManager_RemoveThingActionParam_004b14f0.cpp
+@@ -9,7 +9,10 @@
+ // Shape: the search is an inline Find that RETURNS the stop node (`while (it != end && it->uid != uid)`), so the caller's `== end`
+ //   compare is emitted after both loop exits (`cmp eax,ecx`, the end node kept in ecx); push_back = insert(end(), x) with the iterator
+ //   a 4-byte class with a user copy constructor built in its argument slot (`push ecx ; mov eax,esp ; mov [eax],ecx`).
++class CCharString;
++#define FABLE_RETAIL_CQUESTMANAGER_ADDFEATCARD_DECL
+ #include "fable_compiler.h"
++#include "engine/CQuestManager.h"
+ class CCharString { public:
+     void* m_pStringData;
+     CCharString();                                 // 0x0099E4B0
+@@ -52,7 +55,7 @@
+     bool          m_paramsChanged;                 // +0x8f
+     void RemoveThingActionParam(long thingUID, const CCharString& name, const CCharString& value);
+ };
+-void CManager::RemoveThingActionParam(long thingUID, const CCharString& name, const CCharString& value)
++__forceinline void CManager::RemoveThingActionParam(long thingUID, const CCharString& name, const CCharString& value)
+ {
+     if (m_params.Find(thingUID) == m_params._M_node) {
+         SThingActionParam param;
+@@ -63,4 +66,9 @@
+         m_params.push_back(param);
+         m_paramsChanged = true;
+     }
+-}
+\ No newline at end of file
++}
++
++void CQuestManager::AddFeatCard(long a1, CCharString const& a2, CCharString const& a3)
++{
++    ((CManager*)this)->RemoveThingActionParam(a1, a2, a3);
++}
+--- a/rebuild/src/compiled/00/4c/CGuiControlTreePane_SortTreeRecursively_004c3550.cpp
++++ b/rebuild/src/compiled/00/4c/CGuiControlTreePane_SortTreeRecursively_004c3550.cpp
+@@ -30,7 +30,8 @@
+ 
+ extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+ 
+-void FABLE_FASTCALL dtor_004c3550(TreeList* thisptr)
++class CComponentListObject { public: ~CComponentListObject(); };
++__forceinline void FABLE_FASTCALL dtor_004c3550(TreeList* thisptr)
+ {
+     TreeNode* head = thisptr->head;   // mov eax,[edi]
+     TreeNode* cur = head->next;       // mov esi,[eax]
+@@ -49,4 +50,9 @@
+     {
+         free(h);    // push edi / call
+     }
+-}
+\ No newline at end of file
++}
++
++CComponentListObject::~CComponentListObject()
++{
++    dtor_004c3550((TreeList*)this);
++}
+--- a/rebuild/src/compiled/00/4c/CThing_SetAsGameStatePersisted_004c7770.cpp
++++ b/rebuild/src/compiled/00/4c/CThing_SetAsGameStatePersisted_004c7770.cpp
+@@ -1,12 +1,17 @@
+ // CThing::SetAsGameStatePersisted  0x004c7770
+ // Sets bit 3 (0x08) of the byte bitfield at this+0x91 from a bool param.
+-class CThing { public:
++class CThing { public: void SetAsActivated(bool); public:
+     char pad[0x91];
+     unsigned char flags;   // +0x91
+ };
+ 
+-void __fastcall SetAsGameStatePersisted(CThing* self, void* /*edx*/, bool persisted)
++__forceinline void __fastcall SetAsGameStatePersisted(CThing* self, void* /*edx*/, bool persisted)
+ {
+     unsigned char v = (unsigned char)((unsigned char)persisted << 3);
+     self->flags ^= ((v ^ self->flags) & 0x08);
+-}
+\ No newline at end of file
++}
++
++void CThing::SetAsActivated(bool a1)
++{
++    SetAsGameStatePersisted((CThing*)this, 0, a1);
++}
+--- a/rebuild/src/compiled/00/4d/CTCPhysicsNavigator_Alloc_004d29e1.cpp
++++ b/rebuild/src/compiled/00/4d/CTCPhysicsNavigator_Alloc_004d29e1.cpp
+@@ -11,12 +11,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
+-struct CTCPhysicsNavigator {
++class CTCBase;
++struct CTCPhysicsNavigator { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0xb0];       // sizeof(CTCPhysicsNavigator) = 0xb0
+     CTCPhysicsNavigator(CThing* owner);                   // 0x007266C0
+ };
+ 
+-CTCPhysicsNavigator* __fastcall CTCPhysicsNavigator_Alloc(CThing* owner)
++__forceinline CTCPhysicsNavigator* __fastcall CTCPhysicsNavigator_Alloc(CThing* owner)
+ {
+     return new CTCPhysicsNavigator(owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCPhysicsNavigator::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCPhysicsNavigator_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CTCQuestCard_Alloc_004d2e44.cpp
++++ b/rebuild/src/compiled/00/4d/CTCQuestCard_Alloc_004d2e44.cpp
+@@ -11,12 +11,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
+-class CTCQuestCard { public:
++class CTCBase;
++class CTCQuestCard { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0x34];       // sizeof(CTCQuestCard) = 0x34
+     CTCQuestCard(CThing* owner);                   // 0x007026A0
+ };
+ 
+-CTCQuestCard* __fastcall CTCQuestCard_Alloc(CThing* owner)
++__forceinline CTCQuestCard* __fastcall CTCQuestCard_Alloc(CThing* owner)
+ {
+     return new CTCQuestCard(owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCQuestCard::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCQuestCard_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CTCInventoryTrade_Alloc_004d3075.cpp
++++ b/rebuild/src/compiled/00/4d/CTCInventoryTrade_Alloc_004d3075.cpp
+@@ -11,12 +11,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
+-class CTCInventoryTrade { public:
++class CTCBase;
++class CTCInventoryTrade { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0x230];       // sizeof(CTCInventoryTrade) = 0x230
+     CTCInventoryTrade(CThing* owner);                   // 0x0059EB0C
+ };
+ 
+-CTCInventoryTrade* __fastcall CTCInventoryTrade_Alloc(CThing* owner)
++__forceinline CTCInventoryTrade* __fastcall CTCInventoryTrade_Alloc(CThing* owner)
+ {
+     return new CTCInventoryTrade(owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCInventoryTrade::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCInventoryTrade_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CTCTrophy_Alloc_004d36ce.cpp
++++ b/rebuild/src/compiled/00/4d/CTCTrophy_Alloc_004d36ce.cpp
+@@ -11,12 +11,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
+-class CTCTrophy { public:
++class CTCBase;
++class CTCTrophy { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0x4c];       // sizeof(CTCTrophy) = 0x4c
+     CTCTrophy(CThing* owner);                   // 0x006DDAE0
+ };
+ 
+-CTCTrophy* __fastcall CTCTrophy_Alloc(CThing* owner)
++__forceinline CTCTrophy* __fastcall CTCTrophy_Alloc(CThing* owner)
+ {
+     return new CTCTrophy(owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCTrophy::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCTrophy_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CTCContainerRewardHero_Alloc_004d37c6.cpp
++++ b/rebuild/src/compiled/00/4d/CTCContainerRewardHero_Alloc_004d37c6.cpp
+@@ -11,12 +11,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
+-class CTCContainerRewardHero { public:
++class CTCBase;
++class CTCContainerRewardHero { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0x1c];       // sizeof(CTCContainerRewardHero) = 0x1c
+-    CTCContainerRewardHero(CThing* owner);                   // 0x0074E6B0
++    CTCContainerRewardHero(CThing&);                   // 0x0074E6B0
+ };
+ 
+-CTCContainerRewardHero* __fastcall CTCContainerRewardHero_Alloc(CThing* owner)
++__forceinline CTCContainerRewardHero* __fastcall CTCContainerRewardHero_Alloc(CThing* owner)
+ {
+-    return new CTCContainerRewardHero(owner);
+-}
+\ No newline at end of file
++    return new CTCContainerRewardHero(*(CThing*)owner);
++}
++
++CTCBase* __fastcall CTCContainerRewardHero::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCContainerRewardHero_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CTCEmoteIcon_Alloc_004d3c61.cpp
++++ b/rebuild/src/compiled/00/4d/CTCEmoteIcon_Alloc_004d3c61.cpp
+@@ -11,12 +11,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
+-class CTCEmoteIcon { public:
++class CTCBase;
++class CTCEmoteIcon { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0x30];       // sizeof(CTCEmoteIcon) = 0x30
+     CTCEmoteIcon(CThing* owner);                   // 0x0071AFE0
+ };
+ 
+-CTCEmoteIcon* __fastcall CTCEmoteIcon_Alloc(CThing* owner)
++__forceinline CTCEmoteIcon* __fastcall CTCEmoteIcon_Alloc(CThing* owner)
+ {
+     return new CTCEmoteIcon(owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCEmoteIcon::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCEmoteIcon_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CTCWeapon_Alloc_004d3c91.cpp
++++ b/rebuild/src/compiled/00/4d/CTCWeapon_Alloc_004d3c91.cpp
+@@ -11,12 +11,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
+-class CTCWeapon { public:
++class CTCBase;
++class CTCWeapon { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0x28];       // sizeof(CTCWeapon) = 0x28
+     CTCWeapon(CThing* owner);                   // 0x005DA6A0
+ };
+ 
+-CTCWeapon* __fastcall CTCWeapon_Alloc(CThing* owner)
++__forceinline CTCWeapon* __fastcall CTCWeapon_Alloc(CThing* owner)
+ {
+     return new CTCWeapon(owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCWeapon::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCWeapon_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/NGraphicAppearanceCTCGraphicAppearanceAnimatedMesh_Alloc_004d43f8.cpp
++++ b/rebuild/src/compiled/00/4d/NGraphicAppearanceCTCGraphicAppearanceAnimatedMesh_Alloc_004d43f8.cpp
+@@ -1,3 +1,5 @@
++#define FABLE_RETAIL_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCEANIMATEDMESH_ALLOC_DECL
++#include "engine/NGraphicAppearance_CTCGraphicAppearanceAnimatedMesh.h"
+ #pragma optimize("s",on)
+ // NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh::Alloc(CThing&) -- factory: new CTCGraphicAppearanceAnimatedMesh(owner)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D43F8, oracle length 29 bytes.
+@@ -11,12 +13,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
++class CTCBase;
+ struct CTCGraphicAppearanceAnimatedMesh {
+     unsigned char _body[0x14];       // sizeof(CTCGraphicAppearanceAnimatedMesh) = 0x14
+     CTCGraphicAppearanceAnimatedMesh(CThing* owner);                   // 0x0077B250
+ };
+ 
+-CTCGraphicAppearanceAnimatedMesh* __fastcall CTCGraphicAppearanceAnimatedMesh_Alloc(CThing* owner)
++__forceinline CTCGraphicAppearanceAnimatedMesh* __fastcall CTCGraphicAppearanceAnimatedMesh_Alloc(CThing* owner)
+ {
+     return new CTCGraphicAppearanceAnimatedMesh(owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCGraphicAppearanceAnimatedMesh_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/NGraphicAppearanceCTCGraphicAppearanceStaticMesh_Alloc_004d4428.cpp
++++ b/rebuild/src/compiled/00/4d/NGraphicAppearanceCTCGraphicAppearanceStaticMesh_Alloc_004d4428.cpp
+@@ -1,3 +1,5 @@
++#define FABLE_RETAIL_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCESTATICMESH_ALLOC_DECL
++#include "engine/NGraphicAppearance_CTCGraphicAppearanceStaticMesh.h"
+ #pragma optimize("s",on)
+ // NGraphicAppearance::CTCGraphicAppearanceStaticMesh::Alloc(CThing&) -- factory: new CTCGraphicAppearanceStaticMesh(owner)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D4428, oracle length 29 bytes.
+@@ -11,12 +13,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
++class CTCBase;
+ struct CTCGraphicAppearanceStaticMesh {
+     unsigned char _body[0x14];       // sizeof(CTCGraphicAppearanceStaticMesh) = 0x14
+     CTCGraphicAppearanceStaticMesh(CThing* owner);                   // 0x0077B9B0
+ };
+ 
+-CTCGraphicAppearanceStaticMesh* __fastcall CTCGraphicAppearanceStaticMesh_Alloc(CThing* owner)
++__forceinline CTCGraphicAppearanceStaticMesh* __fastcall CTCGraphicAppearanceStaticMesh_Alloc(CThing* owner)
+ {
+     return new CTCGraphicAppearanceStaticMesh(owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall NGraphicAppearance::CTCGraphicAppearanceStaticMesh::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCGraphicAppearanceStaticMesh_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CTCBoastingCrowdControl_Alloc_004d4759.cpp
++++ b/rebuild/src/compiled/00/4d/CTCBoastingCrowdControl_Alloc_004d4759.cpp
+@@ -11,12 +11,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
+-class CTCBoastingCrowdControl { public:
++class CTCBase;
++class CTCBoastingCrowdControl { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0x20];       // sizeof(CTCBoastingCrowdControl) = 0x20
+     CTCBoastingCrowdControl(CThing& owner);                   // 0x007837C0
+ };
+ 
+-CTCBoastingCrowdControl* __fastcall CTCBoastingCrowdControl_Alloc(CThing* owner)
++__forceinline CTCBoastingCrowdControl* __fastcall CTCBoastingCrowdControl_Alloc(CThing* owner)
+ {
+     return new CTCBoastingCrowdControl(*owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCBoastingCrowdControl::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCBoastingCrowdControl_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CTCDivineWrath_Alloc_004d4a99.cpp
++++ b/rebuild/src/compiled/00/4d/CTCDivineWrath_Alloc_004d4a99.cpp
+@@ -11,12 +11,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
+-class CTCDivineWrath { public:
++class CTCBase;
++class CTCDivineWrath { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0xc8];       // sizeof(CTCDivineWrath) = 0xc8
+     CTCDivineWrath(CThing& owner);                   // 0x0078ECD0 ??0CTCDivineWrath@@QAE@AAVCThing@@@Z (Ego_r / FableWin)
+ };
+ 
+-CTCDivineWrath* __fastcall CTCDivineWrath_Alloc(CThing* owner)
++__forceinline CTCDivineWrath* __fastcall CTCDivineWrath_Alloc(CThing* owner)
+ {
+     return new CTCDivineWrath(*owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCDivineWrath::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCDivineWrath_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_RemoveHousePosition_0057adf7.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_RemoveHousePosition_0057adf7.cpp
+@@ -18,7 +18,13 @@
+ 
+ class CRegion;
+ 
++#define FABLE_RETAIL_CTCHEROSTATS_REMOVEHOUSEPOSITION_DECL
+ #include "engine/C3DVector.h"
++#include "engine/CTCHeroStats.h"
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_OUTOFLINE
++#include "stlport/fable_containers.h"
++namespace std { template <class T1, class T2> struct pair; }
++namespace std { template <class T1> class allocator; }
+ 
+ struct CHousePosition {                        // std::pair<const CRegion*, C3DVector>
+     const CRegion* first;
+@@ -31,7 +37,6 @@
+     CHousePosition* m_pEnd;
+     CHousePosition* begin() { return m_pFirst; }
+     CHousePosition* end() { return m_pLast; }
+-    CHousePosition* erase(CHousePosition* where);   // 0x0057FD32
+ };
+ 
+ struct CTCHeroStats_Retail {
+@@ -41,7 +46,7 @@
+     void RemoveHousePosition(const CRegion* region, const C3DVector& position);
+ };
+ 
+-void CTCHeroStats_Retail::RemoveHousePosition(const CRegion* region, const C3DVector& position)
++__forceinline void CTCHeroStats_Retail::RemoveHousePosition(const CRegion* region, const C3DVector& position)
+ {
+     for (CHousePosition* it = HousePositions.begin(); it != HousePositions.end(); ++it) {
+         if (it->first == region) {
+@@ -50,9 +55,14 @@
+             float distanceSquared = dx * dx;
+             distanceSquared += dy * dy;
+             if (distanceSquared < 1.0f) {
+-                HousePositions.erase(it);
++                ((std::vector<std::pair<CRegion const*,C3DVector>,std::allocator<std::pair<CRegion const*,C3DVector> > >*)&HousePositions)->erase((std::pair<CRegion const*,C3DVector>*)it);
+                 return;
+             }
+         }
+     }
+-}
+\ No newline at end of file
++}
++
++void CTCHeroStats::RemoveHousePosition(CRegion const& a1, C3DVector const& a2)
++{
++    ((CTCHeroStats_Retail*)this)->RemoveHousePosition((CRegion const*)&a1, a2);
++}
+--- a/rebuild/src/compiled/00/62/global_popheap_00624800.cpp
++++ b/rebuild/src/compiled/00/62/global_popheap_00624800.cpp
+@@ -40,12 +40,11 @@
+ 
+ class CTestQuestNameCompare { public: };
+ 
+-void __fastcall __adjust_heap(CTestQuest* first, long holeIndex, long len, CTestQuest value,
+-                              CTestQuestNameCompare comp);   // 0x006243D0
++namespace std { template <class T1, class T2, class T3, class T4> void __fastcall __adjust_heap(T1, T2, T2, T3, T4); }   // 0x006243D0
+ 
+-void __fastcall __pop_heap(CTestQuest* first, CTestQuest* last, CTestQuest* result, CTestQuest value,
+-                           CTestQuestNameCompare comp, long*)
++namespace std { template <class T1, class T2, class T3, class T4> void __fastcall __pop_heap(T1, T1, T1, T2, T3, T4 *); }
++template <> void __fastcall std::__pop_heap< CTestQuest*,CTestQuest,CTestQuestNameCompare,int >(CTestQuest* first, CTestQuest* last, CTestQuest* result, CTestQuest value, CTestQuestNameCompare comp, int*)
+ {
+     *result = *first;
+-    __adjust_heap(first, 0, long(last - first), value, comp);
++    std::__adjust_heap< CTestQuest*,int,CTestQuest,CTestQuestNameCompare >(first, (int)0, (int)(long(last - first)), value, comp);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/62/global_makeheap_00624880.cpp
++++ b/rebuild/src/compiled/00/62/global_makeheap_00624880.cpp
+@@ -36,17 +36,17 @@
+     bool operator()(const CTestQuest& a, const CTestQuest& b) const;   // 0x006238A0
+ };
+ 
+-void __fastcall __adjust_heap(CTestQuest* first, int holeIndex, int len, CTestQuest val,
+-                              CTestQuestNameCompare comp);   // 0x006243D0
++namespace std { template <class T1, class T2, class T3, class T4> void __fastcall __adjust_heap(T1, T2, T2, T3, T4); }   // 0x006243D0
+ 
+-void __fastcall __make_heap(CTestQuest* first, CTestQuest* last, CTestQuestNameCompare comp, CTestQuest*, int*)
++namespace std { template <class T1, class T2, class T3, class T4> void __fastcall __make_heap(T1, T1, T2, T1, T4 *); }
++template <> void __fastcall std::__make_heap< CTestQuest*,CTestQuestNameCompare,CTestQuest,int >(CTestQuest* first, CTestQuest* last, CTestQuestNameCompare comp, CTestQuest*, int*)
+ {
+     if (last - first < 2)
+         return;
+     int len = last - first;
+     int parent = (len - 2) / 2;
+     for (;;) {
+-        __adjust_heap(first, parent, len, CTestQuest(*(first + parent)), comp);
++        std::__adjust_heap< CTestQuest*,int,CTestQuest,CTestQuestNameCompare >(first, parent, len, CTestQuest(*(first + parent)), comp);
+         if (parent == 0)
+             return;
+         parent--;
+--- a/rebuild/src/compiled/00/62/std_sortheap_00624fc0.cpp
++++ b/rebuild/src/compiled/00/62/std_sortheap_00624fc0.cpp
+@@ -31,12 +31,11 @@
+ 
+ class CTestQuestNameCompare { public: };
+ 
+-void __fastcall __pop_heap(CTestQuest* first, CTestQuest* last, CTestQuest* result, CTestQuest value,
+-                           CTestQuestNameCompare comp, long*);   // 0x00624800
++namespace std { template <class T1, class T2, class T3, class T4> void __fastcall __pop_heap(T1, T1, T1, T2, T3, T4 *); }   // 0x00624800
+ 
+ inline void __pop_heap_aux(CTestQuest* first, CTestQuest* last, CTestQuest*, CTestQuestNameCompare comp)
+ {
+-    __pop_heap(first, last - 1, last - 1, CTestQuest(*(last - 1)), comp, (long*)0);
++    std::__pop_heap< CTestQuest*,CTestQuest,CTestQuestNameCompare,int >(first, last - 1, last - 1, CTestQuest(*(last - 1)), comp, (int*)((long*)0));
+ }
+ 
+ inline void pop_heap(CTestQuest* first, CTestQuest* last, CTestQuestNameCompare comp)
+@@ -44,7 +43,8 @@
+     __pop_heap_aux(first, last, (CTestQuest*)0, comp);
+ }
+ 
+-void __fastcall sort_heap(CTestQuest* first, CTestQuest* last, CTestQuestNameCompare comp)
++namespace std { template <class T1, class T2> void __fastcall sort_heap(T1, T1, T2); }
++template <> void __fastcall std::sort_heap< CTestQuest*,CTestQuestNameCompare >(CTestQuest* first, CTestQuest* last, CTestQuestNameCompare comp)
+ {
+     while (last - first > 1)
+         pop_heap(first, last--, comp);
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawSpiritScores_Draw_00644424.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawSpiritScores_Draw_00644424.cpp
+@@ -11,20 +11,23 @@
+ // Leaf: Draw
+ #pragma optimize("y",off)
+ #pragma optimize("s",on)
++class CWideString;
+ #define FABLE_RETAIL_CPLAYERMANAGER_MULTIPLAYERCOLOUR   // NF289: GetMultiplayerColour 0x00449B60 from CPlayerManager.h (Ego_r + FableWin QBE)
+ class CRGBColour;   // NF289: the opt-in declares `class ::CRGBColour GetMultiplayerColour(long) const`; the class is defined below
+ #define CPlayerGui CPlayerGuiLayout   // the header has no Draw2DText; the class below adds it under the Ego_r class name
++#define FABLE_RETAIL_CPLAYERMANAGER_DRAWGETENVIRONMENTINFO_DECL
+ #include "engine/CPlayerGui.h"
+ #undef CPlayerGui
+ #include "engine/CPlayerManager.h"
+ #include "engine/CPlayer.h"
+ #include "engine/CFontBank.h"
+ #include "fable_string.h"
++#include "engine/NPlayerGui_CDrawSpiritScores.h"
+ class CEnginePrimitivePrepareInfo;
+ class C2DVector { public:float X,Y;C2DVector(){}C2DVector(float x,float y):X(x),Y(y){} C2DVector operator+(const C2DVector&v)const{return C2DVector(X+v.X,Y+v.Y);}};
+ class CRGBColour { public:unsigned char Blue,Green,Red,Alpha;CRGBColour(unsigned char r,unsigned char g,unsigned char b,unsigned char a=255){Red=r;Green=g;Blue=b;Alpha=a;}};
+ enum EEngine2DLayer {NativeLayer67=67};
+-struct PlayerManagerMethods:CPlayerManager {bool GetSpiritScoreText(long,CWideString&)const;};   // GetPlayer 0x004498C0 / GetMultiplayerColour 0x00449B60: the CPlayerManager.h members (NF289)
++struct PlayerManagerMethods:CPlayerManager {};   // GetPlayer 0x004498C0 / GetMultiplayerColour 0x00449B60: the CPlayerManager.h members (NF289)
+ class CPlayerGui:public CPlayerGuiLayout {public:void Draw2DText(const C2DVector&,const CWideString&,const CFontBank&,const CRGBColour&,float,EEngine2DLayer,bool);};   // 0x00438010 (Ego_r)
+ struct MainComponentFontView {unsigned char UnrecoveredPrefix[0x1614c];CFontBank* Font;const CFontBank&GetFont()const{return *Font;}};
+ extern double VIRTUAL_SCREEN_WIDTH,VIRTUAL_SCREEN_HEIGHT;
+@@ -34,14 +37,19 @@
+ FABLE_STATIC_ASSERT(offsetof(MainComponentFontView,Font)==0x1614c);
+ FABLE_STATIC_ASSERT(offsetof(DrawSpiritScoresNative,Drawing)==0x18);
+ #endif
+-void DrawSpiritScoresNative::Draw(const CEnginePrimitivePrepareInfo&){
++__forceinline void DrawSpiritScoresNative::Draw(const CEnginePrimitivePrepareInfo&){
+  Drawing=true;C2DVector position(float(VIRTUAL_SCREEN_WIDTH*double(.4f)),float(VIRTUAL_SCREEN_HEIGHT*double(.83f)));
+  for(long i=0;i<4;++i){CWideString text;PlayerManager->GetPlayer(i);
+-  if(PlayerManager->GetSpiritScoreText(i,text)){
++  if(((CPlayerManager*)PlayerManager)->DrawGetEnvironmentInfo(i, text)){
+    CRGBColour colour=PlayerManager->GetMultiplayerColour(i);
+    PlayerGui->Draw2DText(position+C2DVector(250.0f,250.0f),text,Component->GetFont(),CRGBColour(0,0,0),1.0f,NativeLayer67,true);
+    PlayerGui->Draw2DText(position,text,Component->GetFont(),colour,1.0f,NativeLayer67,true);
+    position.X+=float(VIRTUAL_SCREEN_WIDTH*double(.12f));
+   }
+  }
+-}
+\ No newline at end of file
++}
++
++void NPlayerGui::CDrawSpiritScores::Draw(CEnginePrimitivePrepareInfo const& a1)
++{
++    ((DrawSpiritScoresNative*)this)->Draw(a1);
++}
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawMorality_Draw_006448a4.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawMorality_Draw_006448a4.cpp
+@@ -14,6 +14,8 @@
+ //   site; VC7.1 references a plain float literal through __real@<bits> (COMDAT, exe-wide merged), e.g. `return 0.0f;` -> fld [__real@00000000].
+ #pragma optimize("y",off)
+ #pragma optimize("s",on)
++class CPlayerGuiDef;
++#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF_DECL
+ #include "engine/CPlayerGui.h"
+ #include "engine/_quarantine/CPlayerGuiDef.h"
+ #include "engine/_quarantine/CGraphicDataBank.h"
+@@ -34,7 +36,6 @@
+  long MoralityGoodGraphic,MoralityEvilGraphic,MoralityGoodEffect,MoralityEvilEffect;
+  unsigned char StatUpdateColours[12];LongArray StatUpdateGraphics;
+ };
+-PlayerGuiDefNative* __fastcall PeekGuiDef(); // genuine zero-argument fastcall00438570; native view of CPlayerGuiDef
+ struct DrawMoralityNative {
+  void*VTable;PlayerGuiNative*PlayerGui;void*PlayerManager;void*World;void*Component;CGraphicDataBank*Bank;bool Drawing;
+  void Draw(const CEnginePrimitivePrepareInfo&);
+@@ -50,12 +51,18 @@
+ FABLE_STATIC_ASSERT(offsetof(PlayerGuiDefNative,StatUpdateGraphics)==0x54c);
+ FABLE_STATIC_ASSERT(offsetof(DrawMoralityNative,Drawing)==0x18);
+ #endif
+-void DrawMoralityNative::Draw(const CEnginePrimitivePrepareInfo&info){
+- Drawing=true;PlayerGuiDefNative*def=PeekGuiDef();StatBarNative*bar=PlayerGui->Morality;
++namespace NPlayerGui { class CDrawMorality { public: void Draw(CEnginePrimitivePrepareInfo const&); }; }
++__forceinline void DrawMoralityNative::Draw(const CEnginePrimitivePrepareInfo&info){
++Drawing=true;PlayerGuiDefNative*def=((PlayerGuiDefNative*)&CPlayerGui::PeekGuiDef());StatBarNative*bar=PlayerGui->Morality;
+  bar->SetGraphicFrame(def->StatUpdateGraphics.Start[5]);
+  if(bar->GetValue()!=0.0f){C2DVector pos,offset;bool positive;
+   if(bar->GetValue()>0.0f){pos=def->MoralityGoodPos;offset=def->MoneyTextRightOffset;bar->GraphicFrame=def->MoralityGoodGraphic;positive=true;}
+   else{pos=def->MoralityEvilPos;offset=def->MoneyTextOffset;bar->GraphicFrame=def->MoralityEvilGraphic;positive=false;}
+   bar->DrawStatBarOnLeft(info,*Bank,pos,offset,def->MoneyTextColour,(unsigned char)(255.0f*PlayerGui->Alpha),positive);
+  }
+-}
+\ No newline at end of file
++}
++
++void NPlayerGui::CDrawMorality::Draw(CEnginePrimitivePrepareInfo const& a1)
++{
++    ((DrawMoralityNative*)this)->Draw(a1);
++}
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawScriptScreenText_Draw_0064560d.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawScriptScreenText_Draw_0064560d.cpp
+@@ -82,11 +82,11 @@
+     SScriptTextNode* Prev;
+     SScriptScreenText Data;
+ };
++namespace NPlayerGui { class CScreenMessage { public: bool IsHardCoded() const; public: CWideString GetText() const; }; }
+ struct SScriptLine {                                // list element (node +8)
+     unsigned char _pad00[0xc];
+     long          LineCount;                        // +0x0c
+-    bool IsHighlighted() const;                     // 0x004381B0
+-    CWideString GetText() const;                    // 0x004380A0
++                        // 0x004380A0
+ };
+ struct SScriptLineNode {
+     SScriptLineNode* Next;
+@@ -176,10 +176,10 @@
+         long count = 0;
+         for (CListIter<SScriptLineNode> it = lines.ibegin(); it != lines.iend(); ++it) {
+             SScriptLine& line = it._M_node->Data;
+-            if (line.IsHighlighted())
+-                reinterpret_cast<CPlayerGui*>(PlayerGui)->Draw2DText(pos, line.GetText(), *(font), CRGBColour(0x80, 0x80, 0x80, 0xff), 1.0f, ENGINE_2D_LAYER_TEXT, true);
++            if (((NPlayerGui::CScreenMessage*)&line)->IsHardCoded())
++                reinterpret_cast<CPlayerGui*>(PlayerGui)->Draw2DText(pos, ((NPlayerGui::CScreenMessage*)&line)->GetText(), *(font), CRGBColour(0x80, 0x80, 0x80, 0xff), 1.0f, ENGINE_2D_LAYER_TEXT, true);
+             else
+-                reinterpret_cast<CPlayerGui*>(PlayerGui)->Draw2DText(pos, line.GetText(), *(font), def->ScriptTextColour, 1.0f, ENGINE_2D_LAYER_TEXT, true);
++                reinterpret_cast<CPlayerGui*>(PlayerGui)->Draw2DText(pos, ((NPlayerGui::CScreenMessage*)&line)->GetText(), *(font), def->ScriptTextColour, 1.0f, ENGINE_2D_LAYER_TEXT, true);
+             float n = (float)line.LineCount;
+             C2DVector delta(step.X * n, step.Y * n);
+             pos.X += delta.X;
+--- a/rebuild/src/compiled/00/6c/CTCHeroOpinionDeedLog_PlayerPutWeaponAway_006c6010.cpp
++++ b/rebuild/src/compiled/00/6c/CTCHeroOpinionDeedLog_PlayerPutWeaponAway_006c6010.cpp
+@@ -58,6 +58,8 @@
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_PLAYERPUTWEAPONAWAY_DECL
++#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_REMOVEDEEDSTILLSEARCHINGFORWITNESSES_DECL
+ #include "fable_string.h"
+ #include "stlport/fable_map.h"
+ #include "engine/CThingAICreature.h"
+@@ -80,18 +82,22 @@
+ struct CDeedOwner_006c6010 {
+     unsigned char _pad[0x28];
+     long          m_deedIndex;                     // +0x28 (-1 = none)
+-    void RemoveDeedStillSearchingForWitnesses(long deed);   // 0x006C5920
+     void DestroyDeed(long deed);                   // 0x006C59E0
+     void RemoveCrimeFromVillage(long deed);        // 0x006C5F80
+     void ClearDeed();
+ };
+ 
+-void CDeedOwner_006c6010::ClearDeed()
++__forceinline void CDeedOwner_006c6010::ClearDeed()
+ {
+     if (m_deedIndex != -1) {
+-        RemoveDeedStillSearchingForWitnesses(m_deedIndex);
++        ((CTCHeroOpinionDeedLog*)this)->RemoveDeedStillSearchingForWitnesses(m_deedIndex);
+         reinterpret_cast<CTCHeroOpinionDeedLog*>(this)->CTCHeroOpinionDeedLog::RemoveDeed(m_deedIndex);
+         reinterpret_cast<CTCHeroOpinionDeedLog*>(this)->CTCHeroOpinionDeedLog::RemoveCrimeFromVillage(m_deedIndex);
+         m_deedIndex = -1;
+     }
+-}
+\ No newline at end of file
++}
++
++void CTCHeroOpinionDeedLog::PlayerPutWeaponAway()
++{
++    ((CDeedOwner_006c6010*)this)->ClearDeed();
++}
+--- a/rebuild/src/compiled/00/7a/STL_sortheap_007a3b60.cpp
++++ b/rebuild/src/compiled/00/7a/STL_sortheap_007a3b60.cpp
+@@ -23,15 +23,14 @@
+     bool operator()(CThing* a, CThing* b) const;         // 0x007A2F90
+ };
+ 
+-void __fastcall __adjust_heap(CThing** first, int holeIndex, int len, CThing* val,
+-                              CThingCompare_NearestToPos comp);   // 0x007A34A0
++namespace std { template <class T1, class T2, class T3, class T4> void __fastcall __adjust_heap(T1, T2, T2, T3, T4); }   // 0x007A34A0
+ 
+ template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
+ inline void __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _RandomAccessIterator __result,
+                        _Tp __val, _Compare __comp, _Distance*)
+ {
+     *__result = *__first;
+-    __adjust_heap(__first, _Distance(0), _Distance(__last - __first), __val, __comp);
++    std::__adjust_heap< CThing**,int,CThing*,CThingCompare_NearestToPos >(__first, _Distance(0), _Distance(__last - __first), __val, __comp);
+ }
+ 
+ template <class _RandomAccessIterator, class _Tp, class _Compare>
+@@ -46,7 +45,8 @@
+     __pop_heap_aux(__first, __last, (CThing**)0, __comp);
+ }
+ 
+-void __fastcall sort_heap(CThing** first, CThing** last, CThingCompare_NearestToPos comp)
++namespace std { template <class T1, class T2> void __fastcall sort_heap(T1, T1, T2); }
++template <> void __fastcall std::sort_heap< CThing**,CThingCompare_NearestToPos >(CThing** first, CThing** last, CThingCompare_NearestToPos comp)
+ {
+     while (last - first > 1)
+         pop_heap(first, last--, comp);
+--- a/rebuild/src/compiled/00/7f/std_sortheap_007fa980.cpp
++++ b/rebuild/src/compiled/00/7f/std_sortheap_007fa980.cpp
+@@ -32,14 +32,15 @@
+     float EnemyPreferenceFactor;                // +0x30
+ };
+ 
+-void __fastcall __pop_heap_aux(CThing** first, CThing** last, CThing**, CThingCompare_BestForTargeting2 comp);   // 0x007FA7B0
++namespace std { template <class T1, class T2, class T3> void __fastcall __pop_heap_aux(T1, T1, T1, T3); }   // 0x007FA7B0
+ 
+ inline void pop_heap(CThing** first, CThing** last, CThingCompare_BestForTargeting2 comp)
+ {
+-    __pop_heap_aux(first, last, (CThing**)0, comp);
++    std::__pop_heap_aux< CThing**,CThing*,CThingCompare_BestForTargeting2 >(first, last, (CThing**)0, comp);
+ }
+ 
+-void __fastcall sort_heap(CThing** first, CThing** last, CThingCompare_BestForTargeting2 comp)
++namespace std { template <class T1, class T2> void __fastcall sort_heap(T1, T1, T2); }
++template <> void __fastcall std::sort_heap< CThing**,CThingCompare_BestForTargeting2 >(CThing** first, CThing** last, CThingCompare_BestForTargeting2 comp)
+ {
+     while (last - first > 1)
+         pop_heap(first, last--, comp);
+--- a/rebuild/src/compiled/00/80/global_linearinsertCTargetPointCTargetPointCThingCompar_0080aa60.cpp
++++ b/rebuild/src/compiled/00/80/global_linearinsertCTargetPointCTargetPointCThingCompar_0080aa60.cpp
+@@ -92,21 +92,20 @@
+     return __result;
+ }
+ #pragma auto_inline(on)
+-void __fastcall __unguarded_linear_insert(CTargetPoint* __last, CTargetPoint __val,
+-                                          CThingCompare_BestForTargeting2 __comp);     // 0x0080A340
++namespace std { template <class T1, class T2, class T3> void __fastcall __unguarded_linear_insert(T1, T2, T3); }     // 0x0080A340
+ 
+ inline CTargetPoint* copy_backward(CTargetPoint* __first, CTargetPoint* __last, CTargetPoint* __result)
+ {
+     return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (long*)0);
+ }
+ 
+-void __fastcall __linear_insert(CTargetPoint* __first, CTargetPoint* __last, CTargetPoint __val,
+-                                CThingCompare_BestForTargeting2 __comp)
++namespace std { template <class T1, class T2, class T3> void __fastcall __linear_insert(T1, T1, T2, T3); }
++template <> void __fastcall std::__linear_insert< NPlayerTargeting::CTargetPoint*,NPlayerTargeting::CTargetPoint,CThingCompare_BestForTargeting2 >(NPlayerTargeting::CTargetPoint* __first, NPlayerTargeting::CTargetPoint* __last, NPlayerTargeting::CTargetPoint __val, CThingCompare_BestForTargeting2 __comp)
+ {
+     if (__comp(__val, *__first)) {
+         copy_backward(__first, __last, __last + 1);
+         *__first = __val;
+     }
+     else
+-        __unguarded_linear_insert(__last, __val, __comp);
++        std::__unguarded_linear_insert< NPlayerTargeting::CTargetPoint*,NPlayerTargeting::CTargetPoint,CThingCompare_BestForTargeting2 >(__last, __val, __comp);
+ }
+\ No newline at end of file

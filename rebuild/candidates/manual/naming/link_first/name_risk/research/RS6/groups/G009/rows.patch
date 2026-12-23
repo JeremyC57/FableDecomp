@@ -1,0 +1,1452 @@
+--- a/rebuild/src/compiled/00/4d/CTCUnholyPower_Alloc_004d4acc.cpp
++++ b/rebuild/src/compiled/00/4d/CTCUnholyPower_Alloc_004d4acc.cpp
+@@ -11,12 +11,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
+-class CTCUnholyPower { public:
++class CTCBase;
++class CTCUnholyPower { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0xd0];       // sizeof(CTCUnholyPower) = 0xd0
+     CTCUnholyPower(CThing& owner);                   // 0x007941D0
+ };
+ 
+-CTCUnholyPower* __fastcall CTCUnholyPower_Alloc(CThing* owner)
++__forceinline CTCUnholyPower* __fastcall CTCUnholyPower_Alloc(CThing* owner)
+ {
+     return new CTCUnholyPower(*owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCUnholyPower::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCUnholyPower_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CTCForcePushed_Alloc_004d4b12.cpp
++++ b/rebuild/src/compiled/00/4d/CTCForcePushed_Alloc_004d4b12.cpp
+@@ -11,12 +11,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
+-class CTCForcePushed { public:
++class CTCBase;
++class CTCForcePushed { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0x50];       // sizeof(CTCForcePushed) = 0x50
+     CTCForcePushed(CThing& owner);                   // 0x00798570
+ };
+ 
+-CTCForcePushed* __fastcall CTCForcePushed_Alloc(CThing* owner)
++__forceinline CTCForcePushed* __fastcall CTCForcePushed_Alloc(CThing* owner)
+ {
+     return new CTCForcePushed(*owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCForcePushed::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCForcePushed_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CTCInGameMenu_Alloc_004d559d.cpp
++++ b/rebuild/src/compiled/00/4d/CTCInGameMenu_Alloc_004d559d.cpp
+@@ -1,12 +1,19 @@
+ #pragma optimize("s",on)
+ 
+-class CTCInGameMenu { public:
++class CTCBase;
++class CThing;
++class CTCInGameMenu { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     CTCInGameMenu* Ctor(void* parent);   // this-call member; returns this
+ };
+-CTCInGameMenu* __fastcall CTCInGameMenu_Alloc(void* parent /*ecx*/)
++__forceinline CTCInGameMenu* __fastcall CTCInGameMenu_Alloc(void* parent /*ecx*/)
+ {
+     CTCInGameMenu* p = (CTCInGameMenu*)::operator new(0xF8);
+     if (p != 0)
+         return p->Ctor(parent);
+     return 0;
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCInGameMenu::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCInGameMenu_Alloc((void*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CTCHitOnCollision_Alloc_004d56f3.cpp
++++ b/rebuild/src/compiled/00/4d/CTCHitOnCollision_Alloc_004d56f3.cpp
+@@ -11,12 +11,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
+-class CTCHitOnCollision { public:
++class CTCBase;
++class CTCHitOnCollision { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0x20];       // sizeof(CTCHitOnCollision) = 0x20
+     CTCHitOnCollision(CThing* owner);                   // 0x007C81B0
+ };
+ 
+-CTCHitOnCollision* __fastcall CTCHitOnCollision_Alloc(CThing* owner)
++__forceinline CTCHitOnCollision* __fastcall CTCHitOnCollision_Alloc(CThing* owner)
+ {
+     return new CTCHitOnCollision(owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCHitOnCollision::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCHitOnCollision_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CTCMultiStrike_Alloc_004d5896.cpp
++++ b/rebuild/src/compiled/00/4d/CTCMultiStrike_Alloc_004d5896.cpp
+@@ -11,12 +11,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
+-class CTCMultiStrike { public:
++class CTCBase;
++class CTCMultiStrike { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0x58];       // sizeof(CTCMultiStrike) = 0x58
+     CTCMultiStrike(CThing& owner);                   // 0x007CD390
+ };
+ 
+-CTCMultiStrike* __fastcall CTCMultiStrike_Alloc(CThing* owner)
++__forceinline CTCMultiStrike* __fastcall CTCMultiStrike_Alloc(CThing* owner)
+ {
+     return new CTCMultiStrike(*owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCMultiStrike::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCMultiStrike_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CTCTavernGameShoveHaPenny_Alloc_004d5995.cpp
++++ b/rebuild/src/compiled/00/4d/CTCTavernGameShoveHaPenny_Alloc_004d5995.cpp
+@@ -11,12 +11,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
+-struct CTCTavernGameShoveHaPenny {
++class CTCBase;
++struct CTCTavernGameShoveHaPenny { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0x158];       // sizeof(CTCTavernGameShoveHaPenny) = 0x158
+     CTCTavernGameShoveHaPenny(CThing* owner);                   // 0x007D09C0
+ };
+ 
+-CTCTavernGameShoveHaPenny* __fastcall CTCTavernGameShoveHaPenny_Alloc(CThing* owner)
++__forceinline CTCTavernGameShoveHaPenny* __fastcall CTCTavernGameShoveHaPenny_Alloc(CThing* owner)
+ {
+     return new CTCTavernGameShoveHaPenny(owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCTavernGameShoveHaPenny::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCTavernGameShoveHaPenny_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CChestDef_Alloc_004d805c.cpp
++++ b/rebuild/src/compiled/00/4d/CChestDef_Alloc_004d805c.cpp
+@@ -9,12 +9,18 @@
+ // landed-trusted), null-checks the block and tail-jumps into the out-of-line default constructor
+ // (which returns `this`). The class is named from the constructor's manifest label when that label
+ // is unique. One of 12 bodies of this shape.
+-class CChestDef { public:
++class CDefClassBase;
++class CChestDef { public: static CDefClassBase* __fastcall Alloc(); public:
+     unsigned char _body[0x3c];       // sizeof(CChestDef) = 0x3c
+     CChestDef();                               // 0x004D3826
+ };
+ 
+-CChestDef* CChestDef_Alloc()
++__forceinline CChestDef* CChestDef_Alloc()
+ {
+     return new CChestDef;
+-}
+\ No newline at end of file
++}
++
++CDefClassBase* __fastcall CChestDef::Alloc()
++{
++    return (CDefClassBase*)(CChestDef_Alloc());
++}
+--- a/rebuild/src/compiled/00/4d/CTCCombatLeader_Alloc_004d8942.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCombatLeader_Alloc_004d8942.cpp
+@@ -13,13 +13,19 @@
+ class CPlayerGuiDef;
+ 
+ class CThing;
+-class CTCCombatLeader { public:
++class CTCBase;
++class CTCCombatLeader { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0x14];       // sizeof(CTCCombatLeader) = 0x14
+     // Naming (N3 S1_SIG4): Ego_r + FableWin ??0CTCCombatLeader@@QAE@AAVCThing@@@Z (the registered constructor).
+     CTCCombatLeader(CThing& owner);                   // 0x004D4EEF
+ };
+ 
+-CTCCombatLeader* __fastcall CTCCombatLeader_Alloc(CPlayerGuiDef* owner)
++__forceinline CTCCombatLeader* __fastcall CTCCombatLeader_Alloc(CPlayerGuiDef* owner)
+ {
+     return new CTCCombatLeader(*(CThing*)owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCCombatLeader::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCCombatLeader_Alloc((CPlayerGuiDef*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CInterestingToVillagersDef_Alloc_004d89b4.cpp
++++ b/rebuild/src/compiled/00/4d/CInterestingToVillagersDef_Alloc_004d89b4.cpp
+@@ -9,12 +9,18 @@
+ // landed-trusted), null-checks the block and tail-jumps into the out-of-line default constructor
+ // (which returns `this`). The class is named from the constructor's manifest label when that label
+ // is unique. One of 12 bodies of this shape.
+-class CInterestingToVillagersDef { public:
++class CDefClassBase;
++class CInterestingToVillagersDef { public: static CDefClassBase* __fastcall Alloc(); public:
+     unsigned char _body[0x2c];       // sizeof(CInterestingToVillagersDef) = 0x2c
+     CInterestingToVillagersDef();                               // 0x004D4FCF
+ };
+ 
+-CInterestingToVillagersDef* CInterestingToVillagersDef_Alloc()
++__forceinline CInterestingToVillagersDef* CInterestingToVillagersDef_Alloc()
+ {
+     return new CInterestingToVillagersDef;
+-}
+\ No newline at end of file
++}
++
++CDefClassBase* __fastcall CInterestingToVillagersDef::Alloc()
++{
++    return (CDefClassBase*)(CInterestingToVillagersDef_Alloc());
++}
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrow_Alloc_004d8d9c.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrow_Alloc_004d8d9c.cpp
+@@ -1,4 +1,6 @@
+ // Leaf: ?CTCShotDefinitionThrow_Alloc@@YIPAUCTCShotDefinitionThrow@@PAX@Z
++#define FABLE_RETAIL_NTHINGSHOT_CTCSHOTDEFINITIONTHROW_ALLOC_DECL
++#include "engine/NThingShot_CTCShotDefinitionThrowPredictive.h"
+ #pragma optimize("s",on)
+ // NThingShot::CTCShotDefinitionThrow::Alloc(CThing&) -- factory: new CTCShotDefinitionThrow(owner)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D8D9C, oracle length 32 bytes.
+@@ -13,12 +15,18 @@
+ 
+ class CThing;
+ // Naming (N3 S1_SIG2): the constructor at 0x004D545A takes CThing* (registered descriptive name ??0CTCShotDefinitionThrow@@QAE@PAVCThing@@@Z, its landed self and callers).
++class CTCBase;
+ struct CTCShotDefinitionThrow {
+     unsigned char _body[0x9c];       // sizeof(CTCShotDefinitionThrow) = 0x9c
+     CTCShotDefinitionThrow(CThing* owner);                   // 0x004D545A
+ };
+ 
+-CTCShotDefinitionThrow* __fastcall CTCShotDefinitionThrow_Alloc(void* owner)
++__forceinline CTCShotDefinitionThrow* __fastcall CTCShotDefinitionThrow_Alloc(void* owner)
+ {
+     return new CTCShotDefinitionThrow(static_cast<CThing*>(owner));
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall NThingShot::CTCShotDefinitionThrow::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCShotDefinitionThrow_Alloc((void*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_Alloc_004d8dd8.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_Alloc_004d8dd8.cpp
+@@ -1,3 +1,5 @@
++#define FABLE_RETAIL_NTHINGSHOT_CTCSHOTDEFINITIONTHROWPREDICTIVE_ALLOC_DECL
++#include "engine/NThingShot_CTCShotDefinitionThrowPredictive.h"
+ #pragma optimize("s",on)
+ // NThingShot::CTCShotDefinitionThrowPredictive::Alloc(CThing&) -- factory: new CTCShotDefinitionThrowPredictive(owner)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D8DD8, oracle length 32 bytes.
+@@ -10,12 +12,19 @@
+ // argument, returning the new object (or null). One of 338 bodies of this shape; the class
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ 
++class CTCBase;
++class CThing;
+ struct CTCShotDefinitionThrowPredictive {
+     unsigned char _body[0x9c];       // sizeof(CTCShotDefinitionThrowPredictive) = 0x9c
+     CTCShotDefinitionThrowPredictive(void* owner);                   // 0x004D54B2
+ };
+ 
+-CTCShotDefinitionThrowPredictive* __fastcall CTCShotDefinitionThrowPredictive_Alloc(void* owner)
++__forceinline CTCShotDefinitionThrowPredictive* __fastcall CTCShotDefinitionThrowPredictive_Alloc(void* owner)
+ {
+     return new CTCShotDefinitionThrowPredictive(owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall NThingShot::CTCShotDefinitionThrowPredictive::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCShotDefinitionThrowPredictive_Alloc((void*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_Alloc_004d8e14.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_Alloc_004d8e14.cpp
+@@ -18,7 +18,14 @@
+     CTCShotDefinitionTearInGround(CThing* owner);                   // 0x004D5500
+ };
+ 
+-CTCShotDefinitionTearInGround* __fastcall CTCShotDefinitionTearInGround_Alloc(void* owner)
++class CTCBase;
++namespace NThingShot { class CTCShotDefinitionTearInGround { public: static CTCBase* __fastcall Alloc(CThing&); }; }
++__forceinline CTCShotDefinitionTearInGround* __fastcall CTCShotDefinitionTearInGround_Alloc(void* owner)
+ {
+     return new CTCShotDefinitionTearInGround(static_cast<CThing*>(owner));
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall NThingShot::CTCShotDefinitionTearInGround::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCShotDefinitionTearInGround_Alloc((void*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CCarriedReadableDef_Alloc_004d92b0.cpp
++++ b/rebuild/src/compiled/00/4d/CCarriedReadableDef_Alloc_004d92b0.cpp
+@@ -9,12 +9,18 @@
+ // landed-trusted), null-checks the block and tail-jumps into the out-of-line default constructor
+ // (which returns `this`). The class is named from the constructor's manifest label when that label
+ // is unique. One of 12 bodies of this shape.
+-class CCarriedReadableDef { public:
++class CDefClassBase;
++class CCarriedReadableDef { public: static CDefClassBase* __fastcall Alloc(); public:
+     unsigned char _body[0x30];       // sizeof(CCarriedReadableDef) = 0x30
+     CCarriedReadableDef();                               // 0x004D5ECA
+ };
+ 
+-CCarriedReadableDef* CCarriedReadableDef_Alloc()
++__forceinline CCarriedReadableDef* CCarriedReadableDef_Alloc()
+ {
+     return new CCarriedReadableDef;
+-}
+\ No newline at end of file
++}
++
++CDefClassBase* __fastcall CCarriedReadableDef::Alloc()
++{
++    return (CDefClassBase*)(CCarriedReadableDef_Alloc());
++}
+--- a/rebuild/src/compiled/00/4d/CFireheartMinigameDef_Alloc_004d982f.cpp
++++ b/rebuild/src/compiled/00/4d/CFireheartMinigameDef_Alloc_004d982f.cpp
+@@ -9,12 +9,18 @@
+ // landed-trusted), null-checks the block and tail-jumps into the out-of-line default constructor
+ // (which returns `this`). The class is named from the constructor's manifest label when that label
+ // is unique. One of 12 bodies of this shape.
+-class CFireheartMinigameDef { public:
++class CDefClassBase;
++class CFireheartMinigameDef { public: static CDefClassBase* __fastcall Alloc(); public:
+     unsigned char _body[0x3c];       // sizeof(CFireheartMinigameDef) = 0x3c
+     CFireheartMinigameDef();                               // 0x004D6638
+ };
+ 
+-CFireheartMinigameDef* CFireheartMinigameDef_Alloc()
++__forceinline CFireheartMinigameDef* CFireheartMinigameDef_Alloc()
+ {
+     return new CFireheartMinigameDef;
+-}
+\ No newline at end of file
++}
++
++CDefClassBase* __fastcall CFireheartMinigameDef::Alloc()
++{
++    return (CDefClassBase*)(CFireheartMinigameDef_Alloc());
++}
+--- a/rebuild/src/compiled/00/4d/CTCCreatedEntity_Alloc_004daf4b.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCreatedEntity_Alloc_004daf4b.cpp
+@@ -13,13 +13,19 @@
+ class CInputProcessGameBaseInit;
+ 
+ class CThing;
+-class CTCCreatedEntity { public:
++class CTCBase;
++class CTCCreatedEntity { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0x14];       // sizeof(CTCCreatedEntity) = 0x14
+     // Naming (N3 S1_SIG4): Ego_r + FableWin ??0CTCCreatedEntity@@QAE@AAVCThing@@@Z (the registered constructor).
+     CTCCreatedEntity(CThing& owner);                   // 0x004D7DE2
+ };
+ 
+-CTCCreatedEntity* __fastcall CTCCreatedEntity_Alloc(CInputProcessGameBaseInit* owner)
++__forceinline CTCCreatedEntity* __fastcall CTCCreatedEntity_Alloc(CInputProcessGameBaseInit* owner)
+ {
+     return new CTCCreatedEntity(*(CThing*)owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCCreatedEntity::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCCreatedEntity_Alloc((CInputProcessGameBaseInit*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/CTCTavernTankard_Alloc_004db124.cpp
++++ b/rebuild/src/compiled/00/4d/CTCTavernTankard_Alloc_004db124.cpp
+@@ -13,13 +13,19 @@
+ class CInputProcessGameBaseInit;
+ 
+ class CThing;
+-class CTCTavernTankard { public:
++class CTCBase;
++class CTCTavernTankard { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0x3c];       // sizeof(CTCTavernTankard) = 0x3c
+     // Naming (N3 S1_SIG4): Ego_r + FableWin ??0CTCTavernTankard@@QAE@AAVCThing@@@Z (the registered constructor).
+     CTCTavernTankard(CThing& owner);                   // 0x004D8B3C
+ };
+ 
+-CTCTavernTankard* __fastcall CTCTavernTankard_Alloc(CInputProcessGameBaseInit* owner)
++__forceinline CTCTavernTankard* __fastcall CTCTavernTankard_Alloc(CInputProcessGameBaseInit* owner)
+ {
+     return new CTCTavernTankard(*(CThing*)owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCTavernTankard::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCTavernTankard_Alloc((CInputProcessGameBaseInit*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/global_ListNodeInitSelfLinked34_004db674.cpp
++++ b/rebuild/src/compiled/00/4d/global_ListNodeInitSelfLinked34_004db674.cpp
+@@ -1,3 +1,10 @@
+ #pragma optimize("s",on)
+ #include <stdlib.h>
+-struct CircularNode_004db674{CircularNode_004db674* next;CircularNode_004db674* previous;};void** __fastcall ListNode_InitSelfLinked_34(void** out,void* unusedRegister,void* unusedStack){(void)unusedRegister;(void)unusedStack;*(unsigned long*)out&=0;CircularNode_004db674* node=(CircularNode_004db674*)malloc(0x34);node->next=node;node->previous=node;*out=node;return out;}
+\ No newline at end of file
++struct CircularNode_004db674{CircularNode_004db674* next;CircularNode_004db674* previous;};struct CRetailAllocator;
++class CRetailList_CAnimInit { public: CRetailList_CAnimInit(CRetailAllocator const&); };
++__forceinline void** __fastcall ListNode_InitSelfLinked_34(void** out,void* unusedRegister,void* unusedStack){(void)unusedRegister;(void)unusedStack;*(unsigned long*)out&=0;CircularNode_004db674* node=(CircularNode_004db674*)malloc(0x34);node->next=node;node->previous=node;*out=node;return out;}
++
++CRetailList_CAnimInit::CRetailList_CAnimInit(CRetailAllocator const& a1)
++{
++    ListNode_InitSelfLinked_34((void**)this, 0, (void*)&a1);
++}
+--- a/rebuild/src/compiled/00/4d/global_ListNodeInitSelfLinked14_004db72d.cpp
++++ b/rebuild/src/compiled/00/4d/global_ListNodeInitSelfLinked14_004db72d.cpp
+@@ -1,3 +1,10 @@
+ #pragma optimize("s",on)
+ #include <stdlib.h>
+-struct CircularNode_004db72d{CircularNode_004db72d* next;CircularNode_004db72d* previous;};void** __fastcall ListNode_InitSelfLinked_14(void** out,void* unusedRegister,void* unusedStack){(void)unusedRegister;(void)unusedStack;*(unsigned long*)out&=0;CircularNode_004db72d* node=(CircularNode_004db72d*)malloc(0x14);node->next=node;node->previous=node;*out=node;return out;}
+\ No newline at end of file
++struct CircularNode_004db72d{CircularNode_004db72d* next;CircularNode_004db72d* previous;};struct STrapAllocator;
++class CTrapList { public: CTrapList(STrapAllocator const&); };
++__forceinline void** __fastcall ListNode_InitSelfLinked_14(void** out,void* unusedRegister,void* unusedStack){(void)unusedRegister;(void)unusedStack;*(unsigned long*)out&=0;CircularNode_004db72d* node=(CircularNode_004db72d*)malloc(0x14);node->next=node;node->previous=node;*out=node;return out;}
++
++CTrapList::CTrapList(STrapAllocator const& a1)
++{
++    ListNode_InitSelfLinked_14((void**)this, 0, (void*)&a1);
++}
+--- a/rebuild/src/compiled/00/4d/CTCInterestingToVillagers_Alloc_004dc821.cpp
++++ b/rebuild/src/compiled/00/4d/CTCInterestingToVillagers_Alloc_004dc821.cpp
+@@ -12,12 +12,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
+ 
+-class CTCInterestingToVillagers { public:
++class CTCBase;
++class CTCInterestingToVillagers { public: static CTCBase* __fastcall Alloc(CThing&); public:
+     unsigned char _body[0x10];       // sizeof(CTCInterestingToVillagers) = 0x10
+     CTCInterestingToVillagers(CThing& owner);                   // 0x004DB0CA
+ };
+ 
+-CTCInterestingToVillagers* __fastcall CTCInterestingToVillagers_Alloc(CThing* owner)
++__forceinline CTCInterestingToVillagers* __fastcall CTCInterestingToVillagers_Alloc(CThing* owner)
+ {
+     return new CTCInterestingToVillagers(*owner);
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall CTCInterestingToVillagers::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCInterestingToVillagers_Alloc((CThing*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionFireballSpell_Alloc_004deb83.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionFireballSpell_Alloc_004deb83.cpp
+@@ -18,7 +18,14 @@
+     CTCShotDefinitionFireballSpell(CThing* owner);                   // 0x004DCAE9
+ };
+ 
+-CTCShotDefinitionFireballSpell* __fastcall CTCShotDefinitionFireballSpell_Alloc(void* owner)
++class CTCBase;
++namespace NThingShot { class CTCShotDefinitionFireballSpell { public: static CTCBase* __fastcall Alloc(CThing&); }; }
++__forceinline CTCShotDefinitionFireballSpell* __fastcall CTCShotDefinitionFireballSpell_Alloc(void* owner)
+ {
+     return new CTCShotDefinitionFireballSpell(static_cast<CThing*>(owner));
+-}
+\ No newline at end of file
++}
++
++CTCBase* __fastcall NThingShot::CTCShotDefinitionFireballSpell::Alloc(CThing& a1)
++{
++    return (CTCBase*)(CTCShotDefinitionFireballSpell_Alloc((void*)&a1));
++}
+--- a/rebuild/src/compiled/00/4d/std_map_T_004df7d3_map_004df7d3.cpp
++++ b/rebuild/src/compiled/00/4d/std_map_T_004df7d3_map_004df7d3.cpp
+@@ -20,7 +20,8 @@
+ };
+ }
+ 
+-std::map_T_004df7d3* std::map_T_004df7d3::map()
++class CPrerequisiteMap { public: CPrerequisiteMap(); };
++__forceinline std::map_T_004df7d3* std::map_T_004df7d3::map()
+ {
+     char* p;
+     char* q;
+@@ -28,4 +29,9 @@
+     { char b; q = &b; }
+     _Rb_tree_004dd0ee(p, q);
+     return (map_T_004df7d3*)this;
+-}
+\ No newline at end of file
++}
++
++CPrerequisiteMap::CPrerequisiteMap()
++{
++    ((std::map_T_004df7d3*)this)->map();
++}
+--- a/rebuild/src/compiled/00/4d/std_map_T_004df92a_map_004df92a.cpp
++++ b/rebuild/src/compiled/00/4d/std_map_T_004df92a_map_004df92a.cpp
+@@ -20,7 +20,8 @@
+ };
+ }
+ 
+-std::map_T_004df92a* std::map_T_004df92a::map()
++class CAttitudeMultiplierMap { public: CAttitudeMultiplierMap(); };
++__forceinline std::map_T_004df92a* std::map_T_004df92a::map()
+ {
+     char* p;
+     char* q;
+@@ -28,4 +29,9 @@
+     { char b; q = &b; }
+     _Rb_tree_004dd3c4(p, q);
+     return (map_T_004df92a*)this;
+-}
+\ No newline at end of file
++}
++
++CAttitudeMultiplierMap::CAttitudeMultiplierMap()
++{
++    ((std::map_T_004df92a*)this)->map();
++}
+--- a/rebuild/src/compiled/00/4d/std_map_T_004df9a0_map_004df9a0.cpp
++++ b/rebuild/src/compiled/00/4d/std_map_T_004df9a0_map_004df9a0.cpp
+@@ -20,7 +20,8 @@
+ };
+ }
+ 
+-std::map_T_004df9a0* std::map_T_004df9a0::map()
++class CHasteMultiplierMap { public: CHasteMultiplierMap(); };
++__forceinline std::map_T_004df9a0* std::map_T_004df9a0::map()
+ {
+     char* p;
+     char* q;
+@@ -28,4 +29,9 @@
+     { char b; q = &b; }
+     _Rb_tree_004dd4b1(p, q);
+     return (map_T_004df9a0*)this;
+-}
+\ No newline at end of file
++}
++
++CHasteMultiplierMap::CHasteMultiplierMap()
++{
++    ((std::map_T_004df9a0*)this)->map();
++}
+--- a/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_Alloc_004e2db2.cpp
++++ b/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_Alloc_004e2db2.cpp
+@@ -9,12 +9,18 @@
+ // landed-trusted), null-checks the block and tail-jumps into the out-of-line default constructor
+ // (which returns `this`). The class is named from the constructor's manifest label when that label
+ // is unique. One of 12 bodies of this shape.
+-class CTavernGameCardBaseDef { public:
++class CDefClassBase;
++class CTavernGameCardBaseDef { public: static CDefClassBase* __fastcall Alloc(); public:
+     unsigned char _body[0x84];       // sizeof(CTavernGameCardBaseDef) = 0x84
+     CTavernGameCardBaseDef();                               // 0x004E1195
+ };
+ 
+-CTavernGameCardBaseDef* CTavernGameCardBaseDef_Alloc()
++__forceinline CTavernGameCardBaseDef* CTavernGameCardBaseDef_Alloc()
+ {
+     return new CTavernGameCardBaseDef;
+-}
+\ No newline at end of file
++}
++
++CDefClassBase* __fastcall CTavernGameCardBaseDef::Alloc()
++{
++    return (CDefClassBase*)(CTavernGameCardBaseDef_Alloc());
++}
+--- a/rebuild/src/compiled/00/4e/CExplosionDef_Alloc_004e3096.cpp
++++ b/rebuild/src/compiled/00/4e/CExplosionDef_Alloc_004e3096.cpp
+@@ -9,12 +9,18 @@
+ // landed-trusted), null-checks the block and tail-jumps into the out-of-line default constructor
+ // (which returns `this`). The class is named from the constructor's manifest label when that label
+ // is unique. One of 12 bodies of this shape.
+-class CExplosionDef { public:
++class CDefClassBase;
++class CExplosionDef { public: static CDefClassBase* __fastcall Alloc(); public:
+     unsigned char _body[0x70];       // sizeof(CExplosionDef) = 0x70
+     CExplosionDef();                               // 0x004E1341
+ };
+ 
+-CExplosionDef* CExplosionDef_Alloc()
++__forceinline CExplosionDef* CExplosionDef_Alloc()
+ {
+     return new CExplosionDef;
+-}
+\ No newline at end of file
++}
++
++CDefClassBase* __fastcall CExplosionDef::Alloc()
++{
++    return (CDefClassBase*)(CExplosionDef_Alloc());
++}
+--- a/rebuild/src/compiled/00/4e/global_CopyBackBufferToTexture_004e4082.cpp
++++ b/rebuild/src/compiled/00/4e/global_CopyBackBufferToTexture_004e4082.cpp
+@@ -15,7 +15,8 @@
+ // worker @ 0x4dd487 (TextureFormat_Handler_14): __stdcall(bool*, bool*)
+ void __stdcall CopyBackBuffer_FormatStep(bool* a, bool* b);
+ 
+-CTexture* __fastcall CDisplayManager_CopyBackBufferToTexture(CDisplayManager* self, void* /*edx*/)
++class CGroupMemberMap { public: CGroupMemberMap(); };
++__forceinline CTexture* __fastcall CDisplayManager_CopyBackBufferToTexture(CDisplayManager* self, void* /*edx*/)
+ {
+     bool* a;
+     bool* b;
+@@ -23,4 +24,9 @@
+     { bool flagB; b = &flagB; }
+     CopyBackBuffer_FormatStep(a, b);
+     return (CTexture*)self;
+-}
+\ No newline at end of file
++}
++
++CGroupMemberMap::CGroupMemberMap()
++{
++    CDisplayManager_CopyBackBufferToTexture((CDisplayManager*)this, 0);
++}
+--- a/rebuild/src/compiled/00/4e/global_Fillnunsignedlongunsignedintunsignedlong_004e8bff.cpp
++++ b/rebuild/src/compiled/00/4e/global_Fillnunsignedlongunsignedintunsignedlong_004e8bff.cpp
+@@ -3,7 +3,9 @@
+ // std::_Fill_n<unsigned long*, unsigned int, unsigned long>
+ // __fastcall: ecx = dest, edx = count, [esp+4] = val (pointer to fill value)
+ // Returns the one-past-the-end output iterator in eax (walked dest pointer).
+-unsigned long * __fastcall Fill_n_ulong(unsigned long *dest, unsigned int count, unsigned long *val)
++class CDefIndex;
++namespace std { template <class T1, class T2, class T3> T1 __fastcall uninitialized_fill_n(T1, T2, T3 const&); }
++__forceinline unsigned long * __fastcall Fill_n_ulong(unsigned long *dest, unsigned int count, unsigned long *val)
+ {
+     for (; 0 < count; --count, ++dest)
+     {
+@@ -11,4 +13,9 @@
+             *dest = *val;
+     }
+     return dest;
+-}
+\ No newline at end of file
++}
++
++template <> CDefIndex* __fastcall std::uninitialized_fill_n< CDefIndex*,unsigned int,CDefIndex >(CDefIndex* a1, unsigned int a2, CDefIndex const& a3)
++{
++    return (CDefIndex*)(Fill_n_ulong((unsigned long*)a1, a2, (unsigned long*)&a3));
++}
+--- a/rebuild/src/compiled/00/4e/global_CopyPtrsCShopItemDef004e9bda_004e9bda.cpp
++++ b/rebuild/src/compiled/00/4e/global_CopyPtrsCShopItemDef004e9bda_004e9bda.cpp
+@@ -62,7 +62,9 @@
+     return result;
+ }
+ 
+-CShopItemDef* __fastcall CopyPtrs_CShopItemDef_004e9bda(const CShopItemDef* first, const CShopItemDef* last, CShopItemDef* result, const __false_type&)
++namespace std { struct __false_type; }
++namespace std { template <class T1> T1 * __fastcall __copy_ptrs(T1 const*, T1 const*, T1 *, std::__false_type const&); }
++template <> CShopItemDef* __fastcall std::__copy_ptrs< CShopItemDef >(CShopItemDef const* first, CShopItemDef const* last, CShopItemDef* result, std::__false_type const&)
+ {
+     return __copy(first, last, result, random_access_iterator_tag(), (int*)0);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/4e/std_map_T_004eb953_map_004eb953.cpp
++++ b/rebuild/src/compiled/00/4e/std_map_T_004eb953_map_004eb953.cpp
+@@ -20,7 +20,8 @@
+ };
+ }
+ 
+-std::map_T_004eb953* std::map_T_004eb953::map()
++class CMapLongComboMultiplierData { public: CMapLongComboMultiplierData(); };
++__forceinline std::map_T_004eb953* std::map_T_004eb953::map()
+ {
+     char* p;
+     char* q;
+@@ -28,4 +29,9 @@
+     { char b; q = &b; }
+     _Rb_tree_004dd233(p, q);
+     return (map_T_004eb953*)this;
+-}
+\ No newline at end of file
++}
++
++CMapLongComboMultiplierData::CMapLongComboMultiplierData()
++{
++    ((std::map_T_004eb953*)this)->map();
++}
+--- a/rebuild/src/compiled/00/4e/std_map_T_004eb971_map_004eb971.cpp
++++ b/rebuild/src/compiled/00/4e/std_map_T_004eb971_map_004eb971.cpp
+@@ -20,7 +20,8 @@
+ };
+ }
+ 
+-std::map_T_004eb971* std::map_T_004eb971::map()
++class CMapStatIncreasePerHitType { public: CMapStatIncreasePerHitType(); };
++__forceinline std::map_T_004eb971* std::map_T_004eb971::map()
+ {
+     char* p;
+     char* q;
+@@ -28,4 +29,9 @@
+     { char b; q = &b; }
+     _Rb_tree_004dd25d(p, q);
+     return (map_T_004eb971*)this;
+-}
+\ No newline at end of file
++}
++
++CMapStatIncreasePerHitType::CMapStatIncreasePerHitType()
++{
++    ((std::map_T_004eb971*)this)->map();
++}
+--- a/rebuild/src/compiled/00/4e/CObjectAugmentationsDef_Alloc_004ec526.cpp
++++ b/rebuild/src/compiled/00/4e/CObjectAugmentationsDef_Alloc_004ec526.cpp
+@@ -9,12 +9,18 @@
+ // landed-trusted), null-checks the block and tail-jumps into the out-of-line default constructor
+ // (which returns `this`). The class is named from the constructor's manifest label when that label
+ // is unique. One of 12 bodies of this shape.
+-class CObjectAugmentationsDef { public:
++class CDefClassBase;
++class CObjectAugmentationsDef { public: static CDefClassBase* __fastcall Alloc(); public:
+     unsigned char _body[0x8c];       // sizeof(CObjectAugmentationsDef) = 0x8c
+     CObjectAugmentationsDef();                               // 0x004EBBA3
+ };
+ 
+-CObjectAugmentationsDef* CObjectAugmentationsDef_Alloc()
++__forceinline CObjectAugmentationsDef* CObjectAugmentationsDef_Alloc()
+ {
+     return new CObjectAugmentationsDef;
+-}
+\ No newline at end of file
++}
++
++CDefClassBase* __fastcall CObjectAugmentationsDef::Alloc()
++{
++    return (CDefClassBase*)(CObjectAugmentationsDef_Alloc());
++}
+--- a/rebuild/src/compiled/00/4e/global_CopyPtrsCShopItemDef004ed102_004ed102.cpp
++++ b/rebuild/src/compiled/00/4e/global_CopyPtrsCShopItemDef004ed102_004ed102.cpp
+@@ -62,7 +62,9 @@
+     return result;
+ }
+ 
+-CShopItemDef* __fastcall CopyPtrs_CShopItemDef_004ed102(const CShopItemDef* first, const CShopItemDef* last, CShopItemDef* result, const __false_type&)
++namespace std { struct __false_type; }
++namespace std { template <class T1, class T2> T1 __fastcall __copy_ptrs(T1, T1, T1, std::__false_type const&); }
++template <> CShopItemDef* __fastcall std::__copy_ptrs< CShopItemDef*,CShopItemDef* >(CShopItemDef* first, CShopItemDef* last, CShopItemDef* result, std::__false_type const&)
+ {
+-    return __copy(first, last, result, random_access_iterator_tag(), (int*)0);
++    return __copy(((CShopItemDef const*)first), ((CShopItemDef const*)last), result, random_access_iterator_tag(), (int*)0);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/4e/global_CopyBackwardPtrsElement48004ed2f1_004ed2f1.cpp
++++ b/rebuild/src/compiled/00/4e/global_CopyBackwardPtrsElement48004ed2f1_004ed2f1.cpp
+@@ -51,7 +51,10 @@
+     return result;
+ }
+ 
+-SElement48* __fastcall CopyBackwardPtrs_Element48_004ed2f1(SElement48* first, SElement48* last, SElement48* result, const __false_type&)
++namespace std { struct __false_type; }
++class CShopItemDef;
++namespace std { template <class T1, class T2> T1 __fastcall __copy_backward_ptrs(T1, T1, T1, std::__false_type const&); }
++template <> CShopItemDef* __fastcall std::__copy_backward_ptrs< CShopItemDef*,CShopItemDef* >(CShopItemDef* first, CShopItemDef* last, CShopItemDef* result, std::__false_type const&)
+ {
+-    return __copy_backward(first, last, result, random_access_iterator_tag(), (int*)0);
++    return (CShopItemDef*)((__copy_backward(((SElement48*)first), ((SElement48*)last), ((SElement48*)result), random_access_iterator_tag(), (int*)0)));
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/52/CRetailTree00529230_operator_0052a070.cpp
++++ b/rebuild/src/compiled/00/52/CRetailTree00529230_operator_0052a070.cpp
+@@ -10,6 +10,8 @@
+ // either the head is reset for an empty source or the source's root is cloned under the head
+ // (Copy @ 0x00529230, with a named head local across the call), the leftmost/rightmost links
+ // re-derived and the count copied. The manifest label is propagated. One of 14 bodies.
++struct SDeadEntityNode;
++class CDeadEntityTree { public: SDeadEntityNode* _M_copy(SDeadEntityNode*, SDeadEntityNode*); };
+ struct CRetailTree_00529230 {
+     struct node {
+         unsigned char color;               // +0
+@@ -21,7 +23,6 @@
+     node* head;                            // +0
+     unsigned long size;                    // +4
+     void Erase(node* root);                // 0x00527860
+-    node* Copy(node* src, node* parent);   // 0x00529230
+     void Clear()
+     {
+         if (size) {
+@@ -47,7 +48,7 @@
+         }
+         else {
+             node* h = head;                // named: retail keeps the head in edi across the Copy call
+-            h->parent = Copy(other.head->parent, h);
++            h->parent = ((CRetailTree_00529230::node*)((CDeadEntityTree*)this)->_M_copy((SDeadEntityNode*)other.head->parent, (SDeadEntityNode*)h));
+             node* n = head->parent;
+             while (n->left)
+                 n = n->left;
+--- a/rebuild/src/compiled/00/54/CEditControlCentre_PeekConnectedToTrackNode_005486b0.cpp
++++ b/rebuild/src/compiled/00/54/CEditControlCentre_PeekConnectedToTrackNode_005486b0.cpp
+@@ -1,4 +1,6 @@
+ // Leaf: ?CEditControlCentre_PeekConnectedToTrackNode@@YIPAXPAVCEditControlCentre@@@Z
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_GETRESOLUTION_DECL
++#include "engine/CUserProfileManager.h"
+ class CEditControlCentre { public:
+     char pad0[0xC];
+     unsigned char connectedFlag;
+@@ -8,9 +10,14 @@
+     void* trackNodeB;
+ };
+ 
+-void* __fastcall CEditControlCentre_PeekConnectedToTrackNode(CEditControlCentre* self)
++__forceinline void* __fastcall CEditControlCentre_PeekConnectedToTrackNode(CEditControlCentre* self)
+ {
+     if (self->connectedFlag)
+         return self->trackNodeB;
+     return self->trackNodeA;
+-}
+\ No newline at end of file
++}
++
++unsigned long CUserProfileManager::GetResolution() const
++{
++    return (unsigned long)(CEditControlCentre_PeekConnectedToTrackNode((CEditControlCentre*)this));
++}
+--- a/rebuild/src/compiled/00/54/CEditControlCentre_PeekConnectedToTrackNode_005486d0.cpp
++++ b/rebuild/src/compiled/00/54/CEditControlCentre_PeekConnectedToTrackNode_005486d0.cpp
+@@ -1,3 +1,5 @@
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_GETREFRESHRATE_DECL
++#include "engine/CUserProfileManager.h"
+ class CThingTrackNode;
+ class CEditControlCentre { public:
+     char pad0[0xc];
+@@ -6,9 +8,14 @@
+     CThingTrackNode* m_connectedNode;
+ };
+ 
+-CThingTrackNode* __fastcall CEditControlCentre_PeekConnectedToTrackNode(const CEditControlCentre* self)
++__forceinline CThingTrackNode* __fastcall CEditControlCentre_PeekConnectedToTrackNode(const CEditControlCentre* self)
+ {
+     if (self->m_flag)
+         return self->m_connectedNode;
+     return *(CThingTrackNode* const*)((const char*)self + 0x4c);
+-}
+\ No newline at end of file
++}
++
++unsigned long CUserProfileManager::GetRefreshRate() const
++{
++    return (unsigned long)(CEditControlCentre_PeekConnectedToTrackNode((CEditControlCentre const*)this));
++}
+--- a/rebuild/src/compiled/00/54/CUserProfileManager_GetCameraSensitivity_0054a570.cpp
++++ b/rebuild/src/compiled/00/54/CUserProfileManager_GetCameraSensitivity_0054a570.cpp
+@@ -1 +1,8 @@
+-float __fastcall fn_0054a570(char* self){ if(self[0xc]) return *(float*)(self+0x124); return *(float*)(self+0x70); }
+\ No newline at end of file
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_GETEFFECTSDETAIL_DECL
++#include "engine/CUserProfileManager.h"
++__forceinline float __fastcall fn_0054a570(char* self){ if(self[0xc]) return *(float*)(self+0x124); return *(float*)(self+0x70); }
++
++float CUserProfileManager::GetEffectsDetail() const
++{
++    return fn_0054a570((char*)this);
++}
+--- a/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_InitialiseActivityInfo_00562710.cpp
++++ b/rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_InitialiseActivityInfo_00562710.cpp
+@@ -20,11 +20,11 @@
+     unsigned char NumDecPlacesToShow;                // +0x0c
+     bool          LowerIsBetter;                     // +0x0d
+ };
++class CRetailVectorSThreeStringEntry { public: void resize(unsigned int); };
+ struct CActivityVector {
+     CActivity* _M_start;
+     CActivity* _M_finish;
+     CActivity* _M_end_of_storage;
+-    void resize(unsigned int n);                     // 0x0056A230
+     CActivity& operator[](unsigned int n) { return _M_start[n]; }
+ };
+ 
+@@ -40,7 +40,7 @@
+ 
+ void CTCHeroOnlineScoreboard::InitialiseActivityInfo()
+ {
+-    ActivityInfo.resize(39);
++    ((CRetailVectorSThreeStringEntry*)&ActivityInfo)->resize(39);
+     ActivityInfo[0].Name = "TEXT_GUI_SCOREBOARD_ACTIVITY_NAME_MURDERS";   // 0x0124DADC
+     ActivityInfo[1].Name = "TEXT_GUI_SCOREBOARD_ACTIVITY_NAME_DECAPITATIONS";   // 0x0124DAAC
+     ActivityInfo[2].Name = "TEXT_GUI_SCOREBOARD_ACTIVITY_NAME_COMBATMULT";   // 0x0124DA7C
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_GetNumberOfAvailableAbilities_0057b3e2.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_GetNumberOfAvailableAbilities_0057b3e2.cpp
+@@ -16,6 +16,7 @@
+ // (`cmp esi,14h ; jne`) bumps the count for every level that is not -1.
+ // Layout: CTCBase::ParentThing +0x04; retail CThing: UsingComponents bitset +0x20, Components map {first, last} +0x44
+ // (PDB +0x48).
++#define FABLE_RETAIL_CTCHEROSTATS_GETNUMBEROFAVAILABLEABILITIES_DECL
+ #include "engine/EHeroAbility.h"   // NF34: ?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z (Ego_r + FableWin)
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+@@ -31,6 +32,7 @@
+ 
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #include "engine/CThing.h"
++#include "engine/CTCHeroStats.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ 
+ struct CTCHeroStats_Retail {
+@@ -40,7 +42,7 @@
+     long GetNumberOfAvailableAbilities() const;
+ };
+ 
+-long CTCHeroStats_Retail::GetNumberOfAvailableAbilities() const
++__forceinline long CTCHeroStats_Retail::GetNumberOfAvailableAbilities() const
+ {
+     const CTCInventoryAbilities* abilities = 0;
+     ParentThing->PeekTC(TCI_HERO_ABILITIES, &abilities);
+@@ -50,4 +52,9 @@
+             ++available;
+     }
+     return available;
+-}
+\ No newline at end of file
++}
++
++long CTCHeroStats::GetNumberOfAvailableAbilities() const
++{
++    return ((CTCHeroStats_Retail*)this)->GetNumberOfAvailableAbilities();
++}
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_AddHousePosition_0057cb4b.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_AddHousePosition_0057cb4b.cpp
+@@ -14,7 +14,9 @@
+ 
+ class CRegion;
+ 
++#define FABLE_RETAIL_CTCHEROSTATS_ADDHOUSEPOSITION_DECL
+ #include "engine/C3DVector.h"
++#include "engine/CTCHeroStats.h"
+ 
+ struct CHousePosition {                        // std::pair<const CRegion*, C3DVector>
+     const CRegion* first;
+@@ -36,7 +38,12 @@
+     void AddHousePosition(const CRegion* region, const C3DVector& position);
+ };
+ 
+-void CTCHeroStats_Retail::AddHousePosition(const CRegion* region, const C3DVector& position)
++__forceinline void CTCHeroStats_Retail::AddHousePosition(const CRegion* region, const C3DVector& position)
+ {
+     HousePositions.push_back(CHousePosition(region, position));
+-}
+\ No newline at end of file
++}
++
++void CTCHeroStats::AddHousePosition(CRegion const& a1, C3DVector const& a2)
++{
++    ((CTCHeroStats_Retail*)this)->AddHousePosition((CRegion const*)&a1, a2);
++}
+--- a/rebuild/src/compiled/00/58/CTCInventory_GetContextSensitiveItemGraphicIndex_00581cfd.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_GetContextSensitiveItemGraphicIndex_00581cfd.cpp
+@@ -39,15 +39,20 @@
+     long& operator[](unsigned long n) { return *(begin() + n); }
+ };
+ 
+-class CTCInventory { public:
++class CTCInventory { public: long GetContextSensitiveItemGraphicIndex(long) const; public:
+     unsigned char _pad_0x000[0x154];
+     CLongVector   ContextSensitiveItems;                  // 0x154 (PDB +0x178)
+     long GetContextSensitiveItemGraphicIndex(long index);
+ };
+ 
+-long CTCInventory::GetContextSensitiveItemGraphicIndex(long index)
++__forceinline long CTCInventory::GetContextSensitiveItemGraphicIndex(long index)
+ {
+     if (ContextSensitiveItems[index] > 0)
+         return CTCInventoryItem::GetEngineGraphic(ContextSensitiveItems[index]).BankIndex;
+     return 0;
+-}
+\ No newline at end of file
++}
++
++long CTCInventory::GetContextSensitiveItemGraphicIndex(long a1) const
++{
++    return ((CTCInventory*)this)->GetContextSensitiveItemGraphicIndex(a1);
++}
+--- a/rebuild/src/compiled/00/5b/std_map_T_005b2706_map_005b2706.cpp
++++ b/rebuild/src/compiled/00/5b/std_map_T_005b2706_map_005b2706.cpp
+@@ -20,7 +20,8 @@
+ };
+ }
+ 
+-std::map_T_005b2706* std::map_T_005b2706::map()
++class CComponentPairMap { public: CComponentPairMap(); };
++__forceinline std::map_T_005b2706* std::map_T_005b2706::map()
+ {
+     char* p;
+     char* q;
+@@ -28,4 +29,9 @@
+     { char b; q = &b; }
+     _Rb_tree_005b20f5(p, q);
+     return (map_T_005b2706*)this;
+-}
+\ No newline at end of file
++}
++
++CComponentPairMap::CComponentPairMap()
++{
++    ((std::map_T_005b2706*)this)->map();
++}
+--- a/rebuild/src/compiled/00/5b/std_map_T_005b2724_map_005b2724.cpp
++++ b/rebuild/src/compiled/00/5b/std_map_T_005b2724_map_005b2724.cpp
+@@ -20,7 +20,8 @@
+ };
+ }
+ 
+-std::map_T_005b2724* std::map_T_005b2724::map()
++class CComponentListMap { public: CComponentListMap(); };
++__forceinline std::map_T_005b2724* std::map_T_005b2724::map()
+ {
+     char* p;
+     char* q;
+@@ -28,4 +29,9 @@
+     { char b; q = &b; }
+     _Rb_tree_005b2136(p, q);
+     return (map_T_005b2724*)this;
+-}
+\ No newline at end of file
++}
++
++CComponentListMap::CComponentListMap()
++{
++    ((std::map_T_005b2724*)this)->map();
++}
+--- a/rebuild/src/compiled/00/5b/std_map_T_005b2747_map_005b2747.cpp
++++ b/rebuild/src/compiled/00/5b/std_map_T_005b2747_map_005b2747.cpp
+@@ -20,7 +20,8 @@
+ };
+ }
+ 
+-std::map_T_005b2747* std::map_T_005b2747::map()
++class CComponentMap { public: CComponentMap(); };
++__forceinline std::map_T_005b2747* std::map_T_005b2747::map()
+ {
+     char* p;
+     char* q;
+@@ -28,4 +29,9 @@
+     { char b; q = &b; }
+     _Rb_tree_005b21ca(p, q);
+     return (map_T_005b2747*)this;
+-}
+\ No newline at end of file
++}
++
++CComponentMap::CComponentMap()
++{
++    ((std::map_T_005b2747*)this)->map();
++}
+--- a/rebuild/src/compiled/00/5b/std_map_T_005b2e6c_map_005b2e6c.cpp
++++ b/rebuild/src/compiled/00/5b/std_map_T_005b2e6c_map_005b2e6c.cpp
+@@ -20,7 +20,8 @@
+ };
+ }
+ 
+-std::map_T_005b2e6c* std::map_T_005b2e6c::map()
++class CComponentStringMap { public: CComponentStringMap(); };
++__forceinline std::map_T_005b2e6c* std::map_T_005b2e6c::map()
+ {
+     char* p;
+     char* q;
+@@ -28,4 +29,9 @@
+     { char b; q = &b; }
+     _Rb_tree_005b2177(p, q);
+     return (map_T_005b2e6c*)this;
+-}
+\ No newline at end of file
++}
++
++CComponentStringMap::CComponentStringMap()
++{
++    ((std::map_T_005b2e6c*)this)->map();
++}
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_ConstructTitleString_005b6881.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_ConstructTitleString_005b6881.cpp
+@@ -50,8 +50,8 @@
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+ //   0x005B4A95 ?GetCurrentTotalArmorValue@CTCInventoryClothing@@QBEJXZ (was ?GetCurrentTotalArmorValue@CTCInventoryClothing_Retail@@QAEJXZ)
+-class CTCInventoryClothing { public: long GetCurrentTotalArmorValue() const; };
+-void CTCInventoryClothing_Retail::ConstructTitleString(CWideString& title)
++class CTCInventoryClothing { public: void ConstructTitleString(CWideString&); public: long GetCurrentTotalArmorValue() const; };
++__forceinline void CTCInventoryClothing_Retail::ConstructTitleString(CWideString& title)
+ {
+     {
+         CCharString symbol("TEXT_GUI_MENU_CLOTHING_TOTAL_ARMOUR");
+@@ -60,4 +60,9 @@
+     }
+     title += CWideString(L" ");
+     title += GFIntToWideString(reinterpret_cast<const CTCInventoryClothing*>(this)->GetCurrentTotalArmorValue());
+-}
+\ No newline at end of file
++}
++
++void CTCInventoryClothing::ConstructTitleString(CWideString& a1)
++{
++    ((CTCInventoryClothing_Retail*)this)->ConstructTitleString(a1);
++}
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetEngineGraphic_005d92d0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetEngineGraphic_005d92d0.cpp
+@@ -1,4 +1,5 @@
+ // Leaf: ?CTCInventoryItem_GetEngineGraphic@@YIPAVCEngineGraphic@@PAVCTCInventoryItem@@@Z
++class CEngineGraphic;
+ struct RcVtbl {
+     void (__fastcall *dtor)(void *self);
+     void (__fastcall *release_dtor)(void *self);
+@@ -7,12 +8,12 @@
+     RcVtbl *vtbl;
+     long    refs;
+ };
+-class CTCInventoryItem { public:
++class CTCInventoryItem { public: CEngineGraphic const& GetEngineGraphic() const; public:
+     char    pad[0x0c];
+     RcObj  *m_holder;
+ };
+ class CEngineGraphic;
+-CEngineGraphic * __fastcall CTCInventoryItem_GetEngineGraphic(CTCInventoryItem *self)
++__forceinline CEngineGraphic * __fastcall CTCInventoryItem_GetEngineGraphic(CTCInventoryItem *self)
+ {
+     RcObj *p = self->m_holder;
+     if (p)
+@@ -23,4 +24,9 @@
+             p->vtbl->release_dtor(p);
+     }
+     return ret;
+-}
+\ No newline at end of file
++}
++
++CEngineGraphic const& CTCInventoryItem::GetEngineGraphic() const
++{
++    return *(CEngineGraphic const*)(CTCInventoryItem_GetEngineGraphic((CTCInventoryItem*)this));
++}
+--- a/rebuild/src/compiled/00/5d/CTCWeapon_GetUnsheatheAnim_005da540.cpp
++++ b/rebuild/src/compiled/00/5d/CTCWeapon_GetUnsheatheAnim_005da540.cpp
+@@ -11,6 +11,8 @@
+ // Shape: the reference to the old position is taken before the GetPos call (esi), the difference is a
+ // C3DVector temporary kept on the x87 stack (three `fstp st(0)` after the compare), its squared length summed
+ // z*z + y*y + x*x by VC; `len2 > e*e` gives `fcompp ; test ah,5 ; jp` with the moving case falling through.
++class CCharString;
++#define FABLE_RETAIL_CTCWEAPON_GETUNSHEATHEANIM_DECL
+ #include "engine/CTCWeapon.h"
+ 
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -39,11 +41,16 @@
+     const CCharString& GetUnsheatheAnim() const;
+ };
+ 
+-const CCharString& CTCWeapon_Anims::GetUnsheatheAnim() const
++__forceinline const CCharString& CTCWeapon_Anims::GetUnsheatheAnim() const
+ {
+     CThing* thing = GetParentThing();
+     const C3DVector& last = thing->GetPhysicsTC()->m_lastPosition;
+     if ((thing->GetPos() - last).GetSquaredMagnitude() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO)
+         return GetDef()->UnsheatheToNormalAnim;
+     return GetDef()->UnsheatheToCombatAnim;
+-}
+\ No newline at end of file
++}
++
++CCharString const& CTCWeapon::GetUnsheatheAnim() const
++{
++    return ((CTCWeapon_Anims*)this)->GetUnsheatheAnim();
++}
+--- a/rebuild/src/compiled/00/5d/CTCWeapon_GetSheatheAnim_005da5a0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCWeapon_GetSheatheAnim_005da5a0.cpp
+@@ -11,6 +11,8 @@
+ // Shape: the reference to the old position is taken before the GetPos call (esi), the difference is a
+ // C3DVector temporary kept on the x87 stack (three `fstp st(0)` after the compare), its squared length summed
+ // z*z + y*y + x*x by VC; `len2 > e*e` gives `fcompp ; test ah,5 ; jp` with the moving case falling through.
++class CCharString;
++#define FABLE_RETAIL_CTCWEAPON_GETSHEATHEANIM_DECL
+ #include "engine/CTCWeapon.h"
+ 
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -39,11 +41,16 @@
+     const CCharString& GetSheatheAnim() const;
+ };
+ 
+-const CCharString& CTCWeapon_Anims::GetSheatheAnim() const
++__forceinline const CCharString& CTCWeapon_Anims::GetSheatheAnim() const
+ {
+     CThing* thing = GetParentThing();
+     const C3DVector& last = thing->GetPhysicsTC()->m_lastPosition;
+     if ((thing->GetPos() - last).GetSquaredMagnitude() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO)
+         return GetDef()->SheatheFromNormalAnim;
+     return GetDef()->SheatheFromCombatAnim;
+-}
+\ No newline at end of file
++}
++
++CCharString const& CTCWeapon::GetSheatheAnim() const
++{
++    return ((CTCWeapon_Anims*)this)->GetSheatheAnim();
++}
+--- a/rebuild/src/compiled/00/5e/CTCTavernGame_RenderText_005ec7c0.cpp
++++ b/rebuild/src/compiled/00/5e/CTCTavernGame_RenderText_005ec7c0.cpp
+@@ -81,13 +81,13 @@
+     void* _vtable;
+     void* Data;
+ };
++class CEnginePrimitiveHandleVector { public: void AppendDefault(); };
+ struct CHandleVector {                          // STLport vector<CEnginePrimitiveHandle> (12 bytes)
+     CEnginePrimitiveHandle* _M_start;
+     CEnginePrimitiveHandle* _M_finish;
+     CEnginePrimitiveHandle* _M_end_of_storage;
+     CEnginePrimitiveHandle* end() { return _M_finish; }
+     CEnginePrimitiveHandle& back() { return *(end() - 1); }
+-    void AddDefaultHandle_005ed940();           // 0x005ED940
+ };
+ 
+ class CIEngine { public:
+@@ -117,7 +117,7 @@
+                                const CFontBank& font, CRGBColour colour)
+ {
+     font.Preload(text, false);
+-    Handles.AddDefaultHandle_005ed940();
++    ((CEnginePrimitiveHandleVector*)&Handles)->AppendDefault();
+     C2DExtentsI size = GPDisplayManager->GetRenderTargetDimensions();
+     CEnginePrimitive2DText primitive(0, C2DVector(size.X * x, size.Y * y), 0x45, 1.0f, text, font, colour, 0);
+     info.Engine->AddPrimitive(&Handles.back(), &primitive, 0xc0);
+--- a/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetAbilityGraphicIndex_005ede7f.cpp
++++ b/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetAbilityGraphicIndex_005ede7f.cpp
+@@ -18,12 +18,18 @@
+     AbilityDef* def;     // +4
+ };
+ 
+-class CTCInventoryAbilities { public:
++enum EHeroAbility { EHeroAbility_Force32 = 0x7fffffff };
++class CTCInventoryAbilities { public: long GetAbilityGraphicIndex(EHeroAbility) const; public:
+     char          pad[0x160];
+     AbilityEntry* entries; // +0x160
+ };
+ 
+-int __fastcall CTCInventoryAbilities_GetAbilityGraphicIndex(CTCInventoryAbilities* abilities, void* /*edx*/, int index)
++__forceinline int __fastcall CTCInventoryAbilities_GetAbilityGraphicIndex(CTCInventoryAbilities* abilities, void* /*edx*/, int index)
+ {
+     return abilities->entries[index].def->graphicIndex;
+-}
+\ No newline at end of file
++}
++
++long CTCInventoryAbilities::GetAbilityGraphicIndex(EHeroAbility a1) const
++{
++    return (long)(CTCInventoryAbilities_GetAbilityGraphicIndex((CTCInventoryAbilities*)this, 0, (int)a1));
++}
+--- a/rebuild/src/compiled/00/61/CThing_GetTCDriverCTCDExperienceOrb_00617d30.cpp
++++ b/rebuild/src/compiled/00/61/CThing_GetTCDriverCTCDExperienceOrb_00617d30.cpp
+@@ -1,15 +1,21 @@
+-class CThing { public:
++class CTCDRegionExit;
++class CThing { public: template <class T1> bool PeekTCDriver(T1 **) const; public:
+     char pad00[0x2c];
+     unsigned char f2c;   // +0x2c flags byte
+     char pad2d[0x5c-0x2d];
+     void* f5c;           // +0x5c
+ };
+ 
+-bool __fastcall GetTCDriver_CTCDExperienceOrb(CThing* self, int /*edx*/, void** out)
++__forceinline bool __fastcall GetTCDriver_CTCDExperienceOrb(CThing* self, int /*edx*/, void** out)
+ {
+     if (self->f2c & 0x10) {
+         *out = self->f5c;
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
++
++template <> bool CThing::PeekTCDriver< CTCDRegionExit const >(CTCDRegionExit const** a1) const
++{
++    return GetTCDriver_CTCDExperienceOrb((CThing*)this, 0, (void**)a1);
++}
+--- a/rebuild/src/compiled/00/61/global_GFSerialiseVectorBinaryIn_006194a0.cpp
++++ b/rebuild/src/compiled/00/61/global_GFSerialiseVectorBinaryIn_006194a0.cpp
+@@ -55,13 +55,13 @@
+         Angle = 0;
+     }
+ };
++class CRetailVectorSPersistRecord1C { public: void resize(unsigned int); };
+ namespace std {
+ template <class T> class vector {
+ public:
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;
+-    void resize(unsigned int newSize);                      // 0x00619220
+     T* begin() { return _M_start; }
+     T& operator[](unsigned int n) { return *(begin() + n); }
+ };
+@@ -83,7 +83,7 @@
+     CPersistTraits<T> traits;
+     long count;
+     ReadCount(stream, &count);
+-    out.resize(count);
++    ((CRetailVectorSPersistRecord1C*)&out)->resize(count);
+     for (long i = 0; i < count; ++i)
+         traits.TransferBinaryIn(stream, &out[i]);
+ }
+--- a/rebuild/src/compiled/00/62/global_pushheap_00623f80.cpp
++++ b/rebuild/src/compiled/00/62/global_pushheap_00623f80.cpp
+@@ -36,7 +36,8 @@
+     bool operator()(const CTestQuest& a, const CTestQuest& b) const;   // 0x006238A0
+ };
+ 
+-void __fastcall __push_heap(CTestQuest* first, int holeIndex, int topIndex, CTestQuest val, CTestQuestNameCompare comp)
++namespace std { template <class T1, class T2, class T3, class T4> void __fastcall __push_heap(T1, T2, T2, T3, T4); }
++template <> void __fastcall std::__push_heap< CTestQuest*,int,CTestQuest,CTestQuestNameCompare >(CTestQuest* first, int holeIndex, int topIndex, CTestQuest val, CTestQuestNameCompare comp)
+ {
+     int parent = (holeIndex - 1) / 2;
+     while (holeIndex > topIndex && comp(*(first + parent), val)) {
+--- a/rebuild/src/compiled/00/63/CPlayer_InitModes_00636e50.cpp
++++ b/rebuild/src/compiled/00/63/CPlayer_InitModes_00636e50.cpp
+@@ -15,7 +15,7 @@
+ enum EPlayerMode;                                    // MS forward enum, as engine/CPlayer.h's FABLE_RETAIL_PLAYER branch
+ 
+ class CPlayer : public CPlayerLayout
+-{
++{ private: void InitModes(); private:
+ public:
+     bool IsMainPlayer() const;   // 0x00487520
+     // ?AddMode@CPlayer@@QAEXW4EPlayerMode@@_N@Z (Ego_r.pdb 0x00554BE0 + FableWin.pdb), the engine/CPlayer.h declaration.
+@@ -31,7 +31,7 @@
+     void InitModes();
+ };
+ 
+-void CPlayer_Methods::InitModes()
++__forceinline void CPlayer_Methods::InitModes()
+ {
+     if (this->Local) {
+         if (IsMainPlayer())
+@@ -39,4 +39,9 @@
+         if (this->Local)
+             AddMode((EPlayerMode)0, true);
+     }
+-}
+\ No newline at end of file
++}
++
++void CPlayer::InitModes()
++{
++    ((CPlayer_Methods*)this)->InitModes();
++}
+--- a/rebuild/src/compiled/00/63/NThingMapCThingMapManager_Init_00638540.cpp
++++ b/rebuild/src/compiled/00/63/NThingMapCThingMapManager_Init_00638540.cpp
+@@ -23,6 +23,7 @@
+     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011();
+     virtual CWorldMap* GetWorldMap();           // slot 12 (+0x30)
+ };
++namespace NThingMap { class CThingMapManagerClearView { public: void Clear(); }; }
+ namespace NThingMap {
+ void __fastcall InitLayerInfo();                // 0x006379D0 (Ego_r / FableWin ?InitLayerInfo@NThingMap@@YIXXZ, a namespace function)
+ struct SGameMapCell { void* PMap; long Count; };
+@@ -39,7 +40,6 @@
+     unsigned char      _pad14[0x30 - 0x14];
+     long               Width;                   // +0x30
+     long               Height;                  // +0x34
+-    void ClearGameMaps();                       // 0x006380C0
+     void Init(CWorld* world, long unused);
+ };
+ 
+@@ -47,7 +47,7 @@
+ {
+     InitLayerInfo();
+     PWorld = world;
+-    ClearGameMaps();
++    ((NThingMap::CThingMapManagerClearView*)this)->Clear();
+     Width = world->GetWorldMap()->GetBounds().GetWidth() / 128;
+     Height = world->GetWorldMap()->GetBounds().GetHeight() / 128;
+     Cells.resize(Width * Height);
+--- a/rebuild/src/compiled/00/64/CBaseIntelligentPointer_CBaseIntelligentPointer_00640040.cpp
++++ b/rebuild/src/compiled/00/64/CBaseIntelligentPointer_CBaseIntelligentPointer_00640040.cpp
+@@ -1,4 +1,6 @@
+ // Zero the first 2 dword members and return `this`. __fastcall this=ecx.
++#define FABLE_RETAIL_CDISPLAYVIEWMANAGER_CDISPLAYVIEWMANAGER_DECL
++#include "engine/CDisplayViewManager.h"
+ #pragma pack(push,1)
+ struct T {
+     int f0;
+@@ -6,8 +8,13 @@
+     T* Init();
+ };
+ #pragma pack(pop)
+-T* T::Init() {
++__forceinline T* T::Init() {
+     this->f0 = 0;
+     this->f1 = 0;
+     return this;
+-}
+\ No newline at end of file
++}
++
++CDisplayViewManager::CDisplayViewManager()
++{
++    ((T*)this)->Init();
++}
+--- a/rebuild/src/compiled/00/64/E2_E2_00643eb1.cpp
++++ b/rebuild/src/compiled/00/64/E2_E2_00643eb1.cpp
+@@ -1,3 +1,9 @@
+ struct C00643eb1 { int x; void M(); };
+ // Leaf: ?M@C00643eb1@@QAEXXZ
+-void C00643eb1::M(){ }
+\ No newline at end of file
++namespace NPlayerGui { class CDrawAutoPickups { public: void Update(); }; }
++__forceinline void C00643eb1::M(){ }
++
++void NPlayerGui::CDrawAutoPickups::Update()
++{
++    ((C00643eb1*)this)->M();
++}
+--- a/rebuild/src/compiled/00/64/CDrawQuickAccessIcons_OnHeroHit_0064da5c.cpp
++++ b/rebuild/src/compiled/00/64/CDrawQuickAccessIcons_OnHeroHit_0064da5c.cpp
+@@ -1,5 +1,10 @@
+ #pragma optimize("s",on)
+ struct OH { char pad[0x2c]; int f2c; char pad2[0x34-0x30]; char f34; };
+ // Naming (NF481 gen): 0x0064B668 ?ClearSoundEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ (was ?h_0064da5c@@YIXPAUOH@@@Z, MEMBER)
+-namespace NPlayerGui { class CDrawQuickAccessIcons { public: void ClearSoundEffects(void); }; }  /* NF481: PDB declaration (bodiless, r3) */
+-void __fastcall fn_0064da5c(OH* icons){ reinterpret_cast<NPlayerGui::CDrawQuickAccessIcons*>(icons)->ClearSoundEffects(); icons->f2c = -1; icons->f34 = 0; }
+\ No newline at end of file
++namespace NPlayerGui { class CDrawQuickAccessIcons { public: void OnHeroHit(); public: void ClearSoundEffects(void); }; }  /* NF481: PDB declaration (bodiless, r3) */
++__forceinline void __fastcall fn_0064da5c(OH* icons){ reinterpret_cast<NPlayerGui::CDrawQuickAccessIcons*>(icons)->ClearSoundEffects(); icons->f2c = -1; icons->f34 = 0; }
++
++void NPlayerGui::CDrawQuickAccessIcons::OnHeroHit()
++{
++    fn_0064da5c((OH*)this);
++}
+--- a/rebuild/src/compiled/00/65/global_stdlistallocatesentinel0x142_00655ba9.cpp
++++ b/rebuild/src/compiled/00/65/global_stdlistallocatesentinel0x142_00655ba9.cpp
+@@ -1,3 +1,10 @@
+ #pragma optimize("s",on)
+ #include <stdlib.h>
+-struct CircularNode_00655ba9{CircularNode_00655ba9* next;CircularNode_00655ba9* previous;};void** __fastcall std_list_allocate_sentinel_0x14_2(void** out,void* unusedRegister,void* unusedStack){(void)unusedRegister;(void)unusedStack;*(unsigned long*)out&=0;CircularNode_00655ba9* node=(CircularNode_00655ba9*)malloc(0x14);node->next=node;node->previous=node;*out=node;return out;}
+\ No newline at end of file
++struct CircularNode_00655ba9{CircularNode_00655ba9* next;CircularNode_00655ba9* previous;};namespace NPlayerGui { struct CRetailAllocator; }
++namespace NPlayerGui { class CRetailList_StatUpdate { public: CRetailList_StatUpdate(NPlayerGui::CRetailAllocator const&); }; }
++__forceinline void** __fastcall std_list_allocate_sentinel_0x14_2(void** out,void* unusedRegister,void* unusedStack){(void)unusedRegister;(void)unusedStack;*(unsigned long*)out&=0;CircularNode_00655ba9* node=(CircularNode_00655ba9*)malloc(0x14);node->next=node;node->previous=node;*out=node;return out;}
++
++NPlayerGui::CRetailList_StatUpdate::CRetailList_StatUpdate(NPlayerGui::CRetailAllocator const& a1)
++{
++    std_list_allocate_sentinel_0x14_2((void**)this, 0, (void*)&a1);
++}

@@ -1,0 +1,5 @@
+CGameScriptThing.h
+CItem.h
+CScriptGameResourceObjectScriptedThingBase.h
+CTCVillage.h
+PKCThread.h

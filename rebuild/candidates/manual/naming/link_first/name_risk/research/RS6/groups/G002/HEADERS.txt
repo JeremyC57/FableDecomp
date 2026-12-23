@@ -1,0 +1,4 @@
+CGamePlayerInterface.h
+CPlayerGui.h
+CTCInventoryExperience.h
+CTCInventoryItem.h

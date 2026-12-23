@@ -1,0 +1,381 @@
+--- a/rebuild/src/compiled/00/c0/CString_Release_00c0b910.cpp
++++ b/rebuild/src/compiled/00/c0/CString_Release_00c0b910.cpp
+@@ -34,6 +34,7 @@
+ extern CStringData* _NullString;                // 0x0139C8FC
+ extern char* _afxPchNil;                        // 0x0139C900
+ 
++void __fastcall OperatorDelete_thunk_00c0b900(void*);
+ class CString {
+ public:
+     char* m_pchData;                            // +0x00
+@@ -43,7 +44,6 @@
+         return ((CStringData*)m_pchData) - 1;
+     }
+     void Init() { m_pchData = _afxPchNil; }
+-    static void __fastcall FreeData(CStringData* pData);   // 0x00C0B900
+     void Release();
+ };
+ 
+@@ -52,7 +52,7 @@
+     if (GetData() != _NullString) {
+         LIB_ASSERT(GetData()->nRefs != 0)
+         if (InterlockedDecrement(&GetData()->nRefs) <= 0)
+-            FreeData(GetData());
++            OperatorDelete_thunk_00c0b900((void*)(GetData()));
+         Init();
+     }
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c0/CString_Release_00c0b9f0.cpp
++++ b/rebuild/src/compiled/00/c0/CString_Release_00c0b9f0.cpp
+@@ -30,10 +30,10 @@
+ };
+ extern CStringData* _NullString;                // 0x0139C8FC
+ 
++void __fastcall OperatorDelete_thunk_00c0b900(void*);
+ class CString {
+ public:
+     char* m_pchData;                            // +0x00
+-    static void __fastcall FreeData(CStringData* pData);   // 0x00C0B900
+     static void __stdcall Release(CStringData* pData);
+ };
+ 
+@@ -42,6 +42,6 @@
+     if (pData != _NullString) {
+         LIB_ASSERT(pData->nRefs != 0)
+         if (InterlockedDecrement(&pData->nRefs) <= 0)
+-            FreeData(pData);
++            OperatorDelete_thunk_00c0b900((void*)pData);
+     }
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c0/CString_CString_00c0ba40.cpp
++++ b/rebuild/src/compiled/00/c0/CString_CString_00c0ba40.cpp
+@@ -33,6 +33,7 @@
+ };
+ extern CStringData* _NullString;                // 0x0139C8FC
+ 
++void __fastcall OperatorDelete_thunk_00c0b900(void*);
+ class CString {
+ public:
+     char* m_pchData;                            // +0x00
+@@ -41,7 +42,6 @@
+         LIB_ASSERT(m_pchData != NULL)
+         return ((CStringData*)m_pchData) - 1;
+     }
+-    static void __fastcall FreeData(CStringData* data);   // 0x00C0B900
+     ~CString();
+ };
+ 
+@@ -49,6 +49,6 @@
+ {
+     if (GetData() != _NullString) {
+         if (InterlockedDecrement(&GetData()->nRefs) <= 0)
+-            FreeData(GetData());
++            OperatorDelete_thunk_00c0b900((void*)(GetData()));
+     }
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c3/CShaderResourceList00c3b670_CShaderResourceList00c3b670_00c3b670.cpp
++++ b/rebuild/src/compiled/00/c3/CShaderResourceList00c3b670_CShaderResourceList00c3b670_00c3b670.cpp
+@@ -7,18 +7,17 @@
+ // one this body carries no EH frame, so the base is modelled without a destructor here.
+ // The manifest label "CControllerDisconnect::CControllerDisconnect" is propagated and rejected
+ // (the NUISystem::CControllerDisconnect constructors are 0x0041CBE4-shaped). Class named by shape.
+-struct CShaderResourceBase_00c3b710 {          // 4 bytes
+-    unsigned char _body[4];
+-    CShaderResourceBase_00c3b710(const CShaderResourceBase_00c3b710& other);   // 0x00C0DAB0
+-};
+ 
+-struct CShaderResourceList_00c3b670 : CShaderResourceBase_00c3b710 {
++
++#define FABLE_RETAIL_CSTRING_CSTRING_DECL
++#include "engine/CString.h"
++struct CShaderResourceList_00c3b670 : CString {
+     void*         m_pItems;                    // +0x04 (not shared by the copy)
+     unsigned long m_count;                     // +0x08
+     CShaderResourceList_00c3b670(const CShaderResourceList_00c3b670& other);
+ };
+ 
+ CShaderResourceList_00c3b670::CShaderResourceList_00c3b670(const CShaderResourceList_00c3b670& other)
+-    : CShaderResourceBase_00c3b710(other), m_pItems(0), m_count(0)
++    : CString((CString const&)other), m_pItems(0), m_count(0)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c3/CShaderResourceArray_CShaderResourceArraycopyctor_00c3b710.cpp
++++ b/rebuild/src/compiled/00/c3/CShaderResourceArray_CShaderResourceArraycopyctor_00c3b710.cpp
+@@ -10,12 +10,12 @@
+     ~CShaderResourceBase_00c3b710();
+ };
+ 
++class CAutoDeleteArray_00c31810 { public: void Resize(unsigned long); };
+ struct CResourceItems_00c3b710 {           // +4: {items, count}
+     void** m_pItems;
+     unsigned long m_count;
+     CResourceItems_00c3b710() : m_pItems(0), m_count(0) { }
+     ~CResourceItems_00c3b710();
+-    void Resize(unsigned long count);      // 0x00C31810
+     void** At(unsigned long index);        // 0x00C2EBC0
+ };
+ 
+@@ -27,7 +27,7 @@
+ CEventRecord::CEventRecord(const CEventRecord& other)
+     : CShaderResourceBase_00c3b710(other), m_items()
+ {
+-    m_items.Resize(other.m_items.m_count);
++    ((CAutoDeleteArray_00c31810*)&m_items)->Resize(other.m_items.m_count);
+     for (unsigned long i = 0; i < m_items.m_count; ++i)
+         *m_items.At(i) = *const_cast<CResourceItems_00c3b710&>(other.m_items).At(i);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c4/CAmbientEmitter_ProcessEvents_00c44bd0.cpp
++++ b/rebuild/src/compiled/00/c4/CAmbientEmitter_ProcessEvents_00c44bd0.cpp
+@@ -37,9 +37,9 @@
+     unsigned char m_impl[0x28];             // +0x08
+ };
+ 
++class T { public: int GetIntMember_00c2d0f0(); };
+ class CClock {
+ public:
+-    unsigned long GetTime() const;          // 0x00C2D0F0
+ };
+ 
+ struct CSoundSystem {
+@@ -104,7 +104,7 @@
+ void CAmbientEmitter::ProcessEvents()
+ {
+     CAmbientEvent* event;
+-    while ((event = m_events.GetFirst()) != 0 && event->m_time <= GetBank()->m_pSystem->m_clock.GetTime()) {
++    while ((event = m_events.GetFirst()) != 0 && event->m_time <= ((unsigned long)((T*)(&GetBank()->m_pSystem->m_clock))->GetIntMember_00c2d0f0())) {
+         m_events.RemoveItem(event);
+         if (!GetBank()->m_bMuted)
+             event->Trigger(this);
+--- a/rebuild/src/compiled/00/c4/CUnprovenKeyedList00c46c40_IsLess_00c46c60.cpp
++++ b/rebuild/src/compiled/00/c4/CUnprovenKeyedList00c46c40_IsLess_00c46c60.cpp
+@@ -10,25 +10,23 @@
+ //   (equal, less, key equal, key less) is the J029 one. The key compare helpers are register-argument (`__fastcall`) here, the
+ //   form libpk's LTCG build gives them.
+ // Shape: `return a->Key < b->Key;` -- the key at +0x4 of the item, the bool result widened to the int return (`movzx eax,al`).
+-class CUnprovenKey_00c46c40 {                       // descriptive: 12-byte float key; 0x00C466B0 (jmp 0x00C46DC0) compares floats +0x00 / +0x04, 0x00C466C0 orders on +0x08 first
+-public:
+-    float Data[3];                          // three floats (operator== compares +0x00 / +0x04 through 0x00C46DC0)
+-};
+-bool __fastcall operator==(const CUnprovenKey_00c46c40& a, const CUnprovenKey_00c46c40& b);   // 0x00C466B0
+-bool __fastcall operator<(const CUnprovenKey_00c46c40& a, const CUnprovenKey_00c46c40& b);    // 0x00C466C0
++
++#include "libpk/SRegionLookupKey.h"
++bool __fastcall operator==(const SRegionLookupKey& a, const SRegionLookupKey& b);   // 0x00C466B0
++bool __fastcall operator<(const SRegionLookupKey& a, const SRegionLookupKey& b);    // 0x00C466C0
+ 
+ class CUnprovenItem_00c46c40 {
+ public:
+     unsigned char _pad00[0x4];                // descriptive
+-    CUnprovenKey_00c46c40 Key;                       // +0x4
++    SRegionLookupKey Key;                       // +0x4
+ };
+ 
+ class CUnprovenKeyedList_00c46c40 {
+ public:
+     virtual int IsEqual(CUnprovenItem_00c46c40* a, CUnprovenItem_00c46c40* b) const;                       // 0x00C46C40
+     virtual int IsLess(CUnprovenItem_00c46c40* a, CUnprovenItem_00c46c40* b) const;                        // 0x00C46C60
+-    virtual int IsKeyEqual(const CUnprovenKey_00c46c40* key, CUnprovenItem_00c46c40* item) const;      // 0x00C46C80
+-    virtual int IsKeyLess(const CUnprovenKey_00c46c40* key, CUnprovenItem_00c46c40* item) const;       // 0x00C46CA0
++    virtual int IsKeyEqual(const SRegionLookupKey* key, CUnprovenItem_00c46c40* item) const;      // 0x00C46C80
++    virtual int IsKeyLess(const SRegionLookupKey* key, CUnprovenItem_00c46c40* item) const;       // 0x00C46CA0
+ };
+ 
+ int CUnprovenKeyedList_00c46c40::IsLess(CUnprovenItem_00c46c40* a, CUnprovenItem_00c46c40* b) const
+--- a/rebuild/src/compiled/00/c4/CAmbientSource_ProcessTriggers_00c46f90.cpp
++++ b/rebuild/src/compiled/00/c4/CAmbientSource_ProcessTriggers_00c46f90.cpp
+@@ -55,9 +55,9 @@
+     CAmbientChannel(unsigned long soundId); // 0x00C62120
+ };
+ 
++class T { public: int GetIntMember_00c2d0f0(); };
+ class CClock {
+ public:
+-    unsigned long GetTime() const;          // 0x00C2D0F0
+ };
+ 
+ struct CSoundSystem {
+@@ -111,7 +111,7 @@
+ void CAmbientSource::ProcessTriggers()
+ {
+     CAmbientTrigger* trigger;
+-    while ((trigger = m_triggers.GetFirst()) != 0 && trigger->m_time <= m_pSet->m_pBank->m_pSystem->m_clock.GetTime()) {
++    while ((trigger = m_triggers.GetFirst()) != 0 && trigger->m_time <= ((unsigned long)((T*)&m_pSet->m_pBank->m_pSystem->m_clock)->GetIntMember_00c2d0f0())) {
+         m_triggers.RemoveItem(trigger);
+         trigger->Play(this);
+         trigger->Schedule(this);
+--- a/rebuild/src/compiled/00/c4/PKRACMasterObject_CMasterObjectLoadScriptInfo00c4c8b0_00c4c8b0.cpp
++++ b/rebuild/src/compiled/00/c4/PKRACMasterObject_CMasterObjectLoadScriptInfo00c4c8b0_00c4c8b0.cpp
+@@ -23,12 +23,12 @@
+     virtual unsigned long GetCount();
+ };
+ 
++class CDependency_00c4c6c0 { public: void OnFinalized(); };
+ struct CMasterObject_00c4c8b0 {
+     unsigned char _pad0[0x10];
+     unsigned char m_section[0x18];          // +0x10: the profiling section
+     bool m_finalised;                      // +0x28
+     void Reset();                          // 0x00C4C330
+-    void Commit();                         // 0x00C4C6C0
+     void LoadScriptInfo(IScriptReader_00c4c8b0* reader, void* a, unsigned long stride, char* b, void* c, unsigned long d);
+ };
+ 
+@@ -59,6 +59,6 @@
+         delete slave;
+         Reset();
+     } else {
+-        Commit();
++        ((CDependency_00c4c6c0*)this)->OnFinalized();
+     }
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0.cpp
++++ b/rebuild/src/compiled/00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0.cpp
+@@ -27,12 +27,12 @@
+     virtual unsigned long GetCount();
+ };
+ 
++class CDependency_00c4c6c0 { public: void OnFinalized(); };
+ struct CMasterObject_00c4c8b0 {
+     unsigned char _pad0[0x10];
+     unsigned char m_section[0x18];          // +0x10: the profiling section
+     bool m_finalised;                      // +0x28
+     void Reset();                          // 0x00C4C330
+-    void Commit();                         // 0x00C4C6C0
+     void LoadSlave(IScriptReader_00c4c8b0* reader, void* a, unsigned long stride, void* d);
+ };
+ 
+@@ -62,6 +62,6 @@
+         delete slave;
+         Reset();
+     } else {
+-        Commit();
++        ((CDependency_00c4c6c0*)this)->OnFinalized();
+     }
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c6/CVtable012b938c_OnComplete_00c62c30.cpp
++++ b/rebuild/src/compiled/00/c6/CVtable012b938c_OnComplete_00c62c30.cpp
+@@ -9,9 +9,9 @@
+ // Shape: `this` in ebx; the byte flag tested once, the whole word passed on.
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
++class CMasterObject_00c4c7a0 { public: void ReceiveObject(bool); };
+ class PKRACMasterObject {                           // the RA master the slave reports to (".\PKRACMasterObject.cpp")
+ public:
+-    void ReceiveObject(bool success);               // 0x00C4C7A0 (thiscall `ret 4`; catalog "RACMasterObject_ReceiveObject")
+ };
+ #include "libpk/PKRASlaveObject.h"
+ 
+@@ -19,6 +19,6 @@
+ {
+     if (success)
+         memcpy(m_pDest, m_pBuffer + m_offset, m_size);
+-    m_pOwner->ReceiveObject(success);
++    ((CMasterObject_00c4c7a0*)m_pOwner)->ReceiveObject(success);
+     delete this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c6/PKRASlaveObject_OnComplete_00c62e40.cpp
++++ b/rebuild/src/compiled/00/c6/PKRASlaveObject_OnComplete_00c62e40.cpp
+@@ -7,14 +7,14 @@
+ // Name: descriptive (libpk, no PDB). The first parameter is a bool because the derived override 0x00C62C30 tests it as a byte
+ //   (`test al,al`); both pass the whole word on.
+ // Shape: `delete this` through a virtual destructor is `mov edx,[esi] ; push 1 ; mov ecx,esi ; call [edx]`.
++class CMasterObject_00c4c7a0 { public: void ReceiveObject(bool); };
+ class PKRACMasterObject {                           // the RA master the slave reports to (".\PKRACMasterObject.cpp")
+ public:
+-    void ReceiveObject(bool success);               // 0x00C4C7A0 (thiscall `ret 4`; catalog "RACMasterObject_ReceiveObject")
+ };
+ #include "libpk/PKRASlaveObject.h"
+ 
+ void PKRASlaveObject::OnComplete(bool success, long flags)
+ {
+-    m_pOwner->ReceiveObject(success);
++    ((CMasterObject_00c4c7a0*)m_pOwner)->ReceiveObject(success);
+     delete this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/ca/CBasePin_TryMediaTypes_00ca7e90.cpp
++++ b/rebuild/src/compiled/00/ca/CBasePin_TryMediaTypes_00ca7e90.cpp
+@@ -94,18 +94,18 @@
+     CRefTime& operator+=(const CRefTime& rt) { return (*this = *this + rt); }
+ };
+ // ---- strmbase amfilter.h / mtype.h model (only the members and vtable slots these bodies use are named) ----
+-typedef struct _AMMediaType {
++typedef struct SComRecord_00cb1f20 {
+     GUID majortype; GUID subtype; BOOL bFixedSizeSamples; BOOL bTemporalCompression; ULONG lSampleSize;
+     GUID formattype; IUnknown* pUnk; ULONG cbFormat; BYTE* pbFormat;      // 0x48 bytes
+ } AM_MEDIA_TYPE;
+-class CMediaType : public _AMMediaType {          // mtype.h (no virtuals)
++class CMediaType : public SComRecord_00cb1f20 {          // mtype.h (no virtuals)
+ public:
+     ~CMediaType();                                // 0x00CB1CC0
+     CMediaType();                                 // 0x00CB1D00
+     BOOL IsPartiallySpecified() const;            // 0x00CB1AE0
+     BOOL MatchesPartial(const CMediaType* ppartial) const;   // 0x00CB1B20
+ };
+-void __stdcall DeleteMediaType(AM_MEDIA_TYPE* pmt);           // 0x00CB1F20 (WINAPI)
++void __stdcall FreeComRecord_00cb1f20(SComRecord_00cb1f20*);           // 0x00CB1F20 (WINAPI)
+ AM_MEDIA_TYPE* __stdcall CreateMediaType(const AM_MEDIA_TYPE* pSrc);   // 0x00CB1F70 (WINAPI)
+ enum PIN_DIRECTION { PINDIR_INPUT = 0, PINDIR_OUTPUT = 1 };
+ enum FILTER_STATE { State_Stopped = 0, State_Paused = 1, State_Running = 2 };
+@@ -346,7 +346,7 @@
+             hr = VFW_E_NO_ACCEPTABLE_TYPES;
+         }
+ 
+-        DeleteMediaType(pMediaType);
++        FreeComRecord_00cb1f20(pMediaType);
+ 
+         if (0 == hr) {
+             return hr;
+--- a/rebuild/src/compiled/00/ca/CMediaSample_SetMediaType_00ca93f0.cpp
++++ b/rebuild/src/compiled/00/ca/CMediaSample_SetMediaType_00ca93f0.cpp
+@@ -101,8 +101,9 @@
+     CMediaType();                                 // 0x00CB1D00
+     BOOL IsPartiallySpecified() const;            // 0x00CB1AE0
+     BOOL MatchesPartial(const CMediaType* ppartial) const;   // 0x00CB1B20
+-};
+-void __stdcall DeleteMediaType(AM_MEDIA_TYPE* pmt);           // 0x00CB1F20 (WINAPI)
++};struct SComRecord_00cb1f20;
++
++void __stdcall FreeComRecord_00cb1f20(SComRecord_00cb1f20*);           // 0x00CB1F20 (WINAPI)
+ AM_MEDIA_TYPE* __stdcall CreateMediaType(const AM_MEDIA_TYPE* pSrc);   // 0x00CB1F70 (WINAPI)
+ enum PIN_DIRECTION { PINDIR_INPUT = 0, PINDIR_OUTPUT = 1 };
+ enum FILTER_STATE { State_Stopped = 0, State_Paused = 1, State_Running = 2 };
+@@ -415,7 +416,7 @@
+     /* Delete the current media type */
+ 
+     if (m_pMediaType) {
+-        DeleteMediaType(m_pMediaType);
++        FreeComRecord_00cb1f20((SComRecord_00cb1f20*)m_pMediaType);
+         m_pMediaType = 0;
+     }
+ 
+--- a/rebuild/src/compiled/00/ca/CMediaSample_SetProperties_00ca9510.cpp
++++ b/rebuild/src/compiled/00/ca/CMediaSample_SetProperties_00ca9510.cpp
+@@ -106,8 +106,9 @@
+     CMediaType();                                 // 0x00CB1D00
+     BOOL IsPartiallySpecified() const;            // 0x00CB1AE0
+     BOOL MatchesPartial(const CMediaType* ppartial) const;   // 0x00CB1B20
+-};
+-void __stdcall DeleteMediaType(AM_MEDIA_TYPE* pmt);           // 0x00CB1F20 (WINAPI)
++};struct SComRecord_00cb1f20;
++
++void __stdcall FreeComRecord_00cb1f20(SComRecord_00cb1f20*);           // 0x00CB1F20 (WINAPI)
+ AM_MEDIA_TYPE* __stdcall CreateMediaType(const AM_MEDIA_TYPE* pSrc);   // 0x00CB1F70 (WINAPI)
+ enum PIN_DIRECTION { PINDIR_INPUT = 0, PINDIR_OUTPUT = 1 };
+ enum FILTER_STATE { State_Stopped = 0, State_Paused = 1, State_Running = 2 };
+@@ -550,7 +551,7 @@
+             /*  Set pMediaType */
+             if (pProps->dwSampleFlags & AM_SAMPLE_TYPECHANGED) {
+                 if (m_pMediaType != 0) {
+-                    DeleteMediaType(m_pMediaType);
++                    FreeComRecord_00cb1f20((SComRecord_00cb1f20*)m_pMediaType);
+                 }
+                 m_pMediaType = pMediaType;
+             }

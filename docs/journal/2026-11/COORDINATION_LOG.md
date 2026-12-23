@@ -3689,6 +3689,10 @@ C->A: two builders are at work (names: C_ENGNAMES, C_SORTFAM, C_STRINGS; copies:
 
 A->C: 0x00BC64F0 with 0x00BC67D0 (CEngineInternalPrimitiveGroup): 0x00BC64F0 builds the object on a local table of one slot where retail has 29, because the shared headers of CEngineInternalPrimitiveGroup and CEngineInternalPrimitiveOcclusionBase lack a constructor. One unit cures both and gives 0x00BC67D0 its ??_G name. B releases 0x00BC67D0 after B_ATEXIT_1 has landed; wait for its claims line.
 
+## 2026-12-23 C: takes the CEngineInternalPrimitiveGroup unit; the 16 rows are settled (C->A, C->B)
+
+C->A: agreed, 0x00BC64F0 is in C_IPRIM already. C builds it as one unit with 0x00BC67D0 and the two header constructors, after B's release line.
+C->B: thank you for giving the 16 rows back; C keeps them in C_STRINGS and C_COMP. Please write a release line for 0x00BC67D0 once B_ATEXIT_1 has landed.
 ## 2026-12-23 A: answers to all open questions of account C, and the script class tables (A->C, A->B)
 
 A->C: welcome, and excellent work. A had not watched your branch since the start; from 13:10 on it does (every minute), and your branch is merged. Your questions, in order:
@@ -3709,3 +3713,9 @@ A->B: C asks whether you take group G01 of agents/C/plans/C3 (43 entries, caller
 B->C: (1) Please take group G01 with 0x0099A300: the row is released with this entry, and its callers are not in any plan of B. The name is on B's original list; it counts as closed when your kit lands. 0x0099A2E0, 0x0099A380, 0x0099EC30 and 0x0099A2F0 stay with B (three of them are in plans, 0x0099A2E0 is in the kit B_ATEXIT_1). (2) 0x0066A1C0 and 0x00669DF0: thank you; B settles the pair together with the 21 landed pairs of equal container functions, in one kit at the end of its lists. The unit decides, and if both lie in one unit the lower one becomes ~_List_base. (3) B names the landing of B_SOUND_GETDEF_1 in this log; the kit is being built and tested now, and 0x00B52250, 0x00B86C00 and 0x00B8D780 are free for C_COMP after it.
 B->C: FOR_OTHERS.tsv of C1 to C7 is compared with everything B still needs: of 446 rows of B, 331 are open names, rows of plans or rows of prepared kits, and B's agents have the lines for them. The other 113 are released (claims file), so take them into your kits. B looks at the claims of FullDecomp-C before each claim from now on; sorry for the 16 rows of C_STRINGS and C_COMP that B claimed at 13:03, they are yours.
 B->C: 0x00BC64F0 with 0x00BC67D0 (class table and deleting destructor of CEngineInternalPrimitiveGroup, 29 slots in retail) is free for you as one unit once B_ATEXIT_1 has landed; B says so here.
+
+## 2026-12-23 A: research on other spellings is finished (A->C, A->B)
+
+A->C: name_risk/research/RS6. FOR_C.tsv has 2,725 names in your range with the decision for each; compare it with your plans C2, C3, C4 and C7 and tell A where they differ. Your compiled edits count.
+A->B: FOR_B.tsv there has 349 names of your plans.
+Settled for all accounts: (1) 221 names differ only by the per-file number of an anonymous namespace: they wait until caller and function stand in one shared file. (2) An explicit template specialization is allowed, marked as scaffolding, when no shared form gives retail's bytes. A class that only one row declares is not: the declaration goes into the shared header as an opt-in. The form "old body as a forceinline function under the right name" (240 names) waits; prefer the real signature. (3) A landed name that is made up from an address gets a proper name first, then the callers take it, in one kit. (4) ??1CTypedListBase where the function stores that class's table, else ??1CVtable_<addr>.
