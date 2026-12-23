@@ -9,6 +9,7 @@
 // user body is `Handle.Clear();`) defined here makes the compiler emit ??_G and both thunks.
 // Callees: ??_GCMesh@NUISystem@@UAEPAXI@Z 0x00550C30.
 // Header: engine/NUISystem_CMesh.h (new).
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE

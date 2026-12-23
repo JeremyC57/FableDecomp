@@ -1,0 +1,53 @@
+addr       parity           behav  name
+0041c680   MATCH            PASS   SetAngle
+0041c6b0   MATCH            PASS   GetGraphicIndex
+0041c6e0   WARN RELOC_NAME: ??_ECSprite@NUISystem@@UAEPAXI@Z -> 0041c760 labelled 'NUISystem::CSprite::`scalar_deleting_destructor''
+0041c6e0   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+00543b40   WARN RELOC_NAME: ??_ECIconText@NUISystem@@UAEPAXI@Z -> 00543c70 labelled 'NUISystem::CIconText::`scalar deleting destructor''
+00543b40   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+0054ec60   WARN RELOC_NAME: ??_ECViewport@NUISystem@@UAEPAXI@Z -> 0054ec70 labelled 'NUISystem::CViewport::`scalar deleting destructor''
+0054ec60   RELOCATION_MATCH PASS   `vector deleting destructor'
+00550c20   WARN RELOC_NAME: ??_ECMesh@NUISystem@@UAEPAXI@Z -> 00550c30 labelled 'NUISystem::CMesh::`scalar_deleting_destructor''
+00550c20   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+
+WINS: 6
+  0041c680 MATCH NUISystem::CSprite::?SetAngle@CSprite@NUISystem@@UAEXM@Z
+  0041c6b0 MATCH NUISystem::CSprite::?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ
+  0041c6e0 RELOCATION_MATCH NUISystem::CSprite::??_ECSprite@NUISystem@@W3AEPAXI@Z
+  00543b40 RELOCATION_MATCH NUISystem::CIconText::??_ECIconText@NUISystem@@WBI@AEPAXI@Z
+  0054ec60 RELOCATION_MATCH NUISystem::CViewport::??_ECViewport@NUISystem@@WBI@AEPAXI@Z
+  00550c20 RELOCATION_MATCH NUISystem::CMesh::??_ECMesh@NUISystem@@WBI@AEPAXI@Z
+addr       parity           behav  name
+0041c690   MATCH            PASS   SetWidth
+0041c6c0   RELOCATION_MATCH PASS   GetWidth
+0041c6f0   WARN RELOC_NAME: ??_ECSprite@NUISystem@@UAEPAXI@Z -> 0041c760 labelled 'NUISystem::CSprite::`scalar_deleting_destructor''
+0041c6f0   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+00543c70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0054ec70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005bb37d   WARN RELOC_NAME: ??0CEnginePrimitiveHandle@@QAE@ABV0@@Z -> 0043f450 labelled 'C3DAnimationBlendState::C3DAnimationBlendState'
+005bb37d   RELOCATION_MATCH PASS   pair
+
+WINS: 6
+  0041c690 MATCH NUISystem::CSprite::?SetWidth@CSprite@NUISystem@@UAEXK@Z
+  0041c6c0 RELOCATION_MATCH NUISystem::CSprite::?GetWidth@CSprite@NUISystem@@UAEKXZ
+  0041c6f0 RELOCATION_MATCH NUISystem::CSprite::??_ECSprite@NUISystem@@WBI@AEPAXI@Z
+  00543c70 RELOCATION_MATCH NUISystem::CIconText::??_GCIconText@NUISystem@@UAEPAXI@Z
+  0054ec70 RELOCATION_MATCH NUISystem::CViewport::??_GCViewport@NUISystem@@UAEPAXI@Z
+  005bb37d RELOCATION_MATCH std::pair<long const, CEnginePrimitiveHandle>::??0?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@ABU01@@Z
+addr       parity           behav  name
+0041c6a0   MATCH            PASS   SetHeight
+0041c6d0   RELOCATION_MATCH PASS   GetHeight
+00443f90   RELOCATION_MATCH PASS   resize
+0054ec50   WARN RELOC_NAME: ??_ECViewport@NUISystem@@UAEPAXI@Z -> 0054ec70 labelled 'NUISystem::CViewport::`scalar deleting destructor''
+0054ec50   RELOCATION_MATCH PASS   `vector deleting destructor'
+00550c10   WARN RELOC_NAME: ??_ECMesh@NUISystem@@UAEPAXI@Z -> 00550c30 labelled 'NUISystem::CMesh::`scalar_deleting_destructor''
+00550c10   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+007464a0   RELOCATION_MATCH PASS   insert
+
+WINS: 6
+  0041c6a0 MATCH NUISystem::CSprite::?SetHeight@CSprite@NUISystem@@UAEXK@Z
+  0041c6d0 RELOCATION_MATCH NUISystem::CSprite::?GetHeight@CSprite@NUISystem@@UAEKXZ
+  00443f90 RELOCATION_MATCH std::vector<CEnginePrimitiveHandle>::?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z
+  0054ec50 RELOCATION_MATCH NUISystem::CViewport::??_ECViewport@NUISystem@@W3AEPAXI@Z
+  00550c10 RELOCATION_MATCH NUISystem::CMesh::??_ECMesh@NUISystem@@W3AEPAXI@Z
+  007464a0 RELOCATION_MATCH std::list<CEnginePrimitiveHandle>::?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z

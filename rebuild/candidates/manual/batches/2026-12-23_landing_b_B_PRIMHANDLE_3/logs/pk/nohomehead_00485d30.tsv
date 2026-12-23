@@ -1,0 +1,11 @@
+??$uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YAPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z
+??0?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ
+??0CIVCountedPointer@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??1CEnginePrimitiveHandle@@UAE@XZ
+??1CIVCountedPointer@@QAE@XZ
+??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?DecRef@CEnginePersistentPrimitiveBase@@QAEXXZ
+?GetRefCount@CEnginePersistentPrimitiveBase@@QBEJXZ
+?GetRefCount@CIVCountedPointer@@QBEJXZ
+?Release@CEnginePersistentPrimitiveBase@@QAEXXZ

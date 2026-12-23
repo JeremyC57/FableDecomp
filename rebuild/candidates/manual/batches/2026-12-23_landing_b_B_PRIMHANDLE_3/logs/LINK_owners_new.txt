@@ -1,0 +1,14 @@
+rc=145 LNK2005/LNK1169 lines=13
+0041c690.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSprite::~CSprite(void)" (??1CSprite@NUISystem@@UAE@XZ) already defined in 0041c680.obj
+0041c6a0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSprite::~CSprite(void)" (??1CSprite@NUISystem@@UAE@XZ) already defined in 0041c680.obj
+0041c6b0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSprite::~CSprite(void)" (??1CSprite@NUISystem@@UAE@XZ) already defined in 0041c680.obj
+0041c6c0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSprite::~CSprite(void)" (??1CSprite@NUISystem@@UAE@XZ) already defined in 0041c680.obj
+0041c6d0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSprite::~CSprite(void)" (??1CSprite@NUISystem@@UAE@XZ) already defined in 0041c680.obj
+0041c6e0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSprite::~CSprite(void)" (??1CSprite@NUISystem@@UAE@XZ) already defined in 0041c680.obj
+0041c6f0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSprite::~CSprite(void)" (??1CSprite@NUISystem@@UAE@XZ) already defined in 0041c680.obj
+00543c70.obj : error LNK2005: "public: __thiscall NUISystem::CIconText::CIconText(long)" (??0CIconText@NUISystem@@QAE@J@Z) already defined in 00543b40.obj
+0054ec60.obj : error LNK2005: "public: __thiscall NUISystem::CViewport::CViewport(long)" (??0CViewport@NUISystem@@QAE@J@Z) already defined in 0054ec50.obj
+0054ec70.obj : error LNK2005: "public: __thiscall NUISystem::CViewport::CViewport(long)" (??0CViewport@NUISystem@@QAE@J@Z) already defined in 0054ec50.obj
+00550020.obj : error LNK2005: "public: virtual __thiscall NUISystem::CText::~CText(void)" (??1CText@NUISystem@@UAE@XZ) already defined in 00550010.obj
+00550c20.obj : error LNK2005: "public: virtual __thiscall NUISystem::CMesh::~CMesh(void)" (??1CMesh@NUISystem@@UAE@XZ) already defined in 00550c10.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_b_B_PRIMHANDLE_3\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

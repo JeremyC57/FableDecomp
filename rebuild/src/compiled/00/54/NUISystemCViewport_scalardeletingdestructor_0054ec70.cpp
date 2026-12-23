@@ -11,6 +11,11 @@
 // TU: the vtables, the thunks and this ??_G are emitted where the vtable is first needed, the constructor's TU (CViewport(long)
 //   0x0054EA00); this source is that TU, as for the landed twins 0x0054EC50 / 0x0054EC60 (the constructor itself is not graded here).
 // Header: engine/NUISystem_CViewport.h.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #include "engine/NUISystem_CViewport.h"
 namespace NUISystem {
 CViewport::CViewport(long def)

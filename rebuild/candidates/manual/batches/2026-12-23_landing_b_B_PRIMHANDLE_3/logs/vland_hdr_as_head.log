@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00485d30   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@ABU__false_type@0@@Z -> 0043f6c0 labelled 'std::_Uninit_fill_n<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,unsigned_int,std::pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>,std::pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_>_>'
+00485d30   RELOCATION_MATCH PASS   vector
+005ed940   WARN STANDIN_LEAF ?AppendDefault@CEnginePrimitiveHandleVector@@QAEXXZ (catalog CEnginePrimitiveRenderer::AddPrimitive; names another function)
+005ed940   RELOCATION_MATCH PASS   AddPrimitive
+
+WINS: 2
+  00485d30 RELOCATION_MATCH std::vector::??0?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@I@Z
+  005ed940 RELOCATION_MATCH CEnginePrimitiveHandleVector::?AppendDefault@CEnginePrimitiveHandleVector@@QAEXXZ
+addr       parity           behav  name
+00550010   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+00550010   WARN RELOC_NAME: ??_ECText@NUISystem@@UAEPAXI@Z -> 00550030 labelled 'NUISystem::CText::`scalar_deleting_destructor''
+00550010   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+
+WINS: 1
+  00550010 RELOCATION_MATCH NUISystem::CText::??_ECText@NUISystem@@W3AEPAXI@Z
+addr       parity           behav  name
+00550020   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+00550020   WARN RELOC_NAME: ??_ECText@NUISystem@@UAEPAXI@Z -> 00550030 labelled 'NUISystem::CText::`scalar_deleting_destructor''
+00550020   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+
+WINS: 1
+  00550020 RELOCATION_MATCH NUISystem::CText::??_ECText@NUISystem@@WBI@AEPAXI@Z
