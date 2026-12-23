@@ -4114,3 +4114,4 @@ date	account	item	kind	status	note
 2026-12-23	A	00458a4f	naming	claimed	editor ED1: CGlobalDef, released by B
 2026-12-23	A	00458994	naming	claimed	editor ED1: CGlobalDef, released by B
 2026-12-23	A	00458a33	naming	claimed	editor ED1: CGlobalDef, released by B
+2026-12-23	B	00750e20	naming	claimed	released by A (ED3): CTCExplodingObject::OnDie, kit B_HOTNAMES_1
