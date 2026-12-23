@@ -3076,3 +3076,4 @@ date	account	item	kind	status	note
 2026-12-23	B	007355f0	naming	claimed	plan O2_2W, CTCCombat::SetCombatType unit; released by A (GEN5) on 2026-12-23 07:51 UTC
 2026-12-23	A	00450a14,0099a2f0,009d31b0,00a21b20,00a22060,00a22130,00a223a0,00a98600,00aacd80,00ac4410,00afe900,00b840a0,00b84200,00b982b0,00c18a80,00c18ad0,00592701,007355f0	naming	released	to account B: no kit of A plans them
 2026-12-23	B	00450a14,0099a2f0,009d31b0,00a21b20,00a22060,00a22130,00a223a0,00a98600,00aacd80,00ac4410,00afe900,00b840a0,00b84200,00b982b0,00c18a80,00c18ad0,00592701,007355f0	naming	claimed	original lists: released by A on 2026-12-23
+2026-12-23	B	0047d78b	naming	claimed	B_CALLERNAMES_1 (plan K1_1), new source without a differing copy
