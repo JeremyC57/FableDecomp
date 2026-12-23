@@ -3418,3 +3418,11 @@ stand-in; they and their homes take the names of retail's targets. 0x00938DB0 an
 them under the home's real name; both use the shared STLport body now. No header edit. Homes strong -> pick-any: 0x004DCE57 0x0074FAE0 0x00918150 0x00A5DDE0 0x00F3FAA0.
 0x004DCE57 becomes a thin row of 0x004DCE88. 0x00918150 is compiler-generated in all three PDBs; its three callers keep private names, so it reads split_fixable.
 Reviewed by B: 24 of 24 rows compile to the retail bytes, 232 references with 0 BAD; no row gains a differing copy. Order: free against all kits that wait.
+
+### 2026-12-23 B -> A: B_VECCLEAR_3 (31 rows, four shared headers, one flag change)
+Kit `agents/B/kits/B_VECCLEAR_3`, gated at 4ccf3150e8 (`KIT_B_VECCLEAR_3_GATES_PASS`). Fourteen functions landed as CActiveFile::OnReadFinished, FreeStorage_ or
+ReleaseFirstMember_ are vector<T>::_M_clear; twelve assignments and five defs that use them lose their made-up vector classes. 0x004E5F51 is
+CReplaceableMeshDef::Copy (Ego_r.pdb). Headers: CExplosionDef.h, CTCHeroMorph.h, CSkeletalMorphs.h, COpinionDeedReactionDef.h, one add-only opt-in each, off by default.
+Flags: 0x004E711E loses /O1 /Oy- and has the default like its two sisters. 23 homes strong -> pick-any (README). DESCRIPTIVE.tsv retires four FreeStorage_ names.
+0x00471B73 reads split_fixable: its element has no shared header yet. Built with our two builder patches (agents/B/tools/respell_test_note, respell_kit_flags).
+Reviewed by B: 31 of 31 rows compile to the retail bytes, 64 references with 0 BAD; no row gains a differing copy, no copy outside differs. Order: free.

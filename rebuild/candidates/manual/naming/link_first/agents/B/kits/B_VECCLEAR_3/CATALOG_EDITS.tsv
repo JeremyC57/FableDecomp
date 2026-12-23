@@ -1,0 +1,21 @@
+address	field	old	new
+00454467	Module	CDegradableInfoVector	std::vector<CDegradableInfo>
+004545ca	Module	_unattributed	std::vector<CDegradableInfo>
+00456389	Module	_unattributed	std::vector<CTextureReplacementDef::CEntry>
+0045bbb7	Module	_global	std::vector<CRGBColour>
+00460aca	Module	Vector<Record20_00460aca>	std::vector<CSoundBankEntry>
+00460ea7	Module	_global	std::vector<CMusicEntry>
+00461009	Module	_global	std::vector<CMusicSetEntry>
+0046117a	Module	_unattributed	std::vector<CReverbEnvironmentEntry>
+0046324a	Module	_global	std::vector<std::pair<EReactionSpeechType, long> >
+004940e3	Module	_global	std::vector<CSubtitleRenderer::CEmbeddedHighlight>
+004e3088	Module	_unattributed	std::vector<CExplosionRing>
+004e5f70	Module	CEngineGraphicVector	std::vector<CEngineGraphic>
+004e60ca	Module	_unattributed	std::vector<CEngineGraphic>
+004e6f74	Module	CTextureMorphEntryVector	std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >
+004e70c1	Module	_global	std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >
+004e711e	CompilerFlags	/O2 /Oy /W3 /O1 /Oy-	/O2 /Oy /W3
+004e711e	Module	Vector<Record40_004e711e>	std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >
+004e72c8	Module	CSkeletalMorphEntryVector	std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >
+004e740f	Module	_global	std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >
+004f962f	Module	_global	std::vector<std::pair<EAttackHistoryType, EDamageAttribute> >
