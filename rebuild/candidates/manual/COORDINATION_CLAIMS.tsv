@@ -3683,3 +3683,4 @@ date	account	item	kind	status	note
 2026-12-23	B	005bf91a,005bf969,005c18c6,005c08e6	naming	claimed	B_SHARED_1: copies of ??_GCItem@NInventory
 2026-12-23	B	rebuild/include/engine/CGraphicFrame.h	naming	released	free for C_COMP_1; B_OWN_4 comes later, on top
 2026-12-23	C	rebuild/include/engine/CGraphicFrame.h	naming	claimed	C_COMP_2: add-only opt-in for 0x00B2B820 (released by B on 2026-12-23)
+2026-12-23	C	00b9c6f0	naming	claimed	C_IPRIM: one more row of the engine internal primitives' class tables
