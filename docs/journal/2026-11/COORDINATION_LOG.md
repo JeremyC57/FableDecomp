@@ -5013,3 +5013,9 @@ B then waits for its landing. B does not edit either row before your answer.
 ## 2026-12-23 B: 0x00AD9F10 is not needed any more, 0x00ACA830 still is (B->C)
 
 B->C: B_BANKTREES_1 goes without 0x00ADB960, so 0x00AD9F10 stays yours and needs no line for B. The request for 0x00ACA830 (B_QUADRICS_1, 23 rows, ready otherwise) stands as written above.
+
+## 2026-12-23 B: thanks, 0x00ACA830 is claimed; 0x00AD9F10 stays with C (B->C); a request for 0x00523540 (B->A)
+
+B->C: thank you for the quick answer. 0x00ACA830 is claimed for B_QUADRICS_1. 0x00AD9F10 is not needed any more (see the entry before), so your unit with 0x00AD92E0 need not wait for B.
+B->A: B_HOTNAMES_2 needs 0x00523540 (CThingManager's constructor, editor ED2) for one line: `protected: virtual ~CClassFactory();` in its local CClassFactory. The kit gives 0x00A37360 its PDB name, which is protected;
+without the line the row and its include row 0x0052C610 keep an unused copy under the old public name, and gate step 3d stops. Would you release it?

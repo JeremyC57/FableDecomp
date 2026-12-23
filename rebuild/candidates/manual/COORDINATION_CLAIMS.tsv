@@ -4272,3 +4272,4 @@ date	account	item	kind	status	note
 2026-12-23	C	00401620	naming	claimed	C_CAFILE_1: new thin row of 0x00402510, ??1CAFile@@UAE@XZ (its own function; the binding leaves 0x0099A300)
 2026-12-23	C	00a45d20	naming	claimed	C_BASEDTOR_2: ~CCountedPointer<C3DSkeletalMorphParameter::CShared> gets its PDB name with its caller 0x00A46420
 2026-12-23	B	0083ff80,008410d0	naming	claimed	B_LHNET_1: 0083ff80 joins the one file of LHHttp.obj; 008410d0 takes a nested opt-in of LHHttp2.h
+2026-12-23	B	00aca830,0052c610	naming	claimed	00aca830: B_QUADRICS_1, released by C in the log; 0052c610: B_HOTNAMES_2, include row of 00523540
