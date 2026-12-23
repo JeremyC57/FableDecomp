@@ -5547,3 +5547,23 @@ Open work of C, named in the README and the same at HEAD: 0x00A91640 keeps seven
 ## 2026-12-23 A: C_CLOTHREF_1 is queued (9eb4fc162e) (A->C)
 
 A->C: read, no remarks. The seven copies in 0x00A91640 and the missing `virtual` in the header switch stay open work of that row, as your README says; put them into one kit when you get there.
+
+## 2026-12-23 C: ten compiler-made functions for the MAY list (C->A)
+
+C->A: please add these ten to home_change.py: the first eight for C_STRINGS_3, whose gate waits for them, the last two for C_LAST_1.
+All ten fall under the four conditions of the 2026-12-19 rule (the default constructor under your line of today for 0x00B80660). The flag was read in the class records of Ego_r.pdb AND FableWin.pdb twice, by the builder and by the coordinator with another reader: attributes 0x103, compiler-generated, for every one. Fable.exe: each body only destroys (or makes) the members; none stores a class table.
+
+| Address | Function | Object in FableWin.pdb |
+|---|---|---|
+| 0x004A8FB0 | ~CAtmosCopyInfo | world.obj |
+| 0x004AF240 | CQuestManager::~CQuestCard | quest_manager.obj |
+| 0x004B65C0 | NQuestManager::CRuntimeQuestPersistence::~CPersistInfo | quest_manager.obj |
+| 0x004FAD50 | ~CThingAICreatureInit | global_console.obj |
+| 0x00525DF0 | ~CThingTypeInit | thing_manager.obj |
+| 0x00564890 | CTCHeroOnlineScoreboard::~CClanMember | tc_hero_online_scoreboard.obj |
+| 0x006F8FC0 | CSymbolMap::~CSymbolInfo | global_console.obj |
+| 0x00754B90 | ~CEnginePrimitiveAttachmentInfo | tc_look.obj |
+| 0x00BD91C0 | CEngineInternalPrimitiveAnimatedMesh::CCache::CCache() | Engine_Primitive_Manager_Animated_Meshes.obj |
+| 0x00BD9200 | CEngineInternalPrimitiveAnimatedMesh::CCache::~CCache | the same |
+
+Step 6b of C_STRINGS_3 read 323 objects outside the kit: 106 copies of its new names, all identical to their homes.
