@@ -1,0 +1,38 @@
+void CIVCountedPointeeBase::Delete() const { }
+CResource::~CResource() { }
+bool CResource::UnloadResource() { return false; }
+unsigned long CResource::GetUnloadableMemory() const { return 0; }
+bool CResource::IsResourceLoaded() const { return false; }
+void CResource::OnResourceLoaded() { }
+bool CResource::CanAbortResourceLoad(long) const { return false; }
+void CResource::OnResourceLoadAborted() { }
+unsigned long CResource::GetDebugMemoryInUse() const { return 0; }
+void CResource::ResetDebugMemoryInUse() { }
+typedef CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefMap;
+CDefClassBase::CDefClassBase(const CDefClassBase& other) : CDefPointeeBase(other) { }
+bool CDefClassBase::UnloadResource() { return false; }
+CDefString CDefClassBase::GetInstantiationName() const { return CDefString(); }
+void CDefClassBase::SetInstantiationName(CDefString) { }
+void CDefClassBase::AddSubDef(const CCharString&, long, long) { }
+void CDefClassBase::RemoveSubDef(const CCharString&) { }
+CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&) { return 0; }
+const CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&) const { return 0; }
+bool CDefClassBase::IsParentDef() const { return false; }
+void CDefClassBase::PostTransfer() { }
+void CDefClassBase::InternalSaveBinary(CDataOutputStream&) { }
+void CDefClassBase::InternalLoadBinary(CDataInputStream&) { }
+void CDefClassBase::Validate(const CValidateDefinitionInitBase&, const CCharString&) const { }
+SubDefMap* CDefClassBase::GetPSubDefInfoMap() { return 0; }
+CParentDefClassBase::CParentDefClassBase(const CParentDefClassBase& other) : CDefClassBase(other) { ++g_copied; }
+CParentDefClassBase& CParentDefClassBase::operator=(const CParentDefClassBase&) { ++g_assigned; return *this; }
+CParentDefClassBase::~CParentDefClassBase() { ++g_destroyed; }
+CDefString CParentDefClassBase::GetInstantiationName() const { return CDefString(); }
+void CParentDefClassBase::SetInstantiationName(CDefString) { }
+void CParentDefClassBase::AddSubDef(const CCharString&, long, long) { }
+void CParentDefClassBase::RemoveSubDef(const CCharString&) { }
+CDefClassBase::CSubDefInfo* CParentDefClassBase::GetPSubDefInfo(const CCharString&) { return 0; }
+const CDefClassBase::CSubDefInfo* CParentDefClassBase::GetPSubDefInfo(const CCharString&) const { return 0; }
+bool CParentDefClassBase::IsParentDef() const { return true; }
+void CParentDefClassBase::InternalSaveBinary(CDataOutputStream&) { }
+void CParentDefClassBase::InternalLoadBinary(CDataInputStream&) { }
+SubDefMap* CParentDefClassBase::GetPSubDefInfoMap() { return 0; }

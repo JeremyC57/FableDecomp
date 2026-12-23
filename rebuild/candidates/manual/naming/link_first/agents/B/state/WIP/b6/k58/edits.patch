@@ -1,0 +1,451 @@
+diff --git a/rebuild/include/engine/CEngineInternalPrimitiveSprite.h b/rebuild/include/engine/CEngineInternalPrimitiveSprite.h
+index 268a71964b..f983ac5cdf 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitiveSprite.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveSprite.h
+@@ -19,6 +19,11 @@ public:
+     virtual void Update(const CEnginePrimitive&, unsigned long);   // slot 5 0x00BAD670
+     virtual bool GetWorldPosition(C3DVector&);   // slot 15 0x00BB16E0
+     virtual bool GetBoundingSphereWorldSpace(C3DBoundingSphere&);   // slot 18 0x00BACF00
++#endif
++#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_CTOR
++    // Opt-in (B6, B_PRIMHANDLE_4): the default constructor, inline in retail's CreateInternalPrimitive 0x00BACF90 and AddSprite 0x00BAE160
++    // (0x00BAE17A `push 200000h ; push 7`, call 0x00B8FF00, store of table 0x012A5444). No layout change.
++    CEngineInternalPrimitiveSprite() : CEngineInternalPrimitiveBase(7, 0x200000) { }
+ #endif
+     C3DVector                 WorldPos;                                  // +0x48
+     unsigned long             BankIndex;                                 // +0x54
+@@ -41,5 +46,5 @@ public:
+     unsigned char             IsParticle : 1;                            //        bit 5
+     unsigned char             ZBuffer : 1;                               //        bit 6
+ };
+-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveSprite) == 0x88);
++FABLE_STATIC_ASSERT_AT(44, sizeof(CEngineInternalPrimitiveSprite) == 0x88);
+ #endif // FABLE_ENGINE_CENGINEINTERNALPRIMITIVESPRITE_H
+diff --git a/rebuild/include/engine/CTCBulletTime.h b/rebuild/include/engine/CTCBulletTime.h
+index e2839b44f7..e543bef6f8 100644
+--- a/rebuild/include/engine/CTCBulletTime.h
++++ b/rebuild/include/engine/CTCBulletTime.h
+@@ -38,6 +38,10 @@ public: void CancelMove();
+ #if defined(FABLE_RETAIL_CTCBULLETTIME_CTOR) && !defined(FABLE_RETAIL_CTCBULLETTIME_FRAME_PASS23)
+ public: CTCBulletTime(CThing&);                                          // 0x0079D360
+ #endif
++#ifdef FABLE_RETAIL_CTCBULLETTIME_DTOR_DECL
++    // Opt-in (B6, row 0x0079D360): the destructor, out of line in retail and landed; the class table's deleting destructor calls it. Declaration only.
++public: virtual ~CTCBulletTime();                                        // 0x0079D110
++#endif
+ #ifdef FABLE_RETAIL_CTCBULLETTIME_FRAME_PASS23
+  // Retail opt-in (Codex pass23): both original PDB virtual FrameUpdate and typed intelligent blur target.
+ public:CTCBulletTime(CThing&);virtual void FrameUpdate();
+diff --git a/rebuild/src/compiled/00/58/CTCHeroStats_CTCHeroStats_005814e5.cpp b/rebuild/src/compiled/00/58/CTCHeroStats_CTCHeroStats_005814e5.cpp
+index cb915b4cde..f1fdaae80e 100644
+--- a/rebuild/src/compiled/00/58/CTCHeroStats_CTCHeroStats_005814e5.cpp
++++ b/rebuild/src/compiled/00/58/CTCHeroStats_CTCHeroStats_005814e5.cpp
+@@ -21,47 +21,22 @@
+ //   STLport vector dtors), all `__forceinline` (the size TU otherwise calls them out of line), and the two out-of-line
+ //   container destructors; ~CTCBase is a tail jump.
+ // B_SH_SORT_SKELMORPH (2026-12-22): OutstandingCrimes is std::map<CCharString, MirroredCriminalStatus>, so the call binds ~_Rb_tree 0x00580A64 by its name; CCharString is the shared one. Bytes unchanged.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FORCEINLINE_RELEASE
++#define FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30
++#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29   // the handle's constructor is expanded in place
++#pragma optimize("t", on)      // the handle's inline functions are speed code
++#include "engine/CEnginePrimitiveHandle.h"
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+ #include "stlport/fable_map.h"
+ #include "fable_string.h"
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class CEnginePrimitiveHandle;
+-class CEnginePersistentPrimitiveBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                         // slot 1
+-    virtual void v02();
+-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle);   // slot 3
+-    long m_refCount;                                // +0x04
+-};
+-template <class T> class CIVCountedPointer { public:       // intrusive counted pointer (count at +4 of the object)
+-    T* m_p;
+-    CIVCountedPointer() : m_p(0) { }
+-    FABLE_FORCEINLINE ~CIVCountedPointer() { Release(); }
+-    FABLE_FORCEINLINE void Release()
+-    {
+-        T* p = m_p;
+-        if (p) {
+-            if (--p->m_refCount == 0)
+-                p->Destroy();
+-            m_p = 0;
+-        }
+-    }
+-    FABLE_FORCEINLINE CIVCountedPointer& operator=(T* p) { Release(); m_p = p; return *this; }
+-    FABLE_FORCEINLINE T* operator->() const { return m_p; }
+-    FABLE_FORCEINLINE long GetRefCount() const { return m_p ? m_p->m_refCount : 0; }
+-};
+-class CEnginePrimitiveHandle : public CBaseClass { public:        // vtable 0x0122F598, 8 bytes
+-    CIVCountedPointer<CEnginePersistentPrimitiveBase> Data;   // +0x04
+-    CEnginePrimitiveHandle() { }
+-    FABLE_FORCEINLINE ~CEnginePrimitiveHandle()
+-    {
+-        if (Data.GetRefCount() == 1)
+-            Data->OnLastHandleReleased(this);
+-        Data = 0;
+-    }
+-};
+ struct CDefPointee {
+     virtual void v00();
+     virtual void Destroy();                         // slot 1
+diff --git a/rebuild/src/compiled/00/64/CTCLight_DrawFlare_00641ae0.cpp b/rebuild/src/compiled/00/64/CTCLight_DrawFlare_00641ae0.cpp
+index 943fab5e65..b51660aee5 100644
+--- a/rebuild/src/compiled/00/64/CTCLight_DrawFlare_00641ae0.cpp
++++ b/rebuild/src/compiled/00/64/CTCLight_DrawFlare_00641ae0.cpp
+@@ -2,6 +2,8 @@
+ // Retail:00641ae0,331 bytes,thiscall,ret16.
+ // Leaf: ?DrawFlare@CTCLight@@IAEXJABVC3DVector@@AAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@4@@Z
+ // Flags: none
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+diff --git a/rebuild/src/compiled/00/72/CTCRandomAppearanceMorph_OnAppearanceDraw_00727d00.cpp b/rebuild/src/compiled/00/72/CTCRandomAppearanceMorph_OnAppearanceDraw_00727d00.cpp
+index bbaf09f011..381d3fbbcd 100644
+--- a/rebuild/src/compiled/00/72/CTCRandomAppearanceMorph_OnAppearanceDraw_00727d00.cpp
++++ b/rebuild/src/compiled/00/72/CTCRandomAppearanceMorph_OnAppearanceDraw_00727d00.cpp
+@@ -15,6 +15,8 @@
+ //   retail's two strength-reduced counters; the mesh effect is assigned through CIVCountedPointer's inline operator= whose release loads the
+ //   count before copying the pointer into ecx (FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_MEMBER + CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES).
+ // Flags: none
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+diff --git a/rebuild/src/compiled/00/73/CTCSpotLight_OnAppearanceDraw_00731ea0.cpp b/rebuild/src/compiled/00/73/CTCSpotLight_OnAppearanceDraw_00731ea0.cpp
+index 37c9e59550..ae02fc9148 100644
+--- a/rebuild/src/compiled/00/73/CTCSpotLight_OnAppearanceDraw_00731ea0.cpp
++++ b/rebuild/src/compiled/00/73/CTCSpotLight_OnAppearanceDraw_00731ea0.cpp
+@@ -17,6 +17,8 @@
+ //   the GetPos call; the owner's position is held by reference and copied into the argument temporary, the owner re-read through a
+ //   reference after the call for the 64-bit unique id; the primitive is a named local passed to SetPrimitiveGraphics.
+ // Flags: none
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+diff --git a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceAnimatedMesh_OnAppearanceDraw_0077b350.cpp b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceAnimatedMesh_OnAppearanceDraw_0077b350.cpp
+index c4e5544f6d..4f6807baf9 100644
+--- a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceAnimatedMesh_OnAppearanceDraw_0077b350.cpp
++++ b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceAnimatedMesh_OnAppearanceDraw_0077b350.cpp
+@@ -11,6 +11,8 @@
+ // Shape: a named reference to the main graphic (`fld Scale ; fmul RenderSizeX`, 0x0077B360: with GetMainGraphic() spelled inside the product
+ //   VC7.1 loads RenderSizeX first, as the out-of-line GetFullScale 0x004BBFF0 does); a named bool for IsAffectedByBulletTime (called before
+ //   the argument pushes, 0x0077B40C); the texture-morph vector defaults to an empty local (0x0077B503); CIVCountedPointer::operator= expanded.
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCLASS
+diff --git a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceSprite_OnAppearanceDraw_0077c4d0.cpp b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceSprite_OnAppearanceDraw_0077c4d0.cpp
+index 2d08ce25d5..4c93c41834 100644
+--- a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceSprite_OnAppearanceDraw_0077c4d0.cpp
++++ b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceSprite_OnAppearanceDraw_0077c4d0.cpp
+@@ -5,6 +5,8 @@
+ // Retail: 0x0077C4D0,611 bytes,thiscall through component subobject.
+ // Flags: none
+ // Inferred: scoped source_alpha preserves native0x0077C622 FILD and FMULP; direct products fold to FIMUL.
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+diff --git a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMeshFadeOutOnProximity_OnAppearanceDraw_0077bec0.cpp b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMeshFadeOutOnProximity_OnAppearanceDraw_0077bec0.cpp
+index 41f5aecffc..2441945f52 100644
+--- a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMeshFadeOutOnProximity_OnAppearanceDraw_0077bec0.cpp
++++ b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMeshFadeOutOnProximity_OnAppearanceDraw_0077bec0.cpp
+@@ -3,6 +3,8 @@
+ // Leaf: ?OnAppearanceDraw@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
+ // Retail: 0x0077BEC0,658 bytes,whole secondary-base virtual.
+ // Flags: /d2inlT104
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAPPEARANCEDEF_SIZE_BODY   // GetSubDef<CAppearanceDef> pick-any copy = size-mode owner 0x0042B0A2 (scaffolding, not retail)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+diff --git a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMesh_OnAppearanceDraw_0077ba40.cpp b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMesh_OnAppearanceDraw_0077ba40.cpp
+index 78ad458343..8587d9daf3 100644
+--- a/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMesh_OnAppearanceDraw_0077ba40.cpp
++++ b/rebuild/src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMesh_OnAppearanceDraw_0077ba40.cpp
+@@ -1,3 +1,6 @@
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_MEMBER
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+ #define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR
+diff --git a/rebuild/src/compiled/00/79/CTCBulletTime_CTCBulletTime_0079d360.cpp b/rebuild/src/compiled/00/79/CTCBulletTime_CTCBulletTime_0079d360.cpp
+index 4a38088492..668413f8e9 100644
+--- a/rebuild/src/compiled/00/79/CTCBulletTime_CTCBulletTime_0079d360.cpp
++++ b/rebuild/src/compiled/00/79/CTCBulletTime_CTCBulletTime_0079d360.cpp
+@@ -15,6 +15,9 @@
+ //   shared engine/CDefClassBase_GetSubDef.h (the COMDAT this object emits equals retail 0x00669580, 182 / 182 B).
+ // The constructor's `thing` parameter is dead after CTCBase(thing) in retail (its frame slot holds the string temporaries):
+ //   everything after goes through pcreature = the parent thing (ebx, 0x0079D3DF).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_BASE_OBJECT
+@@ -42,6 +45,7 @@
+ #define FABLE_RETAIL_CRIGHTHANDEDSET
+ #define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
+ #define FABLE_RETAIL_CTCBULLETTIME
++#define FABLE_RETAIL_CTCBULLETTIME_DTOR_DECL
+ #define FABLE_RETAIL_CTCBULLETTIME_ONREMOVE   // P4A_R11B4H: slot 2 names the class's own OnRemove override (0x0079D7D0), as retail
+ #define FABLE_RETAIL_CTCBULLETTIME_MEMBERS
+ #define FABLE_RETAIL_CTCBULLETTIME_PLAYEFFECT
+diff --git a/rebuild/src/compiled/00/7a/NGraphicAppearanceCTCGraphicAppearanceReplaceableMesh_OnAppearanceDraw_007a6760.cpp b/rebuild/src/compiled/00/7a/NGraphicAppearanceCTCGraphicAppearanceReplaceableMesh_OnAppearanceDraw_007a6760.cpp
+index 6d9e054426..a262dae4f2 100644
+--- a/rebuild/src/compiled/00/7a/NGraphicAppearanceCTCGraphicAppearanceReplaceableMesh_OnAppearanceDraw_007a6760.cpp
++++ b/rebuild/src/compiled/00/7a/NGraphicAppearanceCTCGraphicAppearanceReplaceableMesh_OnAppearanceDraw_007a6760.cpp
+@@ -2,6 +2,8 @@
+ // Leaf: ?OnAppearanceDraw@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
+ // Retail: 0x007A6760,645 bytes,whole secondary-base virtual.
+ // Flags: none
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+diff --git a/rebuild/src/compiled/00/7e/NGraphicAppearanceCTCGraphicAppearanceMultipleStaticMeshes_OnAppearanceDraw_007e15c0.cpp b/rebuild/src/compiled/00/7e/NGraphicAppearanceCTCGraphicAppearanceMultipleStaticMeshes_OnAppearanceDraw_007e15c0.cpp
+index b5cc526329..4e66edba86 100644
+--- a/rebuild/src/compiled/00/7e/NGraphicAppearanceCTCGraphicAppearanceMultipleStaticMeshes_OnAppearanceDraw_007e15c0.cpp
++++ b/rebuild/src/compiled/00/7e/NGraphicAppearanceCTCGraphicAppearanceMultipleStaticMeshes_OnAppearanceDraw_007e15c0.cpp
+@@ -16,6 +16,8 @@
+ //   (This block form was found by grading; the 0x007E15C0 notes list the ~250 grades of the earlier forms.)
+ // Names: NGlobalConsole::MultipleStaticMeshesToDraw (0x013756F0, .data, initialised -1, read only here and at 0x0077BAC7) is the Ego_d PUB32 name (one PDB;
+ //   absent from Ego_r / FableWin), bound at 0x013756F0 by 0x0077BA40.
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_CENGINEPRIMITIVETHEMECHANNELDESC_INDICES
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCLASS
+diff --git a/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitive_scalardeletingdestructor_00b3acd0.cpp b/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitive_scalardeletingdestructor_00b3acd0.cpp
+index fff27adf4d..5ac990ea52 100644
+--- a/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitive_scalardeletingdestructor_00b3acd0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitive_scalardeletingdestructor_00b3acd0.cpp
+@@ -7,6 +7,7 @@
+ //   Was ?CEngineInternalAttachedPrimitive_scalar_deleting_destructor@@YIPAXPAVCEngineInternalAttachedPrimitive@@HI@Z on a row-local model; now the member VC7.1 emits for the shared
+ //   header class (engine/CEngineInternalAttachedPrimitive.h under the existing opt-in(s) FABLE_RETAIL_DEF_CLASS_BASE+FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE+FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED+FABLE_RETAIL_CENGINEPRIMITIVEHANDLE+FABLE_RETAIL_CIVCOUNTEDPOINTER+FABLE_RETAIL_CENGINEINTERNALATTACHEDPRIMITIVE_TRANSFORMS+FABLE_RETAIL_CMATRIX3X4_SETMULTIPLY+FABLE_RETAIL_CMATRIX3X4_SETMULTIPLY_PREMULTIPLY, defined row-side (R522-1); no header edit).
+ // Copies (GEN5, 2026-12-22): the opt-in FABLE_RETAIL_PARTICLE_GROUP_DESTRUCTOR_PASS29 makes the base destructors inline, as retail's deleting destructors of CEnginePersistentPrimitiveBase / CEngineInternalPrimitiveBase prove; the pick-any copies this unit emits now equal their homes.
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_AddSprite_00bae160.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_AddSprite_00bae160.cpp
+index eae0b2796b..7b16d7a1ea 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_AddSprite_00bae160.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_AddSprite_00bae160.cpp
+@@ -24,109 +24,22 @@
+ //   carry the vptr as a data member, so the polymorphic classes are modelled locally. Slots 2 to 4 are CollectStats, NotifyReleased and
+ //   WasRendered, overridden by CEngineInternalPrimitiveBase as in retail's table (GEN5, 2026-12-22). The type-7 enumerator is a literal.
+ // Copies (GEN5, 2026-12-22): the destructors of this unit's local class models are inline, as retail's deleting destructors of CEngineInternalPrimitiveSprite prove; the pick-any copies this unit emits now equal their homes.
+-#include "fable_compiler.h"
+-class CTexture;
+-#include "engine/C3DVector.h"
+-#include <functional>
+-#include <map>
+-enum EEnginePrimitiveBlendMode { };
+-class CEnginePrimitiveHandle;
+-enum EEnginePrimitiveStatIndex { };
+-class CIVCountedPointeeBase { public:
+-    virtual ~CIVCountedPointeeBase() { }                  // slot 0
+-    virtual void Delete() const;                       // slot 1 (+0x04)
+-    mutable unsigned long IVRefCount;                  // +0x04
+-    void AddRef() const { ++IVRefCount; }
+-    long GetRefCount() const { return IVRefCount; }
+-    long Release() const { long count = --IVRefCount; if (count == 0) Delete(); return count; }
+-};
+-class CEnginePersistentPrimitiveBase : public CIVCountedPointeeBase { public:
+-    long Type;                                         // +0x08
+-    virtual void CollectStats(std::map<unsigned long, unsigned long, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, unsigned long> > >&,
+-                              EEnginePrimitiveStatIndex, unsigned long) const = 0;   // slot 2
+-    virtual void NotifyReleased(const CEnginePrimitiveHandle& handle);   // slot 3 (+0x0c)
+-    virtual bool WasRendered() const;                  // slot 4
+-};
+-template <class T> class CIVCountedPointer { public:
+-    T* Object;
+-    CIVCountedPointer() : Object(0) { }
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object) { if (Object) Object->AddRef(); }
+-    ~CIVCountedPointer() { Release(); }
+-    T* operator->() const { return Object; }
+-    bool IsNull() const { return Object == 0; }
+-    unsigned long GetRefCount() const { return Object->GetRefCount(); }
+-    void Release()
+-    {
+-        if (Object)
+-            Object->Release();
+-        Object = 0;
+-    }
+-    void Reset(T* object) { Release(); Object = object; }
+-};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class CEnginePrimitiveHandle : public CBaseClass { public:   // vtable 0x0122F598
+-    CIVCountedPointer<CEnginePersistentPrimitiveBase> Data;  // +0x04
+-    CEnginePrimitiveHandle() { }
+-    CEnginePrimitiveHandle(const CEnginePrimitiveHandle& other) : CBaseClass(other), Data(other.Data) { }
+-    FABLE_FORCEINLINE ~CEnginePrimitiveHandle() { Clear(); }
+-    void Clear()
+-    {
+-        if (!Data.IsNull() && Data.GetRefCount() == 1)
+-            Data->NotifyReleased(*this);
+-        Data.Release();
+-    }
+-};
+-class CEngineInternalPrimitiveBase : public CEnginePersistentPrimitiveBase { public:
+-    unsigned long  EnginePrimitiveFlags;               // +0x0c
+-    float          AlphaMipBias;                       // +0x10
+-    unsigned long  FadeDistance[2];                    // +0x14
+-    unsigned long  OcclusionLayerBitMask;              // +0x1c
+-    void*          GridCell;                           // +0x20
+-    unsigned char  GridPos[3];                         // +0x24
+-    unsigned char  Alpha;                              // +0x27
+-    unsigned char  AlphaRef;                           // +0x28
+-    unsigned char  PreloadStat;                        // +0x29
+-    long           InterpolationSet;                   // +0x2c
+-    unsigned long  RenderLayerMask;                    // +0x30
+-    unsigned char  Enable : 1;                         // +0x34
+-    unsigned char  NonPersistent : 1;
+-    unsigned char  OverrideFadeDistance : 1;
+-    unsigned char  PostRenderEnable : 1;
+-    unsigned short LastFrameRendered;                  // +0x36
+-    void*          NextPrimitive;                      // +0x38
+-    void*          RefPrimitive;                       // +0x3c
+-    void*          NextLayerMask;                      // +0x40
+-    void*          RefLayerMask;                       // +0x44
+-    CEngineInternalPrimitiveBase(long type, unsigned long renderLayerMask);   // 0x00B8FF00
+-    virtual void CollectStats(std::map<unsigned long, unsigned long, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, unsigned long> > >&,
+-                              EEnginePrimitiveStatIndex, unsigned long) const;   // slot 2, 0x00B3AA90
+-protected:
+-    virtual void NotifyReleased(const CEnginePrimitiveHandle& handle);   // slot 3, 0x00B8FF70
+-    virtual bool WasRendered() const;                                    // slot 4, 0x00B3AAA0
+-};
+-class CEngineInternalPrimitiveSprite : public CEngineInternalPrimitiveBase { public:   // vtable 0x012A5444
+-    C3DVector                 WorldPos;                // +0x48
+-    unsigned long             BankIndex;               // +0x54
+-    CTexture*                 Texture;                 // +0x58
+-    unsigned long             Frame;                   // +0x5c
+-    float                     SizeX;                   // +0x60
+-    float                     SizeY;                   // +0x64
+-    float                     OffsetFactorX;           // +0x68
+-    float                     OffsetFactorY;           // +0x6c
+-    float                     BSphereRadius;           // +0x70
+-    float                     Angle;                   // +0x74
+-    EEnginePrimitiveBlendMode BlendMode;               // +0x78
+-    long                      BlendOp;                 // +0x7c
+-    unsigned long             Colour;                  // +0x80
+-    unsigned char             Modulate2X : 1;          // +0x84
+-    unsigned char             Lit : 1;
+-    unsigned char             Sprite3D : 1;
+-    unsigned char             RotateAroundCentre : 1;
+-    unsigned char             RotateAroundZAxis : 1;
+-    unsigned char             IsParticle : 1;
+-    unsigned char             ZBuffer : 1;
+-    CEngineInternalPrimitiveSprite() : CEngineInternalPrimitiveBase(7, 0x200000) { }
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_PARTICLE_GROUP_DESTRUCTOR_PASS29
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_SETDATA_FORCEINLINE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH   // SetNonPersistent
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_CTOR
++#include "engine/CEngineInternalPrimitiveSprite.h"
++#include "engine/CEnginePrimitiveHandle.h"
+ class CEnginePrimitiveManager { public:
+     void AddPrimitive(CEngineInternalPrimitiveBase& primitive, unsigned long flags);   // 0x00BACDD0
+ };
+@@ -149,13 +62,13 @@ CEnginePrimitiveHandle CEnginePrimitiveManagerSprites::AddSprite(CTexture* textu
+     sprite->Alpha = alpha;
+     sprite->Lit = lit;
+     sprite->Sprite3D = sprite3D;
+-    sprite->NonPersistent = !persistent;
++    sprite->SetNonPersistent(!persistent);
+     sprite->BankIndex = 0;
+     sprite->Frame = 0;
+     sprite->OffsetFactorX = offsetX / sprite->SizeX;
+     sprite->OffsetFactorY = offsetY / sprite->SizeY;
+     CEnginePrimitiveHandle handle;
+-    handle.Data.Reset(sprite);
++    handle.SetData(sprite);
+     AddPrimitive(*sprite, 0);
+     return handle;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_E1_0121f590.cpp b/rebuild/src/compiled/01/21/global_E1_0121f590.cpp
+index ccf2703cfd..0ef3d489f6 100644
+--- a/rebuild/src/compiled/01/21/global_E1_0121f590.cpp
++++ b/rebuild/src/compiled/01/21/global_E1_0121f590.cpp
+@@ -9,6 +9,9 @@
+ // Shape: the inline default ctor calls CBaseClass::CBaseClass 0x0099A2D0 out of line, stores the CEnginePrimitiveHandle vptr and zeroes
+ //   the CIVCountedPointer Data (+4); VC7.1 schedules the atexit push between the base call and the member stores. This is the same TU
+ //   as the landed _$E2 (source text identical, leaf _$E1).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #include "engine/CEnginePrimitiveHandle.h"
+diff --git a/rebuild/src/compiled/01/21/global_E1_0121f5c0.cpp b/rebuild/src/compiled/01/21/global_E1_0121f5c0.cpp
+index e817aceb45..5969977a5e 100644
+--- a/rebuild/src/compiled/01/21/global_E1_0121f5c0.cpp
++++ b/rebuild/src/compiled/01/21/global_E1_0121f5c0.cpp
+@@ -9,6 +9,9 @@
+ // Shape: the inline default ctor calls CBaseClass::CBaseClass 0x0099A2D0 out of line, stores the CEnginePrimitiveHandle vptr and zeroes
+ //   the CIVCountedPointer Data (+4); VC7.1 schedules the atexit push between the base call and the member stores. This is the same TU
+ //   as the landed _$E2 (source text identical, leaf _$E1).
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #include "engine/CEnginePrimitiveHandle.h"
+diff --git a/rebuild/src/compiled/01/22/global_E2_01229fc0.cpp b/rebuild/src/compiled/01/22/global_E2_01229fc0.cpp
+index c4aff24192..9de865bb4a 100644
+--- a/rebuild/src/compiled/01/22/global_E2_01229fc0.cpp
++++ b/rebuild/src/compiled/01/22/global_E2_01229fc0.cpp
+@@ -1,5 +1,8 @@
+ // _$E2() -- compiler-generated exit cleanup for anonymous-namespace hit_pos.
+ // Leaf: _$E2
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #include "engine/CEnginePrimitiveHandle.h"
+diff --git a/rebuild/src/compiled/01/22/global_E2_0122a010.cpp b/rebuild/src/compiled/01/22/global_E2_0122a010.cpp
+index e83ef76b34..df8a7d334d 100644
+--- a/rebuild/src/compiled/01/22/global_E2_0122a010.cpp
++++ b/rebuild/src/compiled/01/22/global_E2_0122a010.cpp
+@@ -1,5 +1,8 @@
+ // _$E2() -- compiler-generated exit cleanup for anonymous-namespace hit_dir.
+ // Leaf: _$E2
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #include "engine/CEnginePrimitiveHandle.h"

@@ -1,4 +1,3 @@
-// Flags: /EHsc
 // CClothingSuitMap_00c19d90::VisitPart(void*, void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the node found out of line (@ 0x00C19680) accepts two 8-byte stack visitors holding the second argument: the first (vtable 0x012B2F88) through virtual slot 10 of its member at +0x10, the second (vtable 0x012B2F90) through its own virtual slot 10; both visitors' inlined base destructors store the base vtable (0x012B260C); returns 0
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C19D90, oracle length 170 bytes. Built under /EHsc.

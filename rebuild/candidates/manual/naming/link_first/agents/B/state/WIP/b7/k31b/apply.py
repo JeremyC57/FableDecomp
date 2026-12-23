@@ -9,3 +9,4 @@ for p in sorted(glob.glob(K+'p/*.cpp')):
 print('files',n)
 r=subprocess.run(['patch','-p1','-s','-d',W,'-i',K+'headers.patch'],capture_output=True,text=True); assert r.returncode==0,r.stdout+r.stderr
 print('headers ok')
+import shutil; shutil.copy(K+'CObjectMap.h',W+'/rebuild/include/libpk/CObjectMap.h')

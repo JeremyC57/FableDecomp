@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/CGraphicFrame.h
++++ b/rebuild/include/engine/CGraphicFrame.h
+@@ -289,6 +289,9 @@
+         if(data) {
+             --data->ReferenceCount;
+             if(data->ReferenceCount==0) {data->~CGraphicFrameData();::operator delete(data);}
++#ifdef FABLE_RETAIL_CGRAPHICFRAME_DTOR_NULL_STORE
++            FrameData=0;
++#endif
+         }
+     }
+     FABLE_FORCEINLINE const CGraphicFrame& operator=(const CGraphicFrame& other) {

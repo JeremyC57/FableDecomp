@@ -41,3 +41,8 @@ def selfleaf(rows):
     q={l.split('\t')[0]:l.rstrip('\n').split('\t') for l in open(W2+'self_symbols.tsv',encoding='utf-8')}; t=rd('SELF_SYMBOLS.tsv') if os.path.exists(OUT+'/SELF_SYMBOLS.tsv') else ''
     have={l.split('\t')[0] for l in t.splitlines()}
     wr('SELF_SYMBOLS.tsv',(t.rstrip('\n')+'\n' if t.strip() else '')+''.join(f'{a}\t{q[a][1]}\t{q[a][2]}\t{q[a][1]}\n' for a in rows if a not in have))
+def dropsame():
+    """rows edited without a name change (HAND.tsv identity lines): the builder lists them in RENAME.tsv / RENAMED.tsv; the gate's step 3b would look for the 'old' name, which stays (as B_PRIMHANDLE_2)"""
+    h={tuple(l.split('\t')[:2]) for l in rd('RENAME.tsv').splitlines()[1:]}; same={o for o,n in h if o==n}-{o for o,n in h if o!=n}
+    for f in ('RENAME.tsv','RENAMED.tsv','RESIDUAL_OK.tsv'):
+        t=rd(f).splitlines(); wr(f,'\n'.join([t[0]]+[l for l in t[1:] if l.split('\t')[0] not in same])+'\n')

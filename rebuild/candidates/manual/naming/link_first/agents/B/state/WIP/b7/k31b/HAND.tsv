@@ -19,9 +19,6 @@ owner	old	new	target
 00c19cb0	?Find@CClothingSuitPartMap_00c19cb0@@QAEPAUCNode_00c19cb0@@PAX@Z	?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z	00c19680
 00c19d20	?Find@CClothingSuitPartMap_00c19d20@@QAEPAUCNode_00c19d20@@PAX@Z	?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z	00c19680
 00c19d90	?Find@CClothingSuitMap_00c19d90@@QAEPAUCNode_00c19d90@@PAX@Z	?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z	00c19680
-00c2e8d0	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	00c2e8d0
-00c2e960	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	00c2e960
-00c2ecd0	?IsSubAnimationName@@YIHABVCString@@@Z	?IsSubEventName@@YI_NABVCString@@@Z	00c2ecd0
 00c131c0	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z	00c131c0
 00c13310	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z	00c13310
 00c13310	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z	00c131c0
@@ -34,3 +31,10 @@ owner	old	new	target
 012117f8	?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z	?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z	00c133d0
 012117f8	?Find@CClothingSuitMap_00c133d0@@QAEPAUCEntry_00c133d0@@PAX@Z	?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	00c196a0
 012117f8	?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z	00c13310
+00c196a0	__ehhandler$?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z	__ehhandler$?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	01212108
+00c131c0	__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z	__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z	012117dc
+00c13310	__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z	__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z	012117ee
+00c133d0	__ehhandler$?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z	__ehhandler$?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z	01211800
+012117d4	__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@PBUCPKVoiceParams@@@Z	__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z	012117dc
+012117e6	__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAUCObject_00c196a0@@ABVCEventPlayOptions@LHA@@@Z	__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z	012117ee
+012117f8	__ehhandler$?ResolveSuitEntry@CTCHeroExperience_00c133d0@@QAEJPAX0@Z	__ehhandler$?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z	01211800

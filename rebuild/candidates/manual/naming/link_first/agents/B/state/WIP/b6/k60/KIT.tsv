@@ -1,0 +1,24 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00450855	B6	self	self	hand_port	?clear@?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXXZ	00450855	
+00450d90	B6	self	self	hand_port	??0?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE@ABV?$allocator@VCOpinionTransientOffset@@@1@@Z	00450d90	
+00456da4	B6	self	self	hand_port	??_GCOpinionDeedEffectsDef@@UAEPAXI@Z	00456da4	
+00456dc0	B6	self	self	hand_port	??1COpinionDeedEffectsDef@@UAE@XZ	00456dc0	
+00471c40	B6	self	self	hand_port	??$_M_insert_dispatch@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@1@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@1@1ABU__false_type@1@@Z	00471c40	
+00471c79	B6	self	self	hand_port	?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@IAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z	00471c79	
+00471c9a	B6	self	self	hand_port	??0COpinionTransientOffset@@QAE@ABV0@@Z	00471c9a	
+004792cf	B6	self	self	hand_port	??$Transfer@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@CPersistContext@@QAEXAAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z	004792cf	
+0047931e	B6	self	self	hand_port	?TransferBinaryOut@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z	0047931e	
+00479359	B6	self	self	hand_port	?size@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QBEIXZ	00479359	
+00479369	B6	self	self	hand_port	?TransferBinaryIn@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z	00479369	
+00479449	B6	self	self	hand_port	?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransientOffset@@@Z	00479449	
+00414ea0	B6	binder	binder	hand_port	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	00456dc0	
+00450855	B6	binder	binder	hand_port	?clear@?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXXZ	00479369	
+00450dab	B6	binder	binder	hand_port	??1?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE@XZ	00456dc0,004792cf	
+00453483	B6	binder	binder	hand_port	??1?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@QAE@XZ	00456dc0	
+00456dc0	B6	binder	binder	hand_port	??1COpinionDeedEffectsDef@@UAE@XZ	00456da4	
+00471c79	B6	binder	binder	hand_port	?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@IAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z	00471c40,00479449	
+00471c9a	B6	binder	binder	hand_port	??0COpinionTransientOffset@@QAE@ABV0@@Z	00471c79	
+0047931e	B6	binder	binder	hand_port	?TransferBinaryOut@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z	004792cf	
+00479359	B6	binder	binder	hand_port	?size@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QBEIXZ	0047931e	
+00479369	B6	binder	binder	hand_port	?TransferBinaryIn@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z	004792cf	
+00479449	B6	binder	binder	hand_port	?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransientOffset@@@Z	00479369	

@@ -1,5 +1,0 @@
-00c69880.obj ??_7CCombFilter@@6B@ retail 012b9588 slots 1 BAD notes 0
-  BOUND 012b9588 from the landed bindings; stored by the instruction at 00c69888
-  0 BAD 00c699f0 ??_ECCombFilter@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-  END next table 012b958c starts here, stored by the instruction at 00c69900
-GATE2 BAD

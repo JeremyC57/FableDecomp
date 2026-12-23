@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00d00050	B6	self	self	hand_port	?Main@CNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	00d00050	
+00d8fa30	B6	self	self	hand_port	?Main@CHobbeLeader@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d8fa30	
+00ea0b10	B6	self	self	hand_port	?Main@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ	00ea0b10	

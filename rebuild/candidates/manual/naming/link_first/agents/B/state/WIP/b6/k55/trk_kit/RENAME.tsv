@@ -1,0 +1,8 @@
+old	new	address	note
+?Main@CNecropolisGate@@QAEXXZ	?Main@CNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	00d00050	the self (respell_batch)
+?g_pGameScriptInterface@@3PAUGameCalls@@A	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	00d00050	the call / reference to 0x0143E8F8 (respell_batch)
+?Main@CHobbeLeader@@QAEXXZ	?Main@CHobbeLeader@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d8fa30	the self (respell_batch)
+?g_pGameScriptInterface@@3PAUGameCalls@@A	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	00d8fa30	the call / reference to 0x0143E8F8 (respell_batch)
+?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	00e96110	the call / reference to 0x0143E8F8 (respell_batch)
+?Main@CKGG_SurpriseBalverine@@QAEXXZ	?Main@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ	00ea0b10	the self (respell_batch)
+?g_pGameScriptInterface@@3PAUGameCalls@@A	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	00ea0b10	the call / reference to 0x0143E8F8 (respell_batch)

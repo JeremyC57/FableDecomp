@@ -1,0 +1,22 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0042b636	B4VC	self	self	hand_port	?size@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QBEIXZ	0042b636	
+0042b677	B4VC	self	self	hand_port	?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ	0042b677	
+00460d67	B4VC	self	self	hand_port	?_M_clear@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@IAEXXZ	00460d67	
+0046131b	B4VC	self	self	hand_port	?_M_clear@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@IAEXXZ	0046131b	
+0046f68c	B4VC	self	self	hand_port	?_M_clear@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@IAEXXZ	0046f68c	
+0047832d	B4VC	self	self	hand_port	??4?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEAAV01@ABV01@@Z	0047832d	
+00478469	B4VC	self	self	hand_port	?_M_clear@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@IAEXXZ	00478469	
+0047857d	B4VC	self	self	hand_port	??4?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAEAAV01@ABV01@@Z	0047857d	
+004786ac	B4VC	self	self	hand_port	?_M_clear@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@IAEXXZ	004786ac	
+004788ca	B4VC	self	self	hand_port	??4?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEAAV01@ABV01@@Z	004788ca	
+00478a02	B4VC	self	self	hand_port	?_M_clear@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXXZ	00478a02	
+004e1bfb	B4VC	self	self	hand_port	?_M_clear@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXXZ	004e1bfb	
+006568cf	B4VC	self	self	hand_port	?_M_clear@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXXZ	006568cf	
+007890c7	B4VC	self	self	hand_port	?_M_clear@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@IAEXXZ	007890c7	
+0046f68c	B4VC	binder	binder	hand_port	?_M_clear@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@IAEXXZ	00476cbb	
+00478469	B4VC	binder	binder	hand_port	?_M_clear@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@IAEXXZ	0047a1e9,0047832d	
+004786ac	B4VC	binder	binder	hand_port	?_M_clear@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@IAEXXZ	0047857d	
+004788ca	B4VC	binder	binder	hand_port	??4?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEAAV01@ABV01@@Z	0047889d	
+00478a02	B4VC	binder	binder	hand_port	?_M_clear@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXXZ	00478dd6,004788ca	
+004e1bfb	B4VC	binder	binder	hand_port	?_M_clear@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXXZ	004e3526	
+006568cf	B4VC	binder	binder	hand_port	?_M_clear@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXXZ	00656d5e	

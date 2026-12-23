@@ -1,4 +1,0 @@
-00c74360.obj ??_7CReverbFns@@6B@ retail 012bf02c slots 9 OK notes 0
-  BOUND 012bf02c from the landed bindings; stored by the instruction at 00c73fa2, 00c743ad
-  END next table 012bf050 starts here, stored by the instruction at 00c74423
-GATE2 OK

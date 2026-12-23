@@ -5,6 +5,16 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 004adcb0	B7	self	self	hand_port	??$for_each@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@VCFillListIfPlayerStart@?A0xbff79106@@@std@@YI?AVCFillListIfPlayerStart@?A0xbff79106@@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@0@0V12@@Z	004adcb0	
 0048d0d0	B7	binder	binder	hand_port	?_M_insert_overflow@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@IAEXPAPAVCThingHolySite@@ABQAV3@ABU__true_type@2@I_N@Z	004adcb0	
 004b73a0	B7	binder	binder	hand_port	??0CBoast@CQuestManager@@QAE@ABV01@@Z	004b1720	
+00619470	B7	self	self	hand_port	?Resize@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEXJ@Z	00619470	
+00619000	B7	binder	binder	hand_port	?resize@?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAEXIABW4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z	00619470	
+00619620	B7	self	self	hand_port	??$GFSerialiseVectorBinaryIn@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@Z	00619620	
+00619000	B7	binder	binder	hand_port	?resize@?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAEXIABW4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z	00619620	
+006148a0	B7	binder	binder	hand_port	?TransferBinaryIn@?$CPersistTraits@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@QAEXAAVCMemoryDataInputStream@@AAW4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z	00619620	
+00619890	B7	self	self	hand_port	??$TransferVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@CPersistContext@@QAEXPBDAAV?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@Z	00619890	
+00618170	B7	binder	binder	hand_port	?clear@?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAEXXZ	00619890	
+00614750	B7	binder	binder	hand_port	??$GFSerialiseVectorBinaryOut@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@Z	00619890	
+00619620	B7	binder	binder	hand_port	??$GFSerialiseVectorBinaryIn@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@Z	00619890	
+012571a0	B7	binder	binder	hand_port	??_7?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@6B@	00619890	
 004c7ab0	B7	binder	binder	hand_port	?PeekWorld@CThing@@IBEABVCWorld@@XZ	00662410	
 004c7ab0	B7	binder	binder	hand_port	?PeekWorld@CThing@@IBEABVCWorld@@XZ	00662430	
 004c7ab0	B7	binder	binder	hand_port	?PeekWorld@CThing@@IBEABVCWorld@@XZ	00662820	

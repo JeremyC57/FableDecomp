@@ -1,0 +1,98 @@
+--- a/rebuild/include/engine/COpinionDeedReactionDef.h
++++ b/rebuild/include/engine/COpinionDeedReactionDef.h
+@@ -25,7 +25,9 @@
+ class COpinionDeedReactionDef : public CParentDefClassBase {
+ public:
+     COpinionDeedReactionDef();                       // 0x00479574 (??0COpinionDeedReactionDef@@QAE@XZ)
++#ifndef FABLE_RETAIL_COPINIONDEEDREACTIONDEF_IMPLICIT_DTOR   // opt-in (row 0x0047955B): compiler-generated in Ego_r.pdb and FableWin.pdb
+     virtual ~COpinionDeedReactionDef();                 // slot 0 0x0047200d (scalar deleting); ~ 0x0047955B (??1COpinionDeedReactionDef@@UAE@XZ)
++#endif
+     virtual void Transfer(CPersistContext&);                 // slot 18
+     virtual void Copy(const CDefClassBase*);                 // slot 19
+     virtual unsigned long GetSizeofClass();                  // slot 20
+--- a/rebuild/include/engine/CArenaCreatureDef.h
++++ b/rebuild/include/engine/CArenaCreatureDef.h
+@@ -13,6 +13,10 @@
+ public:
+     CArenaCreatureDef();
+     CArenaCreatureDef(const CArenaCreatureDef&);
++#ifdef FABLE_RETAIL_CARENACREATUREDEF_ASSIGN_DECL
++    // Opt-in (row 0x00F25F00 Copy): declared only, so the assignment stays the call retail makes to 0x00F25F10 (FableWin.pdb ??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z).
++    CArenaCreatureDef& operator=(const CArenaCreatureDef&);              // 0x00F25F10
++#endif
+ #ifndef FABLE_RETAIL_CARENACREATUREDEF_IMPLICIT_DTOR
+     virtual ~CArenaCreatureDef();
+ #endif
+@@ -24,5 +28,5 @@
+     CCharString HUDType;                                                 // +0x30
+     long DeathScore;                                                     // +0x34
+ };
+-FABLE_STATIC_ASSERT(sizeof(CArenaCreatureDef) == 0x38);
++FABLE_STATIC_ASSERT_AT(27, sizeof(CArenaCreatureDef) == 0x38);
+ #endif
+--- a/rebuild/include/engine/CFrameRateSmoother.h
++++ b/rebuild/include/engine/CFrameRateSmoother.h
+@@ -10,14 +10,24 @@
+ // (FableWin.pdb) are declarations only. Times stays opaque (no row reads it); member access is not proven.
+ #include "engine/CInitBaseClass.h"
+ #include "rebuild_abi.h"
++#ifdef FABLE_RETAIL_CFRAMERATESMOOTHER_IMPLICIT_DTOR
++#include "engine/CArray.h"
++#endif
+ class CFrameRateSmoother : public CInitBaseClass {
+ public:
+     CFrameRateSmoother();                                    // 0x00419747
++#ifndef FABLE_RETAIL_CFRAMERATESMOOTHER_IMPLICIT_DTOR
+     virtual ~CFrameRateSmoother();
++#endif
+ #ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_INIT_PASS30
+     bool Init(long, long);  // FableWin and Ego_r, native 0049BA70.
+ #endif
++#ifdef FABLE_RETAIL_CFRAMERATESMOOTHER_IMPLICIT_DTOR
++    // Opt-in (row 0x00419764): Ego_r.pdb type; the destructor is compiler-generated in Ego_r.pdb and FableWin.pdb.
++    CArray<float> Times;                                     // +0x08
++#else
+     unsigned char Times[0xC];                                // +0x08 CArray<float>
++#endif
+     long          MaxNoTimes;                                // +0x14
+     long          NoTimes;                                   // +0x18
+     long          NoFramesToChangeFrameRateOver;             // +0x1C
+--- a/rebuild/include/engine/CNetworkClient.h
++++ b/rebuild/include/engine/CNetworkClient.h
+@@ -15,6 +15,9 @@
+ // Ego_r/FableWin 2680h, native Client subobject +13AB8h.
+ #ifdef FABLE_RETAIL_CNETWORKCLIENT_UPDATE
+ #include "engine/CInitBaseClass.h"
++#ifdef FABLE_RETAIL_CNETWORKCLIENT_SERVER_MEMBER
++#include "engine/CNetworkServer.h"
++#endif
+ class CNetworkClient : public CInitBaseClass {
+ public:
+ #ifdef FABLE_RETAIL_CNETWORKCLIENT_CTOR
+@@ -51,7 +54,13 @@
+     bool IsLocal() const { return LocalGame; }
+ #endif
+ private:
++#ifdef FABLE_RETAIL_CNETWORKCLIENT_SERVER_MEMBER
++    // Opt-in (row 0x00419352): the member with its Ego_r.pdb type, so the implicit destructor destroys it. Not together with
++    // FABLE_RETAIL_CNETWORKCLIENT_CTOR, which declares the destructor.
++    CNetworkServer Server;                                   // +0x08
++#else
+     unsigned char Server[8]; // CNetworkServer
++#endif
+     unsigned char ReceiveBuffer[8192];
+     unsigned char LocalEventPackage[0x648]; // CGameEventPackage
+     double LastUpdateTime;
+--- /dev/null
++++ b/rebuild/include/engine/CNetworkServer.h
+@@ -0,0 +1,10 @@
++#ifndef FABLE_ENGINE_CNETWORKSERVER_H
++#define FABLE_ENGINE_CNETWORKSERVER_H
++// CNetworkServer (RTTI .?AVCNetworkServer@@, vtable 0x0122ED30): Ego_r.pdb type record, 8 bytes, base CInitBaseClass, no members of its own. Its constructor
++// (retail 0x00415E50), destructor and copy members are compiler-generated in Ego_r.pdb, so the class declares none of them.
++#include "engine/CInitBaseClass.h"
++#include "rebuild_abi.h"
++class CNetworkServer : public CInitBaseClass {
++};
++FABLE_STATIC_ASSERT_AT(10, sizeof(CNetworkServer) == 0x8);
++#endif // FABLE_ENGINE_CNETWORKSERVER_H

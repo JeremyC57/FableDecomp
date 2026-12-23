@@ -1,0 +1,5 @@
+owner	old	new	target
+00d00050	?g_pGameScriptInterface@@3PAUGameCalls@@A	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	0143e8f8
+00e96110	?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	0143e8f8
+00d8fa30	?g_pGameScriptInterface@@3PAUGameCalls@@A	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	0143e8f8
+00ea0b10	?g_pGameScriptInterface@@3PAUGameCalls@@A	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	0143e8f8

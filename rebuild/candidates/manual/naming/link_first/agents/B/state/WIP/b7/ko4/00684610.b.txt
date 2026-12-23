@@ -1,0 +1,7 @@
+== 00684610 00684610.B.cpp | grade DIFFER(2868v2823) flags /O2 /Oy /W3
+  NEQ  NEQ  00411010  b,c  pickany  42  leaf=n reach=n ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+  NEQ  NEQ  004110b0  b,c  pickany  27  leaf=n reach=n ??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z
+  NEQ  NEQ  004046b0  b  pickany  23  leaf=n reach=n ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+  NEQ  NEQ  00479449  b  pickany  26  leaf=n reach=n ?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransie
+  NEQ  NEQ  004046b0  b  pickany  5  leaf=n reach=n ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+  NEQ  NEQ  004047a0  b  pickany  88  leaf=y reach=y ??1CStringParser@@UAE@XZ

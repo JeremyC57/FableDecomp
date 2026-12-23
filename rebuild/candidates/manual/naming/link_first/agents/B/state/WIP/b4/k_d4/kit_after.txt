@@ -1,1 +1,0 @@
-python3 /opt/fable_lane/p9_b4/k_d4/resid.py /opt/fable_lane/codex_review/kits/B_DSHOW_2

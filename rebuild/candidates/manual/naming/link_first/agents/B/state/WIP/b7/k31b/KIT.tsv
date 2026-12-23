@@ -18,7 +18,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c19680	B7	binder	binder	hand_port	?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z	00c19cb0	
 00c19680	B7	binder	binder	hand_port	?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z	00c19d20	
 00c19680	B7	binder	binder	hand_port	?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z	00c19d90	
-00c2ecd0	B7	self	self	hand_port	?IsSubEventName@@YI_NABVCString@@@Z	00c2ecd0	
 00c131c0	B7	self	self	hand_port	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z	00c131c0	
 00c13310	B7	self	self	hand_port	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z	00c13310	
 00c131c0	B7	binder	binder	hand_port	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z	00c13310	
@@ -31,3 +30,8 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c133d0	B7	binder	binder	hand_port	?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z	012117f8	
 00c196a0	B7	binder	binder	hand_port	?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	012117f8	
 00c13310	B7	binder	binder	hand_port	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z	012117f8	
+005bf482	B7	self	self	hand_port	?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	005bf482	
+01212108	B7	binder	binder	hand_port	__ehhandler$?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	00c196a0	
+012117dc	B7	binder	binder	hand_port	__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z	00c131c0,012117d4	
+012117ee	B7	binder	binder	hand_port	__ehhandler$?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z	00c13310,012117e6	
+01211800	B7	binder	binder	hand_port	__ehhandler$?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z	00c133d0,012117f8	

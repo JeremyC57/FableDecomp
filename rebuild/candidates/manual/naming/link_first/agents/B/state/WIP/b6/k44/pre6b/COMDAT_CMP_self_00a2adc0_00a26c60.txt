@@ -1,6 +1,0 @@
-selection	2	2	same
-size	71	71	same
-value	0	0	same
-bytes	dc1e3f8bd848eaf71364c5415116c4ed6d3c5c22	dc1e3f8bd848eaf71364c5415116c4ed6d3c5c22	same
-relocs	0	0	same
-IDENTICAL

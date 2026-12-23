@@ -1,0 +1,2 @@
+
+VTBETTER 00c19d90 tables compared: HEAD 3 of 3, now 3 of 3; cured or new 0, gone 0, stopping 0

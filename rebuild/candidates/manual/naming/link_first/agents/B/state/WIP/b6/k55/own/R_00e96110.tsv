@@ -1,0 +1,2 @@
+old	new	address	note
+?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	00e96110	the call / reference to 0x0143E8F8 (respell_batch)

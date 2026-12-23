@@ -1,0 +1,1 @@
+006929e0 home 00a01b50 pickany 5 bytes reach=n NEW ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

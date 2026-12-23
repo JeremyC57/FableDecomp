@@ -1,0 +1,10 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c2e8d0	B7	self	self	hand_port	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	00c2e8d0	
+00c2ecd0	B7	binder	binder	hand_port	?IsSubEvent@CSubEventName@@QBE_NXZ	00c2e8d0,00c2e960	
+00c2e960	B7	self	self	hand_port	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	00c2e960	
+00c2ecd0	B7	self	self	hand_port	?IsSubEvent@CSubEventName@@QBE_NXZ	00c2ecd0	
+00c2ed20	B7	self	self	hand_port	?RemoveSuffix@CSubEventName@@QAEXXZ	00c2ed20	
+00c2eba0	B7	self	self	hand_port	??1CSubEventName@@QAE@XZ	00c2eba0	
+00c0ba40	B7	binder	binder	hand_port	??1CString@@QAE@XZ	00c2eba0	
+00c2eba0	B7	binder	binder	hand_port	??1CSubEventName@@QAE@XZ	01213c2c,01213c3e	
+01213c46	B7	self	self	hand_port	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	01213c46	

@@ -1,5 +1,0 @@
-00c69660.obj ??_7CDspGain@@6B@ retail 012b9578 slots 1 BAD notes 0
-  BOUND 012b9578 from the landed bindings; stored by the instruction at 00c69668, 00c69680, 00c6990f
-  0 BAD 00c696a0 ??_ECDspGain@@UAEPAXI@Z want ??_GCFloatFilter@@UAEPAXI@Z
-  END next table 012b957c starts here, stored by the instruction at 00c69728
-GATE2 BAD
