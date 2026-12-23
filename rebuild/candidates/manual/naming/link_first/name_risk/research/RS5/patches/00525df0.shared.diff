@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/52/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00525df0.cpp
++++ b/rebuild/src/compiled/00/52/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00525df0.cpp
+@@ -7,10 +7,10 @@
+     Part first;
+     char pad[0x7];
+     Part second;
+-    void Destroy();
++    void DestroyPairMembers_00525df0();
+ };
+ #pragma pack(pop)
+-void Pair::Destroy() {
++void Pair::DestroyPairMembers_00525df0() {
+     this->second.Release();
+     this->first.Release();
+ }
+\ No newline at end of file

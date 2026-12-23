@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/c1/CBase_CBase_00c19f10.cpp
++++ b/rebuild/src/compiled/00/c1/CBase_CBase_00c19f10.cpp
+@@ -1,9 +1,10 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++// CNodeVisitor_00c19d90::~CNodeVisitor_00c19d90(): empty, only the base class's table store is left
++// Leaf: ??1CNodeVisitor_00c19d90@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19F10
++// Name: called by the deleting destructor 00c19f40, slot 1 of table 012b2f90; class by table name in the landed rows; base table 0x012B260C: the functions that stand only in this table.
++struct CItemVisitor {   // table 0x012B260C
++    virtual void v0() = 0;
++    virtual ~CItemVisitor() { }
+ };
+-T::~T() {}
+\ No newline at end of file
++struct CNodeVisitor_00c19d90 : CItemVisitor { virtual ~CNodeVisitor_00c19d90(); };
++CNodeVisitor_00c19d90::~CNodeVisitor_00c19d90() { }
+\ No newline at end of file

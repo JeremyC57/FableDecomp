@@ -1,0 +1,9 @@
+--- a/rebuild/src/compiled/00/4a/gapscan_sub004ae2f0_004ae2f0.cpp
++++ b/rebuild/src/compiled/00/4a/gapscan_sub004ae2f0_004ae2f0.cpp
+@@ -1,3 +1,3 @@
+ // Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+ extern "C" void ForwardTarget_004ae040();
+-extern "C" void Forward() { ForwardTarget_004ae040(); }
+\ No newline at end of file
++extern "C" void ForwardCall_004ae2f0() { ForwardTarget_004ae040(); }
+\ No newline at end of file

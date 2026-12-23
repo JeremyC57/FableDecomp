@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/7a/CTCAIScratchpad_CTCAIScratchpad_007abb80.cpp
++++ b/rebuild/src/compiled/00/7a/CTCAIScratchpad_CTCAIScratchpad_007abb80.cpp
+@@ -67,6 +67,7 @@
+     float          TargetingDistanceOffset;                 // +0x7c
+     CDefPointer<CAIScratchpadDef> PDef;                     // +0x80
+     CTCAIScratchpad(CThing& owner);
++    public: virtual ~CTCAIScratchpad();   // its own function in retail
+ };
+ 
+ CTCAIScratchpad::CTCAIScratchpad(CThing& owner)

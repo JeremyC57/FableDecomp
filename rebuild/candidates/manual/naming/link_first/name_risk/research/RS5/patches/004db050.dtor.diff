@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4d/CTCExpression_CTCExpression_004db050.cpp
++++ b/rebuild/src/compiled/00/4d/CTCExpression_CTCExpression_004db050.cpp
+@@ -30,6 +30,7 @@
+ public:
+     CTCExpression(CThing& thing);
+     CDefPointer<const CExpressionDef> PDef;                    // +0x0c
++    public: virtual ~CTCExpression();   // its own function in retail
+ };
+ CTCExpression::CTCExpression(CThing& thing)
+     : CTCBase(thing)

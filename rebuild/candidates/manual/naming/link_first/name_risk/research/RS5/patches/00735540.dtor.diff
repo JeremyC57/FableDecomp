@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/73/CTCCombat_CTCCombat_00735540.cpp
++++ b/rebuild/src/compiled/00/73/CTCCombat_CTCCombat_00735540.cpp
+@@ -101,6 +101,7 @@
+     bool                IsInMiddleOfFlourishAction;     // +0x94
+     CTCCombat(CThing& thing);
+     private: void ClearCombatVariables(); public:                            // 0x007334F0
++    public: virtual ~CTCCombat();   // its own function in retail
+ };
+ 
+ CTCCombat::CTCCombat(CThing& thing)

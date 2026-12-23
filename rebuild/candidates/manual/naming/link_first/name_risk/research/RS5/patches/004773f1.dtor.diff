@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/47/CEngineLocalDetailLayerDef_CEngineLocalDetailLayerDef_004773f1.cpp
++++ b/rebuild/src/compiled/00/47/CEngineLocalDetailLayerDef_CEngineLocalDetailLayerDef_004773f1.cpp
+@@ -28,6 +28,7 @@
+     CRetailLayerVector_00477428     m_layers;      // +0x3c (Ego_r.pdb: std::vector<float> SpacingFromLayer)
+     CRetailObjectDefVector_004774d6 m_objectDefs;  // +0x48 (Ego_r.pdb: std::vector<CEngineLocalDetailObjectDef> Objects)
+     CEngineLocalDetailLayerDef(const CEngineLocalDetailLayerDef& other);
++    public: virtual ~CEngineLocalDetailLayerDef();   // its own function in retail
+ };
+ 
+ CEngineLocalDetailLayerDef::CEngineLocalDetailLayerDef(const CEngineLocalDetailLayerDef& other)

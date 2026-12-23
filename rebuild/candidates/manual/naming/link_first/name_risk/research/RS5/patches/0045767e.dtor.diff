@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesForcePushDef_CSpecialAbilitiesForcePushDef_0045767e.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesForcePushDef_CSpecialAbilitiesForcePushDef_0045767e.cpp
+@@ -50,6 +50,7 @@
+     std::vector<float> ObjectDamage;            // +0x8C
+     std::vector<float> TimeDelayBetweenCastsSec; // +0x98
+     CSpecialAbilitiesForcePushDef();
++    public: virtual ~CSpecialAbilitiesForcePushDef();   // its own function in retail
+ };
+ 
+ CSpecialAbilitiesForcePushDef::CSpecialAbilitiesForcePushDef()

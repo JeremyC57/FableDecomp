@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4d/CTCDecapitation_CTCDecapitation_004db207.cpp
++++ b/rebuild/src/compiled/00/4d/CTCDecapitation_CTCDecapitation_004db207.cpp
+@@ -22,6 +22,7 @@
+     bool Decapitated;                                       // +0x0c
+     CDefPointer<const CDecapitationDef_Calls> PDef;         // +0x10
+     CTCDecapitation(CThing& parent);
++    public: virtual ~CTCDecapitation();   // its own function in retail
+ };
+ 
+ CTCDecapitation::CTCDecapitation(CThing& parent)

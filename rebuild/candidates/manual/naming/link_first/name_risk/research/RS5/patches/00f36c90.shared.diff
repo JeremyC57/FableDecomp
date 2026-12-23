@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/f3/CBase_CBase_00f36c90.cpp
++++ b/rebuild/src/compiled/00/f3/CBase_CBase_00f36c90.cpp
+@@ -1,9 +1,9 @@
+ // Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
++// Leaf: ??1CDynamicObjectHeapBase@@UAE@XZ
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
++struct CDynamicObjectHeapBase {
+     virtual void Method() {}
+-    ~T();
++    virtual ~CDynamicObjectHeapBase();
+ };
+-T::~T() {}
+\ No newline at end of file
++CDynamicObjectHeapBase::~CDynamicObjectHeapBase() {}
+\ No newline at end of file

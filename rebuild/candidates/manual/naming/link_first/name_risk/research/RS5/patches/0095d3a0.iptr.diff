@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_OnReplace_0095d3a0.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_OnReplace_0095d3a0.cpp
+@@ -107,10 +107,10 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThing>& operator=(const CIntelligentPointer<CThing>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ 
+ // IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+@@ -183,7 +183,7 @@
+ 
+ struct CAIStateGroup_RangedCombatUsePreferredFirePoint : CAIStateGroupBase {
+     CBaseIntelligentPointer PEnemy;             // +0x14 CIntelligentPointer<CThingCreatureBase>
+-    CIntelligentPointerThing PFirePoint;        // +0x1c CIntelligentPointer<CThing>
++    CIntelligentPointer<CThing> PFirePoint;        // +0x1c CIntelligentPointer<CThing>
+     long TimeOutCounter;                        // +0x24
+     CThingCreatureBase* GetCreature() const { return (CThingCreatureBase*)PBrain->PCreature; }
+     virtual void OnReplace();
+@@ -198,7 +198,7 @@
+             ((CTCSinglePersonOccupiable*)thing->FindEntry(0xac)->second)->SetOccupier(0);
+         else
+             point->SetOccupier(0);
+-        PFirePoint = CIntelligentPointerThing(0);
++        PFirePoint = CIntelligentPointer<CThing>(0);
+     }
+     CThingCreatureBase* creature = GetCreature();
+     if (creature && !(creature->m_flags91 & 1)) {

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a6/CFontDataBankEntry_CFontDataBankEntry_00a63440.cpp
++++ b/rebuild/src/compiled/00/a6/CFontDataBankEntry_CFontDataBankEntry_00a63440.cpp
+@@ -21,6 +21,7 @@
+     long m_b;                                      // +0x10
+     long m_a;                                      // +0x14
+     CFontDataBankEntry(long a, long b, long c);
++    public: virtual ~CFontDataBankEntry();   // its own function in retail
+ };
+ 
+ CFontDataBankEntry::CFontDataBankEntry(long a, long b, long c)

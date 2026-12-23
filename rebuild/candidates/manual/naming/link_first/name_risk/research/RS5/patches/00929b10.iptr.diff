@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/92/CAIStateGroupMinionGuardBribed_Update_00929b10.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupMinionGuardBribed_Update_00929b10.cpp
+@@ -98,9 +98,9 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerPlayerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingPlayerCreature>, vtable 0x01231C4C
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerPlayerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++template<> class CIntelligentPointer<CThingPlayerCreature> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingPlayerCreature>, vtable 0x01231C4C
++    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+@@ -165,7 +165,7 @@
+ 
+ void CAIStateGroup_MinionGuardBribed::Update()
+ {
+-    CIntelligentPointerPlayerCreature hero(((CThing*)PeekPlayerManager().GetMainPlayer().GetPCharacter().GetPItem()));
++    CIntelligentPointer<CThingPlayerCreature> hero(((CThing*)PeekPlayerManager().GetMainPlayer().GetPCharacter().GetPItem()));
+     unsigned long delay = GetWorld().Random(g_BribedWhistleFirstMax - g_BribedWhistleFirstMin, GetPWorldSeed());
+     long nextWhistle = CWorld::GetFrame() + g_BribedWhistleFirstMin + delay;
+     unsigned long sample = g_InvalidSoundHandle;

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4d/CBossDef_CBossDef_004de8c2.cpp
++++ b/rebuild/src/compiled/00/4d/CBossDef_CBossDef_004de8c2.cpp
+@@ -40,6 +40,7 @@
+     std::vector<long> PhaseHealthPercent;        // +0x28
+     std::vector<long> Shots;                     // +0x34
+     std::vector<long> TwinBladeMissesBeforeLunge; // +0x40
++    public: virtual ~CBossDef();   // its own function in retail
+ };
+ CBossDef::CBossDef()
+ {

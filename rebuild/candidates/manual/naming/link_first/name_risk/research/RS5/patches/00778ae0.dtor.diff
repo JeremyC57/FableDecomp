@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/77/CTCFamilyMember_CTCFamilyMember_00778ae0.cpp
++++ b/rebuild/src/compiled/00/77/CTCFamilyMember_CTCFamilyMember_00778ae0.cpp
+@@ -14,5 +14,5 @@
+ template<class V,class T,class Alloc> class _STLP_alloc_proxy:public Alloc { public: V _M_data; };
+ template<class T,class Alloc=allocator<T> > class vector { public: T* _M_start; T* _M_finish; _STLP_alloc_proxy<T*,T,Alloc> _M_end_of_storage; vector():_M_start(0),_M_finish(0) { _M_end_of_storage._M_data=0; } };
+ }
+-class CTCFamilyMember:public CTCBase { public: std::vector<const CThing* > FamilyMembers; CTCFamilyMember(CThing&); };
++class CTCFamilyMember:public CTCBase { public: std::vector<const CThing* > FamilyMembers; CTCFamilyMember(CThing&);  public: virtual ~CTCFamilyMember(); };
+ CTCFamilyMember::CTCFamilyMember(CThing& thing):CTCBase(thing) {}
+\ No newline at end of file

@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36340_00c36340.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36340_00c36340.cpp
+@@ -15,7 +15,12 @@
+ #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+ #include "libpk/CAmbientEvent.h"
+ 
+-struct CParam_012b50d4 {
++struct CVtable_012b50c4 {   // the visitor interface; its inline destructor stores this class's table
++    virtual void v00();
++    CVtable_012b50c4() { }
++    ~CVtable_012b50c4() { }
++};
++struct CParam_012b50d4 : CVtable_012b50c4 {
+     virtual void v00();
+     CParam_012b50d4() { }
+     ~CParam_012b50d4() { }

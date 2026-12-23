@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/59/CLandscapeBackgroundPatch_vectordeletingdestructor_005938d5.cpp
++++ b/rebuild/src/compiled/00/59/CLandscapeBackgroundPatch_vectordeletingdestructor_005938d5.cpp
+@@ -1,10 +1,15 @@
++// std::pair<long, CDefPointer<CContextSensitiveItemDef const > >::`scalar deleting destructor'(unsigned int)
++// Leaf: ??_G?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005938D5
++// Name: the destructor it calls, 005930f3; in no table.
++class CContextSensitiveItemDef;
++template<class> class CDefPointer;
++namespace std {
++template<class A0, class A1> struct pair { public:
++    ~pair();   // 0x005930F3
++};
++}
+ #pragma optimize("s", on)
+-// Leaf: ?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+-extern void __fastcall AutoTinyScalarDestructor_005930f3(void* self);
+-void* __fastcall CLandscapeBackgroundPatch_ScalarDeletingDestructor(void* self, int, unsigned int flags)
+-{
+-    AutoTinyScalarDestructor_005930f3(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
++namespace {
++void DeleteOne(std::pair<long, CDefPointer<CContextSensitiveItemDef const > >* p) { delete p; }   // emits the leaf as its own COMDAT
+ }
+\ No newline at end of file

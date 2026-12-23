@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/51/CActiveFile_OnReadFinished_00512890.cpp
++++ b/rebuild/src/compiled/00/51/CActiveFile_OnReadFinished_00512890.cpp
+@@ -1,18 +1,12 @@
+-// CActiveFile::OnReadFinished @ 00512890
+-// Leaf: OnReadFinished
+-// shape: base_510d40(this); if(*this) free_bfea14(*this);
++// std::_List_base<CIntelligentPointer<CThingAICreature >, std::allocator<CIntelligentPointer<CThingAICreature > > > destructor
++// Leaf: ??1?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00512890
++// Name: calls the landed clear 00510d40; ~_List_base lies below ~list in all 16 landed pairs; STLport names are in no PDB set: descriptive one-source.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "engine/CThingAICreature.h"
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ 
+-struct CActiveFile {
+-    void* p;   // *this at +0
+-};
+-
+-extern "C" void __fastcall base_510d40(CActiveFile* self);   // 00510d40 thiscall
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    base_510d40(self);
+-    void* q = self->p;
+-    if (q)
+-        free(q);
+-}
+\ No newline at end of file
++template std::_List_base<CIntelligentPointer<CThingAICreature >, std::allocator<CIntelligentPointer<CThingAICreature > > >::~_List_base();
+\ No newline at end of file

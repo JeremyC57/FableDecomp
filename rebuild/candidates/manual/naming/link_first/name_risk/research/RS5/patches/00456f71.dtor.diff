@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/COpinionPersonalityDef_COpinionPersonalityDef_00456f71.cpp
++++ b/rebuild/src/compiled/00/45/COpinionPersonalityDef_COpinionPersonalityDef_00456f71.cpp
+@@ -39,6 +39,7 @@
+     CAttitudeEnabledMap        AttitudeEnabled;                  // +0x44 (PDB +0x48)
+     float                      ToleranceToBeingHit;              // +0x50 (PDB +0x58)
+     COpinionPersonalityDef();
++    public: virtual ~COpinionPersonalityDef();   // its own function in retail
+ };
+ 
+ COpinionPersonalityDef::COpinionPersonalityDef()

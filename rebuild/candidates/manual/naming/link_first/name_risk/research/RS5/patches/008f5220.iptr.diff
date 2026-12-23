@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/8f/CCreatureActionSnapDragonFast_PerformAction_008f5220.cpp
++++ b/rebuild/src/compiled/00/8f/CCreatureActionSnapDragonFast_PerformAction_008f5220.cpp
+@@ -56,13 +56,13 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+ struct CIntelligentPointerVector {                    // STLport vector<CIntelligentPointer<CThing>>, 12 bytes in retail
+     void* _M_start; void* _M_finish; void* _M_end_of_storage;
+-    void push_back(const CIntelligentPointerThing& value);   // 0x004AD520
++    void push_back(const CIntelligentPointer<CThing>& value);   // 0x004AD520
+ };
+ struct CTCDriverED {                                  // driver of interface 0xED (the obstruction)
+     unsigned char _pad00[0x2c];
+@@ -108,7 +108,7 @@
+         if (obstruction->HasTC(0xed))
+             driver = (CTCDriverED*)obstruction->PTCDriver;
+         reinterpret_cast<CTCDPhysicalObstruction*>(driver)->SetLifeTimeSeconds(1.5f);
+-        driver->IgnoredThings.push_back(CIntelligentPointerThing(GetCreature()));
++        driver->IgnoredThings.push_back(CIntelligentPointer<CThing>(GetCreature()));
+     }
+     long explosion = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("THING_EXPLOSION_JACK_DRAGON_BITE");
+     C3DVector position = mouth - GetCreature()->GetPhysics()->GetFacing() * 2.5f;

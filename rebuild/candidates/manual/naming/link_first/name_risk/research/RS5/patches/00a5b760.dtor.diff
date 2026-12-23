@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a5/CCachedFile_CCachedFile_00a5b760.cpp
++++ b/rebuild/src/compiled/00/a5/CCachedFile_CCachedFile_00a5b760.cpp
+@@ -64,6 +64,7 @@
+     bool            BufferValid;                // +0x25
+     CCachedFile(const CCachedFile& other);
+     private: void Copy(const CCachedFile& other); public:        // 0x00A5B650
++    public: virtual ~CCachedFile();   // its own function in retail
+ };
+ 
+ CCachedFile::CCachedFile(const CCachedFile& other)

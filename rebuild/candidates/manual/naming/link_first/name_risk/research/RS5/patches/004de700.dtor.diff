@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4d/CTCCreatureItemLevitationNymph_CTCCreatureItemLevitationNymph_004de700.cpp
++++ b/rebuild/src/compiled/00/4d/CTCCreatureItemLevitationNymph_CTCCreatureItemLevitationNymph_004de700.cpp
+@@ -27,6 +27,7 @@
+ public:
+     CTCCreatureItemLevitationBase(CThing& thing);          // 0x004DE6B6
+     unsigned char _CTCCreatureItemLevitationBase[0x0C];    // +0x0C
++    public: virtual ~CTCCreatureItemLevitationBase();   // its own function in retail
+ };
+ class CTCCreatureItemLevitationNymph : public CTCCreatureItemLevitationBase {
+ public:

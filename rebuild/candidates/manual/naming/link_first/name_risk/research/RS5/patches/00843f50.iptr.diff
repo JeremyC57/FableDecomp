@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/84/CCreatureActionActivateQuest_CCreatureActionActivateQuest_00843f50.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionActivateQuest_CCreatureActionActivateQuest_00843f50.cpp
+@@ -28,13 +28,14 @@
+ };
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     CBaseIntelligentPointer();              // 0x00A01B10
+     void SetPItem(CBaseObject* item);       // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+     CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -48,7 +49,7 @@
+ class CCreatureAction_ActivateQuest : public CCreatureActionBase { public:   // vtable 0x012752C4
+     CCharString         ScriptName;         // +0xa8 (PDB +0xb4)
+     bool                LoadResources;      // +0xac (PDB +0xb8)
+-    CIntelligentPointer PObjectToUse;       // +0xad (PDB +0xb9), unaligned
++    CIntelligentPointer<CThing> PObjectToUse;       // +0xad (PDB +0xb9), unaligned
+     virtual void v00();
+     CCreatureAction_ActivateQuest(CThingCreatureBase& owner, CThing* objectToUse, const CCharString& scriptName, bool loadResources);   // 0x00843F50 (NF315: ??0CCreatureAction_ActivateQuest@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@_N@Z, Ego_r + FableWin; engine/CCreatureAction_ActivateQuest.h)
+ };

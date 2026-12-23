@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/c0/unattributed_CCombatAbilityStrafeDef00c0a6d0ctor_00c0a6d0.cpp
++++ b/rebuild/src/compiled/00/c0/unattributed_CCombatAbilityStrafeDef00c0a6d0ctor_00c0a6d0.cpp
+@@ -14,22 +14,27 @@
+     ~CNode_00c0a6d0();
+ };
+ 
+-struct CRoot_00c0a6d0 {                    // the root owns the vptr and the node pointer
++struct CTypedListBase {                    // the root owns the vptr and the node pointer
+     virtual void v00();
+     CNode_00c0a6d0* m_pNode;               // +4
+-    CRoot_00c0a6d0(CNode_00c0a6d0* node) : m_pNode(node) { }
+-    ~CRoot_00c0a6d0() { }
++    CTypedListBase(CNode_00c0a6d0* node) : m_pNode(node) { }
++    ~CTypedListBase() { }
+ };
+ 
+-struct CInnerContainer_00c0a6d0 : CRoot_00c0a6d0 {   // vtable 0x012B1B78
++struct CVtable_012b1d98 : CTypedListBase {   // the typed list below CInnerContainer_00c0a6d0
++    CVtable_012b1d98(CNode_00c0a6d0* node) : CTypedListBase(node) { }
++    virtual void v00();
++    ~CVtable_012b1d98() { }
++};
++struct CInnerContainer_00c0a6d0 : CVtable_012b1d98 {   // vtable 0x012B1B78
+     CNode_00c0a6d0 m_node;                 // +8
+-    CInnerContainer_00c0a6d0() : CRoot_00c0a6d0(&m_node), m_node(1) { }
++    CInnerContainer_00c0a6d0() : CVtable_012b1d98(&m_node), m_node(1) { }
+     ~CInnerContainer_00c0a6d0() { }
+ };
+ 
+-struct COuterContainer_00c0a6d0 : CRoot_00c0a6d0 {   // vtable 0x012B1C40
++struct COuterContainer_00c0a6d0 : CTypedListBase {   // vtable 0x012B1C40
+     CNode_00c0a6d0 m_node;                 // +8
+-    COuterContainer_00c0a6d0() : CRoot_00c0a6d0(&m_node), m_node(1) { }
++    COuterContainer_00c0a6d0() : CTypedListBase(&m_node), m_node(1) { }
+     ~COuterContainer_00c0a6d0() { }
+ };
+ 

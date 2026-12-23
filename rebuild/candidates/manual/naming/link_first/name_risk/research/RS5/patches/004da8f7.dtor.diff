@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4d/CTCTargeted_CTCTargeted_004da8f7.cpp
++++ b/rebuild/src/compiled/00/4d/CTCTargeted_CTCTargeted_004da8f7.cpp
+@@ -26,6 +26,7 @@
+     bool          ValidTargetWithoutLOS;     // +0x12
+     CDefPointer<const CTargetingDef> PTargetingDef;   // +0x14
+     CTCTargeted(CThing& owner);
++    public: virtual ~CTCTargeted();   // its own function in retail
+ };
+ 
+ CTCTargeted::CTCTargeted(CThing& owner)

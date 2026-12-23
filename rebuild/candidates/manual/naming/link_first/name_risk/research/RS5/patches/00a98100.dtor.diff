@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_CDeviceIndependent_00a98100.cpp
++++ b/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_CDeviceIndependent_00a98100.cpp
+@@ -38,6 +38,7 @@
+     CArray<C3DVector>        UTangents;       // +0x38
+     CArray<C3DVector>        VTangents;       // +0x44
+     CDeviceIndependent();
++    public: virtual ~CDeviceIndependent();   // its own function in retail
+ };
+ 
+ CDeviceIndependent::CDeviceIndependent()

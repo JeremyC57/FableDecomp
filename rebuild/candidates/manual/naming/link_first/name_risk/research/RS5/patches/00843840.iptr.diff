@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/84/CCreatureActionFillBucket_CCreatureActionFillBucket_00843840.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionFillBucket_CCreatureActionFillBucket_00843840.cpp
+@@ -31,15 +31,20 @@
+ CAnimationEntry* __fastcall GetRandomLoadedAnimation(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     CBaseIntelligentPointer();              // 0x00A01B10
+     void SetPItem(CBaseObject* item);       // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7E0
+-    virtual void v00();
++class CThingAICreature;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6931)
++template<> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7E0
+     CIntelligentPointer(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ class CCreatureActionBase { public:                // retail sizeof 0xa8
+     virtual void v00();
+@@ -48,7 +53,7 @@
+ };
+ 
+ class CCreatureAction_FillBucket : public CCreatureActionBase { public:   // vtable 0x01274E2C
+-    CIntelligentPointer PCreatureFilling;   // +0xa8: the owner again
++    CIntelligentPointer<CThingAICreature> PCreatureFilling;   // +0xa8: the owner again
+     virtual void v00();
+     CCreatureAction_FillBucket(CThingCreatureBase* owner);
+ };

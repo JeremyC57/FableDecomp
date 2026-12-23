@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/80/CTCTargetingPlayer_ClearLockedTarget_00802650.cpp
++++ b/rebuild/src/compiled/00/80/CTCTargetingPlayer_ClearLockedTarget_00802650.cpp
+@@ -17,7 +17,6 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CBaseObject* m_pItem;                  // +4
+     CBaseIntelligentPointer();             // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+@@ -25,8 +24,10 @@
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++class CThing;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
+@@ -41,7 +42,7 @@
+ void CTCTargetingPlayer::ClearPTargetLockedThing()
+ {
+     {
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CThing> pointer;
+         pointer.SetPItem(0);
+         PTargetLockedThing.SetPItem(pointer.GetPItem());
+     }

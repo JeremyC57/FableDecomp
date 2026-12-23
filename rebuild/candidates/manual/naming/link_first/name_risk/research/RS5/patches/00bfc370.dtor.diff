@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/bf/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00bfc370.cpp
++++ b/rebuild/src/compiled/00/bf/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00bfc370.cpp
+@@ -40,6 +40,7 @@
+ class CPatchTesselationEdgeStrip : public CBaseClassNonCopyable { public:       // vtable 0x012A8318
+     SEdgeStripState m_state;                       // +0x04
+     CPatchTesselationEdgeStrip();
++    public: virtual ~CPatchTesselationEdgeStrip();   // its own function in retail
+ };
+ 
+ CPatchTesselationEdgeStrip::CPatchTesselationEdgeStrip()

@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/55/gapscan_sub00550800_00550800.cpp
++++ b/rebuild/src/compiled/00/55/gapscan_sub00550800_00550800.cpp
+@@ -1,8 +1,9 @@
+ // Destructor of a polymorphic class with no members to release: MSVC still
++// Leaf: ??1CIVCountedPointeeBase@@UAE@XZ
+ // re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+ // address is a data relocation. __fastcall this=ecx.
+-struct T {
++struct CIVCountedPointeeBase {
+     virtual void Method() {}
+-    ~T();
++    virtual ~CIVCountedPointeeBase();
+ };
+-T::~T() {}
+\ No newline at end of file
++CIVCountedPointeeBase::~CIVCountedPointeeBase() {}
+\ No newline at end of file

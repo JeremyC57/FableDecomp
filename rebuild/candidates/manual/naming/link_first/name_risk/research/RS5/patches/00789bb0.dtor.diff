@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/78/CTCHeroRangedAttacks_CTCHeroRangedAttacks_00789bb0.cpp
++++ b/rebuild/src/compiled/00/78/CTCHeroRangedAttacks_CTCHeroRangedAttacks_00789bb0.cpp
+@@ -43,6 +43,7 @@
+     long  ProjectileWeaponFirstPersonZoomModeIndex; // +0x44
+     unsigned long BowDrawbackSoundID;               // +0x48
+     CTCHeroRangedAttacks(CThing& thing);
++    public: virtual ~CTCHeroRangedAttacks();   // its own function in retail
+ };
+ 
+ CTCHeroRangedAttacks::CTCHeroRangedAttacks(CThing& thing)

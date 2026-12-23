@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/6d/CTCDParticleEmitter_CTCDParticleEmitter_006dff30.cpp
++++ b/rebuild/src/compiled/00/6d/CTCDParticleEmitter_CTCDParticleEmitter_006dff30.cpp
+@@ -31,9 +31,9 @@
+     virtual void v01();
+     CIntelligentPointerEmitter() {}
+ };
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {     // vtable 0x01238C6C
+-    virtual void v01();
+-    CIntelligentPointerThing() {}
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:     // vtable 0x01238C6C
++    CIntelligentPointer() {}
+ };
+ #include "engine/CCountedPointer.h"
+ struct CParticleCreationParameters;
+@@ -41,7 +41,7 @@
+     CCharString EmitterName;                    // +0x0c
+     long ParticleTypeID;                        // +0x10
+     CIntelligentPointerEmitter PEmitter;        // +0x14
+-    CIntelligentPointerThing PAttachedToThing;  // +0x1c
++    CIntelligentPointer<CThing> PAttachedToThing;  // +0x1c
+     unsigned long AttachmentFlags;              // +0x24
+     CCharString AttachmentPosName;              // +0x28
+     long AttachmentPosIndex;                    // +0x2c

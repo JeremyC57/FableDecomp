@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/83/CThingAICreature_ConstructFromParams_00830360.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_ConstructFromParams_00830360.cpp
+@@ -25,10 +25,10 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CBuildingPointer : CBaseIntelligentPointer {          // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
+-    virtual void v00();
+-    CBuildingPointer(CThingBuilding* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
+-    CBuildingPointer& operator=(const CBuildingPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template<> class CIntelligentPointer<CThingBuilding> : public CBaseIntelligentPointer {
++ public:          // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
++    CIntelligentPointer(CThingBuilding* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
++    CIntelligentPointer<CThingBuilding>& operator=(const CIntelligentPointer<CThingBuilding>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ class CThingAICreatureInit { public:
+     CThingPhysical* OriginalThing;              // +0x00
+@@ -66,8 +66,8 @@
+ };
+ class CThingAICreature : public CThingCreatureBase { public:
+     unsigned char    _pad160[0x168 - 0x160];
+-    CBuildingPointer HomeBuilding;              // +0x168
+-    CBuildingPointer WorkBuilding;              // +0x170
++    CIntelligentPointer<CThingBuilding> HomeBuilding;              // +0x168
++    CIntelligentPointer<CThingBuilding> WorkBuilding;              // +0x170
+     unsigned char    _pad178[0x190 - 0x178];
+     CCharString      OverridingBrainName;       // +0x190
+     unsigned char    _pad194[0x1c8 - 0x194];

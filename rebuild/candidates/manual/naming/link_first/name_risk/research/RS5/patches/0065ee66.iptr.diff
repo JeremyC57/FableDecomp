@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp
+@@ -17,9 +17,9 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing() {}
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:    // vtable 0x01237F1C
++    CIntelligentPointer() {}
+ };
+ struct CVillageTask {
+     virtual void v00();
+@@ -28,7 +28,7 @@
+ };
+ class CVillageTaskPatrol : public CVillageTask { public:
+     CIntelligentPointer<const CThingTrackNode> PatrolStart; // +0x08 (ctor 0x0065E0F8 out of line)
+-    CIntelligentPointerConstThing CreatureAssignedToTask;   // +0x10
++    CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x10
+     bool                          TaskLocked;               // +0x18
+     virtual void v00();
+     CVillageTaskPatrol(const CThingTrackNode& patrolStart);

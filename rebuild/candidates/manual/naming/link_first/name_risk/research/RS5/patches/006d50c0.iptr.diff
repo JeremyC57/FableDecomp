@@ -1,0 +1,59 @@
+--- a/rebuild/src/compiled/00/6d/CTCFollowed_AddFollower_006d50c0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCFollowed_AddFollower_006d50c0.cpp
+@@ -20,28 +20,31 @@
+ class CThingAICreature;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CThing* m_pItem;                                // +0x04
+     CBaseIntelligentPointer();                      // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
+     void SetPItem(CBaseObject* item);               // 0x00A01B90
+ };
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+     CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+-struct CIntelligentPointerAICreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
+-    virtual void v00();
+-    CIntelligentPointerAICreature(CThingAICreature* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6931)
++template<> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
++    CIntelligentPointer(CThingAICreature* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ struct CThingPointerList {                          // retail std::list: one sentinel pointer
+     void* head;
+-    void push_back(const CIntelligentPointer& value);   // 0x004BA4E0
++    void push_back(const CIntelligentPointer<CThing>& value);   // 0x004BA4E0
+ };
+ struct CAICreaturePointerList {
+     void* head;
+-    void push_back(const CIntelligentPointerAICreature& value);   // 0x006604EB
++    void push_back(const CIntelligentPointer<CThingAICreature>& value);   // 0x006604EB
+ };
+ 
+ #define FABLE_RETAIL_CTHING
+@@ -76,13 +79,13 @@
+ void CTCFollowed::AddFollower(CThing& follower, bool aiFollower)
+ {
+     if (!IsFollower(&follower)) {
+-        Followers.push_back(CIntelligentPointer(&follower));
++        Followers.push_back(CIntelligentPointer<CThing>(&follower));
+         AddEmoteIcon(follower);
+         CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().UpdateMiniMapMarkers(false);
+     }
+     if (aiFollower && follower.GetType() == 1) {
+         if (!IsAIFollower((const CThingAICreature*)&follower))
+-            AIFollowers.push_back(CIntelligentPointerAICreature((CThingAICreature*)&follower));
++            AIFollowers.push_back(CIntelligentPointer<CThingAICreature>((CThingAICreature*)&follower));
+         follower.SetAsGameStatePersisted(true);
+     }
+ }
+\ No newline at end of file

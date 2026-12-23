@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/7a/CTCBattleCharge_CTCBattleCharge_007a71b0.cpp
++++ b/rebuild/src/compiled/00/7a/CTCBattleCharge_CTCBattleCharge_007a71b0.cpp
+@@ -171,6 +171,7 @@
+     void Reset();
+     public:
+                                    // 0x007A6F00
++    public: virtual ~CTCBattleCharge();   // its own function in retail
+ };
+ 
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target

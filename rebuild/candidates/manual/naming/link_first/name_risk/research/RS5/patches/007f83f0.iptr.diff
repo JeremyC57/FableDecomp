@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/7f/CTCCreatureItemLevitationNymph_SetTarget_007f83f0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCCreatureItemLevitationNymph_SetTarget_007f83f0.cpp
+@@ -22,11 +22,12 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing() {}
+-    CIntelligentPointerConstThing(CThing* item) { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerConstThing& operator=(const CIntelligentPointerConstThing& other)
++class CThing;
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
++    CIntelligentPointer() {}
++    CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<const CThing>& operator=(const CIntelligentPointer<const CThing>& other)
+     {
+         SetPItem((CBaseObject*)(((CThing*)other.GetPItem())));
+         return *this;
+@@ -47,14 +48,14 @@
+     C2DVector NymphHoverXYDirectionFromTarget;  // +0x18
+     float NymphHoverHeightOffset;               // +0x20
+     float NymphHoverXYMagnitude;                // +0x24
+-    CIntelligentPointerConstThing PTarget;      // +0x28
++    CIntelligentPointer<const CThing> PTarget;      // +0x28
+     void SetTarget(CThing* target, float xyMagnitude, float heightOffset);
+     void UpdateLevitationTarget();              // vtable 0x012415F4 slot 31
+ };
+ 
+ void CTCCreatureItemLevitationNymph::SetTarget(CThing* target, float xyMagnitude, float heightOffset)
+ {
+-    PTarget = CIntelligentPointerConstThing(target);
++    PTarget = CIntelligentPointer<const CThing>(target);
+     CThing* parent = ParentThing;
+     NymphHoverHeightOffset = heightOffset;
+     NymphHoverXYMagnitude = xyMagnitude;

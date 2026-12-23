@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_CScriptModuleTransitionBetweenPoints_00852d90.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_CScriptModuleTransitionBetweenPoints_00852d90.cpp
+@@ -38,16 +38,17 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer_CThingConst : CBaseIntelligentPointer {   // vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointer_CThingConst(const CThing* thing) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((const CBaseObject*)thing)); }
++class CThing;
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:   // vtable 0x01237F1C
++    CIntelligentPointer(const CThing* thing) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((const CBaseObject*)thing)); }
+     const CThing* operator->() const { return (const CThing*)GetPItem(); }
+ };
+ 
+ namespace NCameraModes {
+ 
+ struct CScriptModuleTransitionBetweenPoints : CScriptModuleBase {   // vtable 0x012759F4
+-    CIntelligentPointer_CThingConst PThing;          // +0x4c
++    CIntelligentPointer<const CThing> PThing;          // +0x4c
+     C3DVector Increment;                             // +0x54
+     C3DVector LookAtIncrement;                       // +0x60
+     C3DVector LookAtPos;                             // +0x6c

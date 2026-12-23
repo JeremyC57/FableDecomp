@@ -1,0 +1,45 @@
+--- a/rebuild/src/compiled/00/83/CThingAICreature_CThingAICreature_00831f80.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_CThingAICreature_00831f80.cpp
+@@ -28,14 +28,19 @@
+ };
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CBuildingPointer : CBaseIntelligentPointer {          // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
+-    virtual void v00();
+-    CBuildingPointer() { }
++class CThingBuilding;
++template<> class CIntelligentPointer<CThingBuilding> : public CBaseIntelligentPointer {
++ public:          // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
++    CIntelligentPointer() { }
+ };
+-struct CAICreaturePointer : CBaseIntelligentPointer {        // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
+-    virtual void v00();
+-    CAICreaturePointer() { }
++class CThingAICreature;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6931)
++template<> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer {
++ public:        // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
++    CIntelligentPointer() { }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ #include "engine/CCountedPointer.h"
+ class CCharStringData;
+ class CCharString { public:
+@@ -81,11 +86,11 @@
+ 
+ class CThingAICreature : public CThingCreatureBase { public:  // vtable 0x0127293C
+     CCountedPointer<CRelationshipsInit> RelationshipsInit;  // +0x160
+-    CBuildingPointer   HomeBuilding;            // +0x168
+-    CBuildingPointer   WorkBuilding;            // +0x170
+-    CAICreaturePointer FatherCreature;          // +0x178
+-    CAICreaturePointer MotherCreature;          // +0x180
+-    CAICreaturePointer SpouseCreature;          // +0x188
++    CIntelligentPointer<CThingBuilding>   HomeBuilding;            // +0x168
++    CIntelligentPointer<CThingBuilding>   WorkBuilding;            // +0x170
++    CIntelligentPointer<CThingAICreature> FatherCreature;          // +0x178
++    CIntelligentPointer<CThingAICreature> MotherCreature;          // +0x180
++    CIntelligentPointer<CThingAICreature> SpouseCreature;          // +0x188
+     CCharString        OverridingBrainName;     // +0x190
+     CHandleList        DebugRenderHandles;      // +0x194
+     unsigned long      MoodSprite;              // +0x198

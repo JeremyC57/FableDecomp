@@ -1,0 +1,49 @@
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_FinishAction_008c8f70.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_FinishAction_008c8f70.cpp
+@@ -37,7 +37,6 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CThing* m_pItem;                            // +4
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+@@ -45,8 +44,10 @@
+     void SetPItem(CBaseObject*a0);                // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
++class CThing;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
+@@ -97,8 +98,8 @@
+ 
+ class CCreatureAction_BanditKingStuck : public CCombatActionBase { public:   // retail sizeof 0x128, vtable 0x01281C54
+     long                TimesToLoop;            // +0x114
+-    CIntelligentPointer PStuckEffect;           // +0x118
+-    CIntelligentPointer PObstruction;           // +0x120
++    CIntelligentPointer<CThing> PStuckEffect;           // +0x118
++    CIntelligentPointer<CThing> PObstruction;           // +0x120
+     CCreatureAction_BanditKingStuck(CThingCreatureBase* owner, CThing* target, long timesToLoop, CThing* obstruction,
+                                     CThing* stuckEffect);   // 0x008C94D0
+     virtual void FinishAction();                // ?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ (Ego_r.pdb + FableWin.pdb: public virtual)
+@@ -126,12 +127,12 @@
+     if (IS_THING_ALIVE(PObstruction))
+         ((CThing*)PObstruction.GetPItem())->Kill(true);
+     {
+-        CIntelligentPointer none;
++        CIntelligentPointer<CThing> none;
+         none.SetPItem(0);
+         PStuckEffect.SetPItem((CBaseObject*)(((CThing*)none.GetPItem())));
+     }
+     {
+-        CIntelligentPointer none;
++        CIntelligentPointer<CThing> none;
+         none.SetPItem(0);
+         PObstruction.SetPItem((CBaseObject*)(((CThing*)none.GetPItem())));
+     }

@@ -1,0 +1,58 @@
+--- a/rebuild/src/compiled/00/96/CAIStateGroupVersusScorpionKing_IsRunnable_00963640.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupVersusScorpionKing_IsRunnable_00963640.cpp
+@@ -118,16 +118,20 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {        // CIntelligentPointer<CThing> (vtable 0x01238C6C)
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase> (vtable 0x0123E7D8)
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:        // CIntelligentPointer<CThing> (vtable 0x01238C6C)
++    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThing>& operator=(const CIntelligentPointer<CThing>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++};
++class CThingCreatureBase;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:     // CIntelligentPointer<CThingCreatureBase> (vtable 0x0123E7D8)
++    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingCreatureBase>& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++};
++class CBaseObject;
++#pragma optimize("",on)
+ class CThingFilter_HasScriptName { public:
+     CCharString ScriptName;
+     CThingFilter_HasScriptName(const CCharString& name) : ScriptName(name) { }
+@@ -186,9 +190,9 @@
+ };
+ #pragma pack(push, 1)
+ struct CAIStateGroup_VersusScorpionKing : CAIStateGroupBase {
+-    CIntelligentPointerCreature PEnemy;         // +0x14
++    CIntelligentPointer<CThingCreatureBase> PEnemy;         // +0x14
+     bool GoClockwise;                           // +0x1c
+-    CIntelligentPointerThing PArenaCentreThing; // +0x1d
++    CIntelligentPointer<CThing> PArenaCentreThing; // +0x1d
+     protected:
+     virtual bool IsRunnable();
+     public:
+@@ -211,10 +215,10 @@
+                 missing = !PeekThingSearchTools().GetPFirstThing(filter, &centre);
+             }
+             CThing* target = missing ? enemy : centre;
+-            PArenaCentreThing = CIntelligentPointerThing(target);
++            PArenaCentreThing = CIntelligentPointer<CThing>(target);
+             unsigned long* seed = GetWorld().GetWorldSeed();
+             GoClockwise = WorldRandomRange(*seed, 100) > 50;
+-            PEnemy = CIntelligentPointerCreature(enemy);
++            PEnemy = CIntelligentPointer<CThingCreatureBase>(enemy);
+             return true;
+         }
+     }

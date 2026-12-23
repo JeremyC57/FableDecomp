@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/c1/CBase_CBase_00c107a0.cpp
++++ b/rebuild/src/compiled/00/c1/CBase_CBase_00c107a0.cpp
+@@ -1,9 +1,17 @@
++// CClickVisitor_00c102b0::~CClickVisitor_00c102b0(): empty, only the base class's table store is left
++// Leaf: ??1CClickVisitor_00c102b0@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C107A0
++// Name: called by the deleting destructor 00c107e0, slot 1 of table 012b262c; class by table name in the landed rows; base table 0x012B260C: the functions that stand only in this table.
+ // CValidateKeyedItems::~CValidateKeyedItems() -- empty virtual destructor: only the base vtable store is left
+-// Leaf: ??1CValidateKeyedItems@@UAE@XZ
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C107A0, 7 bytes, thiscall, plain `ret`.
+ // Identity: the visitor of table 0x012B262C, which CItemDispatcher::ValidateAllItems 0x00C102B0 builds; its callers are the unwind funclet 0x01211343 and the
+ //   scalar deleting destructor in slot 1. libpk has no PDB or RTTI; the class name is descriptive.
+ // Shape: written out in the class (engine/CItemVisitor.h). The store of its own table is dead before the base destructor's, so only 0x012B260C is stored.
+ // TU: Option S thin row of 0x00C102B0, which emits it pick-any. Included below with no code of its own. The self was the stand-in ??1T@@QAE@XZ.
+-#include "../src/compiled/00/c1/CClickable_OnRightUnclicked_00c102b0.cpp"
++struct CItemVisitor {   // table 0x012B260C
++    virtual void v0() = 0;
++    virtual ~CItemVisitor() { }
++};
++struct CClickVisitor_00c102b0 : CItemVisitor { virtual ~CClickVisitor_00c102b0(); };
++CClickVisitor_00c102b0::~CClickVisitor_00c102b0() { }

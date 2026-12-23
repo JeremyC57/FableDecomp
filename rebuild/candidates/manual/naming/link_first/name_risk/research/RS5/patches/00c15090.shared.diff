@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15090.cpp
++++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15090.cpp
+@@ -1,15 +1,10 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
++// CLineCountedMemoryDataOutputStream_00c2be10::`scalar deleting destructor'(unsigned int)
++// Leaf: ??_GCLineCountedMemoryDataOutputStream_00c2be10@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C15090
++// Name: the destructor it calls, 00c2be10; in no table.
++class CLineCountedMemoryDataOutputStream_00c2be10 { public:
++    ~CLineCountedMemoryDataOutputStream_00c2be10();   // 0x00C2BE10
+ };
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c2be10(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c2be10(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
++namespace {
++void DeleteOne(CLineCountedMemoryDataOutputStream_00c2be10* p) { delete p; }   // emits the leaf as its own COMDAT
+ }
+\ No newline at end of file

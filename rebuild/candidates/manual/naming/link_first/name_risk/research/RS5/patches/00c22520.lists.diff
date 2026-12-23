@@ -1,0 +1,55 @@
+--- a/rebuild/src/compiled/00/c2/CEngineVSConstantBlockSet_CEngineVSConstantBlockSet_00c22520.cpp
++++ b/rebuild/src/compiled/00/c2/CEngineVSConstantBlockSet_CEngineVSConstantBlockSet_00c22520.cpp
+@@ -30,16 +30,43 @@
+ struct CCodaPlayback;                          // libpk/CCodaPlayback.h
+ class CSoundEventGroup;
+ struct CVSConstantBase { virtual ~CVSConstantBase() { } long Register; };   // vtable 0x012B1AB0
+-struct CVSConstantMain : CVSConstantBase { virtual ~CVSConstantMain() { } PKCTRRedblackTree Param; };
+-struct CVSConstantAmbient : CVSConstantBase { virtual ~CVSConstantAmbient() { } PKCTRRedblackTree Param; };
+-struct CVSConstantDirectional : CVSConstantBase { virtual ~CVSConstantDirectional() { } PKCTRRedblackTree Param; };
+-struct CVSConstantPointA : CVSConstantBase { virtual ~CVSConstantPointA() { } PKCTRRedblackTree Param; };
+-struct CVSConstantPointB : CVSConstantBase { virtual ~CVSConstantPointB() { } PKCTRRedblackTree Param; };
++struct CVtable_012b3bf8 : CVSConstantBase {   // the typed list below CVSConstantMain
++    virtual ~CVtable_012b3bf8() { }
++};
++struct CVtable_012b3c40 : CVSConstantBase {   // the typed list below CVSConstantAmbient
++    virtual ~CVtable_012b3c40() { }
++};
++struct CVtable_012b3c88 : CVSConstantBase {   // the typed list below CVSConstantDirectional
++    virtual ~CVtable_012b3c88() { }
++};
++struct CVtable_012b3cd0 : CVSConstantBase {   // the typed list below CVSConstantPointA
++    virtual ~CVtable_012b3cd0() { }
++};
++struct CVtable_012b3d18 : CVSConstantBase {   // the typed list below CVSConstantPointB
++    virtual ~CVtable_012b3d18() { }
++};
++struct CVtable_012b3d60 : CVSConstantBase {   // the typed list below CVSConstantSpot
++    virtual ~CVtable_012b3d60() { }
++};
++struct CVtable_012b3da8 : CVSConstantBase {   // the typed list below CVSConstantShadow
++    virtual ~CVtable_012b3da8() { }
++};
++struct CVtable_012b3df0 : CVSConstantBase {   // the typed list below CVSConstantFog
++    virtual ~CVtable_012b3df0() { }
++};
++struct CVtable_012b3e38 : CVSConstantBase {   // the typed list below CVSConstantColour
++    virtual ~CVtable_012b3e38() { }
++};
++struct CVSConstantMain : CVtable_012b3bf8 { virtual ~CVSConstantMain() { } PKCTRRedblackTree Param; };
++struct CVSConstantAmbient : CVtable_012b3c40 { virtual ~CVSConstantAmbient() { } PKCTRRedblackTree Param; };
++struct CVSConstantDirectional : CVtable_012b3c88 { virtual ~CVSConstantDirectional() { } PKCTRRedblackTree Param; };
++struct CVSConstantPointA : CVtable_012b3cd0 { virtual ~CVSConstantPointA() { } PKCTRRedblackTree Param; };
++struct CVSConstantPointB : CVtable_012b3d18 { virtual ~CVSConstantPointB() { } PKCTRRedblackTree Param; };
+ struct CVSConstantPointC : CVSConstantBase { virtual ~CVSConstantPointC() { } PKCTRRedblackTree Param; };
+-struct CVSConstantSpot : CVSConstantBase { virtual ~CVSConstantSpot() { } PKCTRRedblackTree Param; };
+-struct CVSConstantShadow : CVSConstantBase { virtual ~CVSConstantShadow() { } PKCTRRedblackTree Param; };
+-struct CVSConstantFog : CVSConstantBase { virtual ~CVSConstantFog() { } PKCTRRedblackTree Param; };
+-struct CVSConstantColour : CVSConstantBase { virtual ~CVSConstantColour() { } PKCTRRedblackTree Param; };
++struct CVSConstantSpot : CVtable_012b3d60 { virtual ~CVSConstantSpot() { } PKCTRRedblackTree Param; };
++struct CVSConstantShadow : CVtable_012b3da8 { virtual ~CVSConstantShadow() { } PKCTRRedblackTree Param; };
++struct CVSConstantFog : CVtable_012b3df0 { virtual ~CVSConstantFog() { } PKCTRRedblackTree Param; };
++struct CVSConstantColour : CVtable_012b3e38 { virtual ~CVSConstantColour() { } PKCTRRedblackTree Param; };
+ struct CVSConstantBump : CVSConstantBase { virtual ~CVSConstantBump() { } PKCTRRedblackTree Param; };
+ struct CVSConstantEnv : CVSConstantBase { virtual ~CVSConstantEnv() { } PKCTRRedblackTree Param; };
+ struct CVSConstantSpecular : CVSConstantBase { virtual ~CVSConstantSpecular() { } PKCTRRedblackTree Param; };

@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/c2/CAgentB00c2c8f0_Handle_00c2bd40.cpp
++++ b/rebuild/src/compiled/00/c2/CAgentB00c2c8f0_Handle_00c2bd40.cpp
+@@ -8,7 +8,12 @@
+ // Shape (family K061, representative 0x00C2BCF0): the landed CNavigatorSwitch::SendState 0x00C2A7A0 -- the message
+ //   constructor's body is compiled out of line earlier in this TU, so VC7.1 knows it leaves edx alone and parks `this`
+ //   there (`mov edx,ecx ; ... call ; lea ecx,[edx+4h]`); the message's empty inline destructor emits no call.
+-struct CVtable_012b44c0 {                                         // vtable 0x012B44C0, 8 bytes
++struct CVtable_012b44a8 {   // the visitor interface; its inline destructor stores this class's table
++    virtual void v00();
++    CVtable_012b44a8() { }
++    ~CVtable_012b44a8() { }
++};
++struct CVtable_012b44c0 : CVtable_012b44a8 {                                         // vtable 0x012B44C0, 8 bytes
+     virtual void v00();
+     CVtable_012b44c0(void* first);                               // 0x00C2BC80
+     ~CVtable_012b44c0() { }

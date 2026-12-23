@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4d/CTCActionUseBase_CTCActionUseBase_004da939.cpp
++++ b/rebuild/src/compiled/00/4d/CTCActionUseBase_CTCActionUseBase_004da939.cpp
+@@ -29,6 +29,7 @@
+     CDefPointer<CActionUseDef> PActionUseDef;               // +0x0c
+     bool                       Usable;                      // +0x10
+     CTCActionUseBase(CThing& owner);
++    public: virtual ~CTCActionUseBase();   // its own function in retail
+ };
+ 
+ CTCActionUseBase::CTCActionUseBase(CThing& owner)

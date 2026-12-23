@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_IsRunnable_00968e00.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_IsRunnable_00968e00.cpp
+@@ -33,11 +33,14 @@
+     unsigned char _pad[0x170];
+     CBaseIntelligentPointer PWorkplace;         // +0x170 (descriptive)
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingAICreature> (vtable 0x0123E7E0)
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6931)
++template<> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer {
++ public:     // CIntelligentPointer<CThingAICreature> (vtable 0x0123E7E0)
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingAICreature>& operator=(const CIntelligentPointer<CThingAICreature>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -51,7 +54,7 @@
+ class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
+ class CTCTavernBar { public:                           // interface 0xb9
+     unsigned char _pad[0x18];
+-    CIntelligentPointerCreature PKeeper;        // +0x18
++    CIntelligentPointer<CThingAICreature> PKeeper;        // +0x18
+ };
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+@@ -88,7 +91,7 @@
+         if (IS_THING_ALIVE(PPub) && village != 0 && (IS_THING_ALIVE(PBar) || GetBar())) {
+             CTCTavernBar* bar;
+             ((CThing*)PBar.GetPItem())->GetTC(TCI_TAVERN_BAR, &bar);
+-            bar->PKeeper = CIntelligentPointerCreature(PBrain->PCreature);
++            bar->PKeeper = CIntelligentPointer<CThingAICreature>(PBrain->PCreature);
+             return true;
+         }
+     }

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/7b/CTCOverheadDisplay_CTCOverheadDisplay_007b7bc0.cpp
++++ b/rebuild/src/compiled/00/7b/CTCOverheadDisplay_CTCOverheadDisplay_007b7bc0.cpp
+@@ -50,6 +50,7 @@
+     CRetailVector<CEnginePrimitiveHandle> PrimitiveHandles;  // +0x1c
+     virtual void v01();
+     CTCOverheadDisplay(CThing& parent);
++    public: virtual ~CTCOverheadDisplay();   // its own function in retail
+ };
+ 
+ CTCOverheadDisplay::CTCOverheadDisplay(CThing& parent)

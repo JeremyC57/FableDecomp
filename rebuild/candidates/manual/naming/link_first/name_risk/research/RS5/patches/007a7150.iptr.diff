@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/7a/CTCBattleCharge_SetPTarget_007a7150.cpp
++++ b/rebuild/src/compiled/00/7a/CTCBattleCharge_SetPTarget_007a7150.cpp
+@@ -12,7 +12,6 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CBaseObject* m_pItem;                                   // +4 (an 8-byte temporary: `sub esp,8`)
+     CBaseIntelligentPointer();                              // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+@@ -20,8 +19,9 @@
+     void SetPItem(CBaseObject* item);                       // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x01238C6C
+-    virtual void v00();
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:      // vtable 0x01238C6C
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
+@@ -36,7 +36,7 @@
+ void CTCBattleCharge::SetPTarget(CThing* target, bool isZTargetting)
+ {
+     {
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CThing> pointer;
+         pointer.SetPItem((CBaseObject*)target);
+         PTarget.SetPItem(pointer.GetPItem());
+     }

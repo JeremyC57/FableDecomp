@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/98/CCreatureActionMagicBlast_CCreatureActionMagicBlast_009826d0.cpp
++++ b/rebuild/src/compiled/00/98/CCreatureActionMagicBlast_CCreatureActionMagicBlast_009826d0.cpp
+@@ -12,15 +12,17 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     CBaseObject* GetPItem() const;         // 0x00A01B50
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++class CThingCreatureBase;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<const CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:
++    CIntelligentPointer(const CIntelligentPointer<const CThingCreatureBase>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+ class CCreatureActionBase { public:
+@@ -30,7 +32,7 @@
+ 
+ class CCreatureAction_MagicBlast : public CCreatureActionBase { public:
+     unsigned char _pad[0xa4];
+-    CIntelligentPointer m_target;                       // +0xa8
++    CIntelligentPointer<const CThingCreatureBase> m_target;                       // +0xa8
+     virtual void v00();
+     CCreatureAction_MagicBlast(const CCreatureAction_MagicBlast& other);
+ };

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/75/CTCWound_CTCWound_00757640.cpp
++++ b/rebuild/src/compiled/00/75/CTCWound_CTCWound_00757640.cpp
+@@ -33,6 +33,7 @@
+     unsigned long        LastFrameChanged;         // +0x0c
+     CRetailList<CWound>  Wounds;                   // +0x10
+     CTCWound(CThing& parent);
++    public: virtual ~CTCWound();   // its own function in retail
+ };
+ 
+ CTCWound::CTCWound(CThing& parent)

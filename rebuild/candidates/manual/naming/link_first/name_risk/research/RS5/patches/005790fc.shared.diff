@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/57/vectorEWeaponClass_UmoveEWeaponClass_005790fc.cpp
++++ b/rebuild/src/compiled/00/57/vectorEWeaponClass_UmoveEWeaponClass_005790fc.cpp
+@@ -5,7 +5,7 @@
+     EWeaponClass* construct_00578c8d(EWeaponClass* p, char* local);
+ };
+ 
+-EWeaponClass* __fastcall _Umove_EWeaponClass(AllocT* self, int edx_unused, EWeaponClass* p)
++EWeaponClass* __fastcall ConstructElement_005790fc(AllocT* self, int edx_unused, EWeaponClass* p)
+ {
+     char local;
+     return self->construct_00578c8d(p, &local);

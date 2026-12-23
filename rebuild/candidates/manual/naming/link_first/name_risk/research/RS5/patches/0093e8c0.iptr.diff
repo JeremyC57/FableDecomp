@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskTorch_IsRunnable_0093e8c0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskTorch_IsRunnable_0093e8c0.cpp
+@@ -28,7 +28,6 @@
+ };
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     void* m_pItem;                              // +0x04
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+@@ -42,12 +41,16 @@
+     unsigned char _pad[8];
+     CBaseIntelligentPointer PTorch;             // +0x08 CIntelligentPointer<CThing>
+ };
+-struct CTaskPointer : CBaseIntelligentPointer { // CIntelligentPointer<CVillageTaskTorch>, vtable 0x0128B088
+-    virtual void v00();
+-    CTaskPointer(CVillageTaskTorch* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CTaskPointer& operator=(const CTaskPointer& other) { void* item = other.GetPItem(); SetPItem((CBaseObject*)item); return *this; }
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (008fea5d)
++template<> class CIntelligentPointer<CVillageTaskTorch> : public CBaseIntelligentPointer {
++ public: // CIntelligentPointer<CVillageTaskTorch>, vtable 0x0128B088
++    CIntelligentPointer(CVillageTaskTorch* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CVillageTaskTorch>& operator=(const CIntelligentPointer<CVillageTaskTorch>& other) { void* item = other.GetPItem(); SetPItem((CBaseObject*)item); return *this; }
+     CVillageTaskTorch* GetTask() const { return (CVillageTaskTorch*)GetPItem(); }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ class CThingAICreature;
+ class CTCVillageMember;
+ class CTCVillage { public:
+@@ -70,7 +73,7 @@
+ };
+ struct CAIStateGroup_VillageTaskTorch : CAIStateGroupBase {
+     CTCVillageMember* PTCVillageMember;         // +0x14
+-    CTaskPointer      PTask;                    // +0x18
++    CIntelligentPointer<CVillageTaskTorch>      PTask;                    // +0x18
+     CThingAICreature* GetCreature() const { return PBrain->PCreature; }
+     virtual bool IsRunnable();
+ };

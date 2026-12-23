@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/77/CTCHeroCentre_CTCHeroCentre_0077d470.cpp
++++ b/rebuild/src/compiled/00/77/CTCHeroCentre_CTCHeroCentre_0077d470.cpp
+@@ -39,6 +39,7 @@
+     CRetailVector<C3DVector> QuestCardPositions;            // +0x24
+     bool WaitingForTutorialToFinish;                        // +0x30
+     CTCHeroCentre(CThing& thing);
++    public: virtual ~CTCHeroCentre();   // its own function in retail
+ };
+ 
+ CTCHeroCentre::CTCHeroCentre(CThing& thing)

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4e/CTCGatherPointBase_CTCGatherPointBase_004e0aab.cpp
++++ b/rebuild/src/compiled/00/4e/CTCGatherPointBase_CTCGatherPointBase_004e0aab.cpp
+@@ -32,6 +32,7 @@
+     CRetailVector<CIntelligentPointerThing> Users;          // +0x0c
+     long                                    MaxOccupation;  // +0x18
+     CTCGatherPointBase(CThing& parent);
++    public: virtual ~CTCGatherPointBase();   // its own function in retail
+ };
+ 
+ CTCGatherPointBase::CTCGatherPointBase(CThing& parent)

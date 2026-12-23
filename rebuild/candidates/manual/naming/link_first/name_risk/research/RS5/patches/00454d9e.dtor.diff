@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CThingHolySiteDef_CThingHolySiteDef_00454d9e.cpp
++++ b/rebuild/src/compiled/00/45/CThingHolySiteDef_CThingHolySiteDef_00454d9e.cpp
+@@ -70,6 +70,7 @@
+     float          ApproxMaxMeshHeight;                 // +0x64 (Ego_r +0x68)
+     CDefString     DefaultScriptName;                   // +0x68 (Ego_r +0x6C)
+     CDefString     DefaultScriptData;                   // +0x6C (Ego_r +0x70)
++    public: virtual ~CThingBaseDef();   // its own function in retail
+ };
+ #pragma pack(pop)
+ 

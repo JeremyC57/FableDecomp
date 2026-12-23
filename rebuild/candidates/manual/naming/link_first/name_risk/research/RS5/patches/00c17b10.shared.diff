@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/c1/CPixelShaderData_CPixelShaderData_00c17b10.cpp
++++ b/rebuild/src/compiled/00/c1/CPixelShaderData_CPixelShaderData_00c17b10.cpp
+@@ -1,4 +1,5 @@
+-// CPixelShaderData::~CPixelShaderData() -- EH-framed destructor: own vtable (0x012B2DEC), the shader at +4 released through its virtual slot 14 with 1 and nulled when present, then the inline base destructor restores the base vtable (0x012B2DB0)
++// CMorphableNode_00c185b0::~CMorphableNode_00c185b0() -- EH-framed destructor: own vtable (0x012B2DEC), the shader at +4 released through its virtual slot 14 with 1 and nulled when present, then the inline base destructor restores the base vtable (0x012B2DB0)
++// Leaf: ??1CMorphableNode_00c185b0@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C17B10, oracle length 86 bytes. Built under /EHsc.
+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset vtable ; mov ecx,[esi+4] ; test ecx,ecx ; mov dword ptr [esp+10h],0 ; je done ; mov eax,[ecx] ; push 1 ; call [eax+38h] ; mov dword ptr [esi+4],0 ; done: mov ecx,[esp+8] ; mov dword ptr [esi],offset base vtable ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+ // EH state 0 covers the body (the base is alive; its inline empty destructor only restores its
+@@ -15,12 +16,12 @@
+     ~CPixelShaderDataBase() { }
+ };
+ 
+-struct CPixelShaderData : CPixelShaderDataBase {   // vtable 0x012B2DEC
++struct CMorphableNode_00c185b0 : CPixelShaderDataBase {   // vtable 0x012B2DEC
+     IShader_00c17b10* m_pShader;           // +4
+-    ~CPixelShaderData();
++    ~CMorphableNode_00c185b0();
+ };
+ 
+-CPixelShaderData::~CPixelShaderData()
++CMorphableNode_00c185b0::~CMorphableNode_00c185b0()
+ {
+     if (m_pShader) {
+         m_pShader->Release(1);

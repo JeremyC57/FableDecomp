@@ -1,0 +1,44 @@
+--- a/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_Update_0094d020.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_Update_0094d020.cpp
+@@ -30,10 +30,10 @@
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CBuildingPointer : CBaseIntelligentPointer {          // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
+-    virtual void v00();
+-    FABLE_FORCEINLINE CBuildingPointer(CThingBuilding* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    FABLE_FORCEINLINE CBuildingPointer& operator=(const CBuildingPointer& other) { CBaseObject* item = other.CBaseIntelligentPointer::GetPItem(); SetPItem(item); return *this; }
++template<> class CIntelligentPointer<CThingBuilding> : public CBaseIntelligentPointer {
++ public:          // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
++    FABLE_FORCEINLINE CIntelligentPointer(CThingBuilding* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    FABLE_FORCEINLINE CIntelligentPointer<CThingBuilding>& operator=(const CIntelligentPointer<CThingBuilding>& other) { CBaseObject* item = other.CBaseIntelligentPointer::GetPItem(); SetPItem(item); return *this; }
+     FABLE_FORCEINLINE CThingBuilding* GetPItem() const { return (CThingBuilding*)CBaseIntelligentPointer::GetPItem(); }
+ };
+ class CThingObject;
+@@ -87,7 +87,7 @@
+ class CThingAICreature : public CThing {
+ public:
+     unsigned char _pad2[0x170 - sizeof(CThing)];
+-    CBuildingPointer WorkBuilding;              // +0x170
++    CIntelligentPointer<CThingBuilding> WorkBuilding;              // +0x170
+ };
+ class CTCTavernGame { public:                          // interface 0xcf
+     unsigned char _pad[0x20];
+@@ -164,7 +164,7 @@
+ public:
+ };
+ struct CAIStateGroup_GoToPub : CAIStateGroupBase {
+-    CBuildingPointer PPub;                      // +0x14
++    CIntelligentPointer<CThingBuilding> PPub;                      // +0x14
+     CBaseIntelligentPointer PBar;               // +0x1c
+     CIntelligentPointer<CThingObject> PTable;   // +0x24
+     unsigned char _pad2c[0x64 - 0x2c];
+@@ -191,7 +191,7 @@
+ 
+ void CAIStateGroup_GameMaster::Update()
+ {
+-    PPub = CBuildingPointer(GetCreature()->WorkBuilding.GetPItem());
++    PPub = CIntelligentPointer<CThingBuilding>(GetCreature()->WorkBuilding.GetPItem());
+     if (!IS_THING_ALIVE(static_cast<const CBaseIntelligentPointer&>(PPub))) {
+         Terminate();
+         return;

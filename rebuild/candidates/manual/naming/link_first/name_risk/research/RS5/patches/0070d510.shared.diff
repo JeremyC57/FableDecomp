@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/70/CAnimateThing_ClearQueues_0070d510.cpp
++++ b/rebuild/src/compiled/00/70/CAnimateThing_ClearQueues_0070d510.cpp
+@@ -7,10 +7,10 @@
+     Part second;
+     char gap[0xb];
+     Part first;
+-    void Destroy();
++    void DestroyPairMembers_0070d510();
+ };
+ #pragma pack(pop)
+-void Pair::Destroy() {
++void Pair::DestroyPairMembers_0070d510() {
+     this->second.Release_0070b8a0();
+     this->first.Release_0070b8a0();
+ }
+\ No newline at end of file

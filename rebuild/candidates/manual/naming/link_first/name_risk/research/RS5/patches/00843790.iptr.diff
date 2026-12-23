@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/84/CCreatureActionDowseFire_CCreatureActionDowseFire_00843790.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionDowseFire_CCreatureActionDowseFire_00843790.cpp
+@@ -32,18 +32,21 @@
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerAICreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
+-    virtual void v00();
+-    CIntelligentPointerAICreature(CThingAICreature* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6931)
++template<> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
++    CIntelligentPointer(CThingAICreature* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+-struct CIntelligentPointerBuilding : CBaseIntelligentPointer {     // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
+-    virtual void v00();
+-    CIntelligentPointerBuilding(CThingBuilding* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++class CBaseObject;
++#pragma optimize("",on)
++template<> class CIntelligentPointer<CThingBuilding> : public CBaseIntelligentPointer {
++ public:     // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
++    CIntelligentPointer(CThingBuilding* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+ 
+ class CCreatureAction_DowseFire : public CCreatureActionBase { public:   // vtable 0x01274D0C
+-    CIntelligentPointerAICreature PAICreature;  // +0xa8 (PDB +0xb4)
+-    CIntelligentPointerBuilding   PBuilding;    // +0xb0 (PDB +0xbc)
++    CIntelligentPointer<CThingAICreature> PAICreature;  // +0xa8 (PDB +0xb4)
++    CIntelligentPointer<CThingBuilding>   PBuilding;    // +0xb0 (PDB +0xbc)
+     unsigned long                 FireNumber;   // +0xb8 (PDB +0xc4)
+     virtual void v00();
+     CCreatureAction_DowseFire(CThingAICreature* creature, CThingBuilding* building, unsigned long fireNumber);

@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleBase_CScriptModuleBase_005ed070.cpp
++++ b/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleBase_CScriptModuleBase_005ed070.cpp
+@@ -19,13 +19,13 @@
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointer_CThing : CBaseIntelligentPointer {        // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer_CThing() {}
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:        // vtable 0x01238C6C
++    CIntelligentPointer() {}
+ };
+-struct CIntelligentPointer_CThingConst : CBaseIntelligentPointer {   // vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointer_CThingConst() {}
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:   // vtable 0x01237F1C
++    CIntelligentPointer() {}
+ };
+ 
+ #include "engine/C3DVector.h"
+@@ -39,8 +39,8 @@
+ 
+ class CScriptModuleBase { public:                           // vtable 0x01255F74
+     virtual void v00();
+-    CIntelligentPointer_CThing      PCamPoint;       // +0x04
+-    CIntelligentPointer_CThingConst PThingOrigin;    // +0x0c
++    CIntelligentPointer<CThing>      PCamPoint;       // +0x04
++    CIntelligentPointer<const CThing> PThingOrigin;    // +0x0c
+     C3DVector                       CoordOrigin;     // +0x14
+     CRightHandedSet                 CoordAxis;       // +0x20
+     CBase*                          POwner;          // +0x38

@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/78/CTCCreatureGroupBoastingCrowd_CTCCreatureGroupBoastingCrowd_00784b30.cpp
++++ b/rebuild/src/compiled/00/78/CTCCreatureGroupBoastingCrowd_CTCCreatureGroupBoastingCrowd_00784b30.cpp
+@@ -77,13 +77,13 @@
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {
+-    virtual void v01();
+-    CIntelligentPointerThing() {}
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:
++    CIntelligentPointer() {}
+ };
+ 
+ class CTCCreatureGroupBoastingCrowd : public CTCCreatureGroup { public:
+-    CIntelligentPointerThing PHero;                // +0x24
++    CIntelligentPointer<CThing> PHero;                // +0x24
+     long CrowdState;                               // +0x2c EBoastingCrowdState
+     long CurrentEncouragementState;                // +0x30 EBoastingCrowdState
+     bool HeroBoasted;                              // +0x34

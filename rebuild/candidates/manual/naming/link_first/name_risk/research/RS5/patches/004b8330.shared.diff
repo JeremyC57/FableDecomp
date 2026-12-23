@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/4b/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_004b8330.cpp
++++ b/rebuild/src/compiled/00/4b/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_004b8330.cpp
+@@ -19,7 +19,7 @@
+ 
+ // _Cons_val(allocator* [ecx unused], pair* dst, pair* src)
+ // Retail codegen: ecx=dst(self), edx=src. Model as __fastcall(dst, src).
+-void __fastcall pair_long_long_____Cons_val(MyPair* dst, MyPair* src)
++void __fastcall ConstructPairCopy_004b8330(MyPair* dst, MyPair* src)
+ {
+     if (dst) {
+         // placement copy-construct the CCharString member (thiscall: ecx=dst, push src)

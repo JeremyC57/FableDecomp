@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/81/CGroupMemberData_CGroupMemberData_00812890.cpp
++++ b/rebuild/src/compiled/00/81/CGroupMemberData_CGroupMemberData_00812890.cpp
+@@ -9,19 +9,21 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     CBaseObject* PItem;                                          // +0x04 (the pointer is 8 bytes)
+     CBaseIntelligentPointer();                                   // 0x00A01B10
+     void SetPItem(CBaseObject* item);                            // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {           // vtable 0x01264BAC
+-    virtual void v00();
++class CThingAICreature;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<const CThingAICreature> : public CBaseIntelligentPointer {
++ public:           // vtable 0x01264BAC
+     CIntelligentPointer(CBaseObject* item) : CBaseIntelligentPointer() { SetPItem(item); }
+ };
+ 
+ class CGroupMemberData { public:
+-    CIntelligentPointer PMember;                                 // +0x00 CIntelligentPointer<const CThingAICreature>
++    CIntelligentPointer<const CThingAICreature> PMember;                                 // +0x00 CIntelligentPointer<const CThingAICreature>
+     bool                IsActive;                                // +0x08
+     unsigned long       JoinedFrame;                             // +0x0c
+     unsigned long       DeactivatedFrame;                        // +0x10

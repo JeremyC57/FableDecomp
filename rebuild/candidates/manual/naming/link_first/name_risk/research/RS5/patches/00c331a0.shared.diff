@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c331a0.cpp
++++ b/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c331a0.cpp
+@@ -1,4 +1,5 @@
+-// CScriptDefinitionManager::~CScriptDefinitionManager() -- EH-framed destructor: stores the vtable (0x012B4F84), shuts down out of line (@ 0x00C3C720), then the base destructor (out of line @ 0x00C33120)
++// CAIStateGroupBase_00c3c660::~CAIStateGroupBase_00c3c660() -- EH-framed destructor: stores the vtable (0x012B4F84), shuts down out of line (@ 0x00C3C720), then the base destructor (out of line @ 0x00C33120)
++// Leaf: ??1CAIStateGroupBase_00c3c660@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C331A0, oracle length 79 bytes. Built under /EHsc.
+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset vtable ; mov dword ptr [esp+10h],0 ; call Shutdown ; mov ecx,esi ; mov dword ptr [esp+10h],-1 ; call ~CBase ; mov ecx,[esp+8] ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+ // The derived vtable is stored, EH state 0 covers the body (the base is alive and its destructor is
+@@ -10,12 +11,12 @@
+     ~CScriptDefinitionManagerBase();                          // 0x00C33120
+ };
+ 
+-class CScriptDefinitionManager : public CScriptDefinitionManagerBase { public:                 // vtable 0x012B4F84
++class CAIStateGroupBase_00c3c660 : public CScriptDefinitionManagerBase { public:                 // vtable 0x012B4F84
+     void Shutdown_00c3c720();                       // 0x00C3C720
+-    ~CScriptDefinitionManager();
++    ~CAIStateGroupBase_00c3c660();
+ };
+ 
+-CScriptDefinitionManager::~CScriptDefinitionManager()
++CAIStateGroupBase_00c3c660::~CAIStateGroupBase_00c3c660()
+ {
+     Shutdown_00c3c720();
+ }
+\ No newline at end of file

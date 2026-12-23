@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesStage3_IsRunnable_009725b0.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesStage3_IsRunnable_009725b0.cpp
+@@ -143,15 +143,19 @@
+     long GetBossPhase() const;                        // 0x007AED10
+ };
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++class CThingCreatureBase;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingCreatureBase>& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ struct CAIStateGroup_JackOfBladesBase : CAIStateGroupBase {
+     unsigned char _pad14[0x10];
+-    CIntelligentPointerCreature PTarget;        // +0x24
++    CIntelligentPointer<CThingCreatureBase> PTarget;        // +0x24
+ };
+ 
+ struct CAIStateGroup_JackOfBladesStage3 : CAIStateGroup_JackOfBladesBase {
+@@ -167,7 +171,7 @@
+     if (boss->GetBossPhase() == 4) {
+         CThing* player = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
+         if (player) {
+-            PTarget = CIntelligentPointerCreature(player);
++            PTarget = CIntelligentPointer<CThingCreatureBase>(player);
+             SetupArena();
+             return true;
+         }

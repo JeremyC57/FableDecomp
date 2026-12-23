@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/bf/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00bfc2e0.cpp
++++ b/rebuild/src/compiled/00/bf/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00bfc2e0.cpp
+@@ -37,6 +37,7 @@
+     bool Tesselated;                                                    // +0x28
+     bool Vertical;                                                      // +0x29
+     CPatchTesselationEdgeStrip(unsigned short startPos, long size, bool vertical, CMovableResource* resource);
++    public: virtual ~CPatchTesselationEdgeStrip();   // its own function in retail
+ };
+ 
+ CPatchTesselationEdgeStrip::CPatchTesselationEdgeStrip(unsigned short startPos, long size, bool vertical, CMovableResource* resource)

@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/c1/PKCDeferredBank_PKCDeferredBank_00c14e40.cpp
++++ b/rebuild/src/compiled/00/c1/PKCDeferredBank_PKCDeferredBank_00c14e40.cpp
+@@ -21,18 +21,22 @@
+     virtual ~CDiceRuleSet();
+     unsigned char _pad04[0x24];
+ };
+-struct CDiceRuleHolderBase {
+-    CDiceRuleHolderBase(CDiceRuleSet* rules) : Rules(rules) { }
+-    virtual ~CDiceRuleHolderBase() { }
++struct CTypedListBase {
++    CTypedListBase(CDiceRuleSet* rules) : Rules(rules) { }
++    virtual ~CTypedListBase() { }
+     CDiceRuleSet* Rules;
+ };
+-struct CDiceRuleHolderA : CDiceRuleHolderBase {
+-    CDiceRuleHolderA() : CDiceRuleHolderBase(&Storage), Storage(0) { }
++struct CVtable_012b2968 : CTypedListBase {   // the typed list below CDiceRuleHolderB
++    CVtable_012b2968(CDiceRuleSet* rules) : CTypedListBase(rules) { }
++    virtual ~CVtable_012b2968() { }
++};
++struct CDiceRuleHolderA : CTypedListBase {
++    CDiceRuleHolderA() : CTypedListBase(&Storage), Storage(0) { }
+     virtual ~CDiceRuleHolderA() { }
+     CDiceRuleSet Storage;
+ };
+-struct CDiceRuleHolderB : CDiceRuleHolderBase {
+-    CDiceRuleHolderB() : CDiceRuleHolderBase(&Storage), Storage(0) { }
++struct CDiceRuleHolderB : CVtable_012b2968 {
++    CDiceRuleHolderB() : CVtable_012b2968(&Storage), Storage(0) { }
+     virtual ~CDiceRuleHolderB() { }
+     CDiceRuleSet Storage;
+ };

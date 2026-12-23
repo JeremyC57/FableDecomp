@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a7/CNavQuadTree_CNavQuadTree_00a7a760.cpp
++++ b/rebuild/src/compiled/00/a7/CNavQuadTree_CNavQuadTree_00a7a760.cpp
+@@ -89,6 +89,7 @@
+     CRetailList<CNavRegion>             Regions;                // +0x74
+     CVectorMap<long, CNavConnectorNodePointer> ConnectorNodes;  // +0x78
+     CNavQuadTree();
++    public: virtual ~CNavQuadTree();   // its own function in retail
+ };
+ 
+ CNavQuadTree::CNavQuadTree()

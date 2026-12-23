@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a76580.cpp
++++ b/rebuild/src/compiled/00/a7/CNavQuadTreeNode_CNavQuadTreeNode_00a76580.cpp
+@@ -32,6 +32,7 @@
+     CANavQuadTreeNode* BLNode;
+     CANavQuadTreeNode* BRNode;
+     CNavQuadTreeNode(const C2DVector& p, unsigned char level, unsigned char layer, CAFile& file);
++    public: virtual ~CNavQuadTreeNode();   // its own function in retail
+ };
+ CNavQuadTreeNode::CNavQuadTreeNode(const C2DVector& p, unsigned char level, unsigned char layer, CAFile& file)
+     : CANavQuadTreeNode(p, level, layer), TLNode(0), TRNode(0), BLNode(0), BRNode(0)

@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/98/CThingFilterHasBuildingAsHome_operator_00982db0.cpp
++++ b/rebuild/src/compiled/00/98/CThingFilterHasBuildingAsHome_operator_00982db0.cpp
+@@ -1,6 +1,6 @@
+-// CThingFilter_HasBuildingAsHome::operator()(const CThingAICreature& creature) const -- whether a creature-definition word (+0xe0 -> +0xc4) equals the filter's value (a second functor of the HasBuildingAsHome shape; propagated label)
++// CThingFilter_IsCreatureType::operator()(const CThingCreatureBase& creature) const -- whether a creature-definition word (+0xe0 -> +0xc4) equals the filter's value (a second functor of the HasBuildingAsHome shape; propagated label)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00982DB0, length 23 bytes.
+-// Leaf: ??RCThingFilter_HasBuildingAsHome
++// Leaf: ??RCThingFilter_IsCreatureType@@QBE_NABVCThingCreatureBase@@@Z
+ // Callees: the creature's definition getter @ 0x00662000 (`mov eax,[ecx+0E0h] ; mov eax,[eax+0C4h]`, a CThingCreatureBase
+ // accessor; manifest "CPixelShader::CountReferences" is propagated).
+ // Identity: the catalog label is propagated (the real HasBuildingAsHome is 0x00733020); no direct callers were found, so
+@@ -22,12 +22,12 @@
+ #include "engine/CThingCreatureBase.h"
+ #include "engine/CThingAICreature.h"                // GetCreatureType 0x00662000 through CThingCreatureBase (CREATURETYPE opt-in)
+ 
+-class CThingFilter_HasBuildingAsHome { public:
++class CThingFilter_IsCreatureType { public:
+     long m_value;                               // +0x00
+-    bool operator()(const CThingAICreature& creature) const;
++    bool operator()(const CThingCreatureBase& creature) const;
+ };
+ 
+-bool CThingFilter_HasBuildingAsHome::operator()(const CThingAICreature& creature) const
++bool CThingFilter_IsCreatureType::operator()(const CThingCreatureBase& creature) const
+ {
+     return creature.GetCreatureType() == m_value;
+ }
+\ No newline at end of file

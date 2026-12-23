@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/91/CAIStateGroupStayNearSchool_Update_00916910.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupStayNearSchool_Update_00916910.cpp
+@@ -251,12 +251,12 @@
+     bool IsRunnable();
+     virtual void Update();
+ };
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {     // CIntelligentPointer<const CThing>
+-    virtual void v00();
+-    CIntelligentPointerConstThing(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:     // CIntelligentPointer<const CThing>
++    CIntelligentPointer(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
+ };
+ struct CAIStateGroup_StayNearSchoolU : CAIStateGroup_StayNearSchool {
+-    long AIAction_MoveToThingProximity(long repeat, CIntelligentPointerConstThing target, float distance, bool* reached,
++    long AIAction_MoveToThingProximity(long repeat, CIntelligentPointer<const CThing> target, float distance, bool* reached,
+         long movement, bool a, bool b, bool c, bool d, float speed);         // 0x0097E380
+ };
+ 

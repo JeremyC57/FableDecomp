@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/71/CTCScriptedControl_InterruptControl_00713850.cpp
++++ b/rebuild/src/compiled/00/71/CTCScriptedControl_InterruptControl_00713850.cpp
+@@ -24,9 +24,11 @@
+     CBaseObject* GetPItem() const;                  // 0x00A01B50
+     void SetPItem(CBaseObject* item);               // 0x00A01B90
+ };
+-struct CIntelligentPointer : CBaseIntelligentPointer {    // CIntelligentPointer<CScriptGameResourceObjectScriptedThing>, vtable 0x0126552C
++class CScriptGameResourceObjectScriptedThing;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CScriptGameResourceObjectScriptedThing> : public CBaseIntelligentPointer { public:    // CIntelligentPointer<CScriptGameResourceObjectScriptedThing>, vtable 0x0126552C
+     CIntelligentPointer(CBaseObject* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
++    CIntelligentPointer<CScriptGameResourceObjectScriptedThing>& operator=(const CIntelligentPointer<CScriptGameResourceObjectScriptedThing>& other) { SetPItem(other.GetPItem()); return *this; }
+ };
+ #include "engine/CCountedPointer.h"
+ template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CQuestManager
+@@ -71,7 +73,7 @@
+     CThing*             ParentThing;                // +0x04 (CTCBase)
+     bool                ToBeRemoved;                // +0x08
+     bool                IsInGlobalUpdateTCs;        // +0x09
+-    CIntelligentPointer PScriptHandleImp;           // +0x0c
++    CIntelligentPointer<CScriptGameResourceObjectScriptedThing> PScriptHandleImp;           // +0x0c
+     std::list<CCountedPointer<CActionBase> > PActionList;   // +0x14
+     bool                Locked;                     // +0x18
+     CActionBase* GetCurrentAction() { if (PActionList.empty()) return 0; return PActionList.front().Data; }
+@@ -85,6 +87,6 @@
+         action->Exit();
+     PActionList.clear();
+     CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().OnEntityInterrupted(*ParentThing);
+-    PScriptHandleImp = CIntelligentPointer(0);
++    PScriptHandleImp = CIntelligentPointer<CScriptGameResourceObjectScriptedThing>(0);
+     Locked = false;
+ }
+\ No newline at end of file

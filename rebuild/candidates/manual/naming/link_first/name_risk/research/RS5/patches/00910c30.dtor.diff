@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/91/CCreatureActionDeclarePlayerACriminal_CCreatureActionDeclarePlayerACriminal_00910c30.cpp
++++ b/rebuild/src/compiled/00/91/CCreatureActionDeclarePlayerACriminal_CCreatureActionDeclarePlayerACriminal_00910c30.cpp
+@@ -8,6 +8,6 @@
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ #define FABLE_RETAIL_BASE_OBJECT
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];CCreatureActionBase(CThingCreatureBase&,const CSoundPair&,long,long);};
++class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];CCreatureActionBase(CThingCreatureBase&,const CSoundPair&,long,long); public: virtual ~CCreatureActionBase(); };
+ class CCreatureAction_DeclarePlayerACriminal:public CCreatureActionBase{public:CIntelligentPointer<CThingPlayerCreature> PCriminal;CCreatureAction_DeclarePlayerACriminal(CThingCreatureBase&,CThingPlayerCreature&);};
+ CCreatureAction_DeclarePlayerACriminal::CCreatureAction_DeclarePlayerACriminal(CThingCreatureBase& creature,CThingPlayerCreature& target):CCreatureActionBase(creature,CSoundPair(),0,0),PCriminal(&target){}
+\ No newline at end of file

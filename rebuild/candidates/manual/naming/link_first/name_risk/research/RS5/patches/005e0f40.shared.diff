@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/5e/ConsvalstdallocatorstdpairCCharStringconstCIVCountedPointerCAnimComponentBasestd_pairCCharStringCIVCountedPointerCAnimComponentBa_005e0f40.cpp
++++ b/rebuild/src/compiled/00/5e/ConsvalstdallocatorstdpairCCharStringconstCIVCountedPointerCAnimComponentBasestd_pairCCharStringCIVCountedPointerCAnimComponentBa_005e0f40.cpp
+@@ -24,7 +24,7 @@
+     RefCounted*      second; // +4
+ };
+ 
+-void __fastcall Cons_val(Pair* self, Pair* src)
++void __fastcall ConstructPairCopy_005e0f40(Pair* self, Pair* src)
+ {
+     if (self)
+     {

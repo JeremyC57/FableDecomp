@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4d/CTCInterestingToVillagers_CTCInterestingToVillagers_004db0ca.cpp
++++ b/rebuild/src/compiled/00/4d/CTCInterestingToVillagers_CTCInterestingToVillagers_004db0ca.cpp
+@@ -30,6 +30,7 @@
+ public:
+     CTCInterestingToVillagers(CThing& thing);
+     CDefPointer<const CInterestingToVillagersDef> PDef;                    // +0x0c
++    public: virtual ~CTCInterestingToVillagers();   // its own function in retail
+ };
+ CTCInterestingToVillagers::CTCInterestingToVillagers(CThing& thing)
+     : CTCBase(thing)

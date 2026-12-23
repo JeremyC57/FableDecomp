@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/7e/CTCCameraCollision_CTCCameraCollision_007e3020.cpp
++++ b/rebuild/src/compiled/00/7e/CTCCameraCollision_CTCCameraCollision_007e3020.cpp
+@@ -27,6 +27,7 @@
+     CTCCameraCollision(CThing& thing);
+ public:
+     CDefPointer<const CCameraCollisionDef> CameraCollisionDef;   // +0x0C
++    public: virtual ~CTCCameraCollision();   // its own function in retail
+ };
+ CTCCameraCollision::CTCCameraCollision(CThing& thing)
+     : CTCBase(thing)
