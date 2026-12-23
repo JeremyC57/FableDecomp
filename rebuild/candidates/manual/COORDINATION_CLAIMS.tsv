@@ -3776,3 +3776,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CV_ArcheryCompetitionScript.h	naming	released	B_SCRIPT_SLOTS_1 was dropped, its rows went to C
 2026-12-23	B	rebuild/include/engine/CV_BookCollectingScript.h	naming	released	B_SCRIPT_SLOTS_1 was dropped, its rows went to C
 2026-12-23	B	rebuild/include/engine/CV_TravellingHeroesScript.h	naming	released	B_SCRIPT_SLOTS_1 was dropped, its rows went to C
+2026-12-23	B	00c16ce0,00c16d90,00c16f00,00c17400,00c174a0,00c17640	naming	released	to A for NE4: the class becomes CStreamSoundBank; no open edit of B
