@@ -4128,3 +4128,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CMeshBankManager.h	naming	claimed	K_TWINS: one opt-in for four rows
 2026-12-23	B	00c16950,00c17740,00c2f070,00c2f190,00c2f2b0,00c37bd0	naming	claimed	planned by B with their callers; rows that editors/ROWS.tsv gives to NE4 stay with A
 2026-12-23	A	00c17640	naming	claimed	NE4 (OpenBankFile unit)
+2026-12-23	B	0083ea10	naming	claimed	released by A (ED2) for the LHHttp.obj unit, B_LHNET_1
