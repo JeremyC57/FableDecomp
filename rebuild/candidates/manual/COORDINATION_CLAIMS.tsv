@@ -2929,3 +2929,5 @@ date	account	item	kind	status	note
 2026-12-23	B	0041ac20,009fe780,009ff220,00a69f70,00b2d330,00682810,00684610	naming	claimed	B_OWN_4: objects whose copies of ~CGraphicFrame / _M_create_node differ from the home
 2026-12-23	B	00a3b510	naming	claimed	B_DSHOW_2: CTextureRenderer constructor, its deleting destructor copy
 2026-12-23	B	0041c090	naming	claimed	B_OWN_4: CGraphicFrameData::Release, home beside ~CGraphicFrame
+2026-12-23	B	rebuild/include/engine/CGraphicFrame.h	naming	claimed	B_OWN_4: add-only opt-in FABLE_RETAIL_CGRAPHICFRAME_DTOR_NULL_STORE
+2026-12-23	B	00682810,00684610	naming	released	not edited in B_OWN_4
