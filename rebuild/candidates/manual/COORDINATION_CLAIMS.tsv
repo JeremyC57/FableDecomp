@@ -3579,3 +3579,4 @@ date	account	item	kind	status	note
 2026-12-23	B	009b3a10,009e72c0,009e7c70	naming	claimed	plan O2_12 of the original lists
 2026-12-23	B	rebuild/include/engine/NEntityEvents_CEventHitBase.h	naming	claimed	B_HEROABILITY_1: add-only opt-in (GetLifeTime 0x00810E50, IsFlourish)
 2026-12-23	B	00abd150,00abec70,00aaa0c0,00ac2920,00ac2970,00aa6a60	naming	claimed	B_CHUNKTABLES_1: homes in the chunk classes' tables
+2026-12-23	B	00ac92c0,00acdb80,00ac8ae0,00af2010,00b2d330,00cbf9cf,00a910e0,00a33510,00ae37d0,00ae3920,00ae8490,00af7c80,00af7ca0,00a82000	naming	claimed	plans K3_6, K3_HOT, K3_8, K3_5, K3_3B, K3_10 of the original lists
