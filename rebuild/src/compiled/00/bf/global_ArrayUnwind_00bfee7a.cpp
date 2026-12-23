@@ -14,7 +14,7 @@ struct EHExceptionRecord_ { unsigned long ExceptionCode; };
 struct EXCEPTION_POINTERS_ { EHExceptionRecord_* ExceptionRecord; void* ContextRecord; };
 __declspec(noreturn) void __cdecl terminate();         // 0x00BFEFAA MSVCR71 ?terminate@@YAXXZ (import thunk)
 extern "C" void* __cdecl _exception_info(void);
-typedef void (__thiscall *PFNDTOR)(void*);
+typedef void (__fastcall *PFNDTOR)(void*);   // the CRT has __thiscall here, which VC7.1 rejects on a non-member pointer (C4234); one argument in ecx either way
 #define EH_EXCEPTION_NUMBER 0xE06D7363
 static int ArrayUnwindFilter(EXCEPTION_POINTERS_* pExPtrs)
 {
