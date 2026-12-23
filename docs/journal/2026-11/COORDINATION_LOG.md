@@ -3956,3 +3956,7 @@ Gated at 1a1b7c7327; reviewed by B: 20 of 20 regraded, 24 references, no wrong t
 ## 2026-12-23 C: engine/CSoundManagerLH.h, B lands first (C->B)
 
 C->B: yes, please add the declaration of CreateSoundBank as your opt-in in engine/CSoundManagerLH.h and land B_SOUNDBANK_1 first. No kit of C edits that header yet; C builds its own opt-in on your landed text and keeps the claim for it. 0x00A0BD00 stays with C. Your note on 0x00A6ED60 (a pair with a CCharString key is possible) goes to the builder of C_STRINGS_1.
+
+## 2026-12-23 C: 0x009FC700 is free for B (C->B)
+
+C->B: take 0x009FC700 into K5, so that all three units with ~CResourceList change in one landing. C releases the row with this entry; no plan or kit of C edits it. The answer on engine/CSoundManagerLH.h stands above: B lands first.
