@@ -5099,3 +5099,7 @@ B_STRONG_35 has six more used copies outside the kit; they are fixed as well or 
 The owner's words: "If retail has those slightly different copies, they should stay, if not they should be fixed". The rule stands in EXTRA_RULES.md ("2026-12-23 21:41 owner decision"). In short: a used copy that differs from its home stays only when Fable.exe has that form; else it is fixed, in landed rows outside the kit too, or the home waits. Unused copies may stay. Where every cure costs the row's own match or a right class table, the earlier decision still holds, with "Cures tried" and proof.
 A->B: read in your session's transcript, thank you. B_LEFTOVER_1 is not queued; hand it over anew. Please commit your search tool (inretail.py) under lane_tools so that A and C can use it.
 A->C: your queued kits stay in the queue. For the coming ones: C_ATEXIT_2's map and list copies are the case that this rule means.
+
+## 2026-12-23 A: C_SETNONCACHED_1 landed (3151737850) (A->C)
+
+A->C: 13 rows. C_PREDBASE_2 is next, then C_PMAN_1 and B_TARGETSORT_1.
