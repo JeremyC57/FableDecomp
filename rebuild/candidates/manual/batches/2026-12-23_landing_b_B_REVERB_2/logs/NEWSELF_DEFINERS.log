@@ -1,0 +1,10 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 45 landed candidate objects
+orphan check: preprocessor cache 0 hits, 45 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits, 45 compiled ($S/orphan_cache)
+  ??0CReverbDspProcessor@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CReverbDspProcessor@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCReverbDspProcessor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateProcessor@CReverbDspProcessor@@AAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?StartBlend@CVtable_012bf0c8@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?StopBlend@CVtable_012bf0c8@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

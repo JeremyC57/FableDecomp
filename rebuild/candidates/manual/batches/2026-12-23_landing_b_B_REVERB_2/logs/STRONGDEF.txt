@@ -1,0 +1,7 @@
+HEAD	00c6a340 (pickany) v 0x01216818 (strong): ??0CReverbDiffuser@@QAE@XZ
+HEAD	00c6a650 (pickany) v 0x00C69870 (strong): ??1CVtable_012b9584@@UAE@XZ
+HEAD	00c6a780 (pickany) v 0x00C69870 (strong): ??1CVtable_012b9584@@UAE@XZ
+HEAD	00c75980 (strong) v 0x01216588 (pickany): ??0CReverbDiffuser@@QAE@XZ
+HEAD	00c75a00 (pickany) v 0x01216818 (strong): ??0CReverbDiffuser@@QAE@XZ
+HEAD	01216580 (pickany) v 0x01216818 (strong): ??0CReverbDiffuser@@QAE@XZ
+HEAD	01216810 (strong) v 0x01216588 (pickany): ??0CReverbDiffuser@@QAE@XZ

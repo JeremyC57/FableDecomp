@@ -1,0 +1,15 @@
+# leaf ?Create_CReverbFilterTap@@YAPAVCReverbFilterTap@@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c69660	b	pickany	18	18	n	n	??0CDspGain@@QAE@XZ
+EQ_AMBIG	NEQ	00c5f51c	b	pickany	11	-	n	y	??1CDspGain@@UAE@XZ
+EQ_AMBIG	EQ	00c69680	b	pickany	11	11	n	y	??1CDspGain@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCDspGain@@UAEPAXI@Z
+EQ_AMBIG	EQ	00c698d0	b	pickany	84	84	y	y	??0CReverbFilterTap@@QAE@XZ
+EQ_AMBIG	NEQ	012164e0	c	pickany	84	8	y	y	??0CReverbFilterTap@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L511
+EQ	EQ	012164e8	a2	static	10	-	n	y	__ehhandler$??0CReverbFilterTap@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L534
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Create_CReverbFilterTap@@YAPAVCReverbFilterTap@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCReverbFilterTap@@UAEPAXI@Z
+EQ	EQ	00c69930	b	pickany	82	82	n	y	??1CReverbFilterTap@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L546
+EQ	EQ	01216508	a2	static	10	-	n	y	__ehhandler$??1CReverbFilterTap@@UAE@XZ

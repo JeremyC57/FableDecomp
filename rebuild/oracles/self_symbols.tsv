@@ -23862,7 +23862,7 @@ address	symbol	status	leaf_given
 00c74030	?ScaleSamples@CReverbFns@@UAEXPAMPBMMI@Z	MATCH	?ScaleSamples@CReverbFns@@UAEXPAMPBMMI@Z
 00c740b0	?ScaleSamples@CReverbFns@@UAEXPAMMMI@Z	MATCH	?ScaleSamples@CReverbFns@@UAEXPAMMMI@Z
 00c741c0	?AddSamples@CReverbFns@@UAEXPAMPBMI@Z	MATCH	?AddSamples@CReverbFns@@UAEXPAMPBMI@Z
-00c74480	??_GCVtable_012BF050@@UAEPAXI@Z	RELOCATION_MATCH	??_GCVtable_012BF050
+00c74480	??_GCReverbDspProcessor@@UAEPAXI@Z	RELOCATION_MATCH	??_GCReverbDspProcessor@@UAEPAXI@Z
 00c763c0	??2CReverbFns@@SAPAXI@Z	RELOCATION_MATCH	??2CReverbFns@@SAPAXI@Z
 00c763d0	??3CReverbFns@@SAXPAX@Z	RELOCATION_MATCH	??3CReverbFns@@SAXPAX@Z
 00c774a0	?SetSettings@CVtable_012bf0c8@@UAEXPBX_N@Z	MATCH	?SetSettings@CVtable_012bf0c8@@
@@ -26786,7 +26786,7 @@ address	symbol	status	leaf_given
 01216730	??1CAudioContextEAX@@QAE@XZ	RELOCATION_MATCH	Unwind@01216730
 01216750	?ClassifyAudioExtension@CString_00c73a00@@QBEJXZ	RELOCATION_MATCH	Unwind@01216750
 012167b7	?DestroyDecompressor@@YIXPAVCDecompressor@@@Z	RELOCATION_MATCH	Unwind@012167b7
-012167d0	?CreateSharedOps@@YA_NXZ	RELOCATION_MATCH	Unwind@012167d0
+012167d0	?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	RELOCATION_MATCH	Unwind@012167d0
 012167f0	??0CReverbDiffuserStage@@QAE@XZ	RELOCATION_MATCH	Unwind@012167f0
 01216810	??0CReverbDiffuser@@QAE@XZ	RELOCATION_MATCH	Unwind@01216810
 01216818	??0CReverbDiffuser@@QAE@XZ	RELOCATION_MATCH	Unwind@01216818
@@ -33280,3 +33280,8 @@ address	symbol	status	leaf_given
 00548350	??0CMovie@NUISystem@@QAE@ABV01@@Z	RELOCATION_MATCH	??0CMovie@NUISystem@@QAE@ABV01@@Z
 0054f5c0	??0CText@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CText@NUISystem@@QAE@J@Z
 00bfbd80	??_GCLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z	RELOCATION_MATCH	??_GCLocalDetailPrimitiveMeshZSpriteBatch@@UAEPAXI@Z
+00c74360	?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	RELOCATION_MATCH	?CreateProcessor@CReverbDspProcessor@@AAE_NXZ
+00c74420	??0CReverbDspProcessor@@QAE@XZ	RELOCATION_MATCH	??0CReverbDspProcessor@@QAE@XZ
+00c74450	??1CReverbDspProcessor@@UAE@XZ	RELOCATION_MATCH	??1CReverbDspProcessor@@UAE@XZ
+00c77410	?StartBlend@CVtable_012bf0c8@@QAEXXZ	RELOCATION_MATCH	?StartBlend@CVtable_012bf0c8@@QAEXXZ
+00c77430	?StopBlend@CVtable_012bf0c8@@QAEXXZ	RELOCATION_MATCH	?StopBlend@CVtable_012bf0c8@@QAEXXZ

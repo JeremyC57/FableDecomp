@@ -1,0 +1,6 @@
+??0CReverbDspProcessor@@QAE@XZ
+??1CReverbDspProcessor@@UAE@XZ
+??_GCReverbDspProcessor@@UAEPAXI@Z
+?CreateProcessor@CReverbDspProcessor@@AAE_NXZ
+?StartBlend@CVtable_012bf0c8@@QAEXXZ
+?StopBlend@CVtable_012bf0c8@@QAEXXZ

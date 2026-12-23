@@ -1,0 +1,12 @@
+??0CVtable_012bf050@@QAE@XZ	00c74420
+??1CVtable_012bf050@@UAE@XZ	00c74450
+??_7CVtable_012BF050@@6B@	012bf050
+??_7CVtable_012bf050@@6B@	012bf050
+??_GCVtable_012BF050@@UAEPAXI@Z	00c74480
+?CreateSharedOps@@YA_NXZ	00c74360,012167d0
+?s_pOps@CDspObject@@2PAVCReverbFns@@A	0143ccdc
+?s_pSharedTable@CVtable_012BF050@@2PAXA	0143ccdc
+?s_pSharedTable@CVtable_012bf050@@2PAXA	0143ccdc
+?s_refCount@CDspObject@@2JA	0143cce0
+?s_refCount@CVtable_012BF050@@2JA	0143cce0
+?s_refCount@CVtable_012bf050@@2JA	0143cce0

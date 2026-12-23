@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L514 in HEAD, $L538 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?CreateSharedOps@@YA_NXZ -> ?CreateProcessor@CReverbDspProcessor@@AAE_NXZ
+LEAFEQ_EH map line used: ?s_pOps@CDspObject@@2PAVCReverbFns@@A -> ?m_pDSP@CReverbDspProcessor@@1PAVCReverbFns@@A
+LEAFEQ_EH map line used: ?s_refCount@CDspObject@@2JA -> ?m_iDSP_ResourceCount@CReverbDspProcessor@@1HA
+LEAFEQ_EH map line used: __ehhandler$?CreateSharedOps@@YA_NXZ -> __ehhandler$?CreateProcessor@CReverbDspProcessor@@AAE_NXZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 138 bytes, 2 tied and 0 named sections, 57 bytes, 17 relocations, 4 map lines used)

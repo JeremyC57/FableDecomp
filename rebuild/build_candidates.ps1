@@ -190630,7 +190630,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c74360'
-        Module = '_global'
+        Module = 'CReverbDspProcessor'
         Source = '00/c7/global_CreateSharedOps_00c74360.cpp'
         TestSource = '00/c7/global_CreateSharedOps_00c74360_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -214406,16 +214406,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c74450'
-        Module = 'CVtable_012bf050'
+        Module = 'CReverbDspProcessor'
         Source = '00/c7/CVtable012bf050_CVtable012bf050_00c74450.cpp'
         TestSource = '00/c7/CVtable012bf050_CVtable012bf050_00c74450_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c74450_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c74480'
-        Module = 'CVtable_012BF050'
+        Module = 'CReverbDspProcessor'
         Source = '00/c7/CVtable012BF050_scalardeletingdestructor_00c74480.cpp'
         TestSource = '00/c7/CVtable012BF050_scalardeletingdestructor_00c74480_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c74480_TEST PASS'
     }
     [pscustomobject]@{
@@ -308738,9 +308740,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c74420'
-        Module = 'CVtable_012bf050'
+        Module = 'CReverbDspProcessor'
         Source = '00/c7/CVtable012bf050_CVtable012bf050_00c74420.cpp'
         TestSource = '00/c7/CVtable012bf050_CVtable012bf050_00c74420_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c74420_TEST PASS'
     }
     [pscustomobject]@{

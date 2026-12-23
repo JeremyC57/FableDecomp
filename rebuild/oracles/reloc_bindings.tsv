@@ -4659,14 +4659,10 @@ __imp__mixerSetControlDetails@12	014404c8	00c715d0
 _g_defStringInit	0143ccc0	00c73770
 ??_7CVtable_012bf014@@6B@	012bf014	00c73ef0
 ?g_bUseSimd@@3_NA	0143bc7c	00c74360
-??_7CVtable_012BF050@@6B@	012bf050	00c74480
-?s_pSharedTable@CVtable_012BF050@@2PAXA	0143ccdc	00c74480
-?s_refCount@CVtable_012BF050@@2JA	0143cce0	00c74480
 ??_7CReverbDiffuserStage@@6B@	012bf07c	00c75530
 ??0CReverbDiffuserStage@@QAE@XZ	00c75530	00c75980
 ??0CDspGain@@QAE@XZ	00c69660	00c75980
 ??_7CReverbDiffuser@@6B@	012bf080	00c75980
-??0CVtable_012bf050@@QAE@XZ	00c74420	00c77440
 ??_7CVtable_012bf0c8@@6B@	012bf0c8	00c77440
 ??1PKCBufferedReader@@QAE@XZ	00c4b270	00c885c0
 ?ov_clear@@YIHPAUOggVorbis_File@@@Z	00c8a7e0	00c885c0
@@ -8218,8 +8214,6 @@ _decode_packed_entry_number@8	00c96320	00c96700
 ?ResampleStereoRampFIR@@YAXPBFKKKPAJ1GJJ@Z	00c843f0	00c70c10
 ?ResampleMonoFIR@@YAXPBFKKKPAJ@Z	00c7baf0	00c70d60
 ?ResampleStereoFIR@@YAXPBFKKKPAJ1G@Z	00c812f0	00c70d60
-?CreateSharedOps@@YA_NXZ	00c74360	00c74420
-?s_refCount@CDspObject@@2JA	0143cce0	00c74360
 ?MixerAlloc@@YAPAXK@Z	00c3c360	00c775e0
 ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z	00c4b300	00c88780
 ??_7COggVorbisStream@@6B@	012bf1c4	00c88780
@@ -17037,10 +17031,6 @@ _z_inflateEnd	00c038d0	00a3acc0
 ?GetAssignableSpecialMoveIndexForButton@CGamePlayerInterface@@QBEJW4EXboxControllerButton@@@Z	00445ee0	00643fc8
 ?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ	00643d7c	00657d90
 ?Kill@CParticleSystem@NParticleEngine@@QAEXXZ	00af5870	00aee8c0
-??1CVtable_012bf050@@UAE@XZ	00c74450	00c69680
-??_7CVtable_012bf050@@6B@	012bf050	00c74420
-?s_pSharedTable@CVtable_012bf050@@2PAXA	0143ccdc	00c74420
-?s_refCount@CVtable_012bf050@@2JA	0143cce0	00c74420
 ?InitialiseSneakSpeed@CTCStealth@@AAEXXZ	00747330	00747530
 ?Update@CHeightMap@@AAEXXZ	008f5f00	00820b50
 ?UpdateScriptedMapBrushes@CMap@@IAEXXZ	00820ab0	00820b50
@@ -47447,7 +47437,6 @@ __real@37800080	012b3230	00c1bb00
 ??2CReverbFns@@SAPAXI@Z	00c763c0	00c74360
 ??0CReverbFnsSSE@@QAE@XZ	00c88a30	00c74360
 ??_7CReverbFns@@6B@	012bf02c	00c74360
-?s_pOps@CDspObject@@2PAVCReverbFns@@A	0143ccdc	00c74360
 ??3CReverbFns@@SAXPAX@Z	00c763d0	00c74450
 ??_7CReverbFnsSSE@@6B@	012bf1f4	00c88a30
 ?Type@CReverbFnsSSE@@UAE?AW4eReverbType@CReverbFns@@XZ	00c88a40	00c88a40
@@ -47521,3 +47510,12 @@ _g_pFilterLibHeadphones	0143bc20	00c33770
 ?BlockSizeMasks@CRangeCompressor@@0PAKA	013ac944	00f39ed0
 ?TotalDecompressTime@CRangeCompressor@@0NA	0143e970	00f39ed0
 ?TotalDecompressData@CRangeCompressor@@0JA	0143e978	00f39ed0
+??0CReverbDspProcessor@@QAE@XZ	00c74420	00c69660
+??1CReverbDspProcessor@@UAE@XZ	00c74450	00c69680
+?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	00c74360	00c74360
+?m_iDSP_ResourceCount@CReverbDspProcessor@@1HA	0143cce0	00c74360
+__ehhandler$?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	012167db	00c74360
+??_7CReverbDspProcessor@@6B@	012bf050	00c74420
+??_GCReverbDspProcessor@@UAEPAXI@Z	00c74480	00c74480
+?StartBlend@CVtable_012bf0c8@@QAEXXZ	00c77410	00c77410
+?StopBlend@CVtable_012bf0c8@@QAEXXZ	00c77430	00c77430

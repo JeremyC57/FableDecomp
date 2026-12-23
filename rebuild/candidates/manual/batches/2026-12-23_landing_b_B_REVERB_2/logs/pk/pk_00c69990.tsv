@@ -1,0 +1,15 @@
+# leaf ??1CReverbDiffuserStage@@UAE@XZ  source_a=yes  
+EQ	EQ	00c69660	b	pickany	18	18	n	n	??0CDspGain@@QAE@XZ
+EQ_AMBIG	NEQ	00c5f51c	b	pickany	11	-	n	y	??1CDspGain@@UAE@XZ
+EQ_AMBIG	EQ	00c69680	b	pickany	11	11	n	y	??1CDspGain@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCDspGain@@UAEPAXI@Z
+EQ_AMBIG	EQ	00c75530	b	pickany	84	84	n	n	??0CReverbDiffuserStage@@QAE@XZ
+EQ_AMBIG	NEQ	012167f0	c	pickany	84	8	n	n	??0CReverbDiffuserStage@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L510
+EQ	EQ	012167f8	a2	static	10	-	n	n	__ehhandler$??0CReverbDiffuserStage@@QAE@XZ
+NEQ	NEQ	01216520	c	strong	86	8	n	n	?Create_CReverbDiffuserStage@@YAPAVCReverbDiffuserStage@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L533
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?Create_CReverbDiffuserStage@@YAPAVCReverbDiffuserStage@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCReverbDiffuserStage@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L545
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CReverbDiffuserStage@@UAE@XZ

@@ -1,0 +1,23 @@
+# leaf ??1CReverbDiffuser@@UAE@XZ  source_a=yes  
+EQ	EQ	00c69660	a2,b	pickany	18	18	n	n	??0CDspGain@@QAE@XZ
+EQ	ADDR_CONFLICT(NEQ)	00c5f51c	b	pickany	11	-	y	y	??1CDspGain@@UAE@XZ
+EQ	EQ	00c69680	a,a2,b	pickany	11	11	y	y	??1CDspGain@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCDspGain@@UAEPAXI@Z
+EQ	EQ	00c69990	a,a2,b	pickany	82	82	y	y	??1CReverbDiffuserStage@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L541
+EQ	EQ	01216528	a2	static	10	-	n	y	__ehhandler$??1CReverbDiffuserStage@@UAE@XZ
+EQ_AMBIG	EQ	00c75980	b	pickany	127	127	n	n	??0CReverbDiffuser@@QAE@XZ
+EQ_AMBIG	NEQ	01216580	c	pickany	127	8	n	n	??0CReverbDiffuser@@QAE@XZ
+EQ_AMBIG	NEQ	01216588	c	pickany	127	22	n	n	??0CReverbDiffuser@@QAE@XZ
+EQ_AMBIG	NEQ	01216810	c	pickany	127	8	n	n	??0CReverbDiffuser@@QAE@XZ
+EQ_AMBIG	NEQ	01216818	c	pickany	127	22	n	n	??0CReverbDiffuser@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L560
+NOADDR	NOADDR	-	-	static	22	-	n	n	$L561
+EQ	EQ	0121682e	a2	static	10	-	n	n	__ehhandler$??0CReverbDiffuser@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCReverbDiffuser@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L574
+NOADDR	NOADDR	-	-	static	22	-	n	n	$L575
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CReverbDiffuser@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	89	-	n	n	?Create_CReverbDiffuser@@YAPAVCReverbDiffuser@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L589
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?Create_CReverbDiffuser@@YAPAVCReverbDiffuser@@XZ

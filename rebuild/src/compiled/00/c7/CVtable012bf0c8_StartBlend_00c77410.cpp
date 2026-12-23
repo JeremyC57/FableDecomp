@@ -5,13 +5,11 @@
 //   0x00C77440 (StartBlend 0x00C77410, StopBlend 0x00C77430, then the ctor, ReleaseBlock 0x00C77470, SetSettings 0x00C774A0,
 //   CommitAndProcess 0x00C774F0). The body is the blend start CommitAndProcess 0x00C774F0 expands when it copies a pending block over the target (`m_blendStep = 0; m_blending = true; m_blendCountdown = 0x200;`, same three stores in the same order); the fields are the landed CVtable_012bf0c8 model's (blending +0x14,
 //   blend step +0x18, countdown +0x1C). libpk has no PDB/RTTI: the class keeps the landed vtable name, the method is descriptive.
-class CVtable_012bf050 {                                      // vtable 0x012BF050: the reverb DSP parts' base
-public:
-    CVtable_012bf050();                                       // 0x00C74420
-    virtual ~CVtable_012bf050();                              // 0x00C74450
-};
+#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
 
-class CVtable_012bf0c8 : public CVtable_012bf050 {            // vtable 0x012BF0C8: the DSP effects' settings-block base, 0x28 bytes
+class CVtable_012bf0c8 : public CReverbDspProcessor {            // vtable 0x012BF0C8: the DSP effects' settings-block base, 0x28 bytes
 public:
     CVtable_012bf0c8();                                 // 0x00C77440
     virtual ~CVtable_012bf0c8();

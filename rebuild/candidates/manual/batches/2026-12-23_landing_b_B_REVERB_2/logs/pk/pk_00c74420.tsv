@@ -1,0 +1,8 @@
+# leaf ??0CReverbDspProcessor@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CReverbFns@@QAE@XZ
+EQ	EQ	00c74360	a,b,c	strong	138	138	y	y	?CreateProcessor@CReverbDspProcessor@@AAE_NXZ
+EQ	ADDR_CONFLICT(NEQ)	012167d0	c	strong	138	11	y	y	?CreateProcessor@CReverbDspProcessor@@AAE_NXZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L538
+EQ	EQ	012167db	a2	static	10	-	n	y	__ehhandler$?CreateProcessor@CReverbDspProcessor@@AAE_NXZ
+EQ	EQ	00c74450	b,c	strong	39	39	n	n	??1CReverbDspProcessor@@UAE@XZ
+EQ	EQ	00c74480	b,c	pickany	63	63	n	y	??_GCReverbDspProcessor@@UAEPAXI@Z

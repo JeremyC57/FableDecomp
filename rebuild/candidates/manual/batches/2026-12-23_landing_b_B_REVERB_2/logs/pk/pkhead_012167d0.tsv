@@ -1,0 +1,4 @@
+# leaf ?CreateSharedOps@@YA_NXZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CReverbFns@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L514
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateSharedOps@@YA_NXZ

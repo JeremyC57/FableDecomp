@@ -1,0 +1,34 @@
+00c69660 GATE2 OK
+00c69680 GATE2 OK
+00c69720 GATE2 OK
+00c69740 GATE2 OK
+00c697a0 GATE2 OK
+00c697c0 GATE2 OK
+00c69880 GATE2 OK (owner: HEAD verdict unchanged)
+00c698d0 GATE2 OK (owner: HEAD verdict unchanged)
+00c69930 GATE2 OK (owner: HEAD verdict unchanged)
+00c69990 GATE2 OK (owner: HEAD verdict unchanged)
+00c6a280 GATE2 OK (owner: HEAD verdict unchanged)
+00c6a2e0 GATE2 OK (owner: HEAD verdict unchanged)
+00c6a340 GATE2 OK
+00c6a650 GATE2 OK (owner: HEAD verdict unchanged)
+00c6a780 GATE2 OK (owner: HEAD verdict unchanged)
+00c74360 GATE2 OK
+00c74420 GATE2 OK
+00c74450 GATE2 OK
+00c74480 GATE2 OK
+00c75530 GATE2 OK (owner: HEAD verdict unchanged)
+00c75980 GATE2 OK
+00c75a00 GATE2 OK
+00c77440 GATE2 OK (owner: HEAD verdict unchanged)
+00c77470 GATE2 OK (owner: HEAD verdict unchanged)
+00c775a0 GATE2 OK (owner: HEAD verdict unchanged)
+012164e0 GATE2 OK (owner: HEAD verdict unchanged)
+01216500 GATE2 OK (owner: HEAD verdict unchanged)
+01216520 GATE2 OK (owner: HEAD verdict unchanged)
+01216540 GATE2 OK (owner: HEAD verdict unchanged)
+01216560 GATE2 OK (owner: HEAD verdict unchanged)
+01216580 GATE2 OK
+012167d0 GATE2 OK
+012167f0 GATE2 OK (owner: HEAD verdict unchanged)
+01216810 GATE2 OK

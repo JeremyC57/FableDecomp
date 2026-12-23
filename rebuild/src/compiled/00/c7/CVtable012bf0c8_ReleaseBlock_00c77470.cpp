@@ -22,13 +22,11 @@ public:
     static void __cdecl operator delete(void* p) { CodaFree(p); }       // 0x00C3C370
 };
 
-class CVtable_012bf050 {                                      // vtable 0x012BF050: the reverb DSP parts' base
-public:
-    CVtable_012bf050();                                       // 0x00C74420
-    virtual ~CVtable_012bf050();                              // 0x00C74450
-};
+#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
 
-class CVtable_012bf0c8 : public CVtable_012bf050 {            // vtable 0x012BF0C8: the DSP effects' settings-block base, 0x28 bytes
+class CVtable_012bf0c8 : public CReverbDspProcessor {            // vtable 0x012BF0C8: the DSP effects' settings-block base, 0x28 bytes
 public:
     CVtable_012bf0c8();                                 // 0x00C77440
     virtual ~CVtable_012bf0c8();

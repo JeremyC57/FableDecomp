@@ -1,0 +1,17 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14351 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 8 landed candidate objects
+orphan check: preprocessor cache 0 hits, 8 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits, 8 compiled ($S/orphan_cache)
+  ??0CVtable_012bf050@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CVtable_012bf050@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012BF050@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012bf050@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012BF050@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateSharedOps@@YA_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?s_pOps@CDspObject@@2PAVCReverbFns@@A: 0 landed objects define or reference it, 0 not cleared
+  ?s_pSharedTable@CVtable_012BF050@@2PAXA: 0 landed objects define or reference it, 0 not cleared
+  ?s_pSharedTable@CVtable_012bf050@@2PAXA: 0 landed objects define or reference it, 0 not cleared
+  ?s_refCount@CDspObject@@2JA: 0 landed objects define or reference it, 0 not cleared
+  ?s_refCount@CVtable_012BF050@@2JA: 0 landed objects define or reference it, 0 not cleared
+  ?s_refCount@CVtable_012bf050@@2JA: 0 landed objects define or reference it, 0 not cleared

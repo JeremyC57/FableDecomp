@@ -1,0 +1,18 @@
+# leaf ??1CReverbTapBank@@UAE@XZ  source_a=yes  
+EQ_AMBIG	NEQ	00c5f51c	b	pickany	11	-	n	y	??1CDspGain@@UAE@XZ
+EQ_AMBIG	EQ	00c69680	b	pickany	11	11	n	y	??1CDspGain@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCDspGain@@UAEPAXI@Z
+EQ	EQ	00c69930	a,a2,b	pickany	82	82	y	y	??1CReverbFilterTap@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L386
+EQ	EQ	01216508	a2	static	10	-	n	y	__ehhandler$??1CReverbFilterTap@@UAE@XZ
+EQ_AMBIG	EQ	00c6a280	b	pickany	89	89	n	n	??0CReverbTapBank@@QAE@XZ
+EQ_AMBIG	NEQ	01216540	c	pickany	89	8	n	n	??0CReverbTapBank@@QAE@XZ
+EQ_AMBIG	NEQ	01216560	c	pickany	89	8	n	n	??0CReverbTapBank@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L405
+EQ	EQ	01216548	a2	static	10	-	n	n	__ehhandler$??0CReverbTapBank@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCReverbTapBank@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L418
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CReverbTapBank@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	89	-	n	n	?Create_CReverbTapBank@@YAPAVCReverbTapBank@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L432
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?Create_CReverbTapBank@@YAPAVCReverbTapBank@@XZ

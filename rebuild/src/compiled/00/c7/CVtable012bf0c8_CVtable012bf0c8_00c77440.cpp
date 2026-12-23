@@ -7,12 +7,11 @@
 // source order; all before the vtable store.
 // Leaf: ??0CVtable_012bf0c8@@QAE@XZ
 // Naming wave 31 (family libpk): DECISIONS_W30 D7: class key `class` for CVtable_012bf0c8 (was struct); bare Leaf "??0CVtable_012bf0c8" -> the emitted symbol
-struct CVtable_012bf050 {
-    virtual ~CVtable_012bf050();
-    CVtable_012bf050();                             // 0x00C74420
-};
+#define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
+#define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
+#include "engine/CReverbDspProcessor.h"               // vtable 0x012BF050; 0x00C74420 / 0x00C74450
 
-class CVtable_012bf0c8 : public CVtable_012bf050 { public:
+class CVtable_012bf0c8 : public CReverbDspProcessor { public:
     long m_first;                                   // +0x04
     long m_second;                                  // +0x08
     long m_third;                                   // +0x0c

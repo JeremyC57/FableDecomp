@@ -47709,10 +47709,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c741c0	AddSamples	CReverbFns	unknown	undefined	0		0			discovered	gapscan							
 00c74230	ScaleAddSamples	CReverbFns	unknown	undefined	0		0			discovered	gapscan							
 00c742c0	ScaleAddSamples	CReverbFns	unknown	undefined	0		0			discovered	gapscan							
-00c74360	CreateSharedOps	_global	unknown	undefined	0		0	yes	accepted									
-00c74420	CVtable_012bf050	CVtable_012bf050	unknown	undefined	0		0	yes	accepted									
-00c74450	~CVtable_012bf050	CVtable_012bf050	unknown	undefined	0		0	yes	accepted									
-00c74480	`scalar deleting destructor'	CVtable_012BF050	unknown	undefined	0		0	yes	accepted									
+00c74360	CreateProcessor	CReverbDspProcessor	unknown	undefined	0		0	yes	accepted									
+00c74420	CReverbDspProcessor	CReverbDspProcessor	unknown	undefined	0		0	yes	accepted									
+00c74450	~CReverbDspProcessor	CReverbDspProcessor	unknown	undefined	0		0	yes	accepted									
+00c74480	`scalar deleting destructor'	CReverbDspProcessor	unknown	undefined	0		0	yes	accepted									
 00c744e0	Clear	CFloatFilter	__thiscall	void	1	CQ_GuildTrainingSkillScript *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\Init_Init_00c744e0.cpp
 00c74510	ApplyRamps	CDspGain	unknown	undefined	0		0	yes	accepted									
 00c74850	CFilter_Setup	_global	unknown	undefined	0		0	yes	accepted									
