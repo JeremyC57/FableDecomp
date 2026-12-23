@@ -1,0 +1,9 @@
+old	new	address	note
+?GetPosition@CDataInputStream_Methods@@QAEKXZ	?GetPosition@CDataInputStream@@UBEKXZ	00405fa0	the self (respell_batch)
+??0CBufferedFileDataOutputStream@@QAE@PAVCAFile@@J@Z	??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z	009944a0	the self (respell_batch)
+?CBufferedFileDataOutputStream_GetPosition@@YIHPBE@Z	?GetPosition@CBufferedFileDataOutputStream@@UBEKXZ	00994510	the self (respell_batch)
+?Write@CBufferedFileDataOutputStream_Methods@@QAEXPBXJ@Z	?Write@CBufferedFileDataOutputStream@@UAEXPBXJ@Z	00994870	the self (respell_batch)
+?FlushBuffer@CBufferedFileDataOutputStream_Methods@@QAEXXZ	?Flush@CBufferedFileDataOutputStream@@QAEXXZ	00994870	the call / reference to 0x00994520 (respell_batch)
+?InternalReadUnbuffered@CCompressedMemoryDataInputStream_Retail@@QAEXPAEJ@Z	?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z	00994a40	the self (respell_batch)
+?ReadNullTerminatedWString@CDataInputStreamReader@@QAE?AVCWideString@@XZ	?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ	00994d20	the self (respell_batch)
+?ReadCompressed@CDataInputStream_Methods@@QAEXPAXJ@Z	?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z	00995fb0	the self (respell_batch)
