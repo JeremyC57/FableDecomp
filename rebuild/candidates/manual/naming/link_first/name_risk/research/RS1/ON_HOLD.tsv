@@ -18,7 +18,7 @@ row	group	reason	file	state
 00d73f40	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGExecutioner_Main_00d73f40.cpp	free since 2026-12-23 (gate reads two emitters)
 00d79d50	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d7/NScriptCQHeroSoulsScriptCEndScythe_Main_00d79d50.cpp	free since 2026-12-23 (gate reads two emitters)
 00d7a360	G01_RESLOT_02	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d7/NScriptCQHeroSoulsScriptCEndBriarRose_Main_00d7a360.cpp	free since 2026-12-23 (gate reads two emitters)
-00d7f460	G01_RESLOT_02	two differing ??_G copies	rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCDyingVillager_Main_00d7f460.cpp	on hold: behaviour of the copies not compared
+00d7f460	G01_RESLOT_02	two differing ??_G copies	rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCDyingVillager_Main_00d7f460.cpp	free since 2026-12-23 (both copies behave the same: agents/C/plans/D7F460; DIFFCOPY_OK.txt)
 00d81820	G03_PREDICATE	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScriptCBRIARROSEIMPOSTER_Main_00d81820.cpp	free since 2026-12-23 (gate reads two emitters)
 00d81c50	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScriptCHSBMagicBarrier_Main_00d81c50.cpp	free since 2026-12-23 (gate reads two emitters)
 00d83fa0	G01_RESLOT_01	second differing copy of ??1CPredicateBase@NScript@@UAE@XZ	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScriptCHSScreamer_Main_00d83fa0.cpp	free since 2026-12-23 (gate reads two emitters)
