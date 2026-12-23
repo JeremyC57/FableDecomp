@@ -1,0 +1,8 @@
+# leaf ?ReadGroups@CParticleProgram@@CIXAAVCDataInputStream@@AAV?$CArray@VC3DGroup2@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CDataInputReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@VC3DGroup2@@@@QAEAAVC3DGroup2@@I@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@K@CDataInputReader@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@J@CDataInputReader@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadULONG@CDataInputReader@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputReader@@QAEJXZ

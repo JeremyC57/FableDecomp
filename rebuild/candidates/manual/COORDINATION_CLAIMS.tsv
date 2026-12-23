@@ -4200,9 +4200,11 @@ date	account	item	kind	status	note
 2026-12-23	B	00502b00,004ff750	naming	claimed	B_CALLERNAMES_4: thin rows of the unit 00502e90
 2026-12-23	B	005130a0,00a787d0,00c46c40,00c46c80	naming	claimed	released by A: 005130a0 (editor ED2) for B_CALLERNAMES_4; 00a787d0 caller of 00a819b0; 00c46c40 (editor ED1) and 00c46c80 callers of 00c466b0
 2026-12-23	B	00c46c60,00c46ca0	naming	claimed	released by A (editor ED1): same class as 00c46c40
+2026-12-23	B	rebuild/include/libpk/PKCWideString.h,rebuild/include/libpk/CSoundEmitter.h	naming	claimed	B_LIBPK_1 (plan K_LIBPK): two new headers
 2026-12-23	C	00719120,0071a430,00905440,009e6fa0,01229f10,01229f20,01229fb0,0122a1c0,0122a1e0,0122a1f0,0122a250,0122a260,0122a270,0122a280,0122a290,0122a2a0,0122a2b0,0122a2c0,0122a2d0,0122a370,0122a380,0122a390,0122a3a0,0122a3b0,0122a3d0,0122a3e0,0122a4a0,0122a870,0122aa60	naming	claimed	C_ATEXIT_1 / C_BASEDTOR / C_STRINGS: callers of 0099eae0 0099a300 0099ec30 under a wrong name (asked by A)
 2026-12-23	C	00be24d0,00be2540	naming	claimed	C_IPRIM_1: one unit with 00be21f0 (Reset, constructor)
 2026-12-23	C	rebuild/include/engine/C2DAlphaMaskInfo.h	naming	claimed	C_IPRIM_1: add-only opt-in
 2026-12-23	C	0098b230,0098b280,01224140	naming	claimed	C_SHADERNAMES_1: names of the empty constant layouts
 2026-12-23	C	rebuild/include/engine/CVertexShaderConstantLayoutEmpty.h	naming	claimed	C_SHADERNAMES_1: add-only opt-in
 2026-12-23	C	00b1aeb0	naming	claimed	C_PSC_1: ~CPSCLight, one unit with 00b1a640
+2026-12-23	C	00b29720,00b36ce0	naming	claimed	released by A (editor ED1, done with E1_OWNDTOR_1): C_USENAMES_1

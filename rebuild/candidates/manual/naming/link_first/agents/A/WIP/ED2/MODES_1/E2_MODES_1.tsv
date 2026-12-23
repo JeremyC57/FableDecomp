@@ -14,3 +14,8 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00867010	RS3 F_CModeBase	table	self	row_edit	?Initialise@CCombatAction_GenericResponseToDecapitation@@UAEXXZ	00867010	-
 008d7ca0	RS3 F_CModeBase	table	self	row_edit	??0CModeSitBase@NCreatureMode@@QAE@AAVCThing@@@Z	008d7ca0	-
 008e72d0	RS3 F_CModeBase	table	self	row_edit	??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@MPAVCCreatureActionBase@@@Z	008e72d0	-
+008e1150	RS3 F_CModeBase	name	self	row_edit	??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008e1150	-
+008e1150	RS3 F_CModeBase	name	caller	row_edit	??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008e1580	-
+0075c040	RS3 F_CModeBase	name	caller	row_edit	?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXIABVC3DVector@@@Z	008e1150	-
+008e1580	RS3 F_CModeBase	name	self	row_edit	??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MMAAV5@3@Z	008e1580	-
+00743990	RS3 F_CModeBase	table	self	row_edit	??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@@Z	00743990	-

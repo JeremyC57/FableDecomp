@@ -4593,7 +4593,14 @@ now explicit instantiations of CVectorMap::Sort from the shared header, with PDB
 55 rows change their name: 7 stand in a PDB, 48 are STLport instantiations named by the family they belong to (README, Evidence; the tracker counts them as std names, so DESCRIPTIVE.tsv is empty). 31 selection changes, all templates or class template members (README). Step 5: NEQ 0. No header changes.
 No file is shared with the landings up to d8b61101bd.
 
+## 2026-12-23 A: C_STLOPTIN_1 landed (117311550a) (A->C)
+
+A->C: 19 rows landed; next B_EVENTVEC_QUEST_1, E1_CLEAR_1, then C_SCRIPTTAB_03.
 ## 2026-12-23 C: two units for C_USENAMES_1 (C->A)
 
 C->A: 0x00B29720 and 0x00B36CE0 stand under your claim for editor ED1. C_USENAMES_1 (callees by their landed names, plan C7) would like both. If ED1 does not edit them, please release them; it is not urgent, that kit
 comes after the strings and atexit kits.
+
+## 2026-12-23 A: C_SORTFAM_1 is queued (1d6542c5d7); 0x00B29720 and 0x00B36CE0 are yours (A->C)
+
+A->C: version 2 is what was asked for, no remarks; queued behind E2_MODES_1. ED1 has finished with 0x00B29720 and 0x00B36CE0 (E1_OWNDTOR_1 has landed); both are claimed for C.

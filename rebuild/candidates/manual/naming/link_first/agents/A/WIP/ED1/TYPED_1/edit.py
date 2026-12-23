@@ -39,12 +39,15 @@ for a in rows5:
         c=re.search(r'\?0V(\w+)@@@',leaf)[1]
         OUT[a]=wrap('CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer<%s>(CIntelligentPointer<%s>&) -- converting constructor: base constructor, this instance\'s table, then SetPItem(other\'s item)'%(c,c))+'// Leaf: %s\n'%leaf+wrap('Retail: Fable.exe (TLC, VC7.1) @ %s, 37 bytes. Callees: CBaseIntelligentPointer() 0x00A01B10, GetPItem 0x00A01B50, SetPItem 0x00A01B90; table 0x0125A8A4.'%up(a))+wrap('Name: FableWin.pdb has seven instances of this constructor for CVillageTaskBase, one in the object of each task\'s state group; this row stands between functions of %s in retail.'%c)+'''#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
-#include "engine/CIntelligentPointer.h"
-class CVillageTaskBase;
-class %s;
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_%s
+#include "engine/%s.h"
 
 template CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer(CIntelligentPointer<%s>&);
-'''%(c,c); BASIS[a]=(leaf,'pdb1','CIntelligentPointer<CVillageTaskBase>','CIntelligentPointer<%s>'%c,'','')
+
+// The unit also emits the pointer's deleting destructor. Retail kept the size-optimised one of 0x0065E3A3; this makes the copy here equal to it.
+#pragma optimize("s", on)
+'''%(c.upper(),c,c); BASIS[a]=(leaf,'pdb1','CIntelligentPointer<CVillageTaskBase>','CIntelligentPointer<%s>'%c,'','')
     else:
         OUT[a]=t.rstrip('\n')+'\n'; m=re.search(r'// (?:void )?(CVectorMap<.*>)::(\w+)\(\)',t); BASIS[a]=(leaf,'pdb1',m[1],m[2],'','')
 for a,s in OUT.items(): open(root+src(a),'w').write(s)

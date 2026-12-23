@@ -3,8 +3,9 @@ import os,sys,glob,re,json
 K=os.environ['KEEP']+'/CLEAR_1/'; root=sys.argv[1] if len(sys.argv)>1 else '.'
 src=lambda a:glob.glob('rebuild/src/compiled/*/*/*_%s.cpp'%a)[0]
 code=open(os.environ['KEEP']+'/TYPED_1/edit.py').read(); i=code.index('for a,s in OUT.items()'); argv=sys.argv; sys.argv=['x',root]; exec(code[:i]); K=os.environ['KEEP']+'/CLEAR_1/'
+HOLD='006daec0 00801570 008015b0'.split()   # their unit's 51-byte copy of the tree's clear differs from the size-form home and no landed row emits the same copy (main asked)
 LATER='0047c880 0047cae0 0056dfe0 00783d90 00783e20'.split()   # their _M_erase rows 0047c6a0 0056de50 00782fe0 need the tree's name first: E1_TYPED_1
-OUT={a:s for a,s in OUT.items() if BASIS[a][3]=='clear' and a not in LATER}
+OUT={a:s for a,s in OUT.items() if BASIS[a][3]=='clear' and a not in LATER+HOLD}
 t_=txt('00638e50'); leaf_=re.search(r'// Leaf: (\S+)',t_)[1]; why_='Two bodies over that callee: this lower one is the tree\'s, 0x00638E50 in a later unit the container\'s (EXTRA_RULES 2026-12-23, two units).'
 OUT['004ab570']=wrap('std::_Rb_tree::clear() -- STLport 4.6: when the tree holds nodes _M_erase 0x004A9CB0 on the root, then the header reset and the count zeroed')+'// Leaf: %s\n'%leaf_+wrap('Retail: Fable.exe (TLC, VC7.1) @ 0x004AB570, 51 bytes.')+wrap('Type: that of the landed callee 0x004A9CB0 (set<long>). '+why_+' STLport instances are in no PDB name set: descriptive_names.tsv.')+wrap('Was the generated name ?clear_004ab570@@YIXPAVCTCCarryable@@@Z.')+t_[t_.index('#define'):].rstrip('\n')+'\n'
 BASIS['004ab570']=(leaf_,'std','std::_Rb_tree','clear',why_,'004a9cb0')
@@ -21,6 +22,11 @@ OUT['0043027a']=wrap('std::_Rb_tree::clear() -- STLport 4.6: when the tree holds
 template void %s::clear();
 '''%TR_
 BASIS['0043027a']=(leaf_,'std','std::_Rb_tree','clear',why_,'0043020a')
+EMIT=dict(x.split(':') for x in '00674790:004304e0 0067b160:00678460 0067b2e0:00678460'.split()); PKD=['address\tsymbol\temitter']
+for s_,((a,h_),_) in json.load(open(os.environ['L']+'/emitters.json')).items():
+    if a in EMIT:
+        i_=OUT[a].index('#define'); OUT[a]=OUT[a][:i_]+'// Pick-any: %s -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the landed emitter 0x%s\'s copy; its home 0x%s is the size form (EXTRA_RULES 2026-12-18)\n'%(s_,EMIT[a].upper(),h_.upper())+OUT[a][i_:]; PKD.append('\t'.join((a,s_,EMIT[a])))
+open(K+'PKD.tsv','w').write('\n'.join(PKD)+'\n')
 for a,s in OUT.items(): open(root+'/'+src(a),'w').write(s)
 exec(code[code.index("f=src('007ae3d0')"):code.index('import json; json.dump')])
 B=[os.path.basename(f)[:8] for f in sorted(glob.glob(K+'B/*.cpp'))]

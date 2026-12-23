@@ -15,6 +15,7 @@
 // Shape: STLport `RegisteredSubChunkTypes.push_back(chunk)` inline: `this` advanced to the member, the placement copy
 //   under its null test and `add [ecx+4],8`, or the overflow call with the empty tag homed in the dead `chunk` slot.
 
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // only declared here: vector::_M_insert_overflow 0x00AA94E0
 #include "engine/CCountedPointer.h"
 
 

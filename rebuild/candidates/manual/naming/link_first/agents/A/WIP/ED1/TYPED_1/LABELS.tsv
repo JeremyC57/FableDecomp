@@ -35,3 +35,9 @@ address	name	evidence
 0047c6a0	std::_Rb_tree::_M_erase	descriptive (STLport instance): callers
 0056de50	std::_Rb_tree::_M_erase	descriptive (STLport instance): callers
 00782fe0	std::_Rb_tree::_M_erase	descriptive (STLport instance): callers
+00458a4f	CGlobalDef::~CGlobalDef	FableWin.pdb, Ego_r.pdb
+00458a33	CGlobalDef::`scalar_deleting_destructor'	FableWin.pdb, Ego_r.pdb
+00784180	CTCBoastingCrowdControl::`scalar_deleting_destructor'	FableWin.pdb
+006daec0	std::map::clear	descriptive (callee tree)
+00801570	std::map::clear	descriptive (callee tree)
+008015b0	std::map::clear	descriptive (callee tree)

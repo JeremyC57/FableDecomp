@@ -15,11 +15,14 @@
 //   `Active = false`.
 // Label correction: catalogued as `LTextTree_KillAllThings`; the body is CTCBoastingCrowdControl::Shutdown.
 #define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CTCBOASTINGCROWDCONTROL
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27   // the standalone copy as its home 0x004292C0
 #include "engine/CThing.h"
 #include "engine/CTCBoastingCrowdControl.h"
 

@@ -1,0 +1,26 @@
+address	module	name	manifest_name_now	manifest_module_now
+009e67c0	std	__push_heap	_Push_heap	_global
+009e7060	std	__pop_heap	__pop_heap	_global
+00a31380	std	__push_heap	_Push_heap	std
+00a31410	std	__push_heap	_Push_heap	_global
+00a32440	std	__adjust_heap	_Adjust_heap	_global
+00a32b50	std	__pop_heap	__pop_heap	_global
+00a338c0	std	sort_heap	_Sort_heap	std
+00a339a0	std	sort_heap	_Sort_heap	std
+00a34150	std	__insertion_sort	InsertionSort_KeyPayload13_00a34150	SGI
+00a35150	std	sort	Sort_SElement20_00a35150	_global
+00a586d0	std	__push_heap	_Push_heap	_global
+00a5aba0	std	sort	Sort_SElement4_00a5aba0	_global
+00a6b1e0	std	__push_heap	_Push_heap	std
+00a6b4f0	std	__adjust_heap	_Adjust_heap	_global
+00a6b950	std	__insertion_sort	InsertionSort_SElement8_00a6b950	_global
+00a6b990	std	sort_heap	SortHeap_00a6b990	_global
+00a6e7c0	std	__copy_backward	CopyBackward_PairCharStringValue10_00a6e7c0	_global
+00a6f0f0	std	__push_heap	_Push_heap	_global
+00a6fa20	std	__adjust_heap	AdjustHeap_string20_00a6fa20	SGI
+00a701d0	std	__pop_heap	__pop_heap	_global
+00a717a0	std	__insertion_sort	InsertionSort_SNamedRecord14_00a717a0	_global
+00a735a0	std	sort	Sort_SElement20_00a735a0	_global
+00a841f0	std	sort	Sort_SElement16_00a841f0	_global
+00a73770	CVectorMap<CCharString,C3DHelperPoint,CCompareString<C3DHelperPoint> >	Sort	Sort	CVectorMap<T_20_00a73770>
+00a73790	CVectorMap<CCharString,C3DDummyObject,CCompareString<C3DDummyObject> >	Sort	Sort	CVectorMap<T_00a73790>

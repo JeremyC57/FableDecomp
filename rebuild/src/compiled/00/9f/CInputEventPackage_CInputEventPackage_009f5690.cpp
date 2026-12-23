@@ -8,6 +8,7 @@
 //   (?GFGetTime@@YINXZ), vector<CInputEvent>::_M_insert_overflow 0x009F6AC0.
 // Layout (Ego_r.pdb CInputEventPackage with STLport's 12-byte vector): Events +0x00, TimeStamp +0x0c, CChecksum Checksum +0x10
 //   (four longs, zeroed by its inline ctor), C2DVector MousePos +0x20, JoystickPos +0x28.
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // only declared here: vector::_M_insert_overflow 0x009F6AC0
 #include "engine/CAFile.h"
 #define FABLE_RETAIL_CINPUTEVENT_COPY
 #include "engine/CInputEvent.h"

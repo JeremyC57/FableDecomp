@@ -19,6 +19,8 @@ w('self_symbols.tsv',[rep.get(l.split('\t')[0],l) for l in t]+[l for l in new if
 b=ls(K+'/NOHOME_BOOK.tsv'); b=b[1:] if b and b[0].startswith(('symbol','action')) else b
 w('nohome_copies.tsv',ls(R+'nohome_copies.tsv')+b)
 P
+# the landed emitters of PK_DEBT.tsv, compiled as land_check.sh does before step 5
+if [ -s $NR/PK_DEBT.tsv ]; then mkdir -p $X/l/debt; for a in $(awk -F'\t' 'NR>1 && $3!=""{print $3}' $NR/PK_DEBT.tsv | sort -u); do python3 -I tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py $(ls rebuild/src/compiled/${a:0:2}/${a:2:2}/*_$a.cpp) $X/l/debt/$a.obj $(python3 $KEEP/fl.py $a) > $X/l/debt/$a.log 2>&1 || echo "STOP debt emitter $a does not compile"; done; fi
 F=tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh; sed -n '/^plan() {/,/^}$/p' $F > $X/plan.sh; sed -n '/^# 5\. pk_all/,/^step 6/p' $F | sed '$d' > $X/step5.sh; [ $(wc -l < $X/step5.sh) -gt 60 ] || { echo "PKGATE $k STOP: step 5 not found in land_check.sh"; exit 1; }
 L0=$L; cd $V; export FABLE_ROOT=$V; export L=$X/l; owners=$(tail -n +2 $NR/OWNERS.tsv | cut -f1 | sort -u | tr '\n' ' '); rows=$(grep . $NR/ROWS.txt 2>/dev/null | tr '\n' ' ')
 ( LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; KT=$LC/kit; GATE_JOBS=2; ostop=""; step() { :; }; stop() { echo "STOP $*"; exit 1; }; . $X/plan.sh; . $X/step5.sh ) > $X/out.txt 2>&1; rc=$?
