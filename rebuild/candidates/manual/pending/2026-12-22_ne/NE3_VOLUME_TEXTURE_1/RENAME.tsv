@@ -1,0 +1,3 @@
+old	new	address	note
+?RemoveTexture@CRenderStatistics@@QAEXPAXM@Z	?WaitWhileResourceIsBusy@CRenderManagerCore@@QAEXPAUIDirect3DResource9@@M@Z	00a68060	the call / reference to 0x00A0AA70 (respell_batch)
+?CreateTexture@CVolumeTexture@@QAE_NABUC3DVectorI@@KKABVCPixelFormat@@JJ@Z	?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z	00a68250	the self (respell_batch)
