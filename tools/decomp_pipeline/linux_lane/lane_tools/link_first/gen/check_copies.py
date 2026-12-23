@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """check_copies.py --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <original objects> --objs <objs.txt of gen_reach.py> --alias <alias.rsp of
                    gen_data.py> --cut <folder of gen_cut.py> --link <folder of check_link.py on the finished objects> --libnames names.tsv [--loose <vendor .obj> ...]
-                   --dropped dropped.tsv --out <folder> [--jobs N]
+                   --dropped dropped.tsv --out <folder> [--sites <list with the columns caller, call_site, name_bound, retail_address>] [--jobs N]
 Does a copy of a function that differs from retail run in the build? Rows bring copies of other functions along (inline copies, stand-in bodies). This reads
 the finished objects and follows every use, for the whole link. Four lists, names, addresses and sizes only:
   private.tsv   reached code that uses a function private to its object (gen_cut.py: the copies of a name without a home differ). `differs`: the copy lacks retail's
@@ -15,11 +15,13 @@ the finished objects and follows every use, for the whole link. Four lists, name
                 compared: a use that is settled here and wrong there is an error too
   tables.tsv    class tables that something reaches and that are not retail's: the first slot that differs, copy against retail
   startup.tsv   start-up functions of the objects that are none of retail's table: is the pointer cut, and does the function still lead to a private copy
+  sites.tsv     (--sites) the verdict of list 2 for each place of the given list, settled ones too; `not read`: the place is in no proven code of the link
 Exit 1 on an error."""
 import argparse
 import collections
 import multiprocessing as mp
 import os
+import re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_reach
@@ -120,8 +122,9 @@ def taken(o, x, t):
 
 
 def callers(o):
-    """(counts, [(object, place, kind, use, name, retail address, verdict, why)]) of one original object"""
+    """(counts, [(object, place, kind, use, name, retail address, verdict, why)], [verdicts of the given sites]) of one original object"""
     ob, n, out = L.Obj(open(f'{G["objdir"]}/{o}.obj', "rb").read()), collections.Counter(), []
+    G["seen_sites"] = []
     got, rel = U.places(o, ob)
     done = set()
     fin = {s[0] for s in L.Obj(open(G["path"][o], "rb").read()).syms.values() if s[1] > 0 and s[4]} if o in G["path"] else set()
@@ -159,6 +162,8 @@ def callers(o):
                 else:
                     v = "fault", "the definition in " + (o if x in G["private"] else G["defined"].get(x) or G["defined"].get(G["alias"].get(x), "?"))
                 n[v if v[0] != "fault" else ("fault", "")] += 1
+                if va + ra - off in G["sites"]:
+                    G["seen_sites"].append((va + ra - off, o, kind, x, r) + v)
                 if v[0] != "settled" or "leaves out" in v[1]:
                     out.append((o, nm, kind, "%08x" % (va + ra - off), x, r) + v)
     at = {x[1] for ps in got.values() for x in ps if x[4] is None}
@@ -167,7 +172,7 @@ def callers(o):
             n[("funclet row", "placed by its object" if int(r, 16) in at else "not placed")] += 1
             if int(r, 16) not in at:
                 out.append((o, "", "funclet", r, "", "", "not placed", "no table of the object leads to this funclet row, so its uses are not in this list"))
-    return n, out
+    return n, out, G["seen_sites"]
 
 
 def start(p):
@@ -184,6 +189,7 @@ def main(argv=None):
     for x in ("exe", "root", "rows", "self", "objdir", "objs", "alias", "cut", "link", "libnames", "dropped", "out"):
         ap.add_argument("--" + x, required=True)
     ap.add_argument("--loose", action="append", default=[])
+    ap.add_argument("--sites")
     ap.add_argument("--jobs", type=int, default=2)
     a = ap.parse_args(argv)
     os.makedirs(a.out, exist_ok=True)
@@ -236,12 +242,18 @@ def main(argv=None):
     print(f"   names {len({k[1] for k in P})} of {len(G['private'])} private names; uses from " + "; ".join(f"{k} {sum(c.values())} (" + ", ".join(f"{x} {y}" for x, y in c.most_common()) + ")" for k, c in sorted(kinds.items())))
     # 2. callers
     n, out = collections.Counter(), []
+    asked = [l.split("\t") for l in open(a.sites, encoding="utf-8").read().splitlines()] if a.sites else [[]]
+    col, sites = {x: i for i, x in enumerate(asked[0])}, collections.defaultdict(list)
+    site = lambda q: int(q[col["call_site"]][:8], 16) if re.match(r"[0-9a-f]{8}", q[col["call_site"]]) else 0
+    G["sites"] = {site(q) for q in asked[1:]} - {0}
     drop = {q[0] for q in tsv(a.dropped) if q[4] == "left out"}
     objs = [o for o in L.link_set(L.read_rows(a.rows), a.objdir, G["self"])[0] if o not in drop]
     with ctx.Pool(a.jobs) as p:
-        for c, r in p.imap(callers, objs, chunksize=200):
+        for c, r, w in p.imap(callers, objs, chunksize=200):
             n += c
             out += r
+            for x in w:
+                sites[x[0]].append(x[1:])
     wrong = {(q[0], q[2]): q for q in tsv(f"{a.link}/wrong.tsv") if q[3] in ("row", "other code", "private") and q[4] in ("other", "no_row")}
     mine, out = {(x[0], x[3]) for x in out}, [x for x in out if x[6] != "settled"]
     against = [q for k, q in sorted(wrong.items()) if k not in mine]
@@ -257,6 +269,19 @@ def main(argv=None):
     print("2. rows without a name of their own (funclets): " + (", ".join(f"{x} {y}" for x, y in thin.items()) or "none"))
     print(f"   uses of functions in proven code {sum(n.values())}: " + ", ".join(f"{x[1] or 'fault'} {k}" for x, k in n.most_common()) +
           f"; faults {len(faults)}, of them wrong in the finished link {sum((x[0], x[3]) in wrong for x in faults)}; settled here and wrong there {len(against)}")
+    if a.sites:
+        k, home = collections.Counter(), {r: o for o, rs in G["covers"].items() for r in rs}
+        with open(f"{a.out}/sites.tsv", "w", encoding="utf-8") as f:
+            f.write("caller\tcall_site\tname_bound\tretail_address\tclass\tresult\twhy\tobject\tfinal_link\n")
+            for q in asked[1:]:
+                xs = [x for x in sites.get(site(q), ()) if x[3] == q[col["retail_address"]]]
+                xs = [x for x in xs if x[0] == home.get(q[col["caller"]])] or xs
+                x = next((x for x in xs if x[4] != "settled"), xs[0] if xs else None)
+                c = q[col["class"]] if "class" in col else ""
+                w = wrong.get((x[0], q[col["call_site"]][:8]), [""] * 7)[6] if x else ""
+                k[(c, "not read" if not x else x[4] if x[4] != "settled" or not w else "settled, but wrong in the finished link")] += 1
+                f.write("\t".join((q[col["caller"]], q[col["call_site"]], q[col["name_bound"]], q[col["retail_address"]], c, *((x[4], x[5], x[0]) if x else ("not read", "", "")), w)) + "\n")
+        print(f"   given places {len(asked) - 1}: " + ", ".join(f"{x} {r} {m}".strip() for (x, r), m in sorted(k.items())))
     # 3. class tables
     T, k = [q for q in tsv(f"{a.link}/tables.tsv") if q[3] == "yes" and q[4] not in ("right", "written from the exe")], collections.Counter()
     where = {os.path.basename(p)[:-4]: p for p in paths}

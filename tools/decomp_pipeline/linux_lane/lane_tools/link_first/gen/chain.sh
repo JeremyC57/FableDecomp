@@ -10,6 +10,7 @@
 #   FROM      name of a step as printed: leaves out the steps before it, to go on after a repair
 #   BEFORE, TABLES  lists of names and tables that were open before: then open_report.py runs. REPORT  its further arguments (--kits, --inflight, --claims, --known), paths without spaces
 #   EXE       folder outside every git tree for the exe (chain.sh exe); FORCE=/FORCE and PARTIAL=--partial for a link of some objects
+#   SITES     list of places (WRONG_BODY.tsv) for which check_copies.py states the verdict
 # `exe` links the exe from an existing $OUT and checks it: gen_exe.py, check_link.py on the sorted objects, link.exe, check_exe.py; `exetests` runs test_exe.py on it.
 # `tests` runs the test programs on an existing $OUT, one after the other.
 set -u -o pipefail
@@ -44,17 +45,19 @@ PDB2=(--pdb "$PDBDIR/Ego_r.pdb" --pdb "$PDBDIR/FableWin.pdb"); PDBX=("${PDB2[@]}
 CHECK=(--exe "$FABLE_EXE" --root "$R" --uses "$O/uses.tsv" --unresolved "$UNRES" "${COFF[@]}" --rows "$LP/rows.tsv" --libs "$O/libs/imports.rsp"
        --lib "$FABLE_VS2003_LIB/oldnames.lib" --lib "$UUID")
 LAY=(--exe "$FABLE_EXE" --root "$R" --alias "$O/alias" --open "$O/link/open.tsv" --vendor "$O/vendor" --vendor "$O/strmbase" --source libogg-1.1.1 --source libvorbis-1.0.1
-     --lib "$DXLIB/dinput8.lib" --lib "$DXLIB/dxguid.lib" --lib "$DXLIB/strmiids.lib")
+     --lib "$DXLIB/dinput8.lib" --lib "$DXLIB/dxguid.lib" --lib "$DXLIB/strmiids.lib" --lib "$UUID")
 export FABLE_VENDOR_OBJ=$O/vendor/cache
 loose
 if [ "${1:-}" = exe ] || [ "${1:-}" = exetests ]; then
   E=${EXE:?}; mkdir -p "$E"; E=$(cd "$E" && pwd)
   CE=(--built "$E/build.exe" --map "$E/build.map" "${SRC[@]}" "${OBJ[@]}" --objs "$E/objs_sorted.txt" ${PARTIAL:-})
-  if [ "$1" = exetests ]; then py test_exe --work "$E/test" "${CE[@]}"; echo "TESTS ${BAD:-OK}"; exit; fi
+  if [ "$1" = exetests ]; then py test_exe --work "$E/test" "${CE[@]}"
+    py test_lists --work "$E/test" --data "$O/data" --built "$E/build.exe" --map "$E/build.map" --cut "$O/cut" "${FADDR[@]/#$O\/reach\/objs.txt/$E/objs_sorted.txt}"; echo "TESTS ${BAD:-OK}"; exit; fi
   py gen_exe "${SRC[@]}" "${OBJ[@]}" --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --libs "$O/libs/imports.rsp" --lib "$FABLE_VS2003_LIB/oldnames.lib" --lib "$UUID" ${LOOSE[@]+"${LOOSE[@]}"} --out "$E"
   LABEL="check_link of the sorted objects" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$E/objs_sorted.txt" --alias "$O/data/alias.rsp" --reach "$O/reach" --out "$E/link"
   TAIL=60 LABEL="link.exe" py run_link "$LINKEXE" "$E/exe.rsp" "$E/link.log" ${FORCE:-}
   py check_exe "${CE[@]}" --out "$E/check"
+  py exe_size --built "$E/build.exe" --map "$E/build.map" --cut "$O/cut" "${FADDR[@]/#$O\/reach\/objs.txt/$E/objs_sorted.txt}" --out "$E/size.tsv"
   echo "CHAIN ${BAD:-OK}"; exit
 fi
 if [ "${1:-}" = tests ]; then
@@ -75,6 +78,7 @@ if [ "${1:-}" = tests ]; then
   py test_private_names --work "$W/tp" --exe "$FABLE_EXE" --root "$R" --link "$LINKEXE" "${NAMES[@]}" "${PDBX[@]}"
   py test_open_report
   py test_addresses "${FADDR[@]}"
+  py test_lists --work "$W/tli" --data "$O/data" "${FADDR[@]}"
   py test_copies --work "$W/tcopies" "${COPIES[@]}"
   echo "TESTS ${BAD:-OK}"; [ -z "${BAD:-}" ]; exit
 fi
@@ -110,5 +114,6 @@ if [ -n "${BEFORE:-}" ]; then
     --uses "$O/uses.tsv" --root "$R" ${REPORT:-} --out "$O/report"
 fi
 py find_addresses "${FADDR[@]}" --out "$O/plain_addresses.tsv"
-LABEL="check_copies, four lists" py check_copies "${COPIES[@]}" --out "$O/copies"
+py gap_words --data "$O/data" "${FADDR[@]}" --out "$O/gap_words.tsv"
+LABEL="check_copies, four lists" py check_copies "${COPIES[@]}" ${SITES:+--sites "$SITES"} --out "$O/copies"
 echo "CHAIN ${BAD:-OK}"; [ -z "${BAD:-}" ]
