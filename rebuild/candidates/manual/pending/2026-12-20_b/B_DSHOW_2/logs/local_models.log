@@ -1,0 +1,6 @@
+REVIEW rebuild/src/compiled/00/ca/CBaseFilter_QueryFilterInfo_00ca77f0.cpp IFilterGraph 
+REVIEW rebuild/src/compiled/00/ca/CBaseFilter_QueryFilterInfo_00ca77f0.cpp _FilterInfo 
+REVIEW rebuild/src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca6370.cpp IDispatch 
+REVIEW rebuild/src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca6370.cpp IMediaPosition 
+REVIEW rebuild/src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca6370.cpp IMediaSeeking 
+LOCAL_MODELS B_DSHOW_2 66 row sources, 5 new models, OK

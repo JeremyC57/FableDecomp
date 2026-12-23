@@ -1,0 +1,11 @@
+symbol	address	reason
+?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z	00ca6a30	the function itself; the other addresses are its EH unwind funclet rows
+?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z	01216ad0	EH unwind funclet row that only includes the source of 0x00CA6A30: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?GetOrCreateStateGroup@CAudioHost_00ca6a30@@QAEPAUCAIStateGroup_00ca6a30@@J@Z; it makes no binding at its own address
+?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z	01216ad8	EH unwind funclet row that only includes the source of 0x00CA6A30: its self is the name of the function it is graded in, as at HEAD, where both rows carry ?GetOrCreateStateGroup@CAudioHost_00ca6a30@@QAEPAUCAIStateGroup_00ca6a30@@J@Z; it makes no binding at its own address
+??1CEnumPins@@UAE@XZ	00ca7a20	the function itself; the other addresses are its EH unwind funclet rows
+??1CEnumPins@@UAE@XZ	01216c00	EH unwind funclet row that only includes the source of 0x00CA7A20: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??1CTCGraphicAppearanceAnimatedMesh_00ca7a20@@QAE@XZ; it makes no binding at its own address
+??1CBaseFilter@@UAE@XZ	00caaac0	the function itself; the other addresses are its EH unwind funclet rows
+??1CBaseFilter@@UAE@XZ	01216e60	EH unwind funclet row that only includes the source of 0x00CAAAC0: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??1CJoystickDX@@UAE@XZ; it makes no binding at its own address
+??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z	00cabe00	the function itself; the other addresses are its EH unwind funclet rows
+??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z	01217020	EH unwind funclet row that only includes the source of 0x00CABE00: its self is the name of the function it is graded in, as at HEAD, where both rows carry ??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z; it makes no binding at its own address
+?Receive@CRendererInputPin@@UAGJPAUIMediaSample@@@Z	00ca7210	the function itself, which had no self line; the other addresses, 0x01216B80 and 0x01216B88, are its EH unwind funclet rows and carry this name at HEAD
