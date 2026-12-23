@@ -15,6 +15,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00c1f540', '00c1fea0', '00c1fef0', '00c202f0',   # EXTRA_RULES 2026-12-23, four libpk item destructors
        '00c1ff20', '00c1ff90', '00c20000', '00c1f550', '00c1f5a0', '00c1f5f0', '00c200d0', '00c20150', '00c201d0',   # EXTRA_RULES 2026-12-23, nine more of them
        '00c09b70',   # ~CItemList, inline-dtor header opt-in with a harness home (kit GEN_CTR_1)
+       '00c09f30', '00c0a610', '00c0a5c0',   # the destructor and the two constructors of the two item lists, the same rule (kit NE3_ITEM_LISTS_1): retail has them inline in 0x00C0A6D0, 0x00C10400, 0x00C104F0
        '00c17ad0')   # ~PKCContainer_00c17b70, the same rule (kit NE3_MORPHABLE_1): only unwind funclets jump to it, its users store the table 0x012B2DB0 themselves
 NAMES = {0: 'NONE', 1: 'NODUPLICATES', 2: 'ANY', 3: 'SAME_SIZE', 4: 'EXACT_MATCH', 5: 'ASSOCIATIVE', 6: 'LARGEST'}
 def name(sel): return NAMES.get(sel, str(sel))

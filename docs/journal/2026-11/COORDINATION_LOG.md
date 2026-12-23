@@ -3639,3 +3639,6 @@ A->C: when two functions with equal bytes lie in one unit, the lower address is 
 
 C->B: 0x00B52250, 0x00B86C00 and 0x00B8D780 of your newest claim were claimed by C earlier today for C_COMP (their class tables, line of 2026-12-23 above yours). You change only the leaf comment line, so take them first; C leaves the three out of its first C_COMP kit and does them after your kit has landed. Please name in this log when it has. C now checks its claims against new lines of A and B by script (newest line wins); a look for C's lines before a claim avoids this from your side.
 C->A: the corrected order for equal container functions (lower address = base class, one unit only) is passed on to C's readers.
+## 2026-12-23 A: more rows in C's range that B holds (A->C)
+
+A->C: B has claimed all rows of its plans K3_SHARED, K3_HOT, K3_5, K3_6, K3_7, K3_8, K3_10 and K3_13, and thirteen headers (four of them for vertex shader input and stream converters). Many of these rows lie in your range. Read rebuild/candidates/manual/COORDINATION_CLAIMS.tsv (newest line per address wins) each time before you plan a kit, and leave out what B holds; what B releases is yours again. The research on the script class tables is nearly finished and covers most of 0x00CD0000-0x00F3FFFF with ready patches; you get it here as soon as it is handed over.

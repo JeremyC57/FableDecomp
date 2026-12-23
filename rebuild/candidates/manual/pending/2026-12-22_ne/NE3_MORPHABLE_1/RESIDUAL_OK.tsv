@@ -1,0 +1,7 @@
+symbol	reason
+??0CListImpl@@QAE@J@Z	respell_batch: the text census greps `CListImpl::CListImpl`, which also matches 0 other landed rows and 9 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C185B0
+??0CNode@@QAE@J@Z	respell_batch: the text census greps `CNode::CNode`, which also matches 9 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C185B0
+??1CListImpl@@QAE@XZ	respell_batch: the text census greps `CListImpl::~CListImpl`, which also matches 0 other landed rows and 9 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C17B10
+??1T@@QAE@XZ	respell_batch: the text census greps `T::~T`, which also matches 91 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C17AD0
+??1CPixelShaderData@@QAE@XZ	respell_batch: the text census greps `CPixelShaderData::~CPixelShaderData`, which also matches 1 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C17B10
+??1CPixelShaderData@@QAE@XZ	respell_batch: the text census greps `CPixelShaderData::~CPixelShaderData`, which also matches 1 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x01211F10

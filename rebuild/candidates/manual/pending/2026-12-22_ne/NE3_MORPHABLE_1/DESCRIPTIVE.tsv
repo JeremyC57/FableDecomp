@@ -1,0 +1,6 @@
+action	address	symbol	basis	note
+add	00c17ad0	??1PKCContainer_00c17b70@@UAE@XZ	style	libpk, no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d (NE4 2026-12-23); empty destructor of the container interface: stores table 0x012B2DB0 (_purecall in slots 0 to 13)
+add	00c17af0	??_GPKCContainer_00c17b70@@UAEPAXI@Z	style	libpk, no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d (NE4 2026-12-23); slot 14 of table 0x012B2DB0: stores that table, then operator delete
+add	00c17b10	??1PKCTRMorphable@@UAE@XZ	style	libpk, no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d (NE4 2026-12-23); deletes the container held at +4; stores table 0x012B2DEC, whose 14 other slots are landed as PKCTRMorphable
+add	00c185b0	??0PKCTRMorphable@@QAE@J@Z	style	libpk, no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d (NE4 2026-12-23); makes the container held at +4 (tree or array); stores table 0x012B2DEC and logs as .\PKCTRMorphable.cpp
+add	00c18a20	??_GPKCTRMorphable@@UAEPAXI@Z	style	libpk, no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d (NE4 2026-12-23); slot 14 of table 0x012B2DEC: calls 0x00C17B10, then operator delete

@@ -1,0 +1,10 @@
+address	from	to
+00c17b10	split_unknown	agree_descriptive
+00c185b0	split_unknown	agree_descriptive
+00c18a20	agree_unverified	agree_descriptive
+012b2dec	split_fixable	agree_descriptive
+01211f10	agree_unverified	agree_std
+01211ffb	standin	agree_std
+01212003	standin	agree_std
+0121200e	standin	agree_std
+01212019	standin	agree_std
