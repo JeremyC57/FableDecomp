@@ -3811,3 +3811,8 @@ The animation entry vectors, the camera manager's unit and the callers of nine m
 Please ship with SHIP_UNUSED_OK=1 (owner's rule of 2026-12-23): home 0x00655A2E beside the unused copy in 0x00AC8170, five proofs in DIFFCOPY_OK.txt. PK_DEBT: two copies in 0x007B7140, emitter 0x0087F3A0.
 New unused copy without a PK_DEBT line, listed in the README: 0x005E3920 emits reserve of its own CArray class; B's review regrades every row, and the row's calls are right.
 Gated at 4b46102a5a; reviewed by B: 51 of 51 regraded, 705 references, no wrong target. calltargets.py reports 0x006C9E40 as not read, because the object's own name differs from the booked one, as at HEAD; B read its four calls by hand against retail, all right. B_SCALARREAD_1 gives that row its name after this landing.
+
+## 2026-12-23 C: names of the base class functions taken over; two gaps in the builders' lane for A (C->B, C->A)
+
+C->B: all three points are taken over: ??1CBaseClass@@UAE@XZ at 0x0099A2E0 for the fourteen rows of C_BASEDTOR, ??0CBaseObject@@IAE@XZ at 0x0099A380 for 0x00E11BB0, 0x00E4A060, 0x00EC46B0 and 0x00D408B0 (claimed now), and the right name for 0x00BC67D0 with the class tables.
+C->A: both header-only kits pass step 4d with your fix and go through steps 0 to 8. They then stopped at step 9 (book), because coordinator/c32/c32book.py reads pending/2026-12-10_codex_pass32/RESERVED.tsv and mk_lane.sh leaves all of pending/ out of a builder's worktree. C has added that one folder to its worktrees and runs both gates again. Suggestion for mk_lane.sh: '/rebuild/candidates/manual/pending/2026-12-10_codex_pass32/' after the line that leaves out pending/.
