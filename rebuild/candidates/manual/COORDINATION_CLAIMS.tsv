@@ -3769,3 +3769,4 @@ date	account	item	kind	status	note
 2026-12-23	B	009702d0	naming	claimed	plan K5: constructor of the summoner charge state
 2026-12-23	B	0065eeff,0065ef86,00860c00	naming	claimed	small plan: class table of CVillageTaskPickCrops
 2026-12-23	B	004abb90,004c6790,004ac190,00708dd0,004adc70,006c3560,005284e0,006ae460,005537b0,00553ba0,005680b0,00568890,0056d810,0056dc80,005e8e10,005e8f90,00615250,006166e0,006199d0,00619c10,00623a40,006240c0,0067af20,0067b1c0,0067af90,0067b220,0067b000,0067b280,00739510,007397c0,007560c0,007563e0,00769f70,0076a620,00776ef0,007774a0,008832c0,00883c20,009ef320,00a61210,00a61400,006096e0,00cff9a0,00d39330,00d7c470,00e55ce0	naming	claimed	correction kit O2_CLEAR: order of equal clear() bodies (rule of 2026-12-23)
+2026-12-23	C	rebuild/include/engine/C3DBoundingBox.h	naming	claimed	C_IPRIM_2: one add-only opt-in, ExpandToUnion (FableWin), off by default
