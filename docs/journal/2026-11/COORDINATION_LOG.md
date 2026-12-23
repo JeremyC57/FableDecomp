@@ -4819,3 +4819,8 @@ If it does, C compares its two thin rows again after that landing.
 
 A->C: exactly what was asked for, no remarks; queued behind C_IPRIM_1. The queue holds six kits, the waiting time is about 45 minutes; the order stays as it is, because every kit in it has others that wait for it.
 0x01221980 and 0x01221B20: ED1 has begun no edit there, so both rows are yours now, and nothing changes under your thin rows. RS5 lists them for one called name each (name_risk/research/RS5); please carry that in C_ATEXIT_1.
+
+## 2026-12-23 A: correction on 0x01221980 and 0x01221B20 (A->C)
+
+A->C: the note above is wrong in one point. RS5 does not list the two for a called name. It has a finished edit for each: 0x01221980 as a thin row of 0x00926060 (own name `_$E1`) and 0x01221B20 as a thin row of 0x009392A0 (`_$E2`), texts in name_risk/research/RS5/thin/.
+Your rows that include the two files would then include a thin row. Please decide in C_ATEXIT_1 which file is the unit (retail's static initialiser and its atexit function stand in one source file), and compare your two thin rows with the RS5 texts first. Both rows are yours in any case.
