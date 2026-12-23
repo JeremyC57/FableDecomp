@@ -1,16 +1,11 @@
-// Leaf: ?GetIntMember_00c325e0@T@@QAEHXZ
-// Name: GetIntMember_00c325e0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Member getter at this+0xc. __fastcall this=ecx. pack(1) keeps the field at
-// the retail byte offset (natural alignment would shift an odd one).
-#pragma pack(push,1)
-struct T {
-    char pad[0xc];
-    int field;
-    int GetIntMember_00c325e0();
-};
-#pragma pack(pop)
-int T::GetIntMember_00c325e0() { return this->field; }
+// PKCTRArray::GetCount() -- the number of items
+// Leaf: ?GetCount@PKCTRArray@@UAEJXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C325E0, 4 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. slot 10 of the table 0x012B4E80, that of libpk/PKCTRArray.h (its functions log as ".\\PKCTRArray.cpp").
+// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as a generated link-only stand-in (GetIntMember_00c325e0).
+#include "libpk/PKCTRArray.h"
+
+long PKCTRArray::GetCount()
+{
+    return Count;
+}

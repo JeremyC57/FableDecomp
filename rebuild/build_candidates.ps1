@@ -47039,10 +47039,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c32b80'
-        Module = 'CVtable_012b4e80'
+        Module = 'PKCTRArray'
         Source = '00/c3/CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonExistant_00c32b80.cpp'
         TestSource = '00/c3/CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonExistant_00c32b80_test.cpp'
-        PassPattern = 'PROFILE_CAPTURE_OK'
+        PassPattern = 'PASS_00c32b80'
     }
     [pscustomobject]@{
         Address = '00c59860'
@@ -82363,9 +82363,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c32f10'
-        Module = 'CVtable_012b4e80'
+        Module = 'PKCTRArray'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c32f10'
     }
     [pscustomobject]@{
@@ -106698,28 +106699,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c18a40'
-        Module = '_gapscan'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/gapscan_sub00c18a40_00c18a40.cpp'
         TestSource = '00/c1/gapscan_sub00c18a40_00c18a40_test.cpp'
         PassPattern = 'PASS_00c18a40'
     }
     [pscustomobject]@{
         Address = '00c18a50'
-        Module = '_gapscan'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/gapscan_sub00c18a50_00c18a50.cpp'
         TestSource = '00/c1/gapscan_sub00c18a50_00c18a50_test.cpp'
         PassPattern = 'PASS_00c18a50'
     }
     [pscustomobject]@{
         Address = '00c18a60'
-        Module = '_gapscan'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/gapscan_sub00c18a60_00c18a60.cpp'
         TestSource = '00/c1/gapscan_sub00c18a60_00c18a60_test.cpp'
         PassPattern = 'PASS_00c18a60'
     }
     [pscustomobject]@{
         Address = '00c18a70'
-        Module = '_gapscan'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/gapscan_sub00c18a70_00c18a70.cpp'
         TestSource = '00/c1/gapscan_sub00c18a70_00c18a70_test.cpp'
         PassPattern = 'PASS_00c18a70'
@@ -107188,28 +107189,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c32130'
-        Module = '_gapscan'
+        Module = 'PKCTRArray'
         Source = '00/c3/gapscan_sub00c32130_00c32130.cpp'
         TestSource = '00/c3/gapscan_sub00c32130_00c32130_test.cpp'
         PassPattern = 'PASS_00c32130'
     }
     [pscustomobject]@{
         Address = '00c32140'
-        Module = '_gapscan'
+        Module = 'PKCTRArray'
         Source = '00/c3/gapscan_sub00c32140_00c32140.cpp'
         TestSource = '00/c3/gapscan_sub00c32140_00c32140_test.cpp'
         PassPattern = 'PASS_00c32140'
     }
     [pscustomobject]@{
         Address = '00c32150'
-        Module = '_gapscan'
+        Module = 'PKCTRArray'
         Source = '00/c3/gapscan_sub00c32150_00c32150.cpp'
         TestSource = '00/c3/gapscan_sub00c32150_00c32150_test.cpp'
         PassPattern = 'PASS_00c32150'
     }
     [pscustomobject]@{
         Address = '00c325e0'
-        Module = '_gapscan'
+        Module = 'PKCTRArray'
         Source = '00/c3/gapscan_sub00c325e0_00c325e0.cpp'
         TestSource = '00/c3/gapscan_sub00c325e0_00c325e0_test.cpp'
         PassPattern = 'PASS_00c325e0'
@@ -185810,7 +185811,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c32ba0'
-        Module = 'CVtable_012b4e80'
+        Module = 'PKCTRArray'
         Source = '00/c3/CActionParamString_CActionParamString_00c32ba0.cpp'
         TestSource = '00/c3/CActionParamString_CActionParamString_00c32ba0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -194514,7 +194515,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c32bf0'
-        Module = '_unattributed'
+        Module = 'PKCTRArray'
         Source = '00/c3/unattributed_CResourceArray00c32bf0dtor_00c32bf0.cpp'
         TestSource = '00/c3/unattributed_CResourceArray00c32bf0dtor_00c32bf0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -195622,7 +195623,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c190f0'
-        Module = 'CVtable_012b2f0c'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/CVtable012b2f0c_GetItemByIndex_00c190f0.cpp'
         TestSource = '00/c1/CVtable012b2f0c_GetItemByIndex_00c190f0_test.cpp'
         PassPattern = '00c190f0_TEST PASS'
@@ -196687,7 +196688,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c194f0'
-        Module = 'PKCTRRedblackTree_00c18b20'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/PKCTRRedblackTree00c18b20_PKCTRRedblackTree00c18b20_00c194f0.cpp'
         TestSource = '00/c1/PKCTRRedblackTree00c18b20_PKCTRRedblackTree00c18b20_00c194f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -287568,7 +287569,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c18b20'
-        Module = 'PKCTRRedblackTree_00c18b20'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/PKCTRRedblackTree00c18b20_InsertFixup_00c18b20.cpp'
         TestSource = '00/c1/PKCTRRedblackTree00c18b20_InsertFixup_00c18b20_test.cpp'
         PassPattern = '00c18b20_TEST PASS'
@@ -305492,35 +305493,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c18a80'
-        Module = 'PKCTRRedblackTree_00c18a80'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/PKCTRRedblackTree00c18a80_RotateLeft_00c18a80.cpp'
         TestSource = '00/c1/PKCTRRedblackTree00c18a80_RotateLeft_00c18a80_test.cpp'
         PassPattern = '00c18a80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c18ad0'
-        Module = 'PKCTRRedblackTree_00c18ad0'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/PKCTRRedblackTree00c18ad0_RotateRight_00c18ad0.cpp'
         TestSource = '00/c1/PKCTRRedblackTree00c18ad0_RotateRight_00c18ad0_test.cpp'
         PassPattern = '00c18ad0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c18d50'
-        Module = 'PKCTRRedblackTree_00c18d50'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/PKCTRRedblackTree00c18d50_VisitInOrder_00c18d50.cpp'
         TestSource = '00/c1/PKCTRRedblackTree00c18d50_VisitInOrder_00c18d50_test.cpp'
         PassPattern = '00c18d50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c18d90'
-        Module = 'PKCTRRedblackTree_00c18d90'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/PKCTRRedblackTree00c18d90_FindNth_00c18d90.cpp'
         TestSource = '00/c1/PKCTRRedblackTree00c18d90_FindNth_00c18d90_test.cpp'
         PassPattern = '00c18d90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c18df0'
-        Module = 'PKCTRRedblackTree_00c18df0'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/PKCTRRedblackTree00c18df0_CountNodes_00c18df0.cpp'
         TestSource = '00/c1/PKCTRRedblackTree00c18df0_CountNodes_00c18df0_test.cpp'
         PassPattern = '00c18df0_TEST PASS'
@@ -349145,42 +349146,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19010'
-        Module = 'PKCTRRedblackTree_00c18b20'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/PKCTRRedblackTree00c18b20_FindByKey_00c19010.cpp'
         TestSource = '00/c1/PKCTRRedblackTree00c18b20_FindByKey_00c19010_test.cpp'
         PassPattern = '00c19010_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c19080'
-        Module = 'PKCTRRedblackTree_00c18b20'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/PKCTRRedblackTree00c18b20_Find_00c19080.cpp'
         TestSource = '00/c1/PKCTRRedblackTree00c18b20_Find_00c19080_test.cpp'
         PassPattern = '00c19080_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c19110'
-        Module = 'PKCTRRedblackTree_00c18d50'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/PKCTRRedblackTree00c18d50_ForEach_00c19110.cpp'
         TestSource = '00/c1/PKCTRRedblackTree00c18d50_ForEach_00c19110_test.cpp'
         PassPattern = '00c19110_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c19130'
-        Module = 'PKCTRRedblackTree_00c18df0'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/PKCTRRedblackTree00c18df0_GetCount_00c19130.cpp'
         TestSource = '00/c1/PKCTRRedblackTree00c18df0_GetCount_00c19130_test.cpp'
         PassPattern = '00c19130_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c19150'
-        Module = 'PKCTRRedblackTree_00c18b20'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/PKCTRRedblackTree00c18b20_GetFirst_00c19150.cpp'
         TestSource = '00/c1/PKCTRRedblackTree00c18b20_GetFirst_00c19150_test.cpp'
         PassPattern = '00c19150_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c19180'
-        Module = 'PKCTRRedblackTree_00c18b20'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/PKCTRRedblackTree00c18b20_GetLast_00c19180.cpp'
         TestSource = '00/c1/PKCTRRedblackTree00c18b20_GetLast_00c19180_test.cpp'
         PassPattern = '00c19180_TEST PASS'

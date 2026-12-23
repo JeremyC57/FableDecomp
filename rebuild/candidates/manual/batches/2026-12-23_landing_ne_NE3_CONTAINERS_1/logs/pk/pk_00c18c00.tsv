@@ -1,0 +1,4 @@
+# leaf ?DeleteFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z  source_a=yes  
+EQ	EQ	00c18a80	a,a2,b,c	strong	73	73	y	y	?RotateLeft@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+EQ	EQ	00c18ad0	a,a2,b,c	strong	75	75	y	y	?RotateRight@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+EQ	EQ	00c18b20	b,c	strong	223	223	n	n	?InsertFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z

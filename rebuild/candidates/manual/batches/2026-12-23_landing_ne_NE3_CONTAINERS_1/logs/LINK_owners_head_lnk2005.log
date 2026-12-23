@@ -1,0 +1,2 @@
+012120d8.obj : error LNK2005: "public: __thiscall PKCTRRedblackTree_00c18b20::PKCTRRedblackTree_00c18b20(struct PKCTRAllocator_00c18b20 *)" (??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z) already defined in 00c194f0.obj
+012120e0.obj : error LNK2005: "public: __thiscall PKCTRRedblackTree_00c18b20::PKCTRRedblackTree_00c18b20(struct PKCTRAllocator_00c18b20 *)" (??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z) already defined in 00c194f0.obj

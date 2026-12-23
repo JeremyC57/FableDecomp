@@ -1,50 +1,31 @@
-// CResourceArray_00c32bf0::~CResourceArray_00c32bf0() -- EH-framed destructor (vtable 0x012B4E80 over the base 0x012B2DB0): a non-zero count at +0xc logs `.\\PKCTRArray.cpp(59) : Error: this array collection still has items in it!` through a stack string (in its own block, state 1 over the base state 0; chained `__fastcall` builders, optional sink @ 0x0143BB2C, release @ 0x00C0BA40) and lands an empty trace temporary on a dead frame byte (@ 0x00C16750); the block at +4 is freed (`operator delete`) and nulled; the inlined base destructor stores its vtable
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C32BF0, oracle length 223 bytes. Built under /EHsc.
-// Retail bytes:  ... mov dword ptr [esi],012B4E80h ; mov eax,[esi+0Ch] ; test eax,eax ; mov dword ptr [esp+18h],0 ; je free ; mov eax,[g_pchNil] ; mov [esp+8],eax ; mov edx,offset file ; lea ecx,[esp+8] ; mov byte ptr [esp+18h],1 ; call Append ; ... AppendNumber(3Bh) ... ; mov eax,[g_pfnLogSink] ; test eax,eax ; je rel ; mov ecx,[esp+8] ; call eax ; rel: lea ecx,[esp+8] ; mov byte ptr [esp+18h],0 ; call ~CString ; lea ecx,[esp+7] ; call CTrace::CTrace ; free: mov eax,[esi+4] ; test eax,eax ; je done ; push eax ; call operator delete ; add esp,4 ; mov dword ptr [esi+4],0 ; done: mov ecx,[esp+10h] ; mov dword ptr [esi],012B2DB0h ; ...
-// The manifest label is a description; the classes are named by address.
-extern char* _afxPchNil;            // 0x0139C900
-typedef void (__fastcall* PFNLOGSINK_00c32bf0)(const char* text);
-extern PFNLOGSINK_00c32bf0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+// PKCTRArray::~PKCTRArray() -- frees the entries; logs an error when items are still in it
+// Leaf: ??1PKCTRArray@@UAE@XZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C32BF0, 223 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. it stores the table 0x012B4E80, that of libpk/PKCTRArray.h, and logs as ".\\PKCTRArray.cpp(59)".
+// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as CResourceArray_00c32bf0::~CResourceArray_00c32bf0, named by address, and gave the interface's table 0x012B2DB0 a second name.
+// Shape: the interface's inline destructor stores its table at the end; EH state 0 covers the body (funclets 0x01214288 and 0x01214290).
+// TU: the unit also emits the array's table and with it the scalar deleting destructor 0x00C32F10, which is an Option S thin row of this one.
+#define FABLE_RETAIL_LIBPK_CONTAINER_ABSTRACT
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#include "libpk/PKCTRArray.h"
+#include "engine/CString.h"
 
-class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
-    char* m_pchData;
-    CString() : m_pchData(_afxPchNil) { }
-    ~CString();                       // 0x00C0BA40
-    CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
-    CString& __fastcall operator<<(long value);   // 0x00C0DF00
-};
-
-struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a dead frame byte
-    CDebugBreak();                         // 0x00C16750
-};
-
-void __cdecl operator delete(void* block);
-
-struct CResourceBase_00c32bf0 {            // vtable 0x012B2DB0
-    virtual void v00();
-    ~CResourceBase_00c32bf0() { }
-};
-
-struct CResourceArray_00c32bf0 : CResourceBase_00c32bf0 {   // vtable 0x012B4E80
-    void* m_pData;                         // +4
-    long m_8;
-    long m_count;                          // +0xc
-    ~CResourceArray_00c32bf0();
-};
-
-CResourceArray_00c32bf0::~CResourceArray_00c32bf0()
+PKCTRArray::~PKCTRArray()
 {
-    if (m_count) {
+    if (Count) {
         {
             CString line;
             line << ".\\PKCTRArray.cpp" << "(" << 59L << ") : " << "Error: this array collection still has items in it!" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }
-    if (m_pData) {
-        operator delete(m_pData);
-        m_pData = 0;
+    if (Entries) {
+        operator delete(Entries);
+        Entries = 0;
     }
 }

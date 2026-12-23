@@ -1,9 +1,10 @@
-// Leaf: ?DoNothing_00c32150@T@@QAEXH@Z
-// Name: DoNothing_00c32150 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Empty member hook. __fastcall this=ecx.
-struct T { void DoNothing_00c32150(int a0); };
-void T::DoNothing_00c32150(int a0) {}
+// PKCTRArray::MorphToArray(void* comparator) -- it is one already: nothing to do
+// Leaf: ?MorphToArray@PKCTRArray@@UAEXPAX@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C32150, 3 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. slot 2 of the table 0x012B4E80, that of libpk/PKCTRArray.h (its functions log as ".\\PKCTRArray.cpp").
+// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as a generated link-only stand-in (DoNothing_00c32150).
+#include "libpk/PKCTRArray.h"
+
+void PKCTRArray::MorphToArray(void* comparator)
+{
+}

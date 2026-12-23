@@ -44351,29 +44351,29 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c187a0	Slot01	CMorphableNode_00c185b0	unknown	undefined	0		0			discovered	gapscan							
 00c18870	MorphToArray	PKCTRMorphable	unknown	undefined	0		0			discovered	gapscan							
 00c18a20	`scalar deleting destructor'	PKCTRMorphable	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c18a20.cpp
-00c18a40	sub_00c18a40	_global	unknown	undefined	0		0			discovered	gapscan							
-00c18a50	sub_00c18a50	_global	unknown	undefined	0		0			discovered	gapscan							
-00c18a60	sub_00c18a60	_global	unknown	undefined	0		0			discovered	gapscan							
-00c18a70	sub_00c18a70	_global	unknown	undefined	0		0			discovered	gapscan							
-00c18a80	RotateLeft	PKCTRRedblackTree_00c18a80	unknown	undefined	0		0	yes	accepted									
-00c18ad0	RotateRight	PKCTRRedblackTree_00c18ad0	unknown	undefined	0		0	yes	accepted									
-00c18b20	InsertFixup	PKCTRRedblackTree_00c18b20	__thiscall	_Tree_iterator<std::_Tree_val<std::_Tmap_traits<long,CBlendedParticleEffectSet,std::less<long>,std::allocator<std::pair<long_const_,CBlendedParticleEffectSet>_>,0>_>_>	4	_Tree<std::_Tmap_traits<long,CBlendedParticleEffectSet,std::less<long>,std::allocator<std::pair<long_const_,CBlendedParticleEffectSet>_>,0>_> *,bool,_Node *,_Node *	1	yes	accepted									
+00c18a40	IsArray	PKCTRRedblackTree	unknown	undefined	0		0			discovered	gapscan							
+00c18a50	IsTree	PKCTRRedblackTree	unknown	undefined	0		0			discovered	gapscan							
+00c18a60	MorphToTree	PKCTRRedblackTree	unknown	undefined	0		0			discovered	gapscan							
+00c18a70	Reserve	PKCTRRedblackTree	unknown	undefined	0		0			discovered	gapscan							
+00c18a80	RotateLeft	PKCTRRedblackTree	unknown	undefined	0		0	yes	accepted									
+00c18ad0	RotateRight	PKCTRRedblackTree	unknown	undefined	0		0	yes	accepted									
+00c18b20	InsertFixup	PKCTRRedblackTree	__thiscall	_Tree_iterator<std::_Tree_val<std::_Tmap_traits<long,CBlendedParticleEffectSet,std::less<long>,std::allocator<std::pair<long_const_,CBlendedParticleEffectSet>_>,0>_>_>	4	_Tree<std::_Tmap_traits<long,CBlendedParticleEffectSet,std::less<long>,std::allocator<std::pair<long_const_,CBlendedParticleEffectSet>_>,0>_> *,bool,_Node *,_Node *	1	yes	accepted									
 00c18c00	DeleteFixup	PKCTRRedblackTree	unknown	undefined	0		0	yes	accepted									
-00c18d50	VisitInOrder	PKCTRRedblackTree_00c18d50	unknown	undefined	0		0	yes	accepted									
-00c18d90	FindNth	PKCTRRedblackTree_00c18d90	unknown	undefined	0		0	yes	accepted									
-00c18df0	CountNodes	PKCTRRedblackTree_00c18df0	unknown	undefined	0		0	yes	accepted									
+00c18d50	VisitInOrder	PKCTRRedblackTree	unknown	undefined	0		0	yes	accepted									
+00c18d90	FindNth	PKCTRRedblackTree	unknown	undefined	0		0	yes	accepted									
+00c18df0	CountNodes	PKCTRRedblackTree	unknown	undefined	0		0	yes	accepted									
 00c18e20	sub_00c18e20	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c19010	FindByKey	PKCTRRedblackTree_00c18b20	unknown	undefined	0		0			discovered	gapscan							
-00c19080	Find	PKCTRRedblackTree_00c18b20	unknown	undefined	0		0			discovered	gapscan							
-00c190f0	GetItemByIndex	CVtable_012b2f0c	__thiscall	void	2	CComponent *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
-00c19110	ForEach	PKCTRRedblackTree_00c18d50	unknown	undefined	0		0			discovered	gapscan							
-00c19130	GetCount	PKCTRRedblackTree_00c18df0	unknown	undefined	0		0			discovered	gapscan							
-00c19150	GetFirst	PKCTRRedblackTree_00c18b20	unknown	undefined	0		0			discovered	gapscan							
-00c19180	GetLast	PKCTRRedblackTree_00c18b20	unknown	undefined	0		0			discovered	gapscan							
+00c19010	FindByKey	PKCTRRedblackTree	unknown	undefined	0		0			discovered	gapscan							
+00c19080	Find	PKCTRRedblackTree	unknown	undefined	0		0			discovered	gapscan							
+00c190f0	GetItemByIndex	PKCTRRedblackTree	__thiscall	void	2	CComponent *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
+00c19110	ForEach	PKCTRRedblackTree	unknown	undefined	0		0			discovered	gapscan							
+00c19130	GetCount	PKCTRRedblackTree	unknown	undefined	0		0			discovered	gapscan							
+00c19150	GetFirst	PKCTRRedblackTree	unknown	undefined	0		0			discovered	gapscan							
+00c19180	GetLast	PKCTRRedblackTree	unknown	undefined	0		0			discovered	gapscan							
 00c191b0	NScript_LogMorphabilityWarning	_global	unknown	undefined	0		0	yes	accepted									
 00c19250	~PKCTRRedblackTree	PKCTRRedblackTree	unknown	undefined	0		0	yes	accepted									
 00c19340	RedBlackTree_RemoveByKey	_global	unknown	undefined	0		0	yes	accepted									
-00c194f0	PKCTRRedblackTree_00c18b20	PKCTRRedblackTree_00c18b20	unknown	undefined	0		0	yes	accepted									
+00c194f0	PKCTRRedblackTree	PKCTRRedblackTree	unknown	undefined	0		0	yes	accepted									
 00c19610	GetNoLevels	CTexture	__thiscall	long	1	CTexture *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CTexture_GetNoLevels_00c19610.cpp
 00c19640	FreeBlock_00c19640	_global	unknown	undefined	0		0			discovered	gapscan							
 00c19650	AllocateConstant_00c19650	_unattributed	unknown	undefined	0		0			discovered	gapscan							
@@ -45724,26 +45724,26 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c31f60	CMemoryStream	CMemoryStream	unknown	undefined	0		0	yes	accepted									
 00c32040	`scalar_deleting_destructor'	CLandscapeBackgroundPatch	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c32040.cpp
 00c32060	LoadDataFromRemote	CRemoteLoader	unknown	undefined	0		0	yes	accepted									
-00c32130	sub_00c32130	_global	unknown	undefined	0		0			discovered	gapscan							
-00c32140	sub_00c32140	_global	unknown	undefined	0		0			discovered	gapscan							
-00c32150	sub_00c32150	_global	unknown	undefined	0		0			discovered	gapscan							
+00c32130	IsArray	PKCTRArray	unknown	undefined	0		0			discovered	gapscan							
+00c32140	IsTree	PKCTRArray	unknown	undefined	0		0			discovered	gapscan							
+00c32150	MorphToArray	PKCTRArray	unknown	undefined	0		0			discovered	gapscan							
 00c32160	FindIndex	CSortedPtrArray	unknown	undefined	0		0	yes	accepted									
 00c32220	FindIndexAlt	CSortedPtrArray	unknown	undefined	0		0	yes	accepted									
 00c322e0	RemoveValue	PKCTRArray	unknown	undefined	0		0			discovered	gapscan							
 00c32470	FindValue	PKCTRArray	unknown	undefined	0		0			discovered	gapscan							
 00c324b0	FindKey	PKCTRArray	unknown	undefined	0		0			discovered	gapscan							
 00c324f0	PKCTRArray_GetAtIndexChecked	_global	unknown	undefined	0		0	yes	accepted									
-00c325e0	sub_00c325e0	_global	unknown	undefined	0		0			discovered	gapscan							
+00c325e0	GetCount	PKCTRArray	unknown	undefined	0		0			discovered	gapscan							
 00c325f0	GetFirst	PKCTRArray	unknown	undefined	0		0			discovered	gapscan							
 00c326d0	GetLast	PKCTRArray	unknown	undefined	0		0			discovered	gapscan							
 00c327b0	PKCTRArray_ForEachChecked	_global	unknown	undefined	0		0	yes	accepted									
 00c328b0	PKCTRArray_WarningNonMorphable	_global	unknown	undefined	0		0	yes	accepted									
 00c32950	ResizeAllocation	PKCTRArray	unknown	undefined	0		0	yes	accepted									
-00c32b80	vfunc_4	CVtable_012b4e80	__thiscall	void	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonExistant_00c32b80.cpp
-00c32ba0	CVtable_012b4e80	CVtable_012b4e80	__thiscall	undefined	2	CActionParamString *,CWideString *	0	yes	accepted									
-00c32bf0	CResourceArray_VectorDeletingDestructor	_global	unknown	undefined	0		0	yes	accepted									
+00c32b80	Reserve	PKCTRArray	__thiscall	void	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonExistant_00c32b80.cpp
+00c32ba0	PKCTRArray	PKCTRArray	__thiscall	undefined	2	CActionParamString *,CWideString *	0	yes	accepted									
+00c32bf0	~PKCTRArray	PKCTRArray	unknown	undefined	0		0	yes	accepted									
 00c32cd0	sub_00c32cd0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c32f10	`scalar deleting destructor'	CVtable_012b4e80	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10.cpp
+00c32f10	`scalar deleting destructor'	PKCTRArray	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10.cpp
 00c32f30	sub_00c32f30	_global	unknown	undefined	0		0			discovered	gapscan							
 00c32f40	GetSize	CVtable_012b4f4c	unknown	undefined	0		0			discovered	gapscan							
 00c32f60	Read	CVtable_012b4f4c	unknown	undefined	0		0			discovered	gapscan							

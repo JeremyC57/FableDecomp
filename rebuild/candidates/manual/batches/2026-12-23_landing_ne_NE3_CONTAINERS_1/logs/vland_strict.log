@@ -1,0 +1,63 @@
+addr       parity           behav  name
+00c18a40   MATCH            PASS   IsArray
+00c18a70   MATCH            PASS   Reserve
+00c18b20   RELOCATION_MATCH PASS   InsertFixup
+00c18df0   RELOCATION_MATCH PASS   CountNodes
+00c190f0   RELOCATION_MATCH PASS   GetItemByIndex
+00c19150   MATCH            PASS   GetFirst
+00c32140   MATCH            PASS   IsTree
+00c32ba0   RELOCATION_MATCH PASS   PKCTRArray
+012120e0   RELOCATION_MATCH PASS   Unwind@012120e0
+
+WINS: 9
+  00c18a40 MATCH PKCTRRedblackTree::?IsArray@PKCTRRedblackTree@@UAEHXZ
+  00c18a70 MATCH PKCTRRedblackTree::?Reserve@PKCTRRedblackTree@@UAEXJ@Z
+  00c18b20 RELOCATION_MATCH PKCTRRedblackTree::?InsertFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+  00c18df0 RELOCATION_MATCH PKCTRRedblackTree::?CountNodes@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@PAJ@Z
+  00c190f0 RELOCATION_MATCH PKCTRRedblackTree::?GetItemByIndex@PKCTRRedblackTree@@UAEPAXJ@Z
+  00c19150 MATCH PKCTRRedblackTree::?GetFirst@PKCTRRedblackTree@@UAEPAXXZ
+  00c32140 MATCH PKCTRArray::?IsTree@PKCTRArray@@UAEHXZ
+  00c32ba0 RELOCATION_MATCH PKCTRArray::??0PKCTRArray@@QAE@I@Z
+  012120e0 RELOCATION_MATCH _global::Unwind@012120e0
+addr       parity           behav  name
+00c18a50   MATCH            PASS   IsTree
+00c18a80   MATCH            PASS   RotateLeft
+00c18d50   RELOCATION_MATCH PASS   VisitInOrder
+00c19010   MATCH            PASS   FindByKey
+00c19110   RELOCATION_MATCH PASS   ForEach
+00c19180   MATCH            PASS   GetLast
+00c32150   MATCH            PASS   MorphToArray
+00c32f10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c18c00   RELOCATION_MATCH PASS   DeleteFixup
+
+WINS: 9
+  00c18a50 MATCH PKCTRRedblackTree::?IsTree@PKCTRRedblackTree@@UAEHXZ
+  00c18a80 MATCH PKCTRRedblackTree::?RotateLeft@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+  00c18d50 RELOCATION_MATCH PKCTRRedblackTree::?VisitInOrder@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@PAX@Z
+  00c19010 MATCH PKCTRRedblackTree::?FindByKey@PKCTRRedblackTree@@UAEPAXPAXPBX@Z
+  00c19110 RELOCATION_MATCH PKCTRRedblackTree::?ForEach@PKCTRRedblackTree@@UAEXPAX@Z
+  00c19180 MATCH PKCTRRedblackTree::?GetLast@PKCTRRedblackTree@@UAEPAXXZ
+  00c32150 MATCH PKCTRArray::?MorphToArray@PKCTRArray@@UAEXPAX@Z
+  00c32f10 RELOCATION_MATCH PKCTRArray::??_GPKCTRArray@@UAEPAXI@Z
+  00c18c00 RELOCATION_MATCH PKCTRRedblackTree::?DeleteFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+addr       parity           behav  name
+00c18a60   MATCH            PASS   MorphToTree
+00c18ad0   MATCH            PASS   RotateRight
+00c18d90   RELOCATION_MATCH PASS   FindNth
+00c19080   MATCH            PASS   Find
+00c19130   RELOCATION_MATCH PASS   GetCount
+00c32130   MATCH            PASS   IsArray
+00c325e0   MATCH            PASS   GetCount
+012120d8   RELOCATION_MATCH PASS   Unwind@012120d8
+01214276   RELOCATION_MATCH PASS   Unwind@01214276
+
+WINS: 9
+  00c18a60 MATCH PKCTRRedblackTree::?MorphToTree@PKCTRRedblackTree@@UAEXPAX@Z
+  00c18ad0 MATCH PKCTRRedblackTree::?RotateRight@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+  00c18d90 RELOCATION_MATCH PKCTRRedblackTree::?FindNth@PKCTRRedblackTree@@QAEPAXPAUPKCTRRedblackNode@@JPAJ@Z
+  00c19080 MATCH PKCTRRedblackTree::?Find@PKCTRRedblackTree@@UAEPAXPAXPBX@Z
+  00c19130 RELOCATION_MATCH PKCTRRedblackTree::?GetCount@PKCTRRedblackTree@@UAEJXZ
+  00c32130 MATCH PKCTRArray::?IsArray@PKCTRArray@@UAEHXZ
+  00c325e0 MATCH PKCTRArray::?GetCount@PKCTRArray@@UAEJXZ
+  012120d8 RELOCATION_MATCH _global::Unwind@012120d8
+  01214276 RELOCATION_MATCH _global::Unwind@01214276

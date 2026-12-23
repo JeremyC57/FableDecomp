@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+012120d8.obj : error LNK2005: "public: __thiscall PKCTRRedblackTree_00c18b20::PKCTRRedblackTree_00c18b20(struct PKCTRAllocator_00c18b20 *)" (??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z) already defined in 00c194f0.obj
+012120e0.obj : error LNK2005: "public: __thiscall PKCTRRedblackTree_00c18b20::PKCTRRedblackTree_00c18b20(struct PKCTRAllocator_00c18b20 *)" (??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z) already defined in 00c194f0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_ne_NE3_CONTAINERS_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

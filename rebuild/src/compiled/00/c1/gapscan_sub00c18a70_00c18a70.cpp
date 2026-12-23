@@ -1,9 +1,12 @@
-// Leaf: ?DoNothing_00c18a70@T@@QAEXH@Z
-// Name: DoNothing_00c18a70 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Empty member hook. __fastcall this=ecx.
-struct T { void DoNothing_00c18a70(int a0); };
-void T::DoNothing_00c18a70(int a0) {}
+// PKCTRRedblackTree::Reserve(long count) -- a tree has no room to set aside: nothing to do
+// Leaf: ?Reserve@PKCTRRedblackTree@@UAEXJ@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C18A70, 3 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. slot 4 of the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
+// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as a generated link-only stand-in (DoNothing_00c18a70).
+#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
+#include "libpk/PKCTRRedblackTree.h"
+
+void PKCTRRedblackTree::Reserve(long count)
+{
+}

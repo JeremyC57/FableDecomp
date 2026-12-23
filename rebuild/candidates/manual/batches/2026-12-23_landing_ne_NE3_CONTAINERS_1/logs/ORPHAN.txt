@@ -1,0 +1,33 @@
+orphan check: 28 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14174 live self addresses added)
+orphan check: 28 symbols lose their last address
+orphan check: 325 landed candidate objects
+orphan check: preprocessor cache 332 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 322 hits (7 of them thin rows read from their unit), 3 compiled ($S/orphan_cache)
+  ??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CActionParamString@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CResourceArray_00c32bf0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CResourceBase_00c32bf0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7PKCTRAllocator_00c18b20@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7PKCTRRedblackTree_00c18b20@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CaptureBackBufferForUIBackgroundIfNonExistant@CUserProfileManager@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CountNodes@PKCTRRedblackTree_00c18df0@@QAEXPAUPKCTRRedblackNode_00c18df0@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DoNothing_00c18a60@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DoNothing_00c18a70@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DoNothing_00c32150@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c32bf0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FindNth@PKCTRRedblackTree_00c18d90@@QAEPAXPAUPKCTRRedblackNode_00c18d90@@JPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindNthInSubtree@CVtable_012b2f0c@@QAEPAXPAUSNode@@JPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00c18a50@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00c32130@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00c325e0@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemByIndex@CVtable_012b2f0c@@QAEPAXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertFixup@PKCTRRedblackTree_00c18b20@@QAEXPAUPKCTRRedblackNode_00c18b20@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnZero_00c18a40@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnZero_00c32140@T@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RotateLeft@PKCTRRedblackTree_00c18b20@@QAEXPAUPKCTRRedblackNode_00c18b20@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RotateLeft_00c18a80@PKCTRRedblackTree_00c18a80@@QAEXPAUPKCTRRedblackNode_00c18a80@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RotateRight@PKCTRRedblackTree_00c18b20@@QAEXPAUPKCTRRedblackNode_00c18b20@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RotateRight_00c18ad0@PKCTRRedblackTree_00c18ad0@@QAEXPAUPKCTRRedblackNode_00c18ad0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Set@CActionParamString@@QAEXPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sibling_00c32950@CUserProfileManager@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?VisitInOrder@PKCTRRedblackTree_00c18d50@@QAEXPAUPKCTRRedblackNode_00c18d50@@PAVPKCTRVisitor_00c18d50@@@Z: 0 landed objects define or reference it, 0 not cleared

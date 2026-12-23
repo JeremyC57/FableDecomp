@@ -1,34 +1,15 @@
-// PKCTRRedblackTree_00c18b20::GetLast() -- the largest item (the rightmost node's key), 0 for an empty tree
-// Leaf: ?GetLast@PKCTRRedblackTree_00c18b20@@UAEPAXXZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19180, 40 bytes, thiscall: virtual slot 12 of 0x012B2F0C; the sentinel address
-//   is formed in ecx (`add ecx,0Ch`), the walk stops on a sentinel child and the end test is repeated after the loop.
-// Identity (descriptive): the libpk audio library's red-black tree (vtable 0x012B2F0C; the landed constructor 0x00C194F0
-//   / InsertFixup 0x00C18B20 model: allocator +4, owned allocator +8, nil sentinel +0xc, root +0x20, +0x24 cleared by the
-//   constructor; node { left, right, parent, colour, key +0x10 }). No PDB name set holds a PKCTR symbol, so the classes
-//   are named by address, as the landed members are.
-struct PKCTRRedblackNode_00c19150 {
-    PKCTRRedblackNode_00c19150* Left;      // +0x00
-    PKCTRRedblackNode_00c19150* Right;     // +0x04
-    PKCTRRedblackNode_00c19150* Parent;    // +0x08
-    long                        Colour;    // +0x0c (0 black, 1 red)
-    void*                       Key;       // +0x10
-};
+// PKCTRRedblackTree::GetLast() -- the largest item, 0 for an empty tree
+// Leaf: ?GetLast@PKCTRRedblackTree@@UAEPAXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19180, 40 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. slot 12 of the table 0x012B2F0C, that of libpk/PKCTRRedblackTree.h (its functions log as ".\\PKCTRRedblackTree.cpp").
+// Naming (kit NE3_CONTAINERS_1, 2026-12-23): the class was named by address in this row (PKCTRRedblackTree_00c18b20); the landed tables and callers use the class of the header.
+#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+#define FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
+#include "libpk/PKCTRRedblackTree.h"
 
-struct PKCTRAllocator_00c19150;
-
-class PKCTRRedblackTree_00c18b20 {
-public:
-    virtual ~PKCTRRedblackTree_00c18b20();                     // vtable 0x012B2F0C
-    virtual void* GetLast();
-    PKCTRAllocator_00c19150*    PAllocator;                    // +0x04
-    PKCTRAllocator_00c19150*    POwnedAllocator;               // +0x08
-    PKCTRRedblackNode_00c19150  Sentinel;                      // +0x0c (0x14 bytes)
-    PKCTRRedblackNode_00c19150* Root;                          // +0x20
-};
-
-void* PKCTRRedblackTree_00c18b20::GetLast()
+void* PKCTRRedblackTree::GetLast()
 {
-    PKCTRRedblackNode_00c19150* node = Root;
+    PKCTRRedblackNode* node = Root;
     while (node != &Sentinel) {
         if (node->Right == &Sentinel)
             break;

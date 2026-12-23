@@ -1,0 +1,30 @@
+orphan check: 26 symbols to census (--symbols)
+orphan check: 1606 landed candidate objects
+orphan check: preprocessor cache 1444 hits, 596 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1605 hits (434 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0PKCTRArray@@QAE@I@Z: 10 landed objects define or reference it, 10 not cleared
+  ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z: 56 landed objects define or reference it, 56 not cleared
+  ??1PKCTRArray@@UAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??_GPKCTRArray@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ?CountNodes@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@PKCTRRedblackTree@@UAEPAXPAXPBX@Z: 4 landed objects define or reference it, 4 not cleared
+  ?FindByKey@PKCTRRedblackTree@@UAEPAXPAXPBX@Z: 4 landed objects define or reference it, 4 not cleared
+  ?FindNth@PKCTRRedblackTree@@QAEPAXPAUPKCTRRedblackNode@@JPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@PKCTRRedblackTree@@UAEXPAX@Z: 4 landed objects define or reference it, 4 not cleared
+  ?GetCount@PKCTRArray@@UAEJXZ: 3 landed objects define or reference it, 3 not cleared
+  ?GetCount@PKCTRRedblackTree@@UAEJXZ: 4 landed objects define or reference it, 4 not cleared
+  ?GetFirst@PKCTRRedblackTree@@UAEPAXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?GetItemByIndex@PKCTRRedblackTree@@UAEPAXJ@Z: 4 landed objects define or reference it, 4 not cleared
+  ?GetLast@PKCTRRedblackTree@@UAEPAXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?InsertFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?IsArray@PKCTRArray@@UAEHXZ: 3 landed objects define or reference it, 3 not cleared
+  ?IsArray@PKCTRRedblackTree@@UAEHXZ: 4 landed objects define or reference it, 4 not cleared
+  ?IsTree@PKCTRArray@@UAEHXZ: 3 landed objects define or reference it, 3 not cleared
+  ?IsTree@PKCTRRedblackTree@@UAEHXZ: 4 landed objects define or reference it, 4 not cleared
+  ?MorphToArray@PKCTRArray@@UAEXPAX@Z: 3 landed objects define or reference it, 3 not cleared
+  ?MorphToTree@PKCTRRedblackTree@@UAEXPAX@Z: 4 landed objects define or reference it, 4 not cleared
+  ?Reserve@PKCTRArray@@UAEXJ@Z: 3 landed objects define or reference it, 3 not cleared
+  ?Reserve@PKCTRRedblackTree@@UAEXJ@Z: 4 landed objects define or reference it, 4 not cleared
+  ?RotateLeft@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RotateRight@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?VisitInOrder@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@PAX@Z: 0 landed objects define or reference it, 0 not cleared

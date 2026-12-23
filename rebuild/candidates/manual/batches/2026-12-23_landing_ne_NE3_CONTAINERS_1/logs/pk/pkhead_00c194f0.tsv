@@ -1,0 +1,7 @@
+# leaf ??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0PKCTRRedblackTreeBase_00c18b20@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0PKCTRAllocator_00c18b20@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L406
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L407
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z

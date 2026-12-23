@@ -1,0 +1,13 @@
+00c17be0	?Init@CString@@QAEXXZ	listed: unbooked, unreached
+00c194f0	??0PKCContainer_00c17b70@@QAE@XZ	listed: unbooked, unreached
+00c194f0	??0PKCTRAllocator@@QAE@XZ	listed: unbooked, unreached
+00c194f0	?Init@CString@@QAEXXZ	listed: unbooked, unreached
+00c32ba0	??0PKCContainer_00c17b70@@QAE@XZ	listed: unbooked, unreached
+00c32bf0	?Init@CString@@QAEXXZ	listed: unbooked, unreached
+00c32f10	?Init@CString@@QAEXXZ	listed: unbooked, unreached
+012120d8	??0PKCContainer_00c17b70@@QAE@XZ	listed: unbooked, unreached
+012120d8	??0PKCTRAllocator@@QAE@XZ	listed: unbooked, unreached
+012120d8	?Init@CString@@QAEXXZ	listed: unbooked, unreached
+012120e0	??0PKCContainer_00c17b70@@QAE@XZ	listed: unbooked, unreached
+012120e0	??0PKCTRAllocator@@QAE@XZ	listed: unbooked, unreached
+012120e0	?Init@CString@@QAEXXZ	listed: unbooked, unreached

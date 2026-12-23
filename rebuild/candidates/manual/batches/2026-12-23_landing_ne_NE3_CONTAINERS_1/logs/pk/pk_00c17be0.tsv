@@ -1,0 +1,7 @@
+# leaf ?MorphToTree@PKCTRMorphable@@UAEXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L652
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L653
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L654
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?MorphToTree@PKCTRMorphable@@UAEXPAX@Z

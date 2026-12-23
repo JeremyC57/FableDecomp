@@ -1,0 +1,40 @@
+moves 37 expected 37
+
+MOVE	00c17be0	agree_unverified	->	agree_descriptive	1	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z
+MOVE	00c18a40	generated_linkonly	->	agree_descriptive	1	?IsArray@PKCTRRedblackTree@@UAEHXZ
+MOVE	00c18a50	generated_linkonly	->	agree_descriptive	1	?IsTree@PKCTRRedblackTree@@UAEHXZ
+MOVE	00c18a60	generated_linkonly	->	agree_descriptive	1	?MorphToTree@PKCTRRedblackTree@@UAEXPAX@Z
+MOVE	00c18a70	generated_linkonly	->	agree_descriptive	1	?Reserve@PKCTRRedblackTree@@UAEXJ@Z
+MOVE	00c18a80	split_unknown	->	agree_descriptive	1	?RotateLeft@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+MOVE	00c18ad0	split_unknown	->	agree_descriptive	1	?RotateRight@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+MOVE	00c18b20	split_unknown	->	agree_descriptive	1	?InsertFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z
+MOVE	00c18d50	standin	->	agree_descriptive	1	?VisitInOrder@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@PAX@Z
+MOVE	00c18d90	split_unknown	->	agree_descriptive	1	?FindNth@PKCTRRedblackTree@@QAEPAXPAUPKCTRRedblackNode@@JPAJ@Z
+MOVE	00c18df0	standin	->	agree_descriptive	1	?CountNodes@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@PAJ@Z
+MOVE	00c19010	standin	->	agree_descriptive	1	?FindByKey@PKCTRRedblackTree@@UAEPAXPAXPBX@Z
+MOVE	00c19080	standin	->	agree_descriptive	1	?Find@PKCTRRedblackTree@@UAEPAXPAXPBX@Z
+MOVE	00c190f0	standin	->	agree_descriptive	1	?GetItemByIndex@PKCTRRedblackTree@@UAEPAXJ@Z
+MOVE	00c19110	standin	->	agree_descriptive	1	?ForEach@PKCTRRedblackTree@@UAEXPAX@Z
+MOVE	00c19130	standin	->	agree_descriptive	1	?GetCount@PKCTRRedblackTree@@UAEJXZ
+MOVE	00c19150	standin	->	agree_descriptive	1	?GetFirst@PKCTRRedblackTree@@UAEPAXXZ
+MOVE	00c19180	standin	->	agree_descriptive	1	?GetLast@PKCTRRedblackTree@@UAEPAXXZ
+MOVE	00c32130	generated_linkonly	->	agree_descriptive	1	?IsArray@PKCTRArray@@UAEHXZ
+MOVE	00c32140	generated_linkonly	->	agree_descriptive	1	?IsTree@PKCTRArray@@UAEHXZ
+MOVE	00c32150	generated_linkonly	->	agree_descriptive	1	?MorphToArray@PKCTRArray@@UAEXPAX@Z
+MOVE	00c325e0	generated_linkonly	->	agree_descriptive	1	?GetCount@PKCTRArray@@UAEJXZ
+MOVE	00c32b80	split_unknown	->	agree_descriptive	1	?Reserve@PKCTRArray@@UAEXJ@Z
+MOVE	00c32ba0	split_unknown	->	agree_descriptive	1	??0PKCTRArray@@QAE@I@Z
+MOVE	00c32bf0	split_unknown	->	agree_descriptive	1	??1PKCTRArray@@UAE@XZ
+MOVE	00c32f10	standin	->	agree_descriptive	1	??_GPKCTRArray@@UAEPAXI@Z
+MOVE	01211f22	agree_unverified	->	agree_std	1	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z
+MOVE	01211f2a	agree_unverified	->	agree_std	1	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z
+MOVE	01211f35	agree_unverified	->	agree_std	1	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z
+MOVE	012120d8	standin	->	agree_unverified	1	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	012120e0	standin	->	agree_unverified	1	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	01214276	agree_unverified	->	agree_std	1	??0CActionParamString@@QAE@PBD@Z
+MOVE	01214288	standin	->	agree_std	1	??1CResourceArray_00c32bf0@@QAE@XZ
+MOVE	01214290	standin	->	agree_std	1	??1CResourceArray_00c32bf0@@QAE@XZ
+MOVE	012b2db0	split_unknown	->	standin	1	
+MOVE	012b2f0c	split_unknown	->	agree_descriptive	1	
+MOVE	012b4e80	split_unknown	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

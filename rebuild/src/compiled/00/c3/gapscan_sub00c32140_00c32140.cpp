@@ -1,9 +1,11 @@
-// Leaf: ?ReturnZero_00c32140@T@@QAEHXZ
-// Name: ReturnZero_00c32140 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ReturnZero) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Constant-return member: returns 0. __fastcall this=ecx.
-struct T { int ReturnZero_00c32140(); };
-int T::ReturnZero_00c32140() { return 0; }
+// PKCTRArray::IsTree() -- an array is no tree: 0
+// Leaf: ?IsTree@PKCTRArray@@UAEHXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C32140, 3 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. slot 1 of the table 0x012B4E80, that of libpk/PKCTRArray.h (its functions log as ".\\PKCTRArray.cpp").
+// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as a generated link-only stand-in (ReturnZero_00c32140).
+#include "libpk/PKCTRArray.h"
+
+int PKCTRArray::IsTree()
+{
+    return 0;
+}

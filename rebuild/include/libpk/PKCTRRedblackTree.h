@@ -14,8 +14,25 @@ struct PKCTRRedblackNode {
     long Colour;
     void* Key;
 };
+#ifdef FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
+// Opt-in for the tree's own functions: its helpers, the node allocator and the field at +0x24 by its use. Descriptive names (libpk has no PDB or RTTI).
+enum { PKCTR_BLACK = 0, PKCTR_RED = 1 };                       // PKCTRRedblackNode::Colour
+struct PKCTRAllocator {                                        // table 0x012B2F60: hands out tree nodes
+    virtual void Free(void* block);                            // slot 0: 0x00C19640
+    virtual void* Allocate();                                  // slot 1: 0x00C19650, 20 bytes
+};
+#endif
 class PKCTRRedblackTree : public PKCContainer_00c17b70 {
 public:
+#ifdef FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
+    void RotateLeft(PKCTRRedblackNode* x);                     // 0x00C18A80
+    void RotateRight(PKCTRRedblackNode* x);                    // 0x00C18AD0
+    void InsertFixup(PKCTRRedblackNode* x);                    // 0x00C18B20
+    void DeleteFixup(PKCTRRedblackNode* x);                    // 0x00C18C00
+    void VisitInOrder(PKCTRRedblackNode* node, void* visitor); // 0x00C18D50
+    void* FindNth(PKCTRRedblackNode* node, long index, long* counter);   // 0x00C18D90
+    void CountNodes(PKCTRRedblackNode* node, long* counter);   // 0x00C18DF0
+#endif
     PKCTRRedblackTree(PKCTRAllocator* allocator);
     virtual ~PKCTRRedblackTree();
     virtual int IsArray();
@@ -37,9 +54,13 @@ public:
     PKCTRAllocator* POwnedAllocator;
     PKCTRRedblackNode Sentinel;
     PKCTRRedblackNode* Root;
+#ifdef FABLE_RETAIL_PKCTRREDBLACKTREE_MEMBERS
+    PKCTRRedblackNode* LastFound;                              // +0x24: the node of the last hit of Find / FindByKey; Remove looks there first, Add and Remove clear it
+#else
     long Count;
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(PKCTRRedblackTree)==40);
+FABLE_STATIC_ASSERT_AT(42, sizeof(PKCTRRedblackTree)==40);
 #ifdef FABLE_RETAIL_LIBPK_AMBIENT_LISTS_PASS33
 #include "libpk/PKCFrallocStatic.h"
 // The two tree-backed lists share slots 5-15 with abstract lists
@@ -121,10 +142,10 @@ class CAmbientEmitter { public:
     CAmbientEmitter(CResourceWorld* world, void* owner);    // ??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z
 };
 
-FABLE_STATIC_ASSERT(sizeof(CVtable_012b7ca0)==0x30);
-FABLE_STATIC_ASSERT(sizeof(CVtable_012b7ce8)==0x30);
-FABLE_STATIC_ASSERT(sizeof(CPKArray)==0xc);
-FABLE_STATIC_ASSERT(sizeof(CAmbientEmitter)==0x8c);
+FABLE_STATIC_ASSERT_AT(124, sizeof(CVtable_012b7ca0)==0x30);
+FABLE_STATIC_ASSERT_AT(125, sizeof(CVtable_012b7ce8)==0x30);
+FABLE_STATIC_ASSERT_AT(126, sizeof(CPKArray)==0xc);
+FABLE_STATIC_ASSERT_AT(127, sizeof(CAmbientEmitter)==0x8c);
 #endif
 #endif
 #endif

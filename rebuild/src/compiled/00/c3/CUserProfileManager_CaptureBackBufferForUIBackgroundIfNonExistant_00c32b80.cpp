@@ -1,25 +1,14 @@
-// CUserProfileManager::CaptureBackBufferForUIBackgroundIfNonExistant  @ 0x00c32b80
-// Leaf: CaptureBackBufferForUIBackgroundIfNonExistant
-// Retail is a tiny __fastcall(this, unsigned int pos) that subtracts a member
-// span at [this+8] and tail-jumps to a sibling routine at 0x00c32950.
+// PKCTRArray::Reserve(long count) -- makes room for count items in all; grows by what is missing
+// Leaf: ?Reserve@PKCTRArray@@UAEXJ@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C32B80, 25 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. slot 4 of the table 0x012B4E80, that of libpk/PKCTRArray.h (its functions log as ".\\PKCTRArray.cpp").
+// Naming (kit NE3_CONTAINERS_1, 2026-12-23): it stood as CUserProfileManager::CaptureBackBufferForUIBackgroundIfNonExistant, a propagated label.
+// Shape: the compare is unsigned; ResizeAllocation 0x00C32950 is reached by a tail jump.
+#include "libpk/PKCTRArray.h"
 
-class CUserProfileManager
-{ public:
-    int   m_0;    // +0x00
-    int   m_4;    // +0x04
-    unsigned int m_8;    // +0x08
-
-    // sibling routine reached by the tail jump; a __fastcall member so no edx
-    // parameter is emitted (matches retail: ecx=this, one stacked arg).
-    void Sibling_00c32950(unsigned int pos);
-
-    void CaptureBackBufferForUIBackgroundIfNonExistant(unsigned int pos);
-};
-
-void CUserProfileManager::CaptureBackBufferForUIBackgroundIfNonExistant(unsigned int pos)
+void PKCTRArray::Reserve(long count)
 {
-    unsigned int span = this->m_8;
-    if (pos <= span)
+    if ((unsigned long)count <= Capacity)
         return;
-    this->Sibling_00c32950(pos - span);
+    ResizeAllocation(count - Capacity);
 }

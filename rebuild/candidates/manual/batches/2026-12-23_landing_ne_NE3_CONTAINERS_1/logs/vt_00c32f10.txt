@@ -1,0 +1,9 @@
+00c32f10.obj ??_7PKCContainer_00c17b70@@6B@ retail 012b2db0 slots 15 OK notes 0
+  BOUND 012b2db0 from the landed bindings; stored by the instruction at 00c17ad0, 00c17ae2, 00c17af8
+  14 OK 00c17af0 ??_EPKCContainer_00c17b70@@UAEPAXI@Z ??_G by name
+  END next table 012b2dec starts here, stored by the instruction at 00c17b2d
+00c32f10.obj ??_7PKCTRArray@@6B@ retail 012b4e80 slots 15 OK notes 0
+  BINDING_BY_KIT 012b4e80: HEAD binds no such name; HEAD's names of this address: ??_7CActionParamString@@6B@, ??_7CResourceArray_00c32bf0@@6B@
+  BOUND 012b4e80 from the landed bindings; stored by the instruction at 00c32bd1, 00c32c0f
+  14 OK 00c32f10 ??_EPKCTRArray@@UAEPAXI@Z ??_G by name
+GATE2 OK
