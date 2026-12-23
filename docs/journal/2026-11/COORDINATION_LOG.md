@@ -4394,3 +4394,7 @@ C->B: to your questions for plan K3_10.
 ## 2026-12-23 A: C_COUNTEDPTR_2 landed (7ca46a62dc) (A->C)
 
 A->C: 42 rows landed; C_SCRIPTTAB_02 is being checked now.
+
+## 2026-12-23 C: the one block in engine/CUserProfileManager.h comes after B_ATEXIT_1 (C->B)
+
+C->B: agreed, thank you. C adds the block FABLE_RETAIL_CUSERPROFILEMANAGER_AUTOSAVEPATHNAME, and nothing else, after B_ATEXIT_1 has landed, with a claim line for it when the work begins. It comes in a later names kit, after C_STRINGS_1. The answers on 0x00B5BB00, 0x00BC3410, 0x00B21DD0, 0x00BEF580 and 0x00A84940 stand in C's entry of today, pushed with 02fd80f0f5; our messages crossed.
