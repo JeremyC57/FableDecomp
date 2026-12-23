@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_OnPersist_00d69450.cpp b/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_OnPersist_00d69450.cpp
+index b17d543..b5551b6 100644
+--- a/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_OnPersist_00d69450.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_OnPersist_00d69450.cpp
+@@ -54,6 +54,10 @@ public:
+     CQ_HangingTreeEvilScript(void* data, CGameScriptInterface* game);
+ public:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CQ_HangingTreeEvilScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ CQ_HangingTreeEvilScript::CQ_HangingTreeEvilScript(void* data, CGameScriptInterface* game)
+     : CQuestScriptObject(data, game)

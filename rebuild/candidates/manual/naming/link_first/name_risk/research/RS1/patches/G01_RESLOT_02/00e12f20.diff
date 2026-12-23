@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/e1/NScriptCQWaspBossScript_WaspIntro_00e12f20.cpp b/rebuild/src/compiled/00/e1/NScriptCQWaspBossScript_WaspIntro_00e12f20.cpp
+index 4dac046..4978a69 100644
+--- a/rebuild/src/compiled/00/e1/NScriptCQWaspBossScript_WaspIntro_00e12f20.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWaspBossScript_WaspIntro_00e12f20.cpp
+@@ -30,6 +30,7 @@ inline CScriptThing::~CScriptThing() {}
+ class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 0x0126008C
+     virtual ~CScriptGameResourceObjectBase() {}
+ };
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C
+     CCountedPointer<CScriptThingImp> PImp;
+     // implicit destructor; out of line: 0x007E74D0
+@@ -39,6 +40,10 @@ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObj
+         PImp = other.PImp;
+         return *this;
+     }
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ struct CMovieImpPointer {
+     void* Data;

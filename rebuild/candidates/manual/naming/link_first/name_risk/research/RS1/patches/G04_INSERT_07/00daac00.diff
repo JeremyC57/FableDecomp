@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScript_CQ_NewOakValeIntroScript_00daac00.cpp b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScript_CQ_NewOakValeIntroScript_00daac00.cpp
+index 44b75ee..feb10df 100644
+--- a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScript_CQ_NewOakValeIntroScript_00daac00.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScript_CQ_NewOakValeIntroScript_00daac00.cpp
+@@ -55,6 +55,11 @@ class CQ_NewOakValeIntroScript : public CQuestScriptObject { public:
+     CTimer WatchTimer;                                          // +0x108
+     virtual ~CQ_NewOakValeIntroScript();
+     CQ_NewOakValeIntroScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ NScript::CQ_NewOakValeIntroScript::CQ_NewOakValeIntroScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CQuestScriptObject((void*)data, (CGameScriptInterface*)&game)

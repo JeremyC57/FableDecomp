@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e3/NScriptCVAssassinAttacksScriptCMAssassinTrigger_scalardeletingdestructor_00e37e10.cpp b/rebuild/src/compiled/00/e3/NScriptCVAssassinAttacksScriptCMAssassinTrigger_scalardeletingdestructor_00e37e10.cpp
+index f59d755..66f424c 100644
+--- a/rebuild/src/compiled/00/e3/NScriptCVAssassinAttacksScriptCMAssassinTrigger_scalardeletingdestructor_00e37e10.cpp
++++ b/rebuild/src/compiled/00/e3/NScriptCVAssassinAttacksScriptCMAssassinTrigger_scalardeletingdestructor_00e37e10.cpp
+@@ -53,6 +53,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

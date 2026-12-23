@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/70/CGameScriptThingManager_GetNullScriptThing_00704730.cpp b/rebuild/src/compiled/00/70/CGameScriptThingManager_GetNullScriptThing_00704730.cpp
+index 29d7638..eb7bd73 100644
+--- a/rebuild/src/compiled/00/70/CGameScriptThingManager_GetNullScriptThing_00704730.cpp
++++ b/rebuild/src/compiled/00/70/CGameScriptThingManager_GetNullScriptThing_00704730.cpp
+@@ -34,10 +34,15 @@ struct CCountedPointer_CScriptThing {
+     }
+ };
+ 
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBase { public:                // vtable 0x01238C8C
+     CCountedPointer_CScriptThing PImp;       // +0x04
+     CScriptThing(const CScriptThing& other) : PImp(other.PImp) {}   // 0x004ABE90 (inlined)
+     virtual ~CScriptThing();
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+ };
+ 
+ struct CScriptThingInfoList {                // std::list<CGameScriptThingManager::CScriptThingInfo> (retail: head pointer only)

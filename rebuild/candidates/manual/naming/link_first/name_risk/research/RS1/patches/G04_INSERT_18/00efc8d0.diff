@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptAardvarkScript_Alloc_00efc8d0.cpp b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptAardvarkScript_Alloc_00efc8d0.cpp
+index 2fdf2b8..77f2629 100644
+--- a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptAardvarkScript_Alloc_00efc8d0.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptAardvarkScript_Alloc_00efc8d0.cpp
+@@ -17,6 +17,11 @@ public:
+     virtual ~CPersonalScript_AardvarkScript();    // ??1CPersonalScript_AardvarkScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x4c - 0x48];    // +0x48 (the script's own members; retail sizeof 0x4C)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CScriptBase* __fastcall CPersonalScript_AardvarkScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

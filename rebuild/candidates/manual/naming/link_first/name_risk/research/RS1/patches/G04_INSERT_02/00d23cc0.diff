@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScript_scalardeletingdestructor_00d23cc0.cpp b/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScript_scalardeletingdestructor_00d23cc0.cpp
+index c347581..77f808f 100644
+--- a/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScript_scalardeletingdestructor_00d23cc0.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScript_scalardeletingdestructor_00d23cc0.cpp
+@@ -24,6 +24,9 @@ public:
+     CQ_BreakSiegeScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CQ_BreakSiegeScript::CQ_BreakSiegeScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

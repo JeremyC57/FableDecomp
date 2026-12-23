@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e8/NScriptCVFishingCompetitionScript_Alloc_00e81eb0.cpp b/rebuild/src/compiled/00/e8/NScriptCVFishingCompetitionScript_Alloc_00e81eb0.cpp
+index 9fea519..ba33708 100644
+--- a/rebuild/src/compiled/00/e8/NScriptCVFishingCompetitionScript_Alloc_00e81eb0.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVFishingCompetitionScript_Alloc_00e81eb0.cpp
+@@ -59,6 +59,11 @@ public:
+     CV_FishingCompetitionScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+     virtual ~CV_FishingCompetitionScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CScriptBase* __fastcall CV_FishingCompetitionScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e2/NScriptCQSGuardianSisterInfoScript_scalardeletingdestructor_00e267c0.cpp b/rebuild/src/compiled/00/e2/NScriptCQSGuardianSisterInfoScript_scalardeletingdestructor_00e267c0.cpp
+index 886134e..b816d45 100644
+--- a/rebuild/src/compiled/00/e2/NScriptCQSGuardianSisterInfoScript_scalardeletingdestructor_00e267c0.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSGuardianSisterInfoScript_scalardeletingdestructor_00e267c0.cpp
+@@ -24,6 +24,9 @@ public:
+     CQS_GuardianSisterInfoScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CQS_GuardianSisterInfoScript::CQS_GuardianSisterInfoScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

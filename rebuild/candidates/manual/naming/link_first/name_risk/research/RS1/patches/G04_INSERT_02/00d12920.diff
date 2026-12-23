@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBanditCampBossBattleScript_Alloc_00d12920.cpp b/rebuild/src/compiled/00/d1/NScriptCQBanditCampBossBattleScript_Alloc_00d12920.cpp
+index 6d33a5c..45dd858 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBanditCampBossBattleScript_Alloc_00d12920.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBanditCampBossBattleScript_Alloc_00d12920.cpp
+@@ -17,6 +17,10 @@ public:
+     virtual ~CQ_BanditCampBossBattleScript();    // ??1CQ_BanditCampBossBattleScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x70 - 0x48];    // +0x48 (the script's own members; retail sizeof 0x70)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ CScriptBase* __fastcall CQ_BanditCampBossBattleScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

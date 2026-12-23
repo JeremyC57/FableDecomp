@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIBully_GetParentScript_00daed00.cpp b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIBully_GetParentScript_00daed00.cpp
+index 2f715a7..a133447 100644
+--- a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIBully_GetParentScript_00daed00.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIBully_GetParentScript_00daed00.cpp
+@@ -50,6 +50,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

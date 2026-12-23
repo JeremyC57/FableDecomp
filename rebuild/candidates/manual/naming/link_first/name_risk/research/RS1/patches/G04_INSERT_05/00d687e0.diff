@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsWillScriptCWillWhisper_OnPredicateFail_00d687e0.cpp b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsWillScriptCWillWhisper_OnPredicateFail_00d687e0.cpp
+index eabc520..082d23d 100644
+--- a/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsWillScriptCWillWhisper_OnPredicateFail_00d687e0.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsWillScriptCWillWhisper_OnPredicateFail_00d687e0.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@EAEXXZ (slot 5)
++private:
++    virtual void Init();
+ };
+ };
+ 

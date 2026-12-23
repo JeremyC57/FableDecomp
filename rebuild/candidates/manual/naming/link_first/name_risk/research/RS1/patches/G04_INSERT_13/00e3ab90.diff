@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e3/NScriptCVBordelloScriptCBordelloLady_Alloc_00e3ab90.cpp b/rebuild/src/compiled/00/e3/NScriptCVBordelloScriptCBordelloLady_Alloc_00e3ab90.cpp
+index 605f660..da8b9ed 100644
+--- a/rebuild/src/compiled/00/e3/NScriptCVBordelloScriptCBordelloLady_Alloc_00e3ab90.cpp
++++ b/rebuild/src/compiled/00/e3/NScriptCVBordelloScriptCBordelloLady_Alloc_00e3ab90.cpp
+@@ -67,6 +67,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

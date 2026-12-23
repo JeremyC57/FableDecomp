@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScript_OnPersist_00e27e60.cpp b/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScript_OnPersist_00e27e60.cpp
+index 37b2e74..f7032a8 100644
+--- a/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScript_OnPersist_00e27e60.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSGuardianTrophyDealerInfoScript_OnPersist_00e27e60.cpp
+@@ -27,6 +27,8 @@ public:
+     bool PieceOver;   // +0x48 (persisted under this name; offset from the landed byte-matching OnPersist)
+ public:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CQS_GuardianTrophyDealerInfoScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
++public:
++    virtual void Init();
+ };
+ CQS_GuardianTrophyDealerInfoScript::CQS_GuardianTrophyDealerInfoScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingScript_Alloc_00d50600.cpp b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingScript_Alloc_00d50600.cpp
+index 2269520..b0de9ca 100644
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingScript_Alloc_00d50600.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingScript_Alloc_00d50600.cpp
+@@ -36,6 +36,11 @@ public:
+     unsigned char _members[0x60 - 0x48];          // POD members up to the timer
+     CTimer        WillHelpTimer;                            // +0x60
+     unsigned char _tail[0x4];                           // members after the timer
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CScriptBase* __fastcall CQ_GuildTrainingScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

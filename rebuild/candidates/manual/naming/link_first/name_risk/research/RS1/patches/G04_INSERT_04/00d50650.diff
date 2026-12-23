@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingScript_scalardeletingdestructor_00d50650.cpp b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingScript_scalardeletingdestructor_00d50650.cpp
+index 85e82c7..ca0bdd3 100644
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingScript_scalardeletingdestructor_00d50650.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingScript_scalardeletingdestructor_00d50650.cpp
+@@ -33,6 +33,11 @@ public:
+     CQ_GuildTrainingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x60 - 0x48];           // POD members up to the timer
+     CTimer        WillHelpTimer;                            // +0x60
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ 
+ CQ_GuildTrainingScript::CQ_GuildTrainingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

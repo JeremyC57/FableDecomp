@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScript_scalardeletingdestructor_00ed4a80.cpp b/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScript_scalardeletingdestructor_00ed4a80.cpp
+index 54e886d..efc1842 100644
+--- a/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScript_scalardeletingdestructor_00ed4a80.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScript_scalardeletingdestructor_00ed4a80.cpp
+@@ -24,6 +24,8 @@ public:
+     CV_StatueMasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
+ };
+ CV_StatueMasterScript::CV_StatueMasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

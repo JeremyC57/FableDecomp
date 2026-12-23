@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCOVIDeadFather_OnPredicateFail_00db8260.cpp b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCOVIDeadFather_OnPredicateFail_00db8260.cpp
+index 9a0bbd4..b4f9c4d 100644
+--- a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCOVIDeadFather_OnPredicateFail_00db8260.cpp
++++ b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCOVIDeadFather_OnPredicateFail_00db8260.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@COVI_DeadFather@CQ_NewOakValeIntroScript@NScript@@EAEXXZ (slot 5)
++private:
++    virtual void Init();
+ };
+ };
+ 

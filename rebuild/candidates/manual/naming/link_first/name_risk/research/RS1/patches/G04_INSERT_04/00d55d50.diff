@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScript_scalardeletingdestructor_00d55d50.cpp b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScript_scalardeletingdestructor_00d55d50.cpp
+index 567e998..bc8f547 100644
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScript_scalardeletingdestructor_00d55d50.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScript_scalardeletingdestructor_00d55d50.cpp
+@@ -24,6 +24,8 @@ public:
+     CQ_GuildTrainingPreMeleeScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
+ };
+ CQ_GuildTrainingPreMeleeScript::CQ_GuildTrainingPreMeleeScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

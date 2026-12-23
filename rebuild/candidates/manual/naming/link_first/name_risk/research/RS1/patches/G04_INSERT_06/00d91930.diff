@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp
+index 4f6254b..98389d9 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCHobbeTorrent_OnPersist_00d91930.cpp
+@@ -48,6 +48,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@EAEXAAVCPersistContext@@@Z (slot 4)
++private:
++    virtual void Init();
+ };
+ };
+ 

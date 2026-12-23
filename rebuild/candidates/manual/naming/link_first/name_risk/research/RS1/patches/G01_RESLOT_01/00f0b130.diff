@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_DoQuest_00f0b130.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_DoQuest_00f0b130.cpp
+index 2d3d021..a762b8c 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_DoQuest_00f0b130.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_DoQuest_00f0b130.cpp
+@@ -67,13 +67,17 @@ void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+ #include "engine/CCountedPointer.h"
+ struct CScriptThingImpl;
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C
+     CCountedPointer<CScriptThingImpl> PImp;             // +0x04
+     CScriptThing() {}
+     FABLE_FORCEINLINE ~CScriptThing() {}                    // out-of-line copy 0x004AA840
+     CScriptThing& operator=(const CScriptThing& other); // 0x008AB980
+ public:
+-    virtual CCharString GetDataString() const;   // 0x004AA900
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
++
+ };
+ namespace std {
+ template <class T> class allocator;

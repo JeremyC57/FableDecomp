@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_Main_00ef3f00.cpp b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_Main_00ef3f00.cpp
+index 3d71fb5..f683499 100644
+--- a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_Main_00ef3f00.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_Main_00ef3f00.cpp
+@@ -104,6 +104,8 @@ inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAli
+ struct CScriptThingInline : CBaseClass {                // the same object, destroyed by the inline body
+  CCountedPointer<CScriptThingImpl> PImp;
+  FABLE_FORCEINLINE ~CScriptThingInline() { }
++    
++
+ };
+ struct CScriptThingLocal {                              // a by-value CScriptThing result held without an implicit destructor
+  void* vptr;
+@@ -1006,6 +1008,7 @@ struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x01260
+  FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+ };
+ enum EScriptEntityMoveType;
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 16 bytes
+  struct Words {                                     // CCountedPointer<void> {Data, Info}, released by hand
+   void* Data; CCPPointerInfo* Info;
+@@ -1021,10 +1024,13 @@ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:
+   }
+  } PImp;
+  CScriptGameResourceObjectScriptedThingBase() { PImp.Data = 0; PImp.Info = 0; }
+- virtual void s001();
++ 
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
++
+  bool IsValid() const;                                // 0x00CD23B9
+  void Release();                                    // 0x00CD2770
+- virtual void MoveToThing(const CScriptThing&, float, EScriptEntityMoveType, bool, bool, bool, bool);   // 0x007E7300
+  void Destroy();                                    // ~CScriptGameResourceObjectScriptedThingBase, out of line 0x007E74D0
+  FABLE_FORCEINLINE void DestroyInline()
+  {

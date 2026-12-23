@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCTollBandit_Alloc_00e48b40.cpp b/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCTollBandit_Alloc_00e48b40.cpp
+index 32bbaa2..7fbaba4 100644
+--- a/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCTollBandit_Alloc_00e48b40.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCTollBandit_Alloc_00e48b40.cpp
+@@ -60,6 +60,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

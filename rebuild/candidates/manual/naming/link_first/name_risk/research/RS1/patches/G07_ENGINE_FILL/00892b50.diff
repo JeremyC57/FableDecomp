@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_CameraCircleAroundThing_00892b50.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_CameraCircleAroundThing_00892b50.cpp
+index fb19cf1..9e06afd 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_CameraCircleAroundThing_00892b50.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_CameraCircleAroundThing_00892b50.cpp
+@@ -29,6 +29,15 @@ public:
+     unsigned char _pad04[0x4c - 4];
+     CScriptModuleBase();                                 // 0x005ED070
+     virtual ~CScriptModuleBase();
++    virtual void Update() = 0;
++    virtual bool IsFinished() const;
++    virtual bool IsShortenOnOcclusion() const;
++    virtual bool IsStretchAroundHero() const;
++    virtual bool GetModuleFOV(float&) const;
++    virtual bool GetModuleRollAngle(float&) const;
++    virtual bool ResetCameraOnEnd() const;
++    protected: virtual void OnInitLeaf(); public:
++
+ };
+ class CScriptModuleDollyThing : public CScriptModuleBase {     // vtable 0x01278188
+ public:
+@@ -37,6 +46,8 @@ public:
+     float     TimeFor360Turn;                            // +0x5c
+     CScriptModuleDollyThing(CThing* rotThing, const C3DVector& dollyVector, float timeFor360Turn)
+         : RotThing(rotThing), DollyVector(dollyVector), TimeFor360Turn(timeFor360Turn) {}
++
++    virtual void Update();
+ };
+ }
+ class CCPPointerInfo { public:

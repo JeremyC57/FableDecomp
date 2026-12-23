@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScript_CQEndGameFocalSitesScript_00d2f640.cpp b/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScript_CQEndGameFocalSitesScript_00d2f640.cpp
+index a5c8df1..3d52832 100644
+--- a/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScript_CQEndGameFocalSitesScript_00d2f640.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScript_CQEndGameFocalSitesScript_00d2f640.cpp
+@@ -63,6 +63,11 @@ public:
+     CTimer      JackTimer;                                               // +0x88
+     CTimer      WorldTimer;                                              // +0x8c
+     bool        JackReached;                                             // +0x90
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CQ_EndGameFocalSitesScript::CQ_EndGameFocalSitesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

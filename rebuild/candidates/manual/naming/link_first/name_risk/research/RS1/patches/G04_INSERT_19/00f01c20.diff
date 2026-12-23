@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQCinemaTestScriptCDummy_OnPredicateFail_00f01c20.cpp b/rebuild/src/compiled/00/f0/NScriptCQCinemaTestScriptCDummy_OnPredicateFail_00f01c20.cpp
+index c2209ac..6173552 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQCinemaTestScriptCDummy_OnPredicateFail_00f01c20.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQCinemaTestScriptCDummy_OnPredicateFail_00f01c20.cpp
+@@ -46,6 +46,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CDummy@CQ_CinemaTestScript@NScript@@EAEXXZ (slot 5)
++private:
++    virtual void Init();
+ };
+ };
+ 

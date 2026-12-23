@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScript_scalardeletingdestructor_00e477d0.cpp b/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScript_scalardeletingdestructor_00e477d0.cpp
+index 4581cc5..6206789 100644
+--- a/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScript_scalardeletingdestructor_00e477d0.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScript_scalardeletingdestructor_00e477d0.cpp
+@@ -10,11 +10,17 @@ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
++class CPersistContext;
+ namespace NScript {
+ class CV_BanditCampPathScript {
+ public:
+     CV_BanditCampPathScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // 0x00E46BD0
+-    virtual ~CV_BanditCampPathScript();                 // 0x00E477F0 (??1CV_BanditCampPathScript@NScript@@UAE@XZ)
++    virtual ~CV_BanditCampPathScript();
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++                 // 0x00E477F0 (??1CV_BanditCampPathScript@NScript@@UAE@XZ)
+ };
+ }
+ 

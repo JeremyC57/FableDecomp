@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_scalardeletingdestructor_00d90b10.cpp b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_scalardeletingdestructor_00d90b10.cpp
+index 917e632..dea6c5e 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_scalardeletingdestructor_00d90b10.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_scalardeletingdestructor_00d90b10.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

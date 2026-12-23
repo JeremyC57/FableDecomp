@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCBanditForger_GetParentScript_00d0c360.cpp b/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCBanditForger_GetParentScript_00d0c360.cpp
+index fe2597d..a03672c 100644
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCBanditForger_GetParentScript_00d0c360.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCBanditForger_GetParentScript_00d0c360.cpp
+@@ -45,6 +45,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

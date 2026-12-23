@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCMotherTorture_GetParentScript_00dee240.cpp b/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCMotherTorture_GetParentScript_00dee240.cpp
+index 6ca3fe2..458049c 100644
+--- a/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCMotherTorture_GetParentScript_00dee240.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCMotherTorture_GetParentScript_00dee240.cpp
+@@ -45,6 +45,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

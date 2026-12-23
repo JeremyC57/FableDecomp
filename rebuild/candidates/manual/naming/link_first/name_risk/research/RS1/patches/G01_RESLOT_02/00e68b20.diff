@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_PlayCutscene_00e68b20.cpp b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_PlayCutscene_00e68b20.cpp
+index 4156b57..549fe84 100644
+--- a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_PlayCutscene_00e68b20.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_PlayCutscene_00e68b20.cpp
+@@ -44,6 +44,7 @@ public:
+     CScriptGameResourceObjectBase() { }
+     virtual ~CScriptGameResourceObjectBase() { }
+ };
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase {   // vtable 0x0127094C, 0x10 bytes
+ public:
+     CCountedPointer<CScriptGameResourceObjectScriptedThingBase> PImp;   // +0x08
+@@ -53,6 +54,10 @@ public:
+         PImp = other.PImp;
+         return *this;
+     }
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase {   // vtable 0x01260EF4, 0x10 bytes
+ public:

@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/df/CQSecretPassageScript_PrisonEscape_00df0b70.cpp b/rebuild/src/compiled/00/df/CQSecretPassageScript_PrisonEscape_00df0b70.cpp
+index 3940246..9d843a9 100644
+--- a/rebuild/src/compiled/00/df/CQSecretPassageScript_PrisonEscape_00df0b70.cpp
++++ b/rebuild/src/compiled/00/df/CQSecretPassageScript_PrisonEscape_00df0b70.cpp
+@@ -38,12 +38,17 @@ class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable
+     virtual ~CScriptGameResourceObjectBase() {}
+ };
+ struct CCountedPointerWords { void* Data; void* Info; CCountedPointerWords() : Data(0), Info(0) { } };
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C
+     CCountedPointerWords PImp;
+     virtual ~CScriptGameResourceObjectScriptedThingBase();   // 0x007E74D0
+     bool IsValid() const;                                 // 0x00CD23B9
+     void Release();                                     // 0x00CD2770
+     CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);   // 0x008ABD10
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ struct CMovieImpPointer {
+     void* Data;

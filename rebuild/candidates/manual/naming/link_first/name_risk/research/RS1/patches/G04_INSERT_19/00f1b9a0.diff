@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellExitGuard_scalardeletingdestructor_00f1b9a0.cpp b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellExitGuard_scalardeletingdestructor_00f1b9a0.cpp
+index 8cf174e..52b07a5 100644
+--- a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellExitGuard_scalardeletingdestructor_00f1b9a0.cpp
++++ b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellExitGuard_scalardeletingdestructor_00f1b9a0.cpp
+@@ -46,6 +46,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

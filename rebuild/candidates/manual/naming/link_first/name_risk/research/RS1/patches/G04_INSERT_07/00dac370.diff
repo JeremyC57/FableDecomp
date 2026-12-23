@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVILiveFather_scalardeletingdestructor_00dac370.cpp b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVILiveFather_scalardeletingdestructor_00dac370.cpp
+index 183cbb9..425b603 100644
+--- a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVILiveFather_scalardeletingdestructor_00dac370.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVILiveFather_scalardeletingdestructor_00dac370.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/90/CScriptGameResourceObjectScriptedThingBase_CScriptGameResourceObjectScriptedThingBase_00905330.cpp b/rebuild/src/compiled/00/90/CScriptGameResourceObjectScriptedThingBase_CScriptGameResourceObjectScriptedThingBase_00905330.cpp
+index b987bcb..4c2bc5c 100644
+--- a/rebuild/src/compiled/00/90/CScriptGameResourceObjectScriptedThingBase_CScriptGameResourceObjectScriptedThingBase_00905330.cpp
++++ b/rebuild/src/compiled/00/90/CScriptGameResourceObjectScriptedThingBase_CScriptGameResourceObjectScriptedThingBase_00905330.cpp
+@@ -32,9 +32,14 @@ struct CCountedPointer_ScriptedThingBase {            // CCountedPointer<CScript
+ #define FABLE_RETAIL_BASE_OBJECT
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+ 
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:
+     CCountedPointer_ScriptedThingBase PImp;           // +0x08 PImp_Data / +0x0c PImp_Info
+-    virtual void v00();
++    
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
++
+     CScriptGameResourceObjectScriptedThingBase(const CScriptGameResourceObjectScriptedThingBase& other);
+ };
+ 

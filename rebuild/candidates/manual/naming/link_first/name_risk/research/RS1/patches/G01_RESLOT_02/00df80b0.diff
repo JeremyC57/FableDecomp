@@ -1,0 +1,56 @@
+diff --git a/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Main_00df80b0.cpp b/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Main_00df80b0.cpp
+index c30b790..c1f0e77 100644
+--- a/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Main_00df80b0.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Main_00df80b0.cpp
+@@ -36,7 +36,7 @@ class CRGBColour { public:                                    // D3DCOLOR byte o
+     CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+ };
+ #include "engine/fable_nscript_forward.h"   // the PDB enums the row used typedef stand-ins for
+-typedef long EScriptEntityMoveType;
++enum EScriptEntityMoveType;
+ #define FABLE_RETAIL_BASE_OBJECT
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+ class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
+@@ -49,15 +49,12 @@ struct CResourcePImp {                                 // the handles' counted i
+     CResourcePImp() : Data(0), Info(0) { }
+     ~CResourcePImp();                                  // 0x006E7AB0
+ };
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
+-    virtual void h001(); virtual void h002(); virtual void h003(); virtual void h004();
+-    virtual void MoveToThing(const CScriptThing& thing, float speed, EScriptEntityMoveType moveType, bool a, bool b, bool c, bool d);   // slot 5 (+0x14)
+-    virtual void h006(); virtual void h007(); virtual void h008(); virtual void h009(); virtual void h010(); virtual void h011();
+-    virtual CScriptThing GetScriptThing() const;   // slot 12 (+0x30)
+-    virtual void Speak(const CScriptThing& listener, const char* text, ETextGroupSelectionMethod method, bool a, bool b, bool c);   // slot 13 (+0x34)
+-    virtual void h014(); virtual void h015(); virtual void h016(); virtual void h017(); virtual void h018(); virtual void h019(); virtual void h020(); virtual void h021();
+-    virtual void h022(); virtual void h023(); virtual void h024(); virtual void h025();
+-    virtual bool IsPerformingScriptTask() const;   // slot 26 (+0x68)
++    
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+     CResourcePImp PImp;                                // +0x08
+     CScriptGameResourceObjectScriptedThingBase() { }
+     virtual ~CScriptGameResourceObjectScriptedThingBase();   // 0x007E74D0
+@@ -177,17 +174,14 @@ struct GameCalls {                                     // CGameScriptInterface v
+     virtual void g650(); virtual void g651(); virtual void g652(); virtual void g653(); virtual void g654();
+     virtual CCharString GetActiveQuestName() const;   // slot 655 (+0xa3c)
+ };
+-namespace NScript {
+-class __declspec(novtable) CPredicateBase
+-{
+-public:
+-    virtual void v00();
+-};
+-}
++#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
++#include "engine/CPredicateBase.h"
+ namespace NScript {
+ class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0: a predicate holding a script thing
+     CScriptThing m_thing;                              // +0x04
+     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
++    virtual bool operator()() const;
++    virtual CPredicateBase* Clone() const;
+     virtual ~CIsThingAlive() { }
+ };
+ }

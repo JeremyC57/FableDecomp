@@ -1,0 +1,53 @@
+diff --git a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCInfectedBalverine_Main_00e02950.cpp b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCInfectedBalverine_Main_00e02950.cpp
+index a309031..65fbe74 100644
+--- a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCInfectedBalverine_Main_00e02950.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCInfectedBalverine_Main_00e02950.cpp
+@@ -148,7 +148,7 @@ typedef long ECrime;
+ typedef long ECutsceneBehaviour;
+ typedef long EDoorTriggerType;
+ typedef long EGameAction;
+-typedef long EHeroAbility;
++enum EHeroAbility;
+ typedef long EHeroTitle;
+ typedef long EHeroTrainableStatType;
+ typedef long EMiniGameType;
+@@ -159,7 +159,7 @@ typedef long EOpinionAttitudeType;
+ typedef long EOpinionDeedType;
+ typedef long EOpinionPostDeedType;
+ typedef long EOpinionReactionType;
+-typedef long EScriptAIPriority;
++enum EScriptAIPriority;
+ typedef long EScriptVillageAttitude;
+ typedef long EScriptingStateGroups;
+ typedef long ESex;
+@@ -1018,17 +1018,17 @@ virtual void SetIsPushableByHero(CScriptThing, bool); //slot844 0x008a6dd0
+ struct CCountedPointerWords { void* Data; void* Info; CCountedPointerWords() : Data(0), Info(0) { } };
+ #define FABLE_RETAIL_BASE_OBJECT
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C
+  CCountedPointerWords PImp;
+  CScriptGameResourceObjectScriptedThingBase() : CBaseObject(), PImp() { }
+  virtual ~CScriptGameResourceObjectScriptedThingBase();   // 0x007E74D0
+  bool IsValid() const;                                // 0x00CD23B9
+  void Release();                                    // 0x00CD2770
+- virtual void PlayLoopingAnimation(const CCharString&, long, bool, bool, bool, bool, bool, bool, bool);   // 0x007E73F0
+- virtual void ClearAllActionsIncludingLoopingAnimations();  // 0x007E7410
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ public:
+-    virtual bool IsPerformingScriptTask() const;   // 0x007E7450
+-    virtual void PlayCombatAnimation(const CCharString&, bool, bool, bool, bool, bool, bool);   // 0x007E73E0
+ };
+ extern GameCalls* g_pGameScriptInterface;          // 0x0143E8F8
+ bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+@@ -1065,7 +1065,7 @@ void CInfectedBalverine::Main()
+  CScriptGameResourceObjectScriptedThingBase handle;
+  if (handle.IsValid())
+   handle.Release();
+- while (!Game->StartScriptingEntity(Me, handle, 4)) {
++ while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)4)) {
+   Game->NewScriptFrame();
+   if (IsActiveThreadTerminating()) return;
+  }

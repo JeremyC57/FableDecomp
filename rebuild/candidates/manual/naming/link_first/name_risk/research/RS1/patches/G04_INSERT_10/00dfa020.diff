@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScript_Alloc_00dfa020.cpp b/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScript_Alloc_00dfa020.cpp
+index c8881b4..3ab67f4 100644
+--- a/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScript_Alloc_00dfa020.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScript_Alloc_00dfa020.cpp
+@@ -56,6 +56,10 @@ public:
+     CQ_TraderConflictEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+     virtual ~CQ_TraderConflictEvilScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ CScriptBase* __fastcall CQ_TraderConflictEvilScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

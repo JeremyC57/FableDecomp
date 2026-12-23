@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScriptCTOLAcolyteGood_Alloc_00edc1d0.cpp b/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScriptCTOLAcolyteGood_Alloc_00edc1d0.cpp
+index 94deaca..a1f0172 100644
+--- a/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScriptCTOLAcolyteGood_Alloc_00edc1d0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScriptCTOLAcolyteGood_Alloc_00edc1d0.cpp
+@@ -57,6 +57,10 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
+ };
+ };
+ 

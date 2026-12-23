@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/ea/NScriptCVLostTraderScriptCLostTraderTrader_OnPersist_00ea5960.cpp b/rebuild/src/compiled/00/ea/NScriptCVLostTraderScriptCLostTraderTrader_OnPersist_00ea5960.cpp
+index 0ca4fc3..fa494c0 100644
+--- a/rebuild/src/compiled/00/ea/NScriptCVLostTraderScriptCLostTraderTrader_OnPersist_00ea5960.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVLostTraderScriptCLostTraderTrader_OnPersist_00ea5960.cpp
+@@ -51,6 +51,9 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CLostTraderTrader@CV_LostTraderScript@NScript@@EAEXAAVCPersistContext@@@Z (slot 4)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

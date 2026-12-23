@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMaze_OnPredicateFail_00ee0120.cpp b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMaze_OnPredicateFail_00ee0120.cpp
+index 06cc4b8..5a02748 100644
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMaze_OnPredicateFail_00ee0120.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMaze_OnPredicateFail_00ee0120.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CTH_Maze@CV_TravellingHeroesScript@NScript@@EAEXXZ (slot 5)
++private:
++    virtual void Init();
+ };
+ };
+ 

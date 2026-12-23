@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScript_CQOpeningGraveyardSecretPassageScript_00dc2570.cpp b/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScript_CQOpeningGraveyardSecretPassageScript_00dc2570.cpp
+index 05dc480..fd77533 100644
+--- a/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScript_CQOpeningGraveyardSecretPassageScript_00dc2570.cpp
++++ b/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScript_CQOpeningGraveyardSecretPassageScript_00dc2570.cpp
+@@ -59,6 +59,11 @@ class CQ_OpeningGraveyardSecretPassageScript : public CQuestScriptObject { publi
+     bool VisitorsAttacked;                              // +0x70
+     virtual ~CQ_OpeningGraveyardSecretPassageScript();
+     CQ_OpeningGraveyardSecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ 
+ CQ_OpeningGraveyardSecretPassageScript::CQ_OpeningGraveyardSecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

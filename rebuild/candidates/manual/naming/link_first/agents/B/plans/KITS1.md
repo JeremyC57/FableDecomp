@@ -67,7 +67,7 @@ Rows (29), in groups that do not depend on each other (first the groups with a n
 - 006c5f80 `/home/user/FableDecomp/rebuild/candidates/manual/naming/link_first/agents/B/state/STRONG/research/SR5/recipes/006c5f80.cpp`: graded today RELOCATION_MATCH, no differing copy; as 006c5a50
 
 **K1_1.14** closes 004855a3 (1) 004a9cf0 (1); sheet LIST_CLEAR: READY TO TRY (compile 004ad650 and 0047d78b; the other two are respells)
-- 0047d78b `<plans>/src1/0047d78b.cpp`: graded today RELOCATION_MATCH, copies that differ from the bound address: 004159b0 (unused, stands at HEAD); today's text plus the list edit; its unused copy of 004159b0 stands at HEAD unchanged
+- 0047d78b `<plans>/src1/0047d78b.cpp`: graded today RELOCATION_MATCH, copies that differ from the bound address: 004159b0 (unused); today's text plus the list edit; its unused copy of 004159b0 stands at HEAD unchanged
 - 0047e07f `<lane>/0047e07f.cpp`: graded today RELOCATION_MATCH, no differing copy
 - 004ad650 `<plans>/src1/004ad650.cpp`: graded today RELOCATION_MATCH, no differing copy
 - 004a0220 `<lane>/004a0220.cpp`: graded today RELOCATION_MATCH, no differing copy
@@ -79,8 +79,8 @@ Rows (29), in groups that do not depend on each other (first the groups with a n
 - 00ad71b0 `<lane>/00ad71b0.cpp`: graded today RELOCATION_MATCH, no differing copy
 
 **K1_1.16** closes 005c08d3 (2); sheet FINDIF_CATEGORY: READY TO TRY (compile 005bf414 and 005bf654)
-- 005bf414 `<plans>/src1/005bf414.cpp`: graded today RELOCATION_MATCH, copies that differ from the bound address: 004365b0 (used, stands at HEAD)
-- 005bf654 `<plans>/src1/005bf654.cpp`: graded today RELOCATION_MATCH, copies that differ from the bound address: 005b1e5a (used, stands at HEAD)
+- 005bf414 `<plans>/src1/005bf414.cpp`: graded today RELOCATION_MATCH, copies that differ from the bound address: 004365b0 (used)
+- 005bf654 `<plans>/src1/005bf654.cpp`: graded today RELOCATION_MATCH, copies that differ from the bound address: 005b1e5a (used)
 
 **K1_1.17** closes 0045228f (2); sheet TRANSFER_CDEFSTRING: READY
 - 00463bff `<lane>/00463bff.cpp`: graded today RELOCATION_MATCH, no differing copy
@@ -212,7 +212,7 @@ Rows (14), in groups that do not depend on each other (first the groups with a n
 **K1_3.3** closes 00454404 (1) 005e16f0 (1) 005e18b0 (1) 005e31f0 (2); see also sheet ANIMENTRY; see also sheet QUESTBOAST_COPY; see also sheet GROWTH
 - 00471a4f `<plans>/src1/00471a4f.cpp`: graded today RELOCATION_MATCH, no differing copy
 - 00471865 `<plans>/src1/00471865.cpp`: source ready, not compiled today
-- 005e31f0 `<plans>/src1/005e31f0.cpp`: graded today RELOCATION_MATCH, no differing copy
+- 005e31f0 `<plans>/src1/005e31f0.cpp`: source ready, not compiled today
 - 005e3170 `<plans>/src1/005e3170.cpp`: graded today RELOCATION_MATCH, no differing copy
 - 005e3920 `<plans>/src1/005e3920.cpp`: graded today RELOCATION_MATCH, copies that differ from the bound address: 005e2b30 (unused, NEW: HEAD does not have it); FACTS shows it calls 00454404 under DestroyRange; the draft also gives its calls to 005e2b30 and 005e2c20 their landed names
 - 005dcf70 `<plans>/src1/005dcf70.cpp`: graded today RELOCATION_MATCH, copies that differ from the bound address: 00471a09 (unused, NEW: HEAD does not have it); string and def classes from the shared headers (closes its part of sheet DEFSTRING_EQ too), __copy with the right name and the body of the home 005e18b0 visible (declared only it does not match). ONE edit for K1_3 and K1_7: build it here
@@ -500,13 +500,13 @@ Rows (11), in groups that do not depend on each other (first the groups with a n
 - 00830fe0 `<lane>/00830fe0.cpp`: source ready, not compiled today
 
 **K1_19.8** closes no name of the list
-- 004616d6 `<lane>/004616d6.cpp`: needs a claim; source ready, not compiled today
+- 004616d6 `<lane>/004616d6.cpp`: source ready, not compiled today
 
 **K1_19.9** closes no name of the list
-- 0046190a `<lane>/0046190a.cpp`: needs a claim; source ready, not compiled today
+- 0046190a `<lane>/0046190a.cpp`: source ready, not compiled today
 
 **K1_19.10** closes no name of the list
-- 00466889 `<lane>/00466889.cpp`: needs a claim; source ready, not compiled today
+- 00466889 `<lane>/00466889.cpp`: source ready, not compiled today
 
 
 ## K1_7 QUESTS, FINDS AND LISTS: READY TO BUILD (2026-12-23)
@@ -966,7 +966,8 @@ Rows (5):
 - 004ff150 `<plans>/src4/004ff150.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
 - 0059b79a `<plans>/src4/0059b79a.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
 
-**Result.** Lines table: `<plans>/K1_13_lines.tsv` (5 self, 5 source, 5 test, 1 move). Names that become equal to the original (1): 004fab40. lmpre.sh: 0 new models, OK. No landed row outside the kit binds or defines a name the kit takes off (checked with the object census and reloc_bindings.tsv). 
+**Result.** Lines table: `<plans>/K1_13_lines.tsv` (5 self, 5 source, 5 test, 1 move). Names that become equal to the original (1): 004fab40. lmpre.sh: 0 new models, OK. No landed row outside the kit binds or defines a name the kit takes off (checked with the object census and reloc_bindings.tsv).
+
 
 ## K1_14 STLPORT STRING HELPERS: READY, 4 rows, no header edit; graded and tested 2026-12-23 (SR29)
 
@@ -1031,11 +1032,16 @@ Rows (4):
 
 **Result.** Lines table: `<plans>/K1_14_lines.tsv` (4 self, 1 flags, 4 source, 4 test, 12 call, 7 move, 4 stays_open). Names that become equal to the original (7): 0055ecb0 0055f710 0055fb80 00560bb0 00566ea0 00569940 0090aec0. lmpre.sh: 0 new models, OK. No landed row outside the kit binds or defines a name the kit takes off (checked with the object census and reloc_bindings.tsv). 
 
-**Result.** Lines table: `<plans>/K1_14_lines.tsv` (4 self, 1 flags, 4 source, 4 test, 12 call, 7 move, 4 stays_open). Names that become equal to the original (7): 0055ecb0 0055f710 0055fb80 00560bb0 00566ea0 00569940 0090aec0. lmpre.sh: 0 new models, OK. No landed row outside the kit binds or defines a name the kit takes off (checked with the object census and reloc_bindings.tsv). 
+**Result.** Lines table: `<plans>/K1_14_lines.tsv` (4 self, 1 flags, 4 source, 4 test, 12 call, 7 move, 4 stays_open). Names that become equal to the original (7): 0055ecb0 0055f710 0055fb80 00560bb0 00566ea0 00569940 0090aec0. lmpre.sh: 0 new models, OK. No landed row outside the kit binds or defines a name the kit takes off (checked with the object census and reloc_bindings.tsv).
+
 
 ## K1_15 HERO MORPHS AND BLENDS: sheets BLEND_ASSIGN, HDR_BLENDDESC, BLURRED_ATTITUDES; not compiled today
 
 Closes 8 names: 005baf28 005bb346 006cab60 006cac20 0067c720 0067c8b0 0067c9f0 0067ca70
+
+**Note from SR24 (2026-12-23, asked for by main):** 1. B6 took 0067cc50 out of k38 because its copy of 00431f10 (??4CDefClassBase@@QAEAAV0@ABV0@@Z) differs and is referenced (by ??4CParentDefClassBase and ??4CBlurredAttitudesDef);
+with the draft <lane>/0067cc50.cpp that copy still has 102 bytes and differs from its first byte on, while the row and its copies of 0067c8b0 0067c720 0067c9f0 0067ca70 equal retail.
+2. The two gaps of HOT_GAPS cure more than one name: 006cade0 (005baf28) also cures 006cab60, and 0067cc50 (0067c8b0) also cures 0067c720 0067c9f0 0067ca70.
 
 Sheets: BLEND_ASSIGN HDR_BLENDDESC BLURRED_ATTITUDES
 
@@ -1191,7 +1197,8 @@ Rows (25):
 - 00515020 `<plans>/src4/00515020.cpp`: RELOCATION_MATCH; test PASS; new self ??$_M_allocate_and_copy@PAVCMapInfo@@@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEPAVCMapInfo@@; no used differing copy beyond HEAD's
 - 005190b0 `<plans>/src4/005190b0.cpp`: RELOCATION_MATCH; test PASS; new self ??$copy@PAVCMapInfo@@PAV1@@std@@YIPAVCMapInfo@@PAV1@00@Z; no used differing copy beyond HEAD's
 
-**Result.** Lines table: `<plans>/K1_17_lines.tsv` (25 self, 25 source, 25 test, 24 call, 3 stays_open, 12 move). Names that become equal to the original (12): 00515020 005150e0 005152c0 00519800 00519cd0 005dfa50 006aee40 00738980 00738f90 00799fb0 0085ad30 00867f60. lmpre.sh: 0 new models, OK. No landed row outside the kit binds or defines a name the kit takes off (checked with the object census and reloc_bindings.tsv). 
+**Result.** Lines table: `<plans>/K1_17_lines.tsv` (25 self, 25 source, 25 test, 24 call, 3 stays_open, 12 move). Names that become equal to the original (12): 00515020 005150e0 005152c0 00519800 00519cd0 005dfa50 006aee40 00738980 00738f90 00799fb0 0085ad30 00867f60. lmpre.sh: 0 new models, OK. No landed row outside the kit binds or defines a name the kit takes off (checked with the object census and reloc_bindings.tsv).
+
 
 ## K1_20 CALLERS OF VECTOR<LONG> OVERFLOW: READY TO BUILD (2026-12-23)
 
@@ -1241,6 +1248,72 @@ Rows (20), in groups that do not depend on each other (first the groups with a n
 - 00be2280 `<plans>/src1/00be2280.cpp`: source ready, not compiled today
 
 
+## K1_23 COPY INSTANCES CALLED UNDER MADE-UP NAMES: READY TO BUILD (2026-12-23)
+
+Closes 5 names: 00722c90 00769c00 007b5400 007ce1f0 0084f130
+
+What it is: five std::__copy instances of HOT.tsv with made-up names (00722c90 00769c00 007b5400 007ce1f0 0084f130), their callers, and the deque unit of the bribe list
+(007b4f70 007b5270 007b4980), whose old names lack STLport's allocator argument.
+Forms: 00722c90 00769c00 0084f130 007b5400 007b4f70 007b5270 007b4980 are explicit instances of the shared headers on the real element types; 007b5530 007b5560 are thin rows of 007b3760;
+007cf110 stands on the text of its landed twin 007cdfe0; both now declare the six overrides of CTCBase that retail's class tables 0126EFBC and 0126F13C hold (names in Ego_r.pdb and FableWin.pdb; HasFrameUpdate of both classes in FableWin.pdb only: one PDB).
+Headers: none. Local models (lmpre.sh): 0 new. Drafts: src1/, but 007cdfe0 and 007cf110 from src_K1_23/ (the src1 texts of these two are older and fail vtpre). 16 rows. Build together: 007b3760 with 007b5400 007b5530 007b5560 007b4f70 007b5270 007b4980. Lines: K1_23_lines.tsv.
+Checked: every row compiled alone in an overlay with all texts: MATCH / RELOCATION_MATCH. All landed tests pass unchanged. The target of every call and data reference was compared with retail:
+one other name is left, as at HEAD: the call of 007b5030 in 007b3760 007b5530 007b5560.
+Used differing copies: three, each byte for byte as at HEAD: 00722f30 (00722c30), 0076b320 (007698c0), 007b3760 (007b5030). 007ced40 defines the constructor name of 007ceb00 with an empty body, as at HEAD;
+the kit does not change that name.
+selpick.sh: 0 STOP, 0 LOOK. vtpre.sh: OK, 5 rows with a class table; it needs the line in ORIG_OPEN/K1_23_VT_GONE.tsv (007cdfe0 no longer emits ??_7CBaseIntelligentPointer, wrong there at HEAD; 00a01c50 emits it right).
+Homes that go from strong to pick-any: 00722c90 00769c00 007b5560 0084f130. Copies of their names in landed objects outside the kit: none, used or unused.
+Stays open: 0076b320 (its caller 007674a0 binds a vector without allocator argument; belongs with 0076bd70 / 0076bdd0 of PLAN2).
+Residual binders (step 3b): none.
+closes.py: 5 addresses of OPEN.tsv have one name only after the kit; no address becomes split (split.py).
+
+Rows (16), in groups that do not depend on each other (first the groups with a name of priority 1):
+
+**K1_23.1** closes 007b5400 (1)
+- 007b5400 `<plans>/src1/007b5400.cpp`: source ready, not compiled today
+- 007b5530 `<plans>/src1/007b5530.cpp`: source ready, not compiled today
+- 007b5560 `<plans>/src1/007b5560.cpp`: source ready, not compiled today
+
+**K1_23.2** closes 00722c90 (2)
+- 00722c90 `<plans>/src1/00722c90.cpp`: source ready, not compiled today
+
+**K1_23.3** closes 00769c00 (2)
+- 00769c00 `<plans>/src1/00769c00.cpp`: source ready, not compiled today
+
+**K1_23.4** closes 007ce1f0 (2)
+- 007cf110 `<plans>/src_K1_23/007cf110.cpp`: source ready, not compiled today
+
+**K1_23.5** closes 0084f130 (2)
+- 0084f130 `<plans>/src1/0084f130.cpp`: source ready, not compiled today
+
+**K1_23.6** closes no name of the list
+- 00722f30 `<plans>/src1/00722f30.cpp`: source ready, not compiled today
+
+**K1_23.7** closes no name of the list
+- 0076b320 `<plans>/src1/0076b320.cpp`: source ready, not compiled today
+
+**K1_23.8** closes no name of the list
+- 0084f740 `<plans>/src1/0084f740.cpp`: source ready, not compiled today
+
+**K1_23.9** closes no name of the list
+- 007b3760 `<plans>/src1/007b3760.cpp`: source ready, not compiled today
+
+**K1_23.10** closes no name of the list
+- 007cdfe0 `<plans>/src_K1_23/007cdfe0.cpp`: source ready, not compiled today
+
+**K1_23.11** closes no name of the list
+- 007ceb00 `<plans>/src1/007ceb00.cpp`: source ready, not compiled today
+
+**K1_23.12** closes no name of the list
+- 007b4f70 `<plans>/src1/007b4f70.cpp`: source ready, not compiled today
+
+**K1_23.13** closes no name of the list
+- 007b5270 `<plans>/src1/007b5270.cpp`: source ready, not compiled today
+
+**K1_23.14** closes no name of the list
+- 007b4980 `<plans>/src1/007b4980.cpp`: source ready, not compiled today
+
+
 ## K1_22 NOT NOW: NOT NOW (priority 2)
 
 Closes 2 names: 005e39e0 005bbc93
@@ -1251,11 +1324,11 @@ the visible chain resize, _M_fill_insert 005e32f0 and its helpers from stlport/f
 Rows (3), in groups that do not depend on each other (first the groups with a name of priority 1):
 
 **K1_22.1** closes 005bbc93 (2); see also sheet UNINIT_2
-- 00707b10 `<plans>/src1/00707b10.cpp`: graded today DIFFER(526v526), copies that differ from the bound address: 005ba5ad (unused); 005bbbce (unused); 005bbdf1 (used); 005bc0d3 (unused); 005bc277 (unused); 00709d60 (used); __uninitialized_copy with two iterator parameters, as the home spells it
+- 00707b10 `<plans>/src_K1_22/00707b10.cpp`: source ready, not compiled today; __uninitialized_copy with two iterator parameters, as the home spells it
 
 **K1_22.2** closes 005e39e0 (2); see also sheet ANIMENTRY
-- 005e3c60: needs a claim; text edit: respell the callee only
-- 005dd440: needs a claim; text edit: respell the callee only
+- 005e3c60 `<plans>/src_K1_22/005e3c60.cpp`: source ready, not compiled today
+- 005dd440 `<plans>/src_K1_22/005dd440.cpp`: source ready, not compiled today
 
 
 ## K1_18 LAST: READY, 17 rows, no header edit; graded and tested 2026-12-23 (SR29)
@@ -1312,4 +1385,37 @@ Rows (17):
 - 00675820 `<plans>/src4/00675820.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
 
 **Result.** Lines table: `<plans>/K1_18_lines.tsv` (17 self, 17 source, 17 test, 9 call, 1 flags, 5 stays_open, 11 move). Names that become equal to the original (11): 00440e00 00475e92 00475ed0 004aa610 0052bd10 0059299d 005f847f 005f8c0a 00672210 00675820 00675850. lmpre.sh: 0 new models, OK. No landed row outside the kit binds or defines a name the kit takes off (checked with the object census and reloc_bindings.tsv). 
+
+
+## K1_H HEADER KIT: READY, 10 rows, 3 header edits (opt-ins only); graded and tested 2026-12-23 (SR29)
+
+Closes 5 names: 00401490 0041c830 0042b144 00437a30 00519230. 00436ac0 (HOT) closes when 008e60d0 (O2_5A) and K1_17 are in as well.
+
+Header edits, all behind new macros (without the macro no unit changes); the edited files stand in <lane>/include:
+1. engine/CScriptedMapBrush.h: FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME (0082e250, 004ff900).
+2. engine/CWorldMap.h: FABLE_RETAIL_CWORLDMAP_REGISTERSCRIPTEDMAPBRUSH (004ff900, 00820f80).
+3. engine/CTCActivationReceptorBase.h: FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_ADDTRIGGER (007f7810).
+fable_string.h is NOT touched: 0041e6d3 includes it once itself under optimize("t"), so that its copy of GFStringsAreEqual equals 0x00401490.
+
+**0041e6d3 needs about 30 s to compile: give it a limit of 300 s.** Its copies of 0042b144 0042af3c 0042b040 0041c830 00401490 equal their homes now; the other used copies that differ are byte for byte as in the object of B4 of Dec 22.
+0082e250 takes its PDB name ?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ (Ego_r and FableWin). Rows that still bind a stand-in for it: 0081e960 0081e9f0 00820c90 00820b80 (not HOT, later).
+0047547d: caller 00475453 still binds a private name; later.
+Order: 007f7810 before 0077b1c0; 0082e250 before 004ff900 before 00820f80.
+Out: 006d41f0 (matches only with two local models). 00567240 with 00567a40 (not HOT): they match only when CWideStringData::operator== in fable_string.h compares without its named reference (text var/567240_hdr.cpp in SR29/p4).
+
+Rows (10):
+
+**Added (outside rows whose copy or name goes with the kit)**
+- 0041e6d3 `<plans>/src4/0041e6d3.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
+- 00401490 `<plans>/src4/00401490.cpp`: RELOCATION_MATCH; test PASS; new self ?GFStringsAreEqual@@YI_NPBG0@Z; no used differing copy beyond HEAD's
+- 0042b144 `<plans>/src4/0042b144.cpp`: RELOCATION_MATCH; test PASS; new self ??$GetDef@VCDefClassBase@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z; no used differing copy beyond HEAD's
+- 0041c830 `<plans>/src4/0041c830.cpp`: MATCH; test PASS; new self ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z; no used differing copy beyond HEAD's
+- 00519230 `<plans>/src4/00519230.cpp`: RELOCATION_MATCH; test PASS; new self ??A?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE; no used differing copy beyond HEAD's
+- 004ff900 `<plans>/src4/004ff900.cpp`: RELOCATION_MATCH; test PASS; new self ?RegisterScriptedMapBrush@CWorldMap@@QAEXJABVCScriptedMapBrush@@@Z; no used differing copy beyond HEAD's
+- 00820f80 `<plans>/src4/00820f80.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
+- 007f7810 `<plans>/src4/007f7810.cpp`: RELOCATION_MATCH; test PASS; new self ?AddTrigger@CTCActivationReceptorBase@@QAEXAAVCTCActivationTrigger@@@Z; no used differing copy beyond HEAD's
+- 0077b1c0 `<plans>/src4/0077b1c0.cpp`: RELOCATION_MATCH; test PASS; self stays; no used differing copy beyond HEAD's
+- 0082e250 `<plans>/src4/0082e250.cpp`: MATCH; test PASS; new self ?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ; no used differing copy beyond HEAD's
+
+**Result.** Lines table: `<plans>/K1_H_lines.tsv` (10 self, 10 source, 10 test, 8 call, 1 descriptive, 8 move, 3 stays_open). Names that become equal to the original (8): 00401490 0041c830 0042b144 00437a30 004ff900 00516af0 00519230 007f7810. lmpre.sh: 0 new models, OK. No landed row outside the kit binds or defines a name the kit takes off (checked with the object census and reloc_bindings.tsv). 
 

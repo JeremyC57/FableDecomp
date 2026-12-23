@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_CVFisticuffsClubScript_00e81f60.cpp b/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_CVFisticuffsClubScript_00e81f60.cpp
+index e9740a9..9bad31f 100644
+--- a/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_CVFisticuffsClubScript_00e81f60.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_CVFisticuffsClubScript_00e81f60.cpp
+@@ -72,6 +72,11 @@ public:
+     float BooNumber;                               // +0xb0
+     CCharString RegionNames[5];                    // +0xb4
+     CV_FisticuffsClubScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ } // namespace NScript
+ using NScript::CV_FisticuffsClubScript;

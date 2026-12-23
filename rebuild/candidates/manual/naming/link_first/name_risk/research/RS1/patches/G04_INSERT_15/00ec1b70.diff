@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScriptCRandomPopulationCreature_Alloc_00ec1b70.cpp b/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScriptCRandomPopulationCreature_Alloc_00ec1b70.cpp
+index e40dbf1..c076df1 100644
+--- a/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScriptCRandomPopulationCreature_Alloc_00ec1b70.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScriptCRandomPopulationCreature_Alloc_00ec1b70.cpp
+@@ -57,6 +57,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

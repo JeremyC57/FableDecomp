@@ -1,0 +1,51 @@
+row	kind	address	old	new	note
+0041e6d3	self	0041e6d3	?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	same
+0041e6d3	source		00/41/NUISystemCManager_Action_0041e6d3.cpp	<plans>/src4/0041e6d3.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0041e6d3	test		00/41/NUISystemCManager_Action_0041e6d3_test.cpp	unchanged	PASS
+0041e6d3	call	00437a30	?FlashQuickAccessDPadIcon@CPlayerGui@@QAEXJ_N@Z	?FlashQuickAccessDPadIcon@CPlayerGui@@QAEXW4EXboxControllerButton@@_N@Z	evidence Ego_r+FableWin; is the self
+00401490	self	00401490	?CEngineMap_PeekWaterHasType@@YI_NPAVCEngineMap@@H@Z	?GFStringsAreEqual@@YI_NPBG0@Z	evidence none
+00401490	source		00/40/CEngineMap_PeekWaterHasType_00401490.cpp	<plans>/src4/00401490.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00401490	test		00/40/CEngineMap_PeekWaterHasType_00401490_test.cpp	unchanged	PASS
+0042b144	self	0042b144	?GetDef_0042b144@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCDefClassBase@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	evidence FableWin
+0042b144	source		00/42/CDefinitionManager_GetDefCDefClassBase_0042b144.cpp	<plans>/src4/0042b144.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0042b144	test		00/42/CDefinitionManager_GetDefCDefClassBase_0042b144_test.cpp	unchanged	PASS
+0041c830	self	0041c830	?NotEqual@CP@@QBE_NPBU1@@Z	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	evidence none (STLport form)
+0041c830	source		00/41/TreeconstiteratorstdTreevalstdTmaptraitsCCharString_operator_0041c830.cpp	<plans>/src4/0041c830.cpp	HEAD grade MATCH; new grade MATCH
+0041c830	test		00/41/TreeconstiteratorstdTreevalstdTmaptraitsCCharString_operator_0041c830_test.cpp	unchanged	PASS
+00519230	self	00519230	??A?$map@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QAEAAJABVCCharString@@@Z	??A?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEAAJABVCCharString@@@Z	evidence FableWin
+00519230	source		00/51/STLmap_operator_00519230.cpp	<plans>/src4/00519230.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00519230	test		00/51/STLmap_operator_00519230_test.cpp	unchanged	PASS
+00519230	call	0047547d	?_M_lower_bound@?$map@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QBEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z	?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@ABVCCharString@@@Z	evidence none; is the self
+00519230	call	00516af0	?insert_unique@?$map@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@2@U32@ABU?$pair@$$CBVCCharString@@J@2@@Z	?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@U32@ABU?$pair@$$CBVCCharString@@J@2@@Z	evidence none; is the self
+004ff900	self	004ff900	?CWorldMap_RegisterScriptedMapBrush@@YIXPAVCWorldMap@@HPAVCScriptedMapBrush@@J@Z	?RegisterScriptedMapBrush@CWorldMap@@QAEXJABVCScriptedMapBrush@@@Z	evidence Ego_r+FableWin
+004ff900	source		00/4f/CWorldMap_RegisterScriptedMapBrush_004ff900.cpp	<plans>/src4/004ff900.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004ff900	test		00/4f/CWorldMap_RegisterScriptedMapBrush_004ff900_test.cpp	unchanged	PASS
+004ff900	call	0082e250	?transform@KeyHolder@@QAEHXZ	?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ	evidence Ego_r+FableWin; is the self
+004ff900	call	00519230	?index@MapSub@@QAEPAPAXH@Z	??A?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEAAJABVCCharString@@@Z	evidence FableWin; is the self
+00820f80	self	00820f80	?CreateScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCScriptedMapBrushInit@@@Z	?CreateScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCScriptedMapBrushInit@@@Z	same
+00820f80	source		00/82/CMap_CreateScriptedMapBrush_00820f80.cpp	<plans>/src4/00820f80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00820f80	test		00/82/CMap_CreateScriptedMapBrush_00820f80_test.cpp	unchanged	PASS
+00820f80	call	004ff900	?RegisterScriptedMapBrush@CWorldMap@@QAEXJPAVCScriptedMapBrush@@@Z	?RegisterScriptedMapBrush@CWorldMap@@QAEXJABVCScriptedMapBrush@@@Z	evidence Ego_r+FableWin; is the self
+007f7810	self	007f7810	?AddRecordItem@CPointerListOwner_007f7810@@QAEXPBUSItemRecord@@@Z	?AddTrigger@CTCActivationReceptorBase@@QAEXAAVCTCActivationTrigger@@@Z	evidence Ego_r+FableWin
+007f7810	source		00/7f/CPointerListOwner007f7810_AddRecordItem_007f7810.cpp	<plans>/src4/007f7810.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+007f7810	test		00/7f/CPointerListOwner007f7810_AddRecordItem_007f7810_test.cpp	unchanged	PASS
+007f7810	call	00436ac0	?InsertGrow@?$CRetailVector@PAUCListItem@@@@QAEXPAPAUCListItem@@ABQAU2@ABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	evidence none; is the self
+0077b1c0	self	0077b1c0	?OnInitialActivate@CTCActivationTrigger@@UAEXXZ	?OnInitialActivate@CTCActivationTrigger@@UAEXXZ	same
+0077b1c0	source		00/77/CTCActivationTrigger_OnInitialActivate_0077b1c0.cpp	<plans>/src4/0077b1c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0077b1c0	test		00/77/CTCActivationTrigger_OnInitialActivate_0077b1c0_test.cpp	unchanged	PASS
+0077b1c0	call	007f7810	?RegisterTrigger@CTCActivationReceptorBase@@QAEXPAVCTCActivationTrigger@@@Z	?AddTrigger@CTCActivationReceptorBase@@QAEXAAVCTCActivationTrigger@@@Z	evidence Ego_r+FableWin; is the self
+0082e250	self	0082e250	?M@C_0082e250@@QAEPAXXZ	?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ	evidence Ego_r+FableWin
+0082e250	source		00/82/CScriptedMapBrush_GetBrushName_0082e250.cpp	<plans>/src4/0082e250.cpp	HEAD grade MATCH; new grade MATCH
+0082e250	test		00/82/CScriptedMapBrush_GetBrushName_0082e250_test.cpp	unchanged	PASS
+00401490	descriptive	00401490		?GFStringsAreEqual@@YI_NPBG0@Z	no PDB line; needs a descriptive_names line
+00401490	move	00401490	split_unknown	agree_descriptive	
+0041c830	move	0041c830	split_unknown	agree_std	
+0042b144	move	0042b144	split_fixable	agree_pdb	
+00436ac0	stays_open	00436ac0	split_unknown	stays: 006aee40 binds ?InsertGrow@?$CRetailVector@PAVCThing@@@@QAEXPAPAVCThing@@AB 00799fb0 binds ?_M_insert_overflow@?$CResultVector@PAVCThingMarker@@@@QAEXP 008e60d0 binds ?_M_insert_overflow@ThingVector@@QAEXPAPAVCThing@@ABQAV2@ABU	
+00437a30	move	00437a30	split_unknown	agree_pdb	
+0047547d	stays_open	0047547d	split_unknown	stays: 00475453 binds ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharS	
+004ff900	move	004ff900	split_unknown	agree_pdb	
+00516af0	move	00516af0	split_unknown	agree_std	
+00519230	move	00519230	split_fixable	agree_pdb	
+007f7810	move	007f7810	split_unknown	agree_pdb	
+0082e250	stays_open	0082e250	split_fixable	stays: 00820c90 binds ?GetAnimFilter@CModeBlock_00820c90@@QAEPAXJ@Z 00820b80 binds ?GetBrushName@CScriptedMapBrush@@QBEABVCCharString@@XZ 0081e960 binds ?GetName@CModeBlock@@QAEAAVCCharString@@XZ	

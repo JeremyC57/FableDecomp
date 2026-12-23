@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScriptCBCPBandit_GetParentScript_00e475a0.cpp b/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScriptCBCPBandit_GetParentScript_00e475a0.cpp
+index b087c26..dbe87e1 100644
+--- a/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScriptCBCPBandit_GetParentScript_00e475a0.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScriptCBCPBandit_GetParentScript_00e475a0.cpp
+@@ -45,6 +45,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

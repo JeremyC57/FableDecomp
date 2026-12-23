@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ef/NScriptCGuildSealTriggerTestScriptCGuildSealTrigger_scalardeletingdestructor_00efbe00.cpp b/rebuild/src/compiled/00/ef/NScriptCGuildSealTriggerTestScriptCGuildSealTrigger_scalardeletingdestructor_00efbe00.cpp
+index 4302cf6..8337348 100644
+--- a/rebuild/src/compiled/00/ef/NScriptCGuildSealTriggerTestScriptCGuildSealTrigger_scalardeletingdestructor_00efbe00.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCGuildSealTriggerTestScriptCGuildSealTrigger_scalardeletingdestructor_00efbe00.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

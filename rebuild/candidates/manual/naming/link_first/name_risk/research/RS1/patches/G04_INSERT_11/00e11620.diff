@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e1/NScriptCQWaspBossScriptCWaspVictim_GetParentScript_00e11620.cpp b/rebuild/src/compiled/00/e1/NScriptCQWaspBossScriptCWaspVictim_GetParentScript_00e11620.cpp
+index 9c61268..1332322 100644
+--- a/rebuild/src/compiled/00/e1/NScriptCQWaspBossScriptCWaspVictim_GetParentScript_00e11620.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWaspBossScriptCWaspVictim_GetParentScript_00e11620.cpp
+@@ -45,6 +45,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

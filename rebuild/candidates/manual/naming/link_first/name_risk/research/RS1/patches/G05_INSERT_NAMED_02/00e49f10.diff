@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCReluctantTrader_Alloc_00e49f10.cpp b/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCReluctantTrader_Alloc_00e49f10.cpp
+index 7a3cc15..8f4e7b5 100644
+--- a/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCReluctantTrader_Alloc_00e49f10.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBanditTollScriptCReluctantTrader_Alloc_00e49f10.cpp
+@@ -54,6 +54,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

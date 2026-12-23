@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_CVRandomPopulationSimScript_00ec17e0.cpp b/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_CVRandomPopulationSimScript_00ec17e0.cpp
+index 8e08239..c2e1212 100644
+--- a/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_CVRandomPopulationSimScript_00ec17e0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_CVRandomPopulationSimScript_00ec17e0.cpp
+@@ -28,6 +28,9 @@ public:
+     CV_RandomPopulationSimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_RandomPopulationSimScript::CV_RandomPopulationSimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

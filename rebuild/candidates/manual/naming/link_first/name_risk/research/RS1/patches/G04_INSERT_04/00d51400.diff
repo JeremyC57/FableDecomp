@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingDepartureScript_scalardeletingdestructor_00d51400.cpp b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingDepartureScript_scalardeletingdestructor_00d51400.cpp
+index c1f7f73..eeb887d 100644
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingDepartureScript_scalardeletingdestructor_00d51400.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingDepartureScript_scalardeletingdestructor_00d51400.cpp
+@@ -24,6 +24,8 @@ public:
+     CQ_GuildTrainingDepartureScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
+ };
+ CQ_GuildTrainingDepartureScript::CQ_GuildTrainingDepartureScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_Alloc_00d02a70.cpp b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_Alloc_00d02a70.cpp
+index e7d7edb..9cfa7a0 100644
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_Alloc_00d02a70.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_Alloc_00d02a70.cpp
+@@ -54,6 +54,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

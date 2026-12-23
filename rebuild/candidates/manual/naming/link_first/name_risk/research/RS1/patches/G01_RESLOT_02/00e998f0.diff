@@ -1,0 +1,48 @@
+diff --git a/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScriptCSpectator_Main_00e998f0.cpp b/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScriptCSpectator_Main_00e998f0.cpp
+index 75565cf..7da0f31 100644
+--- a/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScriptCSpectator_Main_00e998f0.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHeroDuelScriptCSpectator_Main_00e998f0.cpp
+@@ -41,17 +41,16 @@ class CScriptThing : public CBase { public:
+     CScriptThing(const CScriptThing& other);            // 0x004ABE90
+     virtual ~CScriptThing();                                    // 0x004AA840
+ };
+-namespace NScript {
+-class CPredicateBase
+-{
+-public:
+-    virtual void v00();
+-};
+-}
++#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CPredicateBase.h"
++#undef FABLE_RETAIL_NSCRIPT
+ namespace NScript {
+ class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
+     CScriptThing m_thing;                               // +0x04
+     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
++    virtual bool operator()() const;
++    virtual CPredicateBase* Clone() const;
+     virtual ~CIsThingAlive();                                   // 0x00E241B0
+ };
+ }
+@@ -59,6 +58,7 @@ using NScript::CIsThingAlive;
+ enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
+ #define FABLE_RETAIL_BASE_OBJECT
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C
+     void* PImpData;                                     // +0x08
+     void* PImpInfo;                                     // +0x0c
+@@ -67,8 +67,9 @@ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:
+     bool IsValid() const;                                 // 0x00CD23B9
+     void Release();                                     // 0x00CD2770
+ public:
+-    virtual bool IsPerformingScriptTask() const;   // 0x007E7450
+-    virtual void PlayAnimation(const CCharString&, bool, bool, bool, bool, bool, bool, bool);   // 0x007E73D0
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).

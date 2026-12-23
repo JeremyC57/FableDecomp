@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ef/NScriptCPredicateAndCIsThingConsciousCIsThingConscious_scalardeletingdestructor_00ef8700.cpp b/rebuild/src/compiled/00/ef/NScriptCPredicateAndCIsThingConsciousCIsThingConscious_scalardeletingdestructor_00ef8700.cpp
+index 2cef6dc..681f5a1 100644
+--- a/rebuild/src/compiled/00/ef/NScriptCPredicateAndCIsThingConsciousCIsThingConscious_scalardeletingdestructor_00ef8700.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPredicateAndCIsThingConsciousCIsThingConscious_scalardeletingdestructor_00ef8700.cpp
+@@ -19,6 +19,8 @@ namespace NScript {
+ template <class L, class R> class CPredicate_And : public CPredicateBase {
+ public:
+     CPredicate_And(const L& left, const R& right) : Left(left), Right(right) { }
++    virtual bool operator()() const;
++    virtual CPredicateBase* Clone() const;
+     virtual ~CPredicate_And() { }
+     L Left;                                             // +0x04
+     R Right;

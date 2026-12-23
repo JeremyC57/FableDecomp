@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGExecutioner_CHTGExecutioner_00d73220.cpp b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGExecutioner_CHTGExecutioner_00d73220.cpp
+index c173718..1824952 100644
+--- a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGExecutioner_CHTGExecutioner_00d73220.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScriptCHTGExecutioner_CHTGExecutioner_00d73220.cpp
+@@ -50,6 +50,12 @@ public:
+         CQ_HangingTreeGoodScript* ParentClass;                             // +0x14
+         CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+         std::vector<CScriptThing> AudienceMembers;                       // +0x1C (STLport, 12 bytes)
++    private:
++        virtual void Main();
++        virtual void Init();
++        virtual void OnPredicateFail();
++    public:
++        virtual CScriptBase* GetParentScript() const;
+     };
+ };
+ CQ_HangingTreeGoodScript::CHTG_Executioner::CHTG_Executioner(CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me)

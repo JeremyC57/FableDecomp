@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScriptCFisticuffsMember_CFisticuffsMember_00e83920.cpp b/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScriptCFisticuffsMember_CFisticuffsMember_00e83920.cpp
+index 6712af6..402328c 100644
+--- a/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScriptCFisticuffsMember_CFisticuffsMember_00e83920.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScriptCFisticuffsMember_CFisticuffsMember_00e83920.cpp
+@@ -26,8 +26,16 @@ class CScriptDataBase;
+ // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+ inline CScriptThing::~CScriptThing() { }
+ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
++class CPersistContext;
++class CScriptBase;
+ class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
+-    virtual void v00();
++    virtual ~CEntityScriptBase();
++    virtual void Main() = 0;
++    virtual void Init();
++    virtual CScriptBase* GetParentScript() const = 0;
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
++    virtual void OnInterrupted();
+     CGameScriptInterface* Game;               // +0x04 (a plain initialiser: stored before the vtable)
+     CScriptThing          Me;                 // +0x08
+     CEntityScriptBase(const CScriptThing& thing, CGameScriptInterface* game) : Game(game), Me(thing) { }
+@@ -57,7 +65,11 @@ public:
+     CTimer                   ShoutTimer;                // +0x24
+     CCharString              CheerName;                 // +0x28
+     CCharString              BooName;                   // +0x2c
+-    virtual void v00();
++    virtual ~CFisticuffsMember();
++    private: virtual void Main(); public:
++    private: virtual void Init(); public:
++    virtual CScriptBase* GetParentScript() const;
++    private: virtual void OnPredicateFail(); public:
+     CFisticuffsMember(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me);
+ };
+ CV_FisticuffsClubScript::CFisticuffsMember::CFisticuffsMember(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me)

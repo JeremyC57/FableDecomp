@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/ec/NScriptCVParanoidWhispersScript_scalardeletingdestructor_00ec11f0.cpp b/rebuild/src/compiled/00/ec/NScriptCVParanoidWhispersScript_scalardeletingdestructor_00ec11f0.cpp
+index f85186f..d4d8e15 100644
+--- a/rebuild/src/compiled/00/ec/NScriptCVParanoidWhispersScript_scalardeletingdestructor_00ec11f0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVParanoidWhispersScript_scalardeletingdestructor_00ec11f0.cpp
+@@ -24,6 +24,9 @@ public:
+     CV_ParanoidWhispersScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_ParanoidWhispersScript::CV_ParanoidWhispersScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

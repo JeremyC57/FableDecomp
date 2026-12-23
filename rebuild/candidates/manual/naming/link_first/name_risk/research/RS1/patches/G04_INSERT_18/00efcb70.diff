@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScriptCTestMan_Alloc_00efcb70.cpp b/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScriptCTestMan_Alloc_00efcb70.cpp
+index c97f9c7..0fa2c13 100644
+--- a/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScriptCTestMan_Alloc_00efcb70.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScriptCTestMan_Alloc_00efcb70.cpp
+@@ -54,6 +54,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

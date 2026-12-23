@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/7a/NCameraModesCScriptModuleCameraOnAStick_CScriptModuleCameraOnAStick_007ab450.cpp b/rebuild/src/compiled/00/7a/NCameraModesCScriptModuleCameraOnAStick_CScriptModuleCameraOnAStick_007ab450.cpp
+index 5b0b26a..684e150 100644
+--- a/rebuild/src/compiled/00/7a/NCameraModesCScriptModuleCameraOnAStick_CScriptModuleCameraOnAStick_007ab450.cpp
++++ b/rebuild/src/compiled/00/7a/NCameraModesCScriptModuleCameraOnAStick_CScriptModuleCameraOnAStick_007ab450.cpp
+@@ -19,7 +19,15 @@
+ class CThing;
+ 
+ namespace NCameraModes { struct CScriptModuleBase {
+-    virtual void v00();
++    virtual ~CScriptModuleBase();
++    virtual void Update() = 0;
++    virtual bool IsFinished() const;
++    virtual bool IsShortenOnOcclusion() const;
++    virtual bool IsStretchAroundHero() const;
++    virtual bool GetModuleFOV(float&) const;
++    virtual bool GetModuleRollAngle(float&) const;
++    virtual bool ResetCameraOnEnd() const;
++    protected: virtual void OnInitLeaf(); public:
+     unsigned char m_state[0x4C - 4];       // +0x4 .. +0x4C: base state, untouched here
+     CScriptModuleBase();                   // 0x005ED070
+ }; } using NCameraModes::CScriptModuleBase;
+@@ -27,7 +35,8 @@ namespace NCameraModes { struct CScriptModuleBase {
+ namespace NCameraModes {
+ 
+ struct CScriptModuleCameraOnAStick : CScriptModuleBase {
+-    virtual void v00();                    // own vtable (0x0126CF04)
++    virtual void Update();
++    virtual bool ResetCameraOnEnd() const;                    // own vtable (0x0126CF04)
+     void*     m_pStickTarget;              // +0x4C
+     C3DVector m_offset;                    // +0x50
+     C3DVector m_lookAt;                    // +0x5C

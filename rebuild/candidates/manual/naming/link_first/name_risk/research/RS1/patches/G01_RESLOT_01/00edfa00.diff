@@ -1,0 +1,83 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_Main_00edfa00.cpp b/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_Main_00edfa00.cpp
+index 1c2154d..89cee8b 100644
+--- a/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_Main_00edfa00.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_Main_00edfa00.cpp
+@@ -32,37 +32,35 @@ class CBaseClass { public:                                    // vtable 0x012317
+     CBaseClass() { }
+     virtual ~CBaseClass();                             // 0x0099A2E0
+ };
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                     // 12 bytes, vtable 0x01238C8C
+-    virtual void s001(); virtual void s002(); virtual void s003(); virtual void s004(); virtual void s005();
+-    virtual const C3DVector& GetPos() const;   // slot 6 (+0x18)
+-    virtual void s007(); virtual void s008(); virtual void s009(); virtual void s010(); virtual void s011(); virtual void s012(); virtual void s013(); virtual void s014();
+-    virtual void s015(); virtual void s016(); virtual void s017(); virtual void s018(); virtual void s019(); virtual void s020(); virtual void s021(); virtual void s022();
+-    virtual void s023(); virtual void s024(); virtual void s025(); virtual void s026();
+-    virtual bool MsgIsTalkedToBy(const CCharString& name) const;   // slot 27 (+0x6c)
++    
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+     CCountedPointer<CScriptThingImpl> PImp;            // +0x04 Data, +0x08 Info
+     struct InlineCopy { };                             // tag: the inline copy retail expands at by-value call sites
+     CScriptThing(const CScriptThing& other);           // 0x004ABE90 (the out-of-line copy)
+     CScriptThing(const CScriptThing& other, InlineCopy) : CBaseClass(), PImp(other.PImp) { }
+     ~CScriptThing() { }                                // out-of-line copy 0x004AA840
+ };
+-namespace NScript {
+-class __declspec(novtable) CPredicateBase
+-{
+-public:
+-    virtual void v00();
+-};
+-}
++#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CPredicateBase.h"
++#undef FABLE_RETAIL_NSCRIPT
+ namespace NScript {
+ class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0
+     CScriptThing m_thing;                              // +0x04
+     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
++    virtual bool operator()() const;
++    virtual CPredicateBase* Clone() const;
+     virtual ~CIsThingAlive();                                  // 0x00E241B0
+ };
+ }
+ using NScript::CIsThingAlive;
+-typedef long EScriptAIPriority;
+-typedef long EScriptEntityMoveType;
+-typedef long ETextGroupSelectionMethod;
++enum EScriptAIPriority;
++enum EScriptEntityMoveType;
++enum ETextGroupSelectionMethod;
+ typedef long EGameflowPosition;
+ class CBaseObject { public:                       // vtable 0x0129A7D8
+     void* m_pIntelligentPointer;                       // +0x04
+@@ -286,7 +284,7 @@ void NScript::CV_TravellingHeroesScript::CTH_ThunderGirl::Main()
+     Game->EntitySetAsUseMovementInActions(Me, false);
+     Game->SetIsPushableByHero(CScriptThing(Me, CScriptThing::InlineCopy()), false);
+     ReleaseScriptedControl(ParentClass->seh_Girl);
+-    while (!Game->StartScriptingEntity(Me, ParentClass->seh_Girl, 4)) {
++    while (!Game->StartScriptingEntity(Me, ParentClass->seh_Girl, (EScriptAIPriority)4)) {
+         Game->NewScriptFrame();
+         if (IsActiveThreadTerminating()) return;
+     }
+@@ -306,7 +304,7 @@ void NScript::CV_TravellingHeroesScript::CTH_ThunderGirl::Main()
+             GameCalls* game = Game;
+             game->PauseAllNonScriptedEntities(true);
+             if (Game->GetHealth(ParentClass->seh_Girl.GetScriptThing()) > 0.0f) {
+-                ParentClass->seh_Girl.Speak(Game->GetHero(), "TEXT_QST_B14_THUNDER_GIRLCHAT", 2, false, true, false);
++                ParentClass->seh_Girl.Speak(Game->GetHero(), "TEXT_QST_B14_THUNDER_GIRLCHAT", (ETextGroupSelectionMethod)2, false, true, false);
+                 while (ParentClass->seh_Girl.IsPerformingScriptTask()) {
+                     Game->NewScriptFrame();
+                     if (IsActiveThreadTerminating()) {
+@@ -330,7 +328,7 @@ void NScript::CV_TravellingHeroesScript::CTH_ThunderGirl::Main()
+         if (IsActiveThreadTerminating()) return;
+     }
+     if (IsActiveThreadTerminating()) return;
+-    ParentClass->seh_Girl.MoveToThing(Game->GetThingWithScriptName("MK_TH_EXIT"), 1.0f, 1, false, true, false, true);
++    ParentClass->seh_Girl.MoveToThing(Game->GetThingWithScriptName("MK_TH_EXIT"), 1.0f, (EScriptEntityMoveType)1, false, true, false, true);
+     for (;;) {
+         if (IsDistanceBetweenThingsOver(Me, Game->GetHero(), 10.0f) && !Game->IsCameraPosOnScreen(Me.GetPos())) {
+             if (IsActiveThreadTerminating()) return;

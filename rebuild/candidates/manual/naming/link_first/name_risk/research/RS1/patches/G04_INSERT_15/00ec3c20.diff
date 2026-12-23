@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScript_CVRockTrollFirstEncounterScript_00ec3c20.cpp b/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScript_CVRockTrollFirstEncounterScript_00ec3c20.cpp
+index 208b827..70f310a 100644
+--- a/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScript_CVRockTrollFirstEncounterScript_00ec3c20.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScript_CVRockTrollFirstEncounterScript_00ec3c20.cpp
+@@ -28,6 +28,9 @@ public:
+     CV_RockTrollFirstEncounterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_RockTrollFirstEncounterScript::CV_RockTrollFirstEncounterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

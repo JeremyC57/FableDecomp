@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_scalardeletingdestructor_00e54290.cpp b/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_scalardeletingdestructor_00e54290.cpp
+index 0d1de36..f7f0907 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_scalardeletingdestructor_00e54290.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_scalardeletingdestructor_00e54290.cpp
+@@ -75,8 +75,13 @@ public:   // vtable 0x012E5790
+     CTimer RandomSpeechTimer;                      // +0x74
+     CCharString RandomSpeech[10];                  // +0x78
+     long BeardyBaldyPhase;                         // +0xa0
+-    virtual void v00();
++    
+     CV_BeardyBaldyScript(void* data, CGameScriptInterface* game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ } // namespace NScript
+ using NScript::CV_BeardyBaldyScript;

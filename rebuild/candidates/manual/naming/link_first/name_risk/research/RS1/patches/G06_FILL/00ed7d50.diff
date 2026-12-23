@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBard_CTBBard_00ed7d50.cpp b/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBard_CTBBard_00ed7d50.cpp
+index a03ba14..f79459e 100644
+--- a/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBard_CTBBard_00ed7d50.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBard_CTBBard_00ed7d50.cpp
+@@ -19,8 +19,16 @@ class CScriptDataBase;
+ // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+ inline CScriptThing::~CScriptThing() { }
+ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
++class CPersistContext;
++class CScriptBase;
+ class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
+-    virtual void v00();
++    virtual ~CEntityScriptBase();
++    virtual void Main() = 0;
++    virtual void Init();
++    virtual CScriptBase* GetParentScript() const = 0;
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
++    virtual void OnInterrupted();
+     CGameScriptInterface* Game;               // +0x04 (a plain initialiser: stored before the vtable)
+     CScriptThing          Me;                 // +0x08
+     CEntityScriptBase(const CScriptThing& thing, CGameScriptInterface* game) : Game(game), Me(thing) { }
+@@ -46,7 +54,10 @@ public:
+     CCharString              lastRandomSpeech1;         // +0x20
+     CCharString              lastRandomSpeech2;         // +0x24
+     CCharString              lastRandomSpeech3;         // +0x28
+-    virtual void v00();
++    virtual ~CTB_Bard();
++    private: virtual void Main(); public:
++    private: virtual void Init(); public:
++    virtual CScriptBase* GetParentScript() const;
+     CTB_Bard(CV_TalentlessBardScript& parent, CScriptDataBase* data, const CScriptThing& me);
+ };
+ CV_TalentlessBardScript::CTB_Bard::CTB_Bard(CV_TalentlessBardScript& parent, CScriptDataBase* data, const CScriptThing& me)

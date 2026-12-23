@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_CQWizardBattleScript_00e1da40.cpp b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_CQWizardBattleScript_00e1da40.cpp
+index f282c24..62d38bb 100644
+--- a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_CQWizardBattleScript_00e1da40.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_CQWizardBattleScript_00e1da40.cpp
+@@ -51,6 +51,10 @@ public:
+     CScriptThing Maze;                                  // +0x5c
+     CScriptThing TopOfLighthouse;                       // +0x68
+     CScriptThing MiddleOfLighthouse;                    // +0x74
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ CQ_WizardBattleScript::CQ_WizardBattleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E1A800
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScript_Alloc_00d23c80.cpp b/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScript_Alloc_00d23c80.cpp
+index 49d9db6..2e23850 100644
+--- a/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScript_Alloc_00d23c80.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScript_Alloc_00d23c80.cpp
+@@ -17,6 +17,11 @@ public:
+     virtual ~CQ_BreakSiegeScript();    // ??1CQ_BreakSiegeScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x5c - 0x48];    // +0x48 (the script's own members; retail sizeof 0x5C)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CScriptBase* __fastcall CQ_BreakSiegeScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCCham_Main_00f14770.cpp b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCCham_Main_00f14770.cpp
+index 4f20936..37bffc7 100644
+--- a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCCham_Main_00f14770.cpp
++++ b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCCham_Main_00f14770.cpp
+@@ -69,15 +69,14 @@ struct CBaseObjectDtor {                               // the same root, as its
+ struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+     FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+ };
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 16 bytes
+     CCountedPointer<CScriptThing> PImp;                         // +0x08
+     CScriptGameResourceObjectScriptedThingBase() { PImp.Data = 0; PImp.Info = 0; }
+-    virtual void s001(); virtual void s002(); virtual void s003();
+-    virtual void MoveToPosition(const C3DVector& pos, float speed, EScriptEntityMoveType type, bool a, bool b);   // slot 4 (+0x10), 0x007E72F0
+-    virtual void s005(); virtual void s006(); virtual void s007(); virtual void s008(); virtual void s009(); virtual void s010(); virtual void s011(); virtual void s012();
+-    virtual void s013(); virtual void s014(); virtual void s015(); virtual void s016(); virtual void s017(); virtual void s018(); virtual void s019(); virtual void s020();
+-    virtual void s021(); virtual void s022(); virtual void s023(); virtual void s024(); virtual void s025();
+-    virtual bool IsPerformingScriptTask() const;       // slot 26 (+0x68), 0x007E7450
++    
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+     bool IsValid() const;                                // 0x00CD23B9
+     void Release();                                    // 0x00CD2770
+     void Destroy();                                    // ~CScriptGameResourceObjectScriptedThingBase, out of line 0x007E74D0

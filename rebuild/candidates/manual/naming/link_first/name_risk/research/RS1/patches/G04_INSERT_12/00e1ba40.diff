@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCHKCMaze_scalardeletingdestructor_00e1ba40.cpp b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCHKCMaze_scalardeletingdestructor_00e1ba40.cpp
+index ed4e769..16ac491 100644
+--- a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCHKCMaze_scalardeletingdestructor_00e1ba40.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCHKCMaze_scalardeletingdestructor_00e1ba40.cpp
+@@ -47,6 +47,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

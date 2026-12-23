@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/eb/NScriptCVParanoidWhispersScriptCSecretWhisperingMan_Alloc_00ebfb00.cpp b/rebuild/src/compiled/00/eb/NScriptCVParanoidWhispersScriptCSecretWhisperingMan_Alloc_00ebfb00.cpp
+index fbc9cc4..6681ece 100644
+--- a/rebuild/src/compiled/00/eb/NScriptCVParanoidWhispersScriptCSecretWhisperingMan_Alloc_00ebfb00.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVParanoidWhispersScriptCSecretWhisperingMan_Alloc_00ebfb00.cpp
+@@ -54,6 +54,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

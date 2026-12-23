@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_GetMostRecentValidUsedTarget_00891610.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_GetMostRecentValidUsedTarget_00891610.cpp
+index 854c147..398764f 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_GetMostRecentValidUsedTarget_00891610.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_GetMostRecentValidUsedTarget_00891610.cpp
+@@ -21,6 +21,7 @@ struct CCountedPointerWords
+     CCountedPointerWords() : Data(0), Info(0) { }
+ };
+ 
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public NHeroInformationScreens::CBase
+ {
+ public:
+@@ -29,6 +30,11 @@ public:
+ 
+ private:
+     CCountedPointerWords PImp;
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
++private:
+ };
+ 
+ class CBaseObject

@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_Alloc_00ec3bc0.cpp b/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_Alloc_00ec3bc0.cpp
+index 0cee4a4..90c38aa 100644
+--- a/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_Alloc_00ec3bc0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_Alloc_00ec3bc0.cpp
+@@ -17,6 +17,11 @@ public:
+     virtual ~CV_RandomPopulationSimScript();    // ??1CV_RandomPopulationSimScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x84 - 0x48];    // +0x48 (the script's own members; retail sizeof 0x84)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CScriptBase* __fastcall CV_RandomPopulationSimScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

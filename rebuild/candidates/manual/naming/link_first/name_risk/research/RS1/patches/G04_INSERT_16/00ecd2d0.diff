@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCWomanToAttract_Alloc_00ecd2d0.cpp b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCWomanToAttract_Alloc_00ecd2d0.cpp
+index b5256d9..822395a 100644
+--- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCWomanToAttract_Alloc_00ecd2d0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCWomanToAttract_Alloc_00ecd2d0.cpp
+@@ -65,6 +65,10 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
+ };
+ };
+ 

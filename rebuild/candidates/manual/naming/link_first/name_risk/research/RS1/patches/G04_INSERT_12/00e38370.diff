@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e3/NScriptCVAssassinAttacksScriptCAttackingAssassin_OnPredicateFail_00e38370.cpp b/rebuild/src/compiled/00/e3/NScriptCVAssassinAttacksScriptCAttackingAssassin_OnPredicateFail_00e38370.cpp
+index db48565..7688c0a 100644
+--- a/rebuild/src/compiled/00/e3/NScriptCVAssassinAttacksScriptCAttackingAssassin_OnPredicateFail_00e38370.cpp
++++ b/rebuild/src/compiled/00/e3/NScriptCVAssassinAttacksScriptCAttackingAssassin_OnPredicateFail_00e38370.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ (slot 5)
++private:
++    virtual void Init();
+ };
+ };
+ 

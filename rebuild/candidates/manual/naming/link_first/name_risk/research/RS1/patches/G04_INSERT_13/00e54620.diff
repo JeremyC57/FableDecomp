@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScriptCBSTeacher_GetParentScript_00e54620.cpp b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScriptCBSTeacher_GetParentScript_00e54620.cpp
+index dd13988..7e4895f 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScriptCBSTeacher_GetParentScript_00e54620.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScriptCBSTeacher_GetParentScript_00e54620.cpp
+@@ -58,6 +58,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

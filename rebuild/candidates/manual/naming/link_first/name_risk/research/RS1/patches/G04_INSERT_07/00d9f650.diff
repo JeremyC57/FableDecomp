@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQMinionCampScriptCFadeinSummoner_GetParentScript_00d9f650.cpp b/rebuild/src/compiled/00/d9/NScriptCQMinionCampScriptCFadeinSummoner_GetParentScript_00d9f650.cpp
+index 08cec30..44e8af2 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQMinionCampScriptCFadeinSummoner_GetParentScript_00d9f650.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQMinionCampScriptCFadeinSummoner_GetParentScript_00d9f650.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

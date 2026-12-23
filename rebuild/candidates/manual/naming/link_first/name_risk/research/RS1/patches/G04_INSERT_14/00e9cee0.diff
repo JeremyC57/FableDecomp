@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e9/NScriptCVIntroductionToTrophiesScriptCTrophiesIntroWatcher_Alloc_00e9cee0.cpp b/rebuild/src/compiled/00/e9/NScriptCVIntroductionToTrophiesScriptCTrophiesIntroWatcher_Alloc_00e9cee0.cpp
+index f380697..c2ee542 100644
+--- a/rebuild/src/compiled/00/e9/NScriptCVIntroductionToTrophiesScriptCTrophiesIntroWatcher_Alloc_00e9cee0.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVIntroductionToTrophiesScriptCTrophiesIntroWatcher_Alloc_00e9cee0.cpp
+@@ -59,6 +59,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

@@ -1,0 +1,52 @@
+diff --git a/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCHSAScreamingVillager_Main_00d7f880.cpp b/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCHSAScreamingVillager_Main_00d7f880.cpp
+index 804f6c9..225819f 100644
+--- a/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCHSAScreamingVillager_Main_00d7f880.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCHSAScreamingVillager_Main_00d7f880.cpp
+@@ -70,7 +70,7 @@ typedef long ECrime;
+ typedef long ECutsceneBehaviour;
+ typedef long EDoorTriggerType;
+ typedef long EGameAction;
+-typedef long EHeroAbility;
++enum EHeroAbility;
+ typedef long EHeroTitle;
+ typedef long EHeroTrainableStatType;
+ typedef long EMiniGameType;
+@@ -81,7 +81,7 @@ typedef long EOpinionAttitudeType;
+ typedef long EOpinionDeedType;
+ typedef long EOpinionPostDeedType;
+ typedef long EOpinionReactionType;
+-typedef long EScriptAIPriority;
++enum EScriptAIPriority;
+ typedef long EScriptVillageAttitude;
+ typedef long EScriptingStateGroups;
+ typedef long ESex;
+@@ -941,16 +941,16 @@ struct CCountedPointerWords { void* Data; void* Info; CCountedPointerWords() : D
+ #define FABLE_RETAIL_BASE_OBJECT
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+ enum EScriptEntityMoveType;
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C
+  CCountedPointerWords PImp;
+  CScriptGameResourceObjectScriptedThingBase() : CBaseObject(), PImp() { }
+  virtual ~CScriptGameResourceObjectScriptedThingBase();   // 0x007E74D0
+  bool IsValid() const;                                // 0x00CD23B9
+  void Release();                                    // 0x00CD2770
+- virtual void PlayAnimation(const CCharString&, bool, bool, bool, bool, bool, bool, bool);   // slot 18, 0x007E73D0
+- virtual void PlayLoopingAnimation(const CCharString&, long, bool, bool, bool, bool, bool, bool, bool);   // slot 20, 0x007E73F0
+- virtual void MoveToPosition(const C3DVector&, float, EScriptEntityMoveType, bool, bool);   // 0x007E72F0
+- virtual bool IsPerformingScriptTask() const;               // 0x007E7450
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ namespace NGlobalConsole { extern bool GDefaultToUsingPhysicsInCutsceneAnimations; }   // 0x01375748 (established spelling; naming wave 35: was g_bScriptAnimationFlag)
+ bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+@@ -999,7 +999,7 @@ void NScript::CQ_HeroSoulsArenaScript::CHSA_ScreamingVillager::Main()
+  CScriptGameResourceObjectScriptedThingBase handle;
+  if (handle.IsValid())
+   handle.Release();
+- while (!Game->StartScriptingEntity(Me, handle, 4)) {
++ while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)4)) {
+   Game->NewScriptFrame();
+   if (IsActiveThreadTerminating()) return;
+  }

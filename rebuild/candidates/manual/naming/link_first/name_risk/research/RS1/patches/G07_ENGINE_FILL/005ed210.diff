@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleGoToLookInDirection_CScriptModuleGoToLookInDirection_005ed210.cpp b/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleGoToLookInDirection_CScriptModuleGoToLookInDirection_005ed210.cpp
+index 8dd24ca..f371367 100644
+--- a/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleGoToLookInDirection_CScriptModuleGoToLookInDirection_005ed210.cpp
++++ b/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleGoToLookInDirection_CScriptModuleGoToLookInDirection_005ed210.cpp
+@@ -30,6 +30,15 @@ public:
+         POwner = 0;
+         PCameraManager = 0;
+     }
++    virtual void Update() = 0;
++    virtual bool IsFinished() const;
++    virtual bool IsShortenOnOcclusion() const;
++    virtual bool IsStretchAroundHero() const;
++    virtual bool GetModuleFOV(float&) const;
++    virtual bool GetModuleRollAngle(float&) const;
++    virtual bool ResetCameraOnEnd() const;
++    protected: virtual void OnInitLeaf(); public:
++
+     CIntelligentPointer<CThing> PCamPoint;
+     CIntelligentPointer<const CThing> PThingOrigin;
+     C3DVector CoordOrigin;
+@@ -48,6 +57,8 @@ public:
+     CScriptModuleGoToLookInDirection(const C3DVector& go_to, const C3DVector& look_direction);
+     C3DVector GoTo;
+     C3DVector LookDirection;
++
++    virtual void Update();
+ };
+ }
+ void DestroyModule(NCameraModes::CScriptModuleGoToLookInDirection* p) { p->NCameraModes::CScriptModuleGoToLookInDirection::~CScriptModuleGoToLookInDirection(); }
+\ No newline at end of file

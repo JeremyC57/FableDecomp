@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScriptCBBBeardyBaldyMan_OnPersist_00e508d0.cpp b/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScriptCBBBeardyBaldyMan_OnPersist_00e508d0.cpp
+index d3c0f93..ac392ae 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScriptCBBBeardyBaldyMan_OnPersist_00e508d0.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScriptCBBBeardyBaldyMan_OnPersist_00e508d0.cpp
+@@ -48,6 +48,9 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CBB_BeardyBaldyMan@CV_BeardyBaldyScript@NScript@@EAEXAAVCPersistContext@@@Z (slot 4)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

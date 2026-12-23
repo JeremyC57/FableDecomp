@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCArcheryCompetitionSignpost_scalardeletingdestructor_00cded90.cpp b/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCArcheryCompetitionSignpost_scalardeletingdestructor_00cded90.cpp
+index 2d8b0b3..670fc7a 100644
+--- a/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCArcheryCompetitionSignpost_scalardeletingdestructor_00cded90.cpp
++++ b/rebuild/src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCArcheryCompetitionSignpost_scalardeletingdestructor_00cded90.cpp
+@@ -15,6 +15,8 @@ class CScriptDataBase;
+ #include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+ 
++class CPersistContext;
++class CScriptBase;
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CPersonalScript_GlobalThingsScript {
+@@ -37,6 +39,13 @@ class CEntityScriptBase : public CEntityScriptRoot {
+ public:
+     CEntityScriptBase(CGameScriptInterfaceBase* game, const CScriptThing& me) : CEntityScriptRoot(game), Me(me) {}
+     virtual ~CEntityScriptBase();
++    virtual void Main() = 0;
++    virtual void Init();
++    virtual CScriptBase* GetParentScript() const = 0;
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
++    virtual void OnInterrupted();
++
+     CScriptThing Me;                                    // +8
+ };
+ 
+@@ -49,6 +58,11 @@ public:
+     static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     CPersonalScript_GlobalThingsScript* ParentClass;    // +0x14
+     CQ_SunnyvaleMasterData* PMasterData;                // +0x18
++
++    private: virtual void Main(); public:
++    private: virtual void Init(); public:
++    virtual CScriptBase* GetParentScript() const;
++    private: virtual void OnPersist(CPersistContext&); public:
+ };
+ CCountedPointer<CEntityScriptBase> __fastcall CPersonalScript_GlobalThingsScript::CArcheryCompetitionSignpost::Alloc(CPersonalScript_GlobalThingsScript& parent,
+                                                                                CScriptDataBase* data, const CScriptThing& me)

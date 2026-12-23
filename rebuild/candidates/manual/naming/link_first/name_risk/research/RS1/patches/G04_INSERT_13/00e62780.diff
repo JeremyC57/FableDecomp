@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_CVBodyGuardScript_00e62780.cpp b/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_CVBodyGuardScript_00e62780.cpp
+index fcd30d4..87657a7 100644
+--- a/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_CVBodyGuardScript_00e62780.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_CVBodyGuardScript_00e62780.cpp
+@@ -101,6 +101,11 @@ public:
+     long                      ConversationIndex;                        // +0x70
+     CTimer                    HenchmanDeadRespawnTimer[4];              // +0x74
+     long                      HenchmanGlobalStatus[4];                  // +0x84
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E5D140
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

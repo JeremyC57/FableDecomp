@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/ea/NScriptCVKnotholeGladeGatesScriptCKGGVillagerOutside_scalardeletingdestructor_00ea0070.cpp b/rebuild/src/compiled/00/ea/NScriptCVKnotholeGladeGatesScriptCKGGVillagerOutside_scalardeletingdestructor_00ea0070.cpp
+index b891940..c84164f 100644
+--- a/rebuild/src/compiled/00/ea/NScriptCVKnotholeGladeGatesScriptCKGGVillagerOutside_scalardeletingdestructor_00ea0070.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVKnotholeGladeGatesScriptCKGGVillagerOutside_scalardeletingdestructor_00ea0070.cpp
+@@ -48,6 +48,11 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
++    virtual void OnInterrupted();
+ };
+ };
+ 

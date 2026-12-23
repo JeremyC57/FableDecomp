@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/de/NScriptCQPrisonWardenGameScript_Alloc_00de0290.cpp b/rebuild/src/compiled/00/de/NScriptCQPrisonWardenGameScript_Alloc_00de0290.cpp
+index eb705c0..aa790ae 100644
+--- a/rebuild/src/compiled/00/de/NScriptCQPrisonWardenGameScript_Alloc_00de0290.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQPrisonWardenGameScript_Alloc_00de0290.cpp
+@@ -32,6 +32,11 @@ public:
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x50 - 0x48];          // POD members up to the script thing
+     CScriptThing  SThingBookOpened;                            // +0x50
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CScriptBase* __fastcall CQ_PrisonWardenGameScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

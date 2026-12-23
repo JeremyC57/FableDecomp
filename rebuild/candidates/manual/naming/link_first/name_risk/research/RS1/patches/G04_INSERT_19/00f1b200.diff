@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCSUMMONEDCREATURE_scalardeletingdestructor_00f1b200.cpp b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCSUMMONEDCREATURE_scalardeletingdestructor_00f1b200.cpp
+index 1b9373d..b454502 100644
+--- a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCSUMMONEDCREATURE_scalardeletingdestructor_00f1b200.cpp
++++ b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCSUMMONEDCREATURE_scalardeletingdestructor_00f1b200.cpp
+@@ -46,6 +46,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

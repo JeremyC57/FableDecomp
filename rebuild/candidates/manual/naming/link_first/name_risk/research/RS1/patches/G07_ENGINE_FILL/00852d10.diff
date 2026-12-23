@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleGoToLookAt_CScriptModuleGoToLookAt_00852d10.cpp b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleGoToLookAt_CScriptModuleGoToLookAt_00852d10.cpp
+index 0f44a2a..d2b749b 100644
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleGoToLookAt_CScriptModuleGoToLookAt_00852d10.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleGoToLookAt_CScriptModuleGoToLookAt_00852d10.cpp
+@@ -32,7 +32,15 @@ using NGraphicAppearance::CTCGraphicAppearance;
+ #include "engine/CThing.h"
+ 
+ namespace NCameraModes { struct CScriptModuleBase {
+-    virtual void v00();
++    virtual ~CScriptModuleBase();
++    virtual void Update() = 0;
++    virtual bool IsFinished() const;
++    virtual bool IsShortenOnOcclusion() const;
++    virtual bool IsStretchAroundHero() const;
++    virtual bool GetModuleFOV(float&) const;
++    virtual bool GetModuleRollAngle(float&) const;
++    virtual bool ResetCameraOnEnd() const;
++    protected: virtual void OnInitLeaf(); public:
+     unsigned char m_state[0x4c - 4];
+     CScriptModuleBase();                             // 0x005ED070
+ }; } using NCameraModes::CScriptModuleBase;
+@@ -52,7 +60,7 @@ struct CScriptModuleGoToLookAt : CScriptModuleBase {     // vtable 0x012657D8
+     CIntelligentPointer_CThingConst PThing;          // +0x4c
+     C3DVector                       GoTo;            // +0x54
+     C3DVector                       LookAt;          // +0x60
+-    virtual void v00();
++    virtual void Update();
+     CScriptModuleGoToLookAt(const C3DVector& goTo, const CThing& thing);
+ };
+ 

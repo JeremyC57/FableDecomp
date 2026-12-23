@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_scalardeletingdestructor_00e1a7d0.cpp b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_scalardeletingdestructor_00e1a7d0.cpp
+index 6434989..f9b916b 100644
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_scalardeletingdestructor_00e1a7d0.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_scalardeletingdestructor_00e1a7d0.cpp
+@@ -28,6 +28,10 @@ public:
+     CQ_WhiteBalverineWWScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x50 - 0x48];          // POD members up to the script thing
+     CScriptThing  WhiteBalverine;                            // +0x50
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ CQ_WhiteBalverineWWScript::CQ_WhiteBalverineWWScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

@@ -1,9 +1,11 @@
 address	plan	can_misdirect_a_call	status_now	status_after	new_name
+00401490	K1_H		split_unknown	agree_descriptive	?GFStringsAreEqual@@YI_NPBG0@Z
 00406df0	K3_1		split_unknown	agree_pdb	?Release@CUserProfileManager@@SIXXZ
 0040e350	K1_9		split_unknown	agree_std	??$__copy@PAVCDateAndTime@@PAV1@H@std@@YIPAVCDateAndTime@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 0040efb0	K1_19		split_fixable	agree_pdb	?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z
 0040fe60	K1_21	yes	split_fixable	agree_pdb	
 00411b90	K1_9		split_fixable	agree_pdb	??4?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEAAV01@ABV01@@Z
+0041c830	K1_H		split_unknown	agree_std	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
 0041cc11	K1_4		agree_unverified	agree_pdb	?ProcessEvent@CControllerDisconnect@NUISystem@@UAEXW4EEvent@2@@Z
 0042982f	K1_4		standin	agree_pdb	??_ECControllerDisconnect@NUISystem@@W3AEPAXI@Z
 00429837	K1_4		standin	agree_std	??_ECControllerDisconnect@NUISystem@@WBI@AEPAXI@Z
@@ -17,9 +19,11 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 00429b02	K1_21		split_unknown	agree_std	
 0042a1e3	K1_7		split_unknown	agree_std	?clear@?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAEXXZ
 0042ac25	K1_7		split_fixable	agree_std	??1?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ
+0042b144	K1_H		split_fixable	agree_pdb	??$GetDef@VCDefClassBase@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
 0042bec0	K1_7		split_fixable	agree_pdb	??1CObservable@NUISystem@@QAE@XZ
 0042d5b1	K1_21		split_fixable	agree_pdb	
 0042dae0	K1_12		split_fixable	agree_pdb	??0CDefClassInit@@QAE@ABVCCharString@@P6IPAVCDefClassBase@@XZ@Z
+00437a30	K1_H		split_unknown	agree_pdb	
 0043e1c0	K1_12		split_pdb_multi	agree_pdb	??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ
 00440990	K1_20		split_unknown	agree_std	
 00440ba0	K1_9		split_unknown	agree_std	??$__destroy_aux@PAVCEmbeddedHighlight@CSubtitleRenderer@@@std@@YIXPAVCEmbeddedHighlight@CSubtitleRenderer@@0ABU__false_type@0@@Z
@@ -78,6 +82,7 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 004e1c5c	K1_9		split_unknown	agree_std	??$__destroy_aux@PAU?$pair@VCHitLocation@NHitLocations@@J@std@@@std@@YIXPAU?$pair@VCHitLocation@NHitLocations@@J@0@0ABU__false_type@0@@Z
 004e89f7	K1_6		split_fixable	agree_pdb	??$GFSerialiseVectorBinaryIn@VCDefIndex@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z
 004fab40	K1_13		split_fixable	agree_pdb	?Overlapping@C2DBoxI@@QBE_NABV1@@Z
+004ff900	K1_H		split_unknown	agree_pdb	?RegisterScriptedMapBrush@CWorldMap@@QAEXJABVCScriptedMapBrush@@@Z
 005003e0	K1_10		split_fixable	agree_pdb	?AddToWorkBuildingList@@YIXPAVCThingAICreature@@AAV?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@PAVCThingBuilding@@@Z
 0050e0b0	K1_10		split_unknown	agree_std	??F?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@std@@QAEAAU01@XZ
 0050f850	K1_10		split_unknown	agree_std	??E?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@std@@QAEAAU01@XZ
@@ -92,10 +97,12 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 005157f0	K1_12	yes	split_fixable	agree_pdb	??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
 00515cc0	K1_A		split_unknown	agree_std	
 00516830	K1_11		split_fixable	agree_pdb	??$GetAllLeafThings@VCThingAICreature@@V?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@AAV?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@@Z
+00516af0	K1_H		split_unknown	agree_std	
 00516f10	K1_10		standin	agree_pdb	??_G?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@QAEPAXI@Z
 00517130	K1_10		split_unknown	agree_std	??$_M_insert_dispatch@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@1@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@1@1ABU__false_type@1@@Z
 00517590	K1_10		split_unknown	agree_std	??0?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@QAE@ABU01@@Z
 00518b80	K1_8		split_unknown	agree_std	??$_Destroy@PAVCLevelFiles@CObject@CLevelLoader@@@std@@YIXPAVCLevelFiles@CObject@CLevelLoader@@0@Z
+00519230	K1_H		split_fixable	agree_pdb	??A?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEAAJABVCCharString@@@Z
 00519560	K1_10		standin	agree_std	?erase@?$_Rb_tree@PAVCThingBuilding@@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Select1st@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@2@@Z
 005196a0	K1_8		split_unknown	agree_std	
 00519800	K1_17		split_unknown	agree_pdb	?reserve@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z
@@ -135,7 +142,12 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 005ba23a	K1_16		split_unknown	agree_std	??$__find_if@PAVCMeshInfo@NGraphicAppearance@@VCIsMeshInfoWithIndex@@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@0VCIsMeshInfoWithIndex@@ABUrandom_access_iterator_tag@0@@Z
 005ba2a3	K1_16		split_unknown	agree_std	??$__find_if@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@VCIsMeshAndMorphInfoWithIndex@@@std@@YIPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@PAU10@0VCIsMeshAndMorphInfoWithIndex@@ABUrandom_access_iterator_tag@0@@Z
 005ba48a	O2_2		split_fixable	agree_pdb	
+005bacec	K1_16		split_unknown	agree_std	?_M_lower_bound@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@ABW4EClothingSuitPart@@@Z
+005baf28	K1_15H	yes	split_unknown	agree_std	
+005bb346	K1_15H	yes	split_fixable	agree_pdb	
+005bb85a	K1_16		split_unknown	agree_std	
 005bbc4e	K1_16		split_fixable	agree_pdb	??A?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAEAA_NABW4EClothingSuitPart@@@Z
+005bbc93	K1_22		split_unknown	agree_std	
 005bfcd9	K1_5		split_fixable	agree_pdb	??0CCategory@NInventory@@QAE@V?$CDefPointer@$$CBVCInventoryCategoryDef@@@@PAVCTCInventoryBase@1@J@Z
 005c024a	K1_5		split_fixable	agree_pdb	?AddCategory@CTCInventoryBase@NInventory@@IAEXPAV12@JPAVCThing@@@Z
 005c0c99	K1_5		split_fixable	agree_pdb	??$GetDef@VCInventoryCategoryDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCInventoryCategoryDef@@@@@Z
@@ -159,8 +171,12 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 005e31f0	K1_3		split_unknown	agree_std	?_M_insert_overflow@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAEXPAU?$pair@KVCAnimationEntry@@@2@ABU32@ABU__false_type@2@I_N@Z
 005e34b0	K1_3		split_unknown	agree_std	??$__final_insertion_sort@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z
 005e3620	K1_3		agree_unverified	agree_pdb	?Insert@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAEXABW4EAnimComponent@@ABV?$CIVCountedPointer@VCAnimComponentBase@@@@@Z
+005e39e0	K1_22		split_unknown	agree_std	
 005e3b50	K1_3		split_unknown	agree_std	
+005e3c60	K1_22		agree_unverified	agree_pdb	?resize@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXI@Z
 005edea3	K1_5		split_fixable	agree_pdb	?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z
+005ee02e	K1_16		split_fixable	agree_pdb	
+005ee0e7	K1_16		standin	agree_pdb	?SetAllAbilitiesAsAvailable@CTCInventoryAbilities@@QAEX_N@Z
 005eef84	K1_5		split_fixable	agree_pdb	?ForceAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z
 005f3eca	K1_5		standin	agree_pdb	?ForceAllAbilitiesToLevel@CTCInventoryAbilities@@QAEXJ@Z
 005f3f14	K1_5		standin	agree_pdb	?ForceAllAbilitiesToNextLevel@CTCInventoryAbilities@@QAEXXZ
@@ -224,10 +240,18 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 0066ecbe	K1_8		split_unknown	agree_std	??0?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAE@IABQBVCBase@NHeroInformationScreens@@ABV?$allocator@PBVCBase@NHeroInformationScreens@@@1@@Z
 00672210	K1_18		split_unknown	agree_std	??$__copy_backward_ptrs@PAW4ENavigatorType@@PAW41@@std@@YIPAW4ENavigatorType@@PAW41@00ABU__false_type@0@@Z
 00674fa0	K1_9		split_unknown	agree_std	??$__uninitialized_copy@PBVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PBV12@0PAV12@ABU__false_type@0@@Z
+00675530	O2_8		split_unknown	agree_std	
 00675820	K1_18		split_unknown	agree_std	??$__uninitialized_copy@PBV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PBV1@0PAV1@ABU__false_type@0@@Z
 00675820	K1_9		split_unknown	agree_std	??$__uninitialized_copy@PBV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PBV1@0PAV1@ABU__false_type@0@@Z
 00675850	K1_18		split_unknown	agree_std	??$__destroy_aux@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@YIXPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@0ABU__false_type@0@@Z
 006758b0	K1_9		split_unknown	agree_std	??$_M_allocate_and_copy@PBV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@IAEPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@IPBV2@0@Z
+0067c6d0	K1_15H		split_fixable	agree_pdb	
+0067c720	K1_15H		split_unknown	agree_std	
+0067c8b0	K1_15H	yes	split_unknown	agree_std	
+0067c9f0	K1_15H		split_unknown	agree_std	
+0067ca70	K1_15H		split_unknown	agree_std	
+0067cb20	K1_15H		split_unknown	agree_std	
+0067cc50	K1_15H		split_unknown	agree_std	?_M_fill_insert@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXPAVCBlurredAttitudesDef@@IABV3@@Z
 00680a40	K1_9		agree_unverified	agree_pdb	?Add@CSimVoice@@QAEXW4EReactionSpeechType@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z
 00680e60	K1_9	yes	split_unknown	agree_std	
 00693140	O2_2		split_fixable	agree_pdb	
@@ -244,6 +268,7 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 006a23e0	K1_8		split_fixable	agree_pdb	?ResetAllCarriedThingsAsBypassFilter@CTCCarrying@@QAEXXZ
 006a3950	K1_8	yes	split_unknown	agree_std	
 006a7c00	K1_7		split_fixable	agree_pdb	??RCThingFilter_HasInstantiationName@@QBE_NABVCThing@@@Z
+006ac690	K1_16		split_fixable	agree_pdb	
 006aee40	K1_17		split_fixable	agree_pdb	?GetFollowers@CTCRegionFollower@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
 006b56f0	O2_5A		split_unknown	agree_std	
 006b62b0	O2_5A		split_fixable	agree_pdb	
@@ -259,6 +284,9 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 006c88d0	K1_6	yes	split_unknown	agree_pdb	?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCMemoryDataInputStream@@AAPAVCOpinionDeed@@@Z
 006c9d50	K1_6		split_fixable	agree_pdb	
 006c9e40	K1_6		split_fixable	agree_pdb	??$GFSerialiseVectorBinaryIn@U?$pair@JPAVCOpinionDeed@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@@Z
+006cab60	K1_15H		split_unknown	agree_std	
+006cac20	K1_15H	yes	split_unknown	agree_std	
+006cb010	K1_15H		split_fixable	agree_pdb	?push_back@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAEXABVCCompositeBlendDesc@@@Z
 006d7080	O2_3A		split_unknown	agree_pdb	?IsComboSuccess@CAttackHistoryCombo@@QBE_NABV?$list@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute@@J@std@@@2@@std@@@Z
 006e11f0	O2_10		split_fixable	agree_pdb	?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z
 006e2640	O2_10		split_fixable	agree_pdb	
@@ -313,9 +341,14 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 00709510	O2_7B		split_unknown	agree_std	?_M_clear@?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@V?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@2@@std@@IAEXXZ
 00709580	O2_7B		split_unknown	agree_pdb	??1?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@V?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@2@@std@@QAE@XZ
 00709660	O2_7B		split_unknown	agree_pdb	??4?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@V?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+0070a860	K1_15H		split_unknown	agree_std	?find@?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@2@ABJ@Z
 0070a860	O2_7B		split_unknown	agree_std	??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@1@ABJ@Z
+0070aa50	K1_15H		split_unknown	agree_std	
+0070adb0	K1_15H		split_unknown	agree_std	
 0070adb0	O2_7B		split_unknown	agree_std	
+0070afe0	K1_15H		split_unknown	agree_std	
 0070afe0	O2_7B		split_unknown	agree_std	
+0070b1c0	K1_15H		split_unknown	agree_std	
 00710980	O2_7A	yes	split_unknown	agree_std	
 00710f70	O2_7A	yes	split_unknown	agree_std	
 0071edd0	O2_2		standin	split_* (stays: own self binds ?CopyBackward_SElement24_0071edd0@@YIPAUSElement24@@PAU1@00U)	
@@ -396,10 +429,13 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 007dc500	K4_2		split_unknown	agree_std	??$__uninitialized_copy@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@PAV12@@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@PAV10@00ABU__false_type@0@@Z
 007dc580	K4_2		split_unknown	agree_std	??$__uninitialized_fill_n@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@IV12@@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@0@PAV10@IABV10@ABU__false_type@0@@Z
 007e1990	O2_7B		agree_unverified	agree_pdb	?GetMeshesUsed@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+007f7810	K1_H		split_unknown	agree_pdb	?AddTrigger@CTCActivationReceptorBase@@QAEXAAVCTCActivationTrigger@@@Z
 007f9330	O2_9		split_fixable	agree_pdb	
 007f9e70	O2_9S		split_fixable	agree_pdb	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z
 007f9f00	O2_9S		split_fixable	agree_pdb	??RCThingCompare_BestForTargeting2@@QBE_NPBVCThing@@0@Z
 007fd3d0	O2_9		split_fixable	agree_pdb	
+008001f0	O2_8		split_unknown	agree_std	??$__copy@PAU?$pair@VC2DVector@@E@std@@PAU12@H@std@@YIPAU?$pair@VC2DVector@@E@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+00800c60	O2_8		agree_unverified	agree_std	?erase@?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@QAEPAU?$pair@VC2DVector@@E@2@PAU32@0@Z
 00806c00	O2_9		split_unknown	agree_std	??$__uninitialized_copy@PAVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABU__false_type@0@@Z
 00806e10	O2_9		split_unknown	agree_std	??$__copy@PAVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
 00806ea0	O2_9		split_unknown	agree_std	??$__copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
@@ -449,8 +485,11 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 0086d530	O2_2		split_unknown	agree_std	??$__uninitialized_copy@PAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@@std@@YIPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@00ABU__false_type@0@@Z
 0086d570	O2_2		split_unknown	agree_std	
 0086d5a0	O2_2		split_unknown	agree_std	??$__copy_backward@PAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@H@std@@YIPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+0086d870	O2_8		split_unknown	agree_std	??$__uninitialized_copy@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@00ABU__false_type@0@@Z
+0086d8c0	O2_8		split_unknown	agree_std	
 0086d980	O2_2		split_unknown	agree_std	
 0086e1c0	O2_2		split_unknown	agree_std	
+0086e3b0	O2_8		split_unknown	agree_std	?_M_insert_overflow@?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@IAEXPAVCBodyPartMesh@CRandomAppearanceMorph@@ABV34@ABU__false_type@2@I_N@Z
 0086e4b0	O2_2		split_unknown	agree_std	?_M_fill_insert@?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V?$allocator@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@std@@@std@@QAEXPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@IABV3@@Z
 0086ea80	O2_2		split_fixable	agree_pdb	?resize@?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V?$allocator@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@std@@@std@@QAEXI@Z
 00877eb0	O2_5A		standin	agree_descriptive	??$?RVCUnprovenThing_00877eb0@@@?$CFilter_Bind2@VCThingFilter_IsOfType@@VCThingFilter_OverlappingSphere@@@@QBE_NABVCUnprovenThing_00877eb0@@@Z
@@ -491,11 +530,23 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 00917050	O2_7A		split_fixable	agree_pdb	
 009170b0	O2_7A		split_fixable	agree_pdb	
 0091ad70	O2_9		split_fixable	agree_pdb	?remove@?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z
+00923cb0	K3_SHARED	yes	standin	agree_pdb	?IsReadyToRise@CTCKrakenTentacle@@QBE_NXZ
 0095d310	O2_4B		agree_unverified	agree_pdb	?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAE_NXZ
 0095d4c0	O2_4B		split_fixable	agree_pdb	?GetFirePointList@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
 0095e010	O2_4B		split_unknown	agree_std	
 0098ba10	O2_6B	yes	split_fixable	agree_pdb	?DeleteData@?$CCountedPointer@VCShaderResource@@@@SIXPAX@Z
+0098c8a0	K3_SHARED	yes	standin	agree_pdb	??1?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0xdcb4c42a@@@std@@QAE@XZ
+0098d120	O2_11B		split_unknown	agree_std	?_M_erase@?$_Rb_tree@U?$pair@VCCharString@@V1@@std@@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x1a40aff2@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x1a40aff2@@@std@@@2@U?$less@U?$pair@VCCharString@@V1@@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x1a40aff2@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x1a40aff2@@@std@@@2@@Z
+0098d320	O2_11B		standin	agree_std	?clear@?$_Rb_tree@U?$pair@VCCharString@@V1@@std@@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x8c593848@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x8c593848@@@std@@@2@U?$less@U?$pair@VCCharString@@V1@@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x8c593848@@@std@@@2@@std@@QAEXXZ
+0098d910	O2_11B		standin	agree_std	??1?$_Rb_tree@U?$pair@VCCharString@@V1@@std@@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x379555b6@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x379555b6@@@std@@@2@U?$less@U?$pair@VCCharString@@V1@@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x379555b6@@@std@@@2@@std@@QAE@XZ
+0098dbe0	O2_11B		standin	agree_pdb	??1?$map@U?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x0bb61bf2@@U?$less@U?$pair@VCCharString@@V1@@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0x0bb61bf2@@@std@@@2@@std@@QAE@XZ
 00993c10	K4_1		split_fixable	agree_pdb	
+00999e50	O2_11B		split_unknown	agree_std	?_M_erase@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEXPAU?$_Rb_tree_node@D@2@@Z
+00999f50	O2_11B		standin	agree_std	?clear@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEXXZ
+0099a020	O2_11B		standin	agree_std	??1?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE@XZ
+0099a0f0	O2_11B		standin	agree_pdb	??1?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+0099a140	O2_11B		standin	agree_std	?_M_copy@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEPAU?$_Rb_tree_node@D@2@PAU32@0@Z
+0099a1f0	O2_11B		standin	agree_std	??4?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z
 0099a2f0	K1_A	yes	split_fixable	agree_pdb	
 0099b3c0	O2_3B		split_unknown	agree_descriptive	
 0099b3c0	WIDESTR		split_unknown	agree_descriptive	
@@ -503,35 +554,83 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 0099c7e0	WIDESTR		split_unknown	agree_std	
 0099c990	O2_3B		split_unknown	agree_std	
 0099c990	WIDESTR		split_unknown	agree_std	
+009a9010	K3_SHARED	yes	standin	agree_pdb	??1?$pair@$$CBVCCharString@@V1@@std@@QAE@XZ
+009aa470	K3_SHARED	yes	standin	agree_pdb	??$_Destroy@U?$pair@$$CBVCCharString@@V1@@std@@@std@@YIXPAU?$pair@$$CBVCCharString@@V1@@0@@Z
+009aa570	K3_SHARED	yes	standin	agree_std	??$_Construct@U?$pair@$$CBVCCharString@@V1@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V1@@0@ABU10@@Z
+009aa830	O2_11A		split_unknown	agree_std	
+009aa880	O2_11A		split_unknown	agree_std	?_M_erase@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCWideString@@@2@@Z
+009aabe0	K3_SHARED	yes	standin	agree_std	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@@std@@QAEXXZ
+009aace0	O2_8		split_unknown	agree_std	
+009aad20	O2_11A		standin	agree_std	?clear@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@QAEXXZ
+009ab640	K3_SHARED	yes	standin	agree_std	?clear@?$map@VCCharString@@VCBankInfo@CBankFileManager@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@5@@std@@QAEXXZ
+009ab700	O2_11A		standin	agree_std	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@@std@@QAE@XZ
+009ab7c0	O2_11A		standin	agree_std	??1?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@V?$allocator@VCWideString@@@3@@std@@QAE@XZ
+009ac200	O2_11A		standin	agree_pdb	??1?$map@VCCharString@@VCBankInfo@CBankFileManager@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@5@@std@@QAE@XZ
+009ac3c0	O2_11A		standin	agree_pdb	??1?$set@VCWideString@@U?$less@VCWideString@@@std@@V?$allocator@VCWideString@@@3@@std@@QAE@XZ
 009b18e0	O2_6A		split_unknown	agree_std	
 009b1a30	O2_6A		split_unknown	agree_std	??$__unguarded_linear_insert@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@U10@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z
 009b2cb0	O2_6A		split_unknown	agree_std	??$__unguarded_insertion_sort_aux@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z
 009b4430	O2_6A	yes	split_unknown	agree_std	??$_M_range_insert@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@00ABUforward_iterator_tag@1@@Z
 009b47f0	O2_6A		split_unknown	agree_std	
 009b4b80	O2_6A		split_fixable	agree_pdb	
+009b4d20	K3_SHARED	yes	standin	agree_std	?clear@?$_Rb_tree@KU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@std@@QAEXXZ
 009b4f30	O2_6A		split_fixable	agree_pdb	
 009b54e0	O2_6A		agree_std	split_* (stays: own self binds ??$_M_range_insert@PBU?$pair@KK@std@@@?$vector@U?$pair@KK@st)	
 009b5670	O2_6A		split_unknown	agree_std	
 009b5a20	O2_6A		split_unknown	agree_std	??$__unguarded_insertion_sort_aux@PAU?$pair@VCCharString@@K@std@@U12@V?$CKeyPairCompareLess@VCCharString@@K@@@std@@YIXPAU?$pair@VCCharString@@K@0@00V?$CKeyPairCompareLess@VCCharString@@K@@@Z
+009b6010	O2_11A		standin	agree_std	??1?$_Rb_tree@KU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@std@@QAE@XZ
 009b6830	O2_6A		split_unknown	agree_std	??$__final_insertion_sort@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z
 009b69e0	O2_6A		split_unknown	agree_std	
 009b6eb0	O2_6A		split_unknown	agree_pdb	?DeallocateUnusedMemory@?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEXXZ
+009b6f80	O2_11A		standin	agree_pdb	??1?$map@KV?$CDefPointer@VCDefClassBase@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@3@@std@@QAE@XZ
 009b71b0	O2_6A	yes	split_unknown	agree_std	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z
 009b79b0	O2_6A		split_unknown	agree_pdb	
 009b7dd0	O2_6A		split_unknown	agree_std	
 009b8070	O2_6A		split_unknown	agree_std	??$__destroy_aux@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0ABU__false_type@0@@Z
 009b84c0	O2_6A		split_unknown	agree_std	??$sort@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z
+009b8990	K3_SHARED		standin	agree_pdb	?Sort@?$CVectorMap@KJV?$CKeyPairCompareLess@KJ@@@@QAEXXZ
+009b8ab0	K3_SHARED	yes	standin	agree_pdb	?Update@?$CVectorMap@KJV?$CKeyPairCompareLess@KJ@@@@QAEXXZ
 009b8b50	O2_6A		split_unknown	agree_std	
 009b8ef0	O2_6A		split_unknown	agree_std	??$sort@PAU?$pair@VCCharString@@K@std@@V?$CKeyPairCompareLess@VCCharString@@K@@@std@@YIXPAU?$pair@VCCharString@@K@0@0V?$CKeyPairCompareLess@VCCharString@@K@@@Z
+009b94f0	K3_SHARED		standin	agree_pdb	?Sort@?$CVectorMap@KVCDefClassInfo@CDefinitionManager@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@@QAEXXZ
+009b9510	K3_SHARED	yes	standin	agree_pdb	?Update@?$CVectorMap@KVCDefClassInfo@CDefinitionManager@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@@QAEXXZ
+009c5be0	K3_SHARED	yes	standin	agree_pdb	??1CFileInfo@CFileInstaller@@QAE@XZ
 009ca4c0	O2_6B		split_unknown	agree_std	??$__uninitialized_copy@PAVCDataBankTextEntry@NGameText@@PAV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@00ABU__false_type@0@@Z
 009cb1f0	O2_6B		split_fixable	agree_pdb	?reserve@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@QAEXI@Z
 009cb2a0	O2_6B		split_fixable	agree_pdb	
 009d31b0	K1_A	yes	standin	agree_std	?clear@?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXXZ
+009d3e80	O2_11A		split_unknown	agree_std	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@2@@Z
+009d4070	O2_11A		standin	agree_std	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@@std@@QAEXXZ
+009d4330	O2_11A		standin	agree_std	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@@std@@QAE@XZ
+009d4710	O2_11A		standin	agree_pdb	??1?$map@VCCharString@@V?$CArray@K@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@4@@std@@QAE@XZ
 009d49b0	K1_3	yes	split_fixable	agree_pdb	
+009d7430	O2_11A		split_unknown	agree_std	
+009d7670	O2_11A		standin	agree_std	?clear@?$_Rb_tree@PAVCBankFileAsyncData@@PAV1@U?$_Identity@PAVCBankFileAsyncData@@@std@@U?$less@PAVCBankFileAsyncData@@@3@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAEXXZ
+009d7a90	O2_11A		standin	agree_std	?clear@?$set@PAVCBankFileAsyncData@@U?$less@PAVCBankFileAsyncData@@@std@@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAEXXZ
+009d7b80	O2_11A		standin	agree_std	??1?$_Rb_tree@PAVCBankFileAsyncData@@PAV1@U?$_Identity@PAVCBankFileAsyncData@@@std@@U?$less@PAVCBankFileAsyncData@@@3@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAE@XZ
+009d7e50	O2_11A		standin	agree_pdb	??1?$set@PAVCBankFileAsyncData@@U?$less@PAVCBankFileAsyncData@@@std@@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAE@XZ
+009d8460	O2_11B		split_unknown	agree_std	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@Z
+009d84a0	O2_11B		standin	agree_std	?clear@?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@QAEXXZ
+009d84e0	O2_11B		standin	agree_std	??1?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@QAE@XZ
+009d8570	O2_11B		standin	agree_pdb	??1?$map@JVCProfilingInfo@NProfileTimer@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@4@@std@@QAE@XZ
+009e2540	K3_SHARED	yes	standin	agree_pdb	?GFGetCycleCount@@YI_JXZ
+009e62e0	K3_SHARED	yes	split_unknown	agree_std	??$__uninitialized_fill_n@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@IABU10@ABU__false_type@0@@Z
 009e6530	K3_8		split_pdb_multi	agree_pdb	
 009e6600	K4_1		split_unknown	agree_std	
 009e6a70	O2_6B	yes	split_unknown	agree_std	??$__find_if@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@VCPred_HasGroupName@@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@0VCPred_HasGroupName@@ABUrandom_access_iterator_tag@0@@Z
+009e7ec0	K3_SHARED		standin	agree_pdb	?Sort@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QAEXXZ
+009e7ee0	K3_SHARED	yes	standin	agree_pdb	?Update@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QAEXXZ
 009e9900	O2_6B	yes	split_unknown	agree_std	??$__copy@PBEV?$back_insert_iterator@V?$CArray@E@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$CArray@E@@@0@PBE0V10@ABUrandom_access_iterator_tag@0@PAH@Z
+009ebd90	O2_8		split_unknown	agree_pdb	?AddParameterType@CConsoleCommandParameters@@QAEXABW4EGenericVarType@@@Z
+009eecc0	K3_SHARED		split_unknown	agree_std	
+009eef90	K3_SHARED	yes	standin	agree_std	?clear@?$_Rb_tree@DU?$pair@$$CBDVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBDVCCharString@@@std@@@2@U?$less@D@2@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@2@@std@@QAEXXZ
+009ef2e0	K3_SHARED	yes	standin	agree_std	?clear@?$map@DVCCharString@@U?$less@D@std@@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@3@@std@@QAEXXZ
+009ef6e0	K3_SHARED		split_unknown	agree_std	
+009ef900	O2_8		split_unknown	agree_std	
+009efa10	K3_SHARED	yes	standin	agree_std	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@QAEXXZ
+009efdb0	K3_SHARED	yes	standin	agree_std	?clear@?$map@VCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@4@@std@@QAEXXZ
+009f0080	K3_SHARED	yes	standin	agree_pdb	??1CSectionDesc@CCodeSectionManager@@QAE@XZ
+009f00f0	K3_SHARED	yes	standin	agree_pdb	??1CDebugInfo@CCodeSectionManager@@QAE@XZ
 009f9a50	K1_A		standin	agree_std	?clear@?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAEXXZ
 00a02140	O2_3B		agree_unverified	agree_pdb	?BeginCritical@CHandleBasedMemoryPool@@AAE_N_N@Z
 00a02170	O2_3B		split_unknown	agree_pdb	?EndCritical@CHandleBasedMemoryPool@@AAEXXZ
@@ -542,6 +641,11 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 00a0eb40	K4_2		split_unknown	agree_std	??$copy@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00@Z
 00a11210	K3_8		split_unknown	agree_std	??$__uninitialized_copy@PAVCPlane@@PAV1@@std@@YIPAVCPlane@@PAV1@00ABU__false_type@0@@Z
 00a206f0	K3_4		split_unknown	agree_std	??$__push_heap@PAPAVCAStarState@CNavigatorAStar@@HPAV12@VCAStarStateTotalGreaterThan@@@std@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z
+00a21640	K3_SHARED		split_unknown	agree_std	
+00a21b20	K3_SHARED	yes	standin	agree_std	?clear@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAEXXZ
+00a22060	K3_SHARED	yes	standin	agree_std	?clear@?$map@JVCAStarState@CNavigatorAStar@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@4@@std@@QAEXXZ
+00a22130	K3_SHARED		standin	agree_std	??1?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAE@XZ
+00a223a0	K3_SHARED		standin	agree_pdb	??1?$map@JVCAStarState@CNavigatorAStar@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@4@@std@@QAE@XZ
 00a23f30	K3_8		split_fixable	agree_pdb	?IsLoading@C3DAnimationInfo@@QBE_NXZ
 00a290e0	K3_8		split_unknown	agree_std	??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@std@@QAEAAU01@XZ
 00a2ac30	K3_8		split_unknown	agree_std	
@@ -562,6 +666,8 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 00a39460	K3_8		split_unknown	agree_std	??$copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00@Z
 00a39610	O2_6A	yes	split_unknown	agree_std	
 00a3d060	K3_8		split_unknown	agree_std	
+00a3f470	K3_SHARED	yes	standin	agree_std	??1?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@QAE@XZ
+00a48650	K3_SHARED	yes	standin	agree_std	??$_Construct@VCLipSyncPhoneme@@V1@@std@@YIXPAVCLipSyncPhoneme@@ABV1@@Z
 00a49c10	K3_8		split_unknown	agree_std	??$__uninitialized_fill_n@PAVCLipSyncPhonemeSample@@IV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@IABV1@ABU__false_type@0@@Z
 00a49c60	K3_8		split_pdb_multi	agree_pdb	
 00a49f20	K3_4		split_unknown	agree_std	
@@ -573,6 +679,8 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 00a5e900	K3_HOT	yes	split_unknown	agree_std	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z
 00a5eb70	K3_HOT		split_fixable	agree_pdb	??1CVertexShaderInput@@UAE@XZ
 00a5f8e0	K4_1	yes	split_unknown	agree_std	
+00a61460	K3_SHARED		standin	agree_std	??1?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@QAE@XZ
+00a61770	K3_SHARED		standin	agree_pdb	??1?$map@VCWideString@@UCEntry@CChecksumCacheFile@@U?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@5@@std@@QAE@XZ
 00a61fb0	K3_4		split_unknown	agree_pdb	
 00a62740	K4_1	yes	split_unknown	agree_std	
 00a62960	K3_4		split_pdb_multi	agree_pdb	
@@ -586,6 +694,8 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 00a71a40	K3_8		split_unknown	agree_pdb	??$sort_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@@Z
 00a72380	K3_8		split_unknown	agree_std	??$__partial_sort@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@000V?$CCompareString@VC3DDummyObject@@@@@Z
 00a72dd0	K4_2		split_unknown	agree_std	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VC3DMeshVolume@@@2@ABU32@ABU__false_type@2@I_N@Z
+00a851e0	K3_SHARED		split_fixable	agree_pdb	
+00a857b0	K3_SHARED	yes	standin	agree_pdb	??_GCNavigationLayer@CNavQuadTree@@QAEPAXI@Z
 00a85810	K4_2		split_unknown	agree_std	??$fill@PAVCNavigationLayer@CNavQuadTree@@V12@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@0ABV12@@Z
 00a90560	K3_HOT		split_fixable	agree_pdb	
 00a90630	K3_HOT		split_fixable	agree_pdb	
@@ -606,12 +716,15 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 00aa83b0	K3_12		standin	agree_pdb	??0CChunkedFileSuperChunk@@AAE@ABV0@@Z
 00aa8400	K3_12		split_fixable	agree_pdb	
 00aa8490	K3_12	yes	split_fixable	agree_pdb	??1CChunkedFileSuperChunk@@UAE@XZ
+00aacd00	K3_SHARED		standin	agree_std	??1?$_List_base@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@XZ
+00aacd80	K3_SHARED	yes	standin	agree_std	??1?$list@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@XZ
 00ab37b0	K3_HOT		split_fixable	agree_pdb	
 00ab3b10	K3_HOT		split_fixable	agree_pdb	
 00ab4450	K3_HOT		split_unknown	agree_std	??$__uninitialized_copy@PAVCStreamInfo@CVertexShaderInput@@PAV12@@std@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@00ABU__false_type@0@@Z
 00ab4490	K3_HOT		split_unknown	agree_std	??$__uninitialized_fill_n@PAVCStreamInfo@CVertexShaderInput@@IV12@@std@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@IABV12@ABU__false_type@0@@Z
 00ab4540	K3_HOT		split_unknown	agree_std	?_M_insert_overflow@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@IAEXPAVCStreamInfo@CVertexShaderInput@@ABV34@ABU__false_type@2@I_N@Z
 00ab4690	K3_HOT		rtti_identified	agree_pdb	??_GCVertexShaderInput@@UAEPAXI@Z
+00ac4410	K3_SHARED	yes	standin	agree_std	?insert@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEXPAVC3DVertexBlend2@@IABV3@@Z
 00ac44c0	K3_HOT		split_unknown	agree_pdb	??0CVertexStreamConverter@@QAE@XZ
 00ac4d70	K3_HOT		split_fixable	agree_pdb	
 00ac7ff0	K3_6		split_fixable	agree_pdb	?GetGroupDifference@COptimisedVertex@QuadricOptimiserInternals@@QBEMABV12@@Z
@@ -630,14 +743,17 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 00ad4d10	K3_6		split_unknown	agree_std	?_M_insert_overflow@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z
 00ad4e20	K3_6	yes	split_unknown	agree_std	
 00ad5030	K3_6	yes	split_unknown	agree_std	
+00ad5240	K3_SHARED		split_unknown	agree_std	
 00ad54f0	K3_6		split_unknown	agree_std	?_M_fill_insert@?$vector@VCOptimisedFace@QuadricOptimiserInternals@@V?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCOptimisedFace@QuadricOptimiserInternals@@IABV34@@Z
 00ad5630	K3_6	yes	split_unknown	agree_std	
 00ad5920	K3_6		split_fixable	agree_pdb	
 00ad5ce0	K3_6		split_fixable	agree_pdb	?push_back@?$CArray@VCOptimisedEdge@QuadricOptimiserInternals@@@@QAEXABVCOptimisedEdge@QuadricOptimiserInternals@@@Z
+00ad5e90	K3_SHARED	yes	standin	agree_std	?clear@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAEXXZ
 00ad62b0	K3_6		standin	agree_std	??$_Construct@VCUniqueVertex@QuadricOptimiserInternals@@V12@@std@@YIXPAVCUniqueVertex@QuadricOptimiserInternals@@ABV12@@Z
 00ad62e0	K3_6		split_unknown	agree_std	??$__uninitialized_fill_n@PAVCUniqueVertex@QuadricOptimiserInternals@@IV12@@std@@YIPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z
 00ad6360	K3_6		split_unknown	agree_std	
 00ad6420	K3_6		split_fixable	agree_pdb	??A?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEAAMABK@Z
+00ad6560	K3_SHARED	yes	standin	agree_std	?clear@?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAEXXZ
 00ad6740	K3_6		split_fixable	agree_pdb	??A?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAEAAV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@ABU?$pair@JJ@1@@Z
 00ad6ae0	K3_6		split_unknown	agree_std	??$__uninitialized_copy@PAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
 00ad6b50	K3_6		split_unknown	agree_std	
@@ -648,7 +764,11 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 00adbff0	K3_HOT		split_fixable	agree_pdb	??A?$map@KVCGroupInfo@CVertexGroupBlockOptimiser@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@4@@std@@QAEAAVCGroupInfo@CVertexGroupBlockOptimiser@@ABK@Z
 00adc190	K1_21		split_unknown	agree_std	??$__destroy_aux@PAVCVertexGroupBlock@@@std@@YIXPAVCVertexGroupBlock@@0ABU__false_type@0@@Z
 00adc4e0	K1_21		split_unknown	agree_std	?erase@?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAE?AU?$_List_iterator@VCVertexGroupBlock@@U?$_Nonconst_traits@VCVertexGroupBlock@@@std@@@2@U32@0@Z
+00aea8e0	K3_SHARED		standin	agree_pdb	?Sort@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@@QAEXXZ
+00aea900	K3_SHARED	yes	standin	agree_pdb	?Update@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@@QAEXXZ
 00aebc90	K1_7		agree_std	agree_pdb	?GetVisibleEmitterNames@CParticleEmitterManager@NParticleEngine@@QBEJAAV?$CArray@VCCharString@@@@@Z
+00aec550	K3_SHARED	yes	standin	agree_pdb	??1?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@QAE@XZ
+00aec8a0	K3_SHARED	yes	standin	agree_pdb	??$_Destroy@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@@Z
 00aed1b0	K3_3A		split_fixable	agree_pdb	?HasAllocatedParticles@CParticleEmitter@NParticleEngine@@QAE_NXZ
 00aed220	K3_3A		split_fixable	agree_pdb	?HasAllocatedDecals@CParticleEmitter@NParticleEngine@@QAE_NXZ
 00aee180	K3_3A		split_unknown	agree_pdb	?GetPParticleSystemFromName@CParticleEmitter@NParticleEngine@@QAEPAVCParticleSystem@2@ABVCCharString@@@Z
@@ -674,8 +794,14 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 00af7210	K3_3A		split_fixable	agree_pdb	??1?$CArray@VCEnginePrimitiveHandle@@@@QAE@XZ
 00af7730	K3_3A		split_unknown	agree_std	?insert@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@PAU32@ABU32@@Z
 00af7cc0	K3_3A		agree_unverified	agree_pdb	??_GCParticleSystem@NParticleEngine@@UAEPAXI@Z
+00afe7c0	K3_SHARED		split_unknown	agree_std	
+00afe900	K3_SHARED	yes	standin	agree_std	?insert@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXPAV?$CArray@J@@IABV3@@Z
 00b29470	K4_1	yes	split_unknown	agree_std	
+00b2aa50	O2_8		split_unknown	agree_pdb	??1CEngineCamera@@UAE@XZ
 00b2ec80	K3_HOT	yes	split_fixable	agree_pdb	??0?$vector@VCGraphicFrame@@V?$allocator@VCGraphicFrame@@@std@@@std@@QAE@I@Z
+00b2f240	K1_15H		split_unknown	agree_std	
+00b2f5e0	K1_15H		split_fixable	agree_pdb	??A?$map@U?$pair@JJ@std@@VCEngineTextureMorph@@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@QAEAAVCEngineTextureMorph@@ABU?$pair@JJ@1@@Z
+00b31c70	O2_8		rtti_identified	agree_pdb	??_GCEngineCamera@@UAEPAXI@Z
 00b3abc0	K4_1	yes	split_unknown	agree_std	
 00b493c0	K4_1		split_fixable	agree_pdb	
 00b49ed0	K4_1	yes	split_unknown	agree_std	
@@ -684,6 +810,17 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 00b83520	K4_1		split_unknown	agree_std	
 00b83fc0	K3_HOT		split_unknown	agree_std	
 00b840a0	K3_HOT	yes	split_fixable	agree_pdb	?resize@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXI@Z
+00b84200	K3_SHARED	yes	standin	agree_pdb	?resize@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAEXI@Z
+00b964c0	K3_SHARED	yes	standin	agree_std	?clear@?$_Rb_tree@W4EEngineRenderLayer@@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@U?$_Select1st@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@U?$less@W4EEngineRenderLayer@@@3@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@@std@@QAEXXZ
+00b96a10	K3_SHARED	yes	standin	agree_std	?clear@?$map@W4EEngineRenderLayer@@VCEngineSceneRenderStats@@U?$less@W4EEngineRenderLayer@@@std@@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@4@@std@@QAEXXZ
+00b97940	K3_SHARED	yes	standin	agree_std	?clear@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@QAEXXZ
+00b97d90	K3_SHARED		standin	agree_std	??1?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@QAE@XZ
+00b98040	K3_SHARED		standin	agree_pdb	??1?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@QAE@XZ
+00b982b0	K3_SHARED	yes	standin	agree_pdb	?resize@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEXI@Z
+00b98350	K3_SHARED		split_unknown	agree_std	
+00b98590	K3_SHARED	yes	standin	agree_std	?clear@?$_Rb_tree@JU?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@QAEXXZ
+00b98800	K3_SHARED		standin	agree_std	??1?$_Rb_tree@JU?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@QAE@XZ
+00b98890	K3_SHARED		standin	agree_pdb	??1?$map@JV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@QAE@XZ
 00ba7770	K1_20		rtti_identified	agree_pdb	?GetSupportedTypes@CEnginePrimitiveManager2DStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z
 00babf30	K1_20		rtti_identified	agree_pdb	?GetSupportedTypes@CEnginePrimitiveManagerRepeatedZSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z
 00bacd10	K1_20		rtti_identified	agree_pdb	?GetSupportedTypes@CEnginePrimitiveOcclusionGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z
@@ -699,10 +836,15 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 00bca910	K1_20		rtti_identified	agree_pdb	?GetSupportedTypes@CEnginePrimitiveManagerSpriteTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z
 00bcc7c0	K1_20		rtti_identified	agree_pdb	?GetSupportedTypes@CEnginePrimitiveManagerWeaponTrails@@UBEXAAVCEnginePrimitiveTypeList@@@Z
 00bce030	K1_20		rtti_identified	agree_pdb	?GetSupportedTypes@CEnginePrimitiveManagerFlareSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+00bd8cc0	K3_SHARED	yes	standin	agree_std	?clear@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAEXXZ
+00bd9010	K3_SHARED		standin	agree_std	??1?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE@XZ
+00bd90c0	K3_SHARED		standin	agree_pdb	??1?$map@KV?$CArray@VC3DVector@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@3@@std@@QAE@XZ
 00bdfc00	K4_1	yes	split_unknown	agree_std	
 00be2280	K1_20		rtti_identified	agree_pdb	?GetSupportedTypes@CEnginePrimitive2DViewportManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z
 00bef5c0	K3_4		split_unknown	agree_std	
 00bef810	K3_4	yes	standin	agree_pdb	?Sort@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEXXZ
+00bef9c0	K1_15H		split_unknown	agree_unverified	?push_back@CEntryVector_00bef9c0@@QAEXABUSEntry_00befbc0@@@Z
+00befbc0	K1_15H		standin	agree_unverified	?AddEntry@CEntryTable_00befbc0@@QAEXABUSKey_00befbc0@@ABUSValue_00befbc0@@@Z
 00bf5db0	K3_4	yes	split_unknown	agree_std	
 00bf5ea0	K3_4		split_unknown	agree_std	?push_back@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@QAEXABQAVCWaterPatchMesh@@@Z
 00bf5ee0	K3_14		split_unknown	agree_std	
@@ -728,7 +870,9 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 0121f3f0	K3_1		standin	agree_unverified	_$E1
 0121f410	K3_1		standin	agree_unverified	_$E1
 0121f490	K3_1		standin	agree_unverified	_$E1
+01223d40	O2_11B		standin	agree_unverified	_$E1
 01223ef0	K3_1		standin	agree_unverified	_$E1
+012240c0	O2_11B		standin	agree_unverified	_$E1
 01224310	K3_1		standin	agree_unverified	_$E1
 012243c0	K3_1		standin	agree_unverified	_$E1
 01224420	K3_1		standin	agree_unverified	_$E1
@@ -742,7 +886,9 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 01229e40	K3_1	yes	split_unknown	agree_unverified	_$E2
 01229e60	K3_1	yes	split_unknown	agree_unverified	_$E2
 01229ef0	K3_1	yes	split_unknown	agree_unverified	_$E2
+0122a4f0	O2_11B		standin	agree_unverified	_$E2
 0122a660	K3_1	yes	split_unknown	agree_unverified	_$E2
+0122a7c0	O2_11B		standin	agree_unverified	_$E2
 0122aa80	K3_1	yes	split_unknown	agree_unverified	_$E2
 0122aab0	K3_1	yes	split_unknown	agree_unverified	_$E2
 0122aaf0	K3_1	yes	split_unknown	agree_unverified	_$E2
@@ -768,6 +914,8 @@ address	plan	can_misdirect_a_call	status_now	status_after	new_name
 013baba0	K3_1		split_unknown	agree_pdb	
 013baba4	K3_1		split_unknown	agree_pdb	
 013baf14	K3_1		split_unknown	agree_pdb	
+013bca04	O2_11B		split_unknown	agree_pdb	
 013c5a88	K3_1		split_fixable	agree_pdb	
+013ca86c	O2_11B		split_unknown	agree_pdb	
 013d2828	K3_1		split_unknown	agree_pdb	
 013d2d1c	K3_1		split_unknown	agree_pdb	

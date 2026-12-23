@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCDyingVillager_Alloc_00d7f380.cpp b/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCDyingVillager_Alloc_00d7f380.cpp
+index 790f738..a927db9 100644
+--- a/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCDyingVillager_Alloc_00d7f380.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCDyingVillager_Alloc_00d7f380.cpp
+@@ -54,6 +54,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

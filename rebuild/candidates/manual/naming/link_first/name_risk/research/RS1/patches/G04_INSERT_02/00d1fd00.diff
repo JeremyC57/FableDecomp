@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCDisplacedTrader_scalardeletingdestructor_00d1fd00.cpp b/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCDisplacedTrader_scalardeletingdestructor_00d1fd00.cpp
+index 0b45ecc..3b49801 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCDisplacedTrader_scalardeletingdestructor_00d1fd00.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCDisplacedTrader_scalardeletingdestructor_00d1fd00.cpp
+@@ -50,6 +50,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScript_Alloc_00ddacb0.cpp b/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScript_Alloc_00ddacb0.cpp
+index d25ef15..70daf9f 100644
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScript_Alloc_00ddacb0.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScript_Alloc_00ddacb0.cpp
+@@ -47,6 +47,11 @@ public:
+     CQ_PrisonEscapeRescueMotherScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+     virtual ~CQ_PrisonEscapeRescueMotherScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CScriptBase* __fastcall CQ_PrisonEscapeRescueMotherScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

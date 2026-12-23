@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ef/NScriptCOracleMinigameTestScript_COracleMinigameTestScript_00effd30.cpp b/rebuild/src/compiled/00/ef/NScriptCOracleMinigameTestScript_COracleMinigameTestScript_00effd30.cpp
+index 586ffa1..d6c6e6b 100644
+--- a/rebuild/src/compiled/00/ef/NScriptCOracleMinigameTestScript_COracleMinigameTestScript_00effd30.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCOracleMinigameTestScript_COracleMinigameTestScript_00effd30.cpp
+@@ -28,6 +28,8 @@ public:
+     COracleMinigameTestScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
+ };
+ COracleMinigameTestScript::COracleMinigameTestScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

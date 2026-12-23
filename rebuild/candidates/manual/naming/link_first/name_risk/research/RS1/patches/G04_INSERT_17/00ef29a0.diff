@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCGoalChest_GetParentScript_00ef29a0.cpp b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCGoalChest_GetParentScript_00ef29a0.cpp
+index e09593f..3af8546 100644
+--- a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCGoalChest_GetParentScript_00ef29a0.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCGoalChest_GetParentScript_00ef29a0.cpp
+@@ -45,6 +45,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

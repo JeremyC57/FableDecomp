@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/e3/NScriptCVBordelloScript_PlayCutscene_00e3e720.cpp b/rebuild/src/compiled/00/e3/NScriptCVBordelloScript_PlayCutscene_00e3e720.cpp
+index c1f47ad..a3f78e2 100644
+--- a/rebuild/src/compiled/00/e3/NScriptCVBordelloScript_PlayCutscene_00e3e720.cpp
++++ b/rebuild/src/compiled/00/e3/NScriptCVBordelloScript_PlayCutscene_00e3e720.cpp
+@@ -36,6 +36,7 @@ class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable
+ };
+ 
+ struct CScriptThingImp;
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // 16 bytes, vtable 0x0127094C
+     CCountedPointer<CScriptThingImp> PImp;              // +0x08
+     CScriptGameResourceObjectScriptedThingBase() {}
+@@ -46,6 +47,10 @@ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObj
+         return *this;
+     }
+     // implicit destructor (no vptr store of its own); out of line 0x007E74D0
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ 
+ struct _Rb_tree_node_base {
+@@ -92,7 +97,7 @@ struct CCutsceneArgMap {                                // map<CCharString, CCha
+ };
+ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneCastMap& cast, CCutsceneFlagMap* flags, CCutsceneArgMap* args, bool a5, bool a6);   // 0x00CBFB7D
+ 
+-typedef long EScriptAIPriority;
++enum EScriptAIPriority;
+ struct GameCalls {                                       // CGameScriptInterface, retail vtable 0x01260F0C
+  virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+  virtual bool StartScriptingEntity(CScriptThing const &, CScriptGameResourceObjectScriptedThingBase &, EScriptAIPriority); //slot8 0x0089b5b0
+@@ -174,7 +179,7 @@ void CV_BordelloScript::PlayCutscene(CCharString name, bool skippable)
+ {
+     CutscenePlaying = true;
+     CScriptGameResourceObjectScriptedThingBase hero;
+-    Game->StartScriptingEntity(Game->GetHero(), hero, 4);
++    Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4);
+     CCutsceneCastMap cast;
+     cast["HERO"] = hero;
+     cast["BOSS"] = seh_Boss;

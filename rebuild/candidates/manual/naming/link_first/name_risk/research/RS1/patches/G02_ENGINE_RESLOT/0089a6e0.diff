@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_GetFurthestWithScriptName_0089a6e0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_GetFurthestWithScriptName_0089a6e0.cpp
+index 22c0c12..a9baf54 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_GetFurthestWithScriptName_0089a6e0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_GetFurthestWithScriptName_0089a6e0.cpp
+@@ -124,6 +124,7 @@ struct CCountedScriptImp {                              // CCountedPointer<CScri
+     }
+ };
+ class CCharString { public: void* PStringData; };
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                      // vtable 0x01238C8C
+ protected:
+     static C3DVector NullCoord;                        // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A (Ego_r.pdb; engine/CScriptThing.h)
+@@ -131,13 +132,14 @@ public:
+     CCountedScriptImp PImp;                             // +0x04
+     CScriptThing() {}
+     virtual ~CScriptThing() {}
+-    virtual bool IsDead() const;
+-    virtual const CCharString& GetName() const;
+-    virtual void _slot3();
+-    virtual void _slot4();
+-    virtual void _slot5();
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 5
++#include "engine/CScriptThingSlots.h"
+     // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
+     virtual const C3DVector& GetPos() const { CScriptThingImp* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }
++#define FABLE_SLOT_FIRST 7
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+     bool operator==(const CScriptThing& other) const { return PImp.Data->IsSameThing(other.PImp.Data); }
+ };
+ FABLE_FORCEINLINE void _Destroy(CScriptThing* first, CScriptThing* last)

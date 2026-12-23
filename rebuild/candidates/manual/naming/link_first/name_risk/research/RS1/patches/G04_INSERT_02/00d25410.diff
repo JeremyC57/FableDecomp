@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_CQDragonBossFightScript_00d25410.cpp b/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_CQDragonBossFightScript_00d25410.cpp
+index 5c36b32..428ef10 100644
+--- a/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_CQDragonBossFightScript_00d25410.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_CQDragonBossFightScript_00d25410.cpp
+@@ -72,6 +72,10 @@ public:
+     CTimer           m_timer90;                    // +0x90
+     CTimer           m_timer94;                    // +0x94
+     CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ } // namespace NScript
+ NScript::CQ_DragonBossFightScript::CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

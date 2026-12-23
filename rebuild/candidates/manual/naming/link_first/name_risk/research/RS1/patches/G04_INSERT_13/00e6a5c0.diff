@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScriptCCOEAcolyteEvil_OnPredicateFail_00e6a5c0.cpp b/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScriptCCOEAcolyteEvil_OnPredicateFail_00e6a5c0.cpp
+index 1ef0d17..b4a3ff1 100644
+--- a/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScriptCCOEAcolyteEvil_OnPredicateFail_00e6a5c0.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScriptCCOEAcolyteEvil_OnPredicateFail_00e6a5c0.cpp
+@@ -50,6 +50,9 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CCOE_AcolyteEvil@CV_ChapelOfEvilScript@NScript@@EAEXXZ (slot 5)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

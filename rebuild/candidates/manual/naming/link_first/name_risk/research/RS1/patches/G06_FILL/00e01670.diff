@@ -1,0 +1,42 @@
+diff --git a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCDarkwoodTrader_CDarkwoodTrader_00e01670.cpp b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCDarkwoodTrader_CDarkwoodTrader_00e01670.cpp
+index 8702fbb..dfc8cb0 100644
+--- a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCDarkwoodTrader_CDarkwoodTrader_00e01670.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCDarkwoodTrader_CDarkwoodTrader_00e01670.cpp
+@@ -24,6 +24,8 @@ class CScriptDataBase;
+ // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+ inline CScriptThing::~CScriptThing() { }
+ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
++class CPersistContext;
++class CScriptBase;
+ class CGameScriptInterfaceBase { public:                        // the game-script timer service behind the global at 0x0143E8F8
+     virtual void v000();
+     virtual void v001();
+@@ -130,7 +132,13 @@ public:
+ }
+ using NScript::CQ_TraderEscortScript;
+ class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
+-    virtual void v00();
++    virtual ~CEntityScriptBase();
++    virtual void Main() = 0;
++    virtual void Init();
++    virtual CScriptBase* GetParentScript() const = 0;
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
++    virtual void OnInterrupted();
+     void*        Game;                        // +0x04 (a plain initialiser: stored before the vtable)
+     CScriptThing Me;                          // +0x08
+     CEntityScriptBase(const CScriptThing& thing, void* game) : Game(game), Me(thing) { }
+@@ -152,7 +160,12 @@ public:
+     bool          InSafeZone;                 // +0x36
+     CTimer        RegulateFollowStateComment; // +0x38
+     CTimer        RegulateBanterComment;      // +0x3c
+-    virtual void v00();
++    virtual ~CDarkwoodTrader();
++    private: virtual void Main(); public:
++    private: virtual void Init(); public:
++    virtual CScriptBase* GetParentScript() const;
++    private: virtual void OnPersist(CPersistContext&); public:
++    private: virtual void OnPredicateFail(); public:
+     CDarkwoodTrader(CQ_TraderEscortScript& parent, CScriptDataBase* data, const CScriptThing& me);
+ };
+ }

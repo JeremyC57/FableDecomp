@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScriptCEMSuspiciousVillager_Alloc_00e76360.cpp b/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScriptCEMSuspiciousVillager_Alloc_00e76360.cpp
+index 42567ee..1838ae0 100644
+--- a/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScriptCEMSuspiciousVillager_Alloc_00e76360.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScriptCEMSuspiciousVillager_Alloc_00e76360.cpp
+@@ -55,6 +55,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

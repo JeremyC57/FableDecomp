@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_CGameScriptThing_008d4740.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_CGameScriptThing_008d4740.cpp
+index 4b650d0..3e8dcff 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_CGameScriptThing_008d4740.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_CGameScriptThing_008d4740.cpp
+@@ -34,6 +34,7 @@ class CBaseObjectPointer;
+ #pragma pack(pop)
+ 
+ #define FABLE_RETAIL_CGAMESCRIPTTHING
++#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
+ #include "engine/CGameScriptThing.h"
+ 
+ CGameScriptThing::CGameScriptThing(CWorld& world)

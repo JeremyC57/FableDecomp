@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_CLadyGreyWifeManagerScript_00cf88c0.cpp b/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_CLadyGreyWifeManagerScript_00cf88c0.cpp
+index 3e7496a..6700a9e 100644
+--- a/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_CLadyGreyWifeManagerScript_00cf88c0.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_CLadyGreyWifeManagerScript_00cf88c0.cpp
+@@ -42,6 +42,10 @@ class CLadyGreyWifeManagerScript : public CQuestScriptObject { public:
+     CCharString ExteriorRegion;                         // +0x90
+     virtual ~CLadyGreyWifeManagerScript();
+     CLadyGreyWifeManagerScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ }
+ using NScript::CLadyGreyWifeManagerScript;

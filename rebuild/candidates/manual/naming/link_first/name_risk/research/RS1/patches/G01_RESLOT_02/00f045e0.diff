@@ -1,0 +1,53 @@
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Main_00f045e0.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Main_00f045e0.cpp
+index 981287b..bed0c8d 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Main_00f045e0.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Main_00f045e0.cpp
+@@ -58,25 +58,24 @@ class CBaseClass { public:                                    // vtable 0x012317
+     virtual ~CBaseClass();                             // 0x0099A2E0
+     FABLE_FORCEINLINE CBaseClass() { }
+ };
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                     // vtable 0x01238C8C, 12 bytes
+ protected:
+     static C3DVector NullCoord;                        // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A (Ego_r.pdb; engine/CScriptThing.h)
+ public:
+-    virtual void t1(); virtual void t2();
+-    virtual CCharString GetDataString() const;         // slot 3 (+0x0c)
+-    virtual void t4(); virtual void t5();
++    
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 5
++#include "engine/CScriptThingSlots.h"
+     // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
+     virtual FABLE_FORCEINLINE const C3DVector& GetPos() const { CScriptThingImp* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPosition(); }   // slot 6
+-    virtual void t07(); virtual void t08(); virtual void t09(); virtual void t10(); virtual void t11(); virtual void t12(); virtual void t13(); virtual void t14();
+-    virtual void t15(); virtual void t16(); virtual void t17(); virtual void t18(); virtual void t19(); virtual void t20(); virtual void t21(); virtual void t22();
+-    virtual void t23(); virtual void t24(); virtual void t25(); virtual void t26(); virtual void t27(); virtual void t28(); virtual void t29(); virtual void t30();
+-    virtual void t31(); virtual void t32(); virtual void t33(); virtual void t34(); virtual void t35(); virtual void t36(); virtual void t37(); virtual void t38();
+-    virtual void t39(); virtual void t40(); virtual void t41(); virtual void t42(); virtual void t43(); virtual void t44(); virtual void t45(); virtual void t46();
+-    virtual void t47(); virtual void t48(); virtual void t49(); virtual void t50(); virtual void t51(); virtual void t52(); virtual void t53(); virtual void t54();
+-    virtual void t55(); virtual void t56(); virtual void t57(); virtual void t58(); virtual void t59(); virtual void t60(); virtual void t61(); virtual void t62();
+-    virtual void t63(); virtual void t64(); virtual void t65(); virtual void t66(); virtual void t67(); virtual void t68(); virtual void t69(); virtual void t70();
+-    virtual void t71(); virtual void t72(); virtual void t73(); virtual void t74();
++#define FABLE_SLOT_FIRST 7
++#define FABLE_SLOT_LAST 74
++#include "engine/CScriptThingSlots.h"
+     virtual bool IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }   // slot 75 (+0x12c), out of line 0x004AB130
++#define FABLE_SLOT_FIRST 76
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+     CCountedPointer<CScriptThingImp> PImp;             // +0x04
+     struct InlineCopy { };                             // tag: the inline copy retail expands at by-value call sites
+     FABLE_FORCEINLINE CScriptThing(const CScriptThing& other, InlineCopy) : CBaseClass(), PImp(other.PImp) { }
+@@ -99,7 +98,10 @@ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObj
+     // implicit destructor; out-of-line copy 0x007E74D0
+     bool IsValid() const;                                // 0x00CD23B9
+     void Release();                                    // 0x00CD2770
+-    virtual void MoveToPosition(const C3DVector& pos, float speed, EScriptEntityMoveType moveType, bool a, bool b);   // 0x007E72F0 (header slot 4; called directly on the local)
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
++
+ };
+ class CGameScriptInterface { public:
+     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006();

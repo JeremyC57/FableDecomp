@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_scalardeletingdestructor_00e62760.cpp b/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_scalardeletingdestructor_00e62760.cpp
+index e8cda59..f805bdd 100644
+--- a/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_scalardeletingdestructor_00e62760.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_scalardeletingdestructor_00e62760.cpp
+@@ -10,11 +10,17 @@ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
++class CPersistContext;
+ namespace NScript {
+ class CV_BodyGuardScript {
+ public:
+     CV_BodyGuardScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+-    virtual ~CV_BodyGuardScript();                      // 0x00E62780 (??1CV_BodyGuardScript@NScript@@UAE@XZ)
++    virtual ~CV_BodyGuardScript();
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++                      // 0x00E62780 (??1CV_BodyGuardScript@NScript@@UAE@XZ)
+ };
+ }
+ 

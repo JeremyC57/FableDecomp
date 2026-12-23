@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScript_CVTalentlessBardScript_00edad10.cpp b/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScript_CVTalentlessBardScript_00edad10.cpp
+index e83b79a..2c730bd 100644
+--- a/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScript_CVTalentlessBardScript_00edad10.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScript_CVTalentlessBardScript_00edad10.cpp
+@@ -103,6 +103,11 @@ class CV_TalentlessBardScript : public CLevelScriptBase<CQ_SunnyvaleMasterData>
+     QuestData                QuestInfo[12];                 // +0x74
+     std::vector<bool>        SongThingAvailable;            // +0xD4
+     CTimer                   RandomSpeechTimer;             // +0xE0
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_TalentlessBardScript::CV_TalentlessBardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00ED76E0
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

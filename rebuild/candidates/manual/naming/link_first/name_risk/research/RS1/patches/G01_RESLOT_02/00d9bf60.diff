@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQHobbeToothContestScriptCDrinkingHobbe_Main_00d9bf60.cpp b/rebuild/src/compiled/00/d9/NScriptCQHobbeToothContestScriptCDrinkingHobbe_Main_00d9bf60.cpp
+index 7f3b43e..c62a4d4 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeToothContestScriptCDrinkingHobbe_Main_00d9bf60.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeToothContestScriptCDrinkingHobbe_Main_00d9bf60.cpp
+@@ -903,12 +903,17 @@ class CCharString { public:
+ struct CCountedPointerWords { void* Data; void* Info; CCountedPointerWords() : Data(0), Info(0) { } };
+ #define FABLE_RETAIL_BASE_OBJECT
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C
+  CCountedPointerWords PImp;
+  CScriptGameResourceObjectScriptedThingBase() : CBaseObject(), PImp() { }
+  virtual ~CScriptGameResourceObjectScriptedThingBase();   // 0x007E74D0
+  bool IsValid() const;                                // 0x00CD23B9
+  void Release();                                    // 0x00CD2770
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+ };
+ float __fastcall GetSquaredDistanceBetweenThings(const CScriptThing& a, const CScriptThing& b);   // 0x00CBE583
+ namespace NScript {

@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_CV_ChapelOfEvilScript_00e68f70.cpp b/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_CV_ChapelOfEvilScript_00e68f70.cpp
+index ec2cbf9..d83592a 100644
+--- a/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_CV_ChapelOfEvilScript_00e68f70.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_CV_ChapelOfEvilScript_00e68f70.cpp
+@@ -34,9 +34,14 @@ class CV_ChapelOfEvilScript : public CScriptObject {
+ public:       // vtable 0x012E8080
+     unsigned char _pad[0x88 - 0x48];        // +0x48..+0x88
+     CCharString   m_name;                   // +0x88
+-    virtual void v00();
++    
+     CV_ChapelOfEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual ~CV_ChapelOfEvilScript();    // ??1CV_ChapelOfEvilScript@NScript@@UAE@XZ
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ }
+ using NScript::CV_ChapelOfEvilScript;

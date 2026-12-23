@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp b/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp
+index 1cbecf3..3552a6b 100644
+--- a/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp
++++ b/rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp
+@@ -77,10 +77,15 @@ struct CCountedPointerWords {                      // {Data, Info}
+     void* Info;
+     CCountedPointerWords() : Data(0), Info(0) { }
+ };
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                 // vtable 0x01238C8C, 12 bytes
+     CCountedPointerWords PImp;                     // +0x04
+     CScriptThing() : CBaseClass(), PImp() { }
+     void SetImp(CCountedPointer imp);              // 0x007046D0
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+ };
+ 
+ struct SScriptThingInfoNode {                      // list<CGameScriptThingManager::CScriptThingInfo> node: 0x18 bytes

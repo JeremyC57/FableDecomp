@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHVillager_GetParentScript_00d37470.cpp b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHVillager_GetParentScript_00d37470.cpp
+index 2282197..cbe0465 100644
+--- a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHVillager_GetParentScript_00d37470.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHVillager_GetParentScript_00d37470.cpp
+@@ -45,6 +45,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

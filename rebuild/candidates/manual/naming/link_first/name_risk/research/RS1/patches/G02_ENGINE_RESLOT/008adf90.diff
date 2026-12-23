@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/8a/STLvector_pushback_008adf90.cpp b/rebuild/src/compiled/00/8a/STLvector_pushback_008adf90.cpp
+index f462ec6..98fad8f 100644
+--- a/rebuild/src/compiled/00/8a/STLvector_pushback_008adf90.cpp
++++ b/rebuild/src/compiled/00/8a/STLvector_pushback_008adf90.cpp
+@@ -20,10 +20,15 @@ void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+ 
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ 
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass {                // Ego_r.pdb, 12 bytes; vtable 0x01238C8C
+ public:
+     CCountedPointer<CScriptThing> PImp;                 // +0x04
+     virtual ~CScriptThing();
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+ };
+ 
+ namespace std {

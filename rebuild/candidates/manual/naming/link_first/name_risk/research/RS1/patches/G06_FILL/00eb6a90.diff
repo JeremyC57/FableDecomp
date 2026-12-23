@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScript_scalardeletingdestructor_00eb6a90.cpp b/rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScript_scalardeletingdestructor_00eb6a90.cpp
+index 6221b14..ce0e578 100644
+--- a/rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScript_scalardeletingdestructor_00eb6a90.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScript_scalardeletingdestructor_00eb6a90.cpp
+@@ -10,11 +10,17 @@ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
++class CPersistContext;
+ namespace NScript {
+ class CV_MurderTwistFinalScript {
+ public:
+     CV_MurderTwistFinalScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_MurderTwistFinalScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+-    virtual ~CV_MurderTwistFinalScript();               // 0x00EB6AB0 (??1CV_MurderTwistFinalScript@NScript@@UAE@XZ)
++    virtual ~CV_MurderTwistFinalScript();
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++               // 0x00EB6AB0 (??1CV_MurderTwistFinalScript@NScript@@UAE@XZ)
+ };
+ }
+ 

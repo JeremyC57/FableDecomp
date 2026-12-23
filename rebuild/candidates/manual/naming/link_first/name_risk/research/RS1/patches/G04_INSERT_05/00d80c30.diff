@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_CQHeroSoulsBriarScript_00d80c30.cpp b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_CQHeroSoulsBriarScript_00d80c30.cpp
+index 19ea221..5999df7 100644
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_CQHeroSoulsBriarScript_00d80c30.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_CQHeroSoulsBriarScript_00d80c30.cpp
+@@ -71,6 +71,11 @@ public:   // vtable 0x012D41BC
+     CTimer           BriarRoseImposterHereTimer;   // +0x6c
+     bool             KickOffQuestStartScreen;      // +0x70
+     CQ_HeroSoulsBriarScript(void* data, CGameScriptInterface* game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ } // namespace NScript
+ using NScript::CQ_HeroSoulsBriarScript;

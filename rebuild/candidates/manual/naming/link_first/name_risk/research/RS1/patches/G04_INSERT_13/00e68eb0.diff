@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_CVChickenKickingScript_00e68eb0.cpp b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_CVChickenKickingScript_00e68eb0.cpp
+index 927bb50..619a954 100644
+--- a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_CVChickenKickingScript_00e68eb0.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_CVChickenKickingScript_00e68eb0.cpp
+@@ -144,6 +144,11 @@ public:
+     std::map<CCharString, CCharString>         csargs;                   // +0x64
+     CScriptGameResourceObjectScriptedThingBase seh_Chicken;              // +0x70
+     CScriptGameResourceObjectScriptedThingBase seh_ChickenMaster;        // +0x80
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_ChickenKickingScript::CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E62830
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCCellDoor_Alloc_00dd8f10.cpp b/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCCellDoor_Alloc_00dd8f10.cpp
+index ddf7b2a..f7043ea 100644
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCCellDoor_Alloc_00dd8f10.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCCellDoor_Alloc_00dd8f10.cpp
+@@ -54,6 +54,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

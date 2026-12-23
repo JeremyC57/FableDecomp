@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScript_CVBodyGuardScript_00e5d140.cpp b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScript_CVBodyGuardScript_00e5d140.cpp
+index 376d849..90641a1 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScript_CVBodyGuardScript_00e5d140.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScript_CVBodyGuardScript_00e5d140.cpp
+@@ -78,7 +78,12 @@ public:            // vtable 0x012E6E4C
+     CTimer   HenchmanDeadRespawnTimer[4];                   // +0x74
+     long     HenchmanGlobalStatus[4];                       // +0x84
+     CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual void v00();
++    
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ } // namespace NScript
+ using NScript::CV_BodyGuardScript;

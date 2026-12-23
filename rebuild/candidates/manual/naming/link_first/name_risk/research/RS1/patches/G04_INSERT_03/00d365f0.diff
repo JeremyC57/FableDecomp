@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHPrisoner_OnPredicateFail_00d365f0.cpp b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHPrisoner_OnPredicateFail_00d365f0.cpp
+index 7689d69..7992a15 100644
+--- a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHPrisoner_OnPredicateFail_00d365f0.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHPrisoner_OnPredicateFail_00d365f0.cpp
+@@ -48,6 +48,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CFH_Prisoner@CQ_FireHeartScript@NScript@@EAEXXZ (slot 5)
++private:
++    virtual void Init();
+ };
+ };
+ 

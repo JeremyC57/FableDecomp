@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase3Guard_OnPersist_00f05190.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase3Guard_OnPersist_00f05190.cpp
+index 48cc451..ff09a1a 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase3Guard_OnPersist_00f05190.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase3Guard_OnPersist_00f05190.cpp
+@@ -46,6 +46,9 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@EAEXAAVCPersistContext@@@Z (slot 4)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

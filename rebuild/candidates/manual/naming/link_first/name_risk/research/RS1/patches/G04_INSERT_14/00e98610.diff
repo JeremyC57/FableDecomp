@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_OnPersist_00e98610.cpp b/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_OnPersist_00e98610.cpp
+index 5a7a407..c58e2db 100644
+--- a/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_OnPersist_00e98610.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVHeroDollsScript_OnPersist_00e98610.cpp
+@@ -28,6 +28,8 @@ public:
+     bool KidIntroDone;   // +0x49 (persisted under this name; offset from the landed byte-matching OnPersist)
+ public:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CV_HeroDollsScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
++public:
++    virtual void Init();
+ };
+ CV_HeroDollsScript::CV_HeroDollsScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

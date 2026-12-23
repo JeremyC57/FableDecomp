@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e9/NScriptCVGhostGrannyNecklaceScript_scalardeletingdestructor_00e90730.cpp b/rebuild/src/compiled/00/e9/NScriptCVGhostGrannyNecklaceScript_scalardeletingdestructor_00e90730.cpp
+index 482b888..cd1c657 100644
+--- a/rebuild/src/compiled/00/e9/NScriptCVGhostGrannyNecklaceScript_scalardeletingdestructor_00e90730.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVGhostGrannyNecklaceScript_scalardeletingdestructor_00e90730.cpp
+@@ -24,6 +24,9 @@ public:
+     CV_GhostGrannyNecklaceScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_GhostGrannyNecklaceScript::CV_GhostGrannyNecklaceScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

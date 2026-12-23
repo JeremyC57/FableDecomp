@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/dd/NScriptCQPrisonWardenGameScript_CQPrisonWardenGameScript_00dddc90.cpp b/rebuild/src/compiled/00/dd/NScriptCQPrisonWardenGameScript_CQPrisonWardenGameScript_00dddc90.cpp
+index 567e08c..187d4cb 100644
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonWardenGameScript_CQPrisonWardenGameScript_00dddc90.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonWardenGameScript_CQPrisonWardenGameScript_00dddc90.cpp
+@@ -30,6 +30,11 @@ public:
+     virtual ~CQ_PrisonWardenGameScript();
+     unsigned char _members[0x50 - 0x48];          // POD members up to the script thing
+     CScriptThing  SThingBookOpened;                            // +0x50
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CQ_PrisonWardenGameScript::CQ_PrisonWardenGameScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

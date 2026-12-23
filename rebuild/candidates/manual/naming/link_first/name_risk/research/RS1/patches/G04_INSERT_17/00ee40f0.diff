@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_CVTravellingHeroesScript_00ee40f0.cpp b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_CVTravellingHeroesScript_00ee40f0.cpp
+index 92ba344..90c423d 100644
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_CVTravellingHeroesScript_00ee40f0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_CVTravellingHeroesScript_00ee40f0.cpp
+@@ -149,6 +149,11 @@ class CV_TravellingHeroesScript : public CLevelScriptBase<CQ_SunnyvaleMasterData
+     bool WhisperCutscenePlayed;                             // +0x7C
+     bool SnowTrollSceneDone;                                // +0x7D
+     std::map<CCharString, CCharString> csargs;              // +0x80
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_TravellingHeroesScript::CV_TravellingHeroesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00EDEBA0
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

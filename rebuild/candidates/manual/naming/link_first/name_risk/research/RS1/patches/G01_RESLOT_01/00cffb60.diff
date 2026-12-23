@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCFinalTabletSarcophagus_Main_00cffb60.cpp b/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCFinalTabletSarcophagus_Main_00cffb60.cpp
+index 3b3471e..489d9a3 100644
+--- a/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCFinalTabletSarcophagus_Main_00cffb60.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCFinalTabletSarcophagus_Main_00cffb60.cpp
+@@ -25,12 +25,17 @@ void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+ struct CScriptThingImpl;
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ #include "engine/C3DVector.h"
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                           // vtable 0x01238C8C, 12 bytes
+     CCountedPointer<CScriptThingImpl> PImp;             // +0x04
+     CScriptThing(const CScriptThing& other);            // 0x004ABE90
+     struct InlineCopy { };                              // tag: the inline copy retail expands at by-value call sites
+     CScriptThing(const CScriptThing& other, InlineCopy) : CBaseClass(), PImp(other.PImp) { }
+     ~CScriptThing() { }                                 // out-of-line copy 0x004AA840
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+ };
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"

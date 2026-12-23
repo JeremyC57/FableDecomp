@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/cf/NScriptCQArenaHoldingScriptScriptCEntranceGuard_scalardeletingdestructor_00cf0c20.cpp b/rebuild/src/compiled/00/cf/NScriptCQArenaHoldingScriptScriptCEntranceGuard_scalardeletingdestructor_00cf0c20.cpp
+index 506b819..24b32c8 100644
+--- a/rebuild/src/compiled/00/cf/NScriptCQArenaHoldingScriptScriptCEntranceGuard_scalardeletingdestructor_00cf0c20.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQArenaHoldingScriptScriptCEntranceGuard_scalardeletingdestructor_00cf0c20.cpp
+@@ -47,6 +47,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATBanditAlly_Init_00f05f30.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATBanditAlly_Init_00f05f30.cpp
+index 53373c9..259fd67 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATBanditAlly_Init_00f05f30.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATBanditAlly_Init_00f05f30.cpp
+@@ -35,6 +35,7 @@ CCharString __fastcall operator+(const CCharString& left, const CCharString& rig
+ void* __cdecl operator new(unsigned int bytes);        // 0x00BFEA1A (MSVCR71)
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClass.h"                         // vtable 0x01231710, ~CBaseClass 0x0099A2E0
++#include "engine/fable_slot_types.h"
+ // CScriptThing stays local in this row (wave 1 residue): retail expands the copy 0x004ABE90 inline at the by-value argument
+ // but calls it for the CSpawnedFunc1 member copy; the shared engine/CScriptThing.h model with an inline copy expands both.
+ class CScriptThing : public CBaseClass { public:                     // vtable 0x01238C8C, 12 bytes
+@@ -43,6 +44,10 @@ class CScriptThing : public CBaseClass { public:                     // vtable 0
+     CScriptThing(const CScriptThing& other);           // 0x004ABE90 (the out-of-line copy)
+     FABLE_FORCEINLINE CScriptThing(const CScriptThing& other, InlineCopy) : CBaseClass(other), PImp(other.PImp) { }
+     ~CScriptThing();                                   // 0x004AA840
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+ };
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"               // CGameScriptInterfaceBase (917 slots) + vtable 0x01260F0C

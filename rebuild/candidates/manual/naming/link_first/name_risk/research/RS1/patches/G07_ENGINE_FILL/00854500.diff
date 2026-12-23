@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenChest_scalardeletingdestructor_00854500.cpp b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenChest_scalardeletingdestructor_00854500.cpp
+index 594f2d6..e247c35 100644
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenChest_scalardeletingdestructor_00854500.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenChest_scalardeletingdestructor_00854500.cpp
+@@ -21,6 +21,15 @@ class CScriptModuleBase {
+ public:
+     CScriptModuleBase();                                                // Ego_r.pdb ??0CScriptModuleBase@NCameraModes@@QAE@XZ
+     virtual ~CScriptModuleBase();
++    virtual void Update() = 0;
++    virtual bool IsFinished() const;
++    virtual bool IsShortenOnOcclusion() const;
++    virtual bool IsStretchAroundHero() const;
++    virtual bool GetModuleFOV(float&) const;
++    virtual bool GetModuleRollAngle(float&) const;
++    virtual bool ResetCameraOnEnd() const;
++    protected: virtual void OnInitLeaf(); public:
++
+     CIntelligentPointer<CThing> PCamPoint;                              // +0x04
+     CIntelligentPointer<const CThing> PThingOrigin;                     // +0x0C
+     C3DVector CoordOrigin;                                              // +0x14
+@@ -44,8 +53,10 @@ class CScriptModuleOpenChest : public CScriptModuleSelfTerminateBase {
+ public:
+     CScriptModuleOpenChest(const CThing& creature, const CThing& chest, long duration); // Ego_r.pdb ??0CScriptModuleOpenChest@NCameraModes@@QAE@ABVCThing@@0J@Z
+     virtual void Update();
++    virtual bool IsShortenOnOcclusion() const;
++    protected: virtual void OnInitLeaf(); public:
+ protected:
+-    virtual void OnInitLeaf();
++    
+ public:
+     CIntelligentPointer<const CThing> PCreature;                        // +0x54
+     CIntelligentPointer<const CThing> PChest;                            // +0x5C

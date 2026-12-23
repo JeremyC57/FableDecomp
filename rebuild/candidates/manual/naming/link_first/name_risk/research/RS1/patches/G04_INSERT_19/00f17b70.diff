@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellDoorGuard_Alloc_00f17b70.cpp b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellDoorGuard_Alloc_00f17b70.cpp
+index aebbfaf..d5f888a 100644
+--- a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellDoorGuard_Alloc_00f17b70.cpp
++++ b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellDoorGuard_Alloc_00f17b70.cpp
+@@ -56,6 +56,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

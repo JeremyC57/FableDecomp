@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_scalardeletingdestructor_00e68e90.cpp b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_scalardeletingdestructor_00e68e90.cpp
+index 1356e56..11a536c 100644
+--- a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_scalardeletingdestructor_00e68e90.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_scalardeletingdestructor_00e68e90.cpp
+@@ -10,11 +10,17 @@ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
++class CPersistContext;
+ namespace NScript {
+ class CV_ChickenKickingScript {
+ public:
+     CV_ChickenKickingScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+-    virtual ~CV_ChickenKickingScript();                 // 0x00E68EB0 (??1CV_ChickenKickingScript@NScript@@UAE@XZ)
++    virtual ~CV_ChickenKickingScript();
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++                 // 0x00E68EB0 (??1CV_ChickenKickingScript@NScript@@UAE@XZ)
+ };
+ }
+ 

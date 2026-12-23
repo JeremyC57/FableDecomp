@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e57aa0.cpp b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e57aa0.cpp
+index c591f9d..bbc9080 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e57aa0.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e57aa0.cpp
+@@ -105,6 +105,11 @@ class CV_BookCollectingScript : public CLevelScriptBase<CQ_SunnyvaleMasterData>
+     std::vector<CCharString> BookDef;                                    // +0x94
+     std::vector<bool> BookDonated;                                       // +0xA0
+     std::vector<bool> BookOwned;                                         // +0xAC
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_BookCollectingScript::CV_BookCollectingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E54310
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScript_scalardeletingdestructor_00d34440.cpp b/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScript_scalardeletingdestructor_00d34440.cpp
+index 708ab3d..af25a5e 100644
+--- a/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScript_scalardeletingdestructor_00d34440.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScript_scalardeletingdestructor_00d34440.cpp
+@@ -39,8 +39,12 @@ public:          // vtable 0x012CC60C
+     unsigned char _pad48[8];                       // +0x48..+0x4f
+     CScriptGameResourceObjectScriptedThingBase m_scriptedThing;   // +0x50
+     CScriptThing  m_thing;                         // +0x60
+-    virtual void v00();
++    
+     CQ_EndGameBossBattleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ }
+ using NScript::CQ_EndGameBossBattleScript;

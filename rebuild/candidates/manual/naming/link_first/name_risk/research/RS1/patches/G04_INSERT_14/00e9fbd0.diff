@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/e9/NScriptCVKnotholeGladeGatesScript_CVKnotholeGladeGatesScript_00e9fbd0.cpp b/rebuild/src/compiled/00/e9/NScriptCVKnotholeGladeGatesScript_CVKnotholeGladeGatesScript_00e9fbd0.cpp
+index 35ee8ef..4ad8b8b 100644
+--- a/rebuild/src/compiled/00/e9/NScriptCVKnotholeGladeGatesScript_CVKnotholeGladeGatesScript_00e9fbd0.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVKnotholeGladeGatesScript_CVKnotholeGladeGatesScript_00e9fbd0.cpp
+@@ -30,6 +30,9 @@ public:
+     virtual ~CV_KnotholeGladeGatesScript();
+     unsigned char _members[0x5C - 0x48];          // POD members up to the script thing
+     CScriptThing  TheGate;                            // +0x5C
++public:
++    virtual void RegisterMain();
++    virtual void Main();
+ };
+ CV_KnotholeGladeGatesScript::CV_KnotholeGladeGatesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

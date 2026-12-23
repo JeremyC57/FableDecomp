@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_CQHeroSoulsNostroScript_00d87ae0.cpp b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_CQHeroSoulsNostroScript_00d87ae0.cpp
+index 564a5e8..6424834 100644
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_CQHeroSoulsNostroScript_00d87ae0.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_CQHeroSoulsNostroScript_00d87ae0.cpp
+@@ -39,6 +39,11 @@ public:
+     virtual ~CQ_HeroSoulsNostroScript();
+     unsigned char _members[0x54 - 0x48];           // POD members up to the timer
+     CTimer        NostroVulnerableTimer;                            // +0x54
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ 
+ CQ_HeroSoulsNostroScript::CQ_HeroSoulsNostroScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

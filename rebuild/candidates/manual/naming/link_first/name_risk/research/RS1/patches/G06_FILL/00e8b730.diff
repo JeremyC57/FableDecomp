@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_scalardeletingdestructor_00e8b730.cpp b/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_scalardeletingdestructor_00e8b730.cpp
+index 831286d..6651f03 100644
+--- a/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_scalardeletingdestructor_00e8b730.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_scalardeletingdestructor_00e8b730.cpp
+@@ -10,11 +10,17 @@ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
++class CPersistContext;
+ namespace NScript {
+ class CV_FisticuffsClubScript {
+ public:
+     CV_FisticuffsClubScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_FisticuffsClubScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+-    virtual ~CV_FisticuffsClubScript();                 // 0x00E8B750 (??1CV_FisticuffsClubScript@NScript@@UAE@XZ)
++    virtual ~CV_FisticuffsClubScript();
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++                 // 0x00E8B750 (??1CV_FisticuffsClubScript@NScript@@UAE@XZ)
+ };
+ }
+ 

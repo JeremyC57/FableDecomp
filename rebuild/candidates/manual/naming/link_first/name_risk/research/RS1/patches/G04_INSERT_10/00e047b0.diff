@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCDW5Bandit_scalardeletingdestructor_00e047b0.cpp b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCDW5Bandit_scalardeletingdestructor_00e047b0.cpp
+index a0096a0..ad0e5f4 100644
+--- a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCDW5Bandit_scalardeletingdestructor_00e047b0.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCDW5Bandit_scalardeletingdestructor_00e047b0.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

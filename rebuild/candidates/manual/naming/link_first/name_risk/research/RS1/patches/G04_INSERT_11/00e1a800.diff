@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_CQ_WizardBattleScript_00e1a800.cpp b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_CQ_WizardBattleScript_00e1a800.cpp
+index 2849a12..fcdd2a1 100644
+--- a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_CQ_WizardBattleScript_00e1a800.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_CQ_WizardBattleScript_00e1a800.cpp
+@@ -83,6 +83,10 @@ public:   // vtable 0x012E0F54
+     CScriptThing MiddleOfLighthouse;               // +0x74
+     CQ_WizardBattleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual ~CQ_WizardBattleScript();    // ??1CQ_WizardBattleScript@NScript@@UAE@XZ
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ }
+ using NScript::CQ_WizardBattleScript;

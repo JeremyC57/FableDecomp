@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScriptCKGSheriff_OnPersist_00d21010.cpp b/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScriptCKGSheriff_OnPersist_00d21010.cpp
+index 4f35170..3a63cfb 100644
+--- a/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScriptCKGSheriff_OnPersist_00d21010.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScriptCKGSheriff_OnPersist_00d21010.cpp
+@@ -48,6 +48,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CKG_Sheriff@CQ_BreakSiegeScript@NScript@@EAEXAAVCPersistContext@@@Z (slot 4)
++private:
++    virtual void Init();
+ };
+ };
+ 

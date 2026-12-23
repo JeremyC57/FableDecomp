@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIBully_scalardeletingdestructor_00daed10.cpp b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIBully_scalardeletingdestructor_00daed10.cpp
+index 863a7d7..ec58b5e 100644
+--- a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIBully_scalardeletingdestructor_00daed10.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIBully_scalardeletingdestructor_00daed10.cpp
+@@ -52,6 +52,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

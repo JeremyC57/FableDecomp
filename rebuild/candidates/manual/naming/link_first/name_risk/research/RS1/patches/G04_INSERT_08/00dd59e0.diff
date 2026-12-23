@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCPrisoner_GetParentScript_00dd59e0.cpp b/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCPrisoner_GetParentScript_00dd59e0.cpp
+index c721462..ccdc8f3 100644
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCPrisoner_GetParentScript_00dd59e0.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScriptCPrisoner_GetParentScript_00dd59e0.cpp
+@@ -45,6 +45,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

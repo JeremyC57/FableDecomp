@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCSpectator_scalardeletingdestructor_00e63710.cpp b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCSpectator_scalardeletingdestructor_00e63710.cpp
+index 2f9b0a1..5c9e0a7 100644
+--- a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCSpectator_scalardeletingdestructor_00e63710.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCSpectator_scalardeletingdestructor_00e63710.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

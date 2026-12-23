@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCCampHostage2_Alloc_00d08670.cpp b/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCCampHostage2_Alloc_00d08670.cpp
+index e9bc3b4..b5042b1 100644
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCCampHostage2_Alloc_00d08670.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCCampHostage2_Alloc_00d08670.cpp
+@@ -54,6 +54,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

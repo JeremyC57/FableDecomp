@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCInitialScreamerPoint_Main_00e1bc70.cpp b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCInitialScreamerPoint_Main_00e1bc70.cpp
+index d5c2588..13220e5 100644
+--- a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCInitialScreamerPoint_Main_00e1bc70.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScriptCInitialScreamerPoint_Main_00e1bc70.cpp
+@@ -1009,6 +1009,7 @@ struct CBaseObjectDtor {                               // the same root, as its
+ struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+  FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+ };
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 16 bytes
+  struct Words {                                     // CCountedPointer<void> {Data, Info}, released by hand
+   void* Data; CCPPointerInfo* Info;
+@@ -1024,7 +1025,11 @@ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:
+   }
+  } PImp;
+  CScriptGameResourceObjectScriptedThingBase() { PImp.Data = 0; PImp.Info = 0; }
+- virtual void s001();
++ 
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
++
+  bool IsValid() const;                                // 0x00CD23B9
+  void Release();                                    // 0x00CD2770
+  void MoveToThing(const CScriptThing& thing, float distance, long moveType, bool a, bool b, bool c, bool d);   // 0x007E7300

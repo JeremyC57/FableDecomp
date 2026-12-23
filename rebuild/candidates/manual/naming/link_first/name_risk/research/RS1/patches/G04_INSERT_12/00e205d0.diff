@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e2/NScriptCQREscortTraderScriptCMBanditTrigger_OnPersist_00e205d0.cpp b/rebuild/src/compiled/00/e2/NScriptCQREscortTraderScriptCMBanditTrigger_OnPersist_00e205d0.cpp
+index 78bab7a..461543f 100644
+--- a/rebuild/src/compiled/00/e2/NScriptCQREscortTraderScriptCMBanditTrigger_OnPersist_00e205d0.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQREscortTraderScriptCMBanditTrigger_OnPersist_00e205d0.cpp
+@@ -48,6 +48,8 @@ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ private:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@EAEXAAVCPersistContext@@@Z (slot 4)
++private:
++    virtual void Init();
+ };
+ };
+ 

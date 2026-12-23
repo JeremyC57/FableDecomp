@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/e4/NScriptCVBordelloScript_scalardeletingdestructor_00e46a30.cpp b/rebuild/src/compiled/00/e4/NScriptCVBordelloScript_scalardeletingdestructor_00e46a30.cpp
+index 4e7e225..6353f10 100644
+--- a/rebuild/src/compiled/00/e4/NScriptCVBordelloScript_scalardeletingdestructor_00e46a30.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBordelloScript_scalardeletingdestructor_00e46a30.cpp
+@@ -10,11 +10,17 @@ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
++class CPersistContext;
+ namespace NScript {
+ class CV_BordelloScript {
+ public:
+     CV_BordelloScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_BordelloScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+-    virtual ~CV_BordelloScript();                       // 0x00E46A50 (??1CV_BordelloScript@NScript@@UAE@XZ)
++    virtual ~CV_BordelloScript();
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++                       // 0x00E46A50 (??1CV_BordelloScript@NScript@@UAE@XZ)
+ };
+ }
+ 

@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/e2/NScriptCVAmbushScamScriptCASTrickster_scalardeletingdestructor_00e2bd60.cpp b/rebuild/src/compiled/00/e2/NScriptCVAmbushScamScriptCASTrickster_scalardeletingdestructor_00e2bd60.cpp
+index a02e82e..e5b470e 100644
+--- a/rebuild/src/compiled/00/e2/NScriptCVAmbushScamScriptCASTrickster_scalardeletingdestructor_00e2bd60.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCVAmbushScamScriptCASTrickster_scalardeletingdestructor_00e2bd60.cpp
+@@ -48,6 +48,10 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++    virtual void OnPredicateFail();
+ };
+ };
+ 

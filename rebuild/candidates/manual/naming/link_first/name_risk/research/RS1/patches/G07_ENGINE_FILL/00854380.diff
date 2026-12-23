@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleFOVZoom_CScriptModuleFOVZoom_00854380.cpp b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleFOVZoom_CScriptModuleFOVZoom_00854380.cpp
+index f90b37e..c07d0e4 100644
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleFOVZoom_CScriptModuleFOVZoom_00854380.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleFOVZoom_CScriptModuleFOVZoom_00854380.cpp
+@@ -31,6 +31,15 @@ public:
+         POwner = 0;
+         PCameraManager = 0;
+     }
++    virtual void Update() = 0;
++    virtual bool IsFinished() const;
++    virtual bool IsShortenOnOcclusion() const;
++    virtual bool IsStretchAroundHero() const;
++    virtual bool GetModuleFOV(float&) const;
++    virtual bool GetModuleRollAngle(float&) const;
++    virtual bool ResetCameraOnEnd() const;
++    protected: virtual void OnInitLeaf(); public:
++
+     CIntelligentPointer<CThing> PCamPoint;
+     CIntelligentPointer<const CThing> PThingOrigin;
+     C3DVector CoordOrigin;
+@@ -56,6 +65,11 @@ public:
+     C3DVector StartPos;
+     bool ShortenOnOcclusion;
+     bool ResetCamera;
++
++    virtual void Update();
++    virtual bool IsShortenOnOcclusion() const;
++    virtual bool ResetCameraOnEnd() const;
++    protected: virtual void OnInitLeaf(); public:
+ };
+ }
+ void DestroyModule(NCameraModes::CScriptModuleFOVZoom* p) { p->NCameraModes::CScriptModuleFOVZoom::~CScriptModuleFOVZoom(); }
+\ No newline at end of file

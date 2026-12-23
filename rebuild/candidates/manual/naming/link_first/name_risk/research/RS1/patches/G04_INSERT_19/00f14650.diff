@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCRoth_scalardeletingdestructor_00f14650.cpp b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCRoth_scalardeletingdestructor_00f14650.cpp
+index 1e6dbad..c3a8ce7 100644
+--- a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCRoth_scalardeletingdestructor_00f14650.cpp
++++ b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCRoth_scalardeletingdestructor_00f14650.cpp
+@@ -48,6 +48,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPScreamerTrigger_Alloc_00ded1a0.cpp b/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPScreamerTrigger_Alloc_00ded1a0.cpp
+index a7c1c0b..617d289 100644
+--- a/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPScreamerTrigger_Alloc_00ded1a0.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPScreamerTrigger_Alloc_00ded1a0.cpp
+@@ -54,6 +54,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

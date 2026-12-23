@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Alloc_00f04510.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Alloc_00f04510.cpp
+index 699b93e..1e71d57 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Alloc_00f04510.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATSentry_Alloc_00f04510.cpp
+@@ -55,6 +55,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ };
+ 

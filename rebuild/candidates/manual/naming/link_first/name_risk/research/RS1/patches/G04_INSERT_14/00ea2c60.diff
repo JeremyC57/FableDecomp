@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/ea/NScriptCVKnotholeGladeGatesScript_Alloc_00ea2c60.cpp b/rebuild/src/compiled/00/ea/NScriptCVKnotholeGladeGatesScript_Alloc_00ea2c60.cpp
+index eb8c7da..c5235da 100644
+--- a/rebuild/src/compiled/00/ea/NScriptCVKnotholeGladeGatesScript_Alloc_00ea2c60.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVKnotholeGladeGatesScript_Alloc_00ea2c60.cpp
+@@ -33,6 +33,9 @@ public:
+     unsigned char _members[0x5C - 0x48];          // POD members up to the script thing
+     CScriptThing  TheGate;                            // +0x5C
+     unsigned char _tail[0x4];                          // members after the script thing
++public:
++    virtual void RegisterMain();
++    virtual void Main();
+ };
+ CScriptBase* __fastcall CV_KnotholeGladeGatesScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

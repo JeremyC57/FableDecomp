@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_scalardeletingdestructor_00d02b60.cpp b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_scalardeletingdestructor_00d02b60.cpp
+index 6084c98..11c206f 100644
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_scalardeletingdestructor_00d02b60.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScriptCGate1GuardInner_scalardeletingdestructor_00d02b60.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

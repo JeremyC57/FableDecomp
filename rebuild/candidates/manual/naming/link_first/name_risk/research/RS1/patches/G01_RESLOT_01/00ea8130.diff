@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCEmptyGrave_Main_00ea8130.cpp b/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCEmptyGrave_Main_00ea8130.cpp
+index ba8f651..92de26d 100644
+--- a/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCEmptyGrave_Main_00ea8130.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCEmptyGrave_Main_00ea8130.cpp
+@@ -39,9 +39,13 @@ struct CScriptThingImpl;
+ #define VPAD64(a) VPAD32(a##0) VPAD32(a##1)
+ #define VPAD128(a) VPAD64(a##0) VPAD64(a##1)
+ #define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                           // vtable 0x01238C8C, 12 bytes
+-    VPAD16(ma) VPAD2(mb) VPAD1(mc)                      // slots 1..19
+-    virtual bool MsgIsUsedBy(const CCharString& name) const;   // slot 20 (+0x50)
++    
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
++                      // slots 1..19
+     CCountedPointer<CScriptThingImpl> PImp;             // +0x04
+     CScriptThing(const CScriptThing& other);            // 0x004ABE90
+     FABLE_FORCEINLINE ~CScriptThing() { }                   // inline here; out-of-line copy 0x004AA840

@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidEvilScript_scalardeletingdestructor_00dd2340.cpp b/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidEvilScript_scalardeletingdestructor_00dd2340.cpp
+index dd4724a..2991ac2 100644
+--- a/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidEvilScript_scalardeletingdestructor_00dd2340.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidEvilScript_scalardeletingdestructor_00dd2340.cpp
+@@ -24,6 +24,8 @@ public:
+     CQ_OrchardFarmRaidEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
+ };
+ CQ_OrchardFarmRaidEvilScript::CQ_OrchardFarmRaidEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

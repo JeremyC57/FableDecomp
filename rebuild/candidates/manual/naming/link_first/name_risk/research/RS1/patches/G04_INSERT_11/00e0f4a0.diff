@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e0/NScriptCQWaspBossScriptCFleeingWoman_GetParentScript_00e0f4a0.cpp b/rebuild/src/compiled/00/e0/NScriptCQWaspBossScriptCFleeingWoman_GetParentScript_00e0f4a0.cpp
+index 1cf49b1..9a23f06 100644
+--- a/rebuild/src/compiled/00/e0/NScriptCQWaspBossScriptCFleeingWoman_GetParentScript_00e0f4a0.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQWaspBossScriptCFleeingWoman_GetParentScript_00e0f4a0.cpp
+@@ -45,6 +45,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

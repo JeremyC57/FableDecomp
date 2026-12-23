@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_CHeroBoastsScript_00ce1a00.cpp b/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_CHeroBoastsScript_00ce1a00.cpp
+index c8090ed..9c321b1 100644
+--- a/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_CHeroBoastsScript_00ce1a00.cpp
++++ b/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_CHeroBoastsScript_00ce1a00.cpp
+@@ -33,9 +33,12 @@ namespace NScript {
+ class CHeroBoastsScript : public CScriptObject {
+ public:       // vtable 0x012C3688
+     CCharString   m_name;                   // +0x48
+-    virtual void v00();
++    
+     CHeroBoastsScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual ~CHeroBoastsScript();    // ??1CHeroBoastsScript@NScript@@UAE@XZ
++public:
++    virtual void RegisterMain();
++    virtual void Main();
+ };
+ }
+ using NScript::CHeroBoastsScript;

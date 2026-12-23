@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMagicBarrier_scalardeletingdestructor_00ee14e0.cpp b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMagicBarrier_scalardeletingdestructor_00ee14e0.cpp
+index 2bcb350..feb9dbe 100644
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMagicBarrier_scalardeletingdestructor_00ee14e0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMagicBarrier_scalardeletingdestructor_00ee14e0.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQMinionCampScriptCBriarRose_CBriarRose_00d9fed0.cpp b/rebuild/src/compiled/00/d9/NScriptCQMinionCampScriptCBriarRose_CBriarRose_00d9fed0.cpp
+index 1616316..305bd92 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQMinionCampScriptCBriarRose_CBriarRose_00d9fed0.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQMinionCampScriptCBriarRose_CBriarRose_00d9fed0.cpp
+@@ -50,6 +50,9 @@ public:
+         virtual void Main();
+     public:
+         virtual CScriptBase* GetParentScript() const;
++    private:
++        virtual void Init();
++        virtual void OnPredicateFail();
+     };
+ };
+ CQ_MinionCampScript::CBriarRose::CBriarRose(CQ_MinionCampScript& parent, CScriptDataBase* data, const CScriptThing& me)   // 0x00D9E930

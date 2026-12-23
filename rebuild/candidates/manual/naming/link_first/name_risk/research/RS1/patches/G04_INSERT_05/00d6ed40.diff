@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_scalardeletingdestructor_00d6ed40.cpp b/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_scalardeletingdestructor_00d6ed40.cpp
+index 5d3da98..d54e99e 100644
+--- a/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_scalardeletingdestructor_00d6ed40.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_scalardeletingdestructor_00d6ed40.cpp
+@@ -52,6 +52,11 @@ public:
+     CRetailVector<CCharString> AreasSpawnedIn;          // +0xc4
+     virtual ~CQ_HangingTreeEvilScript();
+     CQ_HangingTreeEvilScript(void* data, CGameScriptInterface* game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CQ_HangingTreeEvilScript::CQ_HangingTreeEvilScript(void* data, CGameScriptInterface* game)
+     : CQuestScriptObject(data, game)

@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScript_OnPersist_00ddad90.cpp b/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScript_OnPersist_00ddad90.cpp
+index 5527a4e..bf8dff9 100644
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScript_OnPersist_00ddad90.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScript_OnPersist_00ddad90.cpp
+@@ -24,6 +24,8 @@ public:
+     virtual void Main();
+ public:
+     virtual void OnPersist(CPersistContext& context);   // PDB ?OnPersist@CQ_PrisonRaceScript@NScript@@UAEXAAVCPersistContext@@@Z (slot 4)
++public:
++    virtual void Init();
+ };
+ CQ_PrisonRaceScript::CQ_PrisonRaceScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

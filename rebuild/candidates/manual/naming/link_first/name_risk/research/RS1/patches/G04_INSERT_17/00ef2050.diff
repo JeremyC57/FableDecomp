@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCCinemaMan_scalardeletingdestructor_00ef2050.cpp b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCCinemaMan_scalardeletingdestructor_00ef2050.cpp
+index fd8d4a5..34c5b85 100644
+--- a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCCinemaMan_scalardeletingdestructor_00ef2050.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCCinemaMan_scalardeletingdestructor_00ef2050.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

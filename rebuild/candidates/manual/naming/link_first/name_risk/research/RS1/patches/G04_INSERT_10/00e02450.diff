@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCFleshEatingBalverine_scalardeletingdestructor_00e02450.cpp b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCFleshEatingBalverine_scalardeletingdestructor_00e02450.cpp
+index 08d404a..de4410f 100644
+--- a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCFleshEatingBalverine_scalardeletingdestructor_00e02450.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCFleshEatingBalverine_scalardeletingdestructor_00e02450.cpp
+@@ -47,6 +47,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

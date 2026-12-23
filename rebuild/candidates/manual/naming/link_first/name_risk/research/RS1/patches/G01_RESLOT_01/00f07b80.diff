@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_WatchForBanditSpeechMarkers_00f07b80.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_WatchForBanditSpeechMarkers_00f07b80.cpp
+index 02973e7..28dfdf9 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_WatchForBanditSpeechMarkers_00f07b80.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_WatchForBanditSpeechMarkers_00f07b80.cpp
+@@ -30,9 +30,14 @@ void operator delete(void* p);                         // 0x00BFE9BC
+ class CBaseClass { public:
+     virtual ~CBaseClass();                             // 0x0099A2E0
+ };
++#include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                     // vtable 0x01238C8C, 12 bytes
+     CCountedPointer<CScriptThing> PImp;
+     FABLE_FORCEINLINE ~CScriptThing() { }                  // out-of-line copy 0x004AA840
++public:
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 78
++#include "engine/CScriptThingSlots.h"
+ };
+ bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+ class CGameScriptInterfaceBase { public:                      // retail vtable 0x01260F0C (ghidra_out/cgsi_slots_aligned.tsv)

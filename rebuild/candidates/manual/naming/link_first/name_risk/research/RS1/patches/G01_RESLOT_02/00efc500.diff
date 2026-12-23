@@ -1,0 +1,62 @@
+diff --git a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptAardvarkScript_Main_00efc500.cpp b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptAardvarkScript_Main_00efc500.cpp
+index 22cee18..338312a 100644
+--- a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptAardvarkScript_Main_00efc500.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptAardvarkScript_Main_00efc500.cpp
+@@ -33,6 +33,8 @@ struct CScriptThingImpl;
+ struct CScriptThingInline : CBaseClass {               // the same object, destroyed by the inline body
+     CCountedPointer<CScriptThingImpl> PImp;
+     FABLE_FORCEINLINE ~CScriptThingInline() { }
++    
++
+ };
+ struct CScriptThingLocal {                             // a by-value CScriptThing result held without an implicit destructor
+     void* vptr;
+@@ -43,7 +45,7 @@ struct CScriptThingLocal {                             // a by-value CScriptThin
+     FABLE_FORCEINLINE void DestroyInline() { reinterpret_cast<CScriptThingInline*>(this)->CScriptThingInline::~CScriptThingInline(); }
+ };
+ class CBaseObject { public:                                   // CBaseIntelligentPointer, vtable 0x0129A7D8
+-    virtual void b000();
++    virtual void b000(); virtual void Validate() const;
+     void* m_pIntelligentPointer;                       // +0x04
+ protected:
+     CBaseObject();                                     // 0x0099A380
+@@ -57,6 +59,7 @@ struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x01260
+     FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+ };
+ enum ETextGroupSelectionMethod;
++#include "engine/fable_slot_types.h"
+ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 16 bytes
+     struct Words {                                     // CCountedPointer<void> {Data, Info}, released by hand
+         void* Data; CCPPointerInfo* Info;
+@@ -72,9 +75,12 @@ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:
+         }
+     } PImp;                                            // +0x08
+     CScriptGameResourceObjectScriptedThingBase() { PImp.Data = 0; PImp.Info = 0; }
+-    virtual void s001();
++    
++#define FABLE_SLOT_FIRST 1
++#define FABLE_SLOT_LAST 29
++#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
++
+     void Release();                                    // 0x00CD2770
+-    virtual void Speak(const CScriptThing&, const char*, ETextGroupSelectionMethod, bool, bool, bool);   // 0x007E7390
+     void Destroy();                                    // ~CScriptGameResourceObjectScriptedThingBase, out of line 0x007E74D0
+     FABLE_FORCEINLINE void DestroyInline()
+     {
+@@ -82,8 +88,6 @@ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:
+         reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+     }
+ public:
+-    virtual CScriptThing GetScriptThing() const;   // 0x007E7490
+-    virtual bool IsPerformingScriptTask() const;   // 0x007E7450
+ };
+ struct CMovieImpPointer {
+     void* Data;
+@@ -94,7 +98,6 @@ struct CMovieImpWords { void* Data; void* Info; };
+ class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+     CMovieImpWords PImp;                               // +0x08
+     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+-    virtual void m001();
+     FABLE_FORCEINLINE void DestroyInline()
+     {
+         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();

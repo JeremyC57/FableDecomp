@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanComment_CHenchmanComment_00e5f240.cpp b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanComment_CHenchmanComment_00e5f240.cpp
+index 6ecdb6a..c70b97e 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanComment_CHenchmanComment_00e5f240.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBodyGuardScriptCHenchmanComment_CHenchmanComment_00e5f240.cpp
+@@ -50,6 +50,11 @@ public:
+         CV_BodyGuardScript* ParentClass;                             // +0x14
+         CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+         std::vector<CScriptThing> HenchmanVector;                       // +0x1C (STLport, 12 bytes)
++    private:
++        virtual void Main();
++        virtual void Init();
++    public:
++        virtual CScriptBase* GetParentScript() const;
+     };
+ };
+ CV_BodyGuardScript::CHenchmanComment::CHenchmanComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me)

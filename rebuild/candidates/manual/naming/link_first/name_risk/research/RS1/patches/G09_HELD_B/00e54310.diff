@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e54310.cpp b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e54310.cpp
+index 241ad6c..2bae1bb 100644
+--- a/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e54310.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBookCollectingScript_CVBookCollectingScript_00e54310.cpp
+@@ -75,8 +75,13 @@ public:   // vtable 0x012E5EFC
+     CRetailVector<CCharString> BookDef;            // +0x94
+     CRetailVector<CBitWord> BookDonated;           // +0xa0 (vector<bool>, three words in retail)
+     CRetailVector<CBitWord> BookOwned;             // +0xac
+-    virtual void v00();
++    
+     CV_BookCollectingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ } // namespace NScript
+ using NScript::CV_BookCollectingScript;

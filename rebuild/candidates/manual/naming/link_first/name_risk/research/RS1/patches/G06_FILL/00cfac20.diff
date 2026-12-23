@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/cf/NScriptCQArenaScript_scalardeletingdestructor_00cfac20.cpp b/rebuild/src/compiled/00/cf/NScriptCQArenaScript_scalardeletingdestructor_00cfac20.cpp
+index 6ca2ea6..5dc550c 100644
+--- a/rebuild/src/compiled/00/cf/NScriptCQArenaScript_scalardeletingdestructor_00cfac20.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQArenaScript_scalardeletingdestructor_00cfac20.cpp
+@@ -10,11 +10,17 @@ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
++class CPersistContext;
+ namespace NScript {
+ class CQ_ArenaScript {
+ public:
+     CQ_ArenaScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_ArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+-    virtual ~CQ_ArenaScript();                          // 0x00CFAC40 (??1CQ_ArenaScript@NScript@@UAE@XZ)
++    virtual ~CQ_ArenaScript();
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
++                          // 0x00CFAC40 (??1CQ_ArenaScript@NScript@@UAE@XZ)
+ };
+ }
+ 

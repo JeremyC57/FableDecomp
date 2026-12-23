@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/ea/NScriptCVLostTraderScript_Alloc_00ea7680.cpp b/rebuild/src/compiled/00/ea/NScriptCVLostTraderScript_Alloc_00ea7680.cpp
+index fcaaab5..26e753b 100644
+--- a/rebuild/src/compiled/00/ea/NScriptCVLostTraderScript_Alloc_00ea7680.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVLostTraderScript_Alloc_00ea7680.cpp
+@@ -17,6 +17,11 @@ public:
+     virtual ~CV_LostTraderScript();    // ??1CV_LostTraderScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x58 - 0x48];    // +0x48 (the script's own members; retail sizeof 0x58)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CScriptBase* __fastcall CV_LostTraderScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

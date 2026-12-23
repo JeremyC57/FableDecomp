@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScriptCTheRealGuildmaster_scalardeletingdestructor_00d51ee0.cpp b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScriptCTheRealGuildmaster_scalardeletingdestructor_00d51ee0.cpp
+index 2b2659f..9acd8f0 100644
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScriptCTheRealGuildmaster_scalardeletingdestructor_00d51ee0.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScriptCTheRealGuildmaster_scalardeletingdestructor_00d51ee0.cpp
+@@ -48,6 +48,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

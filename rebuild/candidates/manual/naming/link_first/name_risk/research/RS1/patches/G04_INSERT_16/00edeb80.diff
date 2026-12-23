@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScript_scalardeletingdestructor_00edeb80.cpp b/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScript_scalardeletingdestructor_00edeb80.cpp
+index f86b833..8f97fe9 100644
+--- a/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScript_scalardeletingdestructor_00edeb80.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScript_scalardeletingdestructor_00edeb80.cpp
+@@ -24,6 +24,9 @@ public:
+     CV_TempleOfLightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     virtual void RegisterMain();
+     virtual void Main();
++public:
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ CV_TempleOfLightScript::CV_TempleOfLightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

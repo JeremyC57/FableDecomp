@@ -1,0 +1,15 @@
+diff --git a/rebuild/src/compiled/00/e9/NScriptCVGuildMasterScript_Alloc_00e92900.cpp b/rebuild/src/compiled/00/e9/NScriptCVGuildMasterScript_Alloc_00e92900.cpp
+index 7bfcc10..c3202fd 100644
+--- a/rebuild/src/compiled/00/e9/NScriptCVGuildMasterScript_Alloc_00e92900.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVGuildMasterScript_Alloc_00e92900.cpp
+@@ -19,6 +19,10 @@ public:
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x50 - 0x48];        // +0x48 (the script's own members before LastDialogueSaid)
+     CCharString LastDialogueSaid;                    // +0x50 (Ego_r.pdb +0x64; default ctor 0x0099E4B0)
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
+ };
+ CScriptBase* __fastcall CV_GuildMasterScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+ {

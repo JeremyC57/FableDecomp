@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCWhisperAlly_scalardeletingdestructor_00f1b8c0.cpp b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCWhisperAlly_scalardeletingdestructor_00f1b8c0.cpp
+index eec007f..20caf7b 100644
+--- a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCWhisperAlly_scalardeletingdestructor_00f1b8c0.cpp
++++ b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCWhisperAlly_scalardeletingdestructor_00f1b8c0.cpp
+@@ -46,6 +46,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
+ };
+ };
+ 

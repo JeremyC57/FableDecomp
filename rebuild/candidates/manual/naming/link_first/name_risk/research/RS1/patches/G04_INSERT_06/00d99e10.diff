@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScript_scalardeletingdestructor_00d99e10.cpp b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScript_scalardeletingdestructor_00d99e10.cpp
+index 3a61f98..1c61ce5 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScript_scalardeletingdestructor_00d99e10.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScript_scalardeletingdestructor_00d99e10.cpp
+@@ -33,6 +33,11 @@ public:
+     CQ_HobbeCaveScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x54 - 0x48];           // POD members up to the timer
+     CTimer        BanditComment;                            // +0x54
++public:
++    virtual void RegisterMain();
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPersist(CPersistContext&);
+ };
+ 
+ CQ_HobbeCaveScript::CQ_HobbeCaveScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

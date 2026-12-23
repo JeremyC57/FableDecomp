@@ -1,0 +1,14 @@
+diff --git a/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScriptCKrakenMinion_GetParentScript_00df45c0.cpp b/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScriptCKrakenMinion_GetParentScript_00df45c0.cpp
+index cf28503..db4cefa 100644
+--- a/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScriptCKrakenMinion_GetParentScript_00df45c0.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScriptCKrakenMinion_GetParentScript_00df45c0.cpp
+@@ -45,6 +45,9 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void Init();
++    virtual void OnPredicateFail();
+ };
+ };
+ 

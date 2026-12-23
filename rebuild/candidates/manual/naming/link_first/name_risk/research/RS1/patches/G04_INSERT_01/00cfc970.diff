@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCChunkCollectionIndicator_scalardeletingdestructor_00cfc970.cpp b/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCChunkCollectionIndicator_scalardeletingdestructor_00cfc970.cpp
+index bd225bd..0917290 100644
+--- a/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCChunkCollectionIndicator_scalardeletingdestructor_00cfc970.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCChunkCollectionIndicator_scalardeletingdestructor_00cfc970.cpp
+@@ -46,6 +46,8 @@ public:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
++private:
++    virtual void OnPredicateFail();
+ };
+ };
+ 
