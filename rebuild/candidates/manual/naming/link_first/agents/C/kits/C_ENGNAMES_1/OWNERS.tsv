@@ -43,3 +43,11 @@ address	leaf
 00bfc860	??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z
 00a97830	??_GCTriangleList@N3DPrimitive@@UAEPAXI@Z
 00a90900	?AddTriangleList@CDeviceIndependent@N3DPrimitive@@AAEXABVC3DMeshFileTrianglesChunk@@@Z
+00aab850	??0CActiveSound@CSoundEmitterLH@@QAE@PAX000_N1@Z
+00b496b0	??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z
+00b98b40	??0CEngineSubPrimitiveMeshBase@@QAE@PAVCEngineInternalPrimitiveBase@@PAVC3DPrimitive2@@W4ERenderMode@@_N@Z
+00bb6ab0	?RenderPrimitive@CEnginePrimitiveManagerWeatherMask@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+00bba340	?RenderPrimitive@CEnginePrimitiveManagerDecal@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+00bcc700	?RenderPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+00be1ba0	?Render2DPrimitive@CEnginePrimitive2DViewportManager@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
+00be8e60	??_GCLandscapeBackgroundPatch@@UAEPAXI@Z
