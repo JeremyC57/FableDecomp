@@ -1,0 +1,10 @@
+# C_SCRIPTTAB_05: every changed line against 57da635eed: 201 source files, 707 lines. X is the class the row declares.
+# lines	files	pattern
+201	201	+ private:
+201	201	+ virtual void Init();
+201	201	- virtual ~X();
+53	53	+ virtual void OnPredicateFail();
+47	47	+ virtual void OnPersist(CPersistContext&);
+4	4	+ virtual void OnInterrupted();
+
+# lines that fit no pattern, in full: 0
