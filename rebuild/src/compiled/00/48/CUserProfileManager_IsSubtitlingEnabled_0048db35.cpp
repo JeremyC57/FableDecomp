@@ -16,9 +16,15 @@ class CUserProfileManager { public:
     bool IsSubtitlingEnabled() const;
 };
 
-bool CUserProfileManager::IsSubtitlingEnabled() const
+inline bool CUserProfileManager::IsSubtitlingEnabled() const
 {
     if (UseNewProfileValues)
         return SubtitlingEnabledNewProfile;
     return SubtitlingEnabled;
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef bool (CUserProfileManager::*FunctionPtr)() const;
+FunctionPtr AddressOfFunction() { return &CUserProfileManager::IsSubtitlingEnabled; }
 }

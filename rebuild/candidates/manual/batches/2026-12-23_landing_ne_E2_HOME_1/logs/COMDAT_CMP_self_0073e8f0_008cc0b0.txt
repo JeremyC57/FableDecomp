@@ -1,0 +1,11 @@
+selection	2	2	same
+size	80	80	same
+value	0	0	same
+bytes	353fe3e784ac0de89113b6e3c11848bcaf3097ee	353fe3e784ac0de89113b6e3c11848bcaf3097ee	same
+relocs	5	5	DIFF
+  reloc	+c	type 6	??_7CAnimFilterOfGroup@@6B@
+  reloc	+11	type 20	??0CCharString@@QAE@XZ
+  reloc	+1d	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+33	type 6	??_C@_00CNPNBAHC@?$AA@
+  reloc	+41	type 20	?Calc@CCRC@@SIKKPBXK@Z
+DIFFERENT

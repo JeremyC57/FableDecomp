@@ -1,5 +1,5 @@
 // CRenderTarget::~CRenderTarget() -- destroys the depth surface (+0x14) then the colour surface (+4) -- each stores the CSurface vtable 0x0122F84C and calls Uninitialise -- then tail-calls CBaseClass::~CBaseClass
-// Leaf: ??1CRenderTarget
+// Leaf: ??1CRenderTarget@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004979A0, length 39 bytes (no code references).
 // Callees: CSurface::Uninitialise @ 0x009F2E20 (x2), CBaseClass::~CBaseClass @ 0x0099A2E0 (tail jump).
 // The catalog label "CThingNoiseDef::~CThingNoiseDef" is propagated (the PDB CThingNoiseDef holds a
@@ -24,6 +24,13 @@ struct __declspec(novtable) CRenderTarget : CBaseClass {
     ~CRenderTarget();
 };
 
-CRenderTarget::~CRenderTarget()
+inline CRenderTarget::~CRenderTarget()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceDestructor(CRenderTarget& object) { object.CRenderTarget::~CRenderTarget(); }
+#pragma inline_depth()
 }

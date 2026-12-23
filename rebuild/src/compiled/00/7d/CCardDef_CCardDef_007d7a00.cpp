@@ -1,3 +1,4 @@
+// Leaf: ??0CCardDef@@QAE@XZ
 // CCardDef::CCardDef() -- CResource base, the inlined abstract def base (index 0, 3-bit flags cleared), the inlined abstract card base (id -1, empty attitude vector, flag cleared), then this class's vtable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007D7A00, length 51 bytes.
 // Callees: CResource::CResource @ 0x009FBEC0.
@@ -44,7 +45,14 @@ class CCardDef : public CCardDefBase { public:                // vtable 0x01243A
 };
 #pragma pack(pop)
 
-CCardDef::CCardDef()
+inline CCardDef::CCardDef()
     : CCardDefBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CCardDef(); }
+#pragma inline_depth()
 }

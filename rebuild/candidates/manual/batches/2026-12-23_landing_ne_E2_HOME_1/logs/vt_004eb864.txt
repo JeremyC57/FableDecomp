@@ -1,0 +1,5 @@
+004eb864.obj ??_7CMultiStaticMeshEntryDef@@6B@ retail 012438a4 slots 1 BAD notes 0
+  0 BAD 004eb8a1 ?v00@CDefClassBase@@UAEXXZ want ?CMultiStaticMeshEntryDef_scalar_deleting_destructor@@YIPAXPAVCMultiStaticMeshEntryDef@@HI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD

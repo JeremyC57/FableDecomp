@@ -26,7 +26,7 @@ class CFadeInFadeOutBase { public:
     CRGBColour ToColour;                                 // +0x18
     CFadeInFadeOutBase();
 };
-CFadeInFadeOutBase::CFadeInFadeOutBase()
+inline CFadeInFadeOutBase::CFadeInFadeOutBase()
 {
     Active = false;
     CloseTimer = 0.0f;
@@ -34,4 +34,11 @@ CFadeInFadeOutBase::CFadeInFadeOutBase()
     Opening = false;
     Closing = false;
     ToColour = CRGBColour(0, 0, 0, 255);
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CFadeInFadeOutBase(); }
+#pragma inline_depth()
 }

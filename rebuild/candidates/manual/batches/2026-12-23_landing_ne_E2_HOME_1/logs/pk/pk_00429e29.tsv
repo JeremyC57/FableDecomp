@@ -1,0 +1,5 @@
+# leaf ??0CUIState@NUISystem@@QAE@ABV01@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBColour@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	31	-	n	n	?ReferenceConstructor@?A0x2cc49125@@YAPAXABVCUIState@NUISystem@@@Z

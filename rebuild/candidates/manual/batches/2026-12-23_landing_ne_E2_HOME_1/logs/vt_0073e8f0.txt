@@ -1,0 +1,5 @@
+0073e8f0.obj ??_7CAnimFilterOfGroup@@6B@ retail 01267568 slots 1 BAD notes 0
+  0 BAD 0073e940 ?v00@CAnimFilterOfGroup@@UAEXXZ want ??RCAnimFilterOfGroup@@UBE_NABVCAnimationEntry@@@Z
+  RETAIL_LONGER next dword 0073e9a0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 2, 1 emitted (our table is short)
+GATE2 BAD

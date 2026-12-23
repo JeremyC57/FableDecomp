@@ -1,0 +1,7 @@
+selection	2	2	same
+size	95	108	DIFF
+value	0	0	same
+bytes	3de3c6633eb965a663841583cefaa2575f4e78d7	fd5d687a05b063db73aa6a83b05dc79331879a84	DIFF
+relocs	1	1	DIFF
+  reloc	+1a	type 20	?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ
+DIFFERENT

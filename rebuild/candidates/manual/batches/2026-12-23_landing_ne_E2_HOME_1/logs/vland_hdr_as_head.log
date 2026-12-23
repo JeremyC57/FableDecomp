@@ -1,0 +1,120 @@
+addr       parity           behav  name
+004159b0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+004159b0   MATCH            PASS   CGameEvent
+0041c850   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+0041c850   RELOCATION_MATCH PASS   CPixelFormat
+00434840   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00434840   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00434840   MATCH            PASS   Open
+0044c32d   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+0044c32d   WARN SHARED_HEADER_AVAILABLE CCreatureStatsDef (engine/CCreatureStatsDef.h)
+0044c32d   RELOCATION_MATCH PASS   CCreatureStatsDef
+0048db35   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+0048db35   MATCH            PASS   IsSubtitlingEnabled
+004c3120   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+004c3120   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004c3120   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+004c3120   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive (engine/CEnginePrimitive.h)
+004c3120   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveText (engine/CEnginePrimitiveText.h)
+004c3120   RELOCATION_MATCH PASS   CEnginePrimitiveText
+004eb864   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004eb864   WARN SHARED_HEADER_AVAILABLE CMultiStaticMeshEntryDef (engine/CMultiStaticMeshEntryDef.h)
+004eb864   RELOCATION_MATCH PASS   CMultiStaticMeshEntryDef
+005485b0   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+005485b0   MATCH            PASS   IsCameraYZInverted
+0063ef50   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0063ef50   RELOCATION_MATCH PASS   operator()
+007d10c0   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+007d10c0   WARN SHARED_HEADER_AVAILABLE CPrizeScoreDef (engine/CPrizeScoreDef.h)
+007d10c0   RELOCATION_MATCH PASS   CPrizeScoreDef
+
+WINS: 10
+  004159b0 MATCH CGameEvent::??0CGameEvent@@QAE@J@Z
+  0041c850 RELOCATION_MATCH CPixelFormat::??0CPixelFormat@@QAE@JJJJ@Z
+  00434840 MATCH CFadeInFadeOutBase::?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z
+  0044c32d RELOCATION_MATCH CCreatureStatsDef::??0CCreatureStatsDef@@QAE@XZ
+  0048db35 MATCH CUserProfileManager::?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ
+  004c3120 RELOCATION_MATCH CEnginePrimitiveText::??0CEnginePrimitiveText@@QAE@_KABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NW4EEngineInterpolationSet@@@Z
+  004eb864 RELOCATION_MATCH CMultiStaticMeshEntryDef::??0CMultiStaticMeshEntryDef@@QAE@ABV0@@Z
+  005485b0 MATCH CUserProfileManager::?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ
+  0063ef50 RELOCATION_MATCH CThingFilter_OverlappingCircle::??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z
+  007d10c0 RELOCATION_MATCH CPrizeScoreDef::??0CPrizeScoreDef@@QAE@XZ
+addr       parity           behav  name
+004159e0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+004159e0   RELOCATION_MATCH PASS   AddUBYTE
+0041c930   WARN SHARED_HEADER_AVAILABLE CSoundInit (engine/CSoundInit.h)
+0041c930   MATCH            PASS   CSoundInit
+004348d0   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+004348d0   RELOCATION_MATCH PASS   GetFadeInOutAlpha
+0046f6dc   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0046f6dc   WARN SHARED_HEADER_AVAILABLE CLensFlareElementDef (engine/CLensFlareElementDef.h)
+0046f6dc   RELOCATION_MATCH PASS   CLensFlareElementDef
+004979a0   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+004979a0   RELOCATION_MATCH PASS   ~CRenderTarget
+004d6c66   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004d6c66   RELOCATION_MATCH PASS   CRegisteredTCInfo
+004edc9b   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004edc9b   WARN SHARED_HEADER_AVAILABLE CPrizeScoreDef (engine/CPrizeScoreDef.h)
+004edc9b   RELOCATION_MATCH PASS   CPrizeScoreDef
+00548610   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00548610   MATCH            PASS   IsHUDTooltipEnabled
+00642000   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00642000   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00642000   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+00642000   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive (engine/CEnginePrimitive.h)
+00642000   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveLight (engine/CEnginePrimitiveLight.h)
+00642000   MATCH            PASS   CEnginePrimitiveLight
+007d7a00   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+007d7a00   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+007d7a00   WARN SHARED_HEADER_AVAILABLE CCardDef (engine/CCardDef.h)
+007d7a00   RELOCATION_MATCH PASS   CCardDef
+
+WINS: 10
+  004159e0 RELOCATION_MATCH CGameEvent::?AddUBYTE@CGameEvent@@QAEXE@Z
+  0041c930 MATCH CSoundInit::??0CSoundInit@@QAE@XZ
+  004348d0 RELOCATION_MATCH CFadeInFadeOutBase::?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ
+  0046f6dc RELOCATION_MATCH CLensFlareElementDef::??0CLensFlareElementDef@@QAE@ABV0@@Z
+  004979a0 RELOCATION_MATCH CRenderTarget::??1CRenderTarget@@UAE@XZ
+  004d6c66 RELOCATION_MATCH CTCBase::CRegisteredTCInfo::??0CRegisteredTCInfo@CTCBase@@QAE@ABV01@@Z
+  004edc9b RELOCATION_MATCH CPrizeScoreDef::??0CPrizeScoreDef@@QAE@ABV0@@Z
+  00548610 MATCH CUserProfileManager::?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ
+  00642000 MATCH CEnginePrimitiveLight::??0CEnginePrimitiveLight@@QAE@_KABVC3DVector@@ABVCRGBColour@@MMW4EEngineInterpolationSet@@K@Z
+  007d7a00 RELOCATION_MATCH CCardDef::??0CCardDef@@QAE@XZ
+addr       parity           behav  name
+00419220   WARN SHARED_HEADER_AVAILABLE CGameEventPackage (engine/CGameEventPackage.h)
+00419220   MATCH            PASS   CGameEventPackage
+00429880   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00429880   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+00429880   RELOCATION_MATCH PASS   GetRGBColour
+00436560   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00436560   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00436560   MATCH            PASS   CFadeInFadeOutBase
+0048db13   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0048db13   WARN STANDIN_LEAF ?IsPerformingRegionLoad@CWorld@@QBE_NXZ (catalog CWorld::Query_48db13; names another function)
+0048db13   MATCH            PASS   Query_48db13
+004c3090   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004c3090   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveLine (engine/CEnginePrimitiveLine.h)
+004c3090   MATCH            PASS   CEnginePrimitiveLine
+004d78c5   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004d78c5   RELOCATION_MATCH PASS   operator=
+005110b0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+005110b0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+005110b0   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+005110b0   RELOCATION_MATCH PASS   CMapInfo
+005bb9fa   WARN SHARED_HEADER_AVAILABLE CCompositeBlendDesc (engine/CCompositeBlendDesc.h)
+005bb9fa   WARN SHARED_HEADER_AVAILABLE CEngineTextureMorph (engine/CEngineTextureMorph.h)
+005bb9fa   RELOCATION_MATCH PASS   CEngineTextureMorph
+0073e8f0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+0073e8f0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+0073e8f0   RELOCATION_MATCH PASS   CAnimFilterOfGroup
+
+WINS: 9
+  00419220 MATCH CGameEventPackage::??0CGameEventPackage@@QAE@XZ
+  00429880 RELOCATION_MATCH CRGBFloatColour::?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ
+  00436560 MATCH CFadeInFadeOutBase::??0CFadeInFadeOutBase@@QAE@XZ
+  0048db13 MATCH CWorld::?IsPerformingRegionLoad@CWorld@@QBE_NXZ
+  004c3090 MATCH CEnginePrimitiveLine::??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z
+  004d78c5 RELOCATION_MATCH CTCBase::CRegisteredTCInfo::??4CRegisteredTCInfo@CTCBase@@QAEAAV01@ABV01@@Z
+  005110b0 RELOCATION_MATCH CMapInfo::??0CMapInfo@@QAE@ABV0@@Z
+  005bb9fa RELOCATION_MATCH CEngineTextureMorph::??0CEngineTextureMorph@@QAE@ABV0@@Z
+  0073e8f0 RELOCATION_MATCH CAnimFilterOfGroup::??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z

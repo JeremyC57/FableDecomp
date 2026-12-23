@@ -1,0 +1,7 @@
+selection	2	2	same
+size	35	35	same
+value	0	0	same
+bytes	a940e63173544e6bf8dd7a423cdc82976edddd61	d65fb57839c31116eddc5e9885a4a98a06a7ca59	DIFF
+relocs	1	1	DIFF
+  reloc	+19	type 20	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z
+DIFFERENT

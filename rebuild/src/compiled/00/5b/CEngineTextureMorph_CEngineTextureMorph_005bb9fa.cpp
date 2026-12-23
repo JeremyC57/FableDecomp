@@ -27,7 +27,14 @@ public:
     long MorphID;                                         // +0x4
     std::vector<CCompositeBlendDesc> Blends;              // +0x8
 };
-CEngineTextureMorph::CEngineTextureMorph(const CEngineTextureMorph& other)
+inline CEngineTextureMorph::CEngineTextureMorph(const CEngineTextureMorph& other)
     : OriginalTextureIndex(other.OriginalTextureIndex), MorphID(other.MorphID), Blends(other.Blends)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(class CEngineTextureMorph const & a0) { return new CEngineTextureMorph(a0); }
+#pragma inline_depth()
 }

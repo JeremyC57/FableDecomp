@@ -1,0 +1,7 @@
+selection	2	2	same
+size	38	38	same
+value	0	0	same
+bytes	233aac164b66e4bbf9e55ee67ada652d65c94516	233aac164b66e4bbf9e55ee67ada652d65c94516	same
+relocs	1	1	same
+  reloc	+1c	type 20	?Initialise@CPixelFormat@@QAEXJJJJ_N@Z
+IDENTICAL

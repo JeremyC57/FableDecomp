@@ -1,0 +1,8 @@
+selection	2	2	same
+size	71	57	DIFF
+value	0	0	same
+bytes	31c323f9ec3f340fef34be4696b396857a1b14cb	c581a52538f2f7760e7ed59b489b0ef68ea4896a	DIFF
+relocs	2	3	DIFF
+  reloc	+b	type 20	??0CParentDefClassBase@@QAE@ABV0@@Z
+  reloc	+11	type 6	??_7CLensFlareElementDef@@6B@
+DIFFERENT

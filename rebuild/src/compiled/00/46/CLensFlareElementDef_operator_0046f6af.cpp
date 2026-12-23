@@ -12,7 +12,7 @@
 #define FABLE_RETAIL_CLENSFLAREELEMENTDEF_COPY_DECLS
 #include "engine/CLensFlareElementDef.h"
 
-CLensFlareElementDef& CLensFlareElementDef::operator=(const CLensFlareElementDef& other)
+inline CLensFlareElementDef& CLensFlareElementDef::operator=(const CLensFlareElementDef& other)
 {
     CParentDefClassBase::operator=(other);
     Radius = other.Radius;
@@ -20,4 +20,10 @@ CLensFlareElementDef& CLensFlareElementDef::operator=(const CLensFlareElementDef
     Position = other.Position;
     Texture = other.Texture;
     return *this;
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef class CLensFlareElementDef & (CLensFlareElementDef::*FunctionPtr)(class CLensFlareElementDef const &);
+FunctionPtr AddressOfFunction() { return &CLensFlareElementDef::operator=; }
 }

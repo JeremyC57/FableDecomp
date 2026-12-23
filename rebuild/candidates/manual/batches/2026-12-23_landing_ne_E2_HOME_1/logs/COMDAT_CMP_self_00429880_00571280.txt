@@ -1,0 +1,14 @@
+selection	2	2	same
+size	105	92	DIFF
+value	0	0	same
+bytes	99be49449006e5191089d4491af4b78534bc07fb	4330d36eda2198957975d2463048adb89e8b42dd	DIFF
+relocs	8	5	DIFF
+  reloc	+c	type 6	__real@437f0000
+  reloc	+11	type 20	__ftol2
+  reloc	+1a	type 6	__real@437f0000
+  reloc	+21	type 20	__ftol2
+  reloc	+2a	type 6	__real@437f0000
+  reloc	+33	type 20	__ftol2
+  reloc	+3b	type 6	__real@437f0000
+  reloc	+44	type 20	__ftol2
+DIFFERENT

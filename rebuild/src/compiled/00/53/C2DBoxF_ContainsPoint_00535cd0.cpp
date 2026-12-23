@@ -11,7 +11,13 @@
 #include "engine/C2DVector.h"
 #include "engine/C2DBoxF.h"
 
-bool C2DBoxF::ContainsPoint(const C2DVector& point) const
+inline bool C2DBoxF::ContainsPoint(const C2DVector& point) const
 {
     return point.X >= TLX && point.X < BRX && point.Y >= TLY && point.Y < BRY;
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef bool (C2DBoxF::*FunctionPtr)(class C2DVector const &) const;
+FunctionPtr AddressOfFunction() { return &C2DBoxF::ContainsPoint; }
 }

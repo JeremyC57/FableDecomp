@@ -30,6 +30,13 @@ public:
     float Score;                                          // +0x28
     long Mult;                                            // +0x2c
 };
-CPrizeScoreDef::CPrizeScoreDef()
+inline CPrizeScoreDef::CPrizeScoreDef()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CPrizeScoreDef(); }
+#pragma inline_depth()
 }

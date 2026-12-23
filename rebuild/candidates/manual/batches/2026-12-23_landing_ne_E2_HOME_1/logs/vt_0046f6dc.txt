@@ -1,0 +1,6 @@
+0046f6dc.obj ??_7CLensFlareElementDef@@6B@ retail 01236174 slots 25 BAD notes 0
+  0 OK 0046f760 ??_ECLensFlareElementDef@@UAEPAXI@Z ??_G bytes EQ (28)
+  18 BAD 0046f727 __purecall want ?Transfer@CLensFlareElementDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 0046f77c __purecall want ?Copy@CLensFlareElementDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 0046f723 __purecall want ?GetSizeofClass@CLensFlareElementDef@@UAEKXZ
+GATE2 BAD

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	49	59	DIFF
+value	0	0	same
+bytes	a0189cf607bb078e01308fc7c1c7949521b86629	3f6597aa724fd78c34fbeeb959f66fcb7c6f1920	DIFF
+relocs	1	1	DIFF
+  reloc	+26	type 20	?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z
+DIFFERENT
