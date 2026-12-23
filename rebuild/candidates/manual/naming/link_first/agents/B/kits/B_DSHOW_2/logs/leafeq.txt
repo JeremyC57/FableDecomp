@@ -1,0 +1,68 @@
+00a3b510 EQUAL LEAFEQ PASS (113 bytes, 8 relocations, map 2 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CBaseVideoRenderer@@UAGKXZ ?AddRef@CBaseVideoRenderer@@W3AGKXZ ?AddRef@CBaseVideoRenderer@@WNE@AGKXZ ?AddRef@CBaseVideoRenderer@@WNI@AGKXZ ?QueryInterface@CBaseVideoRenderer@@W3AGJABU_GUID@@PAPAX@Z ?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z ?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z ?Release@CBaseVideoRenderer@@UAGKXZ ?Release@CBaseVideoRenderer@@W3AGKXZ ?Release@CBaseVideoRenderer@@WNE@AGKXZ ?Release@CBaseVideoRenderer@@WNI@AGKXZ
+00a3b5f0 EQUAL LEAFEQ PASS (305 bytes, 3 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00a3b970 EQUAL LEAFEQ PASS (89 bytes, 8 relocations, map 2 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CBaseVideoRenderer@@UAGKXZ ?AddRef@CBaseVideoRenderer@@W3AGKXZ ?AddRef@CBaseVideoRenderer@@WNE@AGKXZ ?AddRef@CBaseVideoRenderer@@WNI@AGKXZ ?QueryInterface@CBaseVideoRenderer@@W3AGJABU_GUID@@PAPAX@Z ?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z ?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z ?Release@CBaseVideoRenderer@@UAGKXZ ?Release@CBaseVideoRenderer@@W3AGKXZ ?Release@CBaseVideoRenderer@@WNE@AGKXZ ?Release@CBaseVideoRenderer@@WNI@AGKXZ
+00a3bd00 EQUAL LEAFEQ PASS (15 bytes, 0 relocations, map 2 lines) | NEQ at HEAD 5, new 0
+00a3bdc0 EQUAL LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CBaseVideoRenderer@@UAGKXZ ?AddRef@CBaseVideoRenderer@@W3AGKXZ ?AddRef@CBaseVideoRenderer@@WNE@AGKXZ ?AddRef@CBaseVideoRenderer@@WNI@AGKXZ ?QueryInterface@CBaseVideoRenderer@@W3AGJABU_GUID@@PAPAX@Z ?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z ?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z ?Release@CBaseVideoRenderer@@UAGKXZ ?Release@CBaseVideoRenderer@@W3AGKXZ ?Release@CBaseVideoRenderer@@WNE@AGKXZ ?Release@CBaseVideoRenderer@@WNI@AGKXZ
+00ca48a0 EQUAL LEAFEQ PASS (22 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00ca48c0 EQUAL LEAFEQ PASS (10 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00ca4f40 EQUAL LEAFEQ PASS (75 bytes, 5 relocations, map 6 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CBaseInputPin@@WIM@AGKXZ ?QueryInterface@CBaseInputPin@@WIM@AGJABU_GUID@@PAPAX@Z ?Release@CBaseInputPin@@WIM@AGKXZ
+00ca53c0 EQUAL LEAFEQ PASS (15 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00ca53f0 EQUAL LEAFEQ PASS (16 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00ca5510 EQUAL LEAFEQ PASS (16 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00ca6080 EQUAL LEAFEQ PASS (129 bytes, 6 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00ca6170 EQUAL LEAFEQ PASS (10 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00ca6180 EQUAL LEAFEQ PASS (10 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00ca6190 EQUAL LEAFEQ PASS (10 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00ca6370 EQUAL LEAFEQ PASS (216 bytes, 14 relocations, map 9 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CBaseFilter@@W3AGKXZ ?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z ?Release@CBaseFilter@@W3AGKXZ
+00ca6620 EQUAL LEAFEQ PASS (77 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00ca6a30 EQUAL LEAFEQ PASS (207 bytes, 11 relocations, map 6 lines) | NEQ at HEAD 0, new 0
+00ca71e0 EQUAL LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00ca7310 EQUAL LEAFEQ PASS (45 bytes, 6 relocations, map 2 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CBaseVideoRenderer@@UAGKXZ ?AddRef@CBaseVideoRenderer@@W3AGKXZ ?AddRef@CBaseVideoRenderer@@WNE@AGKXZ ?AddRef@CBaseVideoRenderer@@WNI@AGKXZ ?QueryInterface@CBaseVideoRenderer@@W3AGJABU_GUID@@PAPAX@Z ?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z ?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z ?Release@CBaseVideoRenderer@@UAGKXZ ?Release@CBaseVideoRenderer@@W3AGKXZ ?Release@CBaseVideoRenderer@@WNE@AGKXZ ?Release@CBaseVideoRenderer@@WNI@AGKXZ
+00ca7340 EQUAL LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CBaseFilter@@W3AGKXZ ?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z ?Release@CBaseFilter@@W3AGKXZ
+00ca73d0 EQUAL LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CBaseVideoRenderer@@UAGKXZ ?AddRef@CBaseVideoRenderer@@W3AGKXZ ?AddRef@CBaseVideoRenderer@@WNE@AGKXZ ?AddRef@CBaseVideoRenderer@@WNI@AGKXZ ?QueryInterface@CBaseVideoRenderer@@W3AGJABU_GUID@@PAPAX@Z ?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z ?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z ?Release@CBaseVideoRenderer@@UAGKXZ ?Release@CBaseVideoRenderer@@W3AGKXZ ?Release@CBaseVideoRenderer@@WNE@AGKXZ ?Release@CBaseVideoRenderer@@WNI@AGKXZ
+00ca7620 EQUAL LEAFEQ PASS (50 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00ca77f0 EQUAL LEAFEQ PASS (81 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00ca7a20 EQUAL LEAFEQ PASS (88 bytes, 6 relocations, map 5 lines) | NEQ at HEAD 0, new 0
+00ca8420 EQUAL LEAFEQ PASS (111 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00ca8590 EQUAL LEAFEQ PASS (8 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00ca8e70 EQUAL LEAFEQ PASS (20 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00ca8ec0 EQUAL LEAFEQ PASS (8 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00ca9690 EQUAL LEAFEQ PASS (88 bytes, 7 relocations, map 2 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CDynamicOutputPin@@WJE@AGKXZ ?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z
+00ca98e0 EQUAL LEAFEQ PASS (282 bytes, 12 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+00ca9ec0 EQUAL LEAFEQ PASS (83 bytes, 2 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00caa290 EQUAL LEAFEQ PASS (281 bytes, 6 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00caa410 EQUAL LEAFEQ PASS (96 bytes, 9 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+00caa720 EQUAL LEAFEQ PASS (10 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00caa730 EQUAL LEAFEQ PASS (10 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00caa740 EQUAL LEAFEQ PASS (10 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00caa770 EQUAL LEAFEQ PASS (13 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00caaac0 EQUAL LEAFEQ PASS (101 bytes, 6 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+00caaf90 EQUAL LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00cab750 EQUAL LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CDynamicOutputPin@@WJE@AGKXZ ?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z
+00cab770 EQUAL LEAFEQ PASS (241 bytes, 12 relocations, map 4 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CDynamicOutputPin@@WJE@AGKXZ ?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z
+00cabc60 EQUAL LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00cabe00 EQUAL LEAFEQ PASS (198 bytes, 8 relocations, map 4 lines) | NEQ at HEAD 0, new 0
+00cac260 EQUAL LEAFEQ PASS (84 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00cac300 EQUAL LEAFEQ PASS (241 bytes, 12 relocations, map 4 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CDynamicOutputPin@@WJE@AGKXZ ?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z
+00caf820 EQUAL LEAFEQ PASS (104 bytes, 7 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+012169f0 EQUAL LEAFEQ PASS (216 bytes, 14 relocations, map 9 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CBaseFilter@@W3AGKXZ ?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z ?Release@CBaseFilter@@W3AGKXZ
+012169f8 EQUAL LEAFEQ PASS (216 bytes, 14 relocations, map 9 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CBaseFilter@@W3AGKXZ ?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z ?Release@CBaseFilter@@W3AGKXZ
+01216a03 EQUAL LEAFEQ PASS (216 bytes, 14 relocations, map 9 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CBaseFilter@@W3AGKXZ ?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z ?Release@CBaseFilter@@W3AGKXZ
+01216a0e EQUAL LEAFEQ PASS (216 bytes, 14 relocations, map 9 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CBaseFilter@@W3AGKXZ ?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z ?Release@CBaseFilter@@W3AGKXZ
+01216a19 EQUAL LEAFEQ PASS (216 bytes, 14 relocations, map 9 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CBaseFilter@@W3AGKXZ ?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z ?Release@CBaseFilter@@W3AGKXZ
+01216a24 EQUAL LEAFEQ PASS (216 bytes, 14 relocations, map 9 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CBaseFilter@@W3AGKXZ ?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z ?Release@CBaseFilter@@W3AGKXZ
+01216a32 EQUAL LEAFEQ PASS (216 bytes, 14 relocations, map 9 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CBaseFilter@@W3AGKXZ ?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z ?Release@CBaseFilter@@W3AGKXZ
+01216ad0 EQUAL LEAFEQ PASS (207 bytes, 11 relocations, map 7 lines) | NEQ at HEAD 0, new 0
+01216ad8 EQUAL LEAFEQ PASS (207 bytes, 11 relocations, map 7 lines) | NEQ at HEAD 0, new 0
+01216c00 EQUAL LEAFEQ PASS (88 bytes, 6 relocations, map 5 lines) | NEQ at HEAD 0, new 0
+01216d00 EQUAL LEAFEQ PASS (282 bytes, 12 relocations, map 4 lines) | NEQ at HEAD 0, new 0
+01216dc0 EQUAL LEAFEQ PASS (96 bytes, 9 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+01216e60 EQUAL LEAFEQ PASS (101 bytes, 6 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+01216fa0 EQUAL LEAFEQ PASS (241 bytes, 12 relocations, map 4 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CDynamicOutputPin@@WJE@AGKXZ ?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z
+01216fa8 EQUAL LEAFEQ PASS (241 bytes, 12 relocations, map 4 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CDynamicOutputPin@@WJE@AGKXZ ?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z
+01217020 EQUAL LEAFEQ PASS (198 bytes, 8 relocations, map 4 lines) | NEQ at HEAD 0, new 0
+012170c0 EQUAL LEAFEQ PASS (241 bytes, 12 relocations, map 4 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CDynamicOutputPin@@WJE@AGKXZ ?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z
+012170c8 EQUAL LEAFEQ PASS (241 bytes, 12 relocations, map 4 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ?AddRef@CDynamicOutputPin@@WJE@AGKXZ ?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z
+012172c0 EQUAL LEAFEQ PASS (104 bytes, 7 relocations, map 4 lines) | NEQ at HEAD 0, new 0
+00ca7210 EQUAL LEAFEQ PASS (213 bytes, 10 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+LEAFEQ 67 rows, 0 not equal

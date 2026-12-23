@@ -1,0 +1,24 @@
+# landed rows outside the kit whose source has the text T::Get, compiled from FullDecomp fa48c665c6: address, number of symbols Get@T@@ in the object, the symbols
+00834cc0 0
+00c5ee10 1 ?Get@T@@QAE_NHHH@Z
+00540d10 0
+009936a0 0
+007b5010 0
+00c37980 1 ?Get@T@@QAEDH@Z
+00c61bc0 0
+00dcd1c0 0
+0053fc00 0
+0041c6b0 0
+0041c680 0
+0041c6a0 0
+00416359 0
+0041c690 0
+00a0b8d0 1 ?Get@T@@QAE_NHH@Z
+00c26670 1 ?Get@T@@QAEDH@Z
+00449700 0
+00c1df40 0
+00b90090 0
+004349f0 0
+0040e260 0
+0040e240 0
+00b4b890 0

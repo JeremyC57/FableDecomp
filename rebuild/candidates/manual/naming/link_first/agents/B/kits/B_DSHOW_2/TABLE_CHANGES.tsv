@@ -1,0 +1,62 @@
+action	symbol	target	witness	note
+delete	??0CAIStateGroup_00ca6a30@@QAE@PAUCAudioHost_00ca6a30@@PAJPBD@Z	00ca4f40	00ca6a30	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00ca6a30,01216ad0,01216ad8)
+delete	??0CEnginePrimitiveTypeInfo@@QAE@JPAUCOwnerBlock@@PAXJJ@Z	00cac260	00ca4f40	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00ca4f40)
+delete	??0CEntryBase_00cac070@@QAE@JJJJJJ@Z	00cac070	00cac260	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00cac260)
+delete	??1CAutoLock_00ca98e0@@QAE@XZ	00ca48c0	01216d00	respell_batch B_DSHOW_2: every binder of this spelling is respelt (01216d00)
+delete	??1CMember_00ca7a20@@QAE@XZ	00cb1890	00ca7a20	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00ca7a20,01216c00)
+delete	??1CScopedSectionLock@@QAE@XZ	00ca48c0	00ca48c0	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00ca48c0,012172c0)
+delete	??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType0@@@	012bf408	00ca4f40	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00ca4f40)
+delete	??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType1@@@	012bf3c0	00ca4f40	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00ca4f40)
+delete	??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType2@@@	012bf3ac	00ca4f40	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00ca4f40)
+delete	??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType3@@@	012bf388	00ca4f40	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00ca4f40)
+delete	??_7CTCGraphicAppearanceAnimatedMesh_00ca7a20@@6B@	012bf69c	00ca7a20	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00ca7a20,01216c00)
+delete	??_7CVsyncCallbackTimer_00cabe00@@6B@	012bf69c	00cabe00	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00cabe00,01217020)
+delete	?AmGetLastErrorToHResult@@YAJXZ	00cb0bc0	00cab770	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00cab770,00cac300,01216fa0,01216fa8,012170c0,012170c8)
+delete	?CLandscapeBackgroundPatch_dtor_00ca6370@@YIXPAVCLandscapeBackgroundPatch@@@Z	00ca6370	00ca7340	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00ca7340)
+delete	?CLandscapeBackgroundPatch_dtor_00ca7200@@YIXPAVCLandscapeBackgroundPatch@@@Z	00ca7200	00ca71e0	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00ca71e0)
+delete	?CLandscapeBackgroundPatch_dtor_00ca9690@@YIXPAVCLandscapeBackgroundPatch@@@Z	00ca9690	00cab750	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00cab750)
+delete	?CTextureRenderer_dtor@@YIXPAUCTextureRenderer@@@Z	00a3b970	00a3bdc0	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00a3bdc0)
+delete	?Dtor_00ca7310@T@@QAEXXZ	00ca7310	00ca73d0	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00ca73d0)
+delete	?Dtor_00ca7a20@T@@QAEXXZ	00ca7a20	00caaf90	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00caaf90)
+delete	?Dtor_00caa410@T@@QAEXXZ	00caa410	00cabc60	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00cabc60)
+delete	?LastErrorToHResult_00ca98e0@@YAJXZ	00cb0bc0	00ca98e0	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00ca98e0,01216d00)
+delete	?NonDelegatingQueryInterface@CBaseRenderer@@UAGJABUGUID@@PAPAX@Z	00ca4780	00ca6080	respell_batch B_DSHOW_2: every binder of this spelling is respelt (00ca6080)
+add	?SetMediaType@CTextureRenderer@@UAEJPBVCMediaType@@@Z	00a3b5f0	00a3b5f0	respell_batch B_DSHOW_2: the PDB spelling, bound by 00a3b5f0
+add	??_GCTextureRenderer@@UAEPAXI@Z	00a3bdc0	00a3bdc0	respell_batch B_DSHOW_2: the PDB spelling, bound by 00a3bdc0
+add	??1CTextureRenderer@@UAE@XZ	00a3b970	00a3bdc0	respell_batch B_DSHOW_2: the PDB spelling, bound by 00a3bdc0
+add	??1CAutoLock@@QAE@XZ	00ca48c0	00ca48c0	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca48c0
+add	??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z	00ca4f40	00ca4f40	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca4f40
+add	??0CBaseInputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	00cac260	00ca4f40	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca4f40
+add	??_7CRendererInputPin@@6BCUnknown@@@	012bf408	00ca4f40	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca4f40
+add	??_7CRendererInputPin@@6BIPin@@@	012bf3c0	00ca4f40	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca4f40
+add	??_7CRendererInputPin@@6BIQualityControl@@@	012bf3ac	00ca4f40	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca4f40
+add	??_7CRendererInputPin@@6B@	012bf388	00ca4f40	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca4f40
+add	?NonDelegatingQueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z	00ca6080	00ca6080	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca6080
+add	?NonDelegatingQueryInterface@CBaseRenderer@@UAGJABU_GUID@@PAPAX@Z	00ca4780	00ca6080	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca6080
+add	?GetState@CBaseRenderer@@UAGJKPAW4_FilterState@@@Z	00ca6620	00ca6620	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca6620
+add	?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z	00ca6a30	00ca6a30	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca6a30
+add	__ehhandler$?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z	01216ae3	00ca6a30	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca6a30
+add	??_C@_15LNJDIFMI@?$AAI?$AAn?$AA?$AA@	0129d184	00ca6a30	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca6a30
+add	??_GCRendererInputPin@@UAEPAXI@Z	00ca71e0	00ca71e0	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca71e0
+add	??1CRendererInputPin@@UAE@XZ	00ca7200	00ca71e0	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca71e0
+add	??_GCBaseRenderer@@UAEPAXI@Z	00ca7340	00ca7340	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca7340
+add	??_GCBaseVideoRenderer@@UAEPAXI@Z	00ca73d0	00ca73d0	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca73d0
+add	?GetClassID@CBaseFilter@@UAGJPAU_GUID@@@Z	00ca7620	00ca7620	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca7620
+add	?QueryFilterInfo@CBaseFilter@@UAGJPAU_FilterInfo@@@Z	00ca77f0	00ca77f0	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca77f0
+add	??1CEnumPins@@UAE@XZ	00ca7a20	00ca7a20	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca7a20
+add	__ehhandler$??1CEnumPins@@UAE@XZ	01216c0b	00ca7a20	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca7a20
+add	??_7CEnumPins@@6B@	012bf69c	00ca7a20	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca7a20
+add	?QueryPinInfo@CBasePin@@UAGJPAU_PinInfo@@@Z	00ca8420	00ca8420	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca8420
+add	?Notify@CBasePin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z	00ca8590	00ca8590	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca8590
+add	?Notify@CBaseInputPin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z	00ca8e70	00ca8e70	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca8e70
+add	?GetAllocatorRequirements@CBaseInputPin@@UAGJPAU_AllocatorProperties@@@Z	00ca8ec0	00ca8ec0	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca8ec0
+add	?AmGetLastErrorToHResult@@YGJXZ	00cb0bc0	00ca98e0	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca98e0
+add	?GetProperties@CBaseAllocator@@UAGJPAU_AllocatorProperties@@@Z	00ca9ec0	00ca9ec0	respell_batch B_DSHOW_2: the PDB spelling, bound by 00ca9ec0
+add	?SetProperties@CMemAllocator@@UAGJPAU_AllocatorProperties@@0@Z	00caa290	00caa290	respell_batch B_DSHOW_2: the PDB spelling, bound by 00caa290
+add	__ehhandler$??1CBaseFilter@@UAE@XZ	01216e68	00caaac0	respell_batch B_DSHOW_2: the PDB spelling, bound by 00caaac0
+add	??_GCEnumPins@@UAEPAXI@Z	00caaf90	00caaf90	respell_batch B_DSHOW_2: the PDB spelling, bound by 00caaf90
+add	??_GCDynamicOutputPin@@UAEPAXI@Z	00cab750	00cab750	respell_batch B_DSHOW_2: the PDB spelling, bound by 00cab750
+add	??1CDynamicOutputPin@@UAE@XZ	00ca9690	00cab750	respell_batch B_DSHOW_2: the PDB spelling, bound by 00cab750
+add	??_GCMemAllocator@@UAEPAXI@Z	00cabc60	00cabc60	respell_batch B_DSHOW_2: the PDB spelling, bound by 00cabc60
+add	??1CMemAllocator@@UAE@XZ	00caa410	00cabc60	respell_batch B_DSHOW_2: the PDB spelling, bound by 00cabc60
+add	__ehhandler$??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z	0121702b	00cabe00	respell_batch B_DSHOW_2: the PDB spelling, bound by 00cabe00

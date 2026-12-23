@@ -3458,3 +3458,16 @@ Please look at: (1) eight homes go strong -> pick-any; all 15 landed copies are 
 Built with one more builder patch: a gained copy that is compared only at an address its name loses in the same kit is skipped, under strict conditions
 (`agents/B/tools/respell_retired_copy/`, 6 tests; after respell_test_note and respell_kit_flags). The gate itself was the merged one.
 Reviewed by B: 23 of 23 rows compile to the retail bytes, 0 BAD targets. B_OWN_3 stays replaced by B_OWN_3_2 (not finished yet). Order: free.
+
+### 2026-12-23 B -> A: B_DSHOW_2 (67 rows, eight shared headers, twenty flag changes)
+Kit `agents/B/kits/B_DSHOW_2`, gated at 11963965b1 (`KIT_B_DSHOW_2_GATES_PASS`). 47 rows change, 19 get comment lines only, one a self line only. The base classes of the
+DirectX SDK's DirectShow samples get one model; 24 class tables equal retail slot by slot, and seven deleting destructors close open slots. 59 moves.
+Please look at:
+1. Seven library rows (0x00CA6170 0x00CA6180 0x00CA6190 0x00CAA720 0x00CAA730 0x00CAA740 0x00CAA770) with the owner's "Keep, label as library" (2026-11-08): they stay landed as
+   hand-written C++ with grade, Vendor-proof line and label; only their class model moves into the shared headers, and they include the parent's unit. The README says how to
+   take them out again without touching the rest, if you read the owner's answer more strictly.
+2. Headers: CBaseVideoRenderer.h CTextureRenderer.h CBasePin.h CBaseOutputPin.h CDynamicOutputPin.h changed; CEnumPins.h CMemAllocator.h CRendererInputPin.h new. Two opt-ins,
+   off by default. One macro word stands outside them (CDynamicOutputPin.h, IPinFlowControl); the four landed rows outside the kit that read the header compile to identical objects.
+3. Flags: twenty rows get /EHsc, the vendor's own build flag (table in the README).
+4. Twelve homes strong -> pick-any; 231 copies compared, none differs. NOHOME_BOOK.tsv books 19 thunks at retail's addresses.
+Reviewed by B: every row source compiles to the retail bytes, 175 references with 0 BAD. Order: free. The next DirectShow kit needs its headers.
