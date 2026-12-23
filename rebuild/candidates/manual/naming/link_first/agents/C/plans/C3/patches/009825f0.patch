@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/98/CAIFilterNoOtherYellForHelp_Evaluate_009825f0.cpp
++++ b/rebuild/src/compiled/00/98/CAIFilterNoOtherYellForHelp_Evaluate_009825f0.cpp
+@@ -26,10 +26,10 @@
+ 
+ struct CAIFilter_NoOtherYellForHelp {       // vptr at +0x00
+     CThingCreature* m_pCreature;            // +0x04
+-    virtual bool Evaluate();
++    virtual bool operator()() const;
+ };
+ 
+-bool CAIFilter_NoOtherYellForHelp::Evaluate()
++bool CAIFilter_NoOtherYellForHelp::operator()() const
+ {
+     CMessageEventFilter_IsOfType filter(11);
+     return m_pCreature->GetMessageManager()->FindMostRecentMessage(&filter) == 0;

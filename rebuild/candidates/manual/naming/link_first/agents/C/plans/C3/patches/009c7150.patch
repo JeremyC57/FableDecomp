@@ -1,0 +1,55 @@
+--- a/rebuild/src/compiled/00/9c/stdvectorCFileInstallerCBufferChunk_erase_009c7150.cpp
++++ b/rebuild/src/compiled/00/9c/stdvectorCFileInstallerCBufferChunk_erase_009c7150.cpp
+@@ -3,20 +3,20 @@
+ // Callees: `_Destroy_range<std::allocator<CFileInstaller::CBufferChunk>>` @ 0x009C6D60 (`__fastcall`: the new end in ecx, the old end in edx, a default-constructed
+ // allocator temporary bound to the `const&` parameter by address -- the temporary lives in the dead `first` argument slot). Shape: the element count `(end - last) >> 3`, the copy loop addressing the
+ // source as `[dest + (last - first)]`, `ret 8`. The manifest label "CFileInstaller::CFileInstaller::RemoveRange" is the enclosing class's.
+-struct CBufferChunk_009c7150 { long m_a; long m_b; };   // 8 bytes
++class CFileInstaller { public: class CBufferChunk { public: long m_a; long m_b; }; private: public:  };   // 8 bytes
+ 
+-struct CRetailAllocator_009c7150 {
+-    CRetailAllocator_009c7150() { }
+-    CRetailAllocator_009c7150(const CRetailAllocator_009c7150&) { }   // user copy constructor + destructor: passed by the address of a temporary
+-    ~CRetailAllocator_009c7150() { }
+-};
+-void __fastcall DestroyRange_009c6d60(CBufferChunk_009c7150* first, CBufferChunk_009c7150* last, const CRetailAllocator_009c7150& allocator);   // 0x009C6D60
++namespace std { struct __false_type {
++    __false_type() { }
++    __false_type(const __false_type&) { }   // user copy constructor + destructor: passed by the address of a temporary
++    ~__false_type() { }
++}; } using std::__false_type;
++namespace std { template <class _A0> void __fastcall __destroy_aux(_A0, _A0, struct std::__false_type const &); }   // 0x009C6D60
+ 
+-struct CRetailVector_CBufferChunk {
+-    CBufferChunk_009c7150* m_pFirst;
+-    CBufferChunk_009c7150* m_pLast;
+-    CBufferChunk_009c7150* m_pEnd;
+-    static CBufferChunk_009c7150* Copy(CBufferChunk_009c7150* f, CBufferChunk_009c7150* l, CBufferChunk_009c7150* result)
++ namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class CFileInstaller::CBufferChunk, class std::allocator<class CFileInstaller::CBufferChunk> > { public:
++    CFileInstaller::CBufferChunk* m_pFirst;
++    CFileInstaller::CBufferChunk* m_pLast;
++    CFileInstaller::CBufferChunk* m_pEnd;
++    static CFileInstaller::CBufferChunk* Copy(CFileInstaller::CBufferChunk* f, CFileInstaller::CBufferChunk* l, CFileInstaller::CBufferChunk* result)
+     {
+         for (long n = l - f; n > 0; --n) {
+             *result = *f;
+@@ -25,13 +25,13 @@
+         }
+         return result;
+     }
+-    CBufferChunk_009c7150* erase(CBufferChunk_009c7150* first, CBufferChunk_009c7150* last);
+-};
++    CFileInstaller::CBufferChunk* erase(CFileInstaller::CBufferChunk* first, CFileInstaller::CBufferChunk* last);
++}; } typedef std::vector<class CFileInstaller::CBufferChunk, class std::allocator<class CFileInstaller::CBufferChunk> > CRetailVector_CBufferChunk;
+ 
+-CBufferChunk_009c7150* CRetailVector_CBufferChunk::erase(CBufferChunk_009c7150* first, CBufferChunk_009c7150* last)
++CFileInstaller::CBufferChunk* CRetailVector_CBufferChunk::erase(CFileInstaller::CBufferChunk* first, CFileInstaller::CBufferChunk* last)
+ {
+-    CBufferChunk_009c7150* newEnd = Copy(last, m_pLast, first);
+-    DestroyRange_009c6d60(newEnd, m_pLast, CRetailAllocator_009c7150());
++    CFileInstaller::CBufferChunk* newEnd = Copy(last, m_pLast, first);
++    std::__destroy_aux<class CFileInstaller::CBufferChunk * >(newEnd, m_pLast, __false_type());
+     m_pLast = newEnd;
+     return first;
+ }
+\ No newline at end of file

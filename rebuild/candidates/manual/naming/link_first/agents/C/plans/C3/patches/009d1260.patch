@@ -1,0 +1,13 @@
+--- a/rebuild/src/compiled/00/9d/CBankFile_InternalResizeEntryData_009d1260.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFile_InternalResizeEntryData_009d1260.cpp
+@@ -42,8 +42,8 @@
+     unsigned char             _pad9c[0x44];         // +0x9c .. +0xdf
+     CArray<unsigned long>     BlockOrder;           // +0xe0
+     unsigned long AlignOffset(unsigned long value) const { return (value + Alignment - 1) / Alignment * Alignment; }
+-    unsigned long GetAllocatedBlockSize(unsigned long index);   // 0x009D0FC0
+-    unsigned long FindEmptyBlockOffset(unsigned long size);     // 0x009D0EF0
++    private: unsigned long GetAllocatedBlockSize(unsigned long index); public:   // 0x009D0FC0
++    private: unsigned long FindEmptyBlockOffset(unsigned long size); public:     // 0x009D0EF0
+     void InternalResizeEntryData(unsigned long index, unsigned long size);
+ };
+ 

@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/44/Destvalstd_allocatorCMacroCMacro_004404b0.cpp
++++ b/rebuild/src/compiled/00/44/Destvalstd_allocatorCMacroCMacro_004404b0.cpp
+@@ -29,10 +29,11 @@
+ // destroy through one extern __fastcall(this) shim (call/jmp rel32 are
+ // relocation-masked in parity).
+ 
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ class CMacro { public: char pad[4]; };   // 4-byte element (stride matches +0x4 spacing)
+ 
+ // Single element destructor at 0x0055b060, __fastcall (this in ecx).
+-extern "C" void __fastcall CMacro_dtor(CMacro* self);
+ 
+ struct Host {
+     CMacro m_0;   // +0x00  (destroyed last, as tail-call)
+@@ -44,8 +45,8 @@
+ // _Dest_val destroys the four sub-objects in reverse: +0xc, +0x8, +0x4, +0x0.
+ void __fastcall Dest_val(Host* self)
+ {
+-    CMacro_dtor(&self->m_c);
+-    CMacro_dtor(&self->m_8);
+-    CMacro_dtor(&self->m_4);
+-    CMacro_dtor(&self->m_0);
++    reinterpret_cast<CWideString*>(&self->m_c)->CWideString::~CWideString();
++    reinterpret_cast<CWideString*>(&self->m_8)->CWideString::~CWideString();
++    reinterpret_cast<CWideString*>(&self->m_4)->CWideString::~CWideString();
++    reinterpret_cast<CWideString*>(&self->m_0)->CWideString::~CWideString();
+ }
+\ No newline at end of file

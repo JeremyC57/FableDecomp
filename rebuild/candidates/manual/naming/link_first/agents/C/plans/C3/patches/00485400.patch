@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/48/CMemoryDataInputStream_CMemoryDataInputStream_00485400.cpp
++++ b/rebuild/src/compiled/00/48/CMemoryDataInputStream_CMemoryDataInputStream_00485400.cpp
+@@ -10,9 +10,9 @@
+ // members belong to an embedded member object whose inline constructor is inlined here (a plain
+ // init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+ // body (any 4-byte scalar or pointer); `long` models them. One of 10 bodies.
+-struct CBase_00993b20 {
++struct CDataInputStream {
+     virtual void v00();
+-    CBase_00993b20();                           // 0x00993B20
++    CDataInputStream();                           // 0x00993B20
+ };
+ 
+ struct SZeroed {                        // the zeroed block is one embedded member object
+@@ -20,7 +20,7 @@
+     SZeroed() : m_00(0) { }           // inlined into every constructor that embeds it
+ };
+ 
+-class CMemoryDataInputStream : public CBase_00993b20 { public:
++class CMemoryDataInputStream : public CDataInputStream { public:
+     unsigned char _pad[0x14];
+     SZeroed m_data;                        // +0x18
+     virtual void v00();
+@@ -28,7 +28,7 @@
+ };
+ 
+ CMemoryDataInputStream::CMemoryDataInputStream()
+-    : CBase_00993b20()
++    : CDataInputStream()
+     , m_data()
+ {
+ }
+\ No newline at end of file

@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/5d/CAnimComponentCombatFlourishTargetOffset_TransferBinaryIn_005dbda0.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentCombatFlourishTargetOffset_TransferBinaryIn_005dbda0.cpp
+@@ -26,7 +26,7 @@
+ 
+ class CDataInputStream { friend class CMemoryDataInputStream;
+     void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
+-};
++ public: C2DVector Read2DVector(); };
+ class CMemoryDataInputStream : public CDataInputStream { public:
+     void* m_pVtable;                            // +0x00
+     unsigned long m_position;                   // +0x04
+@@ -34,7 +34,7 @@
+     const unsigned char* m_pData;               // +0x0c current chunk read pointer
+     long SourceChunkStreamPos;
+     long m_remaining;                           // +0x14 bytes left in the current chunk
+-    C2DVector ReadC2DVector();                  // 0x00995030
++                      // 0x00995030
+     static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
+     FABLE_FORCEINLINE void Read(void* buffer, long size)
+     {
+@@ -62,5 +62,5 @@
+     unsigned char targetOffset;
+     stream.Read(&targetOffset, 1);
+     TargetOffset = targetOffset != 0;
+-    TargetOffsetVector() = stream.ReadC2DVector();
++    TargetOffsetVector() = stream.Read2DVector();
+ }
+\ No newline at end of file

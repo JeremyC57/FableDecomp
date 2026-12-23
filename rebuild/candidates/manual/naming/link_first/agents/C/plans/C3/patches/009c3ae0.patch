@@ -1,0 +1,53 @@
+--- a/rebuild/src/compiled/00/9c/CFileInstaller_ProcessActiveFileForRead_009c3ae0.cpp
++++ b/rebuild/src/compiled/00/9c/CFileInstaller_ProcessActiveFileForRead_009c3ae0.cpp
+@@ -32,13 +32,13 @@
+ extern "C" __declspec(dllimport) int __stdcall ReadFileEx(void* file, void* buffer, unsigned long bytes, _OVERLAPPED* overlapped,
+                                                         LPOVERLAPPED_COMPLETION_ROUTINE_Fable routine);   // IAT 0x0143FDF4
+ 
+-struct CBufferChunk {
++
++
++class CFileInstaller { public: class CBufferChunk { public:
+     unsigned char* Mem;
+     bool Used;                                          // +0x04
+     bool IsInput;                                       // +0x05
+-};
+-
+-class CFileInstaller { public:
++}; private: public:  private: public:
+     class CActiveFile { public:
+         void*         SrcFileHandle;                    // +0x00
+         void*         DstFileHandle;                    // +0x04
+@@ -55,10 +55,10 @@
+         CActiveFile*     PActiveFile;                   // +0x00
+         long             FilePos;                       // +0x04
+         long             TransferSize;                  // +0x08
+-        CBufferChunk*    PBufferChunk;                  // +0x0c
++        CFileInstaller::CBufferChunk*    PBufferChunk;                  // +0x0c
+         _OVERLAPPED OverlappedInfo;                // +0x10
+         CFileInstaller*  PFileInstaller;                // +0x24
+-        CActiveRead(CFileInstaller* installer, CActiveFile& file, CBufferChunk* chunk, long pos)
++        CActiveRead(CFileInstaller* installer, CActiveFile& file, CFileInstaller::CBufferChunk* chunk, long pos)
+             : PActiveFile(&file), FilePos(pos), PBufferChunk(chunk), PFileInstaller(installer) {}
+     };
+ 
+@@ -75,8 +75,8 @@
+     unsigned long  BufferChunkSize;                     // +0x64
+     unsigned long  NoBufferChunks;                      // +0x68
+ 
+-    CBufferChunk* AllocateBuffer(bool pending);         // 0x009C3A60
+-    void FreeBuffer(CBufferChunk* chunk);               // 0x009C3330
++    protected: CFileInstaller::CBufferChunk* AllocateBuffer(bool pending); public:         // 0x009C3A60
++    protected: void FreeBuffer(CFileInstaller::CBufferChunk* chunk); public:               // 0x009C3330
+     protected: static void __fastcall SetDirtyDiscError(bool error); public:   // 0x009C3530
+ protected:
+     static void __stdcall OnFileReadCompletion(unsigned long error, unsigned long bytes, _OVERLAPPED* overlapped);   // 0x009C37A0
+@@ -90,7 +90,7 @@
+ {
+     if (file.CurrentSrcOffset < file.InputSize) {
+         if (AllocatedInputBuffers < NoBufferChunks - 1 && AvailableBuffers) {
+-            CBufferChunk* chunk = AllocateBuffer(true);
++            CFileInstaller::CBufferChunk* chunk = AllocateBuffer(true);
+             if (chunk) {
+                 CActiveRead* read = new CActiveRead(this, file, chunk, file.CurrentSrcOffset);
+                 memset(&read->OverlappedInfo, 0, sizeof(read->OverlappedInfo));

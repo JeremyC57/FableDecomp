@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/9c/CBankFile_GetTotalDataSize_009cc450.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_GetTotalDataSize_009cc450.cpp
+@@ -29,7 +29,7 @@
+     bool IsPacked() const { return Size != 0; }
+ };
+ 
+-struct CBankFile_Retail {                               // the retail layout (engine/CBankFile.h disagrees with the bytes)
++struct CBankFile {                               // the retail layout (engine/CBankFile.h disagrees with the bytes)
+     void*                     __vftable;           // +0x00
+     unsigned long             Size;                // +0x04 entry count (index 0 is reserved)
+     unsigned char             Symbols[0x0c];       // +0x08 CArray<CCharString>
+@@ -58,7 +58,7 @@
+     unsigned long GetTotalDataSize() const;
+ };
+ 
+-unsigned long CBankFile_Retail::GetTotalDataSize() const
++unsigned long CBankFile::GetTotalDataSize() const
+ {
+     unsigned long total = 0;
+     for (unsigned long index = 0; index < Size; ++index)

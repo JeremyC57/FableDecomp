@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionOverheadTalkToThing_DisplayText_00714f60.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionOverheadTalkToThing_DisplayText_00714f60.cpp
+@@ -17,14 +17,11 @@
+ //          duration is `(float)GameTurnDuration / CMainGameComponent::GetConstantFPS()` (`fild ; fidiv`).
+ #include "fable_compiler.h"
+ class CTCBase;
+-class CWideStringText {                            // the message text as stored (converted by 0x0099B720)
+-public:
+-    void* PStringData;
+-};
++
+ class CWideString {
+ public:
+     void* PStringData;
+-    CWideString(const CWideStringText& other);     // 0x0099B720
++    CWideString(const CWideString& other);     // 0x0099B720
+     ~CWideString();                                // 0x0099B510
+     long GetLength() const;                        // 0x0099B220
+ };
+@@ -65,7 +62,7 @@
+ };
+ class CSubtitledMessage { public:                         // retail 0x44
+     unsigned char   _pad00[0x0c];
+-    CWideStringText Text;                          // +0x0C
++    CWideString Text;                          // +0x0C
+     unsigned char   _pad10[0x44 - 0x10];
+ };
+ 

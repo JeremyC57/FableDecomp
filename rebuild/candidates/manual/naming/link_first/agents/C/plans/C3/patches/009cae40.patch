@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/9c/NGameTextCGroupEntry_scalardeletingdestructor_009cae40.cpp
++++ b/rebuild/src/compiled/00/9c/NGameTextCGroupEntry_scalardeletingdestructor_009cae40.cpp
+@@ -1,13 +1,13 @@
+-struct CGroupEntry {
+-    void* vftable;
+-};
++namespace NGameText { struct CGroupEntry {
++    virtual ~CGroupEntry();
++}; } using NGameText::CGroupEntry;
+ 
+-void __fastcall CGroupEntry_dtor(CGroupEntry* entry);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CGroupEntry_scalar_deleting_destructor(CGroupEntry* entry, int edx_unused, unsigned int flags)
+ {
+-    CGroupEntry_dtor(entry);
++    entry->CGroupEntry::~CGroupEntry();
+     if (flags & 1)
+         operator delete(entry);
+     return entry;

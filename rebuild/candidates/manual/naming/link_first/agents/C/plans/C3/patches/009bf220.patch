@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/9b/CDisplayManager_SetRenderTargetAsBackScreen_009bf220.cpp
++++ b/rebuild/src/compiled/00/9b/CDisplayManager_SetRenderTargetAsBackScreen_009bf220.cpp
+@@ -78,7 +78,7 @@
+         void* surface) = 0;
+ };
+ 
+-struct CDisplayManagerBackScreenView
++struct CDisplayManager
+ {
+     fable_u8 unknown000[0x0C];
+     CSurface renderColour0C;
+@@ -90,12 +90,12 @@
+     fable_u8 unknown05C[0x138];
+     C2DExtentsI renderTargetDimensions194;
+ 
+-    void InitVirtualPixels();
++    private: void InitVirtualPixels(); public:
+     void SetViewport(const C2DBoxI& viewport);
+     bool SetRenderTargetAsBackScreen();
+ };
+ 
+-bool CDisplayManagerBackScreenView::SetRenderTargetAsBackScreen()
++bool CDisplayManager::SetRenderTargetAsBackScreen()
+ {
+     renderColour0C = backColour2C;
+     renderDepth1C = backDepth3C;

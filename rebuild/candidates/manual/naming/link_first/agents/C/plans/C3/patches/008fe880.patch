@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/8f/global_Destval_008fe880.cpp
++++ b/rebuild/src/compiled/00/8f/global_Destval_008fe880.cpp
+@@ -1,3 +1,5 @@
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #include "rebuild_abi.h"
+ // Leaf: @FableDestVal_008fe880@4
+ 
+@@ -13,10 +15,9 @@
+ struct FableDestMember_008fe880;
+ struct FableDestHost_008fe880;
+ 
+-extern "C" void FABLE_FASTCALL FableMemberDtor_008fe880(FableDestMember_008fe880* m);
+ 
+ extern "C" void FABLE_FASTCALL FableDestVal_008fe880(FableDestHost_008fe880* self)
+ {
+-    FableMemberDtor_008fe880((FableDestMember_008fe880*)((char*)self + 0x24));
++    reinterpret_cast<CCharString*>((FableDestMember_008fe880*)((char*)self + 0x24))->CCharString::~CCharString();
+     ((CAIStateGroupBase*)(self))->CAIStateGroupBase::~CAIStateGroupBase();
+ }
+\ No newline at end of file

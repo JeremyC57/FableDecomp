@@ -1,0 +1,11 @@
+--- a/rebuild/include/engine/CSystemManager.h
++++ b/rebuild/include/engine/CSystemManager.h
+@@ -151,7 +151,7 @@
+ // Ego_r.pdb ?IsApplicationActive@CSystemManager@@QAE_NXZ (0x009A57B0) and ?HasInputFocus@CSystemManager@@QAE_NXZ (0x009A4FB0),
+ // both out of line in retail (reloc_bindings: one binding each).
+  bool IsApplicationActive();
+- bool HasInputFocus();
++ bool IsApplicationInputFocus();                                         // 0x009A4FB0 (FableWin / Ego_r spelling)
+ #endif
+ #ifdef FABLE_RETAIL_CSYSTEMMANAGER_WINPROCEDURE
+ private:

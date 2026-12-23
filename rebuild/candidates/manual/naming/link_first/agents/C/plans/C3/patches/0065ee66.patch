@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp
+@@ -21,12 +21,12 @@
+     virtual void v00();
+     CIntelligentPointerConstThing() {}
+ };
+-struct CVillageTask {
++struct CBaseObject {
+     virtual void v00();
+     void* m_pVillage;                       // +0x04
+-    CVillageTask();                         // 0x0099A380
++    protected: CBaseObject(); public:                         // 0x0099A380
+ };
+-class CVillageTaskPatrol : public CVillageTask { public:
++class CVillageTaskPatrol : public CBaseObject { public:
+     CIntelligentPointer<const CThingTrackNode> PatrolStart; // +0x08 (ctor 0x0065E0F8 out of line)
+     CIntelligentPointerConstThing CreatureAssignedToTask;   // +0x10
+     bool                          TaskLocked;               // +0x18

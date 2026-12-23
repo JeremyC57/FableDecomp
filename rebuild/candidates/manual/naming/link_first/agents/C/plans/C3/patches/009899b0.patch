@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/98/CShaderRenderManager_SetShadowSpotLightFallloffParameters_009899b0.cpp
++++ b/rebuild/src/compiled/00/98/CShaderRenderManager_SetShadowSpotLightFallloffParameters_009899b0.cpp
+@@ -36,7 +36,7 @@
+     IDirect3DDevice9*            D3DDevice;                 // +0x1d4
+ 
+     void SetShadowSpotLightFallloffParameters(const CMatrix3x4& transform,float a,float b,const CRGBFloatColour& colour);
+-    void SetVSMatrixConstantTransposed(long,const CMatrix3x4&,unsigned long); //009887B0
++    private: void SetVSMatrixConstantTransposed(long, const CMatrix3x4&, unsigned long); public: //009887B0
+ 
+     // inline upload of one vector: the four components arrive by value (right-to-left argument
+     // evaluation puts the register expression last, which is what fixes retail's push schedule)
+@@ -52,7 +52,7 @@
+ };
+ 
+ void CShaderRenderManager::SetShadowSpotLightFallloffParameters(const CMatrix3x4& transform,float a,float b,const CRGBFloatColour& colour) {
+-    SetVSMatrixConstantTransposed(ConstantRange(CurrentVSConstantLayout->ShadowedSpotlightFalloffTransform).Offset,transform,3);
++    SetVSMatrixConstantTransposed(ConstantRange(CurrentVSConstantLayout->ShadowedSpotlightFalloffTransform).Offset, transform, 3);
+     SetVertexShaderConstant(ConstantRange(CurrentVSConstantLayout->ShadowedSpotlightAttenuation).Offset,a,b,0.0f,0.0f);
+     SetVertexShaderConstant(ConstantRange(CurrentVSConstantLayout->ShadowedSpotlightColour).Offset,colour.R,colour.G,colour.B,colour.A);
+ }
+\ No newline at end of file

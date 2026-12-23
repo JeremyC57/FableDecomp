@@ -1,0 +1,62 @@
+--- a/rebuild/src/compiled/00/99/CDataInputStream_ReadDateAndTime_00995770.cpp
++++ b/rebuild/src/compiled/00/99/CDataInputStream_ReadDateAndTime_00995770.cpp
+@@ -7,8 +7,9 @@
+ // Shape: seven inlined Read(buffer, size) calls of the landed ReadColour 0x009945E0 family (64-bit position range check,
+ //   intrinsic memcpy, `+=` bookkeeping); each byte/word field is read through an inline value reader into one shared
+ //   frame word and widened into its own unsigned long local; the result is constructed straight into the hidden pointer.
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READDATEANDTIME
++#define FABLE_RETAIL_CDATAINPUTSTREAM
+ #include "fable_compiler.h"
+-#define FABLE_CDATAINPUTSTREAM_FRIEND struct CDataInputStreamReader   // reaches the private CDataInputStream::ReadWithSrcChunkOverflow (0x00993CA0)
+ #include "engine/CDataInputStream.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+@@ -19,39 +20,15 @@
+                  unsigned long second, unsigned long milliseconds);   // 0x009E9A70
+ };
+ 
+-struct CDataInputStreamReader : CDataInputStream {
+-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)
+-    {
+-        __int64 newPosition = (__int64)(StreamPos + size);
+-        if (!IsValidPosition(newPosition))
+-            return;
+-        if (SourceChunkBytesRemaining >= size) {
+-            memcpy(buffer, CurrentSourcePtr, size);
+-            CurrentSourcePtr = (unsigned char*)CurrentSourcePtr + size;
+-            SourceChunkBytesRemaining -= size;
+-            StreamPos += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-    template <class T> FABLE_FORCEINLINE T ReadValue(T*)
+-    {
+-        T value;
+-        Read(&value, sizeof(T));
+-        return value;
+-    }
+-    CDateAndTime ReadDateAndTime();
+-};
+ 
+-CDateAndTime CDataInputStreamReader::ReadDateAndTime()
++CDateAndTime CDataInputStream::ReadDateAndTime()
+ {
+-    long year = ReadValue((long*)0);
+-    unsigned long month = ReadValue((unsigned char*)0);
+-    unsigned long day = ReadValue((unsigned char*)0);
+-    unsigned long hour = ReadValue((unsigned char*)0);
+-    unsigned long minute = ReadValue((unsigned char*)0);
+-    unsigned long second = ReadValue((unsigned short*)0);
+-    unsigned long milliseconds = ReadValue((unsigned short*)0);
++    long year = ReadType<long>();
++    unsigned long month = ReadType<unsigned char>();
++    unsigned long day = ReadType<unsigned char>();
++    unsigned long hour = ReadType<unsigned char>();
++    unsigned long minute = ReadType<unsigned char>();
++    unsigned long second = ReadType<unsigned short>();
++    unsigned long milliseconds = ReadType<unsigned short>();
+     return CDateAndTime(year, month, day, hour, minute, second, milliseconds);
+ }
+\ No newline at end of file

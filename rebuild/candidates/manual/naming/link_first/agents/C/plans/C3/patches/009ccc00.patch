@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/9c/CBankFile_ClearEntries_009ccc00.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_ClearEntries_009ccc00.cpp
+@@ -15,10 +15,10 @@
+     unsigned long size() const { return Finish-Start; }
+     T& operator[](unsigned long i) { return *(Start+i); }
+ };
+-struct CBankSymbolTree {
++class CCharString; namespace std { template <class, class> struct pair; template <class> struct _Select1st; template <class> struct less; template <class> class allocator; template <class, class, class, class, class> class _Rb_tree; template <> class _Rb_tree<class CCharString, struct std::pair<class CCharString const, unsigned long>, struct std::_Select1st<struct std::pair<class CCharString const, unsigned long> >, struct std::less<class CCharString>, class std::allocator<struct std::pair<class CCharString const, unsigned long> > > { public:
+     struct Node { unsigned char Color; unsigned char Pad[3]; Node* Parent; Node* Left; Node* Right; };
+     Node* Head; unsigned long Count; unsigned char Comparator;
+-    CBankSymbolTree& operator=(const CBankSymbolTree&); // 009D3420
++    class std::_Rb_tree<class CCharString, struct std::pair<class CCharString const, unsigned long>, struct std::_Select1st<struct std::pair<class CCharString const, unsigned long> >, struct std::less<class CCharString>, class std::allocator<struct std::pair<class CCharString const, unsigned long> > > & operator=(class std::_Rb_tree<class CCharString, struct std::pair<class CCharString const, unsigned long>, struct std::_Select1st<struct std::pair<class CCharString const, unsigned long> >, struct std::less<class CCharString>, class std::allocator<struct std::pair<class CCharString const, unsigned long> > > const & ); // 009D3420
+     void Erase(Node*); //00579435
+     void Clear() {
+         if (Count) {
+@@ -26,7 +26,7 @@
+             Head->Left=Head; Head->Parent=0; Head->Right=Head; Count=0;
+         }
+     }
+-};
++}; } typedef std::_Rb_tree<class CCharString, struct std::pair<class CCharString const, unsigned long>, struct std::_Select1st<struct std::pair<class CCharString const, unsigned long> >, struct std::less<class CCharString>, class std::allocator<struct std::pair<class CCharString const, unsigned long> > > CBankSymbolTree;
+ struct CBankSymbolPair { unsigned long Key, Value; };
+ struct CBankSymbolVector : CBankArray<CBankSymbolPair> {
+     unsigned char Comparator; bool Dirty;

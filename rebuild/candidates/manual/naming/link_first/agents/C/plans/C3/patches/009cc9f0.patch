@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/9c/CBankFile_PrepareDataForInclusion_009cc9f0.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_PrepareDataForInclusion_009cc9f0.cpp
+@@ -44,7 +44,7 @@
+     CWideString Pathname;                              // +0x18
+     CDiskFileWin32() { Opened = false; }
+     virtual ~CDiskFileWin32() { Close(); }
+-    virtual void Open(const CWideString& pathname, long access, unsigned long flags);   // 0x0099A6A0
++    virtual void Open(const CWideString& pathname, enum FileAccessType access, unsigned long flags);   // 0x0099A6A0
+     virtual void Read(void* buffer, long size, CASuspendableProcess* process);         // 0x0099A960
+     virtual void Close();                                                              // 0x0099A920
+ };
+@@ -100,7 +100,7 @@
+ void CBankFile::PrepareDataForInclusion(long, const CSourcePointer<CCharString>& source, long, CCountedPointer<CBankEntryInfo>, CDataWriter* writer, long)
+ {
+     CDiskFileWin32 file;
+-    file.Open(source->ToWideString(), 1, 4);
++    file.Open(source->ToWideString(), (enum FileAccessType)(1), 4);
+     unsigned long size = file.Length;
+     CByteArray buffer(size);
+     file.Read(buffer.GetData(), size, 0);

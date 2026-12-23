@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/be/CWaterPatchMesh_Render_00beaca0.cpp
++++ b/rebuild/src/compiled/00/be/CWaterPatchMesh_Render_00beaca0.cpp
+@@ -136,7 +136,7 @@
+     void UpdateObjectSpaceLighting(unsigned long flags);
+     void UpdateWorldSpaceLighting();
+     void UpdateLocalisedSphereMapping();
+-    void ResetWorldTransform();
++    public: void ResetWorldTransform(); private:
+     void UpdateCombinedProjectionTransform();
+     void UpdateCameraPos();
+ };

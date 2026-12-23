@@ -1,0 +1,20 @@
+--- a/rebuild/include/engine/CEnginePrimitiveManager2DParticleGroup.h
++++ b/rebuild/include/engine/CEnginePrimitiveManager2DParticleGroup.h
+@@ -29,7 +29,7 @@
+ class CEnginePrimitiveManagerParticleGroup : public CEnginePrimitiveManager {
+ public:
+     CEnginePrimitiveManagerParticleGroup(CArray<CEngineScene*>& scenes); // 0x00BBBF40
+-    virtual ~CEnginePrimitiveManagerParticleGroup();
++    // Implicit destructor (PDB: compiler-generated).
+     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
+     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
+     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
+@@ -39,7 +39,7 @@
+ class CEnginePrimitiveManager2DParticleGroup : public CEnginePrimitiveManagerParticleGroup {
+ public:
+     CEnginePrimitiveManager2DParticleGroup(CArray<CEngineScene*>& scenes) : CEnginePrimitiveManagerParticleGroup(scenes) { }
+-    virtual ~CEnginePrimitiveManager2DParticleGroup();
++    // Implicit destructor (PDB: compiler-generated).
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DPARTICLEGROUP_RENDERPRIMITIVE_DECL
+     // Opt-in (NF323, 2026-11-24, NF320 Q3): declaration only, no layout change: FableWin.pdb
+     // ?RenderPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z,

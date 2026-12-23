@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/9c/CBankFile_EntrySetUpdate_009cc300.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_EntrySetUpdate_009cc300.cpp
+@@ -38,7 +38,7 @@
+     T& operator[](unsigned long index) const { return m_pFirst[index]; }
+ };
+ 
+-struct CBankFile_Retail {        // the retail layout; engine/CBankFile.h (PDB) disagrees with the bytes
++struct CBankFile {        // the retail layout; engine/CBankFile.h (PDB) disagrees with the bytes
+     void*                     __vftable;            // +0x00
+     unsigned long             Size;                 // +0x04 entry count (index 0 is reserved)
+     unsigned char             Symbols[0x0c];        // +0x08 CArray<CCharString>
+@@ -66,7 +66,7 @@
+     bool m_update;                 // +0x14
+ };
+ 
+-bool CBankFile_Retail::EntrySetUpdate(unsigned long index, bool update)
++bool CBankFile::EntrySetUpdate(unsigned long index, bool update)
+ {
+     if (index < (unsigned long)RuntimeData.GetCount() && RuntimeData[index].Valid) {
+         CBankFileEntryUpdateData* data = UpdateData[index];

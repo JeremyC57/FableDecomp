@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/9c/CActiveFile_CActiveFile_009c72b0.cpp
++++ b/rebuild/src/compiled/00/9c/CActiveFile_CActiveFile_009c72b0.cpp
+@@ -88,7 +88,7 @@
+ struct CPendingWrite { unsigned long Offset; void* PBuffer; unsigned long Size; };   // CFileInstaller::CPendingWrite (12 bytes)
+ struct CActiveRead;
+ 
+-struct CActiveFile {
++class CFileInstaller { public: class CActiveFile { public:
+     void*           SrcFileHandle;          // +0x00
+     void*           DstFileHandle;          // +0x04
+     unsigned long   CurrentSrcOffset;       // +0x08
+@@ -110,12 +110,12 @@
+     unsigned long   DecompressDstUsed;      // +0xa8
+     bool            DecompressFinish;       // +0xac
+     CActiveFile(const CActiveFile& other);
+-};
++}; private: public:  };
+ 
+ void list<CPendingWrite>::_M_insert_dispatch(iterator, const_iterator, const_iterator, const __false_type&);   // 0x009C69C0
+ void list<CActiveRead*>::_M_insert_dispatch(iterator, const_iterator, const_iterator, const __false_type&);    // 0x009C6A10
+ 
+-CActiveFile::CActiveFile(const CActiveFile& other)
++CFileInstaller::CActiveFile::CActiveFile(const CFileInstaller::CActiveFile& other)
+     : SrcFileHandle(other.SrcFileHandle), DstFileHandle(other.DstFileHandle), CurrentSrcOffset(other.CurrentSrcOffset),
+       NoBytesRead(other.NoBytesRead), NoBytesWritten(other.NoBytesWritten), InputSize(other.InputSize),
+       OutputSize(other.OutputSize), PFileInfo(other.PFileInfo), MinWriteSize(other.MinWriteSize),

@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutParticles_scalardeletingdestructor_00bdb060.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutParticles_scalardeletingdestructor_00bdb060.cpp
+@@ -1,13 +1,13 @@
+-struct CEngineVSConstantLayoutParticles {
+-    void* vftable;
+-};
+ 
+-void __fastcall CEngineVSConstantLayoutParticles_dtor(CEngineVSConstantLayoutParticles* particles);
++
++
++#define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT
++#include "engine/CVertexShaderConstantLayout.h"
+ void operator delete(void*);
+ 
+-void* __fastcall CEngineVSConstantLayoutParticles_scalar_deleting_destructor(CEngineVSConstantLayoutParticles* particles, int edx_unused, unsigned int flags)
++void* __fastcall CEngineVSConstantLayoutParticles_scalar_deleting_destructor(CVertexShaderConstantLayout* particles, int edx_unused, unsigned int flags)
+ {
+-    CEngineVSConstantLayoutParticles_dtor(particles);
++    particles->CVertexShaderConstantLayout::~CVertexShaderConstantLayout();
+     if (flags & 1)
+         operator delete(particles);
+     return particles;

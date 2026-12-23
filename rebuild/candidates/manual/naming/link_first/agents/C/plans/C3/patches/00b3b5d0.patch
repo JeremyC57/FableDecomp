@@ -1,0 +1,38 @@
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_SetupVertexShaderResource_00b3b5d0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_SetupVertexShaderResource_00b3b5d0.cpp
+@@ -73,13 +73,13 @@
+     void* Data;
+ };
+ void __cdecl operator delete(void*) throw();
+-struct CShaderResourcePointer {
++template <class> class CCountedPointer; template <> class CCountedPointer<class CShaderResource> { public:
+     CShaderResource* Data;
+     CCPPointerInfoNative* Info;
+-    CShaderResourcePointer() : Data(0), Info(0) { }
+-    CShaderResourcePointer(const CShaderResourcePointer& other)
++    CCountedPointer() : Data(0), Info(0) { }
++    CCountedPointer(const CCountedPointer& other)
+         : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    FABLE_FORCEINLINE ~CShaderResourcePointer() { Release(); }
++    FABLE_FORCEINLINE ~CCountedPointer() { Release(); }
+     FABLE_FORCEINLINE void Release() {
+         if (Info) {
+             --Info->RefCount;
+@@ -89,7 +89,7 @@
+             }
+         }
+     }
+-    FABLE_FORCEINLINE CShaderResourcePointer& operator=(const CShaderResourcePointer& other) {
++    FABLE_FORCEINLINE CCountedPointer& operator=(const CCountedPointer& other) {
+         CCPPointerInfoNative* info = other.Info;
+         CShaderResource* data = other.Data;
+         if (Info != info) {
+@@ -100,7 +100,7 @@
+         }
+         return *this;
+     }
+-};
++}; typedef CCountedPointer<class CShaderResource> CShaderResourcePointer;
+ class CShaderRenderManager { public:
+     CShaderResourcePointer CreateResource();
+ };

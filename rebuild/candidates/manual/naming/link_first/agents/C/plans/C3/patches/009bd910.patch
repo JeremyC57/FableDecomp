@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/9b/CMovieSubtitles_Play_009bd910.cpp
++++ b/rebuild/src/compiled/00/9b/CMovieSubtitles_Play_009bd910.cpp
+@@ -101,7 +101,7 @@
+     _List_node* _M_prev;
+     T           _M_data;
+ };
+-template <class T> class list {
++template <class _Tp> class allocator; template <class T, class _Alloc = allocator<T> > class list {
+ public:
+     _List_node<T>* _M_node;
+     unsigned int size() const

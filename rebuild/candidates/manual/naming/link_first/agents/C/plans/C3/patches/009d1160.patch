@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/9d/CBankFile_OpenFileReadWrite_009d1160.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFile_OpenFileReadWrite_009d1160.cpp
+@@ -33,7 +33,7 @@
+     bool        Opened;                            // +0x14
+     CWideString Pathname;                          // +0x18
+     CDiskFileWin32() { Opened = false; }
+-    virtual void Open(const CWideString& pathname, long access, unsigned long flags);   // slot 1 (+0x04)
++    virtual void Open(const CWideString& pathname, enum FileAccessType access, unsigned long flags);   // slot 1 (+0x04)
+     virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+     virtual long GetLength();                      // slot 9 (+0x24)
+ };
+@@ -76,10 +76,10 @@
+     Filename = filename;
+     BankFile.Reset(new CDiskFileWin32);
+     if (!(flags & 1) && CAFile::PathExists(Filename)) {
+-        BankFile->Open(Filename, 1, 4);
++        BankFile->Open(Filename, (enum FileAccessType)(1), 4);
+         Solid = false;
+     } else {
+-        BankFile->Open(Filename, 4, 4);
++        BankFile->Open(Filename, (enum FileAccessType)(4), 4);
+         WrittenToFile = true;
+         Solid = true;
+     }

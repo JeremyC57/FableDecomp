@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/aa/CSoundEmitterLHCActiveSound_scalardeletingdestructor_00aac7f0.cpp
++++ b/rebuild/src/compiled/00/aa/CSoundEmitterLHCActiveSound_scalardeletingdestructor_00aac7f0.cpp
+@@ -1,13 +1,6 @@
+-#pragma optimize("t", on)
+-class CCharString { public:
+-    ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+-};
+-extern void __fastcall CActiveSound_Destruct(void* sound);
+-void* __fastcall CActiveSound_CompositeScalarDeletingDestructor(void* sound, int, unsigned int flags)
+-{
+-    ((CCharString*)(static_cast<unsigned char*>(sound) + 28))->~CCharString();
+-    CActiveSound_Destruct(sound);
+-    if (flags & 1)
+-        operator delete(sound);
+-    return sound;
+-}
+\ No newline at end of file
++// CSoundEmitterLH::CActiveSound::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: calls the base destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCActiveSound@CSoundEmitterLH@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AAC7F0, 40 bytes, thiscall `ret 4`; slot 0 of the class table 0x0129E67C (RTTI).
++// Naming (kit <KIT>): PDB -; was ?CActiveSound_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// TU: VC7.1 emits it beside the class table, in a file whose code stores that table: the constructor row 0x00AAB910, included below (Option S).
++#include "../src/compiled/00/aa/CSoundEmitterLHCActiveSound_CActiveSound_00aab910.cpp"

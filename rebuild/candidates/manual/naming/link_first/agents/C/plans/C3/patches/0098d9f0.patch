@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/98/CNamedShaderTable_CNamedShaderTable_0098d9f0.cpp
++++ b/rebuild/src/compiled/00/98/CNamedShaderTable_CNamedShaderTable_0098d9f0.cpp
+@@ -66,11 +66,11 @@
+ };
+ }
+ 
+-struct CNamedShaderTable {
++template <class> class CIndexedArray; template <> class CIndexedArray<class CCharString> { public:
+     std::vector<CCharString> m_names;                     // +0x00
+     CRbTree_0098d9f0  m_index;                     // +0x0c
+-    ~CNamedShaderTable();
+-};
++    ~CIndexedArray();
++}; typedef CIndexedArray<class CCharString> CNamedShaderTable;
+ 
+ CNamedShaderTable::~CNamedShaderTable()
+ {

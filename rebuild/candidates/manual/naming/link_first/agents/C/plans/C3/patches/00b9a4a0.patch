@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_RenderPrimitive_00b9a4a0.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_RenderPrimitive_00b9a4a0.cpp
+@@ -16,6 +16,7 @@
+ //   straight from the member, the same home is a dword-aligned node and lands at [esp+18h] (frame-packer trace, chunk 3013 NOTES.md).
+ // Leaf: ?RenderPrimitive@CEnginePrimitiveManagerRepeatedStaticMeshes@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+ // Naming (kit P2_NEI_1, 2026-12-18): 0x01436E74 binds ?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A (was the descriptive g_pEngineSubPrimitiveRenderer) -- the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30), the spelling of the definer CEngine::Initialise 0x00B26360.
++#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED

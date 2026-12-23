@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/65/CVillageTaskBase_scalardeletingdestructor_006582df.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskBase_scalardeletingdestructor_006582df.cpp
+@@ -1,17 +1,6 @@
+-// Leaf: ?CVillageTaskBase_scalar_deleting_destructor@@YIPAXPAVCVillageTaskBase@@HI@Z
+-#pragma optimize("s", on)
+-class CVillageTaskBase
+-{ public:
+-    void* vftable;
+-};
+-extern void* const g_CVillageTaskBase_vftable;
+-extern void __fastcall CVillageTaskBase_Destruct(void* task);
+-void operator delete(void*);
+-void* __fastcall CVillageTaskBase_scalar_deleting_destructor(CVillageTaskBase* task, int, unsigned int flags)
+-{
+-    task->vftable = (void*)&g_CVillageTaskBase_vftable;
+-    CVillageTaskBase_Destruct(task);
+-    if (flags & 1)
+-        operator delete(task);
+-    return task;
+-}
+\ No newline at end of file
++// CVillageTaskBase::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: calls the base destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCVillageTaskBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006582DF, 34 bytes, thiscall `ret 4`; slot 0 of the class table 0x0125A830 (RTTI).
++// Naming (kit <KIT>): PDB egor+fablewin; was -.
++// TU: VC7.1 emits it beside the class table, in a file whose code stores that table: the constructor row 0x00658301, included below (Option S).
++#include "../src/compiled/00/65/CVillageTaskBase_CVillageTaskBase_00658301.cpp"

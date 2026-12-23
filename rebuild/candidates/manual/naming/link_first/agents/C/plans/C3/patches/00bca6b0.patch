@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_RenderPrimitive_00bca6b0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_RenderPrimitive_00bca6b0.cpp
+@@ -1,6 +1,8 @@
+ // CEnginePrimitiveManagerSpriteTrails::RenderPrimitive(CEngineInternalPrimitiveBase&,EEngineRenderLayer,CEngineSubPrimitiveChain&) -- queue an enabled nonempty sprite trail.
+ // Retail: 0x00bca6b0,188 bytes,thiscall.
+ // Leaf: ?RenderPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
++#define FABLE_RETAIL_CENGINESUBPRIMITIVESPRITETRAIL_IMPLICIT_DTOR
++#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_CVERTEXSHADER

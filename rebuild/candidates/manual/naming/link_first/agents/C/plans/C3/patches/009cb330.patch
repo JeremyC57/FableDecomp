@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/9c/NGameTextCTextEntry_scalardeletingdestructor_009cb330.cpp
++++ b/rebuild/src/compiled/00/9c/NGameTextCTextEntry_scalardeletingdestructor_009cb330.cpp
+@@ -1,13 +1,13 @@
+-struct CTextEntry {
+-    void* vftable;
+-};
++namespace NGameText { struct CTextEntry {
++    virtual ~CTextEntry();
++}; } using NGameText::CTextEntry;
+ 
+-void __fastcall CTextEntry_dtor(CTextEntry* entry);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CTextEntry_scalar_deleting_destructor(CTextEntry* entry, int edx_unused, unsigned int flags)
+ {
+-    CTextEntry_dtor(entry);
++    entry->CTextEntry::~CTextEntry();
+     if (flags & 1)
+         operator delete(entry);
+     return entry;

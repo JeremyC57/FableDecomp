@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01229f90_01229f90.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01229f90_01229f90.cpp
+@@ -1,10 +1,12 @@
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ struct AutoTinyThunkTarget
+ // Leaf: ?GlobalMethodTailThunk_01229f90@@YIXXZ
+ {
+-    void Invoke_0099b510();
++    
+ };
+ extern AutoTinyThunkTarget g_AutoTinyThunkObject_013baf38;
+ void __fastcall GlobalMethodTailThunk_01229f90()
+ {
+-    g_AutoTinyThunkObject_013baf38.Invoke_0099b510();
++    reinterpret_cast<CWideString*>(&g_AutoTinyThunkObject_013baf38)->CWideString::~CWideString();
+ }
+\ No newline at end of file

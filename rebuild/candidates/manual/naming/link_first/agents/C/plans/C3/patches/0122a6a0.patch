@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a6a0_0122a6a0.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a6a0_0122a6a0.cpp
+@@ -1,10 +1,8 @@
+-struct AutoTinyThunkTarget
+-// Leaf: ?GlobalMethodTailThunk_0122a6a0@@YIXXZ
+-{
+-    void Invoke_009a7b70();
+-};
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013ca79c;
++
++#define FABLE_RETAIL_CBANKFILEMANAGER_LIFETIME
++#include "engine/CBankFileManager.h"
++extern CBankFileManager g_AutoTinyThunkObject_013ca79c;
+ void __fastcall GlobalMethodTailThunk_0122a6a0()
+ {
+-    g_AutoTinyThunkObject_013ca79c.Invoke_009a7b70();
++    g_AutoTinyThunkObject_013ca79c.CBankFileManager::~CBankFileManager();
+ }
+\ No newline at end of file

@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/9b/global_FinalInsertionSortSElement24009b91f0_009b91f0.cpp
++++ b/rebuild/src/compiled/00/9b/global_FinalInsertionSortSElement24009b91f0_009b91f0.cpp
+@@ -10,18 +10,19 @@
+ // ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
+ // (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
+ // is propagated; the body is SGI's. One of 25 bodies of this shape.
+-struct SElement24 {
++class CDefinitionManager { public: class CDefClassInfo; }; namespace std { template <class, class> struct pair; template <> struct pair<unsigned long, class CDefinitionManager::CDefClassInfo> {
+     unsigned char _body[0x18];
+-};
++}; } typedef std::pair<unsigned long, class CDefinitionManager::CDefClassInfo> SElement24;
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
++template <class, class> class CKeyPairCompareLess; template <> class CKeyPairCompareLess<unsigned long, class CDefinitionManager::CDefClassInfo> { public:                        // 4-byte comparison functor passed by value
+     void* m_context;
+-};
++}; typedef CKeyPairCompareLess<unsigned long, class CDefinitionManager::CDefClassInfo> SCompare;
+ 
+ void __fastcall InsertionSort_009b8f70(SElement24* first, SElement24* last, SCompare comp);   // 0x009B8F70
+ void __fastcall UnguardedInsertionSortAux_009b80c0(SElement24* first, SElement24* last, SElement24* valueType, SCompare comp);   // 0x009B80C0
+ 
+-void __fastcall FinalInsertionSort_SElement24_009b91f0(SElement24* first, SElement24* last, SCompare comp)
++ namespace std {  template <class _A0, class _A1> void __fastcall __final_insertion_sort(_A0, _A0, _A1); }
++template <> void __fastcall std::__final_insertion_sort<struct std::pair<unsigned long, class CDefinitionManager::CDefClassInfo> *, class CKeyPairCompareLess<unsigned long, class CDefinitionManager::CDefClassInfo> >(struct std::pair<unsigned long, class CDefinitionManager::CDefClassInfo> * first, struct std::pair<unsigned long, class CDefinitionManager::CDefClassInfo> * last, class CKeyPairCompareLess<unsigned long, class CDefinitionManager::CDefClassInfo> comp)
+ {
+     if (last - first > 16) {
+         InsertionSort_009b8f70(first, first + 16, comp);

@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/45/CEnvironmentDef_scalardeletingdestructor_00455c1d.cpp
++++ b/rebuild/src/compiled/00/45/CEnvironmentDef_scalardeletingdestructor_00455c1d.cpp
+@@ -1,5 +1,7 @@
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #pragma optimize("s",on)
+-struct CSubObj { ~CSubObj(); };
++struct CSubObj {  };
+ class CEnvironmentDef { public:
+     char pad[0x3c];
+     CSubObj sub;
+@@ -9,7 +11,7 @@
+ 
+ void * CEnvironmentDef::scalar_deleting_destructor(unsigned int flags)
+ {
+-    this->sub.~CSubObj();
++    reinterpret_cast<CCharString*>(&this->sub)->CCharString::~CCharString();
+     this->~CEnvironmentDef();
+     if (flags & 1)
+         ::operator delete(this);

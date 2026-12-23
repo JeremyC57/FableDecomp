@@ -1,0 +1,11 @@
+--- a/rebuild/include/engine/NTCScriptedControl_CActionDropGenericBox.h
++++ b/rebuild/include/engine/NTCScriptedControl_CActionDropGenericBox.h
+@@ -14,7 +14,7 @@
+ class CActionDropGenericBox : public CTCScriptedControl::CActionBase {
+ public:
+     CActionDropGenericBox();                                             // 0x009036A0
+-    virtual ~CActionDropGenericBox();
++    // Implicit destructor (PDB: compiler-generated).
+     virtual void Update();                                               //  1 0x00715560
+     virtual CCharString GetActionName() const;                           //  4 0x009036D0
+ private:

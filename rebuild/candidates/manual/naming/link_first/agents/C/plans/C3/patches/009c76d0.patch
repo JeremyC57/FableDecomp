@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/9c/CArraySStringPair8_DeallocateMemory_009c76d0.cpp
++++ b/rebuild/src/compiled/00/9c/CArraySStringPair8_DeallocateMemory_009c76d0.cpp
+@@ -16,14 +16,14 @@
+ extern "C" void __cdecl free(void* p);                                           // 0x00BFEA14
+ 
+ class CCharString { public: void* PStringData; };
+-struct SStringPair8 {
++class CFileInstaller { public: class CBufferChunk { public:
+     CCharString first;
+     long second;
+-};
++}; };
+ 
+-struct SAllocator { SAllocator() { } };
++namespace std { struct __false_type { __false_type() { } }; } using std::__false_type;
+ 
+-void __fastcall DestroyRange(SStringPair8* f, SStringPair8* l, const SAllocator& al);   // 0x009C6D60
++namespace std { template <class _A0> void __fastcall __destroy_aux(_A0, _A0, struct std::__false_type const &); }   // 0x009C6D60
+ 
+ template<class T> class CArray { public:
+     T* first; T* last; T* end_of_storage;
+@@ -34,14 +34,14 @@
+ 
+ template<class P> P Exchange(P& slot, P value) { P old = slot; slot = value; return old; }
+ 
+-template<> void CArray<SStringPair8>::DeallocateMemory()
++template<> void CArray<CFileInstaller::CBufferChunk>::DeallocateMemory()
+ {
+     if (capacity() > 0) {
+         Erase(first, last);
+-        SStringPair8* p = Exchange(first, (SStringPair8*)0);
+-        SStringPair8* l = Exchange(last, (SStringPair8*)0);
++        CFileInstaller::CBufferChunk* p = Exchange(first, (CFileInstaller::CBufferChunk*)0);
++        CFileInstaller::CBufferChunk* l = Exchange(last, (CFileInstaller::CBufferChunk*)0);
+         end_of_storage = 0;
+-        DestroyRange(p, l, SAllocator());
++        std::__destroy_aux<class CFileInstaller::CBufferChunk * >(p, l, __false_type());
+         if (p)
+             free(p);
+     }

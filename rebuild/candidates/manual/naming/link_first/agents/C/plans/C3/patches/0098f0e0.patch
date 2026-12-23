@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/98/global_GlobalMethodTailThunk0098f0e0_0098f0e0.cpp
++++ b/rebuild/src/compiled/00/98/global_GlobalMethodTailThunk0098f0e0_0098f0e0.cpp
+@@ -1,10 +1,11 @@
+-struct AutoTinyThunkTarget
+-// Leaf: ?GlobalMethodTailThunk_0098f0e0@@YIXXZ
++
++enum EThreadedFilePriority;
++class CThreadedFileManager { public: void SetObjectPriority(unsigned long uid, EThreadedFilePriority priority); };
++class CThreadedFile { public: void SetObjectPriority(unsigned long uid, EThreadedFilePriority priority);
++private:
++    static CThreadedFileManager Manager;    // 0x013BC870 (Ego_d.pdb ?Manager@CThreadedFile@@0VCThreadedFileManager@@A)
++};
++void CThreadedFile::SetObjectPriority(unsigned long uid, EThreadedFilePriority priority)
+ {
+-    void Invoke_0098eff0();
+-};
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013bc870;
+-void __fastcall GlobalMethodTailThunk_0098f0e0()
+-{
+-    g_AutoTinyThunkObject_013bc870.Invoke_0098eff0();
+-}
+\ No newline at end of file
++    Manager.SetObjectPriority(uid, priority);
++}

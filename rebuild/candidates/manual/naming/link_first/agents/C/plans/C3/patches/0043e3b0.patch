@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043e3b0.cpp
++++ b/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043e3b0.cpp
+@@ -5,10 +5,12 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CCharString on this, as 26 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_0099eae0(); void* ScalarDeletingDestructor_0043e3b0(unsigned flags); };
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++struct T {  void* ScalarDeletingDestructor_0043e3b0(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_0043e3b0(unsigned flags) {
+-    this->Dtor_0099eae0();
++    reinterpret_cast<CCharString*>(this)->CCharString::~CCharString();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file

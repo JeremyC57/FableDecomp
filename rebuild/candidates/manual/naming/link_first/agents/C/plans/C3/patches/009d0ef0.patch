@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/9d/CBankFile_FindEmptyBlockOffset_009d0ef0.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFile_FindEmptyBlockOffset_009d0ef0.cpp
+@@ -29,7 +29,7 @@
+ 
+ #include "engine/CArray.h"
+ 
+-struct CBankFile_Retail {        // the retail layout; engine/CBankFile.h (PDB) disagrees with the bytes
++struct CBankFile {        // the retail layout; engine/CBankFile.h (PDB) disagrees with the bytes
+     void*                     __vftable;            // +0x00
+     unsigned long             Size;                 // +0x04 entry count (index 0 is reserved)
+     unsigned char             Symbols[0x0c];        // +0x08 CArray<CCharString>
+@@ -72,13 +72,13 @@
+         return RuntimeData[index].DataOffset;
+     }
+     unsigned long AlignOffset(unsigned long value) const { return (value + Alignment - 1) / Alignment * Alignment; }
+-    void UpdateBlockOrder();                        // 0x009D0630
+-    unsigned long FindEmptyBlockOffset(unsigned long size);
++    private: void InitBlockOrder(); public:                        // 0x009D0630
++    private: unsigned long FindEmptyBlockOffset(unsigned long size); public:
+ };
+ 
+-unsigned long CBankFile_Retail::FindEmptyBlockOffset(unsigned long size)
++unsigned long CBankFile::FindEmptyBlockOffset(unsigned long size)
+ {
+-    UpdateBlockOrder();
++    InitBlockOrder();
+     unsigned long offset = AlignOffset(HeaderSize);
+     for (unsigned long* it = BlockOrder.begin(); it != BlockOrder.end(); ++it) {
+         unsigned long entry = *it;

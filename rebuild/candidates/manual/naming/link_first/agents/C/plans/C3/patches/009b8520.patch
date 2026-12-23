@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/9b/global_SortSElement8009b8520_009b8520.cpp
++++ b/rebuild/src/compiled/00/9b/global_SortSElement8009b8520_009b8520.cpp
+@@ -11,13 +11,13 @@
+ // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+ // propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
+ #include "fable_compiler.h"
+-struct SElement8 {
++namespace std { template <class, class> struct pair; template <> struct pair<unsigned long, long> {
+     unsigned char _body[0x8];
+-};
++}; } typedef std::pair<unsigned long, long> SElement8;
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
++template <class, class> class CKeyPairCompareLess; template <> class CKeyPairCompareLess<unsigned long, long> { public:                        // 4-byte comparison functor passed by value
+     void* m_context;
+-};
++}; typedef CKeyPairCompareLess<unsigned long, long> SCompare;
+ 
+ template<class Size> inline Size Lg(Size n)
+ {
+@@ -39,7 +39,8 @@
+     else
+         InsertionSort_009b69a0(first, last, comp);
+ }
+-void __fastcall Sort_SElement8_009b8520(SElement8* first, SElement8* last, SCompare comp)
++ namespace std {  template <class _A0, class _A1> void __fastcall sort(_A0, _A0, _A1); }
++template <> void __fastcall std::sort<struct std::pair<unsigned long, long> *, class CKeyPairCompareLess<unsigned long, long> >(struct std::pair<unsigned long, long> * first, struct std::pair<unsigned long, long> * last, class CKeyPairCompareLess<unsigned long, long> comp)
+ {
+     if (first != last) {
+         IntrosortLoop_009b7ed0(first, last, (SElement8*)0, Lg(last - first) * 2, comp);

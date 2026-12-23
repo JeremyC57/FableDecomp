@@ -1,0 +1,4 @@
+no	question	proposal	entries
+1	wchar_t spelling: both PDBs write PB_W / _W, 63 landed own names write PBG / G and 2 write PB_W (0x009A14E0 is one). Which stands?	Keep each landed name as it is now; settle all 65 in one later kit. Entry 333 then changes only its caller 0x009A4E40 to PB_W.	333
+2	Both PDBs flag ~CRandomAcceleration and ~CActionDoCreatureAction as written by the programmer, but retail 0x00B0F3A0 and 0x007190F0 store no vtable of their own, as compiler-made destructors do. May the implicit form be used for these two?	Yes: retail decides, note the contradiction in both rows.	135,163
+3	With ~CActionBase, ~CActionDropGenericBox, ~CActionTurnToFacePosition and ~CAFile left to the compiler, objects carry an unused 5-byte copy of them that has no retail address. May the stand-in bindings and fold lines at 0x0099A300 be dropped with the edit?	Yes, under the implicit destructor rule (CX1_DEFDTOR_1), in one kit with B's row 0x0099A300.	119,120,121,122

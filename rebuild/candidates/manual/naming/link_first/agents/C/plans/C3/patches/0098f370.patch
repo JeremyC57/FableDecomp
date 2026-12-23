@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/98/global_GlobalMethodTailThunk0098f370_0098f370.cpp
++++ b/rebuild/src/compiled/00/98/global_GlobalMethodTailThunk0098f370_0098f370.cpp
+@@ -1,10 +1,11 @@
+-struct AutoTinyThunkTarget
+-// Leaf: ?GlobalMethodTailThunk_0098f370@@YIXXZ
++
++enum EThreadedFilePriority;
++class CThreadedFileManager { public: void WaitForObjectToFinish(unsigned long uid); };
++class CThreadedFile { public: void WaitForObjectToFinish(unsigned long uid);
++private:
++    static CThreadedFileManager Manager;    // 0x013BC870 (Ego_d.pdb ?Manager@CThreadedFile@@0VCThreadedFileManager@@A)
++};
++void CThreadedFile::WaitForObjectToFinish(unsigned long uid)
+ {
+-    void Invoke_0098f1e0();
+-};
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013bc870;
+-void __fastcall GlobalMethodTailThunk_0098f370()
+-{
+-    g_AutoTinyThunkObject_013bc870.Invoke_0098f1e0();
+-}
+\ No newline at end of file
++    Manager.WaitForObjectToFinish(uid);
++}

@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00564890.cpp
++++ b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00564890.cpp
+@@ -1,8 +1,10 @@
+ // std::pair _Dest_val: release the second member, then tail-call the first
+ // Leaf: ?Destroy@Pair@@QAEXXZ
+ // (this+0x0 and this+0x8). __fastcall this=ecx. pack(1) pins the offsets.
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ #pragma pack(push,1)
+-struct Part { void Release_0099b510(); };
++struct Part {  };
+ struct Pair {
+     Part first;
+     char pad[0x7];
+@@ -11,6 +13,6 @@
+ };
+ #pragma pack(pop)
+ void Pair::Destroy() {
+-    this->second.Release_0099b510();
+-    this->first.Release_0099b510();
++    reinterpret_cast<CWideString*>(&this->second)->CWideString::~CWideString();
++    reinterpret_cast<CWideString*>(&this->first)->CWideString::~CWideString();
+ }
+\ No newline at end of file

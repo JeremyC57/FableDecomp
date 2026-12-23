@@ -1,0 +1,10 @@
+--- a/rebuild/tests/00/40/global_GFInitialise_004022b0_test.cpp
++++ b/rebuild/tests/00/40/global_GFInitialise_004022b0_test.cpp
+@@ -68,7 +68,6 @@
+ CVertexShaderConstantLayout::~CVertexShaderConstantLayout() { }
+ void CSimpleMemoryPool::ClearMemoryBlocks() { }
+ unsigned long CPixelShader::CountReferences() { return 0; }
+-CCharString CPixelShader::GetDebugName() const { return CCharString(); }
+ CCharString CShaderBase::GetDebugName() const { return CCharString(); }
+ CCharString::~CCharString() { }
+ CShaderRenderManager::CShaderRenderManager() : LightPool(0, 0) { }

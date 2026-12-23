@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/99/CCharString_SetChar_0099f390.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_SetChar_0099f390.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?CCharString_SetChar@@YIXPAVCCharString@@HJD@Z
+ struct CharStringData { char* buffer; };  // *data == buffer base pointer
+ 
+-class CCharString { public:
++class CCharString { public: void SetChar(long, char); private: public:
+     CharStringData* data;  // [this+0] : 0 means empty
+ };
+ 
+@@ -10,8 +10,8 @@
+ extern "C" void __fastcall CCharString_Detach(CCharString* self);
+ 
+ // self in ecx, dummy in edx (unused), index+ch on stack -> matches thiscall stack layout, ret 8
+-void __fastcall CCharString_SetChar(CCharString* self, int /*edx*/, long index, char ch)
+-{
++void CCharString::SetChar(long index, char ch)
++{ CCharString* self = this;
+     if (self->data != 0) {
+         CCharString_Detach(self);
+         char* base = *(char**)self->data;   // ecx = *(*this)

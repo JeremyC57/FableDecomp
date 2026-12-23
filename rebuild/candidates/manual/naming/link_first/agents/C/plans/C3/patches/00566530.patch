@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530.cpp
++++ b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530.cpp
+@@ -4,14 +4,13 @@
+ // Retail 0x00566530. Destroys a pair<CWideString, CSymbolInfo> in place.
+ //   [esi+0xc] dtor 0x99eae0 ; [esi+8] dtor 0x99b510 (CWideString) ; [esi+0] dtor 0x99b510 (tail)
+ 
+-class CWideString { public:            // dtor 0x99b510 ; 4 bytes
+-    unsigned short* m_pData;
+-    ~CWideString();
+-};
+ 
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ struct CSymOther {              // dtor 0x99eae0
+     int a;
+-    ~CSymOther();
++    
+ };
+ 
+ // Flattened pair layout: first @+0, pad @+4, second.m_name @+8, second.m_x @+0xc.
+@@ -25,7 +24,7 @@
+ // ecx = pair pointer. Reverse-order member destruction, as std::pair would emit.
+ void __fastcall _Dest_val_CSymbolInfo___SymPair(SymPair* p)
+ {
+-    p->sec_x.~CSymOther();      // +0xc  -> 0x99eae0
++    reinterpret_cast<CCharString*>(&p->sec_x)->CCharString::~CCharString();      // +0xc  -> 0x99eae0
+     p->sec_name.~CWideString(); // +8    -> 0x99b510
+     p->first.~CWideString();    // +0    -> 0x99b510 (tail)
+ }
+\ No newline at end of file

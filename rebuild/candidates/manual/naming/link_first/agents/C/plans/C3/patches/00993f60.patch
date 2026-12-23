@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/99/CDataOutputStream_WritePixelFormat_00993f60.cpp
++++ b/rebuild/src/compiled/00/99/CDataOutputStream_WritePixelFormat_00993f60.cpp
+@@ -23,12 +23,12 @@
+     virtual void WriteBytes(const void* data, long byteCount);     // slot 4 (+0x10)
+ };
+ 
+-struct CDataOutputStream_Methods {
+-    void WritePixelFormat(CPixelFormat_Calls* format);
++struct CDataOutputStream {
++    void WritePixelFormat(class CPixelFormat const & format);
+ };
+ 
+-void CDataOutputStream_Methods::WritePixelFormat(CPixelFormat_Calls* format)
+-{
++void CDataOutputStream::WritePixelFormat(class CPixelFormat const & format_)
++{ struct CPixelFormat_Calls * format = (struct CPixelFormat_Calls *)&format_;
+     CPixelFormatInit init = format->GetInit();
+     reinterpret_cast<CDataOutputStreamVirtuals*>(this)->WriteBytes(&init, 6);
+ }
+\ No newline at end of file

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_SaveBinary_006f92a0.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_SaveBinary_006f92a0.cpp
+@@ -20,7 +20,6 @@
+ #define FABLE_RETAIL_CSMALLVECTOR_CONST_ACCESS
+ #define FABLE_RETAIL_CDISKFILEWIN32
+ #define FABLE_RETAIL_CAFILE
+-#define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM

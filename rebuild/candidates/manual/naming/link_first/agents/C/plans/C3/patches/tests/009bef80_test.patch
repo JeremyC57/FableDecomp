@@ -1,0 +1,10 @@
+--- a/rebuild/tests/00/9b/CDisplayManager_SetViewportInteger_009bef80_test.cpp
++++ b/rebuild/tests/00/9b/CDisplayManager_SetViewportInteger_009bef80_test.cpp
+@@ -261,7 +261,6 @@
+ CDisplayManager::~CDisplayManager() {}
+ CPixelShader::CPixelShader() {}
+ unsigned long CPixelShader::CountReferences() { return 0; }
+-CCharString CPixelShader::GetDebugName() const { return CCharString(); }
+ CCharString CShaderBase::GetDebugName() const { return CCharString(); }
+ CSimpleMemoryPool::CSimpleMemoryPool(unsigned long,unsigned long) {}
+ void CSimpleMemoryPool::ClearMemoryBlocks() {}

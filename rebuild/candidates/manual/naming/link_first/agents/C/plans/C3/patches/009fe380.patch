@@ -1,0 +1,13 @@
+--- a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe380.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe380.cpp
+@@ -14,8 +14,8 @@
+ class CGraphicFrameData { public:unsigned long Sizeof() const;}; //009fcbf0
+ extern void* g_FrameDataVtable[]; //0129c89c CGraphicInfoFrame::CFrameData
+ extern void* g_ManagedTextureVtable[]; //0129c880 CManagedTexture
+-struct CBaseNative {void* Vtable;CBaseNative();}; //0099a2d0
+-class CManagedTexture : public CBaseNative { public:
++struct CBaseClass {void* Vtable;CBaseClass();}; //0099a2d0
++class CManagedTexture : public CBaseClass { public:
+  void* Data;
+  CManagedTexture(){Vtable=g_ManagedTextureVtable;Data=0;}
+  unsigned long Sizeof() const; //00a69e60

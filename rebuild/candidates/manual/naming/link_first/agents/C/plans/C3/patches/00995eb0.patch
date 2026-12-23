@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/99/CDataOutputStream_Write_00995eb0.cpp
++++ b/rebuild/src/compiled/00/99/CDataOutputStream_Write_00995eb0.cpp
+@@ -13,7 +13,7 @@
+     const void* GetData() const { return GetCount() != 0 ? (const void*)m_pFirst : (const void*)this; }
+ };
+ 
+-struct CByteBlock {
++class CMemoryDataOutputStream { public:
+     long              m_type;                  // +0x00
+     long              m_id;                    // +0x04
+     CRetailByteVector m_bytes;                 // +0x08
+@@ -26,10 +26,10 @@
+     virtual void v03();
+     virtual void Write(const void* data, long length);   // slot 4
+     void* NewLine_PStringData;                 // +0x04
+-    void Write(const CByteBlock& block);
++    void Write(const CMemoryDataOutputStream& block);
+ };
+ 
+-void CDataOutputStream::Write(const CByteBlock& block)
++void CDataOutputStream::Write(const CMemoryDataOutputStream& block)
+ {
+     Write(block.m_bytes.GetData(), block.m_bytes.GetCount());
+ }
+\ No newline at end of file

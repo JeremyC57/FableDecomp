@@ -1,0 +1,14 @@
+--- a/rebuild/tests/00/b4/CEngineMap_PeekHasWater_00b412a0_test.cpp
++++ b/rebuild/tests/00/b4/CEngineMap_PeekHasWater_00b412a0_test.cpp
+@@ -108,11 +108,9 @@
+ CCharString CShaderBase::GetDebugName() const { return CCharString(); }
+ CVertexShader::CVertexShader() : Data(0) {}
+ CVertexShaderData::~CVertexShaderData() {}
+-CCharString CVertexShader::GetDebugName() const { return CCharString(); }
+ unsigned long CVertexShader::CountReferences() { return 0; }
+ CPixelShader::CPixelShader() : Data(0) {}
+ CPixelShaderData::~CPixelShaderData() {}
+-CCharString CPixelShader::GetDebugName() const { return CCharString(); }
+ unsigned long CPixelShader::CountReferences() { return 0; }
+ CLandscapeTesselatorBase::CLandscapeTesselatorBase() : Data(0) {}
+ unsigned long CMovableResource::Verify() const { return 0; }

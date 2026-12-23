@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/9d/CBankFile_OpenFileReadOnly_009d1090.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFile_OpenFileReadOnly_009d1090.cpp
+@@ -36,7 +36,7 @@
+     bool        Opened;                            // +0x14
+     CWideString Pathname;                          // +0x18
+     CDiskFileWin32() { Opened = false; }
+-    virtual void Open(const CWideString& pathname, long access, unsigned long flags);   // slot 1 (+0x04)
++    virtual void Open(const CWideString& pathname, enum FileAccessType access, unsigned long flags);   // slot 1 (+0x04)
+ };
+ #include "engine/CCountedPointer.h"
+ 
+@@ -77,7 +77,7 @@
+     if (!CAFile::PathExists(filename))
+         return false;
+     BankFile.Reset(new CDiskFileWin32);
+-    BankFile->Open(filename, 1, 4);
++    BankFile->Open(filename, (enum FileAccessType)(1), 4);
+     Filename = filename;
+     if (!ReadFileInformation(!(flags & 2))) {
+         ((CBankFile*)this)->CloseEntries();

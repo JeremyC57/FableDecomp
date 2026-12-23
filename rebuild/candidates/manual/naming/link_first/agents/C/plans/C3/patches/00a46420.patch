@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/a4/C3DSkeletalMorphParameter_scalardeletingdestructor_00a46420.cpp
++++ b/rebuild/src/compiled/00/a4/C3DSkeletalMorphParameter_scalardeletingdestructor_00a46420.cpp
+@@ -1,11 +1,6 @@
+-#pragma optimize("t", on)
+-extern void __fastcall DestructMember_00a45d20(void* member);
+-extern void __fastcall C3DSkeletalMorphParameter_Destruct(void* parameter);
+-void* __fastcall C3DSkeletalMorphParameter_CompositeScalarDeletingDestructor(void* parameter, int, unsigned int flags)
+-{
+-    DestructMember_00a45d20(static_cast<unsigned char*>(parameter) + 12);
+-    C3DSkeletalMorphParameter_Destruct(parameter);
+-    if (flags & 1)
+-        operator delete(parameter);
+-    return parameter;
+-}
+\ No newline at end of file
++// C3DSkeletalMorphParameter::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: calls the base destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GC3DSkeletalMorphParameter@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A46420, 40 bytes, thiscall `ret 4`; slot 0 of the class table 0x0129D490 (RTTI).
++// Naming (kit <KIT>): PDB egod+egor+fablewin; was ?C3DSkeletalMorphParameter_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z.
++// TU: VC7.1 emits it beside the class table, in a file whose code stores that table: the constructor row 0x00A44D80, included below (Option S).
++#include "../src/compiled/00/a4/C3DSkeletalMorphParameter_C3DSkeletalMorphParameter_00a44d80.cpp"

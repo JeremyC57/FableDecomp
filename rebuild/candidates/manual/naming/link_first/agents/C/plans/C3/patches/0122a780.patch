@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a780_0122a780.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a780_0122a780.cpp
+@@ -1,10 +1,8 @@
+-struct AutoTinyThunkTarget
+-// Leaf: ?GlobalMethodTailThunk_0122a780@@YIXXZ
+-{
+-    void Invoke_009d4e90();
+-};
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013ca828;
++
++#define FABLE_RETAIL_CDEFSTRINGTABLE_CTOR_DTOR
++#include "engine/CDefStringTable.h"
++extern CDefStringTable g_AutoTinyThunkObject_013ca828;
+ void __fastcall GlobalMethodTailThunk_0122a780()
+ {
+-    g_AutoTinyThunkObject_013ca828.Invoke_009d4e90();
++    g_AutoTinyThunkObject_013ca828.CDefStringTable::~CDefStringTable();
+ }
+\ No newline at end of file

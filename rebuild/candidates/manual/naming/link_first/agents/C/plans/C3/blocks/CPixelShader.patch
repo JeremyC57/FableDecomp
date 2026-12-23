@@ -1,0 +1,11 @@
+--- a/rebuild/include/engine/CPixelShader.h
++++ b/rebuild/include/engine/CPixelShader.h
+@@ -55,7 +55,7 @@
+         if (Data)
+             Data->Release();
+     }
+-    virtual CCharString GetDebugName() const;                            // slot 1  ?GetDebugName@CPixelShader@@UBE?AVCCharString@@XZ
++    // slot 1 is CShaderBase::GetDebugName 0x00987CF0: the class table 0x00987E20 stores that address, no override in retail.
+     IDirect3DPixelShader9* GetD3DPixelShader() const;                    // ?GetD3DPixelShader@CPixelShader@@QBEPAUIDirect3DPixelShader9@@XZ
+     bool IsInitialised() const;                                          // ?IsInitialised@CPixelShader@@QBE_NXZ
+ #ifdef FABLE_RETAIL_PIXEL_SHADER_UNINITIALISE_PASS33

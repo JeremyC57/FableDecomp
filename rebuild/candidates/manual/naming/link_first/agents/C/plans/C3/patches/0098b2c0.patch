@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/98/CShaderRenderManager_SetLightGlobal_0098b2c0.cpp
++++ b/rebuild/src/compiled/00/98/CShaderRenderManager_SetLightGlobal_0098b2c0.cpp
+@@ -8,16 +8,16 @@
+     float X,Y,Z,W;
+     C4DVector():X(0),Y(0),Z(0),W(1) {}
+ };
+-struct CLightGlobalArray {
++namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class C4DVector, class std::allocator<class C4DVector> > { public:
+     C4DVector* Start; C4DVector* Finish; C4DVector* End;
+     unsigned long size() const {return Finish-Start;}
+-    void Erase(C4DVector*,C4DVector*); //0098CF70
++    class C4DVector * erase(C4DVector*, C4DVector*); //0098CF70
+     void FillInsert(C4DVector*,unsigned long,const C4DVector&); //0098D360
+     void Resize(unsigned long count,const C4DVector& value=C4DVector()) {
+-        if(count<size()) Erase(Start+count,Finish);
++        if(count<size()) erase(Start+count, Finish);
+         else FillInsert(Finish,count-size(),value);
+     }
+-};
++}; } typedef std::vector<class C4DVector, class std::allocator<class C4DVector> > CLightGlobalArray;
+ class CShaderRenderManager { public:
+     void* VTable;
+     unsigned char BeforeGlobals[0x194-4];

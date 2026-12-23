@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/9c/STLvector_resize_009cb7d0.cpp
++++ b/rebuild/src/compiled/00/9c/STLvector_resize_009cb7d0.cpp
+@@ -27,7 +27,7 @@
+ }
+ 
+ namespace std {
+-template <class _Tp>
++template <class _Tp> class allocator; template <class _Tp, class _Alloc = allocator<_Tp> >
+ class vector {
+ public:
+     _Tp* _M_start;                                      // +0x00

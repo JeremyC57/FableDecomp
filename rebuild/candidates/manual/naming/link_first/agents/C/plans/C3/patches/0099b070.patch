@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/99/CWideString_FindCharPos_0099b070.cpp
++++ b/rebuild/src/compiled/00/99/CWideString_FindCharPos_0099b070.cpp
+@@ -22,10 +22,10 @@
+ public:
+     CWideStringData* PStringData;               // +0x00
+     const wchar_t* GetText() const { return PStringData == 0 ? g_emptyWideString : PStringData->Start; }
+-    long FindCharPos(long c) const;
++    long FindCharPos(unsigned short c) const;
+ };
+ 
+-long CWideString::FindCharPos(long c) const
++long CWideString::FindCharPos(unsigned short c) const
+ {
+     const wchar_t* found = wcschr(GetText(), (wchar_t)c);
+     if (found != 0)

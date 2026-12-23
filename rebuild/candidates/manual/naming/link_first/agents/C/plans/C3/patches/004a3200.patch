@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/4a/CWorld_LoadGameState_004a3200.cpp
++++ b/rebuild/src/compiled/00/4a/CWorld_LoadGameState_004a3200.cpp
+@@ -26,7 +26,7 @@
+ CWideString __fastcall operator+(const CWideString& left, const CWideString& right);   // 0x0099BE70
+ // Naming (NF481 gen): 0x0041A1A0 ?GetDebugSaveDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ (was ?GetProfileDirectory@@YI?AVCWideString@@XZ, FREE)
+ namespace NResourceDirectoryNames { CWideString __fastcall GetDebugSaveDir(void); }  /* NF481: PDB declaration (bodiless, r3) */          // 0x0041A1A0
+-class CAFile {
++class CAFile { public: static bool __fastcall IsPathFile(class CWideString const &); private:
+ public:
+     class CFileScanInfo {
+     public:
+@@ -36,7 +36,7 @@
+     static bool __fastcall PathExists(const CWideString&);   // 0x00999230
+     static bool __fastcall StartFileScan(const CWideString& pattern, CFileScanInfo& info, wchar16* firstFile);   // 0x00999760
+ };   // 0x00999230
+-bool __fastcall IsPathFile(const CWideString& path);   // 0x00999A30
++   // 0x00999A30
+ class CUserProfileManager { public:
+     static CUserProfileManager& __fastcall Get();       // 0x0040D2A0
+     CWideString GetPathNameFromFileName(const CWideString& file, bool b) const;   // 0x00408120
+@@ -78,7 +78,7 @@
+             SaveGamePathName = path;
+             return true;
+         }
+-        if (found && CAFile::PathExists(path) && IsPathFile(path)) {
++        if (found && CAFile::PathExists(path) && CAFile::IsPathFile(path)) {
+             if (loadNow) {
+                 SerialisingAboutToLoadHeroState = IsHeroStateFileValid(name);
+                 bool loaded = LoadGameStateInternal(path, false);

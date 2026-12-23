@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1600.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1600.cpp
+@@ -32,17 +32,17 @@
+ // CSymbolMap (NFB9 unsheathe2): the shared engine/CSymbolMap.h (CBaseClassNonCopyable base, virtual ~CSymbolMap 0x006FD040 =
+ // ??1CSymbolMap@@UAE@XZ, sizeof 0x24); was a local 36-byte stand-in with a non-virtual destructor (binding ??1CSymbolMap@@QAE@XZ).
+ #include "engine/CSymbolMap.h"
+-namespace N_009d6490 { struct CBankFile {
+-    virtual ~CBankFile();                                      // 0x009D6490
++ struct CBankFileAsync {
++    virtual ~CBankFileAsync();                                      // 0x009D6490
+     unsigned char _pad04[0x164 - 0x04];
+-}; } using N_009d6490::CBankFile;
++};  
+ struct CBankSecondaryBase {                                    // vtable 0x0129F380 in the derived object
+     virtual ~CBankSecondaryBase();                             // 0x009FC690
+     unsigned char _pad04[0x7c - 0x04];
+ };
+ 
+ namespace NParticleEngine {
+-class CParticleDataBank : public CBankFile, public CBankSecondaryBase {
++class CParticleDataBank : public CBankFileAsync, public CBankSecondaryBase {
+ public:
+     CArray<CParticleEmitterInfo> ParticleEmitters;             // +0x1e0
+     CSymbolMap GraphicSymbols;                                 // +0x1ec

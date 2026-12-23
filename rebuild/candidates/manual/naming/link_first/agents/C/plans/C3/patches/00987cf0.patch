@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/98/global_GetNameUnknown_00987cf0.cpp
++++ b/rebuild/src/compiled/00/98/global_GetNameUnknown_00987cf0.cpp
+@@ -8,13 +8,12 @@
+ // from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
+ // @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is not a class name (an action/event token), so the body is landed as a free-standing
+ // name getter; the manifest's `CActionDoCreatureAction::GetActionName` is the propagated family label.
++#include "engine/CShaderBase.h"
+ #include "fable_string.h"
+ 
+-struct global_Methods {
+-    CCharString GetName_Unknown();
+-};
+ 
+-CCharString global_Methods::GetName_Unknown()
++
++CCharString CShaderBase::GetDebugName() const
+ {
+     return CCharString("(Unknown)", -1);
+ }
+\ No newline at end of file

@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/9c/CBankFile_GetUnusedSpace_009cc4c0.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_GetUnusedSpace_009cc4c0.cpp
+@@ -14,7 +14,7 @@
+ // WarningFlag. The members below are the PDB names at their retail offsets.
+ struct CDiskFileWin32Calls;
+ struct CProgressCallbackCalls;
+-struct CBankFile_Retail {
++struct CBankFile {
+     void*                   __vftable;                 // +0x00
+     unsigned long           Size;                      // +0x04
+     unsigned char           Symbols[0x0C];             // +0x08 CArray<CCharString>        (retail 12 bytes)
+@@ -51,15 +51,15 @@
+     CProgressCallbackCalls* ProgressCallback;          // +0xEC                    (PDB +0x110)
+     void*                   HeaderEnumerationType_PStringData; // +0xF0 CCharString
+     bool                    WarningFlag;               // +0xF4                    (PDB +0x118)
+-    unsigned long GetTotalEntryDataSize();     // 0x009CC450
++    unsigned long GetTotalDataSize() const;     // 0x009CC450
+     unsigned long GetUnusedSpace();
+ };
+ 
+-unsigned long CBankFile_Retail::GetUnusedSpace()
++unsigned long CBankFile::GetUnusedSpace()
+ {
+     // Lane feedback: retail loads FileSize into esi BEFORE calling GetTotalEntryDataSize and
+     // subtracts the two header sizes and then the call result; that order only falls out when
+     // FileSize is read into a local first (a one-expression return calls first). RELOCATION_MATCH.
+     unsigned long fileSize = this->FileSize;
+-    return fileSize - this->FileInformationSize - this->HeaderSize - GetTotalEntryDataSize();
++    return fileSize - this->FileInformationSize - this->HeaderSize - GetTotalDataSize();
+ }
+\ No newline at end of file

@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/be/CEngineSubPrimitive2DViewport_scalardeletingdestructor_00be2520.cpp
++++ b/rebuild/src/compiled/00/be/CEngineSubPrimitive2DViewport_scalardeletingdestructor_00be2520.cpp
+@@ -3,9 +3,9 @@
+ //   push esi; mov esi,ecx; call scalar_dtor; test [esp+8],1; je L;
+ //   mov ecx,esi; call delete_helper; L: mov eax,esi; pop esi; ret 4
+ 
+-struct CEngineSubPrimitive2DViewport
+-{
+-    void Destroy();      // scalar destructor body   @ 0x0099a300
++#include "engine/CBaseClassNonCopyable.h"
++struct CEngineSubPrimitive2DViewport : public CBaseClassNonCopyable {
++
+     void FreeMemory();   // delete-path helper        @ 0x00beb550
+     void* scalar_deleting_destructor(unsigned int flags);
+ };
+@@ -15,7 +15,7 @@
+ 
+ void* CEngineSubPrimitive2DViewport::scalar_deleting_destructor(unsigned int flags)
+ {
+-    this->Destroy();
++    this->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+     if (flags & 1)
+         this->FreeMemory();
+     return this;

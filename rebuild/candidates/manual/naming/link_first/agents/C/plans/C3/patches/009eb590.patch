@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp
+@@ -3,13 +3,13 @@
+ // Leaf: ConsoleConsoleListContainingString
+ #include "fable_compiler.h"
+ #include <string.h>
+-namespace X_009eb590{
++
+ #pragma pack(push,1)
+ // Layout: CCharStringData retail17 bytes: text0,length4,capacity8,owned12,refs13.
+ struct CCharStringData{char*Text;unsigned long Length,Capacity;bool Owned;long References;};
+ #pragma pack(pop)
+ extern const char EmptyString[];
+-struct CCharString{CCharStringData*PStringData;CCharString();CCharString(const CCharString&);~CCharString();CCharString GetAsLowerCase()const;FABLE_FORCEINLINE operator const char*()const{if(!PStringData)return EmptyString;return PStringData->Text;}FABLE_FORCEINLINE bool Contains(const CCharString&r)const{return strstr((const char*)*this,(const char*)r)!=0;}};
++class CCharString{ public:CCharStringData*PStringData;CCharString();CCharString(const CCharString&);~CCharString();CCharString GetAsLowerCase()const;FABLE_FORCEINLINE operator const char*()const{if(!PStringData)return EmptyString;return PStringData->Text;}FABLE_FORCEINLINE bool Contains(const CCharString&r)const{return strstr((const char*)*this,(const char*)r)!=0;}};
+ // Layout: PDB CGenericVar28, ValString+8; CConsoleInputBase8 Name+4.
+ struct CGenericVar{unsigned Prefix,Type;CCharString ValString;long ValSLONG;unsigned long ValULONG;bool ValBool;float ValFloat;};
+ namespace std{template<class T>struct vector{T*Start,*Finish,*Storage;};}
+@@ -21,4 +21,3 @@
+ void __fastcall CConsole::ConsoleConsoleListContainingString(CConsole&console,const std::vector<CGenericVar>&args){
+  Iterator it;it.P=console.Header->Left;for(;it.P!=console.Header;++it){bool found;{CCharString text(args.Start[0].ValString);CConsoleInputBase*input=it.P->Input;found=input->Name.GetAsLowerCase().Contains(text.GetAsLowerCase());}if(found)console.SendMessageToUser(it.P->Input->Name);}
+ }
+-}
+\ No newline at end of file

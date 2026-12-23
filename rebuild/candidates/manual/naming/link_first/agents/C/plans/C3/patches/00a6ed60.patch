@@ -1,0 +1,38 @@
+--- a/rebuild/src/compiled/00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60.cpp
++++ b/rebuild/src/compiled/00/a6/ConsvalstdallocatorstdpairCWideStringconstCChecksumCacheFileCEntrystdpairCWideSt_CEntry_00a6ed60.cpp
+@@ -1,20 +1,18 @@
+ // Byte-exact reconstruction of STL _Cons_val for
+-// pair<CWideString const, CChecksumCacheFile::CEntry>
++// pair<CCharString const, CChecksumCacheFile::CEntry>
+ // retail 0x00a6ed60
+ #include <new>
+ 
+-// CWideString: single pointer-sized member; copy ctor is an out-of-line thiscall
+-namespace N_0099ec30 { struct CWideString {
+-    wchar_t* p;
+-    CWideString(const CWideString& o);   // extern copy ctor @ 0x99ec30
+-}; } using N_0099ec30::CWideString;
++// CCharString: single pointer-sized member; copy ctor is an out-of-line thiscall
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ 
+ struct CEntry {
+     int raw[13];   // 52 bytes, copied verbatim
+ };
+ 
+ struct MyPair {
+-    CWideString first;   // +0
++    CCharString first;   // +0
+     CEntry     second;   // +4
+ };
+ 
+@@ -22,7 +20,7 @@
+ void __fastcall Cons_val_CEntry___(MyPair* dest, MyPair* src)
+ {
+     if (dest) {
+-        new (&dest->first) CWideString(src->first);
++        new (&dest->first) CCharString(src->first);
+         dest->second = src->second;
+     }
+ }
+\ No newline at end of file

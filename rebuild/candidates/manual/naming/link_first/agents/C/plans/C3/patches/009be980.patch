@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/9b/CDisplayManager_InitVirtualPixels_009be980.cpp
++++ b/rebuild/src/compiled/00/9b/CDisplayManager_InitVirtualPixels_009be980.cpp
+@@ -27,7 +27,7 @@
+     C2DExtentsI   RenderTargetDimensions;          // +0x194
+     unsigned char _pad19c[0x254 - 0x19c];
+     bool          VirtualCoordsResolutionIndependant;   // +0x254
+-    void InitVirtualPixels();
++    private: void InitVirtualPixels(); public:
+ };
+ 
+ void CDisplayManager::InitVirtualPixels()

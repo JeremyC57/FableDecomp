@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/90/NTCScriptedControlCActionStopScripting_scalardeletingdestructor_009050f0.cpp
++++ b/rebuild/src/compiled/00/90/NTCScriptedControlCActionStopScripting_scalardeletingdestructor_009050f0.cpp
+@@ -1,14 +1,6 @@
+-struct CActionStopScripting {
+-    void* vftable;
+-};
+-
+-void __fastcall CActionStopScripting_dtor(CActionStopScripting* action);
+-void operator delete(void*);
+-
+-void* __fastcall CActionStopScripting_scalar_deleting_destructor(CActionStopScripting* action, int edx_unused, unsigned int flags)
+-{
+-    CActionStopScripting_dtor(action);
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// NTCScriptedControl::CActionStopScripting::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: calls the base destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCActionStopScripting@NTCScriptedControl@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009050F0, 30 bytes, thiscall `ret 4`; slot 0 of the class table 0x0128D788 (RTTI).
++// Naming (kit <KIT>): PDB egod+fablewin; was ?CActionStopScripting_scalar_deleting_destructor@@YIPAXPAUCActionStopScripting@@HI@Z.
++// TU: VC7.1 emits it beside the class table, in a file whose code stores that table: the constructor row 0x00903660, included below (Option S).
++#include "../src/compiled/00/90/NTCScriptedControlCActionStopScripting_CActionStopScripting_00903660.cpp"

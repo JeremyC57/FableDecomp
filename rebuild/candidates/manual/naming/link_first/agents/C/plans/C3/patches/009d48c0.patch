@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/9d/STL_introsortloop_009d48c0.cpp
++++ b/rebuild/src/compiled/00/9d/STL_introsortloop_009d48c0.cpp
+@@ -45,13 +45,13 @@
+     }
+ };
+ 
+-struct CompareDataOffset {                         // CBankFile::CompareDataOffset: holds the bank
++class CBankFile { public: class CompareDataOffset { public:                         // CBankFile::CompareDataOffset: holds the bank
+     const CBankFile_Retail* m_pBank;
+     bool operator()(unsigned long a, unsigned long b) const
+     {
+         return m_pBank->GetEntryDataOffset(a) < m_pBank->GetEntryDataOffset(b);
+     }
+-};
++}; };
+ 
+ namespace std {
+ const int __stl_threshold = 16;
+@@ -87,8 +87,8 @@
+         __last = __cut;
+     }
+ }
+-template void __fastcall __introsort_loop<unsigned long*, unsigned long, int, CompareDataOffset>(unsigned long*,
++template void __fastcall __introsort_loop<unsigned long*, unsigned long, int, CBankFile::CompareDataOffset>(unsigned long*,
+                                                                                                unsigned long*,
+                                                                                                unsigned long*, int,
+-                                                                                               CompareDataOffset);
++                                                                                               CBankFile::CompareDataOffset);
+ }
+\ No newline at end of file

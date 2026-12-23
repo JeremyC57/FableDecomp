@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/71/CTCScriptedControlCActionBase_scalardeletingdestructor_007185b0.cpp
++++ b/rebuild/src/compiled/00/71/CTCScriptedControlCActionBase_scalardeletingdestructor_007185b0.cpp
+@@ -1,14 +1,6 @@
+-struct CActionBase {
+-    void* vftable;
+-};
+-
+-void __fastcall CActionBase_dtor(CActionBase* action);
+-void operator delete(void*);
+-
+-void* __fastcall CActionBase_scalar_deleting_destructor(CActionBase* action, int edx_unused, unsigned int flags)
+-{
+-    CActionBase_dtor(action);
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// CTCScriptedControl::CActionBase::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: calls the base destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007185B0, 30 bytes, thiscall `ret 4`; slot 0 of the class table 0x01265504 (RTTI).
++// Naming (kit <KIT>): PDB egod+fablewin; was ?CActionBase_scalar_deleting_destructor@@YIPAXPAUCActionBase@@HI@Z.
++// TU: VC7.1 emits it beside the class table, in a file whose code stores that table: the constructor row 0x00711FA0, included below (Option S).
++#include "../src/compiled/00/71/CTCScriptedControlCActionBase_CActionBase_00711fa0.cpp"

@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_vectordeletingdestructor_00af2160.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_vectordeletingdestructor_00af2160.cpp
+@@ -44,17 +44,17 @@
+     }
+ };
+ #include "engine/CSymbolMap.h"                                        // retail 36 bytes; virtual ~CSymbolMap 0x006FD040
+-namespace N_009d6490 { struct CBankFile {
+-    virtual ~CBankFile();                                      // 0x009D6490
++ struct CBankFileAsync {
++    virtual ~CBankFileAsync();                                      // 0x009D6490
+     unsigned char _pad04[0x164 - 0x04];
+-}; } using N_009d6490::CBankFile;
++};  
+ struct CBankSecondaryBase {                                    // vtable 0x0129F380 in the derived object
+     virtual ~CBankSecondaryBase();                             // 0x009FC690
+     unsigned char _pad04[0x7c - 0x04];
+ };
+ 
+ namespace NParticleEngine {
+-class CParticleDataBank : public CBankFile, public CBankSecondaryBase {
++class CParticleDataBank : public CBankFileAsync, public CBankSecondaryBase {
+ public:
+     CArray<CParticleEmitterInfo> ParticleEmitters;             // +0x1e0
+     CSymbolMap GraphicSymbols;                                 // +0x1ec

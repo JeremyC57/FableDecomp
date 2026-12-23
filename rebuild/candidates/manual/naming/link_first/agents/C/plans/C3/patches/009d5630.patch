@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/9d/CBankFileAsyncData_ChangeLoadingPriority_009d5630.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFileAsyncData_ChangeLoadingPriority_009d5630.cpp
+@@ -6,28 +6,28 @@
+ 
+ // callee at 0x98f0e0: thiscall on object at *(field_28 + 0x110),
+ // taking (Inner*, EThreadedFilePriority) as pushed args (callee-clean thiscall).
+-struct Consumer {
++struct CThreadedFile {
+     char pad[0x100];
+-    void SetPriority(Inner* item, EThreadedFilePriority prio); // thiscall member, extern
++    void SetObjectPriority(unsigned long item, enum EThreadedFilePriority prio); // thiscall member, extern
+ };
+ 
+ struct Manager {
+     char pad[0x110];
+-    Consumer* field_110; // +0x110
++    CThreadedFile* field_110; // +0x110
+ };
+ 
+-class CBankFileAsyncData { public:
++class CBankFileAsyncData { public: void ChangeLoadingPriority(enum EThreadedFilePriority); private: public:
+     char pad0[0x18];
+     Inner* field_18;   // +0x18
+     char pad1[0x28 - 0x1c];
+     Manager* BankFile; // +0x28
+ };
+ 
+-void __fastcall CBankFileAsyncData_ChangeLoadingPriority(CBankFileAsyncData* self, void* /*edx*/, EThreadedFilePriority prio)
+-{
++void CBankFileAsyncData::ChangeLoadingPriority(enum EThreadedFilePriority prio)
++{ CBankFileAsyncData* self = this;
+     Inner* item = self->field_18;
+     if (item) {
+-        Consumer* c = self->BankFile->field_110;
+-        c->SetPriority(item, prio);
++        CThreadedFile* c = self->BankFile->field_110;
++        c->SetObjectPriority((unsigned long)(item), (enum EThreadedFilePriority)(prio));
+     }
+ }
+\ No newline at end of file

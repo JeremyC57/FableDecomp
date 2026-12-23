@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/5d/NTCMessagesCMessageOnPickup_scalardeletingdestructor_005d9f50.cpp
++++ b/rebuild/src/compiled/00/5d/NTCMessagesCMessageOnPickup_scalardeletingdestructor_005d9f50.cpp
+@@ -1,8 +1,9 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CMessageOnPickup { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++#include "engine/CBaseClass.h"
++struct CMessageOnPickup {  void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CMessageOnPickup::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    reinterpret_cast<CBaseClass*>(this)->CBaseClass::~CBaseClass();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file

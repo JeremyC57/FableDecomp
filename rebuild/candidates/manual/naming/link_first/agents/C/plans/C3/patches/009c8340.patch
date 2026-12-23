@@ -1,0 +1,51 @@
+--- a/rebuild/src/compiled/00/9c/NGameTextCDataBankTextEntry_BeginLoading_009c8340.cpp
++++ b/rebuild/src/compiled/00/9c/NGameTextCDataBankTextEntry_BeginLoading_009c8340.cpp
+@@ -47,11 +47,11 @@
+ #if defined(_MSC_VER)
+ FABLE_STATIC_ASSERT(sizeof(NativePointerInfo)==12);
+ #endif
+-template<class T>struct CountedPointer {
++template<class T>class CCountedPointer { public:
+  T* Data;NativePointerInfo* Info;
+- CountedPointer():Data(0),Info(0){}
+- CountedPointer(const CountedPointer& p):Data(p.Data),Info(p.Info){if(Info)++Info->Count;}
+- FABLE_FORCEINLINE ~CountedPointer(){if(Info){--Info->Count;if(Info->Count==0){Info->Destroy(Info->Object);operator delete(Info);}}Data=0;Info=0;}
++ CCountedPointer():Data(0),Info(0){}
++ CCountedPointer(const CCountedPointer& p):Data(p.Data),Info(p.Info){if(Info)++Info->Count;}
++ FABLE_FORCEINLINE ~CCountedPointer(){if(Info){--Info->Count;if(Info->Count==0){Info->Destroy(Info->Object);operator delete(Info);}}Data=0;Info=0;}
+  T* operator->()const{return Data;}
+ };
+ template<class T>struct OwnedIVPointer {
+@@ -62,7 +62,7 @@
+  T* operator->()const{return Object;}
+ };
+ class CBankFileAsyncData { public:};
+-class CBankFileAsyncEntry { public:CountedPointer<CBankFileAsyncData> BeginReadDataAutoAlloc(unsigned long,unsigned long,long);}; //009D6100
++class CBankFileAsyncEntry { public:CCountedPointer<CBankFileAsyncData> BeginReadDataAutoAlloc(unsigned long,unsigned long,long);}; //009D6100
+ extern long gDataBankReadPriority; //01396314 used as EThreadedFilePriority
+ class CResourceBank { public:void* VTable;class CResourceList ResourceList,LoadingQueue;void AddResource(CResource&);}; //009FC380
+ class CBankFile { public:
+@@ -72,18 +72,18 @@
+ class CDataBank;class CDataBankTextEntry;class CTextTag;
+ class CTextEntry:public CResource { public:
+  virtual bool UnloadResource();
+- CCharString SpeechBank,Narrator,SoundName;CWideString Text;CArrayNative<CTextTag> Tags;CountedPointer<CBankFileAsyncData> PFileData;const CDataBankTextEntry* Owner;
+- CTextEntry(CountedPointer<CBankFileAsyncData>&,const CDataBankTextEntry*); //009C8250 native44 donor48, real array12 vs16
++ CCharString SpeechBank,Narrator,SoundName;CWideString Text;CArrayNative<CTextTag> Tags;CCountedPointer<CBankFileAsyncData> PFileData;const CDataBankTextEntry* Owner;
++ CTextEntry(CCountedPointer<CBankFileAsyncData>&,const CDataBankTextEntry*); //009C8250 native44 donor48, real array12 vs16
+ };
+ class CDataBankTextEntry { public:mutable OwnedIVPointer<CTextEntry> PGroup;private:void BeginLoading(unsigned long,CDataBank&) const;};
+ class CDataBank { public:
+  unsigned char BankAsyncState[0x164];class CResourceBank ResourceBank;
+- CountedPointer<CBankFileAsyncEntry> GetAsyncEntry(unsigned long); //009D58D0
++ CCountedPointer<CBankFileAsyncEntry> GetAsyncEntry(unsigned long); //009D58D0
+ };
+ void CDataBankTextEntry::BeginLoading(unsigned long index,CDataBank& bank) const {
+  if(!PGroup.Object){
+-  CountedPointer<CBankFileAsyncEntry> entry=bank.GetAsyncEntry(index);
+-  CountedPointer<CBankFileAsyncData> data=entry->BeginReadDataAutoAlloc(0,((CBankFile*)&bank)->GetEntryDataSize(index),gDataBankReadPriority);
++  CCountedPointer<CBankFileAsyncEntry> entry=bank.GetAsyncEntry(index);
++  CCountedPointer<CBankFileAsyncData> data=entry->BeginReadDataAutoAlloc(0,((CBankFile*)&bank)->GetEntryDataSize(index),gDataBankReadPriority);
+   PGroup.Adopt(new CTextEntry(data,this));
+   bank.ResourceBank.AddResource(*PGroup.Object);
+   bank.ResourceBank.ResourceList.MakeFreeSpace(0);

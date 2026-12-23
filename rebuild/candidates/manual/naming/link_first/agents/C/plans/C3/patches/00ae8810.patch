@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_GenerateHeaderFile_00ae8810.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_GenerateHeaderFile_00ae8810.cpp
+@@ -20,9 +20,9 @@
+     CCharString();                                     // 0x0099E4B0
+     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+     ~CCharString();                                    // 0x0099EAE0
+-    void SaveToFile(const CCharString& filename);      // 0x0099E5F0
++    void SaveToFile(class CAFile & filename) const;      // 0x0099E5F0
+ };
+-CCharString __fastcall GetRelativePathName(const CCharString& path, const CCharString& relativeTo);   // 0x00998570
++class CAFile { public: static class CCharString __fastcall GetRelativeFilePath(class CCharString const &, class CCharString const &); };   // 0x00998570
+ 
+ class CPersistContext { public:                               // retail 0x2c bytes, trivial destructor
+     unsigned char _pad00[0x2c];
+@@ -62,7 +62,7 @@
+         CCharString line("HeaderFilename \"");
+         context.WriteString(line);
+     }
+-    context.WriteString(GetRelativePathName(ParFilename, HeaderFilename));
++    context.WriteString(CAFile::GetRelativeFilePath(ParFilename, HeaderFilename));
+     {
+         CCharString line("\"\r\n");
+         context.WriteString(line);
+@@ -86,5 +86,5 @@
+         CCharString line("END_DATABASE\r\n");
+         context.WriteString(line);
+     }
+-    text.SaveToFile(filename);
++    text.SaveToFile((class CAFile &)(filename));
+ }
+\ No newline at end of file

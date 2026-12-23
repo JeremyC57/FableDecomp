@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/a4/CLipSyncDataBank_CLipSyncDataBank_00a42b80.cpp
++++ b/rebuild/src/compiled/00/a4/CLipSyncDataBank_CLipSyncDataBank_00a42b80.cpp
+@@ -16,12 +16,12 @@
+ // Shape: one shared zero register (ebx); the setter's false is that register; the new-expression's null test feeds Reset.
+ #include <stddef.h>
+ void* __cdecl operator new(size_t size);            // 0x00BFEA1A
+-namespace N_009d5f80 { struct CBankFile {
++ struct CBankFileAsync {
+     virtual void v00();
+     unsigned char _bankFile[0x160];                 // +0x004
+-    CBankFile();                                    // 0x009D5F80
+-    void SetIsStaticMap(bool isStaticMap);          // 0x009D5230 (empty body: `ret 4`)
+-}; } using N_009d5f80::CBankFile;
++    CBankFileAsync();                                    // 0x009D5F80
++    void SetNonCached(bool isStaticMap);          // 0x009D5230 (empty body: `ret 4`)
++};  
+ class CResourceBank { public:
+     unsigned char _bank[0x7c];
+     CResourceBank();                                // 0x009FC5F0
+@@ -39,7 +39,7 @@
+ #include "engine/CCountedPointer.h"
+ class CLipSyncDataBankEntry;
+ class CPhonemeDataBank;
+-class CLipSyncDataBank : public CBankFile { public:               // vtable 0x0129D3D4
++class CLipSyncDataBank : public CBankFileAsync { public:               // vtable 0x0129D3D4
+     CArray<CLipSyncDataBankEntry>  Entries;         // +0x164
+     CCountedPointer<CResourceBank> ResourceBank;    // +0x170
+     bool                           SkipUpdate;      // +0x178
+@@ -52,6 +52,6 @@
+     : SkipUpdate(false)
+     , PhonemeBank(0)
+ {
+-    SetIsStaticMap(false);
++    SetNonCached(false);
+     ResourceBank.Reset(new CResourceBank);
+ }
+\ No newline at end of file

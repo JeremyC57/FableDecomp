@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/a9/global_Destval_00a9c9a0.cpp
++++ b/rebuild/src/compiled/00/a9/global_Destval_00a9c9a0.cpp
+@@ -1,3 +1,5 @@
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #include "rebuild_abi.h"
+ // Leaf: @FableDestVal_00a9c9a0@4
+ 
+@@ -13,10 +15,9 @@
+ struct FableDestMember_00a9c9a0;
+ struct FableDestHost_00a9c9a0;
+ 
+-extern "C" void FABLE_FASTCALL FableMemberDtor_00a9c9a0(FableDestMember_00a9c9a0* m);
+ 
+ extern "C" void FABLE_FASTCALL FableDestVal_00a9c9a0(FableDestHost_00a9c9a0* self)
+ {
+-    FableMemberDtor_00a9c9a0((FableDestMember_00a9c9a0*)((char*)self + 0x40));
++    reinterpret_cast<CCharString*>((FableDestMember_00a9c9a0*)((char*)self + 0x40))->CCharString::~CCharString();
+     ((CChunkedFileSuperChunk*)(self))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
+ }
+\ No newline at end of file

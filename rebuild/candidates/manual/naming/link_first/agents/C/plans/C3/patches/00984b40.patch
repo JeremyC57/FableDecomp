@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/98/CCombatActionGenericStrikeResponseBase_IsOverrideableByActionOfSamePriority_00984b40.cpp
++++ b/rebuild/src/compiled/00/98/CCombatActionGenericStrikeResponseBase_IsOverrideableByActionOfSamePriority_00984b40.cpp
+@@ -48,16 +48,16 @@
+ };
+ 
+ #pragma pack(push, 1)
+-struct COpinionReactionRecord {
++struct CAIStateGroup_OpinionReactionRoot {
+     void* m_pVtable;                            // +0x00
+     CReactionOwner* m_pOwner;                   // +0x04
+     unsigned char _pad08[0x6b - 8];
+     CIntelligentPointer<CThing> m_target;           // +0x6b CIntelligentPointer<CThing>
+-    bool IsTargetValidAndDistant();
++    private: bool CommentToSelfIsRunnable(); public:
+ };
+ #pragma pack(pop)
+ 
+-bool COpinionReactionRecord::IsTargetValidAndDistant()
++bool CAIStateGroup_OpinionReactionRoot::CommentToSelfIsRunnable()
+ {
+     if (m_target.Get() != 0) {
+         if (!m_target.Get()->IsDead()) {

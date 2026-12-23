@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/9b/CDisplayManager_IsValidTextureFormat_009be8f0.cpp
++++ b/rebuild/src/compiled/00/9b/CDisplayManager_IsValidTextureFormat_009be8f0.cpp
+@@ -4,7 +4,7 @@
+     int (__stdcall *fns[64])(void*, unsigned int, unsigned int, unsigned int, int, int, unsigned int);
+ };
+ 
+-class CDisplayManager { public:
++class CDisplayManager { public: bool IsValidTextureFormat(class CPixelFormat const &); private: public:
+     char pad0[0x54];
+     void* dev;        // +0x54
+     char pad1[0x5c-0x58];
+@@ -16,8 +16,8 @@
+ 
+ struct FmtHolder { unsigned int fmt; };
+ 
+-bool __fastcall CDisplayManager_IsValidTextureFormat(CDisplayManager* manager, void* edx, FmtHolder* h)
+-{
++bool CDisplayManager::IsValidTextureFormat(class CPixelFormat const & h_)
++{ struct FmtHolder * h = (struct FmtHolder *)&h_; CDisplayManager* manager = this;
+     unsigned int idx = h->fmt;
+     unsigned int entry = g_texFormatTable[idx * 9];
+     void* dev = manager->dev;

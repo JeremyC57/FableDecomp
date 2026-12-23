@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/9d/STL_insertionsort_009d3b90.cpp
++++ b/rebuild/src/compiled/00/9d/STL_insertionsort_009d3b90.cpp
+@@ -51,15 +51,15 @@
+     }
+ };
+ 
+-struct CompareDataOffset {                         // CBankFile::CompareDataOffset: holds the bank
++class CBankFile { public: class CompareDataOffset { public:                         // CBankFile::CompareDataOffset: holds the bank
+     const CBankFile_Retail* m_pBank;
+     bool operator()(unsigned long a, unsigned long b) const
+     {
+         return m_pBank->GetEntryDataOffset(a) < m_pBank->GetEntryDataOffset(b);
+     }
+-};
++}; };
+ 
+-void __fastcall __unguarded_linear_insert(unsigned long* last, unsigned long value, CompareDataOffset comp);   // 0x009D2FC0
++void __fastcall __unguarded_linear_insert(unsigned long* last, unsigned long value, CBankFile::CompareDataOffset comp);   // 0x009D2FC0
+ 
+ FABLE_FORCEINLINE void* __copy_trivial_backward(const void* first, const void* last, void* result)
+ {
+@@ -72,7 +72,7 @@
+     return (unsigned long*)__copy_trivial_backward(first, last, result);
+ }
+ 
+-FABLE_FORCEINLINE void __linear_insert(unsigned long* first, unsigned long* last, unsigned long value, CompareDataOffset comp)
++FABLE_FORCEINLINE void __linear_insert(unsigned long* first, unsigned long* last, unsigned long value, CBankFile::CompareDataOffset comp)
+ {
+     if (comp(value, *first)) {
+         copy_backward(first, last, last + 1);
+@@ -82,7 +82,8 @@
+         __unguarded_linear_insert(last, value, comp);
+ }
+ 
+-void __fastcall __insertion_sort(unsigned long* first, unsigned long* last, CompareDataOffset comp)
++ namespace std {  template <class _A0, class _A1> void __fastcall __insertion_sort(_A0, _A0, _A1); }
++template <> void __fastcall std::__insertion_sort<unsigned long *, class CBankFile::CompareDataOffset >(unsigned long * first, unsigned long * last, class CBankFile::CompareDataOffset comp)
+ {
+     if (first == last)
+         return;

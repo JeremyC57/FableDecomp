@@ -1,0 +1,38 @@
+--- a/rebuild/src/compiled/00/80/CPersistContext_TransferC2DVector_00800b90.cpp
++++ b/rebuild/src/compiled/00/80/CPersistContext_TransferC2DVector_00800b90.cpp
+@@ -13,6 +13,9 @@
+ //   return into the 8-byte frame it shares with the text wrapper) and VC7.1 tail-merges that copy into the reset arm
+ //   (`jmp` back to the two-dword copy, eax = source). A bare `value = ReadC2DVector()` temporary gets its own frame
+ //   slot (0x10 frame); a named result local copies from the frame instead of eax.
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ2DVECTOR
++#include "engine/CDataInputStream.h"
+ class C2DVector { public:
+     float X, Y;
+     C2DVector() {}                                // non-POD: returned through a hidden pointer (as in landed 0x005DBDA0)
+@@ -20,14 +23,12 @@
+ class CDataOutputStream { public:
+     void Write2DVector(const C2DVector& v);       // 0x00993F90
+ };
+-class CMemoryDataInputStream { public:
+-    C2DVector ReadC2DVector();                    // 0x00995030
+-};
++
+ template <class T> struct CPersistTraits;
+ template <> struct CPersistTraits<C2DVector> {
+     C2DVector DefaultVal;                         // +0x00
+     CPersistTraits() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, C2DVector* value) { *value = stream->ReadC2DVector(); }
++    void TransferBinaryIn(CDataInputStream* stream, C2DVector* value) { *value = stream->Read2DVector(); }
+ };
+ 
+ class CPersistContext_TransferableComponentGenericType { public:
+@@ -45,7 +46,7 @@
+     unsigned char           _pad15[3];
+     long                    Mode;                 // +0x18
+     unsigned char           _pad1c[8];
+-    CMemoryDataInputStream* PLoadStream;           // +0x24
++    CDataInputStream* PLoadStream;           // +0x24
+     CDataOutputStream*      PSaveStream;           // +0x28
+     protected: void CheckCRC(const char* name); public:              // 0x00404500
+     protected: void TransferObjectSaveText(const char* name, CPersistContext_TransferableComponentGenericType& item); public:   // 0x009BAD60

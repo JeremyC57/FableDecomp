@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/9f/CGraphicHeader_Save_009fd1e0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicHeader_Save_009fd1e0.cpp
+@@ -6,7 +6,7 @@
+ class CDataOutputStream { public:
+     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+     virtual void Write(const void* data, long length);   // slot 4 (+0x10)
+-    void WritePixelFormat(SPixelFormat_009fd1e0* format);   // 0x00993F60
++    void WritePixelFormat(class CPixelFormat const & format);   // 0x00993F60
+ };
+ 
+ struct CGraphicHeader {                            // 0x1c bytes
+@@ -18,5 +18,5 @@
+ void CGraphicHeader::Save(CDataOutputStream* stream)
+ {
+     stream->Write(this, 0x1c);
+-    stream->WritePixelFormat(&m_format);
++    stream->WritePixelFormat(*(class CPixelFormat const*)(&m_format));
+ }
+\ No newline at end of file

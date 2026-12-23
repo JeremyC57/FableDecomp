@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/99/CDataOutputStream_AlignData_009942d0.cpp
++++ b/rebuild/src/compiled/00/99/CDataOutputStream_AlignData_009942d0.cpp
+@@ -13,14 +13,14 @@
+     virtual long GetPosition();              // slot 2 (+0x08)
+ };
+ 
+-struct CDataOutputStream_Methods {
+-    void WriteFill(long value, long byteCount);     // 0x00994230
++struct CDataOutputStream {
++    void WriteRepeatedByte(unsigned char value, long byteCount);     // 0x00994230
+     void AlignData(long alignment);
+ };
+ 
+-void CDataOutputStream_Methods::AlignData(long alignment)
++void CDataOutputStream::AlignData(long alignment)
+ {
+     long position = reinterpret_cast<CDataOutputStreamVirtuals*>(this)->GetPosition();
+     if (position & (alignment - 1))
+-        WriteFill(0, ((position + alignment - 1) & ~(alignment - 1)) - position);
++        WriteRepeatedByte((unsigned char)(0), ((position + alignment - 1) & ~(alignment - 1)) - position);
+ }
+\ No newline at end of file

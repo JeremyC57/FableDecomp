@@ -1,0 +1,13 @@
+--- a/rebuild/src/compiled/00/9b/CXMVPlayer_CXMVPlayer_009bdb40.cpp
++++ b/rebuild/src/compiled/00/9b/CXMVPlayer_CXMVPlayer_009bdb40.cpp
+@@ -101,8 +101,8 @@
+ public:
+     CXMVPlayer(bool allowSkipping, unsigned long flags);
+     virtual ~CXMVPlayer();
+-    virtual bool OnFileReadBegin(void** buffer, EThreadedFilePriority priority);
+-    virtual void OnFileReadCompletion(bool success);
++    
++    
+     _RTL_CRITICAL_SECTION          CriticalSection;         // +0x04
+     void*                          ReadCompletionEvent;     // +0x1c
+     char*                          InputBuffer;             // +0x20

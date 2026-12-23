@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_FinishOutlineRendering_00b89140.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_FinishOutlineRendering_00b89140.cpp
+@@ -22,7 +22,7 @@
+ 
+ class CDisplayManager { public:
+     bool SetRenderTarget(CRenderTarget& target);   // 0x009BF160
+-    void SetViewport(void* viewport);              // 0x009BEF80
++    void SetViewport(class C2DBoxI const & viewport);              // 0x009BEF80
+ };
+ namespace NEngineInternal { extern CDisplayManager* GPDisplayManager; }   // 0x01436E1C ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A
+ 
+@@ -50,7 +50,7 @@
+         g_pRenderStateManager->RestoreCaptureBlock();
+         CRenderTarget* target = (CRenderTarget*)OldRenderTarget;
+         NEngineInternal::GPDisplayManager->SetRenderTarget(*target);
+-        NEngineInternal::GPDisplayManager->SetViewport(&OldViewport_TLX);
++        NEngineInternal::GPDisplayManager->SetViewport(*(class C2DBoxI const*)(&OldViewport_TLX));
+         target->Uninitialise();
+         if (!IsActive()) {
+             NEngineInternal::GPResourceManager->GetGPUScratchBufferTextureManager().EndTextureUse(OutlineTextureHandle);

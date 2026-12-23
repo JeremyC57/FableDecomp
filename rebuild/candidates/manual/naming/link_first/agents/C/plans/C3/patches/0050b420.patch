@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/50/CWADBank_CWADBank_0050b420.cpp
++++ b/rebuild/src/compiled/00/50/CWADBank_CWADBank_0050b420.cpp
+@@ -8,17 +8,17 @@
+ // constructor @ 0x009D5F80 runs, then the compiler stores this class's vtable (0x012442DC
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
+ // bodies of this shape.
+-struct CBase_009d5f80 {
++struct CBankFileAsync {
+     virtual void v00();
+-    CBase_009d5f80();                           // 0x009D5F80
++    CBankFileAsync();                           // 0x009D5F80
+ };
+ 
+-class CWADBank : public CBase_009d5f80 { public:
++class CWADBank : public CBankFileAsync { public:
+     virtual void v00();                    // this class has its own vtable
+     CWADBank();
+ };
+ 
+ CWADBank::CWADBank()
+-    : CBase_009d5f80()
++    : CBankFileAsync()
+ {
+ }
+\ No newline at end of file

@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/98/CEvent009825c0_CEvent009825c0_009825c0.cpp
++++ b/rebuild/src/compiled/00/98/CEvent009825c0_CEvent009825c0_009825c0.cpp
+@@ -41,15 +41,15 @@
+ };
+ }
+ 
+-struct __declspec(novtable) CEvent_009825c0 : NEntityEvents::CEventBase {
++namespace NEntityEvents { struct __declspec(novtable) CEventVillagerInteraction : NEntityEvents::CEventBase {
+     unsigned char m_flag;                  // +8
+     CBaseIntelligentPointer m_target;      // +9 (packed)
+     unsigned char m_kind[3];               // +0x11
+     CIVCountedPointer m_data;              // +0x14
+-    ~CEvent_009825c0();
+-};
++    virtual ~CEventVillagerInteraction();
++}; } using NEntityEvents::CEventVillagerInteraction;
+ #pragma pack(pop)
+ 
+-CEvent_009825c0::~CEvent_009825c0()
++CEventVillagerInteraction::~CEventVillagerInteraction()
+ {
+ }
+\ No newline at end of file

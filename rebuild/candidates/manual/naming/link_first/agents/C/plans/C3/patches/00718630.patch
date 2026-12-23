@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTurnToFacePosition_scalardeletingdestructor_00718630.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTurnToFacePosition_scalardeletingdestructor_00718630.cpp
+@@ -1,14 +1,6 @@
+-struct CActionTurnToFacePosition {
+-    void* vftable;
+-};
+-
+-void __fastcall CActionTurnToFacePosition_dtor(CActionTurnToFacePosition* action);
+-void operator delete(void*);
+-
+-void* __fastcall CActionTurnToFacePosition_scalar_deleting_destructor(CActionTurnToFacePosition* action, int edx_unused, unsigned int flags)
+-{
+-    CActionTurnToFacePosition_dtor(action);
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// NTCScriptedControl::CActionTurnToFacePosition::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: calls the base destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCActionTurnToFacePosition@NTCScriptedControl@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00718630, 30 bytes, thiscall `ret 4`; slot 0 of the class table 0x01265534 (RTTI).
++// Naming (kit <KIT>): PDB egod+fablewin; was ?CActionTurnToFacePosition_scalar_deleting_destructor@@YIPAXPAUCActionTurnToFacePosition@@HI@Z.
++// TU: VC7.1 emits it beside the class table, in a file whose code stores that table: the constructor row 0x007185D0, included below (Option S).
++#include "../src/compiled/00/71/NTCScriptedControlCActionTurnToFacePosition_CActionTurnToFacePosition_007185d0.cpp"

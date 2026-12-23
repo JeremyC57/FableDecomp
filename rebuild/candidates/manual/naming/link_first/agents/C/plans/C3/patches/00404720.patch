@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/40/CStringParser_CStringParser_00404720.cpp
++++ b/rebuild/src/compiled/00/40/CStringParser_CStringParser_00404720.cpp
+@@ -17,13 +17,10 @@
+ // malloc(16) into a LOCAL that is linked to itself and stored once); the vtable (0x0122D874) is stored after the polymorphic CBase constructor;
+ // the characters come from the ARGUMENT (kept in ebx) through the null-case-first inline accessor, so the ""
+ // literal is the fall-through arm; TempCharString's address lives in edi across the two calls on it.
++#include "engine/CBaseClass.h"
+ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+ 
+-namespace N_0099a2d0 { class CBase {
+-public:
+-    CBase();                                       // 0x0099A2D0
+-    virtual ~CBase();
+-}; } using N_0099a2d0::CBase;
++   
+ 
+ class CCharStringData { public:                           // shared representation block of a CCharString
+     char*         PData;                           // characters
+@@ -59,7 +56,7 @@
+ 
+ typedef void (__fastcall* StringParserErrorCallback)(const CCharString&);
+ 
+-class CStringParser : public CBase {               // vtable 0x0122D874
++class CStringParser : public CBaseClass {               // vtable 0x0122D874
+ public:
+     char*                     String;              // +0x04 characters being parsed (set by Init)
+     unsigned long             BaseLineOffset;      // +0x08 line number of the first character (set by Init)
+@@ -74,7 +71,7 @@
+ };
+ 
+ CStringParser::CStringParser(const CCharString& text, StringParserErrorCallback errorCallback, const CCharString& filename, long baseLineOffset)
+-    : CBase(), Filename(), TempCharString(), Comments()
++    : CBaseClass(), Filename(), TempCharString(), Comments()
+ {
+     TempCharString = text;
+     Init(text.GetString(), errorCallback, filename, baseLineOffset);

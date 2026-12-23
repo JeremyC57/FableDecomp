@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a680_0122a680.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a680_0122a680.cpp
+@@ -1,10 +1,10 @@
+-struct AutoTinyThunkTarget
++struct CSystemManager
+ // Leaf: ?GlobalMethodTailThunk_0122a680@@YIXXZ
+ {
+-    void Invoke_009a5800();
++    virtual ~CSystemManager();
+ };
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013ca618;
++extern CSystemManager g_AutoTinyThunkObject_013ca618;
+ void __fastcall GlobalMethodTailThunk_0122a680()
+ {
+-    g_AutoTinyThunkObject_013ca618.Invoke_009a5800();
++    g_AutoTinyThunkObject_013ca618.CSystemManager::~CSystemManager();
+ }
+\ No newline at end of file

@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004b8110.cpp
++++ b/rebuild/src/compiled/00/4b/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_004b8110.cpp
+@@ -16,14 +16,14 @@
+     ~CWideString();
+ };
+ 
+-struct StrRefB {   // 4 bytes; dtor -> 0x99eae0
++struct CCharString {   // 4 bytes; dtor -> 0x99eae0
+     void* p;
+-    ~StrRefB();
++    ~CCharString();
+ };
+ 
+ struct SymPair_Dest_val {
+     char     pad0[0x0c]; // +0x00..+0x0b : no destructor emitted
+-    StrRefB  m0c;        // +0x0c : destroyed last  (tail 0x99eae0)
++    CCharString  m0c;        // +0x0c : destroyed last  (tail 0x99eae0)
+     CWideString  m10;        // +0x10 : destroyed second (0x99b510)
+     CWideString  m14;        // +0x14 : destroyed first  (0x99b510)
+     ~SymPair_Dest_val();

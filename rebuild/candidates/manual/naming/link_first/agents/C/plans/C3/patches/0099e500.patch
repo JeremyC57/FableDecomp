@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/99/CCharString_Sizeof_0099e500.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_Sizeof_0099e500.cpp
+@@ -8,11 +8,12 @@
+     unsigned long length;     // +8
+ };
+ 
+-class CCharString { public:
++class CCharString { public: unsigned long Sizeof() const; private: public:
+     StringHeader* header;     // +0
+ };
+ 
+-unsigned long __fastcall CCharString_Sizeof(CCharString* self) {
++unsigned long CCharString::Sizeof() const
++{ const CCharString* self = this;
+     StringHeader* h = self->header;
+     unsigned long result = 4;
+     if (h != 0)

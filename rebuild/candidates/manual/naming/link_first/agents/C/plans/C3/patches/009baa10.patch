@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/9b/CPersistContext_Init_009baa10.cpp
++++ b/rebuild/src/compiled/00/9b/CPersistContext_Init_009baa10.cpp
+@@ -4,11 +4,11 @@
+ 
+ class CPersistContext {
+ public:
+-    void Init(CCharString *name, CDefinitionManager *defMgr);
++    void Init(CCharString& name, const CDefinitionManager* defMgr);
+ };
+ 
+ struct CPersistContextLayout {
+-    CDefinitionManager *defMgr;   // +0x00
++    const CDefinitionManager *defMgr;   // +0x00
+     char pad1[0x11];              // +0x04 .. +0x14
+     char flag15;                  // +0x15
+     char pad2[0x02];              // +0x16 .. +0x17
+@@ -17,11 +17,11 @@
+     CCharString *name;            // +0x20
+ };
+ 
+-void CPersistContext::Init(CCharString *name, CDefinitionManager *defMgr)
++void CPersistContext::Init(CCharString& name, const CDefinitionManager* defMgr)
+ {
+     CPersistContextLayout *self = reinterpret_cast<CPersistContextLayout *>(this);
+     self->field18 = 1;
+-    self->name = name;
++    self->name = &name;
+     self->defMgr = defMgr;
+     self->flag15 = 0;
+ }
+\ No newline at end of file

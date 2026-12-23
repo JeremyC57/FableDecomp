@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/94/CAIStateGroupMinionHawkingFromStall_Update_0094bb20.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupMinionHawkingFromStall_Update_0094bb20.cpp
+@@ -141,8 +141,7 @@
+     }
+     protected: EAIActionReturn AIAction_MoveToThingProximity(EAIActionRepeat repeat, CIntelligentPointer<const CThing> target, float proximity,
+         bool& reached, EMovementType movement, bool a, bool b, bool c, bool d, float speed); public:   // 0x0097E380
+-    long AIAction_SpeakAISpeechToTarget(long repeat, CIntelligentPointer<CThingCreatureBase> speaker,
+-        CIntelligentPointer<const CThing> target, unsigned long speech, bool interrupt, long priority);   // 0x009812C0
++    protected: enum EAIActionReturn AIAction_SpeakAISpeechToTarget(enum EAIActionRepeat repeat, CIntelligentPointer<CThingCreatureBase> speaker, CIntelligentPointer<const CThing> target, unsigned long speech, bool interrupt, long priority); public:   // 0x009812C0
+     void Terminate();                           // 0x008FCF40
+ };
+ 
+@@ -165,8 +164,7 @@
+     bool reached;
+     if (AIAction_MoveToThingProximity(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<const CThing>(PStall), 1.5f, reached, AI_MOVEMENT_WALKING,
+             true, false, true, true, 0.0f) == 2) {
+-        AIAction_SpeakAISpeechToTarget(1, CIntelligentPointer<CThingCreatureBase>((CThingCreatureBase*)GetCreature()),
+-            CIntelligentPointer<const CThing>(PStall), speech, false, 0x93);
++        AIAction_SpeakAISpeechToTarget((enum EAIActionRepeat)(1), CIntelligentPointer<CThingCreatureBase>((CThingCreatureBase*)GetCreature()), CIntelligentPointer<const CThing>(PStall), speech, false, 0x93);
+         keeper->AcquireNewCustomer();
+     }
+     NextHawkFrame = GetWorld().GetFrame() + Random(75) + 75;

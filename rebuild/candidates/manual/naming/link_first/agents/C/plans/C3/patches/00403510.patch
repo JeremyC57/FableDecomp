@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/40/DestvalstdallocatorCEditLevelMergerCConflictCEditLevelMerger_CConflict_00403510.cpp
++++ b/rebuild/src/compiled/00/40/DestvalstdallocatorCEditLevelMergerCConflictCEditLevelMerger_CConflict_00403510.cpp
+@@ -11,10 +11,12 @@
+ // Matching: a straight run of __fastcall member-destructor calls; the last one becomes a
+ // `pop esi; jmp dtorA` tail. Mirrors _Dest_val<allocator<CMacro>,CMacro> at 0x004047A0.
+ 
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ struct MemberA { char pad[4]; };   // sub-object type destroyed by dtorA (four of them)
+ struct MemberB { char pad[4]; };   // sub-object type destroyed by dtorB (two of them)
+ 
+-extern "C" void __fastcall dtorB(MemberB* p);   // destructor of the MemberB sub-objects (0x0059B5D0)
+ 
+ // CEditLevelMerger::CConflict, as far as the destructor touches it.
+ struct Host {
+@@ -33,14 +35,13 @@
+ // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's destructor stand-in calls to the PDB destructor (T1 tracker;
+ //   target self rows' Leaf), as a qualified destructor call on a bodiless declaration (no layout; rulings r2/r3):
+ //   0x0099B510 ??1CWideString@@QAE@XZ (was @dtorA_0099b510@4)
+-class CWideString { public: ~CWideString(); };
+ void __fastcall Dest_val(Host* self)
+ {
+     // Reverse declaration order.
+     reinterpret_cast<CWideString*>(&self->m_bc)->CWideString::~CWideString();
+     reinterpret_cast<CWideString*>(&self->m_b8)->CWideString::~CWideString();
+     reinterpret_cast<CWideString*>(&self->m_94)->CWideString::~CWideString();
+-    dtorB(&self->m_30);
+-    dtorB(&self->m_2c);
++    reinterpret_cast<CCharString*>(&self->m_30)->CCharString::~CCharString();
++    reinterpret_cast<CCharString*>(&self->m_2c)->CCharString::~CCharString();
+     reinterpret_cast<CWideString*>(&self->m_0c)->CWideString::~CWideString();
+ }

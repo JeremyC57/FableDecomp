@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/7e/NTCScriptedControlCActionMoveTo_GetActionName_007e7280.cpp
++++ b/rebuild/src/compiled/00/7e/NTCScriptedControlCActionMoveTo_GetActionName_007e7280.cpp
+@@ -17,7 +17,6 @@
+ #include "engine/NTCScriptedControl_CActionMoveTo.h"
+ inline CScriptThing::CScriptThing() : CBaseClass() { }
+ inline CScriptThing::~CScriptThing() { }
+-inline CTCScriptedControl::CActionBase::~CActionBase() { }
+ CCharString NTCScriptedControl::CActionMoveTo::GetActionName() const
+ {
+     return CCharString("CActionMoveTo", -1);

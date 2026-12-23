@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_AllocatePools_00b3b240.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_AllocatePools_00b3b240.cpp
+@@ -27,9 +27,9 @@
+     CMemoryPool();                             // 0x00A62E20
+     void Initialise(long bytes, bool a, bool b);   // 0x00A02570
+ };
+-struct CPoolAllocator { unsigned char _pad[0x28]; CPoolAllocator(); };   // 0x009D5EB0
++struct CLoadingMemoryFailureHandler { unsigned char _pad[0x28]; CLoadingMemoryFailureHandler(); };   // 0x009D5EB0
+ struct CMemoryPoolPointer { CMemoryPool* m_pObject; void* m_pCount; void Reset(CMemoryPool* pool); };          // 0x00B3E4A0
+-struct CAllocatorPointer { CPoolAllocator* m_pObject; void* m_pCount; void Reset(CPoolAllocator* alloc); };     // 0x00B3E510
++struct CAllocatorPointer { CLoadingMemoryFailureHandler* m_pObject; void* m_pCount; void Reset(CLoadingMemoryFailureHandler* alloc); };     // 0x00B3E510
+ struct CResourceList { void SetMaximumMemory(unsigned long bytes); };   // 0x009FC520 (MaximumMemory +0x28; Ego_r CResourceList)
+ struct CRenderDeviceBudgets {
+     unsigned char _pad000[0x174];
+@@ -99,6 +99,6 @@
+         GeneralPool.m_pObject->Name = name;
+     }
+     GeneralPool.m_pObject->GrowSize = 0x20000;
+-    GeneralAllocator.Reset(new CPoolAllocator());
++    GeneralAllocator.Reset(new CLoadingMemoryFailureHandler());
+     GeneralPool.m_pObject->Allocator = GeneralAllocator.m_pObject;
+ }
+\ No newline at end of file

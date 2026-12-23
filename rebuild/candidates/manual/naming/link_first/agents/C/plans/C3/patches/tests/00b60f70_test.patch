@@ -1,0 +1,11 @@
+--- a/rebuild/tests/00/b6/CEngineScreenEffectGlowRenderer_ApplyGlow_00b60f70_test.cpp
++++ b/rebuild/tests/00/b6/CEngineScreenEffectGlowRenderer_ApplyGlow_00b60f70_test.cpp
+@@ -102,8 +102,6 @@
+ CVertexShader::CVertexShader() : Data(0) {}
+ CPixelShader::CPixelShader() : Data(0) {}
+ CCharString CShaderBase::GetDebugName() const { return CCharString(); }
+-CCharString CVertexShader::GetDebugName() const { return CCharString(); }
+-CCharString CPixelShader::GetDebugName() const { return CCharString(); }
+ unsigned long CVertexShader::CountReferences() { return 0; }
+ unsigned long CPixelShader::CountReferences() { return 0; }
+ 

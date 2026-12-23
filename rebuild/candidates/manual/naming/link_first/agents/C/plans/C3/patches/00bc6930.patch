@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerText_RenderPrimitive_00bc6930.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerText_RenderPrimitive_00bc6930.cpp
+@@ -1,6 +1,7 @@
+ // 00bc6930 CEnginePrimitiveManagerText::RenderPrimitive
+ // Leaf: ?RenderPrimitive@CEnginePrimitiveManagerText@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+ // Flags:
++#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+ #define FABLE_RETAIL_PROJECT_TEXT_PASS27
+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER_SUBPRIMITIVE
+ #define FABLE_RETAIL_CWIDESTRING

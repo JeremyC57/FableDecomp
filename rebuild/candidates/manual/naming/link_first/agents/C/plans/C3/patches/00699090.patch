@@ -1,0 +1,42 @@
+--- a/rebuild/src/compiled/00/69/CGameCameraManager_SetAutomaticCameraControl_00699090.cpp
++++ b/rebuild/src/compiled/00/69/CGameCameraManager_SetAutomaticCameraControl_00699090.cpp
+@@ -2,10 +2,10 @@
+ // Literals (NF418, 2026-11-25): were extern data kStrA / kStrB (table ?kStrA@@3QBDB -> 0x0125C304, ?kStrB@@3QBDB -> 0x0125C360); now
+ //   spelled at the use sites: "CAMERA_LIST_PUSH_ERROR" / "SET_AUTO_CONTROL", retail's pooled literals (/GF-merged ??_C@).
+ 
+-struct ScopedGuard {
++struct CCharString {
+     void* p;                 // 4-byte object
+-    ScopedGuard(const char* s, int n);
+-    ~ScopedGuard();
++    CCharString(const char* s, long n);
++    ~CCharString();
+ };
+ 
+ struct Inner {
+@@ -13,7 +13,7 @@
+ };
+ 
+ struct Sub100 {
+-    Inner* get(ScopedGuard* g);   // __fastcall, g on stack, returns Inner*
++    Inner* get(CCharString* g);   // __fastcall, g on stack, returns Inner*
+ };
+ 
+ 
+@@ -35,14 +35,14 @@
+ {
+     if (this->flag12c == 0) {
+         this->flag12c = 0;
+-        ScopedGuard g("CAMERA_LIST_PUSH_ERROR", -1);
++        CCharString g("CAMERA_LIST_PUSH_ERROR", -1);
+         int h = this->h134;
+         Inner* p = this->sub100.get(&g);
+         Inner_call_edx(p, h);
+         return;
+     }
+     {
+-        ScopedGuard g("SET_AUTO_CONTROL", -1);
++        CCharString g("SET_AUTO_CONTROL", -1);
+         int h = this->h134;
+         Inner* p = this->sub100.get(&g);
+         Inner_call_edx(p, h);

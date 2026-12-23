@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/9b/STL_linearinsert_009b46b0.cpp
++++ b/rebuild/src/compiled/00/9b/STL_linearinsert_009b46b0.cpp
+@@ -54,6 +54,6 @@
+     bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+ };
+ 
+-typedef std::pair<unsigned long, long> SEntry8;
+-template void __fastcall std::__linear_insert<SEntry8*, SEntry8, CKeyPairCompareLess<unsigned long, long> >(
+-    SEntry8* __first, SEntry8* __last, SEntry8 __val, CKeyPairCompareLess<unsigned long, long> __comp);
+\ No newline at end of file
++typedef std::pair<unsigned long, unsigned long> SEntry8;
++template void __fastcall std::__linear_insert<SEntry8*, SEntry8, CKeyPairCompareLess<unsigned long, unsigned long> >(
++    SEntry8* __first, SEntry8* __last, SEntry8 __val, CKeyPairCompareLess<unsigned long, unsigned long> __comp);
+\ No newline at end of file

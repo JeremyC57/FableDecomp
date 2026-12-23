@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_RenderSprite_00bade40.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_RenderSprite_00bade40.cpp
+@@ -34,6 +34,7 @@
+ //   GPSubPrimitiveRenderer, 0x0122DCB4 the 2^32 float bias of the unsigned alpha conversion, 0x012A5430 CEngineSubPrimitiveSprite vftable.
+ // Overlays (NEW opt-ins, hdr/): engine/CEnginePrimitiveManagerSprites.h FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSPRITES_RENDERSPRITE (the
+ //   protected declaration), engine/CEngineSubPrimitiveSprite.h (new class header, twin of CEngineSubPrimitiveSpriteTrail.h).
++#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED

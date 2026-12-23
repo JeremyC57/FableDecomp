@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/40/CUserProfileManager_GetAutoSavePathName_00406f70.cpp
++++ b/rebuild/src/compiled/00/40/CUserProfileManager_GetAutoSavePathName_00406f70.cpp
+@@ -16,7 +16,7 @@
+ 
+ // 0x595080 : CWideString __fastcall operator+(wchar_t const* pre, CWideString const& suf)
+ //   retptr in ecx, pre in edx, suf pushed
+-CWideString __fastcall WConcat(const wchar16* pre, const CWideString& suf);
++class CWideString __fastcall operator+(unsigned short const *, class CWideString const &);
+ 
+ // 0x406e30
+ extern "C" long __fastcall CreateSaveGame(CCharString* a, CWideString* b, long c, long d, wchar16* e, long f);
+@@ -39,7 +39,7 @@
+     }
+     if (ok) {
+         CWideString suf((const wchar16*)L"AutoSave");
+-        return WConcat(buf, suf);
++        return operator+(buf, suf);
+     }
+     return CWideString((const wchar16*)L"");
+ }
+\ No newline at end of file

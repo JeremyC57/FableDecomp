@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/5e/CCountedDataOwner005e0de0_scalardeletingdestructor_005e0de0.cpp
++++ b/rebuild/src/compiled/00/5e/CCountedDataOwner005e0de0_scalardeletingdestructor_005e0de0.cpp
+@@ -11,8 +11,8 @@
+ // member release = a non-polymorphic class with the base object as its FIRST MEMBER; the counted pointer's release
+ // (`dec dword ptr [ecx+4] ; jne`, clear inside the null test) and the class destructor are `__forceinline`.
+ #include "fable_compiler.h"
+-struct CInstanceCountedBase {
+-    virtual ~CInstanceCountedBase();                // 0x0099EAE0
++struct CCharString {
++    ~CCharString();                // 0x0099EAE0
+ };
+ 
+ struct CCountedData {
+@@ -35,7 +35,7 @@
+ };
+ 
+ struct CCountedDataOwner005e0de0 {
+-    CInstanceCountedBase            m_base;         // +0x00
++    CCharString            m_base;         // +0x00
+     CIVCountedPointer<CCountedData> m_data;         // +0x04
+     FABLE_FORCEINLINE ~CCountedDataOwner005e0de0() {}
+ };

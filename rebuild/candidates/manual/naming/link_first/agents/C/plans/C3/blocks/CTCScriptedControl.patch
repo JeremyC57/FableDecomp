@@ -1,0 +1,11 @@
+--- a/rebuild/include/engine/CTCScriptedControl.h
++++ b/rebuild/include/engine/CTCScriptedControl.h
+@@ -100,7 +100,7 @@
+ #else
+     CActionBase();
+ #endif
+-    virtual ~CActionBase();                                              // slot 0  0x007185B0 (scalar deleting)
++    // Implicit destructor (both PDBs: compiler-generated): slot 0 is the scalar deleting destructor 0x007185B0, derived classes call ~CBaseClassNonCopyable 0x0099A300.
+     virtual void Update() = 0;                                           //  1 _purecall
+     virtual void OnActivate() { Activated = true; }                      //  2 0x00711FD0
+     virtual void OnAdd();                                                //  3 0x00711FE0

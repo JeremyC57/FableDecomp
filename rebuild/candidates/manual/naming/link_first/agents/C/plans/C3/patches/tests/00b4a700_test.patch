@@ -1,0 +1,10 @@
+--- a/rebuild/tests/00/b4/CEnginePrimitiveRenderer2D_Render_00b4a700_test.cpp
++++ b/rebuild/tests/00/b4/CEnginePrimitiveRenderer2D_Render_00b4a700_test.cpp
+@@ -216,7 +216,6 @@
+ namespace NEngineInternal {CEngineResourceManager* GPResourceManager=0;CEngineCamera* GPCamera=0;CEngineLightingManager* GPLightingManager=0;CDisplayManager* GPDisplayManager=0;CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer=0;CEnginePrimitiveTypeInfo* GPPrimitiveTypeInfo=0;}
+ 
+ CCharString CShaderBase::GetDebugName() const{abort();}
+-CCharString CPixelShader::GetDebugName() const{abort();}
+ unsigned long CPixelShader::CountReferences(){abort();}
+ CCharString CVertexShaderConstantLayout::PeekName() const{abort();}
+ bool CResource::UnloadResource(){abort();}

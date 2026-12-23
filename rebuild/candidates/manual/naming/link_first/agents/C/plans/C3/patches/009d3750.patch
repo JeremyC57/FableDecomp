@@ -1,0 +1,44 @@
+--- a/rebuild/src/compiled/00/9d/global_Adjustheap_009d3750.cpp
++++ b/rebuild/src/compiled/00/9d/global_Adjustheap_009d3750.cpp
+@@ -22,7 +22,7 @@
+     unsigned long operator[](unsigned long index) const;   // 0x00A629F0
+     bool IsPacked() const { return Size != 0; }
+ };
+-namespace FableHeap_009d3750 {
++
+ 
+ template <class T> struct CArray {                 // retail CArray: 12 bytes
+     T* m_pFirst;
+@@ -55,17 +55,18 @@
+     }
+ };
+ 
+-struct CompareDataOffset {
++class CBankFile { public: class CompareDataOffset { public:
+     const CBankFile_Retail* m_pBank;
+     bool operator()(unsigned long a, unsigned long b) const
+     {
+         return m_pBank->GetEntryDataOffset(a) < m_pBank->GetEntryDataOffset(b);
+     }
+-};
++}; };
+ 
+-void __fastcall _Push_heap(unsigned long* first, long hole, long top, unsigned long value, CompareDataOffset pred);   // 0x009D3040
++namespace std { template <class _A0, class _A1, class _A2, class _A3> void __fastcall __push_heap(_A0, _A1, _A1, _A2, _A3); }   // 0x009D3040
+ 
+-void __fastcall _Adjust_heap(unsigned long* first, long hole, long bottom, unsigned long value, CompareDataOffset pred)
++ namespace std {  template <class _A0, class _A1, class _A2, class _A3> void __fastcall __adjust_heap(_A0, _A1, _A1, _A2, _A3); }
++template <> void __fastcall std::__adjust_heap<unsigned long *, int, unsigned long, class CBankFile::CompareDataOffset >(unsigned long * first, int hole, int bottom, unsigned long value, class CBankFile::CompareDataOffset pred)
+ {
+     long top = hole;
+     long idx = 2 * hole + 2;
+@@ -78,7 +79,6 @@
+         first[hole] = first[idx - 1];
+         hole = idx - 1;
+     }
+-    _Push_heap(first, hole, top, value, pred);
++    std::__push_heap<unsigned long *, int, unsigned long, class CBankFile::CompareDataOffset >(first, (int)(hole), (int)(top), value, pred);
+ }
+ 
+-}
+\ No newline at end of file

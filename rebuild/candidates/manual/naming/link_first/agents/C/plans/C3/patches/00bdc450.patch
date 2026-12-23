@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMap_Clear_00bdc450.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMap_Clear_00bdc450.cpp
+@@ -12,6 +12,8 @@
+ // Shape: one zero register (ebx) for every store and compare; `delete[] Patches` / `delete PatchTree` are unconditional with the
+ // zero stores after them; the counted pointer is reset through an inline member (`Reset()`: the block re-read after each step,
+ // both words zeroed) -- written inline in Clear the two zero stores sink below the next block.
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
++#include "engine/CBankFileAsyncData.h"
+ void __cdecl operator delete[](void* block);   // MSVCR71 import thunk 0x00BFEB1C (the lane <new> lacks it)
+ class CReleaseTarget { };
+ typedef void (CReleaseTarget::*CReleaseMethod)();
+@@ -41,8 +43,8 @@
+ };
+ 
+ class CBankFileAsyncEntry;
+-class CBankFileAsyncData;
+-void __fastcall DiscardAsyncData(CCountedPointer<CBankFileAsyncData>* data);   // 0x009D68A0
++
++   // 0x009D68A0
+ 
+ class CLandscapeBackgroundTreeNode {
+ public:
+@@ -93,7 +95,7 @@
+     MapFileEntry.Reset();
+     IsDynamic = false;
+     if (LoadingPatches.Object)
+-        DiscardAsyncData(&LoadingPatches);
++        CBankFileAsyncData::DiscardAsyncData(LoadingPatches);
+     if (PatchTreeBaseLoading) {
+         FileBlockManager->ReleaseRequest(MapFileHeader.Words[3]);
+         PatchTreeBaseLoading = false;

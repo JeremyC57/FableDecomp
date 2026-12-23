@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/9c/NGameTextCDataBank_scalardeletingdestructor_009cb840.cpp
++++ b/rebuild/src/compiled/00/9c/NGameTextCDataBank_scalardeletingdestructor_009cb840.cpp
+@@ -1,8 +1,8 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CDataBank { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++namespace NGameText { struct CDataBank { virtual ~CDataBank(); void* ScalarDeletingDestructor(unsigned flags); }; } using NGameText::CDataBank;
+ void __cdecl operator delete(void* p);
+ void* CDataBank::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    this->CDataBank::~CDataBank();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file

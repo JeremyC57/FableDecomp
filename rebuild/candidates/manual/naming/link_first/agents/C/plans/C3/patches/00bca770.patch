@@ -1,0 +1,13 @@
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CEnginePrimitiveManagerSpriteTrails_00bca770.cpp
+@@ -113,8 +113,8 @@
+         return *this;
+     }
+     FABLE_FORCEINLINE virtual ~CVertexShader() { if (Data) Data->ReleaseReference(); }
+-    virtual CCharString GetDebugName() const; // PDB: 032F37E0
+-    virtual unsigned long CountReferences(); // PDB: 009AD1C0
++     // PDB: 032F37E0
++    private: virtual unsigned long CountReferences(); public: // PDB: 009AD1C0
+ };
+ 
+ struct CShaderResourceTestFactory;

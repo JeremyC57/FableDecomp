@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp
+@@ -4,11 +4,11 @@
+ //   The (int*) cast keeps the InitGuard stand-in's signature (it is CCharString::CCharString(const char*, long) 0x0099EBF0, table-bound);
+ //   it goes with the port (NF418 T3).
+ 
+-struct InitGuard
++struct CCharString
+ {
+     void *slot;
+-    InitGuard(int *p, int n);
+-    ~InitGuard();
++    CCharString(int *p, int n);
++    ~CCharString();
+ };
+ 
+ struct Builder
+@@ -17,7 +17,7 @@
+ };
+ 
+ extern CPlayerGuiDef *g_playerGuiDef;
+-extern Builder *__stdcall AcquireBuilder(InitGuard *out, CPlayerGuiDef **slot);
++extern Builder *__stdcall AcquireBuilder(CCharString *out, CPlayerGuiDef **slot);
+ 
+ // Leaf: PeekGuiDef
+ class CPlayerGui { public: static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
+@@ -26,7 +26,7 @@
+ {
+     if (g_playerGuiDef == 0)
+     {
+-        InitGuard g((int*)"PLAYER_GUI_PC", -1);
++        CCharString g((int*)"PLAYER_GUI_PC", -1);
+         Builder *b = AcquireBuilder(&g, &g_playerGuiDef);
+         b->Build();
+     }

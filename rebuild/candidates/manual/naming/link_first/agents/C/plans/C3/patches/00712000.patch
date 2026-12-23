@@ -1,0 +1,8 @@
+--- a/rebuild/src/compiled/00/71/CTCScriptedControlCActionBase_OnCleanup_00712000.cpp
++++ b/rebuild/src/compiled/00/71/CTCScriptedControlCActionBase_OnCleanup_00712000.cpp
+@@ -17,5 +17,4 @@
+ #include "engine/NTCScriptedControl_CActionMoveTo.h"
+ inline CScriptThing::CScriptThing() : CBaseClass() { }
+ inline CScriptThing::~CScriptThing() { }
+-inline CTCScriptedControl::CActionBase::~CActionBase() { }
+ void CTCScriptedControl::CActionBase::OnCleanup() { }

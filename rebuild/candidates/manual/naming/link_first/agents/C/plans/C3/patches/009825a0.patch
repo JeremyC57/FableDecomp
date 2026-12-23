@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_scalardeletingdestructor_009825a0.cpp
++++ b/rebuild/src/compiled/00/98/NEntityEventsCEventVillagerInteraction_scalardeletingdestructor_009825a0.cpp
+@@ -1,13 +1,13 @@
+-struct CEventVillagerInteraction {
+-    void* vftable;
+-};
++namespace NEntityEvents { struct CEventVillagerInteraction {
++    virtual ~CEventVillagerInteraction();
++}; } using NEntityEvents::CEventVillagerInteraction;
+ 
+-void __fastcall CEventVillagerInteraction_dtor(CEventVillagerInteraction* event);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CEventVillagerInteraction_scalar_deleting_destructor(CEventVillagerInteraction* event, int edx_unused, unsigned int flags)
+ {
+-    CEventVillagerInteraction_dtor(event);
++    event->CEventVillagerInteraction::~CEventVillagerInteraction();
+     if (flags & 1)
+         operator delete(event);
+     return event;

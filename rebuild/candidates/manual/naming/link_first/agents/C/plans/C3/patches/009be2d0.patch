@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/9b/CDisplayManager_CalculateD3DPresentationInterval_009be2d0.cpp
++++ b/rebuild/src/compiled/00/9b/CDisplayManager_CalculateD3DPresentationInterval_009be2d0.cpp
+@@ -7,11 +7,7 @@
+ //   CPresentationIntervalDesc as in the landed ChangePresentationInterval 0x009BFE70 (PresentImmediate +0,
+ //   PresentImmediateIfSyncMissed +1, VSyncCount +4). An earlier catalog cut of this row (wave 25, chunk 199) held two more
+ //   bodies; the row is now exactly this function and its table.
+-struct CPresentationIntervalDesc {
+-    bool PresentImmediate;                         // +0x00
+-    bool PresentImmediateIfSyncMissed;             // +0x01
+-    long VSyncCount;                               // +0x04
+-};
++
+ 
+ enum {
+     D3DPRESENT_INTERVAL_ONE       = 0x00000001,
+@@ -21,12 +17,16 @@
+     D3DPRESENT_INTERVAL_IMMEDIATE = 0x80000000
+ };
+ 
+-class CDisplayManager {
++class CDisplayManager { public: class CPresentationIntervalDesc { public:
++    bool PresentImmediate;                         // +0x00
++    bool PresentImmediateIfSyncMissed;             // +0x01
++    long VSyncCount;                               // +0x04
++}; private:
+ public:
+-    unsigned long CalculateD3DPresentationInterval(const CPresentationIntervalDesc& desc);
++    private: unsigned int CalculateD3DPresentationInterval(const CDisplayManager::CPresentationIntervalDesc& desc); public:
+ };
+ 
+-unsigned long CDisplayManager::CalculateD3DPresentationInterval(const CPresentationIntervalDesc& desc)
++unsigned int CDisplayManager::CalculateD3DPresentationInterval(const CDisplayManager::CPresentationIntervalDesc& desc)
+ {
+     if (!desc.PresentImmediate) {
+         switch (desc.VSyncCount) {

@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/9b/CDisplayManager_SetRenderTarget_009bf160.cpp
++++ b/rebuild/src/compiled/00/9b/CDisplayManager_SetRenderTarget_009bf160.cpp
+@@ -85,7 +85,7 @@
+         void* surface) = 0;
+ };
+ 
+-struct CDisplayManagerSetRenderTargetView
++struct CDisplayManager
+ {
+     fable_u8 unknown000[0x0C];
+     CSurface renderColour0C;
+@@ -95,12 +95,12 @@
+     fable_u8 unknown05C[0x138];
+     C2DExtentsI renderTargetDimensions194;
+ 
+-    void InitVirtualPixels();
++    private: void InitVirtualPixels(); public:
+     void SetViewport(const C2DBoxI& viewport);
+     bool SetRenderTarget(CRenderTarget& target);
+ };
+ 
+-bool CDisplayManagerSetRenderTargetView::SetRenderTarget(
++bool CDisplayManager::SetRenderTarget(
+     CRenderTarget& target)
+ {
+     CSurface* renderColour = &renderColour0C;

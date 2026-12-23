@@ -1,0 +1,11 @@
+--- a/rebuild/include/engine/CVertexShader.h
++++ b/rebuild/include/engine/CVertexShader.h
+@@ -54,7 +54,7 @@
+         if (Data)
+             Data->Release();
+     }
+-    virtual CCharString GetDebugName() const;                            // slot 1  ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ
++    // slot 1 is CShaderBase::GetDebugName 0x00987CF0, no override in retail.
+     IDirect3DVertexShader9* GetD3DVertexShader() const;                  // ?GetD3DVertexShader@CVertexShader@@QBEPAUIDirect3DVertexShader9@@XZ
+ private:
+     virtual unsigned long CountReferences();                             // slot 2  0x009BE210 ?CountReferences@CVertexShader@@EAEKXZ

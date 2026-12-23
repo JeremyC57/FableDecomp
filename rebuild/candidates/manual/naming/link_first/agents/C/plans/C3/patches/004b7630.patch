@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b7630.cpp
++++ b/rebuild/src/compiled/00/4b/CLandscapeBackgroundPatch_vectordeletingdestructor_004b7630.cpp
+@@ -1,14 +1,15 @@
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
+ class CLandscapeBackgroundPatch { public:
+ // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_0099b510(CLandscapeBackgroundPatch* self);
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_0099b510(self);
++    reinterpret_cast<CWideString*>(self)->CWideString::~CWideString();
+     if (flags & 1)
+         operator delete(self);
+     return self;

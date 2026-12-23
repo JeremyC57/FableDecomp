@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/b9/CEngineSubPrimitiveRepeatedStaticMesh_scalardeletingdestructor_00b9c170.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSubPrimitiveRepeatedStaticMesh_scalardeletingdestructor_00b9c170.cpp
+@@ -8,16 +8,16 @@
+ // Both callees are declared but NOT defined in this TU so /O2 cannot
+ // inline them away -- the compiler must emit a real `call`.
+ 
+-struct CEngineSubPrimitiveRepeatedStaticMesh
+-{
+-    void Destroy();                 // @0x838a00
++#include "engine/CBaseClassNonCopyable.h"
++struct CEngineSubPrimitiveRepeatedStaticMesh : public CBaseClassNonCopyable {
++
+     void FreeSelf();                // @0x4c73b0
+     void *ScalarDeletingDestructor(unsigned int flags);
+ };
+ 
+ void *CEngineSubPrimitiveRepeatedStaticMesh::ScalarDeletingDestructor(unsigned int flags)
+ {
+-    Destroy();
++    this->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+     if (flags & 1)
+         FreeSelf();
+     return this;

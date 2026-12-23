@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/9c/std_list_T_009c6ec0_dtor_009c6ec0.cpp
++++ b/rebuild/src/compiled/00/9c/std_list_T_009c6ec0_dtor_009c6ec0.cpp
+@@ -3,17 +3,8 @@
+ // Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/9c/CActiveFile_OnReadFinished_009c6ec0.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x009C6CC0) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009C6EC0, 25 bytes.
+ 
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_009c6ec0 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x009C6CC0 (_List_base::clear, out of line)
+-    ~list_T_009c6ec0();
+-};
+-}
+-std::list_T_009c6ec0::~list_T_009c6ec0()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "engine/CFileInstaller.h"
++#include "stlport/fable_containers.h"
++template std::_List_base<CCountedPointer<const CFileInstaller::CFileInfo>, std::allocator<CCountedPointer<const CFileInstaller::CFileInfo> > >::~_List_base();

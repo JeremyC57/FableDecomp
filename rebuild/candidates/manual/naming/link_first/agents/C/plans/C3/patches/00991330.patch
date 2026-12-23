@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/99/CThreadedFileManager_scalardeletingdestructor_00991330.cpp
++++ b/rebuild/src/compiled/00/99/CThreadedFileManager_scalardeletingdestructor_00991330.cpp
+@@ -1,14 +1,6 @@
+-class CThreadedFileManager { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CThreadedFileManager_dtor(CThreadedFileManager* manager);
+-void operator delete(void*);
+-
+-void* __fastcall CThreadedFileManager_scalar_deleting_destructor(CThreadedFileManager* manager, int edx_unused, unsigned int flags)
+-{
+-    CThreadedFileManager_dtor(manager);
+-    if (flags & 1)
+-        operator delete(manager);
+-    return manager;
+-}
+\ No newline at end of file
++// CThreadedFileManager::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: calls the base destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCThreadedFileManager@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00991330, 30 bytes, thiscall `ret 4`; slot 0 of the class table 0x0129A164 (RTTI).
++// Naming (kit <KIT>): PDB egor+fablewin; was ?CThreadedFileManager_scalar_deleting_destructor@@YIPAXPAVCThreadedFileManager@@HI@Z.
++// TU: VC7.1 emits it beside the class table, in a file whose code stores that table: the constructor row 0x0098F3A0, included below (Option S).
++#include "../src/compiled/00/98/CThreadedFileManager_CThreadedFileManager_0098f3a0.cpp"

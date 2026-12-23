@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/9a/NBankFileManagerCRetailBank_scalardeletingdestructor_009ac7a0.cpp
++++ b/rebuild/src/compiled/00/9a/NBankFileManagerCRetailBank_scalardeletingdestructor_009ac7a0.cpp
+@@ -1,14 +1,6 @@
+-struct CRetailBank {
+-    void* vftable;
+-};
+-
+-void __fastcall CRetailBank_dtor(CRetailBank* bank);
+-void operator delete(void*);
+-
+-void* __fastcall CRetailBank_scalar_deleting_destructor(CRetailBank* bank, int edx_unused, unsigned int flags)
+-{
+-    CRetailBank_dtor(bank);
+-    if (flags & 1)
+-        operator delete(bank);
+-    return bank;
+-}
+\ No newline at end of file
++// NBankFileManager::CRetailBank::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: calls the base destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCRetailBank@NBankFileManager@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009AC7A0, 30 bytes, thiscall `ret 4`; slot 0 of the class table 0x0129B010 (RTTI).
++// Naming (kit <KIT>): PDB egor+fablewin; was ?CRetailBank_scalar_deleting_destructor@@YIPAXPAUCRetailBank@@HI@Z.
++// TU: VC7.1 emits it beside the class table, in a file whose code stores that table: the constructor row 0x009AC4D0, included below (Option S).
++#include "../src/compiled/00/9a/NBankFileManagerCRetailBank_CRetailBank_009ac4d0.cpp"

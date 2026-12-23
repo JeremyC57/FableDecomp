@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/b3/CStaticMapBankFile_CStaticMapBankFile_00b3ecc0.cpp
++++ b/rebuild/src/compiled/00/b3/CStaticMapBankFile_CStaticMapBankFile_00b3ecc0.cpp
+@@ -5,19 +5,19 @@
+ // Vtable 0x012A1EE4 is CStaticMapBankFile (rtti-vtables.tsv); the manifest module
+ // CCombatAbilityUseProjectileWeaponDef is a propagated label and wrong.
+ // Shape: `push esi ; mov esi,ecx ; call base ; push 1 ; mov ecx,esi ; mov [esi],vtable ; call setter ; mov eax,esi`.
+-struct CBankFile_Retail {              // engine/CBankFile.h exists but is not used: the retail base is 0x118 bytes; only its ctor and the empty setter are used
++struct CBankFileAsync {              // engine/CBankFile.h exists but is not used: the retail base is 0x118 bytes; only its ctor and the empty setter are used
+     virtual void v00();
+     unsigned char _body[0x118 - 4];
+-    CBankFile_Retail();                                // 0x009D5F80
+-    void SetIsStaticMap(bool isStaticMap);      // 0x009D5230 (empty body: `ret 4`)
++    CBankFileAsync();                                // 0x009D5F80
++    void SetNonCached(bool isStaticMap);      // 0x009D5230 (empty body: `ret 4`)
+ };
+ 
+-class CStaticMapBankFile : public CBankFile_Retail { public:
++class CStaticMapBankFile : public CBankFileAsync { public:
+     virtual void v00();                         // own vtable 0x012A1EE4
+     CStaticMapBankFile();
+ };
+ 
+ CStaticMapBankFile::CStaticMapBankFile()
+ {
+-    SetIsStaticMap(true);
++    SetNonCached(true);
+ }
+\ No newline at end of file

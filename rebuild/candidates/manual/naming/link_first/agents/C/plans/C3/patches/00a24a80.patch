@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/a2/C3DMeshInfo_BeginLoadingStats_00a24a80.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshInfo_BeginLoadingStats_00a24a80.cpp
+@@ -96,10 +96,10 @@
+ class CResourceBank { public:
+     void AddToLoadingQueue(CResource& resource);   // 0x009FC3D0 (NF34: Ego_r + FableWin; links into LoadingQueue +0x40)
+ };
+-class CMeshDataBank { public:
++class CBankFileAsync { public:
+     unsigned char _pad000[0x170];
+     CResourceBank ResourceBank;                    // +0x170
+-    CCountedPointer<CBankFileAsyncEntry> CreateEntry(unsigned long index);   // 0x009D58D0
++    CCountedPointer<CBankFileAsyncEntry> GetAsyncEntry(unsigned long index);   // 0x009D58D0
+ };
+ 
+ template <class T> class CIVCountedPointer { public:
+@@ -142,7 +142,7 @@
+ };
+ class C3DMeshInfo { public:
+     virtual void v00();
+-    CMeshDataBank*               Bank;             // +0x04
++    CBankFileAsync*               Bank;             // +0x04
+     unsigned long                Index;            // +0x08
+     CIVCountedPointer<CMeshData> MeshData;         // +0x0c
+     unsigned char _pad10[0x40];
+@@ -167,7 +167,7 @@
+     }
+     else if (GetFirstLoadedLOD() != -1)
+         return;
+-    CCountedPointer<CBankFileAsyncEntry> entry = Bank->CreateEntry(Index);
++    CCountedPointer<CBankFileAsyncEntry> entry = Bank->GetAsyncEntry(Index);
+     unsigned long offset = 0;
+     unsigned long size = entry->Bank->GetEntryDataSize(entry->Index);
+     for (unsigned long i = 0; IsLODPresent(i); ++i) {

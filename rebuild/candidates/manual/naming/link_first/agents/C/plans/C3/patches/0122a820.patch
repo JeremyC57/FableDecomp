@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a820_0122a820.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a820_0122a820.cpp
+@@ -1,10 +1,8 @@
+-struct AutoTinyThunkTarget
+-// Leaf: ?GlobalMethodTailThunk_0122a820@@YIXXZ
+-{
+-    void Invoke_0098d710();
+-};
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013ca8a8;
++
++#define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT
++#include "engine/CVertexShaderConstantLayout.h"
++extern CVertexShaderConstantLayout g_AutoTinyThunkObject_013ca8a8;
+ void __fastcall GlobalMethodTailThunk_0122a820()
+ {
+-    g_AutoTinyThunkObject_013ca8a8.Invoke_0098d710();
++    g_AutoTinyThunkObject_013ca8a8.CVertexShaderConstantLayout::~CVertexShaderConstantLayout();
+ }
+\ No newline at end of file

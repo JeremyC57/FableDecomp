@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/9d/std_sortheap_009d42b0.cpp
++++ b/rebuild/src/compiled/00/9d/std_sortheap_009d42b0.cpp
+@@ -11,11 +11,11 @@
+ //   comparator word is cached in ebx and pushed straight from it.
+ class CBankFile;
+ // CBankFile::CompareDataOffset (Ego_r.pdb, nested, 4 bytes), at namespace scope as in the landed relatives (catalog spelling).
+-struct CompareDataOffset {
++class CBankFile { public: class CompareDataOffset { public:
+     CBankFile* BankFile;                            // +0x00
+     bool operator()(unsigned long a, unsigned long b);   // 0x009CC640
+-};
+-typedef CompareDataOffset TComp;
++}; };
++typedef CBankFile::CompareDataOffset TComp;
+ namespace std {
+ 
+ template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>

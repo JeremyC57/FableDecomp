@@ -1,0 +1,42 @@
+--- a/rebuild/src/compiled/00/98/CAIStateGroupBase_AIActionSpeakAISpeechToTarget_009812c0.cpp
++++ b/rebuild/src/compiled/00/98/CAIStateGroupBase_AIActionSpeakAISpeechToTarget_009812c0.cpp
+@@ -16,29 +16,26 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++class CThingCreatureBase; template <class> class CIntelligentPointer; template <> class CIntelligentPointer<class CThingCreatureBase> : CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+     virtual void v00();
+-    CIntelligentPointerCreature(const CIntelligentPointerCreature& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-};
++    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++}; typedef CIntelligentPointer<class CThingCreatureBase> CIntelligentPointerCreature;
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<const CThing>, vtable 0x01237F1C
++class CThing;  template <> class CIntelligentPointer<class CThing const> : CBaseIntelligentPointer { public:      // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+     virtual void v00();
+-    CIntelligentPointerThing(const CIntelligentPointerThing& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-};
++    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++}; typedef CIntelligentPointer<class CThing const> CIntelligentPointerThing;
+ 
+ enum EAIActionRepeat { AI_ACTION_REPEAT_NONE };
+ enum EAIActionReturn { AI_ACTION_RETURN_NONE };
+ 
+ class CAIStateGroupBase { public:
+     virtual ~CAIStateGroupBase();
+-    EAIActionReturn AIAction_SpeakToTarget(EAIActionRepeat repeat, CIntelligentPointerCreature speaker,
+-        CIntelligentPointerThing target, unsigned long speech, bool interrupt, long priority, bool wait);   // 0x00980BD0
+-    EAIActionReturn AIAction_SpeakAISpeechToTarget(EAIActionRepeat repeat, CIntelligentPointerCreature speaker,
+-        CIntelligentPointerThing target, unsigned long speech, bool interrupt, long priority);
++    protected: EAIActionReturn AIAction_SpeakToTarget(EAIActionRepeat repeat, CIntelligentPointerCreature speaker, CIntelligentPointerThing target, unsigned long speech, bool interrupt, long priority, bool wait); public:   // 0x00980BD0
++    protected: EAIActionReturn AIAction_SpeakAISpeechToTarget(EAIActionRepeat repeat, CIntelligentPointerCreature speaker, CIntelligentPointerThing target, unsigned long speech, bool interrupt, long priority); public:
+ };
+ 
+-EAIActionReturn CAIStateGroupBase::AIAction_SpeakAISpeechToTarget(EAIActionRepeat repeat, CIntelligentPointerCreature speaker,
+-    CIntelligentPointerThing target, unsigned long speech, bool interrupt, long priority)
++EAIActionReturn CAIStateGroupBase::AIAction_SpeakAISpeechToTarget(EAIActionRepeat repeat, CIntelligentPointerCreature speaker, CIntelligentPointerThing target, unsigned long speech, bool interrupt, long priority)
+ {
+     return AIAction_SpeakToTarget(repeat, speaker, target, speech, interrupt, priority, true);
+ }
+\ No newline at end of file

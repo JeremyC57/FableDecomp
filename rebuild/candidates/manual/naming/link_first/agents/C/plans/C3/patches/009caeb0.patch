@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/9c/global_ResizeCRetailVector009caeb0_009caeb0.cpp
++++ b/rebuild/src/compiled/00/9c/global_ResizeCRetailVector009caeb0_009caeb0.cpp
+@@ -12,11 +12,11 @@
+ // is propagated across element sizes; names are descriptive. One of 17 bodies of this shape.
+ extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);
+ 
+-struct CRetailVector_009caeb0 {
++namespace NGameText { class CDataBankEntry; } namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class NGameText::CDataBankEntry *, class std::allocator<class NGameText::CDataBankEntry *> > { public:
+     long* first;                      // +0
+     long* last;                       // +4
+     long* end;                        // +8
+-    void InsertN(long* where, unsigned long count, const long& value);   // 0x009CAA30
++    void _M_fill_insert(class NGameText::CDataBankEntry ** where, unsigned int count, class NGameText::CDataBankEntry *const & value);   // 0x009CAA30
+     static long* CopyDown(long* src, long* srcEnd, long* dest)
+     {
+         if (src == srcEnd)
+@@ -25,12 +25,12 @@
+         return (long*)((char*)memmove(dest, src, bytes) + bytes);
+     }
+     void Resize_CRetailVector_009caeb0(unsigned long n, const long& value);
+-};
++}; } typedef std::vector<class NGameText::CDataBankEntry *, class std::allocator<class NGameText::CDataBankEntry *> > CRetailVector_009caeb0;
+ 
+ void CRetailVector_009caeb0::Resize_CRetailVector_009caeb0(unsigned long n, const long& value)
+ {
+     if (n < (unsigned long)(last - first))
+         last = CopyDown(last, last, first + n);   // erase(begin() + n, end())
+     else
+-        InsertN(last, n - (last - first), value);
++        _M_fill_insert((class NGameText::CDataBankEntry **)(last), (unsigned int)(n - (last - first)), (class NGameText::CDataBankEntry *const &)(value));
+ }
+\ No newline at end of file

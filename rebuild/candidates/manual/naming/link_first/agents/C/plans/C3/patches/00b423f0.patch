@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineWorldMap_CEngineWorldMap_00b423f0.cpp
+@@ -53,12 +53,12 @@
+     unsigned char _body[0x14c - 4];
+     RTL_CRITICAL_SECTION_ CriticalSection;         // +0x14c
+     CBankFileAsync();                              // 0x009D5F80
+-    void SetIsStaticMap(bool isStaticMap);         // 0x009D5230 (empty body: `ret 4`)
++    void SetNonCached(bool isStaticMap);         // 0x009D5230 (empty body: `ret 4`)
+ };
+ class CStaticMapBankFile : public CBankFileAsync { // vtable 0x012A1EE4
+ public:
+     virtual void v00();
+-    CStaticMapBankFile() { SetIsStaticMap(true); }
++    CStaticMapBankFile() { SetNonCached(true); }
+ };
+ struct CEngineWorldMapSettings {                   // local model of the settings record passed in
+     unsigned char _pad0[0x5c];

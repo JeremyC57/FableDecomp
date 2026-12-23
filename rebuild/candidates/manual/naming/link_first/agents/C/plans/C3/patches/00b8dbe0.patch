@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_FrameStart_00b8dbe0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineOcclusionManager_FrameStart_00b8dbe0.cpp
+@@ -22,12 +22,12 @@
+     RetailWord capacity;
+     void resize(RetailWord, const SOccluderBehaviour&); // vector<28>::resize, 0x00B8F780
+ };
+-struct CHandleMapVector {
++namespace std { template <class, class> struct pair; template <class> class allocator; template <class, class> class vector; template <> class vector<struct std::pair<unsigned long, unsigned long>, class std::allocator<struct std::pair<unsigned long, unsigned long> > > { public:
+     RetailWord begin;
+     RetailWord end;
+     RetailWord capacity;
+-    void resize(RetailWord); // vector<pair<unsigned long,unsigned long>>::resize, 0x009B8350
+-};
++    void resize(unsigned int RetailWord); // vector<pair<unsigned long,unsigned long> >::resize, 0x009B8350
++}; } typedef std::vector<struct std::pair<unsigned long, unsigned long>, class std::allocator<struct std::pair<unsigned long, unsigned long> > > CHandleMapVector;
+ struct CEngineOcclusionManager_FrameStart : CEngineOcclusionManager {
+     void FrameStart(const CEngineComponentParams&);
+ };
+@@ -52,5 +52,5 @@
+     ++CurrentFrame;
+     SOccluderBehaviour unusedFillValue;
+     reinterpret_cast<COccluderVector *>(base + 0x24024)->resize(0, unusedFillValue);
+-    reinterpret_cast<CHandleMapVector *>(base + 0x2403c)->resize(0);
++    reinterpret_cast<CHandleMapVector *>(base + 0x2403c)->resize((unsigned int)(0));
+ }
+\ No newline at end of file

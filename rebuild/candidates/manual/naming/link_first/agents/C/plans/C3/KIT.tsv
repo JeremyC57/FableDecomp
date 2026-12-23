@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0x00988290	access	respell	callee		?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	0x00B54100,0x00B54210,0x00B54310,0x00B6E010,0x00B8D420,0x00BEACA0	
+0x009887B0	access	respell	callee		?SetVSMatrixConstantTransposed@CShaderRenderManager@@AAEXJABVCMatrix3x4@@K@Z	0x009899B0	
+0x009AB2F0	access	respell	callee		?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V1@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@V1@@2@0@Z	0x009ABDB0	
+0x009D0EF0	access	respell	callee		?FindEmptyBlockOffset@CBankFile@@AAEKK@Z	0x009D1260	
+0x009D0FC0	access	respell	callee		?GetAllocatedBlockSize@CBankFile@@AAEKK@Z	0x009D1260	

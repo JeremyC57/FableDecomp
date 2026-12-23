@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/9c/NGameTextCDataBankGroupEntry_BuildGroup_009c8700.cpp
++++ b/rebuild/src/compiled/00/9c/NGameTextCDataBankGroupEntry_BuildGroup_009c8700.cpp
+@@ -78,7 +78,7 @@
+     void* Entries[3];                                // +0x1c retail CArray<long> (12 bytes)
+     CCountedPointer<CBankFileAsyncData> PFileData;   // +0x28
+     void* Owner;                                     // +0x30
+-    void ReadFromDataStream(CMemoryDataInputStream* stream);   // 0x009C8470
++    void ReadFromDataStream(class CDataInputStream & stream);   // 0x009C8470
+ };
+ }
+ 
+@@ -97,7 +97,7 @@
+         if (!PGroup->PFileData->IsFinished())
+             PGroup->PFileData->WaitUntilFinished();
+         CMemoryDataInputStream stream(PGroup->PFileData->GetData(), PGroup->PFileData->GetDataSize());
+-        PGroup->ReadFromDataStream(&stream);
++        PGroup->ReadFromDataStream(*(class CDataInputStream*)(&stream));
+         PGroup->PFileData.Clear();
+     }
+ }
+\ No newline at end of file

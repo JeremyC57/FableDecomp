@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/41/CCombatWheel_ResetRings_00414ef0.cpp
++++ b/rebuild/src/compiled/00/41/CCombatWheel_ResetRings_00414ef0.cpp
+@@ -1,5 +1,6 @@
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ struct Ring { int dummy; };
+-extern void __fastcall Ring_dtor(Ring* r);
+ extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+ struct RingVec { Ring* first; Ring* last; };
+ 
+@@ -8,7 +9,7 @@
+     Ring* p = self->first;
+     Ring* e = self->last;
+     while (p != e) {
+-        Ring_dtor(p);
++        reinterpret_cast<CCharString*>(p)->CCharString::~CCharString();
+         p++;
+     }
+     if (self->first)

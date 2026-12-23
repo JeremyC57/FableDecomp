@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0056c820.cpp
++++ b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0056c820.cpp
+@@ -14,14 +14,14 @@
+     ~CWideString();            // -> 0x99b510
+ };
+ 
+-struct StrA {
++struct CCharString {
+     void* p;
+-    ~StrA();            // -> 0x99eae0
++    ~CCharString();            // -> 0x99eae0
+ };
+ 
+ struct SymPair {
+     char   _pad[0x10];  // 0x00..0x0F
+-    StrA   first;       // +0x10
++    CCharString   first;       // +0x10
+     CWideString   subA;        // +0x14
+     CWideString   subB;        // +0x18
+     ~SymPair();

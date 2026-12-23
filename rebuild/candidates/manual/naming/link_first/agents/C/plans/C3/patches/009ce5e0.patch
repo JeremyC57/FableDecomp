@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/9c/CBankFile_AddEntryMultipleFiles_009ce5e0.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_AddEntryMultipleFiles_009ce5e0.cpp
+@@ -18,6 +18,7 @@
+ //   take different frame slots and VC7.1 cross-jumps only the ~CCharString call (two InitEntry calls stay). EntryExists 0x009CC190
+ //   and the CBankFileEntryUpdateData ctor 0x009CC6A0 are expanded inline (same TU, bodies visible); STLport resize(n, x) bodies are
+ //   visible but called out of line (FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE), vector<CCharString>::resize(n) is declared only.
++#define FABLE_RETAIL_CBANKFILE_CRUNTIMEDATA_CTOR
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+ #define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES

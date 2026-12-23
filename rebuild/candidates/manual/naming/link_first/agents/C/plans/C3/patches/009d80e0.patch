@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/9d/std_list_T_009d80e0_dtor_009d80e0.cpp
++++ b/rebuild/src/compiled/00/9d/std_list_T_009d80e0_dtor_009d80e0.cpp
+@@ -3,17 +3,9 @@
+ // Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/9d/CActiveFile_OnReadFinished_009d80e0.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x009D7DB0) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009D80E0, 25 bytes.
+ 
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_009d80e0 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x009D7DB0 (_List_base::clear, out of line)
+-    ~list_T_009d80e0();
+-};
+-}
+-std::list_T_009d80e0::~list_T_009d80e0()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++class CBankFileAsyncData;
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++template std::list<CCountedPointer<CBankFileAsyncData>, std::allocator<CCountedPointer<CBankFileAsyncData> > >::~list();

@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/99/CWideString_Sizeof_0099b2a0.cpp
++++ b/rebuild/src/compiled/00/99/CWideString_Sizeof_0099b2a0.cpp
+@@ -1,10 +1,10 @@
+ // CWideString::Sizeof @ 0099b2a0
+ // Leaf: ?CWideString_Sizeof@@YIKPAVCWideString@@@Z
+ struct WVec { long begin; long end; };
+-class CWideString { public: WVec* vec; };
++class CWideString { public: unsigned long Sizeof() const; private: public: WVec* vec; };
+ 
+-unsigned long __fastcall CWideString_Sizeof(CWideString* self)
+-{
++unsigned long CWideString::Sizeof() const
++{ const CWideString* self = this;
+     WVec* v = self->vec;
+     unsigned long r = 4;
+     if (v != 0)

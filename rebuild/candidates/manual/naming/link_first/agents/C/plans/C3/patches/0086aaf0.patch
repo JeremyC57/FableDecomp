@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0.cpp
++++ b/rebuild/src/compiled/00/86/ConsvalstdallocatorstdpairCWideStringconstfloatstdpairCWideStringconstfloatstd_pairCWideStringfloat_0086aaf0.cpp
+@@ -1,15 +1,12 @@
+-// _Cons_val for std::pair<CWideString const, float>
++// _Cons_val for std::pair<CCharString const, float>
+ // __fastcall: ecx = dest pair*, edx = source pair*
+-typedef unsigned int size_t_;
+-inline void* operator new(size_t_, void* p) { return p; }
++#include <new>
+ 
+-namespace N_0099ec30 { struct CWideString {
+-    void* buf;                          // +0
+-    CWideString(const CWideString& o);  // copy-ctor -> call 0x99ec30 (external)
+-}; } using N_0099ec30::CWideString;
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ 
+ struct WPair {
+-    CWideString first;   // +0 (one pointer)
++    CCharString first;   // +0 (one pointer)
+     float second;        // +4
+ };
+ 
+@@ -17,7 +14,7 @@
+ void __fastcall _Cons_val(WPair* _Ptr, WPair* _Val)
+ {
+     if (_Ptr != 0) {
+-        new (_Ptr) CWideString(_Val->first);
++        new (_Ptr) CCharString(_Val->first);
+         _Ptr->second = _Val->second;
+     }
+ }
+\ No newline at end of file

@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/bc/CEngineSubPrimitiveWeaponTrail_scalardeletingdestructor_00bcc4f0.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineSubPrimitiveWeaponTrail_scalardeletingdestructor_00bcc4f0.cpp
+@@ -8,16 +8,16 @@
+ // Both callees are declared but NOT defined in this TU so /O2 cannot
+ // inline them away -- the compiler must emit a real `call`.
+ 
+-struct CEngineSubPrimitiveWeaponTrail
+-{
+-    void Destroy();                 // @0x838a00
++#include "engine/CBaseClassNonCopyable.h"
++struct CEngineSubPrimitiveWeaponTrail : public CBaseClassNonCopyable {
++
+     void FreeSelf();                // @0x4c73b0
+     void *ScalarDeletingDestructor(unsigned int flags);
+ };
+ 
+ void *CEngineSubPrimitiveWeaponTrail::ScalarDeletingDestructor(unsigned int flags)
+ {
+-    Destroy();
++    this->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+     if (flags & 1)
+         FreeSelf();
+     return this;

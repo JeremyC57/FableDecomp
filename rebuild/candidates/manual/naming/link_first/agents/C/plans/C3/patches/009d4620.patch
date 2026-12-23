@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/9d/STL_partialsort_009d4620.cpp
++++ b/rebuild/src/compiled/00/9d/STL_partialsort_009d4620.cpp
+@@ -47,13 +47,13 @@
+     }
+ };
+ 
+-struct CompareDataOffset {                         // CBankFile::CompareDataOffset: holds the bank
++class CBankFile { public: class CompareDataOffset { public:                         // CBankFile::CompareDataOffset: holds the bank
+     const CBankFile_Retail* m_pBank;
+     bool operator()(unsigned long a, unsigned long b) const
+     {
+         return m_pBank->GetEntryDataOffset(a) < m_pBank->GetEntryDataOffset(b);
+     }
+-};
++}; private: public:  };
+ 
+ namespace std {
+ template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+@@ -87,7 +87,7 @@
+             __pop_heap(__first, __middle, __i, _Tp(*__i), __comp, (int*)0);
+     sort_heap(__first, __middle, __comp);
+ }
+-template void __fastcall __partial_sort<unsigned long*, unsigned long, CompareDataOffset>(unsigned long*, unsigned long*,
++template void __fastcall __partial_sort<unsigned long*, unsigned long, CBankFile::CompareDataOffset>(unsigned long*, unsigned long*,
+                                                                                        unsigned long*, unsigned long*,
+-                                                                                       CompareDataOffset);
++                                                                                       CBankFile::CompareDataOffset);
+ }
+\ No newline at end of file

@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/b3/CShaderLayoutOwner00b3eb90_CShaderLayoutOwner00b3eb90_00b3eb90.cpp
++++ b/rebuild/src/compiled/00/b3/CShaderLayoutOwner00b3eb90_CShaderLayoutOwner00b3eb90_00b3eb90.cpp
+@@ -13,13 +13,13 @@
+     long m_b;                               // +8
+ };
+ 
+-struct CLayoutBase {
++struct CVertexShaderConstantLayout {
+     virtual void v00();
+-    ~CLayoutBase();                         // 0x0098D710
++    virtual ~CVertexShaderConstantLayout();                         // 0x0098D710
+     unsigned char _pad[0x148];              // +0x4..+0x14b
+ };
+ 
+-struct __declspec(novtable) CShaderLayoutOwner_00b3eb90 : CLayoutBase {
++struct __declspec(novtable) CShaderLayoutOwner_00b3eb90 : CVertexShaderConstantLayout {
+     CLayoutEntry m_entry0;                  // +0x14c
+     CLayoutEntry m_entry1;                  // +0x158
+     CLayoutEntry m_entry2;                  // +0x164

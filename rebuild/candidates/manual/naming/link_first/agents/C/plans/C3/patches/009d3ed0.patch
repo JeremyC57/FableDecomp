@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/9d/STL_finalinsertionsort_009d3ed0.cpp
++++ b/rebuild/src/compiled/00/9d/STL_finalinsertionsort_009d3ed0.cpp
+@@ -12,27 +12,28 @@
+ // Layout: the comparator holds the bank (retail CBankFile model of the landed siblings; only its pointer is passed here).
+ struct CBankFile_Retail;
+ 
+-struct CompareDataOffset {                         // CBankFile::CompareDataOffset: holds the bank
++class CBankFile { public: class CompareDataOffset { public:                         // CBankFile::CompareDataOffset: holds the bank
+     const CBankFile_Retail* m_pBank;
+-};
++}; private: public:  };
+ 
+-void __fastcall __insertion_sort(unsigned long* first, unsigned long* last, CompareDataOffset comp);                // 0x009D3B90
+-void __fastcall __unguarded_linear_insert(unsigned long* last, unsigned long value, CompareDataOffset comp);   // 0x009D2FC0
++void __fastcall __insertion_sort(unsigned long* first, unsigned long* last, CBankFile::CompareDataOffset comp);                // 0x009D3B90
++namespace std { template <class _A0, class _A1, class _A2> void __fastcall __unguarded_linear_insert(_A0, _A1, _A2); }   // 0x009D2FC0
+ 
+ static const int __stl_threshold = 16;
+ 
+-inline void __unguarded_insertion_sort_aux(unsigned long* first, unsigned long* last, unsigned long*, CompareDataOffset comp)
++inline void __unguarded_insertion_sort_aux(unsigned long* first, unsigned long* last, unsigned long*, CBankFile::CompareDataOffset comp)
+ {
+     for (unsigned long* i = first; i != last; ++i)
+-        __unguarded_linear_insert(i, *i, comp);
++        std::__unguarded_linear_insert<unsigned long *, unsigned long, class CBankFile::CompareDataOffset >(i, *i, comp);
+ }
+ 
+-inline void __unguarded_insertion_sort(unsigned long* first, unsigned long* last, CompareDataOffset comp)
++inline void __unguarded_insertion_sort(unsigned long* first, unsigned long* last, CBankFile::CompareDataOffset comp)
+ {
+     __unguarded_insertion_sort_aux(first, last, (unsigned long*)0, comp);
+ }
+ 
+-void __fastcall __final_insertion_sort(unsigned long* first, unsigned long* last, CompareDataOffset comp)
++ namespace std {  template <class _A0, class _A1> void __fastcall __final_insertion_sort(_A0, _A0, _A1); }
++template <> void __fastcall std::__final_insertion_sort<unsigned long *, class CBankFile::CompareDataOffset >(unsigned long * first, unsigned long * last, class CBankFile::CompareDataOffset comp)
+ {
+     if (last - first > __stl_threshold) {
+         __insertion_sort(first, first + __stl_threshold, comp);

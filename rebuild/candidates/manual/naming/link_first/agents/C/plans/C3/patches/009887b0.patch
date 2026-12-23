@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/98/CShaderRenderManager_SetVSMatrixConstantTransposed_009887b0.cpp
++++ b/rebuild/src/compiled/00/98/CShaderRenderManager_SetVSMatrixConstantTransposed_009887b0.cpp
+@@ -110,11 +110,11 @@
+ class CShaderRenderManager { public:
+     unsigned char     _pad000[0x1d4];
+     IDirect3DDevice9* D3DDevice;                 // +0x1d4
+-    void SetVSMatrixConstantTransposed(unsigned long startRegister, const CMatrix* matrix, unsigned long rows);
++    private: void SetVSMatrixConstantTransposed(long startRegister, class CMatrix3x4 const & matrix, unsigned long rows); public:
+ };
+ 
+-void CShaderRenderManager::SetVSMatrixConstantTransposed(unsigned long startRegister, const CMatrix* matrix, unsigned long rows)
+-{
++void CShaderRenderManager::SetVSMatrixConstantTransposed(long startRegister, class CMatrix3x4 const & matrix_, unsigned long rows)
++{ struct CMatrix const * matrix = (struct CMatrix const *)&matrix_;
+     unsigned int transposed[12];
+     transposed[0] = matrix->m[0];
+     transposed[1] = matrix->m[3];
