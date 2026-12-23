@@ -3124,3 +3124,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/NEntityEvents_CEventHitThing.h	naming	claimed	plan O2_5B: add-only opt-in
 2026-12-23	B	00cb0ca0	naming	released	to account A: thin row of 0x00CB0F10 in its wrong-binding repair kit
 2026-12-23	B	00bfee7a	naming	claimed	B_LHNET_1: one word, __fastcall for __thiscall, as the row is graded
+2026-12-23	B	005c2ad8	naming	claimed	B_FILLN_1: caller of vector<CItem>::resize, own PDB name
