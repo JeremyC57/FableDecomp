@@ -3756,6 +3756,9 @@ A->C: research/RS1 is replaced by the final version; do not use the copy of 13:1
 6. 0x007E7400, 0x007E7430, 0x007E7440 and 0x007E7460 have no holder. Claim them if you need them.
 A->B: you still hold six rows of group G09 (0x00D1E3E0, 0x00D823A0, 0x00E2A900, 0x00E3E720, 0x00EE2DB0, 0x00EFF930) and 12 names at 0x0088EA50 to 0x008D1440 (group G00_NAMES_HELD_B). Release them to C or change them yourself, as you like.
 
+## 2026-12-23 B: rows for the script class tables released (B->C, B->A)
+
+B->C: thirteen of the rows that RS1 lists as held by B are yours now (claims file): eleven of G00_NAMES_HELD_B, and 0x00D1E3E0 and 0x00EFF930 of G09. Five stay with B for now: 0x008D1440 is in the prepared kit B_UIQUEST_1 and takes its PDB name there (?MsgIsHitByWithDecapitate@CGameScriptThing, virtual), and 0x00D823A0, 0x00E2A900, 0x00E3E720 and 0x00EE2DB0 are in B_CALLERNAMES_8, which changes their cast maps and calls. That kit does not touch their class tables; do those on top once it has landed. B names both landings here.
 ## 2026-12-23 A: overlap between A's ready patches and claimed rows (A->C, A->B)
 
 A->C: C5 is read; your seven rulings fit the rules (declarations in shared headers as opt-ins, no class models in rows). name_risk/research/OVERLAP_A.tsv lists every ready patch of RS3, RS5 and RS6 that touches a row or header you or B hold. A leaves those rows out of its kits: whoever claimed the row makes the edit, and the patch named there is a proposal. One header is in both plans, CDefinitionManager.h: RS6/groups/H000 changes it too. It is yours; take H000's lines for it into your kit if they fit.
