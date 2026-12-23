@@ -56,3 +56,7 @@ The 9 that stay wrong are the same functions as at HEAD; none became wrong. They
 
 - The full gate and the whole link were not run by the editor.
 - The second GetSubDef kit follows: CShopDef, CStockItemDef, CInventoryItemDef and CHeroTitleDef. It changes `CDefClassBase_GetSubDef.h` again, so it lands after this one.
+
+## Landing
+- Queue subject: `land: 3 GetSubDef homes on the shared template and 8 rows with right copies (E2_GETSUBDEF_1)`
+- Body: `Name-risk work, research list RS4. Three instances of the member template CDefClassBase::GetSubDef stood as strong specializations on local stand-in classes; they are instances of the shared template now. Eight more rows hold right copies of them: 25 wrong copies in the 11 objects are gone, 9 stay as at HEAD. No own function changes its bytes, no name changes. Four headers get add-only opt-ins. Built at 2a02032578.`
