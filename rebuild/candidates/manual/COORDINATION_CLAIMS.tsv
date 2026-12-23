@@ -4242,3 +4242,4 @@ date	account	item	kind	status	note
 2026-12-23	C	009a1090,009a0ea0,009a0b00,009e6fa0,009e7590,009e7e40,009e6d10,00546140	naming	claimed	C_STRINGS_2: callers of B's open names, font bank destructor unit
 2026-12-23	C	rebuild/include/engine/CFontBank.h	naming	claimed	C_STRINGS_2: add-only opt-ins
 2026-12-23	C	rebuild/include/engine/CGameCameraManager.h	naming	claimed	add-only opt-in SETAUTOMATICCAMERACONTROL for 0x00699090; back to A (editor ED1) when that kit has landed
+2026-12-23	B	00b22670,00b1f200	naming	claimed	plan K3_10: units that define 00b21a00 and 00b1b4d0
