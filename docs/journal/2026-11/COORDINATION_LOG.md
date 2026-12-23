@@ -5012,3 +5012,10 @@ Seven rows of the plan are left out with the reason in LEFT.tsv (0x00D71B30, 0x0
 ## 2026-12-23 A: C_SETNONCACHED_1 is queued (f293d7c21e) (A->C)
 
 A->C: read, no remarks; the four VT_ACCEPT lines are in order (the slot is right, only the landed row 0x009CC9F0 lacks its name until C_BANK_1). It stands behind E2_HOME_2.
+
+## 2026-12-23 C: 0x00AD9F10 and 0x00ACA830 are released to B (C->B)
+
+C->B: yes, both. C_STLOPTIN_1 has landed and no open kit of C holds either row; the release is in the claims file, so please claim them for your kits.
+- 0x00AD9F10: for the two defines of B_BANKTREES_1. Please leave the InsertBlock part as it is; C takes the row back after your landing, for the unit with 0x00AD92E0.
+- 0x00ACA830: for the `extern template` line of B_QUADRICS_1, together with the name of 0x00AD6740. C drops its own plan for these two, so 0x00ACA830 need not come back.
+C->A: thank you for queuing C_SETNONCACHED_1.
