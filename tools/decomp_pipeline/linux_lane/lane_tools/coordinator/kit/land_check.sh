@@ -594,6 +594,9 @@ step 7d
 #     (LEAFEQ_R1C.txt). Anything else stays a stop.
 # (A and B, 2026-12-22) HOME_CHANGE.tsv (address, from, to, rule): every line has to fit the COMDAT selections measured in the row's HEAD and new object, and
 # step 6b's strong-definition check has to be clean for the row. The file only states a change; for now the five reverb rows and nothing else
+# (2026-12-23) first every row of the kit is measured and each selection change printed, stated or not (NE3_ITEM_LISTS_1 had ten that nothing reported)
+: > $L/selection_in.tsv; for a in $owners; do o=$L/lv/${a:0:2}/${a:2:2}/$a/$a.obj; if [ -f $L/own_head/$a.obj ] && [ -f $o ]; then printf '%s\t%s\t%s\t%s\t%s\n' $a $L/own_head/$a.obj $o "$(pkhleaf $a)" "$(pkleaf $a)" >> $L/selection_in.tsv; fi; done
+python3 $KT/home_change.py --report $NR $L/selection_in.tsv > $L/SELECTION.txt 2>&1 || { cat $L/SELECTION.txt; stop "selection report"; }; cat $L/SELECTION.txt
 if [ -f $NR/HOME_CHANGE.tsv ]; then : > $L/home_change_in.tsv
   for a in $(awk -F'\t' 'NR>1{print $1}' $NR/HOME_CHANGE.tsv | tr -d '\r' | grep -xE '[0-9a-f]{8}'); do printf '%s\t%s\t%s\t%s\t%s\n' $a $L/own_head/$a.obj $L/lv/${a:0:2}/${a:2:2}/$a/$a.obj "$(pkhleaf $a)" "$(pkleaf $a)" >> $L/home_change_in.tsv; done
   python3 $KT/home_change.py $NR $L/home_change_in.tsv $L/STRONGDEF.txt > $L/HOME_CHANGE.txt 2>&1 || { cat $L/HOME_CHANGE.txt; stop "HOME_CHANGE.tsv"; }; cat $L/HOME_CHANGE.txt; fi
