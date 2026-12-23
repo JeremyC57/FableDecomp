@@ -1,0 +1,15 @@
+00a3d570.obj ??_7C3DAnimationState@@6B@ retail 01249f50 slots 1 BAD notes 0
+  0 OK 005508b0 ??_EC3DAnimationState@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 5, 1 emitted (our table is short)
+00a3d570.obj ??_7C3DAnimationStateAlpha@@6B@ retail 01265128 slots 1 BAD notes 0
+  0 OK 0070fe30 ??_EC3DAnimationStateAlpha@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 5, 1 emitted (our table is short)
+00a3d570.obj ??_7C3DAnimationStateBase@@6B@ retail 01249f34 slots 1 BAD notes 0
+  0 OK 00550820 ??_EC3DAnimationStateBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+00a3d570.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 1 BAD notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+GATE2 BAD

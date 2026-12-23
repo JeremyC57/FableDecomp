@@ -1,0 +1,13 @@
+stand-in 009b54e0 -> 009b2620 ??$__uninitialized_copy@PBU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0 | home self ??$__uninitialized_copy@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0
+stand-in 009b54e0 -> 009b2620 ??$__uninitialized_copy@PBU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0 | home self ??$__uninitialized_copy@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0
+stand-in 009bd910 -> 009be100 ?pop_front@?$list@UCSubTitle@@@std@@QAEXXZ | home self ?pop_front@?$list@UCSubTitle@@V?$allocator@UCSubTitle@@@std@@@std@@QAE
+stand-in 009c53a0 -> 009c72b0 ??0CActiveFile@CFileInstaller@@QAE@ABV01@@Z | home self ??0CActiveFile@@QAE@ABU0@@Z
+stand-in 009cb4e0 -> 009ca4c0 ??$__uninitialized_copy@PAVCDataBankTextEntry@NGameText@@PAV12@@std@@Y | home self ?UninitCopy_CountedPointerLong_009ca4c0@@YIPAUSCountedPointerLong_009c
+stand-in 009cb4e0 -> 009ca4c0 ??$__uninitialized_copy@PAVCDataBankTextEntry@NGameText@@PAV12@@std@@Y | home self ?UninitCopy_CountedPointerLong_009ca4c0@@YIPAUSCountedPointerLong_009c
+stand-in 00a84940 -> 00a82000 ??$__copy@PBU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@ | home self ??$__copy@PAV?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@
+stand-in 00a84940 -> 00a82000 ??$__copy@PBU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@ | home self ??$__copy@PAV?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@
+stand-in 00adce60 -> 00a96e40 ??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@ | home self ??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QA
+stand-in 00b2bd80 -> 009fd1e0 ?Save@CGraphicHeader@CGraphicDataBank@@QBEXAAVCDataOutputStream@@@Z | home self ?Save@CGraphicHeader@@QAEXPAVCDataOutputStream@@@Z
+stand-in 00b6fa40 -> 00989bf0 ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ | home self ?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsVi
+stand-in 00b70230 -> 00989bf0 ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ | home self ?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsVi
+CALLTARGETS C_LOCALBODIES_1: 420 references, 0 BAD, 0 BAD VALUE, 12 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,0 +1,5 @@
+# leaf ??0?$pair@KVC3DMeshVolume@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCContainmentVolume@@@@QAE@XZ
+EQ	EQ	00824480	c	pickany	53	53	n	n	??1?$CCountedPointer@VCContainmentVolume@@@@QAE@XZ
+EQ	EQ	00a0a3d0	c	pickany	20	20	n	n	??0C3DMeshVolume@@QAE@XZ
+NEQ	NEQ	00a32690	c	pickany	49	60	n	n	??1C3DMeshVolume@@QAE@XZ

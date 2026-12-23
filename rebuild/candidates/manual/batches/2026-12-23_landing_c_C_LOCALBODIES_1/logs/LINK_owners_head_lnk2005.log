@@ -1,0 +1,1 @@
+00b70230.obj : error LNK2005: "private: void __thiscall CEngineWaterRenderer::RenderBackgroundList(class CArray<class CEngineWaterBackgroundSubPatch *> &,float)" (?RenderBackgroundList@CEngineWaterRenderer@@AAEXAAV?$CArray@PAVCEngineWaterBackgroundSubPatch@@@@M@Z) already defined in 00b6fa40.obj

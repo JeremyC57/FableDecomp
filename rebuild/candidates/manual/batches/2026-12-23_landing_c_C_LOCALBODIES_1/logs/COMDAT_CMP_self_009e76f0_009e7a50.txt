@@ -1,0 +1,13 @@
+selection	2	2	same
+size	229	229	same
+value	0	0	same
+bytes	644aeead6bfc8654a0d9e01804550bd204267129	644aeead6bfc8654a0d9e01804550bd204267129	same
+relocs	7	7	same
+  reloc	+40	type 20	_malloc
+  reloc	+5a	type 20	??$__uninitialized_copy@PAVCSymbolInfo@CSymbolMap@@PAV12@@std@@YIPAVCSymbolInfo@CSymbolMap@@PAV12@00ABU__false_type@0@@Z
+  reloc	+75	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+85	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+a5	type 20	??$__uninitialized_fill_n@PAVCSymbolInfo@CSymbolMap@@IV12@@std@@YIPAVCSymbolInfo@CSymbolMap@@PAV12@IABV12@ABU__false_type@0@@Z
+  reloc	+c1	type 20	??$__uninitialized_copy@PAVCSymbolInfo@CSymbolMap@@PAV12@@std@@YIPAVCSymbolInfo@CSymbolMap@@PAV12@00ABU__false_type@0@@Z
+  reloc	+ca	type 20	?_M_clear@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@IAEXXZ
+IDENTICAL

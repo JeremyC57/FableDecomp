@@ -1,0 +1,3 @@
+00aa7550.obj ??_7CChunkedFileSaver@@6B@ retail 0129e46c slots 1 OK notes 0
+  0 OK 00aa8d30 ??_ECChunkedFileSaver@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

@@ -1,0 +1,11 @@
+# leaf ?_M_insert_overflow@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXPAVCSymbolInfo@CSymbolMap@@ABV34@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CSymbolInfo@CSymbolMap@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CSymbolInfo@CSymbolMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$_Construct@VCSymbolInfo@CSymbolMap@@V12@@std@@YAXPAVCSymbolInfo@CSymbolMap@@ABV12@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_GCSymbolInfo@CSymbolMap@@QAEPAXI@Z
+NEQ	NEQ	009e5fa0	a,b	pickany	73	64	y	y	??$__uninitialized_copy@PAVCSymbolInfo@CSymbolMap@@PAV12@@std@@YIPAVCSymbolInfo@CSymbolMap@@PAV12@00ABU__false_type@0@@Z
+EQ	EQ	009e5fe0	a,b,c	pickany	60	60	y	y	??$__uninitialized_fill_n@PAVCSymbolInfo@CSymbolMap@@IV12@@std@@YIPAVCSymbolInfo@CSymbolMap@@PAV12@IABV12@ABU__false_type@0@@Z
+EQ	EQ	009e7250	a,b	pickany	57	57	y	y	?_M_clear@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@IAEXXZ

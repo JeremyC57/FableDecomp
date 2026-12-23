@@ -1,0 +1,11 @@
+00bf3250.obj ??_7?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@6B@ retail 012a81a0 slots 1 BAD notes 0
+  0 OK 00bf3490 ??_E?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00a63240 is a manifest function start
+00bf3250.obj ??_7CVertexBufferBase@@6B@ retail 0129ba08 slots 1 BAD notes 0
+  0 OK 009e2b20 ??_ECVertexBufferBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00bf3250.obj ??_7CVertexBufferWin32@@6B@ retail 0129ba20 slots 1 BAD notes 1
+  0 BAD 009e2890 ??_ECVertexBufferWin32@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00a63240 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 1 emitted (our table is short)
+GATE2 BAD

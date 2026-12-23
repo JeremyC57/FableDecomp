@@ -1,5 +1,5 @@
 // std::vector::_M_insert_overflow(NGameText::CDataBankTextEntry* position, const NGameText::CDataBankTextEntry& x, const __false_type&, unsigned int fill_len, bool atend) -- STLport reallocating insert of the text bank's 8-byte text entries: allocate old_size + max(old_size, n), copy the head, construct the n new entries, copy the tail unless appending, destroy and free the old block
-// Leaf: ?_M_insert_overflow@
+// Leaf: ?_M_insert_overflow@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@IAEXPAVCDataBankTextEntry@NGameText@@ABV34@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009CB4E0, 223 bytes (+ int3 padding), thiscall `ret 14h` (five arguments).
 // Identity: called by push_back @ 0x009CB740 (this chunk) of NGameText::CDataBank's TextEntryBuffer (retail +0x1EC,
 //   Ego_r.pdb CArray<NGameText::CDataBankTextEntry>; filled by the CDataBank virtual at 0x009C8C00). Byte twin (up to
@@ -65,11 +65,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter
     return __cur;
 }
 template <class _ForwardIterator>
-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
-{
-    for ( ; __first != __last; ++__first)
-        _Destroy(&*__first);
-}
+void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // landed row 0x009CABC0
 #pragma auto_inline(on)
 
 template <class _Tp>

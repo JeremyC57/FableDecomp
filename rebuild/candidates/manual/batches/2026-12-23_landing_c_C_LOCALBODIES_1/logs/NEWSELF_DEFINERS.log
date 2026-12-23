@@ -1,0 +1,26 @@
+orphan check: 22 symbols to census (--symbols)
+orphan check: 43138 landed candidate objects
+orphan check: preprocessor cache 44280 hits, 48 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 43101 hits (1190 of them thin rows read from their unit), 37 compiled ($S/orphan_cache)
+  ??$__introsort_loop@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@HV?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@00HV?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__introsort_loop@PAU?$pair@_K_N@std@@U12@HV?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@00HV?$CKeyPairCompareLess@_K_N@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??0?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0?$pair@KVC3DMeshVolume@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CChunkedFileSaver@@QAE@PBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??4?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@QAEAAV01@ABV01@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AddStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DeallocateUnusedMemory@?$CArray@E@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?DeallocateUnusedMemory@?$CArray@K@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?DeallocateUnusedMemory@?$CArray@VC3DVector@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Play@CMovieSubtitles@@QAEXM_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?PreparePrimitives@CPSCLight@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderSeaBackground@CEngineWaterRenderer@@AAEXM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?RenderSeaMidground@CEngineWaterRenderer@@AAEXM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?WriteTextureToBank@CEngineSurfaceCompositionManager@@AAEXAAVCTexture@@AAVCGraphicDataBank@@K_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ?_M_fill_insert@?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QAEXPAVCClassTypeInfo@@IABV3@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_fill_insert@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEXPAVCTextTag@NGameText@@IABV34@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXPAVCSymbolInfo@CSymbolMap@@ABV34@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@U?$pair@KVC3DMeshVolume@@@std@@V?$allocator@U?$pair@KVC3DMeshVolume@@@std@@@2@@std@@QAEXABU?$pair@KVC3DMeshVolume@@@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?push_back@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXABVCSymbolInfo@CSymbolMap@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared

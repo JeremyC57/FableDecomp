@@ -30,11 +30,8 @@ inline _OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last, _
     return __result;
 }
 template <class _InputIter, class _OutputIter>
-__declspec(noinline) _OutputIter __fastcall __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result,
-                                                        const __false_type&)                     // 0x00A7EA30
-{
-    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
-}
+_OutputIter __fastcall __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result,
+                                                        const __false_type&);   // landed row 0x00A7EA30
 template <class _InputIter, class _ForwardIter>
 __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
                                                                   _ForwardIter __result, const __false_type&)  // 0x00A7EA70

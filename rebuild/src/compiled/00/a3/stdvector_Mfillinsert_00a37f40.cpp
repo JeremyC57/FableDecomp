@@ -94,11 +94,7 @@ __declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccess
     return __result;
 }
 template <class _ForwardIter, class _Tp>
-__declspec(noinline) void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
-{                                                                                   // 0x00A37BE0
-    for (; __first != __last; ++__first)
-        *__first = __val;
-}
+void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val);   // landed row 0x00A37BE0
 #pragma auto_inline(on)
 template <class _InputIter, class _OutputIter>
 inline _OutputIter __copy_backward_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)

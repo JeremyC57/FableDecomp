@@ -64,6 +64,7 @@ CSystemManager* __fastcall GFGetSystemManager();            // 0x009A4EC0
 void __fastcall GFABoxToVBox(const C2DBoxF& abox, C2DBoxF& vbox);   // 0x009E2020
 
 class CFontBank;
+#define FABLE_RETAIL_CSOUNDINIT_INLINE_CTOR_TYPE_LAST   // same body as the landed CSoundInit::CSoundInit 0x0041C930
 #include "engine/CCountedPointer.h"
 bool __fastcall FormatTextForVWindow(const C2DBoxF& box, const CFontBank& font, const CWideString& text,
                                      CWideString& outText, C2DBoxF& outBox);   // 0x009BC9D0

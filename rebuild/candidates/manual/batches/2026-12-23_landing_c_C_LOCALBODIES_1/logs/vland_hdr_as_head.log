@@ -1,0 +1,110 @@
+addr       parity           behav  name
+009b5db0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009b5db0   RELOCATION_MATCH PASS   DeallocateUnusedMemory
+009cb4e0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+009cb4e0   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCDataBankTextEntry@NGameText@@PAV12@@std@@YIPAVCDataBankTextEntry@NGameText@@PAV12@00ABU__false_type@0@@Z -> 009ca4c0 labelled '_global::UninitCopy_CountedPointerLong_009ca4c0'
+009cb4e0   RELOCATION_MATCH PASS   _M_insert_overflow
+00a187c0   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00a187c0   WARN SHARED_HEADER_AVAILABLE CPhysicsMesh (engine/CPhysicsMesh.h)
+00a187c0   RELOCATION_MATCH PASS   GetSphereIntersectionFromTo
+00a37f40   WARN SHARED_HEADER_AVAILABLE CClassTypeInfo (engine/CClassTypeInfo.h)
+00a37f40   RELOCATION_MATCH PASS   _M_fill_insert
+00a6ff40   RELOCATION_MATCH PASS   UninitFillN_SPairCharStringNamedCountedPointer_00a6ff40
+00a84690   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a84690   WARN SHARED_HEADER_AVAILABLE C2DLineF (engine/C2DLineF.h)
+00a84690   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@IV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PAV10@IABV10@ABU__false_type@0@@Z -> 00a826d0 labelled 'std::__uninitialized_fill_n<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*,_unsigned_int,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>'
+00a84690   WARN RELOC_NAME: ??$fill@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V12@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABV10@@Z -> 00a82620 labelled 'std::fill<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>'
+00a84690   WARN STANDIN_LEAF ?_M_fill_insert@?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@2@IABV32@@Z (catalog std::vector<std::list<C2DLineF, std::allocator<C2DLineF>>, std::allocator<std::list<C2DLineF, std::allocator<C2DLineF>>>>::_M_fill_insert; names another function)
+00a84690   RELOCATION_MATCH PASS   _M_fill_insert
+00abc080   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00abc080   WARN SHARED_HEADER_AVAILABLE C3DVertex2 (engine/C3DVertex2.h)
+00abc080   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00abc080   WARN SHARED_HEADER_AVAILABLE C3DMeshFileVerticesChunk (engine/C3DMeshFileVerticesChunk.h)
+00abc080   WARN SHARED_HEADER_AVAILABLE C3DMeshFilePrimitiveChunk (engine/C3DMeshFilePrimitiveChunk.h)
+00abc080   WARN SHARED_HEADER_AVAILABLE C3DMeshFileSubMeshChunk (engine/C3DMeshFileSubMeshChunk.h)
+00abc080   RELOCATION_MATCH PASS   CountVertices
+00b05a90   WARN SHARED_HEADER_AVAILABLE CPSCRenderMesh (engine/CPSCRenderMesh.h)
+00b05a90   RELOCATION_MATCH PASS   GetGUIName
+
+WINS: 8
+  009b5db0 RELOCATION_MATCH CArray<unsigned char>::?DeallocateUnusedMemory@?$CArray@E@@QAEXXZ
+  009cb4e0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@IAEXPAVCDataBankTextEntry@NGameText@@ABV34@ABU__false_type@2@I_N@Z
+  00a187c0 RELOCATION_MATCH CPhysicsMesh::?GetSphereIntersectionFromTo@CPhysicsMesh@@QBE_NMABVC3DVector@@0AAVCMeshIntersectionData@@@Z
+  00a37f40 RELOCATION_MATCH std::vector::?_M_fill_insert@?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QAEXPAVCClassTypeInfo@@IABV3@@Z
+  00a6ff40 RELOCATION_MATCH _global::??$__uninitialized_fill_n@PAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  00a84690 RELOCATION_MATCH std::vector<std::list<C2DLineF>>::?_M_fill_insert@?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@2@IABV32@@Z
+  00abc080 RELOCATION_MATCH C3DMeshFileSubMeshChunk::?CountVertices@C3DMeshFileSubMeshChunk@@QBEKXZ
+  00b05a90 RELOCATION_MATCH NParticleEngine::CPSCRenderMesh::?GetGUIName@CPSCRenderMesh@NParticleEngine@@UBE?AVCCharString@@XZ
+addr       parity           behav  name
+009b6e00   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009b6e00   RELOCATION_MATCH PASS   DeallocateUnusedMemory
+009e76f0   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009e76f0   RELOCATION_MATCH PASS   _M_insert_overflow
+00a327e0   RELOCATION_MATCH PASS   pair
+00a3d570   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00a3d570   WARN SHARED_HEADER_AVAILABLE C3DAnimationState (engine/C3DAnimationState.h)
+00a3d570   WARN SHARED_HEADER_AVAILABLE C3DAnimationStateAlpha (engine/C3DAnimationStateAlpha.h)
+00a3d570   RELOCATION_MATCH PASS   resize
+00a725d0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a725d0   RELOCATION_MATCH PASS   DeallocateUnusedMemory
+00a84940   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a84940   WARN SHARED_HEADER_AVAILABLE C2DLineF (engine/C2DLineF.h)
+00a84940   WARN STANDIN_LEAF ??4?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z (catalog std::vector<std::pair<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF>>>, std::allocator<std::pair<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF>>>>>::operator=; names another function)
+00a84940   RELOCATION_MATCH PASS   operator=
+00adce60   WARN SHARED_HEADER_AVAILABLE CVertexGroupBlock (engine/CVertexGroupBlock.h)
+00adce60   WARN RELOC_NAME: ??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z -> 00a96e40 labelled 'std::map::map'
+00adce60   RELOCATION_MATCH PASS   _M_insert_overflow
+00bb63a0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bb63a0   WARN SHARED_HEADER_AVAILABLE CVertexCompressionParams (engine/CVertexCompressionParams.h)
+00bb63a0   WARN SHARED_HEADER_AVAILABLE CVertexBufferBase (engine/CVertexBufferBase.h)
+00bb63a0   WARN SHARED_HEADER_AVAILABLE CVertexBufferWin32 (engine/CVertexBufferWin32.h)
+00bb63a0   WARN SHARED_HEADER_AVAILABLE CEngineParticleSimulationRenderData (engine/CEngineParticleSimulationRenderData.h)
+00bb63a0   RELOCATION_MATCH PASS   CEngineParticleSimulationRenderData
+
+WINS: 8
+  009b6e00 RELOCATION_MATCH CArray::?DeallocateUnusedMemory@?$CArray@K@@QAEXXZ
+  009e76f0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXPAVCSymbolInfo@CSymbolMap@@ABV34@ABU__false_type@2@I_N@Z
+  00a327e0 RELOCATION_MATCH std::pair<unsigned long,C3DMeshVolume>::??0?$pair@KVC3DMeshVolume@@@std@@QAE@XZ
+  00a3d570 RELOCATION_MATCH std::vector::?resize@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXI@Z
+  00a725d0 RELOCATION_MATCH CArray::?DeallocateUnusedMemory@?$CArray@VC3DVector@@@@QAEXXZ
+  00a84940 RELOCATION_MATCH std::vector<std::pair<unsigned __int64, std::list<C2DLineF>>>::??4?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  00adce60 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@IAEXPAVCVertexGroupBlock@@ABV3@ABU__false_type@2@I_N@Z
+  00bb63a0 RELOCATION_MATCH CEngineParticleSimulationRenderData::??0CEngineParticleSimulationRenderData@@QAE@XZ
+addr       parity           behav  name
+009bd910   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE CMovieSubtitles (engine/CMovieSubtitles.h)
+009bd910   RELOCATION_MATCH PASS   Play
+009e7a50   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009e7a50   RELOCATION_MATCH PASS   push_back
+00a35360   RELOCATION_MATCH PASS   push_back
+00a61360   WARN SHARED_HEADER_AVAILABLE CChecksumCacheFile (engine/CChecksumCacheFile.h)
+00a61360   RELOCATION_MATCH PASS   insert_unique
+00a81790   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+00a81790   RELOCATION_MATCH PASS   operator=
+00aa5c20   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00aa5c20   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aa5c20   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00aa5c20   RELOCATION_MATCH PASS   CreateNewInstance
+00af1e90   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00af1e90   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00af1e90   RELOCATION_MATCH PASS   _M_insert_overflow
+00bf3250   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bf3250   WARN SHARED_HEADER_AVAILABLE CVertexCompressionParams (engine/CVertexCompressionParams.h)
+00bf3250   WARN SHARED_HEADER_AVAILABLE CVertexBufferBase (engine/CVertexBufferBase.h)
+00bf3250   WARN SHARED_HEADER_AVAILABLE CVertexBufferWin32 (engine/CVertexBufferWin32.h)
+00bf3250   RELOCATION_MATCH PASS   CEngineDynamic3DResource
+
+WINS: 8
+  009bd910 RELOCATION_MATCH CMovieSubtitles::?Play@CMovieSubtitles@@QAEXM_N@Z
+  009e7a50 RELOCATION_MATCH std::vector::?push_back@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXABVCSymbolInfo@CSymbolMap@@@Z
+  00a35360 RELOCATION_MATCH std::vector<std::pair<unsigned long, C3DMeshVolume> >::?push_back@?$vector@U?$pair@KVC3DMeshVolume@@@std@@V?$allocator@U?$pair@KVC3DMeshVolume@@@std@@@2@@std@@QAEXABU?$pair@KVC3DMeshVolume@@@2@@Z
+  00a61360 RELOCATION_MATCH std::_Rb_tree::?insert_unique@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@2@@Z
+  00a81790 RELOCATION_MATCH std::vector<C2DBoxF>::??4?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@QAEAAV01@ABV01@@Z
+  00aa5c20 RELOCATION_MATCH C3DMeshFileXAnimatedPrimitiveBlockChunk::?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveBlockChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00af1e90 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@IAEXPAVCParticleEmitterInfo@NParticleEngine@@ABV34@ABU__false_type@2@I_N@Z
+  00bf3250 RELOCATION_MATCH CEngineDynamic3DResource<CVertexBufferWin32,3>::??0?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@QAE@XZ

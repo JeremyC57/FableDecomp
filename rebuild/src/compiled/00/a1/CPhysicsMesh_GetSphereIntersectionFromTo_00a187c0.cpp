@@ -45,9 +45,8 @@ class CPhysicsMesh { public:
     bool GetSphereIntersectionFromTo(float radius, const C3DVector& from, const C3DVector& to, CMeshIntersectionData& data) const;
 };
 
-// Same-TU bodies of HasBoundingBoxIntersectedFromTo @ 0x00A17690 and GetPointIntersectionFromTo @ 0x00A18760 (retail's
-// TU, compiled above this function; both reproduce retail byte for byte): neither touches edx, so VC7.1 keeps `this`
-// there across the calls, as retail does.
+// Same-TU body of HasBoundingBoxIntersectedFromTo @ 0x00A17690 (retail's TU, compiled above this function; it reproduces
+// retail byte for byte): it does not touch edx, so VC7.1 keeps `this` there across the call, as retail does.
 __declspec(noinline) bool CPhysicsMesh::HasBoundingBoxIntersectedFromTo(float tolerance, const C3DVector& from, const C3DVector& to) const
 {
     C3DVector centre = BoundingBox.GetCentre();
@@ -63,17 +62,7 @@ __declspec(noinline) bool CPhysicsMesh::HasBoundingBoxIntersectedFromTo(float to
     return false;
 }
 
-__declspec(noinline) bool CPhysicsMesh::GetPointIntersectionFromTo(const C3DVector& from, const C3DVector& to, CMeshIntersectionData& data) const
-{
-    bool result = false;
-    if (HasBoundingBoxIntersectedFromTo(0.0f, from, to)) {
-        if (GUseSegmentationPhysics && RootSegment.Data)
-            result = GetPointIntersectionFromToUsingSegmentation(from, to, data);
-        else
-            result = GetPointIntersectionFromToUsingFullCollision(from, to, data);
-    }
-    return result;
-}
+// CPhysicsMesh::GetPointIntersectionFromTo: landed row 0x00A18760; not defined here.
 
 bool CPhysicsMesh::GetSphereIntersectionFromTo(float radius, const C3DVector& from, const C3DVector& to, CMeshIntersectionData& data) const
 {

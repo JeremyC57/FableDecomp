@@ -9,6 +9,7 @@
 //   reached through FableWin.pdb's inline GetStaticMeshManager() (the CCountedPointer Data word at +0x280, opt-in _STATICMESHMANAGER, as the
 //   landed CEnginePrimitiveRenderUtil::AddGeneratedObjects 0x00BF18B0 does). Was local SHandle_00b32f20 / CEnginePrimitiveManagerStaticMeshesBase /
 //   CEnginePrimitiveRenderer models with `long` parameters.
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY   // only declared here: CEnginePrimitiveHandle deleting destructor 0x0041C500
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_DTOR
 #define FABLE_RETAIL_DEF_CLASS_BASE
