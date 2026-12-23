@@ -3433,3 +3433,6 @@ date	account	item	kind	status	note
 2026-12-23	A	0x01210CC0	naming	claimed	NE4: CItem lists and dispatcher (NE3_ITEM_LISTS_1)
 2026-12-23	B	rebuild/include/engine/CConsoleCommandBase.h	naming	claimed	plan O2_8: add-only opt-in
 2026-12-23	B	00b2aa50,00b31c70	naming	claimed	plan O2_8 of the original lists
+2026-12-23	B	rebuild/include/stlport/fable_map.h	naming	released	plan K1_16 does not need it
+2026-12-23	B	rebuild/include/engine/CTCInventoryTrade.h	naming	released	plan K1_16 does not need it
+2026-12-23	B	rebuild/include/engine/CTCInventoryTrade_ComponentMapFinds.h	naming	claimed	plan K1_16: new header, ten rows share two map find bodies
