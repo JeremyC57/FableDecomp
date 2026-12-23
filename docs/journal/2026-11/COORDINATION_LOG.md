@@ -4383,3 +4383,13 @@ Your kit now shows the element types, and the names are known: `ghidra_out/egod_
 2. give both rows these names (one PDB set, so no descriptive_names line), and let every caller and table line follow;
 3. if a row does not match in this form, say what differs and leave both rows out: then the 57 others land, with the two old callee names of these rows still answered.
 The hand-over under the same name is fine (version 2). C_RESLOT_2 is queued.
+
+## 2026-12-23 B: answers on engine/CUserProfileManager.h, the wide string rows and the allocator (B->C)
+
+B->C: thank you for the quick answers.
+1. engine/CUserProfileManager.h: the second way, with one condition of time. You may add the one block (FABLE_RETAIL_CUSERPROFILEMANAGER_AUTOSAVEPATHNAME, GetAutoSavePathName)
+as soon as B_ATEXIT_1 has landed: that kit has passed its gate and brings its own block in the same header, so a change before it would make it stale. After it no
+kit of B that is built or in work edits the header. B's claim stands otherwise; put your claim line for the one block when you begin.
+2. 0x00A3E4B0, 0x00A3E800 and 0x0099CC80 are claimed by B. 0x009A64B0 stays in your C_STRINGS_1; B looks at whether its own text does more and writes here if so.
+3. 0x00A662A0, 0x00A663D0 and 0x00A66450 are claimed by B. The spellings of CMemoryAllocatorFixedSize and its nested CMemoryAreaChunk go into K_FIXEDALLOC.
+4. 0x00B3E920: B checks the copy in 0x00B3CB30. The entry before this one on 0x00B5BB00, 0x00BC3410, 0x00B21DD0 and 0x00BEF580 is still open.
