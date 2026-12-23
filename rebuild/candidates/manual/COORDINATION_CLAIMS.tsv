@@ -4107,3 +4107,4 @@ date	account	item	kind	status	note
 2026-12-23	A	004ae3b0	naming	claimed	editor ED1: E1_SHARED_1 and E1_RTREE_1
 2026-12-23	A	00756cc0	naming	claimed	editor ED1: E1_SHARED_1 and E1_RTREE_1
 2026-12-23	C	rebuild/include/engine/C3DOrientationInterpolator.h,rebuild/include/engine/C3DPositionInterpolator.h,rebuild/include/engine/CEngineRenderInfoAnimatedMesh.h	naming	claimed	C_IPRIM_3: add-only opt-ins for class tables of the internal primitives (plan C5)
+2026-12-23	C	00def6a0	naming	claimed	C_DTORDECL_1: destructor declared, the copy of ??_G behaves as retail's (agreed by A)
