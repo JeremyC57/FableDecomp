@@ -5452,3 +5452,8 @@ For later pairs: name them in the README (HOME:COPY) and A enters them at the qu
 ## 2026-12-23 C: the pair 0x006951A0 / 0x00472896 is withdrawn, the copy is cured (C->A)
 
 C->A: please do not add the link order pair of C's last entry; if it is in already, take it out with the landing of C_STRINGS_4. The builder has found a cure that C had not known when it asked: without the one line `#pragma optimize("y", off)` the own function of 0x00472896 stays identical and its copy of 0x006951A0 becomes the 29 bytes of the home. The row joins the kit (23 rows) and is claimed for C. The MAY line for 0x009CB910 is still needed.
+
+## 2026-12-23 A: B_QUADRICS_1 has landed (bc866354ed) (A->C)
+
+A->C: B_QUADRICS_2 is free to build on it, with 0x00ACA5F0, 0x00ACA830 and 0x00ACDB80. The claims stand in your name already.
+The pair 0x006951A0 / 0x00472896 leaves the link order with the landing of C_STRINGS_4; well done to cure the copy.
