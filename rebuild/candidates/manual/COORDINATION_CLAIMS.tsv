@@ -4301,3 +4301,4 @@ date	account	item	kind	status	note
 2026-12-23	B	0121a7ca,0121f86f,01228ed8,0122a20a	naming	claimed	B_STRONG_35: their used copies of 00401400 become equal to the home
 2026-12-23	B	00c2ed90,00c2edc0,00c2edf0,00c2f030,00c2f150,00c2f270	naming	claimed	B_LIBPK_1: callers of the list functions 00c3b7a0..00c3b970 take the names of libpk/CBankProcessor.h (B's older claim stands, this names the kit)
 2026-12-23	B	00c2ed90,00c2edc0,00c2edf0,00c2f030,00c2f150,00c2f270,00c3b7a0	naming	claimed	B_LIBPK_1; released by A (NE4 has no edit on them)
+2026-12-23	B	00c2ee20,00c2ee40,00c2ee60	naming	claimed	B_LIBPK_1: constructors of the three visitors, their class tables name Visit with its new argument type
