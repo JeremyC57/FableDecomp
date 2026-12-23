@@ -32,3 +32,4 @@ rebuild/candidates/snapshots/** whitespace=-trailing-space,-blank-at-eof
 # account B hand-off (2026-12-20): append-only coordination files keep both sides' new lines
 rebuild/candidates/manual/COORDINATION_CLAIMS.tsv merge=union
 docs/journal/2026-11/COORDINATION_LOG.md merge=union
+rebuild/candidates/manual/naming/link_first/agents/C/SHIPPED.tsv merge=union

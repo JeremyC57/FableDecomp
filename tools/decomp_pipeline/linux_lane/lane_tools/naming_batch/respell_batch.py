@@ -48,6 +48,9 @@ emitter`. A pick-any NEQ copy the row's new object gains (step 5) is excused onl
 associative (selection 5) sections, (b) the emitter (a landed catalog row, possibly a row of this kit, compiled from its HEAD text) emits it
 comdat_cmp IDENTICAL, and (c) the row's new source carries a `// Pick-any:` note naming the symbol. Each excused copy becomes a PK_DEBT.tsv
 line (address symbol emitter; gate step 5 re-checks it) and a T3_ADD.tsv `pick-any debt (copy)` line; anything else still reverts the row.
+--harmless DIR (optional; owner 2026-12-23, "harmless copies may stay"): a folder with DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt and README.md. A pick-any NEQ copy
+the row's new object gains and no --pk-debt line excuses stays when coordinator/kit/harmless_copy.py finds every condition true (the same function gate step 5
+calls; its head lists them). The files are copied into the kit, the `Cures tried for` lines into its README.md. Everything else reverts the row as before.
 --hthin HTHIN.tsv (owner rule 3, 2026-12-18, the tested in-place form): columns home, parent, copy, symbol, edit [, new_leaf]. pipeline5/pl_hthin.py
                                                      marked each copy's own definition `inline` (or deleted it: edit decl) and made the home an Option
                                                      S thin row of the parent copy row (0x004FB310 form). Proof per home, all its rows together: each copy
@@ -91,7 +94,7 @@ when absent), HDR_AS_HEAD.txt (owners with header warnings at HEAD), OWNER_DEFIN
 EXPECTED_MOVES.tsv (predicted from the census, then checked by running the tracker on the worktree with the kit's tables applied; a
 mismatch is written to FINDINGS.tsv, never copied over the prediction), LEFT.tsv, land_check.sh (the stub, or with --local-gate a copy of
 coordinator/kit/land_check.sh plus tools/, for gating before tools02 is applied), README.md (skeleton). The worktree keeps the proven edits."""
-import argparse, collections, csv, hashlib, json, os, re, shutil, subprocess, sys
+import argparse, collections, csv, glob, hashlib, json, os, re, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import census_pairs as CP   # noqa: E402
@@ -374,6 +377,11 @@ def build(a):
         rows_, err = read_pkd(a.pk_debt)
         if err: sys.exit('--pk-debt: ' + err)
         PKD = {(r[0], r[1]): r[2] for r in rows_}
+    a._harm = []; HARM = None; harm_order = None
+    if a.harmless:   # (owner 2026-12-23) reviewed copies that do the same as their home: one rule for this build and gate step 5
+        sys.path.insert(0, KT); import harmless_copy as HARM
+        if not HARM.refs(a.harmless): sys.exit('--harmless: no DIFFCOPY_REF.tsv with the header home, row, symbol, reason and a line in ' + a.harmless)
+        harm_order = HARM.Order(ROOT)
     hth = collections.defaultdict(list); hcopy = collections.defaultdict(list); a._hthin = []; a._hcmp = {}; hfail = {}; a._hdebt = {}; a._hdep = {}
     if getattr(a, 'hthin', ''):   # owner rule 3 in-place form: the homes pl_hthin.py made thin rows of a copy row
         hrs, err = DC.read_tsv(a.hthin, ('home', 'parent', 'copy', 'symbol', 'edit'))
@@ -840,11 +848,20 @@ def build(a):
                 if why: keepg.append(g); a._pkwhy[(o, g[1])] = why
                 else: a._pkdebt.append((o, g[1], e, g[0]))
             gained = keepg
+        if HARM:   # --harmless: the home is compiled from this tree, which has the kit's texts. A named copy that HEAD's object has under the same name is read
+            keepg = []   # too: when its bytes change, gate step 5 counts it like a new one (kit/debt_changed.py), and a line that does not hold must not stay
+            for g in gained + sorted(g for g in neq(nk, {}) - set(gained) if g in neq(hk, {}) and HARM.named(a.harmless, o, g[0], g[1])):
+                if not HARM.named(a.harmless, o, g[0], g[1]): keepg.append(g); continue
+                hob = os.path.join(O, '%s.harm.obj' % g[0]); hok = os.path.exists(hob) or g[0] in ent and cc('rebuild/src/compiled/' + ent[g[0]]['Source'], hob, ent[g[0]])
+                why = HARM.check(a.harmless, o, g[0], g[1], no, nk, hob if hok else None, ROOT, harm_order)
+                if why: keepg.append(g); a._pkwhy[(o, g[1])] = 'refused as a harmless copy: ' + why
+                else: a._harm.append((o, g[1], g[0]))
+            gained = keepg
         if gained:
-            a._pkdebt[:] = [d for d in a._pkdebt if d[0] != o]; a._retc[:] = [d for d in a._retc if d[0] != o]
+            a._pkdebt[:] = [d for d in a._pkdebt if d[0] != o]; a._harm[:] = [d for d in a._harm if d[0] != o]; a._retc[:] = [d for d in a._retc if d[0] != o]
             pw = a._pkwhy.get((o, gained[0][1]))
             print('%s: the copy of %s counts, compared at %s: %s' % (o, gained[0][1][:90], gained[0][0], rwhy.get(gained[0], '-')))
-            revert('pk_all: NEQ pick-any copy %s @ %s in this TU is new under its name (HEAD debt renamed: it needs its own fix first, or a replace line and a coordinator call)%s' % (gained[0][1][:70], gained[0][0], ('; --pk-debt: ' + pw) if pw else '')); continue
+            revert('pk_all: NEQ pick-any copy %s @ %s in this TU is new under its name (HEAD debt renamed: it needs its own fix first, or a replace line and a coordinator call)%s' % (gained[0][1][:70], gained[0][0], ('; ' + ('' if pw.startswith('refused as') else '--pk-debt: ') + pw) if pw else '')); continue
         ok.append(o)
         for x, p, ln in mp:
             renames.append((x, p, o, ln['target'], ln.get('self') == 'y'))
@@ -1046,6 +1063,12 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
         W('T3_ADD.tsv', 'source\taddress\tunit\treason\n', [(kid, '0x' + t.upper(), 'pick-any debt (copy)', 'unreferenced pick-any NEQ copy %s gained by row 0x%s '
           '(only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x%s\'s copy; booked by respell_batch --pk-debt '
           '(coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt' % (s, o.upper(), e.upper())) for o, s, e, t in pkd])
+    harm = [d for d in getattr(a, '_harm', []) if d[0] in ok]   # --harmless: copies of rows that proved; a home of this kit must have proved too
+    lost = sorted({t for _, _, t in harm if t in {l['owner'] for l in L} and t not in ok})
+    if lost: sys.exit('--harmless: the home did not prove, so its copy has no landed function of the name: ' + ', '.join(lost))
+    print('harmless copies accepted: %d' % len(harm) + ''.join('\n  %s: %s @ %s' % (o, s, t) for o, s, t in harm)) if a.harmless else None
+    if a.harmless:
+        for f in ('DIFFCOPY_REF.tsv', 'DIFFCOPY_OK.txt'): shutil.copy(os.path.join(a.harmless, f), os.path.join(out, f))
     # predicted moves: a target whose only remaining non-P spellings are all respelt everywhere reads agree_pdb (when P is a PDB name)
     for t in sorted({t for _, t in done}):
         r = base.get(t, {}); names = set(r.get('names') or []); P = next((l['P'] for l in L if l['target'] == t), '')
@@ -1104,7 +1127,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     # the gate the kit lands under
     if a.local_gate:
         shutil.copy(os.path.join(KT, 'land_check.sh'), os.path.join(out, 'land_check.sh')); os.makedirs(os.path.join(out, 'tools'), exist_ok=True)
-        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'leafeq_eh.py', 'leafeq_site.py', 'number_symbol.py', 'funclet_row.py', 'home_change.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
+        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'leafeq_eh.py', 'leafeq_site.py', 'number_symbol.py', 'funclet_row.py', 'home_change.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py', 'harmless_copy.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
         shutil.copy(os.path.join(CO, 'objeq_rename.py'), os.path.join(out, 'tools', 'objeq_rename.py'))
     else: shutil.copy(os.path.join(KT, 'land_check.stub.sh'), os.path.join(out, 'land_check.sh'))
     # check the prediction with the tracker on the worktree, the kit's tables applied (then restored)
@@ -1114,6 +1137,11 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     if not os.path.exists(rd):
         open(rd, 'w').write('# Kit %s (respell_batch.py)\n\nRows proven: %d; lines left: %d (LEFT.tsv); predicted moves: %d; tracker check: %s.\n'
                             % (kid, len(ok), n_l, len(moves_pred), chk))
+    if a.harmless:
+        cures = [l for p_ in sorted(glob.glob(os.path.join(a.harmless, 'README*'))) for l in open(p_, encoding='utf-8').read().splitlines() if 'Cures tried for 0x' in l]
+        have = open(rd, encoding='utf-8').read(); cures = [l for l in cures if l not in have]
+        if cures:
+            with open(rd, 'a', encoding='utf-8') as f: f.write('\n**Harmless copies (DIFFCOPY_OK.txt).**\n' + ''.join(l + '\n' for l in cures))
     retc = [d for d in getattr(a, '_retc', []) if d[0] in ok]
     for d in retc: print('skipped copy: ' + retired_text(d))
     if retc and '**Copies.**' not in open(rd, encoding='utf-8').read():
@@ -1500,7 +1528,7 @@ def verify_moves(out, tch, selfs, pred):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=('prep', 'build')); ap.add_argument('kit'); ap.add_argument('out')
     ap.add_argument('--auto', action='store_true'); ap.add_argument('--hand', default=''); ap.add_argument('--kit-id', default='')
-    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--model', default=''); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--hthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
+    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--model', default=''); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--hthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--harmless', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
     a = ap.parse_args()
     if os.path.realpath(ROOT) == '/home/user/FableDecomp': sys.exit('run in a worktree, not the shared checkout')
     # tools02h (V01-2): env.sh exports FABLE_ROOT=/home/user/FableDecomp; every tool this one runs (cc.py's include path, apply_table,

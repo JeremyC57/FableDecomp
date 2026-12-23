@@ -1,0 +1,22 @@
+"""diffcopy.py KIT : DIFFCOPY_REF.tsv (used copies that the new-self scan names) and DIFFCOPY_OK.txt (all differing copies of the kit's homes) from RS4's COPIES_CAUSES + COVERAGE. Stops when a copy is not shown:
+every block ran, or the same text under other flags; tree/container functions are refused here (they need their control)."""
+import sys,os,re,csv,collections
+sys.path.insert(0,os.environ['KEEP'])
+import homes as H
+S=os.environ['S'];k=sys.argv[1];K=os.environ['KITS']+'/'+k;SD=open(os.environ['L']+'/ho_%s/STRONGDEF.txt'%k).read()
+R=open(K+'/rows.txt').read().split();cl=re.findall(r'CLASH\t0x(\w{8}) .*? v 0x(\w{8}) \(\w+\): (\S+) \[(.*?)\]',SD);kn={}
+ok=['Differing copies of the homes of this kit that stay, all "same behaviour" (owner, 2026-12-23: harmless copies may stay). Each copy is in its object at HEAD under this name; the kit does not change that object.',
+ 'Shown by RS4: COVERAGE.tsv (runs against the home, every block of both functions reached) or COPIES_CAUSES.tsv ("same text, other optimisation": home and copy are the same source text under other flags).']
+bad=0
+for h in R:
+    for r in sorted(H.cc.get(h,[]),key=lambda r:r['row_with_the_copy']):
+        a=r['row_with_the_copy'];t=H.kind(r);v=H.cov.get((h,a,r['function']))
+        if t not in 'ac': bad+=1;print('NOT SHOWN',h,a,t)
+        w='same source text, other flags or pragmas' if t=='c' else 'every block ran, %s runs, blocks %s'%(v['runs'],v['blocks_run_home_copy'])
+        kn[h,a]=(r['function'],w); ok.append('- home 0x%s %s: 0x%s, %s; %s'%(h.upper(),r['function'],a.upper(),'used '+r['used_in_the_object'] if r['used_in_the_object']!='no' else 'not used in its object',w))
+f=['home\trow\tsymbol\treason']
+for h,a,s,why in cl:
+    h=h.lower();a=a.lower()
+    if (h,a) not in kn: bad+=1;print('CLASH WITHOUT RS4 LINE',h,a,s,why);continue
+    f.append('%s\t%s\t%s\tsame behaviour as the home: %s; in its object at HEAD under this name, unchanged by the kit (owner, 2026-12-23)'%(h,a,kn[h,a][0],kn[h,a][1]))
+open(K+'/DIFFCOPY_REF.tsv','w').write('\n'.join(f)+'\n');open(K+'/DIFFCOPY_OK.txt','w').write('\n'.join(ok)+'\n');print(len(cl),'clashes,',len(f)-1,'REF lines,',len(ok)-2,'OK lines, not shown:',bad)

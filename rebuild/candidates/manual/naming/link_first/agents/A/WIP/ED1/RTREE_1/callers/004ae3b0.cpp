@@ -14,9 +14,9 @@
 // the vtable. The class destructor is implicit, so the map destructor call and the base vtable store inline.
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY              // ~map 0x004AE200 stays a call
-#define FABLE_RETAIL_STLP_FLASH_MAP_CTOR_DECL_PASS30      // map() 0x004AE1C0, used by the scaffold below only
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 #include "stlport/fable_map.h"
-class CCharString;
 class C3DSkeletalMorphTarget;
 #include "engine/CCountedPointer.h"
 

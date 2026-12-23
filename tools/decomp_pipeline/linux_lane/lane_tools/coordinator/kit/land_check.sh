@@ -73,7 +73,7 @@ LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; C32=$LC/c32;
 DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
 # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
 if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
 [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
 # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
 T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
@@ -397,6 +397,16 @@ export PK_LEAF_INDEX=$PWD/$L/pk_leaf_index.tsv; case $L in /*) PK_LEAF_INDEX=$L/
 pkdebt() { [ -s $NR/PK_DEBT.tsv ] || return 0; : > $L/pk/gained_$1.kept; while IFS=$'\t' read t sym; do e=$(awk -F'\t' -v a=$1 -v s="$sym" '$1""==a"" && $2==s{print $3}' $NR/PK_DEBT.tsv | head -1)
     if [ -n "$e" ] && python3 $KT/comdat_cmp.py "$sym" $2 $L/debt/$e.obj > $L/COMDAT_CMP_${1}_$e.txt 2>&1; then echo "$1 pk debt (EXTRA_RULES 2026-11-24): $sym @ $t object-identical to landed $e's copy" | tee -a $L/PK_DEBT_used.txt
     else printf '%s\t%s\n' "$t" "$sym" >> $L/pk/gained_$1.kept; fi; done < $L/pk/gained_$1.tsv; mv $L/pk/gained_$1.kept $L/pk/gained_$1.tsv; }
+# HARMLESS (owner, 2026-12-23, "harmless copies may stay"; conditions of account A): a gained NEQ copy, new under its name or a HEAD copy whose bytes change, that
+# DIFFCOPY_REF.tsv names for this row is excused only when kit/harmless_copy.py measures every condition on the objects of this run (proof with all blocks run and every
+# mistake explained, the hash of the reviewed copy, own function and class tables, pick-any, the home first in rebuild/oracles/link_order.txt, landed home, cures named).
+# The builder calls the same function. A refused copy stays in gained_<row>.tsv and stops the run as before; HARMLESS_refused.txt says why.
+harmless() { [ -s $NR/DIFFCOPY_REF.tsv ] && [ -s $L/pk/gained_$1.tsv ] || return 0; local t sym ho src fl pa; mkdir -p $L/harmless; : > $L/pk/gained_$1.keep
+  while IFS=$'\t' read -r t sym; do if ! python3 -B $KT/harmless_copy.py named $NR $1 $t "$sym"; then printf '%s\t%s\n' "$t" "$sym" >> $L/pk/gained_$1.keep; continue; fi
+    ho=$L/lv/${t:0:2}/${t:2:2}/$t/$t.obj; if [ ! -f $ho ]; then ho=$L/harmless/$t.obj; if [ ! -f $ho ]; then echo $t > $L/harmless/$t.txt; plan $L/harmless/$t.txt > $L/harmless/$t.plan 2> $L/harmless/$t.log
+      IFS=$'\t' read -r pa src fl < $L/harmless/$t.plan; [ -z "${src:-}" ] || python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $ho $fl > $L/harmless/$t.log 2>&1 || rm -f $ho; fi; fi
+    if python3 -B $KT/harmless_copy.py check $NR $1 $t "$sym" $2 $L/pk/pk_$1.tsv $ho > $L/harmless/one.txt 2>&1; then cat $L/harmless/one.txt | tee -a $L/HARMLESS_used.txt
+    else tail -1 $L/harmless/one.txt | tee -a $L/HARMLESS_refused.txt; printf '%s\t%s\n' "$t" "$sym" >> $L/pk/gained_$1.keep; fi; done < $L/pk/gained_$1.tsv; mv $L/pk/gained_$1.keep $L/pk/gained_$1.tsv; }
 # (N1_TOOLS3) NQ: pk_all's NEQ and NEQ_AMBIG verdicts (NEQ_AMBIG: the symbol has two or more table homes, none EQ) count alike (N1_DIS-1).
 # An owner's NEQ copy that its HEAD object also has is HEAD's debt only when it is the same copy (kit/debt_changed.py: comdat_cmp IDENTICAL to
 # HEAD's own copy under the kit's respells); a changed one is gained (`debt copy changed`, PK_DEBT_changed.txt).
@@ -452,18 +462,20 @@ for l in sys.stdin:
     while read -r s; do [ -n "$s" ] || continue; echo "$a debt copy changed: $s (comdat_cmp DIFFERENT from HEAD's own copy, $L/pk/debtcmp)" | tee -a $L/PK_DEBT_changed.txt; chg=$((chg + 1))
       awk -F'\t' -v s="$s" '$2==s' $L/pk/nq_$a.tsv >> $L/pk/gained_$a.tsv; done < $L/pk/changed_$a.txt
     pkdebt $a $o; g=$(grep -c . $L/pk/gained_$a.tsv)
-    debt=$((debt + $(grep -c . $L/pk/nq_$a.tsv) - g)); neq=$((neq + g))
+    debt=$((debt + $(grep -c . $L/pk/nq_$a.tsv) - g)); harmless $a $o; neq=$((neq + $(grep -c . $L/pk/gained_$a.tsv)))
     awk -F'\t' '($1=="NOADDR" || $1 ~ /^NOHOME_/) && $5=="pickany"{print $NF}' $L/pk/pkhead_$a.tsv | rmap | sort -u > $L/pk/nohomehead_$a.tsv
     comm -23 $L/pk/nohome_$a.tsv $L/pk/nohomehead_$a.tsv > $L/pk/nohome_gained_$a.tsv
     # a no-home copy HEAD's object also emitted stays debt only when it is the same copy (the debt-copy check above)
     mkdir -p $L/pk/nhcmp; comm -12 $L/pk/nohome_$a.tsv $L/pk/nohomehead_$a.tsv | python3 $LC/kit/debt_changed.py $NR $a $o $L/own_head/$a.obj $L/pk/nhcmp > $L/pk/nhchanged_$a.txt || stop "debt_changed $a (no-home)"
     while read -r s; do [ -n "$s" ] || continue; echo "$a no-home debt copy changed: $s" | tee -a $L/PK_DEBT_changed.txt; echo "$s" >> $L/pk/nohome_gained_$a.tsv; done < $L/pk/nhchanged_$a.txt
-  else awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/gained_$a.tsv; pkdebt $a $o; neq=$((neq + $(grep -c . $L/pk/gained_$a.tsv))); cp $L/pk/nohome_$a.tsv $L/pk/nohome_gained_$a.tsv; fi
+  else awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/gained_$a.tsv; pkdebt $a $o; harmless $a $o; neq=$((neq + $(grep -c . $L/pk/gained_$a.tsv))); cp $L/pk/nohome_$a.tsv $L/pk/nohome_gained_$a.tsv; fi
   eq=$((eq + $(grep -c '^EQ' $L/pk/pk_$a.tsv))); na=$((na + $(grep -cE '^(NOADDR|NOHOME_)' $L/pk/pk_$a.tsv)))
   # (a11_db1f00, EXTRA_RULES 2026-12-18) a no-home copy the leaf reaches only through this row's PK_DEBT copies (object-identical to a landed
   # emitter's, PK_DEBT_used.txt) grades `debt-only`: pk_all is re-run with those copies as --reach-stop, and a copy it then reads leafref n,
   # reach n clears only by an `emitter:` booking that comdat_cmp finds IDENTICAL (never listed, never by name alone)
-  : > $L/pk/debtonly_$a.txt; grep -F "$a pk debt " $L/PK_DEBT_used.txt 2>/dev/null | grep "^$a " | sed -E 's/^[^)]*\): //; s/ @ [0-9a-f]+ object-identical to landed .*$//' | sort -u > $L/pk/debtstop_$a.txt
+  # (coordinator, 2026-12-23, asked by account B) accepted harmless copies count like PK_DEBT copies here: the linker drops them, their proof hash covers what they reach
+  : > $L/pk/debtonly_$a.txt; { grep -F "$a pk debt " $L/PK_DEBT_used.txt 2>/dev/null | grep "^$a " | sed -E 's/^[^)]*\): //; s/ @ [0-9a-f]+ object-identical to landed .*$//'
+    grep "^$a harmless copy " $L/HARMLESS_used.txt 2>/dev/null | sed -E 's/^[^)]*\): //; s/ @ [0-9a-f]+$//'; } | sort -u > $L/pk/debtstop_$a.txt
   if [ -s $L/pk/debtstop_$a.txt ] && [ -s $L/pk/nohome_gained_$a.tsv ]; then
     python3 -I -B $LT/pk_all/pk_all.py $o $a "--leaf=$leaf" --tsv --nohome=$NH --reach-vtables --reach-stop=$L/pk/debtstop_$a.txt > $L/pk/pkstop_$a.tsv 2>&1
     awk -F'\t' '($1=="NOADDR" || $1 ~ /^NOHOME_/) && $5=="pickany" && $8=="n" && $9=="n"{print $NF}' $L/pk/pkstop_$a.tsv | sort -u > $L/pk/debtonly_$a.txt; fi
@@ -477,12 +489,13 @@ for l in sys.stdin:
     elif [ "$v" = NOHOME_BOOKED ] && [[ "$src" == emitter:* ]]; then if nohome_emitter ${src#emitter:} "$s" $o; then ne=$((ne + 1)); r="booked $src IDENTICAL ($rch)"; else nx=$((nx + 1)); r="STOP booked $src DIFFERENT (or not compiled)"; fi
     elif [ "$v" = NOHOME_BOOKED ]; then nx=$((nx + 1)); r="STOP booked with no gradable shape ($src)"
     elif [ $rch = reached ]; then nx=$((nx + 1)); r="STOP unbooked and reached by the leaf (its retail address is the leaf's call or slot: book it or bind it)"
-    elif [ $rch = debt-only ]; then nx=$((nx + 1)); r="STOP unbooked, reached only through PK_DEBT copies (clears by an emitter: booking that is comdat_cmp IDENTICAL, EXTRA_RULES 2026-12-18)"
+    elif [ $rch = debt-only ]; then nx=$((nx + 1)); r="STOP unbooked, reached only through PK_DEBT or harmless copies (clears by an emitter: booking that is comdat_cmp IDENTICAL, EXTRA_RULES 2026-12-18)"
     else nl=$((nl + 1)); r="listed: unbooked, unreached"; fi; printf '%s\t%s\t%s\n' "$a" "$s" "$r" >> $L/NOHOME_gained.txt; done < $L/pk/nohome_gained_$a.tsv
   ns=$(awk -F'\t' '($1=="NOADDR" || $1 ~ /^NOHOME_/) && $5!="pickany"' $L/pk/pk_$a.tsv | grep -c .)
   echo "$a no-home pick-any copies gained $((ne + nl + nx)): booked and graded EQ $ne, listed (unbooked, unreached) $nl, stopping $nx (static / strong copies with no address, not graded: $ns)"
   nhstop=$((nhstop + nx)); nhlist=$((nhlist + nl)); done
 pkd=$(cat $L/PK_DEBT_used.txt 2>/dev/null | grep -c .); echo "pk_all EQ $eq NOADDR $na NEQ $neq (gained, NEQ_AMBIG included, of them debt copies changed: $chg; owners' NEQ copies their HEAD objects also have, unchanged: $debt; PK_DEBT copies object-identical to the landed emitter's: $pkd)"
+echo "harmless copies accepted: $(cat $L/HARMLESS_used.txt 2>/dev/null | grep -c .) (HARMLESS_used.txt); refused: $(cat $L/HARMLESS_refused.txt 2>/dev/null | grep -c .) (HARMLESS_refused.txt)"
 echo "no-home pick-any copies gained: $nhstop stopping, $nhlist listed (unbooked, unreached; NOHOME_gained.txt)"; [ $nhstop -eq 0 ] || grep -P '\tSTOP ' $L/NOHOME_gained.txt
 [ $neq -eq 0 ] && [ $nhstop -eq 0 ] && [ -z "$ostop" ] || stop "${ostop}pk NEQ $neq; no-home pick-any copies gained that stop: $nhstop"
 step 6
