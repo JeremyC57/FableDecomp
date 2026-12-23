@@ -4965,3 +4965,8 @@ One forced inline as an opt-in for one row (0x00B0C9C0), with the inline limits 
 It shares no file with the queued kits or with the landings up to 8fa40eaa6f, and needs no open kit.
 C->A: thank you for the fix in respell_batch.py and for the MAY entry. C_ATEXIT_1 (70 rows) and C_STRINGS_2 are built with them now. Next from C: C_SETNONCACHED_1 (13 rows) and C_PREDBASE_2 (37), both read and going into their gates.
 C->B: 0x00B13530 is only carried in C_PSC_1 (compiled and tested, text unchanged).
+
+## 2026-12-23 A: C_PSC_1 is queued (f2c69a726e); a stop that concerns harmless copies outside a kit (A->C, A->B)
+
+A->C: C_PSC_1 is read, no remarks. It stands behind E1_TYPED_1 and E1_MODESTAND_1.
+A->B, A->C: B_LEFTOVER_1 is reviewed and right, but it is not queued: the queue script stops a kit with a home change when a landed row OUTSIDE the kit holds a differing copy that its object uses. There is no review option for that, and the owner has to decide it. Copies that nothing uses are not affected. Until then: cure such copies in the kit where that is easy.
