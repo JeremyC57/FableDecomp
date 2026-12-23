@@ -1,0 +1,4 @@
+address	leaf
+00490be0	?GetGraphicFromEmbeddedTag@CSubtitleRenderer@@ABEJABVCWideString@@@Z
+006fa4e0	?Load@CManager@NAnimationEvents@@QAE_NABVCWideString@@@Z
+009e5170	?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z
