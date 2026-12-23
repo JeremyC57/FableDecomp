@@ -1,0 +1,9 @@
+address	name	evidence
+00a3bdc0	CTextureRenderer::`scalar deleting destructor'	DirectShow BaseClasses (dxsdk-sum2004); slot 3 of the class table 0x0129D08C
+00ca53c0	CBaseInputPin::QueryInterface	DirectShow BaseClasses (dxsdk-sum2004); slot 0 of the class table 0x012BF3C0
+00ca53f0	CBaseInputPin::AddRef	DirectShow BaseClasses (dxsdk-sum2004); slot 1 of the class table 0x012BF3C0
+00ca5510	CBaseInputPin::Release	DirectShow BaseClasses (dxsdk-sum2004); slot 2 of the class table 0x012BF3C0
+00ca7a20	CEnumPins::~CEnumPins	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row
+00ca8590	CBasePin::Notify	DirectShow BaseClasses (dxsdk-sum2004); slot 3 of the class table 0x012BF748
+00ca8ec0	CBaseInputPin::GetAllocatorRequirements	DirectShow BaseClasses (dxsdk-sum2004); slot 5 of the class table 0x012BF388
+00cabe00	CEnumPins::CEnumPins	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row

@@ -1,0 +1,7 @@
+B_SALREVERB_1, state 2026-12-22 23:12 (B4)
+Ready and matching: sources k10/src/<addr>.cpp for the 12 rows of the first build and 00c6abf0 00c6ac00 00c540f0 (tests pass); header text hov/engine/CSalOpenALReverb.h; DESCRIPTIVE lines from k_sa/mk.py; README k_sa/README.md (its paragraphs on 00c6ad70, 00c6ad90, 00c54090 and 01216100 are to be changed).
+Why it waits: 00c71710 and 00c54090 call 00c6ad70 and must change in one kit (else 00c6ad70 has a third name). 00c54090 / 00c54110 construct and destroy the CFloatReverbEngine at +0x2F8;
+ HEAD names: 00c6afc0 ??0CSoundOutput00c6afc0, 00c6ae90 ??1CVsyncCallbackTimer_00c6ae90 (called ??1CAIStateGroupMember_00c54110), 00c6af50 CStreamProgressMonitor::UpdateProgress, 00c6aef0 CFloatReverbEngine::Commit. No one member type gives them all.
+00c6ad70, 00c6ad90 as real constructor unit (k10/src has both, matching): leave out, 012b95c4 is bound at HEAD as data only (?CSimpleMemoryPool_vtbl), vtgate2 stops: "only the kit binds it"; also a ??_7CSalReverb without binding and a differing ??_GCCodaObjectBase copy.
+SDK evidence per symbol: x/sdk_rev.py on sr/SR29/lib. CSalReverb::Release is not in the SDK (pure slot there).
+B7's notes for CSalSwReverb: p9_b7/k3b/for_B4/. 00c54170 calls 00c6a3d0 as @FableSub_c54170@4 at HEAD: keep that name; B_REVERB_3A makes it ?Destroy@CFloatReverbDspEngine@@QAEXXZ and B7 respells the call in 3B (README, Left).

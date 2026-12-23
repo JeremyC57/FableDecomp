@@ -1,0 +1,1 @@
+cd /opt/fable_lane/p9_b4; for f in ${@:-$(ls k_d4/src/*.cpp)}; do a=$(basename $f .cpp); x=; grep -q "^// *Flags:.*EHsc" $f || { [[ " 00ca4f40 00ca71e0 00ca7340 00ca73d0 00caaf90 00cab750 00cabc60 00ca6370 00caaac0 00ca6a30 " == *" $a "* ]] && x=/EHsc; }; bash k_d4/t.sh k_d4/src/$a.cpp $a $x; done

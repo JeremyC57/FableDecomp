@@ -1,0 +1,28 @@
+--- a/rebuild/include/libpk/CSoundEventManager.h
++++ b/rebuild/include/libpk/CSoundEventManager.h
+@@ -174,7 +174,7 @@
+ #ifdef FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
+ struct CDriver;
+ namespace LHA { class CET; }
+-struct SObjectKey_00c196a0;
++#include "libpk/CObjectMap.h"   // CObjectMap::Find 0x00C196A0
+ struct CSoundDriverList {
+     virtual void Slot0() = 0;
+     virtual void Slot1() = 0;
+@@ -193,12 +193,12 @@
+     virtual void Slot4() = 0;
+     virtual CSoundDriverList* GetList() = 0;
+ };
+-struct CObjectMap_00c196a0 {
+-    CObject_00c196a0* Find(const SObjectKey_00c196a0*);
+-};
++// CObject_00c196a0 above is the entry that CObjectMap::Find returns.
++// The map was a local model here; it is the shared class now.
++//
+ struct CSoundSystem {
+     unsigned char Unrecovered00[0x68];
+-    CObjectMap_00c196a0* EventMap;
++    CObjectMap* EventMap;
+ };
+ #endif
+ struct CDriver;

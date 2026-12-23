@@ -1,0 +1,3 @@
+compared 55 IDENTICAL 53 other 2 (defined functions without a landed home: 182 )
+   ??_GCCharString@@QAEPAXI@Z 004509f8 00e57a80 size 28 30 DIFF; bytes 2954d45139fdbd42e7c91fd7e0e076019d06a856 6cfd6ed8ca178; DIFFERENT
+   ??_GCCharString@@QAEPAXI@Z 00cd22a4 00e57a80 size 28 30 DIFF; bytes 2954d45139fdbd42e7c91fd7e0e076019d06a856 6cfd6ed8ca178; DIFFERENT

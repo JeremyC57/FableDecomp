@@ -1,0 +1,52 @@
+--- a/rebuild/include/engine/CMovie.h
++++ b/rebuild/include/engine/CMovie.h
+@@ -53,9 +53,19 @@
+ public:
+     virtual void Initialise();                                          // 43 0x00547BD0
+ #endif
++#ifdef FABLE_RETAIL_CMOVIE_OVERRIDES
++    // Opt-in (row 0x005482D0, which emits the class table 0x0124881C): the class's other overrides of base slots, Ego_r.pdb and FableWin.pdb. Declarations only,
++    // no new slot, no layout change. Use together with FABLE_RETAIL_CMOVIE_FORWARDS (slot 43).
++public:
++    virtual void Update(float);                                         // 1 0x00547E40
++    virtual void Draw(CIEngine&, CEnginePrimitiveHandle*, long, long*, CComponent*);   // 2 0x00547F60
++    virtual C2DVector GetSize() const;                                  // 23 0x00547BE0
++    virtual void ChangeState(unsigned long);                            // 48 0x00547C90
++    virtual C2DVector GetDynamicSize() const;                           // 111 0x005484F0
++#endif
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NUISystem::CMovie) == 0x198);
++FABLE_STATIC_ASSERT_AT(58, sizeof(NUISystem::CMovie) == 0x198);
+ #endif
+ #else
+ #ifndef FABLE_ENGINE_CMOVIE_H
+@@ -165,17 +175,17 @@
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CMovie) == 0x198);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, Playing) == 0x15c);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, Handle) == 0x160);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, Width) == 0x168);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, Height) == 0x16c);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, PositionIsCenter) == 0x170);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, Movie_PStringData) == 0x174);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, Playback) == 0x178);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, Angle) == 0x190);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, AttempToPlay) == 0x194);
++FABLE_STATIC_ASSERT_AT(168, sizeof(CMovie) == 0x198);
++FABLE_STATIC_ASSERT_AT(169, offsetof(CMovie, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(170, offsetof(CMovie, Playing) == 0x15c);
++FABLE_STATIC_ASSERT_AT(171, offsetof(CMovie, Handle) == 0x160);
++FABLE_STATIC_ASSERT_AT(172, offsetof(CMovie, Width) == 0x168);
++FABLE_STATIC_ASSERT_AT(173, offsetof(CMovie, Height) == 0x16c);
++FABLE_STATIC_ASSERT_AT(174, offsetof(CMovie, PositionIsCenter) == 0x170);
++FABLE_STATIC_ASSERT_AT(175, offsetof(CMovie, Movie_PStringData) == 0x174);
++FABLE_STATIC_ASSERT_AT(176, offsetof(CMovie, Playback) == 0x178);
++FABLE_STATIC_ASSERT_AT(177, offsetof(CMovie, Angle) == 0x190);
++FABLE_STATIC_ASSERT_AT(178, offsetof(CMovie, AttempToPlay) == 0x194);
+ 
+ #endif // FABLE_ENGINE_CMOVIE_H
+ #endif

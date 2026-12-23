@@ -1,0 +1,14 @@
+old_symbol	target
+??$__destroy_aux@PAUCRecordWithCharStringAtC@@@std@@YIXPAUCRecordWithCharStringAtC@@0ABU__false_type@0@@Z	00440bd0
+??1?$CCountedPointer@VCUnprovenPointee_004d799a@@@@QAE@XZ	004d799a
+_Forward	004da6f7
+?_Destroy_range_pair@@YIXPAUCAnimEntryPair@@0PAUAllocDummy@@@Z	0053cc6a
+?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	0053cda0
+?_Destroy_range_CFlash@@YIXPAUCFlash@@0PAUAlloc@@@Z	005b26e9
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	005bc080
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	005bc0a3
+?DoNothing_00c540e0@T@@QAEXH@Z	00c540e0
+?DoNothing_00c540f0@T@@QAEXH@Z	00c540f0
+?DoNothing_00c6ac00@T@@QAEXXZ	00c6ac00
+?ReturnFalse_00c6ac10@T@@QAE_NXZ	00c6ac10
+?DoNothing_00c71740@T@@QAEXXZ	00c71740

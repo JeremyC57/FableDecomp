@@ -1,0 +1,1183 @@
+#!/usr/bin/env python3
+"""respell_batch.py (tools02 G2, PLAN3 section 6): the general form of n06/access_batch.py. The agent writes source edits only; the tool
+makes the letters-only edits itself, proves every edited row, and assembles the kit. Run from the repo root of a worktree (never the shared
+checkout), lane env sourced (S set), FABLE_ROOT / W pointing at the worktree.
+
+  respell_batch.py prep  KIT.tsv OUT [--auto]        clean worktree: the HEAD tracker record, the object-truth pairs of every owner row at
+                                                     HEAD, and (--auto) the letters-only edits (access / const / static letters of a
+                                                     declaration inside a local class of the owner's own source; never U / E / M virtual
+                                                     letters, never a self const change). Writes OUT/_work/LINES.tsv (one line per
+                                                     owner row, target, wrong spelling X, target spelling P) and LEFT.tsv.
+  (the agent now edits the remaining rows by hand in the worktree: declaration rewrites, signature lines, local renames)
+  respell_batch.py build KIT.tsv OUT [--hand HAND.tsv] [--kit-id ID] [--local-gate] [--headers]
+                                                     every row source the worktree changed is proven or reverted, then the kit is written
+  --headers (tools02d, S2_HDRA-5): the worktree may also change shared headers (rebuild/include). Every landed row whose source or test
+                                                     includes a changed header and preprocesses differently (the gate's step 4b reading,
+                                                     lane_merge/equiv_check.py) joins the kit: its HEAD object is compiled against HEAD's
+                                                     headers, its new one against the kit's, and it must prove like any owner (a row with
+                                                     no kit pair proves with the `$L` map alone). A header cannot be reverted per row, so a
+                                                     failing includer stops the build; the headers go into FILES.tsv.
+
+KIT.tsv: a PLAN3 row-range / family kit file (columns address, family, kind, side, route, target_spelling, owner_rows, flags).
+--decl DECL.tsv (owner 2026-12-18, EXTRA_RULES "strong local copies" rules 1 and 4): columns copy, symbol, home [, basis, home_not_self].
+                                                     Each copy row's source turns its own copy of symbol into the shared declaration
+                                                     (pipeline5/pl_decledit.py); the lines pl_decledit skipped (DECL.tsv.skipped) are dropped from the proof.
+                                                     Checked here, per copy row (naming_batch/decl_check.py): the DECL.tsv text (read_tsv) and plan
+                                                     (plan_refusals: the home is another row, not itself a planned copy of the symbol, and its census self is
+                                                     the symbol or the line says why); the HEAD copy is strong (rule 1) or, with --pickany, COMDAT selection 2
+                                                     against a strong home (rule 4); the new object no longer defines it; the rest of the object is equal
+                                                     (rest_equal: only the copy, pick-any COMDATs only it used and file-static data only it read go); rule (a) leafeq of the `// Leaf:`; rule
+                                                     (b) the home's HEAD object defines the symbol and the row + home link (no /FORCE:MULTIPLE) has no LNK2005
+                                                     or unresolved error on it and gains no LNK2005 over HEAD (link_home); rule (c) the census reference calls
+                                                     the home or the copy is comdat_cmp IDENTICAL; rule (d) no Option S row includes the source and no emitter
+                                                     booking names it; pk_all gains no NEQ copy. No rename, no table line, no tracker move.
+--gthin GTHIN.tsv (coordinator ruling 2026-12-18): columns grow, home. pipeline5/pl_gthin.py dropped the home model's stray `virtual ~C();` and
+                                                     made the ??_G row an Option S thin row of the home (0x004FB310 form). Proof per pair: the home's leaf
+                                                     leafeq-equal, the home object equal except its ??_G COMDAT (rest_equal changed=), the home's ??_G comdat_cmp
+                                                     IDENTICAL to the grow row's HEAD copy, no shared header declares that destructor; the thin row's ??_G leaf
+                                                     leafeq-equal; pk_all gains no NEQ on either. Home and thin row prove or revert together.
+                                                     The kit's NOHOME_BOOK.tsv books each home's ??_G copy at the ??_G row's address (addr: shape).
+--pickany: rule 4 (owner 2026-12-18): a pick-any copy against a strong home may also become a declaration (off by default).
+--pk-debt PKD.tsv (optional; coordinator ruling 2026-12-18, EXTRA_RULES "unreferenced pick-any debt copy", P3_CTS_1): lines `address symbol
+emitter`. A pick-any NEQ copy the row's new object gains (step 5) is excused only when (a) nothing refers to it but its own `.debug$F` /
+associative (selection 5) sections, (b) the emitter (a landed catalog row, possibly a row of this kit, compiled from its HEAD text) emits it
+comdat_cmp IDENTICAL, and (c) the row's new source carries a `// Pick-any:` note naming the symbol. Each excused copy becomes a PK_DEBT.tsv
+line (address symbol emitter; gate step 5 re-checks it) and a T3_ADD.tsv `pick-any debt (copy)` line; anything else still reverts the row.
+--hthin HTHIN.tsv (owner rule 3, 2026-12-18, the tested in-place form): columns home, parent, copy, symbol, edit [, new_leaf]. pipeline5/pl_hthin.py
+                                                     marked each copy's own definition `inline` (or deleted it: edit decl) and made the home an Option
+                                                     S thin row of the parent copy row (0x004FB310 form). Proof per home, all its rows together: each copy
+                                                     row's leaf leafeq-equal, the rest of its object equal except the symbol (strong -> pick-any or gone),
+                                                     no Option S includer or emitter booking, pk_all gains no NEQ; the parent's new object emits the symbol
+                                                     pick-any and comdat_cmp IDENTICAL (selection aside) to the home's HEAD copy; the thin home's leaf
+                                                     (compiled at the home's path with its flags) leafeq-equal to the HEAD home's, every other external the
+                                                     HEAD home defined still defined by the thin object, no landed row includes the home, pk_all gains no NEQ;
+                                                     the copy rows' new objects link (no /FORCE:MULTIPLE) with no LNK2005 or unresolved error on the symbol.
+HAND.tsv (optional): extra map lines `owner old new target` for edits whose old spelling is not the census pair's (e.g. a renamed local class).
+  With --hthin (F6): a HAND line whose owner is a thin home is a callee pair of that home (the HEAD home and the parent's copy name the
+  callee differently); it joins the home's leaf map and is recorded like an ordinary respelt pair, with the closure check on its target.
+
+Per edited row (build):
+  1. header policy (kit/hdr_gate.py rules): a gained SHARED_HEADER_AVAILABLE / GENERIC_STRUCT warning reverts the row (no new row-local model
+     where a shared header exists; PLAN3 route header_test_first lines that would need one go to the header queue);
+  2. the HEAD text and the new text are compiled at the row's own path with its catalog flags (cc.py), the rename map is the kit's (X -> P)
+     pairs whose X the HEAD object has and whose P the new object has, plus HAND lines, plus the compiler-local `$L` map (kit/lmap.py; the
+     landing regenerates it, so RENAME.tsv carries none);
+  3. proof: objeq_rename (whole object, 7c). For a self respell whose class model changes, the leaf COMDAT compare (leafeq, 7d) instead,
+     with any number of callee pairs (one LEAFEQ.tsv line each; gate step 7d reads every line; N1_TOOLS5's two-pair cap lifted by the
+     coordinator ruling 2026-12-18, P3 tools patch). The `$L` map keys each leaf by its full mangled symbol read through the row's rename
+     map (kit/lmap.py MAP), so a self respell of a row with a jump table pairs its labels;
+  4. second-target refusal (tools01 A3.4 semantics): an external, non-placeholder P already bound at another target reverts the row;
+     an X the row binds at two targets reverts it (the rename would move both).
+A failed row is restored to HEAD (source and test) and each of its lines goes to LEFT.tsv with the reason.
+
+Kit (OUT): FILES.tsv (+ stage/), OWNERS.tsv, RENAME.tsv, LEAFEQ.tsv, SELF_SYMBOLS.tsv / RENAMED.tsv (self respells), TABLE_CHANGES.tsv
+(delete when no binder of (X, T) is left anywhere in the census and (N4_TOOLS1) gate step 3d's orphan census finds no landed definer or
+referencer of X outside the kit (else the line stays, DEFINER_KEPT.tsv), rewitness when the table's witness was respelt and others remain, add (P, T)
+when absent), HDR_AS_HEAD.txt (owners with header warnings at HEAD), OWNER_DEFINERS.txt (landed rows whose self is a new defined name),
+EXPECTED_MOVES.tsv (predicted from the census, then checked by running the tracker on the worktree with the kit's tables applied; a
+mismatch is written to FINDINGS.tsv, never copied over the prediction), LEFT.tsv, land_check.sh (the stub, or with --local-gate a copy of
+coordinator/kit/land_check.sh plus tools/, for gating before tools02 is applied), README.md (skeleton). The worktree keeps the proven edits."""
+import argparse, collections, csv, hashlib, json, os, re, shutil, subprocess, sys
+HERE = os.path.join(os.environ['S'], 'p9_b4/w2/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch')
+sys.path.insert(0, HERE)
+import census_pairs as CP   # noqa: E402
+
+ROOT = os.getcwd(); S = os.environ.get('S', ''); OUTDIR = ['']
+LT = os.path.join(ROOT, 'tools/decomp_pipeline/linux_lane/lane_tools'); CO = os.path.join(LT, 'coordinator'); KT = os.path.join(CO, 'kit')
+ACC = re.compile(r'^\?(\w+)@((?:\w+@)+)@([A-Z])([A-E]?)(.*)$')
+LET = {'A': ('private', False), 'B': ('private', False), 'C': ('private', True), 'D': ('private', True), 'I': ('protected', False),
+       'J': ('protected', False), 'K': ('protected', True), 'L': ('protected', True), 'Q': ('public', False), 'R': ('public', False),
+       'S': ('public', True), 'T': ('public', True)}   # (access, static); U..Z / E / M (virtual) are not letters-only edits here
+PER_TU = re.compile(r'^(_\$E\d+|\?\$S\d+@|.*\?A0x[0-9a-f]{8}@)')
+
+def sh(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
+def git(*a): return sh(['git'] + list(a)).stdout
+def head_bytes(p):
+    r = subprocess.run(['git', 'show', 'HEAD:' + p], capture_output=True); return r.stdout if r.returncode == 0 else None
+HEADFL = {q[0]: q[2] for q in (l.split('\t') for l in open(os.environ['B4_CATALOG_EDITS'])) if q[1] == 'CompilerFlags'} if os.environ.get('B4_CATALOG_EDITS') else {}
+def flags_of(kv): return [f for f in kv.get('CompilerFlags', '').split() if f not in ('/O2', '/Oy', '/W3')]
+def cc(src, obj, kv):
+    r = sh(['python3', '-I', os.path.join(LT, 'c32x/fx/cc.py'), src, obj] + flags_of(kv))
+    return r.returncode == 0 and os.path.exists(obj)
+def standin(sym):
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline'))
+    import naming_status as NS
+    return bool(NS.STANDIN.search(sym))
+def read_kit(p):
+    L = [l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if l.strip() and not l.startswith('#')]
+    h = L[0]; return [dict(zip(h, r + [''] * (len(h) - len(r)))) for r in L[1:]]
+
+def lines_of(kit, P_):
+    """(owner, target, X, P, kind, route, side) for every owner row's object-truth pair at the target whose spelling is not P"""
+    out = []
+    for k in kit:
+        t = k['address'].lower(); P = k.get('target_spelling') or k.get('target_or_best') or ''
+        for o in [x.strip().lower() for x in k.get('owner_rows', '').split(',') if x.strip()]:
+            xs = sorted({s for s, tt in P_.get(o, []) if tt == t and s != P})
+            if o == t and P_.get(o + '#self') and P_[o + '#self'] != P: xs.append(P_[o + '#self'])
+            for x in xs: out.append(dict(owner=o, target=t, X=x, P=P, kind=k.get('kind', ''), route=k.get('route', ''), side=k.get('side', ''),
+                                         flags=k.get('flags', ''), self=('y' if (o == t and P_.get(o + '#self') == x) else 'n')))
+            if not xs: out.append(dict(owner=o, target=t, X='-', P=P, kind=k.get('kind', ''), route=k.get('route', ''), side=k.get('side', ''),
+                                       flags=k.get('flags', ''), self='n'))
+    return out
+
+def auto_letters(ln, ent, left):
+    """the letters-only edit of one line (n06's rule), applied in the worktree; True when the text changed"""
+    X, P, o = ln['X'], ln['P'], ln['owner']
+    px, pp = ACC.match(X), ACC.match(P)
+    if not (px and pp) or px.group(1, 2, 5) != pp.group(1, 2, 5) or px.group(3) not in LET or pp.group(3) not in LET: return False
+    (na, nst), (oa, ost) = LET[pp.group(3)], LET[px.group(3)]
+    wantc, hadc = pp.group(4) in ('B', 'D'), px.group(4) in ('B', 'D')
+    if nst != ost: left.append((ln, 'static letter differs: hand')); return False
+    if ln['self'] == 'y' and wantc != hadc: left.append((ln, 'self const change (the definition changes too): hand')); return False
+    src = os.path.join(ROOT, 'rebuild/src/compiled', ent[o]['Source']); txt = open(src, newline='').read()
+    name, cls = pp.group(1), pp.group(2).split('@')[0]
+    regions = []
+    for cm in re.finditer(r'\b(class|struct)\s+' + re.escape(cls) + r'\b[^;{]*\{', txt):
+        i = cm.end(); d = 1
+        while i < len(txt) and d: d += {'{': 1, '}': -1}.get(txt[i], 0); i += 1
+        regions.append((cm.end(), i))
+    decl = [m for m in re.finditer(r'^([ \t]*)([^\n;{}]*?\b' + re.escape(name) + r'\s*\([^;{}]*\))(\s*const)?\s*;([^\n]*)$', txt, re.M)
+            if any(a0 <= m.start() < a1 for a0, a1 in regions)]
+    if not decl: left.append((ln, 'no declaration of %s in a local class %s of the owner: hand' % (name, cls))); return False
+    cands = []
+    for m in decl:
+        if bool(m.group(3)) != hadc: continue
+        nd = m.group(2) + (' const' if wantc else '') + ';'
+        if na != oa: nd = '%s: %s public:' % (na, nd)
+        note = '   // naming (PDB access / const): ' + P
+        new = txt[:m.start()] + m.group(1) + nd + m.group(4) + ('' if note.strip() in m.group(4) else note) + txt[m.end():]
+        if ln['self'] == 'y': new = re.sub(r'^(// Leaf:\s*)' + re.escape(X) + r'(\s*)$', lambda q: q.group(1) + P + q.group(2), new, flags=re.M)
+        cands.append(new)
+    if not cands: left.append((ln, 'const parse mismatch: hand')); return False
+    if len(cands) == 1: open(src, 'w', newline='').write(cands[0]); return True
+    # overloads of one name: compile each candidate and keep the one whose object equals the current one under X -> P
+    W = os.path.join(OUTDIR[0], '_work', 'ovl'); os.makedirs(W, exist_ok=True); ho = os.path.join(W, o + '.cur.obj')
+    if not cc(src, ho, ent[o]): left.append((ln, 'owner does not compile (overload trial)')); return False
+    for i, new in enumerate(cands):
+        open(src, 'w', newline='').write(new); no = os.path.join(W, '%s.%d.obj' % (o, i)); mf = os.path.join(W, '%s.%d.map' % (o, i))
+        if cc(src, no, ent[o]):
+            open(mf, 'w').write('old\tnew\n%s\t%s\n' % (X, P)); lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no, mf]).stdout
+            open(mf, 'a').write(lm)
+            if sh(['python3', os.path.join(CO, 'objeq_rename.py'), ho, no, mf]).returncode == 0: return True
+    open(src, 'w', newline='').write(txt); left.append((ln, '%d overloads of %s in the local class %s; no single edit passes objeq: hand' % (len(cands), name, cls))); return False
+
+def prep(a):
+    st = [l for l in git('status', '--porcelain', '--', 'rebuild').splitlines() if l.strip() and not l[3:].startswith('rebuild/candidates/')]
+    if st: sys.exit('prep needs a clean worktree under rebuild/ (found %d changed paths)' % len(st))
+    W = os.path.join(a.out, '_work'); os.makedirs(W, exist_ok=True)
+    sh(['python3', 'tools/decomp_pipeline/naming_status.py', '--out', W + '/trk0', '--dump-rec', W + '/base.json'], check=True)
+    ent = CP.catalog(ROOT); kit = read_kit(a.kit)
+    owners = {o.strip().lower() for k in kit for o in k.get('owner_rows', '').split(',') if o.strip()}
+    P_, miss = CP.pairs(ROOT, a.cache, ent=ent)
+    json.dump({'pairs': {k: v for k, v in P_.items()}, 'miss': miss}, open(W + '/head_pairs.json', 'w'))
+    L = lines_of(kit, P_); left = []
+    for ln in L:
+        if ln['owner'] in miss: left.append((ln, 'owner source has no census cache entry at HEAD (run the census for it first)'))
+        elif ln['owner'] not in ent: left.append((ln, 'owner is not a landed row'))
+    if a.auto:
+        n = 0
+        for ln in L:
+            if ln['X'] != '-' and ln['owner'] in ent and ln['owner'] not in miss and ln['route'] in ('respell_existing_model', '') and auto_letters(ln, ent, left): n += 1
+        print('letters-only edits applied:', n)
+    with open(W + '/LINES.tsv', 'w') as f:
+        f.write('owner\ttarget\tX\tP\tkind\troute\tside\tself\tflags\n')
+        for ln in L: f.write('\t'.join(ln[k] for k in ('owner', 'target', 'X', 'P', 'kind', 'route', 'side', 'self', 'flags')) + '\n')
+    write_left(a.out, left, mode='w')
+    print('prep: %d kit addresses, %d owner rows, %d lines (%d with no wrong spelling at HEAD), %d left' % (len(kit), len(owners), len(L), sum(l['X'] == '-' for l in L), len(left)))
+
+def write_left(out, left, mode='a'):
+    new = not os.path.exists(os.path.join(out, 'LEFT.tsv')) or mode == 'w'
+    with open(os.path.join(out, 'LEFT.tsv'), mode) as f:
+        if new: f.write('owner\ttarget\tX\tP\treason\n')
+        for ln, why in left: f.write('\t'.join([ln['owner'], ln['target'], ln['X'], ln['P'], why]) + '\n')
+
+def _flagstrip(x):   # (PLAN4 tools) the gate's own flag reading: land_check drops /O2 /Oy /W3 anywhere; `none` and `(none)` are the landed spellings of no flags
+    return ' '.join(t for t in x.split() if t not in ('/O2', '/Oy', '/W3', 'none', '(none)'))   # (P3) 72 landed rows spell no flags `(none)`
+
+def normalize_comments(o, sp, kv, lns, P_):
+    txt = open(sp, newline='').read(); orig = txt
+    # an EH funclet row's `// EH ... funclet @` line must stay the first line (the tracker's RP-1 rule matches the file's start): there the
+    # new lines go behind the leading comment block, for any other row on top as before
+    top = lambda s: (re.match(r'(?://[^\n]*\n)+', s) or re.match('', s)).end() if re.match(r'// EH (?:unwind )?funclet @ 0x[0-9A-Fa-f]+\b', s) else 0
+    selfm = [ln for ln in lns if ln.get('self') == 'y']
+    want = selfm[0]['P'] if selfm else (P_.get(o + '#self') or '')
+    m = re.search(r'^// Leaf:[ \t]*(\S*)[^\n]*$', txt, re.M)
+    if want.startswith('?'):
+        if not m: i = top(txt); txt = txt[:i] + '// Leaf: %s\n' % want + txt[i:]
+        elif m.group(1) != want and (not m.group(1).startswith('?') or want.startswith(m.group(1)) or (selfm and m.group(1) == selfm[0].get('X'))):
+            txt = txt[:m.start(1)] + want + txt[m.end(1):]   # a plain or cut-short Leaf, or (tools02c, S1_SW1) the full old self of a self respell
+    cf = kv.get('CompilerFlags', ''); f = re.search(r'^// Flags:[ \t]*(.*?)[ \t]*$', txt, re.M)   # (N1_TOOLS2) one line: an empty `// Flags:` must not read the next comment line
+    if _flagstrip(f.group(1) if f else '') != _flagstrip(cf):
+        if f: return 'the source // Flags: line differs from the catalog CompilerFlags (%s v %s): hand' % (f.group(1), cf)
+        m = re.search(r'^// Leaf:[^\n]*\n', txt, re.M); i = m.end() if m else top(txt)
+        txt = txt[:i] + '// Flags: %s\n' % cf + txt[i:]
+    if txt != orig: open(sp, 'w', newline='').write(txt)
+    return ''
+
+_PDB = []
+def PDB_NAMES():
+    if not _PDB:
+        sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline'))
+        import naming_status as NS
+        _PDB.append(NS.pdb_names())
+    return _PDB[0]
+
+def IS_STD(sym):
+    """tools02f (G05-2): the tracker's own std / compiler-generated test (naming_status.is_std), so the prediction and the tracker agree."""
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline'))
+    import naming_status as NS
+    return NS.is_std(sym)
+
+def objsyms(path):
+    sys.path.insert(0, CO)
+    from objeq_rename import coff
+    secs, syms = coff(path); return {s['name'] for s in syms.values()}, syms
+
+def header_includers(W, hdrs):
+    """tools02d: the landed rows whose source or test reaches a changed header (directly or through up to 3 including headers) and whose
+    preprocessed text differs between HEAD's include tree and the worktree's (lane_merge/equiv_check.py, as land_check step 4b reads it)"""
+    names = {os.path.basename(h) for h in hdrs}
+    for _ in range(3):
+        r = sh(['grep', '-rlE', '#include "(engine|libpk|stlport)?/?(%s)"' % '|'.join(re.escape(n) for n in names), 'rebuild/include']).stdout.split()
+        names |= {os.path.basename(x) for x in r}
+    files = set(sh(['grep', '-rlE', '#include "[^"]*(%s)"' % '|'.join(re.escape(n) for n in names), 'rebuild/src/compiled', 'rebuild/tests']).stdout.split())
+    ent = CP.catalog(ROOT); rows = sorted(ad for ad, kv in ent.items() if 'rebuild/src/compiled/' + kv['Source'] in files or 'rebuild/tests/' + kv.get('TestSource', '-') in files)
+    # (PLAN4 tools) an Option S thin or fold row compiles another row's file through `#include "../src/compiled/..."`, so the grep above
+    # never names it: add every row that includes a reached row source (naming_status.includers_of, transitive)
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline'))
+    import naming_status as NS
+    lent = NS.landed_rows(); thin = set()
+    for f in files:
+        if f.startswith('rebuild/src/compiled/'): thin |= set(NS.includers_of(f[len('rebuild/src/compiled/'):], lent))
+    rows = sorted(set(rows) | (thin & set(ent)))
+    old = os.path.join(W, 'oldinc'); shutil.rmtree(old, ignore_errors=True); os.makedirs(old)
+    subprocess.run('git archive HEAD rebuild/include | tar -x -C %s' % old, shell=True, check=True)
+    open(os.path.join(W, 'eqrows.txt'), 'w').write('\n'.join(rows) + '\n')
+    r = sh(['python3', os.path.join(LT, 'lane_merge/equiv_check.py'), os.path.join(old, 'rebuild/include'), 'rebuild/include', os.path.join(W, 'EQUIV.tsv'), os.path.join(W, 'eqrows.txt')])
+    d = {l.split('\t')[0] for l in open(os.path.join(W, 'EQUIV.tsv')).read().splitlines() if l.strip() and not l.startswith(('address', '#'))} if os.path.exists(os.path.join(W, 'EQUIV.tsv')) else set()
+    print('--headers: %d includers of %d headers, %d differ' % (len(rows), len(names), len(d)))
+    shutil.rmtree(old, ignore_errors=True)
+    return {x.lower() for x in d}
+
+def build(a):
+    W = os.path.join(a.out, '_work'); ent = CP.catalog(ROOT)
+    hp = json.load(open(W + '/head_pairs.json')); P_ = hp['pairs']; P_ = {k: ([tuple(x) for x in v] if isinstance(v, list) else v) for k, v in P_.items()}
+    B = CP.binders(P_); base = json.load(open(W + '/base.json'))
+    L = [dict(zip(['owner', 'target', 'X', 'P', 'kind', 'route', 'side', 'self', 'flags'], l.rstrip('\n').split('\t'))) for l in open(W + '/LINES.tsv').read().splitlines()[1:]]
+    hand = collections.defaultdict(list)
+    if a.hand:
+        for r in csv.DictReader(open(a.hand), delimiter='\t'): hand[r['owner'].lower()].append((r['old'], r['new'], r['target'].lower()))
+    import decl_check as DC
+    decl = collections.defaultdict(set); a._decl = []; decl_skip = []; a._dapplied = set(); a._dnote = {}; a._dkind = {}; a._gthin = []; a._gcmp = {}; a._gleaf = {}
+    decl_home = {}; decl_inc = {}; decl_emit = set(); decl_cmp = {}; decl_call = {}; a._dcmp = decl_cmp; a._dcall = decl_call
+    gth = {}; gth_home = collections.defaultdict(list); decl_refused = {}
+    a._pkdebt = []; a._pkwhy = {}; PKD = {}; a._vac = []
+    if a.pk_debt:
+        rows_, err = read_pkd(a.pk_debt)
+        if err: sys.exit('--pk-debt: ' + err)
+        PKD = {(r[0], r[1]): r[2] for r in rows_}
+    hth = collections.defaultdict(list); hcopy = collections.defaultdict(list); a._hthin = []; a._hcmp = {}; hfail = {}; a._hdebt = {}; a._hdep = {}
+    if getattr(a, 'hthin', ''):   # owner rule 3 in-place form: the homes pl_hthin.py made thin rows of a copy row
+        hrs, err = DC.read_tsv(a.hthin, ('home', 'parent', 'copy', 'symbol', 'edit'))
+        if err: sys.exit('--hthin: ' + err)
+        sk = set()
+        if os.path.exists(a.hthin + '.skipped'):
+            for l in open(a.hthin + '.skipped').read().splitlines():
+                q = l.split('\t')
+                if len(q) >= 3: sk.add(q[0].lower()); decl_skip.append((dict(owner=q[0].lower(), target=q[1].lower(), X='-', P='-'), 'hthin: not edited: ' + q[2]))
+        for r in hrs:
+            h = r['home'].lower()
+            if h in sk: continue
+            hth[h].append(r); hcopy[r['copy'].lower()].append(r); a._hthin.append(r)
+    if a.gthin:   # the ??_G thin-row pairs pl_gthin.py applied
+        grows, err = DC.read_tsv(a.gthin, ('grow', 'home'))
+        if err: sys.exit('--gthin: ' + err)
+        sk = set()
+        if os.path.exists(a.gthin + '.skipped'):
+            for l in open(a.gthin + '.skipped').read().splitlines():
+                q = l.split('\t')
+                if len(q) >= 3: sk.add(q[0].lower()); decl_skip.append((dict(owner=q[0].lower(), target=q[1].lower(), X='-', P='-'), 'gthin: not edited: ' + q[2]))
+        for r in grows:
+            g, h = r['grow'].lower(), r['home'].lower()
+            if g in sk: continue
+            gth[g] = h; gth_home[h].append(g); a._gthin.append(r)
+    if a.decl:
+        rws, err = DC.read_tsv(a.decl, ('copy', 'symbol', 'home'))
+        if err: sys.exit('--decl: ' + err)
+        a._decl = rws
+        refuse, a._dnote = DC.plan_refusals(rws, lambda h: P_.get(h + '#self'))
+        a._dapplied = DC.applied(rws, a.decl + '.skipped')
+        for r in rws:
+            k = (r['copy'].lower(), r['symbol'])
+            if k not in a._dapplied: continue   # pl_decledit skipped it: LEFT.tsv has the reason, the row's other copies still prove
+            if k in refuse: decl_skip.append((dict(owner=k[0], target=r['home'].lower(), X=k[1], P='-'), 'decl plan: ' + refuse[k])); continue
+            decl[k[0]].add(r['symbol']); decl_home[k] = r['home'].lower()
+        for k in refuse:   # a refused line refuses its whole row: the edited source carries that copy's edit too
+            if k in a._dapplied: decl_refused.setdefault(k[0], 'decl plan: %s (%s)' % (refuse[k], k[1][:60])); decl.pop(k[0], None)
+        sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline')); import naming_status as NS
+        lr = NS.landed_rows()
+        for c in decl:
+            if c in ent:
+                inc = NS.includers_of(ent[c]['Source'], lr)
+                if inc: decl_inc[c] = {str(x) for x in inc}
+        nh = 'rebuild/oracles/nohome_copies.tsv'
+        if os.path.exists(nh): decl_emit = set(re.findall(r'emitter:([0-9a-f]{8})', open(nh).read()))
+        sk = a.decl + '.skipped'
+        if os.path.exists(sk):   # pl_decledit.py's skipped lines
+            for l in open(sk).read().splitlines():
+                q = l.split('\t')
+                if len(q) >= 3: decl_skip.append((dict(owner=q[0], target='-', X=q[1], P='-'), 'decl: not edited: ' + q[2]))
+    plan_rows = {r['copy'].lower() for r in a._decl} | {r['home'].lower() for r in a._decl} | set(gth) | set(gth_home) | set(hth) | set(hcopy)
+    miss = {str(x).lower() for x in hp.get('miss', [])}
+    if plan_rows and plan_rows <= miss:   # an empty or wrong census cache: every check would read 'no census self'
+        sys.exit('--decl / --gthin: the census cache has no entry for any planned row (FABLE_CENSUS_CACHE must name the populated cache)')
+    src2a = {'rebuild/src/compiled/' + kv['Source']: ad for ad, kv in ent.items()}; tst2a = {'rebuild/tests/' + kv.get('TestSource', '-'): ad for ad, kv in ent.items()}
+    changed = [l[3:] for l in git('status', '--porcelain', '--', 'rebuild/src/compiled', 'rebuild/tests').splitlines() if l[:2].strip() == 'M']
+    rows = sorted({src2a[p] for p in changed if p in src2a} | {tst2a[p] for p in changed if p in tst2a})
+    hdrs = [l[3:] for l in git('status', '--porcelain', '--', 'rebuild/include').splitlines() if l[:2].strip() == 'M']
+    if hdrs and not a.headers: sys.exit('the worktree changes shared headers (%s): build them with --headers' % ' '.join(hdrs[:3]))
+    other = [p for p in git('status', '--porcelain', '--', 'rebuild').splitlines() if p[3:] not in changed and p[3:] not in hdrs and not p[3:].startswith('rebuild/candidates/')]
+    if other: sys.exit('build handles in-place respells of landed rows (and, with --headers, shared headers) only; other changes: %s' % ' '.join(x[3:] for x in other[:5]))
+    eqd = header_includers(W, hdrs) if hdrs else set()   # tools02d: the rows a changed header reaches (their preprocessed text differs)
+    rows = sorted(set(rows) | (eqd & set(ent)), key=lambda x: (x not in gth_home, x in hth, x)); a._hdrs = hdrs; hard = []   # --gthin: homes first; --hthin: homes after their copies
+    tab = [l.split('\t') for l in open('rebuild/oracles/reloc_bindings.tsv').read().splitlines()[1:]]
+    tgt_of = collections.defaultdict(set); wit = {}
+    for q in tab:
+        if len(q) > 2: tgt_of[q[0]].add(q[1]); wit[(q[0], q[1])] = q[2]
+    sys.path.insert(0, KT); sys.path.insert(0, CO)
+    import hdr_gate as HG
+    cat = HG.catalog()
+    O = os.path.join(W, 'obj'); os.makedirs(O, exist_ok=True)
+    left, ok, renames, leafeq, selfs = [], [], [], [], {}
+    HDRC = {}; HDRT = {}; HDRS = []
+    hinc = {}; hemit = set()
+    if hth:
+        sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline')); import naming_status as NS
+        lr_ = NS.landed_rows()
+        for c in set(hcopy) | set(hth):
+            if c in ent:
+                inc = [str(x).lower() for x in NS.includers_of(ent[c]['Source'], lr_) if str(x).lower() != c   # read on the edited tree: the kit's own thin homes aside
+                       and not (str(x).lower() in hth and hth[str(x).lower()][0]['parent'].lower() == c)]
+                if inc: hinc[c] = sorted(inc)
+        nh = 'rebuild/oracles/nohome_copies.tsv'
+        if os.path.exists(nh): hemit = set(re.findall(r'emitter:([0-9a-f]{8})', open(nh).read()))
+        a._hpar = {h: rs[0]['parent'].lower() for h, rs in hth.items()}
+    if gth:
+        import glob as _glob
+        HDRS = sorted(_glob.glob('rebuild/include/**/*.h', recursive=True) + _glob.glob('rebuild/include/**/*.hpp', recursive=True))
+    for o in rows:
+        kv = ent[o]; sp = 'rebuild/src/compiled/' + kv['Source']; tp = 'rebuild/tests/' + kv.get('TestSource', '-')
+        lns = [l for l in L if l['owner'] == o and l['X'] != '-']
+        def revert(why):
+            for p in (sp, tp):
+                if p in changed: subprocess.run(['git', 'checkout', '-q', '--', p])
+            for ln in lns or [dict(owner=o, target='-', X='-', P='-')]: left.append((ln, why))
+            if o in eqd: hard.append((o, why))   # tools02d: the header still reaches this row
+        # 0. comment lines the landing checks read (n06): a full mangled `// Leaf:` (the strict-leaf grade needs one) and a `// Flags:` line
+        #    equal to the catalog's CompilerFlags (c32book flags). Comments only: the objects do not change.
+        hself = [dict(self='y', X=old, P=new) for old, new, t in hand.get(o, []) if old == (P_.get(o + '#self') or '')]
+        why = normalize_comments(o, sp, kv, lns + hself, P_)
+        if why: revert(why); continue
+        # 1. header policy
+        gained = []
+        for p in (sp, tp):
+            if p not in changed: continue
+            hb = head_bytes(p).decode('utf-8', 'replace'); nt = open(p, encoding='utf-8', errors='replace').read()
+            gained += sorted(HG.warnings(nt, p, HG.module_of(p, cat)) - HG.warnings(hb, p, HG.module_of(p, cat)))
+        # owner cleanup exception (EXTRA_RULES 2026-12-21, generator rows; hdr_gate.cleanup_exception, one implementation with the gate): a
+        # gained SHARED_HEADER_AVAILABLE for a class the kit's LOCAL_MODEL_CLEANUP.tsv lists for this address is allowed and printed
+        _hm = HG.cleanup_pairs(os.path.dirname(os.path.abspath(a.kit)), a.out)
+        for g_ in [g for g in gained if HG.cleanup_exception(g, o, _hm)]:
+            print('owner cleanup exception: %s: %s' % (o, g_)); gained.remove(g_)
+        if gained: revert('header policy: gains ' + '; '.join(gained)); continue
+        # 2. compile HEAD and new at the row's path
+        new_txt = open(sp, 'rb').read(); h_txt = head_bytes(sp); ho, no = O + '/%s.head.obj' % o, O + '/%s.new.obj' % o
+        hnew = {h: open(h, 'rb').read() for h in hdrs}
+        open(sp, 'wb').write(h_txt)
+        try:
+            for h in hdrs: open(h, 'wb').write(head_bytes(h))   # tools02d: the HEAD object sees HEAD's headers
+            okh = cc(sp, ho, dict(kv, CompilerFlags=HEADFL[o]) if o in HEADFL else kv)   # B4: the HEAD object keeps the flags HEAD's catalog has
+        finally:
+            for h in hdrs: open(h, 'wb').write(hnew[h])
+        open(sp, 'wb').write(new_txt)
+        if not okh: revert('HEAD text does not compile'); continue
+        if not cc(sp, no, kv): revert('new text does not compile'); continue
+        hs, hsy = objsyms(ho); ns, nsy = objsyms(no)
+        if o in decl_refused: revert(decl_refused[o]); continue
+        def hdr_decl(c_):   # shared headers that declare ~c_( (pl_gthin.header_declares; cached per class)
+            if c_ not in HDRC:
+                pat = re.compile(r'~\s*%s\s*\(' % re.escape(c_))
+                HDRC[c_] = [h_ for h_ in HDRS if pat.search(HDRT.setdefault(h_, open(h_, errors='replace').read()))]
+            return HDRC[c_]
+        pk = os.path.join(LT, 'pk_all/pk_all.py')
+        def neq_of(obj, row, leaf, strict=True):   # pk_all --leaf NEQ copies, or None when pk_all fails (rc must be 0, the TSV non-empty, and the leaf in the object)
+            r_ = sh(['python3', '-I', '-B', pk, obj, row, '--leaf=' + leaf, '--tsv'])
+            if r_.returncode != 0 or not r_.stdout.strip() or (strict and not leaf_named(r_.stdout, leaf)): return None
+            return {(q[2], q[-1]) for q in (l.split('\t') for l in r_.stdout.splitlines()) if q and q[0] in ('NEQ', 'NEQ_AMBIG') and len(q) > 2}
+        def head_obj(row, tag):   # the row's HEAD object (its HEAD text compiled at its own path; the worktree text restored)
+            ob = O + '/%s.%s.obj' % (row, tag)
+            if os.path.exists(ob): return ob
+            sp_ = 'rebuild/src/compiled/' + ent[row]['Source']; cur = open(sp_, 'rb').read(); open(sp_, 'wb').write(head_bytes(sp_))
+            try: okc = cc(sp_, ob, ent[row])
+            finally: open(sp_, 'wb').write(cur)
+            return ob if okc else None
+        if o in decl:   # --decl: the copy row only stops defining its copy (rules (a) to (d) and rule 4, checked here; decl_check.py)
+            hl = P_.get(o + '#self') or ''
+            if not hl: revert('decl: no census self (leaf) for the row'); continue
+            if o in decl_inc: revert('decl rule (d): an Option S row includes this source (%s)' % ','.join(sorted(decl_inc[o])[:3])); continue
+            if o in decl_emit: revert('decl rule (d): nohome_copies books emitter:%s' % o); continue
+            why = ''; hobs = {}
+            for x in sorted(decl[o]):
+                hm = decl_home[(o, x)]
+                if hm not in ent: why = 'decl: home %s is not a landed row' % hm; break
+                if hm in gth: why = 'decl: home %s becomes a thin row in this kit' % hm; break
+                hob = head_obj(hm, 'home')
+                if not hob: why = 'decl: home %s does not compile at HEAD' % hm; break
+                hobs[x] = hob; hst = DC.strength(hob, x)
+                if hst == 'undefined': why = 'decl rule (b): home %s does not define %s' % (hm, x[:70]); break
+                hd_ = DC.definition(ho, x); pol = DC.copy_policy(hd_, hst, a.pickany)
+                if pol: why = 'decl: %s: %s' % (x[:70], pol); break
+                a._dkind[(o, x)] = 'strong' if (not hd_['comdat'] or hd_['sel'] == 1) else 'pickany'
+                if DC.strength(no, x) != 'undefined': why = 'decl: new object still defines %s' % x[:80]; break
+            if why: revert(why); continue
+            okr, why = DC.rest_equal(ho, no, decl[o])
+            if not okr: revert('decl: object differs beyond the deleted copies: ' + why); continue
+            lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no]).stdout; lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + lm)
+            r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, hl, hl, lf])
+            if r2.returncode != 0: revert('decl rule (a): leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
+            for x in sorted(decl[o]):   # rules (b) and (c) against the home's HEAD object
+                hm = decl_home[(o, x)]; hob = hobs[x]
+                okl, w2 = DC.link_home(DC.lnk_dir(O, '%s_%s' % (o, hm), x), no, hob, [x], ho)
+                if not okl: why = 'decl rule (b): ' + w2; break
+                cmp_ = sh(['python3', os.path.join(KT, 'comdat_cmp.py'), x, ho, hob, '--norm-anon'])
+                open(O + '/comdat_%s_%s.txt' % (o, hm), 'a').write(cmp_.stdout); decl_cmp[(o, x)] = 'IDENTICAL' if cmp_.returncode == 0 else 'DIFFERENT'
+                # rule 4: a pick-any copy (selection 2) against a strong home (selection 1) differs in the selection by definition; rule (c)
+                # then reads comdat_cmp with the selection aside (size, value, bytes and relocations all 'same'), as the --hthin parent check does
+                selaside = (cmp_.returncode != 0 and a._dkind.get((o, x)) == 'pickany' and DC.same_but_selection(cmp_.stdout))
+                if selaside: decl_cmp[(o, x)] = 'IDENTICAL_BUT_SELECTION'
+                calls = any(s_ == x and tt == hm for s_, tt in P_.get(o, []))
+                decl_call[(o, x)] = calls
+                if not calls and cmp_.returncode != 0 and not selaside: why = 'decl rule (c): the census reference does not call home %s and the copy is not comdat_cmp IDENTICAL' % hm; break
+            if why: revert(why); continue
+            hn, nn = neq_of(ho, o, hl), neq_of(no, o, hl)
+            if hn is None or nn is None: revert('decl: pk_all failed on the %s object' % ('HEAD' if hn is None else 'new')); continue
+            g = sorted(nn - hn)
+            if g: revert('decl: pk_all: NEQ pick-any copy %s @ %s is new in this TU' % (g[0][1][:70], g[0][0])); continue
+            ok.append(o); leafeq.append((o, hl, hl)); continue
+        if o in hcopy and o not in hth:   # --hthin: a copy row (its copy strong -> pick-any or gone; the parent emits it)
+            hl = P_.get(o + '#self') or ''
+            if not hl: revert('hthin: no census self (leaf) for the copy row'); continue
+            if o in hinc: revert('hthin: an Option S row includes this copy row (%s)' % ','.join(hinc[o][:3])); continue
+            if o in hemit: revert('hthin: nohome_copies books emitter:%s' % o); continue
+            why = ''; gone = []; chg = []
+            for r in hcopy[o]:
+                x = r['symbol']; k = r['edit'].strip().lower(); hst = DC.strength(ho, x); nst = DC.strength(no, x); par = r['parent'].lower() == o
+                if hst == 'undefined': why = 'hthin: HEAD does not define %s' % x[:70]; break
+                if k in ('inline', 'decl') and hst != 'strong': why = 'hthin: HEAD copy of %s is %s, not strong (edit %s)' % (x[:60], hst, k); break
+                if k == 'none' and hst != 'pickany': why = 'hthin: HEAD copy of %s is %s (edit none needs pick-any)' % (x[:60], hst); break
+                if k == 'decl' and nst != 'undefined': why = 'hthin: the new object still defines %s (edit decl)' % x[:60]; break
+                if nst == 'strong': why = 'hthin: the new object still defines %s strong' % x[:60]; break
+                if par and nst != 'pickany': why = 'hthin: the parent no longer emits %s (%s)' % (x[:60], nst); break
+                (gone if nst == 'undefined' else chg).append(x)
+            if why: revert(why); continue
+            okr, why = DC.rest_equal(ho, no, gone, changed=chg)
+            if not okr: revert('hthin: object differs beyond the copy: ' + why); continue
+            lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no]).stdout; lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + lm)
+            r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, hl, hl, lf])
+            if r2.returncode != 0: revert('hthin: copy row leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
+            for r in hcopy[o]:   # the parent's pick-any copy against the home's HEAD copy
+                if r['parent'].lower() != o or (r.get('new_leaf') or '').strip(): continue
+                hob = head_obj(r['home'].lower(), 'hhome')
+                if not hob: why = 'hthin: home %s does not compile at HEAD' % r['home']; break
+                c_ = sh(['python3', os.path.join(KT, 'comdat_cmp.py'), r['symbol'], no, hob, '--norm-anon'])
+                open(O + '/comdat_h_%s_%s.txt' % (r['home'].lower(), o), 'w').write(c_.stdout)
+                same = c_.stdout.rstrip().endswith('IDENTICAL') or all(l.split('\t')[-1] == 'same' for l in c_.stdout.splitlines()
+                                                                         if l and not l.startswith(' ') and '\t' in l and not l.startswith('selection'))
+                a._hcmp[r['home'].lower()] = 'IDENTICAL' if c_.returncode == 0 else ('IDENTICAL_BUT_SELECTION' if same else 'DIFFERENT')
+                if not same: why = 'hthin: the parent copy of %s is not comdat_cmp IDENTICAL to home %s HEAD copy' % (r['symbol'][:60], r['home']); break
+            if why: revert(why); continue
+            hn, nn = neq_of(ho, o, hl), neq_of(no, o, hl)
+            if hn is None or nn is None: revert('hthin: pk_all failed on the copy row'); continue
+            if nn - hn: revert('hthin: pk_all: NEQ pick-any copy %s new in the copy row TU' % sorted(nn - hn)[0][1][:70]); continue
+            ok.append(o); leafeq.append((o, hl, hl)); continue
+        if o in hth:   # --hthin: the home, now an Option S thin row of its parent copy row
+            rs = hth[o]; par = rs[0]['parent'].lower(); hl = P_.get(o + '#self') or ''; nl = (rs[0].get('new_leaf') or '').strip() or hl
+            cobj = {}; why = ''
+            for r in rs:   # a copy row the kit leaves unchanged (every line of it edit none: an in-class / inline body) is read from its HEAD object
+                c = r['copy'].lower()
+                if c in ok: cobj[c] = O + '/%s.new.obj' % c; continue
+                if c in rows or any(x['edit'].strip().lower() != 'none' for x in hcopy[c]): why = 'hthin: copy row %s did not prove' % c; break
+                cho = head_obj(c, 'hcopy')
+                if not cho: why = 'hthin: copy row %s does not compile at HEAD' % c; break
+                if DC.strength(cho, r['symbol']) != 'pickany': why = 'hthin: copy row %s (edit none) does not emit %s pick-any' % (c, r['symbol'][:60]); break
+                if c in hinc and c != par: why = 'hthin: an Option S row includes copy row %s' % c; break
+                if c == par and not (r.get('new_leaf') or '').strip():
+                    c_ = sh(['python3', os.path.join(KT, 'comdat_cmp.py'), r['symbol'], cho, ho, '--norm-anon']); open(O + '/comdat_h_%s_%s.txt' % (o, c), 'w').write(c_.stdout)
+                    same = c_.stdout.rstrip().endswith('IDENTICAL') or all(l.split('\t')[-1] == 'same' for l in c_.stdout.splitlines()
+                                                                             if l and not l.startswith(' ') and '\t' in l and not l.startswith('selection'))
+                    a._hcmp[o] = 'IDENTICAL' if c_.returncode == 0 else ('IDENTICAL_BUT_SELECTION' if same else 'DIFFERENT')
+                    if not same: why = 'hthin: the parent copy is not comdat_cmp IDENTICAL to the HEAD home copy'; break
+                cobj[c] = cho
+            if why: revert(why); continue
+            if not hl: revert('hthin: no census self (leaf) for the home'); continue
+            if o in hinc: revert('hthin: a landed row includes the home (%s)' % ','.join(hinc[o][:3])); continue
+            if par in hinc: revert('hthin: the parent %s already has an Option S includer (%s)' % (par, ','.join(hinc[par][:3]))); continue
+            if par in hemit or o in hemit: revert('hthin: nohome_copies books an emitter: line on the home or parent'); continue
+            tt_ = open(sp, encoding='utf-8', errors='replace').read()
+            if [l for l in tt_.splitlines() if l.strip() and not l.startswith('//')] != ['#include "../src/compiled/%s"' % ent[par]['Source']]:
+                revert('hthin: the home source is not the thin form (comments plus the one include of the parent)'); continue
+            # (F6, AUTO1 PLAN 2026-12-21) callee HAND pairs of a thin home: the HEAD home names a callee by one spelling and the parent's copy by
+            # another. Each pair goes into the home's leaf map and is recorded as the ordinary respell path records it (RENAME / LEAFEQ lines,
+            # table changes), under that path's refusals (an X bound at two targets, a second target of P) plus: both names must be in the
+            # objects, an address target must be the census target of X in this row, and (F2, the closure check) the target may not gain a
+            # spelling: P is one of its census spellings already, or its new self in this kit (then it must prove too), or X leaves it
+            # with this row (no other row binds X there and X is not its self).
+            hcal = []; bad = ''
+            for old, new, t in hand.get(o, []):
+                if old == hl or old == new or (old, new) in {(x_, p_) for x_, p_, _ in hcal}: continue   # the self pair is the HTHIN line's new_leaf
+                if old not in hs or new not in ns: bad = 'hthin: HAND pair %s -> %s: the HEAD home object lacks the old name or the thin object the new one' % (old[:50], new[:50]); break
+                xt = {t_ for s_, t_ in P_.get(o, []) if s_ == old}
+                if len(xt) > 1: bad = '%s is bound at %d targets in this row (the rename would move all)' % (old[:60], len(xt)); break
+                if not re.fullmatch(r'[0-9a-f]{8}', t or ''):
+                    if not xt: hcal.append((old, new, '')); continue   # map only: a definition inside the object with no retail target
+                    t = next(iter(xt))   # the line gave no address but the census binds the old name in this row: that target, with every check below
+                if xt and t not in xt: bad = 'hthin: HAND pair %s: target %s is not the census target (%s) of the old name in this row' % (old[:50], t, ','.join(sorted(xt))); break
+                far = tgt_of.get(new, set()) - {t}
+                if far and not PER_TU.match(new) and not standin(new): bad = 'second target: %s is already bound at %s' % (new[:60], ','.join(sorted(far)[:3])); break
+                tself = P_.get(t + '#self') or ''; tsp = {s_ for (s_, t_) in B if t_ == t} | ({tself} if tself else set())
+                tnew = ((hth[t][0].get('new_leaf') or '').strip() if t in hth else '') or next((l_['P'] for l_ in L if l_['owner'] == t and l_.get('self') == 'y'), '')
+                if new in tsp: pass
+                elif tnew and tnew == new: a._hdep.setdefault(o, set()).add(t)
+                elif old != tself and not (B.get((old, t), set()) - {o}):
+                    tp = (base.get(t) or {}).get('pdb_spelling') or ''   # X leaves with this row, but a callee the tracker names from a PDB set must not take another name
+                    if tp and new != tp: bad = 'hthin: HAND pair %s -> %s: 0x%s has the PDB spelling %s; the pair would give it a second name (closure)' % (old[:40], new[:40], t.upper(), tp[:50]); break
+                else: bad = 'hthin: HAND pair %s -> %s gives 0x%s a spelling it does not have (closure: the callee row must take it in this kit or land first)' % (old[:40], new[:40], t.upper()); break
+                hcal.append((old, new, t))
+            if bad: revert(bad); continue
+            lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no]).stdout; lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % (x_, p_) for x_, p_, _ in hcal) + lm)
+            r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, hl, nl, lf])
+            if r2.returncode != 0: revert('hthin: thin home leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
+            if DC.strength(no, nl) != 'pickany': revert('hthin: the thin home object defines %s as %s, not pick-any' % (nl[:60], DC.strength(no, nl))); continue
+            hs_, hy_ = DC.read(ho); ndef = {DC.N(x['name']) for x in DC.read(no)[1].values() if x['sec'] > 0 and x['cls'] == 2}
+            lost = sorted({x['name'] for x in hy_.values() if x['sec'] > 0 and x['cls'] == 2 and x['name'] != hl and DC.N(x['name']) not in ndef
+                           and DC.strength(ho, x['name']) == 'strong'})
+            if lost: revert('hthin: the thin home no longer defines %s (a strong external of the HEAD home)' % lost[0][:90]); continue
+            ps_ = P_.get(par + '#self') or ''; hstr = {DC.N(x['name']) for x in hy_.values() if x['sec'] > 0 and x['cls'] == 2 and DC.strength(ho, x['name']) == 'strong'}
+            inh = sorted({x['name'] for x in DC.read(no)[1].values() if x['sec'] > 0 and x['cls'] == 2 and x['name'] not in (ps_, nl)
+                          and DC.N(x['name']) not in hstr and '?A0x' not in x['name'] and DC.strength(no, x['name']) == 'strong'})   # an anonymous-namespace name is the TU's own
+            if inh: revert('hthin: the thin home inherits the parent TU\'s strong definition of %s (gate step 6b reads a parent debt as new in the home; fix the parent first)' % inh[0][:90]); continue
+            hn, nn = neq_of(ho, o, hl), neq_of(no, o, nl)
+            if hn is None or nn is None: revert('hthin: pk_all failed on the thin home'); continue
+            gn = nn - hn; dbt = []
+            if gn:   # (standing ruling: a thin row may book its parent TU's existing NEQ pick-any debt with PK_DEBT lines when each copy is
+                     #  comdat_cmp IDENTICAL to the emitter's own HEAD copy; a T3 line names the parent's copy to fix)
+                pho = head_obj(par, 'hparent'); pn = neq_of(pho, o, nl, False) if pho else None
+                if pn is None: revert('hthin: pk_all failed on the parent HEAD object'); continue
+                if gn - pn: revert('hthin: pk_all: NEQ pick-any copy %s new in the thin home TU (not the parent\'s HEAD debt)' % sorted(gn - pn)[0][1][:70]); continue
+                for ad_, s_ in sorted(gn):
+                    c_ = sh(['python3', os.path.join(KT, 'comdat_cmp.py'), s_, no, pho])
+                    open(O + '/comdat_debt_%s_%s.txt' % (o, hashlib.sha1(s_.encode()).hexdigest()[:10]), 'w').write(c_.stdout)
+                    if c_.returncode != 0: dbt = None; break
+                    dbt.append((ad_, s_))
+                if dbt is None: revert('hthin: a parent NEQ debt copy in the thin home is not comdat_cmp IDENTICAL to the parent HEAD copy'); continue
+            a._hdebt[o] = (par, dbt)
+            cobjs = sorted(set(cobj.values()))
+            txt, w2 = DC._lnk(DC.lnk_dir(O, 'h_%s' % o, nl), cobjs)
+            if txt is None: revert('hthin: the copy rows link did not run: ' + w2); continue
+            pl_ = DC.parse_link(txt); want = {DC.N(nl)} | {DC.N(r['symbol']) for r in rs}
+            if pl_['dup'] & want: revert('hthin: copy rows link: LNK2005 on %s' % sorted(pl_['dup'] & want)[0][:100]); continue
+            if pl_['unres'] & want: revert('hthin: copy rows link leaves %s unresolved' % sorted(pl_['unres'] & want)[0][:100]); continue
+            ok.append(o)
+            for c_ in ([(x_, p_) for x_, p_, _ in hcal] or [()]): leafeq.append((o, hl, nl) + tuple(c_))   # (F6) one LEAFEQ line per callee pair, as the ordinary path
+            if nl != hl: selfs[o] = (hl, nl); renames.append((hl, nl, o, o, True))
+            for x_, p_, t_ in hcal: renames.append((x_, p_, o, t_, False))
+            continue
+        if o in gth_home or o in gth:   # --gthin: the ??_G pair (home first: rows are sorted so)
+            hm = o if o in gth_home else gth[o]
+            gl = {g: P_.get(g + '#self') or '' for g in (gth_home[hm])}
+            bad_ = [g for g, l in gl.items() if not l.startswith('??_G')]
+            if bad_: revert('gthin: the census self of %s is %s, not a ??_G' % (bad_[0], gl[bad_[0]][:60] or 'none')); continue
+            cl = {g: re.match(r'\?\?_G([A-Za-z_]\w*)@', l).group(1) for g, l in gl.items()}
+            hdr_ = [h_ for c_ in sorted(set(cl.values()) if o == hm else {cl[o]}) for h_ in hdr_decl(c_)]
+            if hdr_: revert('gthin: a shared header declares the destructor (%s)' % hdr_[0]); continue
+            lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no]).stdout; lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + lm)
+            if o == hm:   # the home: its own leaf unchanged, the object equal except the ??_G COMDAT(s), each IDENTICAL to the grow row's HEAD copy
+                hl = P_.get(o + '#self') or ''
+                if not hl: revert('gthin: no census self (leaf) for the home'); continue
+                r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, hl, hl, lf])
+                if r2.returncode != 0: revert('gthin: home leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
+                okr, why = DC.rest_equal(ho, no, (), changed=list(gl.values()))
+                if not okr: revert('gthin: home object differs beyond its ??_G: ' + why); continue
+                why = ''
+                for g, l in sorted(gl.items()):
+                    gho = head_obj(g, 'ghead')
+                    if not gho: why = 'gthin: grow %s does not compile at HEAD' % g; break
+                    c_ = sh(['python3', os.path.join(KT, 'comdat_cmp.py'), l, gho, no, '--norm-anon'])
+                    open(O + '/comdat_g_%s_%s.txt' % (g, o), 'w').write(c_.stdout); a._gcmp[g] = 'IDENTICAL' if c_.returncode == 0 else 'DIFFERENT'; a._gleaf[g] = l
+                    if c_.returncode != 0: why = 'gthin: the home ??_G is not comdat_cmp IDENTICAL to grow %s HEAD copy' % g; break
+                if why: revert(why); continue
+                hn, nn = neq_of(ho, o, hl), neq_of(no, o, hl)
+                if hn is None or nn is None: revert('gthin: pk_all failed on the home'); continue
+                if nn - hn: revert('gthin: pk_all: NEQ pick-any copy %s new in the home TU' % sorted(nn - hn)[0][1][:70]); continue
+                ok.append(o); leafeq.append((o, hl, hl)); continue
+            if hm not in ok: revert('gthin: the home %s did not prove' % hm); continue
+            tt_ = open(sp, encoding='utf-8', errors='replace').read()
+            if [l for l in tt_.splitlines() if l.strip() and not l.startswith('//')] != ['#include "../src/compiled/%s"' % ent[hm]['Source']]:
+                revert('gthin: the row source is not the thin form (comments plus the one include of the home)'); continue
+            r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, gl[o], gl[o], lf])
+            if r2.returncode != 0: revert('gthin: thin row ??_G leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
+            hn, nn, hh = neq_of(ho, o, gl[o]), neq_of(no, o, gl[o]), neq_of(head_obj(hm, 'ghome') or ho, o, gl[o], False)
+            if hn is None or nn is None or hh is None: revert('gthin: pk_all failed on the thin row'); continue
+            if nn - hn - hh: revert('gthin: pk_all: NEQ pick-any copy %s new in the thin row TU' % sorted(nn - hn - hh)[0][1][:70]); continue
+            ok.append(o); leafeq.append((o, gl[o], gl[o])); continue
+        # (N1_TOOLS2, N1_IDD-1) an X the new object still names only because it now DEFINES it (every entry has a section; at HEAD it was an
+        # undefined reference) counts as respelt: the kit moved the losing name's body into this unit (EXTRA_RULES "A forwarder with its
+        # own retail body is a row", Option S), and the row's binding at the target is P
+        dfn = lambda sy, x: [s['sec'] > 0 for s in sy.values() if s['name'] == x]
+        moved = lambda x: x in ns and all(dfn(nsy, x)) and not any(dfn(hsy, x))
+        mp = []; seen = set()
+        for ln in lns:
+            if ln['X'] in hs and ln['P'] in ns and (ln['X'] not in ns or moved(ln['X'])) and (ln['X'], ln['P']) not in seen: mp.append((ln['X'], ln['P'], ln)); seen.add((ln['X'], ln['P']))
+        for old, new, t in hand.get(o, []):
+            if (old, new) in seen: continue
+            # tools02b (S2_04-1): a HAND line whose old symbol is the owner's own self (census, at HEAD) is the self respell, whatever its target
+            # column says; a line with no address target (an inline constructor's pick-any COMDAT, say) only renames inside the object (map only)
+            if old == (P_.get(o + '#self') or ''): ln = dict(owner=o, target=o, X=old, P=new, self='y')
+            elif not re.fullmatch(r'[0-9a-f]{8}', t or ''): ln = dict(owner=o, target='', X=old, P=new, self='n', maponly='y')
+            else: ln = dict(owner=o, target=t, X=old, P=new, self='n')
+            mp.append((old, new, ln)); seen.add((old, new))
+        if not mp and o not in eqd: revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
+        # 4. second-target refusal and one-target X
+        bad = ''
+        for x, p, ln in mp:
+            xt = {t for s, t in P_.get(o, []) if s == x}
+            if len(xt) > 1: bad = '%s is bound at %d targets in this row (the rename would move all)' % (x[:60], len(xt)); break
+            if ln.get('maponly'): continue
+            far = tgt_of.get(p, set()) - {ln['target']}
+            if far and not PER_TU.match(p) and not standin(p):   # (account B, B_SH_PLACEMENT_2) a name that changes owner inside this build
+                vac = handed_over(p, far, B, wit, P_, rows, L, hand); far -= set(vac); a._vac += [(o, p, t_, need) for t_, need in sorted(vac.items())]
+            if far and not PER_TU.match(p) and not standin(p): bad = 'second target: %s is already bound at %s' % (p[:60], ','.join(sorted(far)[:3])); break
+        if bad: revert(bad); continue
+        # 3. proof
+        mf = O + '/%s.map' % o
+        open(mf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % (x, p) for x, p, _ in mp))
+        lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no, mf]).stdout   # leaf keys read through the rename map (a respelt self's labels)
+        open(mf, 'a').write(lm)
+        r = sh(['python3', os.path.join(CO, 'objeq_rename.py'), ho, no, mf]); proof = 'objeq'
+        if r.returncode != 0:
+            selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '')
+            if selfm is not None:   # (N1_TOOLS5, N1_K6P; cap lifted 2026-12-18) any number of callee pairs: gate step 7d reads every LEAFEQ line
+                lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % c for c in calls) + lm)
+                r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, selfm[0], selfm[1], lf])
+                if r2.returncode == 0: proof = 'leafeq'
+                else: revert('objeq_rename and leafeq fail: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
+            else: revert('objeq_rename fails: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
+        # 5. pk_all --leaf (land_check step 5 for an owner): a NEQ pick-any copy the new object has and HEAD's lacks under the map is gained
+        #    (n06 dropped 0x00599D5C / 0x0066BDF0 for this: a same-TU callee copy NEQ at HEAD under the old name reads as gained under the new)
+        sm = dict((x, p) for x, p, _ in mp); hl = P_.get(o + '#self') or ''; nl = sm.get(hl, hl)
+        pk = os.path.join(LT, 'pk_all/pk_all.py')
+        hk = sh(['python3', '-I', '-B', pk, ho, o, '--leaf=' + hl, '--tsv']).stdout; nk = sh(['python3', '-I', '-B', pk, no, o, '--leaf=' + nl, '--tsv']).stdout
+        lost = [w for w, x, lf_ in (('HEAD', hk, hl), ('new', nk, nl)) if not leaf_named(x, lf_)]
+        if lost: revert('pk_all: the row\'s own function is not in the %s object under the leaf given (%s): pk_all graded another function' % (lost[0], (hl if lost[0] == 'HEAD' else nl)[:90])); continue
+        neq = lambda txt, m: {(q[2], m.get(q[-1], q[-1])) for q in (l.split('\t') for l in txt.splitlines()) if q and q[0] == 'NEQ' and len(q) > 2}
+        gained = sorted(neq(nk, {}) - neq(hk, {}))   # not mapped: a NEQ copy the respell renames counts as gained (n06's reading of the gate)
+        # (N1_TOOLS2) a moved X (its body now defined here) is read by pk_all against X's HEAD address, the target it no longer names; its
+        # own retail address is a new row of the kit, which the shared gate's step 5 grades with the kit's SELF_SYMBOLS applied
+        mvd = {x for x, p, ln in mp if moved(x)}
+        gained = [g for g in gained if g[1] not in mvd]
+        if gained and PKD:   # --pk-debt (coordinator ruling 2026-12-18): an unreferenced copy identical to a landed emitter's is booked debt
+            keepg = []
+            for g in gained:
+                e = PKD.get((o, g[1]))
+                why = pk_debt_check(o, g[1], no, open(sp, encoding='utf-8', errors='replace').read(), e, ent,
+                                    lambda r: emitter_obj(r, O, ent, hdrs) if r in ent else None)
+                if why: keepg.append(g); a._pkwhy[(o, g[1])] = why
+                else: a._pkdebt.append((o, g[1], e, g[0]))
+            gained = keepg
+        if gained:
+            a._pkdebt[:] = [d for d in a._pkdebt if d[0] != o]
+            pw = a._pkwhy.get((o, gained[0][1]))
+            revert('pk_all: NEQ pick-any copy %s @ %s in this TU is new under its name (HEAD debt renamed: it needs its own fix first, or a replace line and a coordinator call)%s' % (gained[0][1][:70], gained[0][0], ('; --pk-debt: ' + pw) if pw else '')); continue
+        ok.append(o)
+        for x, p, ln in mp:
+            renames.append((x, p, o, ln['target'], ln.get('self') == 'y'))
+        if proof == 'leafeq':
+            selfm = [(x, p) for x, p, ln in mp if ln.get('self') == 'y']; calls = [(x, p) for x, p, ln in mp if ln.get('self') != 'y']
+            if not selfm: selfm = [(hl, hl)]   # (N1_IDB) binder leafeq: head_leaf = new_leaf = the unchanged self
+            for c in (calls or [()]): leafeq.append((o, selfm[0][0], selfm[0][1]) + tuple(c))   # one LEAFEQ line per callee pair
+        for x, p, ln in mp:
+            if ln.get('self') == 'y': selfs[o] = (x, p)
+    for hm, gs in sorted(gth_home.items()):   # --gthin: a home whose thin row did not prove goes back too (the pair is one edit)
+        if hm in ok and not all(g in ok for g in gs):
+            ok.remove(hm); leafeq[:] = [x for x in leafeq if x[0] != hm]
+            subprocess.run(['git', 'checkout', '-q', '--', 'rebuild/src/compiled/' + ent[hm]['Source']])
+            left.append((dict(owner=hm, target='-', X='-', P='-'), 'gthin: a thin row of this home did not prove (%s)' % ','.join(g for g in gs if g not in ok)))
+            for g in [g for g in gs if g in ok]:   # its other thin rows compiled against the edited home: back as well
+                ok.remove(g); leafeq[:] = [x for x in leafeq if x[0] != g]
+                subprocess.run(['git', 'checkout', '-q', '--', 'rebuild/src/compiled/' + ent[g]['Source']])
+                left.append((dict(owner=g, target=hm, X='-', P='-'), 'gthin: its home %s went back (another thin row of it failed)' % hm))
+    while hth:   # --hthin: a home and its copy rows are one edit: any of them failing sends the whole group back (to a fixpoint: a copy row may serve two homes)
+        moved_ = False
+        for hm, rs in sorted(hth.items()):
+            grp = [hm] + sorted({r['copy'].lower() for r in rs if r['copy'].lower() in rows})
+            if all(g in ok for g in grp) or not any(g in ok for g in grp): continue
+            for g in grp:
+                if g in ok:
+                    ok.remove(g); leafeq[:] = [x for x in leafeq if x[0] != g]; selfs.pop(g, None); renames[:] = [x for x in renames if x[2] != g]
+                    subprocess.run(['git', 'checkout', '-q', '--', 'rebuild/src/compiled/' + ent[g]['Source']])
+                    left.append((dict(owner=g, target=hm, X='-', P='-'), 'hthin: another row of home %s did not prove (%s)' % (hm, ','.join(x for x in grp if x not in ok))))
+            moved_ = True
+            for c in {r['copy'].lower() for r in rs}:   # every other home this copy row serves goes back too
+                for r2 in hcopy[c]:
+                    if r2['home'].lower() != hm and r2['home'].lower() in ok:
+                        h2 = r2['home'].lower(); ok.remove(h2); leafeq[:] = [x for x in leafeq if x[0] != h2]; selfs.pop(h2, None)
+                        subprocess.run(['git', 'checkout', '-q', '--', 'rebuild/src/compiled/' + ent[h2]['Source']])
+                        left.append((dict(owner=h2, target=c, X='-', P='-'), 'hthin: copy row %s went back with home %s' % (c, hm)))
+        if not moved_: break
+    while True:   # (F6 closure) a thin home whose callee pair rests on a callee row of this kit goes back when that row did not prove
+        back = [o_ for o_ in ok if any(t_ not in ok for t_ in a._hdep.get(o_, ()))]
+        if not back: break
+        for o_ in back:
+            ok.remove(o_); leafeq[:] = [x for x in leafeq if x[0] != o_]; selfs.pop(o_, None); renames[:] = [x for x in renames if x[2] != o_]
+            subprocess.run(['git', 'checkout', '-q', '--', 'rebuild/src/compiled/' + ent[o_]['Source']])
+            left.append((dict(owner=o_, target='-', X='-', P='-'), 'hthin: a callee row of this kit that a HAND pair of the home rests on did not prove (%s)' % ','.join(sorted(t_ for t_ in a._hdep[o_] if t_ not in ok))))
+    lost = handover_open(a._vac, ok)
+    if lost: sys.exit('a name changes owner in this kit, but the old address keeps it: ' + '; '.join(lost[:5]))
+    if hard: sys.exit('--headers: the changed headers reach rows that do not prove (%s); fix the headers or the rows and build again'
+                      % '; '.join('%s: %s' % (o, w[:100]) for o, w in hard[:5]))
+    # lines of rows the agent never edited
+    for ln in L:
+        if ln['X'] != '-' and ln['owner'] not in rows and ln['owner'] not in {l[0]['owner'] for l in left}: left.append((ln, 'not edited'))
+    left += decl_skip
+    assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left)
+
+def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
+    out = a.out; kid = a.kit_id or os.path.basename(os.path.abspath(out))
+    for d in ('stage', 'logs'): os.makedirs(os.path.join(out, d), exist_ok=True)
+    sha = lambda b: hashlib.sha1(b).hexdigest()
+    files = []
+    for o in ok:
+        kv = ent[o]
+        for p in ('rebuild/src/compiled/' + kv['Source'], 'rebuild/tests/' + kv.get('TestSource', '-')):
+            if not os.path.exists(p) or head_bytes(p) == open(p, 'rb').read(): continue
+            d = open(p, 'rb').read(); dst = os.path.join(out, 'stage', p); os.makedirs(os.path.dirname(dst), exist_ok=True); open(dst, 'wb').write(d)
+            files.append((p, sha(d), str(d.count(b'\n') + (0 if d.endswith(b'\n') else 1)), 'stage/' + p, 'replace', sha(head_bytes(p))))   # tools02c (S2_TSE): kit-relative, as the shared gate reads it
+    for p in getattr(a, '_hdrs', []):   # tools02d: the shared headers of a --headers build
+        d = open(p, 'rb').read(); dst = os.path.join(out, 'stage', p); os.makedirs(os.path.dirname(dst), exist_ok=True); open(dst, 'wb').write(d)
+        files.append((p, sha(d), str(d.count(b'\n') + (0 if d.endswith(b'\n') else 1)), 'stage/' + p, 'replace', sha(head_bytes(p))))
+    W = lambda fn, hdr, rows: open(os.path.join(out, fn), 'w').write(hdr + ''.join('\t'.join(r) + '\n' for r in rows))
+    W('FILES.tsv', 'staged_path\tsha1\tlines\tscratch_location\tkind\thead_sha1\n', files)
+    P_ = json.load(open(os.path.join(out, '_work', 'head_pairs.json')))['pairs']
+    # (P2_VIL_4) an owner reached only by map-only HAND lines has no '#self' in head_pairs.json: its leaf is its unchanged self (self_symbols.tsv)
+    sself = {q[0]: q[1] for q in (l.split('\t') for l in open('rebuild/oracles/self_symbols.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]) if len(q) > 1}
+    # (NE2_STREAMER_1, 2026-12-22) an EH funclet row has no self line: its leaf is the `// Leaf:` line of its source; an owner with none stops the build
+    def srcleaf(o):
+        for d in (os.path.join(out, 'stage', 'rebuild', 'src', 'compiled'), os.path.join('rebuild', 'src', 'compiled')):
+            f = os.path.join(d, ent[o]['Source']) if o in ent else ''
+            m = re.search(r'^// Leaf:[ \t]*(\S+)', open(f, encoding='utf-8', errors='replace').read(), re.M) if os.path.isfile(f) else None
+            if m: return m.group(1)
+        sys.exit('OWNERS.tsv: no self, no self_symbols line and no // Leaf: line for owner ' + o)
+    W('OWNERS.tsv', 'address\tleaf\n', [(o, selfs[o][1] if o in selfs else (P_.get(o + '#self') or sself.get(o) or srcleaf(o))) for o in ok])
+    W('RENAME.tsv', 'old\tnew\taddress\tnote\n', [(x, p, o, ('the self' if s else ('the call / reference to 0x' + t.upper()) if t else 'a definition inside the object with no retail target (HAND, map only)') + ' (respell_batch)') for x, p, o, t, s in renames])
+    W('LEAFEQ.tsv', 'address\thead_leaf\tnew_leaf\tmap_old\tmap_new\n', [tuple(x) for x in leafeq])
+    # tools02d: the self line keeps the row's HEAD grade (an objeq-equal respell does not change it; S2_HDRA's MATCH rows), else RELOCATION_MATCH
+    hgrade = {q[0]: q[2] for q in (l.split('\t') for l in open('rebuild/oracles/self_symbols.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]) if len(q) > 2 and q[2] in ('MATCH', 'RELOCATION_MATCH')}
+    W('SELF_SYMBOLS.tsv', '', [(o, p, hgrade.get(o, 'RELOCATION_MATCH'), p) for o, (x, p) in selfs.items()])
+    W('RENAMED.tsv', 'old_symbol\ttarget\n', [(x, o) for o, (x, p) in selfs.items()])
+    # table: per (X, T) respelt
+    done = collections.defaultdict(set)
+    for x, p, o, t, s in renames:
+        if x == p: continue   # (P2_VIL_4) an identity HAND line (old == new) respells nothing: no table delete for its binding
+        if re.fullmatch(r'[0-9a-f]{8}', t or ''): done[(x, t)].add(o)
+    tch, moves_pred = [], {}
+    tabset = {(q[0], q[1]) for q in tab if len(q) > 1}
+    for (x, t), os_ in sorted(done.items()):
+        rem = sorted(B.get((x, t), set()) - os_ - ({t} if x == P_.get(t + '#self') else set()))
+        if (x, t) in tabset:
+            if not rem: tch.append(('delete', x, t, wit[(x, t)], 'respell_batch %s: every binder of this spelling is respelt (%s)' % (kid, ','.join(sorted(os_)))))
+            elif wit[(x, t)] in os_: tch.append(('rewitness', x, t, rem[0], 'respell_batch %s: the witness is respelt; %d binders remain' % (kid, len(rem))))
+    for x, p, o, t, s in renames:
+        if not re.fullmatch(r'[0-9a-f]{8}', t or ''): continue   # tools02b (S2_04-1): a map-only rename has no retail target, so no table line
+        if (p, t) not in tabset and not any(c[0] == 'add' and c[1] == p and c[2] == t for c in tch):
+            tch.append(('add', p, t, o, 'respell_batch %s: the PDB spelling, bound by %s' % (kid, o)))
+    tch, rok = residual_ok(tch, ent, files, P_, left, L, [(x, o) for o, (x, p) in selfs.items()])
+    tch = definer_check(tch, ok, out, B, tabset)   # (N4_TOOLS1) a delete also needs no definer / referencer left, not only no census binder
+    lost = handover_open(a._vac, ok, tabset, tch)
+    if lost: sys.exit('a name changes owner in this kit, but the old address keeps it: ' + '; '.join(lost[:5]))
+    W('TABLE_CHANGES.tsv', 'action\tsymbol\ttarget\twitness\tnote\n', tch)
+    W('RESIDUAL_OK.tsv', 'symbol\treason\n', rok)
+    pkd = [d for d in getattr(a, '_pkdebt', []) if d[0] in ok]   # --pk-debt: the booked copies of rows that proved
+    if pkd:
+        W('PK_DEBT.tsv', 'address\tsymbol\temitter\n', [(o, s, e) for o, s, e, _ in pkd])
+        W('T3_ADD.tsv', 'source\taddress\tunit\treason\n', [(kid, '0x' + t.upper(), 'pick-any debt (copy)', 'unreferenced pick-any NEQ copy %s gained by row 0x%s '
+          '(only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x%s\'s copy; booked by respell_batch --pk-debt '
+          '(coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt' % (s, o.upper(), e.upper())) for o, s, e, t in pkd])
+    # predicted moves: a target whose only remaining non-P spellings are all respelt everywhere reads agree_pdb (when P is a PDB name)
+    for t in sorted({t for _, t in done}):
+        r = base.get(t, {}); names = set(r.get('names') or []); P = next((l['P'] for l in L if l['target'] == t), '')
+        gone = {x for (x, tt), os_ in done.items() if tt == t and not (B.get((x, t), set()) - os_ - ({t} if x == P_.get(t + '#self') else set()))
+                and not (x == P_.get(t + '#self') and t not in selfs)   # tools02d (K07-7): the target's own self keeps x unless it is respelt here
+                and ((x, t) not in tabset or any(c[0] == 'delete' and c[1] == x and c[2] == t for c in tch))}
+        newp = {p for x, p, o, tt, s in renames if tt == t}
+        P = P or (sorted(newp)[0] if len(newp) == 1 else '')
+        after = (names - gone) | newp   # tools02b (S2_03-1 / S2_04-2): the respelt spelling is a spelling of the target after the kit
+        if names and P and after == {P} and r.get('status') != 'agree_pdb' and (P in PDB_NAMES() or r.get('rtti') == P):
+            moves_pred[t] = (r.get('status', '-'), 'agree_pdb')
+        elif names and P and after == {P} and r.get('status') != 'agree_std' and P not in PDB_NAMES() and IS_STD(P):
+            moves_pred[t] = (r.get('status', '-'), 'agree_std')   # tools02f (G05-2): an STL / compiler name no PDB set spells reads agree_std
+    W('EXPECTED_MOVES.tsv', 'address\tfrom\tto\n', [(t, f, to) for t, (f, to) in sorted(moves_pred.items())])
+    hah = []
+    sys.path.insert(0, KT)
+    import hdr_gate as HG
+    cat = HG.catalog()
+    for o in ok:
+        p = 'rebuild/src/compiled/' + ent[o]['Source']; hb = head_bytes(p).decode('utf-8', 'replace')
+        if HG.warnings(hb, p, HG.module_of(p, cat)): hah.append(o)
+    open(os.path.join(out, 'HDR_AS_HEAD.txt'), 'w').write(''.join(o + '\n' for o in hah))
+    defs = set()
+    for l in open('rebuild/oracles/self_symbols.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]:
+        q = l.split('\t')
+        if len(q) > 1 and q[0].lower() not in ok and any(q[1] == p for o, (x, p) in selfs.items()): defs.add(q[0].lower())
+    open(os.path.join(out, 'OWNER_DEFINERS.txt'), 'w').write(''.join(d + '\n' for d in sorted(defs)))
+    for fn in ('DEFINERS.txt', 'ROWS.txt', 'BOOK_EXTRA.txt'): open(os.path.join(out, fn), 'w').write('')
+    open(os.path.join(out, 'rows.txt'), 'w').write(''.join(o + '\n' for o in ok))
+    # (PLAN5 tools) OPTION_S.tsv: every proven owner that compiles another landed row's source through `#include "../src/compiled/..."`
+    # (an Option S thin or fold row) gets its `thin parent` line, so the gate links one object per translation unit (agent C's replay of
+    # P4B_R7FIX: the tool proved four thin rows but left their lines to a hand edit). Lines already in the file are kept.
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline'))
+    import naming_status as NS
+    lent = NS.landed_rows(); im = NS.includers_map(lent); by_src = {}
+    for ad, kv in lent.items(): by_src.setdefault(kv.get('Source', ''), []).append(ad)
+    osl = set()
+    for src, incs in im.items():
+        for th in incs:
+            if th.lower() in ok:
+                par = sorted(by_src.get(src, []), key=lambda x: (x.lower() not in ok, x))
+                if par: osl.add((th.lower(), par[0].lower()))
+    op = os.path.join(out, 'OPTION_S.tsv')
+    have = [l.split('\t')[:2] for l in open(op).read().splitlines()[1:] if l.strip()] if os.path.exists(op) else []
+    allo = sorted({tuple(x) for x in have if len(x) == 2} | osl)
+    if allo: open(op, 'w').write('thin\tparent\n' + ''.join('%s\t%s\n' % x for x in allo))
+    print('OPTION_S lines: %d (%d found by the tool)' % (len(allo), len(osl)))
+    for fn, h in (('BOUNDS.tsv', 'start\tlength\tname\tevidence\n'), ('CATALOG_EDITS.tsv', 'address\tfield\told\tnew\n'), ('DESCRIPTIVE.tsv', 'action\taddress\tsymbol\tbasis\tnote\n'),
+                  ('GAPS.tsv', 'host_addr\thost_name\thost_len_raw\thost_len_trimmed\tgap_addr\tgap_len\tgap_bytes\n'), ('LABELS.tsv', 'address\tname\tevidence\n'),
+                  ('MANIFEST_RELABEL.tsv', 'address\tmodule\tname\tmanifest_name_now\tmanifest_module_now\n'),
+                  ('NEW_ROWS.tsv', 'address\tmodule\tname\tlength\tbytes\tsource\ttest\tpass\tflags\tcompiler\tmanifest\n'), ('OPTION_S.tsv', 'thin\tparent\n'),
+                  ('ORACLE_EDITS.tsv', 'address\tfield\told\tnew\n'), ('RESIDUAL_OK.tsv', 'symbol\treason\n'), ('VT_ACCEPT.tsv', 'address\tverdict\n')):
+        if not os.path.exists(os.path.join(out, fn)): open(os.path.join(out, fn), 'w').write(h)
+    write_left(out, left)
+    # the gate the kit lands under
+    if a.local_gate:
+        shutil.copy(os.path.join(KT, 'land_check.sh'), os.path.join(out, 'land_check.sh')); os.makedirs(os.path.join(out, 'tools'), exist_ok=True)
+        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
+        shutil.copy(os.path.join(CO, 'objeq_rename.py'), os.path.join(out, 'tools', 'objeq_rename.py'))
+    else: shutil.copy(os.path.join(KT, 'land_check.stub.sh'), os.path.join(out, 'land_check.sh'))
+    # check the prediction with the tracker on the worktree, the kit's tables applied (then restored)
+    chk = verify_moves(out, tch, selfs, moves_pred)
+    n_l = sum(1 for _ in open(os.path.join(out, 'LEFT.tsv'))) - 1
+    rd = os.path.join(out, 'README.md')
+    if not os.path.exists(rd):
+        open(rd, 'w').write('# Kit %s (respell_batch.py)\n\nRows proven: %d; lines left: %d (LEFT.tsv); predicted moves: %d; tracker check: %s.\n'
+                            % (kid, len(ok), n_l, len(moves_pred), chk))
+    if getattr(a, '_decl', None):   # --decl: the proven copies (by copy row AND symbol: a skipped symbol of a proven row is not one) with their checks
+        import decl_check as DC
+        oks = set(ok); dk = [r for r in a._decl if r['copy'].lower() in oks and (r['copy'].lower(), r['symbol']) in a._dapplied]
+        cols = [c for c in a._decl[0].keys()] + ['copy_kind', 'census_calls_home', 'comdat_cmp_vs_home', 'home_self']
+        with open(os.path.join(out, 'DECL.tsv'), 'w') as f:
+            f.write('\t'.join(cols) + '\n')
+            for r in dk:
+                k = (r['copy'].lower(), r['symbol'])
+                f.write('\t'.join([r.get(c, '') for c in cols[:-4]] + [a._dkind.get(k, '-'), 'yes' if a._dcall.get(k) else 'no', a._dcmp.get(k, '-'),
+                                   ('not the symbol: ' + a._dnote[k]) if k in a._dnote else 'yes']) + '\n')
+        cl, part = DC.decl_summary(a._decl, {(r['copy'].lower(), r['symbol']) for r in dk})
+        npk = sum(1 for r in dk if a._dkind.get((r['copy'].lower(), r['symbol'])) == 'pickany')
+        with open(rd, 'a') as f:
+            f.write('\n**Declaration edits (owner 2026-12-18, strong local copies rule 1%s).** %d copy rows (%d copies: %d strong%s) turn their own copy into the '
+                    'shared declaration. Per row: the leaf is byte- and relocation-identical (LEAFEQ.tsv); the rest of the object is unchanged except that the '
+                    'copies, the pick-any COMDATs only they used (inline helpers, literals, vftables) and file-static data only they read are gone (decl_check.rest_equal); the home object '
+                    'defines the symbol, and the row + home link (rule b, no /FORCE:MULTIPLE) has no LNK2005 or unresolved error on the symbol and gains no '
+                    'LNK2005 over the HEAD row (other clashes the two objects already had at HEAD stay, logs/checks); the census reference calls the home or '
+                    'the copy is comdat_cmp IDENTICAL (rule c, DECL.tsv columns); no Option S row includes the source and no emitter booking names it (rule d).\n\n'
+                    'duplicates cleared: %d (symbols whose every DECL.tsv copy proved; the planner must list every non-home definer of a symbol: this build '
+                    'cannot see rows outside DECL.tsv)%s\n'
+                    % (' and 4' if npk else '', len({r['copy'] for r in dk}), len(dk), len(dk) - npk, (', %d pick-any against a strong home (rule 4)' % npk) if npk else '',
+                       len(cl), ('; not cleared (a planned copy did not prove): %d' % len(part)) if part else ''))
+    if getattr(a, '_gthin', None):   # --gthin: the ??_G pairs that proved
+        oks = set(ok); gp = [r for r in a._gthin if r['grow'].lower() in oks and r['home'].lower() in oks]
+        with open(os.path.join(out, 'GTHIN.tsv'), 'w') as f:
+            f.write('grow\thome\tcomdat_cmp_home_vs_grow\n')
+            for r in gp: f.write('%s\t%s\t%s\n' % (r['grow'].lower(), r['home'].lower(), a._gcmp.get(r['grow'].lower(), '-')))
+        # the home's ??_G copy is a no-home pick-any copy the leaf reaches through the vftable (gate step 5): booked at the ??_G row's retail
+        # address (the nohome_copies.tsv `addr:` form of N1_E1FIX / P5C_HEAP_2), so step 5 grades it against retail
+        with open(os.path.join(out, 'NOHOME_BOOK.tsv'), 'w') as f:
+            f.write('symbol\tshape\tsource\tnote\n')
+            for r in gp:
+                g, h = r['grow'].lower(), r['home'].lower(); s_ = a._gleaf.get(g, '')
+                if s_: f.write('%s\taddr:%s\t%s\tslot 0 of the vftable the home 0x%s stores (reached by its leaf); the ??_G row 0x%s is an Option S thin row of the home and its scalar body grades EQ there\n'
+                               % (s_, g, kid, h.upper(), g.upper()))
+        if gp:
+            with open(rd, 'a') as f:
+                f.write('\n**??_G thin rows (coordinator ruling 2026-12-18).** %d ??_G rows become Option S thin rows of %d homes (the 0x004FB310 form, '
+                        'OPTION_S.tsv). Each home drops its local model\'s user-declared virtual destructor (no shared header declares it): its leaf is '
+                        'leafeq-equal, the rest of its object is unchanged apart from the ??_G COMDAT, and that ??_G is comdat_cmp IDENTICAL to the ??_G row\'s '
+                        'HEAD copy (GTHIN.tsv); each thin row\'s ??_G leaf is leafeq-equal. The home\'s ??_G copy is booked at the ??_G row\'s address (NOHOME_BOOK.tsv) so gate step 5 grades it against retail.\n' % (len(gp), len({r['home'] for r in gp})))
+    if getattr(a, '_hthin', None):   # --hthin: the homes that proved with all their copy rows
+        oks = set(ok); hp_ = [r for r in a._hthin if r['home'].lower() in oks and (r['copy'].lower() in oks or r['edit'].strip().lower() == 'none')]
+        with open(os.path.join(out, 'HTHIN.tsv'), 'w') as f:
+            f.write('home\tparent\tcopy\tsymbol\tedit\tnew_leaf\tcomdat_cmp_parent_vs_home\n')
+            for r in hp_: f.write('\t'.join((r['home'].lower(), r['parent'].lower(), r['copy'].lower(), r['symbol'], r['edit'], r.get('new_leaf', '') or '-',
+                                             a._hcmp.get(r['home'].lower(), '-') if r['copy'].lower() == r['parent'].lower() else '-')) + '\n')
+        dl = [(h_, par_, ad_, s_) for h_, (par_, d_) in sorted(a._hdebt.items()) if h_ in oks for ad_, s_ in d_]
+        if dl:   # the parent TU's NEQ debt the thin home now carries: booked for gate step 5, a T3 line per copy to fix in the parent
+            with open(os.path.join(out, 'PK_DEBT.tsv'), 'w') as f:
+                f.write('address\tsymbol\temitter\n')
+                for h_, par_, ad_, s_ in dl: f.write('%s\t%s\t%s\n' % (h_, s_, par_))
+            with open(os.path.join(out, 'T3_ADD.tsv'), 'w') as f:
+                for h_, par_, ad_, s_ in dl:
+                    f.write('%s\t0x%s\tpick-any debt (copy)\t%s: NEQ pick-any copy (retail %s) in the TU of 0x%s, at HEAD already; the Option S thin row 0x%s books it by PK_DEBT (object-identical); fix the copy in 0x%s\n'
+                            % (kid, par_.upper(), s_, ad_, par_.upper(), h_.upper(), par_.upper()))
+        if hp_:
+            nh = len({r['home'] for r in hp_})
+            with open(rd, 'a') as f:
+                f.write('\n**Home change, owner rule 3 (2026-12-18), in-place form.** The owner described the header-body form (the body moves to the class '
+                        'header as an opt-in and the home becomes an Option S thin row); this kit uses the in-place equivalent the 20-home pilot tested: %d homes '
+                        'become Option S thin rows (the 0x004FB310 form, OPTION_S.tsv) of a copy row whose own definition is now `inline`, and %d copy rows mark '
+                        'their copy `inline` (or drop it for the class declaration). Per copy row: the leaf is leafeq-equal, the rest of the object is unchanged '
+                        'except that copy (strong to pick-any, or gone), pk_all gains no NEQ. The parent emits the symbol as a pick-any COMDAT, comdat_cmp '
+                        'IDENTICAL (selection aside) to the HEAD home\'s strong copy (HTHIN.tsv). Each thin home, compiled at its own path with its flags, has '
+                        'its leaf leafeq-equal, still defines every other external the HEAD home defined, and no landed row includes it; the copy rows link '
+                        'without /FORCE:MULTIPLE with no LNK2005 on the symbol (logs/checks).\n' % (nh, len({r['copy'] for r in hp_})))
+    print('build: %d rows proven, %d renames, %d leafeq, %d self respells, %d table lines, %d predicted moves (tracker check: %s), %d lines left'
+          % (len(ok), len(renames), len(leafeq), len(selfs), len(tch), len(moves_pred), chk, n_l))
+
+def definer_check(tch, ok, out, B=None, tabset=()):
+    """(N4_TOOLS1, N3 S1_01: 0x0041DB84) The delete test above counts census binders: rows whose graded leaf relocates to (X, T). A row
+    that only defines the spelling (a same-TU stand-in body that its own leaf does not call) is no binder, so a delete could leave a landed
+    definer with no table home, and gate step 3d stopped on it (0x0041CFB2). Each delete is checked here with gate
+    step 3d's own census (kit/orphan_check.py), run on the worktree as the build leaves it (the proven edits in place), with only the
+    deletes applied to reloc_bindings.tsv and restored after. A delete whose symbol a landed row outside the kit still defines or references
+    (not cleared by a nohome booking) is dropped: the line is rewitnessed to the lowest such row when its witness is a kit row, else kept.
+    The respell itself stays; DEFINER_KEPT.tsv lists what was kept and why.
+    (account B, 2026-12-22; B_OWN_1, ?_Push_heap 0x004CB640) orphan_check.py knows the spelling only. A row that references it for ANOTHER
+    address (census B: retail holds T2 at its call) is no witness of (X, T): when every such row does, the delete stands and the table gets
+    the line (X, T2) they need; else the new witness is a row that binds T, or one that defines X."""
+    dels = [c for c in tch if c[0] == 'delete']
+    if not dels: return tch
+    NA = lambda s: re.sub(r'\?A0x[0-9a-f]{8}', '?A0x', s)
+    wd = os.path.join(out, '_work', 'definer_check'); shutil.rmtree(wd, ignore_errors=True); os.makedirs(wd)
+    p = 'rebuild/oracles/reloc_bindings.tsv'; keep = open(p, 'rb').read()
+    hs, hb = os.path.join(wd, 'self_symbols_head.tsv'), os.path.join(wd, 'reloc_bindings_head.tsv')
+    shutil.copy('rebuild/oracles/self_symbols.tsv', hs); open(hb, 'wb').write(keep)
+    gone = {(NA(c[1]), c[2].lower()) for c in dels}
+    try:
+        Lb = keep.decode('utf-8', 'replace').split('\n')
+        open(p, 'w', encoding='utf-8').write('\n'.join([Lb[0]] + [l for l in Lb[1:] if l and (NA(l.split('\t')[0]), l.split('\t')[1].lower() if '\t' in l else '') not in gone]) + '\n')
+        r = sh(['python3', os.path.join(KT, 'orphan_check.py'), out, wd, hs, hb] + sorted(ok))
+    finally:
+        open(p, 'wb').write(keep)
+    op = os.path.join(wd, 'ORPHANS.tsv')
+    if not os.path.exists(op): sys.exit('definer_check: orphan_check.py wrote no ORPHANS.tsv: ' + (r.stdout + r.stderr)[-400:])
+    orph = collections.defaultdict(list)
+    for l in open(op).read().splitlines()[1:]:
+        q = l.split('\t')
+        if len(q) > 3 and not q[3].startswith('booked'): orph[q[0]].append((q[1], q[2], q[3]))
+    new, kept = [], []
+    for c in tch:
+        if c[0] == 'delete' and NA(c[1]) in orph:
+            rs = sorted(orph[NA(c[1])]); tg = collections.defaultdict(set)
+            for (x2, t2), ws in (B or {}).items():
+                if NA(x2) == NA(c[1]):
+                    for q in ws: tg[q.lower()].add((x2, t2.lower()))
+            T_ = c[2].lower(); far = [q for q in rs if q[1] == 'references' and tg[q[0].lower()] and T_ not in {t2 for _, t2 in tg[q[0].lower()]}]
+            if len(far) == len(rs):
+                new.append(c)
+                for q in far:
+                    for x2, t2 in sorted(tg[q[0].lower()]):
+                        if (x2, t2) not in tabset and not any(n[0] == 'add' and n[1:3] == (x2, t2) for n in new + tch):
+                            new.append(('add', x2, t2, q[0], 'respell_batch: 0x%s references this spelling for 0x%s, not for 0x%s, whose line goes' % (q[0].upper(), t2.upper(), T_.upper())))
+                continue
+            w = [q for q in rs if q not in far][0][0]
+            kept.append((c[1], c[2], ','.join('%s:%s:%s' % x for x in rs)))
+            if c[3].lower() in ok: new.append(('rewitness', c[1], c[2], w, 'respell_batch: 0x%s still %s this spelling (gate step 3d census, N4_TOOLS1); the line stays' % (w.upper(), rs[0][1])))
+            continue
+        new.append(c)
+    with open(os.path.join(out, 'DEFINER_KEPT.tsv'), 'w') as f:
+        f.write('symbol\ttarget\tlanded rows (row:use:verdict)\n'); [f.write('\t'.join(k) + '\n') for k in kept]
+    print('definer_check: %d deletes, %d kept because a landed row outside the kit still defines or references the spelling' % (len(dels), len(kept)))
+    return new
+
+def leafeq_plan(mp, hs):
+    """(self pair, callee pairs) for the leafeq proof of one row, or (None, calls) when it does not apply. mp: (X, P, line) of the row's
+    respelt names; hs: the row's census self at HEAD. A self respell: exactly one self pair. A binder whose class model changes (N1_IDB;
+    PLAN4 tools, P4B_STL2 / P4B_R7FIX2): the unchanged self's COMDAT under its call pairs. Callee pairs are not capped (coordinator ruling
+    2026-12-18 lifting N1_TOOLS5's two-pair cap: gate step 7d proves every LEAFEQ line, one per pair)."""
+    selfm = [(x, p) for x, p, ln in mp if ln.get('self') == 'y']; calls = [(x, p) for x, p, ln in mp if ln.get('self') != 'y']
+    if not selfm and calls and hs and hs not in {x for x, _ in calls}: selfm = [(hs, hs)]
+    return (selfm[0] if len(selfm) == 1 else None), calls
+
+def read_pkd(p):
+    """--pk-debt lines (address symbol emitter): ([(address, symbol, emitter)], error)"""
+    out = []
+    for i, l in enumerate(open(p, encoding='utf-8').read().splitlines()):
+        if not l.strip() or (i == 0 and l.startswith('address')): continue
+        q = l.split('\t')
+        if len(q) != 3 or not all(q): return [], 'line %d: want 3 tab-separated fields (address symbol emitter)' % (i + 1)
+        a_, s_, e_ = q[0].lower().replace('0x', ''), q[1], q[2].lower().replace('0x', '')
+        if not (re.fullmatch(r'[0-9a-f]{8}', a_) and re.fullmatch(r'[0-9a-f]{8}', e_)): return [], 'line %d: address / emitter is not an 8-digit address' % (i + 1)
+        if a_ == e_: return [], 'line %d: the emitter is the row itself' % (i + 1)
+        out.append((a_, s_, e_))
+    return out, ''
+
+def unreferenced_copy(obj, sym):
+    """True when sym is a COMDAT the object defines and every relocation to it comes from a section associated (selection 5, followed
+    through chains) with sym's own section: its .debug$F record and other associative data, never code or data of another section."""
+    sys.path.insert(0, CO); sys.path.insert(0, KT)
+    from objeq_rename import coff
+    from lmap import assoc
+    secs, syms = coff(obj); asc = assoc(obj)
+    home = [s['sec'] for s in syms.values() if s['name'] == sym and s['sec'] > 0 and s['cls'] == 2]
+    if len(home) != 1: return False
+    home = home[0]
+    def tied(k):
+        seen = set()
+        while k in asc and k not in seen:
+            seen.add(k); k = asc[k]
+            if k == home: return True
+        return False
+    for k, sec in enumerate(secs, 1):
+        if any(syms.get(si, {}).get('name') == sym for _, si, _ in sec['rel']) and k != home and not tied(k): return False
+    return True
+
+def emitter_obj(row, O, ent, hdrs):
+    """the emitter row's HEAD object (HEAD text at its own path with HEAD's headers; the worktree texts restored); None if it does not compile"""
+    ob = os.path.join(O, '%s.pkemit.obj' % row)
+    if os.path.exists(ob): return ob
+    sp_ = 'rebuild/src/compiled/' + ent[row]['Source']; hb = head_bytes(sp_)
+    if hb is None: return None
+    cur = open(sp_, 'rb').read(); hnew = {h: open(h, 'rb').read() for h in hdrs}
+    try:
+        open(sp_, 'wb').write(hb)
+        for h in hdrs:
+            hh = head_bytes(h)
+            if hh is not None: open(h, 'wb').write(hh)   # a header the kit adds has no HEAD text; HEAD's emitter cannot include it
+        okc = cc(sp_, ob, ent[row])
+    finally:
+        open(sp_, 'wb').write(cur)
+        for h in hdrs: open(h, 'wb').write(hnew[h])
+    return ob if okc else None
+
+def leaf_named(txt, leaf):
+    """True when pk_all's `# leaf` line names the leaf that was asked for (its --leaf is a substring; the ?A0x digits follow the build path). For a
+    leaf that names no function pk_all falls back to the largest one without an error (account B, 0x0071CF70, 2026-12-22), as gate step 5 checks too."""
+    m = re.search(r'^# leaf (\S+)', txt, re.M); an = lambda s: re.sub(r'\?A0x[0-9a-f]{8}', '?A0x', s)
+    return not leaf or bool(m and an(leaf) in an(m.group(1)))
+
+def handed_over(p, far, B, wit, P_, rows, L, hand):
+    """(account B, 2026-12-22; first case B_SH_PLACEMENT_2, _M_erase of the map<long, CCharString> tree) P is still bound at the addresses FAR. Such an
+    address T is no second target when this same build takes P away from it: every row that binds (P, T) at HEAD (census and table witness), and T's
+    own row when P is its self, is an edited row of the kit with a line that respells P there. Returns {T: the rows that have to prove}. A T that
+    keeps one binder, or has none on record, is not in it and stays a second target. handover_open checks the rows after the proofs."""
+    def gives(w, t):
+        if w not in rows: return False
+        if any(l['owner'] == w and l['X'] == p and l['P'] != p and l['target'] == t for l in L): return True
+        return any(old == p and new != p and (x == t or (w == t and P_.get(t + '#self') == p)) for old, new, x in hand.get(w, []))
+    out = {}
+    for t in far:
+        need = set(B.get((p, t), ())) | {w for w in re.split(r'[,\s]+', wit.get((p, t), '')) if re.fullmatch(r'[0-9a-f]{8}', w)}
+        if P_.get(t + '#self') == p: need.add(t)
+        if need and all(gives(w, t) for w in need): out[t] = need
+    return out
+
+def handover_open(vac, ok, tabset=None, tch=()):
+    """The hand-overs (taker, P, T, rows) of the proven takers that did not come about: a row at the old address did not prove, or (TABSET given) the
+    table keeps the line (P, T) because the kit has no delete for it. Any reason stops the build: the name would have two addresses."""
+    ok = set(ok); out = []
+    for o, p, t, need in vac:
+        if o not in ok: continue
+        miss = sorted(set(need) - ok)
+        if miss: out.append('%s takes %s from %s, but %s did not prove' % (o, p[:60], t, ','.join(miss)))
+        elif tabset is not None and (p, t) in tabset and not any(c[0] == 'delete' and c[1] == p and c[2] == t for c in tch):
+            out.append('%s takes %s from %s, but its table line there stays' % (o, p[:60], t))
+    return out
+
+def pk_debt_check(o, sym, new_obj, new_src, emitter, ent, emit_obj):
+    """'' when the gained copy sym of row o may be booked as debt against emitter (coordinator ruling 2026-12-18), else the reason"""
+    if not emitter: return 'no --pk-debt line for this copy'
+    if emitter == o: return 'the emitter is the row itself'
+    if emitter not in ent: return 'emitter %s is not a catalog row' % emitter
+    if not unreferenced_copy(new_obj, sym): return 'the copy is referenced from outside its own .debug$F / associative sections'
+    if not re.search(r'^\s*//\s*Pick-any:.*' + re.escape(sym), new_src, re.M): return 'the row source has no // Pick-any: note naming the copy'
+    eo = emit_obj(emitter)
+    if not eo: return 'the emitter %s HEAD text does not compile' % emitter
+    r = sh(['python3', os.path.join(KT, 'comdat_cmp.py'), sym, new_obj, eo])
+    if r.returncode != 0: return 'not comdat_cmp IDENTICAL to emitter %s\'s copy' % emitter
+    return ''
+
+def residual_ok(tch, ent, files, P_, left, L, renamed=()):
+    """land_check 3b greps `Class::member` of every deleted symbol in landed sources and tests outside the kit. A hit is answered (RESIDUAL_OK)
+    only when its row's census pairs at HEAD prove it does not bind (X, T), or it is a test (tests are not landed objects); a hit in a row with no
+    census entry, or one that binds (X, T), keeps the table line (the delete is dropped and its address stays unmoved)."""
+    mine = {f[0] for f in files}; src2a = {'rebuild/src/compiled/' + kv['Source']: a for a, kv in ent.items()}
+    keep, rok = [], []
+    for c in list(tch) + [('renamed', x, tg) for x, tg in renamed]:
+        if c[0] not in ('delete', 'renamed'): keep.append(c); continue
+        x, tg = c[1], c[2]
+        dm = sh(['llvm-undname', x]).stdout.strip().splitlines()
+        m = (re.search(r'(\w+)::(~?\w+)\(', dm[-1]) or re.search(r'(\w+)::(\w+)$', dm[-1])) if dm else None
+        pat = r'\b%s::%s\b' % (m.group(1), m.group(2)) if m else re.escape(x)
+        hits = [h for h in sh(['grep', '-rlE', pat, 'rebuild/src/compiled', 'rebuild/tests']).stdout.split() if h not in mine]
+        bad = [h for h in hits if h.startswith('rebuild/src/') and (src2a.get(h) is None or src2a[h] + '#self' not in P_ or (x, tg) in {tuple(q) for q in P_.get(src2a[h], [])})]
+        if bad:
+            for ln in L:
+                if ln['X'] == x and ln['target'] == tg: left.append((ln, 'residual text hit with no census proof (%s): table line kept' % bad[0]))
+            continue
+        if c[0] == 'delete': keep.append(c)
+        if hits:
+            nr = sum(h.startswith('rebuild/src/') for h in hits)
+            rok.append((x, 'respell_batch: the text census greps `%s::%s`, which also matches %d other landed rows and %d tests; the object census (census '
+                        'cache pairs at HEAD) shows none of those rows binds this spelling at 0x%s' % (m.group(1) if m else '?', m.group(2) if m else '?', nr, len(hits) - nr, tg.upper())))
+    return keep, rok
+
+def verify_moves(out, tch, selfs, pred):
+    W = os.path.join(out, '_work'); tf = os.path.join(W, 'tc.tsv')
+    open(tf, 'w').write('action\tsymbol\ttarget\twitness\tnote\n' + ''.join('\t'.join(r) + '\n' for r in tch))
+    keep = {p: open(p, 'rb').read() for p in ('rebuild/oracles/reloc_bindings.tsv', 'rebuild/oracles/self_symbols.tsv')}
+    try:
+        if tch:
+            r = sh(['python3', os.path.join(LT, 'naming_batch/apply_table.py'), tf], env=dict(os.environ, FABLE_ROOT=ROOT))   # tools02h: the worktree's table
+            if 'misses 0' not in r.stdout + r.stderr: return 'apply_table misses: ' + (r.stdout + r.stderr).strip()[-200:]
+        if selfs:
+            p = 'rebuild/oracles/self_symbols.tsv'; Lx = open(p, encoding='utf-8').read().rstrip('\n').split('\n')
+            hgrade = {q[0]: q[2] for q in (l.split('\t') for l in open(os.path.join(out, 'SELF_SYMBOLS.tsv'), encoding='utf-8').read().splitlines()) if len(q) > 2}   # the grade assemble wrote
+            Lx = [('\t'.join([q.split('\t')[0], selfs[q.split('\t')[0]][1], hgrade.get(q.split('\t')[0], 'RELOCATION_MATCH'), selfs[q.split('\t')[0]][1]]) if q.split('\t')[0] in selfs else q) for q in Lx]
+            open(p, 'w', encoding='utf-8').write('\n'.join(Lx) + '\n')
+        sh(['python3', 'tools/decomp_pipeline/naming_status.py', '--out', W + '/trk1', '--dump-rec', W + '/after.json'], check=True)
+    finally:
+        for p, b in keep.items(): open(p, 'wb').write(b)
+    b, a2 = json.load(open(W + '/base.json')), json.load(open(W + '/after.json'))
+    st = lambda r: (r or {}).get('status', '-')
+    mv = {x: (st(b.get(x)), st(a2.get(x))) for x in set(b) | set(a2) if st(b.get(x)) != st(a2.get(x))}
+    bad = [(x, 'tracker', '%s->%s' % v, 'predicted %s' % ('%s->%s' % pred[x] if x in pred else 'no move')) for x, v in sorted(mv.items()) if pred.get(x) != v]
+    bad += [(x, 'predicted', '%s->%s' % v, 'tracker: no move') for x, v in sorted(pred.items()) if x not in mv]
+    worse = [(x, 'worse', '%s->%s' % v, 'agree -> open') for x, v in sorted(mv.items()) if v[0].startswith('agree') and not v[1].startswith('agree')]
+    with open(os.path.join(out, 'FINDINGS.tsv'), 'w') as f:
+        f.write('address\tsource\tmove\tnote\n')
+        for r in bad + worse: f.write('\t'.join(r) + '\n')
+    return 'matches (%d moves)' % len(mv) if not bad and not worse else '%d mismatches, %d agree->open (FINDINGS.tsv)' % (len(bad), len(worse))
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=('prep', 'build')); ap.add_argument('kit'); ap.add_argument('out')
+    ap.add_argument('--auto', action='store_true'); ap.add_argument('--hand', default=''); ap.add_argument('--kit-id', default='')
+    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--hthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
+    a = ap.parse_args()
+    if os.path.realpath(ROOT) == '/home/user/FableDecomp': sys.exit('run in a worktree, not the shared checkout')
+    # tools02h (V01-2): env.sh exports FABLE_ROOT=/home/user/FableDecomp; every tool this one runs (cc.py's include path, apply_table,
+    # pk_all, the tracker) must read and write the worktree, so FABLE_ROOT / W are this worktree for all of them
+    if os.path.realpath(os.environ.get('FABLE_ROOT', ROOT)) != os.path.realpath(ROOT): print('respell_batch: FABLE_ROOT %s -> %s (the worktree)' % (os.environ.get('FABLE_ROOT'), ROOT))
+    os.environ['FABLE_ROOT'] = os.environ['W'] = ROOT
+    os.makedirs(a.out, exist_ok=True); OUTDIR[0] = a.out
+    prep(a) if a.mode == 'prep' else build(a)
+
+if __name__ == '__main__':
+    main()

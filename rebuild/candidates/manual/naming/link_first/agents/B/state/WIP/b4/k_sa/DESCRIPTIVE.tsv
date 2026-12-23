@@ -1,0 +1,16 @@
+action	address	symbol	basis	note
+add	00c6ac50	??1CSalBaseReverb@@UAE@XZ	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj; no PDB name
+replace	00c6ac10	?IsSoftware@CSalReverb@@UBE_NXZ	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj, same body, slot 3 of 0x012B95A8, 0x012B95C4, 0x012BEDF4; no PDB name; was:?ReturnFalse_00c6ac10@T@@QAE_NXZ
+replace	00c540e0	?AddSwInput@CSalReverb@@UAEXPBH@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj, same body, slot 4 of 0x012B95A8, 0x012B95C4, 0x012B89C8, 0x012BEDF4; no PDB name; was:?DoNothing_00c540e0@T@@QAEXH@Z
+add	00c71710	??0CSalOpenALReverb@@QAE@XZ	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj; no PDB name
+add	00c71730	?Create@CSalOpenALReverb@@UAEHPAVCSalPlatform@@@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj, same body, slot 1 of 0x012BEDF4; no PDB name
+replace	00c71740	?Process@CSalOpenALReverb@@UAEXXZ	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj, same body, slot 6 of 0x012BEDF4; no PDB name; was:?DoNothing_00c71740@T@@QAEXXZ
+replace	00c71750	?GetFrame@CSalOpenALReverb@@UAEXPAF@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj, last slot of the class table by position; the SDK 2.10 body differs (no clamp); no PDB name; was:?WriteOutput@CAudioContextEAX@@QAEXPAF@Z
+replace	00c71820	?Release@CSalOpenALReverb@@UAEXXZ	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj, same body, slot 2 of 0x012BEDF4; no PDB name; was:?DisableReverb@CAudioContextEAX@@UAEXXZ
+add	00c71cd0	??_GCSalOpenALReverb@@UAEPAXI@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj, equal bytes; no PDB name
+add	00c71cf0	??1CSalOpenALReverb@@UAE@XZ	slot-position (SDK 2.10 class)	destructor that stores the vftable 0x012BEDF4 of the SDK class CSalOpenALReverb; the SDK library has no such symbol (its destructor is implicit); no PDB name
+add	00c6ad70	??0CSalBaseReverb@@QAE@XZ	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol; no PDB name
+add	00c6ad90	??_GCSalBaseReverb@@UAEPAXI@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol, slot 0 of 0x012B95C4; no PDB name
+add	00c6abf0	?Create@CSalReverb@@UAEHPAVCSalPlatform@@@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol, slot 1 of 0x012B95A8, 0x012B95C4; no PDB name
+replace	00c6ac00	?Release@CSalReverb@@UAEXXZ	slot-position (SDK 2.10 class)	name of the derived class's override in the same slot (slot 2 of 0x012B95C4 against slot 2 of 0x012B89C8, 0x00C54170); the SDK has no body for the base class; no PDB name; was:?DoNothing_00c6ac00@T@@QAEXXZ
+replace	00c540f0	?GetFrame@CSalBaseReverb@@UAEXPAF@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol, slot 7 of 0x012B95C4, 0x012B89C8; no PDB name; was:?DoNothing_00c540f0@T@@QAEXH@Z

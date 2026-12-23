@@ -1,0 +1,1463 @@
+diff --git a/rebuild/src/compiled/00/9e/CSymbolMap_GetSymbolSLONG_009e5120.cpp b/rebuild/src/compiled/00/9e/CSymbolMap_GetSymbolSLONG_009e5120.cpp
+index 93477520d0..3f3e99448e 100644
+--- a/rebuild/src/compiled/00/9e/CSymbolMap_GetSymbolSLONG_009e5120.cpp
++++ b/rebuild/src/compiled/00/9e/CSymbolMap_GetSymbolSLONG_009e5120.cpp
+@@ -10,49 +10,19 @@
+ // default result (`(it == last || key < it->first) ? last : it`); the caller re-reads end() from the member
+ // (`cmp esi,[ebx+8]`), then `mov eax,[esi+0Ch]` (pair.second.Val) or the shared `xor eax,eax` tail, `ret 4`.
+ // Model: PDB CSymbolMap (+4 SLONGMap), CSymbolInfo {GroupName, EntryName, Val}, retail 12-byte vector.
+-class CCharStringData;
+-class CCharString {                               // a class, as Ego_r.pdb mangles it (V)
+-public:
+-    CCharStringData* m_pStringData;
+-    bool operator<(const CCharString& other) const;   // 0x009E6530 (the CCompareString "less")
+-};
+-
+-struct CSymbolInfo {                               // PDB CSymbolMap::CSymbolInfo, 12 bytes
+-    CCharString GroupName;                         // +0x00
+-    CCharString EntryName;                         // +0x04
+-    long        Val;                               // +0x08
+-};
+-
+-struct SSymbolPair {                               // std::pair<CCharString, CSymbolInfo>, 16 bytes
+-    CCharString first;                             // +0x00
+-    CSymbolInfo second;                            // +0x04
+-};
+-
+-// CVectorMap<CCharString, CSymbolInfo, CCompareString<CSymbolInfo>>: the retail 12-byte vector first.
+-struct CSymbolVectorMap {
+-    SSymbolPair* m_pFirst;                         // +0x00
+-    SSymbolPair* m_pLast;                          // +0x04
+-    SSymbolPair* m_pEnd;                           // +0x08
+-    SSymbolPair* LowerBound(const CCharString& key) const;   // 0x009E6910
+-    SSymbolPair* end() const { return m_pLast; }
+-    SSymbolPair* Find(const CCharString& key) const
+-    {
+-        SSymbolPair* it = LowerBound(key);
+-        SSymbolPair* last = end();
+-        return (it == last || key.operator<(it->first)) ? last : it;
+-    }
+-};
+-
+-class CSymbolMap { public:
+-    void*            _padding_;                    // +0x00
+-    CSymbolVectorMap SLONGMap;                     // +0x04
+-    long GetSymbolSLONG(const CCharString& name) const;
+-};
+-
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
++#define FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
++#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_COUNT_FIRST
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
+ long CSymbolMap::GetSymbolSLONG(const CCharString& name) const
+ {
+-    SSymbolPair* it = SLONGMap.Find(name);
++    CVectorMap<CCharString, CSymbolInfo, CCompareString<CSymbolInfo> >::const_iterator it = SLONGMap.Find(name);
+     if (it != SLONGMap.end())
+         return it->second.Val;
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9e/CSymbolMap_SymbolExists_009e51c0.cpp b/rebuild/src/compiled/00/9e/CSymbolMap_SymbolExists_009e51c0.cpp
+index 7168c47d12..ac8e6f0524 100644
+--- a/rebuild/src/compiled/00/9e/CSymbolMap_SymbolExists_009e51c0.cpp
++++ b/rebuild/src/compiled/00/9e/CSymbolMap_SymbolExists_009e51c0.cpp
+@@ -8,45 +8,15 @@
+ // Shape: the same inline map Find as Lookup (0x009E5120: end() read once after LowerBound, kept as the default
+ // result), then the member end() re-read into ecx and `xor eax,eax ; cmp esi,ecx ; setne al`: VC7.1 emits the xor for the
+ // plain `return a != b;` bool return too (the `?:` and named-local forms drop it).
+-class CCharStringData;
+-class CCharString {                               // a class, as Ego_r.pdb mangles it (V)
+-public:
+-    CCharStringData* m_pStringData;
+-    bool operator<(const CCharString& other) const;   // 0x009E6530 (the CCompareString "less")
+-};
+-
+-struct CSymbolInfo {                               // PDB CSymbolMap::CSymbolInfo, 12 bytes
+-    CCharString GroupName;                         // +0x00
+-    CCharString EntryName;                         // +0x04
+-    long        Val;                               // +0x08
+-};
+-
+-struct SSymbolPair {                               // std::pair<CCharString, CSymbolInfo>, 16 bytes
+-    CCharString first;                             // +0x00
+-    CSymbolInfo second;                            // +0x04
+-};
+-
+-// CVectorMap<CCharString, CSymbolInfo, CCompareString<CSymbolInfo>>: the retail 12-byte vector first.
+-struct CSymbolVectorMap {
+-    SSymbolPair* m_pFirst;                         // +0x00
+-    SSymbolPair* m_pLast;                          // +0x04
+-    SSymbolPair* m_pEnd;                           // +0x08
+-    SSymbolPair* LowerBound(const CCharString& key) const;   // 0x009E6910
+-    SSymbolPair* end() const { return m_pLast; }
+-    SSymbolPair* Find(const CCharString& key) const
+-    {
+-        SSymbolPair* it = LowerBound(key);
+-        SSymbolPair* last = end();
+-        return (it == last || key.operator<(it->first)) ? last : it;
+-    }
+-};
+-
+-class CSymbolMap { public:
+-    void*            _padding_;                    // +0x00
+-    CSymbolVectorMap SLONGMap;                     // +0x04
+-    bool SymbolExists(const CCharString& name) const;
+-};
+-
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
++#define FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
++#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_COUNT_FIRST
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
+ bool CSymbolMap::SymbolExists(const CCharString& name) const
+ {
+     return SLONGMap.Find(name) != SLONGMap.end();
+diff --git a/rebuild/src/compiled/00/9e/STL_adjustheap_009e6db0.cpp b/rebuild/src/compiled/00/9e/STL_adjustheap_009e6db0.cpp
+index 31465f3add..5aa8433355 100644
+--- a/rebuild/src/compiled/00/9e/STL_adjustheap_009e6db0.cpp
++++ b/rebuild/src/compiled/00/9e/STL_adjustheap_009e6db0.cpp
+@@ -1,10 +1,10 @@
+-// std::__adjust_heap(pair<CCharString,CSymbolMap::CSymbolInfo>* first, int holeIndex, int len, pair<CCharString,CSymbolMap::CSymbolInfo> val, CCompareString comp) -- STLport heap sift-down of the symbol map's (name, symbol info) table by CCharString::operator<, then __push_heap val back up
++// std::__adjust_heap(pair<CCharString,CSymbolMap::CSymbolInfo>* first, int holeIndex, int len, pair<CCharString,CSymbolMap::CSymbolInfo> val, CCompareString comp) -- STLport heap sift-down of the symbol map's (name, symbol info) table by CCharString::FastCompare, then __push_heap val back up
+ // Leaf: ??$__adjust_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009E6DB0, 287 bytes (+ int3 padding), `ret 18h` (__fastcall: first in ecx,
+ //   holeIndex in edx; len, the 16-byte value and the empty comparator on the stack: 4 + 0x10 + 4 = 0x18).
+ // Element (16 bytes, `shl eax,4`): CCharString key +0, CSymbolMap::CSymbolInfo +4 (Ego_r.pdb, 0xC bytes:
+ //   CCharString GroupName +0, CCharString EntryName +4, long Val +8).
+-// Callees: CCharString::operator<(const CCharString&) @ 0x009E6530 (out of line, thiscall on first[second].first:
++// Callees: CCharString::FastCompare(const CCharString&) @ 0x009E6530 (out of line, thiscall on first[second].first:
+ //   length first, then the bytes -- the CCompareString predicate), CCharString::operator= @ 0x0099EFB0 x3 (implicit
+ //   element assignment, then the Val dword), CCharString(const CCharString&) @ 0x0099EC30 x3 (memberwise pair copy
+ //   built in __push_heap's argument slot), __push_heap @ 0x009E67C0 (same instantiation), ~CCharString @ 0x0099EAE0 x3.
+@@ -15,7 +15,7 @@ public:
+     CCharString(const CCharString& other);              // 0x0099EC30
+     ~CCharString();                                     // 0x0099EAE0
+     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ private:
+     void* PStringData;
+ };
+@@ -40,7 +40,7 @@ template <class _T1, class _T2> struct pair {
+ 
+ template <class T> class CCompareString {       // empty (Ego_r.pdb: 1 byte)
+ public:
+-    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const { return a.first.FastCompare(b.first); }
+ };
+ typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> CSymbolPair;
+ 
+diff --git a/rebuild/src/compiled/00/9e/STL_partialsort_009e7b40.cpp b/rebuild/src/compiled/00/9e/STL_partialsort_009e7b40.cpp
+index 32435c9f5c..78002f4d95 100644
+--- a/rebuild/src/compiled/00/9e/STL_partialsort_009e7b40.cpp
++++ b/rebuild/src/compiled/00/9e/STL_partialsort_009e7b40.cpp
+@@ -4,7 +4,7 @@
+ // Label correction: the catalog's "Partition_IntroSort" is STLport `__partial_sort` (the introsort's depth-limit fallback)
+ //   for pair<CCharString, CSymbolMap::CSymbolInfo>* with CCompareString<CSymbolMap::CSymbolInfo>.
+ // Callees: __make_heap @ 0x009E7100 (the inline make_heap: `push 0 ; push 0 ; push comp` = null value/distance-type
+-//   pointers), CCharString::operator< @ 0x009E6530 (the inline comparator), CCharString copy constructor @ 0x0099EC30 (x3),
++//   pointers), CCharString::FastCompare @ 0x009E6530 (the inline comparator), CCharString copy constructor @ 0x0099EC30 (x3),
+ //   __pop_heap @ 0x009E7060 (landed), sort_heap @ 0x009E7950 (landed).
+ // Convention: /Gr algorithm TU, `__fastcall` (first in ecx, middle in edx).
+ // Shape: STLport 4.x verbatim: `make_heap(first, middle, comp); for (i = middle; i < last; ++i) if (comp(*i, *first))
+@@ -15,7 +15,7 @@ public:
+     void* PStringData;
+     CCharString(const CCharString& other);        // 0x0099EC30
+     ~CCharString();                               // 0x0099EAE0
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+ 
+ class CSymbolMap {
+@@ -41,7 +41,7 @@ typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> SSymbolEntry;
+ 
+ template <class T>
+ class CCompareString { public:
+-    bool operator()(const SSymbolEntry& a, const SSymbolEntry& b) const { return a.first.operator<(b.first); }
++    bool operator()(const SSymbolEntry& a, const SSymbolEntry& b) const { return a.first.FastCompare(b.first); }
+ };
+ 
+ namespace std {
+diff --git a/rebuild/src/compiled/00/9e/STL_unguardedpartition_009e6c80.cpp b/rebuild/src/compiled/00/9e/STL_unguardedpartition_009e6c80.cpp
+index a6f18fbaa6..7e74dfe714 100644
+--- a/rebuild/src/compiled/00/9e/STL_unguardedpartition_009e6c80.cpp
++++ b/rebuild/src/compiled/00/9e/STL_unguardedpartition_009e6c80.cpp
+@@ -4,18 +4,18 @@
+ // Label correction: the catalog's "Partition_QuickSort" is STLport `__unguarded_partition` instantiated for
+ //   pair<CCharString, CSymbolMap::CSymbolInfo>* with CCompareString<CSymbolMap::CSymbolInfo> -- the SLONGMap sort TU
+ //   (same element as the landed __unguarded_insertion_sort_aux 0x009E6D10 and __push_heap 0x009E67C0).
+-// Callees: CCharString::operator< @ 0x009E6530 (the inline comparator `a.first < b.first`), iter_swap @ 0x009E6480
++// Callees: CCharString::FastCompare @ 0x009E6530 (the inline comparator `a.first.FastCompare(b.first)`), iter_swap @ 0x009E6480
+ //   (`__fastcall`), CCharString::~CCharString @ 0x0099EAE0 (three: the by-value pivot's EntryName, GroupName, first).
+ // Convention: the sort TU is /Gr -- `__fastcall` with first in ecx, last in edx, the pivot and the comparator on the stack.
+ // Shape: STLport 4.x verbatim (`for (;;) { while (comp(*first, pivot)) ++first; --last; while (comp(pivot, *last))
+ //   --last; if (!(first < last)) return first; iter_swap(first, last); ++first; }`); the comparator's operator() is
+-//   inline, so each test is a direct operator< call; the pivot's implicit destructor runs once at the single return.
++//   inline, so each test is a direct FastCompare call; the pivot's implicit destructor runs once at the single return.
+ class CCharString {
+ public:
+     void* PStringData;
+     CCharString(const CCharString& other);        // 0x0099EC30
+     ~CCharString();                               // 0x0099EAE0
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+ 
+ class CSymbolMap {
+@@ -60,7 +60,7 @@ typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> SSymbolEntry;
+ 
+ template <class T>
+ class CCompareString { public:
+-    bool operator()(const SSymbolEntry& a, const SSymbolEntry& b) const { return a.first.operator<(b.first); }
++    bool operator()(const SSymbolEntry& a, const SSymbolEntry& b) const { return a.first.FastCompare(b.first); }
+ };
+ 
+ template SSymbolEntry* __fastcall std::__unguarded_partition(SSymbolEntry*, SSymbolEntry*, SSymbolEntry, CCompareString<CSymbolMap::CSymbolInfo>);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9e/SymbolMapSort_AddGossip_009e6fa0.cpp b/rebuild/src/compiled/00/9e/SymbolMapSort_AddGossip_009e6fa0.cpp
+index 31822c1faf..dfa8f7511f 100644
+--- a/rebuild/src/compiled/00/9e/SymbolMapSort_AddGossip_009e6fa0.cpp
++++ b/rebuild/src/compiled/00/9e/SymbolMapSort_AddGossip_009e6fa0.cpp
+@@ -1,16 +1,17 @@
+ // SymbolMapSort::LinearInsert -- insert a by-value three-string symbol record into its sorted prefix
+ // Leaf: LinearInsert
+ // Retail009E6FA0 length185. Propagated AddGossip label is wrong: fastcall(first,last,value,tag), ret20.
+-// Native string copy0099EC30,assign0099EFB0,dtor0099EAE0; comparator009E6530; move_backward009E6410; unguarded_insert009E66F0.
++// Native string copy0099EC30,assign0099EFB0,dtor0099EAE0; comparator CCharString::FastCompare 009E6530; move_backward009E6410; unguarded_insert009E66F0.
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+ #include "fable_string.h"
+-// Actual string header omits the native copy constructor and comparator. Field-free API view retains its genuine storage.
+-struct SymbolString:CCharString{SymbolString(const SymbolString&);bool operator<(const SymbolString&)const;};
++// Actual string header omits the native copy constructor. Field-free API view retains its genuine storage.
++struct SymbolString:CCharString{SymbolString(const SymbolString&);};
+ struct SymbolInfo{SymbolString GroupName;SymbolString EntryName;long Val;};
+ struct SymbolRecord{SymbolString Name;SymbolInfo Info;};
+ struct NonscalarTag{NonscalarTag(){}};
+ SymbolRecord* __fastcall MoveBackward(SymbolRecord*,SymbolRecord*,SymbolRecord*,NonscalarTag&,int); //009E6410
+ void __fastcall UnguardedInsert(SymbolRecord*,SymbolRecord,NonscalarTag); //009E66F0
+ void __fastcall LinearInsert(SymbolRecord* first,SymbolRecord* last,SymbolRecord value,NonscalarTag tag){
+- if(value.Name<first->Name){MoveBackward(first,last,last+1,tag,0);*first=value;}
++ if(value.Name.FastCompare(first->Name)){MoveBackward(first,last,last+1,tag,0);*first=value;}
+  else UnguardedInsert(last,value,tag);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9e/global_Pushheap_009e67c0.cpp b/rebuild/src/compiled/00/9e/global_Pushheap_009e67c0.cpp
+index 839b01a893..0552f89a86 100644
+--- a/rebuild/src/compiled/00/9e/global_Pushheap_009e67c0.cpp
++++ b/rebuild/src/compiled/00/9e/global_Pushheap_009e67c0.cpp
+@@ -1,19 +1,19 @@
+ // _global::_Push_heap(pair<CCharString,CSymbolMap::CSymbolInfo>*, long, long, pair<CCharString,CSymbolMap::CSymbolInfo>, CCompareString<CSymbolMap::CSymbolInfo>) -- heap sift-up of the symbol map's (name, symbol info) pairs
+ // Leaf: _Push_heap
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E67C0, 205 bytes, `ret 0x18`.
+-// Callees: 0x009E6530 CCharString::operator<, 0x0099EFB0 CCharString::operator= (x3 per move),
++// Callees: 0x009E6530 CCharString::FastCompare, 0x0099EFB0 CCharString::operator= (x3 per move),
+ // 0x0099EAE0 ~CCharString (x3 at the end).  Link-time __fastcall (/Gr algorithm TU): first in ecx,
+ // hole in edx, then top, the 16-byte pair by value and the empty comparator (4 + 0x10 + 4 = 0x18).
+ // CSymbolMap::CSymbolInfo (PDB, 12 bytes): CCharString GroupName +0, CCharString EntryName +4, long
+ // Val +8; the implicit pair assignment is three CCharString calls and a dword.
+-// CCompareString<T>: `a.first.operator<(b.first)` (CCharString::operator< @ 0x009E6530, out of line).
++// CCompareString<T>: `a.first.FastCompare(b.first)` (CCharString::FastCompare @ 0x009E6530, out of line).
+ // Shape: SGI/STLport `__push_heap` (`parent = (hole - 1) / 2; while (hole > top && comp(first[parent], value))`).
+ class CCharString { public:
+     void* PStringData;
+     CCharString(const CCharString& other);                 // 0x0099EC30
+     ~CCharString();                                        // 0x0099EAE0
+     const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
+-    bool operator<(const CCharString& other) const;      // 0x009E6530 ??MCCharString@@QBE_NABV0@@Z (FableWin.pdb; was the descriptive FastCompare -- naming wave 20)
++    bool FastCompare(const CCharString& other) const;      // 0x009E6530 ?FastCompare@CCharString@@QBE_NABV1@@Z (Ego_r, FableWin, Ego_d)
+ };
+ 
+ class CSymbolMap { public:
+@@ -32,7 +32,7 @@ typedef pair<CCharString, CSymbolMap::CSymbolInfo> TEntry;
+ 
+ template<class T> class CCompareString { public:
+     char m_tag;
+-    bool operator()(const pair<CCharString, T>& a, const pair<CCharString, T>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const pair<CCharString, T>& a, const pair<CCharString, T>& b) const { return a.first.FastCompare(b.first); }
+ };
+ typedef CCompareString<CSymbolMap::CSymbolInfo> TCompare;
+ 
+diff --git a/rebuild/src/compiled/00/9e/std_introsortloop_009e7d30.cpp b/rebuild/src/compiled/00/9e/std_introsortloop_009e7d30.cpp
+index 2c29f7f799..f9a3b64a77 100644
+--- a/rebuild/src/compiled/00/9e/std_introsortloop_009e7d30.cpp
++++ b/rebuild/src/compiled/00/9e/std_introsortloop_009e7d30.cpp
+@@ -4,9 +4,9 @@
+ //   pointer, depth limit, comparator).
+ // Identity: the one caller is the landed sort 0x009E7E40 (`__lg(n) * 2` depth); the element and comparator are the ones
+ //   the landed same-TU helpers prove: __unguarded_partition 0x009E6C80 and __partial_sort 0x009E7B40 (pair<CCharString,
+-//   CSymbolMap::CSymbolInfo>, 16 bytes; CCompareString<CSymbolInfo> comparing `first` with CCharString::operator<).
++//   CSymbolMap::CSymbolInfo>, 16 bytes; CCompareString<CSymbolInfo> comparing `first` with CCharString::FastCompare).
+ //   Catalog label "std::introsort_partial_16byte_quicksort" is descriptive.
+-// Callees: CCharString::operator< 0x009E6530 (the inline __median's five comparisons), CCharString copy ctor 0x0099EC30
++// Callees: CCharString::FastCompare 0x009E6530 (the inline __median's five comparisons), CCharString copy ctor 0x0099EC30
+ //   (x3: the by-value pivot built in its argument slot), __unguarded_partition 0x009E6C80, __partial_sort 0x009E7B40 (the
+ //   inline partial_sort), itself (the right-part recursion).
+ // Shape: STLport 4.x `__introsort_loop` verbatim; threshold 16 folds to `((last-first)&~0xF) > 0x100`.
+@@ -15,7 +15,7 @@ public:
+     void* PStringData;
+     CCharString(const CCharString& other);        // 0x0099EC30
+     ~CCharString();                               // 0x0099EAE0
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+ 
+ class CSymbolMap {
+@@ -41,7 +41,7 @@ typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> SSymbolEntry;
+ 
+ template <class T>
+ class CCompareString { public:
+-    bool operator()(const SSymbolEntry& a, const SSymbolEntry& b) const { return a.first.operator<(b.first); }
++    bool operator()(const SSymbolEntry& a, const SSymbolEntry& b) const { return a.first.FastCompare(b.first); }
+ };
+ 
+ namespace std {
+diff --git a/rebuild/src/compiled/00/9e/std_median_009e6c20.cpp b/rebuild/src/compiled/00/9e/std_median_009e6c20.cpp
+index d879f12b30..8bb64948e1 100644
+--- a/rebuild/src/compiled/00/9e/std_median_009e6c20.cpp
++++ b/rebuild/src/compiled/00/9e/std_median_009e6c20.cpp
+@@ -2,12 +2,12 @@
+ // Leaf: ??$__median@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIABU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@ABU10@00V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009e6c20, 94 bytes, /Gr `__fastcall` (a in ecx, b in edx, c and the comparator on the stack), `ret 8`.
+ // Identity (probable): no direct caller (the TU's introsort inlines it; out-of-line copy kept); the symbol-map TU's only CCharString-keyed sort is over CSymbolMap::SLONGMap (Ego_r.pdb CVectorMap<CCharString, CSymbolMap::CSymbolInfo, CCompareString<CSymbolMap::CSymbolInfo> >; bound neighbours __push_heap 0x009E67C0, __adjust_heap 0x009E6DB0, __pop_heap 0x009E7060, __make_heap 0x009E7100 of that pair and comparator).
+-// Callee: CCharString::operator<(const CCharString&) const 0x009E6530 (Ego_r.pdb ??MCCharString@@QBE_NABV0@@Z; the comparator inline).
++// Callee: CCharString::FastCompare(const CCharString&) const 0x009E6530 (Ego_r.pdb ?FastCompare@CCharString@@QBE_NABV1@@Z; the comparator inline).
+ // Body: STLport 4.6 __median (the nested comp(a, b) / comp(b, c) / comp(a, c) ladder returning a reference).
+ class CCharString {
+ public:
+     void* PStringData;
+-    bool operator<(const CCharString& other) const;        // 0x009E6530
++    bool FastCompare(const CCharString& other) const;        // 0x009E6530
+ };
+ class CSymbolMap {
+ public:
+@@ -26,7 +26,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ template <class T> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const { return a.first < b.first; }
++    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const { return a.first.FastCompare(b.first); }
+ };
+ namespace std {
+ template <class _Tp, class _Compare>
+diff --git a/rebuild/src/compiled/00/a6/CVectorMapCCharStringC3DHelperPointCCompareStringC3DHelperPoint_LowerBound_00a6f290.cpp b/rebuild/src/compiled/00/a6/CVectorMapCCharStringC3DHelperPointCCompareStringC3DHelperPoint_LowerBound_00a6f290.cpp
+index 0f85ef04b3..03fe41f135 100644
+--- a/rebuild/src/compiled/00/a6/CVectorMapCCharStringC3DHelperPointCCompareStringC3DHelperPoint_LowerBound_00a6f290.cpp
++++ b/rebuild/src/compiled/00/a6/CVectorMapCCharStringC3DHelperPointCCompareStringC3DHelperPoint_LowerBound_00a6f290.cpp
+@@ -9,7 +9,7 @@
+ //   String@VC3DHelperPoint@@@@@@QBE...@ABVCCharString@@@Z (Dinkumware const_iterator there; STLport's is a pointer). The
+ //   catalog's CNavLineMapValue is in no PDB name set or layout: CPhysicsMesh's 20-byte CCharString maps are HelperPoints
+ //   (C3DHelperPoint: Position +0, BoneIndex +0xC) and DummyObjects (+0x20, not a caller here).
+-// Callees: CCharString::operator<(const CCharString&) const @ 0x009E6530 (the CCompareString "less", called on the
++// Callees: CCharString::FastCompare(const CCharString&) const @ 0x009E6530 (the CCompareString "less", called on the
+ //   middle entry's key with the caller's key reference re-pushed every iteration).
+ // Body: Dinkumware-style lower bound -- count = (last - first) / sizeof(entry); halve, compare the middle entry,
+ //   step past it (`count -= half + 1`, emitted `or -1 ; sub ; add`) or keep the lower half.
+@@ -25,7 +25,7 @@ public:
+ class CCharString {
+ public:
+     CBasicString<char>* PData;
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+ #include "engine/C3DVector.h"
+ class C3DHelperPoint {                                   // 16 bytes (Ego_r.pdb)
+@@ -50,7 +50,7 @@ public:
+ }
+ template <class V> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, V>& entry, const CCharString& key) const { return entry.first.operator<(key); }
++    bool operator()(const std::pair<CCharString, V>& entry, const CCharString& key) const { return entry.first.FastCompare(key); }
+ };
+ template <class K, class V, class C> class CVectorMap : public std::vector<std::pair<K, V> > {
+ public:
+diff --git a/rebuild/src/compiled/00/a6/CVectorMap_LowerBound_00a6f2f0.cpp b/rebuild/src/compiled/00/a6/CVectorMap_LowerBound_00a6f2f0.cpp
+index fb8bc11a76..4901630ef2 100644
+--- a/rebuild/src/compiled/00/a6/CVectorMap_LowerBound_00a6f2f0.cpp
++++ b/rebuild/src/compiled/00/a6/CVectorMap_LowerBound_00a6f2f0.cpp
+@@ -4,13 +4,13 @@
+ // Identity: Ego_r.pdb `?LowerBound@?$CVectorMap@VCCharString@@VC3DDummyObject@@V?$CCompareString@VC3DDummyObject@@@@@@QBE...`
+ //   (Dinkumware const_iterator there; STLport's is a pointer); its one caller CPhysicsMesh::GetDummyObjectPositionStatic
+ //   (0x00A6CA00) calls it on DummyObjects (+0x20). Twin of the landed HelperPoints LowerBound 0x00A6F290 (20-byte entries).
+-// Callees: CCharString::operator<(const CCharString&) const @ 0x009E6530 (the CCompareString "less").
++// Callees: CCharString::FastCompare(const CCharString&) const @ 0x009E6530 (the CCompareString "less").
+ // Layout: entry = pair<CCharString, C3DDummyObject> (4 + 52 bytes: Transform CMatrix3x4 +0, BoneIndex +0x30), so the count
+ //   is (last - first) / 56 (`imul 92492493h ; add edx,ecx ; sar edx,5`) and the middle entry `imul esi,esi,38h`.
+ class CCharString {
+ public:
+     void* PData;                                         // +0x00
+-    bool operator<(const CCharString& other) const;    // 0x009E6530
++    bool FastCompare(const CCharString& other) const;    // 0x009E6530
+ };
+ class CMatrix3x4 { public: float M[12]; };
+ class C3DDummyObject {                                   // 52 bytes (Ego_r.pdb)
+@@ -35,7 +35,7 @@ public:
+ }
+ template <class V> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, V>& entry, const CCharString& key) const { return entry.first.operator<(key); }
++    bool operator()(const std::pair<CCharString, V>& entry, const CCharString& key) const { return entry.first.FastCompare(key); }
+ };
+ template <class K, class V, class C> class CVectorMap : public std::vector<std::pair<K, V> > {
+ public:
+diff --git a/rebuild/src/compiled/00/a6/SGI_AdjustHeapstring2000a6fa20_00a6fa20.cpp b/rebuild/src/compiled/00/a6/SGI_AdjustHeapstring2000a6fa20_00a6fa20.cpp
+index eca60edd4e..c02619c953 100644
+--- a/rebuild/src/compiled/00/a6/SGI_AdjustHeapstring2000a6fa20_00a6fa20.cpp
++++ b/rebuild/src/compiled/00/a6/SGI_AdjustHeapstring2000a6fa20_00a6fa20.cpp
+@@ -3,11 +3,11 @@
+ // Leaf: AdjustHeap
+ // Layout: no engine CCharString header exists; retail holds one data pointer, ctor 0099ec30, assignment 0099efb0, dtor 0099eae0.
+ #include "fable_compiler.h"
+-class CCharString {public: void* data; CCharString():data(0){} CCharString(const CCharString&);~CCharString();const CCharString& operator=(const CCharString&);bool operator<(const CCharString&)const;};
++class CCharString {public: void* data; CCharString():data(0){} CCharString(const CCharString&);~CCharString();const CCharString& operator=(const CCharString&);bool FastCompare(const CCharString& ) const;};
+ struct Payload_00a6fa20 {int data[4];Payload_00a6fa20(){}FABLE_FORCEINLINE Payload_00a6fa20(const Payload_00a6fa20& o){data[0]=o.data[0];data[1]=o.data[1];data[2]=o.data[2];data[3]=o.data[3];}};
+ template<class K,class V> struct Pair_00a6fa20 { K first;V second;Pair_00a6fa20(){}Pair_00a6fa20(const Pair_00a6fa20& p):first(p.first),second(p.second){} };
+ typedef Pair_00a6fa20<CCharString,Payload_00a6fa20> Record_00a6fa20;
+-struct Compare_00a6fa20 {int state;bool operator()(const Record_00a6fa20&a,const Record_00a6fa20&b)const{return a.first.operator<(b.first);}};
++struct Compare_00a6fa20 {int state;bool operator()(const Record_00a6fa20&a,const Record_00a6fa20&b)const{return a.first.FastCompare(b.first);}};
+ 
+ template<class T,class C> void PushHeap(T* first,int hole,int top,T value,C comp) {
+  int parent=(hole-1)/2;
+diff --git a/rebuild/src/compiled/00/a6/STL_unguardedlinearinsert_00a6efd0.cpp b/rebuild/src/compiled/00/a6/STL_unguardedlinearinsert_00a6efd0.cpp
+index ee1c069788..a4cb4222e2 100644
+--- a/rebuild/src/compiled/00/a6/STL_unguardedlinearinsert_00a6efd0.cpp
++++ b/rebuild/src/compiled/00/a6/STL_unguardedlinearinsert_00a6efd0.cpp
+@@ -3,13 +3,13 @@
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6EFD0, 146 bytes (+14 int3), /Gr `__fastcall` (last in ecx; the
+ //   20-byte value and the 4-byte comparator by value on the stack, `ret 18h`).
+-// Callees: CCharString::operator<(const CCharString&) const 0x009E6530 (the CCompareString "less"),
++// Callees: CCharString::FastCompare(const CCharString&) const 0x009E6530 (the CCompareString "less"),
+ //   CCharString::operator=(const CCharString&) 0x0099EFB0, CCharString::~CCharString 0x0099EAE0 (the by-value val).
+ // Identity: the manifest's "std_fill_Pair_WithComparison" is descriptive. 20-byte pair<CCharString, C3DHelperPoint>
+-//   entries of CPhysicsMesh::HelperPoints ordered by CCompareString (operator<), as the swap 0x00A6E5E0 and the
++//   entries of CPhysicsMesh::HelperPoints ordered by CCompareString (FastCompare), as the swap 0x00A6E5E0 and the
+ //   partition 0x00A6F610 of this TU.
+ // Shape: STLport `next = last; --next; while (comp(val, *next)) { *last = *next; last = next; --next; } *last = val;`
+-//   -- the comparator inlined to `val.first.operator<(next->first)`; each assignment is the pair's implicit
++//   -- the comparator inlined to `val.first.FastCompare(next->first)`; each assignment is the pair's implicit
+ //   operator= (string operator=, then the trivially assigned C3DHelperPoint as four words through a strength-reduced
+ //   src+4 pointer in ebx); the callee destroys its by-value val (string destructor) before `ret 18h`.
+ class CCharString {
+@@ -18,7 +18,7 @@ public:
+     CCharString(const CCharString& other);              // 0x0099EC30
+     ~CCharString();                                     // 0x0099EAE0
+     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+ 
+ #include "engine/C3DVector.h"
+@@ -40,7 +40,7 @@ public:
+ 
+ template <class V> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
+ };
+ 
+ namespace std {
+diff --git a/rebuild/src/compiled/00/a6/STL_unguardedpartition_00a6f610.cpp b/rebuild/src/compiled/00/a6/STL_unguardedpartition_00a6f610.cpp
+index 34a7e10a65..83abf73854 100644
+--- a/rebuild/src/compiled/00/a6/STL_unguardedpartition_00a6f610.cpp
++++ b/rebuild/src/compiled/00/a6/STL_unguardedpartition_00a6f610.cpp
+@@ -3,7 +3,7 @@
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6F610, 115 bytes (+13 int3), /Gr `__fastcall` (first in ecx, last in
+ //   edx; the 20-byte pivot and the 4-byte comparator by value on the stack, `ret 18h`).
+-// Callees: CCharString::operator<(const CCharString&) const 0x009E6530 (the CCompareString "less"),
++// Callees: CCharString::FastCompare(const CCharString&) const 0x009E6530 (the CCompareString "less"),
+ //   std::swap<pair<CCharString,C3DHelperPoint> > 0x00A6E5E0 (same chunk, out of line), CCharString::~CCharString
+ //   0x0099EAE0 (the by-value pivot).
+ // Identity: the manifest's "QuickSort_Partition_Skeleton_Small" is descriptive. 20-byte pair<CCharString,
+@@ -17,7 +17,7 @@ public:
+     CCharString(const CCharString& other);              // 0x0099EC30
+     ~CCharString();                                     // 0x0099EAE0
+     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+ 
+ #include "engine/C3DVector.h"
+@@ -39,7 +39,7 @@ public:
+ 
+ template <class V> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
+ };
+ 
+ namespace std {
+diff --git a/rebuild/src/compiled/00/a6/STL_unguardedpartition_00a6f6f0.cpp b/rebuild/src/compiled/00/a6/STL_unguardedpartition_00a6f6f0.cpp
+index 4fa9f88ae9..a1f6b72366 100644
+--- a/rebuild/src/compiled/00/a6/STL_unguardedpartition_00a6f6f0.cpp
++++ b/rebuild/src/compiled/00/a6/STL_unguardedpartition_00a6f6f0.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ??$__unguarded_partition@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6F6F0, 198 bytes, /Gr `__fastcall` (first in ecx, last in edx; the
+ //   56-byte pivot and the 4-byte comparator by value on the stack, `ret 3Ch`).
+-// Callees: CCharString::operator<(const CCharString&) const 0x009E6530 (the CCompareString "less"),
++// Callees: CCharString::FastCompare(const CCharString&) const 0x009E6530 (the CCompareString "less"),
+ //   CCharString::CCharString(const CCharString&) 0x0099EC30, CCharString::operator= 0x0099EFB0 (x2),
+ //   CCharString::~CCharString 0x0099EAE0 (the swap temporary and the by-value pivot).
+ // Identity: the manifest's "QuickSort_Partition_CCharString" is descriptive. 56-byte pair<CCharString,
+@@ -17,7 +17,7 @@ public:
+     CCharString(const CCharString& other);              // 0x0099EC30
+     ~CCharString();                                     // 0x0099EAE0
+     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+ 
+ class CMatrix3x4 {                                      // 48 bytes
+@@ -42,7 +42,7 @@ public:
+ 
+ template <class V> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
+ };
+ 
+ namespace std {
+diff --git a/rebuild/src/compiled/00/a6/global_Adjustheap_00a6fb40.cpp b/rebuild/src/compiled/00/a6/global_Adjustheap_00a6fb40.cpp
+index 31826a0d08..943c44736a 100644
+--- a/rebuild/src/compiled/00/a6/global_Adjustheap_00a6fb40.cpp
++++ b/rebuild/src/compiled/00/a6/global_Adjustheap_00a6fb40.cpp
+@@ -2,7 +2,7 @@
+ // Flags: /Gr
+ // Leaf: _Adjust_heap
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6FB40, 224 bytes.
+-// Callees: 0x009E6530 CCharString::operator< (out of line), 0x0099EFB0 CCharString::operator=,
++// Callees: 0x009E6530 CCharString::FastCompare (out of line), 0x0099EFB0 CCharString::operator=,
+ // 0x0099EC30 CCharString copy ctor, 0x0099EAE0 ~CCharString, 0x00A6F1D0 _Push_heap (same
+ // instantiation).  Link-time __fastcall: first in ecx, hole in edx, then bottom, the 0x38-byte pair
+ // by value and the 4-byte comparator; `ret 0x40`.
+@@ -16,7 +16,7 @@ class CCharString { public:
+     CCharString(const CCharString& other);                 // 0x0099EC30
+     ~CCharString();                                        // 0x0099EAE0
+     const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
+-    bool operator<(const CCharString& other) const;      // 0x009E6530 ??MCCharString@@QBE_NABV0@@Z (FableWin.pdb; was the descriptive FastCompare -- naming wave 20)
++    bool FastCompare(const CCharString& other) const;      // 0x009E6530 ?FastCompare@CCharString@@QBE_NABV1@@Z (Ego_r, FableWin, Ego_d)
+ };
+ 
+ class CMatrix3x4 { public:
+@@ -36,7 +36,7 @@ typedef pair<CCharString, C3DDummyObject> TEntry;
+ 
+ template<class T> class CCompareString { public:
+     char m_tag;
+-    bool operator()(const pair<CCharString, T>& a, const pair<CCharString, T>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const pair<CCharString, T>& a, const pair<CCharString, T>& b) const { return a.first.FastCompare(b.first); }
+ };
+ typedef CCompareString<C3DDummyObject> TCompare;
+ 
+diff --git a/rebuild/src/compiled/00/a6/global_Pushheap_00a6f0f0.cpp b/rebuild/src/compiled/00/a6/global_Pushheap_00a6f0f0.cpp
+index 47439bfcc0..4264272159 100644
+--- a/rebuild/src/compiled/00/a6/global_Pushheap_00a6f0f0.cpp
++++ b/rebuild/src/compiled/00/a6/global_Pushheap_00a6f0f0.cpp
+@@ -2,21 +2,21 @@
+ // Leaf: _Push_heap
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6F0F0, 181 bytes, `ret 0x1c`.
+-// Callees: 0x009E6530 CCharString::operator<, 0x0099EFB0 CCharString::operator=, 0x0099EAE0 ~CCharString.
++// Callees: 0x009E6530 CCharString::FastCompare, 0x0099EFB0 CCharString::operator=, 0x0099EAE0 ~CCharString.
+ // Link-time __fastcall (/Gr algorithm TU): first in ecx, hole in edx, then top, the 0x14-byte pair by
+ // value and the empty comparator (4 + 0x14 + 4 = 0x1c); the by-value pair is destroyed at the end.
+ // Element: CCharString name +0, C3DHelperPoint +4 (PDB, 16 bytes: C3DVector Position +0, long
+ // BoneIndex +0xc) -- the implicit pair assignment is the CCharString call plus four dword moves
+ // through the re-based source/destination pointers (`add ebx,4 ; add esi,4`).  TU neighbour of the
+ // C3DDummyObject instantiation 0x00A6F1D0 (adjacent, same TU).
+-// CCompareString<T>: `a.first.operator<(b.first)` (CCharString::operator< @ 0x009E6530, out of line).
++// CCompareString<T>: `a.first.FastCompare(b.first)` (CCharString::FastCompare @ 0x009E6530, out of line).
+ // Shape: SGI/STLport `__push_heap` (`parent = (hole - 1) / 2; while (hole > top && comp(first[parent], value))`).
+ class CCharString { public:
+     void* PStringData;
+     CCharString(const CCharString& other);                 // 0x0099EC30
+     ~CCharString();                                        // 0x0099EAE0
+     const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
+-    bool operator<(const CCharString& other) const;      // 0x009E6530 ??MCCharString@@QBE_NABV0@@Z (FableWin.pdb; was the descriptive FastCompare -- naming wave 20)
++    bool FastCompare(const CCharString& other) const;      // 0x009E6530 ?FastCompare@CCharString@@QBE_NABV1@@Z (Ego_r, FableWin, Ego_d)
+ };
+ 
+ #include "engine/C3DVector.h"
+@@ -34,7 +34,7 @@ typedef pair<CCharString, C3DHelperPoint> TEntry;
+ 
+ template<class T> class CCompareString { public:
+     char m_tag;
+-    bool operator()(const pair<CCharString, T>& a, const pair<CCharString, T>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const pair<CCharString, T>& a, const pair<CCharString, T>& b) const { return a.first.FastCompare(b.first); }
+ };
+ typedef CCompareString<C3DHelperPoint> TCompare;
+ 
+diff --git a/rebuild/src/compiled/00/a6/global_Pushheap_00a6f1d0.cpp b/rebuild/src/compiled/00/a6/global_Pushheap_00a6f1d0.cpp
+index 9429d5a7c5..80f2df90a7 100644
+--- a/rebuild/src/compiled/00/a6/global_Pushheap_00a6f1d0.cpp
++++ b/rebuild/src/compiled/00/a6/global_Pushheap_00a6f1d0.cpp
+@@ -2,20 +2,20 @@
+ // Leaf: _Push_heap
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6F1D0, 147 bytes, `ret 0x40`.
+ // Called by the landed _Adjust_heap @ 0x00A6FB40 (same instantiation; its model is reused here).
+-// Callees: 0x009E6530 CCharString::operator<, 0x0099EFB0 CCharString::operator=, 0x0099EAE0 ~CCharString.
++// Callees: 0x009E6530 CCharString::FastCompare, 0x0099EFB0 CCharString::operator=, 0x0099EAE0 ~CCharString.
+ // Link-time __fastcall (/Gr algorithm TU): first in ecx, hole in edx, then top, the 0x38-byte pair by
+ // value and the empty comparator (4 + 0x38 + 4 = 0x40); the by-value pair is destroyed at the end.
+ // Element: CCharString name +0, C3DDummyObject +4 (PDB, 52 bytes: CMatrix3x4 Transform +0, long
+ // BoneIndex +0x30) -- trivially copyable, so the implicit pair assignment is the CCharString call
+ // plus `rep movsd` x13.
+-// CCompareString<T>: `a.first.operator<(b.first)` (CCharString::operator< @ 0x009E6530, out of line).
++// CCompareString<T>: `a.first.FastCompare(b.first)` (CCharString::FastCompare @ 0x009E6530, out of line).
+ // Shape: SGI/STLport `__push_heap` (`parent = (hole - 1) / 2; while (hole > top && comp(first[parent], value))`).
+ class CCharString { public:
+     void* PStringData;
+     CCharString(const CCharString& other);                 // 0x0099EC30
+     ~CCharString();                                        // 0x0099EAE0
+     const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
+-    bool operator<(const CCharString& other) const;      // 0x009E6530 ??MCCharString@@QBE_NABV0@@Z (FableWin.pdb; was the descriptive FastCompare -- naming wave 20)
++    bool FastCompare(const CCharString& other) const;      // 0x009E6530 ?FastCompare@CCharString@@QBE_NABV1@@Z (Ego_r, FableWin, Ego_d)
+ };
+ 
+ class CMatrix3x4 { public:
+@@ -35,7 +35,7 @@ typedef pair<CCharString, C3DDummyObject> TEntry;
+ 
+ template<class T> class CCompareString { public:
+     char m_tag;
+-    bool operator()(const pair<CCharString, T>& a, const pair<CCharString, T>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const pair<CCharString, T>& a, const pair<CCharString, T>& b) const { return a.first.FastCompare(b.first); }
+ };
+ typedef CCompareString<C3DDummyObject> TCompare;
+ 
+diff --git a/rebuild/src/compiled/00/a6/std_median_00a6f5b0.cpp b/rebuild/src/compiled/00/a6/std_median_00a6f5b0.cpp
+index 3be8eb68e2..cc55e0a9d5 100644
+--- a/rebuild/src/compiled/00/a6/std_median_00a6f5b0.cpp
++++ b/rebuild/src/compiled/00/a6/std_median_00a6f5b0.cpp
+@@ -2,12 +2,12 @@
+ // Leaf: ??$__median@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIABU?$pair@VCCharString@@VC3DHelperPoint@@@0@ABU10@00V?$CCompareString@VC3DHelperPoint@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00a6f5b0, 94 bytes, /Gr `__fastcall` (a in ecx, b in edx, c and the comparator on the stack), `ret 8`.
+ // Identity (probable): no direct caller; it precedes the __unguarded_partition 0x00A6F610 called by the introsort loop (0x00A73079) whose depth fallback is the __partial_sort 0x00A72300 that runs sort_heap<pair<CCharString, C3DHelperPoint>*, CCompareString<C3DHelperPoint> > 0x00A719A0 (bound).
+-// Callee: CCharString::operator<(const CCharString&) const 0x009E6530 (Ego_r.pdb ??MCCharString@@QBE_NABV0@@Z; the comparator inline).
++// Callee: CCharString::FastCompare(const CCharString&) const 0x009E6530 (Ego_r.pdb ?FastCompare@CCharString@@QBE_NABV1@@Z; the comparator inline).
+ // Body: STLport 4.6 __median (the nested comp(a, b) / comp(b, c) / comp(a, c) ladder returning a reference).
+ class CCharString {
+ public:
+     void* PStringData;
+-    bool operator<(const CCharString& other) const;        // 0x009E6530
++    bool FastCompare(const CCharString& other) const;        // 0x009E6530
+ };
+ class C3DHelperPoint { public: unsigned char Data[0x10]; };   // Ego_r.pdb 16 bytes (members not touched here)
+ namespace std {
+@@ -18,7 +18,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ template <class T> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const { return a.first < b.first; }
++    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const { return a.first.FastCompare(b.first); }
+ };
+ namespace std {
+ template <class _Tp, class _Compare>
+diff --git a/rebuild/src/compiled/00/a6/std_median_00a6f690.cpp b/rebuild/src/compiled/00/a6/std_median_00a6f690.cpp
+index bb76946aca..df4786f2b2 100644
+--- a/rebuild/src/compiled/00/a6/std_median_00a6f690.cpp
++++ b/rebuild/src/compiled/00/a6/std_median_00a6f690.cpp
+@@ -2,12 +2,12 @@
+ // Leaf: ??$__median@U?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@@std@@YIABU?$pair@VCCharString@@VC3DDummyObject@@@0@ABU10@00V?$CCompareString@VC3DDummyObject@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00a6f690, 94 bytes, /Gr `__fastcall` (a in ecx, b in edx, c and the comparator on the stack), `ret 8`.
+ // Identity (probable): no direct caller; it precedes the __unguarded_partition 0x00A6F6F0 called by the introsort loop (0x00A731AF) whose depth fallback is the __partial_sort 0x00A72380 that runs sort_heap<pair<CCharString, C3DDummyObject>*, CCompareString<C3DDummyObject> > 0x00A71A40 (bound).
+-// Callee: CCharString::operator<(const CCharString&) const 0x009E6530 (Ego_r.pdb ??MCCharString@@QBE_NABV0@@Z; the comparator inline).
++// Callee: CCharString::FastCompare(const CCharString&) const 0x009E6530 (Ego_r.pdb ?FastCompare@CCharString@@QBE_NABV1@@Z; the comparator inline).
+ // Body: STLport 4.6 __median (the nested comp(a, b) / comp(b, c) / comp(a, c) ladder returning a reference).
+ class CCharString {
+ public:
+     void* PStringData;
+-    bool operator<(const CCharString& other) const;        // 0x009E6530
++    bool FastCompare(const CCharString& other) const;        // 0x009E6530
+ };
+ class C3DDummyObject { public: unsigned char Data[0x34]; };   // Ego_r.pdb 52 bytes (members not touched here)
+ namespace std {
+@@ -18,7 +18,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ template <class T> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const { return a.first < b.first; }
++    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const { return a.first.FastCompare(b.first); }
+ };
+ namespace std {
+ template <class _Tp, class _Compare>
+diff --git a/rebuild/src/compiled/00/a7/STL_linearinsert_00a70f40.cpp b/rebuild/src/compiled/00/a7/STL_linearinsert_00a70f40.cpp
+index 64d599c5de..38dab1de1d 100644
+--- a/rebuild/src/compiled/00/a7/STL_linearinsert_00a70f40.cpp
++++ b/rebuild/src/compiled/00/a7/STL_linearinsert_00a70f40.cpp
+@@ -3,7 +3,7 @@
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A70F40, 167 bytes (+9 int3), /Gr `__fastcall` (first in ecx, last in
+ //   edx; the 20-byte value and the 4-byte comparator by value on the stack, `ret 18h`).
+-// Callees: CCharString::operator< 0x009E6530 (the CCompareString "less"), std::__copy_backward 0x00A6E7C0 (landed
++// Callees: CCharString::FastCompare 0x009E6530 (the CCompareString "less"), std::__copy_backward 0x00A6E7C0 (landed
+ //   "CopyBackward_PairCharStringValue10": first/last in ecx/edx, result, the tag reference and a null distance
+ //   pointer), CCharString::operator= 0x0099EFB0, CCharString::CCharString(const CCharString&) 0x0099EC30,
+ //   std::__unguarded_linear_insert 0x00A6EFD0 (same chunk), CCharString::~CCharString 0x0099EAE0 (val).
+@@ -20,7 +20,7 @@ public:
+     CCharString(const CCharString& other);              // 0x0099EC30
+     ~CCharString();                                     // 0x0099EAE0
+     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+ 
+ #include "engine/C3DVector.h"
+@@ -42,7 +42,7 @@ public:
+ 
+ template <class V> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
+ };
+ 
+ namespace std {
+diff --git a/rebuild/src/compiled/00/a7/STL_partialsort_00a72300.cpp b/rebuild/src/compiled/00/a7/STL_partialsort_00a72300.cpp
+index 7cfc26b81c..74cbae9a52 100644
+--- a/rebuild/src/compiled/00/a7/STL_partialsort_00a72300.cpp
++++ b/rebuild/src/compiled/00/a7/STL_partialsort_00a72300.cpp
+@@ -3,7 +3,7 @@
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A72300, 126 bytes (+2 int3), /Gr `__fastcall` (first in ecx, middle
+ //   in edx; last, the value-type tag pointer and the comparator on the stack, `ret 0Ch`).
+-// Callees: std::__make_heap 0x00A70630, CCharString::operator< 0x009E6530 (the CCompareString comparator),
++// Callees: std::__make_heap 0x00A70630, CCharString::FastCompare 0x009E6530 (the CCompareString comparator),
+ //   CCharString::CCharString(const CCharString&) 0x0099EC30 (the by-value copy for __pop_heap), std::__pop_heap
+ //   0x00A701D0, std::sort_heap 0x00A719A0.
+ // Identity: the manifest's "QuickPartition_Generic" is descriptive. 20-byte pair<CCharString, C3DHelperPoint> entries
+@@ -17,7 +17,7 @@ public:
+     void* PStringData;
+     CCharString(const CCharString& other);              // 0x0099EC30
+     ~CCharString();                                     // 0x0099EAE0
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+ 
+ #include "engine/C3DVector.h"
+@@ -39,7 +39,7 @@ public:
+ 
+ template <class V> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
+ };
+ 
+ namespace std {
+diff --git a/rebuild/src/compiled/00/a7/STL_partialsort_00a72380.cpp b/rebuild/src/compiled/00/a7/STL_partialsort_00a72380.cpp
+index fc3a9d395f..a7481efe8f 100644
+--- a/rebuild/src/compiled/00/a7/STL_partialsort_00a72380.cpp
++++ b/rebuild/src/compiled/00/a7/STL_partialsort_00a72380.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ??$__partial_sort@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A72380, 125 bytes (+3 int3), /Gr `__fastcall` (first in ecx, middle
+ //   in edx; last, the value-type tag pointer and the comparator on the stack, `ret 0Ch`).
+-// Callees: std::__make_heap 0x00A706B0, CCharString::operator< 0x009E6530 (the CCompareString comparator),
++// Callees: std::__make_heap 0x00A706B0, CCharString::FastCompare 0x009E6530 (the CCompareString comparator),
+ //   CCharString::CCharString(const CCharString&) 0x0099EC30 (the by-value copy for __pop_heap), std::__pop_heap
+ //   0x00A70280, std::sort_heap 0x00A71A40.
+ // Identity: the manifest's "Introsort_QuickPartition_BlendedEnv" is descriptive. 56-byte pair<CCharString,
+@@ -17,7 +17,7 @@ public:
+     void* PStringData;
+     CCharString(const CCharString& other);              // 0x0099EC30
+     ~CCharString();                                     // 0x0099EAE0
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+ 
+ class CMatrix3x4 {                                      // 48 bytes
+@@ -42,7 +42,7 @@ public:
+ 
+ template <class V> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
+ };
+ 
+ namespace std {
+diff --git a/rebuild/src/compiled/00/a7/std_introsortloop_00a72fa0.cpp b/rebuild/src/compiled/00/a7/std_introsortloop_00a72fa0.cpp
+index eb2a65ab55..11cdeb4a6b 100644
+--- a/rebuild/src/compiled/00/a7/std_introsortloop_00a72fa0.cpp
++++ b/rebuild/src/compiled/00/a7/std_introsortloop_00a72fa0.cpp
+@@ -4,12 +4,12 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A72FA0, 306 bytes, /Gr `__fastcall` (first ecx, last edx; the value-type
+ //   pointer, the depth limit and the empty comparator's slot on the stack), `ret 0Ch`.
+ // Callers: the sort 0x00A735A0 (landed) and itself. Callees: __unguarded_partition 0x00A6F610 (landed, by-value
+-//   20-byte pivot + comparator, `ret 18h`), __partial_sort 0x00A72300 (landed), CCharString::operator< 0x009E6530
++//   20-byte pivot + comparator, `ret 18h`), __partial_sort 0x00A72300 (landed), CCharString::FastCompare 0x009E6530
+ //   (the inline CCompareString inside the inline __median), CCharString copy ctor 0x0099EC30 (the pivot copy).
+ // Identity: element and comparator are the ones its two landed callees prove (pair<CCharString, C3DHelperPoint>,
+ //   CCompareString<C3DHelperPoint>: CPhysicsMesh::HelperPoints). The binding `IntrosortLoop_00a72fa0` from the
+ //   landed sort is an invented global stand-in; this is STLport _algo.c `__introsort_loop`.
+-// Shape: STLport verbatim with __median inline (the comp(a,b)/comp(b,c)/comp(a,c) ladder of operator< calls),
++// Shape: STLport verbatim with __median inline (the comp(a,b)/comp(b,c)/comp(a,c) ladder of FastCompare calls),
+ //   the pivot copied into the partition's argument area by pair's explicit copy (string call, then C3DHelperPoint's
+ //   four words through C3DVector's memberwise copy).
+ class CCharString {
+@@ -17,7 +17,7 @@ public:
+     void* PStringData;
+     CCharString(const CCharString& other);              // 0x0099EC30
+     ~CCharString();                                     // 0x0099EAE0
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+ 
+ #include "engine/C3DVector.h"
+@@ -38,7 +38,7 @@ template <class _T1, class _T2> struct pair {
+ 
+ template <class V> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
+ };
+ 
+ namespace std {
+diff --git a/rebuild/src/compiled/00/a7/std_introsortloop_00a730e0.cpp b/rebuild/src/compiled/00/a7/std_introsortloop_00a730e0.cpp
+index 295561fc9b..dba56afadb 100644
+--- a/rebuild/src/compiled/00/a7/std_introsortloop_00a730e0.cpp
++++ b/rebuild/src/compiled/00/a7/std_introsortloop_00a730e0.cpp
+@@ -3,7 +3,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A730E0, 298 bytes, /Gr `__fastcall` (first ecx, last edx; the value-type
+ //   pointer, the depth limit and the empty comparator's slot on the stack), `ret 0Ch`.
+ // Callers: std::sort 0x00A73600 (landed, binds this exact symbol) and itself. Callees: __unguarded_partition 0x00A6F6F0
+-//   (landed, by-value 56-byte pivot + comparator), __partial_sort 0x00A72380 (landed), CCharString::operator<
++//   (landed, by-value 56-byte pivot + comparator), __partial_sort 0x00A72380 (landed), CCharString::FastCompare
+ //   0x009E6530 (the inline CCompareString inside the inline __median), CCharString copy ctor 0x0099EC30 (pivot key).
+ // Identity (proven): the landed sort 0x00A73600 binds ??$__introsort_loop@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@...
+ //   (CPhysicsMesh::DummyObjects ordered by CCompareString<C3DDummyObject>).
+@@ -14,7 +14,7 @@ public:
+     void* PStringData;
+     CCharString(const CCharString& other);              // 0x0099EC30
+     ~CCharString();                                     // 0x0099EAE0
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+ 
+ class CMatrix3x4 {                                      // 48 bytes
+@@ -38,7 +38,7 @@ template <class _T1, class _T2> struct pair {
+ 
+ template <class V> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
+ };
+ 
+ namespace std {
+diff --git a/rebuild/src/compiled/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960.cpp b/rebuild/src/compiled/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960.cpp
+index 315f979b6e..9fbdc45511 100644
+--- a/rebuild/src/compiled/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960.cpp
++++ b/rebuild/src/compiled/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960.cpp
+@@ -7,7 +7,7 @@
+ // OnScriptedEntityDeactivated 0x00CB88B0). The catalog label "CScriptBase::AttachNavigator" is a forge autoname.
+ // Callees: the EntityScripts map's LowerBound(const unsigned __int64&) 0x00CB9840, the active script's bool setter
+ // 0x00F359F0 (manifest "CTCPhysicsNavigator::EnableNavigator", a propagated byte-twin), CScriptBase::LoadEntityScript
+-// 0x00CB7EE0, the binding map's LowerBound 0x00CBA190, CCharString::operator< 0x009E6530, the active-script vector's
++// 0x00CB7EE0, the binding map's LowerBound 0x00CBA190, CCharString::FastCompare 0x009E6530, the active-script vector's
+ // _M_insert_overflow 0x00CBC850, SGI sort 0x00CBDEF0 (__fastcall, empty comparator by value), operator delete
+ // 0x00BFE9BC; virtuals: CScriptThing::GetName (slot 1), SetToKillOnLevelUnload (slot 70), IncrementScriptCounter
+ // (slot 72); the binding's slot 1 (creates the active script, counted pointer returned by hidden pointer); the
+@@ -21,7 +21,7 @@
+ #include "fable_compiler.h"
+ class CCharString { public:
+     char* m_pData;
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CCountedPointer.h"
+@@ -110,7 +110,7 @@ struct CBindingMap {
+     {
+         SBindingEntry* it = LowerBound(key);
+         SBindingEntry* last = end();
+-        return (it == last || key.operator<(it->first)) ? last : it;
++        return (it == last || key.FastCompare(it->first)) ? last : it;
+     }
+ };
+ 
+diff --git a/rebuild/src/compiled/00/cb/CScriptManager_FindScriptBinding_00cb7d60.cpp b/rebuild/src/compiled/00/cb/CScriptManager_FindScriptBinding_00cb7d60.cpp
+index 6597894e98..926db6f2c3 100644
+--- a/rebuild/src/compiled/00/cb/CScriptManager_FindScriptBinding_00cb7d60.cpp
++++ b/rebuild/src/compiled/00/cb/CScriptManager_FindScriptBinding_00cb7d60.cpp
+@@ -2,8 +2,8 @@
+ // Leaf: FindScriptBinding
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB7D60, length 61 bytes.
+ // Callees: CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<..>>::LowerBound
+-// @ 0x00CBA1F0 (on the map at +0x18, returns the element pointer in eax), CCharString::operator<
+-// @ 0x009E6530 (key.operator<(element name): the map's "less" -- true when the key sorts first).
++// @ 0x00CBA1F0 (on the map at +0x18, returns the element pointer in eax), CCharString::FastCompare
++// @ 0x009E6530 (key.FastCompare(element name): the map's "less" -- true when the key sorts first).
+ // Shape: the map's inline Find is `it = LowerBound(key); last = end(); return (it == last ||
+ // key < *it) ? last : it;` -- `end()` read ONCE into a local right after the call (`mov esi,[esi+4]`,
+ // reusing the map-address register; reading end() at each use compares against memory and forks the
+@@ -16,7 +16,7 @@ class CEntityScriptBindingBase;
+ 
+ class CCharString { public:
+     char* m_pData;
+-    bool operator<(const CCharString& other) const;     // 0x009E6530
++    bool FastCompare(const CCharString& other) const;     // 0x009E6530
+ };
+ 
+ struct SScriptBindingPair {
+@@ -37,7 +37,7 @@ struct CScriptBindingMap {
+     {
+         const SScriptBindingPair* it = LowerBound(key);
+         const SScriptBindingPair* last = end();
+-        return (it == last || key.operator<(it->first)) ? last : it;
++        return (it == last || key.FastCompare(it->first)) ? last : it;
+     }
+ };
+ 
+diff --git a/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba190.cpp b/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba190.cpp
+index 6884883fe6..7fcf7577b2 100644
+--- a/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba190.cpp
++++ b/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba190.cpp
+@@ -1,8 +1,8 @@
+ // CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >::LowerBound(const CCharString& key) -- binary search of the sorted 12-byte entries for the first entry whose key does not sort before the key
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CBA190, 96 bytes, `__fastcall`, `ret 4`, the entry pointer (STLport iterator) in eax.
+-// Instance: a CCharString -> CCountedPointer<CEntityScriptBindingBase> map compared with CCharString::operator< (callers CScriptBase::AttachNavigator 0x00CB8960, the pair _Copy_backward 0x00CBAE30). The manifest's value types are propagated across byte-identical bodies (the
++// Instance: a CCharString -> CCountedPointer<CEntityScriptBindingBase> map compared with CCharString::FastCompare (callers CScriptBase::AttachNavigator 0x00CB8960, the pair _Copy_backward 0x00CBAE30). The manifest's value types are propagated across byte-identical bodies (the
+ //   entry stride here is 12 bytes), so the payload after the CCharString key is modelled opaque (8 bytes).
+-// Callees: CCharString::operator<(const CCharString&) const @ 0x009E6530 (the CCompareString "less", called on the
++// Callees: CCharString::FastCompare(const CCharString&) const @ 0x009E6530 (the CCompareString "less", called on the
+ //   middle entry's key with the caller's key reference re-pushed every iteration).
+ // Body: Dinkumware-style lower bound -- count = (last - first) / sizeof(entry); halve, compare the middle entry,
+ //   step past it (`count -= half + 1`, emitted `or -1 ; sub ; add`) or keep the lower half.
+@@ -16,7 +16,7 @@ public:
+ class CCharString {
+ public:
+     CBasicString<char>* PData;
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+ struct CScriptBindingPtr {
+     unsigned char _payload[8];                      // opaque value
+@@ -28,7 +28,7 @@ template <class A, class B> struct pair {
+ };
+ }
+ template <class V> class CCompareString { public:
+-    bool operator()(const std::pair<CCharString, V>& entry, const CCharString& key) const { return entry.first.operator<(key); }
++    bool operator()(const std::pair<CCharString, V>& entry, const CCharString& key) const { return entry.first.FastCompare(key); }
+ };
+ template <class K, class V, class C> class CVectorMap {
+ public:
+diff --git a/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba1f0.cpp b/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba1f0.cpp
+index 918dd49a7a..1db9776983 100644
+--- a/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba1f0.cpp
++++ b/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba1f0.cpp
+@@ -1,8 +1,8 @@
+ // CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >::LowerBound(const CCharString& key) -- binary search of the sorted 12-byte entries for the first entry whose key does not sort before the key
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CBA1F0, 91 bytes, `__fastcall`, `ret 4`, the entry pointer (STLport iterator) in eax.
+-// Instance: a second CCharString -> CCountedPointer<CEntityScriptBindingBase> map with CCharString::operator< (callers CScriptManager::FindScriptBinding 0x00CB7D60, 0x00CBAE30); byte-identical to 0x00CBA190 apart from the call displacement. The manifest's value types are propagated across byte-identical bodies (the
++// Instance: a second CCharString -> CCountedPointer<CEntityScriptBindingBase> map with CCharString::FastCompare (callers CScriptManager::FindScriptBinding 0x00CB7D60, 0x00CBAE30); byte-identical to 0x00CBA190 apart from the call displacement. The manifest's value types are propagated across byte-identical bodies (the
+ //   entry stride here is 12 bytes), so the payload after the CCharString key is modelled opaque (8 bytes).
+-// Callees: CCharString::operator<(const CCharString&) const @ 0x009E6530 (the CCompareString "less", called on the
++// Callees: CCharString::FastCompare(const CCharString&) const @ 0x009E6530 (the CCompareString "less", called on the
+ //   middle entry's key with the caller's key reference re-pushed every iteration).
+ // Body: Dinkumware-style lower bound -- count = (last - first) / sizeof(entry); halve, compare the middle entry,
+ //   step past it (`count -= half + 1`, emitted `or -1 ; sub ; add`) or keep the lower half.
+@@ -16,7 +16,7 @@ public:
+ class CCharString {
+ public:
+     CBasicString<char>* PData;
+-    bool operator<(const CCharString& other) const;   // 0x009E6530
++    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+ struct CScriptBindingPtr {
+     unsigned char _payload[8];                      // opaque value
+@@ -28,7 +28,7 @@ template <class A, class B> struct pair {
+ };
+ }
+ template <class V> class CCompareString { public:
+-    bool operator()(const std::pair<CCharString, V>& entry, const CCharString& key) const { return entry.first.operator<(key); }
++    bool operator()(const std::pair<CCharString, V>& entry, const CCharString& key) const { return entry.first.FastCompare(key); }
+ };
+ template <class K, class V, class C> class CVectorMap {
+ public:
+diff --git a/rebuild/src/compiled/00/cb/PushheapstdpairCCharStringCCountedPointerCEntityScriptBindingBaseintstd_pairclassCCharStringclassCCountedPointerclassCEn_00cbac70.cpp b/rebuild/src/compiled/00/cb/PushheapstdpairCCharStringCCountedPointerCEntityScriptBindingBaseintstd_pairclassCCharStringclassCCountedPointerclassCEn_00cbac70.cpp
+index 6c4a28bd8e..1dbd513128 100644
+--- a/rebuild/src/compiled/00/cb/PushheapstdpairCCharStringCCountedPointerCEntityScriptBindingBaseintstd_pairclassCCharStringclassCCountedPointerclassCEn_00cbac70.cpp
++++ b/rebuild/src/compiled/00/cb/PushheapstdpairCCharStringCCountedPointerCEntityScriptBindingBaseintstd_pairclassCCharStringclassCCountedPointerclassCEn_00cbac70.cpp
+@@ -24,11 +24,11 @@ template<class T> struct PolyCounted:Base {
+  FABLE_FORCEINLINE PolyCounted& operator=(const PolyCounted& o){RefBlock* block=o.Block;T* data=o.Data;if(Block!=block){if(Block){--Block->Refs;if(Block->Refs==0){Block->Destroy(Block->Data);::operator delete(Block);}}Data=data;Block=block;if(block)++block->Refs;}return *this;}
+ };
+ } // (hoisted to global scope: naming wave 9)
+-struct CCharStringData;class CCharString { public:CCharStringData* Data;CCharString();CCharString(const CCharString&);~CCharString();const CCharString& operator=(const CCharString&);bool operator<(const CCharString&)const;};
++struct CCharStringData;class CCharString { public:CCharStringData* Data;CCharString();CCharString(const CCharString&);~CCharString();const CCharString& operator=(const CCharString&);bool FastCompare(const CCharString& ) const;};
+ namespace N00cbac70 {
+ struct CWideString {unsigned int Key; CWideString();CWideString(const CWideString&);~CWideString();CWideString& operator=(const CWideString&);};
+ struct Element {CCharString S;Counted<void> P;};
+-struct CCompareString {unsigned int State; FABLE_FORCEINLINE bool operator()(const Element& a,const Element& b) const {return a.S.operator<(b.S);}};
++struct CCompareString {unsigned int State; FABLE_FORCEINLINE bool operator()(const Element& a,const Element& b) const {return a.S.FastCompare(b.S);}};
+ 
+ template<class T,class C> void __fastcall __push_heap(T* first,int hole,int top,T value,C comp) {
+  int parent=(hole-1)/2;
+diff --git a/rebuild/src/compiled/00/cb/STL_linearinsert_00cbc3c0.cpp b/rebuild/src/compiled/00/cb/STL_linearinsert_00cbc3c0.cpp
+index 26a872a892..6077ab7744 100644
+--- a/rebuild/src/compiled/00/cb/STL_linearinsert_00cbc3c0.cpp
++++ b/rebuild/src/compiled/00/cb/STL_linearinsert_00cbc3c0.cpp
+@@ -4,9 +4,9 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CBC3C0, 175 bytes (`ret 10h`).
+ // TU: the scripting library's STLport 4.x instantiations (0x00CB6xxx-0x00CBDxxx); the game is built /Gr, so the
+ //   algorithm templates are __fastcall (first two pointer arguments in ecx/edx, callee pops the rest).
+-// Identity: STLport __linear_insert over (name, entity script binding) = std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > (0x0C bytes, CCompareString -> CCharString::operator< 0x009E6530); caller __insertion_sort
++// Identity: STLport __linear_insert over (name, entity script binding) = std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > (0x0C bytes, CCompareString -> CCharString::FastCompare 0x009E6530); caller __insertion_sort
+ //   0x00CBCFAB. The manifest label "SoundPair_InsertInPriorityOrder" is propagated and wrong.
+-// Callees: CCharString::operator< 0x009E6530, __copy_backward 0x00CBAE30, __unguarded_linear_insert 0x00CBA9B0,
++// Callees: CCharString::FastCompare 0x009E6530, __copy_backward 0x00CBAE30, __unguarded_linear_insert 0x00CBA9B0,
+ //   pair operator= 0x00CBA700, CCharString copy/dtor, operator delete 0x00BFE9BC.
+ // Shape: as 0x00CBB920 for the 12-byte element.
+ #include "fable_compiler.h"
+@@ -17,7 +17,7 @@ public:
+     CCharString(const CCharString& other);                 // 0x0099EC30
+     ~CCharString();                                        // 0x0099EAE0
+     const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
+-    bool operator<(const CCharString& other) const;      // 0x009E6530 ??MCCharString@@QBE_NABV0@@Z (FableWin.pdb; was the descriptive FastCompare -- naming wave 20)
++    bool FastCompare(const CCharString& other) const;      // 0x009E6530 ?FastCompare@CCharString@@QBE_NABV1@@Z (Ego_r, FableWin, Ego_d)
+ };
+ #include "engine/CCountedPointer.h"
+ class CEntityScriptBindingBase;
+@@ -29,7 +29,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ template <class V> class CCompareString {                  // empty, passed by value (4-byte slot)
+ public:
+-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
+ };
+ typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > CBindingPair;   // 12 bytes
+ typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > CBindingLess;
+diff --git a/rebuild/src/compiled/00/cb/STL_partialsort_00cbd0f0.cpp b/rebuild/src/compiled/00/cb/STL_partialsort_00cbd0f0.cpp
+index 0b6eaabbfc..54607a2bde 100644
+--- a/rebuild/src/compiled/00/cb/STL_partialsort_00cbd0f0.cpp
++++ b/rebuild/src/compiled/00/cb/STL_partialsort_00cbd0f0.cpp
+@@ -4,10 +4,10 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CBD0F0, 120 bytes (`ret 0Ch`).
+ // TU: the scripting library's STLport 4.x instantiations (0x00CB6xxx-0x00CBDxxx); the game is built /Gr, so the
+ //   algorithm templates are __fastcall (first two pointer arguments in ecx/edx, callee pops the rest).
+-// Identity: STLport __partial_sort over (name, entity script binding) = std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > (0x0C bytes, CCompareString -> CCharString::operator< 0x009E6530); the 6 callers
++// Identity: STLport __partial_sort over (name, entity script binding) = std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > (0x0C bytes, CCompareString -> CCharString::FastCompare 0x009E6530); the 6 callers
+ //   0x00CBD49C, 0x00CBDDE4..0x00CBDEB3 are the binding-map sort. The manifest label "CGameCameraManager_InitModes" is
+ //   propagated and wrong.
+-// Callees: __make_heap 0x00CBBC00, __pop_heap 0x00CBBAD0, sort_heap 0x00CBC580, CCharString::operator< 0x009E6530,
++// Callees: __make_heap 0x00CBBC00, __pop_heap 0x00CBBAD0, sort_heap 0x00CBC580, CCharString::FastCompare 0x009E6530,
+ //   CCharString copy constructor 0x0099EC30 (the by-value `_Tp(*__i)`).
+ // Shape: as 0x00CB7140 for the 12-byte element.
+ void __cdecl operator delete(void* block);                 // 0x00BFE9BC
+@@ -17,7 +17,7 @@ public:
+     CCharString(const CCharString& other);                 // 0x0099EC30
+     ~CCharString();                                        // 0x0099EAE0
+     const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
+-    bool operator<(const CCharString& other) const;      // 0x009E6530 ??MCCharString@@QBE_NABV0@@Z (FableWin.pdb; was the descriptive FastCompare -- naming wave 20)
++    bool FastCompare(const CCharString& other) const;      // 0x009E6530 ?FastCompare@CCharString@@QBE_NABV1@@Z (Ego_r, FableWin, Ego_d)
+ };
+ #include "engine/CCountedPointer.h"
+ class CEntityScriptBindingBase;
+@@ -29,7 +29,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ template <class V> class CCompareString {                  // empty, passed by value (4-byte slot)
+ public:
+-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
+ };
+ typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > CBindingPair;   // 12 bytes
+ typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > CBindingLess;
+diff --git a/rebuild/src/compiled/00/cb/STL_unguardedpartition_00cbb860.cpp b/rebuild/src/compiled/00/cb/STL_unguardedpartition_00cbb860.cpp
+index c6c4686513..156bd0d5a7 100644
+--- a/rebuild/src/compiled/00/cb/STL_unguardedpartition_00cbb860.cpp
++++ b/rebuild/src/compiled/00/cb/STL_unguardedpartition_00cbb860.cpp
+@@ -4,10 +4,10 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CBB860, 162 bytes (`ret 10h`: by-value 12-byte pivot + comparator slot).
+ // TU: the scripting library's STLport 4.x instantiations (0x00CB6xxx-0x00CBDxxx); the game is built /Gr, so the
+ //   algorithm templates are __fastcall (first two pointer arguments in ecx/edx, callee pops the rest).
+-// Identity: STLport __unguarded_partition over (name, entity script binding) = std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > (0x0C bytes, CCompareString -> CCharString::operator< 0x009E6530);
++// Identity: STLport __unguarded_partition over (name, entity script binding) = std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > (0x0C bytes, CCompareString -> CCharString::FastCompare 0x009E6530);
+ //   the 5 callers 0x00CBDBBB..0x00CBDDAA are the 12-byte introsort loops. The manifest label "Quicksort_Partition" is
+ //   descriptive.
+-// Callees: CCharString::operator< 0x009E6530 (the comparator), std::swap 0x00CBA8E0 (inline iter_swap),
++// Callees: CCharString::FastCompare 0x009E6530 (the comparator), std::swap 0x00CBA8E0 (inline iter_swap),
+ //   ~CCharString 0x0099EAE0, operator delete 0x00BFE9BC (the pivot's destructor).
+ // Shape: the textbook loop; the pivot's CCountedPointer destructor is the D-form release (re-read count, zero Data/Info).
+ void __cdecl operator delete(void* block);                 // 0x00BFE9BC
+@@ -17,7 +17,7 @@ public:
+     CCharString(const CCharString& other);                 // 0x0099EC30
+     ~CCharString();                                        // 0x0099EAE0
+     const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
+-    bool operator<(const CCharString& other) const;      // 0x009E6530 ??MCCharString@@QBE_NABV0@@Z (FableWin.pdb; was the descriptive FastCompare -- naming wave 20)
++    bool FastCompare(const CCharString& other) const;      // 0x009E6530 ?FastCompare@CCharString@@QBE_NABV1@@Z (Ego_r, FableWin, Ego_d)
+ };
+ #include "engine/CCountedPointer.h"
+ class CEntityScriptBindingBase;
+@@ -29,7 +29,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ template <class V> class CCompareString {                  // empty, passed by value (4-byte slot)
+ public:
+-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
+ };
+ typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > CBindingPair;   // 12 bytes
+ typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > CBindingLess;
+diff --git a/rebuild/src/compiled/00/cb/std_introsortloop_00cbdad0.cpp b/rebuild/src/compiled/00/cb/std_introsortloop_00cbdad0.cpp
+index 89be3aff7d..98a91b107b 100644
+--- a/rebuild/src/compiled/00/cb/std_introsortloop_00cbdad0.cpp
++++ b/rebuild/src/compiled/00/cb/std_introsortloop_00cbdad0.cpp
+@@ -2,8 +2,8 @@
+ // Leaf: ??$__introsort_loop@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@HV?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@00HV?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Identity (proven): STLport 4.6 __introsort_loop (stl/_algo.c) over the 12-byte pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >
+-// (the / 12 is the 0x2AAAAAAB imul; 5 inline_recursion levels, threshold 16). Callees: the pair's CCharString::operator< 0x009E6530
+-// (reloc_bindings `??MCCharString@@QBE_NABV0@@Z`) through CCompareString, CCharString copy ctor 0x0099EC30, the pair copy ctor 0x00CB9C50
++// (the / 12 is the 0x2AAAAAAB imul; 5 inline_recursion levels, threshold 16). Callees: the pair's CCharString::FastCompare 0x009E6530
++// (reloc_bindings `?FastCompare@CCharString@@QBE_NABV1@@Z`) through CCompareString, CCharString copy ctor 0x0099EC30, the pair copy ctor 0x00CB9C50
+ // (manifest stand-in "CScriptGameResourceObjectScriptedThingBase"), __median 0x00CBA620 (landed std_median_00cba620.cpp: the same
+ // pair/comparator), __unguarded_partition 0x00CBB860 (its swap is bound to pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >),
+ // __partial_sort 0x00CBD0F0, and itself. Caller 0x00CBDDBD is the recursion; 0x00CBDFAD is the sort<> body (landed as
+@@ -18,7 +18,7 @@ public:
+     void* PStringData;
+     CCharString(const CCharString& other);                 // 0x0099EC30
+     ~CCharString();                                        // 0x0099EAE0
+-    bool operator<(const CCharString& other) const;        // 0x009E6530
++    bool FastCompare(const CCharString& other) const;        // 0x009E6530
+ };
+ #include "engine/CCountedPointer.h"
+ class CEntityScriptBindingBase;
+@@ -30,7 +30,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ template <class T> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const { return a.first < b.first; }
++    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const { return a.first.FastCompare(b.first); }
+ };
+ typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > CScriptBindingPair;
+ typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > CScriptBindingLess;
+diff --git a/rebuild/src/compiled/00/cb/std_median_00cba620.cpp b/rebuild/src/compiled/00/cb/std_median_00cba620.cpp
+index e20fca6482..0e6781cbdb 100644
+--- a/rebuild/src/compiled/00/cb/std_median_00cba620.cpp
++++ b/rebuild/src/compiled/00/cb/std_median_00cba620.cpp
+@@ -3,12 +3,12 @@
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00cba620, 94 bytes, /Gr `__fastcall` (a in ecx, b in edx, c and the comparator on the stack), `ret 8`.
+ // Identity (proven): called (four times) by the introsort loop 0x00CBDAD0 over 12-byte {CCharString, CCountedPointer<CEntityScriptBindingBase>} pairs (its TU's swap 0x00CBA8E0 and operator= 0x00CBA700 are bound to pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >); Ego_r.pdb sorts that pair with CCompareString<CCountedPointer<CEntityScriptBindingBase> >.
+-// Callee: CCharString::operator<(const CCharString&) const 0x009E6530 (Ego_r.pdb ??MCCharString@@QBE_NABV0@@Z; the comparator inline).
++// Callee: CCharString::FastCompare(const CCharString&) const 0x009E6530 (Ego_r.pdb ?FastCompare@CCharString@@QBE_NABV1@@Z; the comparator inline).
+ // Body: STLport 4.6 __median (the nested comp(a, b) / comp(b, c) / comp(a, c) ladder returning a reference).
+ class CCharString {
+ public:
+     void* PStringData;
+-    bool operator<(const CCharString& other) const;        // 0x009E6530
++    bool FastCompare(const CCharString& other) const;        // 0x009E6530
+ };
+ class CEntityScriptBindingBase;
+ #include "engine/CCountedPointer.h"
+@@ -20,7 +20,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ template <class T> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const { return a.first < b.first; }
++    bool operator()(const std::pair<CCharString, T>& a, const std::pair<CCharString, T>& b) const { return a.first.FastCompare(b.first); }
+ };
+ namespace std {
+ template <class _Tp, class _Compare>
+diff --git a/rebuild/src/compiled/00/cb/std_unguardedlinearinsert_00cba9b0.cpp b/rebuild/src/compiled/00/cb/std_unguardedlinearinsert_00cba9b0.cpp
+index b25378a4aa..3f0f667a9b 100644
+--- a/rebuild/src/compiled/00/cb/std_unguardedlinearinsert_00cba9b0.cpp
++++ b/rebuild/src/compiled/00/cb/std_unguardedlinearinsert_00cba9b0.cpp
+@@ -4,10 +4,10 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBA9B0, 247 bytes, __fastcall (last in ecx), `ret 10h` (by-value 12-byte val +
+ //   the comparator slot).
+ // Identity (proven): STLport __unguarded_linear_insert over std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >
+-//   with CCompareString (CCharString::operator< 0x009E6530); the landed __linear_insert 0x00CBC3C0 of the same pair declares
++//   with CCompareString (CCharString::FastCompare 0x009E6530); the landed __linear_insert 0x00CBC3C0 of the same pair declares
+ //   0x00CBA9B0 as its __unguarded_linear_insert callee, and the landed __unguarded_insertion_sort_aux 0x00CBB2D0 calls it too.
+ // Label: the catalog's "_global::SpeechFrame_InsertSortedWithComparison" is a propagated label (no CSpeechFrame here).
+-// Callees: CCharString::operator< 0x009E6530, CCharString::operator= 0x0099EFB0, ~CCharString 0x0099EAE0, operator delete
++// Callees: CCharString::FastCompare 0x009E6530, CCharString::operator= 0x0099EFB0, ~CCharString 0x0099EAE0, operator delete
+ //   0x00BFE9BC (count block; its delete function via +4).
+ // Shape: the implicit pair operator= inlines here (CCharString::operator= call plus the inline CCountedPointer::operator=);
+ //   val's destructor releases the counted pointer inline, zeroes Data/Info, then calls ~CCharString.
+@@ -19,7 +19,7 @@ public:
+     CCharString(const CCharString& other);                 // 0x0099EC30
+     ~CCharString();                                        // 0x0099EAE0
+     const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
+-    bool operator<(const CCharString& other) const;      // 0x009E6530 ??MCCharString@@QBE_NABV0@@Z (FableWin.pdb; was the descriptive FastCompare -- naming wave 20)
++    bool FastCompare(const CCharString& other) const;      // 0x009E6530 ?FastCompare@CCharString@@QBE_NABV1@@Z (Ego_r, FableWin, Ego_d)
+ };
+ #include "engine/CCountedPointer.h"
+ class CEntityScriptBindingBase;
+@@ -31,7 +31,7 @@ template <class _T1, class _T2> struct pair {
+ }
+ template <class V> class CCompareString {                  // empty, passed by value (4-byte slot)
+ public:
+-    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.operator<(b.first); }
++    bool operator()(const std::pair<CCharString, V>& a, const std::pair<CCharString, V>& b) const { return a.first.FastCompare(b.first); }
+ };
+ typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > CBindingPair;   // 12 bytes
+ typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > CBindingLess;
+diff --git a/rebuild/tests/00/9e/CSymbolMap_GetSymbolSLONG_009e5120_test.cpp b/rebuild/tests/00/9e/CSymbolMap_GetSymbolSLONG_009e5120_test.cpp
+index 24896b88e0..191cb6fdaf 100644
+--- a/rebuild/tests/00/9e/CSymbolMap_GetSymbolSLONG_009e5120_test.cpp
++++ b/rebuild/tests/00/9e/CSymbolMap_GetSymbolSLONG_009e5120_test.cpp
+@@ -1,43 +1,48 @@
+ // Behaviour test for 0x009E5120 CSymbolMap::GetSymbolSLONG (links the source object): value of a mapped name, 0 for a name
+-// that falls between entries or past the end.
++// that falls between entries, before the first or past the end. The map is in FastCompare order (length first), not in text order.
+ #include <cstdio>
+ #include <cstring>
+ class CCharStringData { public: const char* m_pChars; unsigned long m_length; };
+ class CCharString {
+ public:
+     CCharStringData* m_pStringData;
+-    bool operator<(const CCharString& other) const;
++    bool FastCompare(const CCharString& other) const;
+ };
+-bool CCharString::operator<(const CCharString& other) const { return std::strcmp(m_pStringData->m_pChars, other.m_pStringData->m_pChars) < 0; }
+-struct CSymbolInfo { CCharString GroupName; CCharString EntryName; long Val; };
+-struct SSymbolPair { CCharString first; CSymbolInfo second; };
+-struct CSymbolVectorMap {
+-    SSymbolPair* m_pFirst; SSymbolPair* m_pLast; SSymbolPair* m_pEnd;
+-    SSymbolPair* LowerBound(const CCharString& key) const;
+-};
+-SSymbolPair* CSymbolVectorMap::LowerBound(const CCharString& key) const
++// The callee 0x009E6530 as retail orders: the same block is not less, an unassigned string first, then the shorter one, then 32-bit words.
++bool CCharString::FastCompare(const CCharString& other) const
+ {
+-    SSymbolPair* it = m_pFirst;
+-    while (it != m_pLast && it->first.operator<(key)) ++it;
+-    return it;
++    const CCharStringData* a = m_pStringData; const CCharStringData* b = other.m_pStringData;
++    if (a == b) return false;
++    if (!a) return true;
++    if (!b) return false;
++    if (a->m_length != b->m_length) return a->m_length < b->m_length;
++    for (unsigned long at = 0; at < a->m_length; at += 4) {
++        unsigned long x, y; std::memcpy(&x, a->m_pChars + at, 4); std::memcpy(&y, b->m_pChars + at, 4);
++        if (x != y) return x < y;
++    }
++    return false;
+ }
++struct CSymbolInfo { CCharString GroupName; CCharString EntryName; long Val; };
++struct SSymbolPair { CCharString first; CSymbolInfo second; };
++struct CSymbolVectorMap { SSymbolPair* m_pFirst; SSymbolPair* m_pLast; SSymbolPair* m_pEnd; };
+ class CSymbolMap { public:
+     void* _padding_; CSymbolVectorMap SLONGMap;
+     long GetSymbolSLONG(const CCharString& name) const;
+ };
++static char s_text[9][12] = { "kiwi", "pear", "apple", "kiwi", "apple", "pear", "lime", "olive", "banana" };
+ int main()
+ {
+-    CCharStringData n0 = { "apple", 5 }, n1 = { "kiwi", 4 }, n2 = { "pear", 4 }, q1 = { "kiwi", 4 }, q2 = { "lime", 4 }, q3 = { "zzz", 3 };
+-    SSymbolPair e[3];
+-    e[0].first.m_pStringData = &n0; e[0].second.Val = 10;
+-    e[1].first.m_pStringData = &n1; e[1].second.Val = 20;
+-    e[2].first.m_pStringData = &n2; e[2].second.Val = 30;
+-    CSymbolMap m; m.SLONGMap.m_pFirst = e; m.SLONGMap.m_pLast = e + 3; m.SLONGMap.m_pEnd = e + 3;
+-    CCharString k1; k1.m_pStringData = &q1;
+-    CCharString k2; k2.m_pStringData = &q2;
+-    CCharString k3; k3.m_pStringData = &q3;
+-    long hit = m.GetSymbolSLONG(k1), miss = m.GetSymbolSLONG(k2), past = m.GetSymbolSLONG(k3);
+-    if (!(hit == 20 && miss == 0 && past == 0)) { std::printf("009e5120_TEST FAIL\n"); return 1; }
+-    std::printf("009e5120_TEST PASS\n");
+-    return 0;
++    CCharStringData d[9]; CCharString k[9]; SSymbolPair e[3]; int i;
++    std::memset(e, 0, sizeof(e));
++    for (i = 0; i < 9; ++i) { d[i].m_pChars = s_text[i]; d[i].m_length = (unsigned long)std::strlen(s_text[i]); k[i].m_pStringData = &d[i]; }
++    // FastCompare order: kiwi < pear (words), both before the longer apple; text order would put apple first.
++    for (i = 0; i < 3; ++i) { e[i].first = k[i]; e[i].second.Val = 10 * (i + 1); }
++    bool ok = e[0].first.FastCompare(e[1].first) && e[1].first.FastCompare(e[2].first);
++    CSymbolMap m; m._padding_ = 0; m.SLONGMap.m_pFirst = e; m.SLONGMap.m_pLast = e + 3; m.SLONGMap.m_pEnd = e + 3;
++    ok = ok && m.GetSymbolSLONG(k[3]) == 10 && m.GetSymbolSLONG(k[4]) == 30 && m.GetSymbolSLONG(k[5]) == 20;   // mapped
++    ok = ok && m.GetSymbolSLONG(k[6]) == 0 && m.GetSymbolSLONG(k[7]) == 0 && m.GetSymbolSLONG(k[8]) == 0;      // lime, olive, banana: not mapped
++    m.SLONGMap.m_pLast = e;
++    ok = ok && m.GetSymbolSLONG(k[3]) == 0;                                                                     // empty map
++    std::printf(ok ? "009e5120_TEST PASS\n" : "009e5120_TEST FAIL\n");
++    return ok ? 0 : 1;
+ }
+diff --git a/rebuild/tests/00/9e/CSymbolMap_SymbolExists_009e51c0_test.cpp b/rebuild/tests/00/9e/CSymbolMap_SymbolExists_009e51c0_test.cpp
+index 8a87421630..18848676f7 100644
+--- a/rebuild/tests/00/9e/CSymbolMap_SymbolExists_009e51c0_test.cpp
++++ b/rebuild/tests/00/9e/CSymbolMap_SymbolExists_009e51c0_test.cpp
+@@ -1,43 +1,48 @@
+ // Behaviour test for 0x009E51C0 CSymbolMap::SymbolExists (links the source object): true for a mapped name, false for a name
+-// that falls between entries or past the end.
++// that falls between entries, before the first or past the end. The map is in FastCompare order (length first), not in text order.
+ #include <cstdio>
+ #include <cstring>
+ class CCharStringData { public: const char* m_pChars; unsigned long m_length; };
+ class CCharString {
+ public:
+     CCharStringData* m_pStringData;
+-    bool operator<(const CCharString& other) const;
++    bool FastCompare(const CCharString& other) const;
+ };
+-bool CCharString::operator<(const CCharString& other) const { return std::strcmp(m_pStringData->m_pChars, other.m_pStringData->m_pChars) < 0; }
+-struct CSymbolInfo { CCharString GroupName; CCharString EntryName; long Val; };
+-struct SSymbolPair { CCharString first; CSymbolInfo second; };
+-struct CSymbolVectorMap {
+-    SSymbolPair* m_pFirst; SSymbolPair* m_pLast; SSymbolPair* m_pEnd;
+-    SSymbolPair* LowerBound(const CCharString& key) const;
+-};
+-SSymbolPair* CSymbolVectorMap::LowerBound(const CCharString& key) const
++// The callee 0x009E6530 as retail orders: the same block is not less, an unassigned string first, then the shorter one, then 32-bit words.
++bool CCharString::FastCompare(const CCharString& other) const
+ {
+-    SSymbolPair* it = m_pFirst;
+-    while (it != m_pLast && it->first.operator<(key)) ++it;
+-    return it;
++    const CCharStringData* a = m_pStringData; const CCharStringData* b = other.m_pStringData;
++    if (a == b) return false;
++    if (!a) return true;
++    if (!b) return false;
++    if (a->m_length != b->m_length) return a->m_length < b->m_length;
++    for (unsigned long at = 0; at < a->m_length; at += 4) {
++        unsigned long x, y; std::memcpy(&x, a->m_pChars + at, 4); std::memcpy(&y, b->m_pChars + at, 4);
++        if (x != y) return x < y;
++    }
++    return false;
+ }
++struct CSymbolInfo { CCharString GroupName; CCharString EntryName; long Val; };
++struct SSymbolPair { CCharString first; CSymbolInfo second; };
++struct CSymbolVectorMap { SSymbolPair* m_pFirst; SSymbolPair* m_pLast; SSymbolPair* m_pEnd; };
+ class CSymbolMap { public:
+     void* _padding_; CSymbolVectorMap SLONGMap;
+     bool SymbolExists(const CCharString& name) const;
+ };
++static char s_text[9][12] = { "kiwi", "pear", "apple", "kiwi", "apple", "pear", "lime", "olive", "banana" };
+ int main()
+ {
+-    CCharStringData n0 = { "apple", 5 }, n1 = { "kiwi", 4 }, n2 = { "pear", 4 }, q1 = { "kiwi", 4 }, q2 = { "lime", 4 }, q3 = { "zzz", 3 };
+-    SSymbolPair e[3];
+-    e[0].first.m_pStringData = &n0; e[0].second.Val = 10;
+-    e[1].first.m_pStringData = &n1; e[1].second.Val = 20;
+-    e[2].first.m_pStringData = &n2; e[2].second.Val = 30;
+-    CSymbolMap m; m.SLONGMap.m_pFirst = e; m.SLONGMap.m_pLast = e + 3; m.SLONGMap.m_pEnd = e + 3;
+-    CCharString k1; k1.m_pStringData = &q1;
+-    CCharString k2; k2.m_pStringData = &q2;
+-    CCharString k3; k3.m_pStringData = &q3;
+-    bool hit = m.SymbolExists(k1), miss = m.SymbolExists(k2), past = m.SymbolExists(k3);
+-    if (!(hit && !miss && !past)) { std::printf("009e51c0_TEST FAIL\n"); return 1; }
+-    std::printf("009e51c0_TEST PASS\n");
+-    return 0;
++    CCharStringData d[9]; CCharString k[9]; SSymbolPair e[3]; int i;
++    std::memset(e, 0, sizeof(e));
++    for (i = 0; i < 9; ++i) { d[i].m_pChars = s_text[i]; d[i].m_length = (unsigned long)std::strlen(s_text[i]); k[i].m_pStringData = &d[i]; }
++    // FastCompare order: kiwi < pear (words), both before the longer apple; text order would put apple first.
++    for (i = 0; i < 3; ++i) { e[i].first = k[i]; e[i].second.Val = 10 * (i + 1); }
++    bool ok = e[0].first.FastCompare(e[1].first) && e[1].first.FastCompare(e[2].first);
++    CSymbolMap m; m._padding_ = 0; m.SLONGMap.m_pFirst = e; m.SLONGMap.m_pLast = e + 3; m.SLONGMap.m_pEnd = e + 3;
++    ok = ok && m.SymbolExists(k[3]) && m.SymbolExists(k[4]) && m.SymbolExists(k[5]);        // mapped
++    ok = ok && !m.SymbolExists(k[6]) && !m.SymbolExists(k[7]) && !m.SymbolExists(k[8]);     // lime, olive, banana: not mapped
++    m.SLONGMap.m_pLast = e;
++    ok = ok && !m.SymbolExists(k[3]);                                                       // empty map
++    std::printf(ok ? "009e51c0_TEST PASS\n" : "009e51c0_TEST FAIL\n");
++    return ok ? 0 : 1;
+ }
+diff --git a/rebuild/tests/00/9e/SymbolMapSort_AddGossip_009e6fa0_test.cpp b/rebuild/tests/00/9e/SymbolMapSort_AddGossip_009e6fa0_test.cpp
+index e2a9db991a..3f718c0f7e 100644
+--- a/rebuild/tests/00/9e/SymbolMapSort_AddGossip_009e6fa0_test.cpp
++++ b/rebuild/tests/00/9e/SymbolMapSort_AddGossip_009e6fa0_test.cpp
+@@ -13,9 +13,9 @@
+ #define __int64 long long
+ #endif
+ // SymbolMapSort::LinearInsert -- insert a by-value three-string symbol record into its sorted prefix
+-// Leaf: LinearInsert
++// Links the source object 0x009E6FA0: the functions below are its callees.
+ // Retail009E6FA0 length185. Propagated AddGossip label is wrong: fastcall(first,last,value,tag), ret20.
+-// Native string copy0099EC30,assign0099EFB0,dtor0099EAE0; comparator009E6530; move_backward009E6410; unguarded_insert009E66F0.
++// Native string copy0099EC30,assign0099EFB0,dtor0099EAE0; comparator CCharString::FastCompare 009E6530; move_backward009E6410; unguarded_insert009E66F0.
+ #pragma once
+ 
+ #include <stddef.h>
+@@ -129,6 +129,7 @@ public:
+     const CCharString& operator=(const CCharString& other);
+     const CCharString& operator=(const char* text);
+     CWideString ToWideString() const;
++    bool FastCompare(const CCharString& other) const;
+ 
+ private:
+     void UnassignString();
+@@ -154,17 +155,14 @@ FABLE_STATIC_ASSERT(sizeof(CCharStringData) == 0x11);
+ FABLE_STATIC_ASSERT(sizeof(CWideString) == 0x04);
+ FABLE_STATIC_ASSERT(sizeof(CCharString) == 0x04);
+ 
+-// Actual string header omits the native copy constructor and comparator. Field-free API view retains its genuine storage.
+-struct SymbolString:CCharString{SymbolString(const SymbolString&);SymbolString& operator=(const SymbolString&);bool operator<(const SymbolString&)const;};
++// Actual string header omits the native copy constructor. Field-free API view retains its genuine storage.
++struct SymbolString:CCharString{SymbolString(const SymbolString&);};
+ struct SymbolInfo{SymbolString GroupName;SymbolString EntryName;long Val;};
+ struct SymbolRecord{SymbolString Name;SymbolInfo Info;};
+ struct NonscalarTag{NonscalarTag(){}};
+ SymbolRecord* __fastcall MoveBackward(SymbolRecord*,SymbolRecord*,SymbolRecord*,NonscalarTag&,int); //009E6410
+ void __fastcall UnguardedInsert(SymbolRecord*,SymbolRecord,NonscalarTag); //009E66F0
+-void __fastcall LinearInsert(SymbolRecord* first,SymbolRecord* last,SymbolRecord value,NonscalarTag tag){
+- if(value.Name<first->Name){MoveBackward(first,last,last+1,tag,0);*first=value;}
+- else UnguardedInsert(last,value,tag);
+-}
++void __fastcall LinearInsert(SymbolRecord* first,SymbolRecord* last,SymbolRecord value,NonscalarTag tag); //009E6FA0, the row under test
+ 
+ static int live=0,copies=0,moves=0,inserts=0;
+ static CCharStringData* data(const CCharString& s){CCharStringData* d;std::memcpy(&d,&s,sizeof(d));return d;}
+@@ -172,10 +170,10 @@ static void store(CCharString& s,CCharStringData* d){std::memcpy(&s,&d,sizeof(d)
+ CCharString::CCharString(){store(*this,0);++live;}
+ CCharString::~CCharString(){CCharStringData*d=data(*this);if(d&&!--d->owners){std::free(d->text);std::free(d);}--live;}
+ SymbolString::SymbolString(const SymbolString& s):CCharString(){CCharStringData*d=data(s);store(*this,d);if(d)++d->owners;++copies;}
+-SymbolString& SymbolString::operator=(const SymbolString& s){if(this!=&s){CCharStringData*d=data(s);if(d)++d->owners;CCharStringData*old=data(*this);if(old&&!--old->owners){std::free(old->text);std::free(old);}store(*this,d);}return *this;}
+-bool SymbolString::operator<(const SymbolString& s)const{CCharStringData*a=data(*this),*b=data(s);if(a==b)return false;if(!a)return true;if(!b)return false;fable_u32 la=a->unknown04,lb=b->unknown04;if(la!=lb)return la<lb;for(fable_u32 offset=0;offset<la;offset+=4){fable_u32 av,bv;std::memcpy(&av,a->text+offset,4);std::memcpy(&bv,b->text+offset,4);if(av<bv)return true;if(av>bv)return false;}return false;}
++const CCharString& CCharString::operator=(const CCharString& s){if(this!=&s){CCharStringData*d=data(s);if(d)++d->owners;CCharStringData*old=data(*this);if(old&&!--old->owners){std::free(old->text);std::free(old);}store(*this,d);}return *this;}
++bool CCharString::FastCompare(const CCharString& s)const{CCharStringData*a=data(*this),*b=data(s);if(a==b)return false;if(!a)return true;if(!b)return false;fable_u32 la=a->unknown04,lb=b->unknown04;if(la!=lb)return la<lb;for(fable_u32 offset=0;offset<la;offset+=4){fable_u32 av,bv;std::memcpy(&av,a->text+offset,4);std::memcpy(&bv,b->text+offset,4);if(av<bv)return true;if(av>bv)return false;}return false;}
+ SymbolRecord* __fastcall MoveBackward(SymbolRecord*f,SymbolRecord*l,SymbolRecord*r,NonscalarTag&,int n){if(n)std::abort();++moves;while(f!=l)*--r=*--l;return r;}
+-void __fastcall UnguardedInsert(SymbolRecord*l,SymbolRecord v,NonscalarTag){++inserts;SymbolRecord*prev=l-1;while(v.Name<prev->Name){*l=*prev;l=prev;--prev;}*l=v;}
++void __fastcall UnguardedInsert(SymbolRecord*l,SymbolRecord v,NonscalarTag){++inserts;SymbolRecord*prev=l-1;while(v.Name.FastCompare(prev->Name)){*l=*prev;l=prev;--prev;}*l=v;}
+ static SymbolString str(const char*t){CCharStringData*d=(CCharStringData*)std::malloc(sizeof(CCharStringData));fable_u32 len=(fable_u32)std::strlen(t);fable_u32 capacity=(len+4)&~3u;d->text=(char*)std::malloc(capacity);std::memset(d->text,0,capacity);std::memcpy(d->text,t,len);d->unknown04=len;d->unknown08=capacity;d->flags0C=1;d->owners=1; // construct by copy from actual base storage
+  CCharString base;store(base,d);return *reinterpret_cast<SymbolString*>(&base);}
+ static SymbolRecord rec(const char*n,long k){SymbolRecord r={str(n),{str("def"),str("value"),k}};return r;}
+@@ -184,7 +182,7 @@ int main(){bool ok=true;{SymbolRecord a[5]={rec("b",2),rec("d",4),rec("z",26),re
+  LinearInsert(a,a+3,rec("c",3),NonscalarTag());ok=ok&&a[0].Info.Val==1&&a[1].Info.Val==2&&a[2].Info.Val==3&&a[3].Info.Val==4&&inserts==1;
+  LinearInsert(a,a+4,rec("c",30),NonscalarTag());ok=ok&&a[2].Info.Val==3&&a[3].Info.Val==30&&a[4].Info.Val==4&&inserts==2;
+  ok=ok&&std::strcmp(data(a[3].Info.GroupName)->text,"def")==0&&std::strcmp(data(a[3].Info.EntryName)->text,"value")==0&&copies>0;}
+- {SymbolRecord a[3]={rec("ba",11),rec("zz",33),rec("qq",44)};SymbolString az=str("az"),ba=str("ba");ok=ok&&!(az<ba)&&(ba<az);LinearInsert(a,a+2,rec("az",22),NonscalarTag());ok=ok&&a[0].Info.Val==11&&a[1].Info.Val==22&&a[2].Info.Val==33;}
++ {SymbolRecord a[3]={rec("ba",11),rec("zz",33),rec("qq",44)};SymbolString az=str("az"),ba=str("ba");ok=ok&&!az.FastCompare(ba)&&ba.FastCompare(az);LinearInsert(a,a+2,rec("az",22),NonscalarTag());ok=ok&&a[0].Info.Val==11&&a[1].Info.Val==22&&a[2].Info.Val==33;}
+  // A five-byte name forces a second padded dword comparison.
+- {SymbolString left=str("aaaaz"),right=str("aaaab"),shorter=str("zzzz");ok=ok&&(right<left)&&!(left<right)&&(shorter<left);}
++ {SymbolString left=str("aaaaz"),right=str("aaaab"),shorter=str("zzzz");ok=ok&&right.FastCompare(left)&&!left.FastCompare(right)&&shorter.FastCompare(left);}
+  ok=ok&&live==0;std::printf("009e6fa0_TEST %s\n",ok?"PASS":"FAIL");return ok?0:1;}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/a6/CVectorMapCCharStringC3DHelperPointCCompareStringC3DHelperPoint_LowerBound_00a6f290_test.cpp b/rebuild/tests/00/a6/CVectorMapCCharStringC3DHelperPointCCompareStringC3DHelperPoint_LowerBound_00a6f290_test.cpp
+index 88eec88ab9..6d5f0c92f8 100644
+--- a/rebuild/tests/00/a6/CVectorMapCCharStringC3DHelperPointCCompareStringC3DHelperPoint_LowerBound_00a6f290_test.cpp
++++ b/rebuild/tests/00/a6/CVectorMapCCharStringC3DHelperPointCCompareStringC3DHelperPoint_LowerBound_00a6f290_test.cpp
+@@ -1,5 +1,5 @@
+ // Link test for 0x00A6F290: the source object's CVectorMap<CCharString,C3DHelperPoint,...>::LowerBound over a sorted
+-// HelperPoints array, with CCharString::operator< supplied here (length first, then the bytes, as a stand-in order).
++// HelperPoints array, with CCharString::FastCompare supplied here (length first, then the bytes, as a stand-in order).
+ #include <cstdio>
+ #include <cstring>
+ template <class C> class CBasicString {
+@@ -9,10 +9,10 @@ public:
+ class CCharString {
+ public:
+     CBasicString<char>* PData;
+-    bool operator<(const CCharString& other) const;
++    bool FastCompare(const CCharString& other) const;
+ };
+ static int g_compares = 0;
+-bool CCharString::operator<(const CCharString& other) const
++bool CCharString::FastCompare(const CCharString& other) const
+ {
+     ++g_compares;
+     unsigned int n = (unsigned int)std::strlen(PData->Text), m = (unsigned int)std::strlen(other.PData->Text);
+@@ -45,7 +45,7 @@ public:
+ }
+ template <class V> class CCompareString {
+ public:
+-    bool operator()(const std::pair<CCharString, V>& entry, const CCharString& key) const { return entry.first.operator<(key); }
++    bool operator()(const std::pair<CCharString, V>& entry, const CCharString& key) const { return entry.first.FastCompare(key); }
+ };
+ template <class K, class V, class C> class CVectorMap : public std::vector<std::pair<K, V> > {
+ public:

@@ -1,0 +1,6 @@
+owner	old	new	target
+005bc080	?AutoTinyFinishRead_005bbdcc@@YIXPAX0PAD@Z	??$__destroy_aux@PAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@std@@YIXPAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@0@0ABU__false_type@0@@Z	005bbdcc
+005bc0a3	?AutoTinyFinishRead_005bbdcc@@YIXPAX0PAD@Z	??$__destroy_aux@PAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@std@@YIXPAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@0@0ABU__false_type@0@@Z	005bbdcc
+0053cc6a	@Pair_Dtor@4	??1?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@XZ	0042b755
+005b26e9	?Dtor_005b1b5e@CFlash@@QAEXH@Z	??_G?$CDefPointer@$$CBVCThingBaseDef@@@@QAEPAXI@Z	005b1b5e
+00721240	??$_M_allocate_and_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@IAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@IPAV2@0@Z	??$_M_allocate_and_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@IAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@IPAV2@0@Z	-

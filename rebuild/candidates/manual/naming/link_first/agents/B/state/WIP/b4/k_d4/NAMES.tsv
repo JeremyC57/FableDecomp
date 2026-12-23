@@ -1,0 +1,42 @@
+address	leaf	evidence
+00a3b5f0	?SetMediaType@CTextureRenderer@@UAEJPBVCMediaType@@@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 36 of the class table 0x0129D08C
+00a3b970	??1CTextureRenderer@@UAE@XZ	DirectShow BaseClasses (dxsdk-sum2004)
+00a3bdc0	??_GCTextureRenderer@@UAEPAXI@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 3 of the class table 0x0129D08C
+00ca4f40	??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row
+00ca53c0	?QueryInterface@CBaseInputPin@@UAGJABU_GUID@@PAPAX@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 0 of the class table 0x012BF3C0
+00ca53f0	?AddRef@CBaseInputPin@@UAGKXZ	DirectShow BaseClasses (dxsdk-sum2004); slot 1 of the class table 0x012BF3C0
+00ca5510	?Release@CBaseInputPin@@UAGKXZ	DirectShow BaseClasses (dxsdk-sum2004); slot 2 of the class table 0x012BF3C0
+00ca6080	?NonDelegatingQueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 0 of the class table 0x0129D08C
+00ca6370	??1CBaseRenderer@@UAE@XZ	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row
+00ca6620	?GetState@CBaseRenderer@@UAGJKPAW4_FilterState@@@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 7 of the class table 0x0129D04C
+00ca6a30	?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 7 of the class table 0x0129D08C
+00ca71e0	??_GCRendererInputPin@@UAEPAXI@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 3 of the class table 0x012BF408
+00ca7310	??1CBaseVideoRenderer@@UAE@XZ	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row
+00ca7340	??_GCBaseRenderer@@UAEPAXI@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 3 of the class table 0x012BF498
+00ca73d0	??_GCBaseVideoRenderer@@UAEPAXI@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 3 of the class table 0x012BF5D8
+00ca7620	?GetClassID@CBaseFilter@@UAGJPAU_GUID@@@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 3 of the class table 0x0129D04C
+00ca77f0	?QueryFilterInfo@CBaseFilter@@UAGJPAU_FilterInfo@@@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 12 of the class table 0x0129D04C
+00ca7a20	??1CEnumPins@@UAE@XZ	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row
+00ca8420	?QueryPinInfo@CBasePin@@UAGJPAU_PinInfo@@@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 8 of the class table 0x012BF760
+00ca8590	?Notify@CBasePin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 3 of the class table 0x012BF748
+00ca8e70	?Notify@CBaseInputPin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 3 of the class table 0x012BF3AC
+00ca8ec0	?GetAllocatorRequirements@CBaseInputPin@@UAGJPAU_AllocatorProperties@@@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 5 of the class table 0x012BF388
+00ca9690	??1CDynamicOutputPin@@UAE@XZ	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row
+00ca9ec0	?GetProperties@CBaseAllocator@@UAGJPAU_AllocatorProperties@@@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 4 of the class table 0x012BF810
+00caa290	?SetProperties@CMemAllocator@@UAGJPAU_AllocatorProperties@@0@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 3 of the class table 0x012BF810
+00caa410	??1CMemAllocator@@UAE@XZ	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row
+00caaac0	??1CBaseFilter@@UAE@XZ	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row
+00caaf90	??_GCEnumPins@@UAEPAXI@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 7 of the class table 0x012BF69C
+00cab750	??_GCDynamicOutputPin@@UAEPAXI@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 3 of the class table 0x012BF7A8
+00cabc60	??_GCMemAllocator@@UAEPAXI@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 3 of the class table 0x012BF83C
+00cabe00	??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row
+00cac260	??0CBaseInputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row
+00ca48a0	??0CAutoLock@@QAE@PAVCCritSec@@@Z	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row
+00a3bd00	?QueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 0 of the class table 0x0129D04C
+00ca6170	?QueryInterface@CBaseInputPin@@W3AGJABU_GUID@@PAPAX@Z	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row
+00ca6180	?AddRef@CBaseInputPin@@W3AGKXZ	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row
+00ca6190	?Release@CBaseInputPin@@W3AGKXZ	DirectShow BaseClasses (dxsdk-sum2004); vendor-proof line of the row
+00caa720	?QueryInterface@CDynamicOutputPin@@W3AGJABU_GUID@@PAPAX@Z	DirectShow BaseClasses (dxsdk-sum2004); slot 0 of the class table 0x012BF748
+00caa730	?AddRef@CDynamicOutputPin@@W3AGKXZ	DirectShow BaseClasses (dxsdk-sum2004); slot 1 of the class table 0x012BF748
+00caa740	?Release@CDynamicOutputPin@@W3AGKXZ	DirectShow BaseClasses (dxsdk-sum2004); slot 2 of the class table 0x012BF748
+00caa770	?Release@CDynamicOutputPin@@WJE@AGKXZ	DirectShow BaseClasses (dxsdk-sum2004); slot 2 of the class table 0x012BF738

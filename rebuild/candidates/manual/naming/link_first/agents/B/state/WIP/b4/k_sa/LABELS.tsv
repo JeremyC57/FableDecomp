@@ -1,0 +1,16 @@
+address	name	evidence
+00c6ac50	CSalBaseReverb::~CSalBaseReverb	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj; no PDB name
+00c6ac10	CSalReverb::IsSoftware	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj, same body, slot 3 of 0x012B95A8, 0x012B95C4, 0x012BEDF4; no PDB name
+00c540e0	CSalReverb::AddSwInput	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj, same body, slot 4 of 0x012B95A8, 0x012B95C4, 0x012B89C8, 0x012BEDF4; no PDB name
+00c71710	CSalOpenALReverb::CSalOpenALReverb	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj; no PDB name
+00c71730	CSalOpenALReverb::Create	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj, same body, slot 1 of 0x012BEDF4; no PDB name
+00c71740	CSalOpenALReverb::Process	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj, same body, slot 6 of 0x012BEDF4; no PDB name
+00c71750	CSalOpenALReverb::GetFrame	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj, last slot of the class table by position; the SDK 2.10 body differs (no clamp); no PDB name
+00c71820	CSalOpenALReverb::Release	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj, same body, slot 2 of 0x012BEDF4; no PDB name
+00c71cd0	CSalOpenALReverb::`scalar deleting destructor'	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj, equal bytes; no PDB name
+00c71cf0	CSalOpenALReverb::~CSalOpenALReverb	destructor that stores the vftable 0x012BEDF4 of the SDK class CSalOpenALReverb; the SDK library has no such symbol (its destructor is implicit); no PDB name
+00c6ad70	CSalBaseReverb::CSalBaseReverb	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol; no PDB name
+00c6ad90	CSalBaseReverb::`scalar deleting destructor'	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol, slot 0 of 0x012B95C4; no PDB name
+00c6abf0	CSalReverb::Create	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol, slot 1 of 0x012B95A8, 0x012B95C4; no PDB name
+00c6ac00	CSalReverb::Release	name of the derived class's override in the same slot (slot 2 of 0x012B95C4 against slot 2 of 0x012B89C8, 0x00C54170); the SDK has no body for the base class; no PDB name
+00c540f0	CSalBaseReverb::GetFrame	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol, slot 7 of 0x012B95C4, 0x012B89C8; no PDB name

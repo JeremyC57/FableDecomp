@@ -1,0 +1,7 @@
+??_7CDspGain@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CReverbDelay@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CReverbPreDelay@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CReverbProcessor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CSoundFormatBase@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CVtable_012b9584@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

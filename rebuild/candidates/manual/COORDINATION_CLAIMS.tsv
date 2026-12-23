@@ -2870,3 +2870,20 @@ date	account	item	kind	status	note
 2026-12-22	B	00ca7210	naming	claimed	B_DSHOW_2: owner of the copy in 00ca48a0, self line only
 2026-12-22	B	00721240	naming	claimed	B_REFPAIRS_1: holds a differing copy of 005b26e9
 2026-12-22	B	00bfb590	naming	claimed	B_DELDTOR_4: differing copy of 00bfbd80 before its home
+2026-12-23	B	009e5120,009e6fa0	naming	claimed	B_CALLTARGETS_1: calls 009e6530 FastCompare under a wrong name
+2026-12-23	B	009e51c0	naming	claimed	B_CALLTARGETS_1: calls FastCompare 009e6530 under a wrong name
+2026-12-23	B	009e67c0,009e6c20,009e6c80,009e6db0,009e7b40,009e7d30,00a6efd0,00a6f0f0,00a6f1d0,00a6f290,00a6f2f0,00a6f5b0,00a6f610,00a6f690,00a6f6f0,00a6fa20,00a6fb40,00a70f40,00a72300,00a72380,00a72fa0,00a730e0,00cb7d60,00cb8960,00cba190,00cba1f0,00cba620,00cba9b0,00cbac70,00cbb860,00cbc3c0,00cbd0f0,00cbdad0	naming	claimed	B_FASTCOMPARE_1: sort and search functions of symbol, mesh and script maps call FastCompare 009e6530 under a wrong name
+2026-12-23	B	0053c9bc,006153c0,0090b7d0,00936910,009c6730,009c67d0,00a16cb0,01228e44,005fbd90,00936c70,0090aa40,009c6de0,00a175a0,00456dc0,00558b30,006fe780,004792cf,00729a00,007e7030,006866f0,0065b598,01229260,008faa80	naming	claimed	B_SH_LISTBASE_2: list base destructors and their callers
+2026-12-23	B	0064dd9a	naming	claimed	B_TREE_BOUNDS_1: calls its own differing copy of 004a93c0
+2026-12-23	B	0065f1fa,0065f300,00660611,005bb5ae,005f8908	naming	claimed	B_SH_LISTBASE_2: list base destructors
+2026-12-23	B	004545ca,00456389,0045bbb7,0046117a,0046324a,00471df4,004940e3,004e3088,004e60ca,004e70c1,004e740f,004f962f,00454467,0045baaa,00461017,00471cc5,004e2f56,004e5f70,004e6f74,004e72c8	naming	claimed	B_VECCLEAR_3: vector _M_clear homes and their assignments
+2026-12-23	B	004e711e,004e6f0b,00460a61,00471a77,004e2ecf,004e5f51	naming	claimed	B_VECCLEAR_3: callers of the renamed assignments
+2026-12-23	B	rebuild/include/engine/CExplosionDef.h	naming	claimed	B_VECCLEAR_3: add-only opt-in FABLE_RETAIL_CEXPLOSIONDEF_ASSIGN_DECL
+2026-12-23	B	rebuild/include/engine/CTCHeroMorph.h	naming	claimed	B_VECCLEAR_3: add-only opt-in FABLE_RETAIL_CHEROMORPHDEF_ASSIGN_DECL
+2026-12-23	B	rebuild/include/engine/CSkeletalMorphs.h	naming	claimed	B_VECCLEAR_3: add-only opt-in FABLE_RETAIL_CHEROMORPHDEF_ASSIGN_DECL
+2026-12-23	B	rebuild/include/engine/COpinionDeedReactionDef.h	naming	claimed	B_VECCLEAR_3: add-only opt-in FABLE_RETAIL_COPINIONDEEDREACTIONDEF_COPY_DECLS
+2026-12-23	B	005f8197,00a17570	naming	claimed	B_SH_LISTBASE_2: homes that two of its rows call
+2026-12-23	B	00ca48c0,00ca98e0,01216d00	naming	claimed	B_DSHOW_2: ~CAutoLock and its binders
+2026-12-23	B	00bdf6d0	naming	claimed	released by A on 2026-12-23 (off GEN5): slot 4 of 0x012A7DB0 takes the header name, for the CLocalDetailPrimitive destructor kit
+2026-12-23	B	00bdfd60	naming	claimed	B_LOCALDETAIL_DTOR: slot 0 of 0x012A7E04
+2026-12-23	B	006fa4e0	naming	claimed	B_FASTCOMPARE_1: its copy of LowerBound 009e6910 compares by text and stands first

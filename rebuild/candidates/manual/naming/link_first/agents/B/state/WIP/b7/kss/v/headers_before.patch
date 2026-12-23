@@ -1,0 +1,82 @@
+--- a/rebuild/include/engine/CTCInventoryExperience.h
++++ b/rebuild/include/engine/CTCInventoryExperience.h
+@@ -161,6 +161,10 @@
+     void InitialiseExperienceSpendValues();                                         // 0x005724CD
+     void ResetExperienceSpendValues();                                              // 0x0056F03D
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_ONITEMSELECTED
++    // Opt-in (row 0x0057A253): FableWin.pdb ?OnItemSelected@CTCInventoryExperience@@UAEXJAA_N@Z, the slot-33 override. Declaration only.
++    virtual void OnItemSelected(long itemDefIndex, bool& handled);                  // 0x0057A253 slot 33
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_GLOBALUPDATE
+     // Opt-in (agent DEF35, 2026-12-07, row 0x0056FC5D): Ego_r.pdb / FableWin.pdb ?GlobalUpdate@CTCInventoryExperience@@UAEX_N@Z, the
+     // CTCBase slot-26 override (public virtual, out of line at 0x0056FC5D). Declaration only.
+--- a/rebuild/include/engine/CTCInventoryMap.h
++++ b/rebuild/include/engine/CTCInventoryMap.h
+@@ -94,6 +94,10 @@
+   CUIRegionInfo():Region(0),Shops(0),BarberShops(0),TitleShops(0),TatooShops(0),ShopsForSale(0),HousesForSale(0),ShopsOwned(0),HousesOwned(0),Taverns(0){}
+ #endif
+  };
++#ifdef FABLE_RETAIL_CTCINVENTORYMAP_ONITEMSELECTED
++ // Opt-in (row 0x00619F30): FableWin.pdb ?OnItemSelected@CTCInventoryMap@@UAEXJAA_N@Z, the slot-33 override. Declaration only.
++ virtual void OnItemSelected(long itemDefIndex, bool& handled);       // 0x00619F30 slot 33
++#endif
+ protected:
+  virtual void OnSerialise(CPersistContext&,bool);
+ #ifdef FABLE_RETAIL_CTCINVENTORYMAP_OPEN_PASS33
+--- a/rebuild/include/engine/CQ_MinionCampScript.h
++++ b/rebuild/include/engine/CQ_MinionCampScript.h
+@@ -127,6 +127,18 @@
+ #endif
+     class CMCSpawnPoint;                                                 // Alloc 0x00D9ED50
+     class CMCMinion;                                                     // Alloc 0x00D9F0B0
++#ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_MINION
++    // Opt-in (row 0x00D9F1A0): the minion's entity script with its Ego_r.pdb spelling CMC_Minion (the forward declaration above drops the
++    // underscore); its slot 5 ?OnPredicateFail@CMC_Minion@CQ_MinionCampScript@NScript@@EAEXXZ calls the owner. No layout change of the owner.
++    void OnMinionKilled();                                               // 0x00D9F1B0
++    class CMC_Minion : public CEntityScriptBase {
++    protected:
++        CQ_MinionCampScript*    ParentClass;                             // +0x14
++        CQ_SunnyvaleMasterData* PMasterData;                             // +0x18
++    private:
++        virtual void OnPredicateFail();                                  // 0x00D9F1A0
++    };
++#endif
+     class CFadeinSummoner;                                               // Alloc 0x00D9F5B0
+ #ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_ALLOC_DECLS
+     // Opt-in (agent BEH, 2026-12-06, row 0x00DA2F40 NScript::CQ_MinionCampScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+--- a/rebuild/include/engine/CPersonalScript_GlobalThingsScript.h
++++ b/rebuild/include/engine/CPersonalScript_GlobalThingsScript.h
+@@ -117,6 +117,11 @@
+         virtual CScriptBase* GetParentScript() const;
+     private:
+         virtual void Main();
++#ifdef FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_OVERRIDES
++        // Opt-in (row 0x00CDFEB0, vtable 0x012C3434): slot 2 0x00CDFF30 ?Init@..@@EAEXXZ, slot 5 0x00CDFF50 ?OnPredicateFail@..@@EAEXXZ. Declarations only.
++        virtual void Init();
++        virtual void OnPredicateFail();
++#endif
+     protected:
+         NScript::CPersonalScript_GlobalThingsScript & ParentClass;
+     protected:
+--- a/rebuild/include/engine/CV_TravellingHeroesScript.h
++++ b/rebuild/include/engine/CV_TravellingHeroesScript.h
+@@ -63,9 +63,18 @@
+     class CTH_SnowTroll : public CEntityScriptBase {
+     public:
+         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_TravellingHeroesScript&, CScriptDataBase*, const CScriptThing&);
++#ifdef FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_SNOWTROLL_CTOR
++        // Opt-in (row 0x00EE02C0): ??0CTH_SnowTroll@CV_TravellingHeroesScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z (both PDBs).
++        CTH_SnowTroll(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
++#endif
+         virtual CScriptBase* GetParentScript() const;
+     private:
+         virtual void Main();
++#ifdef FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_SNOWTROLL_CTOR
++        // The overrides of vtable 0x012F42B0: slot 2 0x00EE0340 ?Init@..@@EAEXXZ, slot 5 0x00EE0350 ?OnPredicateFail@..@@EAEXXZ. Declarations only.
++        virtual void Init();
++        virtual void OnPredicateFail();
++#endif
+     protected:
+         NScript::CV_TravellingHeroesScript & ParentClass;
+     protected:

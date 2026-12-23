@@ -1,0 +1,18 @@
+== FloatReverbEngine.obj
+  ??0CReverbConstants@@QAE@XZ                                    37   
+  short ??1CReverbConstants@@UAE@XZ 7
+  ??_GCReverbConstants@@UAEPAXI@Z                                31  00c73e70[??_GIAudioStream@@UAEPAXI@Z] 
+  ??0CHLRvbParams@@QAE@XZ                                       175   
+  short ?GetDecayTime@CHLRvbParams@@QBEMXZ 4
+  ?Close@CFloatReverbEngine@@QAEXXZ                              11   
+  ??0CFloatReverbConstants@@QAE@XZ                               37  00c69840[-] 
+  short ??1CFloatReverbConstants@@UAE@XZ 7
+  ??_GCFloatReverbConstants@@UAEPAXI@Z                           31  00c73e70[??_GIAudioStream@@UAEPAXI@Z] 
+  ??1CFloatReverbEngine@@QAE@XZ                                  37   
+  ?Commit@CFloatReverbEngine@@QAEXPAVCHLRvbParams@@_N@Z          92  00c6aef0[?Commit@CFloatReverbEngine@@QAEXPAVCHLRvbParams@@_N@Z] 
+  ?Process@CFloatReverbEngine@@QAE_NPAX_NPAPAXI@Z               100  00c6af50[UpdateProgress] 
+  ??0CFloatReverbEngine@@QAE@XZ                                  99   
+  ?Create@CFloatReverbEngine@@QAE_NPAVCReverbConstants@@@Z      490  00c6b050[?Create@CFloatReverbEngine@@QAE_NPAVCReverbConstants@@@Z] 
+== FloatReverbParameterTranslator.obj
+  short ?SetGain@CFloatFilterParams@@QAEXM@Z 9
+  _expf                                                          27   

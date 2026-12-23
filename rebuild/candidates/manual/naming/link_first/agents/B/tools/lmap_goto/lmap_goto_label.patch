@@ -1,0 +1,155 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh	2026-12-23 00:32:01.173748117 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh	2026-12-23 00:32:01.454025272 +0000
+@@ -556,13 +556,13 @@
+   { grep -vP "^($(cut -f1 $NR/LEAFEQ.tsv 2>/dev/null | grep -P '^[0-9a-f]{8}$' | sort -u | paste -sd'|' | grep . || echo NONE))\t" $L/own_new/plan.tsv || true; } > $L/own_new/pre.tsv; ccpre $L/own_new/pre.tsv $L/own_new
+   while IFS=$'\t' read a src fl; do grep -qP "^$a\t" $NR/LEAFEQ.tsv 2>/dev/null && continue   # (n03+) a LEAFEQ.tsv owner is proven by 7d instead
+     [ -f $L/own_new/$a.obj ] || python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_new/$a.obj $fl > $L/own_new/$a.log 2>&1 || stop "new owner $a does not compile"
+-    # (tools02) the kit's `$L` lines are dropped and the compiler-local label map is regenerated from the two objects (same section and
++    # (tools02) the kit's `$L` lines (and `$T`, and `$name$123` of a goto label) are dropped and the compiler-local label map is regenerated from the two objects (same section and
+     # value, storage class 3): numbers pinned when the kit was built go stale when an included header lands first (n10)
+-    awk -F'\t' -v a=$a '(NR==1 || $3=="" || $3""==a"") && $1 !~ /^\$[LT]/' $NR/RENAME.tsv > $L/own_new/RENAME_$a.tsv
++    awk -F'\t' -v a=$a '(NR==1 || $3=="" || $3""==a"") && $1 !~ /^\$([LT]|[A-Za-z_][A-Za-z0-9_]*\$[0-9]+$)/' $NR/RENAME.tsv > $L/own_new/RENAME_$a.tsv
+     # (2026-12-22, NE2_STREAMER_1) the same for `$T` labels (EH tables): --tables
+     python3 $KT/lmap.py --tables $L/own_head/$a.obj $L/own_new/$a.obj $L/own_new/RENAME_$a.tsv | awk -F'\t' -v a=$a '{print $1"\t"$2"\t"a"\tcompiler-local label (regenerated at landing)"}' > $L/own_new/LMAP_$a.tsv || stop "lmap $a"
+-    cat $L/own_new/LMAP_$a.tsv >> $L/own_new/RENAME_$a.tsv; nl=$(grep -c . $L/own_new/LMAP_$a.tsv); kl=$(awk -F'\t' -v a=$a '($3=="" || $3""==a"") && $1 ~ /^\$[LT]/' $NR/RENAME.tsv | grep -c .)
+-    [ "$nl$kl" = 00 ] || echo "  $a: \$L / \$T label lines: kit $kl, regenerated $nl"
++    cat $L/own_new/LMAP_$a.tsv >> $L/own_new/RENAME_$a.tsv; nl=$(grep -c . $L/own_new/LMAP_$a.tsv); kl=$(awk -F'\t' -v a=$a '($3=="" || $3""==a"") && $1 ~ /^\$([LT]|[A-Za-z_][A-Za-z0-9_]*\$[0-9]+$)/' $NR/RENAME.tsv | grep -c .)
++    [ "$nl$kl" = 00 ] || echo "  $a: \$L / \$T / goto label lines: kit $kl, regenerated $nl"
+     python3 $OBJEQ $L/own_head/$a.obj $L/own_new/$a.obj $L/own_new/RENAME_$a.tsv > $L/OBJEQ_$a.txt 2>&1 || { cat $L/OBJEQ_$a.txt; stop "objeq_rename $a"; }
+     echo "rename equality $a: $(tail -1 $L/OBJEQ_$a.txt)"; done < $L/own_new/plan.tsv; rm -rf $L/own_new; fi
+ step 7d
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/lmap.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/lmap.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/lmap.py	2026-12-23 00:32:01.173876569 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/lmap.py	2026-12-23 00:32:01.453927090 +0000
+@@ -10,8 +10,13 @@
+ new object's; before this the HEAD key named the old leaf and no label of a renamed leaf was mapped (0x00548790).
+ (2026-12-22, NE2_STREAMER_1) --tables also maps the `$T` labels (EH tables in .xdata$x), which a changed header renumbers with the `$L` ones
+ (0x00C491E0: all by 218). A `$T` place is (section key, section name, value). land_check step 7c uses it; objeq_rename then proves each
+-label's place, the section bytes and every relocation, so a wrong pair stops there."""
+-import sys, os, struct
++label's place, the section bytes and every relocation, so a wrong pair stops there.
++(B, 2026-12-23) A `goto` label of the source stands as `$<identifier>$<number>` and is renumbered the same way (0x00689DF0: `$notRedefined$4401`,
++then 4410). It is mapped by its place like a `$L` label, and only to a label with the same identifier. Only a plain static symbol (storage class 3,
++type 0) in a code section counts: an external, a static function or a datum with such a name is a real symbol and is never mapped. Two labels with
++one identifier at one place are left out."""
++import sys, os, re, struct
++GOTO = re.compile(r'\$([A-Za-z_]\w*)\$\d+')   # `$name$123`; `$L123`, `$T123` and `$SG123` have one dollar sign
+ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # coordinator/objeq_rename.py (shared kit tools)
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # a kit's own tools/ copy
+ from objeq_rename import coff
+@@ -26,11 +31,11 @@
+         i += 1 + naux
+     return a
+ def rename_map(p):
+-    # old -> new of a rename map file; `$L` lines (compiler-local labels) and the header are not leaf renames
++    # old -> new of a rename map file; `$L` lines (compiler-local labels), `$name$123` lines (goto labels) and the header are not leaf renames
+     m = {}
+     for l in open(p, encoding='utf-8', errors='replace').read().splitlines():
+         q = l.split('\t')
+-        if len(q) < 2 or not q[0] or not q[1] or q[0] == 'old' or q[0].startswith(('$L', '$T')): continue
++        if len(q) < 2 or not q[0] or not q[1] or q[0] == 'old' or q[0].startswith(('$L', '$T')) or GOTO.fullmatch(q[0]): continue
+         m.setdefault(q[0], q[1])
+     return m
+ def labs(p, ren=None, tables=False):
+@@ -41,10 +46,17 @@
+         seen = set()
+         while k in a and k not in leaf and k not in seen: seen.add(k); k = a[k]
+         return ('leaf', ren.get(leaf[k], leaf[k])) if k in leaf else ('index', k)
+-    d = {}
++    d, twice = {}, set()
+     for s in syms.values():
+-        if s['name'].startswith('$L') and s['cls'] == 3: d[(key(s['sec']), s['value'])] = s['name']
++        g = GOTO.fullmatch(s['name'])
++        if g:
++            if s['cls'] == 3 and s['typ'] == 0 and s['sec'] > 0 and secs[s['sec'] - 1]['ch'] & 0x20:   # IMAGE_SCN_CNT_CODE
++                k = (key(s['sec']), 'goto ' + g[1], s['value'])
++                if k in d: twice.add(k)
++                d[k] = s['name']
++        elif s['name'].startswith('$L') and s['cls'] == 3: d[(key(s['sec']), s['value'])] = s['name']
+         elif tables and s['name'].startswith('$T') and s['cls'] == 3 and s['sec'] > 0: d[(key(s['sec']), secs[s['sec'] - 1]['name'], s['value'])] = s['name']
++    for k in twice: del d[k]
+     return d
+ def lmap(head, new, mapfile=None, tables=False):
+     """[(head label, new label)] for labels at the same (leaf key, value) whose names differ; HEAD leaf keys read through mapfile"""
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_lmap_goto.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_lmap_goto.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_lmap_goto.py	1970-01-01 00:00:00.000000000 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_lmap_goto.py	2026-12-23 00:32:01.459508334 +0000
+@@ -0,0 +1,77 @@
++#!/usr/bin/env python3
++"""test_lmap_goto.py: kit/lmap.py maps a goto label `$<identifier>$<number>` by its place, with the identifier equal on both sides (0x00689DF0).
++Each case builds two small COFF objects, maps them with lmap.py and compares the leaf with leafeq.py, as land_check step 7d does.
++Synthetic objects; no compiler. Run: python3 test_lmap_goto.py [-v]"""
++import atexit, os, shutil, struct, subprocess, sys, tempfile, unittest
++HERE = os.path.dirname(os.path.abspath(__file__))
++KT = os.environ.get('LMAP_KIT') or next(d for d in (os.path.join(os.path.dirname(HERE), 'coordinator', 'kit'), HERE) if os.path.exists(os.path.join(d, 'lmap.py')))
++LQ = os.environ.get('LEAFEQ') or os.path.join(KT, 'leafeq.py')
++sys.dont_write_bytecode = True; sys.path.insert(0, KT)
++if os.environ.get('LMAP_COORD'): sys.path.insert(0, os.environ['LMAP_COORD'])
++import lmap as LM   # noqa: E402
++TMP = tempfile.mkdtemp(prefix='lmap_goto_test_'); atexit.register(shutil.rmtree, TMP, True)
++F, CODE, DATA = '?ProcessInput@CInput@@QAEXH@Z', 0x60501020, 0xC0301040
++
++def obj(name, labels, target, ch=CODE):
++    """one object: section 1 `.text` holds the leaf F (32 bytes, one DIR32 relocation at +4 to `target`); section 2 has the characteristics
++    `ch`. labels = [(name, value, section, storage class, type)]"""
++    syms, strtab, index = [], bytearray(b'\0\0\0\0'), {}
++    def nm(s):
++        b = s.encode('latin1')
++        if len(b) <= 8: return b.ljust(8, b'\0')
++        o = len(strtab); strtab.extend(b + b'\0'); return b'\0\0\0\0' + struct.pack('<I', o)
++    def add(s, v, sec, typ, cls, aux=b''): index[s] = sum(len(x) // 18 for x in syms); syms.append(nm(s) + struct.pack('<IhHBB', v, sec, typ, cls, len(aux) // 18) + aux)
++    for i in (1, 2): add('.sec%d' % i, 0, i, 0, 3, struct.pack('<IHHIHBB', 32, 0, 0, 0, 0, 2, 0).ljust(18, b'\0'))
++    add(F, 0, 1, 0x20, 2)
++    for l in labels: add(l[0], l[1], l[2], l[4], l[3])
++    raw, hs = b'\x90' * 32, 20 + 80; rel = struct.pack('<IIH', 4, index[target], 6); psym = hs + 64 + len(rel)
++    sec = lambda n, r, rp, nr, c: n.ljust(8, b'\0') + struct.pack('<IIIIIIHHI', 0, 0, 32, r, rp, 0, nr, 0, c)
++    strtab[0:4] = struct.pack('<I', len(strtab)); p = os.path.join(TMP, name)
++    open(p, 'wb').write(struct.pack('<HHIIIHH', 0x14c, 2, 0, psym, sum(len(s) // 18 for s in syms), 0, 0) + sec(b'.text', hs, hs + 64, 1, CODE)
++                        + sec(b'.two', hs + 32, 0, 0, ch) + raw + raw + rel + b''.join(syms) + bytes(strtab))
++    return p
++
++def lab(name, value=0x10, sec=1, cls=3, typ=0): return (name, value, sec, cls, typ)
++
++class Goto(unittest.TestCase):
++    def check(self, head, new, pairs, passes, ch=CODE):
++        """head / new: lists of labels, the first is the relocation's target"""
++        i = self.id().rsplit('.', 1)[1]; h, n = obj(i + 'h.obj', head, head[0][0], ch), obj(i + 'n.obj', new, new[0][0], ch)
++        self.assertEqual(sorted(LM.lmap(h, n)), sorted(pairs))
++        m = os.path.join(TMP, i + '.map'); open(m, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % p for p in pairs))
++        r = subprocess.run([sys.executable, LQ, h, n, F, F, m], capture_output=True, text=True)
++        self.assertEqual('LEAFEQ PASS' in r.stdout.strip().splitlines()[-1], passes, r.stdout + r.stderr); self.assertEqual(r.returncode == 0, passes)
++    def test_number_differs(self):
++        self.check([lab('$again$41')], [lab('$again$50')], [('$again$41', '$again$50')], True)
++    def test_number_equal(self):
++        self.check([lab('$again$41')], [lab('$again$41')], [], True)
++    def test_identifier_differs(self):
++        self.check([lab('$again$41')], [lab('$done$50')], [], False)
++    def test_place_differs(self):
++        self.check([lab('$again$41', 0x10)], [lab('$again$50', 0x14)], [], False)
++    def test_two_labels_change_places(self):
++        self.check([lab('$a$1', 0x10), lab('$b$2', 0x14)], [lab('$b$3', 0x10), lab('$a$4', 0x14)], [], False)
++    def test_beside_an_l_label_at_one_place(self):
++        self.check([lab('$again$41'), lab('$L7')], [lab('$again$50'), lab('$L9')], [('$L7', '$L9'), ('$again$41', '$again$50')], True)
++    def test_l_target_never_becomes_a_goto_label(self):
++        self.check([lab('$L7')], [lab('$Lost$9')], [], False)
++    def test_identifier_that_starts_with_l(self):   # `$Lost$5` starts with `$L`, but the identifier has to stay equal
++        self.check([lab('$Lost$5')], [lab('$Last$6')], [], False)
++        self.check([lab('$Lost$5')], [lab('$Lost$6')], [('$Lost$5', '$Lost$6')], True)
++    def test_external_symbol(self):
++        self.check([lab('$again$41', cls=2)], [lab('$again$50', cls=2)], [], False)
++    def test_static_function(self):
++        self.check([lab('$again$41', typ=0x20)], [lab('$again$50', typ=0x20)], [], False)
++    def test_static_datum(self):
++        self.check([lab('$again$41', sec=2)], [lab('$again$50', sec=2)], [], False, DATA)
++    def test_undefined_symbol(self):
++        self.check([lab('$again$41', 0, 0, 2)], [lab('$again$50', 0, 0, 2)], [], False)
++    def test_string_literal(self):
++        self.check([lab('$SG41', sec=2)], [lab('$SG50', sec=2)], [], False, DATA)
++    def test_one_identifier_twice_at_one_place(self):
++        self.check([lab('$again$41'), lab('$again$42')], [lab('$again$50'), lab('$again$51')], [], False)
++    def test_map_reader_skips_goto_lines(self):
++        m = os.path.join(TMP, 'r.map'); open(m, 'w').write('old\tnew\n$again$41\t$again$50\n$L1\t$L2\n%s\t?G@@YAXXZ\n' % F); self.assertEqual(LM.rename_map(m), {F: '?G@@YAXXZ'})
++
++if __name__ == '__main__':
++    unittest.main()

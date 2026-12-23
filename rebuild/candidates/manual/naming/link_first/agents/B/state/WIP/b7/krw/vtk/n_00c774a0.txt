@@ -1,0 +1,5 @@
+00c774a0.obj ??_7CReverbDspEngine@@6B@ retail 012bf0c8 slots 5 OK notes 0
+  BINDING_BY_KIT 012bf0c8: HEAD binds no such name; HEAD's names of this address: ??_7CVtable_012bf0c8@@6B@
+  BOUND 012bf0c8 from the landed bindings; stored by the instruction at 00c7745c, 00c775a8
+  0 OK 00c77650 ??_ECReverbDspEngine@@UAEPAXI@Z ??_G by name
+GATE2 OK

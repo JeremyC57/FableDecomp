@@ -1,0 +1,14 @@
+--- wt2/rebuild/include/engine/CFloatReverbDspEngine.h	2026-12-22 05:00:35.013173706 +0000
++++ hw/rebuild/include/engine/CFloatReverbDspEngine.h	2026-12-22 22:28:47.306201177 +0000
+@@ -14,6 +14,11 @@
+ #include "engine/CReverbDspEngine.h"
+ class CFloatReverbDspEngine : public CReverbDspEngine {
+ public:
++#ifdef FABLE_RETAIL_CFLOATREVERBDSPENGINE_CTOR
++ // Retail opt-in: SDK 2.10 members of FloatReverbDspEngine.obj, constructor 0x00C6A650 and Destroy 0x00C6A3D0.
++ CFloatReverbDspEngine();
++ void Destroy();
++#endif
+  virtual ~CFloatReverbDspEngine();
+  bool Create(CFloatReverbConstants *);
+  virtual void Clear();

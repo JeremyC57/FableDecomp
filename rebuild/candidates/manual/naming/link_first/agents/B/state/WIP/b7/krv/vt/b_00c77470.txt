@@ -1,0 +1,2 @@
+
+VTBETTER 00c77470 tables compared: HEAD 1 of 1, now 1 of 1; cured or new 0, gone 0, stopping 0

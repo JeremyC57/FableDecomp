@@ -1,0 +1,619 @@
+diff --git a/rebuild/include/engine/CSalOpenALReverb.h b/rebuild/include/engine/CSalOpenALReverb.h
+index 5d7b3c0508..0baf04711d 100644
+--- a/rebuild/include/engine/CSalOpenALReverb.h
++++ b/rebuild/include/engine/CSalOpenALReverb.h
+@@ -6,7 +6,11 @@ class CSalPlatform;
+ // Retail omits the later SDK's CCodaObject list base on this mix-only hierarchy.
+ class CSalReverb:public CCodaObjectBase {
+ public:
++#ifdef FABLE_RETAIL_CSALREVERB_INLINE_DTOR       // opt-in, row 0x00C6AC50: expanded there, no call and no store of the table 0x012B95A8
++ virtual ~CSalReverb() { }
++#else
+  virtual ~CSalReverb();
++#endif
+  virtual int Create(CSalPlatform*);
+  virtual void Release();
+  virtual bool IsSoftware()const;
+@@ -27,6 +31,9 @@ public:
+  void MixSourceMonoFade(const short*,unsigned short,short);
+  void MixSourceDiscreteMultichannel(const short*,unsigned int,unsigned short);
+  void MixSourceDiscreteMultichannelFade(const short*,unsigned int,unsigned short,short);
++#endif
++#ifdef FABLE_RETAIL_CSALBASEREVERB_CTOR         // opt-in, row 0x00C71710: declaration only
++ CSalBaseReverb();                              // 0x00C6AD70
+ #endif
+  virtual ~CSalBaseReverb();
+  virtual void GetFrame(short*);
+@@ -43,6 +50,9 @@ protected:
+ // Layout: native ctor00c71710 adds no data; factory allocates0x220 bytes.
+ class CSalOpenALReverb:public CSalBaseReverb {
+ public:
++#ifdef FABLE_RETAIL_CSALOPENALREVERB_CTOR       // opt-in, row 0x00C71710
++ CSalOpenALReverb();                            // 0x00C71710
++#endif
+  virtual ~CSalOpenALReverb();
+  virtual int Create(CSalPlatform*);
+  virtual void Release();
+diff --git a/rebuild/src/compiled/00/c5/gapscan_sub00c540e0_00c540e0.cpp b/rebuild/src/compiled/00/c5/gapscan_sub00c540e0_00c540e0.cpp
+index 3774c20a9b..cbca537735 100644
+--- a/rebuild/src/compiled/00/c5/gapscan_sub00c540e0_00c540e0.cpp
++++ b/rebuild/src/compiled/00/c5/gapscan_sub00c540e0_00c540e0.cpp
+@@ -1,9 +1,10 @@
+-// Leaf: ?DoNothing_00c540e0@T@@QAEXH@Z
+-// Name: DoNothing_00c540e0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void DoNothing_00c540e0(int a0); };
+-void T::DoNothing_00c540e0(int a0) {}
+\ No newline at end of file
++// CSalReverb::AddSwInput(const int*) -- empty default: no reverb of this build takes a software input
++// Leaf: ?AddSwInput@CSalReverb@@UAEXPBH@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C540E0, 3 bytes (ret 4). Slot 4 of the vftables 0x012B95A8 (CSalReverb), 0x012B95C4 (CSalBaseReverb),
++//   0x012B89C8 (CSalSwReverb) and 0x012BEDF4 (CSalOpenALReverb), inherited in the last three.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj, SalSwReverb.obj and SalOpenALReverb.obj: same body, and all four tables there hold this one name.
++#include "engine/CSalOpenALReverb.h"
++
++void CSalReverb::AddSwInput(const int*)
++{
++}
+diff --git a/rebuild/src/compiled/00/c5/gapscan_sub00c540f0_00c540f0.cpp b/rebuild/src/compiled/00/c5/gapscan_sub00c540f0_00c540f0.cpp
+index 8f3c9f895b..03a712ea06 100644
+--- a/rebuild/src/compiled/00/c5/gapscan_sub00c540f0_00c540f0.cpp
++++ b/rebuild/src/compiled/00/c5/gapscan_sub00c540f0_00c540f0.cpp
+@@ -1,9 +1,9 @@
+-// Leaf: ?DoNothing_00c540f0@T@@QAEXH@Z
+-// Name: DoNothing_00c540f0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void DoNothing_00c540f0(int a0); };
+-void T::DoNothing_00c540f0(int a0) {}
+\ No newline at end of file
++// CSalBaseReverb::GetFrame(short*) -- the base class has no frame to give; CSalOpenALReverb overrides it (0x00C71750)
++// Leaf: ?GetFrame@CSalBaseReverb@@UAEXPAF@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C540F0, 3 bytes (ret 4). Slot 7 of the vftables 0x012B95C4 (CSalBaseReverb) and 0x012B89C8 (CSalSwReverb), inherited in the second.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol, in the last slot of the class's table; CSalSwReverb's table holds it too.
++#include "engine/CSalOpenALReverb.h"
++
++void CSalBaseReverb::GetFrame(short*)
++{
++}
+diff --git a/rebuild/src/compiled/00/c5/global_CreateC3DAnimationUtil00c55f00_00c55f00.cpp b/rebuild/src/compiled/00/c5/global_CreateC3DAnimationUtil00c55f00_00c55f00.cpp
+index 00dc497e60..63b6ea288c 100644
+--- a/rebuild/src/compiled/00/c5/global_CreateC3DAnimationUtil00c55f00_00c55f00.cpp
++++ b/rebuild/src/compiled/00/c5/global_CreateC3DAnimationUtil00c55f00_00c55f00.cpp
+@@ -3,22 +3,14 @@
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C55F00, 89 bytes; EH-framed so that a throwing constructor frees the block.
+ // Name: descriptive, one source (GameCODA SDK 2.10 CODAApi.lib, SalOpenAL.obj ??_7CSalOpenAL@@6B@): slot 6 of the class table 0x012B8C18.
+-// The object's class keeps the constructor's landed name CAudioContextEAX (0x00C71710).
++// The object is a CSalOpenALReverb: its constructor 0x00C71710 stores the class table 0x012BEDF4 (shared header; 0x220 bytes).
+ #define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
+ #define FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS
++#define FABLE_RETAIL_CSALOPENALREVERB_CTOR
+ #include "engine/CSalOpenAL.h"
+-
+-extern "C" void* __cdecl CodaMalloc(unsigned int size);   // 0x00C3C360
+-extern "C" void __cdecl CodaFree(void* p);                // 0x00C3C370
+-class CAudioContextEAX {
+-    unsigned char _body[0x220];
+-public:
+-    static void* __cdecl operator new(unsigned int size) { return CodaMalloc(size); }
+-    static void __cdecl operator delete(void* p) { CodaFree(p); }
+-    CAudioContextEAX();                                   // 0x00C71710
+-};
++#include "engine/CSalOpenALReverb.h"
+ 
+ CSalBaseReverb* CSalOpenAL::CreateReverb()
+ {
+-    return (CSalBaseReverb*)new CAudioContextEAX;
++    return new CSalOpenALReverb;
+ }
+diff --git a/rebuild/src/compiled/00/c5/unattributed_CAIStateGroupBase00c54090_00c54090.cpp b/rebuild/src/compiled/00/c5/unattributed_CAIStateGroupBase00c54090_00c54090.cpp
+index 0bc3e6899b..f9a054502f 100644
+--- a/rebuild/src/compiled/00/c5/unattributed_CAIStateGroupBase00c54090_00c54090.cpp
++++ b/rebuild/src/compiled/00/c5/unattributed_CAIStateGroupBase00c54090_00c54090.cpp
+@@ -1,17 +1,14 @@
+ // CAIStateGroupBase_00c54090::CAIStateGroupBase_00c54090() -- EH-framed constructor: out-of-line base constructor (@ 0x00C6AD70), own vtable, the member at +0x2f8 built out of line (@ 0x00C6AFC0)
+-// Vendor naming V2 (plan phase 1, one address, one name): 0x00C6AD70 ??0CAudioContextBase@@QAE@XZ (was ??0CAIStateGroupRoot_00c54090@@QAE@XZ); 0x00C6AFC0 ??0CSoundOutput00c6afc0@@QAE@XZ (was ??0CAIStateGroupMember_00c54090@@QAE@XZ)
++// Leaf: ??0CAIStateGroupBase_00c54090@@QAE@XZ
++// Vendor naming V2 (plan phase 1, one address, one name): 0x00C6AD70 ??0CSalBaseReverb@@QAE@XZ (GameCODA SDK 2.10; was ??0CAudioContextBase@@QAE@XZ); 0x00C6AFC0 ??0CSoundOutput00c6afc0@@QAE@XZ (was ??0CAIStateGroupMember_00c54090@@QAE@XZ)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C54090, oracle length 77 bytes. Built under /EHsc.
+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; call CBase::CBase ; lea ecx,[esi+2F8h] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset vtable ; call CMember::CMember ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+ // The polymorphic base is constructed out of line on `this` (its destructor is non-trivial: EH
+ // state 0 once it exists), the derived vtable (0x012B89C8) is stored and the member at +0x2f8 is
+ // default-constructed out of line. `this` is kept in the frame for the unwind funclet. The class
+ // comes from the manifest label; the base and member are descriptive.
+-struct CAudioContextBase {                 // out-of-line constructor and destructor
+-    virtual void v00();
+-    unsigned char _body[0x2f4];
+-    CAudioContextBase();                   // 0x00C6AD70
+-    ~CAudioContextBase();
+-};
++#define FABLE_RETAIL_CSALBASEREVERB_CTOR      // 0x00C6AD70, declaration only
++#include "engine/CSalOpenALReverb.h"           // the base class, 0x220 bytes
+ 
+ struct CSoundOutput00c6afc0 {               // +0x2f8
+     unsigned char _body[4];
+@@ -19,7 +16,8 @@ struct CSoundOutput00c6afc0 {               // +0x2f8
+     ~CSoundOutput00c6afc0();
+ };
+ 
+-struct CAIStateGroupBase_00c54090 : CAudioContextBase {   // vtable 0x012B89C8
++struct CAIStateGroupBase_00c54090 : CSalBaseReverb {   // vtable 0x012B89C8
++    unsigned char _body[0x2f8 - 0x220];
+     CSoundOutput00c6afc0 m_member;          // +0x2f8
+     CAIStateGroupBase_00c54090();
+ };
+diff --git a/rebuild/src/compiled/00/c6/CBase_CBase_00c6ac50.cpp b/rebuild/src/compiled/00/c6/CBase_CBase_00c6ac50.cpp
+index 0193c2d991..ad8eba4b68 100644
+--- a/rebuild/src/compiled/00/c6/CBase_CBase_00c6ac50.cpp
++++ b/rebuild/src/compiled/00/c6/CBase_CBase_00c6ac50.cpp
+@@ -1,9 +1,13 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CSalBaseReverb::~CSalBaseReverb() -- empty: only the store of the CCodaObjectBase vftable by the inlined base destructor is left
++// Leaf: ??1CSalBaseReverb@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6AC50, 7 bytes. Called by ~CSalOpenALReverb 0x00C71CF0, by 0x00C54110 and by the deleting destructor 0x00C6AD90.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj (one source, descriptive line). Was the shared stand-in ??1T@@QAE@XZ.
++// Form: written out of line, as it is landed. The bytes do not show whether retail declared the destructor: with nothing called before the inlined base
++//   destructor the store of the class's own table is dead, and the written and the implicit form compile to the same 7 bytes.
++#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
++#define FABLE_RETAIL_CSALREVERB_INLINE_DTOR
++#include "engine/CSalOpenALReverb.h"
++
++CSalBaseReverb::~CSalBaseReverb()
++{
++}
+diff --git a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ad90.cpp b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ad90.cpp
+index 8f903478bc..8e9eff1d53 100644
+--- a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ad90.cpp
++++ b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ad90.cpp
+@@ -1,15 +1,6 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c6ac50(CLandscapeBackgroundPatch* self);
+-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c6ac50(self);
+-    if (flags & 1)
+-        CodaFree(self);
+-    return self;
+-}
+\ No newline at end of file
++// CSalBaseReverb::`scalar deleting destructor'(unsigned int) -- ~CSalBaseReverb 0x00C6AC50, then the GameCODA free hook 0x00C3C370 when bit 0 of the flags is set; returns this
++// Leaf: ??_GCSalBaseReverb@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6AD90, thiscall, `ret 4`; slot 0 of the vftable 0x012B95C4.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol, in slot 0 of the class's table.
++// TU: VC7.1 emits it beside the vftable, in the unit of the constructor, included below with no code of its own (Option S, the landed form of 0x00C3CB00).
++#include "../src/compiled/00/c6/CSimpleMemoryPool_SetCapacity_00c6ad70.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CSimpleMemoryPool_SetCapacity_00c6ad70.cpp b/rebuild/src/compiled/00/c6/CSimpleMemoryPool_SetCapacity_00c6ad70.cpp
+index b7b5077f84..882b3a306a 100644
+--- a/rebuild/src/compiled/00/c6/CSimpleMemoryPool_SetCapacity_00c6ad70.cpp
++++ b/rebuild/src/compiled/00/c6/CSimpleMemoryPool_SetCapacity_00c6ad70.cpp
+@@ -1,14 +1,13 @@
+-class CSimpleMemoryPool { public:
+-// Leaf: SetCapacity
+-    void* vtbl;
+-    char pad[0x21c - 4];
+-    unsigned long capacity;
+-};
++// CSalBaseReverb::CSalBaseReverb() -- stores the class's vftable 0x012B95C4 and points the mix pointer (+0x21C) at the first 16-byte boundary of the mix block inside the object
++// Leaf: ??0CSalBaseReverb@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6AD70, 21 bytes, thiscall, returns `this`: lea ecx,[eax+1Bh] ; and ecx,-16.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol (one source, descriptive line); was SetCapacity of a made-up CSimpleMemoryPool.
++// Identity: the constructors of CSalOpenALReverb 0x00C71710 and CSalSwReverb 0x00C54090 call it first; ~CSalBaseReverb is 0x00C6AC50.
++// TU: VC7.1 emits the vftable and the deleting destructor 0x00C6AD90 here (Option S: the row 0x00C6AD90 includes this source).
++#define FABLE_RETAIL_CSALBASEREVERB_CTOR
++#include "engine/CSalOpenALReverb.h"
+ 
+-extern void* const CSimpleMemoryPool_vtbl;
+-
+-CSimpleMemoryPool* __fastcall SetCapacity(CSimpleMemoryPool* self) {
+-    self->vtbl = (void*)&CSimpleMemoryPool_vtbl;
+-    self->capacity = (((unsigned long)self) + 0x1b) & 0xfffffff0;
+-    return self;
+-}
+\ No newline at end of file
++CSalBaseReverb::CSalBaseReverb()
++{
++    m_pMixBuffer = (int*)(((unsigned long)&Opaque008[4] + 15) & ~15);      // the mix block starts at +0x0C
++}
+diff --git a/rebuild/src/compiled/00/c6/gapscan_sub00c6ac00_00c6ac00.cpp b/rebuild/src/compiled/00/c6/gapscan_sub00c6ac00_00c6ac00.cpp
+index ba1ab6947a..12d925bae3 100644
+--- a/rebuild/src/compiled/00/c6/gapscan_sub00c6ac00_00c6ac00.cpp
++++ b/rebuild/src/compiled/00/c6/gapscan_sub00c6ac00_00c6ac00.cpp
+@@ -1,9 +1,10 @@
+-// Leaf: ?DoNothing_00c6ac00@T@@QAEXXZ
+-// Name: DoNothing_00c6ac00 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void DoNothing_00c6ac00(); };
+-void T::DoNothing_00c6ac00() {}
+\ No newline at end of file
++// CSalReverb::Release() -- nothing to release in the base class
++// Leaf: ?Release@CSalReverb@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6AC00, 1 byte (ret). Slot 2 of the vftables 0x012B95A8 (CSalReverb) and 0x012B95C4 (CSalBaseReverb), inherited in the second.
++// Name: that of the derived classes' overrides in the same slot: slot 2 of 0x012B95C4 against slot 2 of 0x012B89C8 (0x00C54170 CSalSwReverb::Release)
++//   and of 0x012BEDF4 (0x00C71820 CSalOpenALReverb::Release). The GameCODA 2.10 SDK has no body for the base class: there the slot is pure in both base tables.
++#include "engine/CSalOpenALReverb.h"
++
++void CSalReverb::Release()
++{
++}
+diff --git a/rebuild/src/compiled/00/c6/gapscan_sub00c6ac10_00c6ac10.cpp b/rebuild/src/compiled/00/c6/gapscan_sub00c6ac10_00c6ac10.cpp
+index b26e4463c7..449a8fafd4 100644
+--- a/rebuild/src/compiled/00/c6/gapscan_sub00c6ac10_00c6ac10.cpp
++++ b/rebuild/src/compiled/00/c6/gapscan_sub00c6ac10_00c6ac10.cpp
+@@ -1,9 +1,11 @@
+-// Leaf: ?ReturnFalse_00c6ac10@T@@QAE_NXZ
+-// Name: ReturnFalse_00c6ac10 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ReturnFalse) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns false. __fastcall this=ecx.
+-struct T { bool ReturnFalse_00c6ac10(); };
+-bool T::ReturnFalse_00c6ac10() { return false; }
+\ No newline at end of file
++// CSalReverb::IsSoftware() const -- false: only the software reverb overrides it (0x00C54100 returns true)
++// Leaf: ?IsSoftware@CSalReverb@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6AC10, 3 bytes (xor al,al ; ret). Slot 3 of the vftables 0x012B95A8 (CSalReverb), 0x012B95C4 (CSalBaseReverb)
++//   and 0x012BEDF4 (CSalOpenALReverb), inherited in the last two.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj and SalOpenALReverb.obj: same body, and all three tables there hold this one name.
++#include "engine/CSalOpenALReverb.h"
++
++bool CSalReverb::IsSoftware() const
++{
++    return false;
++}
+diff --git a/rebuild/src/compiled/00/c6/unattributed_SetFlagReturnZero00c6abf0_00c6abf0.cpp b/rebuild/src/compiled/00/c6/unattributed_SetFlagReturnZero00c6abf0_00c6abf0.cpp
+index 14f900d9a5..7e46497e1b 100644
+--- a/rebuild/src/compiled/00/c6/unattributed_SetFlagReturnZero00c6abf0_00c6abf0.cpp
++++ b/rebuild/src/compiled/00/c6/unattributed_SetFlagReturnZero00c6abf0_00c6abf0.cpp
+@@ -1,20 +1,12 @@
+-// CClass_00c6abf0::SetFlagReturnZero_00c6abf0(long) -- stores 0 into the flag byte at +0x4 and returns 0; the argument is not read
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C6ABF0, oracle length 9 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  mov byte ptr [ecx + 4], 0 ; xor eax, eax ; ret 4
+-// Tiny-body shape `SetFlagReturnZero` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-struct CClass_00c6abf0 {
+-    unsigned char _pad[0x4];
+-    unsigned char m_flag;                  // +0x4
+-    long SetFlagReturnZero_00c6abf0(long unused);
+-};
++// CSalReverb::Create(CSalPlatform*) -- marks the reverb inactive (byte +4) and returns 0 (no error); the platform is not read
++// Leaf: ?Create@CSalReverb@@UAEHPAVCSalPlatform@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C6ABF0, 9 bytes: mov byte ptr [ecx+4],0 ; xor eax,eax ; ret 4. Slot 1 of the vftables 0x012B95A8 (CSalReverb)
++//   and 0x012B95C4 (CSalBaseReverb), inherited in the second.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol, and both base tables there hold it.
++#include "engine/CSalOpenALReverb.h"
+ 
+-long CClass_00c6abf0::SetFlagReturnZero_00c6abf0(long)
++int CSalReverb::Create(CSalPlatform*)
+ {
+-    m_flag = 0;
++    m_bActive = false;
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c7/CAudioContextEAX_CAudioContextEAX_00c71710.cpp b/rebuild/src/compiled/00/c7/CAudioContextEAX_CAudioContextEAX_00c71710.cpp
+index e893df93e4..2658448bad 100644
+--- a/rebuild/src/compiled/00/c7/CAudioContextEAX_CAudioContextEAX_00c71710.cpp
++++ b/rebuild/src/compiled/00/c7/CAudioContextEAX_CAudioContextEAX_00c71710.cpp
+@@ -1,28 +1,13 @@
+-// CAudioContextEAX::CAudioContextEAX() -- constructor of the EAX 3.0 software mix context: the CAudioContextBase base (0x00C6AD70: its vtable 0x012B95C4 and the 16-byte-aligned mix-block pointer +0x21c into its inline store), then the CAudioContextEAX vtable 0x012BEDF4
+-// Leaf: ??0CAudioContextEAX@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C71710, 18 bytes (+ int3 padding), thiscall, returns `this`.
+-// Retail bytes:  push esi ; mov esi,ecx ; call CAudioContextBase::CAudioContextBase ; mov dword ptr [esi],012BEDF4h ;
+-//   mov eax,esi ; pop esi ; ret
+-// Identity (sweep1, 2026-10-25; FINDINGS chunk 444 "0xC71710 = CAudioContextEAX ctor (vtable 0x12BEDF4)"):
+-//   - 0x012BEDF4 is the table of the landed CAudioContextEAX rows: slot 0 the scalar deleting destructor 0x00C71CD0
+-//     around the landed CAudioContextEAX::~CAudioContextEAX 0x00C71CF0, slot 7 agent444's landed WriteOutput 0x00C71750
+-//     (saturates the base's +0x21c mix block);
+-//   - the base constructor 0x00C6AD70 stores 0x012B95C4 and sets +0x21c to `(this + 0x1b) & ~15`, the aligned mix block
+-//     WriteOutput reads -- agent444's CAudioContextBase; its only caller is the context factory at 0x00C55F34.
+-//   The landed C3DAnimationUtil name is a propagated manifest label; descriptive names (libpk: no PDB/RTTI).
+-class CAudioContextBase {                               // vtable 0x012B95C4
+-public:
+-    CAudioContextBase();                                // 0x00C6AD70
+-    virtual ~CAudioContextBase();                       // 0x00C6AC50
+-    unsigned char _pad004[0x218];
+-    long*         m_pMix;                               // +0x21c 16-byte-aligned 128-sample mix block
+-};
++// CSalOpenALReverb::CSalOpenALReverb() -- the base constructor 0x00C6AD70 (vftable 0x012B95C4, the aligned mix-block pointer +0x21C), then the class's vftable 0x012BEDF4
++// Leaf: ??0CSalOpenALReverb@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C71710, 18 bytes, thiscall, returns `this`.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj (one source, descriptive line); was ??0CAudioContextEAX@@QAE@XZ, a descriptive class name.
++// Identity: 0x012BEDF4 is the table of the landed CSalOpenALReverb::Update 0x00C71870 (slot 5); the factory 0x00C55F34 allocates 0x220 bytes.
++// TU: VC7.1 emits the vftable and the deleting destructor 0x00C71CD0 here (Option S: the row 0x00C71CD0 includes this source).
++#define FABLE_RETAIL_CSALBASEREVERB_CTOR
++#define FABLE_RETAIL_CSALOPENALREVERB_CTOR
++#include "engine/CSalOpenALReverb.h"
+ 
+-class CAudioContextEAX : public CAudioContextBase {     // vtable 0x012BEDF4
+-public:
+-    CAudioContextEAX();
+-};
+-
+-CAudioContextEAX::CAudioContextEAX()
++CSalOpenALReverb::CSalOpenALReverb()
+ {
+ }
+diff --git a/rebuild/src/compiled/00/c7/CAudioContextEAX_CAudioContextEAXdtor_00c71cf0.cpp b/rebuild/src/compiled/00/c7/CAudioContextEAX_CAudioContextEAXdtor_00c71cf0.cpp
+index beaa651c9f..5b7cbf0b8c 100644
+--- a/rebuild/src/compiled/00/c7/CAudioContextEAX_CAudioContextEAXdtor_00c71cf0.cpp
++++ b/rebuild/src/compiled/00/c7/CAudioContextEAX_CAudioContextEAXdtor_00c71cf0.cpp
+@@ -1,5 +1,5 @@
+-// CAudioContextEAX::~CAudioContextEAX() -- EH-framed destructor: own vtable (0x012BEDF4), the EAX property setter resolved on first use into the global @ 0x0143BEA0 (through CAudioContext::GetProcAddress @ 0x00C4D740 on g_AudioContext @ 0x0143BDB0), called with the property GUID @ 0x012BEE90, property 5, source 0, a -10000 (muted) value and size 4, the enabled byte at +4 cleared, then the out-of-line base destructor (@ 0x00C6AC50)
+-// Leaf: ??1CAudioContextEAX@@QAE@XZ
++// CSalOpenALReverb::~CSalOpenALReverb() -- EH-framed destructor: own vtable (0x012BEDF4), the EAX property setter resolved on first use into the global @ 0x0143BEA0 (through CAudioContext::GetProcAddress @ 0x00C4D740 on g_AudioContext @ 0x0143BDB0), called with the property GUID @ 0x012BEE90, property 5, source 0, a -10000 (muted) value and size 4, the enabled byte at +4 cleared, then the out-of-line base destructor (@ 0x00C6AC50)
++// Leaf: ??1CSalOpenALReverb@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C71CF0, oracle length 138 bytes. Built under /EHsc.
+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; mov [esp+8],esi ; mov dword ptr [esi],offset vtable ; mov eax,[g_pfnEAXSet] ; test eax,eax ; mov dword ptr [esp+14h],0 ; mov dword ptr [esp+4],-10000 ; jne have ; push offset "EAXSet" ; mov ecx,offset g_resolver ; call CResolver::Resolve ; mov [g_pfnEAXSet],eax ; have: push 4 ; lea ecx,[esp+8] ; push ecx ; push 0 ; push 5 ; push offset guid ; call eax ; add esp,14h ; mov ecx,esi ; mov byte ptr [esi+4],0 ; mov dword ptr [esp+14h],-1 ; call ~CAudioContextBase ; mov ecx,[esp+0Ch] ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret
+ // EH state 0 belongs to a member with an inline empty destructor (no code, only the state);
+@@ -17,26 +17,11 @@
+ #define FABLE_RETAIL_CCODACONTEXT_PROCESS
+ #include "engine/CSalOpenALVoice.h"
+ 
+-struct CAudioContextBase_00c71cf0 {
+-    virtual void v00();
+-    ~CAudioContextBase_00c71cf0();         // 0x00C6AC50
+-};
++#include "engine/CSalOpenALReverb.h"          // CSalOpenALReverb (vftable 0x012BEDF4) : CSalBaseReverb (destructor 0x00C6AC50)
+ 
+-struct CContextMarker_00c71cf0 {           // a member whose destructor is empty but not trivial
+-    unsigned char _body[4];
+-    ~CContextMarker_00c71cf0() { }
+-};
+-
+-struct CAudioContextEAX : CAudioContextBase_00c71cf0 {   // vtable 0x012BEDF4
+-    bool m_enabled;                        // +4
+-    unsigned char _pad[3];
+-    CContextMarker_00c71cf0 m_marker;      // +8
+-    ~CAudioContextEAX();
+-};
+-
+-CAudioContextEAX::~CAudioContextEAX()
++CSalOpenALReverb::~CSalOpenALReverb()
+ {
+     int volume = -10000;
+     g_OpenAL.EAX3SetGlobal(5, &volume, 4);              // DSPROPERTY_EAXLISTENER_ROOM
+-    m_enabled = false;
+-}
+\ No newline at end of file
++    m_bActive = false;
++}
+diff --git a/rebuild/src/compiled/00/c7/CAudioContextEAX_DisableReverb_00c71820.cpp b/rebuild/src/compiled/00/c7/CAudioContextEAX_DisableReverb_00c71820.cpp
+index a506a5d4f4..068bce0fd0 100644
+--- a/rebuild/src/compiled/00/c7/CAudioContextEAX_DisableReverb_00c71820.cpp
++++ b/rebuild/src/compiled/00/c7/CAudioContextEAX_DisableReverb_00c71820.cpp
+@@ -1,16 +1,13 @@
+-// CAudioContextEAX::DisableReverb() -- vtable slot 2 of the libpk EAX 3.0 software mix context: mute the EAX listener room (EAXSet DSPROPSETID_EAX30_ListenerProperties, property 5 = ROOM, source 0, -10000 mB, 4 bytes), resolving EAXSet through alGetProcAddress on first use, and clear the enabled byte (+4)
+-// Leaf: ?DisableReverb@CAudioContextEAX@@UAEXXZ
++// CSalOpenALReverb::Release() -- slot 2 of the vftable 0x012BEDF4: mute the EAX listener room (EAXSet DSPROPSETID_EAX30_ListenerProperties, property 5 = ROOM, source 0, -10000 mB, 4 bytes), resolving EAXSet through alGetProcAddress on first use, and clear the enabled byte (+4)
++// Leaf: ?Release@CSalOpenALReverb@@UAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C71820, 69 bytes (+ int3 padding), thiscall, plain `ret`; slot 2 of the
+-//   vtable 0x012BEDF4 (word at 0x012BEDFC; ctor 0x00C71710 / dtor 0x00C71CF0 / WriteOutput 0x00C71750 landed as
+-//   CAudioContextEAX). The landed destructor runs the same body inline.
++//   vftable 0x012BEDF4 (word at 0x012BEDFC, its only reference; constructor 0x00C71710). The destructor 0x00C71CF0 runs the same body inline.
+ // Callees: the SDK header inlines CSalOpenAL::EAX3SetGlobal -> EAXSetGlobal -> EAXSet on ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0
+ //   (engine/CSalOpenAL.h, B's header, reached through engine/CSalOpenALVoice.h; all expanded in line): ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+ //   0x00C4D740 ("EAXSet" @ 0x012B8B80), the resolved entry point (cdecl, `add esp,14h`) cached in m_pEAXSet (+0xF0 = 0x0143BEA0);
+ //   ?SAL_EAX30_ListenerProperties@@3U_GUID@@B 0x012BEE90. The row-local stand-in platform binder CAudioContext / g_AudioContext is
+ //   gone (NFB34 run rvb; it bound 0x00C4D740 as ?GetProcAddress@CAudioContext). The macro path of the landed EAX rows (0x00C56590 / 0x00C56250), all members inline; no header change.
+-// Name: descriptive (libpk, no PDB/RTTI; the manifest label `_gapscan::sub_00c71820` is a placeholder). The context and
+-//   its EAXSet slot use the landed CAudioContext model (0x00C558A0 EAXSet out of line: here it is written inline, its
+-//   result unused); the landed destructor spells the same targets g_pfnEAXSet_0143bea0 / CProcResolver_00c71cf0::Resolve.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj has this body under this name (69 bytes, equal except the relocations and the flag offset, +0xC there).
+ // Shape: the -10000 value is a frame local (the `push ecx` slot, stored before the branch); the entry point is called
+ //   through eax straight after the resolve.
+ #define FABLE_RETAIL_CSALOPENALVOICE_ENVELOPE_PASS29
+@@ -18,21 +15,11 @@
+ #define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+ #define FABLE_RETAIL_CCODACONTEXT_PROCESS
+ #include "engine/CSalOpenALVoice.h"
++#include "engine/CSalOpenALReverb.h"
+ 
+-class CAudioContextBase {                           // vtable 0x012B95C4 (ctor 0x00C6AD70)
+-public:
+-    virtual void v00();
+-};
+-class CAudioContextEAX : public CAudioContextBase { // vtable 0x012BEDF4
+-public:
+-    virtual void v01();
+-    virtual void DisableReverb();                   // slot 2 (0x00C71820)
+-    bool m_enabled;                                 // +0x04
+-};
+-
+-void CAudioContextEAX::DisableReverb()
++void CSalOpenALReverb::Release()
+ {
+     int room = -10000;
+     g_OpenAL.EAX3SetGlobal(5, &room, 4);                // DSPROPERTY_EAXLISTENER_ROOM
+-    m_enabled = false;
+-}
+\ No newline at end of file
++    m_bActive = false;
++}
+diff --git a/rebuild/src/compiled/00/c7/CAudioContextEAX_WriteOutput_00c71750.cpp b/rebuild/src/compiled/00/c7/CAudioContextEAX_WriteOutput_00c71750.cpp
+index 1c9a9ed8d6..81706671f9 100644
+--- a/rebuild/src/compiled/00/c7/CAudioContextEAX_WriteOutput_00c71750.cpp
++++ b/rebuild/src/compiled/00/c7/CAudioContextEAX_WriteOutput_00c71750.cpp
+@@ -1,26 +1,13 @@
+-// CAudioContextEAX::WriteOutput(short* output) -- copy the 128-sample 32-bit mix block of the base into the 16-bit output, saturating each sample to the short range
+-// Leaf: ?WriteOutput@CAudioContextEAX@@QAEXPAF@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C71750, length 203 bytes (+ int3 padding), `ret 4`.
+-// Module: libpk's OpenAL EAX 3.0 environment (vtable 0x012BEDF4; landed as CAudioContextEAX by its destructor
+-//   0x00C71CF0, which mutes the listener through EAXSet with DSPROPSETID_EAX30_ListenerProperties 0x012BEE90). This
+-//   is its slot 7 (0x012BEE10), the base (vtable 0x012B95C4, ctor 0x00C6AD70) leaving the slot an empty `ret 4`
+-//   0x00C540F0; the base ctor aims +0x21c at the 16-byte-aligned mix block inside the object (this+0x1b & ~15).
+-// Layout: local model (no PDB/RTTI; names descriptive): base vptr +0, mix block pointer +0x21c.
++// CSalOpenALReverb::GetFrame(short* output) -- copy the 128-sample 32-bit mix block of the base into the 16-bit output, saturating each sample to the short range
++// Leaf: ?GetFrame@CSalOpenALReverb@@UAEXPAF@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C71750, length 203 bytes (+ int3 padding), `ret 4`. Slot 7, the last, of the vftable 0x012BEDF4, its only
++//   reference; the base table 0x012B95C4 holds the empty CSalBaseReverb body 0x00C540F0 there.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj: the last slot of this class's table, after Process. By position: the later SDK body copies 128 longs unclamped.
++// Layout: engine/CSalOpenALReverb.h; the base constructor 0x00C6AD70 aims m_pMixBuffer (+0x21C) at the 16-byte-aligned mix block inside the object (this+0x1b & ~15).
+ // Shape: the source loop is hand-unrolled by four with an unsigned counter (`cmp eax,200h ; jb`: the counter becomes
+ //   the byte offset, the output a pointer stepped by 8); every element re-reads the +0x21c member because the short
+ //   stores may alias it; the saturation is an inline copy of the out-of-line LTCG helper 0x00C716E0.
+-class CAudioContextBase {                              // vtable 0x012B95C4
+-public:
+-    virtual void v00();
+-    unsigned char _pad004[0x218];
+-    long*         m_pMix;                              // +0x21c 16-byte-aligned 128-sample mix block
+-};
+-
+-class CAudioContextEAX : public CAudioContextBase {    // vtable 0x012BEDF4
+-public:
+-    virtual void v00();
+-    void WriteOutput(short* output);
+-};
++#include "engine/CSalOpenALReverb.h"
+ 
+ inline short ClampSample(long value)
+ {
+@@ -31,12 +18,12 @@ inline short ClampSample(long value)
+     return (short)value;
+ }
+ 
+-void CAudioContextEAX::WriteOutput(short* output)
++void CSalOpenALReverb::GetFrame(short* output)
+ {
+     for (unsigned long i = 0; i < 128; i += 4) {
+-        output[i + 0] = ClampSample(m_pMix[i + 0]);
+-        output[i + 1] = ClampSample(m_pMix[i + 1]);
+-        output[i + 2] = ClampSample(m_pMix[i + 2]);
+-        output[i + 3] = ClampSample(m_pMix[i + 3]);
++        output[i + 0] = ClampSample(m_pMixBuffer[i + 0]);
++        output[i + 1] = ClampSample(m_pMixBuffer[i + 1]);
++        output[i + 2] = ClampSample(m_pMixBuffer[i + 2]);
++        output[i + 3] = ClampSample(m_pMixBuffer[i + 3]);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c71cd0.cpp b/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c71cd0.cpp
+index 2361f6b3c6..f5d761e4aa 100644
+--- a/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c71cd0.cpp
++++ b/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c71cd0.cpp
+@@ -1,15 +1,6 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c71cf0(CLandscapeBackgroundPatch* self);
+-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c71cf0(self);
+-    if (flags & 1)
+-        CodaFree(self);
+-    return self;
+-}
+\ No newline at end of file
++// CSalOpenALReverb::`scalar deleting destructor'(unsigned int) -- ~CSalOpenALReverb 0x00C71CF0, then the GameCODA free hook 0x00C3C370 when bit 0 of the flags is set; returns this
++// Leaf: ??_GCSalOpenALReverb@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C71CD0, 30 bytes, thiscall, `ret 4`; slot 0 of the vftable 0x012BEDF4, its only reference.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj has the symbol, with the same bytes.
++// TU: VC7.1 emits it beside the vftable, in the unit of the constructor, included below with no code of its own (Option S, the landed form of 0x00C3CB00).
++#include "../src/compiled/00/c7/CAudioContextEAX_CAudioContextEAX_00c71710.cpp"
+diff --git a/rebuild/src/compiled/00/c7/gapscan_sub00c71740_00c71740.cpp b/rebuild/src/compiled/00/c7/gapscan_sub00c71740_00c71740.cpp
+index 0a93a62e12..e9f157bcd1 100644
+--- a/rebuild/src/compiled/00/c7/gapscan_sub00c71740_00c71740.cpp
++++ b/rebuild/src/compiled/00/c7/gapscan_sub00c71740_00c71740.cpp
+@@ -1,9 +1,9 @@
+-// Leaf: ?DoNothing_00c71740@T@@QAEXXZ
+-// Name: DoNothing_00c71740 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void DoNothing_00c71740(); };
+-void T::DoNothing_00c71740() {}
+\ No newline at end of file
++// CSalOpenALReverb::Process() -- empty: the reverb runs in the EAX driver, nothing is mixed in software
++// Leaf: ?Process@CSalOpenALReverb@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C71740, 1 byte (ret). Slot 6 of the vftable 0x012BEDF4, its only reference; pure in both base tables.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj has this body and name in the slot after Update.
++#include "engine/CSalOpenALReverb.h"
++
++void CSalOpenALReverb::Process()
++{
++}
+diff --git a/rebuild/src/compiled/00/c7/unattributed_SetFlagReturnZero00c71730_00c71730.cpp b/rebuild/src/compiled/00/c7/unattributed_SetFlagReturnZero00c71730_00c71730.cpp
+index d9d7b238b4..ae7ef4a8d6 100644
+--- a/rebuild/src/compiled/00/c7/unattributed_SetFlagReturnZero00c71730_00c71730.cpp
++++ b/rebuild/src/compiled/00/c7/unattributed_SetFlagReturnZero00c71730_00c71730.cpp
+@@ -1,20 +1,11 @@
+-// CClass_00c71730::SetFlagReturnZero_00c71730(long) -- stores 1 into the flag byte at +0x4 and returns 0; the argument is not read
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C71730, oracle length 9 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  mov byte ptr [ecx + 4], 1 ; xor eax, eax ; ret 4
+-// Tiny-body shape `SetFlagReturnZero` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-struct CClass_00c71730 {
+-    unsigned char _pad[0x4];
+-    unsigned char m_flag;                  // +0x4
+-    long SetFlagReturnZero_00c71730(long unused);
+-};
++// CSalOpenALReverb::Create(CSalPlatform*) -- marks the reverb active (byte +4) and returns 0 (no error); the platform is not read
++// Leaf: ?Create@CSalOpenALReverb@@UAEHPAVCSalPlatform@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C71730, 9 bytes: mov byte ptr [ecx+4],1 ; xor eax,eax ; ret 4. Slot 1 of the vftable 0x012BEDF4, its only reference.
++// Name: GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj has this body under this name (its flag is at +0xC, behind the later CCodaObject list base).
++#include "engine/CSalOpenALReverb.h"
+ 
+-long CClass_00c71730::SetFlagReturnZero_00c71730(long)
++int CSalOpenALReverb::Create(CSalPlatform*)
+ {
+-    m_flag = 1;
++    m_bActive = true;
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216100_01216100.cpp b/rebuild/src/compiled/01/21/global_Unwind01216100_01216100.cpp
+index e2a2c51d50..6f53c32af4 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216100_01216100.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216100_01216100.cpp
+@@ -5,4 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216100, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??0CAIStateGroupBase_00c54090@@QAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c5/unattributed_CAIStateGroupBase00c54090_00c54090.cpp"
+\ No newline at end of file

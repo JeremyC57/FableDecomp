@@ -1,0 +1,2 @@
+
+VTBETTER 00c6a780 tables compared: HEAD 5 of 5, now 5 of 5; cured or new 0, gone 0, stopping 0

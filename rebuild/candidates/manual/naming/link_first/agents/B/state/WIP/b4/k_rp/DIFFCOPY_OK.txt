@@ -1,0 +1,14 @@
+The fifteen differing copies that step 6b counts ("15 pre-existing outside copies"), and no other (landed copies of the homes outside the kit, compiled from FullDecomp and compared with comdat_cmp.py; 22 more landed copies are identical).
+All fifteen are in their objects at HEAD under exactly these names; no include of theirs is a kit file. In every case the home comes before the copy in catalog order, so a link in that order keeps the home's body.
+
+Eleven are REFERENCED by the row's own code. They are the pairs account A agreed to (2026-12-22); DIFFCOPY_REF.tsv names them for step 6b and says what was tried:
+- 0x005BC080 ~vector of vector<vector<pair<long,long> > >, 35 bytes (position 2997): 0x005B76D1 (55306) and 0x005B8743 (55293) hold a 30-byte copy.
+- 0x005BC0A3 _M_clear of the same vector, 35 bytes (2998): 0x005B76D1 (55306) and 0x005B8743 (55293) hold a 30-byte copy.
+- 0x004DA6F7 ~CCountedPointer<CTCLightningNode::CLightningBranch>, 5 bytes (10745): 0x007F2DC0 CTCLightningNode::FrameUpdate (56148) holds a 53-byte copy with ReleaseData expanded in it.
+- 0x00440BD0 __destroy_aux of pair<C3DVector,CCharString>, 36 bytes (36910): 0x00656837 (45745) holds a 29-byte copy.
+- 0x0053CC6A __destroy_aux of map<unsigned long,NUISystem::CUIState>, 27 bytes (13173): 0x0053CD69 (45683) holds a 29-byte copy.
+- 0x005B26E9 __destroy_aux of CDefPointer<const CThingBaseDef>, 29 bytes (7005): 0x007676A0 (45418) holds a 50-byte copy; 0x00768210 (45419), 0x0076BA70 (24618) and 0x0076BAC0 (24253) hold a 51-byte copy.
+
+Four are unreferenced: nothing in those objects refers to them.
+- 0x004D799A CCountedPointer<CTCLightningNode::CLightningBranch>::ReleaseData, 44 bytes (10540): 0x007F2DC0 (56148), 0x007F3CE0 (24032) and 0x007F3E90 (32619) hold a 53-byte copy.
+- 0x004DA6F7 ~CCountedPointer of the same type, 5 bytes (10745): 0x007F3E90 (32619) holds a 53-byte copy.

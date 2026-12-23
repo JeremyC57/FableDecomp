@@ -1,0 +1,36 @@
+kst 0043027a ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U definers 11 different 4
+       004304e0 DIFFERENT unreferenced
+       004317d0 DIFFERENT unreferenced
+       006768f0 DIFFERENT unreferenced
+       009d4e90 DIFFERENT unreferenced
+kst 00440bd0 ??$__destroy_aux@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YIXPAU?$pair@VC definers 1 different 1
+       00656837 DIFFERENT REF by ??$_Destroy@U?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharS ; ?erase@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@V
+kst 004da6c8 ??1CHitLocation@NHitLocations@@QAE@XZ definers 4 different 4
+       00816ac0 DIFFERENT unreferenced
+       00818180 DIFFERENT unreferenced
+       008181e0 DIFFERENT unreferenced
+       00818ca0 DIFFERENT unreferenced
+kst 004dbe8e ??$__destroy_aux@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@ definers 1 different 0
+kst 004e1c5c ??$__destroy_aux@PAU?$pair@VCHitLocation@NHitLocations@@J@std@@@std@@YIXPAU?$pai definers 1 different 1
+       00818ca0 DIFFERENT REF by ??$__destroy@PAU?$pair@VCHitLocation@NHitLocations@@J@std@@U12@@std@@YAXPAU?$pair@VCHitLoc ; ??$_Destroy@PAU?$pair@VCHitLocation@NHitLocations@@J@std@@@std@@YAXPAU?$pair@VCHitLocation ; ?_M_clear@?$vector@U?$pair@VCHitLocation@NHitLocations@@J@std@@V?$allocator@U?$pair@VCHitL ; ?_M_insert_overflow@?$vector@U?$pair@VCHitLocation@NHitLocations@@J@std@@V?$allocator@U?$p
+kst 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCo definers 38 different 2
+       0053848f DIFFERENT REF by ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@V
+       005384dd DIFFERENT REF by ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@V
+kst 0053cc6a ??$__destroy_aux@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$p definers 11 different 1
+       0053cd69 DIFFERENT REF by ??$_Destroy@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIStat ; ?erase@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUI
+kst 00591f62 ??1?$pair@VCCharString@@V1@@std@@QAE@XZ definers 35 different 0
+kst 00593764 ?clear@?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharSt definers 3 different 0
+kst 005b26e9 ??$__destroy_aux@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YIXPAV?$CDefPointe definers 14 different 5
+       00721240 DIFFERENT REF by ?reserve@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCT
+       007676a0 DIFFERENT REF by ??$__destroy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCThi ; ??$_Destroy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCThingBa ; ??1?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBa ; ??1CTCObjectAugmentations@@UAE@XZ
+       00768210 DIFFERENT REF by ??$__destroy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCThi ; ??$_Destroy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCThingBa ; ?erase@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThi ; ?clear@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThi ; ?CopyAugmentationDataFromThing@CTCObjectAugmentations@@QAEXABVCThing@@@Z
+       0076ba70 DIFFERENT REF by ??$__destroy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCThi ; ??$_Destroy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCThingBa ; ?erase@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThi ; ?clear@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThi ; ?CopyAugmentationDataFromThing@CTCObjectAugmentations@@QAEXABVCThing@@@Z
+       0076bac0 DIFFERENT REF by ??$__destroy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCThi ; ??$_Destroy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCThingBa ; ?erase@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThi ; ?clear@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThi ; ?CopyAugmentationDataFromThing@CTCObjectAugmentations@@QAEXABVCThing@@@Z
+kst 005f8197 ?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE definers 4 different 0
+kst 00655a2e ?pop_front@?$list@JV?$allocator@J@std@@@std@@QAEXXZ definers 2 different 1
+       00ac8170 DIFFERENT unreferenced
+Traceback (most recent call last):
+  File "/opt/fable_lane/p9_b7/tools2/refdiff.py", line 32, in <module>
+    for a in sorted(R.get(s,())-OWN[k]-{h}):
+                    ~~~~~~~~~~~^~~~~~~
+TypeError: unsupported operand type(s) for -: 'tuple' and 'set'

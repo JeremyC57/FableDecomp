@@ -1,0 +1,1096 @@
+-// CEnginePrimitiveTypeInfoDerived_00ca4f40::CEnginePrimitiveTypeInfoDerived_00ca4f40(COwner*, long, long) -- forward to the type-info base, keep the owner, install four vtables
++// CRendererInputPin::CRendererInputPin(CBaseRenderer* pRenderer, HRESULT* phr, LPCWSTR pPinName) -- strmbase renbase.cpp: the base pin on the renderer and its interface lock, then the renderer kept
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/renbase.cpp) ??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z -- 75 bytes verified against Fable.exe 0x00CA4F40
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CA4F40, length 75 bytes (+ int3 padding).
+-// Callees: CEnginePrimitiveTypeInfo::CEnginePrimitiveTypeInfo(long, COwner*, void*, long, long)
+-// @ 0x00CAC260 with (0, owner, &owner->+0x7c, b, c).
+-// Vtables 0x012BF408 (+0), 0x012BF3C0 (+0xc), 0x012BF3AC (+0x10), 0x012BF388 (+0x98): a no-RTTI
+-// module (no entries in rtti-vtables.tsv), so the classes carry descriptive names; the manifest's
+-// "CAIStateGroup_WhisperPotionCombat" label is propagated. The base is a four-way multiple
+-// inheritance object (primary 0xc bytes, a 4-byte interface, a 0x88-byte one, a 0x40-byte one).
+-// Shape: the owner store at +0xd8 happens BEFORE the vtable stores, so it belongs to an inlined
+-// intermediate constructor whose own vtable stores are dead (overwritten by the most-derived
+-// class, which overrides one virtual in each base). Arguments are pushed right to left.
+-struct COwnerBlock { unsigned char _pad[0x7c]; unsigned char m_block[4]; };
+-
+-struct IPrimitiveType0 { virtual void f0(); long m_a; long m_b; };            // +0x00, 0xc bytes
+-struct IPrimitiveType1 { virtual void f1(); };                                  // +0x0c
+-struct IPrimitiveType2 { virtual void f2(); unsigned char _pad[0x84]; };       // +0x10
+-struct IPrimitiveType3 { virtual void f3(); unsigned char _pad[0x3c]; };       // +0x98
+-
+-class CEnginePrimitiveTypeInfo : public IPrimitiveType0, public IPrimitiveType1, public IPrimitiveType2, public IPrimitiveType3 { public:
+-    CEnginePrimitiveTypeInfo(long zero, COwnerBlock* owner, void* block, long b, long c);   // 0x00CAC260
+-};
+-
+-struct CEnginePrimitiveTypeInfoOwned_00ca4f40 : CEnginePrimitiveTypeInfo {
+-    COwnerBlock* m_pOwner;                      // +0xd8
+-    CEnginePrimitiveTypeInfoOwned_00ca4f40(COwnerBlock* owner, long b, long c)
+-        : CEnginePrimitiveTypeInfo(0, owner, owner->m_block, b, c), m_pOwner(owner) {}
+-};
+-
+-struct CEnginePrimitiveTypeInfoDerived_00ca4f40 : CEnginePrimitiveTypeInfoOwned_00ca4f40 {
+-    virtual void f0();
+-    virtual void f1();
+-    virtual void f2();
+-    virtual void f3();
+-    CEnginePrimitiveTypeInfoDerived_00ca4f40(COwnerBlock* owner, long b, long c);
+-};
+-
+-CEnginePrimitiveTypeInfoDerived_00ca4f40::CEnginePrimitiveTypeInfoDerived_00ca4f40(COwnerBlock* owner, long b, long c)
+-    : CEnginePrimitiveTypeInfoOwned_00ca4f40(owner, b, c)
++// Leaf: ??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CA4F40, 75 bytes, thiscall, `ret 0Ch`; caller CBaseRenderer::GetPin 0x00CA6A30.
++// Callee: CBaseInputPin::CBaseInputPin 0x00CAC260 with (no name, pRenderer, &pRenderer->m_InterfaceLock +0x7C, phr, pPinName).
++// Tables stored: 0x012BF408 (+0x00), 0x012BF3C0 (+0x0C), 0x012BF3AC (+0x10), 0x012BF388 (+0x98). CBaseInputPin and CBasePin are AM_NOVTABLE.
++// Layout: engine/CRendererInputPin.h.
++#include "engine/CRendererInputPin.h"
++
++CRendererInputPin::CRendererInputPin(CBaseRenderer* pRenderer, long* phr, const unsigned short* pPinName)
++    : CBaseInputPin(0, pRenderer, &pRenderer->m_InterfaceLock, phr, pPinName)
+ {
+-}
+\ No newline at end of file
++    m_pRenderer = pRenderer;
++}
+diff --git a/rebuild/src/compiled/00/ca/CJoystickDX_CJoystickDX_00caaac0.cpp b/rebuild/src/compiled/00/ca/CJoystickDX_CJoystickDX_00caaac0.cpp
+index 699bb2afcd..827a82de5d 100644
+--- a/rebuild/src/compiled/00/ca/CJoystickDX_CJoystickDX_00caaac0.cpp
++++ b/rebuild/src/compiled/00/ca/CJoystickDX_CJoystickDX_00caaac0.cpp
+@@ -1,48 +1,21 @@
+-// CJoystickDX::~CJoystickDX() -- EH-framed destructor: the block at +0x3c freed through operator delete, the COM device at +0x18 released and nulled when present, then the member at +4 destroyed out of line (@ 0x00CACAF0)
++// CBaseFilter::~CBaseFilter() -- strmbase amfilter.cpp: delete the filter name, release and clear the reference clock, then the CUnknown base
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??1CBaseFilter@@UAE@XZ -- 101 bytes verified against Fable.exe 0x00CAAAC0
+-// Vendor naming V2 (plan phase 1, one address, one name; V1 decision D2): 0x00CACAF0 ??1CMyBaseObject@@QAE@XZ (was ??1CMember_00caaac0@@QAE@XZ): the +4 subobject is strmbase's CMyBaseObject (combase.h CBaseObject renamed; RTTI of vtable 0x0129D08C)
++// Leaf: ??1CBaseFilter@@UAE@XZ
++// Vendor naming V2 (plan phase 1, one address, one name; V1 decision D2): 0x00CACAF0 ??1CMyBaseObject@@QAE@XZ: the +4 subobject is strmbase's CMyBaseObject (combase.h CBaseObject renamed; RTTI of vtable 0x0129D08C)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAAAC0, oracle length 101 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esi+3Ch] ; push eax ; mov dword ptr [esp+14h],0 ; call operator delete ; mov eax,[esi+18h] ; add esp,4 ; test eax,eax ; je skip ; mov ecx,[eax] ; push eax ; call [ecx+8] ; mov dword ptr [esi+18h],0 ; skip: lea ecx,[esi+4] ; mov dword ptr [esp+10h],-1 ; call ~CMember ; mov ecx,[esp+8] ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// The body (EH state 0, the member at +4 alive) frees a raw block and releases a COM-style
+-// interface (`__stdcall` slot 2 with `this` pushed). The class stores no vtable. The class comes
+-// from the manifest label; the rest is descriptive.
+-// Funclet fix (2026-11-09, chunk 896): retail's unwind funclet 0x01216E60 is `mov ecx,[ebp-10h] ; jmp 0x00CA7780` (CUnknown::~CUnknown on `this`): strmbase's CUnknown is a BASE at +0 (AM_NOVTABLE, virtual ~CUnknown() {}), not a CMyBaseObject member at +4 (which gave `add ecx,4`). The destructor is virtual (strmbase ??1CBaseFilter@@UAE@XZ); novtable keeps it free of vtable stores. Body bytes unchanged.
+-struct IUnknown_00caaac0 {                 // COM-style: `this` is pushed as the first stack argument
+-    virtual long __stdcall QueryInterface();
+-    virtual unsigned long __stdcall AddRef();
+-    virtual unsigned long __stdcall Release();   // slot 2
+-};
++// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esi+3Ch] ; push eax ; mov dword ptr [esp+14h],0 ; call operator delete ; mov eax,[esi+18h] ; add esp,4 ; test eax,eax ; je skip ; mov ecx,[eax] ; push eax ; call [ecx+8] ; mov dword ptr [esi+18h],0 ; skip: lea ecx,[esi+4] ; mov dword ptr [esp+10h],-1 ; call ~CMyBaseObject ; mov ecx,[esp+8] ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
++// Funclet fix (2026-11-09, chunk 896): retail's unwind funclet 0x01216E60 is `mov ecx,[ebp-10h] ; jmp 0x00CA7780` (CUnknown::~CUnknown on `this`): strmbase's CUnknown is a BASE at +0 (AM_NOVTABLE, virtual ~CUnknown() {}). The destructor is virtual; novtable keeps it free of vtable stores, as in amfilter.h.
++// Callers: ~CBaseRenderer 0x00CA6370 and the funclets 0x012169C0, 0x012169F0, all under this name.
++// Layout: engine/CBaseVideoRenderer.h, opt-in FABLE_RETAIL_STRMBASE_TABLES (CUnknown and CBaseFilter AM_NOVTABLE, ~CUnknown inline).
++#define FABLE_RETAIL_CBASEVIDEORENDERER
++#define FABLE_RETAIL_STRMBASE_TABLES
++#include "engine/CBaseVideoRenderer.h"
+ 
+-struct __declspec(novtable) INonDelegatingUnknown {
+-    virtual long __stdcall NonDelegatingQueryInterface(const void* iid, void** object) = 0;
+-    virtual unsigned long __stdcall NonDelegatingAddRef() = 0;
+-    virtual unsigned long __stdcall NonDelegatingRelease() = 0;
+-};
+-class CMyBaseObject {                      // strmbase object counter (no data in the release build)
+-public:
+-    ~CMyBaseObject();                      // 0x00CACAF0
+-};
+-class __declspec(novtable) CUnknown : public INonDelegatingUnknown, public CMyBaseObject {
+-    void* const m_pUnknown;                // +0x04
+-protected:
+-    long m_cRef;                           // +0x08
+-public:
+-    virtual ~CUnknown() {}                 // out-of-line copy 0x00CA7780 (the unwind funclet calls it on `this`)
+-};
+-
+-struct __declspec(novtable) CJoystickDX : public CUnknown {   // strmbase CBaseFilter: CUnknown base at +0 (AM_NOVTABLE)
+-    unsigned char _pad[0xc];               // +0x0c: the IBaseFilter and IAMovieSetup vptrs, m_State
+-    IUnknown_00caaac0* m_pDevice;          // +0x18
+-    unsigned char _pad2[0x20];
+-    void* m_pBlock;                        // +0x3c
+-    ~CJoystickDX();
+-};
+-
+-CJoystickDX::~CJoystickDX()
++CBaseFilter::~CBaseFilter()
+ {
+-    ::operator delete(m_pBlock);
+-    if (m_pDevice) {
+-        m_pDevice->Release();
+-        m_pDevice = 0;
++    delete[] m_pName;
++    if (m_pClock) {
++        m_pClock->Release();
++        m_pClock = 0;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca71e0.cpp b/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca71e0.cpp
+index be21040e73..80d0bac3e8 100644
+--- a/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca71e0.cpp
++++ b/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca71e0.cpp
+@@ -1,15 +1,5 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00ca7200(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00ca7200(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CRendererInputPin::`scalar deleting destructor'(unsigned int) -- ~CRendererInputPin 0x00CA7200, then operator delete when bit 0 of the flags is set; returns this
++// Leaf: ??_GCRendererInputPin@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CA71E0, 30 bytes, thiscall, `ret 4`; slot 3 of the CUnknown table 0x012BF408, its only reference.
++// TU: VC7.1 emits it beside the vftable, in the unit that stores the vftable: the constructor 0x00CA4F40, included below with no code of its own (Option S).
++#include "../src/compiled/00/ca/CEnginePrimitiveTypeInfoDerived00ca4f40_CEnginePrimitiveTypeInfoDerived00ca4f40_00ca4f40.cpp"
+diff --git a/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca7340.cpp b/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca7340.cpp
+index d49c9a5a80..5801ffcbf4 100644
+--- a/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca7340.cpp
++++ b/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca7340.cpp
+@@ -1,15 +1,9 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00ca6370(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00ca6370(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CBaseRenderer::`scalar deleting destructor'(unsigned int) -- ~CBaseRenderer 0x00CA6370, then operator delete when bit 0 of the flags is set; returns this
++// Leaf: ??_GCBaseRenderer@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CA7340, 30 bytes, thiscall, `ret 4`; slot 3 of CBaseRenderer's primary vftable 0x012BF498.
++// Name: DirectShow BaseClasses (dxsdk-sum2004) renbase.cpp; the vendor object renbase.obj holds this function with these bytes, and the only
++//   destructor it calls here is ??1CBaseRenderer@@UAE@XZ.
++// TU: VC7.1 emits it beside the vftable, in the unit that stores the vftable: ~CBaseRenderer 0x00CA6370, included below with no code of its own
++//   (Option S, the landed form of 0x00C3CB00 and 0x00C08790).
++#include "../src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca6370.cpp"
+diff --git a/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca73d0.cpp b/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca73d0.cpp
+index 5e89db59bb..c38742e7b4 100644
+--- a/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca73d0.cpp
++++ b/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca73d0.cpp
+@@ -1,9 +1,9 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00ca7310(); void* VecDel(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::VecDel(unsigned flags) {
+-    this->Dtor_00ca7310();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CBaseVideoRenderer::`scalar deleting destructor'(unsigned int) -- ~CBaseVideoRenderer 0x00CA7310, then operator delete when bit 0 of the flags is set; returns this
++// Leaf: ??_GCBaseVideoRenderer@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CA73D0, 30 bytes, thiscall, `ret 4`; slot 3 of CBaseVideoRenderer's primary vftable 0x012BF5D8.
++// Name: DirectShow BaseClasses (dxsdk-sum2004) renbase.cpp; the vendor object renbase.obj holds this function with these bytes, and the only
++//   destructor it calls here is ??1CBaseVideoRenderer@@UAE@XZ.
++// TU: VC7.1 emits it beside the vftable, in the unit that stores the vftable: ~CBaseVideoRenderer 0x00CA7310, included below with no code of its
++//   own (Option S, the landed form of 0x00C3CB00 and 0x00C08790).
++#include "../src/compiled/00/ca/CBaseVideoRenderer_CBaseVideoRenderer_00ca7310.cpp"
+diff --git a/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00caaf90.cpp b/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00caaf90.cpp
+index a84121d35a..1c4b751158 100644
+--- a/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00caaf90.cpp
++++ b/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00caaf90.cpp
+@@ -1,9 +1,9 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00ca7a20(); void* VecDel(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::VecDel(unsigned flags) {
+-    this->Dtor_00ca7a20();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEnumPins::`scalar deleting destructor'(unsigned int) -- ~CEnumPins 0x00CA7A20, then operator delete when bit 0 of the flags is set; returns this
++// Leaf: ??_GCEnumPins@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CAAF90, 30 bytes, thiscall, `ret 4`; slot 7 of CEnumPins's vftable 0x012BF69C, after the seven IEnumPins slots.
++// Name: DirectShow BaseClasses (dxsdk-sum2004) amfilter.cpp; the vendor object amfilter.obj holds this function with these bytes, and the only
++//   destructor it calls here is ??1CEnumPins@@UAE@XZ.
++// TU: VC7.1 emits it beside the vftable, in the unit that stores the vftable: ~CEnumPins 0x00CA7A20, included below with no code of its own
++//   (Option S, the landed form of 0x00C3CB00 and 0x00C08790).
++#include "../src/compiled/00/ca/unattributed_CTCGraphicAppearanceAnimatedMesh00ca7a20_00ca7a20.cpp"
+diff --git a/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cab750.cpp b/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cab750.cpp
+index cdda947d89..f73e80974a 100644
+--- a/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cab750.cpp
++++ b/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cab750.cpp
+@@ -1,15 +1,9 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00ca9690(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00ca9690(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CDynamicOutputPin::`scalar deleting destructor'(unsigned int) -- ~CDynamicOutputPin 0x00CA9690, then operator delete when bit 0 of the flags is set; returns this
++// Leaf: ??_GCDynamicOutputPin@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CAB750, 30 bytes, thiscall, `ret 4`; slot 3 of CDynamicOutputPin's primary vftable 0x012BF7A8.
++// Name: DirectShow BaseClasses (dxsdk-sum2004) amfilter.cpp; the vendor object amfilter.obj holds this function with these bytes, and the only
++//   destructor it calls here is ??1CDynamicOutputPin@@UAE@XZ.
++// TU: VC7.1 emits it beside the vftable, in the unit that stores the vftable: ~CDynamicOutputPin 0x00CA9690, included below with no code of its
++//   own (Option S, the landed form of 0x00C3CB00 and 0x00C08790).
++#include "../src/compiled/00/ca/CDynamicOutputPin_CDynamicOutputPin_00ca9690.cpp"
+diff --git a/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cabc60.cpp b/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cabc60.cpp
+index 71a8b608e5..a9c02031c0 100644
+--- a/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cabc60.cpp
++++ b/rebuild/src/compiled/00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cabc60.cpp
+@@ -1,9 +1,9 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00caa410(); void* VecDel(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::VecDel(unsigned flags) {
+-    this->Dtor_00caa410();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CMemAllocator::`scalar deleting destructor'(unsigned int) -- ~CMemAllocator 0x00CAA410, then operator delete when bit 0 of the flags is set; returns this
++// Leaf: ??_GCMemAllocator@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CABC60, 30 bytes, thiscall, `ret 4`; slot 3 of CMemAllocator's primary vftable 0x012BF83C.
++// Name: DirectShow BaseClasses (dxsdk-sum2004) amfilter.cpp; the vendor object amfilter.obj holds this function with these bytes, and the only
++//   destructor it calls here is ??1CMemAllocator@@UAE@XZ.
++// TU: VC7.1 emits it beside the vftable, in the unit that stores the vftable: ~CMemAllocator 0x00CAA410, included below with no code of its own
++//   (Option S, the landed form of 0x00C3CB00 and 0x00C08790).
++#include "../src/compiled/00/ca/CMemAllocator_CMemAllocator_00caa410.cpp"
+diff --git a/rebuild/src/compiled/00/ca/CMemAllocator_CMemAllocator_00caa410.cpp b/rebuild/src/compiled/00/ca/CMemAllocator_CMemAllocator_00caa410.cpp
+index c01995cb49..f7d403ed47 100644
+--- a/rebuild/src/compiled/00/ca/CMemAllocator_CMemAllocator_00caa410.cpp
++++ b/rebuild/src/compiled/00/ca/CMemAllocator_CMemAllocator_00caa410.cpp
+@@ -11,57 +11,9 @@
+ //   0x00CAC640 binds ?ReallyFree@CMemAllocator@@IAEXXZ) and CBaseAllocator::~CBaseAllocator 0x00CA9D00. The catalog's
+ //   "CVtable_012bf83c" was a vtable placeholder; agentFAM08 respelled the local vendor model with the strmbase names.
+ // Shape: in a destructor the call to the virtual Decommit is bound statically and the `this` adjustment to the interface is computed
+-//   once (`lea eax,[esi+0Ch]`) for the vtable store and the push; EH state 0 covers the body because the base destructor is out of
+-//   line. Local vendor model (strmbase has no shared header): combase.h CUnknown / CMyBaseObject (Fable's renamed CBaseObject),
+-//   amfilter.h CBaseAllocator / CMemAllocator.
+-struct _AllocatorProperties;
+-struct IMediaSample;
+-struct IMemAllocatorNotifyCallbackTemp;
+-
+-class CMyBaseObject {                          // combase.h CBaseObject (renamed in Fable's strmbase): object counter, no data here
+-public:
+-    ~CMyBaseObject();                          // 0x00CACAF0
+-};
+-
+-struct IUnknown {
+-    virtual long __stdcall QueryInterface(const void* iid, void** object) = 0;
+-    virtual unsigned long __stdcall AddRef() = 0;
+-    virtual unsigned long __stdcall Release() = 0;
+-};
+-
+-struct IMemAllocator : IUnknown {
+-    virtual long __stdcall SetProperties(_AllocatorProperties* request, _AllocatorProperties* actual) = 0;
+-    virtual long __stdcall GetProperties(_AllocatorProperties* props) = 0;
+-    virtual long __stdcall Commit() = 0;
+-    virtual long __stdcall Decommit() = 0;     // slot 6
+-};
+-struct IMemAllocatorCallbackTemp : IMemAllocator { };
+-
+-struct CUnknown : IUnknown {                   // 0x0c bytes: vptr, the object counter, reference count
+-    virtual ~CUnknown();                       // slot 3
+-    CMyBaseObject m_baseObject;                // +0x04
+-    long          m_cRef;                      // +0x08
+-};
+-
+-struct CBaseAllocator : CUnknown, IMemAllocatorCallbackTemp {   // the interface at +0x0c
+-    unsigned char m_body[0x60 - 0x10];         // +0x10 critical section, free list, events, notify pointer
+-    virtual long __stdcall Decommit();         // 0x00CAA160
+-    ~CBaseAllocator();                         // 0x00CA9D00
+-};
+-
+-struct CMemAllocator : CBaseAllocator {        // vtables 0x012BF83C / 0x012BF810
+-protected:
+-    unsigned char* m_pBuffer;                  // +0x60
+-    void ReallyFree();                         // 0x00CAA3C0 (protected: ?ReallyFree@CMemAllocator@@IAEXXZ)
+-public:
+-    virtual long __stdcall QueryInterface(const void* iid, void** object);   // 0x00CA9D70
+-    virtual unsigned long __stdcall AddRef();  // 0x00CACD00
+-    virtual unsigned long __stdcall Release(); // 0x00CACD20
+-    virtual long __stdcall SetProperties(_AllocatorProperties* request, _AllocatorProperties* actual);
+-    virtual long __stdcall GetProperties(_AllocatorProperties* props);
+-    virtual long __stdcall Commit();
+-    virtual ~CMemAllocator();
+-};
++//   once (`lea eax,[esi+0Ch]`) for the vtable store and the push; EH state 0 covers the body because the base destructor is out of line.
++// Layout: engine/CMemAllocator.h.
++#include "engine/CMemAllocator.h"
+ 
+ CMemAllocator::~CMemAllocator()
+ {
+diff --git a/rebuild/src/compiled/00/ca/CMemAllocator_SetProperties_00caa290.cpp b/rebuild/src/compiled/00/ca/CMemAllocator_SetProperties_00caa290.cpp
+index 5a2f291f4a..109de9d6af 100644
+--- a/rebuild/src/compiled/00/ca/CMemAllocator_SetProperties_00caa290.cpp
++++ b/rebuild/src/compiled/00/ca/CMemAllocator_SetProperties_00caa290.cpp
+@@ -1,6 +1,6 @@
+ // CMemAllocator::SetProperties(ALLOCATOR_PROPERTIES* pRequest, ALLOCATOR_PROPERTIES* pActual) -- DirectShow BaseClasses (amfilter.cpp): under the allocator lock, zero pActual, check the requested alignment against the system allocation granularity, refuse while committed or with buffers outstanding, then round the buffer size up to the alignment (prefix included) and record and report the agreed count, size, alignment and prefix
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ?SetProperties@CMemAllocator@@UAGJPAU_AllocatorProperties@@0@Z -- 281 bytes verified against Fable.exe 0x00CAA290
+-// Leaf: ?SetProperties@CMemAllocator@@UAGJPAUALLOCATOR_PROPERTIES@@0@Z
++// Leaf: ?SetProperties@CMemAllocator@@UAGJPAU_AllocatorProperties@@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CAA290, 281 bytes, STDMETHODIMP: `this` on the stack is the IMemAllocatorCallbackTemp
+ //   subobject (+0x0C), `ret 0Ch`; the CCritSec base at +0x10 (`lea ebx,[esi+4]` behind the null test of the full object).
+ // Identity: slot 3 (SetProperties) of the IMemAllocatorCallbackTemp vtable 0x012BF810 that CMemAllocator::CreateInstance
+@@ -17,230 +17,18 @@
+ // Model: the landed strmbase model of CBaseAllocator::GetProperties 0x00CA9EC0 (object offsets m_lFree.m_nOnList +0x2C,
+ //   m_lCount +0x38, m_lAllocated +0x3C, m_lSize +0x40, m_lAlignment +0x44, m_lPrefix +0x48, m_bChanged +0x4C,
+ //   m_bCommitted +0x50), plus CMemAllocator's m_pBuffer +0x60. engine/CBaseObject.h is Fable's own class, not strmbase's.
+-// ---- DirectShow BaseClasses model (strmbase, DX9 SDK era, UNICODE build; combase.h / wxutil.h) ----
+-typedef long HRESULT;
+-typedef unsigned long ULONG;
+-typedef unsigned long DWORD;
+-typedef int BOOL;
+-typedef long LONG;
+-typedef void* HANDLE;
+-typedef unsigned short WCHAR;
+-typedef unsigned char BYTE;
+-typedef __int64 LONGLONG;
+-typedef LONGLONG REFERENCE_TIME;
+-typedef struct _GUID { unsigned long Data1; unsigned short Data2; unsigned short Data3; unsigned char Data4[8]; } GUID;   // guiddef.h
+-typedef GUID IID;
+-typedef GUID CLSID;
+-extern "C" int __cdecl memcmp(const void* a, const void* b, unsigned int n);
+-#pragma intrinsic(memcmp)
+-inline int operator==(const GUID& a, const GUID& b) { return !memcmp(&a, &b, sizeof(GUID)); }   // guiddef.h IsEqualGUID
+-inline int operator!=(const GUID& a, const GUID& b) { return !(a == b); }
+-struct __declspec(novtable) IUnknown {
+-    virtual HRESULT __stdcall QueryInterface(const IID& riid, void** ppv) = 0;   // 0
+-    virtual ULONG __stdcall AddRef() = 0;                                        // 1
+-    virtual ULONG __stdcall Release() = 0;                                       // 2
+-};
+-struct __declspec(novtable) INonDelegatingUnknown {
+-    virtual HRESULT __stdcall NonDelegatingQueryInterface(const IID& riid, void** ppv) = 0;
+-    virtual ULONG __stdcall NonDelegatingAddRef() = 0;
+-    virtual ULONG __stdcall NonDelegatingRelease() = 0;
+-};
+-class CBaseObject {                               // release build: only the static live-object count
+-    CBaseObject(const CBaseObject&);
+-    void operator=(const CBaseObject&);
+-    static LONG m_cObjects;
+-public:
+-    CBaseObject(const WCHAR* pName);
+-    CBaseObject(const char* pName);
+-    ~CBaseObject();
+-};
+-class __declspec(novtable) CUnknown : public INonDelegatingUnknown, public CBaseObject {
+-    IUnknown* const m_pUnknown;                   // +0x04
+-protected:
+-    LONG m_cRef;                                  // +0x08
+-public:
+-    CUnknown(const WCHAR* pName, IUnknown* pUnk);
+-    virtual ~CUnknown() {}                        // slot 3
+-    IUnknown* GetOwner() const { return m_pUnknown; }
+-    HRESULT __stdcall NonDelegatingQueryInterface(const IID& riid, void** ppv);
+-    ULONG __stdcall NonDelegatingAddRef();
+-    ULONG __stdcall NonDelegatingRelease();
+-};
+-#define DECLARE_IUNKNOWN \
+-    HRESULT __stdcall QueryInterface(const IID& riid, void** ppv) { return GetOwner()->QueryInterface(riid, ppv); } \
+-    ULONG __stdcall AddRef() { return GetOwner()->AddRef(); } \
+-    ULONG __stdcall Release() { return GetOwner()->Release(); }
+-extern "C" HRESULT __stdcall GetInterface(IUnknown* pUnk, void** ppv);   // 0x00CACBE0 (STDAPI)
+-struct CRITICAL_SECTION { void* DebugInfo; LONG LockCount; LONG RecursionCount; HANDLE OwningThread; HANDLE LockSemaphore; ULONG SpinCount; };
+-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* section);   // IAT 0x0143FE0C
+-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* section);   // IAT 0x0143FE10
+-class CCritSec {                                  // wxutil.h, release build
+-    CCritSec(const CCritSec&);
+-    CCritSec& operator=(const CCritSec&);
+-    CRITICAL_SECTION m_CritSec;
+-public:
+-    CCritSec();
+-    ~CCritSec();
+-    void Lock() { EnterCriticalSection(&m_CritSec); }
+-    void Unlock() { LeaveCriticalSection(&m_CritSec); }
+-};
+-class CAutoLock {                                 // wxutil.h
+-    CAutoLock(const CAutoLock&);
+-    CAutoLock& operator=(const CAutoLock&);
+-protected:
+-    CCritSec* m_pLock;
+-public:
+-    CAutoLock(CCritSec* plock) { m_pLock = plock; m_pLock->Lock(); }
+-    ~CAutoLock() { m_pLock->Unlock(); }
+-};
+-// ---- strmbase amfilter.h model (only what CMemAllocator::SetProperties and its bases need) ----
+-typedef struct _AMMediaType AM_MEDIA_TYPE;
+-struct IMediaSample;
+-struct ALLOCATOR_PROPERTIES { long cBuffers; long cbBuffer; long cbAlign; long cbPrefix; };
+-struct __declspec(novtable) IMemAllocator : IUnknown {
+-    virtual HRESULT __stdcall SetProperties(ALLOCATOR_PROPERTIES* pRequest, ALLOCATOR_PROPERTIES* pActual) = 0;   // 3
+-    virtual HRESULT __stdcall GetProperties(ALLOCATOR_PROPERTIES* pProps) = 0;                                    // 4
+-    virtual HRESULT __stdcall Commit() = 0;                                                                       // 5
+-    virtual HRESULT __stdcall Decommit() = 0;                                                                     // 6
+-    virtual HRESULT __stdcall GetBuffer(IMediaSample** ppBuffer, REFERENCE_TIME* pStartTime, REFERENCE_TIME* pEndTime, DWORD dwFlags) = 0;   // 7
+-    virtual HRESULT __stdcall ReleaseBuffer(IMediaSample* pBuffer) = 0;                                           // 8
+-};
+-struct IMemAllocatorNotifyCallbackTemp;
+-struct __declspec(novtable) IMemAllocatorCallbackTemp : IMemAllocator {
+-    virtual HRESULT __stdcall SetNotify(IMemAllocatorNotifyCallbackTemp* pNotify) = 0;   // 9
+-    virtual HRESULT __stdcall GetFreeCount(LONG* plBuffersFree) = 0;                     // 10
+-};
+-struct __declspec(novtable) IMediaSample : IUnknown {
+-    virtual HRESULT __stdcall GetPointer(BYTE** ppBuffer) = 0;                                   // 3
+-    virtual long __stdcall GetSize() = 0;                                                        // 4
+-    virtual HRESULT __stdcall GetTime(REFERENCE_TIME* pTimeStart, REFERENCE_TIME* pTimeEnd) = 0; // 5
+-    virtual HRESULT __stdcall SetTime(REFERENCE_TIME* pTimeStart, REFERENCE_TIME* pTimeEnd) = 0; // 6
+-    virtual HRESULT __stdcall IsSyncPoint() = 0;                                                 // 7
+-    virtual HRESULT __stdcall SetSyncPoint(BOOL bIsSyncPoint) = 0;                               // 8
+-    virtual HRESULT __stdcall IsPreroll() = 0;                                                   // 9
+-    virtual HRESULT __stdcall SetPreroll(BOOL bIsPreroll) = 0;                                   // 10
+-    virtual long __stdcall GetActualDataLength() = 0;                                            // 11
+-    virtual HRESULT __stdcall SetActualDataLength(long lLen) = 0;                                // 12
+-    virtual HRESULT __stdcall GetMediaType(AM_MEDIA_TYPE** ppMediaType) = 0;                     // 13
+-    virtual HRESULT __stdcall SetMediaType(AM_MEDIA_TYPE* pMediaType) = 0;                       // 14 (+0x38)
+-    virtual HRESULT __stdcall IsDiscontinuity() = 0;                                             // 15
+-    virtual HRESULT __stdcall SetDiscontinuity(BOOL bDiscontinuity) = 0;                         // 16
+-    virtual HRESULT __stdcall GetMediaTime(LONGLONG* pTimeStart, LONGLONG* pTimeEnd) = 0;        // 17
+-    virtual HRESULT __stdcall SetMediaTime(LONGLONG* pTimeStart, LONGLONG* pTimeEnd) = 0;        // 18
+-};
+-struct __declspec(novtable) IMediaSample2 : IMediaSample {
+-    virtual HRESULT __stdcall GetProperties(DWORD cbProperties, BYTE* pbProperties) = 0;         // 19
+-    virtual HRESULT __stdcall SetProperties(DWORD cbProperties, const BYTE* pbProperties) = 0;   // 20
+-};
+-class CBaseAllocator;
+-class CMediaSample : public IMediaSample2 {      // amfilter.h
+-protected:
+-    friend class CBaseAllocator;
+-    enum { Sample_SyncPoint = 0x01, Sample_Preroll = 0x02, Sample_Discontinuity = 0x04, Sample_TypeChanged = 0x08,
+-           Sample_TimeValid = 0x10, Sample_MediaTimeValid = 0x20, Sample_TimeDiscontinuity = 0x40, Sample_StopValid = 0x100,
+-           Sample_ValidFlags = 0x1FF };
+-    DWORD m_dwFlags;                              // +0x04
+-    DWORD m_dwTypeSpecificFlags;                  // +0x08
+-    BYTE* m_pBuffer;                              // +0x0C
+-    LONG m_lActual;                               // +0x10
+-    LONG m_cbBuffer;                              // +0x14
+-    CBaseAllocator* m_pAllocator;                 // +0x18
+-    CMediaSample* m_pNext;                        // +0x1C
+-    REFERENCE_TIME m_Start;                       // +0x20
+-    REFERENCE_TIME m_End;                         // +0x28
+-    LONGLONG m_MediaStart;                        // +0x30
+-    LONG m_MediaEnd;                              // +0x38
+-    AM_MEDIA_TYPE* m_pMediaType;                  // +0x3C
+-    DWORD m_dwStreamId;                           // +0x40
+-public:
+-    LONG m_cRef;                                  // +0x44
+-    virtual ~CMediaSample();
+-    HRESULT __stdcall QueryInterface(const IID& riid, void** ppv);
+-    ULONG __stdcall AddRef();
+-    ULONG __stdcall Release();
+-    HRESULT SetPointer(BYTE* ptr, LONG cBytes);
+-    HRESULT __stdcall GetPointer(BYTE** ppBuffer);
+-    long __stdcall GetSize();
+-    HRESULT __stdcall GetTime(REFERENCE_TIME* pTimeStart, REFERENCE_TIME* pTimeEnd);
+-    HRESULT __stdcall SetTime(REFERENCE_TIME* pTimeStart, REFERENCE_TIME* pTimeEnd);
+-    HRESULT __stdcall IsSyncPoint();
+-    HRESULT __stdcall SetSyncPoint(BOOL bIsSyncPoint);
+-    HRESULT __stdcall IsPreroll();
+-    HRESULT __stdcall SetPreroll(BOOL bIsPreroll);
+-    long __stdcall GetActualDataLength();
+-    HRESULT __stdcall SetActualDataLength(long lActual);
+-    HRESULT __stdcall GetMediaType(AM_MEDIA_TYPE** ppMediaType);
+-    HRESULT __stdcall SetMediaType(AM_MEDIA_TYPE* pMediaType);
+-    HRESULT __stdcall IsDiscontinuity();
+-    HRESULT __stdcall SetDiscontinuity(BOOL bDiscontinuity);
+-    HRESULT __stdcall GetMediaTime(LONGLONG* pTimeStart, LONGLONG* pTimeEnd);
+-    HRESULT __stdcall SetMediaTime(LONGLONG* pTimeStart, LONGLONG* pTimeEnd);
+-    HRESULT __stdcall GetProperties(DWORD cbProperties, BYTE* pbProperties);
+-    HRESULT __stdcall SetProperties(DWORD cbProperties, const BYTE* pbProperties);
+-};
+-class __declspec(novtable) CBaseAllocator : public CUnknown, public IMemAllocatorCallbackTemp, public CCritSec {
+-    // IMemAllocatorCallbackTemp +0x0C, CCritSec +0x10
+-    class CSampleList;
+-    friend class CSampleList;
+-    static CMediaSample*& NextSample(CMediaSample* pSample) { return pSample->m_pNext; }
+-    class CSampleList {
+-    public:
+-        CSampleList() : m_List(0), m_nOnList(0) {}
+-        CMediaSample* Head() const { return m_List; }
+-        CMediaSample* Next(CMediaSample* pSample) const { return CBaseAllocator::NextSample(pSample); }
+-        int GetCount() const { return m_nOnList; }
+-        void Add(CMediaSample* pSample) { CBaseAllocator::NextSample(pSample) = m_List; m_List = pSample; m_nOnList++; }
+-        CMediaSample* RemoveHead() {
+-            CMediaSample* pSample = m_List;
+-            if (pSample != 0) { m_List = CBaseAllocator::NextSample(m_List); m_nOnList--; }
+-            return pSample;
+-        }
+-        void Remove(CMediaSample* pSample);
+-    public:
+-        CMediaSample* m_List;
+-        int m_nOnList;
+-    };
+-protected:
+-    CSampleList m_lFree;                          // +0x28
+-    HANDLE m_hSem;                                // +0x30
+-    long m_lWaiting;                              // +0x34
+-    long m_lCount;                                // +0x38
+-    long m_lAllocated;                            // +0x3C
+-    long m_lSize;                                 // +0x40
+-    long m_lAlignment;                            // +0x44
+-    long m_lPrefix;                               // +0x48
+-    BOOL m_bChanged;                              // +0x4C
+-    BOOL m_bCommitted;                            // +0x50
+-    BOOL m_bDecommitInProgress;                   // +0x54
+-    IMemAllocatorNotifyCallbackTemp* m_pNotify;   // +0x58
+-    BOOL m_fEnableReleaseCallback;                // +0x5C
+-    virtual void Free() = 0;                      // primary slot 4
+-    virtual HRESULT Alloc();                      // primary slot 5
+-public:
+-    virtual ~CBaseAllocator();
+-    DECLARE_IUNKNOWN
+-    HRESULT __stdcall NonDelegatingQueryInterface(const IID& riid, void** ppv);
+-    HRESULT __stdcall SetProperties(ALLOCATOR_PROPERTIES* pRequest, ALLOCATOR_PROPERTIES* pActual);
+-    HRESULT __stdcall GetProperties(ALLOCATOR_PROPERTIES* pProps);
+-    HRESULT __stdcall Commit();
+-    HRESULT __stdcall Decommit();
+-    HRESULT __stdcall GetBuffer(IMediaSample** ppBuffer, REFERENCE_TIME* pStartTime, REFERENCE_TIME* pEndTime, DWORD dwFlags);
+-    HRESULT __stdcall ReleaseBuffer(IMediaSample* pBuffer);
+-    HRESULT __stdcall SetNotify(IMemAllocatorNotifyCallbackTemp* pNotify);
+-    HRESULT __stdcall GetFreeCount(LONG* plBuffersFree);
+-    void NotifySample();
+-    void SetWaiting() { m_lWaiting++; }
+-};
++// Layout: engine/CMemAllocator.h.
++#include "engine/CMemAllocator.h"
+ struct SYSTEM_INFO {                              // winbase.h, 0x24 bytes
+     unsigned short wProcessorArchitecture;
+     unsigned short wReserved;
+-    DWORD dwPageSize;
++    unsigned long dwPageSize;
+     void* lpMinimumApplicationAddress;
+     void* lpMaximumApplicationAddress;
+-    DWORD dwActiveProcessorMask;
+-    DWORD dwNumberOfProcessors;
+-    DWORD dwProcessorType;
+-    DWORD dwAllocationGranularity;                // +0x1C
++    unsigned long dwActiveProcessorMask;
++    unsigned long dwNumberOfProcessors;
++    unsigned long dwProcessorType;
++    unsigned long dwAllocationGranularity;                // +0x1C
+     unsigned short wProcessorLevel;
+     unsigned short wProcessorRevision;
+ };
+@@ -249,32 +37,16 @@ extern "C" void* __cdecl memset(void* dst, int c, unsigned int n);
+ #pragma intrinsic(memset)
+ #define ZeroMemory(Destination, Length) memset((Destination), 0, (Length))
+ #define TRUE 1
+-#define NOERROR 0
+-#define E_POINTER                 ((HRESULT)0x80004003L)
+-#define VFW_E_BADALIGN            ((HRESULT)0x8004020EL)
+-#define VFW_E_ALREADY_COMMITTED   ((HRESULT)0x8004020FL)
+-#define VFW_E_BUFFERS_OUTSTANDING ((HRESULT)0x80040210L)
+-#define CheckPointer(p, ret) { if ((p) == 0) return (ret); }
+-
+-class CMemAllocator : public CBaseAllocator {    // amfilter.h
+-protected:
+-    BYTE* m_pBuffer;                              // +0x60 combined memory for all buffers
+-    void Free();
+-    void ReallyFree();
+-    HRESULT Alloc();
+-public:
+-    static CUnknown* CreateInstance(IUnknown*, HRESULT*);   // 0x00CAC9D0
+-    HRESULT __stdcall SetProperties(ALLOCATOR_PROPERTIES* pRequest, ALLOCATOR_PROPERTIES* pActual);
+-    CMemAllocator(WCHAR*, IUnknown*, HRESULT*);
+-    ~CMemAllocator();
+-};
++#define VFW_E_BADALIGN            ((long)0x8004020EL)
++#define VFW_E_ALREADY_COMMITTED   ((long)0x8004020FL)
++#define VFW_E_BUFFERS_OUTSTANDING ((long)0x80040210L)
+ 
+-HRESULT __stdcall CMemAllocator::SetProperties(ALLOCATOR_PROPERTIES* pRequest, ALLOCATOR_PROPERTIES* pActual)
++long __stdcall CMemAllocator::SetProperties(_AllocatorProperties* pRequest, _AllocatorProperties* pActual)
+ {
+     CheckPointer(pActual, E_POINTER);
+     CAutoLock cObjectLock(this);
+ 
+-    ZeroMemory(pActual, sizeof(ALLOCATOR_PROPERTIES));
++    ZeroMemory(pActual, sizeof(_AllocatorProperties));
+ 
+     SYSTEM_INFO SysInfo;
+     GetSystemInfo(&SysInfo);
+@@ -291,13 +63,13 @@ HRESULT __stdcall CMemAllocator::SetProperties(ALLOCATOR_PROPERTIES* pRequest, A
+     }
+ 
+     /* Must be no outstanding buffers */
+-    if (m_lFree.GetCount() < m_lAllocated) {
++    if (m_lFree.m_nOnList < m_lAllocated) {
+         return VFW_E_BUFFERS_OUTSTANDING;
+     }
+ 
+     // round length up to alignment - remember that prefix is included in the alignment
+-    LONG lSize = pRequest->cbBuffer + pRequest->cbPrefix;
+-    LONG lRemainder = lSize % pRequest->cbAlign;
++    long lSize = pRequest->cbBuffer + pRequest->cbPrefix;
++    long lRemainder = lSize % pRequest->cbAlign;
+     if (lRemainder != 0) {
+         lSize = lSize - lRemainder + pRequest->cbAlign;
+     }
+@@ -309,4 +81,4 @@ HRESULT __stdcall CMemAllocator::SetProperties(ALLOCATOR_PROPERTIES* pRequest, A
+ 
+     m_bChanged = TRUE;
+     return NOERROR;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ca/CVsyncCallbackTimer_CVsyncCallbackTimer00cabe00ctor_00cabe00.cpp b/rebuild/src/compiled/00/ca/CVsyncCallbackTimer_CVsyncCallbackTimer00cabe00ctor_00cabe00.cpp
+index 208d3c3d99..f00f85902f 100644
+--- a/rebuild/src/compiled/00/ca/CVsyncCallbackTimer_CVsyncCallbackTimer00cabe00ctor_00cabe00.cpp
++++ b/rebuild/src/compiled/00/ca/CVsyncCallbackTimer_CVsyncCallbackTimer00cabe00ctor_00cabe00.cpp
+@@ -1,53 +1,24 @@
+-// Leaf: ??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z
+-// Flags: /O2 /Oy /W3 /EHsc
+-// CVsyncCallbackTimer::CVsyncCallbackTimer(CSource*, const CVsyncCallbackTimer*) -- EH-framed constructor (vtable 0x012BF69C): words +4/+8 zeroed, the source stored at +0xc, +0x14 set to 1, the info member at +0x18 built with 0 (@ 0x00CB12E0, state 0); the source's command interface at +0xc referenced (`__stdcall` slot 1 with `this` pushed); without a template the source's virtual slots 5 and 6 fill +0x10 and +8, else +4/+8/+0x10 are copied from the template and its info list copied (@ 0x00CB1540)
+-// Name: the member at +0x18 is CEnumPins::m_PinCache, a CGenericList<CBasePin> (DirectShow amfilter.h), destructor 0x00CA7A10.
++// CEnumPins::CEnumPins(CBaseFilter* pFilter, CEnumPins* pEnumPins) -- strmbase amfilter.cpp: an enumerator over the filter's pins, fresh or continuing another one
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z -- 198 bytes verified against Fable.exe 0x00CABE00
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CABE00, oracle length 198 bytes. Built under /EHsc.
+-// Retail bytes:  ... mov eax,[esp+14h] ; push esi ; mov esi,ecx ; push edi ; lea edi,[esi+18h] ; push 0 ; mov ecx,edi ; mov [esp+0Ch],esi ; mov dword ptr [esi],012BF69Ch ; mov dword ptr [esi+4],0 ; mov dword ptr [esi+8],0 ; mov [esi+0Ch],eax ; mov dword ptr [esi+14h],1 ; call CVsyncCallbackTimerInfo::CVsyncCallbackTimerInfo ; mov eax,[esi+0Ch] ; mov ecx,[eax+0Ch] ; add eax,0Ch ; push eax ; mov dword ptr [esp+18h],0 ; call [ecx+4] ; mov eax,[esp+20h] ; test eax,eax ; jne copy ; mov ecx,[esi+0Ch] ; mov edx,[ecx] ; call [edx+14h] ; mov ecx,[esi+0Ch] ; mov [esi+10h],eax ; mov eax,[ecx] ; call [eax+18h] ; mov [esi+8],eax ; ... ret 8 ; copy: mov ecx,[eax+4] ; mov [esi+4],ecx ; mov edx,[eax+8] ; mov [esi+8],edx ; mov ecx,[eax+10h] ; add eax,18h ; mov [esi+10h],ecx ; push eax ; mov ecx,edi ; call CVsyncCallbackTimerInfo::CopyFrom ; ... ret 8
+-// The source has the same head/interface layout as the audio streams (0x00CA7120); the
+-// interface call through the derived pointer adjusts unchecked. Named from the manifest.
+-struct CSourceHead_00cabe00 {              // the 12 bytes in front of the command interface
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual long GetPeriod();              // slot 5
+-    virtual long GetPhase();               // slot 6
+-    long m_a, m_b;
+-};
+-
+-struct ICommandTarget_00cabe00 {           // +0xc of the source: COM-style, `this` pushed
+-    virtual long __stdcall QueryInterface();
+-    virtual unsigned long __stdcall AddRef();        // slot 1
+-    virtual unsigned long __stdcall Release();       // slot 2
+-};
+-
+-struct CSource_00cabe00 : CSourceHead_00cabe00, ICommandTarget_00cabe00 { };
+-
+-class CBasePin;
++// Leaf: ??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z
++// Flags: /O2 /Oy /W3 /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CABE00, 198 bytes, EH-framed (the m_PinCache list 0x00CA7A10), thiscall, `ret 8`; stores the table 0x012BF69C.
++// Callees: CBaseList::CBaseList 0x00CB12E0 and AddTail(list) 0x00CB1540 (wxlist.h), the filter's AddRef, GetPinVersion (slot 5) and GetPinCount (slot 6).
++// Layout: engine/CEnumPins.h.
+ #define FABLE_RETAIL_CBASELIST_ADDTAIL_LIST
+-#include "engine/CBaseList.h"
+-
+-struct CVsyncCallbackTimer_00cabe00 {      // vtable 0x012BF69C
+-    virtual void v00();
+-    long m_4;
+-    long m_phase;                          // +8
+-    CSource_00cabe00* m_pSource;           // +0xc
+-    long m_period;                         // +0x10
+-    long m_14;
+-    CGenericList<CBasePin> m_info;   // +0x18
+-    CVsyncCallbackTimer_00cabe00(CSource_00cabe00* source, const CVsyncCallbackTimer_00cabe00* other);
+-};
++#include "engine/CEnumPins.h"
+ 
+-CVsyncCallbackTimer_00cabe00::CVsyncCallbackTimer_00cabe00(CSource_00cabe00* source, const CVsyncCallbackTimer_00cabe00* other)
+-    : m_4(0), m_phase(0), m_pSource(source), m_14(1), m_info(0)
++CEnumPins::CEnumPins(CBaseFilter* pFilter, CEnumPins* pEnumPins)
++    : m_Position(0), m_PinCount(0), m_pFilter(pFilter), m_cRef(1), m_PinCache(0)
+ {
+-    m_pSource->AddRef();
+-    if (!other) {
+-        m_period = m_pSource->GetPeriod();
+-        m_phase = m_pSource->GetPhase();
++    m_pFilter->AddRef();
++    if (!pEnumPins) {
++        m_Version = m_pFilter->GetPinVersion();
++        m_PinCount = m_pFilter->GetPinCount();
+         return;
+     }
+-    m_4 = other->m_4;
+-    m_phase = other->m_phase;
+-    m_period = other->m_period;
+-    m_info.AddTail((CGenericList<CBasePin>*)&other->m_info);
+-}
+\ No newline at end of file
++    m_Position = pEnumPins->m_Position;
++    m_PinCount = pEnumPins->m_PinCount;
++    m_Version = pEnumPins->m_Version;
++    m_PinCache.AddTail(&pEnumPins->m_PinCache);
++}
+diff --git a/rebuild/src/compiled/00/ca/gapscan_sub00ca8590_00ca8590.cpp b/rebuild/src/compiled/00/ca/gapscan_sub00ca8590_00ca8590.cpp
+index 80fa3e0e60..a3542daf00 100644
+--- a/rebuild/src/compiled/00/ca/gapscan_sub00ca8590_00ca8590.cpp
++++ b/rebuild/src/compiled/00/ca/gapscan_sub00ca8590_00ca8590.cpp
+@@ -1,4 +1,7 @@
+-// Constant-return member: returns 0x80004001. __fastcall this=ecx.
++// CBasePin::Notify(IBaseFilter*, Quality) -- strmbase amfilter.cpp: not implemented by the base pin
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ?Notify@CBasePin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z -- 8 bytes verified against Fable.exe 0x00CA8590
+-struct T { int Get(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7); };
+-int T::Get(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7) { return 0x80004001; }
+\ No newline at end of file
++// Leaf: ?Notify@CBasePin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CA8590; slot 3 of the IQualityControl table 0x012BF748.
++#define FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23
++#include "engine/CBasePin.h"
++long __stdcall CBasePin::Notify(IBaseFilter*, Quality) { return 0x80004001L; }   // E_NOTIMPL
+diff --git a/rebuild/src/compiled/00/ca/gapscan_sub00ca8ec0_00ca8ec0.cpp b/rebuild/src/compiled/00/ca/gapscan_sub00ca8ec0_00ca8ec0.cpp
+index faf1e71d6d..b3b16ea97b 100644
+--- a/rebuild/src/compiled/00/ca/gapscan_sub00ca8ec0_00ca8ec0.cpp
++++ b/rebuild/src/compiled/00/ca/gapscan_sub00ca8ec0_00ca8ec0.cpp
+@@ -1,3 +1,11 @@
+-// Constant-return member: returns 0x80004001. __fastcall this=ecx.
+-struct T { int Get(int a0, int a1); };
+-int T::Get(int a0, int a1) { return 0x80004001; }
+\ No newline at end of file
++// CBaseInputPin::GetAllocatorRequirements(ALLOCATOR_PROPERTIES* pProps) -- strmbase amfilter.cpp: no requirements, E_NOTIMPL
++// Leaf: ?GetAllocatorRequirements@CBaseInputPin@@UAGJPAU_AllocatorProperties@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CA8EC0, 8 bytes, STDMETHODIMP: `this` on the stack, `ret 8`.
++// Name: slot 5 of CRendererInputPin's IMemInputPin table 0x012BF388, its only reference; strmif.h and the vendor object renbase.obj have it there.
++// Layout: engine/CRendererInputPin.h.
++#include "engine/CRendererInputPin.h"
++
++long __stdcall CBaseInputPin::GetAllocatorRequirements(_AllocatorProperties*)
++{
++    return (long)0x80004001L;                   // E_NOTIMPL
++}
+diff --git a/rebuild/src/compiled/00/ca/global_func00ca5510_00ca5510.cpp b/rebuild/src/compiled/00/ca/global_func00ca5510_00ca5510.cpp
+index abcffb6ca3..a07a3ccc2e 100644
+--- a/rebuild/src/compiled/00/ca/global_func00ca5510_00ca5510.cpp
++++ b/rebuild/src/compiled/00/ca/global_func00ca5510_00ca5510.cpp
+@@ -1,25 +1,8 @@
+-// func_00ca5510(void* block) -- call operation 2 of the owner stored two words before `block`, passing the owner
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CA5510, length 16 bytes (16 with padding; the next body follows at
+-// 0x00CA5520). Reached by tail jumps from 0x00CA6195 and 0x00CA61C8 and stored in the function table at 0x012BF3C8
+-// (not an RTTI vtable). The catalogue row 00ca5510 (75 bytes) held this body and three members at 0x00CA5520,
+-// 0x00CA5530, 0x00CA5540 (skipped ledger, chunk 901).
+-// Shape: `mov eax,[esp+4] ; mov eax,[eax-8] ; mov ecx,[eax] ; mov [esp+4],eax ; jmp [ecx+8]` -- the owner pointer
+-// read from the block's header (-8), its operation table's third entry tail-called with the owner replacing the
+-// argument in place (a __cdecl callee, so ecx is free to hold the table).
+-struct SBlockOwner_Retail;
+-
+-struct SBlockOps_Retail {                        // the owner's operation table
+-    void (__cdecl* op0)(SBlockOwner_Retail*);
+-    void (__cdecl* op1)(SBlockOwner_Retail*);
+-    void (__cdecl* op2)(SBlockOwner_Retail*);
+-};
+-
+-struct SBlockOwner_Retail {
+-    SBlockOps_Retail* ops;
+-};
+-
+-void __cdecl func_00ca5510(void* block)
+-{
+-    SBlockOwner_Retail* owner = reinterpret_cast<SBlockOwner_Retail**>(block)[-2];
+-    owner->ops->op2(owner);
+-}
+\ No newline at end of file
++// CBaseInputPin::Release() -- combase.h DECLARE_IUNKNOWN: forwarded to the pin's owner
++// Leaf: ?Release@CBaseInputPin@@UAGKXZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CA5510, 16 bytes, __stdcall: `this` is the IPin part (+0x0C), the owner (CUnknown::m_pUnknown) is read at [this-8].
++// Name: slot 2 of CRendererInputPin's IPin table 0x012BF3C0, where the vendor object renbase.obj has this symbol; the thunks 0x00CA6170 .. 0x00CA6190
++//   and 0x00CA61A0 .. 0x00CA61C0 of the same class jump here. CDynamicOutputPin has its own three at 0x00CA96F0 .. 0x00CA9710.
++// TU: inline in amfilter.h, so VC7.1 emits it with the vftable that holds it, in the unit of the constructor 0x00CA4F40, included below with no code of its own (Option S).
++#include "../src/compiled/00/ca/CEnginePrimitiveTypeInfoDerived00ca4f40_CEnginePrimitiveTypeInfoDerived00ca4f40_00ca4f40.cpp"
+diff --git a/rebuild/src/compiled/00/ca/unattributed_CTCGraphicAppearanceAnimatedMesh00ca7a20_00ca7a20.cpp b/rebuild/src/compiled/00/ca/unattributed_CTCGraphicAppearanceAnimatedMesh00ca7a20_00ca7a20.cpp
+index f5000b6061..d6585e8c33 100644
+--- a/rebuild/src/compiled/00/ca/unattributed_CTCGraphicAppearanceAnimatedMesh00ca7a20_00ca7a20.cpp
++++ b/rebuild/src/compiled/00/ca/unattributed_CTCGraphicAppearanceAnimatedMesh00ca7a20_00ca7a20.cpp
+@@ -1,37 +1,14 @@
+-// CTCGraphicAppearanceAnimatedMesh_00ca7a20::~CTCGraphicAppearanceAnimatedMesh_00ca7a20() -- EH-framed destructor: own vtable (0x012BF69C), the COM-style interface embedded at +0xc of the owner at +0xc released (`__stdcall` slot 2 with `this` pushed), then the member at +0x18 destroyed out of line (@ 0x00CB1890)
++// CEnumPins::~CEnumPins() -- strmbase amfilter.cpp: release the filter, then the implicit destructor of the pin cache (~CBaseList 0x00CB1890)
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??1CEnumPins@@UAE@XZ -- 88 bytes verified against Fable.exe 0x00CA7A20
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CA7A20, oracle length 88 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset vtable ; mov eax,[esi+0Ch] ; mov ecx,[eax+0Ch] ; add eax,0Ch ; push eax ; mov dword ptr [esp+14h],0 ; call [ecx+8] ; lea ecx,[esi+18h] ; mov dword ptr [esp+10h],-1 ; call ~CMember ; mov ecx,[esp+8] ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// The call loads the embedded interface's vtable into ecx and pushes the interface itself: a
+-// COM-style `__stdcall` virtual (slot 2 = Release). EH state 0 covers the body (the member at
+-// +0x18 is alive; the base is trivially destructible). The manifest label (`GetMeshesUsed`) is
+-// propagated garbage; the class is named by address.
+-struct IUnknown_00ca7a20 {                 // COM-style: `this` is pushed as the first stack argument
+-    virtual long __stdcall QueryInterface();
+-    virtual unsigned long __stdcall AddRef();
+-    virtual unsigned long __stdcall Release();   // slot 2
+-};
+-
+-struct CMeshOwner_00ca7a20 {
+-    unsigned char _pad[0xc];
+-    IUnknown_00ca7a20 m_resource;          // +0xc: the embedded interface object
+-};
+-
+-struct CMember_00ca7a20 {                  // +0x18
+-    unsigned char _body[4];
+-    ~CMember_00ca7a20();                   // 0x00CB1890
+-};
+-
+-struct CTCGraphicAppearanceAnimatedMesh_00ca7a20 {   // vtable 0x012BF69C
+-    virtual void v00();
+-    unsigned char _pad[8];
+-    CMeshOwner_00ca7a20* m_pOwner;         // +0xc
+-    unsigned char _pad2[8];
+-    CMember_00ca7a20 m_member;             // +0x18
+-    ~CTCGraphicAppearanceAnimatedMesh_00ca7a20();
+-};
+-
+-CTCGraphicAppearanceAnimatedMesh_00ca7a20::~CTCGraphicAppearanceAnimatedMesh_00ca7a20()
++// Leaf: ??1CEnumPins@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CA7A20, 88 bytes; vftable 0x012BF69C (seven IEnumPins slots, then the deleting destructor 0x00CAAF90).
++//   m_pFilter->Release() is a virtual call through CBaseFilter's IBaseFilter subobject at +0x0C (`add eax,0Ch ; push eax ; call [ecx+8]`).
++//   EH state 0 covers the body; its funclet 0x01216C00 calls ~CGenericList<CBasePin> 0x00CA7A10.
++// Layout: engine/CEnumPins.h.
++#include "engine/CEnumPins.h"
++
++CEnumPins::~CEnumPins()
+ {
+-    m_pOwner->m_resource.Release();
+-}
+\ No newline at end of file
++    m_pFilter->Release();
++}
+diff --git a/rebuild/src/compiled/00/ca/unattributed_GetOrCreateStateGroup00ca6a30_00ca6a30.cpp b/rebuild/src/compiled/00/ca/unattributed_GetOrCreateStateGroup00ca6a30_00ca6a30.cpp
+index d4a487021d..559de4a05c 100644
+--- a/rebuild/src/compiled/00/ca/unattributed_GetOrCreateStateGroup00ca6a30_00ca6a30.cpp
++++ b/rebuild/src/compiled/00/ca/unattributed_GetOrCreateStateGroup00ca6a30_00ca6a30.cpp
+@@ -1,50 +1,26 @@
+-// CAudioHost_00ca6a30::GetOrCreateStateGroup(long) -- EH-framed: under a one-word scoped lock over the critical section at +0xc4 (state 0), 0 when the mode is set; the cached group at +0x78 when present; else a 0xe0-byte group is allocated (`new`, state 1) and built with `this`, the address of a zeroed error word (homed in the dead argument slot) and the name "I" (@ 0x00CA4F40), cached at +0x78; 0 when the allocation failed, and when the error word went negative the group is deleted through its virtual destructor (slot 3), the cache cleared and 0 returned
++// CBaseRenderer::GetPin(int n) -- strmbase renbase.cpp: under m_ObjectCreationLock, 0 for any pin but the first; the renderer's input pin, created on the first call
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/renbase.cpp) ?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z -- 207 bytes verified against Fable.exe 0x00CA6A30
++// Leaf: ?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CA6A30, oracle length 207 bytes. Built under /EHsc.
+-// Retail bytes:  ... lea edi,[esi+0C4h] ; push edi ; mov [esp+10h],edi ; call [__imp_EnterCriticalSection] ; mov eax,[esp+24h] ; xor ebx,ebx ; cmp eax,ebx ; mov [esp+1Ch],ebx ; jne zero ; cmp [esi+78h],ebx ; jne have ; push 0E0h ; mov [esp+28h],ebx ; call operator new ; add esp,4 ; mov [esp+10h],eax ; cmp eax,ebx ; mov byte ptr [esp+1Ch],1 ; je null ; push offset "I" ; lea ecx,[esp+28h] ; push ecx ; push esi ; mov ecx,eax ; call CAIStateGroup::CAIStateGroup ; jmp built ; null: xor eax,eax ; built: cmp eax,ebx ; mov [esp+1Ch],bl ; mov [esi+78h],eax ; je zero ; cmp [esp+24h],ebx ; jge have ; mov edx,[eax] ; push 1 ; mov ecx,eax ; call [edx+0Ch] ; mov [esi+78h],ebx ; zero: push edi ; call [__imp_LeaveCriticalSection] ; ... xor eax,eax ... ret 4 ; have: mov esi,[esi+78h] ; push edi ; call [__imp_LeaveCriticalSection] ; ... mov eax,esi ... ret 4
+-// The error word and the `new` temporary share the frame with the lock; the mode argument is
+-// dead after its test, so the error word takes its slot. The manifest label is a description;
+-// the group callee carries the PDB class (CAIStateGroup_WhisperPotionCombat); named by address.
+-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
+-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);
++// Place: slot 7 of the CUnknown tables 0x012BF498, 0x012BF5D8 and 0x0129D08C. Callee: ??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z 0x00CA4F40.
++// Layout: engine/CRendererInputPin.h.
++#include "engine/CRendererInputPin.h"
+ 
+-struct CSectionLock_00ca6a30 {             // scoped critical-section holder
+-    void* m_pSection;
+-    CSectionLock_00ca6a30(void* section) : m_pSection(section) { EnterCriticalSection(m_pSection); }
+-    ~CSectionLock_00ca6a30() { LeaveCriticalSection(m_pSection); }
+-};
+-
+-struct CAudioHost_00ca6a30;
+-struct CAIStateGroup_00ca6a30 {            // 0xe0 bytes
+-    virtual void v00(); virtual void v01(); virtual void v02();
+-    virtual ~CAIStateGroup_00ca6a30();     // slot 3 (scalar deleting destructor)
+-    unsigned char _body[0xdc];
+-    CAIStateGroup_00ca6a30(CAudioHost_00ca6a30* host, long* error, const char* name);   // 0x00CA4F40
+-};
+-
+-struct CAudioHost_00ca6a30 {
+-    unsigned char _pad[0x78];
+-    CAIStateGroup_00ca6a30* m_pGroup;      // +0x78
+-    unsigned char _pad2[0x48];
+-    unsigned char m_section[0x18];         // +0xc4
+-    CAIStateGroup_00ca6a30* GetOrCreateStateGroup(long mode);
+-};
+-
+-CAIStateGroup_00ca6a30* CAudioHost_00ca6a30::GetOrCreateStateGroup(long mode)
++CBasePin* CBaseRenderer::GetPin(int n)
+ {
+-    CSectionLock_00ca6a30 lock(m_section);
+-    if (mode != 0)
++    CAutoLock cObjectCreationLock(&m_ObjectCreationLock);
++    if (n != 0)
+         return 0;
+-    if (m_pGroup == 0) {
+-        long error = 0;
+-        m_pGroup = new CAIStateGroup_00ca6a30(this, &error, "I");
+-        if (m_pGroup == 0)
++    if (m_pInputPin == 0) {
++        long hr = 0;
++        m_pInputPin = new CRendererInputPin(this, &hr, L"In");
++        if (m_pInputPin == 0)
+             return 0;
+-        if (error < 0) {
+-            delete m_pGroup;
+-            m_pGroup = 0;
++        if (hr < 0) {
++            delete m_pInputPin;
++            m_pInputPin = 0;
+             return 0;
+         }
+     }
+-    return m_pGroup;
+-}
+\ No newline at end of file
++    return m_pInputPin;
++}
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012169f0_012169f0.cpp b/rebuild/src/compiled/01/21/global_Unwind012169f0_012169f0.cpp
+index 9d0f494c2e..d7843fd034 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012169f0_012169f0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012169f0_012169f0.cpp
+@@ -5,4 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012169F0, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??1CBaseRenderer@@UAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca6370.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012169f8_012169f8.cpp b/rebuild/src/compiled/01/21/global_Unwind012169f8_012169f8.cpp
+index 38402b7c7e..2c4adefb35 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012169f8_012169f8.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012169f8_012169f8.cpp
+@@ -5,4 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012169F8, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x8) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??1CBaseRenderer@@UAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca6370.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216a03_01216a03.cpp b/rebuild/src/compiled/01/21/global_Unwind01216a03_01216a03.cpp
+index a0eee78914..f6c0c0bd7d 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216a03_01216a03.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216a03_01216a03.cpp
+@@ -5,4 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216A03, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x13) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??1CBaseRenderer@@UAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca6370.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216a0e_01216a0e.cpp b/rebuild/src/compiled/01/21/global_Unwind01216a0e_01216a0e.cpp
+index 7f407dc170..fdeb193c67 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216a0e_01216a0e.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216a0e_01216a0e.cpp
+@@ -5,4 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216A0E, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x1e) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??1CBaseRenderer@@UAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca6370.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216a19_01216a19.cpp b/rebuild/src/compiled/01/21/global_Unwind01216a19_01216a19.cpp
+index f093a3fbde..deaba30f5a 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216a19_01216a19.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216a19_01216a19.cpp
+@@ -5,4 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216A19, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x29) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??1CBaseRenderer@@UAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca6370.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216a24_01216a24.cpp b/rebuild/src/compiled/01/21/global_Unwind01216a24_01216a24.cpp
+index 4081db854a..84713b189b 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216a24_01216a24.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216a24_01216a24.cpp
+@@ -5,4 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216A24, oracle length 14 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x34) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??1CBaseRenderer@@UAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca6370.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216a32_01216a32.cpp b/rebuild/src/compiled/01/21/global_Unwind01216a32_01216a32.cpp
+index 3ef7504b2f..b559e7ed35 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216a32_01216a32.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216a32_01216a32.cpp
+@@ -5,4 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216A32, oracle length 14 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x42) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??1CBaseRenderer@@UAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca6370.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216ad0_01216ad0.cpp b/rebuild/src/compiled/01/21/global_Unwind01216ad0_01216ad0.cpp
+index 85f680194b..3fe1a284f6 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216ad0_01216ad0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216ad0_01216ad0.cpp
+@@ -5,4 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216AD0, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/ca/unattributed_GetOrCreateStateGroup00ca6a30_00ca6a30.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216ad8_01216ad8.cpp b/rebuild/src/compiled/01/21/global_Unwind01216ad8_01216ad8.cpp
+index 1a2d2402a7..f7db0319bf 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216ad8_01216ad8.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216ad8_01216ad8.cpp
+@@ -5,4 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216AD8, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x8) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/ca/unattributed_GetOrCreateStateGroup00ca6a30_00ca6a30.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216c00_01216c00.cpp b/rebuild/src/compiled/01/21/global_Unwind01216c00_01216c00.cpp
+index 5ad1cfe093..49f87d32b7 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216c00_01216c00.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216c00_01216c00.cpp
+@@ -5,4 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216C00, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Leaf: ??1CEnumPins@@UAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/ca/unattributed_CTCGraphicAppearanceAnimatedMesh00ca7a20_00ca7a20.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216dc0_01216dc0.cpp b/rebuild/src/compiled/01/21/global_Unwind01216dc0_01216dc0.cpp
+index 1bb8aae53e..48247bb141 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216dc0_01216dc0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216dc0_01216dc0.cpp
+@@ -7,4 +7,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216DC0, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
++// Leaf: ??1CMemAllocator@@UAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/ca/CMemAllocator_CMemAllocator_00caa410.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216e60_01216e60.cpp b/rebuild/src/compiled/01/21/global_Unwind01216e60_01216e60.cpp
+index 123f24c232..1ccfeba74b 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216e60_01216e60.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216e60_01216e60.cpp
+@@ -7,4 +7,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01216E60, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
++// Leaf: ??1CBaseFilter@@UAE@XZ
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/ca/CJoystickDX_CJoystickDX_00caaac0.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01217020_01217020.cpp b/rebuild/src/compiled/01/21/global_Unwind01217020_01217020.cpp
+index 2a79a757ec..4586a7341a 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01217020_01217020.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01217020_01217020.cpp
+@@ -5,6 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01217020, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z
++// Leaf: ??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/ca/CVsyncCallbackTimer_CVsyncCallbackTimer00cabe00ctor_00cabe00.cpp"
+\ No newline at end of file

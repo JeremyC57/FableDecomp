@@ -1,0 +1,36 @@
+address	field	old	new
+00ca4f40	Module	CEnginePrimitiveTypeInfoDerived_00ca4f40	CRendererInputPin
+00ca4f40	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00ca53c0	Module	CBasePin	CBaseInputPin
+00ca53c0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00ca53f0	Module	CBasePin	CBaseInputPin
+00ca53f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00ca5510	Module	_global	CBaseInputPin
+00ca5510	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00ca6a30	Module	_unattributed	CBaseRenderer
+00ca71e0	Module	CVtable_012bf408	CRendererInputPin
+00ca71e0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00ca7310	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00ca7340	Module	CVtable_012bf498	CBaseRenderer
+00ca7340	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00ca73d0	Module	CVtable_012bf5d8	CBaseVideoRenderer
+00ca73d0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00ca7a20	Module	_unattributed	CEnumPins
+00ca8590	Module	_gapscan	CBasePin
+00ca8ec0	Module	_gapscan	CBaseInputPin
+00caaac0	Module	CJoystickDX	CBaseFilter
+00caaf90	Module	CVtable_012bf69c	CEnumPins
+00caaf90	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00cab750	Module	CVtable_012bf7a8	CDynamicOutputPin
+00cab750	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00cabc60	Module	CVtable_012bf83c	CMemAllocator
+00cabc60	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00cabe00	Module	CVsyncCallbackTimer	CEnumPins
+00ca48a0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00ca6170	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00ca6180	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00ca6190	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00caa720	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00caa730	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00caa740	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00caa770	CompilerFlags	-	/O2 /Oy /W3 /EHsc

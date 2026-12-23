@@ -1,0 +1,10 @@
+address	from	to
+00c540e0	generated_linkonly	agree_descriptive
+00c6ac10	generated_linkonly	agree_descriptive
+00c71710	agree_unverified	agree_descriptive
+00c71730	standin	agree_descriptive
+00c71740	generated_linkonly	agree_descriptive
+00c71cd0	standin	agree_descriptive
+00c71cf0	split_unknown	agree_descriptive
+01216730	agree_unverified	agree_std
+01216738	-	agree_unverified

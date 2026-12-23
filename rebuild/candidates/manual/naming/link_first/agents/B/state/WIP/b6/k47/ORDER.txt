@@ -1,0 +1,15 @@
+2026-12-22 main: B_DELDTOR_3 (18 rows) waits for GEN5's landing (names the 14 hit-location slots and 00bdf6d0, lands the Sphere/Cylinder/Mesh headers unchanged -> drop them from hdr/1.patch, never edit them).
+We name 00be65a0 00be8dc0 00be63f0 00be8db0 (claimed). Then rebuild tables and write VT_QUESTION.md. No VT_ACCEPT line until the owner decides.
+README: "Homes: 0x..., ..." one by one for strong -> pick-any.
+main: 00be5ca0 CLAIMED for k46; both header edits approved (draft5/). k42 patch carries only the 3 headers it uses.
+main 18:2x: GEN_HIT_0 (GEN5, 15 rows, after GEN_CTR_1) lands Sphere/Cylinder/Mesh headers + 00bdf6d0; Cylinder gets one opt-in of GEN5: take all three from HEAD. 00c363e0 is GEN5's. 00bdfd80: merge with sheet PRIMITIVEHANDLE_LOCAL_2.
+KIT.tsv still needs: 0129b8b4 binder ??_7CBankFileAsyncData@@6BCThreadedFileCallback@@@ 009d61f0; hdr/1.patch: drop Sphere/Cylinder/Mesh, add InvalidateEdge decl, EDGESTRIP_RELOCATEDATA, CTHREADEDFILECALLBACK_COMPGEN_DTOR (wt3 has them); README rewrite; HAND/SAMENAME/tests; PRIMITIVEHANDLE_LOCAL_2 merge.
+main 18:2x CLAIMED 009d8180 009d80a0 CThreadedFileCallback.h (009d8180 still in A_INFLIGHT: ask before editing). 00bdfd80 00dac4f0 00dac650 00db2a70 -> k43.
+009d8180+009d80a0 CLAIMED for real (A freed). drafts next.
+main 18:4x: owner approved vtgate2 extension (merge pending by A). ??_7CBankFileAsyncData second table = 6BCMovableResource@@@ (HEAD binding ...CThreadedFileRequest / BaseClassNonCopyable wrong, kit renames); landed row passes when each table OK or word for word HEAD's; tables no longer emitted need VT_GONE.tsv (address, head_table, emitter, emitter_table). Test: W=.. FABLE_EXE=.. python3 -B sr/vtfix/vtgate2.py OBJ ; vtbetter.py ADDR HEAD.txt NOW.txt VT_GONE.tsv DIR. No VT_ACCEPT.
+Rows with inline_depth touching the leaf need the "// Inline-budget:" line; scaffold use: tell main.
+18:45 asked main to claim 009bdc00 009bdc10 009bdc30 009d5d30 for k46 (drafts in thin/, matching). 009d5d30 SAMENAME.
+18:5x k46: hdr/1.patch, KIT, SAMENAME, fix.py brought up to date; README + pkd + VT_GONE remain; HAND may need self lines when base ??_G stays in the object (as 00a63320)
+main 18:5x CLAIMED 009bdc00 009bdc10 009bdc30 009d5d30. Keep B_DELDTOR_1 gate folder until main says. README of k46: inline trials one line per row. Gate k46 only after class-table patch AND GEN_HIT_0 are on FullDecomp.
+README.md rewritten 18:5x; marks @I@ @H@ @P@ @T@ @D@ still to fill by hand
+main 19:0x: check patch on FullDecomp (8d2fcbe635). k46 = B_DELDTOR_3 = 17 rows without the hit/local-detail rows; k47 = B_DELDTOR_4 (8 rows) after GEN_HIT_0; k47/README still the old text of k46 (cut).

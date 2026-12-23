@@ -1,0 +1,2 @@
+
+VTBETTER 01216560 tables compared: HEAD 2 of 2, now 2 of 2; cured or new 0, gone 0, stopping 0
