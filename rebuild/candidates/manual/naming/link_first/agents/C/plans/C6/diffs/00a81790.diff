@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/a8/stdvectorC2DBoxF_operator_00a81790.cpp
++++ b/rebuild/src/compiled/00/a8/stdvectorC2DBoxF_operator_00a81790.cpp
+@@ -30,11 +30,8 @@
+     return __result;
+ }
+ template <class _InputIter, class _OutputIter>
+-__declspec(noinline) _OutputIter __fastcall __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result,
+-                                                        const __false_type&)                     // 0x00A7EA30
+-{
+-    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
++_OutputIter __fastcall __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result,
++                                                        const __false_type&);
+ template <class _InputIter, class _ForwardIter>
+ __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+                                                                   _ForwardIter __result, const __false_type&)  // 0x00A7EA70

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/aa/CChunkedFileSuperChunk_RegisterSubChunkType_00aa87e0.cpp
++++ b/rebuild/src/compiled/00/aa/CChunkedFileSuperChunk_RegisterSubChunkType_00aa87e0.cpp
+@@ -15,6 +15,7 @@
+ // Shape: STLport `RegisteredSubChunkTypes.push_back(chunk)` inline: `this` advanced to the member, the placement copy
+ //   under its null test and `add [ecx+4],8`, or the overflow call with the empty tag homed in the dead `chunk` slot.
+ 
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ 
+ 

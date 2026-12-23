@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/a4/stdvectorCLipSyncFrameData_Mfillinsert_00a4b020.cpp
++++ b/rebuild/src/compiled/00/a4/stdvectorCLipSyncFrameData_Mfillinsert_00a4b020.cpp
+@@ -44,10 +44,7 @@
+     return __cur;
+ }
+ template <class _ForwardIter, class _Size, class _Tp>
+-__declspec(noinline) _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
+-{                                                                                              // 0x00A4AA70
+-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
+-}
++_ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x);
+ template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+ _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+                                               _BidirectionalIter __result, const random_access_iterator_tag&,

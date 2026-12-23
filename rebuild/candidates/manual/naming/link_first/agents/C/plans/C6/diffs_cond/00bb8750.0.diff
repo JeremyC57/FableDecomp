@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_RenderLandscapeDecalGroup_00bb8750.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_RenderLandscapeDecalGroup_00bb8750.cpp
+@@ -36,6 +36,7 @@
+ //   writes read row / width as retail's leas do (`row + flip + vi`, `vi - flip + 1`, `row + vi`, `width + vi + 2`); num_verts is computed
+ //   before v_scale, so v_scale's frame node does not conflict with height and shares its word ([ebp+54h], 0x00BB8BDF) -- with v_scale first,
+ //   the vertex counter took that word and the five w4 nodes (iterator, num_tris, min x / y, y) sorted differently (frame-packer trace).
++#define FABLE_RETAIL_CRGBFLOATCOLOUR_INITIALISE_CTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED

@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_GetGUIName_00b05a90.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_GetGUIName_00b05a90.cpp
+@@ -10,10 +10,7 @@
+ };
+ 
+ // ctor @0x99ebf0
+-__declspec(noinline) CCharString::CCharString(const char* s, long len) {
+-    m_data = (char*)s;
+-    if (len) m_data = (char*)s + 1;
+-}
++
+ 
+ namespace NParticleEngine {
+ class CPSCRenderMesh { public:

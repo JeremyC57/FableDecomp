@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerDecal_RenderLandscapeDecal_00bbac60.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerDecal_RenderLandscapeDecal_00bbac60.cpp
+@@ -21,6 +21,7 @@
+ //   ApplyVertexShader 0x00988020 / ResetWorldTransform 0x00988290 and the PrepareForRender(9) helpers, CRenderManagerCore::
+ //   DrawAsIndexedTris 0x00A0AF40, free 0x00BFEA14, the scoped shader enable (0x00987FE0 / 0x00988110 / 0x009880E0 / 0x00988190) and
+ //   CRenderStateManager::RestoreCaptureBlock 0x00A05840.
++#define FABLE_RETAIL_CRGBFLOATCOLOUR_INITIALISE_CTOR
+ #define FABLE_RETAIL_CENGINELIGHTINGMANAGER
+ #define FABLE_RETAIL_CENGINELIGHTINGMANAGER_MEMBERS
+ #define FABLE_RETAIL_CENGINELIGHTINGMANAGER_LIGHTSINSPHERE

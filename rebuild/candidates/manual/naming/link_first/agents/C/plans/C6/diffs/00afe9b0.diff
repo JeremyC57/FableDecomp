@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticle_SetPrimitiveInfo_00afe9b0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticle_SetPrimitiveInfo_00afe9b0.cpp
+@@ -32,6 +32,7 @@
+ #define FABLE_RETAIL_SCOPED_PTR
+ #define FABLE_RETAIL_CPARTICLE_SPRITE
+ #include "engine/CParticle.h"
++template<> void std::vector<long, std::allocator<long> >::_M_fill_insert(long *, unsigned int, long const &);
+ 
+ typedef void (NParticleEngine::CParticle::*SetPrimitiveInfoMember)(long, long, const CEnginePrimitiveHandle&, long);
+ SetPrimitiveInfoMember Kill_00afe9b0()

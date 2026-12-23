@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a3/std_sortheap_00a34d80.cpp
++++ b/rebuild/src/compiled/00/a3/std_sortheap_00a34d80.cpp
+@@ -14,6 +14,7 @@
+ //   the global CKeyPairCompareLess<unsigned long, C3DMeshVolume> (engine/CVectorMap.h, engine/C3DMeshVolume.h), the instance NF85's
+ //   0x00A34420 __pop_heap defines; explicit instantiation of the STLport sort_heap (FABLE_RETAIL_STLP_HEAP + STLP_SORT_HEAP_BODY: the
+ //   out-of-line __fastcall COMDAT over the out-of-line __pop_heap). The old local SKeyedPair / SNamedPointer stand-ins are gone.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY

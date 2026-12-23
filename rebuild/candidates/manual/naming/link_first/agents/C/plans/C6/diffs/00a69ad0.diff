@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a6/CManagedTexture_Release_00a69ad0.cpp
++++ b/rebuild/src/compiled/00/a6/CManagedTexture_Release_00a69ad0.cpp
+@@ -10,6 +10,7 @@
+ //   Release 0x00B7D1E0 / operator= 0x00B7D230 = retail 0x00A69A80 / 0x00A69AD0 / 0x00A69B20); the landed StopLoading 0x009FDC20 and
+ //   UploadFrame 0x009FF220 bind it through engine/CManagedTexture.h. Callee 0x00A69A80 now binds the landed row's own
+ //   ?ReleaseTexture@CManagedTextureData@@QAEXXZ (header overlay opt-in) in place of ?Close@CFrameData@@QAEXXZ.
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #define FABLE_RETAIL_CFRAMEDATA_UPLOADFRAME
+ #define FABLE_RETAIL_CMANAGEDTEXTUREDATA_RELEASETEXTURE

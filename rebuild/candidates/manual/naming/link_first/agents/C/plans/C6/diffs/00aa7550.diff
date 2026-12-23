@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/aa/CChunkedFileSaver_CChunkedFileSaver_00aa7550.cpp
++++ b/rebuild/src/compiled/00/aa/CChunkedFileSaver_CChunkedFileSaver_00aa7550.cpp
+@@ -11,7 +11,7 @@
+ public:
+     char SupportedFileType[5];                          // +0x04
+     CChunkedFileSaver(const char* type);
+-    virtual ~CChunkedFileSaver();
++    virtual ~CChunkedFileSaver() { }
+ };
+ 
+ CChunkedFileSaver::CChunkedFileSaver(const char* type)

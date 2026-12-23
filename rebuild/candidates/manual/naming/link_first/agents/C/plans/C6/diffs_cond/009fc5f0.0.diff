@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/9f/CResourceBank_CResourceBank_009fc5f0.cpp
++++ b/rebuild/src/compiled/00/9f/CResourceBank_CResourceBank_009fc5f0.cpp
+@@ -24,7 +24,7 @@
+ 
+ class CIVCountedPointeeBase { public:                       // PDB: vptr + IVRefCount (+0x04)
+     CIVCountedPointeeBase() : IVRefCount(1) {}
+-    virtual ~CIVCountedPointeeBase();
++    virtual ~CIVCountedPointeeBase() { }
+     unsigned long IVRefCount;
+ };
+ 

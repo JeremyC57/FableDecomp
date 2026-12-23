@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/98/CShaderRenderManager_SetVertexShaderConstantLayout_0098b5e0.cpp
++++ b/rebuild/src/compiled/00/98/CShaderRenderManager_SetVertexShaderConstantLayout_0098b5e0.cpp
+@@ -19,6 +19,7 @@
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+ #include "engine/CShaderRenderManager.h"
+ #include "engine/NVectorMath.h"
++class C4DVector; template<> C4DVector * std::vector<C4DVector, std::allocator<C4DVector> >::erase(C4DVector *, C4DVector *);
+ 
+ void CShaderRenderManager::SetVertexShaderConstantLayout(long index)
+ {

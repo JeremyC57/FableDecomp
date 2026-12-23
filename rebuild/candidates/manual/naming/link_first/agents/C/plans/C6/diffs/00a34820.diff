@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a3/std_linearinsert_00a34820.cpp
++++ b/rebuild/src/compiled/00/a3/std_linearinsert_00a34820.cpp
+@@ -10,6 +10,7 @@
+ //   the shared headers (engine/C3DMeshVolume.h, engine/CVectorMap.h, the STLport 4.6 body of stlport/fable_containers.h
+ //   FABLE_RETAIL_STLP_SORT_INTERNALS, the 0x00808AA0 recipe) by explicit instantiation; `// Flags: /Gr`. STLport instance name:
+ //   descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY

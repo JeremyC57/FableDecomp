@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b7/CEngineWaterRenderer_RenderBackground_00b76bc0.cpp
++++ b/rebuild/src/compiled/00/b7/CEngineWaterRenderer_RenderBackground_00b76bc0.cpp
+@@ -41,6 +41,7 @@
+ #include "engine/CMatrix3x4.h"
+ #include "engine/CArray.h"
+ #include "engine/CEngineLightingManager.h"
++struct CPreTransposedBoneMatrix; template<> CPreTransposedBoneMatrix * std::vector<CPreTransposedBoneMatrix, std::allocator<CPreTransposedBoneMatrix> >::erase(CPreTransposedBoneMatrix *, CPreTransposedBoneMatrix *);
+ struct CPreTransposedBoneMatrix {
+     float M[12];
+     CPreTransposedBoneMatrix() { }

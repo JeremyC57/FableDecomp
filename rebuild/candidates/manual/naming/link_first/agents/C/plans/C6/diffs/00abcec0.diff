@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileTrianglesChunk_AddTriangle_00abcec0.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileTrianglesChunk_AddTriangle_00abcec0.cpp
+@@ -17,6 +17,7 @@
+     unsigned short VertexIndex[3];
+ };
+ 
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+ #include "engine/CArray.h"
+ 
+ 

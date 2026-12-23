@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/9f/CResourceList_CResourceList_009fc570.cpp
++++ b/rebuild/src/compiled/00/9f/CResourceList_CResourceList_009fc570.cpp
+@@ -14,7 +14,7 @@
+ 
+ // engine/CIVCountedPointeeBase.h names the count IVRefCount (+4); its generated header flattens the vptr.
+ class CIVCountedPointeeBase { public:                       // vtable 0x012354D0
+-    virtual ~CIVCountedPointeeBase();
++    virtual ~CIVCountedPointeeBase() { }
+     long IVRefCount;                                   // +0x04
+     CIVCountedPointeeBase() : IVRefCount(1) { }
+ };

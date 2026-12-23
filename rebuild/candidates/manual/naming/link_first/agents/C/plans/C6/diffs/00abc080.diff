@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_CountVertices_00abc080.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileSubMeshChunk_CountVertices_00abc080.cpp
+@@ -67,10 +67,7 @@
+     CCountedPointer<CChunkedFileChunk> prev(current);
+     return CCountedPointer<const C3DMeshFilePrimitiveChunk>(FindNextSubChunk(prev), CCountedPointer<const C3DMeshFilePrimitiveChunk>::CastTag());
+ }
+-CCountedPointer<const C3DMeshFileVerticesChunk> C3DMeshFilePrimitiveChunk::PeekVertices() const
+-{
+-    return CCountedPointer<const C3DMeshFileVerticesChunk>(FindFirstSubChunkOfType("VERT"), CCountedPointer<const C3DMeshFileVerticesChunk>::CastTag());
+-}
++
+ #pragma auto_inline(on)
+ 
+ unsigned long C3DMeshFileSubMeshChunk::CountVertices() const

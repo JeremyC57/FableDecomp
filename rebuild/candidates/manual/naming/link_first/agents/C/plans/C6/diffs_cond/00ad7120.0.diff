@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/ad/std_copybackward_00ad7120.cpp
++++ b/rebuild/src/compiled/00/ad/std_copybackward_00ad7120.cpp
+@@ -6,6 +6,14 @@
+ //   Re-authored as the explicit instantiation of the stlport/fable_containers.h body (FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE) under the macro block of the
+ //   landed 0x00AD85D0 (NF68), on engine/QuadricOptimiserTypes.h (the local COptimisedVertex / __false_type models are gone).
+ // Flags: /O2 /Oy /W3
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
++#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
++#define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+ #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD

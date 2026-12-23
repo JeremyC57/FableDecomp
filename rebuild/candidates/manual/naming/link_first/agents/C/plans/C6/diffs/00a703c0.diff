@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a7/std_unguardedlinearinsert_00a703c0.cpp
++++ b/rebuild/src/compiled/00/a7/std_unguardedlinearinsert_00a703c0.cpp
+@@ -7,6 +7,7 @@
+ //   CCharString / C3DMeshVolume / CKeyPairCompareLess models (own leaf ??$__unguarded_linear_insert@PAV?$pair@JVC3DMeshVolume@@@std@@V12@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@std@@YIXPAV?$pair@JVC3DMeshVolume@@@0@V10@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@Z); STLport's pair is a struct (PAU), as the sort front end
+ //   now binds it. Now the STLport 4.6 body of stlport/fable_containers.h by explicit instantiation over engine/C3DMeshVolume.h and the global
+ //   comparator of engine/CVectorMap.h (the 0x00A33250 recipe); `// Flags: /Gr`. STLport instance name: descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY

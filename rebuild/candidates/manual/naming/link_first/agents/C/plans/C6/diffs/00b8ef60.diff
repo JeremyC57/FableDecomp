@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b8/std_copybackward_00b8ef60.cpp
++++ b/rebuild/src/compiled/00/b8/std_copybackward_00b8ef60.cpp
+@@ -10,6 +10,7 @@
+ // Layout: pair<K, CCountedPointer<V> > is 12 bytes {first +0, second.Data +4, second.Info +8}; CCPPointerInfo {RefCount +0, DeleteFunc +4, Data +8}.
+ // Model: the landed 0x00A802A0 body (CNavConnectorNode's instance) on the real STLport signature and agent950's landed CCountedPointer.
+ void __cdecl operator delete(void* p);                      // 0x00BFE9BC
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+ class CVertexBufferWin32;
+ namespace std {

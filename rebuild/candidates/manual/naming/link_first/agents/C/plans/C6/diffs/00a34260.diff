@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a3/std_unguardedpartition_00a34260.cpp
++++ b/rebuild/src/compiled/00/a3/std_unguardedpartition_00a34260.cpp
+@@ -11,6 +11,7 @@
+ //   comparator the global CKeyPairCompareLess<unsigned long, C3DMeshVolume> (engine/CVectorMap.h), and the STLport 4.6 _algo.c body is an
+ //   explicit instantiation of stlport/fable_containers.h FABLE_RETAIL_STLP_SORT_INTERNALS (iter_swap = swap(*a, *b), out of line), the
+ //   landed 0x0077E8F0 recipe. STLport instance name: descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY

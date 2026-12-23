@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/a0/CASoundBank_scalardeletingdestructor_00a0bd80.cpp
++++ b/rebuild/src/compiled/00/a0/CASoundBank_scalardeletingdestructor_00a0bd80.cpp
+@@ -12,7 +12,9 @@
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ class CBaseClassNonCopyable : public CBaseClass {
+ public:
++protected:
+     CBaseClassNonCopyable();
++public:
+     protected:
+     virtual ~CBaseClassNonCopyable();                     // 0x0099A300
+     public:

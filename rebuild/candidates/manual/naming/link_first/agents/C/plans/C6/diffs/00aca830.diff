@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Initialise_00aca830.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Initialise_00aca830.cpp
+@@ -16,6 +16,7 @@
+ // Inferred: 6 dead release asserts (fable_assert.h, FABLE_RETAIL_ASSERT_DEAD_ARM) before the unique-vertex pair loop: device d, they
+ //   re-key the c2 symbol-numbered ties (pass-2 product order 0x00ACABD2, first length 0x00ACAAF9, SIB order 0x00ACBF3B); 7..12
+ //   identical asserts also match, 0..5 do not.
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_STLP_MAP

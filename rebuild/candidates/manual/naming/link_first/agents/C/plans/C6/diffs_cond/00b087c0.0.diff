@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_PreparePrimitives_00b087c0.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_PreparePrimitives_00b087c0.cpp
+@@ -22,6 +22,7 @@
+ //   `fxch st(2) ; fmul st(2)`).
+ // Retail-asm: 0x00B08EEB `fistp dword ptr` (GFFloatToLongFloor, shared engine/GFFloatToLongFloor.h) and 0x00B08E08 `fistp dword ptr`
+ //   (GFFloatToLongNear inside GetRGBColourClamped): existing shared portable-twin helpers only.
++#define FABLE_RETAIL_CRGBFLOATCOLOUR_INITIALISE_CTOR
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS

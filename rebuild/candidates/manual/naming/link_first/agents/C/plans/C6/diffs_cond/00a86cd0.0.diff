@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/a8/CIPhysicsFacesSegmentBase_Create_00a86cd0.cpp
++++ b/rebuild/src/compiled/00/a8/CIPhysicsFacesSegmentBase_Create_00a86cd0.cpp
+@@ -36,7 +36,7 @@
+ 
+ class CIPhysicsFacesSegmentBase {
+ public:
+-    virtual ~CIPhysicsFacesSegmentBase();
++    virtual ~CIPhysicsFacesSegmentBase() { }
+     static const CIPhysicsFacesSegmentBase* __fastcall Create(const CArray<C3DTriangle2>& triangles,
+                                                              const CArray<C3DVector>& vertices);
+ protected:

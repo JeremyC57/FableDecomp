@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a4/C3DSkeletalMorphParameter_C3DSkeletalMorphParameter_00a454f0.cpp
++++ b/rebuild/src/compiled/00/a4/C3DSkeletalMorphParameter_C3DSkeletalMorphParameter_00a454f0.cpp
+@@ -13,6 +13,7 @@
+ // second target before its last zero store); one `xor ebp,ebp` zero for every zero store; the counted pointer zeroes inline before the allocation; the
+ // target assignment is an inline memberwise operator= (Name, then BoneMorphs); CurrentValue/SkeletalMorph are body
+ // assignments after the copies.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "fable_compiler.h"
+ class CCharString
+ { public:

@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_DatabaseCopy_00af4ee0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_DatabaseCopy_00af4ee0.cpp
+@@ -17,6 +17,8 @@
+ //   ?Reset@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@@Z for 0x00AF6010, storing
+ //   DeleteData<NParticleEngine::CPSCBase> 0x00AF5CD0): the shared header is included at file scope here, so the later include inside
+ //   namespace NParticleEngine is a no-op (it had declared NParticleEngine::CCountedPointer, ?Reset@?$CCountedPointer@...@NParticleEngine@@).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+ namespace NParticleEngine {
+ 

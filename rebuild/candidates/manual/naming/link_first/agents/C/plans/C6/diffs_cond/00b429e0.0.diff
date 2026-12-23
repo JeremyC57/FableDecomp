@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/b4/CEngineMap_CEngineMap_00b429e0.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineMap_CEngineMap_00b429e0.cpp
+@@ -57,10 +57,7 @@
+ };
+ 
+ class CBankFileAsyncEntry;
+-class CEngineStaticMapFileBlockManager { public:              // retail 0x14 bytes
+-    CCountedPointer<CBankFileAsyncEntry> AsyncBankEntry;   // +0x00
+-    CFileBlockMap                        Blocks;           // +0x08
+-};
++#include "engine/CEngineStaticMapFileBlockManager.h"
+ 
+ class CEngineLandscapeMap;
+ class CLocalDetailCacheMap;

@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/99/CDataOutputStream_WriteZlibCompressed_009967e0.cpp
++++ b/rebuild/src/compiled/00/99/CDataOutputStream_WriteZlibCompressed_009967e0.cpp
+@@ -20,13 +20,13 @@
+ };
+ class CCompressorZlib : public CACompressor { public:                      // vtable 0x01245974, retail 0x58 bytes
+     unsigned char _zlib[0x58 - 0x1c];
+-    static long GetWorkspaceSize();                          // 0x00A3A7D0
++    static unsigned long __fastcall GetRequiredWorkspaceSize();                          // 0x00A3A7D0
+     private: void Initialise(); public:                                             // 0x00A3AA10; NF299: PDB name, was Init
+     void SetStreamInput(const void* source, unsigned long sourceSize);   // 0x00A3AB90 (Ego_r + FableWin PBXK)
+     long CompressStream(unsigned char* dest, long destSize); // 0x00A3A7F0
+     long FinishCompressStream(unsigned char* dest, long destSize, bool* finished);   // 0x00A3A8C0
+     virtual ~CCompressorZlib();                              // 0x00A3ACC0
+-    CCompressorZlib() : CACompressor(GetWorkspaceSize()) { Initialise(); }
++    CCompressorZlib() : CACompressor(GetRequiredWorkspaceSize()) { Initialise(); }
+ public:
+     bool HasStreamInput() const;   // 0x00A3A7E0
+ };

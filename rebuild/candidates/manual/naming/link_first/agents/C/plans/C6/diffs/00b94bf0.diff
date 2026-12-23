@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b9/CEngineScene_GetMapAt_00b94bf0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineScene_GetMapAt_00b94bf0.cpp
+@@ -17,6 +17,7 @@
+ // Headers: CEngineScene.h + FABLE_RETAIL_CENGINESCENE_GETMAPAT (typed MapList, GetMapAt); CEngineSceneMap.h +
+ //   FABLE_RETAIL_CENGINESCENEMAP_CTOR (CBaseClassNonCopyable base per RTTI, the inline ctor, Initialise). No layout change.
+ //   The earlier park (IMPROVED 297v311) used a local model.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_C2DVECTOR
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_C2DBOXF

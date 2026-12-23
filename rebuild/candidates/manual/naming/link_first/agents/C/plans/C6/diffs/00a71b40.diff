@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a7/std_popheap_00a71b40.cpp
++++ b/rebuild/src/compiled/00/a7/std_popheap_00a71b40.cpp
+@@ -17,6 +17,7 @@
+ // NF87 (2026-11-17): the STLport pair<long, C3DMeshVolume> / global CKeyPairCompareLess<long, C3DMeshVolume> instance (engine/C3DMeshVolume.h,
+ //   engine/CVectorMap.h) of NF85 0x00A34420 (the unsigned long twin), by explicit instantiation (FABLE_RETAIL_STLP_HEAP); its out-of-line
+ //   __adjust_heap 0x00A71220 is landed under exactly that spelling. The old SKeyedPair / SNamedPointer stand-ins are gone.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY

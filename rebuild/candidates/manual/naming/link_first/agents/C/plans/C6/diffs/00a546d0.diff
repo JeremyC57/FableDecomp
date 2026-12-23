@@ -1,0 +1,42 @@
+--- a/rebuild/src/compiled/00/a5/stdRbtree_Minsert_00a546d0.cpp
++++ b/rebuild/src/compiled/00/a5/stdRbtree_Minsert_00a546d0.cpp
+@@ -1,35 +1,12 @@
+ // std::_Rb_tree::_M_insert(x, y, value, hint) -- Link a new node and rebalance the tree.
+ // Leaf: ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@M@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@M@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@M@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@M@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@M@2@0@Z
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+ #include <stddef.h>
+ #include <stdlib.h>
+ inline void* operator new(size_t,void* p) {return p;}
+-template<class T> class CBasicString {
+-public:
+-    T* PData;
+-#pragma auto_inline(off)
+-    __declspec(noinline) bool operator<(const CBasicString& other) const {
+-        const T* b=other.PData;const T* a=PData;
+-        for(;;) {
+-            if(*a==0 && *b==0)return false;
+-            if(*a<*b)return true;
+-            if(*a>*b)return false;
+-            ++a;++b;
+-        }
+-    }
+-#pragma auto_inline(on)
+-};
+-class CCharString {
+-public:
+-    CBasicString<char>* PStringData;
+-    CCharString();
+-    CCharString(const CCharString&);
+-    bool operator<(const CCharString& other) const {
+-        if(other.PStringData==PStringData)return false;
+-        if(PStringData==0)return true;
+-        if(other.PStringData==0)return false;
+-        return *PStringData < *other.PStringData;
+-    }
+-};
++#include "fable_string.h"
+ class CUnprovenMapped_006f2110 { public: unsigned int Bits; };
+ namespace std {
+ template<class A,class B> struct pair {

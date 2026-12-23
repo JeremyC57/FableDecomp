@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a3/C3DMeshObject_SetMesh_00a36010.cpp
++++ b/rebuild/src/compiled/00/a3/C3DMeshObject_SetMesh_00a36010.cpp
+@@ -10,6 +10,7 @@
+ // (0x00754F10 shape, inlined: both source fields read before the block compare) followed by the temporary's
+ // inline destructor (count decremented in place and re-read from the frame slot, block re-read for delete).
+ // Naming (NF489 sr489): self ?SetMesh@C3DMeshObject@@QAEXPAVC3DMeshInfo@@@Z -> ?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z (cv_add p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ 

@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/bf/CEngineDynamic3DResourceCVertexBufferWin323_CEngineDynamic3DResource_00bf3250.cpp
++++ b/rebuild/src/compiled/00/bf/CEngineDynamic3DResourceCVertexBufferWin323_CEngineDynamic3DResource_00bf3250.cpp
+@@ -30,7 +30,7 @@
+ 
+ class CVertexBufferBase : public CBaseClassNonCopyable {
+ public:
+-    CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
++    CVertexBufferBase( ) : CBaseClassNonCopyable ( ) , PVertexBuffer ( 0 ) , Length ( 0 ) , Type ( 0 ) , Stride ( 0 ) , CompressionParams ( ) { }
+     IDirect3DVertexBuffer9*  PVertexBuffer;          // +0x04
+     unsigned long            Length;                 // +0x08
+     long                     Type;                   // +0x0C (EVertexType)

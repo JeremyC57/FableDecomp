@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a5/CCardinalSpline_CCardinalSpline_00a56aa0.cpp
++++ b/rebuild/src/compiled/00/a5/CCardinalSpline_CCardinalSpline_00a56aa0.cpp
+@@ -14,6 +14,7 @@
+ //   `add [esi+4],0Ch`, else _M_insert_overflow with the tag homed in the dead bool argument slot).
+ 
+ #pragma pack(push, 1)
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+ #include "engine/C3DVector.h"
+ #pragma pack(pop)
+ 

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteGroup_RenderSubPrimitive_00bbf4a0.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteGroup_RenderSubPrimitive_00bbf4a0.cpp
+@@ -43,6 +43,7 @@
+ //   established landed spelling of 0x01436E38 (CEngine::Initialise 0x00B26360 stores `new CEngineScreenEffectDisplacementRenderer` there;
+ //   also 0x00B24500, 0x00BC25F0); no PDB / string / FSE / EgoCore name exists for it (descriptive, see NOTES.md and NAME_FIXES.tsv).
+ // Flags: none
++#define FABLE_RETAIL_CRGBFLOATCOLOUR_INITIALISE_CTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED

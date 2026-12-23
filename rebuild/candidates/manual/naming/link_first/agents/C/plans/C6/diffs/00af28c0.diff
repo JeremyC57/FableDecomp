@@ -1,0 +1,49 @@
+--- a/rebuild/src/compiled/00/af/NParticleEngineCPSCManager_AllocatePSC_00af28c0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCPSCManager_AllocatePSC_00af28c0.cpp
+@@ -17,42 +17,10 @@
+ //   (`if (it != end) return AllocFunc(); return 0;`).
+ namespace NParticleEngine { class CPSCBase; }
+ 
+-template <class T> class CBasicString {
+-public:
+-    T* m_pData;
+-#pragma auto_inline(off)
+-    // 0x00429950 (landed): the real body as a same-TU noinline function, so VC7.1 knows it writes no memory.
+-    __declspec(noinline) bool operator<(const CBasicString& other) const
+-    {
+-        const T* b = other.m_pData;
+-        const T* a = m_pData;
+-        for (;;) {
+-            if (*a == 0 && *b == 0)
+-                return false;
+-            if (*a < *b)
+-                return true;
+-            if (*a > *b)
+-                return false;
+-            ++a;
+-            ++b;
+-        }
+-    }
+-#pragma auto_inline(on)
+-};
+-class CCharString {
+-public:
+-    CBasicString<char>* PData;
+-    bool operator<(const CCharString& other) const
+-    {
+-        if (other.PData == PData)
+-            return false;
+-        if (PData == 0)
+-            return true;
+-        if (other.PData == 0)
+-            return false;
+-        return *PData < *other.PData;
+-    }
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#include "fable_string.h"
+ 
+ namespace std {
+ template <class A, class B> struct pair {

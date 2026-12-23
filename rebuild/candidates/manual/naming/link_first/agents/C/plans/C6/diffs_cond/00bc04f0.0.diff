@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_RenderSingleSprite_00bc04f0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleSpriteGroup_RenderSingleSprite_00bc04f0.cpp
+@@ -15,6 +15,7 @@
+ // EVIDENCED: alpha_scale / premultiplied C3DVector (0x00BC106F `je` -> fld 1.0f, three products stored as one vector); c2.W = 0 store
+ //   (0x00BC0FA4); PeekRenderEnabled (+8, 0x00BC0628; FableWin ?PeekRenderEnabled@CEngineComponent@@QBE_NXZ); SetupLocalLights / FindLocalLights
+ //   (FableWin.pdb static fastcall names, no retail copy).
++#define FABLE_RETAIL_CRGBFLOATCOLOUR_INITIALISE_CTOR
+ #define FABLE_RETAIL_CRENDERSTATEMANAGER_SETRENDERSTATE_DESIRED
+ #define FABLE_RETAIL_CRENDERSTATEMANAGER_SETRENDERSTATE_BOOKMARK
+ #define FABLE_RETAIL_DEF_CLASS_BASE

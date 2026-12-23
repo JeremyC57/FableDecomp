@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/ae/stdvector_vector_00ae7ef0.cpp
++++ b/rebuild/src/compiled/00/ae/stdvector_vector_00ae7ef0.cpp
+@@ -9,7 +9,11 @@
+ //   trivially destructible elements need no loop: STLport's __type_traits<T>::has_trivial_destructor picks the empty
+ //   __destroy_aux).
+ extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+ #include "engine/CArray.h"
++class C3DGroup2; template<> void std::vector<C3DGroup2, std::allocator<C3DGroup2> >::push_back(C3DGroup2 const &);
++class C3DGroup2; template<> C3DGroup2 * std::vector<C3DGroup2, std::allocator<C3DGroup2> >::erase(C3DGroup2 *, C3DGroup2 *);
+ class C3DVertexBlend2 {                                       // 8 bytes (Ego_r.pdb)
+ public:
+     unsigned long VertexIndex;

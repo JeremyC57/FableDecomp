@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b6/CEngineSkyRenderer_RenderSunFlare_00b64550.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineSkyRenderer_RenderSunFlare_00b64550.cpp
+@@ -19,6 +19,7 @@
+ //   operator delete 0x00BFE9BC, CRenderStateManager::RestoreCaptureBlock 0x00A05840.
+ // Globals: NEngineInternal::GPOcclusionManager 0x01436E5C, NEngineInternal::GPLightingManager 0x01436E9C, NEngineInternal::GPCamera 0x01436EA0 (bound spellings; no PDB data names),
+ //   NEngineInternal::GPEngineWorldMap 0x01436E8C, NEngineInternal::GPResourceManager 0x01436E98, GPRenderManager 0x01436E18.
++#define FABLE_RETAIL_CRGBFLOATCOLOUR_INITIALISE_CTOR
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT

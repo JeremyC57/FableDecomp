@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/af/CCountedPointer_Reset_00af6010.cpp
++++ b/rebuild/src/compiled/00/af/CCountedPointer_Reset_00af6010.cpp
+@@ -5,6 +5,8 @@
+ //   ?Reset@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@@Z; the body stores CCountedPointer<NParticleEngine::CPSCBase>::DeleteData 0x00AF5CD0 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+ namespace NParticleEngine { class CPSCBase; }
+ template void CCountedPointer<NParticleEngine::CPSCBase>::Reset(NParticleEngine::CPSCBase*);

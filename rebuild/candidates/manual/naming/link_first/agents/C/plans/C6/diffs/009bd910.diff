@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/9b/CMovieSubtitles_Play_009bd910.cpp
++++ b/rebuild/src/compiled/00/9b/CMovieSubtitles_Play_009bd910.cpp
+@@ -64,6 +64,7 @@
+ void __fastcall GFABoxToVBox(const C2DBoxF& abox, C2DBoxF& vbox);   // 0x009E2020
+ 
+ class CFontBank;
++#define FABLE_RETAIL_CSOUNDINIT_INLINE_CTOR_TYPE_LAST
+ #include "engine/CCountedPointer.h"
+ bool __fastcall FormatTextForVWindow(const C2DBoxF& box, const CFontBank& font, const CWideString& text,
+                                      CWideString& outText, C2DBoxF& outBox);   // 0x009BC9D0

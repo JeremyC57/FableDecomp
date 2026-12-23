@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_PreparePrimitives_00b19c60.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_PreparePrimitives_00b19c60.cpp
+@@ -12,6 +12,7 @@
+ // Retail-asm: 0x00B1A4F4 `fistp dword ptr [esp+20h]` (GetRGBColourClamped).
+ // Retail-asm: 0x00B1A512 `fistp dword ptr [esp+20h]` (GetRGBColourClamped).
+ // Retail-asm: 0x00B1A52E `fistp dword ptr [esp+20h]` (GetRGBColourClamped).
++#define FABLE_RETAIL_CRGBFLOATCOLOUR_INITIALISE_CTOR
+ #define FABLE_RETAIL_CRGBFLOATCOLOUR_BYTE_ASSIGN_PASS28
+ #define FABLE_RETAIL_CRGBFLOATCOLOUR_TO_CRGBCOLOUR
+ #define FABLE_RETAIL_CRGBFLOATCOLOUR_ORIGINAL_FLOAT_CTORS

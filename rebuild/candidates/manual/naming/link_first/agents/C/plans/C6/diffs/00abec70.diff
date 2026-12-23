@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_GetChunkDescription_00abec70.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileVerticesChunk_GetChunkDescription_00abec70.cpp
+@@ -5,11 +5,7 @@
+     CCharString(const char* text, long length);
+ };
+ 
+-__declspec(noinline) CCharString::CCharString(const char* text, long length)
+-{
+-    Data = (char*)text;
+-    if (length) Data = (char*)text + 1;
+-}
++
+ 
+ struct C3DMeshFileVerticesChunk_Methods : C3DMeshFileVerticesChunk {
+     CCharString GetChunkDescription() const;

@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_UpdateContractions_00ac96e0.cpp
+@@ -281,11 +281,7 @@
+ // Same-TU callees (retail holds both bodies in this TU). UpdateCost follows its retail code (0x00AC8A60: erase the
+ // contraction's queue entry, re-insert it under its new cost); ComputeContraction is a stand-in that keeps only the
+ // opening Unsplit dispatch of the 0xD4-frame retail body 0x00AC92C0. Both stay out of line as in retail.
+-__declspec(noinline) void COptimisedPrimitive::ComputeContraction(CVertexPairContraction& contraction)
+-{
+-    if (contraction.Unsplit)
+-        ComputeSelfContraction(contraction);
+-}
++
+ 
+ __declspec(noinline) void COptimisedPrimitive::UpdateCost(const CCountedPointer<CVertexPairContraction>& contraction)
+ {

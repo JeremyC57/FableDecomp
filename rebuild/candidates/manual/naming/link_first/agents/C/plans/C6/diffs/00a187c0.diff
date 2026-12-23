@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/a1/CPhysicsMesh_GetSphereIntersectionFromTo_00a187c0.cpp
++++ b/rebuild/src/compiled/00/a1/CPhysicsMesh_GetSphereIntersectionFromTo_00a187c0.cpp
+@@ -63,17 +63,7 @@
+     return false;
+ }
+ 
+-__declspec(noinline) bool CPhysicsMesh::GetPointIntersectionFromTo(const C3DVector& from, const C3DVector& to, CMeshIntersectionData& data) const
+-{
+-    bool result = false;
+-    if (HasBoundingBoxIntersectedFromTo(0.0f, from, to)) {
+-        if (GUseSegmentationPhysics && RootSegment.Data)
+-            result = GetPointIntersectionFromToUsingSegmentation(from, to, data);
+-        else
+-            result = GetPointIntersectionFromToUsingFullCollision(from, to, data);
+-    }
+-    return result;
+-}
++
+ 
+ bool CPhysicsMesh::GetSphereIntersectionFromTo(float radius, const C3DVector& from, const C3DVector& to, CMeshIntersectionData& data) const
+ {

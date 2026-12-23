@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_RenderSubPrimitive_00bc25f0.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerParticleMeshGroup_RenderSubPrimitive_00bc25f0.cpp
+@@ -35,6 +35,7 @@
+ //   variable site c1 154, f 0.0312, score 836) and SetupAlphaBlendingStatesFromBlendMode (constant site c1 168, f 0.125, score 336; the
+ //   variable site c1 693, over c2's hard 450 cap) are FABLE_FORCEINLINE as in the landed-pending sibling 0x00BB8EF0 (FableWin-only debug
+ //   copies, no Ego_r.pdb or Fable.exe copy). Every other helper is plain inline.
++#define FABLE_RETAIL_CRGBFLOATCOLOUR_INITIALISE_CTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED

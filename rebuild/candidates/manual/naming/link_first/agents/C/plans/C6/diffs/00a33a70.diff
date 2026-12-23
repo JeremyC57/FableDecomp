@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a3/STL_adjustheap_00a33a70.cpp
++++ b/rebuild/src/compiled/00/a3/STL_adjustheap_00a33a70.cpp
+@@ -26,6 +26,7 @@
+     void* PStringData;
+ };
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+ 
+ 

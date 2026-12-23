@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a37f40.cpp
++++ b/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a37f40.cpp
+@@ -94,11 +94,7 @@
+     return __result;
+ }
+ template <class _ForwardIter, class _Tp>
+-__declspec(noinline) void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
+-{                                                                                   // 0x00A37BE0
+-    for (; __first != __last; ++__first)
+-        *__first = __val;
+-}
++void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val);
+ #pragma auto_inline(on)
+ template <class _InputIter, class _OutputIter>
+ inline _OutputIter __copy_backward_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)

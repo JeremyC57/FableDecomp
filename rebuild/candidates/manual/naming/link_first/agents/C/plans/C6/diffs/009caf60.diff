@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/9c/stdvectorNGameTextCTextTag_Mfillinsert_009caf60.cpp
++++ b/rebuild/src/compiled/00/9c/stdvectorNGameTextCTextTag_Mfillinsert_009caf60.cpp
+@@ -72,10 +72,7 @@
+ }
+ 
+ template <class _ForwardIter, class _Size, class _Tp>
+-__declspec(noinline) _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
+-{                                                                               // 0x009CA220
+-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
+-}
++_ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x);
+ 
+ template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+ __declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,

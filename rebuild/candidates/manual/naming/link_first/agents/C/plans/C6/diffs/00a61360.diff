@@ -1,0 +1,42 @@
+--- a/rebuild/src/compiled/00/a6/STLRbtree_insertunique_00a61360.cpp
++++ b/rebuild/src/compiled/00/a6/STLRbtree_insertunique_00a61360.cpp
+@@ -126,38 +126,7 @@
+     pair<iterator, bool> insert_unique(const Value& v);
+ };
+ 
+-template <class Key, class Value, class KeyOfValue, class Compare, class Alloc>
+-typename _Rb_tree<Key, Value, KeyOfValue, Compare, Alloc>::iterator
+-_Rb_tree<Key, Value, KeyOfValue, Compare, Alloc>::_M_insert(_Rb_tree_node_base* x_, _Rb_tree_node_base* y_, const Value& v,
+-                                                           _Rb_tree_node_base* w_)
+-{
+-    _Node* w = (_Node*)w_;
+-    _Node* x = (_Node*)x_;
+-    _Node* y = (_Node*)y_;
+-    _Node* z;
+-    if (y == _M_header || (w == 0 && (x != 0 || _M_key_compare(KeyOfValue()(v), _S_key(y))))) {
+-        z = _M_create_node(v);
+-        y->_M_left = z;
+-        if (y == _M_header) {
+-            _M_header->_M_parent = z;
+-            _M_header->_M_right = z;
+-        }
+-        else if (y == _M_header->_M_left)
+-            _M_header->_M_left = z;
+-    }
+-    else {
+-        z = _M_create_node(v);
+-        y->_M_right = z;
+-        if (y == _M_header->_M_right)
+-            _M_header->_M_right = z;
+-    }
+-    z->_M_parent = y;
+-    z->_M_left = 0;
+-    z->_M_right = 0;
+-    _Rb_global::_Rebalance(z, _M_header->_M_parent);
+-    ++_M_node_count;
+-    return iterator(z);
+-}
++
+ 
+ template <class Key, class Value, class KeyOfValue, class Compare, class Alloc>
+ pair<typename _Rb_tree<Key, Value, KeyOfValue, Compare, Alloc>::iterator, bool>

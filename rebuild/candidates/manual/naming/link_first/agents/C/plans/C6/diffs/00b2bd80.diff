@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_WriteTextureToBank_00b2bd80.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_WriteTextureToBank_00b2bd80.cpp
+@@ -6,6 +6,7 @@
+ // FITTED (chosen by grading, Ego_d gives names / scopes only): `data_size` declared before `no_levels` (retail zeroes ebp / edi before the
+ //        GetNoLevels call); `dimensions` built in one constructor from two GetDimensions(0) calls (retail calls it twice, .Y first);
+ //        `TransparencyType = is_alpha ? 1 : 0` (retail `setne`; the transparency enumerators are not known).
++#define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER

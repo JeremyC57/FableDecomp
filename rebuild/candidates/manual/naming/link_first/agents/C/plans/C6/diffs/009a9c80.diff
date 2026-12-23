@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a9c80.cpp
++++ b/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a9c80.cpp
+@@ -7,6 +7,7 @@
+ //   spelling. The deleter 0x009A9040 is CCountedPointer<CThreadedFile>::DeleteData (catalog name).
+ // Shape: engine/CCountedPointer.h Reset (the 0x00834E40 recipe): ReleaseData expanded (its trailing Data store is dead), Data = data,
+ //   then the count block for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ class CThreadedFile;
+ template void CCountedPointer<CThreadedFile>::Reset(CThreadedFile*);

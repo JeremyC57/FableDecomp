@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/9d/CBankFileAsync_OpenFileReadOnly_009d5820.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFileAsync_OpenFileReadOnly_009d5820.cpp
+@@ -19,6 +19,7 @@
+ // onto fable_string.h, fable_threaded_file.h, engine/CBankFile.h and engine/CBankFileAsync.h, so the base call binds the 0x009D1090
+ // self-row symbol ?OpenFileReadOnly@CBankFile@@UAE_NABVCWideString@@K@Z and the path getter Ego_r.pdb / FableWin.pdb
+ // ?GetBankPathname@CBankFile@@QBE?AVCWideString@@XZ (0x009CBF10; its only other referencer 0x009D56C0 moves in the same hand-back).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CTHREADEDFILE

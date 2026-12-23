@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ae/CParticleProgram_RemapBoneIndices_00ae3920.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleProgram_RemapBoneIndices_00ae3920.cpp
+@@ -26,6 +26,7 @@
+ #include "engine/CArray.h"
+ #include "engine/C3DGroup2.h"
+ #include "engine/CParticleProgram.h"
++class C3DVertexBlend2; template<> std::vector<C3DVertexBlend2, std::allocator<C3DVertexBlend2> > & std::vector<C3DVertexBlend2, std::allocator<C3DVertexBlend2> >::operator=(std::vector<C3DVertexBlend2, std::allocator<C3DVertexBlend2> > const &);
+ 
+ void __fastcall CParticleProgram::RemapBoneIndices(std::map<unsigned long, unsigned long>& remap, CArray<C3DGroup2>& groups)
+ {

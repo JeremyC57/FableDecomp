@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_ReorderInput_00ad9980.cpp
++++ b/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_ReorderInput_00ad9980.cpp
+@@ -27,6 +27,7 @@
+ #include "engine/CArray.h"
+ #include "stlport/fable_map.h"
+ #include "engine/CVertexGroupBlock.h"
++template<> std::vector<unsigned long, std::allocator<unsigned long> > & std::vector<unsigned long, std::allocator<unsigned long> >::operator=(std::vector<unsigned long, std::allocator<unsigned long> > const &);
+ // Fidelity: same-TU strong definition of 0x00AD8C30 (retail TU-mate)
+ bool CVertexGroupBlock::IsSubsetOf(const CVertexGroupBlock& other) const
+ {

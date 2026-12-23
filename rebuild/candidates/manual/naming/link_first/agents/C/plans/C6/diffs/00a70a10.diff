@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a7/std_copybackwardstdpairlongC3DMeshVolumestdpairlongC_00a70a10.cpp
++++ b/rebuild/src/compiled/00/a7/std_copybackwardstdpairlongC3DMeshVolumestdpairlongC_00a70a10.cpp
+@@ -22,6 +22,7 @@
+     const CCharString& operator=(const CCharString& other);     // 0x0099EFB0
+ };
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+ 
+ 

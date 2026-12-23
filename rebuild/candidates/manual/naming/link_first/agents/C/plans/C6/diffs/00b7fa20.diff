@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b7/CEngineWaterRenderer_SetupSeaNonReflectiveForegroundShaderConstantsAndFog_00b7fa20.cpp
++++ b/rebuild/src/compiled/00/b7/CEngineWaterRenderer_SetupSeaNonReflectiveForegroundShaderConstantsAndFog_00b7fa20.cpp
+@@ -99,6 +99,7 @@
+  extern CEngineWorldMap* GPEngineWorldMap;
+ }
+ #include "engine/CEngineCamera.h"
++struct CPreTransposedBoneMatrix; template<> CPreTransposedBoneMatrix * std::vector<CPreTransposedBoneMatrix, std::allocator<CPreTransposedBoneMatrix> >::erase(CPreTransposedBoneMatrix *, CPreTransposedBoneMatrix *);
+ namespace NEngineInternal { extern CEngineCamera* GPCamera; }
+ 
+ inline float Clamp(float value, float lo, float hi)

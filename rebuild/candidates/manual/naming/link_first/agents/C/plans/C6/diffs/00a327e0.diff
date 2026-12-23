@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/a3/STLpairunsignedlongC3DMeshVolume_pair_00a327e0.cpp
++++ b/rebuild/src/compiled/00/a3/STLpairunsignedlongC3DMeshVolume_pair_00a327e0.cpp
+@@ -11,20 +11,11 @@
+ //   CCountedPointer<CContainmentVolume> ConvexVolume { Data +0x8, Info +0xC } } }.
+ // Shape: STLport `pair() : first(_T1()), second(_T2())`: the key zero store comes first, `&second` is formed once (edi) for
+ //   the name's constructor call and the counted pointer's two zero stores (C3DMeshVolume's implicit constructor inlined).
+-class CCharString {
+-public:
+-    void* PStringData;                                       // +0x0
+-    CCharString();                                           // 0x0099E4B0
+-};
+ 
+ #include "engine/CCountedPointer.h"
+ 
+ class CContainmentVolume;
+-class C3DMeshVolume {                                        // Ego_r.pdb, 0xc bytes
+-public:
+-    CCharString                         Name;                // +0x0
+-    CCountedPointer<CContainmentVolume> ConvexVolume;        // +0x4
+-};
++#include "engine/C3DMeshVolume.h"
+ 
+ namespace std {
+ template <class _T1, class _T2> struct pair {

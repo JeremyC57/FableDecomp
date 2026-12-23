@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_CreateEmitterTemplate_00ae8c30.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_CreateEmitterTemplate_00ae8c30.cpp
+@@ -22,6 +22,7 @@
+ //   with its __uninitialized_copy / __uninitialized_fill_n / __destroy_aux helpers is defined in the TU (retail emits them
+ //   here: 0x00AEA440 calls 0x00AE9860 / 0x00AE98A0 / 0x00AE9D50), else the escaped pair temporary is reloaded after every
+ //   reference-count write (grade 2, 301v275) -- the landed Insert 0x00AEA6F0 needed the same.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "fable_compiler.h"
+ extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
+ extern "C" void __cdecl free(void* block);                 // 0x00BFEA14

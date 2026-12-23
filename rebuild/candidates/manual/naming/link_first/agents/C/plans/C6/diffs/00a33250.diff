@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a3/std_unguardedlinearinsert_00a33250.cpp
++++ b/rebuild/src/compiled/00/a3/std_unguardedlinearinsert_00a33250.cpp
+@@ -10,6 +10,7 @@
+ //   the shared headers (engine/C3DMeshVolume.h element, engine/CVectorMap.h global comparator, the STLport 4.6 body of
+ //   stlport/fable_containers.h FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY, the 0x004DD80B recipe) by explicit instantiation;
+ //   `// Flags: /Gr` (the algorithm TU; the old row spelt __fastcall by hand). STLport instance name: descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY

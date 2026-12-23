@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/9a/CCountedPointer_CCountedPointer_009a9b60.cpp
++++ b/rebuild/src/compiled/00/9a/CCountedPointer_CCountedPointer_009a9b60.cpp
+@@ -6,6 +6,7 @@
+ //   `CCountedPointer<CDiskFileWin32> disk_file(new CDiskFileWin32)` (0x009A8890), which binds this spelling. The count block's deleter
+ //   0x009A9030 is CCountedPointer<CDiskFileWin32>::DeleteData (catalog name; FableWin.pdb ?DeleteData@?$CCountedPointer@VCDiskFileWin32@@@@SIXPAX@Z).
+ // Member: the in-class (T*) constructor of engine/CCountedPointer.h, emitted out of line as its own COMDAT (the 0x00695880 recipe).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ class CDiskFileWin32;
+ template CCountedPointer<CDiskFileWin32>::CCountedPointer(CDiskFileWin32*);

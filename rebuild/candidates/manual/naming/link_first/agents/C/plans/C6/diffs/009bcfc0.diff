@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/9b/CXMVPlayer_StaticReleaseXMVCode_009bcfc0.cpp
++++ b/rebuild/src/compiled/00/9b/CXMVPlayer_StaticReleaseXMVCode_009bcfc0.cpp
+@@ -17,6 +17,7 @@
+ // Shape: `if (--count == 0) Get().UnloadSection(handle);` (`dec dword ptr ; jne`), then a signed clamp
+ // `if (count < 0) count = 0;` re-reading the count (`jge` over an immediate store).
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "fable_compiler.h"
+ class CCharString {
+ public:

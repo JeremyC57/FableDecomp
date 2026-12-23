@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ab/C3DAnimationBuilder_C3DAnimationBuilder_00ab1660.cpp
++++ b/rebuild/src/compiled/00/ab/C3DAnimationBuilder_C3DAnimationBuilder_00ab1660.cpp
+@@ -27,6 +27,7 @@
+     virtual ~CBaseClassNonCopyable();
+ };
+ 
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+ #include "engine/CArray.h"
+ 
+ 

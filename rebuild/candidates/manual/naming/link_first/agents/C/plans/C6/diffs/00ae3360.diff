@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ae/CParticleProgram_Clear_00ae3360.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleProgram_Clear_00ae3360.cpp
+@@ -52,6 +52,7 @@
+ };
+ 
+ #include "engine/CVectorMap.h"
++class C3DGroup2; template<> C3DGroup2 * std::vector<C3DGroup2, std::allocator<C3DGroup2> >::erase(C3DGroup2 *, C3DGroup2 *);
+ 
+ class CMemoryDataOutputStream { public:                       // retail 0x18 bytes, vtable
+     virtual ~CMemoryDataOutputStream();                       // 0x00996B30

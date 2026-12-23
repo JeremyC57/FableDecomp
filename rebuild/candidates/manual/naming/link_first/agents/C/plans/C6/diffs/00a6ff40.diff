@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/a6/global_UninitFillNSPairCharStringNamedCountedPointer00a_00a6ff40.cpp
++++ b/rebuild/src/compiled/00/a6/global_UninitFillNSPairCharStringNamedCountedPointer00a_00a6ff40.cpp
+@@ -11,18 +11,9 @@
+ inline void* operator new(unsigned int, void* p) { return p; }
+ extern "C" void* __cdecl malloc(unsigned int size);
+ extern "C" void __cdecl free(void* block);
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString(const CCharString& other);                  
+-};
+ #include "engine/CCountedPointer.h"
+ class CContainmentVolume;
+-class C3DMeshVolume {                                       
+-public:
+-    CCharString                         Name;               
+-    CCountedPointer<CContainmentVolume> ConvexVolume;       
+-};
++#include "engine/C3DMeshVolume.h"
+ namespace std {
+ struct __false_type { __false_type() { } };
+ template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b7/CEngineWaterRenderer_RenderSeaReflectiveForeground_00b77370.cpp
++++ b/rebuild/src/compiled/00/b7/CEngineWaterRenderer_RenderSeaReflectiveForeground_00b77370.cpp
+@@ -40,6 +40,7 @@
+ #include "engine/CEnvironmentDef.h"
+ #include "engine/C4DVector.h"
+ #include "engine/GFLimit.h"
++struct CPreTransposedBoneMatrix; template<> CPreTransposedBoneMatrix * std::vector<CPreTransposedBoneMatrix, std::allocator<CPreTransposedBoneMatrix> >::erase(CPreTransposedBoneMatrix *, CPreTransposedBoneMatrix *);
+ 
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }        // 0x01436E98
+ namespace NEngineInternal { extern CRenderManager* GPRenderManager; }                  // 0x01436E18

@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/a3/CSoundManagerLH_CSoundManagerLH_00a3ede0.cpp
++++ b/rebuild/src/compiled/00/a3/CSoundManagerLH_CSoundManagerLH_00a3ede0.cpp
+@@ -83,7 +83,7 @@
+ template <class _Tp, class _Alloc>
+ class _List_base { public:
+     _STLP_alloc_proxy<_List_node_base*, _List_node<_Tp>, allocator<_List_node<_Tp> > > _M_node;
+-    ~_List_base() { clear(); _M_node.deallocate((_List_node<_Tp>*)_M_node._M_data, 1); }
++    ~_List_base();
+     void clear();
+ };
+ template <class _Tp, class _Alloc>

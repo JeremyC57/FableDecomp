@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a3/std_copybackward_00a33050.cpp
++++ b/rebuild/src/compiled/00/a3/std_copybackward_00a33050.cpp
+@@ -10,6 +10,7 @@
+ //   CCharString / CCountedPointer / C3DMeshVolume / pair models; now the stlport/fable_containers.h FABLE_RETAIL_STLP_SORT_INTERNALS
+ //   __copy_backward (the 0x0077E170 recipe) by explicit instantiation over engine/C3DMeshVolume.h. STLport instance name:
+ //   descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY

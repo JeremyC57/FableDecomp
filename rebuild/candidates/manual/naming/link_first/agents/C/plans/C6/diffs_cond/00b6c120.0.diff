@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/b6/stdvector_Minsertoverflow_00b6c120.cpp
++++ b/rebuild/src/compiled/00/b6/stdvector_Minsertoverflow_00b6c120.cpp
+@@ -26,7 +26,7 @@
+ 
+ class CShaderBase {
+ public:
+-    virtual ~CShaderBase();
++    virtual ~CShaderBase() { }
+ };
+ 
+ class CVertexShader : public CShaderBase {                // vtable 0x0129B3D0, 8 bytes

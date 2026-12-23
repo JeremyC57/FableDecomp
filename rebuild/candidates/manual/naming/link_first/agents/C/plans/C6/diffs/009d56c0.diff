@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/9d/CBankFileAsync_OpenReadOnly_009d56c0.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFileAsync_OpenReadOnly_009d56c0.cpp
+@@ -25,6 +25,7 @@
+ // self row's explicit instantiation), FindContainedBank takes both outputs by reference (Ego_r.pdb, as the landed 0x009A7F80 Leaf), the
+ // manager is NBankFileManager::GBankFileManager (both PDBs name its initializer / atexit destructor), the threaded-file getter is FableWin.pdb
+ // NBankFileManager::CRetailBank::GetThreadedFile (inline, QAE) and the path is Ego_r.pdb CBankFile::GetBankPathname (QBE).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CTHREADEDFILE

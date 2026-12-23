@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a35010.cpp
++++ b/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a35010.cpp
+@@ -30,6 +30,7 @@
+     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+ };
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+ 
+ 

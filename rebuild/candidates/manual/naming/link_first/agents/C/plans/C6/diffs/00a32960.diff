@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a3/C3DMeshVolume_operator_00a32960.cpp
++++ b/rebuild/src/compiled/00/a3/C3DMeshVolume_operator_00a32960.cpp
+@@ -5,6 +5,7 @@
+ // Identity (proven): Ego_r.pdb ??4C3DMeshVolume@@QAEAAV0@ABV0@@Z (bound in reloc_bindings); Ego_r.pdb members Name (CCharString) and ConvexVolume (CCountedPointer<CContainmentVolume>, +4); callers the pair<long, C3DMeshVolume> heap / insertion helpers 0x00A331B0 / 0x00A33250 / 0x00A333A0.
+ // Callees: CCharString::operator=(const CCharString&) 0x0099EFB0, operator delete 0x00BFE9BC (the old count block); CCountedPointer's operator= inline.
+ // Shape (family L088): the compiler-generated copy assignment, written out (same body) so the translation unit emits it.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+ class CCharString {
+ public:

@@ -1,0 +1,9 @@
+--- a/rebuild/src/compiled/00/9c/CDisplayManager_CDisplayManager_009c0880.cpp
++++ b/rebuild/src/compiled/00/9c/CDisplayManager_CDisplayManager_009c0880.cpp
+@@ -1,5 +1,6 @@
+ // CDisplayManager::CDisplayManager(CSystemManager&) -- initialise device resources and supported surface formats.
+ // Leaf: ??0CDisplayManager@@QAE@AAVCSystemManager@@@Z
++#define FABLE_RETAIL_CSURFACE_COPYFROMMEMORY
+ #define FABLE_RETAIL_CSURFACE
+ #define FABLE_RETAIL_CTEXTURE
+ #define FABLE_RETAIL_CPIXELFORMAT

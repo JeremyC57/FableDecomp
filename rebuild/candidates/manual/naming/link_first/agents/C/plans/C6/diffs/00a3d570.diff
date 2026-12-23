@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/a3/STLvector_resize_00a3d570.cpp
++++ b/rebuild/src/compiled/00/a3/STLvector_resize_00a3d570.cpp
+@@ -68,14 +68,7 @@
+ // 0x00A3D500 resize(n, x) (out of line in retail): a same-TU noinline stand-in that, like the retail body, never
+ // writes through the value reference (not graded)
+ #pragma auto_inline(off)
+-template <class _Tp, class _Alloc>
+-__declspec(noinline) void std::vector<_Tp, _Alloc>::resize(unsigned int __new_size, const _Tp& __x)
+-{
+-    _Tp* __last = this->_M_start + __new_size;
+-    for (_Tp* __p = this->_M_finish; __p < __last; ++__p)
+-        __p->AlphaWeight = __x.AlphaWeight;
+-    this->_M_finish = __last;
+-}
++
+ #pragma auto_inline(on)
+ 
+ template void std::vector<C3DAnimationStateAlpha>::resize(unsigned int);
+\ No newline at end of file

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_CEngineScreenEffectOutlineGlow_00b891b0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectOutlineGlow_CEngineScreenEffectOutlineGlow_00b891b0.cpp
+@@ -28,6 +28,7 @@
+ //   the two blur pointers after the third; the pixel-shader pair as an if / else on InitFlags & 0x40 (the second assignment of the
+ //   SIMPLE arm cross-jumps into the else arm's tail at 0x00B896E2); the override colour through CRGBColour::Initialise (R, G, B, A
+ //   byte stores straight into the member; assigning a CRGBColour temporary builds it on the frame and copies a dword).
++#define FABLE_RETAIL_CSURFACE_COPYFROMMEMORY
+ #define FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW
+ #define FABLE_RETAIL_CENGINESCREENEFFECTOUTLINEGLOW_MEMBERS
+ #define FABLE_RETAIL_CENGINECOMPONENT

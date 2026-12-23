@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/af/stdvector_Mfillinsert_00af7570.cpp
++++ b/rebuild/src/compiled/00/af/stdvector_Mfillinsert_00af7570.cpp
+@@ -19,6 +19,7 @@
+ //   CCountedPointer or CCPPointerInfo; the landed 0x00AF7460 model).
+ inline void* operator new(unsigned int, void* p) { return p; }
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CBaseClass.h"
+ 
+ #include "engine/CCountedPointer.h"

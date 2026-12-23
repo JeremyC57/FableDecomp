@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ae/CParticleSimulation_WriteVectorArray_00ae18c0.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleSimulation_WriteVectorArray_00ae18c0.cpp
+@@ -41,6 +41,7 @@
+ #define FABLE_RETAIL_CARRAY_GETASCARRAY_START
+ #define FABLE_RETAIL_CARRAY_GETBYTESIZE
+ #include "engine/CArray.h"   // CArray<T> : STLport vector<T>; CArray(n) forwards to vector<C3DVector>(size_type) 0x007C2AB0
++class C3DVector; template<> std::vector<C3DVector, std::allocator<C3DVector> >::vector<C3DVector, std::allocator<C3DVector> >(unsigned int);
+ 
+ class CParticleSimulation {                                // Ego_r: CParticleSimulation (class)
+ protected:

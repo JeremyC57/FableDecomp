@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ae/NParticleEngine_Initialise_00aebe20.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngine_Initialise_00aebe20.cpp
+@@ -29,6 +29,7 @@
+ 
+ struct CCountBlock;
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ 
+ namespace NParticleEngine {

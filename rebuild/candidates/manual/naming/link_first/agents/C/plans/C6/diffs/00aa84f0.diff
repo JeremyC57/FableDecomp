@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/aa/CChunkedFileSuperChunk_AddSubChunk_00aa84f0.cpp
++++ b/rebuild/src/compiled/00/aa/CChunkedFileSuperChunk_AddSubChunk_00aa84f0.cpp
+@@ -16,6 +16,7 @@
+ //   placement copy under its null test and `add [ecx+4],8`, or the out-of-line overflow with the empty tag homed in the
+ //   dead `chunk` argument slot.
+ 
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ 
+ 

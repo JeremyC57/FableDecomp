@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/a3/CClassFactory_scalardeletingdestructor_00a38080.cpp
++++ b/rebuild/src/compiled/00/a3/CClassFactory_scalardeletingdestructor_00a38080.cpp
+@@ -101,7 +101,9 @@
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ class CBaseClassNonCopyable : public CBaseClass {
+ public:
++protected:
+     CBaseClassNonCopyable();                                // 0x0099A2F0
++public:
+     protected:
+     virtual ~CBaseClassNonCopyable();                       // 0x0099A300
+     public:

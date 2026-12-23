@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ac/C3DClothPrimitive_C3DClothPrimitive_00ac3e00.cpp
++++ b/rebuild/src/compiled/00/ac/C3DClothPrimitive_C3DClothPrimitive_00ac3e00.cpp
+@@ -19,6 +19,7 @@
+ //   (??1CDataStream@@UAE@XZ, Ego_r.pdb 0x00AFBBB0 + FableWin.pdb 0x03080440; engine/CDataInputStream.h retry11a note).
+ extern "C" void __cdecl free(void* block);        // 0x00BFEA14
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ 
+ template <class T> class CArray { public:                 // retail STLport vector layout

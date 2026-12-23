@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/af/stdvector_Minsertoverflow_00af1e90.cpp
++++ b/rebuild/src/compiled/00/af/stdvector_Minsertoverflow_00af1e90.cpp
+@@ -73,11 +73,7 @@
+     return __cur;
+ }
+ template <class _ForwardIterator>
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{                                                                                              // 0x00AF1D90
+-    for (; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
++void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);
+ #pragma auto_inline(on)
+ 
+ template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)

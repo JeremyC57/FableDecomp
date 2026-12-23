@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/9a/stdRbtreeCCharStringstdpairconstCCharStringCCharString_Minsert_009ab2f0.cpp
++++ b/rebuild/src/compiled/00/9a/stdRbtreeCCharStringstdpairconstCCharStringCCharString_Minsert_009ab2f0.cpp
+@@ -9,31 +9,9 @@
+ extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+ inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+ 
+-template <class T> class CBasicString {
+-public:
+-    T* m_pData;
+-    bool operator<(const CBasicString& other) const;     // 0x00429950
+-};
+-class CCharStringData : public CBasicString<char> {
+-};
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    CCharString(const CCharString& other);               // 0x0099EC30
+-    bool operator<(const CCharString& other) const
+-    {
+-        bool result;
+-        if (other.PStringData == PStringData)
+-            result = false;
+-        else if (!PStringData)
+-            result = true;
+-        else if (!other.PStringData)
+-            result = false;
+-        else
+-            result = *PStringData < *other.PStringData;
+-        return result;
+-    }
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#include "fable_string.h"
+ 
+ namespace std {
+ 

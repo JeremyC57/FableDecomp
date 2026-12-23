@@ -1,0 +1,74 @@
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp
+@@ -186,39 +186,7 @@
+ {
+     return PeekGraphic(graphic) ? PeekGraphic(graphic)->PeekInfoFrame(frame) : 0;
+ }
+-bool CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocksBlankTextures(C3DPrimitive2& mesh_prim, CEngineInternalPrimitiveStaticMesh& prim,
+-    C3DTextureStages& stages, const C3DMeshMaterial* material, bool* already_set_up)
+-{
+-    const CGraphicDataBank* graphic_bank=prim.MeshInfo->PeekTextureBank();
+-    long frame=graphic_bank->GetCurrentFrame();
+-    if(frame==mesh_prim.GetRecordedFrame() && stages==mesh_prim.PeekRecordedTextureStages()) {
+-        *already_set_up=true;
+-        return true;
+-    }
+-    *already_set_up=false;
+-    N3DPrimitive::CStaticBlock& first_block=*mesh_prim.GetStaticBlock(0);
+-    if(stages.DiffuseTextureStage!=-1) {
+-        CGraphicDataBank::ETextureType texture_type=CGraphicDataBank::TEXTURE_TYPE_OPAQUE;
+-        unsigned long graphic_index=material->GetDiffuseMapBankIndex();
+-        if(graphic_index!=0) texture_type=graphic_bank->PeekGraphicInfoFrame(graphic_index,0)->GetTextureType();
+-        first_block.DiffuseTexture=graphic_bank->GetBlankTexture(texture_type);
+-    }
+-    if(stages.BumpTextureStage!=-1) {
+-        CGraphicDataBank::ETextureType texture_type=CGraphicDataBank::TEXTURE_TYPE_BUMP;
+-        unsigned long graphic_index=material->GetBumpMapBankIndex();
+-        if(graphic_index!=0) texture_type=graphic_bank->PeekGraphicInfoFrame(graphic_index,0)->GetTextureType();
+-        first_block.BumpTexture=graphic_bank->GetBlankTexture(texture_type);
+-    }
+-    unsigned long no_blocks=mesh_prim.GetStaticBlockCount();
+-    for(unsigned long c_block=1;c_block<no_blocks;++c_block) {
+-        N3DPrimitive::CStaticBlock& block_info=*mesh_prim.GetStaticBlock(c_block);
+-        block_info.DiffuseTexture=first_block.DiffuseTexture;
+-        block_info.BumpTexture=first_block.BumpTexture;
+-    }
+-    mesh_prim.SetRecordedFrame(frame);
+-    mesh_prim.SetRecordedTextureStages(stages);
+-    return true;
+-}
++
+ FABLE_FORCEINLINE bool CGraphicInfoFrame::GetTexture(const CTexture** texture,unsigned long mipmap_level,unsigned long flags) const
+ {
+     if(!Data.IsNull()) {
+@@ -284,28 +252,8 @@
+     return frame_info->GetBlankTexture();
+ }
+ 
+-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetReflectionTexture(const C3DMeshMaterial* material, unsigned long mipmap_level, bool& used_blank,
+-    const CGraphicDataBank* bank, bool block_on_load)
+-{
+-    long graphic_index=material->GetReflectionMapBankIndex();
+-    if(graphic_index==0) return bank->GetBlankTexture(CGraphicDataBank::TEXTURE_TYPE_OPAQUE);
+-    const CGraphicInfoFrame* frame_info=bank->PeekGraphicInfoFrame(graphic_index,0);
+-    unsigned long get_flags=0;
+-    if(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=1;
+-    const CTexture* texture;
+-    if(frame_info->GetTexture(&texture,mipmap_level,get_flags)) return texture;
+-    return frame_info->GetBlankTexture();
+-}
+-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::Get2DAlphaMaskTexture(unsigned long bank_index, unsigned long mipmap, bool& preloading,
+-    const CGraphicDataBank* bank, bool force)
+-{
+-    if(bank_index==0) return NEngineInternal::GPResourceManager->GetSatRGBATexture();
+-    const CGraphicInfoFrame* frame_info=bank->PeekGraphicInfoFrame(bank_index,0);
+-    unsigned long get_flags=(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || force) ? 0x11 : 0;
+-    const CTexture* texture;
+-    if(frame_info->GetTexture(&texture,mipmap,get_flags)) return texture;
+-    return NEngineInternal::GPResourceManager->GetSatRGBATexture();
+-}
++
++
+ 
+ bool CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocks(C3DPrimitive2& mesh_prim, CEngineInternalPrimitiveStaticMesh& prim,
+     C3DTextureStages& stages, const C3DMeshMaterial* material,

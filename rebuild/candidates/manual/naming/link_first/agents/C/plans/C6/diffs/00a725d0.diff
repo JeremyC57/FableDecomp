@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/a7/CArray_DeallocateUnusedMemory_00a725d0.cpp
++++ b/rebuild/src/compiled/00/a7/CArray_DeallocateUnusedMemory_00a725d0.cpp
+@@ -108,18 +108,7 @@
+ 
+ #pragma auto_inline(off)
+ // CArray::DeallocateMemory -- out of line in retail; same-TU noinline body (empty the array and free its block).
+-template <class T> __declspec(noinline) void CArray<T>::DeallocateMemory()
+-{
+-    if (this->capacity() > 0) {
+-        this->_M_finish = this->_M_start;
+-        T* p = this->_M_start;
+-        this->_M_start = 0;
+-        this->_M_finish = 0;
+-        this->_M_end_of_storage._M_data = 0;
+-        if (p)
+-            free(p);
+-    }
+-}
++
+ #pragma auto_inline(on)
+ 
+ template <class T> void CArray<T>::DeallocateUnusedMemory()

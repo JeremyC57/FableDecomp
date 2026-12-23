@@ -1,0 +1,51 @@
+--- a/rebuild/src/compiled/00/9d/stdRbtree_insertunique_009d4380.cpp
++++ b/rebuild/src/compiled/00/9d/stdRbtree_insertunique_009d4380.cpp
+@@ -16,43 +16,11 @@
+ extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+ extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+ inline void* operator new(unsigned int, void* p) { return p; }
+-template <class T> class CBasicString {
+-public:
+-    T* m_pData;
+-#pragma auto_inline(off)
+-    // 0x00429950 (landed): the real body as a same-TU noinline function, as the STLport-over-CCharString rule asks.
+-    __declspec(noinline) bool operator<(const CBasicString& other) const
+-    {
+-        const T* b = other.m_pData;
+-        const T* a = m_pData;
+-        for (;;) {
+-            if (*a == 0 && *b == 0)
+-                return false;
+-            if (*a < *b)
+-                return true;
+-            if (*a > *b)
+-                return false;
+-            ++a;
+-            ++b;
+-        }
+-    }
+-#pragma auto_inline(on)
+-};
+-
+-class CCharString {
+-public:
+-    CBasicString<char>* PStringData;
+-    bool operator<(const CCharString& other) const
+-    {
+-        if (other.PStringData == PStringData)
+-            return false;
+-        if (PStringData == 0)
+-            return true;
+-        if (other.PStringData == 0)
+-            return false;
+-        return *PStringData < *other.PStringData;
+-    }
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#include "fable_string.h"
++
+ 
+ 
+ namespace std {

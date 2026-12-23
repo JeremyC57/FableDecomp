@@ -1,0 +1,196 @@
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderSnowBox_00b54210.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_RenderSnowBox_00b54210.cpp
+@@ -17,6 +17,84 @@
+ // Shape: PrepareForRender(flags) is `__forceinline` in this model (VC7.1 inlined it into both weather boxes) and folds
+ // for the constant 5; the CArray data is the `size ? first : (T*)this` GetData select; the point count is
+ // `(long)(strength * 1024.0f)` through __ftol2.
++#define FABLE_RETAIL_ORIGINAL_PRIMITIVE_TO_D3D_PASS26
++#define FABLE_RETAIL_C3DVECTOR_INITIALISE_SUB
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_C2DBOXF_COPY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_PASS22_CORE_ORIGINAL_BUFFER_ACCESSORS
++#define FABLE_RETAIL_CINDEXBUFFER_PRIMITIVE_TYPE_PASS26
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_ZSPRITE
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGEROCCLUSIONBASE_PREPAREOCCLUSIONTEST
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_TYPED_PASS26
++#define FABLE_RETAIL_REPEATED_SPRITE_TRANSITION_PASS33
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE_TYPED_PASS26
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINELIGHTINGMANAGER
++#define FABLE_RETAIL_CENGINELIGHTINGMANAGER_MEMBERS
++#define FABLE_RETAIL_CENGINELIGHTINGMANAGER_SETFADED_SHADOWGUARD
++#define FABLE_RETAIL_CENGINELIGHTINGMANAGER_SETFADED_SHADOWGUARD_DIRECT
++#define FABLE_RETAIL_CRENDERMANAGERCORE_FORCEINLINE_HELPERS
++#define FABLE_RETAIL_CENGINECAMERADESC_STRUCT
++#define FABLE_RETAIL_CENGINECAMERA_POSITION
++#define FABLE_RETAIL_CENGINECAMERA_ZSPRITE_ACCESSORS
++#define FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_ZSPRITE_PASS26
++#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER
++#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_OCCLUSIONTEST
++#define FABLE_RETAIL_CENGINEBILLBOARDGENERATOR
++#define FABLE_RETAIL_CENGINEBILLBOARDGENERATOR_RENDERBILLBOARD
++#define FABLE_RETAIL_CENGINERESOURCEMANAGER
++#define FABLE_RETAIL_CENGINERESOURCEMANAGER_GETSTIPLEFADETEXTURE
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANK_TEXTUREBANK
++#define FABLE_RETAIL_CGRAPHICDATABANK_BANKFILE
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGBOX_CENTER_MIN_FIRST
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_C3DMESHINFO_ISLOADED
++#define FABLE_RETAIL_C3DMESHINFO_GETMESH
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGSPHERE
++#define FABLE_RETAIL_C3DMESHINFO_DETAILLEVEL
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CPRETRANSPOSEDBONEMATRIX_SET
++#define FABLE_RETAIL_CMATRIX3X4
++#define FABLE_RETAIL_CMATRIX3X4_PARTICLE_POINT
++#define FABLE_RETAIL_CMATRIX3X4_SPRITE_Y_PASS33
++#define FABLE_RETAIL_CMATRIX3X4_ZSPRITE_SOURCE_GEOMETRY_PASS26
++#define FABLE_RETAIL_CMATRIX3X4_DATA_UNION
++#define FABLE_RETAIL_CMATRIX3X4_PRETRANSLATE
++#define FABLE_RETAIL_CMATRIX3X4_SETTRANSLATEONLY
++#define FABLE_RETAIL_CMATRIX3X4_SETTRANSLATEONLY_XYZ
++#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMPOINT_SOURCE_DEST_SUMS
++#define FABLE_RETAIL_CMATRIX3X4_POSTSCALE_XYZ
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COPY_FORMAL
++#define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COMPONENT_CTOR
++#define FABLE_RETAIL_C3DVECTOR_DIV_SPRITE_GROUP_Y_PASS33
++#define FABLE_RETAIL_C3DVECTOR_NORMALISE_GROUPED_SUM
++#define FABLE_RETAIL_C3DVECTOR_DIV_ZSPRITE_OWNER_GROUP_PASS26
++#define FABLE_RETAIL_CENGINEFADEDISTANCE_INLINE_CTOR
++#define FABLE_RETAIL_GFFASTONEOVERSQRT_ORIGINAL_UNION
++#define FABLE_RETAIL_GFFASTONEOVERSQRT_ORIGINAL_UNION_SQUARE_PAREN_PASS26
++#define FABLE_RETAIL_GFFASTONEOVERSQRT_HOST_BITS_PASS23
++#define FABLE_RETAIL_CSCOPEDSHADERSENABLE_FORCEINLINE
++#define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
++#define FABLE_RETAIL_C3DVECTOR_SQUARE_ORIGINAL_FORMAL
++#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
++#define FABLE_RETAIL_CENGINECAMERA_PEEKWINDOW
++#define FABLE_RETAIL_C3DBOUNDINGBOX_SETMINMAX
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE_CENTER_VALUE
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER_GETBLOCKONLOAD
++#define FABLE_RETAIL_CPRETRANSPOSEDBONEMATRIX_ZSPRITE_CONSTRUCTOR
+ #include "fable_compiler.h"
+ // NF45 (round 7): the render core is NEngineInternal::GPRenderManager 0x01436E18 (Ego_r.pdb / FableWin.pdb
+ //   ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A, engine/CRenderManager.h; CRenderManagerCore at offset 0), called
+@@ -28,107 +106,11 @@
+ #include "engine/CEngineWeatherRenderer.h"
+ 
+ #include "engine/C3DVector.h"
+-class C4DVector { public: float X, Y, Z, W; };
+ 
+-template <class T> class CArray { public:
+-    T* First;
+-    T* Last;
+-    T* End;
+-    unsigned long Size() const { return Last - First; }
+-    const T* GetData() const { return Size() > 0 ? First : (const T*)this; }
+-};
+ 
+-class CShaderConstantRange { public:
+-    void* _vptr;                                        // +0
+-    long Offset;                                        // +4
+-    unsigned long Count;                                // +8
+-};
+ 
+-class CVertexShaderConstantLayout { public:
+-    void* _vptr;                                        // +0x00
+-    CShaderConstantRange Reserved;                      // +0x04
+-    unsigned char _pad10[0x130];                        // +0x10 the other ranges
+-    CArray<C4DVector> ReservedPresets;                  // +0x140
+-};
+ 
+-class CShaderRenderManager {
+-public:
+-    void SetUserVertexShaderConstant(unsigned long index, float x, float y, float z, float w);   // 0x00989B00
+-
+-    FABLE_FORCEINLINE void PrepareForRender(unsigned long flags)
+-    {
+-        if (UpdateFlags & 4)
+-            SetVSConstants(CurrentVSConstantLayout->Reserved.Offset, CurrentVSConstantLayout->ReservedPresets.GetData(),
+-                           CurrentVSConstantLayout->ReservedPresets.Size());
+-        if (UpdateFlags & 1)
+-            UpdatePixelShader();
+-        if (UpdateFlags & 2)
+-            UpdatePixelShaderConstants();
+-        if ((flags & 0x400) && (UpdateFlags & 0x20))
+-            UpdateBoneTransform();
+-        if (flags & 0x40) {
+-            if (UpdateFlags & 0x1000)
+-                UpdateWorldSpaceTextureTransform();
+-        } else if (flags & 0x80) {
+-            if (UpdateFlags & 0x800)
+-                UpdateObjectSpaceTextureTransform();
+-        }
+-        if (flags & 0x200) {
+-            if (UpdateFlags & 0x2000)
+-                UpdateWorldSpaceFogTransform();
+-        } else if (flags & 0x100) {
+-            if (UpdateFlags & 0x4000)
+-                UpdateObjectSpaceFogTransform();
+-        }
+-        if (UpdateFlags & 4)
+-            UpdateAmbient();
+-        if (UpdateFlags & 0x20000)
+-            UpdateFogColour();
+-        if (UpdateFlags & 0x400)
+-            UpdateLightGlobals();
+-        if (flags & 8) {
+-            if (UpdateFlags & 0x100)
+-                UpdateObjectSpaceLighting(flags);
+-        } else if (flags & 0x10) {
+-            if (UpdateFlags & 0x200)
+-                UpdateWorldSpaceLighting();
+-        }
+-        if ((flags & 0x20) && (UpdateFlags & 0x8000))
+-            UpdateLocalisedSphereMapping();
+-        if (!(flags & 1) && !WorldMatrixIsIdentity)
+-            ResetWorldTransform();
+-        if (UpdateFlags & 0x80)
+-            UpdateCombinedProjectionTransform();
+-        if ((flags & 4) && (UpdateFlags & 8))
+-            UpdateCameraPos();
+-    }
+-
+-    void* _vptr;                                        // +0x000
+-    CVertexShaderConstantLayout* CurrentVSConstantLayout;   // +0x004
+-    unsigned char _pad008[0x1e0];                       // +0x008
+-    bool WorldMatrixIsIdentity;                         // +0x1e8
+-    unsigned char _pad1e9[0x1ef];                       // +0x1e9
+-    unsigned long UpdateFlags;                          // +0x3d8
+-
+-private:
+-    void SetVSConstants(long reg, const void* data, unsigned long count);   // 0x0098B930
+-    void UpdatePixelShader();                           // 0x00988A20
+-    void UpdatePixelShaderConstants();                  // 0x00989BF0
+-    void UpdateBoneTransform();                         // 0x0098A8E0
+-    void UpdateWorldSpaceTextureTransform();            // 0x009894B0
+-    void UpdateObjectSpaceTextureTransform();           // 0x00989230
+-    void UpdateWorldSpaceFogTransform();                // 0x00989640
+-    void UpdateObjectSpaceFogTransform();               // 0x00989540
+-    void UpdateAmbient();                               // 0x00989760
+-    void UpdateFogColour();                             // 0x009897C0
+-    void UpdateLightGlobals();                          // 0x0098A760
+-    void UpdateObjectSpaceLighting(unsigned long flags);   // 0x00989CB0
+-    void UpdateWorldSpaceLighting();                    // 0x0098A540
+-    void UpdateLocalisedSphereMapping();                // 0x00988E80
+-    void ResetWorldTransform();                         // 0x00988290
+-    void UpdateCombinedProjectionTransform();           // 0x00988A50
+-    void UpdateCameraPos();                             // 0x00989700
+-};
++#include "engine/CShaderRenderManager.h"
+ namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }    // 0x01436E14
+ 
+ 

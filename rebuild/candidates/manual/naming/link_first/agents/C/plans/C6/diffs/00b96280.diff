@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b9/std_copybackward_00b96280.cpp
++++ b/rebuild/src/compiled/00/b9/std_copybackward_00b96280.cpp
+@@ -4,6 +4,7 @@
+ // Flags: /Gr
+ // Identity: Own fill-insert00b97e90/resize00b98170 and CEngineSceneGrid own caller00b949a0 prove original CCountedPointer<CEngineSceneGrid>; same verified type as N060.
+ // Layout: original CCPPointerInfo RefCount0/DeleteFunc4/Data8; wrapper Data0/Info4. Actual callback consumes its pointer in ECX, so fastcall in this TU. Scalar operator delete at BFE9BC releases the control block.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include <new>
+ #ifndef _MSC_VER
+ #define __fastcall

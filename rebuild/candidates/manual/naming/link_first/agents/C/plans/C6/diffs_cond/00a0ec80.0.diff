@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/a0/STL_uninitializedfillcopy_00a0ec80.cpp
++++ b/rebuild/src/compiled/00/a0/STL_uninitializedfillcopy_00a0ec80.cpp
+@@ -117,11 +117,7 @@
+ void UninitFillLoop_00a0e740(const void* first, const void* last, const void* value);
+ #pragma auto_inline(off)
+ template <class _InputIter, class _ForwardIter>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{
+-    UninitCopyLoop_00a0e3d0(&__result, &__first, &__last, &__result);
+-    return __result;
+-}
++__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy( _InputIter __first , _InputIter __last , _ForwardIter __result , const __false_type & )  { _ForwardIter __cur = __result ; for ( ; __first != __last ; ++ __first , ++ __cur ) _Construct ( & * __cur , * __first ) ; return __cur ; }
+ template <class _ForwardIter, class _Tp>
+ __declspec(noinline) void __fastcall __uninitialized_fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __x, const __false_type&)
+ {

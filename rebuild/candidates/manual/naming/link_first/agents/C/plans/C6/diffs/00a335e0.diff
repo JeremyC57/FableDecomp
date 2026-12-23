@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a3/std_fill_00a335e0.cpp
++++ b/rebuild/src/compiled/00/a3/std_fill_00a335e0.cpp
+@@ -15,6 +15,7 @@
+ // CCountedPointer operator=: both source words read into locals before the block compare (Data spilled to the frame),
+ // the old block released (count decrement, re-read, destroy hook with the object in ecx, delete), the new words stored
+ // and the new block's count bumped. The count-block address is a second induction register (`lea esi,[ebp+0Ch]`).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+ 
+ 

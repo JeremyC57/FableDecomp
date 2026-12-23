@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/af/NParticleEngineCPSCRenderSprite_PreparePrimitives_00afcc30.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCPSCRenderSprite_PreparePrimitives_00afcc30.cpp
+@@ -57,6 +57,8 @@
+ inline unsigned long CGraphicInfoFrame::GetWidth()const{return GraphicInfo->Header.FrameWidth;}
+ inline unsigned long CGraphicInfoFrame::GetHeight()const{return GraphicInfo->Header.FrameHeight;}
+ #include "engine/GFFastCos.h"
++template<> CArray<long> * std::vector<CArray<long>, std::allocator<CArray<long> > >::erase(CArray<long> *, CArray<long> *);
++template<> void std::vector<long, std::allocator<long> >::_M_fill_insert(long *, unsigned int, long const &);
+ CRGBColour GFGetInterpolatedColour(CRGBColour,CRGBColour,unsigned long);
+ // Original donor02F2A890 reads all input fields and initializes the complete sprite.
+ // Native AFD992/AFD9DD/AFDB75/AFDBBA call this real constructor.

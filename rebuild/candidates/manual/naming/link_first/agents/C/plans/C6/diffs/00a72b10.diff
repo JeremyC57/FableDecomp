@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a7/std_sortheap_00a72b10.cpp
++++ b/rebuild/src/compiled/00/a7/std_sortheap_00a72b10.cpp
+@@ -17,6 +17,7 @@
+ //   engine/CVectorMap.h), explicit instantiation (FABLE_RETAIL_STLP_HEAP + STLP_SORT_HEAP_BODY) over the out-of-line __pop_heap 0x00A71BE0
+ //   (NF85, this instance). Its only retail E8 caller (0x00A73439) is __partial_sort 0x00A733B0. The old SNamedKeyedPair / CCompareString
+ //   stand-ins are gone.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY

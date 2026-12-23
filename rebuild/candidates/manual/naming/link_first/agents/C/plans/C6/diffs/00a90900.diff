@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_AddTriangleList_00a90900.cpp
++++ b/rebuild/src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_AddTriangleList_00a90900.cpp
+@@ -43,6 +43,7 @@
+ #include "engine/C3DMeshFileTrianglesChunk.h"
+ #include "engine/C3DMeshFileXTriangleStripChunk.h"
+ #include "engine/C3DGroup2.h"
++template<> void std::vector<unsigned short, std::allocator<unsigned short> >::_M_fill_insert(unsigned short *, unsigned int, unsigned short const &);
+ class C3DVertex2;
+ namespace N3DPrimitive {
+ class CTriangleList : public CIVCountedPointeeBase {                 // vtable 0x0129DF7C, 0x20 bytes

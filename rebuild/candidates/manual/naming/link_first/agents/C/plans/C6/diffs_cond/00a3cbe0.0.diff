@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/a3/STL_uninitializedfilln_00a3cbe0.cpp
++++ b/rebuild/src/compiled/00/a3/STL_uninitializedfilln_00a3cbe0.cpp
+@@ -17,7 +17,7 @@
+ // stores the three vtables 0x012354D0 / 0x01249F50 / 0x01265128 in base-to-derived order, the assignment skips them.
+ class CIVCountedPointeeBase {                               // vtable 0x012354D0
+ public:
+-    virtual ~CIVCountedPointeeBase();                       // slot 0
++    virtual ~CIVCountedPointeeBase() { }                       // slot 0
+     unsigned long IVRefCount;                               // +0x04
+ };
+ 

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/af/std_fill_00af6d90.cpp
++++ b/rebuild/src/compiled/00/af/std_fill_00af6d90.cpp
+@@ -12,6 +12,7 @@
+ // the inlined CCountedPointer operator= (both source words read first -- Data parked in the dead value-pointer slot
+ // `[esp+18h]` -- old block released, new words stored, count bumped), Enabled and InstanceName. The count-block address
+ // is a second induction register (`lea esi,[ebp+0Ch]`).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+ 
+ 

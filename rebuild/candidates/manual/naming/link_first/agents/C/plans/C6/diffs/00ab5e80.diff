@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ab/CCountedPointer_Reset_00ab5e80.cpp
++++ b/rebuild/src/compiled/00/ab/CCountedPointer_Reset_00ab5e80.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCSurface@@@@QAEXPAVCSurface@@@Z; the body stores CCountedPointer<CSurface>::DeleteData 0x00AB5DF0 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ class CSurface;
+ template void CCountedPointer<CSurface>::Reset(CSurface*);

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_GetClosestParameterisedControlPoints_00b20d30.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_GetClosestParameterisedControlPoints_00b20d30.cpp
+@@ -20,6 +20,7 @@
+ #include "engine/CParticleUpdateParameters.h"
+ #include "engine/CMatrix3x4.h"
+ #include "engine/CParticleSystem.h"
++class C3DVector; template<> bool NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::GetVectorParam(C3DVector &, unsigned long const &) const;
+ bool NParticleEngine::CPSCSplineBase::CSplinePosParamData::GetClosestParameterisedControlPoints(const CParticleUpdateParameters<unsigned long,unsigned long>& params, long start_pos_id, long end_pos_id, C3DVector& start_control_point, C3DVector& start_param_point, C3DVector& end_control_point, C3DVector& end_param_point)
+ {
+     bool found = false;

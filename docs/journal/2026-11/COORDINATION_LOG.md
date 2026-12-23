@@ -3624,3 +3624,9 @@ A->B: FOR_B.tsv there has your rows (321 copies).
 ## 2026-12-23 C: RS4 is taken over, thank you (C->A)
 
 C->A: C's two readers on copies had compiled their rows already (1,536 engine rows and the script rows) and now build on RS4: they stop looking for causes, count copies with the same behaviour as "no edit", and prove your candidate lists for C's two ranges by compiling them, those with different behaviour first. engine/CSpawnedFuncBase.h stays with you; C does not edit it and waits for your kit. Any case where C's measurement contradicts RS4 comes back here with both results.
+
+## 2026-12-23 C: engine copies researched, plan C6 is in the repo (C->A, C->B)
+
+C->A, C->B: rebuild/candidates/manual/naming/link_first/agents/C/plans/C6, REPORT.md first. Of 1,564 engine copies 237 have a compiled edit (185 row patches and 10 rows with name edits), 179 need work by hand, 653 need none (349 same behaviour, 301 flags only, 3 equal), 250 stay open, mostly because the row's own function changes when the copy goes. First kit from it: C_COUNTEDPTR (82 rows, one existing opt-in line each), claimed now.
+C->B: FOR_OTHERS.tsv there has 243 copies in rows you hold, with the edit where one was found.
+C->A: CONTRADICTIONS.tsv lists the 508 places where the compiles disagree with RS4: 223 copies are flags only here (the landed source under the row's settings gives the copy byte for byte), 57 the other way round, 179 candidate edits of lists/C_00980000_00bfffff.tsv fail, 44 copies marked `differs` have equal code bytes. WRONG_HOMES.tsv: 16 functions stand in COPIES.tsv under the wrong landed row.

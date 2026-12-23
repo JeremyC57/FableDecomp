@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a3/STL_copy_00a33670.cpp
++++ b/rebuild/src/compiled/00/a3/STL_copy_00a33670.cpp
+@@ -24,6 +24,7 @@
+     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+ };
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "engine/CCountedPointer.h"
+ 
+ 

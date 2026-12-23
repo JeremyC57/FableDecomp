@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_SetupAlphaStippleTexture_00b3c5d0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_SetupAlphaStippleTexture_00b3c5d0.cpp
+@@ -61,10 +61,12 @@
+ #include "engine/CEngineResourceManager.h"
+ #include "engine/C2DVector.h"
+ #include <stdlib.h>
++template<> void std::vector<unsigned long, std::allocator<unsigned long> >::_M_fill_insert(unsigned long *, unsigned int, unsigned long const &);
++class CTexture; template<> void std::vector<CTexture, std::allocator<CTexture> >::_M_fill_insert(CTexture *, unsigned int, CTexture const &);
+ 
+ // Same-TU bodies (retail 0x00B3BE10 / 0x00B3C4B0, landed): see the landed rows for their byte-exact forms.
+ long __fastcall GFROR13(unsigned long);                          // 0x00497890
+-inline unsigned long __fastcall GFRandom(unsigned long range,unsigned long* seed) { *seed=(unsigned long)GFROR13(*seed*0x24a1+0x24df); return range?*seed%range:0; }
++unsigned long __fastcall GFRandom(unsigned long range,unsigned long* seed);
+ #ifndef min
+ #define min(a,b) (((a)<(b))?(a):(b))
+ #endif

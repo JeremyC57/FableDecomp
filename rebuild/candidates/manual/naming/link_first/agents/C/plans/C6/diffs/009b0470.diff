@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b0470.cpp
++++ b/rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b0470.cpp
+@@ -89,6 +89,7 @@
+     void UpdateDirty() const;                          // 0x009E5C30 (Ego_r.pdb / FableWin.pdb)
+ };
+ struct SCountBlock;
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ class CResourceList { public:                                 // the manager's base (0x40 bytes with the vptr)
+     virtual void v00();

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a4/C3DSkeletalMorphParameter_C3DSkeletalMorphParameter_00a455a0.cpp
++++ b/rebuild/src/compiled/00/a4/C3DSkeletalMorphParameter_C3DSkeletalMorphParameter_00a455a0.cpp
+@@ -46,6 +46,7 @@
+         return *this;
+     }
+ };
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ 
+ class CBaseClassNonCopyable {

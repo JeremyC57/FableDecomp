@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/b6/CEngineWaterRenderer_RenderBackgroundPatch_00b6e010.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineWaterRenderer_RenderBackgroundPatch_00b6e010.cpp
+@@ -163,7 +163,9 @@
+     void UpdateObjectSpaceLighting(unsigned long flags);   // 0x00989CB0
+     void UpdateWorldSpaceLighting();                    // 0x0098A540
+     void UpdateLocalisedSphereMapping();                // 0x00988E80
++public:
+     void ResetWorldTransform();                         // 0x00988290
++private:
+     void UpdateCombinedProjectionTransform();           // 0x00988A50
+     void UpdateCameraPos();                             // 0x00989700
+ };

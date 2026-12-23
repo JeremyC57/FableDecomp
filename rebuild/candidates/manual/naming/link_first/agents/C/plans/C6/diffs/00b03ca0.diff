@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_PreparePrimitives_00b03ca0.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_PreparePrimitives_00b03ca0.cpp
+@@ -227,6 +227,8 @@
+ #include "engine/CIEngine.h"
+ #include "engine/GFFastCos.h"
+ #include "engine/CEngineRenderEnums.h"
++template<> CArray<long> * std::vector<CArray<long>, std::allocator<CArray<long> > >::erase(CArray<long> *, CArray<long> *);
++template<> void std::vector<long, std::allocator<long> >::_M_fill_insert(long *, unsigned int, long const &);
+ CRGBColour GFGetInterpolatedColour(CRGBColour,CRGBColour,unsigned long);   // 0x00A44250
+ // No shared header: CEnginePrimitiveParticleMeshGroup (ctor 0x00AFEAD0, out of line) and CEnginePrimitiveParticleLineGroup (type 0x1A,
+ // ctor inline: FableWin ??0CEnginePrimitiveParticleLineGroup@@QAE@KGW4EEnginePrimitiveBlendMode@@W4EEnginePrimitiveBlendOp@@@Z).

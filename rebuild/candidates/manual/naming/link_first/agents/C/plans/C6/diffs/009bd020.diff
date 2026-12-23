@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/9b/CXMVPlayer_GlobalRegisterPlayer_009bd020.cpp
++++ b/rebuild/src/compiled/00/9b/CXMVPlayer_GlobalRegisterPlayer_009bd020.cpp
+@@ -20,6 +20,7 @@
+ // arguments are built in their stack slots right to left (`push ecx ; mov ecx,esp ; push -1 ; push lit`) after the
+ // two bools (false, true); the handle and the flag are stored after the call.
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "fable_compiler.h"
+ class CCharString {
+ public:
