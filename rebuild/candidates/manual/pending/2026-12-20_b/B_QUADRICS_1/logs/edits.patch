@@ -1,0 +1,1104 @@
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCIndexList_GetIntersection_00ac8960.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCIndexList_GetIntersection_00ac8960.cpp
+index 84f3ed3cfe..ae161f07b8 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCIndexList_GetIntersection_00ac8960.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCIndexList_GetIntersection_00ac8960.cpp
+@@ -112,7 +112,6 @@ public:
+     public:
+ 
+     _Rb_tree() : _Rb_tree_base<_Value, _Alloc>(_Alloc()), _M_node_count(0) { _M_empty_initialize(); }
+-    _Rb_tree(const _Rb_tree& __x);                      // 0x00AD3A10 for set<unsigned long>
+     ~_Rb_tree() { clear(); }
+     private:
+     void _M_empty_initialize()
+@@ -152,6 +151,7 @@ public:
+     typedef typename _Rep_type::const_iterator const_iterator;
+     _Rep_type _M_t;                                     // +0x00
+     set() : _M_t() { }
++    set(const set& __x);                                // 0x00AD3A10 for set<unsigned long>
+     iterator begin() const { return _M_t.begin(); }
+     iterator end() const { return _M_t.end(); }
+ };
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCIndexList_GetSymmetricDifference_00aca380.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCIndexList_GetSymmetricDifference_00aca380.cpp
+index cf30608492..579d936ce8 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCIndexList_GetSymmetricDifference_00aca380.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCIndexList_GetSymmetricDifference_00aca380.cpp
+@@ -107,7 +107,6 @@ public:
+     public:
+ 
+     _Rb_tree() : _Rb_tree_base<_Value, _Alloc>(_Alloc()), _M_node_count(0) { _M_empty_initialize(); }
+-    _Rb_tree(const _Rb_tree& __x);                      // 0x00AD3A10 for set<unsigned long>
+     ~_Rb_tree() { clear(); }
+     private:
+     void _M_empty_initialize()
+@@ -147,6 +146,7 @@ public:
+     typedef typename _Rep_type::const_iterator const_iterator;
+     _Rep_type _M_t;                                     // +0x00
+     set() : _M_t() { }
++    set(const set& __x);                                // 0x00AD3A10 for set<unsigned long>
+     iterator begin() const { return _M_t.begin(); }
+     iterator end() const { return _M_t.end(); }
+ };
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCIndexList_GetUnion_00aca2b0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCIndexList_GetUnion_00aca2b0.cpp
+index 7f958cb314..7e47495121 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCIndexList_GetUnion_00aca2b0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCIndexList_GetUnion_00aca2b0.cpp
+@@ -107,7 +107,6 @@ public:
+     public:
+ 
+     _Rb_tree() : _Rb_tree_base<_Value, _Alloc>(_Alloc()), _M_node_count(0) { _M_empty_initialize(); }
+-    _Rb_tree(const _Rb_tree& __x);                      // 0x00AD3A10 for set<unsigned long>
+     ~_Rb_tree() { clear(); }
+     private:
+     void _M_empty_initialize()
+@@ -147,6 +146,7 @@ public:
+     typedef typename _Rep_type::const_iterator const_iterator;
+     _Rep_type _M_t;                                     // +0x00
+     set() : _M_t() { }
++    set(const set& __x);                                // 0x00AD3A10 for set<unsigned long>
+     iterator begin() const { return _M_t.begin(); }
+     iterator end() const { return _M_t.end(); }
+ };
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00acdb80.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00acdb80.cpp
+index 1f85b7dc5f..ffe7e8539a 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00acdb80.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00acdb80.cpp
+@@ -27,6 +27,10 @@
+ //   COptimisedFace() and COptimisedPrimitive::GetVertex are FableWin.pdb inline members (fwsize SAME for AddGroup 14i/36b and
+ //   GetVertex 12i/28b).
+ #define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
++#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_CCHUNKEDFILECHUNK
+@@ -63,6 +67,8 @@
+ #include "engine/QuadricOptimiserTypes.h"
+ #include "engine/COptimisedPrimitive.h"
+ 
++extern template void std::vector<QuadricOptimiserInternals::COptimisedFace>::_M_fill_insert(QuadricOptimiserInternals::COptimisedFace*, unsigned int, const QuadricOptimiserInternals::COptimisedFace&);   // 0x00AD54F0
++extern template void std::vector<QuadricOptimiserInternals::CUniqueVertex>::_M_fill_insert(QuadricOptimiserInternals::CUniqueVertex*, unsigned int, const QuadricOptimiserInternals::CUniqueVertex&);   // 0x00AD7E80
+ namespace QuadricOptimiserInternals {
+ 
+ COptimisedPrimitive::COptimisedPrimitive(C3DMeshFilePrimitiveChunk& chunk)
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_GetRemainingVertices_00ac8840.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_GetRemainingVertices_00ac8840.cpp
+index 1c1f246b07..169d7c75c0 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_GetRemainingVertices_00ac8840.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_GetRemainingVertices_00ac8840.cpp
+@@ -149,7 +149,6 @@ public:
+     public:
+ 
+     _Rb_tree() : _Rb_tree_base<_Value, _Alloc>(_Alloc()), _M_node_count(0) { _M_empty_initialize(); }
+-    _Rb_tree(const _Rb_tree& __x);                      // 0x00AD3A10 for set<unsigned long>
+     ~_Rb_tree() { clear(); }
+     private:
+     void _M_empty_initialize()
+@@ -190,6 +189,7 @@ public:
+     typedef typename _Rep_type::const_iterator const_iterator;
+     _Rep_type _M_t;                                     // +0x00
+     set() : _M_t() { }
++    set(const set& __x);                                // 0x00AD3A10 for set<unsigned long>
+     iterator begin() const { return _M_t.begin(); }
+     iterator end() const { return _M_t.end(); }
+     pair<iterator, bool> insert(const value_type& __x)
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Initialise_00aca830.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Initialise_00aca830.cpp
+index f4c121a28d..e0e0a91c97 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Initialise_00aca830.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_Initialise_00aca830.cpp
+@@ -48,6 +48,8 @@
+ #include "engine/QuadricOptimiserTypes.h"
+ #include "engine/COptimisedPrimitive.h"
+ 
++// operator[] of the contraction map is the landed 0x00AD6740; with the shared header's body the row used a copy with other bytes (150 against 137). The declaration leaves the call and the frame as in retail.
++extern template CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction>& std::map<std::pair<long, long>, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> >::operator[](const std::pair<long, long>&);
+ namespace QuadricOptimiserInternals {
+ 
+ typedef std::map<unsigned long,CContractionReference> CPairContractionMap;
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_JoinAdjacentFaces_00ac8ae0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_JoinAdjacentFaces_00ac8ae0.cpp
+index d83cf13faa..5e40a31486 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_JoinAdjacentFaces_00ac8ae0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_JoinAdjacentFaces_00ac8ae0.cpp
+@@ -14,6 +14,8 @@
+ // Headers: overlay opt-ins FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_JOINADJACENTFACES (declaration),
+ //   FABLE_RETAIL_QUADRIC_COPTIMISEDFACE_HASUNIQUEVERTEX (inline accessor), FABLE_RETAIL_QUADRIC_COPTIMISEDEDGE (PDB record).
+ #define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+ 
+ #define FABLE_RETAIL_CARRAY_PUSHBACK_NOINLINE
+ #define FABLE_RETAIL_C3DVECTOR
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedVertex_LimitGroupCount_00aca5f0.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedVertex_LimitGroupCount_00aca5f0.cpp
+index 7abcf1e0e9..385c6f345b 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedVertex_LimitGroupCount_00aca5f0.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedVertex_LimitGroupCount_00aca5f0.cpp
+@@ -35,6 +35,23 @@ template <class _T1, class _T2> struct pair {
+     pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+ };
+ template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
++template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
++template <class _InputIter, class _ForwardIter>
++inline _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
++{
++    _ForwardIter __cur = __result;
++    for (; __first != __last; ++__first, ++__cur)
++        _Construct(&*__cur, *__first);
++    return __cur;
++}
++template <class _ForwardIter, class _Size, class _Tp>
++inline _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
++{
++    _ForwardIter __cur = __first;
++    for (; __n > 0; --__n, ++__cur)
++        _Construct(&*__cur, __x);
++    return __cur;
++}
+ template <class _Tp> class allocator {
+ public:
+     allocator() { }
+@@ -72,7 +89,9 @@ public:
+     void _M_clear() { this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start); }
+     void _M_set(_Tp* __s, _Tp* __f, _Tp* __e) { this->_M_start = __s; this->_M_finish = __f; this->_M_end_of_storage._M_data = __e; }
+     void reserve(size_type __n);                                                                // 0x00AD4010 (same-TU body below)
++protected:
+     void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, size_type __fill_len, bool __atend = false);   // 0x00AD4E20
++public:
+     void push_back(const _Tp& __x) {
+         if (this->_M_finish != this->_M_end_of_storage._M_data) {
+             _Construct(this->_M_finish, __x);
+@@ -102,7 +121,20 @@ __declspec(noinline) void vector<_Tp, _Alloc>::reserve(size_type __n)
+ template <class _Tp, class _Alloc>
+ __declspec(noinline) void vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, size_type __fill_len, bool __atend)
+ {
+-    if (*(const unsigned long*)&__x == 0 && *((const unsigned long*)&__x + 1) == 0 && __atend) this->_M_finish = __position + __fill_len;
++    const size_type __old_size = size();
++    const size_type __len = __old_size + (max)(__old_size, __fill_len);
++    _Tp* __new_start = this->_M_end_of_storage.allocate(__len);
++    _Tp* __new_finish = __new_start;
++    __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
++    if (__fill_len == 1) {
++        _Construct(__new_finish, __x);
++        ++__new_finish;
++    } else
++        __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
++    if (!__atend)
++        __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
++    _M_clear();
++    _M_set(__new_start, __new_finish, __new_start + __len);
+ }
+ #pragma auto_inline(on)
+ 
+@@ -175,13 +207,16 @@ public:
+     void _M_destroy_node(_Node* __p) {
+         _M_header.deallocate(__p, 1);
+     }
+-    void _M_erase(_Base_ptr __x);                                        // 0x00AD14E0
++    typedef _Rb_tree_node<_Value>* _Link_type;
++private:
++    void _M_erase(_Link_type __x);                                       // 0x00AD14E0
++public:
+     iterator begin() { return iterator(_M_leftmost()); }
+     iterator end() { return iterator(_M_header._M_data); }
+     size_type size() const { return _M_node_count; }
+     void clear() {
+         if (_M_node_count != 0) {
+-            _M_erase(_M_root());
++            _M_erase((_Link_type)_M_root());
+             _M_leftmost() = _M_header._M_data;
+             _M_root() = 0;
+             _M_rightmost() = _M_header._M_data;
+@@ -190,13 +225,13 @@ public:
+     }
+ };
+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-void _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_erase(_Base_ptr __x)
++void _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_erase(_Link_type __x)
+ {
+     // erase without rebalancing
+     while (__x != 0) {
+-        _M_erase(_S_right(__x));
+-        _Base_ptr __y = _S_left(__x);
+-        _M_destroy_node((_Node*)__x);
++        _M_erase((_Link_type)_S_right(__x));
++        _Link_type __y = (_Link_type)_S_left(__x);
++        _M_destroy_node(__x);
+         __x = __y;
+     }
+ }
+diff --git a/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad22c0.cpp b/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad22c0.cpp
+index 15c53cbf8b..30040ad77c 100644
+--- a/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad22c0.cpp
++++ b/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad22c0.cpp
+@@ -1,37 +1,13 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::_Rb_tree<unsigned long, pair<const unsigned long, float>, ...>::clear() -- STLport 4.6 _tree.h clear(): erase the tree, reset the header, zero the count
++// Leaf: ?clear@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD22C0, 51 bytes, speed TU; unreferenced (no landed row and no table line binds it).
++// Identity: both 51-byte clear bodies 0x00AD22C0 and 0x00AD2E80 call 0x00AD14E0, the _M_erase of the std::map<unsigned long, float> tree
++//   (COptimisedVertex::Groups); they differ only in that call's displacement.
++// Order (ORIG_OPEN/CLEAR_ORDER.md): the twin 0x00AD2E80 has the same body and the same callee. VC7.1 writes the callee first, and the two lie in
++//   one unit: the lower one is the tree's clear, the higher one the container's. Best-guess name (descriptive_names.tsv line, basis
++//   one-source:callee-tree). Was the stand-in free function CTCCarryable_OnKill over a local model.
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                  // 0x00AD14E0
++#include "stlport/fable_map.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00ad14e0(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00ad14e0(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++typedef std::pair<const unsigned long, float> GroupValue;
++template void std::_Rb_tree<unsigned long, GroupValue, std::_Select1st<GroupValue>, std::less<unsigned long>, std::allocator<GroupValue> >::clear();
+diff --git a/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad2e80.cpp b/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad2e80.cpp
+index 15c53cbf8b..e0420c205e 100644
+--- a/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad2e80.cpp
++++ b/rebuild/src/compiled/00/ad/CTCCarryable_OnKill_00ad2e80.cpp
+@@ -1,37 +1,12 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: OnKill
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::map<unsigned long, float>::clear() -- STLport 4.6 _map.h clear(): _M_t.clear() expanded (erase the tree, reset the header, zero the count)
++// Leaf: ?clear@?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD2E80, 51 bytes, speed TU; unreferenced (no landed row and no table line binds it).
++// Identity: both 51-byte clear bodies 0x00AD22C0 and 0x00AD2E80 call 0x00AD14E0, the _M_erase of the std::map<unsigned long, float> tree
++//   (COptimisedVertex::Groups); they differ only in that call's displacement.
++// Order (ORIG_OPEN/CLEAR_ORDER.md): the twin 0x00AD22C0 has the same body and the same callee. VC7.1 writes the callee first, and the two lie in
++//   one unit: the lower one is the tree's clear, the higher one the container's. Best-guess name (descriptive_names.tsv line, basis
++//   one-source:callee-tree). Was the stand-in free function CTCCarryable_OnKill over a local model.
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                  // 0x00AD14E0
++#include "stlport/fable_map.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00ad14e0(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00ad14e0(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::map<unsigned long, float>::clear();
+diff --git a/rebuild/src/compiled/00/ad/CWound_Kill_00ad7400.cpp b/rebuild/src/compiled/00/ad/CWound_Kill_00ad7400.cpp
+index 1a3601c689..9ae79bb796 100644
+--- a/rebuild/src/compiled/00/ad/CWound_Kill_00ad7400.cpp
++++ b/rebuild/src/compiled/00/ad/CWound_Kill_00ad7400.cpp
+@@ -10,23 +10,22 @@
+ //   12 bytes). The manifest name "CWound::Kill" is propagated.
+ // Callees: each tree's recursive node erase -- set<ulong> 0x004CF810, map<ulong,float> 0x00AD14E0,
+ //   map<ulong,CContractionReference> 0x00AD5240 (labels propagated) -- and the CRT free import 0x00BFEA14.
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_CARRAY
++// Layout: the shared engine/QuadricOptimiserTypes.h.
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_TREE_POSTINC
++#define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_TREE_ERASE
+-#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY           // 0x004CF810 0x00AD14E0 0x00AD5240
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CCOUNTEDPOINTER
+ #define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
+-#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
+-#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
+ #define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+-#include <new>
+-#include "stlport/fable_map.h"
+-#include "engine/CArray.h"
+-#include "engine/CCountedPointer.h"
+-#include "engine/C3DVector.h"
++#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
+ #include "engine/QuadricOptimiserTypes.h"
+ namespace QuadricOptimiserInternals {
+-COptimisedVertex::~COptimisedVertex() {}
++COptimisedVertex::~COptimisedVertex()
++{
++}
+ }
+diff --git a/rebuild/src/compiled/00/ad/QuadricOptimiserInternalsCOptimisedVertex_COptimisedVertex_00ad77f0.cpp b/rebuild/src/compiled/00/ad/QuadricOptimiserInternalsCOptimisedVertex_COptimisedVertex_00ad77f0.cpp
+index d87ce9f0ba..625bbd08d5 100644
+--- a/rebuild/src/compiled/00/ad/QuadricOptimiserInternalsCOptimisedVertex_COptimisedVertex_00ad77f0.cpp
++++ b/rebuild/src/compiled/00/ad/QuadricOptimiserInternalsCOptimisedVertex_COptimisedVertex_00ad77f0.cpp
+@@ -1,5 +1,5 @@
+ // QuadricOptimiserInternals::COptimisedVertex::COptimisedVertex(const COptimisedVertex&) -- the compiler-generated member-wise copy constructor of an optimiser vertex
+-// Leaf: ??0COptimisedVertex
++// Leaf: ??0COptimisedVertex@QuadricOptimiserInternals@@QAE@ABV01@@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AD77F0, 187 bytes (`ret 4`, returns `this`).
+ // Callees: set<unsigned long>::set(const set&) 0x00AD3A10 (CIndexList::Indices), map<unsigned long, float>::map(const map&)
+@@ -11,15 +11,15 @@
+ #include "engine/C3DVector.h"
+ namespace std {
+ template <class T> struct less { };
+-template <class T> struct allocator { };
++template <class T> class allocator { };
+ template <class T1, class T2> struct pair { T1 first; T2 second; };
+-template <class K, class C = less<K>, class A = allocator<K> > struct set {
++template <class K, class C = less<K>, class A = allocator<K> > class set { public:
+     void*         _M_header;
+     unsigned long _M_node_count;
+     unsigned char _M_key_compare;
+     set(const set& other);                         // 0x00AD3A10 for set<unsigned long>
+ };
+-template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > struct map {
++template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map { public:
+     void*         _M_header;
+     unsigned long _M_node_count;
+     unsigned char _M_key_compare;
+diff --git a/rebuild/src/compiled/00/ad/STL_uninitializedfilln_00ad62e0.cpp b/rebuild/src/compiled/00/ad/STL_uninitializedfilln_00ad62e0.cpp
+index 190bc1ffae..dfef5a1d45 100644
+--- a/rebuild/src/compiled/00/ad/STL_uninitializedfilln_00ad62e0.cpp
++++ b/rebuild/src/compiled/00/ad/STL_uninitializedfilln_00ad62e0.cpp
+@@ -1,76 +1,12 @@
+-// std::__uninitialized_fill_n(CUniqueVertex* first, unsigned int n, const CUniqueVertex& x, const __false_type&) -- copy-constructs n unique vertices from x into raw storage and returns the end
+-// Leaf: ??$__uninitialized_fill_n@PAVCUniqueVertex@QuadricOptimiserInternals@@IV12@@std@@
++// std::__uninitialized_fill_n for QuadricOptimiserInternals::CUniqueVertex -- STLport 4.6
++// Leaf: ??$__uninitialized_fill_n@PAVCUniqueVertex@QuadricOptimiserInternals@@IV12@@std@@YIPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AD62E0, 65 bytes, __fastcall (ecx = first, edx = n), `ret 8` (x, the tag).
+-// Identity: STLport 4.x `__uninitialized_fill_n` (non-POD path) over QuadricOptimiserInternals::CUniqueVertex (0x1C
+ //   bytes); callers 0x00AD6BAA, 0x00AD7D1A, 0x00AD7F4D (vector<CUniqueVertex> fill / insert paths).
+ // Callees: the set<unsigned long> (_Rb_tree) copy constructor 0x00AD3A10 (twice per element, the two CIndexList
+-//   members; shared COMDAT of every set<unsigned long> copy in the image).
+-// Layout: CUniqueVertex (Ego_r.pdb member order, 12-byte STLport sets): bool Exists +0, CIndexList VertexIndices +4,
+-//   CIndexList FaceList +0x10 (CIndexList = { set<unsigned long> Indices }).
+-// Shape: STLport verbatim `for (; __n > 0; --__n, ++__cur) _Construct(&*__cur, __x); return __cur;` (exceptions off):
+-//   `test edx,edx ; jbe` for the unsigned count, the placement new's null test, then CUniqueVertex's implicit copy
+-//   constructor (the Exists byte, then the two set copies; edi = cur + 0x10 with the first member at edi - 0xC).
+-// Label correction: catalogued as `vector<char>::_Ufill` (propagated); the body is
+-//   std::__uninitialized_fill_n<CUniqueVertex*, unsigned int, CUniqueVertex>.
+-inline void* operator new(unsigned int, void* __p) { return __p; }
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-
+-template <class _Tp> struct less { };
+-template <class _Tp> struct _Identity { };
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-};
+-
+-struct _Rb_tree_node_base;
+-
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree {
+-public:
+-    _Rb_tree_node_base* _M_header;                                  // +0x00
+-    unsigned int        _M_node_count;                              // +0x04
+-    _Compare            _M_key_compare;                             // +0x08
+-    _Rb_tree(const _Rb_tree& __x);                                  // 0x00AD3A10 for set<unsigned long>
+-};
+-
+-template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> >
+-class set {
+-public:
+-    typedef _Rb_tree<_Key, _Key, _Identity<_Key>, _Compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;
+-    set(const set& __x) : _M_t(__x._M_t) { }
+-};
+-
+-template <class _T1, class _T2>
+-inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-template <class _ForwardIter, class _Size, class _Tp>
+-_ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-}
+-
+-namespace QuadricOptimiserInternals {
+-class CIndexList {
+-public:
+-    std::set<unsigned long> Indices;                               // +0x00
+-};
+-
+-class CUniqueVertex {
+-public:
+-    bool       Exists;                                              // +0x00
+-    CIndexList VertexIndices;                                       // +0x04
+-    CIndexList FaceList;                                            // +0x10
+-};
+-}
+-
+-template QuadricOptimiserInternals::CUniqueVertex* __fastcall
+-std::__uninitialized_fill_n<QuadricOptimiserInternals::CUniqueVertex*, unsigned int, QuadricOptimiserInternals::CUniqueVertex>(
+-    QuadricOptimiserInternals::CUniqueVertex*, unsigned int, const QuadricOptimiserInternals::CUniqueVertex&,
+-    const std::__false_type&);
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type (draft, not compiled).
++#define FABLE_RETAIL_STLP_SET_COPY                         // 0x00AD3A10 is called
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
++#include "stlport/fable_containers.h"
++#include "engine/QuadricOptimiserTypes.h"
++template QuadricOptimiserInternals::CUniqueVertex* __fastcall std::__uninitialized_fill_n(QuadricOptimiserInternals::CUniqueVertex*, unsigned int, const QuadricOptimiserInternals::CUniqueVertex&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/ad/STLmap_operator_00ad6420.cpp b/rebuild/src/compiled/00/ad/STLmap_operator_00ad6420.cpp
+index d28d61a31c..dd10f6dcc0 100644
+--- a/rebuild/src/compiled/00/ad/STLmap_operator_00ad6420.cpp
++++ b/rebuild/src/compiled/00/ad/STLmap_operator_00ad6420.cpp
+@@ -1,5 +1,5 @@
+ // std::map::operator[](const unsigned long& k) -- map<unsigned long, float>::operator[]: find a group's weight by index, inserting 0.0f when absent (COptimisedVertex::Groups)
+-// Leaf: ??A?$map@KM
++// Leaf: ??A?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEAAMABK@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AD6420, 0x73 bytes, thiscall, `ret 4`, returns &(*i).second.
+ // Identity: the callee 0x00AD5030 is the landed _Rb_tree::insert_unique(iterator, const value_type&) of
+ //   pair<unsigned, float> (node: key +0x10, float +0x14); Ego_r.pdb QuadricOptimiserInternals::COptimisedVertex::Groups
+@@ -9,94 +9,11 @@
+ // Shape: STLport `i = lower_bound(k); if (i == end() || key_comp()(k, (*i).first)) i = insert(i, value_type(k, _Tp()));
+ //   return (*i).second;`. Recipe (retry pass 3): a same-TU noinline insert_unique stand-in that READS v but never keeps
+ //   its address schedules the late 0.0f store after the hidden-result push as retail (cf. landed 0x009B7BC0).
+-namespace std {
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) {}
+-};
+-
+-struct _Rb_tree_node_base {
+-    bool                _M_color;
+-    _Rb_tree_node_base* _M_parent;
+-    _Rb_tree_node_base* _M_left;
+-    _Rb_tree_node_base* _M_right;
+-};
+-
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;
+-};
+-
+-template <class _Value> struct _Rb_tree_iterator {
+-    _Rb_tree_node_base* _M_node;
+-    _Rb_tree_iterator() {}
+-    _Rb_tree_iterator(_Rb_tree_node_base* __x) : _M_node(__x) {}
+-    _Rb_tree_iterator(const _Rb_tree_iterator& __it) : _M_node(__it._M_node) {}
+-    _Value& operator*() const { return ((_Rb_tree_node<_Value>*)_M_node)->_M_value_field; }
+-    bool operator==(const _Rb_tree_iterator& __y) const { return _M_node == __y._M_node; }
+-};
+-
+-template <class _Key, class _Value, class _Compare> class _Rb_tree {
+-public:
+-    typedef _Rb_tree_iterator<_Value> iterator;
+-    _Rb_tree_node_base* _M_root() const { return _M_header->_M_parent; }
+-    static const _Key& _S_key(_Rb_tree_node_base* __x) { return ((_Rb_tree_node<_Value>*)__x)->_M_value_field.first; }
+-    _Compare key_comp() const { return _M_key_compare; }
+-    iterator end() { return iterator(_M_header); }
+-    _Rb_tree_node_base* _M_lower_bound(const _Key& __k) const
+-    {
+-        _Rb_tree_node_base* __y = _M_header;
+-        _Rb_tree_node_base* __x = _M_root();
+-        while (__x != 0)
+-            if (!_M_key_compare(_S_key(__x), __k))
+-                __y = __x, __x = __x->_M_left;
+-            else
+-                __x = __x->_M_right;
+-        return __y;
+-    }
+-    iterator lower_bound(const _Key& __k) { return iterator(_M_lower_bound(__k)); }
+-    iterator insert_unique(iterator __position, const _Value& __v);   // 0x00AD5030
+-private:
+-    _Rb_tree_node_base* _M_header;                      // +0x00
+-    unsigned int        _M_node_count;                  // +0x04
+-    _Compare            _M_key_compare;                 // +0x08
+-};
+-#pragma auto_inline(off)
+-// Same-TU stand-in for insert_unique(hint, v) 0x00AD5030 (reads v, never keeps its address).
+-template <class _Key, class _Value, class _Compare>
+-__declspec(noinline) typename _Rb_tree<_Key, _Value, _Compare>::iterator
+-_Rb_tree<_Key, _Value, _Compare>::insert_unique(iterator __position, const _Value& v)
+-{
+-    _M_node_count += *(const unsigned char*)&v.first + *(const unsigned char*)&v.second;
+-    return __position;
+-}
+-#pragma auto_inline(on)
+-
+-template <class _Key, class _Tp, class _Compare = less<_Key> > class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<_Key, value_type, _Compare> _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-    iterator end() { return _M_t.end(); }
+-    _Compare key_comp() const { return _M_t.key_comp(); }
+-    iterator lower_bound(const _Key& __x) { return _M_t.lower_bound(__x); }
+-    iterator insert(iterator __position, const value_type& __x) { return _M_t.insert_unique(__position, __x); }
+-    _Tp& operator[](const _Key& __k);
+-private:
+-    _Rep_type _M_t;
+-};
+-
+-template <class _Key, class _Tp, class _Compare> _Tp& map<_Key, _Tp, _Compare>::operator[](const _Key& __k)
+-{
+-    iterator __i = lower_bound(__k);
+-    if (__i == end() || key_comp()(__k, (*__i).first))
+-        __i = insert(__i, value_type(__k, _Tp()));
+-    return (*__i).second;
+-}
+-
+-template class map<unsigned long, float>;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
++#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#include "stlport/fable_map.h"
++
++template float& std::map<unsigned long, float>::operator[](const unsigned long&);
+diff --git a/rebuild/src/compiled/00/ad/STLmap_operator_00ad6740.cpp b/rebuild/src/compiled/00/ad/STLmap_operator_00ad6740.cpp
+index 43cde84c25..747eb24680 100644
+--- a/rebuild/src/compiled/00/ad/STLmap_operator_00ad6740.cpp
++++ b/rebuild/src/compiled/00/ad/STLmap_operator_00ad6740.cpp
+@@ -1,5 +1,5 @@
+ // std::map::operator[](const pair<long,long>& k) -- STLport subscript of the quadric optimiser's edge map (vertex pair -> counted contraction pointer): lower_bound, insert (k, null pointer) when absent, return the mapped pointer
+-// Leaf: ??A?$map@U?$pair@JJ@std@@
++// Leaf: ??A?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAEAAV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@ABU?$pair@JJ@1@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD6740, 137 bytes (+ int3 padding), thiscall `ret 4`.
+ // Identity: map<pair<long,long>, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > (Ego_r.pdb; the
+@@ -15,92 +15,16 @@
+ //   is the signed lexicographic `jg`/`jl` test; the default CCountedPointer temporary folds away, the value_type
+ //   temporary's release re-reads Info after the call (insert_unique is out of line); &(*i).second is node + 0x18.
+ void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_DECAL_HEAP   // STLport pair operator<
++#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
++#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#include "stlport/fable_map.h"
+ #include "engine/CCountedPointer.h"
+-
+-
+-namespace QuadricOptimiserInternals {
+-class CVertexPairContraction;
+-}
+-
+-namespace std {
+-
+-template <class _T1, class _T2> struct pair {             // STLport 4.6 (member templates on)
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    template <class _U1, class _U2> pair(const pair<_U1, _U2>& __p) : first(__p.first), second(__p.second) { }
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+-};
+-
+-template <class _T1, class _T2>
+-inline bool operator<(const pair<_T1, _T2>& __x, const pair<_T1, _T2>& __y)
+-{
+-    return __x.first < __y.first || (!(__y.first < __x.first) && __x.second < __y.second);
+-}
+-
+-template <class _Tp> inline _Tp __default_constructed(_Tp*) { return _Tp(); }   // _STLP_DEFAULT_CONSTRUCTED
+-
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-
+-struct _Rb_tree_node_base {
+-    bool                _M_color;                        // +0x00
+-    _Rb_tree_node_base* _M_parent;                       // +0x04
+-    _Rb_tree_node_base* _M_left;                         // +0x08
+-    _Rb_tree_node_base* _M_right;                        // +0x0C
+-};
+-template <class _Value> struct _Rb_tree_node : _Rb_tree_node_base {
+-    _Value _M_value_field;                               // +0x10
+-};
+-template <class _Value> struct _Rb_tree_iterator {
+-    _Rb_tree_node_base* _M_node;
+-    _Rb_tree_iterator(_Rb_tree_node_base* __x) : _M_node(__x) { }
+-    _Rb_tree_iterator(const _Rb_tree_iterator& __it) : _M_node(__it._M_node) { }
+-    _Value& operator*() const { return ((_Rb_tree_node<_Value>*)_M_node)->_M_value_field; }
+-    bool operator==(const _Rb_tree_iterator& __y) const { return _M_node == __y._M_node; }
+-};
+-
+-template <class _Key, class _Tp, class _Compare = less<_Key> > class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree_iterator<value_type> iterator;
+-    _Rb_tree_node_base* _M_header;                       // +0x00
+-    unsigned int        _M_node_count;                   // +0x04
+-    _Compare            _M_key_compare;                  // +0x08
+-    _Rb_tree_node_base* _M_lower_bound(const _Key& __k) const;          // 0x00AD24F0
+-    iterator insert_unique(iterator __position, const value_type& __x);  // 0x00AD5630 (_Rb_tree::insert_unique; stand-in below)
+-    iterator insert(iterator __position, const value_type& __x) { return insert_unique(__position, __x); }
+-    iterator lower_bound(const _Key& __k) { return iterator(_M_lower_bound(__k)); }
+-    iterator end() { return iterator(_M_header); }
+-    _Compare key_comp() const { return _M_key_compare; }
+-    _Tp& operator[](const _Key& __k)
+-    {
+-        iterator __i = lower_bound(__k);
+-        if (__i == end() || key_comp()(__k, (*__i).first))
+-            __i = insert(__i, value_type(__k, __default_constructed((_Tp*)0)));
+-        return (*__i).second;
+-    }
+-};
+-
+-#pragma auto_inline(off)
+-// Same-TU stand-in for insert_unique(hint, v) 0x00AD5630 (chunk-422 recipe, as the landed CCountedPointer map 0x00A2D810):
+-// reads v and MAY write its counted pointer (so VC7.1 keeps the pair's release after the call), never keeps the address.
+-template <class _Key, class _Tp, class _Compare>
+-__declspec(noinline) typename map<_Key, _Tp, _Compare>::iterator
+-map<_Key, _Tp, _Compare>::insert_unique(iterator __position, const value_type& __x)
+-{
+-    _M_node_count += *(const unsigned char*)&__x.first;
+-    if (__position._M_node == 0)                         // never (the hint is a node or the header): a possible write to v
+-        const_cast<_Tp&>(__x.second) = _Tp();
+-    return __position;
+-}
+-#pragma auto_inline(on)
++namespace QuadricOptimiserInternals { class CVertexPairContraction; }
+ 
+ template CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction>&
+-map<pair<long, long>, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> >::operator[](const pair<long, long>&);
+-
+-} // namespace std
+\ No newline at end of file
++std::map<std::pair<long, long>, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> >::operator[](const std::pair<long, long>&);
+diff --git a/rebuild/src/compiled/00/ad/global_UninitCopyFlagSetPair00ad6ae0_00ad6ae0.cpp b/rebuild/src/compiled/00/ad/global_UninitCopyFlagSetPair00ad6ae0_00ad6ae0.cpp
+index 591259f2b9..0392842f83 100644
+--- a/rebuild/src/compiled/00/ad/global_UninitCopyFlagSetPair00ad6ae0_00ad6ae0.cpp
++++ b/rebuild/src/compiled/00/ad/global_UninitCopyFlagSetPair00ad6ae0_00ad6ae0.cpp
+@@ -1,39 +1,13 @@
+-// _global::UninitCopy_FlagSetPair_00ad6ae0(const SFlagSetPair_00ad6ae0* first, const SFlagSetPair_00ad6ae0* last, SFlagSetPair_00ad6ae0* result, const __false_type&) -- STLport __uninitialized_copy over 28-byte {flag, set<long>, set<long>} records: placement copy-construct [first, last), return the advanced result
+-// Leaf: UninitCopy_FlagSetPair_00ad6ae0
++// std::__uninitialized_copy for QuadricOptimiserInternals::CUniqueVertex -- STLport 4.6
++// Leaf: ??$__uninitialized_copy@PAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD6AE0, length 69 bytes, `ret 8`.
+ // Callers: 0x00AD7CD7 / 0x00AD7D36 (insert-fill 0x00AD7C70) and 0x00AD7F16 / 0x00AD7F6D (the landed
+-//   vector<Element>::_M_fill_insert 0x00AD7E80, whose same-TU stand-in `__uninitialized_copy` is this body).
+ // Callees: the out-of-line STLport set/tree copy constructor @ 0x00AD3A10 (twice; catalog "TreeNode_CopyConstructor").
+-// Identity: the catalog label `_Uninit_copy<_Vector_const_iterator<..unsigned int..>, ...>` is propagated. Layout as the
+ //   landed caller: Flag byte +0x00, set A +0x04, set B +0x10 (retail 12-byte tree: header, count, compare); 28 bytes.
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)`, `__fastcall` (first in ecx -> esi,
+-//   last in edx -> ebp, result + the tag reference on the stack -> edi, loaded before the empty test through the named
+-//   `cur` copy and returned from the shared epilogue). The implicit memberwise copy stores the flag byte and calls the
+-//   set copy twice; VC7.1 keeps `&dst->B` in ebx across the first call and addresses `&dst->A` as `ebx-0Ch`;
+-//   placement-new null test on the destination.
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
+-
+-struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
+-
+-struct STreeNode_00ad6ae0;
+-
+-struct SRetailSet_00ad6ae0 {                    // retail 12-byte STLport set<long>
+-    STreeNode_00ad6ae0* Head;                   // +0x00
+-    unsigned int        Count;                  // +0x04
+-    unsigned char       Compare;                // +0x08
+-    SRetailSet_00ad6ae0(const SRetailSet_00ad6ae0& other);   // 0x00AD3A10
+-};
+-
+-struct SFlagSetPair_00ad6ae0 {                  // 28 bytes
+-    unsigned char       Flag;                   // +0x00
+-    SRetailSet_00ad6ae0 A;                      // +0x04
+-    SRetailSet_00ad6ae0 B;                      // +0x10
+-};
+-
+-SFlagSetPair_00ad6ae0* __fastcall UninitCopy_FlagSetPair_00ad6ae0(const SFlagSetPair_00ad6ae0* first, const SFlagSetPair_00ad6ae0* last, SFlagSetPair_00ad6ae0* result, const __false_type&)
+-{
+-    SFlagSetPair_00ad6ae0* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        new (cur) SFlagSetPair_00ad6ae0(*first);
+-    return cur;
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type (draft, not compiled).
++#define FABLE_RETAIL_STLP_SET_COPY                         // 0x00AD3A10 is called
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
++#include "stlport/fable_containers.h"
++#include "engine/QuadricOptimiserTypes.h"
++template QuadricOptimiserInternals::CUniqueVertex* __fastcall std::__uninitialized_copy(QuadricOptimiserInternals::CUniqueVertex*, QuadricOptimiserInternals::CUniqueVertex*, QuadricOptimiserInternals::CUniqueVertex*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/ad/global_UninitFillNCElement7200ad010000ad1a00_00ad1a00.cpp b/rebuild/src/compiled/00/ad/global_UninitFillNCElement7200ad010000ad1a00_00ad1a00.cpp
+index ec8f14d8ae..8247b44516 100644
+--- a/rebuild/src/compiled/00/ad/global_UninitFillNCElement7200ad010000ad1a00_00ad1a00.cpp
++++ b/rebuild/src/compiled/00/ad/global_UninitFillNCElement7200ad010000ad1a00_00ad1a00.cpp
+@@ -1,25 +1,11 @@
+-// _Uninit_fill_n<CElement72_00ad0100*> -- placement-copy `count` copies of value from first (72-byte elements, copy ctor @ 0x00AD0100), return the advanced pointer
++// std::uninitialized_fill_n for QuadricOptimiserInternals::COptimisedFace -- STLport 4.6
++// Leaf: ??$uninitialized_fill_n@PAVCOptimisedFace@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedFace@QuadricOptimiserInternals@@PAV12@IABV12@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD1A00, oracle length 42 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; push [value] ; mov ecx,esi ; call CElement72_00ad0100::CElement72_00ad0100(const CElement72_00ad0100&) ; S: add esi,0x48 ; dec edi ; jne L ; pop edi ; E: mov eax,esi ; pop esi ; ret 4
++// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; push [value] ; mov ecx,esi ; call COptimisedFace::COptimisedFace(const CElement72_00ad0100&) ; S: add esi,0x48 ; dec edi ; jne L ; pop edi ; E: mov eax,esi ; pop esi ; ret 4
+ // Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
+-// the value reference on the stack): copy-constructs `count` elements in place with
+-// placement new (hence the null test on the destination) through the out-of-line copy
+-// constructor @ 0x00AD0100 and returns the advanced destination. `ret 4` pops the value
+-// reference. The element type is named from the copy constructor's label when
+-// unique. One of 9 bodies.
+-#include <new>
+-
+-struct CElement72_00ad0100 {
+-    unsigned char _body[0x48];
+-    CElement72_00ad0100(const CElement72_00ad0100& other);           // 0x00AD0100
+-};
+-
+-CElement72_00ad0100* __fastcall UninitFillN_CElement72_00ad0100_00ad1a00(CElement72_00ad0100* first, unsigned long count, const CElement72_00ad0100& value)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) CElement72_00ad0100(value);
+-    return first;
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type (draft, not compiled).
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
++#include "stlport/fable_containers.h"
++#include "engine/QuadricOptimiserTypes.h"
++template QuadricOptimiserInternals::COptimisedFace* __fastcall std::uninitialized_fill_n(QuadricOptimiserInternals::COptimisedFace*, unsigned int, const QuadricOptimiserInternals::COptimisedFace&);
+diff --git a/rebuild/src/compiled/00/ad/std_Construct_00ad62b0.cpp b/rebuild/src/compiled/00/ad/std_Construct_00ad62b0.cpp
+index d7116880c7..e7f1600e16 100644
+--- a/rebuild/src/compiled/00/ad/std_Construct_00ad62b0.cpp
++++ b/rebuild/src/compiled/00/ad/std_Construct_00ad62b0.cpp
+@@ -1,25 +1,10 @@
+ // std::_Construct(QuadricOptimiserInternals::CUniqueVertex*, const QuadricOptimiserInternals::CUniqueVertex&) -- placement copy of an optimiser unique vertex: exists flag and two index lists (out-of-line set copies)
+ // Retail: Fable.exe @ 0x00AD62B0, 41 bytes; __fastcall-shaped STLport helper (ecx = element slot, edx = source element).
+ // Callees: CIndexList copy ctor @ 0x00AD3A10 (x2).
+-// Leaf: _Construct
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (STLport <new>)
+-namespace N00ad62b0 {
+-struct CIndexList {                              // set<unsigned long> body, 12 bytes in retail
+-    void*         m_header;
+-    unsigned long m_nodeCount;
+-    unsigned long m_compare;
+-    CIndexList(const CIndexList& other);         // 0x00AD3A10
+-};
+-struct CUniqueVertex {                           // QuadricOptimiserInternals::CUniqueVertex (retail sizeof 0x1C)
+-    bool       Exists;                           // +0x00
+-    CIndexList VertexIndices;                    // +0x04
+-    CIndexList FaceList;                         // +0x10
+-};
+-
+-// STLport _Construct: placement-copy one element (null-checked placement new, then the implicit copy constructor)
+-void __fastcall _Construct(CUniqueVertex* p, const CUniqueVertex& value)
+-{
+-    if (p != 0)
+-        new (p) CUniqueVertex(value);
+-}
+-}
+\ No newline at end of file
++// Leaf: ??$_Construct@VCUniqueVertex@QuadricOptimiserInternals@@V12@@std@@YIXPAVCUniqueVertex@QuadricOptimiserInternals@@ABV12@@Z
++#define FABLE_RETAIL_STLP_SET_COPY                         // 0x00AD3A10 is called
++#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
++#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
++#include "stlport/fable_containers.h"
++#include "engine/QuadricOptimiserTypes.h"
++template void std::_Construct(QuadricOptimiserInternals::CUniqueVertex*, const QuadricOptimiserInternals::CUniqueVertex&);
+diff --git a/rebuild/src/compiled/00/ad/std_vectorInsertFillNElement28_00ad7e80.cpp b/rebuild/src/compiled/00/ad/std_vectorInsertFillNElement28_00ad7e80.cpp
+index 99e03a2ba9..bf5717fd17 100644
+--- a/rebuild/src/compiled/00/ad/std_vectorInsertFillNElement28_00ad7e80.cpp
++++ b/rebuild/src/compiled/00/ad/std_vectorInsertFillNElement28_00ad7e80.cpp
+@@ -1,53 +1,16 @@
+-// 00ad7e80 N00ad7e80::vector<Element>::_M_fill_insert (STLport; catalog: vector_InsertFillN_Element28)
+-// Flags: /O2 /Oy /W3
+-// Leaf: _M_fill_insert
++// 00ad7e80 std::vector<QuadricOptimiserInternals::CUniqueVertex>::_M_fill_insert (STLport)
++// Leaf: ?_M_fill_insert@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCUniqueVertex@QuadricOptimiserInternals@@IABV34@@Z
+ // Layout: record flag0, set<long> A+4 and B+16; set Head0/Count4/Compare8 (12 bytes). Callee00ad3a10 allocates20-byte sentinel and copies tree;00ad4a70 destroys both sets.
+-#include "fable_compiler.h"
+-namespace N00ad7e80 {
+-struct __false_type { __false_type() {} }; struct random_access_iterator_tag { random_access_iterator_tag() {} };
++#define FABLE_RETAIL_STLP_SET_COPY                         // 0x00AD3A10 is called
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
++#include "engine/QuadricOptimiserTypes.h"
+ 
+-extern "C" void __cdecl free(void*);
+-struct TreeNode {unsigned char Colour;TreeNode* Parent;TreeNode* Left;TreeNode* Right;int Key;};
+-struct RetailSet {TreeNode* Head;unsigned int Count;unsigned char Compare;
+- RetailSet();RetailSet(const RetailSet&);RetailSet& operator=(const RetailSet&);~RetailSet();
+- void Insert(int);bool Contains(int)const;
+-};
+-struct String { unsigned int W0; String(); String(const String&); ~String(); String& operator=(const String&); };
+-struct Element { unsigned char Flag; RetailSet A,B; ~Element(); };
+-void _Construct(Element*,const Element&);
+-#pragma auto_inline(off)
+-template<class T> __declspec(noinline) T* __fastcall __uninitialized_copy(T* first,T* last,T* out,const __false_type&) { for(;first!=last;++first,++out) _Construct(out,*first); return out; }
+-template<class T> __declspec(noinline) T* __fastcall __copy_backward(T* first,T* last,T* out,const random_access_iterator_tag&,int*) { for(int n=int(last-first);n>0;--n) *--out=*--last; return out; }
+-template<class T> __declspec(noinline) void __fastcall fill(T* first,T* last,const T& x) { for(;first!=last;++first) *first=x; }
+-template<class T> __declspec(noinline) T* __fastcall __uninitialized_fill_n(T* first,unsigned int n,const T& x,const __false_type&) { for(;n>0;--n,++first) _Construct(first,x); return first; }
+-#pragma auto_inline(on)
+-template<class T> FABLE_FORCEINLINE T* __copy_backward_ptrs(T* first,T* last,T* out,const __false_type&) { return __copy_backward(first,last,out,random_access_iterator_tag(),(int*)0); }
+-template<class T> struct vector {
+- T* _M_start; T* _M_finish; T* _M_end_of_storage;
+- void _M_insert_overflow(T* pos,const T& x,const __false_type&,unsigned int n,bool atend=false);
+- void _M_fill_insert(T* pos,unsigned int n,const T& x);
+-};
+-template<class T> void vector<T>::_M_fill_insert(T* pos,unsigned int n,const T& x) {
+- if(n!=0) {
+-  if((unsigned int)(_M_end_of_storage-_M_finish)>=n) {
+-   T x_copy=x;
+-   const unsigned int after=_M_finish-pos;
+-   T* old_finish=_M_finish;
+-   if(after>n) {
+-    __uninitialized_copy(_M_finish-n,_M_finish,_M_finish,__false_type());
+-    _M_finish+=n;
+-    __copy_backward_ptrs(pos,old_finish-n,old_finish,__false_type());
+-    fill(pos,pos+n,x_copy);
+-   } else {
+-    __uninitialized_fill_n(_M_finish,n-after,x_copy,__false_type());
+-    _M_finish+=n-after;
+-    __uninitialized_copy(pos,old_finish,_M_finish,__false_type());
+-    _M_finish+=after;
+-    fill(pos,old_finish,x_copy);
+-   }
+-  } else _M_insert_overflow(pos,x,__false_type(),n);
+- }
+-}
+-template void vector<Element>::_M_fill_insert(Element*,unsigned int,const Element&);
+-
+-}
+\ No newline at end of file
++template void std::vector<QuadricOptimiserInternals::CUniqueVertex>::_M_fill_insert(QuadricOptimiserInternals::CUniqueVertex*, unsigned int, const QuadricOptimiserInternals::CUniqueVertex&);
+diff --git a/rebuild/src/compiled/00/ad/std_vectorInsertFillNElement72_00ad54f0.cpp b/rebuild/src/compiled/00/ad/std_vectorInsertFillNElement72_00ad54f0.cpp
+index 7cd0fbe80a..232db4b491 100644
+--- a/rebuild/src/compiled/00/ad/std_vectorInsertFillNElement72_00ad54f0.cpp
++++ b/rebuild/src/compiled/00/ad/std_vectorInsertFillNElement72_00ad54f0.cpp
+@@ -1,63 +1,19 @@
+-// 00ad54f0 N00ad54f0::vector<Element>::_M_fill_insert (STLport; catalog: vector_InsertFillN_Element72)
+-// Flags: /O2 /Oy /W3
+-// Leaf: _M_fill_insert
++// 00ad54f0 std::vector<QuadricOptimiserInternals::COptimisedFace>::_M_fill_insert (STLport)
++// Leaf: ?_M_fill_insert@?$vector@VCOptimisedFace@QuadricOptimiserInternals@@V?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCOptimisedFace@QuadricOptimiserInternals@@IABV34@@Z
+ // Layout: oracle element stride 72 bytes and local copy/destruction call offsets; uncertain element identity.
+-#include "fable_compiler.h"
+-#include <new>
+-extern "C" void* __cdecl malloc(unsigned int);
+-namespace N00ad54f0 {
+-struct __false_type { __false_type() {} }; struct random_access_iterator_tag { random_access_iterator_tag() {} };
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_THEME_FILL_HELPERS_PASS30
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
++#include "engine/QuadricOptimiserTypes.h"
+ 
+-extern "C" void __cdecl free(void*);
+-struct Buffer {
+- unsigned int* _M_start; unsigned int* _M_finish; unsigned int* _M_end_of_storage;
+- Buffer(); Buffer(const Buffer&); Buffer& operator=(const Buffer&);
+- FABLE_FORCEINLINE ~Buffer() { if(_M_start) free(_M_start); }
+-};
+-struct String { unsigned int W0; String(); String(const String&); ~String(); String& operator=(const String&); };
+-struct Element { unsigned int W0; unsigned int Data[17]; Element(); Element(const Element&); Element& operator=(const Element&); };
+-void _Construct(Element*,const Element&);
+-#pragma auto_inline(off)
+-template<class T> __declspec(noinline) T* __fastcall __uninitialized_copy(T* first,T* last,T* out,const __false_type&) { for(;first!=last;++first,++out) _Construct(out,*first); return out; }
+-template<class T> __declspec(noinline) T* __fastcall __copy_backward(T* first,T* last,T* out,const random_access_iterator_tag&) { for(int n=int(last-first);n>0;--n) *--out=*--last; return out; }
+-template<class T> __declspec(noinline) void __fastcall fill(T* first,T* last,const T& x) { for(;first!=last;++first) *first=x; }
+-template<class T> __declspec(noinline) T* __fastcall __uninitialized_fill_n(T* first,unsigned int n,const T& x) { for(;n>0;--n,++first) _Construct(first,x); return first; }
+-#pragma auto_inline(on)
+-template<class T> FABLE_FORCEINLINE T* __copy_backward_ptrs(T* first,T* last,T* out,const __false_type&) { return __copy_backward(first,last,out,random_access_iterator_tag()); }
+-template<class T> FABLE_FORCEINLINE T* UninitializedFillN(T* first,unsigned int n,const T& x){return __uninitialized_fill_n(first,n,x);}
+-template<class T> struct vector {
+- T* _M_start; T* _M_finish; T* _M_end_of_storage;
+- template<class Tag> __declspec(noinline) void _M_insert_overflow(T* pos,const T& x,const Tag&,unsigned int n,bool atend=false);
+- void _M_fill_insert(T* pos,unsigned int n,const T& x);
+-};
+-template<class T>template<class Tag> __declspec(noinline) void vector<T>::_M_insert_overflow(T* pos,const T& x,const Tag&,unsigned int n,bool atend){
+- unsigned int old_size=(unsigned int)(_M_finish-_M_start);unsigned int grow=old_size<n?n:old_size;unsigned int len=old_size+grow;T* start=len?(T*)malloc(sizeof(T)*len):0;T* out=start;
+- for(T* p=_M_start;p!=pos;++p,++out)if(out)new(out)T(*p);
+- for(unsigned int i=0;i<n;++i,++out)if(out)new(out)T(x);
+- if(!atend)for(T* p=pos;p!=_M_finish;++p,++out)if(out)new(out)T(*p);
+- for(T* p=_M_start;p!=_M_finish;++p)p->~T();if(_M_start)free(_M_start);_M_start=start;_M_finish=out;_M_end_of_storage=start+len;
+-}
+-template<class T> void vector<T>::_M_fill_insert(T* pos,unsigned int n,const T& x) {
+- if(n!=0) {
+-  if((unsigned int)(_M_end_of_storage-_M_finish)>=n) {
+-   T x_copy=x;
+-   const unsigned int after=_M_finish-pos;
+-   T* old_finish=_M_finish;
+-   if(after>n) {
+-    __uninitialized_copy(_M_finish-n,_M_finish,_M_finish,__false_type());
+-    _M_finish+=n;
+-    __copy_backward_ptrs(pos,old_finish-n,old_finish,__false_type());
+-    fill(pos,pos+n,x_copy);
+-   } else {
+-    UninitializedFillN(_M_finish,n-after,x_copy);
+-    _M_finish+=n-after;
+-    __uninitialized_copy(pos,old_finish,_M_finish,__false_type());
+-    _M_finish+=after;
+-    fill(pos,old_finish,x_copy);
+-   }
+-  } else _M_insert_overflow(pos,x,__false_type(),n);
+- }
+-}
+-template void vector<Element>::_M_fill_insert(Element*,unsigned int,const Element&);
++extern template QuadricOptimiserInternals::COptimisedFace* __fastcall std::__copy_backward_ptrs(QuadricOptimiserInternals::COptimisedFace*, QuadricOptimiserInternals::COptimisedFace*, QuadricOptimiserInternals::COptimisedFace*, const std::__false_type&);   // 0x00AD19C0
+ 
+-}
+\ No newline at end of file
++template void std::vector<QuadricOptimiserInternals::COptimisedFace>::_M_fill_insert(QuadricOptimiserInternals::COptimisedFace*, unsigned int, const QuadricOptimiserInternals::COptimisedFace&);
+diff --git a/rebuild/src/compiled/00/ad/stdvectorQuadricOptimiserInternalsCUniqueVertexstdallocatorQuadricOptimiserInter_Minsertoverflow_00ad7c70.cpp b/rebuild/src/compiled/00/ad/stdvectorQuadricOptimiserInternalsCUniqueVertexstdallocatorQuadricOptimiserInter_Minsertoverflow_00ad7c70.cpp
+index 102a8dc23c..2b8579f3a9 100644
+--- a/rebuild/src/compiled/00/ad/stdvectorQuadricOptimiserInternalsCUniqueVertexstdallocatorQuadricOptimiserInter_Minsertoverflow_00ad7c70.cpp
++++ b/rebuild/src/compiled/00/ad/stdvectorQuadricOptimiserInternalsCUniqueVertexstdallocatorQuadricOptimiserInter_Minsertoverflow_00ad7c70.cpp
+@@ -22,12 +22,12 @@ template<class V,class A>struct _Rb_tree_base{protected:_STLP_alloc_proxy<_Rb_tr
+ template<class K,class V,class Extract,class Compare,class A>class _Rb_tree:public _Rb_tree_base<V,A>{public:typedef _Rb_tree_node<V>*_Link_type;typedef _Rb_tree_iterator<V,_Nonconst_traits<V> >iterator;typedef _Rb_tree_iterator<V,_Const_traits<V> >const_iterator;
+ protected:unsigned int _M_node_count;Compare _M_key_compare;_Link_type&_M_root()const{return (_Link_type&)this->_M_header._M_data->_M_parent;}_Link_type&_M_leftmost()const{return (_Link_type&)this->_M_header._M_data->_M_left;}_Link_type&_M_rightmost()const{return (_Link_type&)this->_M_header._M_data->_M_right;}
+ private:void _M_erase(_Link_type);void _M_empty_initialize(){this->_M_header._M_data->_M_color=false;_M_root()=0;_M_leftmost()=this->_M_header._M_data;_M_rightmost()=this->_M_header._M_data;}
+-public:_Rb_tree(const Compare&compare,const A&a):_Rb_tree_base<V,A>(a),_M_node_count(0),_M_key_compare(compare){_M_empty_initialize();}_Rb_tree(const _Rb_tree&);~_Rb_tree(){clear();}void clear(){if(_M_node_count){_M_erase(_M_root());_M_leftmost()=this->_M_header._M_data;_M_root()=0;_M_rightmost()=this->_M_header._M_data;_M_node_count=0;}}const_iterator begin()const{return const_iterator(_M_leftmost());}const_iterator end()const{return const_iterator(this->_M_header._M_data);}pair<iterator,bool>insert_unique(const V&);iterator insert_unique(iterator,const V&);
++public:_Rb_tree(const Compare&compare,const A&a):_Rb_tree_base<V,A>(a),_M_node_count(0),_M_key_compare(compare){_M_empty_initialize();}~_Rb_tree(){clear();}void clear(){if(_M_node_count){_M_erase(_M_root());_M_leftmost()=this->_M_header._M_data;_M_root()=0;_M_rightmost()=this->_M_header._M_data;_M_node_count=0;}}const_iterator begin()const{return const_iterator(_M_leftmost());}const_iterator end()const{return const_iterator(this->_M_header._M_data);}pair<iterator,bool>insert_unique(const V&);iterator insert_unique(iterator,const V&);
+ #ifdef PASS9_TEST
+ friend int ::main();
+ #endif
+ };
+-template<class K,class Compare=less<K>,class A=allocator<K> >class set{typedef _Rb_tree<K,K,_Identity<K>,Compare,A>_Rep_type;_Rep_type _M_t;public:typedef K value_type;typedef typename _Rep_type::const_iterator iterator;typedef iterator const_iterator;set():_M_t(Compare(),A()){}set(const set&other):_M_t(other._M_t){}const_iterator begin()const{return _M_t.begin();}const_iterator end()const{return _M_t.end();}pair<iterator,bool>insert(const K&value){pair<typename _Rep_type::iterator,bool>result=_M_t.insert_unique(value);return pair<iterator,bool>(iterator(result.first),result.second);}iterator insert(iterator position,const K&value){typename _Rep_type::iterator mutablePosition;mutablePosition._M_node=position._M_node;return iterator(_M_t.insert_unique(mutablePosition,value));}
++template<class K,class Compare=less<K>,class A=allocator<K> >class set{typedef _Rb_tree<K,K,_Identity<K>,Compare,A>_Rep_type;_Rep_type _M_t;public:typedef K value_type;typedef typename _Rep_type::const_iterator iterator;typedef iterator const_iterator;set():_M_t(Compare(),A()){}set(const set&other);const_iterator begin()const{return _M_t.begin();}const_iterator end()const{return _M_t.end();}pair<iterator,bool>insert(const K&value){pair<typename _Rep_type::iterator,bool>result=_M_t.insert_unique(value);return pair<iterator,bool>(iterator(result.first),result.second);}iterator insert(iterator position,const K&value){typename _Rep_type::iterator mutablePosition;mutablePosition._M_node=position._M_node;return iterator(_M_t.insert_unique(mutablePosition,value));}
+ #ifdef PASS9_TEST
+ friend int ::main();
+ #endif
+diff --git a/rebuild/src/compiled/00/ad/stdvector_Minsertoverflow_00ad4d10.cpp b/rebuild/src/compiled/00/ad/stdvector_Minsertoverflow_00ad4d10.cpp
+index 185b81fc60..ea68e5f6f7 100644
+--- a/rebuild/src/compiled/00/ad/stdvector_Minsertoverflow_00ad4d10.cpp
++++ b/rebuild/src/compiled/00/ad/stdvector_Minsertoverflow_00ad4d10.cpp
+@@ -1,5 +1,5 @@
+ // std::vector::_M_insert_overflow(Element* position,const Element& value,const __false_type&,unsigned int count,bool atEnd) -- Grow storage and insert copies.
+-// Leaf: ?_M_insert_overflow@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z
++// Leaf: ?_M_insert_overflow@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z
+ // Identity: Own JoinAdjacentFaces00ac8ae0 appends FaceA/FaceB/UniqueVertex1/UniqueVertex2 through00ad5ce0 into Edges+40, original donor52 minus3 preceding vector contractions; helpers00acffa0/00acffe0.
+ // Layout: real STLport vector12, implicit sixteen-byte element copy, original class keys and fields.
+ #include "fable_compiler.h"
+@@ -20,6 +20,7 @@ template<class Input,class Output>__declspec(noinline) Output __fastcall __unini
+ template<class Iter,class Size,class T>__declspec(noinline) Iter __fastcall __uninitialized_fill_n(Iter first,Size count,const T& value,const __false_type&){for(;count>0;--count,++first)_Construct(first,value);return first;}
+ template<class T>FABLE_FORCEINLINE const T& max(const T& a,const T& b){return a<b?b:a;}
+ template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A> {public:
++protected:
+ void _M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd){
+ const unsigned int oldSize=this->_M_finish-this->_M_start;const unsigned int length=oldSize+max(oldSize,count);
+ T* start=length?(T*)malloc(length*sizeof(T)):0;
+diff --git a/rebuild/src/compiled/00/ad/stdvector_pushback_00ad5ce0.cpp b/rebuild/src/compiled/00/ad/stdvector_pushback_00ad5ce0.cpp
+index cc0e1c96f1..782de0234c 100644
+--- a/rebuild/src/compiled/00/ad/stdvector_pushback_00ad5ce0.cpp
++++ b/rebuild/src/compiled/00/ad/stdvector_pushback_00ad5ce0.cpp
+@@ -1,33 +1,14 @@
+-// std::vector::push_back(const T& value) -- Construct in spare capacity or delegate growth.
+-// Leaf: ?push_back@?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QAEXABVCOptimisedEdge@QuadricOptimiserInternals@@@Z
++// CArray<COptimisedEdge>::push_back(const COptimisedEdge& value) -- Construct in spare capacity or delegate growth.
++// Leaf: ?push_back@?$CArray@VCOptimisedEdge@QuadricOptimiserInternals@@@@QAEXABVCOptimisedEdge@QuadricOptimiserInternals@@@Z
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Identity: Own overflow00ad4d10 and caller00ac8c48 in COptimisedPrimitive::JoinAdjacentFaces insert FaceA,FaceB,UniqueVertex1,UniqueVertex2 into Edges at retail+0x28; PDB proves class and namespace.
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-typedef __SIZE_TYPE__ PlacementSize;
+-#else
+-typedef unsigned int PlacementSize;
+-#endif
+-inline void* operator new(PlacementSize,void* p){return p;}
+-// Layout: original C3DVector has X,Y,Z at0,4,8; no active shared header exists.
+-#include "engine/C3DVector.h"
+-class CThingObject;
+-// Layout: original KnickKnack is Pos+0, Thing+12,16bytes on x86.
+-struct KnickKnack {C3DVector Pos;CThingObject* Thing;KnickKnack(){} KnickKnack(const KnickKnack& v):Pos(v.Pos),Thing(v.Thing){}};
+-namespace QuadricOptimiserInternals {
+-// Layout: original COptimisedEdge fields are at0,4,8,12,16bytes on x86.
+-class COptimisedEdge {public:unsigned long FaceA,FaceB,UniqueVertex1,UniqueVertex2;};
+-}
+-namespace std {
+-template<class F,class S>struct pair {F first;S second;pair(){}pair(const pair& p):first(p.first),second(p.second){}};
+-struct __false_type {__false_type(){}};
+-template<class T>class allocator {};
+-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
+-template<class T,class A=allocator<T> >class vector {
+-public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;
+-void push_back(const T& value){if(_M_finish!=_M_end_of_storage._M_data){new(_M_finish) T(value);++_M_finish;}else _M_insert_overflow(_M_finish,value,__false_type(),1,true);}
+-protected:void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool);
+-};
+-}
+-typedef QuadricOptimiserInternals::COptimisedEdge Element;
+-template void std::vector<Element>::push_back(const Element&);
+\ No newline at end of file
++// Name: Ego_r.pdb / FableWin.pdb; the caller 0x00AC8AE0 binds it. CArray adds nothing to the vector's body.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY              // 0x00AD4D10
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CARRAY_PUSHBACK
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDEDGE
++#include "engine/CArray.h"
++#include "engine/QuadricOptimiserTypes.h"
++template void CArray<QuadricOptimiserInternals::COptimisedEdge>::push_back(const QuadricOptimiserInternals::COptimisedEdge&);

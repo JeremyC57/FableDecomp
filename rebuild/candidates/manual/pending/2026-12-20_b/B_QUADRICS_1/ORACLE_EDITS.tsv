@@ -1,0 +1,8 @@
+address	field	old	new
+00ad1a00	name	_global::UninitFillN_CElement72_00ad0100_00ad1a00	std::uninitialized_fill_n<QuadricOptimiserInternals::COptimisedFace *,unsigned int,QuadricOptimiserInternals::COptimisedFace>
+00ad22c0	name	_global::RbTree_Clear_00ad22c0	std::_Rb_tree<unsigned long,std::pair<const unsigned long,float>,...>::clear
+00ad2e80	name	_global::RbTree_Clear_00ad2e80	std::map<unsigned long,float>::clear
+00ad54f0	name	std::std::vector_InsertFillN_Element72	std::vector<QuadricOptimiserInternals::COptimisedFace>::_M_fill_insert
+00ad5ce0	name	std::vector<QuadricOptimiserInternals::COptimisedEdge, std::allocator<QuadricOptimiserInternals::COptimisedEdge>>::push_back	CArray<QuadricOptimiserInternals::COptimisedEdge>::push_back
+00ad6ae0	name	_global::UninitCopy_FlagSetPair_00ad6ae0	std::__uninitialized_copy<QuadricOptimiserInternals::CUniqueVertex *,QuadricOptimiserInternals::CUniqueVertex *>
+00ad7e80	name	std::std::vector_InsertFillN_Element28	std::vector<QuadricOptimiserInternals::CUniqueVertex>::_M_fill_insert
