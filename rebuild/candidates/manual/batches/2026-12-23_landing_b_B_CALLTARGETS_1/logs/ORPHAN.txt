@@ -1,0 +1,30 @@
+orphan check: 25 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14341 live self addresses added)
+orphan check: 25 symbols lose their last address
+orphan check: 36356 landed candidate objects
+orphan check: preprocessor cache 36330 hits, 26 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36308 hits, 48 compiled ($S/orphan_cache)
+  ??$ForEachIf@PAPAVCThing@@UCThingFilter_IsThrownByExplosion@?A0x@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@@YIXPAPAVCThing@@0UCThingFilter_IsThrownByExplosion@?A0x@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$ForEachIf@PAPAVCThing@@UCThingFilter_IsThrownByExplosion@?A0x@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@@YIXPAPAVCThing@@0UCThingFilter_IsThrownByExplosion@?A0x@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_M_allocate_and_copy@PBUSElement8@@@?$vector@USElement8@@V?$allocator@USElement8@@@std@@@std@@IAEPAUSElement8@@IPBU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy_ptrs@PBUSElement8@@PAU1@@std@@YIPAUSElement8@@PBU1@0PAU1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PBUSElement8@@PAU1@@std@@YIPAUSElement8@@PBU1@0PAU1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$make_pair@KVCAnimationEntry@@@std@@YA?AU?$pair@KVCAnimationEntry@@@0@ABKABVCAnimationEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@VCGetThingFromIntelligentPointer@?A0x@@@std@@YI?AV?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@0@PAV?$CIntelligentPointer@VCThing@@@@0V10@VCGetThingFromIntelligentPointer@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CElement12_00a87090@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCSoundAtmosphereVillage@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCSoundAtmosphereVillage@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1SubA@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1SubB@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAEAAV01@ABQAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4?$vector@USElement8@@V?$allocator@USElement8@@@std@@@std@@QAEAAV01@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyLineImpulse@@YIXPAPAVCThing@@0USIterTag@@UCLineImpulse@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyRingImpulse@@YIXPAPAVCThing@@0USIterTag@@UCRingImpulse@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CRetailVector_CElement12_00a87090@@QAEXPAUCElement12_00a87090@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow_0074f900@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_CElement12_00a87090_00f3faa0@CRetailVector_CElement12_00a87090@@QAEXABUCElement12_00a87090@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_dword_0074fae0@CRetailVector_dword@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransformHitThings@@YI?AUCBackInserter@@PAVCBaseIntelligentPointer@@0U1@UCGetPItem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_SElement8_00a5dde0@@YIPAUSElement8@@PAU1@00ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CEmitterVector@@QAEPAUSEmitter@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?remove_if@@YIPAUSEmitter@@PAU1@0UCEmitterThingIs@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_6@CTCSoundAtmosphereVillage@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

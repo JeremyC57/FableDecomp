@@ -1,0 +1,63 @@
+addr       parity           behav  name
+0056cb40   RELOCATION_MATCH PASS   CBoast>
+007f50b0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007f50b0   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+007f50b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007f50b0   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+007f50b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007f50b0   WARN RELOC_NAME: ?GetPBuildingDef@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingDef@@@@XZ -> 0082d2d0 labelled 'CThingBuilding::PeekPSimDefinition'
+007f50b0   RELOCATION_MATCH PASS   OnInitialActivate
+0080e530   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0080e530   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0080e530   WARN SHARED_HEADER_AVAILABLE CApplyAdditionalExplosiveImpulseIfInsideRing (engine/CApplyAdditionalExplosiveImpulseIfInsideRing.h)
+0080e530   RELOCATION_MATCH PASS   ForEachIf<CThing**, CThingFilter_IsThrownByExplosion, CApplyAdditionalExplosiveImpulseIfInsideRing>
+00938db0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00938db0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00938db0   WARN SHARED_HEADER_AVAILABLE CTCUserActionPointBase (engine/CTCUserActionPointBase.h)
+00938db0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+00938db0   RELOCATION_MATCH PASS   operator()
+00f3f960   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00f3f960   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 5
+  0056cb40 RELOCATION_MATCH std::??$make_pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@YA?AU?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@0@ABQAVCMenuEntry@NUISystem@@ABVCBoast@CQuestManager@@@Z
+  007f50b0 RELOCATION_MATCH CTCSoundAtmosphereVillage::?OnInitialActivate@CTCSoundAtmosphereVillage@@UAEXXZ
+  0080e530 RELOCATION_MATCH _global::??$ForEachIf@PAPAVCThing@@VCThingFilter_IsThrownByExplosion@?A0xb27dfced@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@@YIXPAPAVCThing@@0VCThingFilter_IsThrownByExplosion@?A0xb27dfced@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@Z
+  00938db0 RELOCATION_MATCH CAddFreeSeatToList::??RCAddFreeSeatToList@@QBEXABV?$CIntelligentPointer@VCThing@@@@@Z
+  00f3f960 RELOCATION_MATCH std::vector<CArray<unsigned short>>::?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@IABV3@@Z
+addr       parity           behav  name
+0058301a   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0058301a   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+0058301a   WARN RELOC_NAME: ?push_back@?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAEXABQAVCEditBox@NUISystem@@@Z -> 005939ee labelled 'LinkedList_InsertWrapper'
+0058301a   RELOCATION_MATCH PASS   CreateEditBoxActions
+0080c590   WARN SHARED_HEADER_AVAILABLE CExplosionDef (engine/CExplosionDef.h)
+0080c590   WARN SHARED_HEADER_AVAILABLE CTCDExplosion (engine/CTCDExplosion.h)
+0080c590   RELOCATION_MATCH PASS   UpdateExplosiveAdditionalImpulse
+0080e5d0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0080e5d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0080e5d0   RELOCATION_MATCH PASS   ForEachIf<CThing**, CThingFilter_IsThrownByExplosion, CApplyAdditionalExplosiveImpulseIfInsideSmearedLine>
+009438f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009438f0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+009438f0   WARN SHARED_HEADER_AVAILABLE CTCUserActionPointBase (engine/CTCUserActionPointBase.h)
+009438f0   RELOCATION_MATCH PASS   operator()
+
+WINS: 4
+  0058301a RELOCATION_MATCH CTCInventory::?CreateEditBoxActions@CTCInventory@@QAEXPAVCComponent@NUISystem@@ABVCCharString@@1ABVCWideString@@_N2@Z
+  0080c590 RELOCATION_MATCH CTCDExplosion::?UpdateExplosiveAdditionalImpulse@CTCDExplosion@@AAEXXZ
+  0080e5d0 RELOCATION_MATCH _global::??$ForEachIf@PAPAVCThing@@VCThingFilter_IsThrownByExplosion@?A0x019ccd5b@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@@YIXPAPAVCThing@@0VCThingFilter_IsThrownByExplosion@?A0x019ccd5b@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@Z
+  009438f0 RELOCATION_MATCH CAddOccupiedSeatToList::??RCAddOccupiedSeatToList@@QBEXABV?$CIntelligentPointer@VCThing@@@@@Z
+addr       parity           behav  name
+00715a70   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+00715a70   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z -> 007197c0 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThingCreatureBase, std::vector<CThingCreatureBase*>, CThingFilter_None>'
+00715a70   RELOCATION_MATCH PASS   SetUpCamera
+0080d750   WARN SHARED_HEADER_AVAILABLE CExplosionDef (engine/CExplosionDef.h)
+0080d750   WARN SHARED_HEADER_AVAILABLE CTCDExplosion (engine/CTCDExplosion.h)
+0080d750   RELOCATION_MATCH PASS   FrameUpdate
+0080ebe0   RELOCATION_MATCH PASS   transform
+00a5e830   RELOCATION_MATCH PASS   CStreamInfo*,int>
+
+WINS: 4
+  00715a70 RELOCATION_MATCH NTCScriptedControl::CActionTalkBase::?SetUpCamera@CActionTalkBase@NTCScriptedControl@@AAEXABVCCameraTag@CSubtitledMessage@@@Z
+  0080d750 RELOCATION_MATCH CTCDExplosion::?FrameUpdate@CTCDExplosion@@UAEXXZ
+  0080ebe0 RELOCATION_MATCH std::??$transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@std@@VCGetThingFromIntelligentPointer@?A0xf0da13e4@@@std@@YI?AV?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@0@PAV?$CIntelligentPointer@VCThing@@@@0V10@VCGetThingFromIntelligentPointer@?A0xf0da13e4@@@Z
+  00a5e830 RELOCATION_MATCH std::??$__copy@PBVCStreamInfo@CVertexShaderInput@@PAV12@H@std@@YIPAVCStreamInfo@CVertexShaderInput@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z

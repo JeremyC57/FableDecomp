@@ -1,5 +1,5 @@
 // ForEachIf<CThing**, CThingFilter_IsThrownByExplosion, CApplyAdditionalExplosiveImpulseIfInsideRing>(first, last, pred, func) -- for every thing in [first, last) that is alive and whose creature-mode manager's current mode is type 0x42, apply the extra explosive impulse inside the ring
-// Leaf: ??$ForEachIf
+// Leaf: ??$ForEachIf@PAPAVCThing@@VCThingFilter_IsThrownByExplosion@?A0xb27dfced@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@@YIXPAPAVCThing@@0VCThingFilter_IsThrownByExplosion@?A0xb27dfced@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@Z
 // Retail: Fable.exe @ 0x0080E530, 156 bytes, `__fastcall` (first in ecx, last in edx), `ret 18h` (the empty filter's 4-byte slot +
 // the 0x14-byte functor by value). Ego_r.pdb ??$ForEachIf@V?$_Vector_iterator<CThing*>@@VCThingFilter_IsThrownByExplosion@?A0x41ace303@@
 // VCApplyAdditionalExplosiveImpulseIfInsideRing@@@@YIX... (Dinkumware iterator there; retail STLport uses the plain pointer).
@@ -62,7 +62,8 @@ public:
 };
 
 namespace {
-struct CThingFilter_IsThrownByExplosion {
+class CThingFilter_IsThrownByExplosion {
+public:
     FABLE_FORCEINLINE bool operator()(CThing* thing) const
     {
         if (thing && !thing->Dead && thing->HasTC(0x31)

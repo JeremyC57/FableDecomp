@@ -7,7 +7,7 @@
 //   CMainGameComponent::PMainGameComponent 0x013B86A0; CDefinitionManager::GetDefGlobalIndexFromName 0x009AD410;
 //   CTCBase::GetThingSearchTools 0x00686D80 / PeekThingSearchTools 0x00686D90 / PeekWorldMap 0x00686D20 / GetWorld 0x00686A70;
 //   CThingSearchTools::GetAllThings<CThingMarker, vector<CThingMarker*>, CThingFilter_HasDefGlobalIndex> 0x0074D940;
-//   CVectorMap LowerBound 0x004365B0 (inside the forced-inline CThing::GetTC<CTCShapeManager>); free 0x00BFEA14 (the STLport vector);
+//   CVectorMap LowerBound 0x004365B0 (inside the forced-inline CThing::PeekTC<const CTCShapeManager>, FableWin.pdb tc_creature_generator.obj); free 0x00BFEA14 (the STLport vector);
 //   CThing::GetPos 0x004C73D0; NCreatureHiding::GetValidPositions 0x0074A5D0 (__fastcall); CWorld::PeekMyPlayer 0x0049D9D0;
 //   CBaseIntelligentPointer::GetPItem 0x00A01B50 (inline CPlayer::GetPPlayerCharacter); DoNavCheck 0x0074A4E0; CreateCreatures 0x0074B2B0.
 // Global: the bool at 0x013824AC (initialised true; its only reference is this function; no data-symbol name source: descriptive).
@@ -59,7 +59,7 @@ void CTCCreatureGenerator::InitialiseCreatureGenerator(bool restoring)
         if (!markers.empty()) {
             CThingMarker* marker = markers[0];
             if (marker && !marker->IsDead())
-                marker->GetTC(&PExclusionArea);
+                marker->PeekTC(const_cast<const CTCShapeManager**>(&PExclusionArea));
         }
     }
     NCreatureHiding::GetValidPositions(OpenPositions, PeekWorldMap(), PeekThingSearchTools(), GetParentThing().GetPos(),

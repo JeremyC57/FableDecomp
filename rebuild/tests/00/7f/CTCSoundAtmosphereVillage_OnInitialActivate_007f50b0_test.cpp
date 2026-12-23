@@ -1,4 +1,4 @@
-// Behaviour test for 007f50b0: body copied from src/007f50b0.cpp (CTCSoundAtmosphereVillage::vfunc_6 = OnInitialActivate), callees stubbed.
+// Behaviour test for 007f50b0: body copied from src/007f50b0.cpp (CTCSoundAtmosphereVillage::OnInitialActivate), callees stubbed.
 #include "fable_compiler.h"
 #include <cstdio>
 #include <cstring>
@@ -104,12 +104,11 @@ public:
 };
 static int g_baseActivate = 0;
 struct CTCSoundAtmosphere {
-    void* __vfptr;
     CThing* ParentThing;
     unsigned char _base08[4];
     float TimeUntilNextUpdate;
     void* PDef;
-    void OnInitialActivate() { ++g_baseActivate; }
+    virtual void OnInitialActivate() { ++g_baseActivate; }
 };
 struct CTCSoundAtmosphereVillage : CTCSoundAtmosphere {
     long NumLivingSpaces;
@@ -121,9 +120,9 @@ struct CTCSoundAtmosphereVillage : CTCSoundAtmosphere {
             village = (CTCVillage*)ParentThing->GetTC(0x22);
         return village;
     }
-    void vfunc_6();
+    virtual void OnInitialActivate();
 };
-void CTCSoundAtmosphereVillage::vfunc_6()
+void CTCSoundAtmosphereVillage::OnInitialActivate()
 {
     CTCSoundAtmosphere::OnInitialActivate();
     CTCVillage* village = GetVillage();
@@ -146,15 +145,15 @@ int main()
     village.VillageBuildings.head = &head; head.next = &n[0]; n[0].next = &n[1]; n[1].next = &n[2]; n[2].next = &head;
     n[0].value.m_pItem = &bA; n[1].value.m_pItem = &bNone; n[2].value.m_pItem = &bB;
     CTCSoundAtmosphereVillage tc; memset(&tc, 0, sizeof(tc)); tc.ParentThing = &thing; tc.NumLivingSpaces = 99;
-    tc.vfunc_6();
+    tc.OnInitialActivate();
     CHECK(g_baseActivate == 1); CHECK(g_getDef == 3); CHECK(tc.NumLivingSpaces == 7);
     CHECK(defA.m_count == 1 && defB.m_count == 1); CHECK(g_destroyed == 0);
     // a def held only by the temporary is destroyed when it is released
     defA.m_count = 0; g_getDef = 0; head.next = &n[0]; n[0].next = &head;
-    tc.vfunc_6();
+    tc.OnInitialActivate();
     CHECK(tc.NumLivingSpaces == 3); CHECK(g_destroyed == 1); CHECK(g_baseActivate == 2);
     // empty village
-    head.next = &head; tc.vfunc_6(); CHECK(tc.NumLivingSpaces == 0);
+    head.next = &head; tc.OnInitialActivate(); CHECK(tc.NumLivingSpaces == 0);
     if (fails == 0) printf("007f50b0_TEST PASS\n"); else printf("007f50b0_TEST FAIL\n");
     return fails;
 }

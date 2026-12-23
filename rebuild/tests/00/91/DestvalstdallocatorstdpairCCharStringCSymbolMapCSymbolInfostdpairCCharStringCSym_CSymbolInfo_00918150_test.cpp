@@ -1,54 +1,24 @@
 #include <cstdio>
-
-static int g_seq = 0;
-static int g_order[3] = { 0, 0, 0 };
-
-class CCharString { public:
-    char* buf;
-    int   a;
-    int   b;
-    ~CCharString() { g_order[g_seq++] = 3; } // 0x99a2e0
-};
-struct SubB {
-    char* p;
-    int   q;
-    ~SubB() { g_order[g_seq++] = 2; } // 0x99eae0
-};
-struct SubA {
-    char* p;
-    int   q;
-    int   r;
-    ~SubA() { g_order[g_seq++] = 1; } // 0xa01c10
-};
-struct Pair {
-    CCharString first;
-    SubB        b;
-    SubA        a;
-};
-
-void __fastcall _Dest_val_CSymbolInfo___(Pair* _Ptr, int)
-{
-    _Ptr->a.~SubA();
-    _Ptr->b.~SubB();
-    _Ptr->first.~CCharString();
-}
-
+// CAIStateGroup_Gaze::~CAIStateGroup_Gaze() (retail 0x00918150): the implicit destructor -- GazeMarker +0x14, then the base chain
+//   (~CAIStateGroupBase: Name +0x0C, then ~CBaseClass). Self-contained, the form of the 0x008FD544 test: the classes have implicit destructors.
+static long g_seq[16]; static int g_n = 0; static char* g_base = 0;
+static void Note(void* p) { if (g_n < 16) g_seq[g_n] = (long)((char*)p - g_base); g_n++; }
+class SBaseModel { public: virtual ~SBaseModel(); };
+class SNameModel { public: ~SNameModel(); void* PString; };
+class SPointerModel { public: virtual ~SPointerModel(); void* PData; };
+class SBrainModel;
+class SStateGroupBaseModel : public SBaseModel { public: SBrainModel* PBrain; long ScriptAIPriority; SNameModel Name; bool Terminated; unsigned char Priority; bool Enabled; };
+SBaseModel::~SBaseModel() { Note(this); }
+SNameModel::~SNameModel() { Note(this); }
+SPointerModel::~SPointerModel() { Note(this); }
+class SGazeModel : public SStateGroupBaseModel { public: SPointerModel GazeMarker; };
 int main()
 {
-    // raw storage so we don't double-destroy
-    char storage[sizeof(Pair)];
-    Pair* p = (Pair*)storage;
-    p->first.buf = 0; p->first.a = 0; p->first.b = 0;
-    p->b.p = 0; p->b.q = 0;
-    p->a.p = 0; p->a.q = 0; p->a.r = 0;
-
-    _Dest_val_CSymbolInfo___(p, 0);
-
-    // Expect reverse-member order: SubA(1), SubB(2), CCharString(3)
-    if (g_seq == 3 && g_order[0] == 1 && g_order[1] == 2 && g_order[2] == 3) {
-        printf("DESTVAL_ORDER_OK\n");
-        return 0;
-    }
-    printf("DESTVAL_ORDER_BAD seq=%d %d %d %d\n", g_seq, g_order[0], g_order[1], g_order[2]);
-    return 1;
+    void* buf[0x60] = {(void*)0x1234};
+    g_base = (char*)buf;
+    ((SGazeModel*)buf)->SGazeModel::~SGazeModel();
+    static const long want[] = {0x14, 0xc, 0x0};
+    if (g_n != 3) { std::printf("BAD_COUNT %d\n", g_n); return 1; }
+    for (int i = 0; i < 3; i++) if (g_seq[i] != want[i]) { std::printf("BAD_ORDER %d %ld\n", i, g_seq[i]); return 1; }
+    std::printf("DESTVAL_ORDER_OK\n"); return 0;
 }

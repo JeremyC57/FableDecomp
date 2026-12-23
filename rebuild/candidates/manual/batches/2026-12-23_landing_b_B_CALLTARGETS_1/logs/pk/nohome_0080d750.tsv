@@ -1,0 +1,10 @@
+??0CIsFirstElementEqualTo@?A0x4bb7e4fb@@QAE@ABV?$CIntelligentPointer@VCThing@@@@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1CIsFirstElementEqualTo@?A0x4bb7e4fb@@QAE@XZ
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+?IsDynamic@CExplosionDef@@QBE_NXZ
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+?begin@CEmitterVector@@QBEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@XZ
+?empty@CEmitterVector@@QBE_NXZ
+?empty@CRingVector@@QBE_NXZ
+?end@CEmitterVector@@QBEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@XZ

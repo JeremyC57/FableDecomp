@@ -1,0 +1,4 @@
+# leaf ??1CAIStateGroup_Gaze@@UAE@XZ  source_a=yes  
+EQ	EQ	008fd288	b,c	pickany	19	19	n	n	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingGameObject@@@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	29	-	n	n	?DestroyGaze@?A0x8e3a47ad@@YAXAAVCAIStateGroup_Gaze@@@Z

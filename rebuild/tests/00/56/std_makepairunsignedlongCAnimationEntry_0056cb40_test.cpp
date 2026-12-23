@@ -1,16 +1,18 @@
-// Behaviour test for 0056cb40: std::make_pair<unsigned long,CAnimationEntry>(const unsigned long&, const CAnimationEntry&)
-// -- returns a pair holding the key and a copy of the animation entry (made through its copy constructor).
+// Behaviour test for 0056cb40: std::make_pair<NUISystem::CMenuEntry*, CQuestManager::CBoast>(CMenuEntry* const&, const CBoast&)
+// -- returns a pair holding the key and a copy of the boast (made through its copy constructor).
+// The two model types stand for the shared classes; the record copies the four words the pair must carry.
 #include <cstdio>
 
 static int g_copies = 0;
-class CAnimationEntry { public:
-    long  BankIndex;
-    void* AnimName;
-    void* GroupName;
-    void* Components;
-    CAnimationEntry(long bank) : BankIndex(bank), AnimName(0), GroupName(0), Components(0) { }
-    CAnimationEntry(const CAnimationEntry& other)
-        : BankIndex(other.BankIndex), AnimName(other.AnimName), GroupName(other.GroupName), Components(other.Components)
+class SMenuEntryModel { public: long id; };
+class SBoastModel { public:
+    long  ID;
+    long  Cost;
+    long  Reward;
+    void* ScriptName;
+    SBoastModel(long id) : ID(id), Cost(0), Reward(0), ScriptName(0) { }
+    SBoastModel(const SBoastModel& other)
+        : ID(other.ID), Cost(other.Cost), Reward(other.Reward), ScriptName(other.ScriptName)
     {
         ++g_copies;
     }
@@ -27,12 +29,14 @@ template <class T1, class T2> inline SPair<T1, T2> make_pair_model(const T1& x, 
 
 int main()
 {
-    CAnimationEntry anim(12);
+    SBoastModel boast(12);
     static int marker;
-    anim.AnimName = &marker;
-    unsigned long key = 0xDEADBEEFUL;
-    SPair<unsigned long, CAnimationEntry> entry = make_pair_model(key, anim);
-    if (entry.first != 0xDEADBEEFUL || entry.second.BankIndex != 12 || entry.second.AnimName != &marker || g_copies < 1) {
+    static SMenuEntryModel menu;
+    boast.Reward = 500;
+    boast.ScriptName = &marker;
+    SMenuEntryModel* key = &menu;
+    SPair<SMenuEntryModel*, SBoastModel> entry = make_pair_model(key, boast);
+    if (entry.first != &menu || entry.second.ID != 12 || entry.second.Reward != 500 || entry.second.ScriptName != &marker || g_copies < 1) {
         std::printf("0056cb40_TEST FAIL\n");
         return 1;
     }

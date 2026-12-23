@@ -48176,7 +48176,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00918150'
-        Module = '_global'
+        Module = 'CAIStateGroup_Gaze'
         Source = '00/91/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00918150.cpp'
         TestSource = '00/91/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00918150_test.cpp'
         PassPattern = 'DESTVAL_ORDER_OK'
@@ -166550,7 +166550,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f3faa0'
-        Module = '_global'
+        Module = 'std::vector<CArray<unsigned short> >'
         Source = '00/f3/global_PushBackCElement1200a8709000f3faa0_00f3faa0.cpp'
         TestSource = '00/f3/global_PushBackCElement1200a8709000f3faa0_00f3faa0_test.cpp'
         PassPattern = '00f3faa0_TEST PASS'
@@ -171256,7 +171256,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a5dde0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a5/global_UninitCopySElement800a5dde0_00a5dde0.cpp'
         TestSource = '00/a5/global_UninitCopySElement800a5dde0_00a5dde0_test.cpp'
         PassPattern = '00a5dde0_TEST PASS'
@@ -302504,7 +302504,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a5e4d0'
-        Module = 'std::vector'
+        Module = 'std::vector<CVertexStreamFormat::CDataElement>'
         Source = '00/a5/STLvector_operator_00a5e4d0.cpp'
         TestSource = '00/a5/STLvector_operator_00a5e4d0_test.cpp'
         PassPattern = '00a5e4d0_TEST PASS'

@@ -1,0 +1,13 @@
+??$ForEachIf@PAPAVCThing@@VCThingFilter_IsThrownByExplosion@?A0x019ccd5b@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@@YIXPAPAVCThing@@0VCThingFilter_IsThrownByExplosion@?A0x019ccd5b@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@Z
+??$ForEachIf@PAPAVCThing@@VCThingFilter_IsThrownByExplosion@?A0xb27dfced@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@@YIXPAPAVCThing@@0VCThingFilter_IsThrownByExplosion@?A0xb27dfced@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@Z
+??$__uninitialized_copy@PBVCDataElement@CVertexStreamFormat@@PAV12@@std@@YIPAVCDataElement@CVertexStreamFormat@@PBV12@0PAV12@ABU__false_type@0@@Z
+??$make_pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@YA?AU?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@0@ABQAVCMenuEntry@NUISystem@@ABVCBoast@CQuestManager@@@Z
+??$transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@std@@VCGetThingFromIntelligentPointer@?A0xf0da13e4@@@std@@YI?AV?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@0@PAV?$CIntelligentPointer@VCThing@@@@0V10@VCGetThingFromIntelligentPointer@?A0xf0da13e4@@@Z
+??0CTCSoundAtmosphereVillage@@QAE@AAVCThing@@@Z
+??1CAIStateGroup_Gaze@@UAE@XZ
+??4?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@std@@QAEAAV01@ABQAVCThing@@@Z
+??4?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAEAAV01@ABV01@@Z
+??_GCTCSoundAtmosphereVillage@@UAEPAXI@Z
+?OnInitialActivate@CTCSoundAtmosphereVillage@@UAEXXZ
+?push_back@?$vector@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z
+?push_back@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXABV?$CArray@G@@@Z

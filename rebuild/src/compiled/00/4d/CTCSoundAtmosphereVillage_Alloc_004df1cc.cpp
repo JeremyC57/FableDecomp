@@ -16,13 +16,12 @@ class CThing;
 struct CTCSoundAtmosphereVillage {
     static CTCBase* __fastcall Alloc(CThing& thing);
     unsigned char _body[0x1c];       // sizeof(CTCSoundAtmosphereVillage) = 0x1c
-    CTCSoundAtmosphereVillage(void* owner);                   // 0x004DCE57
+    CTCSoundAtmosphereVillage(CThing& thing);                 // 0x004DCE57
 };
 
 // Naming (N3 S1_ALC1): Ego_r + FableWin ?Alloc@CTCSoundAtmosphereVillage@@SIPAVCTCBase@@AAVCThing@@@Z (the static factory the TC registry stores;
-// the new component is returned as its CTCBase, which starts the object; the constructor binding is unchanged).
+// the new component is returned as its CTCBase, which starts the object; the constructor takes the CThing&, both PDBs).
 CTCBase* __fastcall CTCSoundAtmosphereVillage::Alloc(CThing& thing)
 {
-    void* owner = (void*)&thing;
-    return (CTCBase*)new CTCSoundAtmosphereVillage(owner);
+    return (CTCBase*)new CTCSoundAtmosphereVillage(thing);
 }

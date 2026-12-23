@@ -1,0 +1,17 @@
+orphan check: 13 symbols to census (--symbols)
+orphan check: 36285 landed candidate objects
+orphan check: preprocessor cache 36285 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36285 hits, 0 compiled ($S/orphan_cache)
+  ??$ForEachIf@PAPAVCThing@@VCThingFilter_IsThrownByExplosion@?A0x@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@@YIXPAPAVCThing@@0VCThingFilter_IsThrownByExplosion@?A0x@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$ForEachIf@PAPAVCThing@@VCThingFilter_IsThrownByExplosion@?A0x@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@@YIXPAPAVCThing@@0VCThingFilter_IsThrownByExplosion@?A0x@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PBVCDataElement@CVertexStreamFormat@@PAV12@@std@@YIPAVCDataElement@CVertexStreamFormat@@PBV12@0PAV12@ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$make_pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@YA?AU?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@0@ABQAVCMenuEntry@NUISystem@@ABVCBoast@CQuestManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@std@@VCGetThingFromIntelligentPointer@?A0x@@@std@@YI?AV?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@0@PAV?$CIntelligentPointer@VCThing@@@@0V10@VCGetThingFromIntelligentPointer@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCSoundAtmosphereVillage@@QAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CAIStateGroup_Gaze@@UAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??4?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@std@@QAEAAV01@ABQAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAEAAV01@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCSoundAtmosphereVillage@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCSoundAtmosphereVillage@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ?push_back@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXABV?$CArray@G@@@Z: 3 landed objects define or reference it, 3 not cleared

@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	004dce57	split_unknown	->	agree_pdb	1	??0CTCSoundAtmosphereVillage@@QAE@AAVCThing@@@Z
+MOVE	0056cb40	split_unknown	->	agree_descriptive	1	??$make_pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@YA?AU?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@0@ABQAVCMenuEntry@NUISystem@@ABVCBoast@CQuestManager@@@Z
+MOVE	0074f900	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@IAEXPAPAVCThingObject@@ABQAV3@ABU__true_type@2@I_N@Z
+MOVE	0074fae0	split_fixable	->	agree_pdb	1	?push_back@?$vector@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z
+MOVE	007f50b0	agree_unverified	->	agree_pdb	1	?OnInitialActivate@CTCSoundAtmosphereVillage@@UAEXXZ
+MOVE	0080e2f0	split_unknown	->	agree_std	1	??$remove_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0x5e0655bb@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0x5e0655bb@@@Z
+MOVE	0080e530	split_unknown	->	agree_unverified	1	??$ForEachIf@PAPAVCThing@@VCThingFilter_IsThrownByExplosion@?A0xb27dfced@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@@YIXPAPAVCThing@@0VCThingFilter_IsThrownByExplosion@?A0xb27dfced@@VCApplyAdditionalExplosiveImpulseIfInsideRing@@@Z
+MOVE	0080e5d0	split_unknown	->	agree_unverified	1	??$ForEachIf@PAPAVCThing@@VCThingFilter_IsThrownByExplosion@?A0x019ccd5b@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@@YIXPAPAVCThing@@0VCThingFilter_IsThrownByExplosion@?A0x019ccd5b@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@Z
+MOVE	0080ebe0	split_unknown	->	agree_std	1	??$transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@std@@VCGetThingFromIntelligentPointer@?A0xf0da13e4@@@std@@YI?AV?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@0@PAV?$CIntelligentPointer@VCThing@@@@0V10@VCGetThingFromIntelligentPointer@?A0xf0da13e4@@@Z
+MOVE	00918150	split_unknown	->	split_fixable	4	??1CAIStateGroup_Gaze@@UAE@XZ
+MOVE	00a5dde0	split_unknown	->	agree_descriptive	1	??$__uninitialized_copy@PBVCDataElement@CVertexStreamFormat@@PAV12@@std@@YIPAVCDataElement@CVertexStreamFormat@@PBV12@0PAV12@ABU__false_type@0@@Z
+MOVE	00a5df30	split_unknown	->	agree_std	1	??$__copy_ptrs@PBVCDataElement@CVertexStreamFormat@@PAV12@@std@@YIPAVCDataElement@CVertexStreamFormat@@PBV12@0PAV12@ABU__false_type@0@@Z
+MOVE	00a5e4d0	agree_std	->	agree_pdb	1	??4?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	00a87090	split_fixable	->	agree_pdb	1	??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV01@@Z
+MOVE	00f3f890	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@IAEXPAV?$CArray@G@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	00f3faa0	standin	->	agree_descriptive	1	?push_back@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXABV?$CArray@G@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

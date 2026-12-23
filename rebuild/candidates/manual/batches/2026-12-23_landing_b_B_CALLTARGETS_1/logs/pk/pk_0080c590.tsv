@@ -1,0 +1,24 @@
+# leaf ?UpdateExplosiveAdditionalImpulse@CTCDExplosion@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CThingFilter_IsThrownByExplosion@?A0x3863ad50@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CApplyAdditionalExplosiveImpulseIfInsideRing@@QAE@ABVC3DVector@@MM@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0CApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@QAE@ABVC3DVector@@0M@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@CRingVector@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CRingVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCThing@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVCThing@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@std@@QAE@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPAVCThing@@PAV1@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCThing@@@std@@QAEXPAPAVCThing@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@PAVCThing@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCThing@@@std@@YAXPAPAVCThing@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPAVCThing@@PAV1@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@PAPAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCThing@@PAV1@@std@@YAXPAPAVCThing@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCThing@@@std@@YAXPAPAVCThing@@0@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ

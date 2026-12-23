@@ -1,0 +1,16 @@
+# leaf ?FrameUpdate@CTCDExplosion@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CEmitterVector@@QBEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CEmitterVector@@QBEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@CEmitterVector@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@CRingVector@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?IsDynamic@CExplosionDef@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIsFirstElementEqualTo@?A0x4bb7e4fb@@QAE@XZ
+EQ_AMBIG	EQ	004a9730	b,c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	006a2ba0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	0080dec0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	0080e1a0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NOHOME_EQ	NOHOME_EQ	004a9710	nohome	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CIsFirstElementEqualTo@?A0x4bb7e4fb@@QAE@ABV?$CIntelligentPointer@VCThing@@@@@Z
+EQ	EQ	004a96f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z

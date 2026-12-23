@@ -1,0 +1,11 @@
+# leaf ??4?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAEAAV01@ABQAVCThing@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAE@AAV?$vector@PAVCThing@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAEAAV01@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??E?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAEAAV01@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCThing@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NEQ	NEQ	00436ac0	a	pickany	194	216	y	y	?_M_insert_overflow@?$vector@PAVCThing@@@std@@QAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z
+NEQ	ADDR_CONFLICT(NEQ)	0048d0d0	b	pickany	194	216	y	y	?_M_insert_overflow@?$vector@PAVCThing@@@std@@QAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$vector@PAVCThing@@@std@@QAEXABQAVCThing@@@Z

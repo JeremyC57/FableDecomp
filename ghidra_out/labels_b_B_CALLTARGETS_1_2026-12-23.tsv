@@ -1,0 +1,13 @@
+address	name	evidence
+004dce57	CTCSoundAtmosphereVillage::CTCSoundAtmosphereVillage	FableWin.pdb; Ego_r.pdb has the base constructor 0x007F5370 with the same argument
+0056cb40	std::make_pair<NUISystem::CMenuEntry*, CQuestManager::CBoast>	the landed 0x0056AD40 binds this address under this spelling; the copied pair member is CBoast (0x004B73A0)
+0074fae0	std::vector<CThingObject*,std::allocator<CThingObject*>>::push_back	FableWin.pdb; 0x00938DB0 and 0x009438F0 bind it
+0080e530	_global::ForEachIf<CThing**, CThingFilter_IsThrownByExplosion, CApplyAdditionalExplosiveImpulseIfInsideRing>	Ego_r.pdb has the instance with the debug iterator; the filter is a class there
+0080e5d0	_global::ForEachIf<CThing**, CThingFilter_IsThrownByExplosion, CApplyAdditionalExplosiveImpulseIfInsideSmearedLine>	Ego_r.pdb has the instance with the debug iterator; the filter is a class there
+0080eb40	std::back_insert_iterator<std::vector<CThing*> >::operator=	STLport member; its call at 0x0080EB72 is vector<CThing*>::_M_insert_overflow 0x00436AC0
+0080ebe0	std::transform	STLport function; its call at 0x0080EC24 is vector<CThing*>::_M_insert_overflow 0x00436AC0
+007f50b0	CTCSoundAtmosphereVillage::OnInitialActivate	Ego_r.pdb and FableWin.pdb; slot 6 of the class table 0x0124111C
+00918150	CAIStateGroup_Gaze::~CAIStateGroup_Gaze	FableWin.pdb; compiler-generated in all three PDBs; its callers are the deleting destructors of the three derived classes
+00a5dde0	std::__uninitialized_copy	STLport function; its only caller is vector<CVertexStreamFormat::CDataElement>::operator= 0x00A5E4D0
+00a5e4d0	std::vector<CVertexStreamFormat::CDataElement>::operator=	FableWin.pdb; 0x00A5E830 copies CVertexShaderInput::CStreamInfo, whose member this is
+00f3faa0	std::vector<CArray<unsigned short> >::push_back	STLport member; its callee 0x00F3F890 is landed as _M_insert_overflow of this vector

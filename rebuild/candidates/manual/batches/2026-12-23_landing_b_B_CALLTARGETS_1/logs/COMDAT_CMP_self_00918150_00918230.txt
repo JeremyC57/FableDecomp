@@ -1,0 +1,9 @@
+selection	2	2	same
+size	27	12	DIFF
+value	0	0	same
+bytes	770d4fe6b6ed43792edf953f87520240b3e2fedf	c190c88859a8cb35da471a6577bf1e75bae44e49	DIFF
+relocs	3	2	DIFF
+  reloc	+7	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+f	type 20	??1CCharString@@QAE@XZ
+  reloc	+17	type 20	??1CBaseClass@@UAE@XZ
+DIFFERENT

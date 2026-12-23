@@ -1,0 +1,7 @@
+selection	2	2	same
+size	61	61	same
+value	0	0	same
+bytes	b74200bd6e97d6e91568f36780c1c1149fb55980	b74200bd6e97d6e91568f36780c1c1149fb55980	same
+relocs	1	1	same
+  reloc	+33	type 20	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z
+IDENTICAL

@@ -1,5 +1,5 @@
 // ForEachIf<CThing**, CThingFilter_IsThrownByExplosion, CApplyAdditionalExplosiveImpulseIfInsideSmearedLine>(first, last, pred, func) -- for every thing in [first, last) that is alive and whose creature-mode manager's current mode is type 0x42, apply the explosive-impulse functor
-// Leaf: ??$ForEachIf@PAPAVCThing@@UCThingFilter_IsThrownByExplosion@?A0x
+// Leaf: ??$ForEachIf@PAPAVCThing@@VCThingFilter_IsThrownByExplosion@?A0x019ccd5b@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@@YIXPAPAVCThing@@0VCThingFilter_IsThrownByExplosion@?A0x019ccd5b@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@Z
 // Retail: Fable.exe @ 0x0080E5D0, 158 bytes, `__fastcall` (first in ecx, last in edx), `ret 20h` (the empty filter's 4-byte slot +
 // the 0x1c-byte functor by value). Caller CTCDExplosion::UpdateExplosiveAdditionalImpulse.
 // Identity: byte-identical (modulo the functor callee and its size) to the landed twin 0x0080E530; the same model ported (retry12)
@@ -70,7 +70,8 @@ public:
 };
 
 namespace {
-struct CThingFilter_IsThrownByExplosion {
+class CThingFilter_IsThrownByExplosion {
+public:
     FABLE_FORCEINLINE bool operator()(CThing* thing) const
     {
         if (thing && !thing->Dead && thing->HasTC(0x31)

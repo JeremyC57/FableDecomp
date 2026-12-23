@@ -1,0 +1,3 @@
+00436c80	?push_back@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThing@@@Z
+0074fae0	?push_back@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThing@@@Z
+00a01b50	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

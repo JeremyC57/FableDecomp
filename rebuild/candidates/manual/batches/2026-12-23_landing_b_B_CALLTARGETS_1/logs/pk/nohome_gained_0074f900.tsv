@@ -1,0 +1,5 @@
+??$_Destroy@PAPAVCThingObject@@@std@@YAXPAPAVCThingObject@@0@Z
+??$__destroy@PAPAVCThingObject@@PAV1@@std@@YAXPAPAVCThingObject@@00@Z
+??$__destroy_aux@PAPAVCThingObject@@@std@@YAXPAPAVCThingObject@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+?allocate@?$allocator@PAVCThingObject@@@std@@QAEPAPAVCThingObject@@IPBX@Z

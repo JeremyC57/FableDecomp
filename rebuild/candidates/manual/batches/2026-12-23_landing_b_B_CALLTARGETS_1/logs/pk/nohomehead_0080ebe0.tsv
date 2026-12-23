@@ -1,0 +1,8 @@
+??$max@I@std@@YAABIABI0@Z
+??0__true_type@std@@QAE@XZ
+??4?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAEAAV01@ABQAVCThing@@@Z
+??D?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAEAAV01@XZ
+??E?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAEAAV01@XZ
+??RCGetThingFromIntelligentPointer@?A0x2814c797@@QBEPAVCThing@@ABV?$CIntelligentPointer@VCThing@@@@@Z
+?push_back@?$vector@PAVCThing@@@std@@QAEXABQAVCThing@@@Z
+?size@?$vector@PAVCThing@@@std@@QBEIXZ

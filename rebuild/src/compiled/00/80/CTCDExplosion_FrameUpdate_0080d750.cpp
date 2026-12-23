@@ -11,7 +11,7 @@
 // Layout: Ego_r.pdb CTCDExplosion: ParentThing +0x04, ExplosionLifeTimer +0x1c, StartPos +0x20, EndPos +0x2c,
 //   PExplosionDef +0x38, CreatedEmitter +0x3c, NeedToTriggerExplosion +0x3d, Emitters (vector<pair<CIntelligentPointer<
 //   CThing>, long> >, retail 12 bytes) +0x40; CExplosionDef's dynamic ring vector at +0x58/+0x5c (descriptive).
-// Shape: `Emitters.erase(remove_if(begin, end, CEmitterThingIs(CIntelligentPointer<CThing>(0))), end)` in one statement:
+// Shape: `Emitters.erase(remove_if(begin, end, CIsFirstElementEqualTo(CIntelligentPointer<CThing>(0))), end)` in one statement:
 //   the outer end() read first, the intelligent-pointer temporary built in the frame and copied into the by-value predicate
 //   argument, destroyed after the erase; the first ring test reads begin/end directly, the second goes through the def
 //   vector's inline empty() (`add eax,58h` forms its `this`); the kill tail is early returns (a ternary on CreatedEmitter
@@ -24,15 +24,17 @@ class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #include "engine/CIntelligentPointer.h"
 
-struct SEmitter {                               // pair<CIntelligentPointer<CThing>, long> (12 bytes)
-    CIntelligentPointer<CThing> first;
-    long                second;
+typedef std::pair<CIntelligentPointer<CThing>, long> SEmitter;   // 12 bytes
+namespace {
+class CIsFirstElementEqualTo { public:          // remove_if predicate (file-local in Ego_r.pdb): the emitter's thing equals the held pointer
+    CIntelligentPointer<CThing> Value;
+    CIsFirstElementEqualTo(const CIntelligentPointer<CThing>& value) : Value(value) { }
 };
-struct CEmitterThingIs {                        // remove_if predicate: the emitter's thing equals the held pointer
-    CIntelligentPointer<CThing> Thing;
-    CEmitterThingIs(const CIntelligentPointer<CThing>& thing) : Thing(thing) { }
-};
-SEmitter* __fastcall remove_if(SEmitter* first, SEmitter* last, CEmitterThingIs pred);   // 0x0080E2F0
+}
+namespace std {
+template <class _ForwardIter, class _Predicate>
+_ForwardIter __fastcall remove_if(_ForwardIter first, _ForwardIter last, _Predicate pred);   // 0x0080E2F0
+}
 struct CEmitterVector {                         // STLport vector (12 bytes)
     SEmitter* _M_start;
     SEmitter* _M_finish;
@@ -104,7 +106,7 @@ void CTCDExplosion::FrameUpdate()
         NeedToTriggerExplosion = false;
     }
     UpdateExplosiveAdditionalImpulse();
-    Emitters.erase(remove_if(Emitters.begin(), Emitters.end(), CEmitterThingIs(CIntelligentPointer<CThing>(0))), Emitters.end());
+    Emitters.erase(std::remove_if(Emitters.begin(), Emitters.end(), CIsFirstElementEqualTo(CIntelligentPointer<CThing>(0))), Emitters.end());
     if (!PExplosionDef->DynamicRings.empty()) {
         if (IsDynamicExplosionFinished())
             ParentThing->Kill(true);

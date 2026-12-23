@@ -1,0 +1,4 @@
+# leaf ??$ForEachIf@PAPAVCThing@@VCThingFilter_IsThrownByExplosion@?A0xc6146a15@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@@YIXPAPAVCThing@@0VCThingFilter_IsThrownByExplosion@?A0xc6146a15@@VCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	81	-	n	n	??$GetTC@VCTCCreatureModeManager@@@CThing@@QBEPAVCTCCreatureModeManager@@J@Z
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	??RCThingFilter_IsThrownByExplosion@?A0xc6146a15@@QBE_NPAVCThing@@@Z

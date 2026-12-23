@@ -114,7 +114,7 @@ class CScriptModuleGoToLookAt : public CScriptModuleBase { public:              
     CScriptModuleGoToLookAt(const C3DVector& goTo, const C3DVector& lookAt)
         : CScriptModuleBase(), m_pLookAtThing(), m_goToPosition(goTo), m_lookAtPosition(lookAt) { }
     virtual ~CScriptModuleGoToLookAt();
-    CIntelligentPointer<CThing> m_pLookAtThing;                                 // +0x4C
+    CIntelligentPointer<const CThing> m_pLookAtThing;                           // +0x4C (vtable 0x01237F1C)
     C3DVector m_goToPosition;                                                   // +0x54
     C3DVector m_lookAtPosition;                                                 // +0x60
 };

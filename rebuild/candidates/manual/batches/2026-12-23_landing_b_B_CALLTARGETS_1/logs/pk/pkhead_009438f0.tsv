@@ -1,0 +1,5 @@
+# leaf ??RCAddOccupiedSeatToList@@QBEXABV?$CIntelligentPointer@VCThing@@@@@Z  source_a=yes  
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterfaceConst@UCTCUserActionPointBase@@@CThing@@QBE_NJPAPAUCTCUserActionPointBase@@@Z
+NEQ	ADDR_CONFLICT(NEQ)	00436c80	b	pickany	23	50	y	y	?push_back@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThing@@@Z
+NEQ	NEQ	0074fae0	a	pickany	23	50	y	y	?push_back@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThing@@@Z

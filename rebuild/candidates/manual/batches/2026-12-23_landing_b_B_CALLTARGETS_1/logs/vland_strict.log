@@ -1,0 +1,32 @@
+addr       parity           behav  name
+004dce57   RELOCATION_MATCH PASS   CTCSoundAtmosphereVillage
+0074b770   RELOCATION_MATCH PASS   InitialiseCreatureGenerator
+0080eb40   RELOCATION_MATCH PASS   operator=
+00a5e4d0   RELOCATION_MATCH PASS   operator=
+
+WINS: 4
+  004dce57 RELOCATION_MATCH CTCSoundAtmosphereVillage::??0CTCSoundAtmosphereVillage@@QAE@AAVCThing@@@Z
+  0074b770 RELOCATION_MATCH CTCCreatureGenerator::?InitialiseCreatureGenerator@CTCCreatureGenerator@@QAEX_N@Z
+  0080eb40 RELOCATION_MATCH std::back_insert_iterator<std::vector<CThing*> >::??4?$back_insert_iterator@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@std@@QAEAAV01@ABQAVCThing@@@Z
+  00a5e4d0 RELOCATION_MATCH std::vector<CVertexStreamFormat::CDataElement>::??4?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAEAAV01@ABV01@@Z
+addr       parity           behav  name
+004dce88   WARN STANDIN_LEAF ??_GCTCSoundAtmosphereVillage@@UAEPAXI@Z (catalog CTCSoundAtmosphereVillage::`scalar_deleting_destructor'; names another function)
+004dce88   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0074f900   RELOCATION_MATCH PASS   _M_insert_overflow
+00918150   RELOCATION_MATCH PASS   ~CAIStateGroup_Gaze
+00f3faa0   RELOCATION_MATCH PASS   push_back
+
+WINS: 4
+  004dce88 RELOCATION_MATCH CTCSoundAtmosphereVillage::??_GCTCSoundAtmosphereVillage@@UAEPAXI@Z
+  0074f900 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@IAEXPAPAVCThingObject@@ABQAV3@ABU__true_type@2@I_N@Z
+  00918150 RELOCATION_MATCH CAIStateGroup_Gaze::??1CAIStateGroup_Gaze@@UAE@XZ
+  00f3faa0 RELOCATION_MATCH std::vector<CArray<unsigned short> >::?push_back@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXABV?$CArray@G@@@Z
+addr       parity           behav  name
+004df1cc   RELOCATION_MATCH PASS   Alloc
+0074fae0   RELOCATION_MATCH PASS   push_back
+00a5dde0   MATCH            PASS   __uninitialized_copy
+
+WINS: 3
+  004df1cc RELOCATION_MATCH CTCSoundAtmosphereVillage::?Alloc@CTCSoundAtmosphereVillage@@SIPAVCTCBase@@AAVCThing@@@Z
+  0074fae0 RELOCATION_MATCH std::vector<CThingObject*,std::allocator<CThingObject*>>::?push_back@?$vector@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAEXABQAVCThingObject@@@Z
+  00a5dde0 MATCH std::??$__uninitialized_copy@PBVCDataElement@CVertexStreamFormat@@PAV12@@std@@YIPAVCDataElement@CVertexStreamFormat@@PBV12@0PAV12@ABU__false_type@0@@Z

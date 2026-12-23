@@ -1,17 +1,21 @@
 // CAddFreeSeatToList::operator()(const CIntelligentPointer<CThing>& thing) const -- appends an object thing with state-flag bit 16 or 17 (a seat) whose user-action point is free to the functor's vector
-// Leaf: ??RCAddFreeSeatToList
-// Grade: RELOCATION_MATCH -- chunk-422 recipe: push_back(const T&) 0x0074FAE0 receives `seat`'s address; a same-TU noinline stand-in that never keeps it lets VC7.1 keep `seat` in esi (home: the push-ecx slot) and the LowerBound key in the dead `thing` slot, as retail. Earlier forms (inner scope, function scope, inline/forceinline helper, F88 tail, LowerBound stand-in) stayed 163v159.
+// Leaf: ??RCAddFreeSeatToList@@QBEXABV?$CIntelligentPointer@VCThing@@@@@Z
+// Form: vector<CThingObject*>::push_back(const T&) 0x0074FAE0 receives `seat`'s address. Its real STLport body is visible but out of line, so VC7.1 sees that the
+//   address does not escape: `seat` stays in esi (home: the push-ecx slot) and the LowerBound key takes the dead `thing` slot, as retail.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00938DB0, 159 bytes, `ret 4`. Caller: the for_each at 0x00938E90 (landed caller of
 // the for_each: CAIStateGroup_UsesSeat::GetRandomFreeSeatInBuilding 0x00938BF0). Callees: GetPItem @ 0x00A01B50, LowerBound @
 // 0x004365B0, IsActionPointFree @ 0x007FEBF0, vector<CThingObject*>::push_back(const T&) @ 0x0074FAE0.
 // Tried: seat in an inner scope, seat at function scope after early returns, an inline (then __forceinline) Consider(CThing* seat)
 // helper with a by-value parameter -- all give the same 163-byte body.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "stlport/fable_containers.h"               // vector<CThingObject*>::push_back 0x0074FAE0, _M_insert_overflow 0x0074F900
 class CTCBase;
 // A thing's component table: the presence bitset at +0x20 (bit N of dword N/32) and the sorted {type, component}
 // CVectorMap at +0x44 searched by LowerBound (non-const copy 0x0040F020, const copy 0x004365B0).
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
 template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
@@ -88,28 +92,6 @@ struct CTCUserActionPointBase {
     bool IsActionPointFree() const;                     // 0x007FEBF0
     long GetNumberOfActionPointsInUse();          // 0x007FEC10
 };
-
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // STLport vector (12 bytes)
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-    void push_back(const _Tp& __x);               // 0x0074FAE0 for vector<CThingObject*> (out of line)
-};
-#pragma auto_inline(off)
-// Same-TU stand-in for vector<CThingObject*>::push_back 0x0074FAE0 (reads the element, never keeps its address): with it VC7.1
-// treats `seat` as uncaptured, keeps it in esi with its home in the push-ecx slot and puts the LowerBound key in the dead
-// `thing` slot, as retail.
-template <class _Tp, class _Alloc>
-__declspec(noinline) void vector<_Tp, _Alloc>::push_back(const _Tp& __x)
-{
-    if (_M_finish != _M_end_of_storage)
-        *_M_finish++ = __x;
-}
-#pragma auto_inline(on)
-}
 
 // CThingObject derives CThing (RTTI); Ego_r.pdb / FableWin.pdb ??0CAddFreeSeatToList@@QAE@AAV?$vector@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@@Z:
 // the functor fills a vector<CThingObject*> (landing 2026-11-03: was vector<CThing*>, whose push_back is 0x00436C80, not 0x0074FAE0).

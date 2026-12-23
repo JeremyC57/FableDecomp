@@ -8,7 +8,7 @@
 // Callees: CCharString::CCharString(const CCharString&) 0x0099EC30 (FindChild's by-value argument); CComponent::FindChild
 //   (slot 3, Ego_r ?FindChild@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z); the CEditBox virtuals SetPasswordBox (152),
 //   SetMaxLength (153), SetText (143), SetActive (150), SetAllowedCharacters (154), AddActionOnEnter (148); operator new
-//   0x00BFEA1A; NUISystem::CAction::CAction 0x0042BE50; CCountedPointer<CAction>(CAction*) 0x0042AA29 / ~ 0x00429160;
+//   0x00BFEA1A; NUISystem::CAction::CAction 0x0042BE50; CCountedPointer<CAction>(CAction*) 0x0042AA29 / ReleaseData 0x00429160;
 //   list<CActionParam*>::push_back 0x0042B646; CComponent::AddActionOnLeftClicked (slot 71) and AddActionOnBack (slot 68)
 //   on the button; list<CEditBox*>::push_back 0x005939EE.
 // Slots: CEditBox's own block 142..155 follows the Ego_r.pdb definition order of its 16 virtuals against the retail
@@ -32,6 +32,7 @@
 //   (+0) + CObserver (+4, 0x14 bytes) + CActionParam (+0x18) as the landed CEditBox::Initialise; CAction as there.
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
 #include "engine/CCountedPointer.h"
 #define CTCInventory CTCInventoryLayout
 #include "engine/CTCInventory.h"

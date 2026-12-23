@@ -1,0 +1,7 @@
+stand-in 0058301a -> 005939ee ?push_back@?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUIS | home self ?ListPushFrontWrapper_005939ee@ListWrapper_005939ee@@QAEXK@Z
+stand-in 007f50b0 -> 0082d2d0 ?GetPBuildingDef@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingDef@@@@ | home self ?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@$$CBVCSimBuild
+stand-in 0080d750 -> 0080e4e0 ?erase@CEmitterVector@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@ | home self ?erase@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$al
+stand-in 00938db0 -> 007febf0 ?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ | home self ?Free@C@@QAE_NXZ
+stand-in 009438f0 -> 007febf0 ?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ | home self ?Free@C@@QAE_NXZ
+stand-in 00a5e4d0 -> 00a5dee0 ??$_M_allocate_and_copy@PBVCDataElement@CVertexStreamFormat@@@?$vector | home self ??$_M_allocate_and_copy@PBVCDataElement@CVertexStreamFormat@@@?$vector
+CALLTARGETS B_CALLTARGETS_1: 232 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

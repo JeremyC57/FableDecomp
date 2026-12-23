@@ -9,40 +9,33 @@
 // Layout: Ego_r.pdb CTCDExplosion (retail 12-byte vectors): ParentThing +0x04, DamageRadius +0x0c, StartPos +0x20, EndPos +0x2c,
 //   PExplosionDef +0x38, CurrentExplosionRing +0x50, HitThings +0x54; CExplosionDef ring vector (16-byte entries, radius first)
 //   +0x58.
-extern "C" void __cdecl free(void* block);      // 0x00BFEA14
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_BACK_INSERTER
+#include "stlport/fable_containers.h"             // std::vector, std::back_insert_iterator
 #include "engine/C3DVector.h"
 #include "engine/CThing.h"
-struct CThingVector {
-    CThing** _M_start;
-    CThing** _M_finish;
-    CThing** _M_end_of_storage;
-    CThingVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CThingVector() { if (_M_start) free(_M_start); }
-};
+namespace std {
+template <class _InputIter, class _OutputIter, class _UnaryOperation>
+_OutputIter __fastcall transform(_InputIter first, _InputIter last, _OutputIter result, _UnaryOperation opr);   // 0x0080EBE0
+}
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-struct CBackInserter {
-    CThingVector* container;
-    explicit CBackInserter(CThingVector& v) : container(&v) { }
-};
-struct CGetPItem { };
-CBackInserter __fastcall TransformHitThings(CBaseIntelligentPointer* first, CBaseIntelligentPointer* last,
-                                            CBackInserter out, CGetPItem op);   // 0x0080EBE0
-struct CRingImpulse {                           // 20 bytes
-    C3DVector Centre;
-    float     Inner;
-    float     Outer;
-    CRingImpulse(const C3DVector& centre, float inner, float outer) : Centre(centre), Inner(inner), Outer(outer) { }
-};
-struct CLineImpulse {                           // 28 bytes
+#define FABLE_RETAIL_EXPLOSION_HITS_PASS29
+#include "engine/tcd_explosion_filters.h"         // CGetThingFromIntelligentPointer
+namespace {                                     // file-local in Ego_r.pdb
+class CThingFilter_IsThrownByExplosion { public: CThingFilter_IsThrownByExplosion() { } bool operator()(CThing* thing) const; };
+}
+#include "engine/CApplyAdditionalExplosiveImpulseIfInsideRing.h"       // 20 bytes
+inline CApplyAdditionalExplosiveImpulseIfInsideRing::CApplyAdditionalExplosiveImpulseIfInsideRing(const C3DVector& centre, float inner, float outer)
+    : BasePosition(centre), InnerRadius(inner), OuterRadius(outer) { }     // expanded in retail
+class CApplyAdditionalExplosiveImpulseIfInsideSmearedLine { public:   // 28 bytes
     C3DVector Start;
     C3DVector End;
     float     Radius;
-    CLineImpulse(const C3DVector& start, const C3DVector& end, float radius) : Start(start), End(end), Radius(radius) { }
+    CApplyAdditionalExplosiveImpulseIfInsideSmearedLine(const C3DVector& start, const C3DVector& end, float radius) : Start(start), End(end), Radius(radius) { }
 };
-struct SIterTag { SIterTag() { } };
-void __fastcall ApplyRingImpulse(CThing** first, CThing** last, SIterTag tag, CRingImpulse f);   // 0x0080E530
-void __fastcall ApplyLineImpulse(CThing** first, CThing** last, SIterTag tag, CLineImpulse f);   // 0x0080E5D0
+template <class _InputIter, class _Predicate, class _Function>
+void __fastcall ForEachIf(_InputIter first, _InputIter last, _Predicate pred, _Function f);   // 0x0080E530 (Ring), 0x0080E5D0 (SmearedLine)
 struct SRing { float Radius; float _pad[3]; };
 struct CRingVector {
     SRing* _M_start;
@@ -66,9 +59,9 @@ class CTCDExplosion { public:
     const CExplosionDef* PExplosionDef;         // +0x38
     unsigned char _pad3c[0x50 - 0x3c];
     long CurrentExplosionRing;                  // +0x50
-    CBaseIntelligentPointer* HitThings_first;   // +0x54
-    CBaseIntelligentPointer* HitThings_last;    // +0x58
-    CBaseIntelligentPointer* HitThings_end;     // +0x5c
+    CIntelligentPointer<CThing>* HitThings_first;   // +0x54
+    CIntelligentPointer<CThing>* HitThings_last;    // +0x58
+    CIntelligentPointer<CThing>* HitThings_end;     // +0x5c
     private:
     void UpdateExplosiveAdditionalImpulse();
     public:
@@ -78,15 +71,15 @@ void CTCDExplosion::UpdateExplosiveAdditionalImpulse()
 {
     float damageRadius = DamageRadius;
     const C3DVector& pos = ParentThing->GetPos();
-    CThingVector things;
-    TransformHitThings(HitThings_first, HitThings_last, CBackInserter(things), CGetPItem());
+    std::vector<CThing*> things;
+    std::transform(HitThings_first, HitThings_last, std::back_insert_iterator<std::vector<CThing*> >(things), CGetThingFromIntelligentPointer());
     const CExplosionDef* def = PExplosionDef;
     if (!def->Rings.empty()) {
         long ring = CurrentExplosionRing;
         float inner = (ring >= 0 && (unsigned long)ring < def->Rings.size() && ring != 0) ? damageRadius + def->Rings._M_start[ring - 1].Radius : 0.0f;
         float outer = (ring >= 0 && (unsigned long)ring < def->Rings.size()) ? damageRadius + def->Rings._M_start[ring].Radius : 0.0f;
-        ApplyRingImpulse(things._M_start, things._M_finish, SIterTag(), CRingImpulse(pos, inner, outer));
+        ForEachIf(things.begin(), things.end(), CThingFilter_IsThrownByExplosion(), CApplyAdditionalExplosiveImpulseIfInsideRing(pos, inner, outer));
     } else {
-        ApplyLineImpulse(things._M_start, things._M_finish, SIterTag(), CLineImpulse(StartPos, EndPos, damageRadius));
+        ForEachIf(things.begin(), things.end(), CThingFilter_IsThrownByExplosion(), CApplyAdditionalExplosiveImpulseIfInsideSmearedLine(StartPos, EndPos, damageRadius));
     }
 }

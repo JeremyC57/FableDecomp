@@ -1,0 +1,8 @@
+selection	2	2	same
+size	59	59	same
+value	0	0	same
+bytes	e9e352425fe0c4039d3d9de0a6631559544b6b76	e9e352425fe0c4039d3d9de0a6631559544b6b76	same
+relocs	2	2	same
+  reloc	+15	type 20	??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV01@@Z
+  reloc	+33	type 20	?_M_insert_overflow@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@IAEXPAV?$CArray@G@@ABV3@ABU__false_type@2@I_N@Z
+IDENTICAL

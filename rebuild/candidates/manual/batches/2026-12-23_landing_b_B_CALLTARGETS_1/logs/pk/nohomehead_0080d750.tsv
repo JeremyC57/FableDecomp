@@ -1,0 +1,10 @@
+??0CEmitterThingIs@@QAE@ABV?$CIntelligentPointer@VCThing@@@@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1CEmitterThingIs@@QAE@XZ
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+?IsDynamic@CExplosionDef@@QBE_NXZ
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+?begin@CEmitterVector@@QBEPAUSEmitter@@XZ
+?empty@CEmitterVector@@QBE_NXZ
+?empty@CRingVector@@QBE_NXZ
+?end@CEmitterVector@@QBEPAUSEmitter@@XZ

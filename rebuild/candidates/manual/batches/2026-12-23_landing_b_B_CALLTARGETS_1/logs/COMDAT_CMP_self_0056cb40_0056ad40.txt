@@ -1,0 +1,7 @@
+selection	2	2	same
+size	30	30	same
+value	0	0	same
+bytes	fbcea219e6d2b39a25be7a59a79a8b0d3fd7f2e0	fbcea219e6d2b39a25be7a59a79a8b0d3fd7f2e0	same
+relocs	1	1	same
+  reloc	+16	type 20	??0CBoast@CQuestManager@@QAE@ABV01@@Z
+IDENTICAL

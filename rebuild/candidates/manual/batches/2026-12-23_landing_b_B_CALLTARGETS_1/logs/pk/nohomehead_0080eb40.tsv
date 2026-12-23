@@ -1,0 +1,7 @@
+??$max@I@std@@YAABIABI0@Z
+??0?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAE@AAV?$vector@PAVCThing@@@1@@Z
+??0__true_type@std@@QAE@XZ
+??D?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAEAAV01@XZ
+??E?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@QAEAAV01@XZ
+?push_back@?$vector@PAVCThing@@@std@@QAEXABQAVCThing@@@Z
+?size@?$vector@PAVCThing@@@std@@QBEIXZ

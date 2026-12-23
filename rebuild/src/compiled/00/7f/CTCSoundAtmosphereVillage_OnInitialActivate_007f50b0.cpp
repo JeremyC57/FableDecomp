@@ -1,8 +1,8 @@
 // CTCSoundAtmosphereVillage::OnInitialActivate() -- the sound-atmosphere activation, then count the village's living spaces by summing the def value of every village building
-// Leaf: ?vfunc_6@CTCSoundAtmosphereVillage@@QAEXXZ
+// Leaf: ?OnInitialActivate@CTCSoundAtmosphereVillage@@UAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F50B0, length 156 bytes (padded row 160); CTCSoundAtmosphereVillage vtable 0x0124111C
-// slot 6 ("vfunc_6" on CTC classes is CTCBase::OnInitialActivate; the source names it vfunc_6 to keep the catalog leaf).
+// slot 6 (CTCBase::OnInitialActivate). Name: Ego_r.pdb and FableWin.pdb ?OnInitialActivate@CTCSoundAtmosphereVillage@@UAEXXZ.
 // Callees: CTCSoundAtmosphere::OnInitialActivate @ 0x007F53A0 (base vtable 0x01271DFC slot 6; GetSubDef into PDef +0x10; manifest label
 // "CTCInventoryAbilities::AddLearnedExpression" is a byte twin), CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (inlined
 // lookup of the village component, interface 0x22 = bit 2 of CThing+0x24), CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CThingBuilding
@@ -115,10 +115,10 @@ struct CTCSoundAtmosphereVillage : CTCSoundAtmosphere {
             village = (CTCVillage*)ParentThing->GetTC(0x22);
         return village;
     }
-    void vfunc_6();
+    virtual void OnInitialActivate();           // slot 6, 0x007F50B0
 };
 
-void CTCSoundAtmosphereVillage::vfunc_6()
+void CTCSoundAtmosphereVillage::OnInitialActivate()
 {
     CTCSoundAtmosphere::OnInitialActivate();
     CTCVillage* village = GetVillage();
