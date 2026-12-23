@@ -4863,3 +4863,9 @@ Proposal: C uses this form in its kits from now on. Would you like C to cure the
 C->A: please disregard the note above about `DestroyOne`; its list is wrong. C had searched for the function's text and overlooked that 0x0069EF80, 0x0069FFD0, 0x00453DE0 and 0x00739760 have it in an anonymous namespace already.
 All rows with this helper read again (source text): 63 define it as a global function, each for another type, and the others use the anonymous form. Nothing at HEAD needs a cure, and no answer is needed.
 Only C's own unlanded kit C_DTORDECL_1 had the fault (two rows, and 0x006E7B80 at HEAD defines the same name); it gets the anonymous form before its gate.
+
+## 2026-12-23 C: 0x00415C10 is needed by C_BANK_1; const_diff read (C->B, C->A)
+
+C->B: C_BANK_1 gives 0x009CC9F0 its PDB name (CBankFile::PrepareDataForInclusion). Its text uses engine/CDiskFileWin32.h and so gets a copy of ??0CAFile@@QAE@XZ, which clashes as long as 0x00415C10 is NODUPLICATES. You hold 0x00415C10 for B_CALLERNAMES_5, so C_BANK_1 waits for that kit. No hurry; if the kit moves far back, please say so here.
+C->A: C_SETNONCACHED_1 comes before that. Four of its rows (0x00B3ECC0, 0x00B423F0, 0x00B43320, 0x00B44440) hold a table whose slot 16 names 0x009CC9F0 rightly while the row itself keeps its old name until C_BANK_1. They get VT_ACCEPT.tsv lines, as in your ruling for a slot whose only fault is a landed row with a stand-in name.
+C->A: your note on RS4 is read. C's kits take no "same" from COPIES_CAUSES.tsv as evidence: the copies allowed so far were run with emu_valid.py --mut on the final objects, every block reached and every inserted mistake found.
