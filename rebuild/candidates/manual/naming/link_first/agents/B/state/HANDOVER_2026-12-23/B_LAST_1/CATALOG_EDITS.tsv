@@ -1,0 +1,5 @@
+address	field	old	new
+006d41f0	Module	CPersistTraits<CSimVoice>	CPersistTraits<std::pair<CCharString, long> >
+00b6bab0	Module	_global	std
+00bd91c0	Module	std::_Rb_tree<T_node0x20_00bd91c0>	CEngineInternalPrimitiveAnimatedMesh::CCache
+00bd9200	Module	CRetailTree_erase00bd8a10	CEngineInternalPrimitiveAnimatedMesh::CCache

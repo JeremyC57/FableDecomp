@@ -1,0 +1,3 @@
+address	from	to	rule
+00471a09	NODUPLICATES	ANY	copy assignment, compiler-generated in Ego_r.pdb and FableWin.pdb
+00a0be10	NODUPLICATES	ANY	inline member in a class header: inline at 0x00A0C570

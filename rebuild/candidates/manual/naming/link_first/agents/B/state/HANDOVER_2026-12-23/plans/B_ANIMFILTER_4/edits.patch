@@ -1,0 +1,217 @@
+diff --git a/rebuild/src/compiled/00/73/CAnimFilterOf3Groups_CAnimFilterOf3Groups_0073e0d0.cpp b/rebuild/src/compiled/00/73/CAnimFilterOf3Groups_CAnimFilterOf3Groups_0073e0d0.cpp
+index 96f0aa8f8a4e019740d9d456419e9b8bf9453888..e13306cb5d2ed09d336b4deb8c69f42e8644b66f 100644
+--- a/rebuild/src/compiled/00/73/CAnimFilterOf3Groups_CAnimFilterOf3Groups_0073e0d0.cpp
++++ b/rebuild/src/compiled/00/73/CAnimFilterOf3Groups_CAnimFilterOf3Groups_0073e0d0.cpp
+@@ -9,23 +9,12 @@
+ //   `??0CAnimFilterOf3Groups@@QAE@ABVCCharString@@00@Z`. Layout = Ego_r.pdb CAnimFilterOf3Groups (28 bytes): Group1..3
+ //   +4/+8/+0xC, Group1CRC..Group3CRC +0x10/+0x14/+0x18.
+ // Shape: the vtable store, the three copy-constructed names (init list), then each CRC from the PARAMETER (`edi`, `ebx`,
+-//   `ebp`), never the member: `GroupNCRC = Calc(0, groupN.GetPString(), groupN.GetLength());`; the CAnimFilterBase
++//   `ebp`), never the member: `GroupNCRC = Calc(0, groupN.GetAsCharArray(), groupN.GetLength());`; the CAnimFilterBase
+ //   constructor is inline and its vtable store is dead.
+-class CCharStringData {
+-public:
+-    const char*   PData;                                        // +0  (CBasicString<char>::PData)
+-    unsigned long StringLength;                                 // +4
+-};
+-
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    CCharString();                                              // 0x0099E4B0
+-    CCharString(const CCharString& other);                      // 0x0099EC30
+-    const CCharString& operator=(const CCharString& other);           // 0x0099EFB0
+-    unsigned long GetLength() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
+-    const char* GetPString() const { return PStringData == 0 ? "" : PStringData->PData; }   // "" = the shared empty literal 0x0129AAF4
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#include "fable_string.h"
++#include "engine/CAnimFilterBase.h"
+ 
+ class CCRC {
+ public:
+@@ -34,14 +23,6 @@ public:
+ 
+ class CAnimationEntry;
+ 
+-class CAnimFilterBase {
+-public:
+-    virtual bool operator()(const CAnimationEntry& anim) const;
+-    virtual CAnimFilterBase* Clone() const;
+-    virtual ~CAnimFilterBase();
+-    CAnimFilterBase() {}
+-};
+-
+ class CAnimFilterOf3Groups : public CAnimFilterBase {
+ public:
+     CCharString   Group1;                                       // +0x04
+@@ -55,12 +36,16 @@ public:
+     CAnimFilterOf3Groups(const CCharString& group1, const CCharString& group2, const CCharString& group3);
+ };
+ 
++namespace {
++void Destroy(CAnimFilterOf3Groups* filter) { filter->CAnimFilterOf3Groups::~CAnimFilterOf3Groups(); }
++}
++
+ CAnimFilterOf3Groups::CAnimFilterOf3Groups(const CCharString& group1, const CCharString& group2, const CCharString& group3)
+     : Group1(group1)
+     , Group2(group2)
+     , Group3(group3)
+ {
+-    Group1CRC = CCRC::Calc(0, group1.GetPString(), group1.GetLength());
+-    Group2CRC = CCRC::Calc(0, group2.GetPString(), group2.GetLength());
+-    Group3CRC = CCRC::Calc(0, group3.GetPString(), group3.GetLength());
++    Group1CRC = CCRC::Calc(0, group1.GetAsCharArray(), group1.GetLength());
++    Group2CRC = CCRC::Calc(0, group2.GetAsCharArray(), group2.GetLength());
++    Group3CRC = CCRC::Calc(0, group3.GetAsCharArray(), group3.GetLength());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/73/CAnimFilterOf3Groups_scalardeletingdestructor_0073e190.cpp b/rebuild/src/compiled/00/73/CAnimFilterOf3Groups_scalardeletingdestructor_0073e190.cpp
+index b3c6653f0b584c4029ac94b67c6ae5d70c31b815..bacf931d425fbe74bea3ea371ba400c1822a4aa5 100644
+--- a/rebuild/src/compiled/00/73/CAnimFilterOf3Groups_scalardeletingdestructor_0073e190.cpp
++++ b/rebuild/src/compiled/00/73/CAnimFilterOf3Groups_scalardeletingdestructor_0073e190.cpp
+@@ -1,24 +1,32 @@
+-// CAnimFilterOf3Groups::`scalar deleting destructor'(unsigned int flags) -- destroy the three CCharStrings at +0xc, +8, +4 (0x0099EAE0), the CAnimFilterBase base's inline destructor stores its vtable (0x0122FFCC), then free for flag bit 0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0073E190, length 64 bytes.
+-// Leaf: ??_GCNamedAnimFilter_0073e190@@QAEPAXI@Z
+-// The chunk label is propagated; named by address. Shape: the derived class stores no vtable of its own (its vtable folds into the base's), the base's inline destructor stores the base vtable, `ret 4`.
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-class CCharString { public:
+-    void* m_pStringData;
+-    ~CCharString();                                // 0x0099EAE0
+-};
+-class CAnimFilterBase { public:                           // vtable 0x0122FFCC
+-    virtual void v00();
+-    ~CAnimFilterBase() { }                         // inline: the vtable store
+-};
+-struct __declspec(novtable) CNamedAnimFilter_0073e190 : CAnimFilterBase {
+-    CCharString m_4;                               // +0x04
+-    CCharString m_8;                               // +0x08
+-    CCharString m_c;                               // +0x0c
+-    ~CNamedAnimFilter_0073e190() { }
++// CAnimFilterOf3Groups::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CAnimFilterOf3Groups inlined (Group3, Group2, Group1, then CAnimFilterBase's inline destructor) and operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAnimFilterOf3Groups@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0073E190, 55 bytes (+ int3 padding), thiscall, `ret 4`; reached only through vtable slot 2.
++// Identity (proven): slot 2 of vtable 0x01267480 (RTTI .?AVCAnimFilterOf3Groups@@ : CAnimFilterBase, rtti-vtables.tsv); Ego_r.pdb names
++//   ??_GCAnimFilterOf3Groups@@UAEPAXI@Z. Ego_r.pdb CAnimFilterOf3Groups (28 bytes): Group1..3 +4/+8/+0xC, Group1CRC..Group3CRC +0x10/+0x14/+0x18.
++// Callees: CCharString::~CCharString() 0x0099EAE0 (three times), operator delete 0x00BFE9BC.
++// Shape: no vtable store for CAnimFilterOf3Groups (implicit destructor); the names are destroyed in reverse order, then CAnimFilterBase's inline
++//   destructor stores 0x0122FFCC. MakeOne is the construction that emits the vtable (a modelling device), as in 0x0073EA40.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#include "fable_string.h"
++#include "engine/CAnimFilterBase.h"
++
++class CAnimFilterOf3Groups : public CAnimFilterBase {      // vtable 0x01267480
++public:
++    virtual bool operator()(const CAnimationEntry& entry) const;   // 0x0073E1D0
++    virtual CAnimFilterBase* Clone() const;                 // 0x0073E2F0
++    CCharString   Group1;                                   // +0x04
++    CCharString   Group2;                                   // +0x08
++    CCharString   Group3;                                   // +0x0C
++    unsigned long Group1CRC;                                // +0x10
++    unsigned long Group2CRC;                                // +0x14
++    unsigned long Group3CRC;                                // +0x18
+ };
+ 
+-void Kill_0073e190(CNamedAnimFilter_0073e190* object)                      // forces the scalar deleting destructor into the object; not part of the retail body
++namespace {
++void* MakeOne()
+ {
+-    delete object;
+-}
+\ No newline at end of file
++    return new CAnimFilterOf3Groups;
++}
++void Kill(CAnimFilterOf3Groups* p) { p->CAnimFilterOf3Groups::~CAnimFilterOf3Groups(); }
++}
+diff --git a/rebuild/src/compiled/00/8e/NCreatureModeCModeIntangible_CModeIntangible_008e72d0.cpp b/rebuild/src/compiled/00/8e/NCreatureModeCModeIntangible_CModeIntangible_008e72d0.cpp
+index 20f05ac099323f4a5d7366ce1e7b6005f4debe15..725dbb52a57c78b48060636475ee94c9c34f01aa 100644
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeIntangible_CModeIntangible_008e72d0.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeIntangible_CModeIntangible_008e72d0.cpp
+@@ -28,71 +28,29 @@ class CCharString {protected:CCharStringData*PStringData;public:
+     long GetLength()const{return PStringData==0?0:(long)PStringData->Data.GetLength();}
+     const char*GetAsCharArray()const{return PStringData==0?CUnprovenGlobal_0129aaf4:PStringData->Data.PeekData();}
+ };
+-class CCRC {public:static unsigned long __fastcall Calc(unsigned long,const void*,unsigned long);};
+-class C3DVector;
+-class CAnimFilterBase;
+-class CAnimateThing;
+-class CAnimationEntry;
+-enum EMovementType;
+-#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27   // its deleting destructor as 0x0041CCE4
+-#include "engine/CAnimFilterBase.h"
+-class CAnimFilterOfGroup:public CAnimFilterBase {
+-public:
+-    virtual bool operator()(const CAnimationEntry &) const;                                    // slot 0  0x0073E940
+-    virtual CAnimFilterBase *Clone() const;                                                    // slot 1  0x0073E9A0
+-    // slot 2: the implicit destructor, 0x0073E970
+-private:CCharString Group;unsigned long GroupCRC;
+-public:
+-    CAnimFilterOfGroup(const CCharString&group):Group() {
+-        Group=group;GroupCRC=CCRC::Calc(0,group.GetAsCharArray(),group.GetLength());
+-    }
+-};
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma pack(push,1)
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ #pragma pack(pop)
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // DeleteData is declared only: its row defines it
+ #include "engine/CCountedPointer.h"
+ class CTCCreatureModeManager {
+ public:class CModeBase {
+-public:
+-    virtual ~CModeBase() { }                                                                   // slot 0  0x00739EE0
+-    virtual unsigned long GetType() const = 0;                                                 // slot 1
+-    virtual void AnimUpdate(CAnimateThing &);                                                  // slot 2  0x00739E40
+-    virtual void FrameUpdate();                                                                // slot 3  0x0073AC50
+-    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00739E50
+-    virtual void OnActivate();                                                                 // slot 5  0x0073AAC0
+-    virtual void OnDeactivate();                                                               // slot 6  0x00739E60
+-    virtual float GetMovementSpeed(const C3DVector &, const C3DVector &, EMovementType) const; // slot 7  0x00739E70
+-    virtual bool IsIdleMode() const;                                                           // slot 8  0x00739E80
+-    virtual bool IsAllowingPlayerSpecialMovementMoves() const;                                 // slot 9  0x00739E90
+-    virtual bool IsHoldWeaponWithBothHands() const;                                            // slot 10  0x0073A9F0
+-    virtual bool IsRemoveOnDeactivate() const;                                                 // slot 11  0x00739EA0
+-public:
+-    CModeBase(CThing&);                                                                        // 0x0073EAC0
+-protected:
+-    CThing*ParentThing;CAnimFilterOfGroup WeaponBasedFilter;long FramesBeforeRemovingSelf;bool Active;
++public:virtual ~CModeBase();
++    // Layout: ParentThing, WeaponBasedFilter, removal countdown and active state are unread.
++    unsigned char unobservedModeState[24];CModeBase(CThing&);
+ };};
+ // Layout: static-only declaration; no CMainGameComponent instance or full extent claimed.
+ class CMainGameComponent{protected:static long ConstantFPS;public:static FABLE_FORCEINLINE long __fastcall GetConstantFPS(){return ConstantFPS;}};
+ namespace NCreatureMode {
+ class CModeDragonBase:public CTCCreatureModeManager::CModeBase {
+-public:
+-    // slot 0: the implicit destructor, 0x00741D60
+-    virtual const CAnimFilterBase &GetAnimFilter() const;                                      // slot 4  0x00741D50
+-    virtual void OnActivate();                                                                 // slot 5  0x008E7290
+-    virtual void OnDeactivate();                                                               // slot 6  0x008E72B0
+ protected:CAnimFilterOfGroup Filter;CIntelligentPointer<CThing>PTarget;
+ public:
+     CModeDragonBase(CThing&thing,const CCharString&group):CModeBase(thing),Filter(group){}
+ };
+ class CModeIntangible:public CModeDragonBase {
+-public:
+-    // slot 0: the implicit destructor, 0x00741EB0
+-    virtual unsigned long GetType() const;                                                     // slot 1  0x00741EA0
+-    virtual void FrameUpdate();                                                                // slot 3  0x008E7600
+-    virtual void OnActivate();                                                                 // slot 5  0x008E7390
+-    virtual void OnDeactivate();                                                               // slot 6  0x008E74F0
+ private:long Timer,BossPhase;bool WasDamageable;CCountedPointer<CCreatureActionBase>PActionOnDeactivate;
+ public:
+     CModeIntangible(CThing&,float,CCreatureActionBase*);
+@@ -104,4 +62,4 @@ CModeIntangible::CModeIntangible(CThing&thing,float seconds,CCreatureActionBase*
+ FABLE_STATIC_ASSERT(sizeof(CCharStringData)==sizeof(CCharStringDataLayout));
+ FABLE_STATIC_ASSERT(sizeof(CCharString)==sizeof(CCharStringLayout));
+ FABLE_STATIC_ASSERT(sizeof(NCreatureMode::CModeDragonBase)==sizeof(CModeDragonBaseLayout));
+-FABLE_STATIC_ASSERT(sizeof(NCreatureMode::CModeIntangible)==68);
++FABLE_STATIC_ASSERT(sizeof(NCreatureMode::CModeIntangible)==68);
+\ No newline at end of file

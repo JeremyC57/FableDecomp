@@ -1,0 +1,997 @@
+diff --git a/rebuild/include/engine/CIntelligentPointer.h b/rebuild/include/engine/CIntelligentPointer.h
+index 5440f9498c9806ba11c63ad6a69a6c811e448701..9784e3110b8ee1eaa9f3e9975717727dd6cbea64 100644
+--- a/rebuild/include/engine/CIntelligentPointer.h
++++ b/rebuild/include/engine/CIntelligentPointer.h
+@@ -336,6 +336,13 @@ FABLE_STATIC_ASSERT_AT(32281, sizeof(CIntelligentPointer<CThingAICreature>) == 8
+ #pragma optimize("",on)
+ #endif
+ #endif
++#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_CTHING_DTOR_FORCEINLINE
++// Inline-budget: rows 0x007A0D90 and 0x007A16F0 (one source file). Retail expands this destructor there (a direct call of the base destructor
++// 0x00A01C10) at a scope end where it calls ~CCountedPointer 0x007A3200; the row spells that call with inline_depth(0) at the brace.
++#include "fable_compiler.h"
++class CThing;
++template<> FABLE_FORCEINLINE CIntelligentPointer<CThing>::~CIntelligentPointer() {}
++#endif
+ #ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_CTHINGDEADCREATURE_SIZE_BODY
+ // Fidelity: scaffolding, not retail. The scalar deleting destructor at 008FEA41 is compiled for size; same form as the
+ // CThingAICreature block above. Include before any row-head optimize pragma (the restore uses optimize("",on)).
+diff --git a/rebuild/include/engine/CTCTargetingPlayer.h b/rebuild/include/engine/CTCTargetingPlayer.h
+index 680d81f933e5e18768268e863797fa0ea35c17a8..fbf2fedc9e11989efd7cf105fa51ae8f6a8e7f42 100644
+--- a/rebuild/include/engine/CTCTargetingPlayer.h
++++ b/rebuild/include/engine/CTCTargetingPlayer.h
+@@ -22,6 +22,11 @@
+ #include "engine/NPlayerTargeting.h"
+ #endif
+ class CTCTargetingPlayer : public CTCTargetingBase {
++#ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_SETASPICKUPNEWLOCKTARGET
++public:
++    // Opt-in (rows 0x008023A0, 0x007A16F0): both PDBs, public. Declaration only.
++    void SetAsPickUpNewLockTarget();                                     // 0x008023A0
++#endif
+ #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+ public:
+     // Original public overrides in both complete PDB types; existing base slots.
+@@ -77,7 +82,7 @@ private:
+     long          ZLockTargetSelectionTimer;                    // +0x38
+     bool          TargetNextThing;                              // +0x3c
+     bool          ForcedToHaveNoTarget;                         // +0x3d
+-#ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
++#if defined(FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST) || (defined(FABLE_RETAIL_CTCTARGETINGPLAYER_SETASPICKUPNEWLOCKTARGET) && defined(FABLE_RETAIL_CTCTARGETINGPLAYER_SETASTARGETNEXTTHINGINDIRECTION))
+     ETargetNextThingMethod TargetNextThingMethod;                   // +0x40 ETargetNextThingMethod
+ #else
+     unsigned char TargetNextThingMethod[0x4];                   // +0x40 ETargetNextThingMethod
+diff --git a/rebuild/src/compiled/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dbe8e.cpp b/rebuild/src/compiled/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dbe8e.cpp
+index 7e294f4162f573dff0d20d4b43e44598c5ad08d1..c8dda38396cd0d8ab7427699da473cbd8176010d 100644
+--- a/rebuild/src/compiled/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dbe8e.cpp
++++ b/rebuild/src/compiled/00/4d/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_004dbe8e.cpp
+@@ -1,32 +1,12 @@
+-#pragma optimize("s",on)
+-// Leaf: ?Destroy_range@@YIXPAUAnimPair@@0PAUAnimAlloc@@@Z
+-// Reconstruction of std::_Destroy_range<allocator<pair<unsigned long, CAnimationEntry>>>
+-// retail 0x00cd3625, __fastcall(first /*ecx*/, last /*edx*/, allocator* /*stack, ret 4*/)
+-
+-class CAnimationEntry { public:
+-    // 12 bytes of members so the pair is 16 bytes total (key u32 + 12)
+-    unsigned long a;
+-    unsigned long b;
+-    unsigned long c;
+-    // destructor is the call target at 0x4aa840
+-    ~CAnimationEntry();
+-};
+-
+-struct AnimPair {
+-    unsigned long first;
+-    CAnimationEntry second;
+-};
+-
+-struct AnimAlloc {
+-    char dummy;
+-};
+-
+-// The element destroy helper (call [0x4aa840]); modeled as a __fastcall taking this in ecx.
+-void __fastcall DestroyPair_004d6902(AnimPair* self);
+-
+-void __fastcall Destroy_range(AnimPair* first, AnimPair* last, AnimAlloc* al)
+-{
+-    (void)al;
+-    for (; first != last; ++first)
+-        DestroyPair_004d6902(first);
+-}
+\ No newline at end of file
++// std::__destroy_aux for std::pair<CCharString, CTCBase::CRegisteredTCInfo> -- STLport 4.6
++// Leaf: ??$__destroy_aux@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@0ABU__false_type@0@@Z
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type (draft, not compiled).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE_REGISTRY
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CTCBase.h"
++template void __fastcall std::__destroy_aux(std::pair<CCharString, CTCBase::CRegisteredTCInfo>*, std::pair<CCharString, CTCBase::CRegisteredTCInfo>*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/53/CRetailListCountedPointer_clear_005356a0.cpp b/rebuild/src/compiled/00/53/CRetailListCountedPointer_clear_005356a0.cpp
+index 37d578241497b640348aed90a216c86e3fca442d..bcbd1603d7d5963ca42204eac9bb1485750a9350 100644
+--- a/rebuild/src/compiled/00/53/CRetailListCountedPointer_clear_005356a0.cpp
++++ b/rebuild/src/compiled/00/53/CRetailListCountedPointer_clear_005356a0.cpp
+@@ -1,59 +1,12 @@
+-// CRetailList_CountedPointer::clear() -- release every node's CCountedPointer (count block destroy + delete at zero), free the node, re-link the head to itself
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005356A0, oracle length 89 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,ecx ; mov eax,[ebx] ; push edi ; mov edi,[eax] ; cmp edi,eax ; je E ; push ebp ; push esi ; xor ebp,ebp ; L: mov esi,edi ; mov eax,[esi+0xc] ; cmp eax,ebp ; mov edi,[edi] ; je F ; dec dword ptr [eax] ; mov eax,[esi+0xc] ; cmp [eax],ebp ; jne F ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+0xc] ; push eax ; call operator delete ; add esp,4 ; F: push esi ; mov [esi+0x8],ebp ; mov [esi+0xc],ebp ; call free ; mov eax,[ebx] ; add esp,4 ; cmp edi,eax ; jne L ; pop esi ; pop ebp ; E: mov eax,[ebx] ; mov [eax],eax ; mov ebx,[ebx] ; mov [ebx+4],ebx ; pop ebx ; ret
+-// Retail std::list::clear for CCountedPointer values: walks from head->next to the head,
+-// remembering each node's successor, runs the inlined CCountedPointer destructor (decrement the
+-// count block; at zero call its destroy function @ slot +4 with the object in ecx and delete the
+-// block through the flag-tested operator delete @ 0x00BFE9BC; then null both fields), frees
+-// the node (free @ 0x00BFEA14) and finally links the head to itself. The head is re-read from
+-// `this` on every iteration (retail reloads [ebx]). One of 14 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
+-
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
+-
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    ~CCountedPointer()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-};
+-
+-struct CRetailList_CountedPointer {
+-    struct node {
+-        node* next;                        // +0
+-        node* prev;                        // +4
+-        CCountedPointer value;             // +0x8
+-    };
+-    node* head;
+-    void clear();
+-};
+-
+-void CRetailList_CountedPointer::clear()
+-{
+-    node* n = head->next;
+-    while (n != head) {
+-        node* victim = n;                  // retail advances the cursor first, then destroys the old node
+-        n = n->next;
+-        victim->value.~CCountedPointer();
+-        free(victim);
+-    }
+-    head->next = head;
+-    head->prev = head;
+-}
+\ No newline at end of file
++// std::_List_base<CCountedPointer<NUISystem::CAction> >::clear() -- STLport 4.6 list clear: destroy every counted pointer, free its node, then link the header node to itself
++// Leaf: ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005356A0, 89 bytes, thiscall, speed TU.
++// Identity: the landed 0x005357E0 (this list's ~_List_base) and 0x005408F0, 0x00559520, 0x00559A10 bind this name here; the action lists of the NUISystem components
++//   are std::list<CCountedPointer<NUISystem::CAction> > (Ego_r.pdb). Was the stand-in CRetailList_CountedPointer::clear with a local CCountedPointer.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template over engine/CCountedPointer.h, as the landed 0x009C6CC0.
++// Pick-any: ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ, 53 bytes, is the copy of 0x00532D90 (same text; its home 0x00429B72 has 5). Nothing in this object refers to it.
++#define FABLE_RETAIL_STLP_LIST
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++namespace NUISystem { class CAction; }
++template void std::_List_base<CCountedPointer<NUISystem::CAction>, std::allocator<CCountedPointer<NUISystem::CAction> > >::clear();
+diff --git a/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnInactive_0053848f.cpp b/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnInactive_0053848f.cpp
+index 737c294df47469a60caaf08678eac950e59dc155..22d67e870b3f25276573116d236c93e6b0d10d83 100644
+--- a/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnInactive_0053848f.cpp
++++ b/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnInactive_0053848f.cpp
+@@ -20,6 +20,7 @@
+ #define FABLE_RETAIL_CLIST
+ #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
+ #define FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE          // clear() 0x005356A0 is called out of line
+ #include "engine/NUISystem_CList.h"
+ 
+ void NUISystem::CList::AddActionOnInactive(CCountedPointer<NUISystem::CAction>& action)
+diff --git a/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnSelected_005384dd.cpp b/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnSelected_005384dd.cpp
+index 60c30c83eab57bb2338bb585fd6465e9ba672db0..66c83d72c6c357ea9a3414fe83a9ee722265a497 100644
+--- a/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnSelected_005384dd.cpp
++++ b/rebuild/src/compiled/00/53/NUISystemCList_AddActionOnSelected_005384dd.cpp
+@@ -20,6 +20,7 @@
+ #define FABLE_RETAIL_CLIST
+ #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
+ #define FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE          // clear() 0x005356A0 is called out of line
+ #include "engine/NUISystem_CList.h"
+ 
+ void NUISystem::CList::AddActionOnSelected(CCountedPointer<NUISystem::CAction>& action)
+diff --git a/rebuild/src/compiled/00/53/STLlistCCountedPointerCAction_scalardeletingdestructor_005359a0.cpp b/rebuild/src/compiled/00/53/STLlistCCountedPointerCAction_scalardeletingdestructor_005359a0.cpp
+index ecdc3ef0daac9b2b815661b9e3cf97c577edc0fc..eeb9fc40c5f0c014e05ea8b2d767d3b45b1217f0 100644
+--- a/rebuild/src/compiled/00/53/STLlistCCountedPointerCAction_scalardeletingdestructor_005359a0.cpp
++++ b/rebuild/src/compiled/00/53/STLlistCCountedPointerCAction_scalardeletingdestructor_005359a0.cpp
+@@ -1,7 +1,7 @@
+ // std::list<CCountedPointer<CAction> >::`scalar deleting destructor'(unsigned int flags) -- deleting destructor of the heap-allocated NUISystem action list: clear the nodes (releasing each counted action), free the sentinel node, then free the list object itself when flags bit 0 is set
+-// Leaf: ??_GCActionList@@
++// Leaf: ??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005359A0, 45 bytes, `ret 4` (thiscall: the delete flags).
+-// Callees: _List_base<CCountedPointer<NUISystem::CAction> >::clear() 0x005356A0 (landed as CRetailList_CountedPointer::clear),
++// Callees: _List_base<CCountedPointer<NUISystem::CAction> >::clear() 0x005356A0,
+ //   free 0x00BFEA14 (the STLport malloc allocator's deallocate of the sentinel), operator delete 0x00BFE9BC.
+ // Label correction: catalogued as "EventList_RemoveAndCleanup"; it is the compiler-generated scalar deleting destructor
+ //   (`??_G`) of the STLport list<CCountedPointer<NUISystem::CAction> > that CHoverable keeps by pointer (Ego_r.pdb
+@@ -11,24 +11,17 @@
+ // Shape: `delete p` on a non-polymorphic class with an inline destructor makes VC7.1 emit the non-virtual `??_G`
+ //   (`QAEPAXI@Z`): STLport `~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }` (the allocator's
+ //   `if (__p != 0) free(__p)`), then the flag-tested operator delete; `mov eax,esi` returns `this`.
+-#include "fable_compiler.h"
+-extern "C" void __cdecl free(void* block);                // 0x00BFEA14
+-void __cdecl operator delete(void* block);                // 0x00BFE9BC
+-
++// Model: the shared STLport list as in the landed 0x005357E0 (clear declared only).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
+ namespace NUISystem { class CAction; }
+ 
+-struct CActionList {                                      // std::list<CCountedPointer<NUISystem::CAction> >
+-    void* _M_node;                                        // +0x00 the sentinel node (_List_base::_M_node._M_data)
+-    void clear();                                         // 0x005356A0
+-    FABLE_FORCEINLINE ~CActionList()
+-    {
+-        clear();
+-        if (_M_node != 0)
+-            free(_M_node);
+-    }
+-};
+-
+-void DeleteActionList(CActionList* list)                  // a `delete` site (as CHoverable's destructors) pulls in the ??_G
++// Fidelity: scaffolding, not retail: never called, makes the compiler emit the copy.
++namespace {
++void DeleteActionList(std::list<CCountedPointer<NUISystem::CAction> >* list)                  // a `delete` site (as CHoverable's destructors) pulls in the ??_G
+ {
+     delete list;
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/59/CAssoc_scalardeletingdestructor_00592701.cpp b/rebuild/src/compiled/00/59/CAssoc_scalardeletingdestructor_00592701.cpp
+index 3d8e8bf41dd03b6b582b589026cde0bd8b61c820..3573ac8f270fd1003e4dfbcc8b89f40ff82de898 100644
+--- a/rebuild/src/compiled/00/59/CAssoc_scalardeletingdestructor_00592701.cpp
++++ b/rebuild/src/compiled/00/59/CAssoc_scalardeletingdestructor_00592701.cpp
+@@ -1,14 +1,20 @@
++// std::pair<CCharString, CCharString>'s scalar deleting destructor -- destroy the pair, free it when bit 0 of the flags is set
++// Leaf: ??_G?$pair@VCCharString@@V1@@std@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00592701, thiscall, `ret 4`; size-optimised TU.
++// Name: the compiler's own name for the deleting destructor of the class whose destructor it calls: ~pair 0x00591F62 (both PDBs). No PDB lists this
++//   copy and no code or data of the image refers to it. Was the generated stand-in ScalarDeletingDestructor_00592701.
++// Body: compiler-generated. The helper below only makes VC7.1 emit it; it is not a retail function.
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
+ #pragma optimize("s", on)
+-// Leaf: ?ScalarDeletingDestructor_00592701@@YIPAXPAXHI@Z
+-// Name: ScalarDeletingDestructor_00592701 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   Deleting destructor; no reference found by gtable.py; class not determinable.
+-extern void __fastcall AutoTinyScalarDestructor_00591f62(void* self);
+-void* __fastcall ScalarDeletingDestructor_00592701(void* self, int, unsigned int flags)
++
++typedef std::pair<CCharString, CCharString> TStringPair;
++
++// Fidelity: scaffolding, not retail: never called, makes the compiler emit the copy.
++namespace {
++void EmitStringPairDeletingDestructor(TStringPair* p)
+ {
+-    AutoTinyScalarDestructor_00591f62(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++    delete p;
++}
++}
+diff --git a/rebuild/src/compiled/00/59/CPair_CPair_00591f62.cpp b/rebuild/src/compiled/00/59/CPair_CPair_00591f62.cpp
+index 29dc6e6156dc2b5c1e0bf6c394c5b0ef92bd0e03..a375f04e83384114e19a153884a8370c8610379c 100644
+--- a/rebuild/src/compiled/00/59/CPair_CPair_00591f62.cpp
++++ b/rebuild/src/compiled/00/59/CPair_CPair_00591f62.cpp
+@@ -1,16 +1,20 @@
+-// std::pair _Dest_val: release the second member, then tail-call the first
+-// Leaf: ?Destroy@Pair@@QAEXXZ
+-// (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
+-#pragma pack(push,1)
+-struct Part { void Release(); };
+-struct Pair {
+-    Part first;
+-    char pad[0x3];
+-    Part second;
+-    void Destroy();
+-};
+-#pragma pack(pop)
+-void Pair::Destroy() {
+-    this->second.Release();
+-    this->first.Release();
+-}
+\ No newline at end of file
++// std::pair<CCharString, CCharString>::~pair() -- destroy second, then first (tail jump)
++// Leaf: ??1?$pair@VCCharString@@V1@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00591F62, 19 bytes, thiscall; size-optimised TU.
++// Name: Ego_r.pdb and FableWin.pdb. Callers: _List_base<pair<CCharString, CCharString> >::clear 0x00593764 (its list is the one 0x00593B03 destroys) and the
++//   deleting destructor 0x00592701. Callee: CCharString::~CCharString 0x0099EAE0, twice. Was the stand-in Pair::Destroy.
++// Body: the implicit destructor of the shared std::pair. The helper below only makes VC7.1 emit it; it is not a retail function.
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#pragma optimize("s", on)
++
++typedef std::pair<CCharString, CCharString> TStringPair;
++
++// Fidelity: scaffolding, not retail: never called, makes the compiler emit the copy.
++namespace {
++void EmitStringPairDestructor(TStringPair* p)
++{
++    p->TStringPair::~TStringPair();
++}
++}
+diff --git a/rebuild/src/compiled/00/59/CRetailListCValue00591f62_clear_00593764.cpp b/rebuild/src/compiled/00/59/CRetailListCValue00591f62_clear_00593764.cpp
+index 88f5531d0441901507f404bf8f0f21abde58f1ae..bbb13d862cc6d2944e43e2af647a6bcce10c429a 100644
+--- a/rebuild/src/compiled/00/59/CRetailListCValue00591f62_clear_00593764.cpp
++++ b/rebuild/src/compiled/00/59/CRetailListCValue00591f62_clear_00593764.cpp
+@@ -1,40 +1,11 @@
+-#pragma optimize("s",on)
+-// CRetailList_CValue_00591f62::clear() -- destroy every node's CValue_00591f62 value (@ 0x00591F62), free the node, re-link the head to itself
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00593764, oracle length 49 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push edi ; mov edi,ecx ; mov eax,[edi] ; mov esi,[eax] ; cmp esi,eax ; je E ; push ebx ; L: mov ebx,esi ; mov esi,[esi] ; lea ecx,[ebx+0x8] ; call CValue_00591f62::~CValue_00591f62 ; push ebx ; call free ; cmp esi,[edi] ; pop ecx ; jne L ; pop ebx ; E: mov eax,[edi] ; mov [eax],eax ; mov edi,[edi] ; mov [edi+4],edi ; pop edi ; pop esi ; ret
+-// Retail std::list::clear for CValue_00591f62 values: walks from head->next to the head (re-read from
+-// `this` each iteration), advancing the cursor before the old node's value is destroyed
+-// (@ 0x00591F62) and the node freed (free @ 0x00BFEA14, the argument popped into ecx: a size
+-// TU), then links the head to itself. The manifest label is propagated. One of 11 bodies.
+-extern "C" void __cdecl free(void* block);
++// std::_List_base<std::pair<CCharString, CCharString> >::clear() -- destroy and free every node, relink the sentinel to itself
++// Leaf: ?clear@?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00593764, 49 bytes, thiscall; size-optimised TU. STLport 4.6 _list.c.
++// Name: bound under this spelling by the landed ~_List_base of the same list 0x00593B03. Callees: ~pair 0x00591F62 (out of line), free 0x00BFEA14.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#pragma optimize("s", on)
+ 
+-struct CValue_00591f62 {
+-    void* m_data;
+-    ~CValue_00591f62();                             // 0x00591F62
+-};
+-
+-struct CRetailList_CValue_00591f62 {
+-    struct node {
+-        node* next;                        // +0
+-        node* prev;                        // +4
+-        CValue_00591f62 value;                      // +0x8
+-    };
+-    node* head;
+-    void clear();
+-};
+-
+-void CRetailList_CValue_00591f62::clear()
+-{
+-    node* n = head->next;
+-    while (n != head) {
+-        node* victim = n;
+-        n = n->next;
+-        victim->value.~CValue_00591f62();
+-        free(victim);
+-    }
+-    head->next = head;
+-    head->prev = head;
+-}
+\ No newline at end of file
++template void std::_List_base<std::pair<CCharString, CCharString>, std::allocator<std::pair<CCharString, CCharString> > >::clear();
+diff --git a/rebuild/src/compiled/00/76/STLlistCIntelligentPointerCThing_remove_0076d7b0.cpp b/rebuild/src/compiled/00/76/STLlistCIntelligentPointerCThing_remove_0076d7b0.cpp
+index 2c0f1a6e59cc10f47f68d7bbde8072b1368e6e41..ce122b94ce89725766721f2f4b09214339d02474 100644
+--- a/rebuild/src/compiled/00/76/STLlistCIntelligentPointerCThing_remove_0076d7b0.cpp
++++ b/rebuild/src/compiled/00/76/STLlistCIntelligentPointerCThing_remove_0076d7b0.cpp
+@@ -1,13 +1,14 @@
+-// std::list<CIntelligentPointer<CThing> >::remove(const CIntelligentPointer<CThing>& value) -- erase every intelligent thing pointer that refers to the same thing as `value` (each erased element's virtual destructor runs, then its node is freed)
+-// Leaf: ?remove@?$list@V?$CIntelligentPointer@VCThing@@@@
++// std::list<CIntelligentPointer<const CThing> >::remove(const CIntelligentPointer<const CThing>& value) -- erase every intelligent thing pointer that refers to the same thing as `value` (each erased element's virtual destructor runs, then its node is freed)
++// Leaf: ?remove@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0076D7B0, 87 bytes (+ int3 padding), thiscall, `ret 4`.
+-// Identity: FableWin.pdb `?remove@?$list@V?$CIntelligentPointer@VCThing@@@@...@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z`;
+-//   callers CCreatureActionBase::AddDependentThing (call 0x0076C87D) and CTCEnemy::RemoveEnemyThing (call 0x0076CCBC). The
+-//   catalog label `remove_if<CMiniMapDisplay::CIsMarkerBoundToThing>` is propagated.
++// Identity: Ego_r.pdb and FableWin.pdb hold this instance; Ego_r.pdb types both lists of CTCEnemy as list<CIntelligentPointer<const CThing> >, and the only
++//   callers are CTCEnemy members: 0x0076C850 (call 0x0076C87D, binds this name) and RemoveEnemyThing (call 0x0076CCBC). Was named as the
++//   list<CIntelligentPointer<CThing> > instance, which is 0x0065DE8A.
++// Form: row-local STLport 4.6 text, as landed. The shared template would add an unused copy of erase(iterator) in speed code, and its home 0x006550E2 is size code.
+ // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the element's, then `value`'s), the element's virtual scalar
+ //   deleting destructor (`push 0 ; call [eax]`), free @ 0x00BFEA14 (the node).
+-// Layout: node { next +0, prev +4, CIntelligentPointer<CThing> { vptr +8, PData +0xc } }.
++// Layout: node { next +0, prev +4, CIntelligentPointer<const CThing> { vptr +8, PData +0xc } }.
+ // Shape: STLport 4.6 `remove` (`val == *first` through the __fastcall template operator== comparing GetPItem() of both,
+ //   inlined); with every register taken the end sentinel lives in the `push ecx` frame word; `_Destroy(&n->_M_data)` on a
+ //   polymorphic element is the virtual destructor call with flags 0.
+@@ -119,4 +120,4 @@ public:
+ };
+ }
+ 
+-template void std::list<CIntelligentPointer<CThing> >::remove(const CIntelligentPointer<CThing>&);
+\ No newline at end of file
++template void std::list<CIntelligentPointer<const CThing> >::remove(const CIntelligentPointer<const CThing>&);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/78/Destroyrangestd_allocatorCSpeechFrame_00787120.cpp b/rebuild/src/compiled/00/78/Destroyrangestd_allocatorCSpeechFrame_00787120.cpp
+index 2818799a68f45c0258b860c776e821f20ed9eb5d..1d3b52c17a60c26f004e3771218db76ec350fecf 100644
+--- a/rebuild/src/compiled/00/78/Destroyrangestd_allocatorCSpeechFrame_00787120.cpp
++++ b/rebuild/src/compiled/00/78/Destroyrangestd_allocatorCSpeechFrame_00787120.cpp
+@@ -1,59 +1,14 @@
+-// _Destroy_range<std::allocator<CSpeechFrame> >  @ retail 0x0047bca0
+-// Leaf: ?_Destroy_range_CSpeechFrame@@YIXPAVCSpeechFrame@@0@Z
+-//
+-// This is the MSVC7.1 std::_Destroy_range helper specialised for a 12-byte
+-// element type (CSpeechFrame) whose only non-trivial sub-object is a CCharString
+-// at offset +4.  It walks [_First,_Last) and destroys each element in place.
+-//
+-// The retail 61-byte oracle slice OVER-CAPTURES: the real function is only the
+-// leading 34 bytes (0x00-0x21, ending at the `ret` at 0x21).  After it come 14
+-// int3 alignment fillers (0x22-0x2f) and then a completely separate adjacent
+-// helper (0x30-0x3c).  Those are NOT part of this symbol, so real_len = 34 and
+-// only routine 1 is reconstructed here.
+-//
+-// Retail routine 1 disasm:
+-//   push esi; push edi            ; _First/_Last live across the dtor call -> saved
+-//   mov  edi,edx                  ; _Last  (edx)
+-//   mov  esi,ecx                  ; _First (ecx)
+-//   cmp  esi,edi; je done         ; empty range -> nothing to destroy
+-//   lea  ebx,[ebx+0x0]            ; 6-byte /O2 loop-head alignment NOP (head @ 0x10)
+-// loop:
+-//   lea  ecx,[esi+4]             ; &_First->text  (member sub-object at +4)
+-//   call CCharString::~CCharString (masked, __fastcall, ecx=this)
+-//   add  esi,0xc                 ; ++_First  (sizeof(CSpeechFrame) == 12)
+-//   cmp  esi,edi; jne loop
+-// done:
+-//   pop edi; pop esi; ret         ; ret 0 (only the two register args are used)
+-//
+-// Genuine-C++ recipe (mirrors landed _Fill_n 0x0047b630 / _Copy_backward
+-// 0x00485372):
+-//   * The `_First != _Last` pointer compare is what makes cl emit the `je`
+-//     entry guard (byte 0x8 = 74) and the `jne` back-edge (0x1d = 75), and it
+-//     enregisters _First/_Last into the callee-saved esi/edi (hence push
+-//     esi/push edi) because they must survive the out-of-line dtor call.
+-//   * CCharString::~CCharString is declared but NOT defined here, so cl lowers
+-//     the member destruction to a single relocation-masked `call` with the
+-//     sub-object address (this+4) in ecx -> exactly `lea ecx,[esi+4]; call`.
+-//   * ++_First on the 12-byte element type lowers to `add esi,0xc`.
+-
+-class CCharString { public:
+-    char* _ptr;   // +0x00 within CCharString
+-    // Out-of-line destructor -> forces a relocation-masked __fastcall call.
+-    ~CCharString();
+-};
+-
+-class CSpeechFrame { public:
+-    long         _id;    // +0x00
+-    CCharString  text;   // +0x04  (the only sub-object with a destructor)
+-    long         _data;  // +0x08   -> sizeof(CSpeechFrame) == 0x0c
+-};
+-
+-// __fastcall: _First in ecx, _Last in edx.  Only the two iterators are touched,
+-// so the epilogue is a plain `ret` (no stack cleanup).
+-void __fastcall _Destroy_range_CSpeechFrame(CSpeechFrame* _First, CSpeechFrame* _Last)
+-{
+-    // Pointer-inequality loop: destroy each element's CCharString sub-object,
+-    // then advance to the next 12-byte element.
+-    for (; _First != _Last; ++_First)
+-        _First->text.~CCharString();
+-}
+\ No newline at end of file
++// std::_Destroy<CTCSkeletalMorph::CSkeletalMorph*>(first, last) -- STLport 4.6 _construct.h: run the element destructor over the range
++// Leaf: ??$_Destroy@PAVCSkeletalMorph@CTCSkeletalMorph@@@std@@YIXPAVCSkeletalMorph@CTCSkeletalMorph@@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00787120, 34 bytes, __fastcall, plain `ret`, speed TU.
++// Identity: its only caller is vector<CTCSkeletalMorph::CSkeletalMorph>::operator= 0x007871D0 (_Destroy(__copy(...), _M_finish)), which binds this name. The element is
++//   Ego_r.pdb's 12-byte CTCSkeletalMorph::CSkeletalMorph (ID, Name, Strength): the loop destroys the CCharString at +4 and steps by 12.
++// Was the stand-in _Destroy_range_CSpeechFrame. Its byte twin 0x0047BCA0 is the CHeroLogBook::CQuestObjectiveDesc instance.
++// Form: the landed 0x0047BCA0 with the other element type.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCSKELETALMORPH_ELEMENT
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE_FASTCALL
++#include "fable_string.h"
++#include "engine/CTCSkeletalMorph.h"
++template void __fastcall std::_Destroy(CTCSkeletalMorph::CSkeletalMorph*, CTCSkeletalMorph::CSkeletalMorph*);
+diff --git a/rebuild/src/compiled/00/7a/CRetailListCountedPointer_clear_007a3910.cpp b/rebuild/src/compiled/00/7a/CRetailListCountedPointer_clear_007a3910.cpp
+index a9c00825731ddb931733cde2a9c283238a0f85c7..9d09066b177a3cb7e942e1412264d051c3a9a92f 100644
+--- a/rebuild/src/compiled/00/7a/CRetailListCountedPointer_clear_007a3910.cpp
++++ b/rebuild/src/compiled/00/7a/CRetailListCountedPointer_clear_007a3910.cpp
+@@ -1,59 +1,15 @@
+-// CRetailList_CountedPointer::clear() -- release every node's CCountedPointer (count block destroy + delete at zero), free the node, re-link the head to itself
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007A3910, oracle length 89 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,ecx ; mov eax,[ebx] ; push edi ; mov edi,[eax] ; cmp edi,eax ; je E ; push ebp ; push esi ; xor ebp,ebp ; L: mov esi,edi ; mov eax,[esi+0xc] ; cmp eax,ebp ; mov edi,[edi] ; je F ; dec dword ptr [eax] ; mov eax,[esi+0xc] ; cmp [eax],ebp ; jne F ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+0xc] ; push eax ; call operator delete ; add esp,4 ; F: push esi ; mov [esi+0x8],ebp ; mov [esi+0xc],ebp ; call free ; mov eax,[ebx] ; add esp,4 ; cmp edi,eax ; jne L ; pop esi ; pop ebp ; E: mov eax,[ebx] ; mov [eax],eax ; mov ebx,[ebx] ; mov [ebx+4],ebx ; pop ebx ; ret
+-// Retail std::list::clear for CCountedPointer values: walks from head->next to the head,
+-// remembering each node's successor, runs the inlined CCountedPointer destructor (decrement the
+-// count block; at zero call its destroy function @ slot +4 with the object in ecx and delete the
+-// block through the flag-tested operator delete @ 0x00BFE9BC; then null both fields), frees
+-// the node (free @ 0x00BFEA14) and finally links the head to itself. The head is re-read from
+-// `this` on every iteration (retail reloads [ebx]). One of 14 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
+-
+-struct SCountBlock {
+-    long m_references;                     // +0
+-    void (__fastcall* m_pfnDestroy)(void*);// +4
+-    void* m_pObject;                       // +8
+-};
+-
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    ~CCountedPointer()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-};
+-
+-struct CRetailList_CountedPointer {
+-    struct node {
+-        node* next;                        // +0
+-        node* prev;                        // +4
+-        CCountedPointer value;             // +0x8
+-    };
+-    node* head;
+-    void clear();
+-};
+-
+-void CRetailList_CountedPointer::clear()
+-{
+-    node* n = head->next;
+-    while (n != head) {
+-        node* victim = n;                  // retail advances the cursor first, then destroys the old node
+-        n = n->next;
+-        victim->value.~CCountedPointer();
+-        free(victim);
+-    }
+-    head->next = head;
+-    head->prev = head;
+-}
+\ No newline at end of file
++// std::_List_base<CCountedPointer<CTCWillLightning::CLightningBeam> >::clear() -- STLport 4.6 list clear: destroy every counted pointer, free its node, then link the header node to itself
++// Leaf: ?clear@?$_List_base@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@V?$allocator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007A3910, 89 bytes, thiscall, speed TU.
++// Identity: the landed ~CLightningBeam 0x007A0770 binds this name here for its member m_lChildren, and ~CTCWillLightning 0x007A07F0 calls it for m_lbBeams
++//   (Ego_r.pdb: both std::list<CCountedPointer<CTCWillLightning::CLightningBeam> >). Was the stand-in CRetailList_CountedPointer::clear with a local CCountedPointer.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template over the header class, as the landed 0x0073E6A0.
++#define FABLE_RETAIL_CTCWILLLIGHTNING_CLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCWillLightning.h"
++template void std::_List_base<CCountedPointer<CTCWillLightning::CLightningBeam>, std::allocator<CCountedPointer<CTCWillLightning::CLightningBeam> > >::clear();
+diff --git a/rebuild/src/compiled/00/7a/CTCWillLightning_GetTargets_007a0d90.cpp b/rebuild/src/compiled/00/7a/CTCWillLightning_GetTargets_007a0d90.cpp
+index dca59953d6049281489af0688bea458b80b07999..f79c058c37eafb5abd62097fedda08c6e1657011 100644
+--- a/rebuild/src/compiled/00/7a/CTCWillLightning_GetTargets_007a0d90.cpp
++++ b/rebuild/src/compiled/00/7a/CTCWillLightning_GetTargets_007a0d90.cpp
+@@ -26,8 +26,11 @@
+ // Shape: `float area = m_fAreaEffect;` copied first (the integer copy to the frame, 0x007A0D9E), the box from GetPos().ToC2DCoordI() (X then Y)
+ //   and (long)area; `else return false` when neither the override nor the targeted thing is alive (the one shared `xor al,al` exit);
+ //   the filters as GFFilter_Bind4 temporaries; CThing type 2 (the player creature) read through CClass::GetType; the CIntelligentPointer
+-//   member assignments through the ASSIGN opt-in (GetPItem then SetPItem); the counted pointer's ctor / dtor visible but called
+-//   (VISIBLE_CALLED_CTOR / _DTOR: retail calls the same-TU COMDATs).
++//   member assignments through the ASSIGN opt-in (GetPItem then SetPItem); the counted pointer's ctor visible but called
++//   (VISIBLE_CALLED_CTOR); its dtor is called here (0x007A1343, inline_depth(0) at the closing brace of the new-beam arm) and expanded in
++//   InitialiseBeams. ~CLightningBeam is declared only: its home is 0x007A0770.
++// Unit: InitialiseBeams 0x007A16F0 is in this file too (its row is a thin row that includes it). VC7.1 then knows what GetTargets reads and
++//   writes, as retail's code for the caller shows; auto_inline(off) keeps GetTargets a call.
+ // Layout: shared headers plus the chunk 2015 overlay (hdr/README.md): the retail CTCWillLightning class (CTCWILLLIGHTNING_CLASS), new
+ //   CThingFilter_IsTargetable / CFilter_Bind4 headers.
+ #define FABLE_RETAIL_BASE_OBJECT
+@@ -39,6 +42,7 @@
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTHING_DTOR_FORCEINLINE
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #define FABLE_RETAIL_IS_THING_ALIVE
+@@ -55,18 +59,27 @@
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_STLP_SORT_FASTCALL
+-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREABODY
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
++#define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+ #define FABLE_RETAIL_CTCMAPWHO
+ #define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+ #define FABLE_RETAIL_CTCMAPWHO_STATTYPE
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_VISIBLE_CALLED_CTOR
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_VISIBLE_CALLED_DTOR
+ #define FABLE_RETAIL_FIRE_RANGED_WEAPON
+ #define FABLE_RETAIL_CTCWILLLIGHTNING_CLASS
+ #define FABLE_RETAIL_CTCENEMY_QUERIES
+ #define FABLE_RETAIL_NCREATUREMODE_QUERIES
+ #define FABLE_RETAIL_NCREATUREMODE_LIGHTNINGABLE
+ #define FABLE_RETAIL_NTARGETING_MELEE
++#define FABLE_RETAIL_CTCWILLLIGHTNING_BEAM_DTOR_DECL
++#define FABLE_RETAIL_CTCWILLLIGHTNING_FRAMEUPDATE
++#define FABLE_RETAIL_CTCWILLLIGHTNING_BEAM_FRAMEUPDATE
++#define FABLE_RETAIL_CTCTARGETINGPLAYER
++#define FABLE_RETAIL_CTCTARGETINGPLAYER_SETASPICKUPNEWLOCKTARGET
+ #include "engine/CThing.h"
+ #include "engine/CThingCreatureBase.h"
+ #include "engine/CTCMapwho.h"
+@@ -80,6 +93,7 @@
+ #include "engine/CFilter_Bind4.h"
+ #include "engine/CTCTargetingBase.h"
+ #include "engine/CTCWillLightning.h"
++#include "engine/CTCTargetingPlayer.h"
+ #include "engine/ThingAlive.h"
+ #include "engine/GFRandom.h"
+ #include "engine/GFFloatRandom.h"
+@@ -88,7 +102,7 @@
+ #include "engine/NTargeting.h"
+ #include "engine/CThingCompare_NearestToPos.h"
+ 
+-
++#pragma auto_inline(off)
+ bool CTCWillLightning::GetTargets(std::list<CCountedPointer<CLightningBeam> >& beams, long max_beams, CThing* source,
+                                   std::list<CThing*>& targets, float damage_per_hit, float decapitation_time, float delay,
+                                   bool retarget_beams)
+@@ -175,7 +189,40 @@ bool CTCWillLightning::GetTargets(std::list<CCountedPointer<CLightningBeam> >& b
+ #pragma inline_depth()
+             targets.push_back(thing);
+             result = true;
++#pragma inline_depth(0)
+         }
++#pragma inline_depth()
+     }
+     return result;
+-}
+\ No newline at end of file
++}
++#pragma auto_inline(on)
++
++static FABLE_FORCEINLINE bool IsRightHanded(long weapon_state, bool left_hand_anim)
++{
++    switch (weapon_state) {
++    case 0: return !left_hand_anim;
++    case 1: return false;
++    case 2: return true;
++    }
++    return true;
++}
++
++void CTCWillLightning::InitialiseBeams()                               // 0x007A16F0
++{
++    std::list<CThing*> targets;
++    CThing* parent = ParentThing;
++    if (GetTargets(m_lbBeams, m_nMaxMainBeams, parent, targets, m_fDamagePerHit, m_fMainBeamDecapitationTime, 0.0f, !m_lbBeams.empty())) {
++        for (std::list<CCountedPointer<CLightningBeam> >::iterator it = m_lbBeams.begin(); it != m_lbBeams.end(); ++it) {
++            CCountedPointer<CLightningBeam> beam = *it;
++            beam->m_bMainBeam = true;
++            beam->m_bRightHand = IsRightHanded(*(long*)WeaponState, LeftHandAnim);
++            CThing* target = beam->m_tcpTarget.Get();
++            GetTargets(beam->m_lChildren, m_nMaxSubBeams, target, targets, m_fSubBeamDamagePerHit, m_fSubBeamDecapitationTime, m_fSubBeamDelay, false);
++            beam->Activate();
++        }
++        BeamsInitialised = true;
++        CTCTargetingPlayer* targeting;
++        if (ParentThing->GetType() == 2 && ParentThing->GetTC(&targeting))
++            targeting->SetAsPickUpNewLockTarget();
++    }
++}
+diff --git a/rebuild/src/compiled/00/7a/CTCWillLightning_InitialiseBeams_007a16f0.cpp b/rebuild/src/compiled/00/7a/CTCWillLightning_InitialiseBeams_007a16f0.cpp
+index 5264b7fe41d1f102ce4b933223435ec6ad30bb50..9079d7e0ba3ebfe75a9a3ca21b1ab78f45b5b2f9 100644
+--- a/rebuild/src/compiled/00/7a/CTCWillLightning_InitialiseBeams_007a16f0.cpp
++++ b/rebuild/src/compiled/00/7a/CTCWillLightning_InitialiseBeams_007a16f0.cpp
+@@ -1,175 +1,4 @@
+ // CTCWillLightning::InitialiseBeams() -- gather the main beams toward targets around the caster, then for every main beam mark it main, pick its hand, gather its sub-beams and activate it; finally flag the beams initialised and ask the caster's targeting component to pick a new lock target
+ // Leaf: ?InitialiseBeams@CTCWillLightning@@AAEXXZ
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members Count->RefCount, Destroy->DeleteFunc, Object->Data are the header CCPPointerInfo's (same offsets).
+-// Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007A16F0, length 375 bytes (plain `ret`).
+-// Callees: the CRT `malloc` / `free` import thunks @ 0x00BFEA0E / 0x00BFEA14 (the local STLport list<CThing*> head node
+-//   and its nodes), CTCWillLightning::GetTargets @ 0x007A0D90 (manifest signature: beam list, max beams, origin thing,
+-//   target list, damage, decapitation time, delay, bool), CBaseIntelligentPointer::GetPItem @ 0x00A01B50,
+-//   CTCWillLightning::CLightningBeam::Activate @ 0x007A1380, operator delete @ 0x00BFE9BC (the counted-pointer info block),
+-//   CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (inlined GetTC on interface 8),
+-//   CTCTargetingPlayer::SetAsPickUpNewLockTarget @ 0x008023A0.
+-// Layout: retail CTCWillLightning is the PDB layout less 0xC after the timer (12-byte STLport vector, 4-byte list, see
+-//   the landed Deactivate 0x007A0310 / ResumeForCutscene 0x007A0400): WeaponState +0x0C, LeftHandAnim +0x10,
+-//   m_lbBeams +0x68, BeamsInitialised +0x95, m_fDamagePerHit +0xA0, m_fSubBeamDamagePerHit +0xA4, m_nMaxMainBeams +0xB4,
+-//   m_nMaxSubBeams +0xBC, m_fMainBeamDecapitationTime +0xCC, m_fSubBeamDecapitationTime +0xD0, m_fSubBeamDelay +0xD4.
+-//   CLightningBeam (landed ctor 0x007A0630): Target +0x14, Children +0x4C, MainBeam +0x51, RightHand +0x52. CThing m_type
+-//   byte +0x10 (2 tested here), interface bitset +0x20, CVectorMap +0x44.
+-// Shape: the local target list is built by its inline ctor (malloc'd sentinel); the beam is a by-value
+-//   CCountedPointer copy (add-ref on the info block, inline release); the hand is a switch on WeaponState. GetTargets
+-//   (0x007A0D90, same TU) gets a same-TU `auto_inline(off)` stand-in that writes through the beam list and only reads
+-//   the target list: VC7.1 then keeps the target list's head word in edi/[esp+14h] and re-reads m_lbBeams after the
+-//   call, as retail. The caster pointer and the beam target are named locals (retail loads them before the other
+-//   argument loads).
+-#include <stdlib.h>
+-class CTCBase;
+-
+-#define FABLE_RETAIL_CTHING
+-#include "engine/CThing.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CTCTargetingPlayer { public:
+-    void SetAsPickUpNewLockTarget();            // 0x008023A0
+-};
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-
+-void operator delete(void* p);                  // 0x00BFE9BC
+-
+-#include "engine/CCountedPointer.h"
+-
+-template <class T> struct CRetailList {          // STLport list: the sentinel node pointer only (4 bytes; PDB 12)
+-    struct Node { Node* Next; Node* Prev; T Value; };
+-    Node* Head;
+-};
+-
+-struct CThingPtrList {                          // the local list<CThing*>
+-    struct Node { Node* Next; Node* Prev; CThing* Value; };
+-    Node* Head;
+-    CThingPtrList()
+-    {
+-        Node* node = (Node*)malloc(sizeof(Node));
+-        node->Next = node;
+-        node->Prev = node;
+-        Head = node;
+-    }
+-    ~CThingPtrList()
+-    {
+-        Node* cur = Head->Next;
+-        while (cur != Head) {
+-            Node* tmp = cur;
+-            cur = cur->Next;
+-            free(tmp);
+-        }
+-        Head->Next = Head;
+-        Head->Prev = Head;
+-        free(Head);
+-    }
+-};
+-
+-struct CLightningBeam;
+-typedef CRetailList<CCountedPointer<CLightningBeam> > CBeamList;
+-
+-struct CLightningBeam {
+-    long State;                                 // +0x00
+-    CIntelligentPointer<CThing> ParticleHandle;     // +0x04
+-    CIntelligentPointer<CThing> Home;               // +0x0c
+-    CIntelligentPointer<CThing> Target;             // +0x14
+-    float Start[3], End[3], Destination[3];     // +0x1c
+-    float DamagePerHit, Time, TimeBase;         // +0x40
+-    CBeamList Children;                         // +0x4c
+-    bool Temporary;                             // +0x50
+-    bool MainBeam;                              // +0x51
+-    bool RightHand;                             // +0x52
+-    void Activate();                            // 0x007A1380
+-};
+-
+-class CTCBase {
+-public:
+-    virtual void v00();
+-    CThing* ParentThing;                        // +0x04
+-    unsigned char _pad_0x08[0x4];
+-};
+-
+-class CTCWillLightning : public CTCBase { public:             // vtable 0x0126C724
+-    long  WeaponState;                          // +0x0c
+-    bool  LeftHandAnim;                         // +0x10
+-    unsigned char _pad_0x11[0x68 - 0x11];
+-    CBeamList m_lbBeams;                        // +0x68
+-    unsigned char _pad_0x6c[0x95 - 0x6c];
+-    bool  BeamsInitialised;                     // +0x95
+-    unsigned char _pad_0x96[0xa0 - 0x96];
+-    float m_fDamagePerHit;                      // +0xa0
+-    float m_fSubBeamDamagePerHit;               // +0xa4
+-    float m_fActivationTime;                    // +0xa8
+-    float m_fDeActivationTime;                  // +0xac
+-    long  m_nMinMainBeams;                      // +0xb0
+-    long  m_nMaxMainBeams;                      // +0xb4
+-    long  m_nMinSubBeams;                       // +0xb8
+-    long  m_nMaxSubBeams;                       // +0xbc
+-    float m_fTemporaryBeamLife;                 // +0xc0
+-    float m_fTargettingFOV;                     // +0xc4
+-    float m_fStaminaPerSecond;                  // +0xc8
+-    float m_fMainBeamDecapitationTime;          // +0xcc
+-    float m_fSubBeamDecapitationTime;           // +0xd0
+-    float m_fSubBeamDelay;                      // +0xd4
+-
+-    bool GetTargets(CBeamList* beams, long maxBeams, CThing* origin, CThingPtrList* targets,
+-                    float damagePerHit, float decapitationTime, float delay, bool subBeams);   // 0x007A0D90
+-    bool IsRightHanded() const
+-    {
+-        switch (WeaponState) {
+-        case 0:
+-            return !LeftHandAnim;
+-        case 1:
+-            return false;
+-        case 2:
+-            return true;
+-        }
+-        return true;
+-    }
+-    private:
+-    void InitialiseBeams();
+-    public:
+-};
+-
+-// Same-TU stand-in for GetTargets (0x007A0D90 sits in this TU): only its visibility matters -- VC7.1 then knows the
+-// target list's head word does not escape and keeps it in a register across the calls, as retail's compiler did.
+-#pragma auto_inline(off)
+-bool CTCWillLightning::GetTargets(CBeamList* beams, long maxBeams, CThing* origin, CThingPtrList* targets,
+-                                  float damagePerHit, float decapitationTime, float delay, bool subBeams)
+-{
+-    if (maxBeams <= 0 || origin == 0 || damagePerHit + decapitationTime + delay < 0.0f)
+-        return false;
+-    CBeamList::Node* head = beams->Head;
+-    head->Prev->Next = head;
+-    return subBeams || (targets->Head->Next != targets->Head);
+-}
+-#pragma auto_inline(on)
+-
+-void CTCWillLightning::InitialiseBeams()
+-{
+-    CThingPtrList targets;
+-    CThing* parent = ParentThing;
+-    if (GetTargets(&m_lbBeams, m_nMaxMainBeams, parent, &targets, m_fDamagePerHit,
+-                   m_fMainBeamDecapitationTime, 0.0f, m_lbBeams.Head->Next != m_lbBeams.Head)) {
+-        for (CBeamList::Node* it = m_lbBeams.Head->Next; it != m_lbBeams.Head; it = it->Next) {
+-            CCountedPointer<CLightningBeam> beam = it->Value;
+-            beam->MainBeam = true;
+-            beam->RightHand = IsRightHanded();
+-            CThing* target = beam->Target.Get();
+-            GetTargets(&beam->Children, m_nMaxSubBeams, target, &targets, m_fSubBeamDamagePerHit,
+-                       m_fSubBeamDecapitationTime, m_fSubBeamDelay, false);
+-            beam->Activate();
+-        }
+-        BeamsInitialised = true;
+-        CThing* caster = ParentThing;
+-        if (caster->GetType() == 2 && caster->HasTC(TCI_TARGETING))
+-            ((CTCTargetingPlayer*)&caster->GetTC(TCI_TARGETING))->SetAsPickUpNewLockTarget();
+-    }
+-}
+\ No newline at end of file
++// Shape: one source file with GetTargets (0x007A0D90), which this function calls; the text is in that row.
++#include "../src/compiled/00/7a/CTCWillLightning_GetTargets_007a0d90.cpp"
+diff --git a/rebuild/src/compiled/00/80/CTCTargetingPlayer_SetAsPickUpNewLockTarget_008023a0.cpp b/rebuild/src/compiled/00/80/CTCTargetingPlayer_SetAsPickUpNewLockTarget_008023a0.cpp
+index 0bca1f8acfbd41b69a9e1fe8d41fe8c4261854a7..cfdc636ee84bbe723c7ad7ff6371a1fec4035ad4 100644
+--- a/rebuild/src/compiled/00/80/CTCTargetingPlayer_SetAsPickUpNewLockTarget_008023a0.cpp
++++ b/rebuild/src/compiled/00/80/CTCTargetingPlayer_SetAsPickUpNewLockTarget_008023a0.cpp
+@@ -1,18 +1,19 @@
+-// SetAsPickUpNewLockTarget @ 008023a0
+-// Leaf: ?CTCTargetingPlayer_SetAsPickUpNewLockTarget@@YIXPAVCTCTargetingPlayer@@@Z
+-class CTCTargetingPlayer { public:
+-    char pad[0x3c];
+-    unsigned char f3c;   // +0x3c
+-    char pad2[3];        // align to +0x40
+-    unsigned int f40;    // +0x40
+-    unsigned int f44;    // +0x44
+-};
++// CTCTargetingPlayer::SetAsPickUpNewLockTarget() -- ask for a new lock target: set the flag, clear the method, note the frame.
++// Leaf: ?SetAsPickUpNewLockTarget@CTCTargetingPlayer@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008023A0, thiscall. Callee: CWorld::GetFrame 0x0049D870 (static). Caller: CTCWillLightning::InitialiseBeams 0x007A16F0.
++// Name: FableWin.pdb and the Ego_d carve. Was a free __fastcall function over a local class.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CTCTARGETINGPLAYER
++#define FABLE_RETAIL_CTCTARGETINGPLAYER_SETASTARGETNEXTTHINGINDIRECTION
++#define FABLE_RETAIL_CTCTARGETINGPLAYER_SETASPICKUPNEWLOCKTARGET
++#include "engine/CWorld.h"
++#include "engine/CTCTargetingPlayer.h"
+ 
+-class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
+-
+-void __fastcall CTCTargetingPlayer_SetAsPickUpNewLockTarget(CTCTargetingPlayer* player)
++void CTCTargetingPlayer::SetAsPickUpNewLockTarget()                    // 0x008023A0
+ {
+-    player->f3c = 1;
+-    player->f40 = 0;
+-    player->f44 = ((unsigned int)CWorld::GetFrame());
+-}
+\ No newline at end of file
++    TargetNextThing = true;
++    TargetNextThingMethod = TARGET_NEXT_NULL;
++    FrameSetAsTargetNextThing = CWorld::GetFrame();
++}
+diff --git a/rebuild/src/compiled/00/99/gapscan_sub00991e10_00991e10.cpp b/rebuild/src/compiled/00/99/gapscan_sub00991e10_00991e10.cpp
+index 4b04fb9fa3c781f0c8a28edf40214de39ceae988..dde04d3aa41dc69fbeb0e889eee89bb30346e252 100644
+--- a/rebuild/src/compiled/00/99/gapscan_sub00991e10_00991e10.cpp
++++ b/rebuild/src/compiled/00/99/gapscan_sub00991e10_00991e10.cpp
+@@ -1,4 +1,18 @@
+-// Null-guarded virtual destroy (vtable slot 0, flag arg 1).
+-// __fastcall pointer=ecx; the callee is the object's own slot 0.
+-struct Obj { virtual void Destroy(int flags); };
+-extern "C" void __fastcall DeleteIfSet(Obj* p) { if (p) p->Destroy(1); }
+\ No newline at end of file
++// CCountedPointer<CLipSyncDataBank>::DeleteData(void* data) -- the counted pointer's deleter: `delete (T*)data`, null-guarded, through the virtual destructor
++// Leaf: ?DeleteData@?$CCountedPointer@VCLipSyncDataBank@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00991E10, 11 bytes; only its address is used: Reset 0x00992220 stores it in the count block.
++// Shape: engine/CCountedPointer.h DeleteData (`delete static_cast<T*>(data)`) on a polymorphic T, as landed 0x0085A5A0.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILEASYNC_DATA
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CLIPSYNCDATABANK_CLASS
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CBankFile.h"
++#include "engine/CBankFileAsync.h"
++#include "engine/CLipSyncDataBank.h"
++
++template void FABLE_FASTCALL CCountedPointer<CLipSyncDataBank>::DeleteData(void*);
+diff --git a/rebuild/tests/00/80/CTCTargetingPlayer_SetAsPickUpNewLockTarget_008023a0_test.cpp b/rebuild/tests/00/80/CTCTargetingPlayer_SetAsPickUpNewLockTarget_008023a0_test.cpp
+index 27888959bf8680b63028d29af986e39b8f24289a..58f67f71ae0d0adf7fd7da2fdebc35e64b467098 100644
+--- a/rebuild/tests/00/80/CTCTargetingPlayer_SetAsPickUpNewLockTarget_008023a0_test.cpp
++++ b/rebuild/tests/00/80/CTCTargetingPlayer_SetAsPickUpNewLockTarget_008023a0_test.cpp
+@@ -1,29 +1,32 @@
++// Behaviour test for CTCTargetingPlayer::SetAsPickUpNewLockTarget() @ 0x008023A0: links the row's object. The flag is set, the method cleared, the frame
++// noted, and nothing else of the object changes.
+ #include <cstdio>
+-
+-class CTCTargetingPlayer { public:
+-    char pad[0x3c];
+-    unsigned char f3c;
+-    char pad2[3];
+-    unsigned int f40;
+-    unsigned int f44;
+-};
+-
+-void __fastcall CTCTargetingPlayer_SetAsPickUpNewLockTarget(CTCTargetingPlayer* player);
++#include <cstring>
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CTCTARGETINGPLAYER
++#define FABLE_RETAIL_CTCTARGETINGPLAYER_SETASTARGETNEXTTHINGINDIRECTION
++#define FABLE_RETAIL_CTCTARGETINGPLAYER_SETASPICKUPNEWLOCKTARGET
++#include "engine/CWorld.h"
++#include "engine/CTCTargetingPlayer.h"
+ 
+ // CWorld::GetFrame (0x0049D870) is static and takes no object: the stub only feeds the frame.
+-class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
+ long __fastcall CWorld::GetFrame() { return (long)0xDEADBEEF; }
+ 
+ int main()
+ {
+-    CTCTargetingPlayer obj;
+-    obj.f3c = 0;
+-    obj.f40 = 123;
+-    obj.f44 = 0;
+-    CTCTargetingPlayer_SetAsPickUpNewLockTarget(&obj);
+-    if (obj.f3c == 1 && obj.f40 == 0 && obj.f44 == 0xDEADBEEF)
++    static unsigned char object[sizeof(CTCTargetingPlayer)], before[sizeof(CTCTargetingPlayer)];
++    std::memset(object, 0x5A, sizeof object);
++    object[0x3c] = 0;
++    std::memcpy(before, object, sizeof object);
++    ((CTCTargetingPlayer*)object)->SetAsPickUpNewLockTarget();
++    unsigned char flag = object[0x3c];
++    unsigned long method = *(unsigned long*)(object + 0x40), frame = *(unsigned long*)(object + 0x44);
++    before[0x3c] = 1; std::memset(before + 0x40, 0, 4); *(unsigned long*)(before + 0x44) = 0xDEADBEEF;
++    if (flag == 1 && method == 0 && frame == 0xDEADBEEF && std::memcmp(before, object, sizeof object) == 0)
+         printf("008023a0_TEST PASS\n");
+     else
+-        printf("FAIL f3c=%d f40=%u f44=%x\n", obj.f3c, obj.f40, obj.f44);
++        printf("FAIL f3c=%d f40=%lu f44=%lx\n", flag, method, frame);
+     return 0;
+-}
+\ No newline at end of file
++}

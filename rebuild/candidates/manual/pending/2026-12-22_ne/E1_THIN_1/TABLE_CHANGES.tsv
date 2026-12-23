@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?ThemeWeights@?1??SetWeightedThemes@CEnvironment@@QAEXJJPAJPAMJ@Z@4V?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@A	013ba8ec	01229370	respell_batch E1_THIN_1: every binder of this spelling is respelt (01229370)
+delete	?no_text_entry@?4??SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@2@@Z@4V3@A	013b8c50	01229150	respell_batch E1_THIN_1: every binder of this spelling is respelt (01229150)
+delete	_$E2	0122a320	01221a00	the only row that bound this number here is a thin row of 0x00932B50 now and calls it by its number in that file; per-file numbers get no new line (respell_batch per_file)
+delete	_$E2	0122a330	01221a20	the only row that bound this number here is a thin row of 0x00932B50 now and calls it by its number in that file; per-file numbers get no new line (respell_batch per_file)
+delete	_$E2	0122a340	01221a40	the only row that bound this number here is a thin row of 0x00932B50 now and calls it by its number in that file; per-file numbers get no new line (respell_batch per_file)
+delete	_$E2	0122a350	01221a60	the only row that bound this number here is a thin row of 0x00932B50 now and calls it by its number in that file; per-file numbers get no new line (respell_batch per_file)
+delete	_$E2	0122a360	01221a80	the only row that bound this number here is a thin row of 0x00932B50 now and calls it by its number in that file; per-file numbers get no new line (respell_batch per_file)

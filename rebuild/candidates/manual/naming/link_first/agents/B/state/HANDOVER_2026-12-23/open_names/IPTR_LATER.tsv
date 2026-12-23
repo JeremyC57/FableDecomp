@@ -1,0 +1,25 @@
+# Rows left with another name for 00a01b90 (SetPItem) or 00a01c10 (~CBaseIntelligentPointer) and no other fault at 00a01b10/00a01b50; neither address is in OPEN.tsv. b90 -> ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z, c10 -> ??1CBaseIntelligentPointer@@UAE@XZ. CBIP = CBaseIntelligentPointer, CIP = CIntelligentPointer
+0043e0a0 - | c10 _ForwardTarget_00a01c10
+0043f700 - | c10 ?Dtor_00a01c10@T@@QAEXXZ
+004cb450 - | c10 ?Dtor_00a01c10@T@@QAEXXZ
+004dcd2b - | c10 ??1CIP@@QAE@XZ
+006a2900 - | c10 ?Dtor_00a01c10@T@@QAEXXZ
+006c1be0 - | c10 ??1CIP@@QAE@XZ
+006dd6c0 - | c10 ??1CMember_00a01c10@@QAE@XZ
+006e1e60 - | c10 ??1CIP@@QAE@XZ
+006e44e0 - | c10 ?Dtor_00a01c10@T@@QAEXXZ
+0073cf70 B claimed plan K_PAIRDTOR: true names of rows that shar | c10 ?Release_00a01c10@Part@@QAEXXZ
+0073dec0 B claimed plan K_PAIRDTOR: true names of rows that shar | c10 ?Release_00a01c10@Part@@QAEXXZ
+00748370 - | c10 ?Dtor_00a01c10@T@@QAEXXZ
+00782f60 - | c10 ??1CValue_00a01c10@@QAE@XZ
+00782fe0 - | c10 ??1CMember_00a01c10@@QAE@XZ
+0078df30 B claimed plan K_PAIRDTOR: true names of rows that shar | c10 ?Release_00a01c10@Part@@QAEXXZ
+007936c0 B claimed plan K_PAIRDTOR: true names of rows that shar | c10 ?Release_00a01c10@Part@@QAEXXZ
+008110a0 - | b90 ?SetPItem@CBIP@@QAEXPAX@Z
+008131b0 - | c10 ??1CValue_00a01c10@@QAE@XZ
+0084ae00 - | b90 ?SetPItem@CBIP@@QAEXPAX@Z
+0084b010 B claimed B_GETDEF_1 (plan K1_2a) | b90 ?SetPItem@CBIP@@QAEXPAX@Z
+00883180 - | b90 ?SetPItem@CBIP@@QAEXPBVCThing@@@Z
+00883230 - | c10 ??1CValue_00a01c10@@QAE@XZ
+0090190f - | c10 ??1CMember_00a01c10@@QAE@XZ
+00982320 C claimed C_CTABLES: class tables proven by A (name_ris | b90 ?SetPItem@CBIP@@QAEXPAX@Z

@@ -1,0 +1,307 @@
+diff --git a/rebuild/include/engine/CGraphicFrame.h b/rebuild/include/engine/CGraphicFrame.h
+index 0f6d98dc175a7d46d3507be5e96f087c05ed6fdf..d8dd1414308aed80d78e8be4c4752af8b757064f 100644
+--- a/rebuild/include/engine/CGraphicFrame.h
++++ b/rebuild/include/engine/CGraphicFrame.h
+@@ -297,6 +297,9 @@ public:
+         if(data) {
+             --data->ReferenceCount;
+             if(data->ReferenceCount==0) {data->~CGraphicFrameData();::operator delete(data);}
++#ifdef FABLE_RETAIL_CGRAPHICFRAME_DTOR_NULL_STORE
++            FrameData=0;
++#endif
+         }
+     }
+     FABLE_FORCEINLINE const CGraphicFrame& operator=(const CGraphicFrame& other) {
+diff --git a/rebuild/src/compiled/00/41/CGraphicFrameData_Release_0041c090.cpp b/rebuild/src/compiled/00/41/CGraphicFrameData_Release_0041c090.cpp
+index f796348edb030dfd2048f2b90aac5a1392a4b319..1c6e12d865b1f3c1c847b8e873815d2495532a86 100644
+--- a/rebuild/src/compiled/00/41/CGraphicFrameData_Release_0041c090.cpp
++++ b/rebuild/src/compiled/00/41/CGraphicFrameData_Release_0041c090.cpp
+@@ -9,42 +9,13 @@
+ // PTexture counted pointer at +8: --count on its info block, re-read, at zero the block's destroy function (+4) on the
+ // object (+8, in ecx) and operator delete on the block; Data = Info = 0), then operator delete(this) @ 0x00BFE9BC.
+ // Layout: Ego_r.pdb CGraphicFrameData (as the landed ??_G 0x0041BDF0 and CGraphicFrame::operator= 0x0041C0E0 models):
+-// ReferenceCount +0, Data +4, PTexture +8, TLX..Pitch +0x10..+0x18, bit flags +0x1a; no engine/ header.
+-// Shape: /O2; the destructor chain must be `__forceinline` so `delete this` expands in place instead of calling the
+-// out-of-line scalar deleting destructor 0x0041BDF0.
+-// Model: local -- engine/CTexture.h exists, but the generated header is data-only (pack(1), no member functions, no virtuals:
+-// the vptr and counted pointers are flattened into raw words); the inlined release needs CTexture's virtual slots, so it is
+-// local.
+-#include "fable_compiler.h"
+-void __cdecl operator delete(void* block);               // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-class CTexture;
+-class CGraphicFrameData {
+-public:
+-    unsigned long             ReferenceCount;            // +0x00
+-    void*                     Data;                      // +0x04
+-    CCountedPointer<CTexture> PTexture;                  // +0x08
+-    unsigned short            TLX;                       // +0x10
+-    unsigned short            TLY;                       // +0x12
+-    unsigned short            Width;                     // +0x14
+-    unsigned short            Height;                    // +0x16
+-    unsigned short            Pitch;                     // +0x18
+-    unsigned char             Alpha : 1;                 // +0x1a bit 0
+-    unsigned char             BooleanAlpha : 1;          // bit 1
+-    unsigned char             UsesSurface : 1;           // bit 2
+-    unsigned char             SectionOfTPage : 1;        // bit 3
+-    unsigned char             IsInitialised : 1;         // bit 4
+-    unsigned char             ScreenGraphic : 1;         // bit 5
+-    void Uninitialise();                                 // 0x009FCBA0
+-    void Release();
+-    FABLE_FORCEINLINE ~CGraphicFrameData()
+-    {
+-        if (IsInitialised)
+-            Uninitialise();
+-    }
+-};
+-void CGraphicFrameData::Release()
+-{
+-    if (--ReferenceCount == 0)
+-        delete this;
+-}
+\ No newline at end of file
++// ReferenceCount +0, Data +4, PTexture +8, TLX..Pitch +0x10..+0x18, bit flags +0x1a.
++// Shape: the shared header's inline member (engine/CGraphicFrame.h), kept out of line here as the COMDAT every unit that uses the class emits.
++#define FABLE_RETAIL_CGRAPHICFRAME
++#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
++#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
++#define FABLE_RETAIL_CGRAPHICFRAME_RELEASEDATA
++#include "engine/CGraphicFrame.h"
++#include "stlport/fable_containers.h"
++// scaffolding, not retail: this instantiation only makes the compiler emit the member
++template void std::_Destroy<CGraphicFrame>(CGraphicFrame*);
+diff --git a/rebuild/src/compiled/00/41/CGraphicFrame_UnInitialise_0041c150.cpp b/rebuild/src/compiled/00/41/CGraphicFrame_UnInitialise_0041c150.cpp
+index 22548e990b1d30a2f554b6eb212bfe978676d460..50f152344de60b27fdbc0081287d612023a36066 100644
+--- a/rebuild/src/compiled/00/41/CGraphicFrame_UnInitialise_0041c150.cpp
++++ b/rebuild/src/compiled/00/41/CGraphicFrame_UnInitialise_0041c150.cpp
+@@ -1,59 +1,14 @@
+-// CGraphicFrame::UnInitialise() -- drop this frame's reference to its shared frame data (+0): when the count reaches zero, delete the data (its inline destructor: Uninitialise when the initialised bit is set, the counted texture released) and clear the pointer
+-// Leaf: UnInitialise
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0041C150, length 94 bytes.
+-// Callees: CGraphicFrameData::Uninitialise @ 0x009FCBA0, the count block's destroy (slot +4 with the object at +8 in ecx), operator delete @ 0x00BFE9BC twice (the block,
+-// then the data). Shape: `dec dword ptr [esi] ; jne` on the shared count, the inlined destructor chain, the pointer cleared on both arms. One of three byte-identical copies.
+-#include "fable_compiler.h"
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-struct SCountBlock_0041c150 {
+-    long  m_references;                            // +0x00
+-    void (__fastcall* m_pfnDestroy)(void* object); // +0x04
+-    void* m_pObject;                               // +0x08
+-};
+-struct CCountedPointer_0041c150 {                     // 8 bytes: the object and its count block
+-    void*                 m_pObject;               // +0x00
+-    SCountBlock_0041c150*    m_pCount;                // +0x04
+-    FABLE_FORCEINLINE ~CCountedPointer_0041c150()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                operator delete(m_pCount);
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-};
+-class CGraphicFrameData { public:                   // the shared frame data: a reference count, flags, a counted texture
+-    long                    m_references;          // +0x00
+-    long                    m_4;
+-    CCountedPointer_0041c150   m_texture;             // +0x08
+-    unsigned char           _pad10[0xa];
+-    unsigned char           m_flags;               // +0x1a (bit 4 = initialised)
+-    FABLE_FORCEINLINE ~CGraphicFrameData()
+-    {
+-        if (m_flags & 0x10)
+-            Uninitialise();
+-    }
+-public:
+-    void Uninitialise();   // 0x009FCBA0
+-};
+-
+-class CGraphicFrame { public:
+-    CGraphicFrameData* m_pData;                // +0x00
+-    void UnInitialise();
+-};
+-
+-void CGraphicFrame::UnInitialise()
+-{
+-    CGraphicFrameData* data = m_pData;
+-    if (data) {
+-        if (--data->m_references == 0) {
+-            data->~CGraphicFrameData();          // the inline destructor chain (a `delete` would go through the out-of-line deleting destructor)
+-            operator delete(data);
+-        }
+-        m_pData = 0;
+-    }
+-}
+\ No newline at end of file
++// CGraphicFrame::~CGraphicFrame() -- drop this frame's reference to its frame data, destroying the data at the last reference
++// Leaf: ??1CGraphicFrame@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0041C150, 94 bytes, plain `ret`, no caller.
++// Name (descriptive, unit order): FableWin.pdb ??1CGraphicFrame@@QAE@XZ (0x01D2D2F0), directly before ?ReleaseData@CGraphicFrame@@AAEXXZ (0x01D2D310), both in the sprite unit. Retail holds two equal bodies in
++//   that unit that nothing calls, 0x0041C150 and 0x0041C700; only that order tells them apart. ?UnInitialise@CGraphicFrame@@QAEXXZ is 0x00A00B90.
++// Form: the member of the shared class; ~CGraphicFrame calls the private ReleaseData, both forced inline, so each keeps the whole release.
++#define FABLE_RETAIL_CGRAPHICFRAME
++#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
++#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
++#define FABLE_RETAIL_CGRAPHICFRAME_RELEASEDATA
++#include "engine/CGraphicFrame.h"
++#include "stlport/fable_containers.h"
++// scaffolding, not retail: this instantiation only makes the compiler emit the member
++template void std::_Destroy<CGraphicFrame>(CGraphicFrame*);
+diff --git a/rebuild/src/compiled/00/41/CGraphicFrame_UnInitialise_0041c700.cpp b/rebuild/src/compiled/00/41/CGraphicFrame_UnInitialise_0041c700.cpp
+index c22088240a327a0b4096ee1a9f02a5d04951c0c4..f362b1117932d0f7a48d32eda0dbcc9d76842f2f 100644
+--- a/rebuild/src/compiled/00/41/CGraphicFrame_UnInitialise_0041c700.cpp
++++ b/rebuild/src/compiled/00/41/CGraphicFrame_UnInitialise_0041c700.cpp
+@@ -1,51 +1,14 @@
+-// CGraphicFrame::UnInitialise() -- drop this frame's reference to its frame data, destroying the data at the last reference
+-// Leaf: ?UnInitialise@CGraphicFrame@@QAEXXZ
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe @ 0x0041C700, 94 bytes, plain `ret`; Ego_r.pdb ?UnInitialise@CGraphicFrame@@QAEXXZ.
+-// Body: data = FrameData; if (data) { if (--data->ReferenceCount == 0) destroy and free data; FrameData = 0; } -- retail
+-// inlines ~CGraphicFrameData (Uninitialise 0x009FCBA0 when IsInitialised, then the PTexture counted-pointer release)
+-// and calls operator delete 0x00BFE9BC directly, as the ??_G 0x0041BDF0 body.
+-// Layout: Ego_r.pdb CGraphicFrame (4 bytes): FrameData +0; CGraphicFrameData as modelled at 0x0041BDF0.
+-// Shape: /O2 (16-aligned entry). `delete data` compiles to a call of the out-of-line ??_G (28 bytes; retail's ??_G
+-// 0x0041BDF0 has 12 other callers), so the destructor call and ::operator delete are spelled out; the pointer is bound to
+-// a local once (re-reading FrameData gives 101 bytes).
+-#include "engine/CCountedPointer.h"
+-class CTexture;
+-class CGraphicFrameData {
+-public:
+-    unsigned long             ReferenceCount;            // +0x00
+-    void*                     Data;                      // +0x04
+-    CCountedPointer<CTexture> PTexture;                  // +0x08
+-    unsigned short            TLX;                       // +0x10
+-    unsigned short            TLY;                       // +0x12
+-    unsigned short            Width;                     // +0x14
+-    unsigned short            Height;                    // +0x16
+-    unsigned short            Pitch;                     // +0x18
+-    unsigned char             Alpha : 1;                 // +0x1a bit 0
+-    unsigned char             BooleanAlpha : 1;          // bit 1
+-    unsigned char             UsesSurface : 1;           // bit 2
+-    unsigned char             SectionOfTPage : 1;        // bit 3
+-    unsigned char             IsInitialised : 1;         // bit 4
+-    unsigned char             ScreenGraphic : 1;         // bit 5
+-    void Uninitialise();                                 // 0x009FCBA0
+-    ~CGraphicFrameData()
+-    {
+-        if (IsInitialised)
+-            Uninitialise();
+-    }
+-};
+-class CGraphicFrame {
+-public:
+-    CGraphicFrameData* FrameData;                        // +0x00
+-    void UnInitialise();
+-};
+-void CGraphicFrame::UnInitialise()
+-{
+-    CGraphicFrameData* data = FrameData;
+-    if (data)
+-    {
+-        if (--data->ReferenceCount == 0)
+-            { data->~CGraphicFrameData(); ::operator delete(data); }
+-        FrameData = 0;
+-    }
+-}
+\ No newline at end of file
++// CGraphicFrame::ReleaseData() -- drop this frame's reference to its frame data, destroying the data at the last reference
++// Leaf: ?ReleaseData@CGraphicFrame@@AAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0041C700, 94 bytes, plain `ret`, no caller.
++// Name (descriptive, unit order): FableWin.pdb ?ReleaseData@CGraphicFrame@@AAEXXZ (0x01D2D310), directly after ??1CGraphicFrame@@QAE@XZ (0x01D2D2F0), both in the sprite unit. Retail holds two equal bodies in
++//   that unit that nothing calls, 0x0041C150 and 0x0041C700; only that order tells them apart. ?UnInitialise@CGraphicFrame@@QAEXXZ is 0x00A00B90.
++// Form: the member of the shared class; ~CGraphicFrame calls the private ReleaseData, both forced inline, so each keeps the whole release.
++#define FABLE_RETAIL_CGRAPHICFRAME
++#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
++#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
++#define FABLE_RETAIL_CGRAPHICFRAME_RELEASEDATA
++#include "engine/CGraphicFrame.h"
++#include "stlport/fable_containers.h"
++// scaffolding, not retail: this instantiation only makes the compiler emit the member
++template void std::_Destroy<CGraphicFrame>(CGraphicFrame*);
+diff --git a/rebuild/src/compiled/00/41/NUISystemCSprite_GetDataFromDef_0041ac20.cpp b/rebuild/src/compiled/00/41/NUISystemCSprite_GetDataFromDef_0041ac20.cpp
+index 500e99a6dd32772fa7ca4715289526386ac9ae69..357638ceaa6b49e72a2bb8de7d91a2515ac9145e 100644
+--- a/rebuild/src/compiled/00/41/NUISystemCSprite_GetDataFromDef_0041ac20.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCSprite_GetDataFromDef_0041ac20.cpp
+@@ -96,8 +96,10 @@ class CGraphicFrame { public:                                 // intrusive point
+     CGraphicFrame() : FrameData(0) { }
+     FABLE_FORCEINLINE ~CGraphicFrame()
+     {
+-        if (FrameData)
++        if (FrameData) {
+             FrameData->DecRef();
++            FrameData = 0;
++        }
+     }
+     FABLE_FORCEINLINE CGraphicFrame& operator=(const CGraphicFrame& other)
+     {
+diff --git a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_UploadFrame_009ff220.cpp b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_UploadFrame_009ff220.cpp
+index e7dfd2b467bde4d438499edd7587fb9ec34a8817..42b8db2979cadf6843ab4a59d7837896bae1616d 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_UploadFrame_009ff220.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_UploadFrame_009ff220.cpp
+@@ -12,6 +12,7 @@
+ // again after the IsBump call, as retail reloads it). CGraphicFrame's operator= / destructor are the header's FABLE_FORCEINLINE opt-in.
+ // Leaf: ?UploadFrame@CFrameData@CGraphicInfoFrame@@QAE_N_N@Z
+ // Flags: none
++#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_NULL_STORE
+ #define FABLE_RETAIL_CGRAPHICINFOFRAME_FREE
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #define FABLE_RETAIL_CCOUNTEDPOINTER
+diff --git a/rebuild/src/compiled/00/9f/CGraphicInfo_InitialiseFramesAsSurfaceSections_009fe780.cpp b/rebuild/src/compiled/00/9f/CGraphicInfo_InitialiseFramesAsSurfaceSections_009fe780.cpp
+index 1ff516f65d09912da08a46b80575cc0aa6c8047e..7f15c9dc336add40bd1b2af46ac6b922c9b860d1 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicInfo_InitialiseFramesAsSurfaceSections_009fe780.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicInfo_InitialiseFramesAsSurfaceSections_009fe780.cpp
+@@ -1,6 +1,7 @@
+ // 009fe780 CGraphicInfo::InitialiseFramesAsSurfaceSections
+ // Leaf: ?InitialiseFramesAsSurfaceSections@CGraphicInfo@@AAEXAAVCManagedTexture@@CAAV?$CCountedPointer@VCTexture@@@@_N2@Z
+ // Flags:
++#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CGRAPHICDATABANK_SURFACECOMPOSITION
+@@ -29,4 +30,4 @@ void CGraphicInfo::InitialiseFramesAsSurfaceSections(CManagedTexture& managed_te
+         info_frame.InitialiseFrame(frame, managed_texture, mipmap_level);
+         tlx += frame_width;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CTextureManager_ReduceMipmapLevel_00a69f70.cpp b/rebuild/src/compiled/00/a6/CTextureManager_ReduceMipmapLevel_00a69f70.cpp
+index 605ded439443c45fd5d1828aeccb0279fd0e7220..a07a19745b5231da7c19a8a75e86a28139d19276 100644
+--- a/rebuild/src/compiled/00/a6/CTextureManager_ReduceMipmapLevel_00a69f70.cpp
++++ b/rebuild/src/compiled/00/a6/CTextureManager_ReduceMipmapLevel_00a69f70.cpp
+@@ -1,6 +1,7 @@
+ // 00a69f70 CTextureManager::ReduceMipmapLevel
+ // Leaf: ?ReduceMipmapLevel@CTextureManager@@QAE_NAAVCGraphicFrame@@AAVCManagedTexture@@K@Z
+ // Flags: /O2 /Oy
++#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
+ #define FABLE_RETAIL_ASSERT_DEAD_ARM
+ #include "fable_assert.h"
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
+@@ -103,4 +104,4 @@ bool CTextureManager::ReduceMipmapLevel(CGraphicFrame& frame, CManagedTexture& m
+     managed_texture.Data->SetLocked(false);
+     managed_texture = new_managed_texture;
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp
+index b50c7ad478af4c7e9685c0719bc67140dff23859..b393178da80a5a86e28517f2f6d1df4a9d3a0ad8 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp
+@@ -37,6 +37,7 @@
+ //   (2) the handle pair is copied out of the alpha / opaque table by one ternary on the pair address (0x00B2D646..0x00B2D672) and its
+ //   second member named for StartTextureUse / EndTextureUse; (3) the layer loop goes through `morph` (the reference held from the top,
+ //   kept at [esp+18h]) while the RenderToTexture call and the map store re-read surface_cache.GetCurrentMorph().
++#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+@@ -222,4 +223,4 @@ bool CEngineSurfaceCompositionManager::UpdateDiskCacheTexture(CCompositeSurfaceC
+     WriteTextureToBank(*compressed_texture, IntermediateBankFile, surface_cache.BankFileIndex, alpha);
+     scratch.EndTextureUse(compressed_handle);
+     return true;
+-}
+\ No newline at end of file
++}

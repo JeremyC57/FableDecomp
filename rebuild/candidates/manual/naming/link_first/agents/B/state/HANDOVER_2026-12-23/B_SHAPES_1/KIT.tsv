@@ -1,0 +1,26 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006e11f0	SHAPES	self	self	hand_port	?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z	006e11f0	
+00755f40	SHAPES	self	self	hand_port	?TransferIn@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@JJ@std@@@Z	00755f40	
+007640f0	SHAPES	self	self	hand_port	??$__find@PAPAVCTCShapeManager@@PAV1@@std@@YIPAPAVCTCShapeManager@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z	007640f0	
+00764bc0	SHAPES	self	self	hand_port	??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00764bc0	
+00789238	SHAPES	self	self	hand_port	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	00789238	
+00453554	SHAPES	binder	binder	hand_port	??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ	00789238	
+004a96f0	SHAPES	binder	binder	hand_port	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	00789238	
+004c9b80	SHAPES	binder	binder	hand_port	?Kill@CThing@@QAEX_N@Z	006e11f0	
+006e2640	SHAPES	binder	binder	hand_port	??0CParticleCreationParameters@CTCDParticleEmitter@@QAE@JJMABVCRightHandedSet@@@Z	006e11f0	
+006e2710	SHAPES	binder	binder	hand_port	?Reset@?$CCountedPointer@VCParticleCreationParameters@CTCDParticleEmitter@@@@QAEXPAVCParticleCreationParameters@CTCDParticleEmitter@@@Z	006e11f0	
+006f0810	SHAPES	binder	binder	hand_port	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z	00762e10,00b12ef0	
+0075b8d0	SHAPES	binder	binder	hand_port	??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z	00762e10	
+007624e0	SHAPES	binder	binder	hand_port	?GetInstantiationFromEnum@CTCShapeManager@@QAE?AV?$CCountedPointer@VCShape@NShape@@@@W4EShape@NShape@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	00762e10	
+00762580	SHAPES	binder	binder	hand_port	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z	00762e10	
+00764d10	SHAPES	binder	binder	hand_port	?erase@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@PAV3@@Z	00762e10	
+00765210	SHAPES	binder	binder	hand_port	?_M_insert_overflow@?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@IAEXPAPAVCTCShapeManager@@ABQAV3@ABU__true_type@2@I_N@Z	00762090	
+0082f0d0	SHAPES	binder	binder	hand_port	?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@AB_K@Z	0082fb90	
+0082f930	SHAPES	binder	binder	hand_port	?insert_unique@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@2@U32@ABU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@2@@Z	0082fb90	
+008e3240	SHAPES	binder	binder	hand_port	??$GetSubDef@VCThunderBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThunderBattleDef@@@@@Z	0096c2e0	
+0099eae0	SHAPES	binder	binder	hand_port	??1CCharString@@QAE@XZ	006e11f0	
+0099ebf0	SHAPES	binder	binder	hand_port	??0CCharString@@QAE@PBDJ@Z	006e11f0	
+0125fedc	SHAPES	binder	binder	hand_port	__real@3f666666	006e11f0	
+01380104	SHAPES	binder	binder	hand_port	?g_IdentityRHSet@@3VCRightHandedSet@@B	006e11f0	
+013b8a1c	SHAPES	binder	binder	hand_port	?PCurrentThingManager@CThing@@0PAVCThingManager@@A	006e11f0	
+013bad80	SHAPES	binder	binder	hand_port	?RegisteredInstantiations@CTCShapeManager@@0V?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@A	00762090,00762110	

@@ -1,0 +1,2 @@
+address	from	to	rule
+00414e30	NODUPLICATES	ANY	inline member in a class header (engine/CStringParser.h); released by account A, on the list of homes that may change

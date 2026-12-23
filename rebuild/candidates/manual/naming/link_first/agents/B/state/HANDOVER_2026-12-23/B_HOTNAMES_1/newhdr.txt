@@ -1,0 +1,4 @@
+rebuild/include/engine/CVertexStreamConverter.h
+rebuild/include/engine/N3DPrimitive_CVertexShaderInputAnimated.h
+rebuild/include/engine/N3DPrimitive_CVertexShaderInputStatic.h
+rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h

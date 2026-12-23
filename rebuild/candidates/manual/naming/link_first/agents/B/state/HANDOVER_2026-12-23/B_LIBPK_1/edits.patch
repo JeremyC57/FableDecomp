@@ -1,0 +1,1987 @@
+diff --git a/rebuild/include/libpk/CAllocateVisitor.h b/rebuild/include/libpk/CAllocateVisitor.h
+index 4a83c8e881..d445d1cc90 100644
+--- a/rebuild/include/libpk/CAllocateVisitor.h
++++ b/rebuild/include/libpk/CAllocateVisitor.h
+@@ -12,6 +12,8 @@ struct CVtable_012b465c {
+ struct CAllocateVisitor : public CVtable_012b465c {              // 8 bytes
+     CResourceWorld* m_pWorld;                                    // +0x04
+     CAllocateVisitor(CResourceWorld* world);                     // 0x00C36270
+-    virtual void Visit(void* owner);
++    virtual void Visit(void* owner);                             // 0x00C36260
++    virtual ~CAllocateVisitor();                                 // 0x00C36690, deleting destructor 0x00C366A0. The bytes also fit an implicit destructor; a
++                                                                 // class without a PDB type record gets the written-out one.
+ };
+ #endif // FABLE_LIBPK_CALLOCATEVISITOR_H
+diff --git a/rebuild/include/libpk/CSoundEmitter.h b/rebuild/include/libpk/CSoundEmitter.h
+new file mode 100644
+index 0000000000..4ff9cf2c89
+--- /dev/null
++++ b/rebuild/include/libpk/CSoundEmitter.h
+@@ -0,0 +1,65 @@
++// libpk sound emitter (vtable 0x012B5370, constructor 0x00C37C90, destructor 0x00C37DA0) and the visitor it walks its source with.
++// Identity (descriptive; libpk has no PDB or RTTI, and the GameCODA SDK does not name these classes): CSoundEmitter and its slot
++// names are the landed spellings (0x00C37A00, 0x00C37A10, 0x00C37A30, 0x00C37A40, 0x00C37AD0); the abstract visitor has the name of its
++// landed deleting destructor 0x00C2CD70; CCreateEntryVisitor says what its slot 0 does.
++#ifndef FABLE_LIBPK_CSOUNDEMITTER_H
++#define FABLE_LIBPK_CSOUNDEMITTER_H
++#include "libpk/PKCTRList.h"
++#include "libpk/CAllocateVisitor.h"                        // CVtable_012b465c, the abstract item visitor
++
++class CSoundEmitter;
++class CInstanceRegistry;
++
++class CCreateEntryVisitor : public CVtable_012b465c {       // vtable 0x012B528C
++public:
++    CCreateEntryVisitor(CSoundEmitter* emitter);            // 0x00C37BD0
++    virtual void Visit(void* item);                         // 0x00C379F0
++    virtual ~CCreateEntryVisitor();                         // 0x00C37F10, deleting destructor 0x00C37F20. Not the base's destructor: retail has the
++                                                            // same 7 bytes four times (0x00C2CD20 0x00C2CD40 0x00C36690 0x00C37F10), one for each visitor class
++    CSoundEmitter* m_pEmitter;                              // +0x04
++};
++
++// The source's item list. PKCTRList<T> is abstract; a member needs the concrete list with its four comparators.
++class CEmitterSourceItems : public PKCTRList<void> {
++public:
++    virtual int IsEqual(const void* a, const void* b) const;
++    virtual int IsLess(const void* a, const void* b) const;
++    virtual int IsKeyEqual(const void* key, const void* item) const;
++    virtual int IsKeyLess(const void* key, const void* item) const;
++};
++
++struct CEmitterSource {                                     // the object the emitter plays (+0x08 of the emitter)
++    unsigned char _00[8];
++    CEmitterSourceItems m_items;                            // +0x08 (only slot 10, ForEach, is proven here)
++};
++
++struct SEmitterSourceItem {                                 // an item of the visitor of 0x00C2BAB0 (only its source is read)
++    void* _00;
++    CEmitterSource* m_pSource;                              // +0x04
++};
++
++struct SEmitterPosition {
++    float x, y, z, w;
++};
++
++class CSoundEmitter {
++public:
++    virtual void* v00();
++    virtual void ReleaseA(long handle);                     // 0x00C37A00
++    virtual void SetScalar(long handle, float value);       // 0x00C37A10
++    virtual void v03(long handle, long value);
++    virtual void ReleaseB(long handle);                     // 0x00C37A30
++    virtual void SetPosition(long handle, const SEmitterPosition& position);    // 0x00C37A40
++    void SyncVoice3D();                                     // 0x00C37AD0
++    void CreateEntry(void* item);                           // 0x00C37990
++    void CreateEntriesForSource();                          // 0x00C37C40
++
++    CInstanceRegistry* m_pOwner;                            // +0x04
++    CEmitterSource* m_pSource;                              // +0x08
++    long m_handle;                                          // +0x0c
++    float m_scalar;                                         // +0x10
++    SEmitterPosition m_position;                            // +0x14
++    bool m_positionDirty;                                   // +0x24
++    // +0x28 the entry list, +0x58, +0x5c the parameter flags: see 0x00C37C90
++};
++#endif
+diff --git a/rebuild/include/libpk/PKCWideString.h b/rebuild/include/libpk/PKCWideString.h
+new file mode 100644
+index 0000000000..a71d00333a
+--- /dev/null
++++ b/rebuild/include/libpk/PKCWideString.h
+@@ -0,0 +1,15 @@
++#ifndef FABLE_LIBPK_PKCWIDESTRING_H
++#define FABLE_LIBPK_PKCWIDESTRING_H
++// libpk's wide string over an owned character array. Identity (descriptive; libpk has no PDB or RTTI and the GameCODA SDK does not name
++// the class): the spelling of the landed assignment from text, 0x00C16970; Assign writes its text through the array whose trace strings
++// name libpk\PKCAutoDeleteArray.h. No destructor is declared here: 0x00C169A0 is the array's.
++class PKCWideString {
++public:
++    unsigned short* m_pData;                                // +0x00 the array: characters
++    unsigned long m_count;                                  // +0x04 and length + 1
++    void Assign(const unsigned short* text);                // 0x00C16820
++    const unsigned short* GetText() const;                  // 0x00C16800
++    PKCWideString& operator=(const PKCWideString& other);   // 0x00C16950
++    PKCWideString& operator=(const unsigned short* text);   // 0x00C16970
++};
++#endif
+diff --git a/rebuild/src/compiled/00/c1/CAutoDeletePointer_GetChecked_00c17740.cpp b/rebuild/src/compiled/00/c1/CAutoDeletePointer_GetChecked_00c17740.cpp
+index acb716218a..c87409985a 100644
+--- a/rebuild/src/compiled/00/c1/CAutoDeletePointer_GetChecked_00c17740.cpp
++++ b/rebuild/src/compiled/00/c1/CAutoDeletePointer_GetChecked_00c17740.cpp
+@@ -1,40 +1,13 @@
+-// CAutoDeletePointer::GetChecked() -- libpk's PKCAutoDelete.h accessor: an empty wrapper logs `PKCAutoDelete.h(32) : Should have checked first...` through a stack log line (shared buffer, optional sink) and raises the trace temporary; returns the held pointer either way
+-// Leaf: GetChecked
++// PKCAutoDelete<CBankData>::GetChecked() -- libpk's owner of one heap object: report an empty owner ("Should have checked first..."), return the object
++// Leaf: ?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C17740, 186 bytes (+ int3 padding), __fastcall `ret`, EH-framed.
+-// Identity: a second instantiation of the landed CAutoDeletePointer::GetChecked @ 0x00C09920 (byte-identical body,
+-//   its own handler 0x01211EA8): `d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoDelete.h` line 32. Callees: the log line's
+-//   chained `__fastcall` appenders @ 0x00C0DEC0 (text) / 0x00C0DF00 (number), its destructor @ 0x00C0BA40, the
+-//   trace temporary @ 0x00C16750; globals: the shared buffer @ 0x0139C900, the sink @ 0x0143BB2C.
+-// Shape: the log line lives in its own block (state 0 -> -1 before the trace temporary, which lands on a dead frame
+-//   byte); `mov eax,fs:[0]` heads the frame set-up (VC7.1's order for this shape).
+-// Label correction: the catalog's `NScript_MurderTwist_CheckCondition` is propagated (no script code here).
+-class CString { public:
+-    char* m_pBuffer;
+-    CString(char* buffer) : m_pBuffer(buffer) { }
+-    CString& __fastcall operator<<(const char* text); // 0x00C0DEC0
+-    CString& __fastcall operator<<(long value);       // 0x00C0DF00
+-    ~CString();                                       // 0x00C0BA40
+-};
+-struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
+-extern char* _afxPchNil;                               // 0x0139C900
+-extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
+-
+-struct CAutoDeletePointer {
+-    void* m_pObject;
+-    void* GetChecked();
+-};
+-
+-void* CAutoDeletePointer::GetChecked()
+-{
+-    if (m_pObject == 0) {
+-        {
+-            CString s(_afxPchNil);
+-            s << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 32 << ") : " << "Should have checked first..." << "\n";
+-            if (g_pfnErrorReport)
+-                g_pfnErrorReport(s.m_pBuffer);
+-        }
+-        CDebugBreak();
+-    }
+-    return m_pObject;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C17740, 186 bytes (+ int3 padding), thiscall, plain `ret`, EH frame (handler 0x01211EA8).
++// Identity (descriptive; libpk is in no PDB and has no RTTI): the trace string names libpk\PKCAutoDelete.h line 32, and libpk names a class after its file. Both
++//   callers, 0x00C17400 and 0x00C17940, own a CBankData. 0x00C09920 has the same body for another type.
++// Body: the shared libpk/PKCAutoDelete.h.
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#include "libpk/PKCAutoDelete.h"
++struct CBankData;
++template CBankData* PKCAutoDelete<CBankData>::GetChecked();
+diff --git a/rebuild/src/compiled/00/c1/CIntelligentPointerCThingCreatureBase_operator_00c16950.cpp b/rebuild/src/compiled/00/c1/CIntelligentPointerCThingCreatureBase_operator_00c16950.cpp
+index a92b0779fa..8b36d6befb 100644
+--- a/rebuild/src/compiled/00/c1/CIntelligentPointerCThingCreatureBase_operator_00c16950.cpp
++++ b/rebuild/src/compiled/00/c1/CIntelligentPointerCThingCreatureBase_operator_00c16950.cpp
+@@ -1,20 +1,10 @@
+-// CIntelligentPointer<CThingCreatureBase>::operator=  @ 0x00c16950
+-class CThingCreatureBase;
++// PKCWideString::operator=(const PKCWideString& other) -- libpk wide string: assign the other string's text, return *this
++// Leaf: ??4PKCWideString@@QAEAAV0@ABV0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C16950, thiscall `ret 4`. Callees: GetText 0x00C16800, Assign 0x00C16820. Descriptive (libpk, no PDB).
++#include "libpk/PKCWideString.h"
+ 
+-class CIntelligentPointer
++PKCWideString& PKCWideString::operator=(const PKCWideString& other)
+ {
+-public:
+-    void* m_ptr;
+-    // 0x00c16800 : thiscall on the source pointer, returns a CThingCreatureBase* in eax
+-    CThingCreatureBase* GetTarget_00c16800();
+-    // 0x00c16820 : thiscall on the destination pointer, takes the resolved target
+-    void SetTarget(CThingCreatureBase*);
+-
+-    CIntelligentPointer* operator=(CIntelligentPointer& rhs);
+-};
+-
+-CIntelligentPointer* CIntelligentPointer::operator=(CIntelligentPointer& rhs)
+-{
+-    this->SetTarget(rhs.GetTarget_00c16800());
+-    return this;
+-}
+\ No newline at end of file
++    Assign(other.GetText());
++    return *this;
++}
+diff --git a/rebuild/src/compiled/00/c1/global_ReadMetadataBank_00c17400.cpp b/rebuild/src/compiled/00/c1/global_ReadMetadataBank_00c17400.cpp
+index 22b4da1080..7cbe2eae47 100644
+--- a/rebuild/src/compiled/00/c1/global_ReadMetadataBank_00c17400.cpp
++++ b/rebuild/src/compiled/00/c1/global_ReadMetadataBank_00c17400.cpp
+@@ -18,6 +18,7 @@
+ #define FABLE_RETAIL_CSTRING_ALLOCCOPY
+ #include "libpk/CBankProcessor.h"
+ #include "libpk/PKCAutoFile.h"
++#include "libpk/PKCAutoDelete.h"
+ // Complete genuine deferred-loader context00c16f00. Its original source scope
+ // is unavailable; logical four-argument static ABI is proved at the call site.
+ // This context body remains unmatched under the parent GS compilation policy.
+@@ -119,27 +120,10 @@ static void __stdcall ProcessBankEntry(const SBankRequest* settings,void* file,C
+  ReadBankData(file,&data,settings->Chunk,log);
+  if(log->IsOk())RunBankProcessor(bank,&data,log,settings);
+ }
+-// Genuine complete nativeC17400metadata path. No made-up ABI forwarding body.
+-CBankDataOwner::~CBankDataOwner(){if(Pointer){delete Pointer;Pointer=0;}}
+-// PKCAutoDelete.h's checked accessor 0x00C17740 (the landed self row's body, on engine/CString.h): defined in this TU like retail's
+-// object, so VC7.1 sees it does not touch Pointer and keeps the owned pointer in edi across the call (0x00C17400 `mov ecx,edi`).
+-__declspec(noinline) CBankData* CBankDataOwner::GetChecked()
+-{
+-    if (Pointer == 0) {
+-        {
+-            CString s;
+-            s << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 32L << ") : " << "Should have checked first..." << "\n";
+-            if (g_pfnAssertHook)
+-                g_pfnAssertHook(s.m_pchData);
+-        }
+-        CDebugBreak();
+-    }
+-    return Pointer;
+-}
+ static void __stdcall ReadMetadataBank(CLoadLog* log,void* file,CScriptHost* bank,const SBankRequest* settings)
+ {
+- CBankDataOwner data(PKSerialiseLoad<CBankData>(static_cast<IRemoteSource*>(file)));
+- if(!data.Pointer){log->AddError()<<"Could not load from file";return;}
++ PKCAutoDelete<CBankData> data(PKSerialiseLoad<CBankData>(static_cast<IRemoteSource*>(file)));
++ if(data.IsNull()){log->AddError()<<"Could not load from file";return;}
+  CBankData* checked=data.GetChecked();   // named: retail calls GetChecked before it pushes the log (0x00C17400)
+  RunBankProcessor(bank,checked,log,settings);
+ }
+diff --git a/rebuild/src/compiled/00/c2/CInstanceManager_Assign_00c2d5e0.cpp b/rebuild/src/compiled/00/c2/CInstanceManager_Assign_00c2d5e0.cpp
+index 9a35b56101..f4dc17f3a2 100644
+--- a/rebuild/src/compiled/00/c2/CInstanceManager_Assign_00c2d5e0.cpp
++++ b/rebuild/src/compiled/00/c2/CInstanceManager_Assign_00c2d5e0.cpp
+@@ -34,14 +34,11 @@ struct CDebugBreak {                            // empty temporary whose constru
+     CDebugBreak();                              // 0x00C16750
+ };
+ 
+-struct CName {                                  // 8 bytes with its own assignment
+-    unsigned char _body[8];
+-    CName& operator=(const CName& other);       // 0x00C16950
+-};
++#include "libpk/PKCWideString.h"                // operator= 0x00C16950
+ 
+ struct SThemeRequest {                          // 0x1c bytes
+     long m_0;
+-    CName m_name;                               // +4
++    PKCWideString m_name;                             // +4
+     long m_c;
+     long m_10;
+     long m_14;
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenCallback00c2bab0_Invoke_00c2bab0.cpp b/rebuild/src/compiled/00/c2/CUnprovenCallback00c2bab0_Invoke_00c2bab0.cpp
+index f042cda47f..b94d414a05 100644
+--- a/rebuild/src/compiled/00/c2/CUnprovenCallback00c2bab0_Invoke_00c2bab0.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenCallback00c2bab0_Invoke_00c2bab0.cpp
+@@ -1,29 +1,22 @@
+-// CEmitterCreateEntryVisitor::Invoke(void* item) -- when the host's key field (+0x08) matches the held key's (+4), run host->CreateEntry(key)
++// CEmitterCreateEntryVisitor::Invoke(void* item) -- when the emitter's source (+0x08) is the held item's source (+4), run emitter->CreateEntry(item)
+ // Leaf: ?Invoke@CEmitterCreateEntryVisitor@@UAEXPAX@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00c2bab0, 27 bytes, thiscall, `ret 4` (or a tail jump).
+-// Identity (descriptive): slot 0 of the two-entry non-RTTI vtable 0x012B44B8 (slot 1 0x00C2BF40); it tail-calls the landed CEntryHost_00c37990::CreateEntry(void*) 0x00C37990 (which names 0x00C2BAB0 as one of its forwarders). libpk: no PDB, no RTTI; the callback class and its slot are named descriptively, the
+-//   host and its operation keep the landed names.
+-// Callees: CEntryHost_00c37990::CreateEntry(void*) 0x00C37990 (thiscall; reached by a tail jump with the key written over the argument slot).
+-// Shape (family L126): the held key is loaded first, the two key fields compared, then the call in tail position.
+-struct CEmitterEntryKey {                 // the held key (only its key field is read)
+-    void* _00;
+-    long m_key;                                 // +0x04
+-};
+-struct CEntryHost_00c37990 {
+-    unsigned char _pad[0x08];
+-    long m_key;                                 // +0x08
+-    void CreateEntry(void* key);                    // 0x00C37990
+-};
++// Identity (descriptive): slot 0 of the two-entry non-RTTI vtable 0x012B44B8 (slot 1 0x00C2BF40); it tail-calls CSoundEmitter::CreateEntry(void*) 0x00C37990; +0x08 of the emitter is the source it plays. libpk: no PDB, no RTTI; the callback class and its slot are named descriptively, the
++//   emitter is that of libpk/CSoundEmitter.h.
++// Callees: CSoundEmitter::CreateEntry(void*) 0x00C37990 (thiscall; reached by a tail jump with the held item written over the argument slot).
++// Shape (family L126): the held item is loaded first, the two sources compared, then the call in tail position.
++#include "libpk/CSoundEmitter.h"
++
+ class CEmitterCreateEntryVisitor {                 // vtable 0x012B44B8: { Invoke, scalar deleting destructor }
+ public:
+-    virtual void Invoke(void* item);
++    virtual void Invoke(void* emitter);
+     virtual ~CEmitterCreateEntryVisitor();
+-    CEmitterEntryKey* m_key;              // +0x04
++    SEmitterSourceItem* m_pItem;              // +0x04
+ };
+-void CEmitterCreateEntryVisitor::Invoke(void* item)
++void CEmitterCreateEntryVisitor::Invoke(void* object)
+ {
+-    CEntryHost_00c37990* host = static_cast<CEntryHost_00c37990*>(item);
+-    CEmitterEntryKey* key = m_key;
+-    if (host->m_key == key->m_key)
+-        host->CreateEntry(key);
+-}
+\ No newline at end of file
++    CSoundEmitter* emitter = static_cast<CSoundEmitter*>(object);
++    SEmitterSourceItem* item = m_pItem;
++    if (emitter->m_pSource == item->m_pSource)
++        emitter->CreateEntry(item);
++}
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenRecordList00c2f7d0_Transfer_00c2f7d0.cpp b/rebuild/src/compiled/00/c2/CUnprovenRecordList00c2f7d0_Transfer_00c2f7d0.cpp
+index 41fd446bf4..ed674c6073 100644
+--- a/rebuild/src/compiled/00/c2/CUnprovenRecordList00c2f7d0_Transfer_00c2f7d0.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenRecordList00c2f7d0_Transfer_00c2f7d0.cpp
+@@ -1,40 +1,43 @@
+-// CUnprovenRecordList_00c2f7d0::Transfer(PKSerialiseCParser* archive) -- Load owned records or transfer the existing collection through its visitor.
+-// Leaf: ?Transfer@CUnprovenRecordList_00c2f7d0@@QAE_NPAVPKSerialiseCParser@@@Z
++// CBankRecordList<SSampleHeader>::Transfer(PKSerialiseCParser*) -- libpk: read the sample records of a bank into the list, or send the list's records through a visitor
++// Leaf: ?Transfer@?$CBankRecordList@USSampleHeader@@@@QAE_NPAVPKSerialiseCParser@@@Z
+ // Flags: /EHsc
+-// Identity: own CBankData caller00c2ee80 uses three corresponding collections; record ctor00c3b930/dtor00c3b840/Transfer00C3B850, actual PKCAutoDelete Release00c2f070 and visitor ctor00c2ee20. Descriptive record/collection names.
+-// Layout: no active shared headers. Own record allocation32; pointer guard4, abstract visitor base4 plus Archive4/Failures8. Collection uses observed virtual slots5 Clear/9 Add/10 ForEach/14 Reserve/15 Count only; unknown class/base size not claimed. PKSerialiseCParser name from existing helper bindings/assertions.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2F7D0, 410 bytes, thiscall, `ret 4`, EH-framed.
++// Identity (descriptive; libpk is in no PDB and has no RTTI): the landed spelling of libpk/CBankProcessor.h; CBankData::Transfer 0x00C2EE80 calls the three lists one
++//   after the other. Record SSampleHeader, 0x20 bytes: constructor 0x00C3B930, destructor 0x00C3B840, Serialise 0x00C3B850.
++// Callees: IsReading 0x00C31960, TransferSize 0x00C31B50, PKCAutoDelete<SSampleHeader>::Release 0x00C2F070, the visitor's constructor 0x00C2EE20.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+ #include <new>
+-class PKSerialiseCParser{public:void* Reader;void* Writer;bool IsReading();bool TransferSize(unsigned long*);};
+-class CUnprovenTransferRecord_00C3B850{public:unsigned char Unmodeled[32];CUnprovenTransferRecord_00C3B850();~CUnprovenTransferRecord_00C3B850();bool Transfer_00C3B850(PKSerialiseCParser*);};
+-template<class T>class PKCAutoDelete{public:T* m_pObject;explicit PKCAutoDelete(T* p):m_pObject(p){}~PKCAutoDelete(){if(m_pObject){delete m_pObject;m_pObject=0;}}T* Release();};
+-
+-#ifndef _MSC_VER
+-#define __declspec(x)
+-#endif
+-// Visible Release body retains the original PKCAutoDelete.h(42) diagnostic and ownership clear.
+-#ifndef _MSC_VER
+-#define __fastcall
+-#endif
+-extern char* _afxPchNil;typedef void(__fastcall* AssertHook)(const char*);extern AssertHook g_pfnAssertHook;
+-class CString{public:char* m_pchData;CString():m_pchData(_afxPchNil){}~CString();CString& __fastcall operator<<(const char*);CString& __fastcall operator<<(long);};struct CDebugBreak{CDebugBreak();};
+-template<> __declspec(noinline) CUnprovenTransferRecord_00C3B850* PKCAutoDelete<CUnprovenTransferRecord_00C3B850>::Release(){if(!m_pObject){{CString text;text << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << (long)42 << ") : " << "Shouls have checked first..." << "\n";if(g_pfnAssertHook)g_pfnAssertHook(text.m_pchData);}CDebugBreak();}CUnprovenTransferRecord_00C3B850* p=m_pObject;m_pObject=0;return p;}
+-class CUnprovenTransferVisitorBase_00C2ED90{public:virtual void Visit(CUnprovenTransferRecord_00C3B850*)=0;virtual ~CUnprovenTransferVisitorBase_00C2ED90(){}};class CUnprovenTransferVisitor_00C2ED90:public CUnprovenTransferVisitorBase_00C2ED90{public:virtual void Visit(CUnprovenTransferRecord_00C3B850*);PKSerialiseCParser* Archive;unsigned long Failures;CUnprovenTransferVisitor_00C2ED90(PKSerialiseCParser*);};
+-class CUnprovenRecordList_00c2f7d0{public:
+-virtual void UnusedSlot0(){}
+-virtual void UnusedSlot1(){}
+-virtual void UnusedSlot2(){}
+-virtual void UnusedSlot3(){}
+-virtual void UnusedSlot4(){}
+-virtual void Clear()=0;
+-virtual void UnusedSlot6(){}
+-virtual void UnusedSlot7(){}
+-virtual void UnusedSlot8(){}
+-virtual void Add(CUnprovenTransferRecord_00C3B850*)=0;
+-virtual void ForEach(CUnprovenTransferVisitorBase_00C2ED90*)=0;
+-virtual void UnusedSlot11(){}
+-virtual void UnusedSlot12(){}
+-virtual void UnusedSlot13(){}
+-virtual void Reserve(unsigned long)=0;
+-virtual unsigned long Count()=0;
+-bool Transfer(PKSerialiseCParser*);};
+-bool CUnprovenRecordList_00c2f7d0::Transfer(PKSerialiseCParser* archive){if(archive->IsReading()){unsigned long count;if(!archive->TransferSize(&count))return false;Clear();Reserve(count);while(count){PKCAutoDelete<CUnprovenTransferRecord_00C3B850> item(new CUnprovenTransferRecord_00C3B850);if(!item.m_pObject->Transfer_00C3B850(archive))return false;Add(item.Release());--count;}return true;}else{unsigned long count=Count();if(!archive->TransferSize(&count))return false;CUnprovenTransferVisitor_00C2ED90 visitor(archive);ForEach(&visitor);return visitor.Failures==0;}}
+\ No newline at end of file
++#include "libpk/CBankProcessor.h"
++#include "libpk/PKCAutoDelete.h"
++class CUnprovenTransferVisitorBase_00C2ED90 { public: virtual void Visit(SSampleHeader*) = 0; virtual ~CUnprovenTransferVisitorBase_00C2ED90() { } };
++class CUnprovenTransferVisitor_00C2ED90 : public CUnprovenTransferVisitorBase_00C2ED90 { public: virtual void Visit(SSampleHeader*); PKSerialiseCParser* Archive; unsigned long Failures; CUnprovenTransferVisitor_00C2ED90(PKSerialiseCParser*); };
++template<> bool CBankRecordList<SSampleHeader>::Transfer(PKSerialiseCParser* archive)
++{
++    if (archive->IsReading()) {
++        unsigned long count;
++        if (!archive->TransferSize(&count))
++            return false;
++        MorphToArray();
++        Reserve(count);
++        while (count) {
++            PKCAutoDelete<SSampleHeader> item(new SSampleHeader);
++            if (!item->Serialise(*archive))
++                return false;
++            Add(item.Release());
++            --count;
++        }
++        return true;
++    } else {
++        unsigned long count = GetCount();
++        if (!archive->TransferSize(&count))
++            return false;
++        CUnprovenTransferVisitor_00C2ED90 visitor(archive);
++        ForEach(&visitor);
++        return visitor.Failures == 0;
++    }
++}
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenRecordList00c2fa20_Transfer_00c2fa20.cpp b/rebuild/src/compiled/00/c2/CUnprovenRecordList00c2fa20_Transfer_00c2fa20.cpp
+index 4524efe757..4f59a18f79 100644
+--- a/rebuild/src/compiled/00/c2/CUnprovenRecordList00c2fa20_Transfer_00c2fa20.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenRecordList00c2fa20_Transfer_00c2fa20.cpp
+@@ -1,40 +1,43 @@
+-// CUnprovenRecordList_00c2fa20::Transfer(PKSerialiseCParser* archive) -- Load owned records or transfer the existing collection through its visitor.
+-// Leaf: ?Transfer@CUnprovenRecordList_00c2fa20@@QAE_NPAVPKSerialiseCParser@@@Z
++// CBankRecordList<SDriverRecord>::Transfer(PKSerialiseCParser*) -- libpk: read the driver records of a bank into the list, or send the list's records through a visitor
++// Leaf: ?Transfer@?$CBankRecordList@USDriverRecord@@@@QAE_NPAVPKSerialiseCParser@@@Z
+ // Flags: /EHsc
+-// Identity: own CBankData caller00c2ee80 uses three corresponding collections; record ctor00c3baf0/dtor00c3b960/Transfer00C3B970, actual PKCAutoDelete Release00c2f190 and visitor ctor00c2ee40. Descriptive record/collection names.
+-// Layout: no active shared headers. Own record allocation48; pointer guard4, abstract visitor base4 plus Archive4/Failures8. Collection uses observed virtual slots5 Clear/9 Add/10 ForEach/14 Reserve/15 Count only; unknown class/base size not claimed. PKSerialiseCParser name from existing helper bindings/assertions.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2FA20, 410 bytes, thiscall, `ret 4`, EH-framed.
++// Identity (descriptive; libpk is in no PDB and has no RTTI): the landed spelling of libpk/CBankProcessor.h; CBankData::Transfer 0x00C2EE80 calls the three lists one
++//   after the other. Record SDriverRecord, 0x30 bytes: constructor 0x00C3BAF0, destructor 0x00C3B960, Serialise 0x00C3B970.
++// Callees: IsReading 0x00C31960, TransferSize 0x00C31B50, PKCAutoDelete<SDriverRecord>::Release 0x00C2F190, the visitor's constructor 0x00C2EE40.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+ #include <new>
+-class PKSerialiseCParser{public:void* Reader;void* Writer;bool IsReading();bool TransferSize(unsigned long*);};
+-class CUnprovenTransferRecord_00C3B970{public:unsigned char Unmodeled[48];CUnprovenTransferRecord_00C3B970();~CUnprovenTransferRecord_00C3B970();bool Transfer_00C3B970(PKSerialiseCParser*);};
+-template<class T>class PKCAutoDelete{public:T* m_pObject;explicit PKCAutoDelete(T* p):m_pObject(p){}~PKCAutoDelete(){if(m_pObject){delete m_pObject;m_pObject=0;}}T* Release();};
+-
+-#ifndef _MSC_VER
+-#define __declspec(x)
+-#endif
+-// Visible Release body retains the original PKCAutoDelete.h(42) diagnostic and ownership clear.
+-#ifndef _MSC_VER
+-#define __fastcall
+-#endif
+-extern char* _afxPchNil;typedef void(__fastcall* AssertHook)(const char*);extern AssertHook g_pfnAssertHook;
+-class CString{public:char* m_pchData;CString():m_pchData(_afxPchNil){}~CString();CString& __fastcall operator<<(const char*);CString& __fastcall operator<<(long);};struct CDebugBreak{CDebugBreak();};
+-template<> __declspec(noinline) CUnprovenTransferRecord_00C3B970* PKCAutoDelete<CUnprovenTransferRecord_00C3B970>::Release(){if(!m_pObject){{CString text;text << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << (long)42 << ") : " << "Shouls have checked first..." << "\n";if(g_pfnAssertHook)g_pfnAssertHook(text.m_pchData);}CDebugBreak();}CUnprovenTransferRecord_00C3B970* p=m_pObject;m_pObject=0;return p;}
+-class CUnprovenTransferVisitorBase_00C2EDC0{public:virtual void Visit(CUnprovenTransferRecord_00C3B970*)=0;virtual ~CUnprovenTransferVisitorBase_00C2EDC0(){}};class CUnprovenTransferVisitor_00C2EDC0:public CUnprovenTransferVisitorBase_00C2EDC0{public:virtual void Visit(CUnprovenTransferRecord_00C3B970*);PKSerialiseCParser* Archive;unsigned long Failures;CUnprovenTransferVisitor_00C2EDC0(PKSerialiseCParser*);};
+-class CUnprovenRecordList_00c2fa20{public:
+-virtual void UnusedSlot0(){}
+-virtual void UnusedSlot1(){}
+-virtual void UnusedSlot2(){}
+-virtual void UnusedSlot3(){}
+-virtual void UnusedSlot4(){}
+-virtual void Clear()=0;
+-virtual void UnusedSlot6(){}
+-virtual void UnusedSlot7(){}
+-virtual void UnusedSlot8(){}
+-virtual void Add(CUnprovenTransferRecord_00C3B970*)=0;
+-virtual void ForEach(CUnprovenTransferVisitorBase_00C2EDC0*)=0;
+-virtual void UnusedSlot11(){}
+-virtual void UnusedSlot12(){}
+-virtual void UnusedSlot13(){}
+-virtual void Reserve(unsigned long)=0;
+-virtual unsigned long Count()=0;
+-bool Transfer(PKSerialiseCParser*);};
+-bool CUnprovenRecordList_00c2fa20::Transfer(PKSerialiseCParser* archive){if(archive->IsReading()){unsigned long count;if(!archive->TransferSize(&count))return false;Clear();Reserve(count);while(count){PKCAutoDelete<CUnprovenTransferRecord_00C3B970> item(new CUnprovenTransferRecord_00C3B970);if(!item.m_pObject->Transfer_00C3B970(archive))return false;Add(item.Release());--count;}return true;}else{unsigned long count=Count();if(!archive->TransferSize(&count))return false;CUnprovenTransferVisitor_00C2EDC0 visitor(archive);ForEach(&visitor);return visitor.Failures==0;}}
+\ No newline at end of file
++#include "libpk/CBankProcessor.h"
++#include "libpk/PKCAutoDelete.h"
++class CUnprovenTransferVisitorBase_00C2EDC0 { public: virtual void Visit(SDriverRecord*) = 0; virtual ~CUnprovenTransferVisitorBase_00C2EDC0() { } };
++class CUnprovenTransferVisitor_00C2EDC0 : public CUnprovenTransferVisitorBase_00C2EDC0 { public: virtual void Visit(SDriverRecord*); PKSerialiseCParser* Archive; unsigned long Failures; CUnprovenTransferVisitor_00C2EDC0(PKSerialiseCParser*); };
++template<> bool CBankRecordList<SDriverRecord>::Transfer(PKSerialiseCParser* archive)
++{
++    if (archive->IsReading()) {
++        unsigned long count;
++        if (!archive->TransferSize(&count))
++            return false;
++        MorphToArray();
++        Reserve(count);
++        while (count) {
++            PKCAutoDelete<SDriverRecord> item(new SDriverRecord);
++            if (!item->Serialise(*archive))
++                return false;
++            Add(item.Release());
++            --count;
++        }
++        return true;
++    } else {
++        unsigned long count = GetCount();
++        if (!archive->TransferSize(&count))
++            return false;
++        CUnprovenTransferVisitor_00C2EDC0 visitor(archive);
++        ForEach(&visitor);
++        return visitor.Failures == 0;
++    }
++}
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenRecordList00c2fc70_Transfer_00c2fc70.cpp b/rebuild/src/compiled/00/c2/CUnprovenRecordList00c2fc70_Transfer_00c2fc70.cpp
+index 2196c5d087..5f26428030 100644
+--- a/rebuild/src/compiled/00/c2/CUnprovenRecordList00c2fc70_Transfer_00c2fc70.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenRecordList00c2fc70_Transfer_00c2fc70.cpp
+@@ -1,40 +1,43 @@
+-// CUnprovenRecordList_00c2fc70::Transfer(PKSerialiseCParser* archive) -- Load owned records or transfer the existing collection through its visitor.
+-// Leaf: ?Transfer@CUnprovenRecordList_00c2fc70@@QAE_NPAVPKSerialiseCParser@@@Z
++// CBankRecordList<CEventRecord>::Transfer(PKSerialiseCParser*) -- libpk: read the event records of a bank into the list, or send the list's records through a visitor
++// Leaf: ?Transfer@?$CBankRecordList@UCEventRecord@@@@QAE_NPAVPKSerialiseCParser@@@Z
+ // Flags: /EHsc
+-// Identity: own CBankData caller00c2ee80 uses three corresponding collections; record ctor00c3b690/dtor00c3b6b0/Transfer00C3B7A0, actual PKCAutoDelete Release00c2f2b0 and visitor ctor00c2ee60. Descriptive record/collection names.
+-// Layout: no active shared headers. Own record allocation12; pointer guard4, abstract visitor base4 plus Archive4/Failures8. Collection uses observed virtual slots5 Clear/9 Add/10 ForEach/14 Reserve/15 Count only; unknown class/base size not claimed. PKSerialiseCParser name from existing helper bindings/assertions.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2FC70, 410 bytes, thiscall, `ret 4`, EH-framed.
++// Identity (descriptive; libpk is in no PDB and has no RTTI): the landed spelling of libpk/CBankProcessor.h; CBankData::Transfer 0x00C2EE80 calls the three lists one
++//   after the other. Record CEventRecord, 0x0C bytes: constructor 0x00C3B690, destructor 0x00C3B6B0, Serialise 0x00C3B7A0.
++// Callees: IsReading 0x00C31960, TransferSize 0x00C31B50, PKCAutoDelete<CEventRecord>::Release 0x00C2F2B0, the visitor's constructor 0x00C2EE60.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+ #include <new>
+-class PKSerialiseCParser{public:void* Reader;void* Writer;bool IsReading();bool TransferSize(unsigned long*);};
+-class CUnprovenTransferRecord_00C3B7A0{public:unsigned char Unmodeled[12];CUnprovenTransferRecord_00C3B7A0();~CUnprovenTransferRecord_00C3B7A0();bool Transfer_00C3B7A0(PKSerialiseCParser*);};
+-template<class T>class PKCAutoDelete{public:T* m_pObject;explicit PKCAutoDelete(T* p):m_pObject(p){}~PKCAutoDelete(){if(m_pObject){delete m_pObject;m_pObject=0;}}T* Release();};
+-
+-#ifndef _MSC_VER
+-#define __declspec(x)
+-#endif
+-// Visible Release body retains the original PKCAutoDelete.h(42) diagnostic and ownership clear.
+-#ifndef _MSC_VER
+-#define __fastcall
+-#endif
+-extern char* _afxPchNil;typedef void(__fastcall* AssertHook)(const char*);extern AssertHook g_pfnAssertHook;
+-class CString{public:char* m_pchData;CString():m_pchData(_afxPchNil){}~CString();CString& __fastcall operator<<(const char*);CString& __fastcall operator<<(long);};struct CDebugBreak{CDebugBreak();};
+-template<> __declspec(noinline) CUnprovenTransferRecord_00C3B7A0* PKCAutoDelete<CUnprovenTransferRecord_00C3B7A0>::Release(){if(!m_pObject){{CString text;text << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << (long)42 << ") : " << "Shouls have checked first..." << "\n";if(g_pfnAssertHook)g_pfnAssertHook(text.m_pchData);}CDebugBreak();}CUnprovenTransferRecord_00C3B7A0* p=m_pObject;m_pObject=0;return p;}
+-class CUnprovenTransferVisitorBase_00C2EDF0{public:virtual void Visit(CUnprovenTransferRecord_00C3B7A0*)=0;virtual ~CUnprovenTransferVisitorBase_00C2EDF0(){}};class CUnprovenTransferVisitor_00C2EDF0:public CUnprovenTransferVisitorBase_00C2EDF0{public:virtual void Visit(CUnprovenTransferRecord_00C3B7A0*);PKSerialiseCParser* Archive;unsigned long Failures;CUnprovenTransferVisitor_00C2EDF0(PKSerialiseCParser*);};
+-class CUnprovenRecordList_00c2fc70{public:
+-virtual void UnusedSlot0(){}
+-virtual void UnusedSlot1(){}
+-virtual void UnusedSlot2(){}
+-virtual void UnusedSlot3(){}
+-virtual void UnusedSlot4(){}
+-virtual void Clear()=0;
+-virtual void UnusedSlot6(){}
+-virtual void UnusedSlot7(){}
+-virtual void UnusedSlot8(){}
+-virtual void Add(CUnprovenTransferRecord_00C3B7A0*)=0;
+-virtual void ForEach(CUnprovenTransferVisitorBase_00C2EDF0*)=0;
+-virtual void UnusedSlot11(){}
+-virtual void UnusedSlot12(){}
+-virtual void UnusedSlot13(){}
+-virtual void Reserve(unsigned long)=0;
+-virtual unsigned long Count()=0;
+-bool Transfer(PKSerialiseCParser*);};
+-bool CUnprovenRecordList_00c2fc70::Transfer(PKSerialiseCParser* archive){if(archive->IsReading()){unsigned long count;if(!archive->TransferSize(&count))return false;Clear();Reserve(count);while(count){PKCAutoDelete<CUnprovenTransferRecord_00C3B7A0> item(new CUnprovenTransferRecord_00C3B7A0);if(!item.m_pObject->Transfer_00C3B7A0(archive))return false;Add(item.Release());--count;}return true;}else{unsigned long count=Count();if(!archive->TransferSize(&count))return false;CUnprovenTransferVisitor_00C2EDF0 visitor(archive);ForEach(&visitor);return visitor.Failures==0;}}
+\ No newline at end of file
++#include "libpk/CBankProcessor.h"
++#include "libpk/PKCAutoDelete.h"
++class CUnprovenTransferVisitorBase_00C2EDF0 { public: virtual void Visit(CEventRecord*) = 0; virtual ~CUnprovenTransferVisitorBase_00C2EDF0() { } };
++class CUnprovenTransferVisitor_00C2EDF0 : public CUnprovenTransferVisitorBase_00C2EDF0 { public: virtual void Visit(CEventRecord*); PKSerialiseCParser* Archive; unsigned long Failures; CUnprovenTransferVisitor_00C2EDF0(PKSerialiseCParser*); };
++template<> bool CBankRecordList<CEventRecord>::Transfer(PKSerialiseCParser* archive)
++{
++    if (archive->IsReading()) {
++        unsigned long count;
++        if (!archive->TransferSize(&count))
++            return false;
++        MorphToArray();
++        Reserve(count);
++        while (count) {
++            PKCAutoDelete<CEventRecord> item(new CEventRecord);
++            if (!item->Serialise(*archive))
++                return false;
++            Add(item.Release());
++            --count;
++        }
++        return true;
++    } else {
++        unsigned long count = GetCount();
++        if (!archive->TransferSize(&count))
++            return false;
++        CUnprovenTransferVisitor_00C2EDF0 visitor(archive);
++        ForEach(&visitor);
++        return visitor.Failures == 0;
++    }
++}
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2ED90_CUnprovenTransferVisitor00C2ED90_00c2ee20.cpp b/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2ED90_CUnprovenTransferVisitor00C2ED90_00c2ee20.cpp
+index a7f6238471..8cd9e2901c 100644
+--- a/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2ED90_CUnprovenTransferVisitor00C2ED90_00c2ee20.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2ED90_CUnprovenTransferVisitor00C2ED90_00c2ee20.cpp
+@@ -1,6 +1,21 @@
+-// CUnprovenTransferVisitor_00C2ED90::CUnprovenTransferVisitor_00C2ED90(PKSerialiseCParser* archive) -- Initialize a record-transfer visitor.
++// CUnprovenTransferVisitor_00C2ED90::CUnprovenTransferVisitor_00C2ED90(PKSerialiseCParser* archive) -- libpk: a visitor that writes the records of a bank's list
+ // Leaf: ??0CUnprovenTransferVisitor_00C2ED90@@QAE@PAVPKSerialiseCParser@@@Z
+-// Identity: Own caller00c2f935, derived table012b497c Visit00C2ED90, record transfer00C3B850. Own destructor restores separate abstract visitor base table012b4964. Names descriptive and shared consistently with N200; no original class identity claimed.
+-// Layout: no shared header. Abstract visitor base vptr0, archive pointer4, unsigned Failures8. Base slot0 pure Visit, slot1 destructor, derived overrides Visit. Own destructor and two tables prove inherited interface.
+-class PKSerialiseCParser;class CUnprovenTransferRecord_00C3B850;class CUnprovenTransferVisitorBase_00C2ED90{public:virtual void Visit(CUnprovenTransferRecord_00C3B850*)=0;virtual ~CUnprovenTransferVisitorBase_00C2ED90(){}};class CUnprovenTransferVisitor_00C2ED90:public CUnprovenTransferVisitorBase_00C2ED90{public:virtual void Visit(CUnprovenTransferRecord_00C3B850*);virtual ~CUnprovenTransferVisitor_00C2ED90();PKSerialiseCParser* Archive;unsigned long Failures;CUnprovenTransferVisitor_00C2ED90(PKSerialiseCParser*);};
+-CUnprovenTransferVisitor_00C2ED90::CUnprovenTransferVisitor_00C2ED90(PKSerialiseCParser* archive):Archive(archive),Failures(0){}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2EE20, stores the class table 0x012B497C.
++// Identity (descriptive; libpk is in no PDB and has no RTTI): CBankRecordList<SSampleHeader>::Transfer calls it at 0x00C2F935 and hands the visitor to ForEach, so slot 0,
++//   Visit 0x00C2ED90, takes that list's record. The class's own name is not known.
++// Layout: archive +4, count of the records that failed +8. The destructor restores the table 0x012B4964 of the visitor's own abstract base.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#include "libpk/CBankProcessor.h"
++class CUnprovenTransferVisitorBase_00C2ED90 { public: virtual void Visit(SSampleHeader*) = 0; virtual ~CUnprovenTransferVisitorBase_00C2ED90() { } };
++class CUnprovenTransferVisitor_00C2ED90 : public CUnprovenTransferVisitorBase_00C2ED90 {
++public:
++    CUnprovenTransferVisitor_00C2ED90(PKSerialiseCParser* archive);
++    virtual void Visit(SSampleHeader* record);                       // 0x00C2ED90
++    virtual ~CUnprovenTransferVisitor_00C2ED90();
++    PKSerialiseCParser* Archive;                                // +0x04
++    unsigned long Failures;                                     // +0x08
++};
++CUnprovenTransferVisitor_00C2ED90::CUnprovenTransferVisitor_00C2ED90(PKSerialiseCParser* archive) : Archive(archive), Failures(0) { }
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2ED90_Visit_00c2ed90.cpp b/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2ED90_Visit_00c2ed90.cpp
+index da61fb7f4f..7bee64fdf6 100644
+--- a/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2ED90_Visit_00c2ed90.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2ED90_Visit_00c2ed90.cpp
+@@ -1,5 +1,27 @@
+-// CUnprovenTransferVisitor_00C2ED90::Visit(record) -- transfer the record once unless a previous transfer has failed.
+-// Leaf: ?Visit@CUnprovenTransferVisitor_00C2ED90@@UAEXPAVCUnprovenTransferRecord_00C3B850@@@Z
+-// Identity: descriptive; own two-slot callback vtable012B497C has this target atslot0 and deletingdtor atslot1; own+4 pointer passed as argument to 00C3B850 on callback argument receiver; callee serializes32/16-bit fields through actual archive00C31B30 wrappers00C31B50/00C31B70, and variable strings through00C31B90. Own+8 errorcounter increments only on failed transfer and suppresses later attempts. Original archive identity PKSerialiseCParser established by canonical TransferSize(ulong*)00C31B50 plus assertion filename; original visitor/record names unproven. Own deletingdtors00C2F3C0/3F0/420 call actualdtors00C2F3B0/3E0/410 that store distinct abstract base vtables012B4964/6C/74 (pure Visit slot0,dtor slot1); genuine abstract bases restored. No original visitor/record class name proven; descriptive owner/record/archive/method/member names explicitly marked.
+-// Layout: no original owner header or RTTI/name-set binding. This three-word callback projection preserves own two-slot virtual interface, archive pointer+4, unsigned errorcounter+8, and correct independent helper/receiver types. No object size, construction or unknown inherited API assumed; original abstract base hierarchy restored under explicit descriptive names, as own base vtable stores prove. Archive canonical original type PKSerialiseCParser used consistently with N201 constructors. Legacy shader labels are rejected: own archive scalar/string transfers only establish serialization.
+-class PKSerialiseCParser;class CUnprovenTransferRecord_00C3B850{public:bool Transfer_00C3B850(PKSerialiseCParser*);};class CUnprovenTransferVisitorBase_00C2ED90{public:virtual void Visit(CUnprovenTransferRecord_00C3B850*)=0;virtual ~CUnprovenTransferVisitorBase_00C2ED90(){}};class CUnprovenTransferVisitor_00C2ED90:public CUnprovenTransferVisitorBase_00C2ED90{public:virtual void Visit(CUnprovenTransferRecord_00C3B850*);virtual ~CUnprovenTransferVisitor_00C2ED90(){}PKSerialiseCParser* Archive;unsigned long Failures;};void CUnprovenTransferVisitor_00C2ED90::Visit(CUnprovenTransferRecord_00C3B850* record){if(!Failures){if(!record->Transfer_00C3B850(Archive))++Failures;}}
+\ No newline at end of file
++// CUnprovenTransferVisitor_00C2ED90::Visit(SSampleHeader*) -- libpk: write one record of a bank's list, unless an earlier one has failed
++// Leaf: ?Visit@CUnprovenTransferVisitor_00C2ED90@@UAEXPAUSSampleHeader@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2ED90, slot 0 of the class table 0x012B497C.
++// Identity (descriptive; libpk is in no PDB and has no RTTI): CBankRecordList<SSampleHeader>::Transfer 0x00C2F7D0 hands this visitor to ForEach, so the
++//   argument is that list's record; it is written by its Serialise 0x00C3B850, the name in libpk/CBankProcessor.h. The visitor's own name is not known.
++// Layout: archive +4, count of the records that failed +8. The deleting destructors 0x00C2F3C0 / F0 / 420 store three different base tables, so each
++//   visitor has an abstract base of its own.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#include "libpk/CBankProcessor.h"
++class CUnprovenTransferVisitorBase_00C2ED90 { public: virtual void Visit(SSampleHeader*) = 0; virtual ~CUnprovenTransferVisitorBase_00C2ED90() { } };
++class CUnprovenTransferVisitor_00C2ED90 : public CUnprovenTransferVisitorBase_00C2ED90 {
++public:
++    virtual void Visit(SSampleHeader* record);
++    virtual ~CUnprovenTransferVisitor_00C2ED90() { }
++    PKSerialiseCParser* Archive;                                // +0x04
++    unsigned long Failures;                                     // +0x08
++};
++void CUnprovenTransferVisitor_00C2ED90::Visit(SSampleHeader* record)
++{
++    if (!Failures) {
++        if (!record->Serialise(*Archive))                       // 0x00C3B850
++            ++Failures;
++    }
++}
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDC0_CUnprovenTransferVisitor00C2EDC0_00c2ee40.cpp b/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDC0_CUnprovenTransferVisitor00C2EDC0_00c2ee40.cpp
+index eee499f4a6..d4da73a38c 100644
+--- a/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDC0_CUnprovenTransferVisitor00C2EDC0_00c2ee40.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDC0_CUnprovenTransferVisitor00C2EDC0_00c2ee40.cpp
+@@ -1,6 +1,21 @@
+-// CUnprovenTransferVisitor_00C2EDC0::CUnprovenTransferVisitor_00C2EDC0(PKSerialiseCParser* archive) -- Initialize a record-transfer visitor.
++// CUnprovenTransferVisitor_00C2EDC0::CUnprovenTransferVisitor_00C2EDC0(PKSerialiseCParser* archive) -- libpk: a visitor that writes the records of a bank's list
+ // Leaf: ??0CUnprovenTransferVisitor_00C2EDC0@@QAE@PAVPKSerialiseCParser@@@Z
+-// Identity: Own caller00c2fb85, derived table012b4984 Visit00C2EDC0, record transfer00C3B970. Own destructor restores separate abstract visitor base table012b496c. Names descriptive and shared consistently with N200; no original class identity claimed.
+-// Layout: no shared header. Abstract visitor base vptr0, archive pointer4, unsigned Failures8. Base slot0 pure Visit, slot1 destructor, derived overrides Visit. Own destructor and two tables prove inherited interface.
+-class PKSerialiseCParser;class CUnprovenTransferRecord_00C3B970;class CUnprovenTransferVisitorBase_00C2EDC0{public:virtual void Visit(CUnprovenTransferRecord_00C3B970*)=0;virtual ~CUnprovenTransferVisitorBase_00C2EDC0(){}};class CUnprovenTransferVisitor_00C2EDC0:public CUnprovenTransferVisitorBase_00C2EDC0{public:virtual void Visit(CUnprovenTransferRecord_00C3B970*);virtual ~CUnprovenTransferVisitor_00C2EDC0();PKSerialiseCParser* Archive;unsigned long Failures;CUnprovenTransferVisitor_00C2EDC0(PKSerialiseCParser*);};
+-CUnprovenTransferVisitor_00C2EDC0::CUnprovenTransferVisitor_00C2EDC0(PKSerialiseCParser* archive):Archive(archive),Failures(0){}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2EE40, stores the class table 0x012B4984.
++// Identity (descriptive; libpk is in no PDB and has no RTTI): CBankRecordList<SDriverRecord>::Transfer calls it at 0x00C2FB85 and hands the visitor to ForEach, so slot 0,
++//   Visit 0x00C2EDC0, takes that list's record. The class's own name is not known.
++// Layout: archive +4, count of the records that failed +8. The destructor restores the table 0x012B496C of the visitor's own abstract base.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#include "libpk/CBankProcessor.h"
++class CUnprovenTransferVisitorBase_00C2EDC0 { public: virtual void Visit(SDriverRecord*) = 0; virtual ~CUnprovenTransferVisitorBase_00C2EDC0() { } };
++class CUnprovenTransferVisitor_00C2EDC0 : public CUnprovenTransferVisitorBase_00C2EDC0 {
++public:
++    CUnprovenTransferVisitor_00C2EDC0(PKSerialiseCParser* archive);
++    virtual void Visit(SDriverRecord* record);                       // 0x00C2EDC0
++    virtual ~CUnprovenTransferVisitor_00C2EDC0();
++    PKSerialiseCParser* Archive;                                // +0x04
++    unsigned long Failures;                                     // +0x08
++};
++CUnprovenTransferVisitor_00C2EDC0::CUnprovenTransferVisitor_00C2EDC0(PKSerialiseCParser* archive) : Archive(archive), Failures(0) { }
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDC0_Visit_00c2edc0.cpp b/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDC0_Visit_00c2edc0.cpp
+index 69a02e4264..9979cb30a5 100644
+--- a/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDC0_Visit_00c2edc0.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDC0_Visit_00c2edc0.cpp
+@@ -1,5 +1,27 @@
+-// CUnprovenTransferVisitor_00C2EDC0::Visit(record) -- transfer the record once unless a previous transfer has failed.
+-// Leaf: ?Visit@CUnprovenTransferVisitor_00C2EDC0@@UAEXPAVCUnprovenTransferRecord_00C3B970@@@Z
+-// Identity: descriptive; own two-slot callback vtable012B4984 has this target atslot0 and deletingdtor atslot1; own+4 pointer passed as argument to 00C3B970 on callback argument receiver; callee serializes32/16-bit fields through actual archive00C31B30 wrappers00C31B50/00C31B70, and variable strings through00C31B90. Own+8 errorcounter increments only on failed transfer and suppresses later attempts. Original archive identity PKSerialiseCParser established by canonical TransferSize(ulong*)00C31B50 plus assertion filename; original visitor/record names unproven. Own deletingdtors00C2F3C0/3F0/420 call actualdtors00C2F3B0/3E0/410 that store distinct abstract base vtables012B4964/6C/74 (pure Visit slot0,dtor slot1); genuine abstract bases restored. No original visitor/record class name proven; descriptive owner/record/archive/method/member names explicitly marked.
+-// Layout: no original owner header or RTTI/name-set binding. This three-word callback projection preserves own two-slot virtual interface, archive pointer+4, unsigned errorcounter+8, and correct independent helper/receiver types. No object size, construction or unknown inherited API assumed; original abstract base hierarchy restored under explicit descriptive names, as own base vtable stores prove. Archive canonical original type PKSerialiseCParser used consistently with N201 constructors. Legacy shader labels are rejected: own archive scalar/string transfers only establish serialization.
+-class PKSerialiseCParser;class CUnprovenTransferRecord_00C3B970{public:bool Transfer_00C3B970(PKSerialiseCParser*);};class CUnprovenTransferVisitorBase_00C2EDC0{public:virtual void Visit(CUnprovenTransferRecord_00C3B970*)=0;virtual ~CUnprovenTransferVisitorBase_00C2EDC0(){}};class CUnprovenTransferVisitor_00C2EDC0:public CUnprovenTransferVisitorBase_00C2EDC0{public:virtual void Visit(CUnprovenTransferRecord_00C3B970*);virtual ~CUnprovenTransferVisitor_00C2EDC0(){}PKSerialiseCParser* Archive;unsigned long Failures;};void CUnprovenTransferVisitor_00C2EDC0::Visit(CUnprovenTransferRecord_00C3B970* record){if(!Failures){if(!record->Transfer_00C3B970(Archive))++Failures;}}
+\ No newline at end of file
++// CUnprovenTransferVisitor_00C2EDC0::Visit(SDriverRecord*) -- libpk: write one record of a bank's list, unless an earlier one has failed
++// Leaf: ?Visit@CUnprovenTransferVisitor_00C2EDC0@@UAEXPAUSDriverRecord@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2EDC0, slot 0 of the class table 0x012B4984.
++// Identity (descriptive; libpk is in no PDB and has no RTTI): CBankRecordList<SDriverRecord>::Transfer 0x00C2FA20 hands this visitor to ForEach, so the
++//   argument is that list's record; it is written by its Serialise 0x00C3B970, the name in libpk/CBankProcessor.h. The visitor's own name is not known.
++// Layout: archive +4, count of the records that failed +8. The deleting destructors 0x00C2F3C0 / F0 / 420 store three different base tables, so each
++//   visitor has an abstract base of its own.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#include "libpk/CBankProcessor.h"
++class CUnprovenTransferVisitorBase_00C2EDC0 { public: virtual void Visit(SDriverRecord*) = 0; virtual ~CUnprovenTransferVisitorBase_00C2EDC0() { } };
++class CUnprovenTransferVisitor_00C2EDC0 : public CUnprovenTransferVisitorBase_00C2EDC0 {
++public:
++    virtual void Visit(SDriverRecord* record);
++    virtual ~CUnprovenTransferVisitor_00C2EDC0() { }
++    PKSerialiseCParser* Archive;                                // +0x04
++    unsigned long Failures;                                     // +0x08
++};
++void CUnprovenTransferVisitor_00C2EDC0::Visit(SDriverRecord* record)
++{
++    if (!Failures) {
++        if (!record->Serialise(*Archive))                       // 0x00C3B970
++            ++Failures;
++    }
++}
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDF0_CUnprovenTransferVisitor00C2EDF0_00c2ee60.cpp b/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDF0_CUnprovenTransferVisitor00C2EDF0_00c2ee60.cpp
+index afdccada0f..56c1804f5d 100644
+--- a/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDF0_CUnprovenTransferVisitor00C2EDF0_00c2ee60.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDF0_CUnprovenTransferVisitor00C2EDF0_00c2ee60.cpp
+@@ -1,6 +1,21 @@
+-// CUnprovenTransferVisitor_00C2EDF0::CUnprovenTransferVisitor_00C2EDF0(PKSerialiseCParser* archive) -- Initialize a record-transfer visitor.
++// CUnprovenTransferVisitor_00C2EDF0::CUnprovenTransferVisitor_00C2EDF0(PKSerialiseCParser* archive) -- libpk: a visitor that writes the records of a bank's list
+ // Leaf: ??0CUnprovenTransferVisitor_00C2EDF0@@QAE@PAVPKSerialiseCParser@@@Z
+-// Identity: Own caller00c2fdd5, derived table012b498c Visit00C2EDF0, record transfer00C3B7A0. Own destructor restores separate abstract visitor base table012b4974. Names descriptive and shared consistently with N200; no original class identity claimed.
+-// Layout: no shared header. Abstract visitor base vptr0, archive pointer4, unsigned Failures8. Base slot0 pure Visit, slot1 destructor, derived overrides Visit. Own destructor and two tables prove inherited interface.
+-class PKSerialiseCParser;class CUnprovenTransferRecord_00C3B7A0;class CUnprovenTransferVisitorBase_00C2EDF0{public:virtual void Visit(CUnprovenTransferRecord_00C3B7A0*)=0;virtual ~CUnprovenTransferVisitorBase_00C2EDF0(){}};class CUnprovenTransferVisitor_00C2EDF0:public CUnprovenTransferVisitorBase_00C2EDF0{public:virtual void Visit(CUnprovenTransferRecord_00C3B7A0*);virtual ~CUnprovenTransferVisitor_00C2EDF0();PKSerialiseCParser* Archive;unsigned long Failures;CUnprovenTransferVisitor_00C2EDF0(PKSerialiseCParser*);};
+-CUnprovenTransferVisitor_00C2EDF0::CUnprovenTransferVisitor_00C2EDF0(PKSerialiseCParser* archive):Archive(archive),Failures(0){}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2EE60, stores the class table 0x012B498C.
++// Identity (descriptive; libpk is in no PDB and has no RTTI): CBankRecordList<CEventRecord>::Transfer calls it at 0x00C2FDD5 and hands the visitor to ForEach, so slot 0,
++//   Visit 0x00C2EDF0, takes that list's record. The class's own name is not known.
++// Layout: archive +4, count of the records that failed +8. The destructor restores the table 0x012B4974 of the visitor's own abstract base.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#include "libpk/CBankProcessor.h"
++class CUnprovenTransferVisitorBase_00C2EDF0 { public: virtual void Visit(CEventRecord*) = 0; virtual ~CUnprovenTransferVisitorBase_00C2EDF0() { } };
++class CUnprovenTransferVisitor_00C2EDF0 : public CUnprovenTransferVisitorBase_00C2EDF0 {
++public:
++    CUnprovenTransferVisitor_00C2EDF0(PKSerialiseCParser* archive);
++    virtual void Visit(CEventRecord* record);                       // 0x00C2EDF0
++    virtual ~CUnprovenTransferVisitor_00C2EDF0();
++    PKSerialiseCParser* Archive;                                // +0x04
++    unsigned long Failures;                                     // +0x08
++};
++CUnprovenTransferVisitor_00C2EDF0::CUnprovenTransferVisitor_00C2EDF0(PKSerialiseCParser* archive) : Archive(archive), Failures(0) { }
+diff --git a/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDF0_Visit_00c2edf0.cpp b/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDF0_Visit_00c2edf0.cpp
+index 0d4f6eba7f..fc5a9e21aa 100644
+--- a/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDF0_Visit_00c2edf0.cpp
++++ b/rebuild/src/compiled/00/c2/CUnprovenTransferVisitor00C2EDF0_Visit_00c2edf0.cpp
+@@ -1,5 +1,27 @@
+-// CUnprovenTransferVisitor_00C2EDF0::Visit(record) -- transfer the record once unless a previous transfer has failed.
+-// Leaf: ?Visit@CUnprovenTransferVisitor_00C2EDF0@@UAEXPAVCUnprovenTransferRecord_00C3B7A0@@@Z
+-// Identity: descriptive; own two-slot callback vtable012B498C has this target atslot0 and deletingdtor atslot1; own+4 pointer passed as argument to 00C3B7A0 on callback argument receiver; callee serializes32/16-bit fields through actual archive00C31B30 wrappers00C31B50/00C31B70, and variable strings through00C31B90. Own+8 errorcounter increments only on failed transfer and suppresses later attempts. Original archive identity PKSerialiseCParser established by canonical TransferSize(ulong*)00C31B50 plus assertion filename; original visitor/record names unproven. Own deletingdtors00C2F3C0/3F0/420 call actualdtors00C2F3B0/3E0/410 that store distinct abstract base vtables012B4964/6C/74 (pure Visit slot0,dtor slot1); genuine abstract bases restored. No original visitor/record class name proven; descriptive owner/record/archive/method/member names explicitly marked.
+-// Layout: no original owner header or RTTI/name-set binding. This three-word callback projection preserves own two-slot virtual interface, archive pointer+4, unsigned errorcounter+8, and correct independent helper/receiver types. No object size, construction or unknown inherited API assumed; original abstract base hierarchy restored under explicit descriptive names, as own base vtable stores prove. Archive canonical original type PKSerialiseCParser used consistently with N201 constructors. Legacy shader labels are rejected: own archive scalar/string transfers only establish serialization.
+-class PKSerialiseCParser;class CUnprovenTransferRecord_00C3B7A0{public:bool Transfer_00C3B7A0(PKSerialiseCParser*);};class CUnprovenTransferVisitorBase_00C2EDF0{public:virtual void Visit(CUnprovenTransferRecord_00C3B7A0*)=0;virtual ~CUnprovenTransferVisitorBase_00C2EDF0(){}};class CUnprovenTransferVisitor_00C2EDF0:public CUnprovenTransferVisitorBase_00C2EDF0{public:virtual void Visit(CUnprovenTransferRecord_00C3B7A0*);virtual ~CUnprovenTransferVisitor_00C2EDF0(){}PKSerialiseCParser* Archive;unsigned long Failures;};void CUnprovenTransferVisitor_00C2EDF0::Visit(CUnprovenTransferRecord_00C3B7A0* record){if(!Failures){if(!record->Transfer_00C3B7A0(Archive))++Failures;}}
+\ No newline at end of file
++// CUnprovenTransferVisitor_00C2EDF0::Visit(CEventRecord*) -- libpk: write one record of a bank's list, unless an earlier one has failed
++// Leaf: ?Visit@CUnprovenTransferVisitor_00C2EDF0@@UAEXPAUCEventRecord@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2EDF0, slot 0 of the class table 0x012B498C.
++// Identity (descriptive; libpk is in no PDB and has no RTTI): CBankRecordList<CEventRecord>::Transfer 0x00C2FC70 hands this visitor to ForEach, so the
++//   argument is that list's record; it is written by its Serialise 0x00C3B7A0, the name in libpk/CBankProcessor.h. The visitor's own name is not known.
++// Layout: archive +4, count of the records that failed +8. The deleting destructors 0x00C2F3C0 / F0 / 420 store three different base tables, so each
++//   visitor has an abstract base of its own.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#include "libpk/CBankProcessor.h"
++class CUnprovenTransferVisitorBase_00C2EDF0 { public: virtual void Visit(CEventRecord*) = 0; virtual ~CUnprovenTransferVisitorBase_00C2EDF0() { } };
++class CUnprovenTransferVisitor_00C2EDF0 : public CUnprovenTransferVisitorBase_00C2EDF0 {
++public:
++    virtual void Visit(CEventRecord* record);
++    virtual ~CUnprovenTransferVisitor_00C2EDF0() { }
++    PKSerialiseCParser* Archive;                                // +0x04
++    unsigned long Failures;                                     // +0x08
++};
++void CUnprovenTransferVisitor_00C2EDF0::Visit(CEventRecord* record)
++{
++    if (!Failures) {
++        if (!record->Serialise(*Archive))                       // 0x00C3B7A0
++            ++Failures;
++    }
++}
+diff --git a/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenPKObject00c2f070_Release_00c2f070.cpp b/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenPKObject00c2f070_Release_00c2f070.cpp
+index 9356357974..94dacefd3f 100644
+--- a/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenPKObject00c2f070_Release_00c2f070.cpp
++++ b/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenPKObject00c2f070_Release_00c2f070.cpp
+@@ -1,47 +1,17 @@
+-// PKCAutoDelete<CUnprovenPKObject_00c2f070>::Release() -- libpk auto-delete pointer: warn when it is empty ("Shouls have checked first..."), then give the owned pointer away and clear it
+-// Leaf: ?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c2f070@@@@QAEPAVCUnprovenPKObject_00c2f070@@XZ
++// PKCAutoDelete<SSampleHeader>::Release() -- libpk's owner of one heap object: report an empty owner ("Shouls have checked first..."), then hand the object out and forget it
++// Leaf: ?Release@?$PKCAutoDelete@USSampleHeader@@@@QAEPAUSSampleHeader@@XZ
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C2F070, 192 bytes, thiscall, plain `ret`, EH frame (state 0 = the message string).
+-// Identity (descriptive): the assertion text names d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoDelete.h line 42 and the
+-//   body hands out and clears the one owned pointer at +0 (release semantics); libpk is outside every PDB, so the template
+-//   argument is the placeholder CUnprovenPKObject_00c2f070 and the member name Release is descriptive. Only caller 0x00C2F7D0 (manifest _global::CMessageEvent_ProcessLoadingFrame_Vsync);
+-//   T is the libpk class with Serialise 0x00C3B850 / destructor 0x00C3B840; the result goes to a virtual +0x24 call.
+-// Callees: CString::operator<<(const char*) 0x00C0DEC0 / operator<<(long) 0x00C0DF00 (__fastcall), CString::~CString
+-//   0x00C0BA40, CDebugBreak::CDebugBreak 0x00C16750; the assert hook pointer 0x0143BB2C; the nil string 0x0139C900.
+-// Shape (family K058, representative 0x00C099F0): the libpk assert macro as the landed PKCAutoDeleteArray accessor 0x00C2EBC0
+-//   (a nested block for the string, the CDebugBreak temporary after it), then `T* p = m_pObject; m_pObject = 0; return p;`.
+-extern char* _afxPchNil;                                   // 0x0139C900
+-typedef void (__fastcall* PFNASSERTHOOK)(const char* message);
+-extern PFNASSERTHOOK g_pfnAssertHook;                    // 0x0143BB2C
+-class CString {                                          // libpk's MFC-style string (one word)
+-public:
+-    CString() : m_pchData(_afxPchNil) { }
+-    ~CString();                                          // 0x00C0BA40
+-    CString& __fastcall operator<<(const char* text);    // 0x00C0DEC0
+-    CString& __fastcall operator<<(long value);          // 0x00C0DF00
+-    char* m_pchData;
+-};
+-struct CDebugBreak {
+-    CDebugBreak();                                       // 0x00C16750
+-};
+-template <class T> class PKCAutoDelete {
+-public:
+-    T* Release()
+-    {
+-        if (m_pObject == 0) {
+-            {
+-                CString line;
+-                line << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 42L << ") : " << "Shouls have checked first..." << "\n";
+-                if (g_pfnAssertHook)
+-                    g_pfnAssertHook(line.m_pchData);
+-            }
+-            CDebugBreak();
+-        }
+-        T* object = m_pObject;
+-        m_pObject = 0;
+-        return object;
+-    }
+-    T* m_pObject;                                        // +0x00
+-};
+-class CUnprovenPKObject_00c2f070;
+-template class PKCAutoDelete<CUnprovenPKObject_00c2f070>;
+\ No newline at end of file
++// Identity (descriptive; libpk is in no PDB and has no RTTI): the trace string names libpk\PKCAutoDelete.h line 42, and libpk names a class after its file.
++//   SSampleHeader is the landed sample record of libpk/CBankProcessor.h: the one caller, 0x00C2F7D0, fills the sample list of CBankData with it (Serialise 0x00C3B850, destructor 0x00C3B840).
++// Body: the shared libpk/PKCAutoDelete.h.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#include <new>
++#include "libpk/CBankProcessor.h"
++#include "libpk/PKCAutoDelete.h"
++template SSampleHeader* PKCAutoDelete<SSampleHeader>::Release();
+diff --git a/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenPKObject00c2f190_Release_00c2f190.cpp b/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenPKObject00c2f190_Release_00c2f190.cpp
+index 63048d44b6..fb11f57362 100644
+--- a/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenPKObject00c2f190_Release_00c2f190.cpp
++++ b/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenPKObject00c2f190_Release_00c2f190.cpp
+@@ -1,47 +1,17 @@
+-// PKCAutoDelete<CUnprovenPKObject_00c2f190>::Release() -- libpk auto-delete pointer: warn when it is empty ("Shouls have checked first..."), then give the owned pointer away and clear it
+-// Leaf: ?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c2f190@@@@QAEPAVCUnprovenPKObject_00c2f190@@XZ
++// PKCAutoDelete<SDriverRecord>::Release() -- libpk's owner of one heap object: report an empty owner ("Shouls have checked first..."), then hand the object out and forget it
++// Leaf: ?Release@?$PKCAutoDelete@USDriverRecord@@@@QAEPAUSDriverRecord@@XZ
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C2F190, 192 bytes, thiscall, plain `ret`, EH frame (state 0 = the message string).
+-// Identity (descriptive): the assertion text names d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoDelete.h line 42 and the
+-//   body hands out and clears the one owned pointer at +0 (release semantics); libpk is outside every PDB, so the template
+-//   argument is the placeholder CUnprovenPKObject_00c2f190 and the member name Release is descriptive. Only caller 0x00C2FA20 (manifest _global::CMessageEvent_ProcessLoadingFrame_Water);
+-//   T is the libpk class with Serialise 0x00C3B970 / destructor 0x00C3B960; the result goes to a virtual +0x24 call.
+-// Callees: CString::operator<<(const char*) 0x00C0DEC0 / operator<<(long) 0x00C0DF00 (__fastcall), CString::~CString
+-//   0x00C0BA40, CDebugBreak::CDebugBreak 0x00C16750; the assert hook pointer 0x0143BB2C; the nil string 0x0139C900.
+-// Shape (family K058, representative 0x00C099F0): the libpk assert macro as the landed PKCAutoDeleteArray accessor 0x00C2EBC0
+-//   (a nested block for the string, the CDebugBreak temporary after it), then `T* p = m_pObject; m_pObject = 0; return p;`.
+-extern char* _afxPchNil;                                   // 0x0139C900
+-typedef void (__fastcall* PFNASSERTHOOK)(const char* message);
+-extern PFNASSERTHOOK g_pfnAssertHook;                    // 0x0143BB2C
+-class CString {                                          // libpk's MFC-style string (one word)
+-public:
+-    CString() : m_pchData(_afxPchNil) { }
+-    ~CString();                                          // 0x00C0BA40
+-    CString& __fastcall operator<<(const char* text);    // 0x00C0DEC0
+-    CString& __fastcall operator<<(long value);          // 0x00C0DF00
+-    char* m_pchData;
+-};
+-struct CDebugBreak {
+-    CDebugBreak();                                       // 0x00C16750
+-};
+-template <class T> class PKCAutoDelete {
+-public:
+-    T* Release()
+-    {
+-        if (m_pObject == 0) {
+-            {
+-                CString line;
+-                line << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 42L << ") : " << "Shouls have checked first..." << "\n";
+-                if (g_pfnAssertHook)
+-                    g_pfnAssertHook(line.m_pchData);
+-            }
+-            CDebugBreak();
+-        }
+-        T* object = m_pObject;
+-        m_pObject = 0;
+-        return object;
+-    }
+-    T* m_pObject;                                        // +0x00
+-};
+-class CUnprovenPKObject_00c2f190;
+-template class PKCAutoDelete<CUnprovenPKObject_00c2f190>;
+\ No newline at end of file
++// Identity (descriptive; libpk is in no PDB and has no RTTI): the trace string names libpk\PKCAutoDelete.h line 42, and libpk names a class after its file.
++//   SDriverRecord is the landed driver record of libpk/CBankProcessor.h: the one caller, 0x00C2FA20, fills the driver list of CBankData with it (Serialise 0x00C3B970, destructor 0x00C3B960).
++// Body: the shared libpk/PKCAutoDelete.h.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#include <new>
++#include "libpk/CBankProcessor.h"
++#include "libpk/PKCAutoDelete.h"
++template SDriverRecord* PKCAutoDelete<SDriverRecord>::Release();
+diff --git a/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenPKObject00c2f2b0_Release_00c2f2b0.cpp b/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenPKObject00c2f2b0_Release_00c2f2b0.cpp
+index a2a8a1c382..44c72da8f6 100644
+--- a/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenPKObject00c2f2b0_Release_00c2f2b0.cpp
++++ b/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenPKObject00c2f2b0_Release_00c2f2b0.cpp
+@@ -1,47 +1,17 @@
+-// PKCAutoDelete<CUnprovenPKObject_00c2f2b0>::Release() -- libpk auto-delete pointer: warn when it is empty ("Shouls have checked first..."), then give the owned pointer away and clear it
+-// Leaf: ?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c2f2b0@@@@QAEPAVCUnprovenPKObject_00c2f2b0@@XZ
++// PKCAutoDelete<CEventRecord>::Release() -- libpk's owner of one heap object: report an empty owner ("Shouls have checked first..."), then hand the object out and forget it
++// Leaf: ?Release@?$PKCAutoDelete@UCEventRecord@@@@QAEPAUCEventRecord@@XZ
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C2F2B0, 192 bytes, thiscall, plain `ret`, EH frame (state 0 = the message string).
+-// Identity (descriptive): the assertion text names d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoDelete.h line 42 and the
+-//   body hands out and clears the one owned pointer at +0 (release semantics); libpk is outside every PDB, so the template
+-//   argument is the placeholder CUnprovenPKObject_00c2f2b0 and the member name Release is descriptive. Only caller 0x00C2FC70 (manifest _global::CMessageEvent_ProcessLoadingFrame_Graphics);
+-//   T is the libpk class with Serialise 0x00C3B7A0 (landed CBankCriteria_00c3b7a0) / destructor 0x00C3B6B0; the result goes to a virtual +0x24 call.
+-// Callees: CString::operator<<(const char*) 0x00C0DEC0 / operator<<(long) 0x00C0DF00 (__fastcall), CString::~CString
+-//   0x00C0BA40, CDebugBreak::CDebugBreak 0x00C16750; the assert hook pointer 0x0143BB2C; the nil string 0x0139C900.
+-// Shape (family K058, representative 0x00C099F0): the libpk assert macro as the landed PKCAutoDeleteArray accessor 0x00C2EBC0
+-//   (a nested block for the string, the CDebugBreak temporary after it), then `T* p = m_pObject; m_pObject = 0; return p;`.
+-extern char* _afxPchNil;                                   // 0x0139C900
+-typedef void (__fastcall* PFNASSERTHOOK)(const char* message);
+-extern PFNASSERTHOOK g_pfnAssertHook;                    // 0x0143BB2C
+-class CString {                                          // libpk's MFC-style string (one word)
+-public:
+-    CString() : m_pchData(_afxPchNil) { }
+-    ~CString();                                          // 0x00C0BA40
+-    CString& __fastcall operator<<(const char* text);    // 0x00C0DEC0
+-    CString& __fastcall operator<<(long value);          // 0x00C0DF00
+-    char* m_pchData;
+-};
+-struct CDebugBreak {
+-    CDebugBreak();                                       // 0x00C16750
+-};
+-template <class T> class PKCAutoDelete {
+-public:
+-    T* Release()
+-    {
+-        if (m_pObject == 0) {
+-            {
+-                CString line;
+-                line << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 42L << ") : " << "Shouls have checked first..." << "\n";
+-                if (g_pfnAssertHook)
+-                    g_pfnAssertHook(line.m_pchData);
+-            }
+-            CDebugBreak();
+-        }
+-        T* object = m_pObject;
+-        m_pObject = 0;
+-        return object;
+-    }
+-    T* m_pObject;                                        // +0x00
+-};
+-class CUnprovenPKObject_00c2f2b0;
+-template class PKCAutoDelete<CUnprovenPKObject_00c2f2b0>;
+\ No newline at end of file
++// Identity (descriptive; libpk is in no PDB and has no RTTI): the trace string names libpk\PKCAutoDelete.h line 42, and libpk names a class after its file.
++//   CEventRecord is the landed event record of libpk/CBankProcessor.h: the one caller, 0x00C2FC70, fills the event list of CBankData with it (Serialise 0x00C3B7A0, destructor 0x00C3B6B0).
++// Body: the shared libpk/PKCAutoDelete.h.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#include <new>
++#include "libpk/CBankProcessor.h"
++#include "libpk/PKCAutoDelete.h"
++template CEventRecord* PKCAutoDelete<CEventRecord>::Release();
+diff --git a/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B7A0_PKCAutoDelete_00c2f270.cpp b/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B7A0_PKCAutoDelete_00c2f270.cpp
+index b2a0764182..b15451b6fc 100644
+--- a/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B7A0_PKCAutoDelete_00c2f270.cpp
++++ b/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B7A0_PKCAutoDelete_00c2f270.cpp
+@@ -1,8 +1,15 @@
+-// PKCAutoDelete<CUnprovenTransferRecord_00C3B7A0>::~PKCAutoDelete() -- Destroy and release the owned record when nonempty.
+-// Leaf: ??1?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B7A0@@@@QAE@XZ
+-// Identity: Own unwind funclet from00c2fc70 calls this destructor; sibling Release00c2f2b0 asserts actual PKCAutoDelete.h filename. Same record transfer00C3B7A0 and destructor00c3b6b0, allocation12 bytes. Original record name unknown; shared descriptive record spelling with N200/N201/N203.
+-// Layout: genuine libpk PKCAutoDelete<T> has one owning pointer0. Unknown record has own allocation size12; destructor is external, no fictitious fields or behavior modeled. No shared headers.
++// PKCAutoDelete<CEventRecord>::~PKCAutoDelete() -- libpk: destroy and free the owned record
++// Leaf: ??1?$PKCAutoDelete@UCEventRecord@@@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2F270.
++// Identity (descriptive; libpk is in no PDB and has no RTTI): the unwind code of CBankRecordList<CEventRecord>::Transfer 0x00C2FC70 calls it for the list's record, 0x0C bytes;
++//   the class is the one of the trace string libpk\PKCAutoDelete.h (libpk/PKCAutoDelete.h). The record's destructor is 0x00C3B6B0.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+ #include <new>
+-class CUnprovenTransferRecord_00C3B7A0{public:unsigned char Unmodeled[12];~CUnprovenTransferRecord_00C3B7A0();};
+-template<class T>class PKCAutoDelete{public:T* m_pObject;explicit PKCAutoDelete(T* p):m_pObject(p){}~PKCAutoDelete(){if(m_pObject){delete m_pObject;m_pObject=0;}}};
+-template PKCAutoDelete<CUnprovenTransferRecord_00C3B7A0>::~PKCAutoDelete();
+\ No newline at end of file
++#include "libpk/CBankProcessor.h"
++#include "libpk/PKCAutoDelete.h"
++template PKCAutoDelete<CEventRecord>::~PKCAutoDelete();
+diff --git a/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B850_PKCAutoDelete_00c2f030.cpp b/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B850_PKCAutoDelete_00c2f030.cpp
+index 135a940e96..3dc96e0f5c 100644
+--- a/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B850_PKCAutoDelete_00c2f030.cpp
++++ b/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B850_PKCAutoDelete_00c2f030.cpp
+@@ -1,8 +1,15 @@
+-// PKCAutoDelete<CUnprovenTransferRecord_00C3B850>::~PKCAutoDelete() -- Destroy and release the owned record when nonempty.
+-// Leaf: ??1?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B850@@@@QAE@XZ
+-// Identity: Own unwind funclet from00c2f7d0 calls this destructor; sibling Release00c2f070 asserts actual PKCAutoDelete.h filename. Same record transfer00C3B850 and destructor00c3b840, allocation32 bytes. Original record name unknown; shared descriptive record spelling with N200/N201/N203.
+-// Layout: genuine libpk PKCAutoDelete<T> has one owning pointer0. Unknown record has own allocation size32; destructor is external, no fictitious fields or behavior modeled. No shared headers.
++// PKCAutoDelete<SSampleHeader>::~PKCAutoDelete() -- libpk: destroy and free the owned record
++// Leaf: ??1?$PKCAutoDelete@USSampleHeader@@@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2F030.
++// Identity (descriptive; libpk is in no PDB and has no RTTI): the unwind code of CBankRecordList<SSampleHeader>::Transfer 0x00C2F7D0 calls it for the list's record, 0x20 bytes;
++//   the class is the one of the trace string libpk\PKCAutoDelete.h (libpk/PKCAutoDelete.h). The record's destructor is 0x00C3B840.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+ #include <new>
+-class CUnprovenTransferRecord_00C3B850{public:unsigned char Unmodeled[32];~CUnprovenTransferRecord_00C3B850();};
+-template<class T>class PKCAutoDelete{public:T* m_pObject;explicit PKCAutoDelete(T* p):m_pObject(p){}~PKCAutoDelete(){if(m_pObject){delete m_pObject;m_pObject=0;}}};
+-template PKCAutoDelete<CUnprovenTransferRecord_00C3B850>::~PKCAutoDelete();
+\ No newline at end of file
++#include "libpk/CBankProcessor.h"
++#include "libpk/PKCAutoDelete.h"
++template PKCAutoDelete<SSampleHeader>::~PKCAutoDelete();
+diff --git a/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B970_PKCAutoDelete_00c2f150.cpp b/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B970_PKCAutoDelete_00c2f150.cpp
+index 484af20d2d..95a5c337ed 100644
+--- a/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B970_PKCAutoDelete_00c2f150.cpp
++++ b/rebuild/src/compiled/00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B970_PKCAutoDelete_00c2f150.cpp
+@@ -1,8 +1,15 @@
+-// PKCAutoDelete<CUnprovenTransferRecord_00C3B970>::~PKCAutoDelete() -- Destroy and release the owned record when nonempty.
+-// Leaf: ??1?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B970@@@@QAE@XZ
+-// Identity: Own unwind funclet from00c2fa20 calls this destructor; sibling Release00c2f190 asserts actual PKCAutoDelete.h filename. Same record transfer00C3B970 and destructor00c3b960, allocation48 bytes. Original record name unknown; shared descriptive record spelling with N200/N201/N203.
+-// Layout: genuine libpk PKCAutoDelete<T> has one owning pointer0. Unknown record has own allocation size48; destructor is external, no fictitious fields or behavior modeled. No shared headers.
++// PKCAutoDelete<SDriverRecord>::~PKCAutoDelete() -- libpk: destroy and free the owned record
++// Leaf: ??1?$PKCAutoDelete@USDriverRecord@@@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2F150.
++// Identity (descriptive; libpk is in no PDB and has no RTTI): the unwind code of CBankRecordList<SDriverRecord>::Transfer 0x00C2FA20 calls it for the list's record, 0x30 bytes;
++//   the class is the one of the trace string libpk\PKCAutoDelete.h (libpk/PKCAutoDelete.h). The record's destructor is 0x00C3B960.
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+ #include <new>
+-class CUnprovenTransferRecord_00C3B970{public:unsigned char Unmodeled[48];~CUnprovenTransferRecord_00C3B970();};
+-template<class T>class PKCAutoDelete{public:T* m_pObject;explicit PKCAutoDelete(T* p):m_pObject(p){}~PKCAutoDelete(){if(m_pObject){delete m_pObject;m_pObject=0;}}};
+-template PKCAutoDelete<CUnprovenTransferRecord_00C3B970>::~PKCAutoDelete();
+\ No newline at end of file
++#include "libpk/CBankProcessor.h"
++#include "libpk/PKCAutoDelete.h"
++template PKCAutoDelete<SDriverRecord>::~PKCAutoDelete();
+diff --git a/rebuild/src/compiled/00/c3/CAllocateVisitor_CAllocateVisitor_00c36270.cpp b/rebuild/src/compiled/00/c3/CAllocateVisitor_CAllocateVisitor_00c36270.cpp
+index fbd2c40293..f0b63c7839 100644
+--- a/rebuild/src/compiled/00/c3/CAllocateVisitor_CAllocateVisitor_00c36270.cpp
++++ b/rebuild/src/compiled/00/c3/CAllocateVisitor_CAllocateVisitor_00c36270.cpp
+@@ -9,10 +9,5 @@
+ //   : CVtable_012b465c (vtable 0x012B465C: pure Visit, inline virtual destructor), vtable 0x012B50CC slot 0 Visit 0x00C36260
+ //   (`m_pWorld->AllocateFor(item)`), slot 1 the deleting destructor. The interface's own vptr store is dead and dropped.
+ //   Descriptive names (no PDB covers libpk).
+-// Shape: /EHsc as the class's deleting destructor 0x00C366A0 needs it, so that this object's pick-any copies of ??_G and ??1 are retail's (30 and 7 bytes).
+-#include "libpk/CAllocateVisitor.h"
+-
+-CAllocateVisitor::CAllocateVisitor(CResourceWorld* world)
+-    : m_pWorld(world)
+-{
+-}
++// TU: Option S thin row of the unit 0x00C362F0.
++#include "../src/compiled/00/c3/CResourceWorld_AllocateForAll_00c362f0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CAutoMapEntry00c3baf0_CAutoMapEntry00c3baf0_00c3baf0.cpp b/rebuild/src/compiled/00/c3/CAutoMapEntry00c3baf0_CAutoMapEntry00c3baf0_00c3baf0.cpp
+index ef89827d20..c86859e4e9 100644
+--- a/rebuild/src/compiled/00/c3/CAutoMapEntry00c3baf0_CAutoMapEntry00c3baf0_00c3baf0.cpp
++++ b/rebuild/src/compiled/00/c3/CAutoMapEntry00c3baf0_CAutoMapEntry00c3baf0_00c3baf0.cpp
+@@ -1,11 +1,13 @@
+-// CUnprovenTransferRecord_00C3B970::CUnprovenTransferRecord_00C3B970() -- default constructor of the 0x30-byte libpk auto-map entry: the key at +0 and every other word/half-word zeroed, the MFC-style name string at +8 starting as the shared empty string
+-// Vendor naming wave V1 (one address, one name): 0x00C3BAF0 ??0CUnprovenTransferRecord_00C3B970@@QAE@XZ (was ??0CAutoMapEntry_00c3baf0@@QAE@XZ)
++// SDriverRecord::SDriverRecord() -- default constructor of the 0x30-byte driver record of a libpk sound bank: every word and half-word zeroed, the MFC-style name string at +8 starting as the shared empty string
++// Leaf: ??0SDriverRecord@@QAE@XZ
++// Identity (descriptive; libpk is in no PDB and has no RTTI): the driver record of libpk/CBankProcessor.h; CBankRecordList<SDriverRecord>::Transfer 0x00C2FA20 builds its records
++//   with this constructor. The header has `unused` for the string at +8, so the row keeps its own model of the record.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3BAF0, length 66 bytes (the oracle row carries 14 bytes of int3 padding).
+ // Callees: none; reads g_pchNil @ 0x0139C900. The keyed twin is @ 0x00C3BAA0 (same layout, key argument stored first). Shape: `mov eax,ecx`
+-// frees ecx as the zero register; six `mov word ptr` stores are the short members. The manifest label is propagated; the class is named by address.
++// frees ecx as the zero register; six `mov word ptr` stores are the short members. The manifest label is propagated; 
+ extern char* _afxPchNil;                    // 0x0139C900
+ 
+-struct CUnprovenTransferRecord_00C3B970 {                    // 0x30 bytes
++struct SDriverRecord {                    // 0x30 bytes
+     void*          m_pKey;                         // +0x00
+     long           m_4;                            // +0x04
+     char*          m_pchName;                      // +0x08 MFC-style string data (nil = shared empty)
+@@ -22,10 +24,10 @@ struct CUnprovenTransferRecord_00C3B970 {                    // 0x30 bytes
+     long           m_24;                           // +0x24
+     long           m_28;                           // +0x28
+     long           m_2c;                           // +0x2c
+-    CUnprovenTransferRecord_00C3B970();
++    SDriverRecord();
+ };
+ 
+-CUnprovenTransferRecord_00C3B970::CUnprovenTransferRecord_00C3B970()
++SDriverRecord::SDriverRecord()
+     : m_pKey(0)
+     , m_4(0)
+     , m_pchName(_afxPchNil)
+diff --git a/rebuild/src/compiled/00/c3/CBase_CBase_00c36690.cpp b/rebuild/src/compiled/00/c3/CBase_CBase_00c36690.cpp
+index 5a88160e50..e0326b35e0 100644
+--- a/rebuild/src/compiled/00/c3/CBase_CBase_00c36690.cpp
++++ b/rebuild/src/compiled/00/c3/CBase_CBase_00c36690.cpp
+@@ -1,15 +1,8 @@
+-// CAllocateVisitor::~CAllocateVisitor() -- implicit destructor: only the base vtable store is left
++// CAllocateVisitor::~CAllocateVisitor() -- empty destructor: only the store of the base vtable is left
+ // Leaf: ??1CAllocateVisitor@@UAE@XZ
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C36690, 7 bytes, thiscall.
+ // Identity: called by the deleting destructor 0x00C366A0, slot 1 of the vtable 0x012B50CC, whose slot 0 0x00C36260 is CAllocateVisitor::Visit. libpk has no PDB or RTTI; the class name is descriptive.
+-// Shape: the own vtable store is dead before the inlined base destructor, so only the store of the base vtable 0x012B465C is left.
+-#include "libpk/CAllocateVisitor.h"
+-
+-namespace {
+-// Fidelity: scaffolding, not retail: makes VC7.1 emit the class's vtable and this row's leaf. File-local; never called.
+-void* MakeOne(const CAllocateVisitor& other)
+-{
+-    return new CAllocateVisitor(other);
+-}
+-}
++// Shape: the own vtable store is dead before the inlined base destructor. The seven bytes also fit an implicit destructor.
++// TU: Option S thin row of the unit 0x00C362F0.
++#include "../src/compiled/00/c3/CResourceWorld_AllocateForAll_00c362f0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CBase_CBase_00c37f10.cpp b/rebuild/src/compiled/00/c3/CBase_CBase_00c37f10.cpp
+index 0193c2d991..94df74e0e1 100644
+--- a/rebuild/src/compiled/00/c3/CBase_CBase_00c37f10.cpp
++++ b/rebuild/src/compiled/00/c3/CBase_CBase_00c37f10.cpp
+@@ -1,9 +1,7 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CCreateEntryVisitor::~CCreateEntryVisitor() -- empty destructor: stores the vtable of the abstract visitor, 0x012B465C
++// Leaf: ??1CCreateEntryVisitor@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C37F10, 7 bytes: called by 0x00C37F20 and by the unwind action 0x01214687 of 0x00C37C40.
++// Identity (descriptive, style): libpk has no PDB or RTTI and the GameCODA SDK does not name the class; see libpk/CSoundEmitter.h.
++// TU: Option S thin row of the unit 0x00C37C40.
++#include "../src/compiled/00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CEntryHost00c37990_CreateEntry_00c37990.cpp b/rebuild/src/compiled/00/c3/CEntryHost00c37990_CreateEntry_00c37990.cpp
+index 7a4d530728..b7527a0fe1 100644
+--- a/rebuild/src/compiled/00/c3/CEntryHost00c37990_CreateEntry_00c37990.cpp
++++ b/rebuild/src/compiled/00/c3/CEntryHost00c37990_CreateEntry_00c37990.cpp
+@@ -1,5 +1,5 @@
+-// CEntryHost_00c37990::CreateEntry(void* key) -- EH-framed: allocate the 0x68-byte registered entry (scalar operator new, null-checked) and construct it with (this, key); its constructor 0x00C47340 registers it with this host, so the pointer is discarded
+-// Leaf: ?CreateEntry@CEntryHost_00c37990@@
++// CSoundEmitter::CreateEntry(void* item) -- EH-framed: allocate the 0x68-byte registered entry (scalar operator new, null-checked) and construct it with (this, key); its constructor 0x00C47340 registers it with this host, so the pointer is discarded
++// Leaf: ?CreateEntry@CSoundEmitter@@QAEXPAX@Z
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C37990, 82 bytes (+ int3 padding), __fastcall `ret 4`. Built under /EHsc (EH
+ //   state 0 frees the block if the constructor throws; the funclet is graded separately).
+@@ -8,24 +8,22 @@
+ //   +0x28 by the constructor, removed by the destructor); DestroyEntry 0x00C37B90 is the inverse. Reached through the
+ //   forwarders 0x00C379F0 (`mov ecx,[ecx+4] ; jmp`) and 0x00C2BAB0. The manifest's "Alloc" (CScriptDataBase*) is
+ //   propagated.
++// Class: CSoundEmitter. The constructor 0x00C37C90 of vtable 0x012B5370 calls CreateEntriesForSource 0x00C37C40 on itself; that passes `this` to the visitor's
++//   constructor 0x00C37BD0, which stores it at +4, and the visitor's Visit 0x00C379F0 loads ecx from +4 and jumps here.
+ // Callees: scalar operator new 0x00BFEA1A, the entry constructor 0x00C47340 (host, key).
+ // Shape: a discarded `new T(this, key);` in a void function -- `return new T(...)` adds a separate xor-eax
+ //   epilogue for the null arm (102 v 82); retail's null `je` falls straight into the shared epilogue.
+ void* __cdecl operator new(unsigned int size);                 // 0x00BFEA1A
+ void __cdecl operator delete(void* block) throw();             // 0x00BFE9BC
+ 
+-struct CEntryHost_00c37990;
++#include "libpk/CSoundEmitter.h"
+ 
+ struct CRegisteredEntry_00c37990 {              // 0x68 bytes
+     unsigned char _body[0x68];
+-    CRegisteredEntry_00c37990(CEntryHost_00c37990* host, void* key);   // 0x00C47340
++    CRegisteredEntry_00c37990(CSoundEmitter* emitter, void* item);   // 0x00C47340
+ };
+ 
+-struct CEntryHost_00c37990 {
+-    void CreateEntry(void* key);
+-};
+-
+-void CEntryHost_00c37990::CreateEntry(void* key)
++void CSoundEmitter::CreateEntry(void* item)
+ {
+-    new CRegisteredEntry_00c37990(this, key);
+-}
+\ No newline at end of file
++    new CRegisteredEntry_00c37990(this, item);
++}
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366a0.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366a0.cpp
+index ed9406894e..c1bd47896c 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366a0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366a0.cpp
+@@ -1,15 +1,7 @@
+-// CAllocateVisitor::`scalar deleting destructor'(unsigned int) -- calls the implicit destructor 0x00C36690, then operator delete when bit 0 of the flags is set; returns this
++// CAllocateVisitor::`scalar deleting destructor'(unsigned int) -- calls the destructor 0x00C36690, then operator delete when bit 0 of the flags is set; returns this
+ // Leaf: ??_GCAllocateVisitor@@UAEPAXI@Z
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C366A0, 30 bytes, thiscall `ret 4`.
+ // Identity: slot 1 of the vtable 0x012B50CC, whose slot 0 0x00C36260 is CAllocateVisitor::Visit. libpk has no PDB or RTTI; the class name is descriptive.
+-// Shape: /EHsc -- without it VC7.1 expands the destructor here (31 bytes).
+-#include "libpk/CAllocateVisitor.h"
+-
+-namespace {
+-// Fidelity: scaffolding, not retail: makes VC7.1 emit the class's vtable and this row's leaf. File-local; never called.
+-void* MakeOne(const CAllocateVisitor& other)
+-{
+-    return new CAllocateVisitor(other);
+-}
+-}
++// TU: Option S thin row of the unit 0x00C362F0.
++#include "../src/compiled/00/c3/CResourceWorld_AllocateForAll_00c362f0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37f20.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37f20.cpp
+index 64f31609f0..b12f2310b4 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37f20.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37f20.cpp
+@@ -1,15 +1,7 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c37f10(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c37f10(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CCreateEntryVisitor::`scalar deleting destructor'(unsigned int)
++// Leaf: ??_GCCreateEntryVisitor@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C37F20, 30 bytes: slot 1 of vtable 0x012B528C.
++// Identity (descriptive, style): libpk has no PDB or RTTI and the GameCODA SDK does not name the class; see libpk/CSoundEmitter.h.
++// TU: Option S thin row of the unit 0x00C37C40.
++#include "../src/compiled/00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CResourceWorld_AllocateForAll_00c362f0.cpp b/rebuild/src/compiled/00/c3/CResourceWorld_AllocateForAll_00c362f0.cpp
+index 8c483dcd2b..7d6649c2ce 100644
+--- a/rebuild/src/compiled/00/c3/CResourceWorld_AllocateForAll_00c362f0.cpp
++++ b/rebuild/src/compiled/00/c3/CResourceWorld_AllocateForAll_00c362f0.cpp
+@@ -5,12 +5,10 @@
+ //   library): the catalog's `CSBAgents_BuildAndDispatch_A` is propagated. The collection is the interface at +8 of the
+ //   world's +4 object; its slot 10 calls the visitor's slot 0 for every item.
+ // Visitor: vtable 0x012B50CC (slot 0 Visit 0x00C36260 = `m_pWorld->AllocateFor(item)` as a tail jump, slot 1 the deleting
+-//   destructor 0x00C366A0), constructor 0x00C36270 (landed as CVtable_012b50cc::CVtable_012b50cc); abstract base vtable
++//   destructor 0x00C366A0), constructor 0x00C36270; abstract base vtable
+ //   0x012B465C. EH state 0 covers the visitor; its destructor 0x00C36690 (the base vtable store) is the unwind action.
+-// Shape: `this` stays in edx across the constructor call because the constructor's body is in this translation unit
+-//   (it touches only eax/ecx); a same-TU noinline stand-in gives VC7.1 the same knowledge. It must not sit under
+-//   `auto_inline(off)`: that keeps the abstract base's implicit constructor out of line, the stand-in then makes a call
+-//   and VC7.1 saves `this` in esi instead (78 bytes).
++// Unit: the visitor's constructor, Visit, destructor and deleting destructor are Option S thin rows of this file. `this` stays in edx across the constructor call
++//   because VC7.1 sees that the constructor touches only eax and ecx, so both are one translation unit; so is the destructor, whose store is dead here.
+ #include "libpk/CAllocateVisitor.h"
+ 
+ struct IItemCollection {
+@@ -31,6 +29,13 @@ struct CResourceWorld {
+     void AllocateForAll();
+ };
+ 
++// CAllocateVisitor::Visit(void* owner), 0x00C36260
++void CAllocateVisitor::Visit(void* owner)
++{
++    m_pWorld->AllocateFor(owner);
++}
++
++// CAllocateVisitor::CAllocateVisitor(CResourceWorld* world), 0x00C36270, 18 bytes
+ __declspec(noinline) CAllocateVisitor::CAllocateVisitor(CResourceWorld* world)
+     : m_pWorld(world)
+ {
+@@ -41,3 +46,8 @@ void CResourceWorld::AllocateForAll()
+     CAllocateVisitor visitor(this);
+     m_pOwners->m_items.ForEach(&visitor);
+ }
++
++// CAllocateVisitor::~CAllocateVisitor(), 0x00C36690: the own vtable store is dead before the inlined base destructor, so only the store of 0x012B465C is left
++CAllocateVisitor::~CAllocateVisitor()
++{
++}
+diff --git a/rebuild/src/compiled/00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp b/rebuild/src/compiled/00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp
+index 9f47869844..3ab87edb6e 100644
+--- a/rebuild/src/compiled/00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp
++++ b/rebuild/src/compiled/00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp
+@@ -1,52 +1,35 @@
+-// CSoundEmitter_00c37c40::CreateEntriesForSource() -- EH-framed: build a stack visitor (vtable 0x012B528C, constructed out of line @ 0x00C37BD0 with this emitter) whose Visit forwards each item to this emitter's CreateEntry, and hand it to the registry at +8 of the source object at +8 (virtual slot 10, for-each); the visitor's inline destructor is the EH state-0 unwind action
+-// Shape (retry1): parked as an "LTCG register allocation" gap (retail keeps `this` in edx across the visitor-constructor call).
+-//   With the constructor's body (0x00C37BD0) defined earlier in the same TU, VC7.1 /O2 knows it leaves edx alone and keeps
+-//   `this` there itself -- the same-TU callee lever, here for a non-static member.
+-// Leaf: ?CreateEntriesForSource@CSoundEmitter_00c37c40@@QAEXXZ
++// CSoundEmitter::CreateEntriesForSource() -- walks the item list of the emitter's source with a stack visitor that creates one entry per item
++// Leaf: ?CreateEntriesForSource@CSoundEmitter@@QAEXXZ
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C37C40, 80 bytes (+ int3 padding), __fastcall, no arguments. Built under
+-//   /EHsc (unwind action 0x01214687 calls the visitor destructor 0x00C37F10, which stores the base vtable 0x012B465C).
+-// Library: libpk audio (no PDB/RTTI); descriptive names. The emitter is the class constructed at 0x00C37C90 (vtable
+-//   0x012B5370), which calls this as its last step (0x00C37D7E). The visitor's slot 0 (0x00C379F0:
+-//   `mov ecx,[ecx+4] ; jmp 0x00C37990`) is the host's CreateEntry; the base visitor (vtable 0x012B465C) has a pure
+-//   Visit and a virtual destructor. The manifest's "CSBAgents_BuildAndDispatch_CreatureOpinion" is propagated.
+-struct CSoundEmitter_00c37c40;
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C37C40, 80 bytes (+ int3 padding), thiscall, no arguments (unwind action 0x01214687
++//   calls the visitor destructor 0x00C37F10, which stores the base vtable 0x012B465C).
++// Unit owner (Option S): this file also holds the visitor: Visit 0x00C379F0, constructor 0x00C37BD0, destructor 0x00C37F10, deleting
++//   destructor 0x00C37F20. The rows of these four only include this file.
++//   Retail keeps `this` in edx across the constructor call, so the constructor's body was in this unit; it must be called, not
++//   expanded, and not sit under auto_inline(off) (note in 0x00C362F0, the same pair for CAllocateVisitor).
++// Identity (descriptive; libpk has no PDB or RTTI): the emitter is the class constructed at 0x00C37C90 (vtable 0x012B5370),
++//   which calls this as its last step (0x00C37D7E). See libpk/CSoundEmitter.h.
++#include "libpk/CSoundEmitter.h"
+ 
+-struct CItemVisitor_00c37c40 {                          // vtable 0x012B465C
+-    virtual void Visit(void* item) = 0;                 // slot 0
+-    virtual ~CItemVisitor_00c37c40() { }                // slot 1
+-};
+-
+-struct CCreateEntryVisitor_00c37c40 : CItemVisitor_00c37c40 {   // vtable 0x012B528C
+-    CSoundEmitter_00c37c40* m_pHost;                    // +4
+-    CCreateEntryVisitor_00c37c40(CSoundEmitter_00c37c40* host);  // 0x00C37BD0
+-    virtual void Visit(void* item);                     // 0x00C379F0
+-};
+-
+-struct CRegistry_00c37c40 {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual void ForEach(CItemVisitor_00c37c40* visitor);   // slot 10
+-};
+-
+-struct CSource_00c37c40 {
+-    unsigned char _pad[8];
+-    CRegistry_00c37c40 m_registry;                      // +8
+-};
++// CCreateEntryVisitor::Visit(void* item), 0x00C379F0
++void CCreateEntryVisitor::Visit(void* item)
++{
++    m_pEmitter->CreateEntry(item);
++}
+ 
+-struct CSoundEmitter_00c37c40 {
+-    void* _vtbl;                                        // +0 (vtable 0x012B5370)
+-    void* m_pOwner;                                     // +4
+-    CSource_00c37c40* m_pSource;                        // +8
+-    void CreateEntriesForSource();
+-};
++// CCreateEntryVisitor::CCreateEntryVisitor(CSoundEmitter* emitter), 0x00C37BD0, 18 bytes
++__declspec(noinline) CCreateEntryVisitor::CCreateEntryVisitor(CSoundEmitter* emitter)
++    : m_pEmitter(emitter)
++{
++}
+ 
+-__declspec(noinline) CCreateEntryVisitor_00c37c40::CCreateEntryVisitor_00c37c40(CSoundEmitter_00c37c40* host)   // 0x00C37BD0
+-    : m_pHost(host)
++void CSoundEmitter::CreateEntriesForSource()
+ {
++    CCreateEntryVisitor visitor(this);
++    m_pSource->m_items.ForEach(&visitor);
+ }
+-void CSoundEmitter_00c37c40::CreateEntriesForSource()
++
++// CCreateEntryVisitor::~CCreateEntryVisitor(), 0x00C37F10: the own vtable store is dead before the inlined base destructor, so only the store of 0x012B465C is left
++CCreateEntryVisitor::~CCreateEntryVisitor()
+ {
+-    CCreateEntryVisitor_00c37c40 visitor(this);
+-    m_pSource->m_registry.ForEach(&visitor);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b528c_CVtable012b528c_00c37bd0.cpp b/rebuild/src/compiled/00/c3/CVtable012b528c_CVtable012b528c_00c37bd0.cpp
+index 93d196d549..79d6d950df 100644
+--- a/rebuild/src/compiled/00/c3/CVtable012b528c_CVtable012b528c_00c37bd0.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b528c_CVtable012b528c_00c37bd0.cpp
+@@ -1,19 +1,8 @@
+-// CVtable_012b528c::CVtable_012b528c(void*) -- root polymorphic class: vtable, first argument kept at +0x4
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C37BD0, oracle length 18 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CVtable_012b528c::`vftable' ; mov [eax+0x4],ecx ; ret 4
+-// One-argument constructor of a root polymorphic class (no base constructor call): installs the
+-// vtable (0x0X12B528C, rtti-vtables.tsv), stores the first argument at +0x4.
+-// Argument types are not recoverable; `void*` models them. One of 19 bodies.
+-struct CVtable_012b528c {
+-    virtual void v00();
+-    void* m_first;                         // +0x4
+-    CVtable_012b528c(void* first);
+-};
+-
+-CVtable_012b528c::CVtable_012b528c(void* first)
+-    : m_first(first)
+-{
+-}
+\ No newline at end of file
++// CCreateEntryVisitor::CCreateEntryVisitor(CSoundEmitter* emitter) -- constructs the stack visitor CSoundEmitter::CreateEntriesForSource walks the source's items with
++// Leaf: ??0CCreateEntryVisitor@@QAE@PAVCSoundEmitter@@@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C37BD0, 18 bytes, thiscall `ret 4`: stores vtable 0x012B528C and the emitter at +4.
++// Identity (descriptive, style): libpk has no PDB or RTTI and the GameCODA SDK does not name the class. Slot 0 (0x00C379F0)
++//   forwards each item to the emitter's CreateEntry 0x00C37990; named like CAllocateVisitor 0x00C36270, the same pattern.
++// TU: Option S thin row. The only caller, 0x00C37C40, keeps `this` in edx across the call, so both bodies are one unit.
++#include "../src/compiled/00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90.cpp b/rebuild/src/compiled/00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90.cpp
+index b1b524c2c9..696b0bc17e 100644
+--- a/rebuild/src/compiled/00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90.cpp
++++ b/rebuild/src/compiled/00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90.cpp
+@@ -5,10 +5,7 @@
+ // Retail bytes:  ... mov edx,[esp+18h] ; mov eax,[esp+14h] ; push esi ; mov esi,ecx ; mov ecx,[esp+24h] ; push ecx ; push edx ; lea ecx,[esi+8] ; mov [esp+0Ch],esi ; mov dword ptr [esi],12B5370h ; mov [esi+4],eax ; call CPart::CPart ; mov eax,[esp+28h] ; mov edx,[esp+2Ch] ; mov [esi+10h],eax ; mov eax,[edx] ; lea ecx,[esi+14h] ; mov [ecx],eax ; ... (four dword copies) ... lea eax,[esi+28h] ; mov byte ptr [esi+24h],0 ; mov dword ptr [esp+10h],0 ; mov [esp+18h],eax ; mov [eax+4],ecx ; push 0 ; mov byte ptr [esp+14h],1 ; mov dword ptr [eax],12B5328h ; call CNode::CNode ; mov dl,[esp+30h] ; mov eax,[esp+20h] ; xor ecx,ecx ; test dl,dl ; mov dl,[esp+34h] ; setne cl ; neg dl ; mov [esi+58h],eax ; mov eax,[esi+4] ; push esi ; mov byte ptr [esp+14h],2 ; sbb edx,edx ; and edx,2 ; or ecx,edx ; mov [esi+5Ch],ecx ; lea ecx,[eax+4] ; mov eax,[ecx] ; call [eax+24h] ; ... (two more registrations) ... mov ecx,esi ; call Init1 ; mov ecx,esi ; call Init2 ; ... mov eax,esi ; ... ret 20h
+ // The constructor spelling is retained pending the port of the registration and key models.
+ // 00C37AD0 operates on the original emitter pointer passed in ECX.
+-class CSoundEmitter {
+-public:
+-    void SyncVoice3D();
+-};
++#include "libpk/CSoundEmitter.h"
+ 
+ struct COpinionState_00c37c90;
+ struct CRegistry_00c37c90 {
+@@ -73,7 +70,6 @@ struct COpinionState_00c37c90 {
+     CContainer_00c37c90 m_entries;         // +0x28
+     void* m_58;
+     long m_flags;                          // +0x5c
+-    void Init2();                          // 0x00C37C40
+     COpinionState_00c37c90(COwner_00c37c90* owner, void* a, void* b, void* c, void* d, const SBounds_00c37c90* bounds, bool flagA, bool flagB);
+ };
+ 
+@@ -86,5 +82,5 @@ COpinionState_00c37c90::COpinionState_00c37c90(COwner_00c37c90* owner, void* a,
+     m_pOwner->m_registry2.Add(this);
+     // The registered receiver has the 012B5370 emitter layout. No this adjustment.
+     reinterpret_cast<CSoundEmitter*>(this)->SyncVoice3D();
+-    Init2();
++    reinterpret_cast<CSoundEmitter*>(this)->CreateEntriesForSource();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c36260_00c36260.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c36260_00c36260.cpp
+index 5153b3179f..8accc24576 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c36260_00c36260.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c36260_00c36260.cpp
+@@ -1,15 +1,9 @@
+ // CAllocateVisitor::Visit(void* owner) -- allocate the visited owner's resources in the world that sent the visitor
+ // Leaf: ?Visit@CAllocateVisitor@@UAEXPAX@Z
++// Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C36260, 8 bytes: `mov ecx,[ecx+4] ; jmp 0x00C36180`.
+ // Identity: slot 0 of the two-slot vtable 0x012B50CC (slot 1 its scalar deleting destructor 0x00C366A0); the landed constructor 0x00C36270 stores that table and
+ //   CResourceWorld::AllocateForAll 0x00C362F0 sends the visitor over the owner set. Callee: CResourceWorld::AllocateFor 0x00C36180 with the visited owner.
+ //   libpk has no PDB or RTTI; the class name is descriptive. Was the stand-in T::ForwardToMember_00c36260.
+-#include "libpk/CAllocateVisitor.h"
+-struct CResourceWorld {
+-    void AllocateFor(void* owner);         // 0x00C36180
+-};
+-
+-void CAllocateVisitor::Visit(void* owner)
+-{
+-    m_pWorld->AllocateFor(owner);
+-}
++// TU: Option S thin row of the unit 0x00C362F0.
++#include "../src/compiled/00/c3/CResourceWorld_AllocateForAll_00c362f0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c379f0_00c379f0.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c379f0_00c379f0.cpp
+index 927c22bfb4..fef70b7ab5 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c379f0_00c379f0.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c379f0_00c379f0.cpp
+@@ -1,17 +1,7 @@
+-// Leaf: ?ForwardToMember_00c379f0@T@@QAEXXZ
+-// Name: ForwardToMember_00c379f0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardToMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Forwarder to a member of the sub-object pointer at this+0x4. VC7.1 tail-calls
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_00c37990(); };
+-struct T {
+-    char pad[0x4];
+-    Sub* sub;
+-    void ForwardToMember_00c379f0();
+-};
+-#pragma pack(pop)
+-void T::ForwardToMember_00c379f0() { this->sub->Run_00c37990(); }
+\ No newline at end of file
++// CCreateEntryVisitor::Visit(void* item) -- creates the entry of one item: tail call to the emitter's CreateEntry 0x00C37990
++// Leaf: ?Visit@CCreateEntryVisitor@@UAEXPAX@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C379F0, 8 bytes: slot 0 of vtable 0x012B528C.
++// Identity (descriptive, style): libpk has no PDB or RTTI and the GameCODA SDK does not name the class; see libpk/CSoundEmitter.h.
++// TU: Option S thin row of the unit 0x00C37C40.
++#include "../src/compiled/00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp"
+diff --git a/rebuild/src/compiled/00/c4/SQueuedSoundEvent_operator_00c49100.cpp b/rebuild/src/compiled/00/c4/SQueuedSoundEvent_operator_00c49100.cpp
+index 31cba59606..b3dac230a5 100644
+--- a/rebuild/src/compiled/00/c4/SQueuedSoundEvent_operator_00c49100.cpp
++++ b/rebuild/src/compiled/00/c4/SQueuedSoundEvent_operator_00c49100.cpp
+@@ -1,21 +1,15 @@
+ // SQueuedSoundEvent::operator=(const SQueuedSoundEvent& other) -- assignment of a 0x40-byte record held in a libpk CStaticQueue (two words, a position, an intelligent creature pointer, two words, a 16-byte block, three words)
+-// Leaf: ??4SQueuedSoundEvent
++// Leaf: ??4SQueuedSoundEvent@@QAEAAU0@ABU0@@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C49100, length 117 bytes (128 with padding).
+-// Callees: CIntelligentPointer<CThingCreatureBase>::operator= @ 0x00C16950 (the member at +0x14).
++// Callees: PKCWideString::operator= @ 0x00C16950 (the member at +0x14).
+ // Label: the manifest's "CEnginePrimitive2DText::operator=" is propagated. The only caller is the queue push @ 0x00C49010,
+ // whose overflow message names "libpk\PKCStaticQueue.h" ("This queue is full!") and which stores into slot
+ // `tail * 0x40` of the ring; the record type is unnamed in the tree, so it is named descriptively.
+ // Shape: the memberwise copy written out in the body (VC7.1 out-lines a record whose member has its own assignment): plain
+ // words as dword moves, the 12-byte position and the 16-byte block as nested POD records (`lea` both sides + moves), the
+-// 8-byte CIntelligentPointer (vptr + item) through its operator=; returns *this.
+-class CThingCreatureBase;
+-
+-struct CIntelligentPointer {                       // CIntelligentPointer<CThingCreatureBase>: vptr + item
+-    virtual void v00();
+-    void* m_pItem;
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other);   // 0x00C16950
+-};
++// 8-byte PKCWideString through its operator=; returns *this.
++#include "libpk/PKCWideString.h"
+ 
+ #include "engine/C3DVector.h"
+ 
+@@ -27,7 +21,7 @@ struct SQueuedSoundEvent {                         // 0x40 bytes
+     unsigned long       m_id;                      // +0x00
+     unsigned long       m_kind;                    // +0x04
+     C3DVector           m_position;                // +0x08
+-    CIntelligentPointer m_creature;                // +0x14
++    PKCWideString       m_name;                    // +0x14
+     unsigned long       m_param1C;                 // +0x1C
+     unsigned long       m_param20;                 // +0x20
+     SFourWords          m_block;                   // +0x24
+@@ -42,7 +36,7 @@ SQueuedSoundEvent& SQueuedSoundEvent::operator=(const SQueuedSoundEvent& other)
+     m_id = other.m_id;
+     m_kind = other.m_kind;
+     m_position = other.m_position;
+-    m_creature = other.m_creature;
++    m_name = other.m_name;
+     m_param1C = other.m_param1C;
+     m_param20 = other.m_param20;
+     m_block = other.m_block;
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214660_01214660.cpp b/rebuild/src/compiled/01/21/global_Unwind01214660_01214660.cpp
+index 7e77c0bbea..a53616e336 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01214660_01214660.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214660_01214660.cpp
+@@ -7,4 +7,5 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214660, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c3/CEntryHost00c37990_CreateEntry_00c37990.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214687_01214687.cpp b/rebuild/src/compiled/01/21/global_Unwind01214687_01214687.cpp
+index ed71083033..d9a24e7fd5 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01214687_01214687.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214687_01214687.cpp
+@@ -7,4 +7,5 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214687, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214699_01214699.cpp b/rebuild/src/compiled/01/21/global_Unwind01214699_01214699.cpp
+index 3bd4d519b8..243cdfa28e 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01214699_01214699.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214699_01214699.cpp
+@@ -5,4 +5,5 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214699, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012146a4_012146a4.cpp b/rebuild/src/compiled/01/21/global_Unwind012146a4_012146a4.cpp
+index b25a0b6c87..fb9699ca0e 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012146a4_012146a4.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012146a4_012146a4.cpp
+@@ -7,4 +7,5 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012146A4, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0xb) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90.cpp"
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012146ac_012146ac.cpp b/rebuild/src/compiled/01/21/global_Unwind012146ac_012146ac.cpp
+index ab622c4d43..e6b9510af4 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012146ac_012146ac.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012146ac_012146ac.cpp
+@@ -7,4 +7,5 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012146AC, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x13) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
++// Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90.cpp"
+\ No newline at end of file
+diff --git a/rebuild/tests/00/c3/CAllocateVisitor_CAllocateVisitor_00c36270_test.cpp b/rebuild/tests/00/c3/CAllocateVisitor_CAllocateVisitor_00c36270_test.cpp
+index 5d4caa7ac8..3beb71ea9e 100644
+--- a/rebuild/tests/00/c3/CAllocateVisitor_CAllocateVisitor_00c36270_test.cpp
++++ b/rebuild/tests/00/c3/CAllocateVisitor_CAllocateVisitor_00c36270_test.cpp
+@@ -1,16 +1,31 @@
+-// Behaviour test for 00c36270: CAllocateVisitor constructor -- keeps the world, dispatches Visit through the interface
++// Behaviour test of the visitor that CResourceWorld::AllocateForAll (unit 0x00C362F0) sends over the owner set: the constructor
+ #include <cstdio>
+-struct CResourceWorld { int m_allocs; void AllocateFor(void*) { ++m_allocs; } };
+-struct IItemVisitor { virtual void Visit(void* item) = 0; virtual ~IItemVisitor() {} };
+-struct CAllocateVisitor : IItemVisitor {
+-    CResourceWorld* m_pWorld;
+-    CAllocateVisitor(CResourceWorld* world) : m_pWorld(world) {}
+-    virtual void Visit(void* item) { m_pWorld->AllocateFor(item); }
+-};
++#include <cstring>
++#include <new>
++#include "libpk/CAllocateVisitor.h"
++
++struct CResourceWorld { void AllocateFor(void* owner); };                                            // 0x00C36180
++static CResourceWorld* g_world; static void* g_owner; static int g_calls, g_frees; static void* g_freed;
++void CResourceWorld::AllocateFor(void* owner) { g_world = this; g_owner = owner; ++g_calls; }
++void operator delete(void* block) throw() { ++g_frees; g_freed = block; }                           // 0x00BFE9BC
++
+ int main()
+ {
+-    CResourceWorld w; w.m_allocs = 0; CAllocateVisitor v(&w); IItemVisitor* p = &v; int a, b; p->Visit(&a); p->Visit(&b);
+-    if (v.m_pWorld != &w || w.m_allocs != 2 || sizeof(v) != 8) { std::printf("00c36270_TEST FAIL\n"); return 1; }
+-    std::printf("00c36270_TEST PASS\n");
+-    return 0;
++    unsigned char room[64]; std::memset(room, 0, sizeof room);
++    CResourceWorld world; int owner = 7;
++    CAllocateVisitor* visitor = new (room) CAllocateVisitor(&world);
++    bool ok = visitor->m_pWorld == &world;
++    CVtable_012b465c* base = visitor;
++    base->Visit(&owner);                                    // slot 0
++    ok = ok && g_calls == 1 && g_world == &world && g_owner == &owner;
++    void* table = *reinterpret_cast<void**>(room);
++    base->~CVtable_012b465c();                              // slot 1, flag 0
++    ok = ok && g_frees == 0 && *reinterpret_cast<void**>(room) != table && visitor->m_pWorld == &world;      // the base's table is back
++    visitor = new (room) CAllocateVisitor(&world);
++    ok = ok && *reinterpret_cast<void**>(room) == table;
++    base = visitor;
++    delete base;                                            // slot 1, flag 1
++    ok = ok && g_frees == 1 && g_freed == room;
++    std::printf(ok ? "00c36270_TEST PASS\n" : "00c36270_TEST FAIL\n");
++    return ok ? 0 : 1;
+ }
+diff --git a/rebuild/tests/00/c3/CBase_CBase_00c36690_test.cpp b/rebuild/tests/00/c3/CBase_CBase_00c36690_test.cpp
+index 37d9873793..98d95a5cfd 100644
+--- a/rebuild/tests/00/c3/CBase_CBase_00c36690_test.cpp
++++ b/rebuild/tests/00/c3/CBase_CBase_00c36690_test.cpp
+@@ -1,19 +1,31 @@
++// Behaviour test of the visitor that CResourceWorld::AllocateForAll (unit 0x00C362F0) sends over the owner set: the destructor
+ #include <cstdio>
+-#include <cstdlib>
++#include <cstring>
+ #include <new>
+-static int g_own = 0, g_base = 0, g_after = 0, g_freed = 0;
+-void operator delete(void* p) { ++g_freed; std::free(p); }
+-struct CBase { virtual void Visit() { ++g_after; } virtual ~CBase() { Call(this); ++g_base; } static void Call(CBase* object) { object->Visit(); } };
+-struct CDerived : public CBase { virtual void Visit() { ++g_own; } };                    // implicit destructor, as the class of this row
++#include "libpk/CAllocateVisitor.h"
++
++struct CResourceWorld { void AllocateFor(void* owner); };                                            // 0x00C36180
++static CResourceWorld* g_world; static void* g_owner; static int g_calls, g_frees; static void* g_freed;
++void CResourceWorld::AllocateFor(void* owner) { g_world = this; g_owner = owner; ++g_calls; }
++void operator delete(void* block) throw() { ++g_frees; g_freed = block; }                           // 0x00BFE9BC
++
+ int main()
+ {
+-    void* block = std::malloc(sizeof(CDerived)); CDerived* object = new (block) CDerived; CBase* base = object;
+-    CBase::Call(base);
+-    bool ok = g_own == 1 && g_after == 0;
+-    object->~CDerived();
+-    ok = ok && g_own == 1 && g_after == 1 && g_base == 1 && g_freed == 0;
+-    std::free(block);
+-    if (!ok) { std::printf("00c36690_TEST FAIL\n"); return 1; }
+-    std::printf("PASS_00c36690\n");
+-    return 0;
++    unsigned char room[64]; std::memset(room, 0, sizeof room);
++    CResourceWorld world; int owner = 7;
++    CAllocateVisitor* visitor = new (room) CAllocateVisitor(&world);
++    bool ok = visitor->m_pWorld == &world;
++    CVtable_012b465c* base = visitor;
++    base->Visit(&owner);                                    // slot 0
++    ok = ok && g_calls == 1 && g_world == &world && g_owner == &owner;
++    void* table = *reinterpret_cast<void**>(room);
++    base->~CVtable_012b465c();                              // slot 1, flag 0
++    ok = ok && g_frees == 0 && *reinterpret_cast<void**>(room) != table && visitor->m_pWorld == &world;      // the base's table is back
++    visitor = new (room) CAllocateVisitor(&world);
++    ok = ok && *reinterpret_cast<void**>(room) == table;
++    base = visitor;
++    delete base;                                            // slot 1, flag 1
++    ok = ok && g_frees == 1 && g_freed == room;
++    std::printf(ok ? "PASS_00c36690\n" : "FAIL_00c36690\n");
++    return ok ? 0 : 1;
+ }
+diff --git a/rebuild/tests/00/c3/CBase_CBase_00c37f10_test.cpp b/rebuild/tests/00/c3/CBase_CBase_00c37f10_test.cpp
+index 2c89a8da0c..84ad5dfaef 100644
+--- a/rebuild/tests/00/c3/CBase_CBase_00c37f10_test.cpp
++++ b/rebuild/tests/00/c3/CBase_CBase_00c37f10_test.cpp
+@@ -1,2 +1,31 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c37f10\n"); return 0; }
+\ No newline at end of file
++// Behaviour test of the visitor that CSoundEmitter::CreateEntriesForSource (unit 0x00C37C40) sends over the items of its source: the destructor
++#include <cstdio>
++#include <cstring>
++#include <new>
++#include "libpk/CSoundEmitter.h"
++
++static CSoundEmitter* g_emitter; static void* g_item; static int g_entries, g_frees; static void* g_freed;
++void CSoundEmitter::CreateEntry(void* item) { g_emitter = this; g_item = item; ++g_entries; }       // 0x00C37990
++void operator delete(void* block) throw() { ++g_frees; g_freed = block; }                           // 0x00BFE9BC
++
++int main()
++{
++    unsigned char room[64]; std::memset(room, 0, sizeof room);
++    unsigned char space[64]; CSoundEmitter* emitter = reinterpret_cast<CSoundEmitter*>(space);
++    CCreateEntryVisitor* visitor = new (room) CCreateEntryVisitor(emitter);
++    bool ok = visitor->m_pEmitter == emitter;
++    int item = 7;
++    CVtable_012b465c* base = visitor;
++    base->Visit(&item);                                     // slot 0
++    ok = ok && g_entries == 1 && g_emitter == emitter && g_item == &item;
++    void* table = *reinterpret_cast<void**>(room);
++    base->~CVtable_012b465c();                              // slot 1, flag 0
++    ok = ok && g_frees == 0 && *reinterpret_cast<void**>(room) != table && visitor->m_pEmitter == emitter;      // the base's table is back
++    visitor = new (room) CCreateEntryVisitor(emitter);
++    ok = ok && *reinterpret_cast<void**>(room) == table;
++    base = visitor;
++    delete base;                                            // slot 1, flag 1
++    ok = ok && g_frees == 1 && g_freed == room;
++    std::printf(ok ? "PASS_00c37f10\n" : "FAIL_00c37f10\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366a0_test.cpp b/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366a0_test.cpp
+index a359fead27..1690ec93d1 100644
+--- a/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366a0_test.cpp
++++ b/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366a0_test.cpp
+@@ -1,40 +1,31 @@
++// Behaviour test of the visitor that CResourceWorld::AllocateForAll (unit 0x00C362F0) sends over the owner set: the deleting destructor
+ #include <cstdio>
+-#include <cstdlib>
++#include <cstring>
+ #include <new>
+-static int g_own = 0, g_base = 0, g_after = 0, g_freed = 0;
+-static void* g_block = 0;
+-void operator delete(void* p) { if (p == g_block) ++g_freed; }                             // counts only; main frees the memory
+-struct CBase { virtual void Visit() { ++g_after; } virtual ~CBase() { Call(this); ++g_base; } static void Call(CBase* object) { object->Visit(); } };
+-struct CDerived : public CBase { virtual void Visit() { ++g_own; } };                    // implicit destructor, as the class of this row
+-static CBase* Build(void* block)
+-{
+-    g_own = g_base = g_after = g_freed = 0; g_block = block;
+-    CBase* base = new (block) CDerived;
+-    CBase::Call(base);
+-    return base;
+-}
+-typedef void* (__fastcall* DeletingDestructor)(CBase* object, int unused, unsigned int flags);   // the thiscall slot, called by hand to see its result
+-int main()
+-{
+-    void* first = std::malloc(sizeof(CDerived)); void* second = std::malloc(sizeof(CDerived)); void* third = std::malloc(sizeof(CDerived));
+-    int failed = 0;
++#include "libpk/CAllocateVisitor.h"
+ 
+-    CBase* base = Build(first);
+-    base->~CBase();                    // through the vtable, flags 0: destroyed, not freed
+-    if (g_own != 1 || g_after != 1 || g_base != 1 || g_freed != 0) { std::printf("00c366a0 FAIL no-free path\n"); failed = 1; }
++struct CResourceWorld { void AllocateFor(void* owner); };                                            // 0x00C36180
++static CResourceWorld* g_world; static void* g_owner; static int g_calls, g_frees; static void* g_freed;
++void CResourceWorld::AllocateFor(void* owner) { g_world = this; g_owner = owner; ++g_calls; }
++void operator delete(void* block) throw() { ++g_frees; g_freed = block; }                           // 0x00BFE9BC
+ 
+-    base = Build(second);
+-    delete base;                       // through the vtable, flags 1: destroyed and freed
+-    if (g_own != 1 || g_after != 1 || g_base != 1 || g_freed != 1) { std::printf("00c366a0 FAIL free path\n"); failed = 1; }
+-
+-    for (unsigned int flags = 0; flags < 2; ++flags) {          // the slot returns the object, freed or not
+-        base = Build(third);
+-        void* result = (*reinterpret_cast<DeletingDestructor**>(base))[1](base, 0, flags);
+-        if (result != third || g_base != 1 || g_freed != (int)flags) { std::printf("00c366a0 FAIL result, flags %u\n", flags); failed = 1; }
+-    }
+-
+-    std::free(first); std::free(second); std::free(third);
+-    if (failed) return 1;
+-    std::printf("PASS_00c366a0\n");
+-    return 0;
++int main()
++{
++    unsigned char room[64]; std::memset(room, 0, sizeof room);
++    CResourceWorld world; int owner = 7;
++    CAllocateVisitor* visitor = new (room) CAllocateVisitor(&world);
++    bool ok = visitor->m_pWorld == &world;
++    CVtable_012b465c* base = visitor;
++    base->Visit(&owner);                                    // slot 0
++    ok = ok && g_calls == 1 && g_world == &world && g_owner == &owner;
++    void* table = *reinterpret_cast<void**>(room);
++    base->~CVtable_012b465c();                              // slot 1, flag 0
++    ok = ok && g_frees == 0 && *reinterpret_cast<void**>(room) != table && visitor->m_pWorld == &world;      // the base's table is back
++    visitor = new (room) CAllocateVisitor(&world);
++    ok = ok && *reinterpret_cast<void**>(room) == table;
++    base = visitor;
++    delete base;                                            // slot 1, flag 1
++    ok = ok && g_frees == 1 && g_freed == room;
++    std::printf(ok ? "PASS_00c366a0\n" : "FAIL_00c366a0\n");
++    return ok ? 0 : 1;
+ }
+diff --git a/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37f20_test.cpp b/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37f20_test.cpp
+index 222060fa0e..49d8ca39c5 100644
+--- a/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37f20_test.cpp
++++ b/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37f20_test.cpp
+@@ -1,55 +1,31 @@
++// Behaviour test of the visitor that CSoundEmitter::CreateEntriesForSource (unit 0x00C37C40) sends over the items of its source: the deleting destructor
+ #include <cstdio>
++#include <cstring>
++#include <new>
++#include "libpk/CSoundEmitter.h"
+ 
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c37f10(CLandscapeBackgroundPatch* self)
+-{
+-    g_last_dtor = self;
+-    self->destroyed = 1;
+-}
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c37f10(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
++static CSoundEmitter* g_emitter; static void* g_item; static int g_entries, g_frees; static void* g_freed;
++void CSoundEmitter::CreateEntry(void* item) { g_emitter = this; g_item = item; ++g_entries; }       // 0x00C37990
++void operator delete(void* block) throw() { ++g_frees; g_freed = block; }                           // 0x00BFE9BC
+ 
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
+-    std::printf("CLandscapeBackgroundPatch_00c37f20_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    unsigned char room[64]; std::memset(room, 0, sizeof room);
++    unsigned char space[64]; CSoundEmitter* emitter = reinterpret_cast<CSoundEmitter*>(space);
++    CCreateEntryVisitor* visitor = new (room) CCreateEntryVisitor(emitter);
++    bool ok = visitor->m_pEmitter == emitter;
++    int item = 7;
++    CVtable_012b465c* base = visitor;
++    base->Visit(&item);                                     // slot 0
++    ok = ok && g_entries == 1 && g_emitter == emitter && g_item == &item;
++    void* table = *reinterpret_cast<void**>(room);
++    base->~CVtable_012b465c();                              // slot 1, flag 0
++    ok = ok && g_frees == 0 && *reinterpret_cast<void**>(room) != table && visitor->m_pEmitter == emitter;      // the base's table is back
++    visitor = new (room) CCreateEntryVisitor(emitter);
++    ok = ok && *reinterpret_cast<void**>(room) == table;
++    base = visitor;
++    delete base;                                            // slot 1, flag 1
++    ok = ok && g_frees == 1 && g_freed == room;
++    std::printf(ok ? "CLandscapeBackgroundPatch_00c37f20_TEST PASS\n" : "CLandscapeBackgroundPatch_00c37f20_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c3/gapscan_sub00c36260_00c36260_test.cpp b/rebuild/tests/00/c3/gapscan_sub00c36260_00c36260_test.cpp
+index dc0024e548..6520d7d9a7 100644
+--- a/rebuild/tests/00/c3/gapscan_sub00c36260_00c36260_test.cpp
++++ b/rebuild/tests/00/c3/gapscan_sub00c36260_00c36260_test.cpp
+@@ -1,2 +1,31 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c36260\n"); return 0; }
+\ No newline at end of file
++// Behaviour test of the visitor that CResourceWorld::AllocateForAll (unit 0x00C362F0) sends over the owner set: Visit
++#include <cstdio>
++#include <cstring>
++#include <new>
++#include "libpk/CAllocateVisitor.h"
++
++struct CResourceWorld { void AllocateFor(void* owner); };                                            // 0x00C36180
++static CResourceWorld* g_world; static void* g_owner; static int g_calls, g_frees; static void* g_freed;
++void CResourceWorld::AllocateFor(void* owner) { g_world = this; g_owner = owner; ++g_calls; }
++void operator delete(void* block) throw() { ++g_frees; g_freed = block; }                           // 0x00BFE9BC
++
++int main()
++{
++    unsigned char room[64]; std::memset(room, 0, sizeof room);
++    CResourceWorld world; int owner = 7;
++    CAllocateVisitor* visitor = new (room) CAllocateVisitor(&world);
++    bool ok = visitor->m_pWorld == &world;
++    CVtable_012b465c* base = visitor;
++    base->Visit(&owner);                                    // slot 0
++    ok = ok && g_calls == 1 && g_world == &world && g_owner == &owner;
++    void* table = *reinterpret_cast<void**>(room);
++    base->~CVtable_012b465c();                              // slot 1, flag 0
++    ok = ok && g_frees == 0 && *reinterpret_cast<void**>(room) != table && visitor->m_pWorld == &world;      // the base's table is back
++    visitor = new (room) CAllocateVisitor(&world);
++    ok = ok && *reinterpret_cast<void**>(room) == table;
++    base = visitor;
++    delete base;                                            // slot 1, flag 1
++    ok = ok && g_frees == 1 && g_freed == room;
++    std::printf(ok ? "PASS_00c36260\n" : "FAIL_00c36260\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c3/gapscan_sub00c379f0_00c379f0_test.cpp b/rebuild/tests/00/c3/gapscan_sub00c379f0_00c379f0_test.cpp
+index c302dfff55..f7b15b847e 100644
+--- a/rebuild/tests/00/c3/gapscan_sub00c379f0_00c379f0_test.cpp
++++ b/rebuild/tests/00/c3/gapscan_sub00c379f0_00c379f0_test.cpp
+@@ -1,2 +1,31 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c379f0\n"); return 0; }
+\ No newline at end of file
++// Behaviour test of the visitor that CSoundEmitter::CreateEntriesForSource (unit 0x00C37C40) sends over the items of its source: Visit
++#include <cstdio>
++#include <cstring>
++#include <new>
++#include "libpk/CSoundEmitter.h"
++
++static CSoundEmitter* g_emitter; static void* g_item; static int g_entries, g_frees; static void* g_freed;
++void CSoundEmitter::CreateEntry(void* item) { g_emitter = this; g_item = item; ++g_entries; }       // 0x00C37990
++void operator delete(void* block) throw() { ++g_frees; g_freed = block; }                           // 0x00BFE9BC
++
++int main()
++{
++    unsigned char room[64]; std::memset(room, 0, sizeof room);
++    unsigned char space[64]; CSoundEmitter* emitter = reinterpret_cast<CSoundEmitter*>(space);
++    CCreateEntryVisitor* visitor = new (room) CCreateEntryVisitor(emitter);
++    bool ok = visitor->m_pEmitter == emitter;
++    int item = 7;
++    CVtable_012b465c* base = visitor;
++    base->Visit(&item);                                     // slot 0
++    ok = ok && g_entries == 1 && g_emitter == emitter && g_item == &item;
++    void* table = *reinterpret_cast<void**>(room);
++    base->~CVtable_012b465c();                              // slot 1, flag 0
++    ok = ok && g_frees == 0 && *reinterpret_cast<void**>(room) != table && visitor->m_pEmitter == emitter;      // the base's table is back
++    visitor = new (room) CCreateEntryVisitor(emitter);
++    ok = ok && *reinterpret_cast<void**>(room) == table;
++    base = visitor;
++    delete base;                                            // slot 1, flag 1
++    ok = ok && g_frees == 1 && g_freed == room;
++    std::printf(ok ? "PASS_00c379f0\n" : "FAIL_00c379f0\n");
++    return ok ? 0 : 1;
++}

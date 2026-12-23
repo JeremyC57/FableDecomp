@@ -1,0 +1,4 @@
+symbol	shape	source	note
+??_GCTCTavernGame@@UAEPAXI@Z	addr:005eda30	B_IPTR_1	slot 0 of the CTCTavernGame vftable 0x012560BC that 0x005EC8A0 stores (reached by the leaf through its class table); 30 bytes, equal to retail
+??_GCTCTavernGameShoveHaPenny@@UAEPAXI@Z	addr:007d2240	B_IPTR_1	slot 0 of the CTCTavernGameShoveHaPenny vftable 0x0126F2F4 that 0x007D09C0 stores (reached by the leaf through its class table); 30 bytes, equal to retail
+??_GCTCTavernGameCoinGolf@@UAEPAXI@Z	addr:007d4d90	B_IPTR_1	slot 0 of the CTCTavernGameCoinGolf vftable 0x0126F49C that 0x007D49E0 stores (reached by the leaf through its class table); 30 bytes, equal to retail

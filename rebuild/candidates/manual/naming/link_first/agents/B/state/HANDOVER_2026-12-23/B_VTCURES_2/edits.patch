@@ -1,0 +1,95 @@
+diff --git a/rebuild/src/compiled/00/4d/CTCStockItem_scalardeletingdestructor_004de431.cpp b/rebuild/src/compiled/00/4d/CTCStockItem_scalardeletingdestructor_004de431.cpp
+index 794ffdd979e19769c0f4ae1725aa8c45ede1cddb..02dac1c3062b4186e3d3e2d2daa704ac84c2f3aa 100644
+--- a/rebuild/src/compiled/00/4d/CTCStockItem_scalardeletingdestructor_004de431.cpp
++++ b/rebuild/src/compiled/00/4d/CTCStockItem_scalardeletingdestructor_004de431.cpp
+@@ -1,11 +1,6 @@
+-#pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x004DE44D now binds its PDB spelling ??1CTCStockItem@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCStockItem_Destruct@@YIXPAX@Z.
+-class CTCStockItem { public: virtual ~CTCStockItem(); };
+-void* __fastcall CTCStockItem_ScalarDeletingDestructor(void* item, int, unsigned int flags)
+-{
+-    reinterpret_cast<CTCStockItem*>(item)->CTCStockItem::~CTCStockItem();
+-    if (flags & 1)
+-        operator delete(item);
+-    return item;
+-}
+\ No newline at end of file
++// CTCStockItem::`scalar deleting destructor'(unsigned int) -- ~CTCStockItem 0x004DE44D, then operator delete when bit 0 of the flags is set
++// Leaf: ??_GCTCStockItem@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DE431, 28 bytes, thiscall `ret 4`. Slot 0 of the vftable 0x01240C1C.
++// Name: Ego_d.pdb (one PDB); the other PDBs list the vector form (`??_E`) for the class. The table and the destructor it calls prove the class. Was a stand-in name.
++// TU: Option S, one compiland with the constructor 0x004DC737, whose class table makes VC7.1 emit it; this row adds no code.
++#include "../src/compiled/00/4d/CTCStockItem_CTCStockItem_004dc737.cpp"
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCPSCRenderSprite_scalardeletingdestructor_00afe5a0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCPSCRenderSprite_scalardeletingdestructor_00afe5a0.cpp
+index 7aa65aeacfc4ad0447311f007130bdaf8400e014..5304e08df789bd914c7b8f143522bceba328a306 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCPSCRenderSprite_scalardeletingdestructor_00afe5a0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCPSCRenderSprite_scalardeletingdestructor_00afe5a0.cpp
+@@ -1,14 +1,6 @@
+-struct CPSCRenderSprite {
+-    void* vftable;
+-};
+-
+-void __fastcall CPSCRenderSprite_dtor(CPSCRenderSprite* sprite);
+-void operator delete(void*);
+-
+-void* __fastcall CPSCRenderSprite_scalar_deleting_destructor(CPSCRenderSprite* sprite, int edx_unused, unsigned int flags)
+-{
+-    CPSCRenderSprite_dtor(sprite);
+-    if (flags & 1)
+-        operator delete(sprite);
+-    return sprite;
+-}
+\ No newline at end of file
++// NParticleEngine::CPSCRenderSprite::`scalar deleting destructor'(unsigned int) -- ~CPSCRenderSprite 0x00AFBBD0, then operator delete when bit 0 of the flags is set
++// Leaf: ??_GCPSCRenderSprite@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AFE5A0, 28 bytes, thiscall `ret 4`. Slot 0 of the vftable 0x0129F67C.
++// Name: Ego_d.pdb (one PDB); the other PDBs list the vector form (`??_E`) for the class. The table and the destructor it calls prove the class. Was a stand-in name.
++// TU: Option S, one compiland with the constructor 0x00AFB7C0, whose class table makes VC7.1 emit it; this row adds no code.
++#include "../src/compiled/00/af/NParticleEngineCPSCRenderSprite_CPSCRenderSprite_00afb7c0.cpp"
+diff --git a/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_scalardeletingdestructor_00b05ad0.cpp b/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_scalardeletingdestructor_00b05ad0.cpp
+index 388dc3081019cf6799391c60ea43e8582663790d..2c4f9660323e0e8f6724fe8f93a3ba3c6bb058b5 100644
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_scalardeletingdestructor_00b05ad0.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_scalardeletingdestructor_00b05ad0.cpp
+@@ -1,8 +1,6 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CPSCRenderMesh { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CPSCRenderMesh::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// NParticleEngine::CPSCRenderMesh::`scalar deleting destructor'(unsigned int) -- ~CPSCRenderMesh 0x00B017F0, then operator delete when bit 0 of the flags is set
++// Leaf: ??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B05AD0, 28 bytes, thiscall `ret 4`. Slot 0 of the vftable 0x0129F96C.
++// Name: Ego_d.pdb (one PDB); the other PDBs list the vector form (`??_E`) for the class. The table and the destructor it calls prove the class. Was a stand-in name.
++// TU: Option S, one compiland with the constructor 0x00B012E0, whose class table makes VC7.1 emit it; this row adds no code.
++#include "../src/compiled/00/b0/NParticleEngineCPSCRenderMesh_CPSCRenderMesh_00b012e0.cpp"
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_scalardeletingdestructor_00b1ffa0.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_scalardeletingdestructor_00b1ffa0.cpp
+index 5ff55d9916892585303d923e0ae448ee209e060b..703a31509b90af7e4e31e18712146f9809651459 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_scalardeletingdestructor_00b1ffa0.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_scalardeletingdestructor_00b1ffa0.cpp
+@@ -1,14 +1,6 @@
+-struct CPSCDecalRenderer {
+-    void* vftable;
+-};
+-
+-void __fastcall CPSCDecalRenderer_dtor(CPSCDecalRenderer* renderer);
+-void operator delete(void*);
+-
+-void* __fastcall CPSCDecalRenderer_scalar_deleting_destructor(CPSCDecalRenderer* renderer, int edx_unused, unsigned int flags)
+-{
+-    CPSCDecalRenderer_dtor(renderer);
+-    if (flags & 1)
+-        operator delete(renderer);
+-    return renderer;
+-}
+\ No newline at end of file
++// NParticleEngine::CPSCDecalRenderer::`scalar deleting destructor'(unsigned int) -- ~CPSCDecalRenderer 0x00B1FFC0, then operator delete when bit 0 of the flags is set
++// Leaf: ??_GCPSCDecalRenderer@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B1FFA0, 28 bytes, thiscall `ret 4`. Slot 0 of the vftable 0x012A09BC.
++// Name: Ego_r.pdb (one PDB); the other PDBs list the vector form (`??_E`) for the class. The table and the destructor it calls prove the class. Was a stand-in name.
++// TU: Option S, one compiland with the constructor 0x00B1DFD0, whose class table makes VC7.1 emit it; this row adds no code.
++#include "../src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_CPSCDecalRenderer_00b1dfd0.cpp"

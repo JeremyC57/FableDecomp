@@ -1,0 +1,160 @@
+diff --git a/rebuild/src/compiled/00/6e/CCombatManager_GetCombatantInfo_006e9360.cpp b/rebuild/src/compiled/00/6e/CCombatManager_GetCombatantInfo_006e9360.cpp
+index 8b20e49a5585b7de9a82a95210357262409d8ded..7343f47fd199a928ea4be85bb2e989e5cdde50de 100644
+--- a/rebuild/src/compiled/00/6e/CCombatManager_GetCombatantInfo_006e9360.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatManager_GetCombatantInfo_006e9360.cpp
+@@ -1,43 +1,37 @@
+-// CCombatManager::GetCombatantInfo(const CThingCreatureBase& creature) const -- the creature's combatant record: copy its
+-//   64-bit UniqueID (+0x18/+0x1c) into a local key, find it in the Combatants map at +0x10 and return the found node's
+-//   mapped CCombatantInfo (+0x18); the caller relies on the creature being registered.
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006E9360, 41 bytes, thiscall `ret 4`.
+-// Identity: Ego_r.pdb names exactly two overloads, in this order: ?GetCombatantInfo@CCombatManager@@QBEABUCCombatantInfo@@
+-//   ABVCThingCreatureBase@@@Z (public const) then ?GetCombatantInfo@CCombatManager@@AAEAAUCCombatantInfo@@ABVCThingCreature
+-//   Base@@@Z (private); retail has two byte-identical bodies in the same order, 0x006E9360 then 0x006E9390. 0x006E9360 is
+-//   called from outside the class (CThingCreatureBase::GetShotAccuracyPercentage, CombatDialogueManager::GetBestSpeechForCreature,
+-//   the anonymous IsInMeleeWithCombatWheelAttackers(const CThingCreatureBase&), CMeleeCombatAbilityDef::IsAbilityValid, ...),
+-//   so it is the public const overload; 0x006E9390 (no direct callers) is the private one. Ego_r.pdb CCombatManager::
+-//   Combatants is map<unsigned __int64, CCombatantInfo> keyed by CThing::UniqueID (+0x18). The manifest's
+-//   CSurface::GetHeight and the catalog's CUIDMapOwner_* names are propagated / placeholders. FINDINGS chunks 407 + 408.
+-// Callees: the Combatants tree's node find @ 0x006F0250 (thiscall on the tree, key by reference, node pointer in eax).
+-// Shape: an 8-byte frame for the key copy (low word stored before the push, high word after `add ecx,10h`),
+-//   `lea edx,[esp] ; push edx`, then `add eax,18h`, `ret 4`.
+ // Leaf: ?GetCombatantInfo@CCombatManager@@QBEABUCCombatantInfo@@ABVCThingCreatureBase@@@Z
+-// Name fix (NF199, 2026-11-20, q4389): the invented SCombatantMap / SCombatantNode stand-ins are replaced by the STLport
+-//   map<unsigned __int64, CCombatantInfo> (stlport/fable_map.h); find's out-of-line _M_find<unsigned __int64> 0x006F0250 is declared
+-//   only (FABLE_RETAIL_STLP_TREE_MFIND_DECL, FABLE_RETAIL_STLP_TREE_CONSTFIND for the const find), so the call binds the self row's member-template spelling.
+-struct CCombatantInfo {                           // the mapped value (Ego_r.pdb struct CCombatantInfo; opaque here)
+-    long FirstWord;                                // +0x00
+-};
+-
+-#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#include "fable_compiler.h"
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
++#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
++#define FABLE_RETAIL_MATH_TRIG_TWO_PI
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOMBATMANAGER
++#define FABLE_RETAIL_CCOMBATMANAGER_ISCREATUREONROTATINGCOMBATRING
++#define FABLE_RETAIL_COMBATRING_ASSIGN_PASS27
++#define FABLE_RETAIL_CCOMBATMANAGER_GETCOMBATANTINFO_INLINE
++#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_WHEEL
++#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_GETRING_BODY
++#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
+ #define FABLE_RETAIL_STLP_TREE_CONSTFIND
+-#include "stlport/fable_map.h"
+-#include "engine/CThing.h"
+-class CThingCreatureBase : public CThing { };
+-
+-class CCombatManager {
+-public:
+-    unsigned char  _pad00[0x10];                   // +0x00 vptr, +0x04 RegisteredCombatSequences (STLport map, 12 bytes)
+-    std::map<unsigned __int64, CCombatantInfo> Combatants;   // +0x10
+-    const CCombatantInfo& GetCombatantInfo(const CThingCreatureBase& creature) const;   // 0x006E9360
+-private:
+-    CCombatantInfo& GetCombatantInfo(const CThingCreatureBase& creature);               // 0x006E9390
+-};
++#define FABLE_RETAIL_STLP_TREE_MFIND_NOINLINE
++#include <math.h>
++#include "stlport/fable_containers.h"
++extern const float DELTA_NOTIONAL_ZERO;   // 0x0129BA3C
++#include "engine/C3DVector.h"
++#include "engine/C2DVector.h"
++#include "engine/GFCos.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CCombatManager.h"
+ 
+-const CCombatantInfo& CCombatManager::GetCombatantInfo(const CThingCreatureBase& creature) const
+-{
+-    unsigned __int64 key = creature.GetUniqueID();
+-    return Combatants.find(key)->second;
++// The body is the inline member of engine/CCombatManager.h; the retail copy is its pick-any COMDAT, kept here by an address-of.
++namespace {
++typedef const CCombatantInfo& (CCombatManager::*GetCombatantInfoPtr)(const CThingCreatureBase&) const;
++GetCombatantInfoPtr AddressOfGetCombatantInfo() { return &CCombatManager::GetCombatantInfo; }
+ }
+diff --git a/rebuild/src/compiled/00/6e/CCombatManager_GetPreferredPos_006ea770.cpp b/rebuild/src/compiled/00/6e/CCombatManager_GetPreferredPos_006ea770.cpp
+index 3570fff8ea6917919d204ccb2889815d410f4163..cb4d7e7e5a5ccee2501a54c2052dc37e9aeacd18 100644
+--- a/rebuild/src/compiled/00/6e/CCombatManager_GetPreferredPos_006ea770.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatManager_GetPreferredPos_006ea770.cpp
+@@ -132,20 +132,20 @@ class CCombatManager { public:
+     virtual void v00();
+     unsigned char _sequences[0xc];                    // +0x04
+     std::map<unsigned __int64, CCombatantInfo> Combatants;                         // +0x10
+-    const CCombatantInfo& GetCombatantInfo(unsigned __int64 uid) const { return Combatants.find(uid)->second; }
++    const CCombatantInfo& GetCombatantInfo(const CThingCreatureBase& c) const { return Combatants.find(c.GetUID())->second; }
+     C3DVector GetPreferredPos(const CThingCreatureBase& creature) const;
+ };
+ 
+ C3DVector CCombatManager::GetPreferredPos(const CThingCreatureBase& creature) const
+ {
+     if (creature.IsInMeleeAsAttacker()) {
+-        const CCombatantInfo& info = GetCombatantInfo(creature.GetUID());
++        const CCombatantInfo& info = GetCombatantInfo(creature);
+         const CThingCreatureBase* attacked = info.AttackerInfo.Attacked;
+-        const CCombatantInfo& attackedInfo = GetCombatantInfo(attacked->GetUID());
++        const CCombatantInfo& attackedInfo = GetCombatantInfo(*attacked);
+         CPhysicsObject* physics = attacked->PPhysics;
+         C3DVector predicted = (physics->Pos - physics->LastPos) * 7.0f + attacked->GetPos();
+         if (info.AttackerInfo.CombatWheelRingIndex >= 0) {
+-            C3DVector direction = attackedInfo.CombatWheel.GetAttackerPlacementVector(creature, *attacked, info.AttackerInfo.CombatWheelRingIndex);
++                        C3DVector direction = attackedInfo.CombatWheel.GetAttackerPlacementVector(creature, *attacked, info.AttackerInfo.CombatWheelRingIndex);
+             float distance = direction.GetLength();
+             direction *= 1.0f / distance;
+             CTCCreatureNavigation* navigation = creature.GetTCIfPresent<CTCCreatureNavigation>(7);
+diff --git a/rebuild/src/compiled/00/6e/CCombatManager_IsCreatureOnRotatingCombatRing_006e93c0.cpp b/rebuild/src/compiled/00/6e/CCombatManager_IsCreatureOnRotatingCombatRing_006e93c0.cpp
+index c5608a960f5abc70b060d87637a4dce99a560aed..2c14748618854c01106d8a8cad9f76d13e96a35e 100644
+--- a/rebuild/src/compiled/00/6e/CCombatManager_IsCreatureOnRotatingCombatRing_006e93c0.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatManager_IsCreatureOnRotatingCombatRing_006e93c0.cpp
+@@ -1,4 +1,14 @@
++// CCombatManager::IsCreatureOnRotatingCombatRing(const CThingCreatureBase& creature) const -- whether a combat-eligible attacker stands on a ring of its victim's combat wheel that is currently turning (|DeltaRotation| above the tolerance)
+ // Leaf: ?IsCreatureOnRotatingCombatRing@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006E93C0, 139 bytes (144 with int3 padding), thiscall, `ret 4`.
++// Identity: Ego_r.pdb name set `?IsCreatureOnRotatingCombatRing@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z`; same
++//   shape as the landed CCombatManager::SetAttackerRingAsRotating 0x006E9D90 (eligibility test, the attacker's combatant
++//   info, its victim's info, the victim's wheel ring). The catalog's "C3DAnimationBlendState_ProcessCombatRing" is a
++//   propagated label.
++// Callees: the creature combat-eligibility test @ 0x00662410, the combatant map find(const unsigned __int64&) @ 0x006F0250
++//   (twice), CCombatWheel::GetRing(long) const @ 0x006E8520 (landed const overload; no null test after it).
++// Globals: the 1e-4 tolerance @ 0x0129BA3C.
++// Model: the shared engine headers with their opt-ins; no local model.
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
+@@ -42,4 +52,4 @@ bool CCombatManager::IsCreatureOnRotatingCombatRing(const CThingCreatureBase& cr
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6e/CCombatWheel_GetRing_006e8520.cpp b/rebuild/src/compiled/00/6e/CCombatWheel_GetRing_006e8520.cpp
+index 470dd4c5fff15a3f71484a4b82b468ae792d4fac..8da2b4a15963b0eb10bb092a346ae4de28844e04 100644
+--- a/rebuild/src/compiled/00/6e/CCombatWheel_GetRing_006e8520.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatWheel_GetRing_006e8520.cpp
+@@ -1,4 +1,11 @@
++// CCombatWheel::GetRing(long) const -- pointer to the indexed ring, or null when out of range
+ // Leaf: ?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E8520, length 57 bytes (+ int3 padding). No callees.
++// A negative index fails first (`jl`), then the unsigned compare against size() (the signed /28 reciprocal
++// multiply of `last - first`); the element address is `index * 28 + first`. This is the const overload of the byte-identical pair 0x006E84E0 / 0x006E8520.
++// Retail std::vector is {first, last, end_of_storage} (12 bytes, no allocator slot; the Ego_r
++// PDB layouts carry a 16-byte vector, so every member after one sits 4 bytes lower in retail).
++// Model: the shared engine headers with their opt-ins; no local model.
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
+@@ -26,7 +33,6 @@
+ #include "engine/CThingCreatureBase.h"
+ #include "engine/CTCPhysicsBase.h"
+ #include "engine/CCombatManager.h"
+-// Fidelity: scaffolding, not retail: takes the address of the inline member, so that this object emits it as a pick-any COMDAT. Nothing calls it.
+ namespace {
+ typedef const CDefendingCombatantInfo::CCombatRing* (CDefendingCombatantInfo::CCombatWheel::*GetRingMember)(long) const;
+ GetRingMember AddressOfGetRing()

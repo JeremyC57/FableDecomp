@@ -1,0 +1,1416 @@
+diff --git a/rebuild/src/compiled/00/a8/STL_copy_00a82000.cpp b/rebuild/src/compiled/00/a8/STL_copy_00a82000.cpp
+index b90ba733d469ec6648948903699e6c76f0348d1b..c8b7bf378f7cf22334356ba17c6ce9c0b64f4ff8 100644
+--- a/rebuild/src/compiled/00/a8/STL_copy_00a82000.cpp
++++ b/rebuild/src/compiled/00/a8/STL_copy_00a82000.cpp
+@@ -1,136 +1,11 @@
+-// std::__copy(SSwitchableLineList* first, SSwitchableLineList* last, SSwitchableLineList* result, const random_access_iterator_tag&, int*) -- STLport random-access copy of the 16-byte (unsigned __int64 ID, list of lines) switchable line-list entries: counted forward assignment, returns the advanced result
+-// Leaf: ??$__copy@
++// std::__copy for std::pair<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> > > -- STLport 4.6
++// Leaf: ??$__copy@PBU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@PAU12@H@std@@YIPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A82000, 67 bytes (+ int3 padding to 80), `ret 0Ch` (/Gr: first in ecx, last in
+-//   edx; result, the tag reference and the null distance pointer on the stack).
+ // Callees: list<C2DLineF>::operator= 0x00517720.
+-// Identity: element = pair<unsigned __int64, list<C2DLineF> > (CNavigationLayer::SwitchableLineLists, Ego_r.pdb
+-//   CVectorMap<unsigned __int64, list<C2DLineF> >); the 16-byte stride gives `sar edx,4`. Catalog
+-//   `_Move<CEngineTextureMorph*,CEngineTextureMorph*>` is propagated (wrong element).
+-// Shape: STLport 4.6 verbatim -- `for (_Distance n = last - first; n > 0; --n) { *result = *first; ++first; ++result; }
+-//   return result;`, the pair's implicit assignment inline (two key words, then the list's out-of-line operator=).
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+-inline void* __cdecl operator new(unsigned int, void* __p) { return __p; }   // placement new (null test on the target)
+-
+-class C2DVector {
+-public:
+-    float X;                                                // +0
+-    float Y;                                                // +4
+-};
+-class C2DLineF {                                            // 16 bytes
+-public:
+-    C2DVector Start;                                        // +0x0
+-    C2DVector End;                                          // +0x8
+-};
+-
+-namespace std {
+-class __false_type { public: __false_type() { } };
+-
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator<_Tp>&) { }
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-
+-struct _List_iterator_base {
+-    _List_node_base* _M_node;
+-    _List_iterator_base(_List_node_base* __x) : _M_node(__x) { }
+-};
+-
+-template <class _Tp> struct _Nonconst_traits { typedef _Tp& reference; };
+-template <class _Tp> struct _Const_traits { typedef const _Tp& reference; };
+-
+-template <class _Tp, class _Traits>
+-struct _List_iterator : public _List_iterator_base {
+-    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+-    typedef _List_node<_Tp> _Node;
+-    _List_iterator(_List_node_base* __x) : _List_iterator_base(__x) { }
+-    _List_iterator(const iterator& __x) : _List_iterator_base(__x._M_node) { }   // the copy ctor of `iterator`
+-};
+-
+-template <class _Tp, class _Alloc>
+-class _List_base {
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    typedef allocator<_Tp> allocator_type;
+-    _STLP_alloc_proxy<_List_node_base*, _Node, allocator<_Node> > _M_node;
+-    _List_base(const allocator_type&) : _M_node(allocator<_Node>(), (_List_node_base*)0)
+-    {
+-        _Node* __n = _M_node.allocate(1);
+-        __n->_M_next = __n;
+-        __n->_M_prev = __n;
+-        _M_node._M_data = __n;
+-    }
+-    ~_List_base();                                          // 0x005127A0 (clear, then free the sentinel)
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class list : public _List_base<_Tp, _Alloc> {
+-public:
+-    typedef _List_base<_Tp, _Alloc> _Base;
+-    typedef typename _Base::allocator_type allocator_type;
+-    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+-    typedef _List_iterator<_Tp, _Const_traits<_Tp> >    const_iterator;
+-    allocator_type get_allocator() const { return allocator_type(); }
+-    iterator begin() { return iterator(this->_M_node._M_data->_M_next); }
+-    const_iterator begin() const { return const_iterator(this->_M_node._M_data->_M_next); }
+-    const_iterator end() const { return const_iterator(this->_M_node._M_data); }
+-    template <class _InputIter>
+-    void _M_insert_dispatch(iterator __pos, _InputIter __first, _InputIter __last, const __false_type&);   // 0x005152C0
+-    template <class _InputIter>
+-    void insert(iterator __pos, _InputIter __first, _InputIter __last) { _M_insert_dispatch(__pos, __first, __last, __false_type()); }
+-    list(const list<_Tp, _Alloc>& __x) : _List_base<_Tp, _Alloc>(__x.get_allocator()) { insert(begin(), __x.begin(), __x.end()); }
+-    list<_Tp, _Alloc>& operator=(const list<_Tp, _Alloc>& __x);   // 0x00517720
+-};
+-
+-template <class _T1, class _T2> class pair {
+-public:
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
+-};
+-}
+-
+-template <class K, class V> class CKeyPairCompareLess {
+-public:
+-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+-};
+-
+-typedef std::list<C2DLineF>                                    CLineList;            // 4 bytes (0x18-byte nodes)
+-typedef std::pair<unsigned __int64, CLineList>                 SSwitchableLineList;  // 16 bytes
+-typedef CKeyPairCompareLess<unsigned __int64, CLineList>        CSwitchableLineListLess;
+-
+-namespace std {
+-class random_access_iterator_tag { public: random_access_iterator_tag() { } };
+-
+-template <class _RandomAccessIter, class _OutputIter, class _Distance>
+-_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+-                              const random_access_iterator_tag&, _Distance*)
+-{
+-    for (_Distance __n = __last - __first; __n > 0; --__n) {
+-        *__result = *__first;
+-        ++__first;
+-        ++__result;
+-    }
+-    return __result;
+-}
+-template SSwitchableLineList* __fastcall __copy(SSwitchableLineList*, SSwitchableLineList*, SSwitchableLineList*, const random_access_iterator_tag&, int*);
+-}
+\ No newline at end of file
++// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type (draft, not compiled).
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_ASSIGN_POPBACK_DECL                 // list::operator= 0x00517720 is called
++#include "stlport/fable_containers.h"
++#include "engine/C2DLineF.h"
++template std::pair<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> > >* __fastcall std::__copy(const std::pair<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> > >*, const std::pair<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> > >*, std::pair<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF> > >*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/a8/stdvectorstdpairunsignedint64stdlistC2DLineF_operator_00a84940.cpp b/rebuild/src/compiled/00/a8/stdvectorstdpairunsignedint64stdlistC2DLineF_operator_00a84940.cpp
+index c894d41108ee04afc3676f93e425f60d81f14b0b..c6597041e85a7c65f7bc5df19484ed9c34da06cd 100644
+--- a/rebuild/src/compiled/00/a8/stdvectorstdpairunsignedint64stdlistC2DLineF_operator_00a84940.cpp
++++ b/rebuild/src/compiled/00/a8/stdvectorstdpairunsignedint64stdlistC2DLineF_operator_00a84940.cpp
+@@ -8,8 +8,8 @@
+ // Callees: malloc 0x00BFEA0E / free 0x00BFEA14 (the inline _M_allocate_and_copy / _M_clear), the three helpers above
+ //   (__fastcall first/last + the stack arguments; __copy_ptrs is inline, reaching __copy with the random-access tag and
+ //   the null distance pointer).
+-// Shape: STLport 4.6 vector.c `operator=` verbatim; the tag-taking helpers are same-TU noinline stand-ins that never
+-//   read their tags, so the tags are homed on x's argument slot as in retail.
++// Shape: STLport 4.6 vector.c `operator=` verbatim; the tag-taking helpers are declared only (__fastcall, own rows);
++//   their tags are homed on x's argument slot as in retail.
+ extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
+ extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+ class C2DVector { public: float X, Y; };
+@@ -35,25 +35,14 @@ template <class _T1, class _T2> struct pair {
+     _T2 second;                                            // +0x08
+ };
+ 
+-#pragma auto_inline(off)
++// The three helpers stand in their own rows; declared only, so this unit holds no copies of them.
+ template <class _InputIter, class _ForwardIter>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+-{   // stand-in for 0x00A83340 (only the operator= is graded)
+-    for (; __first != __last; ++__first, ++__result)
+-        __result->second._M_node = __first->second._M_node;
+-    return __result;
+-}
++_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&);   // 0x00A83340
+ template <class _ForwardIterator>
+-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // landed row 0x00A83420
++void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);                              // 0x00A83420
+ template <class _RandomAccessIter, class _OutputIter, class _Distance>
+-__declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+-                                                   const random_access_iterator_tag&, _Distance*)
+-{   // stand-in for 0x00A82000
+-    for (; __first != __last; ++__first, ++__result)
+-        __result->second._M_node = __first->second._M_node;
+-    return __result;
+-}
+-#pragma auto_inline(on)
++_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
++                              const random_access_iterator_tag&, _Distance*);                                                       // 0x00A82000
+ template <class _InputIter, class _OutputIter>
+ inline _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
+ {
+@@ -119,4 +108,4 @@ vector<_Tp, _Alloc>& vector<_Tp, _Alloc>::operator=(const vector<_Tp, _Alloc>& _
+     return *this;
+ }
+ }
+-template class std::vector<std::pair<unsigned __int64, std::list<C2DLineF> > >;
+\ No newline at end of file
++template class std::vector<std::pair<unsigned __int64, std::list<C2DLineF> > >;
+diff --git a/rebuild/src/compiled/00/b0/global_UninitCopyParamDescPair00b0f670_00b0f670.cpp b/rebuild/src/compiled/00/b0/global_UninitCopyParamDescPair00b0f670_00b0f670.cpp
+index b28d967e2b1cc8f3c2162f38317c446ac2e5efa8..a25b77bb350cb5d3a0f88621eea78c1bfadfd9fd 100644
+--- a/rebuild/src/compiled/00/b0/global_UninitCopyParamDescPair00b0f670_00b0f670.cpp
++++ b/rebuild/src/compiled/00/b0/global_UninitCopyParamDescPair00b0f670_00b0f670.cpp
+@@ -1,39 +1,9 @@
+-// _global::UninitCopy_ParamDescPair_00b0f670(const CParamDescPair* first, const CParamDescPair* last, CParamDescPair* result, const __false_type&) -- STLport __uninitialized_copy over pair<unsigned long, CParticleUpdateParamDesc<unsigned long, unsigned long> >: placement copy-construct [first, last), return the advanced result
+-// Leaf: UninitCopy_ParamDescPair_00b0f670
++// std::__uninitialized_copy(std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >*, ..) -- STLport 4.6, explicit instantiation of the shared template
++// Leaf: ??$__uninitialized_copy@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PAU10@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B0F670, length 64 bytes, `ret 8`.
+-// Callers: 0x00B0FA45 / 0x00B0FA9F in the vector reallocation 0x00B0F9F0 -- the same caller as the landed fill twin
+-//   `__uninitialized_fill_n` 0x00B0F6B0 (the next function in this TU), so the same 16-byte element.
+-// Identity: the catalog label `_Uninit_copy<_Vector_const_iterator<..unsigned int..>, ...>` is propagated. Vtable
+-//   0x0125FEE4 is CParticleUpdateParamDesc (rtti-vtables.tsv); Ego_r.pdb NParticleEngine::CParticleUpdateParamDesc
+-//   <unsigned long, unsigned long> is 12 bytes (vptr, Callback +4, Index +8) and is the mapped type of the CVectorMap
+-//   <unsigned long, CParticleUpdateParamDesc, ...>, whose storage is a vector of pair<unsigned long, desc>.
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)`, `__fastcall` (first in ecx, last in
+-//   edx, result + the tag reference on the stack). The pair's memberwise copy constructor over a member with its own
+-//   memberwise user copy constructor keeps second induction registers at +0x0C (`lea esi,[eax+0Ch]` / `lea edi,[ecx+0Ch]`),
+-//   the desc's copy stores its vtable (`mov [esi-8],imm`) between the key and its members (as in 0x00B0F6B0);
+-//   placement-new null test on the destination; the advanced result returned in eax.
+-inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
+-
+-struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
+-
+-struct CParticleUpdateParamCallback;            // CParticleUpdateParamCallback<unsigned long, unsigned long>
+-
+-struct CParticleUpdateParamDesc {               // NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>, vtable 0x0125FEE4
+-    CParticleUpdateParamCallback* Callback;     // +0x04
+-    unsigned long                 Index;        // +0x08
+-    CParticleUpdateParamDesc(const CParticleUpdateParamDesc& o) : Callback(o.Callback), Index(o.Index) { }
+-    virtual void v00();
+-};
+-
+-struct CParamDescPair {                         // std::pair<unsigned long, CParticleUpdateParamDesc>, 16 bytes
+-    unsigned long            first;             // +0x00
+-    CParticleUpdateParamDesc second;            // +0x04
+-    CParamDescPair(const CParamDescPair& o) : first(o.first), second(o.second) { }
+-};
+-
+-CParamDescPair* __fastcall UninitCopy_ParamDescPair_00b0f670(const CParamDescPair* first, const CParamDescPair* last, CParamDescPair* result, const __false_type&)
+-{
+-    for (; first != last; ++first, ++result)
+-        new (result) CParamDescPair(*first);
+-    return result;
+-}
+\ No newline at end of file
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#include "stlport/fable_containers.h"
++#include "engine/CBaseClass.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++typedef std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > Element;
++template Element* __fastcall std::__uninitialized_copy(Element*, Element*, Element*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_PreparePrimitives_00b1f200.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_PreparePrimitives_00b1f200.cpp
+index e8ff8e85dbbb6d36000dab71799c05dc58a84aec..1a73103b8f0627034fa89d2f1768cd60cb534efe 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_PreparePrimitives_00b1f200.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_PreparePrimitives_00b1f200.cpp
+@@ -57,7 +57,16 @@
+ #include "engine/CParticleEmitterManager.h"
+ #include "engine/CGraphicDataBank.h"
+ #include "engine/CGraphicInfo.h"
++#define FABLE_RETAIL_CENGINEPRIMITIVEPARTICLEDECALGROUP_CTOR_DECL
+ #include "engine/CEnginePrimitiveParticleDecalGroup.h"
++// 0x00B1B4D0: FableWin.pdb supplies this constructor from psc_update_decal.obj, the object of this file, so it is written as an ordinary function that
++// stands before its users; VC7.1 expands it in PreparePrimitives. The row 0x00B1B4D0 is a thin row of this file.
++CEnginePrimitiveParticleDecalGroup::CEnginePrimitiveParticleDecalGroup(long decal_bank_index, bool landscape_decal, EEnginePrimitiveBlendMode blend_mode,
++        EEnginePrimitiveBlendOp blend_op, float stencil_cube_height, unsigned long flags)
++    : CEnginePrimitive((EEnginePrimitiveType)0x1e, 0, (EEngineInterpolationSet)0), DecalBankIndex(decal_bank_index), Flags((unsigned short)flags),
++      BlendMode(blend_mode), BlendOp(blend_op), StencilCubeHeight(stencil_cube_height), LandscapeDecal(landscape_decal)
++{
++}
+ #include "engine/CEnginePrimitiveParticleDecal.h"
+ #include "engine/GFPackFloat.h"
+ #include "engine/GFFloatToLongFloor.h"
+@@ -240,4 +249,4 @@ void CPSCDecalRenderer::PreparePrimitives(const float interpolate, const CEngine
+             system.ClearDecal(it_decal);
+     }
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b1/SDecalRequest_SDecalRequest_00b1b4d0.cpp b/rebuild/src/compiled/00/b1/SDecalRequest_SDecalRequest_00b1b4d0.cpp
+index c048e5c17365821bd1c2f8a3bf62334b21298289..b1c3cff7149e30cb2d2ca56d94969c8c176bfd9d 100644
+--- a/rebuild/src/compiled/00/b1/SDecalRequest_SDecalRequest_00b1b4d0.cpp
++++ b/rebuild/src/compiled/00/b1/SDecalRequest_SDecalRequest_00b1b4d0.cpp
+@@ -1,39 +1,9 @@
+-// SDecalRequest::SDecalRequest(void*, bool, long, long, float, short) -- fills a 0x24-byte request record (kind 0x1E, cleared flags, six caller values) and returns it
+-// Leaf: ??0SDecalRequest
+-// Grade: MATCH (retry 10, RTM 3077) -- the +0x08 flag byte modelled as a record with an inline zeroing constructor: the 0x1E immediate store cannot sink below a member-object constructor, so it lands right after the +0x4 zero store as in retail
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B1B4D0, 69 bytes. No callees.
+-// SDecalRequest::SDecalRequest(void* source, bool enabled, long valueA, long valueB, float scale, short extra) -- a decal request record: kind 0x1E, reserved word and three flag bytes cleared, the six arguments copied into their slots
+-// The manifest label `CPersistContext::Init` is a propagated name and does not fit the bytes: the
+-// PDB CPersistContext (44 bytes) starts with PDefinitionManager/PSymbolMap pointers, while this body
+-// writes the constant 0x1E at +0x0, zero at +0x4 and three zero bytes at +0x8..+0xA. The body starts
+-// with `mov eax,ecx` and returns `this` with `ret 18h` (six dword arguments): a constructor.
+-// Its only callers are two calls inside NParticleEngine::CPSCDecalRenderer vtable slot 28
+-// (0x00B1B710), which build the record on the stack (arguments: a pointer from the renderer's
+-// +0x10, the flag 1 / 0, two registers, a float pushed with `fstp`, and a zero short) and hand the
+-// returned `this` to a virtual call at vtable +0x68 -- hence the descriptive name. The float argument
+-// is copied with integer moves (a plain copy) and the short is stored with a 16-bit move.
+-// Tried: init list (this), a base class owning +0x0/+0x4 with an inline constructor, body
+-// assignments in retail store order, `#pragma optimize("s",on)` (adds a frame): the lane always
+-// sinks the immediate store; every other instruction matches.
+-struct SZeroByte { unsigned char v; SZeroByte() : v(0) {} };
+-struct SDecalRequest {
+-    long          m_kind;                  // +0x00  always 0x1E here
+-    long          m_reserved;              // +0x04
+-    SZeroByte     m_flag8;                 // +0x08
+-    unsigned char m_flag9;                 // +0x09
+-    unsigned char m_flagA;                 // +0x0A
+-    void*         m_pSource;               // +0x0C  first argument
+-    short         m_extra;                 // +0x10  sixth argument
+-    long          m_valueA;                // +0x14  third argument
+-    long          m_valueB;                // +0x18  fourth argument
+-    float         m_scale;                 // +0x1C  fifth argument
+-    bool          m_enabled;               // +0x20  second argument
+-
+-    SDecalRequest(void* source, bool enabled, long valueA, long valueB, float scale, short extra);
+-};
+-
+-SDecalRequest::SDecalRequest(void* source, bool enabled, long valueA, long valueB, float scale, short extra)
+-    : m_kind(0x1E), m_reserved(0), m_flag9(0), m_flagA(0), m_pSource(source),
+-      m_extra(extra), m_valueA(valueA), m_valueB(valueB), m_scale(scale), m_enabled(enabled)
+-{
+-}
+\ No newline at end of file
++// CEnginePrimitiveParticleDecalGroup::CEnginePrimitiveParticleDecalGroup(long, bool, EEnginePrimitiveBlendMode, EEnginePrimitiveBlendOp, float, unsigned long)
++// Leaf: ??0CEnginePrimitiveParticleDecalGroup@@QAE@J_NW4EEnginePrimitiveBlendMode@@W4EEnginePrimitiveBlendOp@@MK@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B1B4D0, 69 bytes, no callees.
++// Evidence: FableWin.pdb has the name and the signature; Ego_r.pdb has the class (36 bytes). The only callers are the two calls in
++// CPSCDecalRenderer::Initialise (0x00B1B787 landscape decals, 0x00B1B7DB mesh decals). Type 0x1E, interpolation set 0, the channel bytes, then the members.
++// TU: FableWin.pdb supplies this constructor from psc_update_decal.obj, the object of CPSCDecalRenderer::PreparePrimitives 0x00B1F200, which expands it.
++//   This row is an Option S thin row of that unit, which defines the constructor as an ordinary function before its users: one strong definition, equal
++//   to retail. Included below with no code of its own.
++#include "../src/compiled/00/b1/NParticleEngineCPSCDecalRenderer_PreparePrimitives_00b1f200.cpp"
+diff --git a/rebuild/src/compiled/00/b2/CSplineData00b20b60_CopyFrom_00b20b60.cpp b/rebuild/src/compiled/00/b2/CSplineData00b20b60_CopyFrom_00b20b60.cpp
+index 0c90d6df9bbd43aabf7669bfbd4ad67317e96716..e0a439de624ad6630e3711aff5f31fe04a50d4fa 100644
+--- a/rebuild/src/compiled/00/b2/CSplineData00b20b60_CopyFrom_00b20b60.cpp
++++ b/rebuild/src/compiled/00/b2/CSplineData00b20b60_CopyFrom_00b20b60.cpp
+@@ -1,33 +1,9 @@
+-// CSplineData_00b20b60::CopyFrom(const CSplineData_00b20b60* other) -- copies the two flag bytes (+0x2d, then +0x2c) and assigns the two key vectors at +0x30 / +0x3c out of line
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B20B60, length 49 bytes.
+-// Leaf: CopyFrom
+-// Callees: vector<...>::operator= @ 0x0075B8D0 (x2, `__fastcall`, source by address).
+-// The manifest label "CSimVoice::operator=" is propagated: the body returns nothing (`ret 4` with no `mov eax,esi`), its
+-// only caller (0x00B22467, in the CPSCSplineBase / CSplinePosParamData code) passes a pointer loaded from +0x24 of
+-// the source object, and the copied members (+0x2c..+0x47) are not CSimVoice's. Named by address and effect.
+-// Shape: the bytes copied in source order (+0x2d first) through al / cl, each vector's source formed with `lea`,
+-// the second by advancing the source register (`add edi,3Ch`).
+-// Naming (NF138, 2026-11-20; q4802): the local VC6-era CKeyVector stand-in replaced by the STLport vector<C3DVector> of the shared
+-//   stlport/fable_containers.h (FABLE_RETAIL_STLP_VECTOR_ASSIGN: operator= declared, called out of line) over engine/C3DVector.h; 0x0075B8D0
+-//   now binds Ego_r.pdb / FableWin.pdb ??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z (its self leaf).
+-#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+-#include "engine/C3DVector.h"
+-#include "stlport/fable_containers.h"
+-
+-struct CSplineData_00b20b60 {
+-    unsigned char _pad00[0x2c];
+-    bool          m_flagA;                      // +0x2c
+-    bool          m_flagB;                      // +0x2d
+-    unsigned char _pad2e[0x2];
+-    std::vector<C3DVector> m_keysA;             // +0x30
+-    std::vector<C3DVector> m_keysB;             // +0x3c
+-    void CopyFrom(const CSplineData_00b20b60* other);
+-};
+-
+-void CSplineData_00b20b60::CopyFrom(const CSplineData_00b20b60* other)
+-{
+-    m_flagB = other->m_flagB;
+-    m_flagA = other->m_flagA;
+-    m_keysA = other->m_keysA;
+-    m_keysB = other->m_keysB;
+-}
+\ No newline at end of file
++// NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::Copy(const CSplineRandomOffsetData&) -- ResetEachFrame, OffsetOnlyAtStartup, then the two arrays.
++// Leaf: ?Copy@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXABV123@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B20B60.
++// Evidence: Ego_r.pdb + FableWin.pdb ?Copy@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXABV123@@Z; the only caller is
++// CPSCSplineBase::InterpolateTo (0x00B22467, on SplineRandomOffsetData). CArray<C3DVector>::operator= is 0x0075B8D0.
++// TU: psc_spline_base.obj holds this function, DatabaseCopy 0x00B22530 (which expands it) and InterpolateTo 0x00B22310 (which calls it). This row is an
++//   Option S thin row of the unit CPSCSplineBase::DatabaseCopy 0x00B22530, which defines Copy as an ordinary member before its user: one strong
++//   definition (49 bytes, equal to retail). Included below with no code of its own.
++#include "../src/compiled/00/b2/NParticleEngineCPSCSplineBase_DatabaseCopy_00b22530.cpp"
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_CSplinePosParamData_00b21a00.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_CSplinePosParamData_00b21a00.cpp
+index d84640b18be6440acc245359d3438ab749e688f7..3453af917630c5e4a9a983059189802aed010b12 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_CSplinePosParamData_00b21a00.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplinePosParamData_CSplinePosParamData_00b21a00.cpp
+@@ -1,43 +1,9 @@
+-// NParticleEngine::CPSCSplineBase::CSplinePosParamData::CSplinePosParamData(CCardinalSpline*) -- stores the spline, constructs the empty parameter array and resizes it to one zeroed entry per spline control point
+-// Leaf: ??0CSplinePosParamData
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B21A00, 73 bytes (+7 int3 padding). Callee: retail
+-// CArray<unsigned long>::resize(n, const unsigned long&) @ 0x00464931 (landed family shape; manifest label "push_back").
+-// Callers: 0x00B224F9 / 0x00B22606 (CPSCSplineBase).
+-// Layout (PDB CSplinePosParamData, retail-sized): PParentParticleSystem +0x0 and MaintainSplineShape +0x8 are left
+-// uninitialised; Spline +0x4; SplinePosParam +0xC is retail's three-pointer CArray (PDB 0x10). CCardinalSpline begins
+-// with its CArray<C3DVector> ControlPoints (12-byte elements: the 0x2AAAAAAB multiply + `sar edx,1` is /12).
+-// Shape: the init-list store of Spline is re-read through the member for the count, which is a NAMED local (passing
+-// the expression straight to resize schedules the zero temporary before the member load and colours the zero in eax
+-// instead of retail's hoisted `xor edx,edx`); CArray's inline constructor zeroes its three words from one zero register; the `unsigned long()` temporary bound to resize's const reference is homed in
+-// the constructor's dead argument slot (`mov [esp+8],edx ; lea edx,[esp+0Ch]`).
+-// NF48 (round 7): CArray<unsigned long> is the shared engine/CArray.h (a public STLport 4.6.2 std::vector<unsigned long>,
+-// a local begin/end/capacity model before); resize(n, const unsigned long&) is vector<unsigned long>::resize 0x00464931
+-// (?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z), kept out of line by FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE.
+-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+-#include "engine/CArray.h"
+-#include "engine/C3DVector.h"
+-
+-
+-class CCardinalSpline { public:
+-    CArray<C3DVector> ControlPoints;                     // +0x0
+-    float             Tension;                           // +0xC
+-    bool              EndPointsConnected;                // +0x10
+-};
+-
+-struct CParticleSystem;
+-
+-struct CSplinePosParamData {
+-    CParticleSystem*      PParentParticleSystem;         // +0x00
+-    CCardinalSpline*      Spline;                        // +0x04
+-    bool                  MaintainSplineShape;           // +0x08
+-    CArray<unsigned long> SplinePosParam;                // +0x0C
+-    CSplinePosParamData(CCardinalSpline* spline);
+-};
+-
+-CSplinePosParamData::CSplinePosParamData(CCardinalSpline* spline)
+-    : Spline(spline)
+-{
+-    unsigned long count = Spline->ControlPoints.size();
+-    SplinePosParam.resize(count, 0);
+-}
+\ No newline at end of file
++// NParticleEngine::CPSCSplineBase::CSplinePosParamData::CSplinePosParamData(const CCardinalSpline&) -- one parameter per control point.
++// Leaf: ??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B21A00.
++// Evidence: Ego_r.pdb + FableWin.pdb ??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z; callers 0x00B224F9
++// (InterpolateTo) and 0x00B22606 (DatabaseCopy). vector<unsigned long>::resize is 0x00464931.
++// TU: psc_spline_base.obj holds this constructor and CPSCSplineBase::DatabaseSerialise 0x00B22670, which expands it; InterpolateTo 0x00B22310 and
++//   DatabaseCopy 0x00B22530 call it. This row is an Option S thin row of the unit 0x00B22670, which defines the constructor as an ordinary member
++//   before its user: one strong definition, equal to retail. Included below with no code of its own.
++#include "../src/compiled/00/b2/NParticleEngineCPSCSplineBase_DatabaseSerialise_00b22670.cpp"
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_CSplineRandomOffsetData_00b21dd0.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_CSplineRandomOffsetData_00b21dd0.cpp
+index 3c778e795d6d5eacb09a69df57862f7d5a6b512e..d925f0da4a5f6d84df1d3a22fe5e2d6aca8616f1 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_CSplineRandomOffsetData_00b21dd0.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_CSplineRandomOffsetData_00b21dd0.cpp
+@@ -1,4 +1,4 @@
+-// NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::CSplineRandomOffsetData(CCardinalSpline* initialSpline) -- copy the initial spline as the current one, start an empty previous spline, and size the offset limit/speed arrays to the control-point count
++// NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::CSplineRandomOffsetData(const CCardinalSpline& initialSpline) -- copy the initial spline as the current one, start an empty previous spline, and size the offset limit/speed arrays to the control-point count
+ // Leaf: ??0CSplineRandomOffsetData
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B21DD0, 181 bytes, `ret 4`.
+@@ -36,20 +36,20 @@ class CCardinalSpline { public:
+ namespace NParticleEngine {
+ class CPSCSplineBase { public:
+     class CSplineRandomOffsetData { public:
+-        CCardinalSpline*  InitialSpline;          // +0x00
++        const CCardinalSpline& InitialSpline;          // +0x00
+         CCardinalSpline   ThisSpline;             // +0x04
+         CCardinalSpline   PreviousSpline;         // +0x18
+         bool              OffsetOnlyAtStartup;    // +0x2C
+         bool              ResetEachFrame;         // +0x2D
+         CArray<C3DVector> SplinePosOffsetLimits;  // +0x30
+         CArray<C3DVector> SplinePosOffsetSpeed;   // +0x3C
+-        CSplineRandomOffsetData(CCardinalSpline* initialSpline);
++        CSplineRandomOffsetData(const CCardinalSpline& initialSpline);
+     };
+ };
+-CPSCSplineBase::CSplineRandomOffsetData::CSplineRandomOffsetData(CCardinalSpline* initialSpline)
+-    : InitialSpline(initialSpline), ThisSpline(*initialSpline), OffsetOnlyAtStartup(false), ResetEachFrame(false)
++CPSCSplineBase::CSplineRandomOffsetData::CSplineRandomOffsetData(const CCardinalSpline& initialSpline)
++    : InitialSpline(initialSpline), ThisSpline(initialSpline), OffsetOnlyAtStartup(false), ResetEachFrame(false)
+ {
+-    SplinePosOffsetLimits.resize(InitialSpline->ControlPoints.size());
++    SplinePosOffsetLimits.resize(InitialSpline.ControlPoints.size());
+     SplinePosOffsetSpeed.resize(SplinePosOffsetLimits.size());
+ }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_DatabaseCopy_00b22530.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_DatabaseCopy_00b22530.cpp
+index 82df5f7ccb124cad808737303a2398815641aef0..e7d91c08594cd516aa015a5552997e6788ff6ab7 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_DatabaseCopy_00b22530.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_DatabaseCopy_00b22530.cpp
+@@ -71,27 +71,19 @@ class CPSCSplineBase : public CPSCBase { public:
+         bool              ResetEachFrame;            // +0x2D
+         CArray<C3DVector> SplinePosOffsetLimits;     // +0x30
+         CArray<C3DVector> SplinePosOffsetSpeed;      // +0x3C
+-        CSplineRandomOffsetData(CCardinalSpline* initialSpline);   // 0x00B21DD0
+-        CSplineRandomOffsetData& operator=(const CSplineRandomOffsetData& other)
+-        {
+-            ResetEachFrame = other.ResetEachFrame;
+-            OffsetOnlyAtStartup = other.OffsetOnlyAtStartup;
+-            SplinePosOffsetLimits = other.SplinePosOffsetLimits;
+-            SplinePosOffsetSpeed = other.SplinePosOffsetSpeed;
+-            return *this;
+-        }
++        CSplineRandomOffsetData(const CCardinalSpline& initialSpline);   // 0x00B21DD0
++        void Copy(const CSplineRandomOffsetData& other);       // 0x00B20B60
+     };
+     class CSplinePosParamData { public:
+         CParticleSystem*      PParentParticleSystem; // +0x00
+         CCardinalSpline*      Spline;                // +0x04
+         bool                  MaintainSplineShape;   // +0x08
+         CArray<unsigned long> SplinePosParam;        // +0x0C
+-        CSplinePosParamData(CCardinalSpline* spline);   // 0x00B21A00
+-        CSplinePosParamData& operator=(const CSplinePosParamData& other)
++        CSplinePosParamData(const CCardinalSpline& spline);   // 0x00B21A00
++        void Copy(const CSplinePosParamData& other)
+         {
+             MaintainSplineShape = other.MaintainSplineShape;
+             SplinePosParam = other.SplinePosParam;
+-            return *this;
+         }
+     };
+     float                                    SplineAnimSpeed;          // +0x0c
+@@ -101,21 +93,31 @@ class CPSCSplineBase : public CPSCBase { public:
+     virtual void DatabaseCopy(const CPSCBase& other);
+ };
+ 
++// 0x00B20B60, an ordinary member of this unit (psc_spline_base.obj) that stands before its user; VC7.1 expands it below. The row 0x00B20B60 is a thin row
++// of this file.
++void CPSCSplineBase::CSplineRandomOffsetData::Copy(const CSplineRandomOffsetData& other)
++{
++    ResetEachFrame = other.ResetEachFrame;
++    OffsetOnlyAtStartup = other.OffsetOnlyAtStartup;
++    SplinePosOffsetLimits = other.SplinePosOffsetLimits;
++    SplinePosOffsetSpeed = other.SplinePosOffsetSpeed;
++}
++
+ void CPSCSplineBase::DatabaseCopy(const CPSCBase& other)
+ {
+     const CPSCSplineBase* source = (const CPSCSplineBase*)&other;
+     Spline = source->Spline;
+     if (source->SplineRandomOffsetData.Data) {
+         if (!SplineRandomOffsetData.Data)
+-            SplineRandomOffsetData.Reset(new CSplineRandomOffsetData(&Spline));
+-        *SplineRandomOffsetData.Data = *source->SplineRandomOffsetData.Data;
++            SplineRandomOffsetData.Reset(new CSplineRandomOffsetData(Spline));
++        SplineRandomOffsetData.Data->Copy(*source->SplineRandomOffsetData.Data);
+     } else
+         SplineRandomOffsetData.Clear();
+     if (source->SplinePosParamData.Data) {
+         if (!SplinePosParamData.Data)
+-            SplinePosParamData.Reset(new CSplinePosParamData(&Spline));
+-        *SplinePosParamData.Data = *source->SplinePosParamData.Data;
++            SplinePosParamData.Reset(new CSplinePosParamData(Spline));
++        SplinePosParamData.Data->Copy(*source->SplinePosParamData.Data);
+     } else
+         SplinePosParamData.Clear();
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_DatabaseSerialise_00b22670.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_DatabaseSerialise_00b22670.cpp
+index c77b616cc462c5471a583ac60a59fbeb63a91d00..bbcdcec03d090e2e5f9346cbdf028b50ec535424 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_DatabaseSerialise_00b22670.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_DatabaseSerialise_00b22670.cpp
+@@ -12,6 +12,7 @@
+ #define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+ #define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+ #define FABLE_RETAIL_CPSCSPLINEBASE_SERIAL_PASS29
++#define FABLE_RETAIL_CPSCSPLINEBASE_POSPARAM_CTOR_DECL
+ #define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
+ #define FABLE_RETAIL_CPSCSPLINEBASE_MEMBERS
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -77,6 +78,14 @@ template<> inline void CPersistContext::Transfer<C3DVector>(const char* name,C3D
+ #pragma optimize("",on)
+ #endif
+ namespace NParticleEngine {
++// 0x00B21A00, an ordinary member of this unit (psc_spline_base.obj) that stands before its user; VC7.1 expands it in the `new` below. The row 0x00B21A00 is
++// a thin row of this file.
++CPSCSplineBase::CSplinePosParamData::CSplinePosParamData(const CCardinalSpline& spline)
++    : Spline(spline)
++{
++    SplinePosParam.resize(Spline.GetControlPointCount());
++}
++
+ void CPSCSplineBase::DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo& info)
+ {
+     float t = Spline.GetTension();
+@@ -121,4 +130,4 @@ void CPSCSplineBase::DatabaseSerialise(CPersistContext& context, const CEmitterD
+     SplinePosParamData->DatabaseSerialise(context, info);
+     if (!SplinePosParamData->IsParamListValid()) SplinePosParamData.Reset(0);
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_InterpolateTo_00b22310.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_InterpolateTo_00b22310.cpp
+index 177641b0b49b8a005f15a968ff587ac484cdf746..908fd0aecbd83af18abd0a6fa337cfa4eb3c51bd 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_InterpolateTo_00b22310.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_InterpolateTo_00b22310.cpp
+@@ -67,22 +67,21 @@ class CPSCBase { public:
+ class CPSCSplineBase : public CPSCBase { public:
+     class CSplineRandomOffsetData { public:                   // 0x48 bytes
+         unsigned char _body[0x48];
+-        CSplineRandomOffsetData(CCardinalSpline* initialSpline);   // 0x00B21DD0
++        CSplineRandomOffsetData(const CCardinalSpline& initialSpline);   // 0x00B21DD0
+         void InterpolateTo(const CSplineRandomOffsetData& other, float t);   // 0x00B211B0
+-        CSplineRandomOffsetData& operator=(const CSplineRandomOffsetData& other);   // 0x00B20B60
++        void Copy(const CSplineRandomOffsetData& other);   // 0x00B20B60
+     };
+     class CSplinePosParamData { public:                       // 0x18 bytes
+         CParticleSystem*      PParentParticleSystem;   // +0x00
+         CCardinalSpline*      Spline;                  // +0x04
+         bool                  MaintainSplineShape;     // +0x08
+         CArray<unsigned long> SplinePosParam;          // +0x0c
+-        CSplinePosParamData(CCardinalSpline* spline);  // 0x00B21A00
++        CSplinePosParamData(const CCardinalSpline& spline);  // 0x00B21A00
+         void InterpolateTo(const CSplinePosParamData& other, float t);   // 0x00B217D0
+-        CSplinePosParamData& operator=(const CSplinePosParamData& other)
++        void Copy(const CSplinePosParamData& other)
+         {
+             MaintainSplineShape = other.MaintainSplineShape;
+             SplinePosParam = other.SplinePosParam;
+-            return *this;
+         }
+     };
+     float                                    SplineAnimSpeed;          // +0x0c
+@@ -105,8 +104,8 @@ void CPSCSplineBase::InterpolateTo(const CPSCBase& other, float t)
+             SplineRandomOffsetData.Clear();
+     } else if (source->SplineRandomOffsetData.Data) {
+         if (t > 0.5f) {
+-            SplineRandomOffsetData.Reset(new CSplineRandomOffsetData(&Spline));
+-            *SplineRandomOffsetData.Data = *source->SplineRandomOffsetData.Data;
++            SplineRandomOffsetData.Reset(new CSplineRandomOffsetData(Spline));
++            SplineRandomOffsetData.Data->Copy(*source->SplineRandomOffsetData.Data);
+         }
+     }
+ 
+@@ -116,9 +115,9 @@ void CPSCSplineBase::InterpolateTo(const CPSCBase& other, float t)
+         if (SplinePosParamData.Data)
+             SplinePosParamData.Clear();
+         else if (source->SplinePosParamData.Data) {
+-            SplinePosParamData.Reset(new CSplinePosParamData(&Spline));
+-            *SplinePosParamData.Data = *source->SplinePosParamData.Data;
++            SplinePosParamData.Reset(new CSplinePosParamData(Spline));
++            SplinePosParamData.Data->Copy(*source->SplinePosParamData.Data);
+         }
+     }
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_ReadBinary_00b22b40.cpp b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_ReadBinary_00b22b40.cpp
+index 8e3c263ddd96a5fcb9199d2e2406dfd6fbdfb6aa..e0b90dd7774b27af4570cccbc080e578e395641e 100644
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_ReadBinary_00b22b40.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_ReadBinary_00b22b40.cpp
+@@ -33,7 +33,7 @@ void __cdecl operator delete(void* p);                 // 0x00BFE9BC
+ //   CSplinePosParamData constructor's resize a call (0x00464931 ?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z). Same bytes.
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_STLP_VECTOR_C
+-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+ #include "engine/CArray.h"   // CArray<T> : STLport vector<T> (12 bytes in retail)
+ class CDataInputStream { public:
+     virtual void v0();
+@@ -101,18 +101,18 @@ class CPSCBase { public:
+ class CPSCSplineBase : public CPSCBase { public:
+     class CSplineRandomOffsetData { public:                   // 0x48 bytes
+         unsigned char _body[0x48];
+-        CSplineRandomOffsetData(CCardinalSpline* initialSpline);   // 0x00B21DD0
++        CSplineRandomOffsetData(const CCardinalSpline& initialSpline);   // 0x00B21DD0
+         void ReadBinary(CDataInputStream& in);                     // 0x00B22100
+     };
+     class CSplinePosParamData { public:                       // 0x18 bytes
+         CParticleSystem*      PParentParticleSystem;   // +0x00
+-        CCardinalSpline*      Spline;                  // +0x04
++        const CCardinalSpline& Spline;                 // +0x04
+         bool                  MaintainSplineShape;     // +0x08
+         CArray<unsigned long> SplinePosParam;          // +0x0c
+-        CSplinePosParamData(CCardinalSpline* spline)   // the landed 0x00B21A00 body
++        CSplinePosParamData(const CCardinalSpline& spline)   // the landed 0x00B21A00 body
+             : Spline(spline)
+         {
+-            unsigned long count = Spline->ControlPoints.size();
++            unsigned long count = Spline.ControlPoints.size();
+             SplinePosParam.resize(count, 0);
+         }
+         void ReadBinary(CDataInputStream& in);         // 0x00B21C90
+@@ -138,15 +138,15 @@ void CPSCSplineBase::ReadBinary(CDataInputStream& in)
+     SplineRandomOffsetData.Clear();
+     unsigned char hasRandomOffset = in.ReadUByte();
+     if (hasRandomOffset) {
+-        SplineRandomOffsetData.Reset(new CSplineRandomOffsetData(&Spline));
++        SplineRandomOffsetData.Reset(new CSplineRandomOffsetData(Spline));
+         SplineRandomOffsetData->ReadBinary(in);
+     }
+ 
+     SplinePosParamData.Clear();
+     unsigned char hasPosParam = in.ReadUByte();
+     if (hasPosParam) {
+-        SplinePosParamData.Reset(new CSplinePosParamData(&Spline));
++        SplinePosParamData.Reset(new CSplinePosParamData(Spline));
+         SplinePosParamData->ReadBinary(in);
+     }
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b2/std_destroyaux_00b2efb0.cpp b/rebuild/src/compiled/00/b2/std_destroyaux_00b2efb0.cpp
+index cded01f3567d98e0eaa933f6424031cde72bd9cc..2a2169248df7ab71a265187cd8f0b2f8e6818004 100644
+--- a/rebuild/src/compiled/00/b2/std_destroyaux_00b2efb0.cpp
++++ b/rebuild/src/compiled/00/b2/std_destroyaux_00b2efb0.cpp
+@@ -1,71 +1,11 @@
+-// std::__destroy_aux(CGraphicFrame* first, CGraphicFrame* last, const __false_type&) -- run the inlined ~CGraphicFrame over [first, last): drop each shared frame-data reference, deleting the data on the last one
++// std::__destroy_aux(CGraphicFrame*, ..) -- STLport 4.6, explicit instantiation of the shared template
++// Leaf: ??$__destroy_aux@PAVCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@0ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2EFB0, length 104 bytes (padded to 112).
+-// Leaf: __destroy_aux
+-// Label: the catalog "_Destroy_range<std::allocator<CGraphicFrame>>" names the element correctly (4-byte stride, the
+-// landed ~CGraphicFrame chain of 0x00B2ED60 inline); as an STLport out-of-line body it is `__destroy_aux(first, last,
+-// const __false_type&)` (callers 0x00B2D98B CEngineSurfaceCompositionManager::UpdateDiskCacheTexture and five more).
+-// Convention: LTCG register form -- first in ecx, last in edx, the tag pointer on the stack (`ret 4`).
+-// Callees: CGraphicFrameData::Uninitialise @ 0x009FCBA0, the count block's destroy (+4, object at +8 in ecx), operator
+-//          delete @ 0x00BFE9BC (texture count block, frame data).
+-// Layout: engine/CGraphicFrame.h has FrameData as an opaque CGraphicFrameData*; the data's inline destructor chain uses
+-// the local model of the landed siblings (0x00B2ED60, 0x0041C150): ReferenceCount +0, PTexture {+8, +0xc}, flags +0x1a.
+-// Shape: the landed __forceinline destructors unchanged; one zero register (ebp) serves every null test and store.
+-#include "fable_compiler.h"
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-struct SCountBlock {
+-    long  m_references;                            // +0x00
+-    void (__fastcall* m_pfnDestroy)(void* object); // +0x04
+-    void* m_pObject;                               // +0x08
+-};
+-struct CCountedPointer_CTexture {                  // 8 bytes: the object and its count block
+-    void*        m_pObject;                        // +0x00
+-    SCountBlock* m_pCount;                         // +0x04
+-    FABLE_FORCEINLINE ~CCountedPointer_CTexture()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                operator delete(m_pCount);
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-};
+-class CGraphicFrameData { public:                         // the shared frame data: a reference count, flags, a counted texture
+-    unsigned long            ReferenceCount;       // +0x00
+-    void*                    Data;                 // +0x04
+-    CCountedPointer_CTexture PTexture;             // +0x08
+-    unsigned char            _pad10[0xa];
+-    unsigned char            m_flags;              // +0x1a (bit 4 = IsInitialised)
+-    void Uninitialise();                           // 0x009FCBA0
+-    FABLE_FORCEINLINE ~CGraphicFrameData()
+-    {
+-        if (m_flags & 0x10)
+-            Uninitialise();
+-    }
+-};
+-class CGraphicFrame { public:
+-    CGraphicFrameData* FrameData;                  // +0x00
+-    FABLE_FORCEINLINE ~CGraphicFrame()
+-    {
+-        CGraphicFrameData* data = FrameData;
+-        if (data) {
+-            if (--data->ReferenceCount == 0) {
+-                data->~CGraphicFrameData();
+-                operator delete(data);
+-            }
+-            FrameData = 0;
+-        }
+-    }
+-};
+-namespace std {
+-struct __false_type { };
+-template <class T> inline void _Destroy(T* p) { p->~T(); }
+-void __fastcall __destroy_aux(CGraphicFrame* first, CGraphicFrame* last, const __false_type&)
+-{
+-    for (; first != last; ++first)
+-        _Destroy(&*first);
+-}
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CGRAPHICFRAME
++#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
++#define FABLE_RETAIL_CGRAPHICFRAME_CTOR
++#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
++#include "stlport/fable_containers.h"
++#include "engine/CGraphicFrame.h"
++template void __fastcall std::__destroy_aux(CGraphicFrame*, CGraphicFrame*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a1d0.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a1d0.cpp
+index 18f68e2c37b540fd332b1264776e233a2e086d72..b045251658c712d739f00b723aff3b73f546f2d5 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a1d0.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a1d0.cpp
+@@ -1,5 +1,5 @@
+-// CEngineScreenEffectColourFilter::CEngineScreenEffectColourFilter(const CEngineScreenEffectCaps& caps) -- construct the colour-filter screen effect: default filter settings, saved render target and shaders, supported only when the device caps flag it, Rec. 709 grey weights (0.212671, 0.715160, 0.072169), grey level 1/3, the full-screen quad positions and the VSHADER_SCREEN_FX_COPY / PSHADER_SCREEN_FX_COLOUR_FILTER shaders
+-// Leaf: ??0CEngineScreenEffectColourFilter@@QAE@ABUCEngineScreenEffectCaps@@@Z
++// CEngineScreenEffectColourFilter::CEngineScreenEffectColourFilter(const CEngineInit& init) -- construct the colour-filter screen effect: default filter settings, saved render target and shaders, supported only when the device caps flag it, Rec. 709 grey weights (0.212671, 0.715160, 0.072169), grey level 1/3, the full-screen quad positions and the VSHADER_SCREEN_FX_COPY / PSHADER_SCREEN_FX_COLOUR_FILTER shaders
++// Leaf: ??0CEngineScreenEffectColourFilter
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B5A1D0, length 542 bytes (`ret 4`). Label correction: the catalog name
+ // "CEngineBillboardGenerator::CEngineBillboardGenerator" is propagated; the vtable 0x012A25CC stored after the base
+ // ctor is RTTI CEngineScreenEffectColourFilter (rtti-vtables.tsv) and the members match its Ego_r.pdb layout.
+@@ -34,6 +34,7 @@
+ #include "engine/CPixelShader.h"
+ #include "engine/CEngineResourceManager.h"
+ #include "engine/CShaderResource.h"
++#include "engine/CEngineInit.h"
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
+ #pragma pack(push, 4)
+ 
+@@ -73,12 +74,6 @@ class CTVertexColTex1 { public:                                // 0x18 bytes
+ };
+ class C2DBoxI { public: long TLX, TLY, BRX, BRY; };
+ 
+-struct CEngineScreenEffectCaps {
+-    unsigned char _pad[0x60];
+-    unsigned char _bits : 7;
+-    unsigned char ColourFilterSupported : 1;            // +0x60 bit 7
+-};
+-
+ class CEngineScreenEffectColourFilter : public CEngineComponent { public:   // vtable 0x012A25CC
+     bool                        ForceColourFilter;      // +0x0c
+     CEngineColourFilterSettings Settings;               // +0x10
+@@ -90,14 +85,17 @@ class CEngineScreenEffectColourFilter : public CEngineComponent { public:   // v
+     C2DBoxI                     OldViewport;            // +0xcc
+     CVertexShader               ScreenCopyVertexShader; // +0xdc
+     CPixelShader                ColourFilterPixelShader;   // +0xe4
+-    virtual void v00();
+-    CEngineScreenEffectColourFilter(const CEngineScreenEffectCaps& caps);
++    virtual ~CEngineScreenEffectColourFilter();         // 0x00B5A0D0
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const;
++    CEngineScreenEffectColourFilter(const CEngineInit& init);
+ };
+ #pragma pack(pop)
+ 
+-CEngineScreenEffectColourFilter::CEngineScreenEffectColourFilter(const CEngineScreenEffectCaps& caps)
++CEngineScreenEffectColourFilter::CEngineScreenEffectColourFilter(const CEngineInit& init)
+ {
+-    if (caps.ColourFilterSupported) {
++    if (init.InitFlags & 0x80) {
+         EffectSupported = true;
+     } else {
+         EffectSupported = false;
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00.cpp
+index 26528c973262d546be908f0834c4c9cefba86830..f18896c8e1188e09efc061d162472c7bffbf1fd2 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00.cpp
+@@ -15,6 +15,8 @@ public:
+     virtual ~CEngineScreenEffectColourFilter();         // 0x00B5A0D0 (??1CEngineScreenEffectColourFilter@@UAE@XZ)
+ };
+ 
+-// TU emitter: the PDB constructor (??0CEngineScreenEffectColourFilter@@QAE@ABVCEngineInit@@@Z) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CEngineScreenEffectColourFilter::CEngineScreenEffectColourFilter(const CEngineInit&) { }
++namespace {
++// Fidelity: scaffolding, not retail: a local copy of the object uses the vtable, so this unit emits it and with it the ??_G. The constructor
++// stands in its own row and is only declared above. Internal to this unit.
++void ReferenceVtable(const CEngineScreenEffectColourFilter& other) { CEngineScreenEffectColourFilter copy(other); }
++}
+diff --git a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90.cpp b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90.cpp
+index e68b38c29ad87de416437c7caf993df86dd1f083..c2be4c3529fc11fb65ef28f1518e118bc5e8f1dc 100644
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_CEnginePrimitiveManagerRepeatedStaticMeshes_00b99d90.cpp
+@@ -1,7 +1,7 @@
+-// CEnginePrimitiveManagerRepeatedStaticMeshes::CEnginePrimitiveManagerRepeatedStaticMeshes(CEngineSceneArray* scenes) -- constructs the repeated static mesh manager: registers EnableRepeatedMeshes, looks up the plain / stipple / depth-shadowed shader pairs (and the colour-buffer-shadowed pairs when the texture quality allows), points the active shadowed shaders at the depth-buffer set and allocates the 16-aligned SIMD variable block
+-// Leaf: ??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@PAUCEngineSceneArray@@@Z
++// CEnginePrimitiveManagerRepeatedStaticMeshes::CEnginePrimitiveManagerRepeatedStaticMeshes(CArray<CEngineScene*>& scenes) -- constructs the repeated static mesh manager: registers EnableRepeatedMeshes, looks up the plain / stipple / depth-shadowed shader pairs (and the colour-buffer-shadowed pairs when the texture quality allows), points the active shadowed shaders at the depth-buffer set and allocates the 16-aligned SIMD variable block
++// Leaf: ??0CEnginePrimitiveManagerRepeatedStaticMeshes
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B99D90, length 1808 bytes (`ret 4`, no EH frame). Vtable 0x012A3E9C.
+-// Callees: CEnginePrimitiveGroupManager ctor @ 0x00BEBC30, CPixelShader() @ 0x00A5EC00, CVertexShader() @ 0x00A62FB0,
++// Callees: CEnginePrimitiveManagerMeshBase ctor @ 0x00BEBC30, CPixelShader() @ 0x00A5EC00, CVertexShader() @ 0x00A62FB0,
+ //   AddEnableConsoleVariable @ 0x00BACD80, CCharString @ 0x0099EBF0 / ~ @ 0x0099EAE0, GetVertexShader @ 0x00A5D5F0 / GetPixelShader @ 0x00A5D720,
+ //   CalculateTextureMemoryFromQuality @ 0x009BEE00 (thiscall on the global at 0x01436E1C; `cmp eax,0x578 / jb`),
+ //   AllocateAligned @ 0x009F2BE0 (`__fastcall`, size 0xC00, alignment 0x10).
+@@ -15,13 +15,14 @@
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #include "fable_string.h"
+ #include "engine/CVertexShader.h"
+ #include "engine/CPixelShader.h"
+ #include "engine/CEngineResourceManager.h"
+ #include "engine/CShaderResource.h"
++#include "engine/CEnginePrimitiveManagerMeshBase.h"   // the base chain: MeshBase 0x00BEBC30 : OcclusionBase : CEnginePrimitiveManager
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
+-struct CEngineSceneArray;
+ struct CBase {
+     virtual void VSlot0();
+     CBase();                                       // 0x0099A2F0
+@@ -61,17 +62,7 @@ class CDisplayManager;
+ namespace NEngineInternal { extern CDisplayManager* GPDisplayManager; }   // 0x01436E1C
+ struct CSIMDVariableBlock;
+ 
+-class CEnginePrimitiveManager { public:                   // 0x0c bytes
+-    virtual ~CEnginePrimitiveManager();
+-    unsigned char _body[0x8];
+-    void AddEnableConsoleVariable(const CCharString& name);  // 0x00BACD80 (FableWin.pdb + Ego_r.pdb name sets)
+-};
+-class CEnginePrimitiveGroupManager : public CEnginePrimitiveManager { public:   // 0x20 bytes
+-    unsigned char _group[0x14];
+-    CEnginePrimitiveGroupManager(CEngineSceneArray* scenes);   // 0x00BEBC30
+-};
+-
+-class CEnginePrimitiveManagerRepeatedStaticMeshes : public CEnginePrimitiveGroupManager { public:   // vtable 0x012A3E9C, 0x94 bytes
++class CEnginePrimitiveManagerRepeatedStaticMeshes : public CEnginePrimitiveManagerMeshBase { public:   // vtable 0x012A3E9C, 0x94 bytes
+     CPixelShader   PixelShader;                                    // +0x20
+     CVertexShader  VertexShader;                                   // +0x28
+     CPixelShader   PixelShaderStippleAlpha;                        // +0x30
+@@ -89,8 +80,14 @@ class CEnginePrimitiveManagerRepeatedStaticMeshes : public CEnginePrimitiveGroup
+     CPixelShader*  PixelShaderShadowedStippleAlpha;                // +0x88
+     CVertexShader* VertexShaderShadowedStippleAlpha;               // +0x8c
+     CSIMDVariableBlock* SIMDVariableBlock;                         // +0x90
+-    CEnginePrimitiveManagerRepeatedStaticMeshes(CEngineSceneArray* scenes);
+-    virtual ~CEnginePrimitiveManagerRepeatedStaticMeshes();
++    CEnginePrimitiveManagerRepeatedStaticMeshes(CArray<CEngineScene*>& scenes);
++    virtual ~CEnginePrimitiveManagerRepeatedStaticMeshes();                                                       // slot 0
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);                      // slot 1  0x00B98E00
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;                                         // slot 2  0x00B9BFA0
++    virtual void FrameStart();                                                                                     // slot 3  0x00B99B50
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& sub, ERenderPassType pass);                           // slot 5  0x00B9AC30
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);   // slot 7  0x00B9A4A0
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase& prim, const C3DVector& pos, unsigned long flags);  // slot 9  0x00B9BCC0
+ };
+ 
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+@@ -101,8 +98,8 @@ class CDisplayManager { public: unsigned long GetPixelShaderVersion() const; };
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+ //   0x009F2BE0 ?AllocateAligned@CMemoryAllocator@@SIPAXKJ@Z (was ?AllocateAligned@@YIPAXKK@Z)
+ class CMemoryAllocator { public: static void* __fastcall AllocateAligned(unsigned long, long); };
+-CEnginePrimitiveManagerRepeatedStaticMeshes::CEnginePrimitiveManagerRepeatedStaticMeshes(CEngineSceneArray* scenes)
+-    : CEnginePrimitiveGroupManager(scenes)
++CEnginePrimitiveManagerRepeatedStaticMeshes::CEnginePrimitiveManagerRepeatedStaticMeshes(CArray<CEngineScene*>& scenes)
++    : CEnginePrimitiveManagerMeshBase(scenes)
+ {
+     AddEnableConsoleVariable("EnableRepeatedMeshes");
+     PixelShader = NEngineInternal::GPResourceManager->GetPShaderResource()->GetPixelShader("PSHADER_REPEATED_MESH");
+diff --git a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_scalardeletingdestructor_00b9c6d0.cpp b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_scalardeletingdestructor_00b9c6d0.cpp
+index dd24a7be07fe7f6e8a5fde613fc13b7b119c85d5..fa63acd62f5c7e31bb2792e708cbd7fcf5941ced 100644
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_scalardeletingdestructor_00b9c6d0.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_scalardeletingdestructor_00b9c6d0.cpp
+@@ -16,6 +16,8 @@ public:
+     virtual ~CEnginePrimitiveManagerRepeatedStaticMeshes(); // 0x00B999F0 (??1CEnginePrimitiveManagerRepeatedStaticMeshes@@UAE@XZ)
+ };
+ 
+-// TU emitter: the PDB constructor (??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CEnginePrimitiveManagerRepeatedStaticMeshes::CEnginePrimitiveManagerRepeatedStaticMeshes(CArray<CEngineScene*>&) { }
++namespace {
++// Fidelity: scaffolding, not retail: a local copy of the object uses the vtable, so this unit emits it and with it the ??_G. The constructor
++// stands in its own row and is only declared above. Internal to this unit.
++void ReferenceVtable(const CEnginePrimitiveManagerRepeatedStaticMeshes& other) { CEnginePrimitiveManagerRepeatedStaticMeshes copy(other); }
++}
+diff --git a/rebuild/src/compiled/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0.cpp b/rebuild/src/compiled/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0.cpp
+index cbb95fd27da50b6aa4bbeb5e471a77073408edaf..e0b84ba54984d4b89f5e4898f70efec16a5bbdf1 100644
+--- a/rebuild/src/compiled/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0.cpp
++++ b/rebuild/src/compiled/00/b9/global_UninitFillNCCountedPointer00b95fa0_00b95fa0.cpp
+@@ -1,36 +1,9 @@
+-// _Uninit_fill_n<CCountedPointer*> -- placement-copy `count` counted pointers (object + count block, count incremented when present), return the advanced pointer
++// std::__uninitialized_fill_n(CCountedPointer<CEngineSceneGrid>*, ..) -- STLport 4.6, explicit instantiation of the shared template
++// Leaf: ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@IABV1@ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B95FA0, oracle length 46 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test edx,edx ; mov eax,ecx ; jbe E ; push esi ; mov esi,edx ; mov edx,[value] ; L: test eax,eax ; je S ; mov ecx,[edx] ; mov [eax],ecx ; mov ecx,[edx+4] ; test ecx,ecx ; mov [eax+4],ecx ; je S ; inc dword ptr [ecx] ; S: add eax,8 ; dec esi ; jne L ; pop esi ; E: ret 8
+-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
+-// value reference and the by-value allocator on the stack) for 8-byte counted-pointer
+-// elements: the copy constructor is inlined under the placement-new null test (object and
+-// count-block pointers copied, the block's count incremented when present); the advanced
+-// destination is returned. The manifest label names a {__int64, CCountedPointer} pair
+-// instantiation and is propagated; the bytes copy one 8-byte counted pointer. One of 14 bodies.
+-#include <new>
+-
+-struct SCountBlock {
+-    long m_references;                     // +0
+-};
+-
+-struct CCountedPointer {
+-    void* m_pObject;                       // +0
+-    SCountBlock* m_pCount;                 // +4
+-    CCountedPointer(const CCountedPointer& other) : m_pObject(other.m_pObject), m_pCount(other.m_pCount)
+-    {
+-        if (m_pCount)
+-            ++m_pCount->m_references;
+-    }
+-};
+-
+-struct CRetailAllocator { };
+-
+-CCountedPointer* __fastcall UninitFillN_CCountedPointer_00b95fa0(CCountedPointer* first, unsigned long count, const CCountedPointer& value, CRetailAllocator allocator)
+-{
+-    for (; 0 < count; --count, ++first)
+-        new (first) CCountedPointer(value);
+-    return first;
+-}
+\ No newline at end of file
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++class CEngineSceneGrid;
++typedef CCountedPointer<CEngineSceneGrid> Element;
++template Element* __fastcall std::__uninitialized_fill_n(Element*, unsigned int, const Element&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/b9/std_fill_00b96760.cpp b/rebuild/src/compiled/00/b9/std_fill_00b96760.cpp
+index 39bd511ac0852e9d3da63a548134f91b5ac38d91..9498038baaf4356293bb5de8a7ed31fa52672ef4 100644
+--- a/rebuild/src/compiled/00/b9/std_fill_00b96760.cpp
++++ b/rebuild/src/compiled/00/b9/std_fill_00b96760.cpp
+@@ -1,11 +1,11 @@
+-// std::fill(CCountedPointer<CUnprovenPointee_00b97cb0>* first, CCountedPointer<CUnprovenPointee_00b97cb0>* last, const CCountedPointer<CUnprovenPointee_00b97cb0>& value) -- assign value to every element
+-// Leaf: ??$fill@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V1@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@0ABV1@@Z
++// std::fill(CCountedPointer<CEngineSceneGrid>* first, CCountedPointer<CEngineSceneGrid>* last, const CCountedPointer<CEngineSceneGrid>& value) -- assign value to every element
++// Leaf: ??$fill@PAV?$CCountedPointer@VCEngineSceneGrid@@@@V1@@std@@YIXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0ABV1@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00b96760, 94 bytes, /Gr `__fastcall` (first ecx, last edx spilled, value on the stack), `ret 4`.
+-// Identity (descriptive): called by the fill insert 0x00B97E90, whose __uninitialized_copy 0x00B95F60 is bound only with the descriptive pointee CUnprovenPointee_00b97cb0 (reused here so the vector's helpers share one element spelling).
++// Identity: called by the fill insert 0x00B97E90 of vector<CCountedPointer<CEngineSceneGrid> > (resize 0x00B98170, owner 0x00B949A0); the element as in the landed 0x00B96280.
+ // Callee: operator delete 0x00BFE9BC (a released count block); CCountedPointer's operator= inline (the source's fields read first,
+ //   release the old block, adopt, add-ref).
+-class CUnprovenPointee_00b97cb0;
++class CEngineSceneGrid;
+ #include "engine/CCountedPointer.h"
+ namespace std {
+ template <class _ForwardIter, class _Tp>
+@@ -14,5 +14,5 @@ void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val
+     for ( ; __first != __last; ++__first)
+         *__first = __val;
+ }
+-template void __fastcall fill(CCountedPointer<CUnprovenPointee_00b97cb0>*, CCountedPointer<CUnprovenPointee_00b97cb0>*, const CCountedPointer<CUnprovenPointee_00b97cb0>&);
++template void __fastcall fill(CCountedPointer<CEngineSceneGrid>*, CCountedPointer<CEngineSceneGrid>*, const CCountedPointer<CEngineSceneGrid>&);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90.cpp b/rebuild/src/compiled/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90.cpp
+index 6e87b6f910bbcf0cfe95cd467d18b332391d6742..c5d473c64142fad5defbab1d11c9e5cded3605e4 100644
+--- a/rebuild/src/compiled/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90.cpp
++++ b/rebuild/src/compiled/00/b9/stdvectorCCountedPointerCUnprovenPointee00b97cb0_Mfillinsert_00b97e90.cpp
+@@ -1,8 +1,8 @@
+-// std::vector<CCountedPointer<CUnprovenPointee_00b97cb0> >::_M_fill_insert(pointer position, size_type n, const value_type& x) -- STLport fill insert: with room, shift the tail by n (copy the last n into raw storage, copy_backward the rest, assign x) or fill the raw part first; without room, grow through _M_insert_overflow
+-// Leaf: ?_M_fill_insert@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@IABV3@@Z
++// std::vector<CCountedPointer<CEngineSceneGrid> >::_M_fill_insert(pointer position, size_type n, const value_type& x) -- STLport fill insert: with room, shift the tail by n (copy the last n into raw storage, copy_backward the rest, assign x) or fill the raw part first; without room, grow through _M_insert_overflow
++// Leaf: ?_M_fill_insert@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VCEngineSceneGrid@@@@IABV3@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00b97e90, 300 bytes, thiscall, `ret 0Ch`.
+-// Identity (descriptive): unbound; its __uninitialized_copy 0x00B95F60 is bound only with the descriptive pointee CUnprovenPointee_00b97cb0 and its fill 0x00B96760 (family L107) uses the same spelling; callers the resize 0x00B98170 and a tail jump at 0x00B98090; nothing names the pointee.
++// Identity: the element is CCountedPointer<CEngineSceneGrid>, as in the landed home 0x00B95F60 and the resize 0x00B98170.
+ // Callees: __uninitialized_copy 0x00B95F60, __copy_backward 0x00B96280, uninitialized_fill_n 0x00B96150, fill 0x00B96760 (all __fastcall),
+ //   _M_insert_overflow 0x00B97CB0 (thiscall), operator delete 0x00BFE9BC (__x_copy's release).
+ // Shape (family L111 = family L004's model with the 8-byte CCountedPointer element): __x_copy in the frame, its inline
+@@ -108,7 +108,7 @@ void vector<_Tp, _Alloc>::_M_fill_insert(pointer __position, size_type __n, cons
+     }
+ }
+ }
+-class CUnprovenPointee_00b97cb0;
++class CEngineSceneGrid;
+ #include "engine/CCountedPointer.h"
+ 
+-template void std::vector<CCountedPointer<CUnprovenPointee_00b97cb0> >::_M_fill_insert(CCountedPointer<CUnprovenPointee_00b97cb0>*, unsigned int, const CCountedPointer<CUnprovenPointee_00b97cb0>&);
+\ No newline at end of file
++template void std::vector<CCountedPointer<CEngineSceneGrid> >::_M_fill_insert(CCountedPointer<CEngineSceneGrid>*, unsigned int, const CCountedPointer<CEngineSceneGrid>&);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_RenderPrimitive_00bbbf70.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_RenderPrimitive_00bbbf70.cpp
+index 97c2c6272ec591471cdb2950c7b55ea49a722754..4d3aec02bd221d28a22c69eca994afa3f1c433b3 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_RenderPrimitive_00bbbf70.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_RenderPrimitive_00bbbf70.cpp
+@@ -3,7 +3,7 @@
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BBBF70, length 307 bytes (`ret 0Ch`, virtual).
+ // Callees: CEngineSubPrimitiveBase::operator new @ 0x00BEB540 (`__fastcall`, size 0x18), CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0,
+-// CEngineSubPrimitiveParticleGroup::CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase&) @ 0x00BBBDB0 (second
++// CEngineSubPrimitiveParticleGroup::CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase*) @ 0x00BBBDB0 (second
+ // construction out of line), CEngineSubPrimitiveRenderer::AddSubPrimitive @ 0x00B84720 (renderer @ 0x01436E74); camera @ 0x01436EA0
+ // (WorldPosition +0x54), displacement-pass flag byte +0xef of the engine settings @ 0x01436E38.
+ // Layout: the 2D twin Render2DPrimitive 0x00BE0CD0 (parked) and the landed Decal RenderPrimitive 0x00BBA340; the group's WorldPos
+@@ -16,26 +16,12 @@
+ #include "engine/C3DVector.h"
+ #include <math.h>
+ enum ESubPrimitiveType { };                       // the renderer's sort-list index (values unused here)
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();
+-    CBaseClassNonCopyable();                                       // 0x0099A2F0
+-};
+-class CEngineInternalPrimitiveBase;
+-class CEnginePrimitiveManager;
+-class __declspec(novtable) CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // PDB, 0x18 bytes
+-public:
+-    unsigned long                 RenderFlags;      // +0x04
+-    unsigned char                 Alpha;            // +0x08
+-    CEngineInternalPrimitiveBase* Parent;           // +0x0c
+-    CEngineSubPrimitiveBase*      NextSubPrimitive; // +0x10
+-    CEnginePrimitiveManager*      Manager;          // +0x14
+-    CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase& parent) : Parent(&parent), NextSubPrimitive(0) { }
+-    static void* __fastcall operator new(unsigned int size);   // 0x00BEB540 (sub-primitive pool)
+-};
++#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
++#define FABLE_RETAIL_CENGINESUBPRIMITIVEBASE_SETTERS_ALPHAFLOAT
++#include "engine/CEngineSubPrimitiveBase.h"         // operator new 0x00BEB540, SetRenderFlags / SetAlpha inline (FableWin.pdb)
+ class CEngineSubPrimitiveParticleGroup : public CEngineSubPrimitiveBase {   // vtable 0x012A5BB0
+ public:
+-    CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase& parent) : CEngineSubPrimitiveBase(parent) { }   // 0x00BBBDB0
++    CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase* parent) : CEngineSubPrimitiveBase(parent) { }   // 0x00BBBDB0
+     virtual ~CEngineSubPrimitiveParticleGroup();
+ };
+ 
+@@ -87,9 +73,9 @@ ERendered CEnginePrimitiveManagerParticleGroup::RenderPrimitive(CEngineInternalP
+     if (!Enable)
+         return RENDERED_NOTHING;
+     CEngineInternalPrimitiveParticleGroup& group = (CEngineInternalPrimitiveParticleGroup&)primitive;
+-    CEngineSubPrimitiveParticleGroup* subPrimitive = new CEngineSubPrimitiveParticleGroup(primitive);
+-    subPrimitive->RenderFlags = 0;
+-    subPrimitive->Alpha = 0xff;
++    CEngineSubPrimitiveParticleGroup* subPrimitive = new CEngineSubPrimitiveParticleGroup(&primitive);
++    subPrimitive->SetRenderFlags(0);
++    subPrimitive->SetAlpha(0xff);
+     C3DVector position = group.WorldPos;
+     C3DVector delta(position.X - NEngineInternal::GPCamera->WorldPosition.X, position.Y - NEngineInternal::GPCamera->WorldPosition.Y,
+                     position.Z - NEngineInternal::GPCamera->WorldPosition.Z);
+@@ -97,9 +83,9 @@ ERendered CEnginePrimitiveManagerParticleGroup::RenderPrimitive(CEngineInternalP
+     if (group.ScreenDisplacement) {
+         if (NEngineInternal::GPScreenEffectDisplacementRenderer->GetEnable3DDisplacement()) {
+             NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)5, subPrimitive, distance, (CEnginePrimitiveManager*)this);
+-            CEngineSubPrimitiveParticleGroup* displacement = new CEngineSubPrimitiveParticleGroup(primitive);
+-            displacement->RenderFlags = 0;
+-            displacement->Alpha = 0xff;
++            CEngineSubPrimitiveParticleGroup* displacement = new CEngineSubPrimitiveParticleGroup(&primitive);
++            displacement->SetRenderFlags(0);
++            displacement->SetAlpha(0xff);
+             NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)6, displacement, distance, (CEnginePrimitiveManager*)this);
+         }
+     } else {
+diff --git a/rebuild/src/compiled/00/bb/CEngineSubPrimitiveParticleGroup_CEngineSubPrimitiveParticleGroup_00bbbdb0.cpp b/rebuild/src/compiled/00/bb/CEngineSubPrimitiveParticleGroup_CEngineSubPrimitiveParticleGroup_00bbbdb0.cpp
+index 8ce98798a26485d8bb371c6db7ec297ab897dc34..9147d705247958d772940a63b249dd7aa5db5e49 100644
+--- a/rebuild/src/compiled/00/bb/CEngineSubPrimitiveParticleGroup_CEngineSubPrimitiveParticleGroup_00bbbdb0.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineSubPrimitiveParticleGroup_CEngineSubPrimitiveParticleGroup_00bbbdb0.cpp
+@@ -5,28 +5,8 @@
+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0.
+ // Shape (family L116 = landed family K056, 0x00BB1780): CEngineSubPrimitiveBase's inline constructor (Ego_r.pdb Parent +0x0C,
+ //   NextSubPrimitive +0x10 cleared); the base's own vptr store is dead and dropped, leaving only 0x012A5BB0.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass {
+-protected:
+-    CBaseClassNonCopyable();                             // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();
+-};
+-class CEngineInternalPrimitiveBase { };
+-class CEnginePrimitiveManager;
+-class CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // Ego_r.pdb, 0x18 bytes
+-public:
+-    CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase* parent) : Parent(parent), NextSubPrimitive(0) { }
+-    unsigned long RenderFlags;                           // +0x04
+-    unsigned char Alpha;                                 // +0x08
+-    CEngineInternalPrimitiveBase* Parent;                // +0x0C
+-    CEngineSubPrimitiveBase* NextSubPrimitive;           // +0x10
+-    CEnginePrimitiveManager* Manager;                    // +0x14
+-};
+-class CEngineSubPrimitiveParticleGroup : public CEngineSubPrimitiveBase {
+-public:
+-    CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase* parent);
+-};
+-CEngineSubPrimitiveParticleGroup::CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase* parent)
+-    : CEngineSubPrimitiveBase(parent)
+-{
+-}
+\ No newline at end of file
++// TU: the constructor is header-inline in retail: it stands expanded at 0x00BBBFA0 (RenderPrimitive 0x00BBBF70) and at 0x00BE0D0F (Render2DPrimitive
++//   0x00BE0CD0, the 2D particle group's object, another one than this function's); each of the two also calls this out-of-line copy once. This row is an
++//   Option S thin row of the unit CEnginePrimitiveManagerParticleGroup::RenderPrimitive 0x00BBBF70, whose in-class definition emits it as a pick-any
++//   COMDAT (34 bytes, equal to retail). Included below with no code of its own.
++#include "../src/compiled/00/bb/CEnginePrimitiveManagerParticleGroup_RenderPrimitive_00bbbf70.cpp"
+diff --git a/rebuild/src/compiled/00/be/CEngineInternalPrimitiveMorphInfo_InitialiseCompositeSurfaces_00becba0.cpp b/rebuild/src/compiled/00/be/CEngineInternalPrimitiveMorphInfo_InitialiseCompositeSurfaces_00becba0.cpp
+index 28b8b602298f4d7801d96bbae8e8eef9d8b9be50..8f56632f66b35a421b2c7b122f5cf0bca629d48a 100644
+--- a/rebuild/src/compiled/00/be/CEngineInternalPrimitiveMorphInfo_InitialiseCompositeSurfaces_00becba0.cpp
++++ b/rebuild/src/compiled/00/be/CEngineInternalPrimitiveMorphInfo_InitialiseCompositeSurfaces_00becba0.cpp
+@@ -18,7 +18,7 @@
+ // Shape: reserve / _M_insert_overflow / __uninitialized_copy / __uninitialized_fill_n bodies visible, kept out of line (the STLport
+ //   _vector.c pattern): VC7.1 then keeps the new map's finish in edi across the loop (0x00BECBE3 `mov edi,[esp+28h]`); with any of
+ //   them declared only the leaf differs (615v569). The emitted copies of reserve, _M_insert_overflow, LowerBound,
+-//   __uninitialized_copy (both const and non-const source) and __uninitialized_fill_n equal retail 0x00BEEB80 / 0x00BEEF90 /
++//   __uninitialized_copy (non-const source) and __uninitialized_fill_n equal retail 0x00BEEB80 / 0x00BEEF90 /
+ //   0x00BED2A0 / 0x00BEDB60 / 0x00BEDBB0. vector<CCompositeBlendDesc>::operator= is called (its body would emit a copy that is not
+ //   retail's 0x006CADE0 shape in this TU), so it is declared as the explicit specialization, as the landed 0x005BFB96 row does for
+ //   vector<long>; the leaf is the same with or without its body.
+@@ -36,7 +36,6 @@
+ #define FABLE_RETAIL_STLP_VECTOR_C
+ #define FABLE_RETAIL_STLP_VECTOR_RESERVE
+ #define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+-#define FABLE_RETAIL_STLP_VECTOR_RESERVE_CONST_SOURCE_PASS33
+ #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+ #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+ #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+diff --git a/rebuild/src/compiled/00/be/CEnginePrimitiveManager2DParticleGroup_Render2DPrimitive_00be0cd0.cpp b/rebuild/src/compiled/00/be/CEnginePrimitiveManager2DParticleGroup_Render2DPrimitive_00be0cd0.cpp
+index a4db611430da644f6f505b040ff37b27705a6a4f..14bb6436158b4992d57d1739ed9f2dec6eff91c8 100644
+--- a/rebuild/src/compiled/00/be/CEnginePrimitiveManager2DParticleGroup_Render2DPrimitive_00be0cd0.cpp
++++ b/rebuild/src/compiled/00/be/CEnginePrimitiveManager2DParticleGroup_Render2DPrimitive_00be0cd0.cpp
+@@ -1,9 +1,8 @@
+-// Retry 10b (B-12 sweep): the first sub-primitive is a const REFERENCE to the new-expression's pointer (`CEngineSubPrimitiveParticleGroup* const& subPrimitive = new ...`): the layer-enable byte load then encodes retail's `[eax+ecx+320h]` (layer as the SIB base); a value local gives `[ecx+eax+320h]`.
+ // CEnginePrimitiveManager2DParticleGroup::Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType) -- when the manager and the group's 2D layer are enabled, queue the group as a pool-allocated sub-primitive at its layer's depth: in the given sort list, or (for a screen-displacement group, when the displacement pass is available) in lists 5 and 6 with a second displacement sub-primitive
+ // Leaf: ?Render2DPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE0CD0, length 256 bytes (`ret 0Ch`, virtual).
+ // Callees: CEngineSubPrimitiveBase::operator new @ 0x00BEB540 (`__fastcall`, size 0x18), CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0,
+-// CEngineSubPrimitiveParticleGroup::CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase&) @ 0x00BBBDB0 (the second
++// CEngineSubPrimitiveParticleGroup::CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase*) @ 0x00BBBDB0 (the second
+ // construction calls it out of line; the first is inlined), CEnginePrimitiveRenderer2D::Layer2DToSortDistance(EEngine2DLayer)
+ // @ 0x00B4A6A0 (2D renderer @ 0x01436E7C, layer-enable bytes at +0x320), CEngineSubPrimitiveRenderer::AddSubPrimitive(long,
+ // CEngineSubPrimitiveBase*, float, CEnginePrimitiveManager*) @ 0x00B84720 (renderer @ 0x01436E74); the displacement-pass flag is
+@@ -16,26 +15,12 @@
+ // Naming (kit P2_NEI_1, 2026-12-18): 0x01436E74 binds ?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A (was the descriptive g_pEngineSubPrimitiveRenderer) -- the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30), the spelling of the definer CEngine::Initialise 0x00B26360.
+ enum EEngine2DLayer { };                         // Ego_r.pdb layer enum (passed as a 32-bit value)
+ enum ESubPrimitiveType { };                       // the renderer's sort-list index (values unused here)
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();
+-    CBaseClassNonCopyable();                                       // 0x0099A2F0
+-};
+-class CEngineInternalPrimitiveBase;
+-class CEnginePrimitiveManager;
+-class __declspec(novtable) CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // PDB, 0x18 bytes
+-public:
+-    unsigned long                 RenderFlags;      // +0x04
+-    unsigned char                 Alpha;            // +0x08
+-    CEngineInternalPrimitiveBase* Parent;           // +0x0c
+-    CEngineSubPrimitiveBase*      NextSubPrimitive; // +0x10
+-    CEnginePrimitiveManager*      Manager;          // +0x14
+-    CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase& parent) : Parent(&parent), NextSubPrimitive(0) { }
+-    static void* __fastcall operator new(unsigned int size);   // 0x00BEB540 (sub-primitive pool)
+-};
++#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
++#define FABLE_RETAIL_CENGINESUBPRIMITIVEBASE_SETTERS_ALPHAFLOAT
++#include "engine/CEngineSubPrimitiveBase.h"
+ class CEngineSubPrimitiveParticleGroup : public CEngineSubPrimitiveBase {   // vtable 0x012A5BB0
+ public:
+-    CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase& parent) : CEngineSubPrimitiveBase(parent) { }   // 0x00BBBDB0
++    CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase* parent) : CEngineSubPrimitiveBase(parent) { }   // 0x00BBBDB0
+     virtual ~CEngineSubPrimitiveParticleGroup();
+ };
+ 
+@@ -85,17 +70,17 @@ void CEnginePrimitiveManager2DParticleGroup::Render2DPrimitive(CEngineInternalPr
+     CEngineInternalPrimitive2DParticleGroup& group = (CEngineInternalPrimitive2DParticleGroup&)primitive;
+     if (!NEngineInternal::GPPrimitiveRenderer2D->LayerEnabled[group.Layer])
+         return;
+-    CEngineSubPrimitiveParticleGroup* const& subPrimitive = new CEngineSubPrimitiveParticleGroup(primitive);
+-    subPrimitive->Alpha = 0xff;
+-    subPrimitive->RenderFlags = 1;
++    CEngineSubPrimitiveParticleGroup* subPrimitive = new CEngineSubPrimitiveParticleGroup(&primitive);
++    subPrimitive->SetAlpha(0xff);
++    subPrimitive->SetRenderFlags(1);
+     float depth = NEngineInternal::GPPrimitiveRenderer2D->Layer2DToSortDistance((EEngine2DLayer)group.Layer);
+     if (group.ScreenDisplacement) {
+         if (!NEngineInternal::GPScreenEffectDisplacementRenderer->Enable2DDisplacement)
+             return;
+         NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)5, subPrimitive, depth, (CEnginePrimitiveManager*)this);
+-        CEngineSubPrimitiveParticleGroup* displacement = new CEngineSubPrimitiveParticleGroup(primitive);
+-        displacement->Alpha = 0xff;
+-        displacement->RenderFlags = 0x80;
++        CEngineSubPrimitiveParticleGroup* displacement = new CEngineSubPrimitiveParticleGroup(&primitive);
++        displacement->SetAlpha(0xff);
++        displacement->SetRenderFlags(0x80);
+         NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)6, displacement, depth, (CEnginePrimitiveManager*)this);
+         return;
+     }
+diff --git a/rebuild/src/compiled/00/be/STLvector_reserve_00beeb80.cpp b/rebuild/src/compiled/00/be/STLvector_reserve_00beeb80.cpp
+index 5aecbed5abb69a4611613f483a02b1aefe454be3..09fd3a9db7cb76f737e13fc402090e39a342b9b8 100644
+--- a/rebuild/src/compiled/00/be/STLvector_reserve_00beeb80.cpp
++++ b/rebuild/src/compiled/00/be/STLvector_reserve_00beeb80.cpp
+@@ -109,7 +109,8 @@ public:
+     }
+     public:
+     protected:
+-    pointer _M_allocate_and_copy(size_type n, const_pointer first, const_pointer last)
++    template <class ForwardIterator>
++    pointer _M_allocate_and_copy(size_type n, ForwardIterator first, ForwardIterator last)   // STLport 4.6 member template: reserve passes pointers
+     {
+         pointer result = this->_M_end_of_storage.allocate(n);
+         __uninitialized_copy(first, last, result, __false_type());
+diff --git a/rebuild/src/compiled/00/be/global_CopyPairLongPairTextureDecal00bee7b0_00bee7b0.cpp b/rebuild/src/compiled/00/be/global_CopyPairLongPairTextureDecal00bee7b0_00bee7b0.cpp
+index 6e87cec4110cf93d4e28bfbacfc2c15e16ee9976..b3a1b077439bb591b24677e64cd226d1b1783678 100644
+--- a/rebuild/src/compiled/00/be/global_CopyPairLongPairTextureDecal00bee7b0_00bee7b0.cpp
++++ b/rebuild/src/compiled/00/be/global_CopyPairLongPairTextureDecal00bee7b0_00bee7b0.cpp
+@@ -1,5 +1,4 @@
+ // _global::Copy_PairLongPairTextureDecal_00bee7b0(PairLongPairTextureDecal*, PairLongPairTextureDecal*, PairLongPairTextureDecal*, SRandomAccessIteratorTag, long*) -- SGI __copy over pair<pair<long,long>, CEngineTextureDecal>, returns the advanced result
+-// Leaf: Copy_PairLongPairTextureDecal_00bee7b0
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEE7B0, length 119 bytes.
+ // Callees: vector<CCompositeBlendDesc>::operator= @ 0x006CADE0.
+ // SGI-STL `__copy(first, last, result, random_access_iterator_tag, Distance*)`, /Gr TU (__fastcall: first in ecx,
+@@ -12,40 +11,11 @@
+ // the count lives in the dead `result` argument slot, src/dst and src+0x10/dst+0x10 are the two pointer pairs.
+ // Label correction: catalogued as `_Move_backward`, but the body walks forward (`add ebx,1Ch`): it is SGI __copy, the
+ // forward twin of 0x00BEE4E0.
+-class CCompositeBlendDesc;
+-
+-template <class T>
+-struct CRetailVector {                           // STLport vector<T>: 12 bytes
+-    T* _M_start;                                 // +0
+-    T* _M_finish;                                // +4
+-    T* _M_end_of_storage;                        // +8
+-    CRetailVector& operator=(const CRetailVector& other);   // 0x006CADE0 for CCompositeBlendDesc
+-};
+-
+-class CEngineTextureDecal { public:                     // Ego_r.pdb names; 20 bytes in retail
+-    long                                OriginalTextureIndex;   // +0x00
+-    long                                DecalID;                // +0x04
+-    CRetailVector<CCompositeBlendDesc>  OverlaidBlends;         // +0x08
+-};
+-
+-struct SLongPair {                               // std::pair<long, long>
+-    long first;                                  // +0x00
+-    long second;                                 // +0x04
+-};
+-
+-struct PairLongPairTextureDecal {                // std::pair<std::pair<long,long>, CEngineTextureDecal>, 28 bytes
+-    SLongPair           first;                   // +0x00
+-    CEngineTextureDecal second;                  // +0x08
+-};
+-
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
+-
+-PairLongPairTextureDecal* __fastcall Copy_PairLongPairTextureDecal_00bee7b0(PairLongPairTextureDecal* first, PairLongPairTextureDecal* last, PairLongPairTextureDecal* result, SRandomAccessIteratorTag category, long* distance)
+-{
+-    for (long n = last - first; n > 0; --n) {
+-        *result = *first;
+-        ++first;
+-        ++result;
+-    }
+-    return result;
+-}
+\ No newline at end of file
++// Leaf: ??$__copy@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@PAU12@H@std@@YIPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
++// Form: explicit instantiation of the shared template on the real element type.
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#include "stlport/fable_containers.h"
++#include "engine/CEngineTextureDecal.h"
++typedef std::pair<std::pair<long, long>, CEngineTextureDecal> TextureDecalEntry;
++template TextureDecalEntry* __fastcall std::__copy(TextureDecalEntry*, TextureDecalEntry*, TextureDecalEntry*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/be/global_UninitCopyPairLongCompositeSurfaceInfo00bedb60_00bedb60.cpp b/rebuild/src/compiled/00/be/global_UninitCopyPairLongCompositeSurfaceInfo00bedb60_00bedb60.cpp
+index 56f8c94c3b86b26aa1ed2029c101aa6435dd3306..f2fa7fce279c9dbef65d0eb96229c53313d2b7d1 100644
+--- a/rebuild/src/compiled/00/be/global_UninitCopyPairLongCompositeSurfaceInfo00bedb60_00bedb60.cpp
++++ b/rebuild/src/compiled/00/be/global_UninitCopyPairLongCompositeSurfaceInfo00bedb60_00bedb60.cpp
+@@ -1,56 +1,9 @@
+-// _global::UninitCopy_PairLongCompositeSurfaceInfo_00bedb60(const PairLongCompositeSurfaceInfo* first, const PairLongCompositeSurfaceInfo* last, PairLongCompositeSurfaceInfo* result, const __false_type&) -- STLport __uninitialized_copy over pair<long, CCompositeSurfaceInfo>: placement-copy each 16-byte entry (key, vtable, counted cache with its add-ref), return the advanced result
+-// Leaf: UninitCopy_PairLongCompositeSurfaceInfo_00bedb60
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountBlock (= CCPPointerInfo) members unchanged are the header CCPPointerInfo's (same offsets).
++// std::__uninitialized_copy(std::pair<long, CCompositeSurfaceInfo>*, ..) -- STLport 4.6, explicit instantiation of the shared template
++// Leaf: ??$__uninitialized_copy@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@PAU12@@std@@YIPAU?$pair@JVCCompositeSurfaceInfo@@@0@PAU10@00ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEDB60, length 66 bytes (+ int3 padding), `ret 8`.
+-// Callers: the vector helpers of the composite-surface map @ 0x00BEDBF0 (call 0x00BEDCF9), 0x00BEEB80 (call 0x00BEEBDF) and
+-//   0x00BEEF90 (calls 0x00BEEFDB / 0x00BEF03D; catalog "CCompositeSurfaceMap_Reallocate").
+-// Callees: none (the copy constructors are implicit and inline). Vtable 0x012A8154 = CCompositeSurfaceInfo.
+-// Layout: the element of the landed __adjust_heap @ 0x00BEDD70 (pair<long, CCompositeSurfaceInfo>, 16 bytes): key +0x0,
+-//   CCompositeSurfaceInfo +0x4 = { vptr (CBase-derived, landed ctor @ 0x00BED440), CCountedPointer<CCompositeSurfaceCache>
+-//   Cache { Data +0x8, Info +0xC } }; the count block keeps its count as word 0.
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)` under /Gr (`__fastcall`: first in
+-//   ecx, last in edx, result + the tag reference on the stack). The pair copy writes the key, then the info's implicit
+-//   copy: one vtable store (the member-less CBase's own store is dead) and the Cache copy through a second destination
+-//   pointer at dest+8 (`lea esi,[eax+8]`).
+-// Label correction: the catalog's `_Uninit_copy<..pair<unsigned __int64,CCountedPointer<CActiveEntityScriptBase>>..>` is
+-//   propagated.
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-#include "engine/CCountedPointer.h"
+-
+-
+-class CBase {
+-public:
+-    virtual ~CBase();
+-};
+-
+-class CCompositeSurfaceCache;
+-
+-class CCompositeSurfaceInfo : public CBase {
+-public:
+-    virtual ~CCompositeSurfaceInfo();          // vtable 0x012A8154
+-    CCountedPointer<CCompositeSurfaceCache> Cache;   // +0x4
+-};
+-
+-namespace std {
+-template <class T1, class T2>
+-struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const pair<T1, T2>& o) : first(o.first), second(o.second) {}
+-};
+-}
+-typedef std::pair<long, CCompositeSurfaceInfo> PairLongCompositeSurfaceInfo;
+-
+-struct __false_type { __false_type() { } };
+-
+-template <class T1, class T2>
+-inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
+-
+-PairLongCompositeSurfaceInfo* __fastcall UninitCopy_PairLongCompositeSurfaceInfo_00bedb60(const PairLongCompositeSurfaceInfo* first, const PairLongCompositeSurfaceInfo* last, PairLongCompositeSurfaceInfo* result, const __false_type&)
+-{
+-    PairLongCompositeSurfaceInfo* cur = result;
+-    for (; first != last; ++first, ++cur)
+-        _Construct(cur, *first);
+-    return cur;
+-}
+\ No newline at end of file
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
++#include "stlport/fable_containers.h"
++#include "engine/CCompositeSurfaceInfo.h"
++typedef std::pair<long, CCompositeSurfaceInfo> Element;
++template Element* __fastcall std::__uninitialized_copy(Element*, Element*, Element*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/be/stdvector_Mclear_00bef580.cpp b/rebuild/src/compiled/00/be/stdvector_Mclear_00bef580.cpp
+index bd6ac8fccda239eb18bf0c14627240ef7a6661d0..e326a894103d72bbfabf5d3bb75891361601f368 100644
+--- a/rebuild/src/compiled/00/be/stdvector_Mclear_00bef580.cpp
++++ b/rebuild/src/compiled/00/be/stdvector_Mclear_00bef580.cpp
+@@ -26,4 +26,5 @@ public:
+     long DecalID;                                             // +0x04
+     std::vector<CCompositeBlendDesc> OverlaidBlends;          // +0x08
+ };
+-template class std::vector<std::pair<std::pair<long, long>, CEngineTextureDecal> >;
+\ No newline at end of file
++// Only the row's own member is instantiated: the others stand in their own rows, and this unit holds no copies of them.
++template void std::vector<std::pair<std::pair<long, long>, CEngineTextureDecal> >::_M_clear();

@@ -1,0 +1,49 @@
+Emulator runs for the 18 copies of DIFFCOPY_OK.txt (2026-12-23). Run in the repository root; needs python3 with unicorn and capstone, llvm-undname in the PATH.
+
+  python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . --spec spec.tsv
+
+obj/<address>.obj: the landed row of that address (none is in the kit), compiled with the row's own flags. --spec makes 120 runs with a memory mode (`-` = the 90 general ones) and the full control.
+vecdtor:16 = the compiler's helper ??_I: an array of 0 to 6 elements of five sizes, or the count -1, and a destructor whose calls are recorded.
+
+spec.tsv (home, object, memory, symbol):
+
+00615520	obj/0064dd9a.obj	-	??0?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@@Z
+00472033	obj/0067c370.obj	vec:4	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067c4d0.obj	vec:4	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067c520.obj	vec:4	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067c6d0.obj	vec:4	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067c720.obj	vec:4	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067c7e0.obj	vec:4	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067c8b0.obj	vec:4	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067c9f0.obj	vec:4	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067ca70.obj	vec:4	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067cb20.obj	vec:4	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067d610.obj	vec:4	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067d6b0.obj	vec:4	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00401400	obj/0121a7ca.obj	vecdtor:16	??_I@YGXPAXIHP6EX0@Z@Z
+00401400	obj/0121f86f.obj	vecdtor:16	??_I@YGXPAXIHP6EX0@Z@Z
+00401400	obj/01228ed8.obj	vecdtor:16	??_I@YGXPAXIHP6EX0@Z@Z
+00401400	obj/0122a20a.obj	vecdtor:16	??_I@YGXPAXIHP6EX0@Z@Z
+00401400	obj/00cbfb7d.obj	vecdtor:16	??_I@YGXPAXIHP6EX0@Z@Z
+
+Output:
+
+home	object	bytes_copy_home	behaviour	runs	blocks_home_copy	mistakes_found_tried	not_found	note	symbol
+00615520	obj/0064dd9a.obj	27/32	same	90	1/1 1/1	2/3	constant +3 and dword ptr [esi], 0		??0?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@ABV?$allocator@PBVCThing@@@1@@Z
+00472033	obj/0067c370.obj	14/19	same	120	4/4 3/3	2/2			??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067c4d0.obj	14/19	same	120	4/4 3/3	2/2			??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067c520.obj	14/19	same	120	4/4 3/3	2/2			??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067c6d0.obj	14/19	same	120	4/4 3/3	2/2			??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067c720.obj	14/19	same	120	4/4 3/3	2/2			??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067c7e0.obj	14/19	same	120	4/4 3/3	2/2			??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067c8b0.obj	14/19	same	120	4/4 3/3	2/2			??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067c9f0.obj	14/19	same	120	4/4 3/3	2/2			??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067ca70.obj	14/19	same	120	4/4 3/3	2/2			??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067cb20.obj	14/19	same	120	4/4 3/3	2/2			??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067d610.obj	14/19	same	120	4/4 3/3	2/2			??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	obj/0067d6b0.obj	14/19	same	120	4/4 3/3	2/2			??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00401400	obj/0121a7ca.obj	42/49	same	120	5/5 5/5	12/12			??_I@YGXPAXIHP6EX0@Z@Z
+00401400	obj/0121f86f.obj	42/49	same	120	5/5 5/5	12/12			??_I@YGXPAXIHP6EX0@Z@Z
+00401400	obj/01228ed8.obj	42/49	same	120	5/5 5/5	12/12			??_I@YGXPAXIHP6EX0@Z@Z
+00401400	obj/0122a20a.obj	42/49	same	120	5/5 5/5	12/12			??_I@YGXPAXIHP6EX0@Z@Z
+00401400	obj/00cbfb7d.obj	42/49	same	120	5/5 5/5	12/12			??_I@YGXPAXIHP6EX0@Z@Z

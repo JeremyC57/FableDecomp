@@ -1,0 +1,3 @@
+symbol	shape	source	note
+??_GCEventExpressionPerformedTo@NEntityEvents@@UAEPAXI@Z	addr:0084b670	B_PROFILES_1	slot 0 of the class table 0x01274240, reached by the constructor 0x0084B010 and by 0x008954A0; the row 0x0084B670 is landed under a private name
+??1CEventExpressionPerformedTo@NEntityEvents@@UAE@XZ	addr:0084b690	B_PROFILES_1	called by the deleting destructor 0x0084B670; the row 0x0084B690 is landed under a private name

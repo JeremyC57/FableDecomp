@@ -1,0 +1,287 @@
+diff --git a/rebuild/include/engine/CQ_AmbushTradersScript.h b/rebuild/include/engine/CQ_AmbushTradersScript.h
+index 9f8dc7be6ceb39acc2ba6dfca2d1c10270ce5515..94d7aab8ea334716f12202dece6e8b7c334576f2 100644
+--- a/rebuild/include/engine/CQ_AmbushTradersScript.h
++++ b/rebuild/include/engine/CQ_AmbushTradersScript.h
+@@ -29,7 +29,9 @@ public:
+         // (Ego_r.pdb ??0TeleportData@CQ_AmbushTradersScript@NScript@@QAE@ABU012@@Z; the COMDAT 0x00F0CA60 right after PhaseTwo's TU body).
+         TeleportData(const TeleportData&);                               // 0x00F0CA60
+ #endif
++#ifndef FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_TELEPORTDATA_IMPLICIT_DTOR
+         ~TeleportData();                                                 // 0x00CDBC50
++#endif  // Opt-in (B_FILLN_1, row 0x00CDC000 std::__destroy_aux): the implicit destructor, which that range destroy expands.
+         CCharString defName;                                             // +0x00
+         unsigned long appearanceSeed;                                    // +0x04
+         float health;                                                    // +0x08
+diff --git a/rebuild/src/compiled/00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000.cpp b/rebuild/src/compiled/00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000.cpp
+index 5a06e1617b05afde0eca57f33498b79c119d9c02..98aa0681f662937ac62487659d7a6d5195e98523 100644
+--- a/rebuild/src/compiled/00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000.cpp
++++ b/rebuild/src/compiled/00/cd/global_DestroyAuxSStringListRecord1C00cdc000_00cdc000.cpp
+@@ -1,51 +1,13 @@
+-// _global::DestroyAux_SStringListRecord1C_00cdc000(SStringListRecord1C*, SStringListRecord1C*, const SFalseType&) -- STLport __destroy_aux: destroy every 28-byte record of [first, last)
+-// Leaf: DestroyAux_SStringListRecord1C_00cdc000
++// std::__destroy_aux(NScript::CQ_AmbushTradersScript::TeleportData*, ..) -- STLport 4.6, explicit instantiation of the shared template
++// Leaf: ??$__destroy_aux@PAUTeleportData@CQ_AmbushTradersScript@NScript@@@std@@YIXPAUTeleportData@CQ_AmbushTradersScript@NScript@@0ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CDC000, length 91 bytes.
+ // Callees: ~CCharString @ 0x0099EAE0, free @ 0x00BFEA14.
+-// STLport `__destroy_aux(first, last, const __false_type&)` from a /Gr TU (__fastcall: first in ecx, last in
+-// edx, the empty __false_type reference on the stack, `ret 4`): `for (; first != last; ++first) _Destroy(&*first);`
+-// with the element's implicit destructor inlined. The 28-byte element is {CCharString, 8 bytes of plain data,
+-// CCharString, vector<CCharString>}; members die in reverse order: the vector's strings (4-byte stride), its
+-// non-null storage (free), the CCharString at +0xC, then the one at +0. The manifest label
+-// (`_Move_backward<pair<unsigned long, CDefString>*>`) is propagated: there is no move (no destination, `ret 4`).
+-extern "C" void __cdecl free(void* p);                     // 0x00BFEA14
+-
+-class CCharString { public:
+-    void* m_pData;                                         // +0
+-    ~CCharString();                                        // 0x0099EAE0
+-};
+-
+-template <class T>
+-inline void DestroyRange(T* first, T* last)
+-{
+-    for (; first != last; ++first)
+-        first->~T();
+-}
+-
+-template <class T>
+-struct CRetailVector {                                     // STLport vector<T>: 12 bytes
+-    T* _M_start;                                           // +0
+-    T* _M_finish;                                          // +4
+-    T* _M_end_of_storage;                                  // +8
+-    ~CRetailVector()
+-    {
+-        DestroyRange(_M_start, _M_finish);
+-        if (_M_start)
+-            free(_M_start);
+-    }
+-};
+-
+-struct SStringListRecord1C {                               // 28-byte element
+-    CCharString                 m_name;                    // +0x00
+-    long                        m_data[2];                 // +0x04
+-    CCharString                 m_label;                   // +0x0C
+-    CRetailVector<CCharString>  m_strings;                 // +0x10
+-};
+-
+-struct SFalseType { };
+-
+-void __fastcall DestroyAux_SStringListRecord1C_00cdc000(SStringListRecord1C* first, SStringListRecord1C* last, const SFalseType& tag)
+-{
+-    for (; first != last; ++first)
+-        first->~SStringListRecord1C();
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_TELEPORTDATA_IMPLICIT_DTOR
++#define FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_CONVOYMEMBER
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CQ_AmbushTradersScript.h"
++template void __fastcall std::__destroy_aux(NScript::CQ_AmbushTradersScript::TeleportData*, NScript::CQ_AmbushTradersScript::TeleportData*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/cd/stdvector_vector_00cdd0d0.cpp b/rebuild/src/compiled/00/cd/stdvector_vector_00cdd0d0.cpp
+index f6f448e69c70cef7d7b4d236aa4297852b618940..66fd4a4962f4edfe36af23d57f6355979d5cb85c 100644
+--- a/rebuild/src/compiled/00/cd/stdvector_vector_00cdd0d0.cpp
++++ b/rebuild/src/compiled/00/cd/stdvector_vector_00cdd0d0.cpp
+@@ -9,78 +9,15 @@
+ //   free 0x00BFEA14 (allocator::deallocate behind its null test).
+ // Body: STLport 4.6 -- `_Destroy(_M_start, _M_finish)` then the block freed when non-null. __destroy_aux is a same-TU noinline
+ //   stand-in under auto_inline(off) (retail calls it out of line); the empty tag temporary lives in the `push ecx` slot.
+-extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+-
+-
+-namespace std {
+-struct __true_type { };
+-struct __false_type { };
+-template <class _Tp> struct __type_traits { typedef __false_type has_trivial_destructor; };
+-
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-#pragma auto_inline(off)
+-template <class _ForwardIterator>
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-#pragma auto_inline(on)
+-template <class _ForwardIterator>
+-inline void __destroy_aux(_ForwardIterator, _ForwardIterator, const __true_type&) { }
+-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last)
+-{
+-    typedef typename __type_traits<_Tp>::has_trivial_destructor _Trivial_destructor;
+-    __destroy_aux(__first, __last, _Trivial_destructor());
+-}
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base() : _M_start(0), _M_finish(0) { _M_end_of_storage._M_data = 0; }
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-    _Tp* _M_start;                                              // +0x00
+-    _Tp* _M_finish;                                             // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x08
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-protected:
+-    void _M_clear()
+-    {
+-        _Destroy(this->_M_start, this->_M_finish);
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-};
+-}
+-class CCharString {                                  // 4 bytes: shared string block
+-public:
+-    void* PStringData;
+-    ~CCharString();                                   // 0x0099EAE0
+-};
+-namespace NScript {
+-class CQ_AmbushTradersScript {
+-public:
+-    struct TeleportData {                             // 28 bytes in retail (Ego_r.pdb 32 behind a 16-byte debug vector)
+-        CCharString                   defName;        // +0x00
+-        unsigned long                 appearanceSeed; // +0x04
+-        float                         health;         // +0x08
+-        CCharString                   scriptName;     // +0x0C
+-        std::vector<CCharString>      itemsCarried;   // +0x10
+-    };
+-};
+-}
+-
+-template std::vector<NScript::CQ_AmbushTradersScript::TeleportData, std::allocator<NScript::CQ_AmbushTradersScript::TeleportData > >::~vector();
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_TELEPORTDATA_IMPLICIT_DTOR
++#define FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_CONVOYMEMBER
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CQ_AmbushTradersScript.h"
++template std::vector<NScript::CQ_AmbushTradersScript::TeleportData>::~vector();
+diff --git a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_PhaseTwo_00f0c140.cpp b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_PhaseTwo_00f0c140.cpp
+index a754f572ea86afe233d0ac5a9b03e9853773f820..a16d267749d0d5b2505bd001fae17a5210c5540d 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_PhaseTwo_00f0c140.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_PhaseTwo_00f0c140.cpp
+@@ -34,6 +34,8 @@ template<class T> __declspec(noinline) long __fastcall CBasicString<T>::Compare(
+     }
+     return 0;
+ }
++// ~vector<TeleportData> is declared only: its body is 0x00CDD0D0, and a copy from this unit differs.
++extern template std::vector<NScript::CQ_AmbushTradersScript::TeleportData>::~vector();
+ inline CScriptThing::CScriptThing() { }
+ inline CScriptThing::~CScriptThing() { }
+ inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+diff --git a/rebuild/src/compiled/00/f0/stdvector_Mclear_00f0d600.cpp b/rebuild/src/compiled/00/f0/stdvector_Mclear_00f0d600.cpp
+index e78640d3a2d680d7082db600956a95dacc7f7952..d1c02ad53a8c9b743286672cfd0d89f74b96eea4 100644
+--- a/rebuild/src/compiled/00/f0/stdvector_Mclear_00f0d600.cpp
++++ b/rebuild/src/compiled/00/f0/stdvector_Mclear_00f0d600.cpp
+@@ -9,78 +9,15 @@
+ //   free 0x00BFEA14 (allocator::deallocate behind its null test).
+ // Body: STLport 4.6 -- `_Destroy(_M_start, _M_finish)` then the block freed when non-null. __destroy_aux is a same-TU noinline
+ //   stand-in under auto_inline(off) (retail calls it out of line); the empty tag temporary lives in the `push ecx` slot.
+-extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+-
+-
+-namespace std {
+-struct __true_type { };
+-struct __false_type { };
+-template <class _Tp> struct __type_traits { typedef __false_type has_trivial_destructor; };
+-
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-#pragma auto_inline(off)
+-template <class _ForwardIterator>
+-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+-{
+-    for ( ; __first != __last; ++__first)
+-        _Destroy(&*__first);
+-}
+-#pragma auto_inline(on)
+-template <class _ForwardIterator>
+-inline void __destroy_aux(_ForwardIterator, _ForwardIterator, const __true_type&) { }
+-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last)
+-{
+-    typedef typename __type_traits<_Tp>::has_trivial_destructor _Trivial_destructor;
+-    __destroy_aux(__first, __last, _Trivial_destructor());
+-}
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Vector_base() : _M_start(0), _M_finish(0) { _M_end_of_storage._M_data = 0; }
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-    _Tp* _M_start;                                              // +0x00
+-    _Tp* _M_finish;                                             // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x08
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+-protected:
+-    void _M_clear()
+-    {
+-        _Destroy(this->_M_start, this->_M_finish);
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-};
+-}
+-class CCharString {                                  // 4 bytes: shared string block
+-public:
+-    void* PStringData;
+-    ~CCharString();                                   // 0x0099EAE0
+-};
+-namespace NScript {
+-class CQ_AmbushTradersScript {
+-public:
+-    struct TeleportData {                             // 28 bytes in retail (Ego_r.pdb 32 behind a 16-byte debug vector)
+-        CCharString                   defName;        // +0x00
+-        unsigned long                 appearanceSeed; // +0x04
+-        float                         health;         // +0x08
+-        CCharString                   scriptName;     // +0x0C
+-        std::vector<CCharString>      itemsCarried;   // +0x10
+-    };
+-};
+-}
+-
+-template void std::vector<NScript::CQ_AmbushTradersScript::TeleportData, std::allocator<NScript::CQ_AmbushTradersScript::TeleportData > >::_M_clear();
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_TELEPORTDATA_IMPLICIT_DTOR
++#define FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_CONVOYMEMBER
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CQ_AmbushTradersScript.h"
++template void std::vector<NScript::CQ_AmbushTradersScript::TeleportData>::_M_clear();

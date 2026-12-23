@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??$__uninitialized_fill_n@PAVC3DTriangle2@@IV1@@std@@YIPAVC3DTriangle2@@PAV1@IABV1@ABU__false_type@0@@Z	emitter:00ac2a80	HL_2	48 bytes, no retail address of its own; in the object of 0x00AE3C30 only the two harmless copies (0x00A71550, 0x00A96F00; DIFFCOPY_OK.txt) call it; comdat_cmp IDENTICAL to landed 0x00AC2A80's copy

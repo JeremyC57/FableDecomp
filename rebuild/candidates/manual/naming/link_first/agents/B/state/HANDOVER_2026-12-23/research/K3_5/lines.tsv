@@ -1,0 +1,69 @@
+row	kind	address	old	new	note
+00a53650	self	00a53650	?_M_allocate_and_copy@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEPAVC3DTriangle2@@IPBV3@0@Z	??$_M_allocate_and_copy@PBVC3DVectorWord@C3DAnimationSequenceData@@@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@IAEPAVC3DVectorWord@C3DAnimationSequenceData@@IPBV23@0@Z	evidence none
+00a53650	source		00/a5/STLvectorC3DTriangle2_Mallocateandcopy_00a53650.cpp	<plans>/src3/GROUPS/src/00a53650.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a53650	test		00/a5/STLvectorC3DTriangle2_Mallocateandcopy_00a53650_test.cpp	unchanged	PASS
+00abcc20	self	00abcc20	?AddVertex@C3DMeshFileGroupChunk@@QAEXABVC3DVertexBlend2@@@Z	?AddVertex@C3DMeshFileGroupChunk@@QAEXABVC3DVertexBlend2@@@Z	same
+00abcc20	source		00/ab/C3DMeshFileGroupChunk_AddVertex_00abcc20.cpp	<plans>/src3/GROUPS/src/00abcc20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00abcc20	test		00/ab/C3DMeshFileGroupChunk_AddVertex_00abcc20_test.cpp	unchanged	PASS
+00abcc20	call	00abeb40	?Insert@?$CArray@VC3DVertexBlend2@@@@QAEXPAVC3DVertexBlend2@@ABV2@ABUSInsertTag@@JJ@Z	?_M_insert_overflow@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@IAEXPAVC3DVertexBlend2@@ABV3@ABU__false_type@2@I_N@Z	evidence none; is the self
+00ac4150	self	00ac4150	??0C3DGroup2@@QAE@ABVC3DMeshFileGroupChunk@@@Z	??0C3DGroup2@@QAE@ABVC3DMeshFileGroupChunk@@@Z	same
+00ac4150	source		00/ac/C3DGroup2_C3DGroup2_00ac4150.cpp	<plans>/src3/GROUPS/src/00ac4150.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ac4150	test		00/ac/C3DGroup2_C3DGroup2_00ac4150_test.cpp	unchanged	PASS
+00ac4150	call	00abeb40	?InsertGrow@?$CArray@VC3DVertexBlend2@@@@QAEXPAVC3DVertexBlend2@@ABV2@ABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@IAEXPAVC3DVertexBlend2@@ABV3@ABU__false_type@2@I_N@Z	evidence none; is the self
+00adb670	self	00adb670	?_M_insert@?$_Rb_tree@KV?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Select1st@V?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@V?$less@K@2@V?$allocator@V?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@V?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@PAU_Rb_tree_node_base@2@0ABV?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@0@Z	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Select1st@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@0@Z	evidence none
+00adb670	source		00/ad/STLRbtree_Minsert_00adb670.cpp	<plans>/src3/GROUPS/src/00adb670.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00adb670	test		00/ad/STLRbtree_Minsert_00adb670_test.cpp	unchanged	PASS
+00adb960	self	00adb960	?reserve@?$vector@VCBlockInfo@CVertexGroupBlockOptimiser@@V?$allocator@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@QAEXI@Z	?reserve@?$vector@VCBlockInfo@CVertexGroupBlockOptimiser@@V?$allocator@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@QAEXI@Z	same
+00adb960	source		00/ad/stdvector_reserve_00adb960.cpp	<plans>/src3/GROUPS/src/00adb960.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00adb960	test		00/ad/stdvector_reserve_00adb960_test.cpp	unchanged	PASS
+00adb960	call	00ada7e0	??$__uninitialized_copy@PBVCBlockInfo@CVertexGroupBlockOptimiser@@PAV12@@std@@YIPAVCBlockInfo@CVertexGroupBlockOptimiser@@PBV12@0PAV12@ABU__false_type@0@@Z	??$__uninitialized_copy@PAVCBlockInfo@CVertexGroupBlockOptimiser@@PAV12@@std@@YIPAVCBlockInfo@CVertexGroupBlockOptimiser@@PAV12@00ABU__false_type@0@@Z	evidence none; is the self
+00adc120	self	00adc120	?Copy_SArrayTreePair18_00adc120@@YIPAUSArrayTreePair18_00adc120@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	??$__copy@PBVCVertexGroupBlock@@PAV1@H@std@@YIPAVCVertexGroupBlock@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
+00adc120	source		00/ad/global_CopySArrayTreePair1800adc120_00adc120.cpp	<plans>/src3/GROUPS/src/00adc120.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00adc120	test		00/ad/global_CopySArrayTreePair1800adc120_00adc120_test.cpp	unchanged	PASS
+00adc120	call	0045bc09	??4SArray0C_0045bc09@@QAEAAU0@ABU0@@Z	??4?$vector@KV?$allocator@K@std@@@std@@QAEAAV01@ABV01@@Z	evidence Ego_r+FableWin; self of target: none
+00ae37d0	self	00ae37d0	?AddGroup@CParticleProgram@@QAEXABVC3DGroup2@@@Z	?AddGroup@CParticleProgram@@QAEXABVC3DGroup2@@@Z	same
+00ae37d0	source		00/ae/CParticleProgram_AddGroup_00ae37d0.cpp	<plans>/src3/GROUPS/src/00ae37d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ae37d0	test		00/ae/CParticleProgram_AddGroup_00ae37d0_test.cpp	unchanged	PASS
+00ae37d0	call	00ae83d0	?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z	?push_back@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXABVC3DGroup2@@@Z	evidence none; is the self
+00ae3920	self	00ae3920	(no line)	?RemapBoneIndices@CParticleProgram@@CIXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@AAV?$CArray@VC3DGroup2@@@@@Z	evidence Ego_r+FableWin
+00ae3920	flags		(default)	/Gr	`// Flags:` line of the source
+00ae3920	source		00/ae/CParticleProgram_RemapBoneIndices_00ae3920.cpp	<plans>/src3/GROUPS/src/00ae3920.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ae3920	test		00/ae/CParticleProgram_RemapBoneIndices_00ae3920_test.cpp	unchanged	PASS
+00ae3920	call	00ae83d0	?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z	?push_back@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXABVC3DGroup2@@@Z	evidence none; is the self
+00ae4ea0	self	00ae4ea0	??$__uninitialized_copy@PAVCUnprovenRecord12_00ae4ea0@@PAV1@@std@@YIPAVCUnprovenRecord12_00ae4ea0@@PAV1@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAVCUnprovenRecord_00ae6c70@@PAV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@00ABU__false_type@0@@Z	evidence none
+00ae4ea0	option_s		-	../src/compiled/00/ae/stdvector_Minsertoverflow_00ae6c70.cpp	thin row
+00ae4ea0	source		00/ae/std_uninitializedcopy_00ae4ea0.cpp	<plans>/src3/GROUPS/src/00ae4ea0.cpp	HEAD grade MATCH; new grade MATCH
+00ae4ea0	test		00/ae/std_uninitializedcopy_00ae4ea0_test.cpp	unchanged	PASS
+00ae4ee0	self	00ae4ee0	?UninitFillN_00ae4ee0@@YIPAUSElement@@PAU1@KABU1@UCRetailAllocator@@@Z	??$__uninitialized_fill_n@PAVCUnprovenRecord_00ae6c70@@IV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@IABV1@ABU__false_type@0@@Z	evidence none
+00ae4ee0	option_s		-	../src/compiled/00/ae/stdvector_Minsertoverflow_00ae6c70.cpp	thin row
+00ae4ee0	source		00/ae/global_UninitFillN00ae4ee0_00ae4ee0.cpp	<plans>/src3/GROUPS/src/00ae4ee0.cpp	HEAD grade MATCH; new grade MATCH
+00ae4ee0	test		00/ae/global_UninitFillN00ae4ee0_00ae4ee0_test.cpp	unchanged	PASS
+00ae7530	self	00ae7530	(no line)	??$__uninitialized_copy@PBVC3DGroup2@@PAV1@@std@@YIPAVC3DGroup2@@PBV1@0PAV1@ABU__false_type@0@@Z	evidence none
+00ae7530	flags		(default)	/Gr	`// Flags:` line of the source
+00ae7530	source		00/ae/std_uninitializedcopy_00ae7530.cpp	<plans>/src3/GROUPS/src/00ae7530.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ae7530	test		00/ae/std_uninitializedcopy_00ae7530_test.cpp	unchanged	PASS
+00ae7530	call	00ae5d80	??0?$CArray@VC3DVertexBlend2@@@@QAE@ABV0@@Z	??0?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAE@ABV01@@Z	evidence FableWin; is the self
+00ae81f0	self	00ae81f0	?_M_insert_overflow@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEXPAVC3DGroup2@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEXPAVC3DGroup2@@ABV3@ABU__false_type@2@I_N@Z	same
+00ae81f0	flags		(default)	/Gr	`// Flags:` line of the source
+00ae81f0	source		00/ae/STLvectorC3DGroup2_Minsertoverflow_00ae81f0.cpp	<plans>/src3/GROUPS/src/00ae81f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ae81f0	test		00/ae/STLvectorC3DGroup2_Minsertoverflow_00ae81f0_test.cpp	unchanged	PASS
+00ae81f0	call	00ae5d80	??0?$CArray@VC3DVertexBlend2@@@@QAE@ABV0@@Z	??0?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAE@ABV01@@Z	evidence FableWin; is the self
+00ae83d0	self	00ae83d0	?push_back@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXABVC3DGroup2@@@Z	?push_back@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXABVC3DGroup2@@@Z	same
+00ae83d0	source		00/ae/STLvectorC3DGroup2_pushback_00ae83d0.cpp	<plans>/src3/GROUPS/src/00ae83d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ae83d0	test		00/ae/STLvectorC3DGroup2_pushback_00ae83d0_test.cpp	unchanged	PASS
+00ae83d0	call	00ae5d80	??0?$CArray@VC3DVertexBlend2@@@@QAE@ABV0@@Z	??0?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAE@ABV01@@Z	evidence FableWin; is the self
+00ae8490	self	00ae8490	?AddDefault@CArrayGroup2@@QAEXXZ	?push_back@?$CArray@VC3DGroup2@@@@QAEXXZ	evidence FableWin
+00ae8490	source		00/ae/CArrayC3DGroup2_AddDefault_00ae8490.cpp	<plans>/src3/GROUPS/src/00ae8490.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ae8490	test		00/ae/CArrayC3DGroup2_AddDefault_00ae8490_test.cpp	unchanged	PASS
+00ae8490	call	00ae83d0	?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z	?push_back@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXABVC3DGroup2@@@Z	evidence none; is the self
+0045bc09	stays_open	0045bc09	split_fixable	stays: 00625350 binds ??4CAssignedMember@@QAEAAU0@ABU0@@Z	
+00a53650	move	00a53650	split_unknown	agree_std	
+00abeb40	move	00abeb40	split_unknown	agree_std	
+00ada7e0	move	00ada7e0	split_unknown	agree_std	
+00adb670	move	00adb670	split_unknown	agree_std	
+00adc120	move	00adc120	split_unknown	agree_std	
+00ae4ea0	move	00ae4ea0	split_unknown	agree_std	
+00ae4ee0	move	00ae4ee0	split_unknown	agree_std	
+00ae5d80	move	00ae5d80	split_pdb_multi	agree_pdb	
+00ae83d0	move	00ae83d0	split_fixable	agree_std	
+00ae8490	move	00ae8490	agree_unverified	agree_pdb	

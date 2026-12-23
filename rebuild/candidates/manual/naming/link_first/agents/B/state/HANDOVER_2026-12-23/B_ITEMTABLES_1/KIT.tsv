@@ -1,0 +1,11 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c1f640	B7	self	self	hand_port	??0CHashedItem@@QAE@K@Z	00c1f640	
+00c35170	B7	binder	binder	hand_port	??0CSingleItemTable@@QAE@XZ	00c1f640,00c1f720,00c20230	
+00c1f720	B7	self	self	hand_port	??0CKeyedItem@@QAE@J@Z	00c1f720	
+012b3498	B7	binder	binder	hand_port	??_7CKeyedItem@@6B@	00c1f720	
+00c20230	B7	self	self	hand_port	??0CNamedItem@@QAE@ABVCString@@K@Z	00c20230	
+00c1ed80	B7	binder	binder	hand_port	??1CItem@@UAE@XZ	012126e0,01212700,012129d0	
+00c1fea0	B7	binder	binder	hand_port	??1CHashedItem@@UAE@XZ	012129d8	
+00548550	B7	self	self	hand_port	??_GCMovie@NUISystem@@UAEPAXI@Z	00548550	
+005483c0	B7	binder	binder	hand_port	??1CMovie@NUISystem@@UAE@XZ	00548550	
+01212708	B7	binder	binder	hand_port	__ehhandler$??0CKeyedItem@@QAE@J@Z	00c1f720,01212700	

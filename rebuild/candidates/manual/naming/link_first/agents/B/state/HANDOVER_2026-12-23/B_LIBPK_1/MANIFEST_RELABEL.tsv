@@ -1,0 +1,22 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c16950	PKCWideString	operator=	operator=	CIntelligentPointer<CThingCreatureBase>
+00c17740	PKCAutoDelete<CBankData>	GetChecked	GetChecked	CAutoDeletePointer
+00c2f070	PKCAutoDelete<SSampleHeader>	Release	Release	PKCAutoDelete<CUnprovenPKObject_00c2f070>
+00c2f190	PKCAutoDelete<SDriverRecord>	Release	Release	PKCAutoDelete<CUnprovenPKObject_00c2f190>
+00c2f2b0	PKCAutoDelete<CEventRecord>	Release	Release	PKCAutoDelete<CUnprovenPKObject_00c2f2b0>
+00c2f7d0	CBankRecordList<SSampleHeader>	Transfer	Transfer	CUnprovenRecordList_00c2f7d0
+00c2fa20	CBankRecordList<SDriverRecord>	Transfer	Transfer	CUnprovenRecordList_00c2fa20
+00c2fc70	CBankRecordList<CEventRecord>	Transfer	Transfer	CUnprovenRecordList_00c2fc70
+00c37bd0	CCreateEntryVisitor	CCreateEntryVisitor	CVtable_012b528c	CVtable_012b528c
+00c37c40	CSoundEmitter	CreateEntriesForSource	CreateEntriesForSource	CSoundEmitter_00c37c40
+00c3baf0	SDriverRecord	SDriverRecord	CAutoMapEntry_00c3baf0	CAutoMapEntry_00c3baf0
+00c379f0	CCreateEntryVisitor	Visit	sub_00c379f0	_global
+00c37f10	CCreateEntryVisitor	~CCreateEntryVisitor	SetMemberConst_00c37f10	_global
+00c37f20	CCreateEntryVisitor	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b528c
+00c37990	CSoundEmitter	CreateEntry	CreateEntry	CEntryHost_00c37990
+00c36260	CAllocateVisitor	Visit	sub_00c36260	_global
+00c36690	CAllocateVisitor	~CAllocateVisitor	SetMemberConst_00c36690	_global
+00c366a0	CAllocateVisitor	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b50cc
+00c2f030	PKCAutoDelete<SSampleHeader>	~PKCAutoDelete	~PKCAutoDelete	PKCAutoDelete<CUnprovenTransferRecord_00C3B850>
+00c2f150	PKCAutoDelete<SDriverRecord>	~PKCAutoDelete	~PKCAutoDelete	PKCAutoDelete<CUnprovenTransferRecord_00C3B970>
+00c2f270	PKCAutoDelete<CEventRecord>	~PKCAutoDelete	~PKCAutoDelete	PKCAutoDelete<CUnprovenTransferRecord_00C3B7A0>

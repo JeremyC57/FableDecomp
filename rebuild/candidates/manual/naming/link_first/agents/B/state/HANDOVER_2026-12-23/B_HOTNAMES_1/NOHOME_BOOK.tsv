@@ -1,0 +1,4 @@
+symbol	shape	source	note
+??_GCVertexStreamFormat@@UAEPAXI@Z	addr:00a5e670	B_HOTNAMES_1	slot 0 of the CVertexStreamFormat vftable 0x0129D578 that 0x00A5E7F0, 0x00A5E9C0, 0x00AB4450, 0x00AB4490, 0x00AB4540 and 0x00AB4640 store (reached by the leaf through its class table); landed row 0x00A5E670, 48 bytes; FableWin.pdb names it
+??_GCTCExplodingObject@@UAEPAXI@Z	addr:007512a0	B_HOTNAMES_1	slot 0 of the CTCExplodingObject vftable 0x01269674 that 0x00750BE0 stores (reached by the leaf through its class table); 30 bytes, equal to retail
+??_GCDiskFileWin32@@UAEPAXI@Z	addr:004016b0	B_HOTNAMES_1	slot 0 of the CDiskFileWin32 vftable 0x0122D06C that the disk file of 0x006F9F90 stores (reached by the leaf through its class table); 51 bytes, equal to retail
