@@ -1,0 +1,1 @@
+compared 6 IDENTICAL 6 other 0 (defined functions without a landed home: 85 )
