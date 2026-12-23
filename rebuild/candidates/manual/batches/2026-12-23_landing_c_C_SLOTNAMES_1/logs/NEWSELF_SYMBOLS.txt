@@ -1,0 +1,4 @@
+?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ
+?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ

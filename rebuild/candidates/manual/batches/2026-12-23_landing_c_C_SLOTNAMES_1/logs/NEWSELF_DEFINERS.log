@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 850 landed candidate objects
+orphan check: preprocessor cache 881 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 849 hits (32 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ: 413 landed objects define or reference it, 413 not cleared
+  ?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ: 413 landed objects define or reference it, 413 not cleared
+  ?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ: 413 landed objects define or reference it, 413 not cleared
+  ?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ: 413 landed objects define or reference it, 413 not cleared

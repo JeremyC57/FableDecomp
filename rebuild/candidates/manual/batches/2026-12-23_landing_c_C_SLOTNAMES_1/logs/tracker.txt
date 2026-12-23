@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	007e7400	split_fixable	->	agree_pdb	1	?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+MOVE	007e7430	split_fixable	->	agree_pdb	1	?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+MOVE	007e7440	split_fixable	->	agree_pdb	1	?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+MOVE	007e7460	split_fixable	->	agree_pdb	1	?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

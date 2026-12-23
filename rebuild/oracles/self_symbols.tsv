@@ -33566,3 +33566,7 @@ address	symbol	status	leaf_given
 00c55550	??_GCSalRenderPanDelayMMX@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalRenderPanDelayMMX@@UAEPAXI@Z
 00c55580	??_GCSalRenderPanMMX@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalRenderPanMMX@@UAEPAXI@Z
 00c555b0	??_GCSalRenderDisableMMX@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSalRenderDisableMMX@@UAEPAXI@Z
+007e7400	?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	RELOCATION_MATCH	?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+007e7430	?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	RELOCATION_MATCH	?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+007e7440	?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	RELOCATION_MATCH	?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+007e7460	?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	RELOCATION_MATCH	?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ

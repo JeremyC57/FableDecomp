@@ -1,4 +1,19 @@
-// Leaf: ?CScriptGameResourceObjectScriptedThingBase_IsFollowingThing@@YI_NPAVCScriptGameResourceObjectScriptedThingBase@@@Z
-struct Inner { virtual void d0();virtual void d1();virtual void d2();virtual void d3();virtual void d4();virtual void d5();virtual void d6();virtual void d7();virtual void d8();virtual void d9();virtual void d10();virtual void d11();virtual void d12();virtual void d13();virtual void d14();virtual void d15();virtual void d16();virtual void d17();virtual void d18();virtual void d19();virtual void d20();virtual void d21();virtual void d22();virtual void d23();virtual void d24();virtual void d25();virtual void d26(); virtual bool V(); };
-class CScriptGameResourceObjectScriptedThingBase { public: char pad[8]; Inner* f8; };
-bool __fastcall CScriptGameResourceObjectScriptedThingBase_IsFollowingThing(CScriptGameResourceObjectScriptedThingBase* thing){ Inner* p = thing->f8; if(!p) return false; return p->V(); }
+// CScriptGameResourceObjectScriptedThingBase::IsFollowingThing() const -- vtable slot 27: forward to the implementation (PImp), false without one
+// Leaf: ?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007E7460, 15 bytes: mov ecx,[ecx+8] ; test ecx,ecx ; jne ; xor al,al ; ret ;
+//   mov eax,[ecx] ; jmp dword ptr [eax+6Ch] (slot 27 of the implementation, a tail call).
+// Name: Ego_r.pdb + FableWin.pdb ?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ, slot 27 of vtable 0x0127094C
+//   (engine/CScriptGameResourceObjectScriptedThingBase.h declares it so; the landed 0x00E2FF00 binds this spelling). Was the __fastcall stand-in
+//   CScriptGameResourceObjectScriptedThingBase_IsFollowingThing(CScriptGameResourceObjectScriptedThingBase*) over an `Inner` vtable view.
+// Layout: the shared retail header (FABLE_RETAIL_BASE_OBJECT): PImp CCountedPointer<CScriptGameResourceObjectScriptedThingBase> +0x08 (the recipe of the landed 0x007E7450).
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+
+bool CScriptGameResourceObjectScriptedThingBase::IsFollowingThing() const
+{
+    CScriptGameResourceObjectScriptedThingBase* imp = PImp.Get();
+    if (imp == 0)
+        return false;
+    return imp->IsFollowingThing();
+}
