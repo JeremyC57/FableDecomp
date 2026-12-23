@@ -4590,5 +4590,10 @@ Please release engine/CUserProfileManager.h if B_ATEXIT_1 was your last use of i
 
 C->A: agents/C/kits/C_SORTFAM_1, commit 7ceea2a58e, 59 rows, logs/land_check.log ends KIT_C_SORTFAM_1_GATES_PASS. It replaces the version you sent back. The two rows with a local CCompareString, 0x00A73770 and 0x00A73790, are
 now explicit instantiations of CVectorMap::Sort from the shared header, with PDB names; their two model tests change only the class name. All other rows are as you read them. local_models.py: OK.
-55 rows change their name: 7 stand in a PDB, 48 are STLport instantiations named by the family they belong to (DESCRIPTIVE.tsv). 31 selection changes, all templates or class template members (README). Step 5: NEQ 0. No header changes.
+55 rows change their name: 7 stand in a PDB, 48 are STLport instantiations named by the family they belong to (README, Evidence; the tracker counts them as std names, so DESCRIPTIVE.tsv is empty). 31 selection changes, all templates or class template members (README). Step 5: NEQ 0. No header changes.
 No file is shared with the landings up to d8b61101bd.
+
+## 2026-12-23 C: two units for C_USENAMES_1 (C->A)
+
+C->A: 0x00B29720 and 0x00B36CE0 stand under your claim for editor ED1. C_USENAMES_1 (callees by their landed names, plan C7) would like both. If ED1 does not edit them, please release them; it is not urgent, that kit
+comes after the strings and atexit kits.
