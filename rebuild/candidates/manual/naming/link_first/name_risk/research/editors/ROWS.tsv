@@ -1277,7 +1277,7 @@ row	editor	lists	claim	changed
 00579c35	copies	RS4		
 0057a28b	tables	RS2 RS3 RS6:G019		
 0057adf7	calls	RS6:G008		
-0057ae53	calls	RS6:G002		
+0057ae53	calls	RS6:G002	B	
 0057b3e2	calls	RS6:G009		
 0057cb4b	calls	RS6:G009		
 0057cdb5	tables	RS2		
@@ -1389,7 +1389,7 @@ row	editor	lists	claim	changed
 005ed240	calls	RS6:G019		
 005ed420	calls	RS6:G019		
 005ed440	calls	RS3 RS5		
-005eda20	tables	RS2		
+005eda20	tables	RS2	B	
 005eda30	tables	RS2 RS6:G019		
 005edc00	copies	RS3		
 005ede7f	calls	RS6:G009		
@@ -4164,7 +4164,7 @@ row	editor	lists	claim	changed
 00c11c00	calls	RS6:G014	NE4	
 00c12270	calls	RS6:G004	NE4	
 00c12300	calls	RS6:G004	NE4	
-00c123b0	calls	RS6:G025	NE4	
+00c123b0	calls	RS6:G025	B	
 00c125e0	calls	RS6:G025	NE4	
 00c12680	calls	RS6:G025	NE4	
 00c12720	calls	RS6:G025	NE4	
