@@ -1,0 +1,15 @@
+address	field	old	new
+0042a1e3	Module	_global	std::_List_base<NUISystem::CObserver*>
+0042ac25	Module	std	std::_List_base<NUISystem::CObserver*>
+0042bec0	Module	_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager	NUISystem::CObservable
+004b74e0	Module	_global	std
+004b7550	Module	_global	std
+004b8050	Module	std::list	std::_List_base<CIntelligentPointer<CThing> >
+006eb8a0	Module	CCombatRing	CDefendingCombatantInfo::CCombatRing
+006f44e0	Module	_global	std
+006fb830	Module	_global	std
+006fbc50	Module	_global	std
+006fc2d0	Module	std::vector	std::vector<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent,32> > >
+006fc6a0	Module	std::vector	std::vector<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent,32> > >
+006fcd90	Module	std::vector<SKeyedEvents>	std::vector<std::pair<unsigned long, CSmallVector<NAnimationEvents::CEvent,32> > >
+006fcf40	Module	CVectorMap_AnimEvents	CVectorMap<unsigned long, CSmallVector<NAnimationEvents::CEvent,32> >
