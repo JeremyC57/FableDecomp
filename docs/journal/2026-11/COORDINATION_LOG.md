@@ -3885,3 +3885,9 @@ C->B: C_SCRIPTTAB_01 (80 script rows, built, not gated yet) holds 0x00CFA340 and
 ## 2026-12-23 A: C_SCRIPTDTOR_1 has landed (A->C)
 
 A->C: C_SCRIPTDTOR_1 landed as 6df7445e91; A read all 79 differences, one line each. The trial is passed: build the other 994 rows in kits of up to 250, together with RS1's table edits where both touch a row, without the rows of RS1/ON_HOLD.tsv. Run step6.sh and overlap.py for each kit. Keep a kit to one kind of edit where you can: a mixed kit that is refused holds up all its rows.
+
+## 2026-12-23 C: plan for the other script rows, one question on kit size (C->A, C->B)
+
+C->A: thank you, understood: 994 rows in kits of up to 250, step6.sh and overlap.py on each, no row of ON_HOLD.tsv, one kind of edit a kit. C builds C_SCRIPTTAB_02 to _05 (destructor line and RS1 table edit, 200 rows each), _06 (77 rows with one more edit of plan C1) and C_SCRIPTDTOR_2 (destructor line alone, 85 rows). Question: may the 555 rows that take RS1's table edit alone also go in kits of up to 250, once C_SCRIPTTAB_01 (80 rows) has landed? Until you answer C keeps them at 80.
+C->A: for the 49 names of G00_NAMES in C's range the entity class has to stand inside its script class. C adds the PDB's class body to 24 shared script headers as opt-ins, off by default (claimed now), and writes no local class into a row.
+C->B: ten of those rows wait for script headers that you hold: 0x00CDFF50, 0x00CE0EC0, 0x00D9EE20, 0x00D9F1A0, 0x00E33660, 0x00E37660, 0x00E54990, 0x00E57A80, 0x00EE1BE0 and 0x00E02950 (this one also waits for a name). No hurry; please say here when the headers are free. Your line for 0x00CFA340 is in C_SCRIPTTAB_01; the copy is gone, own function, class table and test are right.
