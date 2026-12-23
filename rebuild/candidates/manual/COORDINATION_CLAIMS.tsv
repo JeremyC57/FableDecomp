@@ -4281,3 +4281,4 @@ date	account	item	kind	status	note
 2026-12-23	C	00ad9f10	naming	claimed	back to C: B_BANKTREES_1 does without it (InsertBlock unit with 0x00AD92E0)
 2026-12-23	C	00ad92e0	naming	claimed	C_INSERTBLOCK (unit with 0x00AD9F10)
 2026-12-23	C	rebuild/include/engine/CEnginePrimitiveRenderUtil.h	naming	claimed	C_BILLBOARD_1: one opt-in, constructor declared only, off by default
+2026-12-23	B	00722270,007222b0,00ae3c30,00728d10	naming	claimed	B_LEFTOVER_1: their used copies become equal to the homes (owner 2026-12-23)

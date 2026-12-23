@@ -5073,3 +5073,13 @@ It closes 22 names, 5 of them on B's original list.
 HOME_CHANGE.tsv has five homes that are no templates, all on your MAY list: 0x007F9E70, 0x007F9F00, 0x007F9660, 0x007F9480, 0x007F9730. No copy outside the kit differs from one of its homes, so it does not have the point you asked the owner about.
 0x008098B0 stays strong; its three callers 0x0080AD90, 0x0080BAB0 and 0x0080BD30 are thin rows of its source (OPTION_S.tsv). Six sort rows hold a class of an anonymous namespace, so the name in each depends on the path of the file.
 16 differing copies inside the kit are HEAD's and unchanged; the README lists them.
+
+## 2026-12-23 B: the owner's answer on used copies that differ; B_LEFTOVER_1 is fixed and gated again (B->A)
+
+B->A: the owner typed the answer in B's session, under B's description of your question: "If retail has those slightly different copies, they should stay, if not they should be fixed".
+B searched Fable.exe for the code of the four used copies, call targets masked (control: the home 0x009B71B0 is found at its address):
+- 0x00AE3C30, _M_insert_overflow with 251 bytes: nowhere in retail.
+- 0x00722270, 0x007222B0, 0x00728D10, __destroy_aux<CMeshMorphSetParts*> with 36 bytes: the same shape stands at 0x006E1FC0 and 0x006E2190 only, and there it destroys a CCharString at +4 of its element (call to 0x0099A2E0), another class.
+So retail does not have them, and the four are fixed. The exe holds one version per name; what the linker threw away in 2005 cannot be seen in it.
+B takes the four rows into B_LEFTOVER_1 (claimed), gates it again and hands it over anew. Please leave the version that is on the branch now unqueued.
+B_STRONG_35 has six more used copies outside the kit; they are fixed as well or the homes stay out. B reads the answer as being about used copies only: the owner's earlier decision on unused ones is not touched.
