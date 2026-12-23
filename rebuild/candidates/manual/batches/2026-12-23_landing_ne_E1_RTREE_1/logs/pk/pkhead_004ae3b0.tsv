@@ -1,0 +1,9 @@
+# leaf ??_GCSkeletalMorphResourceManager@@UAEPAXI@Z  source_a=yes  
+NEQ	NEQ	004ae1c0	c	pickany	12	54	n	n	??0?$map@VCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@4@@std@@QAE@XZ
+NEQ	NEQ	004ae200	b,c	pickany	5	66	n	n	??1?$map@VCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@4@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?DestroySkeletalMorphResourceManager@@YAXPAVCSkeletalMorphResourceManager@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@IAE@XZ
+EQ	EQ	004a7d00	b,c	pickany	31	31	n	y	??_G?$CTBaseSingleton@VCSkeletalMorphResourceManager@@@@UAEPAXI@Z
+NEQ	NEQ	004ae2a0	b	pickany	21	65	n	n	??0CSkeletalMorphResourceManager@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	39	-	n	n	?CreateSkeletalMorphResourceManager@@YAPAVCSkeletalMorphResourceManager@@XZ

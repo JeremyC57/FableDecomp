@@ -1,0 +1,4 @@
+??1?$_Rb_tree_base@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@I@Z

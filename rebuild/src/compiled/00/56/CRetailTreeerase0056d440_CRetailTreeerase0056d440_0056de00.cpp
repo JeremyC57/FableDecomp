@@ -1,33 +1,21 @@
-// CRetailTree_erase0056d440::~CRetailTree_erase0056d440() -- std::map/set destructor: erase all nodes through 0x0056D440, reset the head, free it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0056DE00, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x0056D440 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
-extern "C" void __cdecl free(void* block);
+// std::map::~map() -- STLport 4.6 container destructor: the member tree's destructor inline (_M_erase 0x0056D440 on the root, header reset, count
+//   zeroed, header node freed)
+// Leaf: ??1?$map@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@U?$less@PAVCMenuEntry@NUISystem@@@std@@V?$allocator@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@@6@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0056DE00, 66 bytes; unreferenced (no call, jump or address in Fable.exe).
+// Type: std::map<NUISystem::CMenuEntry*, CQuestManager::CBoast, std::less<NUISystem::CMenuEntry*>, std::allocator<std::pair<NUISystem::CMenuEntry*
+//   const, CQuestManager::CBoast> > >, the type of the landed callee 0x0056D440 (_M_erase).
+// Name: FableWin.pdb, tc_boast_ui.obj. Order: this body directly follows the container's constructor 0x0056DDC0; VC7.1 emits a container's
+//   constructor and destructor together (ruling R-B1-2).
+// Was the stand-in ??1CRetailTree_erase0056d440@@QAE@XZ, shared with 0x0056DD20.
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_STLP_MAP_FORCEINLINE_DTOR
+#include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_STLP_MAP
+namespace NUISystem { class CMenuEntry; }
+#include "stlport/fable_map.h"
+#include "engine/CQuestManager.h"
 
-struct CRetailTree_erase0056d440 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x0056D440
-    ~CRetailTree_erase0056d440();
-};
-
-CRetailTree_erase0056d440::~CRetailTree_erase0056d440()
-{
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
-}
+template std::map<NUISystem::CMenuEntry*, CQuestManager::CBoast, std::less<NUISystem::CMenuEntry* >, std::allocator<std::pair<NUISystem::CMenuEntry* const, CQuestManager::CBoast > > >::~map();

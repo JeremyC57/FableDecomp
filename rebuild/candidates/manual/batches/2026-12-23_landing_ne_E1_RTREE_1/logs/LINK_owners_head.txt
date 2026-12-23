@@ -1,0 +1,21 @@
+rc=145 LNK2005/LNK1169 lines=20
+004ae200.obj : error LNK2005: "public: __thiscall CRetailTree_erase004ad690::~CRetailTree_erase004ad690(void)" (??1CRetailTree_erase004ad690@@QAE@XZ) already defined in 004adff0.obj
+004c4310.obj : error LNK2005: "public: __thiscall CRetailTree_erase004c2950::~CRetailTree_erase004c2950(void)" (??1CRetailTree_erase004c2950@@QAE@XZ) already defined in 004c3f10.obj
+004c5840.obj : error LNK2005: "public: __thiscall CRetailTree_erase004c4490::~CRetailTree_erase004c4490(void)" (??1CRetailTree_erase004c4490@@QAE@XZ) already defined in 004c53b0.obj
+004c5da0.obj : error LNK2005: "public: __thiscall CRetailTree_erase004c2950::~CRetailTree_erase004c2950(void)" (??1CRetailTree_erase004c2950@@QAE@XZ) already defined in 004c3f10.obj
+004c5da0.obj : error LNK2005: "public: __thiscall CRetailTree_erase004c4490::~CRetailTree_erase004c4490(void)" (??1CRetailTree_erase004c4490@@QAE@XZ) already defined in 004c53b0.obj
+00529ee0.obj : error LNK2005: "public: __thiscall CRetailTree_erase00527950::~CRetailTree_erase00527950(void)" (??1CRetailTree_erase00527950@@QAE@XZ) already defined in 00528e90.obj
+0052af40.obj : error LNK2005: "public: __thiscall CRetailTree_erase005286d0::~CRetailTree_erase005286d0(void)" (??1CRetailTree_erase005286d0@@QAE@XZ) already defined in 00529fb0.obj
+00553f20.obj : error LNK2005: "public: __thiscall CRetailTree_erase00553690::~CRetailTree_erase00553690(void)" (??1CRetailTree_erase00553690@@QAE@XZ) already defined in 00553c00.obj
+00569260.obj : error LNK2005: "public: __thiscall CRetailTree_erase00567980::~CRetailTree_erase00567980(void)" (??1CRetailTree_erase00567980@@QAE@XZ) already defined in 005689c0.obj
+0056de00.obj : error LNK2005: "public: __thiscall CRetailTree_erase0056d440::~CRetailTree_erase0056d440(void)" (??1CRetailTree_erase0056d440@@QAE@XZ) already defined in 0056dd20.obj
+00619e70.obj : error LNK2005: "public: __thiscall CRetailTree_erase006196d0::~CRetailTree_erase006196d0(void)" (??1CRetailTree_erase006196d0@@QAE@XZ) already defined in 00619d00.obj
+00630f90.obj : error LNK2005: "public: __thiscall CRetailTree_erase00630a10::~CRetailTree_erase00630a10(void)" (??1CRetailTree_erase00630a10@@QAE@XZ) already defined in 00630d00.obj
+00696eb0.obj : error LNK2005: "public: __thiscall CRetailTree_erase00696970::~CRetailTree_erase00696970(void)" (??1CRetailTree_erase00696970@@QAE@XZ) already defined in 00696d60.obj
+00739ab0.obj : error LNK2005: "public: __thiscall CRetailTree_erase00738eb0::~CRetailTree_erase00738eb0(void)" (??1CRetailTree_erase00738eb0@@QAE@XZ) already defined in 00739910.obj
+00756ab0.obj : error LNK2005: "public: __thiscall CRetailTree_erase00755e80::~CRetailTree_erase00755e80(void)" (??1CRetailTree_erase00755e80@@QAE@XZ) already defined in 00756720.obj
+00792b70.obj : error LNK2005: "public: __thiscall CRetailTree_erase00792300::~CRetailTree_erase00792300(void)" (??1CRetailTree_erase00792300@@QAE@XZ) already defined in 00792880.obj
+00797e70.obj : error LNK2005: "public: __thiscall CRetailTree_erase00797840::~CRetailTree_erase00797840(void)" (??1CRetailTree_erase00797840@@QAE@XZ) already defined in 00797c20.obj
+007e9d00.obj : error LNK2005: "public: __thiscall CRetailTree_erase007e8fe0::~CRetailTree_erase007e8fe0(void)" (??1CRetailTree_erase007e8fe0@@QAE@XZ) already defined in 007e99a0.obj
+00869f00.obj : error LNK2005: "public: __thiscall CRetailTree_erase00869bb0::~CRetailTree_erase00869bb0(void)" (??1CRetailTree_erase00869bb0@@QAE@XZ) already defined in 00869e70.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_ne_E1_RTREE_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
