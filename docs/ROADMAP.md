@@ -40,6 +40,9 @@ cover 10,457 of them; 5,551 remain. "Build-only" = a generated link input; no ro
 - [ ] Fix the wrong rows of `rebuild/candidates/manual/naming/link_first/LINK_ROWBUGS.tsv` (the linker does not report most of them).
 - [ ] First complete link: rows 1 and 5 to 9 from generated inputs, duplicates by keeping the home copy.
 - [ ] Row 10, then the first start of the linked game.
+- **First exe (2026-12-23 06:46 UTC):** link.exe made a file of 17,608,704 bytes with no /FORCE, from build-only copies; it is not started and not in the repo. One use ended at an import that retail lacks (our cut had taken out the right copy); a second link with the repair runs. `link_first/LIB_NAMES.tsv` lists the names that landed objects share with MSVCP71 and MSVCR71.
+- [ ] Later, after the exe checks (owner, 2026-12-23): sort the easy part of the alias list. Of its 9,620 entries about 770 differ from the landed row's name only in the function or class name, not in the types. Sort them into safe for `respell_batch.py`, by hand, and held by a claim (account B's lists stay with B); then kits for the safe ones.
+- [ ] Later, after the exe checks (owner, 2026-12-23): put the alias list into the repo as a generated build input (names only; no bytes from the exe, no PDB dump), with the script that makes it again after landings and a check that it is up to date. The source repairs go on; the list shrinks with them.
 - [ ] Rows 2, 3 and 4 to zero, so that the link needs no generated names.
 
 ## Current focus (2026-09)
