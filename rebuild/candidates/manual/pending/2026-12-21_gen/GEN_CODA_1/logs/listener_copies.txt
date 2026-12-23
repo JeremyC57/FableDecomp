@@ -1,0 +1,7 @@
+comdat_cmp.py: the home row 0x00C3CE50 against the other copies in the kit
+??0CCodaListener@@QAE@XZ 0x00c3dcd0: IDENTICAL
+??0CCodaListener@@QAE@XZ 0x01215020: IDENTICAL
+??_ECCodaListener@@UAEPAXI@Z 0x00c3dcd0: IDENTICAL
+??_ECCodaListener@@UAEPAXI@Z 0x01215020: IDENTICAL
+00c3ce50.obj ??0CMorphAction_00c3dcd0@@QAE@XZ section 3 selection NODUPLICATES
+00c3ce50.obj ??0CCodaListener@@QAE@XZ section 7 selection ANY

@@ -1,0 +1,80 @@
+catalog edits 2
+multi-target before 32 after 31 new []
+== strongdef
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 29 new selves (orphan cache census)
+strong-definition pre-check: 85 row objects, 118 self hits compiled, 0 clashes, 3 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 31 new selves (0 homes define no copy, 0 anonymous-namespace), 2604 candidate objects read (4 landed compiled, 0 not compilable), 2 define the self: 2 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+== orphans
+rc 0
+  _DestroySource_00c49650@4: 0 landed objects define or reference it, 0 not cleared
+  _Flush_00c336a0: 0 landed objects define or reference it, 0 not cleared
+== vtgate2
+00c1c230 new GATE2 BAD HEAD GATE2 BAD
+00c1c230.obj ??_7CAudioResources@@6B@ retail 012b3290 slots 1 BAD notes 0
+  0 BAD 00c1c110 ?Tick@CAudioResources@@UAEXXZ want ?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ
+00c1c700 new GATE2 BAD HEAD GATE2 BAD
+00c1c700.obj ??_7CAudioResources@@6B@ retail 012b3290 slots 1 BAD notes 0
+  0 BAD 00c1c110 ?Tick@CAudioResources@@UAEXXZ want ?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ
+00c3ce50 new GATE2 OK HEAD GATE2 BAD
+00c3dcd0 new GATE2 OK HEAD GATE2 BAD
+00c3fd20 new GATE2 BAD HEAD GATE2 BAD
+00c3fd20.obj ??_7CSalOutputConfig@@6B@ retail 012b5ba0 slots 4 BAD notes 0
+  BAD the address 012b5ba0 is no landed class table: only the kit binds it
+00c49650 new GATE2 OK HEAD GATE2 OK
+00c49820 new GATE2 OK HEAD GATE2 OK
+01215020 new GATE2 OK HEAD GATE2 BAD
+01215b9a new GATE2 OK HEAD GATE2 OK
+01215ba2 new GATE2 OK HEAD GATE2 OK
+01215bad new GATE2 OK HEAD GATE2 OK
+01215bb8 new GATE2 OK HEAD GATE2 OK
+01215bc3 new GATE2 OK HEAD GATE2 OK
+01215bcb new GATE2 OK HEAD GATE2 OK
+01215bdd new GATE2 OK HEAD GATE2 OK
+01215be5 new GATE2 OK HEAD GATE2 OK
+01215bf0 new GATE2 OK HEAD GATE2 OK
+01215bfb new GATE2 OK HEAD GATE2 OK
+01215c06 new GATE2 OK HEAD GATE2 OK
+01215c0e new GATE2 OK HEAD GATE2 OK
+01215c19 new GATE2 OK HEAD GATE2 OK
+== leafeq
+39 pass
+== copies gained
+00c33590 NOADDR	pickany	n	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ	
+00c336f0 NOADDR	pickany	n	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ	
+00c336f0 NOADDR	pickany	n	?SetHeadroom@CSalMixer@@QAEXI@Z	
+00c336f0 NOADDR	pickany	n	?SetHeadroom@CSalPlatform@@QAEXH@Z	
+00c35990 NOADDR	pickany	n	?GetRefCount@CCodaRefCounter@@QBEIXZ	
+00c35990 NOADDR	pickany	n	?IsRemote@CSalBufferBase@@QBE_NXZ	
+00c35990 NOADDR	pickany	n	?IsStreaming@CSalBufferBase@@QBE_NXZ	
+00c35990 NOADDR	pickany	n	?IsUsed@CSalBufferBase@@QBE_NXZ	
+00c3c450 NOADDR	pickany	n	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ	
+00c3ce50 NOADDR	pickany	n	??0CCodaVector@@QAE@XZ	
+00c3ce50 NOADDR	strong	n	?CreateListeners@?A0xee4bc467@@YAPAVCCodaListener@@I@Z	
+00c3d660 NOADDR	pickany	n	?GetNumFree@CCodaObjectList@@QBEHXZ	
+00c3d660 NOADDR	pickany	n	?Release@CCodaListener@@QAEXXZ	
+00c3dcd0 NOADDR	pickany	n	??0CCodaVector@@QAE@XZ	
+00c3dcd0 NOADDR	strong	n	?CreateListeners@?A0x281db8b1@@YAPAVCCodaListener@@I@Z	
+00c3ea60 NOADDR	pickany	n	?Get@CSalOutputConfig@@QBE?AW4COUTPUTCONFIG@@XZ	
+00c3fd20 NOADDR	pickany	n	??0CCodaObjectBase@@QAE@XZ	
+00c3fd20 NOADDR	pickany	n	??0CSalOutputConfig@@QAE@XZ	
+00c3fd20 NOADDR	pickany	n	??0CSalOutputConfigDs@@QAE@XZ	
+00c3fd20 NOADDR	pickany	n	??2CCodaObjectBase@@SAPAXI@Z	
+00c40410 NOADDR	pickany	n	?Set@CCodaVector@@QAEXMMM@Z	
+00c42dd0 NOADDR	pickany	n	?GetEAX@CCodaContext@@QBEPAVCCodaEAX@@XZ	
+00c43570 NOADDR	pickany	n	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ	
+00c43890 NOADDR	pickany	n	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ	
+00c43980 NOADDR	pickany	n	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ	
+00c43a10 NOADDR	pickany	n	?GetUpdate@CCodaContext@@QBEIXZ	
+00c43b30 NOADDR	pickany	n	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ	
+00c449c0 NOADDR	pickany	n	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ	
+00c4d340 NOADDR	pickany	n	?SetHeadroom@CSalMixer@@QAEXI@Z	
+00c4d340 NOADDR	pickany	n	?SetHeadroom@CSalPlatform@@QAEXH@Z	
+00c52980 NOADDR	pickany	n	?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ	
+00c54f30 NOADDR	pickany	n	?GetEAX@CCodaContext@@QBEPAVCCodaEAX@@XZ	
+00c59820 NOADDR	pickany	n	?GetEAX@CCodaContext@@QBEPAVCCodaEAX@@XZ	
+01215020 NOADDR	pickany	n	??0CCodaVector@@QAE@XZ	
+01215020 NOADDR	strong	n	?CreateListeners@?A0xf020c538@@YAPAVCCodaListener@@I@Z	
+012160a0 NOADDR	pickany	n	?SetHeadroom@CSalMixer@@QAEXI@Z	
+012160a0 NOADDR	pickany	n	?SetHeadroom@CSalPlatform@@QAEXH@Z	
+CHK6_END
