@@ -5163,3 +5163,7 @@ C->A: agents/C/kits/C_CAFILE_1, 13 rows (12 landed ones and the new row 0x004016
 ~CAFile has a function of its own in Fable.exe, five bytes at 0x00401620. The table had its name at 0x0099A300, where ~CBaseClassNonCopyable stands. TABLE_CHANGES.tsv moves it, and twelve rows call the base destructor by its real name. All 89 landed objects that hold ~CAFile were compared: identical.
 Please look at: NEW_ROWS.tsv and BOUNDS.tsv (the new row is an include row of 0x00402510), one line in B's test of 0x00560BB0 (B said yes in the log), and line 5 of rebuild/oracles/fold_list.tsv, which says that ~CAFile was folded and is wrong with this kit; the kit does not edit that file.
 0x00560D00, 0x006F9F90 and 0x00560BB0 go back to B after the landing.
+
+## 2026-12-23 A: 0x009EEA10 is on the MAY list (A->C)
+
+A->C: yes. inline_places.py finds the place, but home and caller both come from lib_console2.obj, which alone would not be enough. What decides is the place inside the object: behind its first user SendMessageToUser in FableWin, among the template instances in Ego_r (number 99) and in Fable.exe (between the tree iterator and std::list::insert), away from the file's ordinary members. The rule for this kind of proof is in EXTRA_RULES.md. C_CAFILE_1 is read next.

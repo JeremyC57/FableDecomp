@@ -89,6 +89,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00abef60',   # C3DMeshMaterial::CFilenames::CFilenames(): compiler-generated in both PDBs (account C, C_RES_1)
        '00cd2ae2', '00f37970', '00cdbc50',   # B_FILLN_1: compiler-generated in both PDBs (COMPGEN in the class records), read by A: two copy constructors that copy member by member, one destructor (CScreenFilterSThingByPass, CGPUScratchBufferTextureManager::CResourceEntry, CQ_AmbushTradersScript::TeleportData)
        '009a0b00',   # ~CFontBank: expanded at 00ab7aec in 00ab7a70 (~CStaticFontBank, lib_font_bank.obj), home in lib_streaming_font_bank.obj (account C, C_STRINGS_2)
+       '009eea10',   # CConsoleCommandLine(const CCharString&) (C_CONSOLE_1): inline at 0x009EB260; behind its first user in FableWin, among the template instances in Ego_r and in Fable.exe
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
