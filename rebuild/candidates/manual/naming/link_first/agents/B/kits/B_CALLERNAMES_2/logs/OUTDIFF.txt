@@ -1,0 +1,8 @@
+? kit 006f2de0 new self not in NEWOBJ_DIR ??RCGetBestAttackerForProng@?A0xe87a4d6b@@QAEXU?$pair@PAVCThingCreatureBase@@PAV
+? kit 006f2c00 new self not in NEWOBJ_DIR ??RCGetBestFreeProngForAttacker@?A0x09c4a449@@QAEXAAVCProng@CDefendingCombatantI
+24 pick-any selves; 15 copies in 11 landed objects
+DIFF kit 0075b8d0 home at HEAD any | 3 copies, 3 differ: 007634e0(size 276 276 same) 00b122c0(size 276 276 same) 00b22670(size 276 276 same) | ??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z
+DIFF kit 007dc9a0 home at HEAD any | 2 copies, 1 differ: 007db2e0(size 203 216 DIFF) | ?_M_insert_overflow@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$
+DIFF kit 00a6bfc0 home at HEAD any | 1 copies, 1 differ: 00a6a330(size 64 30 DIFF) | ??_GCPreallocTexturePool@@UAEPAXI@Z
+DIFF kit 00a85cc0 home at HEAD any | 1 copies, 1 differ: 00a7af60(size 342 340 DIFF) | ?_M_fill_insert@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree
+strong at HEAD: {'kit': 6}

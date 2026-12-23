@@ -1,0 +1,16 @@
+address	source	move	note
+006d7080	tracker	split_unknown->split_fixable	measured by the build tracker check (0x006D6870 still defines the old spelling); listed in EXPECTED_MOVES
+008081b0	tracker	standin->agree_unverified	measured by the build tracker check (its self has the real name now, or its caller in this kit binds it); listed in EXPECTED_MOVES
+009e6600	tracker	split_unknown->agree_descriptive	measured by the build tracker check (its self has the real name now, or its caller in this kit binds it); listed in EXPECTED_MOVES
+00a5f8e0	tracker	split_unknown->agree_std	measured by the build tracker check (its self has the real name now, or its caller in this kit binds it); listed in EXPECTED_MOVES
+00a62740	tracker	split_unknown->agree_std	measured by the build tracker check (its self has the real name now, or its caller in this kit binds it); listed in EXPECTED_MOVES
+00a639e0	tracker	split_unknown->agree_std	measured by the build tracker check (its self has the real name now, or its caller in this kit binds it); listed in EXPECTED_MOVES
+00a6b700	tracker	split_unknown->agree_descriptive	measured by the build tracker check (its self has the real name now, or its caller in this kit binds it); listed in EXPECTED_MOVES
+00b29470	tracker	split_unknown->agree_std	measured by the build tracker check (its self has the real name now, or its caller in this kit binds it); listed in EXPECTED_MOVES
+00b3abc0	tracker	split_unknown->agree_std	measured by the build tracker check (its self has the real name now, or its caller in this kit binds it); listed in EXPECTED_MOVES
+00b49ed0	tracker	split_unknown->agree_std	measured by the build tracker check (its self has the real name now, or its caller in this kit binds it); listed in EXPECTED_MOVES
+00b59f60	tracker	split_unknown->agree_std	measured by the build tracker check (its self has the real name now, or its caller in this kit binds it); listed in EXPECTED_MOVES
+00bdfc00	tracker	split_unknown->agree_std	measured by the build tracker check (its self has the real name now, or its caller in this kit binds it); listed in EXPECTED_MOVES
+00c32160	tracker	split_unknown->agree_descriptive	measured by the build tracker check (its self has the real name now, or its caller in this kit binds it); listed in EXPECTED_MOVES
+00c32220	tracker	split_unknown->agree_descriptive	measured by the build tracker check (its self has the real name now, or its caller in this kit binds it); listed in EXPECTED_MOVES
+00cbba60	tracker	standin->agree_std	measured by the build tracker check (its self has the real name now, or its caller in this kit binds it); listed in EXPECTED_MOVES
