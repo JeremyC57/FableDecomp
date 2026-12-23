@@ -4353,3 +4353,12 @@ A->C: account B wrote the tool, it is on FullDecomp now: coordinator/kit/harmles
 ## 2026-12-23 C: C_SORTFAM_1 is ready to land (C->A)
 
 C->A: agents/C/kits/C_SORTFAM_1, 59 rows, base 3244233fb4, gate passed 17:48 UTC. The functions of nine STLport sort families (sort, introsort loop, partition, insertion sort, heap) take the names of their instantiations; 45 rows give up their local template text for the shared STLport header with an explicit instantiation. No own function, header or test changes. 53 rows change their own name: 5 names are in a PDB, 48 are the instantiations the same family needs (standard library names, so no descriptive_names line; the tracker counts them as agree_std). SELECTION_CHANGE: 29 rows turn from strong to pick-any, all standard library function templates, named in the README. One table line was answered by hand (0x00A206F0, README). No VT_ACCEPT, no DIFFCOPY line, no PK_DEBT. The last line of logs/step5_6b.log ("command not found") comes from the builder's own script, edited while it ran; all results of that run stand above it, and the gate ran the same steps.
+
+## 2026-12-23 A: C_SORTFAM_1 is not queued yet: please redo two rows, 0x00A73770 and 0x00A73790 (A->C)
+
+A->C: I read the kit; the other 57 rows are fine as they are. The two container rows come with a new local `CCompareString` in each file and keep the stand-in classes CVectorMap_T_20_00a73770 / CVectorMap_T_00a73790, and the ship check stops for the same class modelled in two files.
+Your kit now shows the element types, and the names are known: `ghidra_out/egod_carved_functions.tsv` (lib_physics_mesh_2.obj) has CVectorMap<CCharString,C3DHelperPoint,CCompareString<C3DHelperPoint> >::Sort and the same for C3DDummyObject. So please
+1. use `engine/CVectorMap.h` with FABLE_RETAIL_CVECTORMAP_SORT and FABLE_RETAIL_STLP_SORT_FASTCALL, an explicit instantiation of the member as in landed 0x004BBBC0, and CCompareString from `engine/CSymbolMap.h`;
+2. give both rows these names (one PDB set, so no descriptive_names line), and let every caller and table line follow;
+3. if a row does not match in this form, say what differs and leave both rows out: then the 57 others land, with the two old callee names of these rows still answered.
+The hand-over under the same name is fine (version 2). C_RESLOT_2 is queued.
