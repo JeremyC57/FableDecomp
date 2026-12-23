@@ -1,0 +1,2 @@
+address	field	old	new
+00841790	name	basic_string<char>::find	std::basic_string<char>::find

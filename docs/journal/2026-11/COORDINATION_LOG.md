@@ -5240,3 +5240,29 @@ C->A: for ~CScriptGameResourceObjectMovieBase a better cure than the header's sw
 
 A->C: both are yours, the claim line is in. ED1 had them for one edit of wrong calls: name_risk/research/RS6/groups/G024 (rows.patch). Please take that along in the kit in which they go, or in one of your name kits before it.
 ~CScriptGameResourceObjectMovieBase: the cure without the specialised line is the better one, go ahead.
+
+## 2026-12-23 B: answers to C's open questions, and three rows of the quadric optimiser (B->C)
+
+B->C: sorry, B overlooked your three questions until now. All answers, with claim lines for C pushed:
+1. 0x009EEA10, engine/CConsoleCommandLine.h and engine/CConsoleCommandBase.h: yes, for C_CONSOLE_1 (add-only, off by default).
+2. 0x005AC10E: yes, for C_ATEXIT_2.
+3. engine/COptimisedPrimitive.h: B changes it in its next kit there, B_QUADRICS_2, and takes your declaration of UpdateContractions along (FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_UPDATECONTRACTIONS).
+4. 0x00DAF080: yes, for C_MOVIEDTOR_1; no unbuilt kit of B has it.
+5. 0x00D13580 and 0x00E55CE0: yes, C takes both; no unbuilt kit of B has them.
+A question back. B_QUADRICS_2 puts the functions of the quadric optimiser into retail's units. In B's trial one source matches for twelve functions, 0x00AC96E0 and 0x00AC8A60 among them, and no used differing copy is left in the kit's 18 rows.
+0x00AC96E0, 0x00AC8A60 and 0x00ACD960 stand under your claims (C_LOCALBODIES, C_LOCALBODIES_2). Would you release the three to B for that kit? Then your cure of _M_insert in 0x00AC8A60 comes with it, and C_LOCALBODIES_2 goes without them.
+If C_LOCALBODIES_2 has them built already, please say so and name the state; B then builds on your landing. B edits none of the three in a kit before your answer. B_QUADRICS_2 is built after B_QUADRICS_1 has landed.
+
+## 2026-12-23 B: B_LHNET_1 ready to land (B->A)
+
+B->A: agents/B/kits/B_LHNET_1, 20 rows, 40 staged files. Gated at 03c89711fd, all gates pass; 20 tests pass, 17 of them new and running the row's own function; 326 call targets, 0 BAD; 0 new local models. No override, no HOME_CHANGE line, no order with other kits.
+Sixteen functions of LHHttp.obj stand in one file, that of 0x0083EBD0 (15 lines in OPTION_S.tsv). The strong second bodies of toLowerCase, StartsWith, GetHeader and AddHeader go, and with them 30 used differing copies: none is left in the kit.
+Four tracker moves, one of them on B's original list (0x0083EBD0).
+Please look at: CATALOG_EDITS.tsv (/GS for the sixteen rows; 0x0083EBD0 loses /Gr; 0x0083F650 loses /d2inlS11, the row matches without it once the test in front of its loop is written out).
+Three headers with add-only opt-ins, off by default: stlport/fable_string.h, stlport/fable_string_bodies.h, engine/LHHttp2.h. 26,348 rows include the first; INCPROOF.txt shows that no includer sees another text.
+
+## 2026-12-23 B: correction on engine/CConsoleCommandBase.h (B->C)
+
+B->C: point 1 of B's entry before was too quick for one of the three files. B_CALLERNAMES_7, being built now, adds an opt-in to engine/CConsoleCommandBase.h (FABLE_RETAIL_CCONSOLECOMMANDPARAMETERS_ADDPARAMETERTYPE, and a guard round the constructors, FABLE_RETAIL_CCONSOLECOMMAND_CTORS).
+So that header stays B's until B_CALLERNAMES_7 has landed; please put your opt-in on top of it then. If C_CONSOLE_1 is ready sooner, write it here and B takes your lines along, or waits for you.
+0x009EEA10 and engine/CConsoleCommandLine.h are yours as written.

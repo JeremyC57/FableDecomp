@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	??$search@PBDPBDU?$_Eq_traits@U?$char_traits@D@std@@@std@@@std@@YIPBDPBD000U?$_Eq_traits@U?$char_traits@D@std@@@0@@Z	00567120	00841790	respell_batch B_LHNET_1: every binder of this spelling is respelt (00841790)
+delete	?_M_throw_length_error@basic_string@std@@QBEXXZ	00565a30	00777db0	respell_batch B_LHNET_1: every binder of this spelling is respelt (00777db0)
+delete	?reserve@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	00777db0	0083ebd0	respell_batch B_LHNET_1: every binder of this spelling is respelt (0083ebd0)
+add	??1LHHttpDocumentParts@LHNetworkLib@@QAE@XZ	0083ea10	0083ea10	respell_batch B_LHNET_1: the PDB spelling, bound by 0083ea10
+add	?toUpperCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	0083ecf0	0083ecf0	respell_batch B_LHNET_1: the PDB spelling, bound by 0083ecf0
