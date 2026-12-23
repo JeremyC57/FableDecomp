@@ -1638,7 +1638,7 @@ __CIfmod	00bfeb28	006f99b0
 ??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739360	00734320
 ??_7CCreatureAction_BlockBroken@@6B@	01267104	00739a00
 ??_7CModeBase@CTCCreatureModeManager@@6B@	012673cc	00739ee0
-??_7CModeBase@@6B@	012673cc	0073d860
+??_7CModeBase@@6B@	012673cc	007420e0
 ??_7CAnimFilterOfGroup@@6B@	01267568	0073e8f0
 ??_7CAnimFilterOf2Groups@@6B@	01267578	0073e9d0
 ??0CModeStandLeft@NCreatureMode@@QAE@AAVCThing@@@Z	0073e410	0073ec10

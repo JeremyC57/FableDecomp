@@ -1,0 +1,20 @@
+addr       parity           behav  name
+0073d860   RELOCATION_MATCH PASS   ~CModeStandBase
+008db190   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008db190   RELOCATION_MATCH PASS   CModeGuildmasterPowerUpSpeed
+
+WINS: 2
+  0073d860 RELOCATION_MATCH CModeStandBase::??1CModeStandBase@@UAE@XZ
+  008db190 RELOCATION_MATCH NCreatureMode::CModeGuildmasterPowerUpSpeed::??0CModeGuildmasterPowerUpSpeed@NCreatureMode@@QAE@AAVCThing@@M@Z
+addr       parity           behav  name
+008db030   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008db030   RELOCATION_MATCH PASS   CModeGuildmasterPowerUpHeal
+
+WINS: 1
+  008db030 RELOCATION_MATCH NCreatureMode::CModeGuildmasterPowerUpHeal::??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@M@Z
+addr       parity           behav  name
+008db0e0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008db0e0   RELOCATION_MATCH PASS   CModeGuildmasterPowerUpShield
+
+WINS: 1
+  008db0e0 RELOCATION_MATCH NCreatureMode::CModeGuildmasterPowerUpShield::??0CModeGuildmasterPowerUpShield@NCreatureMode@@QAE@AAVCThing@@M@Z
