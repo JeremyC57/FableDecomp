@@ -1,0 +1,12 @@
+address	field	old	new
+00c102b0	Module	CClickable	CItemDispatcher
+00c10790	Module	_global	CValidateKeyedItems
+00c107a0	Module	_global	CValidateKeyedItems
+00c107e0	Module	CVtable_012b262c	CValidateKeyedItems
+00c107c0	Module	_global	CValidateHashedItems
+00c107d0	Module	_global	CValidateHashedItems
+00c10800	Module	CVtable_012b2634	CValidateHashedItems
+00c107a0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c107d0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c107e0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c10800	CompilerFlags	-	/O2 /Oy /W3 /EHsc

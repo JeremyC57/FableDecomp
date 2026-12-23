@@ -1,0 +1,6 @@
+symbol	reason
+??1T@@QAE@XZ	respell_batch: the text census greps `T::~T`, which also matches 92 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C107A0
+??1T@@QAE@XZ	respell_batch: the text census greps `T::~T`, which also matches 92 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C107D0
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	respell_batch: the text census greps `?::?`, which also matches 157 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C107E0
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	respell_batch: the text census greps `?::?`, which also matches 157 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C10800
+?OnRightUnclicked@CClickable@@QAEXXZ	every hit is NUISystem::CClickable::OnRightUnclicked 0x0055AD30 (?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ, both PDBs), its overrides 0x0053D140 and 0x0054DB40, or a test copy of that class; none is 0x00C102B0, which nothing in Fable.exe refers to

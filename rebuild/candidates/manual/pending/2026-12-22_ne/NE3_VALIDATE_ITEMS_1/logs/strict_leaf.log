@@ -1,0 +1,46 @@
+00c10150   RELOCATION_MATCH PASS   Visit
+00c10730   RELOCATION_MATCH PASS   ~CCollectFreeMatchesA
+00c10770   RELOCATION_MATCH PASS   ~CCollectAllItems
+00c107c0   MATCH            PASS   CallSlot3_00c107c0
+00c10840   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0121134b   RELOCATION_MATCH PASS   Unwind@0121134b
+0121139a   RELOCATION_MATCH PASS   Unwind@0121139a
+00c10800   WARN RELOC_NAME: ??1CValidateHashedItems@@UAE@XZ -> 00c107d0 labelled '_global::SetMemberConst_00c107d0'
+00c10800   WARN STANDIN_LEAF ??_GCValidateHashedItems@@UAEPAXI@Z (catalog CVtable_012b2634::`scalar deleting destructor'; names another function)
+00c10800   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c10190   RELOCATION_MATCH PASS   Visit
+00c10740   WARN STANDIN_LEAF ??_GCItemVisitor@@UAEPAXI@Z (catalog CItemVisitor::ScalarDeletingDestructor; names another function)
+00c10740   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c10790   MATCH            PASS   CallSlot3_00c10790
+00c107d0   RELOCATION_MATCH PASS   SetMemberConst_00c107d0
+00c10860   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0121138a   RELOCATION_MATCH PASS   Unwind@0121138a
+012113a2   RELOCATION_MATCH PASS   Unwind@012113a2
+00c102b0   WARN STANDIN_LEAF ?ValidateAllItems@CItemDispatcher@@QAEXXZ (catalog CClickable::OnRightUnclicked; names another function)
+00c102b0   RELOCATION_MATCH PASS   OnRightUnclicked
+00c10760   RELOCATION_MATCH PASS   ~CCollectFreeMatchesB
+00c107a0   RELOCATION_MATCH PASS   SetMemberConst_00c107a0
+00c10820   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01211343   RELOCATION_MATCH PASS   Unwind@01211343
+01211392   RELOCATION_MATCH PASS   Unwind@01211392
+00c107e0   WARN RELOC_NAME: ??1CValidateKeyedItems@@UAE@XZ -> 00c107a0 labelled '_global::SetMemberConst_00c107a0'
+00c107e0   WARN STANDIN_LEAF ??_GCValidateKeyedItems@@UAEPAXI@Z (catalog CVtable_012b262c::`scalar deleting destructor'; names another function)
+00c107e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c10400   WARN SHARED_HEADER_AVAILABLE CItemList (libpk/CItemList.h)
+00c10400   WARN RELOC_NAME: ??0CListImpl@@QAE@J@Z -> 00c185b0 labelled 'CCombatAbilityStrafeDef::CCombatAbilityStrafeDef::Initialize'
+00c10400   WARN RELOC_NAME: ??0CItemAction@@QAE@PAUCItemDispatcher@@PAUCListItem@@@Z -> 00c1ee00 labelled 'CDateAndTime::CDateAndTime'
+00c10400   WARN RELOC_NAME: ??1CListImpl@@QAE@XZ -> 00c17b10 labelled 'CMember_00c17b10::~CMember_00c17b10'
+00c10400   RELOCATION_MATCH PASS   RunAllItems
+00c10800   WARN RELOC_NAME: ??1CValidateHashedItems@@UAE@XZ -> 00c107d0 labelled '_global::SetMemberConst_00c107d0'
+00c10800   WARN STANDIN_LEAF ??_GCValidateHashedItems@@UAEPAXI@Z (catalog CVtable_012b2634::`scalar deleting destructor'; names another function)
+00c10800   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0121139a   RELOCATION_MATCH PASS   Unwind@0121139a
+00c10720   WARN SHARED_HEADER_AVAILABLE CItemList (libpk/CItemList.h)
+00c10720   MATCH            PASS   Visit
+0121138a   RELOCATION_MATCH PASS   Unwind@0121138a
+012113a2   RELOCATION_MATCH PASS   Unwind@012113a2
+00c107e0   WARN RELOC_NAME: ??1CValidateKeyedItems@@UAE@XZ -> 00c107a0 labelled '_global::SetMemberConst_00c107a0'
+00c107e0   WARN STANDIN_LEAF ??_GCValidateKeyedItems@@UAEPAXI@Z (catalog CVtable_012b262c::`scalar deleting destructor'; names another function)
+00c107e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01211392   RELOCATION_MATCH PASS   Unwind@01211392
+strict leaf + headers: 30 / 30 MATCH or RELOCATION_MATCH with PASS

@@ -1,0 +1,10 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c102b0	NE4	self	self	hand_port	?ValidateAllItems@CItemDispatcher@@QAEXXZ	00c102b0	
+00c10400	NE4	self	self	hand_port	?RunAllItems@CItemDispatcher@@QAEXXZ	00c10400	
+00c10770	NE4	self	self	hand_port	??1CCollectAllItems@@UAE@XZ	00c10770	
+00c10790	NE4	self	self	hand_port	?Visit@CValidateKeyedItems@@UAEXPAUCListItem@@@Z	00c10790	
+00c107c0	NE4	self	self	hand_port	?Visit@CValidateHashedItems@@UAEXPAUCListItem@@@Z	00c107c0	
+00c107a0	NE4	self	self	hand_port	??1CValidateKeyedItems@@UAE@XZ	00c107a0	
+00c107d0	NE4	self	self	hand_port	??1CValidateHashedItems@@UAE@XZ	00c107d0	
+00c107e0	NE4	self	self	hand_port	??_GCValidateKeyedItems@@UAEPAXI@Z	00c107e0	
+00c10800	NE4	self	self	hand_port	??_GCValidateHashedItems@@UAEPAXI@Z	00c10800	

@@ -1,0 +1,772 @@
+diff --git a/rebuild/include/engine/CItemVisitor.h b/rebuild/include/engine/CItemVisitor.h
+index a3cec7348a..48a7d598d7 100644
+--- a/rebuild/include/engine/CItemVisitor.h
++++ b/rebuild/include/engine/CItemVisitor.h
+@@ -1,14 +1,16 @@
+ #ifndef FABLE_ENGINE_CITEMVISITOR_H
+ #define FABLE_ENGINE_CITEMVISITOR_H
+-// CItemVisitor and the three visitors built on it (GEN5, 2026-12-22, kit GEN_HAND_2).
++// CItemVisitor and the five visitors built on it (GEN5, 2026-12-22, kit GEN_HAND_2; the two that validate: kit NE3_VALIDATE_ITEMS_1).
+ // DESCRIPTIVE libpk model: this part of the image has no PDB and no RTTI. The names are the landed ones of the Visit bodies and of the two functions
+ // that build the visitors on their stack; members and order come from the retail bytes.
+ //   vtable 0x012B260C  CItemVisitor           slot 0 _purecall, slot 1 the deleting destructor
+ //   vtable 0x012B2614  CCollectFreeMatchesA   slot 0 0x00C10150; built by 0x00C104F0
+ //   vtable 0x012B261C  CCollectFreeMatchesB   slot 0 0x00C10190; built by 0x00C104F0
+ //   vtable 0x012B2624  CCollectAllItems       slot 0 0x00C10720; built by 0x00C10400
+-// Destructors: the base's is inline and empty, the visitors' are implicit. Their out-of-line copies 0x00C10730, 0x00C10760 and 0x00C10770 store only the
+-// base vtable, and the two functions above emit the same pick-any copies.
++//   vtable 0x012B262C  CValidateKeyedItems    slot 0 0x00C10790; built by 0x00C102B0
++//   vtable 0x012B2634  CValidateHashedItems   slot 0 0x00C107C0; built by 0x00C102B0
++// Destructors: the base's is inline and empty; those of CCollectFreeMatchesA and B are implicit, the other three are written out. The out-of-line
++// copies 0x00C10730, 0x00C10760, 0x00C10770, 0x00C107A0 and 0x00C107D0 store only the base vtable, and the functions above emit the same pick-any copies.
+ struct CListItem;
+ struct CItemList;            // typed list, vtable 0x012B1B78
+ struct CVtable_012b1c40;     // typed list of the second item kind, vtable 0x012B1C40
+@@ -23,6 +25,7 @@ struct CCollectAllItems : public CItemVisitor { // vtable 0x012B2624
+     CItemList* m_pList;                         // +4
+     CCollectAllItems(CItemList* list) : m_pList(list) { }
+     virtual void Visit(CListItem* item);        // slot 0: 0x00C10720
++    virtual ~CCollectAllItems() { }             // slot 1: 0x00C10860; the destructor alone 0x00C10770
+ };
+ 
+ struct CCollectFreeMatchesA : public CItemVisitor {   // vtable 0x012B2614
+@@ -38,4 +41,18 @@ struct CCollectFreeMatchesB : public CItemVisitor {   // vtable 0x012B261C
+     CCollectFreeMatchesB(CVtable_012b1c40* list, CEvent_00c08940* key) : m_pList(list), m_key(key) { }
+     virtual void Visit(CListItem* item);        // slot 0: 0x00C10190
+ };
++
++#ifdef FABLE_RETAIL_CITEMVISITOR_VALIDATE       // opt-in (kit NE3_VALIDATE_ITEMS_1): 0x00C102B0 and the rows of its two visitors
++struct CValidateKeyedItems : public CItemVisitor {    // vtable 0x012B262C, no members
++    CValidateKeyedItems() { }
++    virtual void Visit(CListItem* item);        // slot 0: 0x00C10790
++    virtual ~CValidateKeyedItems() { }          // slot 1: 0x00C107E0; the destructor alone 0x00C107A0
++};
++
++struct CValidateHashedItems : public CItemVisitor {   // vtable 0x012B2634, no members
++    CValidateHashedItems() { }
++    virtual void Visit(CListItem* item);        // slot 0: 0x00C107C0
++    virtual ~CValidateHashedItems() { }         // slot 1: 0x00C10800; the destructor alone 0x00C107D0
++};
++#endif
+ #endif // FABLE_ENGINE_CITEMVISITOR_H
+diff --git a/rebuild/include/libpk/CItem.h b/rebuild/include/libpk/CItem.h
+index 323b052283..5c91be25bd 100644
+--- a/rebuild/include/libpk/CItem.h
++++ b/rebuild/include/libpk/CItem.h
+@@ -199,6 +199,10 @@ public:
+ };
+ 
+ struct CItemDispatcher : public PKCTRList<CItem> { // the id-keyed item list (+0) ...
++#ifdef FABLE_RETAIL_CITEMDISPATCHER_VALIDATEALLITEMS
++    // Opt-in (kit NE3_VALIDATE_ITEMS_1). Descriptive, as RunAllItems 0x00C10400. Declaration only.
++    void ValidateAllItems();                        // 0x00C102B0
++#endif
+ #ifdef FABLE_RETAIL_CITEMDISPATCHER_FINDITEM
+     // NF65 overlay opt-in (row 0x00C2E4D0): the id lookup 0x00C10140 (slot 17 FindByKey by key address), the spelling the landed
+     // 0x00C1EE60 binds (?FindItem@CItemDispatcher@@QAEPAUCItem@@J@Z; descriptive, libpk has no PDB). Declaration only.
+diff --git a/rebuild/src/compiled/00/c1/CBase_CBase_00c10770.cpp b/rebuild/src/compiled/00/c1/CBase_CBase_00c10770.cpp
+index b434cf5b56..dd85186bde 100644
+--- a/rebuild/src/compiled/00/c1/CBase_CBase_00c10770.cpp
++++ b/rebuild/src/compiled/00/c1/CBase_CBase_00c10770.cpp
+@@ -5,12 +5,12 @@
+ //   destructor, destroys it. The own vtable is 0x012B2624 (slot 0 0x00C10720, landed as CCollectAllItems::Visit).
+ //   libpk has no PDB or RTTI; the class name is descriptive (landed on the same table).
+ // Shape: the own vtable store is dead before the inlined base destructor, so only the store of the base vtable 0x012B260C is left.
+-// Destructor: implicit, as in the unit of 0x00C10400, which builds the visitor and emits this same pick-any copy (gate step 6b: a strong home would clash with it).
++// Destructor: written out in the class (kit NE3_VALIDATE_ITEMS_1; implicit before, with the same bytes). 0x00C10400 builds the visitor and emits the same pick-any copy.
+ // Naming (GEN5, 2026-12-22, hand kit 3): the self was the stand-in ??1T@@QAE@XZ.
+ #include "engine/CItemVisitor.h"   // CItemVisitor and its three visitors (descriptive libpk model)
+ 
+ namespace {
+-// Fidelity: scaffolding, not retail: makes this object emit the implicit destructor out of line as a pick-any COMDAT. File-local; never called.
++// Fidelity: scaffolding, not retail: makes this object emit the inline destructor out of line as a pick-any COMDAT. File-local; never called.
+ void EmitVisitorDestructor(CCollectAllItems* visitor)
+ {
+     visitor->CCollectAllItems::~CCollectAllItems();
+diff --git a/rebuild/src/compiled/00/c1/CBase_CBase_00c107a0.cpp b/rebuild/src/compiled/00/c1/CBase_CBase_00c107a0.cpp
+index 0193c2d991..3df2ecc910 100644
+--- a/rebuild/src/compiled/00/c1/CBase_CBase_00c107a0.cpp
++++ b/rebuild/src/compiled/00/c1/CBase_CBase_00c107a0.cpp
+@@ -1,9 +1,9 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CValidateKeyedItems::~CValidateKeyedItems() -- empty virtual destructor: only the base vtable store is left
++// Leaf: ??1CValidateKeyedItems@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C107A0, 7 bytes, thiscall, plain `ret`.
++// Identity: the visitor of table 0x012B262C, which CItemDispatcher::ValidateAllItems 0x00C102B0 builds; its callers are the unwind funclet 0x01211343 and the
++//   scalar deleting destructor in slot 1. libpk has no PDB or RTTI; the class name is descriptive.
++// Shape: written out in the class (engine/CItemVisitor.h). The store of its own table is dead before the base destructor's, so only 0x012B260C is stored.
++// TU: Option S thin row of 0x00C102B0, which emits it pick-any. Included below with no code of its own. The self was the stand-in ??1T@@QAE@XZ.
++#include "../src/compiled/00/c1/CClickable_OnRightUnclicked_00c102b0.cpp"
+diff --git a/rebuild/src/compiled/00/c1/CBase_CBase_00c107d0.cpp b/rebuild/src/compiled/00/c1/CBase_CBase_00c107d0.cpp
+index 0193c2d991..a725635bb8 100644
+--- a/rebuild/src/compiled/00/c1/CBase_CBase_00c107d0.cpp
++++ b/rebuild/src/compiled/00/c1/CBase_CBase_00c107d0.cpp
+@@ -1,9 +1,9 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CValidateHashedItems::~CValidateHashedItems() -- empty virtual destructor: only the base vtable store is left
++// Leaf: ??1CValidateHashedItems@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C107D0, 7 bytes, thiscall, plain `ret`.
++// Identity: the visitor of table 0x012B2634, which CItemDispatcher::ValidateAllItems 0x00C102B0 builds; its callers are the unwind funclet 0x0121134B and the
++//   scalar deleting destructor in slot 1. libpk has no PDB or RTTI; the class name is descriptive.
++// Shape: written out in the class (engine/CItemVisitor.h). The store of its own table is dead before the base destructor's, so only 0x012B260C is stored.
++// TU: Option S thin row of 0x00C102B0, which emits it pick-any. Included below with no code of its own. The self was the stand-in ??1T@@QAE@XZ.
++#include "../src/compiled/00/c1/CClickable_OnRightUnclicked_00c102b0.cpp"
+diff --git a/rebuild/src/compiled/00/c1/CClickable_OnRightUnclicked_00c102b0.cpp b/rebuild/src/compiled/00/c1/CClickable_OnRightUnclicked_00c102b0.cpp
+index 10a5ab6fa0..7f480400bd 100644
+--- a/rebuild/src/compiled/00/c1/CClickable_OnRightUnclicked_00c102b0.cpp
++++ b/rebuild/src/compiled/00/c1/CClickable_OnRightUnclicked_00c102b0.cpp
+@@ -1,40 +1,23 @@
+-// CClickable::OnRightUnclicked() -- EH-framed: a 4-byte visitor (vtable 0x012B262C) handed to this's virtual slot 10, then a second visitor (vtable 0x012B2634) handed to virtual slot 10 of the polymorphic member at +0x10
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C102B0, oracle length 98 bytes. Built under /EHsc.
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; mov dword ptr [esp+4],offset first vtable ; mov eax,[esi] ; lea ecx,[esp+4] ; push ecx ; mov ecx,esi ; mov dword ptr [esp+18h],0 ; call [eax+28h] ; mov dword ptr [esp+8],offset second vtable ; mov edx,[esi+10h] ; lea ecx,[esi+10h] ; lea eax,[esp+8] ; push eax ; mov byte ptr [esp+18h],1 ; call [edx+28h] ; mov ecx,[esp+0Ch] ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret
+-// Both visitors have inline constructors (vtable only) and inline empty destructors; they stay
+-// alive to the end, so the EH state rises from 0 to 1 (the second store narrowed to a byte).
+-// The class comes from the manifest label; the visitors and the member are descriptive.
+-struct CClickVisitor_00c102b0 {            // vtable 0x012B262C
+-    virtual void v00();
+-    CClickVisitor_00c102b0() { }
+-    ~CClickVisitor_00c102b0() { }
+-};
++// CItemDispatcher::ValidateAllItems() -- every item's table checks itself: one visitor goes over the dispatcher's own list, another over its name-hash index
++// Leaf: ?ValidateAllItems@CItemDispatcher@@QAEXXZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C102B0, 98 bytes, thiscall, plain `ret`. No code or table in Fable.exe refers to it.
++// Identity: descriptive, libpk has no PDB or RTTI. It stands between CItemDispatcher::Find 0x00C101D0 and CItemDispatcher::RunAllItems 0x00C10400 and has that
++//   class's layout: a list at +0x00 and one at +0x10 (libpk/CItem.h). Both visitors (tables 0x012B262C and 0x012B2634) call slot 3 of each item, which is
++//   Validate in the item classes: GetTable()->Validate(). Kit NE3_VALIDATE_ITEMS_1 respelt it from CClickable::OnRightUnclicked, a propagated label.
++// Callees: PKCTRList::ForEach (slot 10, +0x28) of each list.
++// Shape: the visitors have no members and live to the end, so the EH state goes from 0 to 1; the unwind funclets are 0x01211343 and 0x0121134B.
++// TU: the unit also emits, pick-any, the visitors' destructors 0x00C107A0 and 0x00C107D0 and their scalar deleting destructors 0x00C107E0 and 0x00C10800;
++//   those four rows are Option S thin rows of this one.
++#define FABLE_RETAIL_CITEMVISITOR_VALIDATE
++#include "engine/CItemVisitor.h"   // CItemVisitor and the visitors built on it (descriptive libpk model)
++#define FABLE_RETAIL_CITEMDISPATCHER_VALIDATEALLITEMS
++#include "libpk/CItem.h"
+ 
+-struct CReleaseVisitor_00c102b0 {          // vtable 0x012B2634
+-    virtual void v00();
+-    CReleaseVisitor_00c102b0() { }
+-    ~CReleaseVisitor_00c102b0() { }
+-};
+-
+-struct CClickTarget_00c102b0 {             // polymorphic member at +0x10
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual void Visit(CReleaseVisitor_00c102b0* visitor);   // slot 10
+-};
+-
+-struct CClickable {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual void Visit(CClickVisitor_00c102b0* visitor);   // slot 10
+-    unsigned char _pad[0xc];
+-    CClickTarget_00c102b0 m_target;        // +0x10
+-    void OnRightUnclicked();
+-};
+-
+-void CClickable::OnRightUnclicked()
++void CItemDispatcher::ValidateAllItems()
+ {
+-    CClickVisitor_00c102b0 click;
+-    Visit(&click);
+-    CReleaseVisitor_00c102b0 release;
+-    m_target.Visit(&release);
+-}
+\ No newline at end of file
++    CValidateKeyedItems keyed;
++    ForEach(&keyed);
++    CValidateHashedItems hashed;
++    m_names.ForEach(&hashed);
++}
+diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c107e0.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c107e0.cpp
+index 1a3ef7e9cd..39eedac1ad 100644
+--- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c107e0.cpp
++++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c107e0.cpp
+@@ -1,15 +1,9 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c107a0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c107a0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CValidateKeyedItems::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set; returns this
++// Leaf: ??_GCValidateKeyedItems@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C107E0, 30 bytes, thiscall, `ret 4`.
++// Identity: slot 1 of vtable 0x012B262C, its only reference. libpk has no PDB or RTTI; the class name is descriptive.
++// Callees: the destructor 0x00C107A0, operator delete 0x00BFE9BC.
++// TU: Option S thin row of 0x00C102B0, which emits it pick-any. Included below with no code of its own. The self was a function of a
++//   CLandscapeBackgroundPatch stand-in.
++#include "../src/compiled/00/c1/CClickable_OnRightUnclicked_00c102b0.cpp"
+diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10800.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10800.cpp
+index f6cc3f0d6f..680d002ecd 100644
+--- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10800.cpp
++++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10800.cpp
+@@ -1,15 +1,9 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c107d0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c107d0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CValidateHashedItems::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set; returns this
++// Leaf: ??_GCValidateHashedItems@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C10800, 30 bytes, thiscall, `ret 4`.
++// Identity: slot 1 of vtable 0x012B2634, its only reference. libpk has no PDB or RTTI; the class name is descriptive.
++// Callees: the destructor 0x00C107D0, operator delete 0x00BFE9BC.
++// TU: Option S thin row of 0x00C102B0, which emits it pick-any. Included below with no code of its own. The self was a function of a
++//   CLandscapeBackgroundPatch stand-in.
++#include "../src/compiled/00/c1/CClickable_OnRightUnclicked_00c102b0.cpp"
+diff --git a/rebuild/src/compiled/00/c1/global_CallSlot300c10790_00c10790.cpp b/rebuild/src/compiled/00/c1/global_CallSlot300c10790_00c10790.cpp
+index 168f566271..72df88d348 100644
+--- a/rebuild/src/compiled/00/c1/global_CallSlot300c10790_00c10790.cpp
++++ b/rebuild/src/compiled/00/c1/global_CallSlot300c10790_00c10790.cpp
+@@ -1,20 +1,15 @@
+-// CallSlot3_00c10790(IObject* object) -- `__stdcall`: calls virtual slot 3 of the argument object
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C10790, oracle length 12 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  mov ecx, dword ptr [esp + 4] ; mov eax, dword ptr [ecx] ; call dword ptr [eax + 0xc] ; ret 4
+-// Tiny-body shape `CallSlot`: a `__stdcall` free function (callee-cleaned 1 slot(s)) that calls
+-// virtual slot 3 of the object passed in stack slot 0; the other slots are not read.
+-// The manifest label is propagated; the names are descriptive.
+-struct IObject {
+-    virtual void Slot0();
+-    virtual void Slot1();
+-    virtual void Slot2();
+-    virtual void Method();                 // slot 3
+-};
++// CValidateKeyedItems::Visit(CListItem* item) -- the item's table checks itself
++// Leaf: ?Visit@CValidateKeyedItems@@UAEXPAUCListItem@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C10790, 12 bytes, thiscall, `ret 4`; `this` is not used.
++// Identity: slot 0 of vtable 0x012B262C, its only reference; CItemDispatcher::ValidateAllItems 0x00C102B0 builds that visitor and passes it over
++//   the dispatcher's own list (long-id items). Slot 3 (+0x0c) of an item is Validate (libpk/CItem.h). libpk has no PDB or RTTI: the names are
++//   descriptive. Kit NE3_VALIDATE_ITEMS_1 respelt it from the free function CallSlot3_00c10790.
++// Shape: the visitor base takes the item as CListItem*, the landed spelling; the items of these lists are CItem.
++#define FABLE_RETAIL_CITEMVISITOR_VALIDATE
++#include "engine/CItemVisitor.h"   // CItemVisitor and the visitors built on it (descriptive libpk model)
++#include "libpk/CItem.h"
+ 
+-void __stdcall CallSlot3_00c10790(IObject* object)
++void CValidateKeyedItems::Visit(CListItem* item)
+ {
+-    object->Method();
+-}
+\ No newline at end of file
++    reinterpret_cast<CItem*>(item)->Validate();
++}
+diff --git a/rebuild/src/compiled/00/c1/global_CallSlot300c107c0_00c107c0.cpp b/rebuild/src/compiled/00/c1/global_CallSlot300c107c0_00c107c0.cpp
+index 6c068ea542..ea541bf2c4 100644
+--- a/rebuild/src/compiled/00/c1/global_CallSlot300c107c0_00c107c0.cpp
++++ b/rebuild/src/compiled/00/c1/global_CallSlot300c107c0_00c107c0.cpp
+@@ -1,20 +1,15 @@
+-// CallSlot3_00c107c0(IObject* object) -- `__stdcall`: calls virtual slot 3 of the argument object
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C107C0, oracle length 12 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  mov ecx, dword ptr [esp + 4] ; mov eax, dword ptr [ecx] ; call dword ptr [eax + 0xc] ; ret 4
+-// Tiny-body shape `CallSlot`: a `__stdcall` free function (callee-cleaned 1 slot(s)) that calls
+-// virtual slot 3 of the object passed in stack slot 0; the other slots are not read.
+-// The manifest label is propagated; the names are descriptive.
+-struct IObject {
+-    virtual void Slot0();
+-    virtual void Slot1();
+-    virtual void Slot2();
+-    virtual void Method();                 // slot 3
+-};
++// CValidateHashedItems::Visit(CListItem* item) -- the item's table checks itself
++// Leaf: ?Visit@CValidateHashedItems@@UAEXPAUCListItem@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C107C0, 12 bytes, thiscall, `ret 4`; `this` is not used.
++// Identity: slot 0 of vtable 0x012B2634, its only reference; CItemDispatcher::ValidateAllItems 0x00C102B0 builds that visitor and passes it over
++//   the name-hash index at +0x10 (hashed and named items). Slot 3 (+0x0c) of an item is Validate (libpk/CItem.h). libpk has no PDB or RTTI: the names are
++//   descriptive. Kit NE3_VALIDATE_ITEMS_1 respelt it from the free function CallSlot3_00c107c0.
++// Shape: the visitor base takes the item as CListItem*, the landed spelling; the items of these lists are CItem.
++#define FABLE_RETAIL_CITEMVISITOR_VALIDATE
++#include "engine/CItemVisitor.h"   // CItemVisitor and the visitors built on it (descriptive libpk model)
++#include "libpk/CItem.h"
+ 
+-void __stdcall CallSlot3_00c107c0(IObject* object)
++void CValidateHashedItems::Visit(CListItem* item)
+ {
+-    object->Method();
+-}
+\ No newline at end of file
++    reinterpret_cast<CItem*>(item)->Validate();
++}
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211343_01211343.cpp b/rebuild/src/compiled/01/21/global_Unwind01211343_01211343.cpp
+index 62475e1b03..8d084dbeee 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01211343_01211343.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211343_01211343.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211343 of CClickable::CClickable_OnRightUnclicked_00c102b0 (parent @ 0x00C102B0): VC7.1 emits the
++// EH unwind funclet @ 0x01211343 of CItemDispatcher::ValidateAllItems (parent @ 0x00C102B0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121134b_0121134b.cpp b/rebuild/src/compiled/01/21/global_Unwind0121134b_0121134b.cpp
+index 405475d33e..9956382861 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind0121134b_0121134b.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121134b_0121134b.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x0121134B of CClickable::CClickable_OnRightUnclicked_00c102b0 (parent @ 0x00C102B0): VC7.1 emits the
++// EH unwind funclet @ 0x0121134B of CItemDispatcher::ValidateAllItems (parent @ 0x00C102B0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/tests/00/c1/CBase_CBase_00c10770_test.cpp b/rebuild/tests/00/c1/CBase_CBase_00c10770_test.cpp
+index 82dde6fb53..6a6849f20c 100644
+--- a/rebuild/tests/00/c1/CBase_CBase_00c10770_test.cpp
++++ b/rebuild/tests/00/c1/CBase_CBase_00c10770_test.cpp
+@@ -1,2 +1,18 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c10770\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for CCollectAllItems::~CCollectAllItems (0x00C10770); runs the row's own code: the object is left with another class table, its
++// list pointer stays and nothing is freed.
++#include "../src/compiled/00/c1/CBase_CBase_00c10770.cpp"      // the row's own code
++#include <cstdio>
++#include <new>
++static int g_frees;
++void __cdecl operator delete(void*) { ++g_frees; }
++void CCollectAllItems::Visit(CListItem*) { }
++#define CHECK(x) if (!(x)) { std::printf("00c10770 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    static void* room[3]; static char list[4]; room[2] = room; new (room) CCollectAllItems(reinterpret_cast<CItemList*>(list)); void* own = room[0];
++    CHECK(own != 0 && room[1] == list);
++    reinterpret_cast<CCollectAllItems*>(room)->CCollectAllItems::~CCollectAllItems();
++    CHECK(room[0] != own && room[0] != 0 && room[1] == list && room[2] == room && g_frees == 0);
++    std::printf("PASS_00c10770\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CBase_CBase_00c107a0_test.cpp b/rebuild/tests/00/c1/CBase_CBase_00c107a0_test.cpp
+index b54476fc17..e89f4435f3 100644
+--- a/rebuild/tests/00/c1/CBase_CBase_00c107a0_test.cpp
++++ b/rebuild/tests/00/c1/CBase_CBase_00c107a0_test.cpp
+@@ -1,2 +1,21 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c107a0\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for CValidateKeyedItems::~CValidateKeyedItems (0x00C107A0); runs the unit's own code: the object is left with the class table of the base, which it
++// shares with the other visitor, and nothing is freed.
++#include "../src/compiled/00/c1/CBase_CBase_00c107a0.cpp"      // the row's own code
++#include <cstdio>
++#include <new>
++static void* g_freed; static int g_frees, g_visits;
++void __cdecl operator delete(void* p) { ++g_frees; g_freed = p; }
++void CValidateKeyedItems::Visit(CListItem*) { ++g_visits; }
++void CValidateHashedItems::Visit(CListItem*) { g_visits += 100; }
++#define CHECK(x) if (!(x)) { std::printf("00c107a0 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    static void* room[2]; static void* other[1]; room[1] = room; new (room) CValidateKeyedItems; void* own = room[0];
++    CHECK(own != 0 && sizeof(CValidateKeyedItems) == 4);
++    reinterpret_cast<CValidateKeyedItems*>(room)->CValidateKeyedItems::~CValidateKeyedItems();
++    CHECK(room[0] != own && room[0] != 0 && room[1] == room && g_frees == 0 && g_visits == 0);
++    new (other) CValidateHashedItems; reinterpret_cast<CValidateHashedItems*>(other)->~CValidateHashedItems();
++    CHECK(other[0] == room[0]);                             // the table of CItemVisitor
++    std::printf("PASS_00c107a0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CBase_CBase_00c107d0_test.cpp b/rebuild/tests/00/c1/CBase_CBase_00c107d0_test.cpp
+index 34772d1c60..8ef4b831e9 100644
+--- a/rebuild/tests/00/c1/CBase_CBase_00c107d0_test.cpp
++++ b/rebuild/tests/00/c1/CBase_CBase_00c107d0_test.cpp
+@@ -1,2 +1,21 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c107d0\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for CValidateHashedItems::~CValidateHashedItems (0x00C107D0); runs the unit's own code: the object is left with the class table of the base, which it
++// shares with the other visitor, and nothing is freed.
++#include "../src/compiled/00/c1/CBase_CBase_00c107d0.cpp"      // the row's own code
++#include <cstdio>
++#include <new>
++static void* g_freed; static int g_frees, g_visits;
++void __cdecl operator delete(void* p) { ++g_frees; g_freed = p; }
++void CValidateKeyedItems::Visit(CListItem*) { ++g_visits; }
++void CValidateHashedItems::Visit(CListItem*) { g_visits += 100; }
++#define CHECK(x) if (!(x)) { std::printf("00c107d0 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    static void* room[2]; static void* other[1]; room[1] = room; new (room) CValidateHashedItems; void* own = room[0];
++    CHECK(own != 0 && sizeof(CValidateHashedItems) == 4);
++    reinterpret_cast<CValidateHashedItems*>(room)->CValidateHashedItems::~CValidateHashedItems();
++    CHECK(room[0] != own && room[0] != 0 && room[1] == room && g_frees == 0 && g_visits == 0);
++    new (other) CValidateKeyedItems; reinterpret_cast<CValidateKeyedItems*>(other)->~CValidateKeyedItems();
++    CHECK(other[0] == room[0]);                             // the table of CItemVisitor
++    std::printf("PASS_00c107d0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CClickable_OnRightUnclicked_00c102b0_test.cpp b/rebuild/tests/00/c1/CClickable_OnRightUnclicked_00c102b0_test.cpp
+index 69e85ea3f6..ea8c31620d 100644
+--- a/rebuild/tests/00/c1/CClickable_OnRightUnclicked_00c102b0_test.cpp
++++ b/rebuild/tests/00/c1/CClickable_OnRightUnclicked_00c102b0_test.cpp
+@@ -1,10 +1,29 @@
++// Behaviour test for CItemDispatcher::ValidateAllItems (0x00C102B0); runs the row's own code: slot 10 of the dispatcher's own list gets the
++// one visitor, slot 10 of the index at +0x10 the other, and nothing else is called.
++#include "../src/compiled/00/c1/CClickable_OnRightUnclicked_00c102b0.cpp"      // the row's own code
+ #include <cstdio>
+-static int g_a = 0, g_b = 0; struct VA { virtual void v() {} VA() {} ~VA() {} }; struct VB { virtual void v() {} VB() {} ~VB() {} }; struct Tg { virtual void a() {} virtual void b() {} virtual void c() {} virtual void d() {} virtual void e() {} virtual void f() {} virtual void g() {} virtual void h() {} virtual void i() {} virtual void j() {} virtual void V(VB*) { ++g_b; } }; struct X { virtual void a() {} virtual void b() {} virtual void c() {} virtual void d() {} virtual void e() {} virtual void f() {} virtual void g() {} virtual void h() {} virtual void i() {} virtual void j() {} virtual void V(VA*) { ++g_a; } unsigned char p[0xc]; Tg t; void F() { VA va; V(&va); VB vb; t.V(&vb); } };
+-static bool Check() { X x; x.F(); return g_a == 1 && g_b == 1; }
+-
++#include <new>
++static void* g_freed; static int g_frees, g_visits;
++void __cdecl operator delete(void* p) { ++g_frees; g_freed = p; }
++void CValidateKeyedItems::Visit(CListItem*) { ++g_visits; }
++void CValidateHashedItems::Visit(CListItem*) { g_visits += 100; }
++#define CHECK(x) if (!(x)) { std::printf("00c102b0 FAIL: %s\n", #x); return 1; }
++static int g_others, g_calls; static void* g_list[4]; static void* g_visitor[4]; static void* g_table[4]; static int g_seen[4];
++struct SList {                                              // a class table of its own: only slot 10 may be called; it visits one item
++    virtual void Slot0() { ++g_others; } virtual void Slot1() { ++g_others; } virtual void Slot2() { ++g_others; } virtual void Slot3() { ++g_others; } virtual void Slot4() { ++g_others; }
++    virtual void Slot5() { ++g_others; } virtual void Slot6() { ++g_others; } virtual void Slot7() { ++g_others; } virtual void Slot8() { ++g_others; } virtual void Slot9() { ++g_others; }
++    virtual void Slot10(CItemVisitor* visitor) { g_list[g_calls] = this; g_visitor[g_calls] = visitor; g_table[g_calls] = *reinterpret_cast<void**>(visitor); visitor->Visit(0); g_seen[g_calls++] = g_visits; }
++    virtual void Slot11() { ++g_others; }
++    long rest[3];
++};
+ int main()
+ {
+-    if (!Check()) { std::printf("00c102b0_TEST FAIL\n"); return 1; }
++    static SList lists[2]; CHECK(sizeof(SList) == 0x10 && sizeof(CItemDispatcher) == 0x20);
++    reinterpret_cast<CItemDispatcher*>(lists)->ValidateAllItems();
++    CHECK(g_calls == 2 && g_others == 0);
++    CHECK(g_list[0] == &lists[0] && g_list[1] == &lists[1]);              // the dispatcher itself, then the index at +0x10
++    CHECK(g_seen[0] == 1 && g_seen[1] == 101 && g_table[0] != g_table[1]); // the visitor of keyed items first, then the one of hashed items
++    CHECK(g_visitor[0] != g_visitor[1] && g_frees == 0);
+     std::printf("00c102b0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c107e0_test.cpp b/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c107e0_test.cpp
+index 4dab37f45a..468c51bb97 100644
+--- a/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c107e0_test.cpp
++++ b/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c107e0_test.cpp
+@@ -1,55 +1,20 @@
++// Behaviour test for the scalar deleting destructor of CValidateKeyedItems (0x00C107E0); runs the unit's own code through slot 1 of the class table: the
++// destructor runs, the object is freed only when bit 0 of the argument is set, and the object is returned.
++#include "../src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c107e0.cpp"      // the row's own code
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c107a0(CLandscapeBackgroundPatch* self)
+-{
+-    g_last_dtor = self;
+-    self->destroyed = 1;
+-}
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c107a0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+-
++#include <new>
++static void* g_freed; static int g_frees, g_visits;
++void __cdecl operator delete(void* p) { ++g_frees; g_freed = p; }
++void CValidateKeyedItems::Visit(CListItem*) { ++g_visits; }
++void CValidateHashedItems::Visit(CListItem*) { g_visits += 100; }
++#define CHECK(x) if (!(x)) { std::printf("00c107e0 FAIL: %s\n", #x); return 1; }
++typedef void* (__fastcall *SDeletingDestructor)(void* self, int, unsigned int flags);
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    static void* room[1]; new (room) CValidateKeyedItems; void* own = room[0]; SDeletingDestructor d = static_cast<SDeletingDestructor*>(own)[1];
++    CHECK(d(room, 0, 2) == room && room[0] != own && g_frees == 0);
++    new (room) CValidateKeyedItems; CHECK(room[0] == own);
++    CHECK(d(room, 0, 3) == room && room[0] != own && g_frees == 1 && g_freed == room && g_visits == 0);
+     std::printf("CLandscapeBackgroundPatch_00c107e0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10800_test.cpp b/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10800_test.cpp
+index 2afa311cb3..7aca692242 100644
+--- a/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10800_test.cpp
++++ b/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10800_test.cpp
+@@ -1,55 +1,20 @@
++// Behaviour test for the scalar deleting destructor of CValidateHashedItems (0x00C10800); runs the unit's own code through slot 1 of the class table: the
++// destructor runs, the object is freed only when bit 0 of the argument is set, and the object is returned.
++#include "../src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c10800.cpp"      // the row's own code
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c107d0(CLandscapeBackgroundPatch* self)
+-{
+-    g_last_dtor = self;
+-    self->destroyed = 1;
+-}
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c107d0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+-
++#include <new>
++static void* g_freed; static int g_frees, g_visits;
++void __cdecl operator delete(void* p) { ++g_frees; g_freed = p; }
++void CValidateKeyedItems::Visit(CListItem*) { ++g_visits; }
++void CValidateHashedItems::Visit(CListItem*) { g_visits += 100; }
++#define CHECK(x) if (!(x)) { std::printf("00c10800 FAIL: %s\n", #x); return 1; }
++typedef void* (__fastcall *SDeletingDestructor)(void* self, int, unsigned int flags);
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    static void* room[1]; new (room) CValidateHashedItems; void* own = room[0]; SDeletingDestructor d = static_cast<SDeletingDestructor*>(own)[1];
++    CHECK(d(room, 0, 2) == room && room[0] != own && g_frees == 0);
++    new (room) CValidateHashedItems; CHECK(room[0] == own);
++    CHECK(d(room, 0, 3) == room && room[0] != own && g_frees == 1 && g_freed == room && g_visits == 0);
+     std::printf("CLandscapeBackgroundPatch_00c10800_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/global_CallSlot300c10790_00c10790_test.cpp b/rebuild/tests/00/c1/global_CallSlot300c10790_00c10790_test.cpp
+index af3e8d416d..1f378da7dd 100644
+--- a/rebuild/tests/00/c1/global_CallSlot300c10790_00c10790_test.cpp
++++ b/rebuild/tests/00/c1/global_CallSlot300c10790_00c10790_test.cpp
+@@ -1,10 +1,18 @@
++// Behaviour test for CValidateKeyedItems::Visit (0x00C10790); runs the row's own code: slot 3 of the item is called once, on the item, and no other slot.
++#include "../src/compiled/00/c1/global_CallSlot300c10790_00c10790.cpp"      // the row's own code
+ #include <cstdio>
+-static int g_n = 0; struct I { virtual void M() = 0; }; struct J : I { void M() { ++g_n; } };
+-static void __stdcall F(I* object) { object->M(); }
++static int g_others, g_validated; static void* g_self;
++struct SItem {                                              // a class table of its own
++    virtual void Slot0() { ++g_others; } virtual void Slot1() { ++g_others; } virtual void Slot2() { ++g_others; }
++    virtual void Slot3() { ++g_validated; g_self = this; }
++    virtual void Slot4() { ++g_others; } virtual void Slot5() { ++g_others; } virtual void Slot6() { ++g_others; } virtual void Slot7() { ++g_others; } virtual void Slot8() { ++g_others; }
++};
++#define CHECK(x) if (!(x)) { std::printf("00c10790 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    J j; F(&j); if (g_n != 1) { std::printf("00c10790_TEST FAIL\n"); return 1; }
+-
++    SItem first, second; CValidateKeyedItems visitor;
++    visitor.Visit(reinterpret_cast<CListItem*>(&first)); CHECK(g_validated == 1 && g_self == &first);
++    static_cast<CItemVisitor&>(visitor).Visit(reinterpret_cast<CListItem*>(&second)); CHECK(g_validated == 2 && g_self == &second && g_others == 0);
+     std::printf("00c10790_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/global_CallSlot300c107c0_00c107c0_test.cpp b/rebuild/tests/00/c1/global_CallSlot300c107c0_00c107c0_test.cpp
+index d11a4e6fdd..bd9c5cfc76 100644
+--- a/rebuild/tests/00/c1/global_CallSlot300c107c0_00c107c0_test.cpp
++++ b/rebuild/tests/00/c1/global_CallSlot300c107c0_00c107c0_test.cpp
+@@ -1,10 +1,18 @@
++// Behaviour test for CValidateHashedItems::Visit (0x00C107C0); runs the row's own code: slot 3 of the item is called once, on the item, and no other slot.
++#include "../src/compiled/00/c1/global_CallSlot300c107c0_00c107c0.cpp"      // the row's own code
+ #include <cstdio>
+-static int g_n = 0; struct I { virtual void M() = 0; }; struct J : I { void M() { ++g_n; } };
+-static void __stdcall F(I* object) { object->M(); }
++static int g_others, g_validated; static void* g_self;
++struct SItem {                                              // a class table of its own
++    virtual void Slot0() { ++g_others; } virtual void Slot1() { ++g_others; } virtual void Slot2() { ++g_others; }
++    virtual void Slot3() { ++g_validated; g_self = this; }
++    virtual void Slot4() { ++g_others; } virtual void Slot5() { ++g_others; } virtual void Slot6() { ++g_others; } virtual void Slot7() { ++g_others; } virtual void Slot8() { ++g_others; }
++};
++#define CHECK(x) if (!(x)) { std::printf("00c107c0 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    J j; F(&j); if (g_n != 1) { std::printf("00c107c0_TEST FAIL\n"); return 1; }
+-
++    SItem first, second; CValidateHashedItems visitor;
++    visitor.Visit(reinterpret_cast<CListItem*>(&first)); CHECK(g_validated == 1 && g_self == &first);
++    static_cast<CItemVisitor&>(visitor).Visit(reinterpret_cast<CListItem*>(&second)); CHECK(g_validated == 2 && g_self == &second && g_others == 0);
+     std::printf("00c107c0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/01/21/global_Unwind01211343_01211343_test.cpp b/rebuild/tests/01/21/global_Unwind01211343_01211343_test.cpp
+index ca2cc6efad..55822d893c 100644
+--- a/rebuild/tests/01/21/global_Unwind01211343_01211343_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind01211343_01211343_test.cpp
+@@ -1,10 +1,29 @@
++// Behaviour test for the parent of the unwind funclet 0x01211343; runs the row's own code: slot 10 of the dispatcher's own list gets the
++// one visitor, slot 10 of the index at +0x10 the other, and nothing else is called.
++#include "../src/compiled/01/21/global_Unwind01211343_01211343.cpp"      // the row's own code
+ #include <cstdio>
+-static int g_a = 0, g_b = 0; struct VA { virtual void v() {} VA() {} ~VA() {} }; struct VB { virtual void v() {} VB() {} ~VB() {} }; struct Tg { virtual void a() {} virtual void b() {} virtual void c() {} virtual void d() {} virtual void e() {} virtual void f() {} virtual void g() {} virtual void h() {} virtual void i() {} virtual void j() {} virtual void V(VB*) { ++g_b; } }; struct X { virtual void a() {} virtual void b() {} virtual void c() {} virtual void d() {} virtual void e() {} virtual void f() {} virtual void g() {} virtual void h() {} virtual void i() {} virtual void j() {} virtual void V(VA*) { ++g_a; } unsigned char p[0xc]; Tg t; void F() { VA va; V(&va); VB vb; t.V(&vb); } };
+-static bool Check() { X x; x.F(); return g_a == 1 && g_b == 1; }
+-
++#include <new>
++static void* g_freed; static int g_frees, g_visits;
++void __cdecl operator delete(void* p) { ++g_frees; g_freed = p; }
++void CValidateKeyedItems::Visit(CListItem*) { ++g_visits; }
++void CValidateHashedItems::Visit(CListItem*) { g_visits += 100; }
++#define CHECK(x) if (!(x)) { std::printf("01211343 FAIL: %s\n", #x); return 1; }
++static int g_others, g_calls; static void* g_list[4]; static void* g_visitor[4]; static void* g_table[4]; static int g_seen[4];
++struct SList {                                              // a class table of its own: only slot 10 may be called; it visits one item
++    virtual void Slot0() { ++g_others; } virtual void Slot1() { ++g_others; } virtual void Slot2() { ++g_others; } virtual void Slot3() { ++g_others; } virtual void Slot4() { ++g_others; }
++    virtual void Slot5() { ++g_others; } virtual void Slot6() { ++g_others; } virtual void Slot7() { ++g_others; } virtual void Slot8() { ++g_others; } virtual void Slot9() { ++g_others; }
++    virtual void Slot10(CItemVisitor* visitor) { g_list[g_calls] = this; g_visitor[g_calls] = visitor; g_table[g_calls] = *reinterpret_cast<void**>(visitor); visitor->Visit(0); g_seen[g_calls++] = g_visits; }
++    virtual void Slot11() { ++g_others; }
++    long rest[3];
++};
+ int main()
+ {
+-    if (!Check()) { std::printf("00c102b0_TEST FAIL\n"); return 1; }
++    static SList lists[2]; CHECK(sizeof(SList) == 0x10 && sizeof(CItemDispatcher) == 0x20);
++    reinterpret_cast<CItemDispatcher*>(lists)->ValidateAllItems();
++    CHECK(g_calls == 2 && g_others == 0);
++    CHECK(g_list[0] == &lists[0] && g_list[1] == &lists[1]);              // the dispatcher itself, then the index at +0x10
++    CHECK(g_seen[0] == 1 && g_seen[1] == 101 && g_table[0] != g_table[1]); // the visitor of keyed items first, then the one of hashed items
++    CHECK(g_visitor[0] != g_visitor[1] && g_frees == 0);
+     std::printf("01211343_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/01/21/global_Unwind0121134b_0121134b_test.cpp b/rebuild/tests/01/21/global_Unwind0121134b_0121134b_test.cpp
+index 57bef2fa54..60bdafbc5e 100644
+--- a/rebuild/tests/01/21/global_Unwind0121134b_0121134b_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind0121134b_0121134b_test.cpp
+@@ -1,10 +1,29 @@
++// Behaviour test for the parent of the unwind funclet 0x0121134B; runs the row's own code: slot 10 of the dispatcher's own list gets the
++// one visitor, slot 10 of the index at +0x10 the other, and nothing else is called.
++#include "../src/compiled/01/21/global_Unwind0121134b_0121134b.cpp"      // the row's own code
+ #include <cstdio>
+-static int g_a = 0, g_b = 0; struct VA { virtual void v() {} VA() {} ~VA() {} }; struct VB { virtual void v() {} VB() {} ~VB() {} }; struct Tg { virtual void a() {} virtual void b() {} virtual void c() {} virtual void d() {} virtual void e() {} virtual void f() {} virtual void g() {} virtual void h() {} virtual void i() {} virtual void j() {} virtual void V(VB*) { ++g_b; } }; struct X { virtual void a() {} virtual void b() {} virtual void c() {} virtual void d() {} virtual void e() {} virtual void f() {} virtual void g() {} virtual void h() {} virtual void i() {} virtual void j() {} virtual void V(VA*) { ++g_a; } unsigned char p[0xc]; Tg t; void F() { VA va; V(&va); VB vb; t.V(&vb); } };
+-static bool Check() { X x; x.F(); return g_a == 1 && g_b == 1; }
+-
++#include <new>
++static void* g_freed; static int g_frees, g_visits;
++void __cdecl operator delete(void* p) { ++g_frees; g_freed = p; }
++void CValidateKeyedItems::Visit(CListItem*) { ++g_visits; }
++void CValidateHashedItems::Visit(CListItem*) { g_visits += 100; }
++#define CHECK(x) if (!(x)) { std::printf("0121134b FAIL: %s\n", #x); return 1; }
++static int g_others, g_calls; static void* g_list[4]; static void* g_visitor[4]; static void* g_table[4]; static int g_seen[4];
++struct SList {                                              // a class table of its own: only slot 10 may be called; it visits one item
++    virtual void Slot0() { ++g_others; } virtual void Slot1() { ++g_others; } virtual void Slot2() { ++g_others; } virtual void Slot3() { ++g_others; } virtual void Slot4() { ++g_others; }
++    virtual void Slot5() { ++g_others; } virtual void Slot6() { ++g_others; } virtual void Slot7() { ++g_others; } virtual void Slot8() { ++g_others; } virtual void Slot9() { ++g_others; }
++    virtual void Slot10(CItemVisitor* visitor) { g_list[g_calls] = this; g_visitor[g_calls] = visitor; g_table[g_calls] = *reinterpret_cast<void**>(visitor); visitor->Visit(0); g_seen[g_calls++] = g_visits; }
++    virtual void Slot11() { ++g_others; }
++    long rest[3];
++};
+ int main()
+ {
+-    if (!Check()) { std::printf("00c102b0_TEST FAIL\n"); return 1; }
++    static SList lists[2]; CHECK(sizeof(SList) == 0x10 && sizeof(CItemDispatcher) == 0x20);
++    reinterpret_cast<CItemDispatcher*>(lists)->ValidateAllItems();
++    CHECK(g_calls == 2 && g_others == 0);
++    CHECK(g_list[0] == &lists[0] && g_list[1] == &lists[1]);              // the dispatcher itself, then the index at +0x10
++    CHECK(g_seen[0] == 1 && g_seen[1] == 101 && g_table[0] != g_table[1]); // the visitor of keyed items first, then the one of hashed items
++    CHECK(g_visitor[0] != g_visitor[1] && g_frees == 0);
+     std::printf("0121134b_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
