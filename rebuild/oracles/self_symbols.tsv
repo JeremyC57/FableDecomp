@@ -24680,7 +24680,7 @@ address	symbol	status	leaf_given
 00cfde40	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_AwakeningTheOracleScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_AwakeningTheOracleScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00cfdfa0	??_G?$CActiveEntityScript@VCQ_AwakeningTheOracleScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCQ_AwakeningTheOracleScript@NScript@@@@UAEPAXI@Z
 00cfee30	?RemoveCursedTablets@COracleTablet@@QAEXXZ	RELOCATION_MATCH	RemoveCursedTablets
-00d00050	?Main@CNecropolisGate@@QAEXXZ	RELOCATION_MATCH	Main
+00d00050	?Main@CNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ
 00d005c0	??_GCQ_AwakeningTheOracleScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCQ_AwakeningTheOracleScript@NScript@@UAEPAXI@Z
 00d005e0	??1CQ_AwakeningTheOracleScript@NScript@@UAE@XZ	RELOCATION_MATCH	??1CQ_AwakeningTheOracleScript
 00d006d0	?Init@CQ_BanditCampScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Init@CQ_BanditCampScript@NScript@@UAEXXZ
@@ -24854,7 +24854,7 @@ address	symbol	status	leaf_given
 00d8f5b0	?ClearFlag_00d8f5b0@CClass_00d8f5b0@@UAEXXZ	MATCH	OnPredicateFail
 00d8f6a0	?ClearFlag_00d8f6a0@CClass_00d8f6a0@@UAEXXZ	MATCH	OnPredicateFail
 00d8f6d0	?Main@CHobbeLarder@@QAEXXZ	RELOCATION_MATCH	?Main@CHobbeLarder@@
-00d8fa30	?Main@CHobbeLeader@@QAEXXZ	RELOCATION_MATCH	Main
+00d8fa30	?Main@CHobbeLeader@CQ_HobbeCaveScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CHobbeLeader@CQ_HobbeCaveScript@NScript@@EAEXXZ
 00d90550	??4CCounter@@QAEAAV0@M@Z	RELOCATION_MATCH	??4CCounter
 00d90670	??OCCounter@@QBE_NM@Z	RELOCATION_MATCH	??OCCounter@@QBE_NM@Z
 00d907b0	?Main@CJamesCommentMarker@@QAEXXZ	RELOCATION_MATCH	?Main@CJamesCommentMarker@@
@@ -25253,7 +25253,7 @@ address	symbol	status	leaf_given
 00e9e0e0	??_G?$CActiveEntityScript@VCV_IntroductionToTrophiesScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_IntroductionToTrophiesScript@NScript@@@@UAEPAXI@Z
 00e9fcd0	?Main@CV_KnotholeGladeGatesScript@NScript@@UAEXXZ	RELOCATION_MATCH	Main
 00ea0ab0	?Query__00ea0ab0@CNamedQuery_00ea0ab0@@QAEXXZ	RELOCATION_MATCH	OnPredicateFail
-00ea0b10	?Main@CKGG_SurpriseBalverine@@QAEXXZ	RELOCATION_MATCH	Main
+00ea0b10	?Main@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ
 00ea0f00	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_KnotholeGladeGatesScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_KnotholeGladeGatesScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00ea1060	??_G?$CActiveEntityScript@VCV_KnotholeGladeGatesScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_KnotholeGladeGatesScript@NScript@@@@UAEPAXI@Z
 00ea1090	?DoMission@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ	RELOCATION_MATCH	DoMission
@@ -33293,3 +33293,6 @@ address	symbol	status	leaf_given
 00cd367c	?insert@?$map@VCCharString@@W4EScriptActiveStatus@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@2@@2@U32@ABU?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@2@@Z	RELOCATION_MATCH	?insert@?$map@VCCharString@@W4EScriptActiveStatus@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@2@@2@U32@ABU?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@2@@Z
 004dce88	??_GCTCSoundAtmosphereVillage@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCSoundAtmosphereVillage@@UAEPAXI@Z
 00918150	??1CAIStateGroup_Gaze@@UAE@XZ	RELOCATION_MATCH	??1CAIStateGroup_Gaze@@UAE@XZ
+00daabd0	??_GCQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+00e5d110	??_GCV_BeggarAndChildScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCV_BeggarAndChildScript@NScript@@UAEPAXI@Z
+00e9fba0	??_GCV_IntroductionToTrophiesScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCV_IntroductionToTrophiesScript@NScript@@UAEPAXI@Z

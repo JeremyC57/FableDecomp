@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00daab70.obj : error LNK2005: "public: __thiscall NScript::CQ_MinionClifftopChaseScript::CQ_MinionClifftopChaseScript(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (??0CQ_MinionClifftopChaseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) already defined in 00da30b0.obj
+00e5d0b0.obj : error LNK2005: "public: __thiscall NScript::CV_BeggarAndChildScript::CV_BeggarAndChildScript(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (??0CV_BeggarAndChildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) already defined in 00e57bb0.obj
+00e9fb40.obj : error LNK2005: "public: __thiscall NScript::CV_IntroductionToTrophiesScript::CV_IntroductionToTrophiesScript(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (??0CV_IntroductionToTrophiesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) already defined in 00e9c360.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_b_B_CTIMER_1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

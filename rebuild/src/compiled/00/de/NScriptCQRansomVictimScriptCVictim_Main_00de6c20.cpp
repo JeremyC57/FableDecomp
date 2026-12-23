@@ -8,6 +8,7 @@
 //   CVictim::Alloc 0x00DE1A50 stores.
 // SuspendableProcess: declared, not defined, here (rule 4 / R4b): the CSpawnedFunc1<..> vtable this Main stores (retail 0x012DD860) names
 //   slot 4 out of line, home 0x00DE8300, so this unit emits no differing copy of it.
+// Model (2026-12-23, kit B_CTIMER_1): the constructor and the destructor of engine/CTimer.h are `inline`, as in the units of the homes 0x00CD4450 and 0x00CD4470 (was a strong definition here); same bytes.
 #define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
 #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
@@ -60,8 +61,8 @@ template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointe
 // No auto_inline(off) bracket here (LF15_RANSOMGCOPY_1): with one, this unit's ??_G?$CSpawnedFunc1<CQ_RansomVictimScript,CScriptThing> copy
 //   called an out-of-line implicit ~CSpawnedFunc1 (30 bytes, no retail home); without it the copy expands that dtor and is
 //   identical to its home 0x00DE8340 (40 bytes), and Main's bytes and the two CTimer calls are unchanged.
-CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) {}
-CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) {}
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
 FABLE_FORCEINLINE long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
 

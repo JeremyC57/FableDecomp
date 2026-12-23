@@ -4,6 +4,7 @@
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Identity: own registration00cd8d97 literalV_IntroductionToTrophies -> Alloc00e9fb40/ctor00e9c360 stores012ed558. Original PDB names/fields/signatures. Actual CTimer::TimerIndex long and constructorRegisterTimer slot87, real game-interface RTTI chain.
 // Layout: typed original script base64 and level base72; own PCsize108; timers OpinionTimer/OutsideTavernTimer. Shared headers aliased for true inheritance; global game-interface receiver is an API-only projection, no complete instance size claimed. BriarRoseOpinion is nested as original mangled PDB type proves.
+// Model (2026-12-23, kit B_CTIMER_1): FABLE_RETAIL_CLEVELSCRIPTBASE is defined before engine/CLevelScriptBase.h, so this unit's copy of the deleting destructor 0x00E9FBA0 calls ~CScriptBase 0x00CBD510 like its home (it called ~CLevelScriptBase<..>); same bytes.
 #define CGameScriptInterface CGameScriptInterface_HeaderLayout
 #include "engine/CGameScriptInterface.h"
 #undef CGameScriptInterface
@@ -35,6 +36,7 @@ namespace NScript{class CRuntimeScriptedEntityPersist{public:class CPersistInfo;
 // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE   // retail's implicit ~CLevelScriptBase<T>: the deleting destructor calls ~CScriptBase 0x00CBD510
 #include "engine/CLevelScriptBase.h"
 class CGameScriptInterfaceBase;class CScriptDataBase;
 

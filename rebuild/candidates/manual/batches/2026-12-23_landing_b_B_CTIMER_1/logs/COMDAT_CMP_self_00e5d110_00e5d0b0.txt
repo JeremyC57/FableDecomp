@@ -1,0 +1,10 @@
+selection	2	2	same
+size	48	48	same
+value	0	0	same
+bytes	363dfcf504b649009505e9cb13d0a67eb8c4e229	363dfcf504b649009505e9cb13d0a67eb8c4e229	same
+relocs	4	4	same
+  reloc	+7	type 20	??1CTimer@@QAE@XZ
+  reloc	+f	type 20	??1CTimer@@QAE@XZ
+  reloc	+16	type 20	??1CScriptBase@@UAE@XZ
+  reloc	+23	type 20	??3@YAXPAX@Z
+IDENTICAL

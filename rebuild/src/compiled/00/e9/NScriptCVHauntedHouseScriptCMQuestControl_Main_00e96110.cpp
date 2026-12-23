@@ -2,6 +2,7 @@
 // Inline-budget: inline_depth(0) at external-loop exits and final implicit CTimer destruction; fitted retail split, original construct unproven.
 // Leaf: ?Main@CM_QuestControl@CV_HauntedHouseScript@NScript@@EAEXXZ
 // Flags:
+// Model (2026-12-23, kit B_CTIMER_1): the timer goes through the one global interface pointer pDSTGame, a CGameScriptInterfaceBase*, so its constructor and destructor equal their homes 0x00CD4450 and 0x00CD4470 (was the stand-in g_pGameScriptInterface).
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -38,12 +39,12 @@
 #include "engine/TRetVoid.h"
 #include "stlport/fable_map.h"
 #include "stlport/fable_containers.h"
-extern CGameScriptInterface* g_pGameScriptInterface;
+extern CGameScriptInterfaceBase* pDSTGame;
 extern CDefPointer<const CScriptDef> pGlobalScriptDef;
-inline CTimer::CTimer() { TimerIndex = g_pGameScriptInterface->RegisterTimer(); }
-inline CTimer::~CTimer() { g_pGameScriptInterface->DeregisterTimer(TimerIndex); }
-inline CTimer& CTimer::operator=(long time) { g_pGameScriptInterface->SetTimer(TimerIndex,time); return *this; }
-inline long CTimer::GetTime() const { return g_pGameScriptInterface->GetTimer(TimerIndex); }
+inline CTimer::CTimer() { TimerIndex = pDSTGame->RegisterTimer(); }
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+inline CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex,time); return *this; }
+inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
 inline bool CTimer::operator==(long time) const { return GetTime()==time; }
 inline CScriptThing::~CScriptThing() { }
 void FABLE_FASTCALL RunCutsceneMacro(const CCharString&,std::map<CCharString,CScriptGameResourceObjectScriptedThingBase>&,std::map<CCharString,bool>*,std::map<CCharString,CCharString>*,bool,bool);

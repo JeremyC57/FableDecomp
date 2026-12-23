@@ -1,0 +1,7 @@
+selection	2	2	same
+size	23	23	same
+value	0	0	same
+bytes	030598cdeebba30366d26f072bbac178a56d3422	030598cdeebba30366d26f072bbac178a56d3422	same
+relocs	1	1	same
+  reloc	+5	type 6	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+IDENTICAL

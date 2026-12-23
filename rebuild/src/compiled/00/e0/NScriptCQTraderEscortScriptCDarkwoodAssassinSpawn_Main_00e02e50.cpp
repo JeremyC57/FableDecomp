@@ -20,6 +20,7 @@
 //   the TOP (a bottom-of-loop check plus a guard before the loop swaps the vtable registers in the target pick).
 // Naming wave 35: identity reg 00e00f91 "DarkwoodAssassinSpawn" in 00e00db0; Alloc 00e02d70; vtable 012df594 slot 1; PDB ?Main@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CDarkwoodAssassinSpawn::Main (wave3/labels_alloc.tsv); PDB ?Main@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CDarkwoodAssassinSpawn@@UAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
+// Model (2026-12-23, kit B_CTIMER_1): the destructor of engine/CTimer.h is `inline`, as in the units of the homes 0x00CD4450 and 0x00CD4470 (was a strong definition here); same bytes.
 extern "C" int __cdecl rand();                           // 0x00BFEB16
 #include "engine/C3DVector.h"
 #define FABLE_RETAIL_CCHARSTRING
@@ -50,7 +51,7 @@ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameS
 //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
 #include "engine/CTimer.h"
 inline CTimer::CTimer() { TimerIndex = pDSTGame->RegisterTimer(); }
- CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 inline CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
 inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
 // agentNF60: the local CScriptDef model named these members descriptively; engine/CScriptDef.h (Ego_r / FableWin names at the

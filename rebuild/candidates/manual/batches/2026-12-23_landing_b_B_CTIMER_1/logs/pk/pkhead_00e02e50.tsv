@@ -1,0 +1,17 @@
+# leaf ?Main@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@EAEXXZ  source_a=yes  
+EQ	EQ	00cd4450	b,c	pickany	23	23	n	n	??0CTimer@@QAE@XZ
+EQ	EQ	00cd4470	a,b,c	strong	20	20	y	y	??1CTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??4CTimer@@QAEAAV0@J@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetTime@CTimer@@QBEJXZ
+NEQ	NEQ	00415dd0	b,c	pickany	17	25	n	n	??BCDefString@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00e799f0	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+EQ	EQ	00cddb40	b	pickany	31	31	n	y	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00e241b0	b,c	pickany	25	84	n	n	??1CIsThingAlive@NScript@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QBEPBVCDefString@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+EQ	EQ	00cdf160	b	pickany	45	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QBEABVCDefString@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ

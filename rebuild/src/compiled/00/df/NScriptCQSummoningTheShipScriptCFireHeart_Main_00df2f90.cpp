@@ -14,6 +14,7 @@
 //   bools at +0x50/+0x51/+0x52 = PDB - 0x14), PMasterData +0x18.
 // Naming wave 35: identity reg 00df157b "FireHeart" in 00df13a0; Alloc 00df2e90; vtable 012de2f0 slot 1; PDB ?Main@CFireHeart@CQ_SummoningTheShipScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CFireHeart::Main (wave3/labels_alloc.tsv); PDB ?Main@CFireHeart@CQ_SummoningTheShipScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CFireHeart@@QAEXXZ`; this source now defines the PDB member (outer stand-in CQ_SummoningTheShipScript moved into NScript); same bytes.
+// Model (2026-12-23, kit B_CTIMER_1): the destructor of engine/CTimer.h is `inline`, as in the units of the homes 0x00CD4450 and 0x00CD4470 (was a strong definition here); same bytes.
 #include "fable_compiler.h"
 enum EHeroAbility { HERO_ABILITY_NONE };
 class CCharString { public:
@@ -55,7 +56,7 @@ inline CTimer::CTimer() { TimerIndex = pDSTGame->RegisterTimer(); }
 inline CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
 inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
 #pragma auto_inline(off)
-CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 #pragma auto_inline(on)
 namespace NScript {
 class CQ_SummoningTheShipScript {

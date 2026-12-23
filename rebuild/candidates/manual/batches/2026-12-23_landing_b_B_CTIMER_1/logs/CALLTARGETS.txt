@@ -1,0 +1,8 @@
+stand-in 00d51520 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00d9f6c0 -> 00d9fd80 ?PhaseMe@CFadeinSummoner@CQ_MinionCampScript@NScript@@QAEXXZ | home self ?PhaseMe@CFadeinSummoner@@QAEXXZ
+stand-in 00e02e50 -> 00f35b10 ?SetPredicate@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@QA | home self ?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+stand-in 00e7c8e0 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e7c8e0 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e7c8e0 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00e96110 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+CALLTARGETS B_CTIMER_1: 2185 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

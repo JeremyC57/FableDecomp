@@ -6,6 +6,7 @@
 // Identity (proven, two sources): Ego_r.pdb / FableWin.pdb name sets hold ?Main@CFisherman@CV_FishermanScript@NScript@@EAEXXZ; the
 //   address has one .rdata reference, slot 1 of the entity vtable 0x012EA0B4 that the landed CFisherman::Alloc 0x00E7B7B0 stores
 //   (reference 0x00E7B7E5).
+// Model (2026-12-23, kit B_CTIMER_1): the constructor and the destructor of engine/CTimer.h are `inline`, as in the units of the homes 0x00CD4450 and 0x00CD4470 (was a strong definition here); same bytes.
 #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
 #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
@@ -66,8 +67,8 @@ inline const C3DVector& CScriptThing::GetPos() const { if (PImp.IsNull()) return
 #ifdef _MSC_VER
 #pragma auto_inline(off)
 #endif
-CTimer::CTimer() { TimerIndex=pDSTGame->RegisterTimer(); }
-CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+inline CTimer::CTimer() { TimerIndex=pDSTGame->RegisterTimer(); }
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 #ifdef _MSC_VER
 #pragma auto_inline(on)
 #endif

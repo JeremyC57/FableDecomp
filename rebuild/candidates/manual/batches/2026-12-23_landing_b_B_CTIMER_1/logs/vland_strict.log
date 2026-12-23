@@ -1,0 +1,29 @@
+addr       parity           behav  name
+00d51520   RELOCATION_MATCH PASS   Main
+00de6c20   RELOCATION_MATCH PASS   Main
+00e10e60   RELOCATION_MATCH PASS   Main
+00e96110   RELOCATION_MATCH PASS   Main
+
+WINS: 4
+  00d51520 RELOCATION_MATCH NScript::CQ_GuildTrainingPreMeleeScript::?Main@CQ_GuildTrainingPreMeleeScript@NScript@@UAEXXZ
+  00de6c20 RELOCATION_MATCH NScript::CQ_RansomVictimScript::CVictim::?Main@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ
+  00e10e60 RELOCATION_MATCH NScript::CQ_WaspBossScript::CWaspChaseWoman::?Main@CWaspChaseWoman@CQ_WaspBossScript@NScript@@EAEXXZ
+  00e96110 RELOCATION_MATCH NScript::CV_HauntedHouseScript::CM_QuestControl::?Main@CM_QuestControl@CV_HauntedHouseScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d56790   RELOCATION_MATCH PASS   Main
+00deb280   RELOCATION_MATCH PASS   Main
+00e11670   RELOCATION_MATCH PASS   Main
+
+WINS: 3
+  00d56790 RELOCATION_MATCH NScript::CQ_GuildTrainingMeleeScript::CMeleeOpponent::?Main@CMeleeOpponent@CQ_GuildTrainingMeleeScript@NScript@@EAEXXZ
+  00deb280 RELOCATION_MATCH NScript::CQ_RansomVictimScript::CVictimsBrotherHelper::?Main@CVictimsBrotherHelper@CQ_RansomVictimScript@NScript@@EAEXXZ
+  00e11670 RELOCATION_MATCH NScript::CQ_WaspBossScript::CWaspVictim::?Main@CWaspVictim@CQ_WaspBossScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00db5330   RELOCATION_MATCH PASS   Main
+00e0f8a0   RELOCATION_MATCH PASS   Main
+00e7c8e0   RELOCATION_MATCH PASS   Main
+
+WINS: 3
+  00db5330 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_BarrelMan::?Main@CNOVI_BarrelMan@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00e0f8a0 RELOCATION_MATCH NScript::CQ_WaspBossScript::CWaspHelper::?Main@CWaspHelper@CQ_WaspBossScript@NScript@@EAEXXZ
+  00e7c8e0 RELOCATION_MATCH NScript::CV_FishermanScript::CFisherman::?Main@CFisherman@CV_FishermanScript@NScript@@EAEXXZ

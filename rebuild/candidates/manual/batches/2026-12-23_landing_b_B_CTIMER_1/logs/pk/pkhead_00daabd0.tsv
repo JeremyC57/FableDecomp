@@ -1,0 +1,7 @@
+# leaf ??_GCQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00cd4450	b,c	pickany	23	23	n	n	??0CTimer@@QAE@XZ
+EQ	EQ	00cd4470	a,b,c	pickany	20	20	y	y	??1CTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	68	-	n	n	??0CQ_MinionClifftopChaseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

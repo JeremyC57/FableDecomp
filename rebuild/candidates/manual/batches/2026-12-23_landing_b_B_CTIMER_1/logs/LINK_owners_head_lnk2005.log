@@ -1,0 +1,30 @@
+00d08790.obj : error LNK2005: "public: __thiscall CTimer::~CTimer(void)" (??1CTimer@@QAE@XZ) already defined in 00d00050.obj
+00d51520.obj : error LNK2005: "public: __thiscall CTimer::CTimer(void)" (??0CTimer@@QAE@XZ) already defined in 00d00050.obj
+00d51520.obj : error LNK2005: "public: __thiscall CTimer::~CTimer(void)" (??1CTimer@@QAE@XZ) already defined in 00d00050.obj
+00d56790.obj : error LNK2005: "public: __thiscall CTimer::CTimer(void)" (??0CTimer@@QAE@XZ) already defined in 00d00050.obj
+00d56790.obj : error LNK2005: "public: __thiscall CTimer::~CTimer(void)" (??1CTimer@@QAE@XZ) already defined in 00d00050.obj
+00d83fa0.obj : error LNK2005: "public: __thiscall CTimer::CTimer(void)" (??0CTimer@@QAE@XZ) already defined in 00d00050.obj
+00d83fa0.obj : error LNK2005: "public: __thiscall CTimer::~CTimer(void)" (??1CTimer@@QAE@XZ) already defined in 00d00050.obj
+00d9f6c0.obj : error LNK2005: "public: __thiscall CTimer::CTimer(void)" (??0CTimer@@QAE@XZ) already defined in 00d00050.obj
+00d9f6c0.obj : error LNK2005: "public: __thiscall CTimer::~CTimer(void)" (??1CTimer@@QAE@XZ) already defined in 00d00050.obj
+00daab70.obj : error LNK2005: "public: __thiscall NScript::CQ_MinionClifftopChaseScript::CQ_MinionClifftopChaseScript(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (??0CQ_MinionClifftopChaseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) already defined in 00da30b0.obj
+00daabd0.obj : error LNK2005: "public: __thiscall NScript::CQ_MinionClifftopChaseScript::CQ_MinionClifftopChaseScript(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (??0CQ_MinionClifftopChaseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) already defined in 00da30b0.obj
+00db5330.obj : error LNK2005: "public: __thiscall CTimer::CTimer(void)" (??0CTimer@@QAE@XZ) already defined in 00d00050.obj
+00db5330.obj : error LNK2005: "public: __thiscall CTimer::~CTimer(void)" (??1CTimer@@QAE@XZ) already defined in 00d00050.obj
+00de6c20.obj : error LNK2005: "public: __thiscall CTimer::CTimer(void)" (??0CTimer@@QAE@XZ) already defined in 00d00050.obj
+00de6c20.obj : error LNK2005: "public: __thiscall CTimer::~CTimer(void)" (??1CTimer@@QAE@XZ) already defined in 00d00050.obj
+00deb280.obj : error LNK2005: "public: __thiscall CTimer::CTimer(void)" (??0CTimer@@QAE@XZ) already defined in 00d00050.obj
+00deb280.obj : error LNK2005: "public: __thiscall CTimer::~CTimer(void)" (??1CTimer@@QAE@XZ) already defined in 00d00050.obj
+00df2f90.obj : error LNK2005: "public: __thiscall CTimer::~CTimer(void)" (??1CTimer@@QAE@XZ) already defined in 00d00050.obj
+00e02e50.obj : error LNK2005: "public: __thiscall CTimer::~CTimer(void)" (??1CTimer@@QAE@XZ) already defined in 00d00050.obj
+00e0f8a0.obj : error LNK2005: "public: __thiscall CTimer::CTimer(void)" (??0CTimer@@QAE@XZ) already defined in 00d00050.obj
+00e0f8a0.obj : error LNK2005: "public: __thiscall CTimer::~CTimer(void)" (??1CTimer@@QAE@XZ) already defined in 00d00050.obj
+00e10e60.obj : error LNK2005: "public: __thiscall CTimer::CTimer(void)" (??0CTimer@@QAE@XZ) already defined in 00d00050.obj
+00e11670.obj : error LNK2005: "public: __thiscall CTimer::CTimer(void)" (??0CTimer@@QAE@XZ) already defined in 00d00050.obj
+00e11670.obj : error LNK2005: "public: __thiscall CTimer::~CTimer(void)" (??1CTimer@@QAE@XZ) already defined in 00d00050.obj
+00e5d0b0.obj : error LNK2005: "public: __thiscall NScript::CV_BeggarAndChildScript::CV_BeggarAndChildScript(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (??0CV_BeggarAndChildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) already defined in 00e57bb0.obj
+00e5d110.obj : error LNK2005: "public: __thiscall NScript::CV_BeggarAndChildScript::CV_BeggarAndChildScript(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (??0CV_BeggarAndChildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) already defined in 00e57bb0.obj
+00e7c8e0.obj : error LNK2005: "public: __thiscall CTimer::CTimer(void)" (??0CTimer@@QAE@XZ) already defined in 00d00050.obj
+00e7c8e0.obj : error LNK2005: "public: __thiscall CTimer::~CTimer(void)" (??1CTimer@@QAE@XZ) already defined in 00d00050.obj
+00e9fb40.obj : error LNK2005: "public: __thiscall NScript::CV_IntroductionToTrophiesScript::CV_IntroductionToTrophiesScript(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (??0CV_IntroductionToTrophiesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) already defined in 00e9c360.obj
+00e9fba0.obj : error LNK2005: "public: __thiscall NScript::CV_IntroductionToTrophiesScript::CV_IntroductionToTrophiesScript(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (??0CV_IntroductionToTrophiesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) already defined in 00e9c360.obj

@@ -8,6 +8,7 @@
 //   0x00DB5310, slot 2 the landed Init 0x00DB5260.
 // Layout: engine/CQ_NewOakValeIntroScript.h, opt-in FABLE_RETAIL_CQ_NEWOAKVALEINTROSCRIPT_BARRELMAN_THERESA (this chunk's overlay).
 // Original Main-local static data: need_wee_frequency (long100) and barrelman_near_distance (float10), proved by original public and typed PDB records and donor/native loads.
+// Model (2026-12-23, kit B_CTIMER_1): the constructor and the destructor of engine/CTimer.h are `inline`, as in the units of the homes 0x00CD4450 and 0x00CD4470 (was a strong definition here); same bytes.
 #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
 #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
@@ -57,8 +58,8 @@ inline const C3DVector& CScriptThing::GetPos() const { if (PImp.IsNull()) return
 #ifdef _MSC_VER
 #pragma auto_inline(off)
 #endif
-CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) {}
-CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) {}
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 #ifdef _MSC_VER
 #pragma auto_inline(on)
 #endif

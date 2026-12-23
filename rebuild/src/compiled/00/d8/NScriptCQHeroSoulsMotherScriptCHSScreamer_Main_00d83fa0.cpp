@@ -23,6 +23,7 @@
 //   destructor and inline_depth limits the earlier sites.
 // Naming wave 35: identity reg 00d83687 "HS_Screamer" in 00d835d0; Alloc 00d83e60; vtable 012d477c slot 1; PDB ?Main@CHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CHS_Screamer::Main (wave3/labels_alloc.tsv); PDB ?Main@CHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CHS_Screamer@@QAEXXZ`; this source now defines the PDB member (outer stand-in CQ_HeroSoulsMotherScript moved into NScript); same bytes.
+// Model (2026-12-23, kit B_CTIMER_1): the constructor and the destructor of engine/CTimer.h are `inline`, as in the units of the homes 0x00CD4450 and 0x00CD4470 (was a strong definition here); same bytes.
 #include "fable_compiler.h"
 namespace NScript { class CPredicateBase; }
 #define FABLE_RETAIL_CCHARSTRING
@@ -109,8 +110,8 @@ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameS
 FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
 FABLE_FORCEINLINE long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
 #pragma auto_inline(off)
-CTimer::CTimer() { TimerIndex = pDSTGame->RegisterTimer(); }
-CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+inline CTimer::CTimer() { TimerIndex = pDSTGame->RegisterTimer(); }
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 #pragma auto_inline(on)
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE

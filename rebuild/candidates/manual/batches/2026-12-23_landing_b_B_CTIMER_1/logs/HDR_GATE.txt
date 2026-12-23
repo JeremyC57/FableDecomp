@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/d0/NScriptCQAwakeningTheOracleScriptCNecropolisGate_Main_00d00050.cpp: 1 declarations added to the local model of CQ_AwakeningTheOracleScript, which has a shared header
+NOTE	rebuild/src/compiled/00/d8/NScriptCQHobbeCaveScriptCHobbeLeader_Main_00d8fa30.cpp: 1 declarations added to the local model of CQ_HobbeCaveScript, which has a shared header
+NOTE	rebuild/src/compiled/00/ea/NScriptCVKnotholeGladeGatesScriptCKGGSurpriseBalverine_Main_00ea0b10.cpp: 1 declarations added to the local model of CV_KnotholeGladeGatesScript, which has a shared header

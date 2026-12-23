@@ -8300,7 +8300,7 @@ _ImmAssociateContext@8	00cb5564	00cb5130
 ??$__make_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@U12@H@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@0PAH@Z	00cbbc00	00cbd0f0
 ??$__pop_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@H@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@00U10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@PAH@Z	00cbbad0	00cbd0f0
 ??$sort_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@0V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@Z	00cbc580	00cbd0f0
-?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A	0143e8f8	00e96110
+?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A	0143e8f8	00ed76e0
 ?AtmosMusicType@@3PAVCSymbolMap@@A	0143e900	00cbeb1a
 ?g_bSkipCutsceneWithActionButton@@3_NA	0143e8f4	00cbeb7e
 ?Append@CCharString@@QAEXDK@Z	0099f3b0	00cbf050
@@ -41715,7 +41715,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_nextSubType38@@3JA	013b8acc	00557ca0
 ?g_pConsole@@3UCCountedPointer_CConsole@@A	013caa40	00687fd0
 ?g_pEngine@@3PAVCEngine@@A	013b86a0	0095e790
-?g_pGameScriptInterface@@3PAUGameCalls@@A	0143e8f8	00d00050
+?g_pGameScriptInterface@@3PAUGameCalls@@A	0143e8f8	00d907b0
 ?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A	013d2838	006e71b0
 ?g_pfnLogSink_0143bb2c@@3P6IXPAX@ZA	0143bb2c	00c191b0
 ?g_pfnReport_0143bbd4@@3P6GXJ@ZA	0143bbd4	00c3dcd0
@@ -47516,3 +47516,6 @@ __ehhandler$?CreateProcessor@CReverbDspProcessor@@AAE_NXZ	012167db	00c74360
 ??$_M_allocate_and_copy@PBU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@?$vector@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@2@@std@@IAEPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@1@IPBU21@0@Z	004e7279	004e711e
 ?_M_clear@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@IAEXXZ	004e740f	004e72c8
 ??$_M_allocate_and_copy@PBU?$pair@KVCEntry@CSkeletalMorphs@@@std@@@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@IAEPAU?$pair@KVCEntry@CSkeletalMorphs@@@1@IPBU21@0@Z	004e741d	004e72c8
+?Main@CNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	00d00050	00d00050
+?Main@CHobbeLeader@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d8fa30	00d8fa30
+?Main@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ	00ea0b10	00ea0b10

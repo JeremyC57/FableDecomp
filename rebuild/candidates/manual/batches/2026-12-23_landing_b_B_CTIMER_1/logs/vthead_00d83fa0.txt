@@ -1,0 +1,19 @@
+00d83fa0.obj ??_7CIsThingAlive@NScript@@6B@ retail 012c32f0 slots 2 BAD notes 0
+  BOUND 012c32f0 from the landed bindings; stored by the instruction at 00cdf14b, 00cdf166, 00cdf277
+  0 BAD 00cdf120 ?v00@CPredicateBase@NScript@@UAEXXZ want ??RCIsThingAlive@NScript@@UBE_NXZ
+  1 BAD 00cdf130 ??_ECIsThingAlive@NScript@@UAEPAXI@Z want ?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ
+  RETAIL_LONGER next dword 00cdf160 is a manifest function start
+00d83fa0.obj ??_7CPredicateBase@NScript@@6B@ retail 012c2ff4 slots 1 BAD notes 0
+  BOUND 012c2ff4 from the landed bindings; stored by the instruction at 00cddb26, 00cddb48, 00cdf176
+  0 BAD 00bfea08 ?v00@CPredicateBase@NScript@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00d83fa0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 7 BAD notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+  1 BAD 004aa8b0 ?s001@CScriptThing@@UBEXXZ want ?GetName@CScriptThing@@UBEABVCCharString@@XZ
+  2 BAD 004aa8d0 ?s002@CScriptThing@@UBEXXZ want ?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ
+  3 BAD 004aa900 ?s003@CScriptThing@@UBEXXZ want ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+  4 BAD 004aa930 ?s004@CScriptThing@@UBEXXZ want ?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z
+  5 BAD 004aa940 ?s005@CScriptThing@@UBEXXZ want ?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ
+  RETAIL_LONGER next dword 004aa9a0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 78, 7 emitted (our table is short)
+GATE2 BAD

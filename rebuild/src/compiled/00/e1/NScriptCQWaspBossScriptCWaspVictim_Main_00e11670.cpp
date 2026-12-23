@@ -21,6 +21,7 @@
 //   nested declaration). The CTimer ctor and dtor are same-TU `__declspec(noinline)` bodies (GOTCHAS: VC7.1 then knows the timer does not
 //   escape and keeps TimerIndex in ebx across the scream loop, and the 0 of the object ctor in ebx); with header-only declarations
 //   ebx/ebp swap (dl=66..81). operator= is `__forceinline` (as 24 landed CTimer rows): plain inline stays a call at this site.
+// Model (2026-12-23, kit B_CTIMER_1): the constructor and the destructor of engine/CTimer.h are `inline`, as in the units of the homes 0x00CD4450 and 0x00CD4470 (was a strong definition here); same bytes.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
@@ -44,8 +45,8 @@
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
 enum EScriptEntityMoveType { };
 extern CGameScriptInterfaceBase* pDSTGame;
-__declspec(noinline) CTimer::CTimer() { TimerIndex = pDSTGame->RegisterTimer(); }
-__declspec(noinline) CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+inline CTimer::CTimer() { TimerIndex = pDSTGame->RegisterTimer(); }
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex,time); return *this; }
 inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
 inline bool CScriptThing::IsAlive() const { return !PImp.IsNull() && PImp->IsAlive(); }

@@ -1,6 +1,7 @@
 // NScript::CQ_RansomVictimScript::CVictimsBrotherHelper::Main() -- handle the brother's protection, conversation, and revenge.
 // Leaf: ?Main@CVictimsBrotherHelper@CQ_RansomVictimScript@NScript@@EAEXXZ
 // Grade: RELOCATION_MATCH(2528v2528) -- original generated for-frame and authored pause constructor expansion.
+// Model (2026-12-23, kit B_CTIMER_1): the constructor and the destructor of engine/CTimer.h are `inline`, as in the units of the homes 0x00CD4450 and 0x00CD4470 (was a strong definition here); same bytes.
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_CTOR
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
@@ -25,8 +26,8 @@ inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing):Thing(th
 #include "engine/CQ_SunnyvaleMasterData.h"
 #include "engine/fable_script_text.h"
 extern CGameScriptInterfaceBase* pDSTGame;
-CTimer::CTimer():TimerIndex(pDSTGame->RegisterTimer()) {}
-CTimer::~CTimer(){pDSTGame->DeregisterTimer(TimerIndex);}
+inline CTimer::CTimer():TimerIndex(pDSTGame->RegisterTimer()) {}
+inline CTimer::~CTimer(){pDSTGame->DeregisterTimer(TimerIndex);}
 inline CTimer& CTimer::operator=(long n){pDSTGame->SetTimer(TimerIndex,n);return *this;}
 inline long CTimer::GetTime() const{return pDSTGame->GetTimer(TimerIndex);}
 inline bool CTimer::operator==(long n) const{return GetTime()==n;}

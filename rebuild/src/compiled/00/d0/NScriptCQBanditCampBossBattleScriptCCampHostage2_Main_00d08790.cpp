@@ -21,6 +21,8 @@
 //   CQ_BanditCampBossBattleScript HostagesRescued PDB +0x62 / HostageKilled +0x63 = retail +0x4e / +0x4f.
 // Naming wave 35: identity reg 00d03c58 "CampHostage2" in 00d038e0; Alloc 00d08670; vtable 012c9080 slot 1; PDB ?Main@CCampHostage2@CQ_BanditCampBossBattleScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CCampHostage2::Main (wave3/labels_alloc.tsv); PDB ?Main@CCampHostage2@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CCampHostage2@@QAEXXZ`; this source now defines the PDB member (outer stand-in CQ_BanditCampBossBattleScript moved into NScript); same bytes. Also: global 0x01375748 respelled NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations.
+// Model (2026-12-23, kit B_CTIMER_1): the destructor of engine/CTimer.h is `inline`, as in the unit of its home 0x00CD4470, with the home's body (was a strong definition that called an invented `UnregisterScriptTimer`). It is not expanded here:
+//   VC7.1 sees that it reads only its own index, so the timer index and the constant 0 stay in ebx/ebp across the loop's calls, as in retail.
 namespace NScript { class CPredicateBase; }
 #include "engine/C3DVector.h"
 class CCharString { public:
@@ -73,6 +75,7 @@ namespace NGlobalConsole { extern bool GDefaultToUsingPhysicsInCutsceneAnimation
 //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
 #include "engine/CTimer.h"
 inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+__declspec(noinline) inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
 inline CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
 namespace NScript {
@@ -96,15 +99,6 @@ private:
 };
 }
 
-// R&D I-3 sweep: a same-TU auto_inline(off) body for the timer dtor 0x00CD4470 (it only reads its own index) lets the
-// timer index and the constant 0 stay cached in ebx/ebp across the loop's calls, as in retail.
-long UnregisterScriptTimer(long index);
-#pragma auto_inline(off)
-CTimer::~CTimer()
-{
-    UnregisterScriptTimer(TimerIndex);
-}
-#pragma auto_inline(on)
 void NScript::CQ_BanditCampBossBattleScript::CCampHostage2::Main()
 {
     {

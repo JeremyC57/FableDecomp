@@ -1,0 +1,8 @@
+??0CTimer@@QAE@XZ
+??1CTimer@@QAE@XZ
+??_GCQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+??_GCV_BeggarAndChildScript@NScript@@UAEPAXI@Z
+??_GCV_IntroductionToTrophiesScript@NScript@@UAEPAXI@Z
+?Main@CHobbeLeader@CQ_HobbeCaveScript@NScript@@EAEXXZ
+?Main@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ
+?Main@CNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ

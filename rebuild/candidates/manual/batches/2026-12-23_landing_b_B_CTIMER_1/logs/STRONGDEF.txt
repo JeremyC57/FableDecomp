@@ -1,0 +1,2 @@
+OUTSIDE	0 pre-existing outside copies listed in OUTSIDE_COPIES.txt
+SAME	5182 identical pick-any copies listed in SAME_COPIES.txt, SAME_COPIES.2.txt

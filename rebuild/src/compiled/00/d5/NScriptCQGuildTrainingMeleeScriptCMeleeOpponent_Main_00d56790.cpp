@@ -6,6 +6,7 @@
 // Identity (proven, two sources): the Ego_r.pdb / FableWin.pdb name sets hold ?Main@CMeleeOpponent@CQ_GuildTrainingMeleeScript@NScript@@EAEXXZ (private virtual);
 //   the address has one .rdata reference, slot 1 of the entity vtable 0x012D0328 that the landed CMeleeOpponent::Alloc 0x00D566A0
 //   stores (slot 0 ??_E 0x00D56770, 2 Init 0x00D56750, 3 GetParentScript 0x00D56740).
+// Model (2026-12-23, kit B_CTIMER_1): the constructor and the destructor of engine/CTimer.h are `inline`, as in the units of the homes 0x00CD4450 and 0x00CD4470 (was a strong definition here); same bytes.
 #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
 #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
@@ -42,8 +43,8 @@ extern CGameScriptInterfaceBase* pDSTGame;
 #ifdef _MSC_VER
 #pragma auto_inline(off)
 #endif
-CTimer::CTimer() { TimerIndex=pDSTGame->RegisterTimer(); }
-CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+inline CTimer::CTimer() { TimerIndex=pDSTGame->RegisterTimer(); }
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 #ifdef _MSC_VER
 #pragma auto_inline(on)
 #endif

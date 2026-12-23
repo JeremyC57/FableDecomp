@@ -1,6 +1,7 @@
 // NScript::CQ_GuildTrainingPreMeleeScript::Main() -- stage the opening guild lesson, cutscenes and expressions.
 // Leaf: ?Main@CQ_GuildTrainingPreMeleeScript@NScript@@UAEXXZ
 // Grade: RELOCATION_MATCH(2280v2280) -- genuine timer ctor/dtor context and documented header helper expansion.
+// Model (2026-12-23, kit B_CTIMER_1): the constructor and the destructor of engine/CTimer.h are `inline`, as in the units of the homes 0x00CD4450 and 0x00CD4470 (was a strong definition here); same bytes.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_NSCRIPT
@@ -35,8 +36,8 @@ void __fastcall RunCutsceneMacro(const CCharString&,
 
 inline CScriptThing::~CScriptThing() {}
 #pragma auto_inline(off)
-CTimer::CTimer():TimerIndex(pDSTGame->RegisterTimer()) {}
-CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+inline CTimer::CTimer():TimerIndex(pDSTGame->RegisterTimer()) {}
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 #pragma auto_inline(on)
 FABLE_FORCEINLINE CTimer& CTimer::operator=(long n) { pDSTGame->SetTimer(TimerIndex,n); return *this; }
 inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }

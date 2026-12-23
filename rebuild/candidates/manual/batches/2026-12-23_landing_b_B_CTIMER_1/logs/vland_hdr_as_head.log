@@ -1,0 +1,91 @@
+addr       parity           behav  name
+00d00050   WARN SHARED_HEADER_AVAILABLE CQ_AwakeningTheOracleScript (engine/CQ_AwakeningTheOracleScript.h)
+00d00050   RELOCATION_MATCH PASS   Main
+00d8fa30   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d8fa30   RELOCATION_MATCH PASS   Main
+00daab70   WARN SHARED_HEADER_AVAILABLE CRuntimeScriptedEntityPersist (engine/CRuntimeScriptedEntityPersist.h)
+00daab70   WARN SHARED_HEADER_AVAILABLE CGameScriptInterfaceBase (engine/CGameScriptInterfaceBase.h)
+00daab70   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00daab70   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00daab70   RELOCATION_MATCH PASS   Alloc
+00e02e50   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e02e50   WARN SHARED_HEADER_AVAILABLE CQ_TraderEscortScript (engine/CQ_TraderEscortScript.h)
+00e02e50   RELOCATION_MATCH PASS   Main
+00e5d110   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e9fba0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  00d00050 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::CNecropolisGate::?Main@CNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ
+  00d8fa30 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CHobbeLeader::?Main@CHobbeLeader@CQ_HobbeCaveScript@NScript@@EAEXXZ
+  00daab70 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::?Alloc@CQ_MinionClifftopChaseScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e02e50 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CDarkwoodAssassinSpawn::?Main@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@EAEXXZ
+  00e5d110 RELOCATION_MATCH NScript::CV_BeggarAndChildScript::??_GCV_BeggarAndChildScript@NScript@@UAEPAXI@Z
+  00e9fba0 RELOCATION_MATCH NScript::CV_IntroductionToTrophiesScript::??_GCV_IntroductionToTrophiesScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00d08790   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00d08790   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d08790   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d08790   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d08790   RELOCATION_MATCH PASS   Main
+00d9f6c0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d9f6c0   WARN SHARED_HEADER_AVAILABLE CQ_MinionCampScript (engine/CQ_MinionCampScript.h)
+00d9f6c0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d9f6c0   RELOCATION_MATCH PASS   Main
+00daabd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e57bb0   WARN SHARED_HEADER_AVAILABLE CRuntimeScriptedEntityPersist (engine/CRuntimeScriptedEntityPersist.h)
+00e57bb0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterfaceBase (engine/CGameScriptInterfaceBase.h)
+00e57bb0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00e57bb0   WARN SHARED_HEADER_AVAILABLE CV_BeggarAndChildScript (engine/CV_BeggarAndChildScript.h)
+00e57bb0   RELOCATION_MATCH PASS   CV_BeggarAndChildScript
+00e9c360   WARN SHARED_HEADER_AVAILABLE CRuntimeScriptedEntityPersist (engine/CRuntimeScriptedEntityPersist.h)
+00e9c360   WARN SHARED_HEADER_AVAILABLE CGameScriptInterfaceBase (engine/CGameScriptInterfaceBase.h)
+00e9c360   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00e9c360   WARN SHARED_HEADER_AVAILABLE CV_IntroductionToTrophiesScript (engine/CV_IntroductionToTrophiesScript.h)
+00e9c360   RELOCATION_MATCH PASS   CV_IntroductionToTrophiesScript
+00ea0b10   WARN SHARED_HEADER_AVAILABLE CV_KnotholeGladeGatesScript (engine/CV_KnotholeGladeGatesScript.h)
+00ea0b10   RELOCATION_MATCH PASS   Main
+
+WINS: 6
+  00d08790 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CCampHostage2::?Main@CCampHostage2@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+  00d9f6c0 RELOCATION_MATCH NScript::CQ_MinionCampScript::CFadeinSummoner::?Main@CFadeinSummoner@CQ_MinionCampScript@NScript@@EAEXXZ
+  00daabd0 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::??_GCQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+  00e57bb0 RELOCATION_MATCH NScript::CV_BeggarAndChildScript::??0CV_BeggarAndChildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e9c360 RELOCATION_MATCH NScript::CV_IntroductionToTrophiesScript::??0CV_IntroductionToTrophiesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ea0b10 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::CKGG_SurpriseBalverine::?Main@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00d83fa0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00d83fa0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d83fa0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00d83fa0   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00d83fa0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d83fa0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d83fa0   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00d83fa0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d83fa0   RELOCATION_MATCH PASS   Main
+00da30b0   WARN SHARED_HEADER_AVAILABLE CRuntimeScriptedEntityPersist (engine/CRuntimeScriptedEntityPersist.h)
+00da30b0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterfaceBase (engine/CGameScriptInterfaceBase.h)
+00da30b0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00da30b0   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da30b0   RELOCATION_MATCH PASS   CQ_MinionClifftopChaseScript
+00df2f90   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00df2f90   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00df2f90   WARN SHARED_HEADER_AVAILABLE CQ_SummoningTheShipScript (engine/CQ_SummoningTheShipScript.h)
+00df2f90   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00df2f90   RELOCATION_MATCH PASS   Main
+00e5d0b0   WARN SHARED_HEADER_AVAILABLE CRuntimeScriptedEntityPersist (engine/CRuntimeScriptedEntityPersist.h)
+00e5d0b0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterfaceBase (engine/CGameScriptInterfaceBase.h)
+00e5d0b0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00e5d0b0   WARN SHARED_HEADER_AVAILABLE CV_BeggarAndChildScript (engine/CV_BeggarAndChildScript.h)
+00e5d0b0   RELOCATION_MATCH PASS   Alloc
+00e9fb40   WARN SHARED_HEADER_AVAILABLE CRuntimeScriptedEntityPersist (engine/CRuntimeScriptedEntityPersist.h)
+00e9fb40   WARN SHARED_HEADER_AVAILABLE CGameScriptInterfaceBase (engine/CGameScriptInterfaceBase.h)
+00e9fb40   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00e9fb40   WARN SHARED_HEADER_AVAILABLE CV_IntroductionToTrophiesScript (engine/CV_IntroductionToTrophiesScript.h)
+00e9fb40   RELOCATION_MATCH PASS   Alloc
+
+WINS: 5
+  00d83fa0 RELOCATION_MATCH NScript::CQ_HeroSoulsMotherScript::CHS_Screamer::?Main@CHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@EAEXXZ
+  00da30b0 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::??0CQ_MinionClifftopChaseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00df2f90 RELOCATION_MATCH NScript::CQ_SummoningTheShipScript::CFireHeart::?Main@CFireHeart@CQ_SummoningTheShipScript@NScript@@EAEXXZ
+  00e5d0b0 RELOCATION_MATCH NScript::CV_BeggarAndChildScript::?Alloc@CV_BeggarAndChildScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e9fb40 RELOCATION_MATCH NScript::CV_IntroductionToTrophiesScript::?Alloc@CV_IntroductionToTrophiesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

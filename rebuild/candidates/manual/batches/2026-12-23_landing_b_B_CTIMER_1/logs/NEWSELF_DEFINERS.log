@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 7137 landed candidate objects
+orphan check: preprocessor cache 7135 hits, 2 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 7135 hits, 2 compiled ($S/orphan_cache)
+  ??0CTimer@@QAE@XZ: 270 landed objects define or reference it, 270 not cleared
+  ??1CTimer@@QAE@XZ: 220 landed objects define or reference it, 220 not cleared
+  ??_GCQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCV_BeggarAndChildScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCV_IntroductionToTrophiesScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Main@CHobbeLeader@CQ_HobbeCaveScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared

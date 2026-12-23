@@ -24,6 +24,7 @@
 //   - the main loop is `for (;; NewScriptFrame()) { if (T) return; ... }` with the saved-by-hero code inside the not-alive arm
 //     ending in `break`: retail's entry and bottom terminate tests both reach one expanded DeregisterTimer pad that jumps into
 //     the shared tail 0x00E11357, and escape_pos (an arm-block local) shares [esp+3Ch] with the route temporaries.
+// Model (2026-12-23, kit B_CTIMER_1): the constructor of engine/CTimer.h is `inline`, as in the units of the homes 0x00CD4450 and 0x00CD4470 (was a strong definition here); same bytes.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
@@ -52,7 +53,7 @@ FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(Time
 #ifdef _MSC_VER
 __declspec(noinline)
 #endif
-CTimer::CTimer() { TimerIndex = pDSTGame->RegisterTimer(); }
+inline CTimer::CTimer() { TimerIndex = pDSTGame->RegisterTimer(); }
 inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
 inline NScript::CIsThingAlive::~CIsThingAlive() { }

@@ -19,6 +19,7 @@
 // Naming wave 35: identity reg 00d9e7e5 "FadeinSummoner" in 00d9e5e0; Alloc 00d9f5b0; vtable 012d6dc8 slot 1; PDB ?Main@CFadeinSummoner@CQ_MinionCampScript@NScript@@; refs=1; was under-qualified CFadeinSummoner::Main (wave3/labels_alloc.tsv); PDB ?Main@CFadeinSummoner@CQ_MinionCampScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CFadeinSummoner@@QAEXXZ`; this source now defines the PDB member (outer stand-in CQ_MinionCampScript moved into NScript); same bytes. Also: global 0x01375748 respelled NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations.
 // Model (2026-12-22, kit B_DELDTOR_3): CScriptThing is the shared engine/CScriptThing.h with all 79 slots of the table 0x01238C8C (was a local model with 77 slots under made-up names). The local NScript::CIsThingAlive has the three slots of 0x012C32F0.
+// Model (2026-12-23, kit B_CTIMER_1): the constructor and the destructor of engine/CTimer.h are `inline`, as in the units of the homes 0x00CD4450 and 0x00CD4470 (was a strong definition here); same bytes.
 #include "fable_compiler.h"
 namespace NScript { class CPredicateBase; }
 class CCharString { public:
@@ -75,8 +76,8 @@ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameS
 FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
 FABLE_FORCEINLINE long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
 #pragma auto_inline(off)
-CTimer::CTimer() { TimerIndex = pDSTGame->RegisterTimer(); }
-CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+inline CTimer::CTimer() { TimerIndex = pDSTGame->RegisterTimer(); }
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 #pragma auto_inline(on)
 extern "C" int __cdecl rand(void);                    // 0x00BFEB16
 namespace NGlobalConsole { extern bool GDefaultToUsingPhysicsInCutsceneAnimations; }   // 0x01375748 (established spelling; naming wave 35: was g_bScriptAnimationFlag)

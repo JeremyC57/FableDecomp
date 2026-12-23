@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00d00050	agree_unverified	->	agree_pdb	1	?Main@CNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ
+MOVE	00d8fa30	agree_unverified	->	agree_pdb	1	?Main@CHobbeLeader@CQ_HobbeCaveScript@NScript@@EAEXXZ
+MOVE	00ea0b10	agree_unverified	->	agree_pdb	1	?Main@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
