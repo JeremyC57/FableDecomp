@@ -1,0 +1,3 @@
+# leaf ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveGroup_Methods@@QAE_NAAVC3DBoundingBox@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?DispatchBounds@CEngineInternalPrimitiveBase_Methods@@QAE_NAAVC3DBoundingBox@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Children@CEngineInternalPrimitiveGroup_Methods@@QAEAAUCPrimitiveArrayBounds@@XZ

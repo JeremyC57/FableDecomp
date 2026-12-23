@@ -1,17 +1,14 @@
-// Leaf: ?CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace@@YI_NPAVCEngineInternalPrimitiveOcclusionGroup@@HAAVC3DBoundingBox@@@Z
-// CEngineInternalPrimitiveOcclusionGroup::GetBoundingBoxWorldSpace @ 00bacba0
-#include "engine/CEngineInternalPrimitiveOcclusionGroup.h"  // retyped onto the PDB layout; byte parity re-verified
-class C3DBoundingBox { public: float mn[3]; float mx[3]; };
-
-// helper @ 0xb92d10 : native thiscall member
-// bool CEngineSceneGrid::GetCellBoundingBox(C3DBoundingBox&, unsigned long, unsigned long) (Ego_r.pdb)
-class CEngineSceneGrid { public:
-    bool GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long f58, unsigned long f5c);
+// CEngineInternalPrimitiveOcclusionGroup::GetBoundingBoxWorldSpace(C3DBoundingBox& box) -- the bounding box of the group's grid cell
+// Leaf: ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveOcclusionGroup@@UAE_NAAVC3DBoundingBox@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00BACBA0.
+// Identity: slot 17 of CEngineInternalPrimitiveOcclusionGroup's vftable 0x012A5364 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
+#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONGROUP
+#include "engine/CEngineInternalPrimitiveOcclusionGroup.h"
+class CEngineSceneGrid {
+public:
+    bool GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long x, unsigned long y);   // 0x00B92D10
 };
-
-
-bool __fastcall CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace(
-        CEngineInternalPrimitiveOcclusionGroup* self, int /*edx*/, C3DBoundingBox& bbox)
+bool CEngineInternalPrimitiveOcclusionGroup::GetBoundingBoxWorldSpace(C3DBoundingBox& box)
 {
-    return self->Grid->GetCellBoundingBox(bbox, (unsigned long)(self->GridX), (unsigned long)(self->GridY));
+    return Grid->GetCellBoundingBox(box, GridX, GridY);
 }

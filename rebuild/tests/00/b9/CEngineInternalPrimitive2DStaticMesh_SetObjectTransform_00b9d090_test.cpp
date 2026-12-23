@@ -2,21 +2,19 @@
 
 class CMatrix3x4 { public: float m[12]; };
 
-struct CEngineInternalPrimitive2DStaticMesh {
-    char pad[0x70];
-    CMatrix3x4 transform;
+class CEngineInternalPrimitive2DStaticMesh { public:
+    virtual bool SetObjectTransform(const CMatrix3x4& m);             // 0x00B9D090
+    char pad[0x70 - 4];                                               // after the table pointer
+    CMatrix3x4 transform;                                             // +0x70
 };
 
-bool __fastcall CEngineInternalPrimitive2DStaticMesh_SetObjectTransform(
-    CEngineInternalPrimitive2DStaticMesh* mesh, int edx, const CMatrix3x4& m);
-
 int main() {
-    CEngineInternalPrimitive2DStaticMesh obj;
-    for (int i = 0; i < (int)sizeof(obj); ++i) ((char*)&obj)[i] = 0;
+    static unsigned long raw[sizeof(CEngineInternalPrimitive2DStaticMesh) / 4];                         // zeroed; no constructor and no table: the function is called directly
+    CEngineInternalPrimitive2DStaticMesh& obj = *(CEngineInternalPrimitive2DStaticMesh*)raw;
     CMatrix3x4 src;
     for (int i = 0; i < 12; ++i) src.m[i] = (float)(i + 1) * 1.5f;
 
-    bool r = CEngineInternalPrimitive2DStaticMesh_SetObjectTransform(&obj, 0, src);
+    bool r = obj.CEngineInternalPrimitive2DStaticMesh::SetObjectTransform(src);
 
     bool ok = r;
     for (int i = 0; i < 12; ++i)

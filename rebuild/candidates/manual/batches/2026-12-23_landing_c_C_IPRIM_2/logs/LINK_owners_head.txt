@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00bd2b70.obj : error LNK2005: "public: void __thiscall C::U(struct P &,unsigned long)" (?U@C@@QAEXAAUP@@K@Z) already defined in 00b9e570.obj
+00bd2d50.obj : error LNK2005: "public: void __thiscall C::U(struct P &,unsigned long)" (?U@C@@QAEXAAUP@@K@Z) already defined in 00b9e570.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_IPRIM_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

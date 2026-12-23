@@ -1,12 +1,11 @@
-#include "engine/CEngineInternalPrimitive2DStaticMesh.h"  // retyped onto the PDB layout; byte parity re-verified
-
-class CMatrix3x4 { public:
-    float m[12];
-};
-
-bool __fastcall CEngineInternalPrimitive2DStaticMesh_SetObjectTransform(
-    CEngineInternalPrimitive2DStaticMesh* mesh, int /*edx*/, const CMatrix3x4& matrix)
+// CEngineInternalPrimitive2DStaticMesh::SetObjectTransform(const CMatrix3x4&) -- copies the matrix into ObjectTransform; always true
+// Leaf: ?SetObjectTransform@CEngineInternalPrimitive2DStaticMesh@@UAE_NABVCMatrix3x4@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00B9D090.
+// Identity: slot 22 of CEngineInternalPrimitive2DStaticMesh's vftable 0x012A42E4 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
+#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
+#include "engine/CEngineInternalPrimitive2DStaticMesh.h"
+bool CEngineInternalPrimitive2DStaticMesh::SetObjectTransform(const CMatrix3x4& transform)
 {
-    *(CMatrix3x4*)&mesh->transform = matrix;
+    ObjectTransform = transform;
     return true;
 }

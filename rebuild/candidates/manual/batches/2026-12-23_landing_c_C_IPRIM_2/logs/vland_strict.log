@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00b9d060   MATCH            PASS   IsInsideFrustum
+00bc5fb0   MATCH            PASS   GetAsOcclusionPrimitive
+00bcea50   MATCH            PASS   Update
+
+WINS: 3
+  00b9d060 MATCH CEngineInternalPrimitive2DStaticMesh::?IsInsideFrustum@CEngineInternalPrimitive2DStaticMesh@@UAE_NABVCEngineCamera@@_N@Z
+  00bc5fb0 MATCH CEngineInternalPrimitiveGroup::?GetAsOcclusionPrimitive@CEngineInternalPrimitiveGroup@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ
+  00bcea50 MATCH CEngineInternalPrimitiveAnimatedMeshFromFile::?Update@CEngineInternalPrimitiveAnimatedMeshFromFile@@UAEXABVCEnginePrimitive@@K@Z
+addr       parity           behav  name
+00b9d0f0   MATCH            PASS   Update
+00bcea30   MATCH            PASS   GetRenderLayerMask
+00bebe90   RELOCATION_MATCH PASS   SetHiddenMaterials
+
+WINS: 3
+  00b9d0f0 MATCH CEngineInternalPrimitiveStaticMeshFromFile::?Update@CEngineInternalPrimitiveStaticMeshFromFile@@UAEXABVCEnginePrimitive@@K@Z
+  00bcea30 MATCH CEngineInternalPrimitive2DAnimatedMesh::?GetRenderLayerMask@CEngineInternalPrimitive2DAnimatedMesh@@UBEKXZ
+  00bebe90 RELOCATION_MATCH CEngineInternalPrimitiveMorphInfo::?SetHiddenMaterials@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z
+addr       parity           behav  name
+00baa410   RELOCATION_MATCH PASS   GetBoundingBoxTransform
+00bcea40   MATCH            PASS   IsInsideFrustum
+
+WINS: 2
+  00baa410 RELOCATION_MATCH CEngineInternalPrimitiveRepeatedZSprite::?GetBoundingBoxTransform@CEngineInternalPrimitiveRepeatedZSprite@@UAE_NAAVCMatrix3x4@@@Z
+  00bcea40 MATCH CEngineInternalPrimitive2DAnimatedMesh::?IsInsideFrustum@CEngineInternalPrimitive2DAnimatedMesh@@UAE_NABVCEngineCamera@@_N@Z

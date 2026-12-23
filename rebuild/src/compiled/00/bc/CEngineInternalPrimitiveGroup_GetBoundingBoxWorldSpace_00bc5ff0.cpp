@@ -1,41 +1,34 @@
-// CEngineInternalPrimitiveGroup::GetBoundingBoxWorldSpace(C3DBoundingBox&) -- union the successful child world bounds
-// Retail 00BC5FF0, 266 bytes. Actual header Primitives begins+50; native CArray has three pointers (12, donor16).
-// Only Start/Finish are used, so a two-pointer projection into the actual named member preserves both ABIs.
-// Child virtual GetBoundingBoxWorldSpace is slot17 (+44); PMF dispatch preserves native member ABI.
-// Handle first word is opaque donor padding; only counted Data pointer at+4 is read, never refcounted here.
-// Leaf: GetBoundingBoxWorldSpace
+// CEngineInternalPrimitiveGroup::GetBoundingBoxWorldSpace(C3DBoundingBox& bbox) -- the union of the world boxes of all child primitives that have one; true if there was any
+// Leaf: ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveGroup@@UAE_NAAVC3DBoundingBox@@@Z
+// Flags: /d2inlT119
+// Inline-budget: /d2inlT119 -- C3DBoundingBox::ExpandToUnion, expanded in retail at 0x00BC6035..0x00BC60B1; without the flag VC7.1 calls it (136 bytes for 266).
+//   119 is the smallest number that expands it (116, 118 do not; 120 to 400 do). No other function of the object changes.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00BC5FF0, 266 bytes.
+// Identity: slot 17 of CEngineInternalPrimitiveGroup's vftable 0x012A66E4 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
+// Callees: virtual slot 17 (GetBoundingBoxWorldSpace) of each child. Primitives at +0x50; the end pointer is read again after each child.
+#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEGROUP
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DBOUNDINGBOX_EXPANDTOUNION
 #include "engine/CEngineInternalPrimitiveGroup.h"
-#include "engine/CEngineInternalPrimitiveBase.h"
-class C3DBoundingBox { public: float MinX,MinY,MinZ,MaxX,MaxY,MaxZ; };
-struct CEngineInternalPrimitiveBase_Methods : CEngineInternalPrimitiveBase {
- typedef bool (CEngineInternalPrimitiveBase_Methods::*BoundsMethod)(C3DBoundingBox&);
- bool DispatchBounds(C3DBoundingBox& bounds) {
-  return (this->*static_cast<BoundsMethod*>(__vftable)[17])(bounds);
- }
-};
-#ifdef _MSC_VER
-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveBase_Methods::BoundsMethod)==4);
-#endif
-struct CEnginePrimitiveHandleView { unsigned int UnusedHandleWord; CEngineInternalPrimitiveBase_Methods* Primitive; };
-struct CPrimitiveArrayBounds { CEnginePrimitiveHandleView* Start; CEnginePrimitiveHandleView* Finish; };
-struct CEngineInternalPrimitiveGroup_Methods : CEngineInternalPrimitiveGroup {
- CPrimitiveArrayBounds& Children() { return *reinterpret_cast<CPrimitiveArrayBounds*>(Primitives); }
- bool GetBoundingBoxWorldSpace(C3DBoundingBox& bounds);
-};
-bool CEngineInternalPrimitiveGroup_Methods::GetBoundingBoxWorldSpace(C3DBoundingBox& bounds) {
- bool found=false;
- for(CEnginePrimitiveHandleView* p=Children().Start;p!=Children().Finish;++p) {
-  C3DBoundingBox box;
-  if(p->Primitive && p->Primitive->DispatchBounds(box)) {
-   if(found) {
-    if(bounds.MinX>box.MinX) bounds.MinX=box.MinX;
-    if(bounds.MinY>box.MinY) bounds.MinY=box.MinY;
-    if(bounds.MinZ>box.MinZ) bounds.MinZ=box.MinZ;
-    if(bounds.MaxX<box.MaxX) bounds.MaxX=box.MaxX;
-    if(bounds.MaxY<box.MaxY) bounds.MaxY=box.MaxY;
-    if(bounds.MaxZ<box.MaxZ) bounds.MaxZ=box.MaxZ;
-   } else { bounds=box; found=true; }
-  }
- }
- return found;
+#include "engine/C3DBoundingBox.h"
+bool CEngineInternalPrimitiveGroup::GetBoundingBoxWorldSpace(C3DBoundingBox& bbox)
+{
+    bool found = false;
+    for (CArray<CEnginePrimitiveHandle>::iterator it = Primitives.begin(); it != Primitives.end(); ++it) {
+        C3DBoundingBox child;
+        if (!it->IsNull() && static_cast<CEngineInternalPrimitiveBase&>(it->GetData()).GetBoundingBoxWorldSpace(child)) {
+            if (found) {
+                bbox.ExpandToUnion(child);
+            } else {
+                bbox = child;
+                found = true;
+            }
+        }
+    }
+    return found;
 }

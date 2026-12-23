@@ -1,0 +1,5 @@
+??1SimulationPointer@@QAE@XZ
+?Empty@SimulationArray@@QBE_NXZ
+?Release@CEnginePrimitiveSimulationInfo@@QAEXXZ
+?Set@SimulationInfoPointer@@QAEXPAVCEnginePrimitiveSimulationInfo@@@Z
+?Simulation@CEngineInternalPrimitive2DAnimatedMesh_Methods@@QAEAAUSimulationInfoPointer@@XZ
