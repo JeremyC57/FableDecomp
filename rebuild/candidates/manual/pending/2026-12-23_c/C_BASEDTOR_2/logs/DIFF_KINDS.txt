@@ -1,0 +1,107 @@
+# C_BASEDTOR_2: every changed line against fc2db92336: 9 source files, 110 lines. X is the class the row declares.
+# lines	files	pattern
+7	7	+ #include "engine/CBaseClassNonCopyable.h"
+2	2	- (empty line)
+1	1	+ #define FABLE_RETAIL_C3DSKELETALMORPHPARAMETER_CSHARED
+1	1	+ #define FABLE_RETAIL_CCHARSTRING
+1	1	+ #define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30
+1	1	+ #include "../src/compiled/00/a4/C3DSkeletalMorphParameter_C3DSkeletalMorphParameter_00a44d80.cpp"
+1	1	+ #include "engine/C3DSkeletalMorph.h" // ...
+1	1	+ #include "fable_string.h"
+1	1	+ (empty line)
+1	1	- #include "engine/CCountedPointer.h"
+1	1	- class CUnprovenPointee_00a45d20;
+1	1	- {
+1	1	- }
+
+# lines that fit no pattern, in full: 90
+00a45d20	- // CCountedPointer<CUnprovenPointee_00a45d20>::~CCountedPointer() -- release one counted pointer
+00a45d20	- // Leaf: ??1?$CCountedPointer@VCUnprovenPointee_00a45d20@@@@QAE@XZ
+00a45d20	+ // CCountedPointer<C3DSkeletalMorphParameter::CShared>::~CCountedPointer() -- release one counted pointer
+00a45d20	+ // Leaf: ??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ
+00a45d20	- // T unresolved: no typed caller with PDB evidence names the pointee, so a stand-in pointee class carries it (CUnproven<Kind>_<addr>, EXTRA_RULES 2026-10-28).
+00a45d20	+ // Name: FableWin.pdb. Caller: the deleting destructor of C3DSkeletalMorphParameter 0x00A46420 (slot 0 of the class table 0x0129D490) destroys the member at
+00a45d20	+ //   +0x0C with it, and that member is a CCountedPointer<C3DSkeletalMorphParameter::CShared> in Ego_r.pdb.
+00a45d20	- template CCountedPointer<CUnprovenPointee_00a45d20>::~CCountedPointer();
+00a45d20	+ template CCountedPointer<C3DSkeletalMorphParameter::CShared>::~CCountedPointer();
+00a46420	- #pragma optimize("t", on)
+00a46420	- extern void __fastcall DestructMember_00a45d20(void* member);
+00a46420	- extern void __fastcall C3DSkeletalMorphParameter_Destruct(void* parameter);
+00a46420	- void* __fastcall C3DSkeletalMorphParameter_CompositeScalarDeletingDestructor(void* parameter, int, unsigned int flags)
+00a46420	-     DestructMember_00a45d20(static_cast<unsigned char*>(parameter) + 12);
+00a46420	-     C3DSkeletalMorphParameter_Destruct(parameter);
+00a46420	-     if (flags & 1)
+00a46420	-         operator delete(parameter);
+00a46420	-     return parameter;
+00a46420	+ // C3DSkeletalMorphParameter::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
+00a46420	+ // Leaf: ??_GC3DSkeletalMorphParameter@@UAEPAXI@Z
+00a46420	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A46420.
+00a46420	+ // Identity: slot 0 of the class table 0x0129D490 in Fable.exe, whose type descriptor names C3DSkeletalMorphParameter; the name is in Ego_r.pdb, FableWin.pdb. It calls 0x00A45D20, 0x0099A300 and 0x00BFE9BC.
+00a46420	+ // Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor
+00a46420	+ //   0x00A44D80 emits it.
+00af2360	+ // Leaf: ?ScalarDeletingDestructor@CParticleUpdateParamCallback@@QAEPAXI@Z
+00af2360	- struct CParticleUpdateParamCallback { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+00af2360	+ struct CParticleUpdateParamCallback : public CBaseClassNonCopyable { void* ScalarDeletingDestructor(unsigned flags); };
+00af2360	-     this->Dtor();
+00af2360	+     this->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+00b0f3a0	- // CRandomAcceleration::`vector deleting destructor'
+00b0f3a0	- // Retail 0x005298c0. Standard MSVC vector-deleting-destructor thunk:
+00b0f3a0	- //   push esi; mov esi,ecx; call <scalar dtor>; test [esp+8],1; je L;
+00b0f3a0	- //   mov ecx,esi; call <thiscall free>; L: mov eax,esi; pop esi; ret 4
+00b0f3a0	- //
+00b0f3a0	- // Scalar destructor @0x838a00 is a direct (non-virtual) member call.
+00b0f3a0	- // Deallocator @0x4c73b0 is called thiscall (self in ecx).
+00b0f3a0	- // Both callees are declared but NOT defined in this TU so /O2 cannot
+00b0f3a0	- // inline them away -- the compiler must emit a real `call`.
+00b0f3a0	- struct CRandomAcceleration
+00b0f3a0	+ // Leaf: ?ScalarDeletingDestructor@CRandomAcceleration@@QAEPAXI@Z
+00b0f3a0	+ // NParticleEngine::CRandomAcceleration::`scalar deleting destructor'(unsigned int flags) -- run the base destructor, then free the object when bit 0 of flags is set
+00b0f3a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B0F3A0, slot 0 of the class table 0x0129FC08. Callees: ~CBaseClassNonCopyable 0x0099A300, the class's operator delete 0x00AF8620.
+00b0f3a0	+ struct CRandomAcceleration : public CBaseClassNonCopyable
+00b0f3a0	-     void Destroy();                 // @0x838a00
+00b0f3a0	-     void FreeSelf();                // @0x4c73b0
+00b0f3a0	+     void FreeSelf();                // 0x00AF8620
+00b0f3a0	-     Destroy();
+00b0f3a0	+     CBaseClassNonCopyable::~CBaseClassNonCopyable();
+00b4b6c0	+ // Leaf: ?ScalarDeletingDestructor@CEnginePrimitiveManager2DParticleGroup@@QAEPAXI@Z
+00b4b6c0	- class CEnginePrimitiveManager2DParticleGroup { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+00b4b6c0	+ class CEnginePrimitiveManager2DParticleGroup : public CBaseClassNonCopyable { public: void* ScalarDeletingDestructor(unsigned flags); };
+00b4b6c0	-     this->Dtor();
+00b4b6c0	+     this->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+00b8b600	+ // Leaf: ?ScalarDeletingDestructor@CEnginePrimitiveRenderUtil@@QAEPAXI@Z
+00b8b600	- struct CEnginePrimitiveRenderUtil { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+00b8b600	+ struct CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable { void* ScalarDeletingDestructor(unsigned flags); };
+00b8b600	-     this->Dtor();
+00b8b600	+     this->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+00bb1df0	+ // Leaf: ?ScalarDeletingDestructor@CParticleSimulationRenderData@@QAEPAXI@Z
+00bb1df0	- class CParticleSimulationRenderData { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+00bb1df0	+ class CParticleSimulationRenderData : public CBaseClassNonCopyable { public: void* ScalarDeletingDestructor(unsigned flags); };
+00bb1df0	-     this->Dtor();
+00bb1df0	+     this->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+00bb6cc0	- class CEnginePrimitiveManagerWeatherMask { public:
+00bb6cc0	-     void* vftable;
+00bb6cc0	+ // Leaf: ?CEnginePrimitiveManagerWeatherMask_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeatherMask@@HI@Z
+00bb6cc0	+ class CEnginePrimitiveManagerWeatherMask : public CBaseClassNonCopyable {
+00bb6cc0	+     friend void* __fastcall CEnginePrimitiveManagerWeatherMask_scalar_deleting_destructor(CEnginePrimitiveManagerWeatherMask* mask, int edx_unused, unsigned int flags);   // the base destructor is protected
+00bb6cc0	- void __fastcall CEnginePrimitiveManagerWeatherMask_dtor(CEnginePrimitiveManagerWeatherMask* mask);
+00bb6cc0	-     CEnginePrimitiveManagerWeatherMask_dtor(mask);
+00bb6cc0	+     mask->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+00bbd480	- // CEngineSubPrimitiveParticleGroup::`vector deleting destructor'
+00bbd480	- // Retail 0x005298c0. Standard MSVC vector-deleting-destructor thunk:
+00bbd480	- //   push esi; mov esi,ecx; call <scalar dtor>; test [esp+8],1; je L;
+00bbd480	- //   mov ecx,esi; call <thiscall free>; L: mov eax,esi; pop esi; ret 4
+00bbd480	- //
+00bbd480	- // Scalar destructor @0x838a00 is a direct (non-virtual) member call.
+00bbd480	- // Deallocator @0x4c73b0 is called thiscall (self in ecx).
+00bbd480	- // Both callees are declared but NOT defined in this TU so /O2 cannot
+00bbd480	- // inline them away -- the compiler must emit a real `call`.
+00bbd480	- struct CEngineSubPrimitiveParticleGroup
+00bbd480	+ // Leaf: ?ScalarDeletingDestructor@CEngineSubPrimitiveParticleGroup@@QAEPAXI@Z
+00bbd480	+ // CEngineSubPrimitiveParticleGroup::`scalar deleting destructor'(unsigned int flags) -- run the base destructor, then free the object when bit 0 of flags is set
+00bbd480	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BBD480, slot 0 of the class table 0x012A5BB0. Callees: ~CBaseClassNonCopyable 0x0099A300, CEngineSubPrimitiveBase's operator delete 0x00BEB550.
+00bbd480	+ struct CEngineSubPrimitiveParticleGroup : public CBaseClassNonCopyable
+00bbd480	-     void Destroy();                 // @0x838a00
+00bbd480	-     void FreeSelf();                // @0x4c73b0
+00bbd480	+     void FreeSelf();                // 0x00BEB550
+00bbd480	-     Destroy();
+00bbd480	+     CBaseClassNonCopyable::~CBaseClassNonCopyable();
