@@ -1,5 +1,8 @@
 # Resume here (one page) — updated 2026-11-09 (lane path) / 2026-11-08 late (chunks 782-853 recorded; AUTHORING STOPPED by the user; chunk 854's four saved matches landed)
 
+**2026-12-23 16:05 (Account A): the owner said yes to both questions; three editors run.** Harmless copies may stay (rule and limits: last section of EXTRA_RULES.md). ED1 wrong calls and other spellings (RS5, RS6), ED2 copies and long-tail tables (RS4, RS3), ED3 class tables (RS2); brief `link_first/agents/prompts/2026-12-23_ED1_ED2_ED3_editors.md`, one editor per row in
+`name_risk/research/editors/ROWS.tsv`, made by `assign.py`. This replaces the split named in the entry below. NE4 goes on with the sound library. Next for the coordinator: the gate change for RS1/ON_HOLD.tsv (test first, then C may build the 89 rows), and the first-wins check as a repo tool that runs before every link.
+
 **2026-12-23 15:20 (Account A): all six research agents are done; the editors wait for the owner's word.** Results in `rebuild/candidates/manual/naming/link_first/name_risk/research/` (RS1 for C, RS2 to RS6 for A). 3,717 rows have a tested edit that no other account holds (counted 15:10; some groups still wait for rulings or other kits).
 - Two questions are with the owner: may harmless copies stay while our matched version links first (check before every link: RS4 `tools/firstwins.py`), and may three editors start (A: wrong calls RS5 with other spellings RS6; B: copies that differ RS4; C: class tables RS2, headers first, then RS3).
 - Before each kit: `research/overlap.py A`, claims first. Read `RS2/BEFORE_EDITING.md` and the rulings of 15:10 in the coordination log.

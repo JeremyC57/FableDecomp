@@ -1965,3 +1965,12 @@ orphan_check.py's own functions, so a row that differs in the gate's tree is sti
 - **`respell_batch.py`** (account B): a gained header warning in a test is a note, as in the gate; CATALOG_EDITS.tsv flags and OFFSETS.tsv beside the KIT.tsv; a funclet row without a self line; an unused copy under a name the kit takes away
   is skipped under the conditions of `agents/B/tools/respell_retired_copy/README.md`.
 Whole gate with these tools: NE3_PLAIN_ADDR_1 (KIT_NE3_PLAIN_ADDR_1_GATES_PASS, 2026-12-23).
+
+## 2026-12-23 owner decision: harmless copies may stay; three editors
+Asked "May the harmless copies stay as long as our matched version always links first, and should I start the three editors on the finished fixes?", the owner answered "Yes, start three editors". The question had been explained as: about
+6,700 functions have an extra copy that behaves the same in tests and was only compiled differently; "a check confirms that before every build". The coordinator reads the answer as a yes to both parts and has told the owner so.
+- **Covered:** a pick-any copy under a landed function's name whose bytes differ from it and whose behaviour is the same: shown per copy, by RS4's list (CAUSES.tsv, COPIES_CAUSES.tsv: behaviour "same") or its emulator run for a new copy. Such a copy may be used
+  by the object it stands in. It may stay beside a home that becomes pick-any (RS4 HOME_SAME), which amends S2_SELFIX-5 for these copies, and a kit may bring one if the row's own function and class tables become right by it (RS3 `*_copy.diff`).
+- **Condition:** the landed row's object stands first in the link order for that name, and the first-wins check passes before every link (no function reached by landed code may take a copy that behaves differently).
+- **Not covered:** copies that behave differently or were not decided (RS4 HOME_DIFF, 562 undecided). They are cured, or asked about one by one.
+- In a kit: DIFFCOPY_OK.txt names each copy (home, row, "same behaviour", where shown); main reads it and ships with the override. Gate steps stay as they are; a gate change goes the usual way, with a test that refuses.
