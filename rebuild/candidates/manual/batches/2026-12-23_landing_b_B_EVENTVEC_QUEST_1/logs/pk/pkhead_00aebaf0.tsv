@@ -1,0 +1,18 @@
+# leaf ?GetActiveEmitterNames@CParticleEmitterManager@NParticleEngine@@QBEJAAV?$CArray@VCCharString@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SRandomAccessIteratorTag@@QAE@XZ
+NEQ	NEQ	004b8e40	a	strong	42	427	y	y	?FindString_004b8e40@@YIPAVCCharString@@PAV1@0ABV1@ABUSRandomAccessIteratorTag@@@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+EQ	EQ	00cd2d0b	b,c	pickany	14	14	n	n	??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ
+NEQ	NEQ	00440990	a,b,c	pickany	178	216	y	y	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+EQ	EQ	004133a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+NEQ	NEQ	00485ff3	b	pickany	50	49	n	n	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@JV?$allocator@J@std@@@std@@QAEAAJK@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAVCCharString@@K@Z
+NEQ	NEQ	00433530	a,a2,b	pickany	225	316	y	y	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z
+EQ	EQ	0044bff0	b	pickany	59	59	n	n	?push_back@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z

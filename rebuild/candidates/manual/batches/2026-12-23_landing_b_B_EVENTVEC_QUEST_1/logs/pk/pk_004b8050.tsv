@@ -1,0 +1,2 @@
+# leaf ?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@2@I@Z

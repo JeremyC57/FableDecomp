@@ -1,0 +1,17 @@
+# leaf ??$__destroy_aux@PAVCCombatRing@CDefendingCombatantInfo@@@std@@YIXPAVCCombatRing@CDefendingCombatantInfo@@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCProng@CDefendingCombatantInfo@@@std@@QAEXPAVCProng@CDefendingCombatantInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCProng@CDefendingCombatantInfo@@V12@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CProng@CDefendingCombatantInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GCProng@CDefendingCombatantInfo@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VCProng@CDefendingCombatantInfo@@@std@@YAXPAVCProng@CDefendingCombatantInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$__destroy_aux@PAVCProng@CDefendingCombatantInfo@@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCProng@CDefendingCombatantInfo@@V12@@std@@YAXPAVCProng@CDefendingCombatantInfo@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCProng@CDefendingCombatantInfo@@@std@@YAXPAVCProng@CDefendingCombatantInfo@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??1CCombatRing@CDefendingCombatantInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	71	-	n	n	??_GCCombatRing@CDefendingCombatantInfo@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$_Destroy@VCCombatRing@CDefendingCombatantInfo@@@std@@YAXPAVCCombatRing@CDefendingCombatantInfo@@@Z

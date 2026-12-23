@@ -1,0 +1,14 @@
+??$_Destroy@PAVCCombatRing@CDefendingCombatantInfo@@@std@@YAXPAVCCombatRing@CDefendingCombatantInfo@@0@Z
+??$_Destroy@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@std@@YAXPAU?$pair@$$CB_KPAVCThingCreatureBase@@@0@@Z
+??$__destroy@PAVCCombatRing@CDefendingCombatantInfo@@V12@@std@@YAXPAVCCombatRing@CDefendingCombatantInfo@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$_Rb_tree_base@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCCombatRing@CDefendingCombatantInfo@@V12@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@std@@@std@@QAE@XZ
+??1?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@QAE@XZ
+??1?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAE@XZ
+??1CCombatWheel@CDefendingCombatantInfo@@QAE@XZ
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@I@Z
+?deallocate@?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@QAEXPAVCCombatRing@CDefendingCombatantInfo@@I@Z

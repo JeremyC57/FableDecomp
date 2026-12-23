@@ -21,6 +21,11 @@
 //   same-TU `__declspec(noinline)` bodies that never read their tags, so VC7.1 homes the interface key, every tag and
 //   the discarded inserter on the dead `thing` slot.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/ParticleAndEndPoints.h"
+#include "engine/AttackParticleAndEndPoints.h"
+extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 inline void* operator new(unsigned int, void* p) { return p; }
 
 class CTCBase;
@@ -96,10 +101,9 @@ public:
     }
 };
 
-struct ParticleAndEndPoints;
-struct AttackParticleAndEndPoints;
 
 namespace std {
+template <class _Container> class back_insert_iterator;
 
 struct __false_type { __false_type() { } };
 struct input_iterator_tag { input_iterator_tag() { } };
@@ -192,22 +196,21 @@ public:
     const_iterator begin() const { return this->_M_start; }
     const_iterator end() const { return this->_M_finish; }
     size_type size() const { return size_type(this->_M_finish - this->_M_start); }
-    ~vector();
+    ~vector()
+    {
+        pointer __last = this->_M_finish;
+        for (pointer __first = this->_M_start; __first != __last; ++__first)
+            _Destroy(__first);
+        if (this->_M_start != 0)
+            free(this->_M_start);
+    }
     vector<_Tp, _Alloc>& operator=(const vector<_Tp, _Alloc>& __x);      // 0x0076B1E0 (ParticleAndEndPoints)
     void reserve(size_type __n);                                          // 0x00721240 (the slot defs)
     protected:
     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
                             bool __atend = false);                        // 0x005B3275
     public:
-    void push_back(const _Tp& __x)
-    {
-        if (this->_M_finish != this->_M_end_of_storage._M_data) {
-            new (this->_M_finish) _Tp(__x);
-            ++this->_M_finish;
-        }
-        else
-            _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
-    }
+    template <class _Container> friend class back_insert_iterator;
     iterator erase(iterator __first, iterator __last)
     {
         pointer __i = __copy_ptrs(__last, this->_M_finish, __first, _TrivialAss());
@@ -223,7 +226,20 @@ protected:
     _Container* container;
 public:
     explicit back_insert_iterator(_Container& __x) : container(&__x) { }
-    back_insert_iterator<_Container>& operator=(const typename _Container::value_type& __value);
+    // Fidelity: scaffolding, not retail: STLport writes container->push_back(value); its body is written out here, because this speed-mode
+    //   object would carry an unused copy of push_back that differs from the size-mode home 0x005B3325.
+    back_insert_iterator<_Container>& operator=(const typename _Container::value_type& __value)
+    {
+        typedef typename _Container::value_type _Tp;
+        _Container* const __c = container;
+        if (__c->_M_finish != __c->_M_end_of_storage._M_data) {
+            new (__c->_M_finish) _Tp(__value);
+            ++__c->_M_finish;
+        }
+        else
+            __c->_M_insert_overflow(__c->_M_finish, __value, __false_type(), 1UL, true);
+        return *this;
+    }
     back_insert_iterator<_Container>& operator*() { return *this; }
     back_insert_iterator<_Container>& operator++() { return *this; }
     back_insert_iterator<_Container>& operator++(int) { return *this; }

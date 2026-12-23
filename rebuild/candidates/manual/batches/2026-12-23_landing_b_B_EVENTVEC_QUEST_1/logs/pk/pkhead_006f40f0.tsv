@@ -1,0 +1,5 @@
+# leaf ??$__uninitialized_fill_n@VCCombatRing@CDefendingCombatantInfo@@@std@@YIPAVCCombatRing@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CProngVector@CDefendingCombatantInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0CCombatRing@CDefendingCombatantInfo@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??$_Construct@VCCombatRing@CDefendingCombatantInfo@@V12@@std@@YAXPAVCCombatRing@CDefendingCombatantInfo@@ABV12@@Z

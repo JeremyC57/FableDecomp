@@ -1,0 +1,5 @@
+# leaf ?SetCreatureGenerationEnabledDuringScript@CQuestManager@@QAEXABVCCharString@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SRandomAccessIteratorTag@@QAE@XZ
+NEQ	NEQ	004b8e40	a	strong	32	427	y	y	?FindString_004b8e40@@YIPAVCCharString@@PAV1@0ABV1@ABUSRandomAccessIteratorTag@@@Z
+NEQ	NEQ	0044bff0	a,b	strong	18	59	y	y	?push_back@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z
+NEQ	NEQ	004b8770	a,b,c	strong	20	72	y	y	?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@@Z

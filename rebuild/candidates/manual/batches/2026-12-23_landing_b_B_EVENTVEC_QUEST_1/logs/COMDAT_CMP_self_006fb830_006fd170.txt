@@ -1,0 +1,7 @@
+selection	2	2	same
+size	101	101	same
+value	0	0	same
+bytes	3a5764c46091c68c8732899ddc126a157e369ae5	3a5764c46091c68c8732899ddc126a157e369ae5	same
+relocs	1	1	same
+  reloc	+4a	type 20	?Copy@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXABV1@@Z
+IDENTICAL

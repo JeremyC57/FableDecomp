@@ -79,6 +79,11 @@ public:
   long GetIndex() const { return Index; }
   float GetRotationAngle() const { return RotationAngle; }
 #endif
+#ifdef FABLE_RETAIL_CCOMBATRING_DEBUGPRONGVECTORS
+  // Opt-in (row 0x006EB8A0): Ego_r.pdb (0x00714F00) + FableWin.pdb (0x0240E4F0) ?DebugGetAllProngVectors@CCombatRing@CDefendingCombatantInfo@@QBEX
+  // AAV?$vector@U?$pair@VC3DVector@@_N@std@@..@std@@M@Z, out of line in retail (landed). Declaration only: no layout change.
+  void DebugGetAllProngVectors(std::vector<std::pair<C3DVector,bool> >& prong_vectors, float scale) const;   // 0x006EB8A0
+#endif
   float RotationAngle;float DeltaRotation;long Index;float RingThickness;std::vector<CProng> Prongs;};
  class CCombatWheel {public:
 #ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PASS22_INIT

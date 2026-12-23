@@ -1,0 +1,6 @@
+# leaf ?push_back@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAEXABVCCombatRing@CDefendingCombatantInfo@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0CCombatRing@CDefendingCombatantInfo@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	y	??$_Construct@VCCombatRing@CDefendingCombatantInfo@@V12@@std@@YAXPAVCCombatRing@CDefendingCombatantInfo@@ABV12@@Z
+NEQ	NEQ	006f4750	a	pickany	43	252	y	y	?_M_insert_overflow@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAEXPAVCCombatRing@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z

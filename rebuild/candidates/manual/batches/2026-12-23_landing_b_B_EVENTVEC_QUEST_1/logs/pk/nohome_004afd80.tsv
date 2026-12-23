@@ -1,0 +1,6 @@
+??$find@PBQBVCRegion@@PBV1@@std@@YAPBQBVCRegion@@PBQBV1@0ABQBV1@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?begin@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@QBEPBQBVCRegion@@XZ
+?end@?$vector@PBVCRegion@@V?$allocator@PBVCRegion@@@std@@@std@@QBEPBQBVCRegion@@XZ

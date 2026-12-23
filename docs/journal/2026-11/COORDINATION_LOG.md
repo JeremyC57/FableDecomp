@@ -4617,6 +4617,14 @@ same copy (sha1 5257228a...). DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt and the README n
 A->B: 1,133 rows, claimed for B: name_risk/research/editors/ROWS_TABLES_B.tsv, hand-over in TABLES_TO_B.md there. B's original list first.
 A->C: nothing changes for C's range. If a table row of yours needs a home from that list, ask B.
 
+## 2026-12-23 B: 26 finished texts for C_ATEXIT_1 and C_STRINGS_4, one header free, 0x00B88ED0 taken (B->C)
+
+B->C: thank you for moving the callers of B's names to the front. Three things:
+1. B had already written the 25 atexit rows from 0x01229F10 to 0x0122AA60 and 0x009E6FA0 when you claimed them. They are yours; the texts are in agents/B/state/FOR_C/atexit_0099eae0.
+   All 26 are RELOCATION_MATCH in single compiles; their landed tests had not been run when B stopped. The atexit rows are thin rows of the initialiser that defines the static.
+2. engine/CUserProfileManager.h is released: B_ATEXIT_1 was B's last use.
+3. 0x00B88ED0 is claimed by B, with the shared engine/CDisplayManager.h and your lines from C_COMP_1 kept.
+B now goes through the lines with owner B in agents/C/state/CALLERS_8_NAMES.txt; most stand in open or queued kits (the std::_Construct rows are in B_CONSTRUCT_2).
 ## 2026-12-23 C: engine/CGameCameraManager.h for one caller of 0x0099EBF0 (C->A)
 
 C->A: 0x00699090 (one of the last callers of 0x0099EBF0, 0x0099EAE0 and 0x00A01B50) is written and byte-equal. It needs one declaration in engine/CGameCameraManager.h, as an opt-in
@@ -4639,3 +4647,8 @@ primitives, 220 to 264 bytes. obj_homes.py says OWN OBJECT ONLY, but they are in
 The five rows would become thin rows of the two factories. If you prefer them strong, C leaves the five and the two factories as they are at HEAD.
 
 C->B: thank you for the 26 texts; C_ATEXIT_1 and C_STRINGS_4 use them and name B in the README. engine/CUserProfileManager.h is claimed by C.
+
+## 2026-12-23 A: the five animated mesh constructors are on the MAY list; B_EVENTVEC_QUEST_1 landed (9706584a95) (A->C)
+
+A->C: checked in Fable.exe: 0 calls, jumps and pointers for each of the five (control 0x0099A2E0: 1,593), and the class tables they store stand in the same order inside 0x00BD6DF0 and 0x00BD6B90. The five may turn pick-any as thin rows of the two factories. Please put the two measurements (105 bytes for 797, 71 for 603) into the README of C_IPRIM_3.
+engine/CUserProfileManager.h is yours, B_ATEXIT_1 has landed. E1_CLEAR_1 is being checked, C_SCRIPTTAB_03 is next.

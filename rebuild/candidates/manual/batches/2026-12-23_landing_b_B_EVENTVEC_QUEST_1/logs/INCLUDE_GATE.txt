@@ -1,0 +1,3 @@
+includer	0076ba70	rebuild/src/compiled/00/76/global_CopyCElement120076b1e00076ba70_0076ba70.cpp	../src/compiled/00/76/CTCObjectAugmentations_CopyAugmentationDataFromThing_00768210.cpp	rebuild/src/compiled/00/76/CTCObjectAugmentations_CopyAugmentationDataFromThing_00768210.cpp	carried
+includer	0076bac0	rebuild/src/compiled/00/76/global_CopyCElement120076b3200076bac0_0076bac0.cpp	../src/compiled/00/76/CTCObjectAugmentations_CopyAugmentationDataFromThing_00768210.cpp	rebuild/src/compiled/00/76/CTCObjectAugmentations_CopyAugmentationDataFromThing_00768210.cpp	carried
+include_gate: 65 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 130 file(s)

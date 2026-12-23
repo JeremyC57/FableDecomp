@@ -1,0 +1,9 @@
+# leaf ?__copy@@YI?AUback_insert_iterator@@PBV?$CDefPointer@$$CBVCThingBaseDef@@@@0U1@ABUrandom_access_iterator_tag@@PAH@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Dback_insert_iterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Eback_insert_iterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$_Construct@V?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@@YAXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?push_back@CDefPointerVector@@QAEXABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+NOHOME_EQ	NOHOME_EQ	00721d30	nohome	pickany	68	68	n	n	??4back_insert_iterator@@QAEAAU0@ABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z

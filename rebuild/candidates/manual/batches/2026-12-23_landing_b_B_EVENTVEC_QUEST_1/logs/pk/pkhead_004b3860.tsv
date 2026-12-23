@@ -1,0 +1,12 @@
+# leaf ?AddPRegion@CActiveQuest@CQuestManager@@QAEXPBVCRegion@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+NEQ	NEQ	004b7550	a	strong	34	112	y	y	?FindRegion@@YIPAPBVCRegion@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?CopyTrivial@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CRegionVector@@QAEPAPBVCRegion@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CRegionVector@@QAEPAPBVCRegion@@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?erase@CRegionVector@@QAEPAPBVCRegion@@PAPBV2@0@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@CRegionVector@@QAEXXZ
+NEQ	NEQ	004ba640	a	strong	32	216	y	y	?_M_insert_overflow@CRegionVector@@QAEXPAPBVCRegion@@ABQBV2@ABU__true_type@@I_N@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?find@@YAPAPBVCRegion@@PAPBV1@0ABQBV1@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@CRegionVector@@QAEXABQBVCRegion@@@Z

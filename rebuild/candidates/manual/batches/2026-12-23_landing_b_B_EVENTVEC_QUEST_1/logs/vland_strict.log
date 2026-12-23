@@ -1,0 +1,45 @@
+addr       parity           behav  name
+0042a1e3   RELOCATION_MATCH PASS   clear
+004afdd0   RELOCATION_MATCH PASS   IsActiveQuestInRegion
+004b7550   MATCH            PASS   __find<CRegion const**>
+006eb8a0   RELOCATION_MATCH PASS   DebugGetAllProngVectors
+006f44e0   RELOCATION_MATCH PASS   CCombatRing*>
+006fbae0   RELOCATION_MATCH PASS   __uninitialized_copy
+
+WINS: 6
+  0042a1e3 RELOCATION_MATCH std::_List_base<NUISystem::CObserver*>::?clear@?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAEXXZ
+  004afdd0 RELOCATION_MATCH CQuestManager::?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z
+  004b7550 MATCH std::??$__find@PAPBVCRegion@@PBV1@@std@@YIPAPBVCRegion@@PAPBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z
+  006eb8a0 RELOCATION_MATCH CDefendingCombatantInfo::CCombatRing::?DebugGetAllProngVectors@CCombatRing@CDefendingCombatantInfo@@QBEXAAV?$vector@U?$pair@VC3DVector@@_N@std@@V?$allocator@U?$pair@VC3DVector@@_N@std@@@2@@std@@M@Z
+  006f44e0 RELOCATION_MATCH std::??$__destroy_aux@PAVCCombatRing@CDefendingCombatantInfo@@@std@@YIXPAVCCombatRing@CDefendingCombatantInfo@@0ABU__false_type@0@@Z
+  006fbae0 RELOCATION_MATCH std::??$__uninitialized_copy@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@PAU10@00ABU__false_type@0@@Z
+addr       parity           behav  name
+0042ac25   RELOCATION_MATCH PASS   ~_List_base
+004b01b0   RELOCATION_MATCH PASS   IsRegionValidInRegionLockingMode
+004b8050   RELOCATION_MATCH PASS   clear
+006f3260   RELOCATION_MATCH PASS   _M_insert_overflow
+006f4750   RELOCATION_MATCH PASS   _M_insert_overflow
+006fbc50   RELOCATION_MATCH PASS   CEvent,32> >*>
+
+WINS: 6
+  0042ac25 RELOCATION_MATCH std::_List_base<NUISystem::CObserver*>::??1?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ
+  004b01b0 RELOCATION_MATCH CQuestManager::?IsRegionValidInRegionLockingMode@CQuestManager@@QBE_NABVCRegion@@@Z
+  004b8050 RELOCATION_MATCH std::_List_base<CIntelligentPointer<CThing> >::?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ
+  006f3260 RELOCATION_MATCH std::vector<pair<C3DVector,bool>>::?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@_N@std@@V?$allocator@U?$pair@VC3DVector@@_N@std@@@2@@std@@IAEXPAU?$pair@VC3DVector@@_N@2@ABU32@ABU__false_type@2@I_N@Z
+  006f4750 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@IAEXPAVCCombatRing@CDefendingCombatantInfo@@ABV34@ABU__false_type@2@I_N@Z
+  006fbc50 RELOCATION_MATCH std::??$__copy@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@PAU12@H@std@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+addr       parity           behav  name
+0042bec0   RELOCATION_MATCH PASS   ~CObservable
+004b74e0   MATCH            PASS   __find<CRegion const* const*>
+004b8770   RELOCATION_MATCH PASS   erase
+006f40f0   RELOCATION_MATCH PASS   __uninitialized_fill_n
+006f4d00   RELOCATION_MATCH PASS   _M_insert
+006fcf40   RELOCATION_MATCH PASS   Insert
+
+WINS: 6
+  0042bec0 RELOCATION_MATCH NUISystem::CObservable::??1CObservable@NUISystem@@QAE@XZ
+  004b74e0 MATCH std::??$__find@PBQBVCRegion@@PBV1@@std@@YIPBQBVCRegion@@PBQBV1@0ABQBV1@ABUrandom_access_iterator_tag@0@@Z
+  004b8770 RELOCATION_MATCH std::vector<CCharString>::?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@@Z
+  006f40f0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCCombatRing@CDefendingCombatantInfo@@IV12@@std@@YIPAVCCombatRing@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z
+  006f4d00 RELOCATION_MATCH std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CCombatantInfo>, std::_Select1st<std::pair<unsigned __int64 const, CCombatantInfo> >, std::less<unsigned __int64 >, std::allocator<std::pair<unsigned __int64 const, CCombatantInfo> > >::?_M_insert@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CB_KUCCombatantInfo@@@2@0@Z
+  006fcf40 RELOCATION_MATCH CVectorMap<unsigned long, CSmallVector<NAnimationEvents::CEvent,32> >::?Insert@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QAEXABKABV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@Z

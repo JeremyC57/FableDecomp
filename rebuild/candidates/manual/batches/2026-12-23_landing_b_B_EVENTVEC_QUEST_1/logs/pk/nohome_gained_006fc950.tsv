@@ -1,0 +1,8 @@
+??$__destroy@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@U12@@std@@YAXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@00@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??4?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEAAV0@ABV0@@Z
+?Allocate@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXK@Z
+?_M_clear@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@IAEXXZ
+?_M_set@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@IAEXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@00@Z
+??4?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@QAEAAU01@ABU01@@Z

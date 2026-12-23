@@ -1,4 +1,5 @@
 // CTCThingOwner::OnKill() -- kills every owned thing (for_each with CKillThing(CallOnDie)) and then clears the owned-object list
+// Leaf: ?OnKill@CTCThingOwner@@UAEXXZ
 // Retail: Fable.exe @ 0x0071B200, 56 bytes (vtable 0x012412A4 slot 14).
 // Callees: the for_each instance over list<CIntelligentPointer<CThing> > with CKillThing 0x0071B590
 //          (__fastcall: the CKillThing result through the hidden pointer in ecx, both iterators and the
@@ -12,6 +13,11 @@
 //        mov [eax],ecx`), end() first; the returned functor (non-POD: hidden pointer) lands in the
 //        frame's top byte (`lea ecx,[esp+13h]`) and is dropped. `&ObjectList` is kept in esi for clear().
 class CThing;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "stlport/fable_containers.h"
 
 struct SThingNode {                             // STLport _List_node<CIntelligentPointer<CThing> >
     SThingNode* Next;
@@ -25,11 +31,10 @@ struct CThingListIterator {
     CThingListIterator(const CThingListIterator& other) : m_node(other.m_node) {}
 };
 
-struct CThingList {                             // 4-byte STLport list: the sentinel pointer only
-    SThingNode* m_node;
-    CThingListIterator begin() { return CThingListIterator(m_node->Next); }
-    CThingListIterator end() { return CThingListIterator(m_node); }
-    void clear();                               // 0x004B8050
+struct CThingList : std::list<CIntelligentPointer<CThing> > {   // 4-byte STLport list; begin / end give the iterator for_each 0x0071B590 is landed with
+    SThingNode* Head() { return (SThingNode*)_M_node._M_data; }
+    CThingListIterator begin() { return CThingListIterator(Head()->Next); }
+    CThingListIterator end() { return CThingListIterator(Head()); }
 };
 
 class CKillThing { public:

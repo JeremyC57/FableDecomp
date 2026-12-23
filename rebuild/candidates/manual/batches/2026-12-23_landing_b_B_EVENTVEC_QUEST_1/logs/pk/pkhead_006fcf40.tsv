@@ -1,0 +1,5 @@
+# leaf ?Add@CVectorMap_AnimEvents@@QAEXABKABUCSmallVector_CEvent32@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CSmallVector_CEvent32@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??1CSmallVector_CEvent32@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0SAnimEventsPair@@QAE@ABKABUCSmallVector_CEvent32@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1SAnimEventsPair@@QAE@XZ

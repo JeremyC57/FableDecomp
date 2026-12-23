@@ -29,6 +29,7 @@ public:
             Copy(other);
         return *this;
     }
+protected:
     void Copy(const CSmallVector& other);                 // 0x006FB5C0
 };
 
