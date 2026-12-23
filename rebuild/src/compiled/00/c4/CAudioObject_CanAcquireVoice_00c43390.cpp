@@ -6,7 +6,7 @@
 //   table 0x0139C988 (four 0x18-byte records; 0x00C43530 reads their +8 object-caps words). The manifest's
 //   "NCreatureMode_EvaluateAnimState" is propagated.
 // Callees: GetDesc 0x00C3C4A0 (`lea eax,[ecx+10h]`; the descriptor's first word is the format mode), the error
-//   object's SetError 0x00C3D090 (g_audioSystem 0x0143BB58).
+//   object's SetError 0x00C3D090 (CODA 0x0143BB58).
 // Shape: the buffer's streamed bit is an inline accessor `(m_state >> 2) & 1` (`shr edx,2 ; test dl,1`; a bit-field
 //   gives `test byte ptr [ecx+2Ch],4`); `streamed` is set in both arms (`mov bl,1` / `xor bl,bl`), the late
 //   streamed-only-hardware failure returns false WITHOUT a second SetError (it jumps into the first error block's
@@ -33,12 +33,8 @@ struct SVoiceCaps {
     unsigned long m_words[2];               // +0x10
 };
 
-class CCodaContext { public:
-    void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
-};
-class CAudioSystem {
-};
-extern CAudioSystem g_audioSystem;          // 0x0143BB58
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#include "engine/CCodaContext.h"   // CODA 0x0143BB58
 
 class CAudioObject {
 public:
@@ -55,7 +51,7 @@ bool CAudioObject::CanAcquireVoice(CSoundBuffer* buffer, unsigned long flags, co
     if (buffer && buffer->IsStreamed()) {
         streamed = true;
         if (missing) {
-            ((CCodaContext*)&g_audioSystem)->SetError(-14);
+            CODA.SetError(-14);
             return false;
         }
     } else

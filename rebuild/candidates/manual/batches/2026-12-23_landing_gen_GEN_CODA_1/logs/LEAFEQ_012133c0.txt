@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L1902 in HEAD, $L2026 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z -> ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z
+LEAFEQ_EH map line used: _AudioObject_SetSource@8 -> _CODA_SourceSetBuffer@8
+LEAFEQ_EH map line used: _AudioSystem_SetModeFlags@4 -> _CODA_3DSourceCreate@4
+LEAFEQ_EH map line used: _AudioSystem_SetOutputFlags@4 -> _CODA_2DSourceCreate@4
+LEAFEQ_EH map line used: __ehhandler$?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z -> __ehhandler$?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z
+LEAFEQ_EH other functions in the objects, not compared: 4 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 846 bytes, 2 tied and 0 named sections, 54 bytes, 42 relocations, 5 map lines used)

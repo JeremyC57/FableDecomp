@@ -1,0 +1,33 @@
+orphan check: 29 symbols to census (--symbols)
+orphan check: 223 landed candidate objects
+orphan check: preprocessor cache 223 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 223 hits, 0 compiled ($S/orphan_cache)
+  ??0CCodaListener@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Create@CCodaListener@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateCodaContext@@YIPAXPAXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateHw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSpeakerSeparation@CSalPlatform@@QBEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseSource@CCodaContext@@QAEXPAVCCodaSource@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?SetCoords@CCodaContext@@QAEXW4CCOORDINATES@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMacroFxFactor@CCodaContext@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  _CODA_2DSourceCreate@4: 0 landed objects define or reference it, 0 not cleared
+  _CODA_3DSourceCreate@4: 0 landed objects define or reference it, 0 not cleared
+  _CODA_Create@8: 0 landed objects define or reference it, 0 not cleared
+  _CODA_DebugSetMessages@4: 0 landed objects define or reference it, 0 not cleared
+  _CODA_GetOutputConfig@8: 0 landed objects define or reference it, 0 not cleared
+  _CODA_GetPlatformDefaults@4: 0 landed objects define or reference it, 0 not cleared
+  _CODA_HRTFFull@0: 0 landed objects define or reference it, 0 not cleared
+  _CODA_ListenerCreate@0: 0 landed objects define or reference it, 0 not cleared
+  _CODA_ListenerRelease@4: 0 landed objects define or reference it, 0 not cleared
+  _CODA_Process@0: 0 landed objects define or reference it, 0 not cleared
+  _CODA_SetCoordinateSystem@4: 0 landed objects define or reference it, 0 not cleared
+  _CODA_SetHeadroom@4: 0 landed objects define or reference it, 0 not cleared
+  _CODA_SetMacroFXFactor@4: 0 landed objects define or reference it, 0 not cleared
+  _CODA_SourceRelease@4: 0 landed objects define or reference it, 0 not cleared
+  _CODA_SourceSetBuffer@8: 0 landed objects define or reference it, 0 not cleared
+  _SAL_GetPlatformDefaults: 0 landed objects define or reference it, 0 not cleared

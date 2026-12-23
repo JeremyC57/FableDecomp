@@ -1,0 +1,2 @@
+LEAFEQ_DATA_ADDEND +0x5b ?g_audioFlags@@3KA 0x0139C9FC+0 == ?g_SalCaps@@3U_CCAPS@@A 0x0139C988+116 = 0x0139C9FC
+LEAFEQ PASS (110 bytes, 6 relocations, map 2 lines)

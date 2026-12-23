@@ -1,0 +1,19 @@
+# leaf ??0CCodaFrameStreamer@@QAE@KJKKM@Z  source_a=yes  
+EQ	EQ	00c493e0	b,c	pickany	7	7	n	n	??1CFrameStreamer@@UAE@XZ
+EQ	EQ	00c493f0	b,c	pickany	31	31	n	n	??_GCFrameStreamer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CFrameStreamer@@QAE@XZ
+EQ_AMBIG	EQ	00c49a70	b,c	pickany	76	76	n	n	??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ
+EQ_AMBIG	NEQ	01215aa0	c	pickany	76	8	n	n	??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1067
+EQ	EQ	01215aa8	a2	static	10	-	n	n	__ehhandler$??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1092
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1093
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1094
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1095
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1096
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1097
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1098
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CCodaFrameStreamer@@QAE@KJKKM@Z
+EQ	EQ	00c4a170	b,c	pickany	30	30	n	y	??_GCCodaFrameStreamer@@UAEPAXI@Z

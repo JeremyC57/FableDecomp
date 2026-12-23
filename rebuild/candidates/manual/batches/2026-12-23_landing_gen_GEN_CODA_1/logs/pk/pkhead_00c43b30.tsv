@@ -1,0 +1,3 @@
+# leaf ?AttachConfiguredBackend@CAudioObject@@QAEJPAUCSoundBuffer@@KPBUSVoiceCaps@@1PAPAVCVoice@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsStreamed@CSoundBuffer@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsSeekable@CSoundBuffer@@QBE_NXZ

@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+MSVCRT.lib(ti_inst.obj) : error LNK2005: "private: __thiscall type_info::type_info(class type_info const &)" (??0type_info@@AAE@ABV0@@Z) already defined in LIBC.lib(typinfo.obj)
+MSVCRT.lib(ti_inst.obj) : error LNK2005: "private: class type_info & __thiscall type_info::operator=(class type_info const &)" (??4type_info@@AAEAAV0@ABV0@@Z) already defined in LIBC.lib(typinfo.obj)
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_gen_GEN_CODA_1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

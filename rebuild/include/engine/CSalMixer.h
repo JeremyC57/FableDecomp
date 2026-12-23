@@ -42,6 +42,10 @@ public:
  void MixFrameDiscrete5Point1(const short* pInput, const unsigned short* const gains);
  void MixFrameDiscrete5Point1Fade(const short* pInput, const unsigned short* const gains, const short* const steps);
 #endif
+#ifdef FABLE_RETAIL_CSALPLATFORM_SETHEADROOM
+ // Retail opt-in (GEN_SDK_3; default off): SDK 2.10 ?SetHeadroom@CSalMixer@@QAEXI@Z (pick-any: inline in the SDK header).
+ void SetHeadroom(unsigned int headroomBits){m_headroomBits=headroomBits;Reset();}
+#endif
  virtual void Reset();virtual void MixFrameClear();
  virtual void MixFrame(const float*,int*);
  virtual void MixFrame(const float*,int*,unsigned short);

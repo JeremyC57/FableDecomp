@@ -9,5 +9,9 @@ typedef enum {C_OUTPUTDEV_DEFAULT=0,C_OUTPUTDEV_NULL=1,C_OUTPUTDEV_DS=2,C_OUTPUT
 typedef enum {C_OUTPUTDEV_DUMMY=0xFFFFFFFF,C_OUTPUTDEV_NULL=-1,C_OUTPUTDEV_DEFAULT=0,C_OUTPUTDEV_DS,C_OUTPUTDEV_MM,C_OUTPUTDEV_KS} COUTPUTDEVICE;
 #endif
 struct CPLATFORMDESC {int nSW2DVoices,nSW3DVoices;unsigned int nSWMixFrameSamples;int bDisableHWAcceleration;const _GUID*pGuid;void*hWnd;COUTPUTDEVICE SWOutputDevice;};
+#ifdef FABLE_RETAIL_SAL_GETPLATFORMDEFAULTS
+// Retail opt-in (GEN_SDK_3; default off): SDK 2.10 CODAApi.lib SALApiWin32.obj _SAL_GetPlatformDefaults, retail 0x00C3E260.
+extern "C" void __cdecl SAL_GetPlatformDefaults(CPLATFORMDESC* pPlatform);
+#endif
 #endif
 #endif

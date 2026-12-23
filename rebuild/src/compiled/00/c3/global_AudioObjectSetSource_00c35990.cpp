@@ -1,44 +1,37 @@
-// _global::AudioObject_SetSource(CAudioObject* object, CAudioSource* source) -- libpk audio API: refuses (error -6, returns 0) a source whose +0x2C flags have bits 2 and 3 set while its +0xC word is non-zero; otherwise returns the object's bool setter result for the source as a BOOL
-// Leaf: ?AudioObject_SetSource@@
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35990, 79 bytes, __stdcall `ret 8`. Descriptive name (no PDB covers libpk):
-//   the catalog's `Inventory_OnItemEquipped_ValidateWeapon` is propagated. Caller: 0x00C274BE.
-// Callees: the global audio system (0x0143BB58)'s SetError @ 0x00C3D090 and the object's setter @ 0x00C43E20
-//   (__fastcall, one pointer, returns a bool).
-// Shape: a null source skips the checks (the setter gets `xor esi,esi`); the flag bits come through inline
-//   `(m_flags >> n) & 1` accessors (`mov edx,eax ; shr edx,2 ; test dl,1` -- 1-bit fields give `test al,4`);
-//   `set ? 1 : 0` gives the `neg al ; sbb ; neg` tail. Retry pass 3: the checked local assigned in both arms of an
-//   if/else (`if (source == 0) checked = 0; else { checked = source; ...checks... }`) gives retail's fall-through
-//   null arm with the checks moved to the end (a `checked = 0` initialiser hoists `xor esi,esi` above the test).
-class CCodaContext { public:
-    void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
-};
-struct CAudioSystem {
-};
-extern CAudioSystem g_audioSystem;           // 0x0143BB58
+// CODA_SourceSetBuffer(CHANDLE hSource, CHANDLE hBuffer) -- give a source its buffer, or none: refuses (error -6, returns 0) a remote streaming buffer that is in use already
+// Leaf: _CODA_SourceSetBuffer@8
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35990, 79 bytes, __stdcall `ret 8`. Its caller is 0x00C271F0 (call at 0x00C274BE).
+// Name: GameCODA 2.10 SDK CODAApi.lib, ApiSource.obj _CODA_SourceSetBuffer@8 (one source): the same test of bits 2 and 3 of the buffer's word +0x2C and of its
+//   word +0x0C, the same error -6 through ?SetError@CCodaContext@@QAEXH@Z 0x00C3D090 on ?CODA@@3VCCodaContext@@A 0x0143BB58, the same call of
+//   ?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z 0x00C43E20. The SDK first asks both handles for their kind, a query the game's library does not have.
+// Shape: a null buffer skips the checks (the setter gets `xor esi,esi`); the checks are the SDK's inline IsRemote, IsStreaming and IsUsed of the buffer.
+//   Each bit test comes out as `mov edx,eax ; shr edx,2 ; test dl,1`;
+//   `set ? 1 : 0` gives the `neg al ; sbb ; neg` tail. The checked local is assigned in both arms of the
+//   if/else, which gives retail's fall-through null arm with the checks moved to the end.
+#define FABLE_RETAIL_CODA_API
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CCODASOURCE_SETNOTPLAYING
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
+#define FABLE_RETAIL_CSALBUFFERBASE_ISREMOTE
+#define FABLE_RETAIL_CSALBUFFERBASE_ISUSED
+#include "engine/CCodaContext.h"   // CODA 0x0143BB58
+#include "engine/CCodaSource.h"
+#include "engine/CSalBuffer.h"
+#include "engine/CodaPositionApi.h"
 
-struct CAudioSource {
-    unsigned char _pad00[0x0c];
-    long          m_pending;                 // +0x0C
-    unsigned char _pad10[0x2c - 0x10];
-    unsigned long m_flags;                   // +0x2C
-    bool IsStreamed() const { return (m_flags >> 2) & 1; }
-    bool IsLocked() const { return (m_flags >> 3) & 1; }
-};
-struct CAudioObject {
-    bool SetSource(CAudioSource* source);    // 0x00C43E20
-};
-
-int __stdcall AudioObject_SetSource(CAudioObject* object, CAudioSource* source)
+extern "C" CBOOL FABLE_STDCALL CODA_SourceSetBuffer(CHANDLE hSource, CHANDLE hBuffer)
 {
-    CAudioSource* checked;
-    if (source == 0) {
+    CSalBuffer* checked;
+    if (hBuffer == 0) {
         checked = 0;
     } else {
-        checked = source;
-        if (checked->IsStreamed() && checked->IsLocked() && checked->m_pending) {
-            ((CCodaContext*)&g_audioSystem)->SetError(-6);
+        checked = (CSalBuffer*)hBuffer;
+        if (checked->IsRemote() && checked->IsStreaming() && checked->IsUsed()) {
+            CODA.SetError(-6);
             return 0;
         }
     }
-    return object->SetSource(checked) ? 1 : 0;
+    return ((CCodaSource*)hSource)->SetBuffer(checked) ? 1 : 0;
 }

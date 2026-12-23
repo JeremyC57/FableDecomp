@@ -4,12 +4,14 @@
 // Library: libpk audio (no PDB/RTTI): descriptive names. Callers 0x00C439AA (Stop 0x00C43980, from the ready state)
 //   and 0x00C43AA3. The landed 0x00C43FD0 inlines the short form of the same state store + callback. The
 //   manifest's "CCombatRenderState_SetStateValue" is propagated.
-// Callees: the voice manager (g_pVoiceManager 0x0143BB5C): Count 0x00C3EAA0, Uncount 0x00C3EB00, Release 0x00C4D070;
+// Callees: the voice manager (the platform of CODA, 0x0143BB58 + 4): Count 0x00C3EAA0, Uncount 0x00C3EB00, Release 0x00C4D070;
 //   the `__stdcall` state-change callback at +0xDC (object, low 16 flag bits, data +0xE0).
 // Shape: the argument is masked first (`and edi,7Fh`) and compared with the cached old state; a three-case switch
 //   (VC7.1 `sub ecx,0 / sub ecx,2 / sub ecx,6`, case bodies laid out 8, 2, 0 in either source order); the flag
 //   accessors are shifts (`shr ecx,9 ; test cl,1`), the state store `and 0FFFFFF80h ; or eax,edi`, and the bit-8
 //   clear works on the stored register; the callback re-reads the flags.
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#include "engine/CCodaContext.h"   // CODA 0x0143BB58
 class CVoice;
 
 class CVoiceManager {
@@ -18,7 +20,6 @@ public:
     void Uncount(CVoice* voice);            // 0x00C3EB00
     void Release(CVoice* voice);            // 0x00C4D070
 };
-extern CVoiceManager* g_pVoiceManager;      // 0x0143BB5C
 
 class CAudioObject;
 typedef void (__stdcall *TStateCallback)(CAudioObject* object, unsigned long flags, void* data);
@@ -50,18 +51,18 @@ void CAudioObject::SetState(unsigned long state)
         switch (state) {
         case 0:
             if (old != 8 && old != 1 && old != 0x10)
-                g_pVoiceManager->Uncount(m_pVoice);
+                ((CVoiceManager&)CODA.GetSal()).Uncount(m_pVoice);
             if (!KeepsVoice()) {
-                g_pVoiceManager->Release(m_pVoice);
+                ((CVoiceManager&)CODA.GetSal()).Release(m_pVoice);
                 m_pVoice = 0;
             }
             break;
         case 2:
-            g_pVoiceManager->Count(m_pVoice);
+            ((CVoiceManager&)CODA.GetSal()).Count(m_pVoice);
             break;
         case 8:
             if (old != 0 && old != 1 && old != 0x10)
-                g_pVoiceManager->Uncount(m_pVoice);
+                ((CVoiceManager&)CODA.GetSal()).Uncount(m_pVoice);
             break;
         }
     }

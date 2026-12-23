@@ -6,9 +6,8 @@
 //   CSteeringGroup stand-in (propagated; `this` is never used). The landed CSoundManagerLH ctor 0x00A3EF00 pushes its 0x30-byte
 //   CSoundSystemSetup and binds exactly this `__stdcall` spelling; the object it returns stores vtable 0x012B1E24 (the CSoundSystem ctor
 //   0x00C094A0 / dtor 0x00C09380) and is driven through slot 4 Initialise / slot 11 SetBufferSize there. Descriptive (libpk, no PDB).
-// Callees: the __fastcall lookup 0x00C1C1A0 taking the setup's +0x24 and +0x2C words (manifest label "CWorldMap::SaveToFile" is wrong;
-//   the callee ignores the second register; its landed spelling LookupSteeringWorldEntry / CSteeringWorldEntry is the earlier landing's,
-//   kept here), operator new 0x00BFEA1A (0x84 bytes), CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) 0x00C094A0.
+// Callees: CreateCodaContext 0x00C1C1A0 (__fastcall) taking the setup's +0x24 and +0x2C words (manifest label "CWorldMap::SaveToFile" is wrong;
+//   the callee ignores the second register; the result is the CODA context, still handed on as a CSteeringWorldEntry*), operator new 0x00BFEA1A (0x84 bytes), CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) 0x00C094A0.
 // Shape: a missing entry or a failed allocation returns 0; `return new CSoundSystem(...)` keeps the allocation in the EH frame slot for
 //   the constructor's unwind.
 struct CSteeringWorldEntry;
@@ -20,7 +19,7 @@ struct CSoundSystemSetup {                      // 0x30 bytes (the landed 0x00A3
     void*         Long2C;                       // +0x2C
 };
 
-CSteeringWorldEntry* __fastcall LookupSteeringWorldEntry(void* worldKey, void* entryKey);   // 0x00C1C1A0
+void* __fastcall CreateCodaContext(void* hWnd, unsigned long);   // 0x00C1C1A0
 
 struct CSoundSystem {                           // vtable 0x012B1E24, 0x84 bytes
     CSoundSystem(CSoundSystemSetup* setup, CSteeringWorldEntry* entry);   // 0x00C094A0
@@ -31,7 +30,7 @@ CSoundSystem* __stdcall CreateSoundSystem_00c096e0(CSoundSystemSetup* setup);
 
 CSoundSystem* __stdcall CreateSoundSystem_00c096e0(CSoundSystemSetup* setup)
 {
-    CSteeringWorldEntry* entry = LookupSteeringWorldEntry(setup->Long24, setup->Long2C);
+    CSteeringWorldEntry* entry = (CSteeringWorldEntry*)CreateCodaContext(setup->Long24, (unsigned long)setup->Long2C);
     if (entry)
         return new CSoundSystem(setup, entry);
     return 0;

@@ -1,0 +1,4 @@
+# leaf ?Init@CUnknownSystem1D8@@QAEJPAXPBUSSystemInitParams@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSystemDeviceBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CSystemDevice@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCSystemDevice@@UAEPAXI@Z

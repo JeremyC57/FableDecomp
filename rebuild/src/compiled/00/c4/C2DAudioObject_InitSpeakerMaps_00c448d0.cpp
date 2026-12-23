@@ -8,8 +8,7 @@
 // Shape: the two loops are written out (an inline helper taking the entry array and level compiles smaller, 104
 //   bytes); both globals are re-read every pass (the entry stores may alias them) and the header count store after
 //   each loop writes the last-read count through the header's register.
-extern long g_speakerCount;                 // 0x0139CA04
-extern unsigned long g_speakerMask;         // 0x0139CA08
+#include "engine/CodaCaps.h"   // g_SalCaps 0x0139C988
 
 struct SSpeakerLevel {
     unsigned long m_speaker;                // +0x00 speaker bit
@@ -42,26 +41,26 @@ bool C2DAudioObject::InitSpeakerMaps()
     if (m_caps & 0x40000) {
         m_pGains = &m_gains;
         unsigned long bit = 1;
-        for (long i = 0; i < g_speakerCount; ++i) {
-            while (!(bit & g_speakerMask))
+        for (long i = 0; i < g_SalCaps.nSpeakers; ++i) {
+            while (!(bit & g_SalCaps.ffSpeakers))
                 bit <<= 1;
             m_gainEntries[i].m_speaker = bit;
             m_gainEntries[i].m_level = 1.0f;
             bit <<= 1;
         }
-        m_gains.m_count = g_speakerCount;
+        m_gains.m_count = g_SalCaps.nSpeakers;
     }
     if (m_caps & 0x20000) {
         m_pLevels = &m_levels;
         unsigned long bit = 1;
-        for (long i = 0; i < g_speakerCount; ++i) {
-            while (!(bit & g_speakerMask))
+        for (long i = 0; i < g_SalCaps.nSpeakers; ++i) {
+            while (!(bit & g_SalCaps.ffSpeakers))
                 bit <<= 1;
             m_levelEntries[i].m_speaker = bit;
             m_levelEntries[i].m_level = 0.0f;
             bit <<= 1;
         }
-        m_levels.m_count = g_speakerCount;
+        m_levels.m_count = g_SalCaps.nSpeakers;
     }
     return true;
 }

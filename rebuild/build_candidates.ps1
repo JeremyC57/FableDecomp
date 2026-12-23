@@ -270499,6 +270499,7 @@ $catalog = @(
         Module = 'CUnknownSystem1D8'
         Source = '00/c3/CUnknownSystem1D8_Init_00c3fd20.cpp'
         TestSource = '00/c3/CUnknownSystem1D8_Init_00c3fd20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3fd20_TEST PASS'
     }
     [pscustomobject]@{
@@ -347063,6 +347064,7 @@ $catalog = @(
         Module = 'CMorphAction_00c3dcd0'
         Source = '00/c3/CMorphAction00c3dcd0_CMorphAction00c3dcd0_00c3ce50.cpp'
         TestSource = '00/c3/CMorphAction00c3dcd0_CMorphAction00c3dcd0_00c3ce50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3ce50_TEST PASS'
     }
     [pscustomobject]@{

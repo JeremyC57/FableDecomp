@@ -15,7 +15,7 @@
 extern "C" double __cdecl log(double x);
 #pragma intrinsic(log)
 
-extern __int64 g_AudioClockRate;                         // 0x0139CA20 (ticks per second)
+#include "engine/CodaCaps.h"   // g_SalCaps 0x0139C988 (RefTimeTicksPerSec 0x0139CA20)
 
 struct SPitchProperties {
     float m_time;                                        // +0x00 seconds
@@ -44,7 +44,7 @@ struct CAudioSource {
 
 void CAudioSource::StartExponentialFade(__int64 now, float duration)
 {
-    FadeTicks = (__int64)(g_AudioClockRate * duration);
+    FadeTicks = (__int64)(g_SalCaps.RefTimeTicksPerSec * duration);
     __int64 ticks = FadeTicks;
     float length = (float)ticks;
     if (length != 0.0f)

@@ -1,0 +1,7 @@
+# leaf ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	_ceilf
+NEQ	NEQ	0057a2d0	b	pickany	20	19	n	n	?ceil@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsLooping@CPhysicalPlayer@@QBE_NXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1901
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z

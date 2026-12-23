@@ -1,0 +1,2 @@
+LEAFEQ_DATA_ADDEND +0x18 ?g_AudioClockRate@@3_JA 0x0139CA20+0 == ?g_SalCaps@@3U_CCAPS@@A 0x0139C988+152 = 0x0139CA20
+LEAFEQ PASS (109 bytes, 2 relocations, map 1 lines)

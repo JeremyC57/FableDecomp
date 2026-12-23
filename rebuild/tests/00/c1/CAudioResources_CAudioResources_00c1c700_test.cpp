@@ -2,9 +2,11 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#define FABLE_RETAIL_CODA_API
 #define FABLE_RETAIL_CODA_OUTPUT_CONFIG
 #define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
 #include "libpk/SoundPosition.h"
+#include "engine/CodaCaps.h"
 
 #include "../tests/00/c1/PositionalAudioManagerFixture.inc"
 
@@ -31,16 +33,15 @@ extern "C" int FABLE_STDCALL CODA_SetOutputConfig(COUTPUTCONFIG config, int sepa
     return 1;
 }
 void CAudioResources::Tick() { std::abort(); }
-struct CDefaultSettings { unsigned long Words[0x28]; };
 static unsigned expectedCall, device;
 static int voice;
-void FABLE_STDCALL QueryDevice(long* type,long* detail) { assert(expectedCall++==0); *type=device; *detail=777; }
-void FABLE_STDCALL SetStreamFlags(long flags) { assert(expectedCall++==1 && flags==0); }
-void FABLE_STDCALL GetDefaultSettings(CDefaultSettings* out) {
+extern "C" void FABLE_STDCALL CODA_GetOutputConfig(COUTPUTCONFIG* config,int* separation) { assert(expectedCall++==0); *config=(COUTPUTCONFIG)device; *separation=777; }
+extern "C" void FABLE_STDCALL CODA_SetCoordinateSystem(CCOORDINATES coords) { assert(expectedCall++==1 && coords==C_COORDS_LHS); }
+extern "C" void FABLE_STDCALL CODA_GetCaps(_CCAPS* out) {
     assert(expectedCall==2 || expectedCall==3); ++expectedCall; std::memset(out,0xa5,sizeof(*out));
 }
-void FABLE_STDCALL SetCallback(void* value) { assert(expectedCall++==4 && !value && outputs==1); }
-void* FABLE_STDCALL CreateVoice() { assert(expectedCall++==5); return &voice; }
+extern "C" void FABLE_STDCALL CODA_SetMacroFXFactor(float factor) { assert(expectedCall++==4 && factor==0.0f && outputs==1); }
+extern "C" CHANDLE FABLE_STDCALL CODA_ListenerCreate() { assert(expectedCall++==5); return &voice; }
 void CAudioResources::Init() { assert(expectedCall++==6); }
 int main() {
     CSoundEventManager manager;

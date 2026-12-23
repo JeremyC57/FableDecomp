@@ -1,0 +1,2 @@
+LEAFEQ_DATA_ADDEND +0x85 ?g_pVoiceManager@@3PAVCVoiceManager@@A 0x0143BB5C+0 == ?CODA@@3VCCodaContext@@A 0x0143BB58+4 = 0x0143BB5C
+LEAFEQ PASS (505 bytes, 10 relocations, map 1 lines)

@@ -30,6 +30,9 @@ typedef enum                                        /* 3D source processing mode
     C_HRTF_VOLPAN   = C_CAPS_3D_VOLPAN              /* Volume/panning                               */
 }
 CHRTFMODE;
+#if defined(FABLE_RETAIL_CODA_API) || defined(FABLE_RETAIL_CCODACONTEXT_SETTINGS)
+typedef enum { C_COORDS_LHS, C_COORDS_RHS } CCOORDINATES;   // CODA.h (SDK 2.10)
+#endif
 
 struct XtcState {
  int bufLeft[16];

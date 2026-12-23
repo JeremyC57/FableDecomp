@@ -7,4 +7,5 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01215BF0, oracle length 11 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x13) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820.cpp"

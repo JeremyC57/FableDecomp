@@ -1,0 +1,5 @@
+# leaf ?UpdateGain@CAudioSource@@QAE_NPBUCFadeParams@@_N_J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	_expf
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	_logf
+EQ	EQ	00c595e0	a,b	pickany	27	27	y	y	?exp@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?log@@YAMM@Z

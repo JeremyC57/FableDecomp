@@ -1,0 +1,2 @@
+LEAFEQ_DATA_ADDEND +0x15 ?g_pHardwareEAX@@3PAUCHardwareEAX@@A 0x0143BB5C+0 == ?CODA@@3VCCodaContext@@A 0x0143BB58+4 = 0x0143BB5C
+LEAFEQ PASS (134 bytes, 8 relocations, map 1 lines)

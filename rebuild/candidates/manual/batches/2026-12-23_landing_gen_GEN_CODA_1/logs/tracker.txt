@@ -1,0 +1,59 @@
+moves 56 expected 56
+
+MOVE	00c1c1a0	split_unknown	->	agree_descriptive	1	?CreateCodaContext@@YIPAXPAXK@Z
+MOVE	00c333e0	split_unknown	->	agree_descriptive	1	_CODA_DebugSetMessages@4
+MOVE	00c33470	split_unknown	->	agree_descriptive	1	_CODA_GetPlatformDefaults@4
+MOVE	00c334d0	split_unknown	->	agree_descriptive	1	_CODA_Create@8
+MOVE	00c33590	split_unknown	->	agree_descriptive	1	_CODA_GetOutputConfig@8
+MOVE	00c33600	split_unknown	->	agree_descriptive	1	_CODA_SetCoordinateSystem@4
+MOVE	00c33670	split_unknown	->	agree_descriptive	1	_CODA_SetMacroFXFactor@4
+MOVE	00c336a0	split_unknown	->	agree_descriptive	1	_CODA_Process@0
+MOVE	00c336f0	agree_unverified	->	agree_descriptive	1	_CODA_SetHeadroom@4
+MOVE	00c33810	split_unknown	->	agree_descriptive	1	_CODA_ListenerCreate@0
+MOVE	00c33820	standin	->	agree_descriptive	1	_CODA_ListenerRelease@4
+MOVE	00c33dc0	split_unknown	->	agree_descriptive	1	_CODA_3DSourceCreate@4
+MOVE	00c35980	split_unknown	->	agree_descriptive	1	_CODA_SourceRelease@4
+MOVE	00c35990	split_unknown	->	agree_descriptive	1	_CODA_SourceSetBuffer@8
+MOVE	00c35ec0	split_unknown	->	agree_descriptive	1	_CODA_2DSourceCreate@4
+MOVE	00c3c9e0	split_unknown	->	agree_descriptive	1	?Remove@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+MOVE	00c3ca00	split_unknown	->	agree_descriptive	1	?AddFree@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+MOVE	00c3ce50	split_unknown	->	agree_descriptive	1	??0CCodaListener@@QAE@XZ
+MOVE	00c3d310	split_unknown	->	agree_descriptive	1	?SetCoords@CCodaContext@@QAEXW4CCOORDINATES@@@Z
+MOVE	00c3d3e0	split_unknown	->	agree_descriptive	1	?SetMacroFxFactor@CCodaContext@@QAEXM@Z
+MOVE	00c3d470	split_unknown	->	agree_descriptive	1	?Process@CCodaContext@@QAEXXZ
+MOVE	00c3d610	split_unknown	->	agree_descriptive	1	?ReleaseSource@CCodaContext@@QAEXPAVCCodaSource@@@Z
+MOVE	00c3d660	split_unknown	->	agree_descriptive	1	?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z
+MOVE	00c3da60	split_unknown	->	agree_unverified	1	?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z
+MOVE	00c3db80	split_unknown	->	agree_unverified	1	?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+MOVE	00c3dcd0	split_unknown	->	agree_descriptive	1	?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+MOVE	00c3dfd0	split_unknown	->	agree_unverified	1	?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+MOVE	00c3e260	split_unknown	->	agree_descriptive	1	_SAL_GetPlatformDefaults
+MOVE	00c3e520	split_unknown	->	agree_descriptive	1	??0CSalPlatform@@QAE@XZ
+MOVE	00c3ea60	split_unknown	->	agree_descriptive	1	?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ
+MOVE	00c3ea80	split_unknown	->	agree_descriptive	1	?GetSpeakerSeparation@CSalPlatform@@QBEHXZ
+MOVE	00c3ec30	split_unknown	->	agree_descriptive	1	?CreateHw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+MOVE	00c3f9d0	split_unknown	->	agree_unverified	1	?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+MOVE	00c3fd20	split_unknown	->	agree_descriptive	1	?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+MOVE	00c40410	split_unknown	->	agree_descriptive	1	?Create@CCodaListener@@QAE_NXZ
+MOVE	00c4d340	split_unknown	->	agree_descriptive	1	?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z
+MOVE	01215020	standin	->	agree_std	1	?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+MOVE	012160a0	standin	->	agree_std	1	?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z
+MOVE	012b5a80	split_unknown	->	agree_descriptive	1	
+MOVE	012b5ad8	split_unknown	->	agree_descriptive	1	
+MOVE	012b5ba0	-	->	agree_descriptive	1	
+MOVE	012b5bb0	agree_unverified	->	agree_descriptive	1	
+MOVE	0139c988	split_unknown	->	agree_unverified	1	
+MOVE	0139c9a0	standin	->	-	None	None
+MOVE	0139c9b8	split_unknown	->	-	None	None
+MOVE	0139c9d0	split_unknown	->	-	None	None
+MOVE	0139c9f4	split_unknown	->	-	None	None
+MOVE	0139c9fc	split_unknown	->	-	None	None
+MOVE	0139ca04	split_unknown	->	-	None	None
+MOVE	0139ca08	agree_unverified	->	-	None	None
+MOVE	0139ca20	agree_unverified	->	-	None	None
+MOVE	0143bb58	split_unknown	->	agree_unverified	1	
+MOVE	0143bb5c	split_unknown	->	-	None	None
+MOVE	0143bb70	agree_unverified	->	-	None	None
+MOVE	0143bbd4	standin	->	-	None	None
+MOVE	0143bbfc	agree_descriptive	->	-	None	None
+addresses that gain a spelling outside EXPECTED_MOVES: 0

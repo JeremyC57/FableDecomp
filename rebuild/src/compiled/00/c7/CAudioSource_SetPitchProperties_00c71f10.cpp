@@ -1,5 +1,5 @@
 // CAudioSource::SetPitchProperties(const SPitchProperties* pitch, __int64 now) -- reset the pitch state of a source: clear the pitch flag bits, derive the pitch period from the clock rate and the requested rate (at least one tick), reset the pitch to 1.0 and start the pitch timer at `now`
-// Leaf: ?SetPitchProperties@CAudioSource
+// Leaf: ?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C71F10, length 109 bytes, ret 0Ch (the time is an __int64 by value). Callee: __ftol2 0x00BFEA70. Called by
 //   InitializeProperties 0x00C72B91 and the source updates 0x00C728D5 / 0x00C72F4C.
 // Layout (descriptive; no PDB class for the libpk OpenAL source): the landed CAudioSource model of
@@ -8,7 +8,7 @@
 //   clock rate is the __int64 0x0139CA20.
 // Shape: the flag mask is written twice (before the test and again in the else arm), which VC7.1 keeps as a second
 //   `and eax,0FFFFFE7Fh` on the live register; `period == 0` is the `or eax,ecx` test of the __ftol2 pair.
-extern __int64 g_AudioClockRate;                         // 0x0139CA20 (ticks per second)
+#include "engine/CodaCaps.h"   // g_SalCaps 0x0139C988 (RefTimeTicksPerSec 0x0139CA20)
 
 struct SPitchProperties {
     float m_time;                                        // +0x00 seconds
@@ -39,7 +39,7 @@ void CAudioSource::SetPitchProperties(const SPitchProperties* pitch, __int64 now
 {
     Flags &= ~0x180;
     if (pitch) {
-        PitchPeriod = (__int64)(g_AudioClockRate / pitch->m_rate);
+        PitchPeriod = (__int64)(g_SalCaps.RefTimeTicksPerSec / pitch->m_rate);
         if (PitchPeriod == 0)
             PitchPeriod = 1;
     } else

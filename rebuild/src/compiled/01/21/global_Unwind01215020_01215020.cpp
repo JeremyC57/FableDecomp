@@ -1,4 +1,4 @@
-// EH unwind funclet @ 0x01215020 of CTCHeroStats::CTCHeroStats_CreateCharacterMorphAction00c3dcd0_00c3dcd0 (parent @ 0x00C3DCD0): VC7.1 emits the
+// EH unwind funclet @ 0x01215020 of CCodaContext::CreateListener (parent @ 0x00C3DCD0): VC7.1 emits the
 // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
 // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
 // block and is produced by the parent's translation unit, included below (no code of its own).

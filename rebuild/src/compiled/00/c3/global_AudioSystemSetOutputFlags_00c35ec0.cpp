@@ -1,25 +1,24 @@
-// _global::AudioSystem_SetOutputFlags(unsigned long flags) -- libpk audio API: reports error -3 (invalid flags) for any bit in 0xFFF8C000, for 0x2000 combined with 0x80 and for 0x2000 combined with 0x1000, then hands the flags to the global audio system anyway
-// Leaf: AudioSystem_SetOutputFlags
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35EC0, 89 bytes, __stdcall `ret 4`. Descriptive name (no PDB covers libpk):
-//   the catalog's `InvalidatePickupDisplay` is propagated. Twin of 0x00C33DC0 (mask 0xFE0FC000, setter 0x00C3DB80).
-// Callees: the global audio system (0x0143BB58)'s SetError @ 0x00C3D090 (__fastcall, records the first error code
-//   and calls the +0x7C error hook) and its flag setter @ 0x00C3DA60 (__fastcall, one word).
-// Shape: `flags & 0x2000` is computed once into esi and reused by the third test; bit 7 is tested as `test bl,bl ; jns`.
-class CCodaContext { public:
-    void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
-};
-struct CAudioSystem {
-    void SetOutputFlags(unsigned long flags); // 0x00C3DA60
-};
-extern CAudioSystem g_audioSystem;          // 0x0143BB58
+// CODA_2DSourceCreate(unsigned int ffCaps) -- check the capability flags of a 2D source (error -3 for an unknown bit, for C_CAPS 0x2000 with 0x80 and for 0x2000 with 0x1000), then create it
+// Leaf: _CODA_2DSourceCreate@4
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35EC0, 89 bytes, __stdcall `ret 4`.
+// Name: GameCODA 2.10 SDK CODAApi.lib, Api2DSource.obj _CODA_2DSourceCreate@4 (one source): the same tests and calls on ?CODA@@3VCCodaContext@@A 0x0143BB58:
+//   ?SetError@CCodaContext@@QAEXH@Z 0x00C3D090 and ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z 0x00C3DA60.
+// Shape: `ffCaps & 0x2000` is computed once into esi and used again by the third test; bit 7 is tested as `test bl,bl ; jns`.
+#define FABLE_RETAIL_CODA_API
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CCODACONTEXT_CREATE3D
+#define FABLE_RETAIL_CCODACONTEXT_CREATE2D
+#define FABLE_RETAIL_CCODACONTEXT_SETERROR_CALL
+#include "engine/CCodaContext.h"
+#include "engine/CodaPositionApi.h"
 
-void __stdcall AudioSystem_SetOutputFlags(unsigned long flags)
+extern "C" CHANDLE FABLE_STDCALL CODA_2DSourceCreate(unsigned int ffCaps)
 {
-    if (flags & 0xFFF8C000)
-        ((CCodaContext*)&g_audioSystem)->SetError(-3);
-    if ((flags & 0x2000) && (flags & 0x80))
-        ((CCodaContext*)&g_audioSystem)->SetError(-3);
-    if ((flags & 0x2000) && (flags & 0x1000))
-        ((CCodaContext*)&g_audioSystem)->SetError(-3);
-    g_audioSystem.SetOutputFlags(flags);
+    if (ffCaps & 0xFFF8C000)
+        CODA.SetError(-3);
+    if ((ffCaps & 0x2000) && (ffCaps & 0x80))
+        CODA.SetError(-3);
+    if ((ffCaps & 0x2000) && (ffCaps & 0x1000))
+        CODA.SetError(-3);
+    return CODA.Create2DSource(ffCaps);
 }

@@ -1,0 +1,76 @@
+addr       parity           behav  name
+00c096e0   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00c096e0   WARN RELOC_NAME: ?CreateCodaContext@@YIPAXPAXK@Z -> 00c1c1a0 labelled '_global::StartTimer'
+00c096e0   RELOCATION_MATCH PASS   CreateSoundSystem_00c096e0
+00c35990   WARN STANDIN_LEAF _CODA_SourceSetBuffer@8 (catalog _global::AudioObject_SetSource; names another function)
+00c35990   RELOCATION_MATCH PASS   AudioObject_SetSource
+00c3cd00   WARN RELOC_NAME: ?GetHead@CObjectPool_0143bc00@@QAEPAVCVtable_012b4f84@@XZ -> 00c3c9a0 labelled 'CCodaObjectList::GetFree'
+00c3cd00   WARN RELOC_NAME: ??0CVtable_012b4f84@@QAE@XZ -> 00c3c660 labelled '_unattributed::CAIStateGroupBase_00c3c660'
+00c3cd00   WARN RELOC_NAME: ?Initialise@CVtable_012b4f84@@QAEJPAX@Z -> 00c3c6b0 labelled 'CVtable_012b4f74::Setup'
+00c3cd00   WARN RELOC_NAME: ?RemoveHead@CObjectPool_0143bc00@@QAEXXZ -> 00c3ca30 labelled 'CCodaObjectList::RemoveFree'
+00c3cd00   RELOCATION_MATCH PASS   CreateCombatAction
+00c43390   WARN RELOC_NAME: ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c43390   RELOCATION_MATCH PASS   CanAcquireVoice
+00c52980   WARN SHARED_HEADER_AVAILABLE CEAXListener (engine/CEAXListener.h)
+00c52980   WARN RELOC_NAME: ?SetProperty@CHardwareEAX@@QAEJPBXKPAXK@Z -> 00c3eb60 labelled 'CCodaSystem::SetEAXProperty'
+00c52980   WARN RELOC_NAME: ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ -> 00c3dde0 labelled 'CAudioSystem::CreateListenerState'
+00c52980   WARN RELOC_NAME: ?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z -> 00c40830 labelled 'CProjectionOwner_00c40830::SetProjection'
+00c52980   RELOCATION_MATCH PASS   SetListenerProperty
+01214f40   RELOCATION_MATCH PASS   Unwind@01214f40
+
+WINS: 6
+  00c096e0 RELOCATION_MATCH _global::?CreateSoundSystem_00c096e0@@YGPAUCSoundSystem@@PAUCSoundSystemSetup@@@Z
+  00c35990 RELOCATION_MATCH _global::_CODA_SourceSetBuffer@8
+  00c3cd00 RELOCATION_MATCH CVtable_012b4f84::?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z
+  00c43390 RELOCATION_MATCH CAudioObject::?CanAcquireVoice@CAudioObject@@QAE_NPAUCSoundBuffer@@KPBUSVoiceCaps@@1@Z
+  00c52980 RELOCATION_MATCH CEAXManager::?SetListenerProperty@CEAXManager@@QAEJPBXKPAXK@Z
+  01214f40 RELOCATION_MATCH _global::Unwind@01214f40
+addr       parity           behav  name
+00c271f0   WARN SHARED_HEADER_AVAILABLE CAudioFormat (libpk/CAudioFormat.h)
+00c271f0   WARN SHARED_HEADER_AVAILABLE CStreamBuffer (libpk/CStreamBuffer.h)
+00c271f0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c271f0   WARN RELOC_NAME: _CODA_3DSourceCreate@4 -> 00c33dc0 labelled '_global::AudioSystem_SetModeFlags'
+00c271f0   WARN RELOC_NAME: _CODA_2DSourceCreate@4 -> 00c35ec0 labelled '_global::AudioSystem_SetOutputFlags'
+00c271f0   WARN RELOC_NAME: _CODA_SetSourceEnvelope@8 -> 00c35b30 labelled 'CEngineSubPrimitiveBase::operator_new'
+00c271f0   WARN RELOC_NAME: ?HasLoop@CAudioFormat@@QAEJXZ -> 00c2d8e0 labelled 'CTCTavernGame::IsBetting'
+00c271f0   WARN RELOC_NAME: ?GetLoopStart@CAudioFormat@@QBEKXZ -> 00c2d900 labelled '_global::GetMember_dword0x4_00c2d900'
+00c271f0   WARN RELOC_NAME: ?Add@CPlayerList@@QAEXPAUCPhysicalPlayer@@@Z -> 00c21e90 labelled 'NScript::CIsThingAlive::operator()'
+00c271f0   WARN RELOC_NAME: _CODA_SetSourceRangeCallback@12 -> 00c33f20 labelled '_global::SetRangeOnAcceptingObject'
+00c271f0   WARN RELOC_NAME: _CODA_SetSourcePropertyFCUnlessAccepted@8 -> 00c35f20 labelled '_global::Enable2DSceneRenderingOnRejectingObject'
+00c271f0   WARN RELOC_NAME: _CODA_SetSourcePitch@8 -> 00c35b10 labelled '_global::New_c35b10'
+00c271f0   WARN RELOC_NAME: _CODA_SourceSetBuffer@8 -> 00c35990 labelled '_global::AudioObject_SetSource'
+00c271f0   RELOCATION_MATCH PASS   Play
+00c35a10   RELOCATION_MATCH PASS   CODA_SourceQueueBuffer
+00c40410   WARN STANDIN_LEAF ?Create@CCodaListener@@QAE_NXZ (catalog CVtable_012B5A80::Init; names another function)
+00c40410   MATCH            PASS   Init
+00c44360   WARN STANDIN_LEAF ?Create@CCodaBufferQueue@@AAE_NI@Z (catalog CircularQueue::Allocate; names another function)
+00c44360   RELOCATION_MATCH PASS   Allocate
+01210c28   RELOCATION_MATCH PASS   Unwind@01210c28
+01215310   RELOCATION_MATCH PASS   Unwind@01215310
+
+WINS: 6
+  00c271f0 RELOCATION_MATCH CPhysicalPlayer::?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z
+  00c35a10 RELOCATION_MATCH _global::_CODA_SourceQueueBuffer@16
+  00c40410 MATCH CVtable_012B5A80::?Create@CCodaListener@@QAE_NXZ
+  00c44360 RELOCATION_MATCH CircularQueue::?Create@CCodaBufferQueue@@AAE_NI@Z
+  01210c28 RELOCATION_MATCH _global::Unwind@01210c28
+  01215310 RELOCATION_MATCH _global::?Open@CAudioObject@@UAE_NK@Z
+addr       parity           behav  name
+00c33dc0   WARN STANDIN_LEAF _CODA_3DSourceCreate@4 (catalog _global::AudioSystem_SetModeFlags; names another function)
+00c33dc0   RELOCATION_MATCH PASS   AudioSystem_SetModeFlags
+00c35ec0   WARN STANDIN_LEAF _CODA_2DSourceCreate@4 (catalog _global::AudioSystem_SetOutputFlags; names another function)
+00c35ec0   RELOCATION_MATCH PASS   AudioSystem_SetOutputFlags
+00c42dd0   WARN SHARED_HEADER_AVAILABLE CEAXBuffer (engine/CEAXBuffer.h)
+00c42dd0   WARN RELOC_NAME: ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ -> 00c3df10 labelled 'CTCHeroStats::CTCHeroStats::CreateSoundBankResizeAction'
+00c42dd0   RELOCATION_MATCH PASS   Open
+00c44460   WARN RELOC_NAME: ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c44460   WARN STANDIN_LEAF ?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z (catalog CircularQueue::Enqueue; names another function)
+00c44460   RELOCATION_MATCH PASS   Enqueue
+012133c0   RELOCATION_MATCH PASS   Unwind@012133c0
+
+WINS: 5
+  00c33dc0 RELOCATION_MATCH _global::_CODA_3DSourceCreate@4
+  00c35ec0 RELOCATION_MATCH _global::_CODA_2DSourceCreate@4
+  00c42dd0 RELOCATION_MATCH CAudioObject::?Open@CAudioObject@@UAE_NK@Z
+  00c44460 RELOCATION_MATCH CircularQueue::?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z
+  012133c0 RELOCATION_MATCH _global::?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z

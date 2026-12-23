@@ -1,0 +1,4 @@
+LEAFEQ_DATA_ADDEND +0x6 ?g_UnprovenAudioCount_0139C9FC@@3IA 0x0139C9FC+0 == ?g_SalCaps@@3U_CCAPS@@A 0x0139C988+116 = 0x0139C9FC
+LEAFEQ_DATA_ADDEND +0x10 ?g_UnprovenAudioConfig_0139C9D0@@3UCUnprovenAudioConfiguration24@@A 0x0139C9D0+0 == ?g_SalCaps@@3U_CCAPS@@A 0x0139C988+72 = 0x0139C9D0
+LEAFEQ_DATA_ADDEND +0x15 ?g_UnprovenAudioConfig_0139C9A0@@3UCUnprovenAudioConfiguration24@@A 0x0139C9A0+0 == ?g_SalCaps@@3U_CCAPS@@A 0x0139C988+24 = 0x0139C9A0
+LEAFEQ PASS (35 bytes, 4 relocations, map 1 lines)

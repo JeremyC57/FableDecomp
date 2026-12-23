@@ -5,7 +5,7 @@
 // pointer use).
 // Callees: CCodaContext::CreateEnvironment 0x00C3DDE0 on CODA 0x0143BB58, CCodaEnvironment::SetParams 0x00C40830 (copies the
 // 0x6c-byte parameters) and Commit 0x00C40D10, the listener effect's 0x00C68F90 (manifest "CDrawGuildSeal_SetPropertyEx"), QueueCommit 0x00C51A20
-// with a null voice, and in hardware mode a tail jump to 0x00C3EB60 on the pointer 0x0143BB5C (landed
+// with a null voice, and in hardware mode a tail jump to 0x00C3EB60 on the platform of CODA, 0x0143BB58 + 4 (landed
 // "CScriptThing::func_00c3eb60").
 // The catalog label "NormalizeProjectionAndSerialize" is propagated; descriptive name (libpk, no PDB/RTTI); "listener"
 // is inferred from the null voice handed to the effect and to QueueCommit.
@@ -22,7 +22,6 @@
 struct CHardwareEAX {
     long SetProperty(const void* set, unsigned long id, void* data, unsigned long size);   // 0x00C3EB60
 };
-extern CHardwareEAX* g_pHardwareEAX;                // 0x0143BB5C
 
 struct _CHANGES;
 class CEAXListener {
@@ -59,7 +58,7 @@ long CEAXManager::SetListenerProperty(const void* set, unsigned long id, void* d
         break;
     }
     case 1:
-        result = g_pHardwareEAX->SetProperty(set, id, data, size);
+        result = ((CHardwareEAX&)CODA.GetSal()).SetProperty(set, id, data, size);
         break;
     }
     return result;

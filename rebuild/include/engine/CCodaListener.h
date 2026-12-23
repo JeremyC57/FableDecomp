@@ -8,6 +8,13 @@ public:
 #ifdef FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
  CCodaListener();
 #endif
+#ifdef FABLE_RETAIL_CCODALISTENER_LIFETIME
+ // Retail opt-in (rows 0x00C3DCD0, 0x00C3D660, 0x00C40410; default off): SDK 2.10 members of CodaListener.obj / CodaContext.obj. The constructor and
+ // Release are in-class bodies there; the game's class table has the destructor only, so Release is not virtual here.
+ CCodaListener():m_ffUpdate(0x80000000){}
+ bool Create();
+ void Release(){m_ffUpdate=0x80000000;}
+#endif
  void Commit();
  static unsigned int GetCommit(){return m_ffCommit;}
  static void ClearCommit(){m_ffCommit=0;}

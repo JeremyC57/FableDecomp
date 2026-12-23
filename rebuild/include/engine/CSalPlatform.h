@@ -1,8 +1,15 @@
 #ifndef FABLE_CSALPLATFORM_H
 #define FABLE_CSALPLATFORM_H
+#ifdef FABLE_RETAIL_CSALPLATFORM_GETOUTPUTCONFIG
+#include "engine/CodaProcessingTypes.h"
+#endif
 #include "engine/CCodaContext.h"
 #include "engine/CodaProcessingTypes.h"
 #include "engine/CODA_PlatformTypes.h"
+#ifdef FABLE_RETAIL_CSALPLATFORM_SETHEADROOM   // the inline member uses both classes
+#include "engine/CSalOpenAL.h"
+#include "engine/CSalMixer.h"
+#endif
 // Original Windows SDK union and API; no windows.h dependency.
 union _LARGE_INTEGER {struct {unsigned long LowPart;long HighPart;}u;CREFTIME QuadPart;};
 #ifdef _MSC_VER
@@ -120,6 +127,12 @@ public:
  // Retail opt-in (CX1_CODAVOICE_1): SDK 2.10 ?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z (SalPlatform.obj; 0x00C3EB00).
  void DecPlayingVoices(const CSalVoice* pVoice);
 #endif
+#ifdef FABLE_RETAIL_CSALPLATFORM_GETOUTPUTCONFIG
+ // Retail opt-in (rows 0x00C3EA60, 0x00C3EA80; default off): SDK 2.10 ?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ and
+ // ?GetSpeakerSeparation@CSalPlatform@@QBEHXZ (SalPlatform.obj).
+ COUTPUTCONFIG GetOutputConfig();
+ int GetSpeakerSeparation() const;
+#endif
 #ifdef FABLE_RETAIL_CODA_OUTPUT_CONFIG
  int SetOutputConfig(COUTPUTCONFIG config, int speakerSeparation);
 #endif
@@ -136,6 +149,19 @@ public:
 #endif
  void ProcessXtc();
  int ProcessOutput();
+#ifdef FABLE_RETAIL_CSALPLATFORM_SETHEADROOM
+ // Retail opt-in (GEN_SDK_3, rows 0x00C336F0 and 0x00C4D340; default off): SDK 2.10 ?SetHeadroom@CSalPlatform@@QAEXH@Z (SalContext.obj and
+ // ApiGlobal.obj, pick-any: inline in the SDK header; retail has no copy of its own). Retail tests the output stream (+0x180), the SDK the mixer.
+ void SetHeadroom(int headroom){if(m_pHw)m_pHw->SetHeadroom(headroom);if(m_pOutputStream)m_pMixer->SetHeadroom(headroom);}
+#endif
+#ifdef FABLE_RETAIL_CSALPLATFORM_CREATE
+ // Retail opt-in (GEN_SDK_3, rows 0x00C3FD20 and 0x00C3EC30; default off, declarations only; needs FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23):
+ // SDK 2.10 ?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z and ?CreateHw@ (private; an int in the SDK, a bool in this fork, as CreateSw).
+ int Create(const CRESOURCEDESC*,const CPLATFORMDESC*);
+private:
+ bool CreateHw(const CRESOURCEDESC*,const CPLATFORMDESC*);
+public:
+#endif
  CREFTIME GetReferenceTime(){_LARGE_INTEGER time;QueryPerformanceCounter(&time);return time.QuadPart-timerStart.QuadPart;}
 #ifdef FABLE_RETAIL_CSALSW3D_CALCPARAMS
  // Retail opt-in (hand4c w24, row 0x00C54C10): SDK 2.10 CodeView public ?GetReverb@CSalPlatform@@QBEPAVCSalBaseReverb@@XZ (+0x17c).

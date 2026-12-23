@@ -1,7 +1,7 @@
 // CVtable_012b4f74::Close() -- on a live object: unregisters it from the global notification manager when both its registered bits are set, frees its owned buffer, then clears the state word
 // Leaf: ?Close@CVtable_012b4f74@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3C450, length 70 bytes (+ int3 padding).
-// Callees: the manager at 0x0143BB5C (vtable slot 1, `call [edx+4]`, the object pushed),
+// Callees: the platform object of CODA, 0x0143BB58 + 4 (vtable slot 1, `call [edx+4]`, the object pushed),
 //          FreeBuffer 0x00C3C370 (__cdecl, forwards to the free hook held in 0x0139C980).
 // Catalog label "CTCHeroStats::ProcessEventNotification" is a Ghidra guess: the body is slot 1 of
 // the no-RTTI vtable 0x012B4F74 (slot 0 = the deleting destructor 0x00C33170, slot 2 = the setup
@@ -21,8 +21,8 @@ struct CNotificationManager {
     virtual void Unregister(CVtable_012b4f74* client);     // slot 1
 };
 
-extern CNotificationManager* g_pNotificationManager;       // 0x0143BB5C
-
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#include "engine/CCodaContext.h"   // CODA 0x0143BB58
 #include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
 
 struct CVtable_012b4f74 {
@@ -40,7 +40,7 @@ void CVtable_012b4f74::Close()
 {
     if (m_state != 0) {
         if (IsRegisteredA() && IsRegisteredB())
-            g_pNotificationManager->Unregister(this);
+            ((CNotificationManager&)CODA.GetSal()).Unregister(this);
         if ((m_state & 2) && m_pBuffer)
             CodaFree(m_pBuffer);
         m_state = 0;

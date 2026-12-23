@@ -3,15 +3,17 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C43B30, 503 bytes (+ int3 padding), thiscall, `ret 14h`, long status.
 // Identity (descriptive; libpk has no PDB/RTTI): the two callers are the derived objects' slot-8 voice creators (landed
 //   0x00C418C0 / 0x00C448A0, which name this helper AttachConfiguredBackend and pass the global audio flags 0x0139C9FC and
-//   the 2D or 3D hardware / software records of g_voiceCaps 0x0139C988: {0x0139C9A0, 0x0139C9D0} and {0x0139C988, 0x0139C9B8}).
+//   the 2D or 3D hardware / software records of g_SalCaps 0x0139C988: {0x0139C9A0, 0x0139C9D0} and {0x0139C988, 0x0139C9B8}).
 //   The catalog "CShaderConstantRange_ValidateAndLoad" is propagated.
-// Callees: CSoundBuffer::GetDesc 0x00C3C4A0; the object's Is3D (slot 1); on g_pVoiceManager 0x0143BB5C: ApplySlotB 0x00C4D4B0
+// Callees: CSoundBuffer::GetDesc 0x00C3C4A0; the object's Is3D (slot 1); on the platform of CODA, 0x0143BB58 + 4: ApplySlotB 0x00C4D4B0
 //   (3D hardware), slot 2 (0x00C3E330 -> ApplySlotA 0x00C4D440, the streamed-format arm), ApplySlotA 0x00C4D440 (2D hardware),
 //   AcquireVoiceB 0x00C4D5F0 (3D software), AcquireVoiceA 0x00C4D520 (2D software), Release 0x00C4D070; the voice's Rebind
 //   (slot 3). Callee names are the landed descriptive spellings.
 // Layout: CAudioObject m_caps +0x0C, m_queue.m_capacity +0x5C, m_pCurrentBuffer +0x78 (the landed CAudioObject rows);
 //   CSoundBuffer m_state +0x2C (bit 2 streamed, bit 3 descriptive "seekable"); SVoiceCaps id / available / object caps /
 //   format caps.
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#include "engine/CCodaContext.h"   // CODA 0x0143BB58
 struct SBufferDesc {
     unsigned long m_mode;                   // +0x00
     unsigned long m_channels;               // +0x04
@@ -55,7 +57,6 @@ public:
     long AcquireVoiceB(CAudioObject* object, CVoice** ppVoice);   // 0x00C4D5F0 (3D software)
     void Release(CVoice* voice);                                  // 0x00C4D070
 };
-extern CVoiceManager* g_pVoiceManager;      // 0x0143BB5C
 
 class CircularQueue {
 public:
@@ -93,7 +94,7 @@ long CAudioObject::AttachConfiguredBackend(CSoundBuffer* buffer, unsigned long f
     bool useSoftware = unsupported != 0
         || (buffer && (((flags & 8) && !buffer->IsStreamed() && !(flags & 0x10))
                        || (buffer->GetDesc()->m_mode & ~hardware->m_formatCaps)));
-    CVoiceManager* manager = g_pVoiceManager;
+    CVoiceManager* manager = (CVoiceManager*)&CODA.GetSal();
     CVoice* voice;
     if (!useSoftware) {
         if (hardware->m_available) {

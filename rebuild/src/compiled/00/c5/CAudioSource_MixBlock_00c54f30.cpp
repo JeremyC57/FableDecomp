@@ -17,11 +17,13 @@
 //   m_filterEnvironment +0x230. The buffer read is the header's inline CSalSwBuffer::GetReadBuffer.
 // Callees: ?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z 0x00C54EA0 (was ?ApplyVolume@CAudioSource), the two CSalIIRFilter::Process bodies
 //   0x00C6C530 / 0x00C6C0F0, ?Remove@CSalSwBuffer 0x00C5CF20. Unchanged stand-in spellings (their own cuts): the globals g_pAudioMaster
-//   0x0143BC2C (= the SDK's g_pSal: mixer object +0x17C, CSalMixer +0x58 whose +4 is the mix-buffer array) and g_pEAXManager 0x0143BB70
-//   (EAX version +0xE8), as the landed rows spell them.
+//   0x0143BC2C (= the SDK's g_pSal: mixer object +0x17C, CSalMixer +0x58 whose +4 is the mix-buffer array) ; the EAX object is
+//   CODA.m_EAX, 0x0143BB58 + 0x18 (EAX version +0xE8).
 // Shape: two `__declspec(align(16))` 0x100-byte blocks give the realigned ebp frame, and their short arrays the /GS
 //   cookie (64-float blocks compile the same body with no cookie, 221v245); the block copy is the implicit
 //   struct assignment (`rep movsd`, 0x40 dwords); the two reverb arms tail-merge into one ProcessReverbMix call.
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CSALSW3D_CALCPARAMS
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
@@ -57,7 +59,7 @@ public:
     unsigned char _pad[0xe8];
     long          m_version;                       // +0xe8
 };
-extern CEAXManager* g_pEAXManager;                 // 0x0143BB70
+#include "engine/CCodaContext.h"   // CODA 0x0143BB58
 
 void CSalSw3DVoice::Mix(CSalSwBuffer& rBuffer, unsigned int, bool bReverb)
 {
@@ -70,7 +72,7 @@ void CSalSw3DVoice::Mix(CSalSwBuffer& rBuffer, unsigned int, bool bReverb)
             m_filterEnvironment.Process(processed.m_samples, block.m_samples);
             if (scaler->m_bEnabled)
                 ProcessReverbMix(processed.m_samples);
-        } else if (g_pEAXManager && g_pEAXManager->m_version == 1) {
+        } else if (CODA.GetEAX() && ((CEAXManager*)CODA.GetEAX())->m_version == 1) {
             m_filterEnvironment.Process(processed.m_samples, block.m_samples);
             ProcessReverbMix(processed.m_samples);
         }

@@ -20,6 +20,9 @@ public:
     ~CCodaRefCounter();
     bool IncRefCount();
     void DecRefCount();
+#ifdef FABLE_RETAIL_CSALBUFFERBASE_ISUSED
+    unsigned int GetRefCount() const { return m_uiRefCount; }   // SDK 2.10 inline ?GetRefCount@CCodaRefCounter@@QBEIXZ
+#endif
 private:
     unsigned int m_uiRefCount;
 };
@@ -36,6 +39,12 @@ public:
     // Retail opt-in (CX1_CODASNP_1; default off, add-only): SDK 2.10 inline ?IsRemote@CSalBufferBase@@QBE_NXZ (CODAApiDbg.lib
     // SalBufferBase.obj COMDAT: the status word masked with 4 and converted to bool); CanPlayBuffer 0x00C43D30 inlines it.
     bool IsRemote() const { return (bool)(m_ffStatus & 4); }
+#endif
+#ifdef FABLE_RETAIL_CSALBUFFERBASE_ISUSED
+    // Retail opt-in (row 0x00C35990; default off, add-only; with FABLE_RETAIL_CCODAREFCOUNTER_OBJECT): SDK 2.10 inlines
+    // ?IsStreaming@CSalBufferBase@@QBE_NXZ (status word masked with 8) and ?IsUsed@CSalBufferBase@@QBE_NXZ (GetRefCount not 0).
+    bool IsStreaming() const { return (bool)(m_ffStatus & 8); }
+    bool IsUsed() const { return GetRefCount() != 0; }
 #endif
 protected:
     _CBUFFERDESC m_Desc;

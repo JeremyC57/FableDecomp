@@ -1,58 +1,42 @@
-// Leaf: ?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z
+// CSalContext::Create(const CRESOURCEDESC* pResources, const CPLATFORMDESC* pPlatform, CSalPlatform** ppPlatform) -- allocate and create the platform object; on success set the headroom, on failure restore the default capabilities and delete it
+// Leaf: ?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z
 // Flags: /O2 /Oy /W3 /EHsc
-// CreateMasterObject_00c4d340(a, b, out) -- EH-framed `__cdecl` factory (the manifest's "CTCHeroStats_LoadFromStream" is propagated): a 0x1d8-byte master object is allocated through the module allocator (@ 0x00C3C360, null-checked) and constructed (@ 0x00C3E520, state 0); -5 without memory; the global at 0x0143BC2C takes it and it is initialised from the two arguments (@ 0x00C3FD20); on success the out-pointer receives it, its +0x1d4 interface (slot 7, flag 1) and its +0x58 part (+0x1c set to 1, slot 1) are notified when present; on failure the 0xa0-byte default record (0x012B5AD8) is copied over the global record (0x0139C988) and the object deleted through its virtual destructor; the initialisation result is returned
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D340, oracle length 245 bytes. Built under /EHsc.
-// Retail bytes:  ... push ecx ; push ebx ; push 1D8h ; call Allocate ; add esp,4 ; mov [esp+4],eax ; test eax,eax ; mov dword ptr [esp+10h],0 ; je null ; mov ecx,eax ; call CMaster::CMaster ; mov ebx,eax ; jmp got ; null: xor ebx,ebx ; got: test ebx,ebx ; mov dword ptr [esp+10h],-1 ; jne init ; mov eax,-5 ; pop ebx ; ... ret ; init: mov eax,[esp+1Ch] ; mov ecx,[esp+18h] ; push ebp ; push eax ; push ecx ; mov ecx,ebx ; mov [g_pMaster],ebx ; call CMaster::Init ; mov ebp,eax ; test ebp,ebp ; jne fail ; mov edx,[esp+24h] ; mov [edx],ebx ; mov eax,[ebx+1D4h] ; test eax,eax ; je a ; mov ecx,eax ; mov eax,[ecx] ; push 1 ; call [eax+1Ch] ; a: mov eax,[ebx+180h] ; test eax,eax ; je done ; mov ecx,[ebx+58h] ; mov edx,[ecx] ; mov dword ptr [ecx+1Ch],1 ; call [edx+4] ; mov eax,ebp ; ... ret ; fail: push esi ; push edi ; mov ecx,28h ; mov esi,offset k_defaults ; mov edi,offset g_record ; rep movsd ; mov eax,[ebx] ; push 1 ; mov ecx,ebx ; call [eax] ; pop edi ; pop esi ; done: ... mov eax,ebp ; ... ret
-// The classes are named by address.
-#include "engine/CCodaObjectBase.h"   // CodaMalloc 0x00C3C360; the unwind funclet 0x012160A0 calls ??3CCodaObjectBase@@SAXPAX@Z 0x00C33100
-struct INotify_00c4d340 {
-    virtual void Slot0(); virtual void Slot4(); virtual void Slot8(); virtual void SlotC();
-    virtual void Slot10(); virtual void Slot14(); virtual void Slot18();
-    virtual void Notify(long flags);       // slot 0x1c
-};
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4D340, 245 bytes, EH-framed (the allocation; unwind funclet 0x012160A0 calls
+//   ??3CCodaObjectBase@@SAXPAX@Z 0x00C33100). Its caller is CCodaContext::Create 0x00C3DFD0, under the same name.
+// Name: GameCODA 2.10 SDK CODAApi.lib, SalContext.obj ?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z: the same calls and
+//   variables in the same order (one source). The game's library deletes the platform when its Create fails, the SDK's does not.
+// Callees: CodaMalloc 0x00C3C360, CSalPlatform::CSalPlatform 0x00C3E520, CSalPlatform::Create 0x00C3FD20.
+// Data: g_pSal 0x0143BC2C, g_SalCaps 0x0139C988, SAL_DefaultCaps 0x012B5AD8.
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#define FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
+#define FABLE_RETAIL_CCODAOBJECTLIST_API
+#define FABLE_RETAIL_CSALCONTEXT_VTABLE
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_CSALPLATFORM_CREATE
+#define FABLE_RETAIL_CSALPLATFORM_SETHEADROOM
+#define FABLE_RETAIL_CSALHW_VIRTUALS
+#define FABLE_RETAIL_CSALHW_ALL_SLOTS
+#define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
+#define FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS
+#define FABLE_RETAIL_SAL_DEFAULTCAPS
+#include "engine/CSalPlatform.h"
+#include "engine/CodaCaps.h"
 
-struct CPart_00c4d340 {
-    virtual void Slot0();
-    virtual void Refresh();                // slot 4
-    unsigned char _pad[0x18];
-    long m_flag;                           // +0x1c
-};
-
-struct SRecord_00c4d340 { unsigned char _body[0xa0]; };
-extern SRecord_00c4d340 g_record_0139c988;          // 0x0139C988
-extern const SRecord_00c4d340 k_defaults_012b5ad8;  // 0x012B5AD8
-
-struct CMaster_00c4d340 : public CCodaObjectBase {   // 0x1d8 bytes; the root class's inline operator new / delete
-    unsigned char _pad[0x54];
-    CPart_00c4d340* m_pPart;               // +0x58
-    unsigned char _pad2[0x180 - 0x5c];
-    long m_180;
-    unsigned char _pad3[0x1d4 - 0x184];
-    INotify_00c4d340* m_pNotify;           // +0x1d4
-    CMaster_00c4d340();                    // 0x00C3E520
-    long Init(void* a, void* b);           // 0x00C3FD20
-};
-extern CMaster_00c4d340* g_pMaster_0143bc2c;        // 0x0143BC2C
-
-long __cdecl CreateMasterObject_00c4d340(void* a, void* b, CMaster_00c4d340** out)
+int CSalContext::Create(const CRESOURCEDESC* pResources, const CPLATFORMDESC* pPlatform, CSalPlatform** ppPlatform)
 {
-    CMaster_00c4d340* master = new CMaster_00c4d340;
-    if (!master)
+    CSalPlatform* platform = new CSalPlatform;
+    if (!platform)
         return -5;
-    g_pMaster_0143bc2c = master;
-    long result = master->Init(a, b);
+    g_pSal = platform;
+    int result = platform->Create(pResources, pPlatform);
     if (result == 0) {
-        *out = master;
-        if (master->m_pNotify)
-            master->m_pNotify->Notify(1);
-        if (master->m_180) {
-            CPart_00c4d340* part = master->m_pPart;   // read once (a second read would follow the flag store)
-            part->m_flag = 1;
-            part->Refresh();
-        }
+        *ppPlatform = platform;
+        platform->SetHeadroom(1);
     } else {
-        g_record_0139c988 = k_defaults_012b5ad8;
-        delete master;
+        g_SalCaps = SAL_DefaultCaps;
+        delete platform;
     }
     return result;
 }

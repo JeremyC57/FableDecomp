@@ -8,6 +8,6 @@
 // It is produced by the parent's translation unit, included below (no code of its own).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x012133C0, oracle length 8 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0).
-// Leaf: Unwind@012133c0
+// Leaf: ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z
 // Flags: /EHsc /MD
 #include "../src/compiled/00/c2/CPhysicalPlayer_Play_00c271f0.cpp"

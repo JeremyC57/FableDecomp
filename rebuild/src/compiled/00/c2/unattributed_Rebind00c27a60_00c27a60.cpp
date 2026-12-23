@@ -6,18 +6,19 @@
 // Name: descriptive (libpk has no PDB and no RTTI); Detach is the name the landed caller uses.
 // Callees: CSoundEventSet::RemovePlayback 0x00C21EA0 and ReturnPlayback 0x00C22040 on the manager's set (+0x2C); 0x00C35980 (source) and 0x00C36090 (sample), landed CODA functions under descriptive names.
 // Shape: the lock is taken after the list removal and the virtual call; the zero stores follow statement order (+0xC, +8, +4).
+#define FABLE_RETAIL_CODA_API
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
 #define FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23
 #define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
 #define FABLE_RETAIL_PK_FRALLOC_FREE
 #define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
 #define FABLE_RETAIL_CCODAPLAYBACK_UPDATE
+#include "engine/CodaPositionApi.h"   // the CODA C API
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CSoundEventManager.h"
 #include "libpk/CCodaPlayback.h"
 
 extern PKCCriticalSection g_soundLock;            // 0x0143BAFC
-void __stdcall FreeBlockC_00c35980(void* block);  // 0x00C35980
 void __stdcall StdcallForward_00c3cde0(void* block);  // 0x00C36090
 
 void CCodaPlayback::Detach(CSoundEventManager* manager)
@@ -25,7 +26,7 @@ void CCodaPlayback::Detach(CSoundEventManager* manager)
     manager->m_events.RemovePlayback(this);
     Finish();
     PKCProtectionInstance lock(&g_soundLock);
-    FreeBlockC_00c35980(m_pSource);
+    CODA_SourceRelease(m_pSource);
     StdcallForward_00c3cde0(PSample);
     m_pSource = 0;
     PSample = 0;

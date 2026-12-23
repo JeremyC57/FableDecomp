@@ -1,0 +1,19 @@
+# leaf ??0CCodaFrameStreamer@@QAE@KJKKM@Z  source_a=yes  EH funclet slice
+EQ	EQ	00c493e0	b,c	pickany	7	7	n	n	??1CFrameStreamer@@UAE@XZ
+EQ	EQ	00c493f0	b,c	pickany	31	31	n	n	??_GCFrameStreamer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CFrameStreamer@@QAE@XZ
+EQ	EQ	00c49a70	a,b,c	pickany	76	76	y	y	??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ
+EQ	ADDR_CONFLICT(NEQ)	01215aa0	c	pickany	76	8	y	y	??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L705
+EQ	EQ	01215aa8	a2	static	10	-	n	y	__ehhandler$??1?$PKCMailbox@PAVCCodaFrame@@@@QAE@XZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L730
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L731
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L732
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L733
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L734
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L735
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L736
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CCodaFrameStreamer@@QAE@KJKKM@Z
+EQ	EQ	00c4a170	b,c	pickany	30	30	n	y	??_GCCodaFrameStreamer@@UAEPAXI@Z

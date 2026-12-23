@@ -15,7 +15,7 @@
 // Model: `this` is engine/CSalSwBaseVoice.h: m_pcBuffer +0x0C, m_rtBufferPlay +0x10, m_PlayBuffer +0xB4.
 // Callees: CSalBaseVoice::InitQueue 0x00C59BC0 (NFB24 run initq: respelt in the same run onto the header's SDK spelling; the
 //   row-local CAudioSource view is gone, D-NFB23-1 cleared); virtual slot 17 InitPlay; CSalSwBaseVoice::CalcParams 0x00C5ACB0 (its landed self; this row bound it as ?ScheduleSound@CSoftwareVoice@@... before);
-//   __allmul / __alldiv on the performance-counter frequency 0x0139CA20 (stand-in spelling ?g_AudioClockRate@@3_JA of the landed rows).
+//   __allmul / __alldiv on the performance-counter frequency 0x0139CA20 (g_SalCaps.RefTimeTicksPerSec).
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
@@ -23,7 +23,7 @@
 #define FABLE_RETAIL_CSALBASEVOICE_QUEUE_PORT30
 #include "engine/CSalSwBaseVoice.h"
 
-extern __int64 g_AudioClockRate;                        // 0x0139CA20
+#include "engine/CodaCaps.h"   // g_SalCaps 0x0139C988 (RefTimeTicksPerSec 0x0139CA20)
 
 unsigned int CSalSwBaseVoice::PlayQueue(CCodaSource* pSource, CREFTIME rtTime)
 {
@@ -33,7 +33,7 @@ unsigned int CSalSwBaseVoice::PlayQueue(CCodaSource* pSource, CREFTIME rtTime)
         InitPlay();
     }
     CalcParams(pSource, rtTime);
-    if (m_rtBufferPlay < g_AudioClockRate * 128 / 44100 + rtTime)
+    if (m_rtBufferPlay < g_SalCaps.RefTimeTicksPerSec * 128 / 44100 + rtTime)
         return 2;
     if (m_PlayBuffer.IsCreated())
         CalcParams(pSource, rtTime);

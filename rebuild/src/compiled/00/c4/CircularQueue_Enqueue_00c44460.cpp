@@ -8,7 +8,7 @@
 //   stand-in CircularQueue::Enqueue (the catalog label "CCreatureAction_FireMissileWeapon::ProcessAnimFrame" is wrong).
 // Callees: the buffer's descriptor 0x00C3C4A0 (this row's landed spelling CSoundBuffer::GetDesc kept; returns buffer + 0x10; the
 //   28-byte block is copied whole), the buffer add-ref 0x00C3C5D0 (CCodaRefCounter::IncRefCount since CX1_CODAREF_1; was the stand-in CSoundBuffer::AddRef), CCodaContext::SetError
-//   0x00C3D090 on the context 0x0143BB58 (landed g_audioSystem kept).
+//   0x00C3D090 on the context CODA 0x0143BB58.
 // Shape: the format test is an inline `matches` flag (retail's hoisted `mov al,1`, `xor al,al` on the first mismatch).
 // Model: engine/CCodaBufferQueue.h with the add-only opt-in FABLE_RETAIL_CCODABUFFERQUEUE_SDK (declares the member).
 #define FABLE_RETAIL_CCODABUFFERQUEUE_SDK
@@ -25,12 +25,8 @@ struct SBufferDesc {                            // 28 bytes at the buffer + 0x10
 struct CSoundBuffer {                           // landed spelling of the buffer's descriptor callee
     const SBufferDesc* GetDesc() const;        // 0x00C3C4A0 (returns this + 0x10)
 };
-class CCodaContext { public:
-    void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
-};
-class CAudioSystem {
-};
-extern CAudioSystem g_audioSystem;              // 0x0143BB58
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#include "engine/CCodaContext.h"   // CODA 0x0143BB58
 
 bool CCodaBufferQueue::AddBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay)
 {
@@ -45,12 +41,12 @@ bool CCodaBufferQueue::AddBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay)
         if (m_Format.nChannels != format.Format.nChannels)
             matches = false;
         if (!matches) {
-            ((CCodaContext*)&g_audioSystem)->SetError(-14);
+            CODA.SetError(-14);
             return false;
         }
     }
     if (m_ppBuffer[m_nAdd] != 0) {
-        ((CCodaContext*)&g_audioSystem)->SetError(-15);
+        CODA.SetError(-15);
         return false;
     }
     if (!pBuffer->IncRefCount())

@@ -1,5 +1,5 @@
 // CAudioSource::StartLinearFade(__int64 now, float duration) -- start a linear gain fade of `duration` seconds: the fade length in clock ticks, the per-tick gain step 1/ticks and the end time when the remaining (1 - gain) is covered; an empty fade jumps to gain rate 1.0 and ends now
-// Leaf: ?StartLinearFade@CAudioSource
+// Leaf: ?StartLinearFade@CAudioSource@@QAEX_JM@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C72130, length 116 bytes, ret 0Ch. Callee: __ftol2 0x00BFEA70 (twice). Callers 0x00C72289, 0x00C7229E.
 // Layout (descriptive; no PDB class for the libpk OpenAL source): the landed CAudioSource model of
 //   CAudioSource::InitializeProperties 0x00C72AF0 (Flags +0x28, FadeGain +0x30, SourceId +0x58, FadeEndTime +0x68,
@@ -7,7 +7,7 @@
 //   clock rate is the __int64 0x0139CA20.
 // Shape: the length is converted from the stored member (fild [esi+70h]); the rate store is an `fst` the end-time
 //   division reuses from the x87 stack.
-extern __int64 g_AudioClockRate;                         // 0x0139CA20 (ticks per second)
+#include "engine/CodaCaps.h"   // g_SalCaps 0x0139C988 (RefTimeTicksPerSec 0x0139CA20)
 
 struct SPitchProperties {
     float m_time;                                        // +0x00 seconds
@@ -36,7 +36,7 @@ struct CAudioSource {
 
 void CAudioSource::StartLinearFade(__int64 now, float duration)
 {
-    FadeTicks = (__int64)(g_AudioClockRate * duration);
+    FadeTicks = (__int64)(g_SalCaps.RefTimeTicksPerSec * duration);
     float length = (float)FadeTicks;
     if (length != 0.0f) {
         FadeRate = 1.0f / length;

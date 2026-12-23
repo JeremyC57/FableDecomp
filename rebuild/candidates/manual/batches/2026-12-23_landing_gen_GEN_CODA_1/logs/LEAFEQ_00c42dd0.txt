@@ -1,0 +1,3 @@
+LEAFEQ_DATA_ADDEND +0xaf ?g_pEAXManager@@3PAVCEAXManager@@A 0x0143BB70+0 == ?CODA@@3VCCodaContext@@A 0x0143BB58+24 = 0x0143BB70
+LEAFEQ_DATA_ADDEND +0xf5 ?g_pEAXManager@@3PAVCEAXManager@@A 0x0143BB70+0 == ?CODA@@3VCCodaContext@@A 0x0143BB58+24 = 0x0143BB70
+LEAFEQ PASS (373 bytes, 14 relocations, map 2 lines)

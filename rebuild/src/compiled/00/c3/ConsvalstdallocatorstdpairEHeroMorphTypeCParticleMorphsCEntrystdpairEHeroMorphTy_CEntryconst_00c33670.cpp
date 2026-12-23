@@ -1,21 +1,15 @@
-// Retail 0x00c33670:
-// Leaf: ?Cons_val_forwarder@@YIXPAUAlloc@@PAUPair@@1@Z
-//   mov ecx, 0x143bb58
-//   jmp  0xc3d3e0
-// A tiny forwarder: replaces the incoming allocator pointer (ecx) with a fixed
-// global object address, then tail-calls the real _Cons_val implementation,
-// preserving the two stacked pair<> arguments.
+// CODA_SetMacroFXFactor(float fFactor) -- the API entry for CCodaContext::SetMacroFxFactor
+// Leaf: _CODA_SetMacroFXFactor@4
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C33670, 10 bytes: `mov ecx,offset CODA ; jmp`.
+// Name: GameCODA 2.10 SDK CODAApi.lib, ApiGlobal.obj _CODA_SetMacroFXFactor@4 (one source): the same 10 bytes on ?CODA@@3VCCodaContext@@A 0x0143BB58 and
+//   ?SetMacroFxFactor@CCodaContext@@QAEXM@Z 0x00C3D3E0. Its caller is CAudioResources::CAudioResources 0x00C1C700, with 0.0f.
+#define FABLE_RETAIL_CODA_API
+#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
+#define FABLE_RETAIL_CCODACONTEXT_SETTINGS
+#include "engine/CCodaContext.h"
+#include "engine/CodaPositionApi.h"
 
-struct Alloc {};
-struct Pair {};
-
-// The real implementation lives at 0xc3d3e0 (relocated call target).
-extern "C" void __fastcall RealConsVal(Alloc* self, void* first, void* last);
-
-// Fixed global allocator instance at 0x0143bb58 (relocated absolute).
-extern Alloc g_allocInstance;
-
-void __fastcall Cons_val_forwarder(Alloc* /*self*/, Pair* first, Pair* last)
+extern "C" void FABLE_STDCALL CODA_SetMacroFXFactor(float fFactor)
 {
-    RealConsVal(&g_allocInstance, first, last);
+    CODA.SetMacroFxFactor(fFactor);
 }

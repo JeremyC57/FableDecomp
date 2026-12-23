@@ -1,0 +1,5 @@
+LEAFEQ_DATA_ADDEND +0x47 ?g_pVoiceManager@@3PAVCVoiceManager@@A 0x0143BB5C+0 == ?CODA@@3VCCodaContext@@A 0x0143BB58+4 = 0x0143BB5C
+LEAFEQ_DATA_ADDEND +0x59 ?g_pVoiceManager@@3PAVCVoiceManager@@A 0x0143BB5C+0 == ?CODA@@3VCCodaContext@@A 0x0143BB58+4 = 0x0143BB5C
+LEAFEQ_DATA_ADDEND +0x78 ?g_pVoiceManager@@3PAVCVoiceManager@@A 0x0143BB5C+0 == ?CODA@@3VCCodaContext@@A 0x0143BB58+4 = 0x0143BB5C
+LEAFEQ_DATA_ADDEND +0x92 ?g_pVoiceManager@@3PAVCVoiceManager@@A 0x0143BB5C+0 == ?CODA@@3VCCodaContext@@A 0x0143BB58+4 = 0x0143BB5C
+LEAFEQ PASS (220 bytes, 8 relocations, map 1 lines)

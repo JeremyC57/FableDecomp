@@ -5,7 +5,7 @@
 //   with the 64-bit elapsed time now - start).
 // Callees: CAudioObject::SetState 0x00C43570 (landed), CCodaSource::FlushQueue 0x00C437C0 (SDK name, CX1_CODASRCQ_1), ReportQueueInfo 0x00C432F0 (landed
 //   under the placeholder CMarkedBufferOwner_00c43810::ReportMark; NAME_FIXES.tsv), the voice (+0x50) slots 7..10 and the
-//   `__stdcall` state-change callback +0xDC (object, low 16 flag bits, data +0xE0); global g_audioDirtyFlags 0x0143BBFC.
+//   `__stdcall` state-change callback +0xDC (object, low 16 flag bits, data +0xE0); CODA.m_ffUpdate 0x0143BB58 + 0xA4.
 // Name: descriptive (libpk: no PDB or RTTI). The class layout is the landed CAudioObject model (flags +0x10, dirty flags
 //   +0x14, voice +0x50, queue +0x54 (capacity +0x5C, stats +0x6C), current buffer +0x78, callback +0xDC / +0xE0).
 // Voice: the +0x50 object is the libpk voice base (vtable 0x012B5C10; OpenAL CAudioSource 0x012B8CC8 derives from it):
@@ -20,10 +20,13 @@
 //   spelt with their GameCODA SDK 2.10 selves (CCodaBufferQueue::Advance / GetPlayBuffer on engine/CCodaBufferQueue.h, CCodaSource::QueueCallback
 //   on engine/CCodaSource.h), through a cast of the stand-in queue / sound (the same objects: queue = source +0x54). The self and every
 //   other callee keep their landed stand-in spellings until their own cut lands.
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CCODACONTEXT_GETUPDATE
 #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
 #define FABLE_RETAIL_CCODABUFFERQUEUE_GETPLAYBUFFER
 #define FABLE_RETAIL_CCODASOURCE_QUEUE_API                // CX1_CODASRCQ_1: CCodaSource::FlushQueue 0x00C437C0 (GameCODA SDK name)
 #include "engine/CCodaSource.h"
+#include "engine/CCodaContext.h"   // CODA 0x0143BB58
 class CSoundBuffer;
 class CAudioObject;
 
@@ -56,8 +59,6 @@ public:
 
 typedef void (__stdcall *TStateCallback)(CAudioObject* object, unsigned long flags, void* data);
 
-extern unsigned long g_audioDirtyFlags;             // 0x0143BBFC
-
 class CAudioObject {
 public:
     void*          m_vptr;                          // +0x00 (vtable 0x012B5A88)
@@ -81,7 +82,7 @@ public:
 void CAudioObject::Update(__int64 time)
 {
     unsigned long state = GetState();
-    m_dirtyFlags |= g_audioDirtyFlags;
+    m_dirtyFlags |= CODA.GetUpdate();
     unsigned long flags = state;
     if (state == 1) {
         if (m_pCurrentBuffer)

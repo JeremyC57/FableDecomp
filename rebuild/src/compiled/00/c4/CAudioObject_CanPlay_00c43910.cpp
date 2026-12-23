@@ -17,8 +17,7 @@ struct SVoiceCaps {
     unsigned long m_formatCaps;             // +0x0c
     unsigned long m_words[2];               // +0x10
 };
-extern SVoiceCaps g_voiceCaps[4];           // 0x0139C988: 2D/3D hardware, 2D/3D software
-extern unsigned long g_audioFlags;          // 0x0139C9FC
+#include "engine/CodaCaps.h"   // g_SalCaps 0x0139C988
 
 class CVoice;
 
@@ -60,6 +59,6 @@ bool CAudioObject::CanPlay()
     CSoundBuffer* buffer = m_pCurrentBuffer;
     if (!buffer)
         buffer = m_queue.m_capacity != 0 ? m_queue.Peek() : 0;
-    return CanAcquireVoice(buffer, g_audioFlags, Is3D() ? &g_voiceCaps[1] : &g_voiceCaps[0],
-                           Is3D() ? &g_voiceCaps[3] : &g_voiceCaps[2]);
+    return CanAcquireVoice(buffer, g_SalCaps.ffSystem, (const SVoiceCaps*)(Is3D() ? &g_SalCaps.HW3DVoice : &g_SalCaps.HW2DVoice),
+                           (const SVoiceCaps*)(Is3D() ? &g_SalCaps.SW3DVoice : &g_SalCaps.SW2DVoice));
 }

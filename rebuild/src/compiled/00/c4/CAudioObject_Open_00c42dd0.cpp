@@ -12,8 +12,8 @@
 //   propagated and wrong.
 // Callees (landed spellings): the static context CODA 0x0143BB58 (`class CCodaContext`)
 //   running GetPair80 0x00C3D2D0 (`CVtable_012B5870::GetPair80`, the default state callback pair) and 0x00C3DF10
-//   (`CCodaContext::CreateEAX`, which builds the 0xF0-byte EAX manager into the system's +0x18 =
-//   g_pEAXManager 0x0143BB70 and returns it) -- both landed under placeholder class names, hence the casts;
+//   (`CCodaContext::CreateEAX`, which builds the 0xF0-byte EAX manager into the context's m_EAX,
+//   0x0143BB58 + 0x18, and returns it) -- both landed under placeholder class names, hence the casts;
 //   CCodaObjectBase::operator new 0x00C3C360 (the 0x228-byte property block and the 0x3C0-byte CEAXBuffer); the CEAXBuffer
 //   constructor 0x00C61610 (vtable 0x012B9344: context +0x14, a +0x370, b +0x378, c +0x10, result out-pointer).
 // Shape: the parameter block (+0x14, ten dwords) is cleared with the memset intrinsic (pointer in eax, stores through
@@ -25,6 +25,7 @@
 extern "C" void* __cdecl memset(void* dst, int value, unsigned int size);
 #pragma intrinsic(memset)
 
+#define FABLE_RETAIL_CSALSW3D_CALCPARAMS
 #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
 #define FABLE_RETAIL_CCODACONTEXT_LIFETIME
 #define FABLE_RETAIL_CCODAOBJECTLIST_CDTOR
@@ -37,14 +38,12 @@ public:
     virtual ~CEAXBuffer();                          // 0x00C60B90
     unsigned char _body[0x3bc];
 };
-class CEAXManager {                                 // 0xF0 bytes, built by 0x00C3DF10 into g_pEAXManager
+class CEAXManager {                                 // 0xF0 bytes, built by 0x00C3DF10 into CODA.m_EAX
 public:
     unsigned char _pad[0xe4];
     CEAXListener* m_pContext;                        // +0xe4
     CEAXListener* GetContext() const { return m_pContext; }
 };
-extern CEAXManager* g_pEAXManager;                  // 0x0143BB70
-
 extern CCodaContext CODA;                           // 0x0143BB58, the static context (constructor 0x00C3D7D0, vtable 0x012B5870)
 struct CVtable_012B5870 {
     void GetPair80(long* first, long* second) const;   // 0x00C3D2D0
@@ -116,13 +115,13 @@ bool CAudioObject::Open(unsigned long caps)
     m_status = 0;
     if (requested & 0x2000) {
         m_flags = 0x120000;
-        if (g_pEAXManager == 0 && CODA.CreateEAX() == 0)
+        if (CODA.GetEAX() == 0 && CODA.CreateEAX() == 0)
             return false;
         m_pEaxProps = (SEaxSourceProps*)CodaMalloc(sizeof(SEaxSourceProps));
         if (m_pEaxProps == 0)
             return false;
         long result;
-        m_pEaxSource = new CEAXBuffer(g_pEAXManager->GetContext(), 0, 0, 1, &result);
+        m_pEaxSource = new CEAXBuffer(((CEAXManager*)CODA.GetEAX())->GetContext(), 0, 0, 1, &result);
         if (m_pEaxSource == 0)
             return false;
         memset(m_pEaxProps, 0, sizeof(SEaxSourceProps));

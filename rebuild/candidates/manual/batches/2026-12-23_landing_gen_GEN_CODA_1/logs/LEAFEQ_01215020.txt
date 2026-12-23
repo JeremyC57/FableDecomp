@@ -1,0 +1,13 @@
+LEAFEQ_DATA_ADDEND +0x9b ?g_pfnReport_0143bbd4@@3P6GXJ@ZA 0x0143BBD4+0 == ?CODA@@3VCCodaContext@@A 0x0143BB58+124 = 0x0143BBD4
+LEAFEQ_EH funclet: label $L428 in HEAD, $L671 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??_7CMorphAction_00c3dcd0@@6B@ -> ??_7CCodaListener@@6B@
+LEAFEQ_EH map line used: ?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ -> ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+LEAFEQ_EH map line used: ?Discard@CTCHeroStats_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z -> ?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z
+LEAFEQ_EH map line used: ?Init@CAction_00c3dcd0@@QAE_NXZ -> ?Create@CCodaListener@@QAE_NXZ
+LEAFEQ_EH map line used: ?Register@CPool_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z -> ?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+LEAFEQ_EH map line used: ?Take@CPool_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ -> ?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ
+LEAFEQ_EH map line used: ?Touch@CPool_00c3dcd0@@QAEXXZ -> ?RemoveFree@CCodaObjectList@@QAEXXZ
+LEAFEQ_EH map line used: ?g_lastError_0143bb48@@3JA -> ?CODA_Error@@3HA
+LEAFEQ_EH map line used: __ehhandler$?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ -> __ehhandler$?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+LEAFEQ_EH other functions in the objects, not compared: 4 in HEAD, 8 in new
+LEAFEQ PASS (--eh: leaf 260 bytes, 2 tied and 0 named sections, 57 bytes, 22 relocations, 9 map lines used)

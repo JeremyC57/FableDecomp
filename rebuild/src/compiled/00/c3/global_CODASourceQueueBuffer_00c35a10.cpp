@@ -15,12 +15,8 @@
 #define FABLE_RETAIL_CCODASOURCE_QUEUE_API
 #include "engine/CCodaSource.h"
 
-class CCodaContext { public:
-    void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
-};
-struct CAudioSystem {
-};
-extern CAudioSystem g_audioSystem;           // 0x0143BB58
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#include "engine/CCodaContext.h"   // CODA 0x0143BB58
 
 struct CAudioSource {
     unsigned char _pad00[0x0c];
@@ -35,7 +31,7 @@ struct CAudioObject;
 extern "C" int __stdcall CODA_SourceQueueBuffer(CAudioObject* object, CAudioSource* source, CREFTIME rtPlay)
 {
     if (source->IsStreamed() && source->IsLocked() && source->m_pending) {
-        ((CCodaContext*)&g_audioSystem)->SetError(-6);
+        CODA.SetError(-6);
         return 0;
     }
     return reinterpret_cast<CCodaSource*>(object)->QueueBuffer(reinterpret_cast<CSalBuffer*>(source), rtPlay) ? 1 : 0;

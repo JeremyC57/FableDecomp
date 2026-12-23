@@ -4,15 +4,16 @@
 // Identity: called from the libpk API wrapper at 0x00C35C19; the class model (flags +0x10: state bits 0..6, bit 9
 //   virtual; voice +0x50; `__stdcall` state callback +0xDC/+0xE0) is the landed CAudioObject::Reset 0x00C436C0.
 //   Descriptive (libpk, no PDB/RTTI): the method name and the +0xEC word's role are not proven.
-// Callees: CVoiceManager::Uncount 0x00C3EB00 on g_pVoiceManager 0x0143BB5C (the bound names).
+// Callees: CVoiceManager::Uncount 0x00C3EB00 on the platform of CODA, 0x0143BB58 + 4 (the bound names).
 // Shape: the bit test is the inline IsVirtual (`shr ecx,9 ; test cl,1`), the cleared word stays in eax for the state test.
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#include "engine/CCodaContext.h"   // CODA 0x0143BB58
 class CVoice;
 
 class CVoiceManager {
 public:
     void Uncount(CVoice* voice);            // 0x00C3EB00
 };
-extern CVoiceManager* g_pVoiceManager;      // 0x0143BB5C
 
 class CAudioObject;
 typedef void (__stdcall *TStateCallback)(CAudioObject* object, unsigned long flags, void* data);
@@ -48,7 +49,7 @@ void CAudioObject::Devirtualize(long value)
         m_flags &= ~0x200;
         unsigned long state = GetState();
         if (state == 0 || state == 8)
-            g_pVoiceManager->Uncount(m_pVoice);
+            ((CVoiceManager&)CODA.GetSal()).Uncount(m_pVoice);
         RaiseStateChange();
     }
 }

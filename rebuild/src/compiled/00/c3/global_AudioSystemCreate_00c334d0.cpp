@@ -1,16 +1,12 @@
-// _global::AudioSystem_Create(unsigned long flags, const void* desc) -- libpk audio API: initialises the global audio system from the caller's descriptor and returns the system, or 0 when the initialisation fails
-// Leaf: AudioSystem_Create
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C334D0, 32 bytes, __stdcall `ret 8`. Descriptive name (no PDB covers libpk):
-//   the catalog's `CTCHeroStats_GetVectorArraysIfInitialized` is propagated. Caller: the landed StartTimer 0x00C1C1A0
-//   (`RegisterDescriptor(0, &desc)`), which builds the 28-byte descriptor first.
-// Callee: the global audio system (0x0143BB58)'s initialiser @ 0x00C3DFD0 (__fastcall, two words, returns a bool).
-// Shape: `ok ? &g_audioSystem : 0` -> `neg al ; sbb eax,eax ; and eax, offset g_audioSystem`.
-struct CAudioSystem {
-    bool Initialise(unsigned long flags, const void* desc);   // 0x00C3DFD0
-};
-extern CAudioSystem g_audioSystem;                            // 0x0143BB58
+// CODA_Create(const CRESOURCEDESC* pResources, const CPLATFORMDESC* pPlatform) -- create the library's context; returns it, or 0 when that fails
+// Leaf: _CODA_Create@8
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C334D0, 32 bytes, __stdcall `ret 8`. Its caller is 0x00C1C1A0.
+// Name: GameCODA 2.10 SDK CODAApi.lib, ApiGlobal.obj _CODA_Create@8 has the same 32 bytes and the same call and variable (one source): CCodaContext::Create 0x00C3DFD0 on CODA 0x0143BB58.
+// Shape: `ok ? &CODA : 0` is `neg al ; sbb eax,eax ; and eax,offset CODA`.
+#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
+#include "engine/CCodaContext.h"
 
-CAudioSystem* __stdcall AudioSystem_Create(unsigned long flags, const void* desc)
+extern "C" CCodaContext* __stdcall CODA_Create(const CRESOURCEDESC* pResources, const CPLATFORMDESC* pPlatform)
 {
-    return g_audioSystem.Initialise(flags, desc) ? &g_audioSystem : 0;
+    return CODA.Create(pResources, pPlatform) ? &CODA : 0;
 }

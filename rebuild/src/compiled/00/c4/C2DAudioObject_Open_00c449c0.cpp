@@ -5,28 +5,17 @@
 //   `return false` 0x00C3CFA0, slot 4 Close 0x00C44170); the base Open is 0x00C42DD0 (it stores the caps at +0x0C).
 //   The manifest's "CTCHeroStats_ProcessAction" is propagated.
 // Callees: CAudioObject::Open 0x00C42DD0 (direct), the voice manager's Allocate 0x00C4D520 (owner, &voice; non-zero
-//   = error; g_pVoiceManager 0x0143BB5C), SetError 0x00C3D090, Close (slot 4), InitSpeakerMaps 0x00C448D0.
+//   = error; the platform of CODA, 0x0143BB58 + 4), SetError 0x00C3D090, Close (slot 4), InitSpeakerMaps 0x00C448D0.
 // Shape: the record clear is the memset intrinsic (pointer kept in eax, stores through edx) followed by a store of
 //   its first word through the same register; the level is an if/else (branchless `neg ; sbb ; and 2710h ; add`)
 //   -- the `? 0 : -10000` ternary picks edi for caps instead of retail's ebx.
 #include <string.h>
 #pragma intrinsic(memset)
 
-struct SVoiceCaps {
-    unsigned long m_id;                     // +0x00
-    unsigned long m_available;              // +0x04 (-1: unlimited)
-    unsigned long m_objectCaps;             // +0x08
-    unsigned long m_formatCaps;             // +0x0c
-    unsigned long m_words[2];               // +0x10
-};
-extern SVoiceCaps g_voiceCaps[4];           // 0x0139C988: 2D/3D hardware, 2D/3D software
+#include "engine/CodaCaps.h"   // g_SalCaps 0x0139C988
 
-class CCodaContext { public:
-    void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
-};
-class CAudioSystem {
-};
-extern CAudioSystem g_audioSystem;          // 0x0143BB58
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#include "engine/CCodaContext.h"   // CODA 0x0143BB58
 
 class CVoice;
 class CAudioObject;
@@ -35,7 +24,6 @@ class CVoiceManager {
 public:
     long Allocate(CAudioObject* owner, CVoice** ppVoice);   // 0x00C4D520
 };
-extern CVoiceManager* g_pVoiceManager;      // 0x0143BB5C
 
 struct S2DMixParams {
     long m_value0;                          // +0x00
@@ -77,10 +65,10 @@ bool C2DAudioObject::Open(unsigned long caps)
         m_mix.m_level = 0;
     else
         m_mix.m_level = -10000;
-    if ((!g_voiceCaps[0].m_available || (caps & ~g_voiceCaps[0].m_objectCaps)) && g_voiceCaps[2].m_available == -1) {
-        long result = g_pVoiceManager->Allocate(this, &m_pVoice);
+    if ((!g_SalCaps.HW2DVoice.nFreeVoices || (caps & ~g_SalCaps.HW2DVoice.ffCaps)) && g_SalCaps.SW2DVoice.nFreeVoices == -1) {
+        long result = ((CVoiceManager&)CODA.GetSal()).Allocate(this, &m_pVoice);
         if (result) {
-            ((CCodaContext*)&g_audioSystem)->SetError(result);
+            CODA.SetError(result);
             Close();
             return false;
         }

@@ -9,13 +9,10 @@
 #define FABLE_RETAIL_CSALPLATFORM_REVERB_EAX
 #define FABLE_RETAIL_CCODAEAX_LIFETIME
 #define FABLE_RETAIL_CCODACONTEXT_ENVIRONMENTS
+#define FABLE_RETAIL_CCODACONTEXT_CREATE3D
 #include "engine/CCodaContext.h"
 #include "engine/CSalPlatform.h"
 #include "engine/CCodaEAX.h"
-
-// CODA.m_pfnErrorCallback (0x0143BB58 + 0x7C), still under the name that 0x00C3DCD0 also reads it by; both rows change together (README)
-typedef void (__stdcall* PFNREPORT_00c3df10)(long error);
-extern PFNREPORT_00c3df10 g_pfnReport_0143bbd4;   // 0x0143BBD4
 
 CCodaEAX* CCodaContext::CreateEAX()
 {
@@ -25,11 +22,7 @@ CCodaEAX* CCodaContext::CreateEAX()
     m_EAX = pEAX;
     int error = pEAX->Create();
     if (error) {
-        if (!CODA_Error) {
-            CODA_Error = error;
-            if (g_pfnReport_0143bbd4)
-                g_pfnReport_0143bbd4(error);
-        }
+        CODA.SetError(error);
         pEAX->Release();
         delete pEAX;
         pEAX = 0;

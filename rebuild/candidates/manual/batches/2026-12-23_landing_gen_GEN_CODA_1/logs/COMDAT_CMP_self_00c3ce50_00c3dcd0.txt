@@ -1,0 +1,8 @@
+selection	2	2	same
+size	25	25	same
+value	0	0	same
+bytes	be6f7fb6d5f99752334cd9bd1c031a49d306f309	be6f7fb6d5f99752334cd9bd1c031a49d306f309	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CCodaObject@@QAE@XZ
+  reloc	+a	type 6	??_7CCodaListener@@6B@
+IDENTICAL

@@ -1,0 +1,2 @@
+LEAFEQ_DATA_ADDEND +0x88 ?g_pfnReport_0143bbd4@@3P6GXJ@ZA 0x0143BBD4+0 == ?CODA@@3VCCodaContext@@A 0x0143BB58+124 = 0x0143BBD4
+LEAFEQ PASS (188 bytes, 13 relocations, map 2 lines)

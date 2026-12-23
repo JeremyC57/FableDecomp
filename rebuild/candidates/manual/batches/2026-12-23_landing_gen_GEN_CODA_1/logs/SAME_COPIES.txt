@@ -1,0 +1,2 @@
+SAME	0x00C3CE50 new self (pickany) v 0x00C3DCD0 (pickany): ??0CCodaListener@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00C3CE50 new self (pickany) v 0x01215020 (pickany): ??0CCodaListener@@QAE@XZ [comdat_cmp IDENTICAL]

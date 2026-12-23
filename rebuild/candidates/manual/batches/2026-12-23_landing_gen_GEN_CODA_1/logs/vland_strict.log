@@ -1,0 +1,223 @@
+addr       parity           behav  name
+00c1bed0   WARN RELOC_NAME: _CODA_SetHeadroom@4 -> 00c336f0 labelled '_global::AudioSystem_SetListenerTarget'
+00c1bed0   RELOCATION_MATCH PASS   SetHeadroomBits
+00c1c230   WARN RELOC_NAME: _CODA_EnvironmentRelease@4 -> 00c33990 labelled 'CUnprovenForwarder_00c33990'
+00c1c230   WARN RELOC_NAME: _CODA_ListenerRelease@4 -> 00c33820 labelled 'CUnprovenForwarder_00c33820'
+00c1c230   WARN RELOC_NAME: ?ReleaseC_00c334f0@@YGXPAX@Z -> 00c334f0 labelled 'CThingFilter_IsValid::operator()'
+00c1c230   RELOCATION_MATCH PASS   ~CAudioResources
+00c333e0   MATCH            PASS   Nop_ret4_00c333e0
+00c33590   WARN RELOC_NAME: ?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ -> 00c3ea60 labelled 'CGuiControlListBox::GetCurrentSelectedEntryData'
+00c33590   WARN RELOC_NAME: ?GetSpeakerSeparation@CSalPlatform@@QBEHXZ -> 00c3ea80 labelled '_global::ReturnZero_ret0_00c3ea80'
+00c33590   WARN STANDIN_LEAF _CODA_GetOutputConfig@8 (catalog _global::AudioSystem_GetDeviceInfo; names another function)
+00c33590   RELOCATION_MATCH PASS   AudioSystem_GetDeviceInfo
+00c336a0   RELOCATION_MATCH PASS   Static_UpdateRenderState_on_0143bb58_00c336a0
+00c33810   WARN RELOC_NAME: ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ -> 00c3dcd0 labelled 'CTCHeroStats::CTCHeroStats::CreateCharacterMorphAction'
+00c33810   RELOCATION_MATCH PASS   Static_CreateCharacterMorphAction_on_0143bb58_00c33810
+00c3d310   WARN STANDIN_LEAF ?SetCoords@CCodaContext@@QAEXW4CCOORDINATES@@@Z (catalog CVtable_012B5870::SetSign8C; names another function)
+00c3d310   RELOCATION_MATCH PASS   SetSign8C
+00c3d660   WARN STANDIN_LEAF ?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z (catalog CAudioEventManager_00c3d660::DiscardMorphEvent; names another function)
+00c3d660   RELOCATION_MATCH PASS   DiscardMorphEvent
+00c3ec30   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+00c3ec30   WARN STANDIN_LEAF ?CreateHw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z (catalog CAnimationEnvironment::InitializeWithDefaults; names another function)
+00c3ec30   RELOCATION_MATCH PASS   InitializeWithDefaults
+00c59960   WARN RELOC_NAME: ?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ -> 00c3ea60 labelled 'CGuiControlListBox::GetCurrentSelectedEntryData'
+00c59960   RELOCATION_MATCH PASS   ComputePanGains
+0121343b   RELOCATION_MATCH PASS   Unwind@0121343b
+01215bad   RELOCATION_MATCH PASS   Unwind@01215bad
+01215bcb   RELOCATION_MATCH PASS   Unwind@01215bcb
+01215bf0   RELOCATION_MATCH PASS   Unwind@01215bf0
+01215c0e   RELOCATION_MATCH PASS   Unwind@01215c0e
+00c3dcd0   WARN RELOC_NAME: ?Create@CCodaListener@@QAE_NXZ -> 00c40410 labelled 'CVtable_012B5A80::Init'
+00c3dcd0   WARN RELOC_NAME: ?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z -> 00c3d660 labelled 'CAudioEventManager_00c3d660::DiscardMorphEvent'
+00c3dcd0   WARN STANDIN_LEAF ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ (catalog CTCHeroStats::CTCHeroStats::CreateCharacterMorphAction; names another function)
+00c3dcd0   RELOCATION_MATCH PASS   CreateCharacterMorphAction
+00c3f110   WARN STANDIN_LEAF ?SetRenderScale@CCombatRenderer@X_00c3f110@@QAE_NI@Z (catalog CCombatRenderer_SetRenderScale; names another function)
+00c3f110   RELOCATION_MATCH PASS   CCombatRenderer_SetRenderScale
+00c43890   WARN RELOC_NAME: ?Uncount@CVoiceManager@@QAEXPAVCVoice@@@Z -> 00c3eb00 labelled 'CSalPlatform::DecPlayingVoices'
+00c43890   RELOCATION_MATCH PASS   Devirtualize
+00c43a10   RELOCATION_MATCH PASS   Update
+00c448d0   RELOCATION_MATCH PASS   InitSpeakerMaps
+00c59820   RELOCATION_MATCH PASS   EAXGet
+00c720c0   RELOCATION_MATCH PASS   StartExponentialFade
+01215020   RELOCATION_MATCH PASS   Unwind@01215020
+012160a0   RELOCATION_MATCH PASS   Unwind@012160a0
+01215060   RELOCATION_MATCH PASS   Unwind@01215060
+
+WINS: 25
+  00c1bed0 RELOCATION_MATCH CAudioResources::?SetHeadroomBits@CAudioResources@@QAEXI@Z
+  00c1c230 RELOCATION_MATCH CAudioResources::??1CAudioResources@@QAE@XZ
+  00c333e0 MATCH _global::_CODA_DebugSetMessages@4
+  00c33590 RELOCATION_MATCH _global::_CODA_GetOutputConfig@8
+  00c336a0 RELOCATION_MATCH _global::_CODA_Process@0
+  00c33810 RELOCATION_MATCH _global::_CODA_ListenerCreate@0
+  00c3d310 RELOCATION_MATCH CVtable_012B5870::?SetCoords@CCodaContext@@QAEXW4CCOORDINATES@@@Z
+  00c3d660 RELOCATION_MATCH CAudioEventManager_00c3d660::?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z
+  00c3ec30 RELOCATION_MATCH CAnimationEnvironment::?CreateHw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+  00c59960 RELOCATION_MATCH _global::?ComputePanGains@@YAXMPAM0@Z
+  0121343b RELOCATION_MATCH _global::?Detach@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z
+  01215bad RELOCATION_MATCH _global::Unwind@01215bad
+  01215bcb RELOCATION_MATCH _global::Unwind@01215bcb
+  01215bf0 RELOCATION_MATCH _global::Unwind@01215bf0
+  01215c0e RELOCATION_MATCH _global::Unwind@01215c0e
+  00c3dcd0 RELOCATION_MATCH CTCHeroStats::?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+  00c3f110 RELOCATION_MATCH _global::?SetRenderScale@CCombatRenderer@X_00c3f110@@QAE_NI@Z
+  00c43890 RELOCATION_MATCH CAudioObject::?Devirtualize@CAudioObject@@QAEXJ@Z
+  00c43a10 RELOCATION_MATCH CAudioObject::?Update@CAudioObject@@QAEX_J@Z
+  00c448d0 RELOCATION_MATCH C2DAudioObject::?InitSpeakerMaps@C2DAudioObject@@QAE_NXZ
+  00c59820 RELOCATION_MATCH CSalBaseVoice::?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z
+  00c720c0 RELOCATION_MATCH CAudioSource::?StartExponentialFade@CAudioSource@@QAEX_JM@Z
+  01215020 RELOCATION_MATCH _global::Unwind@01215020
+  012160a0 RELOCATION_MATCH _global::Unwind@012160a0
+  01215060 RELOCATION_MATCH _global::?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+addr       parity           behav  name
+00c1c110   WARN RELOC_NAME: _CODA_Process@0 -> 00c336a0 labelled '_global::Static_UpdateRenderState_on_0143bb58_00c336a0'
+00c1c110   WARN RELOC_NAME: ?Release@COwner_00c1c110@@QAEXXZ -> 00c11f50 labelled 'CSoundEventManager::UpdatePlaybacks'
+00c1c110   WARN RELOC_NAME: ?Close@CDevice_00c1c110@@QAEXXZ -> 00c092d0 labelled '_global::EventQueue_ProcessInventoryTimeout'
+00c1c110   WARN STANDIN_LEAF ?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ (catalog CAIStateGroup_JackOfBladesBase::~CAIStateGroup_JackOfBladesBase; address-only name)
+00c1c110   RELOCATION_MATCH PASS   ~CAIStateGroup_JackOfBladesBase
+00c1c700   WARN RELOC_NAME: _CODA_GetOutputConfig@8 -> 00c33590 labelled '_global::AudioSystem_GetDeviceInfo'
+00c1c700   WARN RELOC_NAME: _CODA_SetCoordinateSystem@4 -> 00c33600 labelled 'CUnprovenForwarder_00c33600'
+00c1c700   WARN RELOC_NAME: _CODA_SetMacroFXFactor@4 -> 00c33670 labelled '_global::Static_Enable2DSceneRendering_on_0143bb58_00c33670'
+00c1c700   WARN RELOC_NAME: _CODA_ListenerCreate@0 -> 00c33810 labelled '_global::Static_CreateCharacterMorphAction_on_0143bb58_00c33810'
+00c1c700   WARN RELOC_NAME: ?Init@CAudioResources@@QAEXXZ -> 00c1c220 labelled '_unattributed::CallWith_00c1c220'
+00c1c700   RELOCATION_MATCH PASS   CAudioResources
+00c33470   WARN RELOC_NAME: _SAL_GetPlatformDefaults -> 00c3e260 labelled '_unattributed::InitDefaultDescriptor_00c3e260'
+00c33470   WARN STANDIN_LEAF _CODA_GetPlatformDefaults@4 (catalog operator_new; names another function)
+00c33470   RELOCATION_MATCH PASS   operator_new
+00c33600   WARN RELOC_NAME: ?SetCoords@CCodaContext@@QAEXW4CCOORDINATES@@@Z -> 00c3d310 labelled 'CVtable_012B5870::SetSign8C'
+00c33600   RELOCATION_MATCH PASS   CUnprovenForwarder_00c33600
+00c336f0   WARN STANDIN_LEAF _CODA_SetHeadroom@4 (catalog _global::AudioSystem_SetListenerTarget; names another function)
+00c336f0   RELOCATION_MATCH PASS   AudioSystem_SetListenerTarget
+00c33820   WARN RELOC_NAME: ?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z -> 00c3d660 labelled 'CAudioEventManager_00c3d660::DiscardMorphEvent'
+00c33820   RELOCATION_MATCH PASS   CUnprovenForwarder_00c33820
+00c3d3e0   WARN STANDIN_LEAF ?SetMacroFxFactor@CCodaContext@@QAEXM@Z (catalog CLibpkStateA4::SetFloat9C; names another function)
+00c3d3e0   MATCH            PASS   SetFloat9C
+00c3ea60   WARN STANDIN_LEAF ?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ (catalog CGuiControlListBox::GetCurrentSelectedEntryData; names another function)
+00c3ea60   MATCH            PASS   GetCurrentSelectedEntryData
+00c49650   WARN RELOC_NAME: _StopSource_00c49650@12 -> 00c35c30 labelled '_unattributed::ForwardIfStateMask217'
+00c49650   WARN RELOC_NAME: _ReleaseSource_00c49650@4 -> 00c35d50 labelled '_global::Uninitialise'
+00c49650   WARN RELOC_NAME: _CODA_SourceRelease@4 -> 00c35980 labelled '_global::Static_RecycleAction_on_0143bb58_00c35980'
+00c49650   RELOCATION_MATCH PASS   ~CCodaFrameStreamer
+00c599c0   WARN RELOC_NAME: ?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ -> 00c3ea60 labelled 'CGuiControlListBox::GetCurrentSelectedEntryData'
+00c599c0   RELOCATION_MATCH PASS   CalcAzimuthElevation
+01215b9a   RELOCATION_MATCH PASS   Unwind@01215b9a
+01215bb8   RELOCATION_MATCH PASS   Unwind@01215bb8
+01215bdd   RELOCATION_MATCH PASS   Unwind@01215bdd
+01215bfb   RELOCATION_MATCH PASS   Unwind@01215bfb
+01215c19   RELOCATION_MATCH PASS   Unwind@01215c19
+00c3df10   WARN RELOC_NAME: ?HasEAXHardwareSupport@CSalPlatform@@QBE_NXZ -> 00c3eba0 labelled 'C3DMeshInfo::HasPhysicsMesh'
+00c3df10   WARN RELOC_NAME: ??0CCodaEAX@@QAE@_N@Z -> 00c4e2a0 labelled 'CVtable_012b87f4::CVtable_012b87f4'
+00c3df10   WARN RELOC_NAME: ?Release@CCodaEAX@@QAEXXZ -> 00c4e2d0 labelled 'CGuiWindow::OnResize'
+00c3df10   WARN STANDIN_LEAF ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ (catalog CTCHeroStats::CTCHeroStats::CreateSoundBankResizeAction; names another function)
+00c3df10   RELOCATION_MATCH PASS   CreateSoundBankResizeAction
+00c418c0   RELOCATION_MATCH PASS   AttachBackend
+00c43910   RELOCATION_MATCH PASS   CanPlay
+00c43b30   WARN RELOC_NAME: ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c43b30   RELOCATION_MATCH PASS   AttachConfiguredBackend
+00c449c0   WARN RELOC_NAME: ?Allocate@CVoiceManager@@QAEJPAVCAudioObject@@PAPAVCVoice@@@Z -> 00c4d520 labelled 'CAudioPlatform::AcquireVoiceA'
+00c449c0   RELOCATION_MATCH PASS   Open
+00c5b250   RELOCATION_MATCH PASS   PlayQueue
+00c72130   RELOCATION_MATCH PASS   StartLinearFade
+00c3fd20   WARN RELOC_NAME: _SAL_GetPlatformDefaults -> 00c3e260 labelled '_unattributed::InitDefaultDescriptor_00c3e260'
+00c3fd20   WARN RELOC_NAME: ?CreateHw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z -> 00c3ec30 labelled 'CAnimationEnvironment::InitializeWithDefaults'
+00c3fd20   WARN STANDIN_LEAF ?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z (catalog CUnknownSystem1D8::Init; names another function)
+00c3fd20   RELOCATION_MATCH PASS   Init
+012133c0   RELOCATION_MATCH PASS   Unwind@012133c0
+
+WINS: 24
+  00c1c110 RELOCATION_MATCH _unattributed::?Shutdown@CAIStateGroup_JackOfBladesBase_00c1c110@@QAEXXZ
+  00c1c700 RELOCATION_MATCH CAudioResources::??0CAudioResources@@QAE@PAX0@Z
+  00c33470 RELOCATION_MATCH _global::_CODA_GetPlatformDefaults@4
+  00c33600 RELOCATION_MATCH _global::_CODA_SetCoordinateSystem@4
+  00c336f0 RELOCATION_MATCH _global::_CODA_SetHeadroom@4
+  00c33820 RELOCATION_MATCH _global::_CODA_ListenerRelease@4
+  00c3d3e0 MATCH CLibpkStateA4::?SetMacroFxFactor@CCodaContext@@QAEXM@Z
+  00c3ea60 MATCH CGuiControlListBox::?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ
+  00c49650 RELOCATION_MATCH CCodaFrameStreamer::??1CCodaFrameStreamer@@UAE@XZ
+  00c599c0 RELOCATION_MATCH CSalBaseVoice::?CalcAzimuthElevation@CSalBaseVoice@@KAXAAM0ABVCCodaVector@@@Z
+  01215b9a RELOCATION_MATCH _global::Unwind@01215b9a
+  01215bb8 RELOCATION_MATCH _global::Unwind@01215bb8
+  01215bdd RELOCATION_MATCH _global::Unwind@01215bdd
+  01215bfb RELOCATION_MATCH _global::Unwind@01215bfb
+  01215c19 RELOCATION_MATCH _global::Unwind@01215c19
+  00c3df10 RELOCATION_MATCH _unattributed::?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+  00c418c0 RELOCATION_MATCH CUnprovenExclusiveAudioObject_00C3D910::?AttachBackend@CUnprovenExclusiveAudioObject_00C3D910@@UAEHPAVCUnprovenAudioSource@@PAPAVCUnprovenAudioBackend@@@Z
+  00c43910 RELOCATION_MATCH CAudioObject::?CanPlay@CAudioObject@@QAE_NXZ
+  00c43b30 RELOCATION_MATCH CAudioObject::?AttachConfiguredBackend@CAudioObject@@QAEJPAUCSoundBuffer@@KPBUSVoiceCaps@@1PAPAVCVoice@@@Z
+  00c449c0 RELOCATION_MATCH C2DAudioObject::?Open@C2DAudioObject@@UAE_NK@Z
+  00c5b250 RELOCATION_MATCH CSalSwBaseVoice::?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z
+  00c72130 RELOCATION_MATCH CAudioSource::?StartLinearFade@CAudioSource@@QAEX_JM@Z
+  00c3fd20 RELOCATION_MATCH CUnknownSystem1D8::?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+  012133c0 RELOCATION_MATCH _global::?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z
+addr       parity           behav  name
+00c1c1a0   WARN RELOC_NAME: _CODA_HRTFFull@0 -> 00c33770 labelled '_global::InitTimerGlobals'
+00c1c1a0   WARN RELOC_NAME: _CODA_GetPlatformDefaults@4 -> 00c33470 labelled 'operator_new'
+00c1c1a0   WARN RELOC_NAME: _CODA_DebugSetMessages@4 -> 00c333e0 labelled '_global::Nop_ret4_00c333e0'
+00c1c1a0   WARN RELOC_NAME: _CODA_Create@8 -> 00c334d0 labelled '_global::AudioSystem_Create'
+00c1c1a0   WARN STANDIN_LEAF ?CreateCodaContext@@YIPAXPAXK@Z (catalog _global::StartTimer; names another function)
+00c1c1a0   RELOCATION_MATCH PASS   StartTimer
+00c27a60   WARN RELOC_NAME: ?RemovePlayback@CSoundEventSet@@QAEXPAUCCodaPlayback@@@Z -> 00c21ea0 labelled 'NScript::CIsThingAlive::operator()'
+00c27a60   WARN RELOC_NAME: _CODA_SourceRelease@4 -> 00c35980 labelled '_global::Static_RecycleAction_on_0143bb58_00c35980'
+00c27a60   WARN RELOC_NAME: ?ReturnPlayback@CSoundEventSet@@QAEXPAUCCodaPlayback@@@Z -> 00c22040 labelled 'CTCInventoryAbilities::AddLearnedExpression'
+00c27a60   WARN STANDIN_LEAF ?Detach@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z (catalog _global::CTCInventory_ProcessItemAddHelper; names another function)
+00c27a60   RELOCATION_MATCH PASS   CTCInventory_ProcessItemAddHelper
+00c334d0   WARN STANDIN_LEAF _CODA_Create@8 (catalog _global::AudioSystem_Create; names another function)
+00c334d0   RELOCATION_MATCH PASS   AudioSystem_Create
+00c33670   WARN RELOC_NAME: ?SetMacroFxFactor@CCodaContext@@QAEXM@Z -> 00c3d3e0 labelled 'CLibpkStateA4::SetFloat9C'
+00c33670   RELOCATION_MATCH PASS   Static_Enable2DSceneRendering_on_0143bb58_00c33670
+00c33770   WARN STANDIN_LEAF _CODA_HRTFFull@0 (catalog _global::InitTimerGlobals; names another function)
+00c33770   RELOCATION_MATCH PASS   InitTimerGlobals
+00c35980   WARN RELOC_NAME: ?ReleaseSource@CCodaContext@@QAEXPAVCCodaSource@@@Z -> 00c3d610 labelled 'CAudioSystem::DiscardEvent'
+00c35980   RELOCATION_MATCH PASS   Static_RecycleAction_on_0143bb58_00c35980
+00c3d610   WARN STANDIN_LEAF ?ReleaseSource@CCodaContext@@QAEXPAVCCodaSource@@@Z (catalog CAudioSystem::DiscardEvent; names another function)
+00c3d610   RELOCATION_MATCH PASS   DiscardEvent
+00c3ea80   MATCH            PASS   ReturnZero_ret0_00c3ea80
+00c49820   WARN RELOC_NAME: _CODA_2DSourceCreate@4 -> 00c35ec0 labelled '_global::AudioSystem_SetOutputFlags'
+00c49820   RELOCATION_MATCH PASS   CCodaFrameStreamer
+01212460   RELOCATION_MATCH PASS   Unwind@01212460
+01215ba2   RELOCATION_MATCH PASS   Unwind@01215ba2
+01215bc3   RELOCATION_MATCH PASS   Unwind@01215bc3
+01215be5   RELOCATION_MATCH PASS   Unwind@01215be5
+01215c06   RELOCATION_MATCH PASS   Unwind@01215c06
+00c3c450   RELOCATION_MATCH PASS   Close
+00c3e260   RELOCATION_MATCH PASS   InitDefaultDescriptor_00c3e260
+00c43570   WARN RELOC_NAME: ?Uncount@CVoiceManager@@QAEXPAVCVoice@@@Z -> 00c3eb00 labelled 'CSalPlatform::DecPlayingVoices'
+00c43570   RELOCATION_MATCH PASS   SetState
+00c43980   WARN RELOC_NAME: ?Uncount@CVoiceManager@@QAEXPAVCVoice@@@Z -> 00c3eb00 labelled 'CSalPlatform::DecPlayingVoices'
+00c43980   RELOCATION_MATCH PASS   Stop
+00c448a0   RELOCATION_MATCH PASS   AttachBackend
+00c54f30   RELOCATION_MATCH PASS   Mix
+00c71f10   RELOCATION_MATCH PASS   SetPitchProperties
+00c72200   RELOCATION_MATCH PASS   UpdateGain
+00c4d340   WARN RELOC_NAME: ??0CSalPlatform@@QAE@XZ -> 00c3e520 labelled 'CTeleportState_00c3e520::CTeleportState_00c3e520'
+00c4d340   WARN RELOC_NAME: ?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z -> 00c3fd20 labelled 'CUnknownSystem1D8::Init'
+00c4d340   WARN STANDIN_LEAF ?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z (catalog _global::CTCHeroStats_LoadFromStream; names another function)
+00c4d340   RELOCATION_MATCH PASS   CTCHeroStats_LoadFromStream
+00c3ce50   WARN STANDIN_LEAF ??0CCodaListener@@QAE@XZ (catalog CMorphAction_00c3dcd0::CMorphAction_00c3dcd0; names another function)
+00c3ce50   RELOCATION_MATCH PASS   CMorphAction_00c3dcd0
+
+WINS: 24
+  00c1c1a0 RELOCATION_MATCH _global::?CreateCodaContext@@YIPAXPAXK@Z
+  00c27a60 RELOCATION_MATCH _unattributed::?Detach@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z
+  00c334d0 RELOCATION_MATCH _global::_CODA_Create@8
+  00c33670 RELOCATION_MATCH _global::_CODA_SetMacroFXFactor@4
+  00c33770 RELOCATION_MATCH _global::_CODA_HRTFFull@0
+  00c35980 RELOCATION_MATCH _global::_CODA_SourceRelease@4
+  00c3d610 RELOCATION_MATCH CAudioSystem::?ReleaseSource@CCodaContext@@QAEXPAVCCodaSource@@@Z
+  00c3ea80 MATCH _global::?GetSpeakerSeparation@CSalPlatform@@QBEHXZ
+  00c49820 RELOCATION_MATCH CCodaFrameStreamer::??0CCodaFrameStreamer@@QAE@KJKKM@Z
+  01212460 RELOCATION_MATCH _global::Unwind@01212460
+  01215ba2 RELOCATION_MATCH _global::Unwind@01215ba2
+  01215bc3 RELOCATION_MATCH _global::Unwind@01215bc3
+  01215be5 RELOCATION_MATCH _global::Unwind@01215be5
+  01215c06 RELOCATION_MATCH _global::Unwind@01215c06
+  00c3c450 RELOCATION_MATCH CVtable_012b4f74::?Close@CVtable_012b4f74@@UAEXXZ
+  00c3e260 RELOCATION_MATCH _unattributed::_SAL_GetPlatformDefaults
+  00c43570 RELOCATION_MATCH CAudioObject::?SetState@CAudioObject@@QAEXK@Z
+  00c43980 RELOCATION_MATCH CAudioObject::?Stop@CAudioObject@@QAEXKK@Z
+  00c448a0 RELOCATION_MATCH CUnprovenCurveAudioObject_00C3D8B0::?AttachBackend@CUnprovenCurveAudioObject_00C3D8B0@@UAEHPAVCUnprovenAudioSource@@PAPAVCUnprovenAudioBackend@@@Z
+  00c54f30 RELOCATION_MATCH CSalSw3DVoice::?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z
+  00c71f10 RELOCATION_MATCH CAudioSource::?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
+  00c72200 RELOCATION_MATCH CAudioSource::?UpdateGain@CAudioSource@@QAE_NPBUCFadeParams@@_N_J@Z
+  00c4d340 RELOCATION_MATCH _global::?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z
+  00c3ce50 RELOCATION_MATCH CMorphAction_00c3dcd0::??0CCodaListener@@QAE@XZ

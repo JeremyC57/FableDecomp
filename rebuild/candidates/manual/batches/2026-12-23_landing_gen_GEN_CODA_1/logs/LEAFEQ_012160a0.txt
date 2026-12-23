@@ -1,0 +1,10 @@
+LEAFEQ_EH funclet: label $L406 in HEAD, $L1480 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CMaster_00c4d340@@QAE@XZ -> ??0CSalPlatform@@QAE@XZ
+LEAFEQ_EH map line used: ?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z -> ?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z
+LEAFEQ_EH map line used: ?Init@CMaster_00c4d340@@QAEJPAX0@Z -> ?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+LEAFEQ_EH map line used: ?g_pMaster_0143bc2c@@3PAUCMaster_00c4d340@@A -> ?g_pSal@@3PAVCSalPlatform@@A
+LEAFEQ_EH map line used: ?g_record_0139c988@@3USRecord_00c4d340@@A -> ?g_SalCaps@@3U_CCAPS@@A
+LEAFEQ_EH map line used: ?k_defaults_012b5ad8@@3USRecord_00c4d340@@B -> ?SAL_DefaultCaps@@3U_CCAPS@@B
+LEAFEQ_EH map line used: __ehhandler$?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z -> __ehhandler$?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 245 bytes, 2 tied and 0 named sections, 57 bytes, 17 relocations, 7 map lines used)

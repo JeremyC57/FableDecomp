@@ -5,7 +5,7 @@
 //   The catalog length 770 over-captures the 0x00C724F0 getter (extent.py: 741).
 // Callees: CAudioSource::StartLinearFade 0x00C72130 (x2), CAudioSource::StartExponentialFade 0x00C720C0 (x4), exp(float) 0x00C595E0
 //   (?exp@@YAMM@Z, the float overload called out of line in the decay case), __ftol2 0x00BFEA70; the release case's exp and both log
-//   calls are the /Oi x87 intrinsics. Global g_AudioClockRate 0x0139CA20 (__int64).
+//   calls are the /Oi x87 intrinsics. Global g_SalCaps.RefTimeTicksPerSec 0x0139CA20 (__int64).
 // Name: descriptive (libpk/GameCODA OpenAL source, no PDB class): UpdateGain + CFadeParams are the landed caller
 //   CAudioSource::ApplySound 0x00C72E00's binding (one address, one name); the HINTS label UpdateGainState is not used.
 // Layout (descriptive): the landed CAudioSource model of StartLinearFade 0x00C72130 (Flags +0x28, FadeGain +0x30, FadeRate +0x34,
@@ -17,7 +17,7 @@
 //   it without a reload, and the Flags store follows the final load of changed.
 #include <math.h>
 #pragma intrinsic(log, exp)
-extern __int64 g_AudioClockRate;                         // 0x0139CA20 (ticks per second)
+#include "engine/CodaCaps.h"   // g_SalCaps 0x0139C988 (RefTimeTicksPerSec 0x0139CA20)
 struct CFadeParams {
     float          Time;                                 // +0x00 release time (seconds)
     float          AttackTime;                           // +0x04
@@ -62,7 +62,7 @@ bool CAudioSource::UpdateGain(const CFadeParams* fade, bool restart, __int64 now
             StartLinearFade(now, fade->AttackTime);
         if (now >= FadeEndTime) {
             FadeGain = 1.0f;
-            FadeEndTime = now + (__int64)(g_AudioClockRate * fade->HoldTime);
+            FadeEndTime = now + (__int64)(g_SalCaps.RefTimeTicksPerSec * fade->HoldTime);
             state = 4;
         } else {
             FadeGain = 1.0f - (FadeEndTime - now) * FadeRate;

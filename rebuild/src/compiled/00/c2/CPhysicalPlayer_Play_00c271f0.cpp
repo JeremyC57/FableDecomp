@@ -12,6 +12,7 @@
 #define FABLE_RETAIL_C3DVECTOR_SWAPYZ                // C3DVector::SwapYZ() const decl (0x00C1C070)
 #include "libpk/PKCProtectionInstance.h"
 #include "engine/C3DVector.h"
+#define FABLE_RETAIL_CODA_API
 #include "engine/CodaPositionApi.h"
 
 extern PKCCriticalSection g_soundLock;             // 0x0143BAFC the audio library's module lock
@@ -37,15 +38,12 @@ struct SCodaSampleDesc {                        // 28-byte sample description (f
 };
 typedef float (__stdcall* CODARangeCallback)(long, long, long, long);
 extern "C" {                                    // the CODA C API (__stdcall; nothrow under /EHsc)
-CODASource* __stdcall AudioSystem_SetModeFlags(unsigned long flags);                 // 0x00C33DC0 (3D source)
-CODASource* __stdcall AudioSystem_SetOutputFlags(unsigned long flags);               // 0x00C35EC0 (2D source)
 void __stdcall CODA_SetSourceEnvelope(CODASource* source, const SCodaEnvelope* envelope);   // 0x00C35B30
 CODASample* __stdcall CODA_BufferCreate(const SCodaSampleDesc* desc);                // 0x00C36080 (landed self row _CODA_BufferCreate@4)
 void __stdcall CODA_SetSourceRangeCallback(CODASource* source, CODARangeCallback callback, long user);   // 0x00C33F20
 void __stdcall CODA_SetSourcePropertyFCUnlessAccepted(CODASource* source, float value);  // 0x00C35F20
 void __stdcall CODA_SetSourceVolume(CODASource* source, float volume);              // 0x00C35AF0
 void __stdcall CODA_SetSourcePitch(CODASource* source, float pitch);                // 0x00C35B10
-long __stdcall AudioObject_SetSource(CODASource* source, CODASample* sample);       // 0x00C35990
 void __stdcall CODA_SourceSetPlayCursor(CODASource* source, unsigned long cursor);  // 0x00C35E30
 long __stdcall CODA_SourcePlay(CODASource* source, long looping);                   // 0x00C35DD0
 }
@@ -129,9 +127,9 @@ void CPhysicalPlayer::Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundE
     if (desc->m_mode != 0 && m_pEvent->m_pBuffer->m_format.m_channels > 1)
         m_b3D = false;
     if (m_b3D)
-        m_pSource = AudioSystem_SetModeFlags(0x100813);
+        m_pSource = (CODASource*)CODA_3DSourceCreate(0x100813);
     else
-        m_pSource = AudioSystem_SetOutputFlags(0x10813);
+        m_pSource = (CODASource*)CODA_2DSourceCreate(0x10813);
     CStreamBuffer* buffer = m_pEvent->m_pBuffer;
     unsigned long offset = (unsigned long)(buffer->m_format.m_length * level->m_startFraction);
     unsigned long aligned = offset - offset % buffer->m_format.GetBlockAlign();
@@ -199,7 +197,7 @@ void CPhysicalPlayer::Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundE
         UpdateManagerTime(manager);
         CODA_SetSourceVolume(m_pSource, 0.0f);
         CODA_SetSourcePitch(m_pSource, pitch);
-        AudioObject_SetSource(m_pSource, m_pSample);
+        CODA_SourceSetBuffer(m_pSource, m_pSample);
         CODA_SourceSetPlayCursor(m_pSource, offset);
         manager->Resources->UpdateSourcePositions();
         CODA_SourcePlay(m_pSource, IsLooping());

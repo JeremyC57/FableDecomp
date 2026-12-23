@@ -17,13 +17,10 @@
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
 #define FABLE_RETAIL_CSALSW3D_CALCPARAMS
+#define FABLE_RETAIL_CSALPLATFORM_GETOUTPUTCONFIG
 #include "engine/CSalSw3DVoice.h"     // CSalBaseVoice (CSALSW3D_CALCPARAMS: CalcAzimuthElevation) and CCodaVector, as the landed 0x00C54C10
 #include "engine/CCodaVector.h"
-class CCodaSystem {
-public:
-    long GetOutputMode();               // 0x00C3EA60
-};
-extern CCodaSystem* g_pCodaSystem;      // 0x0143BC2C
+#include "engine/CSalPlatform.h"       // g_pSal 0x0143BC2C, GetOutputConfig 0x00C3EA60
 
 void FABLE_CDECL CSalBaseVoice::CalcAzimuthElevation(float& azimuth, float& elevation, const CCodaVector& direction)
 {
@@ -50,6 +47,6 @@ void FABLE_CDECL CSalBaseVoice::CalcAzimuthElevation(float& azimuth, float& elev
         azimuth = -azimuth;
     if (azimuth <= -180.0f)
         azimuth = 180.0f;
-    if (g_pCodaSystem->GetOutputMode() == 2)
+    if (g_pSal->GetOutputConfig() == C_OUTPUT_MONO)
         azimuth = 0.0f;
 }

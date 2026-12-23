@@ -97,7 +97,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00c6e8f0	CVtable_012bedb8::Process	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	688			
 00c71e10	_gapscan::sub_00c71e10	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	128			
 00c71e90	_gapscan::sub_00c71e90	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	128			
-00c72200	CAudioSource::CAudioSource::UpdateGainState	parked (in the pool)	differs at base: DIFFER(741v770)	UNMATCHED: parked (released 2026-12-01, owner: all reservations released; was: reserved (Codex pass 31, 2026-11-28; was: parked))	DIFFER(737v770)	original	741			catalog row extent defect: re-cut the row (rebound_landed.py / $S/bounds/oracle_corrected.tsv) and re-grade before any s
 00c724f0	FUN_00c724f0	parked (in the pool)	not graded / unknown	UNMATCHED: parked (added 2026-12-01: unlanded known function missing from this list)		boundary	32			
 00c75050	CQ_GuildTrainingSkillScript_InitializePrimeHashTables	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	240			
 00c755b0	CQ_GuildTrainingSkillScript_InitializeSkillSlots	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	192			

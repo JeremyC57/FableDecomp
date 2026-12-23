@@ -5,7 +5,7 @@
 #include "engine/CODA_PlatformTypes.h"
 #endif
 #include "engine/CCodaObjectBase.h"
-#ifdef FABLE_RETAIL_CODA_OUTPUT_CONFIG
+#if defined(FABLE_RETAIL_CODA_OUTPUT_CONFIG) || defined(FABLE_RETAIL_CCODACONTEXT_SETTINGS)
 #include "engine/CodaProcessingTypes.h"
 #endif
 #ifdef FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
@@ -110,6 +110,17 @@ class CCodaContext : public CCodaObject { public:
     void ReleaseEnvironment(CCodaEnvironment* pEnvironment);
 #endif
 
+#ifdef FABLE_RETAIL_CCODACONTEXT_LISTENERS
+    // Retail opt-in (GEN_SDK_3, rows 0x00C3DCD0, 0x00C3D660; default off): SDK 2.10 ?CreateListener@ and ?ReleaseListener@CCodaContext@@ (CodaContext.obj).
+    CCodaListener* CreateListener();
+    void ReleaseListener(CCodaListener* pListener);
+#endif
+#ifdef FABLE_RETAIL_CCODACONTEXT_SETTINGS
+    // Retail opt-in (GEN_SDK_3, rows 0x00C3D310, 0x00C3D3E0; default off): SDK 2.10 ?SetCoords@CCodaContext@@QAEXW4CCOORDINATES@@@Z and
+    // ?SetMacroFxFactor@CCodaContext@@QAEXM@Z (CodaContext.obj). The arguments of the enumeration: 0 C_COORDS_LHS, 1 C_COORDS_RHS (CODA.h).
+    void SetCoords(CCOORDINATES coords);
+    void SetMacroFxFactor(float fFactor);
+#endif
 #ifdef FABLE_RETAIL_CODA_OUTPUT_CONFIG
     bool SetOutputConfig(COUTPUTCONFIG config, int speakerSeparation);
 private:
@@ -141,6 +152,10 @@ public:
 #ifdef FABLE_RETAIL_PASS22_CCODA3D_CREATE
     CSalPlatform& GetSal(){return *m_pSal;}
     unsigned int GetHFReference()const{return m_uiHFReference;}
+#ifdef FABLE_RETAIL_CCODACONTEXT_GETUPDATE
+    // Retail opt-in (row 0x00C43A10; default off): SDK 2.10 ?GetUpdate@CCodaContext@@QBEIXZ (an in-class body).
+    unsigned int GetUpdate()const{return m_ffUpdate;}
+#endif
 #ifdef FABLE_RETAIL_CCODA3DSOURCE_COMMIT
     // Retail opt-in (hand3c, row 0x00C41FB0): SDK 2.10 CodeView ?GetZAxis@CCodaContext@@QBEMXZ (Dbg COMDAT: return m_fZAxis;
     // retail 0x00C4215E `fld [0x0143BBE4]` = CODA + 0x8C).
@@ -200,7 +215,8 @@ void __cdecl CodaReleaseBuffer(CSalBuffer* pBuffer);
 // Retail opt-in (Codex pass20): SDK SetError reads the process-wide latch, then calls this context's callback.
 extern int CODA_Error;
 extern CCodaContext CODA;
-#if defined(FABLE_RETAIL_CCODACONTEXT_CREATE3D) || defined(FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE)
+// FABLE_RETAIL_CCODACONTEXT_SETERROR_CALL (rows 0x00C33DC0, 0x00C35EC0; default off): SetError stays a call, 0x00C3D090.
+#if (defined(FABLE_RETAIL_CCODACONTEXT_CREATE3D) || defined(FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE)) && !defined(FABLE_RETAIL_CCODACONTEXT_SETERROR_CALL)
 inline void CCodaContext::SetError(int error) {
  if(CODA_Error==0) { CODA_Error=error; if(m_pfnErrorCallback)m_pfnErrorCallback(error); }
 }

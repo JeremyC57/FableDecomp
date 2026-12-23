@@ -4,10 +4,12 @@
 // Library: libpk audio (no PDB/RTTI): descriptive names. Callers: two `__stdcall` API wrappers 0x00C35C30 (when the
 //   flags have any of 0x217) and 0x00C35C50 (state 1/2/0x10 with no loop or volume record), each forwarding its two
 //   arguments. The manifest's "CCombatRenderState_OnActionComplete" is propagated.
-// Callees: voice slot 11 (two arguments, bool), SetState 0x00C43570, Uncount 0x00C3EB00 (g_pVoiceManager
-//   0x0143BB5C), the `__stdcall` state-change callback at +0xDC.
+// Callees: voice slot 11 (two arguments, bool), SetState 0x00C43570, Uncount 0x00C3EB00 (the platform of CODA,
+//   0x0143BB58 + 4), the `__stdcall` state-change callback at +0xDC.
 // Shape: the state store is `(m_flags & ~0x7F) | 8`, folded to `and 0FFFFFF88h ; or 8`; the callback load is hoisted
 //   above that store and the stored register is reused for `& 0xFFFF` (early returns or nested ifs, either form).
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#include "engine/CCodaContext.h"   // CODA 0x0143BB58
 class CVoice {
 public:
     virtual void v00();
@@ -28,7 +30,6 @@ class CVoiceManager {
 public:
     void Uncount(CVoice* voice);            // 0x00C3EB00
 };
-extern CVoiceManager* g_pVoiceManager;      // 0x0143BB5C
 
 class CAudioObject;
 typedef void (__stdcall *TStateCallback)(CAudioObject* object, unsigned long flags, void* data);
@@ -67,7 +68,7 @@ void CAudioObject::Stop(unsigned long param1, unsigned long param2)
     if (state == 8)
         return;
     if (!IsVirtual() && state != 0 && state != 0x10)
-        g_pVoiceManager->Uncount(m_pVoice);
+        ((CVoiceManager&)CODA.GetSal()).Uncount(m_pVoice);
     m_flags = (m_flags & ~0x7fUL) | 8;
     RaiseStateChange();
 }

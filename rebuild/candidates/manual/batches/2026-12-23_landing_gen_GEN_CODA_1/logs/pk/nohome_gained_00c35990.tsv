@@ -1,0 +1,4 @@
+?GetRefCount@CCodaRefCounter@@QBEIXZ
+?IsRemote@CSalBufferBase@@QBE_NXZ
+?IsStreaming@CSalBufferBase@@QBE_NXZ
+?IsUsed@CSalBufferBase@@QBE_NXZ

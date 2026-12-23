@@ -1,0 +1,5 @@
+# leaf ?CalcAzimuthElevation@CSalBaseVoice@@KAXAAM0ABVCCodaVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	_atan2f
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?atan2@@YAMMM@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z

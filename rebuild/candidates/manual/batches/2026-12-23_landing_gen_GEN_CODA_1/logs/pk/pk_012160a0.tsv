@@ -1,0 +1,7 @@
+# leaf ?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+EQ	EQ	00c33100	a,c	pickany	5	5	y	y	??3CCodaObjectBase@@SAXPAX@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?SetHeadroom@CSalMixer@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?SetHeadroom@CSalPlatform@@QAEXH@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1480
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z

@@ -5,8 +5,7 @@
 //   100 bytes) is byte-identical to retail with its relocations masked (_CodaMalloc, the CODA context, CCodaContext::SetError).
 //   One source (the SDK): descriptive_names line. Its only caller is CCodaSource::CreateQueue 0x00C43EC0. Was the descriptive
 //   stand-in CircularQueue::Allocate (the catalog row "CTCHeroStats::AllocateEventData" is propagated).
-// Callees: CodaMalloc 0x00C3C360 (engine/CodaMemory.h), CCodaContext::SetError 0x00C3D090 on the context 0x0143BB58 (this row's
-//   landed global spelling g_ErrorState kept).
+// Callees: CodaMalloc 0x00C3C360 (engine/CodaMemory.h), CCodaContext::SetError 0x00C3D090 on the context CODA 0x0143BB58.
 // Shape: `size = count * 12` (`lea ebx,[ebp+ebp*2] ; shl ebx,2`) is computed once and reused for the memset
 // (`rep stosd` + `rep stosb`); the data pointer is stored before its null test; the second pointer is
 // `buffers + count` pointers (the times); the zero register from the null test feeds the three cursor stores.
@@ -15,13 +14,8 @@
 #include "engine/CCodaBufferQueue.h"
 #include "engine/CodaMemory.h"   // 0x00C3C360 CodaMalloc (C linkage)
 
-class CCodaContext { public:
-    void SetError(int a0);   // 0x00C3D090 (Ego_r.pdb ?SetError@CCodaContext@@QAEXH@Z)
-};
-struct CErrorState {
-};
-
-extern CErrorState g_ErrorState;                     // 0x0143BB58
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#include "engine/CCodaContext.h"   // CODA 0x0143BB58
 
 extern "C" void* __cdecl memset(void* dst, int value, unsigned int size);
 #pragma intrinsic(memset)
@@ -31,7 +25,7 @@ bool CCodaBufferQueue::Create(unsigned int nBuffers)
     unsigned int size = nBuffers * 12;
     m_ppBuffer = (CSalBuffer**)CodaMalloc(size);
     if (m_ppBuffer == 0) {
-        ((CCodaContext*)&g_ErrorState)->SetError(-5);
+        CODA.SetError(-5);
         return false;
     }
     m_pPlayTime = (CREFTIME*)(m_ppBuffer + nBuffers);

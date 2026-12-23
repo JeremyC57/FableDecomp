@@ -1,0 +1,5 @@
+  NEW_OK ??_7CCodaObjectBase@@6B@ 012b5868
+  NEW_OK ??_7CSalOutputConfigDs@@6B@ 012b5bb0
+  STOP NEW_WRONG ??_7CSalOutputConfig@@6B@: ??_7CSalOutputConfig@@6B@ retail 012b5ba0 slots 4 BAD notes 0 | BINDING_BY_KIT 012b5ba0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b5ba0 from the landed bindings; stored by the instruction at 00c3e3b2 | BAD the address 012b5ba0 is no landed class table: only the kit bind
+  STOP GONE ??_7CSystemDevice@@6B@ (UNREAD at HEAD) is not emitted any more and no VT_GONE.tsv line names the row that emits it
+VTBETTER 00c3fd20 tables compared: HEAD 0 of 1, now 3 of 3; cured or new 2, gone 0, stopping 2
