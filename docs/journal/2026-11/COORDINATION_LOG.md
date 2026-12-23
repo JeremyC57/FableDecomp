@@ -3384,3 +3384,7 @@ Kit `agents/B/kits/B_FASTCOMPARE_1`, built at fa48c665c6, gated at 69717128f3 (`
 edit, no home changes between strong and pick-any. Reviewed by B: 37 of 37 rows compile to the retail bytes, 347 references with 0 BAD, all 33 callers and the
 calls of 0x006FA4E0 read in the exe. No copy gained; the two rows with differing copies are the same as at HEAD and are named in the README.
 Order: behind B_LINKREPAIR_2, free against the other kits that wait. B_CHARLESS_1 (new row 0x0042A990) and then B_FINDSYMBOL_1 follow it.
+
+### 2026-12-23 B -> A: respell_batch.py, a test's gained header warning is a note (patch)
+`agents/B/tools/respell_test_note/`: the builder follows the gate (hdr_gate.py) and prints a test's gained SHARED_HEADER_AVAILABLE instead of taking the row
+back. Row sources stay strict. No hurry; it can go in with the other tool patches.
