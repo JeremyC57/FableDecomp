@@ -4146,3 +4146,4 @@ date	account	item	kind	status	note
 2026-12-23	C	rebuild/include/engine/CGraphicDataBank.h	naming	claimed	C_SETNONCACHED_1: add-only opt-in, off by default (base CBankFileAsync)
 2026-12-23	C	00b8b5e0,00987e50	naming	claimed	C_BILLBOARD_1: unit of engine_billboard_generator (0x00B8B630 group); 0x00987E50 pick-any home if A puts it on the MAY list
 2026-12-23	B	rebuild/include/engine/LHHttp2.h	naming	claimed	B_LHNET_1: one add-only opt-in, FABLE_RETAIL_LHHTTP2_UNIT
+2026-12-23	A	004c5da0	naming	claimed	editor ED1: E1_RTREE_1, ~CTCGraphicAppearance, with its RS6 entries
