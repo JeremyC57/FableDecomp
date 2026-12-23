@@ -3188,3 +3188,12 @@ date	account	item	kind	status	note
 2026-12-23	A	0x012113A2	naming	claimed	NE4: unwind funclets of 0x00C10400, recompiled in the 0x00C102B0 kit
 2026-12-23	B	004a0d90	naming	claimed	plan K1_4 of the original lists (A's claim of 2026-11-21 is done, line 213)
 2026-12-23	B	006c9e40	naming	claimed	B_CAMERA_ANIMENTRY_1: last binder of the old name of 0x0040FE60
+2026-12-23	A	0x00C10150	naming	claimed	NE4: include engine/CItemVisitor.h, unchanged rows of kit NE3_VALIDATE_ITEMS_1
+2026-12-23	A	0x00C10190	naming	claimed	NE4: include engine/CItemVisitor.h, unchanged rows of kit NE3_VALIDATE_ITEMS_1
+2026-12-23	A	0x00C10720	naming	claimed	NE4: include engine/CItemVisitor.h, unchanged rows of kit NE3_VALIDATE_ITEMS_1
+2026-12-23	A	0x00C10730	naming	claimed	NE4: include engine/CItemVisitor.h, unchanged rows of kit NE3_VALIDATE_ITEMS_1
+2026-12-23	A	0x00C10740	naming	claimed	NE4: include engine/CItemVisitor.h, unchanged rows of kit NE3_VALIDATE_ITEMS_1
+2026-12-23	A	0x00C10760	naming	claimed	NE4: include engine/CItemVisitor.h, unchanged rows of kit NE3_VALIDATE_ITEMS_1
+2026-12-23	A	0x00C10820	naming	claimed	NE4: include engine/CItemVisitor.h, unchanged rows of kit NE3_VALIDATE_ITEMS_1
+2026-12-23	A	0x00C10840	naming	claimed	NE4: include engine/CItemVisitor.h, unchanged rows of kit NE3_VALIDATE_ITEMS_1
+2026-12-23	A	0x00C10860	naming	claimed	NE4: include engine/CItemVisitor.h, unchanged rows of kit NE3_VALIDATE_ITEMS_1
