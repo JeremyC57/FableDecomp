@@ -1,0 +1,17 @@
+??$_Destroy@PAPAVCEngineMap@@@std@@YAXPAPAVCEngineMap@@0@Z
+??$_Destroy@PAVC2DBoxI@@@std@@YAXPAVC2DBoxI@@0@Z
+??$_Destroy@PAVCEngineMap@@@std@@YAXPAPAVCEngineMap@@@Z
+??$_Destroy@VC2DBoxI@@@std@@YAXPAVC2DBoxI@@@Z
+??1?$CArray@PAVCEngineMap@@@@QAE@XZ
+??1?$CArray@VC2DBoxI@@@@QAE@XZ
+??1?$_Vector_base@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@XZ
+??1?$list@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAE@XZ
+??1?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAE@XZ
+??1?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@XZ
+??1CStaticMapBankFile@@UAE@XZ
+??_GCEngineWorldMap@@UAEPAXI@Z
+?clear@?$_List_base@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@PAVCEngineMap@@@std@@QAEXPAPAVCEngineMap@@I@Z
+?deallocate@?$allocator@U?$_List_node@PAVCEngineMap@@@std@@@std@@QAEXPAU?$_List_node@PAVCEngineMap@@@2@I@Z
+?deallocate@?$allocator@VC2DBoxI@@@std@@QAEXPAVC2DBoxI@@I@Z

@@ -1,5 +1,5 @@
 // CEngineSimulationManager::CEngineSimulationManager() -- CBase and CEngineComponent bases, the three empty simulation-info lists, Perlin noise seeded with 0, and the default wind / gravity / cloth / radius settings
-// Leaf: ??0CEngineSimulationManager
+// Leaf: ??0CEngineSimulationManager@@QAE@XZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B81BC0, length 294 bytes (+ int3 padding), plain `ret`.
 // Label correction: catalogued as CGuiControlNumberInit (propagated); the vtables it stores, 0x012A3984 at +0 and
@@ -17,13 +17,31 @@
 //   dead X/Y stores after them).
 extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
 
+// Types that the virtual functions below name (declarations only)
+class CCharString;
+class CEngineComponentLoadNewSceneParams;
+class CEngineComponentParams;
+class CEngineComponentRenderParams;
 class CBaseClassNonCopyable {
 protected:
     virtual ~CBaseClassNonCopyable();   // 0x0099A300
     CBaseClassNonCopyable();                                       // 0x0099A2F0
 };
 class CEngineComponent { public:                          // 0x0c bytes
-    virtual void v01();
+    virtual ~CEngineComponent();
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual void FrameEnd(const CEngineComponentParams&);
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual void PreLayerRender(const CEngineComponentRenderParams&);
+    virtual void PostLayerRender(const CEngineComponentRenderParams&);
+    virtual void WorldFrameUpdate(bool);
+    virtual void PausedWorldFrameUpdate();
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual unsigned long PeekSceneFilterFlags() const = 0;
+    virtual void OnReleaseDefaultPoolResources();
+    virtual bool OnRestoreDefaultPoolResources();
+
     void* m_pOwner;
     long  m_8;
     CEngineComponent();                            // 0x00B59710
@@ -75,7 +93,13 @@ class CEngineSimulationManager : public CBaseClassNonCopyable, public CEngineCom
     unsigned long FullUpdateOnlyStepsPending;      // +0x106c
     unsigned long AlwaysUpdateStepsPending;        // +0x1070
     unsigned long PausedStepsPending;              // +0x1074
-    virtual void v01();
+    virtual ~CEngineSimulationManager();
+    virtual void WorldFrameUpdate(bool);
+    virtual void PausedWorldFrameUpdate();
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual void FrameEnd(const CEngineComponentParams&);
+    virtual unsigned long PeekSceneFilterFlags() const;
+
     CEngineSimulationManager();
 };
 

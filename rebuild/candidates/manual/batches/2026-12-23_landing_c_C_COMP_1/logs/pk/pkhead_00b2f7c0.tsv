@@ -1,0 +1,8 @@
+# leaf ?FrameStart@CEnginePrimitiveOcclusionManager_Methods@@QAEXABVCEngineComponentParams@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCameraVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCameraVector@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GCCameraVector@@QBE?AU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?Length@CCameraVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Dot@CCameraVector@@QBEMABU1@@Z

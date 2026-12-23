@@ -1,5 +1,5 @@
 // CEngineScreenEffectGlowRenderer::~CEngineScreenEffectGlowRenderer() -- free the glow renderer's dynamic texture page (when it has one), release its nine vertex/pixel shaders (last declared first) and run the CEngineComponent base destructor
-// Leaf: ??1CEngineScreenEffectGlowRenderer
+// Leaf: ??1CEngineScreenEffectGlowRenderer@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B5EE80, length 279 bytes (tail `jmp` to the base destructor).
 // Callees: CGPUScratchBufferTextureManager::FreeMemoryPage(long) @ 0x00F37030 (engine global @ 0x01436E98 + 0x3190, as the landed
 // CEngineScreenEffectRadialBlurRenderer::SetEffectQuality 0x00B5BFD0), CEngineComponent::~CEngineComponent @ 0x00B59730 (landed);
@@ -12,6 +12,7 @@
 // Shape: own vtable store, the inline page free (`test ; jl`), then each member destructor inlined in reverse order: its own
 // vtable store, the null-tested `dec [data+N] ; jne ; call [vt]` release, the CShaderBase vtable store; the base destructor
 // is tail-called. The destructor is non-virtual in the model so the TU emits no `??_G` (the vtable comes from v00).
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #include "fable_compiler.h"
 // NF44 (round 6): the 0x01436E98 global is NEngineInternal::GPResourceManager (Ego_r.pdb / FableWin.pdb
 // ?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A) and its +0x3190 member the CGPUScratchBufferTextureManager
@@ -25,6 +26,10 @@
 #include "engine/CGPUScratchBufferTextureManager.h"
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
 
+// Types that the virtual functions below name (declarations only)
+class CCharString;
+class CEngineComponentRenderParams;
+class CEngineVideoOptionsDef;
 struct CPixelShaderData {
     virtual ~CPixelShaderData();                   // slot 0: the deleting destructor is called with 1
     void* m_pShader;                               // +0x04
@@ -38,9 +43,16 @@ struct CVertexShaderData {
 
 class CShaderBase { public:                               // vtable 0x0129A030
     virtual ~CShaderBase() { }
+protected:
+    virtual CCharString GetDebugName() const;
+private:
+    virtual unsigned long CountReferences() = 0;
+public:
+
 };
 class CPixelShader : public CShaderBase { public:                // vtable 0x0129A054
     CPixelShaderData* Data;                        // +0x04
+    
     FABLE_FORCEINLINE virtual ~CPixelShader()
     {
         CPixelShaderData* data = Data;
@@ -49,9 +61,14 @@ class CPixelShader : public CShaderBase { public:                // vtable 0x012
                 delete data;
         }
     }
+private:
+    virtual unsigned long CountReferences();
+public:
+
 };
 class CVertexShader : public CShaderBase { public:               // vtable 0x0129B3D0
     CVertexShaderData* Data;                       // +0x04
+    
     FABLE_FORCEINLINE virtual ~CVertexShader()
     {
         CVertexShaderData* data = Data;
@@ -60,6 +77,10 @@ class CVertexShader : public CShaderBase { public:               // vtable 0x012
                 delete data;
         }
     }
+private:
+    virtual unsigned long CountReferences();
+public:
+
 };
 
 // NF44 (round 6): CEngineComponent is the shared engine/CEngineComponent.h class (pulled in by CEngineResourceManager.h); was a local model.
@@ -86,13 +107,19 @@ class CEngineScreenEffectGlowRenderer : public CEngineComponent { public:   // v
     CPixelShader  PixelShaderApplyGlow;            // +0x64
     CVertexShader VertexShaderShowDebug;           // +0x6c
     CPixelShader  PixelShaderShowDebug;            // +0x74
-    virtual void v00();
+    virtual ~CEngineScreenEffectGlowRenderer();
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual unsigned long PeekSceneFilterFlags() const;
+    virtual void OnReleaseDefaultPoolResources();
+    virtual bool SetEffectQuality(const CEngineVideoOptionsDef&);
+
     void FreeTexturePage()
     {
         if (DynamicTexturePageHandle >= 0)
             NEngineInternal::GPResourceManager->GetGPUScratchBufferTextureManager().FreeMemoryPage(DynamicTexturePageHandle);
     }
-    ~CEngineScreenEffectGlowRenderer();
+    
 };
 
 CEngineScreenEffectGlowRenderer::~CEngineScreenEffectGlowRenderer()

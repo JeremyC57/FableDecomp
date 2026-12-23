@@ -19,12 +19,7 @@
 //   call binds the 0x00B3A760 self Leaf ?clear@?$_List_base@VCEngineInternalAttachedPrimitiveInfo@@...@std@@QAEXXZ (was the stand-in
 //   ?clear@CAttachedPrimitiveList@@QAEXXZ); the row-local CBaseClassNonCopyable / CEngineComponent / CAttachedPrimitiveList /
 //   CEnginePrimitiveAttachmentManager models are gone.
-// Fidelity: same-TU definition of ~CEnginePrimitiveAttachmentManager (0x00B39F70, the landed row's body) as at HEAD: retail expands the
-//   destructor into this ??_G, so its body is visible here; the strong ??1 copy was already defined by the HEAD row.
-#define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER
-#define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_LIST
-#include "engine/CEnginePrimitiveAttachmentManager.h"
-
-CEnginePrimitiveAttachmentManager::~CEnginePrimitiveAttachmentManager()
-{
-}
+// Option S thin row: the row of the destructor 0x00B39F70, ??1CEnginePrimitiveAttachmentManager@@UAE@XZ, stores the class's tables, so VC7.1 makes this function there
+//   as a pick-any COMDAT, with retail's bytes; it is included below with no code of its own. The row defined that function a second time before,
+//   only to make the compiler write the tables.
+#include "../src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f70.cpp"

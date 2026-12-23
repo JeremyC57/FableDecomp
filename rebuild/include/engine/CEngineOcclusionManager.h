@@ -1,3 +1,12 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINEOCCLUSIONMANAGER
+#ifndef FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINECOMPONENT
+#endif
+#ifndef FABLE_RETAIL_CENGINEOCCLUSIONMANAGER
+#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINEOCCLUSIONMANAGER_H
 #define FABLE_ENGINE_CENGINEOCCLUSIONMANAGER_H
 #ifdef FABLE_RETAIL_CENGINEOCCLUSIONMANAGER
@@ -26,7 +35,17 @@ class CEngineInit;
 #ifdef FABLE_RETAIL_WATER_OCCLUSION_ORIGINAL_CHAIN_PASS22
 class CMatrix3x4;
 #endif
+#ifdef FABLE_RETAIL_VT_CENGINEOCCLUSIONMANAGER
+class CEngineComponentParams;
+#endif
 class CEngineOcclusionManager : public CEngineComponent {
+#ifdef FABLE_RETAIL_VT_CENGINEOCCLUSIONMANAGER
+public:
+    virtual ~CEngineOcclusionManager();                                                                                      // slot 0 0x00B8F930
+    virtual void FrameStart(const CEngineComponentParams&);                                                                  // slot 1 0x00B8DBE0
+    virtual void FrameEnd(const CEngineComponentParams&);                                                                    // slot 2 0x00B8DF50
+private:
+#endif
 public:
     CEngineOcclusionManager();                 // 0x00B8D780 ??0CEngineOcclusionManager@@QAE@XZ
     virtual unsigned long PeekSceneFilterFlags() const;
@@ -84,8 +103,12 @@ public:
         return (unsigned long)-1;
     }
 #endif
+#ifndef FABLE_RETAIL_VT_CENGINEOCCLUSIONMANAGER
     virtual void FrameStart(const CEngineComponentParams& params);   // 0x00B8DBE0
+#endif
+#ifndef FABLE_RETAIL_VT_CENGINEOCCLUSIONMANAGER
     virtual void FrameEnd(const CEngineComponentParams& params);     // 0x00B8DF50
+#endif
 private:
 #ifdef FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_BUILDUNITBOX_PASS26
     // Both PDBs: private BuildUnitBox; original02dc6ba0 and native00b8d0d0.

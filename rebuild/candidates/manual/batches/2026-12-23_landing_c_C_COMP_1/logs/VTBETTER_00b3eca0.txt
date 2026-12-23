@@ -1,0 +1,2 @@
+  CURED ??_7CEngineResourceManager@@6BCEngineComponent@@@ 012a1b3c
+VTBETTER 00b3eca0 tables compared: HEAD 4 of 4, now 4 of 4; cured or new 1, gone 0, stopping 0

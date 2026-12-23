@@ -1,0 +1,41 @@
+addr       parity           behav  name
+00987cf0   WARN STANDIN_LEAF ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ (catalog _global::GetName_Unknown; names another function)
+00987cf0   RELOCATION_MATCH PASS   GetName_Unknown
+00b39f70   RELOCATION_MATCH PASS   ~CEnginePrimitiveAttachmentManager
+00b3eca0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b61a20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b819e0   RELOCATION_MATCH PASS   FrameEnd
+
+WINS: 5
+  00987cf0 RELOCATION_MATCH _global::?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ
+  00b39f70 RELOCATION_MATCH CEnginePrimitiveAttachmentManager::??1CEnginePrimitiveAttachmentManager@@UAE@XZ
+  00b3eca0 RELOCATION_MATCH CEngineResourceManager::??_GCEngineResourceManager@@UAEPAXI@Z
+  00b61a20 RELOCATION_MATCH CEngineScreenEffectGlowRenderer::??_GCEngineScreenEffectGlowRenderer@@UAEPAXI@Z
+  00b819e0 RELOCATION_MATCH CEngineSimulationManager::?FrameEnd@CEngineSimulationManager@@UAEXABVCEngineComponentParams@@@Z
+addr       parity           behav  name
+00b2f760   RELOCATION_MATCH PASS   CEnginePrimitiveOcclusionManager
+00b3adc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b5c460   RELOCATION_MATCH PASS   CEngineScreenEffectRadialBlurRenderer
+00b625e0   RELOCATION_MATCH PASS   CEngineSkyRenderer
+00b88bc0   RELOCATION_MATCH PASS   ShowDisplacementTexture
+
+WINS: 5
+  00b2f760 RELOCATION_MATCH CEnginePrimitiveOcclusionManager::??0CEnginePrimitiveOcclusionManager@@QAE@XZ
+  00b3adc0 RELOCATION_MATCH CEnginePrimitiveAttachmentManager::??_GCEnginePrimitiveAttachmentManager@@UAEPAXI@Z
+  00b5c460 RELOCATION_MATCH CEngineScreenEffectRadialBlurRenderer::??0CEngineScreenEffectRadialBlurRenderer@@QAE@ABVCEngineInit@@@Z
+  00b625e0 RELOCATION_MATCH CEngineSkyRenderer::??0CEngineSkyRenderer@@QAE@ABVCEngineInit@@@Z
+  00b88bc0 RELOCATION_MATCH CEngineScreenEffectDisplacementRenderer::?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer@@AAEXXZ
+addr       parity           behav  name
+00b2faf0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b3ec90   RELOCATION_MATCH PASS   FrameEnd
+00b5f090   RELOCATION_MATCH PASS   CEngineScreenEffectGlowRenderer
+00b80790   RELOCATION_MATCH PASS   WorldFrameUpdate
+00b3aad0   WARN RELOC_NAME: ??_ECEnginePrimitiveAttachmentManager@@UAEPAXI@Z -> 00b3adc0 labelled 'CEnginePrimitiveAttachmentManager::`scalar deleting destructor''
+00b3aad0   RELOCATION_MATCH PASS   `vector deleting destructor'
+
+WINS: 5
+  00b2faf0 RELOCATION_MATCH CEnginePrimitiveOcclusionManager::??_GCEnginePrimitiveOcclusionManager@@UAEPAXI@Z
+  00b3ec90 RELOCATION_MATCH CEngineResourceManager::?FrameEnd@CEngineResourceManager@@UAEXABVCEngineComponentParams@@@Z
+  00b5f090 RELOCATION_MATCH CEngineScreenEffectGlowRenderer::??0CEngineScreenEffectGlowRenderer@@QAE@ABVCEngineInit@@@Z
+  00b80790 RELOCATION_MATCH CEngineSimulationManager::?WorldFrameUpdate@CEngineSimulationManager@@UAEX_N@Z
+  00b3aad0 RELOCATION_MATCH CEnginePrimitiveAttachmentManager::??_ECEnginePrimitiveAttachmentManager@@W3AEPAXI@Z

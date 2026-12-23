@@ -1,0 +1,157 @@
+addr       parity           behav  name
+00b2aee0   RELOCATION_MATCH PASS   LoadNewScene
+00b3aad0   WARN RELOC_NAME: ??_ECEnginePrimitiveAttachmentManager@@UAEPAXI@Z -> 00b3adc0 labelled 'CEnginePrimitiveAttachmentManager::`scalar deleting destructor''
+00b3aad0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00b4aaa0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00b4aaa0   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b4aaa0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderer2D (engine/CEnginePrimitiveRenderer2D.h)
+00b4aaa0   RELOCATION_MATCH PASS   ~CEnginePrimitiveRenderer2D
+00b5a090   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b5ee80   WARN SHARED_HEADER_AVAILABLE CShaderBase (engine/CShaderBase.h)
+00b5ee80   WARN SHARED_HEADER_AVAILABLE CPixelShader (engine/CPixelShader.h)
+00b5ee80   WARN SHARED_HEADER_AVAILABLE CVertexShader (engine/CVertexShader.h)
+00b5ee80   WARN SHARED_HEADER_AVAILABLE CEngineScreenEffectGlowRenderer (engine/CEngineScreenEffectGlowRenderer.h)
+00b5ee80   RELOCATION_MATCH PASS   ~CEngineScreenEffectGlowRenderer
+00b81cf0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00b81cf0   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b81cf0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00b81cf0   WARN SHARED_HEADER_AVAILABLE CEngineSimulationManager (engine/CEngineSimulationManager.h)
+00b81cf0   RELOCATION_MATCH PASS   ~CEngineSimulationManager
+00b870a0   WARN SHARED_HEADER_AVAILABLE CShaderBase (engine/CShaderBase.h)
+00b870a0   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b870a0   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+00b870a0   WARN SHARED_HEADER_AVAILABLE CRenderTarget (engine/CRenderTarget.h)
+00b870a0   WARN SHARED_HEADER_AVAILABLE CVertexShader (engine/CVertexShader.h)
+00b870a0   WARN SHARED_HEADER_AVAILABLE CPixelShader (engine/CPixelShader.h)
+00b870a0   WARN SHARED_HEADER_AVAILABLE CEngineScreenEffectDisplacementRenderer (engine/CEngineScreenEffectDisplacementRenderer.h)
+00b870a0   RELOCATION_MATCH PASS   ~CEngineScreenEffectDisplacementRenderer
+00b8dbe0   RELOCATION_MATCH PASS   FrameStart
+00b8fb60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  00b2aee0 RELOCATION_MATCH CEngineSurfaceCompositionManager::?LoadNewScene@CEngineSurfaceCompositionManager@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z
+  00b3aad0 RELOCATION_MATCH CEnginePrimitiveAttachmentManager::??_ECEnginePrimitiveAttachmentManager@@W3AEPAXI@Z
+  00b4aaa0 RELOCATION_MATCH CEnginePrimitiveRenderer2D::??1CEnginePrimitiveRenderer2D@@UAE@XZ
+  00b5a090 RELOCATION_MATCH CEngineLocalDetailGenerator::??_GCEngineLocalDetailGenerator@@UAEPAXI@Z
+  00b5ee80 RELOCATION_MATCH CEngineScreenEffectGlowRenderer::??1CEngineScreenEffectGlowRenderer@@UAE@XZ
+  00b81cf0 RELOCATION_MATCH CEngineSimulationManager::??1CEngineSimulationManager@@UAE@XZ
+  00b870a0 RELOCATION_MATCH CEngineScreenEffectDisplacementRenderer::??1CEngineScreenEffectDisplacementRenderer@@UAE@XZ
+  00b8dbe0 RELOCATION_MATCH CEngineOcclusionManager::?FrameStart@CEngineOcclusionManager@@UAEXABVCEngineComponentParams@@@Z
+  00b8fb60 RELOCATION_MATCH CEnginePrimitiveTypeInfo::??_GCEnginePrimitiveTypeInfo@@UAEPAXI@Z
+addr       parity           behav  name
+00b2f7c0   RELOCATION_MATCH PASS   FrameStart
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CShaderDataBank (engine/CShaderDataBank.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CShaderResource (engine/CShaderResource.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CSimpleMemoryPool (engine/CSimpleMemoryPool.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE C3DAnimationManager (engine/C3DAnimationManager.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CShaderConstantRange (engine/CShaderConstantRange.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstantLayout (engine/CVertexShaderConstantLayout.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CEngineVSConstantLayoutBasic (engine/CEngineVSConstantLayoutBasic.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CEngineVSConstantLayoutLights (engine/CEngineVSConstantLayoutLights.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CEngineVSConstantLayoutLightsBones (engine/CEngineVSConstantLayoutLightsBones.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CEngineVSConstantLayoutParticles (engine/CEngineVSConstantLayoutParticles.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CEngineVSConstantLayoutRepeatedMesh (engine/CEngineVSConstantLayoutRepeatedMesh.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CGPUScratchBufferTextureManager (engine/CGPUScratchBufferTextureManager.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CAsyncLoadingProcessCallback (engine/CAsyncLoadingProcessCallback.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CAsyncLoadingMemoryPool (engine/CAsyncLoadingMemoryPool.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CBankFileManager (engine/CBankFileManager.h)
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CEngineResourceManager (engine/CEngineResourceManager.h)
+00b3b8e0   RELOCATION_MATCH PASS   ~CEngineResourceManager
+00b513b0   WARN SHARED_HEADER_AVAILABLE CShaderBase (engine/CShaderBase.h)
+00b513b0   WARN SHARED_HEADER_AVAILABLE CVertexShader (engine/CVertexShader.h)
+00b513b0   WARN SHARED_HEADER_AVAILABLE CPixelShader (engine/CPixelShader.h)
+00b513b0   WARN SHARED_HEADER_AVAILABLE CVertexCompressionParams (engine/CVertexCompressionParams.h)
+00b513b0   WARN SHARED_HEADER_AVAILABLE CVertexBufferBase (engine/CVertexBufferBase.h)
+00b513b0   WARN SHARED_HEADER_AVAILABLE CVertexBufferWin32 (engine/CVertexBufferWin32.h)
+00b513b0   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00b513b0   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00b513b0   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b513b0   WARN SHARED_HEADER_AVAILABLE CEngineWeatherSettings (engine/CEngineWeatherSettings.h)
+00b513b0   WARN SHARED_HEADER_AVAILABLE CEngineWeatherRenderer (engine/CEngineWeatherRenderer.h)
+00b513b0   RELOCATION_MATCH PASS   ~CEngineWeatherRenderer
+00b5c050   WARN SHARED_HEADER_AVAILABLE CShaderBase (engine/CShaderBase.h)
+00b5c050   WARN SHARED_HEADER_AVAILABLE CVertexShader (engine/CVertexShader.h)
+00b5c050   WARN SHARED_HEADER_AVAILABLE CPixelShader (engine/CPixelShader.h)
+00b5c050   WARN SHARED_HEADER_AVAILABLE CEngineScreenEffectRadialBlurRenderer (engine/CEngineScreenEffectRadialBlurRenderer.h)
+00b5c050   RELOCATION_MATCH PASS   ~CEngineScreenEffectRadialBlurRenderer
+00b662f0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00b662f0   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+00b662f0   WARN SHARED_HEADER_AVAILABLE CEngineCameraDesc (engine/CEngineCameraDesc.h)
+00b662f0   WARN SHARED_HEADER_AVAILABLE CEngineCamera (engine/CEngineCamera.h)
+00b662f0   WARN SHARED_HEADER_AVAILABLE CEngineLightingManager (engine/CEngineLightingManager.h)
+00b662f0   WARN SHARED_HEADER_AVAILABLE CEngineComponentRenderParams (engine/CEngineComponentRenderParams.h)
+00b662f0   RELOCATION_MATCH PASS   Render
+00b83d20   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00b83d20   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b83d20   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00b83d20   WARN SHARED_HEADER_AVAILABLE CEngineSimulationManager (engine/CEngineSimulationManager.h)
+00b83d20   WARN RELOC_NAME: ??_ECEngineSimulationManager@@UAEPAXI@Z -> 00b83fa0 labelled 'CEngineSimulationManager::`scalar_deleting_destructor''
+00b83d20   RELOCATION_MATCH PASS   `vector deleting destructor'
+00b88ed0   WARN SHARED_HEADER_AVAILABLE CEngineComponentRenderParams (engine/CEngineComponentRenderParams.h)
+00b88ed0   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+00b88ed0   RELOCATION_MATCH PASS   Render
+00b8faa0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00b8faa0   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b8faa0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveTypeInfo (engine/CEnginePrimitiveTypeInfo.h)
+00b8faa0   RELOCATION_MATCH PASS   CEnginePrimitiveTypeInfo
+
+WINS: 8
+  00b2f7c0 RELOCATION_MATCH CEnginePrimitiveOcclusionManager::?FrameStart@CEnginePrimitiveOcclusionManager@@UAEXABVCEngineComponentParams@@@Z
+  00b3b8e0 RELOCATION_MATCH CEngineResourceManager::??1CEngineResourceManager@@UAE@XZ
+  00b513b0 RELOCATION_MATCH CEngineWeatherRenderer::??1CEngineWeatherRenderer@@UAE@XZ
+  00b5c050 RELOCATION_MATCH CEngineScreenEffectRadialBlurRenderer::??1CEngineScreenEffectRadialBlurRenderer@@UAE@XZ
+  00b662f0 RELOCATION_MATCH CEngineSkyRenderer::?Render@CEngineSkyRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+  00b83d20 RELOCATION_MATCH CEngineSimulationManager::??_ECEngineSimulationManager@@W3AEPAXI@Z
+  00b88ed0 RELOCATION_MATCH CEngineScreenEffectDisplacementRenderer::?Render@CEngineScreenEffectDisplacementRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+  00b8faa0 RELOCATION_MATCH CEnginePrimitiveTypeInfo::??0CEnginePrimitiveTypeInfo@@QAE@XZ
+addr       parity           behav  name
+00b39f30   RELOCATION_MATCH PASS   CEnginePrimitiveAttachmentManager
+00b42e70   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00b42e70   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00b42e70   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b42e70   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+00b42e70   WARN SHARED_HEADER_AVAILABLE CStaticMapBankFile (engine/CStaticMapBankFile.h)
+00b42e70   WARN SHARED_HEADER_AVAILABLE CEngineWorldMap (engine/CEngineWorldMap.h)
+00b42e70   RELOCATION_MATCH PASS   ~CEngineWorldMap
+00b59be0   WARN SHARED_HEADER_AVAILABLE CLocalDetailCacheMap (engine/CLocalDetailCacheMap.h)
+00b59be0   WARN SHARED_HEADER_AVAILABLE CEngineMap (engine/CEngineMap.h)
+00b59be0   WARN SHARED_HEADER_AVAILABLE CEngineWorldMap (engine/CEngineWorldMap.h)
+00b59be0   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b59be0   WARN SHARED_HEADER_AVAILABLE CEngineLocalDetailGenerator (engine/CEngineLocalDetailGenerator.h)
+00b59be0   RELOCATION_MATCH PASS   ~CEngineLocalDetailGenerator
+00b5eb00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b81bc0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00b81bc0   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b81bc0   WARN SHARED_HEADER_AVAILABLE CPerlinNoise (engine/CPerlinNoise.h)
+00b81bc0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00b81bc0   WARN SHARED_HEADER_AVAILABLE CEngineSimulationManager (engine/CEngineSimulationManager.h)
+00b81bc0   RELOCATION_MATCH PASS   CEngineSimulationManager
+00b83fa0   WARN STANDIN_LEAF ??_GCEngineSimulationManager@@UAEPAXI@Z (catalog CEngineSimulationManager::`scalar_deleting_destructor'; names another function)
+00b83fa0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b8da80   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00b8da80   WARN SHARED_HEADER_AVAILABLE CShaderBase (engine/CShaderBase.h)
+00b8da80   WARN SHARED_HEADER_AVAILABLE CPixelShader (engine/CPixelShader.h)
+00b8da80   WARN SHARED_HEADER_AVAILABLE CVertexShader (engine/CVertexShader.h)
+00b8da80   WARN SHARED_HEADER_AVAILABLE CVertexBufferWin32 (engine/CVertexBufferWin32.h)
+00b8da80   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00b8da80   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00b8da80   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00b8da80   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b8da80   WARN SHARED_HEADER_AVAILABLE CEngineOcclusionManager (engine/CEngineOcclusionManager.h)
+00b8da80   RELOCATION_MATCH PASS   ~CEngineOcclusionManager
+00b8fb50   WARN RELOC_NAME: ??_ECEnginePrimitiveTypeInfo@@UAEPAXI@Z -> 00b8fb60 labelled 'CEnginePrimitiveTypeInfo::`scalar deleting destructor''
+00b8fb50   RELOCATION_MATCH PASS   `vector deleting destructor'
+
+WINS: 8
+  00b39f30 RELOCATION_MATCH CEnginePrimitiveAttachmentManager::??0CEnginePrimitiveAttachmentManager@@QAE@XZ
+  00b42e70 RELOCATION_MATCH CEngineWorldMap::??1CEngineWorldMap@@UAE@XZ
+  00b59be0 RELOCATION_MATCH CEngineLocalDetailGenerator::??1CEngineLocalDetailGenerator@@UAE@XZ
+  00b5eb00 RELOCATION_MATCH CEngineScreenEffectRadialBlurRenderer::??_GCEngineScreenEffectRadialBlurRenderer@@UAEPAXI@Z
+  00b81bc0 RELOCATION_MATCH CEngineSimulationManager::??0CEngineSimulationManager@@QAE@XZ
+  00b83fa0 RELOCATION_MATCH CEngineSimulationManager::??_GCEngineSimulationManager@@UAEPAXI@Z
+  00b8da80 RELOCATION_MATCH CEngineOcclusionManager::??1CEngineOcclusionManager@@UAE@XZ
+  00b8fb50 RELOCATION_MATCH CEnginePrimitiveTypeInfo::??_ECEnginePrimitiveTypeInfo@@WM@AEPAXI@Z

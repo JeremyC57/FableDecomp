@@ -1,0 +1,16 @@
+rc=145 LNK2005/LNK1169 lines=15
+00b2faf0.obj : error LNK2005: "public: __thiscall CEnginePrimitiveOcclusionManager::CEnginePrimitiveOcclusionManager(void)" (??0CEnginePrimitiveOcclusionManager@@QAE@XZ) already defined in 00b2f760.obj
+00b3aad0.obj : error LNK2005: "public: virtual __thiscall CEnginePrimitiveAttachmentManager::~CEnginePrimitiveAttachmentManager(void)" (??1CEnginePrimitiveAttachmentManager@@UAE@XZ) already defined in 00b39f70.obj
+00b3adc0.obj : error LNK2005: "public: virtual __thiscall CEnginePrimitiveAttachmentManager::~CEnginePrimitiveAttachmentManager(void)" (??1CEnginePrimitiveAttachmentManager@@UAE@XZ) already defined in 00b39f70.obj
+00b5c460.obj : error LNK2005: "public: virtual __thiscall CEngineScreenEffectRadialBlurRenderer::~CEngineScreenEffectRadialBlurRenderer(void)" (??1CEngineScreenEffectRadialBlurRenderer@@UAE@XZ) already defined in 00b5c050.obj
+00b5eb00.obj : error LNK2005: "public: __thiscall CEngineScreenEffectRadialBlurRenderer::CEngineScreenEffectRadialBlurRenderer(class CEngineInit const &)" (??0CEngineScreenEffectRadialBlurRenderer@@QAE@ABVCEngineInit@@@Z) already defined in 00b5c460.obj
+00b5f090.obj : error LNK2005: "public: virtual __thiscall CEngineScreenEffectGlowRenderer::~CEngineScreenEffectGlowRenderer(void)" (??1CEngineScreenEffectGlowRenderer@@UAE@XZ) already defined in 00b5ee80.obj
+00b61a20.obj : error LNK2005: "public: __thiscall CEngineScreenEffectGlowRenderer::CEngineScreenEffectGlowRenderer(class CEngineInit const &)" (??0CEngineScreenEffectGlowRenderer@@QAE@ABVCEngineInit@@@Z) already defined in 00b5f090.obj
+00b61a20.obj : error LNK2005: "public: virtual __thiscall CEngineScreenEffectGlowRenderer::~CEngineScreenEffectGlowRenderer(void)" (??1CEngineScreenEffectGlowRenderer@@UAE@XZ) already defined in 00b5ee80.obj
+00b83d20.obj : error LNK2005: "public: virtual __thiscall CEngineSimulationManager::~CEngineSimulationManager(void)" (??1CEngineSimulationManager@@UAE@XZ) already defined in 00b81cf0.obj
+00b870a0.obj : error LNK2005: "public: virtual __thiscall CShaderBase::~CShaderBase(void)" (??1CShaderBase@@UAE@XZ) already defined in 00b513b0.obj
+00b870a0.obj : error LNK2005: "public: virtual __thiscall CVertexShader::~CVertexShader(void)" (??1CVertexShader@@UAE@XZ) already defined in 00b513b0.obj
+00b870a0.obj : error LNK2005: "public: virtual __thiscall CPixelShader::~CPixelShader(void)" (??1CPixelShader@@UAE@XZ) already defined in 00b513b0.obj
+00b8fb50.obj : error LNK2005: "public: __thiscall CEnginePrimitiveTypeInfo::CEnginePrimitiveTypeInfo(void)" (??0CEnginePrimitiveTypeInfo@@QAE@XZ) already defined in 00b8faa0.obj
+00b8fb60.obj : error LNK2005: "public: __thiscall CEnginePrimitiveTypeInfo::CEnginePrimitiveTypeInfo(void)" (??0CEnginePrimitiveTypeInfo@@QAE@XZ) already defined in 00b8faa0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_COMP_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

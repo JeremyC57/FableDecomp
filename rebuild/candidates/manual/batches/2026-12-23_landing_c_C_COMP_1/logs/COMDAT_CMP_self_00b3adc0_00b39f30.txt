@@ -1,0 +1,13 @@
+selection	2	2	same
+size	83	83	same
+value	0	0	same
+bytes	374cf8f0beb5e636d361bdebeafc45d78146167f	374cf8f0beb5e636d361bdebeafc45d78146167f	same
+relocs	7	7	same
+  reloc	+f	type 6	??_7CEnginePrimitiveAttachmentManager@@6BCBaseClassNonCopyable@@@
+  reloc	+15	type 6	??_7CEnginePrimitiveAttachmentManager@@6BCEngineComponent@@@
+  reloc	+1a	type 20	?clear@?$_List_base@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAEXXZ
+  reloc	+26	type 20	_free
+  reloc	+30	type 20	??1CEngineComponent@@UAE@XZ
+  reloc	+37	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+  reloc	+44	type 20	??3@YAXPAX@Z
+IDENTICAL

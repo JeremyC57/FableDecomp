@@ -1,12 +1,12 @@
-// Leaf: ?LoadNewScene@CEngineSurfaceCompositionManager_Methods@@QAEDH@Z
-#include "engine/CEngineSurfaceCompositionManager.h"  // retyped onto the PDB layout; byte parity re-verified
-class CGraphicDataBank {
-public:
-    void ChangeScene();   // 0x009FD0C0
-};
-struct Sub; 
-struct CEngineSurfaceCompositionManager_Methods : CEngineSurfaceCompositionManager {
-    char LoadNewScene(int params);
-};
-char CEngineSurfaceCompositionManager_Methods::LoadNewScene(int params){ ((CGraphicDataBank*)((Sub*)((char*)this+0x31c)))->ChangeScene(); return 0; }
-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?LoadNewScene@CEngineSurfaceCompositionManager@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z); evidence: RTTI vtable slot + PDB name set.
+// CEngineSurfaceCompositionManager::LoadNewScene(const CEngineComponentLoadNewSceneParams&) -- tells the bank of completed surfaces that the scene changes
+// Leaf: ?LoadNewScene@CEngineSurfaceCompositionManager@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00B2AEE0, 16 bytes; `this` is the CEngineComponent subobject (+0x7C). Slot 3 of vftable 0x012A1200; Ego_r.pdb and FableWin.pdb.
+//   Was ?LoadNewScene@CEngineSurfaceCompositionManager_Methods@@QAEDH@Z.
+#define FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
+#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_BANKS
+#include "engine/CEngineSurfaceCompositionManager.h"
+bool CEngineSurfaceCompositionManager::LoadNewScene(const CEngineComponentLoadNewSceneParams&)
+{
+    CompletedBankFile.ChangeScene();
+    return false;
+}

@@ -1,3 +1,15 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER
+#ifndef FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINECOMPONENT
+#endif
+#ifndef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER
+#define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER
+#endif
+#ifndef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_MEMBERS
+#define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_MEMBERS
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINESCREENEFFECTDISPLACEMENTRENDERER_H
 #define FABLE_ENGINE_CENGINESCREENEFFECTDISPLACEMENTRENDERER_H
 #ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER
@@ -33,7 +45,21 @@ class CTexture;
 #ifdef FABLE_RETAIL_PASS31_DISPLACEMENT_TYPED_VIEWPORT
 #include "engine/C2DBoxI.h"
 #endif
+#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER
+class CCharString;
+class CEngineComponentRenderParams;
+class CEngineVideoOptionsDef;
+#endif
 class CEngineScreenEffectDisplacementRenderer : public CEngineComponent {
+#ifdef FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER
+public:
+    virtual ~CEngineScreenEffectDisplacementRenderer();                                                                      // slot 0 0x00B89050
+    virtual void Render(const CEngineComponentRenderParams&);                                                                // slot 4 0x00B88ED0
+    virtual CCharString GetConsoleEnableFunctionName();                                                                      // slot 9 0x00B88F80
+    virtual void OnReleaseDefaultPoolResources();                                                                            // slot 11 0x00B86970
+    virtual bool SetEffectQuality(const CEngineVideoOptionsDef&);                                                            // slot 13 0x00B86B00
+private:
+#endif
 public:
     CEngineScreenEffectDisplacementRenderer(const CEngineInit&); // 0x00B86C00 ??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z
 #ifdef FABLE_RETAIL_PASS31_DISPLACEMENT_TYPED_VIEWPORT
@@ -43,7 +69,9 @@ public:
 #ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_SETEFFECTQUALITY
     // NF57 opt-in (row 0x00B86B00): Ego_r.pdb 0x00A2D680 / FableWin.pdb ?SetEffectQuality@CEngineScreenEffectDisplacementRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z;
     // retail vtable 0x012A3A94 slot 13, the first slot after CEngineComponent's thirteen. No layout change.
+#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER
     virtual bool SetEffectQuality(const class CEngineVideoOptionsDef& options);
+#endif
 #endif
 #ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_FINISHSTENCIL
     // NF56 opt-in (row 0x00B86BB0): Ego_r.pdb 0x00A2D730 / FableWin.pdb 0x02DBA380
@@ -69,6 +97,11 @@ private:
     // ?CaptureBackBuffer@CEngineScreenEffectDisplacementRenderer@@AAEXXZ (private; donor order SetupShadowHWAsDepthBuffer 0x00A2D550,
     // CaptureBackBuffer 0x00A2D560 = retail 0x00B86A00, 0x00B86A10). Declaration only, no layout change.
     void CaptureBackBuffer();                                // 0x00B86A10
+#endif
+#ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_SHOWDISPLACEMENTTEXTURE
+    // Opt-in (rows 0x00B88BC0 / 0x00B88ED0): Ego_r.pdb / FableWin.pdb ?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer@@AAEXXZ
+    // (private; the debug view, called by Render right after ApplyDisplacement). Declaration only, no layout change.
+    void ShowDisplacementTexture();                          // 0x00B88BC0
 #endif
     CTexture*       BackBufferCopyTexture;                   // +0x0c
     CTexture*       DisplacementTexture;                     // +0x10
@@ -116,7 +149,9 @@ private:
     // its base CEngineComponent chain declares at the same slot (no new slot).
     // 0x00B86970 vtable 0x012A3A94 slot 11: ?OnReleaseDefaultPoolResources@CEngineScreenEffectDisplacementRenderer@@UAEXXZ (Ego_r.pdb + FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER
     virtual void OnReleaseDefaultPoolResources();                     // 0x00B86970
+#endif
 private:
 #endif
 };

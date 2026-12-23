@@ -1,0 +1,4 @@
+# leaf ?FrameEnd@SimulationListsNative@@QAEXPBX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1SimPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??_GSimPointer@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	82	-	n	n	?RemoveUnused@SimList@@QAEXXZ

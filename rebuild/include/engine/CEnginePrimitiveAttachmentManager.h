@@ -1,3 +1,12 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEATTACHMENTMANAGER
+#ifndef FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINECOMPONENT
+#endif
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER
+#define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINEPRIMITIVEATTACHMENTMANAGER_H
 #define FABLE_ENGINE_CENGINEPRIMITIVEATTACHMENTMANAGER_H
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER
@@ -42,7 +51,15 @@ public:
 };
 #endif
 #endif
+#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEATTACHMENTMANAGER
+class CEngineComponentParams;
+#endif
 class CEnginePrimitiveAttachmentManager : public CBaseClassNonCopyable, public CEngineComponent {
+#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEATTACHMENTMANAGER
+public:
+    virtual void FrameStart(const CEngineComponentParams&);                                                                  // slot 1 of the CEngineComponent table 0x00B3A110
+private:
+#endif
 public:
 #if defined(FABLE_RETAIL_ENGINE_LOADSCENE_PASS30) && !defined(FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_UPDATE)
     void UpdateSceneForPreload();
@@ -53,13 +70,20 @@ public:
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_UPDATE
     void UpdatePrimitives(const CArray<CEngineCamera*>&,float);
     void UpdateSceneForPreload();
+#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEATTACHMENTMANAGER
     virtual void FrameStart(const CEngineComponentParams&);
+#endif
     typedef std::list<CEngineInternalAttachedPrimitiveInfo> TAttachedPrimitiveList;
 #endif
     CEnginePrimitiveAttachmentManager();       // 0x00B39F30 ??0CEnginePrimitiveAttachmentManager@@QAE@XZ
     virtual unsigned long PeekSceneFilterFlags() const;
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_LIST
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_DTOR_INLINE
+    // Opt-in (row 0x00B39F30): the empty body in the class, as the deleting destructor 0x00B3ADC0 has it expanded (needs FABLE_RETAIL_PERSONAL_SCRIPT_LIST_DTOR_PASS26 and FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST); off by default.
+    FABLE_FORCEINLINE virtual ~CEnginePrimitiveAttachmentManager() { }
+#else
     virtual ~CEnginePrimitiveAttachmentManager();   // 0x00B39F70
+#endif
 private:
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_UPDATE
     bool IsVisible(const C3DBoundingSphere&,float,const CArray<CEngineCamera*>&)const;

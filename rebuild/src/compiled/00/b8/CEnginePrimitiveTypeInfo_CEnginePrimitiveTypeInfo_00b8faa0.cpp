@@ -10,6 +10,11 @@
 // Shape: the two base constructors, then the slot array cleared by a counted loop, which VC7.1 turns into `rep stosd` (memset puts
 //   the `xor eax,eax` before the `lea edi`).
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+// Types that the virtual functions below name (declarations only)
+class CCharString;
+class CEngineComponentLoadNewSceneParams;
+class CEngineComponentParams;
+class CEngineComponentRenderParams;
 class CBaseClassNonCopyable : public CBaseClass {
 protected:
     CBaseClassNonCopyable();                         // 0x0099A2F0
@@ -18,7 +23,20 @@ protected:
 class CEngineComponent {
 public:
     CEngineComponent();                              // 0x00B59710
-    virtual ~CEngineComponent();                     // 0x00B59730
+    virtual ~CEngineComponent();
+    virtual void FrameStart(const CEngineComponentParams&);
+    virtual void FrameEnd(const CEngineComponentParams&);
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
+    virtual void Render(const CEngineComponentRenderParams&);
+    virtual void PreLayerRender(const CEngineComponentRenderParams&);
+    virtual void PostLayerRender(const CEngineComponentRenderParams&);
+    virtual void WorldFrameUpdate(bool);
+    virtual void PausedWorldFrameUpdate();
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual unsigned long PeekSceneFilterFlags() const = 0;
+    virtual void OnReleaseDefaultPoolResources();
+    virtual bool OnRestoreDefaultPoolResources();
+
     void** GlobalPointerAddress;                     // +0x04
     bool RenderEnabled;                              // +0x08
     bool KeepAlive;                                  // +0x09
@@ -26,6 +44,9 @@ public:
 class CEnginePrimitiveManager;
 
 class CEnginePrimitiveTypeInfo : public CEngineComponent, public CBaseClassNonCopyable {
+public:
+    virtual unsigned long PeekSceneFilterFlags() const;
+private:
 public:
     CEnginePrimitiveTypeInfo();
     CEnginePrimitiveManager* PrimitiveManagers[47];  // +0x10

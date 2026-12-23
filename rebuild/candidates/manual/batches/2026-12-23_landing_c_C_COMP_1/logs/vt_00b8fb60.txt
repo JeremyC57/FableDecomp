@@ -1,0 +1,9 @@
+00b8fb60.obj ??_7CEnginePrimitiveTypeInfo@@6BCBaseClassNonCopyable@@@ retail 012a3d4c slots 1 OK notes 0
+  BOUND 012a3d4c from the landed bindings; stored by the instruction at 00b8fab3
+  BASE CBaseClassNonCopyable@@ at offset 12 by the type descriptor
+  0 OK 00b8fb50 ??_ECEnginePrimitiveTypeInfo@@WM@AEPAXI@Z ??_G by name
+00b8fb60.obj ??_7CEnginePrimitiveTypeInfo@@6BCEngineComponent@@@ retail 012a3d14 slots 13 OK notes 0
+  BOUND 012a3d14 from the landed bindings; stored by the instruction at 00b8fabe
+  BASE CEngineComponent@@ at offset 0 by the type descriptor
+  0 OK 00b8fb60 ??_ECEnginePrimitiveTypeInfo@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -18,6 +18,10 @@
 // Shape: one statement per vertex field, quad by quad (positions, then UVs; the first quad has no UVs), the 16 diffuse colours as one
 //   `for (i < 4)` loop over the four full-screen quads (VC7.1 unrolls it; the -1 register is the CCharString length too), the
 //   thresholds and intensities as chained assignments (retail stores B, G, R).
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+#ifndef FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
+#define FABLE_RETAIL_VT_CENGINESCREENEFFECTGLOWRENDERER
+#endif
 #define FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER
 #define FABLE_RETAIL_CENGINESCREENEFFECTGLOWRENDERER_MEMBERS
 #define FABLE_RETAIL_CENGINECOMPONENT

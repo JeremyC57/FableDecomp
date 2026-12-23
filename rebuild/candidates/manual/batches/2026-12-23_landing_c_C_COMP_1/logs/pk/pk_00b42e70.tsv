@@ -1,0 +1,19 @@
+# leaf ??1CEngineWorldMap@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CStaticMapBankFile@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCEngineMap@@@std@@QAEXPAPAVCEngineMap@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVCEngineMap@@@std@@@std@@QAEXPAU?$_List_node@PAVCEngineMap@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VC2DBoxI@@@std@@QAEXPAVC2DBoxI@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCEngineMap@@@std@@YAXPAPAVCEngineMap@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VC2DBoxI@@@std@@YAXPAVC2DBoxI@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCEngineMap@@@std@@YAXPAPAVCEngineMap@@0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVC2DBoxI@@@std@@YAXPAVC2DBoxI@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@XZ
+EQ	EQ	00b43bb0	a,b	pickany	62	62	y	y	??1?$_List_base@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@PAVCEngineMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@VC2DBoxI@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCEngineWorldMap@@UAEPAXI@Z

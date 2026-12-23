@@ -1,0 +1,3 @@
+00b4aaa0.obj ??_7CEnginePrimitiveRenderer2D@@6B@ retail 012a2308 slots 13 OK notes 0
+  0 OK 00b4b720 ??_ECEnginePrimitiveRenderer2D@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

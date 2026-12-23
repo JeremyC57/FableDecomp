@@ -1,0 +1,17 @@
+# leaf ??0CEnginePrimitiveAttachmentManager@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAEXPAU?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAEPAU?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@std@@U12@V?$allocator@U?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	00b3a760	a2,b	pickany	58	58	n	y	?clear@?$_List_base@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@std@@U12@V?$allocator@U?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@std@@@1@PAU?$_List_node@VCEngineInternalAttachedPrimitiveInfo@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_List_base@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$_List_base@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAE@ABV?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$list@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAE@ABV?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$list@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAE@XZ
+EQ	EQ	00b3aad0	b,c	pickany	8	8	n	y	??_ECEnginePrimitiveAttachmentManager@@W3AEPAXI@Z
+EQ	EQ	00b3adc0	b,c	pickany	83	83	n	y	??_GCEnginePrimitiveAttachmentManager@@UAEPAXI@Z

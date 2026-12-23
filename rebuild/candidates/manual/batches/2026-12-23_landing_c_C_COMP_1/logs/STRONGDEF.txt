@@ -1,0 +1,18 @@
+SAME	0x00B3AAD0 new self (pickany) v 0x00B39F30 (pickany): ??_ECEnginePrimitiveAttachmentManager@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B3ADC0 new self (pickany) v 0x00B39F30 (pickany): ??_GCEnginePrimitiveAttachmentManager@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B5EB00 new self (pickany) v 0x00B5C460 (pickany): ??_GCEngineScreenEffectRadialBlurRenderer@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B83D20 new self (pickany) v 0x00B81BC0 (pickany): ??_ECEngineSimulationManager@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B83D20 new self (pickany) v 0x00B81CF0 (pickany): ??_ECEngineSimulationManager@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B83D20 new self (pickany) v 0x00B83FA0 (pickany): ??_ECEngineSimulationManager@@W3AEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B83FA0 new self (pickany) v 0x00B81BC0 (pickany): ??_GCEngineSimulationManager@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B83FA0 new self (pickany) v 0x00B83D20 (pickany): ??_GCEngineSimulationManager@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+HEAD	00b3b8e0 (pickany) v 0x00987F10 (strong): ??1CSimpleMemoryPool@@UAE@XZ
+HEAD	00b513b0 (pickany) v 0x00B564E0 (strong): ??1CIndexBuffer@@UAE@XZ
+HEAD	00b5c460 (pickany) v 0x00987E50 (strong): ??4CPixelShader@@QAEXABV0@@Z
+HEAD	00b5f090 (pickany) v 0x00987E50 (strong): ??4CPixelShader@@QAEXABV0@@Z
+HEAD	00b61a20 (pickany) v 0x00987E50 (strong): ??4CPixelShader@@QAEXABV0@@Z
+HEAD	00b625e0 (pickany) v 0x00B564E0 (strong): ??1CIndexBuffer@@UAE@XZ
+HEAD	00b625e0 (pickany) v 0x00987E50 (strong): ??4CPixelShader@@QAEXABV0@@Z
+HEAD	00b88bc0 (pickany) v 0x009D8AD0 (strong): ??0CScopedShadersEnable@@QAE@_N0@Z
+HEAD	00b88bc0 (pickany) v 0x009D8B40 (strong): ??1CScopedShadersEnable@@QAE@XZ
+HEAD	00b8da80 (pickany) v 0x00B564E0 (strong): ??1CIndexBuffer@@UAE@XZ

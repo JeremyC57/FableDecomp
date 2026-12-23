@@ -5,7 +5,7 @@
 //   ?Enable/DisableVertexShaders@CShaderRenderManager@@QAEXXZ (0x00987FE0 / 0x009880E0), ?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z
 //   (0x00988140) and ?SingletonInstance@CShaderRenderManager@@0V1@A (0x013BC470, through the inline Get()).
 // NF127 (2026-11-20): the row-local CShaderRenderManager declarations respelled in place to ?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z (0x00988020; Ego_r.pdb 0x00AE4680 + FableWin.pdb 0x03031510: const CVertexShader&, bool).
-// Leaf: ShowDisplacementTexture
+// Leaf: ?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer@@AAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B88BC0, length 784 bytes (body 0x308 + int3 padding), plain `ret`.
 // Twin of ShowGlowTexture 0x00B61690 (same TU family): the same callees (EnableVertexShaders 0x00987FE0 / DisableVertexShaders
 //   0x009880E0 / EnablePixelShaders 0x00988110 / DisablePixelShaders 0x00988190 on the static shader manager @ 0x013BC470,
@@ -30,6 +30,8 @@
 #include "engine/CRenderManager.h"
 #include "engine/CRenderStateCaptureBlock.h"
 namespace NEngineInternal { extern CRenderManager* GPRenderManager; }   // 0x01436E18
+#define FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER
+#define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_SHOWDISPLACEMENTTEXTURE
 #include "engine/CEngineScreenEffectDisplacementRenderer.h"
 
 class CTexture;
@@ -39,17 +41,13 @@ namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; 
 
 extern const unsigned short g_QuadIndices_0139ab0c[6]; // 0x0139AB0C
 
-struct CEngineScreenEffectDisplacementRenderer_Methods : CEngineScreenEffectDisplacementRenderer {
-    void ShowDisplacementTexture();
-};
-
-void CEngineScreenEffectDisplacementRenderer_Methods::ShowDisplacementTexture()
+void CEngineScreenEffectDisplacementRenderer::ShowDisplacementTexture()
 {
     if (EnableDisplacementTextureView) {
         CRenderStateScopedCaptureBlock capture;
         CScopedShadersEnable shaders(true, true);
-        NEngineInternal::GPShaderRenderManager->ApplyVertexShader(*(CVertexShader*)ScreenCopyVertexShader, false);
-        NEngineInternal::GPShaderRenderManager->ApplyPixelShader(*(CPixelShader*)ScreenCopyPixelShader);
+        NEngineInternal::GPShaderRenderManager->ApplyVertexShader(ScreenCopyVertexShader, false);
+        NEngineInternal::GPShaderRenderManager->ApplyPixelShader(ScreenCopyPixelShader);
         NEngineInternal::GPRenderManager->SetAlphaBlendEnable(false);
         NEngineInternal::GPRenderManager->SetZBufferEnable(false);
         NEngineInternal::GPRenderManager->SetPolyCullMode(POLY_CULL_NONE);

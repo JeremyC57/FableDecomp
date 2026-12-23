@@ -1,0 +1,8 @@
+# leaf ??1CEnginePrimitiveRenderer2D@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CManagerPointerArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCEnginePrimitiveManager2DStaticMeshes@@@@QAE@XZ
+EQ	EQ	00b4b3d0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCEnginePrimitiveManager2DAnimatedMeshes@@@@QAE@XZ
+EQ	EQ	00b4b480	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCEnginePrimitiveManager2DSprites@@@@QAE@XZ
+EQ	EQ	00b4b530	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCEnginePrimitive2DViewportManager@@@@QAE@XZ
+EQ	EQ	00b4b5e0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCEnginePrimitiveManager2DParticleGroup@@@@QAE@XZ
+EQ	EQ	00b4b720	c	pickany	30	30	n	y	??_GCEnginePrimitiveRenderer2D@@UAEPAXI@Z

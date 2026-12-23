@@ -1,0 +1,15 @@
+??$_Destroy@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@YAXPAV?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@Z
+??0?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??1?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAE@XZ
+??D?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QBEAAV?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@XZ
+??E?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAEAAU01@XZ
+??_G?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAEPAXI@Z
+?GetRefCount@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QBEKXZ
+?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+?Release@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?begin@?$list@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@2@XZ
+?deallocate@?$allocator@U?$_List_node@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@2@I@Z
+?end@?$list@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@2@XZ
+?erase@?$list@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@U?$_Nonconst_traits@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@2@U32@@Z

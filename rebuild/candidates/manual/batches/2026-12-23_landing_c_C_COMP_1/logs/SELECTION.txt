@@ -1,0 +1,2 @@
+SELECTION_CHANGE 00b83fa0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineSimulationManager@@UAEPAXI@Z
+SELECTION_CHANGE summary: 39 rows measured, 38 unchanged, 1 changed, 0 not measured

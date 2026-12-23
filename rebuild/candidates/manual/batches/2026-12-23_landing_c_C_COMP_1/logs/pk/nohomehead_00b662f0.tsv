@@ -1,0 +1,12 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0CRenderStateScopedCaptureBlock@@QAE@XZ
+??1CRenderStateScopedCaptureBlock@@QAE@XZ
+??DC3DVector@@QBE?BV0@M@Z
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+?SetDitherEnable@CRenderStateManager@@QAEX_N@Z
+?SetFogEnable@CRenderStateManager@@QAEX_N@Z
+?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+?SetZBufferEnable@CRenderStateManager@@QAEX_N@Z
+?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z

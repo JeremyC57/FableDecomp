@@ -1,0 +1,31 @@
+orphan check: 27 symbols to census (--symbols)
+orphan check: 29490 landed candidate objects
+orphan check: preprocessor cache 29410 hits, 625 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 29409 hits (545 of them thin rows read from their unit), 81 compiled ($S/orphan_cache)
+  ??0CEnginePrimitiveOcclusionManager@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CEnginePrimitiveTypeInfo@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CEngineScreenEffectGlowRenderer@@QAE@ABVCEngineInit@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CEngineScreenEffectRadialBlurRenderer@@QAE@ABVCEngineInit@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??1CEngineLocalDetailGenerator@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEnginePrimitiveAttachmentManager@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEngineResourceManager@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CEngineScreenEffectRadialBlurRenderer@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEngineWorldMap@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_ECEnginePrimitiveAttachmentManager@@W3AEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_ECEnginePrimitiveTypeInfo@@WM@AEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_ECEngineSimulationManager@@W3AEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineLocalDetailGenerator@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEnginePrimitiveAttachmentManager@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEnginePrimitiveTypeInfo@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineScreenEffectRadialBlurRenderer@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineSimulationManager@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameEnd@CEngineResourceManager@@UAEXABVCEngineComponentParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameEnd@CEngineSimulationManager@@UAEXABVCEngineComponentParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameStart@CEngineOcclusionManager@@UAEXABVCEngineComponentParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameStart@CEnginePrimitiveOcclusionManager@@UAEXABVCEngineComponentParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ: 50 landed objects define or reference it, 50 not cleared
+  ?LoadNewScene@CEngineSurfaceCompositionManager@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Render@CEngineScreenEffectDisplacementRenderer@@UAEXABVCEngineComponentRenderParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Render@CEngineSkyRenderer@@UAEXABVCEngineComponentRenderParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?WorldFrameUpdate@CEngineSimulationManager@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
