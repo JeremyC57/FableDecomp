@@ -1,0 +1,14 @@
+??$_Construct@VCParticleEmitterInfo@NParticleEngine@@V12@@std@@YAXPAVCParticleEmitterInfo@NParticleEngine@@ABV12@@Z
+??$_Destroy@PAVCParticleEmitterInfo@NParticleEngine@@@std@@YAXPAVCParticleEmitterInfo@NParticleEngine@@0@Z
+??$_Destroy@VCParticleEmitterInfo@NParticleEngine@@@std@@YAXPAVCParticleEmitterInfo@NParticleEngine@@@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAE@ABV0@@Z
+??0CParticleEmitterInfo@NParticleEngine@@QAE@ABV01@@Z
+??0__false_type@std@@QAE@XZ
+??1CParticleEmitterInfo@NParticleEngine@@QAE@XZ
+??_GCParticleEmitterInfo@NParticleEngine@@QAEPAXI@Z
+?_M_clear@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@IAEXPAVCParticleEmitterInfo@NParticleEngine@@00@Z
+?allocate@?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@QAEPAVCParticleEmitterInfo@NParticleEngine@@I@Z
+?deallocate@?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@QAEXPAVCParticleEmitterInfo@NParticleEngine@@I@Z
+?size@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QBEIXZ

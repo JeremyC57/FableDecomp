@@ -47438,3 +47438,13 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCDataOutputStream@@AAPAVCOpinionDeed@@@Z	006c5310	006c5310
 ?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCMemoryDataInputStream@@AAPAVCOpinionDeed@@@Z	006c88d0	006c88d0
 ?resize@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QAEXI@Z	006c9d50	006c9e40
+?_M_fill_insert@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEXPAVCTextTag@NGameText@@IABV34@@Z	009caf60	009caf60
+?push_back@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXABVCSymbolInfo@CSymbolMap@@@Z	009e7a50	009e7a50
+??0?$pair@KVC3DMeshVolume@@@std@@QAE@XZ	00a327e0	00a327e0
+?push_back@?$vector@U?$pair@KVC3DMeshVolume@@@std@@V?$allocator@U?$pair@KVC3DMeshVolume@@@std@@@2@@std@@QAEXABU?$pair@KVC3DMeshVolume@@@2@@Z	00a35360	00a35360
+?resize@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXI@Z	00a3d570	00a3d570
+?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveBlockChunk@@UBEPAVCChunkedFileChunk@@XZ	00aa5c20	00aa5c20
+??0CChunkedFileSaver@@QAE@PBD@Z	00aa7550	00aa7550
+?GetGUIName@CPSCRenderMesh@NParticleEngine@@UBE?AVCCharString@@XZ	00b05a90	00b05a90
+?PreparePrimitives@CPSCLight@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z	00b19c60	00b19c60
+??0?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@QAE@XZ	00bf3250	00bf3250

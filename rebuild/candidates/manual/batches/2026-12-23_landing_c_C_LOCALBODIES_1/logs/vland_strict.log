@@ -1,0 +1,40 @@
+addr       parity           behav  name
+009b54e0   WARN RELOC_DUPLICATE: retail 009b2620 bound to ??$__uninitialized_copy@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00ABU__false_type@0@@Z, ??$__uninitialized_copy@PBU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PBU10@0PAU10@ABU__false_type@0@@Z
+009b54e0   WARN RELOC_NAME: ??$__uninitialized_copy@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00ABU__false_type@0@@Z -> 009b2620 labelled '_global::UninitCopy_SElement8_009b2620'
+009b54e0   WARN RELOC_NAME: ??$__uninitialized_copy@PBU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PBU10@0PAU10@ABU__false_type@0@@Z -> 009b2620 labelled '_global::UninitCopy_SElement8_009b2620'
+009b54e0   RELOCATION_MATCH PASS   _M_range_insert
+00a83ab0   RELOCATION_MATCH PASS   pair<unsigned __int64, bool>, int, CKeyPairCompareLess<unsigned __int64, bool>>
+00b19c60   RELOCATION_MATCH PASS   PreparePrimitives
+00b6fa40   RELOCATION_MATCH PASS   RenderSeaMidground
+009c4330   RELOCATION_MATCH PASS   CActiveFile
+
+WINS: 5
+  009b54e0 RELOCATION_MATCH std::vector::??$_M_range_insert@PBU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@PBU21@1ABUforward_iterator_tag@1@@Z
+  00a83ab0 RELOCATION_MATCH std::??$__introsort_loop@PAU?$pair@_K_N@std@@U12@HV?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@00HV?$CKeyPairCompareLess@_K_N@@@Z
+  00b19c60 RELOCATION_MATCH NParticleEngine::CPSCLight::?PreparePrimitives@CPSCLight@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
+  00b6fa40 RELOCATION_MATCH CEngineWaterRenderer::?RenderSeaMidground@CEngineWaterRenderer@@AAEXM@Z
+  009c4330 RELOCATION_MATCH CFileInstaller::CActiveFile::??0CActiveFile@CFileInstaller@@QAE@AAV?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@Z
+addr       parity           behav  name
+009c53a0   RELOCATION_MATCH PASS   ProcessReads
+00a83bc0   RELOCATION_MATCH PASS   pair<unsigned __int64, CANavQuadTreeNode *>, int, CKeyPairCompareLess<unsigned __int64, CANavQuadTreeNode *>>
+00b2bd80   RELOCATION_MATCH PASS   WriteTextureToBank
+00b70230   RELOCATION_MATCH PASS   RenderSeaBackground
+009c4440   RELOCATION_MATCH PASS   IsFileCopyNecessary
+
+WINS: 5
+  009c53a0 RELOCATION_MATCH CFileInstaller::?ProcessReads@CFileInstaller@@IAEXXZ
+  00a83bc0 RELOCATION_MATCH std::??$__introsort_loop@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@HV?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@00HV?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
+  00b2bd80 RELOCATION_MATCH CEngineSurfaceCompositionManager::?WriteTextureToBank@CEngineSurfaceCompositionManager@@AAEXAAVCTexture@@AAVCGraphicDataBank@@K_N@Z
+  00b70230 RELOCATION_MATCH CEngineWaterRenderer::?RenderSeaBackground@CEngineWaterRenderer@@AAEXM@Z
+  009c4440 RELOCATION_MATCH CFileInstaller::?IsFileCopyNecessary@CFileInstaller@@IBE_NAAV?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@Z
+addr       parity           behav  name
+009caf60   RELOCATION_MATCH PASS   _M_fill_insert
+00aa7550   RELOCATION_MATCH PASS   CChunkedFileSaver
+00b32f20   RELOCATION_MATCH PASS   AddStaticMesh
+009c3530   RELOCATION_MATCH PASS   SetDirtyDiscError
+
+WINS: 4
+  009caf60 RELOCATION_MATCH std::vector<NGameText::CTextTag>::?_M_fill_insert@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEXPAVCTextTag@NGameText@@IABV34@@Z
+  00aa7550 RELOCATION_MATCH CChunkedFileSaver::??0CChunkedFileSaver@@QAE@PBD@Z
+  00b32f20 RELOCATION_MATCH CEnginePrimitiveRenderer::?AddStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z
+  009c3530 RELOCATION_MATCH CFileInstaller::?SetDirtyDiscError@CFileInstaller@@KIX_N@Z

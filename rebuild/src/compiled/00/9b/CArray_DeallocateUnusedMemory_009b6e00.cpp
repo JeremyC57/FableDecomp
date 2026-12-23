@@ -24,7 +24,7 @@ void insert(T* position,const T* first,const T* last){_M_range_insert(position,f
 void swap(vector& other){std::swap(this->_M_start,other._M_start);std::swap(this->_M_finish,other._M_finish);std::swap(this->_M_end_of_storage._M_data,other._M_end_of_storage._M_data);}
 };}
 template<class T>class CArray:public std::vector<T>{public:
-__declspec(noinline) void DeallocateMemory(){if(this->capacity()>0){for(T* p=this->begin();p!=this->end();++p)p->~T();this->_M_finish=this->_M_start;CArray<T>().swap(*this);}}
+void DeallocateMemory();   // landed row 0x009B4A90
 void DeallocateUnusedMemory(){if(this->capacity()>this->size()){CArray<T> temp;temp.reserve(this->size());temp.insert(temp.begin(),this->begin(),this->end());DeallocateMemory();this->swap(temp);}}
 };
 typedef unsigned long Element;

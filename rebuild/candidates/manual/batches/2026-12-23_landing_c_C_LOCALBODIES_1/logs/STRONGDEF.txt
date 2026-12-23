@@ -1,0 +1,21 @@
+SAME	0x009E76F0 new self (pickany) v 0x009E7A50 (pickany): ?_M_insert_overflow@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXPA [comdat_cmp IDENTICAL]
+SAME	0x00A35360 new self (pickany) v 0x00A2F740 (pickany): ?push_back@?$vector@U?$pair@KVC3DMeshVolume@@@std@@V?$allocator@U?$pair@KVC3DMeshVolume@@@std@@@2@@std@@QAEXAB [comdat_cmp IDENTICAL]
+SAME	0x00BF3250 new self (pickany) v 0x00BF3380 (pickany): ??0?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@QAE@XZ [comdat_cmp IDENTICAL]
+HEAD	009bd910 (pickany) v 0x0041C930 (strong): ??0CSoundInit@@QAE@XZ
+HEAD	009c53a0 (pickany) v 0x0052ADA0 (strong): ??0CCompressorZlib@@QAE@XZ
+HEAD	009c53a0 (pickany) v 0x009C6DE0 (strong): ??1CActiveFile@CFileInstaller@@QAE@XZ
+HEAD	00a187c0 (strong) v 0x00A17690 (strong): ?HasBoundingBoxIntersectedFromTo@CPhysicsMesh@@QBE_NMABVC3DVector@@0@Z
+HEAD	00a327e0 (pickany) v 0x00A0A3D0 (strong): ??0C3DMeshVolume@@QAE@XZ
+HEAD	00abc080 (strong) v 0x00ABA980 (strong): ?FindFirstPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@XZ
+HEAD	00abc080 (strong) v 0x00ABAA10 (strong): ?FindNextPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@ABV2@@Z
+HEAD	00b19c60 (pickany) v 0x00642000 (strong): ??0CEnginePrimitiveLight@@QAE@_KABVC3DVector@@ABVCRGBColour@@MMW4EEngineInterpolationSet@@K@Z
+HEAD	00b19c60 (pickany) v 0x00B09AA0 (strong): ?GetRGBColourClamped@CRGBFloatColour@@QBE?AVCRGBColour@@XZ
+HEAD	00b19c60 (pickany) v 0x00B09B90 (strong): ?Interpolate@CRGBFloatColour@@QBE?AV1@ABV1@M@Z
+HEAD	00b19c60 (pickany) v 0x00AF8F80 (strong): ?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z
+HEAD	00b6fa40 (pickany) v 0x0041BDB0 (strong): ??1CGraphicFrameData@@QAE@XZ
+HEAD	00b6fa40 (pickany) v 0x0041C090 (strong): ?Release@CGraphicFrameData@@QAEXXZ
+HEAD	00b70230 (pickany) v 0x0041BDB0 (strong): ??1CGraphicFrameData@@QAE@XZ
+HEAD	00b70230 (pickany) v 0x0041C090 (strong): ?Release@CGraphicFrameData@@QAEXXZ
+HEAD	00b70230 (pickany) v 0x00B7C510 (strong): ?SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
+HEAD	00bb63a0 (pickany) v 0x009E27E0 (strong): ??0CVertexBufferBase@@QAE@XZ
+HEAD	00bf3250 (pickany) v 0x009E27E0 (strong): ??0CVertexBufferBase@@QAE@XZ

@@ -158,28 +158,7 @@ FABLE_FORCEINLINE void CEngineWaterRenderer::SetupSeaMidgroundShaderConstantsAnd
 #include "engine/CEngineOcclusionManager.h"
 #include "engine/CMatrix3x4.h"
 namespace NEngineInternal { extern CEngineOcclusionManager* GPOcclusionManager; }
-// Original same-module helper recovered from both PDBs and full donor; no local class model.
-void CEngineWaterRenderer::RenderBackgroundList(CArray<CEngineWaterBackgroundSubPatch*>& patch_list,const float interpolate)
-{
-    for(CArray<CEngineWaterBackgroundSubPatch*>::iterator patch_it=patch_list.begin();patch_it!=patch_list.end();++patch_it) {
-        if(Settings.EnableWaterOcclusion) {
-            unsigned long occlusion_id=(*patch_it)->GetOcclusionID();
-            if(occlusion_id>0 && !NEngineInternal::GPOcclusionManager->GetPrevFrameResult(occlusion_id)) {
-                CMatrix3x4 matt((*patch_it)->PeekWidth(),0.0f,0.0f,
-                    0.0f,(*patch_it)->PeekHeight(),0.0f,
-                    0.0f,0.0f,(*patch_it)->PeekDepth(),
-                    (*patch_it)->PeekWorldX(),(*patch_it)->PeekWorldY(),(*patch_it)->PeekWorldZ());
-                occlusion_id=NEngineInternal::GPOcclusionManager->RenderOcclusionBox(matt);
-            } else {
-                NEngineInternal::GPOcclusionManager->StartOcclusionTest();
-                RenderBackgroundPatch(*patch_it);
-                occlusion_id=NEngineInternal::GPOcclusionManager->AllocateOccluderHandle();
-                NEngineInternal::GPOcclusionManager->EndOcclusionTest(occlusion_id);
-            }
-            (*patch_it)->SetOcclusionID(occlusion_id);
-        } else RenderBackgroundPatch(*patch_it);
-    }
-}
+// CEngineWaterRenderer::RenderBackgroundList: landed row 0x00B6E260; not defined here.
 
 void CEngineWaterRenderer::RenderSeaMidground(const float interpolate)
 {

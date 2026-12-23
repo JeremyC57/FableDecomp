@@ -10,7 +10,7 @@
 // Shape: `for (p = FindFirstPrimitive(); p; p = FindNextPrimitive(p)) count += p->PeekVertices()->VertexList.size();`
 // with the zeroing counted-pointer dtor (its zero stores scheduled into the next call's argument setup).
 // Layout: Ego_r.pdb C3DMeshFileVerticesChunk VertexList +0x10 (CArray<C3DVertex2>, 32-byte elements, retail 12-byte vector).
-// Leaf: CountVertices@C3DMeshFileSubMeshChunk
+// Leaf: ?CountVertices@C3DMeshFileSubMeshChunk@@QBEKXZ
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 struct SCountBlock { long references; void (__fastcall* destroy)(void*); void* object; };
 template<class T> class CCountedPointer { public:
@@ -67,10 +67,7 @@ CCountedPointer<const C3DMeshFilePrimitiveChunk> C3DMeshFileSubMeshChunk::FindNe
     CCountedPointer<CChunkedFileChunk> prev(current);
     return CCountedPointer<const C3DMeshFilePrimitiveChunk>(FindNextSubChunk(prev), CCountedPointer<const C3DMeshFilePrimitiveChunk>::CastTag());
 }
-CCountedPointer<const C3DMeshFileVerticesChunk> C3DMeshFilePrimitiveChunk::PeekVertices() const
-{
-    return CCountedPointer<const C3DMeshFileVerticesChunk>(FindFirstSubChunkOfType("VERT"), CCountedPointer<const C3DMeshFileVerticesChunk>::CastTag());
-}
+// C3DMeshFilePrimitiveChunk::PeekVertices: landed row 0x00ABAFE0; not defined here.
 #pragma auto_inline(on)
 
 unsigned long C3DMeshFileSubMeshChunk::CountVertices() const

@@ -11,7 +11,7 @@ class CChunkedFileSaver {
 public:
     char SupportedFileType[5];                          // +0x04
     CChunkedFileSaver(const char* type);
-    virtual ~CChunkedFileSaver();
+    virtual ~CChunkedFileSaver() { }
 };
 
 CChunkedFileSaver::CChunkedFileSaver(const char* type)

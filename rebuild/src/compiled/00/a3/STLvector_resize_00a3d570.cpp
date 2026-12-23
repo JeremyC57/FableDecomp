@@ -12,7 +12,7 @@
 // Shape: STLport 4.x `void resize(size_type n) { resize(n, _Tp()); }` with the two-argument resize out of line: the
 //   20-byte temporary is built in the frame after the pushes (count 1, index -1, the derived vtable -- the base vtable
 //   stores are dead and dropped -- then the 1.0f weight); the inline virtual destructor of the temporary leaves no
-//   code (the two-argument resize carries a same-TU noinline stand-in body, as the retail TU holds the real one).
+//   code (the two-argument resize is only declared).
 // Label correction: catalogued as `vector<EWeaponClass>::_Umove<EWeaponClass*>` (propagated); the body is
 //   vector<C3DAnimationStateAlpha>::resize(n).
 class CIVCountedPointeeBase {
@@ -65,17 +65,6 @@ public:
 };
 }
 
-// 0x00A3D500 resize(n, x) (out of line in retail): a same-TU noinline stand-in that, like the retail body, never
-// writes through the value reference (not graded)
-#pragma auto_inline(off)
-template <class _Tp, class _Alloc>
-__declspec(noinline) void std::vector<_Tp, _Alloc>::resize(unsigned int __new_size, const _Tp& __x)
-{
-    _Tp* __last = this->_M_start + __new_size;
-    for (_Tp* __p = this->_M_finish; __p < __last; ++__p)
-        __p->AlphaWeight = __x.AlphaWeight;
-    this->_M_finish = __last;
-}
-#pragma auto_inline(on)
+// vector::resize: landed row 0x00A3D500; not defined here.
 
 template void std::vector<C3DAnimationStateAlpha>::resize(unsigned int);

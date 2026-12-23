@@ -12,6 +12,7 @@
 // Retail-asm: 0x00B1A4F4 `fistp dword ptr [esp+20h]` (GetRGBColourClamped).
 // Retail-asm: 0x00B1A512 `fistp dword ptr [esp+20h]` (GetRGBColourClamped).
 // Retail-asm: 0x00B1A52E `fistp dword ptr [esp+20h]` (GetRGBColourClamped).
+#define FABLE_RETAIL_CRGBFLOATCOLOUR_INITIALISE_CTOR   // same body as the landed CRGBFloatColour::CRGBFloatColour 0x0043E470
 #define FABLE_RETAIL_CRGBFLOATCOLOUR_BYTE_ASSIGN_PASS28
 #define FABLE_RETAIL_CRGBFLOATCOLOUR_TO_CRGBCOLOUR
 #define FABLE_RETAIL_CRGBFLOATCOLOUR_ORIGINAL_FLOAT_CTORS

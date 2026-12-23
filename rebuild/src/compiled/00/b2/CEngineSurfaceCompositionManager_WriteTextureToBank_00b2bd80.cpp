@@ -6,6 +6,7 @@
 // FITTED (chosen by grading, Ego_d gives names / scopes only): `data_size` declared before `no_levels` (retail zeroes ebp / edi before the
 //        GetNoLevels call); `dimensions` built in one constructor from two GetDimensions(0) calls (retail calls it twice, .Y first);
 //        `TransparencyType = is_alpha ? 1 : 0` (retail `setne`; the transparency enumerators are not known).
+#define FABLE_RETAIL_CARRAY   // same body as the landed CArray::CArray 0x00514E20
 #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
 #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER

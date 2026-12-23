@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	??0C3DMeshVolume@@QAE@ABUC3DMeshFileVolumeChunk@@PAVCMovableResourceMemoryPool@@@Z	00a2e9a0	00a2e9a0	respell_batch C_COUNTEDPTR_2: the PDB spelling, bound by 00a2e9a0
+add	??$__copy_backward@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00b96280	00b96280	respell_batch C_COUNTEDPTR_2: the PDB spelling, bound by 00b96280

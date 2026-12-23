@@ -1,5 +1,5 @@
 // std::vector::_M_insert_overflow(NParticleEngine::CParticleEmitterInfo* position, const CParticleEmitterInfo& x, const __false_type&, unsigned int fill_len, bool atend) -- grow a particle data bank's emitter-info vector into a size + max(size, n) block with x inserted fill_len times at position
-// Leaf: ?_M_insert_overflow@?$vector@VCParticleEmitterInfo@NParticleEngine@@
+// Leaf: ?_M_insert_overflow@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@IAEXPAVCParticleEmitterInfo@NParticleEngine@@ABV34@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF1E90, 241 bytes, thiscall `ret 14h`.
 // Identity: the 12-byte element (`imul 2AAAAAABh ; sar edx,1`) is NParticleEngine::CParticleEmitterInfo
 //   { CIVCountedPointer<CEmitterData> Data; CParticleDataBank* Bank; unsigned long Index; } (Ego_r.pdb): the helpers it
@@ -73,11 +73,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter
     return __cur;
 }
 template <class _ForwardIterator>
-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
-{                                                                                              // 0x00AF1D90
-    for (; __first != __last; ++__first)
-        _Destroy(&*__first);
-}
+void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // landed row 0x00AF1D90
 #pragma auto_inline(on)
 
 template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)

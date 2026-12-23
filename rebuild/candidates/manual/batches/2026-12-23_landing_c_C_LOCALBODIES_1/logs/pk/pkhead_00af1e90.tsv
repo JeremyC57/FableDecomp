@@ -1,0 +1,19 @@
+# leaf ?_M_insert_overflow@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@IAEXPAVCParticleEmitterInfo@NParticleEngine@@ABV34@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@IAEXPAVCParticleEmitterInfo@NParticleEngine@@00@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@QAEPAVCParticleEmitterInfo@NParticleEngine@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@QAEXPAVCParticleEmitterInfo@NParticleEngine@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CParticleEmitterInfo@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CParticleEmitterInfo@NParticleEngine@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCParticleEmitterInfo@NParticleEngine@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$_Construct@VCParticleEmitterInfo@NParticleEngine@@V12@@std@@YAXPAVCParticleEmitterInfo@NParticleEngine@@ABV12@@Z
+EQ	EQ	00af1aa0	a,b,c	pickany	53	53	y	y	??$__uninitialized_fill_n@PAVCParticleEmitterInfo@NParticleEngine@@IV12@@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@IABV12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCParticleEmitterInfo@NParticleEngine@@@std@@YAXPAVCParticleEmitterInfo@NParticleEngine@@@Z
+EQ	EQ	00af1c10	a,b,c	pickany	57	57	y	y	??$__uninitialized_copy@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABU__false_type@0@@Z
+NEQ	NEQ	00af1d90	a,b,c	pickany	35	50	y	y	??$__destroy_aux@PAVCParticleEmitterInfo@NParticleEngine@@@std@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCParticleEmitterInfo@NParticleEngine@@@std@@YAXPAVCParticleEmitterInfo@NParticleEngine@@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_M_clear@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@IAEXXZ

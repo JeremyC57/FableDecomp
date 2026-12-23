@@ -1,5 +1,5 @@
 // std::vector::_M_insert_overflow(CVertexGroupBlock* position, const CVertexGroupBlock& x, const __false_type&, unsigned int fill_len, bool atend) -- grow a vertex-group block vector into a size + max(size, n) block with x inserted fill_len times at position
-// Leaf: ?_M_insert_overflow@?$vector@VCVertexGroupBlock@@
+// Leaf: ?_M_insert_overflow@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@IAEXPAVCVertexGroupBlock@@ABV3@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00ADCE60, 243 bytes, thiscall `ret 14h`.
 // Identity: the 0x18-byte element is Ego_r.pdb CVertexGroupBlock { vector<unsigned long> Groups; map<unsigned long,
 //   long> GroupToIndexMap; } -- the fill_len == 1 copy calls the vector<unsigned long> copy constructor 0x00535470 and
@@ -50,11 +50,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter
     return __cur;
 }
 template <class _ForwardIterator>
-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
-{                                                                                              // 0x00ADC190
-    for (; __first != __last; ++__first)
-        _Destroy(&*__first);
-}
+void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // landed row 0x00ADC190
 #pragma auto_inline(on)
 
 template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)

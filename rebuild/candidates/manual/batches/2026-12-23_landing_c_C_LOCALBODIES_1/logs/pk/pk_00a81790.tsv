@@ -1,0 +1,13 @@
+# leaf ??4?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VC2DBoxF@@@std@@QAEXPAVC2DBoxF@@I@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VC2DBoxF@@@std@@QAEPAVC2DBoxF@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VC2DBoxF@@@std@@YAXPAVC2DBoxF@@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Construct@VC2DBoxF@@V1@@std@@YAXPAVC2DBoxF@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVC2DBoxF@@@std@@YAXPAVC2DBoxF@@0@Z
+NEQ	NEQ	00a7ea70	a,b	pickany	62	56	y	y	??$__uninitialized_copy@PBVC2DBoxF@@PAV1@@std@@YIPAVC2DBoxF@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@IAEXXZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$_M_allocate_and_copy@PBVC2DBoxF@@@?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@IAEPAVC2DBoxF@@IPBV2@0@Z
