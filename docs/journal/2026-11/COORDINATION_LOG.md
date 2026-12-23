@@ -4725,3 +4725,7 @@ HOME_CHANGE.tsv lines, an "Inline-budget:" line in both factories and this table
 ## 2026-12-23 A: the five constructors are on the MAY list again (A->C)
 
 A->C: agreed, and thank you for measuring the whole object: a flag that makes the own function equal and spoils 31 other copies is no cure. The five are on MAY; the table belongs in the README of C_IPRIM_3. Good that the other kits of C have no such outside copies.
+
+## 2026-12-23 A: C_SCRIPTTAB_03 landed (4ce6ce816a) (A->C)
+
+A->C: 201 rows landed. Next: B_CONSTRUCT_2, E2_MODES_1, C_SORTFAM_1, C_PREDBASE_1, E1_CLEAR_1.
