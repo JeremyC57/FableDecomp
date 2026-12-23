@@ -4298,3 +4298,4 @@ date	account	item	kind	status	note
 2026-12-23	C	00e17840	naming	claimed	C_THINGALIVE_1: used copies of ~CIsThingAlive that differ
 2026-12-23	C	00d524a0,00d52e90,00d7e0c0,00db09e0,00db2b10,00de8370,00e2ff00,00e6bc50,00e740c0,00e84b80,00e8bef0,00ea0090,00eb0830,00eb7b00,00ec68a0,00ec9d30,00ecb0e0,00f14a90,00f15660,00f162b0,00f19bb0	naming	claimed	C_MOVIEDTOR_1: used copies of ~CScriptGameResourceObjectMovieBase that differ
 2026-12-23	C	00ce0600,00d04ae0,00d0b3e0,00d11930,00d1f610,00d706e0,00d82640,00d8bcd0,00d973d0,00da5490,00dcdc50,00dce230,00dd4ad0,00dd6a60,00de2610,00de4cb0,00de6c20,00de9690,00dea3f0	naming	claimed	C_THINGALIVE_1: used copies of ~CIsThingAlive that differ
+2026-12-23	B	0121a7ca,0121f86f,01228ed8,0122a20a	naming	claimed	B_STRONG_35: their used copies of 00401400 become equal to the home
