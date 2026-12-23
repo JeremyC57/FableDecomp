@@ -1,0 +1,6 @@
+# leaf ?CloseInGameMenuViaGameEvent@CTCInGameMenu@@QAEXXZ  source_a=yes  
+NEQ	NEQ	004159b0	b	pickany	30	27	n	n	??0CGameEvent@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetPlayerNumber@CThing@@QBEKXZ
+EQ	EQ	0043dbd0	a,b	pickany	21	21	y	y	??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z

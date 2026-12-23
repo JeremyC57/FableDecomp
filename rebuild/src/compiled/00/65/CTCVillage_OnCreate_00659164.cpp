@@ -1,5 +1,5 @@
 // CTCVillage::OnCreate() -- takes the village def from the thing's def, copies its default stance to the hero, clears the guard respawn and curfew state, schedules the next guard respawn from the hero's renown ratio when the hero is alive, sets the light state from the time of day and resets the crier
-// Leaf: ?OnCreate@CTCVillage
+// Leaf: ?OnCreate@CTCVillage@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad24[0x20] removed re-padded by-value maps +8.
 // Naming wave 18: the interface-presence stand-in CBitset is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
@@ -100,6 +100,7 @@ public:
     unsigned short DefIndex;                    // +0x8c
     unsigned char  _pad8e[3];
     unsigned char  Flags91;                     // +0x91 bit 0: dead
+    bool IsDead() const { return (Flags91 & 1) != 0; }
     bool HasTC(long type) const { return m_present.test(type); }
     FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
     {
@@ -110,16 +111,12 @@ public:
     }
 };
 class CThingPlayerCreature : public CThing { };
-// Stand-in body for IS_THING_ALIVE<CThingPlayerCreature*> 0x0043DBD0 (`__fastcall`, defined in another TU; retail's link-time
-// knowledge that it only reads its argument lets the hero stay in edi across the call).
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)
-{
-    if (thing == 0)
-        return false;
-    return (thing->Flags91 & 1) == 0;
-}
-#pragma auto_inline(on)
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER   // 0x0043DBD0, called with a visible body (VC7.1 then knows the reference is not kept)
+#include "engine/ThingAlive.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 
 struct CTCRenownRatio {                         // the interface-0x14 component
 };

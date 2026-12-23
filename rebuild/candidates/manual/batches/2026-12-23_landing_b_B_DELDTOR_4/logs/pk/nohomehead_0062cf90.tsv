@@ -1,0 +1,17 @@
+??$GetTC@VCTCBerserk@@@CThing@@QBE_NPAPBVCTCBerserk@@@Z
+??$GetTC@VCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+??$GetTC@VCTCCombat@@@CThing@@QAE_NPAPAVCTCCombat@@@Z
+??$GetTC@VCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z
+??0reference@?$bitset@$0BBC@@std@@QAE@AAV12@I@Z
+??1CCreatureAction_StartBlocking@@UAE@XZ
+??1reference@?$bitset@$0BBC@@std@@QAE@XZ
+??A?$bitset@$0BBC@@std@@QAE?AUreference@01@I@Z
+??Breference@?$bitset@$0BBC@@std@@QBE_NXZ
+?_M_getword@?$_Base_bitset@$08@std@@QAEAAKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

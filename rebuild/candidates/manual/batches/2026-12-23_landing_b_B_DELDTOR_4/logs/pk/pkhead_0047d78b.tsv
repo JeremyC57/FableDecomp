@@ -1,0 +1,20 @@
+# leaf ?CloseInGameMenu@CTCInGameMenu@@QAEXXZ  source_a=yes  
+EQ	EQ	0047cfc2	b,c	pickany	17	17	n	n	?GetSoundVolume@CUserProfileManager@@QBEMXZ
+EQ	EQ	0047cfd3	b,c	pickany	17	17	n	n	?GetDialogueVolume@CUserProfileManager@@QBEMXZ
+NEQ	NEQ	004159b0	b	pickany	30	27	n	n	??0CGameEvent@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?AddLong@CGameEvent@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetPlayerNumber@CThing@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?ReleaseTemporary@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??1CIconsDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCIconsDefPointer@@QBEPAUCUIIconsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CComponentVector@@QAEPAPAVCComponent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CComponentVector@@QAEPAPAVCComponent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CComponentVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACComponentVector@@QAEAAPAVCComponent@NUISystem@@K@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?clear@CComponentVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NEQ	NEQ	0043dbd0	a,b	pickany	22	21	y	y	??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
