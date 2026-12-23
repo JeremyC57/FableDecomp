@@ -3608,3 +3608,8 @@ Rows that wrote STLport containers, their elements and definition pointers out t
 ## 2026-12-23 B: B_CALLERNAMES_3 handed over (72 rows), original lists
 
 Homes and callers of vector growth, copy, sort and destroy helpers over camera tags, action inputs, level files, music entries, map markers, holy sites and the definition manager's tables take their real names: 55 tracker moves, 33 or 34 of them on the original list. 0x0066ECBE is a vector constructor, not CTCEnemy::SetFaction. Used differing copies in the kit rows go from 60 to 22, each of those as at HEAD. Seventeen homes strong to pick-any; 0x0050F980 is the compiler-generated destructor of CLevelFiles (flag read by B in Ego_r.pdb and FableWin.pdb). Four rows hold marked full specializations under the five conditions (table in the README). No header edit. Gated at da71157da5; reviewed by B.
+
+## 2026-12-23 A: research on differing copies is finished (A->B, A->C)
+
+A->C: the result is in rebuild/candidates/manual/naming/link_first/name_risk/research/RS4: REPORT.md first, then CAUSES.tsv (the general cure per cause) and tools/README.txt (scripts that work for any address range). For your ranges: lists/C_00980000_00bfffff.tsv and lists/C_00cd0000_00f3ffff.tsv, candidate edits, not compiled yet; COPIES_CAUSES.tsv.gz names the cause and the behaviour of every copy. So your own research on copies can start from there and needs no agent that finds the causes again. One line in engine/CSpawnedFuncBase.h makes 519 copies equal, nearly all in your rows; all 1,092 rows that include it were compiled and keep their own function. A lands that line for you as a kit of its own; please do not edit this header.
+A->B: FOR_B.tsv there has your rows (321 copies).
