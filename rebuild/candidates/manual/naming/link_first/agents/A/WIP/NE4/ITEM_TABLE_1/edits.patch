@@ -1,0 +1,2136 @@
+diff --git a/rebuild/include/libpk/CItem.h b/rebuild/include/libpk/CItem.h
+index f12648071a..a9f6b3c5a7 100644
+--- a/rebuild/include/libpk/CItem.h
++++ b/rebuild/include/libpk/CItem.h
+@@ -26,6 +26,50 @@
+ #include "engine/CString.h"
+ #endif
+ 
++#ifdef FABLE_RETAIL_CITEM_TABLES
++// Link-first opt-in (kit NE3_ITEM_TABLE_1): the whole interface of the item tables with retail's pure slots, and the one-entry table. Descriptive (libpk has no
++// PDB or RTTI). Without the macro this header reads as before.
++class CString;
++struct CTableEntry;
++#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
++struct CItemEmitVftable;                            // scaffolding, not retail: the type of the constructors that only make a unit emit a class table
++#endif
++class CItemTable {                                  // vtable 0x012B3444, 12 slots
++public:
++    virtual unsigned long GetType() = 0;                                         // slot 0
++    virtual long GetMaxRowCount();                                               // slot 1: 0x00C1EDC0 (best guess, see the row)
++    virtual long GetMaxColumnCount();                                            // slot 2: 0x00C1EDD0 (best guess, see the row)
++    virtual long Insert(unsigned long row, CTableEntry* entry) = 0;              // slot 3
++    virtual unsigned long GetColumnCount(unsigned long row) = 0;                 // slot 4
++    virtual unsigned long GetRowCount() = 0;                                     // slot 5
++    virtual CTableEntry* GetAt(unsigned long row, unsigned long column) = 0;     // slot 6
++    virtual CTableEntry* GetByIndex(unsigned long index) = 0;                    // slot 7
++    virtual void Remove(unsigned long row, unsigned long column) = 0;            // slot 8
++    virtual void Validate();                                                     // slot 9: 0x00C348F0
++    virtual long Find(long key, unsigned long* pRow, unsigned long* pColumn);    // slot 10: 0x00C34930
++    virtual ~CItemTable() { }                                                    // slot 11: 0x00C1EDE0; the destructor alone 0x00C1EDB0
++};
++
++class CSingleItemTable : public CItemTable {        // vtable 0x012B504C, 8 bytes: a table with room for one entry
++public:
++    CSingleItemTable();                                                          // 0x00C35170
++#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
++    CSingleItemTable(CItemEmitVftable*) { }                                      // scaffolding, not retail
++#endif
++    virtual unsigned long GetType();                                             // slot 0: 0x00C35180
++    virtual long Insert(unsigned long row, CTableEntry* entry);                  // slot 3: 0x00C350F0
++    virtual unsigned long GetColumnCount(unsigned long row);                     // slot 4: 0x00C35120
++    virtual unsigned long GetRowCount();                                         // slot 5: 0x00C35130
++    virtual CTableEntry* GetAt(unsigned long row, unsigned long column);         // slot 6: 0x00C35140
++    virtual CTableEntry* GetByIndex(unsigned long index);                        // slot 7: 0x00C35150
++    virtual void Remove(unsigned long row, unsigned long column);                // slot 8: 0x00C35160
++    virtual ~CSingleItemTable();                                                 // slot 11: 0x00C35190 calls 0x00C1F540; the item destructors expand it
++    CTableEntry* m_pEntry;                                                       // +0x04
++};
++#ifdef FABLE_RETAIL_CSINGLEITEMTABLE_DTOR_BODY
++inline CSingleItemTable::~CSingleItemTable() { }    // 0x00C1F540
++#endif
++#else
+ class CItemTable {                                  // the table interface (vtable 0x012B3444)
+ public:
+     virtual unsigned long GetType() = 0;            // slot 0
+@@ -42,9 +86,23 @@ public:
+     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+     virtual void Validate();                        // slot 9 (+0x24): 0x00C348F0
+ };
++#endif
+ 
+ struct CItemDispatcher;
+ 
++#ifdef FABLE_RETAIL_CITEM_TABLES
++struct CItem {                                      // vtable 0x012B3420, 9 slots; every slot but 2 and 8 is pure in retail
++    virtual void* GetKey() = 0;                     // slots 0 and 1: each class answers the address of its key (+4) twice; read as the usual pair of
++    virtual const void* GetKey() const = 0;         //   overloads (best guess); VC7.1 puts the one declared last first
++    virtual const CString& GetName();               // slot 2: 0x00C1EC60, the empty string; the named items answer the string they keep at +0x10
++    virtual void Validate() = 0;                    // slot 3
++    virtual unsigned long GetKeyType() = 0;         // slot 4
++    virtual CItemTable* GetTable() = 0;             // slot 5
++    virtual void Attach(CItemDispatcher* dispatcher) = 0;   // slot 6
++    virtual void Detach(CItemDispatcher* dispatcher) = 0;   // slot 7
++    virtual ~CItem() { }                            // slot 8: 0x00C1ED90; the destructor alone 0x00C1ED80
++};
++#else
+ struct CItem {                                      // the item root (empty inline destructor; its vtable store is dead)
+     virtual void* v00();                            // slot 0
+     virtual void* v01();                            // slot 1
+@@ -56,6 +114,7 @@ struct CItem {                                      // the item root (empty inli
+     virtual void Detach(CItemDispatcher* dispatcher);   // slot 7 (+0x1c)
+     virtual ~CItem() { }                            // slot 8
+ };
++#endif
+ 
+ class CItemNameIndex : public PKCTRList<CItem> {   // the dispatcher's name-hash index (+0x10), a 16-byte concrete list
+ public:
+@@ -83,11 +142,30 @@ struct CItemDispatcher : public PKCTRList<CItem> { // the id-keyed item list (+0
+     CItemNameIndex m_names;                         // +0x10 ... and the name-hash index
+ };
+ 
++#ifdef FABLE_RETAIL_CITEM_TABLES
++struct CKeyedItem : public CItem {                  // vtable 0x012B3498, 0x10 bytes
++    CKeyedItem(long key);                           // 0x00C1F720
++#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
++    CKeyedItem(CItemEmitVftable*) { }               // scaffolding, not retail
++#endif
++    virtual void* GetKey();                         // slot 1: 0x00C1F780
++    virtual const void* GetKey() const;             // slot 0: 0x00C1F770
++    virtual void Validate();                        // slot 3
++    virtual unsigned long GetKeyType();             // slot 4: 0x00C1F7A0
++    virtual CItemTable* GetTable();                 // slot 5: 0x00C1F790
++    virtual void Attach(CItemDispatcher* dispatcher);// slot 6
++    virtual void Detach(CItemDispatcher* dispatcher);// slot 7
++    virtual ~CKeyedItem();                          // slot 8: 0x00C1FED0 calls 0x00C1FEF0
++    long m_key;                                     // +0x04
++    CSingleItemTable m_table;                       // +0x08
++};
++#else
+ struct CKeyedItem : public CItem {            // vtable 0x012B3498 (key 1)
+     virtual void Validate();                        // slot 3
+     virtual void Attach(CItemDispatcher* dispatcher);   // slot 6
+     virtual void Detach(CItemDispatcher* dispatcher);   // slot 7
+ };
++#endif
+ 
+ struct CVtable_012b34bc : public CItem {      // vtable 0x012B34BC (key 1)
+     virtual void Validate();                        // slot 3
+@@ -107,6 +185,24 @@ struct CVtable_012b3504 : public CItem {      // vtable 0x012B3504 (key 1)
+     virtual void Detach(CItemDispatcher* dispatcher);   // slot 7
+ };
+ 
++#ifdef FABLE_RETAIL_CITEM_TABLES
++struct CHashedItem : public CItem {                 // vtable 0x012B3474, 0x10 bytes
++    CHashedItem(unsigned long hash);                // 0x00C1F640
++#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
++    CHashedItem(CItemEmitVftable*) { }              // scaffolding, not retail
++#endif
++    virtual void* GetKey();                         // slot 1: 0x00C1F6A0
++    virtual const void* GetKey() const;             // slot 0: 0x00C1F690
++    virtual void Validate();                        // slot 3
++    virtual unsigned long GetKeyType();             // slot 4: 0x00C1F6C0
++    virtual CItemTable* GetTable();                 // slot 5: 0x00C1F6B0
++    virtual void Attach(CItemDispatcher* dispatcher);// slot 6
++    virtual void Detach(CItemDispatcher* dispatcher);// slot 7
++    virtual ~CHashedItem();                         // slot 8: 0x00C1FEB0 calls 0x00C1FEA0
++    unsigned long m_hash;                           // +0x04
++    CSingleItemTable m_table;                       // +0x08
++};
++#else
+ struct CHashedItem : public CItem {           // vtable 0x012B3474 (key 2)
+ #if defined(FABLE_RETAIL_CHASHEDITEM_CTOR) || defined(FABLE_RETAIL_CNAMEDITEM_CTOR)
+     // NF65 overlay opt-in (row 0x00C1EEE0 CEventTriggerRef::CEventTriggerRef): the hash-keyed item's constructor (the landed self row's
+@@ -120,6 +216,7 @@ struct CHashedItem : public CItem {           // vtable 0x012B3474 (key 2)
+     virtual void Attach(CItemDispatcher* dispatcher);   // slot 6
+     virtual void Detach(CItemDispatcher* dispatcher);   // slot 7
+ };
++#endif
+ 
+ struct CPointerBase_00c1fcc0 : public CItem { // vtable 0x012B3528 (key 2)
+     virtual void Validate();                        // slot 3
+diff --git a/rebuild/src/compiled/00/c1/CBase_CBase_00c1ed80.cpp b/rebuild/src/compiled/00/c1/CBase_CBase_00c1ed80.cpp
+index 0193c2d991..4a499ea217 100644
+--- a/rebuild/src/compiled/00/c1/CBase_CBase_00c1ed80.cpp
++++ b/rebuild/src/compiled/00/c1/CBase_CBase_00c1ed80.cpp
+@@ -1,9 +1,17 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CItem::~CItem() -- the empty destructor of the item root
++// Leaf: ??1CItem@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1ED80, 7 bytes. Only unwind funclets of the item classes jump to it; the item destructors expand it.
++// Shape: the body is the inline one of libpk/CItem.h. Home: rule 3, shape (b): a pick-any COMDAT.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++#pragma inline_depth(0)
++namespace {
++// Fidelity: scaffolding, not retail: calls the class's inline destructor, so that this file emits it as a pick-any copy, as every other unit does.
++void DestroyCItem(CItem* object)
++{
++    object->CItem::~CItem();
++}
++}
++#pragma inline_depth()
+diff --git a/rebuild/src/compiled/00/c1/CBase_CBase_00c1edb0.cpp b/rebuild/src/compiled/00/c1/CBase_CBase_00c1edb0.cpp
+index 0193c2d991..6f3f707ba0 100644
+--- a/rebuild/src/compiled/00/c1/CBase_CBase_00c1edb0.cpp
++++ b/rebuild/src/compiled/00/c1/CBase_CBase_00c1edb0.cpp
+@@ -1,9 +1,17 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CItemTable::~CItemTable() -- the empty destructor of the table interface
++// Leaf: ??1CItemTable@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1EDB0, 7 bytes. Only unwind funclets of the table classes jump to it; the table destructors expand it.
++// Shape: the body is the inline one of libpk/CItem.h. Home: rule 3, shape (b): a pick-any COMDAT.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++#pragma inline_depth(0)
++namespace {
++// Fidelity: scaffolding, not retail: calls the class's inline destructor, so that this file emits it as a pick-any copy, as every other unit does.
++void DestroyCItemTable(CItemTable* object)
++{
++    object->CItemTable::~CItemTable();
++}
++}
++#pragma inline_depth()
+diff --git a/rebuild/src/compiled/00/c1/CBase_CBase_00c1f540.cpp b/rebuild/src/compiled/00/c1/CBase_CBase_00c1f540.cpp
+index 0193c2d991..83bf382fa5 100644
+--- a/rebuild/src/compiled/00/c1/CBase_CBase_00c1f540.cpp
++++ b/rebuild/src/compiled/00/c1/CBase_CBase_00c1f540.cpp
+@@ -1,9 +1,19 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CSingleItemTable::~CSingleItemTable() -- the empty destructor of the one-entry table
++// Leaf: ??1CSingleItemTable@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1F540, 7 bytes. Called by the deleting destructor 0x00C35190.
++// Shape: the class's own table store is dead, the one of CItemTable (0x012B3444) stays. 0x00C1FEA0 and 0x00C1FEF0 expand the same body for their member.
++// Home: rule 3, shape (b): a pick-any COMDAT.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#define FABLE_RETAIL_CSINGLEITEMTABLE_DTOR_BODY
++#include "libpk/CItem.h"
++
++#pragma inline_depth(0)
++namespace {
++// Fidelity: scaffolding, not retail: calls the class's inline destructor, so that this file emits it as a pick-any copy, as every other unit does.
++void DestroyCSingleItemTable(CSingleItemTable* object)
++{
++    object->CSingleItemTable::~CSingleItemTable();
++}
++}
++#pragma inline_depth()
+diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1feb0.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1feb0.cpp
+index 9ab24ce79c..aded5d509e 100644
+--- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1feb0.cpp
++++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1feb0.cpp
+@@ -1,15 +1,17 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
++// CHashedItem::`scalar deleting destructor'(unsigned int flags) -- the destructor, then free the object when bit 0 is set
++// Leaf: ??_GCHashedItem@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1FEB0, 30 bytes. Slot 8 of table 0x012B3474.
++// Shape: the unit does not see the body of the destructor and calls 0x00C1FEA0.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c1fea0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++namespace {
++// Fidelity: scaffolding, not retail: constructs an object through the header's scaffolding constructor, so that the unit emits the class table and with it the
++// deleting destructor. Never called.
++CHashedItem* EmitCHashedItem()
+ {
+-    CLandscapeBackgroundPatch_dtor_00c1fea0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++    return new CHashedItem(static_cast<CItemEmitVftable*>(0));
++}
++}
+diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1fed0.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1fed0.cpp
+index 23db75c797..1a78ae2dcd 100644
+--- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1fed0.cpp
++++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1fed0.cpp
+@@ -1,15 +1,17 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
++// CKeyedItem::`scalar deleting destructor'(unsigned int flags) -- the destructor, then free the object when bit 0 is set
++// Leaf: ??_GCKeyedItem@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1FED0, 30 bytes. Slot 8 of table 0x012B3498.
++// Shape: the unit does not see the body of the destructor and calls 0x00C1FEF0.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c1fef0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++namespace {
++// Fidelity: scaffolding, not retail: constructs an object through the header's scaffolding constructor, so that the unit emits the class table and with it the
++// deleting destructor. Never called.
++CKeyedItem* EmitCKeyedItem()
+ {
+-    CLandscapeBackgroundPatch_dtor_00c1fef0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++    return new CKeyedItem(static_cast<CItemEmitVftable*>(0));
++}
++}
+diff --git a/rebuild/src/compiled/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fea0.cpp b/rebuild/src/compiled/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fea0.cpp
+index ed231f2b90..fae2a9ea07 100644
+--- a/rebuild/src/compiled/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fea0.cpp
++++ b/rebuild/src/compiled/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fea0.cpp
+@@ -1,3 +1,12 @@
+-struct C00c1fea0 { unsigned long f0; char pad1[0x4]; unsigned long f8; void M(); };
+-// Leaf: ?M@C00c1fea0@@QAEXXZ
+-void C00c1fea0::M(){ this->f8 = 19608644u; this->f0 = 19608608u; }
+\ No newline at end of file
++// CHashedItem::~CHashedItem() -- the empty destructor of the hash-keyed item: its table member, then the item root
++// Leaf: ??1CHashedItem@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1FEA0, 14 bytes. Called by the deleting destructor 0x00C1FEB0 (slot 8 of table 0x012B3474).
++// Shape: both stores are expanded empty destructors: ~CSingleItemTable of the member at +8 leaves the table 0x012B3444 of CItemTable, ~CItem leaves 0x012B3420.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#define FABLE_RETAIL_CSINGLEITEMTABLE_DTOR_BODY
++#include "libpk/CItem.h"
++
++CHashedItem::~CHashedItem()
++{
++}
+diff --git a/rebuild/src/compiled/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fef0.cpp b/rebuild/src/compiled/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fef0.cpp
+index a627b48ac0..5dfe3adca0 100644
+--- a/rebuild/src/compiled/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fef0.cpp
++++ b/rebuild/src/compiled/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fef0.cpp
+@@ -1,3 +1,12 @@
+-struct C00c1fef0 { unsigned long f0; char pad1[0x4]; unsigned long f8; void M(); };
+-// Leaf: ?M@C00c1fef0@@QAEXXZ
+-void C00c1fef0::M(){ this->f8 = 19608644u; this->f0 = 19608608u; }
+\ No newline at end of file
++// CKeyedItem::~CKeyedItem() -- the empty destructor of the id-keyed item: its table member, then the item root
++// Leaf: ??1CKeyedItem@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1FEF0, 14 bytes. Called by the deleting destructor 0x00C1FED0 (slot 8 of table 0x012B3498).
++// Shape: both stores are expanded empty destructors: ~CSingleItemTable of the member at +8 leaves the table 0x012B3444 of CItemTable, ~CItem leaves 0x012B3420.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#define FABLE_RETAIL_CSINGLEITEMTABLE_DTOR_BODY
++#include "libpk/CItem.h"
++
++CKeyedItem::~CKeyedItem()
++{
++}
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b3420_ScalarDeletingDestructor_00c1ed90.cpp b/rebuild/src/compiled/00/c1/CVtable012b3420_ScalarDeletingDestructor_00c1ed90.cpp
+index 38f779e45f..1bbb608090 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b3420_ScalarDeletingDestructor_00c1ed90.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b3420_ScalarDeletingDestructor_00c1ed90.cpp
+@@ -1,26 +1,17 @@
+-// Leaf: ??_GCVtable_012b3420@@UAEPAXI@Z
+-// CVtable_012b3420::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1ED90, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CVtable_012b3420::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CVtable_012b3420() {}`: it
+-// restores the class's vtable (0x012B3420, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
+-// byte-identical copies exist; this file is the copy at this address.
+-struct CVtable_012b3420 {
+-    virtual ~CVtable_012b3420() { }
+-};
++// CItem::`scalar deleting destructor'(unsigned int flags) -- the destructor, then free the object when bit 0 is set
++// Leaf: ??_GCItem@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1ED90, 31 bytes. Slot 8 of table 0x012B3420.
++// Shape: the compiler writes it with the class table; the empty inline destructor is expanded.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++#pragma inline_depth(0)
+ namespace {
+-void* MakeOne()
++// Fidelity: scaffolding, not retail: calls the class's inline destructor, so that this file emits it as a pick-any copy, as every other unit does.
++void DestroyCItem(CItem* object)
+ {
+-    return new CVtable_012b3420;
++    object->CItem::~CItem();
+ }
+-}
+\ No newline at end of file
++}
++#pragma inline_depth()
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b3444_ScalarDeletingDestructor_00c1ede0.cpp b/rebuild/src/compiled/00/c1/CVtable012b3444_ScalarDeletingDestructor_00c1ede0.cpp
+index f09580381c..8a65b4d247 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b3444_ScalarDeletingDestructor_00c1ede0.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b3444_ScalarDeletingDestructor_00c1ede0.cpp
+@@ -1,26 +1,17 @@
+-// Leaf: ??_GCVtable_012b3444@@UAEPAXI@Z
+-// CVtable_012b3444::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1EDE0, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CVtable_012b3444::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CVtable_012b3444() {}`: it
+-// restores the class's vtable (0x012B3444, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
+-// byte-identical copies exist; this file is the copy at this address.
+-struct CVtable_012b3444 {
+-    virtual ~CVtable_012b3444() { }
+-};
++// CItemTable::`scalar deleting destructor'(unsigned int flags) -- the destructor, then free the object when bit 0 is set
++// Leaf: ??_GCItemTable@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1EDE0, 31 bytes. Slot 11 of table 0x012B3444.
++// Shape: the compiler writes it with the class table; the empty inline destructor is expanded.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++#pragma inline_depth(0)
+ namespace {
+-void* MakeOne()
++// Fidelity: scaffolding, not retail: calls the class's inline destructor, so that this file emits it as a pick-any copy, as every other unit does.
++void DestroyCItemTable(CItemTable* object)
+ {
+-    return new CVtable_012b3444;
++    object->CItemTable::~CItemTable();
+ }
+-}
+\ No newline at end of file
++}
++#pragma inline_depth()
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1ec60_00c1ec60.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1ec60_00c1ec60.cpp
+index d0b4d813a2..8c794d9e57 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c1ec60_00c1ec60.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1ec60_00c1ec60.cpp
+@@ -1,14 +1,14 @@
+-// Address-return member: returns the address of the static libpk CString at 0x0143BB3C, the empty string the dynamic initializer 0x01224B60
+-//   builds and the atexit thunk 0x0122AE00 destroys (descriptive name g_EmptyCString, registered by this unit; it was the address
+-//   placeholder g_CString_0143bb3c). The function is the shared slot of nine libpk vftables 0x012B3428..0x012B3578.
+-// __fastcall this=ecx. wfb1 (2026-12-01): the address is the object's symbol, not a typed-in number.
+-// Leaf: ?ReturnConstant_00c1ec60@T@@QAEHXZ
+-// Name: ReturnConstant_00c1ec60 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ReturnConstant) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-class CString;
+-extern CString g_EmptyCString;                            // 0x0143BB3C
+-struct T { int ReturnConstant_00c1ec60(); };
+-int T::ReturnConstant_00c1ec60() { return (int)&g_EmptyCString; }
++// CItem::GetName() -- the name of an item without one: the empty string
++// Leaf: ?GetName@CItem@@UAEABVCString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1EC60, 6 bytes. Slot 2 of the item tables 0x012B3420 to 0x012B3570.
++// The named items (tables 0x012B3594 to 0x012B3600) answer the string they keep at +0x10 there. g_EmptyCString 0x0143BB3C is built by the initializer 0x01224B60.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++extern CString g_EmptyCString;
++
++const CString& CItem::GetName()
++{
++    return g_EmptyCString;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1edc0_00c1edc0.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1edc0_00c1edc0.cpp
+index 0353565120..0cfad846c9 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c1edc0_00c1edc0.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1edc0_00c1edc0.cpp
+@@ -1,9 +1,12 @@
+-// Leaf: ?GetIntMember_00c1edc0@T@@QAEHXZ
+-// Name: GetIntMember_00c1edc0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns -1. __fastcall this=ecx.
+-struct T { int GetIntMember_00c1edc0(); };
+-int T::GetIntMember_00c1edc0() { return -1; }
+\ No newline at end of file
++// CItemTable::GetMaxRowCount() -- returns -1
++// Leaf: ?GetMaxRowCount@CItemTable@@UAEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1EDC0, 4 bytes. Slot 1 of all item tables.
++// The name is a guess from the neighbouring slots GetRowCount and GetColumnCount: the body returns -1, no override and no caller was found.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++long CItemTable::GetMaxRowCount()
++{
++    return -1;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1edd0_00c1edd0.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1edd0_00c1edd0.cpp
+index e446671c20..61ee8b42b3 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c1edd0_00c1edd0.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1edd0_00c1edd0.cpp
+@@ -1,9 +1,12 @@
+-// Leaf: ?GetIntMember_00c1edd0@T@@QAEHXZ
+-// Name: GetIntMember_00c1edd0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns -1. __fastcall this=ecx.
+-struct T { int GetIntMember_00c1edd0(); };
+-int T::GetIntMember_00c1edd0() { return -1; }
+\ No newline at end of file
++// CItemTable::GetMaxColumnCount() -- returns -1
++// Leaf: ?GetMaxColumnCount@CItemTable@@UAEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1EDD0, 4 bytes. Slot 2 of all item tables.
++// The name is a guess from the neighbouring slots GetRowCount and GetColumnCount: the body returns -1, no override and no caller was found.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++long CItemTable::GetMaxColumnCount()
++{
++    return -1;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1f690_00c1f690.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1f690_00c1f690.cpp
+index 404ff47c39..7afccce240 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c1f690_00c1f690.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1f690_00c1f690.cpp
+@@ -1,16 +1,12 @@
+-// Leaf: ?GetMemberAddress_00c1f690@T@@QAEPAUSub@@XZ
+-// Name: GetMemberAddress_00c1f690 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetMemberAddress) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Address-of-member accessor (`lea`) at this+0x4. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Sub { int dummy; };
+-struct T {
+-    char pad[0x4];
+-    Sub field;
+-    Sub* GetMemberAddress_00c1f690();
+-};
+-#pragma pack(pop)
+-Sub* T::GetMemberAddress_00c1f690() { return &this->field; }
+\ No newline at end of file
++// CHashedItem::GetKey() const -- the address of the key
++// Leaf: ?GetKey@CHashedItem@@UBEPBXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1F690, 4 bytes. Slot 0 of table 0x012B3474.
++// Slots 0 and 1 have the same body; read as the const and the plain overload (best guess).
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++const void* CHashedItem::GetKey() const
++{
++    return &m_hash;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1f6a0_00c1f6a0.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1f6a0_00c1f6a0.cpp
+index 359ab2ad2f..14c8d3bb31 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c1f6a0_00c1f6a0.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1f6a0_00c1f6a0.cpp
+@@ -1,16 +1,12 @@
+-// Leaf: ?GetMemberAddress_00c1f6a0@T@@QAEPAUSub@@XZ
+-// Name: GetMemberAddress_00c1f6a0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetMemberAddress) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Address-of-member accessor (`lea`) at this+0x4. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Sub { int dummy; };
+-struct T {
+-    char pad[0x4];
+-    Sub field;
+-    Sub* GetMemberAddress_00c1f6a0();
+-};
+-#pragma pack(pop)
+-Sub* T::GetMemberAddress_00c1f6a0() { return &this->field; }
+\ No newline at end of file
++// CHashedItem::GetKey() -- the address of the key
++// Leaf: ?GetKey@CHashedItem@@UAEPAXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1F6A0, 4 bytes. Slot 1 of table 0x012B3474.
++// Slots 0 and 1 have the same body; read as the const and the plain overload (best guess).
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++void* CHashedItem::GetKey()
++{
++    return &m_hash;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1f6b0_00c1f6b0.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1f6b0_00c1f6b0.cpp
+index 5a47eba8be..4056daca54 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c1f6b0_00c1f6b0.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1f6b0_00c1f6b0.cpp
+@@ -1,16 +1,11 @@
+-// Leaf: ?GetMemberAddress_00c1f6b0@T@@QAEPAUSub@@XZ
+-// Name: GetMemberAddress_00c1f6b0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetMemberAddress) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Address-of-member accessor (`lea`) at this+0x8. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Sub { int dummy; };
+-struct T {
+-    char pad[0x8];
+-    Sub field;
+-    Sub* GetMemberAddress_00c1f6b0();
+-};
+-#pragma pack(pop)
+-Sub* T::GetMemberAddress_00c1f6b0() { return &this->field; }
+\ No newline at end of file
++// CHashedItem::GetTable() -- the table of the item
++// Leaf: ?GetTable@CHashedItem@@UAEPAVCItemTable@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1F6B0, 4 bytes. Slot 5 of table 0x012B3474.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++CItemTable* CHashedItem::GetTable()
++{
++    return &m_table;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1f6c0_00c1f6c0.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1f6c0_00c1f6c0.cpp
+index e140dd1ace..12c5b13927 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c1f6c0_00c1f6c0.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1f6c0_00c1f6c0.cpp
+@@ -1,9 +1,11 @@
+-// Leaf: ?GetIntMember_00c1f6c0@T@@QAEHXZ
+-// Name: GetIntMember_00c1f6c0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns 0x2. __fastcall this=ecx.
+-struct T { int GetIntMember_00c1f6c0(); };
+-int T::GetIntMember_00c1f6c0() { return 0x2; }
+\ No newline at end of file
++// CHashedItem::GetKeyType() -- the kind of key: 2, a name hash
++// Leaf: ?GetKeyType@CHashedItem@@UAEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1F6C0, 6 bytes. Slot 4 of table 0x012B3474.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++unsigned long CHashedItem::GetKeyType()
++{
++    return 2;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1f770_00c1f770.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1f770_00c1f770.cpp
+index b23006c42b..e91679ec73 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c1f770_00c1f770.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1f770_00c1f770.cpp
+@@ -1,16 +1,12 @@
+-// Leaf: ?GetMemberAddress_00c1f770@T@@QAEPAUSub@@XZ
+-// Name: GetMemberAddress_00c1f770 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetMemberAddress) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Address-of-member accessor (`lea`) at this+0x4. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Sub { int dummy; };
+-struct T {
+-    char pad[0x4];
+-    Sub field;
+-    Sub* GetMemberAddress_00c1f770();
+-};
+-#pragma pack(pop)
+-Sub* T::GetMemberAddress_00c1f770() { return &this->field; }
+\ No newline at end of file
++// CKeyedItem::GetKey() const -- the address of the key
++// Leaf: ?GetKey@CKeyedItem@@UBEPBXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1F770, 4 bytes. Slot 0 of table 0x012B3498.
++// Slots 0 and 1 have the same body; read as the const and the plain overload (best guess).
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++const void* CKeyedItem::GetKey() const
++{
++    return &m_key;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1f780_00c1f780.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1f780_00c1f780.cpp
+index acd493527d..8e9bdf8d8b 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c1f780_00c1f780.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1f780_00c1f780.cpp
+@@ -1,16 +1,12 @@
+-// Leaf: ?GetMemberAddress_00c1f780@T@@QAEPAUSub@@XZ
+-// Name: GetMemberAddress_00c1f780 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetMemberAddress) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Address-of-member accessor (`lea`) at this+0x4. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Sub { int dummy; };
+-struct T {
+-    char pad[0x4];
+-    Sub field;
+-    Sub* GetMemberAddress_00c1f780();
+-};
+-#pragma pack(pop)
+-Sub* T::GetMemberAddress_00c1f780() { return &this->field; }
+\ No newline at end of file
++// CKeyedItem::GetKey() -- the address of the key
++// Leaf: ?GetKey@CKeyedItem@@UAEPAXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1F780, 4 bytes. Slot 1 of table 0x012B3498.
++// Slots 0 and 1 have the same body; read as the const and the plain overload (best guess).
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++void* CKeyedItem::GetKey()
++{
++    return &m_key;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1f790_00c1f790.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1f790_00c1f790.cpp
+index 3604124eaf..ed5dca5ff1 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c1f790_00c1f790.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1f790_00c1f790.cpp
+@@ -1,16 +1,11 @@
+-// Leaf: ?GetMemberAddress_00c1f790@T@@QAEPAUSub@@XZ
+-// Name: GetMemberAddress_00c1f790 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetMemberAddress) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Address-of-member accessor (`lea`) at this+0x8. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Sub { int dummy; };
+-struct T {
+-    char pad[0x8];
+-    Sub field;
+-    Sub* GetMemberAddress_00c1f790();
+-};
+-#pragma pack(pop)
+-Sub* T::GetMemberAddress_00c1f790() { return &this->field; }
+\ No newline at end of file
++// CKeyedItem::GetTable() -- the table of the item
++// Leaf: ?GetTable@CKeyedItem@@UAEPAVCItemTable@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1F790, 4 bytes. Slot 5 of table 0x012B3498.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++CItemTable* CKeyedItem::GetTable()
++{
++    return &m_table;
++}
+diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1f7a0_00c1f7a0.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1f7a0_00c1f7a0.cpp
+index 0c95ec74fd..5247bbc1fc 100644
+--- a/rebuild/src/compiled/00/c1/gapscan_sub00c1f7a0_00c1f7a0.cpp
++++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1f7a0_00c1f7a0.cpp
+@@ -1,9 +1,11 @@
+-// Leaf: ?GetIntMember_00c1f7a0@T@@QAEHXZ
+-// Name: GetIntMember_00c1f7a0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns 0x1. __fastcall this=ecx.
+-struct T { int GetIntMember_00c1f7a0(); };
+-int T::GetIntMember_00c1f7a0() { return 0x1; }
+\ No newline at end of file
++// CKeyedItem::GetKeyType() -- the kind of key: 1, a long id
++// Leaf: ?GetKeyType@CKeyedItem@@UAEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1F7A0, 6 bytes. Slot 4 of table 0x012B3498.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++unsigned long CKeyedItem::GetKeyType()
++{
++    return 1;
++}
+diff --git a/rebuild/src/compiled/00/c3/CBaseIntelligentPointer_CBaseIntelligentPointer_00c35170.cpp b/rebuild/src/compiled/00/c3/CBaseIntelligentPointer_CBaseIntelligentPointer_00c35170.cpp
+index 40f845dddf..f78cc5aa5d 100644
+--- a/rebuild/src/compiled/00/c3/CBaseIntelligentPointer_CBaseIntelligentPointer_00c35170.cpp
++++ b/rebuild/src/compiled/00/c3/CBaseIntelligentPointer_CBaseIntelligentPointer_00c35170.cpp
+@@ -1,19 +1,12 @@
+-// CBaseIntelligentPointer::CBaseIntelligentPointer() -- sets the vtable (0x012B504C) and nulls the member at +4
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C35170, oracle length 16 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  mov eax, ecx ; mov dword ptr [eax], 0x12b504c ; mov dword ptr [eax + 4], 0 ; ret 
+-// Tiny-body shape `CtorVtableNull`: a polymorphic class with one pointer member, default-constructed
+-// to null (the vtable address is a relocation). The class comes from the manifest label when it is
+-// a plain class name; member names are descriptive.
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    void* m_pItem;                         // +4
+-    CBaseIntelligentPointer();
+-};
++// CSingleItemTable::CSingleItemTable() -- an empty table
++// Leaf: ??0CSingleItemTable@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35170, 16 bytes. Stores class table 0x012B504C and clears the entry at +4.
++// Callers: the item constructors 0x00C1F640, 0x00C1F720 and 0x00C20230 build their member at +8 with it.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
+ 
+-CBaseIntelligentPointer::CBaseIntelligentPointer()
+-    : m_pItem(0)
++CSingleItemTable::CSingleItemTable()
++    : m_pEntry(0)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c35190.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c35190.cpp
+index 39981dd21f..b91caf7994 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c35190.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c35190.cpp
+@@ -1,15 +1,17 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
++// CSingleItemTable::`scalar deleting destructor'(unsigned int flags) -- the destructor, then free the object when bit 0 is set
++// Leaf: ??_GCSingleItemTable@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35190, 30 bytes. Slot 11 of table 0x012B504C.
++// Shape: the unit does not see the body of the destructor and calls 0x00C1F540.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c1f540(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++namespace {
++// Fidelity: scaffolding, not retail: constructs an object through the header's scaffolding constructor, so that the unit emits the class table and with it the
++// deleting destructor. Never called.
++CSingleItemTable* EmitCSingleItemTable()
+ {
+-    CLandscapeBackgroundPatch_dtor_00c1f540(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++    return new CSingleItemTable(static_cast<CItemEmitVftable*>(0));
++}
++}
+diff --git a/rebuild/src/compiled/00/c3/CSingleItemTable012b504c_GetColumnCount_00c35120.cpp b/rebuild/src/compiled/00/c3/CSingleItemTable012b504c_GetColumnCount_00c35120.cpp
+index 63bec34d80..4afa53fb1d 100644
+--- a/rebuild/src/compiled/00/c3/CSingleItemTable012b504c_GetColumnCount_00c35120.cpp
++++ b/rebuild/src/compiled/00/c3/CSingleItemTable012b504c_GetColumnCount_00c35120.cpp
+@@ -1,22 +1,11 @@
+-// CSingleItemTable::GetColumnCount(unsigned long row) -- slot 4 of the one-entry item table: 1 when the entry is set, else 0
++// CSingleItemTable::GetColumnCount(unsigned long row) -- 1 when the entry is set, else 0; the row is not read
+ // Leaf: ?GetColumnCount@CSingleItemTable@@UAEKK@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35120, 13 bytes, thiscall `ret 4` (the row is not read).
+-// Identity: slot 4 (GetColumnCount(row), CItemTable slot layout of the landed Validate 0x00C348F0) of vtable 0x012B504C.
+-//   Descriptive (libpk, no PDB/RTTI).
+-// Shape: `m_pEntry != 0` widened through `xor eax,eax ; test ; setne al`.
+-struct CTableEntry;
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35120, 13 bytes, `ret 4`. Slot 4 of table 0x012B504C.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
+ 
+-class CSingleItemTable {           // vtable 0x012B504C
+-public:
+-    virtual unsigned long GetType();                                         // slot 0
+-    virtual long v01();                                                      // slot 1
+-    virtual long v02();                                                      // slot 2
+-    virtual long Insert(unsigned long row, CTableEntry* entry);              // slot 3
+-    virtual unsigned long GetColumnCount(unsigned long row);                 // slot 4
+-    CTableEntry* m_pEntry;                  // +4
+-};
+-
+-unsigned long CSingleItemTable::GetColumnCount(unsigned long row)
++unsigned long CSingleItemTable::GetColumnCount(unsigned long)
+ {
+     return m_pEntry != 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/CSingleItemTable012b504c_Insert_00c350f0.cpp b/rebuild/src/compiled/00/c3/CSingleItemTable012b504c_Insert_00c350f0.cpp
+index 2dd412ed40..3b54464fb2 100644
+--- a/rebuild/src/compiled/00/c3/CSingleItemTable012b504c_Insert_00c350f0.cpp
++++ b/rebuild/src/compiled/00/c3/CSingleItemTable012b504c_Insert_00c350f0.cpp
+@@ -1,20 +1,9 @@
+-// CSingleItemTable::Insert(unsigned long row, CTableEntry* entry) -- slot 3 of the one-entry item table: only row 0 exists (-2 otherwise), an occupied slot refuses (-1), else the entry is stored (0)
++// CSingleItemTable::Insert(unsigned long row, CTableEntry* entry) -- only row 0 exists (-2 otherwise), an occupied table refuses (-1), else the entry is stored (0)
+ // Leaf: ?Insert@CSingleItemTable@@UAEJKPAUCTableEntry@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C350F0, 41 bytes, thiscall `ret 8`.
+-// Identity: slot 3 (Insert(row, entry), CItemTable slot layout of the landed Validate 0x00C348F0) of vtable 0x012B504C,
+-//   whose constructor 0x00C35170 nulls the single entry pointer at +4 (landed under the propagated label
+-//   CBaseIntelligentPointer::CBaseIntelligentPointer). Descriptive (libpk, no PDB/RTTI).
+-// Shape: `row > 0` on an unsigned row is `test ; jbe`; three exits with their own `ret 8`.
+-struct CTableEntry;
+-
+-class CSingleItemTable {           // vtable 0x012B504C
+-public:
+-    virtual unsigned long GetType();                                         // slot 0
+-    virtual long v01();                                                      // slot 1
+-    virtual long v02();                                                      // slot 2
+-    virtual long Insert(unsigned long row, CTableEntry* entry);              // slot 3
+-    CTableEntry* m_pEntry;                  // +4
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C350F0, 41 bytes, `ret 8`. Slot 3 of table 0x012B504C.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
+ 
+ long CSingleItemTable::Insert(unsigned long row, CTableEntry* entry)
+ {
+@@ -24,4 +13,4 @@ long CSingleItemTable::Insert(unsigned long row, CTableEntry* entry)
+         return -1;
+     m_pEntry = entry;
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c35130_00c35130.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c35130_00c35130.cpp
+index e79f2f1c5a..e203937c35 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c35130_00c35130.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c35130_00c35130.cpp
+@@ -1,15 +1,11 @@
+-// Leaf: ?IsMemberNotNull_00c35130@T@@QAE_NXZ
+-// Name: IsMemberNotNull_00c35130 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (IsMemberNotNull) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `return this->ptr != 0;` (xor/test/setne). __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    char pad_0[0x4];
+-    int ptr;
+-    bool IsMemberNotNull_00c35130();
+-};
+-#pragma pack(pop)
+-bool T::IsMemberNotNull_00c35130() { return this->ptr != 0; }
+\ No newline at end of file
++// CSingleItemTable::GetRowCount() -- 1 when the entry is set, else 0
++// Leaf: ?GetRowCount@CSingleItemTable@@UAEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35130, 11 bytes. Slot 5 of table 0x012B504C.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++unsigned long CSingleItemTable::GetRowCount()
++{
++    return m_pEntry != 0;
++}
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c35140_00c35140.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c35140_00c35140.cpp
+index e3378625be..45a7de60a7 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c35140_00c35140.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c35140_00c35140.cpp
+@@ -1,16 +1,11 @@
+-// Leaf: ?GetIntMember_00c35140@T@@QAEHHH@Z
+-// Name: GetIntMember_00c35140 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Member getter at this+0x4. __fastcall this=ecx. pack(1) keeps the field at
+-// the retail byte offset (natural alignment would shift an odd one).
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x4];
+-    int field;
+-    int GetIntMember_00c35140(int a0, int a1);
+-};
+-#pragma pack(pop)
+-int T::GetIntMember_00c35140(int a0, int a1) { return this->field; }
+\ No newline at end of file
++// CSingleItemTable::GetAt(unsigned long row, unsigned long column) -- the entry; row and column are not read
++// Leaf: ?GetAt@CSingleItemTable@@UAEPAUCTableEntry@@KK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35140, 6 bytes, `ret 8`. Slot 6 of table 0x012B504C.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long)
++{
++    return m_pEntry;
++}
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c35150_00c35150.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c35150_00c35150.cpp
+index f5db2f6557..b19ad1280c 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c35150_00c35150.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c35150_00c35150.cpp
+@@ -1,16 +1,11 @@
+-// Leaf: ?GetIntMember_00c35150@T@@QAEHH@Z
+-// Name: GetIntMember_00c35150 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Member getter at this+0x4. __fastcall this=ecx. pack(1) keeps the field at
+-// the retail byte offset (natural alignment would shift an odd one).
+-#pragma pack(push,1)
+-struct T {
+-    char pad[0x4];
+-    int field;
+-    int GetIntMember_00c35150(int a0);
+-};
+-#pragma pack(pop)
+-int T::GetIntMember_00c35150(int a0) { return this->field; }
+\ No newline at end of file
++// CSingleItemTable::GetByIndex(unsigned long index) -- the entry; the index is not read
++// Leaf: ?GetByIndex@CSingleItemTable@@UAEPAUCTableEntry@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35150, 6 bytes, `ret 4`. Slot 7 of table 0x012B504C.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++CTableEntry* CSingleItemTable::GetByIndex(unsigned long)
++{
++    return m_pEntry;
++}
+diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c35180_00c35180.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c35180_00c35180.cpp
+index f3cabe101c..f463e0a867 100644
+--- a/rebuild/src/compiled/00/c3/gapscan_sub00c35180_00c35180.cpp
++++ b/rebuild/src/compiled/00/c3/gapscan_sub00c35180_00c35180.cpp
+@@ -1,9 +1,11 @@
+-// Leaf: ?ReturnConstant_00c35180@T@@QAEHXZ
+-// Name: ReturnConstant_00c35180 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ReturnConstant) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns 0x10100. __fastcall this=ecx.
+-struct T { int ReturnConstant_00c35180(); };
+-int T::ReturnConstant_00c35180() { return 0x10100; }
+\ No newline at end of file
++// CSingleItemTable::GetType() -- the type code of the one-entry table
++// Leaf: ?GetType@CSingleItemTable@@UAEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35180, 6 bytes. Slot 0 of table 0x012B504C.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++unsigned long CSingleItemTable::GetType()
++{
++    return 0x10100;
++}
+diff --git a/rebuild/src/compiled/00/c3/unattributed_StoreConstant00c35160_00c35160.cpp b/rebuild/src/compiled/00/c3/unattributed_StoreConstant00c35160_00c35160.cpp
+index 6ab61f3989..d3d033a6aa 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_StoreConstant00c35160_00c35160.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_StoreConstant00c35160_00c35160.cpp
+@@ -1,12 +1,11 @@
++// CSingleItemTable::Remove(unsigned long row, unsigned long column) -- clears the entry; row and column are not read
+ // Leaf: ?Remove@CSingleItemTable@@UAEXKK@Z
+-// Retail 0x00C35160. Slot 8 at 012b504c. Clears the sole entry at +4, ignoring both indexes. Constructor 00c35170 initializes the single entry at +4 to null.
+-struct CTableEntry;
+-struct CSingleItemTable {
+-    CTableEntry* m_value;                      // +0x4
+-    virtual void Remove(unsigned long unused0, unsigned long unused1);
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C35160, 10 bytes, `ret 8`. Slot 8 of table 0x012B504C.
++// Name: descriptive (libpk has no PDB or RTTI; not in the name lists of Ego_r, FableWin and Ego_d).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
+ 
+-void CSingleItemTable::Remove(unsigned long unused0, unsigned long unused1)
++void CSingleItemTable::Remove(unsigned long, unsigned long)
+ {
+-    m_value = 0;
+-}
+\ No newline at end of file
++    m_pEntry = 0;
++}
+diff --git a/rebuild/tests/00/c1/CBase_CBase_00c1ed80_test.cpp b/rebuild/tests/00/c1/CBase_CBase_00c1ed80_test.cpp
+index 5448aa9012..2914d91323 100644
+--- a/rebuild/tests/00/c1/CBase_CBase_00c1ed80_test.cpp
++++ b/rebuild/tests/00/c1/CBase_CBase_00c1ed80_test.cpp
+@@ -1,2 +1,23 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c1ed80\n"); return 0; }
+\ No newline at end of file
++// ~CItem puts the class table of the root back and touches nothing else.
++#include "../src/compiled/00/c1/CBase_CBase_00c1ed80.cpp"
++#include <cstdio>
++#include <new>
++// Stand-ins for the functions of other rows.
++static long g_rootName[1];
++const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(g_rootName); }
++struct SNamed : CItem {                                 // an item with every slot, to have an object that is no CItem alone
++    virtual void* GetKey() { return 0; } virtual const void* GetKey() const { return 0; } virtual const CString& GetName() { return *reinterpret_cast<const CString*>(this); }
++    virtual void Validate() { } virtual unsigned long GetKeyType() { return 0; } virtual CItemTable* GetTable() { return 0; }
++    virtual void Attach(CItemDispatcher*) { } virtual void Detach(CItemDispatcher*) { }
++};
++#define CHECK(x) if (!(x)) { std::printf("00c1ed80 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[3] = { 0, 0x2222, 0x3333 }; CItem* item = new (m) SNamed; long before = m[0];
++    CHECK(&item->GetName() == reinterpret_cast<const CString*>(m));
++    item->CItem::~CItem();
++    CHECK(m[0] != before && &item->GetName() == reinterpret_cast<const CString*>(g_rootName));
++    CHECK(m[1] == 0x2222 && m[2] == 0x3333);
++    std::printf("PASS_00c1ed80\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CBase_CBase_00c1edb0_test.cpp b/rebuild/tests/00/c1/CBase_CBase_00c1edb0_test.cpp
+index 939c8100de..c641dad82a 100644
+--- a/rebuild/tests/00/c1/CBase_CBase_00c1edb0_test.cpp
++++ b/rebuild/tests/00/c1/CBase_CBase_00c1edb0_test.cpp
+@@ -1,2 +1,25 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c1edb0\n"); return 0; }
+\ No newline at end of file
++// ~CItemTable puts the class table of the interface back and touches nothing else.
++#include "../src/compiled/00/c1/CBase_CBase_00c1edb0.cpp"
++#include <cstdio>
++#include <new>
++// Stand-ins for the functions of other rows.
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++struct STable : CItemTable {                            // a table with every slot, to have an object that is no CItemTable alone
++    virtual unsigned long GetType() { return 0; } virtual long GetMaxRowCount() { return 7; } virtual long Insert(unsigned long, CTableEntry*) { return 0; }
++    virtual unsigned long GetColumnCount(unsigned long) { return 0; } virtual unsigned long GetRowCount() { return 0; } virtual CTableEntry* GetAt(unsigned long, unsigned long) { return 0; }
++    virtual CTableEntry* GetByIndex(unsigned long) { return 0; } virtual void Remove(unsigned long, unsigned long) { }
++};
++#define CHECK(x) if (!(x)) { std::printf("00c1edb0 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[3] = { 0, 0x2222, 0x3333 }; CItemTable* table = new (m) STable; long before = m[0];
++    CHECK(table->GetMaxRowCount() == 7);
++    table->CItemTable::~CItemTable();
++    CHECK(m[0] != before && table->GetMaxRowCount() == -71 && table->GetMaxColumnCount() == -72);
++    CHECK(m[1] == 0x2222 && m[2] == 0x3333);
++    std::printf("PASS_00c1edb0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CBase_CBase_00c1f540_test.cpp b/rebuild/tests/00/c1/CBase_CBase_00c1f540_test.cpp
+index b8efbcd650..3046f3176e 100644
+--- a/rebuild/tests/00/c1/CBase_CBase_00c1f540_test.cpp
++++ b/rebuild/tests/00/c1/CBase_CBase_00c1f540_test.cpp
+@@ -1,2 +1,35 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c1f540\n"); return 0; }
+\ No newline at end of file
++// ~CSingleItemTable leaves the class table of CItemTable in the object and does not clear the entry.
++#include "../src/compiled/00/c1/CBase_CBase_00c1f540.cpp"
++#include <cstdio>
++#include <new>
++// Stand-ins for the functions of other rows.
++CSingleItemTable::CSingleItemTable() : m_pEntry(0) { }
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++unsigned long CSingleItemTable::GetType() { return 81; }
++long CSingleItemTable::Insert(unsigned long, CTableEntry*) { return 82; }
++unsigned long CSingleItemTable::GetColumnCount(unsigned long) { return 83; }
++unsigned long CSingleItemTable::GetRowCount() { return 84; }
++CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }
++CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }
++void CSingleItemTable::Remove(unsigned long, unsigned long) { }
++struct STable : CItemTable {                            // a table with every slot, to have an object that is no CItemTable alone
++    virtual unsigned long GetType() { return 0; } virtual long GetMaxRowCount() { return 7; } virtual long Insert(unsigned long, CTableEntry*) { return 0; }
++    virtual unsigned long GetColumnCount(unsigned long) { return 0; } virtual unsigned long GetRowCount() { return 0; } virtual CTableEntry* GetAt(unsigned long, unsigned long) { return 0; }
++    virtual CTableEntry* GetByIndex(unsigned long) { return 0; } virtual void Remove(unsigned long, unsigned long) { }
++};
++struct SSingle : CSingleItemTable { virtual long GetMaxRowCount() { return 9; } };
++#define CHECK(x) if (!(x)) { std::printf("00c1f540 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long r[1]; CItemTable* root = new (r) STable; root->CItemTable::~CItemTable();
++    long m[3] = { 0, 0, 0x3333 }; CSingleItemTable* table = new (m) SSingle; m[1] = 0x2222; long before = m[0];
++    CHECK(table->GetMaxRowCount() == 9);
++    table->CSingleItemTable::~CSingleItemTable();
++    CHECK(m[0] != before && m[0] == r[0] && table->GetMaxRowCount() == -71);
++    CHECK(m[1] == 0x2222 && m[2] == 0x3333);
++    std::printf("PASS_00c1f540\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1feb0_test.cpp b/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1feb0_test.cpp
+index 34efafc688..aebd7574df 100644
+--- a/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1feb0_test.cpp
++++ b/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1feb0_test.cpp
+@@ -1,55 +1,52 @@
++// The deleting destructor of CHashedItem destroys, frees only when bit 0 of the flags is set, and returns the object.
++#include "../src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1feb0.cpp"
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c1fea0(CLandscapeBackgroundPatch* self)
++#include <new>
++// Stand-ins for the functions of other rows.
++static long g_rootName[1];
++const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(g_rootName); }
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++unsigned long CSingleItemTable::GetType() { return 81; }
++long CSingleItemTable::Insert(unsigned long, CTableEntry*) { return 82; }
++unsigned long CSingleItemTable::GetColumnCount(unsigned long) { return 83; }
++unsigned long CSingleItemTable::GetRowCount() { return 84; }
++CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }
++CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }
++void CSingleItemTable::Remove(unsigned long, unsigned long) { }
++CSingleItemTable::CSingleItemTable() : m_pEntry(0) { }
++CSingleItemTable::~CSingleItemTable() { }
++// ... of the item class, whose table a /Od build refers to.
++const void* CHashedItem::GetKey() const { return 0; }
++void* CHashedItem::GetKey() { return 0; }
++void CHashedItem::Validate() { }
++unsigned long CHashedItem::GetKeyType() { return 0; }
++CItemTable* CHashedItem::GetTable() { return 0; }
++void CHashedItem::Attach(CItemDispatcher*) { }
++void CHashedItem::Detach(CItemDispatcher*) { }
++static int g_destroyed; static void* g_seen;
++CHashedItem::~CHashedItem() { ++g_destroyed; g_seen = this; }
++struct SCall { };
++static void* CallSlot(void** table, int slot, void* object, unsigned int flags)    // the deleting destructor through its slot, as the compiler calls it
+ {
+-    g_last_dtor = self;
+-    self->destroyed = 1;
++    union { void* address; void* (SCall::*method)(unsigned int); } u; u.address = table[slot];
++    return (reinterpret_cast<SCall*>(object)->*u.method)(flags);
+ }
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c1fea0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+-
++static int g_freed; static void* g_block;
++void operator delete(void* block) { ++g_freed; g_block = block; }
++#define CHECK(x) if (!(x)) { std::printf("00c1feb0 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
++    long m[4]; void** table; int i;
++    static const unsigned int flags[4] = { 0, 1, 2, 3 };
++    for (i = 0; i < 4; ++i) {
++        CItem* item = new (m) CHashedItem(static_cast<CItemEmitVftable*>(0)); CHECK(item == reinterpret_cast<CItem*>(m)); table = *reinterpret_cast<void***>(m);
++        g_destroyed = g_freed = 0; g_seen = g_block = 0;
++        CHECK(CallSlot(table, 8, m, flags[i]) == m && g_destroyed == 1 && g_seen == m);
++        CHECK(g_freed == static_cast<int>(flags[i] & 1) && g_block == (flags[i] & 1 ? m : 0));
+     }
+-
+     std::printf("CLandscapeBackgroundPatch_00c1feb0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1fed0_test.cpp b/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1fed0_test.cpp
+index 848b284371..9012ca9154 100644
+--- a/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1fed0_test.cpp
++++ b/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1fed0_test.cpp
+@@ -1,55 +1,52 @@
++// The deleting destructor of CKeyedItem destroys, frees only when bit 0 of the flags is set, and returns the object.
++#include "../src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1fed0.cpp"
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c1fef0(CLandscapeBackgroundPatch* self)
++#include <new>
++// Stand-ins for the functions of other rows.
++static long g_rootName[1];
++const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(g_rootName); }
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++unsigned long CSingleItemTable::GetType() { return 81; }
++long CSingleItemTable::Insert(unsigned long, CTableEntry*) { return 82; }
++unsigned long CSingleItemTable::GetColumnCount(unsigned long) { return 83; }
++unsigned long CSingleItemTable::GetRowCount() { return 84; }
++CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }
++CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }
++void CSingleItemTable::Remove(unsigned long, unsigned long) { }
++CSingleItemTable::CSingleItemTable() : m_pEntry(0) { }
++CSingleItemTable::~CSingleItemTable() { }
++// ... of the item class, whose table a /Od build refers to.
++const void* CKeyedItem::GetKey() const { return 0; }
++void* CKeyedItem::GetKey() { return 0; }
++void CKeyedItem::Validate() { }
++unsigned long CKeyedItem::GetKeyType() { return 0; }
++CItemTable* CKeyedItem::GetTable() { return 0; }
++void CKeyedItem::Attach(CItemDispatcher*) { }
++void CKeyedItem::Detach(CItemDispatcher*) { }
++static int g_destroyed; static void* g_seen;
++CKeyedItem::~CKeyedItem() { ++g_destroyed; g_seen = this; }
++struct SCall { };
++static void* CallSlot(void** table, int slot, void* object, unsigned int flags)    // the deleting destructor through its slot, as the compiler calls it
+ {
+-    g_last_dtor = self;
+-    self->destroyed = 1;
++    union { void* address; void* (SCall::*method)(unsigned int); } u; u.address = table[slot];
++    return (reinterpret_cast<SCall*>(object)->*u.method)(flags);
+ }
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c1fef0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+-
++static int g_freed; static void* g_block;
++void operator delete(void* block) { ++g_freed; g_block = block; }
++#define CHECK(x) if (!(x)) { std::printf("00c1fed0 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
++    long m[4]; void** table; int i;
++    static const unsigned int flags[4] = { 0, 1, 2, 3 };
++    for (i = 0; i < 4; ++i) {
++        CItem* item = new (m) CKeyedItem(static_cast<CItemEmitVftable*>(0)); CHECK(item == reinterpret_cast<CItem*>(m)); table = *reinterpret_cast<void***>(m);
++        g_destroyed = g_freed = 0; g_seen = g_block = 0;
++        CHECK(CallSlot(table, 8, m, flags[i]) == m && g_destroyed == 1 && g_seen == m);
++        CHECK(g_freed == static_cast<int>(flags[i] & 1) && g_block == (flags[i] & 1 ? m : 0));
+     }
+-
+     std::printf("CLandscapeBackgroundPatch_00c1fed0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fea0_test.cpp b/rebuild/tests/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fea0_test.cpp
+index ab0caf2220..f61455ec70 100644
+--- a/rebuild/tests/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fea0_test.cpp
++++ b/rebuild/tests/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fea0_test.cpp
+@@ -1,2 +1,47 @@
+-#include <stdio.h>
+-int main(){ printf("OK_00c1fea0"); return 0; }
+\ No newline at end of file
++// ~CHashedItem leaves the root tables of both parts behind; the key and the entry stay.
++#include "../src/compiled/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fea0.cpp"
++#include <cstdio>
++#include <new>
++// Stand-ins for the functions of other rows.
++static long g_rootName[1];
++const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(g_rootName); }
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++unsigned long CSingleItemTable::GetType() { return 81; }
++long CSingleItemTable::Insert(unsigned long, CTableEntry*) { return 82; }
++unsigned long CSingleItemTable::GetColumnCount(unsigned long) { return 83; }
++unsigned long CSingleItemTable::GetRowCount() { return 84; }
++CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }
++CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }
++void CSingleItemTable::Remove(unsigned long, unsigned long) { }
++// ... of the item class, whose table a /Od build refers to.
++const void* CHashedItem::GetKey() const { return 0; }
++void* CHashedItem::GetKey() { return 0; }
++void CHashedItem::Validate() { }
++unsigned long CHashedItem::GetKeyType() { return 0; }
++CItemTable* CHashedItem::GetTable() { return 0; }
++void CHashedItem::Attach(CItemDispatcher*) { }
++void CHashedItem::Detach(CItemDispatcher*) { }
++struct SNamed : CItem {                                 // an item with every slot, to have an object that is no CItem alone
++    virtual void* GetKey() { return 0; } virtual const void* GetKey() const { return 0; } virtual const CString& GetName() { return *reinterpret_cast<const CString*>(this); }
++    virtual void Validate() { } virtual unsigned long GetKeyType() { return 0; } virtual CItemTable* GetTable() { return 0; }
++    virtual void Attach(CItemDispatcher*) { } virtual void Detach(CItemDispatcher*) { }
++};
++struct STable : CItemTable {                            // a table with every slot, to have an object that is no CItemTable alone
++    virtual unsigned long GetType() { return 0; } virtual long GetMaxRowCount() { return 7; } virtual long Insert(unsigned long, CTableEntry*) { return 0; }
++    virtual unsigned long GetColumnCount(unsigned long) { return 0; } virtual unsigned long GetRowCount() { return 0; } virtual CTableEntry* GetAt(unsigned long, unsigned long) { return 0; }
++    virtual CTableEntry* GetByIndex(unsigned long) { return 0; } virtual void Remove(unsigned long, unsigned long) { }
++};
++#define CHECK(x) if (!(x)) { std::printf("00c1fea0 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long i[1], t[1]; CItem* item = new (i) SNamed; item->CItem::~CItem(); CItemTable* table = new (t) STable; table->CItemTable::~CItemTable();
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    reinterpret_cast<CHashedItem*>(m)->CHashedItem::~CHashedItem();
++    CHECK(m[0] == i[0] && m[2] == t[0] && i[0] != t[0]);
++    CHECK(m[1] == 0x2222 && m[3] == 0x4444);
++    std::printf("OK_00c1fea0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fef0_test.cpp b/rebuild/tests/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fef0_test.cpp
+index cdd0abe1d8..7cdc15d5dd 100644
+--- a/rebuild/tests/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fef0_test.cpp
++++ b/rebuild/tests/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fef0_test.cpp
+@@ -1,2 +1,47 @@
+-#include <stdio.h>
+-int main(){ printf("OK_00c1fef0"); return 0; }
+\ No newline at end of file
++// ~CKeyedItem leaves the root tables of both parts behind; the key and the entry stay.
++#include "../src/compiled/00/c1/CRoughFrameCounter_CRoughFrameCounter_00c1fef0.cpp"
++#include <cstdio>
++#include <new>
++// Stand-ins for the functions of other rows.
++static long g_rootName[1];
++const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(g_rootName); }
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++unsigned long CSingleItemTable::GetType() { return 81; }
++long CSingleItemTable::Insert(unsigned long, CTableEntry*) { return 82; }
++unsigned long CSingleItemTable::GetColumnCount(unsigned long) { return 83; }
++unsigned long CSingleItemTable::GetRowCount() { return 84; }
++CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }
++CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }
++void CSingleItemTable::Remove(unsigned long, unsigned long) { }
++// ... of the item class, whose table a /Od build refers to.
++const void* CKeyedItem::GetKey() const { return 0; }
++void* CKeyedItem::GetKey() { return 0; }
++void CKeyedItem::Validate() { }
++unsigned long CKeyedItem::GetKeyType() { return 0; }
++CItemTable* CKeyedItem::GetTable() { return 0; }
++void CKeyedItem::Attach(CItemDispatcher*) { }
++void CKeyedItem::Detach(CItemDispatcher*) { }
++struct SNamed : CItem {                                 // an item with every slot, to have an object that is no CItem alone
++    virtual void* GetKey() { return 0; } virtual const void* GetKey() const { return 0; } virtual const CString& GetName() { return *reinterpret_cast<const CString*>(this); }
++    virtual void Validate() { } virtual unsigned long GetKeyType() { return 0; } virtual CItemTable* GetTable() { return 0; }
++    virtual void Attach(CItemDispatcher*) { } virtual void Detach(CItemDispatcher*) { }
++};
++struct STable : CItemTable {                            // a table with every slot, to have an object that is no CItemTable alone
++    virtual unsigned long GetType() { return 0; } virtual long GetMaxRowCount() { return 7; } virtual long Insert(unsigned long, CTableEntry*) { return 0; }
++    virtual unsigned long GetColumnCount(unsigned long) { return 0; } virtual unsigned long GetRowCount() { return 0; } virtual CTableEntry* GetAt(unsigned long, unsigned long) { return 0; }
++    virtual CTableEntry* GetByIndex(unsigned long) { return 0; } virtual void Remove(unsigned long, unsigned long) { }
++};
++#define CHECK(x) if (!(x)) { std::printf("00c1fef0 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long i[1], t[1]; CItem* item = new (i) SNamed; item->CItem::~CItem(); CItemTable* table = new (t) STable; table->CItemTable::~CItemTable();
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    reinterpret_cast<CKeyedItem*>(m)->CKeyedItem::~CKeyedItem();
++    CHECK(m[0] == i[0] && m[2] == t[0] && i[0] != t[0]);
++    CHECK(m[1] == 0x2222 && m[3] == 0x4444);
++    std::printf("OK_00c1fef0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CVtable012b3420_ScalarDeletingDestructor_00c1ed90_test.cpp b/rebuild/tests/00/c1/CVtable012b3420_ScalarDeletingDestructor_00c1ed90_test.cpp
+index 8a1707c648..66c68ad7b6 100644
+--- a/rebuild/tests/00/c1/CVtable012b3420_ScalarDeletingDestructor_00c1ed90_test.cpp
++++ b/rebuild/tests/00/c1/CVtable012b3420_ScalarDeletingDestructor_00c1ed90_test.cpp
+@@ -1,9 +1,34 @@
++// The deleting destructor of CItem puts the root table back, frees only when bit 0 of the flags is set, and returns the object.
++#include "../src/compiled/00/c1/CVtable012b3420_ScalarDeletingDestructor_00c1ed90.cpp"
+ #include <cstdio>
+-struct X { virtual ~X() { } };
++#include <new>
++// Stand-ins for the functions of other rows.
++static long g_rootName[1];
++const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(g_rootName); }
++struct SNamed : CItem {                                 // an item with every slot, to have an object that is no CItem alone
++    virtual void* GetKey() { return 0; } virtual const void* GetKey() const { return 0; } virtual const CString& GetName() { return *reinterpret_cast<const CString*>(this); }
++    virtual void Validate() { } virtual unsigned long GetKeyType() { return 0; } virtual CItemTable* GetTable() { return 0; }
++    virtual void Attach(CItemDispatcher*) { } virtual void Detach(CItemDispatcher*) { }
++};
++struct SCall { };
++static void* CallSlot(void** table, int slot, void* object, unsigned int flags)    // the deleting destructor through its slot, as the compiler calls it
++{
++    union { void* address; void* (SCall::*method)(unsigned int); } u; u.address = table[slot];
++    return (reinterpret_cast<SCall*>(object)->*u.method)(flags);
++}
++static int g_freed; static void* g_block;
++void operator delete(void* block) { ++g_freed; g_block = block; }
++#define CHECK(x) if (!(x)) { std::printf("00c1ed90 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    X* x = new X; delete x;
+-
++    long m[2] = { 0, 0x2222 }; int i; static const unsigned int flags[4] = { 0, 1, 2, 3 };
++    CItem* object = new (m) SNamed; object->CItem::~CItem(); void** root = *reinterpret_cast<void***>(m);
++    for (i = 0; i < 4; ++i) {
++        new (m) SNamed; CHECK(*reinterpret_cast<void***>(m) != root);
++        g_freed = 0; g_block = 0;
++        CHECK(CallSlot(root, 8, m, flags[i]) == m && *reinterpret_cast<void***>(m) == root && m[1] == 0x2222);
++        CHECK(g_freed == static_cast<int>(flags[i] & 1) && g_block == (flags[i] & 1 ? m : 0));
++    }
+     std::printf("00c1ed90_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/CVtable012b3444_ScalarDeletingDestructor_00c1ede0_test.cpp b/rebuild/tests/00/c1/CVtable012b3444_ScalarDeletingDestructor_00c1ede0_test.cpp
+index cd1d85d9ba..e05f8b6705 100644
+--- a/rebuild/tests/00/c1/CVtable012b3444_ScalarDeletingDestructor_00c1ede0_test.cpp
++++ b/rebuild/tests/00/c1/CVtable012b3444_ScalarDeletingDestructor_00c1ede0_test.cpp
+@@ -1,9 +1,36 @@
++// The deleting destructor of CItemTable puts the root table back, frees only when bit 0 of the flags is set, and returns the object.
++#include "../src/compiled/00/c1/CVtable012b3444_ScalarDeletingDestructor_00c1ede0.cpp"
+ #include <cstdio>
+-struct X { virtual ~X() { } };
++#include <new>
++// Stand-ins for the functions of other rows.
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++struct STable : CItemTable {                            // a table with every slot, to have an object that is no CItemTable alone
++    virtual unsigned long GetType() { return 0; } virtual long GetMaxRowCount() { return 7; } virtual long Insert(unsigned long, CTableEntry*) { return 0; }
++    virtual unsigned long GetColumnCount(unsigned long) { return 0; } virtual unsigned long GetRowCount() { return 0; } virtual CTableEntry* GetAt(unsigned long, unsigned long) { return 0; }
++    virtual CTableEntry* GetByIndex(unsigned long) { return 0; } virtual void Remove(unsigned long, unsigned long) { }
++};
++struct SCall { };
++static void* CallSlot(void** table, int slot, void* object, unsigned int flags)    // the deleting destructor through its slot, as the compiler calls it
++{
++    union { void* address; void* (SCall::*method)(unsigned int); } u; u.address = table[slot];
++    return (reinterpret_cast<SCall*>(object)->*u.method)(flags);
++}
++static int g_freed; static void* g_block;
++void operator delete(void* block) { ++g_freed; g_block = block; }
++#define CHECK(x) if (!(x)) { std::printf("00c1ede0 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    X* x = new X; delete x;
+-
++    long m[2] = { 0, 0x2222 }; int i; static const unsigned int flags[4] = { 0, 1, 2, 3 };
++    CItemTable* object = new (m) STable; object->CItemTable::~CItemTable(); void** root = *reinterpret_cast<void***>(m);
++    for (i = 0; i < 4; ++i) {
++        new (m) STable; CHECK(*reinterpret_cast<void***>(m) != root);
++        g_freed = 0; g_block = 0;
++        CHECK(CallSlot(root, 11, m, flags[i]) == m && *reinterpret_cast<void***>(m) == root && m[1] == 0x2222);
++        CHECK(g_freed == static_cast<int>(flags[i] & 1) && g_block == (flags[i] & 1 ? m : 0));
++    }
+     std::printf("00c1ede0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/gapscan_sub00c1ec60_00c1ec60_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c1ec60_00c1ec60_test.cpp
+index 0657a5ed33..c6c14f85bb 100644
+--- a/rebuild/tests/00/c1/gapscan_sub00c1ec60_00c1ec60_test.cpp
++++ b/rebuild/tests/00/c1/gapscan_sub00c1ec60_00c1ec60_test.cpp
+@@ -1,2 +1,15 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c1ec60\n"); return 0; }
+\ No newline at end of file
++// CItem::GetName answers the shared empty string itself, not a copy, and leaves the item alone.
++#include "../src/compiled/00/c1/gapscan_sub00c1ec60_00c1ec60.cpp"
++#include "engine/CString.h"
++#include <cstdio>
++#include <new>
++CString g_EmptyCString;
++#define CHECK(x) if (!(x)) { std::printf("00c1ec60 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    CHECK(&reinterpret_cast<CItem*>(m)->CItem::GetName() == &g_EmptyCString);
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    std::printf("PASS_00c1ec60\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/gapscan_sub00c1edc0_00c1edc0_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c1edc0_00c1edc0_test.cpp
+index e7bbd8f4ad..d782006229 100644
+--- a/rebuild/tests/00/c1/gapscan_sub00c1edc0_00c1edc0_test.cpp
++++ b/rebuild/tests/00/c1/gapscan_sub00c1edc0_00c1edc0_test.cpp
+@@ -1,2 +1,13 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c1edc0\n"); return 0; }
+\ No newline at end of file
++// CItemTable::GetMaxRowCount returns -1 for any table and leaves it alone.
++#include "../src/compiled/00/c1/gapscan_sub00c1edc0_00c1edc0.cpp"
++#include <cstdio>
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c1edc0 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    CHECK(reinterpret_cast<CItemTable*>(m)->CItemTable::GetMaxRowCount() == -1);
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    std::printf("PASS_00c1edc0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/gapscan_sub00c1edd0_00c1edd0_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c1edd0_00c1edd0_test.cpp
+index 6e39f850fb..abefb5a9ec 100644
+--- a/rebuild/tests/00/c1/gapscan_sub00c1edd0_00c1edd0_test.cpp
++++ b/rebuild/tests/00/c1/gapscan_sub00c1edd0_00c1edd0_test.cpp
+@@ -1,2 +1,13 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c1edd0\n"); return 0; }
+\ No newline at end of file
++// CItemTable::GetMaxColumnCount returns -1 for any table and leaves it alone.
++#include "../src/compiled/00/c1/gapscan_sub00c1edd0_00c1edd0.cpp"
++#include <cstdio>
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c1edd0 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    CHECK(reinterpret_cast<CItemTable*>(m)->CItemTable::GetMaxColumnCount() == -1);
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    std::printf("PASS_00c1edd0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/gapscan_sub00c1f690_00c1f690_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c1f690_00c1f690_test.cpp
+index 2518a8a7ce..7196427234 100644
+--- a/rebuild/tests/00/c1/gapscan_sub00c1f690_00c1f690_test.cpp
++++ b/rebuild/tests/00/c1/gapscan_sub00c1f690_00c1f690_test.cpp
+@@ -1,2 +1,14 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c1f690\n"); return 0; }
+\ No newline at end of file
++// CHashedItem::GetKey() const answers the address of the key at +4.
++#include "../src/compiled/00/c1/gapscan_sub00c1f690_00c1f690.cpp"
++#include <cstdio>
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c1f690 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    const CHashedItem* item = reinterpret_cast<CHashedItem*>(m);
++    CHECK(item->CHashedItem::GetKey() == &m[1]);
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    std::printf("PASS_00c1f690\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/gapscan_sub00c1f6a0_00c1f6a0_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c1f6a0_00c1f6a0_test.cpp
+index dfd1fd290a..b0569290ce 100644
+--- a/rebuild/tests/00/c1/gapscan_sub00c1f6a0_00c1f6a0_test.cpp
++++ b/rebuild/tests/00/c1/gapscan_sub00c1f6a0_00c1f6a0_test.cpp
+@@ -1,2 +1,13 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c1f6a0\n"); return 0; }
+\ No newline at end of file
++// CHashedItem::GetKey() answers the address of the key at +4.
++#include "../src/compiled/00/c1/gapscan_sub00c1f6a0_00c1f6a0.cpp"
++#include <cstdio>
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c1f6a0 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    CHECK(reinterpret_cast<CHashedItem*>(m)->CHashedItem::GetKey() == &m[1]);
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    std::printf("PASS_00c1f6a0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/gapscan_sub00c1f6b0_00c1f6b0_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c1f6b0_00c1f6b0_test.cpp
+index 1d4e527732..70d94a6151 100644
+--- a/rebuild/tests/00/c1/gapscan_sub00c1f6b0_00c1f6b0_test.cpp
++++ b/rebuild/tests/00/c1/gapscan_sub00c1f6b0_00c1f6b0_test.cpp
+@@ -1,2 +1,13 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c1f6b0\n"); return 0; }
+\ No newline at end of file
++// CHashedItem::GetTable answers the table member at +8.
++#include "../src/compiled/00/c1/gapscan_sub00c1f6b0_00c1f6b0.cpp"
++#include <cstdio>
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c1f6b0 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    CHECK(reinterpret_cast<long*>(reinterpret_cast<CHashedItem*>(m)->CHashedItem::GetTable()) == &m[2]);
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    std::printf("PASS_00c1f6b0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/gapscan_sub00c1f6c0_00c1f6c0_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c1f6c0_00c1f6c0_test.cpp
+index cc90334b5d..7bf3974b67 100644
+--- a/rebuild/tests/00/c1/gapscan_sub00c1f6c0_00c1f6c0_test.cpp
++++ b/rebuild/tests/00/c1/gapscan_sub00c1f6c0_00c1f6c0_test.cpp
+@@ -1,2 +1,13 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c1f6c0\n"); return 0; }
+\ No newline at end of file
++// CHashedItem::GetKeyType answers 2.
++#include "../src/compiled/00/c1/gapscan_sub00c1f6c0_00c1f6c0.cpp"
++#include <cstdio>
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c1f6c0 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    CHECK(reinterpret_cast<CHashedItem*>(m)->CHashedItem::GetKeyType() == 2);
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    std::printf("PASS_00c1f6c0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/gapscan_sub00c1f770_00c1f770_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c1f770_00c1f770_test.cpp
+index b5962321c3..3ae996a9c5 100644
+--- a/rebuild/tests/00/c1/gapscan_sub00c1f770_00c1f770_test.cpp
++++ b/rebuild/tests/00/c1/gapscan_sub00c1f770_00c1f770_test.cpp
+@@ -1,2 +1,14 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c1f770\n"); return 0; }
+\ No newline at end of file
++// CKeyedItem::GetKey() const answers the address of the key at +4.
++#include "../src/compiled/00/c1/gapscan_sub00c1f770_00c1f770.cpp"
++#include <cstdio>
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c1f770 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    const CKeyedItem* item = reinterpret_cast<CKeyedItem*>(m);
++    CHECK(item->CKeyedItem::GetKey() == &m[1]);
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    std::printf("PASS_00c1f770\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/gapscan_sub00c1f780_00c1f780_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c1f780_00c1f780_test.cpp
+index ad8bf58be7..ccf5ffaad8 100644
+--- a/rebuild/tests/00/c1/gapscan_sub00c1f780_00c1f780_test.cpp
++++ b/rebuild/tests/00/c1/gapscan_sub00c1f780_00c1f780_test.cpp
+@@ -1,2 +1,13 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c1f780\n"); return 0; }
+\ No newline at end of file
++// CKeyedItem::GetKey() answers the address of the key at +4.
++#include "../src/compiled/00/c1/gapscan_sub00c1f780_00c1f780.cpp"
++#include <cstdio>
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c1f780 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    CHECK(reinterpret_cast<CKeyedItem*>(m)->CKeyedItem::GetKey() == &m[1]);
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    std::printf("PASS_00c1f780\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/gapscan_sub00c1f790_00c1f790_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c1f790_00c1f790_test.cpp
+index 4e79c49459..e0a5660d67 100644
+--- a/rebuild/tests/00/c1/gapscan_sub00c1f790_00c1f790_test.cpp
++++ b/rebuild/tests/00/c1/gapscan_sub00c1f790_00c1f790_test.cpp
+@@ -1,2 +1,13 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c1f790\n"); return 0; }
+\ No newline at end of file
++// CKeyedItem::GetTable answers the table member at +8.
++#include "../src/compiled/00/c1/gapscan_sub00c1f790_00c1f790.cpp"
++#include <cstdio>
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c1f790 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    CHECK(reinterpret_cast<long*>(reinterpret_cast<CKeyedItem*>(m)->CKeyedItem::GetTable()) == &m[2]);
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    std::printf("PASS_00c1f790\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/gapscan_sub00c1f7a0_00c1f7a0_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c1f7a0_00c1f7a0_test.cpp
+index 3a3d848f36..8af5c6f89a 100644
+--- a/rebuild/tests/00/c1/gapscan_sub00c1f7a0_00c1f7a0_test.cpp
++++ b/rebuild/tests/00/c1/gapscan_sub00c1f7a0_00c1f7a0_test.cpp
+@@ -1,2 +1,13 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c1f7a0\n"); return 0; }
+\ No newline at end of file
++// CKeyedItem::GetKeyType answers 1.
++#include "../src/compiled/00/c1/gapscan_sub00c1f7a0_00c1f7a0.cpp"
++#include <cstdio>
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c1f7a0 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    CHECK(reinterpret_cast<CKeyedItem*>(m)->CKeyedItem::GetKeyType() == 1);
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    std::printf("PASS_00c1f7a0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c3/CBaseIntelligentPointer_CBaseIntelligentPointer_00c35170_test.cpp b/rebuild/tests/00/c3/CBaseIntelligentPointer_CBaseIntelligentPointer_00c35170_test.cpp
+index 617d6707a3..e5ee4b2c41 100644
+--- a/rebuild/tests/00/c3/CBaseIntelligentPointer_CBaseIntelligentPointer_00c35170_test.cpp
++++ b/rebuild/tests/00/c3/CBaseIntelligentPointer_CBaseIntelligentPointer_00c35170_test.cpp
+@@ -1,9 +1,26 @@
++// The constructor sets the class table and clears the entry; nothing behind the 8 bytes changes.
++#include "../src/compiled/00/c3/CBaseIntelligentPointer_CBaseIntelligentPointer_00c35170.cpp"
+ #include <cstdio>
+-struct X { virtual void v() {} void* p; X() : p(0) {} };
++#include <new>
++// Stand-ins for the functions of other rows.
++CSingleItemTable::~CSingleItemTable() { }
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++unsigned long CSingleItemTable::GetType() { return 81; }
++long CSingleItemTable::Insert(unsigned long, CTableEntry*) { return 82; }
++unsigned long CSingleItemTable::GetColumnCount(unsigned long) { return 83; }
++unsigned long CSingleItemTable::GetRowCount() { return 84; }
++CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }
++CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }
++void CSingleItemTable::Remove(unsigned long, unsigned long) { }
++#define CHECK(x) if (!(x)) { std::printf("00c35170 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    X x; if (x.p != 0) { std::printf("00c35170_TEST FAIL\n"); return 1; }
+-
++    long m[3] = { 0x1111, 0x2222, 0x3333 }; CItemTable* table = new (m) CSingleItemTable;
++    CHECK(m[1] == 0 && m[2] == 0x3333);
++    CHECK(table->GetType() == 81 && table->GetRowCount() == 84 && table->GetMaxRowCount() == -71);
+     std::printf("00c35170_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c35190_test.cpp b/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c35190_test.cpp
+index 15ea753ece..9fea1c9485 100644
+--- a/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c35190_test.cpp
++++ b/rebuild/tests/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c35190_test.cpp
+@@ -1,55 +1,40 @@
++// The deleting destructor of CSingleItemTable destroys, frees only when bit 0 of the flags is set, and returns the object.
++#include "../src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c35190.cpp"
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c1f540(CLandscapeBackgroundPatch* self)
++#include <new>
++// Stand-ins for the functions of other rows.
++CSingleItemTable::CSingleItemTable() : m_pEntry(0) { }
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++unsigned long CSingleItemTable::GetType() { return 81; }
++long CSingleItemTable::Insert(unsigned long, CTableEntry*) { return 82; }
++unsigned long CSingleItemTable::GetColumnCount(unsigned long) { return 83; }
++unsigned long CSingleItemTable::GetRowCount() { return 84; }
++CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }
++CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }
++void CSingleItemTable::Remove(unsigned long, unsigned long) { }
++static int g_destroyed; static void* g_seen;
++CSingleItemTable::~CSingleItemTable() { ++g_destroyed; g_seen = this; }
++struct SCall { };
++static void* CallSlot(void** table, int slot, void* object, unsigned int flags)    // the deleting destructor through its slot, as the compiler calls it
+ {
+-    g_last_dtor = self;
+-    self->destroyed = 1;
++    union { void* address; void* (SCall::*method)(unsigned int); } u; u.address = table[slot];
++    return (reinterpret_cast<SCall*>(object)->*u.method)(flags);
+ }
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c1f540(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+-
++static int g_freed; static void* g_block;
++void operator delete(void* block) { ++g_freed; g_block = block; }
++#define CHECK(x) if (!(x)) { std::printf("00c35190 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
++    long m[2]; int i; static const unsigned int flags[4] = { 0, 1, 2, 3 };
++    for (i = 0; i < 4; ++i) {
++        new (m) CSingleItemTable(static_cast<CItemEmitVftable*>(0)); void** table = *reinterpret_cast<void***>(m);
++        g_destroyed = g_freed = 0; g_seen = g_block = 0;
++        CHECK(CallSlot(table, 11, m, flags[i]) == m && g_destroyed == 1 && g_seen == m);
++        CHECK(g_freed == static_cast<int>(flags[i] & 1) && g_block == (flags[i] & 1 ? m : 0));
+     }
+-
+     std::printf("CLandscapeBackgroundPatch_00c35190_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c3/CSingleItemTable012b504c_GetColumnCount_00c35120_test.cpp b/rebuild/tests/00/c3/CSingleItemTable012b504c_GetColumnCount_00c35120_test.cpp
+index 0865b41b16..fea30aa987 100644
+--- a/rebuild/tests/00/c3/CSingleItemTable012b504c_GetColumnCount_00c35120_test.cpp
++++ b/rebuild/tests/00/c3/CSingleItemTable012b504c_GetColumnCount_00c35120_test.cpp
+@@ -1,12 +1,14 @@
+-// Test for 0x00C35120 CSingleItemTable::GetColumnCount: 1 with an entry, else 0.
++// CSingleItemTable::GetColumnCount: 1 with an entry, else 0.
++#include "../src/compiled/00/c3/CSingleItemTable012b504c_GetColumnCount_00c35120.cpp"
+ #include <cstdio>
+-struct CTableEntry { int id; };
+-struct CSingle { CTableEntry* m_pEntry; unsigned int GetColumnCount(unsigned int) { return m_pEntry != 0; } };
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c35120 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    CTableEntry a = {1}; CSingle s; s.m_pEntry = 0;
+-    unsigned int n0 = s.GetColumnCount(0); s.m_pEntry = &a; unsigned int n1 = s.GetColumnCount(5);
+-    if (n0 != 0 || n1 != 1) { std::printf("00c35120_TEST FAIL\n"); return 1; }
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::GetColumnCount(5) == 1);
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    m[1] = 0; CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::GetColumnCount(0) == 0 && m[1] == 0);
+     std::printf("00c35120_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c3/CSingleItemTable012b504c_Insert_00c350f0_test.cpp b/rebuild/tests/00/c3/CSingleItemTable012b504c_Insert_00c350f0_test.cpp
+index ef137c5ca0..406a7242ff 100644
+--- a/rebuild/tests/00/c3/CSingleItemTable012b504c_Insert_00c350f0_test.cpp
++++ b/rebuild/tests/00/c3/CSingleItemTable012b504c_Insert_00c350f0_test.cpp
+@@ -1,13 +1,17 @@
+-// Test for 0x00C350F0 CSingleItemTable::Insert: -2 past row 0, -1 when occupied, else 0 and stored.
++// CSingleItemTable::Insert: -2 past row 0, -1 when the table is occupied, else 0 and the entry is stored.
++#include "../src/compiled/00/c3/CSingleItemTable012b504c_Insert_00c350f0.cpp"
+ #include <cstdio>
+-struct CTableEntry { int id; };
+-struct CSingle { CTableEntry* m_pEntry;
+-    long Insert(unsigned int row, CTableEntry* e) { if (row > 0) return -2; if (m_pEntry) return -1; m_pEntry = e; return 0; } };
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c350f0 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    CTableEntry a = {1}, b = {2}; CSingle s; s.m_pEntry = 0;
+-    if (s.Insert(1, &a) != -2 || s.m_pEntry != 0 || s.Insert(0, &a) != 0 || s.m_pEntry != &a || s.Insert(0, &b) != -1 || s.m_pEntry != &a)
+-    { std::printf("00c350f0_TEST FAIL\n"); return 1; }
++    long m[3] = { 0x1111, 0, 0x3333 }; CTableEntry* a = reinterpret_cast<CTableEntry*>(0x10); CTableEntry* b = reinterpret_cast<CTableEntry*>(0x20);
++    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::Insert(1, a) == -2 && m[1] == 0);
++    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::Insert(0xffffffff, a) == -2 && m[1] == 0);
++    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::Insert(0, a) == 0 && m[1] == 0x10);
++    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::Insert(0, b) == -1 && m[1] == 0x10);
++    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::Insert(1, b) == -2 && m[1] == 0x10);
++    CHECK(m[0] == 0x1111 && m[2] == 0x3333);
+     std::printf("00c350f0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c3/gapscan_sub00c35130_00c35130_test.cpp b/rebuild/tests/00/c3/gapscan_sub00c35130_00c35130_test.cpp
+index cb14077f21..f486273332 100644
+--- a/rebuild/tests/00/c3/gapscan_sub00c35130_00c35130_test.cpp
++++ b/rebuild/tests/00/c3/gapscan_sub00c35130_00c35130_test.cpp
+@@ -1,2 +1,14 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c35130\n"); return 0; }
+\ No newline at end of file
++// CSingleItemTable::GetRowCount: 1 with an entry, else 0.
++#include "../src/compiled/00/c3/gapscan_sub00c35130_00c35130.cpp"
++#include <cstdio>
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c35130 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::GetRowCount() == 1);
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    m[1] = 0; CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::GetRowCount() == 0 && m[1] == 0);
++    std::printf("PASS_00c35130\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c3/gapscan_sub00c35140_00c35140_test.cpp b/rebuild/tests/00/c3/gapscan_sub00c35140_00c35140_test.cpp
+index dae4bafc45..08773f3589 100644
+--- a/rebuild/tests/00/c3/gapscan_sub00c35140_00c35140_test.cpp
++++ b/rebuild/tests/00/c3/gapscan_sub00c35140_00c35140_test.cpp
+@@ -1,2 +1,14 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c35140\n"); return 0; }
+\ No newline at end of file
++// CSingleItemTable::GetAt answers the entry whatever it is asked for.
++#include "../src/compiled/00/c3/gapscan_sub00c35140_00c35140.cpp"
++#include <cstdio>
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c35140 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::GetAt(3, 5) == reinterpret_cast<CTableEntry*>(0x2222));
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    m[1] = 0; CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::GetAt(3, 5) == 0);
++    std::printf("PASS_00c35140\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c3/gapscan_sub00c35150_00c35150_test.cpp b/rebuild/tests/00/c3/gapscan_sub00c35150_00c35150_test.cpp
+index fd38811c89..5131524504 100644
+--- a/rebuild/tests/00/c3/gapscan_sub00c35150_00c35150_test.cpp
++++ b/rebuild/tests/00/c3/gapscan_sub00c35150_00c35150_test.cpp
+@@ -1,2 +1,14 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c35150\n"); return 0; }
+\ No newline at end of file
++// CSingleItemTable::GetByIndex answers the entry whatever it is asked for.
++#include "../src/compiled/00/c3/gapscan_sub00c35150_00c35150.cpp"
++#include <cstdio>
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c35150 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::GetByIndex(6) == reinterpret_cast<CTableEntry*>(0x2222));
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    m[1] = 0; CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::GetByIndex(6) == 0);
++    std::printf("PASS_00c35150\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c3/gapscan_sub00c35180_00c35180_test.cpp b/rebuild/tests/00/c3/gapscan_sub00c35180_00c35180_test.cpp
+index 2d1ba93d9d..0312ee9abb 100644
+--- a/rebuild/tests/00/c3/gapscan_sub00c35180_00c35180_test.cpp
++++ b/rebuild/tests/00/c3/gapscan_sub00c35180_00c35180_test.cpp
+@@ -1,2 +1,13 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c35180\n"); return 0; }
+\ No newline at end of file
++// CSingleItemTable::GetType answers 0x10100.
++#include "../src/compiled/00/c3/gapscan_sub00c35180_00c35180.cpp"
++#include <cstdio>
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c35180 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    CHECK(reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::GetType() == 0x10100);
++    CHECK(m[0] == 0x1111 && m[1] == 0x2222 && m[2] == 0x3333 && m[3] == 0x4444);
++    std::printf("PASS_00c35180\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c3/unattributed_StoreConstant00c35160_00c35160_test.cpp b/rebuild/tests/00/c3/unattributed_StoreConstant00c35160_00c35160_test.cpp
+index 489490bf9b..14ae79eadd 100644
+--- a/rebuild/tests/00/c3/unattributed_StoreConstant00c35160_00c35160_test.cpp
++++ b/rebuild/tests/00/c3/unattributed_StoreConstant00c35160_00c35160_test.cpp
+@@ -1,9 +1,13 @@
++// CSingleItemTable::Remove clears the entry whatever it is asked for, and nothing else.
++#include "../src/compiled/00/c3/unattributed_StoreConstant00c35160_00c35160.cpp"
+ #include <cstdio>
+-struct X { unsigned char p[4]; long v; void Set() { v = 1; } };
++#include <new>
++#define CHECK(x) if (!(x)) { std::printf("00c35160 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    X x; x.v = 0; x.Set(); if (x.v != 1) { std::printf("00c35160_TEST FAIL\n"); return 1; }
+-
++    long m[4] = { 0x1111, 0x2222, 0x3333, 0x4444 };
++    reinterpret_cast<CSingleItemTable*>(m)->CSingleItemTable::Remove(3, 5);
++    CHECK(m[0] == 0x1111 && m[1] == 0 && m[2] == 0x3333 && m[3] == 0x4444);
+     std::printf("00c35160_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

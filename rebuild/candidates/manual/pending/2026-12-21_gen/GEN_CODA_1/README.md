@@ -30,7 +30,7 @@
 - The class table of CAudioResources (0x012B3290, in 0x00C1C230 and 0x00C1C700) names its slot `Tick`, while 0x00C1C110 stands under a made-up name. That is as at HEAD. The cure needs the row 0x00C092D0 too and comes as a kit of its own.
 - 0x00C599C0 keeps the literal 57.295776f. The exe has it; a draft of this row had 57.29578f.
 
-**Debt.** None.
+**Debt.** 0x00C271F0 (CAudioFormat, CStreamBuffer, CSoundEventManager), 0x00C42DD0 (CEAXBuffer) and 0x00C52980 (CEAXListener) keep the local models they have at HEAD beside a shared header of the same class. The kit adds none; the three stand in HDR_AS_HEAD.txt with the other rows of that kind.
 
 ## Landing
 - Queue subject: `land: 85 rows, the sound library uses CODA and g_SalCaps as whole objects`

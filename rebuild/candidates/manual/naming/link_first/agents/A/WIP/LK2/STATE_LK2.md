@@ -69,3 +69,6 @@
 - 03:44 (main): part.sh builds $S/warm/todo.txt (7,279 rows of the gate) first with 6 workers, no nice, upwards; writes $S/warm/todo.done; then goes on by itself with snapn.sh 2 >> snap2.log (nice 15). stopbuild.sh stops a build without loss. 4 workers when the queue is idle.
 - 04:03 part done (7,279 rows; 00a2bd20 is thin), full build goes on with 2 workers.
 - 04:0x (main): part2.sh: todo2 (6 workers), todo3 (4, nice 5), each writes $S/warm/todoN.done, then full build with snap10.sh 4 (nice 10) >> snap2.log; log part2.log.
+- 04:56 SNAPSHOT COMPLETE: 55,399 objects, 0 compile failures, tables done (rows 58,956; link set 55,387). full.sh runs the chain on out1, log full.log.
+- 05:06 chain on out1: check_link of finished objects: rows without their function 0, 3 open names (report/LINK_STILL_OPEN.tsv), check_data OK. open_report rc 1: 148 closed without explanation -> look.
+- 05:08 root moved to d9be0fb1bac4df87bd6c90a1ecbf09c1623d8d87 (old pin's tree as plain copy in root_old); carry_run.sh -> lp3 (OLD_ROOT = wt_census fa48c665, read only), then chain on out3, then exe_full. out1/lp1 stay.

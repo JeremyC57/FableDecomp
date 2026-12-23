@@ -16,11 +16,13 @@
 
 **CCodaListener.** Its constructor 0x00C3CE50 is written in the class, as in the SDK, so CreateListener 0x00C3DCD0 has it in line and the two units do not define it against each other. Both units make an array of listeners in a helper that is never called, as the landed row 0x00C3D9A0 does; with it the class table holds the vector deleting destructor 0x00C3D9A0, as in retail. 0x00C3CE50 is built with /EHsc for the same reason (CATALOG_EDITS.tsv); its own code is the same without. The function changes its selection from NODUPLICATES to ANY by this: a rule 3 home in the confirmed form with the body in a guarded header opt-in and a helper in the row. The copies in 0x00C3DCD0 and 0x01215020 are compared with it in logs/listener_copies.txt.
 
+**Class tables without RTTI.** 0x00C3FD20 emits the tables of CSalOutputConfigDs (0x012B5BB0) and of its base CSalOutputConfig (0x012B5BA0), which the constructor 0x00C3E3B0 stores. All eight slots were read in the exe and agree (VT_ACCEPT.tsv, logs/vt_00c3fd20.expected). `??_7CSalOutputConfig@@6B@` gets a binding and a descriptive line.
+
 **Unwind rows.** 16 rows include the source of 0x00C1C110, 0x00C271F0, 0x00C27A60, 0x00C49650 or 0x00C49820 and nothing else. Their objects carry the new callee names of the parent. Only the `// Leaf:` line of 0x012133C0 changes: it names the parent's function now, as in the other unwind rows. 0x01215020 and 0x012160A0 follow parents that are renamed.
 
 **Header edits.** All are switches that are off by default: CSalPlatform.h, CSalMixer.h, CodaPlatformDesc.h, CCodaContext.h, CodaProcessingTypes.h, CodaPositionApi.h, CCodaListener.h and CSalBuffer.h.
 
-**Tests.** Four tests bound old names and were rewritten (0x00C1C700, 0x00C33770, 0x00C49650, 0x00C49820), as was the one of 0x00C1C1A0.
+**Tests.** All 85 pass. Four tests bound old names and were rewritten (0x00C1C700, 0x00C33770, 0x00C49650, 0x00C49820), as was the one of 0x00C1C1A0.
 
 **Left.**
 - 0x0143BC2C, `?g_pSal@@3PAVCSalPlatform@@A`, keeps other names in rows outside this kit (g_pAudioMaster, g_pCodaSystem, g_pSoundCaps and others). They are no part of CODA.
@@ -31,5 +33,5 @@
 **Debt.** None.
 
 ## Landing
-- Queue subject: `land: queue GEN_CODA_1, the sound library uses CODA and g_SalCaps as whole objects`
+- Queue subject: `land: 85 rows, the sound library uses CODA and g_SalCaps as whole objects`
 - Body: `Rows of the sound library named places inside two global objects as if each were an object of its own, and nothing defines such names. They read the members of CODA and g_SalCaps now, and 29 functions carry their GameCODA names.`

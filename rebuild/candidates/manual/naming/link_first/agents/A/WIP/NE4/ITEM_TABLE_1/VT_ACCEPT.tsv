@@ -1,0 +1,3 @@
+address	verdict
+00c35170	one table without RTTI: ??_7CSingleItemTable@@6B@ 0x012B504C, stored by this constructor at 0x00C35172; no row bound the address before; all 12 slots read and equal (logs/vtnortti_00c35170.txt)
+00c35190	the same table without RTTI, ??_7CSingleItemTable@@6B@ 0x012B504C; this row is its slot 11; all 12 slots read and equal (logs/vtnortti_00c35190.txt)

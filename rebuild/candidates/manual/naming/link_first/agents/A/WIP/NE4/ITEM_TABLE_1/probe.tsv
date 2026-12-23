@@ -1,0 +1,14 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c1ec60	NE4	self	self	hand_port	?GetName@CItem@@UAEABVCString@@XZ	00c1ec60	
+00c1ed80	NE4	self	self	hand_port	??1CItem@@UAE@XZ	00c1ed80	
+00c1ed90	NE4	self	self	hand_port	??_GCItem@@UAEPAXI@Z	00c1ed90	
+00c1edb0	NE4	self	self	hand_port	??1CItemTable@@UAE@XZ	00c1edb0	
+00c1edc0	NE4	self	self	hand_port	?GetMaxRowCount@CItemTable@@UAEJXZ	00c1edc0	
+00c1edd0	NE4	self	self	hand_port	?GetMaxColumnCount@CItemTable@@UAEJXZ	00c1edd0	
+00c1ede0	NE4	self	self	hand_port	??_GCItemTable@@UAEPAXI@Z	00c1ede0	
+00c1f540	NE4	self	self	hand_port	??1CSingleItemTable@@UAE@XZ	00c1f540	
+00c1fea0	NE4	self	self	hand_port	??1CHashedItem@@UAE@XZ	00c1fea0	
+00c1feb0	NE4	self	self	hand_port	??_GCHashedItem@@UAEPAXI@Z	00c1feb0	
+00c1fed0	NE4	self	self	hand_port	??_GCKeyedItem@@UAEPAXI@Z	00c1fed0	
+00c1fef0	NE4	self	self	hand_port	??1CKeyedItem@@UAE@XZ	00c1fef0	
+00c35190	NE4	self	self	hand_port	??_GCSingleItemTable@@UAEPAXI@Z	00c35190	

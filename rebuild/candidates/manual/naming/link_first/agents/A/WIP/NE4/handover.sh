@@ -7,9 +7,7 @@ for a in $rows; do mkdir -p $D/lv/${a:0:2}/${a:2:2}/$a; cp $O/$a.new.obj $D/lv/$
 echo "== new-self scan"; (cd $W && CENSUS_CACHE=$S/census/cache timeout 5400 nice -n 10 python3 $T/coordinator/kit/strongdef_check.py $K $D $rows) > $K/logs/newself_scan.log 2>&1; echo "rc $?"; tail -6 $K/logs/newself_scan.log | cut -c1-300
 echo "== call targets (gate step 4c)"; (cd $W && python3 -I $T/coordinator/kit/calltargets.py $K $D --exe "$FABLE_EXE") > $D/ct.txt 2>&1; grep "^BAD" $D/ct.txt | cut -c1-300 | head; tail -1 $D/ct.txt | cut -c1-300
 echo "== slot names"; python3 $T/link_first/coordinator/slot_name_check.py $K 2>&1 | tail -3 | cut -c1-300
-echo "== class tables (vtgate2, new against HEAD)"; t=0; b=0
-for f in $O/*.new.obj; do a=$(basename $f .new.obj); [ "$(llvm-objdump -t $f | grep -cF '??_7')" -gt 0 ] || continue; t=$((t+1)); v=$(cd $W; python3 -B $T/coordinator/vtgate2.py $f 2>&1 | sed "s/$a\.new\.obj/O/"); [ "$(tail -1 <<<"$v")" = "GATE2 OK" ] && continue
-  h=$(cd $W; python3 -B $T/coordinator/vtgate2.py $O/$a.head.obj 2>&1 | sed "s/$a\.head\.obj/O/"); [ "$v" = "$h" ] && r=same_as_HEAD || { r=DIFFERS; b=$((b+1)); }; echo "  $a $r | $(tr '\n' ';' <<<"$v" | cut -c1-200)"; done; echo "objects with a table: $t, not OK and different from HEAD: $b"
+echo "== class tables (vtgate2 with the name tables as the kit leaves them)"; bash $KEEP/vtk.sh $(basename $K) $O
 echo "== calls of every new object against self_symbols and the bindings (undefined names no landed row defines and no table binds)"
 python3 - $K $O <<'P'
 import sys,os,re,subprocess
