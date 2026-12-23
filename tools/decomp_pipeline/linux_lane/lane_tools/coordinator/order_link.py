@@ -4,10 +4,10 @@ Run in the repo root. It reads
   link_order_first.tsv     a home (row_object) before the object with a differing copy of its function (link.exe keeps the first pick-any copy)
   link_order_startup.txt   the objects with start-up code, in retail's order; never broken
   link_order_rings.tsv     pairs known to have no order (each wants to be first): left out, printed as a number
-and the pairs on the command line (as a kit would add them). Without --write it only reports; exit 0 = every pair stands right. With --write it orders the
+and the pairs on the command line (as a kit would add them); a thin row there counts as the row it includes. Without --write it only reports; exit 0 = every pair stands right. With --write it orders the
 file again, keeping every other object where it is as far as possible, and adds the command line's pairs to link_order_first.tsv. Exit 1 = a pair stands wrong
 (no --write), a row is missing, or a new ring: then nothing is written and the pairs of the ring are printed; the copy has to be cured."""
-import collections, heapq, sys
+import collections, glob, heapq, re, sys
 O = 'rebuild/oracles/link_order'
 def rd(p): return [l.rstrip('\n').split('\t') for l in open(O + p, encoding='utf-8') if l.strip()]
 def order(objs, E):
@@ -30,6 +30,17 @@ def ring(rest, E):
     v = min(x for x in rest if pre[x]); seen = []
     while v not in seen: seen.append(v); v = min(pre[v])
     return (seen[seen.index(v):] + [v])[::-1]
+def owner(a, have, src=None):
+    """the row whose object holds row a: a itself, or for a thin row (no line of its own) the row it includes; '' when there is none"""
+    seen = []
+    while a not in have:
+        if a in seen: return ''
+        seen.append(a); t = (src or read)(a); m = re.search(r'^[ \t]*#[ \t]*include[ \t]*"[^"\n]*_([0-9a-f]{8})\.cpp"', t, re.M)
+        if not m: return ''
+        a = m[1]
+    return a
+def read(a):
+    f = glob.glob('rebuild/src/compiled/%s/%s/*_%s.cpp' % (a[:2], a[2:4], a)); return open(f[0], encoding='utf-8', errors='replace').read() if f else ''
 def solve(objs, first, start, rings, new=()):
     """-> (new order or None, messages)"""
     pairs = [p for p in dict.fromkeys(list(first) + list(new)) if p not in rings]; have = set(objs); msg = []
@@ -42,7 +53,11 @@ def solve(objs, first, start, rings, new=()):
     return out, msg
 def main(argv):
     new = [tuple(x.lower().replace('0x', '').split(':')) for x in argv if ':' in x]; write = '--write' in argv
-    objs = [q[0] for q in rd('.txt')]; F = rd('_first.tsv')[1:]; first = [(q[0], q[1]) for q in F]; start = [q[0] for q in rd('_startup.txt')]; rings = {(q[0], q[1]) for q in rd('_rings.tsv')[1:]}
+    objs = [q[0] for q in rd('.txt')]; have = set(objs)
+    if new:
+        r = [(owner(a, have) or a, owner(b, have) or b) for a, b in new]; same = sum(a == b for a, b in r); new = [p for p in dict.fromkeys(r) if p[0] != p[1]]
+        if same: print('%d pairs are one object (thin rows)' % same)
+    F = rd('_first.tsv')[1:]; first = [(q[0], q[1]) for q in F]; start = [q[0] for q in rd('_startup.txt')]; rings = {(q[0], q[1]) for q in rd('_rings.tsv')[1:]}
     out, msg = solve(objs, first, start, rings, new)
     if out is None: print('\n'.join(msg)); return 1
     bad = wrong(objs, [p for p in dict.fromkeys(first + new + list(zip(start, start[1:]))) if p not in rings and p[0] != p[1]])

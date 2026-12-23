@@ -13,5 +13,8 @@ class T(unittest.TestCase):
         out, m = O.solve(A, [('e', 'b')], ['b', 'e'], set()); self.assertIsNone(out); self.assertIn('ring', m[0]); self.assertIn('b', m[0]); self.assertIn('e', m[0])
     def test_known_ring_left_out(self): self.assertEqual(O.solve(A, [('e', 'b')], ['b', 'e'], {('e', 'b')})[0], A)
     def test_missing(self): self.assertEqual(O.solve(A, [('x', 'b')], [], set()), (None, ['no line in link_order.txt: x']))
+    def test_thin_row(self):
+        src = {'x': '#include "../00/00/A_0000000b.cpp"\n', '0000000b': '#include "A_0000000c.cpp"\n', 'y': '// #include "A_0000000c.cpp"\n', 'z': '#include "A_0000000z.h"\n'}
+        o = lambda a: O.owner(a, {'0000000c'}, lambda r: src.get(r, '')); self.assertEqual([o(a) for a in ('0000000c', 'x', 'y', 'z', 'none')], ['0000000c', '0000000c', '', '', ''])
     def test_wrong(self): self.assertEqual(O.wrong(A, [('e', 'b'), ('a', 'b')]), [('e', 'b')])
 if __name__ == '__main__': unittest.main()

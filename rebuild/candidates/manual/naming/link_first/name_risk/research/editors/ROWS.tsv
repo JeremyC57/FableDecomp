@@ -2143,7 +2143,7 @@ row	editor	lists	claim	changed
 00741b60	calls	PTRREF RS3		
 00741c10	calls	RS6:G027		
 00741ce0	copies	RS3 RS6:G029		
-00741db0	calls	RS3 RS5		
+00741db0	copies	RS3 RS5		
 00741ee0	copies	RS3		
 00741fe0	copies	RS3		
 007420c0	copies	RS3		
@@ -3350,7 +3350,7 @@ row	editor	lists	claim	changed
 008db030	copies	RS3	B	
 008db0e0	copies	RS3	B	
 008db190	copies	RS3	B	
-008ddfb0	calls	PTRREF RS3		
+008ddfb0	copies	PTRREF RS3		
 008de650	tables	RS2		
 008dfef0	tables	RS2		
 008dff50	tables	RS2		
