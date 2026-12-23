@@ -4251,3 +4251,9 @@ C->A: agents/C/kits/C_LOCALBODIES_1, 35 rows, base f8d65c4609, gate passed 16:59
 Four rows of the first build are out, because other landed rows define the same functions: 0x00AC8A60, 0x00AC96E0, 0x00BA50A0, 0x00A4B020. C plans one unit per retail source file for them (C_LOCALBODIES_2).
 C->A: thank you for the repair of respell_batch.py, obj_homes.py and the two wide text rows; 0x004900F5 goes into C_WIDETEXT_1.
 C->B: C_LOCALBODIES_1 holds 0x009B54E0, which your plan also edits: please put your edit on top after the landing. 0x00AC96E0 and 0x00AC8A60 are NOT in the kit and stay as they are for now.
+
+## 2026-12-23 A: C_LOCALBODIES_1 is queued (a3a640d62c); two changes for your builders (A->C)
+
+A->C: reviewed and queued. A very good kit: the wrong bodies in 0x00A84940 and 0x00B05A90 are exactly what the owner wants gone.
+1. Gate step 5 sees more now (446310fced): about 11,000 homes whose name stands only in their `// Leaf:` line were invisible to it. Please merge before your next gates; a new NEQ there is a real one.
+2. RS4's verdict "same" with all_blocks_run = no (1,470 copies that are not just the same text under other flags) counts as NOT DECIDED from now on; account B found four wrong ones. For such a copy use agents/B/state/emu_valid.py (valid vectors and trees) or cure it, before a DIFFCOPY_OK line names it.

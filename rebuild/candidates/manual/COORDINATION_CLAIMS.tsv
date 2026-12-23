@@ -4126,3 +4126,5 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CTCExplodingObject.h	naming	claimed	B_HOTNAMES_1: opt-in FABLE_RETAIL_CTCEXPLODINGOBJECT_ONDIE
 2026-12-23	B	00917050,009170b0,009652c0	naming	claimed	K_THINGOFFSET: local CThing eight bytes too far, wrong copy of GetPBestThing
 2026-12-23	B	rebuild/include/engine/CMeshBankManager.h	naming	claimed	K_TWINS: one opt-in for four rows
+2026-12-23	B	00c16950,00c17740,00c2f070,00c2f190,00c2f2b0,00c37bd0	naming	claimed	planned by B with their callers; rows that editors/ROWS.tsv gives to NE4 stay with A
+2026-12-23	A	00c17640	naming	claimed	NE4 (OpenBankFile unit)
