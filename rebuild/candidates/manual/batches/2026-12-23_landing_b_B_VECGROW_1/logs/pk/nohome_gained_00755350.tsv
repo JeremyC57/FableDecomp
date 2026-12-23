@@ -1,0 +1,14 @@
+??$_Construct@U?$pair@MPBVCAnimationEntry@@@std@@U12@@std@@YAXPAU?$pair@MPBVCAnimationEntry@@@0@ABU10@@Z
+??$_Destroy@PAU?$pair@MPBVCAnimationEntry@@@std@@@std@@YAXPAU?$pair@MPBVCAnimationEntry@@@0@0@Z
+??$_Destroy@U?$pair@MPBVCAnimationEntry@@@std@@@std@@YAXPAU?$pair@MPBVCAnimationEntry@@@0@@Z
+??$__destroy@PAU?$pair@MPBVCAnimationEntry@@@std@@U12@@std@@YAXPAU?$pair@MPBVCAnimationEntry@@@0@00@Z
+??$__destroy_aux@PAU?$pair@MPBVCAnimationEntry@@@std@@@std@@YAXPAU?$pair@MPBVCAnimationEntry@@@0@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAU?$pair@MPBVCAnimationEntry@@@std@@PAU12@@std@@YAPAU?$pair@MPBVCAnimationEntry@@@0@PAU10@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAU?$pair@MPBVCAnimationEntry@@@std@@IU12@@std@@YAPAU?$pair@MPBVCAnimationEntry@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+??0?$pair@MPBVCAnimationEntry@@@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@U?$pair@MPBVCAnimationEntry@@@std@@V?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@2@@std@@IAEXXZ
+?_M_set@?$vector@U?$pair@MPBVCAnimationEntry@@@std@@V?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@2@@std@@IAEXPAU?$pair@MPBVCAnimationEntry@@@2@00@Z
+?allocate@?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@std@@QAEPAU?$pair@MPBVCAnimationEntry@@@2@IPBX@Z
+?deallocate@?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@std@@QAEXPAU?$pair@MPBVCAnimationEntry@@@2@I@Z
+?size@?$vector@U?$pair@MPBVCAnimationEntry@@@std@@V?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@2@@std@@QBEIXZ

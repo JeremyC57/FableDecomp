@@ -1,0 +1,5 @@
+??$_Construct@VC2DVector@@V1@@std@@YAXPAVC2DVector@@ABV1@@Z
+??$__uninitialized_copy@PBVC2DVector@@PAV1@@std@@YAPAVC2DVector@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0C2DVector@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+?allocate@?$allocator@VC2DVector@@@std@@QAEPAVC2DVector@@IPBX@Z

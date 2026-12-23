@@ -2623,9 +2623,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0040e9a0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/40/global_FillCHeroMarriageInfoCHeroMarriageIn_0040e9a0.cpp'
         TestSource = '00/40/global_FillCHeroMarriageInfoCHeroMarriageIn_0040e9a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '_global_0040e9a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -275807,9 +275808,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0052b9d0'
-        Module = 'std'
+        Module = 'std::vector<CThingTypeInfo>'
         Source = '00/52/std_vectorInsertNComplexElementsDup_0052b9d0.cpp'
         TestSource = '00/52/std_vectorInsertNComplexElementsDup_0052b9d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0052b9d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -276317,7 +276319,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0052a960'
-        Module = 'std'
+        Module = 'std::vector<ThingLList>'
         Source = '00/52/std_vectorInsertN8ByteElements_0052a960.cpp'
         TestSource = '00/52/std_vectorInsertN8ByteElements_0052a960_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -282468,9 +282470,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00526fe0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/52/global_CopyBackwardSNamedPair0C00526fe0_00526fe0.cpp'
         TestSource = '00/52/global_CopyBackwardSNamedPair0C00526fe0_00526fe0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00526fe0_TEST PASS'
     }
     [pscustomobject]@{
@@ -284180,6 +284183,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/40/std_uninitializedfilln_0040eac0.cpp'
         TestSource = '00/40/std_uninitializedfilln_0040eac0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0040eac0_TEST PASS'
     }
     [pscustomobject]@{
@@ -286710,6 +286714,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/52/std_uninitializedcopy_00527bb0.cpp'
         TestSource = '00/52/std_uninitializedcopy_00527bb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00527bb0_TEST PASS'
     }
     [pscustomobject]@{
@@ -289990,7 +289995,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004edd13'
-        Module = 'std::vector<CPrizeScoreDef,std::allocator<CPrizeScoreDef> >'
+        Module = 'std::vector<CPrizeScoreDef>'
         Source = '00/4e/stdvectorCPrizeScoreDefstdallocatorCPrizeScoreDef_Minsertoverflow_004edd13.cpp'
         TestSource = '00/4e/stdvectorCPrizeScoreDefstdallocatorCPrizeScoreDef_Minsertoverflow_004edd13_test.cpp'
         PassPattern = '004edd13_TEST PASS'
@@ -292929,7 +292934,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00674030'
-        Module = 'std::vector<pair<EExpressionType, CEntry> >'
+        Module = 'std::vector<std::pair<EExpressionType, CExpressionSet::CEntry> >'
         Source = '00/67/stdvectorpairEExpressionTypeCEntry_Mallocateandcopy_00674030.cpp'
         TestSource = '00/67/stdvectorpairEExpressionTypeCEntry_Mallocateandcopy_00674030_test.cpp'
         PassPattern = '00674030_TEST PASS'
@@ -295354,6 +295359,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/75/STL_fill_00758220.cpp'
         TestSource = '00/75/STL_fill_00758220_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00758220_TEST PASS'
     }
     [pscustomobject]@{
@@ -311464,6 +311470,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/52/STL_fill_00527c10.cpp'
         TestSource = '00/52/STL_fill_00527c10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00527c10_TEST PASS'
     }
     [pscustomobject]@{
@@ -313752,6 +313759,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/52/STL_uninitializedfilln_00526e40.cpp'
         TestSource = '00/52/STL_uninitializedfilln_00526e40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00526e40_TEST PASS'
     }
     [pscustomobject]@{
@@ -315487,9 +315495,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004117c0'
-        Module = 'std::vector'
+        Module = 'std::vector<CActionInputControl>'
         Source = '00/41/stdvector_Minsertoverflow_004117c0.cpp'
         TestSource = '00/41/stdvector_Minsertoverflow_004117c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '004117c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -315501,9 +315510,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00411db0'
-        Module = 'std::vector'
+        Module = 'std::vector<CActionInputControl>'
         Source = '00/41/stdvector_Mfillinsert_00411db0.cpp'
         TestSource = '00/41/stdvector_Mfillinsert_00411db0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00411db0_TEST PASS'
     }
     [pscustomobject]@{
@@ -315680,9 +315690,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0047c140'
-        Module = 'std::vector'
+        Module = 'std::vector<CHeroLogBook::CHeroLogBookEntry>'
         Source = '00/47/stdvector_Minsertoverflow_0047c140.cpp'
         TestSource = '00/47/stdvector_Minsertoverflow_0047c140_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0047c140_TEST PASS'
     }
     [pscustomobject]@{
@@ -316625,9 +316636,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00720f40'
-        Module = 'std::vector'
+        Module = 'std::vector<std::pair<CSkeletalMorphs::CEntry, float> >'
         Source = '00/72/stdvector_Minsertoverflow_00720f40.cpp'
         TestSource = '00/72/stdvector_Minsertoverflow_00720f40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00720f40_TEST PASS'
     }
     [pscustomobject]@{
@@ -316695,9 +316707,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00759290'
-        Module = 'std::vector'
+        Module = 'std::vector<std::pair<EBodyLocation, CWoundMorphs::CEntry> >'
         Source = '00/75/stdvector_Mfillinsert_00759290.cpp'
         TestSource = '00/75/stdvector_Mfillinsert_00759290_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00759290_TEST PASS'
     }
     [pscustomobject]@{
@@ -317220,7 +317233,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00755350'
-        Module = 'std::vector'
+        Module = 'std::vector<std::pair<float, CAnimationEntry const *> >'
         Source = '00/75/stdvector_Minsertoverflow_00755350.cpp'
         TestSource = '00/75/stdvector_Minsertoverflow_00755350_test.cpp'
         PassPattern = '00755350_TEST PASS'
@@ -317304,7 +317317,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0081c160'
-        Module = 'std::vector'
+        Module = 'std::vector<CSkeletalMorphs::CEntry>'
         Source = '00/81/stdvector_Minsertoverflow_0081c160.cpp'
         TestSource = '00/81/stdvector_Minsertoverflow_0081c160_test.cpp'
         PassPattern = '0081c160_TEST PASS'
@@ -317480,7 +317493,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009e3330'
-        Module = 'std::vector'
+        Module = 'std::vector<CVertexBufferWin32 *>'
         Source = '00/9e/stdvector_Minsertoverflow_009e3330.cpp'
         TestSource = '00/9e/stdvector_Minsertoverflow_009e3330_test.cpp'
         PassPattern = '009e3330_TEST PASS'
@@ -318328,7 +318341,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ae6a70'
-        Module = 'std::vector'
+        Module = 'std::vector<C3DQuad2>'
         Source = '00/ae/stdvector_Minsertoverflow_00ae6a70.cpp'
         TestSource = '00/ae/stdvector_Minsertoverflow_00ae6a70_test.cpp'
         PassPattern = '00ae6a70_TEST PASS'
@@ -318524,7 +318537,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b43e10'
-        Module = 'std::vector'
+        Module = 'std::vector<CEngineMap *>'
         Source = '00/b4/stdvector_Minsertoverflow_00b43e10.cpp'
         TestSource = '00/b4/stdvector_Minsertoverflow_00b43e10_test.cpp'
         PassPattern = '00b43e10_TEST PASS'
@@ -335263,7 +335276,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00470bf0'
-        Module = 'std::vector<pair<unsigned long, CDefString>>'
+        Module = 'std::vector<std::pair<unsigned long, CDefString> >'
         Source = '00/47/stdvectorpairunsignedlongCDefString_Minsertoverflow_00470bf0.cpp'
         TestSource = '00/47/stdvectorpairunsignedlongCDefString_Minsertoverflow_00470bf0_test.cpp'
         PassPattern = '00470bf0_TEST PASS'
@@ -355060,7 +355073,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ae5a30'
-        Module = 'std::vector'
+        Module = 'std::vector<C3DVertexBlend2>'
         Source = '00/ae/stdvector_Mallocateandcopy_00ae5a30.cpp'
         TestSource = '00/ae/stdvector_Mallocateandcopy_00ae5a30_test.cpp'
         PassPattern = '00ae5a30_TEST PASS'
@@ -356652,9 +356665,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008f6bb0'
-        Module = 'std::vector'
+        Module = 'std::vector<CHeightMapCell>'
         Source = '00/8f/stdvector_Minsertoverflow_008f6bb0.cpp'
         TestSource = '00/8f/stdvector_Minsertoverflow_008f6bb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008f6bb0_TEST PASS'
     }
     [pscustomobject]@{
@@ -357561,9 +357575,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0098d240'
-        Module = 'std::vector'
+        Module = 'std::vector<C4DVector>'
         Source = '00/98/stdvector_Minsertoverflow_0098d240.cpp'
         TestSource = '00/98/stdvector_Minsertoverflow_0098d240_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0098d240_TEST PASS'
     }
     [pscustomobject]@{

@@ -1,0 +1,42 @@
+orphan check: 37 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14267 live self addresses added)
+orphan check: 37 symbols lose their last address
+orphan check: 32540 landed candidate objects
+orphan check: preprocessor cache 32448 hits, 92 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32508 hits, 32 compiled ($S/orphan_cache)
+  ??$_M_allocate_and_copy@PBV?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@?$vector@V?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$allocator@V?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@2@@std@@QAEPAV?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@1@IPBV21@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy_backward@PAUSCameraTagEntry@@PAU1@H@std@@YIPAUSCameraTagEntry@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy_backward@UElement@N0052b9d0@@@N0052b9d0@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy_backward_ptrs@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PAU10@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAUSCameraTagEntry@@PAU1@@std@@YIPAUSCameraTagEntry@@PAU1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PBU10@0PAU10@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@UElement@N0052b9d0@@@N0052b9d0@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAUCEntry@CSharerParserOutputToDebugContextMapper@@IU12@@std@@YIPAUCEntry@CSharerParserOutputToDebugContextMapper@@PAU12@IABU12@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAUSCameraTagEntry@@IU1@@std@@YIPAUSCameraTagEntry@@PAU1@IABU1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAUSCameraTagEntry@@IU1@@std@@YIPAUSCameraTagEntry@@PAU1@IABU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@UElement@N0052b9d0@@@N0052b9d0@@YIPAUElement@0@PAU10@IABU10@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$fill@PAUCEntry@CSharerParserOutputToDebugContextMapper@@U12@@std@@YIXPAUCEntry@CSharerParserOutputToDebugContextMapper@@0ABU12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$fill@PAUSCameraTagEntry@@U1@@std@@YIXPAUSCameraTagEntry@@0ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$fill@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0ABU10@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$fill@UElement@N0052b9d0@@@N0052b9d0@@YIXPAUElement@0@0ABU10@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$uninitialized_fill_n@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PAU10@IABU10@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCharString@FableCopy_00527bb0@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_SNamedPair0C_00526fe0@@YIPAUSNamedPair0C@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Fill@@YIXPAVCHeroMarriageInfo@@0ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@?$vector@VC2DVector@@U?$allocator@VC2DVector@@@std@@@std@@QAEPAVC2DVector@@IPBV3@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@VCPrizeScoreDef@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@QAEXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@2@IABU32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@UElement@N0052b9d0@@@N0052b9d0@@QAEXPAUElement@2@IABU32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@USCameraTagEntry@@@std@@QAEXPAUSCameraTagEntry@@IABU3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@F@std@@QAEXPAFABFABU__true_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@PAVCUnprovenElement_009e3330@@V?$allocator@PAVCUnprovenElement_009e3330@@@std@@@std@@IAEXPAPAVCUnprovenElement_009e3330@@ABQAV3@ABU__true_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@PAVCUnprovenElement_00b43e10@@V?$allocator@PAVCUnprovenElement_00b43e10@@@std@@@std@@IAEXPAPAVCUnprovenElement_00b43e10@@ABQAV3@ABU__true_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@KVCDefString@@@std@@@std@@QAEXPAU?$pair@KVCDefString@@@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@V?$allocator@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@2@@std@@QAEXPAU?$pair@VCEntry@CSkeletalMorphs@@M@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@std@@QAEXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@UElement@N0052b9d0@@@N0052b9d0@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@USCameraTagEntry@@@std@@QAEXPAUSCameraTagEntry@@ABU3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@QAEXPAVCHeroLogBookEntry@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCPrizeScoreDef@@@std@@QAEXPAVCPrizeScoreDef@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCUnprovenElement_00755350@@V?$allocator@VCUnprovenElement_00755350@@@std@@@std@@IAEXPAVCUnprovenElement_00755350@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCUnprovenElement_0081c160@@V?$allocator@VCUnprovenElement_0081c160@@@std@@@std@@IAEXPAVCUnprovenElement_0081c160@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCUnprovenElement_00ae6a70@@V?$allocator@VCUnprovenElement_00ae6a70@@@std@@@std@@IAEXPAVCUnprovenElement_00ae6a70@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,11 @@
+??$_Construct@USCameraTagEntry@@U1@@std@@YAXPAUSCameraTagEntry@@ABU1@@Z
+??$__copy_backward_ptrs@PAUSCameraTagEntry@@PAU1@@std@@YAPAUSCameraTagEntry@@PAU1@00ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??$uninitialized_fill_n@PAUSCameraTagEntry@@IU1@@std@@YAPAUSCameraTagEntry@@PAU1@IABU1@@Z
+??0SCameraTagEntry@@QAE@ABU0@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?_M_clear@?$vector@USCameraTagEntry@@@std@@QAEXXZ
+?_M_set@?$vector@USCameraTagEntry@@@std@@QAEXPAUSCameraTagEntry@@00@Z
+?allocate@?$vector@USCameraTagEntry@@@std@@QAEPAUSCameraTagEntry@@I@Z
+?size@?$vector@USCameraTagEntry@@@std@@QBEIXZ

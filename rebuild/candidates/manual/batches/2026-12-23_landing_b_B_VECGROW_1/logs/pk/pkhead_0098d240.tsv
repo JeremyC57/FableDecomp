@@ -1,0 +1,7 @@
+# leaf ?_M_insert_overflow@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEXPAVC4DVector@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Construct@VC4DVector@@V1@@std@@YAXPAVC4DVector@@ABV1@@Z
+EQ	EQ	0098bf70	a,b	pickany	62	62	y	y	??$__uninitialized_copy@PAVC4DVector@@PAV1@@std@@YIPAVC4DVector@@PAV1@00ABU__false_type@0@@Z
+EQ	EQ	0098bfb0	a,b	pickany	58	58	y	y	??$__uninitialized_fill_n@PAVC4DVector@@IV1@@std@@YIPAVC4DVector@@PAV1@IABV1@ABU__false_type@0@@Z

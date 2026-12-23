@@ -1,75 +1,58 @@
-// Behaviour test for 0x00674030 std::vector<pair<EExpressionType, CExpressionSet::CEntry> >::_M_allocate_and_copy: a block of n
-// entries comes from malloc (none for n == 0), [first, last) is copy-constructed into its front, and the block is returned.
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-#ifndef _MSC_VER
-#define __forceinline inline
-#endif
+// Behaviour test for 0x00674030 std::vector<std::pair<EExpressionType, CExpressionSet::CEntry> >::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
+// Links with the row's object: the member under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <malloc.h>
 
-enum EExpressionType { EXPRESSION_TYPE_NONE = -1, EXPRESSION_TYPE_0 = 0 };
-struct Second { EExpressionType Type; int AnimIndex; };
-
-namespace nav {
+enum EExpressionType { EXPRESSION_0 };
+class CExpressionSet { public: class CEntry { public: unsigned long W[2]; }; };
+namespace std {
 struct __false_type { };
-
-template <class _T1, class _T2> struct pair {
-    _T1 first;
-    _T2 second;
-    pair() {}
-    pair(const pair& p) : first(p.first), second(p.second) {}
-};
-
-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-
-template <class _InputIter, class _ForwardIter>
-FABLE_FORCEINLINE _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
-{
-    _ForwardIter __cur = __result;
-    for (; __first != __last; ++__first, ++__cur)
-        _Construct(&*__cur, *__first);
-    return __cur;
-}
-
-template <class _Tp> class allocator {
-public:
-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)std::malloc(__n * sizeof(_Tp)) : 0; }
-};
-
+template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+template <class _Tp> class allocator;
 template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
 public:
     _Tp* _M_start;
     _Tp* _M_finish;
-    struct : _Alloc { _Tp* _M_data; } _M_end_of_storage;
-    template <class _ForwardIterator>
-    _Tp* _M_allocate_and_copy(unsigned int __n, _ForwardIterator __first, _ForwardIterator __last)
-    {
-        _Tp* __result = _M_end_of_storage.allocate(__n);
-        __uninitialized_copy(__first, __last, __result, __false_type());
-        return __result;
-    }
+    _Tp* _M_end_of_storage;
+protected:
+    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
 };
 }
+typedef std::pair<EExpressionType, CExpressionSet::CEntry> Element;
 
-typedef nav::pair<EExpressionType, Second> Entry;
+enum { WORDS = 3 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+{
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
+    return true;
+}
+
+class CTestVector : public std::vector<Element> {
+public:
+    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
+};
 
 int main()
 {
-    Entry src[3];
-    for (int i = 0; i < 3; ++i) {
-        src[i].first = (EExpressionType)(i * 10 - 1);
-    }
-    for (int i = 0; i < 3; ++i) { *(int*)&src[i].second.Type = 100 + i; src[i].second.AnimIndex = 200 + i; }
-    nav::vector<Entry> v;
-    Entry* block = v._M_allocate_and_copy(5u, (const Entry*)src, (const Entry*)(src + 3));
-    if (block == 0) { std::printf("00674030_TEST FAIL\n"); return 1; }
-    for (int i = 0; i < 3; ++i)
-        if ((int)block[i].first != i * 10 - 1 || *(int*)&block[i].second.Type != 100 + i || (int)block[i].second.AnimIndex != 200 + i) {
-            std::printf("00674030_TEST FAIL\n"); return 1;
-        }
-    std::free(block);
-    if (v._M_allocate_and_copy(0u, (const Entry*)src, (const Entry*)src) != 0) { std::printf("00674030_TEST FAIL\n"); return 1; }
-    std::printf("00674030_TEST PASS\n");
+    static unsigned long src[4 * WORDS];
+    const Element* first = (const Element*)src;
+    CTestVector v;
+    int i;
+    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
+    Element* p = v.Copy(6, first, first + 4);
+    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
+    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
+    free(p);
+    p = v.Copy(1, first + 2, first + 3);
+    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
+    free(p);
+    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
+    printf("00674030_TEST PASS\n");
     return 0;
 }

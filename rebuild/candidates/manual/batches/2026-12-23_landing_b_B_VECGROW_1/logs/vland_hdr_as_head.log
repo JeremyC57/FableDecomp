@@ -1,0 +1,33 @@
+addr       parity           behav  name
+0040e9a0   MATCH            PASS   fill
+0047c140   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCHeroLogBookEntry@CHeroLogBook@@PAV12@@std@@YIPAVCHeroLogBookEntry@CHeroLogBook@@PAV12@00ABU__false_type@0@@Z -> 0047b670 labelled 'std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,unsigned_int*,std::allocator<unsigned_int>_>'
+0047c140   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAVCHeroLogBookEntry@CHeroLogBook@@IV12@@std@@YIPAVCHeroLogBookEntry@CHeroLogBook@@PAV12@IABV12@ABU__false_type@0@@Z -> 0047b6c0 labelled 'std::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>'
+0047c140   RELOCATION_MATCH PASS   _M_insert_overflow
+00720f40   WARN RELOC_NAME: ??$__uninitialized_copy@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@PAU12@@std@@YIPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@PAU10@00ABU__false_type@0@@Z -> 0071f180 labelled '_global::UninitCopy_0071f180'
+00720f40   RELOCATION_MATCH PASS   _M_insert_overflow
+00ae5a30   RELOCATION_MATCH PASS   _M_allocate_and_copy
+
+WINS: 4
+  0040e9a0 MATCH std::??$fill@PAVCActionInputControl@@V1@@std@@YIXPAVCActionInputControl@@0ABV1@@Z
+  0047c140 RELOCATION_MATCH std::vector<CHeroLogBook::CHeroLogBookEntry>::?_M_insert_overflow@?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@IAEXPAVCHeroLogBookEntry@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z
+  00720f40 RELOCATION_MATCH std::vector<std::pair<CSkeletalMorphs::CEntry, float> >::?_M_insert_overflow@?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@V?$allocator@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@2@@std@@IAEXPAU?$pair@VCEntry@CSkeletalMorphs@@M@2@ABU32@ABU__false_type@2@I_N@Z
+  00ae5a30 RELOCATION_MATCH std::vector<C3DVertexBlend2>::??$_M_allocate_and_copy@PBVC3DVertexBlend2@@@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@IAEPAVC3DVertexBlend2@@IPBV2@0@Z
+addr       parity           behav  name
+0046eb9e   RELOCATION_MATCH PASS   _M_allocate_and_copy
+004edd13   RELOCATION_MATCH PASS   _M_insert_overflow
+00759290   WARN RELOC_NAME: ??$uninitialized_fill_n@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@IU12@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PAU10@IABU10@@Z -> 007587e0 labelled '_Cons_val<std::allocator<std::pair<long_const_,CShopItem>_>,std::pair<long_const_,CShopItem>,std::_Cons_val<std::allocator<std::pair<long_const_,CShopItem>_>,std::pair<long_const_,CShopItem>,std::pair<long_const_,class_CShopItem>_>'
+00759290   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 3
+  0046eb9e RELOCATION_MATCH std::vector<C2DVector>::??$_M_allocate_and_copy@PBVC2DVector@@@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEPAVC2DVector@@IPBV2@0@Z
+  004edd13 RELOCATION_MATCH std::vector<CPrizeScoreDef>::?_M_insert_overflow@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@IAEXPAVCPrizeScoreDef@@ABV3@ABU__false_type@2@I_N@Z
+  00759290 RELOCATION_MATCH std::vector<std::pair<EBodyLocation, CWoundMorphs::CEntry> >::?_M_fill_insert@?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@2@@std@@QAEXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@2@IABU32@@Z
+addr       parity           behav  name
+00470bf0   RELOCATION_MATCH PASS   _M_insert_overflow
+00674030   RELOCATION_MATCH PASS   _M_allocate_and_copy
+0098d240   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 3
+  00470bf0 RELOCATION_MATCH std::vector<std::pair<unsigned long, CDefString> >::?_M_insert_overflow@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@IAEXPAU?$pair@KVCDefString@@@2@ABU32@ABU__false_type@2@I_N@Z
+  00674030 RELOCATION_MATCH std::vector<std::pair<EExpressionType, CExpressionSet::CEntry> >::??$_M_allocate_and_copy@PBU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@?$vector@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$allocator@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@2@@std@@IAEPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@1@IPBU21@0@Z
+  0098d240 RELOCATION_MATCH std::vector<C4DVector>::?_M_insert_overflow@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@IAEXPAVC4DVector@@ABV3@ABU__false_type@2@I_N@Z

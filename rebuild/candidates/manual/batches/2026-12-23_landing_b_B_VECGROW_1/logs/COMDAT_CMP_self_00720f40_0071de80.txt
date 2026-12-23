@@ -1,0 +1,9 @@
+selection	2	2	same
+size	270	270	same
+value	0	0	same
+bytes	67eb45ea41b7174e52dfad301efa1d85a0a173b6	67eb45ea41b7174e52dfad301efa1d85a0a173b6	same
+relocs	3	3	same
+  reloc	+40	type 20	_malloc
+  reloc	+e2	type 20	??$__uninitialized_copy@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@PAU12@@std@@YIPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+f0	type 20	_free
+IDENTICAL

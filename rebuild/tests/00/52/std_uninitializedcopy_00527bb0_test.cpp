@@ -1,45 +1,56 @@
-#include <cstdio>
-#include <new>
-struct __false_type { __false_type() { } };
-static int g_stringCopies = 0;
-class CCharString { public:
-    const char* m_pData;
-    CCharString() : m_pData("") { }
-    CCharString(const CCharString& other) : m_pData(other.m_pData) { ++g_stringCopies; }
+// Behaviour test for 0x00527BB0 std::__uninitialized_copy(first, last, result, tag): copies [first, last) into raw storage and returns the end; the element is CThingTypeInfo.
+// Links with the row's object: the function under test is declared only.
+#include <stdio.h>
+#include <string.h>
+
+// The string class of the element: declared as retail has it, defined here with a reference count.
+static int g_live = 0;                       // references held by all strings
+class CCharString {
+public:
+    CCharString(const CCharString& other);
+    ~CCharString();
+    const CCharString& operator=(const CCharString& other);
+    unsigned long Data;
 };
-struct SNamedRecord0C { long m_word0; long m_word4; CCharString m_name; SNamedRecord0C() : m_word0(0), m_word4(0) { } };
-static const char* g_texts[4] = { "zero", "one", "two", "three" };
-typedef SNamedRecord0C TElem;
-static void Fill(TElem& e, int i)
-{
-    e.m_word0 = i; e.m_word4 = 2 * i + 1; e.m_name.m_pData = g_texts[i];
+CCharString::CCharString(const CCharString& other) : Data(other.Data) { ++g_live; }
+CCharString::~CCharString() { --g_live; }
+const CCharString& CCharString::operator=(const CCharString& other) { Data = other.Data; return *this; }
+class CThingTypeInfo { public: long DefType; unsigned long ThingTypeFlags; CCharString DefClassType; };
+namespace std {
+struct __false_type { };
+template <class _I, class _O> _O __fastcall __uninitialized_copy(_I first, _I last, _O result, const __false_type&);
 }
-static bool Check(const TElem& e, int i)
+typedef CThingTypeInfo Element;
+
+enum { WORDS = 3 };
+static unsigned long g_block[12 * WORDS];
+static Element* At(int i) { return (Element*)g_block + i; }
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
 {
-    return e.m_word0 == i && e.m_word4 == 2 * i + 1 && e.m_name.m_pData == g_texts[i];
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = v * 16 + i;
 }
-static TElem* UninitCopy(const TElem* first, const TElem* last, TElem* result, const __false_type&)
+static bool Is(const Element* p, unsigned int v)
 {
-    TElem* cur = result;
-    for (; first != last; ++first, ++cur)
-        new ((void*)cur) TElem(*first);
-    return cur;
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != v * 16 + i) return false;
+    return true;
 }
+// elements 1 .. 12
+static void Reset() { for (int i = 0; i < 12; ++i) Fill(At(i), i + 1); }
+static bool Untouched(int from, int to) { for (int i = from; i < to; ++i) if (!Is(At(i), i + 1)) return false; return true; }
+
 int main()
 {
-    static double srcStorage[4 * sizeof(TElem) / sizeof(double) + 2];
-    static double dstStorage[4 * sizeof(TElem) / sizeof(double) + 2];
-    TElem* src = (TElem*)srcStorage;
-    TElem* dst = (TElem*)dstStorage;
     int i;
-    for (i = 0; i < 3; ++i) { new ((void*)(src + i)) TElem(); Fill(src[i], i + 1); }
-    __false_type tag;
-    TElem* end = UninitCopy(src, src + 3, dst, tag);
-    bool ok = end == dst + 3;
-    for (i = 0; i < 3; ++i) if (!Check(dst[i], i + 1)) ok = false;
-    if (UninitCopy(src, src, dst + 3, tag) != dst + 3) ok = false;
-    if (g_stringCopies != 3) ok = false;
-    if (!ok) { std::printf("00527bb0_TEST FAIL\n"); return 1; }
-    std::printf("00527bb0_TEST PASS\n");
+    static unsigned long one[WORDS];
+    const Element& x = *(const Element*)one;
+    Fill((Element*)one, 99);
+    Reset();
+    std::__false_type tag;
+    if (std::__uninitialized_copy(At(1), At(4), At(6), tag) != At(9)) { printf("FAIL end\n"); return 1; }
+    for (i = 0; i < 3; ++i) if (!Is(At(6 + i), 2 + i)) { printf("FAIL element %d\n", i); return 1; }
+    if (!Untouched(0, 6) || !Untouched(9, 12)) { printf("FAIL outside\n"); return 1; }
+    if (g_live != 3) { printf("FAIL references %d\n", g_live); return 1; }
+    if (std::__uninitialized_copy(At(2), At(2), At(10), tag) != At(10) || !Untouched(9, 12)) { printf("FAIL empty\n"); return 1; }
+    printf("00527bb0_TEST PASS\n");
     return 0;
 }

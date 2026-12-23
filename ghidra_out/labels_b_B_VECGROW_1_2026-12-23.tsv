@@ -1,0 +1,22 @@
+address	name	evidence
+0040e9a0	std::fill	called only by _M_fill_insert 0x00411DB0 of vector<CActionInputControl>, twice; 28-byte elements.
+0040ff80	std::__uninitialized_copy	called only by _M_insert_overflow 0x004117C0 and _M_fill_insert 0x00411DB0 of vector<CActionInputControl>; 28-byte elements.
+004117c0	std::vector<CActionInputControl>::_M_insert_overflow	its one caller is _M_fill_insert 0x00411DB0 of vector<CActionInputControl>, which resize 0x004129F0 calls; 28-byte elements.
+00411db0	std::vector<CActionInputControl>::_M_fill_insert	28-byte elements; called by resize 0x004129F0 of vector<CActionInputControl>, landed under that name.
+00470bf0	std::vector<std::pair<unsigned long, CDefString> >::_M_insert_overflow	its one caller is _M_fill_insert 0x00470A9C of the same vector, landed under that name.
+0047c140	std::vector<CHeroLogBook::CHeroLogBookEntry>::_M_insert_overflow	called by CHeroLogBook::AddLogEntry 0x0047AD46 and 0x0047ADD6 and by push_back 0x0047C4C0 of the same vector; three CWideString (Ego_r.pdb).
+004edd13	std::vector<CPrizeScoreDef>::_M_insert_overflow	its one caller is 0x004EDC8F in _M_fill_insert 0x004EDB3E of the same vector; stride 0x30 = CPrizeScoreDef (Ego_r.pdb).
+00526fe0	std::__copy_backward	called only by _M_fill_insert 0x0052B9D0 of vector<CThingTypeInfo> and at 0x00527BFC in the stub beside it.
+0052a960	std::vector<ThingLList>::_M_insert_overflow	its one caller is _M_fill_insert 0x0052B150 of vector<ThingLList>, the type of CThingManager::UpdateLists (Ego_r.pdb).
+0052b9d0	std::vector<CThingTypeInfo>::_M_fill_insert	called by resize 0x0052BEA0 of vector<CThingTypeInfo>, the vector at +0x3C of CThingManager (Ego_r.pdb).
+00674030	std::vector<std::pair<EExpressionType, CExpressionSet::CEntry> >::_M_allocate_and_copy	its one caller is operator= 0x00674400 of the entry vector of CExpressionSet::Expressions, a CVectorMap<EExpressionType, CExpressionSet::CEntry> (Ego_r.pdb); 12-byte elements.
+00720f40	std::vector<std::pair<CSkeletalMorphs::CEntry, float> >::_M_insert_overflow	called by AddMorph 0x0071CF70 and by push_back 0x007216F0 of the same vector; 12-byte elements.
+00755350	std::vector<std::pair<float, CAnimationEntry const *> >::_M_insert_overflow	called by CTCLook::UpdateTurningAnims 0x00754050 for its table of turning animations.
+00759290	std::vector<std::pair<EBodyLocation, CWoundMorphs::CEntry> >::_M_fill_insert	reached from insert 0x00759520 and from 0x00759648 of the entry vector of a CVectorMap<EBodyLocation, CWoundMorphs::CEntry> (Ego_r.pdb); 44-byte elements.
+0081c160	std::vector<CSkeletalMorphs::CEntry>::_M_insert_overflow	its one caller is _M_fill_insert 0x0081CF90 of vector<CSkeletalMorphs::CEntry>, which resize 0x0081DF50 (FableWin.pdb) calls.
+008f6bb0	std::vector<CHeightMapCell>::_M_insert_overflow	called by _M_fill_insert 0x008F6C90 of the same vector; 12-byte cells.
+0098d240	std::vector<C4DVector>::_M_insert_overflow	called by push_back 0x0098D820 of the same vector, which SetPixelShaderConstant 0x0098B390 uses; 16-byte elements.
+009e3330	std::vector<CVertexBufferWin32 *>::_M_insert_overflow	its one caller is _M_fill_insert 0x009E3430 of vector<CVertexBufferWin32*>, the type of CFontManager::VertexBuffers (Ego_r.pdb).
+00ae5a30	std::vector<C3DVertexBlend2>::_M_allocate_and_copy	its one caller is operator= 0x00AE6690 of vector<C3DVertexBlend2>, the vertex blends of C3DGroup2 (Ego_r.pdb).
+00ae6a70	std::vector<C3DQuad2>::_M_insert_overflow	called from _M_fill_insert 0x00AE6E60 of vector<C3DQuad2>, which resize 0x00AE7AA0 (FableWin.pdb) calls.
+00b43e10	std::vector<CEngineMap *>::_M_insert_overflow	its one caller is _M_fill_insert 0x00B43F80 of vector<CEngineMap*>, the type of CEngineWorldMap::MapList (Ego_r.pdb).

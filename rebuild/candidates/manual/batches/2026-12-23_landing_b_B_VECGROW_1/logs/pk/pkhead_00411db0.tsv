@@ -1,0 +1,18 @@
+# leaf ?_M_fill_insert@?$vector@USCameraTagEntry@@@std@@QAEXPAUSCameraTagEntry@@IABU3@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0SCameraTagEntry@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ	EQ	0040e9a0	a	pickany	40	40	y	y	??$fill@PAUSCameraTagEntry@@U1@@std@@YIXPAUSCameraTagEntry@@0ABU1@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@USCameraTagEntry@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$vector@USCameraTagEntry@@@std@@QAEPAUSCameraTagEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@USCameraTagEntry@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@USCameraTagEntry@@@std@@QAEXPAUSCameraTagEntry@@00@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??$_Construct@USCameraTagEntry@@U1@@std@@YAXPAUSCameraTagEntry@@ABU1@@Z
+EQ	EQ	0040eac0	a,a2	pickany	70	70	y	y	??$__uninitialized_fill_n@PAUSCameraTagEntry@@IU1@@std@@YIPAUSCameraTagEntry@@PAU1@IABU1@ABU__false_type@0@@Z
+EQ	EQ	0040eb60	a	pickany	73	73	y	y	??$__copy_backward@PAUSCameraTagEntry@@PAU1@H@std@@YIPAUSCameraTagEntry@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+EQ	EQ	0040ff80	a,a2	pickany	74	74	y	y	??$__uninitialized_copy@PAUSCameraTagEntry@@PAU1@@std@@YIPAUSCameraTagEntry@@PAU1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_backward_ptrs@PAUSCameraTagEntry@@PAU1@@std@@YAPAUSCameraTagEntry@@PAU1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$uninitialized_fill_n@PAUSCameraTagEntry@@IU1@@std@@YAPAUSCameraTagEntry@@PAU1@IABU1@@Z
+EQ	EQ	004117c0	a	pickany	243	243	y	y	?_M_insert_overflow@?$vector@USCameraTagEntry@@@std@@QAEXPAUSCameraTagEntry@@ABU3@ABU__false_type@2@I_N@Z

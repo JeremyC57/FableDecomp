@@ -1,90 +1,77 @@
-// behaviour test for 0x009E3330 std::vector<CUnprovenElement_009e3330*>::_M_insert_overflow: middle insert of n copies (head, fill, tail), append-at-end without the tail copy, growth to size + max(size, n), old block freed
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <stddef.h>
-class CUnprovenElement_009e3330;
-namespace stlp_test {
+// Behaviour test for 0x009E3330 std::vector<CVertexBufferWin32*>::_M_insert_overflow(position, x, tag, n, atEnd), the overload for plain data: the block grows to size + max(size, n), the head, n copies of x and (unless atEnd) the tail go into it, the old block is freed.
+// Links with the row's object: the member under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+class CVertexBufferWin32;
+namespace std {
 struct __true_type { };
-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
-static int gFrees = 0;
-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
-{
-    return (__last == __first) ? __result
-        : ((char*)std::memmove(__result, __first, ((const char*)__last - (const char*)__first))) + ((const char*)__last - (const char*)__first);
-}
-template <class _OutputIter, class _Size, class _Tp>
-inline _OutputIter fill_n(_OutputIter __first, _Size __n, const _Tp& __value)
-{
-    for (; __n > 0; --__n, ++__first) *__first = __value;
-    return __first;
-}
-template <class _Tp> class allocator {
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
 public:
-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)std::malloc(__n * sizeof(_Tp)) : 0; }
-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) { ++gFrees; std::free(__p); } }
-};
-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc { public: _Value _M_data; };
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Tp* _M_start; _Tp* _M_finish; _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    typedef _Tp* pointer;
-    typedef unsigned int size_type;
-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
 protected:
-    void _M_clear() { this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start); }
-    void _M_set(pointer __s, pointer __f, pointer __e) { this->_M_start = __s; this->_M_finish = __f; this->_M_end_of_storage._M_data = __e; }
-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __true_type&, size_type __fill_len, bool __atend = false)
-    {
-        const size_type __old_size = size();
-        const size_type __len = __old_size + (max)(__old_size, __fill_len);
-        pointer __new_start = this->_M_end_of_storage.allocate(__len);
-        pointer __new_finish = (pointer)__copy_trivial(this->_M_start, __position, __new_start);
-        __new_finish = fill_n(__new_finish, __fill_len, __x);
-        if (!__atend)
-            __new_finish = (pointer)__copy_trivial(__position, this->_M_finish, __new_finish);
-        _M_clear();
-        _M_set(__new_start, __new_finish, __new_start + __len);
-    }
+    void _M_insert_overflow(_Tp* position, const _Tp& x, const __true_type&, unsigned int n, bool atEnd);
 };
 }
-typedef CUnprovenElement_009e3330* T;
-static T mk(unsigned int v) { return (T)(size_t)v; }
-class CProbe : public stlp_test::vector<T> {
-public:
-    CProbe() { this->_M_start = 0; this->_M_finish = 0; this->_M_end_of_storage._M_data = 0; }
-    ~CProbe() { std::free(this->_M_start); }
-    void Overflow(unsigned int pos, T x, unsigned int n, bool atend)
-    {
-        _M_insert_overflow(this->_M_start + pos, x, stlp_test::__true_type(), n, atend);
-    }
-    unsigned int Cap() const { return (unsigned int)(this->_M_end_of_storage._M_data - this->_M_start); }
-};
-static int Check()
+typedef CVertexBufferWin32* Element;
+
+enum { WORDS = 1 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
 {
-    CProbe v;
-    v.Overflow(0, mk(0x10), 1, true);                      // empty: len = 0 + max(0, 1) = 1
-    if (v.size() != 1 || v.Cap() != 1 || v._M_start[0] != mk(0x10) || stlp_test::gFrees != 0) return 1;
-    v.Overflow(1, mk(0x20), 1, true);                      // push_back growth: len = 1 + 1 = 2, old block freed
-    if (v.size() != 2 || v.Cap() != 2 || v._M_start[1] != mk(0x20) || stlp_test::gFrees != 1) return 2;
-    v.Overflow(1, mk(0x30), 3, false);                     // middle insert of 3: len = 2 + max(2, 3) = 5
-    unsigned int want[5] = { 0x10, 0x30, 0x30, 0x30, 0x20 };
-    if (v.size() != 5 || v.Cap() != 5 || stlp_test::gFrees != 2) return 3;
-    for (int i = 0; i < 5; ++i) if (v._M_start[i] != mk(want[i])) return 4;
-    v.Overflow(0, mk(0x40), 0, false);                     // zero fill: len = 5 + 5 = 10, contents kept
-    if (v.size() != 5 || v.Cap() != 10) return 5;
-    for (int i = 0; i < 5; ++i) if (v._M_start[i] != mk(want[i])) return 6;
-    v.Overflow(2, mk(0x50), 1, true);                      // atend: the tail is dropped (callers pass atend only at end())
-    if (v.size() != 3 || v._M_start[2] != mk(0x50) || v._M_start[1] != mk(0x30)) return 7;
-    return 0;
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
 }
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
+    return true;
+}
+
+static int g_hook = 0;                       // the run-time library frees blocks of its own before main
+static int g_frees = 0;
+static void* g_freed = 0;
+extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
+
+class CTestVector : public std::vector<Element> {
+public:
+    void Overflow(int pos, const Element& x, unsigned int n, bool atEnd) { _M_insert_overflow(_M_start + pos, x, std::__true_type(), n, atEnd); }
+};
+
+// size elements 1, 2, 3 .., then n copies of 99 before element pos
+static bool Run(int size, int pos, unsigned int n, bool atEnd)
+{
+    static unsigned long old[8 * WORDS];
+    unsigned long one[WORDS];
+    CTestVector v;
+    int i;
+    v._M_start = size ? (Element*)old : 0;
+    v._M_finish = v._M_start + size;
+    v._M_end_of_storage = v._M_finish;
+    for (i = 0; i < size; ++i) Fill(v._M_start + i, i + 1);
+    Fill((Element*)one, 99);
+    g_frees = 0;
+    g_hook = 1;
+    v.Overflow(pos, *(Element*)one, n, atEnd);
+    g_hook = 0;
+    const int total = atEnd ? pos + (int)n : size + (int)n;
+    if (v._M_finish - v._M_start != total) return false;
+    if (v._M_end_of_storage - v._M_start != size + (size < (int)n ? (int)n : size)) return false;
+    if (g_frees != (size ? 1 : 0) || (size && g_freed != old)) return false;
+    for (i = 0; i < total; ++i)
+        if (!Is(v._M_start + i, i < pos ? i + 1 : i < pos + (int)n ? 99 : i - (int)n + 1)) return false;
+    return true;
+}
+
 int main()
 {
-    int r = Check();
-    if (r != 0) { std::printf("009e3330_TEST FAIL %d\n", r); return 1; }
-    std::printf("009e3330_TEST PASS\n");
+    if (!Run(0, 0, 1, true)) { printf("FAIL first element\n"); return 1; }
+    if (!Run(3, 3, 1, true)) { printf("FAIL push_back\n"); return 1; }
+    if (!Run(4, 1, 1, false)) { printf("FAIL one in the middle\n"); return 1; }
+    if (!Run(4, 2, 3, false)) { printf("FAIL three in the middle\n"); return 1; }
+    if (!Run(2, 0, 7, false)) { printf("FAIL more than size\n"); return 1; }
+    printf("009e3330_TEST PASS\n");
     return 0;
 }

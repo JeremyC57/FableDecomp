@@ -1,38 +1,43 @@
-#include <cstdio>
-#include <new>
+// Behaviour test for 0x0040FF80 std::__uninitialized_copy(first, last, result, tag): copies [first, last) into raw storage and returns the end; the element is CActionInputControl.
+// Links with the row's object: the function under test is declared only.
+#include <stdio.h>
+#include <string.h>
 
-struct SFloatCameraTagPair1C {
-    long m_00;
-    long m_04;
-    long m_08;
-    long m_0c;
-    long m_10;
-    long m_14;
-    long m_18;
-    SFloatCameraTagPair1C() { m_00 = 0; m_04 = 0; m_08 = 0; m_0c = 0; m_10 = 0; m_14 = 0; m_18 = 0; }
-    SFloatCameraTagPair1C(const SFloatCameraTagPair1C& o) : m_00(o.m_00), m_04(o.m_04), m_08(o.m_08), m_0c(o.m_0c), m_10(o.m_10), m_14(o.m_14), m_18(o.m_18) { }
-};
-struct __false_type { __false_type() { } };
-
-static SFloatCameraTagPair1C* UninitCopy(const SFloatCameraTagPair1C* first, const SFloatCameraTagPair1C* last, SFloatCameraTagPair1C* result, const __false_type&)
-{
-    SFloatCameraTagPair1C* cur = result;
-    for (; first != last; ++first, ++cur)
-        new (cur) SFloatCameraTagPair1C(*first);
-    return cur;
+class CActionInputControl { public: unsigned long W[7]; };
+namespace std {
+struct __false_type { };
+template <class _I, class _O> _O __fastcall __uninitialized_copy(_I first, _I last, _O result, const __false_type&);
 }
+typedef CActionInputControl Element;
+
+enum { WORDS = 7 };
+static unsigned long g_block[12 * WORDS];
+static Element* At(int i) { return (Element*)g_block + i; }
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+{
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = v * 16 + i;
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != v * 16 + i) return false;
+    return true;
+}
+// elements 1 .. 12
+static void Reset() { for (int i = 0; i < 12; ++i) Fill(At(i), i + 1); }
+static bool Untouched(int from, int to) { for (int i = from; i < to; ++i) if (!Is(At(i), i + 1)) return false; return true; }
 
 int main()
 {
-    SFloatCameraTagPair1C src[3], dst[4];
-    for (int i = 0; i < 3; ++i) { src[i].m_00 = i * 100 + 1; src[i].m_04 = i * 100 + 2; src[i].m_08 = i * 100 + 3; src[i].m_0c = i * 100 + 4; src[i].m_10 = i * 100 + 5; src[i].m_14 = i * 100 + 6; src[i].m_18 = i * 100 + 7; }
-    __false_type tag;
-    SFloatCameraTagPair1C* r = UninitCopy(src, src + 3, dst, tag);
-    bool ok = r == dst + 3;
-    for (int i = 0; i < 3; ++i) if (dst[i].m_00 != i * 100 + 1 || dst[i].m_04 != i * 100 + 2 || dst[i].m_08 != i * 100 + 3 || dst[i].m_0c != i * 100 + 4 || dst[i].m_10 != i * 100 + 5 || dst[i].m_14 != i * 100 + 6 || dst[i].m_18 != i * 100 + 7) ok = false;
-    if (dst[3].m_00 != 0 || dst[3].m_18 != 0) ok = false;
-    if (UninitCopy(src, src, dst + 2, tag) != dst + 2) ok = false;
-    if (!ok) { std::printf("0040ff80_TEST FAIL\n"); return 1; }
-    std::printf("0040ff80_TEST PASS\n");
+    int i;
+    static unsigned long one[WORDS];
+    const Element& x = *(const Element*)one;
+    Fill((Element*)one, 99);
+    Reset();
+    std::__false_type tag;
+    if (std::__uninitialized_copy(At(1), At(4), At(6), tag) != At(9)) { printf("FAIL end\n"); return 1; }
+    for (i = 0; i < 3; ++i) if (!Is(At(6 + i), 2 + i)) { printf("FAIL element %d\n", i); return 1; }
+    if (!Untouched(0, 6) || !Untouched(9, 12)) { printf("FAIL outside\n"); return 1; }
+    if (std::__uninitialized_copy(At(2), At(2), At(10), tag) != At(10) || !Untouched(9, 12)) { printf("FAIL empty\n"); return 1; }
+    printf("0040ff80_TEST PASS\n");
     return 0;
 }

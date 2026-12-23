@@ -1,0 +1,6 @@
+# leaf ??$_M_allocate_and_copy@PBV?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@?$vector@V?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$allocator@V?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@2@@std@@QAEPAV?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@1@IPBV21@0@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@V?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@std@@QAEPAV?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Construct@V?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V12@@std@@YAXPAV?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@ABV10@@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??$__uninitialized_copy@PBV?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@PAV12@@std@@YAPAV?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@PBV10@0PAV10@ABU__false_type@0@@Z

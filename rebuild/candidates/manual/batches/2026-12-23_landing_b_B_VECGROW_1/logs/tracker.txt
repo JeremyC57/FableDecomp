@@ -1,0 +1,34 @@
+moves 31 expected 31
+
+MOVE	0040e9a0	split_unknown	->	agree_pdb	1	??$fill@PAVCActionInputControl@@V1@@std@@YIXPAVCActionInputControl@@0ABV1@@Z
+MOVE	0040eac0	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAVCActionInputControl@@IV1@@std@@YIPAVCActionInputControl@@PAV1@IABV1@ABU__false_type@0@@Z
+MOVE	0040eb60	split_unknown	->	agree_std	1	??$__copy_backward@PAVCActionInputControl@@PAV1@H@std@@YIPAVCActionInputControl@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00411db0	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEXPAVCActionInputControl@@IABV3@@Z
+MOVE	0046eb9e	split_unknown	->	agree_std	1	??$_M_allocate_and_copy@PBVC2DVector@@@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEPAVC2DVector@@IPBV2@0@Z
+MOVE	00470bf0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@IAEXPAU?$pair@KVCDefString@@@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	0047c140	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@IAEXPAVCHeroLogBookEntry@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z
+MOVE	004edd13	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@IAEXPAVCPrizeScoreDef@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	00526e40	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAVCThingTypeInfo@@IV1@@std@@YIPAVCThingTypeInfo@@PAV1@IABV1@ABU__false_type@0@@Z
+MOVE	00526fe0	split_unknown	->	agree_std	1	??$__copy_backward@PAVCThingTypeInfo@@PAV1@H@std@@YIPAVCThingTypeInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00527bb0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAVCThingTypeInfo@@PAV1@@std@@YIPAVCThingTypeInfo@@PAV1@00ABU__false_type@0@@Z
+MOVE	00527c10	split_fixable	->	agree_std	1	??$fill@PAVCThingTypeInfo@@V1@@std@@YIXPAVCThingTypeInfo@@0ABV1@@Z
+MOVE	0052a960	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@UThingLList@@V?$allocator@UThingLList@@@std@@@std@@IAEXPAUThingLList@@ABU3@ABU__false_type@2@I_N@Z
+MOVE	0052b3d0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCThingTypeInfo@@V?$allocator@VCThingTypeInfo@@@std@@@std@@IAEXPAVCThingTypeInfo@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	0052b9d0	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VCThingTypeInfo@@V?$allocator@VCThingTypeInfo@@@std@@@std@@QAEXPAVCThingTypeInfo@@IABV3@@Z
+MOVE	00674030	split_unknown	->	agree_std	1	??$_M_allocate_and_copy@PBU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@?$vector@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$allocator@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@2@@std@@IAEPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@1@IPBU21@0@Z
+MOVE	00720f40	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@V?$allocator@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@2@@std@@IAEXPAU?$pair@VCEntry@CSkeletalMorphs@@M@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	00755350	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@U?$pair@MPBVCAnimationEntry@@@std@@V?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@2@@std@@IAEXPAU?$pair@MPBVCAnimationEntry@@@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	00758220	agree_descriptive	->	agree_pdb	1	??$fill@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@U12@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0ABU10@@Z
+MOVE	007586e0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@PAU12@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PAU10@00ABU__false_type@0@@Z
+MOVE	007587a0	split_unknown	->	agree_std	1	??$__copy_backward_ptrs@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@PAU12@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PAU10@00ABU__false_type@0@@Z
+MOVE	007587e0	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@IU12@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PAU10@IABU10@@Z
+MOVE	00759190	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@2@@std@@IAEXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	00759290	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@2@@std@@QAEXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@2@IABU32@@Z
+MOVE	0081c160	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCEntry@CSkeletalMorphs@@V?$allocator@VCEntry@CSkeletalMorphs@@@std@@@std@@IAEXPAVCEntry@CSkeletalMorphs@@ABV34@ABU__false_type@2@I_N@Z
+MOVE	008f6bb0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@IAEXPAVCHeightMapCell@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	0098d240	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@IAEXPAVC4DVector@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	009e3330	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@IAEXPAPAVCVertexBufferWin32@@ABQAV3@ABU__true_type@2@I_N@Z
+MOVE	00ae5a30	split_unknown	->	agree_std	1	??$_M_allocate_and_copy@PBVC3DVertexBlend2@@@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@IAEPAVC3DVertexBlend2@@IPBV2@0@Z
+MOVE	00ae6a70	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VC3DQuad2@@V?$allocator@VC3DQuad2@@@std@@@std@@IAEXPAVC3DQuad2@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	00b43e10	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@IAEXPAPAVCEngineMap@@ABQAV3@ABU__true_type@2@I_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

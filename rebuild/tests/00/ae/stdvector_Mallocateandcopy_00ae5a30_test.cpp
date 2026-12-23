@@ -1,37 +1,56 @@
-#include "fable_compiler.h"
+// Behaviour test for 0x00AE5A30 std::vector<C3DVertexBlend2>::_M_allocate_and_copy(n, first, last): a block for n elements that holds copies of [first, last), and no block for n == 0.
+// Links with the row's object: the member under test is declared only.
 #include <stdio.h>
 #include <stdlib.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define __cdecl
-#define __forceinline inline
-typedef __SIZE_TYPE__ PlacementSize;
-#else
-typedef unsigned int PlacementSize;
-#endif
-inline void* operator new(PlacementSize,void* p) { return p; }
-class C3DVertexBlend2 { public: unsigned long VertexIndex; float BlendValue; };
-#ifdef _MSC_VER
-extern "C" void* __cdecl malloc(unsigned int);
-extern "C" void __cdecl free(void*);
-#else
-#include <stdlib.h>
-#endif
+#include <string.h>
+#include <malloc.h>
+
+class C3DVertexBlend2 { public: unsigned long W[2]; };
 namespace std {
-struct __false_type { __false_type() {} };
-template<class T> class allocator { public: T* allocate(unsigned int n) { return n?(T*)malloc(n*sizeof(T)):0; } };
-template<class V,class T,class Alloc> class _STLP_alloc_proxy:public Alloc { public: V _M_data; };
-template<class T,class V> FABLE_FORCEINLINE void _Construct(T* p,const V& value) { new(p) T(value); }
-template<class Input,class Output> FABLE_FORCEINLINE Output __fastcall __uninitialized_copy(Input first,Input last,Output result,const __false_type&) { Output current=result; for(;first!=last;++first,++current) _Construct(&*current,*first); return current; }
-template<class T,class Alloc=allocator<T> > class vector { public: T* _M_start; T* _M_finish; _STLP_alloc_proxy<T*,T,Alloc> _M_end_of_storage; template<class Input> T* _M_allocate_and_copy(unsigned int n,Input first,Input last) { T* result=_M_end_of_storage.allocate(n); __uninitialized_copy(first,last,result,__false_type()); return result; } };
+struct __false_type { };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    template <class _It> _Tp* _M_allocate_and_copy(unsigned int n, _It first, _It last);
+};
+}
+typedef C3DVertexBlend2 Element;
+
+enum { WORDS = 2 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+{
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
+    return true;
 }
 
-typedef C3DVertexBlend2 Element;
-template Element* std::vector<Element>::_M_allocate_and_copy<const Element*>(unsigned int,const Element*,const Element*);
-int main() { Element src[3]; int i; for(i=0;i<3;++i) { src[i].VertexIndex=i*7+2; src[i].BlendValue=float(i)+0.25f; } std::vector<Element> v;
- Element* result=v._M_allocate_and_copy(5,(const Element*)src,(const Element*)src+3); if(!result || result==src) goto fail;
- for(i=0;i<3;++i) if(result[i].VertexIndex!=src[i].VertexIndex || result[i].BlendValue!=src[i].BlendValue) goto fail; free(result);
- result=v._M_allocate_and_copy(0,(const Element*)src,(const Element*)src); if(result) { free(result); goto fail; }
- result=v._M_allocate_and_copy(2,(const Element*)src,(const Element*)src); if(!result) goto fail; free(result);
- puts("00ae5a30_TEST PASS"); return 0; fail: puts("00ae5a30_TEST FAIL"); return 1;
+class CTestVector : public std::vector<Element> {
+public:
+    Element* Copy(unsigned int n, const Element* first, const Element* last) { return _M_allocate_and_copy(n, first, last); }
+};
+
+int main()
+{
+    static unsigned long src[4 * WORDS];
+    const Element* first = (const Element*)src;
+    CTestVector v;
+    int i;
+    for (i = 0; i < 4; ++i) Fill((Element*)src + i, i + 1);
+    Element* p = v.Copy(6, first, first + 4);
+    if (p == 0 || p == first || _msize(p) < 6 * sizeof(Element)) { printf("FAIL block\n"); return 1; }
+    for (i = 0; i < 4; ++i) if (!Is(p + i, i + 1) || !Is(first + i, i + 1)) { printf("FAIL element %d\n", i); return 1; }
+    free(p);
+    p = v.Copy(1, first + 2, first + 3);
+    if (!Is(p, 3)) { printf("FAIL one\n"); return 1; }
+    free(p);
+    if (v.Copy(0, first, first) != 0) { printf("FAIL none\n"); return 1; }
+    printf("00ae5a30_TEST PASS\n");
+    return 0;
 }

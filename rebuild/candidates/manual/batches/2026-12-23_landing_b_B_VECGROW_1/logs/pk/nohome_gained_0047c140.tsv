@@ -1,0 +1,10 @@
+??$_Construct@VCHeroLogBookEntry@CHeroLogBook@@V12@@std@@YIXPAVCHeroLogBookEntry@CHeroLogBook@@ABV12@@Z
+??$_Destroy@PAVCHeroLogBookEntry@CHeroLogBook@@@std@@YIXPAVCHeroLogBookEntry@CHeroLogBook@@0@Z
+??$_Destroy@VCHeroLogBookEntry@CHeroLogBook@@@std@@YIXPAVCHeroLogBookEntry@CHeroLogBook@@@Z
+??$__destroy@PAVCHeroLogBookEntry@CHeroLogBook@@V12@@std@@YIXPAVCHeroLogBookEntry@CHeroLogBook@@00@Z
+??$max@I@std@@YIABIABI0@Z
+?_M_clear@?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@IAEXPAVCHeroLogBookEntry@CHeroLogBook@@00@Z
+?allocate@?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@QAEPAVCHeroLogBookEntry@CHeroLogBook@@IPBX@Z
+?deallocate@?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@QAEXPAVCHeroLogBookEntry@CHeroLogBook@@I@Z
+?size@?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QBEIXZ

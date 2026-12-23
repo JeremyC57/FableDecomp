@@ -1,0 +1,10 @@
+selection	2	2	same
+size	209	209	same
+value	0	0	same
+bytes	bcc061fc72ed63cdcd32819a98844817230879dc	bcc061fc72ed63cdcd32819a98844817230879dc	same
+relocs	4	4	same
+  reloc	+31	type 20	_malloc
+  reloc	+64	type 20	_memmove
+  reloc	+9a	type 20	_memmove
+  reloc	+af	type 20	_free
+IDENTICAL

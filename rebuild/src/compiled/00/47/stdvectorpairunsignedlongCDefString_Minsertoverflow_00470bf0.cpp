@@ -1,74 +1,19 @@
-// std::vector<pair<unsigned long, CDefString>>::_M_insert_overflow(pair<unsigned long, CDefString>* position, const pair<unsigned long, CDefString>& x, const __false_type&, unsigned int fillLength, bool atEnd) -- STLport growth path: allocate old+max(old,n), copy the head, construct n copies of x, copy the tail unless inserting at the end, free the old block
-// Leaf: ?_M_insert_overflow@?$vector@U?$pair@KVCDefString@@@std@@
+// std::vector<std::pair<unsigned long, CDefString> >::_M_insert_overflow(position, x, tag, n, atEnd) -- STLport 4.6 _vector.c: grow the block to size + max(size, n) and put the head, n copies of x and (unless atEnd) the tail into it
+// Leaf: ?_M_insert_overflow@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@IAEXPAU?$pair@KVCDefString@@@2@ABU32@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00470BF0, 232 bytes, thiscall `ret 14h`; size TU with a frame pointer.
-// Identity (proven): reloc_bindings names it ?_M_insert_overflow@?$vector@U?$pair@KVCDefString@@@std@@...; its only caller is that vector's
-//   _M_fill_insert 0x00470A9C (landed).
+// Identity (proven): its one caller is _M_fill_insert 0x00470A9C of the same vector, landed under that name.
 // Callees: malloc 0x00BFEA0E, free 0x00BFEA14.
-// Shape (family K100, representative 0x00469FC8): the landed vector<CSoundBankEntry>::_M_insert_overflow 0x0046AECC
-//   verbatim with an 8-byte element (two dword moves per null-checked placement copy).
-#include "fable_compiler.h"
+// Form: explicit instantiation of the member of stlport/fable_containers.h on the element of engine/CDefString.h; it had a vector of its own.
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-extern "C" void* __cdecl malloc(unsigned int bytes);                                   // 0x00BFEA0E
-extern "C" void __cdecl free(void* block);                                            // 0x00BFEA14
-
-inline void* operator new(unsigned int, void* where) { return where; }
-
-class CDefString {                                       // Ego_r.pdb 4 bytes
-public:
-    long TablePos;
-    CDefString() : TablePos(-1) { }
-};
-
-namespace std {
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-};
-struct __false_type { };
-template <class T> FABLE_FORCEINLINE const T& (max)(const T& a, const T& b) { return a < b ? b : a; }
-template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-template <class T> FABLE_FORCEINLINE T* __uninitialized_copy(T* first, T* last, T* result, const __false_type&)
-{
-    T* cur = result;
-    for (; first != last; ++first, ++cur)
-        _Construct(cur, *first);
-    return cur;
-}
-template <class T> FABLE_FORCEINLINE T* __uninitialized_fill_n(T* first, unsigned int n, const T& x, const __false_type&)
-{
-    T* cur = first;
-    for (; n > 0; --n, ++cur)
-        _Construct(cur, x);
-    return cur;
-}
-template <class T> class vector {
-public:
-    T* _M_start;                    // +0x00
-    T* _M_finish;                   // +0x04
-    T* _M_end_of_storage;           // +0x08
-    unsigned int size() const { return _M_finish - _M_start; }
-    static FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
-    FABLE_FORCEINLINE void _M_clear() { if (_M_start != 0) free(_M_start); }
-    FABLE_FORCEINLINE void _M_set(T* s, T* f, T* e) { _M_start = s; _M_finish = f; _M_end_of_storage = e; }
-    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd);
-};
-template <class T> void vector<T>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd)
-{
-    const unsigned int oldSize = size();
-    const unsigned int length = oldSize + (max)(oldSize, fillLength);
-    T* newStart = allocate(length);
-    T* newFinish = __uninitialized_copy(_M_start, position, newStart, __false_type());
-    if (fillLength == 1) {
-        _Construct(newFinish, x);
-        ++newFinish;
-    }
-    else
-        newFinish = __uninitialized_fill_n(newFinish, fillLength, x, __false_type());
-    if (!atEnd)
-        newFinish = __uninitialized_copy(position, _M_finish, newFinish, __false_type());
-    _M_clear();
-    _M_set(newStart, newFinish, newStart + length);
-}
-template void vector<pair<unsigned long, CDefString> >::_M_insert_overflow(pair<unsigned long, CDefString>*, const pair<unsigned long, CDefString>&, const __false_type&, unsigned int, bool);
-}
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CDefString.h"
+template void std::vector<std::pair<unsigned long, CDefString>, std::allocator<std::pair<unsigned long, CDefString> > >::_M_insert_overflow(std::pair<unsigned long, CDefString> *, std::pair<unsigned long, CDefString> const &, std::__false_type const &, unsigned int, bool);

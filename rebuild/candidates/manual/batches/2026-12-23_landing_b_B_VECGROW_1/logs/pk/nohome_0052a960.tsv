@@ -1,0 +1,13 @@
+??$_Construct@UThingLList@@U1@@std@@YIXPAUThingLList@@ABU1@@Z
+??$_Destroy@PAUThingLList@@@std@@YIXPAUThingLList@@0@Z
+??$_Destroy@UThingLList@@@std@@YIXPAUThingLList@@@Z
+??$__destroy@PAUThingLList@@U1@@std@@YIXPAUThingLList@@00@Z
+??$__destroy_aux@PAUThingLList@@@std@@YIXPAUThingLList@@0ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAUThingLList@@IU1@@std@@YIPAUThingLList@@PAU1@IABU1@ABU__false_type@0@@Z
+??$max@I@std@@YIABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@UThingLList@@V?$allocator@UThingLList@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@UThingLList@@V?$allocator@UThingLList@@@std@@@std@@IAEXPAUThingLList@@00@Z
+?allocate@?$allocator@UThingLList@@@std@@QAEPAUThingLList@@IPBX@Z
+?deallocate@?$allocator@UThingLList@@@std@@QAEXPAUThingLList@@I@Z
+?size@?$vector@UThingLList@@V?$allocator@UThingLList@@@std@@@std@@QBEIXZ

@@ -1,0 +1,32 @@
+orphan check: 28 symbols to census (--symbols)
+orphan check: 32487 landed candidate objects
+orphan check: preprocessor cache 32487 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32487 hits, 0 compiled ($S/orphan_cache)
+  ??$_M_allocate_and_copy@PBU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@?$vector@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$allocator@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@2@@std@@IAEPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@1@IPBU21@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$_M_allocate_and_copy@PBVC2DVector@@@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEPAVC2DVector@@IPBV2@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$_M_allocate_and_copy@PBVC3DVertexBlend2@@@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@IAEPAVC3DVertexBlend2@@IPBV2@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__copy_backward@PAVCThingTypeInfo@@PAV1@H@std@@YIPAVCThingTypeInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAVCActionInputControl@@PAV1@@std@@YIPAVCActionInputControl@@PAV1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAVCThingTypeInfo@@PAV1@@std@@YIPAVCThingTypeInfo@@PAV1@00ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__uninitialized_fill_n@PAVCActionInputControl@@IV1@@std@@YIPAVCActionInputControl@@PAV1@IABV1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAVCThingTypeInfo@@IV1@@std@@YIPAVCThingTypeInfo@@PAV1@IABV1@ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$fill@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@U12@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0ABU10@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$fill@PAVCActionInputControl@@V1@@std@@YIXPAVCActionInputControl@@0ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$fill@PAVCThingTypeInfo@@V1@@std@@YIXPAVCThingTypeInfo@@0ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@2@@std@@QAEXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@2@IABU32@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_fill_insert@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEXPAVCActionInputControl@@IABV3@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_fill_insert@?$vector@VCThingTypeInfo@@V?$allocator@VCThingTypeInfo@@@std@@@std@@QAEXPAVCThingTypeInfo@@IABV3@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@FV?$allocator@F@std@@@std@@IAEXPAFABFABU__true_type@2@I_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ?_M_insert_overflow@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@IAEXPAPAVCEngineMap@@ABQAV3@ABU__true_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@IAEXPAPAVCVertexBufferWin32@@ABQAV3@ABU__true_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@IAEXPAU?$pair@KVCDefString@@@2@ABU32@ABU__false_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@MPBVCAnimationEntry@@@std@@V?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@2@@std@@IAEXPAU?$pair@MPBVCAnimationEntry@@@2@ABU32@ABU__false_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@V?$allocator@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@2@@std@@IAEXPAU?$pair@VCEntry@CSkeletalMorphs@@M@2@ABU32@ABU__false_type@2@I_N@Z: 3 landed objects define or reference it, 3 not cleared
+  ?_M_insert_overflow@?$vector@UThingLList@@V?$allocator@UThingLList@@@std@@@std@@IAEXPAUThingLList@@ABU3@ABU__false_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@VC3DQuad2@@V?$allocator@VC3DQuad2@@@std@@@std@@IAEXPAVC3DQuad2@@ABV3@ABU__false_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@IAEXPAVC4DVector@@ABV3@ABU__false_type@2@I_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ?_M_insert_overflow@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@IAEXPAVCActionInputControl@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCEntry@CSkeletalMorphs@@V?$allocator@VCEntry@CSkeletalMorphs@@@std@@@std@@IAEXPAVCEntry@CSkeletalMorphs@@ABV34@ABU__false_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@IAEXPAVCHeightMapCell@@ABV3@ABU__false_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@IAEXPAVCHeroLogBookEntry@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ?_M_insert_overflow@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@IAEXPAVCPrizeScoreDef@@ABV3@ABU__false_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared

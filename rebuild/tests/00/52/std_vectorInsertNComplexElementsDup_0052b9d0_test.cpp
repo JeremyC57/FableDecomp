@@ -1,100 +1,104 @@
-// 0052b9d0 N0052b9d0::vector<Element>::_M_fill_insert (STLport; catalog: vector_InsertN_ComplexElements_Dup)
-// Flags: /O2 /Oy /W3
-// Leaf: _M_fill_insert
-// Layout: oracle element stride 12 bytes and local copy/destruction call offsets; uncertain element identity.
-#include "fable_compiler.h"
-namespace N0052b9d0 {
-struct __false_type { __false_type() {} }; struct random_access_iterator_tag { random_access_iterator_tag() {} };
+// Behaviour test for 0x0052B9D0 std::vector<CThingTypeInfo>::_M_fill_insert(position, n, x): both branches inside the spare room, nothing for n == 0, x inside the vector, and the hand-over to _M_insert_overflow when there is no room.
+// Links with the row's object: the member under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-extern "C" void __cdecl free(void*);
-struct Buffer {
- unsigned int* _M_start; unsigned int* _M_finish; unsigned int* _M_end_of_storage;
- Buffer(); Buffer(const Buffer&); Buffer& operator=(const Buffer&);
- FABLE_FORCEINLINE ~Buffer() { if(_M_start) free(_M_start); }
+// The string class of the element: declared as retail has it, defined here with a reference count.
+static int g_live = 0;                       // references held by all strings
+class CCharString {
+public:
+    CCharString(const CCharString& other);
+    ~CCharString();
+    const CCharString& operator=(const CCharString& other);
+    unsigned long Data;
 };
-struct CCharStringData;
-struct CCharString {CCharStringData* PStringData;CCharString();CCharString(const CCharString&);~CCharString();CCharString& operator=(const CCharString&);};
-struct Element { unsigned int W0,W1; CCharString S; };
-void _Construct(Element*,const Element&);
-#pragma auto_inline(off)
-template<class T> __declspec(noinline) T* __fastcall __uninitialized_copy(T* first,T* last,T* out,const __false_type&) { for(;first!=last;++first,++out) _Construct(out,*first); return out; }
-template<class T> __declspec(noinline) T* __fastcall __copy_backward(T* first,T* last,T* out,const random_access_iterator_tag&,int*) { for(int n=int(last-first);n>0;--n) *--out=*--last; return out; }
-template<class T> __declspec(noinline) void __fastcall fill(T* first,T* last,const T& x) { for(;first!=last;++first) *first=x; }
-template<class T> __declspec(noinline) T* __fastcall __uninitialized_fill_n(T* first,unsigned int n,const T& x,const __false_type&) { for(;n>0;--n,++first) _Construct(first,x); return first; }
-#pragma auto_inline(on)
-template<class T> FABLE_FORCEINLINE T* __copy_backward_ptrs(T* first,T* last,T* out,const __false_type&) { return __copy_backward(first,last,out,random_access_iterator_tag(),(int*)0); }
-template<class T> struct vector {
- T* _M_start; T* _M_finish; T* _M_end_of_storage;
- void _M_insert_overflow(T* pos,const T& x,const __false_type&,unsigned int n,bool atend=false);
- void _M_fill_insert(T* pos,unsigned int n,const T& x);
+CCharString::CCharString(const CCharString& other) : Data(other.Data) { ++g_live; }
+CCharString::~CCharString() { --g_live; }
+const CCharString& CCharString::operator=(const CCharString& other) { Data = other.Data; return *this; }
+class CThingTypeInfo { public: long DefType; unsigned long ThingTypeFlags; CCharString DefClassType; };
+namespace std {
+struct __false_type { };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+    void _M_fill_insert(_Tp* position, unsigned int n, const _Tp& x);
+protected:
+    void _M_insert_overflow(_Tp* position, const _Tp& x, const __false_type&, unsigned int n, bool atEnd);
 };
-template<class T> void vector<T>::_M_fill_insert(T* pos,unsigned int n,const T& x) {
- if(n!=0) {
-  if((unsigned int)(_M_end_of_storage-_M_finish)>=n) {
-   T x_copy=x;
-   const unsigned int after=_M_finish-pos;
-   T* old_finish=_M_finish;
-   if(after>n) {
-    __uninitialized_copy(_M_finish-n,_M_finish,_M_finish,__false_type());
-    _M_finish+=n;
-    __copy_backward_ptrs(pos,old_finish-n,old_finish,__false_type());
-    fill(pos,pos+n,x_copy);
-   } else {
-    __uninitialized_fill_n(_M_finish,n-after,x_copy,__false_type());
-    _M_finish+=n-after;
-    __uninitialized_copy(pos,old_finish,_M_finish,__false_type());
-    _M_finish+=after;
-    fill(pos,old_finish,x_copy);
-   }
-  } else _M_insert_overflow(pos,x,__false_type(),n);
- }
 }
-template void vector<Element>::_M_fill_insert(Element*,unsigned int,const Element&);
+typedef CThingTypeInfo Element;
 
+enum { WORDS = 3 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+{
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
+    return true;
 }
 
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <new>
-namespace N0052b9d0 {
-
-#pragma pack(push,1)
-struct CCharStringData {unsigned int Value;unsigned char Padding[9];unsigned int Refs;};
-#pragma pack(pop)
-static int liveStringBlocks,destroyedStringBlocks;
-CCharString::CCharString():PStringData(0){}CCharString::CCharString(const CCharString& o):PStringData(o.PStringData){if(PStringData)++PStringData->Refs;}
-CCharString::~CCharString(){if(PStringData&&--PStringData->Refs==0){delete PStringData;--liveStringBlocks;++destroyedStringBlocks;}}
-CCharString& CCharString::operator=(const CCharString& o){if(PStringData!=o.PStringData){if(o.PStringData)++o.PStringData->Refs;if(PStringData&&--PStringData->Refs==0){delete PStringData;--liveStringBlocks;++destroyedStringBlocks;}PStringData=o.PStringData;}return *this;}
-void SetString(CCharString& s,unsigned int value){CCharString t;t.PStringData=new CCharStringData;std::memset(t.PStringData,0,sizeof *t.PStringData);t.PStringData->Value=value;t.PStringData->Refs=1;++liveStringBlocks;s=t;}
-
-static int overflowCalls;
-void _Construct(Element* p,const Element& o){new(p)Element(o);}
-template<class T>void vector<T>::_M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool){++overflowCalls;}
-void Init(Element& e,unsigned int n){e.W0=n;e.W1=n+1000;SetString(e.S,n);}
-unsigned int Key(const Element& e){return e.W0;}
-bool Payload(const Element& e,unsigned int n){return e.W0==n&&e.W1==n+1000&&e.S.PStringData->Value==n;}
-}
-
-
-namespace N0052b9d0 {
-bool Cross255(){
- if(sizeof(CCharStringData)!=17)return false;
- CCharStringData probe;if((unsigned int)((char*)&probe.Refs-(char*)&probe)!=13)return false;
- int initialLive=liveStringBlocks,initialDestroyed=destroyedStringBlocks;
- { CCharString root;SetString(root,123);CCharString* copies=(CCharString*)::operator new(300*sizeof(CCharString));
- for(int i=0;i<300;++i)new(copies+i)CCharString(root);
- if(root.PStringData->Refs!=301||liveStringBlocks!=initialLive+1)return false;
- copies[0]=root;if(root.PStringData->Refs!=301)return false;
- for(int j=0;j<45;++j)copies[j].~CCharString();
- if(root.PStringData->Refs!=256||liveStringBlocks!=initialLive+1)return false;
- copies[45].~CCharString();if(root.PStringData->Refs!=255||liveStringBlocks!=initialLive+1)return false;
- for(int k=46;k<300;++k)copies[k].~CCharString();
- if(root.PStringData->Refs!=1||liveStringBlocks!=initialLive+1)return false;
- ::operator delete(copies);
- }
- return liveStringBlocks==initialLive&&destroyedStringBlocks==initialDestroyed+1;
+// The landed growth path it calls; it only records the call here.
+static int g_overflows = 0;
+static Element* g_position;
+static unsigned int g_n;
+static bool g_atEnd;
+namespace std {
+template <> void vector<Element, allocator<Element> >::_M_insert_overflow(Element* position, const Element& x, const __false_type&, unsigned int n, bool atEnd)
+{
+    if (Is(&x, 99)) ++g_overflows;
+    g_position = position; g_n = n; g_atEnd = atEnd;
 }
 }
 
-int main(){using namespace N0052b9d0;if(!Cross255())return 100;{Element* a=(Element*)std::malloc(12*sizeof(Element));for(int i=0;i<5;++i){new(a+i)Element();Init(a[i],i+1);}Element x;Init(x,99);vector<Element> v={a,a+5,a+12};v._M_fill_insert(a+1,2,x);unsigned int want[]={1,99,99,2,3,4,5};for(int j=0;j<7;++j)if(!Payload(a[j],want[j]))return 1;if(a[1].S.PStringData!=x.S.PStringData||x.S.PStringData->Refs!=3)return 2;for(int k=0;k<7;++k)a[k].~Element();for(int q=0;q<3;++q){new(a+q)Element();Init(a[q],q+1);}v._M_finish=a+3;v._M_fill_insert(a+2,4,x);if(v._M_finish-a!=7||!Payload(a[6],3)||x.S.PStringData->Refs!=5)return 3;v._M_fill_insert(a+2,1,a[0]);if(v._M_finish-a!=8||!Payload(a[2],1)||a[0].S.PStringData->Refs!=2)return 4;v._M_fill_insert(a,0,x);v._M_end_of_storage=v._M_finish;v._M_fill_insert(a,1,x);if(overflowCalls!=1)return 5;for(int z=0;z<8;++z)a[z].~Element();std::free(a);}if(liveStringBlocks!=0)return 6;std::printf("0052b9d0_TEST PASS\n");return 0;}
+// size elements 1, 2, 3 .. in a block for twelve, then n copies of 99 (or of element inside) before element pos
+static bool Run(int size, int pos, unsigned int n, int inside)
+{
+    static unsigned long block[12 * WORDS];
+    unsigned long one[WORDS];
+    std::vector<Element> v;
+    int i;
+    memset(block, 0xEE, sizeof(block));
+    v._M_start = (Element*)block;
+    v._M_finish = v._M_start + size;
+    v._M_end_of_storage = v._M_start + 12;
+    for (i = 0; i < size; ++i) Fill(v._M_start + i, i + 1);
+    Fill((Element*)one, 99);
+    g_live = size;
+    v._M_fill_insert(v._M_start + pos, n, inside >= 0 ? v._M_start[inside] : *(Element*)one);
+    const int total = size + (int)n;
+    const int value = inside >= 0 ? inside + 1 : 99;
+    if (v._M_start != (Element*)block || v._M_finish - v._M_start != total || v._M_end_of_storage - v._M_start != 12) return false;
+    if (g_live != total) return false;               // one string per element, the copy of x is gone
+    for (i = 0; i < total; ++i)
+        if (!Is(v._M_start + i, i < pos ? i + 1 : i < pos + (int)n ? value : i - (int)n + 1)) return false;
+    for (i = total * WORDS; i < 12 * WORDS; ++i) if (block[i] != 0xEEEEEEEE) return false;
+    return g_overflows == 0;
+}
+
+int main()
+{
+    if (!Run(5, 2, 0, -1)) { printf("FAIL none\n"); return 1; }
+    if (!Run(6, 1, 2, -1)) { printf("FAIL long tail\n"); return 1; }
+    if (!Run(5, 3, 2, -1)) { printf("FAIL equal tail\n"); return 1; }
+    if (!Run(5, 4, 4, -1)) { printf("FAIL short tail\n"); return 1; }
+    if (!Run(5, 5, 3, -1)) { printf("FAIL at the end\n"); return 1; }
+    if (!Run(6, 1, 2, 3)) { printf("FAIL x inside\n"); return 1; }
+    if (!Run(9, 0, 3, -1)) { printf("FAIL exact room\n"); return 1; }
+
+    static unsigned long full[3 * WORDS], one[WORDS];
+    std::vector<Element> v;
+    v._M_start = (Element*)full;
+    v._M_finish = v._M_start + 2;
+    v._M_end_of_storage = v._M_start + 3;
+    Fill((Element*)one, 99);
+    v._M_fill_insert(v._M_start + 1, 2, *(Element*)one);
+    if (g_overflows != 1 || g_position != v._M_start + 1 || g_n != 2 || g_atEnd || v._M_finish != v._M_start + 2) { printf("FAIL no room\n"); return 1; }
+    printf("0052b9d0_TEST PASS\n");
+    return 0;
+}

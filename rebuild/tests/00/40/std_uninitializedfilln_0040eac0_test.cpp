@@ -1,56 +1,43 @@
-// behaviour test for 0x0040eac0 (std::__uninitialized_fill_n over 28-byte camera-tag entries)
+// Behaviour test for 0x0040EAC0 std::__uninitialized_fill_n(first, n, x, tag): n copies of x in raw storage, returns the end; the element is CActionInputControl.
+// Links with the row's object: the function under test is declared only.
 #include <stdio.h>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-static int g_stringCopies = 0, g_stringAssigns = 0;
-#include <new>
-enum EConversationProtagonist { CONVERSATION_PROTAGONIST_NONE };
-enum EConversationCameraPosition { CONVERSATION_CAMERA_POSITION_NONE };
-enum EConversationCameraFocus { CONVERSATION_CAMERA_FOCUS_NONE };
-enum EConversationCameraZoomType { CONVERSATION_CAMERA_ZOOM_NONE };
-enum EConversationCameraView { CONVERSATION_CAMERA_VIEW_NONE };
-struct SCameraTagEntry {                        // pair<float, CSubtitledMessage::CCameraTag> flattened, 28 bytes
-    float                       Time;                   // +0x00 (pair.first)
-    EConversationProtagonist    CameraPositionPerson;   // +0x04
-    EConversationCameraPosition CameraPosition;         // +0x08
-    EConversationProtagonist    CameraFocusPerson;      // +0x0C
-    EConversationCameraFocus    CameraFocusPosition;    // +0x10
-    EConversationCameraZoomType CameraZoomType;         // +0x14
-    EConversationCameraView     CameraView;             // +0x18
-    SCameraTagEntry(const SCameraTagEntry& o)
-        : Time(o.Time), CameraPositionPerson(o.CameraPositionPerson), CameraPosition(o.CameraPosition),
-          CameraFocusPerson(o.CameraFocusPerson), CameraFocusPosition(o.CameraFocusPosition),
-          CameraZoomType(o.CameraZoomType), CameraView(o.CameraView) {}
-};
-struct __false_type { __false_type() {} };
+#include <string.h>
+
+class CActionInputControl { public: unsigned long W[7]; };
 namespace std {
-template <class ForwardIter, class Size, class T>
-ForwardIter __fastcall __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&)
+struct __false_type { };
+template <class _I, class _S, class _T> _I __fastcall __uninitialized_fill_n(_I first, _S n, const _T& x, const __false_type&);
+}
+typedef CActionInputControl Element;
+
+enum { WORDS = 7 };
+static unsigned long g_block[12 * WORDS];
+static Element* At(int i) { return (Element*)g_block + i; }
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
 {
-    ForwardIter cur = first;
-    for (; n > 0; --n, ++cur)
-        new (cur) T(x);
-    return cur;
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = v * 16 + i;
 }
-template SCameraTagEntry* __fastcall __uninitialized_fill_n(SCameraTagEntry*, unsigned int, const SCameraTagEntry&, const __false_type&);
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != v * 16 + i) return false;
+    return true;
 }
+// elements 1 .. 12
+static void Reset() { for (int i = 0; i < 12; ++i) Fill(At(i), i + 1); }
+static bool Untouched(int from, int to) { for (int i = from; i < to; ++i) if (!Is(At(i), i + 1)) return false; return true; }
 
 int main()
 {
-    static double raw[64];
-    SCameraTagEntry* p = (SCameraTagEntry*)raw;
-    p[2].CameraView = (EConversationCameraView)-1;
-    static double xs[16];
-    SCameraTagEntry& x = *(SCameraTagEntry*)xs;
-    x.Time = 1.5f; x.CameraPositionPerson = (EConversationProtagonist)1; x.CameraPosition = (EConversationCameraPosition)2;
-    x.CameraFocusPerson = (EConversationProtagonist)3; x.CameraFocusPosition = (EConversationCameraFocus)4;
-    x.CameraZoomType = (EConversationCameraZoomType)5; x.CameraView = (EConversationCameraView)6;
-    __false_type tag;
-    SCameraTagEntry* e = std::__uninitialized_fill_n(p, 2u, x, tag);
-    int ok = e == p + 2 && p[0].Time == 1.5f && p[0].CameraView == 6 && p[1].CameraFocusPosition == 4 && p[1].CameraPositionPerson == 1
-          && p[2].CameraView == -1 && std::__uninitialized_fill_n(p, 0u, x, tag) == p;
-    if (!ok) { printf("0040eac0_TEST FAIL\n"); return 1; }
+    int i;
+    static unsigned long one[WORDS];
+    const Element& x = *(const Element*)one;
+    Fill((Element*)one, 99);
+    Reset();
+    std::__false_type tag;
+    if (std::__uninitialized_fill_n(At(3), 4u, x, tag) != At(7)) { printf("FAIL end\n"); return 1; }
+    for (i = 3; i < 7; ++i) if (!Is(At(i), 99)) { printf("FAIL element %d\n", i); return 1; }
+    if (!Untouched(0, 3) || !Untouched(7, 12)) { printf("FAIL outside\n"); return 1; }
+    if (std::__uninitialized_fill_n(At(8), 0u, x, tag) != At(8) || !Untouched(7, 12)) { printf("FAIL none\n"); return 1; }
     printf("0040eac0_TEST PASS\n");
     return 0;
 }

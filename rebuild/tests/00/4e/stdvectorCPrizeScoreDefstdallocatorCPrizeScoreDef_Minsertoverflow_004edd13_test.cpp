@@ -1,62 +1,83 @@
-// Behaviour test for 0x004edd13 std::vector<CPrizeScoreDef>::_M_insert_overflow(position, x, __false_type, n, atEnd): the
-// block grows to size + max(size, n), the prefix [start, position), n copies of x and (unless atEnd) the suffix
-// [position, finish) are copy-constructed in order, the old block is cleared and start/finish/end are re-set.
-#include <cstdio>
-#include <cstdlib>
-#include <new>
+// Behaviour test for 0x004EDD13 std::vector<CPrizeScoreDef>::_M_insert_overflow(position, x, tag, n, atEnd): the block grows to size + max(size, n), the head, n copies of x and (unless atEnd) the tail go into it, the old block goes.
+// Links with the row's object: the member under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
+class CPrizeScoreDef { public: unsigned long W[12]; };
+namespace std {
+struct __false_type { };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    void _M_insert_overflow(_Tp* position, const _Tp& x, const __false_type&, unsigned int n, bool atEnd);
+    void _M_clear();
+};
+}
+typedef CPrizeScoreDef Element;
+
+enum { WORDS = 12 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+{
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
+    return true;
+}
+
+// The two landed functions it calls: std::_Construct 0x004EAC30 and _M_clear 0x004EABC2.
+static int g_frees = 0;
+static void* g_freed = 0;
 static int g_copies = 0;
-static int g_clears = 0;
+namespace std {
+template <class _T1, class _T2> void __fastcall _Construct(_T1* p, const _T2& value);
+template <> void __fastcall _Construct(CPrizeScoreDef* p, const CPrizeScoreDef& value) { ++g_copies; memcpy(p, &value, sizeof(CPrizeScoreDef)); }
+template <> void vector<CPrizeScoreDef, allocator<CPrizeScoreDef> >::_M_clear() { if (_M_start) { ++g_frees; g_freed = _M_start; } }
+}
 
-struct ElemModel {                                  // CPrizeScoreDef stand-in (0x30 bytes retail)
-    long Key;
-    long Payload[11];
-    ElemModel() : Key(0) { for (int i = 0; i < 11; ++i) Payload[i] = 0; }
-    ElemModel(const ElemModel& o) : Key(o.Key) { ++g_copies; for (int i = 0; i < 11; ++i) Payload[i] = o.Payload[i]; }
+class CTestVector : public std::vector<Element> {
+public:
+    void Overflow(int pos, const Element& x, unsigned int n, bool atEnd) { _M_insert_overflow(_M_start + pos, x, std::__false_type(), n, atEnd); }
 };
 
-static void construct(ElemModel* p, const ElemModel& v) { if (p) new (p) ElemModel(v); }
-
-struct VecModel {
-    ElemModel* start; ElemModel* finish; ElemModel* end;
-    unsigned int size() const { return (unsigned int)(finish - start); }
-    void clear() { ++g_clears; std::free(start); }
-    void insert_overflow(ElemModel* position, const ElemModel& x, unsigned int n, bool atEnd)
-    {
-        const unsigned int oldSize = size();
-        const unsigned int length = oldSize + (oldSize < n ? n : oldSize);
-        ElemModel* newStart = length != 0 ? (ElemModel*)std::malloc(length * sizeof(ElemModel)) : 0;
-        ElemModel* cur = newStart;
-        for (ElemModel* p = start; p != position; ++p, ++cur) construct(cur, *p);
-        if (n == 1) { construct(cur, x); ++cur; }
-        else for (; n > 0; --n, ++cur) construct(cur, x);
-        if (!atEnd) for (ElemModel* p = position; p != finish; ++p, ++cur) construct(cur, *p);
-        clear();
-        start = newStart; finish = cur; end = newStart + length;
-    }
-};
-
-static int fail() { std::printf("004edd13_TEST FAIL\n"); return 1; }
+// size elements 1, 2, 3 .., then n copies of 99 before element pos
+static bool Run(int size, int pos, unsigned int n, bool atEnd)
+{
+    static unsigned long old[8 * WORDS];
+    unsigned long one[WORDS];
+    CTestVector v;
+    int i;
+    v._M_start = size ? (Element*)old : 0;
+    v._M_finish = v._M_start + size;
+    v._M_end_of_storage = v._M_finish;
+    for (i = 0; i < size; ++i) Fill(v._M_start + i, i + 1);
+    Fill((Element*)one, 99);
+    g_copies = 0;
+    g_frees = 0;
+    v.Overflow(pos, *(Element*)one, n, atEnd);
+    const int total = atEnd ? pos + (int)n : size + (int)n;
+    if (v._M_finish - v._M_start != total) return false;
+    if (v._M_end_of_storage - v._M_start != size + (size < (int)n ? (int)n : size)) return false;
+    if (g_frees != (size ? 1 : 0) || (size && g_freed != old)) return false;
+    if (g_copies != total) return false;
+    for (i = 0; i < total; ++i)
+        if (!Is(v._M_start + i, i < pos ? i + 1 : i < pos + (int)n ? 99 : i - (int)n + 1)) return false;
+    return true;
+}
 
 int main()
 {
-    VecModel v;
-    v.start = (ElemModel*)std::malloc(3 * sizeof(ElemModel));
-    for (int i = 0; i < 3; ++i) { new (v.start + i) ElemModel(); v.start[i].Key = 10 + i; v.start[i].Payload[11 - 1] = 100 + i; }
-    v.finish = v.start + 3; v.end = v.finish;
-    g_copies = 0;
-    ElemModel x; x.Key = 77; x.Payload[0] = 5;
-    v.insert_overflow(v.start + 1, x, 2, false);           // middle insert of two copies
-    if (v.size() != 5 || v.end - v.start != 6 || g_copies != 5 || g_clears != 1) return fail();
-    if (v.start[0].Key != 10 || v.start[1].Key != 77 || v.start[2].Key != 77 || v.start[3].Key != 11 || v.start[4].Key != 12) return fail();
-    if (v.start[2].Payload[0] != 5 || v.start[4].Payload[11 - 1] != 102) return fail();
-    v.end = v.finish;
-    v.insert_overflow(v.finish, x, 1, true);               // push_back path: one copy, no suffix
-    if (v.size() != 6 || v.end - v.start != 10 || g_copies != 11 || v.start[5].Key != 77) return fail();
-    v.end = v.finish;
-    v.insert_overflow(v.start, x, 9, false);               // n larger than size: length = size + n
-    if (v.size() != 15 || v.end - v.start != 15 || v.start[8].Key != 77 || v.start[9].Key != 10 || v.start[14].Key != 77) return fail();
-    std::free(v.start);
-    std::printf("004edd13_TEST PASS\n");
+    if (!Run(0, 0, 1, true)) { printf("FAIL first element\n"); return 1; }
+    if (!Run(3, 3, 1, true)) { printf("FAIL push_back\n"); return 1; }
+    if (!Run(4, 1, 1, false)) { printf("FAIL one in the middle\n"); return 1; }
+    if (!Run(4, 2, 3, false)) { printf("FAIL three in the middle\n"); return 1; }
+    if (!Run(2, 0, 7, false)) { printf("FAIL more than size\n"); return 1; }
+    printf("004edd13_TEST PASS\n");
     return 0;
 }

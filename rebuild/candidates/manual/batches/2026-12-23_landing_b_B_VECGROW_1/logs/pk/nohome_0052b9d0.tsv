@@ -1,0 +1,10 @@
+??$_Construct@VCThingTypeInfo@@V1@@std@@YIXPAVCThingTypeInfo@@ABV1@@Z
+??$__copy_backward_ptrs@PAVCThingTypeInfo@@PAV1@@std@@YIPAVCThingTypeInfo@@PAV1@00ABU__false_type@0@@Z
+??$uninitialized_fill_n@PAVCThingTypeInfo@@IV1@@std@@YIPAVCThingTypeInfo@@PAV1@IABV1@@Z
+??0CThingTypeInfo@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1CThingTypeInfo@@QAE@XZ
+??4CThingTypeInfo@@QAEAAV0@ABV0@@Z

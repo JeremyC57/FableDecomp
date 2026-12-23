@@ -1,0 +1,11 @@
+??$_Construct@VCHeightMapCell@@V1@@std@@YIXPAVCHeightMapCell@@ABV1@@Z
+??$_Destroy@PAVCHeightMapCell@@@std@@YIXPAVCHeightMapCell@@0@Z
+??$_Destroy@VCHeightMapCell@@@std@@YIXPAVCHeightMapCell@@@Z
+??$__destroy@PAVCHeightMapCell@@V1@@std@@YIXPAVCHeightMapCell@@00@Z
+??$__destroy_aux@PAVCHeightMapCell@@@std@@YIXPAVCHeightMapCell@@0ABU__false_type@0@@Z
+??$max@I@std@@YIABIABI0@Z
+?_M_clear@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@IAEXPAVCHeightMapCell@@00@Z
+?allocate@?$allocator@VCHeightMapCell@@@std@@QAEPAVCHeightMapCell@@IPBX@Z
+?deallocate@?$allocator@VCHeightMapCell@@@std@@QAEXPAVCHeightMapCell@@I@Z
+?size@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QBEIXZ

@@ -1,0 +1,8 @@
+??$fill_n@PAPAVCUnprovenElement_00b43e10@@IPAV1@@std@@YAPAPAVCUnprovenElement_00b43e10@@PAPAV1@IABQAV1@@Z
+??$max@I@std@@YAABIABI0@Z
+?_M_clear@?$vector@PAVCUnprovenElement_00b43e10@@V?$allocator@PAVCUnprovenElement_00b43e10@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@PAVCUnprovenElement_00b43e10@@V?$allocator@PAVCUnprovenElement_00b43e10@@@std@@@std@@IAEXPAPAVCUnprovenElement_00b43e10@@00@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@PAVCUnprovenElement_00b43e10@@@std@@QAEPAPAVCUnprovenElement_00b43e10@@I@Z
+?deallocate@?$allocator@PAVCUnprovenElement_00b43e10@@@std@@QAEXPAPAVCUnprovenElement_00b43e10@@I@Z
+?size@?$vector@PAVCUnprovenElement_00b43e10@@V?$allocator@PAVCUnprovenElement_00b43e10@@@std@@@std@@QBEIXZ

@@ -1,34 +1,56 @@
-#include <cstdio>
-// Behaviour model of 00526fe0: the element is reduced to an id plus a counting assignment (the retail element's
-// assignment is memberwise / out of line; only the copy order, count and returned pointer are under test).
-static int g_assign = 0;
-struct SNamedPair0C {
-    long m_id;
-    long m_pad[3];
-    SNamedPair0C& operator=(const SNamedPair0C& other) { m_id = other.m_id; ++g_assign; return *this; }
-};
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
+// Behaviour test for 0x00526FE0 std::__copy_backward(first, last, result, tag, 0): the range ends at result, overlapping ranges included; returns the first element written; the element is CThingTypeInfo.
+// Links with the row's object: the function under test is declared only.
+#include <stdio.h>
+#include <string.h>
 
-SNamedPair0C* CopyBackward_SNamedPair0C_00526fe0(SNamedPair0C* first, SNamedPair0C* last, SNamedPair0C* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n)
-        *--result = *--last;
-    return result;
+// The string class of the element: declared as retail has it, defined here with a reference count.
+static int g_live = 0;                       // references held by all strings
+class CCharString {
+public:
+    CCharString(const CCharString& other);
+    ~CCharString();
+    const CCharString& operator=(const CCharString& other);
+    unsigned long Data;
+};
+CCharString::CCharString(const CCharString& other) : Data(other.Data) { ++g_live; }
+CCharString::~CCharString() { --g_live; }
+const CCharString& CCharString::operator=(const CCharString& other) { Data = other.Data; return *this; }
+class CThingTypeInfo { public: long DefType; unsigned long ThingTypeFlags; CCharString DefClassType; };
+namespace std {
+struct random_access_iterator_tag { };
+template <class _I, class _O, class _D> _O __fastcall __copy_backward(_I first, _I last, _O result, const random_access_iterator_tag&, _D*);
 }
+typedef CThingTypeInfo Element;
+
+enum { WORDS = 3 };
+static unsigned long g_block[12 * WORDS];
+static Element* At(int i) { return (Element*)g_block + i; }
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+{
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = v * 16 + i;
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != v * 16 + i) return false;
+    return true;
+}
+// elements 1 .. 12
+static void Reset() { for (int i = 0; i < 12; ++i) Fill(At(i), i + 1); }
+static bool Untouched(int from, int to) { for (int i = from; i < to; ++i) if (!Is(At(i), i + 1)) return false; return true; }
 
 int main()
 {
-    SRandomAccessIteratorTag tag;
-    // shift [0,4) right by two inside one array (the vector-insert use), then an empty range
-    SNamedPair0C arr[6];
     int i;
-    for (i = 0; i < 6; ++i) arr[i].m_id = 10 + i;
-    SNamedPair0C* r = CopyBackward_SNamedPair0C_00526fe0(arr, arr + 4, arr + 6, tag, 0);
-    if (r != arr + 2 || g_assign != 4) { std::printf("00526fe0_TEST FAIL\n"); return 1; }
-    long want[6] = { 10, 11, 10, 11, 12, 13 };
-    for (i = 0; i < 6; ++i) if (arr[i].m_id != want[i]) { std::printf("00526fe0_TEST FAIL\n"); return 1; }
-    r = CopyBackward_SNamedPair0C_00526fe0(arr, arr, arr + 3, tag, 0);
-    if (r != arr + 3 || g_assign != 4) { std::printf("00526fe0_TEST FAIL\n"); return 1; }
-    std::printf("00526fe0_TEST PASS\n");
+    static unsigned long one[WORDS];
+    const Element& x = *(const Element*)one;
+    Fill((Element*)one, 99);
+    Reset();
+    std::random_access_iterator_tag tag;
+    if (std::__copy_backward(At(1), At(6), At(8), tag, (int*)0) != At(3)) { printf("FAIL start\n"); return 1; }
+    for (i = 0; i < 5; ++i) if (!Is(At(3 + i), 2 + i)) { printf("FAIL element %d\n", i); return 1; }
+    if (!Untouched(0, 3) || !Untouched(8, 12)) { printf("FAIL outside\n"); return 1; }
+    if (std::__copy_backward(At(9), At(9), At(11), tag, (int*)0) != At(11) || !Untouched(8, 12)) { printf("FAIL empty\n"); return 1; }
+    if (g_live != 0) { printf("FAIL references %d\n", g_live); return 1; }
+    printf("00526fe0_TEST PASS\n");
     return 0;
 }

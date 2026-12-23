@@ -1,27 +1,11 @@
-// _global::CopyBackward_SNamedPair0C_00526fe0(SNamedPair0C* first, SNamedPair0C* last, SNamedPair0C* result, SRandomAccessIteratorTag, long*) -- SGI __copy_backward over 12-byte {long, long, CCharString} records: counted backward copy, returns the moved-back result
-// Leaf: CopyBackward_SNamedPair0C_00526fe0
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00526FE0, length 81 bytes, `ret 0Ch`.
-// Callees: CCharString::operator= @ 0x0099EFB0.
-// Shape: SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)` -- `for (n = last - first;
-// n > 0; --n) *--result = *--last;`, the moved-back result returned (landed 0x00517430 family). /Gr TU (__fastcall: first
-// in ecx, last in edx, result + the two tags on the stack, `ret 0Ch`). The element's implicit operator= is inlined
-// memberwise: the two words through eax/ecx, then the CCharString assignment (`lea` of both +8 members).
-// Label correction: the catalog's `_Copy_backward<CSharerParserOutputToDebugContextMapper::CEntry*>` is propagated; member names are descriptive.
-class CCharString { public:
-    void* m_pData;                               // +0x00
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
-struct SNamedPair0C {                           // 12 bytes
-    long m_first;                                // +0x00
-    long m_second;                               // +0x04
-    CCharString m_name;                          // +0x08
-};
-
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-SNamedPair0C* __fastcall CopyBackward_SNamedPair0C_00526fe0(SNamedPair0C* first, SNamedPair0C* last, SNamedPair0C* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n)
-        *--result = *--last;
-    return result;
-}
+// std::__copy_backward(first, last, result, tag, distance) on CThingTypeInfo -- STLport 4.6 _algobase.h: copy [first, last) from the back so that it ends at result, return the start
+// Leaf: ??$__copy_backward@PAVCThingTypeInfo@@PAV1@H@std@@YIPAVCThingTypeInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00526FE0, 81 bytes, __fastcall `ret 0Ch`.
+// Identity (proven): called only by _M_fill_insert 0x0052B9D0 of vector<CThingTypeInfo> and at 0x00527BFC in the stub beside it.
+// Callees: CCharString::operator= 0x0099EFB0.
+// Form: explicit instantiation of the template of stlport/fable_containers.h on the element of engine/CThingTypeInfo.h; it had an element class of its own.
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#include "stlport/fable_containers.h"
+#include "engine/CThingTypeInfo.h"
+template CThingTypeInfo * std::__copy_backward<CThingTypeInfo *, CThingTypeInfo *, int>(CThingTypeInfo *, CThingTypeInfo *, CThingTypeInfo *, std::random_access_iterator_tag const &, int *);

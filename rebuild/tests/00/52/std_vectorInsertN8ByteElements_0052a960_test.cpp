@@ -1,54 +1,77 @@
-// 0052a960 std::vector<std::pair<unsigned_int,unsigned_int>>::_M_insert_overflow
-// Flags: /Gr
-// Leaf: ?_M_insert_overflow@?$vector@U?$pair@II@FableVector_0052a960@@@FableVector_0052a960@@QAEXPAU?$pair@II@2@ABU32@ABU__false_type@2@I_N@Z
-// Layout: oracle stride8; two copied dwords, trivial destructor; vector3 pointers. Concrete pair key/value aliases unknown.
-#include "fable_compiler.h"
-extern "C" void* __cdecl malloc(unsigned int);
-extern "C" void __cdecl free(void*);
-inline void* operator new(unsigned int,void* p){return p;}
-namespace FableVector_0052a960 {
-struct __false_type {__false_type(){}};
-template<class K,class V> struct pair {K first;V second;pair(){} FABLE_FORCEINLINE pair(const pair& o):first(o.first),second(o.second){}};
-typedef pair<unsigned int,unsigned int> CKeyValuePair;
-// Layout: retail STL vector object uses three contiguous pointer words at+0,+4,+8.
-template<class T> struct vector {
- T* start;T* finish;T* end;
- unsigned int Size()const{return finish-start;}
- void Clear();
- void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool);
+// Behaviour test for 0x0052A960 std::vector<ThingLList>::_M_insert_overflow(position, x, tag, n, atEnd): the block grows to size + max(size, n), the head, n copies of x and (unless atEnd) the tail go into it, the old block goes.
+// Links with the row's object: the member under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct ThingLList { unsigned long W[2]; };
+namespace std {
+struct __false_type { };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    void _M_insert_overflow(_Tp* position, const _Tp& x, const __false_type&, unsigned int n, bool atEnd);
 };
-#pragma auto_inline(on)
-FABLE_FORCEINLINE CKeyValuePair* __fastcall __uninitialized_copy(const CKeyValuePair* first,const CKeyValuePair* last,CKeyValuePair* out,const __false_type&) {
- for(;first!=last;++first,++out)if(out)new(out)CKeyValuePair(*first);
- return out;
 }
-FABLE_FORCEINLINE CKeyValuePair* __fastcall __uninitialized_fill_n(CKeyValuePair* out,unsigned int count,const CKeyValuePair& value,const __false_type&) {
- for(;count>0;--count,++out)if(out)new(out)CKeyValuePair(value);
- return out;
+typedef ThingLList Element;
+
+enum { WORDS = 2 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+{
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
 }
-FABLE_FORCEINLINE void __fastcall _Destroy(CKeyValuePair* first,CKeyValuePair* last,const __false_type&) {
- for(;first!=last;++first)first->~CKeyValuePair();
-}
-#pragma auto_inline(on)
-template<class T> FABLE_FORCEINLINE const T& max(const T&a,const T&b){return a<b?b:a;}
-template<class T> void vector<T>::_M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd) {
- const unsigned int oldSize=Size();const unsigned int length=oldSize+max(oldSize,count);
- T* newStart=length ? (T*)malloc(length*sizeof(T)):0;
- T* newFinish=__uninitialized_copy(start,position,newStart,__false_type());
- if(count==1){new(newFinish)T(value);++newFinish;}
- else newFinish=__uninitialized_fill_n(newFinish,count,value,__false_type());
- if(!atEnd)newFinish=__uninitialized_copy(position,finish,newFinish,__false_type());
- T* oldEnd=finish;for(T* i=start;i!=oldEnd;++i)i->~T();if(start)free(start);
- start=newStart;finish=newFinish;end=newStart+length;
-}
-template void vector<CKeyValuePair>::_M_insert_overflow(CKeyValuePair*,const CKeyValuePair&,const __false_type&,unsigned int,bool);
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
+    return true;
 }
 
-#include <stdio.h>
-#include <assert.h>
-#include <string.h>
-int main(){using namespace FableVector_0052a960; vector<CKeyValuePair> v;memset(&v,0,sizeof v);__false_type tag;CKeyValuePair value;value.first=7;value.second=11;
-v._M_insert_overflow(v.start,value,tag,1,true);assert(v.finish-v.start==1 && v.end-v.start==1);
-value.first=2;v._M_insert_overflow(v.start,value,tag,2,false);assert(v.finish-v.start==3 && v.start[0].first==2 && v.start[1].first==2 && v.start[2].first==7);
-value.first=9;v._M_insert_overflow(v.start+1,value,tag,1,false);assert(v.finish-v.start==4 && v.start[0].first==2 && v.start[1].first==9 && v.start[2].first==2 && v.start[3].first==7);
-v._M_insert_overflow(v.finish,value,tag,0,true);assert(v.finish-v.start==4);for(int i=0;i<4;++i)assert(v.start[i].second==11);free(v.start);puts("0052a960_TEST PASS");return 0;}
+static int g_hook = 0;                       // the run-time library frees blocks of its own before main
+static int g_frees = 0;
+static void* g_freed = 0;
+extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
+
+class CTestVector : public std::vector<Element> {
+public:
+    void Overflow(int pos, const Element& x, unsigned int n, bool atEnd) { _M_insert_overflow(_M_start + pos, x, std::__false_type(), n, atEnd); }
+};
+
+// size elements 1, 2, 3 .., then n copies of 99 before element pos
+static bool Run(int size, int pos, unsigned int n, bool atEnd)
+{
+    static unsigned long old[8 * WORDS];
+    unsigned long one[WORDS];
+    CTestVector v;
+    int i;
+    v._M_start = size ? (Element*)old : 0;
+    v._M_finish = v._M_start + size;
+    v._M_end_of_storage = v._M_finish;
+    for (i = 0; i < size; ++i) Fill(v._M_start + i, i + 1);
+    Fill((Element*)one, 99);
+    g_frees = 0;
+    g_hook = 1;
+    v.Overflow(pos, *(Element*)one, n, atEnd);
+    g_hook = 0;
+    const int total = atEnd ? pos + (int)n : size + (int)n;
+    if (v._M_finish - v._M_start != total) return false;
+    if (v._M_end_of_storage - v._M_start != size + (size < (int)n ? (int)n : size)) return false;
+    if (g_frees != (size ? 1 : 0) || (size && g_freed != old)) return false;
+    for (i = 0; i < total; ++i)
+        if (!Is(v._M_start + i, i < pos ? i + 1 : i < pos + (int)n ? 99 : i - (int)n + 1)) return false;
+    return true;
+}
+
+int main()
+{
+    if (!Run(0, 0, 1, true)) { printf("FAIL first element\n"); return 1; }
+    if (!Run(3, 3, 1, true)) { printf("FAIL push_back\n"); return 1; }
+    if (!Run(4, 1, 1, false)) { printf("FAIL one in the middle\n"); return 1; }
+    if (!Run(4, 2, 3, false)) { printf("FAIL three in the middle\n"); return 1; }
+    if (!Run(2, 0, 7, false)) { printf("FAIL more than size\n"); return 1; }
+    printf("0052a960_TEST PASS\n");
+    return 0;
+}

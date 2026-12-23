@@ -1,42 +1,77 @@
-#include "fable_compiler.h"
+// Behaviour test for 0x0098D240 std::vector<C4DVector>::_M_insert_overflow(position, x, tag, n, atEnd): the block grows to size + max(size, n), the head, n copies of x and (unless atEnd) the tail go into it, the old block goes.
+// Links with the row's object: the member under test is declared only.
 #include <stdio.h>
-// std::vector::_M_insert_overflow(Element* position,const Element& value,const __false_type&,unsigned int count,bool atEnd) -- Grow storage and insert copies.
-// Leaf: ?_M_insert_overflow@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEXPAVC4DVector@@ABV3@ABU__false_type@2@I_N@Z
-// Identity: Own SetPixelShaderConstant0098b390 through push_back0098d820; actual uninitialized-copy0098bf70 and fill0098bfb0.
-// Layout: real STLport vector12, implicit sixteen-byte element copy, original class keys and fields.
-#include <new>
 #include <stdlib.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define __forceinline inline
-#define __declspec(x)
-#endif
+#include <string.h>
+
+class C4DVector { public: unsigned long W[4]; };
 namespace std {
-struct __false_type {__false_type(){}};
-template<class T>class allocator{};
-template<class V,class T,class A>class _STLP_alloc_proxy:public A {public:V _M_data;};
-template<class T,class A>class _Vector_base {public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};
-template<class T,class U>FABLE_FORCEINLINE void _Construct(T* p,const U& value){new(p)T(value);}
-template<class Input,class Output>__declspec(noinline) Output __fastcall __uninitialized_copy(Input first,Input last,Output result,const __false_type&){for(;first!=last;++first,++result)_Construct(result,*first);return result;}
-template<class Iter,class Size,class T>__declspec(noinline) Iter __fastcall __uninitialized_fill_n(Iter first,Size count,const T& value,const __false_type&){for(;count>0;--count,++first)_Construct(first,value);return first;}
-template<class T>FABLE_FORCEINLINE const T& max(const T& a,const T& b){return a<b?b:a;}
-template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A> {public:
-void _M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd){
-const unsigned int oldSize=this->_M_finish-this->_M_start;const unsigned int length=oldSize+max(oldSize,count);
-T* start=length?(T*)malloc(length*sizeof(T)):0;
-T* finish=__uninitialized_copy(this->_M_start,position,start,__false_type());
-if(count==1){new(finish)T(value);++finish;}else finish=__uninitialized_fill_n(finish,count,value,__false_type());
-if(!atEnd)finish=__uninitialized_copy(position,this->_M_finish,finish,__false_type());
-for(T* p=this->_M_start;p!=this->_M_finish;++p)p->~T();if(this->_M_start)free(this->_M_start);
-this->_M_finish=finish;this->_M_start=start;this->_M_end_of_storage._M_data=start+length;
-}
+struct __false_type { };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    void _M_insert_overflow(_Tp* position, const _Tp& x, const __false_type&, unsigned int n, bool atEnd);
 };
 }
-class C4DVector{public:float X,Y,Z,W;};
 typedef C4DVector Element;
-template void std::vector<Element>::_M_insert_overflow(Element*,const Element&,const std::__false_type&,unsigned int,bool);
 
-static void init(Element& x,int n){x.X=(float)n;x.Y=(float)n*0.5f;x.Z=(float)-n;x.W=(float)n*2.0f;}
-static bool same(const Element& x,const Element& y){return x.X==y.X&&x.Y==y.Y&&x.Z==y.Z&&x.W==y.W;}
-static bool run(unsigned int count,bool atEnd){std::vector<Element> v;v._M_start=(Element*)malloc(3*sizeof(Element));v._M_finish=v._M_start+3;v._M_end_of_storage._M_data=v._M_finish;Element originals[3],input;for(int i=0;i<3;++i){init(originals[i],i+1);new(v._M_start+i)Element(originals[i]);}init(input,9);unsigned int pos=atEnd?3:1;v._M_insert_overflow(v._M_start+pos,input,std::__false_type(),count,atEnd);bool ok=(unsigned int)(v._M_finish-v._M_start)==3+count&&(unsigned int)(v._M_end_of_storage._M_data-v._M_start)==3+(3<count?count:3);for(unsigned int i=0;i<pos;++i)ok=ok&&same(v._M_start[i],originals[i]);for(unsigned int j=0;j<count;++j)ok=ok&&same(v._M_start[pos+j],input);if(!atEnd)for(unsigned int k=pos;k<3;++k)ok=ok&&same(v._M_start[count+k],originals[k]);for(Element* p=v._M_start;p!=v._M_finish;++p)p->~Element();free(v._M_start);return ok;}
-int main(){bool ok=run(1,false)&&run(4,false)&&run(1,true)&&run(0,false)&&run(5,true);puts(ok?"0098d240_TEST PASS":"0098d240_TEST FAIL");return ok?0:1;}
+enum { WORDS = 4 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+{
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
+    return true;
+}
+
+static int g_hook = 0;                       // the run-time library frees blocks of its own before main
+static int g_frees = 0;
+static void* g_freed = 0;
+extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
+
+class CTestVector : public std::vector<Element> {
+public:
+    void Overflow(int pos, const Element& x, unsigned int n, bool atEnd) { _M_insert_overflow(_M_start + pos, x, std::__false_type(), n, atEnd); }
+};
+
+// size elements 1, 2, 3 .., then n copies of 99 before element pos
+static bool Run(int size, int pos, unsigned int n, bool atEnd)
+{
+    static unsigned long old[8 * WORDS];
+    unsigned long one[WORDS];
+    CTestVector v;
+    int i;
+    v._M_start = size ? (Element*)old : 0;
+    v._M_finish = v._M_start + size;
+    v._M_end_of_storage = v._M_finish;
+    for (i = 0; i < size; ++i) Fill(v._M_start + i, i + 1);
+    Fill((Element*)one, 99);
+    g_frees = 0;
+    g_hook = 1;
+    v.Overflow(pos, *(Element*)one, n, atEnd);
+    g_hook = 0;
+    const int total = atEnd ? pos + (int)n : size + (int)n;
+    if (v._M_finish - v._M_start != total) return false;
+    if (v._M_end_of_storage - v._M_start != size + (size < (int)n ? (int)n : size)) return false;
+    if (g_frees != (size ? 1 : 0) || (size && g_freed != old)) return false;
+    for (i = 0; i < total; ++i)
+        if (!Is(v._M_start + i, i < pos ? i + 1 : i < pos + (int)n ? 99 : i - (int)n + 1)) return false;
+    return true;
+}
+
+int main()
+{
+    if (!Run(0, 0, 1, true)) { printf("FAIL first element\n"); return 1; }
+    if (!Run(3, 3, 1, true)) { printf("FAIL push_back\n"); return 1; }
+    if (!Run(4, 1, 1, false)) { printf("FAIL one in the middle\n"); return 1; }
+    if (!Run(4, 2, 3, false)) { printf("FAIL three in the middle\n"); return 1; }
+    if (!Run(2, 0, 7, false)) { printf("FAIL more than size\n"); return 1; }
+    printf("0098d240_TEST PASS\n");
+    return 0;
+}

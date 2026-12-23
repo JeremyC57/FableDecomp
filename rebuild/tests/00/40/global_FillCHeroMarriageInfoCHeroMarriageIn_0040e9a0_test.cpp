@@ -1,40 +1,42 @@
-#include <cstdio>
-#include <cstring>
+// Behaviour test for 0x0040E9A0 std::fill(first, last, x): x assigned to every element of [first, last); the element is CActionInputControl.
+// Links with the row's object: the function under test is declared only.
+#include <stdio.h>
+#include <string.h>
 
-class CHeroMarriageInfo { public:
-    int a, b, c, d, e, f, g;
-};
-
-void __fastcall Fill(CHeroMarriageInfo* _First, CHeroMarriageInfo* _Last, const CHeroMarriageInfo& _Val)
-{
-    for (; _First != _Last; ++_First)
-        *_First = _Val;
+class CActionInputControl { public: unsigned long W[7]; };
+namespace std {
+template <class _I, class _T> void __fastcall fill(_I first, _I last, const _T& x);
 }
+typedef CActionInputControl Element;
+
+enum { WORDS = 7 };
+static unsigned long g_block[12 * WORDS];
+static Element* At(int i) { return (Element*)g_block + i; }
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
+{
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = v * 16 + i;
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != v * 16 + i) return false;
+    return true;
+}
+// elements 1 .. 12
+static void Reset() { for (int i = 0; i < 12; ++i) Fill(At(i), i + 1); }
+static bool Untouched(int from, int to) { for (int i = from; i < to; ++i) if (!Is(At(i), i + 1)) return false; return true; }
 
 int main()
 {
-    CHeroMarriageInfo dst[4];
-    std::memset(dst, 0, sizeof(dst));
-    CHeroMarriageInfo v;
-    for (int i = 0; i < 7; ++i) ((int*)&v)[i] = 100 + i;
-
-    Fill(dst, dst + 4, v);
-
-    for (int k = 0; k < 4; ++k) {
-        for (int i = 0; i < 7; ++i) {
-            if (((int*)&dst[k])[i] != 100 + i) {
-                std::printf("FAIL at %d,%d\n", k, i);
-                return 1;
-            }
-        }
-    }
-
-    // empty-range: no writes
-    CHeroMarriageInfo one[1];
-    std::memset(one, 0x55, sizeof(one));
-    Fill(one, one, v);
-    if (one[0].a != 0x55555555) { std::printf("FAIL empty\n"); return 1; }
-
-    std::printf("_global_0040e9a0_TEST PASS\n");
+    int i;
+    static unsigned long one[WORDS];
+    const Element& x = *(const Element*)one;
+    Fill((Element*)one, 99);
+    Reset();
+    std::fill(At(2), At(7), x);
+    for (i = 2; i < 7; ++i) if (!Is(At(i), 99)) { printf("FAIL element %d\n", i); return 1; }
+    if (!Untouched(0, 2) || !Untouched(7, 12)) { printf("FAIL outside\n"); return 1; }
+    std::fill(At(9), At(9), x);
+    if (!Untouched(7, 12)) { printf("FAIL empty\n"); return 1; }
+    printf("_global_0040e9a0_TEST PASS\n");
     return 0;
 }

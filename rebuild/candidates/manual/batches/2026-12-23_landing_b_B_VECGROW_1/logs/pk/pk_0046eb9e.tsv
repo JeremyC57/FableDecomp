@@ -1,0 +1,7 @@
+# leaf ??$_M_allocate_and_copy@PBVC2DVector@@@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEPAVC2DVector@@IPBV2@0@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@VC2DVector@@@std@@QAEPAVC2DVector@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$_Construct@VC2DVector@@V1@@std@@YAXPAVC2DVector@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$__uninitialized_copy@PBVC2DVector@@PAV1@@std@@YAPAVC2DVector@@PBV1@0PAV1@ABU__false_type@0@@Z

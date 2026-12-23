@@ -1,0 +1,7 @@
+??$__uninitialized_copy@PAVCPrizeScoreDef@@PAV1@@std@@YAPAVCPrizeScoreDef@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCPrizeScoreDef@@IV1@@std@@YAPAVCPrizeScoreDef@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_set@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@IAEXPAVCPrizeScoreDef@@00@Z
+?allocate@?$allocator@VCPrizeScoreDef@@@std@@QAEPAVCPrizeScoreDef@@IPBX@Z
+?size@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QBEIXZ

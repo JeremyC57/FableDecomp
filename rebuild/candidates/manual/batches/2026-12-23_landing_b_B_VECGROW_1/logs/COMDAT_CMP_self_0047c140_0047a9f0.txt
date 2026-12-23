@@ -1,0 +1,15 @@
+selection	2	2	same
+size	258	258	same
+value	0	0	same
+bytes	8df16120b292df5c1560fcbd61802ab9a1ea11ca	8df16120b292df5c1560fcbd61802ab9a1ea11ca	same
+relocs	9	9	same
+  reloc	+40	type 20	_malloc
+  reloc	+5a	type 20	??$__uninitialized_copy@PAVCHeroLogBookEntry@CHeroLogBook@@PAV12@@std@@YIPAVCHeroLogBookEntry@CHeroLogBook@@PAV12@00ABU__false_type@0@@Z
+  reloc	+75	type 20	??0CWideString@@QAE@ABV0@@Z
+  reloc	+85	type 20	??0CWideString@@QAE@ABV0@@Z
+  reloc	+95	type 20	??0CWideString@@QAE@ABV0@@Z
+  reloc	+ab	type 20	??$__uninitialized_fill_n@PAVCHeroLogBookEntry@CHeroLogBook@@IV12@@std@@YIPAVCHeroLogBookEntry@CHeroLogBook@@PAV12@IABV12@ABU__false_type@0@@Z
+  reloc	+c7	type 20	??$__uninitialized_copy@PAVCHeroLogBookEntry@CHeroLogBook@@PAV12@@std@@YIPAVCHeroLogBookEntry@CHeroLogBook@@PAV12@00ABU__false_type@0@@Z
+  reloc	+d8	type 20	??$__destroy_aux@PAVCHeroLogBookEntry@CHeroLogBook@@@std@@YIXPAVCHeroLogBookEntry@CHeroLogBook@@0ABU__false_type@0@@Z
+  reloc	+e4	type 20	_free
+IDENTICAL

@@ -1,99 +1,78 @@
-// Behaviour test for 0x00720F40 std::vector<pair<CSkeletalMorphs::CEntry, float> >::_M_insert_overflow: growth (size + max(size, n)), single and multi-copy insertion in the middle, copy/destroy balance
-#include <cstdio>
-#include <cstdlib>
-#include <new>
+// Behaviour test for 0x00720F40 std::vector<std::pair<CSkeletalMorphs::CEntry, float> >::_M_insert_overflow(position, x, tag, n, atEnd): the block grows to size + max(size, n), the head, n copies of x and (unless atEnd) the tail go into it, the old block goes.
+// Links with the row's object: the member under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-namespace model {
-
-// pair<CSkeletalMorphs::CEntry, float>: def-string position, priority, flag and the blend weight (trivially destructible).
-struct Elem {
-    long  MorphName;
-    short Priority;
-    bool  SupressesLowerMorphs;
-    float Weight;
+class CSkeletalMorphs { public: class CEntry { public: unsigned long W[2]; }; };
+namespace std {
+struct __false_type { };
+template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+protected:
+    void _M_insert_overflow(_Tp* position, const _Tp& x, const __false_type&, unsigned int n, bool atEnd);
 };
-Elem make(long k) { Elem e; e.MorphName = k; e.Priority = (short)(k * 2); e.SupressesLowerMorphs = (k & 1) != 0; e.Weight = (float)k / 4.0f; return e; }
-long key(const Elem& x) { return x.MorphName; }
-bool check(const Elem* p, unsigned int n, const Elem&, const Elem&, const Elem&)
+}
+typedef std::pair<CSkeletalMorphs::CEntry, float> Element;
+
+enum { WORDS = 3 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
 {
-    for (unsigned int i = 0; i < n; ++i) {
-        float w = p[i].Weight - (float)p[i].MorphName / 4.0f;
-        if (w < -0.0001f || w > 0.0001f) return false;
-        if (p[i].Priority != (short)(p[i].MorphName * 2) || p[i].SupressesLowerMorphs != ((p[i].MorphName & 1) != 0)) return false;
-    }
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
     return true;
 }
-bool final_check() { return true; }
 
-struct Vec {
-    Elem* s;
-    Elem* f;
-    Elem* e;
-    unsigned int size() const { return (unsigned int)(f - s); }
-    unsigned int capacity() const { return (unsigned int)(e - s); }
-    // STLport _M_insert_overflow: len = size + max(size, n); copy head, construct x (once or n times), copy tail
-    // unless atend, destroy + free the old block, adopt the new one.
-    void insert_overflow(Elem* pos, const Elem& x, unsigned int n, bool atend)
-    {
-        unsigned int old = size();
-        unsigned int len = old + (old < n ? n : old);
-        Elem* ns = len != 0 ? (Elem*)std::malloc(len * sizeof(Elem)) : 0;
-        Elem* nf = ns;
-        for (Elem* p = s; p != pos; ++p, ++nf)
-            new (nf) Elem(*p);
-        if (n == 1) {
-            new (nf) Elem(x);
-            ++nf;
-        }
-        else {
-            for (unsigned int i = 0; i < n; ++i, ++nf)
-                new (nf) Elem(x);
-        }
-        if (!atend)
-            for (Elem* p = pos; p != f; ++p, ++nf)
-                new (nf) Elem(*p);
-        for (Elem* p = s; p != f; ++p)
-            p->~Elem();
-        if (s)
-            std::free(s);
-        s = ns;
-        f = nf;
-        e = ns + len;
-    }
-    void destroy()
-    {
-        for (Elem* p = s; p != f; ++p)
-            p->~Elem();
-        if (s)
-            std::free(s);
-        s = f = e = 0;
-    }
+static int g_hook = 0;                       // the run-time library frees blocks of its own before main
+static int g_frees = 0;
+static void* g_freed = 0;
+extern "C" void __cdecl free(void* p) { if (g_hook) { ++g_frees; g_freed = p; } }
+
+class CTestVector : public std::vector<Element> {
+public:
+    void Overflow(int pos, const Element& x, unsigned int n, bool atEnd) { _M_insert_overflow(_M_start + pos, x, std::__false_type(), n, atEnd); }
 };
 
+// size elements 1, 2, 3 .., then n copies of 99 before element pos
+static bool Run(int size, int pos, unsigned int n, bool atEnd)
+{
+    static unsigned long old[8 * WORDS];
+    unsigned long one[WORDS];
+    CTestVector v;
+    int i;
+    v._M_start = size ? (Element*)old : 0;
+    v._M_finish = v._M_start + size;
+    v._M_end_of_storage = v._M_finish;
+    for (i = 0; i < size; ++i) Fill(v._M_start + i, i + 1);
+    Fill((Element*)one, 99);
+    g_frees = 0;
+    g_hook = 1;
+    v.Overflow(pos, *(Element*)one, n, atEnd);
+    g_hook = 0;
+    const int total = atEnd ? pos + (int)n : size + (int)n;
+    if (v._M_finish - v._M_start != total) return false;
+    if (v._M_end_of_storage - v._M_start != size + (size < (int)n ? (int)n : size)) return false;
+    if (g_frees != (size ? 1 : 0) || (size && g_freed != old)) return false;
+    for (i = 0; i < total; ++i)
+        if (!Is(v._M_start + i, i < pos ? i + 1 : i < pos + (int)n ? 99 : i - (int)n + 1)) return false;
+    return true;
 }
 
 int main()
 {
-    using namespace model;
-    int bad = 0;
-    Vec v;
-    v.s = v.f = v.e = 0;
-    {
-        Elem a = make(1), b = make(2), c = make(3);
-        v.insert_overflow(v.f, a, 1, true);                 // empty -> capacity 1
-        if (v.size() != 1 || v.capacity() != 1 || key(v.s[0]) != 1) bad = 1;
-        v.insert_overflow(v.f, b, 1, true);                 // capacity 2
-        if (v.size() != 2 || v.capacity() != 2 || key(v.s[1]) != 2) bad = 2;
-        v.insert_overflow(v.s + 1, c, 3, false);            // 3 copies in the middle: capacity 2 + max(2, 3)
-        if (v.size() != 5 || v.capacity() != 5) bad = 3;
-        long want[5] = { 1, 3, 3, 3, 2 };
-        for (int i = 0; i < 5; ++i)
-            if (key(v.s[i]) != want[i]) bad = 4;
-        if (!check(v.s, v.size(), a, b, c)) bad = 5;
-        v.destroy();
-    }
-    if (!final_check()) bad = 6;
-    if (bad) { std::printf("00720f40_TEST FAIL\n"); return 1; }
-    std::printf("00720f40_TEST PASS\n");
+    if (!Run(0, 0, 1, true)) { printf("FAIL first element\n"); return 1; }
+    if (!Run(3, 3, 1, true)) { printf("FAIL push_back\n"); return 1; }
+    if (!Run(4, 1, 1, false)) { printf("FAIL one in the middle\n"); return 1; }
+    if (!Run(4, 2, 3, false)) { printf("FAIL three in the middle\n"); return 1; }
+    if (!Run(2, 0, 7, false)) { printf("FAIL more than size\n"); return 1; }
+    printf("00720f40_TEST PASS\n");
     return 0;
 }

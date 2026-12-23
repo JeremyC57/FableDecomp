@@ -1,0 +1,9 @@
+??$_Construct@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@ABU10@@Z
+??$_Destroy@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@0@Z
+??$_Destroy@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@@Z
+??$__destroy@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@00@Z
+??$__destroy_aux@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@0ABU__false_type@0@@Z
+??$max@I@std@@YIABIABI0@Z
+?_M_clear@?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@V?$allocator@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@2@@std@@IAEXXZ
+?_M_set@?$vector@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@V?$allocator@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@2@@std@@IAEXPAU?$pair@VCEntry@CSkeletalMorphs@@M@2@00@Z
+?allocate@?$allocator@U?$pair@VCEntry@CSkeletalMorphs@@M@std@@@std@@QAEPAU?$pair@VCEntry@CSkeletalMorphs@@M@2@IPBX@Z

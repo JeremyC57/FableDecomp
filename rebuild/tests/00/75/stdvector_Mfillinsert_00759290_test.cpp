@@ -1,104 +1,92 @@
-// Behaviour test for 0x00759290 std::vector<pair<EBodyLocation, CWoundMorphs::CEntry> >::_M_fill_insert: n == 0 is a
-// no-op; with spare capacity both tail cases (elems_after > n: copy the last n up, copy_backward, fill; elems_after <=
-// n: fill_n past the end, copy the tail up, fill the gap); without capacity the _M_insert_overflow growth
-#include <cstdio>
-#include <cstdlib>
-#include <new>
+// Behaviour test for 0x00759290 std::vector<std::pair<EBodyLocation, CWoundMorphs::CEntry> >::_M_fill_insert(position, n, x): both branches inside the spare room, nothing for n == 0, x inside the vector, and the hand-over to _M_insert_overflow when there is no room.
+// Links with the row's object: the member under test is declared only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-namespace model {
-
-struct Elem {                                         // 44 bytes: location key + the 40-byte wound entry
-    int first;
-    int Location;
-    int Indices[8];
-    float PermanentScarStrength;
+enum EBodyLocation { BODY_LOCATION_0 };
+class CWoundMorphs { public: class CEntry { public: unsigned long W[10]; }; };
+namespace std {
+struct __false_type { };
+template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+public:
+    _Tp* _M_start;
+    _Tp* _M_finish;
+    _Tp* _M_end_of_storage;
+    void _M_fill_insert(_Tp* position, unsigned int n, const _Tp& x);
+protected:
+    void _M_insert_overflow(_Tp* position, const _Tp& x, const __false_type&, unsigned int n, bool atEnd);
 };
-
-struct Vec {
-    Elem* s;
-    Elem* f;
-    Elem* e;
-    unsigned int size() const { return (unsigned int)(f - s); }
-    unsigned int capacity() const { return (unsigned int)(e - s); }
-    void insert_overflow(Elem* pos, const Elem& x, unsigned int n)
-    {
-        unsigned int old = size();
-        unsigned int len = old + (old < n ? n : old);
-        Elem* ns = (Elem*)std::malloc(len * sizeof(Elem));
-        Elem* nf = ns;
-        for (Elem* p = s; p != pos; ++p) *nf++ = *p;
-        for (unsigned int i = 0; i < n; ++i) *nf++ = x;
-        for (Elem* p = pos; p != f; ++p) *nf++ = *p;
-        std::free(s);
-        s = ns; f = nf; e = ns + len;
-    }
-    void fill_insert(Elem* pos, unsigned int n, const Elem& x)
-    {
-        if (n != 0) {
-            if ((unsigned int)(e - f) >= n) {
-                Elem x_copy = x;                      // x may live inside the vector
-                const unsigned int elems_after = (unsigned int)(f - pos);
-                Elem* old_finish = f;
-                if (elems_after > n) {
-                    for (unsigned int i = 0; i < n; ++i) f[i] = *(f - n + i);
-                    f += n;
-                    for (Elem* p = old_finish - n; p != pos; ) { --p; *(p + n) = *p; }
-                    for (unsigned int i = 0; i < n; ++i) pos[i] = x_copy;
-                }
-                else {
-                    for (unsigned int i = 0; i < n - elems_after; ++i) f[i] = x_copy;
-                    f += n - elems_after;
-                    for (Elem* p = pos; p != old_finish; ++p) *f++ = *p;
-                    for (Elem* p = pos; p != old_finish; ++p) *p = x_copy;
-                }
-            }
-            else
-                insert_overflow(pos, x, n);
-        }
-    }
-};
-
-Elem make(int k)
-{
-    Elem x;
-    x.first = k; x.Location = k;
-    for (int i = 0; i < 8; ++i) x.Indices[i] = k * 10 + i;
-    x.PermanentScarStrength = (float)k;
-    return x;
 }
-bool keys(const Vec& v, const int* want, unsigned int n)
+typedef std::pair<EBodyLocation, CWoundMorphs::CEntry> Element;
+
+enum { WORDS = 11 };
+static void Fill(Element* p, unsigned int v)      // every word of an element depends on v
 {
-    if (v.size() != n) return false;
-    for (unsigned int i = 0; i < n; ++i)
-        if (v.s[i].first != want[i] || v.s[i].Indices[7] != want[i] * 10 + 7 || v.s[i].PermanentScarStrength != (float)want[i]) return false;
+    for (int i = 0; i < WORDS; ++i) ((unsigned long*)p)[i] = (unsigned long)(v * 16 + i);
+}
+static bool Is(const Element* p, unsigned int v)
+{
+    for (int i = 0; i < WORDS; ++i) if (((const unsigned long*)p)[i] != (unsigned long)(v * 16 + i)) return false;
     return true;
 }
 
+// The landed growth path it calls; it only records the call here.
+static int g_overflows = 0;
+static Element* g_position;
+static unsigned int g_n;
+static bool g_atEnd;
+namespace std {
+template <> void vector<Element, allocator<Element> >::_M_insert_overflow(Element* position, const Element& x, const __false_type&, unsigned int n, bool atEnd)
+{
+    if (Is(&x, 99)) ++g_overflows;
+    g_position = position; g_n = n; g_atEnd = atEnd;
+}
+}
+
+// size elements 1, 2, 3 .. in a block for twelve, then n copies of 99 (or of element inside) before element pos
+static bool Run(int size, int pos, unsigned int n, int inside)
+{
+    static unsigned long block[12 * WORDS];
+    unsigned long one[WORDS];
+    std::vector<Element> v;
+    int i;
+    memset(block, 0xEE, sizeof(block));
+    v._M_start = (Element*)block;
+    v._M_finish = v._M_start + size;
+    v._M_end_of_storage = v._M_start + 12;
+    for (i = 0; i < size; ++i) Fill(v._M_start + i, i + 1);
+    Fill((Element*)one, 99);
+    v._M_fill_insert(v._M_start + pos, n, inside >= 0 ? v._M_start[inside] : *(Element*)one);
+    const int total = size + (int)n;
+    const int value = inside >= 0 ? inside + 1 : 99;
+    if (v._M_start != (Element*)block || v._M_finish - v._M_start != total || v._M_end_of_storage - v._M_start != 12) return false;
+    for (i = 0; i < total; ++i)
+        if (!Is(v._M_start + i, i < pos ? i + 1 : i < pos + (int)n ? value : i - (int)n + 1)) return false;
+    for (i = total * WORDS; i < 12 * WORDS; ++i) if (block[i] != 0xEEEEEEEE) return false;
+    return g_overflows == 0;
 }
 
 int main()
 {
-    using namespace model;
-    int bad = 0;
-    Vec v;
-    v.s = (Elem*)std::malloc(10 * sizeof(Elem));
-    v.f = v.s;
-    v.e = v.s + 10;
-    for (int i = 1; i <= 4; ++i) *v.f++ = make(i);
-    v.fill_insert(v.s + 1, 0, make(9));                                       // no-op
-    int w0[4] = { 1, 2, 3, 4 };
-    if (!keys(v, w0, 4)) bad = 1;
-    v.fill_insert(v.s + 1, 2, make(7));                                       // elems_after 3 > 2
-    int w1[6] = { 1, 7, 7, 2, 3, 4 };
-    if (!keys(v, w1, 6) || v.capacity() != 10) bad = 2;
-    v.fill_insert(v.s + 5, 3, make(8));                                       // elems_after 1 <= 3
-    int w2[9] = { 1, 7, 7, 2, 3, 8, 8, 8, 4 };
-    if (!keys(v, w2, 9) || v.capacity() != 10) bad = 3;
-    v.fill_insert(v.s + 1, v.s[0].first + 1, v.s[0]);                         // x inside the vector, 2 copies: grow 9 + 9
-    int w3[11] = { 1, 1, 1, 7, 7, 2, 3, 8, 8, 8, 4 };
-    if (!keys(v, w3, 11) || v.capacity() != 18) bad = 4;
-    std::free(v.s);
-    if (bad) { std::printf("00759290_TEST FAIL\n"); return 1; }
-    std::printf("00759290_TEST PASS\n");
+    if (!Run(5, 2, 0, -1)) { printf("FAIL none\n"); return 1; }
+    if (!Run(6, 1, 2, -1)) { printf("FAIL long tail\n"); return 1; }
+    if (!Run(5, 3, 2, -1)) { printf("FAIL equal tail\n"); return 1; }
+    if (!Run(5, 4, 4, -1)) { printf("FAIL short tail\n"); return 1; }
+    if (!Run(5, 5, 3, -1)) { printf("FAIL at the end\n"); return 1; }
+    if (!Run(6, 1, 2, 3)) { printf("FAIL x inside\n"); return 1; }
+    if (!Run(9, 0, 3, -1)) { printf("FAIL exact room\n"); return 1; }
+
+    static unsigned long full[3 * WORDS], one[WORDS];
+    std::vector<Element> v;
+    v._M_start = (Element*)full;
+    v._M_finish = v._M_start + 2;
+    v._M_end_of_storage = v._M_start + 3;
+    Fill((Element*)one, 99);
+    v._M_fill_insert(v._M_start + 1, 2, *(Element*)one);
+    if (g_overflows != 1 || g_position != v._M_start + 1 || g_n != 2 || g_atEnd || v._M_finish != v._M_start + 2) { printf("FAIL no room\n"); return 1; }
+    printf("00759290_TEST PASS\n");
     return 0;
 }

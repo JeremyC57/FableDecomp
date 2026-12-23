@@ -1,0 +1,46 @@
+addr       parity           behav  name
+0040eac0   MATCH            PASS   __uninitialized_fill_n
+00411db0   RELOCATION_MATCH PASS   _M_fill_insert
+00527bb0   RELOCATION_MATCH PASS   __uninitialized_copy
+0052b9d0   RELOCATION_MATCH PASS   _M_fill_insert
+00758220   MATCH            PASS   fill
+009e3330   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 6
+  0040eac0 MATCH std::??$__uninitialized_fill_n@PAVCActionInputControl@@IV1@@std@@YIPAVCActionInputControl@@PAV1@IABV1@ABU__false_type@0@@Z
+  00411db0 RELOCATION_MATCH std::vector<CActionInputControl>::?_M_fill_insert@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEXPAVCActionInputControl@@IABV3@@Z
+  00527bb0 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCThingTypeInfo@@PAV1@@std@@YIPAVCThingTypeInfo@@PAV1@00ABU__false_type@0@@Z
+  0052b9d0 RELOCATION_MATCH std::vector<CThingTypeInfo>::?_M_fill_insert@?$vector@VCThingTypeInfo@@V?$allocator@VCThingTypeInfo@@@std@@@std@@QAEXPAVCThingTypeInfo@@IABV3@@Z
+  00758220 MATCH std::??$fill@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@U12@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0ABU10@@Z
+  009e3330 RELOCATION_MATCH std::vector<CVertexBufferWin32 *>::?_M_insert_overflow@?$vector@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@IAEXPAPAVCVertexBufferWin32@@ABQAV3@ABU__true_type@2@I_N@Z
+addr       parity           behav  name
+0040ff80   MATCH            PASS   __uninitialized_copy
+00526e40   RELOCATION_MATCH PASS   __uninitialized_fill_n
+00527c10   RELOCATION_MATCH PASS   fill
+00710980   RELOCATION_MATCH PASS   _M_insert_overflow
+0081c160   RELOCATION_MATCH PASS   _M_insert_overflow
+00ae6a70   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 6
+  0040ff80 MATCH std::??$__uninitialized_copy@PAVCActionInputControl@@PAV1@@std@@YIPAVCActionInputControl@@PAV1@00ABU__false_type@0@@Z
+  00526e40 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCThingTypeInfo@@IV1@@std@@YIPAVCThingTypeInfo@@PAV1@IABV1@ABU__false_type@0@@Z
+  00527c10 RELOCATION_MATCH std::??$fill@PAVCThingTypeInfo@@V1@@std@@YIXPAVCThingTypeInfo@@0ABV1@@Z
+  00710980 RELOCATION_MATCH std::vector<short>::?_M_insert_overflow@?$vector@FV?$allocator@F@std@@@std@@IAEXPAFABFABU__true_type@2@I_N@Z
+  0081c160 RELOCATION_MATCH std::vector<CSkeletalMorphs::CEntry>::?_M_insert_overflow@?$vector@VCEntry@CSkeletalMorphs@@V?$allocator@VCEntry@CSkeletalMorphs@@@std@@@std@@IAEXPAVCEntry@CSkeletalMorphs@@ABV34@ABU__false_type@2@I_N@Z
+  00ae6a70 RELOCATION_MATCH std::vector<C3DQuad2>::?_M_insert_overflow@?$vector@VC3DQuad2@@V?$allocator@VC3DQuad2@@@std@@@std@@IAEXPAVC3DQuad2@@ABV3@ABU__false_type@2@I_N@Z
+addr       parity           behav  name
+004117c0   RELOCATION_MATCH PASS   _M_insert_overflow
+00526fe0   RELOCATION_MATCH PASS   __copy_backward
+0052a960   RELOCATION_MATCH PASS   _M_insert_overflow
+00755350   RELOCATION_MATCH PASS   _M_insert_overflow
+008f6bb0   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCHeightMapCell@@PAV1@@std@@YIPAVCHeightMapCell@@PAV1@00ABU__false_type@0@@Z -> 008f6800 labelled '_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,unsigned_int*,std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,unsigned_int*,std::allocator<unsigned_int>_>'
+008f6bb0   RELOCATION_MATCH PASS   _M_insert_overflow
+00b43e10   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 6
+  004117c0 RELOCATION_MATCH std::vector<CActionInputControl>::?_M_insert_overflow@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@IAEXPAVCActionInputControl@@ABV3@ABU__false_type@2@I_N@Z
+  00526fe0 RELOCATION_MATCH std::??$__copy_backward@PAVCThingTypeInfo@@PAV1@H@std@@YIPAVCThingTypeInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0052a960 RELOCATION_MATCH std::vector<ThingLList>::?_M_insert_overflow@?$vector@UThingLList@@V?$allocator@UThingLList@@@std@@@std@@IAEXPAUThingLList@@ABU3@ABU__false_type@2@I_N@Z
+  00755350 RELOCATION_MATCH std::vector<std::pair<float, CAnimationEntry const *> >::?_M_insert_overflow@?$vector@U?$pair@MPBVCAnimationEntry@@@std@@V?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@2@@std@@IAEXPAU?$pair@MPBVCAnimationEntry@@@2@ABU32@ABU__false_type@2@I_N@Z
+  008f6bb0 RELOCATION_MATCH std::vector<CHeightMapCell>::?_M_insert_overflow@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@IAEXPAVCHeightMapCell@@ABV3@ABU__false_type@2@I_N@Z
+  00b43e10 RELOCATION_MATCH std::vector<CEngineMap *>::?_M_insert_overflow@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@IAEXPAPAVCEngineMap@@ABQAV3@ABU__true_type@2@I_N@Z
