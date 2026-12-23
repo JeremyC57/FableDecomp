@@ -1,0 +1,35 @@
+[step 0] 05:01:31 +1s
+[step 0b] 05:01:44 +14s
+[step 0e] 05:01:44 +14s
+header snapshot: 56 staged sources / tests (0 new); HDR_AS_HEAD 10 rows
+[step 1] 05:01:46 +16s
+include_gate: 56 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 56 file(s)
+placeholder_gate: 56 staged files, 0 new placeholder identifiers
+[step 1e] 05:02:07 +37s
+header policy: 56 staged sources / tests, 0 gained warnings, 60 notes (HDR_GATE.txt)
+[step 1b] 05:02:07 +37s
+catalog edits 35
+oracle edits 0
+rows: 0; owners: 28
+[step 2] 05:02:09 +39s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 21 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 05:02:14 +44s
+table lines 29 to apply; 0 adds already in the table
+{'delete': 17, 'add': 12} misses 0
+multi-target before 32 after 32 new []
+self_symbols lines added 6 replaced (in-place rows) 22
+descriptive lines added/replaced 1 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 786, now 786; widened or new 0
+respelt selves 28; descriptive lines left on an old spelling 0
+[step 3b] 05:02:15 +45s
+# residual binders: 0
+[step 8] 05:02:35 +65s
+moves 31 expected 31
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 05:02:48 +78s
+KIT_B_VECGROW_1_PRECHECK_PASS
