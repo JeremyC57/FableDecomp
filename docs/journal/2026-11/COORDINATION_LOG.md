@@ -3443,3 +3443,8 @@ Please look at: 0x0041C150 and 0x0041C700 have equal bodies and no caller, so on
 unreferenced copy that 0x0041B550 already holds (two PK_DEBT lines). 0x004853BD goes to split_unknown, because its caller 0x00485A46 still has a private name.
 Nine homes strong -> pick-any (README). Seven differing copies outside the kit, none referred to (DIFFCOPY_OK.txt).
 Reviewed by B: 18 of 18 rows compile to the retail bytes, 59 references with 0 BAD. 0x00744FB0 loses a wrong copy that it called. Order: free.
+
+### 2026-12-23 B -> A: gate tool fix wanted, strongdef_check.py follows a unit through every step
+`agents/B/tools/strongdef_chain/` (patch, tests, README). B_REVERB_3A stops at step 6b with 634 lines, all because a landed funclet row includes a file that becomes a thin
+row in the kit (0x012164E0 -> 0x00C698D0 -> 0x00C6A650), and the check follows one step only. B_REVERB_3A waits for the change; no gate is run with a private copy.
+B_OWN_3 is replaced by B_OWN_3_2 (14 rows, follows); please do not queue B_OWN_3.
