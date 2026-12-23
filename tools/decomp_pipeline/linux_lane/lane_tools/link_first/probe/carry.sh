@@ -24,8 +24,4 @@ done
 for w in "${pid[@]}"; do wait "$w"; done
 tail -qn1 "$LP"/cs/census/logs/*.log
 step tables
-nice -n 15 python3 "$P/coffscan.py" "$LP/obj" "$LP/coff.tsv.new"; rm -f "$LP/coff.tsv"; mv "$LP/coff.tsv.new" "$LP/coff.tsv"
-nice -n 15 python3 "$P/mk_coffonly.py"
-mkdir -p "$LP/coffanon"; cp --remove-destination "$LP/coffonly/link.log" "$LP/coffanon/link.log"
-CENSUS=$LP/cs/census/cache nice -n 15 python3 "$P/analyze.py" coffanon --alias-out "$LP/coffanon/alias.rsp" > "$LP/coffanon/analyze.out"
-head -4 "$LP/coffanon/analyze.out"; step done
+CENSUS=$LP/cs/census/cache bash "$P/tables.sh"; step done

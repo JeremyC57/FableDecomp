@@ -2,7 +2,8 @@
 """gen_vendor_objs.py --exe Fable.exe --root <source root> (--names <check>/names.tsv | --stubs <list.tsv>) --out <dir>
 Build-only: the vendor objects behind the names no import or C runtime library defines. The landed stub at the name's retail
 address names the vendor file; lib_verify.py's own routines fetch it and prove it, this script only writes the object:
-  <lib>.lib(<member>)     the member is copied out of the vendor's library   (FABLE_LIBSIG_LIBDIRS=tag=dir)
+  <lib>.lib(<member>)     the member is copied out of the vendor's library   (FABLE_LIBSIG_LIBDIRS=tag=dir) and cut down to the proven names: the
+                          other functions of the member are landed rows of their own
   <tree>(<file>.asm)      ML 7.10 assembles the vendor file                  (FABLE_THIRDPARTY)
   <tag>(<file>.c)         cl 13.10.3077 compiles the unmodified file         (FABLE_THIRDPARTY, vendor_libs.tsv)
 --stubs: landed stubs of vendor source by address (first column); with --rows rows.tsv it is a tag of vendor_libs.tsv instead and means every landed stub of it. The objects of a vendor are written only if every stub of that vendor in the
@@ -121,8 +122,13 @@ def main():
                     if obj:
                         shutil.copy(obj, out)
             else:
-                p = LV.find_libs(c["lib"])[0][1]
-                open(out, "wb").write(next(m for m in C.Archive(p).members if m.name == c["member"]).data)
+                b = next(m for m in C.Archive(LV.find_libs(c["lib"])[0][1]).members if m.name == c["member"]).data
+                keep = {n for t2, n in todo.items() for c2 in [LV.parse_claim(Path(LV.catalog_source(t2)).read_text(encoding="utf-8", errors="replace"))]
+                        if (c2["lib"], c2["member"]) == (c["lib"], c["member"]) and LV.verify(c2, pe)[0]}
+                b, more = only(b, keep)
+                ok, why = not more, why if not more else f"the cut member still defines {more[0]}"
+                if ok:
+                    open(out, "wb").write(b)
         bad += not ok
         log.append((os.path.basename(out) if ok else "-", "%08x" % t, name, "MATCH" if ok else "NOT WRITTEN", why[:200]))
     open(f"{a.out}/vendor.tsv", "w", encoding="utf-8").write("object\taddress\tsymbol\tresult\treason\n" + "".join("\t".join(x) + "\n" for x in log))
