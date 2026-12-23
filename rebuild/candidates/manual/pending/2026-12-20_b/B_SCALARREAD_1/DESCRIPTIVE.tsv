@@ -1,0 +1,3 @@
+action	address	symbol	basis	note
+add	004522f4	??$Transfer@VCDefIndex@@@CPersistContext@@QAEXAAVCDefIndex@@@Z	style	The member template Transfer(T&) of the shared header engine/CPersistContext.h, as in the landed row 0x00456C21; no PDB name set has this instance
+add	004e8997	??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	style	The member template TransferVector(vector<T>&) of the shared header engine/CPersistContext.h, as in the landed row 0x00464841 (unsigned long); the PDB name sets have only the forms with a key

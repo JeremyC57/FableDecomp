@@ -1,0 +1,3 @@
+address	field	old	new
+004522f4	Module	_global	CPersistContext
+00452335	Module	_unattributed	CPersistTraits<CDefIndex>
