@@ -3824,3 +3824,4 @@ date	account	item	kind	status	note
 2026-12-23	A	01211ce4,01211dac,01211dc1,01211dd3,01211e13,01211e25,01211e30,01211e45,01211e57,01211e62,01211e6d,012125d0,012125e2,01212660,0121266b,01213bf0,01213c05,01213c1a,01213f90,01213fd0,01214030,01214049,0121406c,01214077,01214e60,01214e75,00c31d80,00c31d90,00c31db0,01214170	naming	claimed	NE3_BANK_CLASS_1: CStreamSoundBank, its sample classes and their users
 2026-12-23	A	rebuild/include/libpk/CSoundEventManager.h	naming	claimed	NE3_BANK_CLASS_1: three lines, FABLE_RETAIL_CSOUNDEVENTMANAGER_RELEASE_BANK in the second view (B_STRONG_31B has landed)
 2026-12-23	A	rebuild/include/engine/CString.h	naming	claimed	NE3_BANK_CLASS_1: operator<< at 0x00C0DF20 takes const void* (B_SUBEVENT_1 has landed)
+2026-12-23	C	00a91640,rebuild/include/engine/C3DClothPrimitive.h	naming	claimed	C_CLOTHREF: C3DClothPrimitive's constructor takes the PDB's reference (row 00ac3e00, caller 00a91640)
