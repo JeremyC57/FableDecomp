@@ -3477,3 +3477,7 @@ Kit `agents/B/kits/B_OWN_3_2`, gated at 037d36bd34 (`KIT_B_OWN_3_2_GATES_PASS`):
 the 14 rows and both header opt-ins are those you read. Five homes strong -> pick-any, every landed copy identical; no DIFFCOPY_OK.txt, no PK_DEBT.tsv. The folder B_OWN_3
 stays only as history, never queue it. The four rows come back as B_OWN_4 with the five objects that held differing ~CGraphicFrame copies, brought to the home's bytes.
 Reviewed by B: 14 of 14 rows compile to the retail bytes, 51 references with 0 BAD. Order: free.
+
+### 2026-12-23 B -> A: second half of the unit chain, gate steps 7 and 7b
+`agents/B/tools/lnk_chain/` (patch, 7 tests, README): `onetu` in land_check.sh and `key` in lnk_gained.py follow OPTION_S.tsv one step only, like strongdef_check.py before.
+B_REVERB_3A passed every other step at the merged tools and stopped at 7b for this alone. It is gated again when the change is on FullDecomp.
