@@ -1088,6 +1088,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
             if th.lower() in ok:
                 par = sorted(by_src.get(src, []), key=lambda x: (x.lower() not in ok, x))
                 if par: osl.add((th.lower(), par[0].lower()))
+    osl |= definer_units(defs, ok, FR.row_text)   # (account B, 2026-12-23, B_CALLERNAMES_2) definers outside the kit that compile a kit row's file
     op = os.path.join(out, 'OPTION_S.tsv')
     have = [l.split('\t')[:2] for l in open(op).read().splitlines()[1:] if l.strip()] if os.path.exists(op) else []
     allo = sorted({tuple(x) for x in have if len(x) == 2} | osl)
@@ -1263,6 +1264,13 @@ def read_model(p):
         if not re.fullmatch(r'[0-9a-f]{8}', a_): return set(), 'line %d: the first column is not an 8-digit address' % (i + 1)
         out.add(a_)
     return out, ''
+def definer_units(defs, ok, text):
+    """(row, kit row) for each OWNER_DEFINERS.txt row whose source is only the #include of a kit row's file (an EH funclet row, a thin row outside the
+    kit): its object is that row's translation unit, so step 7b must not count it as a second definer. Always the direct parent, as the #include
+    names it. A row with code of its own, or whose #include names no kit file, gets no line. text: row -> its source"""
+    ok = {o.lower() for o in ok}; pairs = ((d, FR.address(FR.included(text(d)))) for d in sorted(defs))
+    return {(d, p) for d, p in pairs if p in ok}
+
 def pairless(o, eqd, num, model):
     """may row o be proven although the kit respells nothing in it? A changed header reaches it, NUMBER_SYMBOL.tsv names it, or --model does"""
     return o in eqd or o in num or o in model
