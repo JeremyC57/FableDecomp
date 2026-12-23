@@ -1,0 +1,3 @@
+# leaf @vorbis_commentheader_out@8  source_a=yes  
+EQ	EQ	00c8db80	a2	static	35	35	n	y	__v_writestring
+EQ	EQ	00c8e790	a	static	230	230	y	y	__vorbis_pack_comment@8

@@ -43815,7 +43815,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006404b0'
-        Module = 'CTCInventoryAbilities'
+        Module = 'CEngineManager'
         Source = '00/64/CTCInventoryAbilities_AddLearnedExpression_006404b0.cpp'
         TestSource = '00/64/CTCInventoryAbilities_AddLearnedExpression_006404b0_test.cpp'
         PassPattern = '006404b0_TEST PASS'
@@ -47753,7 +47753,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004853bd'
-        Module = 'CTavernTableDef'
+        Module = 'std::pair<const CWideString,bool>'
         Source = '00/48/CTavernTableDef_operator_004853bd.cpp'
         TestSource = '00/48/CTavernTableDef_operator_004853bd_test.cpp'
         PassPattern = 'TAVERN_ASSIGN_OK'
@@ -48652,7 +48652,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005813a0'
-        Module = 'CTCCameraPointScripted'
+        Module = 'std'
         Source = '00/58/CTCCameraPointScripted_GetLookDirection_005813a0.cpp'
         TestSource = '00/58/CTCCameraPointScripted_GetLookDirection_005813a0_test.cpp'
         PassPattern = 'LOOKDIR_OK'
@@ -62186,7 +62186,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00581266'
-        Module = '_Umove<std'
+        Module = 'std'
         Source = '00/58/Umovestd_pairunsignedshortunsignedshort_00581266.cpp'
         TestSource = '00/58/Umovestd_pairunsignedshortunsignedshort_00581266_test.cpp'
         PassPattern = 'UMOVE_PARITY_OK'
@@ -92142,7 +92142,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00656d0b'
-        Module = 'CGameEvent'
+        Module = 'std::deque<std::pair<CCharString,long> >'
         Source = '00/65/CGameEvent_AddUBYTE_00656d0b.cpp'
         TestSource = '00/65/CGameEvent_AddUBYTE_00656d0b_test.cpp'
         PassPattern = 'PASS_00656d0b'
@@ -92439,7 +92439,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00485125'
-        Module = 'CTavernTableDef'
+        Module = 'std::pair<const CWideString,bool>'
         Source = '00/48/CTavernTableDef_operator_00485125.cpp'
         TestSource = '00/48/CTavernTableDef_operator_00485125_test.cpp'
         PassPattern = 'PASS_00485125'
@@ -218776,7 +218776,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00809210'
-        Module = 'CThingFilter_NoiseCameFromThing'
+        Module = 'CThingFilter_ShotFiredByThing'
         Source = '00/80/CThingFilterNoiseCameFromThing_operator_00809210.cpp'
         TestSource = '00/80/CThingFilterNoiseCameFromThing_operator_00809210_test.cpp'
         PassPattern = '00809210_TEST PASS'
@@ -308416,6 +308416,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/c8/libvorbis_vorbiscommentheaderout_00c8ea70.cpp'
         TestSource = '00/c8/libvorbis_vorbiscommentheaderout_00c8ea70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00c8ea70_TEST PASS'
     }
     [pscustomobject]@{
@@ -336003,7 +336004,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006405b0'
-        Module = 'std::list<CUnprovenElement_006405b0*>'
+        Module = 'std::list<CIEngine*>'
         Source = '00/64/stdlistCUnprovenElement006405b0_remove_006405b0.cpp'
         TestSource = '00/64/stdlistCUnprovenElement006405b0_remove_006405b0_test.cpp'
         PassPattern = '006405b0_TEST PASS'

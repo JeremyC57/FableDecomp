@@ -1,0 +1,7 @@
+selection	2	2	same
+size	21	21	same
+value	0	0	same
+bytes	11d87401c0ce6d06bf5d103ff5af2f5d42c67af0	11d87401c0ce6d06bf5d103ff5af2f5d42c67af0	same
+relocs	1	1	same
+  reloc	+c	type 20	??0?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCCharString@@J@std@@@1@I@Z
+IDENTICAL

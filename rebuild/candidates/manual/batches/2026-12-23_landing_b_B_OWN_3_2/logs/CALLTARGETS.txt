@@ -1,0 +1,6 @@
+stand-in 00651904 -> 0064cc65 ??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z | home self ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@N
+stand-in 00651904 -> 00436560 ??0CFadeInFadeOutBase@NPlayerGui@@QAE@XZ | home self ??0CFadeInFadeOutBase@@QAE@XZ
+stand-in 00744fb0 -> 007461c0 ??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_NoiseCameFromThing | home self ??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_NoiseCameFromThing
+stand-in 00744fb0 -> 00744d00 ?ReactToAlerts@CTCPerceiveThing@@AAEXXZ | home self ?FindAlertEvent@CTCPerceiveAlert@@QAEXXZ
+stand-in 00744fb0 -> 00744d00 ?ReactToAlerts@CTCPerceiveThing@@AAEXXZ | home self ?FindAlertEvent@CTCPerceiveAlert@@QAEXXZ
+CALLTARGETS B_OWN_3_2: 51 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,26 +1,10 @@
-// CTavernTableDef::operator= @ 0x004853bd
-// Compiler-generated copy assignment: call base::operator=(rhs), then copy a
-// char member at +4, return this.
-
-class CBaseTableDef
-{
-public:
-    int m_base;               // occupies [+0]
-    // Declared only (defined in another TU) so the derived operator= must emit
-    // a real call rather than inline the base assignment.
-    CBaseTableDef &operator=(const CBaseTableDef &rhs);
-};
-
-class CTavernTableDef : public CBaseTableDef
-{
-public:
-    char m_flag;              // occupies [+4]
-    CTavernTableDef &operator=(const CTavernTableDef &rhs);
-};
-
-CTavernTableDef &CTavernTableDef::operator=(const CTavernTableDef &rhs)
-{
-    CBaseTableDef::operator=(rhs);
-    m_flag = rhs.m_flag;
-    return *this;
-}
+// std::pair<const CWideString, bool>::pair(const pair<CWideString, bool>& p) -- build a map entry from a make_pair result
+// Leaf: ??$?0VCWideString@@_N@?$pair@$$CBVCWideString@@_N@std@@QAE@ABU?$pair@VCWideString@@_N@1@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00485125, 27 bytes, `ret 4`, returns `this`.
+// Identity: called by the two VerifySignatureCached rows 0x0047ED0A and 0x005957D9 (cache.insert(make_pair(filename, valid))), which bind this
+//   name. STLport 4.6 _pair.h member-template constructor. The equal body 0x004853BD is the copy constructor. Was the propagated label ??4CTavernTableDef.
+// Callee: CWideString::CWideString(const CWideString&) 0x0099B720.
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#pragma optimize("s", on)
+template std::pair<const CWideString, bool>::pair(const std::pair<CWideString, bool>&);

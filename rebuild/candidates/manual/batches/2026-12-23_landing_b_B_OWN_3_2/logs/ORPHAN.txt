@@ -1,0 +1,22 @@
+orphan check: 16 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14314 live self addresses added)
+orphan check: 16 symbols lose their last address
+orphan check: operator ??RCThingFilter_NoiseCameFromThing@@QBE_NPAVCThing@@@Z: 5 class-token rows, 5 define or spell it (preprocessed text)
+orphan check: 31106 landed candidate objects
+orphan check: preprocessor cache 31078 hits, 30 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31090 hits, 16 compiled ($S/orphan_cache)
+  ??$__copy@PBVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@@std@@@0@PBVCHeroMarriageInfo@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRetailMessageQueue@NPlayerGui@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CBaseTableDef@@QAEAAV0@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CTavernTableDef@@QAEAAV0@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCThingFilter_NoiseCameFromThing@@QBE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddLearnedExpression@@YIXPAVCTCInventoryAbilities@@PAXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddUBYTE@CGameEvent@@QAEPAV1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLookDir_helper@@YGXPAVC3DVector@@PAVCRightHandedSet@@PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetLookDirection@CTCCameraPointScripted@@QAEPAV1@PAVC3DVector@@PAVCRightHandedSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Helper_00655c55@CGameEvent@@QAEXPAXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_vorbis_pack_comment@oggpack_buffer@@QAEHPAUvorbis_comment@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?pair_unsigned_short_unsigned_short_x_@Vec@@QAEPAUPr@@PAU2@00@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$list@VCHeroMarriageInfo@@@std@@QAEXABVCHeroMarriageInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?remove@?$list@PAVCUnprovenElement_006405b0@@V?$allocator@PAVCUnprovenElement_006405b0@@@std@@@std@@QAEXABQAVCUnprovenElement_006405b0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?remove@TList@@QAEXABQAVCTCBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _helper@16: 0 landed objects define or reference it, 0 not cleared

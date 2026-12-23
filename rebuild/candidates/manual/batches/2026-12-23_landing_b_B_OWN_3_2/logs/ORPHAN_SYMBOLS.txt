@@ -1,0 +1,16 @@
+??$__copy@PBVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@@std@@@0@PBVCHeroMarriageInfo@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	005810da
+??0CRetailMessageQueue@NPlayerGui@@QAE@XZ	00656d0b
+??4CBaseTableDef@@QAEAAV0@ABV0@@Z	0099b720
+??4CTavernTableDef@@QAEAAV0@ABV0@@Z	00485125,004853bd
+??RCThingFilter_NoiseCameFromThing@@QBE_NPAVCThing@@@Z	006a81f0,00809210
+?AddLearnedExpression@@YIXPAVCTCInventoryAbilities@@PAXJ@Z	006404b0
+?AddUBYTE@CGameEvent@@QAEPAV1@XZ	00656d0b
+?GetLookDir_helper@@YGXPAVC3DVector@@PAVCRightHandedSet@@PAD@Z	00581266
+?GetLookDirection@CTCCameraPointScripted@@QAEPAV1@PAVC3DVector@@PAVCRightHandedSet@@@Z	005813a0
+?Helper_00655c55@CGameEvent@@QAEXPAXH@Z	00655c55
+?_vorbis_pack_comment@oggpack_buffer@@QAEHPAUvorbis_comment@@@Z	00c8e790
+?pair_unsigned_short_unsigned_short_x_@Vec@@QAEPAUPr@@PAU2@00@Z	00581266
+?push_back@?$list@VCHeroMarriageInfo@@@std@@QAEXABVCHeroMarriageInfo@@@Z	0058056f
+?remove@?$list@PAVCUnprovenElement_006405b0@@V?$allocator@PAVCUnprovenElement_006405b0@@@std@@@std@@QAEXABQAVCUnprovenElement_006405b0@@@Z	006405b0
+?remove@TList@@QAEXABQAVCTCBase@@@Z	006405b0
+_helper@16	005810da

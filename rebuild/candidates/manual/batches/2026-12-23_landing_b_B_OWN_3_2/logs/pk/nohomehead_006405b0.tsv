@@ -1,0 +1,9 @@
+??$_Destroy@PAVCUnprovenElement_006405b0@@@std@@YAXPAPAVCUnprovenElement_006405b0@@@Z
+??0?$_List_iterator@PAVCUnprovenElement_006405b0@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@PAVCUnprovenElement_006405b0@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@PAVCUnprovenElement_006405b0@@@std@@QBEAAPAVCUnprovenElement_006405b0@@XZ
+??E?$_List_iterator@PAVCUnprovenElement_006405b0@@@std@@QAEAAU01@XZ
+?begin@?$list@PAVCUnprovenElement_006405b0@@V?$allocator@PAVCUnprovenElement_006405b0@@@std@@@std@@QAE?AU?$_List_iterator@PAVCUnprovenElement_006405b0@@@2@XZ
+?deallocate@?$allocator@U?$_List_node@PAVCUnprovenElement_006405b0@@@std@@@std@@QAEXPAU?$_List_node@PAVCUnprovenElement_006405b0@@@2@I@Z
+?end@?$list@PAVCUnprovenElement_006405b0@@V?$allocator@PAVCUnprovenElement_006405b0@@@std@@@std@@QAE?AU?$_List_iterator@PAVCUnprovenElement_006405b0@@@2@XZ
+?erase@?$list@PAVCUnprovenElement_006405b0@@V?$allocator@PAVCUnprovenElement_006405b0@@@std@@@std@@QAE?AU?$_List_iterator@PAVCUnprovenElement_006405b0@@@2@U32@@Z

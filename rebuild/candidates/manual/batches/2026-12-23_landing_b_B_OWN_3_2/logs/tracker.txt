@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	00485125	split_fixable	->	agree_std	1	??$?0VCWideString@@_N@?$pair@$$CBVCWideString@@_N@std@@QAE@ABU?$pair@VCWideString@@_N@1@@Z
+MOVE	004853bd	split_fixable	->	split_unknown	2	??0?$pair@$$CBVCWideString@@_N@std@@QAE@ABU01@@Z
+MOVE	005810da	split_unknown	->	agree_descriptive	1	??$__copy@PAVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@PAVCHeroMarriageInfo@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00581266	split_unknown	->	agree_descriptive	1	??$__copy_aux@PAVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@PAVCHeroMarriageInfo@@0V10@ABU__false_type@0@@Z
+MOVE	005813a0	split_unknown	->	agree_descriptive	1	??$copy@PAVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@PAVCHeroMarriageInfo@@0V10@@Z
+MOVE	006405b0	split_unknown	->	agree_pdb	1	?remove@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAEXABQAVCIEngine@@@Z
+MOVE	00655c55	split_unknown	->	agree_std	1	??0?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCCharString@@J@std@@@1@I@Z
+MOVE	00656d0b	split_unknown	->	agree_pdb	1	??0?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ
+MOVE	006a81f0	split_fixable	->	agree_pdb	1	??RCThingFilter_NoiseCameFromThing@@QBE_NABVCThing@@@Z
+MOVE	00809210	split_fixable	->	agree_pdb	1	??RCThingFilter_ShotFiredByThing@?A0x503c601f@@QBE_NABVCThing@@@Z
+MOVE	00c8e790	split_unknown	->	agree_unverified	1	__vorbis_pack_comment@8
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,36 +1,27 @@
 #include <cstdio>
+#define FABLE_RETAIL_STLP_LIST_REMOVE_DECL
+#define FABLE_RETAIL_CENGINEMANAGER_REMOVEENGINE
+#include "engine/CEngineManager.h"
 
-class CTCBase;
+static void* g_self;
+static CIEngine* g_val;
 
-struct TList {
-    void* head;
-    void remove(CTCBase* const& val);
-};
-
-class CTCInventoryAbilities { public: int pad0; TList learned; };
-
-static TList*   g_self;
-static CTCBase* g_val;
-
-void TList::remove(CTCBase* const& val)
+void std::list<CIEngine*>::remove(CIEngine* const& val)
 {
     g_self = this;
     g_val  = val;
 }
 
-void __fastcall AddLearnedExpression(CTCInventoryAbilities* self, void* edx, long a);
-
 int main()
 {
-    CTCInventoryAbilities obj;
-    obj.pad0 = 0x11111111;
-    obj.learned.head = (void*)0x22222222;
+    unsigned char obj[64];
+    for (int i = 0; i < 64; ++i) obj[i] = 0x11;
+    CIEngine& engine = *(CIEngine*)12345;
+    ((CEngineManager*)obj)->RemoveEngine(engine);
 
-    long a = 12345;
-    AddLearnedExpression(&obj, 0, a);
-
-    bool ok = (g_self == &obj.learned) && (g_val == (CTCBase*)a);
+    bool ok = (g_self == obj + 4) && (g_val == &engine);
+    for (int j = 0; j < 64; ++j) if (obj[j] != 0x11) ok = false;
     if (ok) printf("006404b0_TEST PASS\n");
-    else    printf("FAIL self=%p val=%p\n", (void*)g_self, (void*)g_val);
+    else    printf("FAIL self=%p val=%p\n", g_self, (void*)g_val);
     return 0;
 }

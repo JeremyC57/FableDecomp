@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/80/CThingFilterNoiseCameFromThing_operator_00809210.cpp: new local class CThingFilter_ShotFiredByThing (no shared header)

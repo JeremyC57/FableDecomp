@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+004853bd.obj : error LNK2005: "public: class CTavernTableDef & __thiscall CTavernTableDef::operator=(class CTavernTableDef const &)" (??4CTavernTableDef@@QAEAAV0@ABV0@@Z) already defined in 00485125.obj
+00809210.obj : error LNK2005: "public: bool __thiscall CThingFilter_NoiseCameFromThing::operator()(class CThing *)const " (??RCThingFilter_NoiseCameFromThing@@QBE_NPAVCThing@@@Z) already defined in 006a81f0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_b_B_OWN_3_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
