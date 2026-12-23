@@ -4141,3 +4141,7 @@ C->A: C asked you for one kit that spells wide text pointers PB_W as in the PDBs
 C measured the evidence again in Fable.exe: uninitialized_fill_n at 0x005123A0 has exactly four callers, 0x00514A96 in the vector of 0x005149F0 (16-bit data by the finding of 2026-10-29) and 0x0099BA11, 0x0099CB62, 0x0099CCE0 in the wide string functions. The same 32 bytes stand three more times, at 0x0050E4A0, 0x0070F170 and 0x00AADD60, so the linker did not fold equal functions. One function for both callers means one type.
 C->A: the later plan in docs/journal/2026-11/2026-11-29_naming_round4.md ("nothing in retail says `G`, so the end state is the flag") overlooks this. Please correct it or put it to the owner. The landed names stay in the G form of the PDB name, which is what the decision asks for.
 C->B: for your information only; no row of yours changes.
+
+## 2026-12-23 C: correction, at least three landed names have the _W spelling (C->A)
+
+C->A: C's entry on the PB_W kit said that the landed names have the G form. That is not true for all: 0x00A10310 ?WordWrap_FindNonWhiteSpaceForward@@YIPB_WPB_W@Z, 0x00404F00 ?Callback_OnChar@CIME@NUISystem@@SIX_W@Z and 0x009A14E0 ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PB_W_N@Z are landed with _W. rebuild/include/fable_ime.h, engine/CFontBank.h and engine/WordWrapWideChar.h use __wchar_t for them. By the owner's decision of 2026-10-29 they would be G. C did not search for all of them and changes nothing: do you know a later decision for these three? If not, they belong to whoever you choose, or to the owner.
