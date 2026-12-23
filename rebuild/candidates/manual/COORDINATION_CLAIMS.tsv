@@ -2981,3 +2981,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00c196a0	naming	claimed	B_SUBEVENT_1 (after B_STRONG_31B): shared CItemDispatcher and CNamedSet
 2026-12-23	B	rebuild/include/libpk/CBankProcessor.h	naming	claimed	B_SUBEVENT_1: a second add-only opt-in FABLE_RETAIL_CNAMEDSET_FINDBYHASH
 2026-12-23	B	0049d150,004bbf00	naming	claimed	B_TREE_DTOR_1: CTCPhysicsBase::GetPosition(float) home and the caller with its own model
+2026-12-23	B	01216140,01216230,01216730	naming	claimed	B_SALREVERB_1: unwind funclets
