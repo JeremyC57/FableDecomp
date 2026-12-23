@@ -1,4 +1,4 @@
-# Copies that differ from their home, compared with Fable.exe (2026-12-23, corrected 22:05)
+# Copies that differ from their home, compared with Fable.exe (2026-12-23, corrected 21:57)
 
 **Correction.** The first version of this file called all 7,662 pairs "used copies". That was wrong: the column `name_used` of `link_order_first.tsv` says that landed code somewhere uses the NAME. Whether the copy itself is used was counted now, from the relocations of its own object: 3,735 copies are, 3,927 are not. Unused copies may stay (owner, "Allow unused copies").
 
