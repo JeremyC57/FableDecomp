@@ -16,6 +16,8 @@
 //   (This block form was found by grading; the 0x007E15C0 notes list the ~250 grades of the earlier forms.)
 // Names: NGlobalConsole::MultipleStaticMeshesToDraw (0x013756F0, .data, initialised -1, read only here and at 0x0077BAC7) is the Ego_d PUB32 name (one PDB;
 //   absent from Ego_r / FableWin), bound at 0x013756F0 by 0x0077BA40.
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
 #define FABLE_RETAIL_CENGINEPRIMITIVETHEMECHANNELDESC_INDICES
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCLASS

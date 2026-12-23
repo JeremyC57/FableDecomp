@@ -9,6 +9,9 @@
 // Shape: the inline default ctor calls CBaseClass::CBaseClass 0x0099A2D0 out of line, stores the CEnginePrimitiveHandle vptr and zeroes
 //   the CIVCountedPointer Data (+4); VC7.1 schedules the atexit push between the base call and the member stores. This is the same TU
 //   as the landed _$E2 (source text identical, leaf _$E1).
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #include "engine/CEnginePrimitiveHandle.h"

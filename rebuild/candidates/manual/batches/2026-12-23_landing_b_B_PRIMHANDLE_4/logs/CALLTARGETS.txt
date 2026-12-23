@@ -1,0 +1,4 @@
+stand-in 005814e5 -> 0057fdbd ??1CMarriageList@@QAE@XZ | home self ??1list_T_0057fdbd@std@@QAE@XZ
+stand-in 0077b350 -> 00708a30 ??1CEnginePrimitiveAnimatingMesh@@QAE@XZ | home self ??1CAnimationInterpolatorOwner_00708a30@@QAE@XZ
+stand-in 00bae160 -> 00bacdd0 ?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitive | home self ?Construct@AllocatorConsValPairMorphE@@QAEXXZ
+CALLTARGETS B_PRIMHANDLE_4: 225 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 4 funclet rows left out

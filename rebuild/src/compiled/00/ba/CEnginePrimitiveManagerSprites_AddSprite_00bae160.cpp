@@ -24,109 +24,22 @@
 //   carry the vptr as a data member, so the polymorphic classes are modelled locally. Slots 2 to 4 are CollectStats, NotifyReleased and
 //   WasRendered, overridden by CEngineInternalPrimitiveBase as in retail's table (GEN5, 2026-12-22). The type-7 enumerator is a literal.
 // Copies (GEN5, 2026-12-22): the destructors of this unit's local class models are inline, as retail's deleting destructors of CEngineInternalPrimitiveSprite prove; the pick-any copies this unit emits now equal their homes.
-#include "fable_compiler.h"
-class CTexture;
-#include "engine/C3DVector.h"
-#include <functional>
-#include <map>
-enum EEnginePrimitiveBlendMode { };
-class CEnginePrimitiveHandle;
-enum EEnginePrimitiveStatIndex { };
-class CIVCountedPointeeBase { public:
-    virtual ~CIVCountedPointeeBase() { }                  // slot 0
-    virtual void Delete() const;                       // slot 1 (+0x04)
-    mutable unsigned long IVRefCount;                  // +0x04
-    void AddRef() const { ++IVRefCount; }
-    long GetRefCount() const { return IVRefCount; }
-    long Release() const { long count = --IVRefCount; if (count == 0) Delete(); return count; }
-};
-class CEnginePersistentPrimitiveBase : public CIVCountedPointeeBase { public:
-    long Type;                                         // +0x08
-    virtual void CollectStats(std::map<unsigned long, unsigned long, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, unsigned long> > >&,
-                              EEnginePrimitiveStatIndex, unsigned long) const = 0;   // slot 2
-    virtual void NotifyReleased(const CEnginePrimitiveHandle& handle);   // slot 3 (+0x0c)
-    virtual bool WasRendered() const;                  // slot 4
-};
-template <class T> class CIVCountedPointer { public:
-    T* Object;
-    CIVCountedPointer() : Object(0) { }
-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object) { if (Object) Object->AddRef(); }
-    ~CIVCountedPointer() { Release(); }
-    T* operator->() const { return Object; }
-    bool IsNull() const { return Object == 0; }
-    unsigned long GetRefCount() const { return Object->GetRefCount(); }
-    void Release()
-    {
-        if (Object)
-            Object->Release();
-        Object = 0;
-    }
-    void Reset(T* object) { Release(); Object = object; }
-};
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-class CEnginePrimitiveHandle : public CBaseClass { public:   // vtable 0x0122F598
-    CIVCountedPointer<CEnginePersistentPrimitiveBase> Data;  // +0x04
-    CEnginePrimitiveHandle() { }
-    CEnginePrimitiveHandle(const CEnginePrimitiveHandle& other) : CBaseClass(other), Data(other.Data) { }
-    FABLE_FORCEINLINE ~CEnginePrimitiveHandle() { Clear(); }
-    void Clear()
-    {
-        if (!Data.IsNull() && Data.GetRefCount() == 1)
-            Data->NotifyReleased(*this);
-        Data.Release();
-    }
-};
-class CEngineInternalPrimitiveBase : public CEnginePersistentPrimitiveBase { public:
-    unsigned long  EnginePrimitiveFlags;               // +0x0c
-    float          AlphaMipBias;                       // +0x10
-    unsigned long  FadeDistance[2];                    // +0x14
-    unsigned long  OcclusionLayerBitMask;              // +0x1c
-    void*          GridCell;                           // +0x20
-    unsigned char  GridPos[3];                         // +0x24
-    unsigned char  Alpha;                              // +0x27
-    unsigned char  AlphaRef;                           // +0x28
-    unsigned char  PreloadStat;                        // +0x29
-    long           InterpolationSet;                   // +0x2c
-    unsigned long  RenderLayerMask;                    // +0x30
-    unsigned char  Enable : 1;                         // +0x34
-    unsigned char  NonPersistent : 1;
-    unsigned char  OverrideFadeDistance : 1;
-    unsigned char  PostRenderEnable : 1;
-    unsigned short LastFrameRendered;                  // +0x36
-    void*          NextPrimitive;                      // +0x38
-    void*          RefPrimitive;                       // +0x3c
-    void*          NextLayerMask;                      // +0x40
-    void*          RefLayerMask;                       // +0x44
-    CEngineInternalPrimitiveBase(long type, unsigned long renderLayerMask);   // 0x00B8FF00
-    virtual void CollectStats(std::map<unsigned long, unsigned long, std::less<unsigned long>, std::allocator<std::pair<const unsigned long, unsigned long> > >&,
-                              EEnginePrimitiveStatIndex, unsigned long) const;   // slot 2, 0x00B3AA90
-protected:
-    virtual void NotifyReleased(const CEnginePrimitiveHandle& handle);   // slot 3, 0x00B8FF70
-    virtual bool WasRendered() const;                                    // slot 4, 0x00B3AAA0
-};
-class CEngineInternalPrimitiveSprite : public CEngineInternalPrimitiveBase { public:   // vtable 0x012A5444
-    C3DVector                 WorldPos;                // +0x48
-    unsigned long             BankIndex;               // +0x54
-    CTexture*                 Texture;                 // +0x58
-    unsigned long             Frame;                   // +0x5c
-    float                     SizeX;                   // +0x60
-    float                     SizeY;                   // +0x64
-    float                     OffsetFactorX;           // +0x68
-    float                     OffsetFactorY;           // +0x6c
-    float                     BSphereRadius;           // +0x70
-    float                     Angle;                   // +0x74
-    EEnginePrimitiveBlendMode BlendMode;               // +0x78
-    long                      BlendOp;                 // +0x7c
-    unsigned long             Colour;                  // +0x80
-    unsigned char             Modulate2X : 1;          // +0x84
-    unsigned char             Lit : 1;
-    unsigned char             Sprite3D : 1;
-    unsigned char             RotateAroundCentre : 1;
-    unsigned char             RotateAroundZAxis : 1;
-    unsigned char             IsParticle : 1;
-    unsigned char             ZBuffer : 1;
-    CEngineInternalPrimitiveSprite() : CEngineInternalPrimitiveBase(7, 0x200000) { }
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_PARTICLE_GROUP_DESTRUCTOR_PASS29
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_SETDATA_FORCEINLINE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH   // SetNonPersistent
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_CTOR
+#include "engine/CEngineInternalPrimitiveSprite.h"
+#include "engine/CEnginePrimitiveHandle.h"
 class CEnginePrimitiveManager { public:
     void AddPrimitive(CEngineInternalPrimitiveBase& primitive, unsigned long flags);   // 0x00BACDD0
 };
@@ -149,13 +62,13 @@ CEnginePrimitiveHandle CEnginePrimitiveManagerSprites::AddSprite(CTexture* textu
     sprite->Alpha = alpha;
     sprite->Lit = lit;
     sprite->Sprite3D = sprite3D;
-    sprite->NonPersistent = !persistent;
+    sprite->SetNonPersistent(!persistent);
     sprite->BankIndex = 0;
     sprite->Frame = 0;
     sprite->OffsetFactorX = offsetX / sprite->SizeX;
     sprite->OffsetFactorY = offsetY / sprite->SizeY;
     CEnginePrimitiveHandle handle;
-    handle.Data.Reset(sprite);
+    handle.SetData(sprite);
     AddPrimitive(*sprite, 0);
     return handle;
 }

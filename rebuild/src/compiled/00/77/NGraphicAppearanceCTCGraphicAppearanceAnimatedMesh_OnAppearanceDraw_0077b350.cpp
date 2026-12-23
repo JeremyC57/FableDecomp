@@ -11,6 +11,8 @@
 // Shape: a named reference to the main graphic (`fld Scale ; fmul RenderSizeX`, 0x0077B360: with GetMainGraphic() spelled inside the product
 //   VC7.1 loads RenderSizeX first, as the out-of-line GetFullScale 0x004BBFF0 does); a named bool for IsAffectedByBulletTime (called before
 //   the argument pushes, 0x0077B40C); the texture-morph vector defaults to an empty local (0x0077B503); CIVCountedPointer::operator= expanded.
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCLASS

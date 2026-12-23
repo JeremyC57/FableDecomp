@@ -5,6 +5,8 @@
 // Retail: 0x0077C4D0,611 bytes,thiscall through component subobject.
 // Flags: none
 // Inferred: scoped source_alpha preserves native0x0077C622 FILD and FMULP; direct products fold to FIMUL.
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE

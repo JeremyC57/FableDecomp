@@ -20,6 +20,11 @@ public:
     virtual bool GetWorldPosition(C3DVector&);   // slot 15 0x00BB16E0
     virtual bool GetBoundingSphereWorldSpace(C3DBoundingSphere&);   // slot 18 0x00BACF00
 #endif
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_CTOR
+    // Opt-in (B6, B_PRIMHANDLE_4): the default constructor, inline in retail's CreateInternalPrimitive 0x00BACF90 and AddSprite 0x00BAE160
+    // (0x00BAE17A `push 200000h ; push 7`, call 0x00B8FF00, store of table 0x012A5444). No layout change.
+    CEngineInternalPrimitiveSprite() : CEngineInternalPrimitiveBase(7, 0x200000) { }
+#endif
     C3DVector                 WorldPos;                                  // +0x48
     unsigned long             BankIndex;                                 // +0x54
     CTexture*                 Texture;                                   // +0x58
@@ -41,5 +46,5 @@ public:
     unsigned char             IsParticle : 1;                            //        bit 5
     unsigned char             ZBuffer : 1;                               //        bit 6
 };
-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveSprite) == 0x88);
+FABLE_STATIC_ASSERT_AT(44, sizeof(CEngineInternalPrimitiveSprite) == 0x88);
 #endif // FABLE_ENGINE_CENGINEINTERNALPRIMITIVESPRITE_H

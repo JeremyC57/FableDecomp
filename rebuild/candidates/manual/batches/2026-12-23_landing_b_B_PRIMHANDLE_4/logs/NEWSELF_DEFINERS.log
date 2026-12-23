@@ -1,0 +1,17 @@
+orphan check: 13 symbols to census (--symbols)
+orphan check: 27726 landed candidate objects
+orphan check: preprocessor cache 27726 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27726 hits, 0 compiled ($S/orphan_cache)
+  ??0CTCBulletTime@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??1CTCHeroStats@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?AddSprite@CEnginePrimitiveManagerSprites@@QAE?AVCEnginePrimitiveHandle@@PAVCTexture@@ABVC3DVector@@MMMW4EEnginePrimitiveBlendMode@@E_N3MM3@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawFlare@CTCLight@@IAEXJABVC3DVector@@AAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@4@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnAppearanceDraw@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnAppearanceDraw@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnAppearanceDraw@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnAppearanceDraw@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnAppearanceDraw@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnAppearanceDraw@CTCRandomAppearanceMorph@@UAE_NAAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@3@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnAppearanceDraw@CTCSpotLight@@UAE_NAAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@3@@Z: 1 landed objects define or reference it, 1 not cleared
+  _$E1: 336 landed objects define or reference it, 336 not cleared
+  _$E2: 337 landed objects define or reference it, 337 not cleared
