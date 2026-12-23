@@ -1,0 +1,403 @@
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScript_CQ_BountyHuntScript_00d12cb0.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScript_CQ_BountyHuntScript_00d12cb0.cpp
+@@ -16,44 +16,22 @@
+ // Naming wave 35: identity level-script ctor: called by the Alloc 00d1cba0 on the new block, stores script vtable 012c9e68; PDB ??0CQ_BountyHuntScript@NScript@@QAE@PAVCScriptDataBase@@...; outer CQ_BountyHuntScript proven by its Main 00d13580 entity registrations; was CVtable_012C9E68::CVtable_012C9E68 (wave3/labels_alloc.tsv); PDB ??0CQ_BountyHuntScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z in FableWin.pdb.
+ //   Was `??0CVtable_012C9E68@@QAE@PAXPAVCGameScriptInterface@@@Z`; the class is renamed into NScript and takes the PDB parameter types, handed to the row's
+ //   argument-carrying base model unchanged (data = the first argument, stored at +0x44; the interface at +0x40); same bytes.
+-class CScriptDataBase;
+-class CGameScriptInterfaceBase;
+ #define FABLE_RETAIL_NSCRIPT
+-#include "engine/CGameScriptInterface.h"
+-extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+-
+-// CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+-//   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+-#include "engine/CTimer.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CQ_BOUNTYHUNTSCRIPT_IMPLICIT_DTOR_PASS33
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "stlport/fable_containers.h"
++#include "engine/CQ_BountyHuntScript.h"
++#include "engine/CGameScriptInterfaceBase.h"
++extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8
+ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+ 
+-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+-#include "engine/CScriptBase.h"
+-
+-struct __declspec(novtable) CScriptObject : CScriptBase {
+-    CGameScriptInterface* m_pGame;                   // +0x40
+-    void* m_pOwner;                                  // +0x44
+-    CScriptObject(void* owner, CGameScriptInterface* game) : CScriptBase(), m_pGame(game), m_pOwner(owner) { }
+-};
+-
+-namespace NScript {
+-class CQ_BountyHuntScript : public CScriptObject {
+-public:            // vtable 0x012C9E68
+-    unsigned char _pad48[0x80 - 0x48];
+-    CTimer m_timer;                                  // +0x80
+-    long _pad84;                                     // +0x84
+-    long m_value88;                                  // +0x88
+-    long m_value8c;                                  // +0x8c
+-    long m_value90;                                  // +0x90
+-    virtual void v00();
+-    CQ_BountyHuntScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_BountyHuntScript();    // ??1CQ_BountyHuntScript@NScript@@UAE@XZ
+-};
+-}
+-using NScript::CQ_BountyHuntScript;
+-
+ NScript::CQ_BountyHuntScript::CQ_BountyHuntScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+-    : CScriptObject((void*)data, (CGameScriptInterface*)&game), m_value88(0), m_value8c(0), m_value90(0)
++    : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScript_CQ_HeroSoulsArenaScript_00d7c700.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScript_CQ_HeroSoulsArenaScript_00d7c700.cpp
+@@ -16,43 +16,27 @@
+ // Naming wave 35: identity out-of-line copy of the ctor the Alloc 00d80ba0 inlines: base CScriptBase ctor 0x00CB8110 on ecx, stores script vtable 012d3994, ret 8 (two args); PDB ??0CQ_HeroSoulsArenaScript@NScript@@QAE@PAVCScriptDataBase@@...; outer CQ_HeroSoulsArenaScript proven by its Main 00d7c890 entity registrations; was CVtable_012D3994::CVtable_012D3994 (wave3/labels_alloc.tsv); PDB ??0CQ_HeroSoulsArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z in FableWin.pdb.
+ //   Was `??0CVtable_012D3994@@QAE@PAXPAVCGameScriptInterface@@@Z`; the class is renamed into NScript and takes the PDB parameter types, handed to the row's
+ //   argument-carrying base model unchanged (data = the first argument, stored at +0x44; the interface at +0x40); same bytes.
+-class CScriptDataBase;
+-class CGameScriptInterfaceBase;
+ #define FABLE_RETAIL_NSCRIPT
+-#include "engine/CGameScriptInterface.h"
+-extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+-
+-// CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+-//   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+-#include "engine/CTimer.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CHEROSOULSROUNDDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "engine/CHeroSoulsRoundDef.h"
++#include "engine/CHeroSoulsWaveDef.h"
++#include "engine/CQ_HeroSoulsArenaScript.h"
++#include "engine/CGameScriptInterfaceBase.h"
++extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8
+ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+ 
+-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+-#include "engine/CScriptBase.h"
+-
+-struct __declspec(novtable) CScriptObject : CScriptBase {
+-    CGameScriptInterface* m_pGame;                   // +0x40
+-    void* m_pOwner;                                  // +0x44
+-    CScriptObject(void* owner, CGameScriptInterface* game) : CScriptBase(), m_pGame(game), m_pOwner(owner) { }
+-};
+-
+-namespace NScript {
+-class CQ_HeroSoulsArenaScript : public CScriptObject {
+-public:            // vtable 0x012D3994
+-    unsigned char _pad48[0x58 - 0x48];
+-    CTimer m_timer;                                  // +0x58
+-    long m_value5c;                                  // +0x5c
+-    long m_value60;                                  // +0x60
+-    long m_value64;                                  // +0x64
+-    virtual void v00();
+-    CQ_HeroSoulsArenaScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_HeroSoulsArenaScript();    // ??1CQ_HeroSoulsArenaScript@NScript@@UAE@XZ
+-};
+-}
+-using NScript::CQ_HeroSoulsArenaScript;
+-
+ NScript::CQ_HeroSoulsArenaScript::CQ_HeroSoulsArenaScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+-    : CScriptObject((void*)data, (CGameScriptInterface*)&game), m_value5c(0), m_value60(0), m_value64(0)
++    : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsGuildmasterScript_CQHeroSoulsGuildmasterScript_00d84b50.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsGuildmasterScript_CQHeroSoulsGuildmasterScript_00d84b50.cpp
+@@ -11,111 +11,22 @@
+ //   novtable intermediate base (Game +0x40, data +0x44 stored before the vtable); the map is the STLport
+ //   `_Rb_tree(_Compare(), allocator_type())` with imm32 zero stores (too few zeros for a shared register). The
+ //   plain-data members stay uninitialised.
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CQ_HEROSOULSGUILDMASTERSCRIPT_ALLOC_DECLS
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "stlport/fable_containers.h"
++#include "engine/CQ_HeroSoulsGuildmasterScript.h"
+ 
+-class CGameScriptInterfaceBase;
+-class CScriptDataBase;
+-class CCharString {                                         // 4 bytes
+-public:
+-    void* PStringData;
+-};
+-
+-namespace std {
+-template <class T> class allocator {
+-public:
+-    allocator() { }
+-    template <class U> allocator(const allocator<U>&) { }
+-    T* allocate(unsigned int n) { return (T*)malloc(n * sizeof(T)); }
+-};
+-template <class T> class less {
+-public:
+-    bool operator()(const T& a, const T& b) const;
+-};
+-template <class V, class Tp, class A> class _STLP_alloc_proxy : public A {
+-public:
+-    V _M_data;
+-    _STLP_alloc_proxy(const A& a, V p) : A(a), _M_data(p) { }
+-};
+-struct _Rb_tree_node_base {
+-    bool                _M_color;                           // +0x00
+-    _Rb_tree_node_base* _M_parent;                          // +0x04
+-    _Rb_tree_node_base* _M_left;                            // +0x08
+-    _Rb_tree_node_base* _M_right;                           // +0x0C
+-};
+-template <class V> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    V _M_value_field;                                       // +0x10
+-};
+-template <class V, class A> class _Rb_tree_base {
+-public:
+-    typedef _Rb_tree_node<V> _Node;
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+-    _Rb_tree_base(const A& a) : _M_header(allocator<_Node>(a), (_Node*)0)
+-    {
+-        _M_header._M_data = _M_header.allocate(1);
+-    }
+-};
+-template <class K, class V, class KeyOfValue, class Compare, class A> class _Rb_tree : public _Rb_tree_base<V, A> {
+-public:
+-    unsigned int _M_node_count;
+-    Compare      _M_key_compare;
+-    _Rb_tree(const Compare& comp, const A& a) : _Rb_tree_base<V, A>(a), _M_node_count(0), _M_key_compare(comp)
+-    {
+-        _M_empty_initialize();
+-    }
+-    private:
+-    void _M_empty_initialize()
+-    {
+-        this->_M_header._M_data->_M_color = false;          // red
+-        this->_M_header._M_data->_M_parent = 0;
+-        this->_M_header._M_data->_M_left = this->_M_header._M_data;
+-        this->_M_header._M_data->_M_right = this->_M_header._M_data;
+-    }
+-    public:
+-};
+-template <class T1, class T2> class pair {
+-public:
+-    T1 first;
+-    T2 second;
+-};
+-template <class P> struct _Select1st { };
+-template <class K, class T, class C = less<K>, class A = allocator<pair<const K, T> > > class map {
+-public:
+-    typedef pair<const K, T> value_type;
+-    typedef _Rb_tree<K, value_type, _Select1st<value_type>, C, A> _Rep_type;
+-    _Rep_type _M_t;
+-    map() : _M_t(C(), A()) { }
+-};
+-} // namespace std
+-
+-class CScriptBase { public:                                        // 0x40 bytes, the quest-script root
+-    virtual ~CScriptBase();
+-    unsigned char _body[0x3c];                              // +0x04..+0x3f
+-    CScriptBase();                                          // 0x00CB8110
+-};
+-template <class TData>
+-struct __declspec(novtable) CLevelScriptBase : CScriptBase {
+-    CGameScriptInterfaceBase* Game;                         // +0x40
+-    TData*                    MasterScriptData;             // +0x44
+-    CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), MasterScriptData((TData*)data) { }
+-};
+-
+-namespace NScript {
+-class CQ_SunnyvaleMasterData;
+-class CQ_HeroSoulsGuildmasterScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+-public:
+-    bool PlayedBriarCS;                                     // +0x48
+-    bool PlayedGuildMasterCS;
+-    bool PlayedGuildCS;
+-    bool OutsideWoodGuardsAttack;
+-    bool GiveWarningCutscene;                               // +0x4c
+-    long GuardInWoodsCount;                                 // +0x50
+-    long DistanceReached;                                   // +0x54
+-    std::map<CCharString, bool> cs_flags;                  // +0x58
+-    CQ_HeroSoulsGuildmasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_HeroSoulsGuildmasterScript();
+-};
+-CQ_HeroSoulsGuildmasterScript::CQ_HeroSoulsGuildmasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
++NScript::CQ_HeroSoulsGuildmasterScript::CQ_HeroSoulsGuildmasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+-}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScript_CQOpeningGraveyardSecretPassageScript_00dc2570.cpp
++++ b/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScript_CQOpeningGraveyardSecretPassageScript_00dc2570.cpp
+@@ -14,55 +14,19 @@
+ //   `__declspec(novtable)` intermediate base before the derived vtable store; the CCharString array has a constructor and no
+ //   destructor in this TU, so it is built with an inline counted loop (`mov ebx,4 ; ... ; dec ebx ; jne`); the plain bools and
+ //   the long are left uninitialised.
+-class CGameScriptInterface;
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CQ_OPENINGGRAVEYARDSECRETPASSAGESCRIPT_CTORS
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "stlport/fable_containers.h"
++#include "engine/CQ_OpeningGraveyardSecretPassageScript.h"
+ 
+-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+-// Respell (agent BEH57, 2026-12-07, R56-3): the constructor's made-up self ??0CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z is the PDB
+-//   ??0CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (FableWin): (CScriptDataBase* data,
+-//   CGameScriptInterfaceBase& game), the signature its Alloc calls; narrow port on R37-2 / R51-C terms
+-//   (the row's local models are unchanged; strict headers fail as at HEAD). Same bytes.
+-class CScriptDataBase;
+-class CGameScriptInterfaceBase;
+-#define FABLE_RETAIL_NSCRIPT
+-#include "engine/CScriptBase.h"
+-
+-struct __declspec(novtable) CQuestScriptObject : CScriptBase {   // the argument-carrying intermediate base (landed model)
+-    CGameScriptInterfaceBase* Game;                         // +0x40 (second argument)
+-    void*                 Data;                         // +0x44 (first argument, the script data)
+-    CQuestScriptObject(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), Data(data) { }
+-};
+-
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString();                                      // 0x0099E4B0
+-};
+-
+-namespace NScript {
+-class CQ_OpeningGraveyardSecretPassageScript : public CQuestScriptObject { public:   // retail 0x74 bytes, vtable 0x012DA11C
+-    bool finished_quest;                                // +0x48
+-    bool DoorChange;                                    // +0x49
+-    bool ZombieCamPlayed;                               // +0x4a
+-    bool skeleton_visited;                              // +0x4b
+-    bool doors_open;                                    // +0x4c
+-    bool GravekeeperIntroduced;                         // +0x4d
+-    bool GravekeeperCutsceneStart;                      // +0x4e
+-    bool UndeadCutscenePlayed;                          // +0x4f
+-    bool UndeadCutsceneStarted;                         // +0x50
+-    bool SkeletonStuff[4];                              // +0x51
+-    bool MissionSucceeded;                              // +0x55
+-    bool MissionFailed;                                 // +0x56
+-    bool DoorClosed;                                    // +0x57
+-    CCharString hero_object[4];                         // +0x58
+-    bool LieutenantAround;                              // +0x68
+-    long FriendliesKilled;                              // +0x6c
+-    bool VisitorsAttacked;                              // +0x70
+-    virtual ~CQ_OpeningGraveyardSecretPassageScript();
+-    CQ_OpeningGraveyardSecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-};
+-
+-CQ_OpeningGraveyardSecretPassageScript::CQ_OpeningGraveyardSecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+-    : CQuestScriptObject(data, game)
++NScript::CQ_OpeningGraveyardSecretPassageScript::CQ_OpeningGraveyardSecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
++    : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+-}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/e2/NScriptCQSScytheInfoScript_CQS_ScytheInfoScript_00e299f0.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSScytheInfoScript_CQS_ScytheInfoScript_00e299f0.cpp
+@@ -13,53 +13,24 @@
+ // Naming wave 35: identity level-script ctor: called by the Alloc 00e2ab00 on the new block, stores script vtable 012e22c8; PDB ??0CQS_ScytheInfoScript@NScript@@QAE@PAVCScriptDataBase@@...; outer CQS_ScytheInfoScript proven by its Main 00e29b20 entity registrations; was CScriptRecordSet_00e299f0::CScriptRecordSet_00e299f0 (wave3/labels_alloc.tsv); PDB ??0CQS_ScytheInfoScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z in Ego_r.pdb / FableWin.pdb.
+ //   Was `??0CScriptRecordSet_00e299f0@@QAE@JJ@Z`; the class is renamed into NScript and takes the PDB parameter types, handed to the row's
+ //   argument-carrying base model unchanged (data = the first argument, stored at +0x44; the interface at +0x40); same bytes.
+-class CScriptDataBase;
+-class CGameScriptInterfaceBase;
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-class CScriptBase { public:              // vtable 0x012C1648, 0x40 bytes (naming wave 35: the stand-in CScriptBase is CScriptBase, ctor 0x00CB8110)
+-    virtual ~CScriptBase();
+-    unsigned char _body[0x3c];
+-    CScriptBase();                  // 0x00CB8110
+-};
+-struct _Rb_tree_node_base {
+-    char                _M_color;           // +0x00
+-    _Rb_tree_node_base* _M_parent;          // +0x04
+-    _Rb_tree_node_base* _M_left;            // +0x08
+-    _Rb_tree_node_base* _M_right;           // +0x0c
+-};
+-template <unsigned int NodeSize> struct _Rb_tree_base {
+-    _Rb_tree_node_base* _M_header;
+-    _Rb_tree_base() : _M_header(0) { _M_header = (_Rb_tree_node_base*)malloc(NodeSize); }
+-};
+-template <unsigned int NodeSize> struct CRetailMap : _Rb_tree_base<NodeSize> {   // STLport map/_Rb_tree (12 bytes)
+-    unsigned long _M_node_count;
+-    unsigned char _M_key_compare;
+-    CRetailMap() : _M_node_count(0) { _M_empty_initialize(); }
+-    void _M_empty_initialize()
+-    {
+-        this->_M_header->_M_color = 0;
+-        this->_M_header->_M_parent = 0;
+-        this->_M_header->_M_left = this->_M_header;
+-        this->_M_header->_M_right = this->_M_header;
+-    }
+-};
+-struct __declspec(novtable) CScriptRecordSetBase_00e299f0 : CScriptBase {   // inline intermediate base
+-    long             m_40;                  // +0x40
+-    long             m_44;                  // +0x44
+-    CScriptRecordSetBase_00e299f0(long a, long b) : m_40(b), m_44(a) {}
+-};
+-namespace NScript {
+-class CQS_ScytheInfoScript : public CScriptRecordSetBase_00e299f0 {
+-public:   // vtable 0x012E22C8, 0x64 bytes
+-    long             m_48;                  // +0x48
+-    CRetailMap<0x18> m_map4c;               // +0x4c (8-byte values)
+-    CRetailMap<0x24> m_map58;               // +0x58 (20-byte values)
+-    CQS_ScytheInfoScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQS_ScytheInfoScript();    // ??1CQS_ScytheInfoScript@NScript@@UAE@XZ
+-};
+-}
+-using NScript::CQS_ScytheInfoScript;
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_SCYTHE_INFO_PASS30
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_CTOR
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "stlport/fable_containers.h"
++#include "engine/CQS_ScytheInfoScript.h"
++
+ NScript::CQS_ScytheInfoScript::CQS_ScytheInfoScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+-    : CScriptRecordSetBase_00e299f0((long)data, (long)&game)
++    : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+\ No newline at end of file

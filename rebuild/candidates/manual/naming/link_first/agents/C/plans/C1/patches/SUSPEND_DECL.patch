@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCBalverineFightingGuard_Main_00da6d50.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCBalverineFightingGuard_Main_00da6d50.cpp
+@@ -103,7 +103,7 @@
+     P1 Par1;                                           // +0x3c
+     FABLE_FORCEINLINE CSpawnedFunc1(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(P1), const P1 par1)
+         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1) {}
+-    virtual void SuspendableProcess() { (PClass->*Func)(Par1); }
++    virtual void SuspendableProcess() ;
+ };
+ // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830.cpp
+@@ -110,7 +110,7 @@
+     P1 Par1;                                           // +0x3c
+     FABLE_FORCEINLINE CSpawnedFunc1(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(P1), const P1 par1)
+         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1) {}
+-    virtual void SuspendableProcess() { (PClass->*Func)(Par1); }
++    virtual void SuspendableProcess() ;
+ };
+ // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+--- a/rebuild/src/compiled/00/e8/NScriptCVGhostGrannyNecklaceScript_CreateBandit_00e8cb40.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVGhostGrannyNecklaceScript_CreateBandit_00e8cb40.cpp
+@@ -36,7 +36,7 @@
+     A Arg;                                              // +0x3c
+     FABLE_FORCEINLINE CSpawnedFunc1(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(A), A arg)
+         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Arg(arg) {}
+-    virtual void SuspendableProcess() { (PClass->*Func)(Arg); }
++    virtual void SuspendableProcess() ;
+ };
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).

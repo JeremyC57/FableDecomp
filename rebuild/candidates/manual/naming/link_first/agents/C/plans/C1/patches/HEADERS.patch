@@ -1,0 +1,39 @@
+--- a/rebuild/include/engine/CQ_OakValeBanditRaidScript.h
++++ b/rebuild/include/engine/CQ_OakValeBanditRaidScript.h
+@@ -9,6 +9,10 @@
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CQ_OakValeBanditRaidScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
++#ifdef FABLE_RETAIL_CQ_OAKVALEBANDITRAIDSCRIPT_CTORS
++public:
++    CQ_OakValeBanditRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++#endif
+ #ifdef FABLE_RETAIL_CQ_OAKVALEBANDITRAIDSCRIPT_EMIT_VFTABLE
+ public:
+     // Opt-in (row 0x00DC2540, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that
+--- a/rebuild/include/engine/CQ_TraderConflictEvilScript.h
++++ b/rebuild/include/engine/CQ_TraderConflictEvilScript.h
+@@ -22,6 +22,10 @@
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CQ_TraderConflictEvilScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
++#ifdef FABLE_RETAIL_CQ_TRADERCONFLICTEVILSCRIPT_CTORS
++public:
++    CQ_TraderConflictEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++#endif
+ #ifdef FABLE_RETAIL_CQ_TRADERCONFLICTEVILSCRIPT_EMIT_VFTABLE
+ public:
+     // Opt-in (row 0x00DFA080, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that
+--- a/rebuild/include/engine/CV_MazeResearchScript.h
++++ b/rebuild/include/engine/CV_MazeResearchScript.h
+@@ -22,6 +22,10 @@
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CV_MazeResearchScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
++#ifdef FABLE_RETAIL_CV_MAZERESEARCHSCRIPT_CTORS
++public:
++    CV_MazeResearchScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++#endif
+ #ifdef FABLE_RETAIL_CV_MAZERESEARCHSCRIPT_EMIT_VFTABLE
+ public:
+     // Opt-in (row 0x00EA86C0, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that

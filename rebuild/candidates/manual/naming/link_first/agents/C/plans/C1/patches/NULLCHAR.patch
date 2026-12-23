@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/cd/global_LoadDataFromMarker_00cd5170.cpp
++++ b/rebuild/src/compiled/00/cd/global_LoadDataFromMarker_00cd5170.cpp
+@@ -45,7 +45,10 @@
+     CCharString GetSubString(unsigned long start, unsigned long end) const;       // 0x0099EC70
+     void Append(char c, unsigned long count);                                     // 0x0099F3B0
+     long GetLength() const { return PStringData == 0 ? 0 : (long)PStringData->Data.StringLength; }
+-    const char* GetAsCharArray() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->Data.PData; }
++    const char* GetAsCharArray() const { return PStringData == 0 ? &NullChar : PStringData->Data.PData; }
++protected:
++    static const char NullChar;                          // 0x0129AAF4 ?NullChar@CCharString@@1DB
++public:
+     CCharStringData* PStringData;
+ };
+ bool __fastcall GFIsCharStringNumber(const CCharString& text);   // 0x0099E620

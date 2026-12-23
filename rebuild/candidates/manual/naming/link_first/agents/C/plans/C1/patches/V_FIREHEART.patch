@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/f3/stdvectorCFireHeartPatternDef_Minsertoverflow_00f34160.cpp
++++ b/rebuild/src/compiled/00/f3/stdvectorCFireHeartPatternDef_Minsertoverflow_00f34160.cpp
+@@ -65,6 +65,7 @@
+ 
+ class CFireHeartPatternDef : public CDefClassBase {     // 0x34 bytes, vtable 0x012CCC50 (no RTTI locator)
+ public:
++    virtual ~CFireHeartPatternDef();                    // the deleting destructor 0x00D34F60 calls it
+     virtual void Transfer(CPersistContext&);            // slot 18 0x00D35070
+     virtual void Copy(const CDefClassBase*);            // slot 19 0x00D34FB0
+     virtual unsigned long GetSizeofClass();             // slot 20 0x00D34EF0

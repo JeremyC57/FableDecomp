@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/f2/CCutsceneDef_scalardeletingdestructor_00f29da0.cpp
++++ b/rebuild/src/compiled/00/f2/CCutsceneDef_scalardeletingdestructor_00f29da0.cpp
+@@ -9,10 +9,11 @@
+ 
+ class CCutsceneDef {
+ public:
+-    CCutsceneDef();   // 0x00F29D00
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CCutsceneDef(EmitVftable*);   // 0x00F29D00
+     virtual ~CCutsceneDef();                            // 0x00F29DC0 (??1CCutsceneDef@@UAE@XZ)
+ };
+ 
+ // TU emitter: the PDB constructor (??0CCutsceneDef@@QAE@XZ 0x00F29D00) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CCutsceneDef::CCutsceneDef() { }
++CCutsceneDef::CCutsceneDef(EmitVftable*) { }

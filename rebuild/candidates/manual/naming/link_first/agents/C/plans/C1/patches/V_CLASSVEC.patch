@@ -1,0 +1,57 @@
+--- a/rebuild/src/compiled/00/dc/NScriptCQOakValeBanditRaidScript_Alloc_00dc24e0.cpp
++++ b/rebuild/src/compiled/00/dc/NScriptCQOakValeBanditRaidScript_Alloc_00dc24e0.cpp
+@@ -13,6 +13,7 @@
+ // Shape: speed TU (no pragma); the landed CQ_HeroSoulsArenaScript::Alloc (0x00D80BA0) model. Five zero stores: VC keeps 0
+ //   in ebx and tests the `new` result with `cmp esi,ebx`; the address of BanditInRange is formed in edi (the dead
+ //   game register) ahead of the vector stores.
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+ class CGameScriptInterfaceBase;
+ class CScriptDataBase;
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+@@ -28,27 +29,12 @@
+     CScriptBase();                                      // 0x00CB8110
+ };
+ template <class TData>
+-struct __declspec(novtable) CLevelScriptBase : CScriptBase {
++struct CLevelScriptBase : CScriptBase {
+     CGameScriptInterfaceBase* Game;                     // +0x40
+     TData*                    MasterScriptData;         // +0x44
+     CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), MasterScriptData((TData*)data) { }
+ };
+-template <class T> struct allocator {                  // STLport allocator<T>: empty
+-    allocator() { }
+-};
+-template <class T> struct _STLP_alloc_proxy : allocator<T> {
+-    T* _M_data;
+-    _STLP_alloc_proxy(const allocator<T>& a, T* p) : allocator<T>(a), _M_data(p) { }
+-};
+-template <class T> struct _Vector_base {
+-    T*                    _M_start;
+-    T*                    _M_finish;
+-    _STLP_alloc_proxy<T>  _M_end_of_storage;
+-    _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0) { }
+-};
+-template <class T> struct vector : _Vector_base<T> {   // STLport vector<T>, 12 bytes in retail
+-    vector() : _Vector_base<T>(allocator<T>()) { }
+-};
++#include "stlport/fable_containers.h"
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CQ_OakValeBanditRaidScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+@@ -56,7 +42,7 @@
+     bool BanditsAwareOfPlayer;                          // +0x48
+     bool BanditsAwareOfPlayerAgain;
+     bool GateClosed;                                    // +0x4a
+-    vector<CScriptThing> HerosFollowers;                // +0x4c
++    std::vector<CScriptThing> HerosFollowers;                // +0x4c
+     bool OpenGates;                                     // +0x58
+     bool FirstSetup;
+     long SoundPlayed;                                   // +0x5c
+@@ -67,7 +53,6 @@
+     long BanditsStopChasing;                            // +0x70
+     bool NoPersistence;                                 // +0x74
+     CQ_OakValeBanditRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_OakValeBanditRaidScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+ };
+ CScriptBase* __fastcall CQ_OakValeBanditRaidScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)

@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScript_CQAwakeningTheOracleScript_00cfad30.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScript_CQAwakeningTheOracleScript_00cfad30.cpp
+@@ -114,7 +114,7 @@
+     CScriptBase();                                          // 0x00CB8110
+ };
+ template <class TData>
+-struct __declspec(novtable) CLevelScriptBase : CScriptBase {
++struct CLevelScriptBase : CScriptBase {
+     CGameScriptInterfaceBase* Game;                         // +0x40
+     TData*                    MasterScriptData;             // +0x44
+     CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), MasterScriptData((TData*)data) { }
+--- a/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsThunderScript_CQHeroSoulsThunderScript_00d7acb0.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsThunderScript_CQHeroSoulsThunderScript_00d7acb0.cpp
+@@ -24,7 +24,7 @@
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptBase.h"
+ template <class TData>
+-struct __declspec(novtable) CLevelScriptBase : CScriptBase {
++struct CLevelScriptBase : CScriptBase {
+     CGameScriptInterfaceBase* Game;                         // +0x40
+     TData*                    MasterScriptData;             // +0x44
+     CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), MasterScriptData((TData*)data) { }

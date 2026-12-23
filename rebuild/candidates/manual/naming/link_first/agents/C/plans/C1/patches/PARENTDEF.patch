@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/f2/CScriptDef_CScriptDef_00f28f90.cpp
++++ b/rebuild/src/compiled/00/f2/CScriptDef_CScriptDef_00f28f90.cpp
+@@ -51,7 +51,7 @@
+     CSubDefInfoMap() : Dirty(false) { }
+ };
+ #pragma pack(push, 1)
+-struct __declspec(novtable) CParentDefClassBase : CDefClassBase {
++struct CParentDefClassBase : CDefClassBase {
+     CDefString     InstantiationName;              // +0x25
+     CSubDefInfoMap SubDefInfoMap;                  // +0x29
+     CParentDefClassBase() { }

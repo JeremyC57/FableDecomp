@@ -1,0 +1,52 @@
+--- a/rebuild/src/compiled/00/cd/global_GetStringFromDataMarker_00cd4ff0.cpp
++++ b/rebuild/src/compiled/00/cd/global_GetStringFromDataMarker_00cd4ff0.cpp
+@@ -18,7 +18,11 @@
+ protected:
+     static long __fastcall Compare(const T* a, const T* b);   // 0x00411570 (Ego_r.pdb ?Compare@?$CBasicString@D@@KIJPBD0@Z, protected static)
+ public:
+-    bool operator==(const CBasicString& other) const
++};
++
++class CCharString : public CBasicString<char> {
++public:
++    bool operator==(const CCharString& other) const
+     {
+         CCharStringData* a = PStringData;
+         CCharStringData* b = other.PStringData;
+@@ -28,10 +32,6 @@
+             return Compare(a->m_pData, b->m_pData) == 0;
+         return false;
+     }
+-};
+-
+-class CCharString : public CBasicString<char> {
+-public:
+     const CCharString& operator=(const CCharString& other);           // 0x0099EFB0
+     // The inlined equality: the same block, or both present with equal lengths and Compare == 0
+     // (`neg eax ; sbb al,al ; inc al`).
+--- a/rebuild/src/compiled/00/cd/global_GetNumberFromDataMarker_00cd5090.cpp
++++ b/rebuild/src/compiled/00/cd/global_GetNumberFromDataMarker_00cd5090.cpp
+@@ -18,7 +18,11 @@
+ protected:
+     static long __fastcall Compare(const T* a, const T* b);   // 0x00411570 (Ego_r.pdb ?Compare@?$CBasicString@D@@KIJPBD0@Z, protected static)
+ public:
+-    bool operator==(const CBasicString& other) const
++};
++
++class CCharString : public CBasicString<char> {
++public:
++    bool operator==(const CCharString& other) const
+     {
+         CCharStringData* a = PStringData;
+         CCharStringData* b = other.PStringData;
+@@ -28,10 +32,6 @@
+             return Compare(a->m_pData, b->m_pData) == 0;
+         return false;
+     }
+-};
+-
+-class CCharString : public CBasicString<char> {
+-public:
+     const CCharString& operator=(const CCharString& other);           // 0x0099EFB0
+     // The inlined equality: the same block, or both present with equal lengths and Compare == 0
+     // (`neg eax ; sbb al,al ; inc al`).

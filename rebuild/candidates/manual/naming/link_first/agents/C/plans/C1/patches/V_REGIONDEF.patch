@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/f2/CRegionScriptDef_GetSizeofClass_00f29c50.cpp
++++ b/rebuild/src/compiled/00/f2/CRegionScriptDef_GetSizeofClass_00f29c50.cpp
+@@ -52,13 +52,15 @@
+ #pragma pack(push, 1)
+ class CParentDefClassBase : public CDefClassBase {       // vtable 0x01230CBC
+ public:
++    CParentDefClassBase();                              // 0x00430370, called out of line
+     CDefString InstantiationName;                        // +0x25
+     CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefInfoMap;   // +0x29
+ };
+ #pragma pack(pop)
+ class CRegionScriptDef : public CParentDefClassBase {               // vtable 0x012FB630
+ public:
+-    CRegionScriptDef();
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CRegionScriptDef(EmitVftable*);
+     long           RandomVillagerMax;                       // +0x3C (Ego_r +0x40)
+     long           RandomGuardMax;                          // +0x40 (Ego_r +0x44)
+     long           RandomBanditMax;                         // +0x44 (Ego_r +0x48)
+@@ -66,7 +68,7 @@
+ public:
+     virtual unsigned long GetSizeofClass();   // PDB ?GetSizeofClass@CRegionScriptDef@@UAEKXZ
+ };
+-CRegionScriptDef::CRegionScriptDef()
++CRegionScriptDef::CRegionScriptDef(EmitVftable*)
+ {
+ }
+ unsigned long CRegionScriptDef::GetSizeofClass()

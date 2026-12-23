@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScript_OnPersist_00d835a0.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScript_OnPersist_00d835a0.cpp
+@@ -63,10 +63,6 @@
+ };
+ } // namespace NScript
+ using NScript::CQ_HeroSoulsMotherScript;
+-NScript::CQ_HeroSoulsMotherScript::CQ_HeroSoulsMotherScript(void* data, CGameScriptInterface* game)
+-    : CQuestScriptObject(data, game)
+-{
+-}
+ 
+ void NScript::CQ_HeroSoulsMotherScript::OnPersist(CPersistContext& context)
+ {
+--- a/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScript_OnPersist_00ea80a0.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScript_OnPersist_00ea80a0.cpp
+@@ -90,10 +90,6 @@
+ };
+ } // namespace NScript
+ using NScript::CV_MazeResearchScript;
+-NScript::CV_MazeResearchScript::CV_MazeResearchScript(void* data, CGameScriptInterface* game)
+-    : CQuestScriptObject(data, game)
+-{
+-}
+ 
+ void NScript::CV_MazeResearchScript::OnPersist(CPersistContext& context)
+ {

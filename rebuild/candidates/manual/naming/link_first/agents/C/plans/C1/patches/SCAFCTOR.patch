@@ -1,0 +1,768 @@
+--- a/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_scalardeletingdestructor_00cf91f0.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_scalardeletingdestructor_00cf91f0.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CLadyGreyWifeManagerScript {
+ public:
+-    CLadyGreyWifeManagerScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CLadyGreyWifeManagerScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CLadyGreyWifeManagerScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CLadyGreyWifeManagerScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CLadyGreyWifeManagerScript();              // 0x00CF9210 (??1CLadyGreyWifeManagerScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CLadyGreyWifeManagerScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CLadyGreyWifeManagerScript::CLadyGreyWifeManagerScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CLadyGreyWifeManagerScript::CLadyGreyWifeManagerScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_CLadyGreyWifeManagerScript_00cf9210.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_CLadyGreyWifeManagerScript_00cf9210.cpp
+@@ -40,7 +40,8 @@
+ class CQ_SunnyvaleMasterData;
+ class CLadyGreyWifeManagerScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+-    CLadyGreyWifeManagerScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CLadyGreyWifeManagerScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     CScriptThing LadyGrey;                                               // +0x48
+     CScriptThing BowerstoneNorthVillage;                                 // +0x54
+     CScriptThing MayorsBedroomVillage;                                   // +0x60
+@@ -51,7 +52,7 @@
+     CCharString  InteriorRegion;                                         // +0x8c
+     CCharString  ExteriorRegion;                                         // +0x90
+ };
+-CLadyGreyWifeManagerScript::CLadyGreyWifeManagerScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00CF88C0
++CLadyGreyWifeManagerScript::CLadyGreyWifeManagerScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00CF88C0
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/cf/NScriptCQArenaScript_scalardeletingdestructor_00cfac20.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQArenaScript_scalardeletingdestructor_00cfac20.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CQ_ArenaScript {
+ public:
+-    CQ_ArenaScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_ArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_ArenaScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CQ_ArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CQ_ArenaScript();                          // 0x00CFAC40 (??1CQ_ArenaScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CQ_ArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CQ_ArenaScript::CQ_ArenaScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CQ_ArenaScript::CQ_ArenaScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_CQDragonBossFightScript_00d27290.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQDragonBossFightScript_CQDragonBossFightScript_00d27290.cpp
+@@ -131,6 +131,7 @@
+     typedef pair<const _Key, _Tp> value_type;
+     typedef _Compare key_compare;
+     typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
++    map();                                                               // called out of line, no copy
+     _Rep_type _M_t;
+ };
+ }
+@@ -160,7 +161,8 @@
+ enum EDragonState { };
+ class CQ_DragonBossFightScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+-    CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     EDragonState DragonState;                                            // +0x48
+     std::vector<CScriptThing> MinionSpawnPoints;                         // +0x4c
+     std::vector<CScriptThing> SummonerSpawnPoints;                       // +0x58
+@@ -177,7 +179,7 @@
+     CTimer MinionSpawnDelay;                                             // +0x90
+     CTimer SummonerSpawnDelay;                                           // +0x94
+ };
+-CQ_DragonBossFightScript::CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00D25410
++CQ_DragonBossFightScript::CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00D25410
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_CQFireHeartScript_00d3b010.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_CQFireHeartScript_00d3b010.cpp
+@@ -177,7 +177,8 @@
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CQ_FireHeartScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> { public:
+-    CQ_FireHeartScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_FireHeartScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     bool  QuestStartScreenShown;                            // +0x48
+     bool  MissionSucceeded;                                 // +0x49
+     bool  MissionFailed;                                    // +0x4A
+@@ -234,7 +235,7 @@
+     bool  KilledAllPrisoners;                               // +0x1A2
+     bool  FreedAllPrisoners;                                // +0x1A3
+ };
+-CQ_FireHeartScript::CQ_FireHeartScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00D34470
++CQ_FireHeartScript::CQ_FireHeartScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00D34470
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_scalardeletingdestructor_00d782c0.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_scalardeletingdestructor_00d782c0.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CQ_HangingTreeGoodScript {
+ public:
+-    CQ_HangingTreeGoodScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_HangingTreeGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_HangingTreeGoodScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CQ_HangingTreeGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CQ_HangingTreeGoodScript();                // 0x00D782E0 (??1CQ_HangingTreeGoodScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CQ_HangingTreeGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CQ_HangingTreeGoodScript::CQ_HangingTreeGoodScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CQ_HangingTreeGoodScript::CQ_HangingTreeGoodScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/d9/NScriptCQMinionCampScriptCBriarRose_scalardeletingdestructor_00d9feb0.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQMinionCampScriptCBriarRose_scalardeletingdestructor_00d9feb0.cpp
+@@ -15,7 +15,8 @@
+ public:
+     class CBriarRose {
+     public:
+-        CBriarRose(CQ_MinionCampScript&, CScriptDataBase*, const CScriptThing&);   // ??0CBriarRose@CQ_MinionCampScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
++        struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CBriarRose(CQ_MinionCampScript&, CScriptDataBase*, const CScriptThing&, EmitVftable*);   // ??0CBriarRose@CQ_MinionCampScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+         virtual ~CBriarRose();                              // 0x00D9FED0 (??1CBriarRose@CQ_MinionCampScript@NScript@@UAE@XZ)
+     };
+ };
+@@ -23,4 +24,4 @@
+ 
+ // TU emitter: the PDB constructor (??0CBriarRose@CQ_MinionCampScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CQ_MinionCampScript::CBriarRose::CBriarRose(CQ_MinionCampScript&, CScriptDataBase*, const CScriptThing&) { }
++NScript::CQ_MinionCampScript::CBriarRose::CBriarRose(CQ_MinionCampScript&, CScriptDataBase*, const CScriptThing&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_scalardeletingdestructor_00da2f70.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_scalardeletingdestructor_00da2f70.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CQ_MinionCampScript {
+ public:
+-    CQ_MinionCampScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_MinionCampScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_MinionCampScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CQ_MinionCampScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CQ_MinionCampScript();                     // 0x00DA2F90 (??1CQ_MinionCampScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CQ_MinionCampScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CQ_MinionCampScript::CQ_MinionCampScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CQ_MinionCampScript::CQ_MinionCampScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_CQMinionCampScript_00da2f90.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_CQMinionCampScript_00da2f90.cpp
+@@ -102,7 +102,8 @@
+ public:
+     enum MissionStage { };                                               // Ego_r type of CurrentStage (enumerators not in the dump)
+     enum BriarRoseState { };                                             // Ego_r type of BriarState
+-    CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     bool                    QuestStartScreenShown;                       // +0x48
+     bool                    IntroDone;                                   // +0x49
+     bool                    BriarRoseAtAltar;                            // +0x4a
+@@ -127,7 +128,7 @@
+     CScriptThing            SpawnPointToSpawn;                           // +0x9c
+     BriarRoseState          BriarState;                                  // +0xa8
+ };
+-CQ_MinionCampScript::CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00D9E210
++CQ_MinionCampScript::CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00D9E210
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScript_scalardeletingdestructor_00dbefa0.cpp
++++ b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScript_scalardeletingdestructor_00dbefa0.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CQ_NewOakValeIntroScript {
+ public:
+-    CQ_NewOakValeIntroScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_NewOakValeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_NewOakValeIntroScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CQ_NewOakValeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CQ_NewOakValeIntroScript();                // 0x00DBEFC0 (??1CQ_NewOakValeIntroScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CQ_NewOakValeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CQ_NewOakValeIntroScript::CQ_NewOakValeIntroScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CQ_NewOakValeIntroScript::CQ_NewOakValeIntroScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidScript_CQOrchardFarmRaidScript_00dd1f40.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidScript_CQOrchardFarmRaidScript_00dd1f40.cpp
+@@ -104,7 +104,8 @@
+         CScriptThing       TeamCrateCarrier;                             // +0x30
+         CCrateTeamManager* EnemyTeam;                                    // +0x3c
+     };
+-    CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     long CrateCount;                                                     // +0x48
+     CTimer CommentTimer;                                                 // +0x4c
+     bool DoneIntroduction;                                               // +0x50
+@@ -124,7 +125,7 @@
+     bool WhisperInCutscene;                                              // +0x8b
+     CCrateTeamManager Teams[2];                                          // +0x8c
+ };
+-CQ_OrchardFarmRaidScript::CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00DCC040
++CQ_OrchardFarmRaidScript::CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00DCC040
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/de/NScriptCQRansomVictimScript_scalardeletingdestructor_00debc90.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQRansomVictimScript_scalardeletingdestructor_00debc90.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CQ_RansomVictimScript {
+ public:
+-    CQ_RansomVictimScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_RansomVictimScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_RansomVictimScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CQ_RansomVictimScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CQ_RansomVictimScript();                   // 0x00DEBCB0 (??1CQ_RansomVictimScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CQ_RansomVictimScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CQ_RansomVictimScript::CQ_RansomVictimScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CQ_RansomVictimScript::CQ_RansomVictimScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/de/NScriptCQRansomVictimScript_CQRansomVictimScript_00debcb0.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQRansomVictimScript_CQRansomVictimScript_00debcb0.cpp
+@@ -47,7 +47,8 @@
+ class CQ_SunnyvaleMasterData;
+ class CQ_RansomVictimScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+-    CQ_RansomVictimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_RansomVictimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     bool                                       QuestStartScreened;       // +0x48
+     bool                                       MissionSucceeded;         // +0x49
+     bool                                       MissionFailed;            // +0x4a
+@@ -72,7 +73,7 @@
+     CScriptGameResourceObjectScriptedThingBase seh_Brother;              // +0x9c
+     CScriptGameResourceObjectScriptedThingBase seh_Ransommer;            // +0xac
+ };
+-CQ_RansomVictimScript::CQ_RansomVictimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00DE0320
++CQ_RansomVictimScript::CQ_RansomVictimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00DE0320
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_CQSecretPassageScript_00df10d0.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSecretPassageScript_CQSecretPassageScript_00df10d0.cpp
+@@ -133,13 +133,15 @@
+     typedef pair<const _Key, _Tp> value_type;
+     typedef _Compare key_compare;
+     typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
++    map();                                                               // called out of line, no copy
+     _Rep_type _M_t;
+ };
+ }
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CQ_SecretPassageScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> { public:
+-    CQ_SecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_SecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     bool MissionSucceeded;                                                       // +0x48
+     bool MissionFailed;                                                          // +0x49
+     bool MissionOver;                                                            // +0x4A
+@@ -154,7 +156,7 @@
+     CScriptGameResourceObjectScriptedThingBase minions[11];                      // +0x6C
+     CScriptGameResourceObjectScriptedThingBase seh_Mother;                       // +0x11C
+ };
+-CQ_SecretPassageScript::CQ_SecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00DEC7F0
++CQ_SecretPassageScript::CQ_SecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00DEC7F0
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_scalardeletingdestructor_00e1da20.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_scalardeletingdestructor_00e1da20.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CQ_WizardBattleScript {
+ public:
+-    CQ_WizardBattleScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CQ_WizardBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_WizardBattleScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CQ_WizardBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CQ_WizardBattleScript();                   // 0x00E1DA40 (??1CQ_WizardBattleScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CQ_WizardBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CQ_WizardBattleScript::CQ_WizardBattleScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CQ_WizardBattleScript::CQ_WizardBattleScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/e4/NScriptCVBordelloScript_scalardeletingdestructor_00e46a30.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBordelloScript_scalardeletingdestructor_00e46a30.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_BordelloScript {
+ public:
+-    CV_BordelloScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_BordelloScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_BordelloScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CV_BordelloScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CV_BordelloScript();                       // 0x00E46A50 (??1CV_BordelloScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_BordelloScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_BordelloScript::CV_BordelloScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_BordelloScript::CV_BordelloScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/e4/NScriptCVBordelloScript_CVBordelloScript_00e46a50.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBordelloScript_CVBordelloScript_00e46a50.cpp
+@@ -127,6 +127,7 @@
+     typedef pair<const _Key, _Tp> value_type;
+     typedef _Compare key_compare;
+     typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
++    map();                                                               // called out of line, no copy
+     _Rep_type _M_t;
+ };
+ }
+@@ -134,7 +135,8 @@
+ class CQ_SunnyvaleMasterData;
+ class CV_BordelloScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+-    CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     bool                                       HeroPartying;             // +0x48
+     bool                                       HeroTricking;             // +0x49
+     bool                                       MagicianSleeping;         // +0x4a
+@@ -157,7 +159,7 @@
+     CScriptGameResourceObjectScriptedThingBase seh_Whore;                // +0xa4
+     std::map<CCharString, CCharString>         csargs;                   // +0xb4
+ };
+-CV_BordelloScript::CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E398F0
++CV_BordelloScript::CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E398F0
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScript_scalardeletingdestructor_00e477d0.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScript_scalardeletingdestructor_00e477d0.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_BanditCampPathScript {
+ public:
+-    CV_BanditCampPathScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // 0x00E46BD0
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_BanditCampPathScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // 0x00E46BD0
+     virtual ~CV_BanditCampPathScript();                 // 0x00E477F0 (??1CV_BanditCampPathScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_BanditCampPathScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z 0x00E46BD0) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_BanditCampPathScript::CV_BanditCampPathScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_BanditCampPathScript::CV_BanditCampPathScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScript_CVBanditCampPathScript_00e477f0.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBanditCampPathScript_CVBanditCampPathScript_00e477f0.cpp
+@@ -76,13 +76,14 @@
+ class CQ_SunnyvaleMasterData;
+ class CV_BanditCampPathScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+-    CV_BanditCampPathScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_BanditCampPathScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     bool                      OverheardBanditConversation;              // +0x48
+     std::vector<CScriptThing> Bandits;                                  // +0x4c
+     CScriptThing              Bandit1;                                  // +0x58
+     CScriptThing              Bandit2;                                  // +0x64
+ };
+-CV_BanditCampPathScript::CV_BanditCampPathScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E46BD0
++CV_BanditCampPathScript::CV_BanditCampPathScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E46BD0
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_scalardeletingdestructor_00e62760.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_scalardeletingdestructor_00e62760.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_BodyGuardScript {
+ public:
+-    CV_BodyGuardScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_BodyGuardScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CV_BodyGuardScript();                      // 0x00E62780 (??1CV_BodyGuardScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_CVBodyGuardScript_00e62780.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_CVBodyGuardScript_00e62780.cpp
+@@ -88,7 +88,8 @@
+ class CQ_SunnyvaleMasterData;
+ class CV_BodyGuardScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+-    CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     long                      TotalWages;                               // +0x48
+     bool                      HeroCannotAffordHelp;                     // +0x4c
+     bool                      HeroWieldingWeapon;                       // +0x4d
+@@ -102,7 +103,7 @@
+     CTimer                    HenchmanDeadRespawnTimer[4];              // +0x74
+     long                      HenchmanGlobalStatus[4];                  // +0x84
+ };
+-CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E5D140
++CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E5D140
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_scalardeletingdestructor_00e68e90.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_scalardeletingdestructor_00e68e90.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_ChickenKickingScript {
+ public:
+-    CV_ChickenKickingScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_ChickenKickingScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CV_ChickenKickingScript();                 // 0x00E68EB0 (??1CV_ChickenKickingScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_ChickenKickingScript::CV_ChickenKickingScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_ChickenKickingScript::CV_ChickenKickingScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_CVChickenKickingScript_00e68eb0.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_CVChickenKickingScript_00e68eb0.cpp
+@@ -123,6 +123,7 @@
+     typedef pair<const _Key, _Tp> value_type;
+     typedef _Compare key_compare;
+     typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
++    map();                                                               // called out of line, no copy
+     _Rep_type _M_t;
+ };
+ }
+@@ -130,7 +131,8 @@
+ class CQ_SunnyvaleMasterData;
+ class CV_ChickenKickingScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+-    CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     bool                                       ChickenLanded;            // +0x48
+     long                                       FinalSector;              // +0x4c
+     long                                       DistanceBand;             // +0x50
+@@ -145,7 +147,7 @@
+     CScriptGameResourceObjectScriptedThingBase seh_Chicken;              // +0x70
+     CScriptGameResourceObjectScriptedThingBase seh_ChickenMaster;        // +0x80
+ };
+-CV_ChickenKickingScript::CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E62830
++CV_ChickenKickingScript::CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E62830
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_scalardeletingdestructor_00e7b2c0.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_scalardeletingdestructor_00e7b2c0.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_ExposeMayorScript {
+ public:
+-    CV_ExposeMayorScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_ExposeMayorScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_ExposeMayorScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CV_ExposeMayorScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CV_ExposeMayorScript();                    // 0x00E7B2E0 (??1CV_ExposeMayorScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_ExposeMayorScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_ExposeMayorScript::CV_ExposeMayorScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_ExposeMayorScript::CV_ExposeMayorScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_CVExposeMayorScript_00e7b2e0.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVExposeMayorScript_CVExposeMayorScript_00e7b2e0.cpp
+@@ -42,7 +42,8 @@
+ public:
+     enum PATH_ID { };                                                    // Ego_r nested enum (Transfer<PATH_ID>); enumerators not in the dump
+     enum STAGE_IN_PATH { };                                              // Ego_r nested enum (Transfer<STAGE_IN_PATH>)
+-    CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     PATH_ID                                    Path;                     // +0x48
+     STAGE_IN_PATH                              StageNumber;              // +0x4c
+     bool                                       HeroFlashedLightsCorrectly;   // +0x50
+@@ -58,7 +59,7 @@
+     CCharString                                Evidence;                 // +0x98
+     float                                      MaxFlashDistFromStables;  // +0x9c
+ };
+-CV_ExposeMayorScript::CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E755F0
++CV_ExposeMayorScript::CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E755F0
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/e7/NScriptCVFishingCompetitionScriptCFishCompOrganiser_scalardeletingdestructor_00e7f1f0.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVFishingCompetitionScriptCFishCompOrganiser_scalardeletingdestructor_00e7f1f0.cpp
+@@ -15,7 +15,8 @@
+ public:
+     class CFishCompOrganiser {
+     public:
+-        CFishCompOrganiser(CV_FishingCompetitionScript&, CScriptDataBase*, const CScriptThing&);   // ??0CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
++        struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CFishCompOrganiser(CV_FishingCompetitionScript&, CScriptDataBase*, const CScriptThing&, EmitVftable*);   // ??0CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+         virtual ~CFishCompOrganiser();                      // 0x00E7F210 (??1CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@UAE@XZ)
+     };
+ };
+@@ -23,4 +24,4 @@
+ 
+ // TU emitter: the PDB constructor (??0CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_FishingCompetitionScript::CFishCompOrganiser::CFishCompOrganiser(CV_FishingCompetitionScript&, CScriptDataBase*, const CScriptThing&) { }
++NScript::CV_FishingCompetitionScript::CFishCompOrganiser::CFishCompOrganiser(CV_FishingCompetitionScript&, CScriptDataBase*, const CScriptThing&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/e7/NScriptCVFishingCompetitionScriptCFishCompOrganiser_CFishCompOrganiser_00e7f210.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVFishingCompetitionScriptCFishCompOrganiser_CFishCompOrganiser_00e7f210.cpp
+@@ -146,6 +146,7 @@
+     typedef pair<const _Key, _Tp> value_type;
+     typedef _Compare key_compare;
+     typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
++    map();                                                               // called out of line, no copy
+     _Rep_type _M_t;
+ };
+ }
+@@ -155,7 +156,8 @@
+ public:
+     class CFishCompOrganiser : public CEntityScriptBase {
+     public:
+-        CFishCompOrganiser(CV_FishingCompetitionScript& parent, CScriptDataBase* data, const CScriptThing& me);
++        struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CFishCompOrganiser(CV_FishingCompetitionScript& parent, CScriptDataBase* data, const CScriptThing& me, EmitVftable*);
+         CV_FishingCompetitionScript*               ParentClass;          // +0x14
+         CQ_SunnyvaleMasterData*                    PMasterData;          // +0x18
+         CScriptGameResourceObjectScriptedThingBase seh_Hero;             // +0x1c
+@@ -177,7 +179,7 @@
+     };
+ };
+ CV_FishingCompetitionScript::CFishCompOrganiser::CFishCompOrganiser(CV_FishingCompetitionScript& parent, CScriptDataBase* data,
+-                                                                    const CScriptThing& me)   // 0x00E7EF70
++                                                                    const CScriptThing& me, EmitVftable*)   // 0x00E7EF70
+     : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+ {
+     PMasterData = (CQ_SunnyvaleMasterData*)data;
+--- a/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_scalardeletingdestructor_00e8b730.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_scalardeletingdestructor_00e8b730.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_FisticuffsClubScript {
+ public:
+-    CV_FisticuffsClubScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_FisticuffsClubScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_FisticuffsClubScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CV_FisticuffsClubScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CV_FisticuffsClubScript();                 // 0x00E8B750 (??1CV_FisticuffsClubScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_FisticuffsClubScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_FisticuffsClubScript::CV_FisticuffsClubScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_FisticuffsClubScript::CV_FisticuffsClubScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScript_scalardeletingdestructor_00eb6a90.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScript_scalardeletingdestructor_00eb6a90.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_MurderTwistFinalScript {
+ public:
+-    CV_MurderTwistFinalScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_MurderTwistFinalScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_MurderTwistFinalScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CV_MurderTwistFinalScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CV_MurderTwistFinalScript();               // 0x00EB6AB0 (??1CV_MurderTwistFinalScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_MurderTwistFinalScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_MurderTwistFinalScript::CV_MurderTwistFinalScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_MurderTwistFinalScript::CV_MurderTwistFinalScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScript_CVMurderTwistFinalScript_00eb6ab0.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVMurderTwistFinalScript_CVMurderTwistFinalScript_00eb6ab0.cpp
+@@ -80,7 +80,8 @@
+ public:
+     enum ESheriffState { };
+     enum EAssassinState { };
+-    CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     ESheriffState                                           SheriffState;                 // +0x48
+     EAssassinState                                          AssassinState;                // +0x4c
+     bool                                                    TaskDeclined;                 // +0x50
+@@ -90,7 +91,7 @@
+     CScriptGameResourceObjectScriptedThingBase              seh_Sheriff;                  // +0x6c
+     std::vector<CScriptGameResourceObjectScriptedThingBase> seh_Guards;                   // +0x7c
+ };
+-CV_MurderTwistFinalScript::CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00EAE910
++CV_MurderTwistFinalScript::CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00EAE910
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScript_scalardeletingdestructor_00ed7620.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScript_scalardeletingdestructor_00ed7620.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_SwordInTheStoneScript {
+ public:
+-    CV_SwordInTheStoneScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_SwordInTheStoneScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_SwordInTheStoneScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CV_SwordInTheStoneScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CV_SwordInTheStoneScript();                // 0x00ED7640 (??1CV_SwordInTheStoneScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_SwordInTheStoneScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_SwordInTheStoneScript::CV_SwordInTheStoneScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_SwordInTheStoneScript::CV_SwordInTheStoneScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScript_scalardeletingdestructor_00edacf0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScript_scalardeletingdestructor_00edacf0.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_TalentlessBardScript {
+ public:
+-    CV_TalentlessBardScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_TalentlessBardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_TalentlessBardScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CV_TalentlessBardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CV_TalentlessBardScript();                 // 0x00EDAD10 (??1CV_TalentlessBardScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_TalentlessBardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_TalentlessBardScript::CV_TalentlessBardScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_TalentlessBardScript::CV_TalentlessBardScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScript_CVTalentlessBardScript_00edad10.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScript_CVTalentlessBardScript_00edad10.cpp
+@@ -89,7 +89,8 @@
+         CCharString name;                                   // +0x00
+         CCharString tag;                                    // +0x04
+     };
+-    CV_TalentlessBardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_TalentlessBardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     bool                     bHurtBard;                     // +0x48
+     bool                     bBard_finished;                // +0x49
+     unsigned long            lNumber_of_things_sung_about;  // +0x4C
+@@ -104,7 +105,7 @@
+     std::vector<bool>        SongThingAvailable;            // +0xD4
+     CTimer                   RandomSpeechTimer;             // +0xE0
+ };
+-CV_TalentlessBardScript::CV_TalentlessBardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00ED76E0
++CV_TalentlessBardScript::CV_TalentlessBardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00ED76E0
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_scalardeletingdestructor_00ee40d0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_scalardeletingdestructor_00ee40d0.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_TravellingHeroesScript {
+ public:
+-    CV_TravellingHeroesScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_TravellingHeroesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_TravellingHeroesScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CV_TravellingHeroesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CV_TravellingHeroesScript();               // 0x00EE40F0 (??1CV_TravellingHeroesScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_TravellingHeroesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_TravellingHeroesScript::CV_TravellingHeroesScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_TravellingHeroesScript::CV_TravellingHeroesScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_CVTravellingHeroesScript_00ee40f0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScript_CVTravellingHeroesScript_00ee40f0.cpp
+@@ -132,13 +132,15 @@
+     typedef pair<const _Key, _Tp> value_type;
+     typedef _Compare key_compare;
+     typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
++    map();                                                               // called out of line, no copy
+     _Rep_type _M_t;
+ };
+ }
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CV_TravellingHeroesScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> { public:
+-    CV_TravellingHeroesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_TravellingHeroesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     CScriptGameResourceObjectScriptedThingBase seh_Rival;   // +0x48
+     CScriptGameResourceObjectScriptedThingBase seh_Girl;    // +0x58
+     CScriptGameResourceObjectScriptedThingBase seh_Boy;     // +0x68
+@@ -150,7 +152,7 @@
+     bool SnowTrollSceneDone;                                // +0x7D
+     std::map<CCharString, CCharString> csargs;              // +0x80
+ };
+-CV_TravellingHeroesScript::CV_TravellingHeroesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00EDEBA0
++CV_TravellingHeroesScript::CV_TravellingHeroesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00EDEBA0
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/ee/NScriptCVTourGuideScript_scalardeletingdestructor_00ee6c30.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTourGuideScript_scalardeletingdestructor_00ee6c30.cpp
+@@ -13,11 +13,12 @@
+ namespace NScript {
+ class CV_TourGuideScript {
+ public:
+-    CV_TourGuideScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_TourGuideScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CV_TourGuideScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // ??0CV_TourGuideScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+     virtual ~CV_TourGuideScript();                      // 0x00EE6C50 (??1CV_TourGuideScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor (??0CV_TourGuideScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_TourGuideScript::CV_TourGuideScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CV_TourGuideScript::CV_TourGuideScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/ee/NScriptCCSOakValeRevisitedScript_scalardeletingdestructor_00ee8c10.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCCSOakValeRevisitedScript_scalardeletingdestructor_00ee8c10.cpp
+@@ -16,11 +16,12 @@
+ namespace NScript {
+ class CCS_OakValeRevisitedScript {
+ public:
+-    CCS_OakValeRevisitedScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // 0x00EE8100 (??0CCS_OakValeRevisitedScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z)
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CCS_OakValeRevisitedScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*);   // 0x00EE8100 (??0CCS_OakValeRevisitedScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z)
+     virtual ~CCS_OakValeRevisitedScript();               // 0x00EE8C30 (??1CCS_OakValeRevisitedScript@NScript@@UAE@XZ)
+ };
+ }
+ 
+ // TU emitter: the PDB constructor defined with an empty body emits the vtable and with it this ??_G (the constructor body itself is its
+ //   own row, 0x00EE8100; not part of this graded body).
+-NScript::CCS_OakValeRevisitedScript::CCS_OakValeRevisitedScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++NScript::CCS_OakValeRevisitedScript::CCS_OakValeRevisitedScript(CScriptDataBase*, CGameScriptInterfaceBase&, EmitVftable*) { }
+--- a/rebuild/src/compiled/00/ee/NScriptCCSOakValeRevisitedScript_CCSOakValeRevisitedScript_00ee8c30.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCCSOakValeRevisitedScript_CCSOakValeRevisitedScript_00ee8c30.cpp
+@@ -127,6 +127,7 @@
+     typedef pair<const _Key, _Tp> value_type;
+     typedef _Compare key_compare;
+     typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
++    map();                                                               // called out of line, no copy
+     _Rep_type _M_t;
+ };
+ }
+@@ -134,7 +135,8 @@
+ class CQ_SunnyvaleMasterData;
+ class CCS_OakValeRevisitedScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+-    CCS_OakValeRevisitedScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CCS_OakValeRevisitedScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     std::vector<CScriptThing>                  FirePoint;                // +0x48
+     std::vector<CScriptThing>                  Fires;                    // +0x54
+     std::map<CCharString, bool>                OakValeFlag;              // +0x60
+@@ -146,7 +148,7 @@
+     CScriptGameResourceObjectScriptedThingBase v6;                       // +0xbc
+     CScriptGameResourceObjectScriptedThingBase v7;                       // +0xcc
+ };
+-CCS_OakValeRevisitedScript::CCS_OakValeRevisitedScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00EE8100
++CCS_OakValeRevisitedScript::CCS_OakValeRevisitedScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00EE8100
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }

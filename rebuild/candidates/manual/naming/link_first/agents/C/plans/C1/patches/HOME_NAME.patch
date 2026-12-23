@@ -1,0 +1,54 @@
+--- a/rebuild/src/compiled/00/cd/stdvector_pushback_00cdbf10.cpp
++++ b/rebuild/src/compiled/00/cd/stdvector_pushback_00cdbf10.cpp
+@@ -20,7 +20,7 @@
+ template<class Iter,class Size,class T>__declspec(noinline) Iter __fastcall __uninitialized_fill_n(Iter first,Size count,const T& value,const __false_type&){for(;count>0;--count,++first)_Construct(first,value);return first;}
+ template<class T>FABLE_FORCEINLINE const T& max(const T& a,const T& b){return a<b?b:a;}
+ template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A> {public:
+-__declspec(noinline) void _M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd){
++protected:__declspec(noinline) void _M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd){
+ const unsigned int oldSize=this->_M_finish-this->_M_start;const unsigned int length=oldSize+max(oldSize,count);
+ T* start=length?(T*)malloc(length*sizeof(T)):0;
+ T* finish=__uninitialized_copy(this->_M_start,position,start,__false_type());
+@@ -29,7 +29,7 @@
+ _M_clear();
+ this->_M_finish=finish;this->_M_start=start;this->_M_end_of_storage._M_data=start+length;
+ }
+-void push_back(const T& value){if(this->_M_finish!=this->_M_end_of_storage._M_data){new(this->_M_finish)T(value);++this->_M_finish;}else _M_insert_overflow(this->_M_finish,value,__false_type(),1,true);}
++public:void push_back(const T& value){if(this->_M_finish!=this->_M_end_of_storage._M_data){new(this->_M_finish)T(value);++this->_M_finish;}else _M_insert_overflow(this->_M_finish,value,__false_type(),1,true);}
+ protected:__declspec(noinline) void _M_clear(){T* last=this->_M_finish;for(T* p=this->_M_start;p!=last;++p)p->~T();if(this->_M_start)free(this->_M_start);}
+ };
+ }
+--- a/rebuild/src/compiled/00/e5/CConversation_operator_00e54c50.cpp
++++ b/rebuild/src/compiled/00/e5/CConversation_operator_00e54c50.cpp
+@@ -9,23 +9,21 @@
+ // engine/CDefClassBase.h (PDB, 0x25 bytes padded to 0x28) is the base layout, modelled locally
+ // with its operator=. The manifest label "Copy" is rejected: the body is the assignment
+ // operator (the copy constructor twin is @ 0x00E54CA0).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
+ 
+-struct CRetailVector_CCharString {             // VC6-era Dinkumware vector<CCharString>: first / last / end
+-    void* first;
+-    void* last;
+-    void* end;
+-    CRetailVector_CCharString& operator=(const CRetailVector_CCharString& other);   // 0x00432EE9
+-};
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ 
+ // def vtable 0x012E5FF0: slot 0 0x00E54D60 (implicit inline dtor); real overrides from the def vtable scan
+ class CConversation : public CDefClassBase { public:  // vtable 0x012E5FF0
+     long                      Lines;           // +0x28
+-    CRetailVector_CCharString Speaker;         // +0x2c
+-    CRetailVector_CCharString Dialogue;        // +0x38
+-    CRetailVector_CCharString Animation;       // +0x44
+-    CRetailVector_CCharString AnimLoop;        // +0x50
++    std::vector<CCharString> Speaker;         // +0x2c
++    std::vector<CCharString> Dialogue;        // +0x38
++    std::vector<CCharString> Animation;       // +0x44
++    std::vector<CCharString> AnimLoop;        // +0x50
+     virtual void v00();
+     CConversation& operator=(const CConversation& other);
+     virtual void Transfer(CPersistContext& context);         // slot 18 0x00E579E0

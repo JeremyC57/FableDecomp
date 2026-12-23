@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/cd/CCountedPointerCEntityScriptBase_CCountedPointer_00cdedb0.cpp
++++ b/rebuild/src/compiled/00/cd/CCountedPointerCEntityScriptBase_CCountedPointer_00cdedb0.cpp
+@@ -5,6 +5,7 @@
+ // T = CEntityScriptBase, proven by: 0x00CDEB40 binds ??0?$CCountedPointer@VCEntityScriptBase@@@@QAE@PAVCEntityScriptBase@@@Z; the NScript ...::Alloc functions (CArcheryCompetitionSignpost::Alloc) wrap their new script in it (CActiveEntityScriptBase::PEntityScript is CCountedPointer<CEntityScriptBase>, Ego_r); FableWin.pdb (T*) ctor name.
+ // Member: the in-class (T*) constructor of engine/CCountedPointer.h, emitted out of line as its own COMDAT (`ret 4`); the count
+ //   block stores CCountedPointer<T>::DeleteData (its own COMDAT; T is only forward-declared here).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ class CEntityScriptBase;
+ template CCountedPointer<CEntityScriptBase>::CCountedPointer(CEntityScriptBase*);
+--- a/rebuild/src/compiled/00/ce/CCountedPointerCActiveEntityScriptBase_CCountedPointer_00ce10b0.cpp
++++ b/rebuild/src/compiled/00/ce/CCountedPointerCActiveEntityScriptBase_CCountedPointer_00ce10b0.cpp
+@@ -5,6 +5,7 @@
+ // T = CActiveEntityScriptBase, proven by: all 240 callers are CEntityScriptBinding<X>::CreateActiveEntityScript (one per script), which wrap their new CActiveEntityScript<X> in a CCountedPointer<CActiveEntityScriptBase> (Ego_r pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>); it sits next to CActiveEntityScriptBase::CActiveEntityScriptBase 0x00CE1110; FableWin.pdb ??0?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@PAVCActiveEntityScriptBase@@@Z.
+ // Member: the in-class (T*) constructor of engine/CCountedPointer.h, emitted out of line as its own COMDAT (`ret 4`); the count
+ //   block stores CCountedPointer<T>::DeleteData (its own COMDAT; T is only forward-declared here).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ class CActiveEntityScriptBase;
+ template CCountedPointer<CActiveEntityScriptBase>::CCountedPointer(CActiveEntityScriptBase*);

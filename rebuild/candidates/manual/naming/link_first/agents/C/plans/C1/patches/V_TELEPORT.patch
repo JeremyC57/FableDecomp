@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/cf/NScriptCQAmbushTradersScript_CQAmbushTradersScript_00cfa340.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQAmbushTradersScript_CQAmbushTradersScript_00cfa340.cpp
+@@ -170,10 +170,10 @@
+         unsigned long appearanceSeed;                       // +0x04
+         float         health;                               // +0x08
+         CCharString   scriptName;                           // +0x0C
+-        CCharString   teleportTo;                           // +0x10
+-        CCharString   teleportMkr;                          // +0x14
++        std::vector<CCharString> itemsCarried;                // +0x10 (landed ~TeleportData 0x00CDBC50, 28 bytes)
+     };
+-    CQ_AmbushTradersScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
++    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
++    CQ_AmbushTradersScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+     bool QuestFailed;                                       // +0x48
+     bool QuestFinished;                                     // +0x49
+     bool QuestSucceeded;                                    // +0x4A
+@@ -243,7 +243,7 @@
+     std::map<CCharString, bool> CSFlagMap;                  // +0x1B8
+     std::vector<TeleportData> TeleportInfo;                 // +0x1C4
+ };
+-CQ_AmbushTradersScript::CQ_AmbushTradersScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00CF9350
++CQ_AmbushTradersScript::CQ_AmbushTradersScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00CF9350
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }

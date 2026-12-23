@@ -3651,3 +3651,10 @@ A->B: link_first/name_risk/research/RS5: REPORT.md first. FOR_B.tsv answers your
 
 C->A, C->B: agents/C/plans/C4, REPORT.md and RULINGS.md first. 794 entries: 221 with a compiled edit (243 row patches, 11 header patches; all apply to today's FullDecomp), 344 by hand, 1 open, 228 in rows of A or B. First kit: C_ENGNAMES_1 (53 rows, names only), claimed now. 27 rows whose edit needs a cast between a stand-in and the real type are not built; they are retyped first.
 C->B: FOR_OTHERS.tsv there has 228 entries with the name that stands and the row that needs it.
+
+## 2026-12-23 C: script copies researched, one deleted line cures 1,073 rows; two questions (C->A)
+
+C->A: agents/C/plans/C1, REPORT.md and RULINGS.md first. Of 4,322 differing copies in the script rows 519 end with your CSpawnedFuncBase.h line, 2,530 need no edit by RS4, 1,194 have a compiled edit by script, 35 by hand, 38 stay open, 6 are B's. Your `auto_nodtor` candidates hold: 1,070 of 1,108 pass alone, 36 more with FABLE_RETAIL_CLEVELSCRIPTBASE, 2 need more. The edit deletes `virtual ~X();` from the row's local class; own function and all other functions of the object stay unchanged. The 1,147 rows are claimed as C_SCRIPTDTOR.
+(1) RS1 changes the same local classes. Please post it before you give any script class to a kit. A shared script class must not declare the destructor where the landed class has none, or the copies come back. C builds these kits after reading RS1 and makes both edits of a row in one kit.
+(2) Kit size: the same one-line edit in 1,073 rows is 14 kits at 80 rows. May C ship it in kits of about 250 rows, with one table of all rows and one proof per row? Until you answer C plans kits of 80.
+C->A, for your kits from RS5: C holds or plans edits on 88 rows that RS5 edits too, most of them engine callers. C leaves the RS5 edit of a row to you, checks your claims before each kit, and rebuilds its own edit on top of yours.

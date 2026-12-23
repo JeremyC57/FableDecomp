@@ -1,0 +1,44 @@
+--- a/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_Main_00ce1af0.cpp
++++ b/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_Main_00ce1af0.cpp
+@@ -60,7 +60,7 @@
+     A2 Arg2;                                            // +0x40
+     CSpawnedFunc2(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(A1, A2), A1 a1, A2 a2)
+         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Arg1(a1), Arg2(a2) { }
+-    virtual void SuspendableProcess() { (PClass->*Func)(Arg1, Arg2); }
++    virtual void SuspendableProcess() { (PClass->*Func)(Arg1, Arg2); StopRunning = true; }
+ };
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+--- a/rebuild/src/compiled/00/ce/CSpawnedFunc2NScriptCHeroBoastsScriptlongCCharString_scalardeletingdestructor_00ce6be0.cpp
++++ b/rebuild/src/compiled/00/ce/CSpawnedFunc2NScriptCHeroBoastsScriptlongCCharString_scalardeletingdestructor_00ce6be0.cpp
+@@ -22,7 +22,7 @@
+ public:
+     CSpawnedFunc2(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(P1, P2), P1 par1, P2 par2)
+         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1), Par2(par2) { }
+-    virtual void SuspendableProcess() { (PClass->*Func)(Par1, Par2); }  // slot 4
++    virtual void SuspendableProcess() { (PClass->*Func)(Par1, Par2); StopRunning = true; }  // slot 4
+     void (T::*Func)(P1, P2);                                             // +0x34
+     T* PClass;                                                           // +0x38
+     P1 Par1;                                                             // +0x3C
+--- a/rebuild/src/compiled/00/d0/CSpawnedFunc2NScriptCQBanditCampBossBattleScriptfloatCCharString_scalardeletingdestructor_00d0edb0.cpp
++++ b/rebuild/src/compiled/00/d0/CSpawnedFunc2NScriptCQBanditCampBossBattleScriptfloatCCharString_scalardeletingdestructor_00d0edb0.cpp
+@@ -23,7 +23,7 @@
+ public:
+     CSpawnedFunc2(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(P1, P2), P1 par1, P2 par2)
+         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1), Par2(par2) { }
+-    virtual void SuspendableProcess() { (PClass->*Func)(Par1, Par2); }  // slot 4
++    virtual void SuspendableProcess() { (PClass->*Func)(Par1, Par2); StopRunning = true; }  // slot 4
+     void (T::*Func)(P1, P2);                                             // +0x34
+     T* PClass;                                                           // +0x38
+     P1 Par1;                                                             // +0x3C
+--- a/rebuild/src/compiled/00/e7/NScriptCVFishermanScriptCFisherman_Init_00e7bd60.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVFishermanScriptCFisherman_Init_00e7bd60.cpp
+@@ -48,7 +48,7 @@
+     P1 Par1;                                            // +0x3c
+     FABLE_FORCEINLINE CSpawnedFunc1(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(P1), P1 par1)
+         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1) { }
+-    virtual void SuspendableProcess() { (PClass->*Func)(Par1); }
++    virtual void SuspendableProcess() { (PClass->*Func)(Par1); StopRunning = true; }
+ };
+ 
+ namespace NScript {

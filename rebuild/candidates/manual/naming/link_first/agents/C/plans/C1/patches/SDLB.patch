@@ -1,0 +1,648 @@
+--- a/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_Alloc_00ce6c40.cpp
++++ b/rebuild/src/compiled/00/ce/NScriptCHeroBoastsScript_Alloc_00ce6c40.cpp
+@@ -7,6 +7,7 @@
+ //   (CLevelScriptBase<T>(data, game): Game +0x40, MasterScriptData +0x44, then the script vtable).
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CLevelScriptBase.h"
+ #include "fable_string.h"
+@@ -15,7 +16,6 @@
+ class CHeroBoastsScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CHeroBoastsScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CHeroBoastsScript();    // ??1CHeroBoastsScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     CCharString CurrentQuest;                        // +0x48 (Ego_r.pdb +0x5c; default ctor 0x0099E4B0)
+     unsigned char _members4c[0x50 - 0x4c];    // +0x4c (the script's own members; retail sizeof 0x50)
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_Alloc_00d03580.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_Alloc_00d03580.cpp
+@@ -7,6 +7,7 @@
+ //   (CLevelScriptBase<T>(data, game): Game +0x40, MasterScriptData +0x44, then the script vtable).
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+@@ -14,7 +15,6 @@
+ class CQ_BanditCampScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_BanditCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_BanditCampScript();    // ??1CQ_BanditCampScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x50 - 0x48];    // +0x48 (the script's own members; retail sizeof 0x50)
+ };
+--- a/rebuild/src/compiled/00/d1/NScriptCQBanditCampBossBattleScript_Alloc_00d12920.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBanditCampBossBattleScript_Alloc_00d12920.cpp
+@@ -7,6 +7,7 @@
+ //   (CLevelScriptBase<T>(data, game): Game +0x40, MasterScriptData +0x44, then the script vtable).
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+@@ -14,7 +15,6 @@
+ class CQ_BanditCampBossBattleScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_BanditCampBossBattleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_BanditCampBossBattleScript();    // ??1CQ_BanditCampBossBattleScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x70 - 0x48];    // +0x48 (the script's own members; retail sizeof 0x70)
+ };
+--- a/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScript_Alloc_00d23c80.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScript_Alloc_00d23c80.cpp
+@@ -7,6 +7,7 @@
+ //   (CLevelScriptBase<T>(data, game): Game +0x40, MasterScriptData +0x44, then the script vtable).
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+@@ -14,7 +15,6 @@
+ class CQ_BreakSiegeScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_BreakSiegeScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_BreakSiegeScript();    // ??1CQ_BreakSiegeScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x5c - 0x48];    // +0x48 (the script's own members; retail sizeof 0x5C)
+ };
+--- a/rebuild/src/compiled/00/d3/NScriptCQGuildTrainingScript_CQGuildTrainingScript_00d3b390.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQGuildTrainingScript_CQGuildTrainingScript_00d3b390.cpp
+@@ -12,6 +12,7 @@
+ //   through the global interface pointer 0x0143E8F8 (catalog ?pDSTGame@@3PAUCGameScriptInterface@@A, reused).
+ // Model: Ego_r.pdb CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} (retail +0x40 / +0x44), CTimer
+ //   {long TimerIndex} with an inline constructor; local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
+@@ -36,7 +37,6 @@
+ class CQ_GuildTrainingScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_GuildTrainingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_GuildTrainingScript();
+     unsigned char _members[0x60 - 0x48];           // POD members up to the timer
+     CTimer        WillHelpTimer;                            // +0x60
+ };
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingScript_Alloc_00d50600.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingScript_Alloc_00d50600.cpp
+@@ -11,6 +11,7 @@
+ // Layout: Ego_r.pdb CQ_GuildTrainingScript (0x7C; retail 0x68 = Ego_r - 0x14, the script-base difference): CLevelScriptBase<T>
+ //   {CGameScriptInterfaceBase* Game, T* MasterScriptData} at retail +0x40 / +0x44, WillHelpTimer (CTimer) Ego_r +0x74 -> retail +0x60.
+ // Model: agent952 H037 (the out-of-line constructor of the same classes); local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+@@ -31,7 +32,6 @@
+ public:
+     CQ_GuildTrainingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_GuildTrainingScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x60 - 0x48];          // POD members up to the timer
+     CTimer        WillHelpTimer;                            // +0x60
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_CQHeroSoulsNostroScript_00d87ae0.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_CQHeroSoulsNostroScript_00d87ae0.cpp
+@@ -12,6 +12,7 @@
+ //   through the global interface pointer 0x0143E8F8 (catalog ?pDSTGame@@3PAUCGameScriptInterface@@A, reused).
+ // Model: Ego_r.pdb CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} (retail +0x40 / +0x44), CTimer
+ //   {long TimerIndex} with an inline constructor; local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
+@@ -36,7 +37,6 @@
+ class CQ_HeroSoulsNostroScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_HeroSoulsNostroScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_HeroSoulsNostroScript();
+     unsigned char _members[0x54 - 0x48];           // POD members up to the timer
+     CTimer        NostroVulnerableTimer;                            // +0x54
+ };
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_Alloc_00d89cf0.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_Alloc_00d89cf0.cpp
+@@ -11,6 +11,7 @@
+ // Layout: Ego_r.pdb CQ_HeroSoulsNostroScript (0x6C; retail 0x58 = Ego_r - 0x14, the script-base difference): CLevelScriptBase<T>
+ //   {CGameScriptInterfaceBase* Game, T* MasterScriptData} at retail +0x40 / +0x44, NostroVulnerableTimer (CTimer) Ego_r +0x68 -> retail +0x54.
+ // Model: agent952 H037 (the out-of-line constructor of the same classes); local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+@@ -31,7 +32,6 @@
+ public:
+     CQ_HeroSoulsNostroScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_HeroSoulsNostroScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x54 - 0x48];          // POD members up to the timer
+     CTimer        NostroVulnerableTimer;                            // +0x54
+--- a/rebuild/src/compiled/00/d8/NScriptCQHobbeCaveScript_CQHobbeCaveScript_00d8d600.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHobbeCaveScript_CQHobbeCaveScript_00d8d600.cpp
+@@ -12,6 +12,7 @@
+ //   through the global interface pointer 0x0143E8F8 (catalog ?pDSTGame@@3PAUCGameScriptInterface@@A, reused).
+ // Model: Ego_r.pdb CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} (retail +0x40 / +0x44), CTimer
+ //   {long TimerIndex} with an inline constructor; local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
+@@ -36,7 +37,6 @@
+ class CQ_HobbeCaveScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_HobbeCaveScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_HobbeCaveScript();
+     unsigned char _members[0x54 - 0x48];           // POD members up to the timer
+     CTimer        BanditComment;                            // +0x54
+ };
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScript_Alloc_00d99dc0.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScript_Alloc_00d99dc0.cpp
+@@ -11,6 +11,7 @@
+ // Layout: Ego_r.pdb CQ_HobbeCaveScript (0x8C; retail 0x78 = Ego_r - 0x14, the script-base difference): CLevelScriptBase<T>
+ //   {CGameScriptInterfaceBase* Game, T* MasterScriptData} at retail +0x40 / +0x44, BanditComment (CTimer) Ego_r +0x68 -> retail +0x54.
+ // Model: agent952 H037 (the out-of-line constructor of the same classes); local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+@@ -31,7 +32,6 @@
+ public:
+     CQ_HobbeCaveScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_HobbeCaveScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x54 - 0x48];          // POD members up to the timer
+     CTimer        BanditComment;                            // +0x54
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScript_CQPrisonEscapeRescueMotherScript_00dd26e0.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScript_CQPrisonEscapeRescueMotherScript_00dd26e0.cpp
+@@ -12,6 +12,7 @@
+ //   through the global interface pointer 0x0143E8F8 (catalog ?pDSTGame@@3PAUCGameScriptInterface@@A, reused).
+ // Model: Ego_r.pdb CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} (retail +0x40 / +0x44), CTimer
+ //   {long TimerIndex} with an inline constructor; local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
+@@ -36,7 +37,6 @@
+ class CQ_PrisonEscapeRescueMotherScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_PrisonEscapeRescueMotherScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_PrisonEscapeRescueMotherScript();
+     unsigned char _members[0x7C - 0x48];           // POD members up to the timer
+     CTimer        RunningTimer;                            // +0x7C
+ };
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScript_Alloc_00ddacb0.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonEscapeRescueMotherScript_Alloc_00ddacb0.cpp
+@@ -12,6 +12,7 @@
+ //   store), the CGameScriptInterface model is the landed 88-slot one (RegisterTimer = slot 87, +0x15C).
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+@@ -45,7 +46,6 @@
+     bool MotherRescuedFromPrisonAutoSaveCheckPoint;     // +0x7a
+     CTimer RunningTimer;                                // +0x7c
+     CQ_PrisonEscapeRescueMotherScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_PrisonEscapeRescueMotherScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+ };
+ CScriptBase* __fastcall CQ_PrisonEscapeRescueMotherScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonWardenGameScript_CQPrisonWardenGameScript_00dddc90.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonWardenGameScript_CQPrisonWardenGameScript_00dddc90.cpp
+@@ -8,6 +8,7 @@
+ // Layout: Ego_r.pdb CQ_PrisonWardenGameScript: CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} at retail +0x40 / +0x44,
+ //   SThingBookOpened (CScriptThing) Ego_r +0x64 -> retail +0x50 (quest-script members sit 0x14 lower in retail).
+ // Model: agent952 H037 (the one-CTimer constructors) with a CScriptThing member; local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
+@@ -27,7 +28,6 @@
+ class CQ_PrisonWardenGameScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_PrisonWardenGameScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_PrisonWardenGameScript();
+     unsigned char _members[0x50 - 0x48];          // POD members up to the script thing
+     CScriptThing  SThingBookOpened;                            // +0x50
+ };
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonWardenGameScript_OnPersist_00dddcd0.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonWardenGameScript_OnPersist_00dddcd0.cpp
+@@ -5,6 +5,7 @@
+ //   ?OnPersist@CQ_PrisonWardenGameScript@NScript@@UAEXAAVCPersistContext@@@Z in FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv).
+ // Was: Empty member hook. __fastcall this=ecx. (catalog stand-in _gapscan).
+ // Class: the class model of the landed constructor row 0x00DDDC90 (rebuild/src/compiled/00/dd/NScriptCQPrisonWardenGameScript_CQPrisonWardenGameScript_00dddc90.cpp); the PDB OnPersist declaration added where missing; only this member is graded.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
+@@ -24,7 +25,6 @@
+ class CQ_PrisonWardenGameScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_PrisonWardenGameScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_PrisonWardenGameScript();
+     unsigned char _members[0x50 - 0x48];          // POD members up to the script thing
+     CScriptThing  SThingBookOpened;                            // +0x50
+ public:
+--- a/rebuild/src/compiled/00/de/NScriptCQPrisonWardenGameScript_Alloc_00de0290.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQPrisonWardenGameScript_Alloc_00de0290.cpp
+@@ -8,6 +8,7 @@
+ // Layout: Ego_r.pdb CQ_PrisonWardenGameScript (0x70; retail 0x5C = Ego_r - 0x14): CLevelScriptBase<T> {Game, MasterScriptData} at
+ //   retail +0x40 / +0x44, SThingBookOpened (CScriptThing) Ego_r +0x64 -> retail +0x50.
+ // Model: the J036 constructor of the same class made inline (agent952 H037 shape); local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
+@@ -28,7 +29,6 @@
+ public:
+     CQ_PrisonWardenGameScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_PrisonWardenGameScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x50 - 0x48];          // POD members up to the script thing
+     CScriptThing  SThingBookOpened;                            // +0x50
+--- a/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_CQSummoningTheShipScript_00df11f0.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_CQSummoningTheShipScript_00df11f0.cpp
+@@ -12,6 +12,7 @@
+ //   through the global interface pointer 0x0143E8F8 (catalog ?pDSTGame@@3PAUCGameScriptInterface@@A, reused).
+ // Model: Ego_r.pdb CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} (retail +0x40 / +0x44), CTimer
+ //   {long TimerIndex} with an inline constructor; local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
+@@ -36,7 +37,6 @@
+ class CQ_SummoningTheShipScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_SummoningTheShipScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_SummoningTheShipScript();
+     unsigned char _members[0x54 - 0x48];           // POD members up to the timer
+     CTimer        CommentaryTimer;                            // +0x54
+ };
+--- a/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_Alloc_00df4070.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScript_Alloc_00df4070.cpp
+@@ -11,6 +11,7 @@
+ // Layout: Ego_r.pdb CQ_SummoningTheShipScript (0x70; retail 0x5C = Ego_r - 0x14, the script-base difference): CLevelScriptBase<T>
+ //   {CGameScriptInterfaceBase* Game, T* MasterScriptData} at retail +0x40 / +0x44, CommentaryTimer (CTimer) Ego_r +0x68 -> retail +0x54.
+ // Model: agent952 H037 (the out-of-line constructor of the same classes); local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+@@ -31,7 +32,6 @@
+ public:
+     CQ_SummoningTheShipScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_SummoningTheShipScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x54 - 0x48];          // POD members up to the timer
+     CTimer        CommentaryTimer;                            // +0x54
+--- a/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_CQTentacleKrakenBossFightScript_00df40f0.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_CQTentacleKrakenBossFightScript_00df40f0.cpp
+@@ -8,6 +8,7 @@
+ // Layout: Ego_r.pdb CQ_TentacleKrakenBossFightScript: CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} at retail +0x40 / +0x44,
+ //   TheKraken (CScriptThing) Ego_r +0x60 -> retail +0x4C (quest-script members sit 0x14 lower in retail).
+ // Model: agent952 H037 (the one-CTimer constructors) with a CScriptThing member; local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
+@@ -27,7 +28,6 @@
+ class CQ_TentacleKrakenBossFightScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_TentacleKrakenBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_TentacleKrakenBossFightScript();
+     unsigned char _members[0x4C - 0x48];          // POD members up to the script thing
+     CScriptThing  TheKraken;                            // +0x4C
+ };
+--- a/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_OnPersist_00df4210.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_OnPersist_00df4210.cpp
+@@ -5,6 +5,7 @@
+ //   ?OnPersist@CQ_TentacleKrakenBossFightScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
+ // Was: CPersistable_00df4210::PersistTransfer_KrakenAutoSaveCheckPoint_00df4210(CPersistContext* context) -- persists the "KrakenAutoSaveCheckPoint" flag at +0x4a Retail: Fable.exe (TLC, VC7.1) function @ 0x00DF4210, oracle ... (catalog stand-in _unattributed).
+ // Class: the class model of the landed constructor row 0x00DF40F0 (rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_CQTentacleKrakenBossFightScript_00df40f0.cpp); the PDB OnPersist declaration added; its bool KrakenAutoSaveCheckPoint; members KrakenAutoSaveCheckPoint +0x4a added at the offsets of the landed byte-matching source (the persisted keys are their names). CPersistContext: engine/CPersistContext.h. Only this member is graded.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CPersistContext.h"
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+@@ -25,7 +26,6 @@
+ class CQ_TentacleKrakenBossFightScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_TentacleKrakenBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_TentacleKrakenBossFightScript();
+     unsigned char _pad048[0x4A - 0x48];   // members not touched here
+     bool KrakenAutoSaveCheckPoint;   // +0x4a (persisted under this name; offset from the landed byte-matching OnPersist)
+     unsigned char _pad04b[0x4C - 0x4B];
+--- a/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_Alloc_00df5c00.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_Alloc_00df5c00.cpp
+@@ -8,6 +8,7 @@
+ // Layout: Ego_r.pdb CQ_TentacleKrakenBossFightScript (0x6C; retail 0x58 = Ego_r - 0x14): CLevelScriptBase<T> {Game, MasterScriptData} at
+ //   retail +0x40 / +0x44, TheKraken (CScriptThing) Ego_r +0x60 -> retail +0x4C.
+ // Model: the J036 constructor of the same class made inline (agent952 H037 shape); local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
+@@ -28,7 +29,6 @@
+ public:
+     CQ_TentacleKrakenBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_TentacleKrakenBossFightScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x4C - 0x48];          // POD members up to the script thing
+     CScriptThing  TheKraken;                            // +0x4C
+--- a/rebuild/src/compiled/00/e0/NScriptCQWaspBossScript_CQWaspBossScript_00e0e7e0.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQWaspBossScript_CQWaspBossScript_00e0e7e0.cpp
+@@ -12,6 +12,7 @@
+ //   through the global interface pointer 0x0143E8F8 (catalog ?pDSTGame@@3PAUCGameScriptInterface@@A, reused).
+ // Model: Ego_r.pdb CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} (retail +0x40 / +0x44), CTimer
+ //   {long TimerIndex} with an inline constructor; local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ 
+@@ -36,7 +37,6 @@
+ class CQ_WaspBossScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_WaspBossScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_WaspBossScript();
+     unsigned char _members[0x58 - 0x48];           // POD members up to the timer
+     CTimer        ReachedWaspHelper;                            // +0x58
+ };
+--- a/rebuild/src/compiled/00/e0/NScriptCQWaspBossScript_Alloc_00e0e9f0.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQWaspBossScript_Alloc_00e0e9f0.cpp
+@@ -11,6 +11,7 @@
+ // Layout: Ego_r.pdb CQ_WaspBossScript (0x70; retail 0x5C = Ego_r - 0x14, the script-base difference): CLevelScriptBase<T>
+ //   {CGameScriptInterfaceBase* Game, T* MasterScriptData} at retail +0x40 / +0x44, ReachedWaspHelper (CTimer) Ego_r +0x6C -> retail +0x58.
+ // Model: agent952 H037 (the out-of-line constructor of the same classes); local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+@@ -31,7 +32,6 @@
+ public:
+     CQ_WaspBossScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_WaspBossScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x58 - 0x48];          // POD members up to the timer
+     CTimer        ReachedWaspHelper;                            // +0x58
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_CQWhiteBalverineKnotholeGladeScript_00e13c20.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_CQWhiteBalverineKnotholeGladeScript_00e13c20.cpp
+@@ -8,6 +8,7 @@
+ // Layout: Ego_r.pdb CQ_WhiteBalverineKnotholeGladeScript: CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} at retail +0x40 / +0x44,
+ //   KG_Chief (CScriptThing) Ego_r +0x68 -> retail +0x54 (quest-script members sit 0x14 lower in retail).
+ // Model: agent952 H037 (the one-CTimer constructors) with a CScriptThing member; local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
+@@ -27,7 +28,6 @@
+ class CQ_WhiteBalverineKnotholeGladeScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_WhiteBalverineKnotholeGladeScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_WhiteBalverineKnotholeGladeScript();
+     unsigned char _members[0x54 - 0x48];          // POD members up to the script thing
+     CScriptThing  KG_Chief;                            // +0x54
+ };
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_OnPersist_00e13ee0.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_OnPersist_00e13ee0.cpp
+@@ -5,6 +5,7 @@
+ //   ?OnPersist@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UAEXAAVCPersistContext@@@Z in Ego_r.pdb / FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv). The persisted keys are the PDB member names.
+ // Was: CPersistable_00e13ee0::PersistTransfer_QuestStartScreenShown_00e13ee0(CPersistContext* context) -- persists the "QuestStartScreenShown" flag at +0x60 Retail: Fable.exe (TLC, VC7.1) function @ 0x00E13EE0, oracle length... (catalog stand-in _unattributed).
+ // Class: the class model of the landed constructor row 0x00E13C20 (rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_CQWhiteBalverineKnotholeGladeScript_00e13c20.cpp); the PDB OnPersist declaration added; its bool QuestStartScreenShown; members QuestStartScreenShown +0x60 added at the offsets of the landed byte-matching source (the persisted keys are their names). CPersistContext: engine/CPersistContext.h. Only this member is graded.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #include "engine/CPersistContext.h"
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+@@ -25,7 +26,6 @@
+ class CQ_WhiteBalverineKnotholeGladeScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_WhiteBalverineKnotholeGladeScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_WhiteBalverineKnotholeGladeScript();
+     unsigned char _members[0x54 - 0x48];          // POD members up to the script thing
+     CScriptThing  KG_Chief;                            // +0x54
+     bool QuestStartScreenShown;   // +0x60 (persisted under this name; offset from the landed byte-matching OnPersist)
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_Alloc_00e183b0.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_Alloc_00e183b0.cpp
+@@ -8,6 +8,7 @@
+ // Layout: Ego_r.pdb CQ_WhiteBalverineKnotholeGladeScript (0x78; retail 0x64 = Ego_r - 0x14): CLevelScriptBase<T> {Game, MasterScriptData} at
+ //   retail +0x40 / +0x44, KG_Chief (CScriptThing) Ego_r +0x68 -> retail +0x54.
+ // Model: the J036 constructor of the same class made inline (agent952 H037 shape); local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
+@@ -28,7 +29,6 @@
+ public:
+     CQ_WhiteBalverineKnotholeGladeScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_WhiteBalverineKnotholeGladeScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x54 - 0x48];          // POD members up to the script thing
+     CScriptThing  KG_Chief;                            // +0x54
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_CQWhiteBalverineWWScript_00e18440.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_CQWhiteBalverineWWScript_00e18440.cpp
+@@ -8,6 +8,7 @@
+ // Layout: Ego_r.pdb CQ_WhiteBalverineWWScript: CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} at retail +0x40 / +0x44,
+ //   WhiteBalverine (CScriptThing) Ego_r +0x64 -> retail +0x50 (quest-script members sit 0x14 lower in retail).
+ // Model: agent952 H037 (the one-CTimer constructors) with a CScriptThing member; local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
+@@ -27,7 +28,6 @@
+ class CQ_WhiteBalverineWWScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CQ_WhiteBalverineWWScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CQ_WhiteBalverineWWScript();
+     unsigned char _members[0x50 - 0x48];          // POD members up to the script thing
+     CScriptThing  WhiteBalverine;                            // +0x50
+ };
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_Alloc_00e1a770.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineWWScript_Alloc_00e1a770.cpp
+@@ -8,6 +8,7 @@
+ // Layout: Ego_r.pdb CQ_WhiteBalverineWWScript (0x70; retail 0x5C = Ego_r - 0x14): CLevelScriptBase<T> {Game, MasterScriptData} at
+ //   retail +0x40 / +0x44, WhiteBalverine (CScriptThing) Ego_r +0x64 -> retail +0x50.
+ // Model: the J036 constructor of the same class made inline (agent952 H037 shape); local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
+@@ -28,7 +29,6 @@
+ public:
+     CQ_WhiteBalverineWWScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CQ_WhiteBalverineWWScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x50 - 0x48];          // POD members up to the script thing
+     CScriptThing  WhiteBalverine;                            // +0x50
+--- a/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_Alloc_00e6e230.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChapelOfEvilScript_Alloc_00e6e230.cpp
+@@ -7,6 +7,7 @@
+ //   (CLevelScriptBase<T>(data, game): Game +0x40, MasterScriptData +0x44, then the script vtable).
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CLevelScriptBase.h"
+ #include "fable_string.h"
+@@ -15,7 +16,6 @@
+ class CV_ChapelOfEvilScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CV_ChapelOfEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CV_ChapelOfEvilScript();    // ??1CV_ChapelOfEvilScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x88 - 0x48];        // +0x48 (the script's own members before TortureSound)
+     CCharString TortureSound;                        // +0x88 (Ego_r.pdb +0x9c; default ctor 0x0099E4B0)
+--- a/rebuild/src/compiled/00/e9/NScriptCVGuildMasterScript_Alloc_00e92900.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVGuildMasterScript_Alloc_00e92900.cpp
+@@ -7,6 +7,7 @@
+ //   (CLevelScriptBase<T>(data, game): Game +0x40, MasterScriptData +0x44, then the script vtable).
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CLevelScriptBase.h"
+ #include "fable_string.h"
+@@ -15,7 +16,6 @@
+ class CV_GuildMasterScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CV_GuildMasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CV_GuildMasterScript();    // ??1CV_GuildMasterScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x50 - 0x48];        // +0x48 (the script's own members before LastDialogueSaid)
+     CCharString LastDialogueSaid;                    // +0x50 (Ego_r.pdb +0x64; default ctor 0x0099E4B0)
+--- a/rebuild/src/compiled/00/e9/NScriptCVKnotholeGladeGatesScript_CVKnotholeGladeGatesScript_00e9fbd0.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVKnotholeGladeGatesScript_CVKnotholeGladeGatesScript_00e9fbd0.cpp
+@@ -8,6 +8,7 @@
+ // Layout: Ego_r.pdb CV_KnotholeGladeGatesScript: CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} at retail +0x40 / +0x44,
+ //   TheGate (CScriptThing) Ego_r +0x70 -> retail +0x5C (quest-script members sit 0x14 lower in retail).
+ // Model: agent952 H037 (the one-CTimer constructors) with a CScriptThing member; local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
+@@ -27,7 +28,6 @@
+ class CV_KnotholeGladeGatesScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CV_KnotholeGladeGatesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CV_KnotholeGladeGatesScript();
+     unsigned char _members[0x5C - 0x48];          // POD members up to the script thing
+     CScriptThing  TheGate;                            // +0x5C
+ };
+--- a/rebuild/src/compiled/00/ea/NScriptCVKnotholeGladeGatesScript_Alloc_00ea2c60.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVKnotholeGladeGatesScript_Alloc_00ea2c60.cpp
+@@ -8,6 +8,7 @@
+ // Layout: Ego_r.pdb CV_KnotholeGladeGatesScript (0x80; retail 0x6C = Ego_r - 0x14): CLevelScriptBase<T> {Game, MasterScriptData} at
+ //   retail +0x40 / +0x44, TheGate (CScriptThing) Ego_r +0x70 -> retail +0x5C.
+ // Model: the J036 constructor of the same class made inline (agent952 H037 shape); local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
+@@ -28,7 +29,6 @@
+ public:
+     CV_KnotholeGladeGatesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CV_KnotholeGladeGatesScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x5C - 0x48];          // POD members up to the script thing
+     CScriptThing  TheGate;                            // +0x5C
+--- a/rebuild/src/compiled/00/ea/NScriptCVLostTraderScript_Alloc_00ea7680.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVLostTraderScript_Alloc_00ea7680.cpp
+@@ -7,6 +7,7 @@
+ //   (CLevelScriptBase<T>(data, game): Game +0x40, MasterScriptData +0x44, then the script vtable).
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+@@ -14,7 +15,6 @@
+ class CV_LostTraderScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CV_LostTraderScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CV_LostTraderScript();    // ??1CV_LostTraderScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x58 - 0x48];    // +0x48 (the script's own members; retail sizeof 0x58)
+ };
+--- a/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScript_CVMayorsInvitationScript_00eb6b90.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScript_CVMayorsInvitationScript_00eb6b90.cpp
+@@ -8,6 +8,7 @@
+ // Layout: Ego_r.pdb CV_MayorsInvitationScript: CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} at retail +0x40 / +0x44,
+ //   destinationHSP (CScriptThing) Ego_r +0x74 -> retail +0x60 (quest-script members sit 0x14 lower in retail).
+ // Model: agent952 H037 (the one-CTimer constructors) with a CScriptThing member; local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
+@@ -27,7 +28,6 @@
+ class CV_MayorsInvitationScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CV_MayorsInvitationScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+-    virtual ~CV_MayorsInvitationScript();
+     unsigned char _members[0x60 - 0x48];          // POD members up to the script thing
+     CScriptThing  destinationHSP;                            // +0x60
+ };
+--- a/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScript_Alloc_00ebcc10.cpp
++++ b/rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScript_Alloc_00ebcc10.cpp
+@@ -8,6 +8,7 @@
+ // Layout: Ego_r.pdb CV_MayorsInvitationScript (0x80; retail 0x6C = Ego_r - 0x14): CLevelScriptBase<T> {Game, MasterScriptData} at
+ //   retail +0x40 / +0x44, destinationHSP (CScriptThing) Ego_r +0x74 -> retail +0x60.
+ // Model: the J036 constructor of the same class made inline (agent952 H037 shape); local classes -- Review at landing.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
+ class CCPPointerInfo;
+@@ -28,7 +29,6 @@
+ public:
+     CV_MayorsInvitationScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+         : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CV_MayorsInvitationScript();
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members[0x60 - 0x48];          // POD members up to the script thing
+     CScriptThing  destinationHSP;                            // +0x60
+--- a/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_Alloc_00ec3bc0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRandomPopulationSimScript_Alloc_00ec3bc0.cpp
+@@ -7,6 +7,7 @@
+ //   (CLevelScriptBase<T>(data, game): Game +0x40, MasterScriptData +0x44, then the script vtable).
+ // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+@@ -14,7 +15,6 @@
+ class CV_RandomPopulationSimScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CV_RandomPopulationSimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CV_RandomPopulationSimScript();    // ??1CV_RandomPopulationSimScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x84 - 0x48];    // +0x48 (the script's own members; retail sizeof 0x84)
+ };
+--- a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptAardvarkScript_Alloc_00efc8d0.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptAardvarkScript_Alloc_00efc8d0.cpp
+@@ -7,6 +7,7 @@
+ //   (CLevelScriptBase<T>(data, game): Game +0x40, MasterScriptData +0x44, then the script vtable).
+ // Model: engine/CLevelScriptBase.h (CLevelScriptBase<CQ_SunnyvaleMasterData>: the quest-script default, as the 34 shared script headers); layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
+ //   body does not touch are one pad block.
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CLevelScriptBase.h"
+ namespace NScript {
+@@ -14,7 +15,6 @@
+ class CPersonalScript_AardvarkScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     CPersonalScript_AardvarkScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
+-    virtual ~CPersonalScript_AardvarkScript();    // ??1CPersonalScript_AardvarkScript@NScript@@UAE@XZ
+     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+     unsigned char _members48[0x4c - 0x48];    // +0x48 (the script's own members; retail sizeof 0x4C)
+ };
