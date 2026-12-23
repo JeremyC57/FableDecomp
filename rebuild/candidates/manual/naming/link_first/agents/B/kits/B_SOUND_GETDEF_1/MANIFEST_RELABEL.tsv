@@ -1,0 +1,20 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c554c0	CSalRenderPanDelaySSE2	`scalar deleting destructor'	vfunc_0	CVtable_012b8a64
+00c554f0	CSalRenderPanSSE2	`scalar deleting destructor'	vfunc_0	CVtable_012b8a78
+00c55520	CSalRenderDisableSSE2	`scalar deleting destructor'	vfunc_0	CVtable_012b8a8c
+00c55550	CSalRenderPanDelayMMX	`scalar deleting destructor'	vfunc_0	CVtable_012b8aa0
+00c55580	CSalRenderPanMMX	`scalar deleting destructor'	vfunc_0	CVtable_012b8ab4
+00c555b0	CSalRenderDisableMMX	`scalar deleting destructor'	vfunc_0	CVtable_012b8ac8
+00c3d8b0	CCoda2DSource	`vector deleting destructor'	`vector deleting destructor'	CUnprovenObject_00c3d8b0
+00c3d910	CCoda3DSource	`vector deleting destructor'	`vector deleting destructor'	CUnprovenObject_00c3d910
+00c2d9a0	CAudioFormat	GetApproxDurationInSecs	~CPersistTraits<CReactionFrequencyTraitsArray>	CPersistTraits<CReactionFrequencyTraitsArray>
+0043ffa0	CDefinitionManager	GetDef<CCreatureAbilityDef>	GetDef_0043ffa0	CDefinitionManager
+0044ba90	CDefinitionManager	GetDef<CPlayerDef>	GetDef_0044ba90	CDefinitionManager
+004aba00	CDefinitionManager	GetDef<CEnvironmentThemeDaySetDef>	GetDef_004aba00	CDefinitionManager
+00685e00	CDefinitionManager	GetDef<COpinionDeedMaskDef>	GetDef_00685e00	CDefinitionManager
+0078b230	CDefinitionManager	GetDef<CThingShotDef>	GetDef_0078b230	CDefinitionManager
+0083cfa0	CDefinitionManager	GetDef<CThingSwitchDef>	GetDef_0083cfa0	CDefinitionManager
+00a206f0	std	__push_heap<CNavigatorAStar::CAStarState**, int, CNavigatorAStar::CAStarState*, CAStarStateTotalGreaterThan>	_Push_heap	_global
+00a5d4d0	CShaderResource	Initialise	SetMember_dword0x14_00a5d4d0	_global
+00bef810	CVectorMap<long, CCompositeSurfaceInfo, CKeyPairCompareLess<long, CCompositeSurfaceInfo> >	Sort	CVectorMap_Sort_00bef810	_global
+00bf5ea0	std::vector<CWaterPatchMesh*>	push_back	push_back_00bf5ea0	CArray

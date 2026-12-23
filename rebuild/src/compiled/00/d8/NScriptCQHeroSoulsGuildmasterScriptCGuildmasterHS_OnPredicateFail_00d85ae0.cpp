@@ -42,7 +42,6 @@ public:
         {
             PMasterData = (CQ_SunnyvaleMasterData*)data;
         }
-        virtual ~CGuildmaster_HS();
         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsGuildmasterScript& parent, CScriptDataBase* data, const CScriptThing& me);
     private:
     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

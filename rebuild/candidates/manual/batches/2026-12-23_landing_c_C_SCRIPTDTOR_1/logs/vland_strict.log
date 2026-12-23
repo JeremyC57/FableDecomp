@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00d83cf0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00d83cf0 RELOCATION_MATCH NScript::CQ_HeroSoulsMotherScript::CSummonerToKill::?Alloc@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+addr       parity           behav  name
+00d83d90   MATCH            PASS   GetParentScript
+
+WINS: 1
+  00d83d90 MATCH NScript::CQ_HeroSoulsMotherScript::CSummonerToKill::?GetParentScript@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@UBEPAVCScriptBase@@XZ

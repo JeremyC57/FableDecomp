@@ -1,0 +1,8 @@
+00d7ebe0.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00d7ebe0.obj ??_7CSummoner1@CQ_HeroSoulsArenaScript@NScript@@6B@ retail 012d3eb0 slots 7 OK notes 0
+  BOUND 012d3eb0 from the landed bindings; stored by the instruction at 00d7ec14
+  0 OK 00d7ec90 ??_ECSummoner1@CQ_HeroSoulsArenaScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012d3ecc starts here, stored by the instruction at 00d7ee34
+GATE2 OK

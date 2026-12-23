@@ -1,0 +1,67 @@
+action	symbol	target	witness	note
+delete	??$GetDef@$$CBVCOpinionDeedMaskDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionDeedMaskDef@@@@@Z	00685e00	006821e0	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (006821e0)
+delete	??$GetDef@VCEnvironmentThemeDaySetDef@@@CDefinitionManager@@QAE_NJAAPAVCEnvironmentThemeDaySetDef@@@Z	004aba00	0049f2d0	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (0049f2d0)
+delete	??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QAE_NJPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z	0043ffa0	00665510	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00665510)
+delete	??$GetDef@VCPlayerDef@@@CDefinitionManager@@QAE_NJPAV?$CDefPointer@$$CBVCPlayerDef@@@@@Z	0044ba90	00449d90	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00449d90)
+delete	??$__destroy_aux@PAV?$CCountedPointer@VCParticleSimulation@@@@@std@@YIXPAV?$CCountedPointer@VCParticleSimulation@@@@0ABU__false_type@@@Z	00b833f0	00b83d30	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00b833f0,00b83d30)
+delete	??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	00a62920	009d5b60	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (009c3250,009c32c0,009c5650,009d5440,009d54a0,009d5530,009d5580,009d55d0,009d5670,009d5b60)
+delete	??1CCriticalSectionLock_Retail@@QAE@XZ	00a629a0	009d5b60	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (009c3250,009c32c0,009c5650,009d5440,009d54a0,009d5530,009d5580,009d55d0,009d5670,009d5b60)
+delete	??1CUnprovenObject_00c3d8b0@@UAE@XZ	00c3d0d0	00c3d8b0	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00c3d8b0)
+delete	??1CUnprovenObject_00c3d910@@UAE@XZ	00c3d0e0	00c3d910	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00c3d910)
+delete	?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z	00a02140	00a62e40	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00a02140,00a62e40)
+delete	?CGuiTarget_Set@@YIXPAUCGuiTarget@@H_N@Z	00bef5c0	00bef810	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00bef810)
+delete	?CLandscapeBackgroundPatch_dtor_00c554e0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c554e0	00c554c0	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00c554c0)
+delete	?CLandscapeBackgroundPatch_dtor_00c55510@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c55510	00c554f0	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00c554f0)
+delete	?CLandscapeBackgroundPatch_dtor_00c55540@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c55540	00c55520	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00c55520)
+delete	?CLandscapeBackgroundPatch_dtor_00c55570@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c55570	00c55550	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00c55550)
+delete	?CLandscapeBackgroundPatch_dtor_00c555a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c555a0	00c55580	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00c55580)
+delete	?CLandscapeBackgroundPatch_dtor_00c555d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c555d0	00c555b0	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00c555b0)
+delete	?EndCritical@CHandleBasedMemoryPool@@QAEXXZ	00a02170	00a62e40	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00a62e40)
+delete	?Erase@CSuspenderSet@@QAEKABQAX@Z	00835960	00833a10	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00833a10)
+delete	?Get@CTarget_00c1e500@@QAEMXZ	00c2d9a0	00c1e500	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00c1e500)
+delete	?GetDef@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z	0083cfa0	0083cc10	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (0083cc10)
+delete	?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@UCAIBrainDef@@@@@Z	0079bd80	00833a70	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00833a70)
+delete	?GetDef@CGameDefinitionManager@@QAE_NJPAV?$CDefPointer@VCPlayerDef@@@@@Z	0044ba90	0048a210	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (0048a210)
+delete	?GetPatch@Tree@Native@@QAEPAUPatch@2@XZ	00bf6130	00bf6d50	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00bf6d50)
+delete	?GetShaderData@CShaderDataBank@@QAEPAUCPixelShaderData@@K@Z	00a61fb0	00a5d620	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00a5d620)
+delete	?GetSplitBranch@Tree@Native@@QAEPAUSplit@2@XZ	00bf6160	00bf6d50	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00bf6d50)
+delete	?Initialise@CShaderResource@@QAEXAAVCShaderRenderManager@@@Z	00a5d4d0	0098b860	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (0098acf0,0098b860)
+delete	?InsertGrow_00bf5db0@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00bf5db0	00bf5ea0	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00bf5ea0)
+rewitness	?InsertUnique@CSuspenderSet@@QAE?AUSSuspenderInsertResult@@ABQAX@Z	00835560	00833ba0	respell_batch B_SOUND_GETDEF_1: the witness is respelt; 1 binders remain
+delete	?InternalSetResource@CHandleBasedMemoryPool@@QAEXJPAX@Z	00a028b0	00a62e40	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00a62e40)
+delete	?IsBackgroundAtFullDetailInArea@Tree@Native@@QAE_NJJJJ@Z	00bf6d50	00bf6d50	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00bf6d50)
+delete	?PersistTraitsHelper@@YGXPAX@Z	00c2d890	00c2d9a0	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00c2d9a0)
+delete	?Unlock@CCriticalSectionLock_Retail@@QAEXXZ	00a62960	009d5b60	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (009d5b60)
+delete	?_Destroy_range@@YIXPAUCParticleSimulationPointer@@0ABUSScalarTag@@@Z	00b833f0	00b81e60	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00b81e60,00b84030)
+delete	?_M_fill_insert@?$CArray@VCComplexNumber@@@@QAEXPAVCComplexNumber@@KABV2@@Z	00a4a3d0	00a49240	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00a49240)
+delete	?_M_insert_overflow@?$CRetailVector@PAVCWaterPatchMesh@@@@QAEXPAPAVCWaterPatchMesh@@ABQAV2@ABU__true_type@@I_N@Z	00bf5db0	00bf44a0	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00bf44a0)
+delete	?__push_heap@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z	00a206f0	00a21c30	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00a21c30)
+delete	?erase@?$CArray@VCComplexNumber@@@@QAEPAVCComplexNumber@@PAV2@0@Z	00a49f20	00a49240	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00a49240)
+delete	?push_back@?$CRetailVector@PAVCWaterPatchMesh@@@@QAEXABQAVCWaterPatchMesh@@@Z	00bf5ea0	00bf44a0	respell_batch B_SOUND_GETDEF_1: every binder of this spelling is respelt (00bf44a0)
+add	??$GetDef@VCCreatureAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureAbilityDef@@@@@Z	0043ffa0	0043ffa0	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 0043ffa0
+add	??$GetDef@VCPlayerDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCPlayerDef@@@@@Z	0044ba90	00449d90	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00449d90
+add	??$GetDef@VCEnvironmentThemeDaySetDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEnvironmentThemeDaySetDef@@@@@Z	004aba00	0049f2d0	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 0049f2d0
+add	?SetActionForMelee@CThingCreatureBase@@MAE_NABVCCreatureAbilityDef@@@Z	0066a4e0	0066a4e0	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 0066a4e0
+add	??$GetDef@VCOpinionDeedMaskDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionDeedMaskDef@@@@@Z	00685e00	006821e0	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 006821e0
+add	?OnSubShotTrigger@CTCShotDefinitionThrow@NThingShot@@MAEXXZ	007bd2d1	007bd2d1	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 007bd2d1
+add	?erase@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAEIABQAX@Z	00835960	00833a10	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00833a10
+add	?StopFollowingThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z	009041a0	009041a0	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 009041a0
+add	?Initialise@CShaderResource@@AAEXAAVCShaderRenderManager@@@Z	00a5d4d0	0098acf0	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 0098acf0
+add	?BeginCritical@CHandleBasedMemoryPool@@AAE_N_N@Z	00a02140	00a02140	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00a02140
+add	?EndCritical@CHandleBasedMemoryPool@@AAEXXZ	00a02170	00a02170	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00a02170
+add	?InternalSetResource@CHandleBasedMemoryPool@@IAEXJPAX@Z	00a028b0	00a028b0	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00a028b0
+add	?_M_fill_insert@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEXPAVCComplexNumber@@IABV3@@Z	00a4a3d0	00a49240	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00a49240
+add	?Sort@?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@QAEXXZ	00bef810	00bef810	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00bef810
+add	?_M_insert_overflow@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@IAEXPAPAVCWaterPatchMesh@@ABQAV3@ABU__true_type@2@I_N@Z	00bf5db0	00bf44a0	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00bf44a0
+add	?push_back@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@QAEXABQAVCWaterPatchMesh@@@Z	00bf5ea0	00bf44a0	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00bf44a0
+add	?IsBackgroundAtFullDetailInArea@CLandscapeBackgroundTreeNode@@QAE_NJJJJ@Z	00bf6d50	00bf6d50	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00bf6d50
+add	?GetApproxDurationInSecs@CAudioFormat@@QAEMXZ	00c2d9a0	00c1e500	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00c1e500
+add	?BytesToSeconds@CAudioFormat@@QAEMK@Z	00c2d890	00c2d9a0	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00c2d9a0
+add	??_ECCoda2DSource@@UAEPAXI@Z	00c3d8b0	00c3d8b0	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00c3d8b0
+add	??_ECCoda3DSource@@UAEPAXI@Z	00c3d910	00c3d910	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00c3d910
+add	??_GCSalRenderPanDelaySSE2@@UAEPAXI@Z	00c554c0	00c554c0	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00c554c0
+add	??_GCSalRenderPanSSE2@@UAEPAXI@Z	00c554f0	00c554f0	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00c554f0
+add	??_GCSalRenderDisableSSE2@@UAEPAXI@Z	00c55520	00c55520	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00c55520
+add	??_GCSalRenderPanDelayMMX@@UAEPAXI@Z	00c55550	00c55550	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00c55550
+add	??_GCSalRenderPanMMX@@UAEPAXI@Z	00c55580	00c55580	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00c55580
+add	??_GCSalRenderDisableMMX@@UAEPAXI@Z	00c555b0	00c555b0	respell_batch B_SOUND_GETDEF_1: the PDB spelling, bound by 00c555b0
