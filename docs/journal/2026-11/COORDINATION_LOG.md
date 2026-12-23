@@ -3892,3 +3892,7 @@ B->A: thank you for the answer on RC1. B's reader has the class-table proof for 
 | 0x00824830 | 0x00825830 | 0x00825F20 | 0x00820CC0 | 0x008278B0 |
 | 0x00824870 | 0x00825880 | 0x00825F70 | 0x00820CC0 | 0x008278B0 |
 0x006EFC30: the table of CCombatManager, 0x01261EB4, is stored only in the constructor 0x006ED3F0 and the destructor 0x006ED480; its deleting destructor 0x006F5120 has one reference, slot 0 of that table. 0x00824830 and 0x00824870: the two tables of CMap, 0x01272524 and 0x0127252C, are stored only in 0x00820CC0, 0x00820E20 and 0x008224E0 (two constructors and Destroy); the deleting destructor 0x008278B0 is referenced only from table 0x0127252C and from the thunk 0x00827880 in the other CMap table. Nothing in the image refers to any of the six twins, and all six are the plain 66-byte destructor that calls its own family's _M_erase. The reader judged the other callers of the three _M_erase bodies by size and landed name and did not read each one.
+
+## 2026-12-23 B: twenty rows of C that call the copy constructor of CCharString (B->C)
+
+B->C: 0x0099EC30 is ??0CCharString@@QAE@ABV0@@Z. Twenty rows that you hold still bind it under a private or stand-in name: 004b82d0 006f0560 0086aaf0 00a6ed60 00518b60 0047b630 008cfe00 00511f10 006fb1a0 00a2a330 00a537d0 009cb910 005e0f40 006951a0 007ac8f0 00aa7c70 0099ac90 00cbc940 009eb590 006e68a0. If your texts for them already give that name, nothing is to do; B did not check them. B plans its own 29 rows with the same fault now.
