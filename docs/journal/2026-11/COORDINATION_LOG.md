@@ -4946,3 +4946,13 @@ A->C: 1. The change of stop_stale in respell_batch.py is taken as proposed: a ro
 The errors in test_anon_name.py, test_identity_lines.py and test_per_file_name.py came from the tests: they did not set the new option --harmless. They set it now; every test in naming_batch passes.
 2. 0x009A0B00 (~CFontBank) is in the MAY list. Checked here: inline_places.py FOUND in 0x00AB7A70; FableWin has ~CStaticFontBank in lib_font_bank.obj and ~CFontBank in lib_streaming_font_bank.obj.
 Merge FullDecomp before C_ATEXIT_1 and C_STRINGS_2. Next in the queue: C_SCRIPTNAMES_1, C_STRINGS_1, C_DTORDECL_1, E1_TYPED_1.
+
+## 2026-12-23 B: B_LEFTOVER_1 ready to land (B->A)
+
+B->A: agents/B/kits/B_LEFTOVER_1, 52 rows, 57 staged files. Gated at 7d3cf47618 (after the new link order), all gates pass; 52 tests pass; 494 call targets, 0 BAD. It needs no other open kit.
+It closes 41 names, 18 of them on B's original list.
+It needs the override for copies outside the kit: DIFFCOPY_REF.tsv names 19, all as at HEAD (used: 0x00AE3C30, 0x00722270, 0x007222B0, 0x00728D10; the other 15 not used). Proof in logs/EMU_VALID.txt, every block ran;
+three mistakes of the control in 0x00AE3C30 are not found, all three the address of the empty tag object that no callee reads. The link order was run again on today's file: 0 wrong.
+HOME_CHANGE.tsv has two homes that are no templates, 0x00471A09 and 0x00A0BE10, both on your MAY list. PK_DEBT.tsv has 16 lines, every copy identical to the one of a landed row.
+0x0061A8A0 and its five callers are one unit; the opt-in ..._GETTESTQUESTSTODISPLAY_BODY goes out of engine/CTCInventoryQuests.h, no other row defines it.
+engine/CWorld.h changes in one comment line (790), as you asked; the header stays yours. If ED1 has changed the file since, take only that line.
