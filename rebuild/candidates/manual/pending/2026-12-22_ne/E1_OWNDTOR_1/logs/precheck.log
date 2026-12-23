@@ -1,0 +1,38 @@
+[gate_slot] slot 1 16:59:59 nice -n 10 bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh $S/codex_review/kits/E1_OWNDTOR_1 $S/lanes/ED1/out_E1_OWNDTOR_1
+fatal: not a git repository (or any of the parent directories): .git
+[step 0] 17:00:03 +1s
+[step 0b] 17:00:15 +13s
+[step 0e] 17:00:17 +15s
+header snapshot: 34 staged sources / tests (0 new); HDR_AS_HEAD 34 rows
+[step 1] 17:00:18 +16s
+include_gate: 34 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 69 file(s)
+placeholder_gate: 35 staged files, 0 new placeholder identifiers
+[step 1e] 17:00:24 +22s
+header policy: 34 staged sources / tests, 0 gained warnings, 32 notes (HDR_GATE.txt)
+[step 1b] 17:00:24 +22s
+oracle edits 0
+rows: 0; owners: 34
+[step 2] 17:00:25 +23s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 17:00:27 +25s
+strict headers: 34 rows, 34 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 34 owners, 0 the regrade refuses
+[step 3] 17:00:28 +26s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 786, now 786; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+no-home bookings added 31 (already present 0 )
+names with several addresses: 27 (HEAD 27)
+[step 3b] 17:00:28 +26s
+# residual binders: 0
+[step 8] 17:00:28 +26s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 17:00:42 +40s
+KIT_E1_OWNDTOR_1_PRECHECK_PASS
