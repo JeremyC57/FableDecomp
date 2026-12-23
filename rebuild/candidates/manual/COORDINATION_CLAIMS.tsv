@@ -4122,3 +4122,4 @@ date	account	item	kind	status	note
 2026-12-23	C	004aaee0	naming	claimed	C_RESLOT_3: home of MsgGetThingsKilled turns pick-any (MAY list, A 2026-12-23), with 0x00EF5200
 2026-12-23	B	rebuild/include/engine/CTCExplodingObject.h	naming	claimed	B_HOTNAMES_1: opt-in FABLE_RETAIL_CTCEXPLODINGOBJECT_ONDIE
 2026-12-23	B	00917050,009170b0,009652c0	naming	claimed	K_THINGOFFSET: local CThing eight bytes too far, wrong copy of GetPBestThing
+2026-12-23	B	rebuild/include/engine/CMeshBankManager.h	naming	claimed	K_TWINS: one opt-in for four rows
