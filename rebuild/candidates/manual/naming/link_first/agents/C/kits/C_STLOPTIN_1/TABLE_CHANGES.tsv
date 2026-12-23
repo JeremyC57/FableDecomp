@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?AddTangent@C3DMeshFileXUVTangentChunk@@QAEXABVC3DVector@@0@Z	00aa64e0	00aa64e0	respell_batch C_STLOPTIN_1: the PDB spelling, bound by 00aa64e0
+add	?ReadFromFile@CMirroredTextureHighlightsChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00ac5080	00ac5080	respell_batch C_STLOPTIN_1: the PDB spelling, bound by 00ac5080
+add	?ReadBinary@CSplinePosParamData@@QAEXAAVCDataInputStream@@@Z	00b21c90	00b21c90	respell_batch C_STLOPTIN_1: the PDB spelling, bound by 00b21c90

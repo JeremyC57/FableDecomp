@@ -31,6 +31,9 @@ with elements of ELEM bytes, OFF/0 = a counted pointer (object, counter) at OFF;
     range    result (raw memory), value               over     result (valid elements, also overlapping), value         aux      _Destroy: tag
     fill     first = ecx, n = edx, value (raw memory)
   the same as cdecl:  crange first, last, result      cfill first, n, value      caux first, last, tag
+  vecdtor   ??_I, the compiler's vector destructor helper, __stdcall (first, size, count, destructor): count -1 to 6, SIZE and other sizes, the destructor a far address, so
+            every call is recorded with its `this`. Here the control also spoils `call [ebp+x]`, `push [ebp+x]` and the last byte of every imul, inc, dec, add and sub
+            (the other modes keep their control, so that their published numbers stay)
   lists:    list     `this` = list, value; a ring of 0 to 4 nodes            listfind  find(first, last, value), result = ecx, value = edx, node value = counted pointer
   streams:  persist  member of CPersistContext, value (mode 0 to 5; the calls into the stream are compared)
   trees:    tree:SIZE[/WORDS]:ARGS[:MORE]   `this` = _Rb_tree of 0 to 9 nodes, ordered and coloured as real insertions leave it. SIZE = bytes of the value, its first WORDS words
@@ -152,6 +155,7 @@ def make(s,seed):
     elif mode=='crange': args[0:4]=[b,b+n*st,0 if z else A+0x30000,y]
     elif mode=='cfill': args[0:4]=[0 if z else b,n,x,y]
     elif mode=='caux': args[0:3]=[b,b+n*st,y]
+    elif mode=='vecdtor': args[0:4]=[b,r.choice((st,st,1,12,20,0x44)),r.choice((0,1,1,2,3,4,6,0xffffffff)),0x71000100]
     elif mode=='fill': this=0 if z else b; args[8]=n; args[0]=x; args[1]=y
     elif mode=='aux': args[8]=b+n*st; args[0]=y
     elif mode in('list','listfind'):
@@ -437,14 +441,17 @@ def one(E,obj,h,name,mut=None):
     c,rel=E.F[name]; n=homelen(E,h); return compare(E,h,obj,name,E.im[h-IB:h-IB+n],c,rkind(und(name)),mut),len(c),n
 def control(E,obj,h,name):
     cb,rel=E.F[name]; I=list(MD.disasm(cb,0)); D={i.address:'%s %s'%(i.mnemonic,i.op_str) for i in I}
+    vd=RNG and RNG[0]=='vecdtor'
     J=[('branch',i.address,i.address) for i in I if i.bytes[0]&0xf0==0x70 or i.bytes[0]==0x0f and i.bytes[1]&0xf0==0x80]
-    J+=[('constant',i.address+i.size-1,i.address) for i in I if i.bytes[0] in(0x83,0x8b,0x89,0x8d,0x3b,0x39) and i.size in(3,4) and i.address+i.size-4 not in rel and(i.disp or i.bytes[0]==0x83)]
+    J+=[('constant',i.address+i.size-1,i.address) for i in I if (i.bytes[0] in(0x83,0x8b,0x89,0x8d,0x3b,0x39) or vd and i.bytes[0]==0xff) and i.size in(3,4) and i.address+i.size-4 not in rel and(i.disp or i.bytes[0]==0x83)]
     J+=[('call',i.address+1,i.address) for i in I if i.bytes[0]==0xe8]
+    if vd: J+=[('register',i.address+i.size-1,i.address) for i in I if i.mnemonic in('imul','inc','dec','add','sub')]
     ok=0; miss=[]
     for kind,p,a in J:
         def mut(E,e,cb,kind=kind,p=p,a=a):
             if kind=='call': E.u.mem_write(e+p,struct.pack('<I',(0x401400-(e+p+4))&0xffffffff))
             elif kind=='branch': k=a+1 if cb[a]==0x0f else a; E.u.mem_write(e+k,bytes([cb[k]^1]))
+            elif kind=='register': E.u.mem_write(e+p,bytes([cb[p]^1]))
             else: E.u.mem_write(e+p,bytes([E.u.mem_read(e+p,1)[0]^4]))
         if one(E,obj,h,name,mut)[0][0]=='differs': ok+=1
         else: miss.append('%s +%x %s'%(kind,a,D[a]))

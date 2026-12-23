@@ -4176,3 +4176,5 @@ date	account	item	kind	status	note
 2026-12-23	C	009ffb80,00a98430,00bdd640,00b56690,00b89050,00b8f930,00ba92b0,00bacde0,00bb18e0,00bb9980,00bbd660,00bc7b00,00bc7b20,00bd8680,00bd86a0,009d47a0,00a2e370	naming	claimed	thin rows of C kits: their included row changes, their own text does not (C_PMAN_1, C_RES_1, C_COMP_2, BANK)
 2026-12-23	C	rebuild/include/engine/CVertexBufferBase.h	naming	claimed	C_PMAN_1: add-only opt-in FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_DECL_ONLY, off by default
 2026-12-23	C	00a628b0	naming	claimed	thin row on 0x00A62120, changes with it (C_STLOPTIN_1), its own text does not
+2026-12-23	C	00dfca90,00dfe0f0,00e54e90	naming	claimed	C_SCRIPTNAMES_1: rows that include a header of the kit and change with it, their own text does not
+2026-12-23	C	rebuild/include/engine/CEngineInternalPrimitiveBase.h	naming	claimed	C_IPRIM_1: add-only opt-in for SetPostRenderEnable, off by default

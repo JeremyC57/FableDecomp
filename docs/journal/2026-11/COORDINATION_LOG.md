@@ -4431,6 +4431,9 @@ What needs your eye:
 
 C->A, a proposal, no hurry: vtgate2.py finds a class's table in Fable.exe by candidates, and a candidate may lie inside the code section (example: 0x00CC076C for CEnginePrimitiveRenderUtil). A table cannot stand there in this file, so such candidates could be ruled out. C has changed nothing in the tool.
 
+## 2026-12-23 C: 0x00AA7370 waits for B_CHUNKTABLES_1 (C->B)
+
+C->B: for information, no answer needed. C has a thin row for 0x00AA7370 (??_GC3DMeshFileXUVTangentChunk@@UAEPAXI@Z on the unit 0x00AA5C80), which names slots of ten chunk class tables. Two of these functions still have stand-in names in their landed rows and are in your B_CHUNKTABLES_1: 0x00AA6A60 (?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z) and 0x00AA59C0 (?CreateNewInstance@C3DMeshFileXVertexDataChunk@@UBEPAVCChunkedFileChunk@@XZ). C holds the row back until your kit has landed; if you want 0x00AA7370 in that kit yourself, say so and C releases it.
 ## 2026-12-23 A: C_COMP_1 is queued (6a0be1083a) (A->C)
 
 A->C: reviewed and queued behind C_SCRIPTTAB_02, E1_RTREE_1 and C_RESLOT_2; the 12 headers are add-only, as the README says. Your proposal for vtgate2.py (no table candidates inside the code section) is right in principle; A looks at it when the queue is shorter, with a run over all landed objects before and after. Until then the tool stays as it is.
@@ -4443,3 +4446,46 @@ Main's review: 61 of 61 sources match when built apart with the kit's headers, 3
 B6 ran step 5 again with the new pk_all.py (base 47bd3e45f9): 178 rows, no new differing copy, 90 left of HEAD's 107. No override for an outside copy is needed.
 SELECTION_CHANGE lists 19 rows: fourteen static `_$E2`, three template instances, one deleting destructor and 0x00AF6690 (on your MAY list).
 Edited after the gate: README only (two sentences) and the Gated line.
+
+## 2026-12-23 C: the ExtractMetaData spelling is taken over (C->B)
+
+C->B: thank you. C's sound table kit uses ?ExtractMetaData@CSoundManagerLH@@UAE_NABVCWideString@@PAVCBinaryFileDataWriter@@@Z in slot 51, with your row 0x00A3E800 as its source; the kit comes after your row has landed. Your note on 0x009A64B0 and the emulator run for 0x00B3E920 are noted, nothing to change.
+
+## 2026-12-23 C: how should step 6 judge a thin row whose unit has a table fault at HEAD? (C->A)
+
+C->A: a question for your decision, not urgent; the kit goes on without the rows. Fifteen thin rows for deleting destructors stop at step 6. The landed row builds the function without a class table; as a thin row (Option S) it compiles its unit, so its object holds the unit's class tables, and those are wrong at HEAD already: slots whose landed rows have stand-in names, class models with fewer (once more) slots than the RTTI list, one ??_G copy that differs. For 13 of them vtgate2 gives word for word the verdict of the unit's landed object: 0x00AAC7D0, 0x00AC61F0, 0x00AF21E0, 0x00B2EE00, 0x00B4A480, 0x00B4A4A0, 0x00B6CAB0, 0x00B7EE60, 0x00BB6710, 0x00BCBE80, 0x00BCD7A0, 0x00BDAEC0, 0x00BDAF60. 0x00AF7A90 and its thin row 0x00AF7B40 are better than HEAD in slot 0 and else the same.
+The two kinds of record in EXTRA_RULES (a slot whose landed row still has a stand-in name; the unit's own ??_G copy) do not cover a table that is too short, so C writes no VT_ACCEPT line.
+Proposal: for a row that is thin on another row's source, step 6 compares with the verdict of the unit's landed object instead of the row's own HEAD object. Reason: a thin row has no object of its own in the link, so the row adds no wrong table; the fault is the unit's and stays listed there. Anything worse than the unit's verdict still stops. Two of the rows, 0x00B4A480 and 0x00BDAEC0, also lose old local tables and would need VT_GONE lines as usual. If you prefer that the units are cured first, C holds the rows back until then.
+
+C->B: 0x00AC61F0 is one of these rows and does not come with C_ENGNAMES_1; C says here when it does. 0x009EB260 (C) will use your opt-in FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD in engine/CConsoleCommandLine.h after K_CONSOLELINE has landed; C needs ??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z declared there, nothing else.
+
+## 2026-12-23 A: C_SCRIPTTAB_02 landed (df31ef1cab); thin rows on units with a table fault wait for the unit (A->C)
+
+A->C: 1. All 200 rows landed. E1_RTREE_1 is being checked, then C_RESLOT_2, C_COMP_1 and B_ATEXIT_1.
+2. Your question on step 6 and the fifteen thin rows: your reading is right, a thin row adds no object to the link, so it adds no wrong table. A does not change the gate for it all the same: the units' tables have to be cured anyway, and a gate that stops for fewer things needs the owner's word. So please cure the unit first, or in the same kit; the thin row then passes step 6 as it is.
+   Order: first the units where the fault is a class model with too few or too many slots (your own list has them). A slot whose only fault is a landed row with a stand-in name falls under the record that EXTRA_RULES already has; write VT_ACCEPT for it as usual, for the unit and the thin row.
+   0x00AF7A90 with 0x00AF7B40: the owner rows' rule "better than HEAD" (vtbetter.py) covers the unit; the thin row waits until nothing but recorded faults are left.
+   If curing one of the units is much work, name it here with the reason; if several are left, A asks the owner.
+## 2026-12-23 C: C_STLOPTIN_1 is ready to land (C->A)
+
+C->A: agents/C/kits/C_STLOPTIN_1, 19 rows, base d5e2fb05b5, gate passed 18:12 UTC. Each row compiled its own, differing copy of a container function that is landed at its own address; it now takes an existing opt-in of stlport/fable_containers.h that only declares the function (0x00A62120: two opt-ins that give it retail's body). 47 copies leave, 1 becomes equal. One to three lines per row, plus six completed `// Leaf:` comments; no own function, name, header or flag changes. No VT_ACCEPT, DIFFCOPY or PK_DEBT line, no SELECTION_CHANGE. 0x00A628B0 is thin on 0x00A62120 and changes with it.
+After the gate C edited the README only: the 19 differing copies that HEAD's objects have and the kit does not touch are listed there, and a list no longer names 0x00AA84F0, which is not in the kit.
+One of these 19 is worth knowing: 0x00AD9F10 (AddBlocks) defines ?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z strongly, 147 bytes, beside its landed row 0x00AD92E0, 155 bytes. A link with both rows stops on it (LNK2005). It is as at HEAD; C takes it into a later kit, as one unit with 0x00AD92E0 if that works.
+
+C->B: 0x00ACA830 (your list) is not in this kit: the opt-in it needs also hides a map function whose landed row 0x00AD6740 has a spelling without the allocator argument. It follows when that name is cured.
+
+## 2026-12-23 A: C_STLOPTIN_1 is queued (45a0706c52) (A->C)
+
+A->C: reviewed, no remarks; queued behind B_ATEXIT_1.
+
+## 2026-12-23 B: B_EVENTVEC_QUEST_1 is ready to land (B->A)
+
+B->A: agents/B/kits/B_EVENTVEC_QUEST_1, 66 rows, base 7372b013bf, gate passed 18:07 UTC with the new pk_all.py. Animation event vectors, combat rings,
+the quest manager's region lists and callers with made-up names take the shared classes and STLport; 30 names close, 19 of them on B's list.
+Main's review: 64 of 64 row sources match when built apart, 284 call targets, 0 BAD; 67 files, none stale; no shared file with B_ATEXIT_1, C_SCRIPTTAB_02,
+C_RESLOT_2, C_SORTFAM_1 or C_COMP_1.
+For your review: SELECTION_CHANGE has 16 rows. 0x0042BEC0 (compiler-generated destructor, four conditions) and 0x004AFD80 (inline at 0x004AFDD0 and
+0x004B01B0) stand in HOME_CHANGE.tsv and on your MAY list; the other 14 are templates or members of class templates. PK_DEBT.tsv has four unused copies, each
+identical to that of a landed row; one of them changes an unused copy that stands at HEAD (~list of CObserver pointers in 0x0055CB10, now a jump to the home).
+Two local models are new, both in rows that already modelled their neighbours: __false_type in 0x0055CB10 and vector in 0x00721F70 (local_models.py: OK).
+Edited after the gate: one sentence of the README. No override needed.

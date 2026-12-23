@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+00aa84f0	00aa94e0	-	-	gate step 6b: the row defines CChunkedFileSuperChunk::AddSubChunk strongly, and the landed 0x00AA8830 (ReadFromFile, which has it expanded) defines it strongly too (LNK2005). Both rows need one form of the function first: the function belongs to lib_chunked_file.obj in all three PDBs (obj_homes.py: OWN OBJECT ONLY), as 0x00AA8830 does, so the right form is one unit for both

@@ -1,0 +1,3 @@
+address	from	to	rule
+0042bec0	NODUPLICATES	ANY	compiler-generated destructor, flagged in both PDBs (EXTRA_RULES 2026-12-19, four conditions)
+004afd80	NODUPLICATES	ANY	inline function of a shared header; Fable.exe has it inline at 0x004AFDD0 and 0x004B01B0

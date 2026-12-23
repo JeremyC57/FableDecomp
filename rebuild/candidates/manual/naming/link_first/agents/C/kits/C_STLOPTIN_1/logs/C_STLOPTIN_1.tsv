@@ -1,0 +1,20 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009a8150	CB2	self	self	hand_port	?SetBankAlias@CBankFileManager@@QAEXABVCCharString@@0@Z	009a8150	
+009ceae0	CB2	self	self	hand_port	?AllocateBuffers@CBankFile@@AAEXK@Z	009ceae0	
+009f5690	CB2	self	self	hand_port	??0CInputEventPackage@@QAE@AAVCAFile@@@Z	009f5690	
+00a56aa0	CB2	self	self	hand_port	??0CCardinalSpline@@QAE@ABVC3DVector@@0M_N@Z	00a56aa0	
+00a62120	CB2	self	self	hand_port	??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z	00a62120	
+00aa0fa0	CB2	self	self	hand_port	?CalcBoneTransformation@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@ABVC3DMesh2@@KAAVCMatrix3x4@@AAVC3DVector@@@Z	00aa0fa0	
+00aa2110	CB2	self	self	hand_port	?CalcBlendedBoneTransformation@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@0MABVC3DMesh2@@KAAVCMatrix3x4@@AAVC3DVector@@@Z	00aa2110	
+00aa64e0	CB2	self	self	hand_port	?AddTangent@C3DMeshFileXUVTangentChunk@@QAEXABVC3DVector@@0@Z	00aa64e0	
+00aa87e0	CB2	self	self	hand_port	?RegisterSubChunkType@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z	00aa87e0	
+00ab1660	CB2	self	self	hand_port	??0C3DAnimationBuilder@@QAE@XZ	00ab1660	
+00abcec0	CB2	self	self	hand_port	?AddTriangle@C3DMeshFileTrianglesChunk@@QAEXABVC3DTriangle2@@@Z	00abcec0	
+00ac5080	CB2	self	self	hand_port	?ReadFromFile@CMirroredTextureHighlightsChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00ac5080	
+00ad9f10	CB2	self	self	hand_port	?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z	00ad9f10	
+00ae3a60	CB2	self	self	hand_port	?ReadGroups@CParticleProgram@@CIXAAVCDataInputStream@@AAV?$CArray@VC3DGroup2@@@@@Z	00ae3a60	
+00ae7ef0	CB2	self	self	hand_port	??1?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAE@XZ	00ae7ef0	
+00ae7fa0	CB2	self	self	hand_port	?_M_clear@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEXXZ	00ae7fa0	
+00b21c90	CB2	self	self	hand_port	?ReadBinary@CSplinePosParamData@@QAEXAAVCDataInputStream@@@Z	00b21c90	
+00b3c4b0	CB2	self	self	hand_port	?BuildHWStipplePatterns@CEngineResourceManager@@AAEXABV?$CArray@E@@@Z	00b3c4b0	
+00bd2a90	CB2	self	self	hand_port	?InitialiseBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEXABVC3DMesh2@@@Z	00bd2a90	
