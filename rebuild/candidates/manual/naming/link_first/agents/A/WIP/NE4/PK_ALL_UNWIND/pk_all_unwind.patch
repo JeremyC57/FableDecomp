@@ -1,0 +1,69 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/pk_all/pk_all.py b/tools/decomp_pipeline/linux_lane/lane_tools/pk_all/pk_all.py
+index 5cc89f7ffe..b55710c21b 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/pk_all/pk_all.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/pk_all/pk_all.py
+@@ -134,6 +134,17 @@ def tu_local(name, cls):
+     return cls == 3 or '?A0x' in name
+ 
+ # ---------------------------------------------------------------- tables
++def unwind_parent(a):
++    """(NE3_ITEM_LISTS_1, 2026-12-23) The address of the parent row (8 hex digits) when row a is an EH unwind funclet, else None. Such a row is graded
++    inside its parent's object and its self_symbols line carries the parent's name; the name's address is the parent's, not the funclet's. First case
++    ??0CItemList: its only self line is that of 0x01210D80 (8 bytes), and every pick-any copy of the 79-byte constructor read NEQ there."""
++    if not a.startswith('01'): return None                     # the linker placed all unwind blocks at 0x0121xxxx to 0x0122xxxx
++    for f in glob.glob(os.path.join(ROOT, 'rebuild', 'src', 'compiled', a[:2], a[2:4], f'*_{a}.cpp')):
++        s = open(f, encoding='utf-8', errors='replace').read()
++        m = re.search(r'^[ \t]*#[ \t]*include[ \t]*"\.\./src/compiled/[^"]*_([0-9a-f]{8})\.cpp"', s, re.M)
++        if m and 'funclet block offset' in s: return m.group(1)
++    return None
++
+ _TAB = None
+ def tables():
+     global _TAB
+@@ -150,7 +161,7 @@ def tables():
+         c = collections.defaultdict(set)
+         for a, s in last.items():
+             if s:
+-                try: c[s].add(int(a, 16))
++                try: c[s].add(int(unwind_parent(a) or a, 16))
+                 except ValueError: pass
+         cat = {}
+         for l in open(os.path.join(ROOT, 'rebuild/oracles/auto-re-candidates.tsv'), encoding='utf-8', errors='replace').read().splitlines()[1:]:
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/pk_all/test_unwind_parent.py b/tools/decomp_pipeline/linux_lane/lane_tools/pk_all/test_unwind_parent.py
+new file mode 100644
+index 0000000000..8fbb4d6687
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/pk_all/test_unwind_parent.py
+@@ -0,0 +1,32 @@
++#!/usr/bin/env python3
++"""test_unwind_parent.py: the self line of an EH unwind row gives its name the parent's address (pk_all.unwind_parent, source c). No game file is read."""
++import os, sys, tempfile, unittest
++HERE = os.path.dirname(os.path.abspath(__file__))
++ROOT = tempfile.mkdtemp(); os.environ['FABLE_ROOT'] = ROOT; sys.path[:0] = [HERE, os.path.normpath(os.path.join(HERE, '../../..'))]; sys.argv = sys.argv[:1]
++import pk_all as P
++FUN = '// EH unwind funclet @ 0x%s of A::A (parent @ 0x%s): funclet block offset 0x0)\n#include "../src/compiled/00/c0/A_A_%s.cpp"\n'
++
++def put(p, t):
++    p = os.path.join(ROOT, 'rebuild', p); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w').write(t)
++def tables(self_, bind=()):
++    put('oracles/self_symbols.tsv', 'address\tsymbol\tstatus\tname\n' + ''.join('%s\t%s\tMATCH\t-\n' % x for x in self_))
++    put('oracles/reloc_bindings.tsv', 'symbol\ttarget\n' + ''.join('%s\t%s\n' % x for x in bind)); put('oracles/auto-re-candidates.tsv', 'address\tname\tlength\n')
++    P._TAB = None; b, c, _ = P.tables(); return b, c
++
++class T(unittest.TestCase):
++    def setUp(self):
++        P.ROOT = ROOT
++        put('src/compiled/01/21/global_Unwind_01210d80.cpp', FUN % ('01210D80', '00C0A610', '00c0a610'))
++        put('src/compiled/01/21/global_Unwind_01210d90.cpp', '// no unwind row: it only shares a unit\n#include "../src/compiled/00/c0/A_A_00c0a610.cpp"\n')
++        put('src/compiled/01/22/global_StaticInit_01224010.cpp', '// a static initialiser, funclet block offset is not stated in an include row\nvoid f() { }\n')
++        put('src/compiled/00/c0/A_A_00c0a610.cpp', '// Leaf: ??0A@@QAE@XZ\n')
++    def test_only_the_unwind_row_has_a_line(self): self.assertEqual(tables([('01210d80', '??0A@@QAE@XZ')])[1]['??0A@@QAE@XZ'], {0xc0a610})
++    def test_the_parent_has_a_line_too(self): self.assertEqual(tables([('00c0a610', '??0A@@QAE@XZ'), ('01210d80', '??0A@@QAE@XZ')])[1]['??0A@@QAE@XZ'], {0xc0a610})
++    def test_other_rows_keep_their_own_address(self):
++        c = tables([('01210d90', 'thin'), ('01224010', 'init'), ('01215550', 'no_source'), ('00c0a610', 'low')])[1]
++        self.assertEqual([c[k] for k in ('thin', 'init', 'no_source', 'low')], [{0x1210d90}, {0x1224010}, {0x1215550}, {0xc0a610}])
++    def test_bindings_are_not_touched(self): self.assertEqual(tables([], [('u', '0x01210d80')])[0]['u'], {0x1210d80})
++    def test_a_wrong_parent_copy_still_counts(self):      # the name keeps an address, so a copy that differs from the parent is still compared
++        self.assertTrue(tables([('01210d80', 'x')])[1]['x'])
++
++if __name__ == '__main__': unittest.main()

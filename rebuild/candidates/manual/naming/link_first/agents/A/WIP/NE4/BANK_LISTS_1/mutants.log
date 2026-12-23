@@ -1,0 +1,176 @@
+00c0fc90 unchanged row: PASSED
+00c0fcb0 unchanged row: PASSED
+00c0fcd0 unchanged row: PASSED
+00c0fcf0 unchanged row: PASSED
+00c0fc00 unchanged row: PASSED
+00c0fc70 unchanged row: PASSED
+00c0f860 unchanged row: PASSED
+00c0f880 unchanged row: PASSED
+00c0f8a0 unchanged row: PASSED
+00c0f8c0 unchanged row: PASSED
+00c0f7d0 unchanged row: PASSED
+00c0f840 unchanged row: PASSED
+00c0fa60 unchanged row: PASSED
+00c0fa80 unchanged row: PASSED
+00c0faa0 unchanged row: PASSED
+00c0fac0 unchanged row: PASSED
+00c0f9d0 unchanged row: PASSED
+00c0fa40 unchanged row: PASSED
+00c0f660 unchanged row: PASSED
+00c0f680 unchanged row: PASSED
+00c0f6a0 unchanged row: PASSED
+00c0f6c0 unchanged row: PASSED
+00c0f5d0 unchanged row: PASSED
+00c0f640 unchanged row: PASSED
+00c0fdf0 unchanged row: PASSED
+00c0fe40 unchanged row: PASSED
+00c0ff80 unchanged row: PASSED
+00c0f4d0 unchanged row: PASSED
+00c0fd10 unchanged row: PASSED
+00c0fe90 unchanged row: PASSED
+00c0f580 unchanged row: PASSED
+00c0fb80 unchanged row: PASSED
+00c0f040 unchanged row: PASSED
+00c0fd50 unchanged row: PASSED
+00c0fee0 unchanged row: PASSED
+00c0f780 unchanged row: PASSED
+00c0fba0 unchanged row: PASSED
+00c0f050 unchanged row: PASSED
+00c0fd90 unchanged row: PASSED
+00c0ff30 unchanged row: PASSED
+00c0f980 unchanged row: PASSED
+00c0fbc0 unchanged row: PASSED
+00c0f060 unchanged row: PASSED
+00c0fdd0 unchanged row: PASSED
+00c0f2b0 unchanged row: PASSED
+00c0f2c0 unchanged row: PASSED
+00c0f2d0 unchanged row: PASSED
+00c0f310 unchanged row: PASSED
+00c0f330 unchanged row: PASSED
+00c0f340 unchanged row: PASSED
+00c0f350 unchanged row: PASSED
+00c0f360 unchanged row: PASSED
+00c0f370 unchanged row: PASSED
+00c0ef90 unchanged row: PASSED
+ok  00c0fc90 '    return (static_cast<const T*>(a)->*Getter)() == (static_cast<cons -> '    return (static_cast<const T*>(a)->*Getter)() != (static | fails: 00c0fc90 FAIL step 1
+ok  00c0fc90 '    return (static_cast<const T*>(a)->*Getter)() == (static_cast<cons -> '    return a == b' | fails: 00c0fc90 FAIL step 1
+ok  00c0fc90 '    return (static_cast<const T*>(a)->*Getter)() == (static_cast<cons -> '    return (static_cast<const T*>(a)->*Getter)() <= (static | fails: 00c0fc90 FAIL step 4
+ok  00c0fcb0 '    return (static_cast<const T*>(a)->*Getter)() < (static_cast<const -> '    return (static_cast<const T*>(a)->*Getter)() > (static_ | fails: 00c0fcb0 FAIL step 4
+ok  00c0fcb0 '    return (static_cast<const T*>(a)->*Getter)() < (static_cast<const -> '    return (static_cast<const T*>(a)->*Getter)() <= (static | fails: 00c0fcb0 FAIL step 1
+ok  00c0fcb0 '    return (static_cast<const T*>(a)->*Getter)() < (static_cast<const -> '    return (long)(static_cast<const T*>(a)->*Getter)() < (l | fails: 00c0fcb0 FAIL step 6
+ok  00c0fcd0 'return *static_cast<const V*>(key) == (static_cast<const T*>(item)->* -> 'return *static_cast<const V*>(key) != (static_cast<const T* | fails: 00c0fcd0 FAIL step 1
+ok  00c0fcd0 'return *static_cast<const V*>(key) == (static_cast<const T*>(item)->* -> 'return *static_cast<const V*>(key) >= (static_cast<const T* | fails: 00c0fcd0 FAIL step 3
+ok  00c0fcf0 'return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*G -> 'return *static_cast<const V*>(key) <= (static_cast<const T* | fails: 00c0fcf0 FAIL step 1
+ok  00c0fcf0 'return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*G -> 'return *static_cast<const V*>(key) > (static_cast<const T*> | fails: 00c0fcf0 FAIL step 2
+ok  00c0fcf0 'return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*G -> 'return (long)*static_cast<const V*>(key) < (long)(static_ca | fails: 00c0fcf0 FAIL step 4
+ok  00c0fc00 'source->GetCount() + m_pImpl->GetCount()' -> 'source->GetCount()' | fails: 00c0fc00 FAIL step 1
+ok  00c0fc00 '        Add(item);\n' -> '' | fails: 00c0fc00 FAIL step 2
+ok  00c0fc00 '        source->Remove(item);\n        Add(item);' -> '        Add(item);\n        source->Remove(item);\n         | fails: 00c0fc00 FAIL step 2
+ok  00c0fc70 'FindByKey(this, &key)' -> 'FindByKey(m_pImpl, &key)' | fails: 00c0fc70 FAIL step 3
+ok  00c0fc70 'FindByKey(this, &key)' -> 'FindByKey(this, (const void*)key)' | fails: 00c0fc70 FAIL step 3
+ok  00c0f860 '    return (static_cast<const T*>(a)->*Getter)() == (static_cast<cons -> '    return (static_cast<const T*>(a)->*Getter)() != (static | fails: 00c0f860 FAIL step 1
+ok  00c0f860 '    return (static_cast<const T*>(a)->*Getter)() == (static_cast<cons -> '    return a == b' | fails: 00c0f860 FAIL step 1
+ok  00c0f860 '    return (static_cast<const T*>(a)->*Getter)() == (static_cast<cons -> '    return (static_cast<const T*>(a)->*Getter)() <= (static | fails: 00c0f860 FAIL step 4
+ok  00c0f880 '    return (static_cast<const T*>(a)->*Getter)() < (static_cast<const -> '    return (static_cast<const T*>(a)->*Getter)() > (static_ | fails: 00c0f880 FAIL step 4
+ok  00c0f880 '    return (static_cast<const T*>(a)->*Getter)() < (static_cast<const -> '    return (static_cast<const T*>(a)->*Getter)() <= (static | fails: 00c0f880 FAIL step 1
+ok  00c0f880 '    return (static_cast<const T*>(a)->*Getter)() < (static_cast<const -> '    return (long)(static_cast<const T*>(a)->*Getter)() < (l | fails: 00c0f880 FAIL step 6
+ok  00c0f8a0 'return *static_cast<const V*>(key) == (static_cast<const T*>(item)->* -> 'return *static_cast<const V*>(key) != (static_cast<const T* | fails: 00c0f8a0 FAIL step 1
+ok  00c0f8a0 'return *static_cast<const V*>(key) == (static_cast<const T*>(item)->* -> 'return *static_cast<const V*>(key) >= (static_cast<const T* | fails: 00c0f8a0 FAIL step 3
+ok  00c0f8c0 'return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*G -> 'return *static_cast<const V*>(key) <= (static_cast<const T* | fails: 00c0f8c0 FAIL step 1
+ok  00c0f8c0 'return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*G -> 'return *static_cast<const V*>(key) > (static_cast<const T*> | fails: 00c0f8c0 FAIL step 2
+ok  00c0f8c0 'return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*G -> 'return (long)*static_cast<const V*>(key) < (long)(static_ca | fails: 00c0f8c0 FAIL step 4
+ok  00c0f7d0 'source->GetCount() + m_pImpl->GetCount()' -> 'source->GetCount()' | fails: 00c0f7d0 FAIL step 1
+ok  00c0f7d0 '        Add(item);\n' -> '' | fails: 00c0f7d0 FAIL step 2
+ok  00c0f7d0 '        source->Remove(item);\n        Add(item);' -> '        Add(item);\n        source->Remove(item);\n         | fails: 00c0f7d0 FAIL step 2
+ok  00c0f840 'FindByKey(this, &key)' -> 'FindByKey(m_pImpl, &key)' | fails: 00c0f840 FAIL step 3
+ok  00c0f840 'FindByKey(this, &key)' -> 'FindByKey(this, (const void*)key)' | fails: 00c0f840 FAIL step 3
+ok  00c0fa60 '    return (static_cast<const T*>(a)->*Getter)() == (static_cast<cons -> '    return (static_cast<const T*>(a)->*Getter)() != (static | fails: 00c0fa60 FAIL step 1
+ok  00c0fa60 '    return (static_cast<const T*>(a)->*Getter)() == (static_cast<cons -> '    return a == b' | fails: 00c0fa60 FAIL step 1
+ok  00c0fa60 '    return (static_cast<const T*>(a)->*Getter)() == (static_cast<cons -> '    return (static_cast<const T*>(a)->*Getter)() <= (static | fails: 00c0fa60 FAIL step 4
+ok  00c0fa80 '    return (static_cast<const T*>(a)->*Getter)() < (static_cast<const -> '    return (static_cast<const T*>(a)->*Getter)() > (static_ | fails: 00c0fa80 FAIL step 4
+ok  00c0fa80 '    return (static_cast<const T*>(a)->*Getter)() < (static_cast<const -> '    return (static_cast<const T*>(a)->*Getter)() <= (static | fails: 00c0fa80 FAIL step 1
+ok  00c0fa80 '    return (static_cast<const T*>(a)->*Getter)() < (static_cast<const -> '    return (long)(static_cast<const T*>(a)->*Getter)() < (l | fails: 00c0fa80 FAIL step 6
+ok  00c0faa0 'return *static_cast<const V*>(key) == (static_cast<const T*>(item)->* -> 'return *static_cast<const V*>(key) != (static_cast<const T* | fails: 00c0faa0 FAIL step 1
+ok  00c0faa0 'return *static_cast<const V*>(key) == (static_cast<const T*>(item)->* -> 'return *static_cast<const V*>(key) >= (static_cast<const T* | fails: 00c0faa0 FAIL step 3
+ok  00c0fac0 'return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*G -> 'return *static_cast<const V*>(key) <= (static_cast<const T* | fails: 00c0fac0 FAIL step 1
+ok  00c0fac0 'return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*G -> 'return *static_cast<const V*>(key) > (static_cast<const T*> | fails: 00c0fac0 FAIL step 2
+ok  00c0fac0 'return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*G -> 'return (long)*static_cast<const V*>(key) < (long)(static_ca | fails: 00c0fac0 FAIL step 4
+ok  00c0f9d0 'source->GetCount() + m_pImpl->GetCount()' -> 'source->GetCount()' | fails: 00c0f9d0 FAIL step 1
+ok  00c0f9d0 '        Add(item);\n' -> '' | fails: 00c0f9d0 FAIL step 2
+ok  00c0f9d0 '        source->Remove(item);\n        Add(item);' -> '        Add(item);\n        source->Remove(item);\n         | fails: 00c0f9d0 FAIL step 2
+ok  00c0fa40 'FindByKey(this, &key)' -> 'FindByKey(m_pImpl, &key)' | fails: 00c0fa40 FAIL step 3
+ok  00c0fa40 'FindByKey(this, &key)' -> 'FindByKey(this, (const void*)key)' | fails: 00c0fa40 FAIL step 3
+ok  00c0f660 '    return a == b' -> '    return a != b' | fails: 00c0f660 FAIL step 1
+ok  00c0f660 '    return a == b' -> '    return (static_cast<const T*>(a)->*Getter)() == (static | fails: 00c0f660 FAIL step 1
+ok  00c0f680 '    return a < b' -> '    return a > b' | fails: 00c0f680 FAIL step 1
+ok  00c0f680 '    return a < b' -> '    return 0' | fails: 00c0f680 FAIL step 1
+ok  00c0f680 ' != ' -> ' == ' | fails: 00c0f680 FAIL step 1
+ok  00c0f680 '        return (static_cast<const T*>(a)->*Getter)() < (static_cast<c -> '        return (long)(static_cast<const T*>(a)->*Getter)()  | fails: 00c0f680 FAIL step 6
+ok  00c0f6a0 'return *static_cast<const V*>(key) == (static_cast<const T*>(item)->* -> 'return *static_cast<const V*>(key) != (static_cast<const T* | fails: 00c0f6a0 FAIL step 1
+ok  00c0f6a0 'return *static_cast<const V*>(key) == (static_cast<const T*>(item)->* -> 'return *static_cast<const V*>(key) >= (static_cast<const T* | fails: 00c0f6a0 FAIL step 3
+ok  00c0f6c0 'return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*G -> 'return *static_cast<const V*>(key) <= (static_cast<const T* | fails: 00c0f6c0 FAIL step 1
+ok  00c0f6c0 'return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*G -> 'return *static_cast<const V*>(key) > (static_cast<const T*> | fails: 00c0f6c0 FAIL step 2
+ok  00c0f6c0 'return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*G -> 'return (long)*static_cast<const V*>(key) < (long)(static_ca | fails: 00c0f6c0 FAIL step 4
+ok  00c0f5d0 'source->GetCount() + m_pImpl->GetCount()' -> 'source->GetCount()' | fails: 00c0f5d0 FAIL step 1
+ok  00c0f5d0 '        Add(item);\n' -> '' | fails: 00c0f5d0 FAIL step 2
+ok  00c0f5d0 '        source->Remove(item);\n        Add(item);' -> '        Add(item);\n        source->Remove(item);\n         | fails: 00c0f5d0 FAIL step 2
+ok  00c0f640 'FindByKey(this, &key)' -> 'FindByKey(m_pImpl, &key)' | fails: 00c0f640 FAIL step 3
+ok  00c0f640 'FindByKey(this, &key)' -> 'FindByKey(this, (const void*)key)' | fails: 00c0f640 FAIL step 3
+ok  00c0fdf0 '    CBufferedSampleList(long mode) : PKCTRKeyedList<CBufferedSample,  -> '    CBufferedSampleList(long mode) : PKCTRKeyedList<CBuffer | fails: 00c0fdf0 FAIL step 1
+ok  00c0fdf0 '    CBufferedSampleList(long mode) : PKCTRKeyedList<CBufferedSample,  -> '    CBufferedSampleList(long mode) : PKCTRKeyedList<CBuffer | fails: 00c0fdf0 FAIL step 2
+ok  00c0fdf0 '    CBufferedSampleList(long mode) : PKCTRKeyedList<CBufferedSample,  -> '    CBufferedSampleList(long mode) : PKCTRKeyedList<CBuffer | fails: 00c0fdf0 FAIL step 2
+ok  00c0fe40 '    virtual ~CBufferedSampleList() { }' -> '    virtual ~CBufferedSampleList() { m_container.~PKCTRMorp | fails: 00c0fe40 FAIL step 1
+ok  00c0fe40 '    virtual ~CBufferedSampleList() { }' -> '    virtual ~CBufferedSampleList() { operator delete(this); | fails: 00c0fe40 FAIL step 3
+ok  00c0ff80 '    virtual ~CBufferedSampleList() { }' -> '    virtual ~CBufferedSampleList() { operator delete(this); | fails: 00c0ff80 FAIL step 1
+ok  00c0f4d0 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { this->m_pImpl = 0; }' | fails: 00c0f4d0 FAIL step 1
+ok  00c0f4d0 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { operator delete(this); }' | fails: 00c0f4d0 FAIL step 2
+ok  00c0f4d0 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { delete this->m_pImpl; }' | fails: 00c0f4d0 FAIL step 2
+ok  00c0fd10 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { operator delete(this); }' | fails: 00c0fd10 FAIL step 1
+ok  00c0fd10 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { this->m_pImpl = 0; }' | fails: 00c0fd10 FAIL step 2
+ok  00c0fe90 '    CDriverList(long mode) : PKCTRMultiKeyedList<CDriver, CSample*, & -> '    CDriverList(long mode) : PKCTRMultiKeyedList<CDriver, C | fails: 00c0fe90 FAIL step 1
+ok  00c0fe90 '    CDriverList(long mode) : PKCTRMultiKeyedList<CDriver, CSample*, & -> '    CDriverList(long mode) : PKCTRMultiKeyedList<CDriver, C | fails: 00c0fe90 FAIL step 2
+ok  00c0fe90 '    CDriverList(long mode) : PKCTRMultiKeyedList<CDriver, CSample*, & -> '    CDriverList(long mode) : PKCTRMultiKeyedList<CDriver, C | fails: 00c0fe90 FAIL step 2
+ok  00c0f580 '    virtual ~CDriverList() { }' -> '    virtual ~CDriverList() { m_container.~PKCTRMorphable(); | fails: 00c0f580 FAIL step 1
+ok  00c0f580 '    virtual ~CDriverList() { }' -> '    virtual ~CDriverList() { operator delete(this); }' | fails: 00c0f580 FAIL step 3
+ok  00c0fb80 '    virtual ~CDriverList() { }' -> '    virtual ~CDriverList() { operator delete(this); }' | fails: 00c0fb80 FAIL step 1
+ok  00c0f040 '    virtual ~PKCTRMultiKeyedList() { }' -> '    virtual ~PKCTRMultiKeyedList() { this->m_pImpl = 0; }' | fails: 00c0f040 FAIL step 1
+ok  00c0f040 '    virtual ~PKCTRMultiKeyedList() { }' -> '    virtual ~PKCTRMultiKeyedList() { operator delete(this); | fails: 00c0f040 FAIL step 2
+ok  00c0f040 '    virtual ~PKCTRMultiKeyedList() { }' -> '    virtual ~PKCTRMultiKeyedList() { delete this->m_pImpl;  | fails: 00c0f040 FAIL step 2
+ok  00c0fd50 '    virtual ~PKCTRMultiKeyedList() { }' -> '    virtual ~PKCTRMultiKeyedList() { operator delete(this); | fails: 00c0fd50 FAIL step 1
+ok  00c0fd50 '    virtual ~PKCTRMultiKeyedList() { }' -> '    virtual ~PKCTRMultiKeyedList() { this->m_pImpl = 0; }' | fails: 00c0fd50 FAIL step 2
+ok  00c0fee0 '    CDeferredTriggerList(long mode) : PKCTRKeyedList<CDeferredTrigger -> '    CDeferredTriggerList(long mode) : PKCTRKeyedList<CDefer | fails: 00c0fee0 FAIL step 1
+ok  00c0fee0 '    CDeferredTriggerList(long mode) : PKCTRKeyedList<CDeferredTrigger -> '    CDeferredTriggerList(long mode) : PKCTRKeyedList<CDefer | fails: 00c0fee0 FAIL step 2
+ok  00c0fee0 '    CDeferredTriggerList(long mode) : PKCTRKeyedList<CDeferredTrigger -> '    CDeferredTriggerList(long mode) : PKCTRKeyedList<CDefer | fails: 00c0fee0 FAIL step 2
+ok  00c0f780 '    virtual ~CDeferredTriggerList() { }' -> '    virtual ~CDeferredTriggerList() { m_container.~PKCTRMor | fails: 00c0f780 FAIL step 1
+ok  00c0f780 '    virtual ~CDeferredTriggerList() { }' -> '    virtual ~CDeferredTriggerList() { operator delete(this) | fails: 00c0f780 FAIL step 3
+ok  00c0fba0 '    virtual ~CDeferredTriggerList() { }' -> '    virtual ~CDeferredTriggerList() { operator delete(this) | fails: 00c0fba0 FAIL step 1
+ok  00c0f050 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { this->m_pImpl = 0; }' | fails: 00c0f050 FAIL step 1
+ok  00c0f050 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { operator delete(this); }' | fails: 00c0f050 FAIL step 2
+ok  00c0f050 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { delete this->m_pImpl; }' | fails: 00c0f050 FAIL step 2
+ok  00c0fd90 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { operator delete(this); }' | fails: 00c0fd90 FAIL step 1
+ok  00c0fd90 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { this->m_pImpl = 0; }' | fails: 00c0fd90 FAIL step 2
+ok  00c0ff30 '    CDriverGroupList(PKCTRAllocator* allocator) : PKCTRKeyedList<CDri -> '    CDriverGroupList(PKCTRAllocator* allocator) : PKCTRKeye | fails: 00c0ff30 FAIL step 1
+ok  00c0ff30 '    CDriverGroupList(PKCTRAllocator* allocator) : PKCTRKeyedList<CDri -> '    CDriverGroupList(PKCTRAllocator* allocator) : PKCTRKeye | fails: 00c0ff30 FAIL step 2
+ok  00c0ff30 '    CDriverGroupList(PKCTRAllocator* allocator) : PKCTRKeyedList<CDri -> '    CDriverGroupList(PKCTRAllocator* allocator) : PKCTRKeye | fails: 00c0ff30 FAIL step 2
+ok  00c0f980 '    virtual ~CDriverGroupList() { }' -> '    virtual ~CDriverGroupList() { m_container.~PKCTRRedblac | fails: 00c0f980 FAIL step 1
+ok  00c0f980 '    virtual ~CDriverGroupList() { }' -> '    virtual ~CDriverGroupList() { operator delete(this); }' | fails: 00c0f980 FAIL step 3
+ok  00c0fbc0 '    virtual ~CDriverGroupList() { }' -> '    virtual ~CDriverGroupList() { operator delete(this); }' | fails: 00c0fbc0 FAIL step 1
+ok  00c0f060 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { this->m_pImpl = 0; }' | fails: 00c0f060 FAIL step 1
+ok  00c0f060 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { operator delete(this); }' | fails: 00c0f060 FAIL step 2
+ok  00c0f060 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { delete this->m_pImpl; }' | HANGS
+ok  00c0fdd0 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { operator delete(this); }' | fails: 00c0fdd0 FAIL step 1
+ok  00c0fdd0 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { this->m_pImpl = 0; }' | fails: 00c0fdd0 FAIL step 2
+ok  00c0f2b0 'MorphToArray(this)' -> 'MorphToTree(this)' | fails: 00c0f2b0 FAIL step 1
+ok  00c0f2b0 'MorphToArray(this)' -> 'MorphToArray(m_pImpl)' | fails: 00c0f2b0 FAIL step 1
+ok  00c0f2c0 'MorphToTree(this)' -> 'MorphToArray(this)' | fails: 00c0f2c0 FAIL step 1
+ok  00c0f2d0 'Find(this, item)' -> 'FindByKey(this, item)' | fails: 00c0f2d0 FAIL step 1
+ok  00c0f2d0 'Find(this, item)' -> 'Find(m_pImpl, item)' | fails: 00c0f2d0 FAIL step 1
+ok  00c0f310 'Add(this, item)' -> 'Remove(this, item)' | fails: 00c0f310 FAIL step 1
+ok  00c0f310 'Add(this, item)' -> 'Add(item, this)' | fails: 00c0f310 FAIL step 1
+ok  00c0f330 'GetFirst())' -> 'GetLast())' | fails: 00c0f330 FAIL step 1
+ok  00c0f340 'GetLast())' -> 'GetFirst())' | fails: 00c0f340 FAIL step 1
+ok  00c0f350 '(index)' -> '(-index)' | fails: 00c0f350 FAIL step 1
+ok  00c0f360 'Reserve(count)' -> 'Reserve(0)' | fails: 00c0f360 FAIL step 1
+ok  00c0f370 'return m_pImpl->GetCount()' -> 'return m_pImpl->GetCount() + 1' | fails: 00c0f370 FAIL step 1
+ok  00c0ef90 'PKCTRList()\n{\n' -> 'PKCTRList()\n{\n    m_pImpl = 0;\n' | fails: 00c0ef90 FAIL step 1
+121 wrong bodies; 0 not caught
