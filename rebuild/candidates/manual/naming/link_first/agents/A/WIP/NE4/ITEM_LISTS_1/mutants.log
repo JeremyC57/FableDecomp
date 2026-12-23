@@ -1,0 +1,148 @@
+00c09d20 unchanged row: PASSED
+00c0a010 unchanged row: PASSED
+00c09d50 unchanged row: PASSED
+00c0a040 unchanged row: PASSED
+00c09d70 unchanged row: PASSED
+00c0a060 unchanged row: PASSED
+00c09d90 unchanged row: PASSED
+00c0a080 unchanged row: PASSED
+00c09c90 unchanged row: PASSED
+00c09f80 unchanged row: PASSED
+00c09d00 unchanged row: PASSED
+00c09ff0 unchanged row: PASSED
+00c0a6d0 unchanged row: PASSED
+00c10320 unchanged row: PASSED
+00c10400 unchanged row: PASSED
+00c104f0 unchanged row: PASSED
+00c1ee00 unchanged row: PASSED
+00c1ec70 unchanged row: PASSED
+00c1ecf0 unchanged row: PASSED
+00c10150 unchanged row: PASSED
+00c10190 unchanged row: PASSED
+00c10720 unchanged row: PASSED
+00c1f690 unchanged row: PASSED
+00c1f6a0 unchanged row: PASSED
+00c1f770 unchanged row: PASSED
+00c1f780 unchanged row: PASSED
+00c1f830 unchanged row: PASSED
+00c1f840 unchanged row: PASSED
+00c1f8f0 unchanged row: PASSED
+00c1f900 unchanged row: PASSED
+00c1f9b0 unchanged row: PASSED
+00c1f9c0 unchanged row: PASSED
+00c1fa70 unchanged row: PASSED
+00c1fa80 unchanged row: PASSED
+00c1fb50 unchanged row: PASSED
+00c1fb60 unchanged row: PASSED
+00c1fc30 unchanged row: PASSED
+00c1fc40 unchanged row: PASSED
+ok  00c09d20 'x == y' -> 'x != y' | fails: 00c09d20 FAIL step 1
+ok  00c09d20 'x == y' -> 'x <= y' | fails: 00c09d20 FAIL step 2
+ok  00c09d20 '(b)->*Getter)' -> '(a)->*Getter)' | fails: 00c09d20 FAIL step 2
+ok  00c0a010 'x == y' -> 'x != y' | fails: 00c0a010 FAIL step 1
+ok  00c0a010 'x == y' -> 'x <= y' | fails: 00c0a010 FAIL step 2
+ok  00c0a010 '(b)->*Getter)' -> '(a)->*Getter)' | fails: 00c0a010 FAIL step 2
+ok  00c09d50 'x < y' -> 'x > y' | fails: 00c09d50 FAIL step 2
+ok  00c09d50 'x < y' -> 'x <= y' | fails: 00c09d50 FAIL step 1
+ok  00c09d50 'x < y' -> '(long)x < (long)y' | fails: 00c09d50 FAIL step 4
+ok  00c0a040 'x < y' -> 'x > y' | fails: 00c0a040 FAIL step 2
+ok  00c0a040 'x < y' -> 'x <= y' | fails: 00c0a040 FAIL step 1
+ok  00c0a040 'x < y' -> '(long)x < (long)y' | fails: 00c0a040 FAIL step 4
+ok  00c09d70 ' == (' -> ' != (' | fails: 00c09d70 FAIL step 1
+ok  00c09d70 ' == (' -> ' >= (' | fails: 00c09d70 FAIL step 3
+ok  00c0a060 ' == (' -> ' != (' | fails: 00c0a060 FAIL step 1
+ok  00c0a060 ' == (' -> ' >= (' | fails: 00c0a060 FAIL step 3
+ok  00c09d90 ' < (' -> ' <= (' | fails: 00c09d90 FAIL step 1
+ok  00c09d90 ' < (' -> ' > (' | fails: 00c09d90 FAIL step 2
+ok  00c09d90 'return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*G -> 'return (long)*static_cast<const V*>(key) < (long)(static_ca | fails: 00c09d90 FAIL step 4
+ok  00c0a080 ' < (' -> ' <= (' | fails: 00c0a080 FAIL step 1
+ok  00c0a080 ' < (' -> ' > (' | fails: 00c0a080 FAIL step 2
+ok  00c0a080 'return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*G -> 'return (long)*static_cast<const V*>(key) < (long)(static_ca | fails: 00c0a080 FAIL step 4
+ok  00c09c90 'source->GetCount() + m_pImpl->GetCount()' -> 'source->GetCount()' | fails: 00c09c90 FAIL step 1
+ok  00c09c90 '        source->Remove(item);\n        Add(item);' -> '        source->Remove(item);' | fails: 00c09c90 FAIL step 2
+ok  00c09c90 '        Add(item);' -> '        source->Reserve(0); Add(item);' | fails: 00c09c90 FAIL step 1
+ok  00c09c90 'item; item = source->GetFirst()' -> 'item; item = 0' | fails: 00c09c90 FAIL step 2
+ok  00c09f80 'source->GetCount() + m_pImpl->GetCount()' -> 'source->GetCount()' | fails: 00c09f80 FAIL step 1
+ok  00c09f80 '        source->Remove(item);\n        Add(item);' -> '        source->Remove(item);' | fails: 00c09f80 FAIL step 2
+ok  00c09f80 '        Add(item);' -> '        source->Reserve(0); Add(item);' | fails: 00c09f80 FAIL step 1
+ok  00c09f80 'item; item = source->GetFirst()' -> 'item; item = 0' | fails: 00c09f80 FAIL step 2
+ok  00c09d00 'FindByKey(this, &key)' -> 'FindByKey(m_pImpl, &key)' | fails: 00c09d00 FAIL step 3
+ok  00c09d00 'FindByKey(this, &key)' -> 'FindByKey(this, (const void*)key)' | fails: 00c09d00 FAIL step 3
+ok  00c09ff0 'FindByKey(this, &key)' -> 'FindByKey(m_pImpl, &key)' | fails: 00c09ff0 FAIL step 3
+ok  00c09ff0 'FindByKey(this, &key)' -> 'FindByKey(this, (const void*)key)' | fails: 00c09ff0 FAIL step 3
+ok  00c0a6d0 'm_items(1)' -> 'm_items(0)' | fails: 00c0a6d0 FAIL step 1
+ok  00c0a6d0 'm_names(1)' -> 'm_names(2)' | fails: 00c0a6d0 FAIL step 1
+ok  00c0a6d0 '{\n}' -> '{\n    m_names.CItemList::~CItemList();\n}' | fails: 00c0a6d0 FAIL step 3
+ok  00c10320 '        item->Detach(this);\n        delete item;\n    }\n    for' -> '        item->Detach(this);\n    }\n    for' | fails: 00c10320 FAIL step 1
+ok  00c10320 '        delete item;\n    }\n}' -> '    }\n}' | fails: 00c10320 FAIL step 1
+ok  00c10320 'item = m_names.GetFirst(); item; item = m_names.GetFirst()' -> 'item = m_items.GetFirst(); item; item = m_items.GetFirst()' | fails: 00c10320 FAIL step 1
+ok  00c10320 'item->Detach(this);\n        delete item;' -> 'm_names.Remove(item);\n        delete item;' | fails: 00c10320 FAIL step 1
+ok  00c10400 'm_names.ForEach' -> 'm_items.ForEach' | fails: 00c10400 FAIL step 2
+ok  00c10400 '        list.Remove(item);\n' -> '        list.Remove(item); m_names.Remove(item);\n' | fails: 00c10400 FAIL step 3
+ok  00c10400 '        action.Run();\n' -> '' | fails: 00c10400 FAIL step 2
+ok  00c10400 'CItemList list(1)' -> 'CItemList list(0)' | fails: 00c10400 FAIL step 1
+ok  00c10400 'action(this, item)' -> 'action(0, item)' | fails: 00c10400 FAIL step 2
+ok  00c104f0 'CItemList list(1)' -> 'CItemList list(0)' | fails: 00c104f0 FAIL step 4
+ok  00c104f0 'CItemKeyList list(1)' -> 'CItemKeyList list(0)' | fails: 00c104f0 FAIL step 4
+ok  00c104f0 'A visitor(&list, bank)' -> 'A visitor(&list, 0)' | fails: 00c104f0 FAIL step 1
+ok  00c104f0 'B visitor(&list, bank)' -> 'B visitor(&list, 0)' | fails: 00c104f0 FAIL step 1
+ok  00c104f0 '            item->Detach(this);\n            delete item;' -> '            delete item;' | fails: 00c104f0 FAIL step 1
+ok  00c104f0 '            delete item;\n' -> '' | fails: 00c104f0 FAIL step 1
+ok  00c104f0 'm_names.ForEach' -> 'm_items.ForEach' | fails: 00c104f0 FAIL step 1
+ok  00c104f0 'CCollectFreeMatchesB visitor(&list, bank);\n        m_names' -> 'CCollectFreeMatchesB visitor(&list, bank);\n        m_items | fails: 00c104f0 FAIL step 1
+ok  00c1ee00 'm_pDispatcher(dispatcher)' -> 'm_pDispatcher(0)' | fails: 00c1ee00 FAIL step 1
+ok  00c1ee00 'm_pItem(item)' -> 'm_pItem(0)' | fails: 00c1ee00 FAIL step 1
+ok  00c1ee00 'm_pItem(item)' -> 'm_pItem((CItem*)dispatcher)' | fails: 00c1ee00 FAIL step 1
+ok  00c1ec70 '    while (' -> '    if (' | fails: 00c1ec70 FAIL step 1
+ok  00c1ec70 'Remove(row, column)' -> 'Remove(column, row)' | HANGS
+ok  00c1ec70 '        ++count;\n' -> '' | fails: 00c1ec70 FAIL step 1
+ok  00c1ec70 'Find((long)bank' -> 'Find((long)this' | fails: 00c1ec70 FAIL step 1
+ok  00c1ec70 '        GetTable()->Remove(row, column);\n' -> '        if (count < 5) GetTable()->Remove(row, 0);\n' | HANGS
+ok  00c1ecf0 'row < GetTable' -> 'row + 1 < GetTable' | fails: 00c1ecf0 FAIL step 1
+ok  00c1ecf0 'GetColumnCount(row)' -> 'GetColumnCount(0)' | fails: 00c1ecf0 FAIL step 1
+ok  00c1ecf0 'GetAt(row, column)' -> 'GetAt(column, row)' | fails: 00c1ecf0 FAIL step 1
+ok  00c1ecf0 '                return 1' -> '                return 0' | fails: 00c1ecf0 FAIL step 1
+ok  00c1ecf0 '    return 0;\n}' -> '    return 1;\n}' | fails: 00c1ecf0 FAIL step 2
+ok  00c10150 'GetRowCount() == 0' -> 'GetRowCount() != 0' | fails: 00c10150 FAIL step 2
+ok  00c10150 'if (item->ReleaseBank(m_pBank))' -> 'item->ReleaseBank(m_pBank);' | fails: 00c10150 FAIL step 1
+ok  00c10150 'ReleaseBank(m_pBank)' -> 'ReleaseBank(0)' | fails: 00c10150 FAIL step 1
+ok  00c10150 '            m_pList->Add(item);' -> '            ;' | fails: 00c10150 FAIL step 3
+ok  00c10190 'GetRowCount() == 0' -> 'GetRowCount() != 0' | fails: 00c10190 FAIL step 2
+ok  00c10190 'if (item->ReleaseBank(m_pBank))' -> 'item->ReleaseBank(m_pBank);' | fails: 00c10190 FAIL step 1
+ok  00c10190 'ReleaseBank(m_pBank)' -> 'ReleaseBank(0)' | fails: 00c10190 FAIL step 1
+ok  00c10190 '            m_pList->Add(item);' -> '            ;' | fails: 00c10190 FAIL step 3
+ok  00c10720 'm_pList->Add(item)' -> 'm_pList->GetFirst()' | fails: 00c10720 FAIL step 1
+ok  00c10720 'm_pList->Add(item)' -> 'm_pList->Add(item); m_pList->Add(item)' | fails: 00c10720 FAIL step 1
+ok  00c1f690 'return m_hash' -> 'static unsigned long copy; copy = m_hash; return copy' | fails: 00c1f690 FAIL step 1
+ok  00c1f690 'return m_hash' -> 'return *(&m_hash + 1)' | fails: 00c1f690 FAIL step 1
+ok  00c1f6a0 'return m_hash' -> 'static unsigned long copy; copy = m_hash; return copy' | fails: 00c1f6a0 FAIL step 1
+ok  00c1f6a0 'return m_hash' -> 'return *(&m_hash + 1)' | fails: 00c1f6a0 FAIL step 1
+ok  00c1f770 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'static unsigned long copy; copy = reinterpret_cast<const un | fails: 00c1f770 FAIL step 1
+ok  00c1f770 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'return *(&reinterpret_cast<const unsigned long&>(m_key) + 1 | fails: 00c1f770 FAIL step 1
+ok  00c1f780 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'static unsigned long copy; copy = reinterpret_cast<const un | fails: 00c1f780 FAIL step 1
+ok  00c1f780 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'return *(&reinterpret_cast<const unsigned long&>(m_key) + 1 | fails: 00c1f780 FAIL step 1
+ok  00c1f830 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'static unsigned long copy; copy = reinterpret_cast<const un | fails: 00c1f830 FAIL step 1
+ok  00c1f830 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'return *(&reinterpret_cast<const unsigned long&>(m_key) + 1 | fails: 00c1f830 FAIL step 1
+ok  00c1f840 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'static unsigned long copy; copy = reinterpret_cast<const un | fails: 00c1f840 FAIL step 1
+ok  00c1f840 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'return *(&reinterpret_cast<const unsigned long&>(m_key) + 1 | fails: 00c1f840 FAIL step 1
+ok  00c1f8f0 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'static unsigned long copy; copy = reinterpret_cast<const un | fails: 00c1f8f0 FAIL step 1
+ok  00c1f8f0 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'return *(&reinterpret_cast<const unsigned long&>(m_key) + 1 | fails: 00c1f8f0 FAIL step 1
+ok  00c1f900 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'static unsigned long copy; copy = reinterpret_cast<const un | fails: 00c1f900 FAIL step 1
+ok  00c1f900 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'return *(&reinterpret_cast<const unsigned long&>(m_key) + 1 | fails: 00c1f900 FAIL step 1
+ok  00c1f9b0 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'static unsigned long copy; copy = reinterpret_cast<const un | fails: 00c1f9b0 FAIL step 1
+ok  00c1f9b0 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'return *(&reinterpret_cast<const unsigned long&>(m_key) + 1 | fails: 00c1f9b0 FAIL step 1
+ok  00c1f9c0 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'static unsigned long copy; copy = reinterpret_cast<const un | fails: 00c1f9c0 FAIL step 1
+ok  00c1f9c0 'return reinterpret_cast<const unsigned long&>(m_key)' -> 'return *(&reinterpret_cast<const unsigned long&>(m_key) + 1 | fails: 00c1f9c0 FAIL step 1
+ok  00c1fa70 'return m_hash' -> 'static unsigned long copy; copy = m_hash; return copy' | fails: 00c1fa70 FAIL step 1
+ok  00c1fa70 'return m_hash' -> 'return *(&m_hash + 1)' | fails: 00c1fa70 FAIL step 1
+ok  00c1fa80 'return m_hash' -> 'static unsigned long copy; copy = m_hash; return copy' | fails: 00c1fa80 FAIL step 1
+ok  00c1fa80 'return m_hash' -> 'return *(&m_hash + 1)' | fails: 00c1fa80 FAIL step 1
+ok  00c1fb50 'return m_hash' -> 'static unsigned long copy; copy = m_hash; return copy' | fails: 00c1fb50 FAIL step 1
+ok  00c1fb50 'return m_hash' -> 'return *(&m_hash + 1)' | fails: 00c1fb50 FAIL step 1
+ok  00c1fb60 'return m_hash' -> 'static unsigned long copy; copy = m_hash; return copy' | fails: 00c1fb60 FAIL step 1
+ok  00c1fb60 'return m_hash' -> 'return *(&m_hash + 1)' | fails: 00c1fb60 FAIL step 1
+ok  00c1fc30 'return m_hash' -> 'static unsigned long copy; copy = m_hash; return copy' | fails: 00c1fc30 FAIL step 1
+ok  00c1fc30 'return m_hash' -> 'return *(&m_hash + 1)' | fails: 00c1fc30 FAIL step 1
+ok  00c1fc40 'return m_hash' -> 'static unsigned long copy; copy = m_hash; return copy' | fails: 00c1fc40 FAIL step 1
+ok  00c1fc40 'return m_hash' -> 'return *(&m_hash + 1)' | fails: 00c1fc40 FAIL step 1
+109 wrong bodies; 0 not caught

@@ -1,0 +1,126 @@
+## 012b1c98 012b1de0 012b1c00 users 00c09380 00c094a0 00c0a160 00c0a660
+  c0 00c0a220 ?PKCTRList_IsEqual_00c0a220@@YG_NPAX0@Z
+  c1 00c0a240 ?PKCTRList_IsLess_00c0a240@@YGHII@Z
+  c2 00c0a250 (no leaf)
+  c3 00c0a300 (no leaf)
+  c4 00c0a470 ?VecDel@T@@QAEPAXI@Z
+  c16 00c0a1b0 ?TransferAllFrom@CSoundSystemList@@UAEXPAV?$PKCTRList@VCScriptHost@@@@@Z
+  c17 6f727245 (no row)
+  k4 00c0a530 ?ScalarDeletingDestructor_00c0a530@T@@QAEPAXI@Z
+  b4 00c09f10 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  b5 00c09e40 ?MorphToArray_00c09e40@T@@QAEXXZ
+  b7 00c09e60 ?Find_00c09e60@T@@QAE_NPAX@Z
+  b9 00c09ea0 ?Add_00c09ea0@T@@QAEXH@Z
+  b13 00c09ee0 ?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b1c00@@@@UAEPAVCUnprovenListItem_012b1c00@@J@Z
+  user 00c09380 ??1CSoundSystem@@UAE@XZ
+  user 00c094a0 ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+  user 00c0a160 (no leaf)
+  user 00c0a660 (no leaf)
+## 012b2350 012b2488 012b2288 users 00c0ece0 00c0edf0 00c0f580 00c0fe90
+  c0 00c0f660 ?PKCTRList_IsEqual_00c0f660@@YG_NPAX0@Z
+  c1 00c0f680 ?LessBySampleThenAddress@CDriverSampleComparator@@SG_NPBUSKeyed@@0@Z
+  c2 00c0f6a0 ?PKCTRList_IsKeyEqual_00c0f6a0@@YG_NPAUA@@PAUB@@@Z
+  c3 00c0f6c0 ?PKCTRList_IsKeyLess_00c0f6c0@@YGHPAUA@@PAUB@@@Z
+  c4 00c0fb80 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  c16 00c0f5d0 ?TransferAllFrom@CDriverList@@UAEXPAV?$PKCTRList@UCDriver@@@@@Z
+  c17 00c0f640 ?ForwardToMemberVirtual_00c0f640@T@@QAEXH@Z
+  k4 00c0fd50 ?ScalarDeletingDestructor_00c0fd50@T@@QAEPAXI@Z
+  b4 00c0f270 ??_G?$PKCTRList@UCDriver@@@@UAEPAXI@Z
+  b5 00c0f1a0 ?MorphToArray@?$PKCTRList@UCDriver@@@@UAEXXZ
+  b7 00c0f1c0 ?Find@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@PBU2@@Z
+  b9 00c0f200 ?Add@?$PKCTRList@UCDriver@@@@UAEXPAUCDriver@@@Z
+  b13 00c0f240 ?GetItemByIndex@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@J@Z
+  user 00c0ece0 ??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ
+  user 00c0edf0 ??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z
+  user 00c0f580 ??1CVtable_012b2350@@QAE@XZ
+  user 00c0fe90 ??0CVtable_012b2350@@QAE@PAX@Z
+## 012b23a0 012b24d0 012b22c8 users 00c0ece0 00c0edf0 00c0f780 00c0fee0
+  c0 00c0f860 ?PKCTRList_IsEqual_00c0f860@@YG_NPAUT@@0@Z
+  c1 00c0f880 ?PKCTRList_IsLess_00c0f880@@YGHPAUT@@0@Z
+  c2 00c0f8a0 ?PKCTRList_IsKeyEqual_00c0f8a0@@YG_NPAUT@@0@Z
+  c3 00c0f8c0 ?PKCTRList_IsKeyLess_00c0f8c0@@YGHPAUT@@0@Z
+  c4 00c0fba0 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  c16 00c0f7d0 ?TransferAllFrom@CEventList@@UAEXPAV?$PKCTRList@UCQueuedEvent@@@@@Z
+  c17 00c0f840 ?ForwardToMemberVirtual_00c0f840@T@@QAEXH@Z
+  k4 00c0fd90 ?ScalarDeletingDestructor_00c0fd90@T@@QAEPAXI@Z
+  b4 00c0f380 ?VecDel@T@@QAEPAXI@Z
+  b5 00c0f2b0 ?MorphToArray_00c0f2b0@T@@QAEXXZ
+  b7 00c0f2d0 ?Find_00c0f2d0@T@@QAE_NPAX@Z
+  b9 00c0f310 ?Add_00c0f310@T@@QAEXH@Z
+  b13 00c0f350 ?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b22c8@@@@UAEPAVCUnprovenListItem_012b22c8@@J@Z
+  user 00c0ece0 ??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ
+  user 00c0edf0 ??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z
+  user 00c0f780 ??1CVtable_012b23a0@@QAE@XZ
+  user 00c0fee0 ??0CVtable_012b23a0@@QAE@PAX@Z
+## 012b23f0 012b2518 012b2308 users 00c0ece0 00c0edf0 00c0f980 00c0ff30
+  c0 00c0fa60 ?PKCTRList_IsEqual_00c0fa60@@YG_NPAUT@@0@Z
+  c1 00c0fa80 ?PKCTRList_IsLess_00c0fa80@@YGHPAUT@@0@Z
+  c2 00c0faa0 ?PKCTRList_IsKeyEqual_00c0faa0@@YG_NPAUA@@PAUB@@@Z
+  c3 00c0fac0 ?PKCTRList_IsKeyLess_00c0fac0@@YGHPAUA@@PAUB@@@Z
+  c4 00c0fbc0 ?ScalarDeletingDestructor_00c0fbc0@T@@QAEPAXI@Z
+  c16 00c0f9d0 ?TransferAllFrom@CGroupRegistry@@UAEXPAV?$PKCTRList@UCDriverGroup@@@@@Z
+  c17 00c0fa40 ?ForwardToMemberVirtual_00c0fa40@T@@QAEXH@Z
+  k4 00c0fdd0 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  b4 00c0f490 ??_G?$PKCTRList@UCDriverGroup@@@@UAEPAXI@Z
+  b5 00c0f3c0 ?MorphToArray@?$PKCTRList@UCDriverGroup@@@@UAEXXZ
+  b7 00c0f3e0 ?Find@?$PKCTRList@UCDriverGroup@@@@UAEPAUCDriverGroup@@PBU2@@Z
+  b9 00c0f420 ?Add@?$PKCTRList@UCDriverGroup@@@@UAEXPAUCDriverGroup@@@Z
+  b13 00c0f460 ?GetItemByIndex@?$PKCTRList@UCDriverGroup@@@@UAEPAUCDriverGroup@@J@Z
+  user 00c0ece0 ??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ
+  user 00c0edf0 ??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z
+  user 00c0f980 (no leaf)
+  user 00c0ff30 (no leaf)
+## 012b2560 012b2440 012b2248 users 00c0ece0 00c0edf0 00c0fdf0 00c0fe40
+  c0 00c0fc90 ?PKCTRList_IsEqual_00c0fc90@@YG_NPAUT@@0@Z
+  c1 00c0fcb0 ?PKCTRList_IsLess_00c0fcb0@@YGHPAUT@@0@Z
+  c2 00c0fcd0 ?PKCTRList_IsKeyEqual_00c0fcd0@@YG_NPAUA@@PAUB@@@Z
+  c3 00c0fcf0 ?PKCTRList_IsKeyLess_00c0fcf0@@YGHPAUA@@PAUB@@@Z
+  c4 00c0ff80 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  c16 00c0fc00 ?TransferAllFrom@CBufferedSampleList@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z
+  c17 00c0fc70 ?ForwardToMemberVirtual_00c0fc70@T@@QAEXH@Z
+  k4 00c0fd10 ?ScalarDeletingDestructor_00c0fd10@T@@QAEPAXI@Z
+  b4 00c0f160 ??_G?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z
+  b5 00c0f090 ?MorphToArray@?$PKCTRList@UCBufferedSample@@@@UAEXXZ
+  b7 00c0f0b0 ?Find@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@PBU2@@Z
+  b9 00c0f0f0 ?Add@?$PKCTRList@UCBufferedSample@@@@UAEXPAUCBufferedSample@@@Z
+  b13 00c0f130 ?GetItemByIndex@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@J@Z
+  user 00c0ece0 ??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ
+  user 00c0edf0 ??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z
+  user 00c0fdf0 ??0CVtable_012b2560@@QAE@PAX@Z
+  user 00c0fe40 ??1CVtable_012b2560@@QAE@XZ
+## 012b28d8 012b2968 012b2848 users 00c14e40 00c14f90 00c154f0 00c159a0
+  c0 00c155d0 ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  c1 00c155f0 ?Less@CVtable_012b28d8@@UBEHPBUCUnprovenItem_012b28d8@@0@Z
+  c2 00c15620 ?EqualToKey@CVtable_012b28d8@@UBEHABKPBUCUnprovenItem_012b28d8@@@Z
+  c3 00c15640 ?LessThanKey@CVtable_012b28d8@@UBEHABKPBUCUnprovenItem_012b28d8@@@Z
+  c4 00c15660 ?VecDel@T@@QAEPAXI@Z
+  c16 00c15540 ?TransferAllFrom@CEventIndex@@UAEXPAV?$PKCTRList@UCEvent@@@@@Z
+  c17 00c155b0 ?ForwardToMemberVirtual_00c155b0@T@@QAEXH@Z
+  k4 00c158e0 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  b4 00c15270 ?ScalarDeletingDestructor_00c15270@T@@QAEPAXI@Z
+  b5 00c151a0 ?MorphToArray_00c151a0@T@@QAEXXZ
+  b7 00c151c0 ?Find_00c151c0@T@@QAE_NPAX@Z
+  b9 00c15200 ?Add_00c15200@T@@QAEXH@Z
+  b13 00c15240 ?GetItemByIndex@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@J@Z
+  user 00c14e40 ??0PKCDeferredBank@@
+  user 00c14f90 ??1PKCDeferredBank@@UAE@XZ
+  user 00c154f0 (no leaf)
+  user 00c159a0 (no leaf)
+## 012b29b0 012b2920 012b2888 users 00c14e40 00c14f90 00c15900 00c15950
+  c0 00c15710 ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  c1 00c15730 ?PKCTRList_IsLess_00c15730@@YGHII@Z
+  c2 00c15740 (no leaf)
+  c3 00c157f0 (no leaf)
+  c4 00c159f0 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  c16 00c156a0 (no leaf)
+  c17 - (no row)
+  k4 00c158a0 ?ScalarDeletingDestructor_00c158a0@T@@QAEPAXI@Z
+  b4 00c15380 ??_G?$PKCTRList@VCEventScript@@@@UAEPAXI@Z
+  b5 00c152b0 ?MorphToArray@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  b7 00c152d0 ?Find@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@PBV2@@Z
+  b9 00c15310 ?Add@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  b13 00c15350 ?GetItemByIndex@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@J@Z
+  user 00c14e40 ??0PKCDeferredBank@@
+  user 00c14f90 ??1PKCDeferredBank@@UAE@XZ
+  user 00c15900 (no leaf)
+  user 00c15950 (no leaf)

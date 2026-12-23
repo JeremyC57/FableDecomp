@@ -1,0 +1,124 @@
+00c0ef80 ??1?$PKCTRList@UCDriver@@@@UAE@XZ | PKCTRList<CDriver>::~PKCTRList() -- the per-instance list destructor: nothing to release; the base CTypedListB
+00c0ef90 ??1T@@QAE@XZ | Destructor of a polymorphic class with no members to release: MSVC still
+00c0efa0 ??1?$PKCTRList@UCDriverGroup@@@@UAE@XZ | PKCTRList<CDriverGroup>::~PKCTRList() -- nothing to release: the store of the base table 0x012B1AB0 (CTypedLis
+00c0f000 ??1T@@QAE@XZ | Destructor of a polymorphic class with no members to release: MSVC still
+00c0f030 ??1?$PKCTRList@UCBufferedSample@@@@UAE@XZ | PKCTRList<CBufferedSample>::~PKCTRList() -- the per-instance list destructor: nothing to release; the base CTy
+00c0f040 ??1T@@QAE@XZ | Destructor of a polymorphic class with no members to release: MSVC still
+00c0f050 ??1T@@QAE@XZ | Destructor of a polymorphic class with no members to release: MSVC still
+00c0f060 ??1T@@QAE@XZ | Destructor of a polymorphic class with no members to release: MSVC still
+00c0f4d0 ??1T@@QAE@XZ | Destructor of a polymorphic class with no members to release: MSVC still
+00c0f530 ??1?$PKCTRItemAdapter@UCBufferedSample@@@@UAE@XZ | PKCTRItemAdapter<CBufferedSample>::~PKCTRItemAdapter() -- empty destructor: only the base vtable store is left
+00c0f730 ??1?$PKCTRItemAdapter@UCDriver@@@@UAE@XZ | PKCTRItemAdapter<CDriver>::~PKCTRItemAdapter() -- empty destructor: only the base vtable store is left
+00c0f930 ??1?$PKCTRItemAdapter@UCQueuedEvent@@@@UAE@XZ | PKCTRItemAdapter<CQueuedEvent>::~PKCTRItemAdapter() -- empty destructor: only the base vtable store is left
+00c0fb30 ??1?$PKCTRItemAdapter@UCDriverGroup@@@@UAE@XZ | PKCTRItemAdapter<CDriverGroup>::~PKCTRItemAdapter() -- empty destructor: only the base vtable store is left
+00c0f160 ??_G?$PKCTRList@UCBufferedSample@@@@UAEPAXI@Z | PKCTRList<CBufferedSample>::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting dest
+00c0f270 ??_G?$PKCTRList@UCDriver@@@@UAEPAXI@Z | PKCTRList<CDriver>::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor o
+00c0f380 ?VecDel@T@@QAEPAXI@Z | __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00c0f490 ??_G?$PKCTRList@UCDriverGroup@@@@UAEPAXI@Z | PKCTRList<CDriverGroup>::`scalar deleting destructor'(unsigned int) -- runs ~PKCTRList<CDriverGroup> (0x00C0EF
+00c0f4b0 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z | class CLandscapeBackgroundPatch { public:
+00c0f560 ??_G?$PKCTRItemAdapter@UCBufferedSample@@@@UAEPAXI@Z | PKCTRItemAdapter<CBufferedSample>::`scalar deleting destructor'(unsigned int) -- calls the destructor 0x00C0F5
+00c0f760 ??_G?$PKCTRItemAdapter@UCDriver@@@@UAEPAXI@Z | PKCTRItemAdapter<CDriver>::`scalar deleting destructor'(unsigned int) -- calls the destructor 0x00C0F730, then
+00c0f960 ??_G?$PKCTRItemAdapter@UCQueuedEvent@@@@UAEPAXI@Z | PKCTRItemAdapter<CQueuedEvent>::`scalar deleting destructor'(unsigned int) -- calls the destructor 0x00C0F930,
+00c0fb60 ??_G?$PKCTRItemAdapter@UCDriverGroup@@@@UAEPAXI@Z | PKCTRItemAdapter<CDriverGroup>::`scalar deleting destructor'(unsigned int) -- calls the destructor 0x00C0FB30,
+00c0fb80 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z | class CLandscapeBackgroundPatch { public:
+00c0fba0 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z | class CLandscapeBackgroundPatch { public:
+00c0fbc0 ?ScalarDeletingDestructor_00c0fbc0@T@@QAEPAXI@Z | __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00c0fd10 ?ScalarDeletingDestructor_00c0fd10@T@@QAEPAXI@Z | __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00c0fd50 ?ScalarDeletingDestructor_00c0fd50@T@@QAEPAXI@Z | __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00c0fd90 ?ScalarDeletingDestructor_00c0fd90@T@@QAEPAXI@Z | __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00c0fdd0 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z | class CLandscapeBackgroundPatch { public:
+00c0ff80 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z | class CLandscapeBackgroundPatch { public:
+00c0ffa0 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z | class CLandscapeBackgroundPatch { public:
+00c0f0b0 ?Find@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@PBU2@@Z | PKCTRList<CBufferedSample>::Find -- the list forwards to its container implementation (+4): container slot 7 (
+00c0f0d0 ?Remove@?$PKCTRList@UCBufferedSample@@@@UAEXPAUCBufferedSample@@@Z | PKCTRList<CBufferedSample>::Remove -- the list forwards to its container implementation (+4): container slot 6
+00c0f0f0 ?Add@?$PKCTRList@UCBufferedSample@@@@UAEXPAUCBufferedSample@@@Z | PKCTRList<CBufferedSample>::Add -- the list forwards to its container implementation (+4): container slot 5 (+
+00c0f1c0 ?Find@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@PBU2@@Z | PKCTRList<CDriver>::Find -- the list forwards to its container implementation (+4): container slot 7 (+0x1C), 
+00c0f1e0 ?Remove@?$PKCTRList@UCDriver@@@@UAEXPAUCDriver@@@Z | PKCTRList<CDriver>::Remove -- the list forwards to its container implementation (+4): container slot 6 (+0x18)
+00c0f200 ?Add@?$PKCTRList@UCDriver@@@@UAEXPAUCDriver@@@Z | PKCTRList<CDriver>::Add -- the list forwards to its container implementation (+4): container slot 5 (+0x14), t
+00c0f2d0 ?Find_00c0f2d0@T@@QAE_NPAX@Z | Leaf: ?Find_00c0f2d0@T@@QAE_NPAX@Z
+00c0f2f0 ?Remove@?$PKCTRList@UCQueuedEvent@@@@UAEXPAUCQueuedEvent@@@Z | PKCTRList<CQueuedEvent>::Remove(CQueuedEvent* item) -- take the item out of the container implementation (+4, 
+00c0f310 ?Add_00c0f310@T@@QAEXH@Z | Forward to vtable slot 5 of the sub-object pointer at this+0x4, passing
+00c0f3e0 ?Find@?$PKCTRList@UCDriverGroup@@@@UAEPAUCDriverGroup@@PBU2@@Z | PKCTRList<CDriverGroup>::Find -- the list forwards to its container implementation at +4 (container slot 7, th
+00c0f400 ?Remove@?$PKCTRList@UCDriverGroup@@@@UAEXPAUCDriverGroup@@@Z | PKCTRList<CDriverGroup>::Remove -- the list forwards to its container implementation (+4): container slot 6 (+
+00c0f420 ?Add@?$PKCTRList@UCDriverGroup@@@@UAEXPAUCDriverGroup@@@Z | PKCTRList<CDriverGroup>::Add -- the list forwards to its container implementation at +4 (container slot 5, the
+00c0f640 ?ForwardToMemberVirtual_00c0f640@T@@QAEXH@Z | Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
+00c0f840 ?ForwardToMemberVirtual_00c0f840@T@@QAEXH@Z | Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
+00c0fa40 ?ForwardToMemberVirtual_00c0fa40@T@@QAEXH@Z | Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
+00c0fc70 ?ForwardToMemberVirtual_00c0fc70@T@@QAEXH@Z | Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
+00c0f010 ??_GCVtable_012b2238@@UAEPAXI@Z | Leaf: ??_GCVtable_012b2238@@UAEPAXI@Z
+00c0efe0 ?Visit@CVtable_012b2240@@UAEXPAPAX@Z | CVtable_012b2240::Visit(void** key) -- "find the nth key" visitor: when the running count reaches the wanted i
+00c0f440 ?GetFirst@?$PKCTRList@UCDriverGroup@@@@UAEPAUCDriverGroup@@XZ | PKCTRList<CDriverGroup>::GetFirst -- the list forwards to its container implementation at +4 (container slot 1
+00c0f580 ??1CVtable_012b2350@@QAE@XZ | CVtable_012b2350::~CVtable_012b2350() -- EH-framed: own vtable, PKCTRMorphable member at +0x8 destroyed out of
+00c0fe90 ??0CVtable_012b2350@@QAE@PAX@Z | CVtable_012b2350::CVtable_012b2350(void*) -- EH-framed: pointer member at +0x4 aimed at the PKCTRMorphable mem
+00c0f780 ??1CVtable_012b23a0@@QAE@XZ | CVtable_012b23a0::~CVtable_012b23a0() -- EH-framed: own vtable, PKCTRMorphable member at +0x8 destroyed out of
+00c0fee0 ??0CVtable_012b23a0@@QAE@PAX@Z | CVtable_012b23a0::CVtable_012b23a0(void*) -- EH-framed: pointer member at +0x4 aimed at the PKCTRMorphable mem
+00c0f980 - | CVtable_012b23f0::~CVtable_012b23f0() -- EH-framed: own vtable, PKCTRRedblackTree member at +0x8 destroyed out
+00c0ff30 - | CVtable_012b23f0::CVtable_012b23f0(void*) -- EH-framed: pointer member at +0x4 aimed at the CMember_00c194f0 m
+00c0fdf0 ??0CVtable_012b2560@@QAE@PAX@Z | CVtable_012b2560::CVtable_012b2560(void*) -- EH-framed: pointer member at +0x4 aimed at the PKCTRMorphable mem
+00c0fe40 ??1CVtable_012b2560@@QAE@XZ | CVtable_012b2560::~CVtable_012b2560() -- EH-framed: own vtable, PKCTRMorphable member at +0x8 destroyed out of
+00c0ffc0 ??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z | PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) -- scoped lock guard: keep the secti
+00c0ffe0 ??1PKCProtectionInstance@@QAE@XZ | PKCProtectionInstance::~PKCProtectionInstance() -- scoped lock guard teardown: when the section was held longe
+00c0f070 ??0?$PKCTRList@UCBufferedSample@@@@QAE@PAVPKCContainer_00c17b70@@@Z | PKCTRList<CBufferedSample>::PKCTRList(PKCContainer_00c17b70* impl) -- the list front's constructor: the list's
+00c0f180 ??0?$PKCTRList@UCDriver@@@@QAE@PAVPKCContainer_00c17b70@@@Z | PKCTRList<CDriver>::PKCTRList(PKCContainer_00c17b70* impl) -- the list front's constructor: the list's abstrac
+00c0f150 ?GetCount@?$PKCTRList@UCBufferedSample@@@@UAEJXZ | PKCTRList<CBufferedSample>::GetCount() -- the number of items: asks its container implementation (+4) for its 
+00c0f110 ?GetFirst@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ | PKCTRList<CBufferedSample>::GetFirst() -- the list's first item: asks its container implementation (+4) for it
+00c0f130 ?GetItemByIndex@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@J@Z | PKCTRList<CBufferedSample>::GetItemByIndex(long index) -- the item at an index: asks its container implementat
+00c0f120 ?GetLast@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ | PKCTRList<CBufferedSample>::GetLast() -- the list's last item: asks its container implementation (+4) for its 
+00c0f140 ?Reserve@?$PKCTRList@UCBufferedSample@@@@UAEXJ@Z | PKCTRList<CBufferedSample>::Reserve(long count) -- make room for count items: forwards to its container implem
+00c0f260 ?GetCount@?$PKCTRList@UCDriver@@@@UAEJXZ | PKCTRList<CDriver>::GetCount() -- the number of items: asks its container implementation (+4) for its count (c
+00c0f220 ?GetFirst@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@XZ | PKCTRList<CDriver>::GetFirst() -- the list's first item: asks its container implementation (+4) for its first 
+00c0f240 ?GetItemByIndex@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@J@Z | PKCTRList<CDriver>::GetItemByIndex(long index) -- the item at an index: asks its container implementation (+4)
+00c0f230 ?GetLast@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@XZ | PKCTRList<CDriver>::GetLast() -- the list's last item: asks its container implementation (+4) for its last ite
+00c0f250 ?Reserve@?$PKCTRList@UCDriver@@@@UAEXJ@Z | PKCTRList<CDriver>::Reserve(long count) -- make room for count items: forwards to its container implementation
+00c0f370 ?GetCount@?$PKCTRList@VCUnprovenListItem_012b22c8@@@@UAEJXZ | PKCTRList<CUnprovenListItem_012b22c8>::GetCount() -- the number of items: asks its container implementation (+
+00c0f330 ?GetFirst@?$PKCTRList@VCUnprovenListItem_012b22c8@@@@UAEPAVCUnprovenListItem_012b22c8@@XZ | PKCTRList<CUnprovenListItem_012b22c8>::GetFirst() -- the list's first item: asks its container implementation 
+00c0f350 ?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b22c8@@@@UAEPAVCUnprovenListItem_012b22c8@@J@Z | PKCTRList<CUnprovenListItem_012b22c8>::GetItemByIndex(long index) -- the item at an index: asks its container 
+00c0f340 ?GetLast@?$PKCTRList@VCUnprovenListItem_012b22c8@@@@UAEPAVCUnprovenListItem_012b22c8@@XZ | PKCTRList<CUnprovenListItem_012b22c8>::GetLast() -- the list's last item: asks its container implementation (+
+00c0f360 ?Reserve@?$PKCTRList@VCUnprovenListItem_012b22c8@@@@UAEXJ@Z | PKCTRList<CUnprovenListItem_012b22c8>::Reserve(long count) -- make room for count items: forwards to its conta
+00c0f480 ?GetCount@?$PKCTRList@UCDriverGroup@@@@UAEJXZ | PKCTRList<CDriverGroup>::GetCount -- the list forwards to its container implementation at +4 (container slot 1
+00c0f460 ?GetItemByIndex@?$PKCTRList@UCDriverGroup@@@@UAEPAUCDriverGroup@@J@Z | PKCTRList<CDriverGroup>::GetItemByIndex -- the list forwards to its container implementation at +4 (container 
+00c0f450 ?GetLast@?$PKCTRList@UCDriverGroup@@@@UAEPAUCDriverGroup@@XZ | PKCTRList<CDriverGroup>::GetLast -- the list forwards to its container implementation at +4 (container slot 12
+00c0f470 ?Reserve@?$PKCTRList@UCDriverGroup@@@@UAEXJ@Z | PKCTRList<CDriverGroup>::Reserve -- the list forwards to its container implementation at +4 (container slot 4)
+00c0f090 ?MorphToArray@?$PKCTRList@UCBufferedSample@@@@UAEXXZ | PKCTRList<CBufferedSample>::MorphToArray -- the list forwards to its container implementation (+4): container 
+00c0f0a0 ?MorphToTree@?$PKCTRList@UCBufferedSample@@@@UAEXXZ | PKCTRList<CBufferedSample>::MorphToTree -- the list forwards to its container implementation (+4): container s
+00c0f1a0 ?MorphToArray@?$PKCTRList@UCDriver@@@@UAEXXZ | PKCTRList<CDriver>::MorphToArray -- the list forwards to its container implementation (+4): container slot 2 (
+00c0f1b0 ?MorphToTree@?$PKCTRList@UCDriver@@@@UAEXXZ | PKCTRList<CDriver>::MorphToTree -- the list forwards to its container implementation (+4): container slot 3 (+
+00c0f2b0 ?MorphToArray_00c0f2b0@T@@QAEXXZ | Leaf: ?MorphToArray_00c0f2b0@T@@QAEXXZ
+00c0f2c0 ?MorphToTree_00c0f2c0@T@@QAEXXZ | Leaf: ?MorphToTree_00c0f2c0@T@@QAEXXZ
+00c0f3c0 ?MorphToArray@?$PKCTRList@UCDriverGroup@@@@UAEXXZ | PKCTRList<CDriverGroup>::MorphToArray -- the list forwards to its container implementation at +4 (container sl
+00c0f3d0 ?MorphToTree@?$PKCTRList@UCDriverGroup@@@@UAEXXZ | PKCTRList<CDriverGroup>::MorphToTree -- the list forwards to its container implementation at +4 (container slo
+00c0f540 ?Visit@?$PKCTRItemAdapter@UCBufferedSample@@@@UAEXPAX@Z | PKCTRItemAdapter<CBufferedSample>::Visit(void* item) -- the list hands over a reference to its entry; the type
+00c0f660 ?PKCTRList_IsEqual_00c0f660@@YG_NPAX0@Z | Leaf: ?PKCTRList_IsEqual_00c0f660@@YG_NPAX0@Z
+00c0f6a0 ?PKCTRList_IsKeyEqual_00c0f6a0@@YG_NPAUA@@PAUB@@@Z | Leaf: ?PKCTRList_IsKeyEqual_00c0f6a0@@YG_NPAUA@@PAUB@@@Z
+00c0f6c0 ?PKCTRList_IsKeyLess_00c0f6c0@@YGHPAUA@@PAUB@@@Z | Leaf: ?PKCTRList_IsKeyLess_00c0f6c0@@YGHPAUA@@PAUB@@@Z
+00c0f740 ?Visit@?$PKCTRItemAdapter@UCDriver@@@@UAEXPAX@Z | PKCTRItemAdapter<CDriver>::Visit(void* item) -- the list hands over a reference to its entry; the typed visito
+00c0f860 ?PKCTRList_IsEqual_00c0f860@@YG_NPAUT@@0@Z | Leaf: ?PKCTRList_IsEqual_00c0f860@@YG_NPAUT@@0@Z
+00c0f880 ?PKCTRList_IsLess_00c0f880@@YGHPAUT@@0@Z | Leaf: ?PKCTRList_IsLess_00c0f880@@YGHPAUT@@0@Z
+00c0f8a0 ?PKCTRList_IsKeyEqual_00c0f8a0@@YG_NPAUT@@0@Z | Leaf: ?PKCTRList_IsKeyEqual_00c0f8a0@@YG_NPAUT@@0@Z
+00c0f8c0 ?PKCTRList_IsKeyLess_00c0f8c0@@YGHPAUT@@0@Z | Leaf: ?PKCTRList_IsKeyLess_00c0f8c0@@YGHPAUT@@0@Z
+00c0f940 ?Visit@?$PKCTRItemAdapter@UCQueuedEvent@@@@UAEXPAX@Z | PKCTRItemAdapter<CQueuedEvent>::Visit(void* item) -- the list hands over a reference to its entry; the typed v
+00c0fa60 ?PKCTRList_IsEqual_00c0fa60@@YG_NPAUT@@0@Z | Leaf: ?PKCTRList_IsEqual_00c0fa60@@YG_NPAUT@@0@Z
+00c0fa80 ?PKCTRList_IsLess_00c0fa80@@YGHPAUT@@0@Z | Leaf: ?PKCTRList_IsLess_00c0fa80@@YGHPAUT@@0@Z
+00c0faa0 ?PKCTRList_IsKeyEqual_00c0faa0@@YG_NPAUA@@PAUB@@@Z | Leaf: ?PKCTRList_IsKeyEqual_00c0faa0@@YG_NPAUA@@PAUB@@@Z
+00c0fac0 ?PKCTRList_IsKeyLess_00c0fac0@@YGHPAUA@@PAUB@@@Z | Leaf: ?PKCTRList_IsKeyLess_00c0fac0@@YGHPAUA@@PAUB@@@Z
+00c0fb40 ?Visit@?$PKCTRItemAdapter@UCDriverGroup@@@@UAEXPAX@Z | PKCTRItemAdapter<CDriverGroup>::Visit(void* item) -- the list hands over a reference to its entry; the typed v
+00c0fc90 ?PKCTRList_IsEqual_00c0fc90@@YG_NPAUT@@0@Z | Leaf: ?PKCTRList_IsEqual_00c0fc90@@YG_NPAUT@@0@Z
+00c0fcb0 ?PKCTRList_IsLess_00c0fcb0@@YGHPAUT@@0@Z | Leaf: ?PKCTRList_IsLess_00c0fcb0@@YGHPAUT@@0@Z
+00c0fcd0 ?PKCTRList_IsKeyEqual_00c0fcd0@@YG_NPAUA@@PAUB@@@Z | Leaf: ?PKCTRList_IsKeyEqual_00c0fcd0@@YG_NPAUA@@PAUB@@@Z
+00c0fcf0 ?PKCTRList_IsKeyLess_00c0fcf0@@YGHPAUA@@PAUB@@@Z | Leaf: ?PKCTRList_IsKeyLess_00c0fcf0@@YGHPAUA@@PAUB@@@Z
+00c0f4e0 ?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z | Leaf: ?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z
+00c0f6e0 ?ForEach@?$PKCTRList@UCDriver@@@@UAEXPAX@Z | Leaf: ?ForEach@?$PKCTRList@UCDriver@@@@UAEXPAX@Z
+00c0f8e0 ?ForEach@?$PKCTRList@UCQueuedEvent@@@@UAEXPAX@Z | Leaf: ?ForEach@?$PKCTRList@UCQueuedEvent@@@@UAEXPAX@Z
+00c0fae0 ?ForEach@?$PKCTRList@UCDriverGroup@@@@UAEXPAX@Z | Leaf: ?ForEach@?$PKCTRList@UCDriverGroup@@@@UAEXPAX@Z
+00c0f680 ?LessBySampleThenAddress@CDriverSampleComparator@@SG_NPBUSKeyed@@0@Z | Leaf: ?LessBySampleThenAddress@CDriverSampleComparator@@SG_NPBUSKeyed@@0@Z
+00c0f5d0 ?TransferAllFrom@CDriverList@@UAEXPAV?$PKCTRList@UCDriver@@@@@Z | Leaf: ?TransferAllFrom@CDriverList@@UAEXPAV?$PKCTRList@UCDriver@@@@@Z
+00c0f7d0 ?TransferAllFrom@CEventList@@UAEXPAV?$PKCTRList@UCQueuedEvent@@@@@Z | Leaf: ?TransferAllFrom@CEventList@@UAEXPAV?$PKCTRList@UCQueuedEvent@@@@@Z
+00c0f9d0 ?TransferAllFrom@CGroupRegistry@@UAEXPAV?$PKCTRList@UCDriverGroup@@@@@Z | Leaf: ?TransferAllFrom@CGroupRegistry@@UAEXPAV?$PKCTRList@UCDriverGroup@@@@@Z
+00c0fc00 ?TransferAllFrom@CBufferedSampleList@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z | Leaf: ?TransferAllFrom@CBufferedSampleList@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z
+00c10150 ?Visit@CCollectFreeMatchesA@@UAEXPAUCListItem@@@Z | CCollectFreeMatchesA::Visit(CListItem* item) -- visitor callback: when the item matches the visitor's key and 
+00c10190 ?Visit@CCollectFreeMatchesB@@UAEXPAUCListItem@@@Z | CCollectFreeMatchesB::Visit(CListItem* item) -- visitor callback: when the item matches the visitor's key and 
+00c10140 ?FindItem@CItemDispatcher@@QAEPAUCItem@@J@Z | CItemDispatcher::FindItem(long key) -- the id lookup: the dispatcher's own slot 17 FindByKey on the key's stac
+00c10120 ?FindByHash@CNamedSet@@QAEPAVCNamedEntry@@K@Z | CNamedSet::FindByHash(unsigned long hash) -- look an entry up by a precomputed name hash: forwards it by refer
+00c101d0 Find | CNamedSet::Find(const CString& name, long* pCollisions) -- look an entry up by the Jenkins hash of its name; w
+00c100f0 - | struct S { void (__fastcall **vptr)(S*); };
+00c10100 - | #include "rebuild_abi.h"

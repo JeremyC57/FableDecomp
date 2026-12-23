@@ -130,6 +130,8 @@ static int Check()
 }
 '''+MAIN%('00c185b0','00c185b0')
 T['00c185b0']=CT
+PAT={a:'PASS_'+a for a in('00c17ad0','00c18a20')}      # the PassPattern of their catalogue lines
+for a,p in PAT.items(): assert T[a].count('"%s_TEST PASS'%a)==1; T[a]=T[a].replace('%s_TEST PASS'%a,p)
 def main():
     for a,t in T.items(): open(t_(a),'w',newline='').write(t)
 if __name__=='__main__': main()

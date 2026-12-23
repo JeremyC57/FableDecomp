@@ -1636,7 +1636,7 @@ index 68c0d2f0ea..bc7c2ac888 100644
      virtual void v02();
      virtual void v03();
 diff --git a/rebuild/tests/00/c1/CBase_CBase_00c17ad0_test.cpp b/rebuild/tests/00/c1/CBase_CBase_00c17ad0_test.cpp
-index 76ecc014e6..278fbfae30 100644
+index 76ecc014e6..2905507dce 100644
 --- a/rebuild/tests/00/c1/CBase_CBase_00c17ad0_test.cpp
 +++ b/rebuild/tests/00/c1/CBase_CBase_00c17ad0_test.cpp
 @@ -1,2 +1,41 @@
@@ -1681,7 +1681,7 @@ index 76ecc014e6..278fbfae30 100644
 +{
 +    int step = Check();
 +    if (step) { std::printf("00c17ad0_TEST FAIL step %d\n", step); return 1; }
-+    std::printf("00c17ad0_TEST PASS\n");
++    std::printf("PASS_00c17ad0\n");
 +    return 0;
 +}
 diff --git a/rebuild/tests/00/c1/CPixelShaderData_CPixelShaderData_00c17b10_test.cpp b/rebuild/tests/00/c1/CPixelShaderData_CPixelShaderData_00c17b10_test.cpp
@@ -1737,7 +1737,7 @@ index 8ca83c1cfa..8fcae2316f 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/tests/00/c1/CPixelShaderData_scalardeletingdestructor_00c18a20_test.cpp b/rebuild/tests/00/c1/CPixelShaderData_scalardeletingdestructor_00c18a20_test.cpp
-index 69d0b5b789..c2059d96d3 100644
+index 69d0b5b789..e320d02acd 100644
 --- a/rebuild/tests/00/c1/CPixelShaderData_scalardeletingdestructor_00c18a20_test.cpp
 +++ b/rebuild/tests/00/c1/CPixelShaderData_scalardeletingdestructor_00c18a20_test.cpp
 @@ -1,2 +1,45 @@
@@ -1786,7 +1786,7 @@ index 69d0b5b789..c2059d96d3 100644
 +{
 +    int step = Check();
 +    if (step) { std::printf("00c18a20_TEST FAIL step %d\n", step); return 1; }
-+    std::printf("00c18a20_TEST PASS\n");
++    std::printf("PASS_00c18a20\n");
 +    return 0;
 +}
 diff --git a/rebuild/tests/00/c1/CVtable012b2db0_ScalarDeletingDestructor_00c17af0_test.cpp b/rebuild/tests/00/c1/CVtable012b2db0_ScalarDeletingDestructor_00c17af0_test.cpp
