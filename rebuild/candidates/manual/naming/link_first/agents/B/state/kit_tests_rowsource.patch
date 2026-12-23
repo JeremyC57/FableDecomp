@@ -1,0 +1,10 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/coordinator/kit_tests.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/coordinator/kit_tests.py
+@@ -41,6 +41,7 @@
+     b=PS[PS.index("Address = '%s'"%a):]; b=b[:b.index('    }')]; g=lambda n:(re.search(r"\b%s = '([^']*)'"%n,b) or [0,''])[1]
+     s=T/'rebuild/src/compiled'/g('Source'); o=T/'w'/(a+'.obj'); fl=[x for x in g('CompilerFlags').split() if x not in('/O2','/Oy','/W3')]
+     r=subprocess.run(['timeout','200','nice','-n','10','python3','-I',LT+'c32x/fx/cc.py',str(s),str(o),'-I'+str(T/'rebuild/include')]+fl,capture_output=True,text=True)
++    (T/'w'/(a+'.cpp')).write_text(V.vc71(Path(s).read_text(encoding='utf-8')),encoding='utf-8')   # as verify_and_land.parity_of leaves it: 95 landed tests include "<address>.cpp" (account B, 2026-12-23)
+     if not o.exists(): print(a,'ROW_COMPILE_FAIL',(r.stdout+r.stderr)[-300:]); bad+=1; continue
+     t=open(f('tests',g('TestSource'))).read()
+     res=V.behaviour_of(t,a,g('PassPattern'),T/'w',e,o); print(a,res,flush=True); bad+=res!='PASS'

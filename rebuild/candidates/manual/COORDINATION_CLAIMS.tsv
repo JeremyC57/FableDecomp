@@ -3579,3 +3579,14 @@ date	account	item	kind	status	note
 2026-12-23	B	009b3a10,009e72c0,009e7c70	naming	claimed	plan O2_12 of the original lists
 2026-12-23	C	00987cf0,00b88bc0	naming	claimed	C_COMP_1: two more rows of the class tables (shader base name, texture callee)
 2026-12-23	C	rebuild/include/engine/CTextureManager.h	naming	claimed	C_COMP_1: two shared headers, one add-only opt-in each for 00b2b820
+2026-12-23	B	rebuild/include/engine/NEntityEvents_CEventHitBase.h	naming	claimed	B_HEROABILITY_1: add-only opt-in (GetLifeTime 0x00810E50, IsFlourish)
+2026-12-23	B	00abd150,00abec70,00aaa0c0,00ac2920,00ac2970,00aa6a60	naming	claimed	B_CHUNKTABLES_1: homes in the chunk classes' tables
+2026-12-23	B	00ac92c0,00acdb80,00ac8ae0,00af2010,00b2d330,00cbf9cf,00a910e0,00a33510,00ae37d0,00ae3920,00ae8490,00af7c80,00af7ca0,00a82000	naming	claimed	plans K3_6, K3_HOT, K3_8, K3_5, K3_3B, K3_10 of the original lists
+2026-12-23	B	00af5770	naming	claimed	plan K3_3B of the original lists
+2026-12-23	B	005c04bf,005c0e41,005c12a1,005c1390,005c19a3,005c20d8,005c2a5c,005c0c24,005c1ecc,005bedcb	naming	claimed	kit K_PERITEM: ReleaseData of the inventory item pointer and its callers
+2026-12-23	B	rebuild/include/engine/C3DMeshFileVerticesChunk.h	naming	claimed	B_CHUNKTABLES_2: add-only opt-in
+2026-12-23	B	rebuild/include/engine/C3DMeshFileXUVTangentChunk.h	naming	claimed	B_CHUNKTABLES_2: add-only opt-in
+2026-12-23	B	00af4e10	naming	claimed	plan K3_3A (B_ATEXIT_1): constructor of the particle system
+2026-12-23	B	rebuild/include/fable_threaded_file.h	naming	claimed	plan K5: add-only opt-in
+2026-12-23	B	rebuild/include/engine/CCreatureAction_WhisperJumpIntoSky.h	naming	claimed	plan K5: add-only opt-in
+2026-12-23	B	rebuild/include/engine/CInputEvent.h	naming	claimed	plan K5: add-only opt-in
