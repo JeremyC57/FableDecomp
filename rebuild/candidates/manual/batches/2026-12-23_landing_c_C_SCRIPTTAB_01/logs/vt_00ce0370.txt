@@ -1,0 +1,8 @@
+00ce0370.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00ce0370.obj ??_7CInvisibleBarrier@CPersonalScript_GlobalThingsScript@NScript@@6B@ retail 012c34c0 slots 7 OK notes 0
+  BOUND 012c34c0 from the landed bindings; stored by the instruction at 00ce02b4
+  0 OK 00ce0370 ??_ECInvisibleBarrier@CPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c34dc starts here, stored by the instruction at 00ce03c4
+GATE2 OK

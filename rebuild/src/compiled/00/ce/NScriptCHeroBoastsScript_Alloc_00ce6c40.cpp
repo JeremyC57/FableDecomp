@@ -7,6 +7,7 @@
 //   (CLevelScriptBase<T>(data, game): Game +0x40, MasterScriptData +0x44, then the script vtable).
 // Model: engine/CLevelScriptBase.h; layout = Ego_r.pdb - 0x14 (the retail script base is 0x14 smaller), the members this
 //   body does not touch are one pad block.
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CLevelScriptBase.h"
 #include "fable_string.h"
@@ -15,10 +16,12 @@ class CQ_SunnyvaleMasterData;
 class CHeroBoastsScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
     CHeroBoastsScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
-    virtual ~CHeroBoastsScript();    // ??1CHeroBoastsScript@NScript@@UAE@XZ
     static CScriptBase* __fastcall Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     CCharString CurrentQuest;                        // +0x48 (Ego_r.pdb +0x5c; default ctor 0x0099E4B0)
     unsigned char _members4c[0x50 - 0x4c];    // +0x4c (the script's own members; retail sizeof 0x50)
+public:
+    virtual void RegisterMain();
+    virtual void Main();
 };
 CScriptBase* __fastcall CHeroBoastsScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
 {

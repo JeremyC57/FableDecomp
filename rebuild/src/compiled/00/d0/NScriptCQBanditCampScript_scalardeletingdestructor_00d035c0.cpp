@@ -24,6 +24,9 @@ public:
     CQ_BanditCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     virtual void RegisterMain();
     virtual void Main();
+public:
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CQ_BanditCampScript::CQ_BanditCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

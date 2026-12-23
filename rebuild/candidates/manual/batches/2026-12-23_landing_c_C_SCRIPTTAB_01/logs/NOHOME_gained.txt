@@ -1,0 +1,7 @@
+00ce1a00	??_GCHeroBoastsScript@NScript@@UAEPAXI@Z	booked addr EQ (00ce6c80, reached)
+00ce6c40	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	listed: unbooked, unreached
+00ce6c40	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	listed: unbooked, unreached
+00ce6c40	??_GCHeroBoastsScript@NScript@@UAEPAXI@Z	booked addr EQ (00ce6c80, reached)
+00d03580	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	listed: unbooked, unreached
+00d03580	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	listed: unbooked, unreached
+00d03580	??_GCQ_BanditCampScript@NScript@@UAEPAXI@Z	booked addr EQ (00d035c0, reached)

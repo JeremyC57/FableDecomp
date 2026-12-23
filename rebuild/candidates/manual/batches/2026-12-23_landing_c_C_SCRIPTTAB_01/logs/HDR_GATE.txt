@@ -1,0 +1,16 @@
+NOTE	rebuild/src/compiled/00/cd/NScriptCGlobalTeleportToHeroGuildScript_CGlobalTeleportToHeroGuildScript_00cdd5b0.cpp: 1 declarations added to the local model of CGlobal_TeleportToHeroGuildScript, which has a shared header
+NOTE	rebuild/src/compiled/00/cd/NScriptCGlobalTeleportToHeroGuildScript_scalardeletingdestructor_00cddba0.cpp: 1 declarations added to the local model of CGlobal_TeleportToHeroGuildScript, which has a shared header
+NOTE	rebuild/src/compiled/00/ce/NScriptCGameflowAssistanceScript_CGameflowAssistanceScript_00cef9d0.cpp: 2 declarations added to the local model of CGameflowAssistanceScript, which has a shared header
+NOTE	rebuild/src/compiled/00/cf/NScriptCGameflowAssistanceScript_scalardeletingdestructor_00cf0680.cpp: 2 declarations added to the local model of CGameflowAssistanceScript, which has a shared header
+NOTE	rebuild/src/compiled/00/cf/NScriptCQArenaHoldingScriptScript_CQArenaHoldingScriptScript_00cf06a0.cpp: 1 declarations added to the local model of CQ_ArenaHoldingScriptScript, which has a shared header
+NOTE	rebuild/src/compiled/00/cf/NScriptCQArenaHoldingScriptScript_scalardeletingdestructor_00cf88a0.cpp: 1 declarations added to the local model of CQ_ArenaHoldingScriptScript, which has a shared header
+NOTE	rebuild/src/compiled/00/cf/NScriptCQAmbushTradersScript_CQAmbushTradersScript_00cf9350.cpp: 5 declarations added to the local model of CQ_AmbushTradersScript, which has a shared header
+NOTE	rebuild/src/compiled/00/cf/NScriptCQAmbushTradersScript_scalardeletingdestructor_00cfa320.cpp: 5 declarations added to the local model of CQ_AmbushTradersScript, which has a shared header
+NOTE	rebuild/src/compiled/00/cf/NScriptCQAmbushTradersScript_CQAmbushTradersScript_00cfa340.cpp: 5 declarations added to the local model of CQ_AmbushTradersScript, which has a shared header
+NOTE	rebuild/src/compiled/00/cf/NScriptCQArenaScript_CQArenaScript_00cfa660.cpp: 4 declarations added to the local model of CQ_ArenaScript, which has a shared header
+NOTE	rebuild/src/compiled/00/cf/NScriptCQArenaScript_CQArenaScript_00cfac40.cpp: 4 declarations added to the local model of CQ_ArenaScript, which has a shared header
+NOTE	rebuild/src/compiled/00/d0/NScriptCQAwakeningTheOracleScript_CQAwakeningTheOracleScript_00d005e0.cpp: 4 declarations added to the local model of CQ_AwakeningTheOracleScript, which has a shared header
+NOTE	rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_CQBanditCampScript_00d006a0.cpp: 2 declarations added to the local model of CQ_BanditCampScript, which has a shared header
+NOTE	rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_Alloc_00d03580.cpp: 3 declarations added to the local model of CQ_BanditCampScript, which has a shared header
+NOTE	rebuild/src/compiled/00/d0/NScriptCQBanditCampScript_scalardeletingdestructor_00d035c0.cpp: 2 declarations added to the local model of CQ_BanditCampScript, which has a shared header
+NOTE	rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScript_CQBanditCampBossBattleScript_00d035e0.cpp: 1 declarations added to the local model of CQ_BanditCampBossBattleScript, which has a shared header

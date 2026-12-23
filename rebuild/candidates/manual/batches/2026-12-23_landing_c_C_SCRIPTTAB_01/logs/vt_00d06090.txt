@@ -1,0 +1,7 @@
+00d06090.obj ??_7CAssassin3@CQ_BanditCampBossBattleScript@NScript@@6B@ retail 012c8d84 slots 7 OK notes 0
+  BOUND 012c8d84 from the landed bindings; stored by the instruction at 00d06014
+  0 OK 00d06090 ??_ECAssassin3@CQ_BanditCampBossBattleScript@NScript@@UAEPAXI@Z ??_G by name
+00d06090.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

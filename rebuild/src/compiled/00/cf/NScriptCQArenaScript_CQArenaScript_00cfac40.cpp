@@ -139,6 +139,11 @@ class CQ_ArenaScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> { public:
     bool         PauseCrowdChecker;                         // +0x114
     bool         WhisperNeededForCutscene;                  // +0x115
     long         StopTimeIndex;                             // +0x118
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CQ_ArenaScript::CQ_ArenaScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00CFA660
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

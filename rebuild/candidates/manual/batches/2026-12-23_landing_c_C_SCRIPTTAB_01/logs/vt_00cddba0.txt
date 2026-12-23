@@ -1,0 +1,9 @@
+00cddba0.obj ??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ retail 012c2eec slots 5 OK notes 0
+  BOUND 012c2eec from the landed bindings; stored by the instruction at 00cdd173
+  0 OK 00cdd250 ??_E?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012c2f00 starts here, stored by the instruction at 00cdd1a3
+00cddba0.obj ??_7CGlobal_TeleportToHeroGuildScript@NScript@@6B@ retail 012c2fb8 slots 5 OK notes 0
+  BOUND 012c2fb8 from the landed bindings; stored by the instruction at 00cdd5c6, 00cddb85
+  0 OK 00cddba0 ??_ECGlobal_TeleportToHeroGuildScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c2fcc starts here, stored by the instruction at 00cdd631
+GATE2 OK
