@@ -15,6 +15,9 @@
 //   shared engine/CDefClassBase_GetSubDef.h (the COMDAT this object emits equals retail 0x00669580, 182 / 182 B).
 // The constructor's `thing` parameter is dead after CTCBase(thing) in retail (its frame slot holds the string temporaries):
 //   everything after goes through pcreature = the parent thing (ebx, 0x0079D3DF).
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_BASE_OBJECT
@@ -42,6 +45,7 @@
 #define FABLE_RETAIL_CRIGHTHANDEDSET
 #define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
 #define FABLE_RETAIL_CTCBULLETTIME
+#define FABLE_RETAIL_CTCBULLETTIME_DTOR_DECL
 #define FABLE_RETAIL_CTCBULLETTIME_ONREMOVE   // P4A_R11B4H: slot 2 names the class's own OnRemove override (0x0079D7D0), as retail
 #define FABLE_RETAIL_CTCBULLETTIME_MEMBERS
 #define FABLE_RETAIL_CTCBULLETTIME_PLAYEFFECT

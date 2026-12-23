@@ -1,0 +1,13 @@
+old_symbol	target
+?CGuiControlTreePane_SortTreeRecursively@@YIXPAUTree@@@Z	00450855
+?LinkedList_Initialize@@YIPAPAXPAPAXPAX1@Z	00450d90
+?COpinionDeedEffectsDef_scalar_deleting_destructor@@YIPAXPAVCOpinionDeedEffectsDef@@HI@Z	00456da4
+?Dest_val@@YIXPAD@Z	00456dc0
+??$_M_insert_dispatch@U?$_List_iterator@VCOpinionTransientOffset@@@std@@@?$list@VCOpinionTransientOffset@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@@1@00ABU__false_type@1@@Z	00471c40
+?Alloc@@YGPAVCScriptDataBase@@J@Z	00471c79
+??0CNearestBuildingWithProperty@@QAE@ABV0@@Z	00471c9a
+??$Transfer@V?$list@VCOpinionTransientOffset@@@std@@@CPersistContext@@QAEXAAV?$list@VCOpinionTransientOffset@@@std@@@Z	004792cf
+?CPersistTraits_OpinionList_TransferBinaryOut_0047931e@@YIXPAX0PAUOpinionStream@@PAUOpinionList@@@Z	0047931e
+?CalcStringLength@List@@QAEHXZ	00479359
+?TransferBinaryIn@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@@std@@@@QBEXPAUCMemoryDataInputStreamReader@@PAV?$list@VCOpinionTransientOffset@@@std@@@Z	00479369
+?push_back@?$list@VCOpinionTransientOffset@@@std@@QAEXABVCOpinionTransientOffset@@@Z	00479449

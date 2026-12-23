@@ -1,0 +1,27 @@
+# leaf ??_GCEngineInternalAttachedPrimitive@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+EQ	EQ	004664e0	b	pickany	31	31	n	n	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEnginePersistentPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEngineInternalPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??0CEnginePrimitiveAttachmentInfo@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1CEnginePrimitiveAttachmentInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CIVCountedPointeeBase@@QAE@ABV0@@Z
+EQ	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CEnginePersistentPrimitiveBase@@QAE@ABV0@@Z
+EQ	EQ	00b8ffe0	b,c	pickany	31	31	n	n	??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NEQ	NEQ	0041c500	c	pickany	81	114	n	n	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	215	-	n	n	??0CEngineInternalPrimitiveBase@@QAE@ABV0@@Z
+EQ	EQ	00b90000	b,c	pickany	31	31	n	n	??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z
+EQ	EQ	0043f450	b	pickany	28	28	n	n	??0CEnginePrimitiveHandle@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	226	-	n	n	??0CEngineInternalAttachedPrimitive@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	42	-	n	n	?EmitCEngineInternalAttachedPrimitiveDeletingDestructor@?A0x289fb1e7@@YAXPBVCEngineInternalAttachedPrimitive@@@Z

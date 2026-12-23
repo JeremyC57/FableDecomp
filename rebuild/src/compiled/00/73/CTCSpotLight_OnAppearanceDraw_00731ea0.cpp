@@ -17,6 +17,8 @@
 //   the GetPos call; the owner's position is held by reference and copied into the argument temporary, the owner re-read through a
 //   reference after the call for the 64-bit unique id; the primitive is a named local passed to SetPrimitiveGraphics.
 // Flags: none
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE

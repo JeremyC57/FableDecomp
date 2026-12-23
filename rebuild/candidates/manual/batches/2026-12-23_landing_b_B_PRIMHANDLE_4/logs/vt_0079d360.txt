@@ -1,0 +1,14 @@
+0079d360.obj ??_7?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@6B@ retail 0125a26c slots 1 OK notes 1
+  0 OK 006548a5 ??_E?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0079d360.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+0079d360.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0079d360.obj ??_7CTCBulletTime@@6B@ retail 0126c49c slots 28 BAD notes 0
+  0 OK 0079dc90 ??_ECTCBulletTime@@UAEPAXI@Z ??_G bytes EQ (30)
+  8 BAD 0079dc80 ?HasFrameUpdate@CTCBase@@UBE_NXZ want ?HasFrameUpdate@CTCBulletTime@@UBE_NXZ
+  9 BAD 0079c880 ?FrameUpdate@CTCBase@@UAEXXZ want ?FrameUpdate@CTCBulletTime@@UAEXXZ
+  14 BAD 0079d7c0 ?OnKill@CTCBase@@UAEXXZ want ?OnKill@CTCBulletTime@@UAEXXZ
+  21 BAD 0079dc50 __purecall want ?GetInterfaceType@CTCBulletTime@@UBE?AW4ETCInterfaceType@@XZ
+  22 BAD 0079dc60 __purecall want ?GetClassTypeName@CTCBulletTime@@UBE?AVCCharString@@XZ
+GATE2 BAD

@@ -1,0 +1,37 @@
+addr       parity           behav  name
+00641ae0   RELOCATION_MATCH PASS   DrawFlare
+0077ba40   RELOCATION_MATCH PASS   OnAppearanceDraw
+0079d360   RELOCATION_MATCH PASS   CTCBulletTime
+0121f590   WARN RELOC_NAME: _$E2 -> 01229fc0 labelled '`dynamic atexit destructor for 'hit_pos'''
+0121f590   RELOCATION_MATCH PASS   $E1
+0122a010   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'hit_dir''
+
+WINS: 5
+  00641ae0 RELOCATION_MATCH CTCLight::?DrawFlare@CTCLight@@IAEXJABVC3DVector@@AAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@4@@Z
+  0077ba40 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceStaticMesh::?OnAppearanceDraw@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
+  0079d360 RELOCATION_MATCH CTCBulletTime::??0CTCBulletTime@@QAE@AAVCThing@@@Z
+  0121f590 RELOCATION_MATCH _global::_$E1
+  0122a010 RELOCATION_MATCH _global::_$E2
+addr       parity           behav  name
+00731ea0   RELOCATION_MATCH PASS   OnAppearanceDraw
+0077bec0   RELOCATION_MATCH PASS   OnAppearanceDraw
+007a6760   RELOCATION_MATCH PASS   OnAppearanceDraw
+0121f5c0   WARN RELOC_NAME: _$E2 -> 0122a010 labelled '`dynamic atexit destructor for 'hit_dir'''
+0121f5c0   RELOCATION_MATCH PASS   $E1
+
+WINS: 4
+  00731ea0 RELOCATION_MATCH CTCSpotLight::?OnAppearanceDraw@CTCSpotLight@@UAE_NAAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@3@@Z
+  0077bec0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::?OnAppearanceDraw@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
+  007a6760 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::?OnAppearanceDraw@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
+  0121f5c0 RELOCATION_MATCH _global::_$E1
+addr       parity           behav  name
+0077b350   RELOCATION_MATCH PASS   OnAppearanceDraw
+0077c4d0   RELOCATION_MATCH PASS   OnAppearanceDraw
+00b3acd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01229fc0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'hit_pos''
+
+WINS: 4
+  0077b350 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh::?OnAppearanceDraw@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
+  0077c4d0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceSprite::?OnAppearanceDraw@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
+  00b3acd0 RELOCATION_MATCH CEngineInternalAttachedPrimitive::??_GCEngineInternalAttachedPrimitive@@UAEPAXI@Z
+  01229fc0 RELOCATION_MATCH _global::_$E2

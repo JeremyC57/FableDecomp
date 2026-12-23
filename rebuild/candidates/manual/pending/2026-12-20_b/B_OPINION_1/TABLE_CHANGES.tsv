@@ -1,0 +1,24 @@
+action	symbol	target	witness	note
+delete	??0?$list@VCOpinionTransientOffset@@@@QAE@ABU?$allocator@VCOpinionTransientOffset@@@@@Z	00450d90	00456d69	respell_batch B_OPINION_1: every binder of this spelling is respelt (00456d69)
+delete	??0?$list@VCOpinionTransientOffset@@@std@@QAE@ABV?$allocator@VCOpinionTransientOffset@@@1@@Z	00450d90	004792cf	respell_batch B_OPINION_1: every binder of this spelling is respelt (004792cf)
+delete	??0SubObj@@QAE@J@Z	00471c9a	00471c79	respell_batch B_OPINION_1: every binder of this spelling is respelt (00471c79)
+delete	??1?$list@VCOpinionTransientOffset@@@std@@QAE@XZ	00450dab	004792cf	respell_batch B_OPINION_1: every binder of this spelling is respelt (004792cf)
+delete	?TransferBinaryIn@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@@std@@@@QBEXAAVCMemoryDataInputStream@@AAV?$list@VCOpinionTransientOffset@@@std@@@Z	00479369	004792cf	respell_batch B_OPINION_1: every binder of this spelling is respelt (004792cf)
+delete	?TransferBinaryOut@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@@std@@@@QBEXAAVCDataOutputStream@@ABV?$list@VCOpinionTransientOffset@@@std@@@Z	0047931e	004792cf	respell_batch B_OPINION_1: every binder of this spelling is respelt (004792cf)
+delete	?_M_create_node@?$list@VCOpinionTransientOffset@@@std@@QAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z	00471c79	00471c40	respell_batch B_OPINION_1: every binder of this spelling is respelt (00471c40,00479449)
+delete	?clear@?$list@VCOpinionTransientOffset@@@std@@QAEXXZ	00450855	00479369	respell_batch B_OPINION_1: every binder of this spelling is respelt (00479369)
+delete	?push_back@?$list@VCOpinionTransientOffset@@@std@@QAEXABVCOpinionTransientOffset@@@Z	00479449	00479369	respell_batch B_OPINION_1: every binder of this spelling is respelt (00479369,00479449)
+delete	@COpinionDeedEffectsDef_dtor@4	00456dc0	00456da4	respell_batch B_OPINION_1: every binder of this spelling is respelt (00456da4)
+delete	@OpinionList_Size_0047931e@4	00479359	0047931e	respell_batch B_OPINION_1: every binder of this spelling is respelt (0047931e)
+delete	@sub_A@4	00414ea0	00456dc0	respell_batch B_OPINION_1: every binder of this spelling is respelt (00456dc0)
+delete	@sub_B@4	00453483	00456dc0	respell_batch B_OPINION_1: every binder of this spelling is respelt (00456dc0)
+delete	@sub_C@4	00450dab	00456dc0	respell_batch B_OPINION_1: every binder of this spelling is respelt (00456dc0)
+add	??0?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE@ABV?$allocator@VCOpinionTransientOffset@@@1@@Z	00450d90	00450d90	respell_batch B_OPINION_1: the PDB spelling, bound by 00450d90
+add	??_GCOpinionDeedEffectsDef@@UAEPAXI@Z	00456da4	00456da4	respell_batch B_OPINION_1: the PDB spelling, bound by 00456da4
+add	??1COpinionDeedEffectsDef@@UAE@XZ	00456dc0	00456da4	respell_batch B_OPINION_1: the PDB spelling, bound by 00456da4
+add	??$_M_insert_dispatch@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@1@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@1@1ABU__false_type@1@@Z	00471c40	00471c40	respell_batch B_OPINION_1: the PDB spelling, bound by 00471c40
+add	?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@IAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z	00471c79	00471c40	respell_batch B_OPINION_1: the PDB spelling, bound by 00471c40
+add	??0COpinionTransientOffset@@QAE@ABV0@@Z	00471c9a	00471c79	respell_batch B_OPINION_1: the PDB spelling, bound by 00471c79
+add	?TransferBinaryOut@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z	0047931e	004792cf	respell_batch B_OPINION_1: the PDB spelling, bound by 004792cf
+add	?TransferBinaryIn@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z	00479369	004792cf	respell_batch B_OPINION_1: the PDB spelling, bound by 004792cf
+add	?size@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QBEIXZ	00479359	0047931e	respell_batch B_OPINION_1: the PDB spelling, bound by 0047931e

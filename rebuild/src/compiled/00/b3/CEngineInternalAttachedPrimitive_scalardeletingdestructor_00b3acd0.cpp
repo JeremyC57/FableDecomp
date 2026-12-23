@@ -7,6 +7,7 @@
 //   Was ?CEngineInternalAttachedPrimitive_scalar_deleting_destructor@@YIPAXPAVCEngineInternalAttachedPrimitive@@HI@Z on a row-local model; now the member VC7.1 emits for the shared
 //   header class (engine/CEngineInternalAttachedPrimitive.h under the existing opt-in(s) FABLE_RETAIL_DEF_CLASS_BASE+FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE+FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED+FABLE_RETAIL_CENGINEPRIMITIVEHANDLE+FABLE_RETAIL_CIVCOUNTEDPOINTER+FABLE_RETAIL_CENGINEINTERNALATTACHEDPRIMITIVE_TRANSFORMS+FABLE_RETAIL_CMATRIX3X4_SETMULTIPLY+FABLE_RETAIL_CMATRIX3X4_SETMULTIPLY_PREMULTIPLY, defined row-side (R522-1); no header edit).
 // Copies (GEN5, 2026-12-22): the opt-in FABLE_RETAIL_PARTICLE_GROUP_DESTRUCTOR_PASS29 makes the base destructors inline, as retail's deleting destructors of CEnginePersistentPrimitiveBase / CEngineInternalPrimitiveBase prove; the pick-any copies this unit emits now equal their homes.
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE

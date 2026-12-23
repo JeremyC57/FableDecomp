@@ -15,6 +15,8 @@
 //   retail's two strength-reduced counters; the mesh effect is assigned through CIVCountedPointer's inline operator= whose release loads the
 //   count before copying the pointer into ecx (FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_MEMBER + CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES).
 // Flags: none
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE

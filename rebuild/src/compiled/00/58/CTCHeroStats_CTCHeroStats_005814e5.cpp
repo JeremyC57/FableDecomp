@@ -21,47 +21,22 @@
 //   STLport vector dtors), all `__forceinline` (the size TU otherwise calls them out of line), and the two out-of-line
 //   container destructors; ~CTCBase is a tail jump.
 // B_SH_SORT_SKELMORPH (2026-12-22): OutstandingCrimes is std::map<CCharString, MirroredCriminalStatus>, so the call binds ~_Rb_tree 0x00580A64 by its name; CCharString is the shared one. Bytes unchanged.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FORCEINLINE_RELEASE
+#define FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30
+#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29   // the handle's constructor is expanded in place
+#pragma optimize("t", on)      // the handle's inline functions are speed code
+#include "engine/CEnginePrimitiveHandle.h"
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
 #include "stlport/fable_map.h"
 #include "fable_string.h"
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-class CEnginePrimitiveHandle;
-class CEnginePersistentPrimitiveBase { public:
-    virtual void v00();
-    virtual void Destroy();                         // slot 1
-    virtual void v02();
-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle);   // slot 3
-    long m_refCount;                                // +0x04
-};
-template <class T> class CIVCountedPointer { public:       // intrusive counted pointer (count at +4 of the object)
-    T* m_p;
-    CIVCountedPointer() : m_p(0) { }
-    FABLE_FORCEINLINE ~CIVCountedPointer() { Release(); }
-    FABLE_FORCEINLINE void Release()
-    {
-        T* p = m_p;
-        if (p) {
-            if (--p->m_refCount == 0)
-                p->Destroy();
-            m_p = 0;
-        }
-    }
-    FABLE_FORCEINLINE CIVCountedPointer& operator=(T* p) { Release(); m_p = p; return *this; }
-    FABLE_FORCEINLINE T* operator->() const { return m_p; }
-    FABLE_FORCEINLINE long GetRefCount() const { return m_p ? m_p->m_refCount : 0; }
-};
-class CEnginePrimitiveHandle : public CBaseClass { public:        // vtable 0x0122F598, 8 bytes
-    CIVCountedPointer<CEnginePersistentPrimitiveBase> Data;   // +0x04
-    CEnginePrimitiveHandle() { }
-    FABLE_FORCEINLINE ~CEnginePrimitiveHandle()
-    {
-        if (Data.GetRefCount() == 1)
-            Data->OnLastHandleReleased(this);
-        Data = 0;
-    }
-};
 struct CDefPointee {
     virtual void v00();
     virtual void Destroy();                         // slot 1

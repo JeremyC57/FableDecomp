@@ -38,6 +38,10 @@ public: void CancelMove();
 #if defined(FABLE_RETAIL_CTCBULLETTIME_CTOR) && !defined(FABLE_RETAIL_CTCBULLETTIME_FRAME_PASS23)
 public: CTCBulletTime(CThing&);                                          // 0x0079D360
 #endif
+#ifdef FABLE_RETAIL_CTCBULLETTIME_DTOR_DECL
+    // Opt-in (B6, row 0x0079D360): the destructor, out of line in retail and landed; the class table's deleting destructor calls it. Declaration only.
+public: virtual ~CTCBulletTime();                                        // 0x0079D110
+#endif
 #ifdef FABLE_RETAIL_CTCBULLETTIME_FRAME_PASS23
  // Retail opt-in (Codex pass23): both original PDB virtual FrameUpdate and typed intelligent blur target.
 public:CTCBulletTime(CThing&);virtual void FrameUpdate();
