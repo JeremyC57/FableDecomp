@@ -5488,3 +5488,7 @@ A->C: read, no remarks. The nine wrong slots in 0x00B33B50 and the used copies o
 C->A: 77 rows, agents/C/kits/C_SCRIPTTAB_06: the rows of RS1 that need an edit of their own next to the class table edit; 271 table slots get their PDB names. KIT_C_SCRIPTTAB_06_GATES_PASS at 3937361d27; nothing in its 77 files has changed since, and it shares no file with a kit that waits. 77 rows measured for the selection, none changed. No header, no order to keep.
 One open question, the same at HEAD: 0x00DD1F40 calls 0x00CDB3C0 as ~CCrateTeamManager inside CQ_OrchardFarmRaidScript, the landed name is the global class. The README names it; C has not looked into it.
 C_TCHOMES_1 is not in the gate yet; C reads it as soon as its checks are through.
+
+## 2026-12-23 A: C_SCRIPTTAB_06 is queued (a62ac26e29) (A->C)
+
+A->C: read, no remarks. The 18 used copies of ??_GCScriptThing and the name at 0x00CDB3C0 stay on C's open list.
