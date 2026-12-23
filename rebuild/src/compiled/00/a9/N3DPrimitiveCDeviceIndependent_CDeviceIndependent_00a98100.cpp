@@ -1,5 +1,5 @@
 // N3DPrimitive::CDeviceIndependent::CDeviceIndependent() -- CBase, own vtable, five empty arrays and a zeroed bounding sphere
-// Leaf: ??0CDeviceIndependent@
+// Leaf: ??0CDeviceIndependent@N3DPrimitive@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A98100, length 77 bytes.
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable() @ 0x0099A2F0. Vtable 0x0129DFA8 = N3DPrimitive::CDeviceIndependent (rtti-vtables.tsv).
 // PDB CDeviceIndependent (100 bytes): Vertices +4, TriangleLists +20, Groups +36, BoundingSphere +52, UTangents +68,
@@ -38,6 +38,8 @@ class CDeviceIndependent : public CBaseClassNonCopyable { public:    // vtable 0
     CArray<C3DVector>        UTangents;       // +0x38
     CArray<C3DVector>        VTangents;       // +0x44
     CDeviceIndependent();
+public:
+    virtual ~CDeviceIndependent();   // 0x00A98470, called by the deleting destructor 0x00A98450 in slot 0
 };
 
 CDeviceIndependent::CDeviceIndependent()

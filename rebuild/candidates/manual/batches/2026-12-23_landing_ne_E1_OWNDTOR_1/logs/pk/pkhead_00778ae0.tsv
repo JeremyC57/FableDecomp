@@ -1,0 +1,4 @@
+# leaf ??0CTCFamilyMember@@QAE@AAVCThing@@@Z  source_a=yes  
+NEQ	NEQ	00686830	b	pickany	5	11	n	n	??1CTCBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	00778d00	nohome	pickany	30	30	n	y	??_GCTCFamilyMember@@UAEPAXI@Z

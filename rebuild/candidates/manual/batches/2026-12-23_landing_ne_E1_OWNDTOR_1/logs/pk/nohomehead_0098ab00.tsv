@@ -1,0 +1,15 @@
+??0?$CAllocProxy@PAX@@QAE@ABU?$CAllocator@PAX@@PAPAX@Z
+??0?$CAllocProxy@USRbTreeNode@@@@QAE@ABU?$CAllocator@USRbTreeNode@@@@PAUSRbTreeNode@@@Z
+??0?$CAllocProxy@VC4DVector@@@@QAE@ABU?$CAllocator@VC4DVector@@@@PAVC4DVector@@@Z
+??0?$CAllocator@PAX@@QAE@XZ
+??0?$CAllocator@USRbTreeNode@@@@QAE@XZ
+??0?$CAllocator@VC4DVector@@@@QAE@XZ
+??0?$CVector@PAX@@QAE@XZ
+??0?$CVector@VC4DVector@@@@QAE@XZ
+??0?$CVectorBase@PAX@@QAE@ABU?$CAllocator@PAX@@@Z
+??0?$CVectorBase@VC4DVector@@@@QAE@ABU?$CAllocator@VC4DVector@@@@@Z
+??0CIndexedArrayCharString@@QAE@XZ
+??0CLessCharString@@QAE@XZ
+??0CRbTree@@QAE@XZ
+??0CRbTreeBase@@QAE@ABU?$CAllocator@USRbTreeNode@@@@@Z
+??_GCShaderRenderManager@@UAEPAXI@Z

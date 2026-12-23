@@ -1,0 +1,5 @@
+0096bf10.obj ??_7CCreatureAction_WhisperSommersaultForward@@6B@ retail 01296754 slots 1 BAD notes 0
+  0 OK 0096c0a0 ??_ECCreatureAction_WhisperSommersaultForward@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 73, 1 emitted (our table is short)
+GATE2 BAD

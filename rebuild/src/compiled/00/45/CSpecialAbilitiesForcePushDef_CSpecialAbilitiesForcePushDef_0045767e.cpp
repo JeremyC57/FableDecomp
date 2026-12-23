@@ -1,3 +1,4 @@
+// Leaf: ??0CSpecialAbilitiesForcePushDef@@QAE@XZ
 // CSpecialAbilitiesForcePushDef::CSpecialAbilitiesForcePushDef() -- CParentDefClassBase base, this vtable, three empty STLport vectors (RadiusOfEffect +0x78, ObjectDamage +0x8c, TimeDelayBetweenCastsSec +0x98)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0045767E, length 59 bytes.
 // Callees: CParentDefClassBase::CParentDefClassBase @ 0x00430370.
@@ -50,6 +51,8 @@ class CSpecialAbilitiesForcePushDef : public CParentDefClassBase { public:   // 
     std::vector<float> ObjectDamage;            // +0x8C
     std::vector<float> TimeDelayBetweenCastsSec; // +0x98
     CSpecialAbilitiesForcePushDef();
+public:
+    virtual ~CSpecialAbilitiesForcePushDef();   // 0x004576DB, called by the deleting destructor 0x004576BF in slot 0
 };
 
 CSpecialAbilitiesForcePushDef::CSpecialAbilitiesForcePushDef()

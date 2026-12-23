@@ -8,11 +8,11 @@ class CThing;
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
  class CBaseClassNonCopyable:public CBaseClass { protected: virtual ~CBaseClassNonCopyable();   // 0x0099A300 ??1CBaseClassNonCopyable@@MAE@XZ (Ego_r / FableWin protected virtual; naming wave 25)
 };
-class CTCBase:public CBaseClassNonCopyable { public: CTCBase(CThing&); CThing* ParentThing; bool ToBeRemoved,IsInGlobalUpdateTCs; };
+class CTCBase:public CBaseClassNonCopyable { public: CTCBase(CThing&); virtual ~CTCBase(); CThing* ParentThing; bool ToBeRemoved,IsInGlobalUpdateTCs; };
 namespace std {
 template<class T> class allocator {};
 template<class V,class T,class Alloc> class _STLP_alloc_proxy:public Alloc { public: V _M_data; };
 template<class T,class Alloc=allocator<T> > class vector { public: T* _M_start; T* _M_finish; _STLP_alloc_proxy<T*,T,Alloc> _M_end_of_storage; vector():_M_start(0),_M_finish(0) { _M_end_of_storage._M_data=0; } };
 }
-class CTCFamilyMember:public CTCBase { public: std::vector<const CThing* > FamilyMembers; CTCFamilyMember(CThing&); };
+class CTCFamilyMember:public CTCBase { public: std::vector<const CThing* > FamilyMembers; CTCFamilyMember(CThing&); public: virtual ~CTCFamilyMember(); };
 CTCFamilyMember::CTCFamilyMember(CThing& thing):CTCBase(thing) {}

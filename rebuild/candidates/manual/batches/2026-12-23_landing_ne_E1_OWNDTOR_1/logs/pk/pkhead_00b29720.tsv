@@ -1,0 +1,5 @@
+# leaf ??0CEngineLayerRenderer@@QAE@PAX00@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CEngineLayerRendererBase@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineLayerRendererBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CRenderItemVector@@QAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	00b29760	nohome	pickany	30	30	n	y	??_GCEngineLayerRenderer@@UAEPAXI@Z

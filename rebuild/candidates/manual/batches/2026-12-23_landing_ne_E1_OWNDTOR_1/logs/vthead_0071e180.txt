@@ -1,0 +1,13 @@
+0071e180.obj ??_7CTCHeroMorph@@6B@ retail 01265cf4 slots 28 BAD notes 0
+  0 OK 007223b0 ??_ECTCHeroMorph@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 0071d020 ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z want ?OnSerialise@CTCHeroMorph@@UAEXAAVCPersistContext@@_N@Z
+  6 BAD 0071c790 ?OnInitialActivate@CTCBase@@UAEXXZ want ?OnInitialActivate@CTCHeroMorph@@UAEXXZ
+  8 BAD 00722380 ?HasFrameUpdate@CTCBase@@UBE_NXZ want ?HasFrameUpdate@CTCHeroMorph@@UBE_NXZ
+  9 BAD 0071cd30 ?FrameUpdate@CTCBase@@UAEXXZ want ?FrameUpdate@CTCHeroMorph@@UAEXXZ
+  12 BAD 0071cd90 ?Copy@CTCBase@@UAEXABV1@@Z want ?Copy@CTCHeroMorph@@UAEXABVCTCBase@@@Z
+  21 BAD 0071b790 __purecall want ?GetInterfaceType@CTCAppearanceMorphBase@@UBE?AW4ETCInterfaceType@@XZ
+  22 BAD 00722360 __purecall want ?GetClassTypeName@CTCHeroMorph@@UBE?AVCCharString@@XZ
+  23 BAD 00722390 ?IsComponentSerialisable@CTCBase@@UBE_NXZ want ?IsComponentSerialisable@CTCHeroMorph@@UBE_NXZ
+  RETAIL_LONGER next dword 0071e130 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 29, 28 emitted (our table is short)
+GATE2 BAD

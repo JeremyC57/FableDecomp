@@ -37,6 +37,8 @@ public:
     CCombatActionBase(CThingCreatureBase& creature, long value, const CSoundPair& sound);   // 0x00858030
 protected:
     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);  // 0x008561A0
+public:
+    virtual ~CCombatActionBase();   // 0x0062E900, called by the deleting destructor 0x008E4DA0 in slot 0
 };
 class CCreatureAction_DragonFireBeamOutOf : public CCombatActionBase {
 public:

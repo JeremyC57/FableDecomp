@@ -1,0 +1,5 @@
+# leaf ??0CCreatureAction_JackFall@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CBaseObject@@UAE@XZ
+NEQ	NEQ	00693ef0	b,c	pickany	5	289	n	n	??1CCreatureActionBase@@UAE@XZ
+NEQ	NEQ	0062e900	b,c	pickany	5	123	n	n	??1CCombatActionBase@@UAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	009774e0	nohome	pickany	30	30	n	y	??_GCCreatureAction_JackFall@@UAEPAXI@Z

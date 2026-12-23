@@ -1,0 +1,9 @@
+# leaf ??0CTCHeroMorph@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCountedPointerMeshMorphSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CEmitterList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CTattooVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CTattooMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@PAJ@@QAE@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CMeshMorphSet@@QAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	007223b0	nohome	pickany	30	30	n	y	??_GCTCHeroMorph@@UAEPAXI@Z

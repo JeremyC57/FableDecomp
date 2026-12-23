@@ -102,6 +102,8 @@ class CTCHeroMorph : public CTCBase { public:                      // vtable 0x0
     float         Tan;                               // +0x5C
     bool          Teenager;                          // +0x60
     CTCHeroMorph(CThing& thing);
+public:
+    virtual ~CTCHeroMorph();   // 0x007223D0, called by the deleting destructor 0x007223B0 in slot 0
 };
 
 CTCHeroMorph::CTCHeroMorph(CThing& thing)

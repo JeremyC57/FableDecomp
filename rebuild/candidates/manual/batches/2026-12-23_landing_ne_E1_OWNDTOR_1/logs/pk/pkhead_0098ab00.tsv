@@ -1,0 +1,16 @@
+# leaf ??0CShaderRenderManager@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CLessCharString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@USRbTreeNode@@@@QAE@ABU?$CAllocator@USRbTreeNode@@@@PAUSRbTreeNode@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@USRbTreeNode@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@PAX@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@VC4DVector@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@PAX@@QAE@ABU?$CAllocator@PAX@@PAPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@VC4DVector@@@@QAE@ABU?$CAllocator@VC4DVector@@@@PAVC4DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CRbTreeBase@@QAE@ABU?$CAllocator@USRbTreeNode@@@@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CRbTree@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@PAX@@QAE@ABU?$CAllocator@PAX@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@VC4DVector@@@@QAE@ABU?$CAllocator@VC4DVector@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CVector@PAX@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CVector@VC4DVector@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??0CIndexedArrayCharString@@QAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	0098de90	nohome	pickany	30	30	n	y	??_GCShaderRenderManager@@UAEPAXI@Z

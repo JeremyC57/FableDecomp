@@ -1,5 +1,5 @@
 // CScriptedMapBrush::CScriptedMapBrush(const CScriptedMapBrush& other) -- copy constructor: CBaseObject base, the cell vector, the three thing sets/map, the game-area box, the brush name, creation time and pattern
-// Leaf: ??0CScriptedMapBrush
+// Leaf: ??0CScriptedMapBrush@@QAE@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00827040, length 128 bytes (123 + int3 padding).
 // Callees: CBaseObject::CBaseObject(const CBaseObject&) @ 0x0099A390, the Cells vector copy ctor @ 0x00824DD0,
 // the set<unsigned __int64> copy ctor @ 0x00826000 (ThingsToDelete, ThingsToAdd), the ThingsToMove map
@@ -48,6 +48,8 @@ class CScriptedMapBrush : public CBaseObject { public:             // vtable 0x0
     long                   CreationPattern;           // +0x50
     virtual void v00();
     CScriptedMapBrush(const CScriptedMapBrush& other);
+public:
+    virtual ~CScriptedMapBrush();   // 0x0082E780, called by the deleting destructor 0x008270C0 in slot 0
 };
 
 CScriptedMapBrush::CScriptedMapBrush(const CScriptedMapBrush& other)

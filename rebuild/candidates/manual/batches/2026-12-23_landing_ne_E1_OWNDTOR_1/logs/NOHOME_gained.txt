@@ -1,0 +1,47 @@
+0045767e	??_GCSpecialAbilitiesForcePushDef@@UAEPAXI@Z	booked addr EQ (004576bf, reached)
+00706d10	??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z	booked addr EQ (00709970, reached)
+0071e180	??_GCTCHeroMorph@@UAEPAXI@Z	booked addr EQ (007223b0, reached)
+00778ae0	??_GCTCFamilyMember@@UAEPAXI@Z	booked addr EQ (00778d00, reached)
+00827040	??_GCScriptedMapBrush@@UAEPAXI@Z	booked addr EQ (008270c0, reached)
+0082e600	??_GCScriptedMapBrush@@UAEPAXI@Z	booked addr EQ (008270c0, reached)
+0085d370	??_GCThingMap@NThingMap@@UAEPAXI@Z	booked addr EQ (0085ecf0, reached)
+008b8a10	??_GCCreatureAction_ProjectileCrouch@@UAEPAXI@Z	booked addr EQ (008b87c0, reached)
+008c3810	??_GCCreatureAction_JackGetUp@@UAEPAXI@Z	booked addr EQ (008c3af0, reached)
+008c5410	??_GCCreatureAction_WaspQueenDiveAttack@@UAEPAXI@Z	booked addr EQ (008c5cf0, reached)
+008ca680	??_GCCreatureAction_NymphShot@@UAEPAXI@Z	booked addr EQ (008caa00, reached)
+008ca700	??_GCCreatureAction_NymphIdleAfterShot@@UAEPAXI@Z	booked addr EQ (008caa20, reached)
+008e4a60	??_GCCreatureAction_DragonFireBeamOutOf@@UAEPAXI@Z	booked addr EQ (008e4da0, reached)
+009074c0	??_GCCreatureAction_FodderIdle@@UAEPAXI@Z	booked addr EQ (00907590, reached)
+0096bf10	??_GCCreatureAction_WhisperSommersaultForward@@UAEPAXI@Z	booked addr EQ (0096c0a0, reached)
+0096bf90	??_GCCreatureAction_WhisperSommersaultBackward@@UAEPAXI@Z	booked addr EQ (0096c0c0, reached)
+009771f0	??_GCCreatureAction_JackDeathInto@@UAEPAXI@Z	booked addr EQ (009774a0, reached)
+00977320	??_GCCreatureAction_JackFall@@UAEPAXI@Z	booked addr EQ (009774e0, reached)
+0097cff0	??_GCCreatureAction_VillagerAdvance@@UAEPAXI@Z	booked addr EQ (0097d150, reached)
+0097d050	??_GCCreatureAction_VillagerBackOff@@UAEPAXI@Z	booked addr EQ (0097d170, reached)
+0098ab00	??_GCShaderRenderManager@@UAEPAXI@Z	booked addr EQ (0098de90, reached)
+009a7ac0	??_GCBankFileManager@@UAEPAXI@Z	booked addr EQ (009ac870, reached)
+009f8690	??_GCGraphicBankManager@@UAEPAXI@Z	booked addr EQ (009f8af0, reached)
+00a44e80	??_GC3DSkeletalMorph@@UAEPAXI@Z	booked addr EQ (00a47020, reached)
+00a5b710	??$_Destroy@PAE@std@@YAXPAE0@Z	listed: unbooked, unreached
+00a5b710	??$__destroy@PAEE@std@@YAXPAE00@Z	listed: unbooked, unreached
+00a5b710	??$__destroy_aux@PAE@std@@YAXPAE0ABU__true_type@0@@Z	listed: unbooked, unreached
+00a5b710	??0?$CArray@E@@QAE@XZ	listed: unbooked, unreached
+00a5b710	??0?$CCountedPointer@VCAFile@@@@QAE@XZ	listed: unbooked, unreached
+00a5b710	??0?$_STLP_alloc_proxy@PAEEV?$allocator@E@std@@@std@@QAE@ABV?$allocator@E@1@PAE@Z	listed: unbooked, unreached
+00a5b710	??0?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@ABV?$allocator@E@1@@Z	listed: unbooked, unreached
+00a5b710	??0?$allocator@E@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00a5b710	??0?$allocator@E@std@@QAE@XZ	listed: unbooked, unreached
+00a5b710	??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV?$allocator@E@1@@Z	listed: unbooked, unreached
+00a5b710	??0__true_type@std@@QAE@XZ	listed: unbooked, unreached
+00a5b710	??1?$CArray@E@@QAE@XZ	listed: unbooked, unreached
+00a5b710	??1?$_STLP_alloc_proxy@PAEEV?$allocator@E@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00a5b710	??1?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00a5b710	??1?$allocator@E@std@@QAE@XZ	listed: unbooked, unreached
+00a5b710	??1?$vector@EV?$allocator@E@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00a5b710	?deallocate@?$allocator@E@std@@QAEXPAEI@Z	listed: unbooked, unreached
+00a98100	??_GCDeviceIndependent@N3DPrimitive@@UAEPAXI@Z	booked addr EQ (00a98450, reached)
+00b18020	??_GCPSCAttractor@NParticleEngine@@UAEPAXI@Z	booked addr EQ (00b18760, reached)
+00b29720	??_GCEngineLayerRenderer@@UAEPAXI@Z	booked addr EQ (00b29760, reached)
+00b36ce0	??_GCEnginePrimitiveRendererSharedData@@UAEPAXI@Z	booked addr EQ (00b37410, reached)
+00bfc2e0	??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z	booked addr EQ (00bfc860, reached)
+00bfc370	??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z	booked addr EQ (00bfc860, reached)

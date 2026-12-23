@@ -42,6 +42,8 @@ class CThingMap : public CBaseClassNonCopyable { public:
     CThingMap(CThingMapManager& manager, const C2DBoxI& area);
     protected: void InitMapwhoLevels(); public:                       // 0x0085D180
     void Clear();                                  // 0x0085CEC0
+public:
+    virtual ~CThingMap();   // 0x0085D0A0, called by the deleting destructor 0x0085ECF0 in slot 0
 };
 
 CThingMap::CThingMap(CThingMapManager& manager, const C2DBoxI& area)

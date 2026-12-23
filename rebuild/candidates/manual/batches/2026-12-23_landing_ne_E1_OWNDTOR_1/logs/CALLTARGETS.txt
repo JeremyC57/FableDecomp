@@ -1,0 +1,23 @@
+stand-in 004773f1 -> 00477428 ??0CRetailLayerVector_00477428@@QAE@ABU0@@Z | home self ??0?$vector@PAXV?$allocator@PAX@std@@@std@@QAE@ABV01@@Z
+stand-in 004773f1 -> 004774d6 ??0CRetailObjectDefVector_004774d6@@QAE@ABU0@@Z | home self ??0?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDe
+stand-in 00706d10 -> 00708830 ??0CModifierEntryList@@QAE@ABU0@@Z | home self ??0?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$a
+stand-in 00706d10 -> 004bd390 ?RegisterComponent@CTCGraphicAppearance@@QAEXPAVCAGraphicAppearanceCom | home self ?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAG
+stand-in 0071e180 -> 007222f0 ?Reset@CCountedPointerMeshMorphSet@@QAEXPAUCMeshMorphSet@@@Z | home self ?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEX
+stand-in 0071e180 -> 007222f0 ?Reset@CCountedPointerMeshMorphSet@@QAEXPAUCMeshMorphSet@@@Z | home self ?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEX
+stand-in 00827040 -> 00824dd0 ??0CScriptedMapCellVector@@QAE@ABU0@@Z | home self ??0?$vector@VCScriptedMapCell@CScriptedMapBrush@@V?$allocator@VCScript
+stand-in 00827040 -> 00826000 ??0CThingIDSet@@QAE@ABU0@@Z | home self ??0?$set@_KU?$less@_K@std@@V?$allocator@_K@2@@std@@QAE@ABV01@@Z
+stand-in 00827040 -> 008267c0 ??0CThingPosMap@@QAE@ABU0@@Z | home self ??0?$map@_KVCThingPosAndOrientation@CScriptedMapBrush@@U?$less@_K@std@
+stand-in 00827040 -> 00826000 ??0CThingIDSet@@QAE@ABU0@@Z | home self ??0?$set@_KU?$less@_K@std@@V?$allocator@_K@2@@std@@QAE@ABV01@@Z
+stand-in 008c5410 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008ca680 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008ca700 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 009074c0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 0096bf10 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 0096bf90 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 0097cff0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 0097d050 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 00bfc2e0 -> 00bfbe40 ?Resize@?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@ | home self ?Resize@EdgeArray_CVertex@@QAE_NHPAVCMovableResource@@@Z
+stand-in 00bfc2e0 -> 00bfc040 ?Resize@?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStri | home self ?Resize@EdgeArray_CWaterVertex@@QAE_NHPAVCMovableResource@@@Z
+stand-in 00bfc2e0 -> 00bfbf40 ?Resize@?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeSt | home self ?Resize@EdgeArray_CFanBaseVertex@@QAE_NHPAVCMovableResource@@@Z
+stand-in 00bfc2e0 -> 00bfc140 ?Resize@?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationE | home self ?Resize@EdgeArray_CWaterFanBaseVertex@@QAE_NHPAVCMovableResource@@@Z
+CALLTARGETS E1_OWNDTOR_1: 210 references, 0 BAD, 0 BAD VALUE, 22 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

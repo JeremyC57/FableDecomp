@@ -1,3 +1,4 @@
+// Leaf: ??0CEngineLocalDetailLayerDef@@QAE@ABV0@@Z
 #pragma optimize("s", on)
 // CEngineLocalDetailLayerDef::CEngineLocalDetailLayerDef(const CEngineLocalDetailLayerDef& other) -- copy constructor: the CParentDefClassBase base, this class's vtable, then the two vectors at +0x3c and +0x48 copy-constructed out of line
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004773F1, length 51 bytes.
@@ -28,6 +29,8 @@ class CEngineLocalDetailLayerDef : public CParentDefClassBase { public:   // vta
     CRetailLayerVector_00477428     m_layers;      // +0x3c (Ego_r.pdb: std::vector<float> SpacingFromLayer)
     CRetailObjectDefVector_004774d6 m_objectDefs;  // +0x48 (Ego_r.pdb: std::vector<CEngineLocalDetailObjectDef> Objects)
     CEngineLocalDetailLayerDef(const CEngineLocalDetailLayerDef& other);
+public:
+    virtual ~CEngineLocalDetailLayerDef();   // 0x0047747C, called by the deleting destructor 0x00477460 in slot 0
 };
 
 CEngineLocalDetailLayerDef::CEngineLocalDetailLayerDef(const CEngineLocalDetailLayerDef& other)

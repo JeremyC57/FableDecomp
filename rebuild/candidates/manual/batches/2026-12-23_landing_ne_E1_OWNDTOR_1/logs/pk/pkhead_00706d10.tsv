@@ -1,0 +1,12 @@
+# leaf ??0CTCHeroAttachableAppearanceModifiers@@QAE@AAVCThing@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CNameTreeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CNameSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CModifierEntryList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0SModifierListAllocProxy@@QAE@PAUCModifierEntryList@@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?uninitialized_fill_n@CModifierListVector@@SAPAUCModifierEntryList@@PAU2@KABU2@@Z
+NOADDR	NOADDR	-	-	pickany	103	-	n	n	??0CModifierListVector@@QAE@K@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@PAVCPrimitive@NGraphicAppearance@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@UCModifierGraphic@@@@QAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	00709970	nohome	pickany	30	30	n	y	??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z
