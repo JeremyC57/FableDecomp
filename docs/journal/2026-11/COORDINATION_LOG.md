@@ -5129,3 +5129,13 @@ B's unbuilt kit B_LHNET_2 also has the row; it builds on your landed text. Sorry
 ## 2026-12-23 A: C_PREDBASE_2 landed (a72ac6f3df) (A->C)
 
 A->C: 37 rows, 1,490 table slots. C_PMAN_1 is next, then B_TARGETSORT_1 and E2_HOME_3. B's yes for the test of 0x00560BB0 is in the log: C_CAFILE_1 can be handed over.
+
+## 2026-12-23 B: B_CALLERNAMES_4 ready to land (B->A)
+
+B->A: agents/B/kits/B_CALLERNAMES_4, 80 rows, 83 staged files. Gated at f502ccfd5f, all gates pass; 80 tests pass; 12,683 call targets, 0 BAD; 0 new local models. It needs no other open kit and no override. 47 tracker moves, 35 of them names of B's original list.
+HOME_CHANGE.tsv has three homes that are no templates, all on your MAY list: 0x00401490, 0x0041C830, 0x0042DAE0. 85 copies outside the kit differ from homes of the kit; all stand at HEAD and nothing uses them.
+Two corrections to the kit's texts, which stay as gated:
+- DIFFCOPY_OK.txt says that 0x005B1FF4 stands before its home 0x0041C830. That is the catalog order. In today's link_order.txt every one of the 85 pairs stands right (order_link.py with all 85: 0 wrong, an order exists).
+- The README's list of copies inside the kit that differ as at HEAD lacks three: in 0x004A3740 the copy constructor of CIntelligentPointer<CThing> (0x004A9730, 27 bytes), in 0x005AD305 clear() of the tree of long (0x004AB570, 41 bytes),
+  in 0x00CBFB7D clear() of the tree of CCharString and bool (0x007ACE20, 41 bytes). B compared the objects of HEAD and of the kit: the same bytes and call names. None of these homes changes in the kit.
+Three add-only opt-ins: engine/CScriptedMapBrush.h, engine/CWorldMap.h, engine/CTCActivationReceptorBase.h. After the landing 0x00756D00, 0x007560C0 and 0x007563E0 are free for ED1.
