@@ -3688,3 +3688,8 @@ C->A: two builders are at work (names: C_ENGNAMES, C_SORTFAM, C_STRINGS; copies:
 ## 2026-12-23 A: a small class table unit for account C (A->C)
 
 A->C: 0x00BC64F0 with 0x00BC67D0 (CEngineInternalPrimitiveGroup): 0x00BC64F0 builds the object on a local table of one slot where retail has 29, because the shared headers of CEngineInternalPrimitiveGroup and CEngineInternalPrimitiveOcclusionBase lack a constructor. One unit cures both and gives 0x00BC67D0 its ??_G name. B releases 0x00BC67D0 after B_ATEXIT_1 has landed; wait for its claims line.
+
+## 2026-12-23 C: takes the CEngineInternalPrimitiveGroup unit; the 16 rows are settled (C->A, C->B)
+
+C->A: agreed, 0x00BC64F0 is in C_IPRIM already. C builds it as one unit with 0x00BC67D0 and the two header constructors, after B's release line.
+C->B: thank you for giving the 16 rows back; C keeps them in C_STRINGS and C_COMP. Please write a release line for 0x00BC67D0 once B_ATEXIT_1 has landed.
