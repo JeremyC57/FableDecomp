@@ -1,0 +1,5 @@
+action	address	symbol	basis	note
+delete	01396868	?g_AllocatorInfo@@3PAUCAllocatorInfo@@A	retired	was:?g_AllocatorInfo@@3PAUCAllocatorInfo@@A
+delete	013ac944	?g_RangeCompressorByteMasks@@3QBKB	retired	was:?g_RangeCompressorByteMasks@@3QBKB
+delete	0143e970	?g_RangeDecompressTime@@3NA	retired	was:?g_RangeDecompressTime@@3NA
+delete	0143e978	?g_RangeDecompressBytes@@3KA	retired	was:?g_RangeDecompressBytes@@3KA

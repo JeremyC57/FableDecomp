@@ -1,0 +1,2 @@
+address	source	move	note
+01396880	tracker	standin->-	measured by the build tracker check (the stand-in name goes; the two rows bind AllocatorInfo + 0x18 now); listed in EXPECTED_MOVES
