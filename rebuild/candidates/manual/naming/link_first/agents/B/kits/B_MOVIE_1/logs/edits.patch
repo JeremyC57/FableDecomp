@@ -1,0 +1,279 @@
+diff --git a/rebuild/include/engine/CMovie.h b/rebuild/include/engine/CMovie.h
+index 26da2c9bae..2e56e80de5 100644
+--- a/rebuild/include/engine/CMovie.h
++++ b/rebuild/include/engine/CMovie.h
+@@ -53,9 +53,19 @@ protected:
+ public:
+     virtual void Initialise();                                          // 43 0x00547BD0
+ #endif
++#ifdef FABLE_RETAIL_CMOVIE_OVERRIDES
++    // Opt-in (row 0x005482D0, which emits the class table 0x0124881C): the class's other overrides of base slots, Ego_r.pdb and FableWin.pdb. Declarations only,
++    // no new slot, no layout change. Use together with FABLE_RETAIL_CMOVIE_FORWARDS (slot 43).
++public:
++    virtual void Update(float);                                         // 1 0x00547E40
++    virtual void Draw(CIEngine&, CEnginePrimitiveHandle*, long, long*, CComponent*);   // 2 0x00547F60
++    virtual C2DVector GetSize() const;                                  // 23 0x00547BE0
++    virtual void ChangeState(unsigned long);                            // 48 0x00547C90
++    virtual C2DVector GetDynamicSize() const;                           // 111 0x005484F0
++#endif
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NUISystem::CMovie) == 0x198);
++FABLE_STATIC_ASSERT_AT(58, sizeof(NUISystem::CMovie) == 0x198);
+ #endif
+ #else
+ #ifndef FABLE_ENGINE_CMOVIE_H
+@@ -165,17 +175,17 @@ struct CMovie {
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CMovie) == 0x198);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, Playing) == 0x15c);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, Handle) == 0x160);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, Width) == 0x168);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, Height) == 0x16c);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, PositionIsCenter) == 0x170);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, Movie_PStringData) == 0x174);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, Playback) == 0x178);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, Angle) == 0x190);
+-FABLE_STATIC_ASSERT(offsetof(CMovie, AttempToPlay) == 0x194);
++FABLE_STATIC_ASSERT_AT(168, sizeof(CMovie) == 0x198);
++FABLE_STATIC_ASSERT_AT(169, offsetof(CMovie, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(170, offsetof(CMovie, Playing) == 0x15c);
++FABLE_STATIC_ASSERT_AT(171, offsetof(CMovie, Handle) == 0x160);
++FABLE_STATIC_ASSERT_AT(172, offsetof(CMovie, Width) == 0x168);
++FABLE_STATIC_ASSERT_AT(173, offsetof(CMovie, Height) == 0x16c);
++FABLE_STATIC_ASSERT_AT(174, offsetof(CMovie, PositionIsCenter) == 0x170);
++FABLE_STATIC_ASSERT_AT(175, offsetof(CMovie, Movie_PStringData) == 0x174);
++FABLE_STATIC_ASSERT_AT(176, offsetof(CMovie, Playback) == 0x178);
++FABLE_STATIC_ASSERT_AT(177, offsetof(CMovie, Angle) == 0x190);
++FABLE_STATIC_ASSERT_AT(178, offsetof(CMovie, AttempToPlay) == 0x194);
+ 
+ #endif // FABLE_ENGINE_CMOVIE_H
+ #endif
+diff --git a/rebuild/src/compiled/00/54/CMovie_IsPlaying_00548520.cpp b/rebuild/src/compiled/00/54/CMovie_IsPlaying_00548520.cpp
+index c57fd69448..3caaf4f034 100644
+--- a/rebuild/src/compiled/00/54/CMovie_IsPlaying_00548520.cpp
++++ b/rebuild/src/compiled/00/54/CMovie_IsPlaying_00548520.cpp
+@@ -1,6 +1,15 @@
+-#include "fable_video_system.h"
+-
+-bool CMovieRecoveredTail::IsPlaying() const
++// NUISystem::CMovie::IsPlaying() -- whether the movie plays (the flag Playing, +0x15c)
++// Leaf: ?IsPlaying@CMovie@NUISystem@@UAE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00548520; the last slot, 143, of CMovie's class table 0x0124881C.
++// Name: Ego_r.pdb 0x005C20F0 and FableWin.pdb 0x02272590 (was CMovieRecoveredTail::IsPlaying const).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CMOVIE
++#define FABLE_RETAIL_CMOVIE_MEMBERS
++#include "engine/CMovie.h"
++namespace NUISystem {
++bool CMovie::IsPlaying()
+ {
+-    return isPlaying15C;
++    return Playing;
++}
+ }
+diff --git a/rebuild/src/compiled/00/54/NUISystemCMovie_CMovie_005482d0.cpp b/rebuild/src/compiled/00/54/NUISystemCMovie_CMovie_005482d0.cpp
+index 1579bdab7b..b6aae71c78 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCMovie_CMovie_005482d0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCMovie_CMovie_005482d0.cpp
+@@ -10,64 +10,21 @@
+ // Shape: three vtable stores, then the members in declaration order: the Playing flag, the handle (out-of-line CBaseClass ctor,
+ //   its own vtable and the null Data), the string and playback ctors, the AttempToPlay flag; the engine store and the def read
+ //   are the constructor body.
+-class CIEngine;
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class CEnginePersistentPrimitiveBase;
+-class CIVCountedPointer {
+-public:
+-    CEnginePersistentPrimitiveBase* Object;
+-    CIVCountedPointer() : Object(0) { }
+-};
+-class CEnginePrimitiveHandle : public CBaseClass { // vtable 0x0122F598
+-public:
+-    CIVCountedPointer Data;                        // +0x04
+-    virtual void v001();
+-    CEnginePrimitiveHandle() { }
+-};
+-class CWideString { public:
+-    void* PStringData;
+-    CWideString();                                 // 0x0099AED0
+-};
+-class CXMVPlaybackInfo { public:
+-    unsigned char _data[0x18];
+-    CXMVPlaybackInfo();                            // 0x009BC7D0
+-};
+-
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CMOVIE
++#define FABLE_RETAIL_CMOVIE_MEMBERS
++#define FABLE_RETAIL_CMOVIE_FORWARDS
++#define FABLE_RETAIL_CMOVIE_OVERRIDES
++#include "engine/CMovie.h"
+ namespace NUISystem {
+-struct CComponentInterface {
+-    virtual void v000();
+-};
+-struct CDrawableInterface {
+-    virtual void v000();
+-    unsigned char _pad04[0x10];
+-};
+-struct CDraggableInterface {
+-    virtual void v000();
+-};
+-class CChangingStateComponent : public CComponentInterface, public CDrawableInterface, public CDraggableInterface { public:
+-    unsigned char _pad1c[0x15c - 0x1c];
+-    CChangingStateComponent(long id);                       // 0x0052CC50
+-    CChangingStateComponent(const CChangingStateComponent& other);   // 0x0052CCA0
+-};
+-class CMovie : public CChangingStateComponent { public:
+-    bool                   Playing;                // +0x15c
+-    CEnginePrimitiveHandle Handle;                 // +0x160
+-    unsigned long          Width;                  // +0x168
+-    unsigned long          Height;                 // +0x16c
+-    bool                   PositionIsCenter;       // +0x170
+-    CWideString            Movie;                  // +0x174
+-    CXMVPlaybackInfo       Playback;               // +0x178
+-    float                  Angle;                  // +0x190
+-    bool                   AttempToPlay;           // +0x194
+-    static CIEngine*       PEngine;                // 0x013B8AB8
+-    CMovie(CIEngine& engine, long id);
+-    CMovie(const CMovie& other);
+-    virtual void v000();
+-    void GetDataFromDef();                         // 0x00547C10
+-};
+-CMovie::CMovie(CIEngine& engine, long id)
+-    : CChangingStateComponent(id), Playing(false), AttempToPlay(false)
++CMovie::CMovie(CIEngine& engine, long def)
++    : CChangingStateComponent(def)
++    , Playing(false)
++    , AttempToPlay(false)
+ {
+     PEngine = &engine;
+     GetDataFromDef();
+diff --git a/rebuild/src/compiled/00/54/NUISystemCMovie_vectordeletingdestructor_00548530.cpp b/rebuild/src/compiled/00/54/NUISystemCMovie_vectordeletingdestructor_00548530.cpp
+index 3acbdfcfa5..69d04855b1 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCMovie_vectordeletingdestructor_00548530.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCMovie_vectordeletingdestructor_00548530.cpp
+@@ -5,25 +5,9 @@
+ // Identity (two sources): slot 0 of CMovie's CObserver vtable 0x012487F4 at +4 (rtti-vtables.tsv, RTTI .?AVCMovie@NUISystem@@; the catalog's
+ //   "vfunc_0"), and its jump target 0x00548550 is slot 0 of the primary vtable 0x0124881C, the class's ??_G. VC7.1 names the slot-0
+ //   entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4, WBI@ = 24).
+-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU:
+-//   CMovie(CIEngine&, long) (0x005482D0: CChangingStateComponent(long) 0x0052CC50, the vptrs, Playing cleared, the Handle / Movie /
+-//   Playback members constructed, AttempToPlay cleared, the static engine pointer stored, GetDataFromDef 0x00547C10). That function
+-//   is not graded here; the class's code precedes the thunks and the ??_G in retail.
++// TU: Option S, one compiland with the constructor 0x005482D0, whose file holds the class; this row adds no code. VC7.1 emits the thunks, the class tables
++//   and the ??_G where the constructor needs them, and retail keeps them side by side (0x005482D0 .. 0x00548550).
+ // Callees: ??_GCMovie@NUISystem@@UAEPAXI@Z 0x00548550 (bound as its ??_E alias).
+ // Header: engine/CMovie.h (FABLE_RETAIL_CMOVIE + FABLE_RETAIL_CMOVIE_MEMBERS).
+ // Twin: 0x00548540 is the other adjustor thunk of the same vtable set (same TU).
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#define FABLE_RETAIL_CMOVIE
+-#define FABLE_RETAIL_CMOVIE_MEMBERS
+-#include "engine/CMovie.h"
+-namespace NUISystem {
+-CMovie::CMovie(CIEngine& engine, long def)
+-    : CChangingStateComponent(def)
+-    , Playing(false)
+-    , AttempToPlay(false)
+-{
+-    PEngine = &engine;
+-    GetDataFromDef();
+-}
+-}
+\ No newline at end of file
++#include "../src/compiled/00/54/NUISystemCMovie_CMovie_005482d0.cpp"
+diff --git a/rebuild/src/compiled/00/54/NUISystemCMovie_vectordeletingdestructor_00548540.cpp b/rebuild/src/compiled/00/54/NUISystemCMovie_vectordeletingdestructor_00548540.cpp
+index 81748af300..dc11ca808f 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCMovie_vectordeletingdestructor_00548540.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCMovie_vectordeletingdestructor_00548540.cpp
+@@ -5,25 +5,9 @@
+ // Identity (two sources): slot 0 of CMovie's CActionParam vtable 0x012487EC at +0x18 (rtti-vtables.tsv, RTTI .?AVCMovie@NUISystem@@; the catalog's
+ //   "vfunc_0"), and its jump target 0x00548550 is slot 0 of the primary vtable 0x0124881C, the class's ??_G. VC7.1 names the slot-0
+ //   entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4, WBI@ = 24).
+-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU:
+-//   CMovie(CIEngine&, long) (0x005482D0: CChangingStateComponent(long) 0x0052CC50, the vptrs, Playing cleared, the Handle / Movie /
+-//   Playback members constructed, AttempToPlay cleared, the static engine pointer stored, GetDataFromDef 0x00547C10). That function
+-//   is not graded here; the class's code precedes the thunks and the ??_G in retail.
++// TU: Option S, one compiland with the constructor 0x005482D0, whose file holds the class; this row adds no code. VC7.1 emits the thunks, the class tables
++//   and the ??_G where the constructor needs them, and retail keeps them side by side (0x005482D0 .. 0x00548550).
+ // Callees: ??_GCMovie@NUISystem@@UAEPAXI@Z 0x00548550 (bound as its ??_E alias).
+ // Header: engine/CMovie.h (FABLE_RETAIL_CMOVIE + FABLE_RETAIL_CMOVIE_MEMBERS).
+ // Twin: 0x00548530 is the other adjustor thunk of the same vtable set (same TU).
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#define FABLE_RETAIL_CMOVIE
+-#define FABLE_RETAIL_CMOVIE_MEMBERS
+-#include "engine/CMovie.h"
+-namespace NUISystem {
+-CMovie::CMovie(CIEngine& engine, long def)
+-    : CChangingStateComponent(def)
+-    , Playing(false)
+-    , AttempToPlay(false)
+-{
+-    PEngine = &engine;
+-    GetDataFromDef();
+-}
+-}
+\ No newline at end of file
++#include "../src/compiled/00/54/NUISystemCMovie_CMovie_005482d0.cpp"
+diff --git a/rebuild/tests/00/54/CMovie_IsPlaying_00548520_test.cpp b/rebuild/tests/00/54/CMovie_IsPlaying_00548520_test.cpp
+index de034ef21a..1ce76e20c6 100644
+--- a/rebuild/tests/00/54/CMovie_IsPlaying_00548520_test.cpp
++++ b/rebuild/tests/00/54/CMovie_IsPlaying_00548520_test.cpp
+@@ -1,25 +1,36 @@
+-#include "fable_video_system.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CMOVIE
++#define FABLE_RETAIL_CMOVIE_MEMBERS
++#include "engine/CMovie.h"
+ 
+ #include <stdio.h>
+ #include <string.h>
+ 
+ int main()
+ {
+-    fable_u8 movieBytes[sizeof(CMovieRecoveredTail)];
++    unsigned char movieBytes[sizeof(NUISystem::CMovie)];
++    unsigned char before[sizeof(movieBytes)];
+     memset(movieBytes, 0, sizeof(movieBytes));
+-    CMovieRecoveredTail& movie =
+-        *reinterpret_cast<CMovieRecoveredTail*>(movieBytes);
++    NUISystem::CMovie& movie =
++        *reinterpret_cast<NUISystem::CMovie*>(movieBytes);
+ 
+-    if (movie.IsPlaying())
++    if (movie.NUISystem::CMovie::IsPlaying())
+         return 1;
+ 
+-    movie.isPlaying15C = 1;
+-    if (!movie.IsPlaying())
++    // Only the flag at +0x15c counts: with every other byte set it must still read false.
++    memset(movieBytes, 1, sizeof(movieBytes));
++    movieBytes[0x15c] = 0;
++    if (movie.NUISystem::CMovie::IsPlaying())
+         return 2;
+ 
+-    movie.isPlaying15C = true;
+-    if (!movie.IsPlaying())
++    memset(movieBytes, 0, sizeof(movieBytes));
++    movieBytes[0x15c] = 1;
++    memcpy(before, movieBytes, sizeof(movieBytes));
++    if (!movie.NUISystem::CMovie::IsPlaying())
+         return 3;
++    if (memcmp(before, movieBytes, sizeof(movieBytes)) != 0)
++        return 4;
+ 
+     printf("FABLETLC_CMOVIE_IS_PLAYING PASS\n");
+     return 0;

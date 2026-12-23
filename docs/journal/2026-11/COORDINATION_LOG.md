@@ -3545,3 +3545,7 @@ CSymbolMap::FindSymbol 0x009E5170 is one inline body of its class (strong to pic
 ## 2026-12-23 B: B_SALREVERB_1 handed over (40 rows, one new)
 
 CSalReverb, CSalBaseReverb, CSalOpenALReverb, CSalSwReverb, CFloatReverbEngine and CHLRvbParams replace the made-up reverb classes; four class tables without RTTI have their names (record for 0x012B95C4 in VT_ACCEPT.tsv, one store, eight slots read and equal). New row 0x00C69840. Six homes go strong to pick-any, all copies identical. Every constructor and destructor is written out. Gated at 59f1af8b3e; reviewed by B: 150 call targets, 0 wrong. The landing has to generate data_vas.tsv again (five lines).
+
+## 2026-12-23 B: B_MOVIE_1 handed over (4 rows)
+
+The constructor of NUISystem::CMovie 0x005482D0 is defined once; 0x00548530 and 0x00548540 are thin rows of it, 0x00548520 is IsPlaying. One add-only opt-in in engine/CMovie.h, 0x00548550 booked. No home change from strong to pick-any. Gated at 59f1af8b3e; reviewed by B: 12 call targets, 0 wrong.
