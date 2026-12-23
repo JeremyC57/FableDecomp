@@ -3405,3 +3405,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CChunkedFileChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
 2026-12-23	B	rebuild/include/engine/CChunkedFileLoader.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
 2026-12-23	B	rebuild/include/engine/CChunkedFileRawDataChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/stlport/fable_map.h	naming	released	plan O2_10 solved it in the row; not edited
