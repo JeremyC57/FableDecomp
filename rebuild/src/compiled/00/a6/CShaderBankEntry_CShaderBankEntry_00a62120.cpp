@@ -25,6 +25,9 @@
 //   bound a CMemoryDataInputStream dtor spelling at 0x00993B10) are replaced by the shared engine/CDataInputStream.h /
 //   engine/CMemoryDataInputStream.h classes, whose compiler-generated destructor calls ~CDataStream 0x00993B10 directly
 //   (??1CDataStream@@UAE@XZ, Ego_r.pdb 0x00AFBBB0 + FableWin.pdb 0x03080440; engine/CDataInputStream.h retry11a note).
+#define FABLE_RETAIL_CCHARSTRING   // same body as the landed vector::_M_insert_overflow 0x00433530
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE   // same body as the landed vector::_M_insert_overflow 0x00433530
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared here: vector::resize 0x00464931
 #include "fable_compiler.h"
 // Naming (NF129, 2026-11-20, q4249): ReadNullTerminatedString is virtual in both PDBs (?ReadNullTerminatedString@CMemoryDataInputStream@@UAE?AVCCharString@@XZ,
 //   Ego_r 0x00AFDBE0 / FableWin 0x03084F50), overriding CDataInputStream's virtual; the local model's vtable data member becomes the

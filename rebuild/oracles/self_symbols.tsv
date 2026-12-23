@@ -18985,7 +18985,7 @@ address	symbol	status	leaf_given
 00a55df0	??DCMatrix3x4@@QBE?AV0@ABV0@@Z	MATCH	??DCMatrix3x4
 00a560a0	?IsIdentity@CMatrix3x4@@QBE_NXZ	RELOCATION_MATCH	IsIdentity
 00a56180	?Equals@CMatrix3x4@@QBE_NABV1@@Z	RELOCATION_MATCH	Equals
-00a56aa0	??0CCardinalSpline@@QAE@ABVC3DVector@@0M_N@Z	RELOCATION_MATCH	??0CCardinalSpline@@
+00a56aa0	??0CCardinalSpline@@QAE@ABVC3DVector@@0M_N@Z	RELOCATION_MATCH	??0CCardinalSpline@@QAE@ABVC3DVector@@0M_N@Z
 00a56b80	?GetLowestX@C2DLineF@@QBEMXZ	MATCH	GetLowestX
 00a56bb0	?GetHighestX@C2DLineF@@QBEMXZ	MATCH	GetHighestX
 00a56be0	?GetLowestY@C2DLineF@@QBEMXZ	MATCH	GetLowestY
@@ -19101,7 +19101,7 @@ address	symbol	status	leaf_given
 00a61fb0	?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	MATCH	?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z
 00a62020	??0CShaderDataBank@@QAE@XZ	RELOCATION_MATCH	??0CShaderDataBank@
 00a62050	?CloseShaders@CShaderDataBank@@AAEXXZ	RELOCATION_MATCH	CloseShaders
-00a62120	??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z	RELOCATION_MATCH	CShaderBankEntry
+00a62120	??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z	RELOCATION_MATCH	??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z
 00a62580	?CreateCRC@CShaderBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CShaderBankStateBlock@@UAEKXZ
 00a62860	??_GCShaderDataBank@@UAEPAXI@Z	RELOCATION_MATCH	??_GCShaderDataBank
 00a628b0	??_GCShaderBankEntry@@UAEPAXI@Z	RELOCATION_MATCH	??_GCShaderBankEntry@@UAEPAXI@Z
@@ -19880,7 +19880,7 @@ address	symbol	status	leaf_given
 00ab1070	??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@IABV1@ABU__false_type@0@@Z	MATCH	??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@IABV1@ABU__false_type@0@@Z
 00ab1120	??$__uninitialized_copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABU__false_type@0@@Z
 00ab1160	?Copy_SElement52_00ab1160@@YIPAUSElement52@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	Copy_SElement52_00ab1160
-00ab1660	??0C3DAnimationBuilder@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationBuilder
+00ab1660	??0C3DAnimationBuilder@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationBuilder@@QAE@XZ
 00ab2a80	??$__copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
 00ab2c20	??$__destroy_aux@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@0ABU__false_type@0@@Z
 00ab3300	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@V?$allocator@V?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@V?$allocator@
@@ -20066,7 +20066,7 @@ address	symbol	status	leaf_given
 00ac4d70	?ConvertStream@CVertexStreamConverter@@QAEXPBXJABVCVertexStreamFormat@@PAXJ1KABVCVertexCompressionParams@@@Z	RELOCATION_MATCH	ConvertStream
 00ac4ec0	?GetChunkInfo@CMirroredTextureHighlightsChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	?GetChunkInfo@CMirroredTextureHighlightsChunk@@UBE?BVCCharString@@XZ
 00ac4f50	?WriteToFile@CMirroredTextureHighlightsChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	?WriteToFile@CMirroredTextureHighlightsChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
-00ac5080	?ReadFromFile@CMirroredTextureHighlightsChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	RELOCATION_MATCH	ReadFromFile@CMirroredTextureHighlightsChunk
+00ac5080	?ReadFromFile@CMirroredTextureHighlightsChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	RELOCATION_MATCH	?ReadFromFile@CMirroredTextureHighlightsChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
 00ac5190	??0CMapFilenames@C3DMeshFileEngineMaterialChunk@@QAE@XZ	RELOCATION_MATCH	??0CMapFilenames@
 00ac51d0	?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ
 00ac5260	?CalculateMapFlags@C3DMeshFileEngineMaterialChunk@@AAEXXZ	MATCH	?CalculateMapFlags@C3DMeshFileEngineMaterialChunk@@AAEXXZ
@@ -20298,8 +20298,8 @@ address	symbol	status	leaf_given
 00ae7760	??$__partial_sort@PAU?$pair@JK@std@@U12@U?$less@U?$pair@JK@std@@@2@@std@@YIXPAU?$pair@JK@0@000U?$less@U?$pair@JK@std@@@0@@Z	RELOCATION_MATCH	??$__partial_sort@
 00ae7880	??0?$vector@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@V?$allocator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@2@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@V?$allocator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@2@@std@@QAE@I@Z
 00ae7be0	??$__introsort_loop@PAU?$pair@JK@std@@U12@HU?$less@U?$pair@JK@std@@@2@@std@@YIXPAU?$pair@JK@0@00HU?$less@U?$pair@JK@std@@@0@@Z	RELOCATION_MATCH	??$__introsort_loop@
-00ae7ef0	??1?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@VC3DGroup2@@V?$allocator@
-00ae7fa0	?_M_clear@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@VC3DGroup2@@V?$allocator@
+00ae7ef0	??1?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAE@XZ
+00ae7fa0	?_M_clear@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEXXZ
 00ae80f0	?reserve@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@
 00ae81f0	?_M_insert_overflow@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEXPAVC3DGroup2@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
 00ae83d0	?push_back@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXABVC3DGroup2@@@Z	RELOCATION_MATCH	?push_back@
@@ -20614,7 +20614,7 @@ address	symbol	status	leaf_given
 00b21630	?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
 00b217d0	?InterpolateTo@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXABV123@M@Z	RELOCATION_MATCH	?InterpolateTo@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXABV123@M@Z
 00b21a00	??0CSplinePosParamData@@QAE@PAVCCardinalSpline@@@Z	RELOCATION_MATCH	??0CSplinePosParamData
-00b21c90	?ReadBinary@CSplinePosParamData@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	ReadBinary@CSplinePosParamData
+00b21c90	?ReadBinary@CSplinePosParamData@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	?ReadBinary@CSplinePosParamData@@QAEXAAVCDataInputStream@@@Z
 00b21dd0	??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCardinalSpline@@@Z	RELOCATION_MATCH	??0CSplineRandomOffsetData
 00b21e90	?DatabaseSerialise@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@3@@Z	RELOCATION_MATCH	?DatabaseSerialise@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@3@@Z
 00b22eb0	??_GCBufferOwner_00b22eb0@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CBufferOwner_00b22eb0
@@ -33739,3 +33739,11 @@ address	symbol	status	leaf_given
 00948880	?Drink@CAIStateGroup_GoToPub@@IAE_NXZ	RELOCATION_MATCH	?Drink@CAIStateGroup_GoToPub@@IAE_NXZ
 00af4360	?GetComponentOfType@CParticleSystem@NParticleEngine@@QAEPAVCPSCBase@2@W4EPSCType@2@K@Z	RELOCATION_MATCH	?GetComponentOfType@CParticleSystem@NParticleEngine@@QAEPAVCPSCBase@2@W4EPSCType@2@K@Z
 00af7730	?insert@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@PAU32@ABU32@@Z	RELOCATION_MATCH	?insert@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@PAU32@ABU32@@Z
+009a8150	?SetBankAlias@CBankFileManager@@QAEXABVCCharString@@0@Z	RELOCATION_MATCH	?SetBankAlias@CBankFileManager@@QAEXABVCCharString@@0@Z
+009ceae0	?AllocateBuffers@CBankFile@@AAEXK@Z	RELOCATION_MATCH	?AllocateBuffers@CBankFile@@AAEXK@Z
+009f5690	??0CInputEventPackage@@QAE@AAVCAFile@@@Z	RELOCATION_MATCH	??0CInputEventPackage@@QAE@AAVCAFile@@@Z
+00aa64e0	?AddTangent@C3DMeshFileXUVTangentChunk@@QAEXABVC3DVector@@0@Z	RELOCATION_MATCH	?AddTangent@C3DMeshFileXUVTangentChunk@@QAEXABVC3DVector@@0@Z
+00aa87e0	?RegisterSubChunkType@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z	RELOCATION_MATCH	?RegisterSubChunkType@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+00abcec0	?AddTriangle@C3DMeshFileTrianglesChunk@@QAEXABVC3DTriangle2@@@Z	RELOCATION_MATCH	?AddTriangle@C3DMeshFileTrianglesChunk@@QAEXABVC3DTriangle2@@@Z
+00ae3a60	?ReadGroups@CParticleProgram@@CIXAAVCDataInputStream@@AAV?$CArray@VC3DGroup2@@@@@Z	RELOCATION_MATCH	?ReadGroups@CParticleProgram@@CIXAAVCDataInputStream@@AAV?$CArray@VC3DGroup2@@@@@Z
+00bd2a90	?InitialiseBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEXABVC3DMesh2@@@Z	RELOCATION_MATCH	?InitialiseBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEXABVC3DMesh2@@@Z

@@ -1,0 +1,8 @@
+??0CInputEventPackage@@QAE@AAVCAFile@@@Z
+?AddTangent@C3DMeshFileXUVTangentChunk@@QAEXABVC3DVector@@0@Z
+?AddTriangle@C3DMeshFileTrianglesChunk@@QAEXABVC3DTriangle2@@@Z
+?AllocateBuffers@CBankFile@@AAEXK@Z
+?InitialiseBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEXABVC3DMesh2@@@Z
+?ReadGroups@CParticleProgram@@CIXAAVCDataInputStream@@AAV?$CArray@VC3DGroup2@@@@@Z
+?RegisterSubChunkType@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+?SetBankAlias@CBankFileManager@@QAEXABVCCharString@@0@Z

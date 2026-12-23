@@ -1,5 +1,5 @@
 // CMirroredTextureHighlightsChunk::ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&) -- read the index count, size TriangleVertexIndexList, then one unsigned long per index
-// Leaf: ReadFromFile@CMirroredTextureHighlightsChunk
+// Leaf: ?ReadFromFile@CMirroredTextureHighlightsChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AC5080, 233 bytes (`ret 0Ch`, virtual).
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0; CArray<unsigned long>::resize(n, const unsigned long&)
 // 0x00464931 (manifest label "push_back" is wrong; landed family shape).
@@ -12,6 +12,7 @@
 // NF48 (round 7): CArray<unsigned long> is the shared engine/CArray.h (a public STLport 4.6.2 std::vector<unsigned long>,
 // a local begin/end/capacity model before); resize(n, const unsigned long&) is vector<unsigned long>::resize 0x00464931
 // (?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z), kept out of line by FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE.
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared here: vector::resize 0x00464931
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
 #include "engine/CArray.h"

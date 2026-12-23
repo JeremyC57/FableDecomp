@@ -28,6 +28,7 @@
 //   and 0x00AA30C8 `movaps xmm0,[edx]` .. `movaps [edi+30h],xmm4` (pointers re-read from the slots just stored) -- the shared
 //   engine/CMatrix4x4AlignedSSE.h GF_SSE_MATRIX_MULTIPLY kernel inside the inline CMatrix4x4::AlignedSetMultiply, the same site kind as
 //   the landed 0x00A9E1E0 (its per-site table: 35 plain C++ + 13 intrinsic spellings, none re-reads the homed pointers).
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared here: vector::resize 0x00464931
 #include "fable_compiler.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_C3DANIMATIONMANAGER_BONETRANSFORM

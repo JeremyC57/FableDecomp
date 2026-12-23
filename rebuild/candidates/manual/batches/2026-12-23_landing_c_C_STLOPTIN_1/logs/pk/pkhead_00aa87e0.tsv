@@ -1,0 +1,21 @@
+# leaf ?RegisterSubChunkType@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCChunkedFileChunk@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@QAEPAV?$CCountedPointer@VCChunkedFileChunk@@@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCChunkedFileChunk@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@QAEXPAV?$CCountedPointer@VCChunkedFileChunk@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Construct@V?$CCountedPointer@VCChunkedFileChunk@@@@V1@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	y	??$__uninitialized_copy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@@std@@YAPAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	y	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCChunkedFileChunk@@@@IV1@@std@@YAPAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCChunkedFileChunk@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_Destroy@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+NOADDR	NOADDR	-	-	pickany	74	-	n	y	??$__destroy_aux@PAV?$CCountedPointer@VCChunkedFileChunk@@@@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$__destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@V1@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$_Destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?_M_clear@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@IAEXXZ
+NEQ	NEQ	00aa94e0	a,b,c	pickany	254	218	y	y	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCChunkedFileChunk@@@@ABV3@ABU__false_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z

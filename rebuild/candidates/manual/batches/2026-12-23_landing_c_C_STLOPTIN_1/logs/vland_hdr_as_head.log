@@ -1,0 +1,65 @@
+addr       parity           behav  name
+00a56aa0   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+00a56aa0   RELOCATION_MATCH PASS   CCardinalSpline
+00aa87e0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa87e0   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aa87e0   RELOCATION_MATCH PASS   RegisterSubChunkType
+00ac5080   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00ac5080   WARN SHARED_HEADER_AVAILABLE CMirroredTextureHighlightsChunk (engine/CMirroredTextureHighlightsChunk.h)
+00ac5080   RELOCATION_MATCH PASS   ReadFromFile
+00ae7ef0   WARN SHARED_HEADER_AVAILABLE C3DVertexBlend2 (engine/C3DVertexBlend2.h)
+00ae7ef0   WARN SHARED_HEADER_AVAILABLE C3DGroup2 (engine/C3DGroup2.h)
+00ae7ef0   RELOCATION_MATCH PASS   ~vector
+00b3c4b0   WARN SHARED_HEADER_AVAILABLE CEngineResourceManager (engine/CEngineResourceManager.h)
+00b3c4b0   RELOCATION_MATCH PASS   BuildHWStipplePatterns
+
+WINS: 5
+  00a56aa0 RELOCATION_MATCH CCardinalSpline::??0CCardinalSpline@@QAE@ABVC3DVector@@0M_N@Z
+  00aa87e0 RELOCATION_MATCH CChunkedFileSuperChunk::?RegisterSubChunkType@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+  00ac5080 RELOCATION_MATCH CMirroredTextureHighlightsChunk::?ReadFromFile@CMirroredTextureHighlightsChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00ae7ef0 RELOCATION_MATCH std::vector::??1?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAE@XZ
+  00b3c4b0 RELOCATION_MATCH CEngineResourceManager::?BuildHWStipplePatterns@CEngineResourceManager@@AAEXABV?$CArray@E@@@Z
+addr       parity           behav  name
+00a62120   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a62120   WARN SHARED_HEADER_AVAILABLE CShaderDataBank (engine/CShaderDataBank.h)
+00a62120   RELOCATION_MATCH PASS   CShaderBankEntry
+00ab1660   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00ab1660   WARN SHARED_HEADER_AVAILABLE C3DAnimationBuilder (engine/C3DAnimationBuilder.h)
+00ab1660   RELOCATION_MATCH PASS   C3DAnimationBuilder
+00ad9f10   WARN SHARED_HEADER_AVAILABLE CVertexGroupBlockOptimiser (engine/CVertexGroupBlockOptimiser.h)
+00ad9f10   RELOCATION_MATCH PASS   AddBlocks
+00ae7fa0   WARN SHARED_HEADER_AVAILABLE C3DVertexBlend2 (engine/C3DVertexBlend2.h)
+00ae7fa0   WARN SHARED_HEADER_AVAILABLE C3DGroup2 (engine/C3DGroup2.h)
+00ae7fa0   RELOCATION_MATCH PASS   _M_clear
+00bd2a90   WARN SHARED_HEADER_AVAILABLE C3DBone2 (engine/C3DBone2.h)
+00bd2a90   WARN SHARED_HEADER_AVAILABLE C3DSkeletalMorph (engine/C3DSkeletalMorph.h)
+00bd2a90   RELOCATION_MATCH PASS   InitialiseBoneScalings
+
+WINS: 5
+  00a62120 RELOCATION_MATCH CShaderBankEntry::??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z
+  00ab1660 RELOCATION_MATCH C3DAnimationBuilder::??0C3DAnimationBuilder@@QAE@XZ
+  00ad9f10 RELOCATION_MATCH CVertexGroupBlockOptimiser::?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z
+  00ae7fa0 RELOCATION_MATCH std::vector::?_M_clear@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEXXZ
+  00bd2a90 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMesh::?InitialiseBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEXABVC3DMesh2@@@Z
+addr       parity           behav  name
+00aa64e0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa64e0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXUVTangentChunk (engine/C3DMeshFileXUVTangentChunk.h)
+00aa64e0   RELOCATION_MATCH PASS   AddTangent
+00abcec0   WARN SHARED_HEADER_AVAILABLE C3DTriangle2 (engine/C3DTriangle2.h)
+00abcec0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileTrianglesChunk (engine/C3DMeshFileTrianglesChunk.h)
+00abcec0   RELOCATION_MATCH PASS   AddTriangle
+00ae3a60   WARN SHARED_HEADER_AVAILABLE C3DVertexBlend2 (engine/C3DVertexBlend2.h)
+00ae3a60   WARN SHARED_HEADER_AVAILABLE C3DGroup2 (engine/C3DGroup2.h)
+00ae3a60   WARN SHARED_HEADER_AVAILABLE CParticleProgram (engine/CParticleProgram.h)
+00ae3a60   WARN RELOC_NAME: ?GetVertexBlends@C3DGroup2@@QAEPAVC3DVertexBlend2@@XZ -> 00ac4080 labelled 'C3DMeshFileGroupChunk::GetList'
+00ae3a60   RELOCATION_MATCH PASS   ReadGroups
+00b21c90   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00b21c90   RELOCATION_MATCH PASS   ReadBinary
+00a628b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  00aa64e0 RELOCATION_MATCH C3DMeshFileXUVTangentChunk::?AddTangent@C3DMeshFileXUVTangentChunk@@QAEXABVC3DVector@@0@Z
+  00abcec0 RELOCATION_MATCH C3DMeshFileTrianglesChunk::?AddTriangle@C3DMeshFileTrianglesChunk@@QAEXABVC3DTriangle2@@@Z
+  00ae3a60 RELOCATION_MATCH CParticleProgram::?ReadGroups@CParticleProgram@@CIXAAVCDataInputStream@@AAV?$CArray@VC3DGroup2@@@@@Z
+  00b21c90 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplinePosParamData::?ReadBinary@CSplinePosParamData@@QAEXAAVCDataInputStream@@@Z
+  00a628b0 RELOCATION_MATCH CShaderBankEntry::??_GCShaderBankEntry@@UAEPAXI@Z

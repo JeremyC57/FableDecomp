@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 1651 landed candidate objects
+orphan check: preprocessor cache 1707 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1650 hits (57 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0CInputEventPackage@@QAE@AAVCAFile@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AddTangent@C3DMeshFileXUVTangentChunk@@QAEXABVC3DVector@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddTriangle@C3DMeshFileTrianglesChunk@@QAEXABVC3DTriangle2@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AllocateBuffers@CBankFile@@AAEXK@Z: 1 landed objects define or reference it, 1 not cleared
+  ?InitialiseBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEXABVC3DMesh2@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ReadGroups@CParticleProgram@@CIXAAVCDataInputStream@@AAV?$CArray@VC3DGroup2@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?RegisterSubChunkType@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z: 14 landed objects define or reference it, 14 not cleared
+  ?SetBankAlias@CBankFileManager@@QAEXABVCCharString@@0@Z: 1 landed objects define or reference it, 1 not cleared

@@ -12,6 +12,7 @@
 //   InsertBlock's real body (landed 0x00AD92E0) sits in the TU out of line: with it visible VC7.1 knows `added` does not escape,
 //   so RemoveBlock's count load is scheduled above the RemainingBlocks byte store with retail's registers.
 //   find / reserve / push_back bodies are visible but out of line (VC7.1 then hoists &CurrentBlock->GroupToIndexMap and walks the group pointer).
+#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26   // only declared here: list::push_back 0x00ADCE10
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_VECTOR_RESERVE
 #define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE

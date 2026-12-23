@@ -47448,3 +47448,6 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?CEngineInternalPrimitiveGroup_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00bc67d0	00bc67d0
 ?RegisteredInstantiations@CTCShapeManager@@0V?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@A	013bad80	01229ab0
 ?LastSearchIndex@CIPhysicsFacesSegmentBase@@1V?$CArray@J@@A	013d2d48	0122aaf0
+?AddTangent@C3DMeshFileXUVTangentChunk@@QAEXABVC3DVector@@0@Z	00aa64e0	00aa64e0
+?ReadFromFile@CMirroredTextureHighlightsChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00ac5080	00ac5080
+?ReadBinary@CSplinePosParamData@@QAEXAAVCDataInputStream@@@Z	00b21c90	00b21c90
