@@ -1,0 +1,11 @@
+CCreatureAction_DropWeapon.h
+CEngine.h
+CMainGameComponent.h
+CPlayerGui.h
+CTCCarrying.h
+CTCCombat.h
+CTCPerceiveThing.h
+CThingAICreature.h
+CThingBuilding.h
+CThingCreatureBase.h
+NCameraModes_CTools.h

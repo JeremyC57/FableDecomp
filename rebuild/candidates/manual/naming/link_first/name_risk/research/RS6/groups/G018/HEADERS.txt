@@ -1,0 +1,7 @@
+CAnimationSet.h
+CBossDef.h
+CParentDefClassBase.h
+CPlayer.h
+CSimVoice.h
+CSpecialAbilitiesPhysicalShieldDef.h
+CTCHero.h

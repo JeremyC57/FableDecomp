@@ -1,0 +1,5 @@
+CDisplayViewManager.h
+CTCHeroStats.h
+CTCWeapon.h
+CUserProfileManager.h
+NThingShot_CTCShotDefinitionThrowPredictive.h

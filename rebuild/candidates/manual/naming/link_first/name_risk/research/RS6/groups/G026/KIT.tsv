@@ -1,0 +1,15 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00692620	RS6_G026	binder	binder	hand_port	?GetActionID@CCreatureActionBase@@QBEJXZ	0096ff10	
+00693dc0	RS6_G026	binder	binder	hand_port	??0CCreatureActionBase@@QAE@JJ@Z	00857e40	
+00855af0	RS6_G026	self	self	hand_port	??0CCreatureAction_BlockBase@@QAE@AAVCThingCreatureBase@@0JJ@Z	00855af0	
+008561c0	RS6_G026	binder	binder	hand_port	?ResetStrikeState@CCombatActionBase@@QAEXXZ	00857e40,00857f30,00858030	
+00857e40	RS6_G026	self	self	hand_port	??0CCombatActionBase@@IAE@J@Z	00857e40	
+00857f30	RS6_G026	binder	binder	hand_port	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	0066a690,0074dac0,00855af0,0087fd20,0087fdf0,008b84a0,008b8500,008bb0b0,008bfc40,008bfca0,008bfd00,008bfd60,008bfda0,008c27b0,008c39a0,008c4ea0,008c4f50,008c94d0,008c9cc0,008ca7c0,008cbca0,008cbd90,008ccc10,008cccd0,008e45b0,008e4640,008e46d0,008e49c0,008e6a70,008eda90,009082d0,00909e30,0090a1f0,00925330,00925440,00925560,00925700,00953120,009531c0,00953260,00953300,00953370,00953630,0095cb80,009621f0,00962920,0096af60,0096c010,0096ff10,009702d0,0097c760,0097c830,0097c920	
+008c39a0	RS6_G026	self	self	hand_port	??0CCreatureAction_BriarRoseShotFarOutof@@QAE@AAVCThingCreatureBase@@0@Z	008c39a0	
+008e46d0	RS6_G026	self	self	hand_port	??0CCreatureAction_ScorpionSummon@@QAE@AAVCThingCreatureBase@@0@Z	008e46d0	
+009082d0	RS6_G026	self	self	hand_port	??0CCreatureAction_TrollGetProjectile@@QAE@AAVCThingCreatureBase@@0@Z	009082d0	
+00976f30	RS6_G026	self	self	hand_port	??0CCreatureAction_JackShotFloat@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@@Z	00976f30	
+0097c760	RS6_G026	self	self	hand_port	??0CCreatureAction_ScorpionUnblockableLeftTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z	0097c760	
+0097c830	RS6_G026	self	self	hand_port	??0CCreatureAction_ScorpionUnblockableRightTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z	0097c830	
+0097c920	RS6_G026	self	self	hand_port	??0CCreatureAction_ScorpionPrepareTailPlunge@@QAE@AAVCThingCreatureBase@@0@Z	0097c920	
+0097da40	RS6_G026	binder	binder	hand_port	?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCombatActionBase@@_N@Z	0096ff10	

@@ -1,0 +1,20 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004e9c39	RS6_G025	binder	binder	hand_port	??$_Construct@VCShopItemDef@@V1@@std@@YIXPAVCShopItemDef@@ABV1@@Z	004e9c63,004ed353,004ed437	
+004e9c39	RS6_G025	self	self	hand_port	??$_Construct@VCShopItemDef@@V1@@std@@YIXPAVCShopItemDef@@ABV1@@Z	004e9c39	
+006aeb60	RS6_G025	binder	binder	hand_port	?IsRegionFollower@CTCRegionFollower@@QBE_NPBVCThing@@@Z	0094c900,0095f9a0	
+006aeb60	RS6_G025	self	self	hand_port	?IsRegionFollower@CTCRegionFollower@@QBE_NPBVCThing@@@Z	006aeb60	
+006af6d0	RS6_G025	binder	binder	hand_port	?SetThingStandingOn@CTCPhysicsBase@@QBEXPBV1@@Z	00723630,00725290,008e55e0	
+006af6d0	RS6_G025	self	self	hand_port	?SetThingStandingOn@CTCPhysicsBase@@QBEXPBV1@@Z	006af6d0	
+00739dd0	RS6_G025	binder	binder	hand_port	??1CAnimFilterOf2Groups@@UAE@XZ	0073ff40,00938180,00938250	
+007f9e70	RS6_G025	binder	binder	hand_port	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z	007f9f00,007f9ff0,007fa0e0,007fa160	
+007f9e70	RS6_G025	self	self	hand_port	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@ABEMPBVCThing@@@Z	007f9e70	
+007f9f00	RS6_G025	binder	binder	hand_port	??RCThingCompare_BestForTargeting2@@QBE_NPBVCThing@@0@Z	0080a140	
+00c13620	RS6_G025	binder	binder	hand_port	?Get@?$PKCFrallocStatic@UCSoundEvent@@@@QAEPAUCSoundEvent@@K@Z	00c123b0,00c125e0,00c12680,00c12720,00c12880	
+00c20390	RS6_G025	binder	binder	hand_port	??0CSoundPosition@@QAE@XZ	00c108a0,00c37840	
+00c20440	RS6_G025	binder	binder	hand_port	?SetLoopCount@CSoundPlayParameterOverride@@QAEXH@Z	00c37840,00c621b0	
+00c20840	RS6_G025	binder	binder	hand_port	?IsActive@CSoundEvent@@QBEJXZ	00c123b0,00c125e0,00c12720,00c12880	
+00c26580	RS6_G025	binder	binder	hand_port	?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	00c123b0	
+00c46f40	RS6_G025	binder	binder	hand_port	?ScaledQuery@CScaledQuery_Retail@@QAEMXZ	00c621b0,00c624c0	
+00c62180	RS6_G025	binder	binder	hand_port	?ReleaseHandle@CHandleOwner_00c62180@@QAEXJ@Z	00c471c0,00c621b0	
+00c62500	RS6_G025	binder	binder	hand_port	?RemoveHandle@CHandleOwner_00c62500@@QAEXPAUSContext_00c62500@@@Z	00c62530	
+00cbd510	RS6_G025	binder	binder	hand_port	??1CScriptBase@@UAE@XZ	00cdd190,00cdd1f0,00eed0b0,00eed280,00ef9190,00ef9f40,00efa420	

@@ -1,0 +1,24 @@
+group	row	name_the_row_takes	other_objects_copy_is	objects_with_such_a_copy	variants
+G001	00477964	??4CEngineLocalDetailObjectDef@@QAEAAV0@ABV0@@Z	different	1	different: 1 objects, e.g. 00477cd2
+G003	0065d8d0	??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@ABV0@@Z	different	2	different: 1 objects, e.g. 00659800; equal: 1 objects, e.g. 00660587
+G003	0073d860	??1CModeStandBase@@UAE@XZ	different	3	different: 3 objects, e.g. 008db030
+G008	0041c7b0	?_M_decr@_List_iterator_base@std@@QAEXXZ	different	59	equal: 56 objects, e.g. 0042899b; different: 3 objects, e.g. 0041e6d3
+G008	007a3b60	??$sort_heap@PAPAVCThing@@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@0VCThingCompare_NearestToPos@@@Z	different	1	different: 1 objects, e.g. 007a4140
+G009	00617d30	??$PeekTCDriver@$$CBVCTCDRegionExit@@@CThing@@QBE_NPAPBVCTCDRegionExit@@@Z	different	4	equal: 3 objects, e.g. 005fe840; different: 1 objects, e.g. 0064dd9a
+G010	006bfb10	?IsHouseBeingUsed@CTCBuyableHouse@@QBE_N_N@Z	same bytes, other call targets	1	same bytes, other call targets: 1 objects, e.g. 006c1250
+G011	0045326d	??0CHeroAbilityStatWeight@@QAE@XZ	different	1	different: 1 objects, e.g. 006765a0
+G017	0042b144	??$GetDef@VCDefClassBase@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	different	2	different: 1 objects, e.g. 0041e6d3; different: 1 objects, e.g. 00821a80
+G017	00440180	??$uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z	different	1	different: 1 objects, e.g. 00442350
+G017	00661ec0	?GetCombatManager@CThingCreatureBase@@QBEABVCCombatManager@@XZ	same bytes, other call targets	2	same bytes, other call targets: 2 objects, e.g. 00662410
+G018	00515250	??$__destroy_aux@PAVCMapInfo@@@std@@YIXPAVCMapInfo@@0ABU__false_type@0@@Z	different	1	different: 1 objects, e.g. 00519cd0
+G019	005f8a57	??$GetDef@VCSpecialAbilitiesFireballSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesFireballSpellDef@@@@@Z	different	1	different: 1 objects, e.g. 005ee49a
+G019	005f8ab9	??$GetDef@VCSpecialAbilitiesUnholyPowerDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesUnholyPowerDef@@@@@Z	different	1	different: 1 objects, e.g. 005ee49a
+G019	005f8b1b	??$GetDef@VCSpecialAbilitiesDivineWrathDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDivineWrathDef@@@@@Z	different	1	different: 1 objects, e.g. 005ee49a
+G020	00789238	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	different	10	equal: 8 objects, e.g. 0078fd60; different: 2 objects, e.g. 0078d250
+G020	007923c0	??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMessageEventDef@@@@@Z	different	9	different: 5 objects, e.g. 00832e60; equal: 3 objects, e.g. 0078fd60; different: 1 objects, e.g. 007be0f9
+G021	00806c00	??$__uninitialized_copy@PAVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABU__false_type@0@@Z	different	2	equal: 1 objects, e.g. 00804020; different: 1 objects, e.g. 008092d0
+G021	00806e10	??$__copy@PAVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	different	2	equal: 1 objects, e.g. 00804020; different: 1 objects, e.g. 00808520
+G021	00806ea0	??$__copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	different	2	equal: 1 objects, e.g. 00804020; different: 1 objects, e.g. 008085c0
+G021	00807980	??$__uninitialized_copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@0@@Z	different	3	equal: 2 objects, e.g. 00804020; different: 1 objects, e.g. 008085c0
+G021	008f87a0	?CreateSocket@LSocket@LHNetworkLib@@CIIABULAddress@2@W4LSOCKET_PROTOCOL@2@@Z	different	1	different: 1 objects, e.g. 008f99a0
+G021	008f8bb0	?ConvertSockaddr2LAddress@LSocket@LHNetworkLib@@CI_NABUsockaddr_in@@AAULAddress@2@@Z	different	1	different: 1 objects, e.g. 008f99a0

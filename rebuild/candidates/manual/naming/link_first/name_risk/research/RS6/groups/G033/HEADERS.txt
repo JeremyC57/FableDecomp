@@ -1,0 +1,4 @@
+CAnimationSet.h
+CHeroAbilityStatPackage.h
+CScriptConversation.h
+CThingCreatureBase.h

@@ -1,0 +1,1042 @@
+--- a/rebuild/src/compiled/00/4e/STLvectorCCardDef_Mallocateandcopy_004ec10f.cpp
++++ b/rebuild/src/compiled/00/4e/STLvectorCCardDef_Mallocateandcopy_004ec10f.cpp
+@@ -31,13 +31,13 @@
+ 
+ namespace std {
+ struct __false_type { __false_type() { } };
+-template <class T> void __fastcall _Construct(T* p, const T& value);   // 0x004EC08A
++template <class T1, class T2> void __fastcall _Construct(T1 *, T1 const&);   // 0x004EC08A
+ template <class InputIter, class ForwardIter>
+ FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
+ {
+     ForwardIter cur = result;
+     for (; first != last; ++first, ++cur)
+-        _Construct(&*cur, *first);
++        std::_Construct< CCardDef,CCardDef >(&*cur, *first);
+     return cur;
+ }
+ template <class T> struct allocator {           // STLport allocator<T>: empty
+--- a/rebuild/src/compiled/00/4f/std_uninitializedfilln_004fa516.cpp
++++ b/rebuild/src/compiled/00/4f/std_uninitializedfilln_004fa516.cpp
+@@ -15,13 +15,13 @@
+ };
+ namespace std {
+ struct __false_type { };
+-template <class T> void __fastcall _Construct(T* p, const T& val);                     // 0x004EC08A
++template <class T1, class T2> void __fastcall _Construct(T1 *, T1 const&);                     // 0x004EC08A
+ template <class _ForwardIter, class _Size, class _Tp>
+ FABLE_FORCEINLINE _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+ {
+     _ForwardIter __cur = __first;
+     for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
++        std::_Construct< CCardDef,CCardDef >(&*__cur, __x);
+     return __cur;
+ }
+ template <class _ForwardIter, class _Size, class _Tp>
+--- a/rebuild/src/compiled/00/66/unattributed_AssignTarget00669230_00669230.cpp
++++ b/rebuild/src/compiled/00/66/unattributed_AssignTarget00669230_00669230.cpp
+@@ -10,6 +10,10 @@
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0xd8, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 13 bodies of this shape.
++class CClass;
++class CThingCreatureBase;
++#define FABLE_RETAIL_CTHINGDEADCREATURE_SETKILLER_DECL
++#include "engine/CThingDeadCreature.h"
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+@@ -27,15 +31,21 @@
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
++class CThingCreatureBase;
+ struct CClass_00669230 {
+     unsigned char _pad[0xd8];
+     CBaseIntelligentPointer m_target;      // +0xd8
+     void AssignTarget_00669230(CBaseObject* thing);
+ };
+ 
+-void CClass_00669230::AssignTarget_00669230(CBaseObject* thing)
++__forceinline void CClass_00669230::AssignTarget_00669230(CBaseObject* thing)
+ {
+     CIntelligentPointer pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+-}
+\ No newline at end of file
++}
++
++void CThingDeadCreature::SetKiller(CThingCreatureBase const* a1)
++{
++    ((CClass_00669230*)this)->AssignTarget_00669230((CBaseObject*)a1);
++}
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeStandHappy_scalardeletingdestructor_0073ed20.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeStandHappy_scalardeletingdestructor_0073ed20.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeStandHappy_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeStandBored_scalardeletingdestructor_0073ee00.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeStandBored_scalardeletingdestructor_0073ee00.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeStandBored_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeScripted_scalardeletingdestructor_0073eed0.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeScripted_scalardeletingdestructor_0073eed0.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeScripted_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeScared_scalardeletingdestructor_0073efa0.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeScared_scalardeletingdestructor_0073efa0.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeScared_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeOutraged_scalardeletingdestructor_0073f070.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeOutraged_scalardeletingdestructor_0073f070.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeOutraged_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeSad_scalardeletingdestructor_0073f140.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeSad_scalardeletingdestructor_0073f140.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeSad_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeAttracted_scalardeletingdestructor_0073f210.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeAttracted_scalardeletingdestructor_0073f210.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeAttracted_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeCreeping_scalardeletingdestructor_0073f2e0.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeCreeping_scalardeletingdestructor_0073f2e0.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeCreeping_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeCheering_scalardeletingdestructor_0073f3b0.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeCheering_scalardeletingdestructor_0073f3b0.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeCheering_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeHeckling_scalardeletingdestructor_0073f480.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeHeckling_scalardeletingdestructor_0073f480.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeHeckling_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeHeroImitation_scalardeletingdestructor_0073f550.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeHeroImitation_scalardeletingdestructor_0073f550.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeHeroImitation_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeCurious_scalardeletingdestructor_0073f620.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeCurious_scalardeletingdestructor_0073f620.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeCurious_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeBully_scalardeletingdestructor_0073f6f0.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeBully_scalardeletingdestructor_0073f6f0.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeBully_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeCook_scalardeletingdestructor_0073f7c0.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeCook_scalardeletingdestructor_0073f7c0.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeCook_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeHandsBound_scalardeletingdestructor_0073f890.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeHandsBound_scalardeletingdestructor_0073f890.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeHandsBound_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeJackOfBladesVulnerable_scalardeletingdestructor_0073f960.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeJackOfBladesVulnerable_scalardeletingdestructor_0073f960.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeJackOfBladesVulnerable_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeVulnerable_scalardeletingdestructor_0073fa30.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeVulnerable_scalardeletingdestructor_0073fa30.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeVulnerable_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeUnderwater_scalardeletingdestructor_0073fb00.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeUnderwater_scalardeletingdestructor_0073fb00.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeUnderwater_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeCarryingGenericBox_scalardeletingdestructor_0073fbe0.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeCarryingGenericBox_scalardeletingdestructor_0073fbe0.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeCarryingGenericBox_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeSitFloor_scalardeletingdestructor_00740010.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeSitFloor_scalardeletingdestructor_00740010.cpp
+@@ -1,11 +1,12 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ // Naming (NF423 gen, 2026-11-25): the callee 0x008D71D0 now binds its PDB spelling ??1CModeSitBase@NCreatureMode@@UAE@XZ (the T1 tracker target; the self row's
+ //   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CModeSitFloor_Destruct@@YIXPAX@Z.
+ namespace NCreatureMode { class CModeSitBase { public: virtual ~CModeSitBase(); }; }
+ void* __fastcall CModeSitFloor_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 44);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 44))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     reinterpret_cast<NCreatureMode::CModeSitBase*>(mode)->NCreatureMode::CModeSitBase::~CModeSitBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeSitBench_scalardeletingdestructor_007400e0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeSitBench_scalardeletingdestructor_007400e0.cpp
+@@ -1,11 +1,12 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ // Naming (NF423 gen, 2026-11-25): the callee 0x008D71D0 now binds its PDB spelling ??1CModeSitBase@NCreatureMode@@UAE@XZ (the T1 tracker target; the self row's
+ //   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CModeSitBench_Destruct@@YIXPAX@Z.
+ namespace NCreatureMode { class CModeSitBase { public: virtual ~CModeSitBase(); }; }
+ void* __fastcall CModeSitBench_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 44);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 44))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     reinterpret_cast<NCreatureMode::CModeSitBase*>(mode)->NCreatureMode::CModeSitBase::~CModeSitBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeStunned_scalardeletingdestructor_00740220.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeStunned_scalardeletingdestructor_00740220.cpp
+@@ -1,11 +1,12 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ // Naming (NF423 gen, 2026-11-25): the callee 0x008D7580 now binds its PDB spelling ??1CModeOutOfActionBase@NCreatureMode@@UAE@XZ (the T1 tracker target; the self row's
+ //   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CModeStunned_Destruct@@YIXPAX@Z.
+ namespace NCreatureMode { class CModeOutOfActionBase { public: virtual ~CModeOutOfActionBase(); }; }
+ void* __fastcall CModeStunned_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 120);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 120))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     reinterpret_cast<NCreatureMode::CModeOutOfActionBase*>(mode)->NCreatureMode::CModeOutOfActionBase::~CModeOutOfActionBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDazed_scalardeletingdestructor_00740310.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDazed_scalardeletingdestructor_00740310.cpp
+@@ -1,11 +1,12 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ // Naming (NF423 gen, 2026-11-25): the callee 0x008D7580 now binds its PDB spelling ??1CModeOutOfActionBase@NCreatureMode@@UAE@XZ (the T1 tracker target; the self row's
+ //   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CModeDazed_Destruct@@YIXPAX@Z.
+ namespace NCreatureMode { class CModeOutOfActionBase { public: virtual ~CModeOutOfActionBase(); }; }
+ void* __fastcall CModeDazed_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 120);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 120))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     reinterpret_cast<NCreatureMode::CModeOutOfActionBase*>(mode)->NCreatureMode::CModeOutOfActionBase::~CModeOutOfActionBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesDeath_scalardeletingdestructor_00740610.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesDeath_scalardeletingdestructor_00740610.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeJackOfBladesDeath_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeUnderground_scalardeletingdestructor_007407f0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeUnderground_scalardeletingdestructor_007407f0.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeUnderground_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeKnockedDown_scalardeletingdestructor_007408c0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeKnockedDown_scalardeletingdestructor_007408c0.cpp
+@@ -1,9 +1,10 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ extern void __fastcall CModeKnockedDown_Destruct(void* mode);
+ void* __fastcall CModeKnockedDown_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 28);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 28))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     CModeKnockedDown_Destruct(mode);
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeForcePushed_scalardeletingdestructor_00740990.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeForcePushed_scalardeletingdestructor_00740990.cpp
+@@ -1,9 +1,10 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ extern void __fastcall CModeForcePushed_Destruct(void* mode);
+ void* __fastcall CModeForcePushed_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 28);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 28))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     CModeForcePushed_Destruct(mode);
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeBerserk_scalardeletingdestructor_00740a60.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeBerserk_scalardeletingdestructor_00740a60.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeBerserk_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeWading_scalardeletingdestructor_00740b30.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeWading_scalardeletingdestructor_00740b30.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeWading_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeBattleCharge_scalardeletingdestructor_00740c00.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeBattleCharge_scalardeletingdestructor_00740c00.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeBattleCharge_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeAssassinRush_scalardeletingdestructor_00740cd0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeAssassinRush_scalardeletingdestructor_00740cd0.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeAssassinRush_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDrinkingFromTankard_scalardeletingdestructor_00740da0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDrinkingFromTankard_scalardeletingdestructor_00740da0.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeDrinkingFromTankard_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeEatingAtTable_scalardeletingdestructor_00740e70.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeEatingAtTable_scalardeletingdestructor_00740e70.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeEatingAtTable_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeHoldJug_scalardeletingdestructor_00740f40.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeHoldJug_scalardeletingdestructor_00740f40.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeHoldJug_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeServeCustomer_scalardeletingdestructor_00741010.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeServeCustomer_scalardeletingdestructor_00741010.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeServeCustomer_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeFillJug_scalardeletingdestructor_007410e0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeFillJug_scalardeletingdestructor_007410e0.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeFillJug_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDrunk_scalardeletingdestructor_007411b0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDrunk_scalardeletingdestructor_007411b0.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeDrunk_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeArmsOffTable_scalardeletingdestructor_00741280.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeArmsOffTable_scalardeletingdestructor_00741280.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeArmsOffTable_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeRollAround_scalardeletingdestructor_00741560.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeRollAround_scalardeletingdestructor_00741560.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeRollAround_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeCaged_scalardeletingdestructor_00741630.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeCaged_scalardeletingdestructor_00741630.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeCaged_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeSummonerDie_scalardeletingdestructor_00741700.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeSummonerDie_scalardeletingdestructor_00741700.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeSummonerDie_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeChargeForcePush_scalardeletingdestructor_007417d0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeChargeForcePush_scalardeletingdestructor_007417d0.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeChargeForcePush_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeGuildmasterConcentrate_scalardeletingdestructor_007418a0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeGuildmasterConcentrate_scalardeletingdestructor_007418a0.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeGuildmasterConcentrate_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDragonRearUp_scalardeletingdestructor_00741b30.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDragonRearUp_scalardeletingdestructor_00741b30.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeDragonRearUp_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeHitByEpicSpell_scalardeletingdestructor_00741ce0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeHitByEpicSpell_scalardeletingdestructor_00741ce0.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeHitByEpicSpell_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDragonStrafe_scalardeletingdestructor_00743960.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDragonStrafe_scalardeletingdestructor_00743960.cpp
+@@ -1,9 +1,10 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ extern void __fastcall CModeDragonStrafe_Destruct(void* mode);
+ void* __fastcall CModeDragonStrafe_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 56);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 56))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     CModeDragonStrafe_Destruct(mode);
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/81/CVectorMapMorph20_Add_0081d7d0.cpp
++++ b/rebuild/src/compiled/00/81/CVectorMapMorph20_Add_0081d7d0.cpp
+@@ -17,11 +17,12 @@
+     SMorphPair20(const long& key, const SMorphEntry20& value) : first(key), second(value) { }
+ };
+ 
++struct SPair24;
++class CRetailVector_SPair24 { public: void PushBack_SPair24_0081d620(SPair24 const&); };
+ struct CMorphPairVector20 {
+     SMorphPair20* m_pFirst;
+     SMorphPair20* m_pLast;
+     SMorphPair20* m_pEnd;
+-    void PushBack(const SMorphPair20& pair);   // 0x0081D620
+ };
+ 
+ struct CVectorMap_Morph20 {
+@@ -35,7 +36,7 @@
+ {
+     {
+         SMorphPair20 pair(key, value);
+-        m_vector.PushBack(pair);
++        ((CRetailVector_SPair24*)&m_vector)->PushBack_SPair24_0081d620((SPair24 const&)pair);
+     }
+     Dirty = true;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeCarryingWeaponStand_scalardeletingdestructor_008e3610.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeCarryingWeaponStand_scalardeletingdestructor_008e3610.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeCarryingWeaponStand_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 104))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeCreatureIsProjectile_scalardeletingdestructor_008e3660.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeCreatureIsProjectile_scalardeletingdestructor_008e3660.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeCreatureIsProjectile_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 116);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 116))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeRockTrollVulnerable_scalardeletingdestructor_008e36b0.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeRockTrollVulnerable_scalardeletingdestructor_008e36b0.cpp
+@@ -1,9 +1,10 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ extern void __fastcall CModeRockTrollVulnerable_Destruct(void* mode);
+ void* __fastcall CModeRockTrollVulnerable_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 32);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 32))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     CModeRockTrollVulnerable_Destruct(mode);
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeScorpionKingExhausted_scalardeletingdestructor_008e3820.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeScorpionKingExhausted_scalardeletingdestructor_008e3820.cpp
+@@ -1,12 +1,13 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+ class CModeStandBase {
+ public:
+     virtual ~CModeStandBase();   // 0x0073D860
+ };
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ void* __fastcall CModeScorpionKingExhausted_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 108);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 108))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeConversation_scalardeletingdestructor_008e39d0.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeConversation_scalardeletingdestructor_008e39d0.cpp
+@@ -1,9 +1,10 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ extern void __fastcall CModeConversation_Destruct(void* mode);
+ void* __fastcall CModeConversation_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 36);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 36))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     CModeConversation_Destruct(mode);
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/94/NCreatureModeCModeSitTavernStool_scalardeletingdestructor_0094b5d0.cpp
++++ b/rebuild/src/compiled/00/94/NCreatureModeCModeSitTavernStool_scalardeletingdestructor_0094b5d0.cpp
+@@ -1,11 +1,12 @@
++#include "engine/CAnimFilterOfGroup.h"
+ #pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
++
+ // Naming (NF423 gen, 2026-11-25): the callee 0x008D71D0 now binds its PDB spelling ??1CModeSitBase@NCreatureMode@@UAE@XZ (the T1 tracker target; the self row's
+ //   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CModeSitTavernStool_Destruct@@YIXPAX@Z.
+ namespace NCreatureMode { class CModeSitBase { public: virtual ~CModeSitBase(); }; }
+ void* __fastcall CModeSitTavernStool_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+ {
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 44);
++    ((CAnimFilterOfGroup*)(static_cast<unsigned char*>(mode) + 44))->CAnimFilterOfGroup::~CAnimFilterOfGroup();
+     reinterpret_cast<NCreatureMode::CModeSitBase*>(mode)->NCreatureMode::CModeSitBase::~CModeSitBase();
+     if (flags & 1)
+         operator delete(mode);
+--- a/rebuild/src/compiled/00/ca/CBasePin_CEntryConstructor_00cab370.cpp
++++ b/rebuild/src/compiled/00/ca/CBasePin_CEntryConstructor_00cab370.cpp
+@@ -19,8 +19,8 @@
+ struct GUID {ULONG Data1;unsigned short Data2,Data3;unsigned char Data4[8];};
+ struct __declspec(novtable) IUnknown {virtual HRESULT __stdcall QueryInterface(const GUID&,void**)=0;virtual ULONG __stdcall AddRef()=0;virtual ULONG __stdcall Release()=0;};
+ struct __declspec(novtable) INonDelegatingUnknown {virtual HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**)=0;virtual ULONG __stdcall NonDelegatingAddRef()=0;virtual ULONG __stdcall NonDelegatingRelease()=0;};
+-class CBaseObject { public:CBaseObject(const char*);~CBaseObject();private:CBaseObject(const CBaseObject&);void operator=(const CBaseObject&);}; // release build: debug object-name/cookie fields absent
+-struct __declspec(novtable) CUnknown:INonDelegatingUnknown,CBaseObject {IUnknown* const m_pUnknown;volatile LONG m_cRef;CUnknown(const char*,IUnknown*);virtual ~CUnknown(){};HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingAddRef();ULONG __stdcall NonDelegatingRelease();};
++class CMyBaseObject { public:CMyBaseObject(const char*);~CMyBaseObject();private:CMyBaseObject(const CMyBaseObject&);void operator=(const CMyBaseObject&);}; // release build: debug object-name/cookie fields absent
++struct __declspec(novtable) CUnknown:INonDelegatingUnknown,CMyBaseObject {IUnknown* const m_pUnknown;volatile LONG m_cRef;CUnknown(const char*,IUnknown*);virtual ~CUnknown(){};HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingAddRef();ULONG __stdcall NonDelegatingRelease();};
+ class CBaseFilter;struct IBaseFilter;struct IMemAllocator;struct IMemInputPin;struct IMediaSample;struct IEnumMediaTypes;struct IGraphConfig;
+ typedef enum _PinDirection {PINDIR_INPUT,PINDIR_OUTPUT} PIN_DIRECTION;
+ struct AM_MEDIA_TYPE {GUID majortype,subtype;BOOL bFixedSizeSamples,bTemporalCompression;ULONG lSampleSize;GUID formattype;IUnknown* pUnk;ULONG cbFormat;unsigned char* pbFormat;};
+--- a/rebuild/src/compiled/00/ca/CBasePin_CBasePin_00cac070.cpp
++++ b/rebuild/src/compiled/00/ca/CBasePin_CBasePin_00cac070.cpp
+@@ -27,8 +27,8 @@
+ struct GUID {ULONG Data1;unsigned short Data2,Data3;unsigned char Data4[8];};
+ struct __declspec(novtable) IUnknown {virtual HRESULT __stdcall QueryInterface(const GUID&,void**)=0;virtual ULONG __stdcall AddRef()=0;virtual ULONG __stdcall Release()=0;};
+ struct __declspec(novtable) INonDelegatingUnknown {virtual HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**)=0;virtual ULONG __stdcall NonDelegatingAddRef()=0;virtual ULONG __stdcall NonDelegatingRelease()=0;};
+-class CBaseObject { public:CBaseObject(const wchar_t*);~CBaseObject();private:CBaseObject(const CBaseObject&);void operator=(const CBaseObject&);}; // release build: debug object-name/cookie fields absent
+-struct __declspec(novtable) CUnknown:INonDelegatingUnknown,CBaseObject {IUnknown* const m_pUnknown;LONG m_cRef;CUnknown(const wchar_t*,IUnknown*); /*CACC80*/ virtual ~CUnknown(){};HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingAddRef();ULONG __stdcall NonDelegatingRelease();};
++class CMyBaseObject { public:CMyBaseObject(const wchar_t*);~CMyBaseObject();private:CMyBaseObject(const CMyBaseObject&);void operator=(const CMyBaseObject&);}; // release build: debug object-name/cookie fields absent
++struct __declspec(novtable) CUnknown:INonDelegatingUnknown,CMyBaseObject {IUnknown* const m_pUnknown;LONG m_cRef;CUnknown(const wchar_t*,IUnknown*); /*CACC80*/ virtual ~CUnknown(){};HRESULT __stdcall NonDelegatingQueryInterface(const GUID&,void**);ULONG __stdcall NonDelegatingAddRef();ULONG __stdcall NonDelegatingRelease();};
+ class CBaseFilter;struct IBaseFilter;struct IMemAllocator;struct IMemInputPin;struct IMediaSample;struct IEnumMediaTypes;struct IGraphConfig;
+ typedef enum _PinDirection {PINDIR_INPUT,PINDIR_OUTPUT} PIN_DIRECTION;
+ struct AM_MEDIA_TYPE {GUID majortype,subtype;BOOL bFixedSizeSamples,bTemporalCompression;ULONG lSampleSize;GUID formattype;IUnknown* pUnk;ULONG cbFormat;unsigned char* pbFormat;};

@@ -1,0 +1,6 @@
+CAIStateGroupBase.h
+CAIStateGroup_ApprenticeHero.h
+CTCDPhysicalObstruction.h
+CThingCreatureBase.h
+NCameraModes_CTools.h
+NGraphicAppearance_CTCGraphicAppearance.h

@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0043ff30	RS6_G027	binder	binder	hand_port	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z	00438770,004387f0,00438990,00438a20,00438aa0,0043a080,0043a380	
+00739db0	RS6_G027	binder	binder	hand_port	??1CAnimFilterOfGroup@@UAE@XZ	00741490,00741980,00741a60,00741c10,00868100	
+00c17b10	RS6_G027	binder	binder	hand_port	??1CMorphableNode_00c185b0@@QAE@XZ	00c09b70,00c09f30,00c0f580,00c0f780,00c0fe40,00c10320,00c302b0,00c30300,00c30350,00c30550,00c30640,00c30730	
+00cbd510	RS6_G027	binder	binder	hand_port	??1CScriptBase@@UAE@XZ	00cdd1c0,00cdd220,00eee730,00eee9a0,00eeeea0,00eef5a0,00eef730,00eef8c0,00eefa20,00eefb80,00eefce0,00eefe40,00eeffa0,00efaf90,00efb110,00efb670,00efbbd0,00efc190,00efc4c0,00efc8a0	

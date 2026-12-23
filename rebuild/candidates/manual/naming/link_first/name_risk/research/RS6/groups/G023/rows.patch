@@ -1,0 +1,1130 @@
+--- a/rebuild/src/compiled/00/4d/std_map_T_004df7ff_map_004df7ff.cpp
++++ b/rebuild/src/compiled/00/4d/std_map_T_004df7ff_map_004df7ff.cpp
+@@ -21,7 +21,8 @@
+ };
+ }
+ 
+-std::map_T_004df7ff* std::map_T_004df7ff::map()
++class CSuitPartMap { public: CSuitPartMap(); };
++__forceinline std::map_T_004df7ff* std::map_T_004df7ff::map()
+ {
+     char* p;
+     char* q;
+@@ -29,4 +30,9 @@
+     { char b; q = &b; }
+     _Rb_tree_004dd12f(p, q);
+     return (map_T_004df7ff*)this;
+-}
+\ No newline at end of file
++}
++
++CSuitPartMap::CSuitPartMap()
++{
++    ((std::map_T_004df7ff*)this)->map();
++}
+--- a/rebuild/src/compiled/00/4e/CHeroSuitDef_CHeroSuitDef_004e0900.cpp
++++ b/rebuild/src/compiled/00/4e/CHeroSuitDef_CHeroSuitDef_004e0900.cpp
+@@ -14,13 +14,13 @@
+     CSubDefClassBase();                           // 0x0044C0C0
+ };
+ 
+-struct CMember_004df7ff {
+-    CMember_004df7ff();                              // 0x004DF7FF
++struct CSuitPartMap {
++    CSuitPartMap();                              // 0x004DF7FF
+ };
+ 
+ class CHeroSuitDef : public CSubDefClassBase { public:
+     unsigned char _pad[0x24];
+-    CMember_004df7ff m_member;                       // +0x28
++    CSuitPartMap m_member;                       // +0x28
+     virtual void v00();
+     CHeroSuitDef();
+ };
+--- a/rebuild/src/compiled/00/7b/CTCGuard_scalardeletingdestructor_007b5110.cpp
++++ b/rebuild/src/compiled/00/7b/CTCGuard_scalardeletingdestructor_007b5110.cpp
+@@ -1,13 +1,13 @@
+-class CTCGuard { public:
++class CTCGuard { public: virtual ~CTCGuard(); public:
+     void* vftable;
+ };
+ 
+-void __fastcall CTCGuard_dtor(CTCGuard* guard);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CTCGuard_scalar_deleting_destructor(CTCGuard* guard, int edx_unused, unsigned int flags)
+ {
+-    CTCGuard_dtor(guard);
++    ((CTCGuard*)(guard))->CTCGuard::~CTCGuard();
+     if (flags & 1)
+         operator delete(guard);
+     return guard;
+--- a/rebuild/src/compiled/00/7b/CTCCountedComponent007b5130_CTCCountedComponent007b5130_007b5130.cpp
++++ b/rebuild/src/compiled/00/7b/CTCCountedComponent007b5130_CTCCountedComponent007b5130_007b5130.cpp
+@@ -30,14 +30,14 @@
+     virtual ~CTCBase();                                 // 0x00686830
+ };
+ 
+-struct __declspec(novtable) CTCCountedComponent_007b5130 : CTCBase {
++struct __declspec(novtable) CTCGuard : CTCBase {
+     CCountedPointer m_pAction;                  // +0xc
+     long m_10;
+     CBuffer_007b4d60 m_buffer;                  // +0x14
+     virtual void v01();
+-    ~CTCCountedComponent_007b5130();
++    ~CTCGuard();
+ };
+ 
+-CTCCountedComponent_007b5130::~CTCCountedComponent_007b5130()
++CTCGuard::~CTCGuard()
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8c/CGameScriptThing_InitFromThing_008cffe0.cpp
++++ b/rebuild/src/compiled/00/8c/CGameScriptThing_InitFromThing_008cffe0.cpp
+@@ -2,6 +2,8 @@
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+ // Actual headers retained; native CThing differs from quarantined donor (nine component words, twelve-byte containers).
++class CThing;
++#define FABLE_RETAIL_CGAMESCRIPTTHING_INITFROMTHING_DECL
+ #include "fable_compiler.h"
+ #include "engine/CGameScriptThing.h"
+ #include "engine/CTCPhysicsBase.h"
+@@ -26,8 +28,13 @@
+ FABLE_STATIC_ASSERT(offsetof(GameScriptThingNative,ThingUID)==offsetof(CGameScriptThing,ThingUID));
+ FABLE_STATIC_ASSERT(offsetof(GameScriptThingNative,HomePos)==offsetof(CGameScriptThing,HomePos_X));
+ extern const float DELTA_NOTIONAL_ZERO;          //0129BA3C actual float0.0001, not a folded square literal
+-void GameScriptThingNative::InitFromThing(const CBaseObject& thing){
++__forceinline void GameScriptThingNative::InitFromThing(const CBaseObject& thing){
+  {IntelligentPointer temporary(const_cast<CBaseObject*>(&thing));CBaseObject* rebound=temporary.GetPItem();PThing.SetPItem(rebound);}Name=PThing.GetPItem()->Name;ThingUID=PThing.GetPItem()->UniqueID;DataString=PThing.GetPItem()->DataString;
+  if(!(HomePos.LengthSquared()>DELTA_NOTIONAL_ZERO*DELTA_NOTIONAL_ZERO)&&PThing.GetPItem()->Category==1)HomePos=PThing.GetPItem()->Home;
+  if(PThing.GetPItem()->GetPhysicsTC()){const Vector3& position=PThing.GetPItem()->GetPhysicsTC()->GetPosition();Pos=position;AngleXY=PThing.GetPItem()->GetPhysicsTC()->GetAngleXY();}
+-}
+\ No newline at end of file
++}
++
++void CGameScriptThing::InitFromThing(CThing const& a1)
++{
++    ((GameScriptThingNative*)this)->InitFromThing((CBaseObject const&)a1);
++}
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_UpdateThingAttachment_008d0200.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_UpdateThingAttachment_008d0200.cpp
+@@ -39,7 +39,7 @@
+ };
+ 
+ #pragma pack(push, 4)
+-class CGameScriptThing { public:                          // packed to 4: the 64-bit UID must not push the members past the vptr
++class CGameScriptThing { private: void InitFromThing(CThing const&); public:                          // packed to 4: the 64-bit UID must not push the members past the vptr
+     virtual void v00();
+     unsigned char             _pad04[8];
+     CIntelligentPointer_Retail m_thing;            // +0x0c
+@@ -47,7 +47,6 @@
+     __int64                   m_uid;               // +0x18
+     unsigned char             _pad20[0x24];
+     CWorld*                   m_pWorld;            // +0x44
+-    void InitFromThing(CThing_Retail* thing);      // 0x008CFFE0
+     virtual void UpdateThingAttachment();
+ };
+ #pragma pack(pop)
+@@ -57,6 +56,6 @@
+     if (m_thing.GetPItem() == 0 || m_thing.GetPItem()->m_dead) {
+         CThing_Retail* found = reinterpret_cast<CThing_Retail*>(reinterpret_cast<CThingManager*>((m_pWorld->GetThingManager()))->CThingManager::GetPThingWithUID((unsigned __int64)(m_uid)));
+         if (found)
+-            InitFromThing(found);
++            this->InitFromThing(*(CThing const*)found);
+     }
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/92/CAIStateGroupMinionFindPersonalSpace_IsSpaceInvader_0092e890.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupMinionFindPersonalSpace_IsSpaceInvader_0092e890.cpp
+@@ -111,18 +111,19 @@
+     bool IsModeActive(unsigned long) const;   // 0x0073A8A0
+ };
+ 
++class CThingCreatureBase;
+ struct CAIStateGroup_MinionFindPersonalSpace : CAIStateGroupBase {
+-    bool IsSpaceInvader(CThing* thing);
++    private: bool IsSpaceInvader(CThingCreatureBase const&) const; public:
+ };
+ 
+-bool CAIStateGroup_MinionFindPersonalSpace::IsSpaceInvader(CThing* thing)
++bool CAIStateGroup_MinionFindPersonalSpace::IsSpaceInvader(CThingCreatureBase const& thing) const
+ {
+-    if (thing != 0 && !(thing->m_flags91 & 1)) {
+-        CThingMotion* motion = ((CThingWithMotion*)thing)->PMotion;
++    if (((CThing*)&thing) != 0 && !(((CThing*)&thing)->m_flags91 & 1)) {
++        CThingMotion* motion = ((CThingWithMotion*)((CThing*)&thing))->PMotion;
+         if ((float)fabs(motion->PosX - motion->LastPosX) <= 1e-4f &&
+             (float)fabs(motion->PosY - motion->LastPosY) <= 1e-4f &&
+-            (float)fabs(motion->PosZ - motion->LastPosZ) <= 1e-4f && thing->HasTC(0x31)) {
+-            CTCCreatureModeManager* modes = (CTCCreatureModeManager*)thing->FindEntry(0x31)->second;
++            (float)fabs(motion->PosZ - motion->LastPosZ) <= 1e-4f && ((CThing*)&thing)->HasTC(0x31)) {
++            CTCCreatureModeManager* modes = (CTCCreatureModeManager*)((CThing*)&thing)->FindEntry(0x31)->second;
+             if (!modes->IsModeActive(8) && !modes->IsModeActive(9))
+                 return true;
+         }
+--- a/rebuild/src/compiled/00/92/CAIStateGroupMinionFindPersonalSpace_IsRunnable_0092e950.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupMinionFindPersonalSpace_IsRunnable_0092e950.cpp
+@@ -133,9 +133,8 @@
+     CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ 
+-struct CAIStateGroup_MinionFindPersonalSpace : CAIStateGroupBase {
++struct CAIStateGroup_MinionFindPersonalSpace : CAIStateGroupBase { private: bool IsSpaceInvader(CThingCreatureBase const&) const; public:
+     CIntelligentPointerCreature PSpaceInvader;  // +0x14
+-    bool IsSpaceInvader(CThingCreatureBase* creature);  // 0x0092E890
+     CThingCreatureBase* GetCreature() const { return (CThingCreatureBase*)PBrain->PCreature; }
+     virtual bool IsRunnable();
+ };
+@@ -155,7 +154,7 @@
+ 
+ bool CAIStateGroup_MinionFindPersonalSpace::IsRunnable()
+ {
+-    if (IsSpaceInvader(GetCreature())) {
++    if (this->IsSpaceInvader(*(CThingCreatureBase const*)(GetCreature()))) {
+         GetCreature()->PeekPos();                   // retail evaluates the position (result unused) before the static radius getter
+         float radius = CThingCreatureBase::GetPersonalSpaceRadius();
+         CCreatureVector found;
+@@ -170,7 +169,7 @@
+         }
+         for (CThingCreatureBase** it = found.m_pFirst; it != found.m_pLast; ++it) {
+             CThingCreatureBase* creature = *it;
+-            if (IsSpaceInvader(creature)) {
++            if (this->IsSpaceInvader(*(CThingCreatureBase const*)creature)) {
+                 PSpaceInvader = CIntelligentPointerCreature(creature);
+                 return true;
+             }
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_OnReplace_009331e0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_OnReplace_009331e0.cpp
+@@ -74,7 +74,7 @@
+ class CTCVillage { public:
+     unsigned char _pad[0xdc];
+     CIntelligentPointer<CThing> PCriminalHandler;   // +0xdc the guard assigned to the current criminal
+-    void SetCriminalHandler(CThing* guard);     // 0x00933280
++    void SetGuardWarningHero(CThingAICreature*);     // 0x00933280
+ };
+ class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
+ 
+@@ -91,7 +91,7 @@
+         if (village != 0) {
+             CThing* creature = PBrain->PCreature;
+             if (village->PCriminalHandler.Get() == creature)
+-                village->SetCriminalHandler(0);
++                village->SetGuardWarningHero(0);
+         }
+     }
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/93/unattributed_AssignTarget00933280_00933280.cpp
++++ b/rebuild/src/compiled/00/93/unattributed_AssignTarget00933280_00933280.cpp
+@@ -9,6 +9,9 @@
+ // with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
+ // +0xdc, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
+ // One of 17 bodies of this shape.
++class CThingAICreature;
++#define FABLE_RETAIL_CTCVILLAGE_SETGUARDWARNINGHERO_DECL
++#include "engine/CTCVillage.h"
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+@@ -25,15 +28,21 @@
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
++class CThingAICreature;
+ struct CClass_00933280 {
+     unsigned char _pad[0xdc];
+     CBaseIntelligentPointer m_target;      // +0xdc
+     void AssignTarget_00933280(CBaseObject* thing);
+ };
+ 
+-void CClass_00933280::AssignTarget_00933280(CBaseObject* thing)
++__forceinline void CClass_00933280::AssignTarget_00933280(CBaseObject* thing)
+ {
+     CIntelligentPointer pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+-}
+\ No newline at end of file
++}
++
++void CTCVillage::SetGuardWarningHero(CThingAICreature* a1)
++{
++    ((CClass_00933280*)this)->AssignTarget_00933280((CBaseObject*)a1);
++}
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0.cpp
+@@ -4,10 +4,11 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor held only by the RTTI-less vftable at 0x012B3594 (slot 8); the table's landed class name CIntelligentPointer_00c1fcc0 is itself descriptive, so it is not name evidence; class not determinable.
+ //   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c200d0(); void* ScalarDeletingDestructor_00c200b0(unsigned flags); };
++class SPair_00c200d0 { public: ~SPair_00c200d0(); };
++struct T {  void* ScalarDeletingDestructor_00c200b0(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_00c200b0(unsigned flags) {
+-    this->Dtor_00c200d0();
++    ((SPair_00c200d0*)this)->~SPair_00c200d0();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130.cpp
+@@ -4,10 +4,11 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor held only by the RTTI-less vftable at 0x012B35B8 (slot 8); the table's landed class name CIntelligentPointer_00c1fd60 is itself descriptive, so it is not name evidence; class not determinable.
+ //   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c20150(); void* ScalarDeletingDestructor_00c20130(unsigned flags); };
++class SPair_00c20150 { public: ~SPair_00c20150(); };
++struct T {  void* ScalarDeletingDestructor_00c20130(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_00c20130(unsigned flags) {
+-    this->Dtor_00c20150();
++    ((SPair_00c20150*)this)->~SPair_00c20150();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0.cpp
+@@ -4,10 +4,11 @@
+ //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+ //   Deleting destructor held only by the RTTI-less vftable at 0x012B35DC (slot 8); the table's landed class name CIntelligentPointer_00c1fe00 is itself descriptive, so it is not name evidence; class not determinable.
+ //   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c201d0(); void* ScalarDeletingDestructor_00c201b0(unsigned flags); };
++class SPair_00c201d0 { public: ~SPair_00c201d0(); };
++struct T {  void* ScalarDeletingDestructor_00c201b0(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::ScalarDeletingDestructor_00c201b0(unsigned flags) {
+-    this->Dtor_00c201d0();
++    ((SPair_00c201d0*)this)->~SPair_00c201d0();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp
+@@ -1,14 +1,16 @@
++#define FABLE_RETAIL_CNAMEDITEM_CNAMEDITEM_DECL
++#include "libpk/CItem.h"
+ class CLandscapeBackgroundPatch { public:
+ // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c202f0(CLandscapeBackgroundPatch* self);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c202f0(self);
++    ((CNamedItem*)self)->CNamedItem::~CNamedItem();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c26a80.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c26a80.cpp
+@@ -1,14 +1,16 @@
++#define FABLE_RETAIL_PKCWORKERTHREAD_PKCWORKERTHREAD_DECL
++#include "libpk/PKCThread.h"
+ class CLandscapeBackgroundPatch { public:
+ // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c26aa0(CLandscapeBackgroundPatch* self);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c26aa0(self);
++    ((PKCWorkerThread*)self)->PKCWorkerThread::~PKCWorkerThread();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c26ee0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c26ee0.cpp
+@@ -1,14 +1,16 @@
++#define FABLE_RETAIL_PKCSTREAMWORKERTHREAD_PKCSTREAMWORKERTHREAD_DECL
++#include "libpk/PKCThread.h"
+ class CLandscapeBackgroundPatch { public:
+ // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c26f00(CLandscapeBackgroundPatch* self);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c26f00(self);
++    ((PKCStreamWorkerThread*)self)->PKCStreamWorkerThread::~PKCStreamWorkerThread();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa70.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa70.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c36590(CLandscapeBackgroundPatch* self);
++class CResourceMapOwner_00c36590 { public: ~CResourceMapOwner_00c36590(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c36590(self);
++    ((CResourceMapOwner_00c36590*)(self))->~CResourceMapOwner_00c36590();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa90.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa90.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c37130(CLandscapeBackgroundPatch* self);
++class CResourceMap_00c37130 { public: ~CResourceMap_00c37130(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c37130(self);
++    ((CResourceMap_00c37130*)(self))->~CResourceMap_00c37130();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b640.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b640.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c2b220(CLandscapeBackgroundPatch* self);
++class CVtable_012b4268 { public: ~CVtable_012b4268(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c2b220(self);
++    ((CVtable_012b4268*)(self))->~CVtable_012b4268();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b660.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b660.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c2b380(CLandscapeBackgroundPatch* self);
++class CVtable_012b42b0 { public: ~CVtable_012b42b0(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c2b380(self);
++    ((CVtable_012b42b0*)(self))->~CVtable_012b42b0();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bf40.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bf40.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c2bf30(CLandscapeBackgroundPatch* self);
++class CEmitterCreateEntryVisitor { public: virtual ~CEmitterCreateEntryVisitor(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c2bf30(self);
++    ((CEmitterCreateEntryVisitor*)(self))->CEmitterCreateEntryVisitor::~CEmitterCreateEntryVisitor();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bf70.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bf70.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c2bf60(CLandscapeBackgroundPatch* self);
++class CEmitterDestroyEntryVisitor { public: virtual ~CEmitterDestroyEntryVisitor(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c2bf60(self);
++    ((CEmitterDestroyEntryVisitor*)(self))->CEmitterDestroyEntryVisitor::~CEmitterDestroyEntryVisitor();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c570.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c570.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c2c4d0(CLandscapeBackgroundPatch* self);
++class CVtable_012b45e8 { public: ~CVtable_012b45e8(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c2c4d0(self);
++    ((CVtable_012b45e8*)(self))->~CVtable_012b45e8();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2dca0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2dca0.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c2d9b0(CLandscapeBackgroundPatch* self);
++class SSegment { public: ~SSegment(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c2d9b0(self);
++    ((SSegment*)(self))->~SSegment();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c2/CPKSerialisedShaderGroup00c2ee80_Transfer_00c2ee80.cpp
++++ b/rebuild/src/compiled/00/c2/CPKSerialisedShaderGroup00c2ee80_Transfer_00c2ee80.cpp
+@@ -16,7 +16,7 @@
+ struct PKSerialiseCParser {
+     void*         m_pReader;                        // +0x00 (null when writing)
+     void*         m_pStream;                        // +0x04
+-    bool TransferVersion(unsigned long version);    // 0x00C31D40
++    unsigned char TransferVersion(unsigned long);    // 0x00C31D40
+ };
+ 
+ struct CPKSubRecordA { unsigned char _body[0x10]; bool Transfer(PKSerialiseCParser& parser); };   // 0x00C2F7D0
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3c0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3c0.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c2f3b0(CLandscapeBackgroundPatch* self);
++class CUnprovenTransferVisitor_00C2ED90 { public: virtual ~CUnprovenTransferVisitor_00C2ED90(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c2f3b0(self);
++    ((CUnprovenTransferVisitor_00C2ED90*)(self))->CUnprovenTransferVisitor_00C2ED90::~CUnprovenTransferVisitor_00C2ED90();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3f0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3f0.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c2f3e0(CLandscapeBackgroundPatch* self);
++class CUnprovenTransferVisitor_00C2EDC0 { public: virtual ~CUnprovenTransferVisitor_00C2EDC0(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c2f3e0(self);
++    ((CUnprovenTransferVisitor_00C2EDC0*)(self))->CUnprovenTransferVisitor_00C2EDC0::~CUnprovenTransferVisitor_00C2EDC0();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c303a0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c303a0.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c302b0(CLandscapeBackgroundPatch* self);
++class CVtable_012b4b48 { public: virtual ~CVtable_012b4b48(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c302b0(self);
++    ((CVtable_012b4b48*)(self))->CVtable_012b4b48::~CVtable_012b4b48();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c303c0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c303c0.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c30300(CLandscapeBackgroundPatch* self);
++class CVtable_012b4b90 { public: virtual ~CVtable_012b4b90(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c30300(self);
++    ((CVtable_012b4b90*)(self))->CVtable_012b4b90::~CVtable_012b4b90();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c303e0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c303e0.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c30350(CLandscapeBackgroundPatch* self);
++class CVtable_012b4bd8 { public: virtual ~CVtable_012b4bd8(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c30350(self);
++    ((CVtable_012b4bd8*)(self))->CVtable_012b4bd8::~CVtable_012b4bd8();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30a90.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30a90.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c309e0(CLandscapeBackgroundPatch* self);
++class CClass_00c309e0 { public: ~CClass_00c309e0(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c309e0(self);
++    ((CClass_00c309e0*)(self))->~CClass_00c309e0();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30e70.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30e70.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c30e20(CLandscapeBackgroundPatch* self);
++class CVtable_012b4cc0 { public: ~CVtable_012b4cc0(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c30e20(self);
++    ((CVtable_012b4cc0*)(self))->~CVtable_012b4cc0();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c32f10.cpp
+@@ -1,9 +1,10 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00c32bf0(); void* VecDel(unsigned flags); };
++class CResourceArray_00c32bf0 { public: ~CResourceArray_00c32bf0(); };
++struct T {  void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::VecDel(unsigned flags) {
+-    this->Dtor_00c32bf0();
++    ((CResourceArray_00c32bf0*)this)->~CResourceArray_00c32bf0();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33020.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33020.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c33040(CLandscapeBackgroundPatch* self);
++class CVtable_012b4f4c { public: virtual ~CVtable_012b4f4c(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c33040(self);
++    ((CVtable_012b4f4c*)(self))->CVtable_012b4f4c::~CVtable_012b4f4c();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c330c0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c330c0.cpp
+@@ -1,14 +1,15 @@
++#include "libpk/CVtable_012b4f60.h"
+ class CLandscapeBackgroundPatch { public:
+ // Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c330e0(CLandscapeBackgroundPatch* self);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c330e0(self);
++    ((CVtable_012b4f60*)(self))->CVtable_012b4f60::~CVtable_012b4f60();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33170.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33170.cpp
+@@ -1,10 +1,11 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00c33120(); void* VecDel(unsigned flags); };
++class CVtable_012b4f74 { public: virtual ~CVtable_012b4f74(); };
++struct T {  void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ #include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+-    this->Dtor_00c33120();
++    ((CVtable_012b4f74*)this)->CVtable_012b4f74::~CVtable_012b4f74();
+     if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c331a0.cpp
++++ b/rebuild/src/compiled/00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c331a0.cpp
+@@ -10,12 +10,12 @@
+     ~CScriptDefinitionManagerBase();                          // 0x00C33120
+ };
+ 
++class CVtable_012b4f84 { public: virtual void Close(); };
+ class CScriptDefinitionManager : public CScriptDefinitionManagerBase { public:                 // vtable 0x012B4F84
+-    void Shutdown_00c3c720();                       // 0x00C3C720
+     ~CScriptDefinitionManager();
+ };
+ 
+ CScriptDefinitionManager::~CScriptDefinitionManager()
+ {
+-    Shutdown_00c3c720();
++    ((CVtable_012b4f84*)this)->CVtable_012b4f84::Close();
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c34790.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c34790.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c34780(CLandscapeBackgroundPatch* self);
++class CVtable_012b4f9c { public: virtual ~CVtable_012b4f9c(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c34780(self);
++    ((CVtable_012b4f9c*)(self))->CVtable_012b4f9c::~CVtable_012b4f9c();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36740.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36740.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c36730(CLandscapeBackgroundPatch* self);
++class CEmitterClearCellsVisitor { public: virtual ~CEmitterClearCellsVisitor(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c36730(self);
++    ((CEmitterClearCellsVisitor*)(self))->CEmitterClearCellsVisitor::~CEmitterClearCellsVisitor();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36770.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36770.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c36760(CLandscapeBackgroundPatch* self);
++class CEmitterAddCellVisitor { public: virtual ~CEmitterAddCellVisitor(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c36760(self);
++    ((CEmitterAddCellVisitor*)(self))->CEmitterAddCellVisitor::~CEmitterAddCellVisitor();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36b50.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36b50.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c36b00(CLandscapeBackgroundPatch* self);
++class CVtable_012b5180 { public: ~CVtable_012b5180(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c36b00(self);
++    ((CVtable_012b5180*)(self))->~CVtable_012b5180();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37370.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37370.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c37360(CLandscapeBackgroundPatch* self);
++class CGridRestartVisitor { public: virtual ~CGridRestartVisitor(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c37360(self);
++    ((CGridRestartVisitor*)(self))->CGridRestartVisitor::~CGridRestartVisitor();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373e0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373e0.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c373d0(CLandscapeBackgroundPatch* self);
++class CGridEndVisitor { public: virtual ~CGridEndVisitor(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c373d0(self);
++    ((CGridEndVisitor*)(self))->CGridEndVisitor::~CGridEndVisitor();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37f20.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37f20.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c37f10(CLandscapeBackgroundPatch* self);
++class CVtable_012b528c { public: virtual ~CVtable_012b528c(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c37f10(self);
++    ((CVtable_012b528c*)(self))->CVtable_012b528c::~CVtable_012b528c();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3b090.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3b090.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c3b040(CLandscapeBackgroundPatch* self);
++class CVtable_012b5578 { public: ~CVtable_012b5578(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c3b040(self);
++    ((CVtable_012b5578*)(self))->~CVtable_012b5578();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c600.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c600.cpp
+@@ -1,10 +1,11 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00c3c5c0(); void* VecDel(unsigned flags); };
++class CVtable_012b5860 { public: virtual ~CVtable_012b5860(); };
++struct T {  void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ #include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+-    this->Dtor_00c3c5c0();
++    ((CVtable_012b5860*)this)->CVtable_012b5860::~CVtable_012b5860();
+     if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c810.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c810.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c331a0(CLandscapeBackgroundPatch* self);
++class CAIStateGroupBase_00c3c660 { public: ~CAIStateGroupBase_00c3c660(); };
+ #include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c331a0(self);
++    ((CAIStateGroupBase_00c3c660*)(self))->~CAIStateGroupBase_00c3c660();
+     if (flags & 1)
+         CodaFree(self);
+     return self;
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f090.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f090.cpp
+@@ -1,10 +1,11 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00c3f030(); void* VecDel(unsigned flags); };
++class CLimitedMixBuffer { public: virtual ~CLimitedMixBuffer(); };
++struct T {  void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ #include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+-    this->Dtor_00c3f030();
++    ((CLimitedMixBuffer*)this)->CLimitedMixBuffer::~CLimitedMixBuffer();
+     if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44f80.cpp
++++ b/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44f80.cpp
+@@ -47,9 +47,9 @@
+     ~CContainerB_00c44f80() { }
+ };
+ 
+-struct CLast_00c44f80 {                    // +0x80
++struct CPKArray {                    // +0x80
+     unsigned char _body[0x10];
+-    ~CLast_00c44f80();                     // 0x00C61BD0
++    ~CPKArray();                     // 0x00C61BD0
+ };
+ 
+ class CAmbientEmitter { public:
+@@ -58,7 +58,7 @@
+     PKCFrallocStatic<PKCTRRedblackNode> m_first;   // +8 (destructor 0x00C22A00, throw(): no state change precedes the call)
+     CContainerA_00c44f80 m_streams;        // +0x20
+     CContainerB_00c44f80 m_filters;        // +0x50
+-    CLast_00c44f80 m_last;                 // +0x80
++    CPKArray m_last;                 // +0x80
+     void ReleaseSounds();                  // 0x00C44B80 (landed ?ReleaseSounds@CAmbientEmitter@@QAEXXZ)
+     void ClearEvents();                    // 0x00C44D30 (landed ?ClearEvents@CAmbientEmitter@@QAEXXZ)
+     ~CAmbientEmitter();
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46d80.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46d80.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c46d30(CLandscapeBackgroundPatch* self);
++class CVtable_012b7df8 { public: ~CVtable_012b7df8(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c46d30(self);
++    ((CVtable_012b7df8*)(self))->~CVtable_012b7df8();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c474b0.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c474b0.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c62340(CLandscapeBackgroundPatch* self);
++class C00c62340 { public: void M(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c62340(self);
++    ((C00c62340*)(self))->M();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47e50.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47e50.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c47d60(CLandscapeBackgroundPatch* self);
++class CVtable_012b7f88 { public: ~CVtable_012b7f88(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c47d60(self);
++    ((CVtable_012b7f88*)(self))->~CVtable_012b7f88();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c4ceb0.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c4ceb0.cpp
+@@ -3,12 +3,12 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c4c370(CLandscapeBackgroundPatch* self);
++class CMasterObject_00c4c370 { public: ~CMasterObject_00c4c370(); };
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00c4c370(self);
++    ((CMasterObject_00c4c370*)(self))->~CMasterObject_00c4c370();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5ef40.cpp
++++ b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5ef40.cpp
+@@ -1,10 +1,11 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00c5eef0(); void* VecDel(unsigned flags); };
++class CActionParamCountedPointer_00c5eef0 { public: ~CActionParamCountedPointer_00c5eef0(); };
++struct T {  void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ #include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+-    this->Dtor_00c5eef0();
++    ((CActionParamCountedPointer_00c5eef0*)this)->~CActionParamCountedPointer_00c5eef0();
+     if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd2afd.cpp
++++ b/rebuild/src/compiled/00/cd/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_00cd2afd.cpp
+@@ -1,3 +1,5 @@
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_ASSIGN_DECL
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+ #pragma optimize("s",on)
+ // Leaf: ?Destroy_range@@YIXPAUPair@@0PAUAlloc@@@Z
+ // Byte-exact reconstruction of _Destroy_range<allocator<pair<unsigned long,CAnimationEntry> > >
+@@ -11,12 +13,11 @@
+     unsigned long c;   // +8
+     unsigned long d;   // +0xc  -> total 0x10 bytes
+     // this-call destroy: ecx=this(element ptr), one stack arg (allocator)
+-    void destroy(Alloc* al);
+ };
+ 
+ // _Destroy_range(pair* _First (ecx), pair* _Last (edx), allocator* _Al (stack))
+ void __fastcall Destroy_range(Pair* _First, Pair* _Last, Alloc* _Al)
+ {
+     for (; _First != _Last; ++_First)
+-        _First->destroy(_Al);
++        ((CScriptGameResourceObjectScriptedThingBase*)_First)->operator=(*(CScriptGameResourceObjectScriptedThingBase const*)_Al);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScriptCBattleGuard_Main_00d2c530.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScriptCBattleGuard_Main_00d2c530.cpp
+@@ -34,7 +34,7 @@
+  CScriptGameResourceObjectScriptedThingBase* PImp_Data;CCPPointerInfo* PImp_Info;
+  FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase():PImp_Data(0),PImp_Info(0){}
+  virtual ~CScriptGameResourceObjectScriptedThingBase(); //007E74D0 ordinary shared resource cleanup
+- virtual void Validate()const; //1 7E72C0
++protected: virtual void Validate() const; public: //1 7E72C0
+  virtual void SummonerLightningOrbAttackTarget(const CScriptThing&); //2 7E72D0
+  virtual void FireProjectileWeaponAtTarget(const CScriptThing&); //3 7E72E0
+  virtual void MoveToPosition(const C3DVector&,float,EScriptEntityMoveType,bool,bool); //4 7E72F0
+--- a/rebuild/src/compiled/00/d3/global_copyptrs_00d34fd0.cpp
++++ b/rebuild/src/compiled/00/d3/global_copyptrs_00d34fd0.cpp
+@@ -18,10 +18,11 @@
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
++namespace std { template <class T> class allocator; }
+ namespace std {
+ struct __false_type { };
+ struct random_access_iterator_tag { };
+-template <class T> class vector {
++template <class T, class A_ = std::allocator<T> > class vector {
+ public:
+     T* _M_start;
+     T* _M_finish;
+--- a/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPScreamerTrigger_Main_00def3b0.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPScreamerTrigger_Main_00def3b0.cpp
+@@ -52,8 +52,9 @@
+     CScriptThingVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+     ~CScriptThingVector();                          // 0x008AC970
+ };
+-bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+-bool __fastcall AreAllThingsInVectorDead(const CScriptThingVector& things);   // 0x00CBED00
++bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);namespace std { template <class T1> class allocator; }
++namespace std { template <class T1, class T2> class vector; }
++bool __fastcall AreAllThingsInVectorDead(std::vector<CScriptThing,std::allocator<CScriptThing> > const&);   // 0x00CBED00
+ #define VPAD1(a) virtual void a() const;
+ #define VPAD2(a) VPAD1(a##0) VPAD1(a##1)
+ #define VPAD4(a) VPAD2(a##0) VPAD2(a##1)
+@@ -125,7 +126,7 @@
+     if (IsActiveThreadTerminating())
+         return;
+     Game->GetAllThingsWithScriptName("EnemySeekingHero", enemies);
+-    while (!AreAllThingsInVectorDead(enemies)) {
++    while (!AreAllThingsInVectorDead((std::vector<CScriptThing,std::allocator<CScriptThing> > const&)enemies)) {
+         Game->NewScriptFrame();
+         if (IsActiveThreadTerminating())
+             return;
+--- a/rebuild/src/compiled/00/df/CRetailVectorCScriptThingRetail00dfde30_CRetailVectorCScriptThingRetail00dfde30_00dfde30.cpp
++++ b/rebuild/src/compiled/00/df/CRetailVectorCScriptThingRetail00dfde30_CRetailVectorCScriptThingRetail00dfde30_00dfde30.cpp
+@@ -11,9 +11,10 @@
+ 
+ struct CScriptThing_Retail {                                    // CScriptThing {vptr 0x01238C8C, object, count block}; engine/CScriptThing.h exists but only the 12-byte size matters here
+     unsigned char _body[0xc];
+-};
++};class CScriptThing;
+ 
+-void __fastcall ConstructCopy_CScriptThing_Retail(CScriptThing_Retail* dest, const CScriptThing_Retail& src);   // 0x008AC120
++
++namespace std { template <class T1, class T2> void __fastcall _Construct(T1 *, T1 const&); }   // 0x008AC120
+ 
+ struct CRetailVectorBase_CScriptThing_Retail {
+     CScriptThing_Retail* first;
+@@ -32,7 +33,7 @@
+ static inline CScriptThing_Retail* UninitializedCopy_CScriptThing_Retail(const CScriptThing_Retail* first, const CScriptThing_Retail* last, CScriptThing_Retail* result)
+ {
+     for (; first != last; ++first, ++result)
+-        ConstructCopy_CScriptThing_Retail(result, *first);
++        std::_Construct< CScriptThing,CScriptThing >((CScriptThing*)result, (CScriptThing const&)(*first));
+     return result;
+ }
+ 
+--- a/rebuild/src/compiled/00/e0/CEngineSubPrimitiveText_scalardeletingdestructor_00e00660.cpp
++++ b/rebuild/src/compiled/00/e0/CEngineSubPrimitiveText_scalardeletingdestructor_00e00660.cpp
+@@ -1,11 +1,13 @@
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CScriptBase.h"
+ #pragma optimize("t", on)
+ // Leaf: ?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+ extern void __fastcall AutoTinyMemberDestructor_008ac970(void* member);
+-extern void __fastcall AutoTinyCompositeDestructor_00cbd510(void* self);
++
+ void* __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
+ {
+     AutoTinyMemberDestructor_008ac970(static_cast<unsigned char*>(self) + 72);
+-    AutoTinyCompositeDestructor_00cbd510(self);
++    ((CScriptBase*)(self))->CScriptBase::~CScriptBase();
+     if (flags & 1)
+         operator delete(self);
+     return self;

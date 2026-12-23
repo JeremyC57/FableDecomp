@@ -1,0 +1,7 @@
+CPlayer.h
+CScriptConversationManager.h
+CTCCarrying.h
+CTCPhysicsBase.h
+CTCWillResponse.h
+CThingAICreature.h
+CThingCreatureBase.h

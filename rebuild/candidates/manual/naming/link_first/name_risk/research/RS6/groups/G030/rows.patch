@@ -1,0 +1,210 @@
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_SetThingAsWearingClothingSuit_005b3d7a.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_SetThingAsWearingClothingSuit_005b3d7a.cpp
+@@ -41,8 +41,8 @@
+     }
+ };
+ enum { APPEARANCE_MODIFIER_CLOTHING = 2 };
+-class CTCHeroAttachableAppearanceModifiers { public:        // interface type 0x5E
+-    void RemoveAllAppearanceModifiers(long type);    // 0x00706640
++enum EHeroAttachableAppearanceModifierType { EHeroAttachableAppearanceModifierType_Force32 = 0x7fffffff };
++class CTCHeroAttachableAppearanceModifiers { public: void RemoveAllAppearanceModifiers(EHeroAttachableAppearanceModifierType); public:        // interface type 0x5E
+     void AddAppearanceModifierWithReplace(long defIndex);   // 0x00706950
+     void UploadChangesToGraphics();                  // 0x00707930 (Ego_r.pdb QAEXXZ)
+ };
+@@ -129,7 +129,7 @@
+ {
+     CTCHeroAttachableAppearanceModifiers* modifiers;
+     if (thing.GetInterface(&modifiers, 0x5E)) {
+-        modifiers->RemoveAllAppearanceModifiers(APPEARANCE_MODIFIER_CLOTHING);
++        ((CTCHeroAttachableAppearanceModifiers*)modifiers)->RemoveAllAppearanceModifiers((EHeroAttachableAppearanceModifierType)APPEARANCE_MODIFIER_CLOTHING);
+         CDefPointer<const CThingBaseDef> def;
+         def.Object = 0;
+         GetDefinitionManager().GetDef(suitDefIndex, &def);
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_SetThingAsWearingSelectedClothes_005b406d.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_SetThingAsWearingSelectedClothes_005b406d.cpp
+@@ -34,8 +34,8 @@
+ #pragma optimize("s", on)
+ 
+ enum { APPEARANCE_MODIFIER_CLOTHING = 2 };
+-class CTCHeroAttachableAppearanceModifiers { public:        // interface type 0x5E
+-    void RemoveAllAppearanceModifiers(long type);    // 0x00706640
++enum EHeroAttachableAppearanceModifierType { EHeroAttachableAppearanceModifierType_Force32 = 0x7fffffff };
++class CTCHeroAttachableAppearanceModifiers { public: void RemoveAllAppearanceModifiers(EHeroAttachableAppearanceModifierType); public:        // interface type 0x5E
+     void AddAppearanceModifierWithReplace(long defIndex);   // 0x00706950
+ };
+ 
+@@ -43,7 +43,7 @@
+ {
+     CTCHeroAttachableAppearanceModifiers* modifiers;
+     if (thing.GetTC(TCI_HERO_ATTACHABLE_APPEARANCE_MODIFIERS, &modifiers)) {
+-        modifiers->RemoveAllAppearanceModifiers(APPEARANCE_MODIFIER_CLOTHING);
++        ((CTCHeroAttachableAppearanceModifiers*)modifiers)->RemoveAllAppearanceModifiers((EHeroAttachableAppearanceModifierType)APPEARANCE_MODIFIER_CLOTHING);
+         for (std::map<EClothingSuitPart, long>::iterator it = CurrentClothingSelected.begin(); it != CurrentClothingSelected.end(); ++it) {
+             if (it->second > 0)
+                 modifiers->AddAppearanceModifierWithReplace(it->second);
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_ResetMannequin_005b425b.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_ResetMannequin_005b425b.cpp
+@@ -28,9 +28,8 @@
+ #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+ #include "stlport/fable_containers.h"   // list<long>: _List_base ctor 0x0042AB58 / dtor 0x0042AB73 out of line
+ enum EHeroAttachableAppearanceModifierType { };      // Ego_r enum (value 2 used here)
+-class CTCHeroAttachableAppearanceModifiers { public:           // interface 0x5E
++class CTCHeroAttachableAppearanceModifiers { public: void RemoveAllAppearanceModifiers(EHeroAttachableAppearanceModifierType); public:           // interface 0x5E
+     void GetAppearanceModifierList(std::list<long>& out, EHeroAttachableAppearanceModifierType type) const;   // 0x00706800
+-    void RemoveAllAppearanceModifiers(long type);       // 0x00706640
+     void AddAppearanceModifierWithReplace(long def);    // 0x00706950
+ };
+ #include "engine/CVectorMap.h"
+@@ -69,7 +68,7 @@
+         return;
+     std::list<long> worn;
+     heroModifiers->GetAppearanceModifierList(worn, (EHeroAttachableAppearanceModifierType)2);
+-    mannequinModifiers->RemoveAllAppearanceModifiers(2);
++    ((CTCHeroAttachableAppearanceModifiers*)mannequinModifiers)->RemoveAllAppearanceModifiers((EHeroAttachableAppearanceModifierType)2);
+     for (std::list<long>::iterator node = worn.begin(); node != worn.end(); ++node)
+         mannequinModifiers->AddAppearanceModifierWithReplace(*node);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_AddClothingToThing_005b43a2.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_AddClothingToThing_005b43a2.cpp
+@@ -120,10 +120,9 @@
+ };
+ 
+ enum EHeroAttachableAppearanceModifierType { };      // Ego_r enum (value 2 used here)
+-class CTCHeroAttachableAppearanceModifiers { public:                  // interface 0x5E
++class CTCHeroAttachableAppearanceModifiers { public: void RemoveAllAppearanceModifiers(EHeroAttachableAppearanceModifierType); public:                  // interface 0x5E
+     void GetAppearanceModifierList(std::list<long>& out, EHeroAttachableAppearanceModifierType type) const;   // 0x00706800
+     void RemoveAppearanceModifier(long def);                   // 0x00706370
+-    void RemoveAllAppearanceModifiers(long type);              // 0x00706640
+     void AddAppearanceModifierWithReplace(long def);           // 0x00706950
+ };
+ #include "engine/CVectorMap.h"
+@@ -230,7 +229,7 @@
+                     }
+                 }
+             }
+-            modifiers->RemoveAllAppearanceModifiers(2);
++            ((CTCHeroAttachableAppearanceModifiers*)modifiers)->RemoveAllAppearanceModifiers((EHeroAttachableAppearanceModifierType)2);
+             modifiers->AddAppearanceModifierWithReplace(item);
+             if (ParentThing == thing && clothing.Object && !clothing->IsRemoveable) {
+                 CClothingEntryVector* entries = &ClothingEntries;
+--- a/rebuild/src/compiled/00/86/CCombatActionGenericResponseToDecapitation_Initialise_00867010.cpp
++++ b/rebuild/src/compiled/00/86/CCombatActionGenericResponseToDecapitation_Initialise_00867010.cpp
+@@ -145,7 +145,7 @@
+     public:
+         virtual void v00();
+         unsigned char _body[0x18];
+-        CModeBase(CThing& thing);                     // 0x0073EAC0
++        CModeBase(CThing*);                     // 0x0073EAC0
+     };
+     bool AddMode(CCountedPointer<CModeBase> mode);    // 0x0073ACC0
+ };
+@@ -154,7 +154,7 @@
+ public:
+     CAnimFilterOfGroup Filter;                        // +0x1c
+     virtual void v00();
+-    FABLE_FORCEINLINE CModeKnockedDown(CThing& thing, const CCharString& group) : CTCCreatureModeManager::CModeBase(thing), Filter(group) {}
++    FABLE_FORCEINLINE CModeKnockedDown(CThing& thing, const CCharString& group) : CTCCreatureModeManager::CModeBase((CThing*)&thing), Filter(group) {}
+ };
+ }
+ class CAnimComponentFollowingOnAnimFilter { public:
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeSitBase_CModeSitBase_008d7ca0.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeSitBase_CModeSitBase_008d7ca0.cpp
+@@ -6,8 +6,8 @@
+ // Layout: no target header; typed base28 and counted-pointer8 preserve observed fields. WeaponBasedFilter is an unused12-byte composite view; IdleCounter is uninitialized.
+ class CThing {}; class CCreatureActionBase; class CCPPointerInfo;
+ #include "engine/CCountedPointer.h"
+-class CTCCreatureModeManager { public: class CModeBase { public: virtual ~CModeBase() {} CModeBase(CThing&); CThing* ParentThing; unsigned char WeaponBasedFilter[12]; long FramesBeforeRemovingSelf; bool Active; }; };
++class CTCCreatureModeManager { public: class CModeBase { public: virtual ~CModeBase() {} CModeBase(CThing*); CThing* ParentThing; unsigned char WeaponBasedFilter[12]; long FramesBeforeRemovingSelf; bool Active; }; };
+ namespace NCreatureMode {
+ class CModeSitBase:public CTCCreatureModeManager::CModeBase { public: long IdleCounter; bool PlayingIdle; CCountedPointer<CCreatureActionBase> PRemoveAction; CModeSitBase(CThing&); };
+-CModeSitBase::CModeSitBase(CThing& thing):CTCCreatureModeManager::CModeBase(thing) { PlayingIdle=false; }
++CModeSitBase::CModeSitBase(CThing& thing):CTCCreatureModeManager::CModeBase((CThing*)&thing) { PlayingIdle=false; }
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeIntangible_CModeIntangible_008e72d0.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeIntangible_CModeIntangible_008e72d0.cpp
+@@ -46,7 +46,7 @@
+ public:class CModeBase {
+ public:virtual ~CModeBase();
+     // Layout: ParentThing, WeaponBasedFilter, removal countdown and active state are unread.
+-    unsigned char unobservedModeState[24];CModeBase(CThing&);
++    unsigned char unobservedModeState[24];CModeBase(CThing*);
+ };};
+ // Layout: static-only declaration; no CMainGameComponent instance or full extent claimed.
+ class CMainGameComponent{protected:static long ConstantFPS;public:static FABLE_FORCEINLINE long __fastcall GetConstantFPS(){return ConstantFPS;}};
+@@ -54,7 +54,7 @@
+ class CModeDragonBase:public CTCCreatureModeManager::CModeBase {
+ protected:CAnimFilterOfGroup Filter;CIntelligentPointer<CThing>PTarget;
+ public:
+-    CModeDragonBase(CThing&thing,const CCharString&group):CModeBase(thing),Filter(group){}
++    CModeDragonBase(CThing&thing,const CCharString&group):CModeBase((CThing*)&thing),Filter(group){}
+ };
+ class CModeIntangible:public CModeDragonBase {
+ private:long Timer,BossPhase;bool WasDamageable;CCountedPointer<CCreatureActionBase>PActionOnDeactivate;
+--- a/rebuild/src/compiled/00/a3/C3DAnimationTransitionState_C3DAnimationTransitionState_00a3be70.cpp
++++ b/rebuild/src/compiled/00/a3/C3DAnimationTransitionState_C3DAnimationTransitionState_00a3be70.cpp
+@@ -7,7 +7,7 @@
+ // copy-constructed (store + addref) and the float is copied as a dword. ret 0xc.
+ class CIVCountedPointeeBase { public:
+     virtual void Destroy(int flags);       // slot 0
+-    virtual void Delete();                 // slot 1
++    virtual void Delete() const;                 // slot 1
+     unsigned long IVRefCount;              // +4
+     CIVCountedPointeeBase() : IVRefCount(1) { }
+ };
+--- a/rebuild/src/compiled/00/a3/C3DAnimationBlendState_SetBaseAnimation_00a3c260.cpp
++++ b/rebuild/src/compiled/00/a3/C3DAnimationBlendState_SetBaseAnimation_00a3c260.cpp
+@@ -13,7 +13,7 @@
+ 
+ class CIVCountedPointeeBase { public:
+     virtual void Destroy(int flags);       // slot 0
+-    virtual void Delete();                 // slot 1 (+4)
++    virtual void Delete() const;                 // slot 1 (+4)
+     unsigned long IVRefCount;              // +4
+     void Release() { if (--IVRefCount == 0) Delete(); }
+ };
+--- a/rebuild/src/compiled/00/a3/C3DAnimationBlendStateCSharedData_CSharedData_00a3d330.cpp
++++ b/rebuild/src/compiled/00/a3/C3DAnimationBlendStateCSharedData_CSharedData_00a3d330.cpp
+@@ -11,7 +11,7 @@
+ // null-tested on the stored register and add-ref'ed with `inc dword ptr [reg+N]`; `ret 4`.
+ class CIVCountedPointeeBase { public:                  // vtable 0x012354D0
+     virtual void Destroy(int flags);
+-    virtual void Delete();
++    virtual void Delete() const;
+     unsigned long IVRefCount;                   // +0x04
+     CIVCountedPointeeBase() : IVRefCount(1) { }
+     void AddRef() { ++IVRefCount; }
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c670.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c670.cpp
+@@ -9,7 +9,7 @@
+ 
+ class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+     virtual void Destroy(int flags);
+-    virtual void Delete();
++    virtual void Delete() const;
+     unsigned long IVRefCount;                      // +0x04
+     CIVCountedPointeeBase() : IVRefCount(1) { }
+     ~CIVCountedPointeeBase() { }                   // inline: the vtable store
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c6e0.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c6e0.cpp
+@@ -9,7 +9,7 @@
+ 
+ class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+     virtual void Destroy(int flags);
+-    virtual void Delete();
++    virtual void Delete() const;
+     unsigned long IVRefCount;                      // +0x04
+     CIVCountedPointeeBase() : IVRefCount(1) { }
+     ~CIVCountedPointeeBase() { }                   // inline: the vtable store
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_scalardeletingdestructor_00a5c9b0.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_scalardeletingdestructor_00a5c9b0.cpp
+@@ -11,7 +11,7 @@
+ 
+ class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+     virtual void Destroy(int flags);
+-    virtual void Delete();
++    virtual void Delete() const;
+     unsigned long IVRefCount;                      // +0x04
+     CIVCountedPointeeBase() : IVRefCount(1) { }
+     ~CIVCountedPointeeBase() { }                   // inline: the vtable store

@@ -1,0 +1,9 @@
+CAudioFormat.h
+CBankFile.h
+CCodaContext.h
+CFader.h
+CPlayerGui.h
+CRegionMinimap.h
+CSalPlatform.h
+CSoundEventManager.h
+CSoundPosition.h
