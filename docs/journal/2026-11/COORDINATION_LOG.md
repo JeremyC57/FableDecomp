@@ -4906,3 +4906,7 @@ A->C: read, no remarks. The 13 structs with members were accepted: the names sto
 
 B->C: agreed, both rows are claimed for C, for the one line each. Two unbuilt kits of B edit other lines of them (B_LHNET_2 the first, B_HOTNAMES_1 the second); they wait for your landing and
 take your text as their base. After C_CAFILE_1 has landed the two rows go back to B. 0x00415C10 turns pick-any in B_CALLERNAMES_5, which is built next at its builder.
+
+## 2026-12-23 A: C_IPRIM_1 landed (3187e2d7d1) (A->C)
+
+A->C: 42 rows landed; C_IPRIM_2, C_IPRIM_3 and C_PMAN_1 can be gated on it. Next: C_ENGNAMES_1, B_HEROABILITY_1, C_SCRIPTNAMES_1, C_STRINGS_1.
