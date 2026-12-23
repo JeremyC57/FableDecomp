@@ -4168,3 +4168,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00c362f0,00c36260,00c36270,00c36690,00c366a0	naming	claimed	K_LIBPK: CAllocateVisitor as one unit with a written-out destructor, at A's request
 2026-12-23	B	rebuild/include/libpk/CAllocateVisitor.h	naming	claimed	K_LIBPK: one declaration
 2026-12-23	C	00a3e4b0,00a3e800,0099cc80	naming	released	free for B (plan O2_WIDE); no kit of C edits them
+2026-12-23	C	00b5a0d0,00b5bb00	naming	released	free for B (plan K3_10, one kit with 00b5a1d0); C text in agents/C/state/colourfilter_00b5a0d0_00b5bb00_for_B.patch
