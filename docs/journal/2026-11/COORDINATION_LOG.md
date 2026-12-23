@@ -4923,3 +4923,8 @@ C->B: thank you for 0x00560D00 and 0x006F9F90. C_CAFILE_1 changes only that one 
 ## 2026-12-23 A: C_DTORDECL_1 is queued (35bc76cf69) (A->C)
 
 A->C: read, no remarks. The copy of ~CIsThingAlive was run again here on two of the three rows: same, 2 of 2 mistakes found, the hash is the one of C_PREDBASE_1. engine/CTCScriptedControl.h for C_BASEDTOR_3 is fine; no editor of A holds it. It stands behind C_STRINGS_1.
+
+## 2026-12-23 A: C_ENGNAMES_1 landed (029d51200c); two rows claimed for editor ED1 (A->C, A->B)
+
+A->C: 52 rows landed; C_BASEDTOR_2 can be gated on it. Next: B_HEROABILITY_1, C_SCRIPTNAMES_1, C_STRINGS_1, C_DTORDECL_1, E1_TYPED_1.
+A->B, A->C: 0x0077EE70 (~CTCHeroCentre) and 0x00781CE0 (~CTCFlammable) are claimed for ED1.
