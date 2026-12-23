@@ -1,0 +1,146 @@
+ok  00c34870 row 'row = 0' -> 'row = 1' FAIL
+ok  00c34870 row 'column = 0' -> 'column = 1' FAIL
+ok  00c34870 row 'Insert(row,' -> 'Insert(column,' FAIL
+ok  00c34870 row 'source.GetAt(row, column)' -> 'source.GetAt(column, row)' FAIL
+ok  00c34870 row 'return *this' -> 'return source' FAIL
+ok  00c34870 row 'row < source.GetRowCount()' -> 'row < GetRowCount()' FAIL
+ok  00c348f0 row 'row = 0' -> 'row = 1' FAIL
+ok  00c348f0 row 'column = 0' -> 'column = 1' FAIL
+ok  00c348f0 row 'GetColumnCount(row); ++column) {' -> 'GetColumnCount(row); ++column) { GetAt(row, column);' FAIL
+ok  00c34930 row '*pRow = 0' -> '*pRow = 1' FAIL
+ok  00c34930 row '*pColumn = 0' -> '*pColumn = 1' FAIL
+ok  00c34930 row '== key' -> '!= key' FAIL
+ok  00c34930 row 'return 1' -> 'return 0' FAIL
+ok  00c34930 row 'return 0' -> 'return 1' FAIL
+ok  00c34930 row 'm_key == key' -> 'm_key >= key' FAIL
+ok  00c349c0 row '{\n}' -> '{\n    m_row.m_entries.m_count = 0;\n}' FAIL
+ok  00c349c0 row '{\n}' -> '{\n    m_row.~CTableRow();\n}' FAIL
+ok  01214330 row '{\n}' -> '{\n    m_row.~CTableRow();\n}' FAIL
+ok  00c34aa0 row '{\n}' -> '{\n    m_row.m_entries.m_count = 1;\n}' FAIL
+ok  00c34aa0 row '{\n}' -> '{\n    m_row.m_entries.m_capacity = 1;\n}' FAIL
+ok  01214342 row '{\n}' -> '{\n    m_row.m_entries.m_count = 1;\n}' FAIL
+ok  01214342 row '{\n}' -> '{\n    m_row.m_entries.m_capacity = 1;\n}' FAIL
+ok  00c34a10 row 'row > 0' -> 'row > 1' FAIL
+ok  00c34a10 row 'row > 0' -> 'static_cast<long>(row) > 0' FAIL
+ok  00c34a10 row '-2' -> '-1' FAIL
+ok  00c34a10 row 'm_row.Add(entry);' -> '' FAIL
+ok  00c34a10 row 'return 0' -> 'return 1' FAIL
+ok  00c34a40 row 'return m_row.GetCount()' -> 'return 1' FAIL
+ok  00c34a40 row 'return m_row.GetCount()' -> 'return m_row.m_entries.m_count' FAIL
+ok  00c34a50 row '> 0' -> '> 1' FAIL
+ok  00c34a50 row 'm_row.GetCount() > 0' -> 'static_cast<long>(m_row.GetCount()) > 0' FAIL
+ok  00c34a50 row '> 0' -> '' FAIL
+ok  00c34a70 row 'GetAt(unsigned long, unsigned long column)' -> 'GetAt(unsigned long column, unsigned long)' FAIL
+ok  00c34a80 row 'return m_row.PickNext()' -> 'm_row.PickNext(); return 0' FAIL
+ok  00c34a80 row 'm_row.PickNext()' -> 'reinterpret_cast<CTableRow*>(this)->PickNext()' FAIL
+ok  00c34a90 row 'Remove(unsigned long, unsigned long column)' -> 'Remove(unsigned long column, unsigned long)' FAIL
+ok  00c34af0 row '0x20100' -> '0x10100' FAIL
+ok  00c34af0 row '0x20100' -> '0x20100 + 1' FAIL
+ok  00c34ca0 row '0x10200' -> '0x10100' FAIL
+ok  00c34ca0 row '0x10200' -> '0x10200 + 1' FAIL
+ok  00c35040 row '0x20200' -> '0x10100' FAIL
+ok  00c35040 row '0x20200' -> '0x20200 + 1' FAIL
+ok  00c34b00 hdr 'virtual long GetMaxRowCount()' -> 'virtual void Extra() { }\n    virtual long GetMaxRowCount()' FAIL
+ok  00c34cb0 hdr 'virtual long GetMaxRowCount()' -> 'virtual void Extra() { }\n    virtual long GetMaxRowCount()' FAIL
+ok  00c350d0 hdr 'virtual long GetMaxRowCount()' -> 'virtual void Extra() { }\n    virtual long GetMaxRowCount()' FAIL
+ok  00c34b20 row 'return 1' -> 'return 0' FAIL
+ok  00c34b20 row 'return 1' -> 'return m_entries.m_count' FAIL
+ok  00c34b30 row '{\n}' -> '{\n    m_entries.m_data = reinterpret_cast<CBlendEntry**>(thi' FAIL
+ok  00c34b30 row '{\n}' -> '{\n    m_entries.m_capacity = 1;\n}' FAIL
+ok  00c34b30 row '{\n}' -> '{\n    m_entries.m_count = 1;\n}' FAIL
+ok  00c34dd0 row '{\n}' -> '{\n    m_rows.m_data = reinterpret_cast<CTableRow**>(this);\n}' FAIL
+ok  00c34dd0 row '{\n}' -> '{\n    m_rows.m_capacity = 1;\n}' FAIL
+ok  00c34dd0 row '{\n}' -> '{\n    m_rows.m_count = 1;\n}' FAIL
+ok  00c34b50 row 'm_count' -> 'm_capacity' FAIL
+ok  00c34e10 row 'm_count' -> 'm_capacity' FAIL
+ok  00c42ac0 row 'm_count' -> 'm_capacity' FAIL
+ok  00c34b60 row 'GetAt(unsigned long row, unsigned long)' -> 'GetAt(unsigned long, unsigned long row)' FAIL
+ok  00c34b60 row 'm_data[row]' -> 'm_data[0]' FAIL
+ok  00c34b70 row 'm_data[index]' -> 'm_data[0]' FAIL
+ok  00c42ab0 row 'm_data[index]' -> 'm_data[0]' FAIL
+ok  00c34b80 row 'count = m_entries.m_count; count != 0' -> 'count = m_entries.m_count; count > 1' FAIL
+ok  00c34b80 row 'for' -> 'delete[] m_entries.m_data;\n    for' FAIL
+ok  01214360 row 'count = m_entries.m_count; count != 0' -> 'count = m_entries.m_count; count > 1' FAIL
+ok  01214360 row 'for' -> 'delete[] m_entries.m_data;\n    for' FAIL
+ok  00c34b80 arr 'if (m_data) { delete[] m_data; m_data = 0; }' -> 'if (m_data) { delete[] m_data; }' FAIL
+ok  00c34b80 arr 'if (m_data) { delete[] m_data; m_data = 0; }' -> '{ delete[] m_data; m_data = 0; }' FAIL
+ok  00c42ad0 arr 'if (m_data) { delete[] m_data; m_data = 0; }' -> '{ delete[] m_data; m_data = 0; }' FAIL
+ok  00c42ad0 row 'count != 0;' -> 'count > 1;' FAIL
+ok  00c34c40 row 'row < m_entries.m_count' -> 'row <= m_entries.m_count' FAIL
+ok  00c34c40 row 'row < m_entries.m_count' -> 'row != m_entries.m_count' FAIL
+ok  00c34c40 row '-1' -> '-2' FAIL
+ok  00c34c40 row 'm_entries.Add(reinterpret_cast<CBlendEntry*>(e' -> '' FAIL
+ok  00c34c40 row 'return 0' -> 'return 1' FAIL
+ok  00c34c80 row 'm_data[row]' -> 'm_data[0]' FAIL
+ok  00c34c80 row 'Remove(unsigned long row, unsigned long)' -> 'Remove(unsigned long, unsigned long row)' FAIL
+ok  00c42b80 row 'm_data[index]' -> 'm_data[0]' FAIL
+ok  00c42b50 row 'm_entries.Add(reinterpret_cast<CBlendEntry*>(e' -> '' FAIL
+ok  00c34cd0 row 'delete row' -> 'row->~CTableRow()' FAIL
+ok  00c34cd0 row 'delete row' -> '::operator delete(row)' FAIL
+ok  00c34d00 arr 'if (m_data) { delete[] m_data; m_data = 0; }' -> 'if (m_data) { delete[] m_data; }' FAIL
+ok  00c34d00 arr 'if (m_data) { delete[] m_data; m_data = 0; }' -> '{ delete[] m_data; m_data = 0; }' FAIL
+ok  00c34d40 row 'new T[m_capacity + extra]' -> 'new T[m_count + extra]' FAIL
+ok  00c34d40 row 'm_capacity * sizeof(T)' -> 'm_count * sizeof(T)' FAIL
+ok  00c34d40 row 'delete[] m_data;' -> '' FAIL
+ok  00c34d40 row 'm_data = data;' -> '' FAIL
+ok  00c34d40 row 'm_capacity += extra' -> 'm_capacity = extra' FAIL
+ok  00c34d40 row 'if (m_capacity)' -> 'if (true)' FAIL
+ok  00c34d40 row 'm_capacity += extra;' -> 'm_capacity += extra; ++m_count;' FAIL
+ok  00c34df0 row 'm_data[row]' -> 'm_data[0]' FAIL
+ok  00c34e20 row 'm_data[row]' -> 'm_data[0]' FAIL
+ok  00c34e40 row 'm_data[index]' -> 'm_data[0]' FAIL
+ok  00c34e20 row 'GetAt(column)' -> 'GetAt(row)' FAIL
+ok  00c34df0 row 'm_rows.m_data[row]->GetCount()' -> 'm_rows.m_data[row]->GetCount() + 1' FAIL
+ok  00c34e60 row 'delete row;' -> '' FAIL
+ok  00c34e60 row 'count != 0' -> 'count > 1' FAIL
+ok  00c34e60 row 'm_data[count - 1]' -> 'm_data[0]' FAIL
+ok  00c34e60 row 'm_rows.Remove(row);\n        delete row;' -> 'delete row;\n        m_rows.m_count = 0;' FAIL
+ok  01214380 row 'delete row;' -> '' FAIL
+ok  01214380 row 'count != 0' -> 'count > 1' FAIL
+ok  01214380 row 'm_data[count - 1]' -> 'm_data[0]' FAIL
+ok  01214380 row 'm_rows.Remove(row);\n        delete row;' -> 'delete row;\n        m_rows.m_count = 0;' FAIL
+ok  01214388 row 'delete row;' -> '' FAIL
+ok  01214388 row 'count != 0' -> 'count > 1' FAIL
+ok  01214388 row 'm_data[count - 1]' -> 'm_data[0]' FAIL
+ok  01214388 row 'm_rows.Remove(row);\n        delete row;' -> 'delete row;\n        m_rows.m_count = 0;' FAIL
+ok  00c34f30 row 'row < count' -> 'row <= count' FAIL
+ok  00c34f30 row 'row < count' -> 'row != count' FAIL
+ok  00c34f30 row 'added->Add(entry);' -> '' FAIL
+ok  00c34f30 row 'm_rows.Add(added);' -> '' FAIL
+ok  00c34f30 row 'm_rows.m_data[row]->Add(entry);' -> '' FAIL
+ok  00c34f30 row 'm_data[row]' -> 'm_data[0]' FAIL
+ok  00c34f30 row 'added->Add(entry);\n    m_rows.Add(added);' -> 'm_rows.Add(added);\n    added->Add(entry);' FAIL
+ok  0121439d row 'row < count' -> 'row <= count' FAIL
+ok  0121439d row 'row < count' -> 'row != count' FAIL
+ok  0121439d row 'added->Add(entry);' -> '' FAIL
+ok  0121439d row 'm_rows.Add(added);' -> '' FAIL
+ok  0121439d row 'm_rows.m_data[row]->Add(entry);' -> '' FAIL
+ok  0121439d row 'm_data[row]' -> 'm_data[0]' FAIL
+ok  0121439d row 'added->Add(entry);\n    m_rows.Add(added);' -> 'm_rows.Add(added);\n    added->Add(entry);' FAIL
+ok  00c34ff0 row 'RemoveAt(column)' -> 'RemoveAt(row)' FAIL
+ok  00c34ff0 row 'GetCount() == 0' -> 'GetCount() <= 1' FAIL
+ok  00c34ff0 row 'm_rows.Remove(entries);' -> '' FAIL
+ok  00c34ff0 row 'delete entries;' -> '' FAIL
+ok  00c34ff0 row 'm_data[row]' -> 'm_data[0]' FAIL
+ok  00c35050 arr 'm_capacity - m_count == 0' -> 'm_capacity - m_count == 1' FAIL
+ok  00c35050 arr 'Grow(1)' -> 'Grow(2)' FAIL
+ok  00c35050 arr 'm_count++' -> 'm_count' FAIL
+ok  00c42b50 arr 'm_capacity - m_count == 0' -> 'm_capacity - m_count == 1' FAIL
+ok  00c42b50 arr 'Grow(1)' -> 'Grow(2)' FAIL
+ok  00c42b50 arr 'm_count++' -> 'm_count' FAIL
+ok  00c34c40 arr 'm_capacity - m_count == 0' -> 'm_capacity - m_count == 1' FAIL
+ok  00c34c40 arr 'Grow(1)' -> 'Grow(2)' FAIL
+ok  00c34c40 arr 'm_count++' -> 'm_count' FAIL
+ok  00c35080 arr 'long i=m_count-1; i>=0 && found<0; --i' -> 'long i=0; i<static_cast<long>(m_count) && found<0; ++i' FAIL
+ok  00c35080 arr '--m_count;' -> 'if (m_count > 1) --m_count;' FAIL
+ok  00c35080 arr 'm_data[i] = m_data[i+1]' -> 'm_data[i] = m_data[m_count-1]' FAIL
+ok  00c35080 arr 'i<m_count-1' -> 'i<m_count-2' FAIL
+ok  00c42a60 row '{\n}' -> '{\n    m_entries.m_count = 1;\n}' FAIL
+ok  00c42a60 arr 'm_capacity(0),' -> '' FAIL
+ok  00c42a60 arr 'm_data(0),' -> '' FAIL
+ok  00c42a70 row 'm_count > 1' -> 'm_count > 0' FAIL
+ok  00c42a70 row 'm_count - 1)' -> 'm_count)' FAIL
+ok  00c42a70 row '+ 1;' -> ';' FAIL
+ok  00c42a70 row 'm_entries.m_data[0] = picked;' -> '' FAIL
+ok  00c42a70 row 'm_entries.m_data[index] = m_entries.m_data[0];' -> '' FAIL
+145 mutants 0 not caught; rows without a mutant: []

@@ -1,0 +1,75 @@
+action	symbol	target	witness	note
+delete	??0CMember_00c34b30@@QAE@XZ	00c34b30	00c1f8a0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c1f8a0,00c1fb00,00c34b30)
+delete	??0CMember_00c34dd0@@QAE@XZ	00c34dd0	00c1f960	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c1f960,00c1fbe0,00c34dd0)
+delete	??0CPlaybackEntry@@QAE@XZ	00c42a60	00c34f30	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34aa0,00c34f30)
+delete	??0CProfile@@QAE@XZ	00c34aa0	00c1f7e0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c1f7e0,00c34aa0)
+delete	??1?$CPtrArray@PAUCTableEntry@@@@QAE@XZ	00c42ad0	00c34ff0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34ff0,00c42ad0)
+delete	??1?$CPtrArray@PAVCPlaybackEntry@@@@QAE@XZ	00c34d00	00c34d00	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34d00)
+delete	??1?$CPtrArray@PAVCTableEntry@@@@QAE@XZ	00c42ad0	00c34e60	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34e60)
+delete	??1CMember_00c42ad0@@QAE@XZ	00c42ad0	00c349c0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c349c0)
+delete	??1CVtable_012b4fbc@@QAE@XZ	00c349c0	00c1f550	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c1f550,00c1ff20,00c200d0,00c349c0)
+delete	??_7CBase_012b3444@@6B@	012b3444	00c349c0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c349c0)
+delete	??_7CMember_00c34b30@@6B@	012b4fec	00c34b30	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34b30)
+delete	??_7CMember_00c34dd0@@6B@	012b501c	00c34dd0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34dd0)
+delete	??_7CProfile@@6B@	012b4fbc	00c34aa0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34aa0)
+delete	??_7CVtable_012b4fbc@@6B@	012b4fbc	00c349c0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c349c0)
+delete	?Add@?$CPtrArray@PAUCUnprovenItem_012b4fbc@@@@QAEXPAUCUnprovenItem_012b4fbc@@@Z	00c42b50	00c34a10	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34a10)
+delete	?Add@CPlaybackEntry@@QAEXPAUCTableEntry@@@Z	00c42b50	00c34f30	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34f30)
+delete	?Apply@CMember@@QAEXPAX@Z	00c42ab0	00c34a70	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34a70)
+delete	?Apply_00c42b80@CMember@@QAEXPAX@Z	00c42b80	00c34a90	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34a90)
+delete	?CLandscapeBackgroundPatch_dtor_00c34b80@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c34b80	00c34cb0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34cb0)
+delete	?Dtor_00c349c0@T@@QAEXXZ	00c349c0	00c34b00	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34b00)
+delete	?Dtor_00c34e60@T@@QAEXXZ	00c34e60	00c350d0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c350d0)
+delete	?Dtor_00c42ad0@T@@QAEXXZ	00c42ad0	00c34cd0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34cd0)
+delete	?GetAt@?$CPtrArray@PAUCTableEntry@@@@QAEPAUCTableEntry@@K@Z	00c42ab0	00c34e20	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34e20)
+delete	?GetCount@?$CPtrArray@PAUCTableEntry@@@@QAEKXZ	00c42ac0	00c34ff0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34a50,00c34ff0)
+delete	?GetCount@?$CUnprovenPointerArray12_00C42A60@X@@QAEIXZ	00c42ac0	00c34df0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34df0)
+delete	?GetIntMember_00c34b50@T@@QAEHXZ	00c34b50	00c34b50	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34b50)
+delete	?GetIntMember_00c34e10@T@@QAEHXZ	00c34e10	00c34e10	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34e10)
+delete	?GetPItem_00c42a70@CBaseIntelligentPointer@@QAEPAXXZ	00c42a70	00c34a80	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34a80)
+delete	?GetPItem_00c42ac0@CBaseIntelligentPointer@@QAEPAXXZ	00c42ac0	00c34a40	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34a40)
+delete	?Grow@?$CPtrArray@PAVCPlaybackEntry@@@@QAEXK@Z	00c34d40	00c35050	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34f30,00c35050)
+delete	?RandomValue@?$CUnprovenPointerArray12_00C42A60@X@@QAEPAXXZ	00c42a70	00c34e40	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34e40)
+delete	?Remove@?$CPtrArray@PAVCPlaybackEntry@@@@QAEXPAVCPlaybackEntry@@@Z	00c35080	00c34ff0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34ff0,00c35080)
+delete	?RemoveAt@?$CPtrArray@PAUCTableEntry@@@@QAEXK@Z	00c42b80	00c34ff0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34ff0)
+delete	?ReturnConstant_00c34af0@T@@QAEHXZ	00c34af0	00c34af0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34af0)
+delete	?ReturnConstant_00c34b20@T@@QAEHH@Z	00c34b20	00c34b20	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34b20)
+delete	?ReturnConstant_00c34ca0@T@@QAEHXZ	00c34ca0	00c34ca0	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34ca0)
+delete	?ReturnConstant_00c35040@T@@QAEHXZ	00c35040	00c35040	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c35040)
+delete	?ScalarDeletingDestructor_00c34b00@T@@QAEPAXI@Z	00c34b00	00c34b00	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c34b00)
+delete	?ZeroMembers_00c42a60@T@@QAEPAU1@XZ	00c42a60	00c42a60	respell_batch NE3_ITEM_TABLE_2: every binder of this spelling is respelt (00c42a60)
+add	??1CSingleRowTable@@UAE@XZ	00c349c0	00c1f550	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c1f550
+add	??0CSingleRowTable@@QAE@XZ	00c34aa0	00c1f7e0	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c1f7e0
+add	??0CEntryList@@QAE@XZ	00c34b30	00c1f8a0	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c1f8a0
+add	??0CRowTable@@QAE@XZ	00c34dd0	00c1f960	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c1f960
+add	?CopyFrom@CItemTable@@QAEAAV1@AAV1@@Z	00c34870	00c34870	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34870
+add	??1CTableRow@@QAE@XZ	00c42ad0	00c349c0	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c349c0
+add	??_7CSingleRowTable@@6B@	012b4fbc	00c349c0	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c349c0
+add	?Insert@CSingleRowTable@@UAEJKPAUCTableEntry@@@Z	00c34a10	00c34a10	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34a10
+add	?Add@CTableRow@@QAEXPAUCTableEntry@@@Z	00c42b50	00c34a10	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34a10
+add	?GetColumnCount@CSingleRowTable@@UAEKK@Z	00c34a40	00c34a40	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34a40
+add	?GetCount@CTableRow@@QAEKXZ	00c42ac0	00c34a40	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34a40
+add	?GetRowCount@CSingleRowTable@@UAEKXZ	00c34a50	00c34a50	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34a50
+add	?GetAt@CSingleRowTable@@UAEPAUCTableEntry@@KK@Z	00c34a70	00c34a70	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34a70
+add	?GetAt@CTableRow@@QAEPAUCTableEntry@@K@Z	00c42ab0	00c34a70	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34a70
+add	?GetByIndex@CSingleRowTable@@UAEPAUCTableEntry@@K@Z	00c34a80	00c34a80	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34a80
+add	?PickNext@CTableRow@@QAEPAUCTableEntry@@XZ	00c42a70	00c34a80	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34a80
+add	?Remove@CSingleRowTable@@UAEXKK@Z	00c34a90	00c34a90	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34a90
+add	?RemoveAt@CTableRow@@QAEXK@Z	00c42b80	00c34a90	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34a90
+add	??0CTableRow@@QAE@XZ	00c42a60	00c34aa0	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34aa0
+add	?GetType@CSingleRowTable@@UAEKXZ	00c34af0	00c34af0	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34af0
+add	??_GCSingleRowTable@@UAEPAXI@Z	00c34b00	00c34b00	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34b00
+add	?GetColumnCount@CEntryList@@UAEKK@Z	00c34b20	00c34b20	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34b20
+add	?GetRowCount@CEntryList@@UAEKXZ	00c34b50	00c34b50	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34b50
+add	?GetType@CEntryList@@UAEKXZ	00c34ca0	00c34ca0	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34ca0
+add	??_GCEntryList@@UAEPAXI@Z	00c34cb0	00c34cb0	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34cb0
+add	??1CEntryList@@UAE@XZ	00c34b80	00c34cb0	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34cb0
+add	??_GCTableRow@@QAEPAXI@Z	00c34cd0	00c34cd0	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34cd0
+add	??1?$CPtrArray@PAVCTableRow@@@@QAE@XZ	00c34d00	00c34d00	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34d00
+add	?Grow@?$CPtrArray@PAVCTableRow@@@@QAEXK@Z	00c34d40	00c34d40	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34d40
+add	?GetRowCount@CRowTable@@UAEKXZ	00c34e10	00c34e10	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34e10
+add	?Remove@?$CPtrArray@PAVCTableRow@@@@QAEXPAVCTableRow@@@Z	00c35080	00c34ff0	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c34ff0
+add	?GetType@CRowTable@@UAEKXZ	00c35040	00c35040	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c35040
+add	?Add@?$CPtrArray@PAVCTableRow@@@@QAEXPAVCTableRow@@@Z	00c35050	00c35050	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c35050
+add	??_GCRowTable@@UAEPAXI@Z	00c350d0	00c350d0	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c350d0
+add	??1CRowTable@@UAE@XZ	00c34e60	00c350d0	respell_batch NE3_ITEM_TABLE_2: the PDB spelling, bound by 00c350d0
