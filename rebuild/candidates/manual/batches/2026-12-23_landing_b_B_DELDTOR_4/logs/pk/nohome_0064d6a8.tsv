@@ -1,0 +1,5 @@
+?AddLONG@CGameEvent@@QAEXJ@Z
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetPlayerNumber@CThing@@QBEKXZ
+?IsDead@CThing@@QBE_NXZ

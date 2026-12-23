@@ -1866,7 +1866,7 @@ address	symbol	status	leaf_given
 0047cfd3	?GetDialogueVolume@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
 0047cfee	?SetAsStarting3DRendering@CWorld@@QAEXXZ	RELOCATION_MATCH	?SetAsStarting3DRendering@CWorld@@QAEXXZ
 0047d012	?ConfirmedVideoOptionsChanged@CTCInGameMenu@@QAEXXZ	RELOCATION_MATCH	ConfirmedVideoOptionsChanged
-0047d21c	?CloseInGameMenuViaGameEvent@CTCInGameMenu@@QAEXXZ	RELOCATION_MATCH	CloseInGameMenuViaGameEvent
+0047d21c	?CloseInGameMenuViaGameEvent@CTCInGameMenu@@QAEXXZ	RELOCATION_MATCH	?CloseInGameMenuViaGameEvent@CTCInGameMenu@@QAEXXZ
 0047d483	?IsAnySliderReceivingInput@CTCInGameMenu@@QBE_NXZ	RELOCATION_MATCH	IsAnySliderReceivingInput
 0047d537	?IsQuitMenuReceivingInput@CTCInGameMenu@@QBE_NXZ	RELOCATION_MATCH	IsQuitMenuReceivingInput
 0047d648	?IsLoadMenuReceivingInput@CTCInGameMenu@@QBE_NXZ	RELOCATION_MATCH	IsLoadMenuReceivingInput
@@ -6733,7 +6733,7 @@ address	symbol	status	leaf_given
 0064a515	??1CQuestInfoElementMiniGameBar@NPlayerGui@@UAE@XZ	RELOCATION_MATCH	??1CQuestInfoElementMiniGameBar
 0064ae66	?ClearMessages@CDrawGuildSeal@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ClearMessages@CDrawGuildSeal@NPlayerGui@@QAEXXZ
 0064b5c1	?GetActivationTimeForButton@CDrawQuickAccessIcons@NPlayerGui@@AAEMJ@Z	RELOCATION_MATCH	GetActivationTimeForButton
-0064b668	?ClearSoundEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	ClearSoundEffects
+0064b668	?ClearSoundEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ClearSoundEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
 0064b6da	?AddText@CDraw2DText@NPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	RELOCATION_MATCH	AddText
 0064cc11	??0CStatBase@NPlayerGui@@QAE@PAVCPlayerGuiDef@@@Z	RELOCATION_MATCH	??0CStatBase
 0064d2a9	??0CDrawSpiritsHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawSpiritsHealth@
@@ -6747,7 +6747,7 @@ address	symbol	status	leaf_given
 0064d3da	??0CDrawDamage@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawDamage@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
 0064d404	?DrawMiniGameInfo@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	DrawMiniGameInfo
 0064d62f	?ClearPrimitivesIfNecessary@CDrawQuickAccessIcons@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	ClearPrimitivesIfNecessary
-0064d6a8	?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	Update
+0064d6a8	?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
 0064da5c	?fn_0064da5c@@YIXPAUOH@@@Z	RELOCATION_MATCH	OnHeroHit
 0064da6e	??0CDrawScriptScreenText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawScriptScreenText@
 0064da8a	??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
@@ -6898,7 +6898,7 @@ address	symbol	status	leaf_given
 006590e4	?GetBestCropTaskForThing@CTCVillage@@QAEPAVCVillageTaskPickCrops@@ABVCThing@@@Z	RELOCATION_MATCH	?GetBestCropTaskForThing@CTCVillage@@QAEPAVCVillageTaskPickCrops@@ABVCThing@@@Z
 006590f4	?GetBestSecuritySweepTaskForThing@CTCVillage@@QAEPAVCVillageTaskSecuritySweep@@ABVCThing@@@Z	RELOCATION_MATCH	?GetBestSecuritySweepTaskForThing@CTCVillage@@QAEPAVCVillageTaskSecuritySweep@@ABVCThing@@@Z
 00659104	?IsVillagerPerformingVillageTask@CTCVillage@@QAE_NPBVCThingAICreature@@@Z	RELOCATION_MATCH	IsVillagerPerformingVillageTask
-00659164	?OnCreate@CTCVillage@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCVillage
+00659164	?OnCreate@CTCVillage@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCVillage@@UAEXXZ
 00659295	?InitialiseToggleTorchTypes@CTCVillage@@AAEXAAVCThingObject@@@Z	RELOCATION_MATCH	?InitialiseToggleTorchTypes@CTCVillage@@AAEXAAVCThingObject@@@Z
 006592e2	?AddTorchToVillage@CTCVillage@@QAEXAAVCThing@@@Z	RELOCATION_MATCH	AddTorchToVillage
 0065935e	?OnHeroSlept@CTCVillage@@QAEXXZ	RELOCATION_MATCH	OnHeroSlept
@@ -6913,7 +6913,7 @@ address	symbol	status	leaf_given
 0065a852	?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ	RELOCATION_MATCH	?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ
 0065ac0e	?BuildingContainsPlayer@CTCVillage@@AAE_NPAVCThingBuilding@@@Z	RELOCATION_MATCH	?BuildingContainsPlayer@CTCVillage@@AAE_NPAVCThingBuilding@@@Z
 0065ac83	?HomeUsersAreAsleep@CTCVillage@@AAE_NPAVCThingBuilding@@@Z	RELOCATION_MATCH	?HomeUsersAreAsleep@CTCVillage@@AAE_NPAVCThingBuilding@@@Z
-0065b0b4	?OnKill@CTCVillage@@UAEXXZ	RELOCATION_MATCH	?OnKill@CTCVillage
+0065b0b4	?OnKill@CTCVillage@@UAEXXZ	RELOCATION_MATCH	?OnKill@CTCVillage@@UAEXXZ
 0065b400	??0CTCVillage@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCVillage@@QAE@AAVCThing@@@Z
 0065b598	??1CTCVillage@@UAE@XZ	RELOCATION_MATCH	??1CTCVillage@@UAE@XZ
 0065b6dd	?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z	RELOCATION_MATCH	?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z
@@ -13364,7 +13364,7 @@ address	symbol	status	leaf_given
 00896210	?IsSleepingTime@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	RELOCATION_MATCH	IsSleepingTime
 008966c0	?GetNumberOfKeysNeededToUnlockChest@CGameScriptInterface@@UBEJABVCScriptThing@@AAVCCharString@@@Z	RELOCATION_MATCH	GetNumberOfKeysNeededToUnlockChest
 008968c0	?GiveHeroQuestCardDirectly@CGameScriptInterface@@UBEXABVCCharString@@0_N@Z	RELOCATION_MATCH	GiveHeroQuestCardDirectly
-00896a30	?SetQuestCardObjective@CGameScriptInterfaceMethods@@QBEXABVCCharString@@000@Z	RELOCATION_MATCH	SetQuestCardObjective
+00896a30	?SetQuestCardObjective@CGameScriptInterfaceMethods@@QBEXABVCCharString@@000@Z	RELOCATION_MATCH	?SetQuestCardObjective@CGameScriptInterfaceMethods@@QBEXABVCCharString@@000@Z
 00896d20	?KickOffDeathScreen@CGameScriptInterface@@UBEXXZ	RELOCATION_MATCH	?KickOffDeathScreen@CGameScriptInterface@@UBEXXZ
 00896df0	?KickOffCreditsScreen@CGameScriptInterface@@UBEXAAVCCharString@@@Z	RELOCATION_MATCH	KickOffCreditsScreen
 00896e60	?SetPreferredQuickAccessItem@CGameScriptInterface_Methods@@QBEXABUCharString896e60@@JH@Z	RELOCATION_MATCH	SetPreferredQuickAccessItem
@@ -21913,7 +21913,7 @@ address	symbol	status	leaf_given
 00bfaba0	?AddObjectsToPrimitiveRenderer@CLocalDetailPrimitiveRepeatedMesh@@UAEXXZ	RELOCATION_MATCH	AddObjectsToPrimitiveRenderer
 00bfacc0	?AddObjectsToPrimitiveRenderer@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXXZ	RELOCATION_MATCH	AddObjectsToPrimitiveRenderer
 00bfb210	?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z	RELOCATION_MATCH	?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z
-00bfb590	??1CLocalDetailPrimitiveMeshZSpriteBatch@@UAE@XZ	RELOCATION_MATCH	??1CLocalDetailPrimitiveMeshZSpriteBatch
+00bfb590	??1CLocalDetailPrimitiveMeshZSpriteBatch@@UAE@XZ	RELOCATION_MATCH	??1CLocalDetailPrimitiveMeshZSpriteBatch@@UAE@XZ
 00bfb780	??$AllocArrayOfObjectsNoConstuctors@E@CEngineLandscapeMemoryManager@@QAEPAEJPAVCMovableResource@@@Z	RELOCATION_MATCH	AllocVirtualSafetyChecked
 00bfb810	??$AllocAlignedArrayOfObjectsNoConstuctors@VC4DVector@@@CEngineLandscapeMemoryManager@@QAEPAVC4DVector@@JJPAVCMovableResource@@@Z	RELOCATION_MATCH	AllocVirtualAlignedSafe_x16
 00bfb860	??$AllocAlignedArrayOfObjectsNoConstuctors@M@CEngineLandscapeMemoryManager@@QAEPAMJJPAVCMovableResource@@@Z	RELOCATION_MATCH	AllocVirtualAlignedSafe_x4

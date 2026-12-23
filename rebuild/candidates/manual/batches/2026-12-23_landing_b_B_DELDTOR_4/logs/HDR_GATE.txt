@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/64/NPlayerGuiCDrawQuickAccessIcons_ClearSoundEffects_0064b668.cpp: 2 declarations added to the local model of CThing, which has a shared header
+NOTE	rebuild/src/compiled/00/65/CTCVillage_BuildingContainsPlayer_0065ac0e.cpp: 2 declarations added to the local model of CThing, which has a shared header
+NOTE	rebuild/src/compiled/00/65/CTCVillage_OnKill_0065b0b4.cpp: 2 declarations added to the local model of CThing, which has a shared header
+NOTE	rebuild/src/compiled/00/65/CTCVillage_FrameUpdate_0065c781.cpp: 2 declarations added to the local model of CThing, which has a shared header
+NOTE	rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_CLocalDetailPrimitiveMeshZSpriteBatch_00bfb590.cpp: 1 declarations added to the local model of CLocalDetailPrimitiveMeshZSpriteBatch, which has a shared header

@@ -1,0 +1,7 @@
+# leaf ?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetPlayerNumber@CThing@@QBEKXZ
+NEQ	NEQ	004159b0	b	pickany	30	27	n	n	??0CGameEvent@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?AddLONG@CGameEvent@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NEQ	NEQ	0043dbd0	a,b	pickany	22	21	y	y	??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z

@@ -1,5 +1,5 @@
 // CLocalDetailPrimitiveMeshZSpriteBatch::~CLocalDetailPrimitiveMeshZSpriteBatch() -- destroy the batch's objects and free their block, free the z-sprite entry block, release the z-sprite primitive handle
-// Leaf: ??1CLocalDetailPrimitiveMeshZSpriteBatch
+// Leaf: ??1CLocalDetailPrimitiveMeshZSpriteBatch@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BFB590, length 181 bytes (`ret`), vtable 0x012A82D8, base vtable 0x0129B860.
 // Callees: CLocalDetailPrimitiveMeshZSpriteBatch::CObject::~CObject @ 0x00BFBBF0 (per object, 0x4C bytes each),
 // CEngineLandscapeMemoryManager::FreeVirtual @ 0x00BD9B90 (renderer 0x01436EA8 -> +0x6B0), CBaseClass::~CBaseClass @ 0x0099A2E0
@@ -126,6 +126,7 @@ struct CLocalDetailPrimitiveMeshZSpriteBatch : CLocalDetailPrimitiveBase {
  virtual void OnPostRelocation(); // 0x00BF9B90
  virtual bool Load(CDataInputStream&); // 0x00BFB210
  virtual LOCAL_DETAIL_PRIMITIVE_TYPE GetType()const; // 0x00BFBBB0
+ static void operator delete(void* p); // the block comes from the landscape memory manager
 
 };
 
@@ -162,6 +163,7 @@ public:
 // the retail manager access: 6B0, versus donor F58 after its larger MeshBuilder.
 #include "engine/CEngineLandscapeRenderer.h"
 // The manager is reached as retail does: GPLandscapeRenderer (0x01436EA8) -> MemoryManager (+0x6B0).
+inline void CLocalDetailPrimitiveMeshZSpriteBatch::operator delete(void* p) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(p); }   // expanded in the deleting destructor 0x00BFBD80
 CLocalDetailPrimitiveMeshZSpriteBatch::~CLocalDetailPrimitiveMeshZSpriteBatch()
 {
  CObject* objects=Objects;

@@ -26,6 +26,9 @@ public:
     unsigned char _pad00[0x20];
     std::bitset<274>       m_present;                    // +0x20
     CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad54[0x3d];
+    unsigned char Dead;                         // +0x91 bit 0 (engine/CThing.h: Dead)
+    bool IsDead() const { return (Dead & 1) != 0; }
     bool HasTC(long type) const { return m_present.test(type); }
     FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
     {
@@ -37,10 +40,6 @@ public:
         return it->second;
     }
 };
-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)   // 0x0043DBD0 (T = CThingPlayerCreature*: fed by GetPControlledCreature 0x00487DC0 at 25 of 32 retail call sites)
-{
-    return thing != 0 && !(reinterpret_cast<const unsigned char*>(thing)[0x91] & 1);   // CThing dead bit +0x91
-}
 
 class CBaseObject;
 class CBaseObjectPointer;
@@ -65,6 +64,11 @@ struct CTCBuildingLocation {                    // the hero's interface-117 comp
 
 class CThingCreatureBase : public CThing {};
 class CThingPlayerCreature : public CThingCreatureBase { };
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER   // 0x0043DBD0, called with a visible body (VC7.1 then knows the reference is not kept)
+#include "engine/ThingAlive.h"
+#pragma optimize("s", on)
 class CPlayer { public:
     CThingPlayerCreature* GetPControlledCreature() const;    // 0x00487DC0
 };

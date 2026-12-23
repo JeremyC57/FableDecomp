@@ -1,4 +1,5 @@
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
+// Leaf: ?ClearSoundEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad1[0x23] removed.
 #include "fable_compiler.h"
 #pragma optimize("y", off)
@@ -28,6 +29,9 @@ class CThing { public:
     unsigned char _pad0[0x20];
     std::bitset<274> m_present;                       // +0x20
     CInterfaceMap m_interfaces;                    // +0x44
+    unsigned char _pad54[0x3d];
+    unsigned char Dead;                         // +0x91 bit 0 (engine/CThing.h: Dead)
+    bool IsDead() const { return (Dead & 1) != 0; }
     bool HasInterface(long type) { return m_present.test(type); }
     template <class T> FABLE_FORCEINLINE T* GetInterfaceUnchecked(long type)
     {
@@ -40,13 +44,15 @@ class CThing { public:
     }
 };
 
-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)   // 0x0043DBD0 (T = CThingPlayerCreature*: fed by GetPControlledCreature 0x00487DC0 at 25 of 32 retail call sites)
-{
-    return thing != 0 && !(reinterpret_cast<const unsigned char*>(thing)[0x91] & 1);   // CThing dead bit +0x91
-}
 
 class CThingCreatureBase : public CThing { public: };
 class CThingPlayerCreature : public CThingCreatureBase { };
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER   // 0x0043DBD0, called with a visible body (VC7.1 then knows the reference is not kept)
+#include "engine/ThingAlive.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 
 class CPlayer { public:
     CThingPlayerCreature* GetPControlledCreature() const;       // 0x00487DC0

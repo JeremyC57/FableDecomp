@@ -1,7 +1,7 @@
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 // CTCVillage::OnKill() -- restart game time if the village had stopped it, then notify the live hero's interface-243 component
-// Leaf: ?OnKill@CTCVillage
+// Leaf: ?OnKill@CTCVillage@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad24[0x20] removed.
 // Naming wave 18: the interface-presence stand-in CBitset is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe @ 0x0065B0B4, 142 bytes; size TU (unaligned entry): `optimize("s",on)`.
@@ -27,6 +27,9 @@ public:
     unsigned char _pad00[0x20];
     std::bitset<274>       m_present;                    // +0x20
     CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad54[0x3d];
+    unsigned char Dead;                         // +0x91 bit 0 (engine/CThing.h: Dead)
+    bool IsDead() const { return (Dead & 1) != 0; }
     bool HasTC(long type) const { return m_present.test(type); }
     FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
     {
@@ -40,10 +43,11 @@ public:
 };
 class CThingCreatureBase : public CThing {};
 class CThingPlayerCreature : public CThingCreatureBase { };
-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)   // 0x0043DBD0 (T = CThingPlayerCreature*: fed by GetPControlledCreature 0x00487DC0 at 25 of 32 retail call sites)
-{
-    return thing != 0 && !(reinterpret_cast<const unsigned char*>(thing)[0x91] & 1);   // CThing dead bit +0x91
-}
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER   // 0x0043DBD0, called with a visible body (VC7.1 then knows the reference is not kept)
+#include "engine/ThingAlive.h"
+#pragma optimize("s", on)
 
 struct CTCInterface243 {                        // the hero's interface-243 component (class name unknown)
     void OnVillageKilled();                     // 0x007E2780

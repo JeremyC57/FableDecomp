@@ -98,13 +98,14 @@ private: public:
 
 #define FABLE_RETAIL_CTHING
 #include "engine/CThing.h"
-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)   // 0x0043DBD0 (T = CThingPlayerCreature*: fed by GetPControlledCreature 0x00487DC0 at 25 of 32 retail call sites)
-{
-    return thing != 0 && !(reinterpret_cast<const unsigned char*>(thing)[0x91] & 1);   // CThing dead bit +0x91
-}
 class CThingCreatureBase : public CThing { public:
 };
 class CThingPlayerCreature : public CThingCreatureBase { };
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER   // 0x0043DBD0, called with a visible body (VC7.1 then knows the reference is not kept)
+#include "engine/ThingAlive.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 class CPlayer { public:
     CThingPlayerCreature* GetPControlledCreature() const;         // 0x00487DC0
 };

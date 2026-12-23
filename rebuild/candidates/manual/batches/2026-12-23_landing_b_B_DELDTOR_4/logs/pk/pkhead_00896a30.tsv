@@ -1,0 +1,5 @@
+# leaf ?SetQuestCardObjective@CGameScriptInterfaceMethods@@QBEXABVCCharString@@000@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?PlayLogCue@@YAXPAUSoundPlayerMethods@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NEQ	NEQ	0043dbd0	a,b	pickany	24	21	y	y	??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

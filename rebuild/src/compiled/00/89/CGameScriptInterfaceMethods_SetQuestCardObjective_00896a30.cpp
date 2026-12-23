@@ -1,4 +1,5 @@
 // CGameScriptInterface::SetQuestCardObjective -- update objective and play the hero log-entry cue
+// Leaf: ?SetQuestCardObjective@CGameScriptInterfaceMethods@@QBEXABVCCharString@@000@Z
 // Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 #define FABLE_RETAIL_CTCQUESTCARD_FLAT_ISVIGNETTE   // NF291: IsVignette 0x007022E0 from CTCQuestCard.h (Ego_r + FableWin QBE). Retail00896A30,294 bytes.
 // Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
@@ -16,7 +17,7 @@ enum ETCInterfaceType { };                                   // CTCBase interfac
 #include "engine/CVectorMap.h"
 typedef std::pair<ETCInterfaceType, CTCBase*> ComponentEntry;template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:ComponentEntry *Start,*Finish,*Capacity;ComponentEntry* LowerBound(const ETCInterfaceType& key);};
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > ComponentMap; //0040F020
-struct CThingNative{void* VTable;unsigned char Base[0x1c];unsigned int UsingComponents[9];ComponentMap Components;unsigned char Rest[0x41];unsigned char DeletedFlags;};
+struct CThingNative{void* VTable;unsigned char Base[0x1c];unsigned int UsingComponents[9];ComponentMap Components;unsigned char Rest[0x41];unsigned char DeletedFlags;bool IsDead()const{return(DeletedFlags&1)!=0;}};
 class CThingPlayerCreature : public CThingNative { };
 class CPlayer : public CPlayerPdb { public: CThingPlayerCreature* GetPControlledCreature() const; }; //00487DC0
 
@@ -33,10 +34,9 @@ class CTCSoundPlayer { public:
 };
 struct SoundPlayerMethods:CTCBase{}; //0066BD00 returns sound handle, forwards to internal0066B120
 FABLE_FORCEINLINE void PlayLogCue(SoundPlayerMethods* sound){CCharString cue("LOG_ENTRY",-1);((CTCSoundPlayer*)sound)->PlayAttachedCriteria(cue, false, true, false, -1);}
-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)   // 0x0043DBD0 IS_THING_ALIVE<CThingPlayerCreature*>
-{
-    return thing != 0 && !(reinterpret_cast<const unsigned char*>(thing)[0x91] & 1);   // CThing dead bit +0x91
-}
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER   // 0x0043DBD0, called with a visible body (VC7.1 then knows the reference is not kept)
+#include "engine/ThingAlive.h"
 struct CGameScriptInterfaceMethods:CGameScriptInterface{void SetQuestCardObjective(const CCharString&,const CCharString&,const CCharString&,const CCharString&)const;};
 void CGameScriptInterfaceMethods::SetQuestCardObjective(const CCharString& quest,const CCharString& objective,const CCharString& region,const CCharString& extra)const{
  if(reinterpret_cast<QuestManagerMethods*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->SetQuestCardObjective(quest,objective,region,extra)&&reinterpret_cast<QuestManagerMethods*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->IsQuestCardActive(quest)){

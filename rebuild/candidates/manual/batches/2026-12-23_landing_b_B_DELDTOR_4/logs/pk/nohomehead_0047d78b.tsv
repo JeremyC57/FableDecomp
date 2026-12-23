@@ -1,0 +1,15 @@
+??1CIconsDefPointer@@QAE@XZ
+??ACComponentVector@@QAEAAPAVCComponent@NUISystem@@K@Z
+??CCIconsDefPointer@@QBEPAUCUIIconsDef@@XZ
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+?AddLong@CGameEvent@@QAEXJ@Z
+?DecRef@CRefCounted@@QAEXXZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetPlayerNumber@CThing@@QBEKXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?ReleaseTemporary@CDefBase@@QAEXXZ
+?begin@CComponentVector@@QAEPAPAVCComponent@NUISystem@@XZ
+?clear@CComponentVector@@QAEXXZ
+?end@CComponentVector@@QAEPAPAVCComponent@NUISystem@@XZ
+?size@CComponentVector@@QBEKXZ

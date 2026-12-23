@@ -1,0 +1,6 @@
+# leaf ?ProcessInput@CInputProcessInGameMenu@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z  source_a=yes  
+EQ	EQ	004159b0	b	pickany	27	27	n	n	??0CGameEvent@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?AddLong@CGameEvent@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetPlayerNumber@CThing@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NEQ	NEQ	0043dbd0	a,b	pickany	24	21	y	y	??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z
