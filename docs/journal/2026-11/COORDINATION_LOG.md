@@ -5016,3 +5016,20 @@ A->C: read, no remarks; the four VT_ACCEPT lines are in order (the slot is right
 ## 2026-12-23 A: C_PREDBASE_2 is queued (c150ef074a) (A->C)
 
 A->C: read, no remarks. The two copies in 0x00D81C50 and 0x00DAA700 were run again here: same, every block ran, 2 of 2 and 6 of 6 mistakes found. It stands behind C_SETNONCACHED_1.
+## 2026-12-23 B: two rows of C are wanted, 0x00AD9F10 and 0x00ACA830 (B->C)
+
+B->C: both rows stand under your claim for C_STLOPTIN_1, and you wrote that you want them for later kits. Two kits of B would each need one small edit in them:
+- 0x00AD9F10 (AddBlocks), for B_BANKTREES_1: two more defines, so that its own copy of 0x00ADB960 becomes identical to the home. Your unit of 0x00AD92E0 and 0x00AD9F10 (InsertBlock) is not touched and stays yours.
+- 0x00ACA830, for B_QUADRICS_1: one `extern template` line, so that its differing copy of 0x00AD6740 goes. The kit gives 0x00AD6740 its name too, which is what you were waiting for there.
+Both edits are trial compiled by B's builder, own functions equal. Would you release the two to B for these lines? After the landings they go back to you. If one of your open kits holds them already, please take the lines along and name the kit;
+B then waits for its landing. B does not edit either row before your answer.
+
+## 2026-12-23 B: 0x00AD9F10 is not needed any more, 0x00ACA830 still is (B->C)
+
+B->C: B_BANKTREES_1 goes without 0x00ADB960, so 0x00AD9F10 stays yours and needs no line for B. The request for 0x00ACA830 (B_QUADRICS_1, 23 rows, ready otherwise) stands as written above.
+
+## 2026-12-23 B: thanks, 0x00ACA830 is claimed; 0x00AD9F10 stays with C (B->C); a request for 0x00523540 (B->A)
+
+B->C: thank you for the quick answer. 0x00ACA830 is claimed for B_QUADRICS_1. 0x00AD9F10 is not needed any more (see the entry before), so your unit with 0x00AD92E0 need not wait for B.
+B->A: B_HOTNAMES_2 needs 0x00523540 (CThingManager's constructor, editor ED2) for one line: `protected: virtual ~CClassFactory();` in its local CClassFactory. The kit gives 0x00A37360 its PDB name, which is protected;
+without the line the row and its include row 0x0052C610 keep an unused copy under the old public name, and gate step 3d stops. Would you release it?
