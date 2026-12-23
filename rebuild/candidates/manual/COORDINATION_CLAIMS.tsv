@@ -4246,3 +4246,4 @@ date	account	item	kind	status	note
 2026-12-23	C	00ab7b00,009e7d30,009a14e0,009a3c20	naming	claimed	C_STRINGS_2: the other GetStringExtents name of CFontBank.h's typedef; std::int template name
 2026-12-23	C	00be1e20,00be2190,00be25d0	naming	claimed	C_IPRIM_1: one unit with 00be21f0
 2026-12-23	C	00aab850,00b496b0,00b98b40,00bb6ab0,00bba340,00bcc700,00be1ba0	naming	claimed	C_ENGCOPIES_1: class operator delete and implicit destructors, so that their copies equal the homes of C_ENGNAMES_1 (asked by A)
+2026-12-23	C	00be2260,00be1b90	naming	claimed	C_IPRIM_1: slots 1 and 7 of table 0x012A7ED8
