@@ -1,0 +1,10 @@
+old_symbol	target
+?TransferBinaryIn@?$CPersistTraits@M@@QBEXPAUCMemoryDataInputStreamReader@@PAM@Z	0040efb0
+?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAPAUCShadowArg@@@Z	004522f4
+?TransferBinaryIn_00452335@@YGXPAVCMemoryDataInputStream@@PAUSPersistValue4@@@Z	00452335
+??$GFSerialiseVectorBinaryIn@M@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@M@std@@@Z	00464d23
+?TransferBinary_004e8997@CPersistContext@@QAEXPAUSValue@@@Z	004e8997
+?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXPAVCDataOutputStream@@PBQAVCOpinionDeed@@@Z	006c5310
+??$GFSerialiseVectorBinaryOut@U?$pair@JPAVCOpinionDeed@@@std@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@@Z	006c7ba0
+?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXPAVCMemoryDataInputStream@@PAPAVCOpinionDeed@@@Z	006c88d0
+??$GFSerialiseVectorBinaryIn@U?$pair@JPAVCOpinionDeed@@@std@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@@Z	006c9e40

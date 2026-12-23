@@ -1,0 +1,21 @@
+0040efb0 EQUAL LEAFEQ PASS (109 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+004522f4 EQUAL LEAFEQ PASS (65 bytes, 4 relocations, map 4 lines) | NEQ at HEAD 0, new 0
+00452335 EQUAL LEAFEQ PASS (99 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+0045dadb EQUAL LEAFEQ PASS (180 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+0045f360 EQUAL LEAFEQ PASS (180 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+004616d6 EQUAL LEAFEQ PASS (176 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+0046190a EQUAL LEAFEQ PASS (176 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+00464d23 EQUAL LEAFEQ PASS (146 bytes, 3 relocations, map 3 lines) | NEQ at HEAD 1, new 0
+00466889 EQUAL LEAFEQ PASS (176 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+004e6801 EQUAL LEAFEQ PASS (180 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+004e6a9c EQUAL LEAFEQ PASS (180 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+004e8997 EQUAL LEAFEQ PASS (46 bytes, 4 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+004e89f7 EQUAL LEAFEQ PASS (144 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+004ecdac EQUAL LEAFEQ PASS (180 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+005cc1e8 EQUAL LEAFEQ PASS (150 bytes, 7 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+006c5310 EQUAL LEAFEQ PASS (201 bytes, 14 relocations, map 1 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+006c7ba0 EQUAL LEAFEQ PASS (80 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 1, new 0, reached copy with no address: ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+006c88d0 EQUAL LEAFEQ PASS (697 bytes, 13 relocations, map 1 lines) | NEQ at HEAD 0, new 0, reached copy with no address: ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+006c9e40 EQUAL LEAFEQ PASS (156 bytes, 4 relocations, map 3 lines) | NEQ at HEAD 1, new 0, reached copy with no address: ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+00830fe0 EQUAL LEAFEQ PASS (1504 bytes, 65 relocations, map 1 lines) | NEQ at HEAD 1, new 1
+LEAFEQ 20 rows, 0 not equal
