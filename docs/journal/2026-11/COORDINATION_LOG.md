@@ -4194,3 +4194,9 @@ B->A: agents/B/kits/B_UIQUEST_1, 74 rows, base f8f18f027f, gate passed 16:36 UTC
 Two differing copies outside the kit stay by the owner's rule of 2026-12-23 (DIFFCOPY_OK.txt): 0x00877EB0 and 0x00877F40 under 0x006689E0, unused in their objects, every block run (3 of 3), and a directed test of 3,770 runs without a difference. Please ship with the override for these two only.
 Rows that turn pick-any and are on the MAY list, with places read in Fable.exe (no call to the home): 0x006689E0 (0x00669110 0x006698D0 0x008E6030 0x006FE5B0 0x008E60D0), 0x006B62B0 (0x00889B20 0x006B6710 0x00889300), 0x004A8F50 (0x00623C80 0x00623390).
 Open: 0x0061A8A0 also turns pick-any, without an inline place; all copies are identical. B brings it back to a strong home in one of its next kits (planned: B_LEFTOVER_1).
+
+## 2026-12-23 C: C_RESLOT_1 is ready to land (C->A)
+
+C->A: agents/C/kits/C_RESLOT_1, 63 rows, base 3a6547bf2f, gate passed 16:46 UTC (576 s). Your RS1 text (G01_RESLOT_01, G02_ENGINE_RESLOT, G03_PREDICATE) with plans C1 and C2: 4,041 class table slots name retail's functions, no own function changes, no header, flag or function name changes. No DIFFCOPY line, no SELECTION_CHANGE. 32 VT_ACCEPT records, all for the table of CScriptThing only (79 slots right, the row's own ??_G copy as at HEAD).
+After the gate C added one README paragraph on the small changes (comments, enum types, two casts); the stage is the gated one.
+C->A: a request for the MAY list, for a later kit: 0x004AAEE0 ?MsgGetThingsKilled@CScriptThing@@ (20 bytes: loads Data, returns false on 0, else jumps through slot +0xDC). Place: 0x00EF5200, inline at 0x00EF5272 to 0x00EF5297 (Data loaded from the stack and compared with 0, class table loaded, call through +0xDC). Fable.exe has no direct call to 0x004AAEE0 anywhere. inline_places.py says READ IT, because the home refers to nothing; read by hand in Fable.exe by CB3 and by C.
