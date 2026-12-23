@@ -1,0 +1,28 @@
+address	name	evidence
+00c554c0	CSalRenderPanDelaySSE2::`scalar deleting destructor'	GameCODA 2.10 SDK CODAApi.lib defines the symbol; slot 0 of the vftable 0x012B8A64; calls ~CSalRenderPanDelaySSE2 0x00C554E0
+00c554f0	CSalRenderPanSSE2::`scalar deleting destructor'	GameCODA 2.10 SDK CODAApi.lib defines the symbol; slot 0 of the vftable 0x012B8A78; calls ~CSalRenderPanSSE2 0x00C55510
+00c55520	CSalRenderDisableSSE2::`scalar deleting destructor'	GameCODA 2.10 SDK CODAApi.lib defines the symbol; slot 0 of the vftable 0x012B8A8C; calls ~CSalRenderDisableSSE2 0x00C55540
+00c55550	CSalRenderPanDelayMMX::`scalar deleting destructor'	GameCODA 2.10 SDK CODAApi.lib defines the symbol; slot 0 of the vftable 0x012B8AA0; calls ~CSalRenderPanDelayMMX 0x00C55570
+00c55580	CSalRenderPanMMX::`scalar deleting destructor'	GameCODA 2.10 SDK CODAApi.lib defines the symbol; slot 0 of the vftable 0x012B8AB4; calls ~CSalRenderPanMMX 0x00C555A0
+00c555b0	CSalRenderDisableMMX::`scalar deleting destructor'	GameCODA 2.10 SDK CODAApi.lib defines the symbol; slot 0 of the vftable 0x012B8AC8; calls ~CSalRenderDisableMMX 0x00C555D0
+00c3d8b0	CCoda2DSource::`vector deleting destructor'	GameCODA 2.10 SDK CODAApi.lib defines the symbol; slot 0 of the vftable 0x012B7B88
+00c3d910	CCoda3DSource::`vector deleting destructor'	GameCODA 2.10 SDK CODAApi.lib defines the symbol; slot 0 of the vftable 0x012B5AB0
+00c2d9a0	CAudioFormat::GetApproxDurationInSecs	the name of the shared header libpk/CAudioFormat.h: seconds of audio in the whole byte length
+0043ffa0	CDefinitionManager::GetDef<CCreatureAbilityDef>	FableWin.pdb has the instance; used by 0x00665510
+0044ba90	CDefinitionManager::GetDef<CPlayerDef>	FableWin.pdb has the instance; used by 0x00449D90 and 0x0048A210
+004aba00	CDefinitionManager::GetDef<CEnvironmentThemeDaySetDef>	FableWin.pdb has the instance; used by 0x0049F2D0
+00685e00	CDefinitionManager::GetDef<COpinionDeedMaskDef>	FableWin.pdb has the instance; used by 0x006821E0
+005f8a57	CDefinitionManager::GetDef<CSpecialAbilitiesFireballSpellDef>	FableWin.pdb has the instance; used by 0x005EE49A
+005f8ab9	CDefinitionManager::GetDef<CSpecialAbilitiesUnholyPowerDef>	FableWin.pdb has the instance; used by 0x005EE49A
+005f8b1b	CDefinitionManager::GetDef<CSpecialAbilitiesDivineWrathDef>	FableWin.pdb has the instance; used by 0x005EE49A
+0066a4e0	CThingCreatureBase::SetActionForMelee	FableWin.pdb: protected, virtual, const CCreatureAbilityDef&; vftable slot 72
+0078b230	CDefinitionManager::GetDef<CThingShotDef>	FableWin.pdb has the instance
+0083cfa0	CDefinitionManager::GetDef<CThingSwitchDef>	FableWin.pdb has the instance; used by 0x0083CC10
+00a02140	CHandleBasedMemoryPool::BeginCritical	Ego_r.pdb and FableWin.pdb: private
+00a02170	CHandleBasedMemoryPool::EndCritical	Ego_r.pdb and FableWin.pdb: private member
+00a028b0	CHandleBasedMemoryPool::InternalSetResource	Ego_r.pdb and FableWin.pdb: protected
+00a206f0	std::__push_heap<CNavigatorAStar::CAStarState**, int, CNavigatorAStar::CAStarState*, CAStarStateTotalGreaterThan>	eight landed rows of the A* heap bind this address under this spelling and hold equal copies
+00b833f0	std::__destroy_aux<CCountedPointer<CParticleSimulation> *>	three landed rows of the particle mesh arrays bind this address under this spelling and hold equal copies
+00a5d4d0	CShaderResource::Initialise	Ego_r.pdb and FableWin.pdb: private; called by CShaderRenderManager::Initialise 0x0098ACF0 and CreateResource 0x0098B860
+00bef810	CVectorMap<long, CCompositeSurfaceInfo, CKeyPairCompareLess<long, CCompositeSurfaceInfo> >::Sort	FableWin.pdb has the instance; it calls std::sort 0x00BEF5C0 of the same pair
+00bf5ea0	std::vector<CWaterPatchMesh*>::push_back	its caller CEngineLandscapePatch::RenderForegroundWater 0x00BF44A0 keeps CWaterPatchMesh* in the three lists
