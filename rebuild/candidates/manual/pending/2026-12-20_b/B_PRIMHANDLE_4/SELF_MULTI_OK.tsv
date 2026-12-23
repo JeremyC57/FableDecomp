@@ -1,0 +1,5 @@
+symbol	address	reason
+_$E1	0121f590	compiler name of a file-static initialiser (or atexit function), one per translation unit (as 0x0122AC70)
+_$E1	0121f5c0	compiler name of a file-static initialiser (or atexit function), one per translation unit (as 0x0122AC70)
+_$E2	01229fc0	compiler name of a file-static initialiser (or atexit function), one per translation unit (as 0x0122AC70)
+_$E2	0122a010	compiler name of a file-static initialiser (or atexit function), one per translation unit (as 0x0122AC70)
