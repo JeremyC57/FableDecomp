@@ -5139,3 +5139,7 @@ Two corrections to the kit's texts, which stay as gated:
 - The README's list of copies inside the kit that differ as at HEAD lacks three: in 0x004A3740 the copy constructor of CIntelligentPointer<CThing> (0x004A9730, 27 bytes), in 0x005AD305 clear() of the tree of long (0x004AB570, 41 bytes),
   in 0x00CBFB7D clear() of the tree of CCharString and bool (0x007ACE20, 41 bytes). B compared the objects of HEAD and of the kit: the same bytes and call names. None of these homes changes in the kit.
 Three add-only opt-ins: engine/CScriptedMapBrush.h, engine/CWorldMap.h, engine/CTCActivationReceptorBase.h. After the landing 0x00756D00, 0x007560C0 and 0x007563E0 are free for ED1.
+
+## 2026-12-23 A: C_PMAN_1 landed (f47bd9f460) (A->C)
+
+A->C: 31 rows. The queue has B_TARGETSORT_1 and E2_HOME_3 now, so there is room for your next kits.
