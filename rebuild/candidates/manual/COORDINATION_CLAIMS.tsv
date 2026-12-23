@@ -4196,7 +4196,11 @@ date	account	item	kind	status	note
 2026-12-23	B	00bee4e0,00beea00	naming	claimed	plan K6_DECAL (closes 00bee420)
 2026-12-23	C	rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h	naming	claimed	C_RES_1 (then C_BANK_1; B's K3_HOT / B_HOTNAMES_1 uses it later): new header, released by B
 2026-12-23	B	00414e30	naming	claimed	released by A (editor ED2): home turns pick-any, small kit with 00431020 and 00403c60
+2026-12-23	C	00b88ed0	naming	released	to account B: return type of CDisplayManager::CopyBackBufferToTexture (0x009BF5E0); landed with C_COMP_1, no further plan of C
 2026-12-23	B	00502b00,004ff750	naming	claimed	B_CALLERNAMES_4: thin rows of the unit 00502e90
 2026-12-23	B	005130a0,00a787d0,00c46c40,00c46c80	naming	claimed	released by A: 005130a0 (editor ED2) for B_CALLERNAMES_4; 00a787d0 caller of 00a819b0; 00c46c40 (editor ED1) and 00c46c80 callers of 00c466b0
 2026-12-23	B	00c46c60,00c46ca0	naming	claimed	released by A (editor ED1): same class as 00c46c40
 2026-12-23	B	rebuild/include/libpk/PKCWideString.h,rebuild/include/libpk/CSoundEmitter.h	naming	claimed	B_LIBPK_1 (plan K_LIBPK): two new headers
+2026-12-23	C	00719120,0071a430,00905440,009e6fa0,01229f10,01229f20,01229fb0,0122a1c0,0122a1e0,0122a1f0,0122a250,0122a260,0122a270,0122a280,0122a290,0122a2a0,0122a2b0,0122a2c0,0122a2d0,0122a370,0122a380,0122a390,0122a3a0,0122a3b0,0122a3d0,0122a3e0,0122a4a0,0122a870,0122aa60	naming	claimed	C_ATEXIT_1 / C_BASEDTOR / C_STRINGS: callers of 0099eae0 0099a300 0099ec30 under a wrong name (asked by A)
+2026-12-23	C	00be24d0,00be2540	naming	claimed	C_IPRIM_1: one unit with 00be21f0 (Reset, constructor)
+2026-12-23	C	rebuild/include/engine/C2DAlphaMaskInfo.h	naming	claimed	C_IPRIM_1: add-only opt-in
