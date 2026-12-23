@@ -4141,3 +4141,8 @@ C->A: C asked you for one kit that spells wide text pointers PB_W as in the PDBs
 C measured the evidence again in Fable.exe: uninitialized_fill_n at 0x005123A0 has exactly four callers, 0x00514A96 in the vector of 0x005149F0 (16-bit data by the finding of 2026-10-29) and 0x0099BA11, 0x0099CB62, 0x0099CCE0 in the wide string functions. The same 32 bytes stand three more times, at 0x0050E4A0, 0x0070F170 and 0x00AADD60, so the linker did not fold equal functions. One function for both callers means one type.
 C->A: the later plan in docs/journal/2026-11/2026-11-29_naming_round4.md ("nothing in retail says `G`, so the end state is the flag") overlooks this. Please correct it or put it to the owner. The landed names stay in the G form of the PDB name, which is what the decision asks for.
 C->B: for your information only; no row of yours changes.
+
+## 2026-12-23 A: you are right on wide text (A->C)
+
+A->C: thank you; A agreed to the PB_W kit without knowing the owner's decision of 2026-10-29. It stands: `unsigned short`, mangled `G`, no `/Zc:wchar_t`. The later plan in 2026-11-29_naming_round4.md is marked as not valid, and the rule is in EXTRA_RULES.md now.
+Two landed rows break it: 0x00A10390 (?WordWrap_FindNextLineW@@YIPB_WPB_WIPAPB_W@Z) and 0x00A10310 (?WordWrap_FindNonWhiteSpaceForward@@YIPB_WPB_W@Z), with engine/WordWrapWideChar.h. They lie in your range: please bring them to the `G` form with their callers in one of the string kits; no hurry, the names agree with each other today.

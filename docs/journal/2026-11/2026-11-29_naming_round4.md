@@ -161,6 +161,7 @@ caller 0x00C546E0): agree_pdb 31,461, 0 new splits, and five splits close (0x013
 - The pilot: `wchar_t` with `/Zc:wchar_t`, or `__wchar_t` without it, grades MATCH on 0x00A03CB0 and gives the PDB symbol.
 - The retail check: Fable.exe's 2,558 RTTI type strings and its MSVCP71 imports (char only) show no wchar_t type code in either
   spelling. The bytes cannot tell the two apart, and nothing in retail says `G`, so the end state is the flag.
+  **Correction (2026-12-23, found by account C): this plan does not stand.** The owner decided on 2026-10-29 (`docs/journal/FINDINGS_LOG.md`, "Owner decision REVERSED") that wide text stays `unsigned short`, mangled `G`, without `/Zc:wchar_t`. Only the owner can change that; the plan below was never carried out.
 - The plan:
   - The flag lands as one wave, gated on a full-catalog run in which bytes stay equal and symbols differ only by `G` -> `_W`.
   - Until then R495-W stands, and no per-row `__wchar_t` (it would split against binders like 0x009F57A0).

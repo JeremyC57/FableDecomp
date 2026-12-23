@@ -1985,3 +1985,7 @@ Asked "May the harmless copies stay as long as our matched version always links 
 - **An inline flag for the copies of a row (coordinator, 2026-12-23, asked by account B for 0x0070B240).** First choice: a copy with the same behaviour stays as it is, no flag. If a used copy behaves differently or is undecided, a landed header opt-in together with
   `/d2inlT<N>` may cure it under the owner decision of 2026-11-08 (order of preference 2), although the row's own function needs no flag. Conditions: own function equal; every COMDAT that changes and has a home becomes comdat_cmp IDENTICAL to it (README: before and after);
   none that was identical stops being so; class tables unchanged; smallest N with the tried range; the `// Inline-budget:` line names the sites and says that the flag serves the copies. Each row by itself; the first kit of this form is small and goes to main for a look.
+
+## Wide text is `unsigned short`, mangled `G` (owner, 2026-10-29; repeated here 2026-12-23)
+`docs/journal/FINDINGS_LOG.md`, "Owner decision REVERSED": no `/Zc:wchar_t`, no `__wchar_t`. A landed name takes the `G` form of the PDB name (`PB_W` in the PDB is `PBG` here, `_W` is `G`); the PDB's `_W` spelling stays in labels only. Neither a coordinator nor an editor can change this.
+Prepared edits that must be read this way: RS3 H_NAMES 0x00404F60 and 0x00405020 (keep `PBG`), RS6 HR 0x00401490 (`?GFStringsAreEqual@@YI_NPBG0@Z`). Two landed rows still have `_W`: 0x00A10390 and 0x00A10310.
