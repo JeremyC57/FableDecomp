@@ -62,6 +62,9 @@ owner	old	new	target
 00c42ad0	??1?$CPtrArray@PAUCTableEntry@@@@QAE@XZ	??1CTableRow@@QAE@XZ	00c42ad0
 00c42b50	?Add@CUnprovenPtrList_00c42b50@@QAEXPAUCBlendEntry@@@Z	?Add@CTableRow@@QAEXPAUCTableEntry@@@Z	00c42b50
 00c42b80	?RemoveAt@CUnprovenPtrList_00c42b50@@QAEXK@Z	?RemoveAt@CTableRow@@QAEXK@Z	00c42b80
+00c1ff20	??1CVtable_012b4fbc@@QAE@XZ	??1CSingleRowTable@@UAE@XZ	00c349c0
+00c200d0	??1CVtable_012b4fbc@@QAE@XZ	??1CSingleRowTable@@UAE@XZ	00c349c0
+00c200d0	??_7CBase@@6B@	??_7CItem@@6B@	012b3420
 00c1f550	??1CVtable_012b4fbc@@QAE@XZ	??1CSingleRowTable@@UAE@XZ	00c349c0
 00c1f7e0	??0CProfile@@QAE@XZ	??0CSingleRowTable@@QAE@XZ	00c34aa0
 00c1f8a0	??0CMember_00c34b30@@QAE@XZ	??0CEntryList@@QAE@XZ	00c34b30
@@ -103,3 +106,10 @@ owner	old	new	target
 01212760	??0CMember_00c34dd0@@QAE@XZ	??0CRowTable@@QAE@XZ	-
 012127a0	??0CMember_00c34b30@@QAE@XZ	??0CEntryList@@QAE@XZ	-
 012127c0	??0CMember_00c34dd0@@QAE@XZ	??0CRowTable@@QAE@XZ	-
+012128a0	??1CVtable_012b4fbc@@QAE@XZ	??1CSingleRowTable@@UAE@XZ	-
+012128a0	??_7CBase@@6B@	??_7CItem@@6B@	-
+012128a0	??1CBase@@UAE@XZ	??1CItem@@UAE@XZ	-
+012128a8	??1CVtable_012b4fbc@@QAE@XZ	??1CSingleRowTable@@UAE@XZ	-
+012128a8	??_7CBase@@6B@	??_7CItem@@6B@	-
+012128a8	??1CBase@@UAE@XZ	??1CItem@@UAE@XZ	00c1ed80
+01212840	??1CVtable_012b4fbc@@QAE@XZ	??1CSingleRowTable@@UAE@XZ	-

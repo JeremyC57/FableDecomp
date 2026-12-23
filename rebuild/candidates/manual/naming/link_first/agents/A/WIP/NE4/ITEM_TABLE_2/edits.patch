@@ -373,6 +373,86 @@ index 86f38d09ce..088110329c 100644
      virtual void v00();
      ~CVtable_012b3420_Derived_00c1f550();
  };
+diff --git a/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1ff20_00c1ff20.cpp b/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1ff20_00c1ff20.cpp
+index a2d5f37355..e3a5a7fef5 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1ff20_00c1ff20.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1ff20_00c1ff20.cpp
+@@ -1,5 +1,6 @@
+ // CVtable_012b3420_Derived_00c1ff20::~CVtable_012b3420_Derived_00c1ff20() -- EH-framed, novtable: member at +0x8 destroyed, then the inlined empty CVtable_012b3420 destructor stores its vtable
+-// Vendor naming wave V1 (one address, one name): 0x00C349C0 ??1CVtable_012b4fbc@@QAE@XZ (was ??1CMember_00c349c0@@QAE@XZ)
++// Leaf: ??1CVtable_012b3420_Derived_00c1ff20@@QAE@XZ
++// Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1FF20, oracle length 67 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -10,10 +11,10 @@
+ // of line @ 0x00C349C0 under EH state 0, then the inline empty destructor of the intermediate
+ // base CVtable_012b3420 is inlined (its vtable store 0x012B3420). The derived class cannot be named from the
+ // body. One of 6 bodies of this shape.
+-struct CVtable_012b4fbc {
+-    void* m_data;
+-    ~CVtable_012b4fbc();                // 0x00C349C0
+-};
++#define FABLE_RETAIL_CITEM_TABLES
++#define FABLE_RETAIL_CITEM_TABLE_CLASSES
++#define FABLE_RETAIL_CITEM_TABLES_ONLY
++#include "libpk/CItem.h"
+ 
+ struct CVtable_012b3420 {
+     virtual void v00();
+@@ -22,7 +23,7 @@ struct CVtable_012b3420 {
+ 
+ struct __declspec(novtable) CVtable_012b3420_Derived_00c1ff20 : CVtable_012b3420 {
+     unsigned char _pad[0x4];
+-    CVtable_012b4fbc m_member;          // +0x8
++    CSingleRowTable m_member;          // +0x8
+     virtual void v00();
+     ~CVtable_012b3420_Derived_00c1ff20();
+ };
+diff --git a/rebuild/src/compiled/00/c2/unattributed_SPair00c200d0_00c200d0.cpp b/rebuild/src/compiled/00/c2/unattributed_SPair00c200d0_00c200d0.cpp
+index cf4de284a4..2c6f9cb41c 100644
+--- a/rebuild/src/compiled/00/c2/unattributed_SPair00c200d0_00c200d0.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_SPair00c200d0_00c200d0.cpp
+@@ -1,5 +1,6 @@
+ // SPair_00c200d0::~SPair_00c200d0() -- EH-framed pair destructor: the CString second at +0x18 (@ 0x00C0BA40, state 0), then the first's 0x10-byte member at +8 (@ 0x00C349C0, state 1) and the first's polymorphic base (vtable 0x012B3420) with its empty inline destructor
+-// Vendor naming wave V1 (one address, one name): 0x00C349C0 ??1CVtable_012b4fbc@@QAE@XZ (was ??1CMember8@@QAE@XZ)
++// Leaf: ??1SPair_00c200d0@@QAE@XZ
++// Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C200D0, oracle length 83 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -13,23 +14,21 @@
+ // compared; the funclets land through the funclet pass). The manifest label
+ // (`_Dest_val<allocator<pair<...>>>`) is propagated; the types are modelled by layout. One of
+ // 3 bodies of this shape.
+-struct CVtable_012b4fbc {                          // +8, 0x10 bytes, destroyed out of line
+-    unsigned char _body[0x10];
+-    ~CVtable_012b4fbc();                           // 0x00C349C0
+-};
++#define FABLE_RETAIL_CITEM_TABLES
++#define FABLE_RETAIL_CITEM_TABLE_CLASSES
++#include "libpk/CItem.h"
+ 
+ class CString { public:                      // the shared-buffer stream
+     char* m_pBuffer;
+     ~CString();                       // 0x00C0BA40
+ };
+ 
+-struct CBase {                             // vtable 0x012B3420
+-    virtual ~CBase() { }
+-};
+-
+-struct CFirst : CBase {                    // 0x18 bytes: vptr, a pointer, the member
++struct CFirst : CItem {                    // 0x18 bytes: vptr, a pointer, the member
+     void* m_4;
+-    CVtable_012b4fbc m_member8;                    // +8
++    CSingleRowTable m_member8;                    // +8
++    // every item class answers the pure slots of CItem (table 0x012B3420); declared only
++    virtual void* GetKey(); virtual const void* GetKey() const; virtual void Validate(); virtual unsigned long GetKeyType();
++    virtual CItemTable* GetTable(); virtual void Attach(CItemDispatcher*); virtual void Detach(CItemDispatcher*);
+ };
+ 
+ struct SPair_00c200d0 {
 diff --git a/rebuild/src/compiled/00/c3/CActiveFile_OnReadFinished_00c34d00.cpp b/rebuild/src/compiled/00/c3/CActiveFile_OnReadFinished_00c34d00.cpp
 index 02b887b3bc..b6c04b610f 100644
 --- a/rebuild/src/compiled/00/c3/CActiveFile_OnReadFinished_00c34d00.cpp

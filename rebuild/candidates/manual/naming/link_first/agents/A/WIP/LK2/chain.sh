@@ -14,7 +14,10 @@
 # `exe` links the exe from an existing $OUT and checks it: gen_exe.py, check_link.py on the sorted objects, link.exe, check_exe.py; `exetests` runs test_exe.py on it.
 # `tests` runs the test programs on an existing $OUT, one after the other.
 set -u -o pipefail
-mkdir -p "$OUT"; G=$(cd "$(dirname "$0")" && pwd); O=$(cd "$OUT" && pwd); R=$FABLE_ROOT; UNRES=$LP/coffanon/unresolved.tsv
+# bash reads a script while it runs: an edit during a run would change the run. So it goes on in a copy of its own.
+if [ -z "${CHAIN_HOME:-}" ]; then c=$(mktemp) && cp "$0" "$c" && CHAIN_HOME=$(cd "$(dirname "$0")" && pwd) exec bash "$c" "$@"; exit 1; fi
+trap 'rm -f "$0"' EXIT
+mkdir -p "$OUT"; G=$CHAIN_HOME; O=$(cd "$OUT" && pwd); R=$FABLE_ROOT; UNRES=$LP/coffanon/unresolved.tsv
 STUBS=strmbase-dxsdk-sum2004                                                         # its landed stubs in rows.tsv
 LINKEXE=$FABLE_VC71/bin/link.exe; SYS=$WINEPREFIX/drive_c/windows/system32
 export PYTHONDONTWRITEBYTECODE=1; unset LINK
@@ -33,14 +36,14 @@ loose() {
     done
   done
   REACH=(--rows "$LP/rows.tsv" --self "$LP/self.tsv" "${OBJ[@]}" "${NAMES[@]}" "${DROPT[@]}" ${LOOSE[@]+"${LOOSE[@]}"})
-  CLINK=("${SRC[@]}" "${NAMES[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${DROPT[@]}")
+  CLINK=("${SRC[@]}" "${NAMES[@]}" "${LIBS[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${DROPT[@]}")
   COPIES=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" "${DROPT[@]}" ${LOOSE[@]+"${LOOSE[@]}"} --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --cut "$O/cut" --link "$O/link_reach")
   FADDR=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" "${DROPT[@]}" ${LOOSE[@]+"${LOOSE[@]}"} --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp")
   DATA=("${SRC[@]}" --unreached "$O/list/functions.tsv" "${OBJ[@]}" "${COFF[@]}" --uses "$O/uses_all.tsv" --alias "$O/alias" --vft "$O/vft" --cut "$O/cut" --vars "$O/vars"
         --open "$O/link/open.tsv" --layouts "$O/layouts.tsv" "${NAMES[@]}" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${PDBX[@]}")
-  CDATA=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${PDBX[@]}" --objs "$O/data/objs.txt" --alias "$O/data/alias.rsp" --data "$O/data/data.obj" --vars "$O/vars/vars.tsv" --layouts "$O/layouts.tsv")
+  CDATA=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" "${LIBS[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${PDBX[@]}" --objs "$O/data/objs.txt" --alias "$O/data/alias.rsp" --data "$O/data/data.obj" --vars "$O/vars/vars.tsv" --layouts "$O/layouts.tsv")
 }
-COFF=(--coff "$LP/coff.tsv"); OBJ=(--objdir "$LP/obj"); NAMES=(--libnames "$O/check/names.tsv"); DROP=(--dropped "$O/dropped/dropped.txt"); DROPT=(--dropped "$O/dropped/dropped.tsv")
+COFF=(--coff "$LP/coff.tsv"); OBJ=(--objdir "$LP/obj"); NAMES=(--libnames "$O/check/names.tsv"); LIBS=(--libs "$O/libs/imports.rsp" --lib "$FABLE_VS2003_LIB/oldnames.lib" --lib "$UUID"); DROP=(--dropped "$O/dropped/dropped.txt"); DROPT=(--dropped "$O/dropped/dropped.tsv")
 PDB2=(--pdb "$PDBDIR/Ego_r.pdb" --pdb "$PDBDIR/FableWin.pdb"); PDBX=("${PDB2[@]}" --pdb-exe "$PDBDIR/FableWin.exe")
 CHECK=(--exe "$FABLE_EXE" --root "$R" --uses "$O/uses.tsv" --unresolved "$UNRES" "${COFF[@]}" --rows "$LP/rows.tsv" --libs "$O/libs/imports.rsp"
        --lib "$FABLE_VS2003_LIB/oldnames.lib" --lib "$UUID")
@@ -50,9 +53,10 @@ export FABLE_VENDOR_OBJ=$O/vendor/cache
 loose
 if [ "${1:-}" = exe ] || [ "${1:-}" = exetests ]; then
   E=${EXE:?}; mkdir -p "$E"; E=$(cd "$E" && pwd)
-  CE=(--built "$E/build.exe" --map "$E/build.map" "${SRC[@]}" "${OBJ[@]}" --objs "$E/objs_sorted.txt" ${PARTIAL:-})
-  if [ "$1" = exetests ]; then py test_exe --work "$E/test" "${CE[@]}"
-    py test_lists --work "$E/test" --data "$O/data" --built "$E/build.exe" --map "$E/build.map" --cut "$O/cut" "${FADDR[@]/#$O\/reach\/objs.txt/$E/objs_sorted.txt}"; echo "TESTS ${BAD:-OK}"; exit; fi
+  CE=(--built "$E/build.exe" --map "$E/build.map" "${SRC[@]}" "${OBJ[@]}" --objs "$E/objs_sorted.txt" ${LOOSE[@]+"${LOOSE[@]}"} --gaps "$O/data/gaps.tsv" ${PARTIAL:-})
+  if [ "$1" = exetests ]; then TESTS=1; TAIL=${TAIL:-90}; py test_exe --work "$E/test" "${CE[@]}"
+    py test_run_link --link "$LINKEXE" --objs "$E/objs_sorted.txt" --rsp "$E/exe.rsp" --work "$E/test"
+    py test_lists --work "$E/test" --data "$O/data" --built "$E/build.exe" --map "$E/build.map" --cut "$O/cut" "${FADDR[@]/#$O\/reach\/objs.txt/$E/objs_sorted.txt}"; echo "TESTS ${BAD:-OK}"; [ -z "${BAD:-}" ]; exit; fi
   py gen_exe "${SRC[@]}" "${OBJ[@]}" --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --libs "$O/libs/imports.rsp" --lib "$FABLE_VS2003_LIB/oldnames.lib" --lib "$UUID" ${LOOSE[@]+"${LOOSE[@]}"} --out "$E"
   LABEL="check_link of the sorted objects" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$E/objs_sorted.txt" --alias "$O/data/alias.rsp" --reach "$O/reach" --out "$E/link"
   TAIL=60 LABEL="link.exe" py run_link "$LINKEXE" "$E/exe.rsp" "$E/link.log" ${FORCE:-}
@@ -77,6 +81,7 @@ if [ "${1:-}" = tests ]; then
   py test_reach --link "$LINKEXE" --work "$W/tz" --reach "$O/reach" --data "$O/data" --cut "$O/cut" -- "${CLINK[@]}" --vft "$O/vft/vft_names.tsv" "${OBJ[@]}"
   py test_private_names --work "$W/tp" --exe "$FABLE_EXE" --root "$R" --link "$LINKEXE" "${NAMES[@]}" "${PDBX[@]}"
   py test_open_report
+  py test_row_data "${OBJ[@]}" --rows "$LP/rows.tsv" --self "$LP/self.tsv" --exe "$FABLE_EXE" --work "$W/trd"
   py test_addresses "${FADDR[@]}"
   py test_lists --work "$W/tli" --data "$O/data" "${FADDR[@]}"
   py test_copies --work "$W/tcopies" "${COPIES[@]}"
@@ -97,7 +102,7 @@ py check_implibs "${CHECK[@]}" ${VLIB[@]+"${VLIB[@]}"} --out "$O/check" --link "
 py gen_dropped "${SRC[@]}" "${OBJ[@]}" "${COFF[@]}" --members "$O/check/members.tsv" ${WHOLE[@]+"${WHOLE[@]}"} --out "$O/dropped"
 py gen_alias "${SRC[@]}" --uses "$O/uses_all.tsv" --defined --unresolved "$UNRES" "${COFF[@]}" "${OBJ[@]}" "${NAMES[@]}" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"} --out "$O/alias"
 py vft_census "$LP/obj" "$LP/rows.tsv" "$LP/self.tsv" "$FABLE_EXE" "$O/alias/names_alias.tsv" "$O/check/names.tsv" "$R" "$O/vft" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"}
-py gen_cut "${SRC[@]}" "${OBJ[@]}" "${COFF[@]}" --alias "$O/alias" --vft "$O/vft" "${NAMES[@]}" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"} \
+py gen_cut "${SRC[@]}" "${OBJ[@]}" "${COFF[@]}" --alias "$O/alias" --vft "$O/vft" "${NAMES[@]}" "${LIBS[@]}" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"} \
   --pdb "$PDBDIR/Ego_r.pdb" --pdb "$PDBDIR/Ego_d.pdb" --pdb "$PDBDIR/FableWin.pdb" --out "$O/cut"
 LABEL="check_link after the cuts" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$O/cut/objs.txt" --alias "$O/cut/alias.rsp" --out "$O/link"
 py gen_vars "${SRC[@]}" "${OBJ[@]}" --cut "$O/cut" "${PDB2[@]}" --out "$O/vars"

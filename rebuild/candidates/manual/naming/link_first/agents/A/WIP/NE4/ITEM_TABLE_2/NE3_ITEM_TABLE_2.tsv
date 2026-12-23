@@ -31,8 +31,9 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c42ad0	NE4	self	self	hand_port	??1CTableRow@@QAE@XZ	00c42ad0	
 00c42b50	NE4	self	self	hand_port	?Add@CTableRow@@QAEXPAUCTableEntry@@@Z	00c42b50	
 00c42b80	NE4	self	self	hand_port	?RemoveAt@CTableRow@@QAEXK@Z	00c42b80	
+00c1ed80	NE4	binder	binder	hand_port	??1CItem@@UAE@XZ	012128a8	
 00c1edb0	NE4	binder	binder	hand_port	??1CItemTable@@UAE@XZ	01214330,01214342	
-00c349c0	NE4	binder	binder	hand_port	??1CSingleRowTable@@UAE@XZ	00c1f550,00c34b00	
+00c349c0	NE4	binder	binder	hand_port	??1CSingleRowTable@@UAE@XZ	00c1f550,00c1ff20,00c200d0,00c34b00	
 00c34aa0	NE4	binder	binder	hand_port	??0CSingleRowTable@@QAE@XZ	00c1f7e0	
 00c34b30	NE4	binder	binder	hand_port	??0CEntryList@@QAE@XZ	00c1f8a0,00c1fb00	
 00c34b80	NE4	binder	binder	hand_port	??1CEntryList@@UAE@XZ	00c34cb0	
@@ -48,6 +49,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c42ad0	NE4	binder	binder	hand_port	??1CTableRow@@QAE@XZ	00c349c0,00c34cd0,00c34e60,00c34ff0	
 00c42b50	NE4	binder	binder	hand_port	?Add@CTableRow@@QAEXPAUCTableEntry@@@Z	00c34a10,00c34f30	
 00c42b80	NE4	binder	binder	hand_port	?RemoveAt@CTableRow@@QAEXK@Z	00c34a90,00c34ff0	
+012b3420	NE4	binder	binder	hand_port	??_7CItem@@6B@	00c200d0	
 012b3444	NE4	binder	binder	hand_port	??_7CItemTable@@6B@	00c349c0	
 012b4fbc	NE4	binder	binder	hand_port	??_7CSingleRowTable@@6B@	00c349c0,00c34aa0	
 012b4fec	NE4	binder	binder	hand_port	??_7CEntryList@@6B@	00c34b30	

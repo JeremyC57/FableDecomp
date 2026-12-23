@@ -8,13 +8,14 @@ What the link of the exe needs beside the objects. Writes to --out only, and ref
   retail.res       every resource of the exe (type, name, language, bytes), as a resource compiler writes it
   settings.rsp     the linker settings, read from the exe's header: base, alignments, subsystem and version, stack, heap, no relocations, entry point. /OPT:NOREF as in retail (a debug directory and functions that nothing calls): every landed row is in the exe
   exe.rsp          the whole command line for link.exe: settings, objects, vendor objects, aliases, libraries, resources, map and output
-Exit 1 if a start-up pointer is twice or not retail's, or an object has two."""
+Exit 1 if a start-up pointer is twice or not retail's, an object has two, or one orders an export and retail has none."""
 import argparse
 import multiprocessing as mp
 import os
 import struct
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import coffedit
 import gen_vars as V
 import lkcommon as L
 import uses as U
@@ -84,17 +85,21 @@ def res_file(items):
 def scan(p):
     o = os.path.basename(p)[:-4]
     ob = L.Obj(open(p, "rb").read())
+    if not G["exports"] and coffedit.exports(ob.b):
+        return o, [], [x[2] for x in coffedit.exports(ob.b)]
     if not any(V.secname(ob, k).startswith(".CRT$XC") for k in range(1, len(ob.secs) + 1)):
-        return o, []
+        return o, [], []
     old = f'{G["objdir"]}/{o}.obj'                       # the row's place is known from the object as it was compiled
-    return o, [(f, t) for _, _, f, t in V.pointers(o, ob, U.places(o, ob)[0])] if os.path.exists(old) else []
+    return o, [(f, t) for _, _, f, t in V.pointers(o, ob, U.places(o, ob)[0])] if os.path.exists(old) else [], []
 
 
 def order(paths, table, jobs):
     """(sorted paths, lines for order.tsv, errors)"""
     at, lines, errors = {t: i for i, t in enumerate(table)}, [], []
     with mp.get_context("fork").Pool(jobs) as p:
-        have = {o: ps for o, ps in p.imap(scan, paths, chunksize=200) if ps}
+        found = p.map(scan, paths, chunksize=200)
+    have = {o: ps for o, ps, _ in found if ps}
+    errors += [f"{o} orders an export, retail has none: {x}" for o, _, xs in found for x in xs]
     seen = {}
     for o, ps in have.items():
         if len(ps) > 1:
@@ -141,6 +146,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     U.setup(a.objdir, a.rows, a.self, a.exe, None)
     pe, h = G["pe"], header(a.exe)
+    G["exports"] = pe.dirs[0][1]
     paths, lines, errors = order(open(a.objs).read().split(), V.startup(pe), a.jobs)
     open(f"{a.out}/objs_sorted.txt", "w").write("".join(p + "\n" for p in paths))
     with open(f"{a.out}/order.tsv", "w", encoding="utf-8") as f:

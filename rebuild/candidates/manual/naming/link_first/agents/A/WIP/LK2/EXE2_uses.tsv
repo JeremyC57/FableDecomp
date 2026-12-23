@@ -1,0 +1,41 @@
+what	object	function	use	retail_address	build_address	name_used	build_names
+content	0047eee4	?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z	0047efc2	01236a50	012f9470	??_C@_13EBCNDICG@?$AA?3?$AA?$AA@	??_C@_13EBCNDICG@?$AA?3?$AA?$AA@
+content	0047eee4	?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z	0047ef11	01236a74	012ffbcc	??_C@_13JOFGPIOO@?$AA?4?$AA?$AA@	??_C@_13JOFGPIOO@?$AA?4?$AA?$AA@
+content	004804de	?OpenInGameMenuPC@CTCInGameMenu@@QAEXPAVCComponent@NUISystem@@0@Z	004810eb	01236f1c	013000c4	??_C@_0BP@GGBPJCFM@PC_RING_PIC_DRAW_FROM_VIEWPORT?$AA@	??_C@_0BP@GGBPJCFM@PC_RING_PIC_DRAW_FROM_VIEWPORT?$AA@
+content	009944a0	??0CBufferedFileDataOutputStream@@QAE@PAVCAFile@@J@Z	009944ac	012397f8	0133e75c	??_C@_0BO@MKCKIGDC@CBufferedFileDataOutputStream?$AA@	??_C@_0BO@MKCKIGDC@CBufferedFileDataOutputStream?$AA@
+content	00cadd00	?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z	00cadd5f	012aa3f4	0134d07c	??_C@_0M@DCFALO@ExecuteTask?$AA@	??_C@_0M@DCFALO@ExecuteTask?$AA@
+content	00cadd00	?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z	00cadd84	012aa3f4	0134d07c	??_C@_0M@DCFALO@ExecuteTask?$AA@	??_C@_0M@DCFALO@ExecuteTask?$AA@
+content	00c064d0	_inflate_table	00c066d1	012b1898	01348eb4	?lext@?1??inflate_table@@9@4QBGB	
+content	00c0e0f0	?Right@CString@@QBE?AV1@H@Z	00c0e12d	012b1ec0	01349430	??_C@_0BE@LELMHEED@Null?5object?5pointer?$AA@	??_C@_0BE@LELMHEED@Null?5object?5pointer?$AA@
+content	00c0e0f0	?Right@CString@@QBE?AV1@H@Z	00c0e184	012b1ec0	01349430	??_C@_0BE@LELMHEED@Null?5object?5pointer?$AA@	??_C@_0BE@LELMHEED@Null?5object?5pointer?$AA@
+content	00c48860	?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ	00c488eb	012b3020	0134b5ec	??_C@_0N@DHJKKLCC@MESSAGE?5TEXT?$AA@	??_C@_0N@DHJKKLCC@MESSAGE?5TEXT?$AA@
+content	00cb09a0	?WaitDispatchingMessages@@YGKPAXKPAUHWND__@@I0@Z	00cb0b5d	012bfa68	0134d124	??_C@_1DE@OLKDJHEA@?$AAA?$AAX?$AAW?$AAa?$AAi?$AAt?$AAD?$AAi?$AAs?$AAp?$AAa?$AAt?$AAc?$AAh?$AAi?$AAn?$AAg?$AAM?$AAe?$AAs@	??_C@_1DE@OLKDJHEA@?$AAA?$AAX?$AAW?$AAa?$AAi?$AAt?$AAD?$AAi?$AAs?$AAp?$AAa?$AAt?$AAc?$AAh?$AAi?$AAn?
+content	0099a6a0	__CTA2?AUCBBBFileException@@	0136937c	013692b4	0145668c	__CT??_R0?AUCExceptionBase@@@81	__CT??_R0?AUCExceptionBase@@@81
+content	009bfb30	__TI1?AUCD3DFailure@@	01369304	013692ec	014566fc	__CTA1?AUCD3DFailure@@	__CTA1?AUCD3DFailure@@
+content	009c0e50	__TI1?AUCCreateDeviceFailed@@	01369304	013692ec	01456730	__CTA1?AUCCreateDeviceFailed@@	__CTA1?AUCCreateDeviceFailed@@
+content	00a44740	__TI1?AUCFibreException@@	01369304	013692ec	0145690c	__CTA1?AUCFibreException@@	__CTA1?AUCFibreException@@
+content	009bfb30	?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z	009bfd50	013692f8	01456704	__TI1?AUCD3DFailure@@	__TI1?AUCD3DFailure@@
+content	009c0e50	?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z	009c0f93	013692f8	01456738	__TI1?AUCCreateDeviceFailed@@	__TI1?AUCCreateDeviceFailed@@
+content	00a44740	??0CSuspendableProcessMicrothread@@QAE@_NJJ@Z	00a4479f	013692f8	01456914	__TI1?AUCFibreException@@	__TI1?AUCFibreException@@
+content	00a447d0	?Restart@CSuspendableProcessMicrothread@@UAEXXZ	00a44823	013692f8	01456914	__TI1?AUCFibreException@@	__TI1?AUCFibreException@@
+content	0099a6a0	__CTA2?AUCBBBFileException@@	01369378	01369358	014566a8	__CT??_R0?AUCBBBFileException@@@84	__CT??_R0?AUCBBBFileException@@@84
+content	0099a6a0	__TI2?AUCBBBFileException@@	0136938c	01369374	014566c4	__CTA2?AUCBBBFileException@@	__CTA2?AUCBBBFileException@@
+content	009e90c0	__TI1?AVCBBBFileException@@	0136938c	01369374	01456838	__CTA1?AVCBBBFileException@@	__CTA1?AVCBBBFileException@@
+content	0099a6a0	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	0099a72e	01369380	014566d0	__TI2?AUCBBBFileException@@	__TI2?AUCBBBFileException@@
+content	0099a6a0	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	0099a84b	01369380	014566d0	__TI2?AUCBBBFileException@@	__TI2?AUCBBBFileException@@
+content	009e90c0	?SetPosition@CMemoryFile@@UAEXJ@Z	009e9117	01369380	01456840	__TI1?AVCBBBFileException@@	__TI1?AVCBBBFileException@@
+content	00a5b020	?SetPosition@CCachedFile@@UAEXJ@Z	00a5b080	01369380	01456840	__TI1?AVCBBBFileException@@	__TI1?AVCBBBFileException@@
+content	00a5b370	?Read@CCachedFile@@UAEXPAXJPAVCASuspendableProcess@@@Z	00a5b3c9	01369380	01456840	__TI1?AVCBBBFileException@@	__TI1?AVCBBBFileException@@
+content	00a5b370	?Read@CCachedFile@@UAEXPAXJPAVCASuspendableProcess@@@Z	00a5b449	01369380	01456840	__TI1?AVCBBBFileException@@	__TI1?AVCBBBFileException@@
+content	00aa79c0	__TI1?AUCChunkedFileException@@	01369554	0136953c	01456940	__CTA1?AUCChunkedFileException@@	__CTA1?AUCChunkedFileException@@
+content	00aa79c0	?LoadChunkedFile@CChunkedFileLoader@@IAEXAAVCChunkedFile@@AAVCDataInputStream@@@Z	00aa7a46	01369548	01456948	__TI1?AUCChunkedFileException@@	__TI1?AUCChunkedFileException@@
+content	00aa79c0	?LoadChunkedFile@CChunkedFileLoader@@IAEXAAVCChunkedFile@@AAVCDataInputStream@@@Z	00aa7ac0	01369548	01456948	__TI1?AUCChunkedFileException@@	__TI1?AUCChunkedFileException@@
+content	00aa79c0	?LoadChunkedFile@CChunkedFileLoader@@IAEXAAVCChunkedFile@@AAVCDataInputStream@@@Z	00aa7bcb	01369548	01456948	__TI1?AUCChunkedFileException@@	__TI1?AUCChunkedFileException@@
+content	0099a6a0	__CT??_R0?AUCBBBFileException@@@84	0136935c	01378a58	01463be8	??_R0?AUCBBBFileException@@@8	??_R0?AUCBBBFileException@@@8
+content	0099a6a0	__CT??_R0?AUCExceptionBase@@@81	013692b8	0137b6d8	01463bc8	??_R0?AUCExceptionBase@@@8	??_R0?AUCExceptionBase@@@8
+one variable of retail is several	004a1840	$T9498	01369278	01378a58	014639cc	??_R0?AVCBBBFileException@@@8	??_R0?AVCBBBFileException@@@8
+one variable of retail is several	00994b10	__CT??_R0?AVCBBBFileException@@@84	0136935c	01378a58	014639cc	??_R0?AVCBBBFileException@@@8	??_R0?AVCBBBFileException@@@8
+one variable of retail is several	0099a6a0	__CT??_R0?AUCBBBFileException@@@84	0136935c	01378a58	01463be8	??_R0?AUCBBBFileException@@@8	??_R0?AUCBBBFileException@@@8
+one variable of retail is several	00501d30	__CT??_R0?AVCExceptionBase@@@81	013692b8	0137b6d8	01463a00	??_R0?AVCExceptionBase@@@8	??_R0?AVCExceptionBase@@@8
+one variable of retail is several	0099a6a0	__CT??_R0?AUCExceptionBase@@@81	013692b8	0137b6d8	01463bc8	??_R0?AUCExceptionBase@@@8	??_R0?AUCExceptionBase@@@8
+row, wrong	00558540	??_7CKeyRedefiner@NUISystem@@6BCHoverable@1@@	0124adbc	00558b30	005c1c40	??_ECKeyRedefiner@NUISystem@@WBI@AEPAXI@Z	??_ECKeyRedefiner@NUISystem@@WBI@AEPAXI@Z

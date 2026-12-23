@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?IsSubEventName@@YI_NABVCString@@@Z	00c2ecd0	00c2e8d0	respell_batch B_SUBEVENT_1: every binder of this spelling is respelt (00c2e8d0,00c2e960)
+delete	_ForwardCall_00c2eba0	00c2eba0	00c2eba0	respell_batch B_SUBEVENT_1: every binder of this spelling is respelt (00c2eba0)
+delete	_ForwardTarget_00c0ba40	00c0ba40	00c2eba0	respell_batch B_SUBEVENT_1: every binder of this spelling is respelt (00c2eba0)
+add	?IsSubEvent@CSubEventName@@QBE_NXZ	00c2ecd0	00c2e8d0	respell_batch B_SUBEVENT_1: the PDB spelling, bound by 00c2e8d0
+add	??1CSubEventName@@QAE@XZ	00c2eba0	00c2eba0	respell_batch B_SUBEVENT_1: the PDB spelling, bound by 00c2eba0
+add	?RemoveSuffix@CSubEventName@@QAEXXZ	00c2ed20	00c2ed20	respell_batch B_SUBEVENT_1: the PDB spelling, bound by 00c2ed20
