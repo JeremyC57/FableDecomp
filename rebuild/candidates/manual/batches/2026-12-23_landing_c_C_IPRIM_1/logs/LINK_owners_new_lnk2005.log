@@ -1,0 +1,1 @@
+00be25f0.obj : error LNK2005: "public: __thiscall CEngineInternalPrimitive2DViewport::CEngineInternalPrimitive2DViewport(void)" (??0CEngineInternalPrimitive2DViewport@@QAE@XZ) already defined in 00be21f0.obj

@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+00be25f0.obj : error LNK2005: "public: __thiscall CEngineInternalPrimitive2DViewport::CEngineInternalPrimitive2DViewport(void)" (??0CEngineInternalPrimitive2DViewport@@QAE@XZ) already defined in 00be21f0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_IPRIM_1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

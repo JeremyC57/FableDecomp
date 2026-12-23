@@ -1,0 +1,7 @@
+# leaf ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup_Methods@@QAEPAVCEngineInternalPrimitiveBase@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CIteratorArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C3DBoundingSphere@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CRetailList@VCEnginePrimitiveHandle@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CRetailList@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	96	-	n	n	??0CEngineInternalPrimitiveParticleGroup@@QAE@JK@Z
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	??0CEngineInternalPrimitiveParticleSpriteTrailGroup@@QAE@XZ

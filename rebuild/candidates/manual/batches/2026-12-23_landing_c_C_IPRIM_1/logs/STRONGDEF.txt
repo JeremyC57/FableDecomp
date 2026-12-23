@@ -1,0 +1,25 @@
+SAME	0x00BE25F0 new self (pickany) v 0x00BE1E20 (pickany): ??_GCEngineInternalPrimitive2DViewport@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00BE25F0 new self (pickany) v 0x00BE2190 (pickany): ??_GCEngineInternalPrimitive2DViewport@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00BE25F0 new self (pickany) v 0x00BE21F0 (pickany): ??_GCEngineInternalPrimitive2DViewport@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00BE25F0 new self (pickany) v 0x00BE24D0 (pickany): ??_GCEngineInternalPrimitive2DViewport@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00BE25F0 new self (pickany) v 0x00BE2540 (pickany): ??_GCEngineInternalPrimitive2DViewport@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00BE25F0 new self (pickany) v 0x00BE25D0 (pickany): ??_GCEngineInternalPrimitive2DViewport@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00BBA140 selection 1 -> 2 (pickany) v 0x00BBA1E0 (pickany): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BBA140 selection 1 -> 2 (pickany) v 0x00BBEA70 (pickany): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BBA140 selection 1 -> 2 (pickany) v 0x00BBF180 (pickany): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BBA140 selection 1 -> 2 (pickany) v 0x00BC1420 (pickany): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BBA140 selection 1 -> 2 (pickany) v 0x00BC2100 (pickany): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BBA140 selection 1 -> 2 (pickany) v 0x00BC2240 (pickany): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BBA140 selection 1 -> 2 (pickany) v 0x00BC3410 (pickany): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BBA140 selection 1 -> 2 (pickany) v 0x00BC3BE0 (pickany): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BBA140 selection 1 -> 2 (pickany) v 0x00BC4CD0 (pickany): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BBA140 selection 1 -> 2 (pickany) v 0x00BC5320 (pickany): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BBA140 selection 1 -> 2 (pickany) v 0x00BC53E0 (pickany): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BBA140 selection 1 -> 2 (pickany) v 0x00BE1A00 (pickany): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00BBA140 selection 1 -> 2 (pickany) v 0x00BE1B30 (pickany): ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ [comdat_cmp IDENTICAL]
+HEAD	00b9c6f0 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00b9c6f0 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00b9c6f0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00ba0fc0 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00ba0fc0 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00ba0fc0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ

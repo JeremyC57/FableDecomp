@@ -38,6 +38,10 @@ template<class T>class CIVCountedPointer;
 class CEngineInternalPrimitiveBase : public CEnginePersistentPrimitiveBase {
 public:
  CEngineInternalPrimitiveBase(long,unsigned long);
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETPOSTRENDERENABLE
+ // Opt-in (row 0x00BE21F0): FableWin.pdb ?SetPostRenderEnable@CEngineInternalPrimitiveBase@@QAEX_N@Z, expanded in the row.
+ void SetPostRenderEnable(bool enable) { PostRenderEnable = enable; }
+#endif
 #ifdef FABLE_RETAIL_SCENEGRID_VISIBILITY_PASS27
  // Original FableWin methods, expanded at 0x00B92950.
  unsigned long GetRenderLayerMask() const { return RenderLayerMask; }

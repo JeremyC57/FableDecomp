@@ -1,0 +1,6 @@
+00bb8690 no-home debt copy changed: ??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ
+00bb9960 no-home debt copy changed: ??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ
+00bc1420 no-home debt copy changed: ??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ
+00bc2100 no-home debt copy changed: ??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ
+00bc4cd0 no-home debt copy changed: ??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ
+00bc5320 no-home debt copy changed: ??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ

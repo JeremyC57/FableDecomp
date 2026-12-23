@@ -1,0 +1,11 @@
+selection	2	2	same
+size	62	62	same
+value	0	0	same
+bytes	025e081afb377b7cb654245f5c5e7c1f8887671f	025e081afb377b7cb654245f5c5e7c1f8887671f	same
+relocs	5	5	same
+  reloc	+8	type 20	??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ
+  reloc	+15	type 20	_free
+  reloc	+22	type 20	?clear@?$_List_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ
+  reloc	+2e	type 20	_free
+  reloc	+38	type 6	??_7CIVCountedPointeeBase@@6B@
+IDENTICAL

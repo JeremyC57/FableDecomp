@@ -1,24 +1,20 @@
-// CEnginePrimitive2DViewportManager::CreateInternalPrimitive @ 0x00be2260
-// Leaf: ?CEnginePrimitive2DViewportManager_CreateInternalPrimitive@@YIPAVCEngineInternalPrimitiveBase@@PAVCEnginePrimitive2DViewportManager@@HH@Z
-// Factory: operator new(0xA0); if non-null run this-call ctor (ecx=this);
-// return the ctor result (ctor returns this in eax). __fastcall modeled as
-// __fastcall(self /*ecx*/, edxDummy /*edx*/, type /*stack*/) so the epilogue
-// is ret 4 (one stack arg) and no tail-call/regsave is emitted.
+// CEnginePrimitive2DViewportManager::CreateInternalPrimitive(EEnginePrimitiveType type) -- make the 2D viewport's internal primitive (0xA0 bytes)
+// Leaf: ?CreateInternalPrimitive@CEnginePrimitive2DViewportManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+// Retail: Fable.exe @ 0x00BE2260; slot 1 of CEnginePrimitive2DViewportManager's vftable 0x012A7ED8.
+// Callees: operator new; the constructor 0x00BE21F0.
+#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DVIEWPORT
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DVIEWPORT_CTOR
+#define FABLE_RETAIL_PARTICLE_GROUP_DESTRUCTOR_PASS29
+#define FABLE_RETAIL_C2DALPHAMASKINFO_RESET_DECL
+#define FABLE_RETAIL_CENGINEPRIMITIVE2DVIEWPORTMANAGER
+#define FABLE_RETAIL_CENGINEPRIMITIVE2DVIEWPORTMANAGER_IMPLICIT_DTOR
+#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER_SUBPRIMITIVE
+#include "engine/CEngineInternalPrimitive2DViewport.h"
+#include "engine/CEnginePrimitive2DViewportManager.h"
 
-typedef unsigned int size_t;
-typedef int EEnginePrimitiveType;
-
-class CEnginePrimitive2DViewportManager;
-class CEngineInternalPrimitiveBase;
-
-// this-call ctor: this in ecx, returns this in eax.
-extern "C" CEngineInternalPrimitiveBase* __fastcall InternalPrimitiveCtor(CEngineInternalPrimitiveBase* self);
-
-CEngineInternalPrimitiveBase* __fastcall CEnginePrimitive2DViewportManager_CreateInternalPrimitive(
-    CEnginePrimitive2DViewportManager* self, int edxDummy, EEnginePrimitiveType type)
+CEngineInternalPrimitiveBase* CEnginePrimitive2DViewportManager::CreateInternalPrimitive(EEnginePrimitiveType)
 {
-    CEngineInternalPrimitiveBase* p = (CEngineInternalPrimitiveBase*)::operator new(0xA0);
-    if (p != 0)
-        return InternalPrimitiveCtor(p);
-    return 0;
+    return new CEngineInternalPrimitive2DViewport;
 }

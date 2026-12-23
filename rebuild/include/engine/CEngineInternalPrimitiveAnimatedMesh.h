@@ -1,7 +1,59 @@
+// Opt-in (rows 0x00BD92E0, 0x00BD94E0, 0x00BD9710, 0x00BD9830, 0x00BD9940 and the factories 0x00BD6B90, 0x00BD6DF0): the class with all its members, their
+// constructors expanded as in retail, for the units that construct an animated mesh; off by default.
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_CTORS
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
+#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
+#endif
+#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
+#endif
+#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ORIGINAL_CACHE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ORIGINAL_CACHE
+#endif
+#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_WORLDPOS
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_WORLDPOS
+#endif
+#ifndef FABLE_RETAIL_CENGINERENDERINFOANIMATEDMESH_CTOR
+#define FABLE_RETAIL_CENGINERENDERINFOANIMATEDMESH_CTOR
+#endif
+#ifndef FABLE_RETAIL_C3DANIMATIONINTERPOLATOR_IMPLICIT
+#define FABLE_RETAIL_C3DANIMATIONINTERPOLATOR_IMPLICIT
+#endif
+#ifndef FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
+#endif
+#ifndef FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_BASE
+#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_BASE
+#endif
+#ifndef FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_IMPLICIT_DTOR
+#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_IMPLICIT_DTOR
+#endif
+#ifndef FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_DEFAULT_CTOR_INLINE
+#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_DEFAULT_CTOR_INLINE
+#endif
+#ifndef FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_IMPLICIT_DTOR
+#define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_IMPLICIT_DTOR
+#endif
+#ifndef FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_DEFAULT_CTOR_INLINE
+#define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_DEFAULT_CTOR_INLINE
+#endif
+#ifndef FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR
+#endif
+#endif
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
+#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEANIMATEDMESH_H
 #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEANIMATEDMESH_H
 // Retail opt-in (Codex pass18): all original fields preserved with native complete sizes.
 #include "engine/CEngineInternalPrimitiveMeshBase.h"
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_CTORS
+#include "fable_compiler.h"
+#endif
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_WORLDPOS
 #ifndef FABLE_RETAIL_C3DPOSITIONINTERPOLATOR
 #define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR
@@ -19,7 +71,31 @@
 #include "engine/C3DAnimationInterpolator.h"
 #endif
 class C3DMesh2;
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
+class C3DBoundingBox;
+class C3DMesh2;
+class C3DMeshInfo;
+class C3DVector;
+class CEngineCamera;
+class CEnginePrimitive;
+class CEnginePrimitiveAnimation;
+class CEngineRenderInfoMeshBase;
+class CMatrix3x4;
+#endif
 class CEngineInternalPrimitiveAnimatedMesh:public CEngineInternalPrimitiveMeshBase {
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
+public:
+    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BD2920
+    virtual bool GetWorldPosition(C3DVector&);                                                                               // slot 15 0x00BCEB40
+    virtual bool GetBoundingBoxTransform(CMatrix3x4&);                                                                       // slot 16 0x00BCEBE0
+    virtual bool GetBoundingBoxWorldSpace(C3DBoundingBox&);                                                                  // slot 17 0x00BCEE20
+    virtual bool IsInsideFrustum(const CEngineCamera&, bool);                                                                // slot 20 0x00BCF040
+    virtual void SetAnimation(const CEnginePrimitiveAnimation&);                                                             // slot 23 0x00BCFC50
+    virtual const CEngineRenderInfoMeshBase* PeekRenderInfoMeshBase() const;                                                 // slot 29 0x00BD93C0
+    virtual bool GetTransformFrameStart(CMatrix3x4&) const;                                                                  // slot 30 0x00BCE9F0
+    virtual bool GetTransformFrameEnd(CMatrix3x4&) const;                                                                    // slot 31 0x00BCEA10
+private:
+#endif
 public:
 
 #ifdef FABLE_RETAIL_PASS22_ANIMATED_MESH_RENDER
@@ -42,19 +118,29 @@ public:
  CEngineRenderInfoAnimatedMesh* GetRenderInfo(){return &RenderInfo;}
  bool SetupMesh(float,float);
 #endif
-#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_CTOR_PASS30
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_CTORS
+ CEngineInternalPrimitiveAnimatedMesh();                                 // 0x00BD92E0
+protected:
+ // FableWin.pdb ??0CEngineInternalPrimitiveAnimatedMesh@@IAE@W4EEnginePrimitiveType@@K@Z (one PDB): every derived constructor expands it.
+ FABLE_FORCEINLINE CEngineInternalPrimitiveAnimatedMesh(EEnginePrimitiveType type,unsigned long mask):CEngineInternalPrimitiveMeshBase(type,mask){}
+public:
+#elif defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_CTOR_PASS30)
  // FableWin names the public default constructor; the native constructor calls the base with type 9 and mask 10.
  CEngineInternalPrimitiveAnimatedMesh();
 #endif
 #ifdef FABLE_RETAIL_ANIMATED_MESH_WORLD_BOUNDS_PASS32
  // Ego_r 00A83550 and FableWin 02E784F0. Overrides the inherited slot 17.
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
  virtual bool GetBoundingBoxWorldSpace(C3DBoundingBox& bbox);
+#endif
 #endif
  virtual void CalcInterpolatedObjectTransform(CMatrix3x4&,float,bool)const;
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ISINSIDEFRUSTUM
  // Opt-in (egod e07, row 0x00BCF040): Ego_r.pdb ?IsInsideFrustum@CEngineInternalPrimitiveAnimatedMesh@@UAE_NABVCEngineCamera@@_N@Z, the override
  // of the CEngineInternalPrimitiveBase virtual (same slot). Declaration only; no layout change.
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
  virtual bool IsInsideFrustum(const CEngineCamera& frustum,bool distance_test_only);
+#endif
 #endif
  virtual void InitialiseSimulation(const C3DMeshInfo*,const C3DMesh2&);
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_SETUPMESH2D

@@ -1,0 +1,7 @@
+00bbf180.obj ??_7CEngineInternalPrimitiveParticleGroup@@6B@ retail 012a59d4 slots 30 OK notes 0
+  0 OK 00bba1e0 ??_ECEngineInternalPrimitiveParticleGroup@@UAEPAXI@Z ??_G bytes EQ (82)
+00bbf180.obj ??_7CEngineInternalPrimitiveParticleSpriteTrailGroup@@6B@ retail 012a5bfc slots 30 OK notes 0
+  0 OK 00bbf180 ??_ECEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEPAXI@Z ??_G bytes EQ (30)
+00bbf180.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

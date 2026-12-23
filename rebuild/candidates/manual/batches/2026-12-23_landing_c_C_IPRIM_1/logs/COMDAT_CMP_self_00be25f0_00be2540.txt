@@ -1,0 +1,9 @@
+selection	2	2	same
+size	42	42	same
+value	0	0	same
+bytes	bbaed56bf2c1626b7602cf36df0f1ab9c2833dbf	bbaed56bf2c1626b7602cf36df0f1ab9c2833dbf	same
+relocs	3	3	same
+  reloc	+a	type 20	??1?$CArray@VCEnginePrimitiveHandle@@@@QAE@XZ
+  reloc	+15	type 6	??_7CIVCountedPointeeBase@@6B@
+  reloc	+1d	type 20	??3@YAXPAX@Z
+IDENTICAL

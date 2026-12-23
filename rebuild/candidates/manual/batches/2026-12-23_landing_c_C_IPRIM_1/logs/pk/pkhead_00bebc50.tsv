@@ -1,0 +1,9 @@
+# leaf ??1CEngineInternalPrimitiveMeshBase@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QBEPAVCEnginePrimitiveSimulationInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEngineMeshEffect@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEngineMeshEffect@@@@QAE@XZ
+EQ	EQ	00ba7ff0	c	pickany	30	30	n	y	??_GCEngineInternalPrimitiveMeshBase@@UAEPAXI@Z

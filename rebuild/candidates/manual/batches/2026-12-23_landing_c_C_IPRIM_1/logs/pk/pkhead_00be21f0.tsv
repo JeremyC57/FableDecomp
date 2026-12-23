@@ -1,0 +1,6 @@
+# leaf ??0CEngineInternalPrimitive2DViewport@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DBoxF@@QAE@XZ
+EQ	EQ	00987670	b,c	pickany	3	3	n	n	??0C4DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C4DVector@@QAE@MMMM@Z
+EQ	EQ	00be2540	b,c	pickany	56	56	n	n	??0C2DAlphaMaskInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CHandleArray@@QAE@XZ

@@ -1,3 +1,21 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DVIEWPORT
+#ifndef FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#endif
+#ifndef FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#endif
+#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#endif
+#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
+#endif
+#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DVIEWPORT_MEMBERS
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DVIEWPORT_MEMBERS
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DVIEWPORT_H
 #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DVIEWPORT_H
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DVIEWPORT_MEMBERS
@@ -14,13 +32,34 @@
 #include "engine/CArray.h"
 class CEnginePrimitive;
 class CEnginePrimitiveHandle;
-#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DVIEWPORT_CLEARCHILD
+#if defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DVIEWPORT_CLEARCHILD) || defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DVIEWPORT_CTOR)
 #include "engine/CEnginePrimitiveHandle.h"
 #endif
 enum EEngine2DLayer;
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DVIEWPORT
+class CEnginePersistentPrimitiveBase;
+class CEnginePrimitive;
+#endif
 class CEngineInternalPrimitive2DViewport : public CEngineInternalPrimitiveBase {
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DVIEWPORT
 public:
+    virtual unsigned long AddChildPrimitive(const CEnginePrimitive&, unsigned long);                                         // slot 6 0x00BE2310
+    virtual void SetChildPrimitive(unsigned long, const CEnginePrimitive&, unsigned long);                                   // slot 8 0x00BE23F0
+    virtual void ClearChildPrimitive(unsigned long);                                                                         // slot 10 0x00BE2120
+    virtual void ClearAllChildPrimitives();                                                                                  // slot 11 0x00BE22C0
+    virtual CEnginePersistentPrimitiveBase* GetChildPrimitive(unsigned long);                                                // slot 12 0x00BE1DF0
+    virtual void PostRender();                                                                                               // slot 14 0x00BE1DB0
+    virtual unsigned long GetRenderLayerMask() const;                                                                        // slot 28 0x00BE1B80
+private:
+#endif
+public:
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DVIEWPORT_CTOR
+    // Opt-in (row 0x00BE21F0): the constructor; the destructor is compiler-made in both PDBs, so it is not declared.
+    CEngineInternalPrimitive2DViewport();                          // 0x00BE21F0
+    void Render();                                                 // 0x00BE1E70 (declaration for the unit's manager function 0x00BE2190)
+#else
     virtual ~CEngineInternalPrimitive2DViewport();
+#endif
     virtual void Update(const CEnginePrimitive& primitive, unsigned long flags);   // 0x00BE1C10
     C2DBoxF                        Viewport;                       // +0x48
     float                          HorizontalFOV;                  // +0x58
@@ -33,7 +72,9 @@ public:
     // hand2c opt-in (row 0x00BE2120): Ego_r.pdb / FableWin.pdb ?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEXK@Z (virtual),
     // FableWin.pdb ?HasChildPrimitive@...@@QBE_NK@Z (public const inline; body as CEngineInternalPrimitiveGroup's, whose landed twin
     // 0x00BC62D0 is the same code with Primitives at +0x50) and ?UpdateRenderLayerMask@...@@QAEXXZ (0x00BE1D80). No layout change.
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DVIEWPORT
     virtual void ClearChildPrimitive(unsigned long index);         // 0x00BE2120
+#endif
     bool HasChildPrimitive(unsigned long index)const {return index<Primitives.size() && !Primitives[index].IsNull();}
     void UpdateRenderLayerMask();                                  // 0x00BE1D80
 #endif

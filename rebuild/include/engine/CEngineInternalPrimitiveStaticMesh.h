@@ -1,13 +1,45 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
+#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
+#endif
+#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVESTATICMESH_H
 #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVESTATICMESH_H
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
 #include "engine/CMatrix3x4.h"
 #include "engine/CEngineInternalPrimitiveMeshBase.h"
 #include "engine/CEngineRenderInfoStaticMesh.h"
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_CTORS
+#include "fable_compiler.h"
+#endif
 // Original full static-mesh owner; both PDBs and native constructor/field accesses.
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
+class C3DBoundingBox;
+class C3DBoundingSphere;
+class C3DVector;
+class CEngineCamera;
+class CEnginePrimitive;
+class CEnginePrimitivePosition;
+class CEngineRenderInfoMeshBase;
+class CMatrix3x4;
+#endif
 class CEngineInternalPrimitiveStaticMesh:public CEngineInternalPrimitiveMeshBase {
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
+public:
+    virtual const CEngineRenderInfoMeshBase* PeekRenderInfoMeshBase() const;                                                 // slot 29 0x00BA80E0
+    virtual bool GetTransformFrameStart(CMatrix3x4&) const;                                                                  // slot 30 0x00B9D000
+    virtual bool GetTransformFrameEnd(CMatrix3x4&) const;                                                                    // slot 31 0x00B9D020
+private:
+#endif
 public:
  CEngineInternalPrimitiveStaticMesh(const CEngineInternalPrimitiveStaticMesh&);
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_CTORS
+ FABLE_FORCEINLINE
+#endif
  CEngineInternalPrimitiveStaticMesh():CEngineInternalPrimitiveMeshBase(ENGINE_PRIMITIVE_STATIC_MESH,10){}
  virtual void Update(const CEnginePrimitive&,unsigned long);
  virtual void SetPosition(const CEnginePrimitivePosition&);
@@ -31,7 +63,9 @@ public:
 #else
  const CEngineRenderInfoStaticMesh* PeekRenderInfo()const;
 #endif
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
  virtual const CEngineRenderInfoMeshBase* PeekRenderInfoMeshBase()const;
+#endif
 #if defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_PEEKMESH_RENDERINFO)
  // Retail opt-in (agentC17, rows 0x00BA5260 / 0x00BA50A0; needs _PEEKRENDERINFO): PeekMesh through the inline PeekRenderInfo accessor.
  // FableWin ?PeekMesh@CEngineInternalPrimitiveStaticMesh@@QBEABVC3DMesh2@@XZ is 10i/22b; this text gives 10i/22b at plain /Od (fwsize
@@ -54,14 +88,26 @@ public:
 #else
  const CEngineLocalLightArray& PeekLights()const;
 #endif
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
  virtual bool GetTransformFrameStart(CMatrix3x4&)const;
+#endif
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
  virtual bool GetTransformFrameEnd(CMatrix3x4&)const;
+#endif
  void InitialiseSimulation(const C3DMeshInfo*,const C3DMesh2&);
  CMatrix3x4 ObjectTransform;
+#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_CTORS
  virtual ~CEngineInternalPrimitiveStaticMesh();
+#endif
  CEngineInternalPrimitiveStaticMesh& operator=(const CEngineInternalPrimitiveStaticMesh&);
 protected:
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_CTORS
+ // Opt-in (rows 0x00BA7820, 0x00B9E8C0): FableWin.pdb ??0CEngineInternalPrimitiveStaticMesh@@IAE@W4EEnginePrimitiveType@@K@Z (one PDB), expanded in every
+ // derived constructor. The destructor is implicit: the deleting destructor 0x00BA80F0 calls ~CEngineInternalPrimitiveMeshBase 0x00BEBC50 with no table store.
+ FABLE_FORCEINLINE CEngineInternalPrimitiveStaticMesh(EEnginePrimitiveType type,unsigned long mask):CEngineInternalPrimitiveMeshBase(type,mask){}
+#else
  CEngineInternalPrimitiveStaticMesh(EEnginePrimitiveType,unsigned long);
+#endif
 private:
  CEngineRenderInfoStaticMesh RenderInfo;
 };

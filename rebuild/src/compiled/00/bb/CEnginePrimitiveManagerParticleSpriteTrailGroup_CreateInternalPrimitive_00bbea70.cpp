@@ -1,4 +1,5 @@
 // CEnginePrimitiveManagerParticleSpriteTrailGroup::CreateInternalPrimitive(long) -- allocate and construct a particle sprite-trail group primitive (0xbc bytes: the particle-group part with base type 0x1d and flags 0x88000, then the derived vtable); null when the allocation fails
+// Leaf: ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BBEA70, length 121 bytes (+ int3 padding).
 // Callees: operator new @ 0x00BFEA1A (non-throwing), CEngineInternalPrimitiveBase::CEngineInternalPrimitiveBase @
 // 0x00B8FF00 (0x1d, 0x88000), malloc @ 0x00BFEA0E (each list's sentinel node). Vtables 0x012A59D4 =
@@ -8,66 +9,40 @@
 // bytes) plus the trail group's own 0x10 bytes, which this constructor leaves alone.
 // Shape: the inlined (`__forceinline`) particle-group constructor exactly as in 0x00BBCEB0 with the trail group's
 // type and flags, then the derived class's inline constructor stores its own vtable last (after `pop edi`).
+// Model: the primitives are the shared headers' classes with their retail virtual functions and compiler-made destructors; only the constructor bodies, expanded in retail, are defined here.
+// Pick-any: ??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the landed emitter 0x0053DCD0's copy (EXTRA_RULES 2026-12-18 pick-any debt)
+#define FABLE_RETAIL_PARTICLE_GROUP_DESTRUCTOR_PASS29
 #include "fable_compiler.h"
-void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
-extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
-
-class CEngineInternalPrimitiveBase { public:              // engine/CEngineInternalPrimitiveBase.h (PDB, 0x48 bytes): the base constructor takes (type, flags)
-    virtual void v00();
-    unsigned char _pad04[0x44];                    // +0x04 .. +0x48
-    CEngineInternalPrimitiveBase(long type, unsigned long flags);   // 0x00B8FF00
-};
-
-template<class T> struct CRetailList {             // STLport list: the node pointer only
-    struct SNode { SNode* m_pNext; SNode* m_pPrev; T m_value; };
-    SNode* m_pNode;
-    CRetailList() : m_pNode(0)
-    {
-        SNode* node = (SNode*)malloc(sizeof(SNode));
-        node->m_pNext = node;
-        node->m_pPrev = node;
-        m_pNode = node;
-    }
-};
-
-class CEnginePrimitiveHandle { public: void* m_vptr; void* m_pData; };   // 8 bytes (vptr + counted pointer)
-struct CPrimitiveIterator { unsigned char m_used; void* m_pNode; };
-struct CIteratorArray {                            // retail CArray<CPrimitiveIterator>: first, last, end
-    CPrimitiveIterator* m_pFirst;
-    CPrimitiveIterator* m_pLast;
-    CPrimitiveIterator* m_pEnd;
-    CIteratorArray() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
-};
-class C3DBoundingSphere { public:                         // centre + radius, zeroed by its inline constructor (as dwords)
-    long m_centreX, m_centreY, m_centreZ, m_radius;
-    C3DBoundingSphere() : m_centreX(0), m_centreY(0), m_centreZ(0), m_radius(0) { }
-};
-
-struct CEngineInternalPrimitiveParticleGroup : CEngineInternalPrimitiveBase {   // vtable 0x012A59D4; 0xac bytes (retail)
-    CRetailList<CEnginePrimitiveHandle> Primitives;            // +0x48 (16-byte nodes)
-    CIteratorArray                      PrimitiveIDToIterator; // +0x4c
-    CRetailList<long>                   FreePrimitiveIDs;      // +0x58 (12-byte nodes)
-    C3DBoundingSphere                   BSphere;               // +0x5c
-    unsigned char                       _rest6c[0xac - 0x6c];  // DistanceFromCam, WorldMat, flags (not initialised here)
-    virtual void v00();
-    FABLE_FORCEINLINE CEngineInternalPrimitiveParticleGroup(long type, unsigned long flags)
-        : CEngineInternalPrimitiveBase(type, flags) { }
-};
-
-struct CEngineInternalPrimitiveParticleSpriteTrailGroup : CEngineInternalPrimitiveParticleGroup {   // vtable 0x012A5BFC; 0xbc bytes
-    unsigned char _trail[0x10];                    // +0xac .. +0xbc (not initialised here)
-    virtual void v00();
-    FABLE_FORCEINLINE CEngineInternalPrimitiveParticleSpriteTrailGroup()
-        : CEngineInternalPrimitiveParticleGroup(0x1d, 0x88000) { }
-};
-
+#include "engine/CEnginePrimitiveEnums.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_ORIGINAL_TYPES
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_RTTI_DECLS
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_RTTI_SLOTS
+#define FABLE_RETAIL_ENGINE_PRIMITIVE_DEFAULT_CTOR
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLESPRITETRAILGROUP_VIRTUAL_MODEL
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_CLASS
+#include "engine/CEngineInternalPrimitiveParticleSpriteTrailGroup.h"
 #include "engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h"
+namespace std {
+template<> _List_base<long, allocator<long> >::~_List_base();     // 0x0042AB73
+}
 
-struct CEnginePrimitiveManagerParticleSpriteTrailGroup_Methods : CEnginePrimitiveManagerParticleSpriteTrailGroup {
-    CEngineInternalPrimitiveBase* CreateInternalPrimitive(long type);
-};
+FABLE_FORCEINLINE CEngineInternalPrimitiveParticleGroup::CEngineInternalPrimitiveParticleGroup(EEnginePrimitiveType type, unsigned long flags)
+    : CEngineInternalPrimitiveBase(type, flags) { }
 
-CEngineInternalPrimitiveBase* CEnginePrimitiveManagerParticleSpriteTrailGroup_Methods::CreateInternalPrimitive(long type)
+FABLE_FORCEINLINE CEngineInternalPrimitiveParticleSpriteTrailGroup::CEngineInternalPrimitiveParticleSpriteTrailGroup()
+    : CEngineInternalPrimitiveParticleGroup(ENGINE_PRIMITIVE_PARTICLE_SPRITE_TRAIL_GROUP, 0x88000) { }
+
+CEngineInternalPrimitiveBase* CEnginePrimitiveManagerParticleSpriteTrailGroup::CreateInternalPrimitive(EEnginePrimitiveType)
 {
     return new CEngineInternalPrimitiveParticleSpriteTrailGroup;
 }

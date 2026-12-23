@@ -1,0 +1,7 @@
+# leaf ??_GCIVCountedPointeeBase_Derived_00bc7ab0@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ	EQ	004664e0	b	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?Destroy_CIVCountedPointeeBase_Derived_00bc7ab0@@YAXPAUCIVCountedPointeeBase_Derived_00bc7ab0@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIVCountedPointeeBase_Derived_00bc7ab0@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?Create_CIVCountedPointeeBase_Derived_00bc7ab0@@YAPAUCIVCountedPointeeBase_Derived_00bc7ab0@@XZ

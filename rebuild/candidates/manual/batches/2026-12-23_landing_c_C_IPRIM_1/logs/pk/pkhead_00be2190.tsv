@@ -1,0 +1,3 @@
+# leaf ?RenderSubPrimitive@CEnginePrimitive2DViewportManager@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C4DVector@@QAE@MMMM@Z
+EQ	EQ	00be24d0	b,c	pickany	54	54	n	n	?Reset@C2DAlphaMaskInfo@@QAEXXZ

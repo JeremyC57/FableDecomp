@@ -1,0 +1,12 @@
+SELECTION_CHANGE 00bba140 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ
+SELECTION_CHANGE 00bbf180 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEPAXI@Z
+SELECTION_CHANGE 00bc2240 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitiveParticleSpriteGroup@@UAEPAXI@Z
+SELECTION_CHANGE 00bc3be0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitiveParticleMeshGroup@@UAEPAXI@Z
+SELECTION_CHANGE 00bc53e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitiveParticleLineGroup@@UAEPAXI@Z
+SELECTION_CHANGE 00bc5f30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitiveChanger@@UAEPAXI@Z
+SELECTION_CHANGE 00bc7a00 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CEngineInternalPrimitiveText@@UAE@XZ
+SELECTION_CHANGE 00bc7ae0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitive2DText@@UAEPAXI@Z
+SELECTION_CHANGE 00bcc320 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitiveSpriteTrail@@UAEPAXI@Z
+SELECTION_CHANGE 00bcde20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitiveWeaponTrail@@UAEPAXI@Z
+SELECTION_CHANGE 00be1b30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitive2DParticleGroup@@UAEPAXI@Z
+SELECTION_CHANGE summary: 42 rows measured, 31 unchanged, 11 changed, 0 not measured
