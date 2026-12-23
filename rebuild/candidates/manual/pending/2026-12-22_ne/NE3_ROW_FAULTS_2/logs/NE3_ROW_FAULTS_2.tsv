@@ -20,3 +20,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00a5b370	NE4	self	self	hand_port	?Read@CCachedFile@@UAEXPAXJPAVCASuspendableProcess@@@Z	00a5b370	
 00aa79c0	NE4	self	self	hand_port	?LoadChunkedFile@CChunkedFileLoader@@IAEXAAVCChunkedFile@@AAVCDataInputStream@@@Z	00aa79c0	
 00558540	NE4	self	self	hand_port	??0CKeyRedefiner@NUISystem@@QAE@J@Z	00558540	
+0055ad30	NE4	self	self	hand_port	?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ	0055ad30	
+0055af30	NE4	self	self	hand_port	?OnDeactivate@CClickable@NUISystem@@MAEXXZ	0055af30	
+0055bde0	NE4	binder	binder	hand_port	?OnDeactivate@CHoverable@NUISystem@@MAEXXZ	0055af30	

@@ -1,7 +1,9 @@
 004fac70   WARN STANDIN_LEAF ??0CGenericException@@QAE@PBD@Z (catalog CFourierAnalysis::CFourierAnalysis; names another function)
 004fac70   MATCH            PASS   CFourierAnalysis
 005da680   MATCH            PASS   IncrementNumThingsKilled
+0055ad30   MATCH            PASS   OnRightUnclicked
 00c064d0   RELOCATION_MATCH PASS   inflate_table
+0055af30   RELOCATION_MATCH PASS   OnDeactivate
 00558540   RELOCATION_MATCH PASS   CKeyRedefiner
 009e90c0   WARN SHARED_HEADER_AVAILABLE CMemoryFile (engine/CMemoryFile.h)
 009e90c0   RELOCATION_MATCH PASS   SetPosition
@@ -48,4 +50,4 @@
 00aa79c0   RELOCATION_MATCH PASS   LoadChunkedFile
 01210f4b   RELOCATION_MATCH PASS   Unwind@01210f4b
 01215818   RELOCATION_MATCH PASS   Unwind@01215818
-strict leaf + headers: 19 / 19 MATCH or RELOCATION_MATCH with PASS
+strict leaf + headers: 21 / 21 MATCH or RELOCATION_MATCH with PASS

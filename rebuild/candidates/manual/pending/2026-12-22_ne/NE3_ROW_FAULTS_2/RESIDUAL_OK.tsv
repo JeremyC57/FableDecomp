@@ -1,1 +1,3 @@
 symbol	reason
+?OnDeactivate@CHoverable_Retail@@QAEXXZ	respell_batch: the text census greps `CHoverable_Retail::OnDeactivate`, which also matches 0 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0055BDE0
+?OnRightUnclicked@CClickable@@QAEXXZ	respell_batch: the text census greps `CClickable::OnRightUnclicked`, which also matches 3 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0055AD30

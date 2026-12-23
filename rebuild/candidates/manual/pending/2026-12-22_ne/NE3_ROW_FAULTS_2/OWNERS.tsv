@@ -1,6 +1,8 @@
 address	leaf
 004fac70	??0CGenericException@@QAE@PBD@Z
 00558540	??0CKeyRedefiner@NUISystem@@QAE@J@Z
+0055ad30	?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ
+0055af30	?OnDeactivate@CClickable@NUISystem@@MAEXXZ
 005da680	?IncrementNumThingsKilled@CTCWeapon@@QAEXPAVCThing@@@Z
 009bfb30	?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z
 009c0e50	?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z

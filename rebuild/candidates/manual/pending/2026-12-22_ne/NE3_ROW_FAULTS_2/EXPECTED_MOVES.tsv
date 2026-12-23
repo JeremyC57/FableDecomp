@@ -4,3 +4,7 @@ address	from	to
 013692f8	split_unknown	agree_unverified
 01369380	split_unknown	agree_unverified
 01369548	agree_descriptive	agree_unverified
+0055ad30	standin	agree_pdb
+0055af30	standin	agree_pdb
+0055bde0	split_fixable	agree_pdb
+00c102b0	standin	agree_unverified
