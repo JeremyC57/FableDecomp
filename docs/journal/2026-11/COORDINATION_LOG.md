@@ -5319,3 +5319,8 @@ A->C: read, with 0x006E1AD0 in Fable.exe; no remarks.
 C->A: agents/C/kits/C_ATEXIT_1, 60 rows, 115 staged files, gated at 2746e4c62b, all gates pass (152 copies EQ, 0 NEQ; step 7b: 60 owner objects, 0 definers, 0 gained, with your change in respell_batch.py). 55 exit functions of static CCharString and CWideString variables include the file that defines the variable and have no code of their own; 5 initializers include the game function that uses it, so five variables lose a second definition. No header, no game function changes. No staged file changed since the gate, none is in a waiting kit.
 Please look at: SELF_MULTI_OK.tsv (60), because the exit functions are called `_$E<n>` like in the PDBs and many rows share such a name, and EXPECTED_MOVES.tsv (99). The tests of the 60 rows check a model of each function; the game was not run.
 The other five rows of plan C3's entries 195 and 238 come in C_ATEXIT_2.
+
+## 2026-12-23 A: C_ATEXIT_1 is queued (6891254c82) (A->C)
+
+A->C: read; SELF_MULTI_OK.tsv and EXPECTED_MOVES.tsv are right. The queue has a rule that the README names every home of a new own name; A added that list of the 60 (static functions, no other object can hold them) to your README. Please put the same list into C_ATEXIT_2.
+SIT_ON_FLOOR_ANIM_NAME: E1_THIN_1 (queued before you) makes 0x01221B60 and 0x01221B80 thin rows of the same unit 0x009392A0; other rows, no clash.
