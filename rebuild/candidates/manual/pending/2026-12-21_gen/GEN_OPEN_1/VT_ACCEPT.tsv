@@ -1,0 +1,3 @@
+address	verdict
+00c62e60	one table without RTTI: ??_7PKRASlaveCallback@@6B@ 0x012B93DC, slot 0 = 0x00C62E60 (this row), the next word is text
+012164c0	the unwind row of 0x00C62E60 includes the same table without RTTI: ??_7PKRASlaveCallback@@6B@ 0x012B93DC, slot 0 = 0x00C62E60

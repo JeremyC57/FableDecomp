@@ -1,0 +1,43 @@
+[gate_slot] slot 1 03:41:28 bash rebuild/candidates/manual/pending/2026-12-23_gen/GEN_OPEN_1/land_check.sh $S/lanes/GEN6/pre/GEN_OPEN_1
+[step 0] 03:41:30 +2s
+[step 0b] 03:42:03 +35s
+[step 0e] 03:42:03 +35s
+header snapshot: 26 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 03:42:05 +37s
+include_gate: 26 changed path(s), 17 includer line(s) (0 not carried, 0 flags_differ); 14 src/compiled include(s) checked in 44 file(s)
+placeholder_gate: 28 staged files, 0 new placeholder identifiers
+[step 1e] 03:42:29 +61s
+header policy: 26 staged sources / tests, 0 gained warnings, 5 notes (HDR_GATE.txt)
+[step 1b] 03:42:31 +63s
+catalog edits 1
+oracle edits 0
+rows: 0; owners: 21
+[step 2] 03:42:32 +64s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags pre-existing (Flags line as at HEAD, catalog not edited)
+  6
+  ('00c4c8b0', "source '' catalog '/EHsc'")
+  ('01216480', "source '' catalog '/EHsc'")
+  ('01216492', "source '' catalog '/EHsc'")
+  ('0121649a', "source '' catalog '/EHsc'")
+  ('012164a2', "source '' catalog '/EHsc'")
+  ('012164c0', "source '' catalog '/EHsc'")
+flags bad 0
+manifest bad []
+[step 3] 03:42:37 +69s
+table lines 23 to apply; 0 adds already in the table
+{'delete': 12, 'add': 11} misses 0
+multi-target before 32 after 32 new []
+self_symbols lines added 5 replaced (in-place rows) 11
+descriptive lines added/replaced 12 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 791, now 791; widened or new 0
+respelt selves 16; descriptive lines left on an old spelling 0
+[step 3b] 03:42:40 +72s
+# residual binders: 0
+[step 8] 03:43:12 +104s
+moves 21 expected 21
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 03:43:47 +139s
+KIT_GEN_OPEN_1_PRECHECK_PASS

@@ -1,0 +1,7 @@
+owner	old	new	target
+01229480	?CreateCRC@@YIXXZ	_$E2	01229480
+01229480	?Invoke@AutoTinyReverseLoopTarget@@QAEXXZ	??1CCharString@@QAE@XZ	0099eae0
+01229480	?g_AutoTinyReverseLoopObjects_013bab40@@3PAUAutoTinyReverseLoopTarget@@A	?WifeAppearanceDialogueGroupStemNames@CTCWife@@2PAVCCharString@@A	013bab40
+01229e20	?CreateCRC@@YIXXZ	_$E2	01229e20
+01229e20	?Invoke@AutoTinyReverseLoopTarget@@QAEXXZ	??1CCharString@@QAE@XZ	0099eae0
+01229e20	?g_AutoTinyReverseLoopObjects_013baeb0@@3PAUAutoTinyReverseLoopTarget@@A	?BlockNames@CTCFireheartMinigame@@0PAY03VCCharString@@A	013baeb0
