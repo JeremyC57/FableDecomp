@@ -2949,3 +2949,5 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/COpinionDeedEffectsDef.h	naming	claimed	B_TREE_DTOR_1: add-only opt-in FABLE_RETAIL_COPINIONDEEDEFFECTSDEF_IMPLICIT_MEMBERS
 2026-12-23	B	rebuild/include/engine/CFireEffectCreationSet.h	naming	claimed	B_TREE_DTOR_1: add-only opt-in FABLE_RETAIL_CFIREEFFECTCREATIONSET_CTOR_DECL
 2026-12-23	B	00682810,00684610	naming	claimed	B_OPINION_1: users of the opinion list
+2026-12-23	B	rebuild/include/engine/COpinionTransientOffset.h	naming	released	not created: engine/CTCCreatureOpinionOfHero.h defines the class; B_OPINION_1 decides later where it stands
+2026-12-23	B	rebuild/include/engine/COpinionDeedEffectsDef.h	naming	claimed	B_OPINION_1 (was B_TREE_DTOR_1): opt-in for the implicit copy constructor and destructor
