@@ -1,0 +1,10 @@
+# leaf ?OnSetInLimbo@CTCCarrying@@UAEX_N@Z  source_a=yes  
+NEQ	NEQ	006a2220	a	strong	120	161	y	y	?GetAllCarriedThings@CTCCarrying@@QBEXAAU?$CRetailVector@PAVCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@PAVCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CRetailVector@PAVCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@PAVCThing@@@@QBEPAPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@PAVCThing@@@@QBEPAPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$mem_fun1_t@XVCThing@@_N@@QAE@P8CThing@@AEX_N@Z@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$binder2nd@U?$mem_fun1_t@XVCThing@@_N@@_N@@QAE@ABU?$mem_fun1_t@XVCThing@@_N@@AB_N@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$mem_fun@XVCThing@@_N@@YA?AU?$mem_fun1_t@XVCThing@@_N@@P8CThing@@AEX_N@Z@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??$bind2nd@U?$mem_fun1_t@XVCThing@@_N@@_N@@YA?AU?$binder2nd@U?$mem_fun1_t@XVCThing@@_N@@_N@@ABU?$mem_fun1_t@XVCThing@@_N@@AB_N@Z

@@ -1,5 +1,5 @@
 // std::vector::_M_fill_insert(CTCInventoryMap::CUIRegionInfo* position, unsigned int n, const CUIRegionInfo& x) -- STLport insert of n copies of a 40-byte region info record: slide the tail inside the spare capacity, or grow through _M_insert_overflow
-// Leaf: ?_M_fill_insert@
+// Leaf: ?_M_fill_insert@?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@QAEXPAVCUIRegionInfo@CTCInventoryMap@@IABV34@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00618990, 320 bytes (314 without padding), thiscall `ret 0Ch`. Callers: the
 //   insert(pos, n, x) jmp thunk 0x00618F70 and resize(n, x) 0x006190C0 (`call` at 0x00619119); the overflow helper
 //   0x00618420 is also called by CTCInventoryMap::ConstructRegionDescription, so the 40-byte element is the PDB's
@@ -45,13 +45,8 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __f
         _Construct(&*__cur, *__first);
     return __cur;
 }
-template <class _Tp>
-__declspec(noinline) _Tp* __fastcall __copy_backward_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
-{                                                                                 // 0x00614970
-    for (int __n = int(__last - __first); __n > 0; --__n)
-        *--__result = *--__last;
-    return __result;
-}
+template <class _RandomAccessIter, class _BidirectionalIter>
+_BidirectionalIter __fastcall __copy_backward_ptrs(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result, const __false_type&);   // 0x00614970
 template <class _ForwardIter, class _Size, class _Tp>
 __declspec(noinline) _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
 {                                                                                 // 0x00613210

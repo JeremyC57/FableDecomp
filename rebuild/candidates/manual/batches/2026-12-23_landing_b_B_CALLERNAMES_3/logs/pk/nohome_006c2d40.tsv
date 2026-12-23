@@ -1,0 +1,16 @@
+??$_Construct@VCLevelFiles@CObject@CLevelLoader@@V123@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@ABV123@@Z
+??$_Destroy@VCLevelFiles@CObject@CLevelLoader@@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@@Z
+??$_M_allocate_and_copy@PBVCLevelFiles@CObject@CLevelLoader@@@?$vector@VCLevelFiles@CObject@CLevelLoader@@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QAEPAVCLevelFiles@CObject@CLevelLoader@@IPBV234@0@Z
+??$__copy_ptrs@PBVCLevelFiles@CObject@CLevelLoader@@PAV123@@std@@YAPAVCLevelFiles@CObject@CLevelLoader@@PBV123@0PAV123@ABU__false_type@0@@Z
+??$__destroy@PAVCLevelFiles@CObject@CLevelLoader@@V123@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@00@Z
+??$__destroy_aux@PAVCLevelFiles@CObject@CLevelLoader@@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@0ABU__false_type@0@@Z
+??0?$CCountedPointer@VCAFile@@@@QAE@ABV0@@Z
+??0CLevelFiles@CObject@CLevelLoader@@QAE@ABV012@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??4?$CCountedPointer@VCAFile@@@@QAEAAV0@ABV0@@Z
+?allocate@?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@QAEPAVCLevelFiles@CObject@CLevelLoader@@IPBX@Z
+?capacity@?$vector@VCLevelFiles@CObject@CLevelLoader@@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QBEIXZ
+?size@?$vector@VCLevelFiles@CObject@CLevelLoader@@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QBEIXZ

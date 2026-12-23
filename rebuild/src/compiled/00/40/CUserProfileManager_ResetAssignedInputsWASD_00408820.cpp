@@ -34,6 +34,8 @@
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_RESETASSIGNEDINPUTS
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_RESETASSIGNEDINPUTSWASD   // e01 overlay: declares ResetAssignedInputsWASD
 #define FABLE_RETAIL_STLP_VECTOR_C   // the vector<CActionInputControl>::operator= call 0x00411B90
+#define FABLE_RETAIL_STLP_COPY_NOINLINE       // the copy of 0x00411B90 as in its own unit
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #include "fable_string.h"
 #include "fable_game.h"
 #include "engine/CUserProfileManager.h"

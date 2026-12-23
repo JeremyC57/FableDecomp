@@ -1,0 +1,10 @@
+# leaf ??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@I@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCCharString@@@std@@QAEPAVCCharString@@I@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCCharString@@V1@@std@@YAXPAVCCharString@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCCharString@@@std@@QAE@XZ
+EQ	EQ	004cd9d0	a,b,c	pickany	56	56	y	y	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@IABV?$allocator@VCCharString@@@1@@Z
+EQ	EQ	0044b150	a,b,c	pickany	42	42	y	y	??$__uninitialized_fill_n@PAVCCharString@@IV1@@std@@YIPAVCCharString@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$uninitialized_fill_n@PAVCCharString@@IV1@@std@@YAPAVCCharString@@PAV1@IABV1@@Z

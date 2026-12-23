@@ -1,0 +1,4 @@
+009b02e0.obj ??_7CDefinitionManager@@6B@ retail 0129b28c slots 1 BAD notes 0
+  0 BAD 009b9270 ?v00@CResourceList@@UAEXXZ want ?CDefinitionManager_scalar_deleting_destructor@@YIPAXPAVCDefinitionManager@@HI@Z
+  RETAIL_LONGER next dword 009fc540 is a manifest function start
+GATE2 BAD

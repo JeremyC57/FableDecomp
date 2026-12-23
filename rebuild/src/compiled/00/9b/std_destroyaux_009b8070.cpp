@@ -1,6 +1,6 @@
 // std::__destroy_aux(std::pair<unsigned long, CDefinitionManager::CDefClassInfo>* first, std::pair<unsigned long, CDefinitionManager::CDefClassInfo>* last, const __false_type&) -- destroy a range of DefClassInfo map entries
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009B8070, length 55 bytes.
-// Leaf: __destroy_aux
+// Leaf: ??$__destroy_aux@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0ABU__false_type@0@@Z
 // Label correction: the catalog "_Destroy_range<std::allocator<CSpeechFrame>>" is propagated. The caller at 0x009B038C
 // (CDefinitionManager::Cleanup) passes the bounds of the CVectorMap<unsigned long, CDefClassInfo> DefClassInfo vector
 // ([esi+0x78], [esi+0x7c]) and the address of an empty tag (`lea eax,[esp+13h] ; push eax`), so this is STLport
@@ -60,9 +60,11 @@ class CDefinitionManager { public:
 typedef std::pair<unsigned long, CDefinitionManager::CDefClassInfo> SDefClassInfoEntry;
 
 namespace std {
-void __fastcall __destroy_aux(SDefClassInfoEntry* first, SDefClassInfoEntry* last, const __false_type&)
+template <class _ForwardIterator>
+void __fastcall __destroy_aux(_ForwardIterator first, _ForwardIterator last, const __false_type&)
 {
     for (; first != last; ++first)
         _Destroy(&*first);
 }
 }
+template void __fastcall std::__destroy_aux(SDefClassInfoEntry*, SDefClassInfoEntry*, const std::__false_type&);

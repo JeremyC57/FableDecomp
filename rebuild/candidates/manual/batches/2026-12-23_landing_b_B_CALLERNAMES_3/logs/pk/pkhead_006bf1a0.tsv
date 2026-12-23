@@ -1,0 +1,9 @@
+# leaf ?_M_insert_overflow@?$vector@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@std@@QAEXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@2@ABU32@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CRegisteredMusicEntry@CMusicManager@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CRegisteredMusicEntry@CMusicManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	??0?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@QAE@ABU01@@Z
+NEQ	NEQ	006be700	a	pickany	120	111	y	y	??$uninitialized_copy@U__false_type@std@@@std@@YIPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@PAU10@00ABU__false_type@0@@Z
+NEQ	NEQ	006be770	a	pickany	99	99	y	y	??$uninitialized_fill_n@U__false_type@std@@@std@@YIPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@PAU10@IABU10@ABU__false_type@0@@Z

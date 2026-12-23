@@ -1,0 +1,18 @@
+# leaf ??4?$vector@USCameraTagEntry@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0SCameraTagEntry@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@USCameraTagEntry@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?capacity@?$vector@USCameraTagEntry@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$vector@USCameraTagEntry@@@std@@QAEPAUSCameraTagEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$vector@USCameraTagEntry@@@std@@QAEXPAUSCameraTagEntry@@@Z
+EQ	EQ	0040e9d0	a	pickany	72	72	y	y	??$__copy@PBUSCameraTagEntry@@PAU1@H@std@@YIPAUSCameraTagEntry@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAUSCameraTagEntry@@@std@@YAXPAUSCameraTagEntry@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??$_Construct@USCameraTagEntry@@U1@@std@@YAXPAUSCameraTagEntry@@ABU1@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PBUSCameraTagEntry@@PAU1@@std@@YAPAUSCameraTagEntry@@PBU1@0PAU1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAUSCameraTagEntry@@@std@@YAXPAUSCameraTagEntry@@0@Z
+EQ	EQ	0040fc50	a	pickany	74	74	y	y	??$__uninitialized_copy@PBUSCameraTagEntry@@PAU1@@std@@YIPAUSCameraTagEntry@@PBU1@0PAU1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@USCameraTagEntry@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?_M_allocate_and_copy@?$vector@USCameraTagEntry@@@std@@QAEPAUSCameraTagEntry@@IPBU3@0@Z

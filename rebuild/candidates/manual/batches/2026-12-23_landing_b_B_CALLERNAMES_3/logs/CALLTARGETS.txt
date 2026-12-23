@@ -1,0 +1,15 @@
+stand-in 0047fe83 -> 00412970 ?push_back@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@ | home self ?push_back@CRetailVector_00412970@@QAEXABUSInputRecord_00412970@@@Z
+stand-in 0047fe83 -> 00407360 ?GetSaveSlotFileName@CUserProfileManager@@QBEABVCWideString@@J@Z | home self ?CTCInventoryBase_GetCategoryWithIndex@@YIPAUCCategory@@PAUCTCInventor
+stand-in 004cdc40 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 004ce1b0 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 004e1c5c -> 004da6c8 ??1CHitLocation@NHitLocations@@QAE@XZ | home self ??1CHitLocation_004da6c8@@QAE@XZ
+stand-in 00618860 -> 00612980 ??0CUIMiniMapMarker@CTCInventoryMap@@QAE@ABV01@@Z | home self ??0CUIMiniMapMarker@@QAE@ABU0@@Z
+stand-in 0066eab7 -> 00436560 ??0CFadeInFadeOutBase@NHeroInformationScreens@@QAE@XZ | home self ??0CFadeInFadeOutBase@@QAE@XZ
+stand-in 006758b0 -> 00675230 ??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z | home self ??0?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBody
+stand-in 00675980 -> 00675850 ??$__destroy_aux@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@ | home self ?__destroy_aux@std@@YIXPAU?$CRetailVector@UCBodyPartMesh@FableDestroy_
+stand-in 00675980 -> 00675790 ??$__copy@PBV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@H@ | home self ?Copy_CElement12_006755e0_00675790@@YIPAUCElement12_006755e0@@PAU1@00U
+stand-in 00675980 -> 00675850 ??$__destroy_aux@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@ | home self ?__destroy_aux@std@@YIXPAU?$CRetailVector@UCBodyPartMesh@FableDestroy_
+stand-in 00675980 -> 00675790 ??$__copy@PBV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@H@ | home self ?Copy_CElement12_006755e0_00675790@@YIPAUCElement12_006755e0@@PAU1@00U
+stand-in 00680a40 -> 006813a0 ??$sort@PAU?$pair@W4EReactionSpeechType@@J@std@@V?$CKeyPairCompareLess | home self ?Sort_SElement8_006813a0@@YIXPAUSElement8@@0USCompare@@@Z
+stand-in 009b02e0 -> 009b40f0 ?Erase@?$CRetailMap@UCRecompiledDefNode@@@@QAEXPAUCRecompiledDefNode@@ | home self ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@s
+CALLTARGETS B_CALLERNAMES_3: 578 references, 0 BAD, 0 BAD VALUE, 14 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

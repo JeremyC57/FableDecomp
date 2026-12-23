@@ -1,0 +1,8 @@
+selection	2	2	same
+size	111	111	same
+value	0	0	same
+bytes	fa2600910c5e3c0cf2a4163beb5fdec99a294b52	fa2600910c5e3c0cf2a4163beb5fdec99a294b52	same
+relocs	2	2	same
+  reloc	+31	type 20	??0CWideString@@QAE@ABV0@@Z
+  reloc	+3d	type 20	??0CWideString@@QAE@ABV0@@Z
+IDENTICAL

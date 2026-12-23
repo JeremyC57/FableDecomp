@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+006c2d40.obj : error LNK2005: "public: __thiscall CLevelLoader::CObject::CLevelFiles::~CLevelFiles(void)" (??1CLevelFiles@CObject@CLevelLoader@@QAE@XZ) already defined in 0050f980.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_b_B_CALLERNAMES_3\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

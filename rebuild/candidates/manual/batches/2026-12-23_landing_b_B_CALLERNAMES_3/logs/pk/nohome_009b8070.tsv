@@ -1,0 +1,10 @@
+??$_Destroy@K@std@@YAXPAK0@Z
+??$_Destroy@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@std@@YAXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@@Z
+??$__destroy_trivial@K@std@@YAXPAK0ABU__true_type@0@@Z
+??1?$CArray@K@@QAE@XZ
+??1?$_Vector_base@K@std@@QAE@XZ
+??1?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@QAE@XZ
+??1?$vector@K@std@@QAE@XZ
+??1CDefClassInfo@CDefinitionManager@@QAE@XZ
+??_G?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@QAEPAXI@Z
+?deallocate@?$allocator@K@std@@QAEXPAKI@Z

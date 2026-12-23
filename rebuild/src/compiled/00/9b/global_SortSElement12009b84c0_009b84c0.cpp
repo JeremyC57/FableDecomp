@@ -1,4 +1,5 @@
-// SGI sort<SElement12*, Compare>(12-byte elements) -- introsort loop @ 0x009B7DD0 to depth 2*lg(n), then the final insertion sort @ 0x009B6830
+// std::sort over pair<unsigned long, CDefClassBase::CSubDefInfo> (12-byte elements) -- introsort loop @ 0x009B7DD0 to depth 2*lg(n), then the final insertion sort @ 0x009B6830
+// Leaf: ??$sort@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009B84C0, oracle length 82 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -10,31 +11,15 @@
 // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
 // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
 // propagated; the body is SGI's `sort`. One of 15 bodies of this shape.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
+// Model (2026-12-23): the local stand-ins replaced by the shared stlport/fable_containers.h and engine/CDefClassBase.h; explicit instantiation.
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
+#include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefClassBase.h"
 
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-template<class Size> inline Size Lg(Size n)
-{
-    Size k;
-    for (k = 0; n != 1; n >>= 1)
-        ++k;
-    return k;
-}
-
-void __fastcall IntrosortLoop_009b7dd0(SElement12* first, SElement12* last, SElement12* valueType, long depthLimit, SCompare comp);   // 0x009B7DD0
-
-
-void __fastcall FinalInsertionSort_009b6830(SElement12* first, SElement12* last, SCompare comp);   // 0x009B6830
-
-void __fastcall Sort_SElement12_009b84c0(SElement12* first, SElement12* last, SCompare comp)
-{
-    if (first != last) {
-        IntrosortLoop_009b7dd0(first, last, (SElement12*)0, Lg(last - first) * 2, comp);
-        FinalInsertionSort_009b6830(first, last, comp);
-    }
-}
+typedef std::pair<unsigned long, CDefClassBase::CSubDefInfo> Element;
+typedef CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> Compare;
+template void __fastcall std::sort(Element*, Element*, Compare);

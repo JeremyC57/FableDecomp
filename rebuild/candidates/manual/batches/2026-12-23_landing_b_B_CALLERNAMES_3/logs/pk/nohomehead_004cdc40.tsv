@@ -1,0 +1,8 @@
+??$_Construct@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@U12@@std@@YAXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@ABU10@@Z
+??0?$pair@MVCCameraTag@CSubtitledMessage@@@std@@QAE@ABMABVCCameraTag@CSubtitledMessage@@@Z
+??0?$pair@MVCCameraTag@CSubtitledMessage@@@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCStringParserCommentBoundaries@@@std@@U12@V?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+?clear@?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAEXPAU?$_List_node@VCStringParserCommentBoundaries@@@2@I@Z

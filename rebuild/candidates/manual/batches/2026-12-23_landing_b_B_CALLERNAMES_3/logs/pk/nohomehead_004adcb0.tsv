@@ -1,0 +1,8 @@
+??0__true_type@@QAE@XZ
+??4_ThingBackInsertIterator@@QAEAAU0@ABQAVCThing@@@Z
+??9_ThingListIterator@@QBE_NABU0@@Z
+??D_ThingBackInsertIterator@@QAEAAU0@XZ
+??D_ThingListIterator@@QBEAAPAVCThing@@XZ
+??E_ThingBackInsertIterator@@QAEAAU0@H@Z
+??E_ThingListIterator@@QAEAAU0@XZ
+?push_back@CThingPtrVector@@QAEXABQAVCThing@@@Z

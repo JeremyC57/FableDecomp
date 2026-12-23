@@ -1,0 +1,11 @@
+# leaf ??$CopyIfFlagSet@U_ThingListIterator@@U_ThingBackInsertIterator@@@@YI?AU_ThingBackInsertIterator@@U_ThingListIterator@@0U0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D_ThingListIterator@@QBEAAPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E_ThingListIterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9_ThingListIterator@@QBE_NABU0@@Z
+NEQ	NEQ	0048d0d0	a	strong	196	216	y	y	?_M_insert_overflow@CThingPtrVector@@QAEXPAPAVCThing@@ABQAV2@ABU__true_type@@I_N@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D_ThingBackInsertIterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??E_ThingBackInsertIterator@@QAEAAU0@H@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@CThingPtrVector@@QAEXABQAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??4_ThingBackInsertIterator@@QAEAAU0@ABQAVCThing@@@Z

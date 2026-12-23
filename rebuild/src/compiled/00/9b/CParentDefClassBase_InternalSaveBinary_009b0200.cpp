@@ -22,44 +22,21 @@ public:
     void WriteULONG(unsigned long);   // 0x00993EA0
 };
 
-struct CSubDefInfo {                               // CDefClassBase::CSubDefInfo
-    long DefIndex;
-    long Count;
-    void Save(CDataOutputStream& stream) const
-    {
-        stream.WriteSLONG(DefIndex);
-        stream.WriteSLONG(Count);
-    }
-};
-
-struct CSubDefInfoPair {                           // pair<unsigned long, CSubDefInfo>, 12 bytes
-    unsigned long first;
-    CSubDefInfo   second;
-};
-
-struct CSubDefKeyCompare { unsigned char _empty; };   // CKeyPairCompareLess<unsigned long, CSubDefInfo>
-
-void __fastcall SortSubDefInfos_009b84c0(CSubDefInfoPair* first, CSubDefInfoPair* last, CSubDefKeyCompare comp);   // 0x009B84C0
+#define FABLE_RETAIL_STLP_SORT_FASTCALL   // std::sort 0x009B84C0 is called
+#include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
 
 #pragma pack(push, 1)
-struct CSubDefInfoMap {                            // CVectorMap<unsigned long, CSubDefInfo, ...>
-    CSubDefInfoPair*  m_first;                     // +0x00
-    CSubDefInfoPair*  m_last;                      // +0x04
-    CSubDefInfoPair*  m_end;                       // +0x08
-    CSubDefKeyCompare m_comp;                      // +0x0c
-    bool              m_needsSort;                 // +0x0d
-    void Sort()
-    {
-        if (m_needsSort) {
-            SortSubDefInfos_009b84c0(m_first, m_last, m_comp);
-            m_needsSort = false;
-        }
-    }
-    long size() const { return m_last - m_first; }
-    CSubDefInfoPair& operator[](unsigned long i) { return m_first[i]; }
-};
-
 class CDefClassBase { public:
+    class CSubDefInfo { public:                    // Ego_r.pdb, 8 bytes
+        long DefIndex;
+        long OriginalParentDefIndex;
+        void Save(CDataOutputStream& stream) const
+        {
+            stream.WriteSLONG(DefIndex);
+            stream.WriteSLONG(OriginalParentDefIndex);
+        }
+    };
     virtual void v00();
     unsigned char       _body[0x20];               // +0x04 .. +0x24: CResource links, PDefManager, GlobalIndex
     unsigned char       Setup : 1;                 // +0x24 bit 0
@@ -71,6 +48,26 @@ class CDefClassBase { public:
         stream.WriteUBYTE(Template);
         stream.WriteUBYTE(DefaultValsApplied);
     }
+};
+
+typedef std::pair<unsigned long, CDefClassBase::CSubDefInfo> CSubDefInfoPair;                      // 12 bytes
+typedef CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> CSubDefKeyCompare;
+
+struct CSubDefInfoMap {                            // CVectorMap<unsigned long, CSubDefInfo, ...>
+    CSubDefInfoPair*  m_first;                     // +0x00
+    CSubDefInfoPair*  m_last;                      // +0x04
+    CSubDefInfoPair*  m_end;                       // +0x08
+    CSubDefKeyCompare m_comp;                      // +0x0c
+    bool              m_needsSort;                 // +0x0d
+    void Sort()
+    {
+        if (m_needsSort) {
+            std::sort(m_first, m_last, m_comp);
+            m_needsSort = false;
+        }
+    }
+    long size() const { return m_last - m_first; }
+    CSubDefInfoPair& operator[](unsigned long i) { return m_first[i]; }
 };
 
 class CParentDefClassBase : public CDefClassBase { public:
