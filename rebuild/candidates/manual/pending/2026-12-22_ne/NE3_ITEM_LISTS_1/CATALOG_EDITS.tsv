@@ -1,0 +1,55 @@
+address	field	old	new
+00c098b0	Module	_global	PKCTRList<CItem>
+00c098c0	Module	_global	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>
+00c09b60	Module	_global	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>
+00c09bc0	Module	_gapscan	PKCTRList<CItem>
+00c09bd0	Module	_gapscan	PKCTRList<CItem>
+00c09be0	Module	CTCCreatureNavigation	PKCTRList<CItem>
+00c09c00	Module	CTCCreatureNavigation	PKCTRList<CItem>
+00c09c20	Module	CVtable_012b1b78	PKCTRList<CItem>
+00c09c40	Module	PKCTRList<CListItem>	PKCTRList<CItem>
+00c09c50	Module	PKCTRList<CListItem>	PKCTRList<CItem>
+00c09c60	Module	PKCTRList<CListItem>	PKCTRList<CItem>
+00c09c70	Module	PKCTRList<CListItem>	PKCTRList<CItem>
+00c09c80	Module	PKCTRList<CListItem>	PKCTRList<CItem>
+00c09c90	Module	_unattributed	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>
+00c09d00	Module	CVtable_012b1b78	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>
+00c09d20	Module	CUnprovenCompare_00c09d20	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>
+00c09d50	Module	CUnprovenCompare_00c09d20	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>
+00c09d70	Module	CUnprovenCompare_00c09d20	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>
+00c09d90	Module	CUnprovenKeyedList_00c09d90	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>
+00c09dc0	Module	CVtable_012b1b78	CItemList
+00c09de0	Module	PKCTRList<CListItem>	PKCTRList<CItem>
+00c09e00	Module	CVtable_012b1bc0	PKCTRList<CItem>
+00c09f30	Module	CVtable_012b1c40	CItemKeyList
+00c09f80	Module	_unattributed	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>
+00c09ff0	Module	CVtable_012b1c40	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>
+00c0a010	Module	CUnprovenCompare_00c0a010	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>
+00c0a040	Module	CUnprovenCompare_00c0a010	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>
+00c0a060	Module	CUnprovenCompare_00c0a010	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>
+00c0a080	Module	CUnprovenKeyedList_00c0a080	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>
+00c0a0a0	Module	_unattributed	PKCTRList<CItem>
+00c0a0f0	Module	_global	PKCTRItemAdapter<CItem>
+00c0a120	Module	_gapscan	PKCTRItemAdapter<CItem>
+00c0a140	Module	CVtable_012b1c40	PKCTRItemAdapter<CItem>
+00c0a450	Module	CVtable_012b1c40	CItemKeyList
+00c0a4b0	Module	CVtable_012b1d50	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>
+00c0a4f0	Module	CVtable_012b1d98	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>
+00c0a5c0	Module	CVtable_012b1c40	CItemKeyList
+00c0a6d0	Module	CVtable_012b1b78	CItemDispatcher
+00c10320	Module	CNavButton	CItemDispatcher
+00c104f0	Module	CMemberHandler_00c08940	CItemDispatcher
+00c1ec70	Module	CVisitedItem	CItem
+00c1ecf0	Module	CVisitedItem	CItem
+00c1ee00	Module	CDateAndTime	CItemAction
+00c1f690	Module	_gapscan	CHashedItem
+00c1f6a0	Module	_gapscan	CHashedItem
+00c1f770	Module	_gapscan	CKeyedItem
+00c1f780	Module	_gapscan	CKeyedItem
+00c09dc0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0a450	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c098c0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0a4f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c09b60	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0a4b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c0a450	PassPattern	CLandscapeBackgroundPatch_00c0a450_TEST PASS	00c0a450_TEST PASS
