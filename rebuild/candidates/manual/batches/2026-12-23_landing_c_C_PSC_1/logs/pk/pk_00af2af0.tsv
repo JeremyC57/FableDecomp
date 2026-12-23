@@ -1,0 +1,5 @@
+# leaf ??_GCPSCBase@NParticleEngine@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z
+EQ	EQ	00af2620	b,c	strong	29	29	n	n	??0CPSCBase@NParticleEngine@@QAE@XZ

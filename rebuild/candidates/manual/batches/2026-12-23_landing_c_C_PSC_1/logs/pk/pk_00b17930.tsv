@@ -1,0 +1,8 @@
+# leaf ??_GCPSCOrbit@NParticleEngine@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0COrbitSettings@CPSCOrbit@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0COrbitState@CPSCOrbit@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CPSCBase@NParticleEngine@@UAE@XZ
+EQ	EQ	00b16eb0	b,c	strong	175	175	n	n	??0CPSCOrbit@NParticleEngine@@QAE@XZ

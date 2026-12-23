@@ -1,5 +1,5 @@
 // NParticleEngine::CPSCUpdateNormal::CPSCUpdateNormal() -- the particle "normal update" component: CPSCBase base, packed update flags (fade-out at 1000, particle life / system alpha fade / all attractors on), decal emitter name, the default lifetimes, unit scales, a Z rotation axis and the empty decal-emitter list
-// Leaf: ??0CPSCUpdateNormal
+// Leaf: ??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B0C9C0, 195 bytes. The catalog label "CHeroStatsDef" is propagated: the body stores
@@ -13,94 +13,20 @@
 // Shape: every member is an initialiser; VC folds the whole +0x0c word into one immediate, the +0x10 bits into one
 //   read-modify-write, shares one zero register and one 1.0f register, and builds the list sentinel last
 //   (`head = 0 ; node = malloc(16) ; node->next = node->prev = node ; head = node`).
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-
-struct CBaseClassNonCopyable {
-    protected:
-    virtual ~CBaseClassNonCopyable();
-    public:
-    CBaseClassNonCopyable();                       // 0x0099A2F0
-};
-
-class CCharString { public:
-    void* m_pData;
-    CCharString();                                 // 0x0099E4B0
-};
-
-#include "engine/C3DVector.h"
+#define FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_IMPLICIT_DTOR
+#define FABLE_RETAIL_CPSCBASE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CPSCBASE_CTOR
+#define FABLE_RETAIL_CPSCUPDATENORMAL_CTOR
+#define FABLE_RETAIL_CPSCUPDATENORMAL_DTOR_FORCEINLINE
+#define FABLE_RETAIL_CPSCUPDATENORMAL_DTOR_INLINE                      // slot 0 is 0x00B0F990, which expands the destructor
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE                         // as 0x00B0F990: _List_base::clear is 0x00B0F630
+#define FABLE_RETAIL_PERSONAL_SCRIPT_LIST_DTOR_PASS26                  // ~list with its clear and free expanded, as in 0x00B0F990
+#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
+#include "fable_compiler.h"
+#include "engine/CPSCUpdateNormal.h"
 
 namespace NParticleEngine {
-class CParticleSystem;
-
-class CPSCBase : public CBaseClassNonCopyable { public:          // vtable 0x0129F3F4
-    CParticleSystem* ParticleSystem;               // +0x04
-    bool             UpdateStarted : 1;            // +0x08 bit 0
-    bool             Initialised : 1;              // +0x08 bit 1
-    CPSCBase();                                    // 0x00AF2620
-};
-
-struct SEmitterListNode { SEmitterListNode* m_pNext; SEmitterListNode* m_pPrev; unsigned char _value[8]; };  // 16 bytes
-struct CEmitterList {                              // list<CIntelligentPointer<CParticleEmitter>> (retail: sentinel only)
-    SEmitterListNode* m_pHead;
-    CEmitterList()
-    {
-        m_pHead = 0;
-        SEmitterListNode* node = (SEmitterListNode*)malloc(0x10);
-        node->m_pNext = node;
-        node->m_pPrev = node;
-        m_pHead = node;
-    }
-};
-
-class CPSCUpdateNormal : public CPSCBase { public:               // vtable 0x0129FC1C
-    unsigned long FadeInEndInteger : 10;           // +0x0c
-    unsigned long FadeOutBeginInteger : 10;
-    unsigned long UseParticleLifeSecs : 1;
-    unsigned long UseRandomRotationAxis : 1;
-    unsigned long UseRandomInitialRotation : 1;
-    unsigned long UseAccelerationParam : 1;
-    unsigned long StayWithEmitter : 1;
-    unsigned long UseSystemLifeSecs : 1;
-    unsigned long SystemAlphaFadeEnable : 1;
-    unsigned long EmissionFadeEnable : 1;
-    unsigned long ParticleCollideWithGround : 1;
-    unsigned long ParticleDieOnCollision : 1;
-    unsigned long UseAllAttractors : 1;
-    unsigned long RandomisePosEnable : 1;
-    bool RandomisePosDistVaryEnable : 1;           // +0x10
-    bool SetOrientationFromDirection : 1;
-    bool SetOrientationFromGame : 1;
-    bool ParticleCreateDecal : 1;
-    bool ParticleCreateDecalEmitter : 1;
-    bool ParticleCollideWithAnything : 1;
-    CCharString DecalEmitterName;                  // +0x14
-    float SystemLifeSecs;                          // +0x18
-    float ParticleLifeSecs;                        // +0x1c
-    float WindFactor;                              // +0x20
-    float GravityFactor;                           // +0x24
-    float AirResistance;                           // +0x28
-    float ParticleAccelerationScale;               // +0x2c
-    float InitialRotationX;                        // +0x30
-    float InitialRotationY;                        // +0x34
-    float InitialRotationZ;                        // +0x38
-    float RotationMinAngleSpeed;                   // +0x3c
-    float RotationMaxAngleSpeed;                   // +0x40
-    float ParticleBounce;                          // +0x44
-    float SystemAlphaFadeMinimum;                  // +0x48
-    float RandomisePosDistVaryScale;               // +0x4c
-    float EmissionFadeMinimum;                     // +0x50
-    C3DVector ParticleSystemOffset;                // +0x54
-    C3DVector ParticleAcceleration;                // +0x60
-    C3DVector RotationAxis;                        // +0x6c
-    C3DVector RandomisePosSpeed;                   // +0x78
-    C3DVector RandomisePosScale;                   // +0x84
-    unsigned long AccelerationParam;               // +0x90
-    unsigned long OrientFromGameParam;             // +0x94
-    long LifeTimer;                                // +0x98
-    CEmitterList DecalEmitterList;                 // +0x9c
-    CPSCUpdateNormal();
-};
-
 CPSCUpdateNormal::CPSCUpdateNormal()
     : FadeInEndInteger(0)
     , FadeOutBeginInteger(1000)

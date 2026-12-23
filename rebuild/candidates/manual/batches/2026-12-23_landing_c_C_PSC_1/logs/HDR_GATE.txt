@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/af/NParticleEngineCPSCBase_CPSCBase_00af2620_test.cpp: new local class CProbe (no shared header)
+NOTE	rebuild/src/compiled/00/b0/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b0a060.cpp: 1 declarations added to the local model of CCardinalSpline, which has a shared header
+NOTE	rebuild/src/compiled/00/b0/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b0a060.cpp: 31 declarations added to the local model of CPSCBase, which has a shared header
+NOTE	rebuild/src/compiled/00/b0/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b0a060.cpp: 9 declarations added to the local model of CPSCSplineBase, which has a shared header

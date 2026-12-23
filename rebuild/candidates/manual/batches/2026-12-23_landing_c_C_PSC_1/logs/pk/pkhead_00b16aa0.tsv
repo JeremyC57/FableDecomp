@@ -1,0 +1,13 @@
+# leaf ?GetUpdateParam@CPSCOrbit@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	82	-	n	n	?GFFastOneOverSqrt@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GFSqr@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	144	-	n	n	?Normalise@C3DVector@@QAEAAV1@XZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?IsNonZero@C3DVector@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetUpdateStarted@CPSCBase@NParticleEngine@@QBE_NXZ
+EQ	EQ	00b177c0	c	pickany	265	265	n	n	?GetSplinePosition@COrbitState@CPSCOrbit@NParticleEngine@@QBE?AVC3DVector@@M@Z
+EQ	EQ	004c22c0	c	pickany	85	85	n	n	?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z

@@ -164,6 +164,13 @@ bool CPSCBase::Initialise(CIEngine*,CParticleSystem&,const CParticleUpdateParame
 void CPSCBase::ClearAllPrimitives(CIEngine*,CEnginePrimitiveHandle&) { std::abort(); }
 bool CPSCBase::GetUserPoint(C3DVector&) const { std::abort(); }
 float CPSCBase::GetApproximateSplineLength() { std::abort(); }
+bool CPSCEmitterGeneric::GetUpdateParam(C3DVector&,unsigned long,float,bool,const CParticleUpdateParameters<unsigned long, unsigned long>&,unsigned long) { std::abort(); }
+void CPSCEmitterGeneric::Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,bool&) { std::abort(); }
+void CPSCEmitterGeneric::CollectUpdateParameters(CParticleUpdateParameters<unsigned long, unsigned long>&,const unsigned long&) { std::abort(); }
+bool CPSCEmitterGeneric::GetNumberOfParticles(float&,const float) { std::abort(); }
+bool CPSCEmitterGeneric::GetNumberOfDecals(float&,const float) { std::abort(); }
+void CPSCEmitterGeneric::EnterTimelineEnd() { std::abort(); }
+float CPSCEmitterGeneric::GetApproximateSplineLength() { std::abort(); }
 CPSCBase* CPSCEmitterGeneric::DatabaseClone() const { std::abort(); }
 CCharString CPSCEmitterGeneric::GetClassTypeName() const { std::abort(); }
 EPSCType CPSCEmitterGeneric::GetComponentType() const { std::abort(); }

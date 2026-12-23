@@ -87,9 +87,7 @@ CBaseClassNonCopyable::CBaseClassNonCopyable(){}CBaseClassNonCopyable::~CBaseCla
 NParticleEngine::CPSCBase::~CPSCBase(){}
 namespace NParticleEngine {template<class K,class V> CParticleUpdateParamCallback<K,V>::~CParticleUpdateParamCallback(){} }
 namespace NParticleEngine {template<class K,class V> bool CParticleUpdateParamCallback<K,V>::GetUpdateParam(C3DVector&,V,float,bool,const CParticleUpdateParameters<K,V>&,unsigned long){abort();}}
-NParticleEngine::CPSCOrbit::COrbitState::COrbitState(){}
 NParticleEngine::CPSCOrbit::CPSCOrbit():CentreParam(0),LifeTimer(0),LifeTimeSecs(0){}
-NParticleEngine::CPSCOrbit::~CPSCOrbit(){}
 CSymbolMap::CSymbolMap():CheckForDuplicateSymbols(false){}CSymbolMap::~CSymbolMap(){}
 CDataStream::~CDataStream(){}CDataOutputStream::~CDataOutputStream(){}
 CDataInputStream::CDataInputStream():StreamPos(0),StreamSize(0),CurrentSourcePtr(0),SourceChunkStreamPos(0),SourceChunkBytesRemaining(0){}

@@ -14,7 +14,7 @@ public:
  };
  class COrbitState {
  public:
-  COrbitState();
+  COrbitState() { }                              // inline: FableWin 0x02F4F660, no body of its own in retail
   void Initialise(const COrbitSettings&,unsigned long*);
   void Update(const COrbitSettings&,CMatrix3x4&,float);
   C3DVector GetSplinePosition(float)const;
@@ -22,7 +22,7 @@ public:
   C3DVector FromPosition,ToPosition,NextPosition,FromTangent,ToTangent;
  };
  CPSCOrbit();
- virtual ~CPSCOrbit();
+ // The destructor is compiler-made: retail 0x00B17930 calls ~CBaseClassNonCopyable directly.
  static CPSCBase* FABLE_FASTCALL Alloc();
  static CCharString FABLE_FASTCALL StaticGetClassTypeName();
  static EPSCType FABLE_FASTCALL StaticGetComponentType();

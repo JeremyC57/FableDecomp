@@ -7,23 +7,12 @@
 // byte at +8. Shape: both bit clears fold into `and byte ptr [esi+8],0FCh` ahead of the vtable store,
 // the pointer initialiser is an immediate zero store after it (same constructor shape as
 // CDefClassBase::CDefClassBase 0x0042D9E0).
-namespace NParticleEngine { class CParticleSystem; }
-
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();
-    CBaseClassNonCopyable();                                // 0x0099A2F0
-};
+#define FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_IMPLICIT_DTOR
+#define FABLE_RETAIL_CPSCBASE_IMPLICIT_DTOR                          // retail 0x00AF2AF0 calls ~CBaseClassNonCopyable directly
+#define FABLE_RETAIL_CPSCBASE_CTOR
+#include "engine/CPSCBase.h"
 
 namespace NParticleEngine {
-class CPSCBase : public CBaseClassNonCopyable {             // vtable 0x0129F3F4
-public:
-    CParticleSystem* ParticleSystem;        // +0x04
-    bool             UpdateStarted : 1;     // +0x08 bit 0
-    bool             Initialised : 1;       // +0x08 bit 1
-    CPSCBase();
-};
-
 CPSCBase::CPSCBase()
     : ParticleSystem(0)
 {

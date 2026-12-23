@@ -1,0 +1,6 @@
+# leaf ?DatabaseCopy@CPSCAttractor@NParticleEngine@@UAEXABVCPSCBase@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VC3DVector@@@@QAEAAVC3DVector@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VC3DVector@@@@QBEABVC3DVector@@I@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXI@Z

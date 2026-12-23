@@ -1,0 +1,10 @@
+selection	2	2	same
+size	111	111	same
+value	0	0	same
+bytes	d067beb2db72cde38646d9993715ce1adc9c4424	d067beb2db72cde38646d9993715ce1adc9c4424	same
+relocs	4	4	same
+  reloc	+21	type 20	??3@YAXPAX@Z
+  reloc	+49	type 20	??3@YAXPAX@Z
+  reloc	+5f	type 20	_free
+  reloc	+6b	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+IDENTICAL

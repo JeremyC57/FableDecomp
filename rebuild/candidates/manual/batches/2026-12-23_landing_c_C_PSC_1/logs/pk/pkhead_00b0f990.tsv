@@ -1,0 +1,10 @@
+# leaf ??_GCPSCUpdateNormal@NParticleEngine@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CPSCBase@NParticleEngine@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$_List_base@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$list@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@XZ
+EQ	EQ	00b0ca90	b,c	pickany	60	60	n	n	??1CPSCUpdateNormal@NParticleEngine@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	64	-	n	n	?ReferenceCPSCUpdateNormalVtable@?A0x036c95de@@YAXPAVCPSCUpdateNormal@NParticleEngine@@@Z

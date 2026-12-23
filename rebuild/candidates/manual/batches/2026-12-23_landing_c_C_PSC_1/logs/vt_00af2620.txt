@@ -1,0 +1,5 @@
+00af2620.obj ??_7?$CParticleUpdateParamCallback@KK@NParticleEngine@@6B@ retail 0129f3e4 slots 2 OK notes 0
+  0 OK 00af2360 ??_E?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (30)
+00af2620.obj ??_7CPSCBase@NParticleEngine@@6B@ retail 0129f3f4 slots 32 OK notes 0
+  0 OK 00af2af0 ??_ECPSCBase@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

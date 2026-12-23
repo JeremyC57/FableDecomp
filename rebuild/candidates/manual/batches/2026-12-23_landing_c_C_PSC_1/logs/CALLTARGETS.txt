@@ -1,0 +1,9 @@
+stand-in 00b0dc20 -> 00af5330 ?DeleteParticle@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterato | home self ?DeleteParticle@CParticleSystem@NParticleEngine@@QAE?AV?$_List_iterato
+stand-in 00b0dc20 -> 00ae85b0 ?GetEmitterTemplateHandleFromName@CParticleEmitterDatabase@NParticleEn | home self ?GetEmitterTemplateHandleFromName@CParticleEmitterDatabase@@QAEJABVCCh
+stand-in 00b0dc20 -> 00af5330 ?DeleteParticle@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterato | home self ?DeleteParticle@CParticleSystem@NParticleEngine@@QAE?AV?$_List_iterato
+stand-in 00b10b10 -> 00b05890 ?LowerBound@?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector | home self ?LowerBound@?$CVectorMap@KVC3DVector@@U?$CParticleUpdateCCompareVector
+no binding 00b11bd0 +36 ?$S1@?6??GetUpdateParam@CPSCEmitterGeneric@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CP retail 01436df8 self -
+no binding 00b11bd0 +3f ?$S1@?6??GetUpdateParam@CPSCEmitterGeneric@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CP retail 01436df8 self -
+no binding 00b11bd0 +53 ?key@?6??GetUpdateParam@CPSCEmitterGeneric@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CP retail 01436df4 self -
+no binding 00b11bd0 +68 ?key@?6??GetUpdateParam@CPSCEmitterGeneric@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CP retail 01436df4 self -
+CALLTARGETS C_PSC_1: 1132 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 4 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -20,8 +20,11 @@
 //   15.0f 0x0124E640, 0.05f 0x0125A15C, 127.0f 0x0125A160, 1/30 0x012856DC, 2047.0f 0x01288BE4, 1023.0f 0x0129EF90, 4095.0f 0x0129F668,
 //   16383.0f 0x0129F66C, 1/99.9 0x0129F670 (read from the binary).
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_IMPLICIT_DTOR
+#define FABLE_RETAIL_CPSCBASE_IMPLICIT_DTOR                            // no destructor of its own between here and ~CBaseClassNonCopyable
 #define FABLE_RETAIL_CPSCBASE_CTOR
 #define FABLE_RETAIL_CPARTICLEUPDATEPARAMDESC_CTOR
+#define FABLE_RETAIL_ORBIT_UPDATE_PARAMS_PASS30                      // the descriptor has no destructor of its own: retail 0x00B15B2E calls ~CBaseClass
 #define FABLE_RETAIL_CPSCEMITTERGENERIC_CTOR
 #define FABLE_RETAIL_GFROUNDFLOATNEAR_GROUP_PRODUCT
 #include "engine/CPSCEmitterGeneric.h"

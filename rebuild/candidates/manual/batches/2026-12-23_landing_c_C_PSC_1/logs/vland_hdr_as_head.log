@@ -1,0 +1,42 @@
+addr       parity           behav  name
+00af2620   RELOCATION_MATCH PASS   CPSCBase
+00af2af0   WARN STANDIN_LEAF ??_GCPSCBase@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CPSCBase::`scalar_deleting_destructor'; names another function)
+00af2af0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b0f880   WARN SHARED_HEADER_AVAILABLE CPSCUpdateNormal (engine/CPSCUpdateNormal.h)
+00b0f880   RELOCATION_MATCH PASS   GetClassTypeName
+00b16eb0   RELOCATION_MATCH PASS   CPSCOrbit
+00b17930   WARN STANDIN_LEAF ??_GCPSCOrbit@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CPSCOrbit::`scalar_deleting_destructor'; names another function)
+00b17930   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 5
+  00af2620 RELOCATION_MATCH NParticleEngine::CPSCBase::??0CPSCBase@NParticleEngine@@QAE@XZ
+  00af2af0 RELOCATION_MATCH NParticleEngine::CPSCBase::??_GCPSCBase@NParticleEngine@@UAEPAXI@Z
+  00b0f880 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?GetClassTypeName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ
+  00b16eb0 RELOCATION_MATCH NParticleEngine::CPSCOrbit::??0CPSCOrbit@NParticleEngine@@QAE@XZ
+  00b17930 RELOCATION_MATCH NParticleEngine::CPSCOrbit::??_GCPSCOrbit@NParticleEngine@@UAEPAXI@Z
+addr       parity           behav  name
+00af2a30   MATCH            PASS   AddToBoundingSphere
+00b0a060   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+00b0a060   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00b0a060   WARN SHARED_HEADER_AVAILABLE CPSCSplineBase (engine/CPSCSplineBase.h)
+00b0a060   RELOCATION_MATCH PASS   ~CPSCSplineBase
+00b0fbe0   MATCH            PASS   GetComponentCost
+00b17990   MATCH            PASS   GetComponentCost
+
+WINS: 4
+  00af2a30 MATCH NParticleEngine::CPSCBase::?AddToBoundingSphere@CPSCBase@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z
+  00b0a060 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::??1CPSCSplineBase@NParticleEngine@@UAE@XZ
+  00b0fbe0 MATCH NParticleEngine::CPSCEmitterGeneric::?GetComponentCost@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+  00b17990 MATCH NParticleEngine::CPSCAttractor::?GetComponentCost@CPSCAttractor@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+addr       parity           behav  name
+00af2ac0   MATCH            PASS   ClearAllPrimitives
+00b0c9c0   RELOCATION_MATCH PASS   CPSCUpdateNormal
+00b15a90   WARN SHARED_HEADER_AVAILABLE CPSCEmitterGeneric (engine/CPSCEmitterGeneric.h)
+00b15a90   RELOCATION_MATCH PASS   GetClassTypeName
+00b18060   RELOCATION_MATCH PASS   DatabaseCopy
+
+WINS: 4
+  00af2ac0 MATCH NParticleEngine::CPSCBase::?ClearAllPrimitives@CPSCBase@NParticleEngine@@UAEXPAVCIEngine@@AAVCEnginePrimitiveHandle@@@Z
+  00b0c9c0 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ
+  00b15a90 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?GetClassTypeName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ
+  00b18060 RELOCATION_MATCH NParticleEngine::CPSCAttractor::?DatabaseCopy@CPSCAttractor@NParticleEngine@@UAEXABVCPSCBase@2@@Z

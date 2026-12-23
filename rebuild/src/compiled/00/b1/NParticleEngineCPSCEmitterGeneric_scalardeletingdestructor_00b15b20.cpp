@@ -1,13 +1,8 @@
-#pragma optimize("t", on)
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-extern void __fastcall DestructFirstMember_0075f2b0(void* member);
-extern void __fastcall CPSCEmitterGeneric_Destruct(void* emitter);
-void* __fastcall CPSCEmitterGeneric_CompositeScalarDeletingDestructor(void* emitter, int, unsigned int flags)
-{
-    DestructFirstMember_0075f2b0(static_cast<unsigned char*>(emitter) + 24);
-    ((CBaseClass*)(static_cast<unsigned char*>(emitter) + 12))->CBaseClass::~CBaseClass();
-    CPSCEmitterGeneric_Destruct(emitter);
-    if (flags & 1)
-        operator delete(emitter);
-    return emitter;
-}
+// NParticleEngine::CPSCEmitterGeneric::`scalar deleting destructor'(unsigned int) -- destroys the component, then deletes it when bit 0 of the flags is set
+// Leaf: ??_GCPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B15B20.
+// Identity: 0x00B15B20 is slot 0 of the vftable 0x012A002C, which RTTI gives to NParticleEngine::CPSCEmitterGeneric, and stands in no other table;
+//   the spelling is in one PDB name set, Ego_d (carved names); the class is in Ego_r.pdb and FableWin.pdb too.
+// Option S thin row: the landed unit 0x00B103F0 constructs the class, stores its vftable and emits this function as a pick-any COMDAT with
+//   retail's bytes; it is included below with no code of its own.
+#include "../src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_CPSCEmitterGeneric_00b103f0.cpp"

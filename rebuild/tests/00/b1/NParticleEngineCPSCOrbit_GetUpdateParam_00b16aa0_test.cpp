@@ -110,8 +110,6 @@ void CPSCOrbit::DatabaseCopy(const CPSCBase&) {  }
 void CPSCOrbit::GetComponentCost(CParticleSystemCost&, const CParticleSystem&, const float, const float) {  }
 
 CPSCOrbit::CPSCOrbit() {}
-CPSCOrbit::~CPSCOrbit() {}
-CPSCOrbit::COrbitState::COrbitState() {}
 static unsigned startCount;
 static const Params* lastParams;
 void CPSCOrbit::StartUpdate(const Params& p) { ++startCount; lastParams=&p; UpdateStarted=true; }

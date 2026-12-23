@@ -1,0 +1,12 @@
+# leaf ??_GCPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+EQ	EQ	005cc530	c	pickany	59	59	n	n	?GFRoundFloatNear@@YIMMJ@Z
+EQ	EQ	00af8d50	b,c	pickany	110	110	n	n	?GFPackFloat@@YIKMKMMK@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAE@XZ
+EQ	EQ	00b15950	c	pickany	25	25	n	n	??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCardinalSpline@@@@QAE@XZ
+EQ	EQ	0075f2b0	a,b,c	pickany	53	53	y	y	??1?$CCountedPointer@VCCardinalSpline@@@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	006e1ad0	nohome	pickany	30	30	n	n	??_G?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CPSCBase@NParticleEngine@@UAE@XZ
+EQ	EQ	00b103f0	b,c	strong	1463	1463	n	n	??0CPSCEmitterGeneric@NParticleEngine@@QAE@XZ

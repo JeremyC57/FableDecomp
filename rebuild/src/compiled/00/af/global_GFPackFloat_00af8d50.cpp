@@ -12,14 +12,11 @@
 //   fistp dword ptr [esp+0Ch]` -- a float spilled and reloaded straight into a bare fistp, the TLC GFFloatToLong inline
 //   asm (C++ conversions call _ftol2 / set the rounding mode).
 // Label: catalog "Audio_CalculateFilterParameter" is a guess.
-// the engine's inline-assembly float-to-long helper (round to nearest, the FPU default); expanded in place as a __forceinline
-#include "engine/GFFloatToLongNear.h"
+// Home (kit C_PSC_1): an inline function of the shared engine/GFPackFloat.h (PDB function table: psc_render_sprite.obj). Nothing in Fable.exe calls this address;
+//   0x00B103F0 and 0x00B13530 (psc_emitter_generic.obj) have the body expanded. Every unit that uses it may hold the copy, so it is pick-any.
+#include "engine/GFPackFloat.h"
 
-unsigned long __fastcall GFPackFloat(float value, unsigned long numBits, float minValue, float maxValue, unsigned long numDecimalPlaces)
-{
-    float scale = 1.0f;
-    for (unsigned long i = numDecimalPlaces; i != 0; --i)
-        scale *= 10.0f;
-    float rounded = (float)GFFloatToLongNear(value * scale) / scale;
-    return (unsigned long)GFFloatToLongNear((rounded - minValue) / (maxValue - minValue) * ((float)(long)(1 << numBits) - 1.0f));
+namespace {
+// Fidelity: scaffolding, not retail: makes this object emit the inline function out of line. File-local; never called.
+unsigned long (__fastcall* EmitGFPackFloat())(float, unsigned long, float, float, unsigned long) { return &GFPackFloat; }
 }

@@ -22,7 +22,7 @@ private:
 namespace NParticleEngine {
 class CPSCOrbit {
 public:
-    CCharString GetGUIName() const;
+    virtual CCharString GetGUIName() const;
 };
 }
 

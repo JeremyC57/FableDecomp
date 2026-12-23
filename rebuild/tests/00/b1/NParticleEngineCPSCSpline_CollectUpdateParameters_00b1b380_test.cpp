@@ -72,9 +72,7 @@ CCharString::~CCharString() { }
 namespace NParticleEngine {
 template<class K, class V> CParticleUpdateParamCallback<K,V>::~CParticleUpdateParamCallback() { }
 template<class K, class V> bool CParticleUpdateParamCallback<K,V>::GetUpdateParam(C3DVector&,V,float,bool,const CParticleUpdateParameters<K,V>&,unsigned long) { return false; }
-CPSCOrbit::COrbitState::COrbitState() { }
 CPSCOrbit::CPSCOrbit() { }
-CPSCOrbit::~CPSCOrbit() { }
 CPSCBase::~CPSCBase() { }
 static const CPSCOrbit* last_orbit;
 bool CPSCOrbit::GetUpdateParam(C3DVector&,unsigned long index,float,bool,const CParticleUpdateParameters<unsigned long,unsigned long>&,unsigned long)
@@ -93,6 +91,13 @@ void CPSCOrbit::ReadBinary(CDataInputStream&) {  }
 void CPSCOrbit::WriteBinary(CDataOutputStream&) const {  }
 void CPSCOrbit::StartUpdate(const CParticleUpdateParameters<unsigned long,unsigned long>&) {  }
 void CPSCOrbit::GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float) {  }
+// The emitter's other virtual functions: only their addresses are taken here.
+bool CPSCEmitterGeneric::GetUpdateParam(C3DVector&,unsigned long,float,bool,const CParticleUpdateParameters<unsigned long, unsigned long>&,unsigned long) { return false; }
+void CPSCEmitterGeneric::Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,bool&) { }
+bool CPSCEmitterGeneric::GetNumberOfParticles(float&,const float) { return false; }
+bool CPSCEmitterGeneric::GetNumberOfDecals(float&,const float) { return false; }
+void CPSCEmitterGeneric::EnterTimelineEnd() { }
+float CPSCEmitterGeneric::GetApproximateSplineLength() { return 0; }
 void CPSCBase::OnCreate() {  }
 void CPSCBase::StartUpdate(const CParticleUpdateParameters<unsigned long, unsigned long>&) {  }
 void CPSCBase::Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,bool&) {  }

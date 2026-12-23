@@ -1,0 +1,14 @@
+?AddToBoundingSphere@CPSCBase@@QAE_NHHHH@Z	00af2a30
+?CPSCEmitterGeneric_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00b15b20
+?CPSCEmitterGeneric_Destruct@@YIXPAX@Z	0099a300
+?CPSCOrbit_dtor@@YIXPAUCPSCOrbit@@@Z	0099a300
+?CPSCOrbit_scalar_deleting_destructor@@YIPAXPAUCPSCOrbit@@HI@Z	00b17930
+?ClearAllPrimitives@CPSCBase@@QAEXHH@Z	00af2ac0
+?DatabaseCopy@CPSCAttractor@@QAEXABV1@@Z	00b18060
+?DestructFirstMember_0075f2b0@@YIXPAX@Z	0075f2b0
+?Dtor@CPSCBase@@QAEXXZ	0099a300
+?GetComponentCost@CPSCAttractor@@QAEXHHHH@Z	00b17990
+?GetComponentCost@CPSCEmitterGeneric@@QAEXHHHH@Z	00b0fbe0
+?GetComponentCost@CPSCOrbit@@QAEXHHHH@Z	00b16210
+?GetGUIName@CPSCOrbit@NParticleEngine@@QBE?AVCCharString@@XZ	00b17910
+?ScalarDeletingDestructor@CPSCBase@@QAEPAXI@Z	00af2af0

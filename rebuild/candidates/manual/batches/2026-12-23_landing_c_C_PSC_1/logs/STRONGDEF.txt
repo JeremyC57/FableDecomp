@@ -1,0 +1,23 @@
+SAME	0x00AF8D50 new self (pickany) v 0x00AFBCE0 (pickany): ?GFPackFloat@@YIKMKMMK@Z [comdat_cmp IDENTICAL]
+SAME	0x00AF8D50 new self (pickany) v 0x00B012E0 (pickany): ?GFPackFloat@@YIKMKMMK@Z [comdat_cmp IDENTICAL]
+SAME	0x00AF8D50 new self (pickany) v 0x00B103F0 (pickany): ?GFPackFloat@@YIKMKMMK@Z [comdat_cmp IDENTICAL]
+SAME	0x00AF8D50 new self (pickany) v 0x00B13530 (pickany): ?GFPackFloat@@YIKMKMMK@Z [comdat_cmp IDENTICAL]
+SAME	0x00AF8D50 new self (pickany) v 0x00B15B20 (pickany): ?GFPackFloat@@YIKMKMMK@Z [comdat_cmp IDENTICAL]
+SAME	0x00AF8D50 new self (pickany) v 0x00B1DFD0 (pickany): ?GFPackFloat@@YIKMKMMK@Z [comdat_cmp IDENTICAL]
+SAME	0x00AF8D50 new self (pickany) v 0x00B1E380 (pickany): ?GFPackFloat@@YIKMKMMK@Z [comdat_cmp IDENTICAL]
+SAME	0x00B0A060 new self (pickany) v 0x00B0A160 (pickany): ??1CPSCSplineBase@NParticleEngine@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00B0CA90 new self (pickany) v 0x00B0F990 (pickany): ??1CPSCUpdateNormal@NParticleEngine@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00B0F990 new self (pickany) v 0x00B0C9C0 (pickany): ??_GCPSCUpdateNormal@NParticleEngine@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00B0F990 new self (pickany) v 0x00B0CA90 (pickany): ??_GCPSCUpdateNormal@NParticleEngine@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+HEAD	00b0a060 (strong) v 0x00B21530 (strong): ??0CPSCSplineBase@NParticleEngine@@QAE@XZ
+HEAD	00b0a750 (pickany) v 0x00AF9000 (strong): ?GFSmoothFadeValue@NParticleEngine@@YIMM@Z
+HEAD	00b0cad0 (pickany) v 0x004BBE10 (strong): ?Init@CRightHandedSet@@QAEXABVC3DVector@@0@Z
+HEAD	00b0cad0 (pickany) v 0x007767A0 (strong): ?Set@CMatrix3x4@@QAEXABVCRightHandedSet@@ABVC3DVector@@@Z
+HEAD	00b0cad0 (pickany) v 0x00B0A420 (strong): ?SetAngleChange@CParticle@NParticleEngine@@QAEXM@Z
+HEAD	00b0cad0 (pickany) v 0x00B0A4A0 (strong): ?SetCreationTime@CParticle@NParticleEngine@@QAEXM@Z
+HEAD	00b0dc20 (pickany) v 0x00B0F6F0 (strong): ?CreateRandomAccelerationData@CParticle@NParticleEngine@@QAEXAAK@Z
+HEAD	00b0dc20 (pickany) v 0x004BBE10 (strong): ?Init@CRightHandedSet@@QAEXABVC3DVector@@0@Z
+HEAD	00b0dc20 (pickany) v 0x007767A0 (strong): ?Set@CMatrix3x4@@QAEXABVCRightHandedSet@@ABVC3DVector@@@Z
+HEAD	00b16410 (pickany) v 0x00A14840 (strong): ?GFFastCos@@YIMM@Z
+HEAD	00b16410 (pickany) v 0x00A147E0 (strong): ?GFFastSin@@YIMM@Z
+HEAD	00b16aa0 (pickany) v 0x00B177C0 (strong): ?GetSplinePosition@COrbitState@CPSCOrbit@NParticleEngine@@QBE?AVC3DVector@@M@Z

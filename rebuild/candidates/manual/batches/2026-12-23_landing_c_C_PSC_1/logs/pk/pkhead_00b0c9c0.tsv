@@ -1,0 +1,5 @@
+# leaf ??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CEmitterList@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CPSCBase@NParticleEngine@@UAE@XZ
+NEQ	NEQ	00b0f990	b,c	pickany	30	81	n	y	??_GCPSCUpdateNormal@NParticleEngine@@UAEPAXI@Z

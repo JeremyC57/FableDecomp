@@ -39,9 +39,7 @@ CBaseClassNonCopyable::CBaseClassNonCopyable(){}CBaseClassNonCopyable::~CBaseCla
 NParticleEngine::CPSCBase::~CPSCBase(){}
 namespace NParticleEngine {template<class K,class V> CParticleUpdateParamCallback<K,V>::~CParticleUpdateParamCallback(){} }
 namespace NParticleEngine {template<class K,class V> bool CParticleUpdateParamCallback<K,V>::GetUpdateParam(C3DVector&,V,float,bool,const CParticleUpdateParameters<K,V>&,unsigned long){abort();}}
-NParticleEngine::CPSCOrbit::COrbitState::COrbitState(){}
 NParticleEngine::CPSCOrbit::CPSCOrbit():CentreParam(0),LifeTimer(0),LifeTimeSecs(0){}
-NParticleEngine::CPSCOrbit::~CPSCOrbit(){}
 
 void NParticleEngine::CPSCBase::OnCreate(){abort();}
 void NParticleEngine::CPSCBase::StartUpdate(const CParticleUpdateParameters<unsigned long, unsigned long>&){abort();}

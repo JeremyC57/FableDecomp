@@ -1,0 +1,92 @@
+addr       parity           behav  name
+00af7e60   RELOCATION_MATCH PASS   Alloc
+00af8d50   RELOCATION_MATCH PASS   GFPackFloat
+00b0c8a0   RELOCATION_MATCH PASS   GetDecalCount
+00b0d360   RELOCATION_MATCH PASS   DatabaseSerialise
+00b0f8c0   WARN STANDIN_LEAF ?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ (catalog _global::GetName_GenericParticleSystem; names another function)
+00b0f8c0   RELOCATION_MATCH PASS   GetName_GenericParticleSystem
+00b0fb40   RELOCATION_MATCH PASS   Insert
+00b103f0   RELOCATION_MATCH PASS   CPSCEmitterGeneric
+00b11c70   RELOCATION_MATCH PASS   Update
+00b13530   RELOCATION_MATCH PASS   DatabaseSerialise
+00b15b00   RELOCATION_MATCH PASS   DatabaseClone
+00b16410   RELOCATION_MATCH PASS   Update
+00b17410   RELOCATION_MATCH PASS   CollectUpdateParameters
+00b17930   WARN STANDIN_LEAF ??_GCPSCOrbit@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CPSCOrbit::`scalar_deleting_destructor'; names another function)
+00b17930   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 13
+  00af7e60 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?Alloc@CPSCUpdateNormal@NParticleEngine@@SIPAVCPSCBase@2@XZ
+  00af8d50 RELOCATION_MATCH _global::?GFPackFloat@@YIKMKMMK@Z
+  00b0c8a0 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?GetDecalCount@CPSCUpdateNormal@NParticleEngine@@UAEJXZ
+  00b0d360 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?DatabaseSerialise@CPSCUpdateNormal@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+  00b0f8c0 RELOCATION_MATCH _global::?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ
+  00b0fb40 RELOCATION_MATCH CVectorMap<unsigned long,NParticleEngine::CParticleUpdateParamDesc<unsigned long,unsigned long>,NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long> >::?Insert@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QAEXABKABV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@Z
+  00b103f0 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::??0CPSCEmitterGeneric@NParticleEngine@@QAE@XZ
+  00b11c70 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?Update@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z
+  00b13530 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?DatabaseSerialise@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+  00b15b00 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?DatabaseClone@CPSCEmitterGeneric@NParticleEngine@@UBEPAVCPSCBase@2@XZ
+  00b16410 RELOCATION_MATCH NParticleEngine::CPSCOrbit::COrbitState::?Update@COrbitState@CPSCOrbit@NParticleEngine@@QAEXABVCOrbitSettings@23@AAVCMatrix3x4@@M@Z
+  00b17410 RELOCATION_MATCH NParticleEngine::CPSCOrbit::?CollectUpdateParameters@CPSCOrbit@NParticleEngine@@UAEXAAV?$CParticleUpdateParameters@KK@2@ABK@Z
+  00b17930 RELOCATION_MATCH NParticleEngine::CPSCOrbit::??_GCPSCOrbit@NParticleEngine@@UAEPAXI@Z
+addr       parity           behav  name
+00af7ed0   RELOCATION_MATCH PASS   Alloc
+00b0a750   RELOCATION_MATCH PASS   GetCurrentFadeValue
+00b0ca90   RELOCATION_MATCH PASS   ~CPSCUpdateNormal
+00b0dc20   RELOCATION_MATCH PASS   Update
+00b0f970   RELOCATION_MATCH PASS   DatabaseClone
+00b10220   RELOCATION_MATCH PASS   CalcIsFinishedGeneratingParticles
+00b10b10   RELOCATION_MATCH PASS   GenerateParticle
+00b122c0   RELOCATION_MATCH PASS   InterpolateTo
+00b158a0   RELOCATION_MATCH PASS   CollectUpdateParameters
+00b15b20   WARN STANDIN_LEAF ??_GCPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CPSCEmitterGeneric::`scalar_deleting_destructor'; names another function)
+00b15b20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b16aa0   RELOCATION_MATCH PASS   GetUpdateParam
+00b178d0   RELOCATION_MATCH PASS   GetClassTypeName
+00b17950   RELOCATION_MATCH PASS   DatabaseClone
+
+WINS: 13
+  00af7ed0 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?Alloc@CPSCEmitterGeneric@NParticleEngine@@SIPAVCPSCBase@2@XZ
+  00b0a750 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?GetCurrentFadeValue@CPSCUpdateNormal@NParticleEngine@@IBEMXZ
+  00b0ca90 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::??1CPSCUpdateNormal@NParticleEngine@@UAE@XZ
+  00b0dc20 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?Update@CPSCUpdateNormal@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z
+  00b0f970 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?DatabaseClone@CPSCUpdateNormal@NParticleEngine@@UBEPAVCPSCBase@2@XZ
+  00b10220 RELOCATION_MATCH CPSCEmitterGeneric::?CalcIsFinishedGeneratingParticles@CPSCEmitterGeneric@NParticleEngine@@ABE_NXZ
+  00b10b10 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?GenerateParticle@CPSCEmitterGeneric@NParticleEngine@@AAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@M@Z
+  00b122c0 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?InterpolateTo@CPSCEmitterGeneric@NParticleEngine@@UAEXABVCPSCBase@2@M@Z
+  00b158a0 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?CollectUpdateParameters@CPSCEmitterGeneric@NParticleEngine@@UAEXAAV?$CParticleUpdateParameters@KK@2@ABK@Z
+  00b15b20 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::??_GCPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z
+  00b16aa0 RELOCATION_MATCH NParticleEngine::CPSCOrbit::?GetUpdateParam@CPSCOrbit@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z
+  00b178d0 RELOCATION_MATCH NParticleEngine::CPSCOrbit::?GetClassTypeName@CPSCOrbit@NParticleEngine@@UBE?AVCCharString@@XZ
+  00b17950 RELOCATION_MATCH NParticleEngine::CPSCOrbit::?DatabaseClone@CPSCOrbit@NParticleEngine@@UBEPAVCPSCBase@2@XZ
+addr       parity           behav  name
+00af7f40   RELOCATION_MATCH PASS   Alloc
+00b0c830   RELOCATION_MATCH PASS   GetParticleCount
+00b0cad0   RELOCATION_MATCH PASS   UpdateAddParticle
+00b0f210   RELOCATION_MATCH PASS   CollectUpdateParameters
+00b0f990   WARN STANDIN_LEAF ??_GCPSCUpdateNormal@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CPSCUpdateNormal::`scalar_deleting_destructor'; names another function)
+00b0f990   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b10360   MATCH            PASS   ChangeOrientation
+00b11bd0   RELOCATION_MATCH PASS   GetUpdateParam
+00b131e0   RELOCATION_MATCH PASS   DatabaseCopy
+00b15ad0   WARN STANDIN_LEAF ?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ (catalog _global::GetName_GenericEmitter; names another function)
+00b15ad0   RELOCATION_MATCH PASS   GetName_GenericEmitter
+00b16210   MATCH            PASS   GetComponentCost
+00b17030   RELOCATION_MATCH PASS   DatabaseSerialise
+00b17910   RELOCATION_MATCH PASS   GetGUIName
+00b1b380   RELOCATION_MATCH PASS   CollectUpdateParameters
+
+WINS: 13
+  00af7f40 RELOCATION_MATCH NParticleEngine::CPSCOrbit::?Alloc@CPSCOrbit@NParticleEngine@@SIPAVCPSCBase@2@XZ
+  00b0c830 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?GetParticleCount@CPSCUpdateNormal@NParticleEngine@@UAEJXZ
+  00b0cad0 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?UpdateAddParticle@CPSCUpdateNormal@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@VC3DVector@@2M@Z
+  00b0f210 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?CollectUpdateParameters@CPSCUpdateNormal@NParticleEngine@@UAEXAAV?$CParticleUpdateParameters@KK@2@ABK@Z
+  00b0f990 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::??_GCPSCUpdateNormal@NParticleEngine@@UAEPAXI@Z
+  00b10360 MATCH NParticleEngine::CPSCEmitterGeneric::?ChangeOrientation@CPSCEmitterGeneric@NParticleEngine@@AAE?AVC3DVector@@ABV3@@Z
+  00b11bd0 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?GetUpdateParam@CPSCEmitterGeneric@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z
+  00b131e0 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?DatabaseCopy@CPSCEmitterGeneric@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+  00b15ad0 RELOCATION_MATCH _global::?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ
+  00b16210 MATCH NParticleEngine::CPSCOrbit::?GetComponentCost@CPSCOrbit@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+  00b17030 RELOCATION_MATCH NParticleEngine::CPSCOrbit::?DatabaseSerialise@CPSCOrbit@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+  00b17910 RELOCATION_MATCH NParticleEngine::CPSCOrbit::?GetGUIName@CPSCOrbit@NParticleEngine@@UBE?AVCCharString@@XZ
+  00b1b380 RELOCATION_MATCH NParticleEngine::CPSCSpline::?CollectUpdateParameters@CPSCSpline@NParticleEngine@@UAEXAAV?$CParticleUpdateParameters@KK@2@ABK@Z

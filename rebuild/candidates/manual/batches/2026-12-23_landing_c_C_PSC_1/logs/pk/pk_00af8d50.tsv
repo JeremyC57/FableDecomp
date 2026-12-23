@@ -1,0 +1,4 @@
+# leaf ?GFPackFloat@@YIKMKMMK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+EQ	EQ	005cc530	c	pickany	59	59	n	n	?GFRoundFloatNear@@YIMMJ@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?EmitGFPackFloat@?A0xae42e34b@@YAP6IKMKMMK@ZXZ

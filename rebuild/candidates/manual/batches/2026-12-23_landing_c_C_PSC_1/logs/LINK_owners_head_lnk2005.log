@@ -1,0 +1,4 @@
+00b0a060.obj : error LNK2005: "public: __thiscall NParticleEngine::CPSCBase::CPSCBase(void)" (??0CPSCBase@NParticleEngine@@QAE@XZ) already defined in 00af2620.obj
+00b103f0.obj : error LNK2005: "unsigned long __fastcall GFPackFloat(float,unsigned long,float,float,unsigned long)" (?GFPackFloat@@YIKMKMMK@Z) already defined in 00af8d50.obj
+00b10b10.obj : error LNK2005: "private: void __thiscall NParticleEngine::CPSCEmitterGeneric::GenerateParticle(class NParticleEngine::CParticleSystem &,class NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long> const &,float)" (?GenerateParticle@CPSCEmitterGeneric@NParticleEngine@@AAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@M@Z) already defined in 00b10360.obj
+00b13530.obj : error LNK2005: "unsigned long __fastcall GFPackFloat(float,unsigned long,float,float,unsigned long)" (?GFPackFloat@@YIKMKMMK@Z) already defined in 00af8d50.obj

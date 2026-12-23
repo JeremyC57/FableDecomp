@@ -11831,8 +11831,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??_7CStringAndCageBase@NCameraModes@@6B@	0125c37c	0069de00
 ?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z	00cbd510	00e00660
 ?DestructMember_00a94c70@@YIXPAX@Z	00a94c70	00ac3960
-?CPSCEmitterGeneric_Destruct@@YIXPAX@Z	0099a300	00b15b20
-?DestructFirstMember_0075f2b0@@YIXPAX@Z	0075f2b0	00b15b20
 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@@Z	0043020a	009d4e90
 ??0CVertexShaderConstantLayout@N_00bdbb70@@QAE@XZ	00bdbb70	00bdb080
 ??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsDepartureScript@NScript@@@@6B@	012d16a8	00d61d20
@@ -39555,7 +39553,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CPSCAttractor_dtor@@YIXPAUCPSCAttractor@@@Z	00b18780	00b18760
 ?CPSCDecalRenderer_dtor@@YIXPAUCPSCDecalRenderer@@@Z	00b1ffc0	00b1ffa0
 ?CPSCLight_dtor@@YIXPAUCPSCLight@@@Z	00b1aeb0	00b1ae90
-?CPSCOrbit_dtor@@YIXPAUCPSCOrbit@@@Z	0099a300	00b17930
 ?CPSCRenderSprite_dtor@@YIXPAUCPSCRenderSprite@@@Z	00afbbd0	00afe5a0
 ?CPSCSingleSprite_dtor@@YIXPAUCPSCSingleSprite@@@Z	00b0a160	00b0a140
 ?CPSCSplineBase_dtor@@YIXPAUCPSCSplineBase@@@Z	00b0a060	00b230c0
@@ -39776,7 +39773,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CNetworkClient@@QAEXXZ	00419352	00419365
 ?Dtor@CObject@@QAEXXZ	005195b0	0051a3d0
 ?Dtor@COptimisedPrimitive@@QAEXXZ	00ad84d0	00ad8770
-?Dtor@CPSCBase@@QAEXXZ	0099a300	00af2af0
 ?Dtor@CPSCRenderMesh@@QAEXXZ	00b017f0	00b05ad0
 ?Dtor@CParticleSimulationRenderData@@QAEXXZ	0099a300	00bb1df0
 ?Dtor@CParticleUpdateParamCallback@@QAEXXZ	0099a300	00af2360
@@ -47456,3 +47452,17 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??$?0VCVillageTaskPickCrops@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVillageTaskPickCrops@@@@@Z	009405a0	009405a0
 ??$?0VCVillageTaskHorn@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVillageTaskHorn@@@@@Z	009407e0	009407e0
 ??$?0VCVillageTaskCarryCrate@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@@Z	00943aa0	00943aa0
+?AddToBoundingSphere@CPSCBase@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z	00af2a30	00af2a30
+?ClearAllPrimitives@CPSCBase@NParticleEngine@@UAEXPAVCIEngine@@AAVCEnginePrimitiveHandle@@@Z	00af2ac0	00af2ac0
+??_GCPSCBase@NParticleEngine@@UAEPAXI@Z	00af2af0	00af2af0
+?GFPackFloat@@YIKMKMMK@Z	00af8d50	00af8d50
+??1CPSCUpdateNormal@NParticleEngine@@UAE@XZ	00b0ca90	00b0ca90
+??_GCPSCUpdateNormal@NParticleEngine@@UAEPAXI@Z	00b0f990	00b0f990
+?GetComponentCost@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b0fbe0	00b0fbe0
+??_GCPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z	00b15b20	00b15b20
+??1?$CCountedPointer@VCCardinalSpline@@@@QAE@XZ	0075f2b0	00b15b20
+?GetComponentCost@CPSCOrbit@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b16210	00b16210
+?GetGUIName@CPSCOrbit@NParticleEngine@@UBE?AVCCharString@@XZ	00b17910	00b17910
+??_GCPSCOrbit@NParticleEngine@@UAEPAXI@Z	00b17930	00b17930
+?GetComponentCost@CPSCAttractor@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b17990	00b17990
+?DatabaseCopy@CPSCAttractor@NParticleEngine@@UAEXABVCPSCBase@2@@Z	00b18060	00b18060

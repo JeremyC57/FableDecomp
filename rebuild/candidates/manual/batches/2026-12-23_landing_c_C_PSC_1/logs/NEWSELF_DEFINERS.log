@@ -1,0 +1,20 @@
+orphan check: 16 symbols to census (--symbols)
+orphan check: 23628 landed candidate objects
+orphan check: preprocessor cache 24177 hits, 83 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 23553 hits (632 of them thin rows read from their unit), 75 compiled ($S/orphan_cache)
+  ??0CPSCBase@NParticleEngine@@QAE@XZ: 6 landed objects define or reference it, 6 not cleared
+  ??0CPSCEmitterGeneric@NParticleEngine@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CPSCSplineBase@NParticleEngine@@UAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1CPSCUpdateNormal@NParticleEngine@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPSCBase@NParticleEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPSCOrbit@NParticleEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPSCUpdateNormal@NParticleEngine@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddToBoundingSphere@CPSCBase@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearAllPrimitives@CPSCBase@NParticleEngine@@UAEXPAVCIEngine@@AAVCEnginePrimitiveHandle@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DatabaseCopy@CPSCAttractor@NParticleEngine@@UAEXABVCPSCBase@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFPackFloat@@YIKMKMMK@Z: 4 landed objects define or reference it, 4 not cleared
+  ?GetComponentCost@CPSCAttractor@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetComponentCost@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetComponentCost@CPSCOrbit@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetGUIName@CPSCOrbit@NParticleEngine@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared

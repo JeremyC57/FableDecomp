@@ -1,0 +1,5 @@
+??0C3DVector@@QAE@XZ
+??A?$CArray@VC3DVector@@@@QAEAAVC3DVector@@I@Z
+??A?$CArray@VC3DVector@@@@QBEABVC3DVector@@I@Z
+?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXI@Z
+?size@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ

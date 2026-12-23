@@ -1,0 +1,19 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14033 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 218 landed candidate objects
+orphan check: preprocessor cache 222 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 218 hits (4 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?AddToBoundingSphere@CPSCBase@@QAE_NHHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPSCEmitterGeneric_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPSCEmitterGeneric_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPSCOrbit_dtor@@YIXPAUCPSCOrbit@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPSCOrbit_scalar_deleting_destructor@@YIPAXPAUCPSCOrbit@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearAllPrimitives@CPSCBase@@QAEXHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DatabaseCopy@CPSCAttractor@@QAEXABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructFirstMember_0075f2b0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CPSCBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetComponentCost@CPSCAttractor@@QAEXHHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetComponentCost@CPSCEmitterGeneric@@QAEXHHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetComponentCost@CPSCOrbit@@QAEXHHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetGUIName@CPSCOrbit@NParticleEngine@@QBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CPSCBase@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

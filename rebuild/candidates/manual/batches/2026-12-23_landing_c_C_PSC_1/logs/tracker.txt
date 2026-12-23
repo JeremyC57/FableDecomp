@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	00af2a30	agree_unverified	->	agree_pdb	1	?AddToBoundingSphere@CPSCBase@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z
+MOVE	00af2ac0	agree_unverified	->	agree_pdb	1	?ClearAllPrimitives@CPSCBase@NParticleEngine@@UAEXPAVCIEngine@@AAVCEnginePrimitiveHandle@@@Z
+MOVE	00af2af0	agree_unverified	->	agree_pdb	1	??_GCPSCBase@NParticleEngine@@UAEPAXI@Z
+MOVE	00b0fbe0	agree_unverified	->	agree_pdb	1	?GetComponentCost@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+MOVE	00b15b20	agree_unverified	->	agree_pdb	1	??_GCPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z
+MOVE	00b16210	agree_unverified	->	agree_pdb	1	?GetComponentCost@CPSCOrbit@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+MOVE	00b17910	agree_unverified	->	agree_pdb	1	?GetGUIName@CPSCOrbit@NParticleEngine@@UBE?AVCCharString@@XZ
+MOVE	00b17930	agree_unverified	->	agree_pdb	1	??_GCPSCOrbit@NParticleEngine@@UAEPAXI@Z
+MOVE	00b17990	agree_unverified	->	agree_pdb	1	?GetComponentCost@CPSCAttractor@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+MOVE	00b18060	agree_unverified	->	agree_pdb	1	?DatabaseCopy@CPSCAttractor@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

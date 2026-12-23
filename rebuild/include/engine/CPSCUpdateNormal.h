@@ -10,30 +10,42 @@ namespace NParticleEngine {
 class CParticleEmitter;
 class CPSCUpdateNormal:public CPSCBase {
 public:
-#ifdef FABLE_RETAIL_CPSCUPDATENORMAL_COLLECT_PARAMS_PASS30
- // Ego_r psc_update_normal.cpp and retail slot 10 (0x00B0F210).
- virtual void CollectUpdateParameters(CParticleUpdateParameters<unsigned long,unsigned long>&,const unsigned long&);
-#endif
-#ifdef FABLE_RETAIL_CPSCUPDATENORMAL_UPDATE_ADD
- virtual void UpdateAddParticle(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,C3DVector,C3DVector,float);
-#endif
- virtual void Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,bool&);
-#ifdef FABLE_RETAIL_CPSCUPDATENORMAL_GETCOUNTS
- // B2 opt-in (B_PEMITTER_1, rows 0x00B0C830 / 0x00B0C8A0): Ego_r.pdb + FableWin.pdb ?GetParticleCount@CPSCUpdateNormal@NParticleEngine@@UAEJXZ /
- // ?GetDecalCount@CPSCUpdateNormal@NParticleEngine@@UAEJXZ, overrides of the CPSCBase virtuals (same slots: no vtable or layout change).
- virtual long GetParticleCount();                                     // 0x00B0C830
- virtual long GetDecalCount();                                        // 0x00B0C8A0
-#endif
-#ifdef FABLE_RETAIL_CPSCUPDATENORMAL_DATABASE_SERIALISE
- // Retail opt-in (Codex pass 24): Ego_r and FableWin give the override in vtable slot 17, 0x00B0D360.
- virtual void DatabaseSerialise(CPersistContext&, const CEmitterDatabaseSerialiseInfo&);
+ // Every virtual function of the class, in slot order of the retail vftable 0x0129FC1C; spellings and access from Ego_r.pdb and FableWin.pdb.
+ virtual bool GetUpdateParam(C3DVector&,unsigned long,float,bool,const CParticleUpdateParameters<unsigned long,unsigned long>&,unsigned long);         // slot 1 0x00B0A6D0
+ virtual CPSCBase* DatabaseClone() const;                                                                                                              // slot 2 0x00B0F970
+ virtual CCharString GetClassTypeName() const;                                                                                                         // slot 3 0x00B0F880
+ virtual EPSCType GetComponentType() const;                                                                                                            // slot 4 0x00B0F8A0
+ virtual EPSCSubType GetComponentSubType() const;                                                                                                      // slot 5 0x00B0F8B0
+ virtual CCharString GetGUIName() const;                                                                                                               // slot 6 0x00B0F8C0
+ virtual void Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,bool&);                                            // slot 9 0x00B0DC20
+ virtual void CollectUpdateParameters(CParticleUpdateParameters<unsigned long,unsigned long>&,const unsigned long&);                                   // slot 10 0x00B0F210
+ virtual void UpdateAddParticle(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,C3DVector,C3DVector,float);             // slot 12 0x00B0CAD0
+ virtual void PreparePrimitives(const float,const CEnginePrimitivePrepareInfo&,CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,CEnginePrimitiveHandle&); // slot 13 0x00B0C910
+ virtual void InterpolateTo(const CPSCBase&,const float);                                                                                              // slot 14 0x00B0A920
+ virtual void ReadBinary(CDataInputStream&);                                                                                                           // slot 15 0x00B0B860
+ virtual void WriteBinary(CDataOutputStream&) const;                                                                                                   // slot 16 0x00B0B5C0
+ virtual void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);                                                                // slot 17 0x00B0D360
+ virtual void DatabaseCopy(const CPSCBase&);                                                                                                           // slot 18 0x00B0B370
+ virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);                                                   // slot 20 0x00B0C7B0
+ virtual bool GetParticleLifeSecs(float&);                                                                                                             // slot 21 0x00B0F8E0
+ virtual long GetParticleCount();                                                                                                                      // slot 26 0x00B0C830
+ virtual long GetDecalCount();                                                                                                                         // slot 27 0x00B0C8A0
+ virtual bool Initialise(CIEngine*,CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,CEnginePrimitiveHandle&);            // slot 28 0x00B0A710
+#ifdef FABLE_RETAIL_CPSCUPDATENORMAL_CTOR
+ CPSCUpdateNormal();                                                  // 0x00B0C9C0 (Ego_r.pdb + FableWin.pdb ??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ)
 #endif
 #ifdef FABLE_RETAIL_CPSCUPDATENORMAL_DTOR_INLINE
  // NF158 opt-in (row 0x00B0F990 ??_GCPSCUpdateNormal): the destructor body (Ego_r.pdb ??1CPSCUpdateNormal@NParticleEngine@@UAE@XZ,
  // retail 0x00B0CA90: store the vtable, KillAllDecalEmitters, then the members) visible, so the scalar deleting destructor expands it.
+#ifdef FABLE_RETAIL_CPSCUPDATENORMAL_DTOR_FORCEINLINE
+ // Opt-in (row 0x00B0C9C0): a unit that only constructs the class compiles the deleting destructor before this body is known; retail's expands it.
+ FABLE_FORCEINLINE
+#endif
  virtual ~CPSCUpdateNormal() { KillAllDecalEmitters(); }
 protected:
  void KillAllDecalEmitters();   // 0x00B0C730 (Ego_r + FableWin ?KillAllDecalEmitters@CPSCUpdateNormal@NParticleEngine@@IAEXXZ)
+#else
+ virtual ~CPSCUpdateNormal();                                         // 0x00B0CA90, both PDBs (slot 0 is 0x00B0F990)
 #endif
 protected:
  float GetCurrentFadeValue()const;
@@ -92,8 +104,8 @@ FABLE_STATIC_ASSERT_AT(63, sizeof(NParticleEngine::CPSCUpdateNormal)==0xa0);
 // the object's .drectve; retail's objects never had it, r450a) keeps its name and offset here as 4 opaque bytes (TLC STLport list); every
 // other member is the typed view's, copied in its order. For TUs that only name or allocate the class (no member construction, destruction
 // or list access). The typed view's declaration-only opt-ins are not carried; the inline-destructor opt-in destroys the list.
-#if defined(FABLE_RETAIL_CPSCUPDATENORMAL_DTOR_INLINE) || defined(FABLE_RETAIL_CPSCUPDATENORMAL_UPDATE_ADD) || defined(FABLE_RETAIL_CPSCUPDATENORMAL_DATABASE_SERIALISE)
-#error "FABLE_RETAIL_CPSCUPDATENORMAL_NO_CONTAINERS cannot be combined with the typed view's _DTOR_INLINE / _UPDATE_ADD / _DATABASE_SERIALISE opt-ins"
+#if defined(FABLE_RETAIL_CPSCUPDATENORMAL_DTOR_INLINE)
+#error "FABLE_RETAIL_CPSCUPDATENORMAL_NO_CONTAINERS cannot be combined with the typed view's _DTOR_INLINE opt-in"
 #endif
 #ifndef FABLE_ENGINE_CPSCUPDATENORMAL_H
 #define FABLE_ENGINE_CPSCUPDATENORMAL_H
@@ -104,24 +116,34 @@ namespace NParticleEngine {
 class CParticleEmitter;
 class CPSCUpdateNormal:public CPSCBase {
 public:
- virtual void Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,bool&);
+ // Every virtual function of the class, in slot order of the retail vftable 0x0129FC1C; spellings and access from Ego_r.pdb and FableWin.pdb.
+ virtual bool GetUpdateParam(C3DVector&,unsigned long,float,bool,const CParticleUpdateParameters<unsigned long,unsigned long>&,unsigned long);         // slot 1 0x00B0A6D0
+ virtual CPSCBase* DatabaseClone() const;                                                                                                              // slot 2 0x00B0F970
+ virtual CCharString GetClassTypeName() const;                                                                                                         // slot 3 0x00B0F880
+ virtual EPSCType GetComponentType() const;                                                                                                            // slot 4 0x00B0F8A0
+ virtual EPSCSubType GetComponentSubType() const;                                                                                                      // slot 5 0x00B0F8B0
+ virtual CCharString GetGUIName() const;                                                                                                               // slot 6 0x00B0F8C0
+ virtual void Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,bool&);                                            // slot 9 0x00B0DC20
+ virtual void CollectUpdateParameters(CParticleUpdateParameters<unsigned long,unsigned long>&,const unsigned long&);                                   // slot 10 0x00B0F210
+ virtual void UpdateAddParticle(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,C3DVector,C3DVector,float);             // slot 12 0x00B0CAD0
+ virtual void PreparePrimitives(const float,const CEnginePrimitivePrepareInfo&,CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,CEnginePrimitiveHandle&); // slot 13 0x00B0C910
+ virtual void InterpolateTo(const CPSCBase&,const float);                                                                                              // slot 14 0x00B0A920
+ virtual void ReadBinary(CDataInputStream&);                                                                                                           // slot 15 0x00B0B860
+ virtual void WriteBinary(CDataOutputStream&) const;                                                                                                   // slot 16 0x00B0B5C0
+ virtual void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);                                                                // slot 17 0x00B0D360
+ virtual void DatabaseCopy(const CPSCBase&);                                                                                                           // slot 18 0x00B0B370
+ virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);                                                   // slot 20 0x00B0C7B0
+ virtual bool GetParticleLifeSecs(float&);                                                                                                             // slot 21 0x00B0F8E0
+ virtual long GetParticleCount();                                                                                                                      // slot 26 0x00B0C830
+ virtual long GetDecalCount();                                                                                                                         // slot 27 0x00B0C8A0
+ virtual bool Initialise(CIEngine*,CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,CEnginePrimitiveHandle&);            // slot 28 0x00B0A710
+ virtual ~CPSCUpdateNormal();                                         // 0x00B0CA90, both PDBs (slot 0 is 0x00B0F990)
 #ifdef FABLE_RETAIL_CPSCUPDATENORMAL_ALLOC
- // Opt-in (NF462, ruling r460d; the engine/NParticleEngine_CPSCOrbit.h pattern): the class factory and the members a TU needs to `new`
- // the class. Ego_r.pdb + FableWin.pdb: ??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ (0x00B0C9C0, out of line),
+ // Opt-in (NF462, ruling r460d; the engine/NParticleEngine_CPSCOrbit.h pattern): the constructor and the class factory. Ego_r.pdb + FableWin.pdb: ??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ (0x00B0C9C0, out of line),
  // ?Alloc@CPSCUpdateNormal@NParticleEngine@@SIPAVCPSCBase@2@XZ (0x00AF7E60, public static __fastcall; RegisterPSCs 0x00AF8170 binds it)
- // and the ten overrides of CPSCBase's pure virtuals. Declarations only: the virtuals override CPSCBase slots, no new slot, no layout change.
+ // Declarations only.
  CPSCUpdateNormal();
  static CPSCBase* FABLE_FASTCALL Alloc();
- virtual CPSCBase* DatabaseClone() const;
- virtual CCharString GetClassTypeName() const;
- virtual EPSCType GetComponentType() const;
- virtual EPSCSubType GetComponentSubType() const;
- virtual CCharString GetGUIName() const;
- virtual void InterpolateTo(const CPSCBase&,const float);
- virtual void ReadBinary(CDataInputStream&);
- virtual void WriteBinary(CDataOutputStream&) const;
- virtual void DatabaseCopy(const CPSCBase&);
- virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);
 #endif
 protected:
  float GetCurrentFadeValue()const;

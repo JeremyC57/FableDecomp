@@ -36,6 +36,26 @@ template<class K, class V> CParticleUpdateParamCallback<K,V>::~CParticleUpdatePa
 template<class K, class V> bool CParticleUpdateParamCallback<K,V>::GetUpdateParam(C3DVector&,V,float,bool,const CParticleUpdateParameters<K,V>&,unsigned long) { return false; }
 CPSCBase::~CPSCBase() { }
 void CPSCUpdateNormal::Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,bool&) { }
+// The class's other virtual functions: only their addresses are taken here.
+CPSCUpdateNormal::~CPSCUpdateNormal() { }
+bool CPSCUpdateNormal::GetUpdateParam(C3DVector&,unsigned long,float,bool,const CParticleUpdateParameters<unsigned long, unsigned long>&,unsigned long) { return false; }
+CPSCBase* CPSCUpdateNormal::DatabaseClone() const { return 0; }
+CCharString CPSCUpdateNormal::GetClassTypeName() const { return CCharString(); }
+EPSCType CPSCUpdateNormal::GetComponentType() const { return static_cast<EPSCType>(0); }
+EPSCSubType CPSCUpdateNormal::GetComponentSubType() const { return static_cast<EPSCSubType>(0); }
+CCharString CPSCUpdateNormal::GetGUIName() const { return CCharString(); }
+void CPSCUpdateNormal::UpdateAddParticle(CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,C3DVector,C3DVector,float) { }
+void CPSCUpdateNormal::PreparePrimitives(const float,const CEnginePrimitivePrepareInfo&,CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,CEnginePrimitiveHandle&) { }
+void CPSCUpdateNormal::InterpolateTo(const CPSCBase&,const float) { }
+void CPSCUpdateNormal::ReadBinary(CDataInputStream&) { }
+void CPSCUpdateNormal::WriteBinary(CDataOutputStream&) const { }
+void CPSCUpdateNormal::DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&) { }
+void CPSCUpdateNormal::DatabaseCopy(const CPSCBase&) { }
+void CPSCUpdateNormal::GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float) { }
+bool CPSCUpdateNormal::GetParticleLifeSecs(float&) { return false; }
+long CPSCUpdateNormal::GetParticleCount() { return 0; }
+long CPSCUpdateNormal::GetDecalCount() { return 0; }
+bool CPSCUpdateNormal::Initialise(CIEngine*,CParticleSystem&,const CParticleUpdateParameters<unsigned long, unsigned long>&,CEnginePrimitiveHandle&) { return false; }
 class NormalProbe : public CPSCUpdateNormal {
 public:
  CCharString GetClassTypeName() const { return CCharString(); }

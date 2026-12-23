@@ -1,0 +1,5 @@
+00b15b20.obj ??_7?$CParticleUpdateParamDesc@KK@NParticleEngine@@6B@ retail 0125fee4 slots 1 OK notes 0
+  0 OK 006e1ad0 ??_E?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (30)
+00b15b20.obj ??_7CPSCEmitterGeneric@NParticleEngine@@6B@ retail 012a002c slots 32 OK notes 0
+  0 OK 00b15b20 ??_ECPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

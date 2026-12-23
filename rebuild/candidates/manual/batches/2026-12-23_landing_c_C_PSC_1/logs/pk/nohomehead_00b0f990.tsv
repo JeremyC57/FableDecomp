@@ -1,0 +1,7 @@
+??1?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAE@XZ
+??1?$_List_base@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@XZ
+??1?$list@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@XZ
+??1CPSCBase@NParticleEngine@@UAE@XZ
+?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@2@I@Z

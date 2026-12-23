@@ -1,0 +1,17 @@
+??0C2DVector@@QAE@XZ
+??0C3DVector@@QAE@MMM@Z
+??DC3DVector@@QBE?BV0@M@Z
+??GC3DVector@@QBE?BV0@ABV0@@Z
+??YC3DVector@@QAEABV0@ABV0@@Z
+?Clear@C2DVector@@QAEXXZ
+?GFCos@@YINM@Z
+?GFFloatAbs@@YIMM@Z
+?GFFloatToLongNear@@YIJM@Z
+?GFIsNonZero@@YI_NM@Z
+?GFSin@@YINM@Z
+?GetTranslation@CMatrix3x4@@QBE?AVC3DVector@@XZ
+?PreXRotate@CMatrix3x4@@QAEXM@Z
+?PreYRotate@CMatrix3x4@@QAEXM@Z
+?PreZRotate@CMatrix3x4@@QAEXM@Z
+?SetTranslateOnly@CMatrix3x4@@QAEXABVC3DVector@@@Z
+?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z

@@ -1,0 +1,12 @@
+selection	2	2	same
+size	60	60	same
+value	0	0	same
+bytes	de8b63c7ea0feb9cc9d2222eb3d439cadd406b0a	de8b63c7ea0feb9cc9d2222eb3d439cadd406b0a	same
+relocs	6	6	same
+  reloc	+6	type 6	??_7CPSCUpdateNormal@NParticleEngine@@6B@
+  reloc	+b	type 20	?KillAllDecalEmitters@CPSCUpdateNormal@NParticleEngine@@IAEXXZ
+  reloc	+18	type 20	?clear@?$_List_base@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXXZ
+  reloc	+24	type 20	_free
+  reloc	+2f	type 20	??1CCharString@@QAE@XZ
+  reloc	+38	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+IDENTICAL
