@@ -4257,3 +4257,5 @@ date	account	item	kind	status	note
 2026-12-23	B	00513880,0050df80	naming	claimed	B_BANKTREES_1: the sound theme set is set<signed char>
 2026-12-23	A	007837c0	naming	claimed	back from the class tables of B (not begun there): editor ED1, E1_TYPED_1 (tree 0x00782FE0, unit of 0x00784180)
 2026-12-23	A	00784180,0076c750,00767da0,004ad960	naming	claimed	editor ED1: E1_TYPED_1 and later (0x004AD960 = ~CBulletTimeManager)
+2026-12-23	C	00b0f210,00b0fb40,00b131e0,00b158a0,00b16aa0,00b17030,00b17410,00b1b380	naming	claimed	C_PSC_1: test files only (stubs for the new virtual functions)
+2026-12-23	C	004c2e20	naming	claimed	C_IPRIM_3: home of an inline constructor, expanded in 0x00BD92E0 (MAY asked)
