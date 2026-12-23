@@ -5062,3 +5062,5 @@ date	account	item	kind	status	note
 2026-12-23	C	rebuild/include/engine/CTCDegradableBase.h	naming	claimed	given by A (ED3 has finished): one opt-in for C_TCHOMES_1
 2026-12-23	C	rebuild/include/engine/CParticleContext.h	naming	claimed	C_CLOTHSIM_1: constructor body behind one opt-in, off by default
 2026-12-23	A	005af64e	naming	claimed	editor ED2: second GetSubDef kit, lent by C; back to C (B_CALLERNAMES_9) after the landing
+2026-12-23	C	00472896	naming	claimed	C_STRINGS_4: one pragma line goes, so its copy of 0x006951A0 becomes retail's
+2026-12-23	C	00bbea30	naming	claimed	C_COMP_2: text unchanged, object reached by the header of 0x00BBEAF0

@@ -1,0 +1,2 @@
+Differing copies of the homes of this kit that stay, all "same behaviour" (owner, 2026-12-23: harmless copies may stay). Each copy is in its object at HEAD under this name; the kit does not change that object.
+Shown by the text of each line; where it names no source, by RS4: COVERAGE.tsv (runs against the home, every block of both functions reached) or COPIES_CAUSES.tsv ("same text, other optimisation": home and copy are the same source text under other flags).

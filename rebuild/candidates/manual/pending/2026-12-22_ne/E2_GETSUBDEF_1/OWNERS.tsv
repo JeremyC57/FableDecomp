@@ -1,0 +1,12 @@
+address	leaf
+005da240	??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z
+005f4c8f	?GetExpressionsListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z
+0074e860	?GetRewardItems@CTCContainerRewardHero@@IAEXAAV?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@AAJ@Z
+0074f6a0	??$GetSubDef@VCContainerRewardHeroDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCContainerRewardHeroDef@@@@@Z
+00772490	?IsBarberShop@CTCShop@@QBE_NXZ
+00772510	?IsTattooShop@CTCShop@@QBE_NXZ
+00772590	?IsTitleShop@CTCShop@@QBE_NXZ
+00774c60	?StockDisplay@CTCShop@@QAEXXZ
+00788e53	??$GetSubDef@VCTrapDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrapDef@@@@@Z
+007eefe0	?OnCreate@CTCExpression@@UAEXXZ
+0094d780	?Initialise@CAIStateGroup_TrollBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
