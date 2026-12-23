@@ -49,3 +49,18 @@ What blocks the link: every name INSIDE g_SalCaps (0139c988) and, now that 01224
 - GEN_SDK_3 (the CODA kit): inputs complete except README. It waits for the commit main names (leafeq --eh --data-addend, tool_patches/, ruling (a) of main) because funclet row 0x01215020 follows 0x00C3DCD0.
 - Main's check 1 is done: 0x01224BA0 defines CODA in .bss with 0xA8 bytes; retail 0x0143BB58 + 0xA8 = 0x0143BC00, the next object; the range lies behind the raw data of .data, so all first values are 0 in both.
 - mk6.sh resets rebuild/ of the worktree to HEAD first; the edits stand in the two edits.patch files (checked: together they are the whole diff, 94 files).
+
+## 03:00 UTC
+- GEN_OPEN_1 handed over: 9 rows (0x00C62E20 added, claim granted), two new headers (libpk/PKRASlaveCallback.h, PKRASlaveObject.h), pre-check, tests, object checks (chk6.sh, now with the gate's orphan step 3d) and the ship.sh dry run are clean.
+- New header files: respell_batch does not build with them. mk6.sh moves them aside, the rows that need them go through handown.py, post6.py stages them.
+- Scripts never use git clean: unnew.sh saves the diff and copies to keep/GEN6/unsaved and removes by name.
+- GEN_CODA_1 builds from keep/GEN6/GEN_SDK_3 with main's merged tool patch (GP=...); hold it until main's gate run of the tools is through.
+- Possible follow-up: 0x00C62E10 / 0x00C62F30 / 0x00C62C70 (NE3's claims): real names of PKRASlaveObject's destructor pair, closes ??1PKRASlaveObject.
+
+## 03:05 UTC
+- GEN_OPEN_1 has 21 rows now (19 of the two slave classes and the callback, two name-only neighbours); five claims and the include-row form for 0x00C62F30 / 0x00C62DF0 are granted. Last extension: a further row goes to LEFT.tsv.
+- Inputs complete in GEN_OPEN_1/; build with mk6.sh after the CODA build, then pre6.sh, ship.sh dry. comdat_cmp of both ??_G copies goes to logs/gdtor_copies.txt.
+- GEN_CTR_1, size measured: the 112 libpk list tables (82 concrete) use 180 slot functions whose landed name is no virtual member name (IsEqual 28, IsLess 25, IsKeyEqual 25, IsKeyLess 25, MorphToArray 10, MorphToTree 10, Find 9, Add 10, TransferAllFrom 6, FindByKey 32).
+  A constructor row that emits its table on the shared templates needs them renamed in the same kit (a slot that disagrees is fixed, never recorded). So GEN_CTR_1 is 290 rows plus about 180, and closes no open name: tell main, propose it waits.
+- RULING (main, 03:15): GEN_CTR_1 waits until the exe links. The note above (290 rows, 180 slot functions with stand-in names) is the starting point. Order now: GEN_OPEN_1, CODA kit, LK2's list.
+- CODA kit: 16 unwind rows added to HAND.tsv (01212460 012133c0 0121343b, six of 00c49650, seven of 00c49820; claims granted). 00c3fd20 needs FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR (a differing ??_GCCodaObjectBase copy).

@@ -1,5 +1,62 @@
+diff --git b/rebuild/include/libpk/PKRASlaveCallback.h b/rebuild/include/libpk/PKRASlaveCallback.h
+new file mode 100644
+index 0000000..139a7f6
+--- /dev/null
++++ b/rebuild/include/libpk/PKRASlaveCallback.h
+@@ -0,0 +1,13 @@
++#ifndef FABLE_LIBPK_PKRASLAVECALLBACK_H
++#define FABLE_LIBPK_PKRASLAVECALLBACK_H
++// PKRASlaveCallback (libpk, PKRASlaveObject.cpp): the read callback of the RA slave objects, 4 bytes, no data members.
++//   Class table 0x012B93DC, one slot (no type descriptor); the constructor 0x00C62F50 stores it.
++//   Its slot has the form of the landed interface IUserCallback (0x00C32060, table 0x012B32CC). The exe shows no base class: the constructor
++//   stores one table only. Names: libpk has no PDB; class and object are descriptive, ReplyToUser is the slot's name in IUserCallback.
++class PKRASlaveCallback {
++public:
++    virtual void ReplyToUser(bool success, void* message);   // slot 0, 0x00C62E60: `message` is the slave object the read was started for
++};
++extern PKRASlaveCallback g_RASlaveCallback;                  // 0x0139CA38, defined by the row 0x00C62E60
++
++#endif
+diff --git b/rebuild/include/libpk/PKRASlaveObject.h b/rebuild/include/libpk/PKRASlaveObject.h
+new file mode 100644
+index 0000000..5ef83be
+--- /dev/null
++++ b/rebuild/include/libpk/PKRASlaveObject.h
+@@ -0,0 +1,32 @@
++#ifndef FABLE_LIBPK_PKRASLAVEOBJECT_H
++#define FABLE_LIBPK_PKRASLAVEOBJECT_H
++// The two kinds of pending read of libpk's RA master object. When a read ends, the callback PKRASlaveCallback calls OnComplete, which
++//   reports to the owner and deletes the slave.
++//   PKRASlaveObject, 8 bytes: class table 0x012B93D4, two slots (no type descriptor); the constructor 0x00C62E20 and the destructor
++//   0x00C62E10 store it. The next word, 0x012B93DC, is the table of PKRASlaveCallback.
++//   PKRASlaveObject_Local, 0x1C bytes: class table 0x012B938C, two slots, then text. It reads into a buffer of its own and copies the part
++//   that was asked for to its destination.
++//   Names: libpk has no PDB; the classes are named after their file strings ".\PKRASlaveObject.cpp" (0x00C62E60) and
++//   ".\PKRASlaveObject_Local.cpp" (0x00C62C70), the members are descriptive.
++class PKRACMasterObject;                                     // ".\PKRACMasterObject.cpp"
++class PKRASlaveObject {
++public:
++    PKRASlaveObject(void* owner);                            // 0x00C62E20
++    virtual ~PKRASlaveObject();                              // 0x00C62E10; slot 0 is the deleting destructor 0x00C62F30
++    virtual void OnComplete(bool success, long flags);       // slot 1, 0x00C62E40
++    PKRACMasterObject* m_pOwner;                             // +0x04
++};
++class PKRASlaveObject_Local : public PKRASlaveObject {
++public:
++    PKRASlaveObject_Local(void* owner, unsigned long count, unsigned long size, unsigned long offset, void* dest);   // 0x00C62C70
++    virtual ~PKRASlaveObject_Local();                        // 0x00C62BB0; slot 0 is the deleting destructor 0x00C62DF0
++    virtual void OnComplete(bool success, long flags);       // slot 1, 0x00C62C30
++    void* GetBuffer();                                       // 0x00C62C20
++    unsigned long  m_count;                                  // +0x08 bytes to read, the size of the buffer
++    unsigned long  m_size;                                   // +0x0C bytes to copy
++    unsigned long  m_offset;                                 // +0x10 first of them in the buffer
++    unsigned char* m_pBuffer;                                // +0x14
++    void*          m_pDest;                                  // +0x18
++};
++
++#endif
 diff --git a/rebuild/src/compiled/00/9d/CRenderManager2D_DrawBufferedPolys_009d9c80.cpp b/rebuild/src/compiled/00/9d/CRenderManager2D_DrawBufferedPolys_009d9c80.cpp
-index 0c775de7b9..299071994c 100644
+index 0c775de..2990719 100644
 --- a/rebuild/src/compiled/00/9d/CRenderManager2D_DrawBufferedPolys_009d9c80.cpp
 +++ b/rebuild/src/compiled/00/9d/CRenderManager2D_DrawBufferedPolys_009d9c80.cpp
 @@ -26,6 +26,11 @@
@@ -39,24 +96,23 @@ index 0c775de7b9..299071994c 100644
  int __cdecl CompareTriangleAverageDepth(const void* left, const void* right);    // 0x009D8CB0
  
 diff --git a/rebuild/src/compiled/00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0.cpp b/rebuild/src/compiled/00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0.cpp
-index 5e22205f46..dcdea117eb 100644
+index 5e22205..00c7e8d 100644
 --- a/rebuild/src/compiled/00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0.cpp
 +++ b/rebuild/src/compiled/00/c4/CMasterObject00c4c8b0_LoadSlave_00c4cab0.cpp
-@@ -25,8 +25,11 @@ struct CDebugBreak {                   // empty temporary (a debug-break helper)
+@@ -25,18 +25,13 @@ struct CDebugBreak {                   // empty temporary (a debug-break helper)
  };
  
  struct CMasterObject_00c4c8b0;
 -struct CSlaveClass_00c4c8b0 { void* m_vtable; };   // the global slave class object at 0x0139CA38
 -extern CSlaveClass_00c4c8b0 g_slaveClass_0139ca38;
-+class PKRASlaveCallback {                  // vtable 0x012B93DC: the reader's completion callback, an IUserCallback (0x00C62E60)
-+public:
-+    virtual void ReplyToUser(bool success, void* message);
-+};
-+extern PKRASlaveCallback g_RASlaveCallback;   // 0x0139CA38 (PKRASlaveObject.cpp, defined by the row 0x00C62E60)
++#include "libpk/PKRASlaveCallback.h"   // the reader's completion callback; g_RASlaveCallback 0x0139CA38
  
- struct PKRASlaveObject {             // the 8-byte slave object
-     virtual void Destroy(int flags);       // deleting destructor
-@@ -36,7 +39,7 @@ struct PKRASlaveObject {             // the 8-byte slave object
+-struct PKRASlaveObject {             // the 8-byte slave object
+-    virtual void Destroy(int flags);       // deleting destructor
+-    void* m_pOwner;                        // +0x04
+-    PKRASlaveObject(void* owner);    // 0x00C62E20
+-};
++#include "libpk/PKRASlaveObject.h"     // the 8-byte slave object
  
  struct IScriptReader_00c4c8b0 {            // the reader interface: count at +8, load at +4
      virtual void v00();
@@ -65,56 +121,319 @@ index 5e22205f46..dcdea117eb 100644
      virtual unsigned long GetCount();
  };
  
-@@ -71,7 +74,7 @@ void CMasterObject_00c4c8b0::LoadSlave(IScriptReader_00c4c8b0* reader, void* a,
+@@ -71,9 +66,8 @@ void CMasterObject_00c4c8b0::LoadSlave(IScriptReader_00c4c8b0* reader, void* a,
          }
          CDebugBreak();
      }
 -    if (!reader->Load(a, stride, reader->GetCount() * stride, d, slave, &g_slaveClass_0139ca38)) {
+-        if (slave)
+-            slave->Destroy(1);
 +    if (!reader->Load(a, stride, reader->GetCount() * stride, d, slave, &g_RASlaveCallback)) {
-         if (slave)
-             slave->Destroy(1);
++        delete slave;
          Reset();
+     } else {
+         Commit();
 diff --git a/rebuild/src/compiled/00/c4/PKRACMasterObject_CMasterObjectLoadScriptInfo00c4c8b0_00c4c8b0.cpp b/rebuild/src/compiled/00/c4/PKRACMasterObject_CMasterObjectLoadScriptInfo00c4c8b0_00c4c8b0.cpp
-index 70dc3b8179..d2f99f1354 100644
+index 70dc3b8..eee44e0 100644
 --- a/rebuild/src/compiled/00/c4/PKRACMasterObject_CMasterObjectLoadScriptInfo00c4c8b0_00c4c8b0.cpp
 +++ b/rebuild/src/compiled/00/c4/PKRACMasterObject_CMasterObjectLoadScriptInfo00c4c8b0_00c4c8b0.cpp
-@@ -20,8 +20,11 @@ struct CDebugBreak {                   // empty temporary (a debug-break helper)
+@@ -20,19 +20,13 @@ struct CDebugBreak {                   // empty temporary (a debug-break helper)
  };
  
  struct CMasterObject_00c4c8b0;
 -struct CSlaveClass_00c4c8b0 { void* m_vtable; };   // the global slave class object at 0x0139CA38
 -extern CSlaveClass_00c4c8b0 g_slaveClass_0139ca38;
-+class PKRASlaveCallback {                  // vtable 0x012B93DC: the reader's completion callback, an IUserCallback (0x00C62E60)
-+public:
-+    virtual void ReplyToUser(bool success, void* message);
-+};
-+extern PKRASlaveCallback g_RASlaveCallback;   // 0x0139CA38 (PKRASlaveObject.cpp, defined by the row 0x00C62E60)
++#include "libpk/PKRASlaveCallback.h"   // the reader's completion callback; g_RASlaveCallback 0x0139CA38
  
- struct CSBAgents_00c4c8b0 {                // the script-slave buffer, 0x1c bytes
-     virtual void Destroy(int flags);       // deleting destructor
-@@ -32,7 +35,7 @@ struct CSBAgents_00c4c8b0 {                // the script-slave buffer, 0x1c byte
+-struct CSBAgents_00c4c8b0 {                // the script-slave buffer, 0x1c bytes
+-    virtual void Destroy(int flags);       // deleting destructor
+-    unsigned char _body[0x18];
+-    CSBAgents_00c4c8b0(CMasterObject_00c4c8b0* owner, unsigned long count, void* a, void* b, void* c);   // 0x00C62C70
+-    void* GetBuffer();                     // 0x00C62C20
+-};
++#include "libpk/PKRASlaveObject.h"     // the slave object with a buffer, 0x1c bytes
  
  struct IScriptReader_00c4c8b0 {            // the reader interface: count at +8, load at +4
      virtual void v00();
 -    virtual bool Load(void* a, unsigned long stride, void* end, void* buffer, CSBAgents_00c4c8b0* agents, CSlaveClass_00c4c8b0* slaveClass);
-+    virtual bool Load(void* a, unsigned long stride, void* end, void* buffer, CSBAgents_00c4c8b0* agents, PKRASlaveCallback* callback);
++    virtual bool Load(void* a, unsigned long stride, void* end, void* buffer, PKRASlaveObject_Local* slave, PKRASlaveCallback* callback);
      virtual unsigned long GetCount();
  };
  
-@@ -68,7 +71,7 @@ void CMasterObject_00c4c8b0::LoadScriptInfo(IScriptReader_00c4c8b0* reader, void
+@@ -58,8 +52,8 @@ void CMasterObject_00c4c8b0::LoadScriptInfo(IScriptReader_00c4c8b0* reader, void
+         CDebugBreak();
+     }
+     unsigned long count = reader->GetCount();
+-    CSBAgents_00c4c8b0* agents = new CSBAgents_00c4c8b0(this, count * stride, (void*)d, b, c);
+-    if (!agents) {
++    PKRASlaveObject_Local* slave = new PKRASlaveObject_Local(this, count * stride, d, (unsigned long)b, c);
++    if (!slave) {
+         {
+             CString line;
+             line << ".\\PKRACMasterObject.cpp" << "(" << 105L << ") : " << "EMEM" << "\n";
+@@ -68,9 +62,8 @@ void CMasterObject_00c4c8b0::LoadScriptInfo(IScriptReader_00c4c8b0* reader, void
          }
          CDebugBreak();
      }
 -    if (!reader->Load(a, stride, b + d, agents->GetBuffer(), agents, &g_slaveClass_0139ca38)) {
-+    if (!reader->Load(a, stride, b + d, agents->GetBuffer(), agents, &g_RASlaveCallback)) {
-         if (agents)
-             agents->Destroy(1);
+-        if (agents)
+-            agents->Destroy(1);
++    if (!reader->Load(a, stride, b + d, slave->GetBuffer(), slave, &g_RASlaveCallback)) {
++        delete slave;
          Reset();
+     } else {
+         Commit();
+diff --git a/rebuild/src/compiled/00/c6/CBase_CBase_00c62e10.cpp b/rebuild/src/compiled/00/c6/CBase_CBase_00c62e10.cpp
+index 0193c2d..9a90051 100644
+--- a/rebuild/src/compiled/00/c6/CBase_CBase_00c62e10.cpp
++++ b/rebuild/src/compiled/00/c6/CBase_CBase_00c62e10.cpp
+@@ -1,9 +1,9 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKRASlaveObject::~PKRASlaveObject() -- nothing to release: the store of the class table 0x012B93D4 is all that is left
++// Leaf: ??1PKRASlaveObject@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C62E10, 7 bytes. Called by the deleting destructor 0x00C62F30 and by the derived destructor 0x00C62BB0.
++// Name: libpk has no PDB; class and members are descriptive (libpk/PKRASlaveObject.h, after the file string ".\PKRASlaveObject.cpp").
++#include "libpk/PKRASlaveObject.h"
++
++PKRASlaveObject::~PKRASlaveObject()
++{
++}
+diff --git a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62df0.cpp b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62df0.cpp
+index 925cdd2..ba7ccf0 100644
+--- a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62df0.cpp
++++ b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62df0.cpp
+@@ -1,15 +1,7 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c62bb0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c62bb0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// PKRASlaveObject_Local::`scalar deleting destructor'(unsigned int flags) -- run ~PKRASlaveObject_Local 0x00C62BB0, free the object when bit 0 of the flags is set, return this
++// Leaf: ??_GPKRASlaveObject_Local@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C62DF0, 30 bytes, `ret 4`: slot 0 of the class table 0x012B938C.
++// Name: libpk has no PDB; class and members are descriptive (libpk/PKRASlaveObject.h, after the file string ".\PKRASlaveObject_Local.cpp").
++// Option S thin row: VC7.1 emits the class table, and with it this function, in the unit of the constructor 0x00C62C70; no code of its own here.
++#include "../src/compiled/00/c6/CSBAgents_CSBAgents00c62c70ctor_00c62c70.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62f30.cpp b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62f30.cpp
+index 0d5c646..cbc9bab 100644
+--- a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62f30.cpp
++++ b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c62f30.cpp
+@@ -1,9 +1,6 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor_00c62e10(); void* VecDel(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::VecDel(unsigned flags) {
+-    this->Dtor_00c62e10();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKRASlaveObject::`scalar deleting destructor'(unsigned int flags) -- run ~PKRASlaveObject 0x00C62E10, free the object when bit 0 of the flags is set, return this
++// Leaf: ??_GPKRASlaveObject@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C62F30, 30 bytes, `ret 4`: slot 0 of the class table 0x012B93D4.
++// Name: libpk has no PDB; class and members are descriptive (libpk/PKRASlaveObject.h, after the file string ".\PKRASlaveObject.cpp").
++// Option S thin row: VC7.1 emits the class table, and with it this function, in the unit of the constructor 0x00C62E20; no code of its own here.
++#include "../src/compiled/00/c6/PKRASlaveObject_PKRASlaveObject_00c62e20.cpp"
+diff --git a/rebuild/src/compiled/00/c6/CSBAgents_CSBAgents00c62c70ctor_00c62c70.cpp b/rebuild/src/compiled/00/c6/CSBAgents_CSBAgents00c62c70ctor_00c62c70.cpp
+index 57f59ee..fc5cd90 100644
+--- a/rebuild/src/compiled/00/c6/CSBAgents_CSBAgents00c62c70ctor_00c62c70.cpp
++++ b/rebuild/src/compiled/00/c6/CSBAgents_CSBAgents00c62c70ctor_00c62c70.cpp
+@@ -1,8 +1,10 @@
+-// CSBAgents_00c62c70::CSBAgents(owner, count, a, b, c) -- EH-framed constructor of a local slave-object buffer (vtable 0x012B938C over the base built from the owner @ 0x00C62E20, whose inline empty destructor stores 0x012B93D4 (0x00C62E10 on unwind; state 0)): the count at +8, the two qualifiers at +0xc / +0x10, the buffer pointer at +0x14 cleared and the fifth argument at +0x18; a zero count raises "Expecting to be reading some data!" (PKRASlaveObject_Local.cpp line 15) and a failed `operator new` of the count bytes "EMEM" (line 17), each an MFC-style string in a nested block handed to the log sink at 0x0143BB2C then the empty trace temporary @ 0x00C16750, both homed in the dead owner-argument slot (states 1 and 2)
++// PKRASlaveObject_Local::PKRASlaveObject_Local(owner, count, size, offset, dest) -- EH-framed constructor of a slave object with a buffer (class table 0x012B938C over the base built from the owner @ 0x00C62E20; the base destructor 0x00C62E10 runs on unwind, state 0): the count at +8, size and offset at +0xc / +0x10, the buffer pointer at +0x14 cleared and the fifth argument at +0x18; a zero count raises "Expecting to be reading some data!" (PKRASlaveObject_Local.cpp line 15) and a failed `operator new` of the count bytes "EMEM" (line 17), each an MFC-style string in a nested block handed to the log sink at 0x0143BB2C then the empty trace temporary @ 0x00C16750, both homed in the dead owner-argument slot (states 1 and 2)
+ // Vendor naming wave V1 (one address, one name): 0x00C62E20 ??0PKRASlaveObject@@QAE@PAX@Z (was ??0CSlaveObject_00c62c70@@QAE@PAX@Z)
++// Leaf: ??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z
++// Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C62C70, oracle length 378 bytes. Built under /EHsc.
+ // Retail bytes:  ... push ecx ; mov eax,[esp+14h] ; push ebx ; push esi ; push edi ; mov esi,ecx ; push eax ; mov [esp+10h],esi ; call CSlaveObject::CSlaveObject ; mov edi,[esp+24h] ; mov ecx,[esp+28h] ; mov edx,[esp+2Ch] ; mov eax,[esp+30h] ; xor ebx,ebx ; cmp edi,ebx ; mov [esp+18h],ebx ; mov dword ptr [esi],12B938Ch ; mov [esi+8],edi ; mov [esi+0Ch],ecx ; mov [esi+10h],edx ; mov [esi+14h],ebx ; mov [esi+18h],eax ; ja alloc ; mov ecx,[g_pchNil] ; mov [esp+20h],ecx ; mov edx,offset ".\PKRASlaveObject_Local.cpp" ; lea ecx,[esp+20h] ; mov byte ptr [esp+18h],1 ; call Append ; ... mov edx,0Fh ; ... call AppendNumber ; ... call Append ("Expecting to be reading some data!") ; ... call Append ("\n") ; mov eax,[g_pfnLogSink] ; cmp eax,ebx ; je skip ; mov ecx,[esp+20h] ; call eax ; skip: lea ecx,[esp+20h] ; mov [esp+18h],bl ; call ~CString ; lea ecx,[esp+20h] ; call CTrace::CTrace ; alloc: push edi ; call operator new ; add esp,4 ; cmp eax,ebx ; mov [esi+14h],eax ; jne done ; (the same warning with 11h and "EMEM", state 2) ; done: ... mov eax,esi ; ... ret 14h
+-// The classes are named by address.
++// Name: libpk has no PDB; class and members are descriptive (libpk/PKRASlaveObject.h, after the file string ".\PKRASlaveObject_Local.cpp").
+ void* __cdecl operator new(unsigned int size);
+ extern char* _afxPchNil;            // 0x0139C900
+ typedef void (__fastcall* PFNLOGSINK_00c62c70)(const char* text);
+@@ -19,24 +21,10 @@ struct CDebugBreak {                   // empty temporary (a debug-break helper)
+     CDebugBreak();                         // 0x00C16750
+ };
+ 
+-struct PKRASlaveObject {             // vtable 0x012B93D4: the base, 8 bytes
+-    virtual ~PKRASlaveObject() { }
+-    void* m_pOwner;                        // +4
+-    PKRASlaveObject(void* owner);    // 0x00C62E20
+-};
+-
+-struct CSBAgents_00c62c70 : PKRASlaveObject {
+-    unsigned long m_count;                 // +8
+-    void* m_c;
+-    void* m_10;
+-    unsigned char* m_pBuffer;              // +0x14
+-    void* m_18;
+-    CSBAgents_00c62c70(void* owner, unsigned long count, void* a, void* b, void* c);
+-    virtual ~CSBAgents_00c62c70();
+-};
++#include "libpk/PKRASlaveObject.h"
+ 
+-CSBAgents_00c62c70::CSBAgents_00c62c70(void* owner, unsigned long count, void* a, void* b, void* c)
+-    : PKRASlaveObject(owner), m_count(count), m_c(a), m_10(b), m_pBuffer(0), m_18(c)
++PKRASlaveObject_Local::PKRASlaveObject_Local(void* owner, unsigned long count, unsigned long size, unsigned long offset, void* dest)
++    : PKRASlaveObject(owner), m_count(count), m_size(size), m_offset(offset), m_pBuffer(0), m_pDest(dest)
+ {
+     if (!(count > 0)) {
+         {
+diff --git a/rebuild/src/compiled/00/c6/CVtable012b938c_OnComplete_00c62c30.cpp b/rebuild/src/compiled/00/c6/CVtable012b938c_OnComplete_00c62c30.cpp
+index 4526c6c..3aaec86 100644
+--- a/rebuild/src/compiled/00/c6/CVtable012b938c_OnComplete_00c62c30.cpp
++++ b/rebuild/src/compiled/00/c6/CVtable012b938c_OnComplete_00c62c30.cpp
+@@ -1,12 +1,11 @@
+-// CVtable_012b938c::OnComplete(bool success, long flags) -- vtable slot 1 of the libpk buffered RA slave: on success copy the received bytes (+0x0C bytes from the buffer +0x14 at offset +0x10) to the caller's destination (+0x18), then report to the master object and delete this slave
+-// Leaf: ?OnComplete@CVtable_012b938c@@UAEX_NJ@Z
++// PKRASlaveObject_Local::OnComplete(bool success, long flags) -- vtable slot 1 of the libpk buffered RA slave: on success copy the received bytes (+0x0C bytes from the buffer +0x14 at offset +0x10) to the caller's destination (+0x18), then report to the master object and delete this slave
++// Leaf: ?OnComplete@PKRASlaveObject_Local@@UAEX_NJ@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C62C30, 64 bytes (+ int3 padding), thiscall `ret 8`; slot 1 of the vtable
+-//   0x012B938C (word at 0x012B9390). The class: ctor 0x00C62C70 (the PKRASlaveObject base 0x00C62E20, count +8, size +0xC,
+-//   offset +0x10, buffer +0x14, destination +0x18) and dtor 0x00C62BB0, landed under the propagated labels
+-//   "CSBAgents_00c62c70" / "CTCInventoryItem_00c62bb0"; named by its vtable here.
++//   0x012B938C (word at 0x012B9390). The class: constructor 0x00C62C70, destructor 0x00C62BB0, buffer access 0x00C62C20.
+ // Callees: the inline memcpy intrinsic (`rep movsd` + `rep movsb`), 0x00C4C7A0 on the owner (PKRACMasterObject::
+ //   ReceiveObject, descriptive), the virtual deleting destructor = `delete this`.
+-// Name: descriptive (libpk, no PDB/RTTI); the slot overrides PKRASlaveObject::OnComplete 0x00C62E40 (this chunk).
++// Name: libpk has no PDB; class and members are descriptive (libpk/PKRASlaveObject.h, after the file string ".\PKRASlaveObject_Local.cpp").
++//   The slot overrides PKRASlaveObject::OnComplete 0x00C62E40.
+ // Shape: `this` in ebx; the byte flag tested once, the whole word passed on.
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+@@ -14,24 +13,9 @@ class PKRACMasterObject {                           // the RA master the slave r
+ public:
+     void ReceiveObject(bool success);               // 0x00C4C7A0 (thiscall `ret 4`; catalog "RACMasterObject_ReceiveObject")
+ };
+-class PKRASlaveObject {                             // vtable 0x012B93D4 (ctor 0x00C62E20, PassToSlave 0x00C62E60 landed)
+-public:
+-    PKRASlaveObject(void* owner);
+-    virtual ~PKRASlaveObject();                     // slot 0 (deleting wrapper 0x00C62F30)
+-    virtual void OnComplete(bool success, long flags);   // slot 1 (0x00C62E40)
+-    PKRACMasterObject* m_pOwner;                    // +0x04
+-};
+-class CVtable_012b938c : public PKRASlaveObject {  // vtable 0x012B938C
+-public:
+-    virtual void OnComplete(bool success, long flags);   // slot 1 (0x00C62C30)
+-    unsigned long  m_count;                         // +0x08
+-    unsigned long  m_size;                          // +0x0c bytes to copy
+-    unsigned long  m_offset;                        // +0x10
+-    unsigned char* m_pBuffer;                       // +0x14
+-    void*          m_pDest;                         // +0x18
+-};
++#include "libpk/PKRASlaveObject.h"
+ 
+-void CVtable_012b938c::OnComplete(bool success, long flags)
++void PKRASlaveObject_Local::OnComplete(bool success, long flags)
+ {
+     if (success)
+         memcpy(m_pDest, m_pBuffer + m_offset, m_size);
+diff --git a/rebuild/src/compiled/00/c6/DrawGetEnvironment_DrawGetEnvironment_00c62c20.cpp b/rebuild/src/compiled/00/c6/DrawGetEnvironment_DrawGetEnvironment_00c62c20.cpp
+index 9c38f6c..4349bcc 100644
+--- a/rebuild/src/compiled/00/c6/DrawGetEnvironment_DrawGetEnvironment_00c62c20.cpp
++++ b/rebuild/src/compiled/00/c6/DrawGetEnvironment_DrawGetEnvironment_00c62c20.cpp
+@@ -1,3 +1,10 @@
+-struct C_00c62c20 { char pad[0x14]; unsigned long f; unsigned long M(); };
+-// Leaf: ?M@C_00c62c20@@QAEKXZ
+-unsigned long C_00c62c20::M(){ return this->f; }
+\ No newline at end of file
++// PKRASlaveObject_Local::GetBuffer() -- the buffer the reader fills (+0x14)
++// Leaf: ?GetBuffer@PKRASlaveObject_Local@@QAEPAXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C62C20, 4 bytes. Its caller 0x00C4C8B0 hands the result to the reader's Load.
++// Name: libpk has no PDB; class and members are descriptive (libpk/PKRASlaveObject.h, after the file string ".\PKRASlaveObject_Local.cpp").
++#include "libpk/PKRASlaveObject.h"
++
++void* PKRASlaveObject_Local::GetBuffer()
++{
++    return m_pBuffer;
++}
+diff --git a/rebuild/src/compiled/00/c6/PKRASlaveObject_OnComplete_00c62e40.cpp b/rebuild/src/compiled/00/c6/PKRASlaveObject_OnComplete_00c62e40.cpp
+index 64041d9..e3a08c1 100644
+--- a/rebuild/src/compiled/00/c6/PKRASlaveObject_OnComplete_00c62e40.cpp
++++ b/rebuild/src/compiled/00/c6/PKRASlaveObject_OnComplete_00c62e40.cpp
+@@ -4,21 +4,14 @@
+ //   slot 1 of the vtable 0x012B93D4 (word at 0x012B93D8).
+ // Callees: 0x00C4C7A0 on the owner at +4 (thiscall `ret 4`; catalog "_global::RACMasterObject_ReceiveObject", descriptive
+ //   PKRACMasterObject::ReceiveObject), then the virtual deleting destructor (slot 0, argument 1) = `delete this`.
+-// Name: the landed PKRASlaveObject rows (0x00C62E20, 0x00C62E60) declare slot 1 as OnComplete; the first parameter is a
+-//   bool here because the derived override 0x00C62C30 tests it as a byte (`test al,al`) and both pass the whole word on
+-//   (the landed PassToSlave declares it `void* data`). Descriptive (libpk, no PDB).
++// Name: descriptive (libpk, no PDB). The first parameter is a bool because the derived override 0x00C62C30 tests it as a byte
++//   (`test al,al`); both pass the whole word on.
+ // Shape: `delete this` through a virtual destructor is `mov edx,[esi] ; push 1 ; mov ecx,esi ; call [edx]`.
+ class PKRACMasterObject {                           // the RA master the slave reports to (".\PKRACMasterObject.cpp")
+ public:
+     void ReceiveObject(bool success);               // 0x00C4C7A0 (thiscall `ret 4`; catalog "RACMasterObject_ReceiveObject")
+ };
+-class PKRASlaveObject {                             // vtable 0x012B93D4 (ctor 0x00C62E20, PassToSlave 0x00C62E60 landed)
+-public:
+-    PKRASlaveObject(void* owner);
+-    virtual ~PKRASlaveObject();                     // slot 0 (deleting wrapper 0x00C62F30)
+-    virtual void OnComplete(bool success, long flags);   // slot 1 (0x00C62E40)
+-    PKRACMasterObject* m_pOwner;                    // +0x04
+-};
++#include "libpk/PKRASlaveObject.h"
+ 
+ void PKRASlaveObject::OnComplete(bool success, long flags)
+ {
+diff --git a/rebuild/src/compiled/00/c6/PKRASlaveObject_PKRASlaveObject_00c62e20.cpp b/rebuild/src/compiled/00/c6/PKRASlaveObject_PKRASlaveObject_00c62e20.cpp
+index 7d9a17b..b7f5414 100644
+--- a/rebuild/src/compiled/00/c6/PKRASlaveObject_PKRASlaveObject_00c62e20.cpp
++++ b/rebuild/src/compiled/00/c6/PKRASlaveObject_PKRASlaveObject_00c62e20.cpp
+@@ -3,21 +3,14 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C62E20, 18 bytes, thiscall `ret 4`: `mov eax,ecx ; mov ecx,[esp+4] ;
+ //   mov dword ptr [eax],offset vtable ; mov [eax+4],ecx ; ret 4`.
+ // Identity (sweep1, 2026-10-25; FINDINGS chunk 442 "CVtable_012b93d4 0xC62E20 = PKRASlaveObject ctor"): 0x012B93D4 is the
+-//   vtable of agent442's landed PKRASlaveObject::PassToSlave 0x00C62E60 (slot 2; the class is named by the file string
+-//   ".\PKRASlaveObject.cpp" of its error report): slot 0 the deleting destructor 0x00C62F30, slot 1 0x00C62E40 (hands the
+-//   data to the +0x04 owner through 0x00C4C7A0, then deletes this). Callers 0x00C4CB81 and 0x00C62C94 (bound there as
++//   table of the class in ".\PKRASlaveObject.cpp": slot 0 the deleting destructor 0x00C62F30, slot 1 0x00C62E40 (hands the
++//   result to the +0x04 owner through 0x00C4C7A0, then deletes this). It ends there: the next word, 0x012B93DC, is the table of
++//   PKRASlaveCallback (libpk/PKRASlaveCallback.h), which the constructor 0x00C62F50 stores. Callers 0x00C4CB81 and 0x00C62C94 (bound there as
+ //   ??0CSlaveObject_00c62c70@@QAE@PAX@Z). The landed CVtable_012b93d4 name is a placeholder; member names descriptive.
+ // Shape: no base constructor call (a root class); the argument is stored after the vtable.
+-class PKRASlaveObject {                             // vtable 0x012B93D4
+-public:
+-    PKRASlaveObject(void* owner);
+-    virtual ~PKRASlaveObject();                                  // slot 0 (deleting wrapper 0x00C62F30)
+-    virtual void OnComplete(void* data, long flags);             // slot 1 (0x00C62E40)
+-    virtual void PassToSlave(void* data, PKRASlaveObject* slave);   // slot 2 (0x00C62E60)
+-    void* m_pOwner;                                 // +0x04
+-};
++#include "libpk/PKRASlaveObject.h"
+ 
+ PKRASlaveObject::PKRASlaveObject(void* owner)
+-    : m_pOwner(owner)
++    : m_pOwner((PKRACMasterObject*)owner)
+ {
+ }
 diff --git a/rebuild/src/compiled/00/c6/PKRASlaveObject_PassToSlave_00c62e60.cpp b/rebuild/src/compiled/00/c6/PKRASlaveObject_PassToSlave_00c62e60.cpp
-index e5913d1d77..b2593aba55 100644
+index e5913d1..3d3082d 100644
 --- a/rebuild/src/compiled/00/c6/PKRASlaveObject_PassToSlave_00c62e60.cpp
 +++ b/rebuild/src/compiled/00/c6/PKRASlaveObject_PassToSlave_00c62e60.cpp
-@@ -1,14 +1,17 @@
+@@ -1,14 +1,20 @@
 -// PKRASlaveObject::PassToSlave(void* data, PKRASlaveObject* slave) -- hand the data to another slave object's completion slot, reporting a null slave
 -// Leaf: ?PassToSlave@PKRASlaveObject@@
 +// PKRASlaveCallback::ReplyToUser(bool success, void* message) -- the read callback of the libpk RA slave objects: `message` is the slave the read was started for; hand it the result, reporting a null slave
@@ -137,26 +456,26 @@ index e5913d1d77..b2593aba55 100644
  // Shape: chunk 436's PK_REPORT_ERROR macro (stream in the push-ecx slot, the CDebugBreak temporary homed in the dead
 -//   `slave` argument slot); execution continues into the virtual call after the report.
 +//   `message` argument slot); execution continues into the virtual call after the report.
++#include "libpk/PKRASlaveCallback.h"
++#include "libpk/PKRASlaveObject.h"
++
  class CString { public:                        // 4 bytes: the message text (the library CString over the shared nil buffer)
      char* m_pBuffer;
      CString(char* buffer) : m_pBuffer(buffer) { }
-@@ -39,14 +42,20 @@ extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
- class PKRASlaveObject {                     // vtable 0x012B93D4
- public:
-     virtual ~PKRASlaveObject();                                  // slot 0 (deleting wrapper 0x00C62F30)
+@@ -36,17 +42,12 @@ extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
+         CDebugBreak();                                                                      \
+     }
+ 
+-class PKRASlaveObject {                     // vtable 0x012B93D4
+-public:
+-    virtual ~PKRASlaveObject();                                  // slot 0 (deleting wrapper 0x00C62F30)
 -    virtual void OnComplete(void* data, long flags);             // slot 1 (0x00C62E40)
 -    virtual void PassToSlave(void* data, PKRASlaveObject* slave);   // slot 2
-+    virtual void OnComplete(bool success, long flags);           // slot 1 (0x00C62E40)
-     void* m_pOwner;                         // +0x04
- };
+-    void* m_pOwner;                         // +0x04
+-};
++PKRASlaveCallback g_RASlaveCallback;        // 0x0139CA38
  
 -void PKRASlaveObject::PassToSlave(void* data, PKRASlaveObject* slave)
-+class PKRASlaveCallback {                   // vtable 0x012B93DC, an IUserCallback
-+public:
-+    virtual void ReplyToUser(bool success, void* message);       // slot 0
-+};
-+PKRASlaveCallback g_RASlaveCallback;        // 0x0139CA38
-+
 +void PKRASlaveCallback::ReplyToUser(bool success, void* message)
  {
 +    PKRASlaveObject* slave = (PKRASlaveObject*)message;
@@ -167,8 +486,88 @@ index e5913d1d77..b2593aba55 100644
 \ No newline at end of file
 +    slave->OnComplete(success, 0);
 +}
+diff --git a/rebuild/src/compiled/00/c6/unattributed_CTCInventoryItem00c62bb0_00c62bb0.cpp b/rebuild/src/compiled/00/c6/unattributed_CTCInventoryItem00c62bb0_00c62bb0.cpp
+index 66942df..9c913da 100644
+--- a/rebuild/src/compiled/00/c6/unattributed_CTCInventoryItem00c62bb0_00c62bb0.cpp
++++ b/rebuild/src/compiled/00/c6/unattributed_CTCInventoryItem00c62bb0_00c62bb0.cpp
+@@ -1,23 +1,17 @@
+-// CTCInventoryItem_00c62bb0::~CTCInventoryItem_00c62bb0() -- EH-framed destructor: own vtable (0x012B938C), the block at +0x14 freed through operator delete and cleared when present, then the out-of-line base destructor (@ 0x00C62E10)
++// PKRASlaveObject_Local::~PKRASlaveObject_Local() -- EH-framed destructor: own vtable (0x012B938C), the block at +0x14 freed through operator delete and cleared when present, then the out-of-line base destructor (@ 0x00C62E10)
++// Leaf: ??1PKRASlaveObject_Local@@UAE@XZ
++// Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C62BB0, oracle length 97 bytes. Built under /EHsc.
+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset vtable ; mov eax,[esi+14h] ; test eax,eax ; mov dword ptr [esp+10h],0 ; je skip ; push eax ; call operator delete ; add esp,4 ; mov dword ptr [esi+14h],0 ; skip: mov ecx,esi ; mov dword ptr [esp+10h],-1 ; call ~CBase ; mov ecx,[esp+8] ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+ // EH state 0 covers the body (the base is alive, its destructor is out of line). The manifest
+-// label (`OnDie`) is propagated garbage; the class is named by address.
+-struct CInventoryItemBase_00c62bb0 {
+-    virtual void v00();
+-    ~CInventoryItemBase_00c62bb0();        // 0x00C62E10
+-};
++// label (`OnDie`) is propagated garbage. The base destructor is ~PKRASlaveObject 0x00C62E10.
++// Name: libpk has no PDB; class and members are descriptive (libpk/PKRASlaveObject.h, after the file string ".\PKRASlaveObject_Local.cpp").
++#include "libpk/PKRASlaveObject.h"
+ 
+-struct CTCInventoryItem_00c62bb0 : CInventoryItemBase_00c62bb0 {   // vtable 0x012B938C
+-    unsigned char _pad[0x10];
+-    void* m_pBlock;                        // +0x14
+-    ~CTCInventoryItem_00c62bb0();
+-};
+-
+-CTCInventoryItem_00c62bb0::~CTCInventoryItem_00c62bb0()
++PKRASlaveObject_Local::~PKRASlaveObject_Local()
+ {
+-    if (m_pBlock) {
+-        ::operator delete(m_pBlock);
+-        m_pBlock = 0;
++    if (m_pBuffer) {
++        ::operator delete(m_pBuffer);
++        m_pBuffer = 0;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216480_01216480.cpp b/rebuild/src/compiled/01/21/global_Unwind01216480_01216480.cpp
+index 45920b2..4fc0afd 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216480_01216480.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216480_01216480.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01216480 of _unattributed::unattributed_CTCInventoryItem00c62bb0_00c62bb0 (parent @ 0x00C62BB0): VC7.1 emits the
++// EH unwind funclet @ 0x01216480 of PKRASlaveObject_Local::~PKRASlaveObject_Local (parent @ 0x00C62BB0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216492_01216492.cpp b/rebuild/src/compiled/01/21/global_Unwind01216492_01216492.cpp
+index a8712f4..9c6c2fb 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01216492_01216492.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216492_01216492.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01216492 of CSBAgents::CSBAgents_CSBAgents00c62c70ctor_00c62c70 (parent @ 0x00C62C70): VC7.1 emits the
++// EH unwind funclet @ 0x01216492 of PKRASlaveObject_Local::PKRASlaveObject_Local (parent @ 0x00C62C70): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121649a_0121649a.cpp b/rebuild/src/compiled/01/21/global_Unwind0121649a_0121649a.cpp
+index 3740a4d..c6c4609 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind0121649a_0121649a.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121649a_0121649a.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x0121649A of CSBAgents::CSBAgents_CSBAgents00c62c70ctor_00c62c70 (parent @ 0x00C62C70): VC7.1 emits the
++// EH unwind funclet @ 0x0121649A of PKRASlaveObject_Local::PKRASlaveObject_Local (parent @ 0x00C62C70): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012164a2_012164a2.cpp b/rebuild/src/compiled/01/21/global_Unwind012164a2_012164a2.cpp
+index 59a327f..599fb94 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind012164a2_012164a2.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012164a2_012164a2.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012164A2 of CSBAgents::CSBAgents_CSBAgents00c62c70ctor_00c62c70 (parent @ 0x00C62C70): VC7.1 emits the
++// EH unwind funclet @ 0x012164A2 of PKRASlaveObject_Local::PKRASlaveObject_Local (parent @ 0x00C62C70): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x10 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012164c0_012164c0.cpp b/rebuild/src/compiled/01/21/global_Unwind012164c0_012164c0.cpp
-index 212ff2d4c9..5e51cf782f 100644
+index 212ff2d..5e51cf7 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012164c0_012164c0.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012164c0_012164c0.cpp
 @@ -1,4 +1,4 @@
@@ -178,7 +577,7 @@ index 212ff2d4c9..5e51cf782f 100644
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/22/global_CreateCRC_01229480.cpp b/rebuild/src/compiled/01/22/global_CreateCRC_01229480.cpp
-index 5c96e3bf46..2728a8369d 100644
+index 5c96e3b..2728a83 100644
 --- a/rebuild/src/compiled/01/22/global_CreateCRC_01229480.cpp
 +++ b/rebuild/src/compiled/01/22/global_CreateCRC_01229480.cpp
 @@ -1,16 +1,9 @@
@@ -209,7 +608,7 @@ index 5c96e3bf46..2728a8369d 100644
 +//   Was a stand-in with a made-up loop target (AutoTinyReverseLoopTarget::Invoke = ~CCharString 0x0099EAE0).
 +#include "../src/compiled/01/21/CTCWife_EWifeAppearanceDialogueGroupStemNames_0121e260.cpp"
 diff --git a/rebuild/src/compiled/01/22/global_CreateCRC_01229e20.cpp b/rebuild/src/compiled/01/22/global_CreateCRC_01229e20.cpp
-index 05e1255daf..5daef1bfda 100644
+index 05e1255..5daef1b 100644
 --- a/rebuild/src/compiled/01/22/global_CreateCRC_01229e20.cpp
 +++ b/rebuild/src/compiled/01/22/global_CreateCRC_01229e20.cpp
 @@ -1,16 +1,9 @@
@@ -240,7 +639,7 @@ index 05e1255daf..5daef1bfda 100644
 +//   Was a stand-in with a made-up loop target (AutoTinyReverseLoopTarget::Invoke = ~CCharString 0x0099EAE0).
 +#include "../src/compiled/01/21/CTCFireheartMinigame_EBlockNames_0121f2d0.cpp"
 diff --git a/rebuild/src/compiled/01/22/global_CreateCRC_0122a460.cpp b/rebuild/src/compiled/01/22/global_CreateCRC_0122a460.cpp
-index cd1b107436..f2653b65db 100644
+index cd1b107..f2653b6 100644
 --- a/rebuild/src/compiled/01/22/global_CreateCRC_0122a460.cpp
 +++ b/rebuild/src/compiled/01/22/global_CreateCRC_0122a460.cpp
 @@ -1,16 +1,9 @@
@@ -271,10 +670,10 @@ index cd1b107436..f2653b65db 100644
 +//   Was a stand-in with a made-up loop target (AutoTinyReverseLoopTarget::Invoke = ~CCharString 0x0099EAE0).
 +#include "../src/compiled/01/22/CAIStateGroupOpinionReactionRoot_dynamicinitializerforBehavioursobjectsymbolE1ofi_01221d20.cpp"
 diff --git a/rebuild/tests/00/c6/PKRASlaveObject_PassToSlave_00c62e60_test.cpp b/rebuild/tests/00/c6/PKRASlaveObject_PassToSlave_00c62e60_test.cpp
-index f7fc89a4cb..2752296cff 100644
+index f7fc89a..dce96ad 100644
 --- a/rebuild/tests/00/c6/PKRASlaveObject_PassToSlave_00c62e60_test.cpp
 +++ b/rebuild/tests/00/c6/PKRASlaveObject_PassToSlave_00c62e60_test.cpp
-@@ -1,30 +1,49 @@
+@@ -1,30 +1,50 @@
 -// behaviour test for 0x00C62E60 PKRASlaveObject::PassToSlave: forwards (data, 0) to the slave's slot 1; a null slave is reported
 -#include <cstdio>
 -#include <cstring>
@@ -313,12 +712,13 @@ index f7fc89a4cb..2752296cff 100644
 +CString::~CString() { ++g_released; }
 +struct NullSlave {};
 +CDebugBreak::CDebugBreak() { ++g_breaks; throw NullSlave(); }        // retail stops here; the test leaves before the call through the null slave
++PKRASlaveObject::PKRASlaveObject(void* owner) : m_pOwner((PKRACMasterObject*)owner) {}
 +PKRASlaveObject::~PKRASlaveObject() {}
 +void PKRASlaveObject::OnComplete(bool, long) {}
 +
 +class CSlave : public PKRASlaveObject {
 +public:
-+    CSlave() : m_calls(0), m_success(false), m_flags(7) {}
++    CSlave() : PKRASlaveObject(0), m_calls(0), m_success(false), m_flags(7) {}
 +    virtual void OnComplete(bool success, long flags) { ++m_calls; m_success = success; m_flags = flags; }
 +    int m_calls; bool m_success; long m_flags;
  };
@@ -351,7 +751,7 @@ index f7fc89a4cb..2752296cff 100644
 +    return ok ? 0 : 1;
 +}
 diff --git a/rebuild/tests/01/21/global_Unwind012164c0_012164c0_test.cpp b/rebuild/tests/01/21/global_Unwind012164c0_012164c0_test.cpp
-index b720bc73e3..30558ce2cc 100644
+index b720bc7..30558ce 100644
 --- a/rebuild/tests/01/21/global_Unwind012164c0_012164c0_test.cpp
 +++ b/rebuild/tests/01/21/global_Unwind012164c0_012164c0_test.cpp
 @@ -1,30 +1,11 @@
@@ -395,7 +795,7 @@ index b720bc73e3..30558ce2cc 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/tests/01/22/global_CreateCRC_01229480_test.cpp b/rebuild/tests/01/22/global_CreateCRC_01229480_test.cpp
-index b69d7fe215..1927cb7ee5 100644
+index b69d7fe..1927cb7 100644
 --- a/rebuild/tests/01/22/global_CreateCRC_01229480_test.cpp
 +++ b/rebuild/tests/01/22/global_CreateCRC_01229480_test.cpp
 @@ -1,29 +1,34 @@
@@ -460,7 +860,7 @@ index b69d7fe215..1927cb7ee5 100644
 +    return 0;
 +}
 diff --git a/rebuild/tests/01/22/global_CreateCRC_01229e20_test.cpp b/rebuild/tests/01/22/global_CreateCRC_01229e20_test.cpp
-index b11229f868..b37a6862af 100644
+index b11229f..b37a686 100644
 --- a/rebuild/tests/01/22/global_CreateCRC_01229e20_test.cpp
 +++ b/rebuild/tests/01/22/global_CreateCRC_01229e20_test.cpp
 @@ -1,29 +1,34 @@
@@ -525,7 +925,7 @@ index b11229f868..b37a6862af 100644
 +    return 0;
 +}
 diff --git a/rebuild/tests/01/22/global_CreateCRC_0122a460_test.cpp b/rebuild/tests/01/22/global_CreateCRC_0122a460_test.cpp
-index 64adf82488..08e1c4857d 100644
+index 64adf82..08e1c48 100644
 --- a/rebuild/tests/01/22/global_CreateCRC_0122a460_test.cpp
 +++ b/rebuild/tests/01/22/global_CreateCRC_0122a460_test.cpp
 @@ -1,29 +1,120 @@

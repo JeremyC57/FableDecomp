@@ -65,3 +65,4 @@
 - 02:18: snapshot build about 5 objects/s (2 workers, nice 15, beside the landing): done about 05:15 UTC. The older tests stop on the small set because the cases they need are missing there.
 - Patch LK2_9_test_lists cut (after 8).
 - When landq.log has no running kit for 5 min: stop snap.sh + build_objs by PID, remove lp1/src, run lanes/LK2/snapn.sh 4 >> snap2.log; back to 2 when the queue runs again (main 02:20). Then lanes/LK2/full.sh runs the chain on out1. Patches 9 (tests) and 10 (uuid.lib for _IID_IPersist) cut.
+- 03:12 (main): build order reversed, 4 workers (BUILD_ORDER=down snapn.sh 4 >> snap2.log) until it meets the landing gate (which compiles upwards from 006f5850); then 2 while a kit is in the gate, 4 when idle. Stop: kill snapn.sh, SIGSTOP build_objs, wait for cl, move complete objects, kill. lp1/obj must stay ($S/warm/orphan_warm.py reads it). Patch 11 = BUILD_ORDER.

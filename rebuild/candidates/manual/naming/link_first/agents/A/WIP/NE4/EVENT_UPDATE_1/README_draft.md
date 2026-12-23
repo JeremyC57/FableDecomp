@@ -1,6 +1,6 @@
 # NE3_EVENT_UPDATE_1: the reverb step of the sound-event manager under one set of names, 17 rows
 
-Built with `respell_batch.py prep / build --headers` (hand row edits: `logs/edits.patch`; NUMBER_SYMBOL.tsv). Needs number_symbol.patch in the tree.
+Built with `respell_batch.py prep / build --headers` (hand row edits: `logs/edits.patch`; NUMBER_SYMBOL.tsv). The gate needs number_symbol.py in the tree (main's gate_patches_3.patch).
 
 **Problem.** The functions behind `CSoundEventManager::Update` 0x00C12880 stood under labels of other classes (a brothel script, a hero-push component, a bank file), and callers used names no row defines. A plain link stops there: CObservable::AddObserver (three spellings), CRequestTimer, CRequestHandler, CEntry, CV_BordelloScript::UpdateChildren, CSoundEventManager::Rebuild. 0x00C1C220 passed the address 0x012B3238 as a number.
 
@@ -15,9 +15,15 @@ Built with `respell_batch.py prep / build --headers` (hand row edits: `logs/edit
 - 0x00C27540 jumps to 0x00C271E0, whose class is still called CPhysicalPlayer. That is the same class as CCodaPlayback (table 0x012B4034); a later kit merges the names.
 
 **Headers.** Opt-ins only, but for one member: CFader's `m_maxRate` is now `m_tailWaitTime`. Changed: CFader.h, CAudioResources.h, CSoundEventManager.h, CCodaPlayback.h.
-- 0x00C1C230 and 0x00C1C700 (GEN6) compile unchanged: (RESULT).
-- All users: (COUNT) files compiled with HEAD's and with the new headers; (RESULT). Flagged and resolved by hand, all for one reason: `.sxdata` holds the place of the exception handler in the symbol table, which moves with the length of the source path, and the HEAD copy stood at another path. The handler's name is the same on both sides: (LIST).
+- 0x00C1C230 and 0x00C1C700 (GEN6) compile unchanged with the new CAudioResources.h: whole objects equal, debug records aside.
+- All users: 454 files (landed sources and tests that reach one of the four headers) were compiled with HEAD's headers and with the new ones, and the whole objects compared, debug records aside. 450 are equal.
+  The 4 that differ are the exception-handler rows of this kit, 0x01211584, 0x01211596, 0x012115A8 and 0x0121175D, and only in the callee name the kit corrects.
+  The two trees stood at paths of equal length, because an object stores its path (`__FILE__` in 21 tests) and `.sxdata` moves with the path's length (44 files). No file was resolved by hand.
 
 **Tests.** All 13 include their row's source; 14 deliberately wrong sources fail.
 
 **Seen, not changed.** 0x00C25EA0 (starts the fade out) still has the symbol CView_00c11860::Update; it links, and goes into a later kit with its caller 0x00C11860.
+
+## Landing
+- Queue subject: `land: the reverb step of the sound-event manager and libpk's fader take one set of names, 17 rows (NE3_EVENT_UPDATE_1)`
+- Body: `Link-first (NE4, kit NE3_EVENT_UPDATE_1): the callees of CSoundEventManager::Update 0x00C12880 stood under labels of other classes, so their callers asked for names no row defines. 13 rows on the shared libpk headers and four exception-handler rows; 0x00C1C220 passes the default reverb block by name (NUMBER_SYMBOL.tsv). Names descriptive (libpk: no PDB). Built at BASE.`
