@@ -417301,6 +417301,13 @@ $catalog = @(
         TestSource = '00/ee/NScriptCGlobalDebugCycleThroughSpeechScript_Main_00ee91e0_test.cpp'
         PassPattern = '00ee91e0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0042a990'
+        Module = 'CCharString'
+        Source = '00/42/CCharString_operator_0042a990.cpp'
+        TestSource = '00/42/CCharString_operator_0042a990_test.cpp'
+        PassPattern = '0042a990_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,6 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: operator ??MCCharString@@QBE_NABV0@@Z: 35033 class-token rows, 530 define or spell it (preprocessed text)
+orphan check: 529 landed candidate objects
+orphan check: preprocessor cache 239 hits, 35084 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 529 hits, 0 compiled ($S/orphan_cache)
+  ??MCCharString@@QBE_NABV0@@Z: 222 landed objects define or reference it, 222 not cleared

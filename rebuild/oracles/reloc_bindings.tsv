@@ -11846,7 +11846,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Create@CIPhysicsFacesSegmentBase@@SIPBV1@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@@Z	00a86cd0	00a6c850
 ??$for_each@PAVC3DVector@@V?$CAddElements@VC3DVector@@@@@@YI?AV?$CAddElements@VC3DVector@@@@PAVC3DVector@@0V0@@Z	00a6ece0	00a6c890
 ?_Push_heap@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@@JJU1@V?$CCompareString@VC3DDummyObject@@@@@Z	00a6f1d0	00a6fb40
-??MCCharString@@QBE_NABV0@@Z	009e6530	00428494
 ?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingSphere@@@Z	00a75790	00a75460
 ?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingPartOfSphere@@@Z	00a757f0	00a754a0
 ?IntersectsWith@C2DLineF@@QBE_NABVC2DBoxF@@@Z	00a57bd0	00a76f30
@@ -47499,3 +47498,4 @@ _CODA_2DSourceCreate@4	00c35ec0	00c35ec0
 ?OnAppearanceDraw@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z	007e15c0	007e15c0
 ??_GCEngineInternalAttachedPrimitive@@UAEPAXI@Z	00b3acd0	00b3acd0
 ?AddSprite@CEnginePrimitiveManagerSprites@@QAE?AVCEnginePrimitiveHandle@@PAVCTexture@@ABVC3DVector@@MMMW4EEnginePrimitiveBlendMode@@E_N3MM3@Z	00bae160	00bae160
+??MCCharString@@QBE_NABV0@@Z	0042a990	0042d131

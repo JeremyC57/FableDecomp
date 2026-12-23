@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0042a990   RELOCATION_MATCH PASS   operator<
+
+WINS: 1
+  0042a990 RELOCATION_MATCH CCharString::??MCCharString@@QBE_NABV0@@Z

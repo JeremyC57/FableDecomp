@@ -1,0 +1,2 @@
+address	name	evidence
+0042a990	CCharString::operator<	landed self (FableWin.pdb, one PDB), kit B_CHARLESS_1

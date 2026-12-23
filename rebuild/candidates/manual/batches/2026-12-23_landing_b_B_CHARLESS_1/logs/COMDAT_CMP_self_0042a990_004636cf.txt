@@ -1,0 +1,7 @@
+selection	2	2	same
+size	39	52	DIFF
+value	0	0	same
+bytes	eb952aae3d6beaacaa3a9af482de2d83abb1afa6	bf3f17366a03f8fb6d721ff465ae635b95c07ab9	DIFF
+relocs	1	1	DIFF
+  reloc	+23	type 20	??M?$CBasicString@D@@QBE_NABV0@@Z
+DIFFERENT
