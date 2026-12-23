@@ -14,7 +14,7 @@ m('00c34a10','row > 0','row > 1'); m('00c34a10','row > 0','static_cast<long>(row
 m('00c34a40','return m_row.GetCount()','return 1'); m('00c34a40','return m_row.GetCount()','return m_row.m_entries.m_count'); m('00c34a50','> 0','> 1'); m('00c34a50','m_row.GetCount() > 0','static_cast<long>(m_row.GetCount()) > 0'); m('00c34a50',' > 0','')
 m('00c34a70','GetAt(unsigned long, unsigned long column)','GetAt(unsigned long column, unsigned long)'); m('00c34a80','return m_row.PickNext()','m_row.PickNext(); return 0'); m('00c34a80','m_row.PickNext()','reinterpret_cast<CTableRow*>(this)->PickNext()'); m('00c34a90','Remove(unsigned long, unsigned long column)','Remove(unsigned long column, unsigned long)')
 for a,v in (('00c34af0','0x20100'),('00c34ca0','0x10200'),('00c35040','0x20200')): m(a,v,'0x10100'); m(a,v,v+' + 1')
-for a,c in (('00c34b00','CSingleRowTable'),('00c34cb0','CEntryList'),('00c350d0','CRowTable')): m(a,'    virtual long GetMaxRowCount()','    long GetMaxRowCount()','hdr'); m(a,'    virtual long GetMaxRowCount()','    virtual void Extra() { }\n    virtual long GetMaxRowCount()','hdr')
+for a,c in (('00c34b00','CSingleRowTable'),('00c34cb0','CEntryList'),('00c350d0','CRowTable')): m(a,'    virtual long GetMaxRowCount()','    virtual void Extra() { }\n    virtual long GetMaxRowCount()','hdr')
 m('00c34b20','return 1','return 0'); m('00c34b20','return 1','return m_entries.m_count')
 for a,f in (('00c34b30','m_entries'),('00c34dd0','m_rows')):
     for x in ('m_data = 0','m_capacity = 1','m_count = 1'): m(a,'{\n}','{\n    %s.%s;\n}'%(f,x.replace('m_data = 0','m_data = reinterpret_cast<%s>(this)'%('CBlendEntry**' if f=='m_entries' else 'CTableRow**'))))
