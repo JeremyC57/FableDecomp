@@ -3467,3 +3467,4 @@ date	account	item	kind	status	note
 2026-12-23	B	007f9660,007f9480	naming	claimed	B_TARGETSORT_1: homes of the compare members
 2026-12-23	B	009d6490,00820e20,00827880,00a0bd80,00a38080,0085b720,00856780,00858e00	naming	claimed	plans O2_11A and O2_GAPS of the original lists
 2026-12-23	B	009d41b0,009d4380	naming	claimed	plan O2_11A: insert_unique of the tree of 0x009D3E80, same element type
+2026-12-23	B	009d40b0,009d1f90,009d23a0	naming	claimed	plan O2_11A: insert and iterator rows of the tree of 0x009D3E80
