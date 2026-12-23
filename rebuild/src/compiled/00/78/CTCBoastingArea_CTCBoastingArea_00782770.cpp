@@ -11,11 +11,23 @@
 // stores after the vtable store (0x40400000 = 3.0f, 0x41200000 = 10.0f).
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CThing;
 
 enum EHeroWithinRadiusState { HERO_OUTSIDE_RADIUS = 0 };
 
-struct CTCBoastingArea : CTCBase {                    // vtable 0x0126B314
+struct CTCBoastingArea : CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual bool IsComponentSerialisable() const;
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+public:                    // vtable 0x0126B314
     EHeroWithinRadiusState HeroWithinRadiusState;           // +0x0c
     float                  Radius;                          // +0x10
     float                  AnticipationRadius;              // +0x14

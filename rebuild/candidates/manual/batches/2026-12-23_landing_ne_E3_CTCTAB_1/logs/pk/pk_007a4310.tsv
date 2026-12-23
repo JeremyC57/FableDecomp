@@ -1,0 +1,5 @@
+# leaf ??1CTCWillEnflame@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	007a4f70	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesEnflameDef@@@@QAEXXZ
+EQ	EQ	007a4fe0	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCSpecialAbilitiesEnflameDef@@@@QAE@XZ
+EQ	EQ	007a50f0	c	pickany	78	78	n	y	??_GCTCWillEnflame@@UAEPAXI@Z

@@ -19,6 +19,7 @@
 extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CThing;
 struct CDefVirtual {
     virtual void v00();
@@ -115,7 +116,19 @@ public:
 #pragma pack(pop)
 struct ParticleAndEndPoints;
 struct AttackParticleAndEndPoints;
-class CTCObjectAugmentations : public CTCBase { public:               // vtable 0x0126A3A4
+class CTCObjectAugmentations : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCObjectAugmentations();
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual void OnInitialActivate();
+    virtual void OnSetInLimbo(bool);
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+ public:               // vtable 0x0126A3A4
     CDefPointer<const CObjectAugmentationsDef> PDef;    // +0x0c
     bool          LoadedFromSaveGame;                   // +0x10
     vector< CDefPointer<CThingBaseDef> > Augmentations; // +0x14
@@ -129,7 +142,6 @@ class CTCObjectAugmentations : public CTCBase { public:               // vtable 
     bool          InStrikeAction;                       // +0x64
     CIntelligentPointer<CThing> ProjectileTrailEffect;  // +0x65
     CTCObjectAugmentations(CThing& thing);
-    virtual ~CTCObjectAugmentations();
 };
 
 CTCObjectAugmentations::CTCObjectAugmentations(CThing& thing)

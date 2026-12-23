@@ -1,0 +1,5 @@
+# leaf ??1CTCForcePushPower@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesForcePushDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCSpecialAbilitiesForcePushDef@@@@QAE@XZ
+EQ	EQ	007a62d0	c	pickany	70	70	n	y	??_GCTCForcePushPower@@UAEPAXI@Z

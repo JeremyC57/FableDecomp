@@ -22,9 +22,17 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; enum ETCInterfaceType;
 
 
-class CTCFlourishTarget : public CTCBase { public:
+class CTCFlourishTarget : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual void OnRemove();
+ public:
     CIntelligentPointer<const CThing> PAttacker;          // +0x0c
     bool CullNegativeXAxisMovement;                     // +0x14
     bool CullAllYAxisMovement;                          // +0x15

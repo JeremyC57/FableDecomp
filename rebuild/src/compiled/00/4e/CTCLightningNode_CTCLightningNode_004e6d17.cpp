@@ -23,6 +23,7 @@ struct CLightningBranchPointer;
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; enum ETCInterfaceType;
 
 
 struct CLightningDefPointer {                      // CDefPointer<CLightningDef const>
@@ -37,7 +38,17 @@ struct CLightningBranchVector {                    // STLport vector<CCountedPoi
     CLightningBranchVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
 };
 
-class CTCLightningNode : public CTCBase { public:
+class CTCLightningNode : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void OnKill();
+    virtual void OnRemove();
+ public:
     CIntelligentPointer<CThing>       PParent;            // +0x0c
     CIntelligentPointer<const CThing> PSourceOfFaction;   // +0x14
     CIntelligentPointer<CThing>       PSourceOfHit;       // +0x1c
@@ -45,7 +56,6 @@ class CTCLightningNode : public CTCBase { public:
     long                              Timer;              // +0x28
     CLightningBranchVector            LightningBranches;  // +0x2c
     CTCLightningNode(CThing& owner);
-    virtual void v01();
 };
 
 CTCLightningNode::CTCLightningNode(CThing& owner)

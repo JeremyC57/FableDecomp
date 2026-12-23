@@ -1,0 +1,10 @@
+# leaf ??1CTCDrainLife@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	007c3940	b,c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThing@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@@Z
+EQ	EQ	007c39a0	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0@Z
+EQ	EQ	004406d0	b	pickany	50	50	n	n	??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCTCDrainLife@@UAEPAXI@Z

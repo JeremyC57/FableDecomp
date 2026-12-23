@@ -1,0 +1,3 @@
+stand-in 007673c0 -> 0076bf80 ?resize@?$vector@V?$CDefPointer@VCThingBaseDef@@@@@@QAEXKABV?$CDefPoin | home self ?resize@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$
+stand-in 007b2db0 -> 007b4420 ?_M_initialize_map@?$CRetailDeque@VCCrimeWaitingForBribe@@@@QAEXI@Z | home self ?_M_initialize_map@?$_Deque_base@VCCrimeWaitingForBribe@@V?$allocator@
+CALLTARGETS E3_CTCTAB_1: 144 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

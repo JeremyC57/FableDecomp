@@ -1,0 +1,3 @@
+007c31c0.obj ??_7CTCDrainLife@@6B@ retail 0126e284 slots 28 OK notes 0
+  0 OK 007c3e70 ??_ECTCDrainLife@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

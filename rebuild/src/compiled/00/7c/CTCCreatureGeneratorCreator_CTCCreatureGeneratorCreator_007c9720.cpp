@@ -21,9 +21,22 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 #pragma pack(pop)
 
-struct CTCCreatureGeneratorCreator : CTCBase {        // vtable 0x0126EB3C
+struct CTCCreatureGeneratorCreator : CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void OnInitialActivate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool IsComponentSerialisable() const;
+public:        // vtable 0x0126EB3C
     long                FrameToRegenerate;                  // +0x0c
     bool                Generated;                          // +0x10
     CIntelligentPointer<CThing> PGenerator;                         // +0x11

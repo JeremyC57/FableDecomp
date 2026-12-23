@@ -1,0 +1,23 @@
+addr       parity           behav  name
+004d3161   RELOCATION_MATCH PASS   CTCMeshAutomaticEntityCreator
+007a4310   RELOCATION_MATCH PASS   ~CTCWillEnflame
+007e35a0   RELOCATION_MATCH PASS   CTCAtmosPlayer
+
+WINS: 3
+  004d3161 RELOCATION_MATCH CTCMeshAutomaticEntityCreator::??0CTCMeshAutomaticEntityCreator@@QAE@AAVCThing@@@Z
+  007a4310 RELOCATION_MATCH CTCWillEnflame::??1CTCWillEnflame@@UAE@XZ
+  007e35a0 RELOCATION_MATCH CTCAtmosPlayer::??0CTCAtmosPlayer@@QAE@AAVCThing@@@Z
+addr       parity           behav  name
+007785e0   RELOCATION_MATCH PASS   CTCTimeAppearanceFade
+007a5460   RELOCATION_MATCH PASS   ~CTCForcePushPower
+
+WINS: 2
+  007785e0 RELOCATION_MATCH CTCTimeAppearanceFade::??0CTCTimeAppearanceFade@@QAE@AAVCThing@@@Z
+  007a5460 RELOCATION_MATCH CTCForcePushPower::??1CTCForcePushPower@@UAE@XZ
+addr       parity           behav  name
+00782770   RELOCATION_MATCH PASS   CTCBoastingArea
+007aee10   RELOCATION_MATCH PASS   CTCRockTrollShield
+
+WINS: 2
+  00782770 RELOCATION_MATCH CTCBoastingArea::??0CTCBoastingArea@@QAE@AAVCThing@@@Z
+  007aee10 RELOCATION_MATCH CTCRockTrollShield::??0CTCRockTrollShield@@QAE@AAVCThing@@@Z

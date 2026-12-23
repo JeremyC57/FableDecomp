@@ -32,6 +32,7 @@ class CThingCreatureBase;
 #include "engine/CIntelligentPointer.h"
 #pragma pack(pop)
 #include "engine/C3DVector.h"
+class CCharString; enum ETCInterfaceType;
 template <class T> struct CAllocator { CAllocator() { } };
 template <class T> struct CAllocProxy : CAllocator<T> {
     long m_capacity;
@@ -49,7 +50,15 @@ template<class T> class CDefPointer { public:
     T* Object;
     CDefPointer() : Object(0) { }
 };
-class CTCNymph : public CTCBase { public:                         // vtable 0x01242AD4
+class CTCNymph : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+ public:                         // vtable 0x01242AD4
     CDefPointer<const CNymphDef> PDef;              // +0x0c
     C3DVector PointToFlyAround;                     // +0x10
     float EffectHeightOffset;                       // +0x1c
