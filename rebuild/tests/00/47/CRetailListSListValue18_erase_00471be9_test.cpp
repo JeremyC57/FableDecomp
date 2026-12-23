@@ -1,65 +1,20 @@
-#include <cstdio>
-#include <cstdlib>
-
-static int g_frees = 0;
-static void FreeNode(void* p) { ++g_frees; std::free(p); }
-
-struct SListValue18 { long m_words[6]; };
-struct _List_node_base {
-    _List_node_base* _M_next;
-    _List_node_base* _M_prev;
-};
-struct _List_node : _List_node_base { SListValue18 _M_data; };
-struct _List_iterator {
-    _List_node_base* _M_node;
-    _List_iterator(_List_node_base* n) : _M_node(n) { }
-    _List_iterator(const _List_iterator& o) : _M_node(o._M_node) { }
-    bool operator!=(const _List_iterator& o) const { return _M_node != o._M_node; }
-    _List_iterator operator++(int) { _List_iterator tmp = *this; _M_node = _M_node->_M_next; return tmp; }
-};
-struct CRetailList_SListValue18 {
-    _List_node_base* _M_node;
-    typedef _List_iterator iterator;
-    iterator erase(iterator position)
-    {
-        _List_node_base* next = position._M_node->_M_next;
-        _List_node_base* prev = position._M_node->_M_prev;
-        _List_node* n = (_List_node*)position._M_node;
-        prev->_M_next = next;
-        next->_M_prev = prev;
-        FreeNode(n);
-        return iterator(next);
-    }
-    iterator erase(iterator first, iterator last)
-    {
-        while (first != last)
-            erase(first++);
-        return last;
-    }
-};
-
+// 0x00471BE9 std::list<COpinionTransientOffset>::erase(first, last): the row's function on malloc'd nodes: the range leaves the list, the end is returned
+#include "../src/compiled/00/47/CRetailListSListValue18_erase_00471be9.cpp"
+#include <stdio.h>
+#include <stdlib.h>
+struct Node { Node* next; Node* prev; unsigned char value[0x18]; };
 int main()
 {
-    _List_node_base head;
-    head._M_next = head._M_prev = &head;
-    _List_node* nodes[5];
-    for (int i = 0; i < 5; ++i) {                       // push_back five nodes
-        _List_node* n = (_List_node*)std::malloc(sizeof(_List_node));
-        n->_M_data.m_words[0] = i;
-        n->_M_prev = head._M_prev; n->_M_next = &head;
-        head._M_prev->_M_next = n; head._M_prev = n;
-        nodes[i] = n;
-    }
-    CRetailList_SListValue18 list;
-    list._M_node = &head;
-    _List_iterator r = list.erase(_List_iterator(nodes[1]), _List_iterator(nodes[4]));   // erase [1, 4)
-    bool ok = r._M_node == nodes[4] && g_frees == 3 && head._M_next == nodes[0] && nodes[0]->_M_next == nodes[4]
-              && nodes[4]->_M_prev == nodes[0] && nodes[4]->_M_next == &head && head._M_prev == nodes[4];
-    r = list.erase(_List_iterator(nodes[4]), _List_iterator(nodes[4]));                    // empty range
-    if (r._M_node != nodes[4] || g_frees != 3) ok = false;
-    r = list.erase(_List_iterator(head._M_next), _List_iterator(&head));                  // erase the rest
-    if (r._M_node != &head || g_frees != 5 || head._M_next != &head || head._M_prev != &head) ok = false;
-    if (!ok) { std::printf("00471be9_TEST FAIL\n"); return 1; }
-    std::printf("00471be9_TEST PASS\n");
-    return 0;
+    Node head; Node* n[4]; Node* storage = &head; int i; head.next = head.prev = &head;
+    for (i = 0; i < 4; ++i) { n[i] = (Node*)malloc(sizeof(Node)); n[i]->prev = head.prev; n[i]->next = &head; head.prev->next = n[i]; head.prev = n[i]; }
+    TTransientOffsets& x = *(TTransientOffsets*)(void*)&storage;
+    TTransientOffsets::iterator first = x.begin(); ++first; TTransientOffsets::iterator last = first; ++last; ++last;
+    TTransientOffsets::iterator r = x.erase(first, last);             // the two middle nodes
+    bool ok = (void*)r._M_node == n[3] && head.next == n[0] && n[0]->next == n[3] && n[3]->prev == n[0] && head.prev == n[3];
+    r = x.erase(x.end(), x.end());                                    // an empty range
+    ok = ok && (void*)r._M_node == &head && head.next == n[0] && head.prev == n[3];
+    x.erase(x.begin(), x.end());
+    ok = ok && head.next == &head && head.prev == &head;
+    printf(ok ? "00471be9_TEST PASS\n" : "00471be9_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

@@ -1,0 +1,9 @@
+# leaf ?GetExtraEventNames@CManager@NAnimationEvents@@ABEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CFillEventNames@NAnimationEvents@@QAE@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@ABVCSymbolMap@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QBEPBVCEvent@NAnimationEvents@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?end@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QBEPBVCEvent@NAnimationEvents@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@XZ
+EQ	EQ	006faf80	a,b	pickany	82	82	y	y	?LowerBound@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@ABK@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Find@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@ABK@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?GetPExtraAnimEvents@CManager@NAnimationEvents@@ABEPBV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@K@Z

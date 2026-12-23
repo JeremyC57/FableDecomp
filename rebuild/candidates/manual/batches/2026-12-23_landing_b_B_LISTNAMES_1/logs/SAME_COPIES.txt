@@ -1,0 +1,2 @@
+SAME	0x00471C19 new self (pickany) v 0x00456DA4 (pickany): ??$insert@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@@ [comdat_cmp IDENTICAL]
+SAME	0x00656EF2 new self (pickany) v 0x0064DD9A (pickany): ?push_back@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@st [comdat_cmp IDENTICAL]

@@ -1,0 +1,13 @@
+??0SListIterator@@QAE@ABU0@@Z
+??0SListIterator@@QAE@PAUSListNode@@@Z
+??8SListConstIterator@@QBE_NABU0@@Z
+??9SListConstIterator@@QBE_NABU0@@Z
+??9SListIterator@@QBE_NABU0@@Z
+??DSListConstIterator@@QBEABUSRecord24@@XZ
+??DSListIterator@@QBEAAUSRecord24@@XZ
+??ESListConstIterator@@QAE?AU0@H@Z
+??ESListIterator@@QAE?AU0@H@Z
+?begin@CRetailList_00471b73@@QAE?AUSListIterator@@XZ
+?begin@CRetailList_00471b73@@QBE?AUSListConstIterator@@XZ
+?end@CRetailList_00471b73@@QAE?AUSListIterator@@XZ
+?end@CRetailList_00471b73@@QBE?AUSListConstIterator@@XZ

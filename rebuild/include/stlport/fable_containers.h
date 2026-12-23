@@ -2375,6 +2375,8 @@ public:
     // (list<CMaintainedEvent>::erase 0x009E47E0: unlink, the element's virtual destructor, free; iterator by value, result by
     // hidden pointer).
     FABLE_STLP_NOINLINE
+#elif defined(FABLE_RETAIL_STLP_LIST_ERASE_FORCEINLINE)
+    FABLE_FORCEINLINE   // per-TU opt-in (row 0x00471BE9, list<COpinionTransientOffset>::erase(first, last)): retail expands this body there
 #endif
 #ifdef FABLE_RETAIL_STLP_LIST_ERASE_DECL
     // Per-TU opt-in (rows 0x0065DDDB / 0x0065DE48 / 0x0065DE8A / 0x0065DF0F / 0x0065DF94 / 0x0065E09E list<CIntelligentPointer<T> >::remove):

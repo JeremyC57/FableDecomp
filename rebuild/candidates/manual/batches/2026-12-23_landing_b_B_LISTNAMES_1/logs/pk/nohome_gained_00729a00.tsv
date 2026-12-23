@@ -1,0 +1,13 @@
+??0?$_List_base@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@ABV?$allocator@VCExpressionState@CTCCreatureExpression@@@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@VCExpressionState@CTCCreatureExpression@@@std@@U12@V?$allocator@U?$_List_node@VCExpressionState@CTCCreatureExpression@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VCExpressionState@CTCCreatureExpression@@@std@@@1@PAU?$_List_node@VCExpressionState@CTCCreatureExpression@@@1@@Z
+??0?$allocator@U?$_List_node@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_List_node@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@XZ
+??0?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@QAE@XZ
+??0?$list@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@ABV?$allocator@VCExpressionState@CTCCreatureExpression@@@1@@Z
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCExpressionState@CTCCreatureExpression@@@std@@U12@V?$allocator@U?$_List_node@VCExpressionState@CTCCreatureExpression@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@XZ
+??1?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@QAE@XZ
+??1?$list@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@XZ
+?allocate@?$allocator@U?$_List_node@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAEPAU?$_List_node@VCExpressionState@CTCCreatureExpression@@@2@IPBX@Z
+?clear@?$_List_base@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAEXPAU?$_List_node@VCExpressionState@CTCCreatureExpression@@@2@I@Z

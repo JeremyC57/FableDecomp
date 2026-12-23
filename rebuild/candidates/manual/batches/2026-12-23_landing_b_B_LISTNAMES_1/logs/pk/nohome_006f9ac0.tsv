@@ -1,0 +1,7 @@
+??0CFillEventNames@NAnimationEvents@@QAE@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@ABVCSymbolMap@@@Z
+?Find@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@ABK@Z
+?GetPExtraAnimEvents@CManager@NAnimationEvents@@ABEPBV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@K@Z
+?begin@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QBEPBVCEvent@NAnimationEvents@@XZ
+?begin@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@XZ
+?end@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QBEPBVCEvent@NAnimationEvents@@XZ
+?end@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@XZ

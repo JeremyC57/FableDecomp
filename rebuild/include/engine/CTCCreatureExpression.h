@@ -28,6 +28,14 @@ protected:
     void UpdateBlinking(CAnimateThing&, const CAnimateThingUpdate&);
 #endif
 public:
+#ifdef FABLE_RETAIL_CTCCREATUREEXPRESSION_CTOR_DECL
+    // Opt-in (B6): the constructor and the class's own virtuals, declared only, so that an object with the class table 0x012665CC has every slot.
+    CTCCreatureExpression(CThing& owner);                                       // 0x00729360
+    virtual bool HasFrameUpdate() const;                                        // slot 8, 0x007299F0
+    virtual void FrameUpdate();                                                 // slot 9, 0x007294A0
+    virtual ETCInterfaceType GetInterfaceType() const;                          // slot 21, 0x007299C0
+    virtual CCharString GetClassTypeName() const;                               // slot 22, 0x007299D0
+#endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_CREATURE_EXPRESSION; }
     void Update(CAnimateThing& animation, const CAnimateThingUpdate& update);   // 0x00729200
 };

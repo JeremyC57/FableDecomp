@@ -1,0 +1,14 @@
+# leaf ??4CRetailList_00471b73@@QAEAAV0@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0SListIterator@@QAE@PAUSListNode@@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0SListIterator@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??DSListIterator@@QBEAAUSRecord24@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??ESListIterator@@QAE?AU0@H@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??9SListIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??DSListConstIterator@@QBEABUSRecord24@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??ESListConstIterator@@QAE?AU0@H@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??8SListConstIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??9SListConstIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?begin@CRetailList_00471b73@@QAE?AUSListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@CRetailList_00471b73@@QAE?AUSListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?begin@CRetailList_00471b73@@QBE?AUSListConstIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@CRetailList_00471b73@@QBE?AUSListConstIterator@@XZ

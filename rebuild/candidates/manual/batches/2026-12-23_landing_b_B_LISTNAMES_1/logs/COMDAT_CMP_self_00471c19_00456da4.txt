@@ -1,0 +1,7 @@
+selection	2	2	same
+size	39	39	same
+value	0	0	same
+bytes	fbfbf927304b56d11ee07472d8dcea92d81ac01a	fbfbf927304b56d11ee07472d8dcea92d81ac01a	same
+relocs	1	1	same
+  reloc	+1e	type 20	??$_M_insert_dispatch@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@1@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@1@1ABU__false_type@1@@Z
+IDENTICAL

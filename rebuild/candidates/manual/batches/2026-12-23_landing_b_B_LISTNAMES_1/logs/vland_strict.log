@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00456da4   WARN STANDIN_LEAF ??_GCOpinionDeedEffectsDef@@UAEPAXI@Z (catalog COpinionDeedEffectsDef::`scalar_deleting_destructor'; names another function)
+00456da4   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00471c19   RELOCATION_MATCH PASS   insert
+
+WINS: 2
+  00456da4 RELOCATION_MATCH COpinionDeedEffectsDef::??_GCOpinionDeedEffectsDef@@UAEPAXI@Z
+  00471c19 RELOCATION_MATCH std::list<COpinionTransientOffset>::??$insert@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@1@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@1@1@Z
+addr       parity           behav  name
+00471b73   RELOCATION_MATCH PASS   operator=
+00656ef2   WARN RELOC_NAME: ?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXPAU?$pair@VC3DVector@@VCCharString@@@2@ABU32@ABU__false_type@2@I_N@Z -> 00656d5e labelled '_global::std_vector_insert_pair_C3DVector_CCharString_range'
+00656ef2   RELOCATION_MATCH PASS   push_back
+
+WINS: 2
+  00471b73 RELOCATION_MATCH std::list<COpinionTransientOffset>::??4?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEAAV01@ABV01@@Z
+  00656ef2 RELOCATION_MATCH std::vector<std::pair<C3DVector,CCharString>>::?push_back@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAEXABU?$pair@VC3DVector@@VCCharString@@@2@@Z
+addr       parity           behav  name
+00471be9   RELOCATION_MATCH PASS   erase
+006f9b20   RELOCATION_MATCH PASS   GetEventNames
+
+WINS: 2
+  00471be9 RELOCATION_MATCH std::list<COpinionTransientOffset>::?erase@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE?AU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@2@U32@0@Z
+  006f9b20 RELOCATION_MATCH NAnimationEvents::CManager::?GetEventNames@CManager@NAnimationEvents@@QBEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z

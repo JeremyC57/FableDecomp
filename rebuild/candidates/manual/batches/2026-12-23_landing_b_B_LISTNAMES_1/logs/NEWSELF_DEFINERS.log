@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 39580 landed candidate objects
+orphan check: preprocessor cache 21504 hits, 19326 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39436 hits (1250 of them thin rows read from their unit), 144 compiled ($S/orphan_cache)
+  ??$insert@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@1@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@1@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCCreatureExpression@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??4?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEAAV01@ABV01@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCCreatureExpression@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEmbeddedEventNames@CManager@NAnimationEvents@@ABEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEventNames@CManager@NAnimationEvents@@QBEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?GetExtraEventNames@CManager@NAnimationEvents@@ABEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IncreaseHeroEnemyOfGuardsUntil@CTCVillage@@QAEXJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?erase@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE?AU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@2@U32@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAEXABU?$pair@VC3DVector@@VCCharString@@@2@@Z: 1 landed objects define or reference it, 1 not cleared

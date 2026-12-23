@@ -1,52 +1,30 @@
-// Behaviour test for 0x00471B73 (see src/00471b73.cpp): the STLport list assignment (shrink via erase, grow via insert, self-assignment).
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <cmath>
-#define CHECK(c) do { if (!(c)) { std::printf("00471b73_TEST FAIL\n"); return 1; } } while (0)
-
-struct SRecord24 { unsigned int m_data[6]; };
-struct SListNode { SListNode* m_pNext; SListNode* m_pPrev; SRecord24 m_data; };
-struct CList {
-    SListNode* m_pNode;
-    CList() { m_pNode = new SListNode; m_pNode->m_pNext = m_pNode->m_pPrev = m_pNode; }
-    ~CList() { erase(m_pNode->m_pNext, m_pNode); delete m_pNode; }
-    unsigned int size() const { unsigned int n = 0; for (SListNode* p = m_pNode->m_pNext; p != m_pNode; p = p->m_pNext) ++n; return n; }
-    void push_back(unsigned int v) { SListNode* n = new SListNode; for (int i = 0; i < 6; ++i) n->m_data.m_data[i] = v + i; n->m_pNext = m_pNode; n->m_pPrev = m_pNode->m_pPrev; m_pNode->m_pPrev->m_pNext = n; m_pNode->m_pPrev = n; }
-    SListNode* erase(SListNode* first, SListNode* last)
-    {
-        while (first != last) { SListNode* n = first; first = first->m_pNext; n->m_pPrev->m_pNext = n->m_pNext; n->m_pNext->m_pPrev = n->m_pPrev; delete n; }
-        return last;
-    }
-    void insert(SListNode* pos, const SListNode* first, const SListNode* last)
-    {
-        for (; first != last; first = first->m_pNext) { SListNode* n = new SListNode; n->m_data = first->m_data; n->m_pNext = pos; n->m_pPrev = pos->m_pPrev; pos->m_pPrev->m_pNext = n; pos->m_pPrev = n; }
-    }
-    CList& operator=(const CList& other)
-    {
-        if (this != &other) {
-            SListNode* first1 = m_pNode->m_pNext; SListNode* last1 = m_pNode;
-            const SListNode* first2 = other.m_pNode->m_pNext; const SListNode* last2 = other.m_pNode;
-            while (first1 != last1 && first2 != last2) { first1->m_data = first2->m_data; first1 = first1->m_pNext; first2 = first2->m_pNext; }
-            if (first2 == last2) erase(first1, last1); else insert(last1, first2, last2);
-        }
-        return *this;
-    }
-};
+// 0x00471B73 std::list<COpinionTransientOffset>::operator=: the row's function on real nodes. The element copies are its own; the range erase and the range insert are recorded.
+#include "../src/compiled/00/47/CRetailList00471b73_operator_00471b73.cpp"
+#include <stdio.h>
+#include <string.h>
+struct Node { Node* next; Node* prev; unsigned char value[0x18]; };
+static int g_erase, g_insert; static void *g_first, *g_last, *g_pos;
+template<> TTransientOffsets::iterator TTransientOffsets::erase(TTransientOffsets::iterator first, TTransientOffsets::iterator last)
+{ ++g_erase; g_first = first._M_node; g_last = last._M_node; return last; }
+template<> template<> void TTransientOffsets::insert<TTransientOffsets::const_iterator>(TTransientOffsets::iterator pos, TTransientOffsets::const_iterator first, TTransientOffsets::const_iterator last)
+{ ++g_insert; g_pos = pos._M_node; g_first = (void*)first._M_node; g_last = (void*)last._M_node; }
+static void Link(Node* head, Node* n, int count, int seed)
+{
+    head->next = head->prev = head;
+    for (int i = 0; i < count; ++i) { memset(n[i].value, seed + i, 0x18); n[i].prev = head->prev; n[i].next = head; head->prev->next = &n[i]; head->prev = &n[i]; }
+}
 int main()
 {
-    CList a, b, c;
-    a.push_back(10); a.push_back(20); a.push_back(30);
-    b.push_back(1);
-    b = a;
-    CHECK(b.size() == 3 && b.m_pNode->m_pNext->m_data.m_data[0] == 10 && b.m_pNode->m_pPrev->m_data.m_data[5] == 35);
-    c.push_back(5); c.push_back(6); c.push_back(7); c.push_back(8);
-    c = b;
-    CHECK(c.size() == 3 && c.m_pNode->m_pNext->m_pNext->m_data.m_data[0] == 20);
-    a = a;
-    CHECK(a.size() == 3);
-    CList empty; a = empty;
-    CHECK(a.size() == 0);
-    std::printf("00471b73_TEST PASS\n");
-    return 0;
+    static Node ha, hb, a[4], b[4]; Node* sa = &ha; Node* sb = &hb;
+    TTransientOffsets& x = *(TTransientOffsets*)(void*)&sa; const TTransientOffsets& y = *(const TTransientOffsets*)(const void*)&sb;
+    Link(&ha, a, 3, 1); Link(&hb, b, 2, 0x40);                        // the target is longer: two copies, the third node is erased
+    bool ok = &(x = y) == &x && memcmp(a[0].value, b[0].value, 0x18) == 0 && memcmp(a[1].value, b[1].value, 0x18) == 0 && a[2].value[0] == 3
+        && g_erase == 1 && g_insert == 0 && g_first == &a[2] && g_last == &ha;
+    Link(&ha, a, 1, 1); Link(&hb, b, 3, 0x50); g_erase = 0;           // the target is shorter: one copy, the rest is inserted before the end
+    x = y;
+    ok = ok && memcmp(a[0].value, b[0].value, 0x18) == 0 && g_erase == 0 && g_insert == 1 && g_pos == &ha && g_first == &b[1] && g_last == &hb;
+    g_insert = 0; x = x;                                              // itself: nothing
+    ok = ok && g_erase == 0 && g_insert == 0;
+    printf(ok ? "00471b73_TEST PASS\n" : "00471b73_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

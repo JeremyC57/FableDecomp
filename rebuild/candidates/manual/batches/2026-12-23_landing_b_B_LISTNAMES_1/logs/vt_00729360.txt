@@ -1,0 +1,3 @@
+00729360.obj ??_7CTCCreatureExpression@@6B@ retail 012665cc slots 28 OK notes 0
+  0 OK 00729a00 ??_ECTCCreatureExpression@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK

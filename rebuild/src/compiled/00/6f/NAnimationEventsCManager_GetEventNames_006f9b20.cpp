@@ -1,20 +1,25 @@
-// CRenderHelper_006f9b20::Render(void* a, void* b) -- when the flag at +0x3d is set, the first pass (@ 0x006F9240, on `this` with ecx passed straight through); then the second pass (@ 0x006F9AC0)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006F9B20, length 40 bytes.
-// Callees: the two passes @ 0x006F9240 and @ 0x006F9AC0, both members on `this` taking (a, b); the manifest labels ("CManager::GetEmbeddedEventNames" and a Game_ helper)
-// are propagated. Shape: the arguments are kept in ebx/edi, the flag byte is tested through al, the first call relies on ecx still holding `this`, the second
-// reloads it from esi. The chunk label "CEnginePrimitiveManager2DAnimatedMeshes::RenderSubPrimitive" is propagated (the 0x006Fxxxx module is game code); the
-// class is named by address.
-struct CRenderHelper_006f9b20 {
-    unsigned char _pad[0x3d];
-    bool          m_firstPassEnabled;              // +0x3d
-    void FirstPass(void* a, void* b);              // 0x006F9240
-    void SecondPass(void* a, void* b);             // 0x006F9AC0
-    void Render(void* a, void* b);
-};
+// NAnimationEvents::CManager::GetEventNames(unsigned long anim, vector<CCharString>& names) const -- the embedded event names, if they are in use, then the extra ones
+// Leaf: ?GetEventNames@CManager@NAnimationEvents@@QBEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006F9B20, 40 bytes, `ret 8`.
+// Callees: GetEmbeddedEventNames 0x006F9240, GetExtraEventNames 0x006F9AC0. The twin GetEvents 0x006F9BB0 has the same form.
+// Name: Ego_r.pdb and FableWin.pdb.
+#define FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_UPDATE_ACTION_ANIMATION_PASS29              // GetEventNames
+#define FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_EVENT_NAMES
+#define FABLE_RETAIL_CSMALLVECTOR_CONST_ACCESS
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/NAnimationEvents_CManager.h"
 
-void CRenderHelper_006f9b20::Render(void* a, void* b)
+void NAnimationEvents::CManager::GetEventNames(unsigned long anim, std::vector<CCharString>& names) const
 {
-    if (m_firstPassEnabled)
-        FirstPass(a, b);
-    SecondPass(a, b);
+    if (UseEmbeddedEvents)
+        GetEmbeddedEventNames(anim, names);
+    GetExtraEventNames(anim, names);
 }

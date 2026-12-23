@@ -42,6 +42,11 @@ private:
     typedef std::vector<std::pair<CCharString,float> > Events;
     void GetEmbeddedEvents(unsigned long, Events&) const;
     void GetExtraEvents(unsigned long, Events&) const;
+#ifdef FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_EVENT_NAMES
+    // Nested opt-in (B6, rows 0x006F9B20, 0x006F9240 and 0x006F9AC0): Ego_r.pdb and FableWin.pdb, both private. Declarations only.
+    void GetEmbeddedEventNames(unsigned long, std::vector<CCharString>&) const;   // 0x006F9240
+    void GetExtraEventNames(unsigned long, std::vector<CCharString>&) const;      // 0x006F9AC0
+#endif
     const CSmallVector<CEvent,32>* GetPExtraAnimEvents(unsigned long anim) const
     {
         CVectorMap<unsigned long,CSmallVector<CEvent,32> >::const_iterator it = AnimToExtraEventsMap.Find(anim);

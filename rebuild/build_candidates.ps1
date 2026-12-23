@@ -168732,7 +168732,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00656ef2'
-        Module = '_global'
+        Module = 'std::vector<std::pair<C3DVector,CCharString>>'
         Source = '00/65/global_PushBackCElement1600654dd400656ef2_00656ef2.cpp'
         TestSource = '00/65/global_PushBackCElement1600654dd400656ef2_00656ef2_test.cpp'
         PassPattern = '00656ef2_TEST PASS'
@@ -200879,7 +200879,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00471c19'
-        Module = 'CRetailList_00471c19'
+        Module = 'std::list<COpinionTransientOffset>'
         Source = '00/47/CRetailList00471c19_Insert_00471c19.cpp'
         TestSource = '00/47/CRetailList00471c19_Insert_00471c19_test.cpp'
         PassPattern = '00471c19_TEST PASS'
@@ -205875,7 +205875,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006f9240'
-        Module = 'CAnimationEventQuery_006f9240'
+        Module = 'NAnimationEvents::CManager'
         Source = '00/6f/CAnimationEventQuery006f9240_GetEmbeddedEventNames_006f9240.cpp'
         TestSource = '00/6f/CAnimationEventQuery006f9240_GetEmbeddedEventNames_006f9240_test.cpp'
         PassPattern = '006f9240_TEST PASS'
@@ -225915,7 +225915,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00471b73'
-        Module = 'CRetailList_00471b73'
+        Module = 'std::list<COpinionTransientOffset>'
         Source = '00/47/CRetailList00471b73_operator_00471b73.cpp'
         TestSource = '00/47/CRetailList00471b73_operator_00471b73_test.cpp'
         PassPattern = '00471b73_TEST PASS'
@@ -283662,7 +283662,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00471be9'
-        Module = 'CRetailList_SListValue18'
+        Module = 'std::list<COpinionTransientOffset>'
         Source = '00/47/CRetailListSListValue18_erase_00471be9.cpp'
         TestSource = '00/47/CRetailListSListValue18_erase_00471be9_test.cpp'
         PassPattern = '00471be9_TEST PASS'

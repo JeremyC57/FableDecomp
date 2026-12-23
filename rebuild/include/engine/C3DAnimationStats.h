@@ -16,6 +16,9 @@ class C3DAnimationStats:public CBaseObject{public:
 #ifdef FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33
  void GetAllEvents(std::vector<std::pair<CCharString,float> >& events) const;
 #endif
+#ifdef FABLE_RETAIL_C3DANIMATIONSTATS_GETALLEVENTNAMES
+ void GetAllEventNames(std::vector<CCharString>& names) const;   // 0x00A4EF90, Ego_r.pdb and FableWin.pdb (opt-in, B6: declaration only)
+#endif
 #ifdef FABLE_RETAIL_MESH_HAS_EVENT_PASS33
  bool HasEvent(const class CCharString& name) const;
 #endif

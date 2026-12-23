@@ -1,0 +1,17 @@
+??0CElement16_00654dd4@@QAE@ABU0@@Z	00654dd4
+??4CRetailList_00471b73@@QAEAAV0@ABV0@@Z	00471b73
+?CTCCreatureExpression_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00729a00
+?DestructMember_00729900@@YIXPAX@Z	00729900
+?FirstPass@CRenderHelper_006f9b20@@QAEXPAX0@Z	006f9240
+?GetEmbeddedEventNames@C3DAnimationStats@@QBEXPAX@Z	00a4ef90
+?GetEmbeddedEventNames@CAnimationEventQuery_006f9240@@QAEXJPAX@Z	006f9240
+?GetExtraEventNames@CManager@NAnimationEvents@@QBEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	006f9ac0
+?IncreaseHeroEnemyOfGuardsUntil@CTCVillage_Retail@@QAEXJ@Z	006588dc
+?Insert@CRetailList_00471c19@@QAEXUSIterator_00471c19@@PAX1@Z	00471c19
+?InsertGrow@CRetailVector_CElement16_00654dd4@@QAEXPAUCElement16_00654dd4@@ABU2@ABUSScalarTag@@K_N@Z	00656d5e
+?InsertRange@CRetailList_00471c19@@QAEXUSIterator_00471c19@@PAX1ABUSTag_00471c19@@@Z	00471c40
+?PushBack_CElement16_00654dd4_00656ef2@CRetailVector_CElement16_00654dd4@@QAEXABUCElement16_00654dd4@@@Z	00656ef2
+?Render@CRenderHelper_006f9b20@@QAEXPAX0@Z	006f9b20
+?SecondPass@CRenderHelper_006f9b20@@QAEXPAX0@Z	006f9ac0
+?erase@CRetailList_00471b73@@QAE?AUSListIterator@@U2@0@Z	00471be9
+?insert@CRetailList_00471b73@@QAEXUSListIterator@@USListConstIterator@@1@Z	00471c19

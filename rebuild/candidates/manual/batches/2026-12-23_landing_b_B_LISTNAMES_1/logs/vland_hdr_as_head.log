@@ -1,0 +1,20 @@
+addr       parity           behav  name
+006588dc   RELOCATION_MATCH PASS   IncreaseHeroEnemyOfGuardsUntil
+00729360   RELOCATION_MATCH PASS   CTCCreatureExpression
+
+WINS: 2
+  006588dc RELOCATION_MATCH CTCVillage::?IncreaseHeroEnemyOfGuardsUntil@CTCVillage@@QAEXJ@Z
+  00729360 RELOCATION_MATCH CTCCreatureExpression::??0CTCCreatureExpression@@QAE@AAVCThing@@@Z
+addr       parity           behav  name
+006f9240   RELOCATION_MATCH PASS   GetEmbeddedEventNames
+00729a00   WARN STANDIN_LEAF ??_GCTCCreatureExpression@@UAEPAXI@Z (catalog CTCCreatureExpression::`scalar_deleting_destructor'; names another function)
+00729a00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  006f9240 RELOCATION_MATCH NAnimationEvents::CManager::?GetEmbeddedEventNames@CManager@NAnimationEvents@@ABEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+  00729a00 RELOCATION_MATCH CTCCreatureExpression::??_GCTCCreatureExpression@@UAEPAXI@Z
+addr       parity           behav  name
+006f9ac0   RELOCATION_MATCH PASS   GetExtraEventNames
+
+WINS: 1
+  006f9ac0 RELOCATION_MATCH NAnimationEvents::CManager::?GetExtraEventNames@CManager@NAnimationEvents@@ABEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z

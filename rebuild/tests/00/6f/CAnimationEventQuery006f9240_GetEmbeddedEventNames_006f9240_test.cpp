@@ -1,28 +1,29 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-class C3DAnimationStats;
-static long g_destroyed = 0; static void* g_names = 0; static long g_event = -1; static bool g_has = false;
-struct SCountBlock { long m_references; void (*m_pfnDestroy)(const C3DAnimationStats*); const C3DAnimationStats* m_pObject; };
-static void Destroy(const C3DAnimationStats*) { ++g_destroyed; }
-struct CCountedPointer {
-    const C3DAnimationStats* m_pObject; SCountBlock* m_pCount;
-    CCountedPointer(const C3DAnimationStats* o, SCountBlock* c) : m_pObject(o), m_pCount(c) { if (c) ++c->m_references; }
-    CCountedPointer(const CCountedPointer& p) : m_pObject(p.m_pObject), m_pCount(p.m_pCount) { if (m_pCount) ++m_pCount->m_references; }
-    ~CCountedPointer() { if (m_pCount) { --m_pCount->m_references; if (m_pCount->m_references == 0) { m_pCount->m_pfnDestroy(m_pCount->m_pObject); delete m_pCount; } } m_pObject = 0; m_pCount = 0; }
-    const C3DAnimationStats* operator->() const { return m_pObject; }
-};
-class C3DAnimationStats { public: long m_id; void GetEmbeddedEventNames(void* names) const { g_names = names; } bool HasEmbeddedEvent(long event) const { g_event = event; return g_has; } };
-class C3DAnimationInfo { public: const C3DAnimationStats* m_pStats; SCountBlock* m_pCount; CCountedPointer GetAnimationStats() { return CCountedPointer(m_pStats, m_pCount); } };
-struct CAnimationBank { C3DAnimationInfo* m_pAnimations[4]; C3DAnimationInfo* GetAnimation(long i) { return m_pAnimations[i]; } };
-struct CQuery { void* __vftable; CAnimationBank* m_pBank; void GetEmbeddedEventNames(long animation, void* names) { CCountedPointer stats = m_pBank->GetAnimation(animation)->GetAnimationStats(); stats->GetEmbeddedEventNames(names); } };
+// Behaviour test for 0x006F9240: the row's GetEmbeddedEventNames looks the animation up, passes the caller's list to its stats and gives its share of them back.
+#define private public
+#include "../src/compiled/00/6f/CAnimationEventQuery006f9240_GetEmbeddedEventNames_006f9240.cpp"
+#include <stdio.h>
+#include <string.h>
+
+static unsigned long g_index; static const void* g_bank; static const void* g_stats; static const void* g_names; static int g_deleted; static CCPPointerInfo* g_info; static int g_room[4], g_anim[4];
+static void __fastcall Gone(void*) { ++g_deleted; }
+const C3DAnimationInfo* CMeshDataBank::PeekAnimation(unsigned long index) const { g_bank = this; g_index = index; return (const C3DAnimationInfo*)g_anim; }
+CCountedPointer<const C3DAnimationStats> C3DAnimationInfo::GetAnimationStats() const
+{
+    CCountedPointer<const C3DAnimationStats> p; void** w = (void**)&p;
+    w[0] = this == (const C3DAnimationInfo*)g_anim ? g_room : 0; w[1] = g_info; ++g_info->RefCount;
+    return p;
+}
+void C3DAnimationStats::GetAllEventNames(std::vector<CCharString>& names) const { g_stats = this; g_names = &names; }
 
 int main()
 {
-    C3DAnimationStats stats; stats.m_id = 7; SCountBlock* block = new SCountBlock; block->m_references = 1; block->m_pfnDestroy = Destroy; block->m_pObject = &stats;
-    C3DAnimationInfo info; info.m_pStats = &stats; info.m_pCount = block; CAnimationBank bank; bank.m_pAnimations[2] = &info; CQuery q; q.m_pBank = &bank; int out;
-    q.GetEmbeddedEventNames(2, &out); if (g_names != &out || block->m_references != 1 || g_destroyed != 0) { std::printf("006f9240_TEST FAIL\n"); return 1; }
-    block->m_references = 0; q.GetEmbeddedEventNames(2, 0); if (g_names != 0 || g_destroyed != 1) { std::printf("006f9240_TEST FAIL\n"); return 1; }
-    std::printf("006f9240_TEST PASS\n");
-    return 0;
+    static double room[64]; static int list[3]; static int bank[4];
+    NAnimationEvents::CManager& m = *(NAnimationEvents::CManager*)room; std::vector<CCharString>& names = *(std::vector<CCharString>*)list;
+    m.MeshDataBank = (const CMeshDataBank*)bank; g_info = new CCPPointerInfo(1, Gone, g_room);
+    m.GetEmbeddedEventNames(5, names);
+    bool ok = g_index == 5 && g_bank == bank && g_stats == g_room && g_names == &names && g_info->RefCount == 1 && g_deleted == 0;
+    g_info->RefCount = 0; g_names = 0; m.GetEmbeddedEventNames(6, names);      // the row holds the last share now
+    ok = ok && g_index == 6 && g_names == &names && g_deleted == 1;
+    printf(ok ? "006f9240_TEST PASS\n" : "006f9240_TEST FAIL %d\n", g_deleted);
+    return ok ? 0 : 1;
 }

@@ -1,51 +1,57 @@
-// Behaviour test for CTCCreatureExpression::CTCCreatureExpression @ 0x00729360: the expression-state list
-// starts empty (one sentinel node linked to itself) and the creature is not blinking.
-#include <cstdio>
-#include <cstdlib>
+// 0x00729360 CTCCreatureExpression's constructor: the row's function: CTCBase gets the owner, the state list is one sentinel linked to itself, Blinking is off
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "../src/compiled/00/72/CTCCreatureExpression_CTCCreatureExpression_00729360.cpp"
+#include <stdio.h>
+#include <string.h>
 #include <new>
-
-class CThing { public: int unused; };
-
-struct CTCBase_Calls {
-    virtual ~CTCBase_Calls() {}
-    CThing* ParentThing;
-    bool    ToBeRemoved;
-    bool    IsInGlobalUpdateTCs;
-    CTCBase_Calls(CThing* thing) : ParentThing(thing), ToBeRemoved(false), IsInGlobalUpdateTCs(false) {}
-};
-
-struct CExpressionState { unsigned char _body[0x14]; };
-
-template<class T>
-struct CRetailList {
-    struct node { node* next; node* prev; T value; };
-    node* head;
-    CRetailList() : head(0)
-    {
-        node* sentinel = (node*)std::malloc(sizeof(node));
-        sentinel->next = sentinel;
-        sentinel->prev = sentinel;
-        head = sentinel;
-    }
-    ~CRetailList() { std::free(head); }
-};
-
-class CTCCreatureExpression : public CTCBase_Calls { public:
-    CRetailList<CExpressionState> ExpressionStates;
-    bool                          Blinking;
-    CTCCreatureExpression(CThing* owner) : CTCBase_Calls(owner), Blinking(false) {}
-};
-
+static int g_base, g_base_gone; static CThing* g_parent;
+// Stand for the CTCBase functions of the class table and the class's own virtuals
+CTCBase::CTCBase(CThing& parent) : ParentThing(&parent), ToBeRemoved(false), IsInGlobalUpdateTCs(false) { ++g_base; g_parent = &parent; }
+CTCBase::~CTCBase() { ++g_base_gone; }
+CCharString::CCharString() : PStringData(0) {}
+CCharString::CCharString(const CCharString&) : PStringData(0) {}
+CCharString::~CCharString() {}
+bool CTCCreatureExpression::HasFrameUpdate() const { return true; }
+void CTCCreatureExpression::FrameUpdate() {}
+ETCInterfaceType CTCCreatureExpression::GetInterfaceType() const { return TCI_CREATURE_EXPRESSION; }
+CCharString CTCCreatureExpression::GetClassTypeName() const { return CCharString(); }
+CBaseClass::CBaseClass() {}
+CBaseClass::~CBaseClass() {}
+CBaseClassNonCopyable::CBaseClassNonCopyable() {}
+CBaseClassNonCopyable::~CBaseClassNonCopyable() {}
+void CTCBase::HandleMessage(NTCMessages::CMessageBase const &) {}
+void CTCBase::GlobalUpdate(bool) {}
+bool CTCBase::IsCopyable() const { return false; }
+bool CTCBase::IsDriver() const { return false; }
+bool CTCBase::IsComponentSerialisable() const { return false; }
+bool CTCBase::IsSerialisableForHeroState() const { return false; }
+bool CTCBase::IsSerialiseCreatable() const { return false; }
+bool CTCBase::IsFreeForDeletion() const { return false; }
+bool CTCBase::Validate(CCharString &) const { return false; }
+void CTCBase::OnSetInLimbo(bool) {}
+void CTCBase::OnLevelUnload() {}
+void CTCBase::OnKill() {}
+void CTCBase::OnDie() {}
+void CTCBase::Copy(CTCBase const &) {}
+void CTCBase::DrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo const &) {}
+void CTCBase::BulletTimeFrameUpdate() {}
+void CTCBase::FrameUpdate() {}
+bool CTCBase::HasFrameUpdate() const { return false; }
+void CTCBase::RenderUpdate(float) {}
+void CTCBase::OnInitialActivate() {}
+void CTCBase::InitialActivate() {}
+void CTCBase::OnCreate() {}
+void CTCBase::ConstructFromParams(CTCParamsBase const &) {}
+void CTCBase::OnRemove() {}
+void CTCBase::OnSerialise(CPersistContext &,bool) {}
 int main()
 {
-    CThing owner;
-    unsigned char storage[sizeof(CTCCreatureExpression)];
-    for (unsigned i = 0; i < sizeof(storage); ++i) storage[i] = 0xCD;
-    CTCCreatureExpression* p = new (storage) CTCCreatureExpression(&owner);
-    CRetailList<CExpressionState>::node* h = p->ExpressionStates.head;
-    bool ok = p->ParentThing == &owner && h != 0 && h->next == h && h->prev == h && !p->Blinking;
-    p->~CTCCreatureExpression();
-    if (!ok) { std::printf("00729360_TEST FAIL\n"); return 1; }
-    std::printf("00729360_TEST PASS\n");
-    return 0;
+    static unsigned char thing[0x200]; union { double align; unsigned char bytes[0x40]; } body; memset(&body, 0xCD, sizeof body);
+    CTCCreatureExpression* p = new (body.bytes) CTCCreatureExpression(*(CThing*)thing);
+    void** node = *(void***)(body.bytes + 0x0C);
+    bool ok = sizeof(CTCCreatureExpression) == 0x14 && g_base == 1 && g_parent == (CThing*)thing && *(void**)(body.bytes + 4) == thing
+        && node[0] == node && node[1] == node && body.bytes[0x10] == 0 && body.bytes[0x14] == 0xCD && p->GetInterfaceType() == TCI_CREATURE_EXPRESSION;
+    printf(ok ? "00729360_TEST PASS\n" : "00729360_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

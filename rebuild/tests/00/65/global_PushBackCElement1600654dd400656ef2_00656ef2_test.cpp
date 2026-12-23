@@ -1,11 +1,25 @@
-#include <cstdio>
-#include <new>
-static int g_c = 0, g_g = 0; struct E { unsigned char b[4]; E() {} E(const E& o) { ++g_c; b[0] = o.b[0]; } };
-struct Tg { Tg() {} }; struct V { E* f; E* l; E* e; void G(E*, const E&, const Tg&, unsigned long, bool) { ++g_g; } void P(const E& v) { if (l != e) { new (l) E(v); ++l; } else G(l, v, Tg(), 1, true); } };
+// Behaviour test for 0x00656EF2: the row's push_back copies the element into the spare place; a full vector calls the overflow function once, for one element at the end.
+#include "../src/compiled/00/65/global_PushBackCElement1600654dd400656ef2_00656ef2.cpp"
+#include <stdio.h>
+#include <string.h>
+
+static int g_copies, g_grow; static TPositionAndName* g_pos; static unsigned int g_count; static bool g_atend;
+CCharString::CCharString(const CCharString& o) { ++g_copies; *(void**)this = *(void* const*)&o; }
+void std::vector<TPositionAndName>::_M_insert_overflow(TPositionAndName* pos, const TPositionAndName&, const std::__false_type&, unsigned int n, bool atend)
+{
+    ++g_grow; g_pos = pos; g_count = n; g_atend = atend;
+}
+
 int main()
 {
-    unsigned char buf[8]; V v; v.f = (E*)buf; v.l = v.f; v.e = v.f + 2; E x; x.b[0] = 9; v.P(x); v.P(x); v.P(x); if (g_c != 2 || g_g != 1 || v.l != v.f + 2 || v.f[1].b[0] != 9) { std::printf("00656ef2_TEST FAIL\n"); return 1; }
-
-    std::printf("00656ef2_TEST PASS\n");
-    return 0;
+    struct { float x, y, z; void* text; } room[2], item = { 1.0f, 2.0f, 3.0f, &item };
+    memset(room, 0, sizeof(room));
+    void* v[3] = { room, room, room + 1 };
+    std::vector<TPositionAndName>& names = *(std::vector<TPositionAndName>*)v; const TPositionAndName& one = *(const TPositionAndName*)&item;
+    names.push_back(one);
+    bool ok = sizeof(TPositionAndName) == 16 && g_copies == 1 && g_grow == 0 && v[0] == room && v[1] == room + 1 && memcmp(room, &item, 16) == 0;
+    names.push_back(one);
+    ok = ok && g_copies == 1 && g_grow == 1 && g_pos == (TPositionAndName*)(room + 1) && g_count == 1 && g_atend && v[1] == room + 1;
+    printf(ok ? "00656ef2_TEST PASS\n" : "00656ef2_TEST FAIL %d %d\n", g_copies, g_grow);
+    return ok ? 0 : 1;
 }

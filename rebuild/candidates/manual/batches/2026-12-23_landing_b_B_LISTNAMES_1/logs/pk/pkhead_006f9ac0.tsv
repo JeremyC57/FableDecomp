@@ -1,0 +1,7 @@
+# leaf ?GetExtraEventNames@CManager@NAnimationEvents@@QBEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CFillEventNames@NAnimationEvents@@QAE@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@ABVCSymbolMap@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?End@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?Find@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QBEPBVCEvent@NAnimationEvents@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?end@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QBEPBVCEvent@NAnimationEvents@@XZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?GetPExtraAnimEvents@CManager@NAnimationEvents@@QBEPBV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@K@Z

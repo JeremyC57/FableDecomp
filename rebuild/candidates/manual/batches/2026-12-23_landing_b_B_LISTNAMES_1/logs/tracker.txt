@@ -1,0 +1,16 @@
+moves 13 expected 13
+
+MOVE	00471b73	split_fixable	->	agree_pdb	1	??4?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	00471be9	split_unknown	->	agree_std	1	?erase@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE?AU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@2@U32@0@Z
+MOVE	00471c19	split_unknown	->	agree_std	1	??$insert@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@1@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@1@1@Z
+MOVE	00471c40	split_unknown	->	agree_std	1	??$_M_insert_dispatch@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@1@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@1@1ABU__false_type@1@@Z
+MOVE	00654dd4	split_unknown	->	agree_std	1	??0?$pair@VC3DVector@@VCCharString@@@std@@QAE@ABU01@@Z
+MOVE	00656d5e	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@IAEXPAU?$pair@VC3DVector@@VCCharString@@@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	00656ef2	split_unknown	->	agree_std	1	?push_back@?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAEXABU?$pair@VC3DVector@@VCCharString@@@2@@Z
+MOVE	006588dc	split_fixable	->	agree_pdb	1	?IncreaseHeroEnemyOfGuardsUntil@CTCVillage@@QAEXJ@Z
+MOVE	006f9240	split_unknown	->	agree_pdb	1	?GetEmbeddedEventNames@CManager@NAnimationEvents@@ABEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+MOVE	006f9ac0	split_unknown	->	agree_pdb	1	?GetExtraEventNames@CManager@NAnimationEvents@@ABEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+MOVE	006f9b20	split_fixable	->	agree_pdb	1	?GetEventNames@CManager@NAnimationEvents@@QBEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+MOVE	00729900	split_unknown	->	agree_std	1	??1?$_List_base@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAE@XZ
+MOVE	00729a00	agree_unverified	->	agree_pdb	1	??_GCTCCreatureExpression@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

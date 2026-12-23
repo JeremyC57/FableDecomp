@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/47/CRetailList00471b73_operator_00471b73_test.cpp: new local class Node (no shared header)
+NOTE	rebuild/tests/00/47/CRetailListSListValue18_erase_00471be9_test.cpp: new local class Node (no shared header)

@@ -1,0 +1,22 @@
+orphan check: 17 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14231 live self addresses added)
+orphan check: 17 symbols lose their last address
+orphan check: 15 landed candidate objects
+orphan check: preprocessor cache 1 hits, 14 preprocessed, 1 hits repeated in full, 0 differ
+orphan check: symbol cache 15 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CElement16_00654dd4@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CRetailList_00471b73@@QAEAAV0@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreatureExpression_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_00729900@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FirstPass@CRenderHelper_006f9b20@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEmbeddedEventNames@C3DAnimationStats@@QBEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEmbeddedEventNames@CAnimationEventQuery_006f9240@@QAEXJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetExtraEventNames@CManager@NAnimationEvents@@QBEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IncreaseHeroEnemyOfGuardsUntil@CTCVillage_Retail@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CRetailList_00471c19@@QAEXUSIterator_00471c19@@PAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CRetailVector_CElement16_00654dd4@@QAEXPAUCElement16_00654dd4@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertRange@CRetailList_00471c19@@QAEXUSIterator_00471c19@@PAX1ABUSTag_00471c19@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_CElement16_00654dd4_00656ef2@CRetailVector_CElement16_00654dd4@@QAEXABUCElement16_00654dd4@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Render@CRenderHelper_006f9b20@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SecondPass@CRenderHelper_006f9b20@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CRetailList_00471b73@@QAE?AUSListIterator@@U2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@CRetailList_00471b73@@QAEXUSListIterator@@USListConstIterator@@1@Z: 0 landed objects define or reference it, 0 not cleared

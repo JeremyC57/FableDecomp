@@ -1,0 +1,6 @@
+# leaf ?erase@CRetailList_SListValue18@@QAE?AU_List_iterator@@U2@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0_List_iterator@@QAE@PAU_List_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0_List_iterator@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??9_List_iterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??E_List_iterator@@QAE?AU0@H@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?erase@CRetailList_SListValue18@@QAE?AU_List_iterator@@U2@@Z
