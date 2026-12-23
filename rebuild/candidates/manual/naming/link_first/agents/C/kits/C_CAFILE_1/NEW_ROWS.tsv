@@ -1,0 +1,2 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+00401620	CAFile	~CAFile	5	e9db8c5900	00/40/CAFile_CAFile_00401620.cpp	00/40/CAFile_CAFile_00401620_test.cpp	00401620_TEST PASS	/Gr /GS		add

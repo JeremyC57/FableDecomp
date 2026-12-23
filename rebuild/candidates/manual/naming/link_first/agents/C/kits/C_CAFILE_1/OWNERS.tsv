@@ -1,0 +1,13 @@
+address	leaf
+004016b0	?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z
+00402510	?GFMain@@YIJPAUHINSTANCE__@@PADH@Z
+00409730	?VerifySignature@CUserProfileManager@@SI_NABVCWideString@@@Z
+004473a0	??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z
+0049dd50	?CopyFileInternal@CWorld@@IBEXABVCWideString@@0@Z
+004fbde0	?SaveWorldToBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z
+00506d40	?LoadRegionGraph@CWorldMap@@QAEXABVCWideString@@@Z
+00560d00	?LogOnToRegistrationServer@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@AAVCCharString@@@Z
+006f92a0	?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z
+006f9f90	?LoadBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z
+009b08c0	?Compile@CDefinitionManager@@QAEXXZ
+00a3a410	?AddFile@CWADBank@@QAEXABVCWideString@@@Z

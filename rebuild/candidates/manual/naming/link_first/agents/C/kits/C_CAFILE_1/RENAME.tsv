@@ -1,0 +1,13 @@
+old	new	address	note
+?CDiskFileWin32_vftable@@3PBXB	??_7CDiskFileWin32@@6B@	004016b0	the call / reference to 0x0122D06C (respell_batch)
+?Member599270@@YIXPAX@Z	?Close@CDiskFileWin32@@UAEXXZ	004016b0	the call / reference to 0x0099A920 (respell_batch)
+?BaseDtor_0099a300@@YIXPAX@Z	??1CBaseClassNonCopyable@@MAE@XZ	004016b0	the call / reference to 0x0099A300 (respell_batch)
+??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	00402510	the call / reference to 0x0099A300 (respell_batch)
+??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	00409730	the call / reference to 0x0099A300 (respell_batch)
+??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	0049dd50	the call / reference to 0x0099A300 (respell_batch)
+??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	004fbde0	the call / reference to 0x0099A300 (respell_batch)
+??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	00506d40	the call / reference to 0x0099A300 (respell_batch)
+??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	006f92a0	the call / reference to 0x0099A300 (respell_batch)
+??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	006f9f90	the call / reference to 0x0099A300 (respell_batch)
+??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	009b08c0	the call / reference to 0x0099A300 (respell_batch)
+??1CAFile@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	00a3a410	the call / reference to 0x0099A300 (respell_batch)
