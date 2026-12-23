@@ -1179,6 +1179,13 @@ PDB spelling in condition 4, because no PDB has these classes; the row and the k
 compiler's own form stores) and 3 (match) stay. The answer covers these five rows only: any other default constructor, and any other row
 that would use this library as its proof, needs a new question to the owner.
 
+**Four libpk item destructors by name (owner, 2026-12-23).** Asked "Do you want to allow the compiler-generated form for all four functions, 0x00C202F0, 0x00C1FEA0, 0x00C1FEF0 and
+0x00C1F540, or only for 0x00C202F0?", the owner answered: "you can allow the compiler generated. from what you said that is most likely how retail did it". The four are ~CNamedItem,
+~CHashedItem, ~CKeyedItem and ~CSingleItemTable. libpk has no PDB and no debug library, so the proof is the exe: none of the four stores its own class table, only those of the base and of
+the member (0x012B3420, 0x012B3444). For 0x00C202F0 this settles the form: it calls the string destructor before those stores, and a written-out body stores its own table first (80 bytes, retail 74).
+For the other three it only fits. In addition one source without declared destructors gives the four functions and the deleting destructors that call them. Conditions: each function matches retail in
+the gate, the landed copies are compared with the home, and a function that does not match stays written out. The answer covers these four addresses only.
+
 ## 2026-12-19 night owner decision: rule 3 home changes approved at scale (pilot closed at 19 homes)
 **Status (2026-12-20, CONFIRMED for two shapes):** verification at ee6c74d765 (lane_tools/link_first/coordinator/resume2/r3v_evidence/): 17 rule 3 homes, 51 copies all comdat_cmp IDENTICAL, 0 LNK2005 on home symbols in a link without /FORCE:MULTIPLE, helpers removed by /OPT:REF. CONFIRMED at scale: (a) inline + address-of scaffolding helper in the row (10 homes) and (b) the body in a guarded header opt-in + helper (4 homes). The in-class / registration-unit form with no helper (homes 1 and 19) and the Option S thin form (home 4) are allowed too, but each producer's first three kits of those forms go to main for a look before queueing. The shape list in point 1 below was written before this check and named the forms loosely; this paragraph replaces it. ship.sh stops a home-change kit unless step 6b reads every new-self definer as an identical pick-any copy and the README lists the homes. gthin stays on its five-home mini-pilot. Earlier text: **Status: PENDING coordinator verification** (owner, after this was written: "Just be sure before you apply the rule"). No home-change kit outside the granted pilot slots gates until main sends "RULE 3 CONFIRMED". Before confirming, main must:
 (i) land the 9 granted pilot homes (2, 7, 12-18) as ordinary kits and check each one's shape;
@@ -1901,7 +1908,7 @@ An EH funclet row has no code of its own; its bytes stand in the `.text$x` tied 
 `leafeq.py --eh` (`coordinator/kit/leafeq_eh.py`): the parent's section, its COMDAT selection, and every section tied to it. One rule for builder and gate, `funclet_row.py`: the
 parent has its own LEAFEQ.tsv line as a row of the kit, or it stands in the kit's OPTION_S.tsv (thin row or unit) and the kit moves a function into that unit. Any other funclet row
 stays in step 7c; in LEAFEQ.tsv it is a stop. The parent's map lines count for the funclet too; a renamed name that neither gives is a FAIL that names it.
-- `HOME_CHANGE.tsv` (address, from, to, rule) only states a change NODUPLICATES to ANY and is measured; it may hold the five reverb rows of the owner's decision above and
+- `HOME_CHANGE.tsv` (address, from, to, rule) only states a change NODUPLICATES to ANY and is measured; it may hold the five reverb rows and the four libpk item destructors of the owner's decisions above and
   0x00C09B70 ~CItemList (GEN_CTR_1, 2026-12-22, coordinator: a rule 3 home in the confirmed form "Inline-dtor header opt-in + DEFDTOR harness home"), nothing else. The next such parent takes a line in `home_change.py` after review.
 - `LEAFEQ_SITE.tsv` (address, section, offset, head_name, new_name): one relocation in a funclet of the row's parent whose old name stood for two retail functions; the target is decoded from Fable.exe.
   (Coordinator, 2026-12-22: also in another funclet of the same parent, because all of them share one `.text$x` and each funclet row compares it whole. The proof is the same at that place: opcode, place and target read in the exe. Never in the handler.)
