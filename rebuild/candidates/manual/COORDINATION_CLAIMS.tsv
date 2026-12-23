@@ -3350,3 +3350,58 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/NShape_STLHelpers.h	naming	claimed	plan O2_10: add-only opt-in
 2026-12-23	B	rebuild/include/stlport/fable_map.h	naming	claimed	plan O2_10: add-only opt-in, only if no row form works
 2026-12-23	B	0051a2f0,007f9f00,007f9ff0,007fa0e0,007fa160,007fa450,007faa20,007fac80,0080ac10,00756d00,007b4f20,007b5030,00b12ef0	naming	claimed	B_CALLERNAMES_4, plans O2_9 and O2_10 of the original lists
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveManagerDecal.h	naming	claimed	plan K1_20: declarations only
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveManagerWeatherMask.h	naming	claimed	plan K1_20: declarations only
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveManagerLines.h	naming	claimed	plan K1_20: declarations only
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveManagerWeaponTrails.h	naming	claimed	plan K1_20: declarations only
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveChangerManager.h	naming	claimed	plan K1_20: declarations only
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveGroupManager.h	naming	claimed	plan K1_20: declarations only
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveManager2DParticleGroup.h	naming	claimed	plan K1_20: declarations only
+2026-12-23	B	rebuild/include/engine/C3DAnimFile.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DAnimFileBoneMaskChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DAnimFileHelpersChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DAnimFileLoader.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DAnimFileMovementVectorChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DAnimFileObjectChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DAnimFileRootChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DAnimFileSequenceChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DAnimFileXAllocationSizeChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DAnimFileXLoader.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DAnimFileXSequenceChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFile.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileBoneChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileClothChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileConvexVolumeChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileDummyObjectChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileEngineMaterialChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileGroupChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileHelperPointChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileHelpersChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileLoader.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileMapChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileMaterialChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileMaterialExtChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileMaterialListChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFilePartitionChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFilePrimitiveChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileRootChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileSmoothingGroupsChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileSubMeshChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileTransformationChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileTrianglesChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileUniqueVerticesChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileVerticesChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileXAnimatedPrimitiveBlockChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileXAnimatedPrimitiveChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileXBoundingBoxChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileXBoundingSphereChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileXLoader.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileXMappingInfoChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileXTextureIndexChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileXTriangleStripChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileXUVTangentChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/C3DMeshFileXVertexDataChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/CChunkedFile.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/CChunkedFileChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/CChunkedFileLoader.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
+2026-12-23	B	rebuild/include/engine/CChunkedFileRawDataChunk.h	naming	claimed	plan B_CHUNKTABLES_1 (with K3_12): virtual functions of the chunk classes, offered by A
