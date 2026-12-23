@@ -1,0 +1,4 @@
+??0C3DBoundingSphere@@QAE@ABV0@@Z
+?GetBoundingSphere@C3DMeshInfo@@QBE?AVC3DBoundingSphere@@XZ
+?GetRadius@C3DBoundingSphere@@QBEMXZ
+?Normalise@CRightHandedSet@@QAEXXZ

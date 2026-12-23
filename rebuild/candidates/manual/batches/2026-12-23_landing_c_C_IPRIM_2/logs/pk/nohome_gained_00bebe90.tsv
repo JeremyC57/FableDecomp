@@ -1,0 +1,10 @@
+??$_Destroy@PAE@std@@YAXPAE0@Z
+??$__copy_ptrs@PAEPAE@std@@YAPAEPAE00ABU__true_type@0@@Z
+??$__destroy@PAEE@std@@YAXPAE00@Z
+??$__destroy_aux@PAE@std@@YAXPAE0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??4?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAEAAV01@ABV01@@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+?clear@?$vector@EV?$allocator@E@std@@@std@@QAEXXZ
+?end@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ

@@ -69,6 +69,20 @@ public:
     // Ego_r and FableWin. Native 00B242A7 passes its stack matrix, then sends it to CEngineCamera::ClipBox.
     void CalculateMatrix(class CMatrix3x4& matrix) const;
 #endif
+#ifdef FABLE_RETAIL_C3DBOUNDINGBOX_EXPANDTOUNION
+    // Retail opt-in (row 0x00BC5FF0 CEngineInternalPrimitiveGroup::GetBoundingBoxWorldSpace): FableWin.pdb
+    // ?ExpandToUnion@C3DBoundingBox@@QAEXABV1@@Z (0x02E34580), inline in retail (0x00BC6035..0x00BC60B1: the three minima, then the
+    // three maxima, each compared and stored alone). Body only; no layout change.
+public:
+    void ExpandToUnion(const C3DBoundingBox& other) {
+        if (MinCoord.X > other.MinCoord.X) MinCoord.X = other.MinCoord.X;
+        if (MinCoord.Y > other.MinCoord.Y) MinCoord.Y = other.MinCoord.Y;
+        if (MinCoord.Z > other.MinCoord.Z) MinCoord.Z = other.MinCoord.Z;
+        if (MaxCoord.X < other.MaxCoord.X) MaxCoord.X = other.MaxCoord.X;
+        if (MaxCoord.Y < other.MaxCoord.Y) MaxCoord.Y = other.MaxCoord.Y;
+        if (MaxCoord.Z < other.MaxCoord.Z) MaxCoord.Z = other.MaxCoord.Z;
+    }
+#endif
 private:
     C3DVector MinCoord;
     C3DVector MaxCoord;

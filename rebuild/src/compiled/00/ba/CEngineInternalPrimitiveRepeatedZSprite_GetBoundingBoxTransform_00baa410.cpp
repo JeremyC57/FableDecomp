@@ -1,4 +1,13 @@
-// Leaf: ?CEngineInternalPrimitiveRepeatedZSprite_GetBoundingBoxTransform@@YIDPADHPAX@Z
-struct Base00baa410 { void m(void* matrix); };
-char __fastcall CEngineInternalPrimitiveRepeatedZSprite_GetBoundingBoxTransform(char* sprite, int _edx, void* matrix){ ((Base00baa410*)(sprite+0x74))->m(matrix); return 1; }
-// Stand-in (owner rule 2026-11-05): CEngineInternalPrimitiveRepeatedZSprite_GetBoundingBoxTransform for CEngineInternalPrimitiveRepeatedZSprite::GetBoundingBoxTransform; RTTI vtable slot ?GetBoundingBoxTransform@CEngineInternalPrimitiveRepeatedZSprite@@UAE_NAAVCMatrix3x4@@@Z + PDB name set (egor/fablewin).
+// CEngineInternalPrimitiveRepeatedZSprite::GetBoundingBoxTransform(CMatrix3x4& transform) -- the group's own bounding box as a matrix; always true
+// Leaf: ?GetBoundingBoxTransform@CEngineInternalPrimitiveRepeatedZSprite@@UAE_NAAVCMatrix3x4@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00BAA410.
+// Identity: slot 16 of CEngineInternalPrimitiveRepeatedZSprite's vftable 0x012A524C and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
+#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
+#define FABLE_RETAIL_C3DBOUNDINGBOX_CALCULATE_MATRIX_PASS32
+#include "engine/CEngineInternalPrimitiveRepeatedZSprite.h"
+bool CEngineInternalPrimitiveRepeatedZSprite::GetBoundingBoxTransform(CMatrix3x4& transform)
+{
+    BoundingBox.CalculateMatrix(transform);
+    return true;
+}

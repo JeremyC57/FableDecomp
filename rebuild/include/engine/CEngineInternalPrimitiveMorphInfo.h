@@ -10,6 +10,9 @@
 class C3DMesh2;
 class CEngineInternalPrimitiveMorphInfo {
 public:
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_CTOR_DECL
+ CEngineInternalPrimitiveMorphInfo();                                    // 0x00BAA250 (opt-in, rows 0x00BD9710, 0x00BD9940): landed, called out of line
+#endif
 #ifdef FABLE_RETAIL_ENGINE_MORPH_INFO_DESTRUCTION
  ~CEngineInternalPrimitiveMorphInfo();
 #endif
@@ -25,6 +28,12 @@ public:
  // ?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z.
  // Declaration only. Needs engine/CEngineTextureMorph.h.
  void InitialiseCompositeSurfaces(const std::vector<CEngineTextureMorph>& texture_morphs);
+#endif
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMORPHINFO_SETHIDDENMATERIALS
+ // Opt-in (row 0x00BEBE90 and its callers, the Update functions of the morphed meshes): Ego_r.pdb 0x00AA4CD0 / FableWin.pdb 0x02EE4090
+ // ?SetHiddenMaterials@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z.
+ // A declaration only: no layout change.
+ void SetHiddenMaterials(const std::set<CCharString>& hidden_material_names);   // 0x00BEBE90
 #endif
  CVectorMap<std::pair<long,long>,CEngineTextureDecal> TextureDecals;
  CVectorMap<long,CCompositeSurfaceInfo> CompositeSurfaces;

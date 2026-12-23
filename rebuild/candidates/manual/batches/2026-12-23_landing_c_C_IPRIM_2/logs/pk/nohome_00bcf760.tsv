@@ -1,0 +1,7 @@
+??0C3DBoundingSphere@@QAE@ABV0@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CMatrix3x3@@QAE@MMMMMMMMM@Z
+?GetBoundingSphere@C3DMeshInfo@@QBE?AVC3DBoundingSphere@@XZ
+?GetRadius@C3DBoundingSphere@@QBEMXZ
+?Normalise@CRightHandedSet@@QAEXXZ
+?Rotate@@YAXAAVCMatrix3x4@@ABUCMatrix3x3@@@Z

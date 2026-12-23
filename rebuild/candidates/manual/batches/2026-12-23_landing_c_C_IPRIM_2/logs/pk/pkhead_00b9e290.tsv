@@ -1,0 +1,5 @@
+# leaf ?CEngineInternalPrimitive2DStaticMesh_GetBoundingBoxTransform@@YI_NPAUCEngineInternalPrimitive2DStaticMesh@@HAAVCMatrix3x4@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	372	-	n	n	??XCMatrix3x4@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	static	4	-	n	n	?GetMeshInfo@@YAPAVC3DMeshInfo@@PBUCEngineInternalPrimitive2DStaticMesh@@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0C3DBoundingBox@@QAE@ABV0@@Z
