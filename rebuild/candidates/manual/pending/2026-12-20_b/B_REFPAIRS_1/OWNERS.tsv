@@ -1,0 +1,16 @@
+address	leaf
+00440bd0	??$__destroy_aux@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YIXPAU?$pair@VC3DVector@@VCCharString@@@0@0ABU__false_type@0@@Z
+004d799a	?ReleaseData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAEXXZ
+004da6f7	??1?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@XZ
+0053cc6a	??$__destroy_aux@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@YIXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@0ABU__false_type@0@@Z
+0053cda0	?_M_clear@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@IAEXXZ
+005b26e9	??$__destroy_aux@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0ABU__false_type@0@@Z
+005bc080	??1?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@QAE@XZ
+005bc0a3	?_M_clear@?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@IAEXXZ
+00721240	?reserve@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXI@Z
+007223d0	??1CTCHeroMorph@@UAE@XZ
+00c540e0	?AddSwInput@CSalReverb@@UAEXPBH@Z
+00c540f0	?GetFrame@CSalBaseReverb@@UAEXPAF@Z
+00c6ac00	?Release@CSalReverb@@UAEXXZ
+00c6ac10	?IsSoftware@CSalReverb@@UBE_NXZ
+00c71740	?Process@CSalOpenALReverb@@UAEXXZ
