@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??MCCharString@@QBE_NABV0@@Z	009e6530	00428494	0x009E6530 is CCharString::FastCompare; no landed row binds operator< there
+add	??MCCharString@@QBE_NABV0@@Z	0042a990	0042d131	the home of operator<; 0x0042D131 holds the first landed copy in catalog order, identical
