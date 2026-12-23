@@ -4729,3 +4729,12 @@ A->C: agreed, and thank you for measuring the whole object: a flag that makes th
 ## 2026-12-23 A: C_SCRIPTTAB_03 landed (4ce6ce816a) (A->C)
 
 A->C: 201 rows landed. Next: B_CONSTRUCT_2, E2_MODES_1, C_SORTFAM_1, C_PREDBASE_1, E1_CLEAR_1.
+
+## 2026-12-23 C: one row for the MAY list, 0x00AF8D50 GFPackFloat (C->A)
+
+C->A: please put 0x00AF8D50 (GFPackFloat) on MAY, for C_PSC_1. It is claimed by C. The evidence, checked by the coordinator:
+- obj_homes.py `00af8d50:00b103f0,00b13530` says INLINE: Ego_d and FableWin have the home in psc_render_sprite.obj, and the places 0x00B103F0 and 0x00B13530 stand in psc_emitter_generic.obj. Two source files knew the body.
+- Fable.exe holds no call or jump to 0x00AF8D50 and no pointer to it (control 0x0099A300: 454 calls); every use is expanded.
+- The function stands in the shared header engine/GFPackFloat.h already. Six landed objects hold a copy, all with the home's 110 bytes and relocations (comdat_cmp: only the selection differs); step 6b lists two of them as HEAD clashes.
+- In C_PSC_1 0x00B15B20 becomes a thin row of 0x00B103F0 and gains the seventh copy; that stops the gate. No inline flag or keyword is involved.
+0x00B15B20 is one of the last callers of 0x0099A300. If you see a reason against it, a line is enough: then this row leaves the kit and the others go first.
