@@ -1,0 +1,11 @@
+address	name	evidence
+00471a4f	std::vector<std::pair<unsigned long, CAnimationEntry> >::_M_clear	destroys the elements through 0x00454404 and frees the block; called by the assignment 0x00471865 (STLport 4.6 name; both PDBs are Dinkumware builds)
+0056d0c0	CDefinitionManager::GetDef<CCameraModeDef>	FableWin.pdb; by index; called by InitManualCameraList 0x0069A010, InitSpecialCameraList 0x0069A1A0 and PushZTargetMode 0x00698E40
+005e31f0	std::vector<std::pair<unsigned long, CAnimationEntry> >::_M_insert_overflow	called by push_back 0x005E36B0 (STLport 4.6 name; both PDBs are Dinkumware builds)
+005e34b0	std::__final_insertion_sort<std::pair<unsigned long, CAnimationEntry>*>	called by sort 0x005E3CD0; calls 0x005E2E50 and 0x005E1AC0 (STLport 4.6 name; both PDBs are Dinkumware builds)
+005e3620	CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >::Insert	FableWin.pdb; calls _M_insert_overflow 0x005E29D0 of the same vector
+005e3cd0	std::sort<std::pair<unsigned long, CAnimationEntry>*>	calls the introsort loop 0x005E3B50 and 0x005E34B0 (STLport 4.6 name; both PDBs are Dinkumware builds)
+0069ce80	CDefinitionManager::GetDef<CCameraManagerDef>	FableWin.pdb; by index; called by CGameCameraManager 0x0069A8B0, 0x0069A920 and 0x0069AC90
+0069d2b0	std::__destroy_aux<CDefPointer<CCameraModeDef const>*>	releases each definition pointer of a range (STLport 4.6 name; both PDBs are Dinkumware builds)
+00ad90c0	CVertexGroupBlock::Clear	Ego_r.pdb / FableWin.pdb; clears Groups and GroupToIndexMap
+00419650	CRegion::GetPRegionDef	Ego_r.pdb / FableWin.pdb; returns the pointer at +0x24; the landed self

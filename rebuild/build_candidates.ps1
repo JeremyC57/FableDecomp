@@ -17682,7 +17682,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00471a4f'
-        Module = '_global'
+        Module = 'std::vector<std::pair<unsigned long, CAnimationEntry> >'
         Source = '00/47/CActiveFile_OnReadFinished_00471a4f.cpp'
         TestSource = '00/47/CActiveFile_OnReadFinished_00471a4f_test.cpp'
         PassPattern = 'AUTO_TINY_00471a4f_TEST PASS'
@@ -170967,7 +170967,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005e3cd0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5e/global_SortSElement20005e3cd0_005e3cd0.cpp'
         TestSource = '00/5e/global_SortSElement20005e3cd0_005e3cd0_test.cpp'
         PassPattern = '005e3cd0_TEST PASS'
@@ -171067,7 +171067,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005e34b0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5e/global_FinalInsertionSortSElement20005e34b0_005e34b0.cpp'
         TestSource = '00/5e/global_FinalInsertionSortSElement20005e34b0_005e34b0_test.cpp'
         PassPattern = '005e34b0_TEST PASS'
@@ -180233,7 +180233,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0069d2b0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/69/global_Destroy0069d2b0_0069d2b0.cpp'
         TestSource = '00/69/global_Destroy0069d2b0_0069d2b0_test.cpp'
         PassPattern = '0069d2b0_TEST PASS'
@@ -200621,7 +200621,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad90c0'
-        Module = 'CByteVectorTreePair00ad90c0'
+        Module = 'CVertexGroupBlock'
         Source = '00/ad/CByteVectorTreePair00ad90c0_Clear_00ad90c0.cpp'
         TestSource = '00/ad/CByteVectorTreePair00ad90c0_Clear_00ad90c0_test.cpp'
         PassPattern = '00ad90c0_TEST PASS'
@@ -248975,7 +248975,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005e3620'
-        Module = 'CKeyedCountedList'
+        Module = 'CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >'
         Source = '00/5e/CKeyedCountedList_Add_005e3620.cpp'
         TestSource = '00/5e/CKeyedCountedList_Add_005e3620_test.cpp'
         PassPattern = '005e3620_TEST PASS'
@@ -275855,7 +275855,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005e31f0'
-        Module = '_global'
+        Module = 'std::vector<std::pair<unsigned long, CAnimationEntry> >'
         Source = '00/5e/global_CTargetPointVectorReserveAndCopy_005e31f0.cpp'
         TestSource = '00/5e/global_CTargetPointVectorReserveAndCopy_005e31f0_test.cpp'
         PassPattern = '005e31f0_TEST PASS'

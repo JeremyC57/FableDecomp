@@ -1,0 +1,8 @@
+# leaf ?push_back@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAEXABU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCAnimComponentBase@@@@QAE@ABV0@@Z
+EQ	EQ	005dfaa0	b,c	pickany	27	27	n	n	?Release@?$CIVCountedPointer@VCAnimComponentBase@@@@QAEXXZ
+EQ	EQ	005e0110	b,c	pickany	27	27	n	n	??1?$CIVCountedPointer@VCAnimComponentBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??$_Construct@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@YAXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@ABU0@@Z

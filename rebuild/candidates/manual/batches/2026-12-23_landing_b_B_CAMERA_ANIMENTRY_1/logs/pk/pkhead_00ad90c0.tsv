@@ -1,0 +1,4 @@
+# leaf ?Clear@CByteVectorTreePair00ad90c0@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	24	-	n	n	?CopyBytes@@YAPAEPBE0PAE@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?Erase@CRetailByteVector@@QAEXPAE0@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?Clear@CRetailTree@@QAEXXZ

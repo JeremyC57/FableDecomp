@@ -1,23 +1,29 @@
 #pragma optimize("s", on)
 // Leaf: ?DestroyElements_00471a4f@@YIXPAUAutoTinyActiveFile@@@Z
-// Name: DestroyElements_00471a4f is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (DestroyElements) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_Vector_base::_M_clear; later evidence replaces it.
-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z was a shared catalog label, also
-//   defined at 0x00473023, 0x00478469, 0x004786AC, 0x004940E3, 0x004DF907, 0x004DFA66 and 15 more. Callers resolve through the alias table: they keep their spelling (?_Tidy@CAnimationVector@@QAEXXZ), which only this address
-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
-//   The body is an instance of _Vector_base<T>::_M_clear (masked bytes equal to its named rows); T not determinable.
-struct AutoTinyActiveFile
-{
-    void* resource;
-    void* reader;
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00471A4F, 35 bytes: destroy the elements, then free the block.
+// Callees: std::__destroy_aux<std::pair<unsigned long, CAnimationEntry>*> 0x00454404, free 0x00BFEA14.
+// Name: DestroyElements_00471a4f is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names").
+//   The function is std::vector<std::pair<unsigned long, CAnimationEntry> >::_M_clear (STLport 4.6 _vector.h): its caller 0x00471865 is this
+//   vector's operator=, and it calls the element's __destroy_aux. The row cannot take that name yet: the landed rows 0x005E2B30, 0x005E2C20 and
+//   0x005E31F0 hold copies of the member that are compiled for speed and differ from this size-mode body, and none matches without its copy.
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#define FABLE_RETAIL_CANIMATIONENTRY_DTOR_DECL
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CAnimationEntry.h"
+#pragma optimize("s", on)
+typedef std::pair<unsigned long, CAnimationEntry> CEntryPair;
+struct AutoTinyActiveFile {   // the vector's first two words
+    CEntryPair* First;
+    CEntryPair* Last;
 };
-extern void __fastcall AutoTinyFinishRead_00454404(void* resource, void* reader, char* status);
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
 void __fastcall DestroyElements_00471a4f(AutoTinyActiveFile* self)
 {
-    char status;
-    AutoTinyFinishRead_00454404(self->resource, self->reader, &status);
-    if (self->resource != 0)
-        free(self->resource);
+    std::__destroy_aux(self->First, self->Last, std::__false_type());
+    if (self->First != 0)
+        free(self->First);
 }

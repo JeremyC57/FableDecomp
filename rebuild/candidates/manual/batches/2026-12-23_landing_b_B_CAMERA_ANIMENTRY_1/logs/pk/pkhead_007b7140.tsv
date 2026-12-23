@@ -1,0 +1,24 @@
+# leaf ??$copy_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@@2@VIsCrateStackOfType@@@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@@0@U?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@0@0V10@VIsCrateStackOfType@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?LowerBound@CTCMap@@QBEPBUSTCEntry@@ABK@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingMarker@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+EQ	EQ	0041c7a0	b	pickany	7	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+EQ	EQ	0041c7c0	b	pickany	22	22	n	n	??9_List_iterator_base@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThingMarker@@@@QBEPAVCThingMarker@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCCrateStackDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCCrateStackDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCCrateStackDef@@@@QBEPBVCCrateStackDef@@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$PeekTC@VCTCCrateStack@@@CThing@@QBE_NPAPBVCTCCrateStack@@@Z
+NEQ	NEQ	0065f7b4	a	pickany	29	162	y	y	??$GetSubDef@$$CBVCCrateStackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCrateStackDef@@@@@Z
+EQ	EQ	0065d83e	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingMarker@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QBEABV?$CIntelligentPointer@VCThingMarker@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@@std@@QAEAAV01@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??E?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@@std@@QAE?AV01@H@Z
+NEQ	NEQ	0065d863	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingMarker@@@@UAEPAXI@Z
+NEQ	NEQ	007b6ef0	a,b,c	pickany	32	265	y	y	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingMarker@@@@ABV3@ABU__false_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	110	-	n	n	??RIsCrateStackOfType@@QBE_NV?$CIntelligentPointer@VCThingMarker@@@@@Z
+NOADDR	NOADDR	-	-	pickany	82	-	n	n	?push_back@?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingMarker@@@@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??4?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@@std@@QAEAAV01@ABV?$CIntelligentPointer@VCThingMarker@@@@@Z

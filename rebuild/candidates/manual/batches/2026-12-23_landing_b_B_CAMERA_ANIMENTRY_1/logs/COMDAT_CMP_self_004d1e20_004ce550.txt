@@ -1,0 +1,7 @@
+selection	2	2	same
+size	95	95	same
+value	0	0	same
+bytes	c33a4b8e279be721b35f991af0699fef34d1cba6	c33a4b8e279be721b35f991af0699fef34d1cba6	same
+relocs	1	1	same
+  reloc	+50	type 20	?_M_insert_overflow@?$vector@U?$pair@MW4EConversationAttitude@@@std@@V?$allocator@U?$pair@MW4EConversationAttitude@@@std@@@2@@std@@IAEXPAU?$pair@MW4EConversationAttitude@@@2@ABU32@ABU__false_type@2@I_N@Z
+IDENTICAL

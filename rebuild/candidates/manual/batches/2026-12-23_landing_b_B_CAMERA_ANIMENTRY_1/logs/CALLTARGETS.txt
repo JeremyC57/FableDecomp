@@ -1,0 +1,25 @@
+stand-in 00463732 -> 0043027a ?clear@?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QAE | home self ?OnKill@T@@QAEXXZ
+stand-in 00463732 -> 004636cf ?insert@?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QA | home self ?insert_equal@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std
+stand-in 00471865 -> 0047197a ?AllocCopy@CAnimationVector@@QAEPAUSPair@@KPAU2@0@Z | home self ?_M_allocate_and_copy@?$vector@U?$pair@KVCAnimationEntry@@@std@@U?$all
+stand-in 00471865 -> 00471a4f ?_Tidy@CAnimationVector@@QAEXXZ | home self ?DestroyElements_00471a4f@@YIXPAUAutoTinyActiveFile@@@Z
+stand-in 00471865 -> 004719ce ?CopyRange@@YIPAUSPair@@PAU1@00ABUSTag@@@Z | home self ??$__copy_ptrs@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@@std@@YIPAU?$p
+stand-in 00471865 -> 004719ce ?CopyRange@@YIPAUSPair@@PAU1@00ABUSTag@@@Z | home self ??$__copy_ptrs@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@@std@@YIPAU?$p
+stand-in 00471865 -> 00471954 ??0CAnimationEntry@@QAE@ABV0@@Z | home self ?CAnimationEntry@@YIPAUCAnimationEntryData@@PAU1@PAX0@Z
+stand-in 005dd670 -> 005e3ad0 ??$sort@PAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimCompone | home self ?Sort_SElement8_005e3ad0@@YIXPAUSElement8@@0USCompare@@@Z
+stand-in 005dd670 -> 005e3ad0 ??$sort@PAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimCompone | home self ?Sort_SElement8_005e3ad0@@YIXPAUSElement8@@0USCompare@@@Z
+stand-in 006594bb -> 00410de0 ?test@CBitset@@QBE_NK@Z | home self ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+stand-in 006594bb -> 00410de0 ?test@CBitset@@QBE_NK@Z | home self ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+stand-in 006594bb -> 00811380 ?CanStartEvent@CTCCrowdEvents@@QAE_NJJ@Z | home self ?HasEventOfTypeCreatedAfterFrame@CTCEntityEvents@@QBE_NW4EEventType@NE
+stand-in 006594bb -> 00811380 ?CanStartEvent@CTCCrowdEvents@@QAE_NJJ@Z | home self ?HasEventOfTypeCreatedAfterFrame@CTCEntityEvents@@QBE_NW4EEventType@NE
+stand-in 00698840 -> 0069cf90 ?find@CModeMap@@QAE?AUCModeMapIterator@@ABJ@Z | home self ??$find@W4EMode@NCameraModes@@@?$_Rb_tree@W4EMode@NCameraModes@@U?$pai
+stand-in 00698840 -> 0084d270 ?AllocMain@CBaseInit@NCameraModes@@QBEPAVCBase@2@AAVCGameCameraManager | home self ?AllocMain@CBaseInit@@QAEPAUCBase@@PAVCGameCameraManager@@AAUCDefPoint
+stand-in 00698c30 -> 00698a30 ?PlayCameraSoundThroughObservedThing@@YIXPAVCThing@@PAVCCameraManagerD | home self ?PlayCameraSoundThroughObservedThing@?A0x@@YIXPBVCThing@@ABVCCameraMan
+stand-in 0069ae80 -> 00877160 ??0CTools@NCameraModes@@QAE@ABVCGameCameraManager@@@Z | home self ??0CGameflowAssistanceScript@@QAE@PAX@Z
+no object / self not found 006c9e40 ??$GFSerialiseVectorBinaryIn@U?$pair@JPAVCOpinionDeed@@@std@@@@YIXAAVCMemoryData
+stand-in 006dba50 -> 004da27f ?_M_erase@?$map@JVCDefString@@U?$less@J@std@@@std@@QAEXPAU_Rb_tree_nod | home self ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?
+stand-in 006dba50 -> 006db450 ?insert@?$map@JVCDefString@@U?$less@J@std@@@std@@QAE?AU?$pair@U_Rb_tre | home self ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1
+stand-in 00ad9b20 -> 00adc0d0 ?CopyBlocks@@YIPAVCVertexGroupBlock@@PAV1@00ABU__false_type@@PAH@Z | home self ?Copy_SArrayTreePair18_00adc0d0@@YIPAUSArrayTreePair18_00adc0d0@@PBU1@
+stand-in 00ad9b20 -> 00adcb90 ?reserve@CBlockArray@@QAEXK@Z | home self ?reserve@?$vector@VCVertexGroupBlock@@@std@@QAEXI@Z
+stand-in 00ad9b20 -> 00a96e40 ??0CGroupToIndexMap@@QAE@ABU0@@Z | home self ??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QA
+stand-in 00ad9b20 -> 00adce60 ?_M_insert_overflow@CBlockArray@@QAEXPAVCVertexGroupBlock@@ABV2@ABU__f | home self ?_M_insert_overflow@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertex
+CALLTARGETS B_CAMERA_ANIMENTRY_1: 705 references, 0 BAD, 0 BAD VALUE, 23 stand-in, 0 names without home or binding, 1 rows not read, 0 reviewed, 0 funclet rows left out

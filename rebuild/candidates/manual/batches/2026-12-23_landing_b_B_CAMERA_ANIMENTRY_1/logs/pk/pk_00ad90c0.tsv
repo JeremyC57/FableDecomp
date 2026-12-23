@@ -1,0 +1,16 @@
+# leaf ?Clear@CVertexGroupBlock@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__copy_ptrs@PAKPAK@std@@YAPAKPAK00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@$$CBKJ@std@@@std@@YAXPAU?$pair@$$CBKJ@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAK@std@@YAXPAK0ABU__true_type@0@@Z
+EQ	EQ	004507a1	a,a2,b,c	pickany	45	45	y	y	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z
+EQ	EQ	00451046	b,c	pickany	41	41	n	n	?clear@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAKK@std@@YAXPAK00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAK@std@@YAXPAK0@Z
+EQ	EQ	0046496f	b,c	pickany	52	52	n	n	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z
+EQ	EQ	005156d0	b	pickany	41	41	n	n	?clear@?$vector@KV?$allocator@K@std@@@std@@QAEXXZ

@@ -1,4 +1,5 @@
 // CGameCameraManager::PreparePendingMode(CDefPointer<const CCameraModeDef> def) -- look up the registered initialiser for the def's camera mode, let it allocate the mode for this manager, and make that the pending mode; the by-value def pointer is released on the way out
+// Leaf: ?PreparePendingMode@CGameCameraManager@@AAEXV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00698840, length 105 bytes (+ int3 padding). `ret 4`.
 // Callees: map<EMode, CCountedPointer<CBaseInit> >::find @ 0x0069CF90 (catalog "TreeNode_FindLowerBound"; iterator returned through a
@@ -11,41 +12,19 @@
 // stored count forwarded to the test, def kept in ecx for the virtual call).
 class CGameCameraManager;
 
-struct CRefCounted {                       // second base: the count sits at +4 behind the vptr
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                // slot 1
-};
-struct CDefBase : CDefVirtual, CRefCounted {
-    void ReleaseTemporary()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-class CCameraModeDef : public CDefBase { public:
-    unsigned char _pad08[0x34];
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_COUNTREF        // the by-value argument's release: the count through a reference (add eax,4)
+#include "engine/CDefPointer.h"
+class CCameraModeDef : public CDefPointeeBase { public:
+    unsigned char _pad1c[0x20];
     long          Mode;                    // +0x3c NCameraModes::EMode
 };
-struct CDefPointer_CCameraModeDef {
-    CCameraModeDef* m_p;
-    CCameraModeDef* operator->() const { return m_p; }
-    ~CDefPointer_CCameraModeDef()
-    {
-        if (m_p)
-            m_p->ReleaseTemporary();
-    }
-};
+
+#include "engine/NCameraModes_CBase.h"       // complete: DeleteData 0x0056C0F0 calls its virtual destructor
 
 namespace NCameraModes {
-class CBase;
 class CBaseInit { public:
-    CBase* AllocMain(CGameCameraManager* manager, CDefPointer_CCameraModeDef& def);   // 0x0084D270
+    CBase* AllocMain(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def) const;   // 0x0084D270
 };
 }
 
@@ -74,12 +53,13 @@ class CGameCameraManager { public:
     CCountedPointer<NCameraModes::CBase> PendingMode;         // +0xa0
     unsigned char _pada8[0x90];                               // +0xa8
     CModeMap      RegisteredModes;                            // +0x138
-    void PreparePendingMode(CDefPointer_CCameraModeDef def);
+private:
+    void PreparePendingMode(CDefPointer<const CCameraModeDef> def);
 };
 
-void CGameCameraManager::PreparePendingMode(CDefPointer_CCameraModeDef def)
+void CGameCameraManager::PreparePendingMode(CDefPointer<const CCameraModeDef> def)
 {
     long mode = def->Mode;
     CModeMapIterator it = RegisteredModes.find(mode);
-    PendingMode.Reset(it->second->AllocMain(this, def));
+    PendingMode.Reset(it->second->AllocMain(*this, def));
 }

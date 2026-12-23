@@ -1,0 +1,9 @@
+??0?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@ABV0@@Z
+??0?$pair@KVCAnimationEntry@@@@QAE@ABU0@@Z
+??0random_access_iterator_tag@@QAE@XZ
+??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+??1?$pair@KVCAnimationEntry@@@@QAE@XZ
+??4?$CIVCountedPointer@VCAnimComponentMap@@@@QAEAAV0@ABV0@@Z
+??R?$CKeyPairCompareLess@KVCAnimationEntry@@@@QBE_NABU?$pair@KVCAnimationEntry@@@@0@Z
+?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+?copy_backward@@YAPAU?$pair@KVCAnimationEntry@@@@PAU1@00@Z

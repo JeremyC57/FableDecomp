@@ -1,0 +1,8 @@
+# leaf ??4CAnimationVector@@QAEAAU0@ABU0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0SPair@@QAE@ABU0@@Z
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SAlloc@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?Construct@@YAXPAUSPair@@ABU1@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?UninitCopy@@YAPAUSPair@@PAU1@00@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@CAnimationVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?capacity@CAnimationVector@@QBEKXZ

@@ -1,0 +1,48 @@
+005dd670.obj ??_7CAnimComponentBase@@6B@ retail 01255648 slots 9 OK notes 0
+  0 OK 005df5d0 ??_ECAnimComponentBase@@UAEPAXI@Z ??_G bytes EQ (31)
+005dd670.obj ??_7CAnimComponentCombatComboChain@@6B@ retail 012556e8 slots 9 BAD notes 0
+  0 OK 005dff30 ??_ECAnimComponentCombatComboChain@@UAEPAXI@Z ??_G bytes EQ (31)
+  4 BAD 005df6d0 ?Alloc@CAnimComponentCombatComboChain@@UBEPAVCAnimComponentBase@@XZ want ?Alloc_CAnimComponentCombatComboChain@@YAPAVCAnimComponentCombatComboChain@@XZ
+  5 BAD 005db2c0 ?Clone@CAnimComponentCombatComboChain@@UBEPAVCAnimComponentBase@@XZ want ?CAnimComponentCombatComboChain_Clone@@YIPAVCAnimComponentCombatComboChain@@PAV1@@Z
+005dd670.obj ??_7CAnimComponentCombatFlourishTargetOffset@@6B@ retail 01255760 slots 9 BAD notes 0
+  0 OK 005dff90 ??_ECAnimComponentCombatFlourishTargetOffset@@UAEPAXI@Z ??_G bytes EQ (31)
+  6 BAD 005dbda0 ?TransferBinaryIn@CAnimComponentCombatFlourishTargetOffset@@UAEXAAVCMemoryDataInputStream@@@Z want ?TransferBinaryIn@CAnimComponentCombatFlourishTargetOffset_Methods@@QAEXAAVCMemoryDataInputStream@@@Z;TransferBinaryIn
+005dd670.obj ??_7CAnimComponentCombatHandedness@@6B@ retail 012556c0 slots 9 BAD notes 0
+  0 OK 005dff10 ??_ECAnimComponentCombatHandedness@@UAEPAXI@Z ??_G bytes EQ (31)
+  5 BAD 005db260 ?Clone@CAnimComponentCombatHandedness@@UBEPAVCAnimComponentBase@@XZ want ?CAnimComponentCombatHandedness_Clone@@YIPAVCAnimComponentCombatHandedness@@PAV1@@Z
+005dd670.obj ??_7CAnimComponentCombatMisc@@6B@ retail 01255738 slots 9 BAD notes 0
+  0 OK 005dff70 ??_ECAnimComponentCombatMisc@@UAEPAXI@Z ??_G bytes EQ (31)
+  5 BAD 005db350 ?Clone@CAnimComponentCombatMisc@@UBEPAVCAnimComponentBase@@XZ want ?CAnimComponentCombatMisc_Clone@@YIPAXPAVCAnimComponentCombatMisc@@@Z
+005dd670.obj ??_7CAnimComponentCombatRecoil@@6B@ retail 01255710 slots 9 BAD notes 0
+  0 OK 005dff50 ??_ECAnimComponentCombatRecoil@@UAEPAXI@Z ??_G bytes EQ (31)
+  4 BAD 005df710 ?Alloc@CAnimComponentCombatRecoil@@UBEPAVCAnimComponentBase@@XZ want ?Alloc_CAnimComponentCombatRecoil@@YAPAVCAnimComponentCombatRecoil@@XZ
+  5 BAD 005db320 ?Clone@CAnimComponentCombatRecoil@@UBEPAVCAnimComponentBase@@XZ want ?CAnimComponentCombatRecoil_Clone@@YIPAVCAnimComponentCombatRecoil@@PAV1@@Z
+005dd670.obj ??_7CAnimComponentDelayTime@@6B@ retail 01255698 slots 9 BAD notes 0
+  0 OK 005dfef0 ??_ECAnimComponentDelayTime@@UAEPAXI@Z ??_G bytes EQ (31)
+  4 BAD 005df650 ?Alloc@CAnimComponentDelayTime@@UBEPAVCAnimComponentBase@@XZ want ?Alloc_CAnimComponentDelayTime@@YAPAVCAnimComponentDelayTime@@XZ
+  5 BAD 005db230 ?Clone@CAnimComponentDelayTime@@UBEPAVCAnimComponentBase@@XZ want ?CAnimComponentDelayTime_Clone@@YIPAVCAnimComponentDelayTime@@PAV1@@Z
+005dd670.obj ??_7CAnimComponentFlags@@6B@ retail 01255850 slots 9 BAD notes 0
+  0 OK 005dfeb0 ??_ECAnimComponentFlags@@UAEPAXI@Z ??_G bytes EQ (31)
+  5 BAD 005db1d0 ?Clone@CAnimComponentFlags@@UBEPAVCAnimComponentBase@@XZ want ?CAnimComponentFlags_Clone@@YIPAVCAnimComponentFlags@@PAV1@@Z
+005dd670.obj ??_7CAnimComponentFollowingOnAnim@@6B@ retail 01255788 slots 9 BAD notes 0
+  0 OK 005dffb0 ??_ECAnimComponentFollowingOnAnim@@UAEPAXI@Z ??_G bytes EQ (31)
+  5 BAD 005db400 ?Clone@CAnimComponentFollowingOnAnim@@UBEPAVCAnimComponentBase@@XZ want ?CAnimComponentFollowingOnAnim_Clone@@YIPAVCAnimComponentFollowingOnAnim@@PAV1@@Z
+  6 BAD 005dbe30 ?TransferBinaryIn@CAnimComponentFollowingOnAnim@@UAEXAAVCMemoryDataInputStream@@@Z want ?Cons_val@OuterAlloc@@QAEXPAUPair@@PBU2@@Z
+005dd670.obj ??_7CAnimComponentFollowingOnAnimFilter@@6B@ retail 012557d8 slots 9 BAD notes 0
+  0 OK 005dfff0 ??_ECAnimComponentFollowingOnAnimFilter@@UAEPAXI@Z ??_G bytes EQ (31)
+  5 BAD 005db460 ?Clone@CAnimComponentFollowingOnAnimFilter@@UBEPAVCAnimComponentBase@@XZ want ?CAnimComponentFollowingOnAnimFilter_Clone@@YIPAVCAnimComponentFollowingOnAnimFilter@@PAV1@@Z
+005dd670.obj ??_7CAnimComponentSetCreatureMode@@6B@ retail 012557b0 slots 9 BAD notes 0
+  0 OK 005dffd0 ??_ECAnimComponentSetCreatureMode@@UAEPAXI@Z ??_G bytes EQ (31)
+  4 BAD 005df840 ?Alloc@CAnimComponentSetCreatureMode@@UBEPAVCAnimComponentBase@@XZ want ?Alloc_CAnimComponentSetCreatureMode@@YAPAVCAnimComponentSetCreatureMode@@XZ
+  5 BAD 005db430 ?Clone@CAnimComponentSetCreatureMode@@UBEPAVCAnimComponentBase@@XZ want ?CAnimComponentSetCreatureMode_Clone@@YIPAVCAnimComponentSetCreatureMode@@PAV1@@Z
+005dd670.obj ??_7CAnimComponentStrikeResponseAnim@@6B@ retail 01255828 slots 9 OK notes 0
+  0 OK 005e0030 ??_ECAnimComponentStrikeResponseAnim@@UAEPAXI@Z ??_G bytes EQ (39)
+005dd670.obj ??_7CAnimComponentStrikeSpeedMultiplier@@6B@ retail 01255800 slots 9 OK notes 0
+  0 OK 005e0010 ??_ECAnimComponentStrikeSpeedMultiplier@@UAEPAXI@Z ??_G bytes EQ (31)
+005dd670.obj ??_7CAnimComponentTransitionInTime@@6B@ retail 01255670 slots 9 BAD notes 0
+  0 OK 005dfed0 ??_ECAnimComponentTransitionInTime@@UAEPAXI@Z ??_G bytes EQ (31)
+  4 BAD 005df610 ?Alloc@CAnimComponentTransitionInTime@@UBEPAVCAnimComponentBase@@XZ want ?Alloc_CAnimComponentTransitionInTime@@YAPAVCAnimComponentTransitionInTime@@XZ
+  5 BAD 005db200 ?Clone@CAnimComponentTransitionInTime@@UBEPAVCAnimComponentBase@@XZ want ?CAnimComponentTransitionInTime_Clone@@YIPAVCAnimComponentTransitionInTime@@PAV1@@Z
+005dd670.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 BAD

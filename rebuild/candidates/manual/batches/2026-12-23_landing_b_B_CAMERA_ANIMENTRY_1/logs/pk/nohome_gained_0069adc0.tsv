@@ -1,0 +1,10 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCameraManagerDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCCameraManagerDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCCameraManagerDef@@@@QAE@XZ
+??4?$CDefPointer@$$CBVCCameraManagerDef@@@@QAEAAV0@ABV0@@Z
+??4?$CDefPointer@$$CBVCCameraManagerSetDef@@@@QAEAAV0@ABV0@@Z
+??C?$CDefPointer@$$CBVCCameraManagerSetDef@@@@QBEPBVCCameraManagerSetDef@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetPlayerManager@CMainGameComponent@@QAEAAVCPlayerManager@@XZ
+?PeekDefinitionManager@CWorld@@QBEABVCGameDefinitionManager@@XZ
+?Release@?$CDefPointer@$$CBVCCameraManagerDef@@@@QAEXXZ

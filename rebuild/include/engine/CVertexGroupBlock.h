@@ -48,6 +48,10 @@ public:
     unsigned long GetGroupCount() const { return Groups.size(); }
     unsigned long GetGroup(unsigned long index) const { return Groups[index]; }
     bool HasGroup(unsigned long group) const { return GroupToIndexMap.find(group)!=GroupToIndexMap.end(); }
+#ifdef FABLE_RETAIL_CVERTEXGROUPBLOCK_CLEAR_DECL
+    // Per-TU opt-in (row 0x00AD90C0): ?Clear@CVertexGroupBlock@@QAEXXZ (Ego_r.pdb, FableWin.pdb), declaration only.
+    void Clear();                           // 0x00AD90C0
+#endif
 private:
     CArray<unsigned long> Groups;                   // +0x00
     std::map<unsigned long,long> GroupToIndexMap;   // +0x0C

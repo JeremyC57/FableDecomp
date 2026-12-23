@@ -1,0 +1,72 @@
+orphan check: 63 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14172 live self addresses added)
+orphan check: 63 symbols lose their last address
+orphan check: operator ??A?$map@KVCUIState@NUISystem@@@std@@QAEAAVCUIState@NUISystem@@ABK@Z: 38175 class-token rows, 1339 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: operator ??ACStateMap@NUISystem@@QAEAAUSComponentState@1@ABK@Z: 25 class-token rows, 11 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: operator ??ACStateMap@NUISystem@@QAEAAVCUIState@1@ABK@Z: 25 class-token rows, 11 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 35427 landed candidate objects
+orphan check: 4 names no text rule can read, candidates from the symbol cache only: @CGlobalDef_dtor_0f4@4 @CGlobalDef_dtor_100@4 @CGlobalDef_dtor_10c@4 @CGlobalDef_dtor_shared@4
+orphan check: preprocessor cache 71584 hits, 1971 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35366 hits (663 of them thin rows read from their unit), 61 compiled ($S/orphan_cache)
+  ??$GetDef@$$CBVCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetDef@$$CBVCCameraModeDef@@@CGameDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetSubDef@$$CBVCCrateStackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCrateStackDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy@PBV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCCameraModeDef@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCameraModePointer@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??A?$map@KVCUIState@NUISystem@@@std@@QAEAAVCUIState@NUISystem@@ABK@Z: 0 landed objects define or reference it, 0 not cleared
+  ??ACStateMap@NUISystem@@QAEAAUSComponentState@1@ABK@Z: 0 landed objects define or reference it, 0 not cleared
+  ??ACStateMap@NUISystem@@QAEAAVCUIState@1@ABK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CKeyedCountedList@@QAEXABJABUCCountedRef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddMeleeCameraMode@CGameCameraManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?AllocMain@CBaseInit@NCameraModes@@QAEPAVCBase@2@PAVCGameCameraManager@@AAUCDefPointer_CCameraModeDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyFinishRead_00454404@@YIXPAX0PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CByteVectorTreePair00ad90c0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CopyDown@@YIPAUSAnimationPair@@PAU1@00ABUSCopyTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyBlocks@@YIXPAVCVertexGroupBlock@@0ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyRange@@YIXPAUSAnimationPair@@0ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyRange@@YIXPAUSPair@@0ABUSAlloc@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy_0069d2b0@@YIXPAUCCountedPointer@@0J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EraseSubtree@CRetailTree@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FinalInsertionSort_005e34b0@@YIXPAUSElement20@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FinalInsertionSort_SElement20_005e34b0@@YIXPAUSElement20@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef@CDefinitionManager@@QAE_NJAAV?$CDefPointer@VCCameraManagerDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef@CGameDefinitionManager@@QAE_NJPAUCCameraDefPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_0056d0c0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_0069ce80@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef_0065f604@CDefClassBase@@QAE_NAAU?$CDefOut@VCEntitySoundDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertOverflow@CEntryVector@@QAEXPAUSKeyedEntry@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_005e2e50@@YIXPAUSElement20@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IntrosortLoop_005e3b50@@YIXPAUSElement20@@00JUSCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlayCameraSoundThroughObservedThing@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PreparePendingMode@CGameCameraManager@@QAEXUCCameraDefPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PreparePendingMode@CGameCameraManager@@QAEXUCDefPointer_CCameraModeDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetCameraManagerDef@CGameCameraManager@@QAEXABUCDefPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetCameraManagerDef@CGameCameraManager@@QAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetCameraManagerDef@CGameCameraManager@@QAEXABV?$CDefPointer@VCCameraManagerDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetCameraManagerSetDef@CGameCameraManager@@QAEXABV?$CDefPointer@VCCameraManagerSetDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetCameraMode@CGameCameraManager@@QAEXUCCameraModePointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort_SElement20_005e3cd0@@YIXPAUSElement20@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@J@@QAEXPAVCDataInputStream@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAVCMemoryDataInputStream@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsertionSortAux_005e1ac0@@YIXPAUSElement20@@00USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Destroy@Row005e31f0@@YIXPAUElement@1@0AB_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@MW4EConversationAttitude@@@@@@QAEXPAU?$pair@MW4EConversationAttitude@@@@ABU2@ABU__false_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAEXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@ABU2@ABU__false_type@@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@UElement@Row005e31f0@@@Row005e31f0@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_range_insert@?$CArray@USAnimationPair@@@@QAEXPAUSAnimationPair@@00ABUforward_iterator_tag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy_backward@@YIPAU?$pair@KVCAnimationEntry@@@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__insertion_sort@@YIXPAU?$pair@KVCAnimationEntry@@@@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__linear_insert@@YIXPAU?$pair@KVCAnimationEntry@@@@0U1@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert@@YIXPAU?$pair@KVCAnimationEntry@@@@U1@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@Row005e31f0@@YIPAUElement@1@PAU21@00AB_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@Row005e31f0@@YIPAUElement@1@PAU21@IABU21@AB_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$_List_base@VCVertexGroupBlock@@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?erase@MyList@@QAE?AUListIt@@U2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?pop_front@@YIXPAUMyList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAEXABU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?reserve@?$CArray@USAnimationPair@@@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  @CGlobalDef_dtor_0f4@4: 0 landed objects define or reference it, 0 not cleared
+  @CGlobalDef_dtor_100@4: 0 landed objects define or reference it, 0 not cleared
+  @CGlobalDef_dtor_10c@4: 0 landed objects define or reference it, 0 not cleared
+  @CGlobalDef_dtor_shared@4: 0 landed objects define or reference it, 0 not cleared
