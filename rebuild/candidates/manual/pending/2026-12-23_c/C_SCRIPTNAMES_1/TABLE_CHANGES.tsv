@@ -1,0 +1,55 @@
+action	symbol	target	witness	note
+delete	??1CFrontEndScreen@NUISystem@@QAE@XZ	00f35b40	00ce0ec0	respell_batch C_SCRIPTNAMES_1: every binder of this spelling is respelt (00ce0ec0,00d2d900,00ee1be0)
+rewitness	??1ScriptThingCopy@@QAE@XZ	004aa840	00d408b0	respell_batch C_SCRIPTNAMES_1: the witness is respelt; 2 binders remain
+rewitness	?AutoTinyMemberDestructor_008ac970@@YIXPAX@Z	008ac970	00e00660	respell_batch C_SCRIPTNAMES_1: the witness is respelt; 1 binders remain
+delete	?CLandscapeBackgroundPatch_dtor_00e37680@@YIXPAVCLandscapeBackgroundPatch@@@Z	00e37680	00e37660	respell_batch C_SCRIPTNAMES_1: every binder of this spelling is respelt (00e37660)
+delete	?CLandscapeBackgroundPatch_dtor_00e57aa0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00e57aa0	00e57a80	respell_batch C_SCRIPTNAMES_1: every binder of this spelling is respelt (00e57a80)
+delete	?CLandscapeBackgroundPatch_dtor_00e839f0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00e839f0	00e839d0	respell_batch C_SCRIPTNAMES_1: every binder of this spelling is respelt (00e839d0)
+delete	?Run_00d9f1b0@Sub@@QAEXXZ	00d9f1b0	00d9f1a0	respell_batch C_SCRIPTNAMES_1: every binder of this spelling is respelt (00d9f1a0)
+delete	?Run_00e82650@Sub@@QAEXXZ	00e82650	00e82940	respell_batch C_SCRIPTNAMES_1: every binder of this spelling is respelt (00e82940)
+add	?OnPredicateFail@CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ	00cdff50	00cdff50	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00cdff50
+add	??_GCEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z	00ce0ec0	00ce0ec0	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00ce0ec0
+add	?OnPredicateFail@CNecropolisEnemy@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	00cfcb20	00cfcb20	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00cfcb20
+add	??_GCPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z	00d2d900	00d2d900	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00d2d900
+add	?OnPredicateFail@CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	00d732a0	00d732a0	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00d732a0
+add	??_GCHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z	00d732c0	00d732c0	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00d732c0
+add	?OnPredicateFail@CHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@EAEXXZ	00d83f20	00d83f20	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00d83f20
+add	?OnPredicateFail@CHobbeRoaming@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d8f5b0	00d8f5b0	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00d8f5b0
+add	?OnPredicateFail@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d8f6a0	00d8f6a0	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00d8f6a0
+add	?Main@CMC_SpawnPoint@CQ_MinionCampScript@NScript@@EAEXXZ	00d9ee20	00d9ee20	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00d9ee20
+add	?OnPredicateFail@CMC_Minion@CQ_MinionCampScript@NScript@@EAEXXZ	00d9f1a0	00d9f1a0	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00d9f1a0
+add	?OnMinionKilled@CQ_MinionCampScript@NScript@@QAEXXZ	00d9f1b0	00d9f1a0	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00d9f1a0
+add	?OnPredicateFail@CMinionFieldGenerator@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	00da5c30	00da5c30	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00da5c30
+add	?OnPredicateFail@CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	00db7db0	00db7db0	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00db7db0
+add	?OnPredicateFail@COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@EAEXXZ	00dbff80	00dbff80	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00dbff80
+add	?OnPredicateFail@CMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXXZ	00dd6a00	00dd6a00	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00dd6a00
+add	?OnPredicateFail@CTraderToRescue@CQ_TraderConflictGoodScript@NScript@@EAEXXZ	00dfb100	00dfb100	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00dfb100
+add	?OnPredicateFail@CDarkwoodRockTroll@CQ_TraderEscortScript@NScript@@EAEXXZ	00e03b00	00e03b00	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e03b00
+add	?OnPredicateFail@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@EAEXXZ	00e0de90	00e0de90	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e0de90
+add	?Init@CHornetDrone@CQ_WaspBossScript@NScript@@EAEXXZ	00e11d80	00e11d80	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e11d80
+add	?OnPredicateFail@CAC_Owner@CV_ArcheryCompetitionScript@NScript@@EAEXXZ	00e33660	00e33660	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e33660
+add	??_GCV_ArcheryCompetitionScript@NScript@@UAEPAXI@Z	00e37660	00e37660	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e37660
+add	??1CV_ArcheryCompetitionScript@NScript@@UAE@XZ	00e37680	00e37660	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e37660
+add	?OnPredicateFail@CReluctantTrader@CV_BanditTollScript@NScript@@EAEXXZ	00e4a000	00e4a000	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e4a000
+add	?OnPredicateFail@CSafeTrader@CV_BanditTollScript@NScript@@EAEXXZ	00e4a250	00e4a250	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e4a250
+add	?OnPredicateFail@CBanditLeader@CV_BanditTollScript@NScript@@EAEXXZ	00e4a990	00e4a990	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e4a990
+add	?Init@CV_BookCollectingScript@NScript@@UAEXXZ	00e54990	00e54990	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e54990
+add	??_GCV_BookCollectingScript@NScript@@UAEPAXI@Z	00e57a80	00e57a80	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e57a80
+add	??1CV_BookCollectingScript@NScript@@UAE@XZ	00e57aa0	00e57a80	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e57a80
+add	??_GCHenchmanComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z	00e5fcb0	00e5fcb0	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e5fcb0
+add	??_GCHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z	00e5fce0	00e5fce0	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e5fce0
+add	??_GCHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@UAEPAXI@Z	00e5fd10	00e5fd10	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e5fd10
+add	?OnPredicateFail@CFishermanWasp@CV_FishermanScript@NScript@@EAEXXZ	00e7bb00	00e7bb00	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e7bb00
+add	?OnPredicateFail@CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@EAEXXZ	00e82940	00e82940	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e82940
+add	?OnPredicateFail@CRingFighter@CV_FisticuffsClubScript@NScript@@EAEXXZ	00e83840	00e83840	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e83840
+add	?OnPredicateFail@CFisticuffsMember@CV_FisticuffsClubScript@NScript@@EAEXXZ	00e83990	00e83990	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e83990
+add	??_GCFisticuffsMember@CV_FisticuffsClubScript@NScript@@UAEPAXI@Z	00e839d0	00e839d0	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e839d0
+add	??1CFisticuffsMember@CV_FisticuffsClubScript@NScript@@UAE@XZ	00e839f0	00e839d0	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e839d0
+add	?OnPredicateFail@CM_HiddenBooty@CV_HiddenBootyScript@NScript@@EAEXXZ	00e93020	00e93020	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00e93020
+add	?OnPredicateFail@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ	00ea0ab0	00ea0ab0	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00ea0ab0
+add	?Main@CHistoryBookcase@CV_MazeResearchScript@NScript@@EAEXXZ	00ea7b40	00ea7b40	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00ea7b40
+add	?OnPredicateFail@CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@EAEXXZ	00eb3d10	00eb3d10	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00eb3d10
+add	?OnPredicateFail@CLadyGrey@CV_MayorsInvitationScript@NScript@@EAEXXZ	00eb7990	00eb7990	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00eb7990
+add	?OnPredicateFail@CSecretWhisperingMan@CV_ParanoidWhispersScript@NScript@@EAEXXZ	00ebfc10	00ebfc10	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00ebfc10
+add	?Init@CWitch@CV_SickChildScript@NScript@@EAEXXZ	00ec80c0	00ec80c0	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00ec80c0
+add	??_GCTH_SnowTroll@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z	00ee1be0	00ee1be0	respell_batch C_SCRIPTNAMES_1: the PDB spelling, bound by 00ee1be0

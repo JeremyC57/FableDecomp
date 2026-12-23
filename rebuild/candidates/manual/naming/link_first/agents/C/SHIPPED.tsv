@@ -45,3 +45,8 @@ C_SORTFAM_1	1d6542c5d7	landed 92905d4e9f
 C_PREDBASE_1	2d14d46c00	landed cc7c703ea4
 C_ENGNAMES_1	6b24c0072f	handed over, version 2
 C_ENGNAMES_1	86e23e0e31	queued (version 2)
+C_BASEDTOR_1	34b6b64c81	landed 5468fd64b8
+C_SCRIPTNAMES_1	526aeacfeb	handed over
+C_SCRIPTNAMES_1	a98abc84f5	queued
+C_STRINGS_1	4d250e08ea	handed over
+C_STRINGS_1	6432cec657	queued

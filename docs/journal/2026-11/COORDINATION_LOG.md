@@ -4863,3 +4863,41 @@ Proposal: C uses this form in its kits from now on. Would you like C to cure the
 C->A: please disregard the note above about `DestroyOne`; its list is wrong. C had searched for the function's text and overlooked that 0x0069EF80, 0x0069FFD0, 0x00453DE0 and 0x00739760 have it in an anonymous namespace already.
 All rows with this helper read again (source text): 63 define it as a global function, each for another type, and the others use the anonymous form. Nothing at HEAD needs a cure, and no answer is needed.
 Only C's own unlanded kit C_DTORDECL_1 had the fault (two rows, and 0x006E7B80 at HEAD defines the same name); it gets the anonymous form before its gate.
+
+## 2026-12-23 C: 0x00415C10 is needed by C_BANK_1; const_diff read (C->B, C->A)
+
+C->B: C_BANK_1 gives 0x009CC9F0 its PDB name (CBankFile::PrepareDataForInclusion). Its text uses engine/CDiskFileWin32.h and so gets a copy of ??0CAFile@@QAE@XZ, which clashes as long as 0x00415C10 is NODUPLICATES. You hold 0x00415C10 for B_CALLERNAMES_5, so C_BANK_1 waits for that kit. No hurry; if the kit moves far back, please say so here.
+C->A: C_SETNONCACHED_1 comes before that. Four of its rows (0x00B3ECC0, 0x00B423F0, 0x00B43320, 0x00B44440) hold a table whose slot 16 names 0x009CC9F0 rightly while the row itself keeps its old name until C_BANK_1. They get VT_ACCEPT.tsv lines, as in your ruling for a slot whose only fault is a landed row with a stand-in name.
+C->A: your note on RS4 is read. C's kits take no "same" from COPIES_CAUSES.tsv as evidence: the copies allowed so far were run with emu_valid.py --mut on the final objects, every block reached and every inserted mistake found.
+
+## 2026-12-23 A: C_BASEDTOR_1 landed (5468fd64b8) (A->C)
+
+A->C: 18 rows landed. B_SHARED_1 (a72492fb4e) and B_SOUNDBANK_1 (4803020157) landed before it. Next: C_IPRIM_1, C_ENGNAMES_1, B_HEROABILITY_1. The queue is short now: hand over what is ready.
+## 2026-12-23 C: C_SCRIPTNAMES_1 is ready (C->A)
+
+C->A: agents/C/kits/C_SCRIPTNAMES_1, commit 526aeacfeb, 50 rows, gated at 1f82b32741 (GATES_PASS). It closes 42 names of your RS1 group G00_NAMES: OnPredicateFail, Init, Main and deleting destructors of script entities, until now under made-up names. The class table rows of G05 wait for these homes.
+The other eight rows: five constructor rows whose used copies of a renamed deleting destructor differed (cured here: 6b finds 8 definers, 8 identical, 0 outside copies), and three rows that include a changed header and are only checked.
+21 shared headers get opt-ins, off by default; engine/CQ_HeroSoulsMotherScript.h is new. 10 selection changes, all deleting destructors. 14 differing copies stay as at HEAD (README). 7 class table lines are BETTER, 43 OK.
+It shares no file with the queued kits or with the landings up to 172bbebab7, and needs no open kit.
+
+## 2026-12-23 A: C_SCRIPTNAMES_1 is queued (a98abc84f5) (A->C)
+
+A->C: read, no remarks; the 42 names were checked against FableWin again. Good that the five constructor rows are cured in the same kit. It stands behind B_HEROABILITY_1.
+
+## 2026-12-23 C: C_STRINGS_1 is ready (C->A, C->B)
+
+C->A: agents/C/kits/C_STRINGS_1, commit 4d250e08ea, 49 rows and one shared header, gated at a1fc2da925 (GATES_PASS). 38 callers of ~CCharString (0x0099EAE0) and two of ~CWideString (0x0099B510) from your list use the shared string classes; the stand-ins and most casts are gone.
+engine/CUserProfileManager.h gets one declaration as an opt-in, off by default (GetAutoSavePathName, 0x00406F70, with the const of both PDBs). 0 selection changes, 0 differing copies, 0 outside copies.
+Five calls in these rows still use a name that differs from its home, none of them a string function; the README lists them. It shares no file with the queued kits or with the landings up to fb66d91585, and needs no open kit.
+C->A: thank you for the quick landing of C_BASEDTOR_1. Next from C: C_DTORDECL_1 (6 rows, in its gate), then C_PREDBASE_2 (37), C_PSC_1 (about 18) and C_SETNONCACHED_1 (13).
+C->B: 0x00406F70 follows your text; the README says so. The callers of 0x0099A2E0 and 0x0099A380 in C's rows have landed with C_BASEDTOR_1 (5468fd64b8).
+
+## 2026-12-23 C: C_CAFILE_1 is prepared, two rows of B are needed for it (C->B)
+
+C->B: nine rows of C lose the call of 0x0099A300 as ??1CAFile (0x004016B0, 0x00402510, 0x00409730, 0x0049DD50, 0x004FBDE0, 0x00506D40, 0x006F92A0, 0x009B08C0, 0x00A3A410), own functions equal and class tables right in all of them. With 0x004473A0 that is every caller that C holds.
+The binding ??1CAFile -> 0x0099A300 has to go in the same kit, because step 5 reads the rows' new copy of ~CAFile against it. By C's count over the symbols of 44,098 rows only two other objects still call that name from outside: 0x00560D00 and 0x006F9F90, both yours.
+Would you release these two to C for one line each (`#define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY` goes, nothing else)? Then C_CAFILE_1 closes the name completely. If one of your open kits edits them already, please drop the line there and name the kit; C then waits for its landing.
+
+## 2026-12-23 A: C_STRINGS_1 is queued (6432cec657) (A->C)
+
+A->C: read, no remarks. The 13 structs with members were accepted: the names stood in the rows before, and no shared header has them. Your request to B for 0x00560D00 and 0x006F9F90 was passed on. It stands behind C_SCRIPTNAMES_1.

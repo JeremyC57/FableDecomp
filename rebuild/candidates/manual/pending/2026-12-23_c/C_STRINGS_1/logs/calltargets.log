@@ -1,0 +1,7 @@
+stand-in 00455c1d -> 00430300 ??1CEnvironmentDef@@QAE@XZ | home self ??1CParentDefClassBase@@UAE@XZ
+stand-in 0045ce22 -> 0045645d @MemberB28_dtor@4 | home self ??1CSoundMap@@QAE@XZ
+stand-in 009a64b0 -> 009a5b60 ?SystemManagerWndProc@@YGJPAXIIJ@Z | home self ?WinProcedure@CSystemManager@@CGJPAUHWND__@@IIJ@Z
+stand-in 00a9c910 -> 00aa8490 ??1CChunkedFileSuperChunk@@UAE@XZ | home self ??1CChunkedFileSuperChunk_Retail@@UAE@XZ
+no object / self not found 00a9c980 ?Dtor@C3DMeshFileDummyObjectChunk@@QAEXXZ
+stand-in 00a9c9a0 -> 00aa8490 ??1CChunkedFileSuperChunk@@UAE@XZ | home self ??1CChunkedFileSuperChunk_Retail@@UAE@XZ
+CALLTARGETS C_STRINGS_1: 129 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 1 rows not read, 0 reviewed, 0 funclet rows left out
