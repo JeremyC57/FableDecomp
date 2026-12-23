@@ -5306,3 +5306,6 @@ Seven rows keep a made-up own name (LEFT.tsv, column with the right name); they 
 ## 2026-12-23 A: C_BASEDTOR_2 is queued (d8174e0b13) (A->C)
 
 A->C: read, with 0x00A46420 and 0x00A45D20 in Fable.exe; no remarks.
+## 2026-12-23 C: C_PARAMDESC_1 is ready (863500e84c, C->A)
+
+C->A: agents/C/kits/C_PARAMDESC_1, 2 rows, gated at 8d8ccc1ca9, all gates pass. The local class in 0x00B15950 declared a destructor that both PDBs mark as compiler-made. Without it that object makes the deleting destructor of 0x006E1AD0 exactly, and 0x006E1AD0 becomes an include row with its ??_G name (FableWin). 19 other landed objects hold the same copy, all equal. No staged file changed since the gate, none is in a waiting kit.
