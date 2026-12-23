@@ -20,6 +20,10 @@ public:
     bool ReduceMipmapLevel(class CGraphicFrame&, class CManagedTexture&, unsigned long);
     bool AllocateTexture(class CManagedTexture&, unsigned long, unsigned long, long, const class CPixelFormat&, class CManagedTextureOwner*);
 #endif
+#ifdef FABLE_RETAIL_CTEXTUREMANAGER_FRAMEEND
+    // Opt-in (row 0x00B2B820): Ego_r.pdb / FableWin.pdb ?FrameEnd@CTextureManager@@QAEXXZ (landed 0x00A698B0). Declaration only.
+    void FrameEnd();                                         // 0x00A698B0
+#endif
     CTextureManager();                                       // 0x00A6A360
     virtual ~CTextureManager();                              // 0x00A6A440
 private:

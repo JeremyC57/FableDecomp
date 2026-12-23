@@ -35,7 +35,7 @@ struct Bank {
         Initialised = true; MaxW = init.MaxGraphicWidth;
         PixelFormats[0] = init.NonAlphaFormat; PixelFormats[1] = init.AlphaFormat;
     }
-    void SetIsStaticMap(bool s) { StaticMap = s; }
+    void SetNonCached(bool s) { StaticMap = s; }
     PixelFormat GetPixelFormat(int type) const { return PixelFormats[type]; }
 };
 // display manager: opaque 32-bit fails, everything else succeeds with a format id that encodes (kind, bit depth)
@@ -94,9 +94,9 @@ struct Manager {
         init.MaxGraphicHeight = MaxCompositeTextureSize;
         init.GenerateMipmaps = false;
         init.AllowDither = false;
-        IntermediateBankFile.Initialise(init); IntermediateBankFile.SetIsStaticMap(true);
-        CompletedBankFile.Initialise(init); CompletedBankFile.SetIsStaticMap(true);
-        CustomTextureBankFile.Initialise(init); CustomTextureBankFile.SetIsStaticMap(true);
+        IntermediateBankFile.Initialise(init); IntermediateBankFile.SetNonCached(true);
+        CompletedBankFile.Initialise(init); CompletedBankFile.SetNonCached(true);
+        CustomTextureBankFile.Initialise(init); CustomTextureBankFile.SetNonCached(true);
         CompressedAlphaPixelFormat = CompletedBankFile.GetPixelFormat(1);
         CompressedOpaquePixelFormat = CompletedBankFile.GetPixelFormat(0);
         Scratch& scratch = g_scratch;

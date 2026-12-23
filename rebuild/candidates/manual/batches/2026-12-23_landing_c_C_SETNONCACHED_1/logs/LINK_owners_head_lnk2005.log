@@ -1,0 +1,1 @@
+00b423f0.obj : error LNK2005: "public: __thiscall CStaticMapBankFile::CStaticMapBankFile(void)" (??0CStaticMapBankFile@@QAE@XZ) already defined in 00b3ecc0.obj

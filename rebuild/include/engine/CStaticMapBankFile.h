@@ -14,9 +14,13 @@
 // (retail sizeof 0x164 = engine/CBankFileAsync.h's). Needs the retail engine/CBankFileAsync.h class first.
 class CStaticMapBankFile : public CBankFileAsync {
 public:
+#ifdef FABLE_RETAIL_CSTATICMAPBANKFILE_CTOR
+    // Opt-in (kit C_SETNONCACHED_1, row 0x00B3ECC0): FableWin.pdb ??0CStaticMapBankFile@@QAE@XZ. Declaration only.
+    CStaticMapBankFile();                                                // 0x00B3ECC0
+#endif
     virtual unsigned long GetDataFormatVersion();                        // FableWin.pdb ?GetDataFormatVersion@CStaticMapBankFile@@UAEKXZ
 };
-FABLE_STATIC_ASSERT(sizeof(CStaticMapBankFile) == 0x164);
+FABLE_STATIC_ASSERT_AT(19, sizeof(CStaticMapBankFile) == 0x164);
 #else
 #pragma pack(push, 1)
 class CStaticMapBankFile {

@@ -9789,7 +9789,7 @@ address	name	length	bytes
 0098e1b0	_global::Nop_ret0_0098e1b0	1	c3
 009ac9e0	_global::Nop_ret4_009ac9e0	3	c20400
 009cba80	CBankFile::UpdateEntry	3	c20400
-009d5230	_global::Nop_ret4_009d5230	3	c20400
+009d5230	CBankFileAsync::SetNonCached	3	c20400
 009ea550	CConsole::Draw	3	c20400
 009f1f00	CMemoryAllocator::OnFailedAllocation	1	c3
 009f1f40	CMemoryAllocator::InternalValidateArea	3	c20400

@@ -69058,7 +69058,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009d5230'
-        Module = '_global'
+        Module = 'CBankFileAsync'
         Source = '00/9d/E2_E2_009d5230.cpp'
         TestSource = '00/9d/E2_E2_009d5230_test.cpp'
         PassPattern = 'OK_009d5230'

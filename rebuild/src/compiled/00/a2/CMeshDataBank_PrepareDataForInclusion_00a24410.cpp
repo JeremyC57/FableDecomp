@@ -1,49 +1,12 @@
-// Byte-exact reconstruction of
-// CMeshDataBank_Methods::PrepareDataForInclusion (retail 0x00a24410)
-//
-// Retail body = inlined destruction of a by-value
-// CCountedPointer<CBankStateBlock> stack argument: decrement the shared
-// refcount block; when it hits zero, invoke the block's virtual dtor
-// (this in ecx, no args) and free the block. `this` (the CMeshDataBank)
-// is never touched, so retail emits a frameless esi-based body.
+// CMeshDataBank::PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&,
+//   CDataOutputStream&) -- this bank adds no data here; only the by-value counted pointer is released
+// Leaf: ?PrepareDataForInclusion@CMeshDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A24410.
+// Identity: slot 16 of CMeshDataBank's vftable 0x0129CE94 and of no other table; the spelling is in Ego_r.pdb and FableWin.pdb.
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_VT_CMESHDATABANK
+#include "engine/CMeshDataBank.h"
 
-#include "engine/CMeshDataBank.h"  // retyped onto the PDB layout; byte parity re-verified
-struct RefBlock {
-    long          count;   // +0x00
-    void        (__fastcall *dtor)(void* bank); // +0x04 vfn slot (thiscall)
-    void*         obj;      // +0x08
-};
-
-void operator delete(void*);   // retail 0x00bfe9bc
-
-class CWorldMap;
-struct CArrayStr;
-struct CCountedPtr { RefBlock* blk; };
-class CDataOutputStream;
-
-// Real member -> genuine __fastcall (this in ecx, homed only if used).
-struct CMeshDataBank_Methods : CMeshDataBank {
-    void PrepareDataForInclusion(
-        CWorldMap*  a,           // +0x04
-        long        b,           // +0x08
-        CArrayStr*  c,           // +0x0c
-        long        d,           // +0x10
-        CCountedPtr sp,          // +0x14 by-value counted pointer
-        CDataOutputStream* e,    // +0x18
-        CDataOutputStream* f);
-    // +0x1c (pads ret 0x1c);
-};
-
-void CMeshDataBank_Methods::PrepareDataForInclusion(
-    CWorldMap* a, long b, CArrayStr* c, long d,
-    CCountedPtr sp, CDataOutputStream* e, CDataOutputStream* f)
+void CMeshDataBank::PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&)
 {
-    (void)a; (void)b; (void)c; (void)d; (void)e; (void)f;
-    RefBlock* blk = sp.blk;
-    if (blk) {
-        if (--blk->count == 0) {
-            blk->dtor(blk->obj);
-            operator delete(blk);
-        }
-    }
 }

@@ -1,0 +1,3 @@
+SELECTION_CHANGE 00b43320 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCStaticMapBankFile@@UAEPAXI@Z
+SELECTION_CHANGE 00b44440 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineWorldMap@@UAEPAXI@Z
+SELECTION_CHANGE summary: 13 rows measured, 11 unchanged, 2 changed, 0 not measured

@@ -3224,7 +3224,6 @@ __imp__CoInitialize@4	01440644	00a3bc70
 ?Update@CBankFile@@UAEXXZ	009cec60	00a427a0
 ??0CResourceBank@@QAE@XZ	009fc5f0	00a42b80
 ??_7CLipSyncDataBank@@6B@	0129d3d4	00a42b80
-?SetIsStaticMap@CBankFile@@QAEX_N@Z	009d5230	00b2cb40
 ??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z	00a43a00	00a42da0
 ??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a438e0	00a42da0
 ?resize@CRetailVector_00a42e70@@QAEXKABUSEntry_00a42e70@@@Z	00a43f20	00a42e70
@@ -3582,9 +3581,7 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?DeleteData@?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@SIXPAX@Z	00b3e080	00b3e510
 ?DeleteData@?$CCountedPointer@VCMeshBankStateBlock@@@@SIXPAX@Z	00b3e1a0	00b3e580
 ??1CLayoutBase@@QAE@XZ	0098d710	00b3eb90
-??0CBankFile_Retail@@QAE@XZ	009d5f80	00b3ecc0
 ??_7CStaticMapBankFile@@6B@	012a1ee4	00b3ecc0
-?SetIsStaticMap@CBankFile_Retail@@QAEX_N@Z	009d5230	00b3ecc0
 ?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ	00bddd50	00b3ef40
 ?CloseStaticMap@CEngineMap@@QAEXXZ	00b3ef40	00b40000
 ?CloseStaticMap@CEngineWaterRenderer@@QAEXXZ	00b6db80	00b40000
@@ -4608,7 +4605,6 @@ __wcsupr	00f3fb8a	00557a10
 ??0?$set@KU?$less@K@std@@U?$allocator@K@2@@std@@QAE@ABU01@@Z	00ad3a10	00ad77f0
 ??0CBankFileAsync@@QAE@XZ	009d5f80	00b423f0
 ??_7CEngineWorldMap@@6B@	012a1f50	00b423f0
-?SetIsStaticMap@CBankFileAsync@@QAEX_N@Z	009d5230	00b423f0
 ??_7CTCInventory@@6BCBase@NHeroInformationScreens@@@	01250dd0	00589c55
 ??_7CTCInventory@@6BCTCInventoryBase@NInventory@@@	01250de4	00589c55
 ?ClosePCInventory@CTCInventory@@QAEX_N@Z	00587847	00589c55
@@ -21960,14 +21956,13 @@ __imp__ConvertThreadToFiber@4	0143fd68	009a6610
 ??0C3DMeshFileXLoader@@QAE@XZ	00aa5c80	00a27030
 ??0C3DMeshStripifier@@QAE@XZ	00a8df70	00a27030
 ??0C3DQuadricBasedMeshOptimiser@@QAE@XZ	00aa41c0	00a27030
-??0CBankFile@N_009d5f80@@QAE@XZ	009d5f80	00a27030
+??0CBankFile@N_009d5f80@@QAE@XZ	009d5f80	00a5f290
 ??0CMeshBankStateBlock@@QAE@XZ	00a2d650	00a27030
 ??_7CMeshDataBank@@6B@	0129ce94	00a27030
 ?AddExclusiveObserver@C3DAnimationManager@@QAEXPAVCMeshDataBank@@@Z	00a9d730	00a27030
 ?Reset@?$CCountedPointer@VC3DAnimationManager@@@@QAEXPAVC3DAnimationManager@@@Z	00a29800	00a27030
 ?Reset@?$CCountedPointer@VC3DMeshStripifier@@@@QAEXPAVC3DMeshStripifier@@@Z	00a29fc0	00a27030
 ?Reset@?$CCountedPointer@VC3DQuadricBasedMeshOptimiser@@@@QAEXPAVC3DQuadricBasedMeshOptimiser@@@Z	00a29f50	00a27030
-?SetIsStaticMap@CBankFile@N_009d5f80@@QAEX_N@Z	009d5230	00a27030
 ?DeleteData@?$CCountedPointer@VC3DAnimationManager@@@@SIXPAX@Z	00a281b0	00a29800
 ?DeleteData@?$CCountedPointer@VC3DQuadricBasedMeshOptimiser@@@@SIXPAX@Z	00a28510	00a29f50
 ?DeleteData@?$CCountedPointer@VC3DMeshStripifier@@@@SIXPAX@Z	00a28520	00a29fc0
@@ -29806,7 +29801,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?push_back@CRegisteredMusicVector@@QAEXABUCRegisteredMusicPair@@@Z	006bf410	006be080
 ?CalcByteLength@CTexture@@QAEXXZ	009f9ee0	009fa280
 ?Clear@CSurface@@QAEXXZ	009f40a0	009fd4e0
-?NotifyInitialised@CGraphicDataBank@@QAEX_N@Z	009d5230	009fd4e0
 ?SetMapVisibility@CEngineMap@@QAEXAAV?$list@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@_N@Z	00b41db0	00b42390
 ?UpdateRenderLayerMask@CEngineInternalPrimitive2DViewport@@QAEXXZ	00be1d80	00be2310
 ?AddGossip@CV_BookCollectingScript@NScript@@QAEXVCCharString@@000@Z	00e55c60	00e54e90
@@ -39751,7 +39745,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CEngineVSConstantLayoutLightsBones@@QAEXXZ	0098d710	00bdb310
 ?Dtor@CEngineVSConstantLayoutRepeatedMesh@@QAEXXZ	00b3eb90	00bdb220
 ?Dtor@CEngineWaterRenderer@@QAEXXZ	00b71880	00b7ee60
-?Dtor@CEngineWorldMap@@QAEXXZ	00b42e70	00b44440
 ?Dtor@CEventHitBy@@QAEXXZ	00811be0	0083b0f0
 ?Dtor@CFrameData@@QAEXXZ	009fe6c0	00a010a0
 ?Dtor@CFrameRateSmoother@@QAEXXZ	00419764	0041977d
@@ -39784,7 +39777,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CShaderRenderManager@@QAEXXZ	0098abf0	0098de90
 ?Dtor@CSmashableDef@@QAEXXZ	009fc550	0044f78b
 ?Dtor@CSprite@@QAEXXZ	0041ab40	0041c760
-?Dtor@CStaticMapBankFile@@QAEXXZ	009d6490	00b43320
 ?Dtor@CSurfaceCompositor@@QAEXXZ	00b2e6c0	00f39d10
 ?Dtor@CTCAnimationBase@@QAEXXZ	00686830	0070b680
 ?Dtor@CTCAssassinRush@@QAEXXZ	007a9d60	007ab5e0
@@ -47466,3 +47458,11 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??_GCPSCOrbit@NParticleEngine@@UAEPAXI@Z	00b17930	00b17930
 ?GetComponentCost@CPSCAttractor@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b17990	00b17990
 ?DatabaseCopy@CPSCAttractor@NParticleEngine@@UAEXABVCPSCBase@2@@Z	00b18060	00b18060
+?SetNonCached@CBankFileAsync@@QAEX_N@Z	009d5230	009d5230
+?PrepareDataForInclusion@CMeshDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00a24410	00a24410
+?GetDataFormatVersion@CLipSyncDataBank@@UAEKXZ	00a42790	00a42790
+?PrepareDataForInclusion@CLipSyncDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	00a42940	00a42940
+?FrameEnd@CEngineSurfaceCompositionManager@@UAEXABVCEngineComponentParams@@@Z	00b2b820	00b2b820
+??0CStaticMapBankFile@@QAE@XZ	00b3ecc0	00b3ecc0
+??_GCStaticMapBankFile@@UAEPAXI@Z	00b43320	00b43320
+??_GCEngineWorldMap@@UAEPAXI@Z	00b44440	00b44440

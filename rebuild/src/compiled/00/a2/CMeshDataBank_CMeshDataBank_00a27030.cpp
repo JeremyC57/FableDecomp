@@ -1,22 +1,22 @@
-// CMeshDataBank::CMeshDataBank() -- CBankFile base, then the members in order (null loaders, filename, four resource banks,
+// CMeshDataBank::CMeshDataBank() -- CBankFileAsync base, then the members in order (null loaders, filename, four resource banks,
 //   null memory pools and info arrays, an empty lip-sync map), then the body: new X-file mesh/anim loaders, a new mesh optimiser
 //   and stripifier, the LOD defaults (0, 0.025, 0.04, 0.065; 12.5%, 5 faces; anim match 0.2), no texture bank, group block size 18,
 //   3 bones per vertex, DP3 bump off, a new animation manager observed by this bank, zero unload delays on the animation /
-//   physics / mesh-stats banks, unloadable memory 0, unload delay 5 frames, 64 particle faces, and the static-map flag set
+//   physics / mesh-stats banks, unloadable memory 0, unload delay 5 frames, 64 particle faces, and SetNonCached(true)
 // Leaf: ??0CMeshDataBank@@QAE@XZ
 // Link-first (strong-copy rows, 2026-12-22): the growth path is STLport's own vector<unsigned long>::_M_insert_overflow 0x00464ACE from the shared
 //   headers (called out of line), where the row had a stand-in.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A27030, 800 bytes (plain `ret`). Vtable 0x0129CE94 = CMeshDataBank (rtti-vtables).
-// Callees: CBankFile::CBankFile 0x009D5F80, CCharString() 0x0099E4B0, CResourceBank() 0x009FC5F0, malloc 0x00BFEA0E (the
+// Callees: CBankFileAsync::CBankFileAsync 0x009D5F80, CCharString() 0x0099E4B0, CResourceBank() 0x009FC5F0, malloc 0x00BFEA0E (the
 //   STLport map header, 0x20 bytes), CMeshBankStateBlock() 0x00A2D650 (manifest "CMeshDataBank_Initialize"), operator new
 //   0x00BFEA1A, C3DMeshFileXLoader() 0x00AA5C80 (0xC0), C3DAnimFileXLoader() 0x00AA4710 (0x5C), C3DQuadricBasedMeshOptimiser()
 //   0x00AA41C0 (4; manifest "C3DAnimationUtil"), C3DMeshStripifier() 0x00A8DF70 (0x1C; manifest
 //   "CAIStateGroup_HoverHornetQueen"), C3DAnimationManager() 0x00AA0F60 (0x4C), CCountedPointer<T>::Reset 0x00A29F50 /
 //   0x00A29FC0 / 0x00A29800 (manifest "CCountedPointer<CIPhysicsFacesSegmentBase const>::Reset", per-type twins),
 //   vector<unsigned long>::_M_insert_overflow 0x00464ACE, CObservable::AddExclusiveObserver 0x00A9D730,
-//   CBankFile::SetIsStaticMap(bool) 0x009D5230 (manifest "$E2").
-// Layout (retail, 0x468 bytes): CBankFile is 0x164 (PDB 0x174) and the PDB's 0x64 bytes before MeshLoader are absent, so the
+//   CBankFileAsync::SetNonCached(bool) 0x009D5230.
+// Layout (retail, 0x468 bytes): CBankFileAsync is 0x164 (PDB 0x174) and the PDB's 0x64 bytes before MeshLoader are absent, so the
 //   members start at +0x164 (PDB MeshLoader +0x1D8); 12-byte STLport CArrays and a 12-byte map shift the tail further
 //   (Filename +0x16C, banks +0x170/+0x1EC/+0x268/+0x2E4, pools +0x360, arrays +0x380, AnimationManager +0x3C0, LipSync map
 //   +0x3C8, TextureBank +0x3D4, GroupBlockSizes +0x3DC, MeshOptimiser +0x3F0, LOD floats +0x400, StateBlock +0x42C), so the
@@ -33,17 +33,12 @@ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
 #define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
 #include "stlport/fable_containers.h"
 
-namespace N_009d5f80 { struct CBankFile {
-    virtual void v00();
-    unsigned char _bankFile[0x160];                 // +0x004
-    CBankFile();                                    // 0x009D5F80
-    void SetIsStaticMap(bool isStaticMap);          // 0x009D5230
-}; } using N_009d5f80::CBankFile;
-
-class CCharString { public:
-    class CCharStringData* PStringData;
-    CCharString();                                  // 0x0099E4B0
-};
+// Types that the virtual functions below name (declarations only)
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_WORLD_LEVEL_WAD_PASS33          // CBankFileAsync() declared
+#define FABLE_RETAIL_CBANKFILEASYNC_SETNONCACHED
+#include "engine/CBankFileAsync.h"
 
 class CResourceList { public:
     unsigned char _pad_0x00[0x34];
@@ -64,21 +59,6 @@ template <class T> struct _STLP_alloc_proxy {
     _STLP_alloc_proxy(T* p) : _M_data(p) { }
 };
 
-template <class T> class CArray { public:                  // retail 12 bytes: STLport _Vector_base layout
-    T* _M_start;
-    T* _M_finish;
-    _STLP_alloc_proxy<T> _M_end_of_storage;
-    CArray() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-};
-
-
-// Name fix (agentNF27, 2026-11-12, FAM10 NAME_FIXES): the three members are the shared CCountedPointer<T> and their out-of-line
-//   Resets are FableWin.pdb ?Reset@?$CCountedPointer@VC3DQuadricBasedMeshOptimiser@@@@QAEXPAVC3DQuadricBasedMeshOptimiser@@@Z 0x00A29F50,
-//   ...@VC3DMeshStripifier@@... 0x00A29FC0 and ...@VC3DAnimationManager@@... 0x00A29800 (each stores its DeleteData 0x00A28510 /
-//   0x00A28520 / 0x00A281B0), were the stand-in wrappers CMeshOptimiserPointer / CMeshStripifierPointer / CAnimationManagerPointer.
-//   Reset is declared only (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL): retail calls the COMDATs.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
-#include "engine/CCountedPointer.h"
 
 class CMeshDataBank;
 
@@ -110,9 +90,9 @@ class CXboxBufferMemoryPool;
 class CPushBufferBuildInfo;
 class CGraphicDataBank;
 class CMeshDataBankEntry;
-class C3DMeshInfo;
-class CPhysicsMeshInfo;
-class C3DAnimationInfo;
+#include "engine/C3DMeshInfo.h"
+#include "engine/CPhysicsMeshInfo.h"
+#include "engine/C3DAnimationInfo.h"
 
 
 template <class T> struct scoped_ptr {
@@ -159,7 +139,7 @@ class CMeshBankStateBlock { public:
     CMeshBankStateBlock();                          // 0x00A2D650
 };
 
-class CMeshDataBank : public CBankFile { public:
+class CMeshDataBank : public CBankFileAsync { public:
     scoped_ptr<C3DMeshFileXLoader>              MeshLoader;              // +0x164
     scoped_ptr<C3DAnimFileXLoader>              AnimLoader;              // +0x168
     CCharString                                 Filename;                // +0x16c
@@ -194,8 +174,22 @@ class CMeshDataBank : public CBankFile { public:
     long                                        UnloadableMeshMemory;    // +0x424
     long                                        UnloadMeshFrameDelay;    // +0x428
     CMeshBankStateBlock                         StateBlock;              // +0x42c
-    virtual void v00();
     CMeshDataBank();
+    // the class's own virtual functions, both PDBs; retail table 0x0129CE94, 22 slots
+    virtual ~CMeshDataBank();
+    virtual void Close();
+protected:
+    virtual unsigned long GetDataFormatVersion();
+    virtual void NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&);
+    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
+    virtual void NotifyEntryUpdated(unsigned long, unsigned long, const CArray<char>&);
+    virtual void NotifyEntryRemoved(unsigned long);
+    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
+    virtual CCharString GetEnumerationType(unsigned long) const;
+public:
+    virtual unsigned long Sizeof() const;
+protected:
+    virtual void InitialiseEntry(unsigned long, unsigned long, const CArray<char>&);
 };
 
 CMeshDataBank::CMeshDataBank()
@@ -223,5 +217,5 @@ CMeshDataBank::CMeshDataBank()
     UnloadableMeshMemory = 0;
     UnloadMeshFrameDelay = 5;
     MaxParticleMeshFacesToRepeat = 64;
-    SetIsStaticMap(true);
+    SetNonCached(true);
 }
