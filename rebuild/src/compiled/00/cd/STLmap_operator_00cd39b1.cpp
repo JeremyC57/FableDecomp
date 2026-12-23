@@ -1,87 +1,22 @@
-// std::map::operator[](const CCharString& k) -- STLport subscript of map<CCharString, unsigned long> (size TU): lower_bound, insert (k, 0) when absent, return the value
-// Leaf: ??A?$map
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00CD39B1, 96 bytes, __fastcall `ret 4`, frame-pointer size TU.
-// Identity: only caller CRegion::SetMiniMapRegionExitTextOffsetX (0x00CBFAB8) on the global map @ 0x0143E910; the
-//   manifest type map<CCharString, unsigned long> agrees. Byte twin of the landed 0x0042D131 (same template, other TU).
+// std::map<CCharString, EScriptActiveStatus>::operator[](const CCharString& k) -- STLport 4.6 _map.h (size TU): lower_bound, insert (k, 0) when absent, return the value
+// Leaf: ??A?$map@VCCharString@@W4EScriptActiveStatus@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@4@@std@@QAEAAW4EScriptActiveStatus@@ABVCCharString@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CD39B1, 96 bytes, thiscall `ret 4`, frame-pointer size TU.
+// Identity: only caller SetScriptActiveStatus 0x00CBFAB8 on the global map 0x0143E910, which binds this name. Byte twin of the landed 0x0042D131.
 // Callees: _M_lower_bound @ 0x00CD2884 (node pointer in eax), less<CCharString>::operator() @ 0x0042AAB3 (landed; its
 //   `this` is the key_comp() temporary homed in the high byte of the dead `k` slot), CCharString copy ctor @ 0x0099EC30
 //   / dtor @ 0x0099EAE0, insert(iterator, const value_type&) @ 0x00CD367C (iterator built in its slot, result through
 //   the dead `k` slot).
-// Shape: the landed 0x0042D131 source verbatim with this TU's tree helpers: STLport 4.x operator[] under
-//   optimize("s", on); the functor body is a visible noinline COMDAT that never touches `this` (declared only, the
-//   temporary takes its own frame word).
-#include "fable_compiler.h"
+// Model (2026-12-22, kit B_TREE_BOUNDS_1): the shared string and map headers with the macro set of 0x0042D131; was a local map model on unsigned long.
+// Pick-any: the file also emits a 39-byte copy of ??MCCharString@@QBE_NABV0@@Z, the inline operator< of fable_string.h, expanded at every use here. Unreached; identical to the copy in 0x0042D131 at HEAD. One old line of reloc_bindings.tsv (caller 0x009E5120) has the name at 0x009E6530, which is CCharString::FastCompare.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
+#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_MAP
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+#include "engine/EScriptActiveStatus.h"
 #pragma optimize("s", on)
 
-template <class C> class CBasicString {
-public:
-    bool operator<(const CBasicString& other) const;     // 0x00429950
-};
-
-class CCharString
-{
-public:
-    CBasicString<char>* PData;                           // +0x00
-    CCharString(const CCharString& other);               // 0x0099EC30
-    ~CCharString();                                      // 0x0099EAE0
-    FABLE_FORCEINLINE bool operator<(const CCharString& other) const
-    {
-        if (other.PData == PData)
-            return false;
-        if (PData == 0)
-            return true;
-        if (other.PData == 0)
-            return false;
-        return *PData < *other.PData;
-    }
-};
-
-namespace std {
-template <class T> struct less {
-    __declspec(noinline) bool operator()(const T& x, const T& y) const { return x < y; }   // 0x0042AAB3 for CCharString
-};
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-    pair(const T1& a, const T2& b) : first(a), second(b) {}
-};
-struct _Rb_tree_node_base {
-    bool                _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
-    V _M_value_field;                                    // +0x10
-};
-struct _Rb_tree_base_iterator {
-    _Rb_tree_node_base* _M_node;
-    bool operator==(const _Rb_tree_base_iterator& y) const { return _M_node == y._M_node; }
-};
-template <class V> struct _Rb_tree_iterator : _Rb_tree_base_iterator {
-    _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
-    _Rb_tree_iterator(const _Rb_tree_iterator& it) { _M_node = it._M_node; }
-    V& operator*() const { return static_cast<_Rb_tree_node<V>*>(_M_node)->_M_value_field; }
-};
-template <class K, class T, class C = less<K> > class map {
-public:
-    typedef pair<const K, T> value_type;
-    typedef _Rb_tree_iterator<value_type> iterator;
-    _Rb_tree_node_base* _M_header;
-    unsigned int        _M_node_count;
-    C                   _M_key_compare;
-    _Rb_tree_node_base* _M_lower_bound(const K& k) const;        // 0x00CD2884
-    iterator insert(iterator position, const value_type& v);     // 0x00CD367C
-    iterator lower_bound(const K& k) { return iterator(_M_lower_bound(k)); }
-    iterator end() { return iterator(_M_header); }
-    C key_comp() const { return _M_key_compare; }
-    T& operator[](const K& k)
-    {
-        iterator i = lower_bound(k);
-        if (i == end() || key_comp()(k, (*i).first))
-            i = insert(i, value_type(k, T()));
-        return (*i).second;
-    }
-};
-template unsigned long& map<CCharString, unsigned long>::operator[](const CCharString&);
-}
+template EScriptActiveStatus& std::map<CCharString, EScriptActiveStatus>::operator[](const CCharString&);

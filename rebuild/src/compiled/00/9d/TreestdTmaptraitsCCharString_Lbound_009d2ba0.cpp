@@ -1,68 +1,19 @@
-// _Tree::_Lbound  (retail 0x009aad60)
-// Standard MSVC7.1 std::_Tree<Traits> lower-bound walk, specialised for a
-// tree keyed by a CCharString-ish key pointer, compared via a helper at 0x00429950.
-
-// Key-compare helper (CCharString::operator< or equivalent): a real C++ member
-// function taking 'this' in ecx and the single argument on the stack (retail
-// call site pushes exactly one dword and does not touch edx).
-class CCharString
-{ public:
-    bool Less(CCharString* _Right);
-};
-
-// Node layout matches std::_Tree_nod<Traits>::_Node as used across this binary:
-//   +0x00 unused-here (reserved / not read by this walk)
-//   +0x04 _Parent
-//   +0x08 _Left
-//   +0x0c _Right
-//   +0x10 _Myval (here: a CCharString* key, stored inline at the node)
-struct _Node
-{
-    void* _Reserved0;
-    _Node* _Parent;
-    _Node* _Left;
-    _Node* _Right;
-    CCharString* _Myval;
-};
-
-// The tree object itself: only field used here is _Myhead at +0x00.
-struct _Tree
-{
-    _Node* _Myhead;
-};
-
-// std::_Tree<...>::_Lbound(const CCharString* const& _Keyval) const
-// thiscall(ecx=this, [esp+4]=&_Keyval) -> eax = node
-extern "C" _Node* __fastcall Tree_Lbound(_Tree* self, void* /*edx*/, CCharString* const& _Keyval)
-{
-    _Node* head = self->_Myhead;
-    _Node* wherenode = head->_Parent;
-    if (wherenode != 0)
-    {
-        CCharString* keyval = _Keyval;
-        do
-        {
-            CCharString* nodeval = wherenode->_Myval;
-            bool less;
-            if (keyval == nodeval)
-                less = false;
-            else if (nodeval == 0)
-                less = true;
-            else if (keyval == 0)
-                less = false;
-            else
-                less = nodeval->Less(keyval);
-
-            if (!less)
-            {
-                head = wherenode;
-                wherenode = wherenode->_Left;
-            }
-            else
-            {
-                wherenode = wherenode->_Right;
-            }
-        } while (wherenode != 0);
-    }
-    return head;
-}
+// std::_Rb_tree of map<CCharString, CArray<unsigned long> >::_M_lower_bound(const key_type&) const -- STLport 4.6 _tree.c
+// Leaf: ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@2@ABVCCharString@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009D2BA0, thiscall `ret 4`; returns the node pointer.
+// Identity: map<CCharString, CArray<unsigned long> >: its operator[] 0x009D4810 (landed) binds this name.
+// Model: explicit instantiation of the shared stlport/fable_map.h member (form of landed 0x006BCEC0).
+// Pick-any: the file also emits a 39-byte copy of ??MCCharString@@QBE_NABV0@@Z, the inline operator< of fable_string.h, expanded at every use here. Unreached; identical to the copy in 0x0042D131 at HEAD. One old line of reloc_bindings.tsv (caller 0x009E5120) has the name at 0x009E6530, which is CCharString::FastCompare.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS       // with the next one: less<CCharString>::operator() comes out as its home 0x0042AAB3
+#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+#include "engine/CArray.h"
+template std::_Rb_tree_node<std::pair<CCharString const, CArray<unsigned long> > >* std::_Rb_tree<CCharString, std::pair<CCharString const, CArray<unsigned long> >, std::_Select1st<std::pair<CCharString const, CArray<unsigned long> > >, std::less<CCharString >, std::allocator<std::pair<CCharString const, CArray<unsigned long> > > >::_M_lower_bound(CCharString const&) const;

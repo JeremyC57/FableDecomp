@@ -1,0 +1,8 @@
+# leaf ?GetAnimation@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimation2@@@@ABVC3DMesh2@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?Touch@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CAnimationMap@@QAE@PAUCAnimationNode@@@Z
+EQ	EQ	00a2adc0	a	strong	71	71	y	y	?TreeFind@CAnimationMap@@QAE?AUiterator@1@ABK@Z
+EQ	EQ	00a29bc0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VC3DAnimation2@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVC3DAnimation2@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$?0VC3DAnimation2@@@?$CCountedPointer@$$CBVC3DAnimation2@@@@QAE@ABV?$CCountedPointer@VC3DAnimation2@@@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?find@CAnimationMap@@QAE?AUiterator@1@ABK@Z

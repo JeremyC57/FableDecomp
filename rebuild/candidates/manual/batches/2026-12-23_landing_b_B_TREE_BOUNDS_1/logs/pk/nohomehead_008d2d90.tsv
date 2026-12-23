@@ -1,0 +1,9 @@
+??8CCharString@@QBE_NABV0@@Z
+??8CCharString@@QBE_NPBD@Z
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+?CurrentFrame@@YAJPAUActiveQuest@@@Z
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?Get@PointerView@@QBEPAUCThingNative@@XZ
+?GetEvents@CThingNative@@QAEPAVCTCEntityEvents@@XZ
+?IsThingAlive@@YA_NPBUCThingNative@@@Z
+?LastFrame@@YAJPAUActiveQuest@@@Z

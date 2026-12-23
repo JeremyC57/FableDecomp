@@ -1,5 +1,5 @@
 // CGameScriptThing::MsgIsKnockedOutBy(const CCharString& name) const -- whether this live thing received a "knocked out" entity event (type 8) during the current script frame interval from a thing whose script name matches (any for an empty name)
-// Levers: `EventNode* n = 0;` defined before `last`/`current` (loop written `for (n = ...)`), so the join after the conditionally destroyed CScriptThing temporary reloads esi (node) before edi (events): VC7.1 reload order follows variable definition order (as 0x008D19A0)
+// Levers: `EventNode* n = 0;` defined after `last`/`current` (before them until the shared string header came in) (loop written `for (n = ...)`), so the join after the conditionally destroyed CScriptThing temporary reloads esi (node) before edi (events): VC7.1 reload order follows variable definition order (as 0x008D19A0)
 // Leaf: ?MsgIsKnockedOutBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first); the local's flattened PImp_Data / PImp_Info reads are the header's by-value PImp (CCountedPointer<CScriptThing>) .Data / .Info (+0x04 / +0x08).
@@ -9,7 +9,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D1FD0, 480 bytes (sibling of the matched MsgIsTriggeredBy 0x008D0C50), `ret 4` (`?MsgIsKnockedOutBy@CGameScriptThing@@UBE_NABVCCharString@@@Z`).
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, the component LowerBound 0x004365B0 (TC type 0x42, CTCEntityEvents),
 //   CThing::GetScriptThing 0x004C7E50 (by value), CBasicString<char>::operator==(const char*) 0x004115A0 ("" 0x0122D70E),
-//   the CCharString compare 0x00411570 (__fastcall, same-TU stand-in), ~CScriptThing 0x004AA840; the static empty
+//   the CCharString compare 0x00411570 (CBasicString<char>::Compare, __fastcall), ~CScriptThing 0x004AA840; the static empty
 //   CCharString 0x0143E8EC for a handle with no implementation.
 // Layout: engine/CGameScriptThing.h (PThing +0x0c), engine/CTCEntityEvents.h (Events list +0x0c), engine/CSpawnedFuncBase.h
 //   (LastScriptFrame +0x18, CurrentScriptFrame +0x1c); retail CThing UsingComponents[2] +0x28, Components +0x44, Dead bit +0x91
@@ -24,56 +24,14 @@
 #include "engine/CTCEntityEvents.h"
 #include "engine/CSpawnedFuncBase.h"
 
-#pragma pack(push, 1)
-template <class T> class CBasicString { public:                               // CBasicString<char>, 13 bytes
-    char*         PData;                                // +0x00
-    unsigned long StringLength;                         // +0x04
-    unsigned long DataLength : 31;                      // +0x08
-    bool          UseFastExtend : 1;                    // +0x0c
-    bool operator==(const char* text) const;            // 0x004115A0
-};
-class CCharStringData { public:                                // 17 bytes
-    CBasicString<char> Data;                              // +0x00
-    long             NoRefs;                            // +0x0d
-};
-#pragma pack(pop)
-#pragma auto_inline(off)
-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
-{
-    for (;;) {
-        char ca = *a;
-        if (ca == 0 && *b == 0)
-            return 0;
-        char cb = *b;
-        if (ca < cb)
-            return -1;
-        if (ca > cb)
-            return 1;
-        ++a;
-        ++b;
-    }
-}
-#pragma auto_inline(on)
-class CCharString { public:
-    CCharStringData* PStringData;
-    FABLE_FORCEINLINE bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return PStringData->Data == text;
-    }
-    FABLE_FORCEINLINE bool operator==(const CCharString& other) const
-    {
-        if (PStringData == other.PStringData)
-            return true;
-        if (PStringData && other.PStringData && PStringData->Data.StringLength == other.PStringData->Data.StringLength)
-            return Compare_00411570(PStringData->Data.PData, other.PStringData->Data.PData) ? false : true;
-        return false;
-    }
-};
+// LF7 (link-first, Compare_00411570 family): the local CBasicString / CCharStringData / CCharString model and the made-up
+//   same-TU strong stand-in `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h (FABLE_RETAIL_CCHARSTRING + the guarded body opt-in FABLE_RETAIL_CBASICSTRING_COMPARE_BODY, the 0x00D21B40 form). The
+//   CCharString comparison calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home); the body stays visible (VC7.1 knows the call writes no memory) as a pick-any copy identical to the home.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
+#include "fable_string.h"
 extern CCharString g_EmptyString;                       // 0x0143E8EC
 
 struct CScriptThingImp {                                // vtable view of the pimpl object
@@ -149,9 +107,9 @@ bool CGameScriptThing::MsgIsKnockedOutBy(const CCharString& name) const
 {
     const PointerView* p = reinterpret_cast<const PointerView*>(&PThing);
     if (p->Get() && !(p->Get()->LifeFlags & 1)) {
-        EventNode* n = 0;
         long last = LastFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
         long current = CurrentFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
+        EventNode* n = 0;
         CThingNative* thing = p->Get();
         if (thing->UsingComponents[2] & 4) {
             CTCEntityEvents* events = thing->GetEvents();

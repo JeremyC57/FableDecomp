@@ -1,68 +1,45 @@
-// _Tree::_Lbound  (retail 0x009aad60)
-// Standard MSVC7.1 std::_Tree<Traits> lower-bound walk, specialised for a
-// tree keyed by a CCharString-ish key pointer, compared via a helper at 0x00429950.
-
-// Key-compare helper (CCharString::operator< or equivalent): a real C++ member
-// function taking 'this' in ecx and the single argument on the stack (retail
-// call site pushes exactly one dword and does not touch edx).
-class CCharString
-{ public:
-    bool Less(CCharString* _Right);
-};
-
-// Node layout matches std::_Tree_nod<Traits>::_Node as used across this binary:
-//   +0x00 unused-here (reserved / not read by this walk)
-//   +0x04 _Parent
-//   +0x08 _Left
-//   +0x0c _Right
-//   +0x10 _Myval (here: a CCharString* key, stored inline at the node)
-struct _Node
-{
-    void* _Reserved0;
-    _Node* _Parent;
-    _Node* _Left;
-    _Node* _Right;
-    CCharString* _Myval;
-};
-
-// The tree object itself: only field used here is _Myhead at +0x00.
-struct _Tree
-{
-    _Node* _Myhead;
-};
-
-// std::_Tree<...>::_Lbound(const CCharString* const& _Keyval) const
-// thiscall(ecx=this, [esp+4]=&_Keyval) -> eax = node
-extern "C" _Node* __fastcall Tree_Lbound(_Tree* self, void* /*edx*/, CCharString* const& _Keyval)
-{
-    _Node* head = self->_Myhead;
-    _Node* wherenode = head->_Parent;
-    if (wherenode != 0)
-    {
-        CCharString* keyval = _Keyval;
-        do
-        {
-            CCharString* nodeval = wherenode->_Myval;
-            bool less;
-            if (keyval == nodeval)
-                less = false;
-            else if (nodeval == 0)
-                less = true;
-            else if (keyval == 0)
-                less = false;
-            else
-                less = nodeval->Less(keyval);
-
-            if (!less)
-            {
-                head = wherenode;
-                wherenode = wherenode->_Left;
-            }
-            else
-            {
-                wherenode = wherenode->_Right;
-            }
-        } while (wherenode != 0);
-    }
-    return head;
-}
+// std::_Rb_tree of map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> >::_M_lower_bound(const key_type&) const -- STLport 4.6 _tree.c
+// Leaf: ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@ABVCCharString@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A2AC30, thiscall `ret 4`; returns the node pointer.
+// Identity: map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> > = CMeshDataBank::LipSyncAnimations (Ego_r.pdb); called by its operator[] 0x00A2E290.
+// Model: explicit instantiation of the shared stlport/fable_map.h member (form of landed 0x006BCEC0).
+// Pick-any: the file also emits a 39-byte copy of ??MCCharString@@QBE_NABV0@@Z, the inline operator< of fable_string.h, expanded at every use here. Unreached; identical to the copy in 0x0042D131 at HEAD. One old line of reloc_bindings.tsv (caller 0x009E5120) has the name at 0x009E6530, which is CCharString::FastCompare.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_CMESHDATABANK
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CMESHDATABANK_CTOR
+#define FABLE_RETAIL_CMESHDATABANKENTRY
+#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
+#define FABLE_RETAIL_C3DANIMATIONINFO
+#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
+#define FABLE_RETAIL_LOCAL_DETAIL_MESH_CTOR_PASS29
+#define FABLE_RETAIL_C3DMESHINFO_RESET
+#define FABLE_RETAIL_C3DMESHINFO_RTTI_DECLS
+#define FABLE_RETAIL_MESH_BOOTSTRAP_BOUNDS_PASS28
+#define FABLE_RETAIL_C3DMESHINFO_DETAILLEVEL
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
+#define FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_C3DMESHINFO_DESTRUCTOR
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS       // with the next one: less<CCharString>::operator() comes out as its home 0x0042AAB3
+#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+#include "fable_string.h"
+#include "engine/CMeshDataBank.h"
+#include "stlport/fable_map.h"
+#include "stlport/fable_containers.h"
+template std::_Rb_tree_node<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> > >* std::_Rb_tree<CCharString, std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> >, std::_Select1st<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> > >, std::less<CCharString >, std::allocator<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> > > >::_M_lower_bound(CCharString const&) const;

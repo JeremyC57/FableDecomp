@@ -1,0 +1,12 @@
+# leaf ?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??8CCharString@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?GetEvents@CThingNative@@QAEPAVCTCEntityEvents@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@PointerView@@QBEPAUCThingNative@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?LastFrame@@YAJPAUActiveQuest@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?CurrentFrame@@YAJPAUActiveQuest@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?IsThingAlive@@YA_NPBUCThingNative@@@Z
+EQ	EQ	00411570	a,a2,b,c	pickany	40	40	y	y	?Compare@?$CBasicString@D@@KIJPBD0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+EQ	EQ	004a93c0	b,c	pickany	34	34	n	n	??8?$CBasicString@D@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z

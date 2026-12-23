@@ -30715,7 +30715,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042ae0e'
-        Module = '_global'
+        Module = 'std'
         Source = '00/42/global_BinarySearchTreeFindByIntKey_0042ae0e.cpp'
         TestSource = '00/42/global_BinarySearchTreeFindByIntKey_0042ae0e_test.cpp'
         PassPattern = 'OK_0x0042ae0e'
@@ -90920,7 +90920,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009d2ba0'
-        Module = '_Tree<std::_Tmap_traits<CCharString'
+        Module = 'std'
         Source = '00/9d/TreestdTmaptraitsCCharString_Lbound_009d2ba0.cpp'
         TestSource = '00/9d/TreestdTmaptraitsCCharString_Lbound_009d2ba0_test.cpp'
         PassPattern = 'PASS_009d2ba0'
@@ -90934,7 +90934,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a2ac30'
-        Module = '_Tree<std::_Tmap_traits<CCharString'
+        Module = 'std'
         Source = '00/a2/TreestdTmaptraitsCCharString_Lbound_00a2ac30.cpp'
         TestSource = '00/a2/TreestdTmaptraitsCCharString_Lbound_00a2ac30_test.cpp'
         PassPattern = 'PASS_00a2ac30'
@@ -94344,7 +94344,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00593375'
-        Module = '_global'
+        Module = 'std'
         Source = '00/59/global_BinarySearchTreeFindNode_00593375.cpp'
         TestSource = '00/59/global_BinarySearchTreeFindNode_00593375_test.cpp'
         PassPattern = 'PASS_00593375'
@@ -168534,7 +168534,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00513420'
-        Module = 'CRetailTree_ulongkey'
+        Module = 'std'
         Source = '00/51/CRetailTreeulongkey_find_00513420.cpp'
         TestSource = '00/51/CRetailTreeulongkey_find_00513420_test.cpp'
         PassPattern = '00513420_TEST PASS'
@@ -168604,7 +168604,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a2adc0'
-        Module = 'CRetailTree_ulongkey'
+        Module = 'std'
         Source = '00/a2/CRetailTreeulongkey_find_00a2adc0.cpp'
         TestSource = '00/a2/CRetailTreeulongkey_find_00a2adc0_test.cpp'
         PassPattern = '00a2adc0_TEST PASS'
@@ -172123,7 +172123,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008839e0'
-        Module = 'CRetailTree_ulongkey'
+        Module = 'std'
         Source = '00/88/CRetailTreeulongkey_find_008839e0.cpp'
         TestSource = '00/88/CRetailTreeulongkey_find_008839e0_test.cpp'
         PassPattern = '008839e0_TEST PASS'
@@ -176267,7 +176267,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd367c'
-        Module = 'std::map<CCharString,unsigned long,std::less<CCharString> >'
+        Module = 'std'
         Source = '00/cd/STLmapCCharStringunsignedlongSTLlessCCharString_insert_00cd367c.cpp'
         TestSource = '00/cd/STLmapCCharStringunsignedlongSTLlessCCharString_insert_00cd367c_test.cpp'
         PassPattern = '00cd367c_TEST PASS'
@@ -180615,7 +180615,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004753b1'
-        Module = '_global'
+        Module = 'std'
         Source = '00/47/global_Distance004753b1_004753b1.cpp'
         TestSource = '00/47/global_Distance004753b1_004753b1_test.cpp'
         PassPattern = '004753b1_TEST PASS'
@@ -279511,7 +279511,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00819fd0'
-        Module = 'CVectorMap<unsigned_long'
+        Module = 'CVectorMap'
         Source = '00/81/CVectorMapunsignedlong_UpperBound_00819fd0.cpp'
         TestSource = '00/81/CVectorMapunsignedlong_UpperBound_00819fd0_test.cpp'
         PassPattern = '00819fd0_TEST PASS'
@@ -279525,7 +279525,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0086a8d0'
-        Module = 'CVectorMap<unsigned_long'
+        Module = 'CVectorMap'
         Source = '00/86/CVectorMapunsignedlong_UpperBound_0086a8d0.cpp'
         TestSource = '00/86/CVectorMapunsignedlong_UpperBound_0086a8d0_test.cpp'
         PassPattern = '0086a8d0_TEST PASS'
@@ -279588,7 +279588,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009b2190'
-        Module = 'CVectorMap<unsigned_long'
+        Module = 'CVectorMap'
         Source = '00/9b/CVectorMapunsignedlong_UpperBound_009b2190.cpp'
         TestSource = '00/9b/CVectorMapunsignedlong_UpperBound_009b2190_test.cpp'
         PassPattern = '009b2190_TEST PASS'
@@ -288596,21 +288596,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0047536c'
-        Module = 'std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >'
+        Module = 'std'
         Source = '00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_erase_0047536c.cpp'
         TestSource = '00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_erase_0047536c_test.cpp'
         PassPattern = '0047536c_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0047547d'
-        Module = 'std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >'
+        Module = 'std'
         Source = '00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_0047547d.cpp'
         TestSource = '00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_0047547d_test.cpp'
         PassPattern = '0047547d_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004754c6'
-        Module = 'std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >'
+        Module = 'std'
         Source = '00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_004754c6.cpp'
         TestSource = '00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_004754c6_test.cpp'
         PassPattern = '004754c6_TEST PASS'
@@ -301507,14 +301507,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00475d07'
-        Module = 'std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >'
+        Module = 'std'
         Source = '00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_00475d07.cpp'
         TestSource = '00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_00475d07_test.cpp'
         PassPattern = '00475d07_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00475d50'
-        Module = 'std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >'
+        Module = 'std'
         Source = '00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_00475d50.cpp'
         TestSource = '00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_00475d50_test.cpp'
         PassPattern = '00475d50_TEST PASS'
@@ -311367,7 +311367,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd39b1'
-        Module = 'std::map'
+        Module = 'std'
         Source = '00/cd/STLmap_operator_00cd39b1.cpp'
         TestSource = '00/cd/STLmap_operator_00cd39b1_test.cpp'
         PassPattern = '00cd39b1_TEST PASS'

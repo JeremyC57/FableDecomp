@@ -1,0 +1,46 @@
+addr       parity           behav  name
+00819fd0   MATCH            PASS   UpperBound
+008d1fd0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d1fd0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d1fd0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d1fd0   RELOCATION_MATCH PASS   MsgIsKnockedOutBy
+008d2f80   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d2f80   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d2f80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d2f80   RELOCATION_MATCH PASS   MsgIsHitByAnyNonAggressiveSpecialAbilityFrom
+
+WINS: 3
+  00819fd0 MATCH CVectorMap::?UpperBound@?$CVectorMap@KVCEntry@CSkeletalMorphs@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@@QBEPBU?$pair@KVCEntry@CSkeletalMorphs@@@std@@ABK@Z
+  008d1fd0 RELOCATION_MATCH CGameScriptThing::?MsgIsKnockedOutBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d2f80 RELOCATION_MATCH CGameScriptThing::?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z
+addr       parity           behav  name
+0086a8d0   MATCH            PASS   UpperBound
+008d2bb0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d2bb0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d2bb0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d2bb0   RELOCATION_MATCH PASS   MsgIsHitByAnySpecialAbilityFrom
+009b2190   MATCH            PASS   UpperBound
+
+WINS: 3
+  0086a8d0 MATCH CVectorMap::?UpperBound@?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@QBEPBU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@ABK@Z
+  008d2bb0 RELOCATION_MATCH CGameScriptThing::?MsgIsHitByAnySpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  009b2190 MATCH CVectorMap::?UpperBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z
+addr       parity           behav  name
+008d19a0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d19a0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d19a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d19a0   RELOCATION_MATCH PASS   MsgIsTalkedToBy
+008d2d90   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d2d90   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d2d90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d2d90   RELOCATION_MATCH PASS   MsgIsHitByAnyAggressiveSpecialAbilityFrom
+00a26c60   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00a26c60   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00a26c60   WARN SHARED_HEADER_AVAILABLE C3DMesh2 (engine/C3DMesh2.h)
+00a26c60   WARN SHARED_HEADER_AVAILABLE C3DAnimationInfo (engine/C3DAnimationInfo.h)
+00a26c60   RELOCATION_MATCH PASS   GetAnimation
+
+WINS: 3
+  008d19a0 RELOCATION_MATCH CGameScriptThing::?MsgIsTalkedToBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d2d90 RELOCATION_MATCH CGameScriptThing::?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  00a26c60 RELOCATION_MATCH C3DAnimationInfo::?GetAnimation@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimation2@@@@ABVC3DMesh2@@@Z

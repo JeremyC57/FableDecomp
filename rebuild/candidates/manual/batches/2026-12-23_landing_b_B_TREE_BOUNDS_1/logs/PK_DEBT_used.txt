@@ -1,0 +1,3 @@
+009d2ba0 pk debt (EXTRA_RULES 2026-11-24): ??MCCharString@@QBE_NABV0@@Z @ 009e6530 object-identical to landed 0042d131's copy
+00a2ac30 pk debt (EXTRA_RULES 2026-11-24): ??MCCharString@@QBE_NABV0@@Z @ 009e6530 object-identical to landed 0042d131's copy
+00cd39b1 pk debt (EXTRA_RULES 2026-11-24): ??MCCharString@@QBE_NABV0@@Z @ 009e6530 object-identical to landed 0042d131's copy

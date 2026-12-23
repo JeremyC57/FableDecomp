@@ -1,0 +1,12 @@
+004754c6.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 0047547d.obj
+00475d07.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 0047547d.obj
+00475d50.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 0047547d.obj
+00593375.obj : error LNK2005: "struct Node * __fastcall BinarySearchTree_FindByIntKey(struct Tree *,void *,int *)" (?BinarySearchTree_FindByIntKey@@YIPAUNode@@PAUTree@@PAXPAH@Z) already defined in 0042ae0e.obj
+008839e0.obj : error LNK2005: "public: struct CRetailTree_ulongkey::iterator __thiscall CRetailTree_ulongkey::find(unsigned long const &)" (?find@CRetailTree_ulongkey@@QAE?AUiterator@1@ABK@Z) already defined in 00513420.obj
+008d19a0.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 0047547d.obj
+008d1fd0.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 0047547d.obj
+008d2bb0.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 0047547d.obj
+008d2d90.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 0047547d.obj
+008d2f80.obj : error LNK2005: "long __fastcall Compare_00411570(char const *,char const *)" (?Compare_00411570@@YIJPBD0@Z) already defined in 0047547d.obj
+00a2ac30.obj : error LNK2005: @Tree_Lbound@12 already defined in 009d2ba0.obj
+00a2adc0.obj : error LNK2005: "public: struct CRetailTree_ulongkey::iterator __thiscall CRetailTree_ulongkey::find(unsigned long const &)" (?find@CRetailTree_ulongkey@@QAE?AUiterator@1@ABK@Z) already defined in 00513420.obj
