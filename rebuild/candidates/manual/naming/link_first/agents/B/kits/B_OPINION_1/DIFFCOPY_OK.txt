@@ -1,0 +1,5 @@
+Step 6b (gate log, logs/OUTDIFF.txt): one landed object outside the kit holds copies of this kit's names that differ from their homes: 0x00684610 (CTCCreatureOpinionOfHero::OnSerialise), three copies. They are in its object at HEAD already, under exactly these names, and the kit does not change the object. The row is INSIDE the kit's include closure (it includes engine/CTCCreatureOpinionOfHero.h, without the new opt-in); its whole object is identical before and after the header edit, 88 sections and 249 relocations, debug records aside. Nothing in the object refers to a copy. Each runs the same body as its home; only the inlining and the size differ, because the row is speed code and retail's homes are size code.
+- home 0x00479449 push_back (29 bytes): copy 77 bytes, _M_create_node and the record's copy constructor expanded in it, where the home calls 0x00471C79.
+- home 0x00471C79 _M_create_node (33 bytes): copy 60 bytes, the record's copy constructor expanded in it, where the home calls 0x00471C9A.
+- home 0x00479359 size (16 bytes): copy 24 bytes, the same loop in speed code.
+Link order: every home comes before 0x00684610 in catalog order.

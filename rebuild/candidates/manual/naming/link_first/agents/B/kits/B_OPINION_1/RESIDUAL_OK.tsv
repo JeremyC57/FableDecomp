@@ -1,0 +1,4 @@
+symbol	reason
+?LinkedList_Initialize@@YIPAPAXPAPAXPAX1@Z	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00450D90
+??0CNearestBuildingWithProperty@@QAE@ABV0@@Z	respell_batch: the text census greps `CNearestBuildingWithProperty::CNearestBuildingWithProperty`, which also matches 5 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00471C9A
+?CalcStringLength@List@@QAEHXZ	respell_batch: the text census greps `List::CalcStringLength`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00479359
