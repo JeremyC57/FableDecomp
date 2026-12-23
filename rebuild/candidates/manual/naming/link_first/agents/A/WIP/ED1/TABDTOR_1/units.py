@@ -48,12 +48,12 @@ def unit(a,cls,incl,body):
     f=path(a); t=rd(f); nl='\r\n' if '\r\n' in t else '\n'; L=[l for l in t.replace('\r\n','\n').split('\n')]; k=next(i for i,l in enumerate(L) if l and not l.startswith('//'))
     c=[l for l in L[:k] if not re.match(r'//\s*(Local model|modelled locally|at \+0x30|WaitingForTutorialToFinish \+0x38|Local model)',l)]
     wr(f,(('\n'.join(c)+'\n// Class: the shared header'+"'s polymorphic class (FABLE_RETAIL_%s_UNIT), so the unit's class table and its implicit destructor call what retail calls.\n"%cls.upper())+incl+'\n'+body).replace('\n',nl)); return f
-f=unit('0077d470','CTCHeroCentre',D+'CCHARSTRING\n'+D+'CINTELLIGENTPOINTER\n'+D+'CTCHEROCENTRE_CLASS\n'+D+'CTCHEROCENTRE_UNIT\n#include "engine/CTCHeroCentre.h"\n','''CTCHeroCentre::CTCHeroCentre(CThing& thing)
+f=unit('0077d470','CTCHeroCentre',D+'CCHARSTRING\n'+D+'CINTELLIGENTPOINTER\n'+D+'DEF_CLASS_BASE\n'+D+'CTCHEROCENTRE_CLASS\n'+D+'CTCHEROCENTRE_UNIT\n#include "engine/CTCHeroCentre.h"\n','''CTCHeroCentre::CTCHeroCentre(CThing& thing)
     : CTCBase(thing), CurrentGUIMode(GUI_MODE_NONE), FrameQuestCardListFrom(0), WaitingForTutorialToFinish(false)
 {
 }
 ''')
-g=unit('00780820','CTCFlammable',D+'CTCBASE\n'+D+'CCHARSTRING\n'+D+'CINTELLIGENTPOINTER\n'+D+'CTCFLAMMABLE_FIREPOINTS\n'+D+'CTCFLAMMABLE_FRAMEUPDATE\n'+D+'CTCFLAMMABLE_UNIT\n#include "engine/NFire_CFirePoint.h"\n#include "engine/CTCFlammable.h"\n','''CTCFlammable::CTCFlammable(CThing& thing)
+g=unit('00780820','CTCFlammable',D+'CTCBASE\n'+D+'CCHARSTRING\n'+D+'CINTELLIGENTPOINTER\n'+D+'DEF_CLASS_BASE\n'+D+'CTCFLAMMABLE_FIREPOINTS\n'+D+'CTCFLAMMABLE_FRAMEUPDATE\n'+D+'CTCFLAMMABLE_UNIT\n#include "engine/NFire_CFirePoint.h"\n#include "engine/CTCFlammable.h"\n','''CTCFlammable::CTCFlammable(CThing& thing)
     : CTCBase(thing), Burning(false), FireDamageAfterFrame(0), FireResistance(0), FireStrength(0),
       DamageCaused(0.0f), DamagePerPoint(false), HasFirePoint(false)
 {

@@ -35,16 +35,21 @@ Order: the lower address is the tree's (VC7.1 writes a called function before it
 4. Name: `??1CGlobalDef@@UAE@XZ` in both PDBs (definition_manager.obj); slot 0 of CGlobalDef's vftable 0x01234C8C is 0x00458A33, which calls 0x00458A4F.
 The class declares no destructor under `FABLE_RETAIL_CGLOBALDEF_DTOR_IMPLICIT`.
 
-**H. ~CModeStandBase 0x0073D860** gets the virtual spelling `??1CModeStandBase@@UAE@XZ` (Ego_r.pdb, FableWin.pdb) found by editor ED2. The row uses engine/CModeStandBase.h and engine/CTCCreatureModeManager.h now; its own copies of the two classes are gone, and the class table it stores has the right slots.
+**H. Three landed rows with wrong copies of the map members of part E.** Their objects carry pick-any copies under the names that the homes get here, so the copies are cured in the same kit. Own function unchanged in all three; every copy is equal to its home now.
+- 0x0076C750 (CParticleUpdateParameters::Update): the local class called the function `Sort`, but its body is that of `Update`. Renamed.
+- 0x00767DA0 (CTCObjectAugmentations::UpdateParticleAttachment): the local `Sort` did not clear the "needs sorting" flag at +0x0D, which the retail one does. Corrected; `Update` calls it.
+- 0x007F2DC0 (CTCLightningNode::FrameUpdate, released by account B for this): the two `Update` copies called std::sort as `__cdecl`; retail's is `__fastcall`. The shared header's own switch FABLE_RETAIL_STLP_SORT_FASTCALL.
+0x0073D860 (~CModeStandBase) was planned for this kit and is not in it: it follows with 0x008DB030, 0x008DB0E0, 0x008DB190.
 
 **I. Three map::clear rows held out of E1_CLEAR_1:** 0x006DAEC0, 0x00801570, 0x008015B0. They leave the shared name `?CTCCarryable_OnKill@@`. Each object also emits a copy of the tree's clear, 51 bytes; the landed home is the 41-byte size form. Nothing refers to the copy, and it does the same as the home (DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt).
 - (cures tried: at the end of this file)
 
-HOMES
+**Homes.** 34 of the 42 rows with a new name go from strong to pick-any (home change, rule 3): template instances from the shared stlport and CVectorMap headers, and the thin rows' implicit destructors. The six constructors of part F were pick-any already; 0x0047C6A0 and 0x0056DE50 have no self line at HEAD to compare with. New-self scan: 86 of 87 definers are identical copies; the last is 0x004E62CA's copy of 0x008015B0, a jump that nothing uses (DIFFCOPY_OK.txt).
+Link order: the pair 0x008015B0:0x004E62CA stands the wrong way round in link_order.txt today and needs a line. 18 more pairs are the wrong way round (order_link.py), but there both copies are identical. All nine pairs of DIFFCOPY_REF.tsv stand right.
 
 **Tests.** Eight CVectorMap tests and the one of ~CGlobalDef are new: they run the row's own object with recording stand-ins for its callees. The old ones called the old names, or tested a copy of the code, or only printed PASS. Three of them were tried on an object with one changed byte (0x0076C180, 0x0076C360, 0x00458A4F): each fails. The other tests are unchanged; some of them only print PASS or test a copy (0x00784180, 0x00458A33).
 
-**Naming moves.** Three are not in the builder's forecast: 0x0065E37E is now the only row with the pointer's copy constructor name, which the six constructors of part F no longer share; 0x00454AD1 gets its first proven name (map<long,CCharString>, from CGlobalDef's constructor; its own row still has a stand-in), and 0x004AD960 is now the only row with the name `~CRetailTree_erase004aa650`. That one is no tree destructor: it stands in FableWin.pdb's world.obj as `??1CBulletTimeManager@@QAE@XZ`, whose first member is this map. It is in no list and not changed here.
+**Naming moves.** Three are not in the builder's forecast: 0x0065E37E is now the only row with the pointer's copy constructor name, which the six constructors of part F no longer share; 0x00454AD1 gets its first proven name (map<long,CCharString>, from CGlobalDef's constructor; its own row still has a stand-in), and 0x004AD960 is now the only row with the name `~CRetailTree_erase004aa650`. That one is no tree destructor: it stands in FableWin.pdb's world.obj as `??1CBulletTimeManager@@QAE@XZ`, whose first member is this map. It is claimed for a later kit and not changed here.
 
 **Checks.** CHECKS
 

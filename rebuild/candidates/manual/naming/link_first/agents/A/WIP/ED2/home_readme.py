@@ -23,9 +23,10 @@ def cls(e): return 'C' if e.startswith('compiler') else 'T' if e.startswith('tem
 c=collections.Counter(cls(ev[r][1]) for r in R); word={'C':'compiler-generated in Ego_r.pdb and FableWin.pdb (type record flag)','T':'template functions, pick-any by the compiler\'s own rule','B':'taken from different objects by two builds','O':'one object only, and it is not the class\'s own'}
 D=collections.Counter(h.lower() for h,*_ in ok); U=collections.Counter(h.lower() for h,_,a,u,_ in ok if u.startswith('used')); none=[r for r in R if not eq[r] and not D[r]]
 hc=[l.split('\t')[0] for l in open(K+'/HOME_CHANGE.tsv')][1:]
+rn=[l.rstrip('\n').split('\t') for l in open(K+'/RENAME.tsv')][1:] if os.path.exists(K+'/RENAME.tsv') else []; mv=[l.rstrip('\n').split('\t') for l in open(K+'/EXPECTED_MOVES.tsv')][1:] if os.path.exists(K+'/EXPECTED_MOVES.tsv') else []
 t=[]; A=t.append
 A('# %s: %d landed functions become pick-any homes\n'%(k,len(R)))
-A('Account A kit (editor ED2). Rows of the research list RS4 (`name_risk/research/RS4`), groups HOME, HOME_SAME and HOME_EQUAL. %d rows; no header, flag, test, table line or function name changes.'%len(R))
+A('Account A kit (editor ED2). Rows of the research list RS4 (`name_risk/research/RS4`), groups HOME, HOME_SAME and HOME_EQUAL. %d rows; no header, flag or test changes%s'%(len(R),', and no name.' if not rn else '.'))
 A('Built with `respell_batch.py prep / build --model` at %s; every check below ran on that commit.\n'%commit)
 A('## 1. What changes, and why\n')
 A('**Problem.** Each of these functions is landed as a strong definition, while other landed objects hold pick-any copies of it. The link then reports a double definition. In retail every object that used the function had a pick-any copy.\n')
@@ -40,6 +41,12 @@ A('\n%d of the %d are stated in HOME_CHANGE.tsv; the others are templates.'%(len
 A('\n**Copies.** Step 6b compares every pick-any copy of these names in the other landed objects with the home: %d are equal, %d differ. %d homes have differing copies; %d have equal ones only; %d have no copy at all%s.\n'%(sum(eq.values()),len(ok),len(D),len([r for r in R if eq[r] and not D[r]]),len(none),(' ('+', '.join('0x'+r.upper() for r in none)+')') if none else ''))
 A('| Home | Function | Why | Equal copies | Differing copies (used) |\n|---|---|---|---|---|')
 for r in R: A('| 0x%s | `%s` | %s | %d | %d (%d) |'%(r.upper(),ev[r][2][:100].replace('|','\\|'),{'C':'compiler-generated','T':'template'}.get(cls(ev[r][1]),ev[r][1]),eq[r],D[r],U[r]))
+if rn:
+    A('\n**Names.** %d of the homes called a made-up name although the callee is landed under its PDB name. They now stand on the shared headers and call the landed names; a pick-any home that stands first in the link must not bring such a name along.\n'%len({r[2] for r in rn}))
+    A('| Row | Old callee name | Landed name |\n|---|---|---|')
+    for r in rn: A('| 0x%s | `%s` | `%s` |'%(r[2].upper(),r[0],r[1]))
+    X=L+'/kit_%s/names.txt'%k
+    if os.path.exists(X): A('\n'+open(X).read().rstrip())
 if ok:
     A('\n## 2. Differing copies that stay\n')
     A('All %d behave like the home (owner, 2026-12-23: harmless copies may stay). The kit changes none of these objects. %d are used by the code of their object; those that step 6b would stop stand in DIFFCOPY_REF.tsv. "Not used" means that nothing in the object refers to the copy.\n'%(len(ok),sum(U.values())))
@@ -52,7 +59,7 @@ A('\n## %d. Checks\n'%(3 if ok else 2))
 A('- Strict leaf: %s of %s (the %d rows and %d that include one of them). Own functions: bytes and references as in HEAD\'s objects; only the selection changes.'%(st[1],st[2],len(R),int(st[1])-len(R)))
 if sel: A('- Selection report: %s.'%sel[1])
 A('- Behaviour tests: %s rows, 0 not PASS. No test was changed.'%ts[1])
-A('- Pre-check: KIT_%s_PRECHECK_PASS, 0 moves.'%k)
+A('- Pre-check: KIT_%s_PRECHECK_PASS, %d tracker moves%s.'%(k,len(mv),': '+', '.join('0x%s %s to %s'%(m[0].upper(),m[1],m[2]) for m in mv) if mv else ''))
 A('- Call targets: %s references, 0 bad, %s stand-in. Pick-any copies (gate step 5): PASS. Orphaned names: 0.'%(ct[1],ct[2]))
 A('- Class tables: %s objects compared with HEAD\'s, 0 refused. Wrong entries that stood there at HEAD are still there; they are not part of this kit.'%vh[1])
 for a,b,s in head: A('- As at HEAD: the object of 0x%s also holds a pick-any copy of `%s`, whose home 0x%s is strong.'%(a.upper(),s,b.upper()))
