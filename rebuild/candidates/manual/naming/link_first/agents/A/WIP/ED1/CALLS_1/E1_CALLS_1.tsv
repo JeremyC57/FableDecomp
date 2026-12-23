@@ -26,7 +26,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 004798ab	ED1	binder	binder	hand_port	??$TransferVectorOfSubComponents@VCEngineLocalDetailLayerDef@@@CPersistContext@@QAEXAAV?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@@Z	0047989b	
 004b0c80	ED1	binder	binder	hand_port	?GetActiveQuestCardFromScriptName@CQuestManager@@QBEPAVCThing@@ABVCCharString@@@Z	004b1340	
 004b9e20	ED1	binder	binder	hand_port	??$find@PAVCCharString@@V1@@std@@YIPAVCCharString@@PAV1@0ABV1@@Z	0057598a	
-004ba810	ED1	binder	binder	hand_port	?clear@?$_List_base@VCScriptThingInfo@CGameScriptThingManager@@V?$allocator@VCScriptThingInfo@CGameScriptThingManager@@@std@@@std@@QAEXXZ	004bae90 004bb140	
+004ba810	ED1	binder	binder	hand_port	?clear@?$_List_base@VCScriptThingInfo@CGameScriptThingManager@@V?$allocator@VCScriptThingInfo@CGameScriptThingManager@@@std@@@std@@QAEXXZ	004bae90,004bb140	
 004bb600	ED1	binder	binder	hand_port	??1CGameScriptThingManager@@QAE@XZ	004bb7f0	
 004c3460	ED1	binder	binder	hand_port	?remove@?$list@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@V?$allocator@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@std@@@std@@QAEXABQAVCAGraphicAppearanceComponent@NGraphicAppearance@@@Z	004c0000	
 004cb9f0	ED1	binder	binder	hand_port	??$for_each@PAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@VCCallOnKill@@@std@@YI?AVCCallOnKill@@PAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@0@0V1@@Z	004c7cf0	

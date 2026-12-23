@@ -1,0 +1,138 @@
+diff --git a/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp b/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp
+index b3b03f03fe..c66a69ba99 100644
+--- a/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp
++++ b/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp
+@@ -17,13 +17,13 @@
+ //   0x0099F100, CBasicString<char>::operator==(const char*) 0x004115A0;
+ //   CStringParser copy 0x0046381B / SkipPastWholeString 0x009B9C00 (donor order SkipUntilWholeString -> SkipPastString ->
+ //   SkipPastWholeString -> SkipWhitespace = retail 0x009B9AA0 / 0x009B9BA0 / 0x009B9C00 / 0x009B9C60) / ReadAsSymbol 0x009BA790,
+-//   its compiler-generated destructor inline: std::list<CStringParserCommentBoundaries>::~list 0x004046B0, ~CCharString x2,
++//   its compiler-generated destructor inline: std::_List_base<CStringParserCommentBoundaries>::~_List_base 0x004046B0 (~list inline), ~CCharString x2,
+ //   ~CBaseClass 0x0099A2E0;
+ //   CPersistTraits<CCharString>::TransferIn 0x0040E510 / TransferOut 0x0040E630 (PDB reference forms);
+ //   CPersistTraits<std::pair<long,long> >::TransferIn 0x00755F40 / TransferOut 0x00755A30 (same-TU noinline bodies, GOTCHAS
+ //   24l recipe; PDB reference forms), their long helpers CPersistTraitsSLONG::TransferIn 0x009E2590 / TransferOut 0x009E2560 (static __fastcall);
+ //   the tree's _Rb_tree_iterator::operator++ 0x00755BB0, _Rb_tree::_M_find 0x00756350 (the iterator-free lookup: the result is
+-//   compared with the header in eax), erase(const key_type&) 0x00756C60, insert_unique 0x00756250, clear 0x007563E0;
++//   compared with the header in eax), erase(const key_type&) 0x00756C60, insert_unique 0x00756250; map::clear 0x007563E0 (out of line; it is the higher one of the two clear() bodies of this tree);
+ //   GFSerialiseMapBinaryOut 0x00756540 (mode 3, save stream) / GFSerialiseMapBinaryIn 0x007565E0 (mode 2, load stream), __fastcall.
+ // Literals: "[" 0x01235434, "]" 0x01235430, ";" 0x0123542C, "] " 0x012353BC, ";\r\n" 0x012353B8, "" 0x0122D70E, the three error
+ //   messages 0x01235404 / 0x012353E0 / 0x012353C0.
+@@ -96,11 +96,12 @@ template <class _T1, class _T2> struct pair {
+ template <class _Arg1, class _Arg2, class _Result> struct binary_function { };
+ template <class _Tp> struct less : public binary_function<_Tp, _Tp, bool> { };
+ template <class _Pair> struct _Select1st { };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {   // STLport 4.6 list: the sentinel node pointer
++template <class _Tp, class _Alloc> class _List_base {  // STLport 4.6 _list.h: the sentinel node pointer
+ public:
+-    ~list();                                           // 0x004046B0 for CStringParserCommentBoundaries (out of line)
++    ~_List_base();                                     // 0x004046B0 for CStringParserCommentBoundaries (out of line)
+     void* _M_node;
+ };
++template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { };   // its destructor is the base's
+ struct _Rb_tree_node_base {
+     typedef bool _Color_type;
+     typedef _Rb_tree_node_base* _Base_ptr;
+@@ -155,7 +156,7 @@ public:
+     iterator end() { return iterator(this->_M_header._M_data); }
+     pair<iterator, bool> insert_unique(const value_type& __x);   // 0x00756250
+     size_type erase(const key_type& __x);              // 0x00756C60
+-    void clear();                                      // 0x007563E0 (out of line)
++    void clear();                                      // 0x007560C0
+     template <class _KT> iterator find(const _KT& __x) { return iterator(_M_find(__x)); }
+ private:
+     template <class _KT> _Rb_tree_node<_Value>* _M_find(const _KT& __k) const;   // 0x00756350
+@@ -175,7 +176,7 @@ public:
+     iterator end() { return _M_t.end(); }
+     pair<iterator, bool> insert(const value_type& __x) { return _M_t.insert_unique(__x); }
+     size_type erase(const key_type& __x) { return _M_t.erase(__x); }
+-    void clear() { _M_t.clear(); }
++    void clear();                                      // 0x007563E0 (out of line)
+     iterator find(const key_type& __x) { return _M_t.find(__x); }
+ };
+ }
+diff --git a/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007560c0.cpp b/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007560c0.cpp
+index 1c5a7449ea..17219c34d6 100644
+--- a/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007560c0.cpp
++++ b/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007560c0.cpp
+@@ -1,26 +1,23 @@
+-// std::map<CCharString, std::pair<long, long> >::clear() -- STLport 4.6 _map.h clear(): _M_t.clear() inline (when the tree holds nodes, _M_erase 0x00755E80 on the root,
+-//   then the header's left / parent / right reset and the count zeroed)
+-// Leaf: ?clear@?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ
++// std::_Rb_tree<...>::clear() of the map<CCharString, std::pair<long, long> > tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x00755E80 on
++//   the root, then the header's left / parent / right reset and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007560C0, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
+-// Identity (LF21, LF21_RTCLEAR_5, ruling R-B1-4): the tree type is the proven callee's: 0x00755E80 is STLport _M_erase of map<CCharString, std::pair<long, long> > (landed, see
++// Identity (LF21, LF21_RTCLEAR_5): the tree type is the proven callee's: 0x00755E80 is STLport _M_erase of map<CCharString, std::pair<long, long> > (landed, see
+ //   that row; GEN3 AGENT_ROWS callee_fixes_T). An exe scan of every rel32 call to it finds exactly two bodies of the 51-byte clear shape (all
+ //   bytes but the call displacement), 0x007560C0 and 0x007563E0 (no identical-code folding): the container's clear (STLport's inline forwarder
+ //   to _M_t.clear(), emitted out of line with the tree's body) and the tree's own _Rb_tree::clear.
+-// Order (R-B1-4): nothing orders the pair (no binding: both unreferenced; $MAP OPEN; no PDB set holds STLport clears); pair order is the
+-//   best guess from the one bound clear pair (0x009AACE0 map::clear < 0x009EF320 _Rb_tree::clear): lower = map::clear, higher =
+-//   _Rb_tree::clear; correct if a binding appears. Best-guess name (descriptive_names.tsv line, basis one-source:callee-tree + R-B1-4 pair order).
++// Order: VC7.1 writes a called function before its caller into the object, so the lower address 0x007560C0 is the tree's own clear and the higher one 0x007563E0 the container's
++//   (both in tc_hero_remember_crimes.obj; one unit). Trials and table: link_first/agents/B/plans/O2_CLEARA/CLEAR_ORDER.md. The two rows had these names the other way round.
+ // Form note: FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves _M_erase declared only, so the unit calls the owner row 0x00755E80 instead of emitting
+ //   a pick-any copy.
+ // Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision).
+ #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+ #define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+-#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+ #define FABLE_RETAIL_STLP_MAP
+-#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+-#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+-#include "stlport/fable_containers.h"
+-#include "fable_string.h"
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_TREE_POSTINC
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+ #include "stlport/fable_map.h"
++#include "fable_string.h"
+ 
+-template void std::map<CCharString, std::pair<long, long> >::clear();
++template void std::_Rb_tree<CCharString, std::pair<CCharString const, std::pair<long, long> >, std::_Select1st<std::pair<CCharString const, std::pair<long, long> > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::pair<long, long> > > >::clear();
+diff --git a/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007563e0.cpp b/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007563e0.cpp
+index 4c8e47fa2a..88a367a94f 100644
+--- a/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007563e0.cpp
++++ b/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007563e0.cpp
+@@ -1,24 +1,25 @@
+-// std::_Rb_tree<...>::clear() of the map<CCharString, std::pair<long, long> > tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x00755E80 on
+-//   the root, then the header's left / parent / right reset and the count zeroed
+-// Leaf: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007563E0, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
+-// Identity (LF21, LF21_RTCLEAR_5, ruling R-B1-4): the tree type is the proven callee's: 0x00755E80 is STLport _M_erase of map<CCharString, std::pair<long, long> > (landed, see
++// std::map<CCharString, std::pair<long, long> >::clear() -- STLport 4.6 _map.h clear(): _M_t.clear() inline (when the tree holds nodes, _M_erase 0x00755E80 on the root,
++//   then the header's left / parent / right reset and the count zeroed)
++// Leaf: ?clear@?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007563E0, 51-byte shape, speed TU; one call, at 0x00756D00 (CPersistContext::TransferMap).
++// Identity (LF21, LF21_RTCLEAR_5): the tree type is the proven callee's: 0x00755E80 is STLport _M_erase of map<CCharString, std::pair<long, long> > (landed, see
+ //   that row; GEN3 AGENT_ROWS callee_fixes_T). An exe scan of every rel32 call to it finds exactly two bodies of the 51-byte clear shape (all
+ //   bytes but the call displacement), 0x007560C0 and 0x007563E0 (no identical-code folding): the container's clear (STLport's inline forwarder
+ //   to _M_t.clear(), emitted out of line with the tree's body) and the tree's own _Rb_tree::clear.
+-// Order (R-B1-4): nothing orders the pair (no binding: both unreferenced; $MAP OPEN; no PDB set holds STLport clears); pair order is the
+-//   best guess from the one bound clear pair (0x009AACE0 map::clear < 0x009EF320 _Rb_tree::clear): lower = map::clear, higher =
+-//   _Rb_tree::clear; correct if a binding appears. Best-guess name (descriptive_names.tsv line, basis one-source:callee-tree + R-B1-4 pair order).
++// Order: VC7.1 writes a called function before its caller into the object, so the lower address 0x007560C0 is the tree's own clear and the higher one 0x007563E0 the container's
++//   (both in tc_hero_remember_crimes.obj; one unit). Trials and table: link_first/agents/B/plans/O2_CLEARA/CLEAR_ORDER.md. The two rows had these names the other way round.
+ // Form note: FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves _M_erase declared only, so the unit calls the owner row 0x00755E80 instead of emitting
+ //   a pick-any copy.
+ // Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision).
+ #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+ #define FABLE_RETAIL_STLP_MAP
+-#define FABLE_RETAIL_STLP_TREE_ERASE
+-#define FABLE_RETAIL_STLP_TREE_POSTINC
+-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+-#include "stlport/fable_map.h"
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#include "stlport/fable_containers.h"
+ #include "fable_string.h"
++#include "stlport/fable_map.h"
+ 
+-template void std::_Rb_tree<CCharString, std::pair<CCharString const, std::pair<long, long> >, std::_Select1st<std::pair<CCharString const, std::pair<long, long> > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::pair<long, long> > > >::clear();
++template void std::map<CCharString, std::pair<long, long> >::clear();

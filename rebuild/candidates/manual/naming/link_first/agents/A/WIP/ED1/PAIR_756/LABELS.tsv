@@ -1,0 +1,3 @@
+address	name	evidence
+007560c0	std::_Rb_tree::clear	descriptive (STLport instance): callee 0x00755E80
+007563e0	std::map::clear	descriptive (STLport instance): callee 0x00755E80, caller 0x00756D00

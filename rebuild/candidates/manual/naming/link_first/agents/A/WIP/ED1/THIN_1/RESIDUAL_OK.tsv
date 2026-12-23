@@ -1,0 +1,3 @@
+symbol	reason
+_$E1	a `_$E<n>` is a file-static function that VC7.1 numbers anew in each file, so the other files that spell it mean their own function; the rows that bound it at these addresses are thin rows of 0x00932B50 and 0x009392A0 in this kit
+_$E2	a `_$E<n>` is a file-static function that VC7.1 numbers anew in each file, so the other files that spell it mean their own function; the rows that bound it at these addresses are thin rows of 0x00932B50 and 0x009392A0 in this kit

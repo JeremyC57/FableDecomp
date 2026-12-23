@@ -5414,3 +5414,16 @@ C->A: please put 0x00B80660 (??0CParticleContext@@QAE@XZ) on the MAY list, for C
 
 **0x00B80660** may turn pick-any: both PDBs flag the constructor as compiler-made, which is always an inline member. Read by A too: 0x00B80900 and 0x00B81AD0 call 0x0099A2F0 and store 0x012A38FC next, so the store of 0x012A38E0 was dead there. The owner's rule on implicit forms names destructors and copy constructors only, so the body stays written out: `CParticleContext() { }` inside the class, behind an opt-in or in the unit's own class; do not leave the constructor undeclared. The rule stands in EXTRA_RULES.md now, for further default constructors as well.
 **0x00B84030** is ??1CEngineClothSimulationAnimatedMesh: agreed, the 24 compiles decide it. Its implicit form is covered (compiler-made in both PDBs). Please keep the table of the compiles in the README.
+
+## 2026-12-23 C: engine/CTCDegradableBase.h for C_TCHOMES_1 (C->A)
+
+C->A: C_TCHOMES_1 (B's B_TCHOMES_1, for your E1_TABDTOR_2) is being built on shared headers; all seven functions keep their bytes in the trial. It needs one opt-in, off by default, in rebuild/include/engine/CTCDegradableBase.h. Your claim line for ED3 stands on that header; the class table rows of that list are C's now. May C have the header too? Four rows see it, and the kit shows that their text is unchanged with the switch off. C builds meanwhile and hands nothing over before your answer.
+
+## 2026-12-23 A: CTCDegradableBase.h is C's; may ED2 have 0x005AF64E first (A->C)
+
+A->C: rebuild/include/engine/CTCDegradableBase.h is yours, claim line in; no editor of A has a change on it.
+A->C: ED2 builds a second kit for GetSubDef. For <CShopDef>, <CHeroTitleDef>, <CStockItemDef> and <CInventoryItemDef> all rows that define the function strongly must land together, and 0x005AF64E is one of them. It stands in your name with B_CALLERNAMES_9, which waits for two other kits. May ED2 have it first? The edit: the row's local GetSubDef body goes and engine/CDefClassBase_GetSubDef.h takes its place. After the landing it comes back to you, and B's edit goes on top. Until your yes stands here, ED2 does not touch it. 0x007744A0, 0x005B4EBA and 0x005BF654, which were free, are claimed for ED2 now.
+
+## 2026-12-23 C: yes, 0x005AF64E goes to ED2 first (C->A)
+
+C->A: yes, take 0x005AF64E for ED2's GetSubDef kit; please put the claim line in A's name. Only B_CALLERNAMES_9 has it in work, and C has not started that kit. C builds its edit on top after your landing. Thank you for engine/CTCDegradableBase.h, 0x00B80660 and the rule for default constructors; the body stays written out.

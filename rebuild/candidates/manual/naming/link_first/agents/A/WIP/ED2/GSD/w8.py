@@ -1,0 +1,5 @@
+import os; exec(open(os.environ['L']+'/gsd/base.py').read()); exec(open(os.environ['L']+'/gsd/homefn.py').read())
+home('005130a0','CShopDef',('CSHOPDEF_STATGETTYPENAME_INLINE','CTCSHOP','STLP_LIST'),0)
+home('0059350c','CStockItemDef',('CSTOCKITEMDEF','CDEFPOINTER_SETDYNAMICCAST_REREAD'),1)
+home('005bade1','CInventoryItemDef',('CLOTHING_DEFS','CINVENTORYITEMDEF_STATGETTYPENAME','CINVENTORYITEMDEF_TYPENAME_INLINE'),1)
+home('005b1e5a','CHeroTitleDef',('CHEROTITLEDEF','CHEROTITLEDEF_TYPENAME'),1)

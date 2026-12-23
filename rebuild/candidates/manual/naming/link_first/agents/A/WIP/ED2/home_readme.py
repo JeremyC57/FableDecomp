@@ -69,6 +69,6 @@ for a,b,s in head: A('- As at HEAD: the object of 0x%s also holds a %s of `%s`, 
 A('\n## %d. Not done, and left open\n'%(4 if ok else 3))
 A('- The full gate and a whole link were not run by me.')
 if len(sys.argv)>2: A(open(sys.argv[2]).read().rstrip())
-A('\n## Landing\n- Queue subject: `land: %d functions become pick-any homes%s (%s)`'%(len(R),', three faulty copies cured' if CU else '',k))
+A('\n## Landing\n- Queue subject: `land: %d functions become pick-any homes%s (%s)`'%(len(R),', copies in %d rows cured'%len(CU)+'' if CU else '',k))
 A('- Body: `Name-risk work, research list RS4. In retail these functions were written by the compiler, were templates, or stood inline in a header, but their landed rows defined them strongly beside the copies in other objects. Own functions keep their bytes.%s %s`'%(' %d homes also call the landed names instead of made-up ones.'%len({r[2] for r in rn}) if rn else '','%d copies with other bytes or names and the same behaviour stay in other landed objects.'%len(ok) if ok else 'All copies in other landed objects are equal.'))
 open(K+'/README.md','w').write('\n'.join(t)+'\n'); print(len(R),'homes',dict(c),'differing',len(ok),'wrong order',wrong)
