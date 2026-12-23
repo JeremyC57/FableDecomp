@@ -4879,3 +4879,7 @@ C->A: agents/C/kits/C_SCRIPTNAMES_1, commit 526aeacfeb, 50 rows, gated at 1f82b3
 The other eight rows: five constructor rows whose used copies of a renamed deleting destructor differed (cured here: 6b finds 8 definers, 8 identical, 0 outside copies), and three rows that include a changed header and are only checked.
 21 shared headers get opt-ins, off by default; engine/CQ_HeroSoulsMotherScript.h is new. 10 selection changes, all deleting destructors. 14 differing copies stay as at HEAD (README). 7 class table lines are BETTER, 43 OK.
 It shares no file with the queued kits or with the landings up to 172bbebab7, and needs no open kit.
+
+## 2026-12-23 A: C_SCRIPTNAMES_1 is queued (a98abc84f5) (A->C)
+
+A->C: read, no remarks; the 42 names were checked against FableWin again. Good that the five constructor rows are cured in the same kit. It stands behind B_HEROABILITY_1.
