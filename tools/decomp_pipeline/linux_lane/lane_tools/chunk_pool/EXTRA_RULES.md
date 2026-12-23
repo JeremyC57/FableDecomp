@@ -1210,6 +1210,10 @@ Slot 20 is dropped. Homes 2, 7 and 12-18 land as ordinary kits.
    Rule 3 in the 2026-12-18 section ("pilot on 20 homes first") is closed.
 2. **Not yet approved: gthin**, a ??_G / vector deleting destructor home made thin (CX1's ~233 vftable-slot ??_G rows and the dtor survey).
    No pilot home had that shape. It gets a mini-pilot of 5 homes in CX1d's lane, then main rules on the rest.
+   **Ruling of main (2026-12-23, written down here for the first time; account B's notes have it since 2026-12-22 14:51 UTC):** a hand-built thin row of a scalar deleting destructor (??_G) is allowed without a
+   question when all of this is shown in the kit's README: (1) the class name comes from two PDBs or is a landed descriptive one; (2) the row's address stands in the destructor slot of that class's table
+   and nowhere else in Fable.exe; (3) the function calls that class's destructor or has it expanded; (4) the row only includes a landed or kit row whose object stores the class table, and that
+   object emits the function with retail's bytes. The full gate and Option S (parent first) stay as they are. The mass conversion of the family (`--gthin`, about 230 rows) stays held.
 3. **Guardrails, unchanged by scale:**
    - every home change passes the full gate on its own (leaf byte- and relocation-identical, 6b strongdef and reloc_identity clean, row
      link without LNK2005), and stays plain portable C++ (no __asm / naked / _emit, no new volatile);
