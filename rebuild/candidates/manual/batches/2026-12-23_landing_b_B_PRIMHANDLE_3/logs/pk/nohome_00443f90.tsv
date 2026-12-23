@@ -1,0 +1,14 @@
+??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+??1CEnginePrimitiveHandle@@UAE@XZ
+??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ
+?end@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ
+?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXIABVCEnginePrimitiveHandle@@@Z
+?size@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QBEIXZ

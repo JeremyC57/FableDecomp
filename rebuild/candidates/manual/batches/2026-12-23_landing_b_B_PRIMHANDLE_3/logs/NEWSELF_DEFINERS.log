@@ -1,0 +1,24 @@
+orphan check: 20 symbols to census (--symbols)
+orphan check: 37980 landed candidate objects
+orphan check: preprocessor cache 37970 hits, 10 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37969 hits, 11 compiled ($S/orphan_cache)
+  ??0?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@ABU01@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_ECIconText@NUISystem@@WBI@AEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_ECMesh@NUISystem@@W3AEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_ECMesh@NUISystem@@WBI@AEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_ECSprite@NUISystem@@W3AEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_ECSprite@NUISystem@@WBI@AEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_ECText@NUISystem@@W3AEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_ECText@NUISystem@@WBI@AEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_ECViewport@NUISystem@@W3AEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_ECViewport@NUISystem@@WBI@AEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCIconText@NUISystem@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCViewport@NUISystem@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ: 12 landed objects define or reference it, 12 not cleared
+  ?GetHeight@CSprite@NUISystem@@UAEKXZ: 12 landed objects define or reference it, 12 not cleared
+  ?GetWidth@CSprite@NUISystem@@UAEKXZ: 12 landed objects define or reference it, 12 not cleared
+  ?SetAngle@CSprite@NUISystem@@UAEXM@Z: 12 landed objects define or reference it, 12 not cleared
+  ?SetHeight@CSprite@NUISystem@@UAEXK@Z: 12 landed objects define or reference it, 12 not cleared
+  ?SetWidth@CSprite@NUISystem@@UAEXK@Z: 12 landed objects define or reference it, 12 not cleared
+  ?insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z: 53 landed objects define or reference it, 53 not cleared

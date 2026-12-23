@@ -16,59 +16,24 @@
 //   the counted-pointer helpers need `__forceinline` (plain inline: all out of line, 61v135), and the uniqueness test
 //   reads the count through a null-tested ternary (`(Object ? Object->RefCount : 0) == 1`: the `xor eax,eax` arm, only
 //   here and in 0x005BBFD6 in retail), unlike the `Object != 0 && RefCount == 1` of 0x00BBDCB0.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FORCEINLINE_RELEASE
+#define FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30
+#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29   // the handle's constructor is expanded in place
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_COPY_DECL
 #include "fable_compiler.h"
+#pragma optimize("t", on)      // the handle's inline functions are speed code
+#include "engine/CEnginePrimitiveHandle.h"
 #pragma optimize("s", on)
 
 extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
 inline void* operator new(unsigned int, void* p) { return p; }
 
-class CEnginePrimitiveHandle;
-
-class CEnginePersistentPrimitiveBase {
-public:
-    virtual void v000();
-    virtual void Destroy();                                          // slot 1 (+0x04)
-    virtual void v002();
-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle); // slot 3 (+0x0C)
-    long RefCount;                                                   // +0x04
-    FABLE_FORCEINLINE void DecRef() { --RefCount; }
-    FABLE_FORCEINLINE long GetRefCount() const { return RefCount; }
-    FABLE_FORCEINLINE void Release()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-
-class CIVCountedPointer {
-public:
-    CEnginePersistentPrimitiveBase* Object;
-    FABLE_FORCEINLINE CIVCountedPointer() : Object(0) { }
-    FABLE_FORCEINLINE CEnginePersistentPrimitiveBase* operator->() const { return Object; }
-    FABLE_FORCEINLINE long GetRefCount() const { return Object ? Object->RefCount : 0; }
-    FABLE_FORCEINLINE ~CIVCountedPointer()
-    {
-        if (Object)
-            Object->Release();
-        Object = 0;
-    }
-};
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-class CEnginePrimitiveHandle : public CBaseClass { // vtable 0x0122F598, 8 bytes
-public:
-    CIVCountedPointer Data;                        // +0x04
-    virtual void v001();
-    FABLE_FORCEINLINE CEnginePrimitiveHandle() { }
-    CEnginePrimitiveHandle(const CEnginePrimitiveHandle& x);   // inline in retail's 0x0043F6C0
-    FABLE_FORCEINLINE ~CEnginePrimitiveHandle()
-    {
-        if (Data.GetRefCount() == 1)
-            Data->OnLastHandleReleased(this);
-    }
-};
 
 namespace std {
 

@@ -10,6 +10,9 @@
 //   (NotifyReleased slot 3 when the count is 1, the counted release, Delete slot 1 at zero).
 // Shape: STLport 4.6.2 `void resize(size_type n) { resize(n, _Tp()); }` over the inline two-argument resize, emitted by an explicit
 //   instantiation on the shared headers.
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #include "fable_compiler.h"
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #include "stlport/fable_containers.h"

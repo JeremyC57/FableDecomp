@@ -1,0 +1,13 @@
+stand-in 0041c6e0 -> 0041c760 ??_ECSprite@NUISystem@@UAEPAXI@Z | home self ?ScalarDeletingDestructor@CSprite@@QAEPAXI@Z
+stand-in 0041c6f0 -> 0041c760 ??_ECSprite@NUISystem@@UAEPAXI@Z | home self ?ScalarDeletingDestructor@CSprite@@QAEPAXI@Z
+stand-in 00443f90 -> 00442350 ?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEngin | home self ?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEngine
+stand-in 00543b40 -> 00543c70 ??_ECIconText@NUISystem@@UAEPAXI@Z | home self ??_GCIconText@NUISystem@@UAEPAXI@Z
+stand-in 0054ec50 -> 0054ec70 ??_ECViewport@NUISystem@@UAEPAXI@Z | home self ??_GCViewport@NUISystem@@UAEPAXI@Z
+stand-in 0054ec60 -> 0054ec70 ??_ECViewport@NUISystem@@UAEPAXI@Z | home self ??_GCViewport@NUISystem@@UAEPAXI@Z
+stand-in 00550010 -> 00550030 ??_ECText@NUISystem@@UAEPAXI@Z | home self ?ScalarDeletingDestructor@CText@@QAEPAXI@Z
+stand-in 00550020 -> 00550030 ??_ECText@NUISystem@@UAEPAXI@Z | home self ?ScalarDeletingDestructor@CText@@QAEPAXI@Z
+stand-in 00550c10 -> 00550c30 ??_ECMesh@NUISystem@@UAEPAXI@Z | home self ?ScalarDeletingDestructor@CMesh@@QAEPAXI@Z
+stand-in 00550c20 -> 00550c30 ??_ECMesh@NUISystem@@UAEPAXI@Z | home self ?ScalarDeletingDestructor@CMesh@@QAEPAXI@Z
+stand-in 005bb37d -> 0043f450 ??0CEnginePrimitiveHandle@@QAE@ABV0@@Z | home self ?C3DAnimationBlendState@@YIPAUBlendState@@PAU1@H0@Z
+stand-in 005ed940 -> 004413c0 ?InsertOverflow@CEnginePrimitiveHandleVector@@QAEXPAVCEnginePrimitiveH | home self ?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEn
+CALLTARGETS B_PRIMHANDLE_3: 39 references, 0 BAD, 0 BAD VALUE, 12 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

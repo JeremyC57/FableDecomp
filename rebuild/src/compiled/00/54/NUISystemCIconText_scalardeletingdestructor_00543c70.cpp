@@ -10,6 +10,9 @@
 // TU: the vtables, the ??_G and both adjustor thunks are emitted where the vtable is first needed; the definer here is the constructor
 //   CIconText(long) (landed row 0x00542330, its body as there), on the shared engine/NUISystem_CIconText.h. The constructor is not graded
 //   here (it is its own row); only the ??_G is this row. ~CIconText stays declared only, so the ??_G calls it out of line, as retail does.
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CICONTEXT_VSLOTS

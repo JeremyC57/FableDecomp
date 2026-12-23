@@ -1,0 +1,7 @@
+selection	2	2	same
+size	11	11	same
+value	0	0	same
+bytes	4b6e0750ee2e88da2bfe1da2e3be3363bc2d59b8	4b6e0750ee2e88da2bfe1da2e3be3363bc2d59b8	same
+relocs	1	1	same
+  reloc	+7	type 20	__ftol2
+IDENTICAL

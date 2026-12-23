@@ -11,6 +11,11 @@
 // Callees: ??_GCViewport@NUISystem@@UAEPAXI@Z 0x0054EC70 (bound as its ??_E alias).
 // Header: engine/NUISystem_CViewport.h.
 // Twin: 0x0054EC50 is the other adjustor thunk of the same vtable set (same TU).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #include "engine/NUISystem_CViewport.h"
 namespace NUISystem {
 CViewport::CViewport(long def)

@@ -1,0 +1,19 @@
+00543c70.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (81; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00543c70.obj ??_7CIconText@NUISystem@@6BCActionParam@1@@ retail 012470a0 slots 1 OK notes 0
+  BOUND 012470a0 from the landed bindings; stored by the instruction at 00542352, 00542413, 005424cb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543b40 ??_ECIconText@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00543c70.obj ??_7CIconText@NUISystem@@6BCObserver@1@@ retail 012470a8 slots 8 OK notes 0
+  BOUND 012470a8 from the landed bindings; stored by the instruction at 0054234b, 0054240c, 005424c4
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543b30 ??_ECIconText@NUISystem@@W3AEPAXI@Z ??_G by name
+00543c70.obj ??_7CIconText@NUISystem@@6BCUIInterface@1@@ retail 012470cc slots 152 BAD notes 0
+  BOUND 012470cc from the landed bindings; stored by the instruction at 00542345, 00542406, 005424be
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543c70 ??_ECIconText@NUISystem@@UAEPAXI@Z ??_G by name
+  23 BAD 00543a40 ?GetSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ want ?GetSize@CIconText@@QAEXPAUOut@@@Z
+  92 BAD 00543a80 ?MakeUnavailable@CIconText@NUISystem@@UAEXXZ want ?vfunc_92@CClass_00543a80@@UAEXXZ
+  93 BAD 00543a90 ?MakeUnavailableDynamically@CComponent@NUISystem@@UAEXXZ want ?vfunc_93@CClass_00543a90@@UAEXXZ
+  143 BAD 00542140 ?SetValue@CIconText@NUISystem@@UAEXK@Z want ?SetValue@CIconText@NUISystem@@QAEXK@Z
+GATE2 BAD
