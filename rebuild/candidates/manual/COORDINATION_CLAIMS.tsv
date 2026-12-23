@@ -2891,3 +2891,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CSymbolMap.h	naming	claimed	B_FINDSYMBOL_1: add-only opt-in FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL_BODY
 2026-12-23	B	0042a990	naming	claimed	B_CHARLESS_1: new row, retail's own CCharString::operator< (agreed with A)
 2026-12-23	B	00490be0	naming	claimed	B_FINDSYMBOL_1: operator< declared only, its differing copy goes
+2026-12-23	B	00caf820,012172c0	naming	claimed	B_DSHOW_2: last binder of ~CScopedSectionLock and its funclet
