@@ -3823,7 +3823,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00485015	CIVCountedPointer_Release_00485015	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00485015.cpp
 00485033	CIVCountedPointer_Release_00485033	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00485033.cpp
 004850f9	ReleaseData	CCountedPointer<NUISystem::CMenuEntry>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_004850f9.cpp
-00485125	operator=	CTavernTableDef	__thiscall	CTavernTableDef *	2	CTavernTableDef *,CTavernTableDef *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CTavernTableDef_operator_00485125.cpp
+00485125	pair	std::pair<const CWideString,bool>	__thiscall	CTavernTableDef *	2	CTavernTableDef *,CTavernTableDef *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CTavernTableDef_operator_00485125.cpp
 0048514c	fill_n<class_NUISystem::CComponent_**,_unsigned_int,_class_NUISystem::CComponent_*>	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\global_Fillnunsignedlongunsignedintunsignedlong_0048514c.cpp
 004851b6	pair	std::pair<CWideString, bool>	unknown	undefined	0		0			discovered	gapscan							
 0048521a	fill<CDateAndTime*,CDateAndTime>	std	__fastcall	void	3	CHeroMarriageInfo *,CHeroMarriageInfo *,CHeroMarriageInfo *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\global_FillCHeroMarriageInfoCHeroMarriageInfo_0048521a.cpp
@@ -3835,7 +3835,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0048531e	TransferIn	CPersistContext_TransferableComponent<C3DVector>	__thiscall	void	3	CPersistContext_TransferableComponent<float> *,CPersistContext *,CStringParser *	1	yes	accepted									
 00485348	TransferOut	CPersistContext_TransferableComponent<C3DVector>	__thiscall	void	3	CPersistContext_TransferableComponent<float> *,CPersistContext *,CStringParser *	1	yes	accepted									
 00485372	__copy_backward<CDateAndTime*,CDateAndTime*,int>	std	__fastcall	CHeroMarriageInfo *	4	CHeroMarriageInfo *,CHeroMarriageInfo *,CHeroMarriageInfo *,_Nonscalar_ptr_iterator_tag	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\global_CopybackwardCHeroMarriageInfoCHeroMarriageInfo_00485372.cpp
-004853bd	operator=	CTavernTableDef	__thiscall	CTavernTableDef *	2	CTavernTableDef *,CTavernTableDef *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CTavernTableDef_operator_004853bd.cpp
+004853bd	pair	std::pair<const CWideString,bool>	__thiscall	CTavernTableDef *	2	CTavernTableDef *,CTavernTableDef *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CTavernTableDef_operator_004853bd.cpp
 004853d8	AddChildPrimitive	CEngineInternalPrimitiveBase	__thiscall	ulong	3	CEngineInternalPrimitiveBase *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CEngineInternalPrimitiveBase_AddChildPrimitive_004853d8.cpp
 004853e9	AddChildPrimitive	CEngineInternalPrimitiveBase	__thiscall	ulong	3	CEngineInternalPrimitiveBase *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CEngineInternalPrimitiveBase_AddChildPrimitive_004853e9.cpp
 00485400	CMemoryDataInputStream	CMemoryDataInputStream	__thiscall	undefined	1	C3DAnimationBlendState *	0	yes	accepted									
@@ -10834,20 +10834,20 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00581003	GetInterface_0xb7	CTCShop	unknown	undefined	0		0	yes	accepted									
 0058104f	GetInterface_0x68	CTCShop	unknown	undefined	0		0	yes	accepted									
 005810ae	Copy_ListToBackInserter_CHeroMarriageInfo_005810ae	_global	__fastcall	back_insert_iterator<std::vector<CHeroMarriageInfo,std::allocator<CHeroMarriageInfo>_>_>	4	_List_unchecked_iterator<std::_List_val<CHeroMarriageInfo,std::allocator<CHeroMarriageInfo>_>_>,_List_unchecked_iterator<std::_List_val<CHeroMarriageInfo,std::allocator<CHeroMarriageInfo>_>_>,back_insert_iterator<class_std::vector<class_CHeroMarriageInfo,class_std::allocator<class_CHeroMarriageInfo>_>_>,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-005810da	__copy<const CHeroMarriageInfo*, back_insert_iterator, int>	std	unknown	undefined	0		0	yes	accepted									
+005810da	__copy	std	unknown	undefined	0		0	yes	accepted									
 00581114	CopyBackBufferToTexture	CDisplayManager	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\58\global_CopyBackBufferToTexture_00581114.cpp
 00581132	PushBack_CElement16_0057f092_00581132	_global	unknown	undefined	0		0	yes	accepted									
 0058117e	Forward_CForwarder_0058117e	_unattributed	__thiscall	C2DVector	3	CPersistTraits<C2DVector> *,CPersistContext *,CStringParser *	1	yes	accepted									
 0058119b	erase	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									
 005811f1	resize	std::vector<CHeroMarriageInfo>	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted									
 0058123a	__copy_aux<_List_iterator<CHeroMarriageInfo>, back_insert_iterator>	std	__fastcall	bool	3	CWideString *,long,long	1	yes	accepted									
-00581266	_Umove<std::pair<unsigned_short,unsigned_short>*>	std::vector<std::pair<unsigned_short,unsigned_short>,std::allocator<std::pair<unsigned_short,unsigned_short>_>_>	__thiscall	pair<unsigned_short,unsigned_short> *	4	vector<std::pair<unsigned_short,unsigned_short>,std::allocator<std::pair<unsigned_short,unsigned_short>_>_> *,pair<unsigned_short,unsigned_short> *,pair<unsigned_short,unsigned_short> *,pair<unsigned_short,unsigned_short> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\58\Umovestd_pairunsignedshortunsignedshort_00581266.cpp
+00581266	__copy_aux	std	__thiscall	pair<unsigned_short,unsigned_short> *	4	vector<std::pair<unsigned_short,unsigned_short>,std::allocator<std::pair<unsigned_short,unsigned_short>_>_> *,pair<unsigned_short,unsigned_short> *,pair<unsigned_short,unsigned_short> *,pair<unsigned_short,unsigned_short> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\58\Umovestd_pairunsignedshortunsignedshort_00581266.cpp
 00581284	resize	std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted									
 005812ae	SetActionSpeedMultiplier	CTCHaste	__thiscall	uchar *	2	CEngineStaticMapFileBlockManager *,long	1	yes	accepted									
 005812df	operator[]	std::map<CCharString, MirroredCriminalStatus>	unknown	undefined	0		0	yes	accepted									
 00581353	~vector	std::vector<CDefPointer<CTattooDef const>,std::allocator<CDefPointer<CTattooDef const> >>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\58\CActiveFile_OnReadFinished_00581353.cpp
 00581376	copy<std::_List_iterator<CHeroMarriageInfo,std::_Nonconst_traits<CHeroMarriageInfo> >,std::back_insert_iterator<std::vector<CHeroMarriageInfo> > >	std	__thiscall	C2DVector	3	CPersistTraits<C2DVector> *,CPersistContext *,CStringParser *	1	yes	accepted									
-005813a0	copy<CHeroMarriageInfo*,std::back_insert_iterator<std::list<CHeroMarriageInfo> > >	std	__thiscall	C3DVector	2	CTCCameraPointScripted *,CRightHandedSet *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\58\CTCCameraPointScripted_GetLookDirection_005813a0.cpp
+005813a0	copy	std	__thiscall	C3DVector	2	CTCCameraPointScripted *,CRightHandedSet *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\58\CTCCameraPointScripted_GetLookDirection_005813a0.cpp
 005813bc	Resize	CPersistContext_TransferableVector<long>	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\58\vectorEWeaponClass_UmoveEWeaponClass_005813bc.cpp
 005813d7	Resize	CPersistContext_TransferableVector<CHeroMarriageInfo>	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted									
 00581404	GFSerialiseVectorBinaryIn<CHeroMarriageInfo>	_global	__fastcall	void	2	CMemoryDataInputStream *,vector<CBrainUpdateZone,std::allocator<CBrainUpdateZone>_> *	1	yes	accepted									
@@ -13704,11 +13704,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00640430	SetMapAsUnloaded	CEngineManager	__thiscall	void	2	CEngineManager *,long	1	yes	accepted									
 00640460	InterruptAll	CComponentListOwner_00640460	__thiscall	void	1	CNavigatorManager *	1	yes	accepted									
 00640490	Cleanup	CEngineManager	__thiscall	void	1	CEngineManager *	1	yes	accepted									
-006404b0	AddLearnedExpression	CTCInventoryAbilities	__thiscall	void	2	CTCInventoryAbilities *,long	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\64\CTCInventoryAbilities_AddLearnedExpression_006404b0.cpp
+006404b0	RemoveEngine	CEngineManager	__thiscall	void	2	CTCInventoryAbilities *,long	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\64\CTCInventoryAbilities_AddLearnedExpression_006404b0.cpp
 006404d0	AddEngine	CEngineManager	unknown	undefined	0		0	yes	accepted									
 00640500	OnRender	CEngineManager	__thiscall	void	1	CEngineManager *	1	yes	accepted									
 00640560	AddChangedArea	CEngineManager	unknown	undefined	0		0	yes	accepted									
-006405b0	list<CTCBase*::remove	_global	__thiscall	void	2	list<CTCBase*,std::allocator<CTCBase*>_> *,CTCBase * *	1	yes	accepted									
+006405b0	remove	std::list<CIEngine*>	__thiscall	void	2	list<CTCBase*,std::allocator<CTCBase*>_> *,CTCBase * *	1	yes	accepted									
 00640670	_M_insert_overflow	std::vector<C2DBoxI, std::allocator<C2DBoxI>>	unknown	undefined	0		0	yes	accepted									
 006407b0	GetMeshesUsed	NGraphicAppearance::CAGraphicAppearanceComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006407c0	GetTexturesUsed	NGraphicAppearance::CAGraphicAppearanceComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -14120,7 +14120,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00656c73	GetType	NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00656c77	CQuestInfoElementTick	NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick	__thiscall	undefined	3	CScreenFilterSThingByPass *,CScriptThing *,bool	0	yes	accepted									
 00656caa	CQuestInfoElementMiniGameBar	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar	__thiscall	undefined	2	CTCWeapon *,CThing *	0	yes	accepted									
-00656d0b	AddUBYTE	CGameEvent	__thiscall	void	2	CGameEvent *,uchar	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CGameEvent_AddUBYTE_00656d0b.cpp
+00656d0b	deque	std::deque<std::pair<CCharString,long> >	__thiscall	void	2	CGameEvent *,uchar	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CGameEvent_AddUBYTE_00656d0b.cpp
 00656d20	resize	std::vector<CIntelligentPointer<CThing>>	__thiscall	void	2	CArray<std::pair<long,long>_> *,pair<long,long> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CArraystdpairlong_pushback_00656d20.cpp
 00656d5e	std_vector_insert_pair_C3DVector_CCharString_range	_global	unknown	undefined	0		0	yes	accepted									
 00656e0c	push_back	std::deque<std::pair<CCharString,long> >	unknown	undefined	0		0	yes	accepted									
@@ -23874,7 +23874,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00809030	CThingFilter_IsInTargetingRangeAndFOV	(anonymous namespace)::CThingFilter_IsInTargetingRangeAndFOV	__thiscall	undefined	8	CThingFilter_IsInTargetingRangeAndFOV *,C3DVector *,C3DVector *,CThing *,CTargetingDef *,CThing *,float,bool	0	yes	accepted									
 008090e0	operator()	CThingFilter_IsInTargetingRangeAndFOV	__thiscall	bool	2	CThingFilter_IsInTargetingRangeAndFOV *,CThing *	1	yes	accepted									
 008091a0	operator()	CThingFilter_IsTargetableBehind	__thiscall	bool	2	CThingFilter_IsTargetableBehind *,CTargetPoint *	1	yes	accepted									
-00809210	operator()	CThingFilter_NoiseCameFromThing	__thiscall	bool	2	CThingFilter_NoiseCameFromThing *,CThing *	1	yes	accepted									
+00809210	operator()	CThingFilter_ShotFiredByThing	__thiscall	bool	2	CThingFilter_NoiseCameFromThing *,CThing *	1	yes	accepted									
 00809270	operator()	CTargetPointFilter_IsStealableStockItem	unknown	undefined	0		0	yes	accepted									
 008092d0	_M_insert_overflow	std::vector<CTargetPoint>	unknown	undefined	0		0	yes	accepted									
 008093d0	GetAllThings<CThing,std::vector<CThing *,std::allocator<CThing *>>,CThingFilter_None>	CThingSearchTools	__thiscall	void	3	const CThingSearchTools *,CThingFilter_None const &,std::vector<CThing *,std::allocator<CThing *>> &	1			discovered	gapscan							

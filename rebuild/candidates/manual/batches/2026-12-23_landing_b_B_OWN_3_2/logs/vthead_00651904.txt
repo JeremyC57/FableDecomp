@@ -1,0 +1,4 @@
+00651904.obj ??_7CDrawGuildSeal@NPlayerGui@@6B@ retail 0125a6bc slots 1 BAD notes 0
+  0 BAD 00644627 ?v00@CDrawGuildSeal@NPlayerGui@@UAEXXZ want ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ
+  RETAIL_LONGER next dword 00442760 is a manifest function start
+GATE2 BAD

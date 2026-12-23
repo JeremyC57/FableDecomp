@@ -1,0 +1,3 @@
+SAME	0x00656D0B new self (pickany) v 0x00651904 (pickany): ??0?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+ANON	0x00809210: an anonymous-namespace self, unique to its unit (no other unit can define it)
+HEAD	00744fb0 (pickany) v 0x006A8240 (strong): ??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NABVCThing@@@Z

@@ -1,0 +1,17 @@
+orphan check: 11 symbols to census (--symbols)
+orphan check: operator ??RCThingFilter_NoiseCameFromThing@@QBE_NABVCThing@@@Z: 5 class-token rows, 5 define or spell it (preprocessed text)
+orphan check: operator ??RCThingFilter_ShotFiredByThing@?A0x@@QBE_NABVCThing@@@Z: 3 class-token rows, 3 define or spell it (preprocessed text)
+orphan check: 43726 landed candidate objects
+orphan check: preprocessor cache 43054 hits, 674 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 43063 hits, 663 compiled ($S/orphan_cache)
+  ??$?0VCWideString@@_N@?$pair@$$CBVCWideString@@_N@std@@QAE@ABU?$pair@VCWideString@@_N@1@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__copy@PAVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@PAVCHeroMarriageInfo@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy_aux@PAVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@PAVCHeroMarriageInfo@@0V10@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$copy@PAVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@PAVCHeroMarriageInfo@@0V10@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0?$pair@$$CBVCWideString@@_N@std@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCThingFilter_NoiseCameFromThing@@QBE_NABVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??RCThingFilter_ShotFiredByThing@?A0x@@QBE_NABVCThing@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?RemoveEngine@CEngineManager@@QAEXAAVCIEngine@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?UpdateHearing@CTCPerceiveThing@@AAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?remove@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAEXABQAVCIEngine@@@Z: 0 landed objects define or reference it, 0 not cleared

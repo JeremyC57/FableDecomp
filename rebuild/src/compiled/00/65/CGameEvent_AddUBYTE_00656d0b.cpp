@@ -1,32 +1,13 @@
-// CGameEvent::AddUBYTE  @ retail 0x0059b310
-// Faithful VC7.1 model.
-//
-// Retail disasm:
-//   push ecx            ; reserve 1 local dword (buf)
-//   push esi            ; save esi
-//   push 0              ; arg n = 0
-//   lea  eax,[esp+0xb]  ; &buf (byte inside the reserved dword)
-//   push eax            ; arg p = &buf
-//   mov  esi,ecx        ; esi = this
-//   call 0x59aef9       ; this->Helper(&buf, 0)   (__fastcall, ecx=this)
-//   mov  eax,esi        ; return this
-//   pop  esi
-//   pop  ecx            ; free local
-//   ret                 ; no stack args to clean
-//
-// The trailing `ret` (not `ret 4`) proves the compiled body takes no stack
-// parameter; the byte value comes from a local buffer. The result in eax is
-// `this`, so the modelled return type is CGameEvent*.
+// std::deque<std::pair<CCharString, long> >::deque() -- STLport 4.6: an empty deque (`_Deque_base(allocator_type(), 0)`)
+// Leaf: ??0?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00656D0B, 21 bytes, thiscall, returns this; size TU. Callee: _Deque_base(const allocator&, size_t) 0x00655C55.
+// Name: FableWin.pdb. Caller: NPlayerGui::CDrawGuildSeal::CDrawGuildSeal 0x00651904 (Messages, a queue over this deque). Was CGameEvent::AddUBYTE (propagated label).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_DEQUE_COPY_CTOR      // the counted _Deque_base constructor 0x00655C55 is called out of line
+#define FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY     // no copies of the destructors 0x004432B0 and 0x0043F560 in this size unit
+#define FABLE_RETAIL_STLP_QUEUE
+#include "fable_string.h"
+#include "stlport/fable_deque.h"
+#pragma optimize("s", on)
 
-class CGameEvent
-{ public:
-    void Helper_00655c55(void* p, int n);      // retail 0x0059aef9  (__fastcall)
-    CGameEvent* AddUBYTE();
-};
-
-CGameEvent* CGameEvent::AddUBYTE()
-{
-    unsigned char buf;
-    Helper_00655c55(&buf, 0);
-    return this;
-}
+template std::deque<std::pair<CCharString, long> >::deque();

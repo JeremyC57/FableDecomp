@@ -15,7 +15,6 @@ extern "C" __declspec(dllimport) void* __cdecl realloc(void* block, unsigned int
 extern "C" __declspec(dllimport) void __cdecl free(void* block);                                // IAT 0x01440154
 typedef __int64 ogg_int64_t;
 
-struct vorbis_comment;
 struct oggpack_buffer {                 // 0x14 bytes (libogg bitwise.c)
     long           endbyte;             // +0x00
     int            endbit;              // +0x04
@@ -250,7 +249,24 @@ static __declspec(noinline) int __stdcall _vorbis_pack_comment(oggpack_buffer* o
     return (0);
 }
 
-// Same-TU caller (info.c vorbis_commentheader_out / vorbis_analysis_headerout pass &opb), present so the static gets
-// retail's private convention. Not graded.
-int __cdecl _vorbis_pack_comment_caller(oggpack_buffer* opb, vorbis_comment* vc) { return _vorbis_pack_comment(opb, vc); }
+// 0x00C8EA70 vorbis_commentheader_out(vorbis_comment* vc, ogg_packet* op): info.c, the caller that gives the static above retail's private convention.
+void __fastcall oggpack_writeinit(oggpack_buffer* b);   // 0x00C90F10
+long __fastcall oggpack_bytes(oggpack_buffer* b);       // 0x00C917B0
+int __fastcall vorbis_commentheader_out(vorbis_comment* vc, ogg_packet* op)
+{
+    oggpack_buffer opb;
+
+    oggpack_writeinit(&opb);
+    if (_vorbis_pack_comment(&opb, vc)) return OV_EIMPL;
+
+    op->packet = (unsigned char*)malloc(oggpack_bytes(&opb));
+    memcpy(op->packet, opb.buffer, oggpack_bytes(&opb));
+
+    op->bytes = oggpack_bytes(&opb);
+    op->b_o_s = 0;
+    op->e_o_s = 0;
+    op->granulepos = 0;
+
+    return 0;
+}
 }

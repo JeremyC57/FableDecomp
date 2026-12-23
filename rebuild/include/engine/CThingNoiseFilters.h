@@ -9,7 +9,11 @@ class CThing;
 class CThingFilter_NoiseCameFromThing:public std::unary_function<CThing,bool>{
  const CThing&Thing;
 public:CThingFilter_NoiseCameFromThing(const CThing&thing):Thing(thing){}
+#ifdef FABLE_RETAIL_CTHINGFILTER_NOISECAMEFROMTHING_DECL
+ bool operator()(const CThing&thing)const;   // opt-in (rows 0x006A81F0, its home, and 0x00744FB0, which calls it): declared only
+#else
  bool operator()(const CThing&thing)const{const CTCNoise*ptc_noise=0;return thing.PeekTC(&ptc_noise)&&ptc_noise->GetCreator()==&Thing;}
+#endif
 };
 // Layout: complete original Ego23f00/FW25f46,size16.
 class CThingFilter_NoiseCanBeHeardFromPosition:public std::unary_function<CThing,bool>{

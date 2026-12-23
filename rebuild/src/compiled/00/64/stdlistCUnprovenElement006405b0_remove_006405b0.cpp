@@ -1,12 +1,13 @@
-// std::list<CUnprovenElement_006405b0*>::remove(CUnprovenElement_006405b0* const& value) -- erase every node holding `value`
-// Leaf: ?remove@?$list@PAVCUnprovenElement_006405b0@@
+// std::list<CIEngine*>::remove(CIEngine* const& value) -- erase every node holding `value`
+// Leaf: ?remove@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAEXABQAVCIEngine@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006405B0, 54 bytes, thiscall, `ret 4`.
-// Identity (descriptive): its only caller 0x006404B0 removes its argument from the list at this+4; the owner (catalog CTCInventoryAbilities::AddLearnedExpression is propagated) and the element are unproven, and list<CTCBase*>::remove is 0x004CC150.
+// Identity: its only caller 0x006404B0 is CEngineManager::RemoveEngine(CIEngine&) (both PDBs), which removes &engine from Engines (+4),
+//   list<CIEngine*> in the Ego_r.pdb type record; list<CTCBase*>::remove is 0x004CC150.
 // Callee: free 0x00BFEA14 (the node; the 4-byte element has a trivial destructor).
 // Shape (family K116, representative 0x004CC150): the K114 / landed list<CCountedPointer<..>>::remove 0x004BA390 with a 4-byte element:
 //   `value` re-read through its reference every trip, the unlink, the node freed.
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
-class CUnprovenElement_006405b0;
+class CIEngine;
 namespace std {
 template <class _Tp> class allocator {
 public:
@@ -87,4 +88,4 @@ public:
 }
 
 
-template void std::list<CUnprovenElement_006405b0* >::remove(CUnprovenElement_006405b0* const&);
+template void std::list<CIEngine* >::remove(CIEngine* const&);

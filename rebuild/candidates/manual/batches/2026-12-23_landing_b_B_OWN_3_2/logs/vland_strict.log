@@ -1,0 +1,22 @@
+addr       parity           behav  name
+00581266   RELOCATION_MATCH PASS   __copy_aux
+00744fb0   WARN RELOC_NAME: ?ReactToAlerts@CTCPerceiveThing@@AAEXXZ -> 00744d00 labelled 'CTCPerceiveAlert::FindAlertEvent'
+00744fb0   RELOCATION_MATCH PASS   UpdateHearing
+
+WINS: 2
+  00581266 RELOCATION_MATCH std::??$__copy_aux@PAVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@PAVCHeroMarriageInfo@@0V10@ABU__false_type@0@@Z
+  00744fb0 RELOCATION_MATCH CTCPerceiveThing::?UpdateHearing@CTCPerceiveThing@@AAEXXZ
+addr       parity           behav  name
+006405b0   RELOCATION_MATCH PASS   remove
+00809210   RELOCATION_MATCH PASS   operator()
+
+WINS: 2
+  006405b0 RELOCATION_MATCH std::list<CIEngine*>::?remove@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAEXABQAVCIEngine@@@Z
+  00809210 RELOCATION_MATCH CThingFilter_ShotFiredByThing::??RCThingFilter_ShotFiredByThing@?A0x503c601f@@QBE_NABVCThing@@@Z
+addr       parity           behav  name
+006a81f0   RELOCATION_MATCH PASS   operator()
+00c8ea70   RELOCATION_MATCH PASS   vorbis_commentheader_out
+
+WINS: 2
+  006a81f0 RELOCATION_MATCH CThingFilter_NoiseCameFromThing::??RCThingFilter_NoiseCameFromThing@@QBE_NABVCThing@@@Z
+  00c8ea70 RELOCATION_MATCH libvorbis::@vorbis_commentheader_out@8

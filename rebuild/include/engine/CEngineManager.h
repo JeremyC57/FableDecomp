@@ -18,6 +18,10 @@ public:
     CEngineManager() { }
     virtual ~CEngineManager();
     void AddEngine(CIEngine& engine);                       // 0x006404D0
+#ifdef FABLE_RETAIL_CENGINEMANAGER_REMOVEENGINE
+    // Opt-in (row 0x006404B0): Ego_r.pdb + FableWin.pdb ?RemoveEngine@CEngineManager@@QAEXAAVCIEngine@@@Z. Declaration only, no layout change.
+    void RemoveEngine(CIEngine& engine);                    // 0x006404B0
+#endif
 #ifdef FABLE_RETAIL_CENGINEMANAGER_CLEANUP
     // Retail opt-in (chunk H40g, row 0x00507C30; re-based by agent wfE10): Ego_r.pdb ?Cleanup@CEngineManager@@QAEXXZ (Ego_r 0x005A5930,
     // right before AddEngine 0x005A5950; retail 0x00640490 right before AddEngine 0x006404D0), the call after DeleteAllLevels /

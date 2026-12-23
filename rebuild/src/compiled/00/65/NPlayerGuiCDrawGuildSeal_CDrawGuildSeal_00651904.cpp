@@ -1,9 +1,15 @@
+// Leaf: ??0CDrawGuildSeal@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z
 // Naming (NF160, 2026-11-20, q6213): the local CRetailHandleVector stand-in replaced by the shared STLport 4.6 std::vector<CEnginePrimitiveHandle>
 //   (stlport/fable_containers.h, FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL; the landed 0x0064E1E4 / 0x0064ED06 recipe), so its Resize call binds
 //   0x00443F90 as ?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z (STLport one-argument
 //   resize; the self row and 29 landed callers bind it).
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
-#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_DEQUE_COPY_CTOR      // the counted _Deque_base constructor 0x00655C55 is called out of line
+#define FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY     // no copies of the destructors 0x004432B0 and 0x0043F560 in this size unit
+#define FABLE_RETAIL_STLP_QUEUE
+#include "fable_string.h"
+#include "stlport/fable_deque.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #include "engine/CEnginePrimitiveHandle.h"
@@ -41,10 +47,6 @@ struct CRetailVectorVector {                       // VC6 Dinkumware vector<C2DV
     CRetailVectorVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
 };
 
-struct CRetailMessageQueue {                       // queue<pair<CCharString,long>> over a deque
-    unsigned char _body[0x20];
-    CRetailMessageQueue();                         // 0x00656D0B
-};
 
 struct CFadeInFadeOutBase {
     unsigned char _body[0x1c];
@@ -70,7 +72,7 @@ class CDrawGuildSeal : public CDrawBase { public:                // vtable 0x012
     long                LevelUpGraphic;            // +0x5c
     long                CurrentMessageEndFrame;    // +0x60
     long                NextMessageDelayEndFrame;  // +0x64
-    CRetailMessageQueue Messages;                  // +0x68
+    std::queue<std::pair<CCharString, long> > Messages;   // +0x68, deque() 0x00656D0B
     CDrawGuildSeal(CPlayerGui* gui, void* drawList);
 };
 

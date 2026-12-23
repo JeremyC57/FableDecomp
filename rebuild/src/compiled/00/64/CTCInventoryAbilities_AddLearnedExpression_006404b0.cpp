@@ -1,24 +1,14 @@
-// CTCInventoryAbilities::AddLearnedExpression @ 006404b0
-class CTCBase;
+// CEngineManager::RemoveEngine(CIEngine& engine) -- take one engine out of the manager's list
+// Leaf: ?RemoveEngine@CEngineManager@@QAEXAAVCIEngine@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006404B0, 24 bytes, `ret 4`.
+// Name: Ego_r.pdb (0x005A57A0) and FableWin.pdb ?RemoveEngine@CEngineManager@@QAEXAAVCIEngine@@@Z. It stands directly before AddEngine 0x006404D0;
+//   its callers are CDisplayEngine::UninitEngine 0x004354A0 and ~CDisplayEngine 0x004354C0. Was the propagated label AddLearnedExpression.
+// Callee: list<CIEngine*>::remove 0x006405B0, out of line, on Engines (+4); the address of the engine is a temporary in the argument's slot.
+#define FABLE_RETAIL_STLP_LIST_REMOVE_DECL
+#define FABLE_RETAIL_CENGINEMANAGER_REMOVEENGINE
+#include "engine/CEngineManager.h"
 
-// std::list<CTCBase*>; remove() is a real thiscall member (ecx=this, one stack
-// arg by const-reference, callee-cleaned ret 4) matching callee @ 0x6405b0.
-struct TList {
-    void* head;
-    void remove(CTCBase* const& val);   // @ 0x6405b0
-};
-
-class CTCInventoryAbilities { public:
-    int pad0;                 // +0
-    TList learned;            // +4
-};
-
-// retail is __fastcall: this in ECX, `a` is a `long` STACK arg (ret 4). Under the
-// harness __fastcall->__fastcall, so add a dummy EDX param to force `a` onto the
-// stack. Passing the `long` as a `CTCBase*` (a conversion) materializes a
-// temporary into the reused arg slot before its address is taken by-reference,
-// reproducing retail's self-copy (mov eax,[esp+4] ... mov [esp+8],eax).
-void __fastcall AddLearnedExpression(CTCInventoryAbilities* self, void* /*edx*/, long a)
+void CEngineManager::RemoveEngine(CIEngine& engine)
 {
-    self->learned.remove((CTCBase*)a);
+    Engines.remove(&engine);
 }

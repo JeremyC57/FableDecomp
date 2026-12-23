@@ -368,7 +368,6 @@ _EnterShadowScope@4	00404500	004522f4
 ?Sprintf@CCharString@@QAAXPBDZZ	0099f1f0	0047a8e0
 ??4Str@@QAEAAU0@ABU0@@Z	0099ec30	0047b630
 ?Detach_0047c6a0@CTCCarryable@@QAEXI@Z	0047c6a0	0047c880
-??4CBaseTableDef@@QAEAAV0@ABV0@@Z	0099b720	00485125
 ??0CBase_00993b20@@QAE@XZ	00993b20	00485400
 ??_7CMemoryDataInputStream@@6B@	0123675c	00485400
 ??$__copy_backward@PAVCDateAndTime@@PAV1@H@std@@YIPAVCDateAndTime@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00485372	0048563d
@@ -1071,7 +1070,6 @@ _puts	00bfeaf2	00565360
 ??0value_type@CRetailList_node0x58@@QAE@ABU01@@Z	0057f30a	00580407
 ?InsertBefore@ListWrapper_005805c9@@QAEXPAKUListIterator_005805c9@@K@Z	0057fe01	005805c9
 ?Helper@CForwarder_0058117e@@QAE?AUSResult@@USHandle@@PAX@Z	00580b59	0058117e
-_helper@16	005810da	00581266
 ?RangeInitialize@CRangeString_00581376@@QAIXABUSScalarTag@@USIterator@@1PAX@Z	0058123a	00581376
 ?GetCanItemBeQuickAssigned@CTCInventoryBase@@QAE_NXZ	005bc501	00581a14
 ?SetQuickAccessAssign@CTCInventory@@QAEX_N@Z	00581a14	00581a3b
@@ -8145,7 +8143,6 @@ _StringCopyWorkerA@12	00c55750	00c56090
 @ogg_sync_init@4	00c8d400	00c8d420
 @vorbis_comment_add@8	00c8dbf0	00c8dc90
 __alloca_probe	00bfea30	00c8dc90
-?_vorbis_pack_comment@oggpack_buffer@@QAEHPAUvorbis_comment@@@Z	00c8e790	00c8ea70
 @oggpack_bytes@4	00c917b0	00c8ea70
 @oggpack_writeinit@4	00c90f10	00c8ea70
 @_vorbis_block_ripcord@4	00c8f140	00c8eef0
@@ -10894,9 +10891,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?allocate@?$allocator@VCHeroMarriageInfo@@@std@@QAEPAVCHeroMarriageInfo@@IPBX@Z	0057eff0	005806df
 ??0?$pair@PBVCRegion@@VC3DVector@@@std@@QAE@ABU01@@Z	0057f092	00580a7b
 ?push_back@CHeroMarriageInfoVector@@QAEXABVCHeroMarriageInfo@@@Z	00580500	005810ae
-?push_back@?$list@VCHeroMarriageInfo@@@std@@QAEXABVCHeroMarriageInfo@@@Z	0058056f	005810da
 ?__copy@std@@YI?AV?$back_insert_iterator@V?$vector@VCHeroMarriageInfo@@@std@@@1@U?$_List_iterator@VCHeroMarriageInfo@@@1@0V21@ABUinput_iterator_tag@1@PAH@Z	005810ae	0058123a
-?GetLookDir_helper@@YGXPAVC3DVector@@PAVCRightHandedSet@@PAD@Z	00581266	005813a0
 ?ConstructItemEntry@CTCInventory@@QAEXJJPAVCList@NUISystem@@PAVCComponent@3@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	0058a0c7	0058ef79
 ?ConstructItemEntryPC@CTCInventory@@QAEXJJPAVCList@NUISystem@@PAVCComponent@3@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	0058e208	00590198
 ?g_inventoryItemRotationAxis@@3VC3DVector@@A	0137cc74	00591e8c
@@ -11023,7 +11018,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?g_BlockNeighbourOffsets@@3QBVC2DCoordI@@B	01385978	0063e3c0
 ?ForEachInRoughArea@CThingSearchTools@@QAEXABVC2DBoxI@@ABUCBoundThingFilter@@AAUCThingList@@@Z	0063fd40	0063e950
 ?GetThemeSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	0063a390	0063e950
-?remove@TList@@QAEXABQAVCTCBase@@@Z	006405b0	006404b0
 ?Method_0082b7c0@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ	0082b7c0	00643e9a
 ?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	00438010	00644424
 ?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z	009e21d0	00646a46
@@ -30714,7 +30708,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ??_7CDrawMiniMap@NPlayerGui@@6B@	0125a634	0064e83f
 ?Initialise@CMiniMapDisplay@@QAEXM@Z	0082a310	0064e83f
 ??_7CDrawScreenFade@NPlayerGui@@6B@	0125a640	0064e8dc
-??0CRetailMessageQueue@NPlayerGui@@QAE@XZ	00656d0b	00651904
 ??_7CDrawGuildSeal@NPlayerGui@@6B@	0125a6bc	00651904
 ??0CEnginePrimitive2DText@@QAE@ABV0@@Z	00655048	006541d1
 ??_7CDrawMeleeActionButtonEffects@NPlayerGui@@6B@	0125a714	00654258
@@ -41108,7 +41101,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?HasInputFocus@CSystemManager@@QAE_NXZ	009a4fb0	00ab6e40
 ?HasPerformedAction@CCombatActionBase@@QBE_NXZ	006925a0	008e0780
 ?Helper592f92_00cd2b86@@YGHH@Z	00cd2b86	00cd3187
-?Helper_00655c55@CGameEvent@@QAEXPAXH@Z	00655c55	00656d0b
 ?Helper_00c42fe0@C@@QAEXPAX@Z	00c42fe0	00c35b10
 ?Helper_00c43000@C@@QAEXPAX@Z	00c43000	00c35b30
 ?Helper_00cd2d61@map_T_00cd365e@std@@QAEXPAD0@Z	00cd2d61	00cd365e
@@ -47526,3 +47518,10 @@ __ehhandler$??1CBaseFilter@@UAE@XZ	01216e68	00caaac0
 ??_GCMemAllocator@@UAEPAXI@Z	00cabc60	00cabc60
 ??1CMemAllocator@@UAE@XZ	00caa410	00cabc60
 __ehhandler$??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z	0121702b	00cabe00
+??0?$pair@$$CBVCWideString@@_N@std@@QAE@ABU01@@Z	004853bd	004853bd
+??$__copy@PAVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@PAVCHeroMarriageInfo@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	005810da	005810da
+??$__copy_aux@PAVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@PAVCHeroMarriageInfo@@0V10@ABU__false_type@0@@Z	00581266	00581266
+?remove@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAEXABQAVCIEngine@@@Z	006405b0	006404b0
+??0?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ	00656d0b	00651904
+??0?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCCharString@@J@std@@@1@I@Z	00655c55	00656d0b
+__vorbis_pack_comment@8	00c8e790	00c8e790

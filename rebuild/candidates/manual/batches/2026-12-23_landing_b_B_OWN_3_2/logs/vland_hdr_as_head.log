@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00485125   WARN STANDIN_LEAF ??$?0VCWideString@@_N@?$pair@$$CBVCWideString@@_N@std@@QAE@ABU?$pair@VCWideString@@_N@1@@Z (catalog std::pair<const CWideString,bool>::pair; names another function)
+00485125   RELOCATION_MATCH PASS   pair
+005813a0   RELOCATION_MATCH PASS   copy
+00656d0b   RELOCATION_MATCH PASS   deque
+
+WINS: 3
+  00485125 RELOCATION_MATCH std::pair<const CWideString,bool>::??$?0VCWideString@@_N@?$pair@$$CBVCWideString@@_N@std@@QAE@ABU?$pair@VCWideString@@_N@1@@Z
+  005813a0 RELOCATION_MATCH std::??$copy@PAVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@PAVCHeroMarriageInfo@@0V10@@Z
+  00656d0b RELOCATION_MATCH std::deque<std::pair<CCharString,long> >::??0?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ
+addr       parity           behav  name
+004853bd   RELOCATION_MATCH PASS   pair
+006404b0   RELOCATION_MATCH PASS   RemoveEngine
+00c8e790   WARN SHARED_HEADER_AVAILABLE PKCBufferedReader (libpk/PKCBufferedReader.h)
+00c8e790   RELOCATION_MATCH PASS   _vorbis_pack_comment
+
+WINS: 3
+  004853bd RELOCATION_MATCH std::pair<const CWideString,bool>::??0?$pair@$$CBVCWideString@@_N@std@@QAE@ABU01@@Z
+  006404b0 RELOCATION_MATCH CEngineManager::?RemoveEngine@CEngineManager@@QAEXAAVCIEngine@@@Z
+  00c8e790 RELOCATION_MATCH libvorbis::__vorbis_pack_comment@8
+addr       parity           behav  name
+005810da   WARN RELOC_NAME: ?push_back@?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXABVCHeroMarriageInfo@@@Z -> 0058056f labelled 'Lua_CreateCClosure'
+005810da   RELOCATION_MATCH PASS   __copy
+00651904   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+00651904   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00651904   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00651904   WARN SHARED_HEADER_AVAILABLE CDrawBase (engine/NPlayerGui_CDrawBase.h)
+00651904   WARN SHARED_HEADER_AVAILABLE CDrawGuildSeal (engine/NPlayerGui_CDrawGuildSeal.h)
+00651904   RELOCATION_MATCH PASS   CDrawGuildSeal
+00c8ea70   RELOCATION_MATCH PASS   vorbis_commentheader_out
+
+WINS: 3
+  005810da RELOCATION_MATCH std::??$__copy@PAVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@PAVCHeroMarriageInfo@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z
+  00651904 RELOCATION_MATCH NPlayerGui::CDrawGuildSeal::??0CDrawGuildSeal@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z
+  00c8ea70 RELOCATION_MATCH libvorbis::@vorbis_commentheader_out@8
