@@ -53,7 +53,7 @@ f=unit('0077d470','CTCHeroCentre',D+'CCHARSTRING\n'+D+'CINTELLIGENTPOINTER\n'+D+
 {
 }
 ''')
-g=unit('00780820','CTCFlammable',D+'CTCBASE\n'+D+'CCHARSTRING\n'+D+'CINTELLIGENTPOINTER\n'+D+'DEF_CLASS_BASE\n'+D+'CTCFLAMMABLE_FIREPOINTS\n'+D+'CTCFLAMMABLE_FRAMEUPDATE\n'+D+'CTCFLAMMABLE_UNIT\n#include "engine/NFire_CFirePoint.h"\n#include "engine/CTCFlammable.h"\n','''CTCFlammable::CTCFlammable(CThing& thing)
+g=unit('00780820','CTCFlammable',D+'CTCBASE\n'+D+'STLP_DESTROY_AUX_FASTCALL_DECL\n'+D+'CCHARSTRING\n'+D+'CINTELLIGENTPOINTER\n'+D+'DEF_CLASS_BASE\n'+D+'CTCFLAMMABLE_FIREPOINTS\n'+D+'CTCFLAMMABLE_FRAMEUPDATE\n'+D+'CTCFLAMMABLE_UNIT\n#include "engine/ETCInterfaceType.h"\n#include "engine/NFire_CFirePoint.h"\n#include "engine/CTCFlammable.h"\n','''CTCFlammable::CTCFlammable(CThing& thing)
     : CTCBase(thing), Burning(false), FireDamageAfterFrame(0), FireResistance(0), FireStrength(0),
       DamageCaused(0.0f), DamagePerPoint(false), HasFirePoint(false)
 {
@@ -64,8 +64,8 @@ thin='''// Implicit destructor (EXTRA_RULES 2026-12-19): Ego_r.pdb and FableWin.
 //   retail bytes and call targets; it is included below with no code of its own and compiled with that unit's catalog flags.
 '''
 for a,s,n,z,why,c,u,p in(('0077ee70','??1CTCHeroCentre@@UAE@XZ','~CTCHeroCentre()',97,'the compiler\'s: both vectors, the def pointer, then ~CTCBase 0x00686830','CTCHeroCentre','0077D470',f),
-  ('0077ee50','??_GCTCHeroCentre@@UAEPAXI@Z',"`scalar deleting destructor'(unsigned int)",28,'slot 0 of vftable 0x0126AF94: ~CTCHeroCentre 0x0077EE70, then operator delete on request','CTCHeroCentre','0077D470',f),
+  ('0077ee50','??_GCTCHeroCentre@@UAEPAXI@Z',"`scalar deleting destructor'(unsigned int)",30,'slot 0 of vftable 0x0126AF94: ~CTCHeroCentre 0x0077EE70, then operator delete on request','CTCHeroCentre','0077D470',f),
   ('00781ce0','??1CTCFlammable@@UAE@XZ','~CTCFlammable()',70,'the compiler\'s: the fire points (std::__destroy_aux 0x007817B0, free), the def pointer, then ~CTCBase 0x00686830','CTCFlammable','00780820',g),
-  ('00781cc0','??_GCTCFlammable@@UAEPAXI@Z',"`scalar deleting destructor'(unsigned int)",28,'slot 0 of vftable 0x0126B1A4: ~CTCFlammable 0x00781CE0, then operator delete on request','CTCFlammable','00780820',g)):
+  ('00781cc0','??_GCTCFlammable@@UAEPAXI@Z',"`scalar deleting destructor'(unsigned int)",30,'slot 0 of vftable 0x0126B1A4: ~CTCFlammable 0x00781CE0, then operator delete on request','CTCFlammable','00780820',g)):
     wr(path(a),'// %s::%s -- %s\n// Leaf: %s\n// Retail: Fable.exe (TLC, VC7.1) function @ 0x%s, %d bytes.\n'%(c,n,why,s,a.upper(),z)+thin%dict(c=c,u=u)+'#include "../%s"\n'%p[len('rebuild/'):])
 print('units: 6 rows, 2 headers')

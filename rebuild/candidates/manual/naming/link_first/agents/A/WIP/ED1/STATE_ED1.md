@@ -114,3 +114,10 @@ edit.py [ROOT] makes the edits; trial tree $L/tree2. cop.py ADDR OBJ checks ever
 - 01221980 and 01221b20 belong to account C (C_ATEXIT_1); in NEVER.txt. E1_TYPED_1 third build: 97 rows proven, 0 left, 9 harmless copies accepted; checks running.
 - E1_CLEAR_1 LANDED (7936e3b621). B_SHARED_1 (77 rows) lands soon: compare its names with E1_TYPED_1 (agents/B/kits/B_SHARED_1), then tracker again on the new base.
 - E1_TYPED_1: all checks passed at 40ef66deea (20:25); late.sh repeats them on the base with E1_CLEAR_1 and B_SHARED_1, log late_T1.log; then README markers and hand-over.
+- RULE: RS4's 'same' is never evidence (its emulator may reach 2 of 13 blocks); use research/RS4/tools/const_diff.py, offset_sets.py and emu_valid with full blocks. E1_TYPED_1 move 00824830 added; pre-check again on 172bbebab7 (late_T1.log).
+- E1_TYPED_1 HANDED OVER 20:52 (all checks at 172bbebab7). Asked: order pair 008015b0:004e62ca, claims 0077ee70 00781ce0. NOW: MODES_1 (E1_MODESTAND_1), then TABDTOR_1.
+- E1_TYPED_1 QUEUED by main: do NOT touch $KITS/E1_TYPED_1 until landed. 0077ee70 00781ce0 claimed for me. TABDTOR_1 on plain origin; split above ~80 rows. MODES_1 kit E1_MODESTAND_1 being built (run_M1.log).
+- E1_MODESTAND_1 HANDED OVER 20:58. mkbook.py makes NOHOME_BOOK from the run log; tdoc.py / gdt.py compare ??_G / ??1 with retail. NOW: TABDTOR_1 trial compile.
+- TABDTOR_1: units 6/6 EQUAL and GATE2 OK (units.py final); trial of the 64 rows in lanes/ED1/tabd.log.
+- TABDTOR_1: clones.py puts 14 CCombatActionBase rows on the full switch set (GATE2 OK, EQUAL). Left: 004db399 base CTCDriverBase, 007a71b0 shared pointer; slot rows with wrong landed names 008b8900 004d959d 007b7a70 0073b110 0073b120 004db03c 007710f0 00813100 00812e20 00812eb0 (claims?).
+- GROUP_1 (later): 00812e20 00812eb0 00813100 00813860 008138a0 (all free): parameter is const CThingAICreature* (both PDBs); do them over engine/CTCCreatureGroup.h / CTCCreatureGroupTag.h with the real std::map, tests exist; callers 009347b0 00934120.

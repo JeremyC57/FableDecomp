@@ -1,6 +1,6 @@
 # E1_TYPED_1: tree destructors, clear(), _M_erase, CVectorMap members and pointer constructors get their own names
 
-Built at BASE with `respell_batch.py prep / build --headers` (edits: `logs/edits.patch`). No function byte changes. Two shared headers get one opt-in each: engine/CGlobalDef.h and engine/CTCBoastingCrowdControl.h; nothing else in them changes.
+Built at 40ef66deea with `respell_batch.py prep / build --headers` (edits: `logs/edits.patch`). No function byte changes. Two shared headers get one opt-in each: engine/CGlobalDef.h and engine/CTCBoastingCrowdControl.h; nothing else in them changes.
 
 **Problem.** These rows carried names of other classes or invented ones (`~CRetailTree_erase<address>`, `?CTCCarryable_OnKill@@`, `?CGuiVarTransferBool_TransferToGui@@`), several of them on more than one address. A call by such a name could reach another function.
 
@@ -49,9 +49,9 @@ Link order: the pair 0x008015B0:0x004E62CA stands the wrong way round in link_or
 
 **Tests.** Eight CVectorMap tests and the one of ~CGlobalDef are new: they run the row's own object with recording stand-ins for its callees. The old ones called the old names, or tested a copy of the code, or only printed PASS. Three of them were tried on an object with one changed byte (0x0076C180, 0x0076C360, 0x00458A4F): each fails. The other tests are unchanged; some of them only print PASS or test a copy (0x00784180, 0x00458A33).
 
-**Naming moves.** Three are not in the builder's forecast: 0x0065E37E is now the only row with the pointer's copy constructor name, which the six constructors of part F no longer share; 0x00454AD1 gets its first proven name (map<long,CCharString>, from CGlobalDef's constructor; its own row still has a stand-in), and 0x004AD960 is now the only row with the name `~CRetailTree_erase004aa650`. That one is no tree destructor: it stands in FableWin.pdb's world.obj as `??1CBulletTimeManager@@QAE@XZ`, whose first member is this map. It is claimed for a later kit and not changed here.
+**Naming moves.** Four are not in the builder's forecast: 0x00824830 (the set's `_M_erase`) closes because all its callers have their names now (0x00824E40 landed with E1_CLEAR_1, 0x00825830 and 0x00825F20 are in this kit); 0x0065E37E is now the only row with the pointer's copy constructor name, which the six constructors of part F no longer share; 0x00454AD1 gets its first proven name (map<long,CCharString>, from CGlobalDef's constructor; its own row still has a stand-in), and 0x004AD960 is now the only row with the name `~CRetailTree_erase004aa650`. That one is no tree destructor: it stands in FableWin.pdb's world.obj as `??1CBulletTimeManager@@QAE@XZ`, whose first member is this map. It is claimed for a later kit and not changed here.
 
-**Checks.** CHECKS
+**Checks.** built at 40ef66deea; all checks repeated at 172bbebab7 (with E1_CLEAR_1 and B_SHARED_1 landed), except strict, which last ran at 8c99e49b32. Strict leaf and headers 99 of 99; pre-check passed, 47 naming moves as listed; kit tests 97 of 97; call targets 2258 references, 0 bad, 50 through stand-in names; slot names 0; class tables: 21 objects, none worse than at HEAD (0x004A3740 is not OK, the same verdict as at HEAD); strong definitions 0 clashes; new selves: 87 definers, 86 identical, 1 in DIFFCOPY_OK.txt; pk_all 0 gained; orphan check 0; ship dry rc 0 (it names the one differing copy).
 
 ## Landing
 - Queue subject: `land: tree destructors, clear and _M_erase, CVectorMap members and pointer constructors get their own names (E1_TYPED_1)`

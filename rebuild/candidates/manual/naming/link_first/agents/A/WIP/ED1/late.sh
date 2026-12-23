@@ -1,7 +1,7 @@
 #!/bin/bash
 # late.sh KIT KEEPFOLDER "subject" : on a new base, without a rebuild: strict, pre-check, kit tests (as finish.sh), then post.sh
 S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED1.env; export GATE_JOBS=1 ORPHAN_JOBS=1; cd $W; T=tools/decomp_pipeline/linux_lane/lane_tools; k=$1; K=$KITS/$k
-echo "## strict"; bash $KEEP/tabs.sh $k; bash $KEEP/strict.sh $k 2>&1 | grep -vE "WARN" | cut -c1-260; bash $KEEP/restore.sh
+[ "$4" = nostrict ] || { echo "## strict"; bash $KEEP/tabs.sh $k; bash $KEEP/strict.sh $k 2>&1 | grep -vE "WARN" | cut -c1-260; bash $KEEP/restore.sh; }
 echo "## pre-check"; LAND_PRE=1 bash $S/gate_slot.sh nice -n 10 bash $T/coordinator/kit/land_check.sh $K $L/out_$k > $K/logs/precheck.log 2>&1 </dev/null; grep -E "^moves |STOP|stop" $K/logs/precheck.log | cut -c1-300; tail -1 $K/logs/precheck.log | cut -c1-300; bash $KEEP/restore.sh
 tail -1 $K/logs/precheck.log | grep -q "_PRECHECK_PASS$" || { echo "## END pre-check did not pass"; exit 1; }
 [ -d $K/_work ] || mv $L/work_$k $K/_work
