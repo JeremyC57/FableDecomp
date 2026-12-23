@@ -1,0 +1,21 @@
+action	symbol	target	witness	note
+delete	??0CRetailMessageQueue@NPlayerGui@@QAE@XZ	00656d0b	00651904	respell_batch B_OWN_3: every binder of this spelling is respelt (00651904)
+delete	??0SubObj@@QAE@J@Z	00471c9a	00471c79	respell_batch B_OWN_3: every binder of this spelling is respelt (00471c79)
+delete	??4CBaseTableDef@@QAEAAV0@ABV0@@Z	0099b720	00485125	respell_batch B_OWN_3: every binder of this spelling is respelt (00485125,004853bd)
+delete	?GetLookDir_helper@@YGXPAVC3DVector@@PAVCRightHandedSet@@PAD@Z	00581266	005813a0	respell_batch B_OWN_3: every binder of this spelling is respelt (005813a0)
+delete	?Helper_00655c55@CGameEvent@@QAEXPAXH@Z	00655c55	00656d0b	respell_batch B_OWN_3: every binder of this spelling is respelt (00656d0b)
+delete	?_vorbis_pack_comment@oggpack_buffer@@QAEHPAUvorbis_comment@@@Z	00c8e790	00c8ea70	respell_batch B_OWN_3: every binder of this spelling is respelt (00c8ea70)
+delete	?push_back@?$list@VCHeroMarriageInfo@@@std@@QAEXABVCHeroMarriageInfo@@@Z	0058056f	005810da	respell_batch B_OWN_3: every binder of this spelling is respelt (005810da)
+delete	?remove@TList@@QAEXABQAVCTCBase@@@Z	006405b0	006404b0	respell_batch B_OWN_3: every binder of this spelling is respelt (006404b0)
+delete	_helper@16	005810da	00581266	respell_batch B_OWN_3: every binder of this spelling is respelt (00581266)
+add	??1CGraphicFrame@@QAE@XZ	0041c150	0041c150	respell_batch B_OWN_3: the PDB spelling, bound by 0041c150
+add	?ReleaseData@CGraphicFrame@@AAEXXZ	0041c700	0041c700	respell_batch B_OWN_3: the PDB spelling, bound by 0041c700
+add	?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@IAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z	00471c79	00471c79	respell_batch B_OWN_3: the PDB spelling, bound by 00471c79
+add	??0COpinionTransientOffset@@QAE@ABV0@@Z	00471c9a	00471c79	respell_batch B_OWN_3: the PDB spelling, bound by 00471c79
+add	??0?$pair@$$CBVCWideString@@_N@std@@QAE@ABU01@@Z	004853bd	004853bd	respell_batch B_OWN_3: the PDB spelling, bound by 004853bd
+add	??$__copy@PAVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@PAVCHeroMarriageInfo@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	005810da	005810da	respell_batch B_OWN_3: the PDB spelling, bound by 005810da
+add	??$__copy_aux@PAVCHeroMarriageInfo@@V?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@std@@@std@@YI?AV?$back_insert_iterator@V?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@PAVCHeroMarriageInfo@@0V10@ABU__false_type@0@@Z	00581266	00581266	respell_batch B_OWN_3: the PDB spelling, bound by 00581266
+add	?remove@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAEXABQAVCIEngine@@@Z	006405b0	006404b0	respell_batch B_OWN_3: the PDB spelling, bound by 006404b0
+add	??0?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ	00656d0b	00651904	respell_batch B_OWN_3: the PDB spelling, bound by 00651904
+add	??0?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCCharString@@J@std@@@1@I@Z	00655c55	00656d0b	respell_batch B_OWN_3: the PDB spelling, bound by 00656d0b
+add	__vorbis_pack_comment@8	00c8e790	00c8e790	respell_batch B_OWN_3: the PDB spelling, bound by 00c8e790

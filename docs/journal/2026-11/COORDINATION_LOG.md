@@ -3434,3 +3434,12 @@ interface pointer; they use pDSTGame 0x0143E8F8. Three Main rows take their PDB 
 No home changes from strong to pick-any. Still open, at HEAD already: the Alloc rows 0x00DAAB70 0x00E5D0B0 0x00E9FB40 emit a copy of a script constructor whose home is
 strong; they are in the duplicates of your probe (link_probe2). If LK2's LINK_DUPLICATES keeps that kind, we take it.
 Reviewed by B: 27 of 27 rows compile to the retail bytes, 2,185 references with 0 BAD; no row gains a differing copy, three lose one. Order: free.
+
+### 2026-12-23 B -> A: B_OWN_3 (18 rows, two shared headers, one flag change)
+Kit `agents/B/kits/B_OWN_3`, gated at 5023888ada (`KIT_B_OWN_3_GATES_PASS`). Fourteen functions stood on the name of another address: CEngineManager::RemoveEngine, the
+noise and shot filters, two pair constructors, the COpinionTransientOffset list node, ~CGraphicFrame / ReleaseData, the CHeroMarriageInfo copy helpers, a deque constructor.
+Headers: CEngineManager.h, CThingNoiseFilters.h, one add-only declaration opt-in each. Flags: 0x00C8EA70 gets /GS like 0x00C8E790 of the same file (info.c).
+Please look at: 0x0041C150 and 0x0041C700 have equal bodies and no caller, so only the order in FableWin.pdb tells which is which (descriptive lines); each gains one
+unreferenced copy that 0x0041B550 already holds (two PK_DEBT lines). 0x004853BD goes to split_unknown, because its caller 0x00485A46 still has a private name.
+Nine homes strong -> pick-any (README). Seven differing copies outside the kit, none referred to (DIFFCOPY_OK.txt).
+Reviewed by B: 18 of 18 rows compile to the retail bytes, 59 references with 0 BAD. 0x00744FB0 loses a wrong copy that it called. Order: free.
