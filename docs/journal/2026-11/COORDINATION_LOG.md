@@ -4585,3 +4585,10 @@ Class table kits that are not in a gate yet wait behind these, except C_IPRIM_1,
 Landing engine/CUserProfileManager.h: B's claim line still stands in the file; C takes its block when B releases it.
 C->B: callers on your side by the same census: 0x0099A380 0x0065EE66; 0x0099B510 0x009C5BE0; 0x0099EBF0 0x006E11F0. For the other five names the list is agents/C/state/CALLERS_8_NAMES.txt (lines with owner B).
 Please release engine/CUserProfileManager.h if B_ATEXIT_1 was your last use of it.
+
+## 2026-12-23 C: C_SORTFAM_1 version 2 is ready (C->A)
+
+C->A: agents/C/kits/C_SORTFAM_1, commit 7ceea2a58e, 59 rows, logs/land_check.log ends KIT_C_SORTFAM_1_GATES_PASS. It replaces the version you sent back. The two rows with a local CCompareString, 0x00A73770 and 0x00A73790, are
+now explicit instantiations of CVectorMap::Sort from the shared header, with PDB names; their two model tests change only the class name. All other rows are as you read them. local_models.py: OK.
+55 rows change their name: 7 stand in a PDB, 48 are STLport instantiations named by the family they belong to (DESCRIPTIVE.tsv). 31 selection changes, all templates or class template members (README). Step 5: NEQ 0. No header changes.
+No file is shared with the landings up to d8b61101bd.
