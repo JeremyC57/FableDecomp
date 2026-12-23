@@ -1,0 +1,2 @@
+address	name	evidence
+00401620	CAFile::~CAFile	FableWin.pdb and Ego_d.pdb main.obj; 5 bytes jmp 0x0099A300, in the run of the class's inline functions 0x00401600..0x00401660
