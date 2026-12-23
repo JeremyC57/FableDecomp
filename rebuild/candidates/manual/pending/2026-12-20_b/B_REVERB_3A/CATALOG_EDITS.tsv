@@ -1,0 +1,73 @@
+address	field	old	new
+00c69660	Module	CDspGain	CFloatFilter
+00c69680	Module	CDspGain	CFloatFilter
+00c696a0	Module	CDspGain	CFloatFilter
+00c69720	Module	CReverbDelay	CFloatEcho
+00c69740	Module	CReverbDelay	CFloatEcho
+00c69780	Module	CReverbDelay	CFloatEcho
+00c697a0	Module	CReverbPreDelay	CFloatPitch
+00c697c0	Module	CReverbPreDelay	CFloatPitch
+00c69800	Module	CReverbPreDelay	CFloatPitch
+00c69870	Module	CVtable_012b9584	CFloatReverbConstants
+00c698b0	Module	CVtable_012b9584	CFloatReverbConstants
+00c69880	Module	CCombFilter	CFloatReflection
+00c698a0	Module	CCombFilter	CFloatReflection
+00c699f0	Module	CVtable_012b9588	CFloatReflection
+00c698d0	Module	CReverbFilterTap	CFloatShortReverbModule
+00c69930	Module	CReverbFilterTap	CFloatShortReverbModule
+00c69a10	Module	CVtable_012b958c	CFloatShortReverbModule
+00c69990	Module	CReverbDiffuserStage	CFloatLongReverbModule
+00c6a280	Module	CReverbTapBank	CFloatShortReverb
+00c6a2e0	Module	CReverbTapBank	CFloatShortReverb
+00c6a3b0	Module	CVtable_012b9590	CFloatShortReverb
+00c6a340	Module	CReverbDiffuser	CFloatLongReverb
+00c75530	Module	CReverbDiffuserStage	CFloatLongReverbModule
+00c75590	Module	CVtable_012bf07c	CFloatLongReverbModule
+00c75980	Module	CReverbDiffuser	CFloatLongReverb
+00c75a00	Module	CReverbDiffuser	CFloatLongReverb
+00c6a650	Module	CReverbProcessor	CFloatReverbDspEngine
+00c6a780	Module	CReverbProcessor	CFloatReverbDspEngine
+00c6a9f0	Module	CReverbProcessor	CFloatReverbDspEngine
+00c6a3d0	Module	CReverbProcessor	CFloatReverbDspEngine
+00c6a8b0	Module	NScript::CQ_GuildTrainingSkillScript	CFloatReverbDspEngine
+00c77440	Module	CVtable_012bf0c8	CReverbDspEngine
+00c775a0	Module	CVtable_012bf0c8	CReverbDspEngine
+00c77650	Module	CVtable_012bf0c8	CReverbDspEngine
+00c77410	Module	CVtable_012bf0c8	CReverbDspEngine
+00c77430	Module	CVtable_012bf0c8	CReverbDspEngine
+00c77470	Module	CVtable_012bf0c8	CReverbDspEngine
+00c775e0	Module	CMixerStream	CReverbDspEngine
+00c774a0	Module	CVtable_012bf0c8	CReverbDspEngine
+00c774f0	Module	CVtable_012bf0c8	CReverbDspEngine
+00c77590	Module	_gapscan	CReverbDspEngine
+00c69660	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c69680	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c696a0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c69720	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c69740	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c69780	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c697a0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c697c0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c69800	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c69870	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c69880	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c698a0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c698b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c699f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c69a10	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c6a3b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c6a3d0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c6a8b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c6a9f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c75590	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c75a00	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c77410	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c77430	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c77440	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c77470	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c774a0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c774f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c77590	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c775a0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c775e0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c77650	CompilerFlags	-	/O2 /Oy /W3 /EHsc
