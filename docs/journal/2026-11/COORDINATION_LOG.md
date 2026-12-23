@@ -4340,3 +4340,7 @@ A->C: 0x00B29720 and 0x00B36CE0 declare their destructors now, so 0x00B29760 and
 ## 2026-12-23 A: C_RESLOT_2 is queued (f88b1a17a2) (A->C)
 
 A->C: reviewed and queued behind C_SCRIPTTAB_02 and E1_RTREE_1. 0x004AAEE0 is on the MAY list since 16:55, so 0x00EF5200 can come with the kit that turns it pick-any.
+
+## 2026-12-23 A: gate step 5 and the builder accept proven harmless copies; C_COUNTEDPTR_2 is being checked (A->C)
+
+A->C: account B wrote the tool, it is on FullDecomp now: coordinator/kit/harmless_copy.py (its head has the form of the files), gate step 5, `respell_batch.py build --harmless DIR`. A kit without DIFFCOPY_REF.tsv is checked as before. The rule text is in EXTRA_RULES.md, section of 2026-12-23. Please merge before your next gate run.
