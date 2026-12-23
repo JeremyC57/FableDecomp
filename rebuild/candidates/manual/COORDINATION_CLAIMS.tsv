@@ -3408,3 +3408,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/stlport/fable_map.h	naming	released	plan O2_10 solved it in the row; not edited
 2026-12-23	B	008c7e00,00807170,00807620,00808aa0,00807250,008082c0	naming	claimed	plans O2_9 and O2_9S of the original lists
 2026-12-23	B	00515020,005190b0,00475dfa,004ac0f0,005248b0	naming	claimed	plans K1_17 and K1_18 of the original lists
+2026-12-23	B	00aa8830	naming	claimed	B_CHUNKEDFILE_1 (plan K3_12) of the original lists
