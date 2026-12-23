@@ -1,0 +1,547 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+index 78d12e334d..d90e8114d8 100755
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+@@ -71,7 +71,7 @@ LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; C32=$LC/c32;
+ DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
+ # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
+ if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
+-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
++for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+ [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
+ # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
+ T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
+@@ -578,7 +578,7 @@ step 7d
+ if [ -f $NR/HOME_CHANGE.tsv ]; then : > $L/home_change_in.tsv
+   for a in $(awk -F'\t' 'NR>1{print $1}' $NR/HOME_CHANGE.tsv | tr -d '\r' | grep -xE '[0-9a-f]{8}'); do printf '%s\t%s\t%s\t%s\t%s\n' $a $L/own_head/$a.obj $L/lv/${a:0:2}/${a:2:2}/$a/$a.obj "$(pkhleaf $a)" "$(pkleaf $a)" >> $L/home_change_in.tsv; done
+   python3 $KT/home_change.py $NR $L/home_change_in.tsv $L/STRONGDEF.txt > $L/HOME_CHANGE.txt 2>&1 || { cat $L/HOME_CHANGE.txt; stop "HOME_CHANGE.tsv"; }; cat $L/HOME_CHANGE.txt; fi
+-if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; plan $L/owners.txt > $L/own_leq/plan.tsv
++if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; ln -sfn "$FABLE_EXE" $L/own_leq/exe; plan $L/owners.txt > $L/own_leq/plan.tsv
+   { grep -P "^($(cut -f1 $NR/LEAFEQ.tsv | grep -P '^[0-9a-f]{8}$' | sort -u | paste -sd'|' | grep . || echo NONE))\t" $L/own_leq/plan.tsv || true; } > $L/own_leq/pre.tsv; ccpre $L/own_leq/pre.tsv $L/own_leq
+   while IFS=$'\t' read a src fl; do grep -qP "^$a\t" $NR/LEAFEQ.tsv || continue
+     [ -f $L/own_leq/$a.obj ] || python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_leq/$a.obj $fl > $L/own_leq/$a.log 2>&1 || stop "new owner $a does not compile (7d)"
+@@ -592,13 +592,21 @@ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; plan $L/
+     DA=""; if [ -f $NR/DATA_ADDEND.tsv ]; then { cat $L/reloc_bindings_head.tsv; tail -n +2 rebuild/oracles/reloc_bindings.tsv; } > $L/own_leq/bind_$a.tsv; DA="--data-addend $NR/DATA_ADDEND.tsv $L/own_leq/bind_$a.tsv"; fi
+     # (B and A, 2026-12-22) an EH funclet row whose parent has its own LEAFEQ.tsv line, or is a thin row or the unit of OPTION_S.tsv, is compared with --eh
+     # (the parent's section and the sections tied to it, where the funclet stands; exact alignment, no accepts; the parent's map lines count too); any other funclet row in LEAFEQ.tsv is a stop. One rule: funclet_row.py
++    # own_leq/exe is a link to Fable.exe: its real path may hold spaces, and $LEQ is split at spaces (2026-12-23)
+     git show "HEAD:rebuild/src/compiled/$src" > $L/own_leq/src_$a.txt 2>/dev/null || stop "leafeq $a: no source at HEAD ($src)"
+     EH=$(python3 $KT/funclet_row.py $a $L/own_leq/src_$a.txt rebuild/src/compiled/$src $NR $L/self_symbols_head.tsv "$hl" 2>&1) || stop "leafeq $a: $EH"
+     LEQ="--retail-addr $a $DA"; [ -z "$EH" ] || LEQ=$EH
+     # LEAFEQ_SITE.tsv (address, section, offset, head_name, new_name): one relocation of a row's own funclet whose old name stands for two retail functions; only with --eh (kit/leafeq_site.py)
+     if [ -n "$EH" ] && [ -f $NR/LEAFEQ_SITE.tsv ]; then git show HEAD:rebuild/oracles/reloc_bindings.tsv > $L/own_leq/bind_head.tsv || stop "reloc_bindings at HEAD"
+-      LEQ="$EH --site $a $FABLE_EXE $L/own_leq/bind_head.tsv rebuild/oracles/reloc_bindings.tsv"; fi
++      LEQ="$EH --site $a $L/own_leq/exe $L/own_leq/bind_head.tsv rebuild/oracles/reloc_bindings.tsv"; fi
++    # NUMBER_SYMBOL.tsv (address, offset, number, symbol): a retail address the row's code holds as a number becomes a named symbol (kit/number_symbol.py); no EH funclet row
++    if [ -f $NR/NUMBER_SYMBOL.tsv ]; then NS=$(python3 $KT/number_symbol.py options $NR $a $L/own_leq/exe rebuild/oracles/reloc_bindings.tsv "$EH" 2>&1) || stop "leafeq $a: $NS"; LEQ="$LEQ $NS"; fi
+     python3 $KT/leafeq.py $LEQ $L/own_head/$a.obj $L/own_leq/$a.obj "$hl" "$nl" $L/own_leq/map_$a.tsv > $L/LEAFEQ_$a.txt 2>&1 || { cat $L/LEAFEQ_$a.txt; stop "leafeq $a"; }
++    if grep -q '^LEAFEQ_NUMBER_SYMBOL [0-9a-f]\{8\} ' $L/LEAFEQ_$a.txt; then   # the one accept that may take a row from MATCH to RELOCATION_MATCH
++      ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
++      hg=$(headgrade "$a" "$src")
++      python3 $KT/number_symbol.py grade "${hg:-none}" "${ng:-none}" $L/LEAFEQ_$a.txt || stop "leafeq $a: a number that becomes a symbol needs HEAD MATCH or RELOCATION_MATCH and now RELOCATION_MATCH (HEAD ${hg:-none}, now ${ng:-none})"
++      echo "leaf equality $a: $(grep '^LEAFEQ_NUMBER_SYMBOL [0-9a-f]\{8\} ' $L/LEAFEQ_$a.txt | tr '\n' ' '); step-4 grade $ng, HEAD $hg" | tee -a $L/LEAFEQ_NUMBER_SYMBOL.txt; fi
+     if grep -q '^LEAFEQ_DATA_ADDEND' $L/LEAFEQ_$a.txt; then
+       ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
+       hg=$(headgrade "$a" "$src")
+@@ -612,6 +620,7 @@ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; plan $L/
+       echo "leaf equality $a: $(grep '^LEAFEQ_R1C' $L/LEAFEQ_$a.txt); step-4 grade $ng = HEAD $hg (R1c, measured)" | tee -a $L/LEAFEQ_R1C.txt; fi
+     echo "leaf equality $a: $(tail -1 $L/LEAFEQ_$a.txt)"; done < $L/own_leq/plan.tsv; rm -rf $L/own_leq; fi
+ if [ -f $NR/LEAFEQ_SITE.tsv ]; then python3 $KT/leafeq_site.py $NR $L > $L/LEAFEQ_SITE.txt 2>&1 || { cat $L/LEAFEQ_SITE.txt; stop "LEAFEQ_SITE.tsv"; }; cat $L/LEAFEQ_SITE.txt; fi   # every line used, the README names both functions
++if [ -f $NR/NUMBER_SYMBOL.tsv ]; then python3 $KT/number_symbol.py used $NR $L > $L/NUMBER_SYMBOL.txt 2>&1 || { cat $L/NUMBER_SYMBOL.txt; stop "NUMBER_SYMBOL.tsv"; }; cat $L/NUMBER_SYMBOL.txt; fi   # every line used
+ step 7b
+ # 7b. the owner ports against the landed definers of what their new objects define, v HEAD's owner objects with the same definers
+ if [ -n "$owners" ]; then mkdir -p $L/odef; plan $NR/OWNER_DEFINERS.txt > $L/odef/plan.tsv
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/leafeq.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/leafeq.py
+index 230e8a54ca..14ff53b104 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/leafeq.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/leafeq.py
+@@ -19,6 +19,9 @@ Each accepted relocation prints a `LEAFEQ_DATA_ADDEND ...` line before PASS. Any
+ (B, 2026-12-22) A map line may carry a third column, the hex offset of one relocation: it holds for that relocation only and only between
+ two `__real@` constants, for a row where one wrong constant becomes two right ones. An offset where HEAD does not name the old constant is a FAIL.
+ The new spelling's PDB evidence and the RELOCATION_MATCH-before-and-after condition are checked by the gate and the README, not here.
++(NE4, 2026-12-23) `--number-symbol KIT ROW FABLE_EXE BINDINGS` (optional, before the positional arguments): a retail address HEAD's function holds as a plain
++number and the new one names as a symbol, one line per place in the kit's NUMBER_SYMBOL.tsv, each proven by number_symbol.py; prints LEAFEQ_NUMBER_SYMBOL lines.
++Never with --eh. Everything outside the accepted places is compared as without it.
+ (B and A, 2026-12-22) `--eh --funclet HEX` (first arguments, with no other option): for an EH funclet row whose parent function moves into a unit
+ (funclet_row.py says which rows). The leaf is the parent; leafeq_eh.py compares the leaf's section and every section tied to it."""
+ import sys, os
+@@ -29,8 +32,10 @@ if '--eh' in sys.argv[1:]:
+     import leafeq_eh; sys.exit(leafeq_eh.main(sys.argv[1:]))
+ retail = None
+ daddr = None
+-while len(sys.argv) > 2 and sys.argv[1] in ('--retail-addr', '--data-addend'):
++nsym = None
++while len(sys.argv) > 2 and sys.argv[1] in ('--retail-addr', '--data-addend', '--number-symbol'):
+     if sys.argv[1] == '--retail-addr': retail = int(sys.argv[2], 16); del sys.argv[1:3]
++    elif sys.argv[1] == '--number-symbol': nsym = sys.argv[2:6]; del sys.argv[1:6]
+     else: daddr = (sys.argv[2], sys.argv[3]); del sys.argv[1:4]
+ h, n, hl, nl = sys.argv[1:5]
+ hl, nl = N(hl), N(nl)
+@@ -59,6 +64,11 @@ def align(ch):
+ hr2 = [(o, t, at[o][1] if o in at and at[o][0] == x else mp.get(x, x)) for o, t, x in hr]
+ unused = [o for o in at if not any(q == o and x == at[o][0] for q, _, x in hr)]
+ if unused: bad.append('per-offset map lines that name no relocation of HEAD: ' + ' '.join('+0x%x' % o for o in unused))
++nused = []
++if nsym:
++    import number_symbol
++    nok, nused, nbad = number_symbol.accept(*nsym, coff(h), coff(n), hl, nl); bad += nbad
++    hraw_, (hr, hr2) = number_symbol.apply(nok, hs['raw'], (hr, hr2)); hs = dict(hs, raw=hraw_)
+ relok = hr2 == nr
+ dacc = []
+ if not relok and daddr and len(hr) == len(nr) and hs['size'] == ns['size'] and hs['ch'] == ns['ch']:
+@@ -95,6 +105,7 @@ if (hs['size'], hs['raw']) == (ns['size'], ns['raw']) and hs['ch'] != ns['ch'] a
+     else: bad.append(f'section alignment differs only ({why}) but is not an improvement: retail 0x{retail:08X} mod {na} = {retail % na}, mod {ha} = {retail % ha}')
+ elif (hs['size'], hs['ch'], hs['raw']) != (ns['size'], ns['ch'], ns['raw']): bad.append('section size / characteristics / bytes differ')
+ if not relok: bad.append('relocations differ: %s' % [(a, b) for a, b in zip(hr2, nr) if a != b][:4])
++for u in nused: print(u)
+ if accept and not bad: print(accept)
+ if not bad:
+     for d in dacc: print(d)
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+index 6fbcb88cb0..4f4d8762e8 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+@@ -65,7 +65,9 @@ Per edited row (build):
+   3. proof: objeq_rename (whole object, 7c). For a self respell whose class model changes, the leaf COMDAT compare (leafeq, 7d) instead,
+      with any number of callee pairs (one LEAFEQ.tsv line each; gate step 7d reads every line; N1_TOOLS5's two-pair cap lifted by the
+      coordinator ruling 2026-12-18, P3 tools patch). The `$L` map keys each leaf by its full mangled symbol read through the row's rename
+-     map (kit/lmap.py MAP), so a self respell of a row with a jump table pairs its labels;
++     map (kit/lmap.py MAP), so a self respell of a row with a jump table pairs its labels. A row that NUMBER_SYMBOL.tsv names (kit/number_symbol.py: a
++     typed-in retail address becomes a named symbol; the file stands beside KIT.tsv) needs no pair and is always proven by leafeq, with --number-symbol; its
++     missing table lines are added, its self line gets RELOCATION_MATCH, and a line whose row does not prove stops the build;
+   4. second-target refusal (tools01 A3.4 semantics): an external, non-placeholder P already bound at another target reverts the row;
+      an X the row binds at two targets reverts it (the rename would move both). (account B, 2026-12-22) The row's own self is not external when
+      its new object defines P as a file static and holds no other symbol of that name: storage class 3 in the object's symbol table, since the
+@@ -90,6 +92,7 @@ LT = os.path.join(ROOT, 'tools/decomp_pipeline/linux_lane/lane_tools'); CO = os.
+ sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'coordinator', 'kit'))
+ import funclet_row as FR   # noqa: E402
+ import leafeq_site as LS   # noqa: E402
++import number_symbol as NUM   # noqa: E402
+ ACC = re.compile(r'^\?(\w+)@((?:\w+@)+)@([A-Z])([A-E]?)(.*)$')
+ LET = {'A': ('private', False), 'B': ('private', False), 'C': ('private', True), 'D': ('private', True), 'I': ('protected', False),
+        'J': ('protected', False), 'K': ('protected', True), 'L': ('protected', True), 'Q': ('public', False), 'R': ('public', False),
+@@ -251,10 +254,10 @@ def kit_sources(texts, changed, read=None):
+             seen.add(p); todo += [read(p), head_bytes(p) or b'']
+     return sorted(seen & ch)
+ 
+-AUTHOR_FILES = ('HOME_CHANGE.tsv', 'LEAFEQ_SITE.tsv')   # written by the kit author beside KIT.tsv: a stated selection change; one relocation of a funclet row
++AUTHOR_FILES = ('HOME_CHANGE.tsv', 'LEAFEQ_SITE.tsv', 'NUMBER_SYMBOL.tsv')   # written by the kit author beside KIT.tsv: a stated selection change; one relocation of a funclet row; a typed-in address that becomes a symbol
+ def funclet_kit(d, a, rows, leafeq):
+     """the directory funclet_row.py and leafeq_eh.py read as the kit, before the kit is assembled: the rows of this build, the LEAFEQ.tsv lines proven so
+-    far (funclet rows come last, so their parents' lines are there), the OPTION_S.tsv lines assemble() will write, and the author's HOME_CHANGE.tsv and LEAFEQ_SITE.tsv"""
++    far (funclet rows come last, so their parents' lines are there), the OPTION_S.tsv lines assemble() will write, and the author's files (AUTHOR_FILES)"""
+     os.makedirs(d, exist_ok=True); w = lambda f, h, ls: open(os.path.join(d, f), 'w').write(h + ''.join('\t'.join(l) + '\n' for l in ls))
+     w('rows.txt', '', [(r,) for r in rows]); w('LEAFEQ.tsv', 'address\thead_leaf\tnew_leaf\tmap_old\tmap_new\n', leafeq)
+     w('OPTION_S.tsv', 'thin\tparent\n', [(r, p) for r, p in ((r, FR.address(FR.included(FR.row_text(r)))) for r in rows) if p] + FR.option_s(os.path.join(a.out, 'OPTION_S.tsv')))
+@@ -263,12 +266,23 @@ def funclet_kit(d, a, rows, leafeq):
+         if src: shutil.copy(src, d)
+         elif os.path.exists(os.path.join(d, f)): os.remove(os.path.join(d, f))
+     return d
++def tables(d, pairs):
++    """(HEAD's reloc_bindings.tsv, the same with pairs (name, address) of this build so far), written into d: the table after the kit as the gate reads the real one"""
++    h, n = os.path.join(d, 'bind_head.tsv'), os.path.join(d, 'bind_new.tsv'); t = head_bytes('rebuild/oracles/reloc_bindings.tsv') or b''; open(h, 'wb').write(t)
++    open(n, 'wb').write(t.rstrip(b'\n') + b'\n' + ''.join('%s\t%s\t-\n' % p for p in sorted(set(pairs))).encode()); return h, n
++def number_adds(num, ok, tabset, tch):
++    """the TABLE_CHANGES.tsv add lines for the symbols of NUMBER_SYMBOL.tsv (kit/number_symbol.py) that no table line and no change of this kit binds there yet,
++    anonymous-namespace hashes aside. num: {row: its lines}; ok: the proven rows; tabset: (symbol, address) at HEAD"""
++    have = {(NUM.N(x), t) for x, t in tabset} | {(NUM.N(c[1]), c[2]) for c in tch if c[0] == 'add'}; out = []
++    for o in sorted(set(num) & set(ok)):
++        for _, off, v, x in num[o]:
++            if (x, v) not in have: have.add((x, v)); out.append(('add', x, v, o, 'respell_batch: the address row %s held as a number at +0x%x' % (o, off)))
++    return out
+ def site_options(d, o, pairs):
+     """the --site options of a funclet row when LEAFEQ_SITE.tsv of the kit names it (kit/leafeq_site.py). pairs: (new name, address) of this build so far;
+     the table after the kit is HEAD's with these, as the gate reads the real one"""
+     if not any(x[0] == o for x in LS.read(d)[0]): return []
+-    h, n = os.path.join(d, 'bind_head.tsv'), os.path.join(d, 'bind_new.tsv'); t = head_bytes('rebuild/oracles/reloc_bindings.tsv') or b''; open(h, 'wb').write(t)
+-    open(n, 'wb').write(t.rstrip(b'\n') + b'\n' + ''.join('%s\t%s\t-\n' % p for p in sorted(set(pairs))).encode()); return ['--site', o, os.environ.get('FABLE_EXE', 'Fable.exe'), h, n]
++    return ['--site', o, os.environ.get('FABLE_EXE', 'Fable.exe'), *tables(d, pairs)]
+ def funclet_plan(o, head, new, units, proven, sself, hsy, mp, parent_text, leafeq=()):
+     """step 3 for an EH funclet row whose whole object differs: ((head leaf, new leaf), callee pairs, offset, '') for leafeq --eh, or (None, [], None, why).
+     units, proven: funclet_row.unit_rows and leafeq_rows; hsy: the symbols of the row's HEAD object; mp: (X, P, line) of its respelt names; leafeq: the
+@@ -394,6 +408,9 @@ def build(a):
+     rows = sorted(set(rows) | (eqd & set(ent)), key=lambda x: (x in fun_, x not in gth_home, x in hth, x)); a._hdrs = hdrs; hard = []   # --gthin: homes first; --hthin: homes after their copies; EH funclet rows last, after their parents
+     nol = leafless(rows, P_, self_lines(), ent)
+     if nol: sys.exit(NO_LEAF % (len(nol), ' '.join(nol)))
++    nd = next((x for x in (os.path.dirname(os.path.abspath(a.kit)), a.out) if os.path.exists(os.path.join(x, NUM.FILE))), ''); nlines, err = NUM.read(nd) if nd else ([], [])
++    num = {x[0]: [y for y in nlines if y[0] == x[0]] for x in nlines}; a._num = num
++    if err or set(num) - set(rows): sys.exit(err[0] if err else '%s names rows this build does not change: %s' % (NUM.FILE, ' '.join(sorted(set(num) - set(rows)))))
+     tab = [l.split('\t') for l in open('rebuild/oracles/reloc_bindings.tsv').read().splitlines()[1:]]
+     tgt_of = collections.defaultdict(set); wit = {}
+     for q in tab:
+@@ -701,7 +718,7 @@ def build(a):
+             elif not re.fullmatch(r'[0-9a-f]{8}', t or ''): ln = dict(owner=o, target='', X=old, P=new, self='n', maponly='y')
+             else: ln = dict(owner=o, target=t, X=old, P=new, self='n')
+             mp.append((old, new, ln)); seen.add((old, new))
+-        if not mp and o not in eqd: revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
++        if not mp and o not in eqd and o not in num: revert('no kit pair is respelt in the new object (X still present or P absent)'); continue
+         # 4. second-target refusal and one-target X
+         bad = ''
+         for x, p, ln in mp:
+@@ -722,7 +739,11 @@ def build(a):
+         # (B, 2026-12-22) with --tables, as land_check step 7c: a changed header renumbers the `$T` labels (EH tables) with the `$L` ones
+         open(mf, 'a').write(sh(['python3', os.path.join(KT, 'lmap.py'), '--tables', ho, no, mf]).stdout)
+         r = sh(['python3', os.path.join(CO, 'objeq_rename.py'), ho, no, mf]); proof = 'objeq'
+-        head_ = (head_bytes(sp) or b'').decode('utf-8', 'replace')
++        head_ = (head_bytes(sp) or b'').decode('utf-8', 'replace'); nopt = []
++        if o in num:
++            os.makedirs(O + '/num', exist_ok=True); nt = tables(O + '/num', [(p, t) for _, p, _, t, _ in renames if t] + [(p, ln['target']) for _, p, ln in mp if ln['target']] + [(x[3], x[2]) for x in nlines])[1]
++            nopt, why = NUM.options(nd, o, os.environ.get('FABLE_EXE', 'Fable.exe'), nt, 'eh' if FR.is_funclet(head_) else '')
++            if why or r.returncode == 0: revert(why or '%s names the row, but its object is HEAD\'s: the number is still there' % NUM.FILE); continue
+         if r.returncode != 0 and FR.is_funclet(head_):   # (B and A, 2026-12-22) never the plain leafeq: it does not read .text$x, where the funclet stands
+             why = 'objeq_rename fails: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]
+             fk = funclet_kit(O + '/funclet_kit', a, rows, leafeq); ptx = lambda s: (head_bytes('rebuild/src/compiled/' + s) or b'').decode('utf-8', 'replace')
+@@ -735,10 +756,12 @@ def build(a):
+             proof = 'leafeq --eh'
+         elif r.returncode != 0:
+             selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '')
++            if o in num: selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '', True)   # the unchanged self needs no pair
+             if selfm is not None:   # (N1_TOOLS5, N1_K6P; cap lifted 2026-12-18) any number of callee pairs: gate step 7d reads every LEAFEQ line
+                 lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % c for c in calls) + lm)
+-                r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o, ho, no, selfm[0], selfm[1], lf])
++                r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o] + nopt + [ho, no, selfm[0], selfm[1], lf])
+                 if r2.returncode == 0: proof = 'leafeq'
++                elif o in num: revert('leafeq --number-symbol fails: ' + '; '.join([l for l in (r2.stdout or r2.stderr).splitlines() if not l.startswith('LEAFEQ')][:3])[:400]); continue
+                 else: revert('objeq_rename and leafeq fail: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
+             else: revert('objeq_rename fails: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
+         # 5. pk_all --leaf (land_check step 5 for an owner): a NEQ pick-any copy the new object has and HEAD's lacks under the map is gained
+@@ -820,6 +843,8 @@ def build(a):
+     for ln in L:
+         if ln['X'] != '-' and ln['owner'] not in rows and ln['owner'] not in {l[0]['owner'] for l in left}: left.append((ln, 'not edited'))
+     left += decl_skip
++    lost = sorted(set(num) - set(ok))
++    if lost: write_left(a.out, left); sys.exit('%s names rows that did not prove: ' % NUM.FILE + '; '.join('%s: %s' % (o, next((w for ln, w in left if ln['owner'] == o), '?')[:300]) for o in lost))
+     assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left)
+ 
+ NO_LEAF = 'OWNERS.tsv: no self, no self_symbols line and no // Leaf: line for %d owner rows (add the // Leaf: line to each source): %s'
+@@ -870,7 +895,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
+     W('LEAFEQ.tsv', 'address\thead_leaf\tnew_leaf\tmap_old\tmap_new\n', [tuple(x) for x in leafeq])
+     # tools02d: the self line keeps the row's HEAD grade (an objeq-equal respell does not change it; S2_HDRA's MATCH rows), else RELOCATION_MATCH
+     hgrade = {q[0]: q[2] for q in (l.split('\t') for l in open('rebuild/oracles/self_symbols.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]) if len(q) > 2 and q[2] in ('MATCH', 'RELOCATION_MATCH')}
+-    W('SELF_SYMBOLS.tsv', '', [(o, p, hgrade.get(o, 'RELOCATION_MATCH'), p) for o, (x, p) in selfs.items()])
++    W('SELF_SYMBOLS.tsv', '', [(o, p, 'RELOCATION_MATCH' if o in getattr(a, '_num', {}) else hgrade.get(o, 'RELOCATION_MATCH'), p) for o, (x, p) in selfs.items()])
+     W('RENAMED.tsv', 'old_symbol\ttarget\n', [(x, o) for o, (x, p) in selfs.items()])
+     # table: per (X, T) respelt
+     done = collections.defaultdict(set)
+@@ -888,6 +913,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
+         if not re.fullmatch(r'[0-9a-f]{8}', t or ''): continue   # tools02b (S2_04-1): a map-only rename has no retail target, so no table line
+         if (p, t) not in tabset and not any(c[0] == 'add' and c[1] == p and c[2] == t for c in tch):
+             tch.append(('add', p, t, o, 'respell_batch %s: the PDB spelling, bound by %s' % (kid, o)))
++    tch += number_adds(getattr(a, '_num', {}), ok, tabset, tch)
+     tch, rok = residual_ok(tch, ent, files, P_, left, L, [(x, o) for o, (x, p) in selfs.items()])
+     tch = definer_check(tch, ok, out, B, tabset)   # (N4_TOOLS1) a delete also needs no definer / referencer left, not only no census binder
+     lost = handover_open(a._vac, ok, tabset, tch)
+@@ -957,7 +983,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
+     # the gate the kit lands under
+     if a.local_gate:
+         shutil.copy(os.path.join(KT, 'land_check.sh'), os.path.join(out, 'land_check.sh')); os.makedirs(os.path.join(out, 'tools'), exist_ok=True)
+-        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'leafeq_eh.py', 'leafeq_site.py', 'funclet_row.py', 'home_change.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
++        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'leafeq_eh.py', 'leafeq_site.py', 'number_symbol.py', 'funclet_row.py', 'home_change.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
+         shutil.copy(os.path.join(CO, 'objeq_rename.py'), os.path.join(out, 'tools', 'objeq_rename.py'))
+     else: shutil.copy(os.path.join(KT, 'land_check.stub.sh'), os.path.join(out, 'land_check.sh'))
+     # check the prediction with the tracker on the worktree, the kit's tables applied (then restored)
+@@ -1094,13 +1120,14 @@ def definer_check(tch, ok, out, B=None, tabset=()):
+     print('definer_check: %d deletes, %d kept because a landed row outside the kit still defines or references the spelling' % (len(dels), len(kept)))
+     return new
+ 
+-def leafeq_plan(mp, hs):
++def leafeq_plan(mp, hs, alone=False):
+     """(self pair, callee pairs) for the leafeq proof of one row, or (None, calls) when it does not apply. mp: (X, P, line) of the row's
+     respelt names; hs: the row's census self at HEAD. A self respell: exactly one self pair. A binder whose class model changes (N1_IDB;
+     PLAN4 tools, P4B_STL2 / P4B_R7FIX2): the unchanged self's COMDAT under its call pairs. Callee pairs are not capped (coordinator ruling
+-    2026-12-18 lifting N1_TOOLS5's two-pair cap: gate step 7d proves every LEAFEQ line, one per pair)."""
++    2026-12-18 lifting N1_TOOLS5's two-pair cap: gate step 7d proves every LEAFEQ line, one per pair). alone: a row of NUMBER_SYMBOL.tsv, whose
++    unchanged self is compared without any pair too."""
+     selfm = [(x, p) for x, p, ln in mp if ln.get('self') == 'y']; calls = [(x, p) for x, p, ln in mp if ln.get('self') != 'y']
+-    if not selfm and calls and hs and hs not in {x for x, _ in calls}: selfm = [(hs, hs)]
++    if not selfm and (calls or alone) and hs and hs not in {x for x, _ in calls}: selfm = [(hs, hs)]
+     return (selfm[0] if len(selfm) == 1 else None), calls
+ 
+ def read_pkd(p):
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/number_symbol.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/number_symbol.py
+new file mode 100644
+index 0000000000..eb165ad155
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/number_symbol.py
+@@ -0,0 +1,126 @@
++#!/usr/bin/env python3
++"""number_symbol.py : the kit file NUMBER_SYMBOL.tsv (address, offset, number, symbol), for a row whose code holds a retail address typed in as a number.
++The row's new source names the variable instead, so its own function changes in one place: four bytes become zero and gain a relocation. leafeq.py
++--number-symbol accepts exactly that. One line per place: offset is hex, from the start of the row's function; number is the address, 8 hex digits.
++A line is accepted (accept) only when
++  1. HEAD's object holds the number at that place, and no relocation of HEAD touches the four bytes;
++  2. Fable.exe holds the number at the row's address plus offset;
++  3. the new object has one relocation there, DIR32, to exactly the symbol; no other one touches the four bytes, and the field holds no addend;
++  4. the symbol has one address in reloc_bindings.tsv after the kit, and it is the number;
++  5. the symbol is an undefined external of the new object, or a constant the object defines itself: then its section is initialised, read-only and no
++     code, nothing in the constant is relocated, Fable.exe keeps it in a read-only section, and all its bytes are equal there (first 0x00C1C220).
++An accepted place is taken out of the comparison (HEAD's field is read as zero with that relocation); everything else is compared by leafeq as always.
++Never with leafeq --eh: an EH funclet row takes no line. Anonymous-namespace hashes are not compared (objeq_rename.N).
++The builder (naming_batch/respell_batch.py) and the gate (land_check step 7d) use the same functions. Commands:
++  options KIT ROW FABLE_EXE BINDINGS [EH options]   the leafeq options of the row, nothing when the file does not name it; exit 1 with the reason
++  grade HEAD_GRADE NEW_GRADE LEAFEQ_LOG             a row with an accepted place goes from MATCH or RELOCATION_MATCH to RELOCATION_MATCH, nothing else
++  used KIT GATE_LOG_FOLDER                          every line of the file was used by a row of the kit whose comparison passed
++No bytes printed."""
++import os, re, struct, sys
++sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
++from objeq_rename import N
++from leafeq_site import bindings, retail
++FILE, HEAD, DIR32 = 'NUMBER_SYMBOL.tsv', ['address', 'offset', 'number', 'symbol'], 6
++def read(kit):
++    """([(address, offset, number, symbol)], errors) of the kit's file; no file is no line"""
++    p = os.path.join(kit, FILE)
++    if not os.path.exists(p): return [], []
++    L = open(p, encoding='utf-8').read().splitlines(); out, bad = [], []
++    if not L or L[0].split('\t') != HEAD: bad.append('%s: the header is not %s' % (FILE, ', '.join(HEAD)))
++    for l in L[1:]:
++        q = [x.strip() for x in l.split('\t')]
++        if len(q) != 4 or not re.fullmatch('[0-9a-f]{8}', q[0]) or not re.fullmatch('(0x)?[0-9a-f]+', q[1]) or not re.fullmatch('[0-9a-f]{8}', q[2]) or not q[3] or ' ' in q[3]:
++            bad.append('%s: not a line of address, offset, number, symbol: %s' % (FILE, l[:160])); continue
++        x = (q[0], int(q[1], 16), q[2], N(q[3]))
++        if any(y[0] == x[0] and abs(y[1] - x[1]) < 4 for y in out): bad.append('%s: two lines for one place: %s +0x%x' % (FILE, x[0], x[1]))
++        out.append(x)
++    return out, bad
++def options(kit, row, exe, table, eh=''):
++    """(the leafeq options of the row, reason): [] when the file does not name it"""
++    L, bad = read(kit)
++    if bad: return [], bad[0]
++    if not any(x[0] == row for x in L): return [], ''
++    if eh: return [], '%s names %s, an EH funclet row: a funclet has no such line' % (FILE, row)
++    return ['--number-symbol', kit, row, exe, table], ''
++def writable(exe, va):
++    """True when the image section that holds va can be written"""
++    d = open(exe, 'rb').read(); pe = struct.unpack_from('<I', d, 0x3c)[0]; k, op = struct.unpack_from('<H', d, pe + 6)[0], struct.unpack_from('<H', d, pe + 20)[0]; r = va - struct.unpack_from('<I', d, pe + 52)[0]
++    for i in range(k):
++        vs, v, rs, _ = struct.unpack_from('<IIII', d, pe + 24 + op + 40 * i + 8)
++        if v <= r < v + max(vs, rs): return bool(struct.unpack_from('<I', d, pe + 24 + op + 40 * i + 36)[0] & 0x80000000)
++    return True
++def constant(secs, syms, y, exe, va):
++    """(what to print, reason) for a symbol y that the new object defines itself: only a constant with Fable.exe's bytes"""
++    s = secs[y['sec'] - 1]; a = y['value']
++    if s['ch'] & 0x80000000: return '', 'the new object defines it in a section that can be written: a variable of its own, not retail\'s'
++    if s['ch'] & 0x20000020 or not s['ch'] & 0x40: return '', 'the new object defines it, and not as initialised data'
++    e = min([z['value'] for z in syms.values() if z['sec'] == y['sec'] and z['value'] > a] + [s['size']])
++    if any(a - 4 < o < e for o, _, _ in s['rel']): return '', 'the new object defines it with a relocation inside: no plain constant'
++    x = retail(exe, va, e - a) if e > a else None
++    if not x or len(s['raw']) < e: return '', 'the new object defines it with %d bytes, which cannot be read in Fable.exe' % (e - a)
++    if writable(exe, va): return '', 'the new object defines it as a constant; Fable.exe has it in a section that can be written'
++    k = next((i for i in range(e - a) if s['raw'][a + i] != x[i]), None)
++    if k is not None: return '', 'the constant the new object defines differs from Fable.exe at byte %d of %d' % (k, e - a)
++    return ', a constant of the object: %d bytes, equal in Fable.exe' % (e - a), ''
++def start(secs, syms, leaf):
++    """(section number, place) of the leaf"""
++    d = [y for y in syms.values() if N(y['name']) == leaf and y['sec'] > 0]; assert len(d) == 1, (leaf, len(d)); return d[0]['sec'], d[0]['value']
++def accept(kit, row, exe, table, h, n, hl, nl):
++    """({(HEAD offset, new offset): symbol}, lines to print, errors) for the row. h, n: objeq_rename.coff of HEAD's and the new object; hl, nl: the leaves"""
++    L, bad = read(kit); L = [x for x in L if x[0] == row]; ok, out = {}, []
++    if not L: return ok, out, bad
++    b = bindings(table); hk, ha = start(*h, hl); nk, na = start(*n, nl)
++    def end(o, k, a): return min([y['value'] for y in o[1].values() if y['sec'] == k and y['value'] > a and y['cls'] in (2, 3) and y['name'][:1] not in '.$'] + [o[0][k - 1]['size']])
++    def near(o, k, p): return [(q, t, o[1][i]) for q, i, t in o[0][k - 1]['rel'] if abs(q - p) < 4]
++    he, ne = end(h, hk, ha), end(n, nk, na)
++    for _, off, num, sym in L:
++        w = []; v = int(num, 16); hp, np = ha + off, na + off
++        if hp + 4 > he or np + 4 > ne: bad.append('%s: %s +0x%x: outside the row\'s function' % (FILE, row, off)); continue
++        if h[0][hk - 1]['raw'][hp:hp + 4] != struct.pack('<I', v): w.append('HEAD\'s object does not hold 0x%s there' % num)
++        if near(h, hk, hp): w.append('HEAD has a relocation on the four bytes')
++        x = retail(exe, int(row, 16) + off, 4)
++        if x is None: w.append('Fable.exe holds no bytes at 0x%08x' % (int(row, 16) + off))
++        elif x != struct.pack('<I', v): w.append('Fable.exe does not hold 0x%s there' % num)
++        r = near(n, nk, np); note = ''
++        if len(r) != 1 or r[0][0] != np: w.append('the new object has not one relocation there: %s' % (', '.join('+0x%x' % (q - na) for q, _, _ in r) or 'none'))
++        elif r[0][1] != DIR32: w.append('the relocation of the new object is of type %d, not DIR32' % r[0][1])
++        elif N(r[0][2]['name']) != sym: w.append('the new object names %s there, not %s' % (N(r[0][2]['name']), sym))
++        else:
++            y = r[0][2]
++            if y['sec'] > 0: note, why = constant(*n, y, exe, v)
++            else: why = '' if (y['sec'], y['value'], y['cls']) == (0, 0, 2) else 'the symbol is no undefined external of the new object (an absolute, common or weak one)'
++            if why: w.append('%s: %s' % (sym, why))
++        if n[0][nk - 1]['raw'][np:np + 4] != bytes(4): w.append('the field of the new object holds an addend')
++        t = sorted(b.get(sym, ()))
++        if t != [num]: w.append('%s stands for %s after the kit, not for 0x%s alone' % (sym, ' '.join(t) or 'no address', num))
++        if w: bad += ['%s: %s +0x%x: %s' % (FILE, row, off, z) for z in w]
++        else: ok[hp, np] = sym; out.append('LEAFEQ_NUMBER_SYMBOL %s +0x%x: 0x%s -> %s%s' % (row, off, num, sym, note))
++    out.append('LEAFEQ_NUMBER_SYMBOL lines used: %d of %d' % (len(ok), len(L))); return ok, out, bad
++def apply(ok, raw, rels):
++    """HEAD's section with the accepted places as the new object has them: (bytes, relocation lists)"""
++    raw = bytearray(raw); rels = [list(r) for r in rels]
++    for (p, _), sym in sorted(ok.items()):
++        raw[p:p + 4] = bytes(4)
++        for r in rels: r.insert(next((i for i, x in enumerate(r) if x[0] > p), len(r)), (p, DIR32, sym))
++    return bytes(raw), rels
++def grade_ok(head, new, accepted):
++    """a typed-in number that becomes a symbol is the one reason for a row to go from MATCH to RELOCATION_MATCH"""
++    if not accepted: return head == new
++    return head in ('MATCH', 'RELOCATION_MATCH') and new == 'RELOCATION_MATCH'
++def accepted(text): return any(re.match(r'LEAFEQ_NUMBER_SYMBOL [0-9a-f]{8} \+0x', l) for l in text.splitlines())
++def used(kit, logs):
++    L, bad = read(kit); k = 0; rd = lambda *p: open(os.path.join(*p), encoding='utf-8', errors='replace').read() if os.path.exists(os.path.join(*p)) else ''; rows = set(rd(kit, 'rows.txt').split())
++    for row, off, num, sym in L:
++        t = rd(logs, 'LEAFEQ_%s.txt' % row).splitlines(); p = 'LEAFEQ_NUMBER_SYMBOL %s +0x%x: 0x%s -> %s' % (row, off, num, sym)
++        if row not in rows: bad.append('%s: %s is no row of the kit (rows.txt)' % (FILE, row))
++        elif sum(l == p or l.startswith(p + ', a constant of the object: ') for l in t) != 1 or not t[-1].startswith('LEAFEQ PASS ('): bad.append('%s: %s +0x%x: the line was not used' % (FILE, row, off))
++        else: k += 1
++    for x in bad: print(x)
++    print('%s: %d of %d lines used' % (FILE, k, len(L))); return 1 if bad else 0
++def main(a):
++    if a[:1] == ['options'] and len(a) in (5, 6):
++        o, why = options(*a[1:]); print(why or ' '.join(o)); return 1 if why else 0
++    if a[:1] == ['grade'] and len(a) == 4: return 0 if grade_ok(a[1], a[2], accepted(open(a[3], encoding='utf-8', errors='replace').read())) else 1
++    if a[:1] == ['used'] and len(a) == 3: return used(a[1], a[2])
++    print(__doc__, file=sys.stderr); return 2
++if __name__ == '__main__': sys.exit(main(sys.argv[1:]))
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_number_symbol.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_number_symbol.py
+new file mode 100644
+index 0000000000..aa3fe0ec62
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_number_symbol.py
+@@ -0,0 +1,149 @@
++#!/usr/bin/env python3
++"""test_number_symbol.py: NUMBER_SYMBOL.tsv (kit/number_symbol.py), a retail address typed in as a number that becomes a named symbol.
++  A  leafeq.py --number-symbol on small COFF objects and a small image written here: one passing pair, then one change per condition, each with its reason
++  C  a constant the new object defines itself (first 0x00C1C220)
++  G  the commands land_check step 7d calls (options, grade, used), and that it calls them
++  B  the builder: leafeq_plan without a pair, the table lines it adds, the same function and options as the gate
++No compiler. Run: python3 test_number_symbol.py [-v]"""
++import contextlib, io, os, re, struct, subprocess, sys, tempfile, unittest
++HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
++from test_leafeq_eh import TMP, KT, TEXT, coff, mapfile   # noqa: E402
++import number_symbol as NS    # noqa: E402
++import respell_batch as RB    # noqa: E402
++ROW, NUM, OTHER, LEAF, F = '00401010', '00403010', '00403020', '?Get@CThing@@SIABVCStr@@XZ', '?f@@YAXXZ'
++SYM, NAME = '?NAME@?A0x11112222@@3VCStr@@A', '?NAME@?A0x@@3VCStr@@A'   # the hash differs between kit, builder and gate
++CONST, CNUM = '?Table@@3QBMB', '00402008'; BLOCK = struct.pack('<3f', -10000.0, 1.0, 2.0)
++V = lambda x: struct.pack('<I', int(x, 16))
++def fn(num): return b'\xb8' + num + b'\xe8\0\0\0\0\xc3'
++def exe(num=NUM, row=ROW, block=BLOCK, rdata=0x40000040, name='x.exe', code=None):
++    """an image at 0x400000: .text at 0x1000, .rdata at 0x2000 (the constant), .data at 0x3000"""
++    d = bytearray(0x1000); d[0:2] = b'MZ'; struct.pack_into('<I', d, 0x3c, 0x80); struct.pack_into('<4sHH', d, 0x80, b'PE\0\0', 0x14c, 3); struct.pack_into('<H', d, 0x94, 0xe0); struct.pack_into('<I', d, 0x80 + 52, 0x400000)
++    for i, (n, va, ch) in enumerate(((b'.text', 0x1000, 0x60000020), (b'.rdata', 0x2000, rdata), (b'.data', 0x3000, 0xc0000040))):
++        struct.pack_into('<8sIIII', d, 0x80 + 24 + 0xe0 + 40 * i, n, 0x200, va, 0x200, 0x400 + 0x200 * i); struct.pack_into('<I', d, 0x80 + 24 + 0xe0 + 40 * i + 36, ch)
++    c = code or fn(V(num)); o = 0x400 + int(row, 16) - 0x401000; d[o:o + len(c)] = c; o = 0x600 + int(CNUM, 16) - 0x402000; d[o:o + len(block)] = block
++    p = os.path.join(TMP, name); open(p, 'wb').write(d); return p
++def head(num=NUM, pre=b'', rel=()):
++    """(sections, symbols): the row's function, with pre bytes of another function before it"""
++    k = len(pre); s = [dict(name='.text', ch=TEXT, raw=pre + fn(V(num)), rel=sorted([(k + 6, F, 20)] + list(rel)), sel=1)]
++    return s, ([('?before@@YAXXZ', 1, 0, 2, 0x20)] if pre else []) + [(LEAF, 1, k, 2, 0x20), (F, 0, 0, 2, 0x20), (SYM, 0, 0, 2, 0), ('?Other@@3HA', 0, 0, 2, 0)]
++def new(sym=SYM, pre=b'', typ=6, at=1, field=bytes(4)):
++    s, y = head(pre=pre); k = len(pre); s[0]['raw'] = pre + fn(field)
++    if sym: s[0]['rel'] = sorted(s[0]['rel'] + [(k + at, sym, typ)])
++    return s, y
++def kit(*lines, h='\t'.join(NS.HEAD), rows=(ROW,)):
++    d = tempfile.mkdtemp(dir=TMP); open(d + '/NUMBER_SYMBOL.tsv', 'w').write('\n'.join([h] + ['\t'.join(l) for l in lines]) + '\n'); open(d + '/rows.txt', 'w').write('\n'.join(rows) + '\n'); return d
++LINE = (ROW, '1', NUM, '?NAME@?A0x99998888@@3VCStr@@A'); BIND = (('?NAME@?A0x55556666@@3VCStr@@A', NUM), ('?Other@@3HA', OTHER)); LOG = 'LEAFEQ_NUMBER_SYMBOL %s +0x1: 0x%s -> %s' % (ROW, NUM, NAME)
++def table(b):
++    p = os.path.join(TMP, 'bind'); open(p, 'w').write('symbol\ttarget\taddress\n' + ''.join('%s\t%s\t-\n' % x for x in b)); return p
++class Case(unittest.TestCase):
++    def go(self, d=None, h=None, n=None, x=None, b=BIND, opts=(), leaf=LEAF, m=()):
++        a, c = coff('nh.obj', *(h or head())), coff('nn.obj', *(n or new()))
++        r = subprocess.run([sys.executable, os.path.join(KT, 'leafeq.py')] + list(opts) + ['--number-symbol', d or kit(LINE), ROW, x or exe(), table(b), a, c, LEAF, leaf, mapfile('nm', m)], capture_output=True, text=True); return r.returncode, r.stdout + r.stderr
++    def passes(self, r, *log): self.assertEqual(r[0], 0, r[1]); [self.assertIn(l + '\n', r[1]) for l in log or (LOG, 'LEAFEQ_NUMBER_SYMBOL lines used: 1 of 1')]; self.assertTrue(r[1].splitlines()[-1].startswith('LEAFEQ PASS ('))
++    def refused(self, r, why): self.assertEqual(r[0], 1, r[1]); self.assertIn(why, r[1]); self.assertIn('LEAFEQ_NUMBER_SYMBOL lines used: 0 of 1', r[1]); self.assertTrue(r[1].splitlines()[-1].startswith('LEAFEQ FAIL'), r[1]); self.assertNotIn(LOG, r[1])
++class Accept(Case):
++    def test_accepted(self): self.passes(self.go()); self.passes(self.go(opts=('--retail-addr', ROW))); self.passes(self.go(d=kit(LINE[:1] + ('0x1',) + LINE[2:])))
++    def test_needed(self):   # without the option, and with a file that names another row
++        a, c = coff('nh.obj', *head()), coff('nn.obj', *new()); r = subprocess.run([sys.executable, os.path.join(KT, 'leafeq.py'), a, c, LEAF, LEAF], capture_output=True, text=True); self.assertEqual(r.returncode, 1); self.assertIn('bytes differ', r.stdout)
++        r = self.go(kit(('00401020',) + LINE[1:])); self.assertEqual(r[0], 1); self.assertIn('bytes differ', r[1]); self.assertNotIn('LEAFEQ_NUMBER_SYMBOL', r[1])
++    def test_with_a_renamed_self_and_callee(self):
++        n = new(); n[0][0]['rel'][1] = (6, '?g@@YAXXZ', 20); n[1][0] = ('?New@CThing@@SIABVCStr@@XZ',) + n[1][0][1:]; n[1].append(('?g@@YAXXZ', 0, 0, 2, 0x20))
++        self.passes(self.go(n=n, leaf='?New@CThing@@SIABVCStr@@XZ', m=((F, '?g@@YAXXZ'),))); r = self.go(n=n, leaf='?New@CThing@@SIABVCStr@@XZ'); self.assertEqual(r[0], 1); self.assertIn('relocations differ', r[1])
++    def test_a_function_that_is_not_first_in_its_section(self):
++        p = b'\x33\xc0\xc3'; self.passes(self.go(h=head(pre=p), n=new(pre=p)))
++        for off in ('9', '8', '20'): self.refused(self.go(d=kit(LINE[:1] + (off,) + LINE[2:])), '+0x%s: outside the row\'s function' % off)
++        h, n = head(pre=p), new(pre=p)   # a number in the function behind the row's own
++        for o in (h, n): o[1][1], o[1][0] = (LEAF, 1, 0, 2, 0x20), ('?after@@YAXXZ', 1, 3, 2, 0x20)
++        self.refused(self.go(d=kit(LINE[:1] + ('4',) + LINE[2:]), h=h, n=n), '+0x4: outside the row\'s function')
++    def test_1_the_number_at_head(self):
++        h = head(OTHER); self.refused(self.go(h=h), 'HEAD\'s object does not hold 0x%s there' % NUM); self.refused(self.go(d=kit(LINE[:1] + ('2',) + LINE[2:])), 'HEAD\'s object does not hold')
++    def test_1_a_relocation_at_head(self):
++        for o in (1, 2, 4): self.refused(self.go(h=head(rel=[(o, '?Other@@3HA', 6)])), 'HEAD has a relocation on the four bytes')
++        h = head(rel=[(1, '?Other@@3HA', 6)]); h[0][0]['raw'] = b'\0' + h[0][0]['raw'][1:]; self.refused(self.go(h=h), 'HEAD has a relocation on the four bytes')
++    def test_2_the_number_in_the_exe(self):
++        self.refused(self.go(x=exe(OTHER, name='y.exe')), 'Fable.exe does not hold 0x%s there' % NUM); self.refused(self.go(x=exe(row='00401011', name='y.exe')), 'Fable.exe does not hold'); self.refused(self.go(x=os.path.join(TMP, 'none.exe')), 'Fable.exe holds no bytes at 0x00401011')
++        e = os.path.join(TMP, 'empty.exe'); open(e, 'wb').close(); self.refused(self.go(x=e), 'Fable.exe holds no bytes')
++    def test_3_no_relocation_in_the_new_object(self): self.refused(self.go(n=head()), 'the new object has not one relocation there: none'); self.refused(self.go(n=new(sym='')), 'the new object has not one relocation there: none')
++    def test_3_at_another_place(self): self.refused(self.go(n=new(at=2)), 'not one relocation there: +0x2'); n = new(); n[0][0]['rel'].insert(1, (3, '?Other@@3HA', 6)); self.refused(self.go(n=n), 'not one relocation there: +0x1, +0x3')
++    def test_3_not_dir32(self):
++        for t in (7, 20): self.refused(self.go(n=new(typ=t)), 'of type %d, not DIR32' % t)
++    def test_3_another_symbol(self):
++        self.refused(self.go(n=new(sym='?Other@@3HA')), 'the new object names ?Other@@3HA there, not ' + NAME)
++        s = '?NAME@@3VCStr@@A'; n = new(sym=s); n[1].append((s, 0, 0, 2, 0)); self.refused(self.go(n=n, b=BIND + ((s, NUM),)), 'names %s there, not %s' % (s, NAME))   # not the anonymous namespace
++    def test_3_an_addend(self): self.refused(self.go(n=new(field=b'\x04\0\0\0')), 'the field of the new object holds an addend'); self.refused(self.go(n=new(field=V(NUM))), 'the field of the new object holds an addend')
++    def test_4_the_binding(self):
++        self.refused(self.go(b=BIND[1:]), '%s stands for no address after the kit' % NAME); self.refused(self.go(b=((SYM, OTHER),)), 'stands for %s after the kit, not for 0x%s alone' % (OTHER, NUM))
++        self.refused(self.go(b=BIND + (('?NAME@?A0x77778888@@3VCStr@@A', OTHER),)), 'stands for %s %s after the kit' % (NUM, OTHER))   # one name of two files
++    def test_5_the_symbol_is_undefined(self):
++        for y in ((SYM, -1, int(NUM, 16), 2, 0), (SYM, 0, 4, 2, 0), (SYM, 0, 0, 105, 0)): n = new(); n[1][2] = y; self.refused(self.go(n=n), 'no undefined external')
++        for name, ch in (('.bss', 0xc0301080), ('.data', 0xc0301040)): n = new(); n[0].append(dict(name=name, ch=ch, raw=bytes(4), rel=[], sel=0)); n[1][2] = (SYM, 2, 0, 3, 0); self.refused(self.go(n=n), 'in a section that can be written')
++        n = new(sym=F); self.refused(self.go(d=kit(LINE[:3] + (F,)), n=(n[0], [(F, 1, 0, 2, 0x20) if q[0] == F else q for q in n[1]]), b=((F, NUM),)), 'not as initialised data')
++    def test_everything_else_has_to_be_equal(self):
++        def by(k): n = new(); n[0][0]['raw'] = n[0][0]['raw'][:k] + b'\x77' + n[0][0]['raw'][k + 1:]; return n
++        for k in (0, 5, 7, 10): r = self.go(n=by(k)); self.assertEqual(r[0], 1, r[1]); self.assertIn('bytes differ', r[1]); self.assertIn(LOG, r[1])
++        for f in (lambda q: q.__setitem__(1, (6, '?Other@@3HA', 20)), lambda q: q.__setitem__(1, (6, F, 6)), lambda q: q.pop()): n = new(); f(n[0][0]['rel']); r = self.go(n=n); self.assertEqual(r[0], 1, r[1]); self.assertIn('relocations differ', r[1])
++        n = new(); n[0][0]['ch'] = 0x60101024; r = self.go(n=n); self.assertEqual(r[0], 1); self.assertIn('characteristics', r[1])
++    TWO = b'\xb8' + V(NUM) + b'\xb9' + V(OTHER) + b'\xc3'
++    def two(self):
++        h, n = head(), new(); h[0][0].update(raw=self.TWO, rel=[]); n[0][0].update(raw=b'\xb8\0\0\0\0\xb9\0\0\0\0\xc3', rel=[(1, SYM, 6), (6, '?Other@@3HA', 6)]); return dict(h=h, n=n, x=exe(name='z.exe', code=self.TWO))
++    def test_two_places(self):
++        self.passes(self.go(kit(LINE, (ROW, '6', OTHER, '?Other@@3HA')), **self.two()), LOG, 'LEAFEQ_NUMBER_SYMBOL %s +0x6: 0x%s -> ?Other@@3HA' % (ROW, OTHER), 'LEAFEQ_NUMBER_SYMBOL lines used: 2 of 2')
++        r = self.go(kit(LINE), **self.two()); self.assertEqual(r[0], 1); self.assertIn('lines used: 1 of 1', r[1]); self.assertIn('bytes differ', r[1]); self.assertIn('relocations differ', r[1])   # a place without a line
++        r = self.go(kit(LINE, (ROW, '6', NUM, NAME)), **self.two()); self.assertEqual(r[0], 1); self.assertIn('lines used: 1 of 2', r[1])
++    def test_malformed(self):
++        for d in (kit(LINE, h='address\toffset'), kit(LINE, LINE), kit(LINE, LINE[:1] + ('3',) + LINE[2:]), kit(LINE, LINE[:3]), kit(LINE, LINE[:3] + ('',)), kit(LINE, LINE[:1] + ('-1',) + LINE[2:]), kit(LINE, LINE[:2] + ('0x403010',) + LINE[3:]), kit((ROW.replace('0', 'A'),) + LINE[1:], LINE)):
++            self.assertEqual(self.go(d)[0], 1); self.assertNotEqual(NS.options(d, ROW, 'x', 'b')[1], ''); self.assertTrue(NS.read(d)[1])
++    def test_never_with_eh(self):
++        for o in (['--eh', '--funclet', '0x0'], ['--number-symbol', 'k', ROW, 'x', 'b', '--eh', '--funclet', '0x0'], ['--eh', '--funclet', '0x0', '--number-symbol', 'k', ROW, 'x', 'b']):
++            r = subprocess.run([sys.executable, os.path.join(KT, 'leafeq.py')] + o + (['--number-symbol', 'k', ROW, 'x', 'b'] if 'k' not in o else []) + ['a', 'b', LEAF, LEAF], capture_output=True, text=True); self.assertEqual(r.returncode, 2, r.stderr)
++class Constant(Case):
++    def obj(self, raw=BLOCK, ch=0x40301040, rel=(), pre=b'', more=()):
++        s, y = new(sym=CONST); s.append(dict(name='.rdata', ch=ch, raw=pre + raw, rel=list(rel), sel=0)); return s, y + [(CONST, 2, len(pre), 3, 0)] + list(more)
++    def c(self, x=None, **k): return self.go(kit((ROW, '1', CNUM, CONST)), h=head(CNUM), n=self.obj(**k), x=x or exe(CNUM, name='c.exe'), b=((CONST, CNUM),))
++    def test_accepted(self):
++        w = 'LEAFEQ_NUMBER_SYMBOL %s +0x1: 0x%s -> %s, a constant of the object: %%d bytes, equal in Fable.exe' % (ROW, CNUM, CONST); self.passes(self.c(), w % 12)
++        self.passes(self.c(pre=b'\x01\x02\x03\x04'), w % 12); self.passes(self.c(raw=BLOCK + b'abcd', more=[('?next@@3HB', 2, 12, 3, 0)]), w % 12)   # its own bytes only
++    def test_another_byte(self):
++        for i in (0, 5, 11): self.refused(self.c(raw=BLOCK[:i] + b'\x99' + BLOCK[i + 1:]), 'differs from Fable.exe at byte %d of 12' % i)
++        self.refused(self.c(raw=BLOCK + b'\x01\0\0\0'), 'differs from Fable.exe at byte 12 of 16'); self.refused(self.c(raw=b''), 'with 0 bytes'); self.refused(self.c(raw=BLOCK + bytes(0x400)), 'cannot be read in Fable.exe')
++    def test_the_section(self):
++        self.refused(self.c(ch=0xc0301040), 'can be written: a variable of its own'); self.refused(self.c(ch=0x60501020), 'not as initialised data'); self.refused(self.c(ch=0x40301080), 'not as initialised data')
++        self.refused(self.c(x=exe(CNUM, rdata=0xc0000040, name='w.exe')), 'Fable.exe has it in a section that can be written')
++    def test_a_relocation_in_it(self): self.refused(self.c(rel=[(4, '?Other@@3HA', 6)]), 'with a relocation inside')
++class Gate(unittest.TestCase):
++    def main(self, *a):
++        b = io.StringIO()
++        with contextlib.redirect_stdout(b), contextlib.redirect_stderr(io.StringIO()): return NS.main(list(a)), b.getvalue().strip()
++    def test_options(self):
++        d = kit(LINE); self.assertEqual(self.main('options', d, ROW, 'x', 'b', ''), (0, '--number-symbol %s %s x b' % (d, ROW))); self.assertEqual(self.main('options', d, '00401020', 'x', 'b', ''), (0, '')); self.assertEqual(self.main('options', d, '00401020', 'x', 'b', '--eh'), (0, ''))
++        self.assertEqual(self.main('options', TMP, ROW, 'x', 'b')[0], 0); r = self.main('options', d, ROW, 'x', 'b', '--eh --funclet 0x8'); self.assertEqual(r[0], 1); self.assertIn('an EH funclet row', r[1]); self.assertEqual(self.main('options', kit(LINE[:2]), '00401020', 'x', 'b')[0], 1)
++        for a in ((), ('options', d), ('grade', 'MATCH', 'MATCH'), ('used', d), ('x', d, ROW, 'x')): self.assertEqual(self.main(*a)[0], 2)
++    def test_grade(self):
++        p = os.path.join(TMP, 'log'); g = lambda h, n, t: (open(p, 'w').write(t), self.main('grade', h, n, p)[0])[1]; yes = LOG + '\nLEAFEQ PASS (x)\n'; no = 'LEAFEQ_NUMBER_SYMBOL lines used: 0 of 1\nLEAFEQ PASS (x)\n'
++        for h, n, t, w in (('MATCH', 'RELOCATION_MATCH', yes, 0), ('RELOCATION_MATCH', 'RELOCATION_MATCH', yes, 0), ('MATCH', 'MATCH', yes, 1), ('RELOCATION_MATCH', 'MATCH', yes, 1), ('none', 'RELOCATION_MATCH', yes, 1), ('DIFFER(3v4)', 'RELOCATION_MATCH', yes, 1), ('MATCH', 'none', yes, 1),
++                           ('MATCH', 'RELOCATION_MATCH', no, 1), ('MATCH', 'MATCH', no, 0), ('MATCH', 'RELOCATION_MATCH', '', 1)): self.assertEqual(g(h, n, t), w, (h, n, t))
++    def used(self, d, log=LOG, last='LEAFEQ PASS (11 bytes)'):
++        l = tempfile.mkdtemp(dir=TMP)
++        if log is not None: open(l + '/LEAFEQ_%s.txt' % ROW, 'w').write(log + '\n' + last + '\n')
++        return self.main('used', d, l)
++    def test_every_line_used(self):
++        self.assertEqual(self.used(kit(LINE)), (0, 'NUMBER_SYMBOL.tsv: 1 of 1 lines used')); self.assertEqual(self.used(kit(LINE), LOG + ', a constant of the object: 84 bytes, equal in Fable.exe')[0], 0)
++        for r in (self.used(kit(LINE), None), self.used(kit(LINE), last='LEAFEQ FAIL (x)'), self.used(kit(LINE), LOG + 'x'), self.used(kit(LINE), LOG.replace(NUM, OTHER))): self.assertEqual(r[0], 1); self.assertIn('the line was not used', r[1]); self.assertIn('0 of 1 lines used', r[1])
++        r = self.used(kit(LINE, (ROW, '6', OTHER, '?Other@@3HA'))); self.assertEqual(r[0], 1); self.assertIn('+0x6: the line was not used', r[1]); r = self.used(kit(LINE, rows=('00401020',))); self.assertEqual(r[0], 1); self.assertIn('is no row of the kit', r[1])
++    def test_land_check(self):
++        t = open(os.path.join(KT, 'land_check.sh'), encoding='utf-8').read(); g = t[t.index('\nstep 7d\n'):t.index('\nstep 7b\n')]; self.assertIn(' number_symbol.py ', t[:t.index('\nstep 0\n')]); i = g.index
++        self.assertLess(i('$KT/funclet_row.py'), i('$KT/number_symbol.py options $NR $a $L/own_leq/exe rebuild/oracles/reloc_bindings.tsv "$EH"')); self.assertLess(i('LEQ="$LEQ $NS"'), i('$KT/leafeq.py $LEQ ')); self.assertLess(i('$KT/leafeq.py $LEQ '), i('$KT/number_symbol.py grade '))
++        self.assertIn('|| stop "leafeq $a: $NS"', g); self.assertEqual(re.findall(r'[^\n;]*\$FABLE_EXE[^\n;]*', g), [' ln -sfn "$FABLE_EXE" $L/own_leq/exe']); self.assertRegex(g, r'number_symbol\.py grade "\$\{hg:-none\}" "\$\{ng:-none\}" \$L/LEAFEQ_\$a\.txt \|\| stop '); e = g[i('done < $L/own_leq/plan.tsv'):]; self.assertIn('$KT/number_symbol.py used $NR $L', e); self.assertIn('stop "NUMBER_SYMBOL.tsv"', e)
++        self.assertTrue(re.search(r"^if \[ -f \$NR/NUMBER_SYMBOL\.tsv \]; then python3 \$KT/number_symbol\.py used", e, re.M))   # also when the kit has no LEAFEQ.tsv line at all
++class Builder(unittest.TestCase):
++    def test_plan(self):
++        S = '?s@@YAXXZ'; self.assertEqual(RB.leafeq_plan([], S), (None, [])); self.assertEqual(RB.leafeq_plan([], S, True), ((S, S), [])); self.assertEqual(RB.leafeq_plan([], '', True), (None, []))
++        self.assertEqual(RB.leafeq_plan([(S, 'n', dict(self='y'))], S, True), ((S, 'n'), [])); self.assertEqual(RB.leafeq_plan([('a', 'b', {})], S, True), ((S, S), [('a', 'b')]))
++    def test_table_lines(self):
++        n = {ROW: [(ROW, 1, NUM, NAME), (ROW, 6, OTHER, '?Other@@3HA')], '00401020': [('00401020', 1, NUM, NAME)]}; a = lambda ok, tab=(), tch=(): [c[:4] for c in RB.number_adds(n, ok, set(tab), list(tch))]
++        self.assertEqual(a([ROW, '00401020']), [('add', NAME, NUM, ROW), ('add', '?Other@@3HA', OTHER, ROW)]); self.assertEqual(a([]), []); self.assertEqual(a(['00401020']), [('add', NAME, NUM, '00401020')])
++        self.assertEqual(a([ROW], [(SYM, NUM)]), [('add', '?Other@@3HA', OTHER, ROW)]); self.assertEqual(a([ROW], [(SYM, NUM)], [('add', '?Other@@3HA', OTHER, 'x', '')]), []); self.assertEqual(len(a([ROW], [(SYM, OTHER)])), 2)
++    def test_one_rule_in_builder_and_gate(self):
++        t = open(RB.__file__, encoding='utf-8').read(); self.assertIn('NUMBER_SYMBOL.tsv', RB.AUTHOR_FILES); self.assertIn("nopt, why = NUM.options(nd, o, ", t); self.assertIn("'--retail-addr', o] + nopt + [ho, no, selfm[0], selfm[1], lf]", t); self.assertIn("'leafeq_site.py', 'number_symbol.py',", t)
++        self.assertIn("'RELOCATION_MATCH' if o in getattr(a, '_num', {}) else hgrade", t); self.assertLess(t.index('lost = sorted(set(num) - set(ok))'), t.index('    assemble(a, ent, L, ok'))
++if __name__ == '__main__': unittest.main(warnings='ignore')
