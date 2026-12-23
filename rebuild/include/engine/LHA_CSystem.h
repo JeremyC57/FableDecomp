@@ -18,6 +18,14 @@ class CBank;
 class CLoadBankOptions {
 public:
     enum EEventTriggerScope { E_SCOPE_NONE, E_SCOPE_GLOBAL, E_SCOPE_LOCAL };
+#ifdef FABLE_RETAIL_LHA_CLOADBANKOPTIONS_CTOR
+    // Opt-in (row 0x00A0B630 CSoundBankLH::Open): both PDB records have the user-written default constructor. The defaults are read from its
+    // expansion there (0x00A0B64B..0x00A0B663): both scopes local, every flag clear.
+    CLoadBankOptions()
+        : TextEventTriggerScope(E_SCOPE_LOCAL), NumericEventTriggerScope(E_SCOPE_LOCAL)
+        , GenerateEventTriggersFromWavNames(false), StoreFullText(false), AllowSubEventDecoding(false), Preload2LocalCache(false)
+        , ProcessGainSendFaderFlags(false), ProcessPitchSendFaderFlags(false), ProcessEnvironmentFlags(false) { }
+#endif
     unsigned int TextEventTriggerScope, NumericEventTriggerScope;
     bool GenerateEventTriggersFromWavNames, StoreFullText, AllowSubEventDecoding;
     bool Preload2LocalCache;

@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/a0/CSoundBankLH_Unload00a0b6c0_00a0b6c0_test.cpp: new local class CASoundBankSoundData (no shared header)
+NOTE	rebuild/tests/00/a0/CSoundBankLH_Unload00a0b6c0_00a0b6c0_test.cpp: new local class TestBank (no shared header)

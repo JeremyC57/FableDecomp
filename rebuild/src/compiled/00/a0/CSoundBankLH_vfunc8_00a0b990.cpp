@@ -1,19 +1,11 @@
-// CSoundBankLH::vfunc_8() -- sets the byte flag at +0x1c
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0B990, oracle length 5 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov byte ptr [ecx+0x1c],1 ; ret
-// Virtual setter: writes 1 into the one-byte member at +0x1c and returns. The class comes
-// from the vtable-slot label of this address; the flag's name is descriptive. One of 8 bodies.
-struct CSoundBankLH {
-    virtual void v00();
-    virtual void vfunc_8();
-    unsigned char _pad[0x18];
-    bool m_flag;                           // +0x1c
-};
+// CSoundBankLH::SetAsAtmosBank() -- mark this bank as an atmosphere bank
+// Leaf: ?SetAsAtmosBank@CSoundBankLH@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0B990, 5 bytes, thiscall. Slot 8 of the table 0x0129C9DC.
+// Name: the record of CASoundBank in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (slot 8 there); CSoundBankLH itself is in no PDB, the override carries the name.
+#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
+#include "engine/CSoundBankLH.h"
 
-void CSoundBankLH::vfunc_8()
+void CSoundBankLH::SetAsAtmosBank()
 {
-    m_flag = true;
+    Atmos = true;
 }

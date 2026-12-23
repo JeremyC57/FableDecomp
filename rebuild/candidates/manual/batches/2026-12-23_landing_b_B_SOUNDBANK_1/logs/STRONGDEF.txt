@@ -1,0 +1,7 @@
+SAME	0x00A0BD00 selection 1 -> 2 (pickany) v 0x00A0BAC0 (pickany): ??0CASoundBank@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00A0BD00 selection 1 -> 2 (pickany) v 0x00A0BD80 (pickany): ??0CASoundBank@@QAE@XZ [comdat_cmp IDENTICAL]
+HEAD	00417a58 (strong) v 0x004196B2 (pickany): ??$GetDef@VCSoundDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundDef@@@@@Z
+HEAD	005f64dd (strong) v 0x005F4B30 (strong): ?GetPrioritisedAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$al
+HEAD	005f6793 (strong) v 0x005EED8C (strong): ?GetPrioritisedExpressionDefs@CTCInventoryAbilities@@QBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+HEAD	00785620 (pickany) v 0x005130A0 (strong): ??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+HEAD	00785620 (pickany) v 0x006A80A0 (strong): ??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z

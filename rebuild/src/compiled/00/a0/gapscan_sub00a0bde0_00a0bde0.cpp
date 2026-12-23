@@ -1,15 +1,11 @@
-// CSoundBankLH::IsAtmos() -- the atmosphere flag (+0x1C)
-// Leaf: ?IsAtmos@CSoundBankLH@@UAEEXZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0BDE0, thiscall.
-// Name (descriptive, rebuild/oracles/descriptive_names.tsv): no PDB lists the methods of this interface. Slot 10 of the CSoundBankLH table 0x0129C9DC; slot 8 (SetAtmos, used by
-//   RegisterAtmosSoundBank) sets the byte this returns. The base slot is 0x00A0BD30.
-#define FABLE_RETAIL_SOUND_BANK_ATMOS_FLAG_PASS32
-#define FABLE_RETAIL_CASOUNDBANK_ATMOS_QUERIES
-#include <stddef.h>
-#include "rebuild_abi.h"
+// CSoundBankLH::IsAtmosBank() const -- the flag that SetAsAtmosBank sets
+// Leaf: ?IsAtmosBank@CSoundBankLH@@UBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0BDE0, 4 bytes, thiscall. Slot 10 of the table 0x0129C9DC.
+// Name: the record of CASoundBank in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (slot 10 there); CSoundBankLH itself is in no PDB, the override carries the name.
+#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
 #include "engine/CSoundBankLH.h"
 
-unsigned char CSoundBankLH::IsAtmos()
+bool CSoundBankLH::IsAtmosBank() const
 {
     return Atmos;
 }

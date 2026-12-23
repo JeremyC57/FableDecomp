@@ -3250,7 +3250,6 @@ __imp__CoInitialize@4	01440644	00a3bc70
 ?erase@CRetailBlendVector@@QAEPAUCCombinationBlend@@PAU2@0@Z	00a3d3e0	00a3c330
 ??_7CSharedData@C3DAnimationBlendState@@6B@	0129d1f8	00a3d330
 ??_7CAllocator@@6B@	0129d264	00a3e290
-??0CSoundBankLH@@QAE@PAUCSoundManagerLH@@@Z	00a0bac0	00a3e430
 @FableBaseDtor_00a3fd40@4	0099eae0	00a3fd40
 @FableMemberDtor_00a3fd40@4	0099eae0	00a3fd40
 ?Update@CBankFile@@UAEXXZ	009cec60	00a427a0
@@ -38807,7 +38806,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??4Elem@N_004786cf@@QAEAAU01@K@Z	004786cf	0047a6e7
 ??A?$map@W4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@U?$less@W4ETableSprites@NUISystem@@@std@@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@5@@std@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@ABW4ETableSprites@NUISystem@@@Z	00554030	00551340
 ??A?$map@W4EUsedKeys@CManager@NUISystem@@JU?$less@W4EUsedKeys@CManager@NUISystem@@@std@@V?$allocator@J@5@@std@@QAEAAJABW4EUsedKeys@CManager@NUISystem@@@Z	005b30bb	006e79e0
-??BCCharString@N_0099af10@@QBEPBDXZ	0099af10	00a0b6e0
+??BCCharString@N_0099af10@@QBEPBDXZ	0099af10	00a3e4b0
 ??BCWideString@N_0099af00@@QBEPBGXZ	0099af00	009a64b0
 ??E?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@std@@QAEAAU01@XZ	00ad0c90	00ad5030
 ??E?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAEAAU01@XZ	00ad0c40	00ad52a0
@@ -45827,9 +45826,6 @@ __ehhandler$?PostFinish@CSequenceTrack@@QAEXPAX@Z	01214463	00c363e0
 ?OnActionUseInHand@CTCCarriedActionUseFishingRod@@UAEXAAVCThing@@@Z	007eff70	007eff70
 ?OnActionUseInHand@CTCCarriedActionUseSpade@@UAEXAAVCThing@@@Z	007f02f0	007f02f0
 ??1?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@QAE@XZ	009d3b70	009d3b70
-?IsSoundEventValid@CASoundBank@@UAEEABVCCharString@@@Z	00a0bd20	00a0bd20
-?IsAtmos@CASoundBank@@UAEEXZ	00a0bd30	00a0bd30
-?IsAtmos@CSoundBankLH@@UAEEXZ	00a0bde0	00a0bde0
 ?GetSetupData@CBaseFilter@@UAEPAU_AMOVIESETUP_FILTER@@XZ	00a3bcd0	00a3bcd0
 ??1C3DMeshFileXVertexDataChunk@@UAE@XZ	00aa71f0	00aa71f0
 ??1C3DMeshFileXTriangleStripChunk@@UAE@XZ	00aa7210	00aa7210
@@ -47426,3 +47422,17 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?clear@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAEXXZ	00bd8cc0	00bd8cc0
 ??1?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE@XZ	00bd9010	00bd9010
 ??1?$map@KV?$CArray@VC3DVector@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@3@@std@@QAE@XZ	00bd90c0	00bd90c0
+?Open@CSoundBankLH@@UAEXABVCWideString@@@Z	00a0b630	00a0b630
+?Close@CSoundBankLH@@UAEXXZ	00a0b6c0	00a0b6c0
+?SetBinaryLocation@CSoundBankLH@@UAEXABVCWideString@@@Z	00a0b6e0	00a0b6e0
+?IsSoundDataLoaded@CSoundBankLH@@UBE_NJ_N@Z	00a0b8d0	00a0b8d0
+?GetAudioDriverCount@CSoundBankLH@@UBEIXZ	00a0b8e0	00a0b8e0
+?GetSoundDuration@CSoundBankLH@@UBEMJ@Z	00a0b900	00a0b900
+?SetAtmosVolume@CSoundBankLH@@UAEXM@Z	00a0b980	00a0b980
+?SetAsAtmosBank@CSoundBankLH@@UAEXXZ	00a0b990	00a0b990
+?GetSoundData@CSoundBankLH@@UBE?AV?$CCountedPointer@$$CBVCASoundBankSoundData@@@@J_N@Z	00a0ba20	00a0ba20
+?IsCriteriaRegistered@CSoundBankLH@@UBE_NABVCCharString@@@Z	00a0ba40	00a0ba40
+?IsCriteriaRegistered@CASoundBank@@UBE_NABVCCharString@@@Z	00a0bd20	00a0bd20
+?IsAtmosBank@CASoundBank@@UBE_NXZ	00a0bd30	00a0bd30
+?IsAtmosBank@CSoundBankLH@@UBE_NXZ	00a0bde0	00a0bde0
+?CreateSoundBank@CSoundManagerLH@@UAEPAVCASoundBank@@ABVCWideString@@@Z	00a3e430	00a3e430

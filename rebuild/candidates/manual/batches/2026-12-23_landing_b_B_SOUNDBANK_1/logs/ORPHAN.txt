@@ -1,0 +1,19 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14029 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 32874 landed candidate objects
+orphan check: preprocessor cache 33547 hits, 204 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32800 hits (877 of them thin rows read from their unit), 74 compiled ($S/orphan_cache)
+  ??0CSoundBankLH@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSoundBankLH@@QAE@PAUCSoundManagerLH@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateSoundBank@CSoundManagerLH@@UAEPAUCSoundBankLH@@ABVCWideString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Get@T@@QAE_NHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSampleLength@CSoundBankLH@@UAEMJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Hook@T@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsAtmos@CASoundBank@@UAEEXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsAtmos@CSoundBankLH@@UAEEXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsSoundEventValid@CASoundBank@@UAEEABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsSoundEventValid@CSoundBankLH@@UAEEABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Load@CSoundBankLH@@UAEXABVCWideString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetName@CNamedOwner_00a0b6e0@@QAEXABUCCharString@N_0099af10@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_11@CSoundBankLH@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_8@CSoundBankLH@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

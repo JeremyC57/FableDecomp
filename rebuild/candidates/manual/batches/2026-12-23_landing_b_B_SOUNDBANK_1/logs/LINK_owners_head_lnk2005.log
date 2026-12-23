@@ -1,0 +1,2 @@
+00a0b9a0.obj : error LNK2005: "public: virtual void __thiscall CSoundBankLH::Unload_00a0b6c0(void)" (?Unload_00a0b6c0@CSoundBankLH@@UAEXXZ) already defined in 00a0b6c0.obj
+00a0bd80.obj : error LNK2005: "public: __thiscall CASoundBank::CASoundBank(void)" (??0CASoundBank@@QAE@XZ) already defined in 00a0bd00.obj

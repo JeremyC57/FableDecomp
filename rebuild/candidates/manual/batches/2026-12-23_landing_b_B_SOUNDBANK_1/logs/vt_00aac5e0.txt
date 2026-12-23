@@ -1,0 +1,3 @@
+00aac5e0.obj ??_7CActiveSoundInfo@@6B@ retail 0129e674 slots 1 OK notes 0
+  0 OK 00aac7d0 ??_ECActiveSoundInfo@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

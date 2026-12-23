@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	00a0b6c0	standin	->	agree_descriptive	1	?Close@CSoundBankLH@@UAEXXZ
+MOVE	00a0b6e0	standin	->	agree_descriptive	1	?SetBinaryLocation@CSoundBankLH@@UAEXABVCWideString@@@Z
+MOVE	00a0b8d0	standin	->	agree_descriptive	1	?IsSoundDataLoaded@CSoundBankLH@@UBE_NJ_N@Z
+MOVE	00a0b8e0	agree_unverified	->	agree_descriptive	1	?GetAudioDriverCount@CSoundBankLH@@UBEIXZ
+MOVE	00a0b980	standin	->	agree_descriptive	1	?SetAtmosVolume@CSoundBankLH@@UAEXM@Z
+MOVE	00a0b990	agree_unverified	->	agree_descriptive	1	?SetAsAtmosBank@CSoundBankLH@@UAEXXZ
+MOVE	00a0ba20	standin	->	agree_descriptive	1	?GetSoundData@CSoundBankLH@@UBE?AV?$CCountedPointer@$$CBVCASoundBankSoundData@@@@J_N@Z
+MOVE	00a0bac0	split_unknown	->	agree_descriptive	1	??0CSoundBankLH@@QAE@PAVCSoundManagerLH@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

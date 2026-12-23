@@ -1,0 +1,9 @@
+stand-in 005f64dd -> 005f9f14 ??1?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDe | home self ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+stand-in 006e3890 -> 0071ac70 ?SetEmoteText@CTCEmoteIcon@@QAEXW4EEmotePriority@1@ABVCWideString@@MM@ | home self ?SetEmoteText@CTCEmoteIcon@@QAEXJABVCWideString@@MM@Z
+stand-in 00785620 -> 006698d0 ??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_OverlappingSphere | home self ??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_OverlappingSphere
+stand-in 009bd910 -> 009be100 ?pop_front@?$list@UCSubTitle@@@std@@QAEXXZ | home self ?pop_front@?$list@UCSubTitle@@V?$allocator@UCSubTitle@@@std@@@std@@QAE
+no object / self not found 00aabd50 ?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSound
+stand-in 00aabf60 -> 00c0a860 ?SetLoopCount@CEventPlayOptions@LHA@@QAEXH@Z | home self ?CAnimateThing_SetAsFinished@@YIXPAVCAnimateThing@@HPAX@Z
+stand-in 00aabf60 -> 00c0a880 ?SetInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z | home self ?CAnimateThing_SetAsFinished@@YIXPAVCAnimateThing@@H_N@Z
+stand-in 00aabf60 -> 00aab850 ??0CActiveSound@CSoundEmitterLH@@QAE@JAAVCASoundBank@@JM_N1@Z | home self ??0CActiveSound@CSoundEmitterLH@@QAE@PAX000_N1@Z
+CALLTARGETS B_SOUNDBANK_1: 657 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 1 rows not read, 0 reviewed, 0 funclet rows left out

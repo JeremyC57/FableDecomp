@@ -1,0 +1,21 @@
+orphan check: 17 symbols to census (--symbols)
+orphan check: 10830 landed candidate objects
+orphan check: preprocessor cache 11094 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 10830 hits (264 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CASoundBank@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CSoundBankLH@@QAE@PAVCSoundManagerLH@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Close@CSoundBankLH@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateSoundBank@CSoundManagerLH@@UAEPAVCASoundBank@@ABVCWideString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAudioDriverCount@CSoundBankLH@@UBEIXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSoundData@CSoundBankLH@@UBE?AV?$CCountedPointer@$$CBVCASoundBankSoundData@@@@J_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSoundDuration@CSoundBankLH@@UBEMJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsAtmosBank@CASoundBank@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsAtmosBank@CSoundBankLH@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsCriteriaRegistered@CASoundBank@@UBE_NABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsCriteriaRegistered@CSoundBankLH@@UBE_NABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsSoundDataLoaded@CSoundBankLH@@UBE_NJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Open@CSoundBankLH@@UAEXABVCWideString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetAsAtmosBank@CSoundBankLH@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetAtmosVolume@CSoundBankLH@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetBinaryLocation@CSoundBankLH@@UAEXABVCWideString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnloadAllBanks@CASoundManager@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared

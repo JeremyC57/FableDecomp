@@ -96,7 +96,7 @@ void CMainGameComponent::InitSound()
         NProgressDisplay::DisplayProgress("Registering Sound Bank",-1.0f,false,false);
         PSoundManager->RegisterSoundBank(entry.ID,filename,bankPath,symbolPath,entry.LipSyncBankHandle);
         if(dataExtension==L".met")
-            PSoundManager->GetPSoundBank(entry.ID)->SetSourceLugPath(NResourceDirectoryNames::GetHDSoundDir()+name+L".lug");
+            PSoundManager->GetPSoundBank(entry.ID)->SetBinaryLocation(NResourceDirectoryNames::GetHDSoundDir()+name+L".lug");
         NProfileTimer::EndProfile(100);
     }
     for(unsigned long index=0;index<main->AtmosBankEntries.size();++index) {
@@ -110,7 +110,7 @@ void CMainGameComponent::InitSound()
         PSoundManager->RegisterAtmosSoundBank(entry.ID,filename,CAFile::ConvertPathToFullPath(NResourceDirectoryNames::GetHDSoundDir()+filename));
         CWideString hdSource=NResourceDirectoryNames::GetHDSoundDir()+name+L".lug";
         CWideString dvdSource=NResourceDirectoryNames::GetDVDSoundDir()+name+L".lug";
-        PSoundManager->GetPSoundBank(entry.ID)->SetSourceLugPath(hdSource);
+        PSoundManager->GetPSoundBank(entry.ID)->SetBinaryLocation(hdSource);
         NProfileTimer::EndProfile(100);
     }
     PSampleBank=PSoundManager->GetPSoundBank(1);

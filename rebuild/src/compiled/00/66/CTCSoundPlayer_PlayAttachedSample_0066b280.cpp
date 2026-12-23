@@ -10,7 +10,7 @@
 // Callees/globals: CThingSoundEmitter::Create(const C3DVector&, const CThing*, bool) @ 0x008369F0 (static __fastcall),
 //   CThingSoundEmitter::PlaySample @ 0x00836810 / PlaySoundEvent @ 0x00836840 (landed), CTCSoundPlayer::
 //   CreatePAttachedEmitter(bool) @ 0x0066AEF0 (landed), CThing::GetSampleBank() const @ 0x004C7A80, the CASoundBank virtual
-//   slot 9 (+0x24, a by-name event test; base 0x00A0BD20 returns false; named here IsSoundEventValid), the game state
+//   slot 9 (+0x24, a by-name event test; base 0x00A0BD20 returns false; CASoundBank::IsCriteriaRegistered in all three PDBs), the game state
 //   @ 0x013B8394 (no sound while null), the invalid sound handle @ 0x0129D25C.
 // Layout: Ego_r.pdb CSoundInit (Volume, Pitch, Pan, NoPlays, PlaybackType, GainFaderBits, PitchFaderBits, OverrideID; the
 //   default ctor of the landed CGameScriptInterface::PlaySoundAtPos 0x00891170: PlaybackType/GainFaderBits in the body),
@@ -25,12 +25,7 @@
 #define FABLE_RETAIL_CTHING_MOREACCESS
 #include "engine/CThing.h"
 #include "engine/C3DVector.h"
-class CASoundBank {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
-    virtual bool IsSoundEventValid(const CCharString& name);   // slot 9 (+0x24); CASoundBank 0x00A0BD20 returns false, CSoundBankLH 0x00A0BA40
-};
+#include "engine/CASoundBank.h"
 class CSoundInit {
 public:
     float         Volume;                       // +0x00

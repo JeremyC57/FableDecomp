@@ -1,0 +1,17 @@
+??0CASoundBank@@QAE@XZ
+??0CSoundBankLH@@QAE@PAVCSoundManagerLH@@@Z
+?Close@CSoundBankLH@@UAEXXZ
+?CreateSoundBank@CSoundManagerLH@@UAEPAVCASoundBank@@ABVCWideString@@@Z
+?GetAudioDriverCount@CSoundBankLH@@UBEIXZ
+?GetSoundData@CSoundBankLH@@UBE?AV?$CCountedPointer@$$CBVCASoundBankSoundData@@@@J_N@Z
+?GetSoundDuration@CSoundBankLH@@UBEMJ@Z
+?IsAtmosBank@CASoundBank@@UBE_NXZ
+?IsAtmosBank@CSoundBankLH@@UBE_NXZ
+?IsCriteriaRegistered@CASoundBank@@UBE_NABVCCharString@@@Z
+?IsCriteriaRegistered@CSoundBankLH@@UBE_NABVCCharString@@@Z
+?IsSoundDataLoaded@CSoundBankLH@@UBE_NJ_N@Z
+?Open@CSoundBankLH@@UAEXABVCWideString@@@Z
+?SetAsAtmosBank@CSoundBankLH@@UAEXXZ
+?SetAtmosVolume@CSoundBankLH@@UAEXM@Z
+?SetBinaryLocation@CSoundBankLH@@UAEXABVCWideString@@@Z
+?UnloadAllBanks@CASoundManager@@QAEXXZ

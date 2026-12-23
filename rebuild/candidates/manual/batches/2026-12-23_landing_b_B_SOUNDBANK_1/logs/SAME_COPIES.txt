@@ -1,0 +1,2 @@
+SAME	0x00A0BD00 selection 1 -> 2 (pickany) v 0x00A0BAC0 (pickany): ??0CASoundBank@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00A0BD00 selection 1 -> 2 (pickany) v 0x00A0BD80 (pickany): ??0CASoundBank@@QAE@XZ [comdat_cmp IDENTICAL]

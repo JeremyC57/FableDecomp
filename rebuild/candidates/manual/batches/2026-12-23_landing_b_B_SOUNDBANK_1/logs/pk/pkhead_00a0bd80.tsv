@@ -1,0 +1,7 @@
+# leaf ??_GCASoundBank@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCRCSymbolMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCCRCSymbolMap@@@@QAE@XZ
+EQ	EQ	00a0bd00	c	pickany	26	26	n	n	??0CASoundBank@@QAE@XZ
+EQ	EQ	00a0bd40	c	pickany	60	60	n	n	??1CASoundBank@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	62	-	n	n	?KillCASoundBank@@YAXPAVCASoundBank@@@Z
+NOADDR	NOADDR	-	-	strong	52	-	n	n	?MakeCASoundBank@@YAPAVCASoundBank@@XZ

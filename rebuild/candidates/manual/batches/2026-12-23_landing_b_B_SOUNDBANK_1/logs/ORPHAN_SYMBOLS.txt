@@ -1,0 +1,14 @@
+??0CSoundBankLH@@QAE@J@Z	00a0bac0
+??0CSoundBankLH@@QAE@PAUCSoundManagerLH@@@Z	00a0bac0
+?CreateSoundBank@CSoundManagerLH@@UAEPAUCSoundBankLH@@ABVCWideString@@@Z	00a3e430
+?Get@T@@QAE_NHH@Z	00a0b8d0
+?GetSampleLength@CSoundBankLH@@UAEMJ@Z	00a0b900
+?Hook@T@@QAEXH@Z	00a0b980
+?IsAtmos@CASoundBank@@UAEEXZ	00a0bd30
+?IsAtmos@CSoundBankLH@@UAEEXZ	00a0bde0
+?IsSoundEventValid@CASoundBank@@UAEEABVCCharString@@@Z	00a0bd20
+?IsSoundEventValid@CSoundBankLH@@UAEEABVCCharString@@@Z	00a0ba40
+?Load@CSoundBankLH@@UAEXABVCWideString@@@Z	00a0b630
+?SetName@CNamedOwner_00a0b6e0@@QAEXABUCCharString@N_0099af10@@@Z	00a0b6e0
+?vfunc_11@CSoundBankLH@@UAEJXZ	00a0b8e0
+?vfunc_8@CSoundBankLH@@UAEXXZ	00a0b990

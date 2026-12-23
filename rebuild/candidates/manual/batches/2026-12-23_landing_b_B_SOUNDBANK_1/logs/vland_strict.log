@@ -1,0 +1,58 @@
+addr       parity           behav  name
+00417a58   RELOCATION_MATCH PASS   InitSound
+005f6793   RELOCATION_MATCH PASS   CycleAssignedExpressions
+006e5a00   RELOCATION_MATCH PASS   FrameUpdate
+0088f570   RELOCATION_MATCH PASS   Play2DSound
+009919c0   WARN RELOC_NAME: ??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z -> 009922f0 labelled 'SRecord::SRecord'
+009919c0   WARN RELOC_NAME: ??1CRegisteredBank@CASoundManager@@QAE@XZ -> 00992510 labelled 'CSoundBankRecord::~CSoundBankRecord'
+009919c0   RELOCATION_MATCH PASS   RegisterSoundBank
+00a0b8d0   MATCH            PASS   vfunc_5
+00a0bd30   MATCH            PASS   vfunc_10
+00a3fcd0   RELOCATION_MATCH PASS   __copy
+
+WINS: 8
+  00417a58 RELOCATION_MATCH CMainGameComponent::?InitSound@CMainGameComponent@@IAEXXZ
+  005f6793 RELOCATION_MATCH CTCInventoryAbilities::?CycleAssignedExpressions@CTCInventoryAbilities@@QAEX_N@Z
+  006e5a00 RELOCATION_MATCH CScriptConversation::?FrameUpdate@CScriptConversation@@QAEXXZ
+  0088f570 RELOCATION_MATCH CGameScriptInterface::?Play2DSound@CGameScriptInterface@@UBEKABVCCharString@@@Z
+  009919c0 RELOCATION_MATCH CASoundManager::?RegisterSoundBank@CASoundManager@@QAEXKABVCWideString@@00ABVCCharString@@@Z
+  00a0b8d0 MATCH _gapscan::?IsSoundDataLoaded@CSoundBankLH@@UBE_NJ_N@Z
+  00a0bd30 MATCH _gapscan::?IsAtmosBank@CASoundBank@@UBE_NXZ
+  00a3fcd0 RELOCATION_MATCH std::??$__copy@PAU?$pair@VCCharString@@PAVCSoundBankLH@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@PAVCSoundBankLH@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+addr       parity           behav  name
+0042f8a4   MATCH            PASS   DeleteData
+0064a9c8   RELOCATION_MATCH PASS   DisplayNextMessage
+00785620   RELOCATION_MATCH PASS   Update
+008af850   RELOCATION_MATCH PASS   PlayBattleCry
+00991c10   WARN RELOC_NAME: ??0CRegisteredBank@CASoundManager@@QAE@ABV01@@Z -> 009922f0 labelled 'SRecord::SRecord'
+00991c10   WARN RELOC_NAME: ??1CRegisteredBank@CASoundManager@@QAE@XZ -> 00992510 labelled 'CSoundBankRecord::~CSoundBankRecord'
+00991c10   RELOCATION_MATCH PASS   RegisterAtmosSoundBank
+00a0b980   MATCH            PASS   vfunc_7
+00a0bde0   MATCH            PASS   vfunc_10
+
+WINS: 7
+  0042f8a4 MATCH CCountedPointer<CASoundBank>::?DeleteData@?$CCountedPointer@VCASoundBank@@@@SIXPAX@Z
+  0064a9c8 RELOCATION_MATCH NPlayerGui::CDrawGuildSeal::?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ
+  00785620 RELOCATION_MATCH CTCVolumeContainmentTracker::?Update@CTCVolumeContainmentTracker@@QAEXXZ
+  008af850 RELOCATION_MATCH CombatDialogueManager::?PlayBattleCry@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@@Z
+  00991c10 RELOCATION_MATCH CASoundManager::?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@@0@Z
+  00a0b980 MATCH _gapscan::?SetAtmosVolume@CSoundBankLH@@UAEXM@Z
+  00a0bde0 MATCH _gapscan::?IsAtmosBank@CSoundBankLH@@UBE_NXZ
+addr       parity           behav  name
+005f64dd   RELOCATION_MATCH PASS   CycleAssignedAbilities
+006e3890   RELOCATION_MATCH PASS   PlaySpeech
+00785cf0   MATCH            PASS   HasFrameUpdate
+00991750   MATCH            PASS   UnloadAllBanks
+00a0b6e0   WARN STANDIN_LEAF ?SetBinaryLocation@CSoundBankLH@@UAEXABVCWideString@@@Z (catalog CNamedOwner_00a0b6e0::SetName; names another function)
+00a0b6e0   RELOCATION_MATCH PASS   SetName
+00a0bd20   MATCH            PASS   vfunc_9
+00a3f250   RELOCATION_MATCH PASS   NewChannel
+
+WINS: 7
+  005f64dd RELOCATION_MATCH CTCInventoryAbilities::?CycleAssignedAbilities@CTCInventoryAbilities@@QAEX_N@Z
+  006e3890 RELOCATION_MATCH CTCTalk::?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@_N2@Z
+  00785cf0 MATCH CTCVolumeContainmentTracker::?HasFrameUpdate@CTCVolumeContainmentTracker@@UBE_NXZ
+  00991750 MATCH CASoundManager::?UnloadAllBanks@CASoundManager@@QAEXXZ
+  00a0b6e0 RELOCATION_MATCH CNamedOwner_00a0b6e0::?SetBinaryLocation@CSoundBankLH@@UAEXABVCWideString@@@Z
+  00a0bd20 MATCH _gapscan::?IsCriteriaRegistered@CASoundBank@@UBE_NABVCCharString@@@Z
+  00a3f250 RELOCATION_MATCH CSoundManagerLH::?NewChannel@CSoundManagerLH@@UAE_NABVCCharString@@0JJM@Z

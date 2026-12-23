@@ -1,0 +1,3 @@
+00a0b9a0.obj ??_7CSoundBankLH@@6B@ retail 0129c9dc slots 12 OK notes 0
+  0 OK 00a0bdf0 ??_ECSoundBankLH@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

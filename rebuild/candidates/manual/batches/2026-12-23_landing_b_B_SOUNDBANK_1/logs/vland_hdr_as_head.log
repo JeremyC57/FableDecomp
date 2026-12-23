@@ -1,0 +1,217 @@
+addr       parity           behav  name
+0042e17c   WARN SHARED_HEADER_AVAILABLE CNewFrontendGameComponent (engine/CNewFrontendGameComponent.h)
+0042e17c   RELOCATION_MATCH PASS   InitialiseSounds
+0066b080   WARN SHARED_HEADER_AVAILABLE CSoundInit (engine/CSoundInit.h)
+0066b080   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0066b080   WARN SHARED_HEADER_AVAILABLE CThingSoundEmitter (engine/CThingSoundEmitter.h)
+0066b080   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0066b080   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0066b080   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+0066b080   RELOCATION_MATCH PASS   InternalPlayAttachedSample
+008a0a20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a0a20   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008a0a20   WARN SHARED_HEADER_AVAILABLE CSoundInit (engine/CSoundInit.h)
+008a0a20   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+008a0a20   RELOCATION_MATCH PASS   PlaySoundOnThing
+00a0b6c0   MATCH            PASS   Unload_00a0b6c0
+00a0b990   MATCH            PASS   vfunc_8
+00a0ba40   WARN STANDIN_LEAF ?IsCriteriaRegistered@CSoundBankLH@@UBE_NABVCCharString@@@Z (catalog CSoundBankLH::IsSoundEventValid; names another function)
+00a0ba40   RELOCATION_MATCH PASS   IsSoundEventValid
+00a0bd80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aab9c0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aab9c0   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aab9c0   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aab9c0   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aab9c0   MATCH            PASS   MovePos
+00aaba20   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aaba20   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aaba20   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aaba20   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aaba20   MATCH            PASS   SetSpecificSamplePitch
+00aaba80   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aaba80   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aaba80   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aaba80   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aaba80   MATCH            PASS   StopAllLoops
+00aabb60   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aabb60   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aabb60   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aabb60   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aabb60   MATCH            PASS   ReleaseLoop
+00aabd40   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aabd40   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aabd40   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aabd40   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aabd40   RELOCATION_MATCH PASS   Update
+00aac2e0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aac2e0   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aac2e0   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aac2e0   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aac2e0   RELOCATION_MATCH PASS   StopAllSamples
+00aac460   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aac460   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aac460   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aac460   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aac460   RELOCATION_MATCH PASS   StopAllCriteriaContainingString
+
+WINS: 14
+  0042e17c RELOCATION_MATCH CNewFrontendGameComponent::?InitialiseSounds@CNewFrontendGameComponent@@AAEXXZ
+  0066b080 RELOCATION_MATCH CTCSoundPlayer::?InternalPlayAttachedSample@CTCSoundPlayer@@AAEKAAVCASoundBank@@JABVCSoundInit@@_N22@Z
+  008a0a20 RELOCATION_MATCH CGameScriptInterface::?PlaySoundOnThing@CGameScriptInterface@@UBEKABVCScriptThing@@ABVCCharString@@@Z
+  00a0b6c0 MATCH CSoundBankLH::?Close@CSoundBankLH@@UAEXXZ
+  00a0b990 MATCH CSoundBankLH::?SetAsAtmosBank@CSoundBankLH@@UAEXXZ
+  00a0ba40 RELOCATION_MATCH CSoundBankLH::?IsCriteriaRegistered@CSoundBankLH@@UBE_NABVCCharString@@@Z
+  00a0bd80 RELOCATION_MATCH CASoundBank::??_GCASoundBank@@UAEPAXI@Z
+  00aab9c0 MATCH CSoundEmitterLH::?MovePos@CSoundEmitterLH@@UAEXABVC3DVector@@@Z
+  00aaba20 MATCH CSoundEmitterLH::?SetSpecificSamplePitch@CSoundEmitterLH@@UAEXKM@Z
+  00aaba80 MATCH CSoundEmitterLH::?StopAllLoops@CSoundEmitterLH@@UAEXXZ
+  00aabb60 MATCH CSoundEmitterLH::?ReleaseLoop@CSoundEmitterLH@@UAEXK@Z
+  00aabd40 RELOCATION_MATCH CSoundEmitterLH::?Update@CSoundEmitterLH@@UAEXXZ
+  00aac2e0 RELOCATION_MATCH CSoundEmitterLH::?StopAllSamples@CSoundEmitterLH@@UAEXXZ
+  00aac460 RELOCATION_MATCH CSoundEmitterLH::?StopAllCriteriaContainingString@CSoundEmitterLH@@UAEXABVCCharString@@@Z
+addr       parity           behav  name
+0066a920   WARN SHARED_HEADER_AVAILABLE CSoundInit (engine/CSoundInit.h)
+0066a920   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0066a920   WARN SHARED_HEADER_AVAILABLE CThingSoundEmitter (engine/CThingSoundEmitter.h)
+0066a920   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0066a920   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0066a920   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+0066a920   RELOCATION_MATCH PASS   InternalPlaySoundEventAtPos
+0066b120   WARN SHARED_HEADER_AVAILABLE CSoundInit (engine/CSoundInit.h)
+0066b120   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0066b120   WARN SHARED_HEADER_AVAILABLE CThingSoundEmitter (engine/CThingSoundEmitter.h)
+0066b120   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0066b120   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0066b120   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+0066b120   RELOCATION_MATCH PASS   InternalPlaySoundEvent
+009bd910   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE CMovieSubtitles (engine/CMovieSubtitles.h)
+009bd910   RELOCATION_MATCH PASS   Play
+00a0b8e0   MATCH            PASS   vfunc_11
+00a0b9a0   RELOCATION_MATCH PASS   ~CSoundBankLH
+00a0bac0   RELOCATION_MATCH PASS   CSoundBankLH
+00a3e430   RELOCATION_MATCH PASS   CreateSoundBank
+00aaba00   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aaba00   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aaba00   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aaba00   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aaba00   MATCH            PASS   Activate
+00aaba40   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aaba40   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aaba40   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aaba40   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aaba40   MATCH            PASS   SetSpecificSampleVolume
+00aabac0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aabac0   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aabac0   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aabac0   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aabac0   MATCH            PASS   IsSpecificSamplePlaying
+00aabbb0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aabbb0   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aabbb0   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aabbb0   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aabbb0   MATCH            PASS   SetPos
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundBankLH (engine/CSoundBankLH.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aabd50   RELOCATION_MATCH PASS   PlaySoundEvent
+00aac340   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aac340   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aac340   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aac340   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aac340   RELOCATION_MATCH PASS   StopSample
+00aac5e0   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aac5e0   RELOCATION_MATCH PASS   GetActiveSampleInfo
+
+WINS: 14
+  0066a920 RELOCATION_MATCH CTCSoundPlayer::?InternalPlaySoundEventAtPos@CTCSoundPlayer@@AAEKAAVCASoundBank@@ABVC3DVector@@ABVCCharString@@_N3@Z
+  0066b120 RELOCATION_MATCH CTCSoundPlayer::?InternalPlaySoundEvent@CTCSoundPlayer@@AAEKAAVCASoundBank@@ABVCCharString@@_N22J@Z
+  009bd910 RELOCATION_MATCH CMovieSubtitles::?Play@CMovieSubtitles@@QAEXM_N@Z
+  00a0b8e0 MATCH CSoundBankLH::?GetAudioDriverCount@CSoundBankLH@@UBEIXZ
+  00a0b9a0 RELOCATION_MATCH CSoundBankLH::??1CSoundBankLH@@UAE@XZ
+  00a0bac0 RELOCATION_MATCH CSoundBankLH::??0CSoundBankLH@@QAE@PAVCSoundManagerLH@@@Z
+  00a3e430 RELOCATION_MATCH CSoundManagerLH::?CreateSoundBank@CSoundManagerLH@@UAEPAVCASoundBank@@ABVCWideString@@@Z
+  00aaba00 MATCH CSoundEmitterLH::?Activate@CSoundEmitterLH@@UAEXXZ
+  00aaba40 MATCH CSoundEmitterLH::?SetSpecificSampleVolume@CSoundEmitterLH@@UAEXKM@Z
+  00aabac0 MATCH CSoundEmitterLH::?IsSpecificSamplePlaying@CSoundEmitterLH@@UBE_NK@Z
+  00aabbb0 MATCH CSoundEmitterLH::?SetPos@CSoundEmitterLH@@UAEXABVC3DVector@@@Z
+  00aabd50 RELOCATION_MATCH CSoundEmitterLH::?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z
+  00aac340 RELOCATION_MATCH CSoundEmitterLH::?StopSample@CSoundEmitterLH@@UAEXAAVCASoundBank@@K@Z
+  00aac5e0 RELOCATION_MATCH CSoundEmitterLH::?GetActiveSampleInfo@CSoundEmitterLH@@UBEXABVCASoundBank@@JAAV?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@@Z
+addr       parity           behav  name
+0066ace0   WARN SHARED_HEADER_AVAILABLE CSoundInit (engine/CSoundInit.h)
+0066ace0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0066ace0   WARN SHARED_HEADER_AVAILABLE CThingSoundEmitter (engine/CThingSoundEmitter.h)
+0066ace0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0066ace0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0066ace0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0066ace0   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+0066ace0   RELOCATION_MATCH PASS   PlayUnattachedSample
+0066b280   WARN SHARED_HEADER_AVAILABLE CSoundInit (engine/CSoundInit.h)
+0066b280   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0066b280   WARN SHARED_HEADER_AVAILABLE CThingSoundEmitter (engine/CThingSoundEmitter.h)
+0066b280   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0066b280   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0066b280   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0066b280   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+0066b280   RELOCATION_MATCH PASS   PlayAttachedSample
+00a0b630   WARN STANDIN_LEAF ?Open@CSoundBankLH@@UAEXABVCWideString@@@Z (catalog CSoundBankLH::Load; names another function)
+00a0b630   RELOCATION_MATCH PASS   Load
+00a0b900   WARN STANDIN_LEAF ?GetSoundDuration@CSoundBankLH@@UBEMJ@Z (catalog CSoundBankLH::GetSampleLength; names another function)
+00a0b900   RELOCATION_MATCH PASS   GetSampleLength
+00a0ba20   MATCH            PASS   UnprovenSlot04_00a0ba20
+00a0bd00   RELOCATION_MATCH PASS   CASoundBank
+00aab8b0   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aab8b0   RELOCATION_MATCH PASS   CActiveSound
+00aaba10   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aaba10   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aaba10   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aaba10   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aaba10   MATCH            PASS   Deactivate
+00aaba60   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aaba60   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aaba60   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aaba60   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aaba60   MATCH            PASS   GetPos
+00aabb00   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aabb00   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aabb00   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aabb00   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aabb00   MATCH            PASS   IsSpecificSampleLoadedAndPlaying
+00aabc50   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aabc50   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aabc50   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aabc50   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aabc50   MATCH            PASS   IsSamplePlaying
+00aabf60   WARN SHARED_HEADER_AVAILABLE CSoundBankLH (engine/CSoundBankLH.h)
+00aabf60   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aabf60   WARN RELOC_NAME: ?SetLoopCount@CEventPlayOptions@LHA@@QAEXH@Z -> 00c0a860 labelled 'CAnimateThing::SetAsFinished'
+00aabf60   WARN RELOC_NAME: ?SetInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z -> 00c0a880 labelled 'CAnimateThing::SetAsFinished'
+00aabf60   RELOCATION_MATCH PASS   PlaySample
+00aac400   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aac400   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aac400   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aac400   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aac400   RELOCATION_MATCH PASS   StopSpecificSample
+
+WINS: 13
+  0066ace0 RELOCATION_MATCH CTCSoundPlayer::?PlayUnattachedSample@CTCSoundPlayer@@QAEKJABVCSoundInit@@_N1@Z
+  0066b280 RELOCATION_MATCH CTCSoundPlayer::?PlayAttachedSample@CTCSoundPlayer@@QAEKABVCSoundPair@@ABVCSoundInit@@_N22@Z
+  00a0b630 RELOCATION_MATCH CSoundBankLH::?Open@CSoundBankLH@@UAEXABVCWideString@@@Z
+  00a0b900 RELOCATION_MATCH CSoundBankLH::?GetSoundDuration@CSoundBankLH@@UBEMJ@Z
+  00a0ba20 MATCH CSoundBankLH::?GetSoundData@CSoundBankLH@@UBE?AV?$CCountedPointer@$$CBVCASoundBankSoundData@@@@J_N@Z
+  00a0bd00 RELOCATION_MATCH CASoundBank::??0CASoundBank@@QAE@XZ
+  00aab8b0 RELOCATION_MATCH CSoundEmitterLH::CActiveSound::??0CActiveSound@CSoundEmitterLH@@QAE@JAAVCASoundBank@@ABVCCharString@@M_N2@Z
+  00aaba10 MATCH CSoundEmitterLH::?Deactivate@CSoundEmitterLH@@UAEXXZ
+  00aaba60 MATCH CSoundEmitterLH::?GetPos@CSoundEmitterLH@@UBE?BVC3DVector@@XZ
+  00aabb00 MATCH CSoundEmitterLH::?IsSpecificSampleLoadedAndPlaying@CSoundEmitterLH@@UBE_NK@Z
+  00aabc50 MATCH CSoundEmitterLH::?IsSamplePlaying@CSoundEmitterLH@@UBE_NABVCASoundBank@@J@Z
+  00aabf60 RELOCATION_MATCH CSoundEmitterLH::?PlaySample@CSoundEmitterLH@@UAEKAAVCASoundBank@@J_NABVCSoundInit@@1@Z
+  00aac400 RELOCATION_MATCH CSoundEmitterLH::?StopSpecificSample@CSoundEmitterLH@@UAEXK@Z
