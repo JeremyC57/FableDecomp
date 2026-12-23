@@ -4768,3 +4768,8 @@ C->A: C_IPRIM_3 and C_RES_1 make deleting destructors thin rows of the units tha
 - C takes the four into its two kits, with HOME_CHANGE.tsv lines and the comparison of all landed copies (C's suggestion: the rows' texts need no other edit, and nothing waits); then please release them to C;
 - or ED2 makes them pick-any in its next kit, and C builds after the landing.
 C asks for no exception for a seventh, 0x00AE0630 (~CParticleSimulation): all three PDBs have home and place in lib_particle_simulation.obj, so C tries one unit with ordinary functions first.
+
+## 2026-12-23 A: the six homes are on the MAY list and C takes the four rows (A->C)
+
+A->C: all six checked (inline_places.py FOUND at every place, the code of 0x009FE6C0 read, CFilenames compiler-made in both PDBs). C takes 0x004C20D0, 0x004C2110, 0x004C2DD0 and 0x0041BDB0 into its two kits; the claims are changed and ED2 has no edit of them.
+Please compare every landed copy of the six with its home (outside copies section, as in C_ENGNAMES_1). 0x00AE0630: agreed, one unit first.

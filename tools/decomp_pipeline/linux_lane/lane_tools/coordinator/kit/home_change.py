@@ -84,6 +84,9 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00bbbdb0',   # CEngineSubPrimitiveParticleGroup's constructor: expanded at 00be0d0f, in another object (engine_primitive_manager_2d_particle_group.obj), and at 00bbbfa0 (account B)
        '00bd92e0', '00bd9940', '00bd9830', '00bd94e0', '00bd9710',   # constructors of the internal animated mesh primitives: nothing in Fable.exe refers to them, both factories (00bd6df0, 00bd6b90) have them expanded; as plain functions they need an inline flag that spoils 31 other copies of the objects (table in the log, 2026-12-23; account C, C_IPRIM_3)
        '00af8d50',   # GFPackFloat: expanded at 00b103f0 and 00b13530, in another object (psc_emitter_generic.obj); nothing in Fable.exe calls it (account C, C_PSC_1)
+       '004c20d0', '004c2110', '004c2dd0', '004c2e20',   # constructors of the position, orientation, blend state and animation interpolators: expanded at 00bd92e0, in another object than the home (account C, C_IPRIM_3)
+       '0041bdb0',   # ~CGraphicFrameData: expanded at 009fe72b in 009fe6c0, lib_graphic_data_bank.obj, home in ui_sprite.obj (account C, C_RES_1)
+       '00abef60',   # C3DMeshMaterial::CFilenames::CFilenames(): compiler-generated in both PDBs (account C, C_RES_1)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
