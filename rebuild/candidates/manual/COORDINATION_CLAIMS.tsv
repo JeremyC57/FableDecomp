@@ -3061,3 +3061,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00661ec0,006aee40,0056cb60,00799fb0,008e60d0,008e57d0,006689e0,006fe5b0,00877eb0,00877f40	naming	claimed	B_CALLTARGETS_2: callers with their own names
 2026-12-23	B	rebuild/include/engine/CTCRegionFollower.h	naming	claimed	B_CALLTARGETS_2: add-only opt-in, off by default
 2026-12-23	B	rebuild/include/engine/CThingFilter_OverlappingSphere.h	naming	claimed	B_CALLTARGETS_2: add-only opt-in, off by default
+2026-12-23	A	004804de,00558540,009bfb30,009c0e50,009e90c0,00a44740,00a447d0,00a5b020,00a5b370,00aa79c0,00c064d0,00c0e0f0,00c48860,00cb09a0	naming	claimed	NE4: rows of link_first/ROW_FAULTS.tsv (wrong string, exception type, constant or class table behind a relocated field)
