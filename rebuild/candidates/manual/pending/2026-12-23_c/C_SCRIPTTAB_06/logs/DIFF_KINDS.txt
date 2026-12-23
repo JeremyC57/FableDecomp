@@ -1,0 +1,247 @@
+# C_SCRIPTTAB_06: every changed line against 0a12e5c32c: 77 source files, 784 lines. X is the class the row declares.
+# lines	files	pattern
+74	74	+ public:
+74	74	+ virtual void Main();
+74	74	+ virtual void RegisterMain();
+70	70	+ virtual void Init();
+47	47	+ virtual void OnPersist(CPersistContext&);
+40	40	+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+31	31	- virtual ~X();
+17	17	- virtual void v00();
+16	6	- };
+15	15	+ (empty line)
+15	15	+ struct EmitVftable; // ...
+14	14	+ virtual ~X();
+14	14	- virtual ~X(); // ...
+12	3	- (empty line)
+5	5	+ #define FABLE_RETAIL_CCHARSTRING
+5	5	+ #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+5	5	+ #include "engine/CCountedPointer.h"
+5	5	+ #include "engine/CScriptThing.h"
+5	5	+ #include "fable_string.h"
+5	5	- }
+4	4	+ #include "stlport/fable_containers.h"
+3	3	+ #define FABLE_RETAIL_BASE_OBJECT
+3	3	- #include "engine/CScriptBase.h"
+3	3	- class CGameScriptInterfaceBase;
+3	3	- class CScriptDataBase;
+3	3	- namespace NScript {
+2	2	+ #include "engine/CGameScriptInterfaceBase.h"
+2	2	- #include "engine/CGameScriptInterface.h"
+2	2	- #include "engine/CTimer.h"
+2	2	- public: // ...
+2	2	- {
+1	1	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+1	1	+ #define FABLE_RETAIL_CHEROSOULSROUNDDEF_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
+1	1	+ #define FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CQ_BOUNTYHUNTSCRIPT_IMPLICIT_DTOR_PASS33
+1	1	+ #define FABLE_RETAIL_CQ_OPENINGGRAVEYARDSECRETPASSAGESCRIPT_CTORS
+1	1	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	+ #define FABLE_RETAIL_NSCRIPT
+1	1	+ #include "engine/CHeroSoulsRoundDef.h"
+1	1	+ #include "engine/CHeroSoulsWaveDef.h"
+1	1	+ #include "engine/CQ_BountyHuntScript.h"
+1	1	+ #include "engine/CQ_HeroSoulsArenaScript.h"
+1	1	+ #include "engine/CQ_OpeningGraveyardSecretPassageScript.h"
+1	1	+ {
+1	1	+ }
+1	1	+ };
+1	1	- #define FABLE_RETAIL_NSCRIPT
+1	1	- class CGameScriptInterface;
+
+# lines that fit no pattern, in full: 194
+00d12cb0	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+00d12cb0	- // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+00d12cb0	- //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+00d12cb0	+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8
+00d12cb0	- // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00d12cb0	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+00d12cb0	- struct __declspec(novtable) CScriptObject : CScriptBase {
+00d12cb0	-     CGameScriptInterface* m_pGame;                   // +0x40
+00d12cb0	-     void* m_pOwner;                                  // +0x44
+00d12cb0	-     CScriptObject(void* owner, CGameScriptInterface* game) : CScriptBase(), m_pGame(game), m_pOwner(owner) { }
+00d12cb0	- class CQ_BountyHuntScript : public CScriptObject {
+00d12cb0	-     unsigned char _pad48[0x80 - 0x48];
+00d12cb0	-     CTimer m_timer;                                  // +0x80
+00d12cb0	-     long _pad84;                                     // +0x84
+00d12cb0	-     long m_value88;                                  // +0x88
+00d12cb0	-     long m_value8c;                                  // +0x8c
+00d12cb0	-     long m_value90;                                  // +0x90
+00d12cb0	-     CQ_BountyHuntScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00d12cb0	- using NScript::CQ_BountyHuntScript;
+00d12cb0	-     : CScriptObject((void*)data, (CGameScriptInterface*)&game), m_value88(0), m_value8c(0), m_value90(0)
+00d12cb0	+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+00d27290	+     map();                                                               // called out of line, no copy
+00d27290	-     CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00d27290	+     CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+00d27290	- CQ_DragonBossFightScript::CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00D25410
+00d27290	+ CQ_DragonBossFightScript::CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00D25410
+00d3b010	-     CQ_FireHeartScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00d3b010	+     CQ_FireHeartScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+00d3b010	- CQ_FireHeartScript::CQ_FireHeartScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00D34470
+00d3b010	+ CQ_FireHeartScript::CQ_FireHeartScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00D34470
+00d7c700	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+00d7c700	- // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+00d7c700	- //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+00d7c700	+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8
+00d7c700	- // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00d7c700	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+00d7c700	- struct __declspec(novtable) CScriptObject : CScriptBase {
+00d7c700	-     CGameScriptInterface* m_pGame;                   // +0x40
+00d7c700	-     void* m_pOwner;                                  // +0x44
+00d7c700	-     CScriptObject(void* owner, CGameScriptInterface* game) : CScriptBase(), m_pGame(game), m_pOwner(owner) { }
+00d7c700	- class CQ_HeroSoulsArenaScript : public CScriptObject {
+00d7c700	-     unsigned char _pad48[0x58 - 0x48];
+00d7c700	-     CTimer m_timer;                                  // +0x58
+00d7c700	-     long m_value5c;                                  // +0x5c
+00d7c700	-     long m_value60;                                  // +0x60
+00d7c700	-     long m_value64;                                  // +0x64
+00d7c700	-     CQ_HeroSoulsArenaScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00d7c700	- using NScript::CQ_HeroSoulsArenaScript;
+00d7c700	-     : CScriptObject((void*)data, (CGameScriptInterface*)&game), m_value5c(0), m_value60(0), m_value64(0)
+00d7c700	+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+00d80c30	- // Leaf: ??0CQ_HeroSoulsBriarScript
+00d80c30	+ // Leaf: ??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z
+00d83350	+ extern "C" void* __cdecl malloc(unsigned int __n);       // 0x00BFEA0E
+00d83350	+ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+00d83350	+     _Tp* allocate(unsigned int __n) { return (_Tp*)malloc(__n * sizeof(_Tp)); }
+00d83350	+     _STLP_alloc_proxy(_Value __p) : _M_data(__p) { }
+00d83350	+     _Rb_tree_base() : _M_header((_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
+00d83350	+     void _M_empty_initialize()
+00d83350	+         this->_M_header._M_data->_M_color = 0;
+00d83350	+         _M_root() = 0;
+00d83350	+         _M_leftmost() = this->_M_header._M_data;
+00d83350	+         _M_rightmost() = this->_M_header._M_data;
+00d83350	+     _Rb_tree() : _M_node_count(0) { _M_empty_initialize(); }
+00d83350	+     map() : _M_t() { }
+00d835a0	- NScript::CQ_HeroSoulsMotherScript::CQ_HeroSoulsMotherScript(void* data, CGameScriptInterface* game)
+00d835a0	-     : CQuestScriptObject(data, game)
+00da2f90	-     CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00da2f90	+     CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+00da2f90	- CQ_MinionCampScript::CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00D9E210
+00da2f90	+ CQ_MinionCampScript::CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00D9E210
+00dc2570	- // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00dc2570	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+00dc2570	- // Respell (agent BEH57, 2026-12-07, R56-3): the constructor's made-up self ??0CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z is the PDB
+00dc2570	- //   ??0CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (FableWin): (CScriptDataBase* data,
+00dc2570	- //   CGameScriptInterfaceBase& game), the signature its Alloc calls; narrow port on R37-2 / R51-C terms
+00dc2570	- //   (the row's local models are unchanged; strict headers fail as at HEAD). Same bytes.
+00dc2570	- struct __declspec(novtable) CQuestScriptObject : CScriptBase {   // the argument-carrying intermediate base (landed model)
+00dc2570	-     CGameScriptInterfaceBase* Game;                         // +0x40 (second argument)
+00dc2570	-     void*                 Data;                         // +0x44 (first argument, the script data)
+00dc2570	-     CQuestScriptObject(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), Data(data) { }
+00dc2570	- class CCharString { public:
+00dc2570	-     void* PStringData;
+00dc2570	-     CCharString();                                      // 0x0099E4B0
+00dc2570	- class CQ_OpeningGraveyardSecretPassageScript : public CQuestScriptObject { public:   // retail 0x74 bytes, vtable 0x012DA11C
+00dc2570	-     bool finished_quest;                                // +0x48
+00dc2570	-     bool DoorChange;                                    // +0x49
+00dc2570	-     bool ZombieCamPlayed;                               // +0x4a
+00dc2570	-     bool skeleton_visited;                              // +0x4b
+00dc2570	-     bool doors_open;                                    // +0x4c
+00dc2570	-     bool GravekeeperIntroduced;                         // +0x4d
+00dc2570	-     bool GravekeeperCutsceneStart;                      // +0x4e
+00dc2570	-     bool UndeadCutscenePlayed;                          // +0x4f
+00dc2570	-     bool UndeadCutsceneStarted;                         // +0x50
+00dc2570	-     bool SkeletonStuff[4];                              // +0x51
+00dc2570	-     bool MissionSucceeded;                              // +0x55
+00dc2570	-     bool MissionFailed;                                 // +0x56
+00dc2570	-     bool DoorClosed;                                    // +0x57
+00dc2570	-     CCharString hero_object[4];                         // +0x58
+00dc2570	-     bool LieutenantAround;                              // +0x68
+00dc2570	-     long FriendliesKilled;                              // +0x6c
+00dc2570	-     bool VisitorsAttacked;                              // +0x70
+00dc2570	-     CQ_OpeningGraveyardSecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00dc2570	- CQ_OpeningGraveyardSecretPassageScript::CQ_OpeningGraveyardSecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00dc2570	-     : CQuestScriptObject(data, game)
+00dc2570	+ NScript::CQ_OpeningGraveyardSecretPassageScript::CQ_OpeningGraveyardSecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+00dc2570	+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+00dd1f40	-     CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00dd1f40	+     CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+00dd1f40	- CQ_OrchardFarmRaidScript::CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00DCC040
+00dd1f40	+ CQ_OrchardFarmRaidScript::CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00DCC040
+00debcb0	-     CQ_RansomVictimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00debcb0	+     CQ_RansomVictimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+00debcb0	- CQ_RansomVictimScript::CQ_RansomVictimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00DE0320
+00debcb0	+ CQ_RansomVictimScript::CQ_RansomVictimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00DE0320
+00df10d0	+     map();                                                               // called out of line, no copy
+00df10d0	-     CQ_SecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00df10d0	+     CQ_SecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+00df10d0	- CQ_SecretPassageScript::CQ_SecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00DEC7F0
+00df10d0	+ CQ_SecretPassageScript::CQ_SecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00DEC7F0
+00dfa020	- template <class T> struct allocator {                  // STLport allocator<T>: empty
+00dfa020	-     allocator() { }
+00dfa020	- template <class T> struct _STLP_alloc_proxy : allocator<T> {
+00dfa020	-     T* _M_data;
+00dfa020	-     _STLP_alloc_proxy(const allocator<T>& a, T* p) : allocator<T>(a), _M_data(p) { }
+00dfa020	- template <class T> struct _Vector_base {
+00dfa020	-     T*                    _M_start;
+00dfa020	-     T*                    _M_finish;
+00dfa020	-     _STLP_alloc_proxy<T>  _M_end_of_storage;
+00dfa020	-     _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0) { }
+00dfa020	- template <class T> struct vector : _Vector_base<T> {   // STLport vector<T>, 12 bytes in retail
+00dfa020	-     vector() : _Vector_base<T>(allocator<T>()) { }
+00dfa020	-     vector<CScriptThing> AllCreatures;                  // +0x48
+00dfa020	+     std::vector<CScriptThing> AllCreatures;                  // +0x48
+00e0af60	- class CCharString { public: void* PStringData; CCharString(); };   // default ctor 0x0099E4B0
+00e0af60	+ class CCharString { public: void* PStringData; CCharString(); ~CCharString(); };   // default ctor 0x0099E4B0
+00e0e760	- template <class T> struct allocator {                  // STLport allocator<T>: empty
+00e0e760	-     allocator() { }
+00e0e760	- template <class T> struct _STLP_alloc_proxy : allocator<T> {
+00e0e760	-     T* _M_data;
+00e0e760	-     _STLP_alloc_proxy(const allocator<T>& a, T* p) : allocator<T>(a), _M_data(p) { }
+00e0e760	- template <class T> struct _Vector_base {
+00e0e760	-     T*                    _M_start;
+00e0e760	-     T*                    _M_finish;
+00e0e760	-     _STLP_alloc_proxy<T>  _M_end_of_storage;
+00e0e760	-     _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0) { }
+00e0e760	- template <class T> struct vector : _Vector_base<T> {   // STLport vector<T>, 12 bytes in retail
+00e0e760	-     vector() : _Vector_base<T>(allocator<T>()) { }
+00e0e760	-     vector<CScriptThing> activation_points;             // +0x60
+00e0e760	-     vector<CScriptThing> boss_points;                   // +0x6c
+00e0e760	+     std::vector<CScriptThing> activation_points;             // +0x60
+00e0e760	+     std::vector<CScriptThing> boss_points;                   // +0x6c
+00e46a50	+     map();                                                               // called out of line, no copy
+00e46a50	-     CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00e46a50	+     CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+00e46a50	- CV_BordelloScript::CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E398F0
+00e46a50	+ CV_BordelloScript::CV_BordelloScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E398F0
+00e477f0	-     CV_BanditCampPathScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00e477f0	+     CV_BanditCampPathScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+00e477f0	- CV_BanditCampPathScript::CV_BanditCampPathScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E46BD0
+00e477f0	+ CV_BanditCampPathScript::CV_BanditCampPathScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E46BD0
+00e54290	+ // Flags: /O2 /Oy /W3 /EHsc
+00e62780	-     CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00e62780	+     CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+00e62780	- CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E5D140
+00e62780	+ CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E5D140
+00e68eb0	+     map();                                                               // called out of line, no copy
+00e68eb0	-     CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00e68eb0	+     CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+00e68eb0	- CV_ChickenKickingScript::CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E62830
+00e68eb0	+ CV_ChickenKickingScript::CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E62830
+00e7b2e0	-     CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00e7b2e0	+     CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+00e7b2e0	- CV_ExposeMayorScript::CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00E755F0
+00e7b2e0	+ CV_ExposeMayorScript::CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00E755F0
+00ea80a0	- NScript::CV_MazeResearchScript::CV_MazeResearchScript(void* data, CGameScriptInterface* game)
+00ea80a0	-     : CQuestScriptObject(data, game)
+00eb6ab0	-     CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00eb6ab0	+     CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+00eb6ab0	- CV_MurderTwistFinalScript::CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00EAE910
+00eb6ab0	+ CV_MurderTwistFinalScript::CV_MurderTwistFinalScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00EAE910
+00edad10	-     CV_TalentlessBardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00edad10	+     CV_TalentlessBardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+00edad10	- CV_TalentlessBardScript::CV_TalentlessBardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00ED76E0
+00edad10	+ CV_TalentlessBardScript::CV_TalentlessBardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00ED76E0
+00ee40f0	+     map();                                                               // called out of line, no copy
+00ee40f0	-     CV_TravellingHeroesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00ee40f0	+     CV_TravellingHeroesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+00ee40f0	- CV_TravellingHeroesScript::CV_TravellingHeroesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00EDEBA0
+00ee40f0	+ CV_TravellingHeroesScript::CV_TravellingHeroesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00EDEBA0
+00ee8c30	+     map();                                                               // called out of line, no copy
+00ee8c30	-     CCS_OakValeRevisitedScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00ee8c30	+     CCS_OakValeRevisitedScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
+00ee8c30	- CCS_OakValeRevisitedScript::CCS_OakValeRevisitedScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00EE8100
+00ee8c30	+ CCS_OakValeRevisitedScript::CCS_OakValeRevisitedScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00EE8100
