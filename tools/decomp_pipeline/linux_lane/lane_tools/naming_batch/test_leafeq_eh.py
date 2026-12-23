@@ -187,6 +187,22 @@ class HomeChange(unittest.TestCase):
     def test_gate_needs_a_clean_strongdef(self):
         self.stops(self.gate(self.kit(self.GOOD), clash='CLASH\t%s (pickany) v 0x00C69930 (strong): y\n' % R1), 'not clean'); self.stops(self.gate(self.kit(self.GOOD), clash='CLASH\t00c69930 (strong) v 0x%s (pickany): y\n' % R1.upper()), 'not clean')
         self.assertEqual(self.gate(self.kit(self.GOOD), clash='CLASH\t00c69930 (strong) v 0x00C69940 (pickany): y\n')[0], 0); self.stops(self.gate(self.kit(self.GOOD), strong=False), 'no result of the strong-definition check')
+    def said(self, d, sel, objs=True, more=''):
+        self.gate(d, sel, objs=objs); m = d + '/m'; open(m, 'a').write(more)
+        r = subprocess.run([sys.executable, os.path.join(KT, 'home_change.py'), '--report', d, m], capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stderr); return r.stdout
+    def test_report_names_every_change(self):
+        self.assertIn('%s NODUPLICATES -> ANY stated in HOME_CHANGE.tsv' % R1, self.said(self.kit(self.GOOD), (1, 2)))
+        self.assertIn('%s NODUPLICATES -> ANY NOT STATED' % R1, self.said(self.kit(), (1, 2))); self.assertIn('%s NODUPLICATES -> ANY NOT STATED' % R1, self.said(tempfile.mkdtemp(dir=TMP), (1, 2)))
+        self.assertIn('%s ANY -> NODUPLICATES NOT STATED' % R1, self.said(self.kit(), (2, 1)))
+        self.assertEqual(self.said(self.kit(), (1, 1)), 'SELECTION_CHANGE summary: 1 rows measured, 1 unchanged, 0 changed, 0 not measured\n')
+    def test_report_says_what_it_could_not_measure(self):
+        o = self.said(self.kit(), (1, 2), objs=False); self.assertIn('not measured: its function is not found in the HEAD object', o); self.assertIn('0 rows measured, 0 unchanged, 0 changed, 1 not measured', o)
+        x = os.path.join(TMP, 'junk.obj'); open(x, 'wb').write(b'no object'); o = self.said(self.kit(), (1, 2), more='\t'.join([R2, x, x, 'a', 'b']) + '\nshort line\n')
+        self.assertIn(R2 + ' not measured: ', o); self.assertIn('unreadable line: short line', o); self.assertIn('1 rows measured, 0 unchanged, 1 changed, 2 not measured', o)
+    def test_kind(self):
+        for leaf, k in (('??_GCItemList@@UAEPAXI@Z', 'deleting destructor'), ('??_ECItemList@@UAEPAXI@Z', 'deleting destructor'), ('??$__find@PAH@std@@YAPAHPAH0@Z', 'template'),
+                        ('??1?$PKCTRList@UCItem@@@@UAE@XZ', 'template'), ('?Find@?$PKCTRList@UCItem@@@@UAEPAUCItem@@PBU2@@Z', 'template'), ('??1CItemList@@UAE@XZ', ''), ('??0CItemList@@QAE@J@Z', ''),
+                        ('?Set@CThing@@QAEXABV?$vector@H@std@@@Z', ''), ('?Run@CThing@@QAEXXZ', ''), ('??_7CItemList@@6B@', '')): self.assertEqual(HC.kind(leaf), k, leaf)
     def test_malformed(self):
         for d in (self.kit(self.GOOD, head='address\tfrom\tto'), self.kit(self.GOOD[:3]), self.kit(self.GOOD[:3] + ('',)), self.kit(self.GOOD, self.GOOD), self.kit((R1.upper(),) + self.GOOD[1:])): self.assertEqual(self.gate(d)[0], 1); self.assertEqual(self.eh(d)[0], 1)
     def test_options(self):

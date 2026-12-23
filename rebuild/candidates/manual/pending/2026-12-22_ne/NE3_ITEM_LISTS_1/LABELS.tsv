@@ -1,0 +1,66 @@
+address	name	evidence
+00c098b0	PKCTRList<CItem>::~PKCTRList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C09E00
+00c098c0	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>::~PKCTRKeyedList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor in slot 4 of table 0x012B1D98
+00c09b60	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>::~PKCTRKeyedList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor in slot 4 of table 0x012B1D50
+00c09b70	CItemList::~CItemList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor in slot 4 of table 0x012B1B78
+00c09bc0	PKCTRList<CItem>::MorphToArray	descriptive (libpk, no PDB or RTTI): slot 5 of table 0x012B1BC0 and of the four lists over it
+00c09bd0	PKCTRList<CItem>::MorphToTree	descriptive (libpk, no PDB or RTTI): slot 6 of table 0x012B1BC0 and of the four lists over it
+00c09be0	PKCTRList<CItem>::Find	descriptive (libpk, no PDB or RTTI): slot 7 of table 0x012B1BC0 and of the four lists over it
+00c09c00	PKCTRList<CItem>::Remove	descriptive (libpk, no PDB or RTTI): slot 8 of table 0x012B1BC0 and of the four lists over it
+00c09c20	PKCTRList<CItem>::Add	descriptive (libpk, no PDB or RTTI): slot 9 of table 0x012B1BC0 and of the four lists over it
+00c09c40	PKCTRList<CItem>::GetFirst	descriptive (libpk, no PDB or RTTI): slot 10 of table 0x012B1BC0 and of the four lists over it
+00c09c50	PKCTRList<CItem>::GetLast	descriptive (libpk, no PDB or RTTI): slot 11 of table 0x012B1BC0 and of the four lists over it
+00c09c60	PKCTRList<CItem>::GetItemByIndex	descriptive (libpk, no PDB or RTTI): slot 12 of table 0x012B1BC0 and of the four lists over it
+00c09c70	PKCTRList<CItem>::Reserve	descriptive (libpk, no PDB or RTTI): slot 14 of table 0x012B1BC0 and of the four lists over it
+00c09c80	PKCTRList<CItem>::GetCount	descriptive (libpk, no PDB or RTTI): slot 15 of table 0x012B1BC0 and of the four lists over it
+00c09c90	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>::TransferAllFrom	descriptive (libpk, no PDB or RTTI): slot 16 of table 0x012B1B78 and 0x012B1D98
+00c09d00	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>::FindByKey	descriptive (libpk, no PDB or RTTI): slot 17 of table 0x012B1B78 and 0x012B1D98
+00c09d20	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>::IsEqual	descriptive (libpk, no PDB or RTTI): slot 0 of table 0x012B1B78 and 0x012B1D98
+00c09d50	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>::IsLess	descriptive (libpk, no PDB or RTTI): slot 1 of table 0x012B1B78 and 0x012B1D98
+00c09d70	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>::IsKeyEqual	descriptive (libpk, no PDB or RTTI): slot 2 of table 0x012B1B78 and 0x012B1D98
+00c09d90	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>::IsKeyLess	descriptive (libpk, no PDB or RTTI): slot 3 of table 0x012B1B78 and 0x012B1D98
+00c09dc0	CItemList::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B1B78; the list sorted by CItem::GetHash
+00c09de0	PKCTRList<CItem>::PKCTRList	descriptive (libpk, no PDB or RTTI): stores table 0x012B1BC0; asserts in PKCTRList.h
+00c09e00	PKCTRList<CItem>::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B1BC0
+00c09f30	CItemKeyList::~CItemKeyList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor in slot 4 of table 0x012B1C40
+00c09f80	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>::TransferAllFrom	descriptive (libpk, no PDB or RTTI): slot 16 of table 0x012B1C40 and 0x012B1D50
+00c09ff0	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>::FindByKey	descriptive (libpk, no PDB or RTTI): slot 17 of table 0x012B1C40 and 0x012B1D50
+00c0a010	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>::IsEqual	descriptive (libpk, no PDB or RTTI): slot 0 of table 0x012B1C40 and 0x012B1D50
+00c0a040	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>::IsLess	descriptive (libpk, no PDB or RTTI): slot 1 of table 0x012B1C40 and 0x012B1D50
+00c0a060	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>::IsKeyEqual	descriptive (libpk, no PDB or RTTI): slot 2 of table 0x012B1C40 and 0x012B1D50
+00c0a080	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>::IsKeyLess	descriptive (libpk, no PDB or RTTI): slot 3 of table 0x012B1C40 and 0x012B1D50
+00c0a0a0	PKCTRList<CItem>::ForEach	descriptive (libpk, no PDB or RTTI): slot 13 of table 0x012B1BC0 and of the four lists over it
+00c0a0f0	PKCTRItemAdapter<CItem>::~PKCTRItemAdapter	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C0A140
+00c0a120	PKCTRItemAdapter<CItem>::Visit	descriptive (libpk, no PDB or RTTI): hands the visited item to the visitor
+00c0a140	PKCTRItemAdapter<CItem>::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): deleting destructor of the adapter ForEach builds
+00c0a450	CItemKeyList::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B1C40
+00c0a4b0	PKCTRKeyedList<CItem,unsigned long,&CItem::GetKey>::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B1D50
+00c0a4f0	PKCTRKeyedList<CItem,unsigned long,&CItem::GetHash>::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B1D98
+00c0a5c0	CItemKeyList::CItemKeyList	descriptive (libpk, no PDB or RTTI): stores table 0x012B1C40; the list sorted by CItem::GetKey, the first list of the dispatcher
+00c0a6d0	CItemDispatcher::CItemDispatcher	descriptive (libpk, no PDB or RTTI): builds the two item lists; the class CItem::Attach and Detach take
+00c10150	CCollectFreeMatchesA::Visit	descriptive (libpk, no PDB or RTTI): visitor of CItemDispatcher::ReleaseBank
+00c10190	CCollectFreeMatchesB::Visit	descriptive (libpk, no PDB or RTTI): visitor of CItemDispatcher::ReleaseBank
+00c10320	CItemDispatcher::~CItemDispatcher	descriptive (libpk, no PDB or RTTI): detaches the items from this object and destroys its two lists
+00c104f0	CItemDispatcher::ReleaseBank	descriptive (libpk, no PDB or RTTI): called by 0x00C08940 with the bank it also hands to CSoundEventManager::ReleaseBank; frees the items whose table uses it
+00c10720	CCollectAllItems::Visit	descriptive (libpk, no PDB or RTTI): visitor of CItemDispatcher::RunAllItems
+00c10790	CValidateKeyedItems::Visit	descriptive (libpk, no PDB or RTTI): visitor of CItemDispatcher::ValidateAllItems
+00c107c0	CValidateHashedItems::Visit	descriptive (libpk, no PDB or RTTI): visitor of CItemDispatcher::ValidateAllItems
+00c1ec70	CItem::ReleaseBank	descriptive (libpk, no PDB or RTTI): takes the entries of the bank CItemDispatcher::ReleaseBank hands on out of the item's table and answers their number
+00c1ecf0	CItem::Contains	descriptive (libpk, no PDB or RTTI): searches the entries of the item's table
+00c1ee00	CItemAction::CItemAction	descriptive (libpk, no PDB or RTTI): stores the dispatcher and the item, then CItemDispatcher::RunAllItems runs it
+00c1f690	CHashedItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 0 of its table: the getter CItemKeyList 0x012B1C40 sorts by, through the vcall thunk of slot 0
+00c1f6a0	CHashedItem::GetHash	descriptive (libpk, no PDB or RTTI): slot 1 of its table: the getter CItemList 0x012B1B78 sorts by, through the vcall thunk of slot 1
+00c1f770	CKeyedItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 0 of its table: the getter CItemKeyList 0x012B1C40 sorts by, through the vcall thunk of slot 0
+00c1f780	CKeyedItem::GetHash	descriptive (libpk, no PDB or RTTI): slot 1 of its table: the getter CItemList 0x012B1B78 sorts by, through the vcall thunk of slot 1
+00c1f830	CKeyedRowItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 0 of its table: the getter CItemKeyList 0x012B1C40 sorts by, through the vcall thunk of slot 0
+00c1f840	CKeyedRowItem::GetHash	descriptive (libpk, no PDB or RTTI): slot 1 of its table: the getter CItemList 0x012B1B78 sorts by, through the vcall thunk of slot 1
+00c1f8f0	CKeyedListItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 0 of its table: the getter CItemKeyList 0x012B1C40 sorts by, through the vcall thunk of slot 0
+00c1f900	CKeyedListItem::GetHash	descriptive (libpk, no PDB or RTTI): slot 1 of its table: the getter CItemList 0x012B1B78 sorts by, through the vcall thunk of slot 1
+00c1f9b0	CKeyedTableItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 0 of its table: the getter CItemKeyList 0x012B1C40 sorts by, through the vcall thunk of slot 0
+00c1f9c0	CKeyedTableItem::GetHash	descriptive (libpk, no PDB or RTTI): slot 1 of its table: the getter CItemList 0x012B1B78 sorts by, through the vcall thunk of slot 1
+00c1fa70	CHashedRowItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 0 of its table: the getter CItemKeyList 0x012B1C40 sorts by, through the vcall thunk of slot 0
+00c1fa80	CHashedRowItem::GetHash	descriptive (libpk, no PDB or RTTI): slot 1 of its table: the getter CItemList 0x012B1B78 sorts by, through the vcall thunk of slot 1
+00c1fb50	CHashedListItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 0 of its table: the getter CItemKeyList 0x012B1C40 sorts by, through the vcall thunk of slot 0
+00c1fb60	CHashedListItem::GetHash	descriptive (libpk, no PDB or RTTI): slot 1 of its table: the getter CItemList 0x012B1B78 sorts by, through the vcall thunk of slot 1
+00c1fc30	CHashedTableItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 0 of its table: the getter CItemKeyList 0x012B1C40 sorts by, through the vcall thunk of slot 0
+00c1fc40	CHashedTableItem::GetHash	descriptive (libpk, no PDB or RTTI): slot 1 of its table: the getter CItemList 0x012B1B78 sorts by, through the vcall thunk of slot 1

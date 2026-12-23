@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""home_change.py <kit> <measure.tsv> <STRONGDEF.txt> : the kit file HOME_CHANGE.tsv (address, from, to, rule), one line per row whose own COMDAT selection
+"""home_change.py --report <kit> <measure.tsv> : prints every row whose own COMDAT selection changes, stated or not (measure.tsv: all rows of the kit).
+home_change.py <kit> <measure.tsv> <STRONGDEF.txt> : the kit file HOME_CHANGE.tsv (address, from, to, rule), one line per row whose own COMDAT selection
 changes on purpose from NODUPLICATES (a strong home) to ANY (pick-any), with the rule that allows it.
 The file only states a change; for now it may hold these rows and nothing else: the five reverb rows (EXTRA_RULES 2026-12-22: the owner lets these five
 land in the compiler-generated form, and such a function is pick-any), the four libpk item destructors (EXTRA_RULES 2026-12-23: the same answer for
@@ -65,6 +66,32 @@ def main(kit, measure, strongdef):
             bad += ['%s: %s: the strong-definition check is not clean: %s' % (FILE, a, l[:200]) for a in lines if l.startswith('CLASH\t') and a in l.lower()]
     for x in bad: print(x)
     return 1 if bad else 0
+def kind(leaf):
+    """what makes a function pick-any by itself: 'template' (a template function, or a member of a class template or of a class inside one), 'deleting destructor', or ''"""
+    if re.match(r'\?\?_[GE]', leaf): return 'deleting destructor'
+    if leaf.startswith('??$'): return 'template'
+    # the scope is what stands before the first @@ of the name; an argument type behind it does not count
+    q = leaf[1:]; i = 0
+    if q.startswith('?'): q = re.sub(r'^\?(_[0-9A-Z]|[0-9A-Z])', '', q)
+    else: q = q.split('@', 1)[1] if '@' in q else ''
+    return 'template' if q.startswith('?$') else ''
+def report(kit, measure):
+    """every selection change of the kit's rows, stated or not; it only reports, a wrong HOME_CHANGE.tsv is stopped by main()"""
+    lines, _ = read(kit); n = same = 0; out = []
+    for l in open(measure, encoding='utf-8').read().splitlines():
+        q = l.split('\t')
+        if len(q) != 5: out.append('SELECTION_CHANGE unreadable line: %s' % l[:120]); continue
+        try: a, b = (selection(p, x) if os.path.exists(p) else None for p, x in ((q[1], q[3]), (q[2], q[4])))
+        except Exception as e: out.append('SELECTION_CHANGE %s not measured: %s: %s' % (q[0], type(e).__name__, str(e)[:120])); continue      # a report never stops a landing
+        if a is None or b is None: out.append('SELECTION_CHANGE %s not measured: its function is not found in the %s object' % (q[0], 'HEAD' if a is None else 'new')); continue
+        n += 1
+        if a == b: same += 1; continue
+        k = kind(q[4])
+        out.append('SELECTION_CHANGE %s %s -> %s %s %s' % (q[0], name(a), name(b), 'stated in ' + FILE if q[0] in lines else 'NOT STATED (%s)' % (k or 'no template and no deleting destructor'), q[4]))
+    for x in out: print(x)
+    print('SELECTION_CHANGE summary: %d rows measured, %d unchanged, %d changed, %d not measured' % (n, same, n - same, len(out) - (n - same)))
+    return 0
 if __name__ == '__main__':
+    if len(sys.argv) == 4 and sys.argv[1] == '--report': sys.exit(report(*sys.argv[2:4]))
     if len(sys.argv) != 4: sys.exit(__doc__)
     sys.exit(main(*sys.argv[1:4]))

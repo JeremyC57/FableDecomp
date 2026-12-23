@@ -1,0 +1,5 @@
+address	from	to	rule
+00c09b70	NODUPLICATES	ANY	inline function of a shared header with a harness home; coordinator 2026-12-23, home_change.py MAY list
+00c09f30	NODUPLICATES	ANY	inline function of a shared header with a harness home; coordinator 2026-12-23, home_change.py MAY list
+00c0a5c0	NODUPLICATES	ANY	inline function of a shared header with a harness home; coordinator 2026-12-23, home_change.py MAY list
+00c0a610	NODUPLICATES	ANY	inline function of a shared header with a harness home; coordinator 2026-12-23, home_change.py MAY list

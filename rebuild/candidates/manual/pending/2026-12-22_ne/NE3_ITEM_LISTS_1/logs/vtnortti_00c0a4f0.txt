@@ -1,0 +1,16 @@
+??_7?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1d98
+00c0a4f0.obj ??_7?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@6B@ retail 012b1d98 slots 18 OK notes 0
+  4 OK 00c0a4f0 ??_E?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b1de0 starts here: its address is stored by the instruction at 00c0a519
+??_7?$PKCTRList@UCItem@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1bc0
+00c0a4f0.obj ??_7?$PKCTRList@UCItem@@@@6B@ retail 012b1bc0 slots 16 OK notes 0
+  4 OK 00c09e00 ??_E?$PKCTRList@UCItem@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b1c00 starts here: its address is stored by the instruction at 00c09e26
+??_7CItemList@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1b78
+00c0a4f0.obj ??_7CItemList@@6B@ retail 012b1b78 slots 18 OK notes 0
+  4 OK 00c09dc0 ??_ECItemList@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b1bc0 starts here: its address is stored by the instruction at 00c09de6
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+00c0a4f0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
