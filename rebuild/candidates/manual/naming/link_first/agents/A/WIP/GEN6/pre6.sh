@@ -1,6 +1,6 @@
 #!/bin/bash
 # pre6.sh KIT: pre-check, kit_tests and new-self scan of a built kit in $W
-K=$1; D=$KITS/$K; CL="$L/unnew.sh $KEEP/GEN_OPEN_1/edits.patch $KEEP/GEN_SDK_3/edits.patch $S/keep/MAIN/gate_patches_3.patch"; O=$L/pre/$K; cd $W; CO=tools/decomp_pipeline/linux_lane/lane_tools/link_first/coordinator
+K=$1; D=$KITS/$K; CL="$L/unnew.sh $KEEP/GEN_OPEN_1/edits.patch $KEEP/GEN_SDK_3/edits.patch"; O=$L/pre/$K; cd $W; CO=tools/decomp_pipeline/linux_lane/lane_tools/link_first/coordinator
 $CL; [ -n "$GP" ] && { git checkout -q -- tools; git apply $GP || exit 1; }; rm -rf $O; mkdir -p $O $D/logs
 P=rebuild/candidates/manual/pending/2026-12-23_gen/$K; rm -rf $P; mkdir -p $P; cp -r $D/. $P/   # the gate wants the kit inside the repository
 LAND_PRE=1 bash $S/gate_slot.sh bash $P/land_check.sh $O > $D/logs/precheck.log 2>&1; tail -4 $D/logs/precheck.log | cut -c1-600

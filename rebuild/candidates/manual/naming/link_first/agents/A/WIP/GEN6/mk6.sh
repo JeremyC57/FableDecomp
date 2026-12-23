@@ -1,7 +1,7 @@
 #!/bin/bash
 # mk6.sh KIT KDIR [--headers]: build a kit from KDIR (edits.patch, HAND.tsv, HANDOWN.in, KIT.tsv, side inputs) at origin/FullDecomp in $W
 KIT=$1; K=$L/kb/$KIT; rm -rf $K; mkdir -p $K; cp $2/* $K/; OUT=$KITS/$KIT; RB=tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py; cd $W || exit 1; export FABLE_CENSUS_CACHE=$CENSUS_CACHE
-$L/unnew.sh $KEEP/GEN_OPEN_1/edits.patch $KEEP/GEN_SDK_3/edits.patch $S/keep/MAIN/gate_patches_3.patch; git fetch -q origin && git checkout -q --detach origin/FullDecomp || exit 1; echo "AT $(git rev-parse --short=10 HEAD)"; rm -rf $OUT; mkdir -p $OUT/logs
+$L/unnew.sh $KEEP/GEN_OPEN_1/edits.patch $KEEP/GEN_SDK_3/edits.patch; git fetch -q origin && git checkout -q --detach origin/FullDecomp || exit 1; echo "AT $(git rev-parse --short=10 HEAD)"; rm -rf $OUT; mkdir -p $OUT/logs
 [ -n "$GP" ] && { git checkout -q -- tools; git apply $GP || exit 1; }; python3 $RB prep $K/KIT.tsv $OUT --cache $CENSUS_CACHE 2>&1 | tail -4
 git apply $K/edits.patch || { echo PATCH_FAILS; exit 1; }
 rm -rf $K/src $K/new; mkdir -p $K/src; for a in $(cut -f1 $K/HANDOWN.in | sort -u); do f=$(ls rebuild/src/compiled/*/*/*_$a.cpp); cp $f $K/src/$a.cpp; t=$(ls rebuild/tests/*/*/*_${a}_test.cpp); cp $t $K/src/${a}_test.cpp; git checkout -q -- $f $t; done

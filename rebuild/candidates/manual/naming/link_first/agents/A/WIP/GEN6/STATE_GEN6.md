@@ -64,3 +64,8 @@ What blocks the link: every name INSIDE g_SalCaps (0139c988) and, now that 01224
   A constructor row that emits its table on the shared templates needs them renamed in the same kit (a slot that disagrees is fixed, never recorded). So GEN_CTR_1 is 290 rows plus about 180, and closes no open name: tell main, propose it waits.
 - RULING (main, 03:15): GEN_CTR_1 waits until the exe links. The note above (290 rows, 180 slot functions with stand-in names) is the starting point. Order now: GEN_OPEN_1, CODA kit, LK2's list.
 - CODA kit: 16 unwind rows added to HAND.tsv (01212460 012133c0 0121343b, six of 00c49650, seven of 00c49820; claims granted). 00c3fd20 needs FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR (a differing ??_GCCodaObjectBase copy).
+
+## 03:52 UTC
+- GEN_OPEN_1 handed over: 21 rows, built at af5c8746f3, pre-check 21/21 moves, tests 21/21, leafeq 21/21, no copy gained, ship.sh dry rc 0.
+- CODA kit builds: `both.sh GEN_CODA_1 <keep>/GEN_SDK_3 coda --headers` (mk6 then pre6). The merged tools are on FullDecomp, no tool patch any more. 0x00C3FD20 is hand-staged with /EHsc (CATALOG_EDITS.in).
+- comdat trap: a unit that defines an empty destructor inlines it into its ??_G copy; `#pragma auto_inline(off)` around the definition keeps the copy equal to the landed one (0x00C62E10).
