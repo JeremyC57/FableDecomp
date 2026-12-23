@@ -3573,3 +3573,4 @@ date	account	item	kind	status	note
 2026-12-23	A	0x00C0FC00	naming	claimed	NE4: the four lists of the sound bank (NE3_BANK_LISTS_1)
 2026-12-23	A	0x01211220	naming	claimed	NE4: the four lists of the sound bank (NE3_BANK_LISTS_1)
 2026-12-23	A	0x012112E0	naming	claimed	NE4: the four lists of the sound bank (NE3_BANK_LISTS_1)
+2026-12-23	C	0088ea50,00890710,00896a30,0089ac10,0089bcd0,0089bd90,0089d970,0089dc70,0089dd30,008a0cb0,008a1890,00d1e3e0,00eff930	naming	claimed	C_SCRIPTTABLES: rows and names B released for the script class tables (RS1, G09 and G00_NAMES_HELD_B)
