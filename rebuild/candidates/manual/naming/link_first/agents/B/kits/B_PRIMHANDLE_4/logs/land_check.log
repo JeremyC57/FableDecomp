@@ -1,0 +1,137 @@
+[gate_slot] slot 1 04:58:01 nice -n 10 bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh $S/wt_b6/rebuild/candidates/manual/pending/2026-12-22_b6/B_PRIMHANDLE_4 $S/p9_b6/gate/B_PRIMHANDLE_4
+[step 0] 04:58:04 +0s
+[step 0b] 04:58:17 +13s
+[step 0e] 04:58:28 +24s
+header snapshot: 17 staged sources / tests (0 new); HDR_AS_HEAD 4 rows
+[step 1] 04:58:29 +25s
+include_gate: 17 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 36 file(s)
+placeholder_gate: 19 staged files, 0 new placeholder identifiers
+[step 1e] 04:58:34 +30s
+header policy: 17 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 04:58:34 +30s
+oracle edits 0
+rows: 0; owners: 17
+[step 2] 04:58:35 +31s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 04:58:36 +32s
+table lines 10 to apply; 0 adds already in the table
+{'add': 10} misses 0
+multi-target before 32 after 33 new ['_$E1']
+self_symbols lines added 15 replaced (in-place rows) 2
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 786, now 786; widened or new 0
+respelt selves 15; descriptive lines left on an old spelling 0
+[step 3d] 04:58:38 +34s
+orphan check: 0 symbols lose their last address
+[step 3b] 04:58:39 +35s
+# residual binders: 0
+[step 4] 04:58:39 +35s
+regrade 17 / 17 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 04:59:00 +56s
+CALLTARGETS B_PRIMHANDLE_4: 225 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 4 funclet rows left out
+[step 4b] 04:59:00 +56s
+header includers to check 33 via 3 headers
+header equivalence: 33 includers, 2 differ (kit rows only: yes)
+[step 4w] 04:59:04 +60s
+datum witnesses: none
+[step 4p] 04:59:04 +60s
+einit proc anchors: none; einit thunks: none
+[step 5] 04:59:04 +60s
+005814e5 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+005814e5 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+00641ae0 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00641ae0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00727d00 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00727d00 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00731ea0 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00731ea0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+0077b350 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+0077b350 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+0077ba40 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+0077ba40 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+0077bec0 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+0077bec0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+0077c4d0 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+0077c4d0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+0079d360 no-home debt copy changed: ??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+0079d360 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+0079d360 no-home debt copy changed: ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+0079d360 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 0)
+007a6760 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+007a6760 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+007e15c0 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+007e15c0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00b3acd0 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00b3acd0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00bae160 no-home debt copy changed: ??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+00bae160 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+00bae160 no-home debt copy changed: ?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+00bae160 no-home debt copy changed: ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+00bae160 no-home debt copy changed: ?Release@CIVCountedPointeeBase@@QBEJXZ
+00bae160 no-home debt copy changed: ?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+00bae160 no-home pick-any copies gained 7: booked and graded EQ 0, listed (unbooked, unreached) 7, stopping 0 (static / strong copies with no address, not graded: 0)
+0121f590 no-home debt copy changed: ??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+0121f590 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+0121f590 no-home debt copy changed: ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+0121f590 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+0121f5c0 no-home debt copy changed: ??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+0121f5c0 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+0121f5c0 no-home debt copy changed: ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+0121f5c0 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+01229fc0 no-home debt copy changed: ??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+01229fc0 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+01229fc0 no-home debt copy changed: ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+01229fc0 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 1)
+0122a010 no-home debt copy changed: ??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+0122a010 no-home debt copy changed: ??1CEnginePrimitiveHandle@@UAE@XZ
+0122a010 no-home debt copy changed: ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+0122a010 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 1)
+pk_all EQ 133 NOADDR 541 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 10; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 75 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 05:00:02 +118s
+  CURED ??_7CEnginePrimitiveHandle@@6B@ 0122f598
+VTBETTER 0079d360 tables compared: HEAD 4 of 4, now 4 of 4; cured or new 1, gone 0, stopping 0
+vtgate2: 17 objects with a vftable, 17 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 05:00:21 +137s
+new-self definers (N4_TOOLS3): 352 landed objects outside the kit define 2 of the 13 new selves (orphan cache census)
+strong-definition pre-check: 17 row objects, 171 self hits compiled, 0 clashes, 63 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 15 new selves (4 homes define no copy, 0 anonymous-namespace), 180 candidate objects read (4 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 05:01:02 +178s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 05:01:02 +178s
+[step 7d] 05:01:03 +179s
+leaf equality 005814e5: LEAFEQ PASS (241 bytes, 11 relocations, map 1 lines)
+leaf equality 00641ae0: LEAFEQ PASS (331 bytes, 8 relocations, map 1 lines)
+leaf equality 00727d00: LEAFEQ PASS (760 bytes, 17 relocations, map 1 lines)
+leaf equality 00731ea0: LEAFEQ PASS (575 bytes, 22 relocations, map 1 lines)
+leaf equality 0077b350: LEAFEQ PASS (767 bytes, 19 relocations, map 1 lines)
+leaf equality 0077ba40: LEAFEQ PASS (563 bytes, 13 relocations, map 1 lines)
+leaf equality 0077bec0: LEAFEQ PASS (658 bytes, 17 relocations, map 1 lines)
+leaf equality 0077c4d0: LEAFEQ PASS (611 bytes, 13 relocations, map 3 lines)
+leaf equality 0079d360: LEAFEQ PASS (1115 bytes, 66 relocations, map 5 lines)
+leaf equality 007a6760: LEAFEQ PASS (645 bytes, 12 relocations, map 1 lines)
+leaf equality 007e15c0: LEAFEQ PASS (963 bytes, 14 relocations, map 1 lines)
+leaf equality 00b3acd0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00bae160: LEAFEQ PASS (364 bytes, 11 relocations, map 1 lines)
+leaf equality 0121f590: LEAFEQ PASS (42 bytes, 7 relocations, map 1 lines)
+leaf equality 0121f5c0: LEAFEQ PASS (42 bytes, 7 relocations, map 1 lines)
+leaf equality 01229fc0: LEAFEQ PASS (76 bytes, 8 relocations, map 1 lines)
+leaf equality 0122a010: LEAFEQ PASS (76 bytes, 8 relocations, map 1 lines)
+[step 7b] 05:01:16 +192s
+owner link: 17 new owner objects + 114 definers: rc=145 LNK2005/LNK1169 lines=12; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=12; LNK2005 symbols or definers gained 0
+[step 8] 05:01:54 +230s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 05:02:09 +245s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 05:02:09 +245s
+[step end] 05:02:10 +245s
+steps (s): 0=13 0b=11 0e=1 1=5 1e=0 1b=1 2=1 3=2 3d=1 3b=0 4=21 4c=0 4b=4 4w=0 4p=0 5=58 6=19 6b=41 7=0 7c=1 7d=13 7b=38 8=15 9=0 10=0 total=246
+KIT_B_PRIMHANDLE_4_GATES_PASS
