@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+add	?_M_fill_insert@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEXPAVCTextTag@NGameText@@IABV34@@Z	009caf60	009caf60	respell_batch C_LOCALBODIES_1: the PDB spelling, bound by 009caf60
+add	?push_back@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXABVCSymbolInfo@CSymbolMap@@@Z	009e7a50	009e7a50	respell_batch C_LOCALBODIES_1: the PDB spelling, bound by 009e7a50
+add	??0?$pair@KVC3DMeshVolume@@@std@@QAE@XZ	00a327e0	00a327e0	respell_batch C_LOCALBODIES_1: the PDB spelling, bound by 00a327e0
+add	?push_back@?$vector@U?$pair@KVC3DMeshVolume@@@std@@V?$allocator@U?$pair@KVC3DMeshVolume@@@std@@@2@@std@@QAEXABU?$pair@KVC3DMeshVolume@@@2@@Z	00a35360	00a35360	respell_batch C_LOCALBODIES_1: the PDB spelling, bound by 00a35360
+add	?resize@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXI@Z	00a3d570	00a3d570	respell_batch C_LOCALBODIES_1: the PDB spelling, bound by 00a3d570
+add	?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveBlockChunk@@UBEPAVCChunkedFileChunk@@XZ	00aa5c20	00aa5c20	respell_batch C_LOCALBODIES_1: the PDB spelling, bound by 00aa5c20
+add	??0CChunkedFileSaver@@QAE@PBD@Z	00aa7550	00aa7550	respell_batch C_LOCALBODIES_1: the PDB spelling, bound by 00aa7550
+add	?GetGUIName@CPSCRenderMesh@NParticleEngine@@UBE?AVCCharString@@XZ	00b05a90	00b05a90	respell_batch C_LOCALBODIES_1: the PDB spelling, bound by 00b05a90
+add	?PreparePrimitives@CPSCLight@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z	00b19c60	00b19c60	respell_batch C_LOCALBODIES_1: the PDB spelling, bound by 00b19c60
+add	??0?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@QAE@XZ	00bf3250	00bf3250	respell_batch C_LOCALBODIES_1: the PDB spelling, bound by 00bf3250
