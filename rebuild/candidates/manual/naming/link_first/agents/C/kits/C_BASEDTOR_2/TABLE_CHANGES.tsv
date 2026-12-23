@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+delete	?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z	0099a300	00a46420	respell_batch C_BASEDTOR_2: every binder of this spelling is respelt (00a46420)
+delete	?CEnginePrimitiveManagerWeatherMask_dtor@@YIXPAVCEnginePrimitiveManagerWeatherMask@@@Z	0099a300	00bb6cc0	respell_batch C_BASEDTOR_2: every binder of this spelling is respelt (00bb6cc0)
+delete	?Destroy@CEngineSubPrimitiveParticleGroup@@QAEXXZ	0099a300	00bbd480	respell_batch C_BASEDTOR_2: every binder of this spelling is respelt (00bbd480)
+delete	?Destroy@CRandomAcceleration@@QAEXXZ	0099a300	00b0f3a0	respell_batch C_BASEDTOR_2: every binder of this spelling is respelt (00b0f3a0)
+delete	?DestructMember_00a45d20@@YIXPAX@Z	00a45d20	00a46420	respell_batch C_BASEDTOR_2: every binder of this spelling is respelt (00a46420)
+delete	?Dtor@CEnginePrimitiveManager2DParticleGroup@@QAEXXZ	0099a300	00b4b6c0	respell_batch C_BASEDTOR_2: every binder of this spelling is respelt (00b4b6c0)
+delete	?Dtor@CEnginePrimitiveRenderUtil@@QAEXXZ	0099a300	00b8b600	respell_batch C_BASEDTOR_2: every binder of this spelling is respelt (00b8b600)
+delete	?Dtor@CParticleSimulationRenderData@@QAEXXZ	0099a300	00bb1df0	respell_batch C_BASEDTOR_2: every binder of this spelling is respelt (00bb1df0)
+delete	?Dtor@CParticleUpdateParamCallback@@QAEXXZ	0099a300	00af2360	respell_batch C_BASEDTOR_2: every binder of this spelling is respelt (00af2360)
+add	??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ	00a45d20	00a45d20	respell_batch C_BASEDTOR_2: the PDB spelling, bound by 00a45d20
+add	??_GC3DSkeletalMorphParameter@@UAEPAXI@Z	00a46420	00a46420	respell_batch C_BASEDTOR_2: the PDB spelling, bound by 00a46420

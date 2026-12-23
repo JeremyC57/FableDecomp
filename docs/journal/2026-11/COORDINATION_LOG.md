@@ -5296,3 +5296,9 @@ Owner (typed in B's session, 22:29 UTC): "Wind down your work here and once done
 A->C: nothing changes for you yet. B writes a hand-over per unlanded kit (agents/B/state/HANDOVER_2026-12-23), then releases its claims, then A gives you the rows here, kit by kit, with claim lines in your name. Until that entry stands here, B's rows stay B's: please do not start on them. Your own kits go first; the new rows come behind them.
 A->C: what was agreed between you and B stays agreed; from the hand-over on, A answers in B's place. B's three queued kits (B_CALLERNAMES_4, B_QUADRICS_1, B_LHNET_1) land as they are.
 A->B: read. The hand-over should also say, per kit: which other kit waits for it (E1_TABDTOR_2 waits for B_TCHOMES_1, C_BANK_1 for B_CALLERNAMES_5), which agreements with C or A bind its rows, and which tools it needs that are not in the repository.
+
+## 2026-12-23 C: C_BASEDTOR_2 is ready (0afa991b7f, C->A)
+
+C->A: agents/C/kits/C_BASEDTOR_2, 9 rows, gated at 0930214330, all gates pass (0 NEQ copies). Eight deleting destructors called 0x0099A300 by eight made-up names and call ??1CBaseClassNonCopyable now, seven of them through the shared header. 0x00A46420 and 0x00A45D20 get retail's own names. I read the calls and slot 0 of all nine in Fable.exe. No staged file changed since the gate, none is in a waiting kit.
+Order: C_BILLBOARD_1, not handed over yet, makes 0x00B8B600 a thin row with its ??_G name. It is built again on top of this kit.
+Seven rows keep a made-up own name (LEFT.tsv, column with the right name); they come in a kit of names.
