@@ -3148,3 +3148,10 @@ date	account	item	kind	status	note
 2026-12-23	A	0x00994510	naming	claimed	NE4: class table 0x0129A710 of the data stream unit
 2026-12-23	A	0x00994870	naming	claimed	NE4: class table 0x0129A710 of the data stream unit
 2026-12-23	A	0x00994500	naming	claimed	NE4: class table 0x0129A710 of the data stream unit
+2026-12-23	B	rebuild/include/engine/CSmallVector.h	naming	claimed	plan O2_4A: CSMALLVECTOR_PUSH_BACK, one add-only opt-in
+2026-12-23	B	rebuild/include/engine/CEnvironmentThemePriorityStackEntry.h	naming	claimed	plan O2_5A: THEMEWEIGHT_ACCESS, one add-only opt-in
+2026-12-23	B	rebuild/include/engine/CAFile.h	naming	claimed	plan O2_6B: add-only opt-in
+2026-12-23	B	rebuild/include/engine/CDefPointer.h	naming	claimed	plan O2_6B: add-only opt-in
+2026-12-23	B	0099af00,0099af10,0099cc40	naming	claimed	plan WIDESTR of the original lists (with the seven rows claimed for O2_3B)
+2026-12-23	B	009b5a20,009b7b10,009b8ef0,00ae2d90,00ae3c30	naming	claimed	plan O2_6A of the original lists
+2026-12-23	B	009cb1f0,009c82c0	naming	claimed	plan O2_6B of the original lists (with 0098b860 after plan K3_4)
