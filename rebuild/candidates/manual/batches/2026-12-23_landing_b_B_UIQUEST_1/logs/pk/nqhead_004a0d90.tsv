@@ -1,0 +1,4 @@
+004046b0	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+00410f30	??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+00433530	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z
+004adb50	?_M_insert_overflow@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@IAEXPAVCTestQuest@@ABV3@ABU__false_type@2@I_N@Z

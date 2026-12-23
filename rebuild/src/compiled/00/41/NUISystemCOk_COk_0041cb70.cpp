@@ -1,43 +1,25 @@
-// NUISystem::COk::COk(long state) -- a changing-state UI component with one extra dword cleared
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0041CB70, length 45 bytes.
-// Callee: NUISystem::CChangingStateComponent::CChangingStateComponent(long) @ 0x0052CC50 (its
-// vtables 0x01245DE4 / 0x01245DBC / 0x01245DB4 name it through rtti-vtables.tsv). This class's
-// three vtables are 0x0122FAF4 (primary), 0x0122FAD0 (for the base at +4) and 0x0122FAC8 (for the
-// base at +0x18): CChangingStateComponent has a root polymorphic base at +0 and two further
-// polymorphic bases at +4 (0x14 bytes) and +0x18 (the retail PDB shows it as 0x18c bytes), and
-// COk adds one dword at +0x15c. The argument is passed straight through (`push [esp+8]`) and the
-// member is cleared with `and [..],0`: a size-optimised translation unit (#pragma optimize("s")).
-// The manifest label "CConsoleCommandParameters::CConsoleCommandParameters" is propagated and rejected.
+// NUISystem::COk::COk(long) -- a changing-state UI component with its callback members cleared
+// Leaf: ??0COk@NUISystem@@QAE@J@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0041CB70, 45 bytes, `ret 4`; vftables 0x0122FAF4 / 0x0122FAD0 / 0x0122FAC8 (rtti-vtables.tsv).
+// Names: Ego_r.pdb / FableWin.pdb ??0COk@NUISystem@@QAE@J@Z. Callee: CChangingStateComponent(long) 0x0052CC50.
+// Unit: the constructor stores the vftables, so this object also emits ??_GCOk@NUISystem@@UAEPAXI@Z (0x0042990F) and the
+//   adjustor thunks 0x0042984F (+4) and 0x00429857 (+0x18), as the landed NUISystem::CList constructor 0x0053B63E does. The implicit
+//   destructor is ~CChangingStateComponent 0x0052CCF0. Was a row-local class with v00 slots.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT
+#define FABLE_RETAIL_QUICKACCESS_MAGIC_TEST_PASS27
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_COK_VSLOTS
+#define FABLE_RETAIL_COK_OVERRIDES
 #pragma optimize("s", on)
+#include "engine/NUISystem_COk.h"
 namespace NUISystem {
-
-struct CComponentRoot_Retail {                 // primary base: vptr only
-    virtual void v00();
-};
-
-struct CComponentBase2_Retail {                // base at +0x04, 0x14 bytes
-    virtual void v00();
-    unsigned char _body[0x10];
-};
-
-struct CComponentBase3_Retail {                // base at +0x18
-    virtual void v00();
-};
-
-class CChangingStateComponent : public CComponentRoot_Retail, public CComponentBase2_Retail, public CComponentBase3_Retail { public:
-    unsigned char _body[0x15c - 0x1c];         // +0x1c..+0x15c
-    CChangingStateComponent(long state);       // 0x0052CC50
-};
-
-struct COk : CChangingStateComponent {         // vtables 0x0122FAF4 / 0x0122FAD0 / 0x0122FAC8
-    long m_result;                             // +0x15c
-    virtual void v00();
-    COk(long state);
-};
-
-COk::COk(long state)
-    : CChangingStateComponent(state), m_result(0)
+COk::COk(long definition)
+    : CChangingStateComponent(definition), OkCallback(0)
 {
 }
-
 }

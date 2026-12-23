@@ -1,0 +1,9 @@
+??$max@I@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+??_GCTestQuest@@QAEPAXI@Z
+?_Destroy@@YAXPAVCTestQuest@@0@Z
+?_M_clear@CTestQuestVector@@QAEXXZ
+?_M_set@CTestQuestVector@@QAEXPAVCTestQuest@@00@Z
+?allocate@?$allocator@VCTestQuest@@@@QAEPAVCTestQuest@@I@Z
+?deallocate@?$allocator@VCTestQuest@@@@QAEXPAVCTestQuest@@I@Z
+?size@CTestQuestVector@@QBEIXZ

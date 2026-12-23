@@ -1,0 +1,5 @@
+??0?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@QAE@ABVCThingFilter_CanCollideOrInteractWithThing@@ABVCThingFilter_OverlappingSphere@@ABVCThingFilter_HasTC@@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CThingFilter_CanCollideOrInteractWithThing@@QAE@PBVCTCPhysicsBase@@_N@Z
+??0CThingFilter_HasTC@@QAE@W4ETCInterfaceType@@@Z
+??0CThingFilter_OverlappingSphere@@QAE@ABVC3DVector@@M@Z

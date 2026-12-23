@@ -1,0 +1,11 @@
+??$_Construct@VCTestQuest@@V1@@std@@YIXPAVCTestQuest@@ABV1@@Z
+??$_Destroy@PAVCRGBColour@@@std@@YIXPAVCRGBColour@@0@Z
+??$_Destroy@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0@Z
+??$_Destroy@VCRGBColour@@@std@@YIXPAVCRGBColour@@@Z
+??$_Destroy@VCTestQuest@@@std@@YIXPAVCTestQuest@@@Z
+??$__copy_ptrs@PBVCTestQuest@@PAV1@@std@@YIPAVCTestQuest@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy@PAVCRGBColour@@V1@@std@@YIXPAVCRGBColour@@00@Z
+??$__destroy@PAVCTestQuest@@V1@@std@@YIXPAVCTestQuest@@00@Z
+??$_M_allocate_and_copy@PBVCTestQuest@@@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEPAVCTestQuest@@IPBV2@0@Z
+??$uninitialized_fill_n@PAVCRGBColour@@IV1@@std@@YAPAVCRGBColour@@PAV1@IABV1@@Z
+??0?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAE@IABVCRGBColour@@ABV?$allocator@VCRGBColour@@@1@@Z

@@ -1,0 +1,16 @@
+0041cadc.obj ??_7CYesNo@NUISystem@@6BCActionParam@1@@ retail 0122f854 slots 1 OK notes 0
+  BINDING_BY_KIT 0122f854: HEAD binds no such name; HEAD's names of this address: ??_7CYesNo@NUISystem@@6BCComponentBase3_Retail@1@@
+  BOUND 0122f854 from the landed bindings; stored by the instruction at 0041cb03
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00429847 ??_ECYesNo@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0041cadc.obj ??_7CYesNo@NUISystem@@6BCObserver@1@@ retail 0122f85c slots 8 OK notes 0
+  BINDING_BY_KIT 0122f85c: HEAD binds no such name; HEAD's names of this address: ??_7CYesNo@NUISystem@@6BCComponentBase2_Retail@1@@
+  BOUND 0122f85c from the landed bindings; stored by the instruction at 0041cafc
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0042983f ??_ECYesNo@NUISystem@@W3AEPAXI@Z ??_G by name
+0041cadc.obj ??_7CYesNo@NUISystem@@6BCUIInterface@1@@ retail 0122f884 slots 144 OK notes 0
+  BINDING_BY_KIT 0122f884: HEAD binds no such name; HEAD's names of this address: ??_7CYesNo@NUISystem@@6BCComponentRoot_Retail@1@@
+  BOUND 0122f884 from the landed bindings; stored by the instruction at 0041caf6
+  NOTE base part of the name not checked (compressed name)
+  0 OK 004298f3 ??_ECYesNo@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK

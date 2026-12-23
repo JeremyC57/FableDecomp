@@ -1,10 +1,5 @@
-#pragma optimize("s",on)
-// vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
-// cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
-struct COk { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void operator delete(void*);
-void* COk::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) operator delete(this);
-    return this;
-}
+// NUISystem::COk::`scalar deleting destructor'(unsigned int) -- ~CChangingStateComponent, then free the object when bit 0 is set
+// Leaf: ??_GCOk@NUISystem@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0042990F.
+// Unit: produced by the constructor's object (it stores the vftables); slot 0 of the primary vftable. Same pattern as 0x00B38D10.
+#include "../src/compiled/00/41/NUISystemCOk_COk_0041cb70.cpp"

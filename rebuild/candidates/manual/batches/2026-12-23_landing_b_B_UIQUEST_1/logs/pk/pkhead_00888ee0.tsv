@@ -1,0 +1,15 @@
+# leaf ??4?$vector@USElement12@@V?$allocator@USElement12@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@USElement12@@V?$allocator@USElement12@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?capacity@?$vector@USElement12@@V?$allocator@USElement12@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@USElement12@@@std@@QAEPAUSElement12@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@USElement12@@@std@@QAEXPAUSElement12@@I@Z
+EQ	EQ	006b56f0	a	pickany	56	56	y	y	??$__uninitialized_copy@PBUSElement12@@PAU1@@std@@YIPAUSElement12@@PBU1@0PAU1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAUSElement12@@@std@@YAXPAUSElement12@@0ABU__false_type@0@@Z
+EQ	EQ	00885ed0	a	pickany	74	74	y	y	??$__copy@PBUSElement12@@PAU1@H@std@@YIPAUSElement12@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?_M_allocate_and_copy@?$vector@USElement12@@V?$allocator@USElement12@@@std@@@std@@IAEPAUSElement12@@IPBU3@0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@USElement12@@@std@@YAXPAUSElement12@@0@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PBUSElement12@@PAU1@@std@@YAPAUSElement12@@PBU1@0PAU1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@USElement12@@V?$allocator@USElement12@@@std@@@std@@IAEXXZ

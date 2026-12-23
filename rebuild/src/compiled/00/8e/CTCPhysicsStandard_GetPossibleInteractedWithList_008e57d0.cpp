@@ -4,7 +4,7 @@
 // Callees: virtual CanInteractWithThings (+0xf0), CanCollideWithThings (+0xe4), CanCollideWithThingsOneWay (+0xe8) and
 //   IsExcludingCreatures (+0xf4) (engine/CTCPhysicsBase.h retail vtable); CTCPhysicsBase::GetThingSearchTools() const @ 0x006AFD40 (GetWorld() const ->
 //   CWorld::PThingSearchTools +0x20; manifest "CThingCreatureBase::GetCombatManager" is propagated), CThingSearchTools::
-//   GetAllThingsInRoughArea<const CThing, vector<CThing*>, CFilter_Bind3<...>> @ 0x008E60D0 (const, box / filter / out).
+//   GetAllThingsInRoughArea<CThing, vector<CThing*>, CFilter_Bind3<...>> @ 0x008E60D0 (const, box / filter / out).
 // Layout: Ego_r.pdb filters: CThingFilter_CanCollideOrInteractWithThing {TCPhysics, ExcludeCreatures} (no shared header: modelled
 //   below, constructor + declared operator() only), CThingFilter_OverlappingSphere {SpherePos, Radius}, CThingFilter_HasTC {Type},
 //   CFilter_Bind3 {F1, F2, F3} (engine/ headers); CTCPhysicsBase Position +0x0c, Radius +0x34.
@@ -54,7 +54,7 @@ void CTCPhysicsStandard::GetPossibleInteractedWithList(const C2DBoxI& area, std:
         CThingFilter_CanCollideOrInteractWithThing canFilter(this, IsExcludingCreatures());
         CThingFilter_OverlappingSphere sphereFilter(Position, range + Radius);
         CThingFilter_HasTC physicsFilter(TCI_PHYSICS);
-        GetThingSearchTools().GetAllThingsInRoughArea<const CThing>(area,
+        GetThingSearchTools().GetAllThingsInRoughArea<CThing>(area,
             CFilter_Bind3<CThingFilter_CanCollideOrInteractWithThing, CThingFilter_OverlappingSphere, CThingFilter_HasTC>(
                 canFilter, sphereFilter, physicsFilter), things);
     }

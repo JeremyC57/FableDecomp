@@ -1,17 +1,24 @@
-#pragma optimize("s",on)
-// CPersistContext::Transfer<long>(char* name, long* value)
-// retail 0x005d8c6a: zero-inits a local default and forwards to the
-// generic transfer helper as (name, value, &default0).
+// CPersistContext::TransferMap<long, unsigned long>(const char* name, std::map<unsigned long, long>& map) -- transfer a map with a zero default value
+// Leaf: ??$TransferMap@JK@CPersistContext@@QAEXPBDAAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005D8C6A, 27 bytes, thiscall `ret 8`; size TU.
+// Name: FableWin.pdb. Callee: the overload with the default value 0x005D8978. Caller: CTCInventoryStats::OnSerialise 0x005D7FAB ("CreaturesKilled2").
+// Shape: the default is a `_Tp()` temporary (`and dword ptr [ebp-4],0`); `this` stays in ecx. Same form as landed 0x00757160.
+#pragma optimize("s", on)
+namespace std {
+template <class _Tp> class allocator;
+template <class _Tp> struct less;
+template <class _T1, class _T2> struct pair;
+template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+class map;
+}
 
-class CPersistContext { public:
-    void Transfer_long_(char* name, long* value);
+class CPersistContext {
+public:
+    template <class _Tp, class _Key> void TransferMap(const char* name, std::map<_Key, _Tp>& map, const _Tp& defaultValue);   // 0x005D8978
+    template <class _Tp, class _Key> void TransferMap(const char* name, std::map<_Key, _Tp>& map)
+    {
+        TransferMap(name, map, _Tp());
+    }
 };
 
-// generic transfer helper at retail 0x005d8978 (name, value, &default)
-void __stdcall CPersistContext_TransferHelper(char* name, long* value, long* def);
-
-void CPersistContext::Transfer_long_(char* name, long* value)
-{
-    long def = 0;
-    CPersistContext_TransferHelper(name, value, &def);
-}
+template void CPersistContext::TransferMap<long, unsigned long>(const char*, std::map<unsigned long, long>&);

@@ -1,0 +1,6 @@
+# leaf ?GetPossibleInteractedWithList@CTCPhysicsStandard@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CThingFilter_OverlappingSphere@@QAE@ABVC3DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingFilter_HasTC@@QAE@W4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CThingFilter_CanCollideOrInteractWithThing@@QAE@PBVCTCPhysicsBase@@_N@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@QAE@ABVCThingFilter_CanCollideOrInteractWithThing@@ABVCThingFilter_OverlappingSphere@@ABVCThingFilter_HasTC@@@Z

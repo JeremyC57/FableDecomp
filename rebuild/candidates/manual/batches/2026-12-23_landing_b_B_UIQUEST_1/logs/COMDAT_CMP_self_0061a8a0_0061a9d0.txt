@@ -1,0 +1,16 @@
+selection	2	2	same
+size	290	290	same
+value	0	0	same
+bytes	e284f2c251dc5b7340f27fa9a2ebaed378c123d1	e284f2c251dc5b7340f27fa9a2ebaed378c123d1	same
+relocs	10	10	same
+  reloc	+8	type 20	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ
+  reloc	+19	type 20	??4?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+28	type 20	??$sort@PAVCTestQuest@@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@@Z
+  reloc	+76	type 6	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A
+  reloc	+7e	type 20	?IsQuestActive@CQuestManager@@QBE_NABVCCharString@@@Z
+  reloc	+9e	type 20	??0CTestQuest@@QAE@ABV0@@Z
+  reloc	+bb	type 20	?_M_insert_overflow@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@IAEXPAVCTestQuest@@ABV3@ABU__false_type@2@I_N@Z
+  reloc	+f5	type 20	??4?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+107	type 20	??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z
+  reloc	+113	type 20	_free
+IDENTICAL

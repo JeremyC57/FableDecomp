@@ -1,0 +1,7 @@
+selection	2	2	same
+size	112	112	same
+value	0	0	same
+bytes	d3b5d19854041408c20444215b37187c1618cb1d	d3b5d19854041408c20444215b37187c1618cb1d	same
+relocs	1	1	same
+  reloc	+3b	type 20	??4?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEAAV01@ABV01@@Z
+IDENTICAL

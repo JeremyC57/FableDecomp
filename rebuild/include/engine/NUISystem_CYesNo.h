@@ -18,6 +18,12 @@ public:
     virtual void SetYesCallBack(void (__fastcall* callback)());     // slot 142
     virtual void SetNoCallBack(void (__fastcall* callback)());      // slot 143
 #endif
+#ifdef FABLE_RETAIL_CYESNO_OVERRIDES
+    // Per-TU opt-in (Ego_r.pdb / FableWin.pdb): the overrides that the vftable of the constructor's object names. Declarations only, no new slot.
+public:
+    virtual void ProcessEvent(EEvent event);                        // 0x0041CB10
+    virtual void ChangeState(unsigned long state);                  // 0x0042D604
+#endif
 #ifdef FABLE_RETAIL_CYESNO_CTOR
     // Retail opt-in (chunk 849, row 0x0041D21B NUISystem::CManager::CreateComponent: `push 164h ; call operator new` then the
     // constructor 0x0041CADC): Ego_r.pdb / FableWin.pdb ??0CYesNo@NUISystem@@QAE@J@Z and the two Ego_r members (YesCallback +396,
@@ -31,6 +37,6 @@ protected:
 };
 }
 #ifdef FABLE_RETAIL_CYESNO_CTOR
-FABLE_STATIC_ASSERT(sizeof(NUISystem::CYesNo) == 0x164);
+FABLE_STATIC_ASSERT_AT(34, sizeof(NUISystem::CYesNo) == 0x164);
 #endif
 #endif

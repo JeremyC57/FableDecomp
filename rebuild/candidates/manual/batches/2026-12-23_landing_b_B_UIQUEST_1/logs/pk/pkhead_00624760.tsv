@@ -1,0 +1,7 @@
+# leaf ?__linear_insert@@YIXPAVCTestQuest@@0V1@VCTestQuestNameCompare@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+EQ	EQ	004a8f50	a,b,c	pickany	87	87	y	y	??4CTestQuest@@QAEAAV0@ABV0@@Z
+EQ	EQ	004a7750	c	pickany	51	51	n	n	??1CTestQuest@@QAE@XZ
+EQ	EQ	004a89d0	a,b,c	pickany	87	87	y	y	??0CTestQuest@@QAE@ABV0@@Z
+NEQ	NEQ	00623390	a	strong	72	138	y	y	?__copy_backward@@YIPAVCTestQuest@@PAV1@00ABUrandom_access_iterator_tag@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?copy_backward@@YAPAVCTestQuest@@PAV1@00@Z

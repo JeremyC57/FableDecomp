@@ -224,6 +224,12 @@ public:
     void ForceAbilityLevelTo(EHeroAbility ability, long level);         // 0x005EEF84
     void UpdateWillMorph();                                             // 0x005EE887
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_FORCEALLLEVELS_DECL
+    // Per-TU opt-in (rows 0x005F3ECA / 0x005F3F14): Ego_r.pdb + FableWin.pdb ?ForceAllAbilitiesToLevel@CTCInventoryAbilities@@QAEXJ@Z and
+    // ?ForceAllAbilitiesToNextLevel@CTCInventoryAbilities@@QAEXXZ (public). Declarations only.
+    void ForceAllAbilitiesToLevel(long level);                          // 0x005F3ECA
+    void ForceAllAbilitiesToNextLevel();                                // 0x005F3F14
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_SETLEVEL
     // Opt-in (chunk 1005, row 0x00576C4F UndoBuyAbility): Ego_r.pdb ?SetAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z,
     // out of line at 0x005EE01A.

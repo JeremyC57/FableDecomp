@@ -1,0 +1,4 @@
+# leaf ??$__uninitialized_fill_n@PAVCTestQuest@@IV1@@std@@YIPAVCTestQuest@@PAV1@IABV1@ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	004a89d0	b,c	pickany	87	87	n	n	??0CTestQuest@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Construct@VCTestQuest@@V1@@std@@YIXPAVCTestQuest@@ABV1@@Z
