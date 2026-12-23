@@ -183,6 +183,21 @@ public:
         ParentHandleList[list] = parent;
     }
 #endif
+#ifdef FABLE_RETAIL_CDECAL_AGE
+    // Opt-in (row 0x00B1DB00 CPSCDecalRenderer::Update): FableWin.pdb inline members, all expanded in retail: ?GetLifetimer@CDecal@NParticleEngine@@QBEJXZ,
+    // ?IncrementLifetimer@..@QAEXXZ (FableWin 0x02F579C0) and ?Update@..@QAEXXZ (0x02F57A00: on the update tick the old factors follow and the two
+    // collision bits clear). Bodies only: no layout change.
+    long GetLifetimer() const { return Lifetimer; }
+    void IncrementLifetimer() { ++Lifetimer; }
+    void Update() {
+        if (UpdateTimer == Lifetimer) {
+            AlphaFactor[1] = AlphaFactor[0];
+            SizeFactor[1] = SizeFactor[0];
+            SizeCollisionThisFrame = false;
+            AlphaCollisionThisFrame = false;
+        }
+    }
+#endif
 #ifdef FABLE_RETAIL_CDECAL_UPDATE
  // Both PDB accessors; native B0E66x onward uses these exact field locations.
     void SetPosition(const C3DVector& position) { Position = position; }

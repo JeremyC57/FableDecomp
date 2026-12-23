@@ -1,0 +1,12 @@
+# leaf ??0CPSCRenderSprite@NParticleEngine@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+EQ	EQ	0041be50	c	pickany	25	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+NOADDR	NOADDR	-	-	static	55	-	n	n	?RoundToDecimals@@YAMMJ@Z
+NOADDR	NOADDR	-	-	static	95	-	n	n	?PackParam@@YAKMMMM@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetDefaultBlendMode@CParticleEmitterManager@NParticleEngine@@QBE?BJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetDefaultBlendOp@CParticleEmitterManager@NParticleEngine@@QBE?BJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetDefaultAlignmentMode@CParticleEmitterManager@NParticleEngine@@QBE?BJXZ
+NEQ	NEQ	0041c500	c	pickany	30	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOHOME_NEQ	NOHOME_NEQ	00afe5a0	nohome	pickany	48	30	n	y	??_GCPSCRenderSprite@NParticleEngine@@UAEPAXI@Z

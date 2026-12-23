@@ -1,0 +1,16 @@
+??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+??0CRGBColour@@QAE@EEEE@Z
+??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+??1CEnginePrimitiveHandle@@UAE@XZ
+??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+??_GCPSCRenderSprite@NParticleEngine@@UAEPAXI@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?GFFloatToLongNear@@YIJM@Z
+?GetDefaultAlignmentMode@CParticleEmitterManager@NParticleEngine@@QBE?BJXZ
+?GetDefaultBlendMode@CParticleEmitterManager@NParticleEngine@@QBE?BJXZ
+?GetDefaultBlendOp@CParticleEmitterManager@NParticleEngine@@QBE?BJXZ
+?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z

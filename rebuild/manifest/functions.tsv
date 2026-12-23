@@ -40549,7 +40549,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00afe440	GetClassTypeName	NParticleEngine::CPSCRenderSprite	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 00afe460	GetComponentType	NParticleEngine::CPSCRenderSprite	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00afe470	GetComponentSubType	NParticleEngine::CPSCRenderSprite	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00afe480	GetName_SpriteRenderer	_global	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
+00afe480	GetGUIName	NParticleEngine::CPSCRenderSprite	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 00afe4b0	__uninitialized_fill_n	std	unknown	undefined	0		0	yes	accepted									
 00afe530	CopyBackward_CElement12_00454886_00afe530	_global	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00afe580	DatabaseClone	NParticleEngine::CPSCRenderSprite	__thiscall	bool	1	CThingTrackNode *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\af\CThingTrackNode_DrawIsDrawable_00afe580.cpp

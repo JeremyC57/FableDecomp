@@ -1,0 +1,12 @@
+??0?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QBEAAPAVCDecal@NParticleEngine@@XZ
+??E?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QAEAAU01@XZ
+?GetDecalList@CParticleSystem@NParticleEngine@@QAEAAV?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@XZ
+?GetLifetimer@CDecal@NParticleEngine@@QBEJXZ
+?GetMaxLife@CDecal@NParticleEngine@@QBEJXZ
+?IncrementLifetimer@CDecal@NParticleEngine@@QAEXXZ
+?IsActive@CDecal@NParticleEngine@@QBE_NXZ
+?SetMaxLife@CDecal@NParticleEngine@@QAEXJ@Z
+?Update@CDecal@NParticleEngine@@QAEXXZ
+?begin@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@XZ
+?end@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@XZ

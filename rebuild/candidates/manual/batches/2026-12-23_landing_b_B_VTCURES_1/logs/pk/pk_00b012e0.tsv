@@ -1,0 +1,21 @@
+# leaf ??0CPSCRenderMesh@NParticleEngine@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetDefaultBlendMode@CParticleEmitterManager@NParticleEngine@@QBE?BJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetDefaultBlendOp@CParticleEmitterManager@NParticleEngine@@QBE?BJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+EQ	EQ	005cc530	c	pickany	59	59	n	n	?GFRoundFloatNear@@YIMMJ@Z
+NOADDR	NOADDR	-	-	pickany	110	-	n	n	?GFPackFloat@@YIKMKMMK@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+EQ	EQ	0041be50	c	pickany	25	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+EQ	EQ	0041be70	b,c	pickany	57	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	93	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+EQ	EQ	0041c500	c	pickany	114	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOHOME_EQ	NOHOME_EQ	00b05ad0	nohome	pickany	30	30	n	y	??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z

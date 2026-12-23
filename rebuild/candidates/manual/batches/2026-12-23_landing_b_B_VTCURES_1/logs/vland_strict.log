@@ -1,0 +1,15 @@
+addr       parity           behav  name
+007f5070   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 1
+  007f5070 RELOCATION_MATCH CTCStockItem::?FrameUpdate@CTCStockItem@@UAEXXZ
+addr       parity           behav  name
+00afe480   RELOCATION_MATCH PASS   GetGUIName
+
+WINS: 1
+  00afe480 RELOCATION_MATCH NParticleEngine::CPSCRenderSprite::?GetGUIName@CPSCRenderSprite@NParticleEngine@@UBE?AVCCharString@@XZ
+addr       parity           behav  name
+00b1dfd0   RELOCATION_MATCH PASS   CPSCDecalRenderer
+
+WINS: 1
+  00b1dfd0 RELOCATION_MATCH NParticleEngine::CPSCDecalRenderer::??0CPSCDecalRenderer@NParticleEngine@@QAE@XZ

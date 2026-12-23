@@ -1,0 +1,4 @@
+# leaf ?FrameUpdate@CTCStockItem@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsNull@CEnginePrimitiveHandle@@QBE_NXZ

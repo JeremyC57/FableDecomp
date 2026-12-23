@@ -1,0 +1,15 @@
+orphan check: 11 symbols to census (--symbols)
+orphan check: 23025 landed candidate objects
+orphan check: preprocessor cache 23501 hits, 67 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 23024 hits (543 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0CPSCDecalRenderer@NParticleEngine@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CPSCRenderMesh@NParticleEngine@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CPSCRenderSprite@NParticleEngine@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CTCStockItem@@QAE@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DatabaseCopy@CPSCDecalRenderer@NParticleEngine@@UAEXABVCPSCBase@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CTCStockItem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetGUIName@CPSCRenderSprite@NParticleEngine@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?StartUpdate@CPSCBase@NParticleEngine@@UAEXABV?$CParticleUpdateParameters@KK@2@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?Update@CPSCBase@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Update@CPSCDecalRenderer@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteBinary@CPSCDecalRenderer@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared

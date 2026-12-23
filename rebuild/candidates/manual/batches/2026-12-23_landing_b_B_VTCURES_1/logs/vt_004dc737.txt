@@ -1,0 +1,5 @@
+004dc737.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004dc737.obj ??_7CTCStockItem@@6B@ retail 01240c1c slots 28 OK notes 0
+  0 OK 004de431 ??_ECTCStockItem@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

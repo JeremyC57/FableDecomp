@@ -1,0 +1,15 @@
+orphan check: 10 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14247 live self addresses added)
+orphan check: 10 symbols lose their last address
+orphan check: 15929 landed candidate objects
+orphan check: preprocessor cache 16131 hits, 92 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 15927 hits (294 of them thin rows read from their unit), 2 compiled ($S/orphan_cache)
+  ?DatabaseCopy@CPSCDecalRenderer@NParticleEngine@@QAEXPBVCPSCBase@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteDecal@CParticleSystem@@QAE?AU?$_List_iterator@PAUCDecal@@@@AAU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CTCStockItem_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetName_SpriteRenderer@global_Methods@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetStockHolder@CTCStockItem_Methods@@QAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PoolDecal@CPSCDecalRenderer@@QAE_NPAVCParticleSystem@@AAU?$_List_iterator@PAUCDecal@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartUpdate@CPSCBase@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CPSCBase@@QAEXHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CPSCDecalRenderer@@QAEXPAVCParticleSystem@@MAA_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteBinary@CPSCDecalRenderer@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared

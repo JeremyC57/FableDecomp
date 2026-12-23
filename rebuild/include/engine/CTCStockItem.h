@@ -36,6 +36,9 @@ FABLE_STATIC_ASSERT(sizeof(CTCStockItem)==28);
 // `mov cl,[eax+0Ch] ; test cl,cl`, 0x006ACAA6). Ego_r.pdb member names; Price / PrimHandle kept opaque.
 #include "engine/CTCBase.h"
 #include "engine/ETCInterfaceType.h"
+#ifdef FABLE_RETAIL_CTCSTOCKITEM_PRIMHANDLE
+#include "engine/CEnginePrimitiveHandle.h"
+#endif
 #ifdef FABLE_RETAIL_CTCSTOCKITEM_HP31_DECLS
 class CTCShop;
 #endif
@@ -67,6 +70,18 @@ protected:
     virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x007F4ED0
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCSTOCKITEM_OVERRIDES
+    // Add-only opt-in (row 0x004DC737, which emits the vftable 0x01240C1C): the constructor, the destructor and the overrides of the slots 8, 9, 21, 22 and 23 that no
+    // other opt-in of this branch declares. Ego_r.pdb / FableWin.pdb names, signatures and access. Declarations only: no layout change, no new slot.
+    // With FABLE_RETAIL_CTCSTOCKITEM_HP31_DECLS and _DRAWPREPARE every override of the table is declared.
+    CTCStockItem(CThing&);                                               // 0x004DC737
+    virtual ~CTCStockItem();                                             //  0 0x004DE431 (deleting); 0x004DE44D
+    virtual bool HasFrameUpdate() const;                                 //  8 0x004DC78C
+    virtual void FrameUpdate();                                          //  9 0x007F5070
+    virtual ETCInterfaceType GetInterfaceType() const;                   // 21 0x004DC775
+    virtual CCharString GetClassTypeName() const;                        // 22 0x004DC779
+    virtual bool IsComponentSerialisable() const;                        // 23 0x004DC789
+#endif
 #ifdef FABLE_RETAIL_CTCSTOCKITEM_DRAWPREPARE
     // Add-only opt-in (missing-code kit MC1_SMALLVIRT_1, row 0x007F4E70): Ego_r.pdb / FableWin.pdb
     // ?DrawPreparePrimitivesForRendering@CTCStockItem@@UAEXABVCEnginePrimitivePrepareInfo@@@Z, the CTCBase slot 11 override (retail
@@ -78,7 +93,11 @@ private:
     bool          Stealable;                                 // +0x0d
     bool          Initialised;                               // +0x0e
     long          Price;                                     // +0x10
+#ifdef FABLE_RETAIL_CTCSTOCKITEM_PRIMHANDLE
+    CEnginePrimitiveHandle PrimHandle;                       // +0x14 opt-in: the member with its class (Ego_r.pdb), for the constructor 0x004DC737 and FrameUpdate 0x007F5070
+#else
     unsigned char PrimHandle[0x8];                           // +0x14 CEnginePrimitiveHandle
+#endif
 };
 FABLE_STATIC_ASSERT_AT(50, sizeof(CTCStockItem) == 0x1c);
 #else

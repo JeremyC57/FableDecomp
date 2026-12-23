@@ -1,0 +1,2 @@
+stand-in 00b1db00 -> 00af5690 ?DeleteDecal@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterator@P | home self ?DeleteDecal@CParticleSystem@@QAE?AUiterator@?$CRetailList@PAVCDecal@N
+CALLTARGETS B_VTCURES_1: 195 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
