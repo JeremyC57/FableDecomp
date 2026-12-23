@@ -58993,3 +58993,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0042a990	CCharString::operator<	CCharString	unknown	undefined	0		0			discovered	function_partition							
 00c69840	CFloatReverbConstants::CFloatReverbConstants	CFloatReverbConstants	unknown	undefined	0		0			discovered	function_partition							
 00c2e0a0	CSubEventName::CSubEventName	CSubEventName	unknown	undefined	0		0			discovered	function_partition							
+00401620	CAFile::~CAFile	CAFile	unknown	undefined	0		0			discovered	function_partition							

@@ -1,0 +1,7 @@
+??A?$CArray@VCMapInfo@@@@QAEAAVCMapInfo@@I@Z
+??A?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEAAVCRegion@@I@Z
+??_GCDiskFileWin32@@UAEPAXI@Z
+?begin@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEPAVCMapInfo@@XZ
+?begin@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEPAVCRegion@@XZ
+?size@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QBEIXZ
+?size@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QBEIXZ

@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/40/CAFile_CAFile_00401620_test.cpp: new local class FileUnderTest (no shared header)

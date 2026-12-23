@@ -13,7 +13,6 @@
 // `return false` block (0x00409B34) after the loop with ~CDiskFileWin32 called, not expanded, at the in-loop return.
 #define FABLE_RETAIL_CUSERPROFILEMANAGER
 #define FABLE_RETAIL_CAFILE
-#define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY        // no header-implicit ~CAFile copy (NEQ to the folded 0x0099A300); retail calls 0x0099A300
 #define FABLE_RETAIL_CDISKFILEWIN32
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CFILEDATAINPUTSTREAM

@@ -1,3 +1,4 @@
+// Leaf: ?LoadRegionGraph@CWorldMap@@QAEXABVCWideString@@@Z
 // CWorldMap::LoadRegionGraph(const CWideString&) -- load the region connection graph: open "Data\Misc\<name>" if it exists, create the graph object on first use and initialise it from the file's text
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe @ 0x00506D40, 237 bytes, `ret 4`. PDB ?LoadRegionGraph@CWorldMap@@QAEXABVCWideString@@@Z
@@ -8,50 +9,20 @@
 // CCountedPointer<CRegionConnectionGraph>::Reset 0x0051CEA0, CCharString::CCharString() 0x0099E4B0,
 // CCharString::LoadFromFile(CAFile&, CASuspendableProcess*, long) 0x0099F2E0,
 // CRegionConnectionGraph::InitialiseGraph(const CCharString&, const CWorldMap&) 0x00828710, ~CCharString 0x0099EAE0,
-// and the inlined virtual ~CDiskFileWin32 (vtable 0x0122D06C, Close 0x0099A920, ~CAFile 0x0099A300).
+// and the inlined virtual ~CDiskFileWin32 (vtable 0x0122D06C, Close 0x0099A920, ~CBaseClassNonCopyable 0x0099A300; ~CAFile is implicit and expanded).
 // Retail offsets: CWorldMap PRegionGraph {Data +0x44, Info +0x48} (PDB +0x54). CRegionConnectionGraph (16 bytes):
 // CVectorMap GraphNodes = vector (3 words) + empty comparator + Dirty bool +0x0D.
 // Shape: the GetMiscDir temporary and the graph text both live in the dead `name` argument slot; the path is a named
 // local; the disk file (28 bytes) is a local whose inline virtual destructor runs after the text's.
-#include <stddef.h>   // wchar_t = unsigned short under VC7.1 without /Zc:wchar_t
-
-class CWideStringData;
-class CWideString { public:
-    CWideStringData* PStringData;
-    ~CWideString();                                          // 0x0099B510
-};
-CWideString __fastcall operator+(const CWideString& left, const CWideString& right);   // 0x0099BE70
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CDISKFILEWIN32
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 namespace NResourceDirectoryNames {
     CWideString __fastcall GetMiscDir();                     // 0x0041A0A0
 }
-
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
-class CAFile {
-public:
-    static bool __fastcall PathExists(CWideString const&a0);   // 0x00999230 (Ego_r.pdb ?PathExists@CAFile@@SI_NABVCWideString@@@Z)
-private: public:
-    virtual ~CAFile();                                       // 0x0099A300
-};
-class CDiskFileWin32 : public CAFile { public:                             // vtable 0x0122D06C
-    FileAccessType AccessType;                               // +0x04
-    long           Position;                                 // +0x08
-    long           Length;                                   // +0x0C
-    void*          WinFileHandle;                            // +0x10
-    bool           Opened;                                   // +0x14
-    CWideString    Pathname;                                 // +0x18
-    CDiskFileWin32(const CWideString& name, FileAccessType access, unsigned long flags);   // 0x0099AD80
-    virtual void Close();                                    // 0x0099A920
-    virtual ~CDiskFileWin32() { Close(); }
-};
-
-class CASuspendableProcess;
-class CCharStringData;
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString();                                           // 0x0099E4B0
-    ~CCharString();                                          // 0x0099EAE0
-    void LoadFromFile(CAFile& file, CASuspendableProcess* process, long length);   // 0x0099F2E0
-};
 
 struct CKeyPairCompareLess { };
 struct CVectorMap {

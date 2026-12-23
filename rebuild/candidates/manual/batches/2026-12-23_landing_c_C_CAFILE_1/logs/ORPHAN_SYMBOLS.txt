@@ -1,0 +1,3 @@
+?BaseDtor_0099a300@@YIXPAX@Z	0099a300
+?CDiskFileWin32_vftable@@3PBXB	0122d06c
+?Member599270@@YIXPAX@Z	0099a920

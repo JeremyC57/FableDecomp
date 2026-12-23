@@ -1,0 +1,7 @@
+00a3a410.obj ??_7CBankStateBlock@@6B@ retail 0129c82c slots 4 OK notes 0
+  0 OK 009fcca0 ??_ECBankStateBlock@@UAEPAXI@Z ??_G bytes EQ (31)
+00a3a410.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+00a3a410.obj ??_7CWADBankStateBlock@@6B@ retail 0129cfd0 slots 4 OK notes 0
+  0 OK 00a3a360 ??_ECWADBankStateBlock@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

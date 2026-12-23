@@ -1,0 +1,12 @@
+# leaf ?LoadRegionGraph@CWorldMap@@QAEXABVCWideString@@@Z  source_a=yes  
+EQ	EQ	00401620	b,c	pickany	5	5	n	n	??1CAFile@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CVectorMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CRegionConnectionGraph@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCRegionConnectionGraph@@@@QBEPAVCRegionConnectionGraph@@XZ
+NEQ	NEQ	0050d2c0	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCRegionConnectionGraph@@@@QAEXXZ
+NEQ	NEQ	0051ccd0	a2,b	pickany	8	50	n	y	?DeleteData@?$CCountedPointer@VCRegionConnectionGraph@@@@SIXPAX@Z
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+EQ	EQ	00401670	b,c	pickany	4	4	n	y	?GetLength@CDiskFileWin32@@UBEJXZ
+NOHOME_EQ	NOHOME_EQ	004016b0	nohome	pickany	51	51	n	y	??_GCDiskFileWin32@@UAEPAXI@Z
+EQ	EQ	0051cea0	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCRegionConnectionGraph@@@@QAEXPAVCRegionConnectionGraph@@@Z

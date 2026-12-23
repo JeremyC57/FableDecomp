@@ -33858,3 +33858,4 @@ address	symbol	status	leaf_given
 006992a0	?PreparePrimitivesForRendering@CGameCameraManager@@UBEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?PreparePrimitivesForRendering@CGameCameraManager@@UBEXABVCEnginePrimitivePrepareInfo@@@Z
 00821a80	?LoadFromFile@CMap@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z	RELOCATION_MATCH	?LoadFromFile@CMap@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z
 00894ec0	?SetDeadCreaturesAndExperienceOrbsAndDropBagsAsHidden@CGameScriptInterface@@UBEX_N@Z	RELOCATION_MATCH	?SetDeadCreaturesAndExperienceOrbsAndDropBagsAsHidden@CGameScriptInterface@@UBEX_N@Z
+00401620	??1CAFile@@UAE@XZ	RELOCATION_MATCH	??1CAFile@@UAE@XZ

@@ -6,7 +6,6 @@
 #define FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR
 #define FABLE_RETAIL_EXPRESSION_FRAME
 #define FABLE_RETAIL_CDISKFILEWIN32
-#define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY
 #define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
 #define FABLE_RETAIL_CGAMEEVENT_DEFAULT_CONSTRUCTOR_PASS26
 #define FABLE_RETAIL_CVECTORMAP_CTOR
@@ -101,7 +100,6 @@ bool CResource::CanAbortResourceLoad(long) const{std::abort();return false;}
 void CResource::OnResourceLoadAborted(){std::abort();}
 unsigned long CResource::GetDebugMemoryInUse() const{std::abort();return 0;}
 void CResource::ResetDebugMemoryInUse(){std::abort();}
-CAFile::~CAFile(){}
 long CDiskFileWin32::GetPosition() const{std::abort();return 0;}
 bool CAFile::IsIOFinished() const{std::abort();return false;}
 long CAFile::GetAlignment() const{std::abort();return 0;}

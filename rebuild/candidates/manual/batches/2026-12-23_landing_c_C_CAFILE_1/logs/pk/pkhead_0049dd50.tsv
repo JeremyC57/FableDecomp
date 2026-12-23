@@ -1,0 +1,3 @@
+# leaf ?CopyFileInternal@CWorld@@IBEXABVCWideString@@0@Z  source_a=yes  
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	004016b0	nohome	pickany	51	51	n	y	??_GCDiskFileWin32@@UAEPAXI@Z

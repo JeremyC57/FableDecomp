@@ -1,0 +1,77 @@
+addr       parity           behav  name
+00401620   RELOCATION_MATCH PASS   ~CAFile
+004473a0   RELOCATION_MATCH PASS   CGamePlayerInterface
+006f92a0   RELOCATION_MATCH PASS   SaveBinary
+00a3a410   RELOCATION_MATCH PASS   AddFile
+0055e180   MATCH            PASS   DecipherMorsel
+0055f090   RELOCATION_MATCH PASS   StdEncryptString
+0055fb80   RELOCATION_MATCH PASS   UpdateTransaction
+00561450   WARN RELOC_NAME: ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z -> 00566ea0 labelled 'std::operator!='
+00561450   RELOCATION_MATCH PASS   UploadPlayerScores
+005621b0   WARN RELOC_NAME: ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z -> 00566ea0 labelled 'std::operator!='
+005621b0   RELOCATION_MATCH PASS   DownloadLogosForThisClansMembers
+00569c30   RELOCATION_MATCH PASS   ~LHHttpHeaders
+
+WINS: 10
+  00401620 RELOCATION_MATCH CAFile::??1CAFile@@UAE@XZ
+  004473a0 RELOCATION_MATCH CGamePlayerInterface::??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z
+  006f92a0 RELOCATION_MATCH NAnimationEvents::CManager::?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z
+  00a3a410 RELOCATION_MATCH CWADBank::?AddFile@CWADBank@@QAEXABVCWideString@@@Z
+  0055e180 MATCH _global::?DecipherMorsel@?A0x6704c5dd@@YIXPAK00@Z
+  0055f090 RELOCATION_MATCH _global::?StdEncryptString@?A0xb3bd509a@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@0@Z
+  0055fb80 RELOCATION_MATCH CTCHeroOnlineScoreboard::?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
+  00561450 RELOCATION_MATCH CTCHeroOnlineScoreboard::?UploadPlayerScores@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
+  005621b0 RELOCATION_MATCH CTCHeroOnlineScoreboard::?DownloadLogosForThisClansMembers@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
+  00569c30 RELOCATION_MATCH LHNetworkLib::LHHttpHeaders::??1LHHttpHeaders@LHNetworkLib@@QAE@XZ
+addr       parity           behav  name
+00402510   WARN RELOC_NAME: ?DisableVTuneCollection@@YIXXZ -> 009d81e0 labelled '_global::ClearPendingFlag_009d81e0'
+00402510   RELOCATION_MATCH PASS   GFMain
+004fbde0   RELOCATION_MATCH PASS   SaveWorldToBinaryFile
+006f9f90   RELOCATION_MATCH PASS   LoadBinary
+00449420   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0055e2c0   RELOCATION_MATCH PASS   CryptoMatic
+0055f140   RELOCATION_MATCH PASS   StdDecryptString
+00560920   RELOCATION_MATCH PASS   Explode
+005615c0   WARN RELOC_NAME: ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z -> 00566ea0 labelled 'std::operator!='
+005615c0   RELOCATION_MATCH PASS   DownloadListOfMyClans
+00562e70   RELOCATION_MATCH PASS   Close
+00a3a360   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 10
+  00402510 RELOCATION_MATCH _global::?GFMain@@YIJPAUHINSTANCE__@@PADH@Z
+  004fbde0 RELOCATION_MATCH CWorldMap::?SaveWorldToBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z
+  006f9f90 RELOCATION_MATCH NAnimationEvents::CManager::?LoadBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z
+  00449420 RELOCATION_MATCH CGamePlayerInterface::??_GCGamePlayerInterface@@UAEPAXI@Z
+  0055e2c0 RELOCATION_MATCH _global::?CryptoMatic@?A0x0941c72e@@YIHPBDPADH0D@Z
+  0055f140 RELOCATION_MATCH _global::?StdDecryptString@?A0xd48d9dc6@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@0@Z
+  00560920 RELOCATION_MATCH _global::?Explode@?A0x1efd8ca8@@YIHAAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@AAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z
+  005615c0 RELOCATION_MATCH CTCHeroOnlineScoreboard::?DownloadListOfMyClans@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
+  00562e70 RELOCATION_MATCH CTCHeroOnlineScoreboard::?Close@CTCHeroOnlineScoreboard@@QAEXXZ
+  00a3a360 RELOCATION_MATCH CWADBankStateBlock::??_GCWADBankStateBlock@@UAEPAXI@Z
+addr       parity           behav  name
+00409730   RELOCATION_MATCH PASS   VerifySignature
+00560d00   WARN RELOC_NAME: ??$?HDV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z -> 00569690 labelled 'std::operator+<char, std::char_traits<char>, std::allocator<char>>'
+00560d00   RELOCATION_MATCH PASS   LogOnToRegistrationServer
+009b08c0   RELOCATION_MATCH PASS   Compile
+0055e040   MATCH            PASS   EncipherMorsel
+0055ecb0   RELOCATION_MATCH PASS   ReplaceDoubleApostrophes
+0055f710   WARN RELOC_NAME: ?SetConnectionDetails@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z -> 0083fb20 labelled 'LHNetworkLib::LHHttp2::Open'
+0055f710   RELOCATION_MATCH PASS   ResetAndOpenHTTPAndPrepareRequest
+00560bb0   RELOCATION_MATCH PASS   GetDecryptedDocument
+00561980   WARN RELOC_NAME: ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z -> 00566ea0 labelled 'std::operator!='
+00561980   RELOCATION_MATCH PASS   DownloadMyClansLogos
+00563480   WARN RELOC_NAME: ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z -> 00566ea0 labelled 'std::operator!='
+00563480   WARN RELOC_NAME: ??_F?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@QAEXXZ -> 00567ea0 labelled 'StdVector_Construct'
+00563480   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00563480   RELOCATION_MATCH PASS   DownloadScoreboardForSelectedClan
+
+WINS: 9
+  00409730 RELOCATION_MATCH CUserProfileManager::?VerifySignature@CUserProfileManager@@SI_NABVCWideString@@@Z
+  00560d00 RELOCATION_MATCH CTCHeroOnlineScoreboard::?LogOnToRegistrationServer@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@AAVCCharString@@@Z
+  009b08c0 RELOCATION_MATCH CDefinitionManager::?Compile@CDefinitionManager@@QAEXXZ
+  0055e040 MATCH _global::?EncipherMorsel@?A0x082b92a4@@YIXPAK00@Z
+  0055ecb0 RELOCATION_MATCH _global::?ReplaceDoubleApostrophes@?A0x11c2bc81@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z
+  0055f710 RELOCATION_MATCH CTCHeroOnlineScoreboard::?ResetAndOpenHTTPAndPrepareRequest@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVCCharString@@_N@Z
+  00560bb0 RELOCATION_MATCH CTCHeroOnlineScoreboard::?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z
+  00561980 RELOCATION_MATCH CTCHeroOnlineScoreboard::?DownloadMyClansLogos@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
+  00563480 RELOCATION_MATCH CTCHeroOnlineScoreboard::?DownloadScoreboardForSelectedClan@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ

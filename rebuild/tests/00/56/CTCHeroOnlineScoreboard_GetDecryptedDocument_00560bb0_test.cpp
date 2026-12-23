@@ -37,7 +37,7 @@ extern "C" void __fastcall StubStringDtor(void*) { }
 #pragma comment(linker, "/alternatename:??0CDiskFileWin32@@QAE@ABVCWideString@@W4FileAccessType@@K@Z=_StubNotReached")
 #pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_StubNotReached")
 #pragma comment(linker, "/alternatename:??0LHHttp2@LHNetworkLib@@QAE@XZ=_StubNotReached")
-#pragma comment(linker, "/alternatename:??1CAFile@@UAE@XZ=_StubNotReached")
+#pragma comment(linker, "/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=_StubNotReached")
 #pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=_StubNotReached")
 #pragma comment(linker, "/alternatename:??4CWideString@@QAEABV0@ABV0@@Z=_StubNotReached")
 #pragma comment(linker, "/alternatename:??A?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAEAAV?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@1@ABW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@Z=_StubNotReached")

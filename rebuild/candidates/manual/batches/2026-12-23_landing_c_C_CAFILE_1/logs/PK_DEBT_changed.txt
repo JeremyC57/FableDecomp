@@ -1,0 +1,2 @@
+004473a0 no-home debt copy changed: ??_GCDiskFileWin32@@UAEPAXI@Z
+00560d00 no-home debt copy changed: ??_GCDiskFileWin32@@UAEPAXI@Z

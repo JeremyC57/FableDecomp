@@ -1,0 +1,10 @@
+# leaf ?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z  source_a=yes  
+EQ	EQ	00401620	b,c	pickany	5	5	n	n	??1CAFile@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?size@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QBEABVCEvent@NAnimationEvents@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QAEPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@XZ
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+EQ	EQ	00401670	b,c	pickany	4	4	n	y	?GetLength@CDiskFileWin32@@UBEJXZ
+NOHOME_EQ	NOHOME_EQ	004016b0	nohome	pickany	51	51	n	y	??_GCDiskFileWin32@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@@QAEAAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@I@Z

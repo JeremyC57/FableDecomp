@@ -1,0 +1,18 @@
+addr       parity           behav  name
+004016b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  004016b0 RELOCATION_MATCH CDiskFileWin32::?CDiskFileWin32_scalar_deleting_destructor@@YIPAXPAVCDiskFileWin32@@HI@Z
+addr       parity           behav  name
+0049dd50   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0049dd50   RELOCATION_MATCH PASS   CopyFileInternal
+
+WINS: 1
+  0049dd50 RELOCATION_MATCH CWorld::?CopyFileInternal@CWorld@@IBEXABVCWideString@@0@Z
+addr       parity           behav  name
+00506d40   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00506d40   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00506d40   RELOCATION_MATCH PASS   LoadRegionGraph
+
+WINS: 1
+  00506d40 RELOCATION_MATCH CWorldMap::?LoadRegionGraph@CWorldMap@@QAEXABVCWideString@@@Z

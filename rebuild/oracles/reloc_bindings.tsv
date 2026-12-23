@@ -4464,8 +4464,6 @@ _g_List_RecursiveDestroy_Deleter3_01229d60	013bae5c	01229d60
 _g_Cleanup_LTextTreeWalker_0_01229e80	013baf00	01229e80
 _g_Cleanup_LTextTreeWalker_5_0122a4f0	013bca04	0122a4f0
 _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
-?BaseDtor_0099a300@@YIXPAX@Z	0099a300	004016b0
-?Member599270@@YIXPAX@Z	0099a920	004016b0
 ?Uninitialise@CTexture@@QAEXXZ	009f9f70	0041bd80
 ?g_vtable@@3PAPAXA	01230ba0	0044f71b
 ??1CCharString@@QAE@XZ	0099eae0	00443cf0
@@ -20265,7 +20263,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?GetMethodOfTorture@CV_ChapelOfEvilScript@NScript@@QAEXXZ	00e6da40	00e6bc50
 ?TortureVictim@CV_ChapelOfEvilScript@NScript@@QAEXAAVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@1@Z	00e6da80	00e6bc50
 ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	009ad410	00449d90
-??1CAFile@@UAE@XZ	0099a300	0049dd50
 ?Close@CDiskFileWin32@@UAEXXZ	0099a920	0049dd50
 ?AddToUpdateList@CThingManager@@QAEXAAVCThing@@@Z	0051ec50	004c7c40
 ?RegisterScreen@CManager@NHeroInformationScreens@@QAEXABVCBase@2@@Z	0066eb11	0057713f
@@ -32836,7 +32833,6 @@ _Unlink_0042a34e	0042a34e	006e6e50
 ?Reset@CReaderBase_00c4b300@@QAEXXZ	00c3a9c0	00c3a9e0
 ??1CItem@N_00c3b960@@QAE@XZ	00c3b960	00c30640
 _vorbis_ftoi@8	00c89be0	00c8bb20
-?CDiskFileWin32_vftable@@3PBXB	0122d06c	004016b0
 ??_7CIntelligentPointer@@6B@	01238c6c	006f8560
 ??_7CIntelligentThingPointer@@6B@	01238c6c	008455c0
 ??_7CIntelligentPointer@@6B@	0123e7d8	0079fe90
@@ -47397,3 +47393,4 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??0?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@QAE@ABV01@@Z	006f33a0	006f46d0
 ??0?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z	006f43c0	006f46d0
 ??0?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@V?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@@std@@QAE@ABV01@@Z	006f19f0	006f4990
+??1CAFile@@UAE@XZ	00401620	00401620

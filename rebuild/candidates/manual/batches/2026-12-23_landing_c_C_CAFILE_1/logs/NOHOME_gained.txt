@@ -1,0 +1,28 @@
+00401620	??0?$CCountedPointer@VCDataBank@NGameText@@@@QAE@XZ	listed: unbooked, unreached
+00401620	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00401620	??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ	listed: unbooked, unreached
+00401620	??1CDisplayManagerInit@@QAE@XZ	listed: unbooked, unreached
+00401620	??1CPersistContext@@QAE@XZ	listed: unbooked, unreached
+00401620	??1CSystemManagerInit@@QAE@XZ	listed: unbooked, unreached
+00401620	??C?$CCountedPointer@VCDataBank@NGameText@@@@QBEPAVCDataBank@NGameText@@XZ	listed: unbooked, unreached
+00401620	??C?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ	listed: unbooked, unreached
+00401620	??D?$CCountedPointer@VCFileInstaller@@@@QBEAAVCFileInstaller@@XZ	listed: unbooked, unreached
+00401620	??_GCDiskFileWin32@@UAEPAXI@Z	booked addr EQ (004016b0, unreached)
+00401620	?GetApplicationWinHandle@CSystemManager@@QBEPAUHWND__@@XZ	listed: unbooked, unreached
+00401620	?GetLength@?$CBasicString@D@@QBEKXZ	listed: unbooked, unreached
+00401620	?IsNull@?$CCountedPointer@VCFileInstaller@@@@QBE_NXZ	listed: unbooked, unreached
+00401620	?IsNull@?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBE_NXZ	listed: unbooked, unreached
+00401620	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+00401620	?Release@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+00401620	?SetCompiledDefDirectory@CDefinitionManager@@SIXABVCWideString@@@Z	listed: unbooked, unreached
+00401620	?SetCreateChecksums@CDefinitionManager@@SIX_N@Z	listed: unbooked, unreached
+00401620	?SetCreatingCompiledDefs@CDefinitionManager@@SIX_N@Z	listed: unbooked, unreached
+00401620	?SetErrorCallback@CAFile@@SIXP6IXXZ@Z	listed: unbooked, unreached
+00401620	?SetErrorCallback@CThreadedFileManager@@SIXP6IXXZ@Z	listed: unbooked, unreached
+00401620	?SetHardDiskErrorCallback@CAFile@@SIXP6IXPBD@Z@Z	listed: unbooked, unreached
+00401620	?SetHardDiskErrorCallback@CThreadedFileManager@@SIXP6IXPBD@Z@Z	listed: unbooked, unreached
+00401620	?SetIgnoreTimeStampWhenCopying@CFileInstaller@@QAEX_N@Z	listed: unbooked, unreached
+00401620	?SetUsingCompiledDefs@CDefinitionManager@@SIX_N@Z	listed: unbooked, unreached
+004016b0	??_GCDiskFileWin32@@UAEPAXI@Z	booked addr EQ (004016b0, reached)
+004473a0	??_GCDiskFileWin32@@UAEPAXI@Z	booked addr EQ (004016b0, reached)
+00560d00	??_GCDiskFileWin32@@UAEPAXI@Z	booked addr EQ (004016b0, unreached)

@@ -1,0 +1,5 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 31082 landed candidate objects
+orphan check: preprocessor cache 31675 hits, 49 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31068 hits (642 of them thin rows read from their unit), 14 compiled ($S/orphan_cache)
+  ??1CAFile@@UAE@XZ: 78 landed objects define or reference it, 78 not cleared

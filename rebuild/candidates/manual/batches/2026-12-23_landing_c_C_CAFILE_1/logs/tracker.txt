@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00401620	-	->	agree_pdb	1	??1CAFile@@UAE@XZ
+MOVE	0099a920	split_fixable	->	agree_pdb	1	?Close@CDiskFileWin32@@UAEXXZ
+MOVE	0122d06c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

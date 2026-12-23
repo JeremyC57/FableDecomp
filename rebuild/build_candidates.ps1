@@ -417412,6 +417412,14 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /O2 /Oy /W3 /EHsc'
         PassPattern = '00c2e0a0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00401620'
+        Module = 'CAFile'
+        Source = '00/40/CAFile_CAFile_00401620.cpp'
+        TestSource = '00/40/CAFile_CAFile_00401620_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
+        PassPattern = '00401620_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
