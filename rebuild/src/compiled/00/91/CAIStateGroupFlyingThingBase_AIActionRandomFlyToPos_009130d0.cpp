@@ -132,23 +132,7 @@ void deque<_Tp, _Alloc>::_M_reallocate_map(size_type __nodes_to_add, bool __add_
     this->_M_finish._M_set_node(__new_nstart + __old_num_nodes - 1);
 }
 }
-bool CAIStateGroup_FlyingThingBase::GetRandomFlightPos(const C3DVector& from_pos, float dist_to_keep_within, C3DVector& random_pos, bool avoid_themes) const
-{
-    if (PeekWorldMap().GetMapNumberAt(from_pos) != PeekWorldMap().GetMapNumberAt(GetCreature().GetPos()))
-        return false;
-    CTCCreatureNavigation* pnav;
-    GetCreature().GetTC(TCI_NAVIGATION, &pnav);
-    unsigned long nav_type = pnav->GetNavigatorType();
-    pnav->SetNavigatorToType(NAVIGATOR_TYPE_FLYER);
-    if (!pnav->GetNearbyWanderPosition(from_pos, dist_to_keep_within, random_pos, true))
-        return false;
-    pnav->SetNavigatorToType(nav_type);
-    random_pos.Z = GetCreature().GetHeightZBelowAt(ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM + random_pos, true, true) + MinHeightToKeepAboveGround;
-    float theme_height = PeekWorldMap().GetThemeSizeZAt(random_pos);
-    if (theme_height > random_pos.Z)
-        random_pos.Z = theme_height;
-    return true;
-}
+// GetRandomFlightPos is 0x00912700, another landed row: only declared here.
 
 
 

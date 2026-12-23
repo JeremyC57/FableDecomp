@@ -1,0 +1,5 @@
+# leaf ?UpdateCleanupFlags@CGameCameraManager@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QAEXXZ
+EQ	EQ	0069c3d0	b	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QAEXPAVCScriptModuleBase@NCameraModes@@@Z

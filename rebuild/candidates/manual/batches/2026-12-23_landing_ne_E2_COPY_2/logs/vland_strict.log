@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00697c60   RELOCATION_MATCH PASS   UpdateCleanupFlags
+008af6e0   RELOCATION_MATCH PASS   CanSaySpeech
+00952890   RELOCATION_MATCH PASS   UpdateGround
+
+WINS: 3
+  00697c60 RELOCATION_MATCH CGameCameraManager::?UpdateCleanupFlags@CGameCameraManager@@AAEXXZ
+  008af6e0 RELOCATION_MATCH CombatDialogueManager::?CanSaySpeech@CombatDialogueManager@@QBE_NAAVCThingCreatureBase@@K@Z
+  00952890 RELOCATION_MATCH CAIStateGroup_JackDragon::?UpdateGround@CAIStateGroup_JackDragon@@AAEXXZ
+addr       parity           behav  name
+007a1b20   RELOCATION_MATCH PASS   FrameUpdate
+009130d0   WARN RELOC_NAME: ??1?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAE@XZ -> 00913cc0 labelled 'CBankFileAsyncData::FreeBuffer'
+009130d0   RELOCATION_MATCH PASS   AIAction_RandomFlyToPos
+
+WINS: 2
+  007a1b20 RELOCATION_MATCH CTCWillLightning::CLightningBeam::?FrameUpdate@CLightningBeam@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@PAK@Z
+  009130d0 RELOCATION_MATCH CAIStateGroup_FlyingThingBase::?AIAction_RandomFlyToPos@CAIStateGroup_FlyingThingBase@@IAE?AW4EAIActionReturn@@ABVC3DVector@@@Z
+addr       parity           behav  name
+0084dc10   RELOCATION_MATCH PASS   FrameUpdate
+00951430   RELOCATION_MATCH PASS   IntoGroundSwoop
+
+WINS: 2
+  0084dc10 RELOCATION_MATCH NCameraModes::CBase::?FrameUpdate@CBase@NCameraModes@@QAEXXZ
+  00951430 RELOCATION_MATCH CAIStateGroup_JackDragon::?IntoGroundSwoop@CAIStateGroup_JackDragon@@AAEXXZ

@@ -11,6 +11,7 @@
 //   asserts without a direction read (any count 1..7 at function / case / clock / either copy) do not match; the X-only test and 1..4
 //   copies of the three-component test match (1 kept).
 // FITTED: the assert condition (chosen by grading among plausible validity checks of a freshly computed direction).
+#define FABLE_RETAIL_CPARTICLEUPDATEPARAMETERS_UPDATE_DECL_PASS26   // only declared: CParticleUpdateParameters::Update is 0x0076C750
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE

@@ -27,6 +27,7 @@
 //   twice); the target's tests call GetThing() again for each use except the creature local; the target's living test
 //   is an inline helper over one GetThing() result; the mode manager pointer starts null and is tested again before the
 //   mode is re-added.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR   // only declared: the constructor of CCountedPointer<CModeBase> is 0x00718A00
 #include "fable_compiler.h"
 #include "engine/CCountedPointer.h"
 class CTCBase;

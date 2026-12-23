@@ -9,6 +9,7 @@
 //   Was the address-named CMapInfo_00697c60::Clear stand-in (local CCountedPointer / count-block models; the CMapInfo label was propagated).
 // Callees: CCountedPointer<NCameraModes::CScriptModuleBase>::operator= 0x0069C380 (out of line, FABLE_RETAIL_CCOUNTEDPOINTER_ASSIGN_DECL_ONLY),
 //   operator delete 0x00BFE9BC (the inline release of the count block).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData<CScriptModuleBase> is 0x005ECF50
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CRESOURCELIST

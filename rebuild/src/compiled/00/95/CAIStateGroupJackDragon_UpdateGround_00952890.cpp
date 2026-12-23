@@ -90,7 +90,9 @@
 // The same-TU IsStillRunnable (retail 0x0094FDF0: alive enemy and not stopping), visible so VC7.1 can expand it at the final check.
 bool CAIStateGroup_JackDragon::IsStillRunnable()
 {
-    return IS_THING_ALIVE(PEnemy) && !IsStopping();
+    if (!IS_THING_ALIVE(PEnemy)) return false;
+    if (IsStopping()) return false;
+    return true;
 }
 
 void CAIStateGroup_JackDragon::UpdateGround()

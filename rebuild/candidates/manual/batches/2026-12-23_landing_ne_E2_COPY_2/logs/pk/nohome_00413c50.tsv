@@ -1,0 +1,13 @@
+??0CConsoleClasslessCommand@@QAE@ABVCCharString@@P6IXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@ZABW4EGenericVarType@@@Z
+??0CConsoleCommandBase@@QAE@ABVCCharString@@W4EGenericVarType@@@Z
+??0CConsoleInputBase@@QAE@ABVCCharString@@@Z
+??0CConsoleVariable@@QAE@ABVCCharString@@AAJ@Z
+??0CConsoleVariable@@QAE@ABVCCharString@@AAM@Z
+??0CConsoleVariable@@QAE@ABVCCharString@@AA_N@Z
+??0CGenericVarRef@@QAE@AAJ@Z
+??0CGenericVarRef@@QAE@AAM@Z
+??0CGenericVarRef@@QAE@AA_N@Z
+??1CConsoleCommandParameters@@QAE@XZ
+??1CConsoleInputBase@@UAE@XZ
+??_GCConsoleCommandBase@@UAEPAXI@Z
+?IsNull@?$CCountedPointer@VCConsole@@@@QBE_NXZ

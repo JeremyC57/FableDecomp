@@ -1,0 +1,8 @@
+??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+??0C3DVector@@QAE@XZ
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??0CNavigationInput@@QAE@XZ
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+?IS_THING_ALIVE@@YA_NABVCBaseIntelligentPointer@@@Z
+?SetAsPerformAction@CBrainOutput@@QAEXPBVCCreatureActionBase@@@Z

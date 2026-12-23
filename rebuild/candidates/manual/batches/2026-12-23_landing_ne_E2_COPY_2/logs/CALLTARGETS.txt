@@ -1,0 +1,13 @@
+stand-in 004350d0 -> 00640040 ??0CDisplayViewManager@@QAE@XZ | home self ?Init@T@@QAEPAU1@XZ
+stand-in 004c7e90 -> 00704790 ?HasScriptThing@CGameScriptThingManager@@QAE_NABVCThing@@@Z | home self ?HasScriptThing@CGameScriptThingManager@@QAE_NABUCScriptThingRecord_00
+stand-in 00550010 -> 00550030 ??_ECText@NUISystem@@UAEPAXI@Z | home self ?ScalarDeletingDestructor@CText@@QAEPAXI@Z
+stand-in 00550020 -> 00550030 ??_ECText@NUISystem@@UAEPAXI@Z | home self ?ScalarDeletingDestructor@CText@@QAEPAXI@Z
+stand-in 00697c60 -> 0069c380 ??4?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QAEAAV0@ABV0@@ | home self @CCountedPtr_assign@12
+stand-in 00717710 -> 006e3180 ?GetAttitude@CTCTalk@@QBE?AW4EConversationAttitude@@XZ | home self ?GetAttitude@CTCTalk@@QAEJXZ
+stand-in 0072a090 -> 004ab8b0 ??$FindMostRecentMessage@VCMessageEventFilter_IsOfType@@@CMessageEvent | home self ??$FindMostRecentMessage@VCMessageEventFilter_IsOfType@@@CMessageEvent
+stand-in 0072a090 -> 0072a4a0 ?SetPCameraPoint@CScriptModuleBase@NCameraModes@@QAEXAAVCThing@@@Z | home self ?AssignTarget_0072a4a0@CClass_0072a4a0@@QAEXPAVCBaseObject@@@Z
+stand-in 007a1b20 -> 0079fe90 ?Deactivate@CLightningBeam@CTCWillLightning@@QAEXV?$CIntelligentPointe | home self ?Deactivate@CLightningBeam@@QAEXUCIntelligentPointer@@@Z
+stand-in 007a1b20 -> 0079fe90 ?Deactivate@CLightningBeam@CTCWillLightning@@QAEXV?$CIntelligentPointe | home self ?Deactivate@CLightningBeam@@QAEXUCIntelligentPointer@@@Z
+stand-in 007a1b20 -> 00789238 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC | home self ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N3
+stand-in 007a1b20 -> 00789238 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC | home self ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N3
+CALLTARGETS E2_COPY_2: 1038 references, 0 BAD, 0 BAD VALUE, 12 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,0 +1,5 @@
+# leaf ?Init@CDisplayEngine@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCDisplayViewManager@@@@QAEXXZ
+NEQ	NEQ	00436ba0	a2,b,c	pickany	8	66	n	y	?DeleteData@?$CCountedPointer@VCDisplayViewManager@@@@SIXPAX@Z
+EQ	EQ	00436cc0	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCDisplayViewManager@@@@QAEXPAVCDisplayViewManager@@@Z

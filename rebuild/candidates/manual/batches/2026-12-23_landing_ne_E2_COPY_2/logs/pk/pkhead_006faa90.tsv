@@ -1,0 +1,8 @@
+# leaf ?InitialiseManagers@NAnimationEvents@@YIXABVCMeshDataBank@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CExtraEventMap@NAnimationEvents@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	??0CManager@NAnimationEvents@@QAE@ABVCMeshDataBank@@ABVCWideString@@_N@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCManager@NAnimationEvents@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCManager@NAnimationEvents@@@@QAEXXZ
+NEQ	NEQ	006fd400	a2,b,c	pickany	11	60	n	y	?DeleteData@?$CCountedPointer@VCManager@NAnimationEvents@@@@SIXPAX@Z
+EQ	EQ	006fd460	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCManager@NAnimationEvents@@@@QAEXPAVCManager@NAnimationEvents@@@Z

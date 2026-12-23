@@ -25,6 +25,7 @@
 //   creature goes by reference as the PDB declares (R489-3).
 class CTCBase;
 class CThingCreatureBase;
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<CCreatureActionBase> is 0x00668D90
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"

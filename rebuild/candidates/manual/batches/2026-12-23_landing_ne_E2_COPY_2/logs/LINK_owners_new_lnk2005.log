@@ -1,0 +1,2 @@
+00550020.obj : error LNK2005: "public: virtual __thiscall NUISystem::CText::~CText(void)" (??1CText@NUISystem@@UAE@XZ) already defined in 00550010.obj
+00952890.obj : error LNK2005: "private: bool __thiscall CAIStateGroup_JackDragon::IsStillRunnable(void)" (?IsStillRunnable@CAIStateGroup_JackDragon@@AAE_NXZ) already defined in 00951430.obj

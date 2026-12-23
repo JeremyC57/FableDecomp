@@ -24,6 +24,7 @@
 // Shape: the vector's operator[] is STLport's `*(begin() + n)` through an inline begin() accessor (`_SweepBegin1()`): the element
 //   address is formed from the accessor's returned pointer plus the scaled index as retail; `first[n]` folds the index into the
 //   load and recolours the registers (the GOTCHAS wave-25 rule, confirmed on the RTM compiler).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<CMap> is 0x0050FAA0
 #include "engine/CCountedPointer.h"
 
 extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E

@@ -1,0 +1,20 @@
+# leaf ?PostInit@CWorld@@UAEXAAVCDisplayEngine@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Get3DEngine@CDisplayEngine@@QAEAAVCIEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?reset@?$scoped_ptr@VCGameScriptInterface@@@@QAEXPAVCGameScriptInterface@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$scoped_ptr@VCGameScriptInterface@@@@QBEAAVCGameScriptInterface@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCScriptInfoManager@@@@QBEPAVCScriptInfoManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCScriptInfoManager@@@@QBEAAVCScriptInfoManager@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCAtmosProcess@@@@QAEXXZ
+NEQ	NEQ	004a9b50	a2,b,c	pickany	8	23	n	y	?DeleteData@?$CCountedPointer@VCAtmosProcess@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCScriptInfoManager@@@@QAEXXZ
+NEQ	NEQ	004a9b70	a2,b,c	pickany	8	23	n	y	?DeleteData@?$CCountedPointer@VCScriptInfoManager@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCMusicManager@@@@QAEXXZ
+NEQ	NEQ	004ae510	a2,b,c	pickany	8	50	n	y	?DeleteData@?$CCountedPointer@VCMusicManager@@@@SIXPAX@Z
+NEQ	NEQ	004b7d80	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCQuestManager@@@@QAEXXZ
+NEQ	NEQ	004a8220	a2,b	pickany	8	11	n	y	?DeleteData@?$CCountedPointer@VCQuestManager@@@@SIXPAX@Z
+EQ	EQ	004ab300	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCAtmosProcess@@@@QAEXPAVCAtmosProcess@@@Z
+EQ	EQ	004ab370	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCScriptInfoManager@@@@QAEXPAVCScriptInfoManager@@@Z
+EQ	EQ	004ae650	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCMusicManager@@@@QAEXPAVCMusicManager@@@Z
+EQ	EQ	004a9a10	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCQuestManager@@@@QAEXPAVCQuestManager@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Set@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIXPAVCQuestManager@@@Z

@@ -1,0 +1,4 @@
+# leaf ?InitialiseManagers@NAnimationEvents@@YIXABVCMeshDataBank@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CExtraEventMap@NAnimationEvents@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	??0CManager@NAnimationEvents@@QAE@ABVCMeshDataBank@@ABVCWideString@@_N@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCManager@NAnimationEvents@@UAEPAXI@Z

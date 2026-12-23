@@ -75,7 +75,9 @@
 // The same-TU IsStillRunnable (retail 0x0094FDF0: alive enemy and not stopping), visible so VC7.1 can expand it.
 bool CAIStateGroup_JackDragon::IsStillRunnable()
 {
-    return IS_THING_ALIVE(PEnemy) && !IsStopping();
+    if (!IS_THING_ALIVE(PEnemy)) return false;
+    if (IsStopping()) return false;
+    return true;
 }
 
 // The same-TU constructor (retail 0x009537B0, landed), visible but kept out of line as in the retail TU.

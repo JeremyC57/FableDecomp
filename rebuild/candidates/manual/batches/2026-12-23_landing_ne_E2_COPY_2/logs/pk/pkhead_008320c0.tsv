@@ -1,0 +1,23 @@
+# leaf ??1CThingAICreature@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCCreatureInteraction@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QAE@XZ
+EQ	EQ	00834cf0	c	pickany	53	53	n	n	??1?$CCountedPointer@VCBrainOutput@@@@QAE@XZ
+EQ	EQ	00834de0	c	pickany	53	53	n	n	??1?$CCountedPointer@VCAIBrain@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCEnginePrimitiveHandle@@@std@@@std@@QAEXPAU?$_List_node@VCEnginePrimitiveHandle@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCAIBrain@@@@QAEXXZ
+NEQ	NEQ	00834a10	a2,b	pickany	8	11	n	n	?DeleteData@?$CCountedPointer@VCAIBrain@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_M_root@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QBEAAPAU?$_Rb_tree_node@PAX@2@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_M_leftmost@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QBEAAPAU?$_Rb_tree_node@PAX@2@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_M_rightmost@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QBEAAPAU?$_Rb_tree_node@PAX@2@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@PAX@std@@@std@@QAEXPAU?$_Rb_tree_node@PAX@2@I@Z
+EQ	EQ	00835120	b,c	pickany	25	25	n	n	??1?$_List_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+EQ	EQ	00834e40	b	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCAIBrain@@@@QAEXPAVCAIBrain@@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@PAXV?$allocator@PAX@std@@@std@@QAE@XZ
+EQ	EQ	00835390	b,c	pickany	25	25	n	n	??1?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1?$set@PAXU?$less@PAX@std@@V?$allocator@PAX@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCThingAICreature@@UAEPAXI@Z

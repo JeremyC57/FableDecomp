@@ -1,0 +1,4 @@
+# leaf ?ResetCameraOnStick@CTCAssassinRush@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetGameCameraManager@CWorld@@QAE_NPAPAVCGameCameraManager@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+EQ	EQ	005ed2c0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QAE@XZ

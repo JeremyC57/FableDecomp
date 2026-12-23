@@ -1,0 +1,7 @@
+# leaf ?PostInit@CWorld@@UAEXAAVCDisplayEngine@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Get3DEngine@CDisplayEngine@@QAEAAVCIEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?reset@?$scoped_ptr@VCGameScriptInterface@@@@QAEXPAVCGameScriptInterface@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$scoped_ptr@VCGameScriptInterface@@@@QBEAAVCGameScriptInterface@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCScriptInfoManager@@@@QBEPAVCScriptInfoManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCScriptInfoManager@@@@QBEAAVCScriptInfoManager@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Set@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIXPAVCQuestManager@@@Z

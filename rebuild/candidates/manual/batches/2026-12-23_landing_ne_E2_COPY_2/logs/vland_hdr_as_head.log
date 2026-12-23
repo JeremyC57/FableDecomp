@@ -1,0 +1,138 @@
+addr       parity           behav  name
+00413c50   WARN SHARED_HEADER_AVAILABLE CConsoleCommandBase (engine/CConsoleCommandBase.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CConsoleVariable (engine/CConsoleVariable.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CEngineMemoryInit (engine/CEngineMemoryInit.h)
+00413c50   RELOCATION_MATCH PASS   InitialiseConsoleVariables
+004b4590   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+004b4590   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b4590   RELOCATION_MATCH PASS   CQuestManager
+005424b0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+005424b0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+005424b0   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+005424b0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+005424b0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005424b0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+005424b0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+005424b0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005424b0   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+005424b0   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+005424b0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+005424b0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+005424b0   RELOCATION_MATCH PASS   ~CIconText
+00664490   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00664490   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00664490   RELOCATION_MATCH PASS   AddQueuedAction
+0072a090   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0072a090   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+0072a090   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0072a090   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0072a090   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+0072a090   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+0072a090   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+0072a090   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+0072a090   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+0072a090   WARN SHARED_HEADER_AVAILABLE CAIGameCameraBase (engine/CAIGameCameraBase.h)
+0072a090   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0072a090   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0072a090   WARN SHARED_HEADER_AVAILABLE CTCActionUseScriptedHook (engine/CTCActionUseScriptedHook.h)
+0072a090   RELOCATION_MATCH PASS   GlobalUpdate
+008320c0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008320c0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008320c0   RELOCATION_MATCH PASS   ~CThingAICreature
+004bbba0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00413c50 RELOCATION_MATCH _global::?InitialiseConsoleVariables@@YIXXZ
+  004b4590 RELOCATION_MATCH CQuestManager::??0CQuestManager@@QAE@AAVCWorld@@AAVCScriptInfoManager@@AAVCGameScriptInterface@@@Z
+  005424b0 RELOCATION_MATCH NUISystem::CIconText::??1CIconText@NUISystem@@UAE@XZ
+  00664490 RELOCATION_MATCH CThingCreatureBase::?AddQueuedAction@CThingCreatureBase@@QAEXABVCCreatureActionBase@@@Z
+  0072a090 RELOCATION_MATCH CTCActionUseScriptedHook::?GlobalUpdate@CTCActionUseScriptedHook@@UAEX_N@Z
+  008320c0 RELOCATION_MATCH CThingAICreature::??1CThingAICreature@@UAE@XZ
+  004bbba0 RELOCATION_MATCH CQuestManager::??_GCQuestManager@@UAEPAXI@Z
+addr       parity           behav  name
+004350d0   WARN SHARED_HEADER_AVAILABLE CDisplayViewManager (engine/CDisplayViewManager.h)
+004350d0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+004350d0   WARN RELOC_NAME: ??0CDisplayViewManager@@QAE@XZ -> 00640040 labelled 'CBaseIntelligentPointer::CBaseIntelligentPointer'
+004350d0   RELOCATION_MATCH PASS   Init
+004c7e90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004c7e90   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+004c7e90   RELOCATION_MATCH PASS   IsUnderScriptSupervision
+00550010   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+00550010   WARN RELOC_NAME: ??_ECText@NUISystem@@UAEPAXI@Z -> 00550030 labelled 'NUISystem::CText::`scalar_deleting_destructor''
+00550010   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+006faa90   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+006faa90   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+006faa90   RELOCATION_MATCH PASS   InitialiseManagers
+00786700   WARN SHARED_HEADER_AVAILABLE C3DSkeletalMorph (engine/C3DSkeletalMorph.h)
+00786700   WARN SHARED_HEADER_AVAILABLE CTCSkeletalMorph (engine/CTCSkeletalMorph.h)
+00786700   RELOCATION_MATCH PASS   CalculateSkeletalMorph
+00969ae0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00969ae0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00969ae0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00969ae0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayAnimation (engine/CCreatureAction_PlayAnimation.h)
+00969ae0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00969ae0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00969ae0   RELOCATION_MATCH PASS   OnReplace
+
+WINS: 6
+  004350d0 RELOCATION_MATCH CDisplayEngine::?Init@CDisplayEngine@@QAEXXZ
+  004c7e90 RELOCATION_MATCH CThing::?IsUnderScriptSupervision@CThing@@QBE_NXZ
+  00550010 RELOCATION_MATCH NUISystem::CText::??_ECText@NUISystem@@W3AEPAXI@Z
+  006faa90 RELOCATION_MATCH NAnimationEvents::?InitialiseManagers@NAnimationEvents@@YIXABVCMeshDataBank@@@Z
+  00786700 RELOCATION_MATCH CTCSkeletalMorph::?CalculateSkeletalMorph@CTCSkeletalMorph@@ABEXXZ
+  00969ae0 RELOCATION_MATCH CAIStateGroup_SleepOnFloor::?OnReplace@CAIStateGroup_SleepOnFloor@@UAEXXZ
+addr       parity           behav  name
+004a6550   WARN SHARED_HEADER_AVAILABLE CIDrawWorld (engine/CIDrawWorld.h)
+004a6550   WARN SHARED_HEADER_AVAILABLE CAtmosProcess (engine/CAtmosProcess.h)
+004a6550   WARN SHARED_HEADER_AVAILABLE CScriptInfoManager (engine/CScriptInfoManager.h)
+004a6550   WARN SHARED_HEADER_AVAILABLE CMusicManager (engine/CMusicManager.h)
+004a6550   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+004a6550   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004a6550   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+004a6550   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+004a6550   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004a6550   RELOCATION_MATCH PASS   PostInit
+004ff080   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+004ff080   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+004ff080   WARN SHARED_HEADER_AVAILABLE CASuspendableProcess (engine/CASuspendableProcess.h)
+004ff080   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004ff080   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+004ff080   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+004ff080   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+004ff080   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004ff080   RELOCATION_MATCH PASS   LoadTopologyFromFile
+00550020   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+00550020   WARN RELOC_NAME: ??_ECText@NUISystem@@UAEPAXI@Z -> 00550030 labelled 'NUISystem::CText::`scalar_deleting_destructor''
+00550020   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+00717710   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00717710   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00717710   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00717710   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+00717710   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+00717710   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00717710   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00717710   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+00717710   RELOCATION_MATCH PASS   OnActivate
+007a9b10   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+007a9b10   WARN SHARED_HEADER_AVAILABLE CAIGameCameraBase (engine/CAIGameCameraBase.h)
+007a9b10   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007a9b10   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007a9b10   WARN SHARED_HEADER_AVAILABLE CTCAssassinRush (engine/CTCAssassinRush.h)
+007a9b10   RELOCATION_MATCH PASS   ResetCameraOnStick
+0097dcb0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0097dcb0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0097dcb0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0097dcb0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0097dcb0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0097dcb0   RELOCATION_MATCH PASS   AIAction_PerformActionTargetFaceAndWait
+
+WINS: 6
+  004a6550 RELOCATION_MATCH CWorld::?PostInit@CWorld@@UAEXAAVCDisplayEngine@@@Z
+  004ff080 RELOCATION_MATCH CWorldMap::?LoadTopologyFromFile@CWorldMap@@UAEXJV?$CCountedPointer@VCAFile@@@@AAVCASuspendableProcess@@@Z
+  00550020 RELOCATION_MATCH NUISystem::CText::??_ECText@NUISystem@@WBI@AEPAXI@Z
+  00717710 RELOCATION_MATCH NTCScriptedControl::CActionTalkBase::?OnActivate@CActionTalkBase@NTCScriptedControl@@UAEXXZ
+  007a9b10 RELOCATION_MATCH CTCAssassinRush::?ResetCameraOnStick@CTCAssassinRush@@AAEXXZ
+  0097dcb0 RELOCATION_MATCH CAIStateGroupBase::?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@_N@Z
