@@ -1,0 +1,19 @@
+0061a8a0 NEQ booked in PK_DEBT.tsv, identical to 0061ad60's copy: ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z
+0061a8a0 NEQ booked in PK_DEBT.tsv, identical to 0061ad60's copy: ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ
+0061a8a0 NEQ booked in PK_DEBT.tsv, identical to 0061ad60's copy: ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ
+0061a9d0 NEQ booked in PK_DEBT.tsv, identical to 0061ad60's copy: ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z
+0061a9d0 NEQ booked in PK_DEBT.tsv, identical to 0061ad60's copy: ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ
+0061a9d0 NEQ booked in PK_DEBT.tsv, identical to 0061ad60's copy: ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ
+0061aa80 NEQ booked in PK_DEBT.tsv, identical to 0061ad60's copy: ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z
+0061aa80 NEQ booked in PK_DEBT.tsv, identical to 0061ad60's copy: ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ
+0061aa80 NEQ booked in PK_DEBT.tsv, identical to 0061ad60's copy: ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ
+0061ab30 NEQ booked in PK_DEBT.tsv, identical to 0061ad60's copy: ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z
+0061ab30 NEQ booked in PK_DEBT.tsv, identical to 0061ad60's copy: ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ
+0061ab30 NEQ booked in PK_DEBT.tsv, identical to 0061ad60's copy: ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ
+0061ac60 NEQ booked in PK_DEBT.tsv, identical to 0061ad60's copy: ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z
+0061ac60 NEQ booked in PK_DEBT.tsv, identical to 0061ad60's copy: ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ
+0061ac60 NEQ booked in PK_DEBT.tsv, identical to 0061ad60's copy: ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ
+00625ed0 NEQ gained: 004855a3	?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ
+00adc330 no-home (unreached) booked EQ: ??0?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@IABV?$allocator@K@1@@Z
+00adcb90 no-home (unreached) booked EQ: ??0?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@IABV?$allocator@K@1@@Z
+step5 pre-check: 52 owners, 1 stopping, 468 unreached no-home copies only listed ($S/p9_b4/k_lo/step5/nohome_gained.txt)

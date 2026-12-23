@@ -1,0 +1,19 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00b16eb0	CB2	self	self	hand_port	??0CPSCOrbit@NParticleEngine@@QAE@XZ	00b16eb0	
+00b16210	CB2	self	self	hand_port	?GetComponentCost@CPSCOrbit@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b16210	
+00b17910	CB2	self	self	hand_port	?GetGUIName@CPSCOrbit@NParticleEngine@@UBE?AVCCharString@@XZ	00b17910	
+00b17930	CB2	self	self	hand_port	??_GCPSCOrbit@NParticleEngine@@UAEPAXI@Z	00b17930	
+00b103f0	CB2	self	self	hand_port	??0CPSCEmitterGeneric@NParticleEngine@@QAE@XZ	00b103f0	
+00b0fbe0	CB2	self	self	hand_port	?GetComponentCost@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b0fbe0	
+00b15b20	CB2	self	self	hand_port	??_GCPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z	00b15b20	
+00b0c9c0	CB2	self	self	hand_port	??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ	00b0c9c0	
+00af2a30	CB2	self	self	hand_port	?AddToBoundingSphere@CPSCBase@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z	00af2a30	
+00af2ac0	CB2	self	self	hand_port	?ClearAllPrimitives@CPSCBase@NParticleEngine@@UAEXPAVCIEngine@@AAVCEnginePrimitiveHandle@@@Z	00af2ac0	
+00af2620	CB2	self	self	hand_port	??0CPSCBase@NParticleEngine@@QAE@XZ	00af2620	
+00af2af0	CB2	self	self	hand_port	??_GCPSCBase@NParticleEngine@@UAEPAXI@Z	00af2af0	
+00b17990	CB2	self	self	hand_port	?GetComponentCost@CPSCAttractor@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b17990	
+00b18060	CB2	self	self	hand_port	?DatabaseCopy@CPSCAttractor@NParticleEngine@@UAEXABVCPSCBase@2@@Z	00b18060	
+00b0ca90	CB2	self	self	hand_port	??1CPSCUpdateNormal@NParticleEngine@@UAE@XZ	00b0ca90	
+00b0f990	CB2	self	self	hand_port	??_GCPSCUpdateNormal@NParticleEngine@@UAEPAXI@Z	00b0f990	
+00af8d50	CB2	self	self	hand_port	?GFPackFloat@@YIKMKMMK@Z	00af8d50	
+00b0a060	CB2	self	self	hand_port	??1CPSCSplineBase@NParticleEngine@@UAE@XZ	00b0a060	

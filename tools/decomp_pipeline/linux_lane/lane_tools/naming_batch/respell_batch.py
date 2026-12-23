@@ -962,8 +962,10 @@ def unwind_self(o, x, selfs, ent, hs, ns, mp):
     return [(a, b, l) for a, b, l in mp if (a, b) != (x, u[1])] + [(x, u[1], dict(owner=o, target='', X=x, P=u[1], self='y', unit=u[0]))]
 STALE = 'a row keeps the name that a row of the same unit gives up in this kit, and its object no longer defines it (gate step 5, "pk leaf line"); an unwind row needs its self_symbols line or a new // Leaf: line, another row its own self line in KIT.tsv or HAND.tsv: '
 def stop_stale(rows, leaf, selfs, ent):
-    """stops the build when a row of the kit would keep such a name in OWNERS.tsv. leaf: {row: the name OWNERS.tsv gives it}"""
-    bad = [(o, leaf.get(o)) + u for o in sorted(rows) for u in [unit_rename(o, leaf.get(o), selfs, ent)] if u]
+    """stops the build when a row of the kit would keep such a name in OWNERS.tsv. leaf: {row: the name OWNERS.tsv gives it}. A row with a self line of
+    its own for that name passes: its proof reads the name in the row's own object. (account C, 2026-12-23; first case C_ATEXIT_1: two rows with an object
+    each at HEAD, both named _$E1, become thin rows of one unit, where the first is _$E1 and the second _$E4)"""
+    bad = [(o, leaf.get(o)) + u for o in sorted(rows) if o not in selfs or selfs[o][1] != leaf.get(o) for u in [unit_rename(o, leaf.get(o), selfs, ent)] if u]
     if bad: sys.exit(STALE + '; '.join('%s has %s, 0x%s is now %s' % (o, x[:90], q.upper(), p[:90]) for o, x, q, p in bad[:10]) + (' (%d rows)' % len(bad) if len(bad) > 10 else ''))
 def planned(rows, L, hand, P_, sself, ent, fun):
     """({row: leaf}, {row: (old, new)}) as KIT.tsv and HAND.tsv ask for, before any proof has run; an unwind row with a self line follows its parent"""

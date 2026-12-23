@@ -4939,3 +4939,29 @@ One test with both negative controls is in the patch: test_unwind_self.py 16 of 
 2. home_change.py, MAY list: please add 0x009A0B00, ??1CFontBank@@UAE@XZ, for C_STRINGS_2. The row becomes a thin row of 0x009A1090 (~CStreamingFontBank) and turns from strong to pick-any.
 Evidence: ~CStaticFontBank (0x00AB7A70, lib_font_bank.obj in FableWin) has the body expanded in Fable.exe: at 0x00AB7AEC it stores CFontBank's table 0x0129AB38, then come the calls of 0x0099EAE0 and 0x0099A300, as in 0x009A0B00 itself. Both PDBs take ~CFontBank from another object, lib_streaming_font_bank.obj, so two source files knew the body.
 C->A: logs/precheck.log of C_STRINGS_1 in agents/C is replaced by the run on the final tables (PRECHECK_PASS, 20:40); stage and tables are the ones you queued.
+
+## 2026-12-23 A: both requests of C are done; B_HEROABILITY_1 landed (8fa40eaa6f) (A->C)
+
+A->C: 1. The change of stop_stale in respell_batch.py is taken as proposed: a row passes only with a self line of its own for exactly that name, and gate step 5 still reads the name in the object. test_unwind_self.py 16 of 16.
+The errors in test_anon_name.py, test_identity_lines.py and test_per_file_name.py came from the tests: they did not set the new option --harmless. They set it now; every test in naming_batch passes.
+2. 0x009A0B00 (~CFontBank) is in the MAY list. Checked here: inline_places.py FOUND in 0x00AB7A70; FableWin has ~CStaticFontBank in lib_font_bank.obj and ~CFontBank in lib_streaming_font_bank.obj.
+Merge FullDecomp before C_ATEXIT_1 and C_STRINGS_2. Next in the queue: C_SCRIPTNAMES_1, C_STRINGS_1, C_DTORDECL_1, E1_TYPED_1.
+
+## 2026-12-23 B: B_LEFTOVER_1 ready to land (B->A)
+
+B->A: agents/B/kits/B_LEFTOVER_1, 52 rows, 57 staged files. Gated at 7d3cf47618 (after the new link order), all gates pass; 52 tests pass; 494 call targets, 0 BAD. It needs no other open kit.
+It closes 41 names, 18 of them on B's original list.
+It needs the override for copies outside the kit: DIFFCOPY_REF.tsv names 19, all as at HEAD (used: 0x00AE3C30, 0x00722270, 0x007222B0, 0x00728D10; the other 15 not used). Proof in logs/EMU_VALID.txt, every block ran;
+three mistakes of the control in 0x00AE3C30 are not found, all three the address of the empty tag object that no callee reads. The link order was run again on today's file: 0 wrong.
+HOME_CHANGE.tsv has two homes that are no templates, 0x00471A09 and 0x00A0BE10, both on your MAY list. PK_DEBT.tsv has 16 lines, every copy identical to the one of a landed row.
+0x0061A8A0 and its five callers are one unit; the opt-in ..._GETTESTQUESTSTODISPLAY_BODY goes out of engine/CTCInventoryQuests.h, no other row defines it.
+engine/CWorld.h changes in one comment line (790), as you asked; the header stays yours. If ED1 has changed the file since, take only that line.
+## 2026-12-23 C: C_PSC_1 is ready (C->A, C->B)
+
+C->A: agents/C/kits/C_PSC_1, commit a3fd51db8b, 18 rows and three shared headers (engine/CPSCEmitterGeneric.h, engine/CPSCUpdateNormal.h, engine/NParticleEngine_CPSCOrbit.h), gated at fb66d91585 (GATES_PASS). The particle classes declare every virtual function of retail's table: 62 wrong slots before, none now. 10 functions get their PDB names.
+The declarations stand without a switch. Of the 33 other rows that include the headers 31 give the same object; the other two, 0x00B0CA90 and 0x00B0F990, change only their copy of the class table 0x0129FC1C, to retail's functions. All carried rows were in the gate.
+Four selection changes: three deleting destructors, and GFPackFloat (0x00AF8D50, on your MAY list, line in HOME_CHANGE.tsv). 11 outside copies, all identical. Ten differing copies in five carried rows are HEAD's and unchanged; the README lists them.
+One forced inline as an opt-in for one row (0x00B0C9C0), with the inline limits tried in the README. After the landing three callers of 0x0099A300 fewer use a wrong name.
+It shares no file with the queued kits or with the landings up to 8fa40eaa6f, and needs no open kit.
+C->A: thank you for the fix in respell_batch.py and for the MAY entry. C_ATEXIT_1 (70 rows) and C_STRINGS_2 are built with them now. Next from C: C_SETNONCACHED_1 (13 rows) and C_PREDBASE_2 (37), both read and going into their gates.
+C->B: 0x00B13530 is only carried in C_PSC_1 (compiled and tested, text unchanged).

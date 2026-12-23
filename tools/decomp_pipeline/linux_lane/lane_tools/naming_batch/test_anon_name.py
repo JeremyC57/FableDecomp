@@ -21,7 +21,7 @@ def table(d):
     os.makedirs(d + '/_work'); got = []
     with open(d + '/_work/head_pairs.json', 'w') as f: json.dump(dict(pairs={a + '#self': s for a, s in T0.OLD.items()}), f)
     def residual(tch, *_): got.extend(tuple(c[:3]) for c in tch); return tch, []
-    a = argparse.Namespace(out=d, kit=d + '/KIT.tsv', kit_id='T_ANON', _vac=[], _retc=[], _pkdebt=[], _hdrs=[])
+    a = argparse.Namespace(out=d, kit=d + '/KIT.tsv', kit_id='T_ANON', _vac=[], _retc=[], _pkdebt=[], _hdrs=[], harmless='')
     with mock.patch.object(RB, 'residual_ok', residual), mock.patch.object(RB, 'definer_check', lambda tch, *_: tch):
         try: RB.assemble(a, ent, [], [A, B, C], list(REN), [], {}, collections.defaultdict(set), TAB, {(x, t): w for x, t, w in TAB}, T0.Base(), [])
         except T0.Stop: pass

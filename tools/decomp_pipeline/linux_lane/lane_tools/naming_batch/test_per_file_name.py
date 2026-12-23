@@ -27,7 +27,7 @@ def run(d):
     os.makedirs(d + '/_work'); got = []
     with open(d + '/_work/head_pairs.json', 'w') as f: json.dump(dict(pairs={a + '#self': s for a, s in OLD.items()}), f)
     def residual(tch, *_): got.extend(c[:3] for c in tch); return tch, []
-    a = argparse.Namespace(out=d, kit=d + '/KIT.tsv', kit_id='T_PERFILE', _vac=[], _retc=[], _pkdebt=[], _hdrs=[])
+    a = argparse.Namespace(out=d, kit=d + '/KIT.tsv', kit_id='T_PERFILE', _vac=[], _retc=[], _pkdebt=[], _hdrs=[], harmless='')
     tab = [[x, t, o] for x, _, o, t, _ in RENAMES]; wit = {(x, t): o for x, t, o in tab}
     with mock.patch.object(RB, 'residual_ok', residual), mock.patch.object(RB, 'definer_check', lambda tch, *_: tch):
         try: RB.assemble(a, ent, [], [A, B, C], list(RENAMES), [(o, x, p) for o, (x, p) in SELFS.items()], dict(SELFS), collections.defaultdict(set), tab, wit, Base(), [])

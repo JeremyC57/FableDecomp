@@ -1,0 +1,170 @@
+The copies outside the kit that differ from their home (DIFFCOPY_REF.tsv, 19 lines) and the proof that each does the same.
+Tool: rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py (in the repository; its head describes the options and how to read the output).
+Run in the root of the repository. Fable.exe is the retail program, only read. obj/<address>.obj is the object of the landed row, compiled from its source at d8b61101bd
+with its catalogue flags; the kit does not change these rows. spec.tsv has the lines below the first command.
+
+== 1. All copies in one run ==
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . --spec spec.tsv
+home	object	bytes_copy_home	behaviour	runs	blocks_home_copy	mistakes_found_tried	not_found	note	symbol
+009b71b0	obj/00ae3c30.obj	251/248	same	73	18/18 17/17	42/45	constant +55 lea ecx, [esp + 0x28] ; constant +8b lea edx, [esp + 0x28] ; constant +a8 lea ecx, [esp + 0x28]		?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z
+00722130	obj/00722270.obj	36/85	same	120	12/12 4/4	5/5			??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@0ABU__false_type@0@@Z
+00722130	obj/007222b0.obj	36/85	same	120	12/12 4/4	5/5			??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@0ABU__false_type@0@@Z
+00722130	obj/00728d10.obj	36/85	same	120	12/12 4/4	5/5			??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@0ABU__false_type@0@@Z
+0057f5e1	obj/00682810.obj	47/39	same	120	3/3 4/4	5/5			?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+0057f5e1	obj/00685bc0.obj	47/39	same	120	3/3 4/4	5/5			?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+0057f5e1	obj/006860c0.obj	47/39	same	120	3/3 4/4	5/5			?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+0057f5e1	obj/00985a60.obj	47/39	same	120	3/3 4/4	5/5			?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+0057f5e1	obj/00986510.obj	47/39	same	120	3/3 4/4	5/5			?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+00471a09	obj/005dec70.obj	73/70	same	89	8/8 8/8	13/13			??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e0e20.obj	73/70	same	89	8/8 8/8	13/13			??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e0e70.obj	73/70	same	89	8/8 8/8	13/13			??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e1020.obj	73/70	same	89	8/8 8/8	13/13			??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e1820.obj	73/70	same	89	8/8 8/8	13/13			??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e18b0.obj	73/70	same	89	8/8 8/8	13/13			??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e1cb0.obj	73/70	same	89	8/8 8/8	13/13			??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e21f0.obj	73/70	same	89	8/8 8/8	13/13			??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e2fb0.obj	73/70	same	89	8/8 8/8	13/13			??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e32f0.obj	73/70	same	89	8/8 8/8	13/13			??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+exit 0
+
+spec.tsv (home, object, memory, symbol):
+009b71b0	obj/00ae3c30.obj	insert:8	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z
+00722130	obj/00722270.obj	aux:0x10:4/20	??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@0ABU__false_type@0@@Z
+00722130	obj/007222b0.obj	aux:0x10:4/20	??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@0ABU__false_type@0@@Z
+00722130	obj/00728d10.obj	aux:0x10:4/20	??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@0ABU__false_type@0@@Z
+0057f5e1	obj/00682810.obj	list:4	?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+0057f5e1	obj/00685bc0.obj	list:4	?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+0057f5e1	obj/006860c0.obj	list:4	?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+0057f5e1	obj/00985a60.obj	list:4	?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+0057f5e1	obj/00986510.obj	list:4	?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+00471a09	obj/005dec70.obj	-	??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e0e20.obj	-	??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e0e70.obj	-	??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e1020.obj	-	??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e1820.obj	-	??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e18b0.obj	-	??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e1cb0.obj	-	??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e21f0.obj	-	??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e2fb0.obj	-	??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+00471a09	obj/005e32f0.obj	-	??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+
+Not found, and why it changes nothing: every one is `lea reg, [esp+x]` before a call that takes the address of the empty tag object __false_type; no callee reads it.
+
+== 2. One run for each copy, with the control ==
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/00ae3c30.obj' '009b71b0' '--mem' 'insert:8' '--name' '?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z' '--mut'
+009b71b0  251/248  same  34 runs  blocks home 18/18 copy 17/17    ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@
+   mistakes found 42 of 45
+   not found: constant +55 lea ecx, [esp + 0x28]
+   not found: constant +8b lea edx, [esp + 0x28]
+   not found: constant +a8 lea ecx, [esp + 0x28]
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/00722270.obj' '00722130' '--mem' 'aux:0x10:4/20' '--name' '??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@0ABU__false_type@0@@Z' '--mut'
+00722130  36/85  same  60 runs  blocks home 12/12 copy 4/4    ??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphS
+   mistakes found 5 of 5
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/007222b0.obj' '00722130' '--mem' 'aux:0x10:4/20' '--name' '??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@0ABU__false_type@0@@Z' '--mut'
+00722130  36/85  same  60 runs  blocks home 12/12 copy 4/4    ??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphS
+   mistakes found 5 of 5
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/00728d10.obj' '00722130' '--mem' 'aux:0x10:4/20' '--name' '??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@0ABU__false_type@0@@Z' '--mut'
+00722130  36/85  same  60 runs  blocks home 12/12 copy 4/4    ??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphS
+   mistakes found 5 of 5
+exit 0
+
+   mistakes found 55 of 56
+   not found: constant +109 lea edx, [esp + 0x28]
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/00682810.obj' '0057f5e1' '--mem' 'list:4' '--name' '?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ' '--mut'
+0057f5e1  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/00685bc0.obj' '0057f5e1' '--mem' 'list:4' '--name' '?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ' '--mut'
+0057f5e1  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/006860c0.obj' '0057f5e1' '--mem' 'list:4' '--name' '?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ' '--mut'
+0057f5e1  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/00985a60.obj' '0057f5e1' '--mem' 'list:4' '--name' '?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ' '--mut'
+0057f5e1  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/00986510.obj' '0057f5e1' '--mem' 'list:4' '--name' '?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ' '--mut'
+0057f5e1  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/005dec70.obj' '00471a09' '--name' '??4CAnimationEntry@@QAEAAV0@ABV0@@Z' '--mut'
+00471a09  73/70  same  89 runs  blocks home 8/8 copy 8/8    ??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+   mistakes found 13 of 13
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/005e0e20.obj' '00471a09' '--name' '??4CAnimationEntry@@QAEAAV0@ABV0@@Z' '--mut'
+00471a09  73/70  same  89 runs  blocks home 8/8 copy 8/8    ??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+   mistakes found 13 of 13
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/005e0e70.obj' '00471a09' '--name' '??4CAnimationEntry@@QAEAAV0@ABV0@@Z' '--mut'
+00471a09  73/70  same  89 runs  blocks home 8/8 copy 8/8    ??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+   mistakes found 13 of 13
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/005e1020.obj' '00471a09' '--name' '??4CAnimationEntry@@QAEAAV0@ABV0@@Z' '--mut'
+00471a09  73/70  same  89 runs  blocks home 8/8 copy 8/8    ??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+   mistakes found 13 of 13
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/005e1820.obj' '00471a09' '--name' '??4CAnimationEntry@@QAEAAV0@ABV0@@Z' '--mut'
+00471a09  73/70  same  89 runs  blocks home 8/8 copy 8/8    ??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+   mistakes found 13 of 13
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/005e18b0.obj' '00471a09' '--name' '??4CAnimationEntry@@QAEAAV0@ABV0@@Z' '--mut'
+00471a09  73/70  same  89 runs  blocks home 8/8 copy 8/8    ??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+   mistakes found 13 of 13
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/005e1cb0.obj' '00471a09' '--name' '??4CAnimationEntry@@QAEAAV0@ABV0@@Z' '--mut'
+00471a09  73/70  same  89 runs  blocks home 8/8 copy 8/8    ??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+   mistakes found 13 of 13
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/005e21f0.obj' '00471a09' '--name' '??4CAnimationEntry@@QAEAAV0@ABV0@@Z' '--mut'
+00471a09  73/70  same  89 runs  blocks home 8/8 copy 8/8    ??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+   mistakes found 13 of 13
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/005e2fb0.obj' '00471a09' '--name' '??4CAnimationEntry@@QAEAAV0@ABV0@@Z' '--mut'
+00471a09  73/70  same  89 runs  blocks home 8/8 copy 8/8    ??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+   mistakes found 13 of 13
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . 'obj/005e32f0.obj' '00471a09' '--name' '??4CAnimationEntry@@QAEAAV0@ABV0@@Z' '--mut'
+00471a09  73/70  same  89 runs  blocks home 8/8 copy 8/8    ??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+   mistakes found 13 of 13
+exit 0
+
+== 3. The two copies in kit rows that differ from their home ==
+
+new/<address>.obj is the kit's object of the row.
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . --spec spec2.tsv
+home	object	bytes_copy_home	behaviour	runs	blocks_home_copy	mistakes_found_tried	not_found	note	symbol
+009b2680	new/009b71b0.obj	61/52	same	79	6/6 7/7	10/10			??$__uninitialized_copy@PAU?$pair@VCCharString@@K@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@K@0@PAU10@00ABU__false_type@0@@Z
+004855a3	new/00625ed0.obj	47/39	same	120	3/3 4/4	5/5			?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ
+exit 0
+
+spec2.tsv:
+009b2680	new/009b71b0.obj	range:8	??$__uninitialized_copy@PAU?$pair@VCCharString@@K@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@K@0@PAU10@00ABU__false_type@0@@Z
+004855a3	new/00625ed0.obj	list:4	?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ

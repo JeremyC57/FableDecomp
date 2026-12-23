@@ -1,0 +1,291 @@
+[gate_slot] slot 1 20:40:14 nice -n 10 bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh $S/wt_b4/rebuild/candidates/manual/pending/2026-12-22_b4/B_LEFTOVER_1 $S/p9_b4/gate/B_LEFTOVER_1
+[step 0] 20:40:14 +0s
+[step 0b] 20:40:23 +9s
+[step 0e] 20:40:41 +27s
+header snapshot: 53 staged sources / tests (0 new); HDR_AS_HEAD 23 rows
+[step 1] 20:40:42 +28s
+include_gate: 53 changed path(s), 9 includer line(s) (0 not carried, 0 flags_differ); 6 src/compiled include(s) checked in 108 file(s)
+placeholder_gate: 57 staged files, 0 new placeholder identifiers
+[step 1e] 20:40:53 +39s
+header policy: 53 staged sources / tests, 0 gained warnings, 5 notes (HDR_GATE.txt)
+[step 1b] 20:40:53 +39s
+oracle edits 0
+rows: 0; owners: 52
+[step 2] 20:40:53 +39s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 20:40:56 +42s
+strict headers: 52 rows, 23 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 52 owners, 0 the regrade refuses
+[step 3] 20:40:57 +43s
+table lines 65 to apply; 0 adds already in the table
+{'delete': 40, 'rewitness': 1, 'add': 24} misses 0
+multi-target before 26 after 26 new []
+self_symbols lines added 5 replaced (in-place rows) 23
+descriptive lines added/replaced 3 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 756, now 755; widened or new 0
+respelt selves 27; descriptive lines left on an old spelling 0
+names with several addresses: 26 (HEAD 26)
+[step 3d] 20:40:58 +44s
+orphan check: 57 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14018 live self addresses added)
+orphan check: 57 symbols lose their last address
+orphan check: operator ??8CDefString@NErase005dcf70@@QBE_NABUCCharString@1@@Z: 1 class-token rows, 1 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 34634 landed candidate objects
+orphan check: preprocessor cache 35098 hits, 61 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34634 hits (524 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$__copy@PAUCContextSensitiveItem@@PAU1@H@std@@YIPAUCContextSensitiveItem@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy@Urandom_access_iterator_tag@NErase005dcf70@@@NErase005dcf70@@YIPAUEntry@0@PAU10@00ABUrandom_access_iterator_tag@0@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$fill@PAUCThemeChannel@@U1@@std@@YIXPAUCThemeChannel@@0ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@U?$SListIterator@V?$CIntelligentPointer@VCThing@@@@@@PBVCThing@@@@YI?AU?$SListIterator@V?$CIntelligentPointer@VCThing@@@@@@U0@0ABQBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@U?$SListIterator@V?$CIntelligentPointer@VCThingAICreature@@@@@@PBVCThing@@@@YI?AU?$SListIterator@V?$CIntelligentPointer@VCThingAICreature@@@@@@U0@0ABQBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@U?$SListIterator@V?$CIntelligentPointer@VCThingBuilding@@@@@@PBVCThing@@@@YI?AU?$SListIterator@V?$CIntelligentPointer@VCThingBuilding@@@@@@U0@0ABQBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@U?$SListIterator@V?$CIntelligentPointer@VCThingMarker@@@@@@PBVCThing@@@@YI?AU?$SListIterator@V?$CIntelligentPointer@VCThingMarker@@@@@@U0@0ABQBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@U?$SListIterator@V?$CIntelligentPointer@VCThingObject@@@@@@PBVCThing@@@@YI?AU?$SListIterator@V?$CIntelligentPointer@VCThingObject@@@@@@U0@0ABQBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$find@U?$SListIterator@V?$CIntelligentPointer@VCThingTrackNode@@@@@@PBVCThing@@@@YI?AU?$SListIterator@V?$CIntelligentPointer@VCThingTrackNode@@@@@@U0@0ABQBVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCharString@NErase005dcf70@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVector_0065f4e2@@QAE@USIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVector_0065f50a@@QAE@USIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVector_0065f532@@QAE@USIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVector_0065f55a@@QAE@USIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVector_0065f582@@QAE@USIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVector_0065f5aa@@QAE@USIterator@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CCharString@NErase005dcf70@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CThemeChannel@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??8CDefString@NErase005dcf70@@QBE_NABUCCharString@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateInsertNode_0057fe01@@YGPAUInsertNode_0057fe01@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Construct@CVector_0065f4e2@@QAEXUSIterator@@0ABUSInputIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Construct@CVector_0065f50a@@QAEXUSIterator@@0ABUSInputIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Construct@CVector_0065f532@@QAEXUSIterator@@0ABUSInputIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Construct@CVector_0065f55a@@QAEXUSIterator@@0ABUSInputIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Construct@CVector_0065f582@@QAEXUSIterator@@0ABUSInputIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Construct@CVector_0065f5aa@@QAEXUSIterator@@0ABUSInputIteratorTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyAux_SNestedVectorRecord10_00722130@@YIXPAUSNestedVectorRecord10@@0ABUSFalseType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach@CListener_00c123b0@@QAEXPAUCSoundEventManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Empty@NErase005dcf70@@3QBDB: 0 landed objects define or reference it, 0 not cleared
+  ?Forward_CForwarder_00592d0a@CForwarder_00592d0a@@QAEPAXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetString@CDefStringTable@NErase005dcf70@@QAE?AUCCharString@2@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetWivesInMarriageState@CTCHeroStats@@QBEXAAUCThingList@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Helper@CForwarder_00592d0a@@QAEPAXPAXABUSScalarTag@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertBefore@ListWrapper_005805c9@@QAEXPAKUListIterator_005805c9@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CFileChecksumMap@@QAEXPAUCFileChecksum@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LinkedList_InsertNode@@YGPAPAUInsertNode_0057fe01@@PAPAU1@PAU1@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListPushFrontWrapper_005805c9@ListWrapper_005805c9@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?M@S@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?NamedCountedPointerSizeof@SNamedCountedPointer@@QBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PrepShadow@@YGXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Put@CShadowSceneB@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SortFileChecksums@@YIXPAUCFileChecksum@@0UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitializedFillN_CEnginePrimitiveHandle_00440180@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@@std@@QAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear_0057f5e1@CThingList@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?create_node_0057f525@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$SList@V?$CIntelligentPointer@VCThing@@@@@@QAE?AU?$SListIterator@V?$CIntelligentPointer@VCThing@@@@@@U2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$SList@V?$CIntelligentPointer@VCThingAICreature@@@@@@QAE?AU?$SListIterator@V?$CIntelligentPointer@VCThingAICreature@@@@@@U2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$SList@V?$CIntelligentPointer@VCThingBuilding@@@@@@QAE?AU?$SListIterator@V?$CIntelligentPointer@VCThingBuilding@@@@@@U2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$SList@V?$CIntelligentPointer@VCThingMarker@@@@@@QAE?AU?$SListIterator@V?$CIntelligentPointer@VCThingMarker@@@@@@U2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$SList@V?$CIntelligentPointer@VCThingObject@@@@@@QAE?AU?$SListIterator@V?$CIntelligentPointer@VCThingObject@@@@@@U2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$SList@V?$CIntelligentPointer@VCThingTrackNode@@@@@@QAE?AU?$SListIterator@V?$CIntelligentPointer@VCThingTrackNode@@@@@@U2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_QuickAccessList@@3UCNodeList@@A: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CThingList@@QAEXABQAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?reserve@?$vector@VCVertexGroupBlock@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 20:41:17 +63s
+# residual binders: 0
+[step 4] 20:41:45 +91s
+regrade 55 / 55 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 20:42:22 +128s
+CALLTARGETS B_LEFTOVER_1: 494 references, 0 BAD, 0 BAD VALUE, 13 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 20:42:23 +129s
+ROWDATA B_LEFTOVER_1: 52 rows read, 72 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 20:42:23 +129s
+header includers to check 1928 via 19 headers
+header equivalence: 1928 includers, 3 differ (kit rows only: yes)
+[step 4w] 20:44:08 +234s
+datum witnesses: none
+[step 4p] 20:44:08 +234s
+einit proc anchors: none; einit thunks: none
+[step 5] 20:44:08 +234s
+00440180 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 0)
+00442350 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0045228f no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 1)
+00471a09 no-home debt copy changed: ??4?$CIVCountedPointer@VCAnimComponentMap@@@@QAEAAV0@ABV0@@Z
+00471a09 no-home debt copy changed: ?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+00471a09 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 1)
+0057ae53 no-home pick-any copies gained 7: booked and graded EQ 0, listed (unbooked, unreached) 7, stopping 0 (static / strong copies with no address, not graded: 0)
+0057f525 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0057f5e1 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0057fe01 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+005805c9 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+0059266b no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00592d0a no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+0059310d no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+005dcf70 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+0061a8a0 pk debt (EXTRA_RULES 2026-11-24): ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z @ 0045bb8f object-identical to landed 0061ad60's copy
+0061a8a0 pk debt (EXTRA_RULES 2026-11-24): ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ @ 00484ff9 object-identical to landed 0061ad60's copy
+0061a8a0 pk debt (EXTRA_RULES 2026-11-24): ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ @ 0048548b object-identical to landed 0061ad60's copy
+0061a8a0 no-home pick-any copies gained 45: booked and graded EQ 0, listed (unbooked, unreached) 45, stopping 0 (static / strong copies with no address, not graded: 0)
+0061a9d0 pk debt (EXTRA_RULES 2026-11-24): ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z @ 0045bb8f object-identical to landed 0061ad60's copy
+0061a9d0 pk debt (EXTRA_RULES 2026-11-24): ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ @ 00484ff9 object-identical to landed 0061ad60's copy
+0061a9d0 pk debt (EXTRA_RULES 2026-11-24): ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ @ 0048548b object-identical to landed 0061ad60's copy
+0061a9d0 no-home pick-any copies gained 45: booked and graded EQ 0, listed (unbooked, unreached) 45, stopping 0 (static / strong copies with no address, not graded: 0)
+0061aa80 pk debt (EXTRA_RULES 2026-11-24): ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z @ 0045bb8f object-identical to landed 0061ad60's copy
+0061aa80 pk debt (EXTRA_RULES 2026-11-24): ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ @ 00484ff9 object-identical to landed 0061ad60's copy
+0061aa80 pk debt (EXTRA_RULES 2026-11-24): ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ @ 0048548b object-identical to landed 0061ad60's copy
+0061aa80 no-home pick-any copies gained 45: booked and graded EQ 0, listed (unbooked, unreached) 45, stopping 0 (static / strong copies with no address, not graded: 0)
+0061ab30 pk debt (EXTRA_RULES 2026-11-24): ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z @ 0045bb8f object-identical to landed 0061ad60's copy
+0061ab30 pk debt (EXTRA_RULES 2026-11-24): ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ @ 00484ff9 object-identical to landed 0061ad60's copy
+0061ab30 pk debt (EXTRA_RULES 2026-11-24): ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ @ 0048548b object-identical to landed 0061ad60's copy
+0061ab30 no-home pick-any copies gained 41: booked and graded EQ 0, listed (unbooked, unreached) 41, stopping 0 (static / strong copies with no address, not graded: 0)
+0061ac60 pk debt (EXTRA_RULES 2026-11-24): ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z @ 0045bb8f object-identical to landed 0061ad60's copy
+0061ac60 pk debt (EXTRA_RULES 2026-11-24): ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ @ 00484ff9 object-identical to landed 0061ad60's copy
+0061ac60 pk debt (EXTRA_RULES 2026-11-24): ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ @ 0048548b object-identical to landed 0061ad60's copy
+0061ac60 no-home pick-any copies gained 41: booked and graded EQ 0, listed (unbooked, unreached) 41, stopping 0 (static / strong copies with no address, not graded: 0)
+0061ad60 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00625ed0 pk debt (EXTRA_RULES 2026-11-24): ?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ @ 004855a3 object-identical to landed 005e41e0's copy
+00625ed0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+0065b6dd no-home pick-any copies gained 44: booked and graded EQ 0, listed (unbooked, unreached) 44, stopping 0 (static / strong copies with no address, not graded: 0)
+0065f4e2 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+0065f50a no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+0065f532 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+0065f55a no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+0065f582 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+0065f5aa no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+00673c60 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00673ca0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00673cf0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+006741e0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00674400 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00675e20 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+006b6180 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+006b6560 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+006b6b30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00722130 no-home pick-any copies gained 23: booked and graded EQ 0, listed (unbooked, unreached) 23, stopping 0 (static / strong copies with no address, not graded: 0)
+007e1e30 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+009b05f0 no-home pick-any copies gained 32: booked and graded EQ 0, listed (unbooked, unreached) 32, stopping 0 (static / strong copies with no address, not graded: 0)
+009b71b0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009b7ca0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009b83b0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009c8990 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a0a550 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+00a0a610 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+00a0be10 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+00a7bf70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ada240 no-home debt copy changed: ??1CGroupToIndexMap@@QAE@XZ
+00ada240 no-home debt copy changed: ?clear@CGroupToIndexMap@@QAEXXZ
+00ada240 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00adc330 no-home debt copy changed: ??0CVertexGroupBlock@@QAE@ABV0@@Z
+00adc330 no-home pick-any copies gained 21: booked and graded EQ 1, listed (unbooked, unreached) 20, stopping 0 (static / strong copies with no address, not graded: 0)
+00adcb90 no-home debt copy changed: ??0CVertexGroupBlock@@QAE@ABV0@@Z
+00adcb90 no-home pick-any copies gained 24: booked and graded EQ 1, listed (unbooked, unreached) 23, stopping 0 (static / strong copies with no address, not graded: 0)
+00ae2d90 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c123b0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+pk_all EQ 298 NOADDR 948 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 30; PK_DEBT copies object-identical to the landed emitter's: 16)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 468 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 20:46:58 +404s
+vtgate2: 2 objects with a vftable, 2 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 20:47:01 +407s
+new-self definers (N4_TOOLS3): 40 landed objects outside the kit define 12 of the 29 new selves (orphan cache census)
+strong-definition pre-check: 52 row objects, 266 self hits compiled, 0 clashes, 8 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 3 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 30 new selves (0 homes define no copy, 0 anonymous-namespace), 1630 candidate objects read (102 landed compiled, 0 not compilable), 62 define the self: 43 identical pick-any copies, 0 T3 pick-any debt, 19 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 20:48:52 +518s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 20:48:52 +518s
+rename equality 0059266b: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 009b71b0: OBJEQ_RENAME PASS (1 map lines, 12 sections, 16 symbols)
+rename equality 009b7ca0: OBJEQ_RENAME PASS (1 map lines, 6 sections, 7 symbols)
+rename equality 009b83b0: OBJEQ_RENAME PASS (1 map lines, 9 sections, 11 symbols)
+rename equality 00a7bf70: OBJEQ_RENAME PASS (1 map lines, 2 sections, 2 symbols)
+  00c123b0: $L / $T / goto label lines: kit 0, regenerated 3
+rename equality 00c123b0: OBJEQ_RENAME PASS (6 map lines, 7 sections, 16 symbols)
+[step 7d] 20:48:56 +522s
+SELECTION_CHANGE 00440180 NODUPLICATES -> ANY NOT STATED (template) ??$uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z
+SELECTION_CHANGE 0045228f NODUPLICATES -> ANY NOT STATED (template) ??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z
+SELECTION_CHANGE 00471a09 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+SELECTION_CHANGE 0057f525 NODUPLICATES -> ANY NOT STATED (template) ?_M_create_node@?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@IAEPAU?$_List_node@PBVCThingAICreature@@@2@ABQBVCThingAICreature@@@Z
+SELECTION_CHANGE 0057f5e1 NODUPLICATES -> ANY NOT STATED (template) ?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ
+SELECTION_CHANGE 0057fe01 NODUPLICATES -> ANY NOT STATED (template) ?insert@?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAE?AU?$_List_iterator@PBVCThingAICreature@@U?$_Nonconst_traits@PBVCThingAICreature@@@std@@@2@U32@ABQBVCThingAICreature@@@Z
+SELECTION_CHANGE 005805c9 NODUPLICATES -> ANY NOT STATED (template) ?push_back@?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXABQBVCThingAICreature@@@Z
+SELECTION_CHANGE 00592d0a NODUPLICATES -> ANY NOT STATED (template) ??$__copy_ptrs@PAVCContextSensitiveItem@CTCInventory@@PAV12@@std@@YIPAVCContextSensitiveItem@CTCInventory@@PAV12@00ABU__false_type@0@@Z
+SELECTION_CHANGE 0061a8a0 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z
+SELECTION_CHANGE 0065f4e2 NODUPLICATES -> ANY NOT STATED (template) ??$find@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@0@U10@0ABQBVCThing@@@Z
+SELECTION_CHANGE 0065f50a NODUPLICATES -> ANY NOT STATED (template) ??$find@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z
+SELECTION_CHANGE 0065f532 NODUPLICATES -> ANY NOT STATED (template) ??$find@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@0@U10@0ABQBVCThing@@@Z
+SELECTION_CHANGE 0065f55a NODUPLICATES -> ANY NOT STATED (template) ??$find@U?$_List_iterator@V?$CIntelligentPointer@VCThingObject@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThingObject@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingObject@@@@@std@@@0@U10@0ABQBVCThing@@@Z
+SELECTION_CHANGE 0065f582 NODUPLICATES -> ANY NOT STATED (template) ??$find@U?$_List_iterator@V?$CIntelligentPointer@VCThingTrackNode@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThingTrackNode@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@0@U10@0ABQBVCThing@@@Z
+SELECTION_CHANGE 0065f5aa NODUPLICATES -> ANY NOT STATED (template) ??$find@U?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@0@U10@0ABQBVCThing@@@Z
+SELECTION_CHANGE 00673c60 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_copy@PBU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@PAU12@@std@@YIPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+SELECTION_CHANGE 00673ca0 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_copy@PBU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@PAU12@@std@@YIPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+SELECTION_CHANGE 00673cf0 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_copy@PBU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@PAU12@@std@@YIPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+SELECTION_CHANGE 00722130 NODUPLICATES -> ANY NOT STATED (template) ??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@0ABU__false_type@0@@Z
+SELECTION_CHANGE 00a0a610 NODUPLICATES -> ANY NOT STATED (template) ??$GFSizeof@$$CBVCMeshDataBankInfo@CMeshBankManager@@@@YIKABVCMeshDataBankInfo@CMeshBankManager@@@Z
+SELECTION_CHANGE 00a0be10 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Normalise@CRightHandedSet@@QAEXXZ
+SELECTION_CHANGE 00a7bf70 NODUPLICATES -> ANY NOT STATED (template) ??1?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAE@XZ
+SELECTION_CHANGE summary: 52 rows measured, 30 unchanged, 22 changed, 0 not measured
+HOME_CHANGE 00471a09 NODUPLICATES -> ANY, as measured (copy assignment, compiler-generated in Ego_r.pdb and FableWin.pdb)
+HOME_CHANGE 00a0be10 NODUPLICATES -> ANY, as measured (inline member in a class header: inline at 0x00A0C570)
+leaf equality 00440180: LEAFEQ PASS (49 bytes, 1 relocations, map 1 lines)
+leaf equality 00442350: LEAFEQ PASS (353 bytes, 9 relocations, map 2 lines)
+leaf equality 0045228f: LEAFEQ PASS (55 bytes, 4 relocations, map 3 lines)
+leaf equality 00471a09: LEAFEQ PASS (70 bytes, 0 relocations, map 1 lines)
+leaf equality 0057ae53: LEAFEQ PASS (97 bytes, 4 relocations, map 3 lines)
+leaf equality 0057f525: LEAFEQ PASS (26 bytes, 1 relocations, map 1 lines)
+leaf equality 0057f5e1: LEAFEQ PASS (39 bytes, 1 relocations, map 1 lines)
+leaf equality 0057fe01: LEAFEQ PASS (37 bytes, 1 relocations, map 2 lines)
+leaf equality 005805c9: LEAFEQ PASS (26 bytes, 1 relocations, map 2 lines)
+leaf equality 00592d0a: LEAFEQ PASS (21 bytes, 1 relocations, map 2 lines)
+leaf equality 0059310d: LEAFEQ PASS (44 bytes, 1 relocations, map 2 lines)
+leaf equality 005dcf70: LEAFEQ PASS (273 bytes, 9 relocations, map 8 lines)
+leaf equality 0061a8a0: LEAFEQ PASS (290 bytes, 10 relocations, map 2 lines)
+leaf equality 0061a9d0: LEAFEQ PASS (168 bytes, 3 relocations, map 2 lines)
+leaf equality 0061aa80: LEAFEQ PASS (176 bytes, 3 relocations, map 2 lines)
+leaf equality 0061ab30: LEAFEQ PASS (293 bytes, 24 relocations, map 2 lines)
+leaf equality 0061ac60: LEAFEQ PASS (252 bytes, 20 relocations, map 2 lines)
+leaf equality 0061ad60: LEAFEQ PASS (1631 bytes, 78 relocations, map 2 lines)
+leaf equality 00625ed0: LEAFEQ PASS (571 bytes, 20 relocations, map 2 lines)
+leaf equality 0065b6dd: LEAFEQ PASS (375 bytes, 13 relocations, map 13 lines)
+leaf equality 0065f4e2: LEAFEQ PASS (40 bytes, 1 relocations, map 2 lines)
+leaf equality 0065f50a: LEAFEQ PASS (40 bytes, 1 relocations, map 2 lines)
+leaf equality 0065f532: LEAFEQ PASS (40 bytes, 1 relocations, map 2 lines)
+leaf equality 0065f55a: LEAFEQ PASS (40 bytes, 1 relocations, map 2 lines)
+leaf equality 0065f582: LEAFEQ PASS (40 bytes, 1 relocations, map 2 lines)
+leaf equality 0065f5aa: LEAFEQ PASS (40 bytes, 1 relocations, map 2 lines)
+leaf equality 00673c60: LEAFEQ PASS (53 bytes, 0 relocations, map 1 lines)
+leaf equality 00673ca0: LEAFEQ PASS (65 bytes, 0 relocations, map 1 lines)
+leaf equality 00673cf0: LEAFEQ PASS (53 bytes, 0 relocations, map 1 lines)
+leaf equality 006741e0: LEAFEQ PASS (276 bytes, 5 relocations, map 2 lines)
+leaf equality 00674400: LEAFEQ PASS (276 bytes, 5 relocations, map 2 lines)
+leaf equality 00675e20: LEAFEQ PASS (1912 bytes, 140 relocations, map 2 lines)
+leaf equality 006b6180: LEAFEQ PASS (205 bytes, 2 relocations, map 1 lines)
+leaf equality 006b6560: LEAFEQ PASS (40 bytes, 1 relocations, map 2 lines)
+leaf equality 006b6b30: LEAFEQ PASS (325 bytes, 8 relocations, map 2 lines)
+leaf equality 00722130: LEAFEQ PASS (85 bytes, 2 relocations, map 1 lines)
+leaf equality 007e1e30: LEAFEQ PASS (119 bytes, 8 relocations, map 2 lines)
+leaf equality 009b05f0: LEAFEQ PASS (705 bytes, 35 relocations, map 5 lines)
+leaf equality 009c8990: LEAFEQ PASS (604 bytes, 18 relocations, map 2 lines)
+leaf equality 00a0a550: LEAFEQ PASS (50 bytes, 2 relocations, map 1 lines)
+leaf equality 00a0a610: LEAFEQ PASS (50 bytes, 2 relocations, map 1 lines)
+leaf equality 00a0be10: LEAFEQ PASS (17 bytes, 2 relocations, map 1 lines)
+leaf equality 00ada240: LEAFEQ PASS (431 bytes, 15 relocations, map 2 lines)
+leaf equality 00adc330: LEAFEQ PASS (127 bytes, 3 relocations, map 2 lines)
+leaf equality 00adcb90: LEAFEQ PASS (226 bytes, 5 relocations, map 1 lines)
+leaf equality 00ae2d90: LEAFEQ PASS (137 bytes, 5 relocations, map 2 lines)
+[step 7b] 20:49:37 +563s
+owner link: 52 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=3; LNK2005 symbols or definers gained 0
+[step 8] 20:49:38 +564s
+moves 44 expected 44
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 16
+[step 9] 20:49:54 +580s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 20:49:54 +580s
+[step end] 20:49:54 +580s
+steps (s): 0=9 0b=18 0e=1 1=11 1e=0 1b=0 2=3 2b=1 3=1 3d=19 3b=28 4=37 4c=1 4d=0 4b=105 4w=0 4p=0 5=170 6=3 6b=111 7=0 7c=4 7d=41 7b=1 8=16 9=0 10=0 total=580
+KIT_B_LEFTOVER_1_GATES_PASS

@@ -24,7 +24,7 @@ def run(d):
     os.makedirs(d + '/_work'); asked = []
     with open(d + '/_work/head_pairs.json', 'w') as f: json.dump(dict(pairs={KEEP + '#self': SAME, ROW + '#self': OLD}), f)
     def residual(tch, ent_, files, P_, left, L, renamed=()): asked.extend(renamed); return tch, []
-    a = argparse.Namespace(out=d, kit=d + '/KIT.tsv', kit_id='T_IDENT', _vac=[], _retc=[], _pkdebt=[], _hdrs=[])
+    a = argparse.Namespace(out=d, kit=d + '/KIT.tsv', kit_id='T_IDENT', _vac=[], _retc=[], _pkdebt=[], _hdrs=[], harmless='')
     leafeq = [(ROW, OLD, NEW), (KEEP, SAME, SAME)]
     with mock.patch.object(RB, 'residual_ok', residual), mock.patch.object(RB, 'definer_check', lambda tch, *_: tch):
         try: RB.assemble(a, ent, [], [KEEP, ROW], list(RENAMES), leafeq, dict(SELFS), collections.defaultdict(set), [], {}, Base(), [])

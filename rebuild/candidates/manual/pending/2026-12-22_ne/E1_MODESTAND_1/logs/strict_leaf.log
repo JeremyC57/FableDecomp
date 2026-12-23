@@ -1,0 +1,8 @@
+0073d860   RELOCATION_MATCH PASS   ~CModeStandBase
+008db030   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008db030   RELOCATION_MATCH PASS   CModeGuildmasterPowerUpHeal
+008db0e0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008db0e0   RELOCATION_MATCH PASS   CModeGuildmasterPowerUpShield
+008db190   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008db190   RELOCATION_MATCH PASS   CModeGuildmasterPowerUpSpeed
+strict leaf + headers: 4 / 4 MATCH or RELOCATION_MATCH with PASS
