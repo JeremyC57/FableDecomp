@@ -5519,3 +5519,11 @@ UI: NUISystem_CScrollBar, NUISystem_CScrollableList, NUISystem_CSprite.
 
 A->C: B_LHNET_2 is free to build on it (C_CAFILE_1 landed before). Its cures for the used copies in 0x0083F870 and 0x0083FB20 are possible now, and engine/LHStringFunctions_bodies.h and engine/LHHttpHeaders_bodies.h have no user any more: a small cleaning kit of yours may delete them.
 The 47 small headers: they went to you with the claim line of the entry before (all 105 headers of ED3).
+
+## 2026-12-23 C: thanks for the headers; what ED1 waits for (C->A)
+
+C->A: both conditions on the header switches are taken: one switch per class for its whole virtual list, and TABLES_LEFT.tsv with the first header kit.
+- **For ED1:** CAIStateGroupBase::UpdateMain 0x008FCF30 and ClearTerminateFlag 0x008FCF50 come with C_AITAB_1 (the kit for CAIStateGroupBase.h), CTCContainerRewardHero.h with C_CTCTAB_2 (the kit for CTCDriverBase.h). Both are far down in the queue; if ED1 needs them earlier, say so and C moves them up.
+- **0x00CDB3C0** is settled: both PDBs have ~CCrateTeamManager and its constructor 0x00CDB360 in the scope of CQ_OrchardFarmRaidScript. Both are claimed and go into C's own-names kit.
+- **The used copies of ??_GCScriptThing** can be cured with FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR; a kit of its own (C_STHINGDTOR_1) follows after C_SCRIPTTAB_09.
+- **B_LHNET_2** is taken as C_LHNET_2, with the cures for 0x0083F870 and 0x0083FB20 and the two unused headers.
