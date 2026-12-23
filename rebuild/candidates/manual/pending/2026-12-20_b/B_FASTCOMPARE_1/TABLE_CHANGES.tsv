@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+rewitness	??MCCharString@@QBE_NABV0@@Z	009e6530	00428494	respell_batch: 0x00428494 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	??MSymbolString@@QBE_NABU0@@Z	009e6530	009e6fa0	respell_batch B_FASTCOMPARE_1: every binder of this spelling is respelt (009e6fa0)
+delete	?LowerBound@CSymbolVectorMap@@QBEPAUSSymbolPair@@ABVCCharString@@@Z	009e6910	009e5120	respell_batch B_FASTCOMPARE_1: every binder of this spelling is respelt (009e5120,009e51c0)

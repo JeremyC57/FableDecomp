@@ -1,0 +1,2 @@
+symbol	reason
+??MCCharString@@QBE_NABV0@@Z	respell_batch: the text census greps `?::?`, which also matches 8 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009E6530

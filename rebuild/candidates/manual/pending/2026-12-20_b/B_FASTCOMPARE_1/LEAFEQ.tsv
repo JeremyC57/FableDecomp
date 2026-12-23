@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+006fa4e0	?Load@CManager@NAnimationEvents@@QAE_NABVCWideString@@@Z	?Load@CManager@NAnimationEvents@@QAE_NABVCWideString@@@Z
+009e5120	?GetSymbolSLONG@CSymbolMap@@QBEJABVCCharString@@@Z	?GetSymbolSLONG@CSymbolMap@@QBEJABVCCharString@@@Z	?LowerBound@CSymbolVectorMap@@QBEPAUSSymbolPair@@ABVCCharString@@@Z	?LowerBound@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@ABVCCharString@@@Z
+009e5120	?GetSymbolSLONG@CSymbolMap@@QBEJABVCCharString@@@Z	?GetSymbolSLONG@CSymbolMap@@QBEJABVCCharString@@@Z	??MCCharString@@QBE_NABV0@@Z	?FastCompare@CCharString@@QBE_NABV1@@Z
+009e51c0	?SymbolExists@CSymbolMap@@QBE_NABVCCharString@@@Z	?SymbolExists@CSymbolMap@@QBE_NABVCCharString@@@Z	?LowerBound@CSymbolVectorMap@@QBEPAUSSymbolPair@@ABVCCharString@@@Z	?LowerBound@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QBEPBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@ABVCCharString@@@Z
+009e51c0	?SymbolExists@CSymbolMap@@QBE_NABVCCharString@@@Z	?SymbolExists@CSymbolMap@@QBE_NABVCCharString@@@Z	??MCCharString@@QBE_NABV0@@Z	?FastCompare@CCharString@@QBE_NABV1@@Z
