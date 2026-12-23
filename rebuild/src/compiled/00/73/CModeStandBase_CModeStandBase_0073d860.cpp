@@ -1,65 +1,39 @@
-// CModeStandBase::~CModeStandBase() -- release the six stand/walk/jog/run animation counted pointers (last first), destroy PoseAnimName, then the inlined CModeBase destructor (weapon filter's group string and both vtable stores)
-// Leaf: ??1CModeStandBase
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pBlock->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pItem->DeleteFunc are the header CCPPointerInfo's (same offsets).
+// CModeStandBase::~CModeStandBase() -- release the six stand/walk/jog/run animation counted pointers (last first), destroy PoseAnimName, then the inlined
+//   CModeBase destructor (weapon filter's group string and both vtable stores)
+// Leaf: ??1CModeStandBase@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0073D860, 278 bytes (`ret`).
+// Name: Ego_r.pdb and FableWin.pdb, both virtual; was spelt ...@@QAE@XZ (editors ED2 and ED1, 2026-12-23). Slot 0 of the class's table is 0x00863110, which calls this.
 // Callees: operator delete @ 0x00BFE9BC (each count block), ~CCharString @ 0x0099EAE0 (PoseAnimName, the filter's group).
-// Vtables stored: 0x012673CC (CTCCreatureModeManager::CModeBase), 0x0122FFCC (CAnimFilterBase, the filter at +8) -- never
-// CModeStandBase's own.
-// Layout: Ego_r.pdb CModeStandBase (0x68; rebuild/include/engine/CModeStandBase.h has the same offsets as a flat record,
-// so the base/novtable chain is modelled locally as in the landed CModeSleepBed dtor 0x0084B840): IdleCounter +0x1c,
-// FramesToKeepUpdatingMovement +0x20, ForceAddNewAnims +0x24, Max{Run,Jog,Walk}Speed +0x28..+0x30, PoseAnimName +0x34,
-// PStand/PSlowWalk/PWalk/PJog/PRun/PSprintAnimation +0x38..+0x64.
-// Shape: CCountedPointer's inline destructor (re-read the block after the decrement, destroy through the block's
-// pointer-to-member, delete the block, clear both words); a NON-virtual destructor on a `__declspec(novtable)` class.
-void __cdecl operator delete(void* block);          // 0x00BFE9BC
-
-class CCharString { public:
-    void* m_pData;
-    ~CCharString();                                  // 0x0099EAE0
-};
-
-struct CCountedItem { };
-#include "engine/CCountedPointer.h"
-
-
-class CAnimFilterBase { public:                             // vtable 0x0122FFCC
-    virtual void v00();
-    ~CAnimFilterBase() { }
-};
-
-class CAnimFilterOfGroup : public CAnimFilterBase { public:        // vtable 0x01267568 (not stored by the implicit destructor)
-    CCharString   Group;                             // +4
-    unsigned long GroupCRC;                          // +8
-};
-
-class CThing;
-struct CModeBase {                                   // CTCCreatureModeManager::CModeBase, vtable 0x012673CC
-    virtual void v00();
-    CThing*            ParentThing;                  // +0x04
-    CAnimFilterOfGroup WeaponBasedFilter;            // +0x08
-    long               FramesBeforeRemovingSelf;     // +0x14
-    bool               Active;                       // +0x18
-    ~CModeBase() { }
-};
-
-namespace NAnimationEntryBodge { class CAnimEntryLite; }
-
-struct __declspec(novtable) CModeStandBase : CModeBase {
-    long          IdleCounter;                       // +0x1c
-    long          FramesToKeepUpdatingMovement;      // +0x20
-    bool          ForceAddNewAnims;                  // +0x24
-    float         MaxRunSpeed;                       // +0x28
-    float         MaxJogSpeed;                       // +0x2c
-    float         MaxWalkSpeed;                      // +0x30
-    CCharString   PoseAnimName;                      // +0x34
-    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PStandAnimation;      // +0x38
-    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PSlowWalkAnimation;   // +0x40
-    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PWalkAnimation;       // +0x48
-    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PJogAnimation;        // +0x50
-    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PRunAnimation;        // +0x58
-    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PSprintAnimation;     // +0x60
-    ~CModeStandBase();
-};
+// Vtables stored: 0x012673CC (CTCCreatureModeManager::CModeBase), 0x0122FFCC (CAnimFilterBase, the filter at +8), never CModeStandBase's own: the class is
+//   abstract and declared `novtable` (as in the landed CModeSleepBed destructor 0x0084B840). The word stands on a forward declaration, so the shared class stays as it is.
+// Classes: engine/CModeStandBase.h and engine/CTCCreatureModeManager.h (Ego_r.pdb layout, 0x68 bytes); the row's own copies of them are gone.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
+#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27   // its deleting destructor as 0x0041CCE4
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODEBASE_INLINE_DTOR
+#define FABLE_RETAIL_DRAGONBASE_LIFETIME_PASS29
+#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CAnimFilterOfGroup.h"
+class __declspec(novtable) CModeStandBase;
+#include "engine/CModeStandBase.h"
 
 CModeStandBase::~CModeStandBase()
 {
