@@ -24,10 +24,15 @@ public:
     virtual ~CScriptGameResourceObjectBase() {}
 };
 class CGameScriptInterface;
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase {
 public:
     CCountedPointer<CScriptGameResourceObjectScriptedThingBase> PImp;   // +0x08
     void SetImplementation(CScriptGameResourceObjectScriptedThingBase* imp);   // 0x008AB960
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 class CScriptGameResourceObjectScriptedThing : public CScriptGameResourceObjectScriptedThingBase {
 public:

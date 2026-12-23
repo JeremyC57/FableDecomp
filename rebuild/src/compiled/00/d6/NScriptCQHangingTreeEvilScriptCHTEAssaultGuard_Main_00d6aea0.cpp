@@ -71,7 +71,7 @@ typedef long ECrime;
 typedef long ECutsceneBehaviour;
 typedef long EDoorTriggerType;
 typedef long EGameAction;
-typedef long EHeroAbility;
+enum EHeroAbility;
 typedef long EHeroTitle;
 typedef long EHeroTrainableStatType;
 typedef long EMiniGameType;
@@ -82,7 +82,7 @@ typedef long EOpinionAttitudeType;
 typedef long EOpinionDeedType;
 typedef long EOpinionPostDeedType;
 typedef long EOpinionReactionType;
-typedef long EScriptAIPriority;
+enum EScriptAIPriority;
 typedef long EScriptVillageAttitude;
 typedef long EScriptingStateGroups;
 typedef long ESex;
@@ -945,19 +945,17 @@ struct CCountedPointerWords { void* Data; void* Info; CCountedPointerWords() : D
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
 enum EScriptEntityMoveType;
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C
  CCountedPointerWords PImp;
  CScriptGameResourceObjectScriptedThingBase() : CBaseObject(), PImp() { }
  virtual ~CScriptGameResourceObjectScriptedThingBase();   // 0x007E74D0
  bool IsValid() const;                                // 0x00CD23B9
  void Release();                                    // 0x00CD2770
- virtual void PlayAnimation(const CCharString&, bool, bool, bool, bool, bool, bool, bool);   // slot 18, 0x007E73D0
- virtual void PlayLoopingAnimation(const CCharString&, long, bool, bool, bool, bool, bool, bool, bool);   // slot 20, 0x007E73F0
- virtual void MoveToPosition(const C3DVector&, float, EScriptEntityMoveType, bool, bool);   // 0x007E72F0
- virtual void ClearCommands();                              // 0x007E7360
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 public:
-    virtual void FollowThing(const CScriptThing&, float, bool);   // 0x007E7320
-    virtual bool IsPerformingScriptTask() const;   // 0x007E7450
 };
 namespace NGlobalConsole { extern bool GDefaultToUsingPhysicsInCutsceneAnimations; }   // 0x01375748 (established spelling; naming wave 35: was g_bScriptAnimationFlag)
 bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
@@ -1017,7 +1015,7 @@ void NScript::CQ_HangingTreeEvilScript::CHTE_AssaultGuard::Main()
  CScriptGameResourceObjectScriptedThingBase handle;
  if (handle.IsValid())
   handle.Release();
- while (!Game->StartScriptingEntity(Me, handle, 3)) {
+ while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)3)) {
   Game->NewScriptFrame();
   if (IsActiveThreadTerminating()) return;
  }

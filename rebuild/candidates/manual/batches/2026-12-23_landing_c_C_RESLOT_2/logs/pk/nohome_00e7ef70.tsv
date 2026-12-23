@@ -1,0 +1,10 @@
+??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??0?$CRetailMap@$0BI@@@QAE@XZ
+??0?$CRetailVector@VCCharString@@@@QAE@XZ
+??0?$_Rb_tree_base@$0BI@@@QAE@XZ
+??0?$_STLP_alloc_proxy@PAVCCharString@@U?$allocator@VCCharString@@@@@@QAE@ABU?$allocator@VCCharString@@@@PAVCCharString@@@Z
+??0?$_Vector_base@VCCharString@@@@QAE@ABU?$allocator@VCCharString@@@@@Z
+??0?$allocator@VCCharString@@@@QAE@XZ
+??0CEntityScriptBase@@QAE@ABVCScriptThing@@PAVCGameScriptInterfaceBase@@@Z
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+?_M_empty_initialize@?$CRetailMap@$0BI@@@QAEXXZ

@@ -1,0 +1,419 @@
+addr       parity           behav  name
+004bb600   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+004bb600   RELOCATION_MATCH PASS   ~CGameScriptThingManager
+0089a6e0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+0089a6e0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+0089a6e0   RELOCATION_MATCH PASS   GetFurthestWithScriptName
+008adf90   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+008adf90   RELOCATION_MATCH PASS   push_back
+00d496f0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00d496f0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d496f0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00d496f0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d496f0   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00d496f0   RELOCATION_MATCH PASS   RunSaveXPCutscene
+00d50c60   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00d50c60   WARN SHARED_HEADER_AVAILABLE CBaseClass (engine/CBaseClass.h)
+00d50c60   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d50c60   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d50c60   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00d50c60   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00d50c60   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d50c60   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00d50c60   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d50c60   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00d50c60   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingDepartureScript (engine/CQ_GuildTrainingDepartureScript.h)
+00d50c60   WARN RELOC_NAME: ??1CResourcePImp@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00d50c60   RELOCATION_MATCH PASS   Main
+00d6aea0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00d6aea0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d6aea0   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00d6aea0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d6aea0   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+00d6aea0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d6aea0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d6aea0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6aea0   RELOCATION_MATCH PASS   Main
+00d72200   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00d72200   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d72200   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00d72200   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d72200   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+00d72200   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d72200   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d72200   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d72200   RELOCATION_MATCH PASS   Main
+00d9bf60   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+00d9bf60   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d9bf60   WARN SHARED_HEADER_AVAILABLE CQ_HobbeToothContestScript (engine/CQ_HobbeToothContestScript.h)
+00d9bf60   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d9bf60   RELOCATION_MATCH PASS   Main
+00db8300   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00db8300   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00db8300   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00db8300   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00db8300   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+00db8300   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00db8300   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00db8300   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00db8300   RELOCATION_MATCH PASS   Main
+00dd84b0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00dd84b0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00dd84b0   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00dd84b0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00dd84b0   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+00dd84b0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00dd84b0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00dd84b0   WARN SHARED_HEADER_AVAILABLE CQ_PrisonEscapeRescueMotherScript (engine/CQ_PrisonEscapeRescueMotherScript.h)
+00dd84b0   RELOCATION_MATCH PASS   Main
+00df2380   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00df2380   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00df2380   WARN SHARED_HEADER_AVAILABLE CQ_SummoningTheShipScript (engine/CQ_SummoningTheShipScript.h)
+00df2380   RELOCATION_MATCH PASS   Main
+00e0e2e0   WARN SHARED_HEADER_AVAILABLE CIsThingConscious (engine/CIsThingConscious.h)
+00e0e2e0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e0e2e0   WARN SHARED_HEADER_AVAILABLE CQ_UndeadRisingScript (engine/CQ_UndeadRisingScript.h)
+00e0e2e0   WARN SHARED_HEADER_AVAILABLE CSpawnedFunc1 (engine/CSpawnedFunc1.h)
+00e0e2e0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e0e2e0   RELOCATION_MATCH PASS   Main
+00e12330   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00e12330   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00e12330   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e12330   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00e12330   RELOCATION_MATCH PASS   WatchForCutscene
+00e1cd40   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00e1cd40   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e1cd40   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00e1cd40   WARN SHARED_HEADER_AVAILABLE CQ_WizardBattleScript (engine/CQ_WizardBattleScript.h)
+00e1cd40   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00e1cd40   WARN RELOC_NAME: ??1CCutsceneCastMap@@QAE@XZ -> 00cdbfb0 labelled 'std::map<class_CCharString,_class_CScriptGameResourceObjectScriptedThingBase,_struct_std::less<class_CCharString>,_class_std::allocator<struct_std::pair<class_CCharString_const,_class_CScriptGameResourceObjectScriptedThingBase>>>::~map<class_CCharString,_class_CScriptGameResourceObjectScriptedThingBase,_struct_std::less<class_CCharString>,_class_std::allocator<struct_std::pair<class_CCharString_const,_class_CScriptGameResourceObjectScriptedThingBase>>>'
+00e1cd40   RELOCATION_MATCH PASS   CutsceneScreamers
+00e7bb30   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e7bb30   WARN SHARED_HEADER_AVAILABLE CV_FishermanScript (engine/CV_FishermanScript.h)
+00e7bb30   RELOCATION_MATCH PASS   Main
+00e9bbc0   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00e9bbc0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00e9bbc0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e9bbc0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00e9bbc0   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00e9bbc0   RELOCATION_MATCH PASS   DuelChallenge
+00ec0ba0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00ec0ba0   WARN SHARED_HEADER_AVAILABLE CV_ParanoidWhispersScript (engine/CV_ParanoidWhispersScript.h)
+00ec0ba0   RELOCATION_MATCH PASS   Main
+00ef84d0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00ef84d0   WARN SHARED_HEADER_AVAILABLE CPersonalScript_EmptyScript (engine/CPersonalScript_EmptyScript.h)
+00ef84d0   RELOCATION_MATCH PASS   Main
+00f01480   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00f01480   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00f01480   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00f01480   WARN SHARED_HEADER_AVAILABLE CCS_PlayCutsceneScript (engine/CCS_PlayCutsceneScript.h)
+00f01480   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00f01480   RELOCATION_MATCH PASS   Main
+00f045e0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00f045e0   WARN SHARED_HEADER_AVAILABLE CBaseClass (engine/CBaseClass.h)
+00f045e0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00f045e0   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00f045e0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00f045e0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00f045e0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00f045e0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00f045e0   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f045e0   RELOCATION_MATCH PASS   Main
+
+WINS: 20
+  004bb600 RELOCATION_MATCH CGameScriptThingManager::??1CGameScriptThingManager@@QAE@XZ
+  0089a6e0 RELOCATION_MATCH CGameScriptInterface::?GetFurthestWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@@Z
+  008adf90 RELOCATION_MATCH std::vector::?push_back@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXABVCScriptThing@@@Z
+  00d496f0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::?RunSaveXPCutscene@CQ_GuildTrainingScript@NScript@@QAEXXZ
+  00d50c60 RELOCATION_MATCH NScript::CQ_GuildTrainingDepartureScript::CTheRealGuildmaster::?Main@CTheRealGuildmaster@CQ_GuildTrainingDepartureScript@NScript@@EAEXXZ
+  00d6aea0 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_AssaultGuard::?Main@CHTE_AssaultGuard@CQ_HangingTreeEvilScript@NScript@@EAEXXZ
+  00d72200 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Audience::?Main@CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+  00d9bf60 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::CDrinkingHobbe::?Main@CDrinkingHobbe@CQ_HobbeToothContestScript@NScript@@EAEXXZ
+  00db8300 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::COVI_DeadFather::?Main@COVI_DeadFather@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00dd84b0 RELOCATION_MATCH NScript::CQ_PrisonEscapeRescueMotherScript::CGuardMotherEscape::?Main@CGuardMotherEscape@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXXZ
+  00df2380 RELOCATION_MATCH NScript::CQ_SummoningTheShipScript::CSummonerAttacker::?Main@CSummonerAttacker@CQ_SummoningTheShipScript@NScript@@EAEXXZ
+  00e0e2e0 RELOCATION_MATCH NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttackerBoss::?Main@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ
+  00e12330 RELOCATION_MATCH NScript::CQ_WaspBossScript::?WatchForCutscene@CQ_WaspBossScript@NScript@@QAEXXZ
+  00e1cd40 RELOCATION_MATCH NScript::CQ_WizardBattleScript::?CutsceneScreamers@CQ_WizardBattleScript@NScript@@QAEXXZ
+  00e7bb30 RELOCATION_MATCH NScript::CV_FishermanScript::CFishermanWasp::?Main@CFishermanWasp@CV_FishermanScript@NScript@@EAEXXZ
+  00e9bbc0 RELOCATION_MATCH NScript::CV_HeroDuelScript::?DuelChallenge@CV_HeroDuelScript@NScript@@QAEXXZ
+  00ec0ba0 RELOCATION_MATCH NScript::CV_ParanoidWhispersScript::CSecretWhisperingFriend::?Main@CSecretWhisperingFriend@CV_ParanoidWhispersScript@NScript@@EAEXXZ
+  00ef84d0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CFollower::?Main@CFollower@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00f01480 RELOCATION_MATCH NScript::CCS_PlayCutsceneScript::?Main@CCS_PlayCutsceneScript@NScript@@UAEXXZ
+  00f045e0 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::CAT_Sentry::?Main@CAT_Sentry@CQ_AmbushTradersScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00704a80   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00704a80   WARN SHARED_HEADER_AVAILABLE CGameScriptThing (engine/CGameScriptThing.h)
+00704a80   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00704a80   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00704a80   RELOCATION_MATCH PASS   CGameScriptThingManager
+008a37b0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+008a37b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a37b0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+008a37b0   RELOCATION_MATCH PASS   GetScriptingStateGroup
+00903810   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00903810   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00903810   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThing (engine/CScriptGameResourceObjectScriptedThing.h)
+00903810   RELOCATION_MATCH PASS   CreateNullHandle
+00d49a20   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00d49a20   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d49a20   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00d49a20   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d49a20   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00d49a20   RELOCATION_MATCH PASS   RunSaveXPCutscene2
+00d55e90   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00d55e90   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00d55e90   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d55e90   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00d55e90   WARN SHARED_HEADER_AVAILABLE CEntityScriptBinding (engine/CEntityScriptBinding.h)
+00d55e90   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingMeleeScript (engine/CQ_GuildTrainingMeleeScript.h)
+00d55e90   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00d55e90   RELOCATION_MATCH PASS   Main
+00d6b240   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00d6b240   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d6b240   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00d6b240   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d6b240   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+00d6b240   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d6b240   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6b240   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d6b240   RELOCATION_MATCH PASS   Main
+00d72590   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00d72590   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d72590   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00d72590   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d72590   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+00d72590   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d72590   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d72590   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d72590   RELOCATION_MATCH PASS   Main
+00d9e930   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d9e930   WARN SHARED_HEADER_AVAILABLE CGameScriptInterfaceBase (engine/CGameScriptInterfaceBase.h)
+00d9e930   WARN SHARED_HEADER_AVAILABLE CQ_MinionCampScript (engine/CQ_MinionCampScript.h)
+00d9e930   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d9e930   RELOCATION_MATCH PASS   CBriarRose
+00dbf2d0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBinding (engine/CEntityScriptBinding.h)
+00dbf2d0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00dbf2d0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00dbf2d0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00dbf2d0   WARN SHARED_HEADER_AVAILABLE CQ_OakValeBanditRaidScript (engine/CQ_OakValeBanditRaidScript.h)
+00dbf2d0   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00dbf2d0   RELOCATION_MATCH PASS   Main
+00df0750   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00df0750   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00df0750   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00df0750   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00df0750   RELOCATION_MATCH PASS   MotherTortureThread
+00dfba60   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00dfba60   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00dfba60   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00dfba60   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00dfba60   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+00dfba60   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00dfba60   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00dfba60   WARN SHARED_HEADER_AVAILABLE CQ_TraderConflictGoodScript (engine/CQ_TraderConflictGoodScript.h)
+00dfba60   RELOCATION_MATCH PASS   Main
+00e10bf0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e10bf0   RELOCATION_MATCH PASS   Main
+00e12f20   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00e12f20   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e12f20   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00e12f20   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00e12f20   WARN RELOC_NAME: ??1CCutsceneCastMap@@QAE@XZ -> 00cdbfb0 labelled 'std::map<class_CCharString,_class_CScriptGameResourceObjectScriptedThingBase,_struct_std::less<class_CCharString>,_class_std::allocator<struct_std::pair<class_CCharString_const,_class_CScriptGameResourceObjectScriptedThingBase>>>::~map<class_CCharString,_class_CScriptGameResourceObjectScriptedThingBase,_struct_std::less<class_CCharString>,_class_std::allocator<struct_std::pair<class_CCharString_const,_class_CScriptGameResourceObjectScriptedThingBase>>>'
+00e12f20   RELOCATION_MATCH PASS   WaspIntro
+00e295e0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00e295e0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e295e0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00e295e0   WARN SHARED_HEADER_AVAILABLE CQS_MeetSisterScript (engine/CQS_MeetSisterScript.h)
+00e295e0   RELOCATION_MATCH PASS   Main
+00e7ef70   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e7ef70   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e7ef70   RELOCATION_MATCH PASS   CFishCompOrganiser
+00ea76e0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00ea76e0   WARN SHARED_HEADER_AVAILABLE CV_MazeResearchScript (engine/CV_MazeResearchScript.h)
+00ea76e0   RELOCATION_MATCH PASS   CV_MazeResearchScript
+00ee76f0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00ee76f0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00ee76f0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00ee76f0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00ee76f0   WARN SHARED_HEADER_AVAILABLE CV_TrophyDealerScript (engine/CV_TrophyDealerScript.h)
+00ee76f0   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00ee76f0   RELOCATION_MATCH PASS   Main
+00efe700   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00efe700   WARN SHARED_HEADER_AVAILABLE CBenTestScriptsScript (engine/CBenTestScriptsScript.h)
+00efe700   RELOCATION_MATCH PASS   Main
+00f01c50   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00f01c50   WARN SHARED_HEADER_AVAILABLE CQ_CinemaTestScript (engine/CQ_CinemaTestScript.h)
+00f01c50   RELOCATION_MATCH PASS   Main
+00f04cc0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00f04cc0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00f04cc0   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f04cc0   RELOCATION_MATCH PASS   Main
+
+WINS: 20
+  00704a80 RELOCATION_MATCH CGameScriptThingManager::??0CGameScriptThingManager@@QAE@XZ
+  008a37b0 RELOCATION_MATCH CGameScriptInterface::?GetScriptingStateGroup@CGameScriptInterface@@UAE?AW4EScriptingStateGroups@@VCScriptThing@@@Z
+  00903810 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?CreateNullHandle@CScriptGameResourceObjectScriptedThing@@SI?AVCScriptGameResourceObjectScriptedThingBase@@AAVCGameScriptInterface@@@Z
+  00d49a20 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::?RunSaveXPCutscene2@CQ_GuildTrainingScript@NScript@@QAEXXZ
+  00d55e90 RELOCATION_MATCH NScript::CQ_GuildTrainingMeleeScript::?Main@CQ_GuildTrainingMeleeScript@NScript@@UAEXXZ
+  00d6b240 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_Audience::?Main@CHTE_Audience@CQ_HangingTreeEvilScript@NScript@@EAEXXZ
+  00d72590 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Boss::?Main@CHTG_Boss@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+  00d9e930 RELOCATION_MATCH NScript::CQ_MinionCampScript::CBriarRose::??0CBriarRose@CQ_MinionCampScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00dbf2d0 RELOCATION_MATCH NScript::CQ_OakValeBanditRaidScript::?Main@CQ_OakValeBanditRaidScript@NScript@@UAEXXZ
+  00df0750 RELOCATION_MATCH NScript::CQ_SecretPassageScript::?MotherTortureThread@CQ_SecretPassageScript@NScript@@QAEXXZ
+  00dfba60 RELOCATION_MATCH NScript::CQ_TraderConflictGoodScript::CTC_BanditHostageKeeper::?Main@CTC_BanditHostageKeeper@CQ_TraderConflictGoodScript@NScript@@EAEXXZ
+  00e10bf0 RELOCATION_MATCH NScript::CQ_WaspBossScript::CWaspChaser::?Main@CWaspChaser@CQ_WaspBossScript@NScript@@EAEXXZ
+  00e12f20 RELOCATION_MATCH NScript::CQ_WaspBossScript::?WaspIntro@CQ_WaspBossScript@NScript@@QAEXXZ
+  00e295e0 RELOCATION_MATCH NScript::CQS_MeetSisterScript::CMeetSisterSister::?Main@CMeetSisterSister@CQS_MeetSisterScript@NScript@@EAEXXZ
+  00e7ef70 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::??0CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00ea76e0 RELOCATION_MATCH NScript::CV_MazeResearchScript::??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ee76f0 RELOCATION_MATCH NScript::CV_TrophyDealerScript::CTrophyDealerInCave::?Main@CTrophyDealerInCave@CV_TrophyDealerScript@NScript@@EAEXXZ
+  00efe700 RELOCATION_MATCH NScript::CBenTestScriptsScript::CDummy::?Main@CDummy@CBenTestScriptsScript@NScript@@EAEXXZ
+  00f01c50 RELOCATION_MATCH NScript::CQ_CinemaTestScript::CDummy::?Main@CDummy@CQ_CinemaTestScript@NScript@@EAEXXZ
+  00f04cc0 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::CAT_Phase3Archer::?Main@CAT_Phase3Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00896120   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00896120   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00896120   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00896120   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00896120   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00896120   RELOCATION_MATCH PASS   TryToRespawnDefNamed
+008a5ff0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+008a5ff0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a5ff0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+008a5ff0   RELOCATION_MATCH PASS   SetKillSelfAndStealableItemAfterReachingDestination
+00905330   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00905330   RELOCATION_MATCH PASS   CScriptGameResourceObjectScriptedThingBase
+00d49d50   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d49d50   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d49d50   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00d49d50   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d49d50   RELOCATION_MATCH PASS   RunCeremonyCutscene
+00d58080   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00d58080   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00d58080   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d58080   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingMeleeScript (engine/CQ_GuildTrainingMeleeScript.h)
+00d58080   RELOCATION_MATCH PASS   Main
+00d701c0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00d701c0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d701c0   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00d701c0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d701c0   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+00d701c0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d701c0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00d701c0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d701c0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d701c0   RELOCATION_MATCH PASS   Main
+00d7f880   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00d7f880   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d7f880   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00d7f880   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d7f880   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+00d7f880   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d7f880   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d7f880   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsArenaScript (engine/CQ_HeroSoulsArenaScript.h)
+00d7f880   RELOCATION_MATCH PASS   Main
+00da2ca0   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00da2ca0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00da2ca0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00da2ca0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00da2ca0   WARN SHARED_HEADER_AVAILABLE CQ_MinionCampScript (engine/CQ_MinionCampScript.h)
+00da2ca0   RELOCATION_MATCH PASS   PlayCutscene
+00dd1af0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00dd1af0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00dd1af0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00dd1af0   WARN SHARED_HEADER_AVAILABLE CQ_OrchardFarmRaidScript (engine/CQ_OrchardFarmRaidScript.h)
+00dd1af0   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00dd1af0   RELOCATION_MATCH PASS   DoMultiplierCutscene
+00df0b70   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00df0b70   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00df0b70   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00df0b70   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00df0b70   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00df0b70   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00df0b70   RELOCATION_MATCH PASS   PrisonEscape
+00e02470   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00e02470   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00e02470   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e02470   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+00e02470   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e02470   WARN SHARED_HEADER_AVAILABLE CQ_TraderEscortScript (engine/CQ_TraderEscortScript.h)
+00e02470   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e02470   RELOCATION_MATCH PASS   Main
+00e11dc0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00e11dc0   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00e11dc0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e11dc0   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+00e11dc0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e11dc0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e11dc0   RELOCATION_MATCH PASS   Main
+00e1c580   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00e1c580   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00e1c580   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00e1c580   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e1c580   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00e1c580   WARN SHARED_HEADER_AVAILABLE CSpawnedFunc1 (engine/CSpawnedFunc1.h)
+00e1c580   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00e1c580   WARN SHARED_HEADER_AVAILABLE CQ_WizardBattleScript (engine/CQ_WizardBattleScript.h)
+00e1c580   RELOCATION_MATCH PASS   PhaseTwo
+00e68b20   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00e68b20   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00e68b20   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e68b20   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00e68b20   RELOCATION_MATCH PASS   PlayCutscene
+00e9aeb0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00e9aeb0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e9aeb0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00e9aeb0   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00e9aeb0   RELOCATION_MATCH PASS   SecondFleeCutscene
+00eaed90   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00eaed90   WARN SHARED_HEADER_AVAILABLE CGameScriptInterfaceBase (engine/CGameScriptInterfaceBase.h)
+00eaed90   WARN SHARED_HEADER_AVAILABLE CV_MurderTwistFinalScript (engine/CV_MurderTwistFinalScript.h)
+00eaed90   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00eaed90   RELOCATION_MATCH PASS   CMurderTwistSheriff
+00ef45b0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00ef45b0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00ef45b0   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00ef45b0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ef45b0   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+00ef45b0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00ef45b0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00ef45b0   WARN SHARED_HEADER_AVAILABLE CPersonalScript_EmptyScript (engine/CPersonalScript_EmptyScript.h)
+00ef45b0   RELOCATION_MATCH PASS   Main
+00eff4d0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00eff4d0   WARN SHARED_HEADER_AVAILABLE CTonyTestScriptsScript (engine/CTonyTestScriptsScript.h)
+00eff4d0   RELOCATION_MATCH PASS   Main
+00f02210   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00f02210   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00f02210   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00f02210   WARN SHARED_HEADER_AVAILABLE CQ_CinemaTestScript (engine/CQ_CinemaTestScript.h)
+00f02210   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00f02210   RELOCATION_MATCH PASS   ArenaIntroduction
+00f0bb10   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00f0bb10   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00f0bb10   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00f0bb10   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f0bb10   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00f0bb10   RELOCATION_MATCH PASS   Intro
+
+WINS: 20
+  00896120 RELOCATION_MATCH CGameScriptInterface::?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@ABVC3DVector@@@Z
+  008a5ff0 RELOCATION_MATCH CGameScriptInterface::?SetKillSelfAndStealableItemAfterReachingDestination@CGameScriptInterface@@UAEXVCScriptThing@@_N@Z
+  00905330 RELOCATION_MATCH CScriptGameResourceObjectScriptedThingBase::??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+  00d49d50 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::?RunCeremonyCutscene@CQ_GuildTrainingScript@NScript@@QAEXXZ
+  00d58080 RELOCATION_MATCH NScript::CQ_GuildTrainingMeleeScript::CMeleeThunder::?Main@CMeleeThunder@CQ_GuildTrainingMeleeScript@NScript@@EAEXXZ
+  00d701c0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_FreedomFighter::?Main@CHTG_FreedomFighter@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+  00d7f880 RELOCATION_MATCH NScript::CQ_HeroSoulsArenaScript::CHSA_ScreamingVillager::?Main@CHSA_ScreamingVillager@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ
+  00da2ca0 RELOCATION_MATCH NScript::CQ_MinionCampScript::CBriarRose::?PlayCutscene@CBriarRose@CQ_MinionCampScript@NScript@@AAEXVCCharString@@@Z
+  00dd1af0 RELOCATION_MATCH NScript::CQ_OrchardFarmRaidScript::?DoMultiplierCutscene@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ
+  00df0b70 RELOCATION_MATCH CQ_SecretPassageScript::?PrisonEscape@CQ_SecretPassageScript@@QAEXXZ
+  00e02470 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CFleshEatingBalverine::?Main@CFleshEatingBalverine@CQ_TraderEscortScript@NScript@@EAEXXZ
+  00e11dc0 RELOCATION_MATCH NScript::CQ_WaspBossScript::CHornetDrone::?Main@CHornetDrone@CQ_WaspBossScript@NScript@@EAEXXZ
+  00e1c580 RELOCATION_MATCH NScript::CQ_WizardBattleScript::?PhaseTwo@CQ_WizardBattleScript@NScript@@QAEXXZ
+  00e68b20 RELOCATION_MATCH NScript::CV_ChickenKickingScript::?PlayCutscene@CV_ChickenKickingScript@NScript@@QAEXVCCharString@@@Z
+  00e9aeb0 RELOCATION_MATCH NScript::CV_HeroDuelScript::?SecondFleeCutscene@CV_HeroDuelScript@NScript@@QAEXXZ
+  00eaed90 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistSheriff::??0CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00ef45b0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CGhostDude::?Main@CGhostDude@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00eff4d0 RELOCATION_MATCH NScript::CTonyTestScriptsScript::CDummy::?Main@CDummy@CTonyTestScriptsScript@NScript@@EAEXXZ
+  00f02210 RELOCATION_MATCH NScript::CQ_CinemaTestScript::?ArenaIntroduction@CQ_CinemaTestScript@NScript@@QAEXXZ
+  00f0bb10 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::?Intro@CQ_AmbushTradersScript@NScript@@QAEXXZ

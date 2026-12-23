@@ -1,0 +1,2 @@
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+VTBETTER 00f02210 tables compared: HEAD 3 of 3, now 3 of 3; cured or new 1, gone 0, stopping 0

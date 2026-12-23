@@ -1,0 +1,1 @@
+00905330.obj : error LNK2005: "public: __thiscall CScriptGameResourceObjectScriptedThingBase::CScriptGameResourceObjectScriptedThingBase(class CScriptGameResourceObjectScriptedThingBase const &)" (??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z) already defined in 00903810.obj

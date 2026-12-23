@@ -1,0 +1,6 @@
+00e68b20.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 1 BAD notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+00e68b20.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 BAD

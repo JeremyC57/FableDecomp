@@ -48,6 +48,7 @@ struct CCountedPointerHandle {                          // CCountedPointer<CScri
     }
 };
 
+#include "engine/fable_slot_types.h"
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // 16 bytes, vtable 0x0127094C
     CCountedPointerHandle PImp;                         // +0x08
     CScriptGameResourceObjectScriptedThingBase() {}
@@ -55,6 +56,10 @@ class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObj
     CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);   // 0x008ABD10
     bool IsValid() const;                                 // 0x00CD23B9
     void Release();                                     // 0x00CD2770
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 
 struct CMovieImpPointer {

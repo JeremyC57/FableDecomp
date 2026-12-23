@@ -29,9 +29,16 @@ inline CScriptThing::~CScriptThing() { }
 inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+#include "engine/fable_slot_types.h"
+class CPersistContext;
+class CScriptBase;
 class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 0x10 bytes
     CCountedPointer<CScriptThing> PImp;                // +0x08 Data, +0x0c Info
-    virtual void v00();
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+
     CScriptGameResourceObjectScriptedThingBase() : CBaseObject(), PImp() { }
 };
 class CCharString { public:
@@ -80,7 +87,13 @@ template <class T> struct CRetailVector : _Vector_base<T> {   // STLport vector<
 class CGameScriptInterfaceBase;
 class CScriptDataBase;
 class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
-    virtual void v00();
+    virtual ~CEntityScriptBase();
+    virtual void Main() = 0;
+    virtual void Init();
+    virtual CScriptBase* GetParentScript() const = 0;
+    virtual void OnPersist(CPersistContext&);
+    virtual void OnPredicateFail();
+    virtual void OnInterrupted();
     CGameScriptInterfaceBase* Game;           // +0x04 (a plain initialiser: stored before the vtable)
     CScriptThing Me;                          // +0x08
     CEntityScriptBase(const CScriptThing& thing, CGameScriptInterfaceBase* game) : Game(game), Me(thing) { }
@@ -109,7 +122,10 @@ public:
     CCharString   CompetitionEntry;           // +0x5c
     CRetailVector<CCharString> RodDef;        // +0x60
     CRetailVector<CCharString> FishDef;       // +0x6c
-    virtual void v00();
+    virtual ~CFishCompOrganiser();
+    private: virtual void Main(); public:
+    virtual CScriptBase* GetParentScript() const;
+    private: virtual void OnPredicateFail(); public:
     CFishCompOrganiser(CV_FishingCompetitionScript& parent, CScriptDataBase* masterData, const CScriptThing& me);
 };
 } // namespace NScript

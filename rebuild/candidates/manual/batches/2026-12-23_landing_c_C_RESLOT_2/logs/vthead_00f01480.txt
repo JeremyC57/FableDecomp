@@ -1,0 +1,10 @@
+00f01480.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00f01480.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 BAD notes 1
+  0 BAD 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (46; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00f01480.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 2 BAD notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+  1 BAD 007e72c0 ?Validate@CBaseObject@@UBEXXZ want ?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ
+  RETAIL_LONGER next dword 007e72d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 29, 2 emitted (our table is short)
+GATE2 BAD

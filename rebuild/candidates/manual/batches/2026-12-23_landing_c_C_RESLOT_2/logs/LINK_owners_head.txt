@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+00905330.obj : error LNK2005: "public: __thiscall CScriptGameResourceObjectScriptedThingBase::CScriptGameResourceObjectScriptedThingBase(class CScriptGameResourceObjectScriptedThingBase const &)" (??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z) already defined in 00903810.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_RESLOT_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

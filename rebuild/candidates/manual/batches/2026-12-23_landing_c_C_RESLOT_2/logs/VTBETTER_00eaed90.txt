@@ -1,0 +1,4 @@
+  CURED ??_7CEntityScriptBase@@6B@ 012c3224
+  CURED ??_7CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@6B@ 012efa0c
+  STOP STILL_WRONG ??_7CScriptGameResourceObjectScriptedThingBase@@6B@, not word for word HEAD's: ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 BAD notes 1
+VTBETTER 00eaed90 tables compared: HEAD 4 of 4, now 4 of 4; cured or new 2, gone 0, stopping 1

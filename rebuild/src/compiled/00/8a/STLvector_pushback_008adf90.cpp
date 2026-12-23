@@ -1,5 +1,5 @@
 // std::vector::push_back(const CScriptThing& x) -- append a script thing (placement copy with a counted-pointer reference) or grow through _M_insert_overflow
-// Leaf: ?push_back@
+// Leaf: ?push_back@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXABVCScriptThing@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008ADF90, length 72 bytes (+ int3 padding), `ret 4`.
 // Identity: 38 callers across the script interface (0x008A8208 ... 0x00E622A4, e.g. the landed
@@ -20,10 +20,15 @@ void __cdecl operator delete(void* p);                  // 0x00BFE9BC
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass {                // Ego_r.pdb, 12 bytes; vtable 0x01238C8C
 public:
     CCountedPointer<CScriptThing> PImp;                 // +0x04
     virtual ~CScriptThing();
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
 };
 
 namespace std {

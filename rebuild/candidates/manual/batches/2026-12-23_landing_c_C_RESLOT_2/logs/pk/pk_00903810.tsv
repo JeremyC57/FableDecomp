@@ -1,0 +1,12 @@
+# leaf ?CreateNullHandle@CScriptGameResourceObjectScriptedThing@@SI?AVCScriptGameResourceObjectScriptedThingBase@@AAVCGameScriptInterface@@@Z  source_a=yes  
+EQ	EQ	006e7a60	b,c	pickany	18	18	n	n	??0CScriptGameResourceObjectBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBase@@UAE@XZ
+EQ	EQ	006e70a0	c	pickany	36	36	n	y	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CScriptGameResourceObjectBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+EQ	EQ	007e72a0	b	pickany	26	26	n	n	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+EQ	EQ	007e74d0	b	pickany	66	66	n	n	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+EQ	EQ	00905330	b,c	pickany	45	45	n	n	??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+EQ	EQ	007e7520	c	pickany	87	87	n	y	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z

@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/d5/NScriptCQGuildTrainingDepartureScriptCTheRealGuildmaster_Main_00d50c60.cpp: 1 declarations added to the local model of CBaseObject, which has a shared header
+NOTE	rebuild/src/compiled/00/d9/NScriptCQMinionCampScriptCBriarRose_CBriarRose_00d9e930.cpp: 6 declarations added to the local model of CEntityScriptBase, which has a shared header
+NOTE	rebuild/src/compiled/00/da/NScriptCQMinionCampScriptCBriarRose_PlayCutscene_00da2ca0.cpp: 1 declarations added to the local model of CBaseObject, which has a shared header
+NOTE	rebuild/src/compiled/00/e7/NScriptCVFishingCompetitionScriptCFishCompOrganiser_CFishCompOrganiser_00e7ef70.cpp: 6 declarations added to the local model of CEntityScriptBase, which has a shared header
+NOTE	rebuild/src/compiled/00/e9/NScriptCVHeroDuelScript_DuelChallenge_00e9bbc0.cpp: 1 declarations added to the local model of CBaseObject, which has a shared header
+NOTE	rebuild/src/compiled/00/ea/NScriptCVMazeResearchScript_CVMazeResearchScript_00ea76e0.cpp: 3 declarations added to the local model of CV_MazeResearchScript, which has a shared header
+NOTE	rebuild/src/compiled/00/ea/NScriptCVMurderTwistFinalScriptCMurderTwistSheriff_CMurderTwistSheriff_00eaed90.cpp: 6 declarations added to the local model of CEntityScriptBase, which has a shared header

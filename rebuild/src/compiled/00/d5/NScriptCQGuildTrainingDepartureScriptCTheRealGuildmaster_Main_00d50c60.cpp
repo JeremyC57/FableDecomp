@@ -54,12 +54,12 @@ class CBaseClass { public:                                    // vtable 0x012317
     CBaseClass() { }
     virtual ~CBaseClass();                             // 0x0099A2E0
 };
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                     // 12 bytes, vtable 0x01238C8C
-    virtual void s001(); virtual void s002(); virtual void s003(); virtual void s004(); virtual void s005(); virtual void s006(); virtual void s007(); virtual void s008();
-    virtual void s009(); virtual void s010(); virtual void s011(); virtual void s012(); virtual void s013(); virtual void s014(); virtual void s015(); virtual void s016();
-    virtual void s017(); virtual void s018(); virtual void s019(); virtual void s020(); virtual void s021(); virtual void s022(); virtual void s023(); virtual void s024();
-    virtual void s025(); virtual void s026();
-    virtual bool MsgIsTalkedToBy(const CCharString& name) const;   // slot 27 (+0x6c)
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
     CCountedPointer<CScriptThingImpl> PImp;            // +0x04 Data, +0x08 Info
     struct InlineCopy { };                             // tag: the inline copy retail expands at by-value call sites
     CScriptThing(const CScriptThing& other);           // 0x004ABE90 (the out-of-line copy)
@@ -72,31 +72,30 @@ struct CIsThingAlive {                                 // vtable 0x012C32F0
     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
     ~CIsThingAlive();                                  // 0x00E241B0
 };
-typedef long EScriptAIPriority;
+enum EScriptAIPriority;
 enum EScriptEntityMoveType { };
 #include "engine/ETextGroupSelectionMethod.h"   // NF120 (PRIORITY q4623): the shared PDB enum (was `typedef long`), so Speak binds ..PBDW4ETextGroupSelectionMethod@@_N33@Z
 class CBaseObject { public:                       // vtable 0x0129A7D8
     void* m_pIntelligentPointer;                       // +0x04
 protected:
     CBaseObject();                                       // 0x0099A380
-    virtual ~CBaseObject();                              // 0x0099A430
+    virtual ~CBaseObject();
+    public: virtual void Validate() const;
+protected:
+                              // 0x0099A430
 };
 class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
     CScriptGameResourceObjectBase() { }
     FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
+    
+
 };
 struct CScriptGameResourceObjectImpl;
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
-    virtual void h001(); virtual void h002(); virtual void h003();
-    virtual void MoveToPosition(const C3DVector& position, float speed, EScriptEntityMoveType moveType, bool a, bool b);   // slot 4 (+0x10)
-    virtual void h005(); virtual void h006(); virtual void h007(); virtual void h008(); virtual void h009();
-    virtual void ClearCommands();   // slot 10 (+0x28)
-    virtual void h011();
-    virtual CScriptThing GetScriptThing() const;   // slot 12 (+0x30)
-    virtual void Speak(const CScriptThing& listener, const char* text, ETextGroupSelectionMethod method, bool a, bool b, bool c);   // slot 13 (+0x34)
-    virtual void h014(); virtual void h015(); virtual void h016(); virtual void h017(); virtual void h018(); virtual void h019(); virtual void h020(); virtual void h021();
-    virtual void h022(); virtual void h023(); virtual void h024(); virtual void h025();
-    virtual bool IsPerformingScriptTask() const;   // slot 26 (+0x68)
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
     CCountedPointer<CScriptGameResourceObjectImpl> PImp;   // +0x08 Data, +0x0c Info
     CScriptGameResourceObjectScriptedThingBase() : PImp() { }
     // implicit destructor; out-of-line copy 0x007E74D0
@@ -114,6 +113,8 @@ class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase 
     CResourcePImp PImp;                                // +0x08
     CScriptGameResourceObjectMovieBase() { }
     // implicit destructor; out-of-line copies: ctor 0x006E7B60, dtor 0x006E7B80
+
+    
 };
 // Cast map: the shared STLport 4.6 map (stlport/fable_map.h, retail branch), Ego_r.pdb spelling map<CCharString, CScriptGameResourceObjectScriptedThingBase>:
 //   no-argument ctor 0x00CDBF70, ~map 0x00CDBFB0 and operator[] 0x00CD3D2E (the last two declared only, as 0x00D29880).
@@ -295,7 +296,7 @@ void NScript::CQ_GuildTrainingDepartureScript::CTheRealGuildmaster::Main()
     CScriptGameResourceObjectScriptedThingBase scripted;
     if (scripted.IsValid())
         scripted.Release();
-    while (!Game->StartScriptingEntity(Me, scripted, 4)) {
+    while (!Game->StartScriptingEntity(Me, scripted, (EScriptAIPriority)4)) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating()) return;
     }
@@ -307,7 +308,7 @@ void NScript::CQ_GuildTrainingDepartureScript::CTheRealGuildmaster::Main()
         CScriptGameResourceObjectScriptedThingBase hero;
         if (hero.IsValid())
             hero.Release();
-        while (!Game->StartScriptingEntity(Game->GetHero(), hero, 4)) {
+        while (!Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4)) {
             Game->NewScriptFrame();
             if (IsActiveThreadTerminating()) return;
         }

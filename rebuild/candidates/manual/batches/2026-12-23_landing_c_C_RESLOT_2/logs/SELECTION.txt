@@ -1,0 +1,1 @@
+SELECTION_CHANGE summary: 60 rows measured, 60 unchanged, 0 changed, 0 not measured

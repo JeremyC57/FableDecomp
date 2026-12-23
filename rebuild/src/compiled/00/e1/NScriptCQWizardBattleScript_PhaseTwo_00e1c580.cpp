@@ -1,5 +1,5 @@
 // CQ_WizardBattleScript::PhaseTwo() -- start the maze-phase monitor, set Maze on the hero, show his health bar and make him killable; then while Maze lives, have him taunt the hero (on a hit, when the hero strays far away, or at random in battle) through a fresh conversation whenever none is running, until the mission fails
-// Leaf: PhaseTwo
+// Leaf: ?PhaseTwo@CQ_WizardBattleScript@NScript@@QAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E1C580, 1324 bytes (int3 padded to 1344).
 // Callees: operator new 0x00BFEA1A, CSpawnedFuncBase 0x00CDD450 (spawn vtable 0x012E11CC, MonitorMazePhases 0x00E1CAE0),
@@ -53,11 +53,12 @@ template <class T> class CCountedPointer { public:
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 #include "engine/C3DVector.h"
 struct CScriptThingImpl;
+#include "engine/fable_slot_types.h"
 class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C
-    virtual void t001(); virtual void t002(); virtual void t003(); virtual void t004(); virtual void t005();
-    virtual const C3DVector& GetPos() const;            // slot 6 (+0x18) 0x004AA980
-    virtual void t007(); virtual void t008(); virtual void t009(); virtual void t010(); virtual void t011(); virtual void t012(); virtual void t013(); virtual void t014(); virtual void t015(); virtual void t016(); virtual void t017(); virtual void t018(); virtual void t019(); virtual void t020(); virtual bool MsgIsHitBy(const CCharString& by) const; virtual void t022(); virtual void t023(); virtual void t024(); virtual void t025(); virtual void t026(); virtual void t027(); virtual void t028(); virtual void t029(); virtual void t030(); virtual void t031(); virtual void t032(); virtual void t033(); virtual void t034(); virtual void t035(); virtual void t036(); virtual void t037(); virtual void t038(); virtual void t039(); virtual void t040(); virtual bool MsgIsHitBySpecialAbilityFrom(long ability, const CCharString& by) const; virtual bool MsgIsHitByAnySpecialAbilityFrom(const CCharString& by) const; virtual void t043(); virtual void t044(); virtual void t045(); virtual void t046(); virtual void t047(); virtual void t048(); virtual void t049(); virtual void t050(); virtual void t051(); virtual void t052(); virtual void t053(); virtual void t054(); virtual void t055(); virtual void t056(); virtual void t057(); virtual void t058(); virtual void t059(); virtual void t060(); virtual void t061(); virtual void t062(); virtual void t063(); virtual void t064(); virtual void t065(); virtual void t066(); virtual void t067(); virtual void t068(); virtual void t069(); virtual void t070(); virtual void t071(); virtual void t072(); virtual void t073(); virtual void t074();
-    virtual bool IsAlive() const;                       // slot 75 (+0x12c) 0x004AB130
+    
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 78
+#include "engine/CScriptThingSlots.h"
     CCountedPointer<CScriptThingImpl> PImp;             // +0x04 Data, +0x08 Info
 #ifdef THING_INLINE_COPY
     CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) {}
@@ -103,6 +104,10 @@ class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 
 class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C
     CCountedPointer<void> PImp;                         // +0x08
     CScriptGameResourceObjectScriptedThingBase() {}
+public:
+#define FABLE_SLOT_FIRST 1
+#define FABLE_SLOT_LAST 29
+#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
 };
 class CRGBColour { public:                                     // D3DCOLOR byte order
     unsigned char B, G, R, A;
@@ -175,7 +180,7 @@ void NScript::CQ_WizardBattleScript::PhaseTwo()
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
-        bool hit = Maze.MsgIsHitBy("SCRIPT_NAME_HERO") || (Maze.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Maze.MsgIsHitBySpecialAbilityFrom(14, "SCRIPT_NAME_HERO"));
+        bool hit = Maze.MsgIsHitBy("SCRIPT_NAME_HERO") || (Maze.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Maze.MsgIsHitBySpecialAbilityFrom((EHeroAbility)14, "SCRIPT_NAME_HERO"));
         if (hit) {
             if (IsActiveThreadTerminating())
                 return;

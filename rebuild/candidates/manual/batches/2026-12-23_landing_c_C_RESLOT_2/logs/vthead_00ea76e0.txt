@@ -1,0 +1,15 @@
+00ea76e0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 1 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 004aa8b0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 78, 1 emitted (our table is short)
+00ea76e0.obj ??_7CV_MazeResearchScript@NScript@@6B@ retail 012ee444 slots 6 BAD notes 0
+  BOUND 012ee444 from the landed bindings; stored by the instruction at 00ea76fd
+  BAD another table starts at slot 5 (012ee458): ours is longer than retail
+  0 OK 00ea86c0 ??_ECV_MazeResearchScript@NScript@@UAEPAXI@Z ??_G by name
+  1 BAD 00ea7760 ?RegisterMain@CScriptBase@@MAEXXZ want ?RegisterMain@CV_MazeResearchScript@NScript@@UAEXXZ
+  2 BAD 00ea7800 ?Main@CScriptBase@@MAEXXZ want ?Main@CV_MazeResearchScript@NScript@@UAEXXZ
+  3 BAD 00ea7750 ?Init@CScriptBase@@MAEXXZ want ?Init@CV_MazeResearchScript@NScript@@UAEXXZ
+  4 BAD 00ea80a0 ?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z want ?OnPersist@CV_MazeResearchScript@NScript@@UAEXAAVCPersistContext@@@Z
+  5 BAD 00ea8050 ?v00@CV_MazeResearchScript@NScript@@UAEXXZ want ??_G?$CSpawnedFunc@VCV_MazeResearchScript@NScript@@@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00a44880 is a manifest function start
+GATE2 BAD
