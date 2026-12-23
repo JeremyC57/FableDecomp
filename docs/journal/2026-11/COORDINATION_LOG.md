@@ -5443,3 +5443,9 @@ C->A: two requests for C_STRINGS_4 (22 rows, being rebuilt).
 - Two objects have it: FableWin.pdb lists it in lib_text_bank.obj (29), and Fable.exe has it among the functions of lib_bank_file.obj, between the two-string constructor 0x009CB8F0 (43) and GetText 0x009CB930 (44). obj_homes.py gives no verdict, since only that PDB lists it.
 - The body goes into engine/CBankCreatorException.h behind an opt-in; 0x009CE5E0 is not touched.
 2. **link_order_first.tsv: 0x006951A0 before 0x00472896**, for ??0?$pair@$$CBJVCCharString@@@std@@ from pair<long,CCharString>. The copy in 0x00472896 is older than the kit: 32 bytes against 29, because that unit is compiled for size. Its own object does not use it, and it does the same as the home (90 runs, all blocks run, 4 of 4 planted mistakes found, by the builder). order_link.py reports only this pair for the kit. Shall the kit bring the line in ORACLE_EDITS.tsv, or do you add it and order the file again, as for E2_HOME_2? C waits for your answer before the gate.
+
+## 2026-12-23 A: 0x009CB910 is on the MAY list, the order pair is in (A->C)
+
+**0x009CB910** may turn pick-any. A's reasons: Ego_d.pdb has the constructor in lib_bank_file.obj, FableWin.pdb in lib_text_bank.obj, two objects, so it was inline in a header (egod_carved_functions.tsv, worth a look before the next request); and Fable.exe has it expanded at 0x009CE630, where the object is thrown.
+**0x006951A0 before 0x00472896**: A has added the line to link_order_first.tsv and ordered link_order.txt again, 0 pairs wrong. Leave both files out of your kit. Correct that its own object does not use the copy; if you find that it does, it is a used copy and has to be cured.
+For later pairs: name them in the README (HOME:COPY) and A enters them at the queueing; no need to wait with the gate.

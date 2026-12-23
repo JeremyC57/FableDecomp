@@ -13384,3 +13384,4 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0050b420	004fdab0	??0CWADBank@@QAE@XZ	same	False
 0050b420	00502170	??0CWADBank@@QAE@XZ	same	False
 006e6b60	006e61a0	??0CScriptConversation@@QAE@ABV0@@Z	same	True
+006951a0	00472896	??0?$pair@$$CBJVCCharString@@@std@@QAE@ABU?$pair@JVCCharString@@@1@@Z	same	False
