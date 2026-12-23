@@ -1,0 +1,28 @@
+--- a/rebuild/include/engine/CEngineWorldMap.h
++++ b/rebuild/include/engine/CEngineWorldMap.h
+@@ -1,2 +1,11 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEWORLDMAP
++#ifndef FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#endif
++#ifndef FABLE_RETAIL_CENGINEWORLDMAP
++#define FABLE_RETAIL_CENGINEWORLDMAP
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEWORLDMAP_H
+ #define FABLE_ENGINE_CENGINEWORLDMAP_H
+@@ -18,5 +27,13 @@
+ class CWideStringData;
+ class CEngineInit;
++#ifdef FABLE_RETAIL_VT_CENGINEWORLDMAP
++class CEngineComponentParams;
++#endif
+ class CEngineWorldMap : public CEngineComponent {
++#ifdef FABLE_RETAIL_VT_CENGINEWORLDMAP
++public:
++    virtual void FrameStart(const CEngineComponentParams&);                                                                  // slot 1 0x00B424D0
++private:
++#endif
+ public:
+     CEngineWorldMap(const CEngineInit& init);                            // 0x00B423F0 ??0CEngineWorldMap@@QAE@ABVCEngineInit@@@Z (chunk 731)

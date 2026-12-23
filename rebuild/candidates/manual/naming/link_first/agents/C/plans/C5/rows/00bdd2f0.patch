@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd2f0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeMap_CEngineLandscapeMap_00bdd2f0.cpp
+@@ -76,9 +76,16 @@
+     CEngineTexturePalette(CGraphicDataBank* bank, bool retailVersion, unsigned long defaultIndex);   // 0x00BF90A0
+ };
+ 
+-class CEngineLandscapeMap {
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#include "engine/CMovableResource.h"
++class CEngineLandscapeMap : public CMovableResource {
+ public:
+     virtual ~CEngineLandscapeMap();
++private:
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++public:
++
+     CLandscapeBackgroundTreeNode*     PatchTree;           // +0x04
+     CEngineLandscapePatch*            Patches;             // +0x08
+     long                              PatchGridWidth;      // +0x0c

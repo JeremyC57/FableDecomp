@@ -1,0 +1,67 @@
+--- a/rebuild/src/compiled/00/a1/CNavigatorFlyer_Create_00a18f70.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorFlyer_Create_00a18f70.cpp
+@@ -9,33 +9,48 @@
+ //   CNavigatorFlyer constructor is inline (base call + vtable store; DestinationPos has a no-op constructor).
+ class CNavigatorExternalInterface;
+ 
+-class CClassFactory {
+-public:
+-    virtual void v00();
+-};
++#define FABLE_RETAIL_CCLASSFACTORY
++#include "engine/CClassFactory.h"
+ 
++// Types that the virtual functions below name (declarations only)
++class C2DVector;
++class C3DVector;
++class CClassTypeInit;
++enum ENavigatorReturn;
++namespace std { template<class, class> class vector; template<class, class> struct pair; template<class> class allocator; }
+ class CNavigatorManager : public CClassFactory {
+ public:
+-    virtual void v00();
+-};
++    virtual void AddNewClassType(const CClassTypeInit&);
+ 
+-class CClass {
+-public:
+-    virtual void v00();
+-    void PostConstructionInit(CClassFactory& factory);  // 0x00A36F80
+ };
+ 
+-class CNavigatorBase : public CClass {                  // 0x24 bytes
+-public:
+-    unsigned char _base[0x20];
+-    CNavigatorBase(CNavigatorManager& manager, unsigned long type, const CNavigatorExternalInterface& iface);   // 0x00A47110
+-};
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#include "engine/CClass.h"
++
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CNAVIGATORBASE
++#include "engine/CNavigatorBase.h"
+ 
+ #include "engine/C3DVector.h"
+ 
+ class CNavigatorFlyer : public CNavigatorBase {         // vtable 0x0129CB54, 0x30 bytes
+ public:
+-    virtual void v00();
++    virtual ENavigatorReturn MoveToPos(const C3DVector&, const C3DVector&, float, C3DVector&, bool, bool, bool, bool, bool, bool, float);
++    virtual ENavigatorReturn MoveToPosProximity(const C3DVector&, const C3DVector&, float, float, C3DVector&, bool, bool, bool, bool, bool, bool, float);
++    virtual ENavigatorReturn MoveToNavLineOfSightProximity(const C3DVector&, const C3DVector&, float, float, C3DVector&, bool, bool, bool, bool, bool, bool, float);
++    virtual C3DVector GetRandomNavigablePos(const C3DVector&, float, bool) const;
++    virtual C3DVector GetRandomNavigablePos(const C3DVector&, float, const C2DVector&, float) const;
++    virtual bool GetNearestNavigablePosTo(const C3DVector&, float, C3DVector&) const;
++    virtual bool CanNavigateToPos(const C3DVector&, const C3DVector&, float, bool) const;
++    virtual bool IsNavLineOfSightClear(const C3DVector&, const C3DVector&) const;
++    virtual bool IsNewDestinationGoingToCauseRestart(const C3DVector&, float) const;
++    virtual const C3DVector& GetCurrentDestination() const;
++    virtual void UpdateLastPosition(const C3DVector&);
++    virtual void CalculateRouteFromTo(const C3DVector&, const C3DVector&, std::vector<std::pair<C2DVector,unsigned char>,std::allocator<std::pair<C2DVector,unsigned char> > >&);
++    virtual void InitialiseFromPreCalculatedRoute(const C3DVector&, const std::vector<std::pair<C2DVector,unsigned char>,std::allocator<std::pair<C2DVector,unsigned char> > >&, const C3DVector&);
++
+     C3DVector DestinationPos;                           // +0x24
+     static CNavigatorFlyer* __fastcall Create(CNavigatorManager& manager, const CNavigatorExternalInterface& iface);
+ protected:

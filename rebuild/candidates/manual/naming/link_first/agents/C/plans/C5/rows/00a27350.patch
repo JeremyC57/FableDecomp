@@ -1,0 +1,78 @@
+--- a/rebuild/src/compiled/00/a2/CMeshDataBank_CMeshDataBank_00a27350.cpp
++++ b/rebuild/src/compiled/00/a2/CMeshDataBank_CMeshDataBank_00a27350.cpp
+@@ -22,6 +22,14 @@
+     ~scoped_ptr() { delete ptr; }
+ };
+ 
++// Types that the virtual functions below name (declarations only)
++class CBankFileDataTypeCount;
++class CBankStateBlock;
++class CDataOutputStream;
++class CDateAndTime;
++class CWideString;
++template<class> class CArray;
++template<class> class CCountedPointer;
+ class CCharString { public:
+     class CCharStringData* PStringData;
+     ~CCharString();                                      // 0x0099EAE0
+@@ -118,10 +126,38 @@
+ 
+ class CBankFile { public:
+     virtual ~CBankFile();
++    virtual bool OpenReadOnly(const CCharString&, unsigned long);
++    virtual void OpenReadWrite(const CCharString&, unsigned long, unsigned long);
++    virtual bool OpenFileReadOnly(const CWideString&, unsigned long);
++    virtual void OpenFileReadWrite(const CWideString&, unsigned long, unsigned long);
++    virtual void Close();
++    virtual void AddEntryMultipleFiles(const CCharString&, unsigned long, const CArray<CCharString>&, const CCountedPointer<CBankStateBlock>);
++    virtual void Update();
++protected:
++    virtual unsigned long GetDataFormatVersion() = 0;
++    virtual unsigned long AdjustUpdateEntries();
++    virtual void NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&);
++    virtual void NotifyBankOpened();
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryUpdated(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void NotifyPostEntriesLoaded();
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++    virtual bool IsDiskFile(unsigned long, unsigned long);
++    virtual CDateAndTime GetLastModifiedTime(const CCharString&);
++    virtual CCharString GetEnumerationType(unsigned long) const;
++public:
++
+     unsigned char _bankFile[0x160];                      // +0x004
+ };
+ class CBankFileAsync : public CBankFile { public:
+-    virtual ~CBankFileAsync();                           // 0x009D6490
++    virtual ~CBankFileAsync();
++    virtual bool OpenReadOnly(const CCharString&, unsigned long);
++    virtual void OpenReadWrite(const CCharString&, unsigned long, unsigned long);
++    virtual bool OpenFileReadOnly(const CWideString&, unsigned long);
++    virtual void OpenFileReadWrite(const CWideString&, unsigned long, unsigned long);
++    virtual void Close();
++
+ };
+ class CResourceBank { public:
+     virtual ~CResourceBank();                            // 0x009FC690
+@@ -151,6 +187,20 @@
+ class CMeshDataBank : public CBankFileAsync { public:
+     class CLipSyncEntry;
+     virtual ~CMeshDataBank();
++    virtual void Close();
++protected:
++    virtual unsigned long GetDataFormatVersion();
++    virtual void NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&);
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryUpdated(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++    virtual CCharString GetEnumerationType(unsigned long) const;
++public:
++    virtual unsigned long Sizeof() const;
++protected:
++    virtual void InitialiseEntry(unsigned long, unsigned long, const CArray<char>&);
++public:
+ private:
+     void CloseMeshes();                                  // 0x00A26900
+ public:

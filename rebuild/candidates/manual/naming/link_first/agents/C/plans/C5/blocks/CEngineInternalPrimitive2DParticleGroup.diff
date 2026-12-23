@@ -1,0 +1,28 @@
+--- a/rebuild/include/engine/CEngineInternalPrimitive2DParticleGroup.h
++++ b/rebuild/include/engine/CEngineInternalPrimitive2DParticleGroup.h
+@@ -1,2 +1,11 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DPARTICLEGROUP
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DPARTICLEGROUP
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DPARTICLEGROUP
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DPARTICLEGROUP_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DPARTICLEGROUP_H
+@@ -15,5 +24,13 @@
+ enum EEngine2DLayer;
+ class CGraphicDataBank;
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DPARTICLEGROUP
++class CEnginePrimitive;
++#endif
+ class CEngineInternalPrimitive2DParticleGroup : public CEngineInternalPrimitiveParticleGroup {
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DPARTICLEGROUP
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BE0DE0
++private:
++#endif
+ public:
+     EEngine2DLayer                    Layer;                             // +0xac

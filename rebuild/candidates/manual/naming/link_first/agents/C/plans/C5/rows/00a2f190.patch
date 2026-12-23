@@ -1,0 +1,42 @@
+--- a/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f190.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f190.cpp
+@@ -21,9 +21,19 @@
+ extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+ 
+ // CCharString (fable_string.h, via the pool header): ~CCharString 0x0099EAE0.
++// Types that the virtual functions below name (declarations only)
++class C3DAnimationBlendState;
++class C3DAnimationManager;
++class C3DDummyObject;
++class C3DHelperPoint;
++class C3DVector;
++class CMatrix3x4;
+ class CMovableResource { public:                          // vtable 0x0129B860
+-    virtual void v00();
+-    ~CMovableResource() { }
++    virtual ~CMovableResource() { }
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++    
+ };
+ 
+ struct SNonscalarPtrIteratorTag { SNonscalarPtrIteratorTag() { } };
+@@ -82,8 +92,15 @@
+     char*                   PackedNames;           // +0x74
+     unsigned short          PackedNamesSize;       // +0x78
+     bool                    AnimatedFlag;          // +0x7a
+-    virtual void v00();
+-    ~C3DMeshStats();
++    virtual ~C3DMeshStats();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, C3DAnimationManager&) const = 0;
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&) const = 0;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
++    
+ };
+ 
+ C3DMeshStats::~C3DMeshStats()

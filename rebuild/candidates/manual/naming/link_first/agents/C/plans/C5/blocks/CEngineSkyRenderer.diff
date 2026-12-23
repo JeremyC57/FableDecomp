@@ -1,0 +1,56 @@
+--- a/rebuild/include/engine/CEngineSkyRenderer.h
++++ b/rebuild/include/engine/CEngineSkyRenderer.h
+@@ -1,2 +1,11 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINESKYRENDERER
++#ifndef FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#endif
++#ifndef FABLE_RETAIL_CENGINESKYRENDERER
++#define FABLE_RETAIL_CENGINESKYRENDERER
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINESKYRENDERER_H
+ #define FABLE_ENGINE_CENGINESKYRENDERER_H
+@@ -52,8 +61,25 @@
+ class C3DVector;
+ #endif
++#ifdef FABLE_RETAIL_VT_CENGINESKYRENDERER
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
++#endif
+ class CEngineSkyRenderer : public CEngineComponent {
++#ifdef FABLE_RETAIL_VT_CENGINESKYRENDERER
++public:
++    virtual void FrameStart(const CEngineComponentParams&);                                                                  // slot 1 0x00B61DB0
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);                                                    // slot 3 0x00B63800
++    virtual void Render(const CEngineComponentRenderParams&);                                                                // slot 4 0x00B662F0
++    virtual void WorldFrameUpdate(bool);                                                                                     // slot 7 0x00B62440
++    virtual CCharString GetConsoleEnableFunctionName();                                                                      // slot 9 0x00B66DC0
++private:
++#endif
+ public:
+ #ifdef FABLE_RETAIL_SKY_WORLDFRAME_PASS29
++#ifndef FABLE_RETAIL_VT_CENGINESKYRENDERER
+     virtual void WorldFrameUpdate(bool time_for_full_update);
++#endif
+ #endif
+     CEngineSkyRenderer(const CEngineInit& init);                         // 0x00B625E0
+@@ -62,5 +88,7 @@
+ #ifdef FABLE_RETAIL_CENGINESKYRENDERER_LOADNEWSCENE
+     // Ego_r 0x00A17120 and FableWin 0x02D410F0. Retail scene-load override at 0x00B63800.
++#ifndef FABLE_RETAIL_VT_CENGINESKYRENDERER
+     virtual bool LoadNewScene(const class CEngineComponentLoadNewSceneParams& load_params);
++#endif
+ #endif
+     float              CloudHeightOffset;                                // +0x0c
+@@ -159,5 +187,7 @@
+     // 0x00B61DB0: ?FrameStart@CEngineSkyRenderer@@UAEXABVCEngineComponentParams@@@Z (Ego_r.pdb + FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CENGINESKYRENDERER
+     virtual void FrameStart(const class CEngineComponentParams&);
++#endif
+ #endif
+ };

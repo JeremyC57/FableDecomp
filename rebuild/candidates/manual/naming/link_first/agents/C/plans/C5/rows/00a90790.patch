@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90790.cpp
++++ b/rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90790.cpp
+@@ -56,7 +56,10 @@
+ 
+ class CMovableResource { public:                                // vtable 0x0129B860
+     virtual ~CMovableResource() {}
+-    virtual void RelocateData();
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++    
+ };
+ 
+ class C3DPrimitive2 : public CMovableResource { public:
+@@ -90,6 +93,8 @@
+     CArray<unsigned long>                    MirroredTextureVertexIndexList;     // +0x94   sizeof == 0xa0
+     void FreeData();                                                      // 0x00A901E0
+     virtual ~C3DPrimitive2();
++    virtual void RelocateData(long, void*, void*, long);
++
+ };
+ 
+ C3DPrimitive2::~C3DPrimitive2()

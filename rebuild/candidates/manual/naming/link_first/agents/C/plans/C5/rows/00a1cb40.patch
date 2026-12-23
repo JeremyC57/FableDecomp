@@ -1,0 +1,136 @@
+--- a/rebuild/src/compiled/00/a1/CNavigatorAStar_CNavigatorAStar_00a1cb40.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorAStar_CNavigatorAStar_00a1cb40.cpp
+@@ -26,6 +26,18 @@
+ #include "engine/CBaseObject.h"
+ #include "engine/CBaseClassNonCopyable.h"
+ 
++// Types that the virtual functions below name (declarations only)
++class C2DVector;
++class C3DVector;
++class CAFile;
++class CANavQuadTreeNode;
++class CCharString;
++class CNavRegion;
++enum ENavQuadTreeNeighbours;
++enum ENavQuadTreeNodeType;
++enum ENavigatorReturn;
++template<class, int> class CSmallVector;
++namespace std { template<class, class, class, class> class map; template<class, class> class list; template<class, class> class vector; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
+ namespace std {
+ template <class _Tp> class allocator {
+ public:
+@@ -149,6 +161,9 @@
+ 
+ class CClass : public CBaseObject {
+ public:
++    virtual void Save(CCharString&);
++private:
++public:
+     virtual ~CClass();
+     std::_List_node_base* ClassListPos;                                  // +0x08 list<CClass*>::iterator
+     std::_List_node_base* TypeListPos;                                   // +0x0c
+@@ -159,7 +174,25 @@
+ class CSteeringAgent;
+ class CNavigatorBase : public CClass {
+ public:
+-    virtual ~CNavigatorBase();                                           // 0x00A47180
++    virtual ~CNavigatorBase();
++    virtual ENavigatorReturn MoveToPos(const C3DVector&, const C3DVector&, float, C3DVector&, bool, bool, bool, bool, bool, bool, float) = 0;
++    virtual ENavigatorReturn MoveToPosProximity(const C3DVector&, const C3DVector&, float, float, C3DVector&, bool, bool, bool, bool, bool, bool, float) = 0;
++    virtual ENavigatorReturn MoveToNavLineOfSightProximity(const C3DVector&, const C3DVector&, float, float, C3DVector&, bool, bool, bool, bool, bool, bool, float) = 0;
++    virtual C3DVector GetRandomNavigablePos(const C3DVector&, float, bool) const = 0;
++    virtual C3DVector GetRandomNavigablePos(const C3DVector&, float, const C2DVector&, float) const = 0;
++    virtual bool GetNearestNavigablePosTo(const C3DVector&, float, C3DVector&) const = 0;
++    virtual bool CanNavigateToPos(const C3DVector&, const C3DVector&, float, bool) const = 0;
++    virtual bool IsNavLineOfSightClear(const C3DVector&, const C3DVector&) const = 0;
++    virtual bool IsNewDestinationGoingToCauseRestart(const C3DVector&, float) const = 0;
++    virtual const C3DVector& GetCurrentDestination() const = 0;
++    virtual void UpdateLastPosition(const C3DVector&) = 0;
++    virtual void CalculateRouteFromTo(const C3DVector&, const C3DVector&, std::vector<std::pair<C2DVector,unsigned char>,std::allocator<std::pair<C2DVector,unsigned char> > >&) = 0;
++    virtual void InitialiseFromPreCalculatedRoute(const C3DVector&, const std::vector<std::pair<C2DVector,unsigned char>,std::allocator<std::pair<C2DVector,unsigned char> > >&, const C3DVector&) = 0;
++    virtual const CANavQuadTreeNode* GetNextNeighbour(const CANavQuadTreeNode&, const CANavQuadTreeNode*, const C2DVector&);
++    virtual void CreateLineList(std::vector<C3DVector,std::allocator<C3DVector> >&);
++    virtual void Interrupt();
++    virtual void CalculateNavigableWidthOfLine(const C3DVector&, const C3DVector&, float&, float&);
++
+     CNavigatorExternalInterface* PInterface;                             // +0x14
+     bool OnRoute;                                                        // +0x18
+     bool Interrupted;                                                    // +0x19
+@@ -188,6 +221,31 @@
+ class CANavQuadTreeNode : public CBaseClassNonCopyable {
+ public:
+     virtual ~CANavQuadTreeNode() { }
++    virtual const CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours() const;
++    virtual CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours();
++    virtual bool HasNeighbours() const = 0;
++    virtual bool IsNeighbourOf(const CANavQuadTreeNode*) const;
++    virtual long GetRegionID() const = 0;
++    virtual ENavQuadTreeNodeType GetNodeType() const = 0;
++    virtual const CNavRegion* GetRegion() const;
++    virtual unsigned char GetPreferabilityCost() const;
++    virtual bool IsSwitchable() const;
++    virtual bool IsSwitchableOn(unsigned __int64) const;
++protected:
++    virtual const CANavQuadTreeNode* GetLeafNodeAt(const C2DVector&) const = 0;
++    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&) = 0;
++    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&) = 0;
++    virtual bool RemoveRegionZero() = 0;
++    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const = 0;
++    virtual void SetUpNeighboursWithLeaf(ENavQuadTreeNeighbours, CANavQuadTreeNode*);
++    virtual void SetUpNeighbours(ENavQuadTreeNeighbours, CANavQuadTreeNode*);
++    virtual void CalculateChildrenNeighbours();
++    virtual void RemoveNeighbours();
++    virtual void AddToIndexTable(long&, std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&) const = 0;
++    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const = 0;
++    virtual void ConvertIndexesToPointers(const std::map<long,CANavQuadTreeNode *,std::less<long>,std::allocator<std::pair<long const ,CANavQuadTreeNode *> > >&) = 0;
++public:
++
+     C2DVector Position;                                                  // +0x04
+     unsigned char QuadTreeLevel;                                         // +0x0c
+     unsigned char NavLayer;                                              // +0x0d
+@@ -195,6 +253,21 @@
+     bool Blocked;                                                        // +0x0f
+ };
+ class CNavBlockedQuadTreeNode : public CANavQuadTreeNode {
++public:
++    virtual bool HasNeighbours() const;
++    virtual long GetRegionID() const;
++    virtual ENavQuadTreeNodeType GetNodeType() const;
++protected:
++    virtual const CANavQuadTreeNode* GetLeafNodeAt(const C2DVector&) const;
++    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&);
++    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&);
++    virtual bool RemoveRegionZero();
++    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const;
++    virtual void AddToIndexTable(long&, std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&) const;
++    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const;
++    virtual void ConvertIndexesToPointers(const std::map<long,CANavQuadTreeNode *,std::less<long>,std::allocator<std::pair<long const ,CANavQuadTreeNode *> > >&);
++private:
++
+ };
+ template <class T> class CPriorityQueue {
+ public:
+@@ -220,6 +293,23 @@
+         bool OnClosedList;
+     };
+     virtual ~CNavigatorAStar();
++    virtual ENavigatorReturn MoveToPos(const C3DVector&, const C3DVector&, float, C3DVector&, bool, bool, bool, bool, bool, bool, float);
++    virtual ENavigatorReturn MoveToPosProximity(const C3DVector&, const C3DVector&, float, float, C3DVector&, bool, bool, bool, bool, bool, bool, float);
++    virtual ENavigatorReturn MoveToNavLineOfSightProximity(const C3DVector&, const C3DVector&, float, float, C3DVector&, bool, bool, bool, bool, bool, bool, float);
++    virtual C3DVector GetRandomNavigablePos(const C3DVector&, float, bool) const;
++    virtual C3DVector GetRandomNavigablePos(const C3DVector&, float, const C2DVector&, float) const;
++    virtual bool GetNearestNavigablePosTo(const C3DVector&, float, C3DVector&) const;
++    virtual bool CanNavigateToPos(const C3DVector&, const C3DVector&, float, bool) const;
++    virtual bool IsNavLineOfSightClear(const C3DVector&, const C3DVector&) const;
++    virtual bool IsNewDestinationGoingToCauseRestart(const C3DVector&, float) const;
++    virtual const C3DVector& GetCurrentDestination() const;
++    virtual void UpdateLastPosition(const C3DVector&);
++    virtual void CalculateRouteFromTo(const C3DVector&, const C3DVector&, std::vector<std::pair<C2DVector,unsigned char>,std::allocator<std::pair<C2DVector,unsigned char> > >&);
++    virtual void InitialiseFromPreCalculatedRoute(const C3DVector&, const std::vector<std::pair<C2DVector,unsigned char>,std::allocator<std::pair<C2DVector,unsigned char> > >&, const C3DVector&);
++    virtual void CreateLineList(std::vector<C3DVector,std::allocator<C3DVector> >&);
++    virtual void Interrupt();
++    virtual void CalculateNavigableWidthOfLine(const C3DVector&, const C3DVector&, float&, float&);
++
+     std::map<long, CAStarState> States;                                  // +0x24
+     CNavBlockedQuadTreeNode BlockedStartNode;                            // +0x30
+     CNavBlockedQuadTreeNode BlockedEndNode;                              // +0x40

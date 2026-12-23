@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/ae/CParticleSimulation_ScalarDeletingDestructor_00ae6070.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleSimulation_ScalarDeletingDestructor_00ae6070.cpp
+@@ -33,11 +33,16 @@
+ 
+ class CMovableResource { public:                          // vtable 0x0129B860
+     virtual ~CMovableResource() { }
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++
+ };
+ 
+ class CParticleSimulation : public CMovableResource { public:    // vtable 0x0129F0C4
+     CCountedResourcePointer m_resource;            // +0x04
+     virtual ~CParticleSimulation();
++    virtual void RelocateData(long, void*, void*, long);
+ public:
+     void Clear();   // 0x00ADF1E0
+ };

@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/99/CBaseObject_ScalarDeletingDestructor_0099a4d0.cpp
++++ b/rebuild/src/compiled/00/99/CBaseObject_ScalarDeletingDestructor_0099a4d0.cpp
+@@ -32,6 +32,7 @@
+     friend CBaseObject* MakeBaseObject();
+ protected:                                         // Ego_r.pdb: ??0CBaseObject@@IAE@XZ, ??1CBaseObject@@MAE@XZ
+     CBaseObject() : IntelligentPointer(0) {}
++    
+     FABLE_FORCEINLINE virtual ~CBaseObject()
+     {
+         if (IntelligentPointer) {
+@@ -41,6 +42,10 @@
+             IntelligentPointer = 0;
+         }
+     }
++public:
++    virtual void Validate() const;
++protected:
++
+ };
+ 
+ CBaseObject* MakeBaseObject()

@@ -1,0 +1,46 @@
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_vectordeletingdestructor_00b3aad0.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_vectordeletingdestructor_00b3aad0.cpp
+@@ -29,6 +29,11 @@
+ //   `if (p != 0) free(p)` (the landed list<CAnimSet> ??_G 0x0070B9B0 model), then the bases in reverse order.
+ extern "C" void __cdecl free(void* block);              // 0x00BFEA14 (import thunk)
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CBaseClassNonCopyable {
+ protected:
+     virtual ~CBaseClassNonCopyable();                                   // 0x0099A300
+@@ -36,7 +41,20 @@
+ 
+ class CEngineComponent {
+ public:
+-    virtual ~CEngineComponent();                        // 0x00B59730
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void**        GlobalPointerAddress;                 // +0x04
+     bool          RenderEnabled;                        // +0x08
+     unsigned char KeepAlive;                            // +0x09
+@@ -71,6 +89,9 @@
+ public:
+     CAttachedPrimitiveList AttachedPrimitives;          // +0x10
+     virtual ~CEnginePrimitiveAttachmentManager();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual unsigned long PeekSceneFilterFlags() const;
++
+ };
+ 
+ CEnginePrimitiveAttachmentManager::~CEnginePrimitiveAttachmentManager()

@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/a3/CACompressor_CACompressor_00a3ae70.cpp
++++ b/rebuild/src/compiled/00/a3/CACompressor_CACompressor_00a3ae70.cpp
+@@ -10,6 +10,8 @@
+ // arguments are assigned in the body (init-list members would sink the vtable store below them).
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ 
++// Types that the virtual functions below name (declarations only)
++class CCompressionInfo;
+ struct CRetailByteVector {                  // VC6-era vector<unsigned char>: three raw pointers
+     unsigned char* first;
+     unsigned char* last;
+@@ -17,7 +19,14 @@
+     CRetailByteVector() : first(0), last(0), end(0) { }
+ };
+ 
+-class CACompressor : public CBaseClass { public:               // vtable 0x0129B424
++class CACompressor : public CBaseClass {
++public:
++    virtual void CompressAsImage(void*, unsigned long, void*, unsigned long, long, long, long, CCompressionInfo&);
++    virtual void Compress(void*, unsigned long, void*, unsigned long, CCompressionInfo&);
++    virtual void Decompress(void*, unsigned long, void*, unsigned long, CCompressionInfo&);
++    virtual void SetQuality(float);
++private:
++ public:               // vtable 0x0129B424
+     void*             Workspace;            // +0x04
+     unsigned long     WorkspaceSize;        // +0x08
+     bool              CompressionOn;        // +0x0c (not initialised here)

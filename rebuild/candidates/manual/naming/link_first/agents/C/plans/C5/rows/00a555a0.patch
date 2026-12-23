@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/a5/C3DAnimationStats_scalardeletingdestructor_00a555a0.cpp
++++ b/rebuild/src/compiled/00/a5/C3DAnimationStats_scalardeletingdestructor_00a555a0.cpp
+@@ -7,10 +7,22 @@
+ //   calling C3DAnimationStats_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ 
+-class C3DAnimationStats {
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CBaseObject.h"
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CMatrix3x4;
++class CQuaternion;
++class C3DAnimationStats : public CBaseObject {
+ public:
+     C3DAnimationStats();   // 0x00A4EB00
+-    virtual ~C3DAnimationStats();                       // 0x00A4EB50 (??1C3DAnimationStats@@UAE@XZ)
++    virtual ~C3DAnimationStats();
++    virtual C3DVector GetMovementOffsetAtTime(float) const = 0;
++    virtual C3DVector GetMovementAtTime(float) const = 0;
++    virtual bool HasRotation() const = 0;
++    virtual CQuaternion GetRotationAtTime(float) const = 0;
++    virtual void GetDeltaMovement(CMatrix3x4&, float, float) const = 0;
++
+ };
+ 
+ // TU emitter: the PDB constructor (??0C3DAnimationStats@@QAE@XZ 0x00A4EB00) defined with an empty body emits the vtable and with it this

@@ -1,0 +1,50 @@
+--- a/rebuild/include/engine/CSoundEmitterLH.h
++++ b/rebuild/include/engine/CSoundEmitterLH.h
+@@ -10,4 +10,32 @@
+ class CSoundAtmosLH;
+ class CSoundEmitterLH : public CASoundEmitter {           // vtable 0x0129E6EC
++#ifdef FABLE_RETAIL_VT_CSOUNDEMITTERLH
++public:
++    virtual ~CSoundEmitterLH();                                                                                                   // slot 0 0x00AACEA0
++    virtual void Activate();                                                                                                      // slot 1 0x00AABA00
++    virtual void Deactivate();                                                                                                    // slot 2 0x00AABA10
++    virtual unsigned long PlaySample(CASoundBank& bank, long sample, bool loop, const CSoundInit& init, bool attached);           // slot 3 0x00AABF60
++    virtual unsigned long PlaySoundEvent(CASoundBank& bank, const CCharString& name, bool loop, const CSoundInit& init, bool attached); // slot 4 0x00AABD50
++    virtual unsigned long PlayAtmos(const CCharString& name);                                                                     // slot 5 0x00AAC1D0
++    virtual void SetSpecificSamplePitch(unsigned long sampleID, float pitch);                                                     // slot 6 0x00AABA20
++    virtual void SetSpecificSampleVolume(unsigned long sampleID, float volume);                                                   // slot 7 0x00AABA40
++    virtual void StopSample(CASoundBank& bank, unsigned long sample);                                                             // slot 8 0x00AAC340
++    virtual void StopSpecificSample(unsigned long sampleID);                                                                      // slot 9 0x00AAC400
++    virtual void StopAllSamples();                                                                                                // slot 10 0x00AAC2E0
++    virtual void StopAllLoops();                                                                                                  // slot 11 0x00AABA80
++    virtual void StopAllCriteriaContainingString(const CCharString& text);                                                        // slot 12 0x00AAC460
++    virtual void ReleaseLoop(unsigned long sampleID);                                                                             // slot 13 0x00AABB60
++    virtual void Update();                                                                                                        // slot 14 0x00AABD40
++    virtual void SetPos(const C3DVector& position);                                                                               // slot 15 0x00AABBB0
++    virtual void MovePos(const C3DVector& position);                                                                              // slot 16 0x00AAB9C0
++    virtual const C3DVector GetPos() const;                                                                                       // slot 17 0x00AABA60
++    virtual bool Is3D() const;                                                                                                    // slot 18 0x00AAB9D0
++    virtual bool IsPlaying() const;                                                                                               // slot 19 0x00AAB9E0
++    virtual bool IsActive() const;                                                                                                // slot 20 0x00AAB9F0
++    virtual bool IsSpecificSampleLoadedAndPlaying(unsigned long sampleID) const;                                                  // slot 21 0x00AABB00
++    virtual bool IsSpecificSamplePlaying(unsigned long sampleID) const;                                                           // slot 22 0x00AABAC0
++    virtual bool IsSamplePlaying(const CASoundBank& bank, long sample) const;                                                     // slot 23 0x00AABC50
++    virtual void GetActiveSampleInfo(const CASoundBank& bank, long sample, std::vector<CActiveSoundInfo, std::allocator<CActiveSoundInfo> >& infos) const; // slot 24 0x00AAC5E0
++#endif
+ public:
+     class CActiveSound : public CBaseClassNonCopyable {   // vtable 0x0129E67C, 0x24 bytes (descriptive members)
+@@ -31,10 +59,14 @@
+     bool                                       Active;        // +0x1A
+     long                                       EmitterID;     // +0x1C
++#ifndef FABLE_RETAIL_VT_CSOUNDEMITTERLH
+     virtual unsigned long PlayAtmos(const CCharString& name);
++#endif
+ #ifdef FABLE_RETAIL_CSOUNDEMITTERLH_FLAG_GETTERS
+     // Retail opt-in (MC4, 2026-12-19): the three flag getters, CASoundEmitter slots 18..20 (engine/CASoundEmitter.h names).
++#ifndef FABLE_RETAIL_VT_CSOUNDEMITTERLH
+     virtual bool Is3D() const;                                // slot 18 0x00AAB9D0 (+0x18)
+     virtual bool IsPlaying() const;                           // slot 19 0x00AAB9E0 (+0x19)
+     virtual bool IsActive() const;                            // slot 20 0x00AAB9F0 (+0x1A)
++#endif
+ #endif
+ };

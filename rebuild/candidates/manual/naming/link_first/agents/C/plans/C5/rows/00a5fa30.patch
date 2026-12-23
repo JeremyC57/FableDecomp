@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/a5/CStreamingFontDataBank_scalardeletingdestructor_00a5fa30.cpp
++++ b/rebuild/src/compiled/00/a5/CStreamingFontDataBank_scalardeletingdestructor_00a5fa30.cpp
+@@ -7,10 +7,34 @@
+ //   calling CStreamingFontDataBank::Dtor(); re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ 
+-class CStreamingFontDataBank {
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#include "engine/CBankFileAsync.h"
++// Types that the virtual functions below name (declarations only)
++class CBankFileDataTypeCount;
++class CBankStateBlock;
++class CCharString;
++class CDataOutputStream;
++class CDateAndTime;
++class CWideString;
++template<class> class CArray;
++template<class> class CCountedPointer;
++class CStreamingFontDataBank : public CBankFileAsync {
+ public:
+     CStreamingFontDataBank();   // 0x00A5F290
+-    virtual ~CStreamingFontDataBank();                  // 0x00A5F3A0 (??1CStreamingFontDataBank@@UAE@XZ)
++    virtual ~CStreamingFontDataBank();
++    virtual void Close();
++protected:
++    virtual unsigned long GetDataFormatVersion();
++    virtual unsigned long AdjustUpdateEntries();
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++    virtual bool IsDiskFile(unsigned long, unsigned long);
++    virtual CDateAndTime GetLastModifiedTime(const CCharString&);
++    virtual CCharString GetEnumerationType(unsigned long) const;
++public:
++
+ };
+ 
+ // TU emitter: the PDB constructor (??0CStreamingFontDataBank@@QAE@XZ 0x00A5F290) defined with an empty body emits the vtable and with it this

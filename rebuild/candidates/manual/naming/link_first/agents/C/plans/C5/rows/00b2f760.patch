@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00b2f760.cpp
++++ b/rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00b2f760.cpp
+@@ -8,6 +8,9 @@
+ // FableWin 0x02DC4B70: base ctor, vptr, C3DVector() for both vectors, then the body in this order: InvalidateOcclusion,
+ //   NewSceneFlag, PrimitiveOccludeDelay, LastCameraDirection = C3DVector(1,0,0) (frame temporary, implicit operator=),
+ //   LastCameraPosition.Clear() (?Clear@C3DVector@@QAEXXZ: retail's Z/Y/X zero stores), MaxCameraAngleStep, MaxCameraPositionStep.
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONMANAGER
++#define FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONMANAGER
++#endif
+ #define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER
+ #define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SET
+ #define FABLE_RETAIL_C3DVECTOR_CLEAR

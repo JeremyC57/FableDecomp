@@ -1,0 +1,46 @@
+--- a/rebuild/include/engine/CEnginePrimitiveOcclusionGroupManager.h
++++ b/rebuild/include/engine/CEnginePrimitiveOcclusionGroupManager.h
+@@ -1,2 +1,14 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER
++#ifndef FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#endif
++#ifndef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#endif
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_CLASS
++#define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_CLASS
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_H
+ #define FABLE_ENGINE_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER_H
+@@ -8,5 +20,20 @@
+ #include "engine/CArray.h"
+ class CEngineScene;
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++#include "engine/EEnginePrimitiveType.h"
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++#endif
+ class CEnginePrimitiveOcclusionGroupManager : public CEnginePrimitiveManagerOcclusionBase {
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER
++public:
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);                                              // slot 5 0x00B38860
++private:
++#endif
+ public:
+     CEnginePrimitiveOcclusionGroupManager(CArray<CEngineScene*>& scenes) : CEnginePrimitiveManagerOcclusionBase(scenes) { }   // inline in retail (0x00B33F5B: base ctor 0x00B90270, then vtable 0x012A1308)
+@@ -21,5 +48,7 @@
+     // 0x00B38860: ?RenderSubPrimitive@CEnginePrimitiveOcclusionGroupManager@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z (FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEOCCLUSIONGROUPMANAGER
+     virtual void RenderSubPrimitive(class CEngineSubPrimitiveBase&, enum ERenderPassType);
++#endif
+ #endif
+ };

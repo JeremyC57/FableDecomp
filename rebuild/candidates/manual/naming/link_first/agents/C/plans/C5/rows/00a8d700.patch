@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/a8/C3DMesh2_scalardeletingdestructor_00a8d700.cpp
++++ b/rebuild/src/compiled/00/a8/C3DMesh2_scalardeletingdestructor_00a8d700.cpp
+@@ -7,10 +7,28 @@
+ //   calling C3DMesh2::Dtor(); re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ 
+-class C3DMesh2 {
++#define FABLE_RETAIL_VT_C3DMESHSTATS
++#include "engine/C3DMeshStats.h"
++// Types that the virtual functions below name (declarations only)
++class C3DAnimationBlendState;
++class C3DAnimationManager;
++class C3DDummyObject;
++class C3DHelperPoint;
++class C3DVector;
++class CMatrix3x4;
++class C3DMesh2 : public C3DMeshStats {
+ public:
+     C3DMesh2();   // ??0C3DMesh2@@QAE@XZ
+-    virtual ~C3DMesh2();                                // 0x00A895F0 (??1C3DMesh2@@UAE@XZ)
++    virtual ~C3DMesh2();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, C3DAnimationManager&) const;
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&) const;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const;
++
+ };
+ 
+ // TU emitter: the PDB constructor (??0C3DMesh2@@QAE@XZ) defined with an empty body emits the vtable and with it this

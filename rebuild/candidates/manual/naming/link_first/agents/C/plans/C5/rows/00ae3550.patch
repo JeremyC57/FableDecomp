@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3550.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3550.cpp
+@@ -21,6 +21,10 @@
+ 
+ class CMovableResource { public:                              // vtable 0x0129B860
+     virtual ~CMovableResource() {}
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++
+ };
+ 
+ struct CCountedPointer_RenderData {                    // CCountedPointer<CParticleSimulationRenderData>
+@@ -56,7 +60,8 @@
+     long                        MemoryHandle;          // +0x74
+     CMovableResourceMemoryPool* MemoryPool;            // +0x78
+     CParticleSimulation() : MemoryHandle(-1), MemoryPool(0) { Clear(); }
+-    virtual ~CParticleSimulation();                    // 0x00AE0630
++    virtual ~CParticleSimulation();
++    virtual void RelocateData(long, void*, void*, long);
+ public:
+     void Clear();   // 0x00ADF1E0
+ };
+@@ -118,6 +123,8 @@
+     CMovableResourceMemoryPool*     MemoryPool;            // +0x13c
+     CParticleProgram();
+     virtual ~CParticleProgram();
++    virtual void RelocateData(long, void*, void*, long);
++
+     void Clear();                                      // 0x00AE3360
+ };
+ 

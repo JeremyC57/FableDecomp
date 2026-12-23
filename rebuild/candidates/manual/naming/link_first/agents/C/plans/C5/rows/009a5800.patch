@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/9a/CSystemManager_CSystemManager_009a5800.cpp
++++ b/rebuild/src/compiled/00/9a/CSystemManager_CSystemManager_009a5800.cpp
+@@ -13,7 +13,6 @@
+ // re-reads the block after the decrement (count touched through the block pointer) and clears both words.
+ #include "engine/CCountedPointer.h"
+ 
+-
+ class CCharString { public:
+     void* PStringData;
+     ~CCharString();                                 // 0x0099EAE0
+@@ -25,7 +24,9 @@
+ 
+ class CInitBaseClass { public:
+     bool m_initialised;                             // +0x04
+-    virtual ~CInitBaseClass();                      // 0x0099A410
++    virtual ~CInitBaseClass();
++    virtual void Validate() const;
++
+ };
+ 
+ class CDebugManager; class CInputManager; class CDisplayManager; class CGraphicBankManager;
+@@ -50,6 +51,7 @@
+     CCharString                          ApplicationName;      // +0x168
+     unsigned char _pad16c[0x180 - 0x16c];
+     virtual ~CSystemManager();
++
+ };
+ 
+ CSystemManager::~CSystemManager()

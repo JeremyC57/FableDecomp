@@ -1,0 +1,51 @@
+--- a/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009cd480.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009cd480.cpp
+@@ -23,6 +23,15 @@
+ //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+ extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
+ 
++// Types that the virtual functions below name (declarations only)
++class CBankFileDataTypeCount;
++class CBankStateBlock;
++class CCharString;
++class CDataOutputStream;
++class CDateAndTime;
++class CWideString;
++template<class> class CArray;
++template<class> class CCountedPointer;
+ struct CBaseClassNonCopyable {
+     protected:
+     virtual ~CBaseClassNonCopyable();
+@@ -100,7 +109,31 @@
+ 
+ struct CProgressCallback;
+ 
+-class CBankFile : public CBaseClassNonCopyable { public:           // vtable 0x0129B54C
++class CBankFile : public CBaseClassNonCopyable {
++public:
++    virtual ~CBankFile();
++    virtual bool OpenReadOnly(const CCharString&, unsigned long);
++    virtual void OpenReadWrite(const CCharString&, unsigned long, unsigned long);
++    virtual bool OpenFileReadOnly(const CWideString&, unsigned long);
++    virtual void OpenFileReadWrite(const CWideString&, unsigned long, unsigned long);
++    virtual void Close();
++    virtual void AddEntryMultipleFiles(const CCharString&, unsigned long, const CArray<CCharString>&, const CCountedPointer<CBankStateBlock>);
++    virtual void Update();
++protected:
++    virtual unsigned long GetDataFormatVersion() = 0;
++    virtual unsigned long AdjustUpdateEntries();
++    virtual void NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&);
++    virtual void NotifyBankOpened();
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryUpdated(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void NotifyPostEntriesLoaded();
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++    virtual bool IsDiskFile(unsigned long, unsigned long);
++    virtual CDateAndTime GetLastModifiedTime(const CCharString&);
++    virtual CCharString GetEnumerationType(unsigned long) const;
++private:
++ public:           // vtable 0x0129B54C
+     unsigned long          Size;                     // +0x04
+     CArray<CCharString>    Symbols;                  // +0x08
+     CArray<unsigned long>  Checksums;                // +0x14

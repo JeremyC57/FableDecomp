@@ -1,0 +1,68 @@
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_scalardeletingdestructor_00bac970.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_scalardeletingdestructor_00bac970.cpp
+@@ -10,10 +10,63 @@
+ template <class T> class CArray;
+ class CEngineScene;
+ 
+-class CEnginePrimitiveManagerRepeatedZSprites {
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
++class CEnginePrimitiveRenderUtil {
++public:
++    virtual ~CEnginePrimitiveRenderUtil() { }
++    CEnginePrimitiveRenderUtil() { }
++};
++class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType) = 0;
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const = 0;
++    virtual void FrameStart();
++    virtual void FrameEnd();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) = 0;
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++    virtual void RenderNonsortedPrimitives();
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
++public:
++    CEnginePrimitiveManager() { }
++protected:
++    unsigned char _bodyCEnginePrimitiveManager[0x8];
++};
++class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager {
++public:
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++public:
++    CEnginePrimitiveManagerOcclusionBase() { }
++protected:
++    unsigned char _bodyCEnginePrimitiveManagerOcclusionBase[0x14];
++};
++class CEnginePrimitiveManagerRepeatedZSprites : public CEnginePrimitiveManagerOcclusionBase {
+ public:
+     CEnginePrimitiveManagerRepeatedZSprites(CArray<CEngineScene*>&);   // ??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+-    virtual ~CEnginePrimitiveManagerRepeatedZSprites(); // 0x00BABE60 (??1CEnginePrimitiveManagerRepeatedZSprites@@UAE@XZ)
++    virtual ~CEnginePrimitiveManagerRepeatedZSprites();
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
++private:
++    virtual void FrameEnd();
++public:
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);
++    virtual void RenderNonsortedPrimitives();
++
+ };
+ 
+ // TU emitter: the PDB constructor (??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) defined with an empty body emits the vtable and with it this

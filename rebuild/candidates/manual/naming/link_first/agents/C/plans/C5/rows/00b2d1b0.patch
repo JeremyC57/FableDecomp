@@ -1,0 +1,73 @@
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp
+@@ -25,8 +25,14 @@
+ //   0x00B59730, ~CResourceBank 0x009FC690.
+ extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+ void operator delete(void* p);                          // 0x00BFE9BC
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClassNonCopyable.h"
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ namespace std {
+ // STLport 4.6 stl/_alloc.h, stl/_pair.h, stl/_function_base.h, stl/_list.h, stl/_tree.h (the members this row needs; the
+ // malloc-backed allocator of this build: deallocate = free 0x00BFEA14)
+@@ -181,11 +187,21 @@
+     long RemoveReference() { return --ReferenceCount; }
+ };
+ class CShaderBase { public:                        // vtable 0x0129A030
++protected:
+     virtual ~CShaderBase() { }
++    virtual CCharString GetDebugName() const;
++private:
++    virtual unsigned long CountReferences() = 0;
++public:
++
+ };
+ class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
+     CVertexShader();                               // 0x00A62FB0
+     virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+     CVertexShaderData* Data;                       // +0x04
+ };
+ // Resource bank models as the landed ~CResourceBank 0x009FC690 (CResourceList / CFailedAllocationHandler local models).
+@@ -219,7 +235,20 @@
+ };
+ class CEngineComponent {                                // engine/CEngineComponent.h offsets, 0xC bytes (as landed 0x00B47B50)
+ public:
+-    virtual ~CEngineComponent();                        // 0x00B59730
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void**        GlobalPointerAddress;                 // +0x04
+     bool          RenderEnabled;                        // +0x08
+     unsigned char KeepAlive;                            // +0x09
+@@ -313,6 +342,11 @@
+ public:
+     CEngineSurfaceCompositionManager();
+     virtual ~CEngineSurfaceCompositionManager();
++    virtual unsigned long PeekSceneFilterFlags() const;
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void OnReleaseDefaultPoolResources();
++
+     std::list<CCountedPointer<CCompositeSurfaceCache> >          CachedSurfaces;           // +0x88
+     CGraphicDataBank                                             IntermediateBankFile;     // +0x8c
+     CGraphicDataBank                                             CompletedBankFile;        // +0x398

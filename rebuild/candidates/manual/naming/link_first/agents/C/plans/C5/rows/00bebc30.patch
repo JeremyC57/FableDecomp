@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/be/CEnginePrimitiveManagerMeshBase_CEnginePrimitiveManagerMeshBase_00bebc30.cpp
++++ b/rebuild/src/compiled/00/be/CEnginePrimitiveManagerMeshBase_CEnginePrimitiveManagerMeshBase_00bebc30.cpp
+@@ -13,13 +13,28 @@
+ 
+ template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+ class CEngineScene;
+-struct CEnginePrimitiveManagerOcclusionBase {
+-    virtual void v00();
++#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#include "engine/CEnginePrimitiveManager.h"
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
++struct CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager {
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++
+     CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>& argument);            // 0x00B90270
+ };
+ 
+ struct CEnginePrimitiveManagerMeshBase : CEnginePrimitiveManagerOcclusionBase {
+-    virtual void v00();
++
+     CEnginePrimitiveManagerMeshBase(CArray<CEngineScene*>& argument);
+ };
+ 

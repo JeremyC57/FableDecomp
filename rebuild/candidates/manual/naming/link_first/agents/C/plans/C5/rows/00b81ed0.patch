@@ -1,0 +1,42 @@
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationAnimatedMesh_CEngineClothSimulationAnimatedMesh_00b81ed0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationAnimatedMesh_CEngineClothSimulationAnimatedMesh_00b81ed0.cpp
+@@ -4,16 +4,38 @@
+ // Identity (proven): it stores vtable 0x012A39C0 (RTTI .?AVCEngineClothSimulationAnimatedMesh@@, base CEngineClothSimulationMeshBase) after the base constructor 0x00B81AD0; Ego_r.pdb ??0CEngineClothSimulationAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z (reloc_bindings spells the index `I`, the PDB `K`); caller CEngineInternalPrimitiveAnimatedMesh::InitialiseSimulation 0x00BCFCB0.
+ // Callees: the base constructor 0x00B81AD0; vtable 0x012A39C0.
+ class C3DMeshInfo;
++// Types that the virtual functions below name (declarations only)
++class C3DAnimationBlendState;
++class C3DMesh2;
++class C3DPrimitive2;
++class C3DVector;
++class CEngineSubPrimitiveAnimatedMesh;
++class CMatrix3x4;
++enum ERenderPassType;
+ class CEngineInternalPrimitiveMeshBase { };
+ class CEngineInternalPrimitiveStaticMesh : public CEngineInternalPrimitiveMeshBase { };
+ class CEngineInternalPrimitiveAnimatedMesh : public CEngineInternalPrimitiveMeshBase { };
+-class CEngineClothSimulationMeshBase {
++#define FABLE_RETAIL_CLOTH_RUN_ANIMATED_PASS33
++#include "engine/CEngineSimulationBase.h"
++class CEngineClothSimulationMeshBase : public CEngineSimulationBase {
+ public:
+     CEngineClothSimulationMeshBase(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveMeshBase* primitive);   // 0x00B81AD0
+     virtual ~CEngineClothSimulationMeshBase();
++    virtual C3DVector GetGravityVector() const;
++    virtual C3DVector GetWindVector() const;
++    virtual void GetDeltaTransform(CMatrix3x4&) const;
++    virtual bool IsRunning() const;
++
+ };
+ class CEngineClothSimulationAnimatedMesh : public CEngineClothSimulationMeshBase {
+ public:
++    virtual void RunSimulation();
++protected:
++    virtual bool CalcAndSetRunState();
++public:
++    virtual void Render(const C3DPrimitive2&, const CEngineSubPrimitiveAnimatedMesh&, const C3DMesh2&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, const CMatrix3x4&, ERenderPassType);
++private:
++public:
+     CEngineClothSimulationAnimatedMesh(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveAnimatedMesh* primitive);
+     virtual ~CEngineClothSimulationAnimatedMesh();
+ };

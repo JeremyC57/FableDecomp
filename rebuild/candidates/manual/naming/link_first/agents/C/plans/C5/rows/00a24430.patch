@@ -1,0 +1,45 @@
+--- a/rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24430.cpp
+@@ -7,10 +7,21 @@
+ //
+ #include "rebuild_abi.h"
+ 
+-class CResource { public:
+-    virtual void v0();
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CIVCountedPointeeBase.h"
++class CResource : public CIVCountedPointeeBase { public:
++    virtual ~CResource();
++    virtual bool UnloadResource();
++    virtual unsigned long GetUnloadableMemory() const;
++    virtual bool IsResourceLoaded() const;
++    virtual void OnResourceLoaded();
++    virtual bool CanAbortResourceLoad(long) const;
++    virtual void OnResourceLoadAborted();
++    virtual unsigned long GetDebugMemoryInUse() const;
++    virtual void ResetDebugMemoryInUse();
++
+     CResource();                                   // 0x009FBEC0
+-    unsigned char _body[0x18];                     // ResourceList, PrevResource, NextResource, ResourceSize, LastUsedFrame (sizeof 0x1c)
++    unsigned char _body[0x14];                     // ResourceList, PrevResource, NextResource, ResourceSize, LastUsedFrame (sizeof 0x1c)
+ };
+ class CCPPointerInfo;
+ template<class T> class CCountedPointer { public:
+@@ -18,7 +29,16 @@
+     CCountedPointer() : m_pData(0), m_pInfo(0) {}
+ };
+ class C3DMesh2; class CBankFileAsyncData; class C3DMeshInfo;
+-class C3DMeshLODInfo : public CResource { public:
++class C3DMeshLODInfo : public CResource {
++public:
++    virtual ~C3DMeshLODInfo();
++    virtual bool UnloadResource();
++    virtual bool IsResourceLoaded() const;
++    virtual void OnResourceLoaded();
++    virtual bool CanAbortResourceLoad(long) const;
++    virtual void OnResourceLoadAborted();
++private:
++ public:
+     CCountedPointer<C3DMesh2>           Mesh;            // +0x1c
+     CCountedPointer<CBankFileAsyncData> FileData;        // +0x24
+     C3DMeshInfo*                        MeshInfo;        // +0x2c

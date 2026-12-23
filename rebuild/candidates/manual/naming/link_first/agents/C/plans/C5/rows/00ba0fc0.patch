@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_AddStaticMesh_00ba0fc0.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_AddStaticMesh_00ba0fc0.cpp
+@@ -3,6 +3,9 @@
+ // Grade: VERIFIED_MATCH; see ROW.json and PROBES.md for verification or remaining residue.
+ // Leaf: ?AddStaticMesh@CEnginePrimitiveManagerStaticMeshesBase@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z
+ // Flags: /d2inlT200
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
++#endif
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_DTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE

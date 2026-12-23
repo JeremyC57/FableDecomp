@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/bb/CParticleSimulationRenderData_CParticleSimulationRenderData_00bb1db0.cpp
++++ b/rebuild/src/compiled/00/bb/CParticleSimulationRenderData_CParticleSimulationRenderData_00bb1db0.cpp
+@@ -15,7 +15,11 @@
+     CBaseClassNonCopyable();                           // 0x0099A2F0
+ };
+ 
+-class CParticleSimulationRenderData : public CBaseClassNonCopyable { public:
++class CParticleSimulationRenderData : public CBaseClassNonCopyable {
++public:
++    virtual bool IsBusy() const;
++private:
++ public:
+     CParticleSimulationRenderData();
+ };
+ 

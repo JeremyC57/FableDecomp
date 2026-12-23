@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_LoadContents_00bde860.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectCacheGroupCollection_LoadContents_00bde860.cpp
+@@ -64,7 +64,11 @@
+ };
+ extern CEngineGlobals* g_pEngineGlobals_01436ea8;                     // 0x01436EA8
+ class CMovableResource { public:
+-    virtual void v00();
++    virtual ~CMovableResource();
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++
+ };
+ class CEngineStaticMapFileBlockManager { public:
+     bool IsBlockLoaded(long position) const;                 // 0x00BE0480
+@@ -81,12 +85,21 @@
+         CLocalDetailCacheMap*  Map;                          // +0x10
+         bool                   RenderUpdateNeeded;           // +0x14
+         CObjectTypeCollection(CLocalDetailCacheMap* map) : Type(0), Primitives(0), Next(0), Map(map), RenderUpdateNeeded(false) {}
+-        virtual void v00();
++    virtual ~CObjectTypeCollection();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++
+         static void* operator new(unsigned int size, CMovableResource* owner) { return g_pEngineGlobals_01436ea8->LocalDetailPool->Allocate(size, owner); }
+         static void operator delete(void* p, CMovableResource* owner);
+         bool Load(CDataInputStream& in, const CObjectTypeCollectionPalette& palette);   // 0x00BDE680
+     };
+-    class CObjectCacheGroupCollection : public CMovableResource { public:
++    class CObjectCacheGroupCollection : public CMovableResource {
++public:
++    virtual ~CObjectCacheGroupCollection();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++private:
++ public:
+         CObjectCacheGroupCollection* Next;                   // +0x04
+         float                  BoundingSphere[4];            // +0x08
+         float                  MaxFadeDistance;              // +0x18

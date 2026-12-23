@@ -1,0 +1,114 @@
+--- a/rebuild/src/compiled/00/a5/CStreamingFontDataBank_CStreamingFontDataBank_00a5f3a0.cpp
++++ b/rebuild/src/compiled/00/a5/CStreamingFontDataBank_CStreamingFontDataBank_00a5f3a0.cpp
+@@ -23,28 +23,69 @@
+ extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+ #include "engine/CArray.h"
+ class CCharStringData;
++// Types that the virtual functions below name (declarations only)
++class CBankFileDataTypeCount;
++class CBankStateBlock;
++class CDataOutputStream;
++class CDateAndTime;
++class CWideString;
++template<class> class CArray;
++template<class> class CCountedPointer;
+ class CCharString { public:
+     CCharStringData* PStringData;
+     ~CCharString();                                          // 0x0099EAE0
+ };
+-class CBankFile : public CBaseClassNonCopyable {             // RTTI CBankFile : CBaseClassNonCopyable : CBaseClass; retail sizeof 0x110 (engine/CBankFile.h)
++class CBankFile : public CBaseClassNonCopyable {
++public:
++    virtual ~CBankFile();
++    virtual bool OpenReadOnly(const CCharString&, unsigned long);
++    virtual void OpenReadWrite(const CCharString&, unsigned long, unsigned long);
++    virtual bool OpenFileReadOnly(const CWideString&, unsigned long);
++    virtual void OpenFileReadWrite(const CWideString&, unsigned long, unsigned long);
++    virtual void Close();
++    virtual void AddEntryMultipleFiles(const CCharString&, unsigned long, const CArray<CCharString>&, const CCountedPointer<CBankStateBlock>);
++    virtual void Update();
++protected:
++    virtual unsigned long GetDataFormatVersion() = 0;
++    virtual unsigned long AdjustUpdateEntries();
++    virtual void NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&);
++    virtual void NotifyBankOpened();
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryUpdated(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void NotifyPostEntriesLoaded();
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++    virtual bool IsDiskFile(unsigned long, unsigned long);
++    virtual CDateAndTime GetLastModifiedTime(const CCharString&);
++    virtual CCharString GetEnumerationType(unsigned long) const;
++private:
++             // RTTI CBankFile : CBaseClassNonCopyable : CBaseClass; retail sizeof 0x110 (engine/CBankFile.h)
+ public:
+     unsigned char _body[0x110 - 0x04];                       // +0x04 .. +0x10f (engine/CBankFile.h members, flattened there)
+ };
+ class CBankFileAsync : public CBankFile {                    // RTTI CBankFileAsync : CBankFile; retail sizeof 0x164
+ public:
+     CBankFileAsync();                                        // 0x009D5F80 ??0CBankFileAsync@@QAE@XZ
+-    virtual ~CBankFileAsync();                               // 0x009D6490 ??1CBankFileAsync@@UAE@XZ
++    virtual ~CBankFileAsync();
++    virtual bool OpenReadOnly(const CCharString&, unsigned long);
++    virtual void OpenReadWrite(const CCharString&, unsigned long, unsigned long);
++    virtual bool OpenFileReadOnly(const CWideString&, unsigned long);
++    virtual void OpenFileReadWrite(const CWideString&, unsigned long, unsigned long);
++    virtual void Close();
++
+     unsigned char _body[0x164 - 0x110];                      // +0x110 .. +0x163 (ThreadedFile, LoadingMemoryPool, ... CriticalSection)
+ };
+ class CBankStateBlock {
+ public:
+     CBankStateBlock() { }
+-    virtual ~CBankStateBlock() { }                           // ??1CBankStateBlock@@UAE@XZ (vtable 0x0129C82C store)
+-    virtual void GetDefault(CBankStateBlock& block) = 0;     // slot 1
+-    virtual unsigned long CreateCRC() = 0;                   // slot 2
++    virtual ~CBankStateBlock() { }
++    virtual void GetDefault(CBankStateBlock&) = 0;
++    virtual unsigned long CreateCRC() = 0;
++protected:
++    virtual void Set(const CBankStateBlock*) = 0;
++public:
+ protected:
+-    virtual void Set(const CBankStateBlock* block) = 0;      // slot 3
++    
+ };
+ class CStreamingFontBankStateBlock : public CBankStateBlock {
+ public:
+@@ -55,17 +96,33 @@
+         bool Italics;                                        // +0x0c
+     };
+     CStreamingFontBankStateBlock();
+-    virtual void GetDefault(CBankStateBlock& block);
++    virtual void GetDefault(CBankStateBlock&);
+     virtual unsigned long CreateCRC();
++protected:
++    virtual void Set(const CBankStateBlock*);
++public:
++    
+     CStateBlock State;                                       // +0x04
+ protected:
+-    virtual void Set(const CBankStateBlock* block);
++    
+ };
+ class CStreamingFontDataBankEntry;
+ class CBankFileAsyncEntry;
+ class CStreamingFontDataBank : public CBankFileAsync {
+ public:
+     virtual ~CStreamingFontDataBank();
++    virtual void Close();
++protected:
++    virtual unsigned long GetDataFormatVersion();
++    virtual unsigned long AdjustUpdateEntries();
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++    virtual bool IsDiskFile(unsigned long, unsigned long);
++    virtual CDateAndTime GetLastModifiedTime(const CCharString&);
++    virtual CCharString GetEnumerationType(unsigned long) const;
++public:
++
+     CStreamingFontBankStateBlock         StateBlock;         // +0x164
+     CArray<CStreamingFontDataBankEntry*> Fonts;              // +0x178
+     CCharString                          Filename;           // +0x184

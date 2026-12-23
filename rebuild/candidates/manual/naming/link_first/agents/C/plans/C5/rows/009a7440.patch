@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/9a/CSystemManager_CSystemManager_009a7440.cpp
++++ b/rebuild/src/compiled/00/9a/CSystemManager_CSystemManager_009a7440.cpp
+@@ -11,6 +11,8 @@
+ class CInitBaseClass { public:
+     CInitBaseClass();                           // 0x0099A310
+     virtual ~CInitBaseClass();
++    virtual void Validate() const;
++
+     unsigned char _pad04[4];
+ };
+ class CWideString { public:
+@@ -65,6 +67,7 @@
+     CCharString ApplicationName;                // +0x168
+     CSystemManager();
+     virtual ~CSystemManager();
++
+ };
+ 
+ CSystemManager::CSystemManager()

@@ -1,0 +1,104 @@
+--- a/rebuild/src/compiled/00/be/CEngineInternalPrimitiveMeshBase_CEngineInternalPrimitiveMeshBase_00bebc50.cpp
++++ b/rebuild/src/compiled/00/be/CEngineInternalPrimitiveMeshBase_CEngineInternalPrimitiveMeshBase_00bebc50.cpp
+@@ -42,6 +42,25 @@
+     CIVCountedPointeeBase* Object;                       // +0x00
+ };
+ 
++// Types that the virtual functions below name (declarations only)
++class C3DBoundingBox;
++class C3DBoundingSphere;
++class C3DVector;
++class CEngineCamera;
++class CEngineFadeDistance;
++class CEngineInternalPrimitiveMorphInfo;
++class CEngineInternalPrimitiveOcclusionBase;
++class CEngineMeshEffect;
++class CEnginePersistentPrimitiveBase;
++class CEnginePrimitive;
++class CEnginePrimitiveAnimation;
++class CEnginePrimitiveHandle;
++class CEnginePrimitivePosition;
++class CEngineRenderInfoMeshBase;
++class CMatrix3x4;
++enum EEngineOcclusionLayer;
++enum EEnginePrimitiveStatIndex;
++namespace std { template<class, class, class, class> class map; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
+ class CEnginePrimitiveSimulationInfo : public CIVCountedPointeeBase {
+ public:
+     void Clear();                                        // 0x00B81E20
+@@ -65,16 +84,58 @@
+ 
+ class CEnginePersistentPrimitiveBase : public CIVCountedPointeeBase {
+ public:
++    virtual ~CEnginePersistentPrimitiveBase();
++    virtual void CollectStats(std::map<unsigned long,unsigned long,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,unsigned long> > >&, EEnginePrimitiveStatIndex, unsigned long) const = 0;
++protected:
++    virtual void NotifyReleased(const CEnginePrimitiveHandle&);
++    virtual bool WasRendered() const;
++private:
++public:
+     long Type;                                           // +0x08
+ };
+ 
+ class CEngineInternalPrimitiveBase : public CEnginePersistentPrimitiveBase {
+ public:
++    virtual ~CEngineInternalPrimitiveBase();
++    virtual void CollectStats(std::map<unsigned long,unsigned long,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,unsigned long> > >&, EEnginePrimitiveStatIndex, unsigned long) const;
++protected:
++    virtual void NotifyReleased(const CEnginePrimitiveHandle&);
++    virtual bool WasRendered() const;
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);
++    virtual unsigned long AddChildPrimitive(const CEnginePrimitive&, unsigned long);
++    virtual void SetChildPrimitive(unsigned long, const CEnginePrimitive&, unsigned long);
++    virtual void SetChildPrimitive(unsigned long, CEnginePrimitiveHandle&, const CEnginePrimitive&, unsigned long);
++    virtual void GetChildPrimitiveHandle(unsigned long, CEnginePrimitiveHandle&);
++    virtual void ClearChildPrimitive(unsigned long);
++    virtual void ClearAllChildPrimitives();
++    virtual CEnginePersistentPrimitiveBase* GetChildPrimitive(unsigned long);
++    virtual CEngineFadeDistance GetFadeDistance() const;
++    virtual void PostRender();
++    virtual bool GetWorldPosition(C3DVector&);
++    virtual bool GetBoundingBoxTransform(CMatrix3x4&);
++    virtual bool GetBoundingBoxWorldSpace(C3DBoundingBox&);
++    virtual bool GetBoundingSphereWorldSpace(C3DBoundingSphere&);
++    virtual bool GetBoundingSphereRadiusWorldSpace(float&);
++    virtual bool IsInsideFrustum(const CEngineCamera&, bool);
++    virtual bool GetObjectTransform(CMatrix3x4&) const;
++    virtual bool SetObjectTransform(const CMatrix3x4&);
++    virtual void SetAnimation(const CEnginePrimitiveAnimation&);
++    virtual void SetPosition(const CEnginePrimitivePosition&);
++    virtual void SetMeshEffect(const CIVCountedPointer<CEngineMeshEffect>&);
++    virtual bool GetMeshEffect(CIVCountedPointer<CEngineMeshEffect>&) const;
++    virtual CEngineInternalPrimitiveOcclusionBase* GetAsOcclusionPrimitive();
++private:
++public:
+     unsigned char _body[0x48 - 0xc];                     // +0x0C EnginePrimitiveFlags .. RefLayerMask (engine header)
+ };
+ 
+ class CEngineInternalPrimitiveOcclusionBase : public CEngineInternalPrimitiveBase {
+ public:
++    virtual CEngineInternalPrimitiveOcclusionBase* GetAsOcclusionPrimitive();
++    virtual void ResetOcclusionInfo(EEngineOcclusionLayer);
++private:
++public:
+     virtual ~CEngineInternalPrimitiveOcclusionBase();    // 0x00B9C660
+     CIVCountedPointer<CIVCountedPointeeBase> OcclusionInfo[2];   // +0x48 CIVCountedPointer<CEnginePrimitiveOcclusionInfo>[2]
+ };
+@@ -82,6 +143,16 @@
+ class CEngineInternalPrimitiveMeshBase : public CEngineInternalPrimitiveOcclusionBase {   // vtable 0x012A41D4, 0x70 bytes
+ public:
+     virtual ~CEngineInternalPrimitiveMeshBase();
++    virtual void CollectStats(std::map<unsigned long,unsigned long,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,unsigned long> > >&, EEnginePrimitiveStatIndex, unsigned long) const;
++    virtual CEngineFadeDistance GetFadeDistance() const;
++    virtual bool GetBoundingSphereRadiusWorldSpace(float&);
++    virtual void SetMeshEffect(const CIVCountedPointer<CEngineMeshEffect>&);
++    virtual bool GetMeshEffect(CIVCountedPointer<CEngineMeshEffect>&) const;
++    virtual const CEngineRenderInfoMeshBase* PeekRenderInfoMeshBase() const = 0;
++    virtual bool GetTransformFrameStart(CMatrix3x4&) const;
++    virtual bool GetTransformFrameEnd(CMatrix3x4&) const;
++    virtual CEngineInternalPrimitiveMorphInfo* GetMorphInfo();
++
+     C3DMeshInfo* MeshInfo;                               // +0x50
+     C3DMeshInfo* ShadowMeshInfo;                         // +0x54
+     float Scale;                                         // +0x58

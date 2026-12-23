@@ -1,0 +1,84 @@
+--- a/rebuild/src/compiled/00/b4/CEngineLightingManager_CEngineLightingManager_00b47b50.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineLightingManager_CEngineLightingManager_00b47b50.cpp
+@@ -17,6 +17,22 @@
+ //   trivially destroyed elements free their storage in reverse member order; then the second base's out-of-line
+ //   destructor, and the first base chain's compiler-generated destructors collapse to the CBaseClassNonCopyable tail jump.
+ extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14 (allocator::deallocate)
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
+ namespace std {
+ template <class _Tp> class allocator {
+ public:
+@@ -152,14 +168,42 @@
+ 
+ class CEngineScene;
+ class CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable { };
+-class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {   // Ego_r.pdb, 0xC bytes
++class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType) = 0;
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const = 0;
++    virtual void FrameStart();
++    virtual void FrameEnd();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) = 0;
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++    virtual void RenderNonsortedPrimitives();
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
++private:
++   // Ego_r.pdb, 0xC bytes
+ public:
+     CArray<CEngineScene*>* SceneList;                   // +0x04
+     bool                   Enable;                      // +0x08
+ };
+ class CEngineComponent {                                // engine/CEngineComponent.h offsets, 0xC bytes
+ public:
+-    virtual ~CEngineComponent();                        // 0x00B59730
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void**        GlobalPointerAddress;                 // +0x04
+     bool          RenderEnabled;                        // +0x08
+     unsigned char KeepAlive;                            // +0x09
+@@ -208,6 +252,13 @@
+     class CLocalLightElementLink;
+     CEngineLightingManager();
+     virtual ~CEngineLightingManager();
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual unsigned long PeekSceneFilterFlags() const;
++
+     C3DVector                          SunVector;                       // +0x18
+     C3DVector                          MoonVector;                      // +0x24
+     C3DVector                          DiffuseVector;                   // +0x30

@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_scalardeletingdestructor_00bdf9b0.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_scalardeletingdestructor_00bdf9b0.cpp
+@@ -19,13 +19,20 @@
+ public:
+     CMovableResource();
+     virtual ~CMovableResource();
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++
+ };
+ class CLocalDetailCacheMap {
+ public:
+ class CObjectTypeCollection : public CMovableResource {
+ public:
+     CObjectTypeCollection() { }                                          // model device: emits the vtable (and ??_G) in this file
+-    virtual ~CObjectTypeCollection();                                    // 0x00BDDDA0
++    virtual ~CObjectTypeCollection();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++
+     static void __fastcall operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+ };
+ };

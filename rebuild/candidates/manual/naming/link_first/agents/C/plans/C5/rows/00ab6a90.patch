@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/ab/CJoystickDX_CJoystickDX_00ab6a90.cpp
++++ b/rebuild/src/compiled/00/ab/CJoystickDX_CJoystickDX_00ab6a90.cpp
+@@ -8,6 +8,9 @@
+ // Shape: `if (DJoystick) { DJoystick->Unacquire(); DJoystick->Release(); DJoystick = 0; }`; VC7.1 loads DJoystick before the vptr store.
+ // Callees: IDirectInputDevice8W::Unacquire (slot 8) / Release (slot 2), ??1CJoystick@@UAE@XZ 0x009E4420.
+ // Header: engine/CJoystickDX.h (FABLE_RETAIL_CJOYSTICKDX, new), engine/CJoystick.h (FABLE_RETAIL_CJOYSTICK, new).
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
++#define FABLE_RETAIL_VT_CJOYSTICKDX
++#endif
+ #define FABLE_RETAIL_CJOYSTICKDX
+ #include "engine/CJoystickDX.h"
+ 

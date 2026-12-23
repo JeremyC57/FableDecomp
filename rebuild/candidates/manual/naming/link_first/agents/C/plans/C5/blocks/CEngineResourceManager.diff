@@ -1,0 +1,50 @@
+--- a/rebuild/include/engine/CEngineResourceManager.h
++++ b/rebuild/include/engine/CEngineResourceManager.h
+@@ -1,2 +1,11 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
++#ifndef FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#endif
++#ifndef FABLE_RETAIL_CENGINERESOURCEMANAGER
++#define FABLE_RETAIL_CENGINERESOURCEMANAGER
++#endif
++#endif
+ #ifdef FABLE_RETAIL_CENGINERESOURCEMANAGER_EXTERNALTEXTURES
+ class CXboxBufferMemoryPool;
+@@ -66,5 +75,19 @@
+ class CEngineInit;
+ class CEngineMemoryInit;
++#ifdef FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
++#endif
+ class CEngineResourceManager : public CEngineComponent, public CAsyncLoadingProcessCallback {
++#ifdef FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
++public:
++    virtual void FrameEnd(const CEngineComponentParams&);                                                                    // slot 2
++    virtual void Render(const CEngineComponentRenderParams&);                                                                // slot 4
++    virtual void WorldFrameUpdate(bool);                                                                                     // slot 7
++private:
++    virtual void OnReleaseDefaultPoolResources();                                                                            // slot 11
++    virtual bool OnRestoreDefaultPoolResources();                                                                            // slot 12
++private:
++#endif
+ public:
+ #ifdef FABLE_RETAIL_ENGINE_LOADSCENE_PASS30
+@@ -117,5 +140,7 @@
+     // NF56 opt-in (row 0x00B3B870): the non-virtual ?FrameEnd@CEngineResourceManager@@QAEXXZ (Ego_r.pdb 0x009D9ED0 / FableWin.pdb 0x02DD3B60;
+     // the virtual CEngineComponent override is the other overload). Declaration only: no layout change.
++#ifndef FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
+     void FrameEnd();                                                     // 0x00B3B870
++#endif
+ #endif
+     virtual unsigned long PeekSceneFilterFlags() const;
+@@ -250,5 +275,7 @@
+     // ?OnRestoreDefaultPoolResources@CEngineResourceManager@@EAE_NXZ (private override of CEngineComponent::OnRestoreDefaultPoolResources),
+     // `add ecx,3190h ; jmp 0x00F36D30` = the scratch manager's EndShutdown. Declaration only.
++#ifndef FABLE_RETAIL_VT_CENGINERESOURCEMANAGER
+     virtual bool OnRestoreDefaultPoolResources();                        // 0x00B3AFF0
++#endif
+ #endif
+     void BuildAlphaStippleTexture(long,CArray<unsigned char>&);

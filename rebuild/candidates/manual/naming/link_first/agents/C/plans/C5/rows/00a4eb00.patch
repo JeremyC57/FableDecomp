@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/a4/C3DAnimationStats_C3DAnimationStats_00a4eb00.cpp
++++ b/rebuild/src/compiled/00/a4/C3DAnimationStats_C3DAnimationStats_00a4eb00.cpp
+@@ -18,6 +18,10 @@
+ // Leaf: ??0C3DAnimationStats
+ extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+ 
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CMatrix3x4;
++class CQuaternion;
+ class CCharString { public: void* m_pStringData; };
+ 
+ class C3DVector { public:
+@@ -67,7 +71,13 @@
+     unsigned short       _pad1e;                        // +0x1e
+     CTimingEventMultimap TimingEvents;                  // +0x20
+     C3DAnimationStats();
+-    virtual void v00();
++    virtual ~C3DAnimationStats();
++    virtual C3DVector GetMovementOffsetAtTime(float) const = 0;
++    virtual C3DVector GetMovementAtTime(float) const = 0;
++    virtual bool HasRotation() const = 0;
++    virtual CQuaternion GetRotationAtTime(float) const = 0;
++    virtual void GetDeltaMovement(CMatrix3x4&, float, float) const = 0;
++
+ };
+ #pragma pack(pop)
+ 

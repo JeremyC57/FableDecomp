@@ -1,0 +1,55 @@
+--- a/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_CAnimationData_00a26860.cpp
++++ b/rebuild/src/compiled/00/a2/C3DAnimationInfoCAnimationData_CAnimationData_00a26860.cpp
+@@ -17,8 +17,6 @@
+ 
+ #include "engine/CCountedPointer.h"
+ 
+-
+-
+ struct SRbTreeNode {                         // STLport _Rb_tree_node_base (+ value)
+     unsigned char colour;
+     SRbTreeNode*  parent;
+@@ -53,23 +51,37 @@
+ class CBankFileAsyncData;
+ class C3DAnimationInfo;
+ 
+-class CResource {                   // the base class: vptr + 0x18 bytes, out-of-line destructor
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CIVCountedPointeeBase.h"
++class CResource : public CIVCountedPointeeBase {                   // the base class: vptr + 0x18 bytes, out-of-line destructor
+ public:
+-    virtual void v00();
+-    virtual ~CResource();                   // 0x009FC550
+-    unsigned char _body[0x18];
++    virtual ~CResource();
++    virtual bool UnloadResource();
++    virtual unsigned long GetUnloadableMemory() const;
++    virtual bool IsResourceLoaded() const;
++    virtual void OnResourceLoaded();
++    virtual bool CanAbortResourceLoad(long) const;
++    virtual void OnResourceLoadAborted();
++    virtual unsigned long GetDebugMemoryInUse() const;
++    virtual void ResetDebugMemoryInUse();
++    
++    unsigned char _body[0x14];
+ };
+ 
+ class C3DAnimationInfo {
+ public:
+     class CAnimationData : public CResource {   // vtable 0x0129CE50
+     public:
+-        virtual void v00();
++    virtual ~CAnimationData();
++    virtual bool UnloadResource();
++    virtual bool IsResourceLoaded() const;
++    virtual void OnResourceLoaded();
++
+         CAnimationMap                       Animations;        // +0x1c
+         CCountedPointer<C3DAnimation2>      SharedAnimation;   // +0x28
+         CCountedPointer<CBankFileAsyncData> FileData;          // +0x30
+         C3DAnimationInfo*                   AnimInfo;          // +0x38
+-        ~CAnimationData();
++        
+     };
+ };
+ 

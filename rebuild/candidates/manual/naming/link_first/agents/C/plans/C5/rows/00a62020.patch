@@ -1,0 +1,78 @@
+--- a/rebuild/src/compiled/00/a6/CShaderDataBank_CShaderDataBank_00a62020.cpp
++++ b/rebuild/src/compiled/00/a6/CShaderDataBank_CShaderDataBank_00a62020.cpp
+@@ -7,8 +7,40 @@
+ // Shape: the derived vtable store precedes the zero stores because the zeroed block is a member
+ // object (a retail vector, first/last/end) with an inline constructor; the polymorphic member
+ // is constructed after it in declaration order.
+-class CBankFile { public:
+-    virtual void v00();
++#include "engine/CBaseClassNonCopyable.h"
++// Types that the virtual functions below name (declarations only)
++class CBankFileDataTypeCount;
++class CBankStateBlock;
++class CCharString;
++class CDataOutputStream;
++class CDateAndTime;
++class CWideString;
++template<class> class CArray;
++template<class> class CCountedPointer;
++class CBankFile : public CBaseClassNonCopyable { public:
++    virtual ~CBankFile();
++    virtual bool OpenReadOnly(const CCharString&, unsigned long);
++    virtual void OpenReadWrite(const CCharString&, unsigned long, unsigned long);
++    virtual bool OpenFileReadOnly(const CWideString&, unsigned long);
++    virtual void OpenFileReadWrite(const CWideString&, unsigned long, unsigned long);
++    virtual void Close();
++    virtual void AddEntryMultipleFiles(const CCharString&, unsigned long, const CArray<CCharString>&, const CCountedPointer<CBankStateBlock>);
++    virtual void Update();
++protected:
++    virtual unsigned long GetDataFormatVersion() = 0;
++    virtual unsigned long AdjustUpdateEntries();
++    virtual void NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&);
++    virtual void NotifyBankOpened();
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryUpdated(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void NotifyPostEntriesLoaded();
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++    virtual bool IsDiskFile(unsigned long, unsigned long);
++    virtual CDateAndTime GetLastModifiedTime(const CCharString&);
++    virtual CCharString GetEnumerationType(unsigned long) const;
++public:
++
+     unsigned char _body[0x10c];                 // +0x004..+0x10f
+     CBankFile();                                // 0x009CD480
+ };
+@@ -21,15 +53,29 @@
+     CRetailVector() : first(0), last(0), end(0) { }
+ };
+ 
+-struct CShaderBankStateBlock {                  // vtable 0x0129D630
+-    virtual void v00();
++#include "engine/CBankStateBlock.h"
++struct CShaderBankStateBlock : public CBankStateBlock {                  // vtable 0x0129D630
++    virtual void GetDefault(CBankStateBlock&);
++    virtual unsigned long CreateCRC();
++protected:
++    virtual void Set(const CBankStateBlock*);
++public:
++
+     CShaderBankStateBlock() { }
+ };
+ 
+ class CShaderDataBank : public CBankFile { public:            // vtable 0x0129D644
+     CRetailVector<void*>  m_shaders;            // +0x110
+     CShaderBankStateBlock m_stateBlock;         // +0x11c
+-    virtual void v00();
++    virtual ~CShaderDataBank();
++    virtual void Close();
++protected:
++    virtual unsigned long GetDataFormatVersion();
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++public:
++
+     CShaderDataBank();
+ };
+ 

@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a390.cpp
++++ b/rebuild/src/compiled/00/99/CBaseObject_CBaseObject_0099a390.cpp
+@@ -12,7 +12,10 @@
+ class CBaseObject {                                    // vtable 0x0129A7D8
+ protected:
+     CBaseObject(const CBaseObject& other);             // 0x0099A390
+-    virtual ~CBaseObject();                            // 0x0099A430
++    virtual ~CBaseObject();
++public:
++    virtual void Validate() const;
++protected:
+ public:
+     CBaseObjectPointer* IntelligentPointer;            // +0x04
+ };

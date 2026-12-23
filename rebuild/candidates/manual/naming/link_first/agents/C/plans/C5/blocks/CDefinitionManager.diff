@@ -1,0 +1,46 @@
+--- a/rebuild/include/engine/CDefinitionManager.h
++++ b/rebuild/include/engine/CDefinitionManager.h
+@@ -1,2 +1,43 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CDEFINITIONMANAGER
++#ifndef FABLE_ENGINE_CDEFINITIONMANAGER_H
++#define FABLE_ENGINE_CDEFINITIONMANAGER_H
++#include "rebuild_abi.h"
++class CWideStringData;
++class CCharStringData;
++class CCPPointerInfo;
++class CSymbolMap;
++#ifndef FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCELIST
++#endif
++#include "engine/CResourceList.h"
++class CDefinitionManager : public CResourceList {
++public:
++    virtual ~CDefinitionManager();                                                                                           // slot 0 0x009B9270
++    virtual void InitAndCompile() = 0;                                                                                       // slot 2 0x00BFEA08
++public:   // members: flat class of this header
++    void*                               PDefTypeDebugInfoMap; // +0x3c map<CCharString,CDefinitionManager::CDefTypeDebugInfo,std::less<CCharString>,std::allocator<std::pair<CCharString_const_,CDefinitionManager::CDefTypeDebugInfo>_>_> *
++    unsigned char                       SymbolPathList[0xc]; // +0x40 vector<CWideString,std::allocator<CWideString>_> (retail 12-byte STLport vector)
++    unsigned char                       CompilePathList[0xc]; // +0x4c vector<CWideString,std::allocator<CWideString>_>
++    CSymbolMap*                         PSymbolMap_Data;     // +0x58 CCountedPointer<CSymbolMap>::Data
++    CCPPointerInfo*                     PSymbolMap_Info;     // +0x5c CCountedPointer<CSymbolMap>::Info
++    CSymbolMap*                         PDefinitionSymbolMap_Data; // +0x60 CCountedPointer<CSymbolMap>::Data
++    CCPPointerInfo*                     PDefinitionSymbolMap_Info; // +0x64 CCountedPointer<CSymbolMap>::Info
++    unsigned char                       NameCRCToIndexMap[0x10]; // +0x68 CVectorMap<unsigned_long,long,CKeyPairCompareLess<unsigned_long,long>_>
++    unsigned char                       DefClassInfo[0x10];  // +0x78 CVectorMap<unsigned_long,CDefinitionManager::CDefClassInfo,CKeyPairCompareLess<unsigned_long,CDefinitionManager::CDefClassInfo>_>
++    unsigned char                       CompressedDefData[0xc]; // +0x88 CArray<unsigned_char>
++    unsigned char                       CompressedOffsets[0x10]; // +0x94 CVectorMap<unsigned_long,unsigned_long,CKeyPairCompareLess<unsigned_long,unsigned_long>_>
++    unsigned char                       InstantiatedDefs[0xc]; // +0xa4 CArray<CDefinitionManager::CInstantiatedDefInfo_*>
++    void* ErrorCallback;       // +0xb0
++    CCharStringData*                    CurrentFilename_PStringData; // +0xb4 CCharString::PStringData
++    CWideStringData*                    CompiledFileName_PStringData; // +0xb8 CWideString::PStringData
++    unsigned long                       DependencyCheckCRC;  // +0xbc
++    bool                                UseSafeBinaryFormat; // +0xc0
++    unsigned char                       _pad_0xc1[0x1];      // +0xc1
++    unsigned char                       _pad_0xc2[0x2];      // +0xc2
++    unsigned char                       RecompiledDefs[0xc]; // +0xc4 map<unsigned_long,CDefPointer<CDefClassBase>,std::less<unsigned_long>,std::allocator<std::pair<unsigned_long_const_,CDefPointer<CDefClassBase>_>_>_> (retail 12-byte STLport map)
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CDEFINITIONMANAGER_H
+ #define FABLE_ENGINE_CDEFINITIONMANAGER_H

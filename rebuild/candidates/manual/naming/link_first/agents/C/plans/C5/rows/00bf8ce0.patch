@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_scalardeletingdestructor_00bf8ce0.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_scalardeletingdestructor_00bf8ce0.cpp
+@@ -22,12 +22,26 @@
+ public:
+     CMovableResource();
+     virtual ~CMovableResource() { }
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++
+ };
+-class CEngineLandscapeFreeableResource : public CMovableResource { };      // RTTI base (members not touched here)
++class CEngineLandscapeFreeableResource : public CMovableResource {
++public:
++    virtual bool FreeableResourceFreeBlock() = 0;
++private:
++ };      // RTTI base (members not touched here)
+ class CLandscapeBackgroundTreeNode : public CEngineLandscapeFreeableResource {
+ public:
+     CLandscapeBackgroundTreeNode() { }                                          // model device: emits the vtable (and ??_G) in this file
+-    virtual ~CLandscapeBackgroundTreeNode();                                    // 0x00BF73A0
++    virtual ~CLandscapeBackgroundTreeNode();
++private:
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++    virtual bool FreeableResourceFreeBlock();
++public:
++
+     static void __fastcall operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+ };
+ inline void* operator new(unsigned int, void* where) { return where; }

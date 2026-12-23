@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/a4/CASuspendableProcess_CASuspendableProcess_00a445d0.cpp
++++ b/rebuild/src/compiled/00/a4/CASuspendableProcess_CASuspendableProcess_00a445d0.cpp
+@@ -14,7 +14,14 @@
+     CBaseClassNonCopyable();                                // 0x0099A2F0
+ };
+ 
+-class CASuspendableProcess : public CBaseClassNonCopyable { public:       // vtable 0x0129D428; sizeof 0x10
++class CASuspendableProcess : public CBaseClassNonCopyable {
++public:
++    virtual void RunSuspendableProcess() = 0;
++    virtual bool SuspendSuspendableProcess() = 0;
++    virtual void Restart() = 0;
++    virtual void SuspendableProcess();
++private:
++ public:       // vtable 0x0129D428; sizeof 0x10
+     unsigned char Running;                  // +0x04 (bool)
+     unsigned char StopRunning;              // +0x05 (bool)
+     unsigned char TerminateUsingExceptions; // +0x06 (bool)

@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CreateNewMemoryBlock_00a5c890.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CreateNewMemoryBlock_00a5c890.cpp
+@@ -31,6 +31,8 @@
+     long m_references;                             // +0x04
+     CIVCountedPointeeBase() : m_references(1) {}
+     virtual ~CIVCountedPointeeBase() {}
++    virtual void Delete() const;
++
+ };
+ 
+ struct CMemoryBlock : CIVCountedPointeeBase {      // CSimpleMemoryPool::CMemoryBlock, vtable 0x0129D568, 0x18 bytes
+@@ -52,7 +54,8 @@
+         NextBlock = 0;
+         OwnsData = false;
+     }
+-    virtual ~CMemoryBlock() { if (OwnsData) FreeAligned(BlockData); }   // 0x00A5C9B0 (deleting)
++    virtual ~CMemoryBlock() { if (OwnsData) FreeAligned(BlockData); }
++
+ };
+ 
+ class CSimpleMemoryPool { public:

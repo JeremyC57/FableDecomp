@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/a0/CRenderManagerCore_scalardeletingdestructor_00a0b590.cpp
++++ b/rebuild/src/compiled/00/a0/CRenderManagerCore_scalardeletingdestructor_00a0b590.cpp
+@@ -29,12 +29,14 @@
+ public:
+     bool IsValid() const;   // 0x0099A330 (Ego_r.pdb ?IsValid@CInitBaseClass@@QBE_NXZ)
+ private: public:                              // vptr + one word
+-    virtual void v00();
+-    virtual ~CInitBaseClass();                               // 0x0099A410
++    virtual ~CInitBaseClass();
++    virtual void Validate() const;
++    
+     void* m_pInitData;                               // +0x04
+ };
+ 
+ struct CSystemFont : CInitBaseClass {
++
+     void Uninitialise();                             // 0x00A6C120 ?Uninitialise@CSystemFont@@QAEXXZ (Ego_r + FableWin; NF132 q4019)
+ };
+ 

@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/b3/CEngineSceneEnumeratorResetVisibilityRatio_CEngineSceneEnumeratorResetVisibilityRatio_00b36c00.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineSceneEnumeratorResetVisibilityRatio_CEngineSceneEnumeratorResetVisibilityRatio_00b36c00.cpp
+@@ -7,21 +7,21 @@
+ // One-argument constructor: base CBaseClassNonCopyable() @ 0x0099A2F0, the argument kept at +0x4 and
+ // this class's vtable (0x012A12F4, named through rtti-vtables.tsv). The argument type is not
+ // recoverable from the body; `void*` models it. One of 15 bodies of this shape.
+-struct CBaseClassNonCopyable {
+-    virtual void v00();
+-protected:
+-    CBaseClassNonCopyable();                           // 0x0099A2F0 ??0CBaseClassNonCopyable@@IAE@XZ (protected)
+-public:
+-};
++// Types that the virtual functions below name (declarations only)
++class CEngineInternalPrimitiveBase;
++/* CBaseClassNonCopyable: from the shared header */
+ 
+-struct CEngineSceneEnumeratorResetVisibilityRatio : CBaseClassNonCopyable {
++#define FABLE_RETAIL_VT_CENGINESCENEENUMERATOR
++#include "engine/CEngineSceneEnumerator.h"
++struct CEngineSceneEnumeratorResetVisibilityRatio : public CEngineSceneEnumerator {
+     void* m_argument;                      // +0x4
+-    virtual void v00();
++    virtual void ProcessPrimitive(CEngineInternalPrimitiveBase&);
++
+     CEngineSceneEnumeratorResetVisibilityRatio(void* argument);
+ };
+ 
+ CEngineSceneEnumeratorResetVisibilityRatio::CEngineSceneEnumeratorResetVisibilityRatio(void* argument)
+-    : CBaseClassNonCopyable()
++    : CEngineSceneEnumerator()
+     , m_argument(argument)
+ {
+ }
+\ No newline at end of file

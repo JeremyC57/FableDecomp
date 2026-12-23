@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/ab/CKeyboardDX_CKeyboardDX_00ab64e0.cpp
++++ b/rebuild/src/compiled/00/ab/CKeyboardDX_CKeyboardDX_00ab64e0.cpp
+@@ -13,6 +13,9 @@
+ // Shape: the key-state clear is an inlined memset (`rep stosd`, 0x40 dwords); HRESULTs are compared with DI_OK (`test ; jne`);
+ //   the zero and 0x10 key-table entries reuse the DIPROPDWORD constants VC7.1 keeps in ebp/ebx.
+ #include <string.h>
++// Types that the virtual functions below name (declarations only)
++class CWideString;
++enum EInputKey;
+ struct DIPROPHEADER_Retail {
+     unsigned long dwSize;
+     unsigned long dwHeaderSize;
+@@ -54,13 +57,23 @@
+ class CKeyboard { public:                                 // retail layout 0x3414 bytes (vtable 0x0129DBA8)
+     CKeyboard(CInputManager& manager, bool exclusive);   // 0x00A66930
+     virtual ~CKeyboard();
++    virtual bool Update() = 0;
++    virtual bool SetExclusiveMode(bool) = 0;
++    virtual void SetHasInputFocus(bool);
++    virtual bool GetKeyName(EInputKey, CWideString&) const;
++
+     unsigned char _body[0x3414 - 4];
+ };
+ class CKeyboardDX : public CKeyboard {
+ public:
+     CKeyboardDX(CInputManagerDX& manager, bool exclusive);
+     virtual ~CKeyboardDX();
+-    bool SetExclusiveMode(bool exclusive);         // 0x00AB6450
++    virtual bool Update();
++    virtual bool SetExclusiveMode(bool);
++    virtual void SetHasInputFocus(bool);
++    virtual bool GetKeyName(EInputKey, CWideString&) const;
++    virtual bool IsKeyPressed(EInputKey);
++    
+     CInputManagerDX*            InputManagerDX;    // +0x3414
+     IDirectInputDevice8_Retail* DKeyboard;         // +0x3418
+     unsigned char               KeyStates[0x100];  // +0x341c

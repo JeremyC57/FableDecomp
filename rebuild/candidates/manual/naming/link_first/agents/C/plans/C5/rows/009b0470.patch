@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b0470.cpp
++++ b/rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b0470.cpp
+@@ -90,15 +90,23 @@
+ };
+ struct SCountBlock;
+ #include "engine/CCountedPointer.h"
+-class CResourceList { public:                                 // the manager's base (0x40 bytes with the vptr)
+-    virtual void v00();
++#include "engine/CFailedAllocationHandler.h"
++class CResourceList : public CFailedAllocationHandler { public:                                 // the manager's base (0x40 bytes with the vptr)
++    virtual ~CResourceList();
++    virtual bool HandleFailedAllocation(unsigned long);
++
+     unsigned char _body[0x34 - 4];
+     long m_resourceCount;                              // +0x34 (name unverified)
+     unsigned char _pad38[0x40 - 0x38];
+     CResourceList();                                   // 0x009FC570
+ };
+ struct CDefClassInfo; struct CInstantiatedDefInfo;
+-class CDefinitionManager : public CResourceList {      // vtable 0x0129B28C
++class CDefinitionManager : public CResourceList {
++public:
++    virtual ~CDefinitionManager();
++    virtual void InitAndCompile() = 0;
++private:
++      // vtable 0x0129B28C
+ public:
+     CRetailVector<CWideString>                 SymbolPathList;        // +0x40
+     CRetailVector<CWideString>                 CompilePathList;       // +0x4c

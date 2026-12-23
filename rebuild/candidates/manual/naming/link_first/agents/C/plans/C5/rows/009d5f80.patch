@@ -1,0 +1,68 @@
+--- a/rebuild/src/compiled/00/9d/CBankFileAsync_CBankFileAsync_009d5f80.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFileAsync_CBankFileAsync_009d5f80.cpp
+@@ -13,6 +13,15 @@
+ // MemoryFailureHandler +0x120, AsyncDataInstances +0x128, ReadsToRestart +0x134, LastRestartingData +0x140, DisposalList
+ // +0x144, NonCached +0x148, DisableAsync +0x149 (the landed OpenFileReadWrite 0x009D5200 sets it), CriticalSection +0x14c.
+ extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
++// Types that the virtual functions below name (declarations only)
++class CBankFileDataTypeCount;
++class CBankStateBlock;
++class CCharString;
++class CDataOutputStream;
++class CDateAndTime;
++class CWideString;
++template<class> class CArray;
++template<class> class CCountedPointer;
+ struct RTL_CRITICAL_SECTION_ { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
+ extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(RTL_CRITICAL_SECTION_* section);   // import 0x0143FEE4
+ 
+@@ -59,9 +68,32 @@
+     }
+ };
+ 
+-class CBankFile {
++#include "engine/CBaseClassNonCopyable.h"
++class CBankFile : public CBaseClassNonCopyable {
+ public:
+-    virtual void v00();
++    virtual ~CBankFile();
++    virtual bool OpenReadOnly(const CCharString&, unsigned long);
++    virtual void OpenReadWrite(const CCharString&, unsigned long, unsigned long);
++    virtual bool OpenFileReadOnly(const CWideString&, unsigned long);
++    virtual void OpenFileReadWrite(const CWideString&, unsigned long, unsigned long);
++    virtual void Close();
++    virtual void AddEntryMultipleFiles(const CCharString&, unsigned long, const CArray<CCharString>&, const CCountedPointer<CBankStateBlock>);
++    virtual void Update();
++protected:
++    virtual unsigned long GetDataFormatVersion() = 0;
++    virtual unsigned long AdjustUpdateEntries();
++    virtual void NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&);
++    virtual void NotifyBankOpened();
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryUpdated(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void NotifyPostEntriesLoaded();
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++    virtual bool IsDiskFile(unsigned long, unsigned long);
++    virtual CDateAndTime GetLastModifiedTime(const CCharString&);
++    virtual CCharString GetEnumerationType(unsigned long) const;
++public:
++
+     unsigned char _body[0x10c];                    // retail CBankFile ends at +0x110
+     CBankFile();                                   // 0x009CD480
+ };
+@@ -82,7 +114,13 @@
+     bool NonCached;                                // +0x148
+     bool DisableAsync;                             // +0x149
+     RTL_CRITICAL_SECTION_ CriticalSection;         // +0x14c
+-    virtual void v00();
++    virtual ~CBankFileAsync();
++    virtual bool OpenReadOnly(const CCharString&, unsigned long);
++    virtual void OpenReadWrite(const CCharString&, unsigned long, unsigned long);
++    virtual bool OpenFileReadOnly(const CWideString&, unsigned long);
++    virtual void OpenFileReadWrite(const CWideString&, unsigned long, unsigned long);
++    virtual void Close();
++
+     CBankFileAsync();
+ };
+ 

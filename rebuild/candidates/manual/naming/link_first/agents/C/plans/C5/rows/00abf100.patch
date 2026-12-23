@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/ab/C3DMeshMaterial_LoadBinary_00abf100.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshMaterial_LoadBinary_00abf100.cpp
+@@ -55,19 +55,21 @@
+     FABLE_FORCEINLINE unsigned short ReadUShort() { unsigned short value; ReadInline(&value, sizeof(value)); return value; }
+ };
+ 
+-
+ class CBankFile { public:
+     unsigned long FindIndexByFilename(const CCharString& name, long flags);   // 0x009CCDF0
+ };
+ 
+ class CIVCountedPointeeBase { public:
+     virtual ~CIVCountedPointeeBase() {}
++    virtual void Delete() const;
++
+     unsigned long IVRefCount;
+     CIVCountedPointeeBase() : IVRefCount(1) {}
+ };
+ 
+ class C3DMeshMaterial { public:
+-    class CFilenames : public CIVCountedPointeeBase { public:
++    class CFilenames : public CIVCountedPointeeBase {
++ public:
+         CCharString DiffuseMapName;
+         CCharString BumpMapName;
+         CCharString ReflectionMapName;

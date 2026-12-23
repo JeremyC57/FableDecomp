@@ -1,0 +1,90 @@
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp
+@@ -2,6 +2,7 @@
+ // Leaf: ??1CEngineScreenEffectDisplacementRenderer
+ // Owner evidence: vtable 0x012A3A94 slot0 is the deleting destructor 0x00B89050; slots 11 and 13 name this class's resource callbacks.
+ // Actual donor headers are included under *_PDB aliases. The retail view below uses the header's real member names and the PDB's 0x1ac extent; it expands the opaque 0x24 CRenderTarget as CBase plus two standalone CSurface members. CSurface is its own polymorphic COM-surface wrapper (vtable 0x0122F84C), not a CBase subclass: its genuine destructor calls Uninitialise, which releases PD3DSurface and clears the surface state. Genuine virtual destructors on the owner, component, CRenderTarget base, surfaces, and shader hierarchy let VC7.1 emit native destructor-phase vptr stores; shader-data deletion uses their RTTI-verified slot-0 destructors.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+ 
+@@ -26,12 +27,37 @@
+ 
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
++class CEngineVideoOptionsDef;
+ class CShaderBase { public:
+-    virtual ~CShaderBase(); // native shared shader-base vtable is 0x0129A030
++protected:
++    virtual ~CShaderBase();
++    virtual CCharString GetDebugName() const;
++private:
++    virtual unsigned long CountReferences() = 0;
++public:
++
+ };
+ 
+ class CEngineComponent { public:
+     virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void** GlobalPointerAddress;
+     bool RenderEnabled;
+     unsigned char KeepAlive;
+@@ -71,11 +97,19 @@
+ class CVertexShader : public CShaderBase { public:
+     CVertexShaderData* Data;
+     virtual ~CVertexShader();
++private:
++    virtual unsigned long CountReferences();
++public:
++
+ };
+ 
+ class CPixelShader : public CShaderBase { public:
+     CPixelShaderData* Data;
+     virtual ~CPixelShader();
++private:
++    virtual unsigned long CountReferences();
++public:
++
+ };
+ 
+ struct CRenderStateCaptureBlockRetail {
+@@ -97,7 +131,6 @@
+ #include "engine/CGPUScratchBufferTextureManager.h"
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
+ 
+-
+ extern CRenderStateManagerCaptureView* g_pRenderStateManager_013cb508; // 0x013CB508
+ extern void FABLE_FASTCALL RestoreCaptureBlockAtGlobal(CRenderStateManagerCaptureView* manager); // 0x00A05840
+ 
+@@ -134,6 +167,12 @@
+ 
+     CEngineScreenEffectDisplacementRenderer(const CEngineInit& init); // PDB 0x02DB90D0
+     virtual ~CEngineScreenEffectDisplacementRenderer();
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool SetEffectQuality(const CEngineVideoOptionsDef&);
++
+ };
+ 
+ #ifdef _MSC_VER

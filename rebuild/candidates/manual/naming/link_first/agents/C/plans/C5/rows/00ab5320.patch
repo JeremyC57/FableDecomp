@@ -1,0 +1,64 @@
+--- a/rebuild/src/compiled/00/ab/CMouseDX_CMouseDX_00ab5320.cpp
++++ b/rebuild/src/compiled/00/ab/CMouseDX_CMouseDX_00ab5320.cpp
+@@ -16,6 +16,9 @@
+ //   member's ~CCountedPointer (engine/CCountedPointer.h; no shared zero register here: `cmp [eax],0` and immediate stores).
+ #include "engine/CBaseClassNonCopyable.h"
+ #include "engine/CCountedPointer.h"
++// Types that the virtual functions below name (declarations only)
++class C2DVector;
++class CSurface;
+ struct IDirectInputDevice8W {
+     virtual void __stdcall QueryInterface();
+     virtual void __stdcall AddRef();
+@@ -38,7 +41,25 @@
+ class CSurface;
+ class CMouse : public CBaseClassNonCopyable {
+ public:
+-    virtual ~CMouse();                                       // 0x00A66F80 ??1CMouse@@UAE@XZ
++    virtual ~CMouse();
++    virtual void GetPos(C2DVector*) const = 0;
++    virtual const C2DVector& PeekPos() const = 0;
++    virtual C2DVector PeekScreenPos() const = 0;
++    virtual void SetPos(const C2DVector*) = 0;
++    virtual void Update() = 0;
++    virtual bool SetExclusiveMode(bool) = 0;
++    virtual void SetInputOn(bool) = 0;
++    virtual void SetRecentringOn(bool) = 0;
++    virtual bool IsRecentringOn() const = 0;
++    virtual void SetDrawCursor(bool) = 0;
++    virtual bool IsDrawingCursor() const = 0;
++    virtual void SetMouseFiltering(bool) = 0;
++    virtual void SetMouseCursor(const CSurface&) = 0;
++    virtual void SetHasInputFocus(bool);
++    virtual bool IsLMBDown() const = 0;
++    virtual bool IsMMBDown() const = 0;
++    virtual bool IsRMBDown() const = 0;
++
+     CInputEvent    EventStore[256];                          // +0x0004
+     long           NoStoredEvents;                           // +0x3404
+     long           NoEventScansRunning;                      // +0x3408
+@@ -48,6 +69,24 @@
+ class CMouseDX : public CMouse {
+ public:
+     virtual ~CMouseDX();
++    virtual void GetPos(C2DVector*) const;
++    virtual const C2DVector& PeekPos() const;
++    virtual C2DVector PeekScreenPos() const;
++    virtual void SetPos(const C2DVector*);
++    virtual void Update();
++    virtual bool SetExclusiveMode(bool);
++    virtual void SetInputOn(bool);
++    virtual void SetRecentringOn(bool);
++    virtual bool IsRecentringOn() const;
++    virtual void SetDrawCursor(bool);
++    virtual bool IsDrawingCursor() const;
++    virtual void SetMouseFiltering(bool);
++    virtual void SetMouseCursor(const CSurface&);
++    virtual void SetHasInputFocus(bool);
++    virtual bool IsLMBDown() const;
++    virtual bool IsMMBDown() const;
++    virtual bool IsRMBDown() const;
++
+     C2DVector                 Pos;                           // +0x3414
+     IDirectInputDevice8W*     DMouse;                        // +0x341c
+     CInputManagerDX*          InputManagerDX;                // +0x3420

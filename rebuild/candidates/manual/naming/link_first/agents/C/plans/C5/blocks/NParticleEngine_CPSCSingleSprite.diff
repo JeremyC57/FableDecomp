@@ -1,0 +1,53 @@
+--- a/rebuild/include/engine/CPSCSingleSprite.h
++++ b/rebuild/include/engine/CPSCSingleSprite.h
+@@ -1,2 +1,50 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CPSCSINGLESPRITE
++#ifndef FABLE_ENGINE_CPSCSINGLESPRITE_H
++#define FABLE_ENGINE_CPSCSINGLESPRITE_H
++#include "rebuild_abi.h"
++class C3DBoundingSphere;
++class CCharString;
++class CDataInputStream;
++class CDataOutputStream;
++class CEnginePrimitiveHandle;
++class CEnginePrimitivePrepareInfo;
++class CIEngine;
++class CPersistContext;
++namespace NParticleEngine { template<class, class> class CParticleUpdateParameters; }
++namespace NParticleEngine { class CEmitterDatabaseSerialiseInfo; }
++namespace NParticleEngine { class CPSCBase; }
++namespace NParticleEngine { class CParticleSystem; }
++namespace NParticleEngine { class CParticleSystemCost; }
++namespace NParticleEngine { enum EPSCSubType; }
++namespace NParticleEngine { enum EPSCType; }
++#include "engine/CPSCSplineBase.h"
++namespace NParticleEngine {
++class CPSCSingleSprite : public CPSCSplineBase {
++public:
++    virtual NParticleEngine::CPSCBase* DatabaseClone() const;                                                                // slot 2 0x00B0A190
++    virtual CCharString GetClassTypeName() const;                                                                            // slot 3 0x00B0A0D0
++    virtual NParticleEngine::EPSCType GetComponentType() const;                                                              // slot 4 0x00B0A0F0
++    virtual NParticleEngine::EPSCSubType GetComponentSubType() const;                                                        // slot 5 0x00B0A100
++    virtual CCharString GetGUIName() const;                                                                                  // slot 6 0x00B0A110
++    virtual void Update(NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, bool&); // slot 9 0x00B08530
++    virtual void PreparePrimitives(const float, const CEnginePrimitivePrepareInfo&, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&); // slot 13 0x00B087C0
++    virtual void InterpolateTo(const NParticleEngine::CPSCBase&, const float);                                               // slot 14 0x00B062A0
++    virtual void ReadBinary(CDataInputStream&);                                                                              // slot 15 0x00B068F0
++    virtual void WriteBinary(CDataOutputStream&) const;                                                                      // slot 16 0x00B06060
++    virtual void DatabaseSerialise(CPersistContext&, const NParticleEngine::CEmitterDatabaseSerialiseInfo&);                 // slot 17 0x00B079B0
++    virtual void DatabaseCopy(const NParticleEngine::CPSCBase&);                                                             // slot 18 0x00B05EA0
++    virtual bool AddToBoundingSphere(C3DBoundingSphere&, const float, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&); // slot 19 0x00B075D0
++    virtual void GetComponentCost(NParticleEngine::CParticleSystemCost&, const NParticleEngine::CParticleSystem&, const float, const float); // slot 20 0x00B05C60
++    virtual void EnterTimelineEnd();                                                                                         // slot 25 0x00B0A130
++    virtual bool Initialise(CIEngine*, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&); // slot 28 0x00B094B0
++    virtual void ClearAllPrimitives(CIEngine*, CEnginePrimitiveHandle&);                                                     // slot 29 0x00B07570
++    // the destructor is implicit (compiler-made in the PDBs)
++public:   // members: size only
++    unsigned char _body[0x118];
++};
++}
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CPSCSINGLESPRITE_H
+ #define FABLE_ENGINE_CPSCSINGLESPRITE_H

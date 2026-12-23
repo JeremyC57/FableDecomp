@@ -1,0 +1,95 @@
+--- a/rebuild/include/engine/CPSCUpdateNormal.h
++++ b/rebuild/include/engine/CPSCUpdateNormal.h
+@@ -1,2 +1,8 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CPSCUPDATENORMAL
++#ifndef FABLE_RETAIL_CPSCUPDATENORMAL_NO_CONTAINERS
++#define FABLE_RETAIL_CPSCUPDATENORMAL_NO_CONTAINERS
++#endif
++#endif
+ #if !defined(FABLE_ENGINE_CPSCUPDATENORMAL_H) && !defined(FABLE_RETAIL_CPSCUPDATENORMAL_NO_CONTAINERS)
+ #define FABLE_ENGINE_CPSCUPDATENORMAL_H
+@@ -101,7 +107,48 @@
+ #include "engine/CPSCBase.h"
+ #include "fable_string.h"
++#ifdef FABLE_RETAIL_VT_CPSCUPDATENORMAL
++class C3DVector;
++class CCharString;
++class CDataInputStream;
++class CDataOutputStream;
++class CEnginePrimitiveHandle;
++class CEnginePrimitivePrepareInfo;
++class CIEngine;
++class CPersistContext;
++namespace NParticleEngine { template<class, class> class CParticleUpdateParameters; }
++namespace NParticleEngine { class CEmitterDatabaseSerialiseInfo; }
++namespace NParticleEngine { class CPSCBase; }
++namespace NParticleEngine { class CParticleSystem; }
++namespace NParticleEngine { class CParticleSystemCost; }
++namespace NParticleEngine { enum EPSCSubType; }
++namespace NParticleEngine { enum EPSCType; }
++#endif
+ namespace NParticleEngine {
+ class CParticleEmitter;
+ class CPSCUpdateNormal:public CPSCBase {
++#ifdef FABLE_RETAIL_VT_CPSCUPDATENORMAL
++public:
++    virtual ~CPSCUpdateNormal();                                                                                             // slot 0 0x00B0F990
++    virtual bool GetUpdateParam(C3DVector&, unsigned long, float, bool, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, unsigned long); // slot 1 0x00B0A6D0
++    virtual NParticleEngine::CPSCBase* DatabaseClone() const;                                                                // slot 2 0x00B0F970
++    virtual CCharString GetClassTypeName() const;                                                                            // slot 3 0x00B0F880
++    virtual NParticleEngine::EPSCType GetComponentType() const;                                                              // slot 4 0x00B0F8A0
++    virtual NParticleEngine::EPSCSubType GetComponentSubType() const;                                                        // slot 5 0x00B0F8B0
++    virtual CCharString GetGUIName() const;                                                                                  // slot 6 0x00B0F8C0
++    virtual void CollectUpdateParameters(NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, const unsigned long&); // slot 10 0x00B0F210
++    virtual void UpdateAddParticle(NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, C3DVector, C3DVector, float); // slot 12 0x00B0CAD0
++    virtual void PreparePrimitives(const float, const CEnginePrimitivePrepareInfo&, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&); // slot 13 0x00B0C910
++    virtual void InterpolateTo(const NParticleEngine::CPSCBase&, const float);                                               // slot 14 0x00B0A920
++    virtual void ReadBinary(CDataInputStream&);                                                                              // slot 15 0x00B0B860
++    virtual void WriteBinary(CDataOutputStream&) const;                                                                      // slot 16 0x00B0B5C0
++    virtual void DatabaseSerialise(CPersistContext&, const NParticleEngine::CEmitterDatabaseSerialiseInfo&);                 // slot 17 0x00B0D360
++    virtual void DatabaseCopy(const NParticleEngine::CPSCBase&);                                                             // slot 18 0x00B0B370
++    virtual void GetComponentCost(NParticleEngine::CParticleSystemCost&, const NParticleEngine::CParticleSystem&, const float, const float); // slot 20 0x00B0C7B0
++    virtual bool GetParticleLifeSecs(float&);                                                                                // slot 21 0x00B0F8E0
++    virtual long GetParticleCount();                                                                                         // slot 26 0x00B0C830
++    virtual long GetDecalCount();                                                                                            // slot 27 0x00B0C8A0
++    virtual bool Initialise(CIEngine*, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&); // slot 28 0x00B0A710
++private:
++#endif
+ public:
+  virtual void Update(CParticleSystem&,const CParticleUpdateParameters<unsigned long,unsigned long>&,bool&);
+@@ -113,14 +160,34 @@
+  CPSCUpdateNormal();
+  static CPSCBase* FABLE_FASTCALL Alloc();
++#ifndef FABLE_RETAIL_VT_CPSCUPDATENORMAL
+  virtual CPSCBase* DatabaseClone() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CPSCUPDATENORMAL
+  virtual CCharString GetClassTypeName() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CPSCUPDATENORMAL
+  virtual EPSCType GetComponentType() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CPSCUPDATENORMAL
+  virtual EPSCSubType GetComponentSubType() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CPSCUPDATENORMAL
+  virtual CCharString GetGUIName() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CPSCUPDATENORMAL
+  virtual void InterpolateTo(const CPSCBase&,const float);
++#endif
++#ifndef FABLE_RETAIL_VT_CPSCUPDATENORMAL
+  virtual void ReadBinary(CDataInputStream&);
++#endif
++#ifndef FABLE_RETAIL_VT_CPSCUPDATENORMAL
+  virtual void WriteBinary(CDataOutputStream&) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CPSCUPDATENORMAL
+  virtual void DatabaseCopy(const CPSCBase&);
++#endif
++#ifndef FABLE_RETAIL_VT_CPSCUPDATENORMAL
+  virtual void GetComponentCost(CParticleSystemCost&,const CParticleSystem&,const float,const float);
++#endif
+ #endif
+ protected:

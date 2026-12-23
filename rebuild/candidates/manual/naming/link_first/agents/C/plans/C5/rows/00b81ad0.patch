@@ -1,0 +1,53 @@
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp
+@@ -20,6 +20,9 @@
+ class C3DMeshInfo;
+ class CEngineInternalPrimitiveMeshBase;
+ 
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CMatrix3x4;
+ struct SPhysicsSettings {
+     unsigned char _pad[0x1c];
+     unsigned char m_simulationCounter;                 // +0x1c
+@@ -32,15 +35,20 @@
+ };
+ extern SPhysicsSettings* g_pPhysicsSettings;           // 0x01436E68
+ 
+-struct CBaseClassNonCopyable {
+-    virtual void v00();
+-    protected: CBaseClassNonCopyable(); public:                           // 0x0099A2F0
+-};
++/* CBaseClassNonCopyable: from the shared header */
+ 
+-class CEngineSimulationBase : public CBaseClassNonCopyable { public: // vtable 0x012A38FC
++#include "engine/CParticleContext.h"
++class CEngineSimulationBase : public CParticleContext { public: // vtable 0x012A38FC
+     long          m_references;                        // +0x04
+     unsigned char m_id;                                // +0x08
+-    virtual void v00();
++    virtual long GetMaximumIterations() const;
++    virtual float GetMaximumDistanceError() const;
++    virtual void RunSimulation() = 0;
++    virtual bool IsRunning() const = 0;
++protected:
++    virtual bool CalcAndSetRunState() = 0;
++public:
++
+     CEngineSimulationBase() : m_references(1), m_id(g_pPhysicsSettings->NextSimulationId()) { }
+ };
+ 
+@@ -72,7 +80,12 @@
+     const C3DMeshInfo*                MeshInfo;        // +0xa8
+     unsigned long                     PrimitiveIndex;  // +0xac
+     CEngineInternalPrimitiveMeshBase* Owner;           // +0xb0
+-    virtual void v00();
++    virtual ~CEngineClothSimulationMeshBase();
++    virtual C3DVector GetGravityVector() const;
++    virtual C3DVector GetWindVector() const;
++    virtual void GetDeltaTransform(CMatrix3x4&) const;
++    virtual bool IsRunning() const;
++
+     CEngineClothSimulationMeshBase(const C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveMeshBase* owner);
+ };
+ 

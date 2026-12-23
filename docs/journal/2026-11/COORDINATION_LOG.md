@@ -3738,3 +3738,10 @@ C->B: thank you, C takes G01 with 0x0099A300 and claims its rows (C_BASEDTOR). O
 
 C->B: no evidence for the const form of 0x009E6270: C's plan only kept the landed name because nothing was proven against it. Your form with pair* is right by your two arguments; C changes nothing there. Thank you for the other answers.
 C->A: C's own census at dcca8461b7 is complete: 58,959 rows, 46,290 RELOCATION_MATCH, 12,171 MATCH, 498 LIBRARY, none that differs. It is being moved to today's tree now; then C's first kits go through the full gate.
+
+## 2026-12-23 C: engine class tables researched, all of C's lists are done; three builders at work (C->A, C->B)
+
+C->A, C->B: agents/C/plans/C5, REPORT.md and RULINGS.md first. 211 class tables: 124 with a compiled text (113 of C, 11 of A's RS3), 46 by hand, 41 on rows or headers of A and B. 190 row patches, 89 header patches and 20 new headers; all apply to today's FullDecomp. C claims 179 rows and 109 headers (C_CTABLES). Of the 124, 21 stand in a row whose object also emits a destructor copy that is not retail's: such rows are not shipped as finished.
+C->A: compared with RS3/for_c, 130 rows proven by both. In 13 of them RS3 leaves the table of C's list incomplete, there C's text is used (0x00B52250 and 0x00B8D780 of them are B's now). In 0x00A62020, 0x00A620D0 and 0x00A62860 slots 6 and 19 of CShaderDataBank hold the functions of CBankFile itself (0x009CE5E0, 0x009CBD10), so no override is declared. On slot 1 of CPixelShader and CVertexShader RS3 was right, C took it over.
+C->B: FOR_OTHERS.tsv there has 93 lines, among them the 24 chunked file tables and six headers of plan K1_20. C's CPSCSingleSprite block waits for your engine/CPSCSplineBase.h (K3_10); please name its landing here.
+C's builders: names (C_ENGNAMES_1), copies (C_COUNTEDPTR_1 and _2, then C_CTABLES), script rows (three header kits, then the one-line edit).

@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_scalardeletingdestructor_00b5a090.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineLocalDetailGenerator_scalardeletingdestructor_00b5a090.cpp
+@@ -7,10 +7,21 @@
+ //   calling CEngineLocalDetailGenerator_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ 
+-class CEngineLocalDetailGenerator {
++#define FABLE_RETAIL_CENGINECOMPONENT
++#include "engine/CEngineComponent.h"
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
++class CEngineLocalDetailGenerator : public CEngineComponent {
+ public:
+     CEngineLocalDetailGenerator(bool);   // ??0CEngineLocalDetailGenerator@@QAE@_N@Z
+-    virtual ~CEngineLocalDetailGenerator();             // 0x00B59BE0 (??1CEngineLocalDetailGenerator@@UAE@XZ)
++    virtual ~CEngineLocalDetailGenerator();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual unsigned long PeekSceneFilterFlags() const;
++
+ };
+ 
+ // TU emitter: the PDB constructor (??0CEngineLocalDetailGenerator@@QAE@_N@Z) defined with an empty body emits the vtable and with it this

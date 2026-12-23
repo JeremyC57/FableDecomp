@@ -1,0 +1,47 @@
+--- a/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp
+@@ -7,19 +7,37 @@
+ // CWADFile.h flattens the vptr into a void* member, so the constructor needs a real virtual base (same members, same offsets).
+ class CBankFileAsync;
+ 
+-class CBaseClassNonCopyable {
+-protected:                               // the engine's root polymorphic base
+-    virtual ~CBaseClassNonCopyable();
+-    CBaseClassNonCopyable();                                // 0x0099A2F0
+-};
++// Types that the virtual functions below name (declarations only)
++class CAFile;
++class CASuspendableProcess;
++class CFileInformation;
++class CWideString;
++enum FileAccessType;
++/* CBaseClassNonCopyable: from the shared header */
+ 
+-class CWADFile : public CBaseClassNonCopyable { public:                   // vtable 0x0129CF8C (rtti-vtables.tsv); sizeof 0x10
++#include "engine/CAFile.h"
++class CWADFile : public CAFile { public:                   // vtable 0x0129CF8C (rtti-vtables.tsv); sizeof 0x10
+     CBankFileAsync* Bank;                   // +0x04
+     unsigned long   Index;                  // +0x08
+     long            FilePos;                // +0x0c
+     CWADFile(CBankFileAsync* bank);
+     CWADFile(const CWADFile& other);
+-    virtual CWADFile* Clone();              // slot 14
++    virtual void Open(const CWideString&, FileAccessType, unsigned long);
++    virtual void Close();
++    virtual void Read(void*, long, CASuspendableProcess*);
++    virtual void Write(const void*, long, CASuspendableProcess*);
++    virtual void SetPosition(long);
++    virtual void MovePosition(long);
++    virtual long GetPosition() const;
++    virtual void SetLength(long);
++    virtual long GetLength() const;
++    virtual bool IsOpen() const;
++    virtual CWideString GetPathname() const;
++    virtual bool IsIOFinished() const;
++    virtual long GetAlignment() const;
++    virtual CAFile* Clone() const;
++    virtual CFileInformation GetFileInformation();
++
+ };
+ 
+ CWADFile::CWADFile(CBankFileAsync* bank) : Bank(bank), Index(0), FilePos(0)

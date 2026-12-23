@@ -1,0 +1,46 @@
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationBase_CEngineSimulationBase_00b80900.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationBase_CEngineSimulationBase_00b80900.cpp
+@@ -3,6 +3,9 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B80900, length 44 bytes.
+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0. Vtable 0x012A38FC = CEngineSimulationBase (rtti-vtables.tsv). Globals: the physics settings @ 0x01436E68. Shape: the byte
+ // post-increment through al/dl (`mov al ; mov dl,al ; inc dl ; mov [counter],dl ; mov [esi+8],al`); `this` is returned.
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CMatrix3x4;
+ struct SPhysicsSettings_01436e68 {
+     unsigned char _pad[0x1c];
+     unsigned char m_simulationCounter;             // +0x1c
+@@ -15,20 +18,26 @@
+ };
+ extern SPhysicsSettings_01436e68* g_pPhysicsSettings_01436e68;   // 0x01436E68
+ 
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                                       // 0x0099A2F0
+-};
++/* CBaseClassNonCopyable: from the shared header */
+ 
+-class CEngineSimulationBase : public CBaseClassNonCopyable { public:             // vtable 0x012A38FC
++#include "engine/CParticleContext.h"
++class CEngineSimulationBase : public CParticleContext {
++public:
++    virtual long GetMaximumIterations() const;
++    virtual float GetMaximumDistanceError() const;
++    virtual void RunSimulation() = 0;
++    virtual bool IsRunning() const = 0;
++protected:
++    virtual bool CalcAndSetRunState() = 0;
++private:
++ public:             // vtable 0x012A38FC
+     long          m_references;                    // +0x04
+     unsigned char m_id;                            // +0x08
+     CEngineSimulationBase();
+ };
+ 
+ CEngineSimulationBase::CEngineSimulationBase()
+-    : CBaseClassNonCopyable()
++    : CParticleContext()
+     , m_references(1)
+     , m_id(g_pPhysicsSettings_01436e68->NextSimulationId())
+ {

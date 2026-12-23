@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81ea0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81ea0.cpp
+@@ -4,16 +4,31 @@
+ // Identity (proven): it stores vtable 0x012A3998 (RTTI .?AVCEngineClothSimulationStaticMesh@@, base CEngineClothSimulationMeshBase) after the base constructor 0x00B81AD0; Ego_r.pdb ??0CEngineClothSimulationStaticMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveStaticMesh@@@Z; caller CEngineInternalPrimitiveStaticMesh::InitialiseSimulation 0x00B9DE90.
+ // Callees: the base constructor 0x00B81AD0; vtable 0x012A3998.
+ class C3DMeshInfo;
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CMatrix3x4;
+ class CEngineInternalPrimitiveMeshBase { };
+ class CEngineInternalPrimitiveStaticMesh : public CEngineInternalPrimitiveMeshBase { };
+ class CEngineInternalPrimitiveAnimatedMesh : public CEngineInternalPrimitiveMeshBase { };
+-class CEngineClothSimulationMeshBase {
++#define FABLE_RETAIL_CLOTH_RUN_ANIMATED_PASS33
++#include "engine/CEngineSimulationBase.h"
++class CEngineClothSimulationMeshBase : public CEngineSimulationBase {
+ public:
+     CEngineClothSimulationMeshBase(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveMeshBase* primitive);   // 0x00B81AD0
+     virtual ~CEngineClothSimulationMeshBase();
++    virtual C3DVector GetGravityVector() const;
++    virtual C3DVector GetWindVector() const;
++    virtual void GetDeltaTransform(CMatrix3x4&) const;
++    virtual bool IsRunning() const;
++
+ };
+ class CEngineClothSimulationStaticMesh : public CEngineClothSimulationMeshBase {
+ public:
++    virtual void RunSimulation();
++protected:
++    virtual bool CalcAndSetRunState();
++private:
++public:
+     CEngineClothSimulationStaticMesh(const C3DMeshInfo* meshInfo, unsigned long index, CEngineInternalPrimitiveStaticMesh* primitive);
+     virtual ~CEngineClothSimulationStaticMesh();
+ };
