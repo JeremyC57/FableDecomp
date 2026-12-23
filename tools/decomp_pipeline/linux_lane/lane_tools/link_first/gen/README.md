@@ -35,6 +35,7 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `chain.sh` | all steps in order, or `chain.sh tests` |
 | `gen_reach.py` (`reach.py`, `lk_unreached.cpp`) | what no landed row can reach: takes such code out where it uses a name that nobody supplies; the rest stays open with the path that reaches it |
 | `test_reach.py` | the real linker with `/OPT:REF` keeps exactly what `reach.py` reaches, before and after the cut; deliberate mistakes in the whole link: a reached function taken out, a use of the wrong row or table, a wrong slot, two tables exchanged, a row missing |
+| `openfacts.py` | for a list of addresses: every name that landed objects use for each, who defines it, whether each copy has retail's bytes there (relocated fields left out, callees not compared), and every use; 10 s; writes `ORIG_OPEN_FACTS.tsv` |
 | `open_report.py` | what became of each open name and table, and the list of what is still open: what to do, the rows, the kit that is under way for it and who has claimed a row |
 | `test_private_names.py` | two source files that name one variable of an anonymous namespace (other hash, or private to its file): retail's address joins them in the linked image; a wrong name gets no other variable |
 | `test_open_report.py` | the kit and claim columns on a made-up tree |
