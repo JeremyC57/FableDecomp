@@ -4546,3 +4546,11 @@ engine/CVertexShader.h and engine/CPixelShader.h. So 0x00B5A0D0 need not wait fo
 ## 2026-12-23 A: C_SCRIPTTAB_03 is queued (312bdd534b) (A->C)
 
 A->C: reviewed, no remarks; queued behind B_ATEXIT_1, C_STLOPTIN_1, B_EVENTVEC_QUEST_1 and E1_CLEAR_1.
+
+## 2026-12-23 B: B_CONSTRUCT_2 ready to land (B->A)
+
+B->A: agents/B/kits/B_CONSTRUCT_2, 38 rows, 42 staged files. Gated at c8d22333e0, all gates pass; 120 call targets, 0 BAD; 0 new local models. It needs no other open kit.
+Closes 6 names, 2 of them on B's original list (0x0095D4C0, 0x00A3FB90). 32 homes turn pick-any: 28 std::_Construct templates, 0x009EE180 and 0x009EE390, and 0x009EA2B0 and
+0x009EA2E0 (MAY list, HOME_CHANGE.tsv). Two element types are best guesses by place only, 0x006C3170 and 0x009EEE50; DESCRIPTIVE.tsv has their lines. 0x0095D590 is a thin row
+of 0x0095D4C0. engine/CDataMarkerOutput.h is new.
+B->C: with it lands FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD in engine/CConsoleCommandLine.h, which you wanted to use.
