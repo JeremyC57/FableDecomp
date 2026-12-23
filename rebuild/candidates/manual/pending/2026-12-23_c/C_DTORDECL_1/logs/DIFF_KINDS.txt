@@ -1,0 +1,211 @@
+# C_DTORDECL_1: every changed line against 8c99e49b32: 6 source files, 340 lines. X is the class the row declares.
+# lines	files	pattern
+19	6	- };
+13	5	- {
+13	5	- }
+10	5	+ (empty line)
+9	5	+ }
+8	6	+ #define FABLE_SLOT_FIRST 1
+7	5	+ {
+6	6	+ #include "engine/fable_slot_types.h"
+6	3	- public:
+5	5	+ #define FABLE_SLOT_LAST 29
+5	5	+ #include "engine/CScriptGameResourceObjectBase.h"
+5	5	+ #include "engine/CScriptGameResourceObjectMovieBase.h"
+5	5	+ #include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+5	5	- virtual bool IsPerformingScriptTask() const; // ...
+3	3	+ #define FABLE_SLOT_LAST 78
+3	3	+ #include "engine/CPredicateBase.h"
+3	3	+ #include "engine/CScriptThingSlots.h"
+3	3	+ public:
+3	3	+ virtual CPredicateBase* Clone() const;
+3	3	+ virtual bool operator()() const;
+3	3	- class CPredicateBase
+3	3	- namespace NScript {
+3	3	- virtual CScriptThing GetScriptThing() const; // ...
+3	3	- virtual void Speak(const CScriptThing&, const char*, ETextGroupSelectionMethod, bool, bool, bool); // ...
+3	3	- virtual void v00();
+2	2	- virtual X GetScriptThing() const; // ...
+2	2	- virtual bool MsgIsHitBy(const X& name) const; // ...
+2	2	- virtual bool MsgIsHitByAnySpecialAbilityFrom(const X& name) const; // ...
+2	2	- virtual bool MsgIsHitBySpecialAbilityFrom(EHeroAbility ability, const X& name) const; // ...
+2	2	- virtual bool MsgIsTalkedToBy(const X& name) const; // ...
+2	2	- virtual void Speak(const X& listener, const char* text, ETextGroupSelectionMethod method, bool a, bool b, bool c); // ...
+2	2	- virtual void s022() const; virtual void s023() const; virtual void s024() const; virtual void s025() const; virtual void s026() const;
+2	2	- virtual void s028() const; virtual void s029() const; virtual void s030() const; virtual void s031() const; virtual void s032() const; virtual void s033() const; virtual void s034() const; virtual void s035() const;
+2	2	- virtual void s036() const; virtual void s037() const; virtual void s038() const; virtual void s039() const; virtual void s040() const;
+1	1	+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
+1	1	+ #include "engine/C3DVector.h"
+1	1	+ #include "engine/CCountedPointer.h"
+1	1	+ struct CScriptThingImpl;
+1	1	+ virtual ~X() { } // ...
+1	1	- virtual X GetDataString() const; // ...
+1	1	- virtual const C3DVector& GetPos() const; // ...
+1	1	- virtual void MoveToPosition(const C3DVector& pos, float speed, EScriptEntityMoveType moveType, bool a, bool b); // ...
+1	1	- virtual void s001() const; virtual void s002() const;
+1	1	- virtual void s001() const; virtual void s002() const; virtual void s003() const; virtual void s004() const; virtual void s005() const;
+1	1	- virtual void s004() const; virtual void s005() const; virtual void s006() const; virtual void s007() const; virtual void s008() const; virtual void s009() const; virtual void s010() const; virtual void s011() const;
+1	1	- virtual void s007() const; virtual void s008() const; virtual void s009() const; virtual void s010() const; virtual void s011() const; virtual void s012() const; virtual void s013() const; virtual void s014() const;
+1	1	- virtual void s012() const; virtual void s013() const; virtual void s014() const; virtual void s015() const; virtual void s016() const; virtual void s017() const; virtual void s018() const; virtual void s019() const;
+1	1	- virtual void s015() const; virtual void s016() const; virtual void s017() const; virtual void s018() const; virtual void s019() const; virtual void s020() const;
+1	1	- virtual void s020() const;
+
+# lines that fit no pattern, in full: 158
+00d02b80	- class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
+00d02b80	-     CScriptGameResourceObjectBase() { }
+00d02b80	-     FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
+00d02b80	-     ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
+00d02b80	+     // implicit destructor; out-of-line copy 0x007E74D0
+00d02b80	- struct CMovieImpWords { void* Data; void* Info; };
+00d02b80	- struct CScriptGameResourceObjectMovieFull : CScriptGameResourceObjectBase {
+00d02b80	-     CMovieImpWords PImp;
+00d02b80	-     ~CScriptGameResourceObjectMovieFull();              // 0x006E7B80
+00d02b80	- class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; built in place in CMovieStorage, destroyed by hand
+00d02b80	-     CMovieImpWords PImp;                                // +0x08
+00d02b80	-     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+00d02b80	-     FABLE_FORCEINLINE void DestroyInline()
+00d02b80	-         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+00d02b80	-         reinterpret_cast<CScriptGameResourceObjectBase*>(this)->CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00d02b80	-     FABLE_FORCEINLINE void Destroy()
+00d02b80	-         reinterpret_cast<CScriptGameResourceObjectMovieFull*>(this)->CScriptGameResourceObjectMovieFull::~CScriptGameResourceObjectMovieFull();
+00d02b80	+ FABLE_FORCEINLINE void DestroyMembers(CScriptGameResourceObjectMovieBase& movie)
+00d02b80	+     reinterpret_cast<CMovieImpPointer*>(&movie.PImp)->~CMovieImpPointer();
+00d02b80	+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00d02b80	-                             movie.DestroyInline();
+00d02b80	+                             DestroyMembers(movie);
+00d02b80	-                         movie.DestroyInline();
+00d02b80	+                         DestroyMembers(movie);
+00d02b80	-                 movie.DestroyInline();
+00d02b80	+                 DestroyMembers(movie);
+00d02b80	-                             movie.DestroyInline();
+00d02b80	+                             DestroyMembers(movie);
+00d02b80	-                         movie.DestroyInline();
+00d02b80	+                         DestroyMembers(movie);
+00d02b80	-                 movie.DestroyInline();
+00d02b80	+                 DestroyMembers(movie);
+00d02b80	+ namespace {
+00d02b80	+ // Emission helper: with a direct call to the destructor in the unit VC7.1 writes the implicit one, and the deleting one with it expanded, as their homes 0x006E7B80 and 0x006E7BD0 have them.
+00d02b80	+ // 0x006E7B80 has the global function of this name and type.
+00d02b80	+ void DestroyOne(CScriptGameResourceObjectMovieBase* movie)
+00d02b80	+     movie->CScriptGameResourceObjectMovieBase::~CScriptGameResourceObjectMovieBase();
+00d37530	- class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
+00d37530	-     CScriptGameResourceObjectBase() { }
+00d37530	-     FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
+00d37530	-     ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
+00d37530	+     // implicit destructor; out-of-line copy 0x007E74D0
+00d37530	- struct CMovieImpWords { void* Data; void* Info; };
+00d37530	- struct CScriptGameResourceObjectMovieFull : CScriptGameResourceObjectBase {
+00d37530	-     CMovieImpWords PImp;
+00d37530	-     ~CScriptGameResourceObjectMovieFull();              // 0x006E7B80
+00d37530	- class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; built in place in CMovieStorage, destroyed by hand
+00d37530	-     CMovieImpWords PImp;                                // +0x08
+00d37530	-     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+00d37530	-     FABLE_FORCEINLINE void DestroyInline()
+00d37530	-         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+00d37530	-         reinterpret_cast<CScriptGameResourceObjectBase*>(this)->CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00d37530	-     FABLE_FORCEINLINE void Destroy()
+00d37530	-         reinterpret_cast<CScriptGameResourceObjectMovieFull*>(this)->CScriptGameResourceObjectMovieFull::~CScriptGameResourceObjectMovieFull();
+00d37530	+ FABLE_FORCEINLINE void DestroyMembers(CScriptGameResourceObjectMovieBase& movie)
+00d37530	+     reinterpret_cast<CMovieImpPointer*>(&movie.PImp)->~CMovieImpPointer();
+00d37530	+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00d37530	-                         movie.DestroyInline();
+00d37530	+                         DestroyMembers(movie);
+00d37530	-                     movie.Destroy();
+00d37530	+                     movie.CScriptGameResourceObjectMovieBase::~CScriptGameResourceObjectMovieBase();
+00d37530	-             movie.DestroyInline();
+00d37530	+             DestroyMembers(movie);
+00dc3fc0	- class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
+00dc3fc0	-     CScriptGameResourceObjectBase() { }
+00dc3fc0	-     FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
+00dc3fc0	- struct CMovieImpWords { void* Data; void* Info; };
+00dc3fc0	- struct CScriptGameResourceObjectMovieFull : CScriptGameResourceObjectBase {
+00dc3fc0	-     CMovieImpWords PImp;
+00dc3fc0	-     ~CScriptGameResourceObjectMovieFull();              // 0x006E7B80
+00dc3fc0	- class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; built in place in CMovieStorage, destroyed by hand
+00dc3fc0	-     CMovieImpWords PImp;                                // +0x08
+00dc3fc0	-     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+00dc3fc0	-     FABLE_FORCEINLINE void DestroyInline()
+00dc3fc0	-         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+00dc3fc0	-         reinterpret_cast<CScriptGameResourceObjectBase*>(this)->CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00dc3fc0	-     FABLE_FORCEINLINE void Destroy()
+00dc3fc0	-         reinterpret_cast<CScriptGameResourceObjectMovieFull*>(this)->CScriptGameResourceObjectMovieFull::~CScriptGameResourceObjectMovieFull();
+00dc3fc0	+ FABLE_FORCEINLINE void DestroyMembers(CScriptGameResourceObjectMovieBase& movie)
+00dc3fc0	+     reinterpret_cast<CMovieImpPointer*>(&movie.PImp)->~CMovieImpPointer();
+00dc3fc0	+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00dc3fc0	-                             movie.DestroyInline();
+00dc3fc0	+                             DestroyMembers(movie);
+00dc3fc0	-                         movie.Destroy();
+00dc3fc0	+                         movie.CScriptGameResourceObjectMovieBase::~CScriptGameResourceObjectMovieBase();
+00dc3fc0	-                             movie.DestroyInline();
+00dc3fc0	+                             DestroyMembers(movie);
+00dc3fc0	-                         movie.Destroy();
+00dc3fc0	+                         movie.CScriptGameResourceObjectMovieBase::~CScriptGameResourceObjectMovieBase();
+00dc3fc0	-                             movie.DestroyInline();
+00dc3fc0	+                             DestroyMembers(movie);
+00dc3fc0	-                         movie.Destroy();
+00dc3fc0	+                         movie.CScriptGameResourceObjectMovieBase::~CScriptGameResourceObjectMovieBase();
+00dc3fc0	-             movie.DestroyInline();
+00dc3fc0	+             DestroyMembers(movie);
+00def6a0	- // The two words of a CScriptThing are zeroed AFTER its vtable store: they are a member object (a counted
+00def6a0	- // reference: object + count block) with its own inline constructor.
+00def6a0	- struct CScriptThingRef {
+00def6a0	-     void* m_pObject;                       // +0x00
+00def6a0	-     void* m_pCount;                        // +0x04
+00def6a0	-     CScriptThingRef() : m_pObject(0), m_pCount(0) { }
+00def6a0	-     CScriptThingRef m_ref;                 // +0x04
+00def6a0	+     CCountedPointer<CScriptThingImpl> PImp;   // +0x04; zeroed after the vtable store
+00e1b1f0	- class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
+00e1b1f0	-     CScriptGameResourceObjectBase() { }
+00e1b1f0	-     FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
+00e1b1f0	-     ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
+00e1b1f0	+     // implicit destructor; out-of-line copy 0x007E74D0
+00e1b1f0	- struct CMovieImpWords { void* Data; void* Info; };
+00e1b1f0	- struct CScriptGameResourceObjectMovieFull : CScriptGameResourceObjectBase {
+00e1b1f0	-     CMovieImpWords PImp;
+00e1b1f0	-     ~CScriptGameResourceObjectMovieFull();              // 0x006E7B80
+00e1b1f0	- class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; built in place in CMovieStorage, destroyed by hand
+00e1b1f0	-     CMovieImpWords PImp;                                // +0x08
+00e1b1f0	-     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+00e1b1f0	-     FABLE_FORCEINLINE void DestroyInline()
+00e1b1f0	-         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+00e1b1f0	-         reinterpret_cast<CScriptGameResourceObjectBase*>(this)->CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00e1b1f0	-     FABLE_FORCEINLINE void Destroy()
+00e1b1f0	-         reinterpret_cast<CScriptGameResourceObjectMovieFull*>(this)->CScriptGameResourceObjectMovieFull::~CScriptGameResourceObjectMovieFull();
+00e1b1f0	+ FABLE_FORCEINLINE void DestroyMembers(CScriptGameResourceObjectMovieBase& movie)
+00e1b1f0	+     reinterpret_cast<CMovieImpPointer*>(&movie.PImp)->~CMovieImpPointer();
+00e1b1f0	+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00e1b1f0	-                         movie.DestroyInline();
+00e1b1f0	+                         DestroyMembers(movie);
+00e1b1f0	-                     movie.Destroy();
+00e1b1f0	+                     movie.CScriptGameResourceObjectMovieBase::~CScriptGameResourceObjectMovieBase();
+00e1b1f0	-             movie.DestroyInline();
+00e1b1f0	+             DestroyMembers(movie);
+00e7e640	- class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
+00e7e640	-     CScriptGameResourceObjectBase() { }
+00e7e640	-     FABLE_FORCEINLINE ~CScriptGameResourceObjectBase() { }
+00e7e640	- struct CMovieImpWords { void* Data; void* Info; };
+00e7e640	- struct CScriptGameResourceObjectMovieFull : CScriptGameResourceObjectBase {
+00e7e640	-     CMovieImpWords PImp;
+00e7e640	-     ~CScriptGameResourceObjectMovieFull();              // 0x006E7B80
+00e7e640	- class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; built in place in CMovieStorage, destroyed by hand
+00e7e640	-     CMovieImpWords PImp;                                // +0x08
+00e7e640	-     FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+00e7e640	-     FABLE_FORCEINLINE void DestroyInline()
+00e7e640	-         reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+00e7e640	-         reinterpret_cast<CScriptGameResourceObjectBase*>(this)->CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00e7e640	-     FABLE_FORCEINLINE void Destroy()
+00e7e640	-         reinterpret_cast<CScriptGameResourceObjectMovieFull*>(this)->CScriptGameResourceObjectMovieFull::~CScriptGameResourceObjectMovieFull();
+00e7e640	+ FABLE_FORCEINLINE void DestroyMembers(CScriptGameResourceObjectMovieBase& movie)
+00e7e640	+     reinterpret_cast<CMovieImpPointer*>(&movie.PImp)->~CMovieImpPointer();
+00e7e640	+     movie.CScriptGameResourceObjectBase::~CScriptGameResourceObjectBase();
+00e7e640	-                         movie.DestroyInline();
+00e7e640	+                         DestroyMembers(movie);
+00e7e640	-                     movie.DestroyInline();
+00e7e640	+                     DestroyMembers(movie);
+00e7e640	-             movie.DestroyInline();
+00e7e640	+             DestroyMembers(movie);
+00e7e640	+ namespace {
+00e7e640	+ // Emission helper: with a direct call to the destructor in the unit VC7.1 writes the implicit one, and the deleting one with it expanded, as their homes 0x006E7B80 and 0x006E7BD0 have them.
+00e7e640	+ // 0x006E7B80 has the global function of this name and type.
+00e7e640	+ void DestroyOne(CScriptGameResourceObjectMovieBase* movie)
+00e7e640	+     movie->CScriptGameResourceObjectMovieBase::~CScriptGameResourceObjectMovieBase();

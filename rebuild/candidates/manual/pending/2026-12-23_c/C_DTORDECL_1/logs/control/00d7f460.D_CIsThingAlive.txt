@@ -1,0 +1,108 @@
+??1CIsThingAlive@NScript@@UAE@XZ
+object new.obj, home 0x00E241B0, copy 25 bytes, 5 states
+  no block: no call | home: the same
+  count 1: DeleteFunc 0x33000, operator delete 0x31000 | home: the same
+  count 2: no call | home: the same
+  count 7: no call | home: the same
+  count 0: no call | home: the same
+  5 of 5 states the same; copy: 8 of 8 instructions ran
+  home: 27 of 27 instructions ran
+Control: one change at a time, first state that reports it
+  0x00 push esi                         taken out                                no block
+  0x01 mov esi, ecx                     taken out                                no block
+  0x01 mov esi, ecx                     register eax                             no block
+  0x01 mov esi, ecx                     register edx                             no block
+  0x01 mov esi, ecx                     register ebx                             no block
+  0x01 mov esi, ecx                     register esi                             no block
+  0x01 mov esi, ecx                     register edi                             no block
+  0x03 lea ecx, [esi + 4]               taken out                                no block
+  0x03 lea ecx, [esi + 4]               offset +4                                no block
+  0x03 lea ecx, [esi + 4]               offset -4                                no block
+  0x03 lea ecx, [esi + 4]               offset +1                                no block
+  0x03 lea ecx, [esi + 4]               offset -1                                no block
+  0x06 mov dword ptr [esi], 0x12c32f0   taken out                                count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   register eax                             no block
+  0x06 mov dword ptr [esi], 0x12c32f0   register ecx                             count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   register edx                             no block
+  0x06 mov dword ptr [esi], 0x12c32f0   register ebx                             no block
+  0x06 mov dword ptr [esi], 0x12c32f0   register edi                             no block
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 0                           count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 1                           count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 2                           count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 3                           count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 4                           count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 5                           count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 6                           count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 7                           count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 8                           count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 9                           count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 10                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 11                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 12                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 13                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 14                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 15                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 16                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 17                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 18                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 19                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 20                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 21                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 22                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 23                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 24                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 25                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 26                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 27                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 28                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 29                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 30                          count 1
+  0x06 mov dword ptr [esi], 0x12c32f0   constant bit 31                          count 1
+  0x0c call 0xb04aa840                  taken out                                no block
+  0x0c call 0xb04aa840                  target ??3@YAXPAX@Z                      no block
+  0x0c call 0xb04aa840                  target ??1CBaseClass@@UAE@XZ             no block
+  0x0c call 0xb04aa840                  target ??1CBaseObject@@MAE@XZ            no block
+  0x0c call 0xb04aa840                  target ??0CBaseObject@@IAE@XZ            no block
+  0x0c call 0xb04aa840                  target ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ no block
+  0x0c call 0xb04aa840                  target ??1CScriptGameResourceObjectMovieBase@@UAE@XZ no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   taken out                                no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   register eax                             no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   register ecx                             no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   register edx                             no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   register ebx                             no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   register edi                             no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 0                           no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 1                           no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 2                           no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 3                           no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 4                           no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 5                           no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 6                           no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 7                           no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 8                           no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 9                           no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 10                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 11                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 12                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 13                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 14                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 15                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 16                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 17                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 18                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 19                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 20                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 21                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 22                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 23                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 24                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 25                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 26                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 27                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 28                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 29                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 30                          no block
+  0x11 mov dword ptr [esi], 0x12c2ff4   constant bit 31                          no block
+  0x17 pop esi                          taken out                                no block
+  0x18 ret                              taken out                                no block
+97 changes at 8 instructions, 97 reported, 0 not found
