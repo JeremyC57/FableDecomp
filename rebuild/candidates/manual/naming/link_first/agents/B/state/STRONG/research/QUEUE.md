@@ -202,3 +202,24 @@ Sheets in sr/sheets/. Rows = edited rows. A kit agent takes his next line; if hi
 - 01:30 UTC (23rd): B_VECCLEAR_3 (B4, k_v3, 20 rows) claimed. B_DSHOW_2 pre-check again (SELF_MULTI_OK added), then gate. Follow-up DSHOW: 00a3b510 copy of ??_GCTextureRenderer calls ~CBaseVideoRenderer.
 - 01:40 UTC (23rd): B_VECCLEAR_3 26 rows. 00a3b510 (one line, virtual ~CTextureRenderer) -> next DSHOW kit.
 - 01:50 UTC (23rd): B_DELDTOR_4 = 19 rows; out, claims kept: 00d408b0 (CPREDICATEBASE_NOVTABLE switch drops the table store in copies of 00cddb10; same fault in landed 00d3e2e0 00db5330 00dc4d70), 00689df0 (needs lmap.py: $name$NNNN goto labels). B_SH_LISTBASE_2: 00456dc0 out -> later with 00456da4 (~COpinionDeedEffectsDef, header opt-in). HDR_FOR_31B.md ready for B7.
+- 00:36 UTC (23rd): user typed in A session "Rebuild, and ask B if it remembers the drive links": links sent to A by direct message. lmap_goto patch in agents/B/tools/lmap_goto. B_SH_LISTBASE_2 = 25 rows; out with claims kept: 00729a00, 004792cf (needs 00479369 0047931e), 00456dc0.
+- 00:45 UTC (23rd): B_VECCLEAR_3 all 26 match; headers CExplosionDef.h CTCHeroMorph.h CSkeletalMorphs.h claimed (opt-ins).
+- 00:50 UTC (23rd): also COpinionDeedReactionDef.h claimed for B_VECCLEAR_3. B_REVERB_2 gate PASS, in review.
+- 00:58 UTC (23rd): B_REVERB_2 shipped. At A: LINKREPAIR_2, (FASTCOMPARE_1), REFPAIRS_1, REVERB_2, DSHOW_2. 3A must fix the 00c75a00 copy of ~CReverbDiffuser (include row).
+- 01:02 UTC (23rd): A has game and debug files (SHA-1 equal), lane rebuilt; census cache fills about 1 h, then landing resumes: LINKREPAIR_2, FASTCOMPARE_1, REFPAIRS_1, REVERB_2.
+- 01:10 UTC (23rd): B_SH_LISTBASE_2 27 rows (+005f8197 00a17570).
+- 01:20 UTC (23rd): FASTCOMPARE_1 built 36/36, pre-checks. Wrong line ??MCCharString -> 009e6530 stays in reloc_bindings (witness 00428494 only defines a copy); follow-up B7: nohome booking or ask A for a no-home line.
+- 01:28 UTC (23rd): B_DSHOW_2 58 rows (+00ca48c0 00ca98e0 01216d00). Next DSHOW kit: 00cb0bc0 -> ?AmGetLastErrorToHResult@@YGJXZ (7 binders, two spellings), 00a3b510.
+- 01:35 UTC (23rd): B_DELDTOR_4 = 14 rows. Later kit LOCALDETAIL_DTOR: 00bdf720 00bdfb50 00bfaa80 00bfac70 00bfbc50, waits for 00bdf6d0 (A, GEN5; asked).
+- 01:42 UTC (23rd): 00bdf6d0 released by A; kit LOCALDETAIL_DTOR = 6 rows + its binders. A has no builders until the owner says go.
+- 01:55 UTC (23rd): B_FASTCOMPARE_1 37 rows (+006fa4e0, its own FindSymbol + LowerBound copy). operator< has 7 copy shapes: A asked for a no-home line in reloc_bindings.
+- 02:05 UTC (23rd): FASTCOMPARE_1: 006fa4e0 keeps a FindSymbol body (identical to home). Follow-up B_FINDSYMBOL_1 (b7): inline member opt-in in engine/CSymbolMap.h, 009e5170 strong->pick-any + 006fa4e0; NOT in STRONG_LIST.
+- 02:20 UTC (23rd): B_TREE_BOUNDS_1 = 26 rows (0064dd9a + 00787f29 out, need a fable_string.h switch: p9_b6/hdr_fable_string.md; collect more needs, one kit FABLE_STRING_HDR). LOCALDETAIL_DTOR 7/7 match. FINDSYMBOL_1 claimed. Coverage count: scratchpad cov.py (566 names have a sheet and no kit; unresearched 0052bb40 0057f5e1 00737cf0 007e9250 009e11a0 00ad5030 00adb670).
+- 02:25 UTC (23rd): WRONG_BODY ranked by kind: a no home row, b PRIVATE_COPIES called by own object, c home row (last). Commit for LK2 (A) before 02:15 UTC real time. LINK_DUPLICATES (26) gets split by A after the snapshot.
+- 02:30 UTC (23rd): "inline only" table DROPPED: retail has operator< at 0042a990 (gap, unreferenced). B_CHARLESS_1 (new row 0042a990 + table line) waits for A answer. Idea for WRONG_BODY/unmatched: other MISSING unreferenced functions may be true homes of bound names too.
+- 02:35 UTC (23rd): B_CHARLESS_1 agreed by A, 0042a990 claimed. After it lands: calltargets over all landed rows that bind ??MCCharString or FastCompare.
+- 02:42 UTC (23rd): A allows DIFFCOPY_REF for 00490be0 00cbfb7d in B_CHARLESS_1 (trial + disassembly in README).
+- 02:50 UTC (23rd): WRONG_BODY: under gen_cut.py no wrong body reached so far (161/164 bound, sample b 0). Class A = later work (link without generated input). LINK_DATA etc unaffected. Sheet to be committed before 02:15 real UTC.
+- 02:55 UTC (23rd): A: no builder on class A before the first start. When LK2 new open list is there (after ~02:15 real UTC), its names come FIRST; until then the open kits.
+- 03:00 UTC (23rd): B_TREE_BOUNDS_1 pre-checks PASS, gate behind FASTCOMPARE_1. hdr_fable_string.md ready (no line shift). k54 = LOCALDETAIL_DTOR.
+- 03:05 UTC (23rd): 00490be0 (drop CCHARSTRING_LESS_INLINE) goes into B_FINDSYMBOL_1, which then lands after B_CHARLESS_1.
