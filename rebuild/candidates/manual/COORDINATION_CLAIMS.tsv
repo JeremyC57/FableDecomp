@@ -3197,3 +3197,4 @@ date	account	item	kind	status	note
 2026-12-23	A	0x00C10820	naming	claimed	NE4: include engine/CItemVisitor.h, unchanged rows of kit NE3_VALIDATE_ITEMS_1
 2026-12-23	A	0x00C10840	naming	claimed	NE4: include engine/CItemVisitor.h, unchanged rows of kit NE3_VALIDATE_ITEMS_1
 2026-12-23	A	0x00C10860	naming	claimed	NE4: include engine/CItemVisitor.h, unchanged rows of kit NE3_VALIDATE_ITEMS_1
+2026-12-23	A	0x00C200D0	naming	claimed	NE4: libpk item class, ITEM_TABLE_3
