@@ -160,6 +160,40 @@ Drafts: src3/WATERVEC/src. No header edit. Lines: K3_14_lines.tsv. closes.py cou
   differ. No trial had all of them right.
 - 00af5770 with a ClearDecal body in the header: 141 v 253 bytes. 00af7c10 is a thin row of 00af5430.
 
+## K3_6 QUADRICS (class S, unit of the quadric optimiser): 21 rows, READY but for one regrade
+Drafts: src3/QUADRICS/src. No header edit. Lines: K3_6_lines.tsv, K3_6_residual_ok.tsv. closes.py count: 24, no name split anew.
+- 21 of 21 match, tests PASS, targets none wrong, used copies: 113 equal retail, 2 byte for byte as at HEAD. lmpre: 0 new models, OK.
+- 00ad22c0 and 00ad2e80 changed places afterwards (lower = tree, higher = map, CLEAR_ORDER.md): these two are being graded again.
+- 00ad54f0 00ad7e80 lose their `// Flags:` line. 00ad5240 closes with K3_SHARED.
+
+## K3_SHARED (class S, one stand-in name on many rows): 55 rows, last regrade running
+Drafts: src3/SHARED/src and include/engine. Lines: K3_SHARED_lines.tsv. closes.py count: 50, no name split anew. Only 009e62e0 is called.
+- First READY run: 55 of 55 match, tests PASS (new text 00aacd80), targets none wrong, 51 used copies equal retail; lmpre stopped it.
+  Changed for lmpre, single trials match: 00923cb0 (shared class), 00aec550 00aec8a0 (new shared header), 009f0080 009f00f0.
+- The 12 clear rows changed places (lower = tree, higher = container; each pair lies in one unit: the landed names between the two are of
+  the same classes). Not graded again yet.
+- Headers: CCodeSectionManager.h (add-only ..._DEBUGINFO), CTCKrakenTentacle.h (add-only ..._ISREADYTORISE), new
+  NParticleEngine_CRegisteredPSCInfo.h. The preprocess check of their landed users is still to do.
+- 00a98600 of the list is in K3_HOT.
+
+## K3_HOT (the HOT lines of K3_5, K3_10, K3_13 and the calls that belong to them): 33 rows, second READY run running
+Drafts: src3/HOT/src and include/engine. Lines: K3_HOT_lines.tsv. closes.py count (first run): 12, no name split anew.
+- First run 33 of 33 match, tests PASS, targets none wrong; lmpre stopped it. 13 rows were then moved to shared headers (three new headers, one
+  add-only opt-in in CVertexShaderInput.h) and match in single trials. 00af1b30 matches only with its row-local CEmitterData.
+
+## K3_8 LIPSYNC AND ANIMATION: 24 rows, second READY run queued
+Drafts: src3/LIPSYNC/src. No header edit. Lines: K3_8_lines.tsv. closes.py count: 15; 0099ec30 and 00a376a0 stay split.
+- First run 24 of 24 match, tests PASS, targets none wrong. 00a37360 got better copies since.
+- 00a39610 is out (it needs an edit of 00a39a00 that gains no used differing copy).
+
+## K3_7 SCRIPT HEAPS: 11 rows, READY run queued
+Drafts: src3/SCRIPTHEAPS/src and include/engine (four add-only opt-ins). All 11 match in single trials. 00f37d30 is open.
+
+## K3_10 PRIMITIVES: in work, 22 of 23 rows match in single trials (scratch SR30/oo/q10, not in src3 yet)
+- 00b2ec80 is in K3_HOT. Open: 00bee420 (the shared __push_heap gives 185 v 179 bytes). 00b20b60 is CSplineRandomOffsetData::Copy (two
+  PDBs), not operator=; 00b21dd0 and 00b22b40 come along so that the constructor name of 00b21dd0 does not split.
+- 00bedb60 is the instance with plain pointers: STLport's reserve is a member template and passes pointers, so 00beeb80 changes, not 00beef90.
+
 ## Later kits (rows in PLAN3.tsv)
 K3_5 STREAM / VERTEX DATA, K3_6 QUADRICS, K3_7 SCRIPT HEAPS, K3_8 LIPSYNC AND ANIMATION, K3_9 rest, K3_10 PRIMITIVES, K3_11 LIBPK, K3_13 rest.
 - 41 sheet drafts of these kits matched in single trials (SR30/oo/w/r1.txt, r2.txt); their targets are checked (SR30/oo/k/tgt_sheets.txt):
