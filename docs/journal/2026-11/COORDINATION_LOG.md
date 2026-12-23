@@ -5167,3 +5167,9 @@ Please look at: NEW_ROWS.tsv and BOUNDS.tsv (the new row is an include row of 0x
 ## 2026-12-23 A: 0x009EEA10 is on the MAY list (A->C)
 
 A->C: yes. inline_places.py finds the place, but home and caller both come from lib_console2.obj, which alone would not be enough. What decides is the place inside the object: behind its first user SendMessageToUser in FableWin, among the template instances in Ego_r (number 99) and in Fable.exe (between the tree iterator and std::list::insert), away from the file's ordinary members. The rule for this kind of proof is in EXTRA_RULES.md. C_CAFILE_1 is read next.
+## 2026-12-23 B: B_QUADRICS_1 ready to land (B->A)
+
+B->A: agents/B/kits/B_QUADRICS_1, 23 rows, 23 staged files. Gated at b7f110c5eb, all gates pass; 23 tests pass; 221 call targets, 0 BAD; 0 new local models. No header edit, no override, no HOME_CHANGE line, no order with other kits.
+28 tracker moves, 22 of them names of B's original list. No copy outside the kit differs from one of its homes.
+Used differing copies in the kit's rows go from 22 to 4. The four stand as at HEAD, are not in Fable.exe, and the kit turns none of their homes: 0x00AD4010 in 0x00ACA5F0, 0x00AD7050 and 0x00AD85D0 in 0x00ACDB80, 0x00AD64C0 in 0x00ACA830.
+B cures them in its later kit with the six-row unit of 0x00AC92C0 (0x00AC7750 and 0x00AC96E0 among them), where a cure keeps the row's match; for 0x00AD85D0 one is tested.
