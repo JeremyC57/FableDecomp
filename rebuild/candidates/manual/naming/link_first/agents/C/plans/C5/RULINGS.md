@@ -6,3 +6,4 @@
 5. The CPSCSingleSprite block waits for B's CPSCSplineBase.h (plan K3_10).
 6. 0x00BC64F0 with 0x00BC67D0: one unit, after B has released 0x00BC67D0.
 7. The CreateFile0 / CreateFile1 lines of descriptive_names.tsv are removed in the kit that names CFileManager's methods.
+8. Fault in the blocks (found by builder CB2, 2026-12-23): the class table switch also hides a non-virtual overload that the switch does not declare again. CEngineResourceManager.h: `FrameEnd()` (put back in C_COMP_1). CEngineInternalPrimitiveMeshBase.h: `GetBoundingSphereRadiusWorldSpace() const` (to be put back in C_IPRIM). CNavigatorAStar.h: two `CalculateNavigableWidthOfLine` (open; put them back in the kit that uses the block).
