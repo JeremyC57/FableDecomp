@@ -43,4 +43,10 @@
 00c42ad0 EQ   122 next cc ??1CTableRow@@QAE@XZ ??_V@YAXPAX@Z=00bfeb1c
 00c42b50 EQ   39 next cc ?Add@CTableRow@@QAEXPAUCTableEntry@@@Z ?Grow@?$CPtrArray@PAUCBlendEntry@@@@QAEX=00c1e640
 00c42b80 EQ   18 next cc ?RemoveAt@CTableRow@@QAEXK@Z ?Remove@?$CPtrArray@PAUCBlendEntry@@@@QA=00c1e900
+00c1f550 EQ   67 next cc ??1CVtable_012b3420_Derived_00c1f550@@QAE@XZ __ehhandler$??1CVtable_012b3420_Derived_=01212688 __except_list=00000000 __except_list=00000000 ??1CSingleRowTable@@UAE@XZ=00c349c0 ??_7CVtable_012b3420@@6B@=012b3420 __except_list=00000000
+00c1f7e0 EQ   78 next cc ??0CVtable_012b34bc@@QAE@PAX@Z __ehhandler$??0CVtable_012b34bc@@QAE@PAX=01212728 __except_list=00000000 __except_list=00000000 ??_7CVtable_012b34bc@@6B@=012b34bc ??0CSingleRowTable@@QAE@XZ=00c34aa0 __except_list=00000000
+00c1f8a0 EQ   78 next cc ??0CVtable_012b34e0@@QAE@PAX@Z __ehhandler$??0CVtable_012b34e0@@QAE@PAX=01212748 __except_list=00000000 __except_list=00000000 ??_7CVtable_012b34e0@@6B@=012b34e0 ??0CEntryList@@QAE@XZ=00c34b30 __except_list=00000000
+00c1f960 EQ   78 next cc ??0CVtable_012b3504@@QAE@PAX@Z __ehhandler$??0CVtable_012b3504@@QAE@PAX=01212768 __except_list=00000000 __except_list=00000000 ??_7CVtable_012b3504@@6B@=012b3504 ??0CRowTable@@QAE@XZ=00c34dd0 __except_list=00000000
+00c1fb00 EQ   78 next cc ??0CVtable_012b354c@@QAE@PAX@Z __ehhandler$??0CVtable_012b354c@@QAE@PAX=012127a8 __except_list=00000000 __except_list=00000000 ??_7CVtable_012b354c@@6B@=012b354c ??0CEntryList@@QAE@XZ=00c34b30 __except_list=00000000
+00c1fbe0 EQ   78 next cc ??0CVtable_012b3570@@QAE@PAX@Z __ehhandler$??0CVtable_012b3570@@QAE@PAX=012127c8 __except_list=00000000 __except_list=00000000 ??_7CVtable_012b3570@@6B@=012b3570 ??0CRowTable@@QAE@XZ=00c34dd0 __except_list=00000000
 0 bad

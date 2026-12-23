@@ -19,14 +19,14 @@ def at(obj,a,want=None):
         if code==ret and len(code)>3: r.append((s['name'],R))
     return [x for x in r if want in (None,x[0])] or r
 E=os.environ['KEEP']+'/ITEM_TABLE_2/'; out=[]; o2=T3+'/old'; os.makedirs(o2,exist_ok=True); ENV=dict(os.environ,FABLE_ROOT=HT)
-for a in open(E+'rows.txt').read().split():
+ROWS=open(E+'rows.txt').read().split()+['00c1f550','00c1f7e0','00c1f8a0','00c1f960','00c1fb00','00c1fbe0']   # and the six caller rows
+for a in ROWS:
     f=glob.glob(HT+'/rebuild/src/compiled/*/*/*_%s.cpp'%a)[0]; ob='%s/%s.o.obj'%(o2,a); fl=(re.findall(r'// Flags: (/.+)',open(f,errors='replace').read())[:1] or [''])[0].split()
-    if '/EHsc' not in fl and a in ('00c349c0','00c34aa0','00c34b80','00c34e60','00c34f30'): fl.append('/EHsc')
+    if '/EHsc' not in fl and a in ('00c1f550','00c1f7e0','00c1f8a0','00c1f960','00c1fb00','00c1fbe0','00c349c0','00c34aa0','00c34b80','00c34e60','00c34f30'): fl.append('/EHsc')
     if not os.path.exists(ob):
         q=subprocess.run([sys.executable,'-I',W+'/tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py',f,ob]+fl,capture_output=True,text=True,timeout=100,stdin=subprocess.DEVNULL,env=ENV)
         if not os.path.exists(ob): print(a,'NO OLD OBJECT',q.stdout[-300:]); continue
-    leaf=re.search(r'// Leaf: (\S+)',open(glob.glob('rebuild/src/compiled/*/*/*_%s.cpp'%a)[0]).read())[1]
-    x,y=at(ob,int(a,16)),at('%s/%s.n.obj'%(T3,a),int(a,16),leaf)
+    l=re.search(r'// Leaf: (\S+)',open(glob.glob('rebuild/src/compiled/*/*/*_%s.cpp'%a)[0]).read()); x=at(ob,int(a,16)); leaf=l[1] if l else x[0][0]; y=at('%s/%s.n.obj'%(T3,a),int(a,16),leaf)
     hl=re.search(r'// Leaf: (\S+)',open(f,errors='replace').read()); x=[z for z in x if hl and z[0]==hl[1]] or x   # the leaf the old source states
     if len({z[0] for z in x})!=1 or y[0][0]!=leaf: print(a,'LOOK',[z[0] for z in x],[z[0] for z in y]); 
     if not x: continue

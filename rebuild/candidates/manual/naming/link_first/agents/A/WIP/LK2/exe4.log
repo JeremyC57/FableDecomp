@@ -1,0 +1,183 @@
+== gen_exe
+start-up table 490: with an object 489, objects that changed places 395, errors 1
+resources 11: HWB/1 15, HWB/2 396, HWB/200 16271, HWB/201 400, HWB/202 141, TEXTINCLUDE/1 11, TEXTINCLUDE/2 22, TEXTINCLUDE/3 3, 3/1 2216, 14/101 20, 16/1 784
+settings: /NOLOGO /INCREMENTAL:NO /NODEFAULTLIB /OPT:NOREF /OPT:NOICF /SAFESEH:NO /BASE:0x400000 /ALIGN:0x1000 /FILEALIGN:0x1000 /SUBSYSTEM:WINDOWS,4.0 /STACK:0x100000,0x1000 /HEAP:0x100000,0x1000 /ENTRY:WinMainCRTStartup /FIXED
+  error: 005da680 orders an export, retail has none: /EXPORT:?IncrementNumThingsKilled@CTCWeapon_Methods@@QAEXPAUThing@@@Z
+   rc 1, 4 s
+CHAIN FAILED at gen_exe
+Wed Dec 23 06:34:18 UTC 2026
+== gen_cut
+store rule: tables with type information 2665, stored 2665; code words behind their first slot 72257, stored 0
+objects 55346, changed 29327 (172 MB), could not be changed 0
+copies taken out: function 86443, alias 6948, table 17773
+tables: from an object 2501, written from the exe 2236 (end fixed by store<+datum+pdb 462, store+locator+pdb 374, store<+datum 372, store+table+datum+pdb 301, store+locator 199, store< 199, store+table+datum 181, store<+pdb 104, store 26, datum 8, datum+pdb 7, store+datum 2, store+table 1), open 139
+  open: no retail address 108, several addresses 31; reserved locator words 1359 + 1512
+  PDB slot count against the tables that are right in an object: equal 1469, PDB has more 41
+names that several rows claim: 147 (701 rows); their uses: row at the use's own address 15180, shared 3784, address not readable 1580, table of several addresses 428, row of another name 5; objects that mean several rows by one name 0
+private functions 3461 (copies differ 3447, calls one whose copies differ 12, an import library defines it too 2), copies 79050, needed by an object without a copy 29; uses of a weak name that go straight to the private function 220
+functions with equal copies that link.exe would refuse as defined twice 32, copies that take the selection `any` 112; objects that ordered an export 1
+   rc 0, 34 s
+== check_link after the cuts
+objects 55347, names defined 140901, functions and tables defined more than once 24517, names with a strong definition and another one 24, open names 2128, names of several rows 147, that still have a definition 0, that some other name supplies 0
+library names that only an alias asks for 0
+vendor objects 6: functions and constants 90, functions that an object of the link defines too 0, with more than one landed address 0
+  uses in row: right 317669, same 89, other 0, no_row 0, open 0
+  uses in table: right 42975, same 18, other 1, no_row 0, open 8
+  uses in tables written: right 52134, same 0, other 0, no_row 0, open 0
+  uses in vendor objects: right 64, same 0, other 0, no_row 0, open 0
+  uses in other code: right 3293, same 75, other 0, no_row 0, open 0
+  uses of private functions: right 254, same 1528, other 0, no_row 0, open 0
+  addresses of tables in row: right 17974, other 0, unknown 0, open 0
+  addresses of tables in other code: right 82, other 0, unknown 0, open 0
+  tables of the link 4876: no address 138, right 2501, written from the exe 2236, wrong 1
+   rc 0, 14 s
+== gen_vars
+writable variables 1008 (538 external, 470 file-local) in 778 objects; read-only 176, not touched
+go to one storage: 831 (428 external, 403 file-local) at 665 addresses; names for gen_data.py 706
+stay 177: no use at all 102, no use at a known address 61, a use that cannot be read, and no second fact 8, other objects use more there than its size 2, holds an address 1, another size than in the PDB 1, the address is not in .data 1, a word of retail's value lies inside the image 1
+addresses with more than one storage 73: 239 storages, 127 objects; one storage now 73
+start-up pointers 604 in 569 objects, cut 115 in 86; retail's table has 490 functions, with a pointer 489, objects with more than one pointer 16, after the cut 0
+variables that stay and lose their constructor 32 in 22 objects; address known only from a function that gen_cut.py took out 66 storages
+objects written 676 (3757 KB)
+   rc 0, 17 s
+== gen_reach, the list
+start set: row function 57079, start-up pointer 489, funclet 1040, table from the exe 2236, vendor object 1556, relocations of the data object to a function or a table 0; reached sections 83102; rows whose symbol is not in their object 0
+names that nobody supplies 2840; functions that nothing reaches and that use one 6049
+   rc 0, 5 s
+== gen_layouts
+open names 2128: 59 are data of a vendor object that is in retail byte for byte, 0 refused; blocks 85 with 331 address words, from strmiids.lib obj\i386\strmiids.obj 31, dxguid.lib obj\i386\dxguid.obj 16, libvorbis-1.0.1 lib/window.c 9, libvorbis-1.0.1 lib/psy.c 4, libvorbis-1.0.1 lib/lsp.c 3, libvorbis-1.0.1 lib/registry.c 3, libvorbis-1.0.1 lib/res0.c 3, dinput8.lib obj\i386\dilib2.obj 2, libvorbis-1.0.1 lib/floor1.c 2, libvorbis-1.0.1 lib/lookup.c 2, dinput8.lib obj\i386\dilib3.obj 2, dinput8.lib obj\i386\dilib1.obj 2, dinput8.lib obj\i386\dilib5.obj 2, libogg-1.1.1 src/framing.c 1, libogg-1.1.1 src/bitwise.c 1, libvorbis-1.0.1 lib/floor0.c 1, libvorbis-1.0.1 lib/mapping0.c 1
+   rc 0, 3 s
+== gen_data
+open data names 1811: made 1701, alias 110; with a second fact 951; variables taken out of objects 706
+  made, size from: variable of an object 996, PDB variable 478, basic type 440, pointer 106, PDB variable, other name 75, layout 73, declared bytes 61, vendor source 58, declared type 43, declared array 28, PDB class 25, end marker 16, uses, zero part 6, interface id 1, declared pointers 1
+  sections: .rdata 164 names in 600648 bytes, .data 593 names in 273956 bytes, .bss 1649 names in 550420 bytes, .rdata 0 names in 5088 bytes, _PDATA 1 names in 115544 bytes
+  alias of: table 54, constant that the compiler makes 39, variable of an object 17
+words inside the image, in all names looked at: address 215, number 5897, undecided 0; relocations in data.obj 539, of them to text 166, to bytes without a name 5, to blocks without a name 303 (38 blocks)
+gap words set to zero, by kind: class tables 81522, to .text 4476, to .rdata 2563, to .data 4, to the headers 3
+gap words set to zero 88568: .rdata 85368, .data 3200; uses that reach between the names 13, to a word that is zero in the build and not in retail 2
+   rc 0, 33 s
+== lk_unreached.obj
+lk_unreached.cpp
+   rc 0, 0 s
+== gen_reach
+start set: row function 57079, start-up pointer 489, funclet 1040, table from the exe 2236, data object 5, vendor object 1556, relocations of the data object to a function or a table 47; reached sections 83108; rows whose symbol is not in their object 0
+names that nobody supplies 323: with a reached use 0, only unreached uses 323
+sections that are no COMDAT, use something and are not reached 78; names open in addition if they counted as reached 0: 
+unreached sections taken out 2996 in 921 objects (1333 use such a name, the others need one of them or belong to it); uses trapped 0; objects written 921 (9718 KB)
+   rc 0, 10 s
+== check_link of the finished objects
+vendor objects 6: functions and constants 90, functions that an object of the link defines too 0, with more than one landed address 0
+  uses in row: right 317669, same 89, other 0, no_row 0, open 0
+  uses in table: right 42975, same 18, other 1, no_row 0, open 0
+  uses in tables written: right 52134, same 0, other 0, no_row 0, open 0
+  uses in vendor objects: right 64, same 0, other 0, no_row 0, open 0
+  uses in other code: right 3293, same 75, other 0, no_row 0, open 0
+  uses of private functions: right 254, same 1528, other 0, no_row 0, open 0
+  addresses of tables in row: right 18043, other 0, unknown 0, open 0
+  addresses of tables in other code: right 82, other 0, unknown 0, open 0
+  after gen_reach.py: rows without their function 0, names nobody defines 0, of them not on its open list 0, reached uses of __lk_unreached 0
+  start set: row function 57079, start-up pointer 489, funclet 1040, table from the exe 2236, data object 5, vendor object 1556, relocations of the data object to a function or a table 47; reached sections 83101
+  tables of the link 4832: no address (nothing reaches it) 94, right (nothing reaches it) 30, right (reached) 2471, written from the exe (reached) 2236, wrong (nothing reaches it) 1
+   rc 0, 22 s
+== check_data
+names 2407 in 5 sections; uses 29202, of them before the name or 128 KB behind it 5, comparisons with an address that is no value of the name 2, names without a readable use 2, tables behind an alias 24, object variables 632, compiler constants with several retail addresses 62, object variables with another first value than retail 3, start-up pointers 489, file-local variables that objects keep 2, blocks without a name of vendor data 27, relocations 539, relocations in data without a name 324, relocations to bytes without a name 17, relocations behind the last offset the code uses 136, gap words that are zero 88568, number words 5905
+errors: address 0, imports 0, object 0, tables 0, double 0, startup 0, bytes 0, words 0, gaps 0
+CHECK OK
+   rc 0, 44 s
+== open_report
+before 641, closed 641, still open 0, new 0, closed without an explanation 0
+  contradiction 91: no object has the name any more 42, bound by address 17, function cut 17, bound by address + function cut 11, alias 4, still open 0
+  data 141: data object 100, no object has the name any more 29, alias 10, library 2, still open 0
+  differs_only 161: function cut 96, no object has the name any more 53, defined 12, still open 0
+  no alias line 1: data object 1, still open 0
+  no_address 176: function cut 140, no object has the name any more 31, defined 4, bound by address + function cut 1, still open 0
+  one_fact 4: bound by address + function cut 2, defined 2, still open 0
+  private 18: defined 9, bound by address + function cut 7, function cut 1, no object has the name any more 1, still open 0
+  shifted 39: bound by address + function cut 23, no object has the name any more 9, bound by address 6, defined 1, still open 0
+  target 9: bound by address 4, defined 2, library 1, no object has the name any more 1, bound by address + function cut 1, still open 0
+  vendor 1: defined 1, still open 0
+  open: 
+  open names that no kit and no announcement covers: 0 of 0, of them with a claimed row 0
+  tables, no retail address 55: no landed row stores it, nothing reaches it
+  tables, no retail address 50: no object of the link has it any more
+  tables, no retail address 4: right in its object
+  tables, no right copy 1: right in its object
+  tables, no right copy 2: written from the exe
+  tables, several addresses 19: each store goes to the table at its own address; nothing reaches the name itself
+  tables, several addresses 12: each store goes to the table at its own address; the name itself is gone
+  tables, several addresses 37: no object of the link has it any more
+  tables, several addresses 5: right in its object
+  tables, several addresses 4: written from the exe
+   rc 0, 21 s
+== find_addresses
+objects 55346, known addresses 87908; numbers inside the image without a relocation 9032: class table (reached) 4, function (not reached) 13, function (reached) 77, unknown (not reached) 2855, unknown (reached) 6083
+   rc 0, 81 s
+== gap_words
+words set to zero 88568: other copy (start is reached) 80896, type info (start is not reached) 5839, other copy (start is not reached) 1795, behind (start is reached) 21, type info (start is reached) 17
+variables of data.obj with such words behind them, used by reached code: 9
+  0129d788 ?g_DeclarationDebugging@@3QBU_D3DVERTEXELEMENT9@@B: size 40, words 6
+  012acbf4 _IID_IDirectInput8W: size 16, words 5
+  0139ca20 ?g_AudioClockRate@@3_JA: size 8, words 4
+  0129d6d0 ?g_DeclarationPosColTex1@@3QBU_D3DVERTEXELEMENT9@@B: size 32, words 1
+  0129d708 ?g_Declaration2D@@3QBU_D3DVERTEXELEMENT9@@B: size 40, words 1
+  0129d748 ?g_DeclarationVertexPos@@3QBU_D3DVERTEXELEMENT9@@B: size 16, words 1
+  012a9934 _IID_IGraphBuilder: size 16, words 1
+  012ab184 _CLSID_FilterMapper: size 16, words 1
+  012ab884 ?MEDIATYPE_Video@@3UGUID@@B: size 16, words 1
+   rc 0, 14 s
+== check_copies, four lists
+1. private copies that reached code uses 3 (3 uses): equal to retail 3, differs 0, not read 0
+   uses that cannot be read 0: none
+   names 1 of 3461 private names; uses from exception code 3 (equal to retail 3)
+2. rows without a name of their own (funclets): placed by its object 1366
+   uses of functions in proven code 435457: its own name 411233, alias of the row 17053, moved to the row 4404, a static with retail's bytes 2445, a copy with retail's bytes 197, in a copy that the linker leaves out 125; faults 0, of them wrong in the finished link 0; settled here and wrong there 0
+   given places 1251 in 868 lines: A settled 248, A (known) settled 1, A (placeholder) settled 174, B settled 741, B (undefined callee) settled 85, in an open kit settled 2
+3. class tables that are reached and not retail's: none
+4. start-up functions that are none of retail's table 115 in 86 objects; their pointer is still there 0
+CHECK OK
+   rc 0, 24 s
+CHAIN OK
+Wed Dec 23 06:39:40 UTC 2026
+chainrun.sh ended rc 0
+Wed Dec 23 06:39:40 UTC 2026
+== gen_exe
+start-up table 490: with an object 489, objects that changed places 395, errors 0
+resources 11: HWB/1 15, HWB/2 396, HWB/200 16271, HWB/201 400, HWB/202 141, TEXTINCLUDE/1 11, TEXTINCLUDE/2 22, TEXTINCLUDE/3 3, 3/1 2216, 14/101 20, 16/1 784
+settings: /NOLOGO /INCREMENTAL:NO /NODEFAULTLIB /OPT:NOREF /OPT:NOICF /SAFESEH:NO /BASE:0x400000 /ALIGN:0x1000 /FILEALIGN:0x1000 /SUBSYSTEM:WINDOWS,4.0 /STACK:0x100000,0x1000 /HEAP:0x100000,0x1000 /ENTRY:WinMainCRTStartup /FIXED
+   rc 0, 4 s
+== check_link of the sorted objects
+vendor objects 6: functions and constants 90, functions that an object of the link defines too 0, with more than one landed address 0
+  uses in row: right 317669, same 89, other 0, no_row 0, open 0
+  uses in table: right 42975, same 18, other 1, no_row 0, open 0
+  uses in tables written: right 52134, same 0, other 0, no_row 0, open 0
+  uses in vendor objects: right 64, same 0, other 0, no_row 0, open 0
+  uses in other code: right 3293, same 75, other 0, no_row 0, open 0
+  uses of private functions: right 254, same 1528, other 0, no_row 0, open 0
+  addresses of tables in row: right 18043, other 0, unknown 0, open 0
+  addresses of tables in other code: right 82, other 0, unknown 0, open 0
+  after gen_reach.py: rows without their function 0, names nobody defines 0, of them not on its open list 0, reached uses of __lk_unreached 0
+  start set: row function 57079, start-up pointer 489, funclet 1040, table from the exe 2236, data object 5, vendor object 1556, relocations of the data object to a function or a table 47; reached sections 83101
+  tables of the link 4832: no address (nothing reaches it) 94, right (nothing reaches it) 30, right (reached) 2471, written from the exe (reached) 2236, wrong (nothing reaches it) 1
+   rc 0, 23 s
+== link.exe
+     381 s  Searching libraries
+     381 s  Finished searching libraries
+     396 s  end, rc 0; CPU 322 s in the program, 12 s in the system; largest process 209 MB; messages LNK4108 1
+   rc 0, 399 s
+== check_exe
+  error: row 00bfee7a is not in the exe, or not found
+  error: row 00bfeed8 is not in the exe, or not found
+  error: row 00c021f0 is not in the exe, or not found
+  error: row 00c02240 is not in the exe, or not found
+  error: row 00c02310 is not in the exe, or not found
+  error: row 00c02350 is not in the exe, or not found
+  error: row 00c038d0 is not in the exe, or not found
+  error: row 00c039f0 is not in the exe, or not found
+  error: row 00c03b80 is not in the exe, or not found
+  error: import that retail does not have: msvcp71.dll ?reserve@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z
+  error: start-up pointer to 004012c0 (?Calc@CCRC@@SIKKPBXK@Z in 004014a0): none of retail's
+EXE FAILED: 9008 errors
+   rc 1, 16 s
+CHAIN FAILED at check_exe
+Wed Dec 23 06:47:02 UTC 2026
+chainrun.sh ended rc 1

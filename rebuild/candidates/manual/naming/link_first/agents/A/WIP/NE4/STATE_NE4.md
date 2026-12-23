@@ -140,3 +140,13 @@
 - KIT 1 HANDED OVER AGAIN at dc5d55518e (PRECHECK_PASS 29/29, orphan_check rc 0, ship rc 0). Builder patch: keep/unwind_self.patch. NEXT: ITEM_TABLE_2 tests, inputs, build.
 - MAIN: kit 1 is queued, unwind_self.patch is on FullDecomp. ITEM_TABLE_2: build on current FullDecomp, HAND OVER ONLY AFTER main says kit 1 has landed. edit_tests.py written (51 tests)
 - ITEM_TABLE_2 tests 51/51 PASS (L/t3). NEXT mutants.py, inputs.py, README
+- MAIN: kit 1 LANDED as 3b2748c4d1. Merge FullDecomp, build ITEM_TABLE_2 on it, hand over when pre-check + strict leaf pass; queue is empty
+- ITEM_TABLE_2: hand.py (names by relocation pairs, L/hand2.tsv 63 lines), mutants.py 148 (full run L/mut2.log). NEXT inputs.py, README
+- worktree on FullDecomp with kit 1; edit.py + edit_tests.py applied
+- ITEM_TABLE_2 inputs done; build 1: L/run2_1.log
+- build 2 L/run2_2.log: 82 rows proven, strict 86/86; EXPECTED_MOVES.tsv still to write from the pre-check
+- MAIN: extra row 0x005DA680 CTCWeapon::IncrementNumThingsKilled: remove __declspec(dllexport) (no export dir in Fable.exe), on engine/CTCWeapon.h if possible, own kit (e.g. NE3_WEAPON_KILLS_1) since ITEM_TABLE_2 is built
+- MAIN: after ITEM_TABLE_2, small kit with 0x005DA680 + 0x00C33120 + 0x00C3FD20 (claimed for me): their deleting dtors call ??3@YAXPAX@Z but retail calls _CodaFree 0x00C3C370 (at 0x00C33181 / 0x00C3E501, link_first/LIB_NAMES.tsv). Look at B's kit B_SALREVERB_1 (agents/B/kits) and the shared header of CCodaObjectBase; use shared classes; check retail bytes at both places first.
+- ITEM_TABLE_2 now: six item rows (00c1f550 7e0 8a0 960 fb00 fbe0) join, they call the ctors/dtor under old names (gate 3b RESIDUAL). Table classes move to new header libpk/CItemTable.h (callers.py), CItem.h includes it. Then hand.py, funclets.py, pairs.py, inputs.py, edits.patch (new file: git add -N), build 3.
+- build 3: L/run2_3.log
+- builder takes no NEW header: instead macro FABLE_RETAIL_CITEM_TABLES_ONLY in CItem.h for the 6 item rows. build 4: L/run2_4.log
