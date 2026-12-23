@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 3978 landed candidate objects
+orphan check: preprocessor cache 4136 hits, 7 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3978 hits (165 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CEngineWorldMap@@QAE@ABVCEngineInit@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCEngineWorldMap@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCStaticMapBankFile@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameEnd@CEngineSurfaceCompositionManager@@UAEXABVCEngineComponentParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDataFormatVersion@CLipSyncDataBank@@UAEKXZ: 2 landed objects define or reference it, 2 not cleared
+  ?PrepareDataForInclusion@CLipSyncDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z: 2 landed objects define or reference it, 2 not cleared
+  ?PrepareDataForInclusion@CMeshDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetNonCached@CBankFileAsync@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared

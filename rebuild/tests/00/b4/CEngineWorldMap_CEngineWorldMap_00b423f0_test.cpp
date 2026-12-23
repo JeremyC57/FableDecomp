@@ -3,7 +3,7 @@
 #include <cstring>
 #include <new>
 // Behaviour test for 00b423f0 CEngineWorldMap::CEngineWorldMap: base and member constructors run once each (the list header is
-// self-linked, the bank file is flagged static), the quality is clamped to 0..10 and the flag bit and defaults are set.
+// self-linked, the bank file gets SetNonCached(true)), the quality is clamped to 0..10 and the flag bit and defaults are set.
 static int g_component = 0, g_strings = 0, g_banks = 0, g_staticSet = 0;
 class CEngineComponent { public:                          // vtable 0x012A2544
     virtual void v00() {}
@@ -44,12 +44,12 @@ public:
     unsigned char _body[0x14c - 4];
     RTL_CRITICAL_SECTION_ CriticalSection;         // +0x14c
     CBankFileAsync() { ++g_banks; }
-    void SetIsStaticMap(bool isStaticMap) { g_staticSet = isStaticMap ? 1 : 2; }
+    void SetNonCached(bool non_cached) { g_staticSet = non_cached ? 1 : 2; }
 };
 class CStaticMapBankFile : public CBankFileAsync { // vtable 0x012A1EE4
 public:
     virtual void v00() {}
-    CStaticMapBankFile() { SetIsStaticMap(true); }
+    CStaticMapBankFile() { SetNonCached(true); }
 };
 struct CEngineWorldMapSettings {                   // local model of the settings record passed in
     unsigned char _pad0[0x5c];

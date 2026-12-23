@@ -1,0 +1,3 @@
+  NEW_OK ??_7CEngineWorldMap@@6B@ 012a1f50
+  STOP NEW_WRONG ??_7CStaticMapBankFile@@6B@: ??_7CStaticMapBankFile@@6B@ retail 012a1ee4 slots 20 BAD notes 0 | 16 BAD 009cc9f0 ?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z want ?PrepareDataForInclusion@CBankFile;?PrepareDataForInclusion@CBankFile@@QAEXJA
+VTBETTER 00b43320 tables compared: HEAD 0 of 0, now 2 of 2; cured or new 1, gone 0, stopping 1

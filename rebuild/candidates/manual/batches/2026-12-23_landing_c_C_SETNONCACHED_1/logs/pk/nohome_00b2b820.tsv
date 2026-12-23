@@ -1,0 +1,13 @@
+??$_Destroy@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@YAXPAV?$CCountedPointer@VCCompositeSurfaceCache@@@@@Z
+??0?$_List_iterator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??C?$CCountedPointer@VCCompositeSurfaceCache@@@@QBEPAVCCompositeSurfaceCache@@XZ
+??D?$_List_iterator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QBEAAV?$CCountedPointer@VCCompositeSurfaceCache@@@@XZ
+??E?$_List_iterator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAEAAU01@XZ
+??_G?$CCountedPointer@VCCompositeSurfaceCache@@@@QAEPAXI@Z
+?GetReferenceCount@?$CCountedPointer@VCCompositeSurfaceCache@@@@QBEKXZ
+?Sizeof@CGraphicFrame@@QBEKXZ
+?begin@?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@2@XZ
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@2@I@Z
+?end@?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@2@XZ
+?erase@?$list@V?$CCountedPointer@VCCompositeSurfaceCache@@@@V?$allocator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCCompositeSurfaceCache@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCompositeSurfaceCache@@@@@std@@@2@U32@@Z

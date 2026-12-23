@@ -20,8 +20,7 @@
 //   GetBestCompressedBooleanAlphaTextureFormat 0x009BE8B0 / GetBestSignedTextureFormat 0x009BE590 (all `CPixelFormat&`, Ego_r.pdb),
 //   CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CShaderResource::GetVertexShader(const CCharString&) const
 //   0x00A5D5F0, operator+(const CWideString&, const unsigned short*) 0x0099BF30, CWideString::operator= 0x0099B7D0, ~CWideString
-//   0x0099B510, CGraphicDataBank::Initialise 0x009FD4E0, CBankFile::SetIsStaticMap 0x009D5230 (empty `ret 4`; established
-//   descriptive name), CGPUScratchBufferTextureManager::AllocteMemoryPage 0x00F37660 / AllocateTexture 0x00F37440.
+//   0x0099B510, CGraphicDataBank::Initialise 0x009FD4E0, CBankFileAsync::SetNonCached 0x009D5230 (empty `ret 4`), CGPUScratchBufferTextureManager::AllocteMemoryPage 0x00F37660 / AllocateTexture 0x00F37440.
 // Inline (expanded): the STLport list / map constructors, CPixelFormat() x4 (-1), the pair<long,long> array constructors (two
 //   16-iteration loops), CEngineResourceManager::GetVShaderResource (bank 13 at +0x2A28) / PeekWriteableEngineCachePath (+0x2AD0) /
 //   GetGPUScratchBufferTextureManager (+0x3190), CVertexShader::operator= and the temporary's ~CVertexShader, CGraphicDataBankInit()
@@ -45,6 +44,14 @@
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_GFGETTOPBIT_FORCEINLINE
+#define FABLE_RETAIL_CGRAPHICDATABANK_SURFACECOMPOSITION_ASYNC
+#define FABLE_RETAIL_CBANKFILEASYNC_SETNONCACHED
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS     // the retail CBankFile / CBankFileAsync classes; the other headers keep the forms this row had
+#include "engine/CBankFileAsync.h"
+#undef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_DEF_CLASS_BASE                  // the polymorphic retail CResource
+#define FABLE_RETAIL_VT_CENGINESURFACECOMPOSITIONMANAGER
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #include "engine/CEngineSurfaceCompositionManager.h"
 #include "engine/CEngineResourceManager.h"
 #include "engine/CDisplayManager.h"
@@ -88,11 +95,11 @@ CEngineSurfaceCompositionManager::CEngineSurfaceCompositionManager()
     init.GenerateMipmaps = false;
     init.AllowDither = false;
     IntermediateBankFile.Initialise(init);
-    IntermediateBankFile.SetIsStaticMap(true);
+    IntermediateBankFile.SetNonCached(true);
     CompletedBankFile.Initialise(init);
-    CompletedBankFile.SetIsStaticMap(true);
+    CompletedBankFile.SetNonCached(true);
     CustomTextureBankFile.Initialise(init);
-    CustomTextureBankFile.SetIsStaticMap(true);
+    CustomTextureBankFile.SetNonCached(true);
     CompressedAlphaPixelFormat = CompletedBankFile.GetPixelFormat(CGraphicDataBank::TEXTURE_TYPE_ALPHA);
     CompressedOpaquePixelFormat = CompletedBankFile.GetPixelFormat(CGraphicDataBank::TEXTURE_TYPE_OPAQUE);
     CGPUScratchBufferTextureManager& scratch = NEngineInternal::GPResourceManager->GetGPUScratchBufferTextureManager();

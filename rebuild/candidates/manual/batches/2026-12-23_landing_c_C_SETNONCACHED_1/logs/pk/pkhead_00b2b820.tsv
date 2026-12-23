@@ -1,0 +1,6 @@
+# leaf ?FrameEnd@CSurfaceCompositionFrameEnd@@QAEXABVCEngineComponentParams@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?Sizeof@CGraphicFrameMethods@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@CCachePointer@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCachePointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetResourceBank@CSurfaceCompositionFrameEnd@@QAEPAVCResourceBank@@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_GCCachePointer@@QAEPAXI@Z
