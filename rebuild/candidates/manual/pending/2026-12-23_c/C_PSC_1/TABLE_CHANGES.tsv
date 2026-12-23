@@ -1,0 +1,19 @@
+action	symbol	target	witness	note
+delete	?CPSCEmitterGeneric_Destruct@@YIXPAX@Z	0099a300	00b15b20	respell_batch C_PSC_1: every binder of this spelling is respelt (00b15b20)
+delete	?CPSCOrbit_dtor@@YIXPAUCPSCOrbit@@@Z	0099a300	00b17930	respell_batch C_PSC_1: every binder of this spelling is respelt (00b17930)
+delete	?DestructFirstMember_0075f2b0@@YIXPAX@Z	0075f2b0	00b15b20	respell_batch C_PSC_1: every binder of this spelling is respelt (00b15b20)
+delete	?Dtor@CPSCBase@@QAEXXZ	0099a300	00af2af0	respell_batch C_PSC_1: every binder of this spelling is respelt (00af2af0)
+add	?AddToBoundingSphere@CPSCBase@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z	00af2a30	00af2a30	respell_batch C_PSC_1: the PDB spelling, bound by 00af2a30
+add	?ClearAllPrimitives@CPSCBase@NParticleEngine@@UAEXPAVCIEngine@@AAVCEnginePrimitiveHandle@@@Z	00af2ac0	00af2ac0	respell_batch C_PSC_1: the PDB spelling, bound by 00af2ac0
+add	??_GCPSCBase@NParticleEngine@@UAEPAXI@Z	00af2af0	00af2af0	respell_batch C_PSC_1: the PDB spelling, bound by 00af2af0
+add	?GFPackFloat@@YIKMKMMK@Z	00af8d50	00af8d50	respell_batch C_PSC_1: the PDB spelling, bound by 00af8d50
+add	??1CPSCUpdateNormal@NParticleEngine@@UAE@XZ	00b0ca90	00b0ca90	respell_batch C_PSC_1: the PDB spelling, bound by 00b0ca90
+add	??_GCPSCUpdateNormal@NParticleEngine@@UAEPAXI@Z	00b0f990	00b0f990	respell_batch C_PSC_1: the PDB spelling, bound by 00b0f990
+add	?GetComponentCost@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b0fbe0	00b0fbe0	respell_batch C_PSC_1: the PDB spelling, bound by 00b0fbe0
+add	??_GCPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z	00b15b20	00b15b20	respell_batch C_PSC_1: the PDB spelling, bound by 00b15b20
+add	??1?$CCountedPointer@VCCardinalSpline@@@@QAE@XZ	0075f2b0	00b15b20	respell_batch C_PSC_1: the PDB spelling, bound by 00b15b20
+add	?GetComponentCost@CPSCOrbit@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b16210	00b16210	respell_batch C_PSC_1: the PDB spelling, bound by 00b16210
+add	?GetGUIName@CPSCOrbit@NParticleEngine@@UBE?AVCCharString@@XZ	00b17910	00b17910	respell_batch C_PSC_1: the PDB spelling, bound by 00b17910
+add	??_GCPSCOrbit@NParticleEngine@@UAEPAXI@Z	00b17930	00b17930	respell_batch C_PSC_1: the PDB spelling, bound by 00b17930
+add	?GetComponentCost@CPSCAttractor@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b17990	00b17990	respell_batch C_PSC_1: the PDB spelling, bound by 00b17990
+add	?DatabaseCopy@CPSCAttractor@NParticleEngine@@UAEXABVCPSCBase@2@@Z	00b18060	00b18060	respell_batch C_PSC_1: the PDB spelling, bound by 00b18060
