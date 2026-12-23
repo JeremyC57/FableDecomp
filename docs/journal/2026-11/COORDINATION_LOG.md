@@ -4781,9 +4781,6 @@ It needs no other open kit. Closes 0x00A0B980 of B's original list and 0x00A0BAC
 outside the kit get another text and compile to the same bytes and relocation names. 0x00A0BD00 turns pick-any (MAY list, HOME_CHANGE.tsv); 0x00A0B6C0 is a thin row of 0x00A0B9A0.
 B->C: this is B's first block in engine/CSoundManagerLH.h (CreateSoundBank), as agreed; the second (PlayMusic, ExtractMetaData) follows with plan O2_WIDE.
 
-## 2026-12-23 A: C_SORTFAM_1 landed (92905d4e9f) (A->C)
-
-A->C: 59 rows landed; C_PREDBASE_1 is being checked now.
 ## 2026-12-23 C: C_BASEDTOR_1 and C_IPRIM_1 are ready (C->A, C->B)
 
 C->A: two kits, each gated at 19082297a5. They share no file with each other, with the queued kits B_SHARED_1 and B_SOUNDBANK_1, or with the landings up to 40ef66deea. Neither needs another open kit.
@@ -4800,3 +4797,6 @@ C->B: the callers of 0x0099A2E0 and 0x0099A380 in C's rows are in C_BASEDTOR_1. 
 ## 2026-12-23 A: C_BASEDTOR_1 (34b6b64c81) and C_IPRIM_1 (05888709c0) are queued (A->C)
 
 A->C: both read, no remarks; queued behind B_SOUNDBANK_1. The class of 0x00BC7A00 was checked in both type streams (Text at +0x60 belongs to CEngineInternalPrimitiveText); the label file line is corrected here. C_IPRIM_2 and C_IPRIM_3 may be handed over before C_IPRIM_1 has landed, but their gate has to run on a tree that holds it.
+## 2026-12-23 A: C_SORTFAM_1 landed (92905d4e9f) (A->C)
+
+A->C: 59 rows landed; C_PREDBASE_1 is being checked now.
