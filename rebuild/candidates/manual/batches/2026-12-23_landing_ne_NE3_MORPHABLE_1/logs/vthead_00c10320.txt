@@ -1,0 +1,45 @@
+00c10320.obj ??_7CContainerA_00c10320@@6B@ retail 012b1c40 slots 12 BAD notes 0
+  BOUND 012b1c40 from the landed bindings; stored by the instruction at 00c09f4d, 00c0a5f0, 00c0a6ff
+  0 BAD 00c0a010 ?v00@CRoot_00c10320@@UAEXXZ want ?IsEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHPBUCListItem@@0@Z
+  1 BAD 00c0a040 ?v04@CRoot_00c10320@@UAEXXZ want ?IsLess@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHPBUCListItem@@0@Z
+  2 BAD 00c0a060 ?v08@CRoot_00c10320@@UAEXXZ want ?IsKeyEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHABKPBUCListItem@@@Z
+  3 BAD 00c0a080 ?v0C@CRoot_00c10320@@UAEXXZ want ?IsKeyLess@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHPBKPAUCListItem@@@Z
+  4 BAD 00c0a450 ?v10@CRoot_00c10320@@UAEXXZ want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c09bc0 ?v14@CRoot_00c10320@@UAEXXZ want ?MorphToArray@?$PKCTRList@UCListItem@@@@UAEXXZ
+  6 BAD 00c09bd0 ?v18@CRoot_00c10320@@UAEXXZ want ?MorphToTree@?$PKCTRList@UCListItem@@@@UAEXXZ
+  7 BAD 00c09be0 ?v1C@CRoot_00c10320@@UAEXXZ want ?Find@?$PKCTRList@UCListItem@@@@UAEPAUCListItem@@PBU2@@Z
+  8 BAD 00c09c00 ?v20@CRoot_00c10320@@UAEXXZ want ?Remove@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z
+  9 BAD 00c09c20 ?v24@CRoot_00c10320@@UAEXXZ want ?Add@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z
+  10 BAD 00c0a0a0 ?v28@CRoot_00c10320@@UAEXXZ want ?ForEach@?$PKCTRList@UCListItem@@@@UAEXPAX@Z
+  11 BAD 00c09c40 ?First@CRoot_00c10320@@UAEPAUIEntry_00c10320@@XZ want ?GetFirst@?$PKCTRList@UCListItem@@@@UAEPAUCListItem@@XZ
+  RETAIL_LONGER next dword 00c09c50 is a manifest function start
+00c10320.obj ??_7CContainerB_00c10320@@6B@ retail 012b1b78 slots 12 BAD notes 0
+  BOUND 012b1b78 from the landed bindings; stored by the instruction at 00c09b8d, 00c0a640, 00c0a726
+  0 BAD 00c09d20 ?v00@CRoot_00c10320@@UAEXXZ want ?IsEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHPBUCListItem@@0@Z
+  1 BAD 00c09d50 ?v04@CRoot_00c10320@@UAEXXZ want ?IsLess@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHPBUCListItem@@0@Z
+  2 BAD 00c09d70 ?v08@CRoot_00c10320@@UAEXXZ want ?IsKeyEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHABKPBUCListItem@@@Z
+  3 BAD 00c09d90 ?v0C@CRoot_00c10320@@UAEXXZ want ?IsKeyLess@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHPBKPAUCListItem@@@Z
+  4 BAD 00c09dc0 ?v10@CRoot_00c10320@@UAEXXZ want ?VecDel@T@@QAEPAXI@Z
+  5 BAD 00c09bc0 ?v14@CRoot_00c10320@@UAEXXZ want ?MorphToArray@?$PKCTRList@UCListItem@@@@UAEXXZ
+  6 BAD 00c09bd0 ?v18@CRoot_00c10320@@UAEXXZ want ?MorphToTree@?$PKCTRList@UCListItem@@@@UAEXXZ
+  7 BAD 00c09be0 ?v1C@CRoot_00c10320@@UAEXXZ want ?Find@?$PKCTRList@UCListItem@@@@UAEPAUCListItem@@PBU2@@Z
+  8 BAD 00c09c00 ?v20@CRoot_00c10320@@UAEXXZ want ?Remove@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z
+  9 BAD 00c09c20 ?v24@CRoot_00c10320@@UAEXXZ want ?Add@?$PKCTRList@UCListItem@@@@UAEXPAUCListItem@@@Z
+  10 BAD 00c0a0a0 ?v28@CRoot_00c10320@@UAEXXZ want ?ForEach@?$PKCTRList@UCListItem@@@@UAEXPAX@Z
+  11 BAD 00c09c40 ?First@CRoot_00c10320@@UAEPAUIEntry_00c10320@@XZ want ?GetFirst@?$PKCTRList@UCListItem@@@@UAEPAUCListItem@@XZ
+  RETAIL_LONGER next dword 00c09c50 is a manifest function start
+00c10320.obj ??_7CRoot_00c10320@@6B@ retail 012b1ab0 slots 12 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CRoot_00c10320@@UAEXXZ want ;__purecall
+  1 BAD 00bfea08 ?v04@CRoot_00c10320@@UAEXXZ want ;__purecall
+  2 BAD 00bfea08 ?v08@CRoot_00c10320@@UAEXXZ want ;__purecall
+  3 BAD 00bfea08 ?v0C@CRoot_00c10320@@UAEXXZ want ;__purecall
+  4 BAD 00c09890 ?v10@CRoot_00c10320@@UAEXXZ want ??_GCTypedListBase@@UAEPAXI@Z
+  5 BAD retail slot 756f6853 is not a code address in .text (our vftable longer than retail?)
+  6 BAD retail slot 6820646c is not a code address in .text (our vftable longer than retail?)
+  7 BAD retail slot 20657661 is not a code address in .text (our vftable longer than retail?)
+  8 BAD retail slot 63656863 is not a code address in .text (our vftable longer than retail?)
+  9 BAD retail slot 2064656b is not a code address in .text (our vftable longer than retail?)
+  10 BAD retail slot 73726966 is not a code address in .text (our vftable longer than retail?)
+  11 BAD retail slot 2e2e2e74 is not a code address in .text (our vftable longer than retail?)
+GATE2 BAD

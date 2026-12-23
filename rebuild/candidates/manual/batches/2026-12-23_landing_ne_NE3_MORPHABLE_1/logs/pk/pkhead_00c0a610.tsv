@@ -1,0 +1,5 @@
+# leaf ??0CItemList@@QAE@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CTypedListBase@@QAE@PAUCListImpl@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L339
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CItemList@@QAE@J@Z

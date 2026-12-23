@@ -1,0 +1,9 @@
+01211f10.obj ??_7PKCContainer_00c17b70@@6B@ retail 012b2db0 slots 15 OK notes 0
+  BOUND 012b2db0 from the landed bindings; stored by the instruction at 00c17ad0, 00c17ae2, 00c17af8
+  14 OK 00c17af0 ??_EPKCContainer_00c17b70@@UAEPAXI@Z ??_G by name
+  END next table 012b2dec starts here, stored by the instruction at 00c17b2d
+01211f10.obj ??_7PKCTRMorphable@@6B@ retail 012b2dec slots 15 OK notes 0
+  BINDING_BY_KIT 012b2dec: HEAD binds no such name; HEAD's names of this address: ??_7CMorphableNode_00c185b0@@6B@, ??_7CPixelShaderData@@6B@
+  BOUND 012b2dec from the landed bindings; stored by the instruction at 00c17b2d, 00c185da
+  14 OK 00c18a20 ??_EPKCTRMorphable@@UAEPAXI@Z ??_G by name
+GATE2 OK

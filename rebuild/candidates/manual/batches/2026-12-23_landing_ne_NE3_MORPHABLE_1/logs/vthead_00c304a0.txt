@@ -1,0 +1,6 @@
+00c304a0.obj ??_7CVtable_012b4bd8@@6B@ retail 012b4bd8 slots 1 BAD notes 0
+  BOUND 012b4bd8 from the landed bindings; stored by the instruction at 00c3036d, 00c304d0, 00c306fd
+  0 BAD 00c30210 ?v00@CVtable_012b4bd8@@UAEXXZ want ?EqualValue@CEventCriteriaComparator@@UAEHPBX0@Z
+  RETAIL_LONGER next dword 00c30230 is a manifest function start
+??_7CVtable_012b4bd8_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

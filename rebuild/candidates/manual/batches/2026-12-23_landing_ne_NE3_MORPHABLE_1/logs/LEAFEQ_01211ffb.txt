@@ -1,0 +1,10 @@
+LEAFEQ_EH funclet: label $L413 in HEAD, $L729 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CFlatNode_00c185b0@@QAE@J@Z -> ??0PKCTRArray@@QAE@I@Z
+LEAFEQ_EH map line used: ??0CMorphableNode_00c185b0@@QAE@J@Z -> ??0PKCTRMorphable@@QAE@J@Z
+LEAFEQ_EH map line used: ??0CTreeNode_00c185b0@@QAE@J@Z -> ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??1CHolderBase_00c185b0@@QAE@XZ -> ??1PKCContainer_00c17b70@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CMorphableNode_00c185b0@@6B@ -> ??_7PKCTRMorphable@@6B@
+LEAFEQ_EH map line used: ?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA -> ?g_pfnAssertHook@@3P6IXPBD@ZA
+LEAFEQ_EH map line used: __ehhandler$??0CMorphableNode_00c185b0@@QAE@J@Z -> __ehhandler$??0PKCTRMorphable@@QAE@J@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 6 in new
+LEAFEQ PASS (--eh: leaf 278 bytes, 2 tied and 0 named sections, 108 bytes, 35 relocations, 7 map lines used)

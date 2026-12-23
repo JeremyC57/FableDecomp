@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L727 in HEAD, $L800 in new, at section 1 (.text$x) +0x18
+LEAFEQ_EH map line used: ??0CListImpl@@QAE@J@Z -> ??0PKCTRMorphable@@QAE@J@Z
+LEAFEQ_EH map line used: ??1CListImpl@@QAE@XZ -> ??1PKCTRMorphable@@UAE@XZ
+LEAFEQ_EH map line used: ?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z -> ?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z
+LEAFEQ_EH map line used: __ehhandler$?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z -> __ehhandler$?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 25 in HEAD, 25 in new
+LEAFEQ PASS (--eh: leaf 427 bytes, 2 tied and 0 named sections, 166 bytes, 35 relocations, 4 map lines used)

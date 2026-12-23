@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L344 in HEAD, $L472 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CPixelShaderData@@QAE@XZ -> ??1PKCTRMorphable@@UAE@XZ
+LEAFEQ_EH map line used: ??1CPixelShaderDataBase@@QAE@XZ -> ??1PKCContainer_00c17b70@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CPixelShaderData@@6B@ -> ??_7PKCTRMorphable@@6B@
+LEAFEQ_EH map line used: ??_7CPixelShaderDataBase@@6B@ -> ??_7PKCContainer_00c17b70@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CPixelShaderData@@QAE@XZ -> __ehhandler$??1PKCTRMorphable@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 3 in new
+LEAFEQ PASS (--eh: leaf 86 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 5 map lines used)

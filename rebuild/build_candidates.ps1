@@ -82019,9 +82019,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c18a20'
-        Module = 'CVtable_012b2dec'
+        Module = 'PKCTRMorphable'
         Source = '00/c1/CPixelShaderData_scalardeletingdestructor_00c18a20.cpp'
         TestSource = '00/c1/CPixelShaderData_scalardeletingdestructor_00c18a20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c18a20'
     }
     [pscustomobject]@{
@@ -121678,9 +121679,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c17ad0'
-        Module = '_global'
+        Module = 'PKCContainer_00c17b70'
         Source = '00/c1/CBase_CBase_00c17ad0.cpp'
         TestSource = '00/c1/CBase_CBase_00c17ad0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c17ad0'
     }
     [pscustomobject]@{
@@ -139880,9 +139882,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c17af0'
-        Module = 'CVtable_012b2db0'
+        Module = 'PKCContainer_00c17b70'
         Source = '00/c1/CVtable012b2db0_ScalarDeletingDestructor_00c17af0.cpp'
         TestSource = '00/c1/CVtable012b2db0_ScalarDeletingDestructor_00c17af0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c17af0_TEST PASS'
     }
     [pscustomobject]@{
@@ -186518,7 +186521,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c17b10'
-        Module = 'CPixelShaderData'
+        Module = 'PKCTRMorphable'
         Source = '00/c1/CPixelShaderData_CPixelShaderData_00c17b10.cpp'
         TestSource = '00/c1/CPixelShaderData_CPixelShaderData_00c17b10_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -196692,7 +196695,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c185b0'
-        Module = '_unattributed'
+        Module = 'PKCTRMorphable'
         Source = '00/c1/unattributed_CMorphableNode00c185b0ctor_00c185b0.cpp'
         TestSource = '00/c1/unattributed_CMorphableNode00c185b0ctor_00c185b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'

@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L599 in HEAD, $L599 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??1PKCTRRedblackTree@@UAE@XZ -> ??1PKCTRRedblackTree@@UAE@XZ
+LEAFEQ_EH map line used: ??_7PKCContainer_00c17b70@@6B@ -> ??_7PKCContainer_00c17b70@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1PKCTRRedblackTree@@UAE@XZ -> __ehhandler$??1PKCTRRedblackTree@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 5 in HEAD, 5 in new
+LEAFEQ PASS (--eh: leaf 227 bytes, 2 tied and 0 named sections, 70 bytes, 29 relocations, 3 map lines used)

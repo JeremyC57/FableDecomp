@@ -1,0 +1,25 @@
+012113b4.obj ??_7CCollectFreeMatchesA@@6B@ retail 012b2614 slots 2 OK notes 0
+  BOUND 012b2614 from the landed bindings; stored by the instruction at 00c1053f, 00c106ca
+  1 OK 00c10820 ??_ECCollectFreeMatchesA@@UAEPAXI@Z ??_G by name
+  END next table 012b261c starts here, stored by the instruction at 00c105fd
+012113b4.obj ??_7CCollectFreeMatchesB@@6B@ retail 012b261c slots 2 OK notes 0
+  BOUND 012b261c from the landed bindings; stored by the instruction at 00c105fd, 00c106ea
+  1 OK 00c10840 ??_ECCollectFreeMatchesB@@UAEPAXI@Z ??_G by name
+  END next table 012b2624 starts here, stored by the instruction at 00c1044f
+012113b4.obj ??_7CItemList@@6B@ retail 012b1b78 slots 1 BAD notes 0
+  BOUND 012b1b78 from the landed bindings; stored by the instruction at 00c09b8d, 00c0a640, 00c0a726
+  0 BAD 00c09d20 ?Slot0@CItemList@@UAEXXZ want ?IsEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHPBUCListItem@@0@Z
+  RETAIL_LONGER next dword 00c09d50 is a manifest function start
+012113b4.obj ??_7CItemVisitor@@6B@ retail 012b260c slots 2 OK notes 0
+  BOUND 012b260c from the landed bindings; stored by the instruction at 00c100e2, 00c104b2, 00c105af
+  1 OK 00c10740 ??_ECItemVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b2614 starts here, stored by the instruction at 00c1053f
+012113b4.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?Slot0@CTypedListBase@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+012113b4.obj ??_7CVtable_012b1c40@@6B@ retail 012b1c40 slots 1 BAD notes 0
+  BOUND 012b1c40 from the landed bindings; stored by the instruction at 00c09f4d, 00c0a5f0, 00c0a6ff
+  0 BAD 00c0a010 ?Slot0@CVtable_012b1c40@@UAEXXZ want ?IsEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHPBUCListItem@@0@Z
+  RETAIL_LONGER next dword 00c0a040 is a manifest function start
+GATE2 BAD

@@ -1,0 +1,17 @@
+012113a2.obj ??_7CCollectAllItems@@6B@ retail 012b2624 slots 2 OK notes 0
+  BOUND 012b2624 from the landed bindings; stored by the instruction at 00c1044f, 00c10706
+  1 OK 00c10860 ??_ECCollectAllItems@@UAEPAXI@Z ??_G by name
+  END next table 012b262c starts here, stored by the instruction at 00c102cb
+012113a2.obj ??_7CItemList@@6B@ retail 012b1b78 slots 1 BAD notes 0
+  BOUND 012b1b78 from the landed bindings; stored by the instruction at 00c09b8d, 00c0a640, 00c0a726
+  0 BAD 00c09d20 ?Slot0@CItemList@@UAEXXZ want ?IsEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHPBUCListItem@@0@Z
+  RETAIL_LONGER next dword 00c09d50 is a manifest function start
+012113a2.obj ??_7CItemVisitor@@6B@ retail 012b260c slots 2 OK notes 0
+  BOUND 012b260c from the landed bindings; stored by the instruction at 00c100e2, 00c104b2, 00c105af
+  1 OK 00c10740 ??_ECItemVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b2614 starts here, stored by the instruction at 00c1053f
+012113a2.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?Slot0@CTypedListBase@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD

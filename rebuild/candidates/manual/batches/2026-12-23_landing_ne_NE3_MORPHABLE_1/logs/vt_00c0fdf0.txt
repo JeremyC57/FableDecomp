@@ -1,0 +1,6 @@
+00c0fdf0.obj ??_7CVtable_012b2560@@6B@ retail 012b2560 slots 1 BAD notes 0
+  BOUND 012b2560 from the landed bindings; stored by the instruction at 00c0ed9b, 00c0ee49, 00c0fe20
+  0 BAD 00c0fc90 ?v00@CVtable_012b2560@@UAEXXZ want ?PKCTRList_IsEqual_00c0fc90@@YG_NPAUT@@0@Z
+  RETAIL_LONGER next dword 00c0fcb0 is a manifest function start
+??_7CVtable_012b2560_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

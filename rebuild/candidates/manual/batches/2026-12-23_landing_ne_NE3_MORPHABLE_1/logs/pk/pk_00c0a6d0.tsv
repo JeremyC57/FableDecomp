@@ -1,0 +1,19 @@
+# leaf ??0CCombatAbilityStrafeDef_00c0a6d0@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CRoot_00c0a6d0@@QAE@PAVPKCTRMorphable@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CRoot_00c0a6d0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??0CInnerContainer_00c0a6d0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L524
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0CInnerContainer_00c0a6d0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CInnerContainer_00c0a6d0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L541
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CInnerContainer_00c0a6d0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??0COuterContainer_00c0a6d0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L554
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0COuterContainer_00c0a6d0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1COuterContainer_00c0a6d0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L567
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1COuterContainer_00c0a6d0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L583
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L580
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L593
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CCombatAbilityStrafeDef_00c0a6d0@@QAE@XZ
