@@ -4154,3 +4154,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CCombatManager.h	naming	claimed	B_CALLTARGETS_2: one add-only opt-in, FABLE_RETAIL_CCOMBATMANAGER_ISATTACKED
 2026-12-23	B	rebuild/include/engine/CTCInventoryQuests.h	naming	claimed	B_LEFTOVER_1: the unit of 0x0061A8A0 no longer needs its opt-in
 2026-12-23	B	rebuild/include/engine/CIDrawEnvironment.h	naming	claimed	B_LEFTOVER_1: CThemeChannel for rows 0x006B6180 0x006B6560 0x006B6B30, add-only opt-in
+2026-12-23	B	rebuild/include/engine/CWorld.h	naming	claimed	B_LEFTOVER_1: one comment line (790)
