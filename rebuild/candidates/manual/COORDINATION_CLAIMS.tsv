@@ -4261,3 +4261,4 @@ date	account	item	kind	status	note
 2026-12-23	C	004c2e20	naming	claimed	C_IPRIM_3: home of an inline constructor, expanded in 0x00BD92E0 (MAY asked)
 2026-12-23	C	004c20d0,004c2110,004c2dd0,0041bdb0	naming	claimed	released by A (editor ED2): pick-any homes for C_IPRIM_3 and C_RES_1
 2026-12-23	B	007f2dc0,008db030,008db0e0,008db190	naming	released	to A (editor ED1, E1_TYPED_1 and 0073d860)
+2026-12-23	A	007f2dc0,008db030,008db0e0,008db190	naming	claimed	released by B: editor ED1 (E1_TYPED_1; the last three with 0073d860)
