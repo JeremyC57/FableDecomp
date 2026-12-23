@@ -60,7 +60,6 @@ class CScriptThing : public CBaseClass { public:                     // vtable 0
     CScriptThing& operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
     float GetHeading() const { return !PImp.Data ? 0.0f : PImp.Data->GetHeading(); }
 };
-#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CPredicateBase.h"
 #undef FABLE_RETAIL_NSCRIPT

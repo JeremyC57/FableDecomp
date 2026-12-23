@@ -89,7 +89,6 @@ struct GameCalls {                                       // CGameScriptInterface
  virtual void AddPersonToConversation(long, CScriptThing const &) const; //slot365 0x00890710
  virtual void AddLineToConversation(long, CCharString const &, bool, CScriptThing const &, CScriptThing const &) const; //slot366 0x00890750
 };
-#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:            // vtable 0x012C32F0, 16 bytes

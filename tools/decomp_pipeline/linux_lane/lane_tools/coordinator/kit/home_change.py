@@ -51,6 +51,36 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '007f9730',   # copy constructor of CThingCompare_BestForTargeting2: compiler-generated in both PDBs, supplied by two different objects (account B)
        '006691c0',   # CThingCreatureBase::ClearAttackedByCreature: expanded in place at 006ac140, an object of another class (account B)
        '00414e30',   # CStringParser(const char*, ...): expanded in place at six addresses; both PDBs take it from command_line.obj (account B)
+       # account A, editor ED2, 2026-12-23, kits E2_HOME_2 to _4: compiler-generated in Ego_r.pdb and FableWin.pdb (constructors, copies, assignments, destructors; each name read against both type streams twice, by the editor and by the coordinator)
+       '004131a0', '004131d0', '00415e50', '0042f7c1', '00431be0', '00433f90', '004340d0', '00434240', '00436d30', '0043e3d0', '00441380', '00447bb0',
+       '0044c146', '0044c301', '0044c317', '0044c368', '0044c37e', '0044c394', '0044c3d8', '0044c5bd', '0044c5d3', '0044c5e9', '0044c5ff', '0044c615',
+       '0044c62b', '0044c641', '0044c657', '0044c66d', '0044c683', '0044c699', '0044f607', '00454eff', '00455572', '004556b8', '0045654c', '00456802',
+       '0045686d', '00456de3', '004579f7', '00457efd', '00457f73', '004588fb', '00458c87', '0045933d', '00459537', '0045956c', '004595ff', '004596ee',
+       '0045974e', '00459783', '0046a130', '0046f1b4', '00473046', '0047318d', '004784b3', '0047bde0', '004935f8', '004b73a0', '004c4160', '004d324b',
+       '004d3291', '004d330a', '004d33b0', '004d33c6', '004d340c', '004d3452', '004d35cc', '004d3642', '004d3826', '004d38b7', '004d3926', '004d3dc9',
+       '004d40fe', '004d4144', '004d4199', '004d4578', '004d462a', '004d46e3', '004d488b', '004d4b85', '004d4e66', '004d4ffd', '004d50a0', '004d5116',
+       '004d512c', '004d51ff', '004d52e8', '004d5392', '004d583d', '004d5969', '004d597f', '004d59c8', '004d5b03', '004d5c31', '004d5c77', '004d5cbd',
+       '004d5d83', '004d5dac', '004d5dd5', '004d5dfe', '004d5f95', '004d6165', '004d618e', '004d6239', '004d648d', '004d64e6', '004d65ef', '004d665e',
+       '004d669a', '004d79f9', '004d7a0f', '004d7a4a', '004d7a60', '004d7ad3', '004e25f1', '004e382c', '004e38ce', '004e3939', '004e398c', '004e39ce',
+       '004e3aca', '004e3b6c', '004e3c0e', '004e3f65', '0050b420', '0050b490', '0050f910', '00517850', '005195b0', '0051a110', '00528200', '00579c35',
+       '00675b10', '00687270', '006b0e00', '006e4900', '006e6b60', '006e7150', '006f46d0', '006f4850', '006f4990', '0070b930', '00710b80', '00711d50',
+       '0078e300', '00792830', '00793940', '007d10f0', '008126b0', '0082c370', '00850330', '008f0080', '008fd255', '008fd3f8', '008fd459', '008fd50d',
+       '008fd532', '008fd5ce', '008fd6e8', '008fd70d', '008fd732', '008fd757', '008fd7a2', '008fd7c7', '008fd880', '008fd98c', '008fd9da', '008fdc7c',
+       '008fdde3', '008fde1b', '008fde40', '008fe0cd', '008fe191', '008fe227', '008fe272', '008fe29b', '008fe4c3', '008fe593', '008fe5b8', '008fe697',
+       '008fe6bc', '008fe6e1', '008fe706', '008fe72b', '008fe750', '008fe818', '008fe83d', '008fe8a6', '008fe940', '008fec6b', '008feddb', '008fef8b',
+       '008ff247', '008ff2bb', '008ff2ec', '008ff35a', '008ff720', '008ff94e', '008ff98e', '008ff9c0', '00900008', '0090004b', '0090035d', '009003a0',
+       '00900720', '00900b41', '00900b81', '00901178', '009011b8', '009013fa', '009019aa', '009019ea', '00902122', '009021c8', '0090233c', '009025ee',
+       '00902b74', '00902c55', '009439d0',
+       # ... two builds took them from different objects, or the one object is not the class's own (obj_homes.py)
+       '0052ada0',   # one object, not the class's own: FableWin thing_manager.obj
+       '006f5610',   # one object, not the class's own: FableWin creature_action_register.obj
+       '006f5650',   # one object, not the class's own: FableWin creature_action_register.obj
+       '006f5ac0',   # one object, not the class's own: FableWin creature_action_register.obj
+       '00485400',   # one object, not the class's own: tc_in_game_menu.obj (Ego_r, FableWin)
+       '00434870',   # two builds took it from different objects: subtitle_renderer.obj (Ego_d, FableWin), display_engine.obj (Ego_r)
+       '0041c800',   # static function of STLport's tree node, inline in _tree.h
+       '006a06e0',   # two builds took it from different objects: Ego_d: tcd_particle_emitter.obj; Ego_r: creature_action.obj; FableWin: tcd_particle_emitter.obj
+       '007beb10',   # two builds took it from different objects: Ego_r: tc_creature_mode_manager.obj,tc_light.obj,tc_shot_definition_base.obj; FableWin: tc_shot_definition_base.obj
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

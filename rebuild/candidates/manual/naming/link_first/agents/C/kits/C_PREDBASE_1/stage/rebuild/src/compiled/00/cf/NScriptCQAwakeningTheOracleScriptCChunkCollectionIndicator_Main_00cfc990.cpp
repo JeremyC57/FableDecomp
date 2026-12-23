@@ -71,7 +71,6 @@ class CGameScriptInterface { public:
     virtual void UpdateProgressBar(long bar, long value, long maximum);   // slot 335 (+0x53c)
 };
 
-#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                         // vtable 0x012C32F0: a filter holding a script thing

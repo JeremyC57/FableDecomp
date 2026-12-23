@@ -77,3 +77,5 @@
 - E2_MODES_1 QUEUED (d7ae159699).
 - OPEN LIST, for later (main): local classes with a shared header not tried in 00867010 008e72d0 008d7ca0 008d9220 008d92c0 008d70a0 008ddfb0; header gaps CModeKnockedDown (CThing& constructor 0x00740820), CModeStrafe (constructor), CAnimFilterOf2Groups (constructor body, 0073fdb0). Table: section 5 of the kit README (MODES_1/README_draft.md).
 - emu: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$S/research/RS4/work/py python3 .../agents/B/state/emu_valid.py --exe "$FABLE_EXE" --repo . --spec $L/h2/spec.tsv
+- HOME_2: emu_set.py (KEEP) sets chosen words / stubs callees: all copies of 00431102 00431061 0043314a 00431493 00466813 00434870 0041c800 00487520 run every block, same (spec.tsv spec2 spec3).
+- HOME_2: first20.txt (differing copies shown same) + equal231.txt (RS4 HOME_EQUAL: 223 COMPGEN in both PDBs, 7 templates, 1 INLINE; homeclass.py). Plan: HOME_2, _3, _4 kits. Need MAY list from main for all but the templates.

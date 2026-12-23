@@ -13,7 +13,8 @@ address	head_leaf	new_leaf	map_old	map_new
 00d86150	?Main@CMuteGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ	?Main@CMuteGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ
 00d86680	?Main@CWaitingGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ	?Main@CWaitingGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ
 00d86c30	?Main@CSoulInfoAcolyte@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ	?Main@CSoulInfoAcolyte@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ
-00d874f0	?Main@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ	?Main@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ
+00d874f0	?Main@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ	?Main@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ	??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z	??0CScriptThing@@QAE@ABV0@@Z
+00d874f0	?Main@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ	?Main@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ	??1CScriptThingCopy@@UAE@XZ	??1CScriptThing@@UAE@XZ
 00da47a0	?Main@CMinionEscortEnd@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	?Main@CMinionEscortEnd@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
 00da5490	?Main@CMagicBarrierGraveyard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	?Main@CMagicBarrierGraveyard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
 00da68e0	?Main@CGuardNotThisWay@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	?Main@CGuardNotThisWay@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ

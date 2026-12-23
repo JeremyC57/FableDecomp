@@ -18,3 +18,5 @@ address	field	old	new
 00a717a0	Module	_global	std
 00a735a0	Module	_global	std
 00a841f0	Module	_global	std
+00a73770	Module	CVectorMap<T_20_00a73770>	CVectorMap<CCharString,C3DHelperPoint,CCompareString<C3DHelperPoint> >
+00a73790	Module	CVectorMap<T_00a73790>	CVectorMap<CCharString,C3DDummyObject,CCompareString<C3DDummyObject> >
