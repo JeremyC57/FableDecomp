@@ -3172,3 +3172,4 @@ date	account	item	kind	status	note
 2026-12-23	A	0x00C10400	naming	claimed	NE4: visitor destructor written out in engine/CItemVisitor.h, with the 0x00C102B0 kit
 2026-12-23	B	00bfee7a	naming	released	to account A for agents/B/state/row_00bfee7a_fastcall.patch; B_LHNET_1 waits for it
 2026-12-23	B	005dd670	naming	claimed	plan K1_3 of the original lists: cures its copy of 0x005E29D0
+2026-12-23	B	0042a1e3	naming	claimed	plan K1_7 of the original lists
