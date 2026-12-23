@@ -278,6 +278,14 @@ def tables(d, pairs):
     """(HEAD's reloc_bindings.tsv, the same with pairs (name, address) of this build so far), written into d: the table after the kit as the gate reads the real one"""
     h, n = os.path.join(d, 'bind_head.tsv'), os.path.join(d, 'bind_new.tsv'); t = head_bytes('rebuild/oracles/reloc_bindings.tsv') or b''; open(h, 'wb').write(t)
     open(n, 'wb').write(t.rstrip(b'\n') + b'\n' + ''.join('%s\t%s\t-\n' % p for p in sorted(set(pairs))).encode()); return h, n
+def class_table_option(d, row, obj, lines, after, selfs, head):
+    """leafeq's --class-table option for a row that names a class table in NUMBER_SYMBOL.tsv: vtgate2 on the new object against the tables as the kit leaves them.
+    vtgate2 reads the tables under $W, so it gets a folder d/w of links to this tree in which only reloc_bindings.tsv is the kit's (after); selfs: (address, name)"""
+    if not any(x[3].startswith('??_7') for x in lines): return []
+    w = os.path.join(d, 'w'); shutil.rmtree(w, ignore_errors=True); os.makedirs(w + '/rebuild/oracles'); r = os.path.realpath
+    for p in [x for x in os.listdir(ROOT) if x not in ('rebuild', '.git')] + ['rebuild/' + x for x in os.listdir(ROOT + '/rebuild') if x != 'oracles'] + ['rebuild/oracles/' + x for x in os.listdir(ROOT + '/rebuild/oracles') if x != 'reloc_bindings.tsv']: os.symlink(r(os.path.join(ROOT, p)), os.path.join(w, p))
+    shutil.copy(after, w + '/rebuild/oracles/reloc_bindings.tsv'); x = os.path.join(d, 'selfs.tsv'); open(x, 'w').write(''.join('%s\t%s\n' % s for s in selfs))
+    p = os.path.join(d, 'vt_%s.txt' % row); e = dict(os.environ, W=w, VTG_EXTRA=x, VTG_HEAD_BINDINGS=r(head)); q = subprocess.run(['python3', os.path.join(CO, 'vtgate2.py'), obj], env=e, capture_output=True, text=True); open(p, 'w').write(q.stdout + q.stderr); return ['--class-table', p]
 def number_adds(num, ok, tabset, tch):
     """the TABLE_CHANGES.tsv add lines for the symbols of NUMBER_SYMBOL.tsv (kit/number_symbol.py) that no table line and no change of this kit binds there yet,
     anonymous-namespace hashes aside. num: {row: its lines}; ok: the proven rows; tabset: (symbol, address) at HEAD"""
@@ -768,9 +776,11 @@ def build(a):
         r = sh(['python3', os.path.join(CO, 'objeq_rename.py'), ho, no, mf]); proof = 'objeq'
         head_ = (head_bytes(sp) or b'').decode('utf-8', 'replace'); nopt = []
         if o in num:
-            os.makedirs(O + '/num', exist_ok=True); nt = tables(O + '/num', [(p, t) for _, p, _, t, _ in renames if t] + [(p, ln['target']) for _, p, ln in mp if ln['target']] + [(x[3], x[2]) for x in nlines])[1]
+            os.makedirs(O + '/num', exist_ok=True); nt = tables(O + '/num', [(p, t) for _, p, _, t, _ in renames if t] + [(p, ln['target']) for _, p, ln in mp if ln['target']] + [(x[3], x[2]) for x in nlines])
+            nh, nt = nt; ns = [(t, p) for _, p, _, t, _ in renames if t]
             nopt, why = NUM.options(nd, o, os.environ.get('FABLE_EXE', 'Fable.exe'), nt, 'eh' if FR.is_funclet(head_) else '')
             if why or r.returncode == 0: revert(why or '%s names the row, but its object is HEAD\'s: the number is still there' % NUM.FILE); continue
+            nopt = nopt + class_table_option(O + '/num', o, no, num[o], nt, ns, nh)
         if r.returncode != 0 and FR.is_funclet(head_):   # (B and A, 2026-12-22) never the plain leafeq: it does not read .text$x, where the funclet stands
             why = 'objeq_rename fails: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]
             fk = funclet_kit(O + '/funclet_kit', a, rows, leafeq); ptx = lambda s: (head_bytes('rebuild/src/compiled/' + s) or b'').decode('utf-8', 'replace')
