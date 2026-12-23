@@ -186,7 +186,8 @@ def lit(b):
         s = '%.*g' % (d, v)
         if struct.pack('<f', float(s)) == b: break
     else: raise SystemExit('no literal')
-    return (s if '.' in s or 'e' in s else s + '.0') + 'f'
+    if 'e' in s: s = '%.1f' % v; assert struct.pack('<f', float(s)) == b
+    return (s if '.' in s else s + '.0') + 'f'
 f = [lit(rd(0x12b3238 + 4 * i, 4)) for i in range(21)]
 row('c1/unattributed_CallWith00c1c220_00c1c220.cpp', '''// CAudioResources::Init() -- sets the default reverb parameters
 // Leaf: ?Init@CAudioResources@@QAEXXZ
@@ -205,5 +206,55 @@ static const LHA::CReverbParameters DefaultReverbParameters = { {        // 0x01
 void CAudioResources::Init()
 {
     SetReverbParameters(DefaultReverbParameters);
+}
+''')
+ed(H + 'CCodaPlayback.h', [('#ifdef FABLE_RETAIL_CCODAPLAYBACK_GETSTATUS\n', '''#ifdef FABLE_RETAIL_CCODAPLAYBACK_UPDATEREVERBLEVEL
+    void UpdateReverbLevel(struct CSoundEventManager* manager);            // 0x00C27540 (EVENT_UPDATE_1; descriptive, declaration only)
+#endif
+#ifdef FABLE_RETAIL_CCODAPLAYBACK_GETSTATUS
+''')])
+row('c1/CEntryOwner00c12000_ApplyEntries_00c12000.cpp', '''// CSoundEventManager::UpdatePlaybackReverbLevels() -- calls UpdateReverbLevel for every playback of the pool that has an event
+// Leaf: ?UpdatePlaybackReverbLevels@CSoundEventManager@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C12000, 61 bytes. One caller, CSoundEventManager::UpdateReverb 0x00C12040.
+// Evidence: +0x224 is the CCodaPlayback pool of the manager's event set (count +0x228, accessor 0x00C13700, element +4 the event), the one
+//   CSoundEventManager::UpdatePlaybacks 0x00C11F50 goes over; the call for each playback, 0x00C27540, reads the reverb fader's output.
+// ''' + DESC + '''
+// Shape: the pool's address is formed once outside the loop and its count is read again in each pass.
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#define FABLE_RETAIL_LISTENER_SPACE_SOURCE_PASS23
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_REVERB
+#define FABLE_RETAIL_LIBPK_POOL_ELEMENTS_PASS33
+#define FABLE_RETAIL_CCODAPLAYBACK_UPDATEREVERBLEVEL
+#include "libpk/CSoundEventManager.h"
+#include "libpk/CCodaPlayback.h"
+
+void CSoundEventManager::UpdatePlaybackReverbLevels()
+{
+    for (unsigned long i = 0; i < m_events.Playbacks.m_count; ++i) {
+        CCodaPlayback* playback = m_events.Playbacks.Get(i);
+        if (playback->PEvent)
+            playback->UpdateReverbLevel(this);
+    }
+}
+''')
+import glob
+q = glob.glob(C + 'c2/*_00c27540.cpp'); assert len(q) == 1
+W(q[0], '''// CCodaPlayback::UpdateReverbLevel(CSoundEventManager* manager) -- jumps to the function that reads the manager's reverb fader
+// Leaf: ?UpdateReverbLevel@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C27540, 5 bytes: jmp 0x00C271E0. One caller, CSoundEventManager::UpdatePlaybackReverbLevels 0x00C12000, for
+//   each element of the CCodaPlayback pool, with the manager as the argument.
+// Same class: CPhysicalPlayer, the landed class name of 0x00C271E0 and 0x00C271F0, and CCodaPlayback are one class (class table 0x012B4034); a later
+//   kit merges the two names. The cast below is only between the two names.
+// ''' + DESC + '''
+#define FABLE_RETAIL_CCODAPLAYBACK_UPDATEREVERBLEVEL
+#include "libpk/CCodaPlayback.h"
+struct CSoundEventManager;
+struct CPhysicalPlayer {
+    void UpdateManagerTime(CSoundEventManager* manager);   // 0x00C271E0
+};
+
+void CCodaPlayback::UpdateReverbLevel(CSoundEventManager* manager)
+{
+    reinterpret_cast<CPhysicalPlayer*>(this)->UpdateManagerTime(manager);
 }
 ''')

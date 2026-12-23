@@ -1,0 +1,4 @@
+owner	old	new	target
+0088fc40	?CGameScriptInterface_GetActiveGossipCategories@@YIHXZ	?GetActiveGossipCategories@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ	0088fc40
+0088fc50	?CGameScriptInterface_GetIsGossipForPlayer@@YIHXZ	?GetIsGossipForPlayer@CGameScriptInterface@@UAEABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@XZ	0088fc50
+012240a0	??0CDefStringTable@@QAE@XZ	??0CDefStringTable@@QAE@XZ	009d4db0

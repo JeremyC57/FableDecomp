@@ -1,0 +1,667 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
+index ff10c65..7bb123f 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/README.md
+@@ -35,7 +35,10 @@ probe's analysis into its own folder (`coffanon/`); give that path.
+ | `chain.sh` | all steps in order, or `chain.sh tests` |
+ | `gen_reach.py` (`reach.py`, `lk_unreached.cpp`) | what no landed row can reach: takes such code out where it uses a name that nobody supplies; the rest stays open with the path that reaches it |
+ | `test_reach.py` | the real linker with `/OPT:REF` keeps exactly what `reach.py` reaches, before and after the cut; deliberate mistakes in the whole link: a reached function taken out, a use of the wrong row or table, a wrong slot, two tables exchanged, a row missing |
+-| `open_report.py` | what became of each open name and table, and the list of what is still open with what to do |
++| `open_report.py` | what became of each open name and table, and the list of what is still open: what to do, the rows, the kit that is under way for it and who has claimed a row |
++| `test_open_report.py` | the kit and claim columns on a made-up tree |
++| `check_copies.py` | does a copy that differs from retail run in the build: private copies, uses that end at another function, class tables, start-up functions. Follows every use to the object whose copy the linker takes, and compares that copy with retail. Does not see calls through a register or a stored pointer (class tables are list 3) |
++| `test_copies.py` | six deliberate mistakes for it, each of which must be reported in its list, and nothing else |
+ | `test_slots.py` | deliberate mistakes for the scripts of this step (changed byte, changed slot, second address, wrong alias) |
+ | `rtti.py` | retail's virtual tables by class name, from the type information in the exe |
+ | `vft_census.py` | counts, per table name, the object copies that equal retail's table (generates nothing) |
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
+index b12053d..761fc3b 100755
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/chain.sh
+@@ -8,6 +8,7 @@
+ #   CENSUS    the census cache of the same commit (tests)                              WORK  work folder of the tests, emptied by them
+ #   All paths absolute. Stops at the first step that fails.
+ #   FROM      name of a step as printed: leaves out the steps before it, to go on after a repair
++#   BEFORE, TABLES  lists of names and tables that were open before: then open_report.py runs. REPORT  its further arguments (--kits, --inflight, --claims, --known), paths without spaces
+ # `tests` runs the test programs on an existing $OUT, one after the other.
+ set -u -o pipefail
+ mkdir -p "$OUT"; G=$(cd "$(dirname "$0")" && pwd); O=$(cd "$OUT" && pwd); R=$FABLE_ROOT; UNRES=$LP/coffanon/unresolved.tsv
+@@ -30,6 +31,7 @@ loose() {
+   done
+   REACH=(--rows "$LP/rows.tsv" --self "$LP/self.tsv" "${OBJ[@]}" "${NAMES[@]}" "${DROPT[@]}" ${LOOSE[@]+"${LOOSE[@]}"})
+   CLINK=("${SRC[@]}" "${NAMES[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${DROPT[@]}")
++  COPIES=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" "${DROPT[@]}" ${LOOSE[@]+"${LOOSE[@]}"} --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --cut "$O/cut" --link "$O/link_reach")
+   DATA=("${SRC[@]}" --unreached "$O/list/functions.tsv" "${OBJ[@]}" "${COFF[@]}" --uses "$O/uses_all.tsv" --alias "$O/alias" --vft "$O/vft" --cut "$O/cut" --vars "$O/vars"
+         --open "$O/link/open.tsv" --layouts "$O/layouts.tsv" "${NAMES[@]}" "${DROP[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${PDBX[@]}")
+   CDATA=("${SRC[@]}" "${OBJ[@]}" "${NAMES[@]}" ${LOOSE[@]+"${LOOSE[@]}"} "${PDBX[@]}" --objs "$O/data/objs.txt" --alias "$O/data/alias.rsp" --data "$O/data/data.obj" --vars "$O/vars/vars.tsv" --layouts "$O/layouts.tsv")
+@@ -57,6 +59,8 @@ if [ "${1:-}" = tests ]; then
+   py test_data --link "$LINKEXE" --work "$W/td" "${CDATA[@]}" --out "$W/cd" -- "${DATA[@]:2}"
+   py test_blocks --work "$W/tb" "${CDATA[@]}" --out "$W/cd"
+   py test_reach --link "$LINKEXE" --work "$W/tz" --reach "$O/reach" --data "$O/data" --cut "$O/cut" -- "${CLINK[@]}" --vft "$O/vft/vft_names.tsv" "${OBJ[@]}"
++  py test_open_report
++  py test_copies --work "$W/tcopies" "${COPIES[@]}"
+   echo "TESTS ${BAD:-OK}"; [ -z "${BAD:-}" ]; exit
+ fi
+ mkdir -p "$O/trap"
+@@ -87,6 +91,8 @@ py gen_reach "${REACH[@]}" --objs "$O/data/objs.txt" --alias "$O/data/alias.rsp"
+ LABEL="check_link of the finished objects" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --reach "$O/reach" --out "$O/link_reach"
+ py check_data "${CDATA[@]}" --out "$O/check_data"
+ if [ -n "${BEFORE:-}" ]; then
+-  py open_report --before "$BEFORE" --alias "$O/alias" --cut "$O/cut" --data "$O/data" --reach "$O/reach" "${NAMES[@]}" --link "$O/link_reach" ${TABLES:+--tables "$TABLES"} --out "$O/report"
++  TAIL=60 py open_report --before "$BEFORE" --alias "$O/alias" --cut "$O/cut" --data "$O/data" --reach "$O/reach" "${NAMES[@]}" --link "$O/link_reach" ${TABLES:+--tables "$TABLES"} \
++    --uses "$O/uses.tsv" --root "$R" ${REPORT:-} --out "$O/report"
+ fi
++LABEL="check_copies, four lists" py check_copies "${COPIES[@]}" --out "$O/copies"
+ echo "CHAIN ${BAD:-OK}"; [ -z "${BAD:-}" ]
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_copies.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_copies.py
+new file mode 100644
+index 0000000..3c0d9ef
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/check_copies.py
+@@ -0,0 +1,267 @@
++#!/usr/bin/env python3
++"""check_copies.py --exe Fable.exe --root <source root> --rows rows.tsv --self self.tsv --objdir <original objects> --objs <objs.txt of gen_reach.py> --alias <alias.rsp of
++                   gen_data.py> --cut <folder of gen_cut.py> --link <folder of check_link.py on the finished objects> --libnames names.tsv [--loose <vendor .obj> ...]
++                   --dropped dropped.tsv --out <folder> [--jobs N]
++Does a copy of a function that differs from retail run in the build? Rows bring copies of other functions along (inline copies, stand-in bodies). This reads
++the finished objects and follows every use, for the whole link. Four lists, names, addresses and sizes only:
++  private.tsv   reached code that uses a function private to its object (gen_cut.py: the copies of a name without a home differ). `differs`: the copy lacks retail's
++                bytes at the address the use holds, an error. `not read`: no use of it can be read, so nothing is proven either way
++  callers.tsv   every use of a function in proven code (of the original objects) that is not settled. It is settled if one of these holds: its name is the row at the use's own
++                address, moved.tsv sends it to that row, or the name is an alias of it, and the home object of the row supplies the name; the copy that the linker
++                takes (the object's own, or for a name without a home row the one of the object that defines it) has retail's bytes there; the use is itself in a copy that the linker leaves out; a library has that function under this name. `open`: nobody
++                defines the name, the linker reports it. None of them: `fault`, an error. The final binding of the same uses by check_link.py (wrong.tsv) is
++                compared: a use that is settled here and wrong there is an error too
++  tables.tsv    class tables that something reaches and that are not retail's: the first slot that differs, copy against retail
++  startup.tsv   start-up functions of the objects that are none of retail's table: is the pointer cut, and does the function still lead to a private copy
++Exit 1 on an error."""
++import argparse
++import collections
++import multiprocessing as mp
++import os
++import sys
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import gen_reach
++import gen_vars as V
++import lkcommon as L
++import uses as U
++
++G = U.G
++TAKEN = {}
++
++
++def tsv(p):
++    return [l.split("\t") for l in open(p, encoding="utf-8").read().splitlines()[1:]]
++
++
++def equal(ob, s, t):
++    """has the function s (a symbol) of an object retail's bytes at t outside its relocations? A copy that runs on past retail's end differs"""
++    d, m = ob.data(s[1])[s[2]:], set()
++    if not d:
++        return False
++    for ra, _, rt in ob.relocs(s[1]):
++        m.update(range(ra - s[2], ra - s[2] + L.REL_SIZE.get(rt, 4)))
++    r = G["pe"].read(t, len(d))
++    return len(r) == len(d) and all(i in m or d[i] == r[i] for i in range(len(d)))
++
++
++def leads(ob):
++    """{section: name of its function}"""
++    out = {}
++    for s in ob.syms.values():
++        if s[1] > 0 and s[2] == 0 and s[4] and s[3] in (2, 3):
++            out.setdefault(s[1], s[0])
++    return out
++
++
++def private_uses(p):
++    """[(object, private name, section of the copy, size of the copy, user, use address or 0, retail address or 0, equal)] of a finished object, for reached sections"""
++    o = os.path.basename(p)[:-4]
++    ob = L.Obj(open(p, "rb").read())
++    mine = {i: s for i, s in ob.syms.items() if s[1] > 0 and s[3] == 3 and s[4] and s[0] in G["private"]}
++    live = G["seen"].get(o, ())
++    if not mine or not live:
++        return []
++    got, rel = U.places(o, ob)
++    lead, out = leads(ob), []
++    for k in live:
++        if not 0 < k <= len(ob.secs) or ob.secs[k - 1][0].startswith(b".debug"):
++            continue
++        ps = [(off,) + x for (sec, off), v in got.items() if sec == k for x in v if x[4] is None]
++        for ra, si, rt in ob.relocs(k):
++            if si in mine and rt in (6, 0x14):
++                s, ts = mine[si], {(va + ra - off, U.target(G["pe"], ob.data(k), ra, rt, va + ra - off)) for off, end, va, _, _, _ in ps if off <= ra < end}
++                for use, t in ts or {(0, None)}:
++                    out.append((o, s[0], s[1], ob.secs[s[1] - 1][3] - s[2], lead.get(k, "section %d" % k), use, t or 0, bool(t) and equal(ob, s, t)))
++    return out
++
++
++def means(n, t):
++    """does the link name n stand for the function at t (`%08x`)?"""
++    return L.own_row(n) == t or n in G["claims"].get(t, ()) or L.own_row(n) is None and t in G["self"] and L.blank(n) == L.blank(G["self"][t])
++
++
++def right(n, t):
++    """does the link give the function at t to a use of n: the name means it, and the object that supplies the name is the home of that row (or a library)?"""
++    return means(n, t) and (n in G["given"] if n not in G["defined"] else G["defined"][n] == G["homeof"].get(t))
++
++
++def taken(o, x, t):
++    """the object whose copy of x the linker gives to a use in object o has retail's bytes at t: o itself for a private name, else the one that defines it. A name with a
++    home row must come from the home or from o itself"""
++    d = o if x in G["private"] else G["defined"].get(x)
++    if d is None or d != o and L.blank(x) in G["homes"] and d not in G["loose"]:
++        return False
++    if (d, x, t) not in TAKEN:
++        ob = L.Obj(open(G["path"][d], "rb").read())
++        TAKEN[(d, x, t)] = any(equal(ob, s, t) for s in ob.syms.values() if s[0] == x and s[1] > 0 and s[4])
++    return TAKEN[(d, x, t)]
++
++
++def callers(o):
++    """(counts, [(object, place, kind, use, name, retail address, verdict, why)]) of one original object"""
++    ob, n, out = L.Obj(open(f'{G["objdir"]}/{o}.obj', "rb").read()), collections.Counter(), []
++    got, rel = U.places(o, ob)
++    done = set()
++    fin = {s[0] for s in L.Obj(open(G["path"][o], "rb").read()).syms.values() if s[1] > 0 and s[4]} if o in G["path"] else set()
++    for (sec, off), ps in got.items():
++        if not ob.secs[sec - 1][9] & 0x20:
++            continue
++        d = ob.data(sec)
++        for end, va, kind, nm, bad in ps:
++            for ra, si, rt in rel[sec] if bad is None else ():
++                s = ob.syms[si]
++                if not off <= ra < end or rt not in (6, 0x14) or (sec, ra, va) in done or s[1] > 0 and not s[4] or s[3] not in (2, 3, 105):
++                    continue
++                t = U.target(G["pe"], d, ra, rt, va + ra - off)
++                x = ob.weak.get(si, s[0])
++                x = s[0] if x not in G["defined"] and x not in G["alias"] else x
++                if t is None or G["pe"].region(t) != ".text":
++                    continue
++                done.add((sec, ra, va))
++                r = "%08x" % t
++                to = G["moved"].get((o, sec, ra))
++                if to:
++                    v = ("settled", "moved to the row") if right(to, r) else ("fault", f"moved to {to}, which is not the function there")
++                elif right(x, r):
++                    v = "settled", "its own name"
++                elif x in G["alias"] and x not in G["defined"] and right(G["alias"][x], r):
++                    v = "settled", "alias of the row"
++                elif taken(o, x, t):
++                    v = "settled", "a copy with retail's bytes"
++                elif not (x in G["private"] and s[1] > 0) and x not in G["defined"] and x not in G["given"] and G["alias"].get(x) not in G["defined"] and G["alias"].get(x) not in G["given"]:
++                    v = "open", "nobody defines the name"
++                elif x in G["given"] or s[1] == 0 and G["alias"].get(x) in G["given"]:
++                    v = "fault", "a library function that is not the one there"
++                elif kind == "copy" and (nm not in fin or nm not in G["private"] and G["defined"].get(nm) != o):
++                    v = "settled", "in a copy that the linker leaves out"
++                else:
++                    v = "fault", "the definition in " + (o if x in G["private"] else G["defined"].get(x) or G["defined"].get(G["alias"].get(x), "?"))
++                n[v if v[0] != "fault" else ("fault", "")] += 1
++                if v[0] != "settled" or "leaves out" in v[1]:
++                    out.append((o, nm, kind, "%08x" % (va + ra - off), x, r) + v)
++    return n, out
++
++
++def start(p):
++    """[(object, function, retail address or 0, in retail's table)] of the start-up pointers of an object"""
++    o = os.path.basename(p)[:-4]
++    ob = L.Obj(open(p, "rb").read())
++    if not any(V.secname(ob, k).startswith(".CRT$XC") for k in range(1, len(ob.secs) + 1)):
++        return []
++    return [(o, f, t or 0, t in G["table"]) for _, _, f, t in V.pointers(o, ob, U.places(o, ob)[0])]
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    for x in ("exe", "root", "rows", "self", "objdir", "objs", "alias", "cut", "link", "libnames", "dropped", "out"):
++        ap.add_argument("--" + x, required=True)
++    ap.add_argument("--loose", action="append", default=[])
++    ap.add_argument("--jobs", type=int, default=2)
++    a = ap.parse_args(argv)
++    os.makedirs(a.out, exist_ok=True)
++    U.setup(a.objdir, a.rows, a.self, a.exe, None)
++    pe, ctx, errors = G["pe"], mp.get_context("fork"), 0
++    paths = open(a.objs).read().split()
++    g = gen_reach.graph(a, paths)
++    seen, live = g.walk(), collections.defaultdict(set)
++    for o, k in seen:
++        live[o].add(k)
++    G["seen"], G["private"], G["alias"] = live, {q[0] for q in tsv(f"{a.cut}/private.tsv")}, gen_reach.aliases(a.alias)
++    G["claims"] = collections.defaultdict(set)
++    for t, c in L.library_claims(a.root).items():
++        G["claims"]["%08x" % t] |= {c["symbol"]} | ({"__alloca_probe", "__chkstk"} if c["symbol"] in ("__alloca_probe", "__chkstk") else set())
++    G["homeof"] = {r: o for o, rs in G["covers"].items() for r in rs}
++    G["loose"] = {os.path.basename(p)[:-4] for p in a.loose}
++    G["path"], G["homes"] = {os.path.basename(p)[:-4]: p for p in paths + a.loose}, {L.blank(n) for n in G["self"].values()}
++    G["defined"], G["given"] = {n: x[0] for n, x in g.first.items()}, gen_reach.library(a.libnames, a.dropped, a.loose)
++    G["moved"] = {(q[0], int(q[1]), int(q[2], 16)): q[3] for q in tsv(f"{a.cut}/moved.tsv") if q[3]}
++    size = {q[0].lower(): q[2] for q in tsv(f"{a.root}/rebuild/oracles/auto-re-candidates.tsv")}
++    # 1. private copies
++    P = collections.defaultdict(list)
++    own = [p for p in paths if os.path.basename(p) not in ("vft.obj", "data.obj")]
++    with ctx.Pool(a.jobs) as p:
++        for r in p.imap(private_uses, own, chunksize=200):
++            for x in r:
++                P[x[:2]].append(x)
++    out, n = [], collections.Counter()
++    for (o, name), us in sorted(P.items()):
++        read = [u for u in us if u[6]]
++        v = "differs" if any(not u[7] for u in read) else "equal" if read else "not read"
++        n[v] += 1
++        if v != "equal":
++            u = next((u for u in read if not u[7]), us[0])
++            out.append((name, o, v, "%08x" % u[6] if u[6] else "", str(u[3]), size.get("%08x" % u[6], ""), str(len(us)), u[4], "%08x" % u[5] if u[5] else ""))
++    with open(f"{a.out}/private.tsv", "w", encoding="utf-8") as f:
++        f.write("name\tobject\tresult\tretail_address\tcopy_size\tretail_size\treached_uses\tused_by\tuse\n")
++        f.writelines("\t".join(x) + "\n" for x in out)
++    errors += n["differs"]
++    print(f"1. private copies that reached code uses {sum(n.values())} ({sum(map(len, P.values()))} uses): equal to retail {n['equal']}, differs {n['differs']}, not read {n['not read']}")
++    # 2. callers
++    n, out = collections.Counter(), []
++    drop = {q[0] for q in tsv(a.dropped) if q[4] == "left out"}
++    objs = [o for o in L.link_set(L.read_rows(a.rows), a.objdir, G["self"])[0] if o not in drop]
++    with ctx.Pool(a.jobs) as p:
++        for c, r in p.imap(callers, objs, chunksize=200):
++            n += c
++            out += r
++    wrong = {(q[0], q[2]): q for q in tsv(f"{a.link}/wrong.tsv") if q[3] in ("row", "other code", "private") and q[4] in ("other", "no_row")}
++    mine, out = {(x[0], x[3]) for x in out}, [x for x in out if x[6] != "settled"]
++    against = [q for k, q in sorted(wrong.items()) if k not in mine]
++    with open(f"{a.out}/callers.tsv", "w", encoding="utf-8") as f:
++        f.write("object\tplace\tkind\tuse\tname\tretail_address\tresult\twhy\tfinal_link\n")
++        for x in sorted(out):
++            f.write("\t".join(x + (wrong[(x[0], x[3])][6] if (x[0], x[3]) in wrong else "",)) + "\n")
++        for q in against:
++            f.write("\t".join((q[0], q[1], q[3], q[2], q[5], q[7], "against", "settled here, wrong in the finished link", q[6])) + "\n")
++    faults = [x for x in out if x[6] == "fault"]
++    errors += len(faults) + len(against)
++    print(f"2. uses of functions in proven code {sum(n.values())}: " + ", ".join(f"{x[1] or 'fault'} {k}" for x, k in n.most_common()) +
++          f"; faults {len(faults)}, of them wrong in the finished link {sum((x[0], x[3]) in wrong for x in faults)}; settled here and wrong there {len(against)}")
++    # 3. class tables
++    T, k = [q for q in tsv(f"{a.link}/tables.tsv") if q[3] == "yes" and q[4] not in ("right", "written from the exe")], collections.Counter()
++    where = {os.path.basename(p)[:-4]: p for p in paths}
++    with open(f"{a.out}/tables.tsv", "w", encoding="utf-8") as f:
++        f.write("table\tsupplied_by\tretail_address\tresult\tslots\tfirst_other_slot\tcopy\tretail\n")
++        for q in T:
++            ob = L.Obj(open(where[q[1]], "rb").read())
++            s = next(s for s in ob.syms.values() if s[0] == q[0] and s[1] > 0)
++            rel = {ra: ob.weak.get(si, ob.syms[si][0]) for ra, si, _ in ob.relocs(s[1])}
++            m = 0
++            while s[2] + 4 * m in rel:
++                m += 1
++            bad = ("", "", "")
++            for i in range(m) if q[2] else ():
++                w = "%08x" % (pe.u32(int(q[2], 16) + 4 * i) or 0)
++                x = rel[s[2] + 4 * i]
++                if not right(x if x in G["defined"] else G["alias"].get(x, x), w):
++                    bad = str(i), x, w + (" " + G["self"][w] if w in G["self"] else "")
++                    break
++            k[q[4]] += 1
++            f.write("\t".join((q[0], q[1], q[2], q[4], str(m)) + bad) + "\n")
++    print("3. class tables that are reached and not retail's: " + (", ".join(f"{x} {y}" for x, y in k.most_common()) or "none"))
++    # 4. start-up functions
++    G["table"] = set(V.startup(pe))
++    with ctx.Pool(a.jobs) as p:
++        before = [x for r in p.imap(start, [f"{a.objdir}/{o}.obj" for o in objs], chunksize=200) for x in r if not x[3]]
++        after = {x[:2] for r in p.imap(start, own, chunksize=200) for x in r if not x[3]}
++    at = collections.defaultdict(set)
++    for o in {x[0] for x in before}:
++        for s in L.Obj(open(where[o], "rb").read()).syms.values() if o in where else ():
++            if s[1] > 0 and s[4]:
++                at[(o, s[0])].add((o, s[1]))
++    left = 0
++    with open(f"{a.out}/startup.tsv", "w", encoding="utf-8") as f:
++        f.write("object\tfunction\tretail_address\tpointer\tfunction_reached\tprivate_copies_behind_it\n")
++        for o, fn, t, _ in sorted(before):
++            behind = g.walk(at[(o, fn)])
++            names = sorted({us[0][1] for (o2, _), us in P.items() if (o2, us[0][2]) in behind})
++            f.write("\t".join((o, fn, "%08x" % t if t else "not proven", "stays" if (o, fn) in after else "cut", "yes" if at[(o, fn)] & set(seen) else "no", " ".join(names))) + "\n")
++            left += (o, fn) in after
++    errors += left
++    print(f"4. start-up functions that are none of retail's table {len(before)} in {len({x[0] for x in before})} objects; their pointer is still there {left}")
++    print("CHECK " + ("FAILED" if errors else "OK"))
++    return bool(errors)
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/open_report.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/open_report.py
+index b41e2d3..61fb694 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/open_report.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/open_report.py
+@@ -2,15 +2,24 @@
+ """open_report.py --before <LINK_OPEN_NOW.tsv> --alias <alias folder> --cut <folder of gen_cut.py> --data <folder of gen_data.py>
+                   --reach <folder of gen_reach.py> --libnames names.tsv --link <folder of check_link.py on the finished objects> --out <folder>
+                   [--tables <list of tables whose copy was open: table, address, reason>]
++                  [--uses uses.tsv] [--kits <folder of kits> ...] [--inflight <list of addresses> ...] [--claims COORDINATION_CLAIMS.tsv] [--known <list>]
+ Says for every name of the list `before` what became of it in the build copy, and lists what is still open. Names, addresses and objects only: both files can be committed.
+ LINK_CLOSED.tsv  name, reason_before, how (one or more of: bound by address / alias / library / data object / defined / function cut / trapped),
+                  bound_to (`retail address=name`, for bound uses; the address for data), bound_uses, unreached_functions (`object:function` of every
+                  use that nothing reaches)
+-LINK_STILL_OPEN.tsv  name, reason, retail_address, reached_uses, path (`object:function` from a landed row to the use), to_do
++LINK_STILL_OPEN.tsv  name, reason, retail_address, reached_uses, path (`object:function` from a landed row to the use), to_do,
++                 rows (`def`: the objects that the reason names, `use`: the rows that use the name, from --uses),
++                 kit (what is under way for the name; `none` is work that nobody has):
++                   `<kit> respells n of m`     the kit's RENAME.tsv takes the name out of n of the m rows that use it
++                   `<kit> edits the definition`  the kit holds another text than --root for an object that the reason names
++                   the note of --known         lines `name or address or first-last address <tab> note`: what a lane has announced
++                 claimed_by (who has one of the rows, by the --inflight lists, whose file name is the lane, and by --claims: the last line of an account for
++                 the row decides by its status)
+ LINK_TABLES_NOW.tsv (--tables)  table, reason_before, result, stores: for a name with several addresses where the stores at each address go
+ A name that is closed without an explanation is an error, and so is a table of --tables that is reached and neither right nor written."""
+ import argparse
+ import collections
++import glob
+ import os
+ import re
+ import sys
+@@ -30,10 +39,63 @@ TODO = (
+ )
+ OTHER = {
+     "??1CMediaPosition@@UAE@XZ": "row 00caefb0 is this function: give the row the name",
+-    "?ApplyFilterOrder2_quad@CReverbFnsSSE@@QAEXPAMPBMPAPAMPAPAVCFloatFilterParams@@I@Z": "ReverbFns_SSE of the CODA library: refused until its class tables are proven",
+-    "_IID_IPinFlowControl": "strmiids.lib of the DirectX SDK (Summer 2004) defines it; the library is not here",
+ }
+-DX = "dinput8.lib of the DirectX SDK defines it; the library is not here"
++VENDOR = "a library defines it: gen_layouts.py must prove the member (see <layouts>.refused) or gen_vendor_objs.py must take it"
++
++
++def suffix(p):
++    """the address at the end of a source file's name, else None"""
++    m = re.search(r"_([0-9a-fA-F]{8})\.(?:cpp|c)$", p)
++    return m and m.group(1).lower()
++
++
++def pending(folders, root):
++    """({name: {kit: rows in which the kit replaces the name}}, {row: kits with another text than the tree's for it})"""
++    names, rows = collections.defaultdict(lambda: collections.defaultdict(set)), collections.defaultdict(set)
++    for d in sorted(k for f in folders for k in glob.glob(f"{f}/*/")):
++        kit = os.path.basename(d.rstrip("/"))
++        if os.path.exists(d + "RENAME.tsv"):
++            for q in (l.split("\t") for l in open(d + "RENAME.tsv", encoding="utf-8", errors="replace").read().splitlines()):
++                if len(q) > 2 and re.fullmatch(r"[0-9a-fA-F]{8}", q[2]) and q[0] != q[1]:
++                    names[q[0]][kit].add(q[2].lower())
++        for at, _, fs in os.walk(d + "stage/rebuild/src"):
++            for x in fs:
++                new, old = f"{at}/{x}", root + "/" + os.path.relpath(f"{at}/{x}", d + "stage")
++                if suffix(x) and not (os.path.exists(old) and open(old, "rb").read() == open(new, "rb").read()):
++                    rows[suffix(x)].add(kit)
++    return names, rows
++
++
++def lanes(inflight, claims):
++    """{row: who has it}"""
++    out = collections.defaultdict(set)
++    for p in inflight:
++        for l in open(p, encoding="utf-8", errors="replace"):
++            q = l.split()
++            if q and re.fullmatch(r"[0-9a-fA-F]{8}", q[0]):
++                out[q[0].lower()].add(q[1] if len(q) == 2 else os.path.basename(p).rsplit(".", 1)[0])
++    last = {}
++    for l in open(claims, encoding="utf-8", errors="replace").read().splitlines()[1:] if claims else ():
++        q = l.split("\t")
++        for r in re.findall(r"\b[0-9a-f]{8}\b", q[2].lower()) if len(q) > 4 else ():
++            last[(r, q[1])] = q
++    for (r, who), q in last.items():
++        if q[4] in ("claimed", "active", "granted", "reserved"):
++            out[r].add(f"account {who}: " + (q[5].split(":")[0][:40] if len(q) > 5 else ""))
++    return out
++
++
++def announced(p):
++    """a function (name, address) -> note"""
++    exact, spans = {}, []
++    for l in open(p, encoding="utf-8").read().splitlines() if p else ():
++        k, _, note = l.partition("\t")
++        m = re.fullmatch(r"([0-9a-f]{8})(?:-([0-9a-f]{8}))?", k)
++        if m:
++            spans.append((int(m.group(1), 16), int(m.group(2) or m.group(1), 16), note))
++        elif note:
++            exact[k] = note
++    return lambda n, t: exact.get(n) or next((x for lo, hi, x in spans if t and lo <= int(t, 16) <= hi), None)
+ 
+ 
+ def main():
+@@ -41,6 +103,12 @@ def main():
+     for x in ("before", "alias", "cut", "data", "reach", "libnames", "link", "out"):
+         ap.add_argument("--" + x, required=True)
+     ap.add_argument("--tables")
++    ap.add_argument("--uses")
++    ap.add_argument("--root", default=".")
++    ap.add_argument("--kits", action="append", default=[])
++    ap.add_argument("--inflight", action="append", default=[])
++    ap.add_argument("--claims")
++    ap.add_argument("--known")
+     a = ap.parse_args()
+     tsv = lambda p: [l.split("\t") for l in open(p, encoding="utf-8").read().splitlines()[1:]]
+     before = {q[0]: q[2] for q in tsv(a.before)}
+@@ -84,6 +152,20 @@ def main():
+         f.write("name\treason_before\thow\tbound_to\tbound_uses\tunreached_functions\n")
+         for n in sorted(set(before) - now):
+             f.write("\t".join((n, before[n], " + ".join(sorted(how[n])), " ".join(sorted(to[n])), str(len(uses[n]) or ""), ", ".join(sorted(dead[n])))) + "\n")
++    by = collections.defaultdict(set)
++    for q in tsv(a.uses) if a.uses else ():
++        by[q[0]].add(q[2] or q[1])
++    (respelt, edited), who, known = pending(a.kits, a.root), lanes(a.inflight, a.claims), announced(a.known)
++
++    def work(n, r, t, way):
++        """(rows, kit, claimed_by) of an open name"""
++        d, u = sorted(set(re.findall(r" in ([0-9a-f]{8})\b", r))), sorted(by[n])
++        kits = [f"{k} respells {len(s & set(u)) if u else len(s)} of {len(u) or '?'}" for k, s in sorted(respelt[n].items()) if not u or s & set(u)]
++        kits += [f"{k} edits the definition" for k in sorted({k for x in d for k in edited[x]})]
++        note = known(n, t)
++        some = " ".join(u[:12]) + (f" and {len(u) - 12} more" if len(u) > 12 else "")
++        return "; ".join(x + y for x, y in (("def ", " ".join(d)), ("use ", some)) if y), "; ".join(([note] if note else []) + kits) or "none", \
++            "; ".join(sorted({f"{x} {w}" for x in d + u for w in who.get(x, ())})[:8])
+     path, rows = {q[0]: q for q in tsv(f"{a.reach}/open.tsv")}, []
+     for n in sorted(now):
+         d = D.get(n)
+@@ -92,10 +174,10 @@ def main():
+         if end and end.group(1) == end.group(2):
+             r = r.replace("too small", "too small for the largest offset")
+             OTHER[n] = "the code takes the address of the end: use the name of the variable that stands there (see the reason)"
+-        todo = OTHER.get(n) or (DX if "c_dfDI" in n else "") or next((t for k, t in TODO if k in r), "")
+-        rows.append((n, r, d[2] if d else "", path[n][1] if n in path else "", path[n][2] if n in path else "", todo))
++        todo = OTHER.get(n) or (VENDOR if "c_dfDI" in n or n.startswith(("_IID_", "_CLSID_", "_GUID_")) else "") or next((t for k, t in TODO if k in r), "")
++        rows.append((n, r, d[2] if d else "", path[n][1] if n in path else "", path[n][2] if n in path else "", todo) + work(n, r, d[2] if d else "", path.get(n)))
+     with open(f"{a.out}/LINK_STILL_OPEN.tsv", "w", encoding="utf-8") as f:
+-        f.write("name\treason\tretail_address\treached_uses\tpath\tto_do\n")
++        f.write("name\treason\tretail_address\treached_uses\tpath\tto_do\trows\tkit\tclaimed_by\n")
+         f.writelines("\t".join(x) + "\n" for x in rows)
+     c = collections.Counter((before[n], " + ".join(sorted(how[n]))) for n in before if n not in now)
+     print(f"before {len(before)}, closed {len(set(before) - now)}, still open {len(now)}, new {len(now - set(before))}, closed without an explanation {len(bad)}")
+@@ -103,6 +185,8 @@ def main():
+         n = sum(v == r for v in before.values())
+         print(f"  {r} {n}: " + ", ".join(f"{h} {k}" for (x, h), k in c.most_common() if x == r) + f", still open {sum(before[n] == r for n in now if n in before)}")
+     print("  open: " + ", ".join(f"{k} {v}" for k, v in collections.Counter(re.sub(r"\d+", "N", re.sub(r" \(.*|: .*", "", x[1])) for x in rows).most_common()))
++    if a.kits or a.known:
++        print(f"  open names that no kit and no announcement covers: {sum(x[7] == 'none' for x in rows)} of {len(rows)}, of them with a claimed row {sum(x[7] == 'none' and bool(x[8]) for x in rows)}")
+     if a.tables:
+         T, goes, made = {q[0]: q for q in tsv(f"{a.link}/tables.tsv")}, collections.defaultdict(collections.Counter), {q[0] for q in tsv(f"{a.cut}/tables_written.tsv")}
+         for q in tsv(f"{a.cut}/moved.tsv"):
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_copies.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_copies.py
+new file mode 100644
+index 0000000..061c278
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_copies.py
+@@ -0,0 +1,125 @@
++#!/usr/bin/env python3
++"""test_copies.py --work <folder> <the arguments of check_copies.py without --out>
++Deliberate mistakes in the inputs of check_copies.py, all in one second run. Each must appear as a new line in the list it belongs to, and nothing else may:
++  private.tsv   one byte of a private copy that reached code uses and that equals retail
++  callers.tsv   the same byte, from the calls; a use that moved.tsv sends to its row, sent to another row; one byte of a copy with retail's bytes that the linker takes; a settled use that
++                check_link.py calls wrong
++  startup.tsv   an object with a start-up pointer that is none of retail's, as it was before gen_vars.py cut the pointer
++The altered objects are written to --work only."""
++import os
++import shutil
++import sys
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import check_copies as K
++import lkcommon as L
++
++G, fails = K.G, 0
++argv = sys.argv[1:]
++i = argv.index("--work")
++work = argv[i + 1]
++argv = argv[:i] + argv[i + 2:]
++val = lambda x: argv[argv.index(x) + 1]
++read = lambda p: open(p, "rb").read()
++shutil.rmtree(work + "/copies", ignore_errors=True)
++work += "/copies"
++for x in ("obj", "cut", "link", "first", "second"):
++    os.makedirs(f"{work}/{x}")
++
++
++def say(good, what):
++    global fails
++    fails += not good
++    print(("pass  " if good else "FAIL  ") + what)
++
++
++def spoil(o, name):
++    """object o with one byte of its function `name` changed that is no part of a relocation"""
++    q = f"{work}/obj/{o}.obj"
++    b = bytearray(read(q if os.path.exists(q) else G["path"][o]))
++    ob = L.Obj(bytes(b))
++    s = next(s for s in ob.syms.values() if s[0] == name and s[1] > 0 and s[4])
++    busy = {ra + n for ra, _, rt in ob.relocs(s[1]) for n in range(L.REL_SIZE.get(rt, 4))}
++    at = next(n for n in range(s[2], len(ob.data(s[1]))) if n not in busy)
++    b[ob.secs[s[1] - 1][4] + at] ^= 1
++    open(q, "wb").write(b)
++
++
++def incode(q):
++    """is the place of a line of moved.tsv in code (not a slot of a class table)?"""
++    return bool(L.Obj(read(f"{val('--objdir')}/{q[0]}.obj")).secs[int(q[1]) - 1][9] & 0x20)
++
++
++def table(folder, name):
++    return {tuple(q) for q in K.tsv(f"{folder}/{name}.tsv")}
++
++
++K.main(argv + ["--out", work + "/first"])
++paths = [p for p in open(val("--objs")).read().split() if os.path.basename(p) not in ("vft.obj", "data.obj")]
++mistakes = []                                            # (what, list, test of a line)
++moved = K.tsv(val("--cut") + "/moved.tsv")
++bad = {(q[0], q[5]) for q in table(work + "/first", "callers")}
++# a private copy
++x = next((x for p in paths for x in K.private_uses(p) if x[6] and x[7] and x[0] not in {q[1] for q in table(work + "/first", "private")}), None)
++if x:
++    spoil(x[0], x[1])
++    mistakes.append((f"a byte of the private {x[1][:60]} in {x[0]}", "private", lambda q, x=x: q[:3] == (x[1], x[0], "differs")))
++    mistakes.append(("the same byte, seen from a caller", "callers", lambda q, x=x: q[0] == x[0] and q[4] == x[1] and q[6] == "fault"))
++# a use sent to another row
++m = next((k for k, q in enumerate(moved) if q[3] and not q[3].startswith("??_7") and G["moved"].get((q[0], int(q[1]), int(q[2], 16))) == q[3] and
++          G["pe"].region(int(q[5], 16)) == ".text" and (q[0], q[5]) not in bad and incode(q)), None)
++if m is not None:
++    q = moved[m]
++    q[3] = next(n for t, n in sorted(G["self"].items()) if t != q[5] and L.blank(n) != L.blank(q[3]))
++    mistakes.append((f"the use of {q[5]} at {q[0]} {q[1]}:{q[2]} sent to {q[3][:50]}", "callers", lambda l, q=q: l[0] == q[0] and l[5] == q[5] and l[6] == "fault" and l[7].startswith("moved to")))
++# a copy that the linker takes, and a use that check_link.py calls wrong
++taken = use = None
++for p in paths:
++    o = os.path.basename(p)[:-4]
++    if o not in G["covers"] or taken and use:
++        continue
++    K.TAKEN.clear()
++    n, out = K.callers(o)
++    good = [k for k, v in K.TAKEN.items() if v and k[0] == o and k[1] not in G["private"] and k[1] in G["defined"] and k[1] != (x or (0, 0))[1] and
++            not any(l[4] == k[1] for l in table(work + "/first", "callers"))]
++    if good and not taken:
++        taken = good[0]
++    elif not use and not out and n:
++        ob = L.Obj(read(f"{val('--objdir')}/{o}.obj"))
++        got, _ = K.U.places(o, ob)
++        w = next((v[1] for ps in got.values() for v in ps if v[4] is None and v[2] == "row"), None)
++        use = w and (o, "%08x" % w)
++if taken:
++    spoil(taken[0], taken[1])
++    mistakes.append((f"a byte of {taken[1][:60]} in {taken[0]}, which the linker takes", "callers", lambda l: l[4] == taken[1] and l[5] == "%08x" % taken[2] and l[6] == "fault"))
++if use:
++    mistakes.append((f"check_link.py calls the settled use at {use[1]} in {use[0]} wrong", "callers", lambda l: l[0] == use[0] and l[3] == use[1] and l[6] == "against"))
++# a start-up pointer
++s = next((q for q in K.tsv(work + "/first/startup.tsv") if q[3] == "cut" and q[0] in G["path"] and not os.path.exists(f"{work}/obj/{q[0]}.obj")), None)
++if s:
++    shutil.copyfile(f"{val('--objdir')}/{s[0]}.obj", f"{work}/obj/{s[0]}.obj")
++    mistakes.append((f"the start-up pointer to {s[1]} back in {s[0]}", "startup", lambda q, s=s: q[:2] == (s[0], s[1]) and q[3] == "stays"))
++say(len(mistakes) == 6, f"places found for {len(mistakes)} of 6 mistakes")
++with open(work + "/objs.txt", "w") as f:
++    f.writelines((q if os.path.exists(q := f"{work}/obj/{os.path.basename(p)}") else p) + "\n" for p in open(val("--objs")).read().split())
++for x in ("cut", "link"):
++    for y in os.listdir(val("--" + x)):
++        if y.endswith(".tsv"):
++            shutil.copyfile(f'{val("--" + x)}/{y}', f"{work}/{x}/{y}")
++head = open(val("--cut") + "/moved.tsv", encoding="utf-8").readline()
++open(work + "/cut/moved.tsv", "w", encoding="utf-8").write(head + "".join("\t".join(q) + "\n" for q in moved))
++if use:
++    open(work + "/link/wrong.tsv", "a", encoding="utf-8").write("\t".join((use[0], "test", use[1], "row", "other", "test", "test", "00000000")) + "\n")
++for x, y in (("--objs", work + "/objs.txt"), ("--cut", work + "/cut"), ("--link", work + "/link")):
++    argv[argv.index(x) + 1] = y
++K.TAKEN.clear()
++say(K.main(argv + ["--out", work + "/second"]), "the second run ends with an error")
++seen = {k: table(work + "/second", k) - table(work + "/first", k) for k in ("private", "callers", "startup", "tables")}
++for what, k, hit in mistakes:
++    ls = [q for q in seen[k] if hit(q)]
++    say(bool(ls), f"{what}: " + ("reported in " + k + ".tsv" if ls else "not noticed"))
++    seen[k] -= set(ls)
++rest = [(k,) + q for k, v in seen.items() for q in v if k != "startup"]
++say(not rest, f"other new lines: {len(rest)}" + "".join("\n      " + " ".join(q)[:200] for q in rest[:4]))
++shutil.rmtree(work + "/obj")
++print("TEST " + ("FAILED" if fails else "OK"))
++sys.exit(bool(fails))
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_open_report.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_open_report.py
+new file mode 100644
+index 0000000..279699a
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/gen/test_open_report.py
+@@ -0,0 +1,48 @@
++#!/usr/bin/env python3
++"""test_open_report.py
++The columns `kit` and `claimed_by` of open_report.py on a made-up tree: a kit counts only if it takes the name out of a row or holds another text than the
++tree, a claim only while it is open, an announcement only inside its addresses."""
++import os
++import sys
++import tempfile
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import open_report as R
++
++fails = 0
++
++
++def say(good, what):
++    global fails
++    fails += not good
++    print(("pass  " if good else "FAIL  ") + what)
++
++
++def put(p, t):
++    os.makedirs(os.path.dirname(p), exist_ok=True)
++    open(p, "w", encoding="utf-8").write(t)
++
++
++with tempfile.TemporaryDirectory() as d:
++    src = "rebuild/src/compiled/00/40/"
++    put(f"{d}/tree/{src}A_00401000.cpp", "int a;\n")
++    put(f"{d}/tree/{src}B_00402000.cpp", "int b;\n")
++    put(f"{d}/kits/K_1/RENAME.tsv", "old\tnew\taddress\tnote\n?x@@3HA\t?y@@3HA\t00403000\tn\n?same@@3HA\t?same@@3HA\t00403000\tn\n?z@@3HA\t?w@@3HA\tall\tn\n")
++    put(f"{d}/kits/K_1/stage/{src}A_00401000.cpp", "int a[2];\n")
++    put(f"{d}/kits/K_1/stage/{src}B_00402000.cpp", "int b;\n")
++    put(f"{d}/kits/K_2/stage/{src}C_00404000.cpp", "int c;\n")
++    names, rows = R.pending([d + "/kits"], d + "/tree")
++    say({n: {k: v for k, v in x.items()} for n, x in names.items()} == {"?x@@3HA": {"K_1": {"00403000"}}}, "RENAME.tsv: only a real change of a row counts")
++    say(dict(rows) == {"00401000": {"K_1"}, "00404000": {"K_2"}}, "staged text: another text or a new file counts, the tree's own text does not")
++    put(d + "/GEN9.txt", "00401000\n00402000 B B_KIT 2026-12-23\n")
++    put(d + "/NOW.tsv", "address\tagent\n00403000\tNE9\n")
++    put(d + "/claims.tsv", "date\taccount\titem\tkind\tstatus\tnote\n"
++        "d\tB\t00404000,00405000\tnaming\tclaimed\tB_ONE: text\nd\tB\t00404000\tnaming\treleased\tB_ONE: text\nd\tB\t00406000\tnaming\tclaimed\treleased by A on d\n")
++    who = {k: sorted(v) for k, v in R.lanes([d + "/GEN9.txt", d + "/NOW.tsv"], d + "/claims.tsv").items()}
++    say(who == {"00401000": ["GEN9"], "00402000": ["GEN9"], "00403000": ["NE9"], "00405000": ["account B: B_ONE"], "00406000": ["account B: released by A on d"]},
++        "claims: the last status counts; `released by A` in the note of a claimed row means that A gave it to B")
++    put(d + "/known.tsv", "0143bb58-0143bbff\tspan\n?n@@3HA\tname\n")
++    f = R.announced(d + "/known.tsv")
++    say([f("?a@@3HA", t) for t in ("0143bb57", "0143bb58", "0143bbff", "0143bc00", "")] + [f("?n@@3HA", "")] == [None, "span", "span", None, None, "name"], "announcements: first and last address")
++    say(R.announced(None)("?a@@3HA", "0143bb58") is None, "no announcements")
++print("TEST " + ("FAILED" if fails else "OK"))
++sys.exit(bool(fails))
