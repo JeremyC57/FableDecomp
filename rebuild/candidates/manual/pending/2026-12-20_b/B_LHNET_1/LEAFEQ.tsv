@@ -1,0 +1,21 @@
+address	head_leaf	new_leaf	map_old	map_new
+00567120	??$search@PBDPBDU?$_Eq_traits@Uchar_traits_char@std@@@std@@@std@@YIPBDPBD000U?$_Eq_traits@Uchar_traits_char@std@@@0@@Z	??$search@PBDPBDU?$_Eq_traits@V?$char_traits@D@std@@@std@@@std@@YIPBDPBD000U?$_Eq_traits@V?$char_traits@D@std@@@0@@Z
+00777db0	?reserve@basic_string@std@@QAEXI@Z	?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	?_M_throw_length_error@basic_string@std@@QBEXXZ	?_M_throw_length_error@?$_String_base@DV?$allocator@D@std@@@std@@QBEXXZ
+0083ea10	??1LHHttpDocumentParts@LHNetworkLib@@QAE@XZ	??1LHHttpDocumentParts@LHNetworkLib@@QAE@XZ
+0083ebd0	?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	?reserve@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	?reserve@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z
+0083ecf0	?toUpperCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	?toUpperCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z
+0083ee10	?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
+0083f420	?ParseLocationData@LHHttpHeaderStatus@LHNetworkLib@@QAEXXZ	?ParseLocationData@LHHttpHeaderStatus@LHNetworkLib@@QAEXXZ
+0083f650	?GetHeader@LHHttpHeaders@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z	?GetHeader@LHHttpHeaders@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z
+0083f8b0	?SendRawData@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@PADKPAK_N@Z	?SendRawData@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@PADKPAK_N@Z
+0083f980	?ResetRequest@LHHttp2@LHNetworkLib@@QAEXXZ	?ResetRequest@LHHttp2@LHNetworkLib@@QAEXXZ	?Assign@CRetailString@@QAEAAU1@PBD0@Z	?assign@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z
+0083fbc0	?Reset@LHHttpHeaders@LHNetworkLib@@QAEXXZ	?Reset@LHHttpHeaders@LHNetworkLib@@QAEXXZ
+0083fc00	?AddHeader@LHHttpHeaders@LHNetworkLib@@QAEXABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	?AddHeader@LHHttpHeaders@LHNetworkLib@@QAEXABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
+0083fce0	?GetHeaderString@LHHttpHeaders@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	?GetHeaderString@LHHttpHeaders@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+0083ff80	?Reset@LHHttp2@LHNetworkLib@@QAEXXZ	?Reset@LHHttp2@LHNetworkLib@@QAEXXZ
+008400b0	?PrepareRequest@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@W4HTTP_REQUEST_TYPE@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLHHttpHeaders@2@1K@Z	?PrepareRequest@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@W4HTTP_REQUEST_TYPE@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLHHttpHeaders@2@1K@Z
+008405f0	?SendRequestAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ	?SendRequestAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ
+00840740	?ReceiveHeaderAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ	?ReceiveHeaderAsync@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@XZ
+00840b60	?GetHeader@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@AAULHHttpHeaderStatus@2@@Z	?GetHeader@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@AAULHHttpHeaderStatus@2@@Z
+008410d0	??1LHHttp2@LHNetworkLib@@QAE@XZ	??1LHHttp2@LHNetworkLib@@QAE@XZ
+00841790	?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z	?find@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z	??$search@PBDPBDU?$_Eq_traits@U?$char_traits@D@std@@@std@@@std@@YIPBDPBD000U?$_Eq_traits@U?$char_traits@D@std@@@0@@Z	??$search@PBDPBDU?$_Eq_traits@V?$char_traits@D@std@@@std@@@std@@YIPBDPBD000U?$_Eq_traits@V?$char_traits@D@std@@@0@@Z
