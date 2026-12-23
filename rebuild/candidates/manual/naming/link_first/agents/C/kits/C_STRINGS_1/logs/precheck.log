@@ -1,43 +1,37 @@
-[step 0] 20:09:53 +1s
-[step 0b] 20:10:06 +14s
-[step 0e] 20:10:07 +15s
+[step 0] 20:37:53 +2s
+[step 0b] 20:38:24 +33s
+[step 0e] 20:38:27 +36s
 header snapshot: 51 staged sources / tests (0 new); HDR_AS_HEAD 13 rows
-[step 1] 20:10:08 +16s
+[step 1] 20:38:29 +38s
 include_gate: 51 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 99 file(s)
 placeholder_gate: 52 staged files, 0 new placeholder identifiers
-[step 1e] 20:10:17 +25s
+[step 1e] 20:38:46 +55s
 header policy: 51 staged sources / tests, 0 gained warnings, 14 notes (HDR_GATE.txt)
-[step 1b] 20:10:17 +25s
+[step 1b] 20:38:47 +56s
 oracle edits 0
 rows: 0; owners: 49
-[step 2] 20:10:17 +25s
+[step 2] 20:38:48 +57s
 catalog 0 manifest 0 oracle 0
 bounds added 0
 manifest gaps added 0 of 0
 flags bad 0
 manifest bad []
-[step 2b] 20:10:19 +27s
+[step 2b] 20:38:51 +60s
 strict headers: 49 rows, 13 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
 strict leaf: 49 owners, 0 the regrade refuses
-[step 3] 20:10:20 +28s
+[step 3] 20:38:55 +64s
 table lines 38 to apply; 0 adds already in the table
 {'delete': 38} misses 0
 multi-target before 26 after 26 new []
 self_symbols lines added 0 replaced (in-place rows) 1
 descriptive lines added/replaced 0 (already present 0 )
-self_symbols symbols at 2+ addresses: HEAD 764, now 764; widened or new 0
+self_symbols symbols at 2+ addresses: HEAD 756, now 756; widened or new 0
 respelt selves 1; descriptive lines left on an old spelling 0
 names with several addresses: 26 (HEAD 26)
-[step 3b] 20:10:21 +29s
+[step 3b] 20:38:57 +66s
 # residual binders: 0
-[step 8] 20:10:42 +50s
-moves 5 expected 4
-UNEXPECTED 0099aed0 ('split_fixable', 'agree_pdb')
-MOVE	00406e30	split_unknown	->	agree_descriptive	1	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z
-MOVE	00406f70	split_fixable	->	agree_pdb	1	?GetAutoSavePathName@CUserProfileManager@@QBE?AVCWideString@@XZ
-MOVE	0099aed0	split_fixable	->	agree_pdb	1	??0CWideString@@QAE@XZ
-MOVE	0099af00	split_unknown	->	agree_descriptive	1	??BCWideString@@QBEPBGXZ
-MOVE	0099bff0	split_unknown	->	agree_unverified	1	??H@YI?AVCWideString@@PBGABV0@@Z
+[step 8] 20:39:42 +111s
+moves 5 expected 5
 addresses that gain a spelling outside EXPECTED_MOVES: 0
-[step stop] 20:10:55 +63s
-CHAIN_STOP tracker
+[step end] 20:40:04 +133s
+KIT_C_STRINGS_1_PRECHECK_PASS
