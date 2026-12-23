@@ -1,0 +1,622 @@
+diff --git a/rebuild/src/compiled/00/9e/CCountedPointerCFontDataBank_Reset_009e3090.cpp b/rebuild/src/compiled/00/9e/CCountedPointerCFontDataBank_Reset_009e3090.cpp
+index 85db3a71a5..032bfa3013 100644
+--- a/rebuild/src/compiled/00/9e/CCountedPointerCFontDataBank_Reset_009e3090.cpp
++++ b/rebuild/src/compiled/00/9e/CCountedPointerCFontDataBank_Reset_009e3090.cpp
+@@ -9,6 +9,7 @@
+ // Form (NF371 R1 form b, landed 0x00A299C0): the sibling explicit instantiation of engine/CCountedPointer.h's member, because a
+ //   landed binder emits a pick-any copy of this Reset (a strong definition would be an equal-body LNK2005);
+ //   FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY leaves the stored deleter an external reference to its owner row.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CFontDataBank 0x009E29C0)
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ class CFontDataBank;
+diff --git a/rebuild/src/compiled/00/9f/CGraphicFrameData_InitialiseAsSurfaceSection_009fca40.cpp b/rebuild/src/compiled/00/9f/CGraphicFrameData_InitialiseAsSurfaceSection_009fca40.cpp
+index 6676e26f2b..657d9ca5d3 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicFrameData_InitialiseAsSurfaceSection_009fca40.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicFrameData_InitialiseAsSurfaceSection_009fca40.cpp
+@@ -10,6 +10,7 @@
+ // Callees: the inline CCountedPointer::ShareData (engine/CCountedPointer.h: the old count block's DeleteFunc, operator delete
+ //   0x00BFE9BC). Float pool 0x0129C820 = 32767.0f.
+ // Layout: Ego_r.pdb CGraphicFrameData, 27 bytes 1-packed (as the landed 0x009FCB60 models it).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CTexture 0x0041BB30)
+ #include "engine/CCountedPointer.h"
+ #include "engine/GFFastFloatToLong.h"
+ 
+diff --git a/rebuild/src/compiled/00/9f/CGraphicFrameData_InitialiseAsSurface_009fc950.cpp b/rebuild/src/compiled/00/9f/CGraphicFrameData_InitialiseAsSurface_009fc950.cpp
+index 8fd1a8e89b..40bfd97e0c 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicFrameData_InitialiseAsSurface_009fc950.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicFrameData_InitialiseAsSurface_009fc950.cpp
+@@ -15,6 +15,7 @@
+ //   the frame against the texture's GetWidth(0) both times -- retail reads the first extents word for both compares
+ //   (0x009FC9F8 / 0x009FCA10 `mov eax,[eax]`), and the inline GetWidth(level) ends each C2DExtentsI temporary at its return, so
+ //   both calls share one 8-byte frame slot.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CTexture 0x0041BB30)
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #define FABLE_RETAIL_CGRAPHICFRAMEDATA_INITIALISEASSURFACE
+ #define FABLE_RETAIL_CTEXTURE
+diff --git a/rebuild/src/compiled/00/a2/C3DMeshVolume_C3DMeshVolume_00a2e9a0.cpp b/rebuild/src/compiled/00/a2/C3DMeshVolume_C3DMeshVolume_00a2e9a0.cpp
+index 3ff33546d3..8c792c7459 100644
+--- a/rebuild/src/compiled/00/a2/C3DMeshVolume_C3DMeshVolume_00a2e9a0.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshVolume_C3DMeshVolume_00a2e9a0.cpp
+@@ -21,6 +21,7 @@ class CPlane { public: float A, B, C, D; };                     // 16 bytes
+ // LF3 link-first (2026-12-19, kit LF3_DDFIX_1): CContainmentVolume from the shared header (the polymorphic retail class, ctor 0x00A752D0,
+ //   Initialise 0x00A755C0), so this unit's pick-any CCountedPointer<CContainmentVolume>::DeleteData copy deletes through vtable slot 0 as
+ //   retail 0x00A110D0 does (was a local non-polymorphic 0x10-byte model whose copy differed).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCONTAINMENTVOLUME
+ #include "engine/CContainmentVolume.h"
+ 
+diff --git a/rebuild/src/compiled/00/a3/C3DMeshObject_SetMesh_00a36010.cpp b/rebuild/src/compiled/00/a3/C3DMeshObject_SetMesh_00a36010.cpp
+index 24428dcf31..3ea464f8fd 100644
+--- a/rebuild/src/compiled/00/a3/C3DMeshObject_SetMesh_00a36010.cpp
++++ b/rebuild/src/compiled/00/a3/C3DMeshObject_SetMesh_00a36010.cpp
+@@ -1,6 +1,6 @@
+ // C3DMeshObject::SetMesh(C3DMeshInfo*) -- stores the mesh info and takes its counted mesh-stats pointer (assigned from the by-value result, which is then released)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A36010, length 128 bytes.
+-// Leaf: SetMesh
++// Leaf: ?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Callees: 0x00A25530 C3DMeshInfo::GetMeshStats() (CCountedPointer<const C3DMeshStats> by hidden pointer into
+ // an 8-byte frame temporary), the counted block's destroy thunk (`call [info+4]`, data in ecx) and 0x00BFE9BC
+@@ -10,6 +10,7 @@
+ // (0x00754F10 shape, inlined: both source fields read before the block compare) followed by the temporary's
+ // inline destructor (count decremented in place and re-read from the frame slot, block re-read for delete).
+ // Naming (NF489 sr489): self ?SetMesh@C3DMeshObject@@QAEXPAVC3DMeshInfo@@@Z -> ?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z (cv_add p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (const C3DMeshStats 0x004C1B20)
+ #include "engine/CCountedPointer.h"
+ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ 
+diff --git a/rebuild/src/compiled/00/a3/STL_adjustheap_00a33a70.cpp b/rebuild/src/compiled/00/a3/STL_adjustheap_00a33a70.cpp
+index 2ec26cef51..17abc2a101 100644
+--- a/rebuild/src/compiled/00/a3/STL_adjustheap_00a33a70.cpp
++++ b/rebuild/src/compiled/00/a3/STL_adjustheap_00a33a70.cpp
+@@ -1,5 +1,5 @@
+ // std::__adjust_heap(pair<unsigned long,C3DMeshVolume>* first, int holeIndex, int len, pair<unsigned long,C3DMeshVolume> val, CKeyPairCompareLess<unsigned long,C3DMeshVolume> comp) -- STLport heap sift-down of the (CRC key, named convex mesh volume) table, then __push_heap val back up
+-// Leaf: ??$__adjust_heap@PAU?$pair@KVC3DMeshVolume@@@std@@
++// Leaf: ??$__adjust_heap@PAU?$pair@KVC3DMeshVolume@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@std@@YIXPAU?$pair@KVC3DMeshVolume@@@0@HHU10@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A33A70, 335 bytes (+ int3 padding), `ret 18h` (__fastcall: first in ecx,
+ //   holeIndex in edx; len, the 16-byte value and the empty comparator on the stack: 4 + 0x10 + 4 = 0x18).
+@@ -26,6 +26,7 @@ private:
+     void* PStringData;
+ };
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #include "engine/CCountedPointer.h"
+ 
+ 
+diff --git a/rebuild/src/compiled/00/a3/STL_copy_00a33670.cpp b/rebuild/src/compiled/00/a3/STL_copy_00a33670.cpp
+index 427132b1e8..fd2d8a8c60 100644
+--- a/rebuild/src/compiled/00/a3/STL_copy_00a33670.cpp
++++ b/rebuild/src/compiled/00/a3/STL_copy_00a33670.cpp
+@@ -1,5 +1,5 @@
+ // std::__copy(pair<unsigned long, C3DMeshVolume>* first, pair<unsigned long, C3DMeshVolume>* last, pair<unsigned long, C3DMeshVolume>* result, const random_access_iterator_tag&, int*) -- assign [first, last) element by element onto result (counted loop), return the end of the destination
+-// Leaf: __copy
++// Leaf: ??$__copy@PAU?$pair@KVC3DMeshVolume@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DMeshVolume@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A33670, 162 bytes (+ int3 padding), `ret 0Ch` (__fastcall: first in ecx,
+ //   last in edx, result, the tag reference and the distance pointer on the stack).
+@@ -24,6 +24,7 @@ public:
+     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+ };
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #include "engine/CCountedPointer.h"
+ 
+ 
+diff --git a/rebuild/src/compiled/00/a3/std_copybackward_00a33050.cpp b/rebuild/src/compiled/00/a3/std_copybackward_00a33050.cpp
+index ef291833ef..cf63f0d181 100644
+--- a/rebuild/src/compiled/00/a3/std_copybackward_00a33050.cpp
++++ b/rebuild/src/compiled/00/a3/std_copybackward_00a33050.cpp
+@@ -1,6 +1,6 @@
+ // std::__copy_backward(pair<unsigned long, C3DMeshVolume>* first, pair<unsigned long, C3DMeshVolume>* last, pair<unsigned long, C3DMeshVolume>* result, const random_access_iterator_tag&, int*) -- STLport 4.6 backward copy of the mesh-volume table entries (assign from the back), returns the new start
+ // Leaf: ??$__copy_backward@PAU?$pair@KVC3DMeshVolume@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DMeshVolume@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+-// Flags: /Gr
++// Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A33050, 151 bytes, `ret 0Ch` (__fastcall: first in ecx, last in edx; result,
+ //   the tag and the null distance pushed).
+ // Identity: the out-of-line STLport __copy_backward of the C3DMeshStats volume table; the landed callers __linear_insert 0x00A34820
+@@ -10,6 +10,7 @@
+ //   CCharString / CCountedPointer / C3DMeshVolume / pair models; now the stlport/fable_containers.h FABLE_RETAIL_STLP_SORT_INTERNALS
+ //   __copy_backward (the 0x0077E170 recipe) by explicit instantiation over engine/C3DMeshVolume.h. STLport instance name:
+ //   descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a3/std_fill_00a335e0.cpp b/rebuild/src/compiled/00/a3/std_fill_00a335e0.cpp
+index 13cc571c8b..acc17e5ee6 100644
+--- a/rebuild/src/compiled/00/a3/std_fill_00a335e0.cpp
++++ b/rebuild/src/compiled/00/a3/std_fill_00a335e0.cpp
+@@ -15,6 +15,7 @@
+ // CCountedPointer operator=: both source words read into locals before the block compare (Data spilled to the frame),
+ // the old block released (count decrement, re-read, destroy hook with the object in ecx, delete), the new words stored
+ // and the new block's count bumped. The count-block address is a second induction register (`lea esi,[ebp+0Ch]`).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #include "engine/CCountedPointer.h"
+ 
+ 
+diff --git a/rebuild/src/compiled/00/a3/std_linearinsert_00a34820.cpp b/rebuild/src/compiled/00/a3/std_linearinsert_00a34820.cpp
+index f44e563970..0a02e3949b 100644
+--- a/rebuild/src/compiled/00/a3/std_linearinsert_00a34820.cpp
++++ b/rebuild/src/compiled/00/a3/std_linearinsert_00a34820.cpp
+@@ -1,6 +1,6 @@
+ // std::__linear_insert(pair<unsigned long, C3DMeshVolume>* first, pair<unsigned long, C3DMeshVolume>* last, pair<unsigned long, C3DMeshVolume> val, CKeyPairCompareLess<unsigned long, C3DMeshVolume> comp) -- insertion-sort step: a value smaller than the first entry shifts the run up one slot and goes first, anything else goes through the unguarded insert; the by-value val is destroyed
+ // Leaf: ??$__linear_insert@PAU?$pair@KVC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@std@@YIXPAU?$pair@KVC3DMeshVolume@@@0@0U10@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@Z
+-// Flags: /Gr
++// Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A34820, 179 bytes, `ret 14h` (__fastcall: first in ecx, last in edx, the
+ //   16-byte value and the empty comparator on the stack).
+ // Identity: called by __insertion_sort 0x00A34D10 (the C3DMeshStats volume-table sort). Callees: __copy_backward 0x00A33050, the
+@@ -10,6 +10,7 @@
+ //   the shared headers (engine/C3DMeshVolume.h, engine/CVectorMap.h, the STLport 4.6 body of stlport/fable_containers.h
+ //   FABLE_RETAIL_STLP_SORT_INTERNALS, the 0x00808AA0 recipe) by explicit instantiation; `// Flags: /Gr`. STLport instance name:
+ //   descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a3/std_popheap_00a34420.cpp b/rebuild/src/compiled/00/a3/std_popheap_00a34420.cpp
+index 7fccee9d31..75fea62600 100644
+--- a/rebuild/src/compiled/00/a3/std_popheap_00a34420.cpp
++++ b/rebuild/src/compiled/00/a3/std_popheap_00a34420.cpp
+@@ -1,11 +1,12 @@
+ // std::__pop_heap<std::pair<unsigned long,C3DMeshVolume>*, CKeyPairCompareLess<unsigned long,C3DMeshVolume>> (STLport 4.6, element std::pair<unsigned long,C3DMeshVolume>) -- SGI pop_heap core for a heap of (unsigned long key, named counted pointer) pairs: *result = *first, then sift `value` down from the root
+-// Flags: /Gr
++// Flags: none
+ // Leaf: ??$__pop_heap@PAU?$pair@KVC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@H@std@@YIXPAU?$pair@KVC3DMeshVolume@@@0@00U10@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A34420, length 159 bytes (`ret 1Ch`: result, the 0x10-byte value, the comparator and the
+ // NF85: moved off the row-local CBasicString / CCharString / element / comparator models onto the shared headers:
+ //   stlport/fable_containers.h (the STLport 4.6 __pop_heap body, explicit instantiation; generator work/gen/algo.py), fable_string.h
+ //   (FABLE_RETAIL_CCHARSTRING_LESS_INLINE + FABLE_RETAIL_CBASICSTRING_LESS_BODY) and the element's own header; `// Flags: /Gr` (the
+ //   algorithm TU; the old row spelled __fastcall by hand). Element std::pair<unsigned long,C3DMeshVolume>, comparator CKeyPairCompareLess<unsigned long,C3DMeshVolume>.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a3/std_pushheap_00a333a0.cpp b/rebuild/src/compiled/00/a3/std_pushheap_00a333a0.cpp
+index 407335e131..43f7c43622 100644
+--- a/rebuild/src/compiled/00/a3/std_pushheap_00a333a0.cpp
++++ b/rebuild/src/compiled/00/a3/std_pushheap_00a333a0.cpp
+@@ -10,6 +10,7 @@
+ //   C3DMeshVolume::operator= 0x00A32960 (the final store), ~CCharString 0x0099EAE0 (the by-value value's destructor).
+ // NF85: moved onto stlport/fable_containers.h (FABLE_RETAIL_STLP_DECAL_HEAP: STLport 4.6 _heap.c __push_heap, explicit instantiation;
+ //   `/Gr` as the algorithm TU), engine/C3DMeshVolume.h, engine/CVectorMap.h (CKeyPairCompareLess) and fable_string.h.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a3/std_sortheap_00a34d80.cpp b/rebuild/src/compiled/00/a3/std_sortheap_00a34d80.cpp
+index 38f22211cd..1952ddc017 100644
+--- a/rebuild/src/compiled/00/a3/std_sortheap_00a34d80.cpp
++++ b/rebuild/src/compiled/00/a3/std_sortheap_00a34d80.cpp
+@@ -14,6 +14,7 @@
+ //   the global CKeyPairCompareLess<unsigned long, C3DMeshVolume> (engine/CVectorMap.h, engine/C3DMeshVolume.h), the instance NF85's
+ //   0x00A34420 __pop_heap defines; explicit instantiation of the STLport sort_heap (FABLE_RETAIL_STLP_HEAP + STLP_SORT_HEAP_BODY: the
+ //   out-of-line __fastcall COMDAT over the out-of-line __pop_heap). The old local SKeyedPair / SNamedPointer stand-ins are gone.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a3/std_unguardedlinearinsert_00a33250.cpp b/rebuild/src/compiled/00/a3/std_unguardedlinearinsert_00a33250.cpp
+index e9758e9d62..12a337aeb1 100644
+--- a/rebuild/src/compiled/00/a3/std_unguardedlinearinsert_00a33250.cpp
++++ b/rebuild/src/compiled/00/a3/std_unguardedlinearinsert_00a33250.cpp
+@@ -1,6 +1,6 @@
+ // std::__unguarded_linear_insert(pair<unsigned long, C3DMeshVolume>* last, pair<unsigned long, C3DMeshVolume> val, CKeyPairCompareLess<unsigned long, C3DMeshVolume> comp) -- insertion-sort inner step without a lower bound check for the mesh-volume table: shift every larger entry up one slot, drop the value into the gap, destroy the by-value copy
+ // Leaf: ??$__unguarded_linear_insert@PAU?$pair@KVC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@std@@YIXPAU?$pair@KVC3DMeshVolume@@@0@U10@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@Z
+-// Flags: /Gr
++// Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A33250, 200 bytes, `ret 14h` (__fastcall: last in ecx, the 16-byte value and
+ //   the empty comparator on the stack).
+ // Identity: called by __unguarded_insertion_sort_aux 0x00A33870 and __linear_insert 0x00A34820 (the C3DMeshStats volume-table
+@@ -10,6 +10,7 @@
+ //   the shared headers (engine/C3DMeshVolume.h element, engine/CVectorMap.h global comparator, the STLport 4.6 body of
+ //   stlport/fable_containers.h FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY, the 0x004DD80B recipe) by explicit instantiation;
+ //   `// Flags: /Gr` (the algorithm TU; the old row spelt __fastcall by hand). STLport instance name: descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a3/std_unguardedpartition_00a34260.cpp b/rebuild/src/compiled/00/a3/std_unguardedpartition_00a34260.cpp
+index 4136a838c4..77049aa5cf 100644
+--- a/rebuild/src/compiled/00/a3/std_unguardedpartition_00a34260.cpp
++++ b/rebuild/src/compiled/00/a3/std_unguardedpartition_00a34260.cpp
+@@ -11,6 +11,7 @@
+ //   comparator the global CKeyPairCompareLess<unsigned long, C3DMeshVolume> (engine/CVectorMap.h), and the STLport 4.6 _algo.c body is an
+ //   explicit instantiation of stlport/fable_containers.h FABLE_RETAIL_STLP_SORT_INTERNALS (iter_swap = swap(*a, *b), out of line), the
+ //   landed 0x0077E8F0 recipe. STLport instance name: descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a35010.cpp b/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a35010.cpp
+index 244646be96..d53f9ee43b 100644
+--- a/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a35010.cpp
++++ b/rebuild/src/compiled/00/a3/stdvector_Mfillinsert_00a35010.cpp
+@@ -30,6 +30,7 @@ public:
+     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+ };
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #include "engine/CCountedPointer.h"
+ 
+ 
+diff --git a/rebuild/src/compiled/00/a5/CCachedFile_OpenFromFile_00a5b210.cpp b/rebuild/src/compiled/00/a5/CCachedFile_OpenFromFile_00a5b210.cpp
+index 58c817ee54..0c48b144f2 100644
+--- a/rebuild/src/compiled/00/a5/CCachedFile_OpenFromFile_00a5b210.cpp
++++ b/rebuild/src/compiled/00/a5/CCachedFile_OpenFromFile_00a5b210.cpp
+@@ -11,6 +11,7 @@
+ //   Clone -- the old model's "GetLength" / "GetSharedFile" slot names were guesses) and engine/CCountedPointer.h. Evidence: Ego_r.pdb + FableWin.pdb
+ //   ?OpenFromFile@CCachedFile@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z (the only overload); retail caller 0x00821AEF pushes the process then
+ //   &file (CMap::LoadFromFile 0x00821A80, already bound).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CAFile 0x0050D5B0)
+ #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+ #define FABLE_RETAIL_CAFILE
+ #include "engine/CCachedFile.h"
+diff --git a/rebuild/src/compiled/00/a5/std_copystdpairlongCCountedPointerCContainmentVolumeconststdpairlongCCountedPointerCContainmentVolumeint_00a5acc0.cpp b/rebuild/src/compiled/00/a5/std_copystdpairlongCCountedPointerCContainmentVolumeconststdpairlongCCountedPointerCContainmentVolumeint_00a5acc0.cpp
+index 2d246cc36c..95f49a4a76 100644
+--- a/rebuild/src/compiled/00/a5/std_copystdpairlongCCountedPointerCContainmentVolumeconststdpairlongCCountedPointerCContainmentVolumeint_00a5acc0.cpp
++++ b/rebuild/src/compiled/00/a5/std_copystdpairlongCCountedPointerCContainmentVolumeconststdpairlongCCountedPointerCContainmentVolumeint_00a5acc0.cpp
+@@ -1,9 +1,10 @@
+ // std::__copy(std::pair<long,CCountedPointer<CContainmentVolume> > const* first, std::pair<long,CCountedPointer<CContainmentVolume> > const* last, std::pair<long,CCountedPointer<CContainmentVolume> >* result, std::random_access_iterator_tag const&, int*) -- STLport 4.6 _algobase.h: random-access counted forward copy `for (n = last - first; n > 0; --n) *result++ = *first++`, return the advanced result
+ // Leaf: ??$__copy@PBU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z
+-// Flags: /Gr
++// Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A5ACC0, 145 bytes, /Gr `__fastcall` TU (first argument ecx, second edx, the rest on the stack), `ret 0xc`.
+ // Identity: caller 00a5ae00 std::vector<std::pair<long, CCountedPointer<CContainmentVolume>>, std::allocator<std::pair<long, CCountedPointer<CContainmentVolume>>>>::operator=; caller 00a5ae00 std::vector<std::pair<long, CCountedPointer<CContainmentVolume>>, std::allocator<std::pair<long, CCountedPointer<CContainmentVolume>>>>::operator=; binder ??$__copy@PBU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z
+ // Body: the STLport 4.6 template from the shared model rebuild/include/stlport/fable_containers.h, explicitly instantiated over std::pair<long,CCountedPointer<CContainmentVolume>>.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #include "stlport/fable_containers.h"
+ #include "engine/CCountedPointer.h"
+ #include "engine/CContainmentVolume.h"
+diff --git a/rebuild/src/compiled/00/a5/stdvector_operator_00a5ae00.cpp b/rebuild/src/compiled/00/a5/stdvector_operator_00a5ae00.cpp
+index 3757225607..5c6f89435a 100644
+--- a/rebuild/src/compiled/00/a5/stdvector_operator_00a5ae00.cpp
++++ b/rebuild/src/compiled/00/a5/stdvector_operator_00a5ae00.cpp
+@@ -4,6 +4,7 @@
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Identity: CCachedVolumes::NavigationContainmentVolumes CVectorMap copy00a5aca0 and own destroy00825ae0 prove signed-long/containment-volume pointer pair, not manifest64-bit script pair.
+ // Layout: original STLport vector12bytes and24/12/20-byte element layouts. Same-TU real helper loops expose input reads and destruction without modifying empty tags.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #include <stdlib.h>
+ #include <stddef.h>
+ #ifndef _MSC_VER
+diff --git a/rebuild/src/compiled/00/a7/STL_adjustheap_00a71220.cpp b/rebuild/src/compiled/00/a7/STL_adjustheap_00a71220.cpp
+index 52cb0ffee9..c9ae3097fd 100644
+--- a/rebuild/src/compiled/00/a7/STL_adjustheap_00a71220.cpp
++++ b/rebuild/src/compiled/00/a7/STL_adjustheap_00a71220.cpp
+@@ -1,5 +1,5 @@
+ // std::__adjust_heap(pair<long,C3DMeshVolume>* first, int holeIndex, int len, pair<long,C3DMeshVolume> val, CKeyPairCompareLess<long,C3DMeshVolume> comp) -- STLport heap sift-down of the (signed key, named convex mesh volume) table, then __push_heap val back up
+-// Leaf: ??$__adjust_heap@PAU?$pair@JVC3DMeshVolume@@@std@@
++// Leaf: ??$__adjust_heap@PAU?$pair@JVC3DMeshVolume@@@std@@HU12@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@std@@YIXPAU?$pair@JVC3DMeshVolume@@@0@HHU10@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A71220, 336 bytes (+ int3 padding), `ret 18h` (__fastcall: first in ecx,
+ //   holeIndex in edx; len, the 16-byte value and the empty comparator on the stack: 4 + 0x10 + 4 = 0x18).
+@@ -26,6 +26,7 @@ private:
+     void* PStringData;
+ };
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #include "engine/CCountedPointer.h"
+ 
+ 
+diff --git a/rebuild/src/compiled/00/a7/STL_adjustheap_00a71370.cpp b/rebuild/src/compiled/00/a7/STL_adjustheap_00a71370.cpp
+index cfc9e16a51..e70ee68558 100644
+--- a/rebuild/src/compiled/00/a7/STL_adjustheap_00a71370.cpp
++++ b/rebuild/src/compiled/00/a7/STL_adjustheap_00a71370.cpp
+@@ -7,6 +7,7 @@
+ //   instantiation; generator work/gen/algo.py), fable_string.h (FABLE_RETAIL_CCHARSTRING_LESS_INLINE + FABLE_RETAIL_CBASICSTRING_LESS_BODY:
+ //   the string compare binds Ego_r.pdb ??M?$CBasicString@D@@QBE_NABV0@@Z) and the element's own header; `// Flags: /Gr` (the algorithm
+ //   TU; the old row spelled __fastcall by hand). Element std::pair<CCharString,C3DMeshVolume>, comparator CKeyPairCompareLess<CCharString,C3DMeshVolume>.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a7/STL_pushheap_00a708e0.cpp b/rebuild/src/compiled/00/a7/STL_pushheap_00a708e0.cpp
+index 34728efcee..cb687beea3 100644
+--- a/rebuild/src/compiled/00/a7/STL_pushheap_00a708e0.cpp
++++ b/rebuild/src/compiled/00/a7/STL_pushheap_00a708e0.cpp
+@@ -7,6 +7,7 @@
+ //   instantiation; generator work/gen/algo.py), fable_string.h (FABLE_RETAIL_CCHARSTRING_LESS_INLINE + FABLE_RETAIL_CBASICSTRING_LESS_BODY:
+ //   the string compare binds Ego_r.pdb ??M?$CBasicString@D@@QBE_NABV0@@Z) and the element's own header; `// Flags: /Gr` (the algorithm
+ //   TU; the old row spelled __fastcall by hand). Element std::pair<CCharString,C3DMeshVolume>, comparator CKeyPairCompareLess<CCharString,C3DMeshVolume>.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a7/std_copybackward_00a70ab0.cpp b/rebuild/src/compiled/00/a7/std_copybackward_00a70ab0.cpp
+index a8f8eaa377..3fafad34a1 100644
+--- a/rebuild/src/compiled/00/a7/std_copybackward_00a70ab0.cpp
++++ b/rebuild/src/compiled/00/a7/std_copybackward_00a70ab0.cpp
+@@ -1,12 +1,13 @@
+ // std::__copy_backward(std::pair<CCharString,C3DMeshVolume>* first, std::pair<CCharString,C3DMeshVolume>* last, std::pair<CCharString,C3DMeshVolume>* result, const random_access_iterator_tag&, int*) -- STLport 4.6 backward copy (assign from the back), returns the new start (the name-keyed C3DMeshVolume map (CVectorMap<CCharString, C3DMeshVolume>))
+ // Leaf: ??$__copy_backward@PAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+-// Flags: /Gr
++// Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A70AB0, 152 bytes (__fastcall: first / last in ecx / edx, the rest pushed).
+ // Identity: the name-keyed C3DMeshVolume map (CVectorMap<CCharString, C3DMeshVolume>) sort family (std::sort 0x00A73BA0, NF91 q11191 / q11192).
+ // NF91 (2026-11-17, claimed as the q11191 / q11192 family follow-up): the old row spelt the element as a row-local `class pair` (PAV) on local
+ //   CCharString / C3DMeshVolume / CKeyPairCompareLess models (own leaf ?CopyBackward_PairCharStringMeshVolume_00a70ab0@@YIPAUPairCharStringMeshVolume@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z); STLport's pair is a struct (PAU), as the sort front end
+ //   now binds it. Now the STLport 4.6 body of stlport/fable_containers.h by explicit instantiation over engine/C3DMeshVolume.h and the global
+ //   comparator of engine/CVectorMap.h (the 0x00A33050 recipe); `// Flags: /Gr`. STLport instance name: descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a7/std_copybackwardstdpairlongC3DMeshVolumestdpairlongC_00a70a10.cpp b/rebuild/src/compiled/00/a7/std_copybackwardstdpairlongC3DMeshVolumestdpairlongC_00a70a10.cpp
+index 389cc631c7..a6bf99608d 100644
+--- a/rebuild/src/compiled/00/a7/std_copybackwardstdpairlongC3DMeshVolumestdpairlongC_00a70a10.cpp
++++ b/rebuild/src/compiled/00/a7/std_copybackwardstdpairlongC3DMeshVolumestdpairlongC_00a70a10.cpp
+@@ -22,6 +22,7 @@ public:
+     const CCharString& operator=(const CCharString& other);     // 0x0099EFB0
+ };
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #include "engine/CCountedPointer.h"
+ 
+ 
+diff --git a/rebuild/src/compiled/00/a7/std_linearinsert_00a728f0.cpp b/rebuild/src/compiled/00/a7/std_linearinsert_00a728f0.cpp
+index 2309e7f80e..41f716fecf 100644
+--- a/rebuild/src/compiled/00/a7/std_linearinsert_00a728f0.cpp
++++ b/rebuild/src/compiled/00/a7/std_linearinsert_00a728f0.cpp
+@@ -1,12 +1,13 @@
+ // std::__linear_insert(std::pair<long,C3DMeshVolume>* first, std::pair<long,C3DMeshVolume>* last, std::pair<long,C3DMeshVolume> val, CKeyPairCompareLess<long,C3DMeshVolume> comp) -- insertion-sort step: a value smaller than the first entry shifts the run up one slot and goes first, anything else goes through the unguarded insert; the by-value val is destroyed (the CPhysicsMesh navigation containment volumes (CVectorMap<long, C3DMeshVolume>))
+ // Leaf: ??$__linear_insert@PAU?$pair@JVC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@std@@YIXPAU?$pair@JVC3DMeshVolume@@@0@0U10@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@Z
+-// Flags: /Gr
++// Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A728F0, 179 bytes (__fastcall: first / last in ecx / edx, the rest pushed).
+ // Identity: the CPhysicsMesh navigation containment volumes (CVectorMap<long, C3DMeshVolume>) sort family (std::sort 0x00A73B20, NF91 q11191 / q11192). Callees include 0x00A70A10 / 00A703C0.
+ // NF91 (2026-11-17, claimed as the q11191 / q11192 family follow-up): the old row spelt the element as a row-local `class pair` (PAV) on local
+ //   CCharString / C3DMeshVolume / CKeyPairCompareLess models (own leaf ??$__linear_insert@PAV?$pair@JVC3DMeshVolume@@@std@@V12@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@std@@YIXPAV?$pair@JVC3DMeshVolume@@@0@0V10@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@Z); STLport's pair is a struct (PAU), as the sort front end
+ //   now binds it. Now the STLport 4.6 body of stlport/fable_containers.h by explicit instantiation over engine/C3DMeshVolume.h and the global
+ //   comparator of engine/CVectorMap.h (the 0x00A34820 recipe); `// Flags: /Gr`. STLport instance name: descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a7/std_linearinsert_00a729b0.cpp b/rebuild/src/compiled/00/a7/std_linearinsert_00a729b0.cpp
+index 3e16a13dc9..135377e820 100644
+--- a/rebuild/src/compiled/00/a7/std_linearinsert_00a729b0.cpp
++++ b/rebuild/src/compiled/00/a7/std_linearinsert_00a729b0.cpp
+@@ -1,12 +1,13 @@
+ // std::__linear_insert(std::pair<CCharString,C3DMeshVolume>* first, std::pair<CCharString,C3DMeshVolume>* last, std::pair<CCharString,C3DMeshVolume> val, CKeyPairCompareLess<CCharString,C3DMeshVolume> comp) -- insertion-sort step: a value smaller than the first entry shifts the run up one slot and goes first, anything else goes through the unguarded insert; the by-value val is destroyed (the name-keyed C3DMeshVolume map (CVectorMap<CCharString, C3DMeshVolume>))
+ // Leaf: ??$__linear_insert@PAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@0U10@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@Z
+-// Flags: /Gr
++// Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A729B0, 226 bytes (__fastcall: first / last in ecx / edx, the rest pushed).
+ // Identity: the name-keyed C3DMeshVolume map (CVectorMap<CCharString, C3DMeshVolume>) sort family (std::sort 0x00A73BA0, NF91 q11191 / q11192). Callees include 0x00A70AB0 / 00A70540.
+ // NF91 (2026-11-17, claimed as the q11191 / q11192 family follow-up): the old row spelt the element as a row-local `class pair` (PAV) on local
+ //   CCharString / C3DMeshVolume / CKeyPairCompareLess models (own leaf ??$__linear_insert@PAV?$pair@VCCharString@@VC3DMeshVolume@@@std@@V12@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DMeshVolume@@@0@0V10@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@Z); STLport's pair is a struct (PAU), as the sort front end
+ //   now binds it. Now the STLport 4.6 body of stlport/fable_containers.h by explicit instantiation over engine/C3DMeshVolume.h and the global
+ //   comparator of engine/CVectorMap.h (the 0x00A34820 recipe); `// Flags: /Gr`. STLport instance name: descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a7/std_popheap_00a71b40.cpp b/rebuild/src/compiled/00/a7/std_popheap_00a71b40.cpp
+index de1fc2e2de..5ddfe86f3f 100644
+--- a/rebuild/src/compiled/00/a7/std_popheap_00a71b40.cpp
++++ b/rebuild/src/compiled/00/a7/std_popheap_00a71b40.cpp
+@@ -17,6 +17,7 @@
+ // NF87 (2026-11-17): the STLport pair<long, C3DMeshVolume> / global CKeyPairCompareLess<long, C3DMeshVolume> instance (engine/C3DMeshVolume.h,
+ //   engine/CVectorMap.h) of NF85 0x00A34420 (the unsigned long twin), by explicit instantiation (FABLE_RETAIL_STLP_HEAP); its out-of-line
+ //   __adjust_heap 0x00A71220 is landed under exactly that spelling. The old SKeyedPair / SNamedPointer stand-ins are gone.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a7/std_popheap_00a71be0.cpp b/rebuild/src/compiled/00/a7/std_popheap_00a71be0.cpp
+index 34d07faf51..3a27b231ea 100644
+--- a/rebuild/src/compiled/00/a7/std_popheap_00a71be0.cpp
++++ b/rebuild/src/compiled/00/a7/std_popheap_00a71be0.cpp
+@@ -1,11 +1,12 @@
+ // std::__pop_heap<std::pair<CCharString,C3DMeshVolume>*, CKeyPairCompareLess<CCharString,C3DMeshVolume>> (STLport 4.6, element std::pair<CCharString,C3DMeshVolume>) -- heap-sort pop over the named containment volumes: move the root to result, then sift val down from the root of the shortened heap
+-// Flags: /Gr
++// Flags: none
+ // Leaf: ??$__pop_heap@PAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@H@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@00U10@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A71BE0, 178 bytes (+ int3 padding), /Gr `__fastcall` (first in ecx,
+ // NF85: moved off the row-local CBasicString / CCharString / element / comparator models onto the shared headers:
+ //   stlport/fable_containers.h (the STLport 4.6 __pop_heap body, explicit instantiation; generator work/gen/algo.py), fable_string.h
+ //   (FABLE_RETAIL_CCHARSTRING_LESS_INLINE + FABLE_RETAIL_CBASICSTRING_LESS_BODY) and the element's own header; `// Flags: /Gr` (the
+ //   algorithm TU; the old row spelled __fastcall by hand). Element std::pair<CCharString,C3DMeshVolume>, comparator CKeyPairCompareLess<CCharString,C3DMeshVolume>.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a7/std_pushheap_00a707d0.cpp b/rebuild/src/compiled/00/a7/std_pushheap_00a707d0.cpp
+index adf461cbdb..39293ccd2f 100644
+--- a/rebuild/src/compiled/00/a7/std_pushheap_00a707d0.cpp
++++ b/rebuild/src/compiled/00/a7/std_pushheap_00a707d0.cpp
+@@ -10,6 +10,7 @@
+ //   C3DMeshVolume::operator= 0x00A32960 (the final store), ~CCharString 0x0099EAE0 (the by-value value's destructor).
+ // NF85: moved onto stlport/fable_containers.h (FABLE_RETAIL_STLP_DECAL_HEAP: STLport 4.6 _heap.c __push_heap, explicit instantiation;
+ //   `/Gr` as the algorithm TU), engine/C3DMeshVolume.h, engine/CVectorMap.h (CKeyPairCompareLess) and fable_string.h.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a7/std_sortheap_00a72aa0.cpp b/rebuild/src/compiled/00/a7/std_sortheap_00a72aa0.cpp
+index 674bee5212..c3ccc7af51 100644
+--- a/rebuild/src/compiled/00/a7/std_sortheap_00a72aa0.cpp
++++ b/rebuild/src/compiled/00/a7/std_sortheap_00a72aa0.cpp
+@@ -14,6 +14,7 @@
+ //   (engine/C3DMeshVolume.h, engine/CVectorMap.h), explicit instantiation (FABLE_RETAIL_STLP_HEAP + STLP_SORT_HEAP_BODY) over the
+ //   out-of-line __pop_heap 0x00A71B40 (NF87). Its only retail E8 caller (0x00A7339F) is __partial_sort 0x00A73330. The old local
+ //   SKeyedPair stand-in is gone.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a7/std_sortheap_00a72b10.cpp b/rebuild/src/compiled/00/a7/std_sortheap_00a72b10.cpp
+index 1084e97eed..4860790535 100644
+--- a/rebuild/src/compiled/00/a7/std_sortheap_00a72b10.cpp
++++ b/rebuild/src/compiled/00/a7/std_sortheap_00a72b10.cpp
+@@ -17,6 +17,7 @@
+ //   engine/CVectorMap.h), explicit instantiation (FABLE_RETAIL_STLP_HEAP + STLP_SORT_HEAP_BODY) over the out-of-line __pop_heap 0x00A71BE0
+ //   (NF85, this instance). Its only retail E8 caller (0x00A73439) is __partial_sort 0x00A733B0. The old SNamedKeyedPair / CCompareString
+ //   stand-ins are gone.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a7/std_unguardedlinearinsert_00a703c0.cpp b/rebuild/src/compiled/00/a7/std_unguardedlinearinsert_00a703c0.cpp
+index 2b15bdf80c..f186c7f4db 100644
+--- a/rebuild/src/compiled/00/a7/std_unguardedlinearinsert_00a703c0.cpp
++++ b/rebuild/src/compiled/00/a7/std_unguardedlinearinsert_00a703c0.cpp
+@@ -1,12 +1,13 @@
+ // std::__unguarded_linear_insert(std::pair<long,C3DMeshVolume>* last, std::pair<long,C3DMeshVolume> val, CKeyPairCompareLess<long,C3DMeshVolume> comp) -- insertion-sort inner step without a lower-bound check: shift every larger entry up one slot, drop the value into the gap, destroy the by-value copy (the CPhysicsMesh navigation containment volumes (CVectorMap<long, C3DMeshVolume>))
+ // Leaf: ??$__unguarded_linear_insert@PAU?$pair@JVC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@std@@YIXPAU?$pair@JVC3DMeshVolume@@@0@U10@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@Z
+-// Flags: /Gr
++// Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A703C0, 200 bytes (__fastcall: first / last in ecx / edx, the rest pushed).
+ // Identity: the CPhysicsMesh navigation containment volumes (CVectorMap<long, C3DMeshVolume>) sort family (std::sort 0x00A73B20, NF91 q11191 / q11192).
+ // NF91 (2026-11-17, claimed as the q11191 / q11192 family follow-up): the old row spelt the element as a row-local `class pair` (PAV) on local
+ //   CCharString / C3DMeshVolume / CKeyPairCompareLess models (own leaf ??$__unguarded_linear_insert@PAV?$pair@JVC3DMeshVolume@@@std@@V12@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@std@@YIXPAV?$pair@JVC3DMeshVolume@@@0@V10@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@Z); STLport's pair is a struct (PAU), as the sort front end
+ //   now binds it. Now the STLport 4.6 body of stlport/fable_containers.h by explicit instantiation over engine/C3DMeshVolume.h and the global
+ //   comparator of engine/CVectorMap.h (the 0x00A33250 recipe); `// Flags: /Gr`. STLport instance name: descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a7/std_unguardedlinearinsert_00a70540.cpp b/rebuild/src/compiled/00/a7/std_unguardedlinearinsert_00a70540.cpp
+index 5c15435c3e..e0aefa6eb2 100644
+--- a/rebuild/src/compiled/00/a7/std_unguardedlinearinsert_00a70540.cpp
++++ b/rebuild/src/compiled/00/a7/std_unguardedlinearinsert_00a70540.cpp
+@@ -1,12 +1,13 @@
+ // std::__unguarded_linear_insert(std::pair<CCharString,C3DMeshVolume>* last, std::pair<CCharString,C3DMeshVolume> val, CKeyPairCompareLess<CCharString,C3DMeshVolume> comp) -- insertion-sort inner step without a lower-bound check: shift every larger entry up one slot, drop the value into the gap, destroy the by-value copy (the name-keyed C3DMeshVolume map (CVectorMap<CCharString, C3DMeshVolume>))
+ // Leaf: ??$__unguarded_linear_insert@PAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@U10@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@Z
+-// Flags: /Gr
++// Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A70540, 239 bytes (__fastcall: first / last in ecx / edx, the rest pushed).
+ // Identity: the name-keyed C3DMeshVolume map (CVectorMap<CCharString, C3DMeshVolume>) sort family (std::sort 0x00A73BA0, NF91 q11191 / q11192).
+ // NF91 (2026-11-17, claimed as the q11191 / q11192 family follow-up): the old row spelt the element as a row-local `class pair` (PAV) on local
+ //   CCharString / C3DMeshVolume / CKeyPairCompareLess models (own leaf ??$__unguarded_linear_insert@PAV?$pair@VCCharString@@VC3DMeshVolume@@@std@@V12@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DMeshVolume@@@0@V10@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@Z); STLport's pair is a struct (PAU), as the sort front end
+ //   now binds it. Now the STLport 4.6 body of stlport/fable_containers.h by explicit instantiation over engine/C3DMeshVolume.h and the global
+ //   comparator of engine/CVectorMap.h (the 0x00A33250 recipe); `// Flags: /Gr`. STLport instance name: descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a7/std_unguardedpartition_00a71880.cpp b/rebuild/src/compiled/00/a7/std_unguardedpartition_00a71880.cpp
+index cf9b52825e..8232f63aad 100644
+--- a/rebuild/src/compiled/00/a7/std_unguardedpartition_00a71880.cpp
++++ b/rebuild/src/compiled/00/a7/std_unguardedpartition_00a71880.cpp
+@@ -7,6 +7,7 @@
+ //   NF87 did for the rest of the family: element the STLport pair<long, C3DMeshVolume> (engine/C3DMeshVolume.h; NF87's __partial_sort
+ //   0x00A73330 spells it), comparator the global CKeyPairCompareLess<long, C3DMeshVolume> (engine/CVectorMap.h), body STLport 4.6 by explicit
+ //   instantiation of stlport/fable_containers.h SORT_INTERNALS (iter_swap = swap(*a, *b), out of line; the landed 0x0077E8F0 recipe). Was the pair<long, SNamedChunk> PAV stand-in spelling. STLport instance name: descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/a7/std_unguardedpartition_00a71910.cpp b/rebuild/src/compiled/00/a7/std_unguardedpartition_00a71910.cpp
+index 996c5a1ed5..6d5668d6e0 100644
+--- a/rebuild/src/compiled/00/a7/std_unguardedpartition_00a71910.cpp
++++ b/rebuild/src/compiled/00/a7/std_unguardedpartition_00a71910.cpp
+@@ -10,6 +10,7 @@
+ //   NF87 did for the rest of the family: element the STLport pair<CCharString, C3DMeshVolume> (engine/C3DMeshVolume.h; NF87's __partial_sort
+ //   0x00A733B0 spells it), comparator the global CKeyPairCompareLess<CCharString, C3DMeshVolume> (engine/CVectorMap.h), body STLport 4.6 by explicit
+ //   instantiation of stlport/fable_containers.h SORT_INTERNALS (iter_swap = swap(*a, *b), out of line; the landed 0x0077E8F0 recipe). Was the pair<CCharString, SNamedChunk> PAV stand-in spelling. STLport instance name: descriptive-by-library.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+ #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+diff --git a/rebuild/src/compiled/00/af/std_fill_00af6d90.cpp b/rebuild/src/compiled/00/af/std_fill_00af6d90.cpp
+index 3676f1236d..ac0d398173 100644
+--- a/rebuild/src/compiled/00/af/std_fill_00af6d90.cpp
++++ b/rebuild/src/compiled/00/af/std_fill_00af6d90.cpp
+@@ -1,5 +1,5 @@
+ // std::fill(pair<EPSCType, CComponentInstance>* first, pair<EPSCType, CComponentInstance>* last, const pair<EPSCType, CComponentInstance>& val) -- assign val to every entry of a particle system's component map
+-// Leaf: fill
++// Leaf: ??$fill@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@U12@@std@@YIXPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@0ABU10@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+ // Retail: Fable.exe @ 0x00AF6D90, 128 bytes, `ret 4`: __fastcall (first ecx -> ebp, last edx -- spilled to the `push ecx`
+ // frame word -- and the value reference on the stack -> edi). Only call site 0x00AF7684.
+@@ -12,6 +12,7 @@
+ // the inlined CCountedPointer operator= (both source words read first -- Data parked in the dead value-pointer slot
+ // `[esp+18h]` -- old block released, new words stored, count bumped), Enabled and InstanceName. The count-block address
+ // is a second induction register (`lea esi,[ebp+0Ch]`).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (NParticleEngine::CPSCBase 0x00AF5E10)
+ #include "engine/CCountedPointer.h"
+ 
+ 
+diff --git a/rebuild/src/compiled/00/af/stdvector_Mfillinsert_00af7570.cpp b/rebuild/src/compiled/00/af/stdvector_Mfillinsert_00af7570.cpp
+index 6ff3f15699..598f030ffd 100644
+--- a/rebuild/src/compiled/00/af/stdvector_Mfillinsert_00af7570.cpp
++++ b/rebuild/src/compiled/00/af/stdvector_Mfillinsert_00af7570.cpp
+@@ -19,6 +19,7 @@
+ //   CCountedPointer or CCPPointerInfo; the landed 0x00AF7460 model).
+ inline void* operator new(unsigned int, void* p) { return p; }
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (NParticleEngine::CPSCBase 0x00AF5E10)
+ #include "engine/CBaseClass.h"
+ 
+ #include "engine/CCountedPointer.h"
+diff --git a/rebuild/src/compiled/00/b8/std_copybackward_00b8ef60.cpp b/rebuild/src/compiled/00/b8/std_copybackward_00b8ef60.cpp
+index bbb36f3f41..2fdba75b66 100644
+--- a/rebuild/src/compiled/00/b8/std_copybackward_00b8ef60.cpp
++++ b/rebuild/src/compiled/00/b8/std_copybackward_00b8ef60.cpp
+@@ -10,6 +10,7 @@
+ // Layout: pair<K, CCountedPointer<V> > is 12 bytes {first +0, second.Data +4, second.Info +8}; CCPPointerInfo {RefCount +0, DeleteFunc +4, Data +8}.
+ // Model: the landed 0x00A802A0 body (CNavConnectorNode's instance) on the real STLport signature and agent950's landed CCountedPointer.
+ void __cdecl operator delete(void* p);                      // 0x00BFE9BC
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CVertexBufferWin32 0x00B8E770)
+ #include "engine/CCountedPointer.h"
+ class CVertexBufferWin32;
+ namespace std {
+diff --git a/rebuild/src/compiled/00/b8/stdvector_insert_00b8f950.cpp b/rebuild/src/compiled/00/b8/stdvector_insert_00b8f950.cpp
+index 586ea4502d..9d2938d795 100644
+--- a/rebuild/src/compiled/00/b8/stdvector_insert_00b8f950.cpp
++++ b/rebuild/src/compiled/00/b8/stdvector_insert_00b8f950.cpp
+@@ -1,5 +1,5 @@
+ // std::vector::insert(iterator position, const value_type& x) -- (vector<pair<unsigned long, CCountedPointer<CVertexBufferWin32> > >) STLport single-element insert: construct at the end when position is end(), else copy the last element up one, shift [position, finish - 2) back by one and assign a copy of x at position; with no spare capacity grow through _M_insert_overflow; returns begin() + the original index
+-// Leaf: ?insert@?$vector@U?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@
++// Leaf: ?insert@?$vector@U?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@V?$allocator@U?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@QAEPAU?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@2@PAU32@ABU32@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B8F950, 293 bytes (+ int3 padding), thiscall, `ret 8`.
+ // Identity (proven): the landed _M_insert_overflow 0x00B8F840 and __copy_backward 0x00B8EF60 are this vector's
+@@ -18,6 +18,7 @@ extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+ void __cdecl operator delete(void* p);                      // 0x00BFE9BC
+ inline void* operator new(unsigned int, void* p) { return p; }
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CVertexBufferWin32 0x00B8E770)
+ #include "engine/CCountedPointer.h"
+ class CVertexBufferWin32;
+ 
+diff --git a/rebuild/src/compiled/00/b9/CCountedPointerCEngineSceneMap_Reset_00b95aa0.cpp b/rebuild/src/compiled/00/b9/CCountedPointerCEngineSceneMap_Reset_00b95aa0.cpp
+index 85f97a91c2..ca56beab25 100644
+--- a/rebuild/src/compiled/00/b9/CCountedPointerCEngineSceneMap_Reset_00b95aa0.cpp
++++ b/rebuild/src/compiled/00/b9/CCountedPointerCEngineSceneMap_Reset_00b95aa0.cpp
+@@ -9,6 +9,7 @@
+ // Form (NF371 R1 form b, landed 0x00A299C0): the sibling explicit instantiation of engine/CCountedPointer.h's member, because a
+ //   landed binder emits a pick-any copy of this Reset (a strong definition would be an equal-body LNK2005);
+ //   FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY leaves the stored deleter an external reference to its owner row.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CEngineSceneMap 0x00B959F0)
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ class CEngineSceneMap;
+diff --git a/rebuild/src/compiled/00/b9/CEngineScene_GetMapAt_00b94bf0.cpp b/rebuild/src/compiled/00/b9/CEngineScene_GetMapAt_00b94bf0.cpp
+index 5488cf2560..32a47e15b4 100644
+--- a/rebuild/src/compiled/00/b9/CEngineScene_GetMapAt_00b94bf0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineScene_GetMapAt_00b94bf0.cpp
+@@ -17,6 +17,7 @@
+ // Headers: CEngineScene.h + FABLE_RETAIL_CENGINESCENE_GETMAPAT (typed MapList, GetMapAt); CEngineSceneMap.h +
+ //   FABLE_RETAIL_CENGINESCENEMAP_CTOR (CBaseClassNonCopyable base per RTTI, the inline ctor, Initialise). No layout change.
+ //   The earlier park (IMPROVED 297v311) used a local model.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CEngineSceneMap 0x00B959F0)
+ #define FABLE_RETAIL_C2DVECTOR
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_C2DBOXF
+diff --git a/rebuild/src/compiled/00/b9/std_copybackward_00b96280.cpp b/rebuild/src/compiled/00/b9/std_copybackward_00b96280.cpp
+index 577fa65445..e2480b3254 100644
+--- a/rebuild/src/compiled/00/b9/std_copybackward_00b96280.cpp
++++ b/rebuild/src/compiled/00/b9/std_copybackward_00b96280.cpp
+@@ -4,6 +4,7 @@
+ // Flags: /Gr
+ // Identity: Own fill-insert00b97e90/resize00b98170 and CEngineSceneGrid own caller00b949a0 prove original CCountedPointer<CEngineSceneGrid>; same verified type as N060.
+ // Layout: original CCPPointerInfo RefCount0/DeleteFunc4/Data8; wrapper Data0/Info4. Actual callback consumes its pointer in ECX, so fastcall in this TU. Scalar operator delete at BFE9BC releases the control block.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CEngineSceneGrid 0x00B953E0)
+ #include <new>
+ #ifndef _MSC_VER
+ #define __fastcall

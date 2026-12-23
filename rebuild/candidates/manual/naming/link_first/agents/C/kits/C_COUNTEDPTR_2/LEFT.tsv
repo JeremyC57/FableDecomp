@@ -1,0 +1,3 @@
+owner	target	X	P	reason
+00a32960	00824390	-	-	gate step 6b: the row defines the copy assignment ??4C3DMeshVolume strongly, and 27 landed rows hold the compiler's own pick-any copy of it (LNK2005). Both PDBs mark it compiler-made (compgen=1), so the home has to become pick-any first, with an opt-in in the shared header (EXTRA_RULES.md, last section). Comes in a kit for compiler-made homes
+00a69ad0	0041bb30	-	-	gate step 6b: the row defines CManagedTexture::Release strongly, and 0x00A69F70 holds a pick-any copy of it (LNK2005). obj_homes.py: OWN OBJECT ONLY, lib_texture_manager_2.obj in all three PDBs. Comes with one unit for that source file
