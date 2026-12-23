@@ -1,0 +1,6 @@
+??$__copy_backward_ptrs@PAV?$pair@_K_N@std@@PAV12@@std@@YAPAV?$pair@_K_N@0@PAV10@00ABV__false_type@0@@Z
+??$copy_backward@PAV?$pair@_K_N@std@@PAV12@@std@@YAPAV?$pair@_K_N@0@PAV10@00@Z
+??0?$pair@_K_N@std@@QAE@ABV01@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??R?$CKeyPairCompareLess@_K_N@@QBE_NABV?$pair@_K_N@std@@0@Z

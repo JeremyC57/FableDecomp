@@ -1,0 +1,3 @@
+symbol	reason
+?CreateInternalPrimitive@CEnginePrimitiveManagerParticleMeshGroup_Methods@@QAEPAVCEngineInternalPrimitiveBase@@J@Z	respell_batch: the text census greps `CEnginePrimitiveManagerParticleMeshGroup_Methods::CreateInternalPrimitive`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BC3410
+?CollectStats@CEngineInternalPrimitiveMeshBase@@QAEXAAUStatMap@@W4EEnginePrimitiveStatIndex@@K@Z	respell_batch: the text census greps `CEngineInternalPrimitiveMeshBase::CollectStats`, which also matches 1 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BEC8B0

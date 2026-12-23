@@ -1,0 +1,11 @@
+# leaf ??$__linear_insert@PAV?$pair@VCCharString@@VC3DHelperPoint@@@std@@V12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DHelperPoint@@@0@0V10@V?$CCompareString@VC3DHelperPoint@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@VCCharString@@VC3DHelperPoint@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4?$pair@VCCharString@@VC3DHelperPoint@@@std@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??R?$CCompareString@VC3DHelperPoint@@@@QBE_NABV?$pair@VCCharString@@VC3DHelperPoint@@@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C3DHelperPoint@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_backward_ptrs@PAV?$pair@VCCharString@@VC3DHelperPoint@@@std@@PAV12@@std@@YAPAV?$pair@VCCharString@@VC3DHelperPoint@@@0@PAV10@00ABV__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0?$pair@VCCharString@@VC3DHelperPoint@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$copy_backward@PAV?$pair@VCCharString@@VC3DHelperPoint@@@std@@PAV12@@std@@YAPAV?$pair@VCCharString@@VC3DHelperPoint@@@0@PAV10@00@Z

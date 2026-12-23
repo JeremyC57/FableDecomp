@@ -85,3 +85,8 @@
 - 19:06 E2_HOME_2 build started at 03521f22b6; finish waits for main's MAY list
 - MAY list landed (04c80d02ef, 228 homes). E2_HOME_2 build + finish running, log lanes/ED2/finish_E2_HOME_2.log. Main wants in each README: differing copies that stay with emulator result per copy, any link_order_first pairs, number of homes reached by no gained/differing copy. The ten written constructors stay strong.
 - diffcopy.py now also reads HOME_2/SHOWN.tsv (own emulator results + samebytes). order_link: 5 wrong pairs to add: 0050b420:004fdab0 0050b420:00502170 00579c35:005785b3 00579c35:005786b5 006e6b60:006e61a0
+- E2_HOME_2 built + PRECHECK_PASS + README (home_readme.py KIT openfile), but NOT handed over: 8 homes call made-up names (homenames.py): 0050b420 00485400 (C3 patches) 00579c35 006f46d0 006f4990 006f5610 006f5650 006f5ac0: correcting names with shared headers, then rebuild
+- 004fb160 -> account B, leave out.
+- E2_HOME_2 second build running (eight homes on shared headers, HOME_2/names_edit.py). finish.sh wipes DIFFCOPY files: rerun diffcopy.py after handover; SHOWN.tsv entries may turn equal now.
+- 004c20d0 004c2110 004c2dd0 0041bdb0 -> account C, leave out.
+- third E2_HOME_2 build: VECTOR_COPY_DECL_ONLY for 006f46d0/006f4990, COMPONENT_LIST_COPY_RANGE_PASS33 for 00579c35 (pk_all NEQ gains gone); stop.sh KIT stops my own build. HAND.tsv lists the callee renames (needed for leafeq).

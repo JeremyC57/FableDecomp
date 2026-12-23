@@ -1,0 +1,6 @@
+??$__copy_backward_ptrs@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@PAU12@@std@@YAPAU?$pair@_KPAVCANavQuadTreeNode@@@0@PAU10@00ABV__false_type@0@@Z
+??$copy_backward@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@PAU12@@std@@YAPAU?$pair@_KPAVCANavQuadTreeNode@@@0@PAU10@00@Z
+??0?$pair@_KPAVCANavQuadTreeNode@@@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??R?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@QBE_NABU?$pair@_KPAVCANavQuadTreeNode@@@std@@0@Z

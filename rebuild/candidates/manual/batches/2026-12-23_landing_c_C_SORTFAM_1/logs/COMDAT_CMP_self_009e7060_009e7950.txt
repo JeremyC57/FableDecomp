@@ -1,0 +1,16 @@
+selection	2	2	same
+size	158	158	same
+value	0	0	same
+bytes	545aba6944b13c17569db57203d3dab3f97c280e	545aba6944b13c17569db57203d3dab3f97c280e	same
+relocs	10	10	same
+  reloc	+10	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+1e	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+2a	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+46	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+55	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+62	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+78	type 20	??$__adjust_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@HU12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@HHU10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+  reloc	+81	type 20	??1CCharString@@QAE@XZ
+  reloc	+8a	type 20	??1CCharString@@QAE@XZ
+  reloc	+93	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

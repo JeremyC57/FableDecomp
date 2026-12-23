@@ -1,5 +1,5 @@
 // _global::__pop_heap(SHelperPair* first, SHelperPair* last, SHelperPair* result, SHelperPair value, CCompareString comp, long*) -- SGI pop_heap core for a heap of (name, C3DHelperPoint) pairs: *result = *first, then sift `value` down from the root
-// Leaf: __pop_heap
+// Leaf: ??$__pop_heap@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@V?$CCompareString@VC3DHelperPoint@@@@H@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@00U10@V?$CCompareString@VC3DHelperPoint@@@@PAH@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A701D0, length 141 bytes (`ret 20h`: result, the 0x14-byte value, the comparator
 // and the distance pointer on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
@@ -13,33 +13,19 @@
 // operator=, so the assignment copies the helper point as a trivial 4-dword block through re-based pointers while the copy into the
 // argument area goes member by member; the count is the reciprocal multiply by 0x66666667 with
 // `sar edx,3` (divide by 20); the by-value `value` parameter is destroyed by this callee at the end.
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
-
-#include "engine/C3DVector.h"
-class C3DHelperPoint { public:                       // 0x10 bytes, POD
-    C3DVector Position;                       // +0x00
-    long      BoneIndex;                      // +0x0c
-};
-
-struct SHelperPair {                          // std::pair<CCharString, C3DHelperPoint>
-    CCharString    first;                     // +0x00
-    C3DHelperPoint second;                    // +0x04
-};
-
-struct CCompareString { };                    // CCompareString<C3DHelperPoint>, empty, passed by value
-
-void __fastcall __adjust_heap(SHelperPair* first, long holeIndex, long len, SHelperPair value,
-                              CCompareString comp);   // 0x00A6FA20
-
-void __fastcall __pop_heap(SHelperPair* first, SHelperPair* last, SHelperPair* result, SHelperPair value,
-                           CCompareString comp, long*)
-{
-    *result = *first;
-    __adjust_heap(first, 0, long(last - first), value, comp);
-}
+// Form (link names): explicit instantiation of the shared STLport 4.6 header body on the element and comparator of the PDB; the comments above describe the local models it replaced.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+#define FABLE_RETAIL_STLP_HEAP
+#include "fable_string.h"
+#include "engine/CSymbolMap.h"
+#include "engine/C3DHelperPoint.h"
+typedef std::pair<CCharString, C3DHelperPoint> TElem;
+typedef CCompareString<C3DHelperPoint> TLess;
+template void __fastcall std::__pop_heap(TElem*, TElem*, TElem*, TElem, TLess, int*);

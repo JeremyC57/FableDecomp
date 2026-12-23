@@ -1,4 +1,5 @@
 // sort_heap<pair*> -- pop_heap until one element remains: swap the last into the front slot's value, copy the first to the back, __adjust_heap @ 0x00A6B4F0 from hole 0 (8-byte pairs with a user copy constructor, comparator by value)
+// Leaf: ??$sort_heap@PAU?$pair@KK@std@@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@0U?$less@U?$pair@KK@std@@@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6B990, oracle length 96 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -13,24 +14,11 @@
 // dwords. One of 8 bodies of this shape.
 // Fixed (rename1, 2026-10-24): comments only -- retail STL is STLport 4.x (`sort_heap` / `__pop_heap` /
 //   `__adjust_heap`), not Dinkumware (`_Sort_heap` / `_Adjust_heap`); bytes unchanged.
-struct SPair {
-    long m_first;
-    unsigned long m_second;
-    SPair(const SPair& other) : m_first(other.m_first), m_second(other.m_second) { }
-};
-
-struct SLess { char m_tag; };              // comparator object passed by value
-
-void __fastcall AdjustHeap_00a6b4f0(SPair* first, long hole, long bottom, SPair value, SLess pred);   // 0x00A6B4F0
-
-inline void PopHeap(SPair* first, SPair* last, SPair* dest, SPair value, SLess pred)
-{
-    *dest = *first;
-    AdjustHeap_00a6b4f0(first, 0, last - first, value, pred);
-}
-
-void __fastcall SortHeap_00a6b990(SPair* first, SPair* last, SLess pred)
-{
-    for (; 1 < last - first; --last)
-        PopHeap(first, last - 1, last - 1, *(last - 1), pred);
-}
+// Form (link names): explicit instantiation of the shared STLport 4.6 header body on the element and comparator of the PDB; the comments above describe the local models it replaced.
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+typedef std::pair<unsigned long, unsigned long> TElem;
+typedef std::less<TElem> TLess;
+template void __fastcall std::sort_heap(TElem*, TElem*, TLess);

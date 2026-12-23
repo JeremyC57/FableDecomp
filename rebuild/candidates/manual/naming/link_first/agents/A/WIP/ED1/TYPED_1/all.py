@@ -28,6 +28,7 @@ for a in sorted(OUT):
     L.append('\t'.join((a,mod+'::'+name,ev))); 
     if man[a]!=(name,mod): M.append('\t'.join((a,mod,name,man[a][0],man[a][1])))
 for p in(dt,cp,ex): T+=p['T']; D+=p['D']; L+=p['B']; M+=p['M']
-rows=sorted(OUT)+dt['rows']+cp['rows']+ex['rows']+cal; assert len(rows)==len(set(rows))
+T,D,L,M=([l for l in x if not re.match(r'(?:add\t|replace\t)?0073d860',l)] for x in(T,D,L,M)); q=subprocess.run([sys.executable,K+'mapcopies.py',root],capture_output=True,text=True); print(q.stdout.strip()); assert q.returncode==0,q.stderr
+rows=sorted(OUT)+dt['rows']+cp['rows']+ex['rows']+cal+['0076c750','00767da0','007f2dc0']; assert len(rows)==len(set(rows))
 for f,x in (('rows.txt',rows),('E1_TYPED_1.tsv',T),('DESCRIPTIVE.tsv',D),('LABELS.tsv',L),('MANIFEST_RELABEL.tsv',M)): open(K+f,'w').write('\n'.join(x)+'\n')
 print(len(rows),'rows; self names',len(T)-1,'descriptive',len(D)-1,'relabels',len(M)-1)

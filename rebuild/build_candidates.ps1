@@ -46514,14 +46514,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a73770'
-        Module = 'CVectorMap<T_20_00a73770>'
+        Module = 'CVectorMap<CCharString,C3DHelperPoint,CCompareString<C3DHelperPoint> >'
         Source = '00/a7/CVectorMap_T_20_00a73770_Sort_00a73770.cpp'
         TestSource = '00/a7/CVectorMap_T_20_00a73770_Sort_00a73770_test.cpp'
         PassPattern = '00a73770_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a73790'
-        Module = 'CVectorMap<T_00a73790>'
+        Module = 'CVectorMap<CCharString,C3DDummyObject,CCompareString<C3DDummyObject> >'
         Source = '00/a7/CVectorMap_T_00a73790_Sort_00a73790.cpp'
         TestSource = '00/a7/CVectorMap_T_00a73790_Sort_00a73790_test.cpp'
         PassPattern = '00a73790_TEST PASS'
@@ -170746,7 +170746,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a841f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a8/global_SortSElement1600a841f0_00a841f0.cpp'
         TestSource = '00/a8/global_SortSElement1600a841f0_00a841f0_test.cpp'
         PassPattern = '00a841f0_TEST PASS'
@@ -170852,7 +170852,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a5aba0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a5/global_SortSElement400a5aba0_00a5aba0.cpp'
         TestSource = '00/a5/global_SortSElement400a5aba0_00a5aba0_test.cpp'
         PassPattern = '00a5aba0_TEST PASS'
@@ -171029,14 +171029,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a35150'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a3/global_SortSElement2000a35150_00a35150.cpp'
         TestSource = '00/a3/global_SortSElement2000a35150_00a35150_test.cpp'
         PassPattern = '00a35150_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a735a0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a7/global_SortSElement2000a735a0_00a735a0.cpp'
         TestSource = '00/a7/global_SortSElement2000a735a0_00a735a0_test.cpp'
         PassPattern = '00a735a0_TEST PASS'
@@ -173040,7 +173040,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a6b950'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a6/global_InsertionSortSElement800a6b950_00a6b950.cpp'
         TestSource = '00/a6/global_InsertionSortSElement800a6b950_00a6b950_test.cpp'
         PassPattern = '00a6b950_TEST PASS'
@@ -180778,7 +180778,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a6b990'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a6/global_SortHeap00a6b990_00a6b990.cpp'
         TestSource = '00/a6/global_SortHeap00a6b990_00a6b990_test.cpp'
         PassPattern = '00a6b990_TEST PASS'
@@ -227332,7 +227332,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a701d0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a7/global_popheap_00a701d0.cpp'
         TestSource = '00/a7/global_popheap_00a701d0_test.cpp'
         PassPattern = '00a701d0_TEST PASS'
@@ -274929,7 +274929,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a34150'
-        Module = 'SGI'
+        Module = 'std'
         Source = '00/a3/SGI_InsertionSortKeyPayload1300a34150_00a34150.cpp'
         TestSource = '00/a3/SGI_InsertionSortKeyPayload1300a34150_00a34150_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -274945,7 +274945,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a6fa20'
-        Module = 'SGI'
+        Module = 'std'
         Source = '00/a6/SGI_AdjustHeapstring2000a6fa20_00a6fa20.cpp'
         TestSource = '00/a6/SGI_AdjustHeapstring2000a6fa20_00a6fa20_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -282981,7 +282981,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a32440'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a3/global_Adjustheap_00a32440.cpp'
         TestSource = '00/a3/global_Adjustheap_00a32440_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -283005,7 +283005,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a6b4f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a6/global_Adjustheap_00a6b4f0.cpp'
         TestSource = '00/a6/global_Adjustheap_00a6b4f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -283902,7 +283902,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a717a0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a7/global_InsertionSortSNamedRecord1400a717a0_00a717a0.cpp'
         TestSource = '00/a7/global_InsertionSortSNamedRecord1400a717a0_00a717a0_test.cpp'
         PassPattern = '00a717a0_TEST PASS'
@@ -285240,7 +285240,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a6e7c0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a6/global_CopyBackwardPairCharStringValue1000a6e7c0_00a6e7c0.cpp'
         TestSource = '00/a6/global_CopyBackwardPairCharStringValue1000a6e7c0_00a6e7c0_test.cpp'
         PassPattern = '00a6e7c0_TEST PASS'
@@ -285820,7 +285820,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009e67c0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/9e/global_Pushheap_009e67c0.cpp'
         TestSource = '00/9e/global_Pushheap_009e67c0_test.cpp'
         PassPattern = '009e67c0_TEST PASS'
@@ -285834,7 +285834,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a31410'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a3/global_Pushheap_00a31410.cpp'
         TestSource = '00/a3/global_Pushheap_00a31410_test.cpp'
         PassPattern = '00a31410_TEST PASS'
@@ -285849,14 +285849,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a586d0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a5/global_Pushheap_00a586d0.cpp'
         TestSource = '00/a5/global_Pushheap_00a586d0_test.cpp'
         PassPattern = '00a586d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a6f0f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a6/global_Pushheap_00a6f0f0.cpp'
         TestSource = '00/a6/global_Pushheap_00a6f0f0_test.cpp'
         PassPattern = '00a6f0f0_TEST PASS'
@@ -286408,14 +286408,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009e7060'
-        Module = '_global'
+        Module = 'std'
         Source = '00/9e/global_popheap_009e7060.cpp'
         TestSource = '00/9e/global_popheap_009e7060_test.cpp'
         PassPattern = '009e7060_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a32b50'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a3/global_popheap_00a32b50.cpp'
         TestSource = '00/a3/global_popheap_00a32b50_test.cpp'
         PassPattern = '00a32b50_TEST PASS'

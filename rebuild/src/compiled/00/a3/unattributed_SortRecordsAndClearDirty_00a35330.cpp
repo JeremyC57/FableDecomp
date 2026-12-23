@@ -12,16 +12,16 @@
 // Shape: the end pointer is `m_pData + m_count` (`imul edx,edx,38h ; add edx,ecx` with the data pointer
 // left in ecx as the first argument); the empty comparator passed by value is materialised as
 // `xor eax,eax ; mov al,[esi] ; push eax`; the dirty byte is cleared after the call.
-// Leaf: SortRecordsAndClearDirty
+// Leaf: ?SortRecordsAndClearDirty@CSortedRecords@@QAEXXZ
 
-struct CRecord38 {                               // opaque 0x38-byte record
+class C3DDummyObject; namespace std { template <class, class> struct pair; template <> struct pair<unsigned long, class C3DDummyObject> {                               // opaque 0x38-byte record
     unsigned char _body[0x38];
-};
+}; } typedef std::pair<unsigned long, class C3DDummyObject> CRecord38;
 
-struct CRecordCompare {                          // empty comparator functor
-};
+template <class, class> class CKeyPairCompareLess; template <> class CKeyPairCompareLess<unsigned long, class C3DDummyObject> { public:                          // empty comparator functor
+}; typedef CKeyPairCompareLess<unsigned long, class C3DDummyObject> CRecordCompare;
 
-void __fastcall SortRecords(CRecord38* first, CRecord38* last, CRecordCompare compare);   // 0x00A351B0
+namespace std { template <class _A0, class _A1> void __fastcall sort(_A0, _A0, _A1); }   // 0x00A351B0
 
 struct CSortedRecords {
     CRecordCompare Compare;                      // +0x00
@@ -33,6 +33,6 @@ struct CSortedRecords {
 
 void CSortedRecords::SortRecordsAndClearDirty()
 {
-    SortRecords(m_pData, m_pData + m_count, Compare);
+    std::sort<struct std::pair<unsigned long, class C3DDummyObject> *, class CKeyPairCompareLess<unsigned long, class C3DDummyObject> >(m_pData, m_pData + m_count, Compare);
     Dirty = false;
 }

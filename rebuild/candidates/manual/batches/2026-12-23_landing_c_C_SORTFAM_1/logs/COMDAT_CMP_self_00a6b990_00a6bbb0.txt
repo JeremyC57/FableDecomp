@@ -1,0 +1,7 @@
+selection	2	2	same
+size	96	96	same
+value	0	0	same
+bytes	21f2414f19836a6ffee3efb23e79741f18e9df70	21f2414f19836a6ffee3efb23e79741f18e9df70	same
+relocs	1	1	same
+  reloc	+47	type 20	??$__adjust_heap@PAU?$pair@KK@std@@HU12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@HHU10@U?$less@U?$pair@KK@std@@@0@@Z
+IDENTICAL

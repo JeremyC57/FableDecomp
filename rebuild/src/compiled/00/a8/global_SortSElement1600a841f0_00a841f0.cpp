@@ -1,4 +1,5 @@
-// SGI sort<SElement16*, Compare>(16-byte elements) -- introsort loop @ 0x00A83BC0 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
+// SGI sort<pair<unsigned __int64, CANavQuadTreeNode*>*, CKeyPairCompareLess<..>>(16-byte elements) -- introsort loop @ 0x00A83BC0 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
+// Leaf: ??$sort@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A841F0, oracle length 115 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -10,39 +11,12 @@
 // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
 // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
 // propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
-#include "fable_compiler.h"
-struct SElement16 {
-    unsigned char _body[0x10];
-};
+// Form (link names): explicit instantiation of the shared STLport 4.6 header body on the element and comparator of the PDB, as its twin 0x00A84160.
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
+class CANavQuadTreeNode;
 
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-template<class Size> inline Size Lg(Size n)
-{
-    Size k;
-    for (k = 0; n != 1; n >>= 1)
-        ++k;
-    return k;
-}
-
-void __fastcall IntrosortLoop_00a83bc0(SElement16* first, SElement16* last, SElement16* valueType, long depthLimit, SCompare comp);   // 0x00A83BC0
-void __fastcall InsertionSort_00a82870(SElement16* first, SElement16* last, SCompare comp);   // 0x00A82870
-void __fastcall UnguardedInsertionSortAux_00a7f060(SElement16* first, SElement16* last, SElement16* valueType, SCompare comp);   // 0x00A7F060
-FABLE_FORCEINLINE void FinalInsertionSort(SElement16* first, SElement16* last, SCompare comp)
-{
-    if (last - first > 16) {
-        InsertionSort_00a82870(first, first + 16, comp);
-        UnguardedInsertionSortAux_00a7f060(first + 16, last, (SElement16*)0, comp);
-    }
-    else
-        InsertionSort_00a82870(first, last, comp);
-}
-void __fastcall Sort_SElement16_00a841f0(SElement16* first, SElement16* last, SCompare comp)
-{
-    if (first != last) {
-        IntrosortLoop_00a83bc0(first, last, (SElement16*)0, Lg(last - first) * 2, comp);
-        FinalInsertionSort(first, last, comp);
-    }
-}
+template void __fastcall std::sort<std::pair<unsigned __int64, CANavQuadTreeNode*>*, CKeyPairCompareLess<unsigned __int64, CANavQuadTreeNode*> >(
+    std::pair<unsigned __int64, CANavQuadTreeNode*>*, std::pair<unsigned __int64, CANavQuadTreeNode*>*, CKeyPairCompareLess<unsigned __int64, CANavQuadTreeNode*>);

@@ -1,5 +1,5 @@
 // _global::__pop_heap(PairCharStringSymbolInfo* first, PairCharStringSymbolInfo* last, PairCharStringSymbolInfo* result, PairCharStringSymbolInfo value, CCompareString comp, long*) -- SGI pop_heap core for the symbol map's (name, symbol info) heap: *result = *first, then sift `value` down from the root
-// Leaf: __pop_heap
+// Leaf: ??$__pop_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@H@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@PAH@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E7060, length 158 bytes (+ int3 padding), `ret 1Ch` (result, the 0x10-byte
 //   value, the comparator and the distance pointer on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
 // Identity: the element is pair<CCharString, CSymbolMap::CSymbolInfo> (0x10 bytes, `sar esi,4`); the callee 0x009E6DB0 carries
@@ -13,38 +13,16 @@
 //   pointer pair `lea ebx,[edi+4]` / `add ebp,4`, then Val), the by-value copy for __adjust_heap is built in the argument
 //   area by STLport's explicit pair copy constructor and the record's implicit one, and the by-value `value` parameter is
 //   destroyed by this callee at the end (EntryName, GroupName, then the key).
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
-
-namespace CSymbolMap {
-class CSymbolInfo { public:                                    // Ego_r.pdb, 0xc bytes
-    CCharString GroupName;                              // +0x00
-    CCharString EntryName;                              // +0x04
-    long        Val;                                    // +0x08
-};
-}
-
-struct PairCharStringSymbolInfo {                       // std::pair<CCharString, CSymbolMap::CSymbolInfo>, 0x10 bytes
-    CCharString             first;                      // +0x00
-    CSymbolMap::CSymbolInfo second;                     // +0x04
-    PairCharStringSymbolInfo(const PairCharStringSymbolInfo& other) : first(other.first), second(other.second) { }
-};
-
-struct CCompareString {                                 // CCompareString<CSymbolMap::CSymbolInfo>, empty
-    CCompareString() { }
-};
-
-void __fastcall __adjust_heap(PairCharStringSymbolInfo* first, long holeIndex, long len, PairCharStringSymbolInfo value,
-                              CCompareString comp);   // 0x009E6DB0
-
-void __fastcall __pop_heap(PairCharStringSymbolInfo* first, PairCharStringSymbolInfo* last, PairCharStringSymbolInfo* result,
-                           PairCharStringSymbolInfo value, CCompareString comp, long*)
-{
-    *result = *first;
-    __adjust_heap(first, 0, long(last - first), value, comp);
-}
+// Form (link names): explicit instantiation of the shared STLport 4.6 header body on the element and comparator of the PDB; the comments above describe the local models it replaced.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
+#define FABLE_RETAIL_STLP_HEAP
+#include "fable_string.h"
+#include "engine/CSymbolMap.h"
+typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> TElem;
+typedef CCompareString<CSymbolMap::CSymbolInfo> TLess;
+template void __fastcall std::__pop_heap(TElem*, TElem*, TElem*, TElem, TLess, int*);

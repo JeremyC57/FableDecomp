@@ -36,8 +36,8 @@ struct pair {
     pair(const pair& __o) : first(__o.first), second(__o.second) {}
 };
 
-template <class _ForwardIter1, class _ForwardIter2>
-void __fastcall iter_swap(_ForwardIter1 __a, _ForwardIter2 __b);   // 0x009E6480
+template <class _Tp>
+void __fastcall swap(_Tp& __a, _Tp& __b);   // 0x009E6480
 
 template <class _RandomAccessIter, class _Tp, class _Compare>
 _RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot, _Compare __comp)
@@ -50,7 +50,7 @@ _RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _R
             --__last;
         if (!(__first < __last))
             return __first;
-        iter_swap(__first, __last);
+        swap(*__first, *__last);
         ++__first;
     }
 }

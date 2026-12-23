@@ -1,0 +1,1376 @@
+diff --git a/rebuild/include/engine/CASoundBank.h b/rebuild/include/engine/CASoundBank.h
+index a70df2479c..e03e2453f4 100644
+--- a/rebuild/include/engine/CASoundBank.h
++++ b/rebuild/include/engine/CASoundBank.h
+@@ -2,45 +2,51 @@
+ #define FABLE_ENGINE_CASOUNDBANK_H
+ #include "engine/CBaseClassNonCopyable.h"
+ class CWideString;
+-#if defined(FABLE_RETAIL_CASOUNDBANK_SOUNDINDEX) || defined(FABLE_RETAIL_CASOUNDBANK_ATMOS_QUERIES)
+ class CCharString;
++class CCRCSymbolMap;
++class CASoundBankSoundData;
++template <class T> class CCountedPointer;
++#ifdef FABLE_RETAIL_CASOUNDBANK_SYMBOLMAP
++#include "engine/CCountedPointer.h"
+ #endif
+-// Audio module has no PDB method names. Native bank vtable0129c9ac has destructor and abstract slots1..4;
+-// InitSound calls slot3 with the source .lug path. Method names below are explicitly descriptive.
++// Virtual slots 1..10: names, order and prototypes of the class record (LF_FIELDLIST) in Ego_r.pdb, FableWin.pdb and Ego_d.pdb; they agree with the
++// table 0x0129C9AC (slots 1..8 pure, 9 and 10 with a body). The destructor and the constructor are compiler-generated in the PDBs.
+ class CASoundBank : public CBaseClassNonCopyable {
+ public:
+ #ifdef FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+     void InitSymbols(const CWideString& fileName); // FableWin and retail 00A01950.
+ #endif
++#ifndef FABLE_RETAIL_CASOUNDBANK_SYMBOLMAP
+     virtual ~CASoundBank();
+-    // CSoundBankLH slot1 00a0b630 opens the compiled file through its backend (ret4).
+-    virtual void LoadCompiledBank(const CWideString&)=0;
+-    // Slot2 00a0b6c0 closes that backend handle and clears it.
+-    virtual void UnloadCompiledBank()=0;
+-    virtual void SetSourceLugPath(const CWideString&)=0;
+-#ifdef FABLE_RETAIL_SOUND_BANK_ATMOS_FLAG_PASS32
+-    // These intervening abstract slots preserve the order in the TLC base vtable.
+-    // Only slot 8 is used by RegisterAtmosSoundBank. The TLC PDBs omit this interface.
+-    virtual class CUnprovenValue_00a0ba20 UnprovenSlot04_00a0ba20(long, long) = 0;
+-    virtual bool vfunc_5(long, long) = 0;
+-    virtual float GetSampleLength(long sample) = 0;
+-    virtual void vfunc_7(long) = 0;
+-    virtual void SetAtmos() = 0; // Descriptive: CSoundBankLH slot 8 sets its atmosphere flag.
+-#ifdef FABLE_RETAIL_CASOUNDBANK_ATMOS_QUERIES
+-    // Opt-in (rows 0x00A0BD20, 0x00A0BD30; CSoundBankLH's overrides 0x00A0BA40, 0x00A0BDE0): slots 9 and 10, not pure in the base (both return
+-    // false). Descriptive names; the return type follows the landed slot 9. No layout change.
+-    virtual unsigned char IsSoundEventValid(const CCharString& name);        // 9 0x00A0BD20
+-    virtual unsigned char IsAtmos();                                         // 10 0x00A0BD30
+ #endif
++#ifdef FABLE_RETAIL_CASOUNDBANK_CTOR
++    // Opt-in (rows 0x00A0BD00, 0x00A0BAC0): the default constructor, compiler-generated in Ego_r.pdb, written out inline (scaffolding).
++    CASoundBank() { }                                                                          // 0x00A0BD00
+ #endif
++    virtual void Open(const CWideString& fileName) = 0;                                        // slot 1
++    virtual void Close() = 0;                                                                  // slot 2
++    virtual void SetBinaryLocation(const CWideString& location) = 0;                           // slot 3
++    virtual CCountedPointer<const CASoundBankSoundData> GetSoundData(long sound, bool wait) const = 0;   // slot 4 (the parameter names are descriptive)
++    virtual bool IsSoundDataLoaded(long sound, bool wait) const = 0;                           // slot 5
++    virtual float GetSoundDuration(long sound) const = 0;                                      // slot 6
++    virtual void SetAtmosVolume(float volume) = 0;                                             // slot 7
++    virtual void SetAsAtmosBank() = 0;                                                         // slot 8
++    virtual bool IsCriteriaRegistered(const CCharString& criteria) const;                      // slot 9  0x00A0BD20
++    virtual bool IsAtmosBank() const;                                                          // slot 10 0x00A0BD30
+ #ifdef FABLE_RETAIL_CASOUNDBANK_SOUNDINDEX
+     // Opt-in (agentSND, 2026-11-10, rows 0x005F64DD / 0x005F6793): FableWin.pdb ?GetSoundIndexFromSymbol@CASoundBank@@QBEJABVCCharString@@@Z
+     // (and the Fable Anniversary 360 PDB public of the same name, lib_sound_bank_base.cpp), out of line in retail at 0x00A01920.
+     long GetSoundIndexFromSymbol(const CCharString& symbol) const;          // 0x00A01920
+ #endif
++#ifdef FABLE_RETAIL_CASOUNDBANK_SYMBOLMAP
++    // Opt-in (row 0x00A0BAC0 and the rest of the CSoundBankLH unit): the only member with its type (all three PDBs, protected, +4).
++protected:
++    CCountedPointer<CCRCSymbolMap> PSymbolMap;                                                 // +0x04
++#else
+ private:
+     // Native constructor00a0bd00 zeros both owned-handle words; native dtor00a0bd40 releases them.
+     unsigned char ResourceHandle[8];
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(27, sizeof(CASoundBank)==12);
+ #endif
+diff --git a/rebuild/include/engine/CSoundBankLH.h b/rebuild/include/engine/CSoundBankLH.h
+index 4fe811e780..1d5c992632 100644
+--- a/rebuild/include/engine/CSoundBankLH.h
++++ b/rebuild/include/engine/CSoundBankLH.h
+@@ -1,20 +1,48 @@
+ #ifndef FABLE_ENGINE_CSOUNDBANKLH_H
+ #define FABLE_ENGINE_CSOUNDBANKLH_H
++#ifdef FABLE_RETAIL_CSOUNDBANKLH_CLASS
++// Opt-in (the rows of the CSoundBankLH unit): the whole class. RTTI .?AVCSoundBankLH@@ : CASoundBank; table 0x0129C9DC, 0x20 bytes (operator new in
++// 0x00A3E430). The class is in no PDB: the overrides take the names of the CASoundBank record; the constructor's argument type, slot 11 and the
++// members are descriptive. The library side (LHA::CSystem, CBank, CEventTriggers, CDriver) is the public interface in FableWin.pdb / Ego_r.pdb.
++#define FABLE_RETAIL_CASOUNDBANK_SYMBOLMAP
++#define FABLE_RETAIL_CSOUNDMANAGERLH_LHA_SYSTEM
++#define FABLE_RETAIL_LHA_CLOADBANKOPTIONS_CTOR
++#endif
+ #include "engine/CASoundBank.h"
++#ifdef FABLE_RETAIL_CSOUNDBANKLH_CLASS
++#include "engine/LHA_CBank.h"
++#include "engine/CSoundManagerLH.h"
++class CSoundBankResource_00a0b9a0;                                           // target of the counted pointer at +0x14 (descriptive)
++class CSoundBankLH : public CASoundBank {
++public:
++    CSoundBankLH(CSoundManagerLH* manager);                                  // 0x00A0BAC0
++    virtual ~CSoundBankLH();                                                 // 0x00A0B9A0
++    virtual void Open(const CWideString& fileName);                          // slot 1  0x00A0B630
++    virtual void Close();                                                    // slot 2  0x00A0B6C0
++    virtual void SetBinaryLocation(const CWideString& location);             // slot 3  0x00A0B6E0
++    virtual CCountedPointer<const CASoundBankSoundData> GetSoundData(long sound, bool wait) const;   // slot 4  0x00A0BA20
++    virtual bool IsSoundDataLoaded(long sound, bool wait) const;             // slot 5  0x00A0B8D0
++    virtual float GetSoundDuration(long sound) const;                        // slot 6  0x00A0B900
++    virtual void SetAtmosVolume(float volume);                               // slot 7  0x00A0B980
++    virtual void SetAsAtmosBank();                                           // slot 8  0x00A0B990
++    virtual bool IsCriteriaRegistered(const CCharString& criteria) const;    // slot 9  0x00A0BA40
++    virtual bool IsAtmosBank() const;                                        // slot 10 0x00A0BDE0
++    virtual unsigned int GetAudioDriverCount() const;                        // slot 11 0x00A0B8E0 (descriptive: returns LHA::CBank::GetAudioDriverCount)
++private:
++    CSoundManagerLH* Manager;                                                // +0x0c
++    LHA::CBank* BackendBank;                                                 // +0x10
++    CCountedPointer<CSoundBankResource_00a0b9a0> Resource;                   // +0x14
++    bool Atmos;                                                              // +0x1c
++};
++FABLE_STATIC_ASSERT_AT(20, sizeof(CSoundBankLH) == 0x20);
++#else
+ class CSoundSystem;
+ // CSoundBankLH (vtable 0129C9DC) stores the system and the backend bank returned by slot 10.
+ class CSoundBankLH : public CASoundBank {
+ public:
+-#ifdef FABLE_RETAIL_CASOUNDBANK_ATMOS_QUERIES
+-    // Opt-in (row 0x00A0BDE0): the slot-10 override (vtable 0x0129C9DC), which returns the flag slot 8 sets. Descriptive names.
+-    virtual unsigned char IsAtmos();                                         // 10 0x00A0BDE0
+-#endif
+     CSoundSystem* SoundSystem;
+     void* BackendBank;
+-#ifdef FABLE_RETAIL_CASOUNDBANK_ATMOS_QUERIES
+-    unsigned char _unmodelled_14[8];                                         // +0x14
+-    unsigned char Atmos;                                                     // +0x1c, set by SetAtmos (slot 8)
+-#endif
+ };
+ FABLE_STATIC_ASSERT_AT(11, offsetof(CSoundBankLH, BackendBank)==0x10);
+ #endif
++#endif
+diff --git a/rebuild/include/engine/CSoundManagerLH.h b/rebuild/include/engine/CSoundManagerLH.h
+index 77020a7bf6..6f670ef2b3 100644
+--- a/rebuild/include/engine/CSoundManagerLH.h
++++ b/rebuild/include/engine/CSoundManagerLH.h
+@@ -102,6 +102,9 @@ public:
+     typedef CVectorMap<CCharString, CSoundAtmosLH*> AtmosMapByName;
+ #endif
+ #ifdef FABLE_RETAIL_CSOUNDMANAGERLH_LHA_SYSTEM
++#ifdef FABLE_RETAIL_CSOUNDMANAGERLH_CREATESOUNDBANK   // opt-in (row 0x00A3E430)
++    virtual CASoundBank* CreateSoundBank(const CWideString& fileName);                    // slot  1 0x00A3E430
++#endif
+     virtual CASoundEmitter& Get2DEmitter();                                               // slot  9 0x00A3E3A0
+     virtual CASoundReceiver& GetReceiver();                                               // slot 11 0x00A3E3B0
+     virtual void SetOutputPCMBufferCount(unsigned long count);                            // slot 19 0x00A3E560
+@@ -161,7 +164,7 @@ public:
+ #endif
+ FABLE_STATIC_ASSERT_AT(21, offsetof(CSoundManagerLH, SoundSystem) == 0x40);
+ #ifdef FABLE_RETAIL_CSOUNDMANAGERLH_LHA_SYSTEM
+-FABLE_STATIC_ASSERT(offsetof(CSoundManagerLH, Receiver) == 0x48);
++FABLE_STATIC_ASSERT_AT(164, offsetof(CSoundManagerLH, Receiver) == 0x48);
+ #endif
+ #ifdef FABLE_RETAIL_CSOUNDMANAGERLH_ATMOS_MAPS
+ FABLE_STATIC_ASSERT_AT(98, offsetof(CSoundManagerLH, AtmosChannels) == 0x54);
+diff --git a/rebuild/include/engine/LHA_CSystem.h b/rebuild/include/engine/LHA_CSystem.h
+index becb19049e..bdc513eb84 100644
+--- a/rebuild/include/engine/LHA_CSystem.h
++++ b/rebuild/include/engine/LHA_CSystem.h
+@@ -18,6 +18,14 @@ class CBank;
+ class CLoadBankOptions {
+ public:
+     enum EEventTriggerScope { E_SCOPE_NONE, E_SCOPE_GLOBAL, E_SCOPE_LOCAL };
++#ifdef FABLE_RETAIL_LHA_CLOADBANKOPTIONS_CTOR
++    // Opt-in (row 0x00A0B630 CSoundBankLH::Open): both PDB records have the user-written default constructor. The defaults are read from its
++    // expansion there (0x00A0B64B..0x00A0B663): both scopes local, every flag clear.
++    CLoadBankOptions()
++        : TextEventTriggerScope(E_SCOPE_LOCAL), NumericEventTriggerScope(E_SCOPE_LOCAL)
++        , GenerateEventTriggersFromWavNames(false), StoreFullText(false), AllowSubEventDecoding(false), Preload2LocalCache(false)
++        , ProcessGainSendFaderFlags(false), ProcessPitchSendFaderFlags(false), ProcessEnvironmentFlags(false) { }
++#endif
+     unsigned int TextEventTriggerScope, NumericEventTriggerScope;
+     bool GenerateEventTriggersFromWavNames, StoreFullText, AllowSubEventDecoding;
+     bool Preload2LocalCache;
+diff --git a/rebuild/src/compiled/00/41/CMainGameComponent_InitSound_00417a58.cpp b/rebuild/src/compiled/00/41/CMainGameComponent_InitSound_00417a58.cpp
+index 4aa3f1839a..ce8ab99090 100644
+--- a/rebuild/src/compiled/00/41/CMainGameComponent_InitSound_00417a58.cpp
++++ b/rebuild/src/compiled/00/41/CMainGameComponent_InitSound_00417a58.cpp
+@@ -96,7 +96,7 @@ void CMainGameComponent::InitSound()
+         NProgressDisplay::DisplayProgress("Registering Sound Bank",-1.0f,false,false);
+         PSoundManager->RegisterSoundBank(entry.ID,filename,bankPath,symbolPath,entry.LipSyncBankHandle);
+         if(dataExtension==L".met")
+-            PSoundManager->GetPSoundBank(entry.ID)->SetSourceLugPath(NResourceDirectoryNames::GetHDSoundDir()+name+L".lug");
++            PSoundManager->GetPSoundBank(entry.ID)->SetBinaryLocation(NResourceDirectoryNames::GetHDSoundDir()+name+L".lug");
+         NProfileTimer::EndProfile(100);
+     }
+     for(unsigned long index=0;index<main->AtmosBankEntries.size();++index) {
+@@ -110,7 +110,7 @@ void CMainGameComponent::InitSound()
+         PSoundManager->RegisterAtmosSoundBank(entry.ID,filename,CAFile::ConvertPathToFullPath(NResourceDirectoryNames::GetHDSoundDir()+filename));
+         CWideString hdSource=NResourceDirectoryNames::GetHDSoundDir()+name+L".lug";
+         CWideString dvdSource=NResourceDirectoryNames::GetDVDSoundDir()+name+L".lug";
+-        PSoundManager->GetPSoundBank(entry.ID)->SetSourceLugPath(hdSource);
++        PSoundManager->GetPSoundBank(entry.ID)->SetBinaryLocation(hdSource);
+         NProfileTimer::EndProfile(100);
+     }
+     PSampleBank=PSoundManager->GetPSoundBank(1);
+diff --git a/rebuild/src/compiled/00/42/CNewFrontendGameComponent_InitialiseSounds_0042e17c.cpp b/rebuild/src/compiled/00/42/CNewFrontendGameComponent_InitialiseSounds_0042e17c.cpp
+index e78aece9bc..9b64c698ba 100644
+--- a/rebuild/src/compiled/00/42/CNewFrontendGameComponent_InitialiseSounds_0042e17c.cpp
++++ b/rebuild/src/compiled/00/42/CNewFrontendGameComponent_InitialiseSounds_0042e17c.cpp
+@@ -4,7 +4,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0042E17C, length 136 bytes, plain `ret` (__fastcall, no arguments).
+ // Sound manager (agentSND2, 2026-11-10): engine/CASoundManager.h PSoundManager (slot 46 SetGainFader; 0x00991600 under
+ //   FABLE_RETAIL_CASOUNDMANAGER_ENABLE_NAMES = EnableSound, the Anniversary name agentSND proved; landed as CSoundManagerLH::SetEnabled);
+-//   CSoundManagerLH is the empty derived class CSoundBankLH's ctor names; was a local padded CSoundManagerLH model.
++//   CSoundManagerLH and CSoundBankLH are the shared classes; was a local padded CSoundManagerLH model.
+ // Name: FableWin.pdb / Ego_r.pdb `?InitialiseSounds@CNewFrontendGameComponent@@AAEXXZ` (private); single caller 0x0042E9C6 in the
+ // same TU (CNewFrontendGameComponent::Init); member +0x50 is the PDB's `CCountedPointer<CASoundBank> PSampleBank` (donor +0x50).
+ // The catalog's "Init_FrontendSounds" is a label.
+@@ -21,31 +21,11 @@
+ // the volume call's floats go through `push ecx ; push ecx ; fstp` (fldz / fld1), and the manager pointer is re-read after each call.
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+-#include <stddef.h>                                      // wchar_t
+-class CWideString {
+-public:
+-    CWideString(const wchar_t* text);                    // 0x0099B6B0
+-    ~CWideString();                                      // 0x0099B510
+-    void* PStringData;
+-};
+-
+-class CSoundManagerLH;
+-class CASoundBank {
+-public:
+-    virtual ~CASoundBank();
+-    virtual void Load(const CWideString& fileName);      // slot 1 (+0x04), CSoundBankLH 0x00A0B630
+-};
+-class CSoundBankLH : public CASoundBank {                // vtable 0x0129C9DC, 0x20 bytes
+-public:
+-    CSoundBankLH(CSoundManagerLH* manager);              // 0x00A0BAC0
+-    unsigned char _body[0x20 - 4];
+-};
+-
+-#include "engine/CCountedPointer.h"
+-
+ #define FABLE_RETAIL_CASOUNDMANAGER_ENABLE_NAMES
+-#include "engine/CASoundManager.h"
+-class CSoundManagerLH : public CASoundManager { };       // the object at 0x013B8394 (vtable 0x0129D2C4; CSoundBankLH's ctor argument)
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
++#include "engine/CSoundBankLH.h"
+ 
+ class CNewFrontendGameComponent {
+ public:
+@@ -60,7 +40,7 @@ void CNewFrontendGameComponent::InitialiseSounds()
+ {
+     if (PSoundManager) {
+         PSampleBank.Reset(new CSoundBankLH(static_cast<CSoundManagerLH*>(PSoundManager)));
+-        PSampleBank->Load(L"data\\sound\\frontend.lug");
++        PSampleBank->Open(L"data\\sound\\frontend.lug");
+         PSoundManager->SetGainFader(0x8000, 1.0f, 0.0f);
+         PSoundManager->EnableSound(true);
+     }
+diff --git a/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlayAttachedSample_0066b080.cpp b/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlayAttachedSample_0066b080.cpp
+index e8e8d16d76..83beeae44b 100644
+--- a/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlayAttachedSample_0066b080.cpp
++++ b/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlayAttachedSample_0066b080.cpp
+@@ -9,7 +9,7 @@
+ // Callees/globals: CThingSoundEmitter::Create(const C3DVector&, const CThing*, bool) @ 0x008369F0 (static __fastcall),
+ //   CThingSoundEmitter::PlaySample @ 0x00836810 / PlaySoundEvent @ 0x00836840 (landed), CTCSoundPlayer::
+ //   CreatePAttachedEmitter(bool) @ 0x0066AEF0 (landed), CThing::GetSampleBank() const @ 0x004C7A80, the CASoundBank virtual
+-//   slot 9 (+0x24, a by-name event test; base 0x00A0BD20 returns false; named here IsSoundEventValid), the game state
++//   slot 9 (+0x24, a by-name event test; base 0x00A0BD20 returns false; CASoundBank::IsCriteriaRegistered in all three PDBs), the game state
+ //   @ 0x013B8394 (no sound while null), the invalid sound handle @ 0x0129D25C.
+ // Layout: Ego_r.pdb CSoundInit (Volume, Pitch, Pan, NoPlays, PlaybackType, GainFaderBits, PitchFaderBits, OverrideID; the
+ //   default ctor of the landed CGameScriptInterface::PlaySoundAtPos 0x00891170: PlaybackType/GainFaderBits in the body),
+@@ -21,12 +21,7 @@
+ #define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CThing.h"
+ #include "engine/C3DVector.h"
+-class CASoundBank {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual bool IsSoundEventValid(const CCharString& name);   // slot 9 (+0x24); CASoundBank 0x00A0BD20 returns false, CSoundBankLH 0x00A0BA40
+-};
++#include "engine/CASoundBank.h"
+ class CSoundInit {
+ public:
+     float         Volume;                       // +0x00
+diff --git a/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEventAtPos_0066a920.cpp b/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEventAtPos_0066a920.cpp
+index ffb8f4122f..640e3a948b 100644
+--- a/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEventAtPos_0066a920.cpp
++++ b/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEventAtPos_0066a920.cpp
+@@ -10,24 +10,19 @@
+ // Callees/globals: CThingSoundEmitter::Create(const C3DVector&, const CThing*, bool) @ 0x008369F0 (static __fastcall),
+ //   CThingSoundEmitter::PlaySample @ 0x00836810 / PlaySoundEvent @ 0x00836840 (landed), CTCSoundPlayer::
+ //   CreatePAttachedEmitter(bool) @ 0x0066AEF0 (landed), CThing::GetSampleBank() const @ 0x004C7A80, the CASoundBank virtual
+-//   slot 9 (+0x24, a by-name event test; base 0x00A0BD20 returns false; named here IsSoundEventValid), the game state
++//   slot 9 (+0x24, a by-name event test; base 0x00A0BD20 returns false; CASoundBank::IsCriteriaRegistered in all three PDBs), the game state
+ //   @ 0x013B8394 (no sound while null), the invalid sound handle @ 0x0129D25C.
+ // Layout: Ego_r.pdb CSoundInit (Volume, Pitch, Pan, NoPlays, PlaybackType, GainFaderBits, PitchFaderBits, OverrideID; the
+ //   default ctor of the landed CGameScriptInterface::PlaySoundAtPos 0x00891170: PlaybackType/GainFaderBits in the body),
+ //   CSoundPair {FirstSound, LastSound}; CTCBase ParentThing +4; CThing PhysicsTC +0x60, Position +0x0c.
+-// Shape: `if (state) { emitter = Create(pos, 0, true); if (emitter && bank.IsSoundEventValid(name)) { CSoundInit init;
++// Shape: `if (state) { emitter = Create(pos, 0, true); if (emitter && bank.IsCriteriaRegistered(name)) { CSoundInit init;
+ //   init.GainFaderBits = 0x8010; return emitter->PlaySoundEvent(...); } } return invalid;` (the PlaySoundAtPos init idiom).
+ // No pragma.
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CThing.h"
+ #include "engine/C3DVector.h"
+-class CASoundBank {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual bool IsSoundEventValid(const CCharString& name);   // slot 9 (+0x24); CASoundBank 0x00A0BD20 returns false, CSoundBankLH 0x00A0BA40
+-};
++#include "engine/CASoundBank.h"
+ class CSoundInit {
+ public:
+     float         Volume;                       // +0x00
+@@ -99,7 +94,7 @@ unsigned long CTCSoundPlayer::InternalPlaySoundEventAtPos(CASoundBank& bank, con
+ {
+     if (PSoundManager) {
+         CThingSoundEmitter* emitter = CThingSoundEmitter::Create(pos, 0, true);
+-        if (emitter && bank.IsSoundEventValid(name)) {
++        if (emitter && bank.IsCriteriaRegistered(name)) {
+             CSoundInit init;
+             init.GainFaderBits = 0x8010;
+             return emitter->PlaySoundEvent(bank, name, loop, init, attached);
+diff --git a/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEvent_0066b120.cpp b/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEvent_0066b120.cpp
+index 950ea97d8f..2423516113 100644
+--- a/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEvent_0066b120.cpp
++++ b/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEvent_0066b120.cpp
+@@ -10,7 +10,7 @@
+ // Callees/globals: CThingSoundEmitter::Create(const C3DVector&, const CThing*, bool) @ 0x008369F0 (static __fastcall),
+ //   CThingSoundEmitter::PlaySample @ 0x00836810 / PlaySoundEvent @ 0x00836840 (landed), CTCSoundPlayer::
+ //   CreatePAttachedEmitter(bool) @ 0x0066AEF0 (landed), CThing::GetSampleBank() const @ 0x004C7A80, the CASoundBank virtual
+-//   slot 9 (+0x24, a by-name event test; base 0x00A0BD20 returns false; named here IsSoundEventValid), the game state
++//   slot 9 (+0x24, a by-name event test; base 0x00A0BD20 returns false; CASoundBank::IsCriteriaRegistered in all three PDBs), the game state
+ //   @ 0x013B8394 (no sound while null), the invalid sound handle @ 0x0129D25C.
+ // Layout: Ego_r.pdb CSoundInit (Volume, Pitch, Pan, NoPlays, PlaybackType, GainFaderBits, PitchFaderBits, OverrideID; the
+ //   default ctor of the landed CGameScriptInterface::PlaySoundAtPos 0x00891170: PlaybackType/GainFaderBits in the body),
+@@ -21,12 +21,7 @@
+ #define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CThing.h"
+ #include "engine/C3DVector.h"
+-class CASoundBank {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual bool IsSoundEventValid(const CCharString& name);   // slot 9 (+0x24); CASoundBank 0x00A0BD20 returns false, CSoundBankLH 0x00A0BA40
+-};
++#include "engine/CASoundBank.h"
+ class CSoundInit {
+ public:
+     float         Volume;                       // +0x00
+@@ -101,7 +96,7 @@ unsigned long CTCSoundPlayer::InternalPlaySoundEvent(CASoundBank& bank, const CC
+ {
+     if (PSoundManager) {
+         CThingSoundEmitter* emitter = CreatePAttachedEmitter(flag);
+-        if (emitter && bank.IsSoundEventValid(name)) {
++        if (emitter && bank.IsCriteriaRegistered(name)) {
+             CSoundInit init;
+             init.GainFaderBits = 0x8010;
+             init.OverrideID = overrideID;
+diff --git a/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAttachedSample_0066b280.cpp b/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAttachedSample_0066b280.cpp
+index 887b7d661d..baf2f03f79 100644
+--- a/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAttachedSample_0066b280.cpp
++++ b/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAttachedSample_0066b280.cpp
+@@ -10,7 +10,7 @@
+ // Callees/globals: CThingSoundEmitter::Create(const C3DVector&, const CThing*, bool) @ 0x008369F0 (static __fastcall),
+ //   CThingSoundEmitter::PlaySample @ 0x00836810 / PlaySoundEvent @ 0x00836840 (landed), CTCSoundPlayer::
+ //   CreatePAttachedEmitter(bool) @ 0x0066AEF0 (landed), CThing::GetSampleBank() const @ 0x004C7A80, the CASoundBank virtual
+-//   slot 9 (+0x24, a by-name event test; base 0x00A0BD20 returns false; named here IsSoundEventValid), the game state
++//   slot 9 (+0x24, a by-name event test; base 0x00A0BD20 returns false; CASoundBank::IsCriteriaRegistered in all three PDBs), the game state
+ //   @ 0x013B8394 (no sound while null), the invalid sound handle @ 0x0129D25C.
+ // Layout: Ego_r.pdb CSoundInit (Volume, Pitch, Pan, NoPlays, PlaybackType, GainFaderBits, PitchFaderBits, OverrideID; the
+ //   default ctor of the landed CGameScriptInterface::PlaySoundAtPos 0x00891170: PlaybackType/GainFaderBits in the body),
+@@ -25,12 +25,7 @@
+ #define FABLE_RETAIL_CTHING_MOREACCESS
+ #include "engine/CThing.h"
+ #include "engine/C3DVector.h"
+-class CASoundBank {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual bool IsSoundEventValid(const CCharString& name);   // slot 9 (+0x24); CASoundBank 0x00A0BD20 returns false, CSoundBankLH 0x00A0BA40
+-};
++#include "engine/CASoundBank.h"
+ class CSoundInit {
+ public:
+     float         Volume;                       // +0x00
+diff --git a/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayUnattachedSample_0066ace0.cpp b/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayUnattachedSample_0066ace0.cpp
+index 6a11c8e256..0c2cc63b43 100644
+--- a/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayUnattachedSample_0066ace0.cpp
++++ b/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayUnattachedSample_0066ace0.cpp
+@@ -10,7 +10,7 @@
+ // Callees/globals: CThingSoundEmitter::Create(const C3DVector&, const CThing*, bool) @ 0x008369F0 (static __fastcall),
+ //   CThingSoundEmitter::PlaySample @ 0x00836810 / PlaySoundEvent @ 0x00836840 (landed), CTCSoundPlayer::
+ //   CreatePAttachedEmitter(bool) @ 0x0066AEF0 (landed), CThing::GetSampleBank() const @ 0x004C7A80, the CASoundBank virtual
+-//   slot 9 (+0x24, a by-name event test; base 0x00A0BD20 returns false; named here IsSoundEventValid), the game state
++//   slot 9 (+0x24, a by-name event test; base 0x00A0BD20 returns false; CASoundBank::IsCriteriaRegistered in all three PDBs), the game state
+ //   @ 0x013B8394 (no sound while null), the invalid sound handle @ 0x0129D25C.
+ // Layout: Ego_r.pdb CSoundInit (Volume, Pitch, Pan, NoPlays, PlaybackType, GainFaderBits, PitchFaderBits, OverrideID; the
+ //   default ctor of the landed CGameScriptInterface::PlaySoundAtPos 0x00891170: PlaybackType/GainFaderBits in the body),
+@@ -22,12 +22,7 @@
+ #include "fable_compiler.h"
+ class CCharString { public: void* PStringData; };
+ #include "engine/C3DVector.h"
+-class CASoundBank {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual bool IsSoundEventValid(const CCharString& name);   // slot 9 (+0x24); CASoundBank 0x00A0BD20 returns false, CSoundBankLH 0x00A0BA40
+-};
++#include "engine/CASoundBank.h"
+ class CSoundInit {
+ public:
+     float         Volume;                       // +0x00
+diff --git a/rebuild/src/compiled/00/99/CASoundManager_RegisterAtmosSoundBank_00991c10.cpp b/rebuild/src/compiled/00/99/CASoundManager_RegisterAtmosSoundBank_00991c10.cpp
+index 1db29549c7..8e1ed0c49f 100644
+--- a/rebuild/src/compiled/00/99/CASoundManager_RegisterAtmosSoundBank_00991c10.cpp
++++ b/rebuild/src/compiled/00/99/CASoundManager_RegisterAtmosSoundBank_00991c10.cpp
+@@ -4,7 +4,7 @@
+ // Descriptive name, not a PDB name: the retail string is "Register Atmos Sound Bank".
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00991C10, 338 bytes, thiscall `ret 0Ch`. Class RTTI "CASoundManager" (vtable 0x0129A574).
+ //   One caller 0x0041816A. String 0x0129A67C "Register Atmos Sound Bank".
+-// Callees: CreateSoundBank (this slot 1), the bank's slot 8 (+0x20), CCharString(const char*, long) 0x0099EBF0,
++// Callees: CreateSoundBank (this slot 1), CASoundBank::SetAsAtmosBank (+0x20), CCharString(const char*, long) 0x0099EBF0,
+ //   DisplayProgress 0x009E9F40, ~CCharString 0x0099EAE0, CCharString() 0x0099E4B0 (x4), ToCharString 0x0099B2C0,
+ //   CCharString::operator= 0x0099EFB0, CCountedPointer<CASoundBank>::Reset 0x0042FD6F, the record copy constructor 0x009922F0
+ //   (pair copy and push_back's _Construct), vector::_M_insert_overflow 0x00993310, ~CRegisteredBank 0x00992510, sort 0x009939B0.
+@@ -30,7 +30,6 @@
+ #define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
+ #define FABLE_RETAIL_STLP_SORT_FASTCALL
+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+-#define FABLE_RETAIL_SOUND_BANK_ATMOS_FLAG_PASS32
+ #include "engine/CLipSyncDataBank.h"
+ #include "engine/CASoundBank.h"
+ #include "engine/CASoundManager.h"
+@@ -39,7 +38,7 @@
+ void CASoundManager::RegisterAtmosSoundBank(unsigned long id, const CWideString& name, const CWideString& fileName)
+ {
+     CASoundBank* bank = CreateSoundBank(fileName);
+-    bank->SetAtmos();
++    bank->SetAsAtmosBank();
+     NProgressDisplay::DisplayProgress("Register Atmos Sound Bank", -1.0f, false, false);
+     CRegisteredBank record;
+     record.SymbolName = name.ToCharString();
+diff --git a/rebuild/src/compiled/00/99/CASoundManager_UnloadAllBanks_00991750.cpp b/rebuild/src/compiled/00/99/CASoundManager_UnloadAllBanks_00991750.cpp
+index e45ef60ad6..e87686fc44 100644
+--- a/rebuild/src/compiled/00/99/CASoundManager_UnloadAllBanks_00991750.cpp
++++ b/rebuild/src/compiled/00/99/CASoundManager_UnloadAllBanks_00991750.cpp
+@@ -1,7 +1,7 @@
+ // CASoundManager::UnloadAllBanks() -- switch the sound off (clear the flag and stop every sound when it was on), then unload the compiled bank of every registered bank record
+ // Leaf: ?UnloadAllBanks@CASoundManager@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00991750, 53 bytes. Callees: virtual slot 16 StopAllSounds (+0x40) on `this`, CASoundBank slot 2
+-//   UnloadCompiledBank (+0x08) on each record's sound bank. Called directly from 0x00417614 and 0x0042EC1A (landed binders).
++//   Close (+0x08) on each record's sound bank. Called directly from 0x00417614 and 0x0042EC1A (landed binders).
+ // Name (agentNF3, 2026-11-10): Fable Anniversary 360 PDB publics of lib_sound_manager_base.cpp (same TU order: Update,
+ //   GetPSoundBank(const CCharString&), GetPLipSyncBank, GetAnyPLipSyncBank, UnloadAllBanks, GetPSoundBank(long), CloseAllBanks) + the
+ //   TLC body; engine/CASoundManager.h FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP declares it (the landed callers bind it).
+@@ -22,5 +22,5 @@ void CASoundManager::UnloadAllBanks()
+         StopAllSounds();
+     }
+     for (CVectorMap<long, CRegisteredBank>::iterator it = RegisteredBanks.begin(); it != RegisteredBanks.end(); ++it)
+-        it->second.PSoundBank->UnloadCompiledBank();
++        it->second.PSoundBank->Close();
+ }
+diff --git a/rebuild/src/compiled/00/a0/CASoundBank_CASoundBank_00a0bd00.cpp b/rebuild/src/compiled/00/a0/CASoundBank_CASoundBank_00a0bd00.cpp
+index e1e38cc2b2..51018092d8 100644
+--- a/rebuild/src/compiled/00/a0/CASoundBank_CASoundBank_00a0bd00.cpp
++++ b/rebuild/src/compiled/00/a0/CASoundBank_CASoundBank_00a0bd00.cpp
+@@ -1,25 +1,15 @@
+-// CASoundBank::CASoundBank() -- default constructor: the CBaseClassNonCopyable base, the CASoundBank vtable, and a null PSymbolMap counted pointer
++// CASoundBank::CASoundBank() -- default constructor: the CBaseClassNonCopyable base, the table of CASoundBank, a null PSymbolMap
+ // Leaf: ??0CASoundBank@@QAE@XZ
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0BD00, 26 bytes, thiscall, plain `ret`, returns this.
+-// Identity: stores vtable 0x0129C9AC (RTTI .?AVCASoundBank@@, bases CBaseClassNonCopyable (ctor 0x0099A2F0) -> CBaseClass); Ego_r.pdb member PSymbolMap (CCountedPointer<CCRCSymbolMap>, +4), the class's only member; no xrefs (out-of-line COMDAT of the inline default ctor).
+-// Shape (family K014, representative 0x006E7B40): out-of-line base ctor, then the vtable store, then the embedded
+-//   CCountedPointer's inline default ctor zeroing Data/Info through one zero register (a member object with its own
+-//   inline ctor stores after the vtable). Header debt: engine/CASoundBank.h (where present) flattens the vptr into data, so the
+-//   class is modelled locally from the PDB layout.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass {        // RTTI base of the class below
+-protected:
+-    CBaseClassNonCopyable();                             // 0x0099A2F0 (PDB ??0CBaseClassNonCopyable@@IAE@XZ)
+-    virtual ~CBaseClassNonCopyable();                    // 0x0099A300
+-};
+-#include "engine/CCountedPointer.h"
+-class CCRCSymbolMap;
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0BD00, 26 bytes, thiscall, returns this. Callee: CBaseClassNonCopyable() 0x0099A2F0.
++// Identity: stores the table 0x0129C9AC (RTTI .?AVCASoundBank@@ : CBaseClassNonCopyable : CBaseClass). Nothing in retail refers to it: it is the
++//   COMDAT copy of a constructor that its users expand (0x00A0BAC0). Ego_r.pdb flags it compiler-generated; the header writes it out inline.
++#define FABLE_RETAIL_CASOUNDBANK_SYMBOLMAP
++#define FABLE_RETAIL_CASOUNDBANK_CTOR
++#include "engine/CASoundBank.h"
+ 
+-class CASoundBank : public CBaseClassNonCopyable {
+-public:
+-    CASoundBank();
+-    virtual ~CASoundBank();
+-    CCountedPointer<CCRCSymbolMap> PSymbolMap;   // +0x04
+-};
+-CASoundBank::CASoundBank() { }
+\ No newline at end of file
++namespace {
++// Fidelity: scaffolding, not retail. The class is abstract; constructing it in place makes the compiler write the inline constructor out. Internal to this TU, never called.
++void ConstructOne(CASoundBank* bank) { bank->CASoundBank::CASoundBank(); }
++// The call keeps the implicit destructor expanded in the deleting destructor that the class table brings along (0x00A0BD80).
++void DestroyOne(CASoundBank* bank) { bank->CASoundBank::~CASoundBank(); }
++}
+diff --git a/rebuild/src/compiled/00/a0/CASoundBank_scalardeletingdestructor_00a0bd80.cpp b/rebuild/src/compiled/00/a0/CASoundBank_scalardeletingdestructor_00a0bd80.cpp
+index d59dc0474b..e0bd0c1e21 100644
+--- a/rebuild/src/compiled/00/a0/CASoundBank_scalardeletingdestructor_00a0bd80.cpp
++++ b/rebuild/src/compiled/00/a0/CASoundBank_scalardeletingdestructor_00a0bd80.cpp
+@@ -1,26 +1,19 @@
+ // CASoundBank::`scalar deleting destructor'(unsigned int flags) -- run the implicit destructor inline (release the counted pointer at +0x04, clearing Data then Info; then CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300) and free the object when bit 0 of the flags is set
+ // Leaf: ??_GCASoundBank@@UAEPAXI@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00a0bd80, 81 bytes, thiscall, `ret 4`, returns this.
+ // Identity (proven): vtable 0x0129C9AC (RTTI .?AVCASoundBank@@, bases CBaseClassNonCopyable, CBaseClass) slot 0; Ego_r.pdb CASoundBank::PSymbolMap (CCountedPointer<CCRCSymbolMap>, +4); the implicit destructor stores no vtable of its own.
+ // Callees: the CCPPointerInfo deleter (fastcall), operator delete 0x00BFE9BC, CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300.
+ // Shape (family L036): ~CCountedPointer inline (`--Info->RefCount`, deleter, delete Info, Data = Info = 0), then the
+ //   base or first-member destructor out of line; `new` emits the vtable and the ??_G, the explicit `p->X::~X()` keeps the ??_G inlining the implicit destructor.
+-void __cdecl operator delete(void* p);                     // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass {
+-public:
+-    CBaseClassNonCopyable();
+-    protected:
+-    virtual ~CBaseClassNonCopyable();                     // 0x0099A300
+-    public:
+-};
+-class CCRCSymbolMap;
+-class CASoundBank : public CBaseClassNonCopyable {         // Ego_r.pdb, 12 bytes
+-public:
+-    CCountedPointer<CCRCSymbolMap> PSymbolMap;            // +0x04
+-};
+-CASoundBank* MakeCASoundBank() { return new CASoundBank; }
+-void KillCASoundBank(CASoundBank* p) { p->CASoundBank::~CASoundBank(); }
+\ No newline at end of file
++// Model: the shared engine/CASoundBank.h with its typed member and the inline default constructor.
++#define FABLE_RETAIL_CASOUNDBANK_SYMBOLMAP
++#define FABLE_RETAIL_CASOUNDBANK_CTOR
++#include "engine/CASoundBank.h"
++
++namespace {
++// Fidelity: scaffolding, not retail. The class is abstract; constructing it in place emits the class table and with it the deleting destructor. Internal to this TU, never called.
++void ConstructOne(CASoundBank* bank) { bank->CASoundBank::CASoundBank(); }
++// The call keeps the implicit destructor expanded in the deleting destructor.
++void DestroyOne(CASoundBank* bank) { bank->CASoundBank::~CASoundBank(); }
++}
+diff --git a/rebuild/src/compiled/00/a0/CNamedOwner00a0b6e0_SetName_00a0b6e0.cpp b/rebuild/src/compiled/00/a0/CNamedOwner00a0b6e0_SetName_00a0b6e0.cpp
+index bf70201fa5..61d848c400 100644
+--- a/rebuild/src/compiled/00/a0/CNamedOwner00a0b6e0_SetName_00a0b6e0.cpp
++++ b/rebuild/src/compiled/00/a0/CNamedOwner00a0b6e0_SetName_00a0b6e0.cpp
+@@ -1,26 +1,14 @@
+-// CNamedOwner_00a0b6e0::SetName(const CCharString& name) -- when the owned object at +0x10 exists, pass the string's characters to its virtual slot 5
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0B6E0, length 32 bytes.
+-// Callees: CCharString::operator const char* @ 0x0099AF10 (on the argument), the object's virtual slot 5 (+0x14). Shape: the object's vtable is loaded into
+-// edi before the string call (the object pointer is re-read from +0x10 for `this` afterwards). The chunk label "CEnginePrimitiveRenderer::ClearAllChildPrimitives"
+-// is propagated (the 0x00A0xxxx module is game code); the class is named by address.
+-namespace N_0099af10 { struct CCharString {
+-    void* m_pData;
+-    operator const char*() const;                  // 0x0099AF10
+-}; } using N_0099af10::CCharString;
++// CSoundBankLH::SetBinaryLocation(const CWideString& location) -- tell the library bank where its sound data is
++// Leaf: ?SetBinaryLocation@CSoundBankLH@@UAEXABVCWideString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0B6E0, 34 bytes, thiscall. Slot 3 of the table 0x0129C9DC.
++// Name: the record of CASoundBank in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (slot 3 there); CSoundBankLH itself is in no PDB, the override carries the name.
++// Callees: CWideString::GetAsCharArray 0x0099AF10, LHA::CBank::SetBinaryLocation (+0x14).
++#include "fable_string.h"
++#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
++#include "engine/CSoundBankLH.h"
+ 
+-struct CNamedObject_00a0b6e0 {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void SetName(const char* name);        // slot 5 (+0x14)
+-};
+-
+-struct CNamedOwner_00a0b6e0 {
+-    unsigned char          _pad[0x10];
+-    CNamedObject_00a0b6e0* m_pObject;              // +0x10
+-    void SetName(const CCharString& name);
+-};
+-
+-void CNamedOwner_00a0b6e0::SetName(const CCharString& name)
++void CSoundBankLH::SetBinaryLocation(const CWideString& location)
+ {
+-    if (m_pObject)
+-        m_pObject->SetName(name);
+-}
+\ No newline at end of file
++    if (BackendBank)
++        BackendBank->SetBinaryLocation(location.GetAsCharArray());
++}
+diff --git a/rebuild/src/compiled/00/a0/CSoundBankLH_CSoundBankLH_00a0b9a0.cpp b/rebuild/src/compiled/00/a0/CSoundBankLH_CSoundBankLH_00a0b9a0.cpp
+index 5e82e2ed53..8db13af294 100644
+--- a/rebuild/src/compiled/00/a0/CSoundBankLH_CSoundBankLH_00a0b9a0.cpp
++++ b/rebuild/src/compiled/00/a0/CSoundBankLH_CSoundBankLH_00a0b9a0.cpp
+@@ -4,7 +4,7 @@
+ // Identity (proven): stores vtable 0x0129C9DC first (RTTI .?AVCSoundBankLH@@ : CASoundBank : CBaseClassNonCopyable : CBaseClass);
+ //   sole caller is that vtable's slot-0 scalar deleting destructor 0x00A0BDF0 (call at 0x00A0BDF3). The catalog label
+ //   C3DMeshLODInfo::~C3DMeshLODInfo is propagated from a masked twin; ~C3DMeshLODInfo is 0x00A24470. CSoundBankLH is in
+-//   neither PDB, so its name is RTTI's and its member / slot names are descriptive (address-suffixed).
++//   neither PDB, so its name is RTTI's, its overrides take the names of the CASoundBank record and its members are descriptive.
+ // Callees: the library bank object's slot 0 (no arguments), the CCPPointerInfo deleter (fastcall, Data in ecx), operator delete
+ //   0x00BFE9BC (count blocks), ~CBaseClassNonCopyable 0x0099A300.
+ // Layout (from the retail constructors): CASoundBank 0x00A0BD00 = CBaseClassNonCopyable + PSymbolMap at +0x04 (Ego_r.pdb CASoundBank,
+@@ -16,39 +16,21 @@
+ //   in the destructor and expanded from its same-TU body, as the font entries' Unload; then the +0x14 counted pointer's
+ //   destructor and the implicit ~CASoundBank (no vtable store: compiler-generated, its out-of-line copy is 0x00A0BD40) expanded
+ //   inline; engine/CCountedPointer.h bodies share the one zero register (edi) with the slot-2 clear.
+-#include "engine/CBaseClassNonCopyable.h"
+-#include "engine/CCountedPointer.h"
+-class CSoundBankObject_00a0b6c0 {                           // audio-library bank object (no RTTI); only slot 0 is used here
+-public:
+-    virtual void Release() = 0;                             // slot 0 (descriptive)
+-};
+-class CCRCSymbolMap;
+-class CSoundBankResource_00a0b9a0;                          // counted-pointer target (descriptive)
+-class CSoundManagerLH;
+-class CASoundBank : public CBaseClassNonCopyable {          // RTTI .?AVCASoundBank@@, vtable 0x0129C9AC; implicit dtor 0x00A0BD40
+-public:
+-    CCountedPointer<CCRCSymbolMap> PSymbolMap;              // +0x04 (Ego_r.pdb CASoundBank, 12 bytes)
+-    virtual void Load_00a0b630(long) = 0;                   // slot 1
+-    virtual void Unload_00a0b6c0() = 0;                     // slot 2
+-};
+-class CSoundBankLH : public CASoundBank {                   // RTTI .?AVCSoundBankLH@@, vtable 0x0129C9DC
+-public:
+-    CSoundManagerLH*                             Owner;      // +0x0c
+-    CSoundBankObject_00a0b6c0*                   BankObject; // +0x10
+-    CCountedPointer<CSoundBankResource_00a0b9a0> Resource;   // +0x14
+-    bool                                         Loaded;     // +0x1c
+-    virtual ~CSoundBankLH();
+-    virtual void Load_00a0b630(long);
+-    virtual void Unload_00a0b6c0();
+-};
+-CSoundBankLH::~CSoundBankLH()
++// Option S unit: owner 0x00A0B9A0 ~CSoundBankLH, thin row 0x00A0B6C0 Close (one class, one object). The destructor expands Close, and Close
++//   has one definition only: the one that both rows compile.
++#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
++#include "engine/CSoundBankLH.h"
++
++void CSoundBankLH::Close()                                  // 0x00A0B6C0 (slot 2; thin row of this file): expanded in the destructor
+ {
+-    Unload_00a0b6c0();
++    LHA::CBank* bank = BackendBank;
++    if (bank) {
++        bank->DeleteMe();
++        BackendBank = 0;
++    }
+ }
+-void CSoundBankLH::Unload_00a0b6c0()                        // 0x00A0B6C0 (slot 2; not graded here)
++
++CSoundBankLH::~CSoundBankLH()
+ {
+-    if (BankObject) {
+-        BankObject->Release();
+-        BankObject = 0;
+-    }
+-}
+\ No newline at end of file
++    Close();
++}
+diff --git a/rebuild/src/compiled/00/a0/CSoundBankLH_CSoundBankLH_00a0bac0.cpp b/rebuild/src/compiled/00/a0/CSoundBankLH_CSoundBankLH_00a0bac0.cpp
+index 7013e6f135..16ee2fb348 100644
+--- a/rebuild/src/compiled/00/a0/CSoundBankLH_CSoundBankLH_00a0bac0.cpp
++++ b/rebuild/src/compiled/00/a0/CSoundBankLH_CSoundBankLH_00a0bac0.cpp
+@@ -1,38 +1,14 @@
+-// CSoundBankLH::CSoundBankLH(long bankIndex) -- constructor over the CBaseClass root: own vtable, the bank index at +0xc, every other word zeroed and the flag byte at +0x1c cleared
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0BAC0, length 47 bytes.
+-// Callees: CBaseClass::CBaseClass @ 0x0099A2F0 (stores vtable 0x0129A7C4). This class's vtable is 0x0129C9DC (rtti-vtables.tsv: CSoundBankLH);
+-// the manifest label "CEntityScriptInfo::CEntityScriptInfo" is propagated. Shape: the argument is read into ecx once; the zero register
+-// feeds +4/+8/+0x10 BEFORE the vtable store (plain initialiser-list members: VC7.1 hoists register-zero initialisers above the vtable
+-// store, and the argument store stays below it) while +0x14/+0x18/+0x1c come AFTER it: words zeroed after the vtable store belong to a
+-// member object with its own inline constructor (body assignments get hoisted just like plain initialisers), so +0x14..+0x1d is modelled
+-// as a 3-field record with an inline constructor.
+-namespace N_0099a2f0 { struct CBaseClass {
+-    virtual void v00();
+-    CBaseClass();                                  // 0x0099A2F0
+-}; } using N_0099a2f0::CBaseClass;
++// CSoundBankLH::CSoundBankLH(CSoundManagerLH* manager) -- a bank of this manager, not open yet
++// Leaf: ??0CSoundBankLH@@QAE@PAVCSoundManagerLH@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0BAC0, 47 bytes, thiscall `ret 4`. Callee: CBaseClassNonCopyable() 0x0099A2F0.
++// Name: the constructor of the class whose table it stores (0x0129C9DC, RTTI .?AVCSoundBankLH@@). Its callers 0x00A3E430 and 0x0042E17C pass the sound manager.
++// Shape: the constructor of CASoundBank (PSymbolMap = null) is expanded. BackendBank is cleared before the table store, Resource and Atmos after it.
++#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
++#define FABLE_RETAIL_CASOUNDBANK_CTOR
++#include "engine/CSoundBankLH.h"
+ 
+-struct SBankCounters_00a0bac0 {                    // +0x14: two counters and a flag with an inline constructor
+-    long          m_count;                         // +0x00
+-    long          m_limit;                         // +0x04
+-    bool          m_flag;                          // +0x08
+-    SBankCounters_00a0bac0() : m_count(0), m_limit(0), m_flag(false) { }
+-};
+-
+-struct CSoundBankLH : CBaseClass {                 // vtable 0x0129C9DC
+-    long                   m_4;                    // +0x04
+-    long                   m_8;                    // +0x08
+-    long                   m_bankIndex;            // +0x0c
+-    long                   m_10;                   // +0x10
+-    SBankCounters_00a0bac0 m_counters;             // +0x14..+0x1d
+-    virtual void v00();
+-    CSoundBankLH(long bankIndex);
+-};
+-
+-CSoundBankLH::CSoundBankLH(long bankIndex)
+-    : CBaseClass()
+-    , m_4(0), m_8(0)
+-    , m_bankIndex(bankIndex)
+-    , m_10(0)
+-    , m_counters()
++CSoundBankLH::CSoundBankLH(CSoundManagerLH* manager)
++    : Manager(manager), BackendBank(0)
+ {
+-}
+\ No newline at end of file
++    Atmos = false;
++}
+diff --git a/rebuild/src/compiled/00/a0/CSoundBankLH_GetSampleLength_00a0b900.cpp b/rebuild/src/compiled/00/a0/CSoundBankLH_GetSampleLength_00a0b900.cpp
+index b933c724fb..124d76103a 100644
+--- a/rebuild/src/compiled/00/a0/CSoundBankLH_GetSampleLength_00a0b900.cpp
++++ b/rebuild/src/compiled/00/a0/CSoundBankLH_GetSampleLength_00a0b900.cpp
+@@ -1,56 +1,22 @@
+-// CSoundBankLH::GetSampleLength(long sample) -- look a sample of the loaded bank up in the sound engine's sample library and return its length (the sample's slot 4); 0.0f when there is no engine or no such sample
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0B900, length 116 bytes (`ret 4`, + int3 padding). Vtable 0x0129C9DC
+-// (CSoundBankLH) slot 6; method and slot names descriptive.
+-// Callees: the query record's constructor @ 0x00C08750 (bank, group, sample) and destructor @ 0x00C08780, the engine's
+-// slot 8 (+0x20, the sample library), the library's slot 1 (+0x04, the lookup), the sample's slot 4 (+0x10, float).
+-// Float pool: 0.0f @ 0x0122DEDC (both zero exits).
+-// Layout: as the landed constructor 0x00A0BAC0 -- the sound system at +0x0c (its engine at +0x40), the bank handle at +0x10.
+-// Shape: as GetSampleValue 0x00A0B850 -- the sound system in a NAMED local (eax vtable loads, sample/bank hoisted into
+-// ecx/edx before the lookup's `push 0 ; push 0`); the found sample's float result returned straight from the call.
+-// Leaf: ?GetSampleLength@CSoundBankLH@@UAEMJ@Z
+-#include "engine/LHA_CET.h"
+-class CSampleLH {                             // a sample record of the engine's library (descriptive slot names)
+-public:
+-    virtual long  GetValue();                                    // slot 0
+-    virtual long  GetRange(long channel, long* first, long* last); // slot 1 (+0x04), < 0 = failure
+-    virtual long  GetRate();                                     // slot 2 (+0x08)
+-    virtual long  GetFormat();                                   // slot 3 (+0x0c)
+-    virtual float GetLength();                                   // slot 4 (+0x10)
+-};
+-class CSampleLibraryLH {
+-public:
+-    virtual void v00();
+-    virtual CSampleLH* Find(const LHA::CET& query, long a, long b);   // slot 1 (+0x04)
+-};
+-class CSoundEngineLH {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual CSampleLibraryLH* GetSampleLibrary();                           // slot 8 (+0x20)
+-};
+-struct CSoundSystemLH {                       // the sound system the bank was created by
+-    unsigned char   _pad[0x40];
+-    CSoundEngineLH* m_pEngine;                // +0x40
+-};
+-class CSoundBankLH {                          // vtable 0x0129C9DC (CSoundBankLH, rtti-vtables.tsv)
+-public:
+-    virtual void v00();
+-    long            m_4;                      // +0x04
+-    long            m_8;                      // +0x08
+-    CSoundSystemLH* m_pSystem;                // +0x0c
+-    LHA::CBank*     m_pBank;                  // +0x10 the engine's handle of the loaded bank
+-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual float GetSampleLength(long sample);   // slot 6 (+0x18)
+-};
++// CSoundBankLH::GetSoundDuration(long sound) const -- length in seconds of a sound of this bank; 0 without a library system or for an unknown sound
++// Leaf: ?GetSoundDuration@CSoundBankLH@@UBEMJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0B900, 116 bytes, thiscall. Slot 6 of the table 0x0129C9DC.
++// Name: the record of CASoundBank in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (slot 6 there); CSoundBankLH itself is in no PDB, the override carries the name.
++// Callees: LHA::CET(CBank*, ETypes, unsigned int) 0x00C08750, ~CET 0x00C08780, LHA::CSystem::GetEventTriggers (+0x20), CEventTriggers::GetDriver (+4),
++//   CDriver::GetApproxDurationInSecs (+0x10).
++#include "engine/LHA_CEventTriggers.h"
++#include "engine/LHA_CCustomDrivers.h"
++#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
++#include "engine/CSoundBankLH.h"
+ 
+-float CSoundBankLH::GetSampleLength(long sample)
++float CSoundBankLH::GetSoundDuration(long sound) const
+ {
+-    CSoundSystemLH* system = m_pSystem;
+-    if (system->m_pEngine) {
+-        CSampleLH* found = system->m_pEngine->GetSampleLibrary()->Find(LHA::CET(m_pBank, LHA::CET::E_TYPE_NUM_ID, sample), 0, 0);
+-        if (!found)
++    CSoundManagerLH* manager = Manager;
++    if (manager->SoundSystem) {
++        LHA::CDriver* driver = manager->SoundSystem->GetEventTriggers()->GetDriver(LHA::CET(BackendBank, LHA::CET::E_TYPE_NUM_ID, sound), 0, 0);
++        if (!driver)
+             return 0.0f;
+-        return found->GetLength();
++        return driver->GetApproxDurationInSecs();
+     }
+     return 0.0f;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a0/CSoundBankLH_IsSoundEventValid_00a0ba40.cpp b/rebuild/src/compiled/00/a0/CSoundBankLH_IsSoundEventValid_00a0ba40.cpp
+index 3460532a15..4265f77944 100644
+--- a/rebuild/src/compiled/00/a0/CSoundBankLH_IsSoundEventValid_00a0ba40.cpp
++++ b/rebuild/src/compiled/00/a0/CSoundBankLH_IsSoundEventValid_00a0ba40.cpp
+@@ -1,65 +1,21 @@
+-// CSoundBankLH::IsSoundEventValid(const CCharString& name) -- whether the loaded bank holds a sample of that name: needs an engine and a loaded bank, then looks the name up in the engine's sample library
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0BA40, length 114 bytes (`ret 4`, + int3 padding). Vtable 0x0129C9DC
+-// (CSoundBankLH) slot 9; the name is the one the landed CTCSoundPlayer callers (0x0066B280, 0x0066B080, 0x0066B120,
+-// 0x0066ACE0, 0x0066A920) give slot 9 (CASoundBank's own slot 9, 0x00A0BD20, returns false).
+-// Callees: the query record's name constructor @ 0x00C08720 (bank, name chars) and destructor @ 0x00C08780, the engine's
+-// slot 8 (+0x20, the sample library), the library's slot 1 (+0x04, the lookup). "" @ 0x0129AAF4 (the inline GetPString).
+-// Layout: as the landed constructor 0x00A0BAC0 -- the sound system at +0x0c (its engine at +0x40), the bank handle at +0x10.
+-// Shape: the sound system in a NAMED local -- it stays in eax across the bank-handle test and the engine is re-read through
+-// it (`mov ecx,[eax+40h]`; the plain member form re-reads +0x0c as well, keeps `this` in esi and the library in edi);
+-// GetPString inlined (`test ; jne ; mov eax,"" ; jmp ; mov eax,[eax]`) before the lookup's `push 0 ; push 0`; the result
+-// is `unsigned char` (`setne al` with no `xor eax,eax`; the bool form adds it -- callers read al).
+-// Leaf: ?IsSoundEventValid@CSoundBankLH@@UAEEABVCCharString@@@Z
+-class CCharStringData { public:                      // the shared string block
+-    char* m_pData;                            // +0x00
+-};
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;             // +0x00
+-    const char* GetPString() const { return PStringData == 0 ? "" : PStringData->m_pData; }   // "" = 0x0129AAF4
+-};
+-#include "engine/LHA_CET.h"
+-class CSampleLH {                             // a sample record of the engine's library (descriptive slot names)
+-public:
+-    virtual long  GetValue();                                    // slot 0
+-    virtual long  GetRange(long channel, long* first, long* last); // slot 1 (+0x04), < 0 = failure
+-    virtual long  GetRate();                                     // slot 2 (+0x08)
+-    virtual long  GetFormat();                                   // slot 3 (+0x0c)
+-    virtual float GetLength();                                   // slot 4 (+0x10)
+-};
+-class CSampleLibraryLH {
+-public:
+-    virtual void v00();
+-    virtual CSampleLH* Find(const LHA::CET& query, long a, long b);   // slot 1 (+0x04)
+-};
+-class CSoundEngineLH {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual CSampleLibraryLH* GetSampleLibrary();                           // slot 8 (+0x20)
+-};
+-struct CSoundSystemLH {                       // the sound system the bank was created by
+-    unsigned char   _pad[0x40];
+-    CSoundEngineLH* m_pEngine;                // +0x40
+-};
+-class CSoundBankLH {                          // vtable 0x0129C9DC (CSoundBankLH, rtti-vtables.tsv)
+-public:
+-    virtual void v00();
+-    long            m_4;                      // +0x04
+-    long            m_8;                      // +0x08
+-    CSoundSystemLH* m_pSystem;                // +0x0c
+-    LHA::CBank*     m_pBank;                  // +0x10 the engine's handle of the loaded bank
+-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual unsigned char IsSoundEventValid(const CCharString& name);   // slot 9 (+0x24)
+-};
++// CSoundBankLH::IsCriteriaRegistered(const CCharString& criteria) const -- whether the open bank has a sound under this text
++// Leaf: ?IsCriteriaRegistered@CSoundBankLH@@UBE_NABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0BA40, 114 bytes, thiscall. Slot 9 of the table 0x0129C9DC.
++// Name: the record of CASoundBank in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (slot 9 there); CSoundBankLH itself is in no PDB, the override carries the name.
++// Callees: LHA::CET(CBank*, const char*) 0x00C08720, ~CET 0x00C08780, LHA::CSystem::GetEventTriggers (+0x20), CEventTriggers::GetDriver (+4).
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/LHA_CEventTriggers.h"
++#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
++#include "engine/CSoundBankLH.h"
+ 
+-unsigned char CSoundBankLH::IsSoundEventValid(const CCharString& name)
++bool CSoundBankLH::IsCriteriaRegistered(const CCharString& criteria) const
+ {
+-    CSoundSystemLH* system = m_pSystem;
+-    if (system->m_pEngine && m_pBank) {
+-        CSampleLH* found = system->m_pEngine->GetSampleLibrary()->Find(LHA::CET(m_pBank, name.GetPString()), 0, 0);
+-        return found != 0;
++    CSoundManagerLH* manager = Manager;
++    if (manager->SoundSystem && BackendBank) {
++        LHA::CDriver* driver = manager->SoundSystem->GetEventTriggers()->GetDriver(LHA::CET(BackendBank, criteria.GetAsCharArray()), 0, 0);
++        bool registered = driver != 0;
++        return registered;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a0/CSoundBankLH_Load_00a0b630.cpp b/rebuild/src/compiled/00/a0/CSoundBankLH_Load_00a0b630.cpp
+index 3eae9f5878..4f046031a9 100644
+--- a/rebuild/src/compiled/00/a0/CSoundBankLH_Load_00a0b630.cpp
++++ b/rebuild/src/compiled/00/a0/CSoundBankLH_Load_00a0b630.cpp
+@@ -1,60 +1,25 @@
+-// CSoundBankLH::Load(const CWideString& fileName) -- unless a bank is already loaded and provided the sound system has an engine, convert the name to a full path and load the bank through the engine with a fixed 16-byte descriptor, keeping the handle
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0B630, length 130 bytes (`ret 4`, + int3 padding).
+-// Vtable 0x0129C9DC (CSoundBankLH, rtti-vtables.tsv) slot 1. Callees: CAFile::ConvertPathToFullPath @ 0x00999110 (`__fastcall`,
+-// hidden result in ecx, path in edx), CWideString::GetAsCharArray() @ 0x0099AF10, ~CWideString @ 0x0099B510, the
+-// engine's virtual slot 10 (+0x28). Name: the landed callers 0x0042E17C and 0x00A3E430 call this slot `Load`.
+-// Leaf: ?Load@CSoundBankLH
+-// Layout: as the landed constructor 0x00A0BAC0 / sibling 0x00A0B710 -- the sound system at +0x0c (its engine object at
+-// +0x40), the loaded bank handle at +0x10.
+-// Shape: the sibling 0x00A0B710 plus the "already loaded" test (`xor eax,eax ; cmp [esi+10h],eax ; jne`, the zero register
+-// reused for the engine test and the descriptor's zero bytes); the converted name lives in the dead argument slot
+-// (`lea ecx,[esp+20h]` = the `name` slot); the descriptor is {2, 2} then seven flag bytes (+0x08..+0x0e) of which
+-// +0x0a and +0x0c..+0x0e are set; the engine pointer and its vtable are re-read after the conversion.
+-// The descriptor has an inline defaulting constructor ({2, 2, all flags clear}) and the body sets four flags in the
+-// order +0x0e, +0x0a, +0x0d, +0x0c: that is what puts retail's surviving zero bytes (+8, +9, +0xb) BEFORE the two 2s
+-// and keeps eax as the zero register (explicit field-by-field stores schedule the 2s first and swap eax/ecx).
+-class CWideString {
+-public:
+-    void* m_pData;
+-    const unsigned short* GetAsCharArray() const;   // 0x0099AF10
+-    ~CWideString();                           // 0x0099B510
+-};
+-class CAFile {
+-public:
+-    static CWideString __fastcall ConvertPathToFullPath(const CWideString& path);   // 0x00999110
+-};
++// CSoundBankLH::Open(const CWideString& fileName) -- load the bank file through the sound library, unless a bank is open or there is no library system
++// Leaf: ?Open@CSoundBankLH@@UAEXABVCWideString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0B630, 130 bytes, thiscall. Slot 1 of the table 0x0129C9DC.
++// Name: the record of CASoundBank in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (slot 1 there); CSoundBankLH itself is in no PDB, the override carries the name.
++// Callees: CAFile::ConvertPathToFullPath 0x00999110, CWideString::GetAsCharArray 0x0099AF10, ~CWideString 0x0099B510, LHA::CSystem::LoadBank (+0x28).
++// Shape: the options' constructor is expanded (its zero bytes +8, +9, +0xB survive, before the two scopes); the four flags are set in the order
++//   +0xE, +0xA, +0xD, +0xC. The converted path lives in the dead argument slot; the system is read again after the conversion.
++#define FABLE_RETAIL_CAFILE
++#include "engine/CAFile.h"
++#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
++#include "engine/CSoundBankLH.h"
+ 
+-struct SBankLoadDesc {
+-    long a;                                   // +0x0 = 2
+-    long b;                                   // +0x4 = 2
+-    bool f0, f1, f2, f3, f4, f5, f6;          // +0x8..+0xe
+-    SBankLoadDesc() : a(2), b(2), f0(false), f1(false), f2(false), f3(false), f4(false), f5(false), f6(false) { }
+-};
+-struct CSoundEngineLH {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual void* LoadBank(const unsigned short* name, const SBankLoadDesc* desc);  // slot 10 (+0x28)
+-};
+-struct CSoundSystemLH { unsigned char _pad[0x40]; CSoundEngineLH* m_pEngine; };   // engine at +0x40
+-struct CSoundBankLH {                         // vtable 0x0129C9DC
+-    virtual void v00();
+-    long            m_4;                      // +0x04
+-    long            m_8;                      // +0x08
+-    CSoundSystemLH* m_pSystem;                // +0x0c
+-    void*           m_pBank;                  // +0x10 the engine's handle of the loaded bank
+-    virtual void Load(const CWideString& fileName);   // slot 1
+-};
+-
+-void CSoundBankLH::Load(const CWideString& fileName)
++void CSoundBankLH::Open(const CWideString& fileName)
+ {
+-    if (m_pBank == 0 && m_pSystem->m_pEngine) {
+-        SBankLoadDesc d;
+-        d.f6 = true;
+-        d.f2 = true;
+-        d.f5 = true;
+-        d.f4 = true;
+-        CWideString w = CAFile::ConvertPathToFullPath(fileName);
+-        CSoundEngineLH* engine = m_pSystem->m_pEngine;
+-        m_pBank = engine->LoadBank(w.GetAsCharArray(), &d);
++    if (BackendBank == 0 && Manager->SoundSystem) {
++        LHA::CLoadBankOptions options;
++        options.ProcessEnvironmentFlags = true;
++        options.AllowSubEventDecoding = true;
++        options.ProcessPitchSendFaderFlags = true;
++        options.ProcessGainSendFaderFlags = true;
++        CWideString path = CAFile::ConvertPathToFullPath(fileName);
++        LHA::CSystem* system = Manager->SoundSystem;
++        BackendBank = system->LoadBank(path.GetAsCharArray(), options);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a0/CSoundBankLH_Unload00a0b6c0_00a0b6c0.cpp b/rebuild/src/compiled/00/a0/CSoundBankLH_Unload00a0b6c0_00a0b6c0.cpp
+index 86e0c830b1..0af8b473ce 100644
+--- a/rebuild/src/compiled/00/a0/CSoundBankLH_Unload00a0b6c0_00a0b6c0.cpp
++++ b/rebuild/src/compiled/00/a0/CSoundBankLH_Unload00a0b6c0_00a0b6c0.cpp
+@@ -1,29 +1,6 @@
+-// CSoundBankLH::Unload_00a0b6c0() -- release the bank object (its slot 0) and clear the pointer (descriptive name)
+-// Leaf: ?Unload_00a0b6c0@CSoundBankLH@@UAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0B6C0, 23 bytes, thiscall.
+-// Identity (proven, chunk c670): slot 2 of vtable 0x0129C9DC (RTTI CSoundBankLH): `if (BankObject) { BankObject->slot0();
+-//   BankObject = 0; }` on CSoundBankLH +0x10, the body ~CSoundBankLH 0x00A0B9A0 expands; class proven, member name
+-//   descriptive (the sound module is in neither PDB; c670 decision: stays descriptive).
+-// Naming wave 16: landed as the free __fastcall ClearAllChildPrimitives(CEnginePrimitiveRenderer*, ...) (catalog
+-//   CEnginePrimitiveRenderer::ClearAllChildPrimitives); respelled on the class-proven descriptive member (name-only).
+-class CSoundBankObject_00a0b6c0 {                       // the bank object's interface (descriptive)
+-public:
+-    virtual void Release_00a0b6c0();                    // slot 0
+-};
+-class CSoundBankLH {
+-public:
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void Unload_00a0b6c0();                     // slot 2
+-    unsigned char _pad_0x04[0xc];
+-    CSoundBankObject_00a0b6c0* BankObject;              // +0x10 (descriptive)
+-};
+-
+-void CSoundBankLH::Unload_00a0b6c0()
+-{
+-    CSoundBankObject_00a0b6c0* c = BankObject;
+-    if (c) {
+-        c->Release_00a0b6c0();
+-        BankObject = 0;
+-    }
+-}
++// CSoundBankLH::Close() -- delete the library bank and forget it
++// Leaf: ?Close@CSoundBankLH@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0B6C0, 23 bytes, thiscall. Slot 2 of the table 0x0129C9DC.
++// Name: the record of CASoundBank in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (slot 2 there); CSoundBankLH itself is in no PDB, the override carries the name.
++// Option S unit: owner 0x00A0B9A0 ~CSoundBankLH, thin row 0x00A0B6C0 Close (one class, one object).
++#include "../src/compiled/00/a0/CSoundBankLH_CSoundBankLH_00a0b9a0.cpp"
+diff --git a/rebuild/src/compiled/00/a0/CSoundBankLH_UnprovenSlot0400a0ba20_00a0ba20.cpp b/rebuild/src/compiled/00/a0/CSoundBankLH_UnprovenSlot0400a0ba20_00a0ba20.cpp
+index e9298cc911..d4138e1fa5 100644
+--- a/rebuild/src/compiled/00/a0/CSoundBankLH_UnprovenSlot0400a0ba20_00a0ba20.cpp
++++ b/rebuild/src/compiled/00/a0/CSoundBankLH_UnprovenSlot0400a0ba20_00a0ba20.cpp
+@@ -1,23 +1,11 @@
+-// CSoundBankLH::UnprovenSlot04_00a0ba20(long a, long b) -- an empty CUnprovenValue_00a0ba20
+-// Leaf: ?UnprovenSlot04_00a0ba20@CSoundBankLH@@UAE?AVCUnprovenValue_00a0ba20@@JJ@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0BA20, 20 bytes, thiscall, `ret 12` (the result by hidden pointer).
+-// Identity (descriptive): slot 4 of vtable 0x0129C9DC (RTTI .?AVCSoundBankLH@@; slot 1 is Load 0x00A0B630, slot 9 IsSoundEventValid 0x00A0BA40); the PDBs carry no CSoundBankLH / CASoundBank virtual names, so the method and its 8-byte result are descriptive. The manifest's "vfunc" labels are placeholders.
+-// Shape (family M183, representative 0x00661CA0): `return CUnprovenValue_00a0ba20();` -- both words stored as zero into the hidden result. Speed TU.
+-class CUnprovenValue_00a0ba20 {                         // an 8-byte value returned by hidden pointer
+-public:
+-    CUnprovenValue_00a0ba20() : Word0(0), Word1(0) { }
+-    long Word0;
+-    long Word1;
+-};
+-class CSoundBankLH {
+-public:
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void v02();
+-    virtual void v03();
+-    virtual CUnprovenValue_00a0ba20 UnprovenSlot04_00a0ba20(long a, long b);          // slot 4
+-};
+-CUnprovenValue_00a0ba20 CSoundBankLH::UnprovenSlot04_00a0ba20(long a, long b)
++// CSoundBankLH::GetSoundData(long, bool) const -- this bank hands out no sound data: a null pointer
++// Leaf: ?GetSoundData@CSoundBankLH@@UBE?AV?$CCountedPointer@$$CBVCASoundBankSoundData@@@@J_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0BA20, 20 bytes, thiscall. Slot 4 of the table 0x0129C9DC.
++// Name: the record of CASoundBank in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (slot 4 there); CSoundBankLH itself is in no PDB, the override carries the name.
++#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
++#include "engine/CSoundBankLH.h"
++
++CCountedPointer<const CASoundBankSoundData> CSoundBankLH::GetSoundData(long, bool) const
+ {
+-    return CUnprovenValue_00a0ba20();
+-}
+\ No newline at end of file
++    return CCountedPointer<const CASoundBankSoundData>();
++}
+diff --git a/rebuild/src/compiled/00/a0/CSoundBankLH_vfunc11_00a0b8e0.cpp b/rebuild/src/compiled/00/a0/CSoundBankLH_vfunc11_00a0b8e0.cpp
+index d619201ffe..4551723474 100644
+--- a/rebuild/src/compiled/00/a0/CSoundBankLH_vfunc11_00a0b8e0.cpp
++++ b/rebuild/src/compiled/00/a0/CSoundBankLH_vfunc11_00a0b8e0.cpp
+@@ -1,26 +1,14 @@
+-// CSoundBankLH::vfunc_11() -- forward to slot 1 of the object held at +0x10, or return 0 when there is none
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0B8E0, length 17 bytes (32 with padding).
+-// Vtable 0x0129C9DC (CSoundBankLH, rtti-vtables.tsv) slot 11. The landed constructor 0x00A0BAC0 zeroes the
+-// word at +0x10; here it is an object pointer whose slot 1 (+4) is called.
+-// Shape: null test, `mov ecx,eax ; mov eax,[ecx] ; jmp [eax+4]` (the virtual call is the tail call), the
+-// null arm `xor eax,eax ; ret` placed after it: a word-sized result.
+-struct CSoundBankObject_00a0b8e0 {
+-    virtual void v00();
+-    virtual long Get();                         // slot 1 (+0x04)
+-};
++// CSoundBankLH::GetAudioDriverCount() const -- number of sounds in the library bank; 0 when no bank is open
++// Leaf: ?GetAudioDriverCount@CSoundBankLH@@UBEIXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0B8E0, 17 bytes, thiscall. Slot 11 of the table 0x0129C9DC.
++// Name (descriptive, rebuild/oracles/descriptive_names.tsv): the slot is not in the base class record, and CSoundBankLH is in no PDB. The body only returns
++//   LHA::CBank::GetAudioDriverCount (slot 1 of the library bank; FableWin.pdb, Ego_r.pdb), so it has that name.
++#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
++#include "engine/CSoundBankLH.h"
+ 
+-struct CSoundBankLH {                           // vtable 0x0129C9DC
+-    virtual void v00();
+-    long                      m_4;              // +0x04
+-    long                      m_8;              // +0x08
+-    long                      m_bankIndex;      // +0x0c
+-    CSoundBankObject_00a0b8e0* m_pObject;       // +0x10
+-    virtual long vfunc_11();
+-};
+-
+-long CSoundBankLH::vfunc_11()
++unsigned int CSoundBankLH::GetAudioDriverCount() const
+ {
+-    if (m_pObject)
+-        return m_pObject->Get();
++    if (BackendBank)
++        return BackendBank->GetAudioDriverCount();
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a0/CSoundBankLH_vfunc8_00a0b990.cpp b/rebuild/src/compiled/00/a0/CSoundBankLH_vfunc8_00a0b990.cpp
+index 38358adfc2..6a5f571a84 100644
+--- a/rebuild/src/compiled/00/a0/CSoundBankLH_vfunc8_00a0b990.cpp
++++ b/rebuild/src/compiled/00/a0/CSoundBankLH_vfunc8_00a0b990.cpp
+@@ -1,19 +1,11 @@
+-// CSoundBankLH::vfunc_8() -- sets the byte flag at +0x1c
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0B990, oracle length 5 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov byte ptr [ecx+0x1c],1 ; ret
+-// Virtual setter: writes 1 into the one-byte member at +0x1c and returns. The class comes
+-// from the vtable-slot label of this address; the flag's name is descriptive. One of 8 bodies.
+-struct CSoundBankLH {
+-    virtual void v00();
+-    virtual void vfunc_8();
+-    unsigned char _pad[0x18];
+-    bool m_flag;                           // +0x1c
+-};
++// CSoundBankLH::SetAsAtmosBank() -- mark this bank as an atmosphere bank
++// Leaf: ?SetAsAtmosBank@CSoundBankLH@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0B990, 5 bytes, thiscall. Slot 8 of the table 0x0129C9DC.
++// Name: the record of CASoundBank in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (slot 8 there); CSoundBankLH itself is in no PDB, the override carries the name.
++#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
++#include "engine/CSoundBankLH.h"
+ 
+-void CSoundBankLH::vfunc_8()
++void CSoundBankLH::SetAsAtmosBank()
+ {
+-    m_flag = true;
+-}
+\ No newline at end of file
++    Atmos = true;
++}
+diff --git a/rebuild/src/compiled/00/a0/gapscan_sub00a0b8d0_00a0b8d0.cpp b/rebuild/src/compiled/00/a0/gapscan_sub00a0b8d0_00a0b8d0.cpp
+index 7825d6e851..84b8b27653 100644
+--- a/rebuild/src/compiled/00/a0/gapscan_sub00a0b8d0_00a0b8d0.cpp
++++ b/rebuild/src/compiled/00/a0/gapscan_sub00a0b8d0_00a0b8d0.cpp
+@@ -1,3 +1,11 @@
+-// Constant-return member: returns true. __fastcall this=ecx.
+-struct T { bool Get(int a0, int a1); };
+-bool T::Get(int a0, int a1) { return true; }
+\ No newline at end of file
++// CSoundBankLH::IsSoundDataLoaded(long, bool) const -- always true
++// Leaf: ?IsSoundDataLoaded@CSoundBankLH@@UBE_NJ_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0B8D0, 5 bytes, thiscall. Slot 5 of the table 0x0129C9DC.
++// Name: the record of CASoundBank in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (slot 5 there); CSoundBankLH itself is in no PDB, the override carries the name.
++#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
++#include "engine/CSoundBankLH.h"
++
++bool CSoundBankLH::IsSoundDataLoaded(long, bool) const
++{
++    return true;
++}
+diff --git a/rebuild/src/compiled/00/a0/gapscan_sub00a0b980_00a0b980.cpp b/rebuild/src/compiled/00/a0/gapscan_sub00a0b980_00a0b980.cpp
+index 227de506ea..7090d84cc7 100644
+--- a/rebuild/src/compiled/00/a0/gapscan_sub00a0b980_00a0b980.cpp
++++ b/rebuild/src/compiled/00/a0/gapscan_sub00a0b980_00a0b980.cpp
+@@ -1,3 +1,10 @@
+-// Empty member hook. __fastcall this=ecx.
+-struct T { void Hook(int a0); };
+-void T::Hook(int a0) {}
+\ No newline at end of file
++// CSoundBankLH::SetAtmosVolume(float) -- does nothing
++// Leaf: ?SetAtmosVolume@CSoundBankLH@@UAEXM@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0B980, 3 bytes, thiscall. Slot 7 of the table 0x0129C9DC.
++// Name: the record of CASoundBank in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (slot 7 there); CSoundBankLH itself is in no PDB, the override carries the name.
++#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
++#include "engine/CSoundBankLH.h"
++
++void CSoundBankLH::SetAtmosVolume(float)
++{
++}
+diff --git a/rebuild/src/compiled/00/a0/gapscan_sub00a0bd20_00a0bd20.cpp b/rebuild/src/compiled/00/a0/gapscan_sub00a0bd20_00a0bd20.cpp
+index 42faf76154..7a6b40aa69 100644
+--- a/rebuild/src/compiled/00/a0/gapscan_sub00a0bd20_00a0bd20.cpp
++++ b/rebuild/src/compiled/00/a0/gapscan_sub00a0bd20_00a0bd20.cpp
+@@ -1,13 +1,10 @@
+-// CASoundBank::IsSoundEventValid(const CCharString& name) -- the base bank knows no sound events: false
+-// Leaf: ?IsSoundEventValid@CASoundBank@@UAEEABVCCharString@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0BD20, thiscall.
+-// Name (descriptive, rebuild/oracles/descriptive_names.tsv): no PDB lists the methods of this interface. Slot 9 of CASoundBank's table 0x0129C9AC; the override of the same
+-//   slot is the landed CSoundBankLH::IsSoundEventValid 0x00A0BA40.
+-#define FABLE_RETAIL_SOUND_BANK_ATMOS_FLAG_PASS32
+-#define FABLE_RETAIL_CASOUNDBANK_ATMOS_QUERIES
++// CASoundBank::IsCriteriaRegistered(const CCharString&) const -- the base bank knows no sound texts
++// Leaf: ?IsCriteriaRegistered@CASoundBank@@UBE_NABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0BD20, 5 bytes, thiscall. Slot 9 of the table 0x0129C9AC.
++// Name: the record of CASoundBank in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (slot 9).
+ #include "engine/CASoundBank.h"
+ 
+-unsigned char CASoundBank::IsSoundEventValid(const CCharString&)
++bool CASoundBank::IsCriteriaRegistered(const CCharString&) const
+ {
+     return false;
+ }
+diff --git a/rebuild/src/compiled/00/a0/gapscan_sub00a0bd30_00a0bd30.cpp b/rebuild/src/compiled/00/a0/gapscan_sub00a0bd30_00a0bd30.cpp
+index 6629f37cce..275a0d42fe 100644
+--- a/rebuild/src/compiled/00/a0/gapscan_sub00a0bd30_00a0bd30.cpp
++++ b/rebuild/src/compiled/00/a0/gapscan_sub00a0bd30_00a0bd30.cpp
+@@ -1,13 +1,10 @@
+-// CASoundBank::IsAtmos() -- the base bank is no atmosphere bank: false
+-// Leaf: ?IsAtmos@CASoundBank@@UAEEXZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0BD30, thiscall.
+-// Name (descriptive, rebuild/oracles/descriptive_names.tsv): no PDB lists the methods of this interface. Slot 10 of CASoundBank's table 0x0129C9AC; the override 0x00A0BDE0
+-//   returns the flag that slot 8 (SetAtmos, used by RegisterAtmosSoundBank) sets.
+-#define FABLE_RETAIL_SOUND_BANK_ATMOS_FLAG_PASS32
+-#define FABLE_RETAIL_CASOUNDBANK_ATMOS_QUERIES
++// CASoundBank::IsAtmosBank() const -- the base bank is no atmosphere bank
++// Leaf: ?IsAtmosBank@CASoundBank@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0BD30, 3 bytes, thiscall. Slot 10 of the table 0x0129C9AC.
++// Name: the record of CASoundBank in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (slot 10).
+ #include "engine/CASoundBank.h"
+ 
+-unsigned char CASoundBank::IsAtmos()
++bool CASoundBank::IsAtmosBank() const
+ {
+     return false;
+ }
+diff --git a/rebuild/src/compiled/00/a0/gapscan_sub00a0bde0_00a0bde0.cpp b/rebuild/src/compiled/00/a0/gapscan_sub00a0bde0_00a0bde0.cpp
+index a2d3013ffc..d6178e15ca 100644
+--- a/rebuild/src/compiled/00/a0/gapscan_sub00a0bde0_00a0bde0.cpp
++++ b/rebuild/src/compiled/00/a0/gapscan_sub00a0bde0_00a0bde0.cpp
+@@ -1,15 +1,11 @@
+-// CSoundBankLH::IsAtmos() -- the atmosphere flag (+0x1C)
+-// Leaf: ?IsAtmos@CSoundBankLH@@UAEEXZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0BDE0, thiscall.
+-// Name (descriptive, rebuild/oracles/descriptive_names.tsv): no PDB lists the methods of this interface. Slot 10 of the CSoundBankLH table 0x0129C9DC; slot 8 (SetAtmos, used by
+-//   RegisterAtmosSoundBank) sets the byte this returns. The base slot is 0x00A0BD30.
+-#define FABLE_RETAIL_SOUND_BANK_ATMOS_FLAG_PASS32
+-#define FABLE_RETAIL_CASOUNDBANK_ATMOS_QUERIES
+-#include <stddef.h>
+-#include "rebuild_abi.h"
++// CSoundBankLH::IsAtmosBank() const -- the flag that SetAsAtmosBank sets
++// Leaf: ?IsAtmosBank@CSoundBankLH@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0BDE0, 4 bytes, thiscall. Slot 10 of the table 0x0129C9DC.
++// Name: the record of CASoundBank in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (slot 10 there); CSoundBankLH itself is in no PDB, the override carries the name.
++#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
+ #include "engine/CSoundBankLH.h"
+ 
+-unsigned char CSoundBankLH::IsAtmos()
++bool CSoundBankLH::IsAtmosBank() const
+ {
+     return Atmos;
+ }
+diff --git a/rebuild/src/compiled/00/a3/CSoundManagerLH_CreateSoundBank_00a3e430.cpp b/rebuild/src/compiled/00/a3/CSoundManagerLH_CreateSoundBank_00a3e430.cpp
+index 7ee50c029b..ea209acd1e 100644
+--- a/rebuild/src/compiled/00/a3/CSoundManagerLH_CreateSoundBank_00a3e430.cpp
++++ b/rebuild/src/compiled/00/a3/CSoundManagerLH_CreateSoundBank_00a3e430.cpp
+@@ -1,36 +1,21 @@
+ // CSoundManagerLH::CreateSoundBank() -- create the LH sound bank for a bank file (CSoundBankLH, 0x20 bytes) and load it
+ // Name (agentSND, 2026-11-10): vtable slot 1 (+0x4); spelling from the Fable Anniversary 360 PDB publics (CSoundManagerUN / CASoundManager at the same vtable position) with the TLC slot evidence in SLOTS.tsv; was vfunc_1.
+-// Leaf: CreateSoundBank
++// Leaf: ?CreateSoundBank@CSoundManagerLH@@UAEPAVCASoundBank@@ABVCWideString@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3E430, length 64 bytes (80 with padding).
+ // Vtable 0x0129D2C4 (CSoundManagerLH, rtti-vtables.tsv) slot 1.
+ // Callees: 0x00BFEA1A (operator new, 0x20 bytes), 0x00A0BAC0 (CSoundBankLH::CSoundBankLH, the manager as its
+-// one argument; landed, its stored word at +0x0c), slot 1 (+4) of the new bank: CSoundBankLH::Load(const CWideString&)
++// one argument; landed, its stored word at +0x0c), slot 1 (+4) of the new bank: CSoundBankLH::Open(const CWideString&)
+ // @ 0x00A0B630 (FINDINGS chunk 415: it converts the name with CAFile::ConvertPathToFullPath and loads the bank; the landed
+ // caller 0x0042E17C passes a CWideString too). The argument word is forwarded unchanged, so it is the same reference.
+ // Shape: the `new` expression's null test; VC7.1 duplicates the tail (the slot-1 call and `return`) into
+ // both the constructed and the null arm (`xor esi,esi` then the same call through a null pointer).
+-struct CSoundManagerLH;
++#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
++#define FABLE_RETAIL_CSOUNDMANAGERLH_CREATESOUNDBANK
++#include "engine/CSoundBankLH.h"
+ 
+-class CWideString {
+-public:
+-    void* m_pData;
+-};
+-
+-struct CSoundBankLH {                           // vtable 0x0129C9DC, 0x20 bytes
+-    virtual void v00();
+-    virtual void Load(const CWideString& fileName);   // slot 1 (+0x04): 0x00A0B630
+-    unsigned char _04[0x1c];                    // +0x04..+0x1f
+-    CSoundBankLH(CSoundManagerLH* owner);       // 0x00A0BAC0
+-};
+-
+-struct CSoundManagerLH {                        // vtable 0x0129D2C4
+-    virtual void v00();
+-    virtual CSoundBankLH* CreateSoundBank(const CWideString& fileName);
+-};
+-
+-CSoundBankLH* CSoundManagerLH::CreateSoundBank(const CWideString& fileName)
++CASoundBank* CSoundManagerLH::CreateSoundBank(const CWideString& fileName)
+ {
+     CSoundBankLH* result = new CSoundBankLH(this);
+-    result->Load(fileName);
++    result->Open(fileName);
+     return result;
+ }
+diff --git a/rebuild/tests/00/a0/CSoundBankLH_Unload00a0b6c0_00a0b6c0_test.cpp b/rebuild/tests/00/a0/CSoundBankLH_Unload00a0b6c0_00a0b6c0_test.cpp
+index 81b6fbfffc..04cf0f9dbd 100644
+--- a/rebuild/tests/00/a0/CSoundBankLH_Unload00a0b6c0_00a0b6c0_test.cpp
++++ b/rebuild/tests/00/a0/CSoundBankLH_Unload00a0b6c0_00a0b6c0_test.cpp
+@@ -1,43 +1,39 @@
++// Test for CSoundBankLH::Close (0x00A0B6C0): the library bank object is deleted (its slot 0) and the pointer cleared; without a bank nothing is called.
++// The row shares its object with ~CSoundBankLH (0x00A0B9A0), so the other slots of the table and the base destructor are defined here.
+ #include <cstdio>
++#include <cstring>
++#define FABLE_RETAIL_CSOUNDBANKLH_CLASS
++#include "engine/CSoundBankLH.h"
+ 
+-class CSoundBankObject_00a0b6c0 {
+-public:
+-    virtual void Release_00a0b6c0();
+-};
+-class CSoundBankLH {
+-public:
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void Unload_00a0b6c0();
+-    unsigned char _pad_0x04[0xc];
+-    CSoundBankObject_00a0b6c0* BankObject;
+-};
+-void CSoundBankLH::v00() { }
+-void CSoundBankLH::v01() { }
+-void CSoundBankObject_00a0b6c0::Release_00a0b6c0() { }
++CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
++CBaseClass::~CBaseClass() { }
++class CASoundBankSoundData { };
++void CSoundBankLH::Open(const CWideString&) { }
++void CSoundBankLH::SetBinaryLocation(const CWideString&) { }
++CCountedPointer<const CASoundBankSoundData> CSoundBankLH::GetSoundData(long, bool) const { return CCountedPointer<const CASoundBankSoundData>(); }
++bool CSoundBankLH::IsSoundDataLoaded(long, bool) const { return false; }
++float CSoundBankLH::GetSoundDuration(long) const { return 0.0f; }
++void CSoundBankLH::SetAtmosVolume(float) { }
++void CSoundBankLH::SetAsAtmosBank() { }
++bool CSoundBankLH::IsCriteriaRegistered(const CCharString&) const { return false; }
++bool CSoundBankLH::IsAtmosBank() const { return false; }
++unsigned int CSoundBankLH::GetAudioDriverCount() const { return 0; }
+ 
+ static int g_called = 0;
+-static CSoundBankObject_00a0b6c0* g_called_on = 0;
+-class CTestObject : public CSoundBankObject_00a0b6c0 {
+-public:
+-    virtual void Release_00a0b6c0() { g_called++; g_called_on = this; }
+-};
++static void* g_called_on = 0;
++struct TestBank { virtual void DeleteMe() { g_called++; g_called_on = this; } };
+ 
+-int main() {
+-    CTestObject c;
+-    CSoundBankLH r;
+-    r.BankObject = &c;
+-
+-    r.Unload_00a0b6c0();
+-    bool ok1 = (g_called == 1) && (g_called_on == &c) && (r.BankObject == 0);
+-
+-    // null path: no call, stays null
+-    g_called = 0;
+-    r.BankObject = 0;
+-    r.Unload_00a0b6c0();
+-    bool ok2 = (g_called == 0) && (r.BankObject == 0);
+-
+-    if (ok1 && ok2) printf("00a0b6c0_TEST PASS\n");
+-    else printf("FAIL c=%d r=%p\n", g_called, (void*)r.BankObject);
++int main()
++{
++    TestBank bank;
++    void* raw[8];
++    std::memset(raw, 0, sizeof(raw));
++    raw[4] = &bank;                                     // +0x10 BackendBank
++    CSoundBankLH* p = reinterpret_cast<CSoundBankLH*>(raw);
++    p->CSoundBankLH::Close();
++    bool ok1 = g_called == 1 && g_called_on == &bank && raw[4] == 0;
++    p->CSoundBankLH::Close();
++    bool ok2 = g_called == 1 && raw[4] == 0;
++    std::printf(ok1 && ok2 ? "00a0b6c0_TEST PASS\n" : "00a0b6c0_TEST FAIL\n");
+     return 0;
+-}
+\ No newline at end of file
++}

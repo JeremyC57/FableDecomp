@@ -1,0 +1,7 @@
+# leaf ??$__linear_insert@PAV?$pair@_K_N@std@@V12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAV?$pair@_K_N@0@0V10@V?$CKeyPairCompareLess@_K_N@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$pair@_K_N@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??R?$CKeyPairCompareLess@_K_N@@QBE_NABV?$pair@_K_N@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_backward_ptrs@PAV?$pair@_K_N@std@@PAV12@@std@@YAPAV?$pair@_K_N@0@PAV10@00ABV__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$copy_backward@PAV?$pair@_K_N@std@@PAV12@@std@@YAPAV?$pair@_K_N@0@PAV10@00@Z

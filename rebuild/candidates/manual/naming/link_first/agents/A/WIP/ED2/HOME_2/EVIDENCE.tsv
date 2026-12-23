@@ -18,7 +18,7 @@ address	evidence	function
 00431493	template function	??$TransferMap@JVCCharString@@@CPersistContext@@QAEXAAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z
 00466813	template function	??$TransferMap@MW4EHeroTrainableStatType@@@CPersistContext@@QAEXAAV?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@@Z
 0041c800	static function of STLport's tree node, inline in _tree.h	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z
-00487520	on the MAY list	?IsMainPlayer@CPlayer@@QBE_NXZ
+00487520	place in another object: 0x0087C580 in player_global_event.obj (home from player.obj); on the MAY list since E2_HOME_1	?IsMainPlayer@CPlayer@@QBE_NXZ
 004131a0	compiler-generated in Ego_r.pdb and FableWin.pdb	??0CMainGameComponentInit@@QAE@XZ
 004131d0	compiler-generated in Ego_r.pdb and FableWin.pdb	??1CMainGameComponentInit@@QAE@XZ
 00415e50	compiler-generated in Ego_r.pdb and FableWin.pdb	??0CNetworkServer@@QAE@XZ

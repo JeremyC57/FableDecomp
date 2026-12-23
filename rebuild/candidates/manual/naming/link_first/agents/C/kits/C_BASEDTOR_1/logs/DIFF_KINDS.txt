@@ -1,0 +1,163 @@
+# C_BASEDTOR_1: every changed line against 19082297a5: 18 source files, 211 lines. X is the class the row declares.
+# lines	files	pattern
+14	14	+ #include "engine/CBaseClass.h"
+10	6	- };
+6	6	- (empty line)
+4	4	+ #define FABLE_RETAIL_BASE_OBJECT
+4	4	+ #include "engine/CCountedPointer.h"
+4	4	+ #include "engine/CScriptGameResourceObjectScriptedThingBase.h" // ...
+4	4	- #include "engine/CBaseObject.h"
+4	4	- #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+4	4	- #undef CScriptGameResourceObjectScriptedThingBase
+4	4	- public:
+4	4	- {
+2	2	+ (empty line)
+
+# lines that fit no pattern, in full: 147
+004c7000	+ // Leaf: ?ScalarDeletingDestructor@CMessageBase@@QAEPAXI@Z
+004c7000	- struct CMessageBase { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+004c7000	+ struct CMessageBase : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+004c7000	-     this->Dtor();
+004c7000	+     CBaseClass::~CBaseClass();             // 0x0099A2E0
+004cb780	+ // Leaf: ?ScalarDeletingDestructor@CMessageClearPrimitives@@QAEPAXI@Z
+004cb780	- struct CMessageClearPrimitives { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+004cb780	+ struct CMessageClearPrimitives : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+004cb780	-     this->Dtor();
+004cb780	+     CBaseClass::~CBaseClass();             // 0x0099A2E0
+005d9f50	+ // Leaf: ?ScalarDeletingDestructor@CMessageOnPickup@@QAEPAXI@Z
+005d9f50	- struct CMessageOnPickup { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+005d9f50	+ struct CMessageOnPickup : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+005d9f50	-     this->Dtor();
+005d9f50	+     CBaseClass::~CBaseClass();             // 0x0099A2E0
+006953c0	+ // Leaf: ?ScalarDeletingDestructor@CActionEventBase@@QAEPAXI@Z
+006953c0	- struct CActionEventBase { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+006953c0	+ struct CActionEventBase : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+006953c0	-     this->Dtor();
+006953c0	+     CBaseClass::~CBaseClass();             // 0x0099A2E0
+006954d0	+ // Leaf: ?ScalarDeletingDestructor@CActionEventCameraShake@@QAEPAXI@Z
+006954d0	- struct CActionEventCameraShake { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+006954d0	+ struct CActionEventCameraShake : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+006954d0	-     this->Dtor();
+006954d0	+     CBaseClass::~CBaseClass();             // 0x0099A2E0
+00695540	+ // Leaf: ?ScalarDeletingDestructor@CActionEventSound@@QAEPAXI@Z
+00695540	- struct CActionEventSound { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+00695540	+ struct CActionEventSound : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+00695540	-     this->Dtor();
+00695540	+     CBaseClass::~CBaseClass();             // 0x0099A2E0
+006955b0	+ // Leaf: ?ScalarDeletingDestructor@CActionEventShot@@QAEPAXI@Z
+006955b0	- struct CActionEventShot { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+006955b0	+ struct CActionEventShot : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+006955b0	-     this->Dtor();
+006955b0	+     CBaseClass::~CBaseClass();             // 0x0099A2E0
+006e1ad0	+ // Leaf: ?ScalarDeletingDestructor@CParticleUpdateParamDesc@@QAEPAXI@Z
+006e1ad0	- struct CParticleUpdateParamDesc { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+006e1ad0	+ struct CParticleUpdateParamDesc : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+006e1ad0	-     this->Dtor();
+006e1ad0	+     CBaseClass::~CBaseClass();             // 0x0099A2E0
+007a6be0	+ // Leaf: ?ScalarDeletingDestructor@CMessageOnMeshReplaced@@QAEPAXI@Z
+007a6be0	- struct CMessageOnMeshReplaced { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+007a6be0	+ struct CMessageOnMeshReplaced : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+007a6be0	-     this->Dtor();
+007a6be0	+     CBaseClass::~CBaseClass();             // 0x0099A2E0
+00a006e0	- // CSharedOwner_00a006e0::~CSharedOwner_00a006e0() -- releases the shared block at +0x8 (--refs, virtual destroy at zero, member nulled), then CBase_0099a2e0::~CBase_0099a2e0 by tail call
+00a006e0	+ // Leaf: ??1CSharedOwner_00a006e0@@UAE@XZ
+00a006e0	+ // Flags: /O2 /Oy /W3 /Oa
+00a006e0	+ // CSharedOwner_00a006e0::~CSharedOwner_00a006e0() -- releases the shared block at +0x8 (--refs, virtual destroy at zero, member nulled), then CBaseClass::~CBaseClass by tail call
+00a006e0	- // Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+0x8] ; test ecx,ecx ; je T ; dec dword ptr [ecx+4] ; jne N ; mov eax,[ecx] ; call [eax+4] ; N: mov dword ptr [esi+0x8],0 ; T: mov ecx,esi ; pop esi ; jmp CBase_0099a2e0::~CBase_0099a2e0
+00a006e0	+ // Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+0x8] ; test ecx,ecx ; je T ; dec dword ptr [ecx+4] ; jne N ; mov eax,[ecx] ; call [eax+4] ; N: mov dword ptr [esi+0x8],0 ; T: mov ecx,esi ; pop esi ; jmp CBaseClass::~CBaseClass
+00a006e0	- struct CBase_0099a2e0 {
+00a006e0	-     unsigned char _body[0x8];
+00a006e0	-     ~CBase_0099a2e0();                             // 0x0099A2E0
+00a006e0	- struct CSharedOwner_00a006e0 : CBase_0099a2e0 {
+00a006e0	+ struct __declspec(novtable) CSharedOwner_00a006e0 : CBaseClass {              // ~CBaseClass 0x0099A2E0
+00a006e0	+     unsigned char _body[4];             // +0x4
+00aab9a0	+ // Leaf: ?ScalarDeletingDestructor@CASoundEmitter@@QAEPAXI@Z
+00aab9a0	- struct CASoundEmitter { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+00aab9a0	+ struct CASoundEmitter : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+00aab9a0	-     this->Dtor();
+00aab9a0	+     CBaseClass::~CBaseClass();             // 0x0099A2E0
+00aacf70	+ // Leaf: ?ScalarDeletingDestructor@CASoundReceiver@@QAEPAXI@Z
+00aacf70	- struct CASoundReceiver { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+00aacf70	+ struct CASoundReceiver : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+00aacf70	-     this->Dtor();
+00aacf70	+     CBaseClass::~CBaseClass();             // 0x0099A2E0
+00aad0d0	+ // Leaf: ?ScalarDeletingDestructor@CSoundReceiverLH@@QAEPAXI@Z
+00aad0d0	- struct CSoundReceiverLH { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+00aad0d0	+ struct CSoundReceiverLH : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+00aad0d0	-     this->Dtor();
+00aad0d0	+     CBaseClass::~CBaseClass();             // 0x0099A2E0
+00ba7f40	- // CBase_0099a2e0_Derived_00ba7f40::~CBase_0099a2e0_Derived_00ba7f40() -- releases the CCountedPointer member at +0x4 (count block destroy + delete at zero, fields nulled), then CBase_0099a2e0::~CBase_0099a2e0 by tail call
+00ba7f40	+ // Leaf: ??1CBase_0099a2e0_Derived_00ba7f40@@UAE@XZ
+00ba7f40	+ // CBase_0099a2e0_Derived_00ba7f40::~CBase_0099a2e0_Derived_00ba7f40() -- releases the CCountedPointer member at +0x4 (count block destroy + delete at zero, fields nulled), then CBaseClass::~CBaseClass by tail call
+00ba7f40	- // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+0x8] ; test eax,eax ; je N ; dec dword ptr [eax] ; mov eax,[esi+0x8] ; cmp dword ptr [eax],0 ; jne N ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+0x8] ; push eax ; call operator delete ; add esp,4 ; N: mov dword ptr [esi+0x4],0 ; mov dword ptr [esi+0x8],0 ; mov ecx,esi ; pop esi ; jmp CBase_0099a2e0::~CBase_0099a2e0
+00ba7f40	+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+0x8] ; test eax,eax ; je N ; dec dword ptr [eax] ; mov eax,[esi+0x8] ; cmp dword ptr [eax],0 ; jne N ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+0x8] ; push eax ; call operator delete ; add esp,4 ; N: mov dword ptr [esi+0x4],0 ; mov dword ptr [esi+0x8],0 ; mov ecx,esi ; pop esi ; jmp CBaseClass::~CBaseClass
+00ba7f40	- struct CBase_0099a2e0 {
+00ba7f40	-     unsigned char _body[0x4];
+00ba7f40	-     ~CBase_0099a2e0();                             // 0x0099A2E0
+00ba7f40	- struct CBase_0099a2e0_Derived_00ba7f40 : CBase_0099a2e0 {
+00ba7f40	+ struct __declspec(novtable) CBase_0099a2e0_Derived_00ba7f40 : CBaseClass {              // ~CBaseClass 0x0099A2E0
+00d408b0	- #define CScriptGameResourceObjectScriptedThingBase CScriptGameResourceObjectScriptedThingBaseLayout
+00d408b0	- class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectScriptedThingBaseLayout
+00d408b0	-     void Release();   // 0x00CD2770
+00d408b0	-     bool IsValid() const;   // 0x00CD23B9 (Ego_r / FableWin: QBE)
+00d408b0	- extern const unsigned char ResourceVTable[]; //0127094C
+00d408b0	- // Generated resource header flattens CBaseObject. This field-free API binds the
+00d408b0	- // genuine CBaseObject constructor 0099A380 (vptr129A7D8, IntelligentPointer+4=0).
+00d408b0	- // It is not the distinct CBaseIntelligentPointer constructor 00A01B10.
+00d408b0	- struct ScriptResource:CScriptGameResourceObjectScriptedThingBase {
+00d408b0	-  void InitializeCBaseObject(); //0099A380, this points to flattened base at offset0
+00d408b0	-  FABLE_FORCEINLINE ScriptResource(){InitializeCBaseObject();__vftable=(void*)ResourceVTable;PImp_Data=0;PImp_Info=0;}
+00d408b0	-  ~ScriptResource(); //007E74D0
+00d408b0	- class CCPPointerInfo{ public:unsigned long RefCount;void(__fastcall*DeleteFunc)(void*);void* Data;}; // actual PDB3field layout, no generated header
+00d408b0	-  bool StartScriptingEntity(const CScriptThing& t,ScriptResource& r,int priority){return(this->*reinterpret_cast<const GameSlot*>(__vftable)[8].Start)(t,r,priority);}
+00d408b0	+  bool StartScriptingEntity(const CScriptThing& t,CScriptGameResourceObjectScriptedThingBase& r,int priority){return(this->*reinterpret_cast<const GameSlot*>(__vftable)[8].Start)(t,r,priority);}
+00d408b0	-  ScriptResource resource;
+00d408b0	+  CScriptGameResourceObjectScriptedThingBase resource;
+00e11bb0	- #define CScriptGameResourceObjectScriptedThingBase CScriptGameResourceObjectScriptedThingBaseLayout
+00e11bb0	- class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectScriptedThingBaseLayout
+00e11bb0	-     void Release();   // 0x00CD2770
+00e11bb0	-     bool IsValid() const;   // 0x00CD23B9 (Ego_r / FableWin: QBE)
+00e11bb0	- extern const unsigned char ResourceVTable[]; //0127094C
+00e11bb0	- // Generated resource header flattens CBaseObject. This field-free API binds the
+00e11bb0	- // genuine CBaseObject constructor 0099A380 (vptr129A7D8, IntelligentPointer+4=0).
+00e11bb0	- // It is not the distinct CBaseIntelligentPointer constructor 00A01B10.
+00e11bb0	- struct ScriptResource:CScriptGameResourceObjectScriptedThingBase {
+00e11bb0	-  void InitializeCBaseObject(); //0099A380, this points to flattened base at offset0
+00e11bb0	-  FABLE_FORCEINLINE ScriptResource(){InitializeCBaseObject();__vftable=(void*)ResourceVTable;PImp_Data=0;PImp_Info=0;}
+00e11bb0	-  ~ScriptResource(); //007E74D0
+00e11bb0	-  bool StartScriptingEntity(const CScriptThing& t,ScriptResource& r,int priority){return(this->*reinterpret_cast<const GameSlot*>(__vftable)[8].Start)(t,r,priority);}
+00e11bb0	+  bool StartScriptingEntity(const CScriptThing& t,CScriptGameResourceObjectScriptedThingBase& r,int priority){return(this->*reinterpret_cast<const GameSlot*>(__vftable)[8].Start)(t,r,priority);}
+00e11bb0	-  ScriptResource resource;Game->Pause(2.0f);
+00e11bb0	+  CScriptGameResourceObjectScriptedThingBase resource;Game->Pause(2.0f);
+00e4a060	- #define CScriptGameResourceObjectScriptedThingBase CScriptGameResourceObjectScriptedThingBaseLayout
+00e4a060	- class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectScriptedThingBaseLayout
+00e4a060	-     void Release();   // 0x00CD2770
+00e4a060	-     bool IsValid() const;   // 0x00CD23B9 (Ego_r / FableWin: QBE)
+00e4a060	- extern const unsigned char ResourceVTable[]; //0127094C
+00e4a060	- // Generated resource header flattens CBaseObject. This field-free API binds the
+00e4a060	- // genuine CBaseObject constructor 0099A380 (vptr129A7D8, IntelligentPointer+4=0).
+00e4a060	- // It is not the distinct CBaseIntelligentPointer constructor 00A01B10.
+00e4a060	- struct ScriptResource:CScriptGameResourceObjectScriptedThingBase {
+00e4a060	-  void InitializeCBaseObject(); //0099A380, this points to flattened base at offset0
+00e4a060	-  FABLE_FORCEINLINE ScriptResource(){InitializeCBaseObject();__vftable=(void*)ResourceVTable;PImp_Data=0;PImp_Info=0;}
+00e4a060	-  ~ScriptResource(); //007E74D0
+00e4a060	-  bool StartScriptingEntity(const CScriptThing& t,ScriptResource& r,int priority){return(this->*reinterpret_cast<const GameSlot*>(__vftable)[8].Start)(t,r,priority);}
+00e4a060	+  bool StartScriptingEntity(const CScriptThing& t,CScriptGameResourceObjectScriptedThingBase& r,int priority){return(this->*reinterpret_cast<const GameSlot*>(__vftable)[8].Start)(t,r,priority);}
+00e4a060	-  ScriptResource resource;
+00e4a060	+  CScriptGameResourceObjectScriptedThingBase resource;
+00ec46b0	- #define CScriptGameResourceObjectScriptedThingBase CScriptGameResourceObjectScriptedThingBaseLayout
+00ec46b0	- class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectScriptedThingBaseLayout
+00ec46b0	-     void Release();   // 0x00CD2770
+00ec46b0	-     bool IsValid() const;   // 0x00CD23B9 (Ego_r / FableWin: QBE)
+00ec46b0	- extern const unsigned char ResourceVTable[]; //0127094C
+00ec46b0	- // Generated resource header flattens CBaseObject. This field-free API binds the
+00ec46b0	- // genuine CBaseObject constructor 0099A380 (vptr129A7D8, IntelligentPointer+4=0).
+00ec46b0	- // It is not the distinct CBaseIntelligentPointer constructor 00A01B10.
+00ec46b0	- struct ScriptResource:CScriptGameResourceObjectScriptedThingBase {
+00ec46b0	-  void InitializeCBaseObject(); //0099A380, this points to flattened base at offset0
+00ec46b0	-  FABLE_FORCEINLINE ScriptResource(){InitializeCBaseObject();__vftable=(void*)ResourceVTable;PImp_Data=0;PImp_Info=0;}
+00ec46b0	-  ~ScriptResource(); //007E74D0
+00ec46b0	-  bool StartScriptingEntity(const CScriptThing& t,ScriptResource& r,int priority){return(this->*reinterpret_cast<const GameSlot*>(__vftable)[8].Start)(t,r,priority);}
+00ec46b0	+  bool StartScriptingEntity(const CScriptThing& t,CScriptGameResourceObjectScriptedThingBase& r,int priority){return(this->*reinterpret_cast<const GameSlot*>(__vftable)[8].Start)(t,r,priority);}
+00ec46b0	-  ScriptResource resource;
+00ec46b0	+  CScriptGameResourceObjectScriptedThingBase resource;

@@ -1,0 +1,8 @@
+# leaf ??$__partial_sort@PAV?$pair@KK@std@@V12@V?$less@V?$pair@KK@std@@@2@@std@@YIXPAV?$pair@KK@0@000V?$less@V?$pair@KK@std@@@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$pair@KK@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__distance_type@V?$pair@KK@std@@@std@@YAPAHPBV?$pair@KK@0@@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??$__pop_heap@PAV?$pair@KK@std@@V12@V?$less@V?$pair@KK@std@@@2@H@std@@YAXPAV?$pair@KK@0@00V10@V?$less@V?$pair@KK@std@@@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$?MKK@std@@YA_NABV?$pair@KK@0@0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__value_type@V?$pair@KK@std@@@std@@YAPAV?$pair@KK@0@PBV10@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??R?$less@V?$pair@KK@std@@@std@@QBE_NABV?$pair@KK@1@0@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$make_heap@PAV?$pair@KK@std@@V?$less@V?$pair@KK@std@@@2@@std@@YAXPAV?$pair@KK@0@0V?$less@V?$pair@KK@std@@@0@@Z

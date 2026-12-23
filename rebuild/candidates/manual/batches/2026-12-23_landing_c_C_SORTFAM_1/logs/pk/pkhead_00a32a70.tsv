@@ -1,0 +1,5 @@
+# leaf ?__unguarded_partition@std@@YIPAU?$pair@KUC3DDummyObject@std@@@1@PAU21@0U21@UCKeyPairCompareLess@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??RCKeyPairCompareLess@std@@QBE_NABU?$pair@KUC3DDummyObject@std@@@1@0@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$pair@KUC3DDummyObject@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??$__iter_swap@PAU?$pair@KUC3DDummyObject@std@@@std@@PAU12@U12@@std@@YAXPAU?$pair@KUC3DDummyObject@std@@@0@00@Z
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??$iter_swap@PAU?$pair@KUC3DDummyObject@std@@@std@@PAU12@@std@@YAXPAU?$pair@KUC3DDummyObject@std@@@0@0@Z

@@ -1,5 +1,5 @@
 // std::__linear_insert(SUniqueIDOpen* first, SUniqueIDOpen* last, SUniqueIDOpen val, CUniqueIDOpenLess comp) -- insertion-sort step over the 16-byte (unsigned __int64 unique ID, bool open) entries: a value below the first entry shifts [first, last) up one slot and lands at first, anything else goes through the unguarded insert
-// Leaf: ??$__linear_insert@
+// Leaf: ??$__linear_insert@PAU?$pair@_K_N@std@@U12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@0U10@V?$CKeyPairCompareLess@_K_N@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A81C50, 104 bytes (+ int3 padding to 112), `ret 14h` (/Gr: first in ecx, last in edx; the 16-byte value and
 //   the empty comparator's slot on the stack).
 // Callees: __copy_backward(first, last, last + 1, random_access_iterator_tag, (int*)0) @ 0x00A7D850 (`ret 0Ch`; the tag is
@@ -10,7 +10,7 @@
 //   word); copy_backward -> __copy_backward_ptrs(__false_type) inline -> the out-of-line random-access __copy_backward;
 //   the pair's trivial assignment stores all four dwords, while the by-value argument uses pair's memberwise copy ctor.
 namespace std {
-template <class _T1, class _T2> class pair {
+template <class _T1, class _T2> struct pair { private:
 public:
     _T1 first;
     _T2 second;
@@ -30,7 +30,7 @@ typedef CKeyPairCompareLess<unsigned __int64, bool> CUniqueIDOpenLess;
 
 namespace std {
 class __false_type { public: __false_type() { } };
-class random_access_iterator_tag { public: random_access_iterator_tag() { } };
+struct random_access_iterator_tag { private: public: random_access_iterator_tag() { } };
 
 template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
 _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result,

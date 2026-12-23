@@ -1,0 +1,8 @@
+??$?MKK@std@@YA_NABV?$pair@KK@0@0@Z
+??$__copy_backward@PAV?$pair@KK@std@@PAV12@H@std@@YAPAV?$pair@KK@0@PAV10@00ABVrandom_access_iterator_tag@0@PAH@Z
+??$__copy_backward_ptrs@PAV?$pair@KK@std@@PAV12@@std@@YAPAV?$pair@KK@0@PAV10@00ABV__false_type@0@@Z
+??$copy_backward@PAV?$pair@KK@std@@PAV12@@std@@YAPAV?$pair@KK@0@PAV10@00@Z
+??0?$pair@KK@std@@QAE@ABV01@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??R?$less@V?$pair@KK@std@@@std@@QBE_NABV?$pair@KK@1@0@Z

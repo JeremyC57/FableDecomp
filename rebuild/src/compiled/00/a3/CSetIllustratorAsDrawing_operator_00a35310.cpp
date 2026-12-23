@@ -1,18 +1,20 @@
+// Leaf: ??RCSetIllustratorAsDrawing@@QAIXPAUCDrawBase@@@Z
+// Calls std::sort on the pair<unsigned long, C3DHelperPoint> records [data, data + count), then clears the flag at +0xC (twin of 0x00A35330).
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DHelperPoint.h"
+#include "engine/CVectorMap.h"
 struct CDrawBase;
 
-struct Elem { char pad[20]; };
-
-struct Base {
-    Elem elems[1];
-};
-
-// callee 0x00a35150: __fastcall(ecx=base, edx=elem, stack byte)
-extern "C" void __fastcall callee(Base* base, Elem* elem, unsigned char b);
+typedef std::pair<unsigned long, C3DHelperPoint> TElem;            // 0x14 bytes
+typedef CKeyPairCompareLess<unsigned long, C3DHelperPoint> TLess;   // empty, passed by value
 
 struct CSetIllustratorAsDrawing {
-    unsigned char flag;   // +0
-    char pad[3];
-    Base* base;           // +4
+    TLess compare;        // +0
+    TElem* base;          // +4
     int index;            // +8
     unsigned char done;   // +0xc
 
@@ -21,9 +23,6 @@ struct CSetIllustratorAsDrawing {
 
 void __fastcall CSetIllustratorAsDrawing::operator()(CDrawBase* db)
 {
-    Base* b = this->base;
-    unsigned char f = this->flag;
-    Elem* elem = &b->elems[this->index];
-    callee(b, elem, f);
-    this->done = 0;
+    std::sort(base, base + index, compare);   // 0x00A35150
+    done = 0;
 }

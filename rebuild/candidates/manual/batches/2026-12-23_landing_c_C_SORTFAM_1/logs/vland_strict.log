@@ -1,0 +1,77 @@
+addr       parity           behav  name
+009e7060   RELOCATION_MATCH PASS   __pop_heap
+00a35150   RELOCATION_MATCH PASS   sort
+00a586d0   MATCH            PASS   __push_heap
+00a6b1e0   MATCH            PASS   __push_heap
+00a6b4f0   RELOCATION_MATCH PASS   __adjust_heap
+00a6b990   RELOCATION_MATCH PASS   sort_heap
+00a6fa20   RELOCATION_MATCH PASS   __adjust_heap
+00a73770   RELOCATION_MATCH PASS   Sort
+00a7d610   MATCH            PASS   __unguarded_linear_insert
+00a81bc0   RELOCATION_MATCH PASS   pair<long, CCountedPointer<CNavConnectorNode>>, CKeyPairCompareLess<long, CCountedPointer<CNavConnectorNode>>>
+00a82820   RELOCATION_MATCH PASS   __insertion_sort
+
+WINS: 11
+  009e7060 RELOCATION_MATCH std::??$__pop_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@H@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@PAH@Z
+  00a35150 RELOCATION_MATCH std::??$sort@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+  00a586d0 MATCH std::??$__push_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z
+  00a6b1e0 MATCH std::??$__push_heap@PAU?$pair@KK@std@@HU12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@HHU10@U?$less@U?$pair@KK@std@@@0@@Z
+  00a6b4f0 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@KK@std@@HU12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@HHU10@U?$less@U?$pair@KK@std@@@0@@Z
+  00a6b990 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@KK@std@@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@0U?$less@U?$pair@KK@std@@@0@@Z
+  00a6fa20 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@HU12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@HHU10@V?$CCompareString@VC3DHelperPoint@@@@@Z
+  00a73770 RELOCATION_MATCH CVectorMap<CCharString,C3DHelperPoint,CCompareString<C3DHelperPoint> >::?Sort@?$CVectorMap@VCCharString@@VC3DHelperPoint@@V?$CCompareString@VC3DHelperPoint@@@@@@QAEXXZ
+  00a7d610 MATCH std::??$__unguarded_linear_insert@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@U10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
+  00a81bc0 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@std@@YIPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@Z
+  00a82820 RELOCATION_MATCH std::??$__insertion_sort@PAU?$pair@_K_N@std@@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@0V?$CKeyPairCompareLess@_K_N@@@Z
+addr       parity           behav  name
+00a31410   MATCH            PASS   __push_heap
+00a35310   RELOCATION_MATCH PASS   operator()
+00a5aba0   RELOCATION_MATCH PASS   sort
+00a6b420   MATCH            PASS   __unguarded_partition
+00a6b820   RELOCATION_MATCH PASS   __linear_insert
+00a6bbb0   RELOCATION_MATCH PASS   __partial_sort
+00a717a0   RELOCATION_MATCH PASS   __insertion_sort
+00a73790   RELOCATION_MATCH PASS   Sort
+00a7efe0   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux
+00a81c50   RELOCATION_MATCH PASS   __linear_insert
+00a82870   RELOCATION_MATCH PASS   __insertion_sort
+
+WINS: 11
+  00a31410 MATCH std::??$__push_heap@PAU?$pair@KVC3DDummyObject@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@HHU10@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z
+  00a35310 RELOCATION_MATCH CSetIllustratorAsDrawing::??RCSetIllustratorAsDrawing@@QAIXPAUCDrawBase@@@Z
+  00a5aba0 RELOCATION_MATCH std::??$sort@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z
+  00a6b420 MATCH std::??$__unguarded_partition@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIPAU?$pair@KK@0@PAU10@0U10@U?$less@U?$pair@KK@std@@@0@@Z
+  00a6b820 RELOCATION_MATCH std::??$__linear_insert@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@0U10@U?$less@U?$pair@KK@std@@@0@@Z
+  00a6bbb0 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@000U?$less@U?$pair@KK@std@@@0@@Z
+  00a717a0 RELOCATION_MATCH std::??$__insertion_sort@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@0V?$CCompareString@VC3DHelperPoint@@@@@Z
+  00a73790 RELOCATION_MATCH CVectorMap<CCharString,C3DDummyObject,CCompareString<C3DDummyObject> >::?Sort@?$CVectorMap@VCCharString@@VC3DDummyObject@@V?$CCompareString@VC3DDummyObject@@@@@@QAEXXZ
+  00a7efe0 RELOCATION_MATCH std::??$__unguarded_insertion_sort_aux@PAU?$pair@_K_N@std@@U12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@00V?$CKeyPairCompareLess@_K_N@@@Z
+  00a81c50 RELOCATION_MATCH std::??$__linear_insert@PAU?$pair@_K_N@std@@U12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@0U10@V?$CKeyPairCompareLess@_K_N@@@Z
+  00a82870 RELOCATION_MATCH std::??$__insertion_sort@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
+addr       parity           behav  name
+00a34150   MATCH            PASS   __insertion_sort
+00a35330   WARN STANDIN_LEAF ?SortRecordsAndClearDirty@CSortedRecords@@QAEXXZ (catalog _unattributed::SortRecordsAndClearDirty; names another function)
+00a35330   RELOCATION_MATCH PASS   SortRecordsAndClearDirty
+00a6b1a0   MATCH            PASS   __unguarded_linear_insert
+00a6b480   MATCH            PASS   __unguarded_insertion_sort_aux
+00a6b950   RELOCATION_MATCH PASS   __insertion_sort
+00a6e7c0   RELOCATION_MATCH PASS   __copy_backward
+00a735a0   RELOCATION_MATCH PASS   sort
+00a7d570   MATCH            PASS   __unguarded_linear_insert
+00a7f060   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux
+00a81cc0   WARN RELOC_NAME: ??$__copy_backward@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@PAU12@H@std@@YIPAU?$pair@_KPAVCANavQuadTreeNode@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z -> 00a7d8a0 labelled '_Move_backward<std::pair<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo>*,std::pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::_Move_backward<std::pair<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo>*,std::pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo>*>'
+00a81cc0   RELOCATION_MATCH PASS   __linear_insert
+00a841f0   RELOCATION_MATCH PASS   sort
+
+WINS: 11
+  00a34150 MATCH std::??$__insertion_sort@PAU?$pair@KVC3DDummyObject@@@std@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@0V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z
+  00a35330 RELOCATION_MATCH _unattributed::?SortRecordsAndClearDirty@CSortedRecords@@QAEXXZ
+  00a6b1a0 MATCH std::??$__unguarded_linear_insert@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@U10@U?$less@U?$pair@KK@std@@@0@@Z
+  00a6b480 MATCH std::??$__unguarded_insertion_sort_aux@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@00U?$less@U?$pair@KK@std@@@0@@Z
+  00a6b950 RELOCATION_MATCH std::??$__insertion_sort@PAU?$pair@KK@std@@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@0U?$less@U?$pair@KK@std@@@0@@Z
+  00a6e7c0 RELOCATION_MATCH std::??$__copy_backward@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00a735a0 RELOCATION_MATCH std::??$sort@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@0V?$CCompareString@VC3DHelperPoint@@@@@Z
+  00a7d570 MATCH std::??$__unguarded_linear_insert@PAU?$pair@_K_N@std@@U12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@U10@V?$CKeyPairCompareLess@_K_N@@@Z
+  00a7f060 RELOCATION_MATCH std::??$__unguarded_insertion_sort_aux@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@00V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
+  00a81cc0 RELOCATION_MATCH std::??$__linear_insert@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@0U10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
+  00a841f0 RELOCATION_MATCH std::??$sort@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z

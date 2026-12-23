@@ -1,0 +1,10 @@
+# leaf ??$__linear_insert@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@0U10@U?$less@U?$pair@KK@std@@@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$pair@KK@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$?MKK@std@@YA_NABU?$pair@KK@0@0@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??$__copy_backward@PAU?$pair@KK@std@@PAU12@H@std@@YAPAU?$pair@KK@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??R?$less@U?$pair@KK@std@@@std@@QBE_NABU?$pair@KK@1@0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??$copy_backward@PAU?$pair@KK@std@@PAU12@@std@@YAPAU?$pair@KK@0@PAU10@00@Z
+EQ	EQ	00a6b1a0	a,b,c	pickany	56	56	y	y	??$__unguarded_linear_insert@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@U10@U?$less@U?$pair@KK@std@@@0@@Z
