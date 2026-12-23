@@ -3682,3 +3682,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00cd378d,00cdd0d0,00d35020,00f0d600,0092e950,00450bff,00450be3	naming	claimed	plans K3_7 (SR30) and O2_12 (SR28): rows with copies or callers of their homes
 2026-12-23	B	005bf91a,005bf969,005c18c6,005c08e6	naming	claimed	B_SHARED_1: copies of ??_GCItem@NInventory
 2026-12-23	B	rebuild/include/engine/CGraphicFrame.h	naming	released	free for C_COMP_1; B_OWN_4 comes later, on top
+2026-12-23	B	rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h	naming	claimed	plan K3_HOT: new header
