@@ -17073,9 +17073,9 @@ address	symbol	status	leaf_given
 009943b0	?NeedsBufferedRead@CFileDataInputStream@@EAE_NJ@Z	MATCH	?NeedsBufferedRead@CFileDataInputStream@@EAE_NJ@Z
 009943d0	?InternalReadUnbuffered@CFileDataInputStream@@EAEXPAEJ@Z	MATCH	?InternalReadUnbuffered@CFileDataInputStream@@EAEXPAEJ@Z
 00994470	?CFileDataOutputStream_Close@@YIXXZ	MATCH	Close
-009944a0	??0CBufferedFileDataOutputStream@@QAE@PAVCAFile@@J@Z	RELOCATION_MATCH	??0CBufferedFileDataOutputStream@
+009944a0	??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z	RELOCATION_MATCH	??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z
 00994500	?SetPosition@CBufferedFileDataOutputStream@@UAEXK@Z	MATCH	?SetPosition@CBufferedFileDataOutputStream@@UAEXK@Z
-00994510	?CBufferedFileDataOutputStream_GetPosition@@YIHPBE@Z	MATCH	GetPosition
+00994510	?GetPosition@CBufferedFileDataOutputStream@@UBEKXZ	MATCH	?GetPosition@CBufferedFileDataOutputStream@@UBEKXZ
 00994520	?Flush@CBufferedFileDataOutputStream@@QAEXXZ	MATCH	Flush
 00994590	?NeedsBufferedRead@CCompressedMemoryDataInputStream@@EAE_NJ@Z	MATCH	?NeedsBufferedRead@CCompressedMemoryDataInputStream@@EAE_NJ@Z
 009945b0	?CMemoryDataOutputStream_GetPosition@@YIHPBE@Z	MATCH	GetPosition
@@ -17083,11 +17083,11 @@ address	symbol	status	leaf_given
 00994700	??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z	RELOCATION_MATCH	??0CFileDataInputStream
 00994780	??1CFileDataInputStream@@UAE@XZ	RELOCATION_MATCH	??1CFileDataInputStream@
 00994810	?Close@CBufferedFileDataOutputStream@@UAEXXZ	RELOCATION_MATCH	Close
-00994870	?Write@CBufferedFileDataOutputStream_Methods@@QAEXPBXJ@Z	RELOCATION_MATCH	Write
+00994870	?Write@CBufferedFileDataOutputStream@@UAEXPBXJ@Z	RELOCATION_MATCH	?Write@CBufferedFileDataOutputStream@@UAEXPBXJ@Z
 009949f0	?InternalReadNextSourceChunk@CCompressedMemoryDataInputStream@@EAEXAAPBEAAJ@Z	RELOCATION_MATCH	?InternalReadNextSourceChunk@CCompressedMemoryDataInputStream@@EAEXAAPBEAAJ@Z
-00994a40	?InternalReadUnbuffered@CCompressedMemoryDataInputStream_Retail@@QAEXPAEJ@Z	RELOCATION_MATCH	InternalReadUnbuffered
+00994a40	?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z	RELOCATION_MATCH	?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z
 00994c80	?ReadNullTerminatedString@CDataInputStreamReader@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	ReadNullTerminatedString
-00994d20	?ReadNullTerminatedWString@CDataInputStreamReader@@QAE?AVCWideString@@XZ	RELOCATION_MATCH	ReadNullTerminatedWString
+00994d20	?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ	RELOCATION_MATCH	?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ
 00994dc0	?ReadUntilCharacter@CDataInputStream@@QAE?AVCCharString@@DAA_N@Z	RELOCATION_MATCH	ReadUntilCharacter
 00994e90	?ReadUntilWhiteSpace@CDataInputStream@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	ReadUntilWhiteSpace
 00994f60	?ReadWhiteSpace@CDataInputStream@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	ReadWhiteSpace
@@ -17101,7 +17101,7 @@ address	symbol	status	leaf_given
 00995eb0	?Write@CDataOutputStream@@QAEXABUCByteBlock@@@Z	MATCH	Write
 00995ee0	??0CMemoryDataInputStream@@QAE@ABVCMemoryDataOutputStream@@@Z	RELOCATION_MATCH	??0CMemoryDataInputStream@
 00995f50	??0CMemoryDataInputStream@@QAE@ABVCCharString@@@Z	RELOCATION_MATCH	??0CMemoryDataInputStream@
-00995fb0	?ReadCompressed@CDataInputStream_Methods@@QAEXPAXJ@Z	RELOCATION_MATCH	?ReadCompressed@
+00995fb0	?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z	RELOCATION_MATCH	?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z
 00996390	?ReadPresizedString@CDataInputStream@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	?ReadPresizedString@CDataInputStream@@QAE?AVCCharString@@XZ
 009964e0	?ReadWithChunking@CDataInputStreamReader@@QAEXAAVCDataOutputStream@@K@Z	RELOCATION_MATCH	ReadWithChunking
 009967e0	?WriteZlibCompressed@CDataOutputStream@@QAEXPBXJJ@Z	RELOCATION_MATCH	WriteZlibCompressed
@@ -33488,3 +33488,5 @@ address	symbol	status	leaf_given
 004eda32	?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXI@Z
 004f9c07	??$TransferVectorOfSubComponents@VCCardPositionsDef@@@CPersistContext@@QAEXAAV?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@VCCardPositionsDef@@@CPersistContext@@QAEXAAV?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@@Z
 00507650	?LoadWorldFromBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z	RELOCATION_MATCH	?LoadWorldFromBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z
+00405fa0	?GetPosition@CDataInputStream@@UBEKXZ	RELOCATION_MATCH	?GetPosition@CDataInputStream@@UBEKXZ
+009971e0	??_GCBufferedFileDataOutputStream@@UAEPAXI@Z	RELOCATION_MATCH	??_GCBufferedFileDataOutputStream@@UAEPAXI@Z

@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	00405fa0	rtti_identified	->	agree_pdb	1	?GetPosition@CDataInputStream@@UBEKXZ
+MOVE	009944a0	agree_unverified	->	agree_pdb	1	??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z
+MOVE	00994510	rtti_identified	->	agree_pdb	1	?GetPosition@CBufferedFileDataOutputStream@@UBEKXZ
+MOVE	00994520	split_fixable	->	agree_pdb	1	?Flush@CBufferedFileDataOutputStream@@QAEXXZ
+MOVE	00994870	rtti_identified	->	agree_pdb	1	?Write@CBufferedFileDataOutputStream@@UAEXPBXJ@Z
+MOVE	00994a40	rtti_identified	->	agree_pdb	1	?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z
+MOVE	00994d20	rtti_identified	->	agree_pdb	1	?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ
+MOVE	00995fb0	rtti_identified	->	agree_pdb	1	?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

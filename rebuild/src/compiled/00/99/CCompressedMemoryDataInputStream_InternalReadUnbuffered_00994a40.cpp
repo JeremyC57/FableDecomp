@@ -9,31 +9,23 @@
 // NF176 (2026-11-20, q5003): the CCompressorZlib_Calls stand-in is gone: the compressor is the shared engine/CCompressorZlib.h class
 //   (FABLE_RETAIL_CACOMPRESSOR / _CCOMPRESSORZLIB / _STREAM), whose Ego_r.pdb / FableWin.pdb DecompressStream takes the end-of-stream flag
 //   by reference: 0x00A3A840 binds ?DecompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z (was ?DecompressStream@CCompressorZlib_Calls@@QAEKPAXKPA_N@Z).
+// Leaf: ?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z
+// On the shared class since kit NE3_STREAM_UNIT_1 (Ego_r.pdb and FableWin.pdb; slot 10 of table 0x0129A758); was a row-local copy of the layout.
 #define FABLE_RETAIL_CACOMPRESSOR
 #define FABLE_RETAIL_CCOMPRESSORZLIB
 #define FABLE_RETAIL_CCOMPRESSORZLIB_STREAM
 #include "engine/CCompressorZlib.h"
-#define FABLE_RETAIL_CAFILE_ERRORCALLBACK   // NF37: CAFile::m_errorCallback 0x013BC9FC (FableWin/Ego_r ?m_errorCallback@CAFile@@0P6IXXZA)
+#define FABLE_RETAIL_CAFILE_ERRORCALLBACK   // CAFile::m_errorCallback 0x013BC9FC
 #include "engine/CAFile.h"
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CCOMPRESSEDMEMORYDATAINPUTSTREAM
 #include "engine/CCompressedMemoryDataInputStream.h"
 
-
-#define FABLE_ASSERT(cond) do { if (!(cond)) { CAFile::DoErrorCallback(); } } while (0)
-
-struct CCompressedMemoryDataInputStream_Retail {
-    virtual void v00();
-    unsigned char          _state[0x14];                        // +0x04..+0x17 (CDataStream)
-    unsigned char*         Buffer;                              // +0x18
-    long                   BufferSize;                          // +0x1c
-    CCompressorZlib*       Compressor_ptr;                      // +0x20
-    void InternalReadUnbuffered(unsigned char* dest, long size);
-};
-
-FABLE_STATIC_ASSERT(sizeof(CCompressedMemoryDataInputStream_Retail) == sizeof(CCompressedMemoryDataInputStream));
-
-void CCompressedMemoryDataInputStream_Retail::InternalReadUnbuffered(unsigned char* dest, long size)
+void CCompressedMemoryDataInputStream::InternalReadUnbuffered(unsigned char* dest, long size)
 {
     bool endOfStream = false;
-    unsigned long bytesProduced = Compressor_ptr->DecompressStream(dest, size, endOfStream);
-    FABLE_ASSERT(bytesProduced == (unsigned long)size);
+    unsigned long bytesProduced = Compressor->DecompressStream(dest, size, endOfStream);
+    if (bytesProduced != (unsigned long)size)
+        CAFile::DoErrorCallback();
 }

@@ -1,0 +1,4 @@
+# leaf ?InternalReadUnbuffered@CCompressedMemoryDataInputStream_Retail@@QAEXPAEJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetErrorCallback@CAFile@@KIP6IXXZXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?CallErrorCallback@CAFile@@KIXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?DoErrorCallback@CAFile@@SIXXZ

@@ -1,0 +1,7 @@
+??0CBufferedFileDataOutputStream@@QAE@PAVCAFile@@J@Z	009944a0
+?CBufferedFileDataOutputStream_GetPosition@@YIHPBE@Z	00994510
+?FlushBuffer@CBufferedFileDataOutputStream_Methods@@QAEXXZ	00994520
+?InternalReadUnbuffered@CCompressedMemoryDataInputStream_Retail@@QAEXPAEJ@Z	00994a40
+?ReadCompressed@CDataInputStream_Methods@@QAEXPAXJ@Z	00995fb0
+?ReadNullTerminatedWString@CDataInputStreamReader@@QAE?AVCWideString@@XZ	00994d20
+?Write@CBufferedFileDataOutputStream_Methods@@QAEXPBXJ@Z	00994870

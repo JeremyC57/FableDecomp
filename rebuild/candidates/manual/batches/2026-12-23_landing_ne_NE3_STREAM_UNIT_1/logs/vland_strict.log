@@ -1,0 +1,62 @@
+addr       parity           behav  name
+00405fa0   MATCH            PASS   GetPosition
+00993b20   RELOCATION_MATCH PASS   CDataInputStream
+00993e50   MATCH            PASS   WriteUBYTE
+00994a40   RELOCATION_MATCH PASS   InternalReadUnbuffered
+00995df0   RELOCATION_MATCH PASS   ~CCompressedMemoryDataInputStream
+00996af0   RELOCATION_MATCH PASS   CMemoryDataOutputStream
+00996ea0   WARN STANDIN_LEAF ??_GCDataStream@@UAEPAXI@Z (catalog CDataStream::ScalarDeletingDestructor; names another function)
+00996ea0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00997240   WARN STANDIN_LEAF ??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z (catalog CCompressedMemoryDataInputStream::ScalarDeletingDestructor; names another function)
+00997240   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+009971e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  00405fa0 MATCH CDataInputStream::?GetPosition@CDataInputStream@@UBEKXZ
+  00993b20 RELOCATION_MATCH CDataInputStream::??0CDataInputStream@@QAE@XZ
+  00993e50 MATCH CDataOutputStream::?WriteUBYTE@CDataOutputStream@@QAEXE@Z
+  00994a40 RELOCATION_MATCH CCompressedMemoryDataInputStream::?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z
+  00995df0 RELOCATION_MATCH CCompressedMemoryDataInputStream::??1CCompressedMemoryDataInputStream@@UAE@XZ
+  00996af0 RELOCATION_MATCH CMemoryDataOutputStream::??0CMemoryDataOutputStream@@QAE@XZ
+  00996ea0 RELOCATION_MATCH CDataStream::??_GCDataStream@@UAEPAXI@Z
+  00997240 RELOCATION_MATCH CCompressedMemoryDataInputStream::??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z
+  009971e0 RELOCATION_MATCH CBufferedFileDataOutputStream::??_GCBufferedFileDataOutputStream@@UAEPAXI@Z
+addr       parity           behav  name
+00993af0   RELOCATION_MATCH PASS   CDataStream
+00993b50   RELOCATION_MATCH PASS   CDataInputStream
+00994500   MATCH            PASS   SetPosition
+00994d20   RELOCATION_MATCH PASS   ReadNullTerminatedWString
+00995e70   MATCH            PASS   PeekData
+00996b30   RELOCATION_MATCH PASS   ~CMemoryDataOutputStream
+00996ed0   WARN STANDIN_LEAF ??_GCDataInputStream@@UAEPAXI@Z (catalog CDataInputStream::`scalar_deleting_destructor'; names another function)
+00996ed0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009973c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  00993af0 RELOCATION_MATCH CDataStream::??0CDataStream@@IAE@XZ
+  00993b50 RELOCATION_MATCH CDataInputStream::??0CDataInputStream@@QAE@PBEJJ@Z
+  00994500 MATCH CBufferedFileDataOutputStream::?SetPosition@CBufferedFileDataOutputStream@@UAEXK@Z
+  00994d20 RELOCATION_MATCH CDataInputStream::?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ
+  00995e70 MATCH CMemoryDataOutputStream::?PeekData@CMemoryDataOutputStream@@QBEPBXXZ
+  00996b30 RELOCATION_MATCH CMemoryDataOutputStream::??1CMemoryDataOutputStream@@UAE@XZ
+  00996ed0 RELOCATION_MATCH CDataInputStream::??_GCDataInputStream@@UAEPAXI@Z
+  009973c0 RELOCATION_MATCH CMemoryDataOutputStream::??_GCMemoryDataOutputStream@@UAEPAXI@Z
+addr       parity           behav  name
+00993b10   RELOCATION_MATCH PASS   ~CDataStream
+00993e00   RELOCATION_MATCH PASS   CDataOutputStream
+00994510   MATCH            PASS   GetPosition
+00995dc0   RELOCATION_MATCH PASS   CCompressedMemoryDataInputStream
+00995fb0   RELOCATION_MATCH PASS   ReadCompressed
+00996be0   RELOCATION_MATCH PASS   ReadString
+00996f00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009944a0   RELOCATION_MATCH PASS   CBufferedFileDataOutputStream
+
+WINS: 8
+  00993b10 RELOCATION_MATCH CDataStream::??1CDataStream@@UAE@XZ
+  00993e00 RELOCATION_MATCH CDataOutputStream::??0CDataOutputStream@@QAE@XZ
+  00994510 MATCH CBufferedFileDataOutputStream::?GetPosition@CBufferedFileDataOutputStream@@UBEKXZ
+  00995dc0 RELOCATION_MATCH CCompressedMemoryDataInputStream::??0CCompressedMemoryDataInputStream@@QAE@XZ
+  00995fb0 RELOCATION_MATCH CDataInputStream::?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z
+  00996be0 RELOCATION_MATCH CDataInputStream::?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z
+  00996f00 RELOCATION_MATCH CDataOutputStream::??_GCDataOutputStream@@UAEPAXI@Z
+  009944a0 RELOCATION_MATCH CBufferedFileDataOutputStream::??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z

@@ -2998,7 +2998,6 @@ __imp__GlobalFree@4	0143fdf8	0098eb20
 ??_7CDataOutputStream@@6B@	0129a6e0	00993e00
 ?WriteFill@CDataOutputStream_Methods@@QAEXJJ@Z	00994230	009942d0
 ??_7CFileDataOutputStream@@6B@	0129a6f8	00994400
-?FlushBuffer@CBufferedFileDataOutputStream_Methods@@QAEXXZ	00994520	00994870
 ?GetByteLength@CWideString@@QBEJXZ	0099b240	00994960
 ?Method_009964e0@CCallTarget_009964e0@@QAEXPAUCCallWithSelf_Retail@@PAX@Z	009964e0	00996970
 ??_7CFileDataInputStream@@6B@	0129a728	009971a0
@@ -47484,3 +47483,11 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??0CMapInfo@@QAE@XZ	004fde50	004fde50
 ?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z	00507c30	00507c30
 ?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXIABVCMapInfo@@@Z	0051b770	0051be20
+?GetPosition@CDataInputStream@@UBEKXZ	00405fa0	00405fa0
+??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z	009944a0	009944a0
+?GetPosition@CBufferedFileDataOutputStream@@UBEKXZ	00994510	00994510
+?Write@CBufferedFileDataOutputStream@@UAEXPBXJ@Z	00994870	00994870
+?Flush@CBufferedFileDataOutputStream@@QAEXXZ	00994520	00994870
+?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z	00994a40	00994a40
+?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ	00994d20	00994d20
+?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z	00995fb0	00995fb0

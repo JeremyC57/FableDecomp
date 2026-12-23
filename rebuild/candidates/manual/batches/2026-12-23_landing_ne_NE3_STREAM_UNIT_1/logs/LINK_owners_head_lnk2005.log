@@ -1,0 +1,193 @@
+00993b10.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+00993b10.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+00993b10.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00993b10.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+00993b10.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00993b10.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+00993b10.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00993b10.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+00993b10.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+00993b10.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+00993b10.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00993b10.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj
+00993b20.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+00993b20.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+00993b20.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00993b20.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+00993b20.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00993b20.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+00993b20.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00993b20.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+00993b20.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+00993b20.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+00993b20.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00993b20.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj
+00993b50.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+00993b50.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+00993b50.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00993b50.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+00993b50.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00993b50.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+00993b50.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00993b50.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+00993b50.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+00993b50.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+00993b50.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00993b50.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj
+00993e00.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+00993e00.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+00993e00.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00993e00.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+00993e00.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00993e00.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+00993e00.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00993e00.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+00993e00.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+00993e00.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+00993e00.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00993e00.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj
+00993e50.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+00993e50.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+00993e50.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00993e50.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+00993e50.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00993e50.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+00993e50.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00993e50.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+00993e50.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+00993e50.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+00993e50.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00993e50.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj
+009944a0.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00995dc0.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+00995dc0.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+00995dc0.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00995dc0.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+00995dc0.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00995dc0.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+00995dc0.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00995dc0.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+00995dc0.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+00995dc0.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+00995dc0.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00995dc0.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj
+00995df0.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+00995df0.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+00995df0.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00995df0.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+00995df0.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00995df0.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+00995df0.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00995df0.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+00995df0.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+00995df0.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+00995df0.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00995df0.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj
+00995e70.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+00995e70.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+00995e70.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00995e70.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+00995e70.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00995e70.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+00995e70.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00995e70.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+00995e70.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+00995e70.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+00995e70.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00995e70.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj
+00996af0.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+00996af0.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+00996af0.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00996af0.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+00996af0.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00996af0.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+00996af0.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00996af0.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+00996af0.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+00996af0.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+00996af0.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00996af0.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj
+00996b30.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+00996b30.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+00996b30.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00996b30.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+00996b30.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00996b30.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+00996b30.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00996b30.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+00996b30.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+00996b30.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+00996b30.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00996b30.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj
+00996be0.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+00996be0.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+00996be0.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00996be0.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+00996be0.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00996be0.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+00996be0.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00996be0.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+00996be0.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+00996be0.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+00996be0.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00996be0.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj
+00996ea0.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+00996ea0.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+00996ea0.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00996ea0.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+00996ea0.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00996ea0.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+00996ea0.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00996ea0.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+00996ea0.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+00996ea0.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+00996ea0.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00996ea0.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj
+00996ed0.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+00996ed0.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+00996ed0.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00996ed0.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+00996ed0.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00996ed0.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+00996ed0.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00996ed0.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+00996ed0.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+00996ed0.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+00996ed0.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00996ed0.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj
+00996f00.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+00996f00.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+00996f00.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00996f00.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+00996f00.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00996f00.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+00996f00.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00996f00.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+00996f00.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+00996f00.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+00996f00.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00996f00.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj
+00997240.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+00997240.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+00997240.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00997240.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+00997240.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00997240.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+00997240.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+00997240.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+00997240.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+00997240.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+00997240.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+00997240.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj
+009973c0.obj : error LNK2005: "protected: __thiscall CDataStream::CDataStream(void)" (??0CDataStream@@IAE@XZ) already defined in 00993af0.obj
+009973c0.obj : error LNK2005: "public: virtual __thiscall CDataStream::~CDataStream(void)" (??1CDataStream@@UAE@XZ) already defined in 00993af0.obj
+009973c0.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(void)" (??0CDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+009973c0.obj : error LNK2005: "public: __thiscall CDataInputStream::CDataInputStream(unsigned char const *,long,long)" (??0CDataInputStream@@QAE@PBEJJ@Z) already defined in 00993af0.obj
+009973c0.obj : error LNK2005: "public: __thiscall CDataOutputStream::CDataOutputStream(void)" (??0CDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+009973c0.obj : error LNK2005: "public: void __thiscall CDataOutputStream::WriteUBYTE(unsigned char)" (?WriteUBYTE@CDataOutputStream@@QAEXE@Z) already defined in 00993af0.obj
+009973c0.obj : error LNK2005: "public: __thiscall CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream(void)" (??0CCompressedMemoryDataInputStream@@QAE@XZ) already defined in 00993af0.obj
+009973c0.obj : error LNK2005: "public: virtual __thiscall CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream(void)" (??1CCompressedMemoryDataInputStream@@UAE@XZ) already defined in 00993af0.obj
+009973c0.obj : error LNK2005: "public: void const * __thiscall CMemoryDataOutputStream::PeekData(void)const " (?PeekData@CMemoryDataOutputStream@@QBEPBXXZ) already defined in 00993af0.obj
+009973c0.obj : error LNK2005: "public: virtual __thiscall CMemoryDataOutputStream::~CMemoryDataOutputStream(void)" (??1CMemoryDataOutputStream@@UAE@XZ) already defined in 00993af0.obj
+009973c0.obj : error LNK2005: "public: __thiscall CMemoryDataOutputStream::CMemoryDataOutputStream(void)" (??0CMemoryDataOutputStream@@QAE@XZ) already defined in 00993af0.obj
+009973c0.obj : error LNK2005: "public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)" (?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z) already defined in 00993af0.obj

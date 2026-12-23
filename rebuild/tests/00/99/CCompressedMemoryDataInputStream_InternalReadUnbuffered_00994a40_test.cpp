@@ -1,23 +1,24 @@
+// Behaviour test for CCompressedMemoryDataInputStream::InternalReadUnbuffered (0x00994A40); runs the row's own code: the compressor at +0x20 unpacks into the
+// caller's block; a wrong count calls the error callback, when one is installed.
+#define FABLE_RETAIL_CAFILE_SETCALLBACKS   // CAFile::SetErrorCallback, for this test
+#include "../src/compiled/00/99/CCompressedMemoryDataInputStream_InternalReadUnbuffered_00994a40.cpp"      // the row's own code
 #include <cstdio>
-#include <stddef.h>
-static int g_asserts = 0; static void __cdecl AssertHook() { ++g_asserts; }
-void (__cdecl* g_pfnAssertionFailed)() = AssertHook;
-#define FABLE_ASSERT(cond) do { if (!(cond)) { if (g_pfnAssertionFailed != 0) g_pfnAssertionFailed(); } } while (0)
-static unsigned long g_produce = 0; static void* g_dest = 0; static unsigned long g_destSize = 0;
-struct CCompressorZlib_Calls { unsigned long DecompressStream(void* dest, unsigned long destSize, bool* endOfStream) { g_dest = dest; g_destSize = destSize; *endOfStream = false; return g_produce; } };
-struct CCompressedMemoryDataInputStream_Retail {
-    virtual void v00() { }
-    unsigned char _state[0x14]; unsigned char* Buffer; long BufferSize; CCompressorZlib_Calls* Compressor_ptr;
-    void InternalReadUnbuffered(unsigned char* dest, long size) { bool endOfStream = false; unsigned long bytesProduced = Compressor_ptr->DecompressStream(dest, size, &endOfStream); FABLE_ASSERT(bytesProduced == (unsigned long)size); }
-};
+#include <cstring>
+#define CHECK(x) if (!(x)) { std::printf("00994a40 FAIL: %s\n", #x); return 1; }
+CAFile::ErrorCallbackType CAFile::m_errorCallback;
+static long g_errors, g_calls; static unsigned long g_produce, g_size; static void* g_to; static void* g_self; static bool g_end;
+static unsigned char out[16]; static void __fastcall OnError() { ++g_errors; }
+void CCompressedMemoryDataInputStream::SetPosition(unsigned long size) { CCompressedMemoryDataInputStream::InternalReadUnbuffered(out, size); }   // the way in: the method is private
+unsigned long CCompressorZlib::DecompressStream(void* to, unsigned long size, bool& end) { ++g_calls; g_self = this; g_to = to; g_size = size; g_end = end; end = true; return g_produce; }
 int main()
 {
-    CCompressorZlib_Calls z; CCompressedMemoryDataInputStream_Retail s; s.Compressor_ptr = &z; unsigned char out[16];
-    g_produce = 16; s.InternalReadUnbuffered(out, 16);
-    if (g_dest != out || g_destSize != 16 || g_asserts != 0) { std::printf("00994a40_TEST FAIL\n"); return 1; }
-    g_produce = 15; s.InternalReadUnbuffered(out, 16);
-    if (g_asserts != 1) { std::printf("00994a40_TEST FAIL\n"); return 1; }
-    g_pfnAssertionFailed = 0; s.InternalReadUnbuffered(out, 16);
-    if (g_asserts != 1) { std::printf("00994a40_TEST FAIL\n"); return 1; }
-    std::printf("00994a40_TEST PASS\n"); return 0;
+    static long object[9]; static char zlib[4]; object[8] = reinterpret_cast<long>(zlib);
+    CCompressedMemoryDataInputStream* stream = reinterpret_cast<CCompressedMemoryDataInputStream*>(object);
+    CAFile::SetErrorCallback(OnError); g_end = true;
+    g_produce = 16; stream->CCompressedMemoryDataInputStream::SetPosition(16);
+    CHECK(g_calls == 1 && g_self == zlib && g_to == out && g_size == 16 && !g_end && g_errors == 0);
+    g_produce = 15; stream->CCompressedMemoryDataInputStream::SetPosition(16); CHECK(g_errors == 1);
+    CAFile::SetErrorCallback(0); stream->CCompressedMemoryDataInputStream::SetPosition(16); CHECK(g_errors == 1 && g_calls == 3);
+    std::printf("00994a40_TEST PASS\n");
+    return 0;
 }

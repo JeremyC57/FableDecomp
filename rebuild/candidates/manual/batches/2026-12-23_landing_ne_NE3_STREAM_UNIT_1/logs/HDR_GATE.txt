@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/40/CDataInputStream_GetPosition_00405fa0_test.cpp: new local class SFile (no shared header)
+NOTE	rebuild/tests/00/99/CBufferedFileDataOutputStream_Write_00994870_test.cpp: new local class SFile (no shared header)
+NOTE	rebuild/tests/00/99/CDataInputStream_ReadNullTerminatedWString_00994d20_test.cpp: new local class SStream (no shared header)
+NOTE	rebuild/tests/00/99/CDataInputStream_ReadCompressed_00995fb0_test.cpp: new local class SStream (no shared header)
+NOTE	rebuild/tests/00/99/CBufferedFileDataOutputStream_scalardeletingdestructor_009971e0_test.cpp: new local class SFile (no shared header)

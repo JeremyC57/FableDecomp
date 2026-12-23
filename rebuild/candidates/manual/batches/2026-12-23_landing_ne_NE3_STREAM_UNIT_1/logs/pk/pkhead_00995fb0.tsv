@@ -1,0 +1,22 @@
+# leaf ?ReadCompressed@CDataInputStream_Methods@@QAEXPAXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetErrorCallback@CAFile@@KIP6IXXZXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?CallErrorCallback@CAFile@@KIXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStream_Methods@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream_Methods@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadLong@CDataInputStream_Methods@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	?ReadShort@CDataInputStream_Methods@@QAEFXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetZeroSizeArray@?$CArray@E@@AAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$vector@EV?$allocator@E@std@@@std@@QAEAAEXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@E@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@E@std@@QAEXPAEI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAE@std@@YAXPAE0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?DoErrorCallback@CAFile@@SIXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetAsCArray@?$CArray@E@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAEEV?$allocator@E@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAEE@std@@YAXPAE00@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAE@std@@YAXPAE0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@EV?$allocator@E@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@E@@QAE@XZ

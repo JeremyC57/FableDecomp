@@ -19,6 +19,15 @@ class CAFile;
 #pragma pack(push, 1)
 class CBufferedFileDataOutputStream : public CDataOutputStream {
 public:
+#ifdef FABLE_RETAIL_CBUFFEREDFILEDATAOUTPUTSTREAM_CTOR
+    // Opt-in (kit NE3_STREAM_UNIT_1, the lib_data_stream unit): Ego_r.pdb / FableWin.pdb ??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z and
+    // ??1CBufferedFileDataOutputStream@@UAE@XZ. Declarations only.
+    CBufferedFileDataOutputStream(CAFile& file, long bufferSize);         // 0x009944A0
+    virtual ~CBufferedFileDataOutputStream();                             // 0x009947A0
+#endif
+#ifdef FABLE_RETAIL_CBUFFEREDFILEDATAOUTPUTSTREAM_FLUSH
+    void Flush();                                                         // 0x00994520 ?Flush@CBufferedFileDataOutputStream@@QAEXXZ (both PDBs)
+#endif
     virtual void SetPosition(unsigned long);                              // slot 1 0x00994500 ?SetPosition@CBufferedFileDataOutputStream@@UAEXK@Z
     virtual unsigned long GetPosition() const;                            // slot 2 0x00994510 ?GetPosition@CBufferedFileDataOutputStream@@UBEKXZ
     virtual void Close();                                                 // slot 3 0x00994810 ?Close@CBufferedFileDataOutputStream@@UAEXXZ

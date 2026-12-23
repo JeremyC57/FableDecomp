@@ -1,0 +1,15 @@
+addr       parity           behav  name
+009944a0   RELOCATION_MATCH PASS   CBufferedFileDataOutputStream
+
+WINS: 1
+  009944a0 RELOCATION_MATCH CBufferedFileDataOutputStream::??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z
+addr       parity           behav  name
+00994870   RELOCATION_MATCH PASS   Write
+
+WINS: 1
+  00994870 RELOCATION_MATCH CBufferedFileDataOutputStream::?Write@CBufferedFileDataOutputStream@@UAEXPBXJ@Z
+addr       parity           behav  name
+009971e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  009971e0 RELOCATION_MATCH CBufferedFileDataOutputStream::??_GCBufferedFileDataOutputStream@@UAEPAXI@Z

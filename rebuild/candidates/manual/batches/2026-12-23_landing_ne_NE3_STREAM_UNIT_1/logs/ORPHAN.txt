@@ -1,0 +1,12 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14222 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 22 landed candidate objects
+orphan check: preprocessor cache 22 hits, 0 preprocessed, 22 hits repeated in full, 0 differ
+orphan check: symbol cache 22 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CBufferedFileDataOutputStream@@QAE@PAVCAFile@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CBufferedFileDataOutputStream_GetPosition@@YIHPBE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FlushBuffer@CBufferedFileDataOutputStream_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InternalReadUnbuffered@CCompressedMemoryDataInputStream_Retail@@QAEXPAEJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadCompressed@CDataInputStream_Methods@@QAEXPAXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadNullTerminatedWString@CDataInputStreamReader@@QAE?AVCWideString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Write@CBufferedFileDataOutputStream_Methods@@QAEXPBXJ@Z: 0 landed objects define or reference it, 0 not cleared

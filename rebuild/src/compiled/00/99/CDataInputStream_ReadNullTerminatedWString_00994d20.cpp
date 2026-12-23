@@ -1,5 +1,6 @@
 // CDataInputStream::ReadNullTerminatedWString() -- read 16-bit characters one at a time until a zero one, appending each to a wide string, and return it by value
-// Leaf: ReadNullTerminatedWString
+// Leaf: ?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ
+// Identity: Ego_r.pdb and FableWin.pdb; slot 7 of the input stream tables. On the shared class since kit NE3_STREAM_UNIT_1.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00994D20, length 155 bytes (`ret 4`: the hidden result pointer).
 // Callees: CWideString::CWideString() @ 0x0099AED0 (manifest "CCharString::CCharString" is propagated),
 // CDataInputStream::ReadWithSrcChunkOverflow(unsigned char*, long) @ 0x00993CA0 (landed) when the current chunk holds
@@ -10,45 +11,18 @@
 // uninitialised local (an out-of-range read leaves it as it was) passed by value as a whole dword; the string is a named
 // local copied into the hidden result at the end (no NRVO) and then destroyed; the zero test compares the slot in
 // memory (`cmp word ptr [esp+8],0`). wchar_t is `unsigned short` (no /Zc:wchar_t in the retail build).
-#include "fable_compiler.h"
-#define FABLE_CDATAINPUTSTREAM_FRIEND struct CDataInputStreamReader   // reaches the private CDataInputStream::ReadWithSrcChunkOverflow (0x00993CA0)
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CWIDESTRING_ADDCHAR
+#include "fable_string.h"
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
 #include "engine/CDataInputStream.h"
-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
-#pragma intrinsic(memcpy)
 
-class CWideString {
-public:
-    void* PStringData;
-    CWideString();                                  // 0x0099AED0
-    CWideString(const CWideString& other);          // 0x0099B720
-    ~CWideString();                                 // 0x0099B510
-    const CWideString& operator+=(unsigned short c);      // 0x0099B9A0
-};
-
-struct CDataInputStreamReader : CDataInputStream {   // the engine layout plus the retail member functions
-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)(StreamPos + size);
-        if (!IsValidPosition(newPosition))
-            return;
-        if (SourceChunkBytesRemaining >= size) {
-            memcpy(buffer, CurrentSourcePtr, size);
-            CurrentSourcePtr = (unsigned char*)CurrentSourcePtr + size;
-            SourceChunkBytesRemaining -= size;
-            StreamPos += size;
-        }
-        else
-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-    CWideString ReadNullTerminatedWString();
-};
-
-CWideString CDataInputStreamReader::ReadNullTerminatedWString()
+CWideString CDataInputStream::ReadNullTerminatedWString()
 {
     CWideString text;
     for (;;) {
-        unsigned short c;
+        wchar_t c;
         Read(&c, 2);
         if (c == 0)
             break;

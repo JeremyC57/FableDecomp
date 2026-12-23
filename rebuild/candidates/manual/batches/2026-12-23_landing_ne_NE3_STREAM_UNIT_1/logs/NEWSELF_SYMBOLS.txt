@@ -1,0 +1,8 @@
+??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z
+??_GCBufferedFileDataOutputStream@@UAEPAXI@Z
+?GetPosition@CBufferedFileDataOutputStream@@UBEKXZ
+?GetPosition@CDataInputStream@@UBEKXZ
+?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z
+?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z
+?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ
+?Write@CBufferedFileDataOutputStream@@UAEXPBXJ@Z

@@ -18,6 +18,7 @@
 //     proc 4   this row                                            0x00993B50
 //     proc 14  CDataOutputStream::CDataOutputStream()              0x00993E00  ??0CDataOutputStream@@QAE@XZ (33 B)
 //     proc 16  CDataOutputStream::WriteUBYTE(unsigned char)        0x00993E50  ?WriteUBYTE@CDataOutputStream@@QAEXE@Z (15 B)
+//     proc 47  CBufferedFileDataOutputStream::CBufferedFileDataOutputStream(CAFile&, long)   0x009944A0 (90 B: CDataOutputStream() inlined)
 //     proc 87  CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream()   0x00995DC0 (44 B: CDataInputStream() inlined)
 //     proc 88  CCompressedMemoryDataInputStream::~CCompressedMemoryDataInputStream()  0x00995DF0 (52 B)
 //     proc 92  CMemoryDataOutputStream::CMemoryDataOutputStream()  0x00996AF0  (53 B: CDataOutputStream() inlined)
@@ -26,10 +27,10 @@
 //     proc 111 CDataInputStream::ReadString(unsigned long)         0x00996BE0  (219 B: procs 1, 14, 16, 92, 93 and 94 inlined)
 //   (Ego_r Release procs; FableWin Debug procs 1 / 3 / 4 / 6 / 34 / 38 / 99 / 101 / 108 / 110 / 118 / 18: Debug lists ReadString
 //   early, Release after the functions it inlines.) The pick-any deleting destructors the unit emits are the retail
-//   bodies of five more thin rows: ??_GCDataStream@@UAEPAXI@Z 0x00996EA0, ??_GCDataInputStream@@UAEPAXI@Z 0x00996ED0 (both 36 B,
+//   bodies of six more thin rows: ??_GCDataStream@@UAEPAXI@Z 0x00996EA0, ??_GCDataInputStream@@UAEPAXI@Z 0x00996ED0 (both 36 B,
 //   ~CDataStream inlined), ??_GCDataOutputStream@@UAEPAXI@Z 0x00996F00 (46 B, the implicit ~CDataOutputStream inlined),
 //   ??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z 0x00997240 (73 B) and ??_GCMemoryDataOutputStream@@UAEPAXI@Z 0x009973C0 (68 B), each
-//   with the destructor above inlined. CDataInputStream() reaches proc 87 inline only because both live in this TU: retail calls
+//   with the destructor above inlined; and ??_GCBufferedFileDataOutputStream@@UAEPAXI@Z 0x009971E0 (30 B), which calls ~CBufferedFileDataOutputStream 0x009947A0. CDataInputStream() reaches proc 87 inline only because both live in this TU: retail calls
 //   0x00993B20 out of line from 8 other objects. Likewise ReadString inlines procs 14 / 92 / 93 / 94 only because they live in this TU: retail calls
 //   the memory stream's ctor, dtor and PeekData out of line from other objects (36 dtor callers, 44 PeekData callers).
 //   CDataOutputStream's destructor is implicit (engine/CDataOutputStream.h FABLE_RETAIL_CDATAOUTPUTSTREAM_CTOR): Ego_r has no
@@ -54,7 +55,15 @@
 #include "engine/CCompressorZlib.h"
 #include "engine/CCompressedMemoryDataInputStream.h"
 #include "engine/CMemoryDataOutputStream.h"
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CAFILE_NOVTABLE
+#define FABLE_RETAIL_CBUFFEREDFILEDATAOUTPUTSTREAM_VIRTUAL_MODEL
+#define FABLE_RETAIL_CBUFFEREDFILEDATAOUTPUTSTREAM_CTOR
+#include "engine/CBufferedFileDataOutputStream.h"
+#include "engine/CAFile.h"
 void __cdecl operator delete[](void* block);                  // MSVCR71 import thunk 0x00BFEB1C (the lane <new> lacks it)
+void* __cdecl operator new[](unsigned int size);              // MSVCR71 import thunk 0x00BFEB22
 
 CDataStream::CDataStream()                                    // 0x00993AF0
 {
@@ -86,6 +95,19 @@ CDataOutputStream::CDataOutputStream()
 void CDataOutputStream::WriteUBYTE(unsigned char value)
 {
     Write(&value, 1);
+}
+
+// 0x009944A0: CDataOutputStream() inlined, the own vtable 0x0129A710, then the members in declaration order. File and BufferSize are stored
+//   before the allocation; the position of the file (CAFile::GetPosition, virtual slot 7) is asked once.
+CBufferedFileDataOutputStream::CBufferedFileDataOutputStream(CAFile& file, long bufferSize)
+{
+    File = &file;
+    BufferSize = bufferSize;
+    Buffer = new unsigned char[bufferSize];
+    BufferDataSize = 0;
+    DataStartFilePtr = 0;
+    FileSize = file.GetPosition();
+    FilePos = FileSize;
 }
 
 // 0x00995DC0: the two scalars are stored before the vtable store; the scoped pointer's null store sinks below it (a member object).

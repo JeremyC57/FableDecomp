@@ -1,0 +1,13 @@
+00993b10.obj ??_7CBufferedFileDataOutputStream@@6B@ retail 0129a710 slots 5 OK notes 0
+  0 OK 009971e0 ??_ECBufferedFileDataOutputStream@@UAEPAXI@Z ??_G bytes EQ (30)
+00993b10.obj ??_7CCompressedMemoryDataInputStream@@6B@ retail 0129a758 slots 11 OK notes 0
+  0 OK 00997240 ??_ECCompressedMemoryDataInputStream@@UAEPAXI@Z ??_G bytes EQ (73)
+00993b10.obj ??_7CDataInputStream@@6B@ retail 0129a6b0 slots 11 OK notes 0
+  0 OK 00996ed0 ??_ECDataInputStream@@UAEPAXI@Z ??_G bytes EQ (36)
+00993b10.obj ??_7CDataOutputStream@@6B@ retail 0129a6e0 slots 5 OK notes 0
+  0 OK 00996f00 ??_ECDataOutputStream@@UAEPAXI@Z ??_G bytes EQ (46)
+00993b10.obj ??_7CDataStream@@6B@ retail 0129a69c slots 4 OK notes 0
+  0 OK 00996ea0 ??_ECDataStream@@UAEPAXI@Z ??_G bytes EQ (36)
+00993b10.obj ??_7CMemoryDataOutputStream@@6B@ retail 0129a788 slots 5 OK notes 0
+  0 OK 009973c0 ??_ECMemoryDataOutputStream@@UAEPAXI@Z ??_G bytes EQ (68)
+GATE2 OK
