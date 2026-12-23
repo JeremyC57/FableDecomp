@@ -36,7 +36,8 @@ class CAnimSet { public:
     float StartFraction;                              // +0x1c
     float CurrentFraction;                            // +0x20
 };
-CAnimSet* __fastcall GetSingleActionAnimSet(CThing* creature, long action);   // 0x008F4AA0
+class CThingCreatureBase;
+namespace { CAnimSet* __fastcall GetPActionAnimSet(CThingCreatureBase& creature, long action); }   // 0x008F4AA0 (file-local)
 class CAnimationEntry { public: long BankIndex; };
 class CMainGameComponent {
 protected:
@@ -117,7 +118,7 @@ void CCreatureAction_DragonFlyInto::Initialise()
     }
     CCombatActionBase::Initialise();
     RunningTimeSeconds = GetStartRunningTimeSeconds();
-    CAnimSet* set = GetSingleActionAnimSet(((CThing*)PCreature.GetPItem()), PAnimEntry->BankIndex);
+    CAnimSet* set = GetPActionAnimSet(*(CThingCreatureBase*)PCreature.GetPItem(), PAnimEntry->BankIndex);
     float fps = (float)CMainGameComponent::GetConstantFPS();
     if (set) {
         float delay = GetAnimDelayTime() / fps;

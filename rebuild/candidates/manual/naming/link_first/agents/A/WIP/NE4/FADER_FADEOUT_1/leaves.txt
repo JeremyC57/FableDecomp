@@ -1,0 +1,2 @@
+00c25ea0 ?Update@CView_00c11860@@QAEXXZ ?FadeOut@CFader@@QAEXXZ
+00c11860 ?SetReverbParameters@CSoundEventManager@@UAE_NABVCReverbParameters@LHA@@@Z ?SetReverbParameters@CSoundEventManager@@UAE_NABVCReverbParameters@LHA@@@Z

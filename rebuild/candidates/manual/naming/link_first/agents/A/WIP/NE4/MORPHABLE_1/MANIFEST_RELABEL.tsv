@@ -1,0 +1,6 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c17ad0	PKCContainer_00c17b70	~PKCContainer_00c17b70	SetMemberConst_00c17ad0	_global
+00c17af0	PKCContainer_00c17b70	`scalar deleting destructor'	ScalarDeletingDestructor	CVtable_012b2db0
+00c17b10	PKCTRMorphable	~PKCTRMorphable	~CMember_00c17b10	CMember_00c17b10
+00c185b0	PKCTRMorphable	PKCTRMorphable	Initialize	CCombatAbilityStrafeDef::CCombatAbilityStrafeDef
+00c18a20	PKCTRMorphable	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b2dec

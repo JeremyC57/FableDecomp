@@ -1,0 +1,5 @@
+# leaf ??$remove_copy@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@V1@@std@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??$?8$$CBVCMeleeCombatAbilityDef@@@@YI_NABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEAAV0@ABV0@@Z

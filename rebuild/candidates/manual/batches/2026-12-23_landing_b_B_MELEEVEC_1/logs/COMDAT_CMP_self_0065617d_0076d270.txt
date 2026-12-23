@@ -1,0 +1,7 @@
+selection	2	2	same
+size	26	73	DIFF
+value	0	0	same
+bytes	00ad216fbcab756fede35d9e10505c673fd387f9	ef50419fba4591459e15bd979a9031ed8c5cf010	DIFF
+relocs	1	5	DIFF
+  reloc	+12	type 20	?insert@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@U32@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z
+DIFFERENT

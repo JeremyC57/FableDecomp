@@ -14,7 +14,9 @@
 //        (user copy ctor) and the value is the `enemy` parameter slot itself; the removal temporary's inline ctor takes
 //        the pointer by reference (read from the slot after the base ctor).
 // Layout: Ego_r.pdb CTCEnemy matches retail up to EnemyThings +0x10 (STLport list: the sentinel pointer).
-class CThing;
+#define FABLE_RETAIL_CTHING
+#include "engine/CThing.h"
+#include "engine/CVectorMap.h"
 class CBaseObject;
 class CTCBase;
 
@@ -30,29 +32,19 @@ template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { p
     CIntelligentPointer(T* const& item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
 };
 
-struct SThingListNode;
-struct CThingListIterator {
-    SThingListNode* m_pNode;
-    CThingListIterator() { }
-    CThingListIterator(SThingListNode* node) : m_pNode(node) { }
-    CThingListIterator(const CThingListIterator& other) : m_pNode(other.m_pNode) { }
-};
-struct SThingListNode {
-    SThingListNode* _M_next;
-    SThingListNode* _M_prev;
-};
-CThingListIterator __fastcall FindThingInList(CThingListIterator first, CThingListIterator last, CThing* const& value);   // 0x0076D6F0
+namespace std {
+template <class _InputIter, class _Tp> _InputIter __fastcall find(_InputIter first, _InputIter last, const _Tp& value);   // 0x0076D6F0
+}
+typedef std::_List_iterator<CIntelligentPointer<const CThing>, std::_Nonconst_traits<CIntelligentPointer<const CThing> > > CThingListIterator;
+typedef std::_List_node<CIntelligentPointer<const CThing> > SThingListNode;
 
 template<class T> struct CRetailList {              // STLport list: the sentinel node pointer
     SThingListNode* _M_node;
-    CThingListIterator begin() const { return CThingListIterator(_M_node->_M_next); }
+    CThingListIterator begin() const { return CThingListIterator((SThingListNode*)_M_node->_M_next); }
     CThingListIterator end() const { return CThingListIterator(_M_node); }
     void remove(const T& value);                    // 0x0076D7B0
 };
 
-#define FABLE_RETAIL_CTHING
-#include "engine/CThing.h"
-#include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
 class CTCCreatureOpinionOfHero {                    // interface 0x4F
@@ -82,7 +74,7 @@ void CTCEnemy::RemoveEnemyThing(const CThing* enemy)
             if (hasOpinion) {
                 CTCCreatureOpinionOfHero* opinion = (CTCCreatureOpinionOfHero*)((CTCCreatureOpinionOfHero*)&ParentThing->GetTC(TCI_CREATURE_OPINION_OF_HERO));
                 if (opinion->IsHeroOpinionEnemy()) {
-                    if (FindThingInList(EnemyThings.begin(), EnemyThings.end(), const_cast<CThing* const&>(enemy)).m_pNode != EnemyThings._M_node)
+                    if (std::find(EnemyThings.begin(), EnemyThings.end(), enemy)._M_node != EnemyThings._M_node)
                         opinion->SetHeroOpinionEnemy(false);
                 }
             }

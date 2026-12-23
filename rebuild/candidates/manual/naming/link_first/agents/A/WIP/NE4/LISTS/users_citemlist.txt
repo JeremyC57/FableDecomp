@@ -1,0 +1,49 @@
+== 012b1b78
+    word 00c09b70 ??1CItemList@@QAE@XZ
+    word 00c0a610 ??0CItemList@@QAE@J@Z
+    word 00c0a6d0 ??0CCombatAbilityStrafeDef_00c0a6d0@@QAE@XZ
+    word 00c10320 (no leaf line) CNavButton_CNavButton00c10320dtor_00c10320.cpp
+    word 00c10400 ?RunAllItems@CItemDispatcher@@QAEXXZ
+    word 00c104f0 ?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z
+== 012b1c40
+    word 005bc2d7 ??1?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshI
+    word 00c09f30 (no leaf line) CVtable012b1c40_CVtable012b1c40_00c09f30.cpp
+    word 00c0a5c0 (no leaf line) CVtable012b1c40_CVtable012b1c40_00c0a5c0.cpp
+    word 00c0a6d0 ??0CCombatAbilityStrafeDef_00c0a6d0@@QAE@XZ
+    word 00c10320 (no leaf line) CNavButton_CNavButton00c10320dtor_00c10320.cpp
+    word 00c104f0 ?Handle@CMemberHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z
+== 012b1d98
+    word 00c0a4b0 ?ScalarDeletingDestructor_00c0a4b0@T@@QAEPAXI@Z
+== 012b1d50
+    word 00c0a470 ?VecDel@T@@QAEPAXI@Z
+== 012b1bc0
+    word 00c09de0 ??0?$PKCTRList@UCListItem@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+== 00c0a610 ??0CItemList@@QAE@J@Z
+== 00c09b70 ??1CItemList@@QAE@XZ
+    call 00c09dc0 ?VecDel@T@@QAEPAXI@Z
+    jmp 01211365 (no leaf line) global_Unwind01211365_01211365.cpp
+    jmp 01211392 (no leaf line) global_Unwind01211392_01211392.cpp
+    jmp 012113bc (no leaf line) global_Unwind012113bc_012113bc.cpp
+== 00c09f30 (no leaf line) CVtable012b1c40_CVtable012b1c40_00c09f30.cpp
+    call 00c0a450 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+    jmp 01210dc8 (no leaf line) global_Unwind01210dc8_01210dc8.cpp
+    jmp 0121135d (no leaf line) global_Unwind0121135d_0121135d.cpp
+    jmp 012113dc (no leaf line) global_Unwind012113dc_012113dc.cpp
+== 00c098c0 ??1T@@QAE@XZ
+    call 00c0a4f0 ?ScalarDeletingDestructor_00c0a4f0@T@@QAEPAXI@Z
+    jmp 01210c80 (no leaf line) global_Unwind01210c80_01210c80.cpp
+    jmp 01210d80 (no leaf line) global_Unwind01210d80_01210d80.cpp
+    jmp 01210dd0 (no leaf line) global_Unwind01210dd0_01210dd0.cpp
+    jmp 01211370 (no leaf line) global_Unwind01211370_01211370.cpp
+    jmp 0121138a (no leaf line) global_Unwind0121138a_0121138a.cpp
+    jmp 012113a2 (no leaf line) global_Unwind012113a2_012113a2.cpp
+    jmp 012113b4 (no leaf line) global_Unwind012113b4_012113b4.cpp
+    jmp 012113cc (no leaf line) global_Unwind012113cc_012113cc.cpp
+== 00c09b60 ??1T@@QAE@XZ
+    call 00c0a4b0 ?ScalarDeletingDestructor_00c0a4b0@T@@QAEPAXI@Z
+    jmp 01210ca0 (no leaf line) global_Unwind01210ca0_01210ca0.cpp
+    jmp 01210d60 (no leaf line) global_Unwind01210d60_01210d60.cpp
+    jmp 01210dc0 (no leaf line) global_Unwind01210dc0_01210dc0.cpp
+    jmp 01211378 (no leaf line) global_Unwind01211378_01211378.cpp
+    jmp 012113d4 (no leaf line) global_Unwind012113d4_012113d4.cpp
+    jmp 012113ec (no leaf line) global_Unwind012113ec_012113ec.cpp

@@ -1,0 +1,15 @@
+function	landed_row	copies_with_other_bytes	copies_with_other_names_inside	copies_in_rows_with_other_flags	some_rows_that_have_one
+__tr_align	00c055d0	13	0	1	00c03f50 00c057d0 00c05530 00c04020 00c04260 00c04340 00c04850 00c04b70
+__tr_flush_block	00c057d0	11	1	0	00c03f50 00c055d0 00c05530 00c04020 00c04260 00c04850 00c05040 00c050c0
+??0CPKVoiceParams@@QAE@XZ	00c10a30	0	3	0	00c37840 00c621b0 00c62530
+?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z	00c17640	0	0	3	00c16d90 00c16f00 00c17400
+??1CItemList@@QAE@XZ	00c09b70	0	2	0	00c10400 00c104f0
+??0CReplyMailbox@@QAE@XZ	00c1df50	0	0	2	00c32060 00c1df70
+_deflate_fast	00c013c0	0	0	1	00c00e60
+__tr_init	00c051c0	0	0	1	00c055d0
+?GetChecked@?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAEPAVCUnprovenPKObject_00c099f0@@XZ	00c09920	0	0	1	00c08d40
+?GetData@CString@@QBEPAUCStringData@@XZ	00c0b8c0	1	0	0	00c0c0c0
+??1CVtable_012b1c40@@QAE@XZ	00c09f30	0	1	0	00c104f0
+?GetChecked@CAutoDeletePointer@@QAEPAXXZ	00c17740	0	0	1	00c174a0
+?Remove@PKCTRRedblackMap@@QAEJPBK@Z	00c1b7d0	0	0	1	00c1a370
+??0CHashedItem@@QAE@K@Z	00c1f640	0	1	0	00c20230

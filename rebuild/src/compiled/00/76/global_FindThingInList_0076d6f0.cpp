@@ -1,30 +1,19 @@
-// _global::FindThingInList(CThingListIterator first, CThingListIterator last, CThing* const& value) -- SGI/STLport `find` front end over a list of CIntelligentPointer<const CThing>: forwards to the `__find` loop with an iterator-category tag
-// Leaf: FindThingInList
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076D6F0, length 39 bytes.
-// Callees: the `__find` loop @ 0x0076D5D0 (manifest "_Find<_List_unchecked_iterator<..CIntelligentPointer<CThing const>..>,CThing*>";
-// `__fastcall`: hidden result in ecx, the value reference in edx, first/last/tag on the stack, `ret 0Ch`;
-// it walks node->next comparing CBaseIntelligentPointer::GetPItem(node + 8) with *value).
-// Label: the manifest's "CTCCameraPointScripted::GetLookDirection" is propagated and rejected.
-// Shape: a free template function compiled `__fastcall` (the /Gr algorithm TUs): the iterator result
-// comes back through the hidden pointer in ecx (kept in esi and returned), the value reference rides in
-// edx untouched, and the two iterators are passed by value. This list iterator has a user copy
-// constructor, so each copy is built in its own argument slot (`push ecx ; mov eax,esp ; mov [eax],ecx`);
-// the empty category tag (user constructor, no zero store) is homed in the dead `last` slot
-// (`lea eax,[esp+0Ch]`). Twin of 0x0076D850, whose iterator has no user copy constructor.
-class CThing;
-struct SThingListNode;
+// std::find over std::list<CIntelligentPointer<const CThing> >::iterator, value const CThing* -- STLport 4.6 _algo.h: forwards to __find with the iterator category
+// Leaf: ??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0076D6F0, 39 bytes, __fastcall: hidden result in ecx, the value reference in edx, the iterators on the stack. Callee: std::__find 0x0076D5D0.
+// Caller: CTCEnemy::RemoveEnemyThing 0x0076CC00.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_FIND_IF_INPUT
+#define FABLE_RETAIL_STLP_FIND_INPUT_NOINLINE_FORWARDER
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
 
-struct CThingListIterator {
-    SThingListNode* m_pNode;
-    CThingListIterator() { }
-    CThingListIterator(const CThingListIterator& other) : m_pNode(other.m_pNode) { }
-};
-
-struct CIteratorTag { CIteratorTag() { } };
-
-CThingListIterator __fastcall FindThingInListImpl(CThingListIterator first, CThingListIterator last, CThing* const& value, const CIteratorTag& tag);   // 0x0076D5D0
-
-CThingListIterator __fastcall FindThingInList(CThingListIterator first, CThingListIterator last, CThing* const& value)
-{
-    return FindThingInListImpl(first, last, value, CIteratorTag());
-}
+typedef std::list<CIntelligentPointer<const CThing> >::iterator EnemyIterator;
+template EnemyIterator __fastcall std::find<EnemyIterator, const CThing*>(EnemyIterator, EnemyIterator, const CThing* const&);
