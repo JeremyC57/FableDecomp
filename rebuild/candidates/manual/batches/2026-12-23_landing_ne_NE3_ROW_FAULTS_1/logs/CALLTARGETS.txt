@@ -1,0 +1,2 @@
+stand-in 0047eee4 -> 00a0d980 ?FormatDateTime@@YIXABU_FILETIME@@PAG1J@Z | home self ?FormatDateTime@CXBConfig@@SIXABU_FILETIME@@PAG1H@Z
+CALLTARGETS NE3_ROW_FAULTS_1: 786 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

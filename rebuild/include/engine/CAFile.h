@@ -150,6 +150,12 @@ public:
     static CWideString __fastcall GetCurrentPath();                                                     // 0x00997F80
     static CWideString __fastcall ExpandPath(const CWideString& path,const CWideString& base);          // 0x00998C90
 #endif
+#ifdef FABLE_RETAIL_CAFILE_DISKFILE_OPEN
+    // Opt-in (kit NE3_ROW_FAULTS_1, row 0x0099A6A0 CDiskFileWin32::Open): Ego_r.pdb / FableWin.pdb ?ConvertPathToFullPath@CAFile@@SI_NABVCWideString@@AAV2@@Z
+    // (path in ecx, the full path in edx) and ?ValidatePathnameIsOnWriteableDrive@CAFile@@SIXABVCWideString@@@Z. Declarations only.
+    static bool __fastcall ConvertPathToFullPath(const CWideString& path,CWideString& fullPath);         // 0x00999140
+    static void __fastcall ValidatePathnameIsOnWriteableDrive(const CWideString& path);                  // 0x00999970
+#endif
 #ifdef FABLE_RETAIL_CAFILE_CREATEDIRECTORY
     // NF93 opt-in (q11296, rows 0x009994A0 / 0x00999620): Ego_r.pdb / FableWin.pdb ?CreateDirectoryW@CAFile@@SIXABVCWideString@@@Z (0x009994A0;
     // the source wrote CreateDirectory, <windows.h> made it CreateDirectoryW), ?CreateDirectoryForFile@CAFile@@SIXABVCWideString@@@Z (0x00999620)

@@ -1,0 +1,5 @@
+# leaf ??0CBufferedFileDataOutputStream@@QAE@PAVCAFile@@J@Z  source_a=yes  
+EQ	EQ	00993e00	c	pickany	33	33	n	n	??0CDataOutputStream@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDataOutputStream@@UAE@XZ
+NEQ	NEQ	00996f00	c	pickany	30	46	n	y	??_GCDataOutputStream@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCBufferedFileDataOutputStream@@UAEPAXI@Z

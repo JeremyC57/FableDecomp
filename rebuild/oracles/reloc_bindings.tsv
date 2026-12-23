@@ -5481,7 +5481,6 @@ __imp__VirtualFree@12	0143fd40	00caa3c0
 __imp__DispatchMessageW@4	01440368	009a4f20
 __imp__PeekMessageW@20	01440370	009a4f20
 __imp__TranslateMessage@4	0144036c	009a4f20
-__TI2?AUCBBBFileException@@	01369380	0099a6a0
 __TI1?AVCBBBFileException@@	01369380	009e90c0
 ?ResetFlags@CGameCameraManager@@AAEXXZ	00699130	0069a990
 ?erase@CQuakeVector@@QAEPAUCQuake@@PAU2@0@Z	0069d180	0069a990

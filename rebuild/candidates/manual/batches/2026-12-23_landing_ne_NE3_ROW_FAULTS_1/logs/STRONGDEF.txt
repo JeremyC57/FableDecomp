@@ -1,0 +1,2 @@
+HEAD	004804de (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	009944a0 (pickany) v 0x00993E00 (strong): ??0CDataOutputStream@@QAE@XZ

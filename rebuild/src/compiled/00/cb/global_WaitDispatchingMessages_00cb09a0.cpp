@@ -1,10 +1,10 @@
 // WaitDispatchingMessages(HANDLE hObject, DWORD dwWait, HWND hwnd, UINT uMsg, HANDLE hNotifyEvent) -- DirectShow BaseClasses wxutil.cpp: wait for an object (and an optional notify event) while pumping the window's messages, trimming the wait as time passes; raises the thread priority while peeking and reposts a marker message afterwards
 // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/wxutil.cpp) ?WaitDispatchingMessages@@YGKPAXKPAUHWND__@@I0@Z -- 520 bytes verified against Fable.exe 0x00CB09A0
-// Leaf: ?WaitDispatchingMessages@@
+// Leaf: ?WaitDispatchingMessages@@YGKPAXKPAUHWND__@@I0@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CB09A0, 520 bytes. `DWORD WINAPI` free function (`ret 14h`), strmbase wxutil.cpp (DX9 SDK era,
 //   UNICODE build: PeekMessageW / DispatchMessageW / RegisterWindowMessageW / PostThreadMessageW).
 // Identity: (1) the sole caller is CBaseRenderer::GetState 0x00CA6620 (landed, renbase.cpp: `WaitDispatchingMessages(m_evComplete, dwMSecs)`);
-//   (2) the wide literal L"AXWaitDispatchingMessages" at 0x012BFA68 and the file-static `uMsgId` at 0x0143CCF8 are wxutil.cpp's.
+//   (2) the wide literal L"AMUnblock" at 0x012BFA68 and the file-static `uMsgId` at 0x0143CCF8 are wxutil.cpp's.
 // Imports (IAT): GetTickCount 0x0143FDFC, WaitForMultipleObjects 0x0143FEC8, MsgWaitForMultipleObjects 0x014403B4, PeekMessageW 0x01440370,
 //   DispatchMessageW 0x01440368, GetCurrentThread 0x0143FDCC, GetThreadPriority 0x0143FEFC, SetThreadPriority 0x0143FDD0,
 //   GetQueueStatus 0x014403B0, RegisterWindowMessageW 0x014403C0, GetCurrentThreadId 0x0143FE98, PostThreadMessageW 0x014403AC.
@@ -137,7 +137,7 @@ DWORD WINAPI WaitDispatchingMessages(
         SetThreadPriority(GetCurrentThread(), dwThreadPriority);
         if (HIWORD(GetQueueStatus(QS_POSTMESSAGE)) & QS_POSTMESSAGE) {
             if (uMsgId == 0) {
-                uMsgId = RegisterWindowMessage(TEXT("AXWaitDispatchingMessages"));
+                uMsgId = RegisterWindowMessage(TEXT("AMUnblock"));
             }
             if (uMsgId != 0) {
                 MSG msg;

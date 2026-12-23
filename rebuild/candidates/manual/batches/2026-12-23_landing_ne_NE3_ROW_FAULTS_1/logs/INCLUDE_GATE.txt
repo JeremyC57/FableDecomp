@@ -1,0 +1,4 @@
+includer	009944a0	rebuild/tests/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0_test.cpp	../src/compiled/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0.cpp	rebuild/src/compiled/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0.cpp	carried
+includer	0099a6a0	rebuild/tests/00/99/CDiskFileWin32_Open_0099a6a0_test.cpp	../src/compiled/00/99/CDiskFileWin32_Open_0099a6a0.cpp	rebuild/src/compiled/00/99/CDiskFileWin32_Open_0099a6a0.cpp	carried
+includer	00cb09a0	rebuild/tests/00/cb/global_WaitDispatchingMessages_00cb09a0_test.cpp	../src/compiled/00/cb/global_WaitDispatchingMessages_00cb09a0.cpp	rebuild/src/compiled/00/cb/global_WaitDispatchingMessages_00cb09a0.cpp	carried
+include_gate: 9 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 3 src/compiled include(s) checked in 11 file(s)

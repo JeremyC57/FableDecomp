@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00cb09a0   RELOCATION_MATCH PASS   WaitDispatchingMessages
+
+WINS: 1
+  00cb09a0 RELOCATION_MATCH _global::?WaitDispatchingMessages@@YGKPAXKPAUHWND__@@I0@Z

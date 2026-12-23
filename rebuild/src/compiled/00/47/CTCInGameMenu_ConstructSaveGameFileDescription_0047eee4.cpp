@@ -1,4 +1,4 @@
-// CTCInGameMenu::ConstructSaveGameFileDescription(CWideString& description, long index) -- build the load/save screen text for save slot `index`: when the save (and its "." companion file, if present) verify, "<profile name label>:<profile name>\n<date><separator><time>\n<region label>:<region display name>\n<time spent in game>"; otherwise the TEXT_GUI_MENU_INVALID_SAVE text with the file name substituted
+// CTCInGameMenu::ConstructSaveGameFileDescription(CWideString& description, long index) -- build the load/save screen text for save slot `index`: when the save (and its ".hs" companion file, if present) verify, "<profile name label>: <profile name>\n<date><separator><time>\n<region label>: <region display name>\n<time spent in game>"; otherwise the TEXT_GUI_MENU_INVALID_SAVE text with the file name substituted
 // Leaf: ?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
@@ -131,7 +131,7 @@ using namespace NUISystem;
 
 void CTCInGameMenu::ConstructSaveGameFileDescription(CWideString& description, long index)
 {
-    CWideString companion = CUserProfileManager::Get().GetPathNameFromFileName(FileNames[index], false) + L".";
+    CWideString companion = CUserProfileManager::Get().GetPathNameFromFileName(FileNames[index], false) + L".hs";            // 0x01236A74
     bool hasCompanion = false;
     CManager* manager = 0;
     if (CAFile::PathExists(companion))
@@ -140,7 +140,7 @@ void CTCInGameMenu::ConstructSaveGameFileDescription(CWideString& description, l
                  (!hasCompanion || VerifySignatureCached(companion));
     if (valid) {
         manager = CManager::GetInstance();
-        description = GetTextBank()->GetTextBySymbol("TEXT_GUI_MENU_PROFILE_NAME") + L":";
+        description = GetTextBank()->GetTextBySymbol("TEXT_GUI_MENU_PROFILE_NAME") + L": ";   // 0x01236A50
         description += CUserProfileManager::Get().ProfileName;
         description += L"\n";
         wchar_t timeText[128];
@@ -151,7 +151,7 @@ void CTCInGameMenu::ConstructSaveGameFileDescription(CWideString& description, l
         when += CWideString(timeText);
         description += when;
         description += L"\n";
-        description += GetTextBank()->GetTextBySymbol("TEXT_GUI_MENU_REGION") + L":";
+        description += GetTextBank()->GetTextBySymbol("TEXT_GUI_MENU_REGION") + L": ";
         CWideString region;
         CDataBank* bank = GetTextBank();
         unsigned long entry = bank->FindIndexBySymbolCRC(FileRegionNames[index].GetCRC());

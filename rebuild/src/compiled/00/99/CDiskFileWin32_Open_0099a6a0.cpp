@@ -3,8 +3,8 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0099A6A0, 640 bytes, vtable 0x0122D06C slot 1 (`ret 0Ch`); jump table 0x0099A910.
 // Identity: FableWin.pdb / Ego_r.pdb ?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z; the landed copy
 //   constructor 0x0099ADC0 calls it with (other.Pathname, 1, 2). The class layout is Ego_r.pdb CDiskFileWin32 (0x1c:
-//   AccessType +4, Position +8, Length +0xc, WinFileHandle +0x10, Opened +0x14, Pathname +0x18); the generated
-//   engine/CDiskFileWin32.h flattens Pathname to its data pointer, so the typed local model of the landed 0x0099ADC0 is used.
+//   AccessType +4, Position +8, Length +0xc, WinFileHandle +0x10, Opened +0x14, Pathname +0x18); the class and
+//   its exception come from engine/CDiskFileWin32.h, engine/CAFile.h and engine/CBBBFileException.h.
 // Callees: CWideString() 0x0099AED0, CWideString::operator=(const CWideString&) 0x0099B7D0, CAFile::ConvertPathToFullPath
 //   0x00999140 (?ConvertPathToFullPath@CAFile@@SI_NABVCWideString@@AAV2@@Z), CWideString::GetLength 0x0099B220,
 //   CWideString::ToCharString 0x0099B2C0 (?ToCharString@CWideString@@QBE?AVCCharString@@XZ; the landed file spells it
@@ -14,70 +14,31 @@
 //   CAFile::ValidatePathnameIsOnWriteableDrive 0x00999970 (?ValidatePathnameIsOnWriteableDrive@CAFile@@SIXABVCWideString@@@Z),
 //   CAFile::CreateDirectoryForFile 0x00999620, CWideString::operator const wchar_t* 0x0099AF00, ~CWideString 0x0099B510,
 //   kernel32 CreateFileW [0x0143FE2C], GetFileSize [0x0143FDF0], SetFilePointer [0x0143FDE8] (held in ebp for both calls),
-//   _CxxThrowException 0x00BFEB84 with throw info 0x01369380 (CBBBFileException, 4-byte object: the Read 0x0099A960 model).
+//   _CxxThrowException 0x00BFEB84 with throw info 0x01369380 (class CBBBFileException : CExceptionBase, 4-byte object).
 // Strings: 0x0129A80C "Bad filename ", 0x0129A7E0 "Cannot open file '", 0x0129A7F4 "' (access type ", 0x0129A804 ") - ".
 // Shape: `attributes = 0` is declared before the pathname assignment (its zero register also clears WinFileHandle) and
 //   raised by an `if`, not a ternary (VC7.1 turns `(flags & 2) ? 0x08000000 : 0` into `and/shl`); the switch's
 //   default leaves a null handle that the INVALID_HANDLE_VALUE test folds away; the error text keeps the last-error
 //   string in its own named local (its destructor and the message's are unreachable after the throw: no EH frame),
 //   the by-value message copy of the inline exception constructor lands in the dead pathname slot.
-#include "fable_compiler.h"
-typedef unsigned short wchar16;
-
-extern "C" __declspec(dllimport) void* __stdcall CreateFileW(const wchar16* name, unsigned long access, unsigned long share, void* security, unsigned long disposition, unsigned long attributes, void* templateFile);   // 0x0143FE2C
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CAFILE_NOVTABLE
+#define FABLE_RETAIL_CAFILE_DISKFILE_OPEN
+#define FABLE_RETAIL_CAFILE_CREATEDIRECTORY
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CWAVELOADER_PASS22_EXCEPTIONS
+#include "engine/CDiskFileWin32.h"
+#include "engine/CBBBFileException.h"
+extern "C" __declspec(dllimport) void* __stdcall CreateFileW(const wchar_t* name, unsigned long access, unsigned long share, void* security, unsigned long disposition, unsigned long attributes, void* templateFile);   // 0x0143FE2C
 extern "C" __declspec(dllimport) unsigned long __stdcall GetFileSize(void* file, unsigned long* high);                                   // 0x0143FDF0
 extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(void* file, long distance, long* distanceHigh, unsigned long method);   // 0x0143FDE8
-
-class CCharString { public:
-    char* PStringData;
-    CCharString(const CCharString& other);           // 0x0099EC30
-    ~CCharString();                                  // 0x0099EAE0
-    operator const char*() const;                    // 0x0099E4C0
-};
-class CWideString { public:
-    void* PStringData;
-    CWideString();                                   // 0x0099AED0
-    ~CWideString();                                  // 0x0099B510
-    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
-    long GetLength() const;                          // 0x0099B220
-    CCharString ToCharString() const;                // 0x0099B2C0 ?ToCharString@CWideString@@QBE?AVCCharString@@XZ
-    operator const wchar16*() const;                 // 0x0099AF00
-};
-CCharString __fastcall operator+(const char* left, const CCharString& right);          // 0x0099F690
-CCharString __fastcall operator+(const CCharString& left, const char* right);          // 0x0099F600
-CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
 CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
 CCharString __fastcall GFGetLastWindowsError();                                        // 0x00A5ED60
-
-class CAFile { public:
-    static bool __fastcall ConvertPathToFullPath(const CWideString& path, CWideString& fullPath);   // 0x00999140
-    static void __fastcall ValidatePathnameIsOnWriteableDrive(const CWideString& path);           // 0x00999970
-    static void __fastcall CreateDirectoryForFile(const CWideString& path);                       // 0x00999620
-};
-
-FABLE_FORCEINLINE void ReportFileError(CCharString message)
-{
-    (const char*)message;
-}
-enum EFileExceptionType { FILE_EXCEPTION_BAD_FILENAME = 1, FILE_EXCEPTION_CANNOT_OPEN = 2 };
-struct CExceptionBase { };
-struct CBBBFileException : CExceptionBase {                 // throw info 0x01369380, 4-byte object
-    EFileExceptionType Type;
-    FABLE_FORCEINLINE CBBBFileException(const CCharString& message, EFileExceptionType type) : Type(type) { ReportFileError(message); }
-};
-
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_READ_WRITE = 2, FILE_ACCESS_READ_WRITE_OPEN_ALWAYS = 3, FILE_ACCESS_CREATE = 4 };
-
-class CBaseClassNonCopyable { protected: virtual ~CBaseClassNonCopyable(); };
-class CDiskFileWin32 : public CBaseClassNonCopyable { public:        // vtable 0x0122D06C (PDB layout, 0x1c bytes)
-    long        AccessType;            // +0x04 FileAccessType
-    long        Position;              // +0x08
-    long        Length;                // +0x0c
-    void*       WinFileHandle;         // +0x10
-    bool        Opened;                // +0x14
-    CWideString Pathname;              // +0x18
-    virtual void Open(const CWideString& pathname, FileAccessType accessType, unsigned long flags);   // 0x0099A6A0
-};
+FABLE_FORCEINLINE CBBBFileException::CBBBFileException(CCharString message, EFileExceptionType type) : CExceptionBase(static_cast<const char*>(message)), Type(type) { }
 
 void CDiskFileWin32::Open(const CWideString& pathname, FileAccessType accessType, unsigned long flags)
 {
@@ -90,7 +51,7 @@ void CDiskFileWin32::Open(const CWideString& pathname, FileAccessType accessType
     CAFile::ConvertPathToFullPath(pathname, fullPath);
     if (fullPath.GetLength() <= 0) {
         CCharString message = "Bad filename " + fullPath.ToCharString();
-        throw CBBBFileException(message, FILE_EXCEPTION_BAD_FILENAME);
+        throw CBBBFileException(message, CBBBFileException::BAD_PARAMETERS);
     }
     void* handle;
     switch (accessType) {
@@ -103,7 +64,7 @@ void CDiskFileWin32::Open(const CWideString& pathname, FileAccessType accessType
         handle = CreateFileW(fullPath, 0xC0000000, 1, 0, 3, attributes, 0);
         AccessType = accessType;
         break;
-    case FILE_ACCESS_READ_WRITE_OPEN_ALWAYS:
+    case FILE_ACCESS_READ_WRITE_CREATE:
         CAFile::ValidatePathnameIsOnWriteableDrive(fullPath);
         handle = CreateFileW(fullPath, 0xC0000000, 0, 0, 4, attributes, 0);
         AccessType = FILE_ACCESS_READ_WRITE;
@@ -121,7 +82,7 @@ void CDiskFileWin32::Open(const CWideString& pathname, FileAccessType accessType
     if (handle == (void*)-1) {
         CCharString error = GFGetLastWindowsError();
         CCharString message = "Cannot open file '" + fullPath.ToCharString() + "' (access type " + GFIntToCharString(accessType) + ") - " + error;
-        throw CBBBFileException(message, FILE_EXCEPTION_CANNOT_OPEN);
+        throw CBBBFileException(message, CBBBFileException::FILE_NOT_FOUND);
     }
     Length = GetFileSize(handle, 0);
     SetFilePointer(handle, 0, 0, 0);

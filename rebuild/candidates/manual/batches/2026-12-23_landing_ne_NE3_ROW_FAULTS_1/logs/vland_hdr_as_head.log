@@ -1,0 +1,30 @@
+addr       parity           behav  name
+0047eee4   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CDateAndTime (engine/CDateAndTime.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+0047eee4   RELOCATION_MATCH PASS   ConstructSaveGameFileDescription
+0099a6a0   RELOCATION_MATCH PASS   Open
+
+WINS: 2
+  0047eee4 RELOCATION_MATCH CTCInGameMenu::?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z
+  0099a6a0 RELOCATION_MATCH CDiskFileWin32::?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+addr       parity           behav  name
+004804de   WARN SHARED_HEADER_AVAILABLE CTCFishing (engine/CTCFishing.h)
+004804de   RELOCATION_MATCH PASS   OpenInGameMenuPC
+
+WINS: 1
+  004804de RELOCATION_MATCH CTCInGameMenu::?OpenInGameMenuPC@CTCInGameMenu@@QAEXPAVCComponent@NUISystem@@0@Z
+addr       parity           behav  name
+009944a0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+009944a0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+009944a0   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+009944a0   WARN SHARED_HEADER_AVAILABLE CBufferedFileDataOutputStream (engine/CBufferedFileDataOutputStream.h)
+009944a0   RELOCATION_MATCH PASS   CBufferedFileDataOutputStream
+
+WINS: 1
+  009944a0 RELOCATION_MATCH CBufferedFileDataOutputStream::??0CBufferedFileDataOutputStream@@QAE@PAVCAFile@@J@Z

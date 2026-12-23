@@ -285,7 +285,7 @@ void CTCInGameMenu::OpenInGameMenuPC(CComponent* mousePointer, CComponent* list)
         if (VerifySignatureCached(CUserProfileManager::Get().GetPathNameFromFileName(FileNames[i], false))
             && (!hasSignature || VerifySignatureCached(signaturePath))) {
             if (name != CUserProfileManager::Get().GetEmptySlotName()) {
-                picture.Reset(manager->CreateComponent("PC_RING_PIC_DRAW_FROM_VIEWPORT", false));
+                picture.Reset(manager->CreateComponent("PC_RING_PIC_SAVE_VIEWPORT", false));
                 minimapAction->AddParam(new CActionParamEBOOL(true));
                 minimapAction->AddParam(new CActionParamCCountedPointer<CComponent>(picture));
                 minimapAction->AddParam(new CActionParamSLONG(i));

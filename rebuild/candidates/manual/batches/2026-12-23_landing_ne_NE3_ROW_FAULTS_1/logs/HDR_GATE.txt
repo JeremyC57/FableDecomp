@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0_test.cpp: new local class SFile (no shared header)

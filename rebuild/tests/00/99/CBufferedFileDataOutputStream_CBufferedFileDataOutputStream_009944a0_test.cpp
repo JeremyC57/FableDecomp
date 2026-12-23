@@ -1,29 +1,31 @@
-#include <stdio.h>
-#include <stddef.h>
-#include <string.h>
-static int g_baseCalls; static const char* g_name; static long g_nameLen; static int g_lengthCalls;
-class CCharString { public: void* m_pStringData; CCharString(const char* text, long length) { g_name = text; g_nameLen = length; m_pStringData = (void*)text; } };
-struct CBase { virtual void v00() {} CBase() { ++g_baseCalls; } };
-class CDataOutputStream : public CBase { public: CCharString m_name; virtual void v00() {} CDataOutputStream() : CBase(), m_name("CBufferedFileDataOutputStream", -1) { } };
-class CAFile { public:
-    virtual void v00() {} virtual void v01() {} virtual void v02() {} virtual void v03() {} virtual void v04() {} virtual void v05() {} virtual void v06() {}
-    virtual long GetLength() { ++g_lengthCalls; return 4096; }
+// Behaviour test for CBufferedFileDataOutputStream::CBufferedFileDataOutputStream (0x009944A0); runs the row's own code: the line end is CR LF,
+// the buffer has the asked size and both positions come from slot 7 of the file, asked once.
+#include "../src/compiled/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0.cpp"
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+static int g_bases, g_strings, g_allocations, g_positions, g_others; static const char* g_text; static long g_textLength; static const void* g_string; static unsigned int g_size;
+CBaseClassNonCopyable::CBaseClassNonCopyable() { ++g_bases; }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+CCharString::CCharString(const char* text, long length) { ++g_strings; g_string = this; g_text = text; g_textLength = length; }
+void* __cdecl operator new[](unsigned int size) { ++g_allocations; g_size = size; return std::malloc(size); }
+struct SFile {                                              // a class table of its own: slot 7 answers the position, slot 9 the length
+    virtual long Slot0() { ++g_others; return 1; } virtual long Slot1() { ++g_others; return 1; } virtual long Slot2() { ++g_others; return 1; }
+    virtual long Slot3() { ++g_others; return 1; } virtual long Slot4() { ++g_others; return 1; } virtual long Slot5() { ++g_others; return 1; }
+    virtual long Slot6() { ++g_others; return 1; } virtual long Slot7() { ++g_positions; return 4096; } virtual long Slot8() { ++g_others; return 1; }
+    virtual long Slot9() { ++g_others; return 9999; }
 };
-struct CBufferedFileDataOutputStream : CDataOutputStream {
-    CAFile* File; unsigned char* Buffer; long BufferSize; long BufferDataSize; long DataStartFilePtr; long FileSize; long FilePos;
-    virtual void v00() {}
-    CBufferedFileDataOutputStream(CAFile* file, long bufferSize);
-};
-CBufferedFileDataOutputStream::CBufferedFileDataOutputStream(CAFile* file, long bufferSize) : CDataOutputStream()
-{
-    File = file; BufferSize = bufferSize; Buffer = new unsigned char[bufferSize]; BufferDataSize = 0; DataStartFilePtr = 0; FileSize = file->GetLength(); FilePos = FileSize;
-}
+#define CHECK(x) if (!(x)) { std::printf("009944a0 FAIL: %s\n", #x); return 1; }
 int main()
 {
-    CAFile f; CBufferedFileDataOutputStream s(&f, 256);
-    bool ok = g_baseCalls == 1 && strcmp(g_name, "CBufferedFileDataOutputStream") == 0 && g_nameLen == -1 && s.File == &f && s.Buffer != 0 && s.BufferSize == 256 && s.BufferDataSize == 0 && s.DataStartFilePtr == 0
-        && g_lengthCalls == 1 && s.FileSize == 4096 && s.FilePos == 4096 && sizeof(CBufferedFileDataOutputStream) == 0x24 && offsetof(CBufferedFileDataOutputStream, File) == 8;
-    s.Buffer[255] = 1; delete[] s.Buffer;
-    if (!ok) { printf("009944a0_TEST FAIL\n"); return 1; }
-    printf("009944a0_TEST PASS\n"); return 0;
+    SFile raw; CAFile& file = reinterpret_cast<CAFile&>(raw);
+    CBufferedFileDataOutputStream stream(&file, 256);
+    CHECK(g_bases == 1 && g_strings == 1 && g_string == reinterpret_cast<char*>(&stream) + 4);
+    CHECK(std::strcmp(g_text, "\r\n") == 0 && g_textLength == -1);
+    CHECK(stream.File == &file && g_allocations == 1 && g_size == 256 && stream.Buffer != 0 && stream.BufferSize == 256);
+    CHECK(stream.BufferDataSize == 0 && stream.DataStartFilePtr == 0);
+    CHECK(g_positions == 1 && g_others == 0 && stream.FileSize == 4096 && stream.FilePos == 4096);
+    std::free(stream.Buffer);
+    std::printf("009944a0_TEST PASS\n");
+    return 0;
 }
