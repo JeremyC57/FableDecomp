@@ -3547,3 +3547,18 @@ date	account	item	kind	status	note
 2026-12-23	B	00697c10	naming	claimed	B_CAMERA_ANIMENTRY_1: SetMainThing, slot 27 of the camera manager's table
 2026-12-23	B	rebuild/include/engine/CBankFile.h	naming	claimed	plan K5: add-only opt-in
 2026-12-23	B	009d5630,009cbf60,0098f370	naming	claimed	plan K5 of the original lists
+2026-12-23	A	0x00C202F0	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
+2026-12-23	A	0x01210A12	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
+2026-12-23	A	0x01210B7E	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
+2026-12-23	A	0x01210B86	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
+2026-12-23	A	0x01210B9C	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
+2026-12-23	A	0x01210BAE	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
+2026-12-23	A	0x01210BB6	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
+2026-12-23	A	0x01210BBE	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
+2026-12-23	A	0x01210BD4	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
+2026-12-23	A	0x01210BDC	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
+2026-12-23	A	0x01210BE7	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
+2026-12-23	A	0x01210BF2	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
+2026-12-23	A	0x01210BFD	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
+2026-12-23	A	0x01210C08	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
+2026-12-23	A	0x01210C13	naming	claimed	NE4: CItem lists and dispatcher, funclets and one test (NE3_ITEM_LISTS_1)
