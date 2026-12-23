@@ -3678,3 +3678,7 @@ date	account	item	kind	status	note
 2026-12-23	C	004bb600,00704a80,00896120,0089a6e0,008a37b0,008a5ff0,008adf90,008d4740,00903810,00905330	naming	claimed	C_SCRIPTTABLES: ten engine rows of RS1 (G02, G03) outside C's range, class tables of the script things
 2026-12-23	C	0121a2bf,0121a7ad,0121a87b,0121a898,0121a8c1,0121a935,0121a952,0121a96f,0121a98c,0121a9a9,0121a9c6,0121a9e3,0121aa00,0121aa1d,0121aaae,0121ab22,0121ae9c,0121dfe0,0121e420,0121e460,0121eca0,0121ece0,0121ee30,0121ee50,0121ee70,0121ee90,0121efc0,0121efe0,0121f03a,0121f057,0121f074,0121f530,0121f550,01223dc0,01224030	naming	claimed	C_ATEXIT_1: initializers whose exit functions (0x01228AE7 to 0x0122A690) become thin rows of them; their text does not change
 2026-12-23	C	009eb260	naming	claimed	C_STRINGS_2: self name CConsole::SendMessageToUser (Ego_r.pdb, Ego_d; both callers bind it so)
+2026-12-23	B	00a38fe0,00a39010,009e5c30,009e5c60,004b86b0	naming	claimed	B_SHARED_1 (CVectorMap Sort / Update copies) and plan K_PAIRDTOR (004b86b0)
+2026-12-23	B	00cd378d,00cdd0d0,00d35020,00f0d600,0092e950,00450bff,00450be3	naming	claimed	plans K3_7 (SR30) and O2_12 (SR28): rows with copies or callers of their homes
+2026-12-23	B	005bf91a,005bf969,005c18c6,005c08e6	naming	claimed	B_SHARED_1: copies of ??_GCItem@NInventory
+2026-12-23	B	rebuild/include/engine/CGraphicFrame.h	naming	released	free for C_COMP_1; B_OWN_4 comes later, on top

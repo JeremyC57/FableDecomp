@@ -1,0 +1,72 @@
+row	kind	address	old	new	note
+005c04bf	self	005c04bf	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	evidence FableWin
+005c04bf	source		00/5c/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005c04bf.cpp	<plans>/src4/005c04bf.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c04bf	test		00/5c/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005c04bf_test.cpp	unchanged	PASS
+005c0e41	self	005c0e41	?TransferOut@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	?TransferOut@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	same
+005c0e41	source		00/5c/CPersistContextTransferableVectorNInventoryCItem_TransferOut_005c0e41.cpp	<plans>/src4/005c0e41.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c0e41	test		00/5c/CPersistContextTransferableVectorNInventoryCItem_TransferOut_005c0e41_test.cpp	unchanged	PASS
+005c0e41	call	005c04bf	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	evidence FableWin; is the self
+005c12a1	self	005c12a1	??$GFSerialiseVectorBinaryOut@VCItem@NInventory@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCItem@NInventory@@@std@@@Z	??$GFSerialiseVectorBinaryOut@VCItem@NInventory@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCItem@NInventory@@@std@@@Z	same
+005c12a1	source		00/5c/global_GFSerialiseVectorBinaryOut_005c12a1.cpp	<plans>/src4/005c12a1.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c12a1	test		00/5c/global_GFSerialiseVectorBinaryOut_005c12a1_test.cpp	unchanged	PASS
+005c12a1	call	005c04bf	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	evidence FableWin; is the self
+005c1390	self	005c1390	??_GCItem@NInventory@@QAEPAXI@Z	??_GCItem@NInventory@@QAEPAXI@Z	same
+005c1390	source		00/5c/CLandscapeBackgroundPatch_vectordeletingdestructor_005c1390.cpp	<plans>/src4/005c1390.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c1390	test		00/5c/CLandscapeBackgroundPatch_vectordeletingdestructor_005c1390_test.cpp	unchanged	PASS
+005c1390	call	005c04bf	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	evidence FableWin; is the self
+005c19a3	self	005c19a3	?TransferBinaryIn@?$CPersistTraits@VCItem@NInventory@@@@QAEXAAVCMemoryDataInputStream@@AAVCItem@NInventory@@@Z	?TransferBinaryIn@?$CPersistTraits@VCItem@NInventory@@@@QAEXAAVCMemoryDataInputStream@@AAVCItem@NInventory@@@Z	same
+005c19a3	source		00/5c/CPersistTraitsNInventoryCItem_TransferBinaryIn_005c19a3.cpp	<plans>/src4/005c19a3.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c19a3	test		00/5c/CPersistTraitsNInventoryCItem_TransferBinaryIn_005c19a3_test.cpp	unchanged	PASS
+005c19a3	call	005c04bf	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	evidence FableWin; is the self
+005c20d8	self	005c20d8	?TransferIn@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	?TransferIn@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	same
+005c20d8	source		00/5c/CPersistContextTransferableVectorNInventoryCItem_TransferIn_005c20d8.cpp	<plans>/src4/005c20d8.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c20d8	test		00/5c/CPersistContextTransferableVectorNInventoryCItem_TransferIn_005c20d8_test.cpp	unchanged	PASS
+005c20d8	call	005c04bf	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	evidence FableWin; is the self
+005c2118	self	005c2118	?TransferIn@?$CPersistTraits@VCItem@NInventory@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCItem@NInventory@@@Z	?TransferIn@?$CPersistTraits@VCItem@NInventory@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCItem@NInventory@@@Z	same
+005c2118	source		00/5c/CPersistTraitsNInventoryCItem_TransferIn_005c2118.cpp	<plans>/src4/005c2118.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c2118	test		00/5c/CPersistTraitsNInventoryCItem_TransferIn_005c2118_test.cpp	<plans>/src4t/005c2118_test.cpp	PASS (new text)
+005c2118	call	005c04bf	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	evidence FableWin; is the self
+005c2831	self	005c2831	?_M_fill_insert@CItemVector@@QAEXPAVCItem@NInventory@@IABV23@@Z	?_M_fill_insert@CItemVector@@QAEXPAVCItem@NInventory@@IABV23@@Z	same
+005c2831	source		00/5c/stdvectorNInventoryCItem_Mfillinsert_005c2831.cpp	<plans>/src4/005c2831.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c2831	test		00/5c/stdvectorNInventoryCItem_Mfillinsert_005c2831_test.cpp	unchanged	PASS
+005c2831	call	005c04bf	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	evidence FableWin; is the self
+005c2a5c	self	005c2a5c	?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z	?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z	same
+005c2a5c	source		00/5c/unattributed_ClearEntry_005c2a5c.cpp	<plans>/src4/005c2a5c.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c2a5c	test		00/5c/unattributed_ClearEntry_005c2a5c_test.cpp	unchanged	PASS
+005c2a5c	call	005c04bf	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	evidence FableWin; is the self
+005c2aa9	self	005c2aa9	?resize@?$vector@VCItem@NInventory@@@std@@QAEXI@Z	?resize@?$vector@VCItem@NInventory@@@std@@QAEXI@Z	same
+005c2aa9	source		00/5c/stdvectorNInventoryCItem_resize_005c2aa9.cpp	<plans>/src4/005c2aa9.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c2aa9	test		00/5c/stdvectorNInventoryCItem_resize_005c2aa9_test.cpp	unchanged	PASS
+005c2aa9	call	005c04bf	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	evidence FableWin; is the self
+005c2ad8	self	005c2ad8	??$GFSerialiseVectorBinaryIn@VCItem@NInventory@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCItem@NInventory@@@std@@@Z	??$GFSerialiseVectorBinaryIn@VCItem@NInventory@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCItem@NInventory@@@std@@@Z	same
+005c2ad8	source		00/5c/global_GFSerialiseVectorBinaryIn_005c2ad8.cpp	<plans>/src4/005c2ad8.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c2ad8	test		00/5c/global_GFSerialiseVectorBinaryIn_005c2ad8_test.cpp	unchanged	PASS
+005c2ad8	call	005c04bf	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	evidence FableWin; is the self
+005bf00b	self	005bf00b	?RemoveItem@CItem@NInventory@@QAEXJ@Z	?RemoveItem@CItem@NInventory@@QAEXJ@Z	same
+005bf00b	source		00/5b/NInventoryCItem_RemoveItem_005bf00b.cpp	<plans>/src4/005bf00b.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005bf00b	test		00/5b/NInventoryCItem_RemoveItem_005bf00b_test.cpp	unchanged	PASS
+005c1946	self	005c1946	?Reset@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@@Z	?Reset@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@@Z	same
+005c1946	source		00/5c/CCountedPointer_Reset_005c1946.cpp	<plans>/src4/005c1946.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c1946	test		00/5c/CCountedPointer_Reset_005c1946_test.cpp	unchanged	PASS
+005bedcb	self	005bedcb	?UpdateItemStats@CItem@NInventory@@QAEXABVCThing@@@Z	?UpdateItemStats@CItem@NInventory@@QAEXABVCThing@@@Z	same
+005bedcb	source		00/5b/NInventoryCItem_UpdateItemStats_005bedcb.cpp	<plans>/src4/005bedcb.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005bedcb	test		00/5b/NInventoryCItem_UpdateItemStats_005bedcb_test.cpp	unchanged	PASS
+005c0c24	self	005c0c24	??4CItem@NInventory@@QAEAAV01@ABV01@@Z	??4CItem@NInventory@@QAEAAV01@ABV01@@Z	same
+005c0c24	source		00/5c/NInventoryCItem_operator_005c0c24.cpp	<plans>/src4/005c0c24.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c0c24	test		00/5c/NInventoryCItem_operator_005c0c24_test.cpp	unchanged	PASS
+005c1ecc	self	005c1ecc	?erase@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@PAV34@0@Z	?erase@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@PAV34@0@Z	same
+005c1ecc	source		00/5c/stdvector_erase_005c1ecc.cpp	<plans>/src4/005c1ecc.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005c1ecc	test		00/5c/stdvector_erase_005c1ecc_test.cpp	unchanged	PASS
+005bf00b	stays_open	005bf00b	split_fixable	stays: 005bf24a binds ?RemoveItem@CItem_Methods@@QAEXJ@Z	
+005c04bf	move	005c04bf	split_pdb_multi	agree_pdb	
+005c0c24	stays_open	005c0c24	split_fixable	stays: 005c135e binds ??4CItem_Assignable@@QAEAAU0@ABU0@@Z 005c1121 binds ?Destroy@Pair@@QAEXPAUAllocator@@@Z	
+005c0e41	move	005c0e41	standin	agree_pdb	
+005c12a1	stays_open	005c12a1	split_fixable	stays: 005c2b8b binds ??$GFSerialiseVectorBinaryOut@VCItem@NInventory@@@@YIXAAVCDa	
+005c1946	stays_open	005c1946	split_fixable	stays: 005bec40 binds ?Reset@CCountedPointer_PerItemData@@QAEXPAUCPerItemData@@@Z	
+005c19a3	move	005c19a3	split_fixable	agree_pdb	
+005c1ecc	move	005c1ecc	split_unknown	agree_std	
+005c20d8	move	005c20d8	standin	agree_pdb	
+005c2831	stays_open	005c2831	split_unknown	stays: 005c2a13 binds ?_M_fill_insert@?$vector@VCItem@NInventory@@V?$allocator@VCI	
+005c2a5c	move	005c2a5c	standin	agree_pdb	
+005c2aa9	stays_open	005c2aa9	split_unknown	stays: 005bfcd9 binds ?resize@CItemVector@@QAEXK@Z	
+005c2ad8	stays_open	005c2ad8	split_fixable	stays: 005c2b8b binds ??$GFSerialiseVectorBinaryIn@VCItem@NInventory@@@@YIXAAVCMem	

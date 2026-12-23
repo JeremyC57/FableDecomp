@@ -1,0 +1,36 @@
+row	kind	address	old	new	note
+00820e20	self	00820e20	?Destroy@CMap@NManager00820e20@@QAEXXZ	?Destroy@CMap@NManager00820e20@@QAEXXZ	same
+00820e20	source		00/82/global_CParticleMorphsDestructor_00820e20.cpp	<plans>/src2/00820e20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00820e20	test		00/82/global_CParticleMorphsDestructor_00820e20_test.cpp	unchanged	not run
+00820e20	call	0099eae0	??1CCharString@NManager00820e20@@QAE@XZ	??1CCharString@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00827880	self	00827880	(no line)	??_ECMap@@W3AEPAXI@Z	evidence Ego_d
+00827880	option_s		-	../src/compiled/00/82/CMap_CMap_008224e0.cpp	thin row
+00827880	source		00/82/CMap_vectordeletingdestructor_00827880.cpp	<plans>/src2/00827880.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00827880	test		00/82/CMap_vectordeletingdestructor_00827880_test.cpp	unchanged	not run
+00a0bd80	self	00a0bd80	(no line)	??_GCASoundBank@@UAEPAXI@Z	evidence none
+00a0bd80	source		00/a0/CASoundBank_scalardeletingdestructor_00a0bd80.cpp	<plans>/src2/00a0bd80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a0bd80	test		00/a0/CASoundBank_scalardeletingdestructor_00a0bd80_test.cpp	unchanged	not run
+00a38080	self	00a38080	??_GCClassFactory@@MAEPAXI@Z	??_GCClassFactory@@MAEPAXI@Z	same
+00a38080	source		00/a3/CClassFactory_scalardeletingdestructor_00a38080.cpp	<plans>/src2/00a38080.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a38080	test		00/a3/CClassFactory_scalardeletingdestructor_00a38080_test.cpp	unchanged	not run
+0085b720	self	0085b720	??RCGetMatchingStrikeEndEventName@?A0xaa87b4cc@@QAEXAAU?$pair@VCCharString@@M@std@@@Z	??RCGetMatchingStrikeEndEventName@?A0x60412b7b@@QAEXAAU?$pair@VCCharString@@M@std@@@Z	same
+0085b720	source		00/85/anonymousnamespaceCGetMatchingStrikeEndEventName_operator_0085b720.cpp	<plans>/src2/0085b720.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0085b720	test		00/85/anonymousnamespaceCGetMatchingStrikeEndEventName_operator_0085b720_test.cpp	unchanged	not run
+00856780	self	00856780	?IsValidStrikeEventName@?A0x4a7cbaaa@@YI_NABVCCharString@@AA_N111@Z	?IsValidStrikeEventName@?A0x80ba251d@@YI_NABVCCharString@@AA_N111@Z	same
+00856780	option_s		-	../src/compiled/00/85/anonymousnamespaceCGetMatchingStrikeEndEventName_operator_0085b720.cpp	thin row
+00856780	source		00/85/anonymousnamespace_IsValidStrikeEventName_00856780.cpp	<plans>/src2/00856780.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00856780	test		00/85/anonymousnamespace_IsValidStrikeEventName_00856780_test.cpp	unchanged	not run
+00858e00	self	00858e00	?GetHelperPointNamesFromStrikeEventName@?A0xfcab76fa@@YIXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_N22@Z	?GetHelperPointNamesFromStrikeEventName@?A0x9881a5db@@YIXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_N22@Z	same
+00858e00	option_s		-	../src/compiled/00/85/anonymousnamespaceCGetMatchingStrikeEndEventName_operator_0085b720.cpp	thin row
+00858e00	source		00/85/anonymousnamespace_GetHelperPointNamesFromStrikeEventName_00858e00.cpp	<plans>/src2/00858e00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00858e00	test		00/85/anonymousnamespace_GetHelperPointNamesFromStrikeEventName_00858e00_test.cpp	unchanged	not run
+0085b840	self	0085b840	??$for_each@PAU?$pair@VCCharString@@M@std@@VCGetMatchingStrikeEndEventName@?A0x1a574862@@@std@@YI?AVCGetMatchingStrikeEndEventName@?A0x1a574862@@PAU?$pair@VCCharString@@M@0@0V12@@Z	??$for_each@PAU?$pair@VCCharString@@M@std@@VCGetMatchingStrikeEndEventName@?A0x4fa256dc@@@std@@YI?AVCGetMatchingStrikeEndEventName@?A0x4fa256dc@@PAU?$pair@VCCharString@@M@0@0V12@@Z	same
+0085b840	option_s		-	../src/compiled/00/85/anonymousnamespaceCGetMatchingStrikeEndEventName_operator_0085b720.cpp	thin row
+0085b840	source		00/85/std_foreach_0085b840.cpp	<plans>/src2/0085b840.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0085b840	test		00/85/std_foreach_0085b840_test.cpp	unchanged	not run
+00820e20	stays_open	00820e20	split_unknown	stays: 008278b0 binds ?Dtor@CMap@@QAEXXZ	
+00856780	stays_open	00856780	split_fixable	stays: 00859a70 binds ?ParseStrikeEventName@@YI_NABVCCharString@@AA_N111@Z	
+0085b720	stays_open	0085b720	split_fixable	stays: 00859a70 binds ??RCFindStrikeEventEnd@CCombatActionBase@@QAEXABUCAnimEvent@	
+0085b840	move	0085b840	unmeasured	agree_std	
+0099eae0	stays_open	0099eae0	split_fixable	stays: 006d41f0 binds ??1CCharString@N006d41f0@@QAE@XZ 005dcf70 binds ??1CCharString@NErase005dcf70@@QAE@XZ 00546140 binds ??1CCharString@NUISystem@@QAE@XZ	
+00a0bd80	move	00a0bd80	agree_std	split_* (stays: 00a0bd00 binds ??_ECASoundBank@@UAEPAXI@Z)	

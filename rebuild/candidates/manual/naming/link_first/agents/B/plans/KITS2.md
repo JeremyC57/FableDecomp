@@ -224,9 +224,9 @@ Rows to edit (20):
 - <plans>/src2 [sheet COPY_INSTANCES]: 008001f0 00800c60
 
 Headers: engine/CConsoleCommandBase.h: one add-only opt-in FABLE_RETAIL_CCONSOLECOMMANDPARAMETERS_ADDPARAMETERTYPE, patch in <plans>/src2/O2_8_header.patch.
-Order: READY TO BUILD (2026-12-23). 20 rows, 5 names (009ef900, 009aace0 and 0086d8c0 without an edit), claimed. Header patch first (O2_8_header.patch, add-only; 17 files include engine/CConsoleCommandBase.h). Unit: 00b31700 with its thin rows 00b2aa50 and 00b31c70 (texts unchanged; they lose the private name of 009ebd90 with the owner): build the owner first. The five cutscene scripts share one change: their argument map derives from the shared std::map and its clear() is declared with `extern template`. 0086e3b0, 0086e880, 00800c60 and 008001f0 are explicit instantiations of the shared templates. New name: 009ebd90 = CConsoleCommandParameters::AddParameterType (both PDBs, directly after the four constructors, as in retail). Lines: O2_8_lines.tsv. Tests: all landed tests pass unchanged.
+Order: READY TO BUILD (2026-12-23). 20 rows, 5 names (009ef900, 009aace0 and 0086d8c0 without an edit), claimed. Header patch first (O2_8_header.patch, add-only; 17 files include engine/CConsoleCommandBase.h). Unit: 00b31700 with its thin rows 00b2aa50 and 00b31c70 (texts unchanged; they lose the private name of 009ebd90 with the owner): build the owner first. The five cutscene scripts (00d823a0 00e2a900 00e3e720 00e80d60 00ee2db0) got new texts on 2026-12-23, 13:15 UTC, with the findings of account C (C_FOR_B.tsv): cast map and argument map are the real std::map, so the calls to 00cd3d2e, 00cd344a, 00cd3699 and 00cbfb7d bind the landed names; 00e2a900 is in namespace NScript; 00e80d60 is NScript::CV_FishingCompetitionScript::CFishCompOrganiser::PlayCutscene (both PDBs) on the shared class header. 0086e3b0, 0086e880, 00800c60 and 008001f0 are explicit instantiations of the shared templates. New name: 009ebd90 = CConsoleCommandParameters::AddParameterType (both PDBs, directly after the four constructors, as in retail). Lines: O2_8_lines.tsv. Tests: all landed tests pass unchanged.
 Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
-Risks: uc: 0 STOP. 006755a0 is in the kit only for its copies: it held a used differing copy of 0086e3b0 (255 v 242) under the name that the home takes now. Its new text (two opt-ins and one file-local overload, marked) makes that copy and those of 00673e10 and 00675230 equal; its copy of 0086dc50 (92 bytes, differing) stays byte for byte as at HEAD. lmpre: 0 new models. selpick: 0 STOP. 009ed190 had a differing copy of 009ef900; its new text gives the home body. The kit does not decide whether 009aace0 is the clear() of the map or of its tree (see SHARED.md, order of clear); the name of HEAD is kept.
+Risks: uc: 0 STOP; two unused copies as PK_DEBT, emitters 00d32630 and 00cbfb7d, see PLANS/O2_8.md. 006755a0 is in the kit only for its copies: it held a used differing copy of 0086e3b0 (255 v 242) under the name that the home takes now. Its new text (two opt-ins and one file-local overload, marked) makes that copy and those of 00673e10 and 00675230 equal; its copy of 0086dc50 (92 bytes, differing) stays byte for byte as at HEAD. lmpre: 0 new models. selpick: 0 STOP. 009ed190 had a differing copy of 009ef900; its new text gives the home body. The kit does not decide whether 009aace0 is the clear() of the map or of its tree (see SHARED.md, order of clear); the name of HEAD is kept.
 
 ## O2_7A (order 1): danger status pairs, spline key cameras, string pointer vector, heap sorts
 
@@ -335,12 +335,14 @@ Risks: 007677e0 has a file-local overload of __destroy_aux (marked): the unused 
 ## O2_11A (order 1): bank files and definition map: destructors of trees, maps and sets
 
 Names closed (12): 009ab700 009ab7c0 009ac200 009ac3c0 009b6010 009b6f80 009d3e80 009d4330 009d4710 009d7430 009d7b80 009d7e50
-Rows to edit (18):
+Rows to edit (24):
 
-- <plans>/src2 [sheet TREE_DTORS]: 009a7b70 009aa880 009aad20 009ab700 009ab7c0 009ac200 009ac3c0 009b6010 009b6f80 009d3e80 009d4070 009d4330 009d4710 009d5a90 009d7670 009d7a90 009d7b80 009d7e50
+- <plans>/src2 [sheet TREE_DTORS]: 009d1f90 009d23a0 009d40b0 009d41b0 009d4380 009a7b70 009aa880 009aad20 009ab700 009ab7c0 009ac200 009ac3c0 009b6010 009b6f80 009d3e80 009d4070 009d4330 009d4710 009d5a90 009d6490 009d7670 009d7a90 009d7b80 009d7e50
 
-Headers: none
+Headers: fable_retail_banks.h: one add-only opt-in FABLE_RETAIL_CBANKFILEMANAGER_DTOR; <plans>/src2/O2_11A_header.patch.
+Order: READY TO BUILD (2026-12-23). 24 rows, all claimed; 12 addresses of OPEN.tsv have one name after the kit, none is newly split. All drafts match, all 24 landed tests PASS unchanged. Header patch first. Six containers of the bank file manager, the definition manager and CBankFileAsync; per container _M_erase, clear, ~_Rb_tree and ~map or ~set change together, with their callers 009a7b70, 009d5a90 and 009d6490. The symbol tree map<CCharString, CArray<unsigned long> > changes in one step: 009d1f90 009d23a0 009d3e80 009d4070 009d40b0 009d41b0 009d4330 009d4380 009d4710 (a search at HEAD finds no other landed row with the vector<unsigned long> spelling). Lines: O2_11A_lines.tsv. Lines for rebuild/oracles/descriptive_names.tsv: O2_11A_descriptive.tsv (five ~_Rb_tree; no PDB set has such a name, the order of the two bodies decides).
 Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+Risks: uc: 0 STOP; two used differing copies stay byte for byte as at HEAD, no new differing copy. lmpre: 0 new models. selpick: 0 STOP; its LOOK lines are the 51-byte stand-in CTCCarryable_OnKill in other rows, to which nothing refers. vtpre OK. The clear() names follow the rule in CLEAR_ORDER.md.
 
 ## O2_11B (order 1): file, profiler and shader statistics: destructors of trees, maps and sets
 
@@ -349,7 +351,41 @@ Rows to edit (18):
 
 - <plans>/src2 [sheet TREE_DTORS]: 0098d120 (thin row) 0098d320 (thin row) 0098d910 (thin row) 0098dbe0 (thin row) 00999e50 00999f50 0099a020 0099a0f0 0099a140 0099a1f0 01223d40 0122a4f0 (thin row) 009d8460 009d84a0 009d84e0 009d8570 012240c0 0122a7c0 (thin row)
 
+Headers: engine/CAFile.h: one add-only opt-in FABLE_RETAIL_CAFILE_DEBUGREADONLYDRIVES; new file engine/NProfileTimer_CProfilingInfo.h (Ego_r.pdb and FableWin.pdb). <plans>/src2/O2_11B_header.patch. Both headers are claimed.
+Order: READY TO BUILD (2026-12-23), independent of O2_11A. 18 rows, all claimed; 6 addresses of OPEN.tsv have one name after the kit, none is newly split. All drafts match, all 18 landed tests PASS unchanged. Header patch first. Units: 0098d120, 0098d320, 0098d910 and 0098dbe0 are thin rows of the landed 0098dd10 (its text does not change); 01223d40 with thin row 0122a4f0; 012240c0 with thin row 0122a7c0: owner first. Lines: O2_11B_lines.tsv; descriptive lines: O2_11B_descriptive.tsv (three ~_Rb_tree).
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+Risks: The names CAFile::DebugReadOnlyDrives (013bca04, private static std::set<char>) and NProfileTimer::ProfilingInfo (013ca86c, static map<long, NProfileTimer::CProfilingInfo>) stand in ONE PDB only (Ego_d.pdb): the tracker notes them as such. Their types also follow from FableWin.pdb, which has the initializer and the exit function of both. The ?A0x hash in the names of the four 0098* rows comes from the compiled object: take it from the build. uc: 0 STOP, no differing copy; lmpre: 0 new models; selpick: 0 STOP, 0 LOOK; vtpre OK.
+
+For account C (constructors of the same containers; no caller in the code section for any of them; the type follows from size and position beside the rows above):
+
+- 00999f90 = std::_Rb_tree_base<char, std::allocator<char> >::_Rb_tree_base(const std::allocator<char>&) (node 0x14, ret 4)
+- 00999fe0 = std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::_Rb_tree(const std::less<char>&, const std::allocator<char>&) (ret 8)
+- 0099a0b0 = std::set<char>::set() (no argument)
+- 009d8410 = std::_Rb_tree<long, std::pair<const long, NProfileTimer::CProfilingInfo>, ...>::_Rb_tree(const std::less<long>&, const allocator&) (node 0x28, ret 8)
+- 009d8530 = std::map<long, NProfileTimer::CProfilingInfo>::map() (no argument)
+- Evidence: the only containers of these units are CAFile::DebugReadOnlyDrives and NProfileTimer::ProfilingInfo (Ego_d.pdb); node sizes fit: 0x10 + 1 (0x14 aligned) and 0x10 + 0x18 (key 4, padding 4, value 0x10); _M_erase 00999e50 and 009d8460 of the same types lie directly beside them.
+
+## O2_GAPS (order 1): calls to the wrong function: map destructor, protected base constructor, strike event names
+
+Names closed (4): 00856780 0085b720 0099a2f0 0099eae0
+Rows to edit (8):
+
+- <plans>/src2 [sheet HOT_GAPS]: 00820e20 00827880 (thin row) 00a0bd80 00a38080 0085b720 00856780 (thin row) 00858e00 (thin row) 0085b840 (thin row)
+
+Headers: none (engine/CBaseClassNonCopyable.h and fable_string.h as they are at HEAD).
+Order: READY TO BUILD (2026-12-23). 8 rows, all claimed. No name of OPEN.tsv becomes single by it (other callers of 0099a2f0 and 0099eae0 are in other kits), but seven HOT calls go to the right function. Independent groups: 00820e20; 00827880 (thin row of the landed CMap::CMap 008224e0, whose text does not change); 00a0bd80; 00a38080; unit 0085b720 with thin rows 00856780, 00858e00 and 0085b840: build the owner first, one object holds the four functions in retail order. Wrong today: 00820e20 calls ~CCharString under a private namespace; 00827880 calls the destructor of its own model class; 00a0bd80 and 00a38080 call a public CBaseClassNonCopyable constructor (retail: protected, 0099a2f0); the strike unit calls its neighbours under class or global names. Lines: O2_GAPS_lines.tsv. Tests: seven landed tests PASS unchanged; 00858e00 needs the new text src2t/00858e00_test.cpp: the landed test includes the row source and links it, so it now gets the whole unit and has to define what the other three functions need (four string constants, CMainGameComponent::ConstantFPS, ~vector). All its cases and checks are unchanged (PASS).
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+Risks: The ?A0x hash of the four strike rows comes from the compiled object (all four carry the same one after the kit): take it from the build, not from the lines file. 00859a70, fifth function of that unit, stays in B_STRONG_35 and names 00856780 and 0085b720 in its own way until then. uc: 0 STOP, 1 used differing copy byte for byte as at HEAD; spl: 0 newly split; lmpre: 0 new models; selpick 0 STOP; vtpre OK. 00a38080 keeps its strong constructor and destructor as at HEAD. 008b2140, 008b2580 and 008b3180 of HOT_GAPS.txt need no row: B_FILLN_1 has them.
+
+## O2_12 (order 1): range inserts, definition manager, line of sight, input event package: callers of single-copy names
+
+Names closed (7): 00725f10 00877840 009b2620 009b54e0 009d5060 009e6270 009f6a70
+Rows to edit (14):
+
+- <plans>/src2 [sheet NOPLAN]: 009b54e0 009b3a10 009b7b10 0086bb60 009e6270 009e72c0 009e7c70 009f6a70 009b02e0 009b9270 00877840 00877c40 (thin row) 008771a0 (thin row) 0092e950
+
 Headers: none
 Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+Claims needed before the build (newest line is not "B claimed"): 0092e950 009b54e0
 
 

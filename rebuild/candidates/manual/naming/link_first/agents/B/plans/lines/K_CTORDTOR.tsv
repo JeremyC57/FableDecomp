@@ -1,0 +1,11 @@
+row	kind	address	old	new	note
+004c3d30	self	004c3d30	??0CEnginePrimitiveAnimation@@QAE@ABVC3DAnimationInterpolator@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z	??0CEnginePrimitiveAnimation@@QAE@ABVC3DAnimationInterpolator@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z	same
+004c3d30	source		00/4c/CEnginePrimitiveAnimation_CEnginePrimitiveAnimation_004c3d30.cpp	<plans>/src4/004c3d30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+004c3d30	test		00/4c/CEnginePrimitiveAnimation_CEnginePrimitiveAnimation_004c3d30_test.cpp	unchanged	PASS
+0065ee66	self	0065ee66	??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z	??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z	same
+0065ee66	source		00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66.cpp	<plans>/src4/0065ee66.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0065ee66	test		00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065ee66_test.cpp	unchanged	PASS
+0065ee66	call	0099a380	??0CVillageTask@@QAE@XZ	??0CBaseObject@@IAE@XZ	evidence Ego_r+FableWin; is the self
+0065ee66	call	01237f1c	??_7CIntelligentPointerConstThing@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	evidence Ego_d; self of target: none
+0099a380	stays_open	0099a380	split_fixable	stays: 00d408b0 binds ?InitializeCBaseObject@ScriptResource@@QAEXXZ 00e11bb0 binds ?InitializeCBaseObject@ScriptResource@@QAEXXZ 00e4a060 binds ?InitializeCBaseObject@ScriptResource@@QAEXXZ	
+01237f1c	stays_open	01237f1c	split_fixable	stays: 00857e40 binds ??_7CConstIntelligentPointer@@6B@ 00857f30 binds ??_7CConstIntelligentPointer@@6B@ 00858030 binds ??_7CConstIntelligentPointer@@6B@	

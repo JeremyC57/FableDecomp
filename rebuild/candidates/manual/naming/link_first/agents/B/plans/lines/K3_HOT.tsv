@@ -27,6 +27,9 @@ row	kind	address	old	new	note
 00a90fc0	call	00ac44c0	??0CVertexStreamConverter@ExternalRetry_00a90fc0@@QAE@XZ	??0CVertexStreamConverter@@QAE@XZ	evidence Ego_r+FableWin; is the self
 00a90fc0	call	00ac4d70	?ConvertStream@CVertexStreamConverter@ExternalRetry_00a90fc0@@QAEXHHPAUCVertexStreamFormat@2@HH0HH@Z	?ConvertStream@CVertexStreamConverter@@QAEXPBXJABVCVertexStreamFormat@@PAXJ1KABVCVertexCompressionParams@@@Z	evidence Ego_r+FableWin; is the self
 00a90fc0	call	00a5e900	??$FUN_00a5e900@U__true_type@ExternalRetry_00a90fc0@@@ExternalRetry_00a90fc0@@YIXPAUCStreamInfo@CVertexShaderInput@0@0ABU__true_type@0@@Z	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	evidence none; is the self
+00a910e0	self	00a910e0	?CalculateVertexSize@C3DPrimitive2@@SIKK_N0@Z	?CalculateVertexSize@C3DPrimitive2@@SIKK_N0@Z	same
+00a910e0	source		00/a9/C3DPrimitive2_CalculateVertexSize_00a910e0.cpp	<plans>/src3/HOT/src/00a910e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a910e0	test		00/a9/C3DPrimitive2_CalculateVertexSize_00a910e0_test.cpp	unchanged	PASS
 00a91180	self	00a91180	?ConvertToVBFormatAnimated@C3DPrimitive2@@QAEXPAXKKPAVCVertexCompressionParams@@@Z	?ConvertToVBFormatAnimated@C3DPrimitive2@@QAEXPAXKKPAVCVertexCompressionParams@@@Z	same
 00a91180	source		00/a9/C3DPrimitive2_ConvertToVBFormatAnimated_00a91180.cpp	<plans>/src3/HOT/src/00a91180.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00a91180	test		00/a9/C3DPrimitive2_ConvertToVBFormatAnimated_00a91180_test.cpp	unchanged	PASS
@@ -129,6 +132,12 @@ row	kind	address	old	new	note
 00af1b30	self	00af1b30	?CopyBackward_ParticleEmitterInfo_00af1b30@@YIPAUCParticleEmitterInfo@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	??$__copy_backward@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	evidence none
 00af1b30	source		00/af/global_CopyBackwardParticleEmitterInfo00af1b30_00af1b30.cpp	<plans>/src3/HOT/src/00af1b30.cpp	HEAD grade MATCH; new grade MATCH
 00af1b30	test		00/af/global_CopyBackwardParticleEmitterInfo00af1b30_00af1b30_test.cpp	unchanged	PASS
+00af2010	self	00af2010	(no line)	?_M_fill_insert@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXPAVCParticleEmitterInfo@NParticleEngine@@IABV34@@Z	evidence none
+00af2010	source		00/af/stdvector_Mfillinsert_00af2010.cpp	<plans>/src3/HOT/src/00af2010.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af2010	test		00/af/stdvector_Mfillinsert_00af2010_test.cpp	unchanged	PASS
+00b2d330	self	00b2d330	?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z	?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z	same
+00b2d330	source		00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp	<plans>/src3/HOT/src/00b2d330.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b2d330	test		00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330_test.cpp	unchanged	PASS
 00b2ec80	self	00b2ec80	??0?$CSTLportVector@USHandle@@@@QAE@K@Z	??0?$vector@VCGraphicFrame@@V?$allocator@VCGraphicFrame@@@std@@@std@@QAE@I@Z	evidence FableWin
 00b2ec80	source		00/b2/CSTLportVectorSHandle_CSTLportVector_00b2ec80.cpp	<plans>/src3/HOT/src/00b2ec80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00b2ec80	test		00/b2/CSTLportVectorSHandle_CSTLportVector_00b2ec80_test.cpp	unchanged	PASS
@@ -140,6 +149,9 @@ row	kind	address	old	new	note
 00b840a0	source		00/b8/vectorEWeaponClass_UmoveEWeaponClass_00b840a0.cpp	<plans>/src3/HOT/src/00b840a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00b840a0	test		00/b8/vectorEWeaponClass_UmoveEWeaponClass_00b840a0_test.cpp	unchanged	PASS
 00b840a0	call	00b83fc0	?callee_a98540_00b83fc0@@YIPAHPAXHHPAUIter8@@@Z	?resize@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VCParticleSimulation@@@@@Z	evidence none; self of target: none
+00cbf9cf	self	00cbf9cf	(no line)	?GetScriptActiveStatus@@YI?AW4EScriptActiveStatus@@ABVCCharString@@@Z	evidence Ego_r+FableWin
+00cbf9cf	source		00/cb/global_GetScriptActiveStatus_00cbf9cf.cpp	<plans>/src3/HOT/src/00cbf9cf.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00cbf9cf	test		00/cb/global_GetScriptActiveStatus_00cbf9cf_test.cpp	unchanged	PASS
 00cd2b1c	self	00cd2b1c	?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UCUnprovenValue_00cd2b1c@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UCUnprovenValue_00cd2b1c@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UCUnprovenValue_00cd2b1c@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@UCUnprovenValue_00cd2b1c@@@std@@@2@ABVCCharString@@@Z	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@1@ABVCCharString@@@Z	evidence none
 00cd2b1c	source		00/cd/stdRbtreeCCharStringpairconstCCharStringCUnprovenValue00cd2b1c_Mfind_00cd2b1c.cpp	<plans>/src3/HOT/src/00cd2b1c.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00cd2b1c	test		00/cd/stdRbtreeCCharStringpairconstCCharStringCUnprovenValue00cd2b1c_Mfind_00cd2b1c_test.cpp	unchanged	PASS

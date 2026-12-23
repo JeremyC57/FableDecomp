@@ -107,6 +107,8 @@ Drafts: src3/CHUNKEDFILE/src and include/engine. Lines: K3_12_lines.tsv. LAST IN
   RemoveAllSubChunks, is the Leaf of its landed home 00aa8400. Copies: none gained that differs (2 rows without a HEAD entry in the cache).
 - Stays split afterwards: 00aa75c0 (00aa7370 has a non-virtual ~CChunkedFileChunk on a class of unknown name).
 - Not tested: the gate itself, for this kit and the two below.
+- CHANGED 2026-12-23 after A's class tables: 00a9a2e0 is ??_GC3DAnimFileRootChunk@@UAEPAXI@Z, 00a9ce20 is ??_GC3DMeshFileRootChunk@@UAEPAXI@Z
+  (new texts on the shared headers; both match, class table check OK). Rerun of the kit queued; take the texts only after it.
 
 ## K3_3A PARTICLE SYSTEM, rows that go alone (class S, mark 1): READY, 20 rows
 Drafts: src3/PARTICLESYSTEM/src, only these rows, and include/engine. Lines: K3_3A_lines.tsv. No owner is edited.
@@ -136,6 +138,10 @@ Drafts: src3/PARTICLESYSTEM/src, only these rows, and include/engine. Lines: K3_
 - Stays split afterwards: 0099a2e0 (00904540 00a006e0 00aab9a0), 006e2500 (006e2550, another spelling), 00aeef40, 00af5090 (00af56e0 00af5330),
   00af5430 (00af5770), 00af58d0 (00aed1e0).
 - For the owner of 00af5430: its `// Leaf:` comment has the _List_val spelling, its object the right one.
+- 00bc67d0 keeps HEAD's name in this kit: account C takes its real name with 00bc64f0 and the class tables (C_IPRIM). My draft for it and the two
+  header drafts lie in <lane>/qd and qdi.
+- ADDED 2026-12-23: 00af4e10 (the constructor, 21st row). It writes its own differing copy of 00af7cc0, the deleting destructor; the new text
+  declares the destructor. It matches and the copy is gone.
 
 ## K3_14 WATER PATCH VECTOR (00bf5fe0; in no PART list): READY, 2 rows, after K3_4
 Drafts: src3/WATERVEC/src. No header edit. Lines: K3_14_lines.tsv. closes.py count: 0 alone; it takes the stand-in out of 00bf44a0.
@@ -153,46 +159,64 @@ Drafts: src3/WATERVEC/src. No header edit. Lines: K3_14_lines.tsv. closes.py cou
   (208 bytes, match; a plain one is called, 180 bytes).
 - Grade: 2 of 2 RELOCATION_MATCH. Tests: 2 of 2 PASS, new text src3t/00bf5fe0_test.cpp. Targets: none wrong. Copies: none gained that differs.
 
-## K3_3 PARTICLE SYSTEM, the rest: NOT READY (00af56e0 00af5770 00af7c10 00af5330, owners 00af5090 00af5430; closes 00af5090 and 00af5430)
-- 00af56e0 matches (138 bytes) with the shared headers and the real ClearParticle body (FABLE_RETAIL_CPARTICLESYSTEM_CLEARPARTICLE_BODY).
-  Trials: SR30/oo/w/h4, h5, h6. What is left is the copies: with FABLE_RETAIL_STLP_VECTOR_ASSIGN the copy of 00af72d0 is right, and
-  FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR takes the wrong copy of 0041c500 away, but then its copies of 00af5090, 00af70d0 and 00440d70
-  differ. No trial had all of them right.
-- 00af5770 with a ClearDecal body in the header: 141 v 253 bytes. 00af7c10 is a thin row of 00af5430.
+## K3_3B PARTICLE SYSTEM, the rest: 8 rows, run queued (00af5090 00af5330 00af56e0 00af5430 00af5770 00af7c10 00af7c80 00af7ca0)
+Drafts: src3/PARTICLESYSTEM (with K3_3A, same headers). All eight match in single trials.
+- 00af5770 and 00af7c10 are thin rows of the unit 00af5430, 00af56e0 of the unit 00af5090. With K3_3A this closes 00af5090, 00af5430, 00af7c10.
+- 00af7ca0 is ?Delete@CDecal@NParticleEngine@@UAEXXZ (two PDBs, slot 0 of 0x0129F4FC); 00af7c80 is ??_GCDecal@NParticleEngine@@QAEPAXI@Z
+  (FableWin; was named for CEngineSubPrimitiveGameMesh).
 
-## K3_6 QUADRICS (class S, unit of the quadric optimiser): 21 rows, READY but for one regrade
-Drafts: src3/QUADRICS/src. No header edit. Lines: K3_6_lines.tsv, K3_6_residual_ok.tsv. closes.py count: 24, no name split anew.
-- 21 of 21 match, tests PASS, targets none wrong, used copies: 113 equal retail, 2 byte for byte as at HEAD. lmpre: 0 new models, OK.
-- 00ad22c0 and 00ad2e80 changed places afterwards (lower = tree, higher = map, CLEAR_ORDER.md): these two are being graded again.
-- 00ad54f0 00ad7e80 lose their `// Flags:` line. 00ad5240 closes with K3_SHARED.
+## K3_6 QUADRICS (class S, unit of the quadric optimiser): 25 rows, NOT READY: rerun queued after four rows were added
+Drafts: src3/QUADRICS/src. Lines: K3_6_lines.tsv. Lands after K3_SHARED (00ad5240 closes with it). No header edit.
+- First 21 rows: all match, tests PASS, targets none wrong, 113 used copies equal retail, 2 as at HEAD, lmpre / vtpre OK, selpick 0 STOP,
+  closes 24 (all PART3), no name split anew.
+- Added, because after the kit they would have had a second or a differing copy of a home: 00ac92c0 (strong stand-in body under the name of
+  00ac7ff0; now the landed body, pick-any), 00acdb80, 00ac8ae0, 00aca830 (used differing copies). Single trials match, copies equal.
+- 00ad22c0 = _Rb_tree::clear, 00ad2e80 = map::clear: both lie between functions of the quadric optimiser (the unit of this kit).
+- 00ad54f0 and 00ad7e80 drop their Flags line.
 
-## K3_SHARED (class S, one stand-in name on many rows): 55 rows, last regrade running
-Drafts: src3/SHARED/src and include/engine. Lines: K3_SHARED_lines.tsv. closes.py count: 50, no name split anew. Only 009e62e0 is called.
-- First READY run: 55 of 55 match, tests PASS (new text 00aacd80), targets none wrong, 51 used copies equal retail; lmpre stopped it.
-  Changed for lmpre, single trials match: 00923cb0 (shared class), 00aec550 00aec8a0 (new shared header), 009f0080 009f00f0.
-- The 12 clear rows changed places (lower = tree, higher = container; each pair lies in one unit: the landed names between the two are of
-  the same classes). Not graded again yet.
-- Headers: CCodeSectionManager.h (add-only ..._DEBUGINFO), CTCKrakenTentacle.h (add-only ..._ISREADYTORISE), new
-  NParticleEngine_CRegisteredPSCInfo.h. The preprocess check of their landed users is still to do.
-- 00a98600 of the list is in K3_HOT.
+## K3_SHARED (class S, one stand-in name on many rows): READY, 55 rows, before K3_6
+Drafts: src3/SHARED/src and include/engine; new test text src3t/00aacd80_test.cpp. Lines: K3_SHARED_lines.tsv.
+- 55 of 55 match, tests PASS, targets none wrong; 52 used copies, all equal retail; lmpre 3 new models, OK (0098c8a0 CInitialisedValue in
+  the anonymous namespace as in FableWin; 009f0080 and 009f00f0 only emit helpers); vtpre OK; selpick 0 STOP.
+- closes.py count: 50 (30 of PART3); no name split anew. Touched and still split: 0099b510 0099eae0 0099ec30 (callers outside the kit).
+- Clear pairs (lower = tree, higher = container); unit evidence = the landed names between the two addresses:
+  009aabe0/009ab640 bank file manager maps; 009eef90/009ef2e0 and 009efa10/009efdb0 console maps; 00a21b20/00a22060 A* navigator states;
+  00ad5e90/00ad6560 quadric optimiser; 00b964c0/00b96a10 engine scene and scene grid.
+- 00923cb0 = CTCKrakenTentacle::IsReadyToRise (FableWin; reads TickToRise +0x34), not CTCShotDefinitionBase::IsToDie (007bed10).
+- Headers: CCodeSectionManager.h, CTCKrakenTentacle.h (add-only), new NParticleEngine_CRegisteredPSCInfo.h. Preprocessed text of all
+  landed users (16 + 3 rows) is the same as before.
 
 ## K3_HOT (the HOT lines of K3_5, K3_10, K3_13 and the calls that belong to them): 33 rows, second READY run running
 Drafts: src3/HOT/src and include/engine. Lines: K3_HOT_lines.tsv. closes.py count (first run): 12, no name split anew.
 - First run 33 of 33 match, tests PASS, targets none wrong; lmpre stopped it. 13 rows were then moved to shared headers (three new headers, one
   add-only opt-in in CVertexShaderInput.h) and match in single trials. 00af1b30 matches only with its row-local CEmitterData.
+- 2026-12-23: 00af2010 00b2d330 00cbf9cf 00a910e0 added (now 37 rows). They bind the right names already but run their own differing copies of
+  00af1b30 / 00af1c70, 00b2ec80, 00cd2b1c, 00a98760 / 00a987b0; single trials match with equal copies or none. Rerun queued.
+  00ab4690 is ??_GCVertexShaderInput@@UAEPAXI@Z (class table 0x0129EA08, PDB).
 
 ## K3_8 LIPSYNC AND ANIMATION: 24 rows, second READY run queued
 Drafts: src3/LIPSYNC/src. No header edit. Lines: K3_8_lines.tsv. closes.py count: 15; 0099ec30 and 00a376a0 stay split.
 - First run 24 of 24 match, tests PASS, targets none wrong. 00a37360 got better copies since.
 - 00a39610 is out (it needs an edit of 00a39a00 that gains no used differing copy).
+- 2026-12-23: 00a33510 added (now 25 rows): it ran its own differing copy of 00a32170. Run queued.
 
 ## K3_7 SCRIPT HEAPS: 11 rows, READY run queued
 Drafts: src3/SCRIPTHEAPS/src and include/engine (four add-only opt-ins). All 11 match in single trials. 00f37d30 is open.
 
-## K3_10 PRIMITIVES: in work, 22 of 23 rows match in single trials (scratch SR30/oo/q10, not in src3 yet)
-- 00b2ec80 is in K3_HOT. Open: 00bee420 (the shared __push_heap gives 185 v 179 bytes). 00b20b60 is CSplineRandomOffsetData::Copy (two
-  PDBs), not operator=; 00b21dd0 and 00b22b40 come along so that the constructor name of 00b21dd0 does not split.
-- 00bedb60 is the instance with plain pointers: STLport's reserve is a member template and passes pointers, so 00beeb80 changes, not 00beef90.
+## K3_10 PRIMITIVES: 23 rows (with 00a82000), run queued
+Drafts: src3/PRIMITIVES/src and include/engine. All match in single trials. Open: 00bee420 (shared __push_heap gives 185 v 179 bytes).
+
+## K3_13 PARTICLE MAPS: 9 rows, run queued
+Drafts: src3/PARTICLEMAPS/src. All match in single trials: the comparators are classes (00af2c50 00b05890 and their users 00af3080 00b15b50
+00b059f0 00b179a0), 00ae89e0 (GetEmitterTemplate, two PDBs), 00aeb2d0, 00af40b0.
+
+## K3_5 GROUPS AND VERTEX DATA: 13 rows, run queued
+Drafts: src3/GROUPS/src. All match in single trials. 00ae83d0 keeps its name vector<C3DGroup2>::push_back (what VC7.1 emits: CArray's own is
+the expanded wrapper); its callers 00ae37d0 00ae3920 00ae8490 bind that name now. 00ae8490 is ?push_back@?$CArray@VC3DGroup2@@@@QAEXXZ (FableWin).
+
+## K3_GAPS: dropped
+00a555c0 00b38d10 00b866a0 (callers 00a55400 00b38cc0 00b86510 with 00a4eec0 00b33520 00b84390) are A's group 0_early, claimed by B. My own
+texts of the six rows give the same names and right tables. 00cb9840 and 00cbc850 are closed by B7's B_SCRIPTMAP_1.
 
 ## Later kits (rows in PLAN3.tsv)
 K3_5 STREAM / VERTEX DATA, K3_6 QUADRICS, K3_7 SCRIPT HEAPS, K3_8 LIPSYNC AND ANIMATION, K3_9 rest, K3_10 PRIMITIVES, K3_11 LIBPK, K3_13 rest.

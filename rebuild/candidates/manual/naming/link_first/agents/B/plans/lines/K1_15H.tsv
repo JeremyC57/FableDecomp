@@ -18,17 +18,14 @@ row	kind	address	old	new	note
 006cade0	test		00/6c/STLvectorCCompositeBlendDesc_operator_006cade0_test.cpp	unchanged	PASS
 006cade0	call	005baf28	?__uninitialized_copy@FableAssign_006cade0@@YIPAUCCompositeBlendDesc@1@PBU21@0PAU21@ABU__false_type@1@@Z	??$__uninitialized_copy@PBVCCompositeBlendDesc@@PAV1@@std@@YIPAVCCompositeBlendDesc@@PBV1@0PAV1@ABU__false_type@0@@Z	evidence none; is the self
 006cade0	call	006cab60	?__copy@FableAssign_006cade0@@YIPAUCCompositeBlendDesc@1@PBU21@0PAU21@ABU__false_type@1@@Z	??$__copy_ptrs@PBVCCompositeBlendDesc@@PAV1@@std@@YIPAVCCompositeBlendDesc@@PBV1@0PAV1@ABU__false_type@0@@Z	evidence none; is the self
-0070aaf0	self	0070aaf0	??$__uninitialized_fill_n@PAVCEngineTextureDecal@@IV1@@std@@YIPAVCEngineTextureDecal@@PAV1@IABV1@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAVCEngineTextureDecal@@IV1@@std@@YIPAVCEngineTextureDecal@@PAV1@IABV1@ABU__false_type@0@@Z	evidence none (STLport form)
+0070aaf0	self	0070aaf0	??$__uninitialized_fill_n@PAVCEngineTextureDecal@@IV1@@std@@YIPAVCEngineTextureDecal@@PAV1@IABV1@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAVCEngineTextureDecal@@IV1@@std@@YIPAVCEngineTextureDecal@@PAV1@IABV1@ABU__false_type@@@Z	same
 0070aaf0	source		00/70/std_uninitializedfillnCEngineTextureDecalunsignedint_0070aaf0.cpp	<plans>/src4/0070aaf0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 0070aaf0	test		00/70/std_uninitializedfillnCEngineTextureDecalunsignedint_0070aaf0_test.cpp	unchanged	PASS
 0070aaf0	call	005baf28	??$__uninitialized_copy@PBVCCompositeBlendDesc@@PAV1@@std@@YIPAVCCompositeBlendDesc@@PBV1@0PAV1@ABU__false_type@@@Z	??$__uninitialized_copy@PBVCCompositeBlendDesc@@PAV1@@std@@YIPAVCCompositeBlendDesc@@PBV1@0PAV1@ABU__false_type@0@@Z	evidence none; is the self
-0070b240	self	0070b240	?_M_insert_overflow@?$vector@VCEngineTextureDecal@@@@QAEXPAVCEngineTextureDecal@@ABV2@ABU__false_type@@I_N@Z	?_M_insert_overflow@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXPAVCEngineTextureDecal@@ABV3@ABU__false_type@2@I_N@Z	evidence none (STLport form)
+0070b240	self	0070b240	?_M_insert_overflow@?$vector@VCEngineTextureDecal@@@@QAEXPAVCEngineTextureDecal@@ABV2@ABU__false_type@@I_N@Z	?_M_insert_overflow@?$vector@VCEngineTextureDecal@@@@QAEXPAVCEngineTextureDecal@@ABV2@ABU__false_type@@I_N@Z	same
 0070b240	source		00/70/stdvectorCEngineTextureDecal_Minsertoverflow_0070b240.cpp	<plans>/src4/0070b240.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 0070b240	test		00/70/stdvectorCEngineTextureDecal_Minsertoverflow_0070b240_test.cpp	unchanged	PASS
-0070b240	call	0070aa50	??$__uninitialized_copy@PAVCEngineTextureDecal@@PAV1@@std@@YIPAVCEngineTextureDecal@@PAV1@00ABU__false_type@@@Z	??$__uninitialized_copy@PAVCEngineTextureDecal@@PAV1@@std@@YIPAVCEngineTextureDecal@@PAV1@00ABU__false_type@0@@Z	evidence none; is the self
 0070b240	call	005bb346	??0CCompositeBlendDescVector@@QAE@ABU0@@Z	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; is the self
-0070b240	call	0070aaf0	??$__uninitialized_fill_n@PAVCEngineTextureDecal@@IV1@@std@@YIPAVCEngineTextureDecal@@PAV1@IABV1@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAVCEngineTextureDecal@@IV1@@std@@YIPAVCEngineTextureDecal@@PAV1@IABV1@ABU__false_type@0@@Z	evidence none; is the self
-0070b240	call	0070b1c0	?_M_clear@?$vector@VCEngineTextureDecal@@@@QAEXXZ	?_M_clear@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXXZ	evidence none; is the self
 0070a570	self	0070a570	?PeekEngineDecals@CTCTextureDecal@@QAEABV?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@XZ	?PeekEngineDecals@CTCTextureDecal@@QAEABV?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@XZ	same
 0070a570	source		00/70/CTCTextureDecal_PeekEngineDecals_0070a570.cpp	<plans>/src4/0070a570.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 0070a570	test		00/70/CTCTextureDecal_PeekEngineDecals_0070a570_test.cpp	unchanged	PASS
@@ -40,24 +37,41 @@ row	kind	address	old	new	note
 0070a860	self	0070a860	?find@?$map@JVCEngineTextureDecal@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@ABJ@Z	?find@?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@2@ABJ@Z	evidence none (STLport form)
 0070a860	source		00/70/CRetailTreelongkey_find_0070a860.cpp	<plans>/src4/0070a860.cpp	HEAD grade MATCH; new grade MATCH
 0070a860	test		00/70/CRetailTreelongkey_find_0070a860_test.cpp	unchanged	PASS
-00bef9c0	self	00bef9c0	?push_back@CEntryVector_00bef9c0@@QAEXABUSEntry_00befbc0@@@Z	?push_back@CEntryVector_00bef9c0@@QAEXABUSEntry_00befbc0@@@Z	same
+00bef9c0	self	00bef9c0	?push_back@CEntryVector_00bef9c0@@QAEXABUSEntry_00befbc0@@@Z	?push_back@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@QAEXABU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@2@@Z	evidence none (STLport form)
 00bef9c0	source		00/be/CEntryVector00bef9c0_pushback_00bef9c0.cpp	<plans>/src4/00bef9c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00bef9c0	test		00/be/CEntryVector00bef9c0_pushback_00bef9c0_test.cpp	unchanged	PASS
 00bef9c0	call	005bb346	??0CRetailVector_00befbc0@@QAE@ABU0@@Z	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; is the self
-00befbc0	self	00befbc0	?AddEntry@CEntryTable_00befbc0@@QAEXABUSKey_00befbc0@@ABUSValue_00befbc0@@@Z	?AddEntry@CEntryTable_00befbc0@@QAEXABUSKey_00befbc0@@ABUSValue_00befbc0@@@Z	same
+00bef9c0	call	00bef830	?InsertGrow@CEntryVector_00bef9c0@@QAEXPAUSEntry_00befbc0@@ABU2@ABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@IAEXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@2@ABU32@ABU__false_type@2@I_N@Z	evidence none; is the self
+00befbc0	self	00befbc0	?AddEntry@CEntryTable_00befbc0@@QAEXABUSKey_00befbc0@@ABUSValue_00befbc0@@@Z	?Insert@?$CVectorMap@U?$pair@JJ@std@@VCEngineTextureDecal@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@@QAEXABU?$pair@JJ@std@@ABVCEngineTextureDecal@@@Z	evidence FableWin
 00befbc0	source		00/be/CEntryTable00befbc0_AddEntry_00befbc0.cpp	<plans>/src4/00befbc0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00befbc0	test		00/be/CEntryTable00befbc0_AddEntry_00befbc0_test.cpp	unchanged	PASS
 00befbc0	call	005bb346	??0CRetailVector_00befbc0@@QAE@ABU0@@Z	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; is the self
-00b2ef70	self	00b2ef70	?BuyNode@CRetailTree_00b2ef70@@QAEPAUSNode_00b2ef70@@ABUSValue_00b2ef70@@@Z	?BuyNode@CRetailTree_00b2ef70@@QAEPAUSNode_00b2ef70@@ABUSValue_00b2ef70@@@Z	same
+00befbc0	call	00bef9c0	?Push@CEntryTable_00befbc0@@QAEXABUSEntry_00befbc0@@@Z	?push_back@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@QAEXABU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@2@@Z	evidence none; is the self
+00b2ef70	self	00b2ef70	?BuyNode@CRetailTree_00b2ef70@@QAEPAUSNode_00b2ef70@@ABUSValue_00b2ef70@@@Z	?_M_create_node@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@ABU?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@@Z	evidence none (STLport form)
 00b2ef70	source		00/b2/CRetailTree00b2ef70_BuyNode_00b2ef70.cpp	<plans>/src4/00b2ef70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00b2ef70	test		00/b2/CRetailTree00b2ef70_BuyNode_00b2ef70_test.cpp	unchanged	PASS
 00b2ef70	call	005bb346	??0CRetailVector_00b2ef70@@QAE@ABU0@@Z	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; is the self
 00b2f5e0	self	00b2f5e0	??A?$map@U?$pair@JJ@std@@VCEngineTextureMorph@@U?$less@U?$pair@JJ@std@@@2@@std@@QAEAAVCEngineTextureMorph@@ABU?$pair@JJ@1@@Z	??A?$map@U?$pair@JJ@std@@VCEngineTextureMorph@@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@QAEAAVCEngineTextureMorph@@ABU?$pair@JJ@1@@Z	evidence Ego_r+FableWin
 00b2f5e0	source		00/b2/STLmap_operator_00b2f5e0.cpp	<plans>/src4/00b2f5e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00b2f5e0	test		00/b2/STLmap_operator_00b2f5e0_test.cpp	unchanged	PASS
-00b2f5e0	call	00b2e830	?_M_lower_bound@?$map@U?$pair@JJ@std@@VCEngineTextureMorph@@U?$less@U?$pair@JJ@std@@@2@@std@@QBEPAU_Rb_tree_node_base@2@ABU?$pair@JJ@2@@Z	?_M_lower_bound@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@ABU?$pair@JJ@2@@Z	evidence none; self of target: ?_M_lower_bound@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineT
+00b2f5e0	call	00b2e830	?_M_lower_bound@?$map@U?$pair@JJ@std@@VCEngineTextureMorph@@U?$less@U?$pair@JJ@std@@@2@@std@@QBEPAU_Rb_tree_node_base@2@ABU?$pair@JJ@2@@Z	?_M_lower_bound@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@ABU?$pair@JJ@2@@Z	evidence none; is the self
 00b2f5e0	call	005bb346	??0?$vector@VCCompositeBlendDesc@@@std@@QAE@ABV01@@Z	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; is the self
 00b2f5e0	call	00b2f240	?insert_unique@?$map@U?$pair@JJ@std@@VCEngineTextureMorph@@U?$less@U?$pair@JJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U32@ABU?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@@Z	?insert_unique@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@U?$_Nonconst_traits@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@2@U32@ABU?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@@Z	evidence none; is the self
+00728830	self	00728830	??4?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAEAAV01@ABV01@@Z	same
+00728830	source		00/72/stdvectorCEngineTextureMorph_operator_00728830.cpp	<plans>/src4/00728830.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00728830	test		00/72/stdvectorCEngineTextureMorph_operator_00728830_test.cpp	unchanged	PASS
+00bef2b0	self	00bef2b0	??$__linear_insert@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@U12@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@0U10@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@Z	??$__linear_insert@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@U12@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@0U10@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@Z	same
+00bef2b0	source		00/be/STL_linearinsert_00bef2b0.cpp	<plans>/src4/00bef2b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bef2b0	test		00/be/STL_linearinsert_00bef2b0_test.cpp	unchanged	PASS
+00beeda0	self	00beeda0	??$__pop_heap@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@U12@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@H@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@00U10@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@PAH@Z	??$__pop_heap@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@U12@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@H@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@00U10@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@PAH@Z	same
+00beeda0	source		00/be/std_popheap_00beeda0.cpp	<plans>/src4/00beeda0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00beeda0	test		00/be/std_popheap_00beeda0_test.cpp	unchanged	PASS
+0077b860	self	0077b860	??4?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAEAAV01@ABV01@@Z	same
+0077b860	source		00/77/stdvector_operator_0077b860.cpp	<plans>/src4/0077b860.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0077b860	test		00/77/stdvector_operator_0077b860_test.cpp	unchanged	PASS
+00b2e830	self	00b2e830	?_M_lower_bound@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@QBEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@ABU?$pair@JJ@2@@Z	?_M_lower_bound@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@ABU?$pair@JJ@2@@Z	evidence none (STLport form)
+00b2e830	source		00/b2/STLRbtree_Mlowerbound_00b2e830.cpp	<plans>/src4/00b2e830.cpp	HEAD grade MATCH; new grade MATCH
+00b2e830	test		00/b2/STLRbtree_Mlowerbound_00b2e830_test.cpp	unchanged	PASS
 005baf28	move	005baf28	split_unknown	agree_std	
 005bb346	move	005bb346	split_fixable	agree_pdb	
 0067c6d0	move	0067c6d0	split_fixable	agree_pdb	
@@ -72,14 +86,14 @@ row	kind	address	old	new	note
 006cade0	stays_open	006cade0	split_fixable	stays: 00bee420 binds ??4?$CRetailVector@UCCompositeBlendDesc@N00bee420@@@N00bee42 00bee4e0 binds ??4?$CRetailVector@VCCompositeBlendDesc@@@@QAEAAU0@ABU0@@Z 00bee7b0 binds ??4?$CRetailVector@VCCompositeBlendDesc@@@@QAEAAU0@ABU0@@Z	
 006cb010	move	006cb010	split_fixable	agree_pdb	
 0070a860	move	0070a860	split_unknown	agree_std	
-0070aa50	move	0070aa50	split_unknown	agree_std	
 0070adb0	move	0070adb0	split_unknown	agree_std	
 0070afe0	move	0070afe0	split_unknown	agree_std	
-0070b1c0	move	0070b1c0	split_unknown	agree_std	
 0070b240	stays_open	0070b240	split_unknown	stays: 0070b350 binds ?_M_insert_overflow@?$vector@VCEngineTextureDecal@@V?$alloca	
-00b2e830	stays_open	00b2e830	split_unknown	stays: own self binds ?_M_lower_bound@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pa	
-00b2ef70	stays_open	00b2ef70	split_unknown	stays: 00b2f060 binds ?_M_create_node@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pa	
+00b2e830	move	00b2e830	split_unknown	agree_std	
+00b2ef70	move	00b2ef70	split_unknown	agree_std	
 00b2f240	move	00b2f240	split_unknown	agree_std	
 00b2f5e0	move	00b2f5e0	split_fixable	agree_pdb	
-00bef9c0	move	00bef9c0	split_unknown	agree_unverified	
-00befbc0	move	00befbc0	standin	agree_unverified	
+00beeda0	move	00beeda0	split_unknown	agree_std	
+00bef830	move	00bef830	split_unknown	agree_std	
+00bef9c0	move	00bef9c0	split_unknown	agree_std	
+00befbc0	move	00befbc0	standin	agree_pdb	
