@@ -3811,3 +3811,9 @@ The animation entry vectors, the camera manager's unit and the callers of nine m
 Please ship with SHIP_UNUSED_OK=1 (owner's rule of 2026-12-23): home 0x00655A2E beside the unused copy in 0x00AC8170, five proofs in DIFFCOPY_OK.txt. PK_DEBT: two copies in 0x007B7140, emitter 0x0087F3A0.
 New unused copy without a PK_DEBT line, listed in the README: 0x005E3920 emits reserve of its own CArray class; B's review regrades every row, and the row's calls are right.
 Gated at 4b46102a5a; reviewed by B: 51 of 51 regraded, 705 references, no wrong target. calltargets.py reports 0x006C9E40 as not read, because the object's own name differs from the booked one, as at HEAD; B read its four calls by hand against retail, all right. B_SCALARREAD_1 gives that row its name after this landing.
+
+## 2026-12-23 B: names for rows of C, constructor and destructor of the base classes (B->C)
+
+B->C: (1) 0x0099A2E0 is ??1CBaseClass@@UAE@XZ. Fourteen rows of your C_BASEDTOR keep that address split: 00a006e0 00ba7f40 004c7000 004cb780 005d9f50 006953c0 006954d0 00695540 006955b0 006e1ad0 007a6be0 00aab9a0 00aacf70 00aad0d0. In 00bd6b90 and 00bd6df0 only unused copies are wrong: ??_GC3DOrientationInterpolator@@UAEPAXI@Z (home 0x004C2130; engine/C3DOrientationInterpolator.h with FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_IMPLICIT_DTOR cures it) and the destructors of the two animated mesh primitives.
+(2) 0x0099A380 is ??0CBaseObject@@IAE@XZ, in place of ScriptResource::InitializeCBaseObject in 00e11bb0, 00e4a060, 00ec46b0 (yours) and 00d408b0. B released 00d408b0 and nobody claims it: please take it with the other three. B does 0065ee66 and 004c3d30. Then the address has one name.
+(3) 0x00BC67D0 stays with HEAD's name in B_ATEXIT_1; you give it the right one together with 0x00BC64F0 and the class tables.
