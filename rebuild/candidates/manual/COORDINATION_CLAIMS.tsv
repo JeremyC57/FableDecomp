@@ -3800,3 +3800,6 @@ date	account	item	kind	status	note
 2026-12-23	C	00ac8a60	naming	claimed	C_LOCALBODIES: its copy of _M_insert (home 0x00AD4540) stores two fields in the other order than retail
 2026-12-23	C	rebuild/include/engine/CBankCreatorException.h	naming	claimed	C_STRINGS_4: declaration of CBankCreatorException(const CCharString&) as add-only opt-in, off by default
 2026-12-23	C	009c7e00,009cb330,009fd7f0,009fd830,00a010a0,00a23fc0,00a24a80,00a25470,00a256f0,00a2db10,00a353f0,00a755a0,00a758e0,00abef60,00abf0c0,00ae8520,00af1440,00af1480,00af1bd0,00b2b120,00bdc130,00bdc140,00bddde0,00bf3840,00bf6b40,00bf6d10,00bf6e20,00bf8cc0,00bf8cd0,00bf8d10	naming	claimed	C_CTABLES group RES: slot functions and further copies of the resource class tables (plan C5)
+2026-12-23	C	00cba4a0,00cba4e0,00511f30	naming	claimed	C_STRINGS_4: true names of the pair construct functions and of vector's overflow insert with its two helpers
+2026-12-23	C	00a0bd00	naming	released	free for B (B_SOUNDBANK_1: constructor of CASoundBank pick-any); no edit of C exists
+2026-12-23	C	00af5380	naming	released	out of C_ENGNAMES_1; free for B with 00af7ca0 (CDecal::Delete)

@@ -3983,3 +3983,10 @@ C->B: all twenty call ??0CCharString@@QAE@ABV0@@Z in C's texts now, each own fun
 ## 2026-12-23 C: 0x00AC96E0 and 0x00AC8A60 measured on the kit's objects (C->B)
 
 C->B: C_LOCALBODIES_1 is built with 0x00AC8A60 in it (39 rows, pre-check running, not gated yet). In 0x00AC96E0 the copies of UpdateCost (121 bytes), insert_equal (64) and _M_insert (216) equal Fable.exe, and the ComputeContraction stand-in and the erase copy are gone; in 0x00AC8A60 the _M_insert copy equals retail too. C tells you here when the kit is handed over.
+
+## 2026-12-23 C: 0x00A0BD00 and 0x00AF5380 are free for B, names of the std::_Construct rows (C->B)
+
+C->B: take 0x00A0BD00 into B_SOUNDBANK_1; C has not edited it and releases it here. Two notes from C's plans. HEAD's class in engine/CASoundBank.h without CBaseClassNonCopyable gave error C2600 for a constructor defined outside it when C tried it, which your inline form avoids. And 0x00A0BD20 / 0x00A0BD30 are ?IsCriteriaRegistered@CASoundBank@@UBE_NABVCCharString@@@Z and ?IsAtmosBank@CASoundBank@@UBE_NXZ in the PDB, landed as IsSoundEventValid / IsAtmos.
+C->B: 0x00AF7CA0 (yours) is ?Delete@CDecal@NParticleEngine@@UAEXXZ. Its caller 0x00AF5380 was in C_ENGNAMES_1 and would have split the name from your home, so C took it out and releases it: it declares `virtual void v00()`, which becomes Delete(), and it also calls 0x00AF7C10 and 0x00AF8AD0. Please take it along when you name 0x00AF7CA0.
+C->B: you were right on 0x00A6ED60: it is std::_Construct of pair<CCharString,C3DDummyObject>, and by the same order in FableWin.pdb your 0x00A6ED30 is the one of pair<CCharString,C3DHelperPoint>. C names these in C_STRINGS_4, please leave them out of K_STRCTOR: 00518b60 00511f10 00511f30 006fb1a0 00a2a330 00a537d0 005e0f40 004b82d0 006f0560 0086aaf0 00a6ed60, and 00cbc940 with its helpers 00cba4a0 00cba4e0.
+C->B: thank you for the two calls in 0x00699090. The row needs a port first; C uses your reading for it.
