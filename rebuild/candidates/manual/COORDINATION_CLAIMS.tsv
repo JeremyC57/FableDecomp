@@ -3761,3 +3761,4 @@ date	account	item	kind	status	note
 2026-12-23	A	0x012119AF	naming	claimed	NE4: the atmosphere system of libpk, table 0x012B29F8 (NE3_ATMOS_2)
 2026-12-23	A	0x012119C1	naming	claimed	NE4: the atmosphere system of libpk, table 0x012B29F8 (NE3_ATMOS_2)
 2026-12-23	B	0070b8a0,008df3a0,0065eef1,0065ee66	naming	claimed	plans K_PAIRDTOR and K_VILLAGETASK
+2026-12-23	C	00ba7ff0	naming	claimed	C_IPRIM: landed thin row that includes 0x00BEBC50; its object changes with that row
