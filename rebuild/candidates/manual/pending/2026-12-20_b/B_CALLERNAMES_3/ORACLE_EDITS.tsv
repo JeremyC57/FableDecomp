@@ -1,0 +1,29 @@
+address	field	old	new
+00440ba0	name	_global::ForEachElem0x14__CCharString_00440ba0	std::__destroy_aux
+004936ba	name	std::__copy	std::__copy<CSubtitleRenderer::CEmbeddedGraphic *, CSubtitleRenderer::CEmbeddedGraphic *, int>
+004939aa	name	_unattributed::Forward_CForwarder_004939aa	std::__copy_ptrs<CSubtitleRenderer::CEmbeddedGraphic *, CSubtitleRenderer::CEmbeddedGraphic *>
+004cd9d0	name	std::_Vector_base::_Vector_base	std::_Vector_base<CCharString>::_Vector_base
+0040e350	name	_global::Copy_CActionInputControl	std::__copy<CDateAndTime *, CDateAndTime *, int>
+0040e9d0	name	std::__copy<SCameraTagEntry const*,SCameraTagEntry*,int>	std::__copy<const CActionInputControl *, CActionInputControl *, int>
+0040fc50	name	std::__uninitialized_copy<SCameraTagEntry const*,SCameraTagEntry*>	std::__uninitialized_copy<const CActionInputControl *, CActionInputControl *>
+00411b90	name	std::vector::operator=	std::vector<CActionInputControl>::operator=
+0048d0d0	name	std::vector::_M_insert_overflow	std::vector<CThingHolySite *>::_M_insert_overflow
+0048d5c0	name	_global::CopyFlaggedThings	std::for_each
+004adcb0	name	_global::CopyIfFlagSet	std::for_each
+004d18e0	name	std::vector::push_back	CArray<std::pair<float, CSubtitledMessage::CCameraTag> >::push_back
+004e1c5c	name	_global::ForEachElem0x1c__CHitLocation_004da6c8_004e1c5c	std::__destroy_aux
+00518b80	name	_global::_Destroy_CLevelFiles	std::_Destroy
+00565400	name	_global::UninitCopy_SPairLongCSecond_0099b720_00565400	std::__uninitialized_copy
+00565440	name	_global::UninitFillN_SPairLongCSecond_0099b720_00565440	std::__uninitialized_fill_n
+00569450	name	std::vector<std::pair<int,CWideString>>::_M_insert_overflow	std::vector<std::pair<float, CWideString> >::_M_insert_overflow
+0065e412	name	CVectorMap<unsigned_long::LowerBound	CVectorMap<unsigned long, CSoundPair>::LowerBound
+0066ecbe	name	CTCEnemy::SetFaction	std::vector<const NHeroInformationScreens::CBase *>::vector
+006758b0	name	_global::Vector_AllocateNested	std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh> >::_M_allocate_and_copy
+006a23e0	name	NRemap006a23e0::CTCCarrying::ResetAllCarriedThingsAsBypassFilter	CTCCarrying::ResetAllCarriedThingsAsBypassFilter
+006c2b10	name	std::__copy<CLevelLoader::CObject::CLevelFiles *, CLevelLoader::CObject::CLevelFiles *, int>	std::__copy<const CLevelLoader::CObject::CLevelFiles *, CLevelLoader::CObject::CLevelFiles *, int>
+009b4430	name	std::vector<CInstantiatedDefInfo *, std::allocator<CInstantiatedDefInfo *>>::_M_range_insert<CInstantiatedDefInfo *const *>	std::vector<CDefinitionManager::CInstantiatedDefInfo *>::_M_range_insert<CDefinitionManager::CInstantiatedDefInfo **>
+009b6830	name	_global::FinalInsertionSort_SElement12_009b6830	std::__final_insertion_sort
+009b6eb0	name	CArray<CInstantiatedDefInfo*>::DeallocateUnusedMemory	CArray<CDefinitionManager::CInstantiatedDefInfo *>::DeallocateUnusedMemory
+009b8070	name	std::__destroy_range<CDefClassInfo>	std::__destroy_aux
+009b84c0	name	_global::Sort_SElement12_009b84c0	std::sort
+009b8ef0	name	_global::Sort_SElement8_009b8ef0	std::sort
