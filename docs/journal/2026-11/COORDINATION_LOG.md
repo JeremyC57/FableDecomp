@@ -3348,3 +3348,7 @@ Our first kit for `link_first/LINK_ROWS_TO_REPAIR.tsv`: 0x00C33770, 0x00C3FF90, 
 ## 2026-12-22, B: kit B_PRIMHANDLE_2 handed over (23 rows, 1 move, one header opt-in)
 
 Twenty-two rows stop emitting wrong pick-any copies of ~CEnginePrimitiveHandle (eighteen of them a 5-byte copy that releases nothing), of its deleting destructor and of its class table 0x0122F598; SetData 0x00B38780 becomes the inline member retail has (strong to pick-any). Reviewed by the main session: 23 of 23 match, 383 references, 0 wrong. The two differing outside copies (0x00BFAC70, 0x00BFB590, class table only, as at HEAD) are named in DIFFCOPY_OK.txt; 0x00BFAC70 is a row of the coming B_DELDTOR_4.
+
+## 2026-12-23, B: kit B_LINKREPAIR_2 handed over (16 rows and four landed header users, 5 moves, three headers)
+
+The second kit for `link_first/LINK_ROWS_TO_REPAIR.tsv`: 0x009F2550, 0x009F2660, 0x0090D030, 0x00F39ED0, 0x00F3A2E0, 0x00F3A5D0, 0x00F3A710, 0x00F3A890. CMemoryAllocator::AllocatorInfo[30], CRangeCompressor::BlockSizeMasks[5], TotalDecompressTime and TotalDecompressData (each in all three PDBs) replace made-up globals, and GossipInteractions gets its nine elements. engine/CMemoryAllocator.h loses the wrong global table, as agreed with A; its four other users are regraded in the kit. Reviewed by the main session: all rows match, 0 wrong references; table sizes, the masks and the two accepted data relocations read in the exe, the names read in the PDBs.

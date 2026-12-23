@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+delete	?g_AllocatorInfo@@3PAUCAllocatorInfo@@A	01396868	009f2310	respell_batch B_LINKREPAIR_2: every binder of this spelling is respelt (009f20b0,009f2310,009f2390,009f2400,009f2450,009f2500,009f2610,009f2920)
+delete	?g_RangeCompressorByteMasks@@3QBKB	013ac944	00f3a710	respell_batch B_LINKREPAIR_2: every binder of this spelling is respelt (00f39ed0,00f3a2e0,00f3a5d0,00f3a710,00f3a890)
+delete	?g_RangeDecompressBytes@@3KA	0143e978	00f39ed0	respell_batch B_LINKREPAIR_2: every binder of this spelling is respelt (00f39ed0)
+delete	?g_RangeDecompressTime@@3NA	0143e970	00f39ed0	respell_batch B_LINKREPAIR_2: every binder of this spelling is respelt (00f39ed0)
+add	?AllocatorInfo@CMemoryAllocator@@1PAUCAllocatorInfo@1@A	01396868	009f20b0	respell_batch B_LINKREPAIR_2: the PDB spelling, bound by 009f20b0
+add	?BlockSizeMasks@CRangeCompressor@@0PAKA	013ac944	00f39ed0	respell_batch B_LINKREPAIR_2: the PDB spelling, bound by 00f39ed0
+add	?TotalDecompressTime@CRangeCompressor@@0NA	0143e970	00f39ed0	respell_batch B_LINKREPAIR_2: the PDB spelling, bound by 00f39ed0
+add	?TotalDecompressData@CRangeCompressor@@0JA	0143e978	00f39ed0	respell_batch B_LINKREPAIR_2: the PDB spelling, bound by 00f39ed0
+delete	?g_subAllocators_01396880@@3PAUSAllocatorEntry_009f2450@@A	01396880	009f2550	B_LINKREPAIR_2: every binder of this spelling is respelt (009f2550 009f2660): the address is AllocatorInfo[0].PAllocator

@@ -1,0 +1,1267 @@
+diff --git a/rebuild/include/engine/CMemoryAllocator.h b/rebuild/include/engine/CMemoryAllocator.h
+index 274f40886e..27ebf844cc 100644
+--- a/rebuild/include/engine/CMemoryAllocator.h
++++ b/rebuild/include/engine/CMemoryAllocator.h
+@@ -11,22 +11,10 @@ extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, unsign
+ // Retail opt-in (wf14f, row 0x009F20B0): with this macro the class carries its Ego_r.pdb storage (0x49c bytes), the
+ // allocator-info records and the protected constructor, so the constructor row can be written against this header.
+ class CMemoryAllocatorBase;
+-struct CAllocatorInfo {                          // Ego_r.pdb: 28 bytes
+-    long                  MaxAllocSize;          // +0x00
+-    long                  MinChunkSize;          // +0x04
+-    long                  InitialSize;           // +0x08
+-    long                  Alignment;             // +0x0c
+-    unsigned long         Flags;                 // +0x10 allocator type index (0..14)
+-    unsigned long         InternalFlags;         // +0x14 bit 1: fixed-size allocator
+-    CMemoryAllocatorBase* PAllocator;            // +0x18
+-};
+ struct CAllocSizeToAllocator {                   // Ego_r.pdb: 8 bytes
+     CMemoryAllocatorBase* PAllocator;            // +0x00
+     unsigned char         ID;                    // +0x04
+ };
+-// The allocator-info table (retail 0x01396868, 30 records). No PDB name was found for it: descriptive name, the same
+-// spelling the landed CMemoryAllocator rows use.
+-extern CAllocatorInfo g_AllocatorInfo[];
+ #endif
+ #ifdef FABLE_RETAIL_CMEMORYALLOCATOR_SYNCHRONISATION_PASS30
+ #include "engine/Win32Types.h"
+@@ -46,6 +34,18 @@ protected:
+  bool                   AllocatorExists[15];                 // +0x415
+  long                   MaxFixedAllocationSizes[15];         // +0x424
+  CAllocSizeToAllocator* AllocSizeToAllocator[15];            // +0x460
++ // The allocator-info table, retail 0x01396868: Ego_r.pdb / FableWin.pdb ?AllocatorInfo@CMemoryAllocator@@1PAUCAllocatorInfo@1@A, a protected
++ // static of 840 bytes = 30 records of the nested struct.
++ struct CAllocatorInfo {                         // Ego_r.pdb: 28 bytes
++  long                  MaxAllocSize;            // +0x00
++  long                  MinChunkSize;            // +0x04
++  long                  InitialSize;             // +0x08
++  long                  Alignment;               // +0x0c
++  unsigned long         Flags;                   // +0x10 allocator type index (0..14)
++  unsigned long         InternalFlags;           // +0x14 bit 1: fixed-size allocator
++  CMemoryAllocatorBase* PAllocator;              // +0x18
++ };
++ static CAllocatorInfo AllocatorInfo[30];
+  // Ego_r.pdb ??0CMemoryAllocator@@IAE@PAX@Z (retail 0x009F20B0).
+  CMemoryAllocator(void* heap);
+ #endif
+@@ -66,6 +66,12 @@ public:
+  unsigned long GetTotalMemoryAllocated();
+  unsigned long GetNoAllocatedAreas();
+ #endif
++#ifdef FABLE_RETAIL_CMEMORYALLOCATOR_STATISTICS
++ // Opt-in (rows 0x009F2400 / 0x009F2500 / 0x009F2610): the other statistics members, public in Ego_r.pdb and FableWin.pdb. Declarations only.
++ unsigned long GetTotalMemoryControlledByAllocator();                    // 0x009F2400
++ unsigned long GetNoFreeAreas();                                         // 0x009F2500
++ unsigned long GetHeaderOverhead();                                      // 0x009F2610
++#endif
+ #ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
+  // Original FableWin Get018a4e40; OnFailedAllocation030bf3a0.
+  static CMemoryAllocator* FABLE_FASTCALL Get(){return PMemoryAllocator;}
+diff --git a/rebuild/include/engine/CRangeCompressor.h b/rebuild/include/engine/CRangeCompressor.h
+index bb7e13e2df..01c85a2469 100644
+--- a/rebuild/include/engine/CRangeCompressor.h
++++ b/rebuild/include/engine/CRangeCompressor.h
+@@ -24,6 +24,15 @@ public:
+     static double __fastcall GetTotalDecompressTime();
+     static long __fastcall GetTotalDecompressData();
+ private:
++#ifdef FABLE_RETAIL_CRANGECOMPRESSOR_BLOCKSIZEMASKS
++    // Opt-in (rows 0x00F39ED0 / 0x00F3A2E0 / 0x00F3A5D0 / 0x00F3A710 / 0x00F3A890): retail 0x013AC944 = {0, 0xff, 0xffff, 0xffffff, 0xffffffff},
++    // Ego_r.pdb / FableWin.pdb ?BlockSizeMasks@CRangeCompressor@@0PAKA (private static, 20 bytes). Declaration only.
++    static unsigned long BlockSizeMasks[5];
++    // Row 0x00F39ED0 adds the elapsed time and the byte count here: Ego_r.pdb / FableWin.pdb / Ego_d.pdb ?TotalDecompressTime@CRangeCompressor@@0NA and
++    // ?TotalDecompressData@CRangeCompressor@@0JA (private statics). Declarations only.
++    static double TotalDecompressTime;                          // 0x0143E970
++    static long TotalDecompressData;                            // 0x0143E978
++#endif
+     long GetBlockSizeFromFlags(unsigned long flags);
+     unsigned long ReadVarSizedUInt(const unsigned char* source, long bytes);
+     void WriteVarSizedUInt(unsigned long value, unsigned char* dest, long bytes);
+@@ -37,5 +46,5 @@ private:
+     long CalcBestCompressionForBlock(const CArray<unsigned long>& values, long bytes, CScriptEntry& entry);   // 0x00F3A890
+     long CalcCompressionScript(CArray<CScriptEntry>& script, const unsigned char* data, long count, long stride, long bytes);   // 0x00F3ABF0
+ };
+-FABLE_STATIC_ASSERT(sizeof(CRangeCompressor::CScriptEntry) == 24);
++FABLE_STATIC_ASSERT_AT(40, sizeof(CRangeCompressor::CScriptEntry) == 24);
+ #endif
+diff --git a/rebuild/include/stlport/fable_containers.h b/rebuild/include/stlport/fable_containers.h
+index 438735944f..b7a058612a 100644
+--- a/rebuild/include/stlport/fable_containers.h
++++ b/rebuild/include/stlport/fable_containers.h
+@@ -4201,4 +4201,36 @@ namespace std { template<> vector<long>& vector<long>::operator=(const vector<lo
+ // TU gets one binder2nd whichever of the two headers it includes first.
+ #include "stlport/member_binders.h"
+ #endif
++#ifdef FABLE_RETAIL_STLP_VECTOR_ULONG_RESIZE_ERASE_SIZE_OWNERS
++// Per-TU opt-in (rows 0x00F3A5D0 / 0x00F3A710 CRangeCompressor): the two members keep STLport's bodies, and the out-of-line copies are the
++// size-optimized ones of the owners 0x00464931 (resize) and 0x0046496F (erase, with a frame pointer), as in retail. It needs
++// FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27, so that the erase copy expands the two copy helpers, as the row 0x0046496F does.
++// This block ends with optimize("", on). Set any TU optimization pragma after including this header.
++#ifndef FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27
++#ifdef _MSC_VER   // cl 13.10 under Wine hangs on #error and prints nothing; C2065 ends at once and prints the name
++typedef char FableStlpVectorUlongResizeEraseGuard[FABLE_RETAIL_STLP_VECTOR_ULONG_RESIZE_ERASE_SIZE_OWNERS_needs_ERASE_COPY_PASS27];
++#else
++#error FABLE_RETAIL_STLP_VECTOR_ULONG_RESIZE_ERASE_SIZE_OWNERS needs FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27
++#endif
++#endif
++namespace std {
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#pragma optimize("y", off)
++#endif
++template<> inline vector<unsigned long>::iterator vector<unsigned long>::erase(iterator first,iterator last) {
++    iterator result=__copy_ptrs(last,this->_M_finish,first,_IsPODType());
++    _Destroy(result,this->_M_finish);this->_M_finish=result;return first;
++}
++#ifdef _MSC_VER
++#pragma optimize("y", on)
++#endif
++template<> inline void vector<unsigned long>::resize(size_type n,const unsigned long& x) {
++    if(n<size())erase(begin()+n,end());else _M_fill_insert(end(),n-size(),x);
++}
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
++}
++#endif
+ #endif
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_Update_0090d030.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_Update_0090d030.cpp
+index 642c6a69c2..131d0ea33b 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_Update_0090d030.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_Update_0090d030.cpp
+@@ -100,7 +100,7 @@ extern const char* GossipGreetingsNear[];          // 0x0138C3C4 (2 entries)
+ extern const char* GossipGreetingsFar[];           // 0x0138C3CC (4)
+ extern const char* GossipTalkAnimsRare[];          // 0x0138C3DC (1)
+ extern const char* GossipTalkAnims[];              // 0x0138C3E0 (10)
+-extern const char* GossipInteractions[];           // 0x0138C408 (9)
++extern const char* GossipInteractions[9];          // 0x0138C408 (9)
+ 
+ void CAIStateGroup_MinionGossip::Update()
+ {
+diff --git a/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f20b0.cpp b/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f20b0.cpp
+index 7a76931155..9c7dfc2704 100644
+--- a/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f20b0.cpp
++++ b/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f20b0.cpp
+@@ -7,7 +7,7 @@
+ //   CMemoryAllocatorVariableSize ctor 0x00A65930; CMemoryAllocatorBase virtual slot 3 (+0xc) GetAllocationSize(void*);
+ //   __allmul 0x00BFEB50 (compiler helper for the 64-bit size product); malloc 0x00BFEA0E.
+ // Layout: engine/CMemoryAllocator.h with FABLE_RETAIL_CMEMORYALLOCATOR_CTOR (Ego_r.pdb storage, 0x49c bytes; CAllocatorInfo
+-//   0x1c bytes, table g_AllocatorInfo at 0x01396868: Flags +0x10 is the allocator type index 0..14, InternalFlags bit 1 =
++//   0x1c bytes, table AllocatorInfo at 0x01396868: Flags +0x10 is the allocator type index 0..14, InternalFlags bit 1 =
+ //   fixed size; CAllocSizeToAllocator 8 bytes). The Heap member (+0x408) is never written by this constructor.
+ // Shape: MemoryAllocated is zeroed twice (initialiser list, then the body after the table clears). Loop 1 creates the
+ //   sub-allocators; a fixed-size one reports its real area size (GetAllocationSize(0)), which becomes the record's
+@@ -19,7 +19,7 @@
+ //   into one block after register allocation, and only with both arms present does `size` outrank `a` (size -> edx,
+ //   a -> ebx), which in turn splits the zero constant early so that it keeps ebx through loop 1 (heap, i and the fixed-size
+ //   flag stay in memory: the flag's store at [esp+0x13] is dead).
+-// Names: g_allocatorLock / g_AllocatorInfo are descriptive (no PDB name found; same spellings as the landed sibling rows).
++// Names: AllocatorInfo is Ego_r.pdb / FableWin.pdb ?AllocatorInfo@CMemoryAllocator@@1PAUCAllocatorInfo@1@A; g_allocatorLock is descriptive (the sibling rows' spelling).
+ #define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
+ #define FABLE_RETAIL_CMEMORYALLOCATORBASE_OPERATOR_NEW
+ #define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CLASS
+@@ -52,7 +52,7 @@ CMemoryAllocator::CMemoryAllocator(void* heap)
+     MemoryAllocated = 0;
+     NoAllocators = 30;
+     for (unsigned long i = 0; i < NoAllocators; ++i) {
+-        CAllocatorInfo& info = g_AllocatorInfo[i];
++        CAllocatorInfo& info = AllocatorInfo[i];
+         if (info.MaxAllocSize == 0)
+             continue;
+         bool fixedSize = ((info.InternalFlags >> 1) & 1) != 0;
+@@ -79,14 +79,14 @@ CMemoryAllocator::CMemoryAllocator(void* heap)
+         AllocSizeToAllocator[type] = (CAllocSizeToAllocator*)malloc((maxSize + 2) * sizeof(CAllocSizeToAllocator));
+         for (long size = 0; size <= maxSize + 1; ++size) {
+             for (long a = 0; (unsigned long)a < NoAllocators; ++a) {
+-                CAllocatorInfo& info = g_AllocatorInfo[a];
++                CAllocatorInfo& info = AllocatorInfo[a];
+                 if (info.Flags != (unsigned long)type)
+                     continue;
+                 bool fixedSize = ((info.InternalFlags >> 1) & 1) != 0;
+                 if (fixedSize) {
+                     long minSize = 0;
+                     if (a > 0)
+-                        minSize = g_AllocatorInfo[a - 1].MaxAllocSize + 1;
++                        minSize = AllocatorInfo[a - 1].MaxAllocSize + 1;
+                     if (size >= minSize && size <= info.MaxAllocSize) {
+                         AllocSizeToAllocator[type][size].PAllocator = info.PAllocator;
+                         AllocSizeToAllocator[type][size].ID = (unsigned char)a;
+diff --git a/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f2310.cpp b/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f2310.cpp
+index bf9eb4898d..942913e862 100644
+--- a/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f2310.cpp
++++ b/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f2310.cpp
+@@ -3,7 +3,7 @@
+ // Leaf: ??1CMemoryAllocator@@IAE@XZ
+ // Callees: free @ 0x00BFEA14, the sub-allocator release @ 0x00A66750 (`__fastcall`, the allocator in ecx; the class operator delete
+ //   that the landed CMemoryAllocatorFixedSize `??_G` also calls), KERNEL32 DeleteCriticalSection (IAT 0x0143FDE4) on the lock 0x013CAA70.
+-// Globals: CAllocatorInfo table (0x1c-byte entries) whose PAllocator of entry 0 sits at 0x01396880.
++// Globals: CMemoryAllocator::AllocatorInfo 0x01396868 (Ego_r.pdb + FableWin.pdb; 28-byte records, PAllocator of record 0 at 0x01396880). Was a global stand-in.
+ // Layout (PDB CMemoryAllocator, 0x49c, no vtable): MemoryAuditBuffer +0x404, NoAllocators +0x410, AllocSizeToAllocator*[15] +0x460.
+ // Shape: the info loop re-reads NoAllocators after each call (table walked by ebx += 0x1c); the 15-entry loop becomes a pointer walk with a countdown.
+ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* section);   // IAT 0x0143FDE4
+@@ -11,37 +11,16 @@ extern "C" void __cdecl free(void* p);
+ extern unsigned char g_allocatorLock[24];   // 0x013CAA70
+ struct CMemoryAllocatorBase;
+ void __fastcall ReleaseAllocator(CMemoryAllocatorBase* allocator);   // 0x00A66750
+-struct CAllocatorInfo {
+-    long MaxAllocSize;
+-    long MinChunkSize;
+-    long InitialSize;
+-    long Alignment;
+-    unsigned long Flags;
+-    unsigned long InternalFlags;
+-    CMemoryAllocatorBase* PAllocator;
+-};
+-extern CAllocatorInfo g_AllocatorInfo[];   // 0x01396868 (PAllocator of entry 0 at 0x01396880)
+-struct CAllocSizeToAllocator;
+-class CMemoryAllocator { public:
+-    unsigned long          MemoryAllocatedPerTrackingID[256];   // +0x000
+-    unsigned long          MemoryAllocated;                     // +0x400
+-    void**                 MemoryAuditBuffer;                   // +0x404
+-    void*                  Heap;                                // +0x408
+-    unsigned long          NoAllocations;                       // +0x40c
+-    unsigned long          NoAllocators;                        // +0x410
+-    unsigned char          CurrentTrackingID;                   // +0x414
+-    bool                   AllocatorExists[15];                 // +0x415
+-    long                   MaxFixedAllocationSizes[15];         // +0x424
+-    CAllocSizeToAllocator* AllocSizeToAllocator[15];            // +0x460
+-protected:
+-    ~CMemoryAllocator();   // NF533 (R522-7 access respell): protected, Ego_r / FableWin ??1CMemoryAllocator@@IAE@XZ (the spelling 0x009F2B20 binds)
+-};
++#define FABLE_RETAIL_CMEMORYALLOCATOR_CTOR
++#define FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE
++#include "engine/CMemoryAllocator.h"
++
+ CMemoryAllocator::~CMemoryAllocator()
+ {
+     if (MemoryAuditBuffer)
+         free(MemoryAuditBuffer);
+     for (unsigned long i = 0; i < NoAllocators; ++i)
+-        ReleaseAllocator(g_AllocatorInfo[i].PAllocator);
++        ReleaseAllocator(AllocatorInfo[i].PAllocator);
+     for (int j = 0; j < 15; ++j)
+         if (AllocSizeToAllocator[j])
+             free(AllocSizeToAllocator[j]);
+diff --git a/rebuild/src/compiled/00/9f/CMemoryAllocator_GetAllocationSize_009f2390.cpp b/rebuild/src/compiled/00/9f/CMemoryAllocator_GetAllocationSize_009f2390.cpp
+index 9904a2df05..977e563c65 100644
+--- a/rebuild/src/compiled/00/9f/CMemoryAllocator_GetAllocationSize_009f2390.cpp
++++ b/rebuild/src/compiled/00/9f/CMemoryAllocator_GetAllocationSize_009f2390.cpp
+@@ -1,7 +1,8 @@
+ // CMemoryAllocator::GetAllocationSize(void* block) -- under the allocator lock, find which sub-allocator owns a tracked block (blocks inside the reserved region encode the ID in bits 24+ of their offset, others carry it in the byte at block - 5) and ask it for the size of the area (block - 4); 0 for a null block or an unknown ID (both early returns leave the lock held, as retail does)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F2390, length 110 bytes.
+ // Callees: KERNEL32 EnterCriticalSection / LeaveCriticalSection (IAT 0x0143FE0C / 0x0143FE10) on the lock 0x013CAA70, the sub-allocator's virtual slot 3 (GetAllocationSize).
+-// Globals: reserved region bounds 0x013CAAA4 / 0x013CAAA8; CAllocatorInfo table (PAllocator of entry 0 at 0x01396880, 0x1c stride).
++// Globals: reserved region bounds 0x013CAAA4 / 0x013CAAA8; CMemoryAllocator::AllocatorInfo 0x01396868
++//   (Ego_r.pdb + FableWin.pdb; 28-byte records, PAllocator +0x18). Was a global stand-in over local models.
+ // Layout (PDB CMemoryAllocator): NoAllocators +0x410.
+ // Shape: the region offset is taken as an UNSIGNED long before the shift (`shr`, a pointer difference gives `sar`); the ID is an
+ //   inline returning `unsigned char` (`movzx eax,al` before the compare).
+@@ -11,35 +12,17 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* secti
+ extern unsigned char g_allocatorLock[24];   // 0x013CAA70
+ extern unsigned char* g_pRegionStart;       // 0x013CAAA4
+ extern unsigned char* g_pRegionEnd;         // 0x013CAAA8
+-struct CMemoryAllocatorBase {
+-    virtual void v0(); virtual void v1(); virtual void v2();
+-    virtual unsigned long GetAllocationSize(void* area);
+-};
+-struct CAllocatorInfo {
+-    long MaxAllocSize;
+-    long MinChunkSize;
+-    long InitialSize;
+-    long Alignment;
+-    unsigned long Flags;
+-    unsigned long InternalFlags;
+-    CMemoryAllocatorBase* PAllocator;
+-};
+-extern CAllocatorInfo g_AllocatorInfo[];   // 0x01396868
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_CTOR
++#define FABLE_RETAIL_CMEMORYALLOCATOR_GETALLOCATIONSIZE
++#include "engine/CMemoryAllocatorBase.h"
++#include "engine/CMemoryAllocator.h"
+ FABLE_FORCEINLINE unsigned char GetAllocatorID(void* block)
+ {
+     if ((unsigned char*)block >= g_pRegionStart && (unsigned char*)block < g_pRegionEnd)
+         return (unsigned char)((unsigned long)((unsigned char*)block - g_pRegionStart) >> 24);
+     return ((unsigned char*)block)[-5];
+ }
+-class CMemoryAllocator { public:
+-    unsigned long MemoryAllocatedPerTrackingID[256];
+-    unsigned long MemoryAllocated;
+-    void** MemoryAuditBuffer;
+-    void* Heap;
+-    unsigned long NoAllocations;
+-    unsigned long NoAllocators;
+-    unsigned long GetAllocationSize(void* block);
+-};
+ unsigned long CMemoryAllocator::GetAllocationSize(void* block)
+ {
+     EnterCriticalSection(g_allocatorLock);
+@@ -48,7 +31,7 @@ unsigned long CMemoryAllocator::GetAllocationSize(void* block)
+     unsigned long id = GetAllocatorID(block);
+     if (id >= NoAllocators)
+         return 0;
+-    unsigned long size = g_AllocatorInfo[id].PAllocator->GetAllocationSize((unsigned char*)block - 4);
++    unsigned long size = AllocatorInfo[id].PAllocator->GetAllocationSize((unsigned char*)block - 4);
+     LeaveCriticalSection(g_allocatorLock);
+     return size;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9f/CMemoryAllocator_GetHeaderOverhead_009f2610.cpp b/rebuild/src/compiled/00/9f/CMemoryAllocator_GetHeaderOverhead_009f2610.cpp
+index 649c4d14ff..6c25e82e81 100644
+--- a/rebuild/src/compiled/00/9f/CMemoryAllocator_GetHeaderOverhead_009f2610.cpp
++++ b/rebuild/src/compiled/00/9f/CMemoryAllocator_GetHeaderOverhead_009f2610.cpp
+@@ -1,39 +1,23 @@
+ // CMemoryAllocator::GetHeaderOverhead() -- Sum allocator statistics under the allocator lock.
+ // Leaf: ?GetHeaderOverhead@CMemoryAllocator@@QAEKXZ
+ // Identity: Own allocator virtual slot12; VariableSize/FixedSize vtables129db1c/129db64 and original PDB GetHeaderOverhead API. Table and owner layout independently supported by destructor009f2310; NoAllocators+1040. Do not reuse mislabeled neighboring sum names.
+-#define CMemoryAllocatorBase CMemoryAllocatorBase_HeaderLayout
++// Table: CMemoryAllocator::AllocatorInfo 0x01396868 (Ego_r.pdb + FableWin.pdb, 30 records of 28 bytes, PAllocator +0x18). Was a global stand-in over local models.
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_CTOR
++#define FABLE_RETAIL_CMEMORYALLOCATOR_STATISTICS
+ #include "engine/CMemoryAllocatorBase.h"
+-#undef CMemoryAllocatorBase
++#include "engine/CMemoryAllocator.h"
+ 
+-#ifndef _MSC_VER
+-#define __stdcall
+-#define __declspec(x)
+-#endif
+-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
+-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
+-extern unsigned char g_allocatorLock[24];
+-// Layout: active allocator-base header is flattened. Restore real vptr; only getter slots6/8/12 are used. UnusedSlot names denote unmodeled entries, not recovered function names. Original PerformanceStats+4, Alignment+3092, AlignmentShift+3096 retained.
+-struct CMemoryAllocatorBase {
+-virtual unsigned long UnusedSlot00(){return 0;}
+-virtual unsigned long UnusedSlot01(){return 0;}
+-virtual unsigned long UnusedSlot02(){return 0;}
+-virtual unsigned long UnusedSlot03(){return 0;}
+-virtual unsigned long UnusedSlot04(){return 0;}
+-virtual unsigned long UnusedSlot05(){return 0;}
+-virtual unsigned long GetTotalMemoryControlledByAllocator(){return 0;}
+-virtual unsigned long UnusedSlot07(){return 0;}
+-virtual unsigned long GetNoFreeAreas(){return 0;}
+-virtual unsigned long UnusedSlot09(){return 0;}
+-virtual unsigned long UnusedSlot10(){return 0;}
+-virtual unsigned long UnusedSlot11(){return 0;}
+-virtual unsigned long GetHeaderOverhead(){return 0;}
+-unsigned char PerformanceStats[0xc10];unsigned long Alignment,AlignmentShift;
+-};
+-struct CAllocatorInfo {long MaxAllocSize,MinChunkSize,InitialSize,Alignment;unsigned long Flags,InternalFlags;CMemoryAllocatorBase* PAllocator;};
+-// Layout: existing table g_AllocatorInfo01396868 has original PAllocator at+24, stride28; original global name unproven. Critical-section name is an established descriptive binding.
+-extern CAllocatorInfo g_AllocatorInfo[];
+-class CMemoryAllocator {public:
+- unsigned long MemoryAllocatedPerTrackingID[256],MemoryAllocated;void** MemoryAuditBuffer;void* Heap;unsigned long NoAllocations,NoAllocators;
+- unsigned long GetTotalMemoryControlledByAllocator();unsigned long GetNoFreeAreas();unsigned long GetHeaderOverhead();
+-};
+-unsigned long CMemoryAllocator::GetHeaderOverhead(){unsigned long total=0;EnterCriticalSection(g_allocatorLock);for(unsigned long i=0;i<NoAllocators;++i)total+=g_AllocatorInfo[i].PAllocator->GetHeaderOverhead();LeaveCriticalSection(g_allocatorLock);return total;}
+\ No newline at end of file
++extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);   // IAT 0x0143FE0C
++extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);   // IAT 0x0143FE10
++extern unsigned char g_allocatorLock[24];   // 0x013CAA70: the allocator critical section (descriptive; the 0x009F2310 / 0x009F2450 spelling)
++
++unsigned long CMemoryAllocator::GetHeaderOverhead()
++{
++    unsigned long total = 0;
++    EnterCriticalSection(g_allocatorLock);
++    for (unsigned long i = 0; i < NoAllocators; ++i)
++        total += AllocatorInfo[i].PAllocator->GetHeaderOverhead();   // CMemoryAllocatorBase virtual slot 12
++    LeaveCriticalSection(g_allocatorLock);
++    return total;
++}
+diff --git a/rebuild/src/compiled/00/9f/CMemoryAllocator_GetNoFreeAreas_009f2500.cpp b/rebuild/src/compiled/00/9f/CMemoryAllocator_GetNoFreeAreas_009f2500.cpp
+index 00711f317f..d38d77bf23 100644
+--- a/rebuild/src/compiled/00/9f/CMemoryAllocator_GetNoFreeAreas_009f2500.cpp
++++ b/rebuild/src/compiled/00/9f/CMemoryAllocator_GetNoFreeAreas_009f2500.cpp
+@@ -1,39 +1,23 @@
+ // CMemoryAllocator::GetNoFreeAreas() -- Sum allocator statistics under the allocator lock.
+ // Leaf: ?GetNoFreeAreas@CMemoryAllocator@@QAEKXZ
+ // Identity: Own allocator virtual slot8; VariableSize/FixedSize vtables129db1c/129db64 and original PDB GetNoFreeAreas API. Table and owner layout independently supported by destructor009f2310; NoAllocators+1040. Do not reuse mislabeled neighboring sum names.
+-#define CMemoryAllocatorBase CMemoryAllocatorBase_HeaderLayout
++// Table: CMemoryAllocator::AllocatorInfo 0x01396868 (Ego_r.pdb + FableWin.pdb, 30 records of 28 bytes, PAllocator +0x18). Was a global stand-in over local models.
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_CTOR
++#define FABLE_RETAIL_CMEMORYALLOCATOR_STATISTICS
+ #include "engine/CMemoryAllocatorBase.h"
+-#undef CMemoryAllocatorBase
++#include "engine/CMemoryAllocator.h"
+ 
+-#ifndef _MSC_VER
+-#define __stdcall
+-#define __declspec(x)
+-#endif
+-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
+-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
+-extern unsigned char g_allocatorLock[24];
+-// Layout: active allocator-base header is flattened. Restore real vptr; only getter slots6/8/12 are used. UnusedSlot names denote unmodeled entries, not recovered function names. Original PerformanceStats+4, Alignment+3092, AlignmentShift+3096 retained.
+-struct CMemoryAllocatorBase {
+-virtual unsigned long UnusedSlot00(){return 0;}
+-virtual unsigned long UnusedSlot01(){return 0;}
+-virtual unsigned long UnusedSlot02(){return 0;}
+-virtual unsigned long UnusedSlot03(){return 0;}
+-virtual unsigned long UnusedSlot04(){return 0;}
+-virtual unsigned long UnusedSlot05(){return 0;}
+-virtual unsigned long GetTotalMemoryControlledByAllocator(){return 0;}
+-virtual unsigned long UnusedSlot07(){return 0;}
+-virtual unsigned long GetNoFreeAreas(){return 0;}
+-virtual unsigned long UnusedSlot09(){return 0;}
+-virtual unsigned long UnusedSlot10(){return 0;}
+-virtual unsigned long UnusedSlot11(){return 0;}
+-virtual unsigned long GetHeaderOverhead(){return 0;}
+-unsigned char PerformanceStats[0xc10];unsigned long Alignment,AlignmentShift;
+-};
+-struct CAllocatorInfo {long MaxAllocSize,MinChunkSize,InitialSize,Alignment;unsigned long Flags,InternalFlags;CMemoryAllocatorBase* PAllocator;};
+-// Layout: existing table g_AllocatorInfo01396868 has original PAllocator at+24, stride28; original global name unproven. Critical-section name is an established descriptive binding.
+-extern CAllocatorInfo g_AllocatorInfo[];
+-class CMemoryAllocator {public:
+- unsigned long MemoryAllocatedPerTrackingID[256],MemoryAllocated;void** MemoryAuditBuffer;void* Heap;unsigned long NoAllocations,NoAllocators;
+- unsigned long GetTotalMemoryControlledByAllocator();unsigned long GetNoFreeAreas();unsigned long GetHeaderOverhead();
+-};
+-unsigned long CMemoryAllocator::GetNoFreeAreas(){unsigned long total=0;EnterCriticalSection(g_allocatorLock);for(unsigned long i=0;i<NoAllocators;++i)total+=g_AllocatorInfo[i].PAllocator->GetNoFreeAreas();LeaveCriticalSection(g_allocatorLock);return total;}
+\ No newline at end of file
++extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);   // IAT 0x0143FE0C
++extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);   // IAT 0x0143FE10
++extern unsigned char g_allocatorLock[24];   // 0x013CAA70: the allocator critical section (descriptive; the 0x009F2310 / 0x009F2450 spelling)
++
++unsigned long CMemoryAllocator::GetNoFreeAreas()
++{
++    unsigned long total = 0;
++    EnterCriticalSection(g_allocatorLock);
++    for (unsigned long i = 0; i < NoAllocators; ++i)
++        total += AllocatorInfo[i].PAllocator->GetNoFreeAreas();   // CMemoryAllocatorBase virtual slot 8
++    LeaveCriticalSection(g_allocatorLock);
++    return total;
++}
+diff --git a/rebuild/src/compiled/00/9f/CMemoryAllocator_GetTotalMemoryAllocated_009f2450.cpp b/rebuild/src/compiled/00/9f/CMemoryAllocator_GetTotalMemoryAllocated_009f2450.cpp
+index 9b4ed031a4..964e60ae9b 100644
+--- a/rebuild/src/compiled/00/9f/CMemoryAllocator_GetTotalMemoryAllocated_009f2450.cpp
++++ b/rebuild/src/compiled/00/9f/CMemoryAllocator_GetTotalMemoryAllocated_009f2450.cpp
+@@ -23,7 +23,7 @@ unsigned long CMemoryAllocator::GetTotalMemoryAllocated()
+     unsigned long total = 0;
+     EnterCriticalSection(g_allocatorLock);
+     for (unsigned long i = 0; i < NoAllocators; ++i)
+-        total += g_AllocatorInfo[i].PAllocator->GetTotalMemoryAllocated();
++        total += AllocatorInfo[i].PAllocator->GetTotalMemoryAllocated();
+     LeaveCriticalSection(g_allocatorLock);
+     return total;
+ }
+diff --git a/rebuild/src/compiled/00/9f/CMemoryAllocator_GetTotalMemoryControlledByAllocator_009f2400.cpp b/rebuild/src/compiled/00/9f/CMemoryAllocator_GetTotalMemoryControlledByAllocator_009f2400.cpp
+index 65c90e524b..cf7e961362 100644
+--- a/rebuild/src/compiled/00/9f/CMemoryAllocator_GetTotalMemoryControlledByAllocator_009f2400.cpp
++++ b/rebuild/src/compiled/00/9f/CMemoryAllocator_GetTotalMemoryControlledByAllocator_009f2400.cpp
+@@ -1,39 +1,23 @@
+ // CMemoryAllocator::GetTotalMemoryControlledByAllocator() -- Sum allocator statistics under the allocator lock.
+ // Leaf: ?GetTotalMemoryControlledByAllocator@CMemoryAllocator@@QAEKXZ
+ // Identity: Own allocator virtual slot6; VariableSize/FixedSize vtables129db1c/129db64 and original PDB GetTotalMemoryControlledByAllocator API. Table and owner layout independently supported by destructor009f2310; NoAllocators+1040. Do not reuse mislabeled neighboring sum names.
+-#define CMemoryAllocatorBase CMemoryAllocatorBase_HeaderLayout
++// Table: CMemoryAllocator::AllocatorInfo 0x01396868 (Ego_r.pdb + FableWin.pdb, 30 records of 28 bytes, PAllocator +0x18). Was a global stand-in over local models.
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_CTOR
++#define FABLE_RETAIL_CMEMORYALLOCATOR_STATISTICS
+ #include "engine/CMemoryAllocatorBase.h"
+-#undef CMemoryAllocatorBase
++#include "engine/CMemoryAllocator.h"
+ 
+-#ifndef _MSC_VER
+-#define __stdcall
+-#define __declspec(x)
+-#endif
+-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
+-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
+-extern unsigned char g_allocatorLock[24];
+-// Layout: active allocator-base header is flattened. Restore real vptr; only getter slots6/8/12 are used. UnusedSlot names denote unmodeled entries, not recovered function names. Original PerformanceStats+4, Alignment+3092, AlignmentShift+3096 retained.
+-struct CMemoryAllocatorBase {
+-virtual unsigned long UnusedSlot00(){return 0;}
+-virtual unsigned long UnusedSlot01(){return 0;}
+-virtual unsigned long UnusedSlot02(){return 0;}
+-virtual unsigned long UnusedSlot03(){return 0;}
+-virtual unsigned long UnusedSlot04(){return 0;}
+-virtual unsigned long UnusedSlot05(){return 0;}
+-virtual unsigned long GetTotalMemoryControlledByAllocator(){return 0;}
+-virtual unsigned long UnusedSlot07(){return 0;}
+-virtual unsigned long GetNoFreeAreas(){return 0;}
+-virtual unsigned long UnusedSlot09(){return 0;}
+-virtual unsigned long UnusedSlot10(){return 0;}
+-virtual unsigned long UnusedSlot11(){return 0;}
+-virtual unsigned long GetHeaderOverhead(){return 0;}
+-unsigned char PerformanceStats[0xc10];unsigned long Alignment,AlignmentShift;
+-};
+-struct CAllocatorInfo {long MaxAllocSize,MinChunkSize,InitialSize,Alignment;unsigned long Flags,InternalFlags;CMemoryAllocatorBase* PAllocator;};
+-// Layout: existing table g_AllocatorInfo01396868 has original PAllocator at+24, stride28; original global name unproven. Critical-section name is an established descriptive binding.
+-extern CAllocatorInfo g_AllocatorInfo[];
+-class CMemoryAllocator {public:
+- unsigned long MemoryAllocatedPerTrackingID[256],MemoryAllocated;void** MemoryAuditBuffer;void* Heap;unsigned long NoAllocations,NoAllocators;
+- unsigned long GetTotalMemoryControlledByAllocator();unsigned long GetNoFreeAreas();unsigned long GetHeaderOverhead();
+-};
+-unsigned long CMemoryAllocator::GetTotalMemoryControlledByAllocator(){unsigned long total=0;EnterCriticalSection(g_allocatorLock);for(unsigned long i=0;i<NoAllocators;++i)total+=g_AllocatorInfo[i].PAllocator->GetTotalMemoryControlledByAllocator();LeaveCriticalSection(g_allocatorLock);return total;}
+\ No newline at end of file
++extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);   // IAT 0x0143FE0C
++extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);   // IAT 0x0143FE10
++extern unsigned char g_allocatorLock[24];   // 0x013CAA70: the allocator critical section (descriptive; the 0x009F2310 / 0x009F2450 spelling)
++
++unsigned long CMemoryAllocator::GetTotalMemoryControlledByAllocator()
++{
++    unsigned long total = 0;
++    EnterCriticalSection(g_allocatorLock);
++    for (unsigned long i = 0; i < NoAllocators; ++i)
++        total += AllocatorInfo[i].PAllocator->GetTotalMemoryControlledByAllocator();   // CMemoryAllocatorBase virtual slot 6
++    LeaveCriticalSection(g_allocatorLock);
++    return total;
++}
+diff --git a/rebuild/src/compiled/00/9f/CMemoryAllocator_InternalDeallocate_009f2920.cpp b/rebuild/src/compiled/00/9f/CMemoryAllocator_InternalDeallocate_009f2920.cpp
+index f925f4d714..57f2a56d80 100644
+--- a/rebuild/src/compiled/00/9f/CMemoryAllocator_InternalDeallocate_009f2920.cpp
++++ b/rebuild/src/compiled/00/9f/CMemoryAllocator_InternalDeallocate_009f2920.cpp
+@@ -3,7 +3,8 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F2920, length 155 bytes.
+ // Callees: CMemoryAllocator::GetAllocationSize @ 0x009F2390 (twice, the first result discarded -- the same inline debug-info accessor as the
+ //   landed InitDebugInfo 0x009F28D0), the sub-allocator's virtual slots 3 (GetAllocationSize) and 1 (Deallocate).
+-// Globals: reserved region bounds 0x013CAAA4 / 0x013CAAA8; CAllocatorInfo table (PAllocator of entry 0 at 0x01396880).
++// Globals: reserved region bounds 0x013CAAA4 / 0x013CAAA8; CMemoryAllocator::AllocatorInfo 0x01396868
++//   (Ego_r.pdb + FableWin.pdb; 28-byte records, PAllocator +0x18). Was a global stand-in over local models.
+ // Layout (PDB CMemoryAllocator): MemoryAllocatedPerTrackingID[256] +0, NoAllocations +0x40c, NoAllocators +0x410; the debug info
+ //   (guard, tracking ID, size) is the 12 bytes at block + size - 0x14.
+ // Shape: the area (block - 4) is computed up front into ebp; the fill is the memset intrinsic (`rep stosd ; rep stosb` with 0xCDCDCDCD).
+@@ -11,22 +12,12 @@
+ #include <string.h>
+ extern unsigned char* g_pRegionStart;       // 0x013CAAA4
+ extern unsigned char* g_pRegionEnd;         // 0x013CAAA8
+-struct CMemoryAllocatorBase {
+-    virtual void* Allocate(unsigned long size);
+-    virtual void Deallocate(void* area);
+-    virtual void v2();
+-    virtual unsigned long GetAllocationSize(void* area);
+-};
+-struct CAllocatorInfo {
+-    long MaxAllocSize;
+-    long MinChunkSize;
+-    long InitialSize;
+-    long Alignment;
+-    unsigned long Flags;
+-    unsigned long InternalFlags;
+-    CMemoryAllocatorBase* PAllocator;
+-};
+-extern CAllocatorInfo g_AllocatorInfo[];   // 0x01396868
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_CTOR
++#define FABLE_RETAIL_CMEMORYALLOCATOR_GETALLOCATIONSIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE
++#include "engine/CMemoryAllocatorBase.h"
++#include "engine/CMemoryAllocator.h"
+ struct SDebugInfo {
+     long          Guard;
+     unsigned long TrackingID;
+@@ -38,30 +29,18 @@ FABLE_FORCEINLINE unsigned char GetAllocatorID(void* block)
+         return (unsigned char)((unsigned long)((unsigned char*)block - g_pRegionStart) >> 24);
+     return ((unsigned char*)block)[-5];
+ }
+-class CMemoryAllocator { public:
+-    unsigned long MemoryAllocatedPerTrackingID[256];
+-    unsigned long MemoryAllocated;
+-    void** MemoryAuditBuffer;
+-    void* Heap;
+-    unsigned long NoAllocations;
+-    unsigned long NoAllocators;
+-    unsigned long GetAllocationSize(void* block);
+-    FABLE_FORCEINLINE SDebugInfo* GetDebugInfo(void* block)
+-    {
+-        GetAllocationSize(block);
+-        return (SDebugInfo*)((unsigned char*)block + GetAllocationSize(block) - 0x14);
+-    }
+-    protected:
+-    void InternalDeallocate(void* block);
+-    public:
+-};
++FABLE_FORCEINLINE SDebugInfo* GetDebugInfo(CMemoryAllocator* allocator, void* block)
++{
++    allocator->GetAllocationSize(block);
++    return (SDebugInfo*)((unsigned char*)block + allocator->GetAllocationSize(block) - 0x14);
++}
+ void CMemoryAllocator::InternalDeallocate(void* block)
+ {
+     void* area = (unsigned char*)block - 4;
+     unsigned long id = GetAllocatorID(block);
+     if (id < NoAllocators) {
+-        CMemoryAllocatorBase* allocator = g_AllocatorInfo[id].PAllocator;
+-        SDebugInfo* info = GetDebugInfo(block);
++        CMemoryAllocatorBase* allocator = AllocatorInfo[id].PAllocator;
++        SDebugInfo* info = GetDebugInfo(this, block);
+         MemoryAllocatedPerTrackingID[info->TrackingID] -= info->Size;
+         memset(area, 0xcd, allocator->GetAllocationSize(area));
+         allocator->Deallocate(area);
+diff --git a/rebuild/src/compiled/00/f3/CRangeCompressor_CalcBestCompressionForBlock_00f3a890.cpp b/rebuild/src/compiled/00/f3/CRangeCompressor_CalcBestCompressionForBlock_00f3a890.cpp
+index 9f6884e2a3..9148b7d7da 100644
+--- a/rebuild/src/compiled/00/f3/CRangeCompressor_CalcBestCompressionForBlock_00f3a890.cpp
++++ b/rebuild/src/compiled/00/f3/CRangeCompressor_CalcBestCompressionForBlock_00f3a890.cpp
+@@ -17,6 +17,7 @@
+ // body is visible (FABLE_RETAIL_STLP_VECTOR_C) as in retail. CalcBitsNeeded uses CalcMemoryNeededBitCompressed's
+ // `bits = bit + 1; break;` form (xor esi,esi preset, lea esi,[ecx+1]); that also gives bestIndex edi and i a frame slot.
+ #define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_CRANGECOMPRESSOR_BLOCKSIZEMASKS   // BlockSizeMasks 0x013AC944, ?BlockSizeMasks@CRangeCompressor@@0PAKA
+ #include "engine/CRangeCompressor.h"
+ 
+ inline long CRangeCompressor::GetBlockSizeFromFlags(unsigned long flags)
+@@ -55,7 +56,6 @@ inline long CRangeCompressor::CalcBitsNeeded(const CArray<unsigned long>& values
+ }
+ 
+ #pragma auto_inline(off)
+-extern const unsigned long g_RangeCompressorByteMasks[];   // 0x013AC944 {0, 0xff, 0xffff, 0xffffff, 0xffffffff}
+ 
+ long CRangeCompressor::CalcMemoryNeededBitCompressed(const CArray<unsigned long>& values)   // 0x00F3A270 (landed)
+ {
+@@ -92,10 +92,10 @@ void CRangeCompressor::TestRangeBias(const CArray<unsigned long>& values, CArray
+     }
+     unsigned long bias = minU;
+     if (maxU - minU > (unsigned long)(maxS - minS))
+-        bias = minS & g_RangeCompressorByteMasks[bytes];
++        bias = minS & BlockSizeMasks[bytes];
+     work.resize(values.size());
+     for (unsigned long j = 0; j < values.size(); ++j)
+-        work[j] = (values[j] - bias) & g_RangeCompressorByteMasks[bytes];
++        work[j] = (values[j] - bias) & BlockSizeMasks[bytes];
+     if (!(entry.Flags & 0x10)) {
+         entry.RangeBias = bias;
+         entry.Flags |= 1;
+@@ -106,7 +106,7 @@ void CRangeCompressor::TestRangeBias(const CArray<unsigned long>& values, CArray
+ 
+ void CRangeCompressor::TestRedundantBitStrip(const CArray<unsigned long>& values, CArray<unsigned long>& work, CScriptEntry& entry, long bytes)   // 0x00F3A710 (landed)
+ {
+-    unsigned long allClear = g_RangeCompressorByteMasks[bytes];
++    unsigned long allClear = BlockSizeMasks[bytes];
+     unsigned long allSet = allClear;
+     work.resize(values.size(), 0);
+     for (unsigned long i = 0; i < values.size(); ++i) {
+@@ -150,7 +150,7 @@ void CRangeCompressor::TestRedundantBitStrip(const CArray<unsigned long>& values
+             }
+             if (setAfterClear) {
+                 entry.Flags |= 4;
+-                entry.ShuffleMask = ~redundant & g_RangeCompressorByteMasks[bytes];
++                entry.ShuffleMask = ~redundant & BlockSizeMasks[bytes];
+                 entry.Flags &= ~2;
+                 return;
+             }
+diff --git a/rebuild/src/compiled/00/f3/CRangeCompressor_Compress_00f3a2e0.cpp b/rebuild/src/compiled/00/f3/CRangeCompressor_Compress_00f3a2e0.cpp
+index a5fff376ef..faf95e96f0 100644
+--- a/rebuild/src/compiled/00/f3/CRangeCompressor_Compress_00f3a2e0.cpp
++++ b/rebuild/src/compiled/00/f3/CRangeCompressor_Compress_00f3a2e0.cpp
+@@ -2,102 +2,81 @@
+ // Leaf: ?Compress@CRangeCompressor@@AAEJPBEJJPAEABV?$CArray@UCScriptEntry@CRangeCompressor@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F3A2E0, length 752 bytes (ret 0x14); PDB
+ // ?Compress@CRangeCompressor@@AAEJPBEJJPAEABV?$CArray@UCScriptEntry@CRangeCompressor@@@@@Z.
+-// Callees: CalcShuffleOperations 0x00F39E50 (landed); data: the byte-width masks 0x013AC944 (the landed
+-// TestRedundantBitStrip's g_RangeCompressorByteMasks).
+-// Layout: retail CArray {begin, end, capacity}; CScriptEntry (24 bytes) Flags +0, BitsNeeded +4, Bias +8 (range bias
+-// minimum), GapStart +0x0C, KeptMask +0x10, SetMask +0x14 (named from the landed TestRedundantBitStrip /
+-// TestRangeBias). Column i of the source starts i * blockSize bytes in; its values are `stride` bytes apart.
++// Callees: CalcShuffleOperations 0x00F39E50 (landed); data: the byte-width masks 0x013AC944 (CRangeCompressor::BlockSizeMasks).
++// Layout: engine/CRangeCompressor.h (CScriptEntry: 24 bytes, Ego_r.pdb member names; CArray<T> is a public STLport vector). Column i of the source starts i * blockSize bytes in; its values are `stride` bytes apart.
+ // Shape: the entry is a `const CScriptEntry&` bound once per column (indexing entries[i] at every use re-reads the
+ // array's begin after each byte store to dest); the column's values are read at `source + j * stride` (a pointer local
+ // initialised before the loop is loaded ahead of the count test).
+-template<class T> class CArray { public:
+-    T* m_begin; T* m_end; T* m_capacity;
+-    unsigned long Size() const { return (unsigned long)(m_end - m_begin); }
+-    const T& operator[](unsigned long i) const { return m_begin[i]; }
+-};
+-extern const unsigned long g_RangeCompressorByteMasks[];      // 0x013AC944
++#define FABLE_RETAIL_CRANGECOMPRESSOR_BLOCKSIZEMASKS   // BlockSizeMasks 0x013AC944, ?BlockSizeMasks@CRangeCompressor@@0PAKA
++#include "engine/CRangeCompressor.h"
+ 
+-struct CRangeCompressor {
+-    struct CScriptEntry {
+-        unsigned long Flags;        // +0x00
+-        long BitsNeeded;            // +0x04
+-        unsigned long Bias;         // +0x08
+-        long GapStart;              // +0x0C
+-        unsigned long KeptMask;     // +0x10
+-        unsigned long SetMask;      // +0x14
+-    };
+-    long GetBlockSizeFromFlags(unsigned long flags)
+-    {
+-        if (flags & 0x40)
+-            return 4;
+-        return (flags & 0x20) ? 2 : 1;
+-    }
+-    void WriteValue(unsigned char* dest, unsigned long value, long blockSize)
+-    {
+-        if (blockSize == 4)
+-            *(unsigned long*)dest = value;
+-        else if (blockSize == 2)
+-            *(unsigned short*)dest = (unsigned short)value;
+-        else
+-            *dest = (unsigned char)value;
+-    }
+-    unsigned long ReadValue(const unsigned char* source, long blockSize)
+-    {
+-        if (blockSize == 4)
+-            return *(const unsigned long*)source;
+-        if (blockSize == 2)
+-            return *(const unsigned short*)source;
+-        return *source;
+-    }
+-    private:
+-    long CalcShuffleOperations(unsigned long mask, unsigned long* runMasks, unsigned long* shifts);
+-    public:
+-   // 0x00F39E50
+-    private: long Compress(const unsigned char* source, long count, long stride, unsigned char* dest, const CArray<CScriptEntry>& entries);
+-};
++// Inlined in retail (private members, Ego_r.pdb / FableWin.pdb).
++inline long CRangeCompressor::GetBlockSizeFromFlags(unsigned long flags)
++{
++    if (flags & 0x40)
++        return 4;
++    return (flags & 0x20) ? 2 : 1;
++}
++inline unsigned long CRangeCompressor::ReadVarSizedUInt(const unsigned char* source, long bytes)
++{
++    if (bytes == 4)
++        return *(const unsigned long*)source;
++    if (bytes == 2)
++        return *(const unsigned short*)source;
++    return *source;
++}
++inline void CRangeCompressor::WriteVarSizedUInt(unsigned long value, unsigned char* dest, long bytes)
++{
++    if (bytes == 4)
++        *(unsigned long*)dest = value;
++    else if (bytes == 2)
++        *(unsigned short*)dest = (unsigned short)value;
++    else
++        *dest = (unsigned char)value;
++}
+ 
+ long CRangeCompressor::Compress(const unsigned char* source, long count, long stride, unsigned char* dest, const CArray<CScriptEntry>& entries)
+ {
+     long pos = 0;
+     unsigned long runMasks[16];
+     unsigned long shifts[16];
+-    for (unsigned long i = 0; i < entries.Size(); ++i) {
++    for (unsigned long i = 0; i < entries.size(); ++i) {
+         const CScriptEntry& entry = entries[i];
+         dest[pos] = (unsigned char)entry.Flags;
+-        dest[pos + 1] = (unsigned char)entry.BitsNeeded;
++        dest[pos + 1] = (unsigned char)entry.BitCount;
+         pos += 2;
+         long runs = 0;
+         long blockSize = GetBlockSizeFromFlags(entry.Flags);
+         if (entry.Flags & 0x11) {
+-            WriteValue(dest + pos, entry.Bias, blockSize);
++            WriteVarSizedUInt(entry.RangeBias, dest + pos, blockSize);
+             pos += blockSize;
+         }
+         if (entry.Flags & 2) {
+-            dest[pos] = (unsigned char)entry.GapStart;
++            dest[pos] = (unsigned char)entry.RangeShift;
+             ++pos;
+         }
+         if (entry.Flags & 8) {
+-            WriteValue(dest + pos, entry.SetMask, blockSize);
++            WriteVarSizedUInt(entry.OrMask, dest + pos, blockSize);
+             pos += blockSize;
+         }
+         if (entry.Flags & 4) {
+-            WriteValue(dest + pos, entry.KeptMask, blockSize);
+-            runs = CalcShuffleOperations(entry.KeptMask, runMasks, shifts);
++            WriteVarSizedUInt(entry.ShuffleMask, dest + pos, blockSize);
++            runs = CalcShuffleOperations(entry.ShuffleMask, runMasks, shifts);
+             pos += blockSize;
+         }
+-        long bits = entry.BitsNeeded;
++        long bits = entry.BitCount;
+         if (bits > 0) {
+             unsigned long acc = 0;
+             long accBits = 0;
+             for (long j = 0; j < count; ++j) {
+-                unsigned long value = ReadValue(source + j * stride, blockSize);
++                unsigned long value = ReadVarSizedUInt(source + j * stride, blockSize);
+                 unsigned long flags = entry.Flags;
+                 if (flags & 0x10)
+-                    value = (value - entry.Bias) & g_RangeCompressorByteMasks[blockSize];
++                    value = (value - entry.RangeBias) & BlockSizeMasks[blockSize];
+                 if (flags & 8)
+-                    value &= ~entry.SetMask;
++                    value &= ~entry.OrMask;
+                 if (flags & 2)
+-                    value >>= entry.GapStart;
++                    value >>= entry.RangeShift;
+                 else if (flags & 4) {
+                     unsigned long packed = 0;
+                     for (long r = 0; r < runs; ++r)
+@@ -105,7 +84,7 @@ long CRangeCompressor::Compress(const unsigned char* source, long count, long st
+                     value = packed;
+                 }
+                 if (entry.Flags & 1)
+-                    value = (value - entry.Bias) & g_RangeCompressorByteMasks[blockSize];
++                    value = (value - entry.RangeBias) & BlockSizeMasks[blockSize];
+                 if (bits == 32) {
+                     *(unsigned long*)(dest + pos) = value;
+                     pos += 4;
+diff --git a/rebuild/src/compiled/00/f3/CRangeCompressor_Decompress_00f39ed0.cpp b/rebuild/src/compiled/00/f3/CRangeCompressor_Decompress_00f39ed0.cpp
+index dda6dbbc44..fa355f8e19 100644
+--- a/rebuild/src/compiled/00/f3/CRangeCompressor_Decompress_00f39ed0.cpp
++++ b/rebuild/src/compiled/00/f3/CRangeCompressor_Decompress_00f39ed0.cpp
+@@ -1,10 +1,10 @@
+ // CRangeCompressor::Decompress(const unsigned char* data, long count, long stride, void* dest) -- undo Compress: a leading 0 byte means the data is stored raw (copied), else read each column's script entry header and unpack its count bit-packed values (unshuffle, set-mask, bias) into dest, stride bytes apart, until the 0x80 end marker; the time spent and the bytes produced are added to the decompression statistics
+-// Leaf: Decompress
++// Leaf: ?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F39ED0, length 783 bytes (ret 0x10); PDB
+ // ?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z.
+ // Callees: the high-resolution clock 0x009E1BC0 (returns a double) at entry and exit, CalcShuffleOperations
+-// 0x00F39E50 (landed); data: the decompression time 0x0143E970 (double) and byte count 0x0143E978, the byte-width
+-// masks 0x013AC944.
++// 0x00F39E50 (landed); data: the private statics TotalDecompressTime 0x0143E970 (double), TotalDecompressData 0x0143E978 and BlockSizeMasks
++// 0x013AC944.
+ // Layout: the stream written by the sibling Compress 0x00F3A2E0.
+ // Shape: each value is written at `column + j * stride` (VC strength-reduces it into the ebx walking pointer; a named
+ // `out` pointer local moves the bit accumulator into ebx and spills the flags byte); the flags-bit tests in the value
+@@ -12,49 +12,43 @@
+ // returns without closing the timer.
+ #include <string.h>
+ double __fastcall GFGetTime();                                   // 0x009E1BC0
+-extern double g_RangeDecompressTime;                       // 0x0143E970
+-extern unsigned long g_RangeDecompressBytes;               // 0x0143E978
+-extern const unsigned long g_RangeCompressorByteMasks[];   // 0x013AC944
+ 
+-struct CRangeCompressor {
+-    long GetBlockSizeFromFlags(unsigned long flags)
+-    {
+-        if (flags & 0x40)
+-            return 4;
+-        return (flags & 0x20) ? 2 : 1;
+-    }
+-    unsigned long ReadValue(const unsigned char* source, long blockSize)
+-    {
+-        if (blockSize == 4)
+-            return *(const unsigned long*)source;
+-        if (blockSize == 2)
+-            return *(const unsigned short*)source;
+-        return *source;
+-    }
+-    void WriteValue(unsigned char* dest, unsigned long value, long blockSize)
+-    {
+-        if (blockSize == 4)
+-            *(unsigned long*)dest = value;
+-        else if (blockSize == 2)
+-            *(unsigned short*)dest = (unsigned short)value;
+-        else
+-            *dest = (unsigned char)value;
+-    }
+-    static bool IsValidBitCount(__int64 bits) { return bits >= 0 && bits <= 0x7fffffff; }
+-    private:
+-    long CalcShuffleOperations(unsigned long mask, unsigned long* runMasks, unsigned long* shifts);
+-    public:
+-   // 0x00F39E50
+-    void Decompress(const unsigned char* data, long count, long stride, void* dest);
+-};
++#define FABLE_RETAIL_CRANGECOMPRESSOR_BLOCKSIZEMASKS   // and TotalDecompressTime, TotalDecompressData: private statics, three PDBs
++#include "engine/CRangeCompressor.h"
++
++// Inlined in retail (private members, Ego_r.pdb / FableWin.pdb).
++inline long CRangeCompressor::GetBlockSizeFromFlags(unsigned long flags)
++{
++    if (flags & 0x40)
++        return 4;
++    return (flags & 0x20) ? 2 : 1;
++}
++inline unsigned long CRangeCompressor::ReadVarSizedUInt(const unsigned char* source, long bytes)
++{
++    if (bytes == 4)
++        return *(const unsigned long*)source;
++    if (bytes == 2)
++        return *(const unsigned short*)source;
++    return *source;
++}
++inline void CRangeCompressor::WriteVarSizedUInt(unsigned long value, unsigned char* dest, long bytes)
++{
++    if (bytes == 4)
++        *(unsigned long*)dest = value;
++    else if (bytes == 2)
++        *(unsigned short*)dest = (unsigned short)value;
++    else
++        *dest = (unsigned char)value;
++}
++static inline bool IsValidBitCount(__int64 bits) { return bits >= 0 && bits <= 0x7fffffff; }
+ 
+ void CRangeCompressor::Decompress(const unsigned char* data, long count, long stride, void* dest)
+ {
+-    g_RangeDecompressTime -= GFGetTime();
+-    g_RangeDecompressBytes += count * stride;
++    TotalDecompressTime -= GFGetTime();
++    TotalDecompressData += count * stride;
+     if (*data == 0) {
+         memcpy(dest, data + 1, count * stride);
+-        g_RangeDecompressTime += GFGetTime();
++        TotalDecompressTime += GFGetTime();
+         return;
+     }
+     ++data;
+@@ -72,17 +66,17 @@ void CRangeCompressor::Decompress(const unsigned char* data, long count, long st
+         unsigned long runMasks[16];
+         unsigned long shifts[16];
+         if (flags & 0x11) {
+-            bias = ReadValue(data, blockSize);
++            bias = ReadVarSizedUInt(data, blockSize);
+             data += blockSize;
+         }
+         if (flags & 2)
+             gap = *data++;
+         if (flags & 8) {
+-            setMask = ReadValue(data, blockSize);
++            setMask = ReadVarSizedUInt(data, blockSize);
+             data += blockSize;
+         }
+         if (flags & 4) {
+-            runs = CalcShuffleOperations(ReadValue(data, blockSize), runMasks, shifts);
++            runs = CalcShuffleOperations(ReadVarSizedUInt(data, blockSize), runMasks, shifts);
+             data += blockSize;
+         }
+         unsigned long mask = (1 << bits) - 1;
+@@ -111,7 +105,7 @@ void CRangeCompressor::Decompress(const unsigned char* data, long count, long st
+                 }
+             }
+             if (flags & 1)
+-                value = (value + bias) & g_RangeCompressorByteMasks[blockSize];
++                value = (value + bias) & BlockSizeMasks[blockSize];
+             value <<= gap;
+             if (flags & 4) {
+                 unsigned long unpacked = 0;
+@@ -121,11 +115,11 @@ void CRangeCompressor::Decompress(const unsigned char* data, long count, long st
+             }
+             value |= setMask;
+             if (flags & 0x10)
+-                value = (value + bias) & g_RangeCompressorByteMasks[blockSize];
+-            WriteValue(column + j * stride, value, blockSize);
++                value = (value + bias) & BlockSizeMasks[blockSize];
++            WriteVarSizedUInt(value, column + j * stride, blockSize);
+         }
+         column += blockSize;
+         flags = *data++;
+     }
+-    g_RangeDecompressTime += GFGetTime();
++    TotalDecompressTime += GFGetTime();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/f3/CRangeCompressor_TestRangeBias_00f3a5d0.cpp b/rebuild/src/compiled/00/f3/CRangeCompressor_TestRangeBias_00f3a5d0.cpp
+index a5ec91d9df..467c592dd6 100644
+--- a/rebuild/src/compiled/00/f3/CRangeCompressor_TestRangeBias_00f3a5d0.cpp
++++ b/rebuild/src/compiled/00/f3/CRangeCompressor_TestRangeBias_00f3a5d0.cpp
+@@ -1,5 +1,4 @@
+ // Flags: 
+-#include "stlport/fable_containers.h"
+ // CRangeCompressor::TestRangeBias(const CArray<unsigned long>& in, CArray<unsigned long>& out, CScriptEntry& entry, long bytes) -- find the unsigned and the sign-extended (to `bytes` wide) value ranges of the input, pick the bias that gives the smaller range, write the biased, masked values to `out`, and record the bias in the script entry (flagging it as biased unless flag 0x10 is set)
+ // Leaf: ?TestRangeBias@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F3A5D0, length 320 bytes (`ret 10h`). FableWin.pdb
+@@ -7,54 +6,16 @@
+ // {Flags, BitCount, RangeBias, RangeShift, ShuffleMask, OrMask} (PDB). CArray<unsigned long> is the 12-byte
+ // retail STLport vector {first, last, end}; resize() is inlined (erase tail through the memmove copy-down
+ // helper @ 0x00BFEAE6, grow via _M_fill_insert @ 0x004649A3). The byte masks {0, 0xff, 0xffff, 0xffffff,
+-// 0xffffffff} live at 0x013AC944.
++// 0xffffffff} are CRangeCompressor::BlockSizeMasks 0x013AC944.
+ // Shape: signed-first declarations (minS, then maxS, minU, maxU copied from it; this order gives the register map and
+ // sets ebx before the maxU spill), the `minU > value` comparison orientation, and the bias store written in both arms of
+ // the flag test (`if (!(Flags & 0x10)) { RangeBias = bias; Flags |= 1; } else RangeBias = bias;`): VC7.1 tail-merges
+ // the store above the branch and keeps the callee-saved pops after the join (a single store before the `if` lets it
+ // hoist the pops between the test and the store).
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);
+-
+-template <class T> class CArray {
+-public:
+-    T* first;   // +0
+-    T* last;    // +4
+-    T* end_;    // +8
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    T& operator[](unsigned long i) { return first[i]; }
+-    const T& operator[](unsigned long i) const { return first[i]; }
+-    static T* CopyDown(T* src, T* srcEnd, T* dest)
+-    {
+-        if (src == srcEnd)
+-            return dest;
+-        unsigned long bytes = (unsigned long)((char*)srcEnd - (char*)src);
+-        return (T*)((char*)memmove(dest, src, bytes) + bytes);
+-    }
+-    void resize(unsigned long n, const T& value = T())
+-    {
+-        if (n < size())
+-            last = CopyDown(last, last, first + n);
+-        else
+-            reinterpret_cast<std::vector<T>*>(this)->_M_fill_insert(last, n - size(), value);
+-    }
+-};
+-
+-extern const unsigned long g_RangeCompressorByteMasks[];   // 0x013AC944
+-
+-class CRangeCompressor {
+-public:
+-    struct CScriptEntry {
+-        unsigned long Flags;        // +0x00
+-        long          BitCount;     // +0x04
+-        unsigned long RangeBias;    // +0x08
+-        long          RangeShift;   // +0x0c
+-        unsigned long ShuffleMask;  // +0x10
+-        unsigned long OrMask;       // +0x14
+-    };
+-    private:
+-    void TestRangeBias(const CArray<unsigned long>& in, CArray<unsigned long>& out, CScriptEntry& entry, long bytes);
+-    public:
+-};
++#define FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27          // copies of vector<unsigned long>::erase 0x0046496F and
++#define FABLE_RETAIL_STLP_VECTOR_ULONG_RESIZE_ERASE_SIZE_OWNERS   // resize 0x00464931 as retail has them (size-optimized)
++#define FABLE_RETAIL_CRANGECOMPRESSOR_BLOCKSIZEMASKS   // BlockSizeMasks 0x013AC944, ?BlockSizeMasks@CRangeCompressor@@0PAKA
++#include "engine/CRangeCompressor.h"
+ 
+ void CRangeCompressor::TestRangeBias(const CArray<unsigned long>& in, CArray<unsigned long>& out, CScriptEntry& entry, long bytes)
+ {
+@@ -76,10 +37,10 @@ void CRangeCompressor::TestRangeBias(const CArray<unsigned long>& in, CArray<uns
+     }
+     unsigned long bias = minU;
+     if (maxU - minU > (unsigned long)(maxS - minS))
+-        bias = minS & g_RangeCompressorByteMasks[bytes];
++        bias = minS & BlockSizeMasks[bytes];
+     out.resize(in.size());
+     for (unsigned long j = 0; j < in.size(); ++j)
+-        out[j] = (in[j] - bias) & g_RangeCompressorByteMasks[bytes];
++        out[j] = (in[j] - bias) & BlockSizeMasks[bytes];
+     if (!(entry.Flags & 0x10)) {
+         entry.RangeBias = bias;
+         entry.Flags |= 1;
+diff --git a/rebuild/src/compiled/00/f3/CRangeCompressor_TestRedundantBitStrip_00f3a710.cpp b/rebuild/src/compiled/00/f3/CRangeCompressor_TestRedundantBitStrip_00f3a710.cpp
+index 5a801f56d2..a1531c1cb7 100644
+--- a/rebuild/src/compiled/00/f3/CRangeCompressor_TestRedundantBitStrip_00f3a710.cpp
++++ b/rebuild/src/compiled/00/f3/CRangeCompressor_TestRedundantBitStrip_00f3a710.cpp
+@@ -9,26 +9,15 @@
+ // a local begin/end/capacity model before); resize(n, const unsigned long&) is vector<unsigned long>::resize 0x00464931
+ // (?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z), kept out of line by FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE.
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+-#include "engine/CArray.h"
++#define FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27          // copies of vector<unsigned long>::erase 0x0046496F and
++#define FABLE_RETAIL_STLP_VECTOR_ULONG_RESIZE_ERASE_SIZE_OWNERS   // resize 0x00464931 as retail has them (size-optimized)
++#define FABLE_RETAIL_CRANGECOMPRESSOR_BLOCKSIZEMASKS   // BlockSizeMasks 0x013AC944, ?BlockSizeMasks@CRangeCompressor@@0PAKA
++#include "engine/CRangeCompressor.h"
+ 
+-extern const unsigned long g_RangeCompressorByteMasks[];
+-
+-struct CRangeCompressor {
+-    struct CScriptEntry {
+-        unsigned long Flags;        // +0x00
+-        long Pad04[2];
+-        long GapStart;              // +0x0C
+-        unsigned long KeptMask;     // +0x10
+-        unsigned long SetMask;      // +0x14
+-    };
+-    private:
+-    void TestRedundantBitStrip(const CArray<unsigned long>& in, CArray<unsigned long>& out, CScriptEntry& entry, long bytes);
+-    public:
+-};
+ 
+ void CRangeCompressor::TestRedundantBitStrip(const CArray<unsigned long>& in, CArray<unsigned long>& out, CScriptEntry& entry, long bytes)
+ {
+-    unsigned long allClear = g_RangeCompressorByteMasks[bytes];
++    unsigned long allClear = BlockSizeMasks[bytes];
+     unsigned long allSet = allClear;
+     out.resize(in.size(), 0);
+     for (unsigned long i = 0; i < in.size(); ++i) {
+@@ -53,7 +42,7 @@ void CRangeCompressor::TestRedundantBitStrip(const CArray<unsigned long>& in, CA
+     }
+     if (allSet) {
+         entry.Flags |= 8;
+-        entry.SetMask = allSet;
++        entry.OrMask = allSet;
+     }
+     bool seenClear = false;
+     bool setAfterClear = false;
+@@ -67,12 +56,12 @@ void CRangeCompressor::TestRedundantBitStrip(const CArray<unsigned long>& in, CA
+         } else {
+             if (seenSet && !gapRecorded) {
+                 entry.Flags |= 2;
+-                entry.GapStart = bit;
++                entry.RangeShift = bit;
+                 gapRecorded = true;
+             }
+             if (setAfterClear) {
+                 entry.Flags |= 4;
+-                entry.KeptMask = ~redundant & g_RangeCompressorByteMasks[bytes];
++                entry.ShuffleMask = ~redundant & BlockSizeMasks[bytes];
+                 entry.Flags &= ~2;
+                 return;
+             }
+diff --git a/rebuild/tests/00/9f/CMemoryAllocator_CMemoryAllocator_009f20b0_test.cpp b/rebuild/tests/00/9f/CMemoryAllocator_CMemoryAllocator_009f20b0_test.cpp
+index f6bf2ac4c5..bb7b1f0c1b 100644
+--- a/rebuild/tests/00/9f/CMemoryAllocator_CMemoryAllocator_009f20b0_test.cpp
++++ b/rebuild/tests/00/9f/CMemoryAllocator_CMemoryAllocator_009f20b0_test.cpp
+@@ -33,7 +33,7 @@ struct CAllocSizeToAllocator {
+     unsigned char ID;
+ };
+ 
+-static CAllocatorInfo g_AllocatorInfo[30];
++static CAllocatorInfo AllocatorInfo[30];
+ static int g_initLock, g_enterLock, g_leaveLock, g_initSystem, g_mallocs;
+ 
+ static void* TestMalloc(unsigned int size)
+@@ -69,7 +69,7 @@ class CMemoryAllocator { public:
+         MemoryAllocated = 0;
+         NoAllocators = 30;
+         for (unsigned long i = 0; i < NoAllocators; ++i) {
+-            CAllocatorInfo& info = g_AllocatorInfo[i];
++            CAllocatorInfo& info = AllocatorInfo[i];
+             if (info.MaxAllocSize == 0)
+                 continue;
+             bool fixedSize = ((info.InternalFlags >> 1) & 1) != 0;
+@@ -96,14 +96,14 @@ class CMemoryAllocator { public:
+             AllocSizeToAllocator[type] = (CAllocSizeToAllocator*)TestMalloc((maxSize + 2) * sizeof(CAllocSizeToAllocator));
+             for (long size = 0; size <= maxSize + 1; ++size) {
+                 for (long a = 0; (unsigned long)a < NoAllocators; ++a) {
+-                    CAllocatorInfo& info = g_AllocatorInfo[a];
++                    CAllocatorInfo& info = AllocatorInfo[a];
+                     if (info.Flags != (unsigned long)type)
+                         continue;
+                     bool fixedSize = ((info.InternalFlags >> 1) & 1) != 0;
+                     if (fixedSize) {
+                         long minSize = 0;
+                         if (a > 0)
+-                            minSize = g_AllocatorInfo[a - 1].MaxAllocSize + 1;
++                            minSize = AllocatorInfo[a - 1].MaxAllocSize + 1;
+                         if (size >= minSize && size <= info.MaxAllocSize) {
+                             AllocSizeToAllocator[type][size].PAllocator = info.PAllocator;
+                             AllocSizeToAllocator[type][size].ID = (unsigned char)a;
+@@ -124,15 +124,15 @@ class CMemoryAllocator { public:
+ 
+ static void SetInfo(int index, long maxAlloc, long alignment, unsigned long type, bool fixedSize)
+ {
+-    CAllocatorInfo& info = g_AllocatorInfo[index];
++    CAllocatorInfo& info = AllocatorInfo[index];
+     info.MaxAllocSize = maxAlloc; info.MinChunkSize = 0x1000; info.InitialSize = 0; info.Alignment = alignment;
+     info.Flags = type; info.InternalFlags = fixedSize ? 3 : 1;      // bit 1 = fixed size; bit 0 is unrelated noise
+     info.PAllocator = 0;
+ }
+ static void ResetTable()
+ {
+-    std::memset(g_AllocatorInfo, 0, sizeof(g_AllocatorInfo));
+-    for (int i = 0; i < 30; ++i) g_AllocatorInfo[i].Flags = 14;   // unused records: type 14, MaxAllocSize 0
++    std::memset(AllocatorInfo, 0, sizeof(AllocatorInfo));
++    for (int i = 0; i < 30; ++i) AllocatorInfo[i].Flags = 14;   // unused records: type 14, MaxAllocSize 0
+     g_initLock = g_enterLock = g_leaveLock = g_initSystem = g_mallocs = 0;
+ }
+ static bool Unwritten(const CAllocSizeToAllocator& e)
+@@ -181,30 +181,30 @@ int main()
+     if (g_model.MaxFixedAllocationSizes[0] != 32 || g_model.MaxFixedAllocationSizes[1] != 0 ||
+         g_model.MaxFixedAllocationSizes[2] != 12) return Fail("MaxFixedAllocationSizes");
+     if (g_mallocs != 3) return Fail("malloc count");
+-    if (g_AllocatorInfo[4].PAllocator != 0 || g_AllocatorInfo[7].PAllocator != 0) return Fail("unused record got an allocator");
+-    if (g_AllocatorInfo[6].MaxAllocSize != 12 || g_AllocatorInfo[0].MaxAllocSize != 8) return Fail("fixed MaxAllocSize update");
+-    if (g_AllocatorInfo[3].MaxAllocSize != 0x7fffffff || g_AllocatorInfo[5].MaxAllocSize != 5) return Fail("variable MaxAllocSize kept");
++    if (AllocatorInfo[4].PAllocator != 0 || AllocatorInfo[7].PAllocator != 0) return Fail("unused record got an allocator");
++    if (AllocatorInfo[6].MaxAllocSize != 12 || AllocatorInfo[0].MaxAllocSize != 8) return Fail("fixed MaxAllocSize update");
++    if (AllocatorInfo[3].MaxAllocSize != 0x7fffffff || AllocatorInfo[5].MaxAllocSize != 5) return Fail("variable MaxAllocSize kept");
+     for (int r = 0; r < 7; ++r) {
+         if (r == 4) continue;
+-        CMemoryAllocatorBase* p = g_AllocatorInfo[r].PAllocator;
++        CMemoryAllocatorBase* p = AllocatorInfo[r].PAllocator;
+         if (!p || p->SeenHeap != heap || p->Fixed != (r != 3 && r != 5)) return Fail("sub-allocator kind/heap");
+     }
+     // type 0: sizes 0..8 -> record 0, 9..16 -> record 1, 17..32 -> record 2, 33 -> record 3 (variable)
+     for (long size = 0; size <= 33; ++size) {
+         int expect = size <= 8 ? 0 : size <= 16 ? 1 : size <= 32 ? 2 : 3;
+         const CAllocSizeToAllocator& e = g_model.AllocSizeToAllocator[0][size];
+-        if (e.ID != expect || e.PAllocator != g_AllocatorInfo[expect].PAllocator) return Fail("type 0 lookup");
++        if (e.ID != expect || e.PAllocator != AllocatorInfo[expect].PAllocator) return Fail("type 0 lookup");
+     }
+     // type 1: no fixed allocator -> two entries, both the variable record 5
+     for (long size1 = 0; size1 <= 1; ++size1) {
+         const CAllocSizeToAllocator& e = g_model.AllocSizeToAllocator[1][size1];
+-        if (e.ID != 5 || e.PAllocator != g_AllocatorInfo[5].PAllocator) return Fail("type 1 lookup");
++        if (e.ID != 5 || e.PAllocator != AllocatorInfo[5].PAllocator) return Fail("type 1 lookup");
+     }
+     // type 2: record 6 covers [record 5's max + 1, 12] = 6..12; sizes 0..5 and 13 find nothing and stay unwritten
+     for (long size2 = 0; size2 <= 13; ++size2) {
+         const CAllocSizeToAllocator& e = g_model.AllocSizeToAllocator[2][size2];
+         if (size2 >= 6 && size2 <= 12) {
+-            if (e.ID != 6 || e.PAllocator != g_AllocatorInfo[6].PAllocator) return Fail("type 2 lookup");
++            if (e.ID != 6 || e.PAllocator != AllocatorInfo[6].PAllocator) return Fail("type 2 lookup");
+         } else if (!Unwritten(e)) {
+             return Fail("type 2 entry written without a match");
+         }
+diff --git a/rebuild/tests/00/9f/CMemoryAllocator_GetHeaderOverhead_009f2610_test.cpp b/rebuild/tests/00/9f/CMemoryAllocator_GetHeaderOverhead_009f2610_test.cpp
+index 9819248c94..562bc0b6d9 100644
+--- a/rebuild/tests/00/9f/CMemoryAllocator_GetHeaderOverhead_009f2610_test.cpp
++++ b/rebuild/tests/00/9f/CMemoryAllocator_GetHeaderOverhead_009f2610_test.cpp
+@@ -50,16 +50,16 @@ virtual unsigned long GetHeaderOverhead(){return 0;}
+ unsigned char PerformanceStats[0xc10];unsigned long Alignment,AlignmentShift;
+ };
+ struct CAllocatorInfo {long MaxAllocSize,MinChunkSize,InitialSize,Alignment;unsigned long Flags,InternalFlags;CMemoryAllocatorBase* PAllocator;};
+-// Layout: existing table g_AllocatorInfo01396868 has original PAllocator at+24, stride28; original global name unproven. Critical-section name is an established descriptive binding.
+-extern CAllocatorInfo g_AllocatorInfo[];
++// Layout: existing table CMemoryAllocator::AllocatorInfo 0x01396868 has original PAllocator at+24, stride28; the name is in Ego_r.pdb and FableWin.pdb. Critical-section name is an established descriptive binding.
++extern CAllocatorInfo AllocatorInfo[];
+ class CMemoryAllocator {public:
+  unsigned long MemoryAllocatedPerTrackingID[256],MemoryAllocated;void** MemoryAuditBuffer;void* Heap;unsigned long NoAllocations,NoAllocators;
+  unsigned long GetTotalMemoryControlledByAllocator();unsigned long GetNoFreeAreas();unsigned long GetHeaderOverhead();
+ };
+-unsigned long CMemoryAllocator::GetHeaderOverhead(){unsigned long total=0;EnterCriticalSection(g_allocatorLock);for(unsigned long i=0;i<NoAllocators;++i)total+=g_AllocatorInfo[i].PAllocator->GetHeaderOverhead();LeaveCriticalSection(g_allocatorLock);return total;}
++unsigned long CMemoryAllocator::GetHeaderOverhead(){unsigned long total=0;EnterCriticalSection(g_allocatorLock);for(unsigned long i=0;i<NoAllocators;++i)total+=AllocatorInfo[i].PAllocator->GetHeaderOverhead();LeaveCriticalSection(g_allocatorLock);return total;}
+ 
+-unsigned char g_allocatorLock[24];CAllocatorInfo g_AllocatorInfo[4];static int errors,locked,entered,left,calls;static CMemoryAllocator* owner;static bool shorten;
++unsigned char g_allocatorLock[24];CAllocatorInfo AllocatorInfo[4];static int errors,locked,entered,left,calls;static CMemoryAllocator* owner;static bool shorten;
+ extern "C" void __stdcall EnterCriticalSection(void* p){if(p!=g_allocatorLock||locked)++errors;locked=1;++entered;}
+ extern "C" void __stdcall LeaveCriticalSection(void* p){if(p!=g_allocatorLock||!locked)++errors;locked=0;++left;}
+ struct Allocator:CMemoryAllocatorBase {unsigned long Value;virtual unsigned long GetHeaderOverhead(){if(!locked)++errors;++calls;if(shorten)owner->NoAllocators=1;return Value;}};
+-int main(){CMemoryAllocator manager;owner=&manager;Allocator allocators[3];for(int i=0;i<3;++i){allocators[i].Value=i*11+7;g_AllocatorInfo[i].PAllocator=&allocators[i];}manager.NoAllocators=0;bool ok=manager.GetHeaderOverhead()==0&&calls==0;manager.NoAllocators=3;ok=ok&&manager.GetHeaderOverhead()==54&&calls==3;shorten=true;manager.NoAllocators=3;ok=ok&&manager.GetHeaderOverhead()==7&&calls==4&&manager.NoAllocators==1;ok=ok&&errors==0&&entered==3&&left==3&&!locked;puts(ok?"009f2610_TEST PASS":"009f2610_TEST FAIL");return ok?0:1;}
+\ No newline at end of file
++int main(){CMemoryAllocator manager;owner=&manager;Allocator allocators[3];for(int i=0;i<3;++i){allocators[i].Value=i*11+7;AllocatorInfo[i].PAllocator=&allocators[i];}manager.NoAllocators=0;bool ok=manager.GetHeaderOverhead()==0&&calls==0;manager.NoAllocators=3;ok=ok&&manager.GetHeaderOverhead()==54&&calls==3;shorten=true;manager.NoAllocators=3;ok=ok&&manager.GetHeaderOverhead()==7&&calls==4&&manager.NoAllocators==1;ok=ok&&errors==0&&entered==3&&left==3&&!locked;puts(ok?"009f2610_TEST PASS":"009f2610_TEST FAIL");return ok?0:1;}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/9f/CMemoryAllocator_GetNoFreeAreas_009f2500_test.cpp b/rebuild/tests/00/9f/CMemoryAllocator_GetNoFreeAreas_009f2500_test.cpp
+index 6c574c55aa..c32865d5bb 100644
+--- a/rebuild/tests/00/9f/CMemoryAllocator_GetNoFreeAreas_009f2500_test.cpp
++++ b/rebuild/tests/00/9f/CMemoryAllocator_GetNoFreeAreas_009f2500_test.cpp
+@@ -50,16 +50,16 @@ virtual unsigned long GetHeaderOverhead(){return 0;}
+ unsigned char PerformanceStats[0xc10];unsigned long Alignment,AlignmentShift;
+ };
+ struct CAllocatorInfo {long MaxAllocSize,MinChunkSize,InitialSize,Alignment;unsigned long Flags,InternalFlags;CMemoryAllocatorBase* PAllocator;};
+-// Layout: existing table g_AllocatorInfo01396868 has original PAllocator at+24, stride28; original global name unproven. Critical-section name is an established descriptive binding.
+-extern CAllocatorInfo g_AllocatorInfo[];
++// Layout: existing table CMemoryAllocator::AllocatorInfo 0x01396868 has original PAllocator at+24, stride28; the name is in Ego_r.pdb and FableWin.pdb. Critical-section name is an established descriptive binding.
++extern CAllocatorInfo AllocatorInfo[];
+ class CMemoryAllocator {public:
+  unsigned long MemoryAllocatedPerTrackingID[256],MemoryAllocated;void** MemoryAuditBuffer;void* Heap;unsigned long NoAllocations,NoAllocators;
+  unsigned long GetTotalMemoryControlledByAllocator();unsigned long GetNoFreeAreas();unsigned long GetHeaderOverhead();
+ };
+-unsigned long CMemoryAllocator::GetNoFreeAreas(){unsigned long total=0;EnterCriticalSection(g_allocatorLock);for(unsigned long i=0;i<NoAllocators;++i)total+=g_AllocatorInfo[i].PAllocator->GetNoFreeAreas();LeaveCriticalSection(g_allocatorLock);return total;}
++unsigned long CMemoryAllocator::GetNoFreeAreas(){unsigned long total=0;EnterCriticalSection(g_allocatorLock);for(unsigned long i=0;i<NoAllocators;++i)total+=AllocatorInfo[i].PAllocator->GetNoFreeAreas();LeaveCriticalSection(g_allocatorLock);return total;}
+ 
+-unsigned char g_allocatorLock[24];CAllocatorInfo g_AllocatorInfo[4];static int errors,locked,entered,left,calls;static CMemoryAllocator* owner;static bool shorten;
++unsigned char g_allocatorLock[24];CAllocatorInfo AllocatorInfo[4];static int errors,locked,entered,left,calls;static CMemoryAllocator* owner;static bool shorten;
+ extern "C" void __stdcall EnterCriticalSection(void* p){if(p!=g_allocatorLock||locked)++errors;locked=1;++entered;}
+ extern "C" void __stdcall LeaveCriticalSection(void* p){if(p!=g_allocatorLock||!locked)++errors;locked=0;++left;}
+ struct Allocator:CMemoryAllocatorBase {unsigned long Value;virtual unsigned long GetNoFreeAreas(){if(!locked)++errors;++calls;if(shorten)owner->NoAllocators=1;return Value;}};
+-int main(){CMemoryAllocator manager;owner=&manager;Allocator allocators[3];for(int i=0;i<3;++i){allocators[i].Value=i*11+7;g_AllocatorInfo[i].PAllocator=&allocators[i];}manager.NoAllocators=0;bool ok=manager.GetNoFreeAreas()==0&&calls==0;manager.NoAllocators=3;ok=ok&&manager.GetNoFreeAreas()==54&&calls==3;shorten=true;manager.NoAllocators=3;ok=ok&&manager.GetNoFreeAreas()==7&&calls==4&&manager.NoAllocators==1;ok=ok&&errors==0&&entered==3&&left==3&&!locked;puts(ok?"009f2500_TEST PASS":"009f2500_TEST FAIL");return ok?0:1;}
+\ No newline at end of file
++int main(){CMemoryAllocator manager;owner=&manager;Allocator allocators[3];for(int i=0;i<3;++i){allocators[i].Value=i*11+7;AllocatorInfo[i].PAllocator=&allocators[i];}manager.NoAllocators=0;bool ok=manager.GetNoFreeAreas()==0&&calls==0;manager.NoAllocators=3;ok=ok&&manager.GetNoFreeAreas()==54&&calls==3;shorten=true;manager.NoAllocators=3;ok=ok&&manager.GetNoFreeAreas()==7&&calls==4&&manager.NoAllocators==1;ok=ok&&errors==0&&entered==3&&left==3&&!locked;puts(ok?"009f2500_TEST PASS":"009f2500_TEST FAIL");return ok?0:1;}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/9f/CMemoryAllocator_GetTotalMemoryControlledByAllocator_009f2400_test.cpp b/rebuild/tests/00/9f/CMemoryAllocator_GetTotalMemoryControlledByAllocator_009f2400_test.cpp
+index ebbe4dad3e..502019da34 100644
+--- a/rebuild/tests/00/9f/CMemoryAllocator_GetTotalMemoryControlledByAllocator_009f2400_test.cpp
++++ b/rebuild/tests/00/9f/CMemoryAllocator_GetTotalMemoryControlledByAllocator_009f2400_test.cpp
+@@ -50,16 +50,16 @@ virtual unsigned long GetHeaderOverhead(){return 0;}
+ unsigned char PerformanceStats[0xc10];unsigned long Alignment,AlignmentShift;
+ };
+ struct CAllocatorInfo {long MaxAllocSize,MinChunkSize,InitialSize,Alignment;unsigned long Flags,InternalFlags;CMemoryAllocatorBase* PAllocator;};
+-// Layout: existing table g_AllocatorInfo01396868 has original PAllocator at+24, stride28; original global name unproven. Critical-section name is an established descriptive binding.
+-extern CAllocatorInfo g_AllocatorInfo[];
++// Layout: existing table CMemoryAllocator::AllocatorInfo 0x01396868 has original PAllocator at+24, stride28; the name is in Ego_r.pdb and FableWin.pdb. Critical-section name is an established descriptive binding.
++extern CAllocatorInfo AllocatorInfo[];
+ class CMemoryAllocator {public:
+  unsigned long MemoryAllocatedPerTrackingID[256],MemoryAllocated;void** MemoryAuditBuffer;void* Heap;unsigned long NoAllocations,NoAllocators;
+  unsigned long GetTotalMemoryControlledByAllocator();unsigned long GetNoFreeAreas();unsigned long GetHeaderOverhead();
+ };
+-unsigned long CMemoryAllocator::GetTotalMemoryControlledByAllocator(){unsigned long total=0;EnterCriticalSection(g_allocatorLock);for(unsigned long i=0;i<NoAllocators;++i)total+=g_AllocatorInfo[i].PAllocator->GetTotalMemoryControlledByAllocator();LeaveCriticalSection(g_allocatorLock);return total;}
++unsigned long CMemoryAllocator::GetTotalMemoryControlledByAllocator(){unsigned long total=0;EnterCriticalSection(g_allocatorLock);for(unsigned long i=0;i<NoAllocators;++i)total+=AllocatorInfo[i].PAllocator->GetTotalMemoryControlledByAllocator();LeaveCriticalSection(g_allocatorLock);return total;}
+ 
+-unsigned char g_allocatorLock[24];CAllocatorInfo g_AllocatorInfo[4];static int errors,locked,entered,left,calls;static CMemoryAllocator* owner;static bool shorten;
++unsigned char g_allocatorLock[24];CAllocatorInfo AllocatorInfo[4];static int errors,locked,entered,left,calls;static CMemoryAllocator* owner;static bool shorten;
+ extern "C" void __stdcall EnterCriticalSection(void* p){if(p!=g_allocatorLock||locked)++errors;locked=1;++entered;}
+ extern "C" void __stdcall LeaveCriticalSection(void* p){if(p!=g_allocatorLock||!locked)++errors;locked=0;++left;}
+ struct Allocator:CMemoryAllocatorBase {unsigned long Value;virtual unsigned long GetTotalMemoryControlledByAllocator(){if(!locked)++errors;++calls;if(shorten)owner->NoAllocators=1;return Value;}};
+-int main(){CMemoryAllocator manager;owner=&manager;Allocator allocators[3];for(int i=0;i<3;++i){allocators[i].Value=i*11+7;g_AllocatorInfo[i].PAllocator=&allocators[i];}manager.NoAllocators=0;bool ok=manager.GetTotalMemoryControlledByAllocator()==0&&calls==0;manager.NoAllocators=3;ok=ok&&manager.GetTotalMemoryControlledByAllocator()==54&&calls==3;shorten=true;manager.NoAllocators=3;ok=ok&&manager.GetTotalMemoryControlledByAllocator()==7&&calls==4&&manager.NoAllocators==1;ok=ok&&errors==0&&entered==3&&left==3&&!locked;puts(ok?"009f2400_TEST PASS":"009f2400_TEST FAIL");return ok?0:1;}
+\ No newline at end of file
++int main(){CMemoryAllocator manager;owner=&manager;Allocator allocators[3];for(int i=0;i<3;++i){allocators[i].Value=i*11+7;AllocatorInfo[i].PAllocator=&allocators[i];}manager.NoAllocators=0;bool ok=manager.GetTotalMemoryControlledByAllocator()==0&&calls==0;manager.NoAllocators=3;ok=ok&&manager.GetTotalMemoryControlledByAllocator()==54&&calls==3;shorten=true;manager.NoAllocators=3;ok=ok&&manager.GetTotalMemoryControlledByAllocator()==7&&calls==4&&manager.NoAllocators==1;ok=ok&&errors==0&&entered==3&&left==3&&!locked;puts(ok?"009f2400_TEST PASS":"009f2400_TEST FAIL");return ok?0:1;}
+\ No newline at end of file
