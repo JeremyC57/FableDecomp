@@ -1,0 +1,184 @@
+row	kind	address	old	new	note
+00c16950	self	00c16950	??4CIntelligentPointer@@QAEPAV0@AAV0@@Z	??4PKCWideString@@QAEAAV0@ABV0@@Z	evidence none
+00c16950	source		00/c1/CIntelligentPointerCThingCreatureBase_operator_00c16950.cpp	<plans>/src4/K_LIBPK/00c16950.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c16950	test		00/c1/CIntelligentPointerCThingCreatureBase_operator_00c16950_test.cpp	unchanged	PASS
+00c16950	call	00c16800	?GetTarget_00c16800@CIntelligentPointer@@QAEPAVCThingCreatureBase@@XZ	?GetText@PKCWideString@@QBEPBGXZ	evidence none; self of target: ?fn_00c16800@@YIHPAURG@@@Z
+00c16950	call	00c16820	?SetTarget@CIntelligentPointer@@QAEXPAVCThingCreatureBase@@@Z	?Assign@PKCWideString@@QAEXPBG@Z	evidence none; self of target: ?Assign@PKCWideString_00c16820@@QAEXPBG@Z
+00c49100	self	00c49100	??4SQueuedSoundEvent@@QAEAAU0@ABU0@@Z	??4SQueuedSoundEvent@@QAEAAU0@ABU0@@Z	same
+00c49100	source		00/c4/SQueuedSoundEvent_operator_00c49100.cpp	<plans>/src4/K_LIBPK/00c49100.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c49100	test		00/c4/SQueuedSoundEvent_operator_00c49100_test.cpp	unchanged	PASS
+00c49100	call	00c16950	??4CIntelligentPointer@@QAEAAU0@ABU0@@Z	??4PKCWideString@@QAEAAV0@ABV0@@Z	evidence none; is the self
+00c2d5e0	self	00c2d5e0	?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z	?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z	same
+00c2d5e0	source		00/c2/CInstanceManager_Assign_00c2d5e0.cpp	<plans>/src4/K_LIBPK/00c2d5e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c2d5e0	test		00/c2/CInstanceManager_Assign_00c2d5e0_test.cpp	unchanged	PASS
+00c2d5e0	call	00c16950	??4CName@@QAEAAU0@ABU0@@Z	??4PKCWideString@@QAEAAV0@ABV0@@Z	evidence none; is the self
+00c17740	self	00c17740	?GetChecked@CAutoDeletePointer@@QAEPAXXZ	?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ	evidence none
+00c17740	source		00/c1/CAutoDeletePointer_GetChecked_00c17740.cpp	<plans>/src4/K_LIBPK/00c17740.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c17740	test		00/c1/CAutoDeletePointer_GetChecked_00c17740_test.cpp	unchanged	PASS
+00c17740	call	0143bb2c	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA	evidence none; self of target: none
+00c2f070	self	00c2f070	?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c2f070@@@@QAEPAVCUnprovenPKObject_00c2f070@@XZ	?Release@?$PKCAutoDelete@USSampleHeader@@@@QAEPAUSSampleHeader@@XZ	evidence none
+00c2f070	source		00/c2/PKCAutoDeleteCUnprovenPKObject00c2f070_Release_00c2f070.cpp	<plans>/src4/K_LIBPK/00c2f070.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c2f070	test		00/c2/PKCAutoDeleteCUnprovenPKObject00c2f070_Release_00c2f070_test.cpp	unchanged	PASS
+00c2f190	self	00c2f190	?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c2f190@@@@QAEPAVCUnprovenPKObject_00c2f190@@XZ	?Release@?$PKCAutoDelete@USDriverRecord@@@@QAEPAUSDriverRecord@@XZ	evidence none
+00c2f190	source		00/c2/PKCAutoDeleteCUnprovenPKObject00c2f190_Release_00c2f190.cpp	<plans>/src4/K_LIBPK/00c2f190.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c2f190	test		00/c2/PKCAutoDeleteCUnprovenPKObject00c2f190_Release_00c2f190_test.cpp	unchanged	PASS
+00c2f2b0	self	00c2f2b0	?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c2f2b0@@@@QAEPAVCUnprovenPKObject_00c2f2b0@@XZ	?Release@?$PKCAutoDelete@UCEventRecord@@@@QAEPAUCEventRecord@@XZ	evidence none
+00c2f2b0	source		00/c2/PKCAutoDeleteCUnprovenPKObject00c2f2b0_Release_00c2f2b0.cpp	<plans>/src4/K_LIBPK/00c2f2b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c2f2b0	test		00/c2/PKCAutoDeleteCUnprovenPKObject00c2f2b0_Release_00c2f2b0_test.cpp	unchanged	PASS
+00c2f7d0	self	00c2f7d0	?Transfer@CUnprovenRecordList_00c2f7d0@@QAE_NPAVPKSerialiseCParser@@@Z	?Transfer@?$CBankRecordList@USSampleHeader@@@@QAE_NPAVPKSerialiseCParser@@@Z	evidence none
+00c2f7d0	source		00/c2/CUnprovenRecordList00c2f7d0_Transfer_00c2f7d0.cpp	<plans>/src4/K_LIBPK/00c2f7d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c2f7d0	test		00/c2/CUnprovenRecordList00c2f7d0_Transfer_00c2f7d0_test.cpp	unchanged	PASS
+00c2f7d0	call	00c3b930	??0CUnprovenTransferRecord_00C3B850@@QAE@XZ	??0SSampleHeader@@QAE@XZ	evidence none; self of target: ??0SRecord_00c3b930@@QAE@XZ
+00c2f7d0	call	00c3b850	?Transfer_00C3B850@CUnprovenTransferRecord_00C3B850@@QAE_NPAVPKSerialiseCParser@@@Z	?Serialise@SSampleHeader@@QAE_NAAVPKSerialiseCParser@@@Z	evidence none; self of target: ?Serialise@CBankSampleInfo_00c3b850@@QAE_NAAUCPKSerialiseParser_00c3b850@@@Z
+00c2f7d0	call	00c2f070	?Release@?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B850@@@@QAEPAVCUnprovenTransferRecord_00C3B850@@XZ	?Release@?$PKCAutoDelete@USSampleHeader@@@@QAEPAUSSampleHeader@@XZ	evidence none; is the self
+00c2f7d0	call	00c3b840	??1CUnprovenTransferRecord_00C3B850@@QAE@XZ	??1SSampleHeader@@QAE@XZ	evidence none; self of target: ??1CUnprovenTransferRecord_00C3B850@@QAE@XZ
+00c2fa20	self	00c2fa20	?Transfer@CUnprovenRecordList_00c2fa20@@QAE_NPAVPKSerialiseCParser@@@Z	?Transfer@?$CBankRecordList@USDriverRecord@@@@QAE_NPAVPKSerialiseCParser@@@Z	evidence none
+00c2fa20	source		00/c2/CUnprovenRecordList00c2fa20_Transfer_00c2fa20.cpp	<plans>/src4/K_LIBPK/00c2fa20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c2fa20	test		00/c2/CUnprovenRecordList00c2fa20_Transfer_00c2fa20_test.cpp	unchanged	PASS
+00c2fa20	call	00c3baf0	??0CUnprovenTransferRecord_00C3B970@@QAE@XZ	??0SDriverRecord@@QAE@XZ	evidence none; is the self
+00c2fa20	call	00c3b970	?Transfer_00C3B970@CUnprovenTransferRecord_00C3B970@@QAE_NPAVPKSerialiseCParser@@@Z	?Serialise@SDriverRecord@@QAE_NAAVPKSerialiseCParser@@@Z	evidence none; self of target: ?LoadAllShaders@CComplexShaderSet@X_00c3b970@@QAEHAAUCArchive@2@@Z
+00c2fa20	call	00c2f190	?Release@?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B970@@@@QAEPAVCUnprovenTransferRecord_00C3B970@@XZ	?Release@?$PKCAutoDelete@USDriverRecord@@@@QAEPAUSDriverRecord@@XZ	evidence none; is the self
+00c2fa20	call	00c3b960	??1CUnprovenTransferRecord_00C3B970@@QAE@XZ	??1SDriverRecord@@QAE@XZ	evidence none; self of target: ??1CUnprovenTransferRecord_00C3B970@@QAE@XZ
+00c2fc70	self	00c2fc70	?Transfer@CUnprovenRecordList_00c2fc70@@QAE_NPAVPKSerialiseCParser@@@Z	?Transfer@?$CBankRecordList@UCEventRecord@@@@QAE_NPAVPKSerialiseCParser@@@Z	evidence none
+00c2fc70	source		00/c2/CUnprovenRecordList00c2fc70_Transfer_00c2fc70.cpp	<plans>/src4/K_LIBPK/00c2fc70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c2fc70	test		00/c2/CUnprovenRecordList00c2fc70_Transfer_00c2fc70_test.cpp	unchanged	PASS
+00c2fc70	call	00c3b690	??0CUnprovenTransferRecord_00C3B7A0@@QAE@XZ	??0CEventRecord@@QAE@XZ	evidence none; self of target: @FableRet_c3b690@4
+00c2fc70	call	00c3b7a0	?Transfer_00C3B7A0@CUnprovenTransferRecord_00C3B7A0@@QAE_NPAVPKSerialiseCParser@@@Z	?Serialise@CEventRecord@@QAE_NAAVPKSerialiseCParser@@@Z	evidence none; self of target: ?Serialise@CBankCriteria_00c3b7a0@@QAE_NAAUCPKSerialiseParser_00c3b7a0@@@Z
+00c2fc70	call	00c2f2b0	?Release@?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B7A0@@@@QAEPAVCUnprovenTransferRecord_00C3B7A0@@XZ	?Release@?$PKCAutoDelete@UCEventRecord@@@@QAEPAUCEventRecord@@XZ	evidence none; is the self
+00c2fc70	call	00c3b6b0	??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ	??1CEventRecord@@QAE@XZ	evidence none; self of target: ??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ
+00c37bd0	self	00c37bd0	??0CVtable_012b528c@@QAE@PAX@Z	??0CCreateEntryVisitor@@QAE@PAVCSoundEmitter@@@Z	evidence none
+00c37bd0	flags		(default)	/EHsc	`// Flags:` line of the source
+00c37bd0	option_s		-	../src/compiled/00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp	thin row
+00c37bd0	source		00/c3/CVtable012b528c_CVtable012b528c_00c37bd0.cpp	<plans>/src4/K_LIBPK/00c37bd0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c37bd0	test		00/c3/CVtable012b528c_CVtable012b528c_00c37bd0_test.cpp	unchanged	PASS
+00c37bd0	call	012b528c	??_7CVtable_012b528c@@6B@	??_7CCreateEntryVisitor@@6B@	evidence none; self of target: none
+00c37c40	self	00c37c40	?CreateEntriesForSource@CSoundEmitter_00c37c40@@QAEXXZ	?CreateEntriesForSource@CSoundEmitter@@QAEXXZ	evidence none
+00c37c40	source		00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp	<plans>/src4/K_LIBPK/00c37c40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c37c40	test		00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40_test.cpp	unchanged	PASS
+00c37c40	call	00c37bd0	??0CCreateEntryVisitor_00c37c40@@QAE@PAUCSoundEmitter_00c37c40@@@Z	??0CCreateEntryVisitor@@QAE@PAVCSoundEmitter@@@Z	evidence none; is the self
+00c17400	self	00c17400	?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z	?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z	same
+00c17400	source		00/c1/global_ReadMetadataBank_00c17400.cpp	<plans>/src4/K_LIBPK/00c17400.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c17400	test		00/c1/global_ReadMetadataBank_00c17400_test.cpp	unchanged	PASS
+00c17400	call	00c17740	?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ	?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ	evidence none; is the self
+00c37c90	self	00c37c90	??0COpinionState_00c37c90@@QAE@PAUCOwner_00c37c90@@PAX111PBUSBounds_00c37c90@@_N3@Z	??0COpinionState_00c37c90@@QAE@PAUCOwner_00c37c90@@PAX111PBUSBounds_00c37c90@@_N3@Z	same
+00c37c90	source		00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90.cpp	<plans>/src4/K_LIBPK/00c37c90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c37c90	test		00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90_test.cpp	unchanged	PASS
+00c37c90	call	00c37c40	?Init2@COpinionState_00c37c90@@QAEXXZ	?CreateEntriesForSource@CSoundEmitter@@QAEXXZ	evidence none; is the self
+00c3baf0	self	00c3baf0	??0CUnprovenTransferRecord_00C3B970@@QAE@XZ	??0SDriverRecord@@QAE@XZ	evidence none
+00c3baf0	source		00/c3/CAutoMapEntry00c3baf0_CAutoMapEntry00c3baf0_00c3baf0.cpp	<plans>/src4/K_LIBPK/00c3baf0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c3baf0	test		00/c3/CAutoMapEntry00c3baf0_CAutoMapEntry00c3baf0_00c3baf0_test.cpp	unchanged	PASS
+00c379f0	self	00c379f0	?ForwardToMember_00c379f0@T@@QAEXXZ	?Visit@CCreateEntryVisitor@@UAEXPAX@Z	evidence none
+00c379f0	flags		(default)	/EHsc	`// Flags:` line of the source
+00c379f0	option_s		-	../src/compiled/00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp	thin row
+00c379f0	source		00/c3/gapscan_sub00c379f0_00c379f0.cpp	<plans>/src4/K_LIBPK/00c379f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c379f0	test		00/c3/gapscan_sub00c379f0_00c379f0_test.cpp	<plans>/src4t/00c379f0_test.cpp	PASS (new text)
+00c379f0	call	00c37990	?Run_00c37990@Sub@@QAEXXZ	?CreateEntry@CSoundEmitter@@QAEXPAX@Z	evidence none; is the self
+00c37f10	self	00c37f10	??1T@@QAE@XZ	??1CCreateEntryVisitor@@UAE@XZ	evidence none
+00c37f10	flags		(default)	/EHsc	`// Flags:` line of the source
+00c37f10	option_s		-	../src/compiled/00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp	thin row
+00c37f10	source		00/c3/CBase_CBase_00c37f10.cpp	<plans>/src4/K_LIBPK/00c37f10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c37f10	test		00/c3/CBase_CBase_00c37f10_test.cpp	<plans>/src4t/00c37f10_test.cpp	PASS (new text)
+00c37f10	call	012b465c	??_7T@@6B@	??_7CVtable_012b465c@@6B@	evidence none; self of target: none
+00c37f20	self	00c37f20	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCCreateEntryVisitor@@UAEPAXI@Z	evidence none (STLport form)
+00c37f20	flags		(default)	/EHsc	`// Flags:` line of the source
+00c37f20	option_s		-	../src/compiled/00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp	thin row
+00c37f20	source		00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37f20.cpp	<plans>/src4/K_LIBPK/00c37f20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c37f20	test		00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37f20_test.cpp	<plans>/src4t/00c37f20_test.cpp	PASS (new text)
+00c37f20	call	00c37f10	?CLandscapeBackgroundPatch_dtor_00c37f10@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CCreateEntryVisitor@@UAE@XZ	evidence none; is the self
+00c37990	self	00c37990	?CreateEntry@CEntryHost_00c37990@@QAEXPAX@Z	?CreateEntry@CSoundEmitter@@QAEXPAX@Z	evidence none
+00c37990	source		00/c3/CEntryHost00c37990_CreateEntry_00c37990.cpp	<plans>/src4/K_LIBPK/00c37990.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c37990	test		00/c3/CEntryHost00c37990_CreateEntry_00c37990_test.cpp	unchanged	PASS
+00c37990	call	00c47340	??0CRegisteredEntry_00c37990@@QAE@PAUCEntryHost_00c37990@@PAX@Z	??0CRegisteredEntry_00c37990@@QAE@PAVCSoundEmitter@@PAX@Z	evidence none; self of target: ??0CPredicateOwner_00c47340@@QAE@PAUCOwner_00c47340@@PAX@Z
+00c2bab0	self	00c2bab0	?Invoke@CEmitterCreateEntryVisitor@@UAEXPAX@Z	?Invoke@CEmitterCreateEntryVisitor@@UAEXPAX@Z	same
+00c2bab0	source		00/c2/CUnprovenCallback00c2bab0_Invoke_00c2bab0.cpp	<plans>/src4/K_LIBPK/00c2bab0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c2bab0	test		00/c2/CUnprovenCallback00c2bab0_Invoke_00c2bab0_test.cpp	unchanged	PASS
+00c2bab0	call	00c37990	?CreateEntry@CEntryHost_00c37990@@QAEXPAX@Z	?CreateEntry@CSoundEmitter@@QAEXPAX@Z	evidence none; is the self
+00c362f0	self	00c362f0	?AllocateForAll@CResourceWorld@@QAEXXZ	?AllocateForAll@CResourceWorld@@QAEXXZ	same
+00c362f0	source		00/c3/CResourceWorld_AllocateForAll_00c362f0.cpp	<plans>/src4/K_LIBPK/00c362f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c362f0	test		00/c3/CResourceWorld_AllocateForAll_00c362f0_test.cpp	unchanged	PASS
+00c36260	self	00c36260	?Visit@CAllocateVisitor@@UAEXPAX@Z	?Visit@CAllocateVisitor@@UAEXPAX@Z	same
+00c36260	flags		(default)	/EHsc	`// Flags:` line of the source
+00c36260	option_s		-	../src/compiled/00/c3/CResourceWorld_AllocateForAll_00c362f0.cpp	thin row
+00c36260	source		00/c3/gapscan_sub00c36260_00c36260.cpp	<plans>/src4/K_LIBPK/00c36260.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c36260	test		00/c3/gapscan_sub00c36260_00c36260_test.cpp	<plans>/src4t/00c36260_test.cpp	PASS (new text)
+00c36260	call	00c36180	?Run_00c36180@Sub@@QAEXXZ	?AllocateFor@CResourceWorld@@QAEXPAX@Z	evidence none; is the self
+00c36270	self	00c36270	??0CAllocateVisitor@@QAE@PAUCResourceWorld@@@Z	??0CAllocateVisitor@@QAE@PAUCResourceWorld@@@Z	same
+00c36270	option_s		-	../src/compiled/00/c3/CResourceWorld_AllocateForAll_00c362f0.cpp	thin row
+00c36270	source		00/c3/CAllocateVisitor_CAllocateVisitor_00c36270.cpp	<plans>/src4/K_LIBPK/00c36270.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c36270	test		00/c3/CAllocateVisitor_CAllocateVisitor_00c36270_test.cpp	<plans>/src4t/00c36270_test.cpp	PASS (new text)
+00c36690	self	00c36690	??1CAllocateVisitor@@UAE@XZ	??1CAllocateVisitor@@UAE@XZ	same
+00c36690	option_s		-	../src/compiled/00/c3/CResourceWorld_AllocateForAll_00c362f0.cpp	thin row
+00c36690	source		00/c3/CBase_CBase_00c36690.cpp	<plans>/src4/K_LIBPK/00c36690.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c36690	test		00/c3/CBase_CBase_00c36690_test.cpp	<plans>/src4t/00c36690_test.cpp	PASS (new text)
+00c36690	call	012b465c	??_7T@@6B@	??_7CVtable_012b465c@@6B@	evidence none; self of target: none
+00c366a0	self	00c366a0	??_GCAllocateVisitor@@UAEPAXI@Z	??_GCAllocateVisitor@@UAEPAXI@Z	same
+00c366a0	option_s		-	../src/compiled/00/c3/CResourceWorld_AllocateForAll_00c362f0.cpp	thin row
+00c366a0	source		00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366a0.cpp	<plans>/src4/K_LIBPK/00c366a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c366a0	test		00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366a0_test.cpp	<plans>/src4t/00c366a0_test.cpp	PASS (new text)
+00c366a0	call	00c36690	?Dtor_00c36690@T@@QAEXXZ	??1CAllocateVisitor@@UAE@XZ	evidence none; is the self
+00c16950	descriptive	00c16950		??4PKCWideString@@QAEAAV0@ABV0@@Z	no PDB line; needs a descriptive_names line
+00c16800	descriptive	00c16800		?GetText@PKCWideString@@QBEPBGXZ	no PDB line; needs a descriptive_names line
+00c16820	descriptive	00c16820		?Assign@PKCWideString@@QAEXPBG@Z	no PDB line; needs a descriptive_names line
+00c17740	descriptive	00c17740		?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ	no PDB line; needs a descriptive_names line
+0143bb2c	descriptive	0143bb2c		?g_pfnAssertHook@@3P6IXPBD@ZA	no PDB line; needs a descriptive_names line
+00c2f070	descriptive	00c2f070		?Release@?$PKCAutoDelete@USSampleHeader@@@@QAEPAUSSampleHeader@@XZ	no PDB line; needs a descriptive_names line
+00c2f190	descriptive	00c2f190		?Release@?$PKCAutoDelete@USDriverRecord@@@@QAEPAUSDriverRecord@@XZ	no PDB line; needs a descriptive_names line
+00c2f2b0	descriptive	00c2f2b0		?Release@?$PKCAutoDelete@UCEventRecord@@@@QAEPAUCEventRecord@@XZ	no PDB line; needs a descriptive_names line
+00c2f7d0	descriptive	00c2f7d0		?Transfer@?$CBankRecordList@USSampleHeader@@@@QAE_NPAVPKSerialiseCParser@@@Z	no PDB line; needs a descriptive_names line
+00c3b930	descriptive	00c3b930		??0SSampleHeader@@QAE@XZ	no PDB line; needs a descriptive_names line
+00c3b850	descriptive	00c3b850		?Serialise@SSampleHeader@@QAE_NAAVPKSerialiseCParser@@@Z	no PDB line; needs a descriptive_names line
+00c3b840	descriptive	00c3b840		??1SSampleHeader@@QAE@XZ	no PDB line; needs a descriptive_names line
+00c2fa20	descriptive	00c2fa20		?Transfer@?$CBankRecordList@USDriverRecord@@@@QAE_NPAVPKSerialiseCParser@@@Z	no PDB line; needs a descriptive_names line
+00c3baf0	descriptive	00c3baf0		??0SDriverRecord@@QAE@XZ	no PDB line; needs a descriptive_names line
+00c3b970	descriptive	00c3b970		?Serialise@SDriverRecord@@QAE_NAAVPKSerialiseCParser@@@Z	no PDB line; needs a descriptive_names line
+00c3b960	descriptive	00c3b960		??1SDriverRecord@@QAE@XZ	no PDB line; needs a descriptive_names line
+00c2fc70	descriptive	00c2fc70		?Transfer@?$CBankRecordList@UCEventRecord@@@@QAE_NPAVPKSerialiseCParser@@@Z	no PDB line; needs a descriptive_names line
+00c3b690	descriptive	00c3b690		??0CEventRecord@@QAE@XZ	no PDB line; needs a descriptive_names line
+00c3b7a0	descriptive	00c3b7a0		?Serialise@CEventRecord@@QAE_NAAVPKSerialiseCParser@@@Z	no PDB line; needs a descriptive_names line
+00c3b6b0	descriptive	00c3b6b0		??1CEventRecord@@QAE@XZ	no PDB line; needs a descriptive_names line
+00c37bd0	descriptive	00c37bd0		??0CCreateEntryVisitor@@QAE@PAVCSoundEmitter@@@Z	no PDB line; needs a descriptive_names line
+012b528c	descriptive	012b528c		??_7CCreateEntryVisitor@@6B@	no PDB line; needs a descriptive_names line
+00c37c40	descriptive	00c37c40		?CreateEntriesForSource@CSoundEmitter@@QAEXXZ	no PDB line; needs a descriptive_names line
+00c379f0	descriptive	00c379f0		?Visit@CCreateEntryVisitor@@UAEXPAX@Z	no PDB line; needs a descriptive_names line
+00c37990	descriptive	00c37990		?CreateEntry@CSoundEmitter@@QAEXPAX@Z	no PDB line; needs a descriptive_names line
+00c37f10	descriptive	00c37f10		??1CCreateEntryVisitor@@UAE@XZ	no PDB line; needs a descriptive_names line
+012b465c	descriptive	012b465c		??_7CVtable_012b465c@@6B@	no PDB line; needs a descriptive_names line
+00c47340	descriptive	00c47340		??0CRegisteredEntry_00c37990@@QAE@PAVCSoundEmitter@@PAX@Z	no PDB line; needs a descriptive_names line
+00c16800	stays_open	00c16800	split_unknown	stays: 00c16900 binds ?fn_00c16800@@YIHPAURG@@@Z 00c16890 binds _ForwardTarget_00c16800 own self binds ?fn_00c16800@@YIHPAURG@@@Z	
+00c16820	stays_open	00c16820	split_unknown	stays: 00c168b0 binds ?Assign@PKCWideString_00c16820@@QAEXPBG@Z 00c16900 binds ?Assign@PKCWideString_00c16820@@QAEXPBG@Z own self binds ?Assign@PKCWideString_00c16820@@QAEXPBG@Z	
+00c16950	move	00c16950	split_unknown	agree_descriptive	
+00c17400	stays_open	00c17400	split_unknown	stays: 00c174a0 binds ?DeleteTrackNodeCommand@@YGXPAVCLoadLog@@PAUCScriptContext@@	
+00c17740	move	00c17740	split_unknown	agree_descriptive	
+00c2d5e0	stays_open	00c2d5e0	split_unknown	stays: 00c161a0 binds ?AddSlice@CMeshVolume_00c161a0@@QAEJMPAUCVolumeRecord_00c161	
+00c2f070	move	00c2f070	split_unknown	agree_descriptive	
+00c2f190	move	00c2f190	split_unknown	agree_descriptive	
+00c2f2b0	move	00c2f2b0	split_unknown	agree_descriptive	
+00c2f7d0	stays_open	00c2f7d0	split_unknown	stays: 00c2ee80 binds ?Transfer@CPKSubRecordA@@QAE_NAAUPKSerialiseCParser@@@Z	
+00c2fa20	stays_open	00c2fa20	split_unknown	stays: 00c2ee80 binds ?Transfer@CPKSubRecordB@@QAE_NAAUPKSerialiseCParser@@@Z	
+00c2fc70	stays_open	00c2fc70	split_unknown	stays: 00c2ee80 binds ?Transfer@CPKSubRecordC@@QAE_NAAUPKSerialiseCParser@@@Z	
+00c36180	move	00c36180	split_unknown	agree_unverified	
+00c36260	move	00c36260	standin	agree_descriptive	
+00c362f0	stays_open	00c362f0	split_unknown	stays: 00c364a0 binds ?Init@CResourceMapOwner_00c364a0@@QAEXXZ	
+00c36690	move	00c36690	split_unknown	agree_descriptive	
+00c366a0	move	00c366a0	standin	agree_std	
+00c37990	move	00c37990	split_unknown	agree_descriptive	
+00c379f0	move	00c379f0	standin	agree_descriptive	
+00c37bd0	move	00c37bd0	split_unknown	agree_descriptive	
+00c37c40	move	00c37c40	split_unknown	agree_descriptive	
+00c37c90	stays_open	00c37c90	split_unknown	stays: 00c2bb10 binds ??0CEntry_00c2bb10@@QAE@PAUCTCMapwho_00c2bb10@@PAX111PBUCPos	
+00c37f10	stays_open	00c37f10	split_unknown	stays: 01214687 binds ??1CCreateEntryVisitor_00c37c40@@UAE@XZ	
+00c37f20	move	00c37f20	standin	agree_std	
+00c3b690	stays_open	00c3b690	split_unknown	stays: own self binds @FableRet_c3b690@4	
+00c3b6b0	stays_open	00c3b6b0	split_unknown	stays: 00c2f270 binds ??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ 00c30730 binds ??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ 00c2eff0 binds ?Dtor_00c3b6b0@T@@QAEXXZ	
+00c3b7a0	stays_open	00c3b7a0	split_unknown	stays: 00c2edf0 binds ?Transfer_00C3B7A0@CUnprovenTransferRecord_00C3B7A0@@QAE_NPA own self binds ?Serialise@CBankCriteria_00c3b7a0@@QAE_NAAUCPKSerialiseParse	
+00c3b840	stays_open	00c3b840	split_unknown	stays: 00c30550 binds ??1CItem@N_00c3b840@@QAE@XZ 00c2f030 binds ??1CUnprovenTransferRecord_00C3B850@@QAE@XZ 00c2ef90 binds ?Dtor_00c3b840@T@@QAEXXZ	
+00c3b850	stays_open	00c3b850	split_unknown	stays: 00c2ed90 binds ?Transfer_00C3B850@CUnprovenTransferRecord_00C3B850@@QAE_NPA own self binds ?Serialise@CBankSampleInfo_00c3b850@@QAE_NAAUCPKSerialisePar	
+00c3b930	stays_open	00c3b930	split_unknown	stays: own self binds ??0SRecord_00c3b930@@QAE@XZ	
+00c3b960	stays_open	00c3b960	split_unknown	stays: 00c30640 binds ??1CItem@N_00c3b960@@QAE@XZ 00c2f150 binds ??1CUnprovenTransferRecord_00C3B970@@QAE@XZ 00c2efc0 binds ?Dtor_00c3b960@T@@QAEXXZ	
+00c3b970	stays_open	00c3b970	split_unknown	stays: 00c2edc0 binds ?Transfer_00C3B970@CUnprovenTransferRecord_00C3B970@@QAE_NPA own self binds ?LoadAllShaders@CComplexShaderSet@X_00c3b970@@QAEHAAUCArchiv	
+00c3baf0	move	00c3baf0	standin	agree_descriptive	
+00c47340	stays_open	00c47340	split_unknown	stays: own self binds ??0CPredicateOwner_00c47340@@QAE@PAUCOwner_00c47340@@PAX@Z	
+00c49100	stays_open	00c49100	split_unknown	stays: 00c49010 binds ??4SDecoderMessage@@QAEAAU0@ABU0@@Z	
+012b465c	stays_open	012b465c	split_unknown	stays: 00c2cd40 binds ??_7T@@6B@	
+012b528c	move	012b528c	standin	agree_descriptive	
+0143bb2c	stays_open	0143bb2c	split_unknown	stays: 00c09920 binds ?g_pfnErrorReport@@3P6IXPBD@ZA 00c0a250 binds ?g_pfnErrorReport@@3P6IXPBD@ZA 00c0a300 binds ?g_pfnErrorReport@@3P6IXPBD@ZA	

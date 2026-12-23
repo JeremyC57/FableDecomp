@@ -1,15 +1,33 @@
 row	kind	address	old	new	note
 0048bc40	self	0048bc40	?CThing_IsIncludedInThingScans@@YIHPAVCThing@@@Z	?IsIncludedInThingScans@CThing@@QBE_NXZ	evidence Ego_r+FableWin
 0048bc40	source		00/48/CThing_IsIncludedInThingScans_0048bc40.cpp	<plans>/src4/0048bc40.cpp	HEAD grade MATCH; new grade MATCH
-0048bc40	test		00/48/CThing_IsIncludedInThingScans_0048bc40_test.cpp	unchanged	not run
+0048bc40	test		00/48/CThing_IsIncludedInThingScans_0048bc40_test.cpp	unchanged	PASS
 00518850	self	00518850	??$GetAllThings@VCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	??$GetAllThings@VCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	evidence Ego_r+FableWin
 00518850	source		00/51/CThingSearchTools_GetAllThings_00518850.cpp	<plans>/src4/00518850.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
-00518850	test		00/51/CThingSearchTools_GetAllThings_00518850_test.cpp	unchanged	not run
+00518850	test		00/51/CThingSearchTools_GetAllThings_00518850_test.cpp	unchanged	PASS
 006ae830	self	006ae830	??$GetAllLeafThings@VCThingAICreature@@U?$CResultList@PAVCThingAICreature@@@@VCThingFilter_None@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_None@@AAU?$CResultList@PAVCThingAICreature@@@@@Z	??$GetAllLeafThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	evidence Ego_r+FableWin
 006ae830	source		00/6a/CThingSearchTools_GetAllLeafThings_006ae830.cpp	<plans>/src4/006ae830.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
-006ae830	test		00/6a/CThingSearchTools_GetAllLeafThings_006ae830_test.cpp	unchanged	not run
+006ae830	test		00/6a/CThingSearchTools_GetAllLeafThings_006ae830_test.cpp	unchanged	PASS
 006ae830	call	0049c780	?PeekTypeList@CThingSearchToolsMethods@@QAEPAUCThingList@@J@Z	?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z	evidence Ego_r+FableWin; is the self
+0050a650	self	0050a650	?GetMapNavigationAreaInit@CWorldMap@@IBEXJPBVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaInit@@@Z	?GetMapNavigationAreaInit@CWorldMap@@IBEXJPBVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaInit@@@Z	same
+0050a650	source		00/50/CWorldMap_GetMapNavigationAreaInit_0050a650.cpp	<plans>/src4/K_SCANINCL/0050a650.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0050a650	test		00/50/CWorldMap_GetMapNavigationAreaInit_0050a650_test.cpp	unchanged	PASS
+006ac140	self	006ac140	?ResetThingReactions@CThingPlayerCreature@@IAEXXZ	?ResetThingReactions@CThingPlayerCreature@@IAEXXZ	same
+006ac140	source		00/6a/CThingPlayerCreature_ResetThingReactions_006ac140.cpp	<plans>/src4/006ac140.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006ac140	test		00/6a/CThingPlayerCreature_ResetThingReactions_006ac140_test.cpp	unchanged	PASS
+006ac140	call	006ae830	?GetAllLeafThings@CThingSearchTools@@QAEXABVCThingFilter_None@@AAUCThingList@@@Z	??$GetAllLeafThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	evidence Ego_r+FableWin; is the self
+005fd1d0	self	005fd1d0	?FindTeleportsForActiveRegion@CTCInventoryMap@@AAEXXZ	?FindTeleportsForActiveRegion@CTCInventoryMap@@AAEXXZ	same
+005fd1d0	source		00/5f/CTCInventoryMap_FindTeleportsForActiveRegion_005fd1d0.cpp	<plans>/src4/005fd1d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005fd1d0	test		00/5f/CTCInventoryMap_FindTeleportsForActiveRegion_005fd1d0_test.cpp	unchanged	PASS
+005fd1d0	call	00617780	?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z	??$GetAllLeafThings@VCThingMarker@@V?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@@Z	evidence Ego_r+FableWin; is the self
+005fd1d0	call	00618550	?_M_insert_overflow@CCoordVector@@QAEXPAVC2DCoordI@@ABV2@ABU__false_type@@K_N@Z	?_M_insert_overflow@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@IAEXPAVC2DCoordI@@ABV3@ABU__false_type@2@I_N@Z	evidence none; is the self
+006691c0	self	006691c0	?ClearAttackedByCreature@CThingCreatureBase@@QAEXXZ	?ClearAttackedByCreature@CThingCreatureBase@@QAEXXZ	same
+006691c0	source		00/66/CThingCreatureBase_ClearAttackedByCreature_006691c0.cpp	<plans>/src4/006691c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006691c0	test		00/66/CThingCreatureBase_ClearAttackedByCreature_006691c0_test.cpp	unchanged	PASS
 0048bc40	move	0048bc40	split_fixable	agree_pdb	
 0049c780	stays_open	0049c780	split_fixable	stays: 005163b0 binds ?PeekTypeList@CThingSearchTools@@QBEPAUCThingList@@J@Z 00516530 binds ?PeekTypeList@CThingSearchTools@@QBEPAUCThingList@@J@Z 005166b0 binds ?PeekTypeList@CThingSearchTools@@QBEPAUCThingList@@J@Z	
 00518850	move	00518850	split_fixable	agree_pdb	
-006ae830	stays_open	006ae830	split_unknown	stays: 006ac140 binds ?GetAllLeafThings@CThingSearchTools@@QAEXABVCThingFilter_Non	
+005fd1d0	stays_open	005fd1d0	split_fixable	stays: 005fe830 binds ?dv_h2_005fd1d0@@YIXPAX@Z	
+00617780	move	00617780	split_fixable	agree_pdb	
+00618550	stays_open	00618550	split_unknown	stays: 00656a40 binds ?_M_insert_overflow@?$vector@VC2DCoordI@@@std@@QAEXPAVC2DCoo 005fd0f0 binds ?_M_insert_overflow@CCoordVector@@QAEXPAVC2DCoordI@@ABV2@ABU 0063eb20 binds ?_M_insert_overflow@CCoordVector@@QAEXPAVC2DCoordI@@ABV2@ABU	
+006ae830	move	006ae830	split_unknown	agree_pdb	

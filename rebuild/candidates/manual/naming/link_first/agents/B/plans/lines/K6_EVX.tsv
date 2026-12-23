@@ -1,0 +1,21 @@
+row	kind	address	old	new	note
+0084b010	self	0084b010	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAXJABUCIVCountedPointer@@JJ@Z	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z	evidence Ego_r+FableWin
+0084b010	source		00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp	<plans>/src_K6_EVX/0084b010.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0084b010	test		00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010_test.cpp	unchanged	PASS
+0084b010	call	0123e7d8	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	evidence Ego_d; is the self
+0084b010	call	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
+008954a0	self	008954a0	?EntityFollowThing@CGameScriptInterface@@UBEXABVCScriptThing@@0M_N@Z	?EntityFollowThing@CGameScriptInterface@@UBEXABVCScriptThing@@0M_N@Z	same
+008954a0	source		00/89/CGameScriptInterface_EntityFollowThing_008954a0.cpp	<plans>/src_K6_EVX/008954a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+008954a0	test		00/89/CGameScriptInterface_EntityFollowThing_008954a0_test.cpp	unchanged	PASS
+008954a0	call	00593666	?GetDef@CGameDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerExpressionDef@@@Z	??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z	evidence FableWin; is the self
+008954a0	call	0084b010	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABUCDefPointerExpressionDef@@JJ@Z	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z	evidence Ego_r+FableWin; is the self
+0084b010	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 009041a0?
+008954a0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00593666	binding	00593666	?GetDef@CGameDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerExpressionDef@@@Z		goes
+0084b010	binding	0084b010	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABUCDefPointerExpressionDef@@JJ@Z		goes
+00a01b90	binding	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z		STAYS, binders 008110a0 0084ae00 00982320
+0123e7d8	binding	0123e7d8	??_7CIntelligentPointer@@6B@		STAYS, binders 006624f0 006e8b60 006e9140 006f17a0 00773dc0 00798e10
+00593666	move	00593666	split_fixable	agree_pdb	
+0084b010	move	0084b010	split_fixable	agree_pdb	
+00a01b90	stays_open	00a01b90	split_fixable	stays: 008110a0 binds ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z 0084ae00 binds ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z 00982320 binds ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z 00883180 binds ?SetPItem@CBaseIntelligentPointer@@QAEXPBVCThing@@@Z	
+0123e7d8	stays_open	0123e7d8	split_fixable	stays: 00666090 binds ??_7CCreaturePointer@@6B@ 00693c70 binds ??_7CCreaturePointer@@6B@ 007a09b0 binds ??_7CCreaturePointer@@6B@ 006624f0 binds ??_7CIntelligentPointer@@6B@	

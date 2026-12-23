@@ -6,6 +6,7 @@ row	kind	address	old	new	note
 0065935e	self	0065935e	?OnHeroSlept@CTCVillage@@QAEXXZ	?OnHeroSlept@CTCVillage@@QAEXXZ	same
 0065935e	source		00/65/CTCVillage_OnHeroSlept_0065935e.cpp	<plans>/src_K5_IPTR/0065935e.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 0065935e	test		00/65/CTCVillage_OnHeroSlept_0065935e_test.cpp	unchanged	PASS
+0065935e	call	004ab8f0	?IS_THING_ALIVE@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	evidence FableWin; is the self
 0065935e	call	00a01b50	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
 0065f152	self	0065f152	??RHasGuardProperty@@QBE_NV?$CIntelligentPointer@VCThingAICreature@@@@@Z	??RHasGuardProperty@@QBE_NV?$CIntelligentPointer@VCThingAICreature@@@@@Z	same
 0065f152	source		00/65/HasGuardProperty_operator_0065f152.cpp	<plans>/src_K5_IPTR/0065f152.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
@@ -49,6 +50,7 @@ row	kind	address	old	new	note
 007004b0	call	00a01b10	??0CBaseIntelligentPointerReal@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
 007004b0	call	01238c6c	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; is the self
 007004b0	call	01264bac	??_7CIntelligentPointerConstCreature@@6B@	??_7?$CIntelligentPointer@$$CBVCThingAICreature@@@@6B@	evidence Ego_d; is the self
+007004b0	call	00701c90	?GetDef@CDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerReactionDef@@@Z	??$GetDef@VCOpinionReactionManagerDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCOpinionReactionManagerDef@@@@@Z	evidence FableWin; is the self
 00748d80	self	00748d80	??$remove_copy_if@PAU?$pair@U?$CIntelligentPointer@$$CBUCThing@N00748d80@@@N00748d80@@UCDangerStatus@NStealth@2@@N00748d80@@PAU12@UCDeadDangerThing@2@@N00748d80@@YIPAU?$pair@U?$CIntelligentPointer@$$CBUCThing@N00748d80@@@N00748d80@@UCDangerStatus@NStealth@2@@0@PAU10@00UCDeadDangerThing@0@@Z	??$remove_copy_if@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@PAU12@VCDeadDangerThing@?A0x8b52c324@@@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@00VCDeadDangerThing@?A0x8b52c324@@@Z	evidence none
 00748d80	source		00/74/std_removecopyif_00748d80.cpp	<plans>/src_K5_IPTR/00748d80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00748d80	test		00/74/std_removecopyif_00748d80_test.cpp	unchanged	PASS
@@ -105,6 +107,7 @@ row	kind	address	old	new	note
 008d0200	source		00/8d/CGameScriptThing_UpdateThingAttachment_008d0200.cpp	<plans>/src_K5_IPTR/008d0200.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 008d0200	test		00/8d/CGameScriptThing_UpdateThingAttachment_008d0200_test.cpp	unchanged	PASS
 008d0200	call	00a01b50	?GetPItem@CIntelligentPointer_Retail@@QAEPAUCThing_Retail@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008d0200	call	008cffe0	?InitFromThing@CGameScriptThing@@QAEXPAUCThing_Retail@@@Z	?InitFromThing@CGameScriptThing@@AAEXABVCThing@@@Z	evidence Ego_r+FableWin; is the self
 008d06c0	self	008d06c0	?IsUsable@CGameScriptThing@@UBE_NXZ	?IsUsable@CGameScriptThing@@UBE_NXZ	same
 008d06c0	source		00/8d/CGameScriptThing_IsUsable_008d06c0.cpp	<plans>/src_K5_IPTR/008d06c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 008d06c0	test		00/8d/CGameScriptThing_IsUsable_008d06c0_test.cpp	unchanged	PASS
@@ -163,6 +166,7 @@ row	kind	address	old	new	note
 008f3100	source		00/8f/CCreatureActionDragonLandFireball_PerformAction_008f3100.cpp	<plans>/src_K5_IPTR/008f3100.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 008f3100	test		00/8f/CCreatureActionDragonLandFireball_PerformAction_008f3100_test.cpp	unchanged	PASS
 008f3100	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+008f3100	call	004c08c0	?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVector@@PAVCRightHandedSet@@M@Z	?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	evidence Ego_r+FableWin; is the self
 008f3100	call	01238c6c	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	evidence Ego_d; is the self
 0090cb80	self	0090cb80	?IsStillValid@CAIStateGroup_MinionGossip@@MBE_NXZ	?IsStillValid@CAIStateGroup_MinionGossip@@MBE_NXZ	same
 0090cb80	source		00/90/CAIStateGroupMinionGossip_IsStillValid_0090cb80.cpp	<plans>/src_K5_IPTR/0090cb80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
@@ -201,6 +205,7 @@ row	kind	address	old	new	note
 0093e8c0	test		00/93/CAIStateGroupVillageTaskTorch_IsRunnable_0093e8c0_test.cpp	unchanged	PASS
 0093e8c0	call	0128b088	??_7CTaskPointer@@6B@	??_7?$CIntelligentPointer@VCVillageTaskTorch@@@@6B@	evidence Ego_d; is the self
 0093e8c0	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAXXZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+0093e8c0	call	004c08c0	?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVector@@PAVCRightHandedSet@@M@Z	?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	evidence Ego_r+FableWin; is the self
 0094bdf0	self	0094bdf0	(no line)	?IsStillValid@CAIStateGroup_MinionHawkingFromStall@@UBE_NXZ	evidence Ego_r+FableWin
 0094bdf0	source		00/94/CAIStateGroupMinionHawkingFromStall_IsStillValid_0094bdf0.cpp	<plans>/src_K5_IPTR/0094bdf0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 0094bdf0	test		00/94/CAIStateGroupMinionHawkingFromStall_IsStillValid_0094bdf0_test.cpp	unchanged	PASS
@@ -241,6 +246,7 @@ row	kind	address	old	new	note
 0095e350	self	0095e350	?IsRunnable@CAIStateGroup_ReactToDeadLeader@@MAE_NXZ	?IsRunnable@CAIStateGroup_ReactToDeadLeader@@MAE_NXZ	same
 0095e350	source		00/95/CAIStateGroupReactToDeadLeader_IsRunnable_0095e350.cpp	<plans>/src_K5_IPTR/0095e350.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 0095e350	test		00/95/CAIStateGroupReactToDeadLeader_IsRunnable_0095e350_test.cpp	unchanged	PASS
+0095e350	call	0095e6d0	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABUCMessageEventFilter_IsLeaderDeath@@@Z	??$FindMostRecentMessage@VCMessageEventFilter_IsMyDeadLeader@@@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventFilter_IsMyDeadLeader@@@Z	evidence none; is the self
 0095e350	call	00a01b50	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
 0095e350	call	00a01b10	??0CBaseIntelligentPointerCtor@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
 0095e350	call	0123e7d8	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	evidence Ego_d; is the self
@@ -263,6 +269,7 @@ row	kind	address	old	new	note
 0096f180	self	0096f180	?FoundDeadSpouse@CAIStateGroup_MinionBehaviourSad@@AAE_NXZ	?FoundDeadSpouse@CAIStateGroup_MinionBehaviourSad@@AAE_NXZ	same
 0096f180	source		00/96/CAIStateGroupMinionBehaviourSad_FoundDeadSpouse_0096f180.cpp	<plans>/src_K5_IPTR/0096f180.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 0096f180	test		00/96/CAIStateGroupMinionBehaviourSad_FoundDeadSpouse_0096f180_test.cpp	unchanged	PASS
+0096f180	call	0096f260	?GetPFirstThingInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABUCThingFilter_IsDeadSpouse@@PAPAVCThing@@@Z	??$GetPFirstThingInRoughArea@VCThingFilter_IsRelatedTo@@$$CBVCThingDeadCreature@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_IsRelatedTo@@PAPBVCThingDeadCreature@@@Z	evidence Ego_r+FableWin; is the self
 0096f180	call	00a01b10	??0CBaseIntelligentPointerCtor@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	evidence Ego_r+FableWin; is the self
 0096f180	call	01237f1c	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	evidence Ego_d; is the self
 0096f180	call	00a01b90	?SetPItem@CBaseIntelligentPointerCtor@@QAEXPAVCThing@@@Z	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	evidence Ego_r+FableWin; is the self
@@ -323,15 +330,21 @@ row	kind	address	old	new	note
 0096f180	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 0097b780	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 004a96f0	binding	004a96f0	??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z		STAYS, binders 00961e80
+004ab8f0	binding	004ab8f0	?IS_THING_ALIVE@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z		STAYS, binders 00658f41 0065fbe1
+004c08c0	binding	004c08c0	?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVector@@PAVCRightHandedSet@@M@Z		STAYS, binders 0080f5e0 008db620 008e9460 008f5060 008f5220 008f5490
 004c9b80	binding	004c9b80	?Kill@CThing@NCreatureMode@@QAEX_N@Z		goes
 006a2e20	binding	006a2e20	?_Push_heap@FableHeap_006a3300@@YIXPAU?$pair@JU?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@@1@JJU21@UCKeyPairCompareLess@1@@Z		goes
 006a7380	binding	006a7380	??RCThingFilter_IsInFOV@N00809d60@@QBE_NABUCTargetPoint@NPlayerTargeting@1@@Z		goes
+00701c90	binding	00701c90	?GetDef@CDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerReactionDef@@@Z		goes
 0073a6e0	binding	0073a6e0	?GetCurrentMode@ModeManager@@QBEAAUModeInterface@@XZ		goes
 0073ac50	binding	0073ac50	?BaseFrameUpdate@ModeDrained@@QAEXXZ		goes
-007b9f60	binding	007b9f60	?GetJug@CTCTavernBar@@QAE?AUCIntelligentPointerObject@@J@Z		goes
+007b9f60	binding	007b9f60	?GetJug@CTCTavernBar@@QAE?AUCIntelligentPointerObject@@J@Z		STAYS, binders 00969470
 007f4fc0	binding	007f4fc0	?GetShopTC@CTCStockItem@N00809d60@@QBEPAUCTCShop@2@XZ		goes
 00861d00	binding	00861d00	?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ		goes
 00861d00	binding	00861d00	?StandDeactivate@ModeScreamer@@QAEXXZ		goes
+008cffe0	binding	008cffe0	?InitFromThing@CGameScriptThing@@QAEXPAUCThing_Retail@@@Z		goes
+0095e6d0	binding	0095e6d0	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABUCMessageEventFilter_IsLeaderDeath@@@Z		goes
+0096f260	binding	0096f260	?GetPFirstThingInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABUCThingFilter_IsDeadSpouse@@PAPAVCThing@@@Z		goes
 00a01b10	binding	00a01b10	??0BaseIntelligentPointer@@QAE@XZ		goes
 00a01b10	binding	00a01b10	??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ		goes
 00a01b10	binding	00a01b10	??0CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ		goes
@@ -366,21 +379,23 @@ row	kind	address	old	new	note
 00a01c10	binding	00a01c10	??1BaseIntelligentPointer@@UAE@XZ		goes
 00a01c10	binding	00a01c10	??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ		goes
 00a01c10	binding	00a01c10	??1CBaseIntelligentPointerCtor@@QAE@XZ		goes
-01237f1c	binding	01237f1c	??_7CIntelligentPointerThing@@6B@		goes
+01237f1c	binding	01237f1c	??_7CIntelligentPointerThing@@6B@		STAYS, binders 009812c0
 01237f1c	binding	01237f1c	??_7CThingConstPointer@N0082c5e0@@6B@		goes
 01238c6c	binding	01238c6c	??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@		goes
 01238c6c	binding	01238c6c	??_7?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@FableCopy_006a31d0@@6B@		goes
 01238c6c	binding	01238c6c	??_7?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@6B@		goes
-01238c6c	binding	01238c6c	??_7CIntelligentPointer@@6B@		STAYS, binders 006f8560
-01238c6c	binding	01238c6c	??_7CIntelligentPointerThing@@6B@		STAYS, binders 007c25a0
+01238c6c	binding	01238c6c	??_7CIntelligentPointer@@6B@		STAYS, binders 004ab270 004cbfb0 0062ef60 0062efe0 0062f060 0062f0e0
+01238c6c	binding	01238c6c	??_7CIntelligentPointerThing@@6B@		STAYS, binders 006dff30 006e5790 00740450 00741db0 00784b30 0078e700
 01238c6c	binding	01238c6c	??_7IntelligentThingPointer@@6B@		goes
 0123e7d8	binding	0123e7d8	??_7CIntelligentPointerThing@@6B@		goes
-01244344	binding	01244344	??_7CBuildingPointer@@6B@		STAYS, binders 00830360
+01244344	binding	01244344	??_7CBuildingPointer@@6B@		STAYS, binders 00830360 00831f80 0094d020
 0125a26c	binding	0125a26c	??_7CIntelligentPointerEmitter@@6B@		STAYS, binders 006dff30
 0125a858	binding	0125a858	??_7CIntelligentPointerThing@@6B@		goes
 01264bac	binding	01264bac	??_7CIntelligentPointerConstCreature@@6B@		goes
 0128b088	binding	0128b088	??_7CTaskPointer@@6B@		goes
-004a96f0	stays_open	004a96f0	split_fixable	stays: 004dabbc binds ??0CIntelligentPointer@@QAE@PAVCThing@@@Z 00961e80 binds ??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z 004db3db binds ??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z 004db15e binds ??0CIntelligentPointer_CThing@NThingShot@@QAE@PAVCThing@@@Z	
+004a96f0	stays_open	004a96f0	split_fixable	stays: 004dabbc binds ??0CIntelligentPointer@@QAE@PAVCThing@@@Z 004daee9 binds ??0CIntelligentPointer@@QAE@PAVCThing@@@Z 0078839a binds ??0CIntelligentPointer@@QAE@PAVCThing@@@Z 00789238 binds ??0CIntelligentPointer@@QAE@PAVCThing@@@Z	
+004ab8f0	stays_open	004ab8f0	split_fixable	stays: 00658f41 binds ?IS_THING_ALIVE@@YI_NABV?$CIntelligentPointer@VCThingAICreat 0065fbe1 binds ?IS_THING_ALIVE@@YI_NABV?$CIntelligentPointer@VCThingAICreat 0065ac83 binds ?IS_THING_ALIVE@@YI_NABVCBaseIntelligentPointer@@@Z 0065c36e binds ?IS_THING_ALIVE@@YI_NABVCBaseIntelligentPointer@@@Z	
+004c08c0	stays_open	004c08c0	split_fixable	stays: 0080f5e0 binds ?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@J 008db620 binds ?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@J 008e9460 binds ?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@J 008f5060 binds ?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@J	
 004c9b80	stays_open	004c9b80	split_fixable	stays: 006e11f0 binds ?Kill@CThing@X_006e11f0@@QAEX_N@Z	
 005be119	stays_open	005be119	split_fixable	stays: 0059b6e8 binds ?GetInventoryShoppingValidity@CTCInventoryBase@NInventory@@U	
 006a2e20	move	006a2e20	split_unknown	agree_std	
@@ -388,25 +403,29 @@ row	kind	address	old	new	note
 006a3300	move	006a3300	split_unknown	agree_std	
 006a7380	move	006a7380	split_fixable	agree_pdb	
 006e4bd0	move	006e4bd0	standin	agree_unverified	
-0073a6e0	stays_open	0073a6e0	split_fixable	stays: 006e3180 binds ?GetCurrentMode@CModeComponent@@QAEPAUCMode@@XZ 0080e400 binds ?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@NCre 00789e60 binds ?GetCurrentMode@CTCModeOwner@@QAEPAUCMode@@XZ 006a8d30 binds ?GetObject@CTCEpicSpellTarget@@QBEPAUCTypedObject@@XZ	
-0073ac50	stays_open	0073ac50	split_fixable	stays: 008d9530 binds ?BaseFrameUpdate@CModeBerserk@@QAEXXZ 008e0d20 binds ?FrameUpdate@CModeBase@@QAEXXZ 008d6620 binds ?FrameUpdate@CModeBase@@UAEXXZ 008db460 binds ?FrameUpdate@CModeBase@NCreatureMode@@QAEXXZ	
+00701c90	move	00701c90	split_fixable	agree_pdb	
+0073a6e0	stays_open	0073a6e0	split_fixable	stays: 006e3180 binds ?GetCurrentMode@CModeComponent@@QAEPAUCMode@@XZ 007fda20 binds ?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@NCre 0080e400 binds ?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@NCre 00789e60 binds ?GetCurrentMode@CTCModeOwner@@QAEPAUCMode@@XZ	
+0073ac50	stays_open	0073ac50	split_fixable	stays: 008d9530 binds ?BaseFrameUpdate@CModeBerserk@@QAEXXZ 008d9350 binds ?FrameUpdate@CModeBase@@QAEXXZ 008da610 binds ?FrameUpdate@CModeBase@@QAEXXZ 008dff50 binds ?FrameUpdate@CModeBase@@QAEXXZ	
 00748d80	move	00748d80	split_unknown	agree_std	
-007b9f60	move	007b9f60	split_fixable	agree_pdb	
+007b9f60	stays_open	007b9f60	split_fixable	stays: 00969470 binds ?GetJug@CTCTavernBar@@QAE?AUCIntelligentPointerObject@@J@Z	
 007f4fc0	move	007f4fc0	split_fixable	agree_pdb	
 00809d60	move	00809d60	split_unknown	agree_std	
 0082c5e0	move	0082c5e0	standin	agree_unverified	
 00861d00	stays_open	00861d00	split_fixable	stays: 008d6a10 binds ?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z	
+008cffe0	stays_open	008cffe0	split_fixable	stays: own self binds ?InitFromThing@GameScriptThingNative@@QAEXABVCBaseObject@@@Z	
 008da690	move	008da690	agree_unverified	agree_pdb	
 008da890	move	008da890	agree_unverified	agree_pdb	
-00a01b10	stays_open	00a01b10	split_fixable	stays: 006a3180 binds ??0CBaseIntelligentPointer@FableFill_006a3180@@QAE@XZ	
-00a01b50	stays_open	00a01b50	split_fixable	stays: 006a3180 binds ?GetPItem@CBaseIntelligentPointer@FableFill_006a3180@@QBEPAV 006a3220 binds ?GetPItem@CBaseIntelligentPointer@FableFill_006a3220@@QBEPAV 00807b70 binds ?GetPItem@CBaseIntelligentPointer@N00807b70@@QBEPAUCThing@2@ 00699090 binds ?get@Sub100@@QAEPAUInner@@PAUScopedGuard@@@Z	
-00a01b90	stays_open	00a01b90	split_fixable	stays: 008110a0 binds ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z 00883180 binds ?SetPItem@CBaseIntelligentPointer@@QAEXPBVCThing@@@Z 00807b70 binds ?SetPItem@CBaseIntelligentPointer@N00807b70@@QAEXPAUCThing@2	
-00a01c10	stays_open	00a01c10	split_fixable	stays: 004dcd2b binds ??1CIntelligentPointer@@QAE@XZ 006dd6c0 binds ??1CMember_00a01c10@@QAE@XZ 00782f60 binds ??1CValue_00a01c10@@QAE@XZ 0043f700 binds ?Dtor_00a01c10@T@@QAEXXZ	
-01237f1c	stays_open	01237f1c	split_fixable	stays: 00857e40 binds ??_7CConstIntelligentPointer@@6B@ 005ed440 binds ??_7CIntelligentPointer@@6B@ 0065ee66 binds ??_7CIntelligentPointerConstThing@@6B@ 009009ea binds ??_7CIntelligentPointerOfThing@@6B@	
-01238c6c	stays_open	01238c6c	split_fixable	stays: 007c6760 binds ??_7CCreatureIntelligentPointer@@6B@ 006f8560 binds ??_7CIntelligentPointer@@6B@ 0096f770 binds ??_7CIntelligentPointerCreature@@6B@ 00954690 binds ??_7CIntelligentPointerTarget@@6B@	
-0123e7d8	stays_open	0123e7d8	split_fixable	stays: 00666090 binds ??_7CCreaturePointer@@6B@ 0079fe90 binds ??_7CIntelligentPointer@@6B@ 00793d20 binds ??_7CIntelligentPointerConstThing@@6B@ 009352c0 binds ??_7CIntelligentPointerCreature@@6B@	
-01244344	stays_open	01244344	split_fixable	stays: 00830360 binds ??_7CBuildingPointer@@6B@ 00843790 binds ??_7CIntelligentPointerBuilding@@6B@ 009432c0 binds ??_7CIntelligentPointerThing@@6B@	
+0095e6d0	move	0095e6d0	split_unknown	agree_unverified	
+0096f260	move	0096f260	split_fixable	agree_pdb	
+00a01b10	move	00a01b10	split_fixable	agree_pdb	
+00a01b50	stays_open	00a01b50	split_fixable	stays: 00699090 binds ?get@Sub100@@QAEPAUInner@@PAUScopedGuard@@@Z	
+00a01b90	stays_open	00a01b90	split_fixable	stays: 008110a0 binds ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z 0084ae00 binds ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z 0084b010 binds ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z 00982320 binds ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z	
+00a01c10	stays_open	00a01c10	split_fixable	stays: 004dcd2b binds ??1CIntelligentPointer@@QAE@XZ 006c1be0 binds ??1CIntelligentPointer@@QAE@XZ 006e1e60 binds ??1CIntelligentPointer@@QAE@XZ 006dd6c0 binds ??1CMember_00a01c10@@QAE@XZ	
+01237f1c	stays_open	01237f1c	split_fixable	stays: 00857e40 binds ??_7CConstIntelligentPointer@@6B@ 00857f30 binds ??_7CConstIntelligentPointer@@6B@ 00858030 binds ??_7CConstIntelligentPointer@@6B@ 005ed440 binds ??_7CIntelligentPointer@@6B@	
+01238c6c	stays_open	01238c6c	split_fixable	stays: 007c6760 binds ??_7CCreatureIntelligentPointer@@6B@ 004ab270 binds ??_7CIntelligentPointer@@6B@ 004cbfb0 binds ??_7CIntelligentPointer@@6B@ 0062ef60 binds ??_7CIntelligentPointer@@6B@	
+0123e7d8	stays_open	0123e7d8	split_fixable	stays: 00666090 binds ??_7CCreaturePointer@@6B@ 00693c70 binds ??_7CCreaturePointer@@6B@ 007a09b0 binds ??_7CCreaturePointer@@6B@ 006624f0 binds ??_7CIntelligentPointer@@6B@	
+01244344	stays_open	01244344	split_fixable	stays: 00830360 binds ??_7CBuildingPointer@@6B@ 00831f80 binds ??_7CBuildingPointer@@6B@ 0094d020 binds ??_7CBuildingPointer@@6B@ 00843790 binds ??_7CIntelligentPointerBuilding@@6B@	
 0125a26c	stays_open	0125a26c	split_fixable	stays: 006dff30 binds ??_7CIntelligentPointerEmitter@@6B@	
-0125a858	stays_open	0125a858	split_fixable	stays: 00719d50 binds ??_7CIntelligentPointer@@6B@ 00967a20 binds ??_7CIntelligentPointerObject@@6B@ 0093ae80 binds ??_7CIntelligentPointerThingObject@@6B@	
+0125a858	stays_open	0125a858	split_fixable	stays: 00719d50 binds ??_7CIntelligentPointer@@6B@ 00719dd0 binds ??_7CIntelligentPointer@@6B@ 007b85f0 binds ??_7CIntelligentPointer@@6B@ 007eb2d0 binds ??_7CIntelligentPointer@@6B@	
 01264bac	stays_open	01264bac	split_fixable	stays: 00812890 binds ??_7CIntelligentPointer@@6B@	
 0128b088	move	0128b088	split_fixable	agree_pdb	

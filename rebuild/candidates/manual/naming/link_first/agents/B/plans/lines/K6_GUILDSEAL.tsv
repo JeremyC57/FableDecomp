@@ -1,0 +1,7 @@
+row	kind	address	old	new	note
+0049c9b0	self	0049c9b0	?CTCCoopSpirit_ApplyMovementVector@@YIXPAVCTCCoopSpirit@@HPBVC3DVector@@@Z	?SetGuildSealRecallPos@CWorld@@QAEXABVC3DVector@@@Z	evidence Ego_r+FableWin
+0049c9b0	option_s		-	../src/compiled/00/4a/CWorld_UpdateRegionLoad_004a3740.cpp	thin row
+0049c9b0	source		00/49/CTCCoopSpirit_ApplyMovementVector_0049c9b0.cpp	<plans>/src_K6_GUILDSEAL/0049c9b0.cpp	HEAD grade MATCH; new grade MATCH
+0049c9b0	test		00/49/CTCCoopSpirit_ApplyMovementVector_0049c9b0_test.cpp	unchanged	PASS
+0049c9b0	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): 004a3740=
+0049c9b0	move	0049c9b0	split_fixable	agree_pdb	

@@ -1,0 +1,13 @@
+row	kind	address	old	new	note
+00917050	self	00917050	?GetPNearestFreeLogPile@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ	?GetPNearestFreeLogPile@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ	same
+00917050	source		00/91/cleanup1_GetPNearestFreeLogPile_00917050.cpp	<plans>/src4/K_THINGOFFSET/00917050.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00917050	test		00/91/cleanup1_GetPNearestFreeLogPile_00917050_test.cpp	unchanged	PASS
+009170b0	self	009170b0	?GetPNearestBonfire@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ	?GetPNearestBonfire@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ	same
+009170b0	source		00/91/cleanup1_GetPNearestBonfire_009170b0.cpp	<plans>/src4/K_THINGOFFSET/009170b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009170b0	test		00/91/cleanup1_GetPNearestBonfire_009170b0_test.cpp	unchanged	PASS
+009652c0	self	009652c0	?FindPTargetPoint@CAIStateGroup_RecoverStealableItem@@ABEPBVCThing@@XZ	?FindPTargetPoint@CAIStateGroup_RecoverStealableItem@@ABEPBVCThing@@XZ	same
+009652c0	source		00/96/cleanup1_FindPTargetPoint_009652c0.cpp	<plans>/src4/K_THINGOFFSET/009652c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009652c0	test		00/96/cleanup1_FindPTargetPoint_009652c0_test.cpp	unchanged	PASS
+00917050	stays_open	00917050	split_fixable	stays: 00917130 binds ?GetPLogPile@CAIStateGroup_ThrowLogsOnFire@@QAEPAVCThing@@XZ	
+009170b0	stays_open	009170b0	split_fixable	stays: 00917130 binds ?GetPBonfire@CAIStateGroup_ThrowLogsOnFire@@QAEPAVCThing@@XZ	
+009652c0	stays_open	009652c0	split_fixable	stays: 00965320 binds ?FindPTargetPoint@CAIStateGroup_RecoverStealableItem@@QAEPAV	

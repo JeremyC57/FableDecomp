@@ -1,0 +1,7 @@
+row	kind	address	old	new	note
+0047616e	self	0047616e	?erase@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEPAVCQuickAccessItemButtonGuiDef@@PAV3@0@Z	?erase@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEPAVCQuickAccessItemButtonGuiDef@@PAV3@0@Z	same
+0047616e	source		00/47/stdvector_erase_0047616e.cpp	<plans>/src4/0047616e.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0047616e	test		00/47/stdvector_erase_0047616e_test.cpp	unchanged	PASS
+0047616e	call	00450a3c	??$__destroy_aux@VCQuickAccessItemButtonGuiDef@@@std@@YIXPAVCQuickAccessItemButtonGuiDef@@0ABU__false_type@0@@Z	??$__destroy_aux@PAVCQuickAccessItemButtonGuiDef@@@std@@YIXPAVCQuickAccessItemButtonGuiDef@@0ABU__false_type@0@@Z	evidence none; is the self
+00450a3c	move	00450a3c	split_unknown	agree_std	
+0047616e	stays_open	0047616e	split_unknown	stays: 00476123 binds ?erase_0047616e@CArrayElem@@QAEXPAUElem@@0@Z	

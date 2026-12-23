@@ -1,4 +1,7 @@
 row	kind	address	old	new	note
+00af4e10	self	00af4e10	??0CParticleSystem@NParticleEngine@@QAE@XZ	??0CParticleSystem@NParticleEngine@@QAE@XZ	same
+00af4e10	source		00/af/NParticleEngineCParticleSystem_CParticleSystem_00af4e10.cpp	<plans>/src3/PARTICLESYSTEM/src/00af4e10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00af4e10	test		00/af/NParticleEngineCParticleSystem_CParticleSystem_00af4e10_test.cpp	unchanged	PASS
 00aed1b0	self	00aed1b0	?CParticleEmitter_HasAllocatedDecals@@YI_NPAUCParticleEmitter@@@Z	?HasAllocatedParticles@CParticleEmitter@NParticleEngine@@QAE_NXZ	evidence Ego_r+FableWin
 00aed1b0	source		00/ae/CParticleEmitter_HasAllocatedDecals_00aed1b0.cpp	<plans>/src3/PARTICLESYSTEM/src/00aed1b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00aed1b0	test		00/ae/CParticleEmitter_HasAllocatedDecals_00aed1b0_test.cpp	unchanged	PASS

@@ -1,0 +1,17 @@
+row	kind	address	old	new	note
+00a0be10	self	00a0be10	?M@S@@QAEXXZ	?Normalise@CRightHandedSet@@QAEXXZ	evidence FableWin
+00a0be10	source		00/a0/allocatorstdpairlongCMusicManagerCRegisteredMusicEntry_allocatorDestval_00a0be10.cpp	<plans>/src4/K_TWINS/00a0be10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a0be10	test		00/a0/allocatorstdpairlongCMusicManagerCRegisteredMusicEntry_allocatorDestval_00a0be10_test.cpp	unchanged	PASS
+00a0a550	self	00a0a550	?NamedCountedPointerSizeof@SNamedCountedPointer@@QBEKXZ	?Sizeof@CMeshDataBankInfo@CMeshBankManager@@QBEKXZ	evidence FableWin
+00a0a550	source		00/a0/unattributed_NamedCountedPointerSizeof_00a0a550.cpp	<plans>/src4/K_TWINS/00a0a550.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a0a550	test		00/a0/unattributed_NamedCountedPointerSizeof_00a0a550_test.cpp	unchanged	PASS
+00a0a610	self	00a0a610	?NamedCountedPointerSizeof@SNamedCountedPointer@@QBEKXZ	??$GFSizeof@$$CBVCMeshDataBankInfo@CMeshBankManager@@@@YIKABVCMeshDataBankInfo@CMeshBankManager@@@Z	evidence FableWin
+00a0a610	source		00/a0/unattributed_NamedCountedPointerSizeof_00a0a610.cpp	<plans>/src4/K_TWINS/00a0a610.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a0a610	test		00/a0/unattributed_NamedCountedPointerSizeof_00a0a610_test.cpp	unchanged	PASS
+00a7bf70	self	00a7bf70	?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	??1?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAE@XZ	evidence FableWin
+00a7bf70	source		00/a7/CThingComponentSet_CThingComponentSet_00a7bf70.cpp	<plans>/src4/K_TWINS/00a7bf70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a7bf70	test		00/a7/CThingComponentSet_CThingComponentSet_00a7bf70_test.cpp	unchanged	PASS
+00a0a550	move	00a0a550	standin	agree_pdb	
+00a0a610	move	00a0a610	standin	agree_pdb	
+00a0be10	move	00a0be10	standin	agree_pdb	
+00a7bf70	move	00a7bf70	standin	agree_pdb	

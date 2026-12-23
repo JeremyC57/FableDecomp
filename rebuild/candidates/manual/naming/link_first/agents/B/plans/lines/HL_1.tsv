@@ -1,0 +1,27 @@
+row	kind	address	old	new	note
+0070b240	self	0070b240	?_M_insert_overflow@?$vector@VCEngineTextureDecal@@@@QAEXPAVCEngineTextureDecal@@ABV2@ABU__false_type@@I_N@Z	?_M_insert_overflow@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXPAVCEngineTextureDecal@@ABV3@ABU__false_type@2@I_N@Z	evidence none
+0070b240	source		00/70/stdvectorCEngineTextureDecal_Minsertoverflow_0070b240.cpp	<plans>/src2/0070b240.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0070b240	test		00/70/stdvectorCEngineTextureDecal_Minsertoverflow_0070b240_test.cpp	unchanged	PASS 2026-12-23 with the new source
+0070b240	call	0070aa50	??$__uninitialized_copy@PAVCEngineTextureDecal@@PAV1@@std@@YIPAVCEngineTextureDecal@@PAV1@00ABU__false_type@@@Z	??$__uninitialized_copy@PAVCEngineTextureDecal@@PAV1@@std@@YIPAVCEngineTextureDecal@@PAV1@00ABU__false_type@0@@Z	evidence none; is the self
+0070b240	call	005bb346	??0CCompositeBlendDescVector@@QAE@ABU0@@Z	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z	evidence Ego_r+FableWin; is the self
+0070b240	call	0070aaf0	??$__uninitialized_fill_n@PAVCEngineTextureDecal@@IV1@@std@@YIPAVCEngineTextureDecal@@PAV1@IABV1@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAVCEngineTextureDecal@@IV1@@std@@YIPAVCEngineTextureDecal@@PAV1@IABV1@ABU__false_type@0@@Z	evidence none; is the self
+0070b240	call	0070b1c0	?_M_clear@?$vector@VCEngineTextureDecal@@@@QAEXXZ	?_M_clear@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXXZ	evidence none; is the self
+0070b350	self	0070b350	(no line)	?push_back@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAEXABVCEngineTextureDecal@@@Z	evidence Ego_r+FableWin
+0070b350	source		00/70/stdvector_pushback_0070b350.cpp	<plans>/src2/0070b350.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0070b350	test		00/70/stdvector_pushback_0070b350_test.cpp	unchanged	PASS 2026-12-23 with the new source
+0070b350	call	0070b240	?_M_insert_overflow@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAEXPAVCEngineTextureDecal@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXPAVCEngineTextureDecal@@ABV3@ABU__false_type@2@I_N@Z	evidence none; is the self
+0070aaf0	self	0070aaf0	??$__uninitialized_fill_n@PAVCEngineTextureDecal@@IV1@@std@@YIPAVCEngineTextureDecal@@PAV1@IABV1@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAVCEngineTextureDecal@@IV1@@std@@YIPAVCEngineTextureDecal@@PAV1@IABV1@ABU__false_type@0@@Z	evidence none
+0070aaf0	source		00/70/std_uninitializedfillnCEngineTextureDecalunsignedint_0070aaf0.cpp	<plans>/src2/0070aaf0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0070aaf0	test		00/70/std_uninitializedfillnCEngineTextureDecalunsignedint_0070aaf0_test.cpp	unchanged	PASS 2026-12-23 with the new source
+0070aaf0	call	005baf28	??$__uninitialized_copy@PBVCCompositeBlendDesc@@PAV1@@std@@YIPAVCCompositeBlendDesc@@PBV1@0PAV1@ABU__false_type@@@Z	??$__uninitialized_copy@PBVCCompositeBlendDesc@@PAV1@@std@@YIPAVCCompositeBlendDesc@@PBV1@0PAV1@ABU__false_type@0@@Z	evidence none; is the self
+005baf28	stays_open	005baf28	split_unknown	stays: 006cade0 binds ?__uninitialized_copy@FableAssign_006cade0@@YIPAUCCompositeB 006cb170 binds ?__uninitialized_copy@std@@YIPAVCCompositeBlendDesc@@PBV2@0P	
+005bb346	stays_open	005bb346	split_fixable	stays: 00b2f5e0 binds ??0?$vector@VCCompositeBlendDesc@@@std@@QAE@ABV01@@Z 0070a570 binds ??0CCompositeBlendDescVector@@QAE@ABV0@@Z 00b2ef70 binds ??0CRetailVector_00b2ef70@@QAE@ABU0@@Z	
+0070aa50	move	0070aa50	split_unknown	agree_std	
+0070b1c0	move	0070b1c0	split_unknown	agree_std	
+0070b240	move	0070b240	split_unknown	agree_std	
+0070aaf0	copy	005baa6b	new	unused	56 / 54 bytes copy / home, behaviour same, blocks 3/3 3/3, mistakes 7 / 8
+0070b240	copy	005baa6b	new	unused	56 / 54 bytes copy / home, behaviour same, blocks 3/3 3/3, mistakes 7 / 8
+0070aaf0	copy	005bb346	new	unused	87 / 55 bytes copy / home, behaviour same, blocks 1/1 3/3, mistakes 10 / 13
+0070b240	copy	005bb346	new	used	87 / 55 bytes copy / home, behaviour same, blocks 1/1 3/3, mistakes 10 / 13
+0070b240	copy	0070aa50	new	used	156 / 155 bytes copy / home, behaviour same, blocks 10/10 10/10, mistakes 27 / 29
+0070b1c0	copy	0070b240	at HEAD, same bytes	unused	231 / 218 bytes copy / home, behaviour same, blocks 13/13 13/13, mistakes 34 / 37

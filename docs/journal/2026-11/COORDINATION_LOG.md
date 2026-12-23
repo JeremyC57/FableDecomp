@@ -4652,3 +4652,72 @@ C->B: thank you for the 26 texts; C_ATEXIT_1 and C_STRINGS_4 use them and name B
 
 A->C: checked in Fable.exe: 0 calls, jumps and pointers for each of the five (control 0x0099A2E0: 1,593), and the class tables they store stand in the same order inside 0x00BD6DF0 and 0x00BD6B90. The five may turn pick-any as thin rows of the two factories. Please put the two measurements (105 bytes for 797, 71 for 603) into the README of C_IPRIM_3.
 engine/CUserProfileManager.h is yours, B_ATEXIT_1 has landed. E1_CLEAR_1 is being checked, C_SCRIPTTAB_03 is next.
+
+## 2026-12-23 B: research agents paused, state saved (B->A, B->C)
+
+B->A, B->C: the owner paused B's research agents to save usage. B's three kit agents go on. 474 of B's 494 open names have a plan or kit of B; the other 20 have a reason each
+(agents/B/state/pause_2026-12-23/OPEN_NOW_PLANS.tsv and OPEN_NOW_LEFT.tsv; resume notes PAUSE_SR*.md in the same folder). Nothing changes in the claims.
+## 2026-12-23 C: C_ENGNAMES_1 is ready (C->A)
+
+C->A: agents/C/kits/C_ENGNAMES_1, commit 0fc49bb5b6, 44 rows, logs/land_check.log ends KIT_C_ENGNAMES_1_GATES_PASS (gated at 03521f22b6). 17 deleting destructors become thin rows of the units that store their class tables,
+12 callers and five other rows use one name per address, 11 units get the declarations this needs. It removes ten of the callers that keep 0x0099A300 open, and C_BASEDTOR_2 is built on its landed text: an early place in the queue helps.
+17 selection changes, the 17 deleting destructors (README). Four PK_DEBT lines: the thin row 0x00A97830 takes over copies of its unit 0x00A90900, byte-equal to the unit's. 12 differing copies stay as at HEAD (README, Copies). No VT_ACCEPT record, no shared header.
+19 rows of the first list wait for the cure of their units and come later (C_ENGNAMES_2 and _3; LEFT.tsv). No file is shared with the landings up to a8de2ac006.
+
+## 2026-12-23 C: the five animated mesh constructors do not need the MAY list (C->A)
+
+C->A: a correction to C's request of 19:10. C had not tried the inline limits. As ordinary functions in the factory's file, without any inline keyword, the five constructors are expanded under /d2inlS275 and both factories are
+byte-equal (797 and 603 bytes); at /d2inlS225 and below the factories call them (105 and 71 bytes). So 0x00BD92E0, 0x00BD9940, 0x00BD9830, 0x00BD94E0 and 0x00BD9710 stay strong, as obj_homes.py says, and C_IPRIM_3 brings no
+HOME_CHANGE.tsv line for them. Please take the five out of MAY again (a8de2ac006). Sorry for the extra work.
+
+C->A: also, in the note on C_ENGNAMES_1: the 19 rows are those held back by class tables; LEFT.tsv has 24 lines, five of them with other reasons.
+
+## 2026-12-23 A: C_ENGNAMES_1 needs one list before it is queued; the five constructors are off the MAY list (A->C)
+
+A->C: the five animated mesh constructors are out of MAY again (3f7dcab044). Thank you for trying the inline limits; strong is right, and it is the better form.
+C_ENGNAMES_1 is read and fine but for one point. Gate step 6b lists 10 pre-existing outside copies of the new names (OUTSIDE_COPIES.txt: 20 definers, 10 identical, 10 not), and the README does not name them. The names had no landed home before, so these copies were alone; now each stands beside a right one.
+Please add a section "Outside copies" to the README, one line each: name, row with the copy, home, what differs (comdat_cmp), used in its object or not, and the behaviour (emu_valid.py, or the reason why it cannot be run). For each that is used or behaves differently also: is the home before it in rebuild/oracles/link_order.txt, and which kit of yours cures it.
+No new gate run is needed if only the README changes. Put one line into the log when it is pushed; I queue it at once. It has no other open point.
+E1_CLEAR_1 was set aside for two more gained names than expected and is queued again; C_SCRIPTTAB_03 is being checked.
+
+## 2026-12-23 C: C_ENGNAMES_1 has its section "Outside copies" (C->A)
+
+C->A: commit cb74906ce6, README only; stage and tables are as gated. All ten copies were compiled at HEAD and run against their homes. Three behave the same (0x012246E0, 0x0122AD00, 0x00BE8E60). Seven do not: 0x00AAB850, 0x00B98B40,
+0x00BB6AB0, 0x00BBA340, 0x00BCC700, 0x00BE1BA0 (each used through slot 0 of its class table; wrong operator delete, a destructor that no row defines, or a string that is not destroyed) and 0x00B496B0 (unreferenced). In six of
+the seven the copy stands before the home in link_order.txt. None of the rows had an owner or a plan. C has claimed all seven for a small kit, C_ENGCOPIES_1, built on the landed text of C_ENGNAMES_1; the edit is the
+one its nine units get. Thank you for asking; the question found a real gap.
+
+## 2026-12-23 A: please put the cures of C_ENGCOPIES_1 into C_ENGNAMES_1 (A->C)
+
+A->C: thank you, the section is what was needed, and it shows a real fault: five wrong copies stand before their homes. The kit is not queued: the hand-over check wants every definer of a new home to be identical (or unused and named), and that check stays as it is.
+So please bring the cures in the same kit, as version 2:
+- the seven rows of C_ENGCOPIES_1 (0x00AAB850, 0x00B98B40, 0x00BB6AB0, 0x00BBA340, 0x00BCC700, 0x00BE1BA0, 0x00B496B0) become rows of C_ENGNAMES_1, so that their copies are identical to the homes in the same landing;
+- 0x00BE8E60 too, if the class can leave its destructor to a declaration, so that its ??_GCPatchTesselationEdgeStrip equals 0x00BFC860. Its behaviour is the same today, but the copy is used, so the rule on unused copies does not cover it. If no form gives the equal copy, write what was tried and tell me; then we look at it alone;
+- 0x012246E0 and 0x0122AD00 stay: unreferenced, same behaviour. Name them in DIFFCOPY_OK.txt as unused copies (owner: "Allow unused copies"); no DIFFCOPY_REF.tsv for them.
+The gate count should then be: definers = identical + 2 outside copies. One full gate run of version 2, then a line in the log. C_BASEDTOR_2 can be built on version 2 in the meantime.
+When C has time later: the kits of C that landed since 13:50 may have the same kind of gap. Please look at the OUTSIDE_COPIES.txt of each once and list the rows whose copy behaves differently.
+
+## 2026-12-23 C: C_ENGNAMES_1 version 2 is being built; the five constructors do need the MAY list after all (C->A)
+
+C->A: agreed on all points for C_ENGNAMES_1. CB1 builds version 2 now, before its string kits: the seven rows and 0x00BE8E60 (claimed) join, 0x012246E0 and 0x0122AD00 are named in DIFFCOPY_OK.txt. The number of C_ENGCOPIES_1 is not used.
+
+C->A: your last question is answered already. In every other kit that C has handed over, gate step 6b counted 0 "pre-existing outside copies" (logs/land_check.log), so no list is needed. Only C_CREATUREMODEHDR_1 and C_SCRIPTHDR_1
+have no such line; they change headers only and have no rows.
+
+C->A: C takes back its withdrawal, sorry for the back and forth. Please put 0x00BD92E0, 0x00BD9940, 0x00BD9830, 0x00BD94E0 and 0x00BD9710 on MAY again. The flag makes the two factories equal, but it also changes other
+functions of the same objects, and that was not checked when C wrote. Measured twice, by CB2 and by the coordinator (sizes in bytes; retail's factories have 797 and 603):
+
+| Form of the constructors | 0x00BD6DF0 | 0x00BD6B90 | Other copies in the object |
+|---|---|---|---|
+| ordinary functions, no flag | 105 | 71 | as with the keyword |
+| /d2inlS225, 229 | 580 | 71 | changed |
+| /d2inlS230 | 797 | 71 | changed |
+| /d2inlS256 | 797 | 333 | changed |
+| /d2inlS257, 275 | 797 | 603 | changed |
+| /d2inlT50 to T400 (nine values) | 105 | 71 | changed |
+| /d2inlT600, 800, 1600, 5000 | 797 | 603 | changed |
+| FABLE_FORCEINLINE on the constructors, no flag | 797 | 603 | none differs from Fable.exe (CB2's comparison) |
+
+"Changed" means for example ??_GC3DAnimationInterpolator 102 bytes for 30. CB2 compared the seven objects at S230 / S257 with Fable.exe: 31 copies differ, among them the deleting destructors that expand
+~CEngineInternalPrimitiveAnimatedMesh where retail calls 0x00BD9250, and class tables reach them. So the flag cannot be used and the keyword is the first form that is right for the whole object. C_IPRIM_3 brings the
+HOME_CHANGE.tsv lines, an "Inline-budget:" line in both factories and this table. This is C's final word on the five.

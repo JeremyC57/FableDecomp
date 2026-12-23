@@ -1,0 +1,20 @@
+row	kind	address	old	new	note
+00a6b000	self	00a6b000	??$fill@PAV?$CIVCountedPointer@VCLocalDetailPlacementGrid@@@@V1@@std@@YIXPAV?$CIVCountedPointer@VCLocalDetailPlacementGrid@@@@0ABV1@@Z	??$fill@PAV?$CIVCountedPointer@VCManagedTextureData@@@@V1@@std@@YIXPAV?$CIVCountedPointer@VCManagedTextureData@@@@0ABV1@@Z	evidence none (STLport form)
+00a6b000	source		00/a6/STL_fill_00a6b000.cpp	<plans>/src4/K_REST_1/00a6b000.cpp	HEAD grade MATCH; new grade MATCH
+00a6b000	test		00/a6/STL_fill_00a6b000_test.cpp	unchanged	PASS
+00a82ac0	self	00a82ac0	??$__copy_ptrs@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@PAV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PBV10@0PAV10@ABV__false_type@0@@Z	??$__copy_ptrs@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@PAV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PBV10@0PAV10@ABU__false_type@0@@Z	evidence none (STLport form)
+00a82ac0	source		00/a8/STL_copyptrs_00a82ac0.cpp	<plans>/src4/K_REST_1/00a82ac0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a82ac0	test		00/a8/STL_copyptrs_00a82ac0_test.cpp	unchanged	PASS
+00f37d30	self	00f37d30	??$__copy_backward_ptrs@UCResourceEntry@CGPUScratchBufferTextureManager@@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@00ABU__false_type@0@@Z	??$__copy_backward_ptrs@PAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@00ABU__false_type@0@@Z	evidence none (STLport form)
+00f37d30	source		00/f3/std_copybackwardptrs_00f37d30.cpp	<plans>/src4/K_REST_1/00f37d30.cpp	HEAD grade MATCH; new grade MATCH
+00f37d30	test		00/f3/std_copybackwardptrs_00f37d30_test.cpp	unchanged	PASS
+00a83d70	self	00a83d70	??4?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	??4?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	same
+00a83d70	source		00/a8/stdvectorstdlistC2DLineF_operator_00a83d70.cpp	<plans>/src4/K_REST_1/00a83d70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a83d70	test		00/a8/stdvectorstdlistC2DLineF_operator_00a83d70_test.cpp	unchanged	PASS
+00f381f0	self	00f381f0	?_M_fill_insert@?$vector@UCResourceEntry@CGPUScratchBufferTextureManager@@V?$allocator@UCResourceEntry@CGPUScratchBufferTextureManager@@@std@@@std@@QAEXPAUCResourceEntry@CGPUScratchBufferTextureManager@@IABU34@@Z	?_M_fill_insert@?$vector@UCResourceEntry@CGPUScratchBufferTextureManager@@V?$allocator@UCResourceEntry@CGPUScratchBufferTextureManager@@@std@@@std@@QAEXPAUCResourceEntry@CGPUScratchBufferTextureManager@@IABU34@@Z	same
+00f381f0	source		00/f3/stdvectorCGPUScratchBufferTextureManagerCResourceEntry_Mfillinsert_00f381f0.cpp	<plans>/src4/K_REST_1/00f381f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00f381f0	test		00/f3/stdvectorCGPUScratchBufferTextureManagerCResourceEntry_Mfillinsert_00f381f0_test.cpp	unchanged	PASS
+00a6b000	move	00a6b000	split_fixable	agree_std	
+00a82ac0	move	00a82ac0	split_unknown	agree_std	
+00a83d70	stays_open	00a83d70	split_fixable	stays: 00a85810 binds ??4?$vector@K@std@@QAEAAU01@ABU01@@Z 00a85740 binds ??4SVector0C_C@@QAEAAU0@ABU0@@Z 00a85870 binds ??4SVectorB@@QAEAAU0@ABU0@@Z	
+00f37d30	move	00f37d30	split_unknown	agree_std	

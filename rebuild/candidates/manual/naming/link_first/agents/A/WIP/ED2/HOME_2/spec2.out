@@ -1,0 +1,14 @@
+home	object	bytes_copy_home	behaviour	runs	blocks_home_copy	mistakes_found_tried	not_found	note	symbol
+00431102	$S/lanes/ED2/h2/h/00520670.obj	65/65	same	89	5/5 5/5	10/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +34 lea ecx, [esp + 0x10]		??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+00431102	$S/lanes/ED2/h2/h/00521620.obj	65/65	same	89	5/5 5/5	10/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +34 lea ecx, [esp + 0x10]		??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+00431102	$S/lanes/ED2/h2/h/00524290.obj	65/65	same	89	5/5 5/5	10/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +34 lea ecx, [esp + 0x10]		??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+00431102	$S/lanes/ED2/h2/h/00524ec0.obj	65/65	same	89	5/5 5/5	10/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +34 lea ecx, [esp + 0x10]		??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+00431102	$S/lanes/ED2/h2/h/00675e20.obj	68/65	same	89	5/5 5/5	11/12	constant +36 lea ecx, [esp + 0xc]		??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+00431061	$S/lanes/ED2/h2/h/006d8f10.obj	68/70	same	89	5/5 5/5	11/12	constant +36 lea ecx, [esp + 0xc]		??$Transfer@M@CPersistContext@@QAEXAAM@Z
+00431061	$S/lanes/ED2/h2/h/00830fe0.obj	65/70	same	89	5/5 5/5	10/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +34 lea ecx, [esp + 0x10]		??$Transfer@M@CPersistContext@@QAEXAAM@Z
+0043314a	$S/lanes/ED2/h2/h/004c84b0.obj	67/67	same	89	5/5 5/5	10/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +36 lea ecx, [esp + 0x10]		??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+0043314a	$S/lanes/ED2/h2/h/004ca390.obj	67/67	same	89	5/5 5/5	10/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +36 lea ecx, [esp + 0x10]		??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+0043314a	$S/lanes/ED2/h2/h/00675e20.obj	70/67	same	89	5/5 5/5	11/12	constant +38 lea ecx, [esp + 0xc]		??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+00431493	$S/lanes/ED2/h2/h/00675e20.obj	56/53	same	89	5/5 5/5	11/11			??$TransferMap@JVCCharString@@@CPersistContext@@QAEXAAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z
+00466813	$S/lanes/ED2/h2/h/00675e20.obj	56/53	same	89	5/5 5/5	11/11			??$TransferMap@MW4EHeroTrainableStatType@@@CPersistContext@@QAEXAAV?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@@Z
+00434870	$S/lanes/ED2/h2/h/0048e78e.obj	90/95	same	90	10/10 11/11	5/5			?Update@CFadeInFadeOutBase@@QAEXM@Z

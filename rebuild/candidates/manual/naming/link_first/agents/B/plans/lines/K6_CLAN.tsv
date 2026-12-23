@@ -1,0 +1,17 @@
+row	kind	address	old	new	note
+00563920	self	00563920	?DisplayScoreboardGUI@CTCHeroOnlineScoreboard@@AAEXXZ	?DisplayScoreboardGUI@CTCHeroOnlineScoreboard@@AAEXXZ	same
+00563920	source		00/56/CTCHeroOnlineScoreboard_DisplayScoreboardGUI_00563920.cpp	<plans>/src_K6_CLAN/00563920.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00563920	test		00/56/CTCHeroOnlineScoreboard_DisplayScoreboardGUI_00563920_test.cpp	unchanged	PASS
+00567240	self	00567240	??$__find@U?$_List_iterator@VCWideString@@@std@@VCWideString@@@std@@YI?AU?$_List_iterator@VCWideString@@@0@U10@0ABVCWideString@@ABUinput_iterator_tag@0@@Z	??$__find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@VCWideString@@@std@@YI?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@0@U10@0ABVCWideString@@ABUinput_iterator_tag@0@@Z	evidence none
+00567240	source		00/56/std_find_00567240.cpp	<plans>/src_K6_CLAN/00567240.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00567240	test		00/56/std_find_00567240_test.cpp	unchanged	PASS
+00567a40	self	00567a40	?FindInListRange@@YI?AUSListIterator@@U1@0ABQAVCWideString@@@Z	??$find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@VCWideString@@@std@@YI?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@0@U10@0ABVCWideString@@@Z	evidence none
+00567a40	source		00/56/CTCCameraPointScripted_GetLookDirection_00567a40.cpp	<plans>/src_K6_CLAN/00567a40.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00567a40	test		00/56/CTCCameraPointScripted_GetLookDirection_00567a40_test.cpp	unchanged	PASS
+00567a40	call	00567240	?FindInListRangeTagged@@YI?AUSListIterator@@U1@0ABQAVCWideString@@ABUSInputIteratorTag@@@Z	??$__find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@VCWideString@@@std@@YI?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@0@U10@0ABVCWideString@@ABUinput_iterator_tag@0@@Z	evidence none; is the self
+00563920	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00567240	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00567a40	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00567240	binding	00567240	?FindInListRangeTagged@@YI?AUSListIterator@@U1@0ABQAVCWideString@@ABUSInputIteratorTag@@@Z		goes
+00567240	move	00567240	split_unknown	agree_std	
+00567a40	move	00567a40	split_unknown	agree_std	

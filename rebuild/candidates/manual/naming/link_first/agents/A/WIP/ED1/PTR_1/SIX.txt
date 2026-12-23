@@ -1,0 +1,5 @@
+0093e870 0093edb0 0093fa90 009405a0 009407e0 00943aa0 : converting constructors of CIntelligentPointer<CVillageTaskBase>, left out of E1_TYPED_1.
+Text: E1_TYPED_1/edit.py WITHOUT the two last lines (pragma s behind the constructor): with it the constructor's section gets alignment 1, retail's address is a multiple of 16 -> leafeq fails.
+Their object emits ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z, 30 bytes, home 0065e3a3 28 bytes (pop ecx / add esp,4), used by the class table: harmless copy.
+emu_valid.py, no --mem: 89 runs, blocks 3/3 3/3, mistakes 4 of 4, same. order_link: right. hash of 0093e870's: 07d507ddf3da96915f4b64f6903f344d6e3b3b6b
+Cures tried (0093e870): pragma s behind the constructor or on the whole file: copy equal, but the constructor is compiled for size too; pragma s only around the header, around an explicit instantiation of the class or of its destructor, around the constructor, or around an inline user: copy stays 30 bytes (VC7.1 compiles template functions at the end of the file with the state there).

@@ -114,7 +114,9 @@ Drafts: src3/CHUNKEDFILE/src and include/engine. Lines: K3_12_lines.tsv. LAST IN
 - CHANGED 2026-12-23 after A's class tables: 00a9a2e0 is ??_GC3DAnimFileRootChunk@@UAEPAXI@Z, 00a9ce20 is ??_GC3DMeshFileRootChunk@@UAEPAXI@Z
   (new texts on the shared headers; both match, class table check OK). Rerun of the kit queued; take the texts only after it.
 
-## K3_3A PARTICLE SYSTEM, rows that go alone (class S, mark 1): READY, 20 rows
+## K3_3A PARTICLE SYSTEM, rows that go alone (class S, mark 1): READY, 21 rows (B6, within B_ATEXIT_1)
+- READY run 2026-12-23 (21 rows): 21 of 21 match, tests PASS, no wrong target, 33 used copies equal retail, 1 as at HEAD; lmpre 0 new models OK, vtpre OK (6 rows),
+  selpick 0 STOP 0 LOOK. New-self check: 7 outside copies of 00af7210 00af6e10 00af6690, all identical.
 Drafts: src3/PARTICLESYSTEM/src, only these rows, and include/engine. Lines: K3_3A_lines.tsv. No owner is edited.
 - closes.py count: 7 addresses of OPEN.tsv have one name after the kit: 00af0d00 00af3f30 00af3f70 00af6120 00af6690 00af6e10 00af7210.
   00af6f90 has one name in the head pairs already.
@@ -145,7 +147,7 @@ Drafts: src3/PARTICLESYSTEM/src, only these rows, and include/engine. Lines: K3_
 - 00bc67d0 keeps HEAD's name in this kit: account C takes its real name with 00bc64f0 and the class tables (C_IPRIM). My draft for it and the two
   header drafts lie in <lane>/qd and qdi.
 - ADDED 2026-12-23: 00af4e10 (the constructor, 21st row). It writes its own differing copy of 00af7cc0, the deleting destructor; the new text
-  declares the destructor. It matches and the copy is gone.
+  declares the destructor. It matches and the copy now equals its home (B6's text without the word virtual gives the same object).
 
 ## K3_14 WATER PATCH VECTOR (00bf5fe0; in no PART list): READY, 2 rows, after K3_4
 Drafts: src3/WATERVEC/src. No header edit. Lines: K3_14_lines.tsv. closes.py count: 0 alone; it takes the stand-in out of 00bf44a0.
@@ -241,7 +243,7 @@ Drafts: src3/LIPSYNC/src. No header edit. Lines: K3_8_lines.tsv. closes.py count
   00a23f30, 00a2cfe0, 00a290e0 and 00a37af0; cured, all match in single trials. 00a2d770 (landed, thin row of 00a2d650, text unchanged) follows:
   it needs the OPTION_S line in K3_OPTION_S.tsv.
 
-## K3_7 SCRIPT HEAPS: READY, 17 rows, after B_CALLERNAMES_7 has landed
+## K3_7 SCRIPT HEAPS: 19 rows (00cd2ae2 00f37970 added), NOT READY: STOP 00cd3e7b, see PAUSE_SR30.md; after B_CALLERNAMES_7 has landed
 - READY run 2026-12-23: 17 of 17 match, tests PASS, no wrong target, 97 used copies equal retail, 59 as at HEAD; lmpre OK, vtpre OK (2 rows), selpick 0 STOP
   0 LOOK; closes 9: 00cd25e8 00cd2613 00cd2725 00cd2afd 00cd2e65 00cd2e90 00cd3625 00d34ec0 00f37ad0. Only outside copy: 00f37ad0 (00f37f60, identical).
 - 00cd3a79 (push_back of the CScriptGameResourceObjectScriptedThingBase vector) added as the 17th row.
@@ -266,16 +268,47 @@ Drafts: src3/SCRIPTHEAPS/src and include/engine (four add-only opt-ins). All 11 
 Drafts: src3/SCRIPTHEAPS_B/src, header CQ_AmbushTradersScript.h there. The home 00cdc000 goes from strong to pick-any; 00cfa340 is its one outside
 user with a differing copy.
 
-## K3_10 PRIMITIVES: 23 rows (with 00a82000), run queued
-Drafts: src3/PRIMITIVES/src and include/engine. All match in single trials. Open: 00bee420 (shared __push_heap gives 185 v 179 bytes).
+## K3_10 PRIMITIVES: 29 rows, rerun queued; after K_LEFT_3 (00b97cb0), B_FILLN_1 (00b95f60) and B_OWN_4 (home 0041c090)
+Drafts: src3/PRIMITIVES/src and include/engine (CEnginePrimitiveParticleDecalGroup.h, CPSCSplineBase.h: one declaration switch each). Lines: K3_10_lines.tsv.
+K3_10_HOME_CHANGE.tsv goes into the kit folder as HOME_CHANGE.tsv (one line, 00bbbdb0, on A's MAY list). No VT_GONE file any more.
+- With C: 00bc3410 00bc34d0 00bc3c00 00bc3c20 (left the kit). In K3_10B: 00b5a0d0.
+- Closes 10: 00a82000 00b0f670 00b1b4d0 00b20b60 00b21a00 00b2efb0 00b96150 00bbbdb0 00bedb60 00bee7b0. 00b95fa0 closes with K_LEFT_3; until that and
+  B_FILLN_1 are in, 00b95f60 00b96760 00b97cb0 have one name more than at HEAD (the reason for the order).
+- One strong definition, home as a thin row of the unit that expands it (same object in the PDBs): 00b20b60 of 00b22530, 00b21a00 of 00b22670,
+  00b1b4d0 of 00b1f200. The unit defines the function as an ordinary one before its user. No home changes its kind.
+- 00bbbdb0 is a thin row of 00bbbf70 and turns pick-any (retail expands the constructor in two objects).
+- 00b2efb0: the destructor has its release in its own body (existing switch), so no copy of UnInitialise; its copy of CGraphicFrameData::Release clashes with
+  the strong home 0041c090 until B_OWN_4. If B_OWN_4 is not built when the rest is ready, 00b2efb0 leaves the kit.
+- Out: 00b2ef70 (it is in SR29's K1_15). 00bee420 is solved in K6_DECAL.
+- Rows added because their own copy or stand-in would clash with a new self: 00b9c6d0 00b5bb00 (each defined its class's PDB constructor with an empty
+  body only to emit the table; now it is declared and a marked helper uses the table), 00a84940 (three wrong stand-in bodies are declarations now), 00bef580
+  (only its own member is instantiated), 00becba0 with its thin row 00bed440 (one opt-in taken out: its copy of reserve calls the name of 00bedb60).
+- 00b96760: element CEngineSceneGrid in place of a stand-in class.
 
-## K3_13 PARTICLE MAPS: 9 rows, run queued
-Drafts: src3/PARTICLEMAPS/src. All match in single trials: the comparators are classes (00af2c50 00b05890 and their users 00af3080 00b15b50
-00b059f0 00b179a0), 00ae89e0 (GetEmitterTemplate, two PDBs), 00aeb2d0, 00af40b0.
+## K3_10B VERTEX SHADER RANGES: 3 rows (00b6b700 00b6bab0 00b5a0d0), run queued
+Drafts: src3/PRIMITIVES_B (no header of its own: C5's block in CVertexShader.h has landed). Lines: K3_10B_lines.tsv. 00b5a0d0 has C's text.
+- Waits for nothing: C's plan C5 has landed (0x00987CF0 has its name, CVertexShader.h its block).
 
-## K3_5 GROUPS AND VERTEX DATA: 13 rows, run queued
-Drafts: src3/GROUPS/src. All match in single trials. 00ae83d0 keeps its name vector<C3DGroup2>::push_back (what VC7.1 emits: CArray's own is
-the expanded wrapper); its callers 00ae37d0 00ae3920 00ae8490 bind that name now. 00ae8490 is ?push_back@?$CArray@VC3DGroup2@@@@QAEXXZ (FableWin).
+## K3_13 PARTICLE MAPS: 14 rows, last rerun queued
+Drafts: src3/PARTICLEMAPS/src and include/engine/NParticleEngine_CParticleEmitterInfo.h (C's text, the same file as in K3_HOT). Lines: K3_13_lines.tsv.
+- Comparators are classes (00af2c50 00b05890 and their users 00af3080 00b15b50 00b059f0 00b179a0), 00ae89e0 (GetEmitterTemplate, two PDBs), 00aeb2d0, 00af40b0.
+- Added: 00aed2f0 (IsVisible takes a reference, two PDBs), 00af1280 (its PDB name is GetParticleEmitterInfo(unsigned long), two PDBs), 00b087c0 (its copy of
+  GetUpdateParam lacked the depth test; it uses the nested switch now and passes 0, the copy equals retail), 00aeb990 and 00aee560 (their pick-any copies of
+  the strong homes 00aeb2d0 and 00af40b0 are declared away).
+- Option S: 00aee560 is the unit of the landed thin rows 00af0880 and 00af08d0.
+- Closes 5: 00ae94a0 00aeb2d0 00af2c50 00af40b0 00b05890.
+
+## K3_5 GROUPS AND VERTEX DATA: READY, 14 rows, waits for nothing (B6 builds it)
+Drafts: src3/GROUPS/src and include/engine (C3DGroup2.h, one add-only opt-in FABLE_RETAIL_C3DGROUP2_DEFAULT_CTOR). Lines: K3_5_lines.tsv.
+- READY run 2026-12-23: 14 of 14 match, tests PASS, no wrong target; 40 used copies equal retail, 6 whose name leaves the address, 1 as at HEAD; lmpre
+  0 new models OK; vtpre OK (no row with a class table); selpick 0 STOP 0 LOOK.
+- Closes 9: 00a53650 00abeb40 00ada7e0 00adb670 00adc120 00ae4ea0 00ae4ee0 00ae5d80 00ae83d0.
+- New-self check: 10 outside copies, 5 differ, all under names their homes have at HEAD already: 00ae7ef0 and 00ae7fa0 (copies of 00ae81f0, 00ae83d0),
+  00ad9f10 (copy of 00adb960). No strong clash.
+- 00ae83d0 added: it bound the CArray copy constructor for 00ae5d80. Rewritten on the shared vector, as are 00adb670 (fable_map.h; the self is the name
+  00adb740 binds already) and 00adb960 (SR29's text, taken over from K_REST_1).
+- 00ae4ea0 and 00ae4ee0 are thin rows of the unit 00ae6c70 (their only caller, unchanged), so its unproven 12-byte record is modelled once.
+- 00ae3920 declares vector<C3DVertexBlend2>::operator= (0x00AE6690) and holds no copy of it any more.
 
 ## K3_GAPS: dropped
 00a555c0 00b38d10 00b866a0 (callers 00a55400 00b38cc0 00b86510 with 00a4eec0 00b33520 00b84390) are A's group 0_early, claimed by B. My own

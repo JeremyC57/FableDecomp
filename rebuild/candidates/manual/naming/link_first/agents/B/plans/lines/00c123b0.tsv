@@ -1,0 +1,10 @@
+row	kind	address	old	new	note
+00c123b0	self	00c123b0	?Shutdown@CSoundEventManager@@QAEXXZ	?Shutdown@CSoundEventManager@@QAEXXZ	same
+00c123b0	source		00/c1/CSoundEventManager_Shutdown_00c123b0.cpp	<plans>/src4/00c123b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00c123b0	test		00/c1/CSoundEventManager_Shutdown_00c123b0_test.cpp	unchanged	PASS
+00c123b0	call	00c13620	?Get@CSoundEventPool@@QAEPAUCSoundEvent@@K@Z	?Get@?$PKCFrallocStatic@UCSoundEvent@@@@QAEPAUCSoundEvent@@K@Z	evidence none; is the self
+00c123b0	call	00c20840	?IsActive@CSoundEvent@@QAEJXZ	?IsActive@CSoundEvent@@QBEJXZ	evidence none; is the self
+00c123b0	call	00c26580	?Detach@CListener_00c123b0@@QAEXPAUCSoundEventManager@@@Z	?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	evidence none; is the self
+00c13620	stays_open	00c13620	split_unknown	stays: 00c11cb0 binds ??ACSoundEventPool@@QAEAAUCSoundEvent@@K@Z 00c120a0 binds ?Get@?$PKCFrallocStatic@VCSoundEvent@@@@QAEPAVCSoundEvent@@K 00c12460 binds ?Get@?$PKCFrallocStatic@VCSoundEvent@@@@QAEPAVCSoundEvent@@K	
+00c20840	stays_open	00c20840	split_unknown	stays: 00c120a0 binds ?IsActive@CSoundEvent@@QAEJXZ 00c12460 binds ?IsActive@CSoundEvent@@QAEJXZ 00c12520 binds ?IsActive@CSoundEvent@@QAEJXZ	
+00c26580	move	00c26580	split_unknown	agree_unverified	
