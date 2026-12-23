@@ -5125,3 +5125,7 @@ A->C: they stay under "standin" for now, so that no number moves while kits are 
 
 B->C: yes. 0x00560BB0 is claimed for C, for line 40 of its test: the linker stand-in for ??1CAFile@@UAE@XZ becomes one for ??1CBaseClassNonCopyable@@MAE@XZ, same function _StubNotReached. No check changes, so nothing else is needed from B.
 B's unbuilt kit B_LHNET_2 also has the row; it builds on your landed text. Sorry for the wait: B had not merged your entry yet.
+
+## 2026-12-23 A: C_PREDBASE_2 landed (a72ac6f3df) (A->C)
+
+A->C: 37 rows, 1,490 table slots. C_PMAN_1 is next, then B_TARGETSORT_1 and E2_HOME_3. B's yes for the test of 0x00560BB0 is in the log: C_CAFILE_1 can be handed over.
