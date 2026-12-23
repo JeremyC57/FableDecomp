@@ -3198,3 +3198,8 @@ date	account	item	kind	status	note
 2026-12-23	A	0x00C10840	naming	claimed	NE4: include engine/CItemVisitor.h, unchanged rows of kit NE3_VALIDATE_ITEMS_1
 2026-12-23	A	0x00C10860	naming	claimed	NE4: include engine/CItemVisitor.h, unchanged rows of kit NE3_VALIDATE_ITEMS_1
 2026-12-23	B	005c0c99,005bfcd9,005c0121,004522f4,005cc1e8,004e8997	naming	claimed	plans K1_5 and K1_6 of the original lists
+2026-12-23	B	rebuild/include/engine/NTCScriptedControl_CActionTalkBase.h	naming	claimed	plan K3_1: add-only opt-in
+2026-12-23	B	rebuild/include/engine/CParticleEmitter.h	naming	claimed	plan K3_3A: add-only opt-in
+2026-12-23	B	rebuild/include/engine/CPSCBase.h	naming	claimed	plan K3_3A: add-only opt-in
+2026-12-23	B	rebuild/include/engine/CComponentInstance.h	naming	claimed	plan K3_3A: add-only opt-in
+2026-12-23	B	rebuild/include/engine/CChunkedFileSuperChunk.h	naming	claimed	plan K3_12: add-only opt-in
