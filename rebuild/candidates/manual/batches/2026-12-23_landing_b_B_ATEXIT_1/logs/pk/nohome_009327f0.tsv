@@ -1,0 +1,8 @@
+??$__median@PBVCThing@@P6I_NPBV1@0@Z@std@@YAABQBVCThing@@ABQBV1@00P6I_NPBV1@1@Z@Z
+??$__pop_heap@PAPBVCThing@@PBV1@P6I_NPBV1@0@ZH@std@@YIXPAPBVCThing@@00PBV1@P6I_N11@ZPAH@Z
+??$__pop_heap_aux@PAPBVCThing@@PBV1@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@00P6I_NPBV1@1@Z@Z
+??$iter_swap@PAPBVCThing@@PAPBV1@@std@@YAXPAPBVCThing@@0@Z
+??$make_heap@PAPBVCThing@@P6I_NPBV1@0@Z@std@@YAXPAPBVCThing@@0P6I_NPBV1@1@Z@Z
+??$partial_sort@PAPBVCThing@@P6I_NPBV1@0@Z@std@@YAXPAPBVCThing@@00P6I_NPBV1@1@Z@Z
+??$pop_heap@PAPBVCThing@@P6I_NPBV1@0@Z@std@@YAXPAPBVCThing@@0P6I_NPBV1@1@Z@Z
+??$swap@PBVCThing@@@std@@YAXAAPBVCThing@@0@Z

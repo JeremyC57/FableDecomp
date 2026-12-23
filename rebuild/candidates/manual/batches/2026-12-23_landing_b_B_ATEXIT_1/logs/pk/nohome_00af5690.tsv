@@ -1,0 +1,7 @@
+??$_Destroy@PAVCDecal@NParticleEngine@@@std@@YAXPAPAVCDecal@NParticleEngine@@@Z
+??0?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QBEAAPAVCDecal@NParticleEngine@@XZ
+??_GCDecal@NParticleEngine@@QAEPAXI@Z
+?deallocate@?$allocator@U?$_List_node@PAVCDecal@NParticleEngine@@@std@@@std@@QAEXPAU?$_List_node@PAVCDecal@NParticleEngine@@@2@I@Z
+?erase@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@U32@@Z

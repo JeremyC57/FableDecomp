@@ -1536,14 +1536,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aed1b0'
-        Module = 'CParticleEmitter'
+        Module = 'NParticleEngine::CParticleEmitter'
         Source = '00/ae/CParticleEmitter_HasAllocatedDecals_00aed1b0.cpp'
         TestSource = '00/ae/CParticleEmitter_HasAllocatedDecals_00aed1b0_test.cpp'
         PassPattern = 'CParticleEmitter_00aed1b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00aed220'
-        Module = 'CParticleEmitter'
+        Module = 'NParticleEngine::CParticleEmitter'
         Source = '00/ae/CParticleEmitter_HasAllocatedDecals_00aed220.cpp'
         TestSource = '00/ae/CParticleEmitter_HasAllocatedDecals_00aed220_test.cpp'
         PassPattern = 'CParticleEmitter_00aed220_TEST PASS'
@@ -93353,7 +93353,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af7210'
-        Module = '~vector<CConversation,std'
+        Module = 'CArray<CEnginePrimitiveHandle>'
         Source = '00/af/vectorCConversationstd_allocatorCConversation_00af7210.cpp'
         TestSource = '00/af/vectorCConversationstd_allocatorCConversation_00af7210_test.cpp'
         PassPattern = 'PASS_00af7210'
@@ -169071,7 +169071,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af0d00'
-        Module = '_global'
+        Module = 'std'
         Source = '00/af/global_MoveCountedPointer00af0d00_00af0d00.cpp'
         TestSource = '00/af/global_MoveCountedPointer00af0d00_00af0d00_test.cpp'
         PassPattern = '00af0d00_TEST PASS'
@@ -207642,7 +207642,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aee180'
-        Module = 'CParticleEmitter'
+        Module = 'NParticleEngine::CParticleEmitter'
         Source = '00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee180.cpp'
         TestSource = '00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee180_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Oa'
@@ -207650,7 +207650,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aee1e0'
-        Module = 'CParticleEmitter'
+        Module = 'NParticleEngine::CParticleEmitter'
         Source = '00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee1e0.cpp'
         TestSource = '00/ae/CParticleEmitter_GetPParticleSystemFromName_00aee1e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Oa'
@@ -207665,7 +207665,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af0650'
-        Module = 'CParticleEmitter'
+        Module = 'NParticleEngine::CParticleEmitter'
         Source = '00/af/CParticleEmitter_DatabaseClone_00af0650.cpp'
         TestSource = '00/af/CParticleEmitter_DatabaseClone_00af0650_test.cpp'
         PassPattern = '00af0650_TEST PASS'
@@ -207932,21 +207932,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af5690'
-        Module = 'CParticleSystem'
+        Module = 'NParticleEngine::CParticleSystem'
         Source = '00/af/CParticleSystem_DeleteDecal_00af5690.cpp'
         TestSource = '00/af/CParticleSystem_DeleteDecal_00af5690_test.cpp'
         PassPattern = '00af5690_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00af58a0'
-        Module = 'CParticleSystem'
+        Module = 'NParticleEngine::CParticleSystem'
         Source = '00/af/CParticleSystem_ClearAllParticles_00af58a0.cpp'
         TestSource = '00/af/CParticleSystem_ClearAllParticles_00af58a0_test.cpp'
         PassPattern = '00af58a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00af58d0'
-        Module = 'CParticleSystem'
+        Module = 'NParticleEngine::CParticleSystem'
         Source = '00/af/CParticleSystem_ClearAllDecals_00af58d0.cpp'
         TestSource = '00/af/CParticleSystem_ClearAllDecals_00af58d0_test.cpp'
         PassPattern = '00af58d0_TEST PASS'
@@ -270004,7 +270004,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aeefe0'
-        Module = 'CParticleEmitter'
+        Module = 'NParticleEngine::CParticleEmitter'
         Source = '00/ae/CParticleEmitter_DatabaseCopy_00aeefe0.cpp'
         TestSource = '00/ae/CParticleEmitter_DatabaseCopy_00aeefe0_test.cpp'
         PassPattern = '00aeefe0_TEST PASS'
@@ -283579,7 +283579,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af6e10'
-        Module = '_global'
+        Module = 'std'
         Source = '00/af/global_CopyBackwardPairPSCTypeComponentInstance00af6e10_00af6e10.cpp'
         TestSource = '00/af/global_CopyBackwardPairPSCTypeComponentInstance00af6e10_00af6e10_test.cpp'
         PassPattern = '00af6e10_TEST PASS'

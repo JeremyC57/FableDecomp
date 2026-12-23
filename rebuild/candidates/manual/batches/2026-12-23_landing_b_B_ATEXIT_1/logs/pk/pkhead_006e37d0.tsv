@@ -1,0 +1,16 @@
+# leaf ?Update@NSpeechGainManager@@YIXABVCWorld@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@?$list@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QBEAAVCActiveDialogueInfo@NSpeechGainManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QBEPAVCActiveDialogueInfo@NSpeechGainManager@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??8?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActiveDialogueInfo@NSpeechGainManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@F@std@@QAEPAFXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QAE@PAU?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QAE?AU?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QAE?AU?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@F@std@@QAEAAFI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCActiveDialogueInfo@NSpeechGainManager@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?erase@?$list@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QAE?AU?$_List_iterator@VCActiveDialogueInfo@NSpeechGainManager@@@2@U32@@Z

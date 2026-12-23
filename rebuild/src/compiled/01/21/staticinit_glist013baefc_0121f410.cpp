@@ -1,20 +1,19 @@
-// dynamic initializer for CRetailList_node0x10 g_list_013baefc @ 0x013BAEFC -- allocates and self-links the sentinel node, registers the destructor
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121F410, oracle length 31 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x10 ; call malloc ; mov [eax],eax ; mov [eax+4],eax ; push offset thunk ; mov [0x13baefc],eax ; call _atexit ; add esp,8 ; ret
-// Compiler-generated `??__E` initializer of one static-storage retail std::list (sentinel node of
-// 0x10 bytes, malloc @ 0x00BFEA0E) whose inline default constructor allocates the node and links it
-// to itself, then registers the destructor thunk @ 0x01229E60 with _atexit @ 0x004012BC. The
-// object's identifier is not recoverable; it is named by its address. One of 9 bodies.
-extern "C" void* __cdecl malloc(unsigned int size);
+// `dynamic initializer for 'CTCAvoidRegionExit::EntranceMarkers'' (0x013BAEFC): the list constructor allocates and self-links the sentinel node, then registers the
+//   destructor thunk 0x01229E60 with _atexit 0x004012BC.
+// Leaf: _$E1
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121F410, 31 bytes
+// Name of the static: Ego_d exact private static; Ego_r dynamic initializer / atexit destructor.
+// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
+//   thunk row 0x01229E60. The former generated stand-in class and object are gone.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_AVOID_REGION_FRAME_PASS29
+#include "fable_string.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CTCAvoidRegionExit.h"
 
-struct CRetailList_node0x10 {
-    struct node { node* next; node* prev; unsigned char value[0x10 - 8]; };
-    node* head;
-    CRetailList_node0x10() { node* sentinel = (node*)malloc(sizeof(node)); sentinel->next = sentinel; sentinel->prev = sentinel; head = sentinel; }
-    ~CRetailList_node0x10();
-};
-
-CRetailList_node0x10 g_list_013baefc;
+std::list<CIntelligentPointer<CThing> > CTCAvoidRegionExit::EntranceMarkers;   // 0x013BAEFC

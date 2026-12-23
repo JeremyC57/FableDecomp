@@ -61,7 +61,7 @@ bool __fastcall OnDialogueStart(const CWorld& world, CThing& speaker, unsigned l
         if (ptc_sound_player->IsAttachedSoundPlaying(sound_id)) {
             const std::vector<CDialogueLayerDef>& layer_defs = world.PeekDefinitionManager().PeekGlobalDef().DialogueLayers;
             std::list<CActiveDialogueInfo>::iterator it;
-            for (it = g_ActiveDialogue.begin(); it != g_ActiveDialogue.end(); ++it) {
+            for (it = ActiveDialogue.begin(); it != ActiveDialogue.end(); ++it) {
                 if (layer == it->Layer && IS_THING_ALIVE(it->ThingSpeaking)) {
                     const CThingPlayerCreature* pthing_player = world.PeekMyPlayer()->GetPControlledCreature();
                     if (IS_THING_ALIVE(pthing_player)) {
@@ -74,8 +74,8 @@ bool __fastcall OnDialogueStart(const CWorld& world, CThing& speaker, unsigned l
                 else if (layer < it->Layer)
                     break;
             }
-            it = g_ActiveDialogue.insert(it, CActiveDialogueInfo(speaker, sound_id, layer, true));
-            ++g_LayerSpeakerCounts[layer];
+            it = ActiveDialogue.insert(it, CActiveDialogueInfo(speaker, sound_id, layer, true));
+            ++LayerCount[layer];
             ptc_sound_player->SetSpecificSampleVolume(sound_id, it->OutputGain = GetTargetGain(*it, layer_defs));
         }
     }
@@ -121,8 +121,8 @@ float __fastcall NSpeechGainManager::GetTargetGain(const CActiveDialogueInfo& in
     return 0.5f + 0.125f * (float)info.Layer;
 }
 
-std::list<NSpeechGainManager::CActiveDialogueInfo> NSpeechGainManager::g_ActiveDialogue;
-std::vector<unsigned short> NSpeechGainManager::g_LayerSpeakerCounts;
+std::list<NSpeechGainManager::CActiveDialogueInfo> NSpeechGainManager::ActiveDialogue;
+std::vector<unsigned short> NSpeechGainManager::LayerCount;
 
 // ---- harness ------------------------------------------------------------------------------------------------------------------------
 using namespace NSpeechGainManager;
@@ -152,21 +152,21 @@ static void SetDead(CThing* t, bool dead) { unsigned char* b = (unsigned char*)t
 
 static void ClearList()
 {
-    while (!g_ActiveDialogue.empty()) {
-        std::list<CActiveDialogueInfo>::iterator it = g_ActiveDialogue.begin();
+    while (!ActiveDialogue.empty()) {
+        std::list<CActiveDialogueInfo>::iterator it = ActiveDialogue.begin();
         std::_List_node_base* n = it._M_node; n->_M_prev->_M_next = n->_M_next; n->_M_next->_M_prev = n->_M_prev;
         ((std::_List_node<CActiveDialogueInfo>*)n)->_M_data.~CActiveDialogueInfo(); free(n);
     }
-    for (int i = 0; i < 3; ++i) g_LayerSpeakerCounts[i] = 0;
+    for (int i = 0; i < 3; ++i) LayerCount[i] = 0;
 }
 static void Push(CThing* t, unsigned long id, EDialogueLayer layer)
 {
-    g_ActiveDialogue.insert(g_ActiveDialogue.end(), CActiveDialogueInfo(*t, id, layer, false));
+    ActiveDialogue.insert(ActiveDialogue.end(), CActiveDialogueInfo(*t, id, layer, false));
 }
 static int Order(unsigned long* ids, int max)
 {
     int n = 0;
-    for (std::list<CActiveDialogueInfo>::iterator it = g_ActiveDialogue.begin(); it != g_ActiveDialogue.end() && n < max; ++it) ids[n++] = it->SoundID;
+    for (std::list<CActiveDialogueInfo>::iterator it = ActiveDialogue.begin(); it != ActiveDialogue.end() && n < max; ++it) ids[n++] = it->SoundID;
     return n;
 }
 static int SameOrder(const unsigned long* want, int n)
@@ -178,13 +178,13 @@ static int SameOrder(const unsigned long* want, int n)
 }
 static const CActiveDialogueInfo* Find(unsigned long id)
 {
-    for (std::list<CActiveDialogueInfo>::iterator it = g_ActiveDialogue.begin(); it != g_ActiveDialogue.end(); ++it) if (it->SoundID == id) return &*it;
+    for (std::list<CActiveDialogueInfo>::iterator it = ActiveDialogue.begin(); it != ActiveDialogue.end(); ++it) if (it->SoundID == id) return &*it;
     return 0;
 }
 
 int main()
 {
-    g_LayerSpeakerCounts.push_back(0); g_LayerSpeakerCounts.push_back(0); g_LayerSpeakerCounts.push_back(0);
+    LayerCount.push_back(0); LayerCount.push_back(0); LayerCount.push_back(0);
     // world -> definition manager (+0x10) -> global def (+0xD0) -> DialogueLayers (+0x10C: start, finish, end of storage)
     *(void**)(world_image + 0x10) = defman_image;
     *(void**)(defman_image + 0xD0) = globaldef_image;
@@ -203,14 +203,14 @@ int main()
     // 1. layer at or past DIALOGUE_LAYER_LAST: nothing
     check(OnDialogueStart(world, *speaker, 7, DIALOGUE_LAYER_LAST) == false, "returns false (layer last)");
     check(OnDialogueStart(world, *speaker, 7, (EDialogueLayer)9) == false, "returns false (layer 9)");
-    check(g_playing_calls == 0 && g_ActiveDialogue.empty(), "layer >= LAST does nothing");
+    check(g_playing_calls == 0 && ActiveDialogue.empty(), "layer >= LAST does nothing");
     // 2. dead speaker: nothing
-    check(OnDialogueStart(world, *dead, 7, DIALOGUE_LAYER_FOREGROUND) == false && g_playing_calls == 0 && g_ActiveDialogue.empty(), "dead speaker does nothing");
+    check(OnDialogueStart(world, *dead, 7, DIALOGUE_LAYER_FOREGROUND) == false && g_playing_calls == 0 && ActiveDialogue.empty(), "dead speaker does nothing");
     // 3. the sound is not playing: queried on the speaker's sound player, nothing inserted
     g_playing = 0;
     check(OnDialogueStart(world, *speaker, 7, DIALOGUE_LAYER_FOREGROUND) == false, "returns false (not playing)");
     check(g_playing_calls == 1 && g_last_query == 7 && g_last_player == (const CTCSoundPlayer*)sound_players[1], "IsAttachedSoundPlaying on the speaker's player");
-    check(g_ActiveDialogue.empty() && g_volume_calls == 0, "not playing: nothing inserted");
+    check(ActiveDialogue.empty() && g_volume_calls == 0, "not playing: nothing inserted");
     g_playing = 1;
     // 4. empty list: inserted as layer head with the target gain, counted, volume set
     check(OnDialogueStart(world, *speaker, 11, DIALOGUE_LAYER_MIDGROUND) == false, "returns false (insert)");
@@ -219,7 +219,7 @@ int main()
       check(i && i->Layer == DIALOGUE_LAYER_MIDGROUND && i->IsLayerHead && i->OutputGain == 0.625f, "new line fields");
       check(i && i->ThingSpeaking.GetPItem() == (CBaseObject*)speaker, "new line speaker");
       check(g_gain_info == i && g_gain_defs == (const void*)layers, "GetTargetGain on the inserted line and the global def's layers"); }
-    check(g_LayerSpeakerCounts[1] == 1 && g_LayerSpeakerCounts[0] == 0 && g_LayerSpeakerCounts[2] == 0, "layer count bumped");
+    check(LayerCount[1] == 1 && LayerCount[0] == 0 && LayerCount[2] == 0, "layer count bumped");
     check(g_volume_calls == 1 && g_last_sample == 11 && g_last_volume == 0.625f && g_last_player == (const CTCSoundPlayer*)sound_players[1], "volume set");
 
     // 5. ahead of the first line on a later layer; behind earlier layers
@@ -259,7 +259,7 @@ int main()
     { unsigned long w[] = { 5, 26, 2 }; check(SameOrder(w, 3), "dead same-layer speaker skipped"); }
     // 12. same-layer line with a null speaker: skipped too
     ClearList(); Push(a, 1, DIALOGUE_LAYER_FOREGROUND);
-    g_ActiveDialogue.begin()->ThingSpeaking.SetPItem(0);
+    ActiveDialogue.begin()->ThingSpeaking.SetPItem(0);
     OnDialogueStart(world, *speaker, 27, DIALOGUE_LAYER_FOREGROUND);
     { unsigned long w[] = { 1, 27 }; check(SameOrder(w, 2), "null same-layer speaker skipped"); }
     // 13. dead hero: no distance test, no break
@@ -280,9 +280,9 @@ int main()
     OnDialogueStart(world, *speaker, 30, DIALOGUE_LAYER_FOREGROUND);
     { unsigned long w[] = { 30, 1 }; check(SameOrder(w, 2), "far same-layer line passed"); }
     // 16. counts accumulate per layer
-    check(g_LayerSpeakerCounts[0] == 1 && g_LayerSpeakerCounts[1] == 0 && g_LayerSpeakerCounts[2] == 0, "count per layer after reset");
+    check(LayerCount[0] == 1 && LayerCount[1] == 0 && LayerCount[2] == 0, "count per layer after reset");
     OnDialogueStart(world, *speaker, 31, DIALOGUE_LAYER_FOREGROUND);
-    check(g_LayerSpeakerCounts[0] == 2, "count accumulates");
+    check(LayerCount[0] == 2, "count accumulates");
     ClearList();
     if (!g_fail) printf("006e31e0_TEST PASS\n");
     return g_fail;

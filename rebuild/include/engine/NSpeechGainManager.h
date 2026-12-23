@@ -11,9 +11,9 @@
 //   constructors are inline in retail: the default one stores nothing (0x006E3F3E passes an unwritten frame temporary to
 //   _M_fill_insert); the (MM) one turns the layer's attack / release times in seconds into gain deltas per frame
 //   (0x006E3F6E..0x006E3FC3, body reconstructed from those bytes).
-// Statics (descriptive names, the established spellings of the landed same-TU rows; no data-symbol name source):
-//   g_LastUpdateFrame 0x013BAB8C, g_LayerSpeakerCounts 0x013BAB94 (vector<unsigned short>: its fill insert is the shared COMDAT
-//   vector<unsigned short>::_M_fill_insert 0x005149F0, called at 0x006E3F06), g_ActiveDialogue 0x013BABA0, g_ResponseTimes 0x013BABA4.
+// Statics (Ego_d exact spellings; Ego_r has the dynamic initializers of LayerCount, ActiveDialogue, LayerResponseTimes in this order):
+//   LastUpdateFrame 0x013BAB8C, LayerCount 0x013BAB94 (vector<unsigned short>: its fill insert is the shared COMDAT
+//   vector<unsigned short>::_M_fill_insert 0x005149F0, called at 0x006E3F06), ActiveDialogue 0x013BABA0, LayerResponseTimes 0x013BABA4.
 #include "rebuild_abi.h"
 #include "fable_compiler.h"
 #include "stlport/fable_containers.h"
@@ -105,10 +105,10 @@ float __fastcall GetTargetGain(const CActiveDialogueInfo& info, const std::vecto
 class CActiveDialogueInfo;
 #endif
 
-extern long g_LastUpdateFrame;                                           // 0x013BAB8C
-extern std::vector<unsigned short> g_LayerSpeakerCounts;                 // 0x013BAB94
-extern std::list<CActiveDialogueInfo> g_ActiveDialogue;                  // 0x013BABA0
-extern std::vector<CResponseTimes> g_ResponseTimes;                      // 0x013BABA4
+extern long LastUpdateFrame;                                           // 0x013BAB8C
+extern std::vector<unsigned short> LayerCount;                 // 0x013BAB94
+extern std::list<CActiveDialogueInfo> ActiveDialogue;                  // 0x013BABA0
+extern std::vector<CResponseTimes> LayerResponseTimes;                      // 0x013BABA4
 
 void __fastcall Initialise(const CWorld& world);                         // 0x006E3EC0
 

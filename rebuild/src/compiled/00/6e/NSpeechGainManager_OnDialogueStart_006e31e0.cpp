@@ -1,5 +1,5 @@
 // NSpeechGainManager::OnDialogueStart(const CWorld& world, CThing& speaker, unsigned long sound_id, EDialogueLayer layer) -- register a line a live speaker has started playing: insert it into the active dialogue list ahead of the first line on a later layer (or, on its own layer, ahead of a live speaker farther from the hero than the new one by more than the layer's focus-shift threshold), count it on its layer and set its sound's volume to its target gain; always false
-// Leaf: ?OnDialogueStart@NSpeechGainManager@@
+// Leaf: ?OnDialogueStart@NSpeechGainManager@@YI_NABVCWorld@@AAVCThing@@KW4EDialogueLayer@1@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006E31E0, 596 bytes (+ int3 padding to 608), `__fastcall` (ecx = world, edx = speaker), `ret 8`;
 //   the one exit is `xor al,al`.
 // Identity: Ego_r.pdb / FableWin.pdb ?OnDialogueStart@NSpeechGainManager@@YI_NABVCWorld@@AAVCThing@@KW4EDialogueLayer@1@@Z (the
@@ -14,7 +14,7 @@
 //   CThing::GetPos 0x004C73D0, CBaseIntelligentPointer() 0x00A01B10 / SetPItem 0x00A01B90 / ~ 0x00A01C10 (the CActiveDialogueInfo
 //   temporary), list<CActiveDialogueInfo>::_M_create_node 0x006E4CB0 (landed; this TU's out-of-line copy grades RELOCATION_MATCH at that
 //   address too), GetTargetGain 0x006E2B70 (landed), CTCSoundPlayer::SetSpecificSampleVolume 0x0066AFF0.
-// Globals: g_ActiveDialogue 0x013BABA0, g_LayerSpeakerCounts 0x013BAB94 (NSpeechGainManager.h).
+// Globals: ActiveDialogue 0x013BABA0, LayerCount 0x013BAB94 (NSpeechGainManager.h).
 // Shape: FableWin's walk tests `layer == it->Layer && IS_THING_ALIVE(it->ThingSpeaking)` as ONE condition: a dead or null speaker on
 //   the same layer falls to the `else if (layer < it->Layer)` arm (FableWin 0x023E8E1B and retail 0x006E329A both jump there); the
 //   nested form keeps layer in ebp and the stored offset's squares come out z, y, x (retail: y, z, x). The gain is the chained
@@ -72,7 +72,7 @@ bool __fastcall OnDialogueStart(const CWorld& world, CThing& speaker, unsigned l
         if (ptc_sound_player->IsAttachedSoundPlaying(sound_id)) {
             const std::vector<CDialogueLayerDef>& layer_defs = world.PeekDefinitionManager().PeekGlobalDef().DialogueLayers;
             std::list<CActiveDialogueInfo>::iterator it;
-            for (it = g_ActiveDialogue.begin(); it != g_ActiveDialogue.end(); ++it) {
+            for (it = ActiveDialogue.begin(); it != ActiveDialogue.end(); ++it) {
                 if (layer == it->Layer && IS_THING_ALIVE(it->ThingSpeaking)) {
                     const CThingPlayerCreature* pthing_player = world.PeekMyPlayer()->GetPControlledCreature();
                     if (IS_THING_ALIVE(pthing_player)) {
@@ -85,8 +85,8 @@ bool __fastcall OnDialogueStart(const CWorld& world, CThing& speaker, unsigned l
                 else if (layer < it->Layer)
                     break;
             }
-            it = g_ActiveDialogue.insert(it, CActiveDialogueInfo(speaker, sound_id, layer, true));
-            ++g_LayerSpeakerCounts[layer];
+            it = ActiveDialogue.insert(it, CActiveDialogueInfo(speaker, sound_id, layer, true));
+            ++LayerCount[layer];
             ptc_sound_player->SetSpecificSampleVolume(sound_id, it->OutputGain = GetTargetGain(*it, layer_defs));
         }
     }

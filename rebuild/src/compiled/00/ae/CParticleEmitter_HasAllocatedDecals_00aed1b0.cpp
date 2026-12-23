@@ -1,27 +1,22 @@
-struct CDecalThing {
-    int __fastcall GetDecalCount();
-};
+// NParticleEngine::CParticleEmitter::HasAllocatedParticles() -- true when any of the emitter's particle systems has active particles
+// Leaf: ?HasAllocatedParticles@CParticleEmitter@NParticleEngine@@QAE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AED1B0.
+// Name: both PDBs; the landed caller 0x00AEAF20 uses it, and the body calls CParticleSystem::GetNoActiveParticles (0x00AF3F30).
+//   Was the stand-in CParticleEmitter_HasAllocatedDecals.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CPARTICLEEMITTER
+#define FABLE_RETAIL_CPARTICLEEMITTER_HASALLOCATED
+#define FABLE_RETAIL_CPARTICLESYSTEM
+#define FABLE_RETAIL_CPARTICLESYSTEM_GETNOACTIVE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/CParticleEmitter.h"
+#include "engine/CParticleSystem.h"
 
-struct Pair {
-    CDecalThing* obj;
-    void* other;
-};
-
-struct CParticleEmitter {
-    char pad[8];
-    Pair* begin;
-    Pair* end;
-};
-
-bool __fastcall CParticleEmitter_HasAllocatedDecals(CParticleEmitter* self)
+bool NParticleEngine::CParticleEmitter::HasAllocatedParticles()
 {
-    Pair* it = self->begin;
-    if (it != self->end) {
-        do {
-            if (it->obj->GetDecalCount() > 0)
-                return true;
-            it++;
-        } while (it != self->end);
-    }
+    for (std::vector<CCountedPointer<CParticleSystem> >::iterator it = ParticleSystems.begin(); it != ParticleSystems.end(); ++it)
+        if ((*it)->GetNoActiveParticles() > 0)
+            return true;
     return false;
 }

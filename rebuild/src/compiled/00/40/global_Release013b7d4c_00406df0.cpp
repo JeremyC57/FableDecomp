@@ -12,35 +12,15 @@
 // Name (CX1, link-first group 1): Ego_r.pdb 0x00405E00 + FableWin.pdb 0x0187A860 ?Release@CUserProfileManager@@SIXXZ; the retail run
 //   ClampResolution 0x00406D90, this row, CreateSaveGame 0x00406E30 is the Ego_r run 0x00405DA0, 0x00405E00, 0x00405E40. Declared by the
 //   shared engine/CUserProfileManager.h (opt-in FABLE_RETAIL_CUSERPROFILEMANAGER_RELEASE); the pointer model below is the row's own.
-#include "fable_compiler.h"
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_RELEASE
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_PCLASS_MEMBER
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_VIRTUAL_DTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#include "fable_compiler.h"
+#include "engine/CCountedPointer.h"
 #include "engine/CUserProfileManager.h"
-struct SCountBlock {
-    long m_references;
-    void (__fastcall* m_pfnDestroy)(void*);
-    void* m_pObject;
-};
-
-struct CCountedPointerStatic {
-    void* m_pObject;
-    SCountBlock* m_pCount;
-    FABLE_FORCEINLINE void Reset(void* object)
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pCount = 0;
-        m_pObject = object;
-    }
-};
-
-extern CCountedPointerStatic g_pointer_013b7d4c;   // 0x013B7D4C
 
 void CUserProfileManager::Release()
 {
-    g_pointer_013b7d4c.Reset(0);
+    PClass.Reset(0);                                        // 0x013B7D4C
 }

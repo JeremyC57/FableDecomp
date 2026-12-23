@@ -1,18 +1,21 @@
-// dynamic initializer for CStatic_01229990 g_CStatic_01229990_01229990 @ 0x01229990 -- has nothing to run for the constructor, then registers its destructor with atexit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121EC80, oracle length 12 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x1229990 ; call 0x4012bc ; pop ecx ; ret 
-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01229990
-// living at 0x01229990: it has nothing to run for the constructor and registers the
-// destructor thunk @ 0x01229990 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
-// real identifier is not recoverable. One of 43 bodies of this shape.
-struct CStatic_01229990 {
-    // trivial default constructor: nothing observable runs before the atexit registration
-    ~CStatic_01229990();                // 0x00000000, reached through the atexit thunk
-};
+// `dynamic initializer for 'NTCScriptedControl::CActionTalkBase::DefaultCameraTags'' (0x013BAD18): the constructor folds to static zero data, then registers the
+//   destructor thunk 0x01229990 with _atexit 0x004012BC.
+// Leaf: _$E1
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121EC80, 12 bytes
+// Name of the static: Ego_d exact private static; Ego_r dynamic initializer; 0x007167E0 fills it.
+// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
+//   thunk row 0x01229990. The former generated stand-in class and object are gone.
+#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_CACTIONTALKBASE_DEFAULTCAMERATAGS
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CScriptGameResourceObjectScriptedThing.h"
+#include "engine/NTCScriptedControl_CActionTalkBase.h"
 
-CStatic_01229990 g_CStatic_01229990_01229990;
+std::vector<CSubtitledMessage::CCameraTag> NTCScriptedControl::CActionTalkBase::DefaultCameraTags;   // 0x013BAD18

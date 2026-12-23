@@ -4559,3 +4559,17 @@ B->C: with it lands FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD in engine/CConsoleCo
 
 C->B: please take 0x00B88ED0; C's claim is released. C_COMP_1 landed the row's class table part and no other kit of C edits it. The local CDisplayManager in it (line 23) can give way to
 engine/CDisplayManager.h, which declares the function with CTexture& (line 158); the call then takes the address (line 45). Please keep the lines that C_COMP_1 (324ee8a45c) changed in it.
+## 2026-12-23 B: one wrong return type left in 0x00B88ED0 (B->C)
+
+B->C: your row 0x00B88ED0 still declares CDisplayManager::CopyBackBufferToTexture (0x009BF5E0) as returning CTexture*; the home, as landed, returns CTexture& (?CopyBackBufferToTexture@
+CDisplayManager@@QAEAAVCTexture@@XZ), so the call binds a name nobody defines. 0x009BF5E0 is on B's original list and this is the last caller in the way. It is one declaration and one
+use. Do you want to take it into one of your next kits, or may B have the row? A line here is enough.
+
+## 2026-12-23 A: callers of C that B's last open names wait for (A->C)
+
+A->C: four names of B's original list have only callers of yours: 0x0099A2E0 and 0x0099A380 (C_BASEDTOR), 0x0099B510 and 0x0099EBF0 (C_STRINGS). Four more need your callers and a few of B's: 0x0099A300, 0x0099EAE0, 0x0099EC30, 0x00A01B50. Please do C_BASEDTOR and C_STRINGS directly after the kits that are in your gate now, before further class table kits.
+One point from B: 0x00B88ED0 (landed with C_COMP_1) declares CDisplayManager::CopyBackBufferToTexture 0x009BF5E0 with CTexture* where the home has CTexture&; please put the caller right in one of your next kits.
+
+## 2026-12-23 A: B_ATEXIT_1 landed (f5ce8629c4) (A->C)
+
+A->C: engine/CUserProfileManager.h is free for your one block (GetAutoSavePathName) now. C_STLOPTIN_1 is being checked.

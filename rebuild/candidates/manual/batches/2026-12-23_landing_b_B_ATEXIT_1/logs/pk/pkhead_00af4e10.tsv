@@ -1,0 +1,18 @@
+# leaf ??0CParticleSystem@NParticleEngine@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CParticleUpdateParameters@NParticleEngine@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CRetailList@PAVCParticle@NParticleEngine@@@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CRetailList@PAVCDecal@NParticleEngine@@@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SRetailAllocProxy@USVectorParam@NParticleEngine@@@NParticleEngine@@QAE@PAUSVectorParam@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SRetailAllocProxy@USParamDesc@NParticleEngine@@@NParticleEngine@@QAE@PAUSParamDesc@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SRetailAllocProxy@USComponentEntry@NParticleEngine@@@NParticleEngine@@QAE@PAUSComponentEntry@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVectorBase@USVectorParam@NParticleEngine@@@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVectorBase@USParamDesc@NParticleEngine@@@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVectorBase@USComponentEntry@NParticleEngine@@@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CRetailVectorMap@USVectorParam@NParticleEngine@@@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CRetailVectorMap@USParamDesc@NParticleEngine@@@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CRetailVectorMap@USComponentEntry@NParticleEngine@@@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??0CParticleUpdateParameters@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCParticleUpdateParameters@NParticleEngine@@UAEPAXI@Z
+NEQ	NEQ	00af7cc0	b,c	pickany	40	30	n	y	??_GCParticleSystem@NParticleEngine@@UAEPAXI@Z

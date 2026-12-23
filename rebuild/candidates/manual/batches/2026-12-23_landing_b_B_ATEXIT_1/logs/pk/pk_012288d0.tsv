@@ -1,0 +1,4 @@
+# leaf _$E2  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCUserProfileManager@@@@QAE@XZ
+EQ	EQ	0040f170	c	pickany	53	53	n	n	??1?$CCountedPointer@VCUserProfileManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	12	-	n	n	_$E1

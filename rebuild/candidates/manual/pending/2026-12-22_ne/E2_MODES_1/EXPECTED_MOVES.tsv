@@ -1,0 +1,13 @@
+address	from	to
+0073ea00	agree_descriptive	agree_pdb
+0073eac0	split_fixable	agree_pdb
+00740820	agree_unverified	agree_pdb
+00742a40	split_fixable	agree_pdb
+00743780	agree_std	agree_pdb
+008d70a0	agree_unverified	agree_pdb
+01267e78	split_fixable	agree_pdb
+0073a5d0	split_unknown	split_fixable
+00742fd0	split_unknown	split_fixable
+00743000	split_unknown	split_fixable
+008ddfb0	split_unknown	split_fixable
+008e1150	split_unknown	split_fixable

@@ -1,5 +1,5 @@
 // NParticleEngine::CParticleSystem::CParticleSystem() -- empty component map, empty particle and decal lists, empty update parameters, unnamed; enabled and scaling at unit alpha / scale
-// Leaf: ??0CParticleSystem
+// Leaf: ??0CParticleSystem@NParticleEngine@@QAE@XZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF4E10, 194 bytes. The catalog label "CHeroMorphDef" is propagated: the body stores
 //   vtable 0x0129F4E8 (rtti-vtables.tsv: NParticleEngine::CParticleSystem; its destructor 0x00AF5900 is landed).
@@ -96,6 +96,7 @@ class CParticleSystem : public CBaseClass { public:              // vtable 0x012
     C3DVector Scale;                               // +0x60
     CCharString Name;                              // +0x6C
     CParticleSystem();
+    ~CParticleSystem();                            // 0x00AF5900
 };
 
 CParticleSystem::CParticleSystem()

@@ -1,0 +1,15 @@
+??$_Destroy@PAVCResponseTimes@NSpeechGainManager@@@std@@YAXPAVCResponseTimes@NSpeechGainManager@@0@Z
+??$_Destroy@VCResponseTimes@NSpeechGainManager@@@std@@YAXPAVCResponseTimes@NSpeechGainManager@@@Z
+??$__destroy@PAVCResponseTimes@NSpeechGainManager@@V12@@std@@YAXPAVCResponseTimes@NSpeechGainManager@@00@Z
+??$__destroy_aux@PAVCResponseTimes@NSpeechGainManager@@@std@@YAXPAVCResponseTimes@NSpeechGainManager@@0ABU__false_type@0@@Z
+??0?$_STLP_alloc_proxy@PAVCResponseTimes@NSpeechGainManager@@V12@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@QAE@ABV?$allocator@VCResponseTimes@NSpeechGainManager@@@1@PAVCResponseTimes@NSpeechGainManager@@@Z
+??0?$_Vector_base@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@QAE@ABV?$allocator@VCResponseTimes@NSpeechGainManager@@@1@@Z
+??0?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@QAE@XZ
+??0?$vector@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@QAE@ABV?$allocator@VCResponseTimes@NSpeechGainManager@@@1@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCResponseTimes@NSpeechGainManager@@V12@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@QAE@XZ
+??1?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@QAE@XZ
+??1?$vector@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@QAEXPAVCResponseTimes@NSpeechGainManager@@I@Z

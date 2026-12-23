@@ -115,6 +115,10 @@ public:
 public:
  bool GetUpdateStarted() const { return UpdateStarted; }
 #endif
+#ifdef FABLE_RETAIL_CPSCBASE_SETPARTICLESYSTEM
+ // Opt-in (row 0x00AF4530): the PDB's ?SetParticleSystem@CPSCBase@NParticleEngine@@QAEXPBVCParticleSystem@2@@Z, inline in retail. No layout change.
+ void SetParticleSystem(const CParticleSystem* system) { ParticleSystem = system; }
+#endif
 private: const CParticleSystem* ParticleSystem;bool UpdateStarted:1;
 protected: bool Initialised:1;
 };

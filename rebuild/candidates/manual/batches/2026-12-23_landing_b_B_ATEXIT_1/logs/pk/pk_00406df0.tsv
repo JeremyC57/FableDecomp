@@ -1,0 +1,5 @@
+# leaf ?Release@CUserProfileManager@@SIXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+EQ	EQ	0040dca0	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCUserProfileManager@@@@QAEXXZ
+EQ	EQ	0040d830	a2,b	pickany	11	11	n	n	?DeleteData@?$CCountedPointer@VCUserProfileManager@@@@SIXPAX@Z
+EQ	EQ	0040f1b0	b,c	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCUserProfileManager@@@@QAEXPAVCUserProfileManager@@@Z

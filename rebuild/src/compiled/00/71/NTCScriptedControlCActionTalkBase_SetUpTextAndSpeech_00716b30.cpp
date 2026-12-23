@@ -100,8 +100,8 @@ protected:
     static unsigned __int64 ListenerUniqueID;                                   // 0x013BAD10 (descriptive)
     static long CurrentCameraTagIndex;                                          // 0x01380C34 (descriptive; -1 initially)
     static long ConversationCameraSide;                                         // 0x013BAD00 (descriptive)
-    static std::vector<CSubtitledMessage::CCameraTag> DefaultCameraTags;        // 0x013BAD18
 private:
+    static std::vector<CSubtitledMessage::CCameraTag> DefaultCameraTags;        // 0x013BAD18 (private, Ego_d)
     CGameCameraManager& GetCameraManager() const                                // Ego_r ?GetCameraManager@..@@ABEAAVCGameCameraManager@@XZ
     {
         CGameCameraManager* manager;

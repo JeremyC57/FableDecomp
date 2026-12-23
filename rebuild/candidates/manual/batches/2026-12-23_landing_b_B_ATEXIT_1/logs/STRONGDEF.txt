@@ -1,0 +1,78 @@
+SAME	0x00AF0D00 new self (pickany) v 0x00AEEFE0 (pickany): ??$__copy@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCPartic [comdat_cmp IDENTICAL]
+SAME	0x00AF6690 new self (pickany) v 0x00AF6D90 (pickany): ??4CComponentInstance@NParticleEngine@@QAEAAV01@ABV01@@Z [comdat_cmp IDENTICAL]
+SAME	0x00AF6690 new self (pickany) v 0x00AF6E10 (pickany): ??4CComponentInstance@NParticleEngine@@QAEAAV01@ABV01@@Z [comdat_cmp IDENTICAL]
+SAME	0x00AF6690 new self (pickany) v 0x00AF6ED0 (pickany): ??4CComponentInstance@NParticleEngine@@QAEAAV01@ABV01@@Z [comdat_cmp IDENTICAL]
+SAME	0x00AF6690 new self (pickany) v 0x00AF7570 (pickany): ??4CComponentInstance@NParticleEngine@@QAEAAV01@ABV01@@Z [comdat_cmp IDENTICAL]
+SAME	0x00AF6E10 new self (pickany) v 0x00AF7570 (pickany): ??$__copy_backward@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@PAU12@H@std@@YIPAU?$pair@ [comdat_cmp IDENTICAL]
+SAME	0x00AF7210 new self (pickany) v 0x00AF7B60 (pickany): ??1?$CArray@VCEnginePrimitiveHandle@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00AF7210 new self (pickany) v 0x00AF7C10 (pickany): ??1?$CArray@VCEnginePrimitiveHandle@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00AF7210 new self (pickany) v 0x00BC5F50 (pickany): ??1?$CArray@VCEnginePrimitiveHandle@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00AF7CC0 new self (pickany) v 0x00AF4E10 (pickany): ??_GCParticleSystem@NParticleEngine@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+NOCOPY	0x012288D0: the home object defines no copy of its new self
+NOCOPY	0x01228F14: the home object defines no copy of its new self
+NOCOPY	0x012294F0: the home object defines no copy of its new self
+NOCOPY	0x01229510: the home object defines no copy of its new self
+NOCOPY	0x01229530: the home object defines no copy of its new self
+NOCOPY	0x01229990: the home object defines no copy of its new self
+NOCOPY	0x01229AB0: the home object defines no copy of its new self
+NOCOPY	0x01229E40: the home object defines no copy of its new self
+NOCOPY	0x01229E60: the home object defines no copy of its new self
+NOCOPY	0x01229EF0: the home object defines no copy of its new self
+NOCOPY	0x0122A660: the home object defines no copy of its new self
+NOCOPY	0x0122AA80: the home object defines no copy of its new self
+NOCOPY	0x0122AAB0: the home object defines no copy of its new self
+NOCOPY	0x0122AAF0: the home object defines no copy of its new self
+HEAD	004a6e30 (pickany) v 0x004AC800 (strong): ??1COpinionReactionManager@@QAE@XZ
+HEAD	004a9260 (pickany) v 0x004AC800 (strong): ??1COpinionReactionManager@@QAE@XZ
+HEAD	006e31e0 (pickany) v 0x006E4900 (strong): ??0CActiveDialogueInfo@NSpeechGainManager@@QAE@ABV01@@Z
+HEAD	006e3580 (pickany) v 0x006E28A0 (strong): ?IsTalking@CTCTalk@@QBE_NXZ
+HEAD	006e3580 (pickany) v 0x006E2CF0 (strong): ?SetAsUsingNarrator@CTCTalk@@QAEXABVCCharString@@@Z
+HEAD	006e4cb0 (pickany) v 0x006E4900 (strong): ??0CActiveDialogueInfo@NSpeechGainManager@@QAE@ABV01@@Z
+HEAD	00903710 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00903710 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	009037e0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	009037e0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	009039d0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	009039d0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00903ac0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00903ac0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00903ca0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00903ca0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00903d60 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00903d60 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	009040f0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	009040f0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904310 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904310 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904380 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904380 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904430 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904430 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904540 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904540 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	009046a0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	009046a0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904780 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904780 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904860 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904860 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904940 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904940 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	009049f0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	009049f0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904af0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904af0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904bd0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904bd0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904e20 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904e20 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904ee0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904ee0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904f60 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904f60 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00905320 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00905320 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00975bb0 (pickany) v 0x00906A80 (strong): ??0CCreatureAction_LeapBack@@QAE@AAVCThingCreatureBase@@0@Z
+HEAD	00975bb0 (pickany) v 0x00971B00 (strong): ?IsStillRunnable@CAIStateGroup_JackOfBladesBase@@IAE_NXZ
+HEAD	00af10e0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00af4530 (pickany) v 0x00AF6550 (strong): ??0CComponentInstance@NParticleEngine@@QAE@XZ

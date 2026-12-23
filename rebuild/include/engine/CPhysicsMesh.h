@@ -43,7 +43,14 @@ class C3DMeshFile;
 class CCharString;
 #include "stlport/fable_containers.h"
 #endif
+#ifdef FABLE_RETAIL_CPHYSICSMESH_SINGLEINSTANCECOLLISIONSET
+#include "stlport/fable_containers.h"
+#endif
 class CPhysicsMesh : public CIVCountedPointeeBase {
+#ifdef FABLE_RETAIL_CPHYSICSMESH_SINGLEINSTANCECOLLISIONSET
+    // Opt-in (static initializer pair 0x012243C0 / 0x0122AAB0): Ego_d exact, private static. Declaration only: no layout change.
+    static std::vector<long> SingleInstanceCollisionSet;   // 0x013D2D1C
+#endif
 public:
 #ifdef FABLE_RETAIL_CPHYSICSMESH_GETNOHELPERS
     // LF5 opt-in (link-first, rows 0x00A11750 / 0x00A11800, the CPhysicsMeshObject forwarders): Ego_r.pdb 0x00B4D9B0 / 0x00B4D9F0 + FableWin.pdb

@@ -1,0 +1,4 @@
+address	from	to	rule
+00742fd0	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of its own class table (owner rule 2026-12-19)
+00743000	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of its own class table (owner rule 2026-12-19)
+0073a5d0	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of its own class table (owner rule 2026-12-19)

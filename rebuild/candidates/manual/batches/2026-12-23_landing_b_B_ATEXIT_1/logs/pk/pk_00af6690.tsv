@@ -1,0 +1,5 @@
+# leaf ??4CComponentInstance@NParticleEngine@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00af5e10	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXXZ
+EQ	EQ	00af5e50	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?EmitAssignment@?A0xbd11c576@@YAXAAVCComponentInstance@NParticleEngine@@ABV23@@Z

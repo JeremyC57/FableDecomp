@@ -24,94 +24,57 @@
 //   ?Reset@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@@Z for 0x00AF6010, storing
 //   DeleteData<NParticleEngine::CPSCBase> 0x00AF5CD0): the shared header is included at file scope here, so the later include inside
 //   namespace NParticleEngine is a no-op (it had declared NParticleEngine::CCountedPointer, ?Reset@?$CCountedPointer@...@NParticleEngine@@).
-#include "engine/CCountedPointer.h"
-class CCharString { public: void* PData; };
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CMATRIX3X4
+#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CPARTICLEEMITTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CIENGINE
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_SCOPED_PTR_RESET
+#define FABLE_RETAIL_CQUATERNION_PARTICLE_UPDATE
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CPARTICLE_CLEARPARTICLE
+#define FABLE_RETAIL_CPARTICLESYSTEM
+#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CVECTORMAP_PODIUM_UPPERBOUND
+#define FABLE_RETAIL_CPARTICLESYSTEM_ADDCOMPONENT
+#define FABLE_RETAIL_CPSCBASE_SETPARTICLESYSTEM
+#define FABLE_RETAIL_CCOMPONENTINSTANCE_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET
+#include "engine/CParticleSystem.h"
+namespace std { template <> pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>* vector<pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance> >::insert(pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>*, const pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>&); }   // 0x00AF7730, called out of line
+
 namespace NParticleEngine {
-
-class CParticleSystem;
-
-class CPSCBase {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual long GetType() const;                  // slot 4
-    CParticleSystem* ParticleSystem;               // +0x04
-};
-
 class CPSCManager {
 public:
-    CPSCBase* AllocatePSC(const CCharString& typeName);   // 0x00AF28C0
+    CPSCBase* AllocatePSC(const CCharString& typeName);              // 0x00AF28C0
 };
-CPSCManager& __fastcall GetPSCManager();           // 0x00AEAB00
-
-#include "engine/CCountedPointer.h"
-
-
-}   // the retail root is file scope
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-namespace NParticleEngine {
-
-class CComponentInstance : public CBaseClass {     // 0x14 bytes, vtable 0x0129F478
-public:
-    CCountedPointer<CPSCBase> Component;           // +0x04
-    bool                      Enabled;             // +0x0c
-    unsigned long             InstanceName;        // +0x10
-    CComponentInstance() : Enabled(true) {}
-};
-
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-    pair(const T1& a, const T2& b) : first(a), second(b) {}
-};
-typedef pair<long, CComponentInstance> SComponentEntry;
-
-template <class T> struct vector {
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    T* insert(T* position, const T& x);            // 0x00AF7730 for this T
-};
-
-template <class K, class V> struct CVectorMap {    // 0x10 bytes
-    vector<pair<K, V> > Vector;
-    unsigned char       Compare;
-    bool                Dirty;
-    pair<K, V>* UpperBound(const K& key);          // 0x00AF6120 for this map
-};
-
-#pragma auto_inline(off)
-template <class K, class V> __declspec(noinline) pair<K, V>* CVectorMap<K, V>::UpperBound(const K& key)
-{
-    pair<K, V>* first = Vector._M_start;
-    long count = Vector._M_finish - first;
-    while (count > 0) {
-        long half = count / 2;
-        if (!(key < first[half].first)) { first += half + 1; count -= half + 1; }
-        else count = half;
-    }
-    return first;
-}
-#pragma auto_inline(on)
-class CParticleSystem {
-public:
-    virtual ~CParticleSystem();
-    void*                                  PParentEmitter;   // +0x04
-    void*                                  PEngine;          // +0x08
-    CVectorMap<long, CComponentInstance>   Components;       // +0x0c
-    CPSCBase& AddComponent(const CCharString& typeName, const unsigned long& instanceName, bool enabled, bool unused);
-};
+CPSCManager& __fastcall GetPSCManager();                             // 0x00AEAB00
 
 CPSCBase& CParticleSystem::AddComponent(const CCharString& typeName, const unsigned long& instanceName, bool enabled, bool)
 {
     CPSCBase* component = GetPSCManager().AllocatePSC(typeName);
-    component->ParticleSystem = this;
+    component->SetParticleSystem(this);
     CComponentInstance instance;
     instance.Component.Reset(component);
     instance.Enabled = enabled;
     instance.InstanceName = instanceName;
-    long type = component->GetType();
-    Components.Vector.insert(Components.UpperBound(type), SComponentEntry(type, instance));
+    EPSCType type = component->GetComponentType();
+    Components.insert(Components.UpperBound(type), std::pair<EPSCType, CComponentInstance>(type, instance));
     return *component;
 }
-
-} // namespace NParticleEngine
+}

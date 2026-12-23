@@ -1,0 +1,11 @@
+# leaf ?erase@?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEPAVCDialogueLayerDef@NSpeechGainManager@@PAV34@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??$__copy@PAVCDialogueLayerDef@NSpeechGainManager@@PAV12@H@std@@YAPAVCDialogueLayerDef@NSpeechGainManager@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??$_Destroy@VCDialogueLayerDef@NSpeechGainManager@@@std@@YAXPAVCDialogueLayerDef@NSpeechGainManager@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$__copy_ptrs@PAVCDialogueLayerDef@NSpeechGainManager@@PAV12@@std@@YAPAVCDialogueLayerDef@NSpeechGainManager@@PAV12@00ABU__false_type@0@@Z
+EQ	EQ	00450a14	a,b,c	pickany	28	28	y	y	??$__destroy_aux@PAVCDialogueLayerDef@NSpeechGainManager@@@std@@YIXPAVCDialogueLayerDef@NSpeechGainManager@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$__destroy@PAVCDialogueLayerDef@NSpeechGainManager@@V12@@std@@YIXPAVCDialogueLayerDef@NSpeechGainManager@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$_Destroy@PAVCDialogueLayerDef@NSpeechGainManager@@@std@@YIXPAVCDialogueLayerDef@NSpeechGainManager@@0@Z

@@ -1,0 +1,5 @@
+# leaf ?DeleteDecal@CParticleSystem@@QAE?AUiterator@?$CRetailList@PAVCDecal@NParticleEngine@@@@AAU23@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCDecal@NParticleEngine@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@?$CRetailList@PAVCDecal@NParticleEngine@@@@QBEAAPAVCDecal@NParticleEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailList@PAVCDecal@NParticleEngine@@@@QAE@PAU?$SListNode@PAVCDecal@NParticleEngine@@@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?erase@?$CRetailList@PAVCDecal@NParticleEngine@@@@QAE?AUiterator@1@U21@@Z

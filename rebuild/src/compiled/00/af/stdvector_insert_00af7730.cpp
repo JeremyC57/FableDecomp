@@ -61,14 +61,9 @@ public:
 template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
 
 template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
-__declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+_BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
                                                                    _BidirectionalIter __result,
-                                                                   const random_access_iterator_tag&, _Distance*)
-{                                                                                              // 0x00AF6E10
-    for (_Distance __n = __last - __first; __n > 0; --__n)
-        *--__result = *--__last;
-    return __result;
-}
+                                                                   const random_access_iterator_tag&, _Distance*);   // 0x00AF6E10, defined in its own row
 template <class _BidirectionalIter1, class _BidirectionalIter2>
 inline _BidirectionalIter2 __copy_backward_ptrs(_BidirectionalIter1 __first, _BidirectionalIter1 __last,
                                                 _BidirectionalIter2 __result, const __false_type&)

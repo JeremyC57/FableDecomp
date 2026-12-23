@@ -1,0 +1,7 @@
+# leaf ??$__insertion_sort@PAPBVCThing@@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@0P6I_NPBV1@1@Z@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?__copy_trivial_backward@std@@YAPAXPBX0PAX@Z
+EQ	EQ	00932330	a,b,c	pickany	61	61	y	y	??$__unguarded_linear_insert@PAPBVCThing@@PBV1@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@PBV1@P6I_N11@Z@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$__copy_backward_ptrs@PAPBVCThing@@PAPBV1@@std@@YAPAPBVCThing@@PAPBV1@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$copy_backward@PBVCThing@@@std@@YAPAPBVCThing@@PAPBV1@00@Z
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	??$__linear_insert@PAPBVCThing@@PBV1@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@0PBV1@P6I_N11@Z@Z

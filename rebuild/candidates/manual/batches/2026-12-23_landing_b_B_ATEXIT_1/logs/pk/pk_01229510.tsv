@@ -1,0 +1,15 @@
+# leaf _$E2  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAEPAU?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAEXPAU?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@std@@U12@V?$allocator@U?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@std@@U12@V?$allocator@U?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@1@PAU?$_List_node@VCActiveDialogueInfo@NSpeechGainManager@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$_List_base@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAE@ABV?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$_List_base@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAE@ABV?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$list@VCActiveDialogueInfo@NSpeechGainManager@@V?$allocator@VCActiveDialogueInfo@NSpeechGainManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	static	31	-	n	n	_$E1

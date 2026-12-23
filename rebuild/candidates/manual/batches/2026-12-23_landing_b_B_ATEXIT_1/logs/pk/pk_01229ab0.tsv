@@ -1,0 +1,16 @@
+# leaf _$E2  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCTCShapeManager@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVCTCShapeManager@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPAVCTCShapeManager@@PAV1@V?$allocator@PAVCTCShapeManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCTCShapeManager@@@std@@QAEXPAPAVCTCShapeManager@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@PAVCTCShapeManager@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCTCShapeManager@@@std@@YAXPAPAVCTCShapeManager@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPAVCTCShapeManager@@PAV1@V?$allocator@PAVCTCShapeManager@@@std@@@std@@QAE@ABV?$allocator@PAVCTCShapeManager@@@1@PAPAVCTCShapeManager@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCTCShapeManager@@PAV1@@std@@YAXPAPAVCTCShapeManager@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@QAE@ABV?$allocator@PAVCTCShapeManager@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCTCShapeManager@@@std@@YAXPAPAVCTCShapeManager@@0@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@QAE@ABV?$allocator@PAVCTCShapeManager@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	static	12	-	n	n	_$E1

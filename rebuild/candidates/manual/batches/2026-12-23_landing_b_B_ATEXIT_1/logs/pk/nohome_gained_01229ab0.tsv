@@ -1,0 +1,14 @@
+??$_Destroy@PAPAVCTCShapeManager@@@std@@YAXPAPAVCTCShapeManager@@0@Z
+??$__destroy@PAPAVCTCShapeManager@@PAV1@@std@@YAXPAPAVCTCShapeManager@@00@Z
+??$__destroy_aux@PAPAVCTCShapeManager@@@std@@YAXPAPAVCTCShapeManager@@0ABU__true_type@0@@Z
+??0?$_STLP_alloc_proxy@PAPAVCTCShapeManager@@PAV1@V?$allocator@PAVCTCShapeManager@@@std@@@std@@QAE@ABV?$allocator@PAVCTCShapeManager@@@1@PAPAVCTCShapeManager@@@Z
+??0?$_Vector_base@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@QAE@ABV?$allocator@PAVCTCShapeManager@@@1@@Z
+??0?$allocator@PAVCTCShapeManager@@@std@@QAE@ABV01@@Z
+??0?$allocator@PAVCTCShapeManager@@@std@@QAE@XZ
+??0?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@QAE@ABV?$allocator@PAVCTCShapeManager@@@1@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCTCShapeManager@@PAV1@V?$allocator@PAVCTCShapeManager@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCTCShapeManager@@@std@@QAE@XZ
+??1?$vector@PAVCTCShapeManager@@V?$allocator@PAVCTCShapeManager@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@PAVCTCShapeManager@@@std@@QAEXPAPAVCTCShapeManager@@I@Z

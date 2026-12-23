@@ -112,6 +112,11 @@ public:
  bool IsEmitter2D()const{return Emitter2D;}
  void Update();
 #endif
+#ifdef FABLE_RETAIL_CPARTICLEEMITTER_HASALLOCATED
+ // Opt-in (rows 0x00AED1B0 / 0x00AED220): both PDBs, out of line in retail. Declarations only.
+ bool HasAllocatedParticles();                                         // 0x00AED1B0
+ bool HasAllocatedDecals();                                            // 0x00AED220
+#endif
  void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);
 #ifdef FABLE_RETAIL_CPARTICLEEMITTER_SHOULDSPAWN
  // Opt-in (rows 0x00AEB600 / 0x00AEB6D0): PDB ?ShouldSpawn@CParticleEmitter@NParticleEngine@@QBE_NABVC3DVector@@@Z. Declaration only.

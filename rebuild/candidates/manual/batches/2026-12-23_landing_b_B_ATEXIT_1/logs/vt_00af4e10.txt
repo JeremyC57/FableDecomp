@@ -1,0 +1,7 @@
+00af4e10.obj ??_7CParticleSystem@NParticleEngine@@6B@ retail 0129f4e8 slots 1 OK notes 0
+  0 OK 00af7cc0 ??_ECParticleSystem@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (30)
+00af4e10.obj ??_7CParticleUpdateParameters@NParticleEngine@@6B@ retail 0125ffdc slots 1 BAD notes 0
+  BOUND 0125ffdc from the landed bindings; stored by the instruction at 006e24da, 006e2610, 006e2699
+  BAD the type descriptor in front of 0125ffdc names ?$CParticleUpdateParameters@KK@NParticleEngine@@
+  0 BAD 006e2550 ??_ECParticleUpdateParameters@NParticleEngine@@UAEPAXI@Z want ?CParticleUpdateParameters_scalar_deleting_destructor@@YIPAXPAUCParticleUpdateParameters@@HI@Z
+GATE2 BAD

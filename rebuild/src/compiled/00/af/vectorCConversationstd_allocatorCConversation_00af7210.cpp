@@ -1,21 +1,16 @@
-// ~vector<T>: destroy every element through its vtable slot 0 (flag arg 0, stride 8),
+// CArray<CEnginePrimitiveHandle>::~CArray(): destroy every element through its vtable slot 0 (flag arg 0, stride 8),
 // then release the block. __fastcall this=ecx, no args.
-struct Elem {
-    virtual void Destroy(int flags);
-    int extra;                       // stride 8
-};
-struct Vec {
-    Elem* first;
-    Elem* last;
-    void Destroy();
-};
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-void Vec::Destroy() {
-    Elem* p = this->first;
-    Elem* end = this->last;
-    while (p != end) {
-        p->Destroy(0);
-        ++p;
-    }
-    if (this->first) free(this->first);
-}
+// Leaf: ??1?$CArray@VCEnginePrimitiveHandle@@@@QAE@XZ
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CARRAY_ORIGINAL_USER_SPECIAL_MEMBERS_PASS22
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
+#include "engine/CArray.h"
+#include "engine/CEnginePrimitiveHandle.h"
+
+template CArray<CEnginePrimitiveHandle>::~CArray();

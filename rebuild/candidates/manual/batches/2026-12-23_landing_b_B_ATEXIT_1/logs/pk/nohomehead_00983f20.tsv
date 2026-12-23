@@ -1,0 +1,13 @@
+??0C3DVector@@QAE@MMM@Z
+??0CSoundPair@@QAE@XZ
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??1CCreatureAction_PlayAnimation@@UAE@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z
+?sqrt@@YAMM@Z
+_sqrtf

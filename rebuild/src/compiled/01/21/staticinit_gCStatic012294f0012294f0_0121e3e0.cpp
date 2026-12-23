@@ -1,18 +1,21 @@
-// dynamic initializer for CStatic_012294f0 g_CStatic_012294f0_012294f0 @ 0x012294F0 -- has nothing to run for the constructor, then registers its destructor with atexit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121E3E0, oracle length 12 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x12294f0 ; call 0x4012bc ; pop ecx ; ret 
-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_012294f0
-// living at 0x012294F0: it has nothing to run for the constructor and registers the
-// destructor thunk @ 0x012294F0 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
-// real identifier is not recoverable. One of 43 bodies of this shape.
-struct CStatic_012294f0 {
-    // trivial default constructor: nothing observable runs before the atexit registration
-    ~CStatic_012294f0();                // 0x00000000, reached through the atexit thunk
-};
+// `dynamic initializer for 'NSpeechGainManager::LayerCount'' (0x013BAB94): the constructor folds to static zero data, then registers the
+//   destructor thunk 0x012294F0 with _atexit 0x004012BC.
+// Leaf: _$E1
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121E3E0, 12 bytes
+// Name of the static: Ego_d exact; Ego_r dynamic initializer, first of three in this order.
+// Initializer / atexit pair unit (form of the landed 0x0121A3B0 / 0x01228BF0): the unit defines the real static, so its `_$E2` is the
+//   thunk row 0x012294F0. The former generated stand-in class and object are gone.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_NSPEECHGAINMANAGER_ACTIVEDIALOGUEINFO
+#define FABLE_RETAIL_CTHING
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/NSpeechGainManager.h"
 
-CStatic_012294f0 g_CStatic_012294f0_012294f0;
+std::vector<unsigned short> NSpeechGainManager::LayerCount;   // 0x013BAB94

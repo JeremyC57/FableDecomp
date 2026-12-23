@@ -4197,3 +4197,6 @@ date	account	item	kind	status	note
 2026-12-23	C	rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h	naming	claimed	C_RES_1 (then C_BANK_1; B's K3_HOT / B_HOTNAMES_1 uses it later): new header, released by B
 2026-12-23	B	00414e30	naming	claimed	released by A (editor ED2): home turns pick-any, small kit with 00431020 and 00403c60
 2026-12-23	C	00b88ed0	naming	released	to account B: return type of CDisplayManager::CopyBackBufferToTexture (0x009BF5E0); landed with C_COMP_1, no further plan of C
+2026-12-23	B	00502b00,004ff750	naming	claimed	B_CALLERNAMES_4: thin rows of the unit 00502e90
+2026-12-23	B	005130a0,00a787d0,00c46c40,00c46c80	naming	claimed	released by A: 005130a0 (editor ED2) for B_CALLERNAMES_4; 00a787d0 caller of 00a819b0; 00c46c40 (editor ED1) and 00c46c80 callers of 00c466b0
+2026-12-23	B	00c46c60,00c46ca0	naming	claimed	released by A (editor ED1): same class as 00c46c40

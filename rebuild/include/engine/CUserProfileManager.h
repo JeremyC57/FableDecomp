@@ -105,6 +105,12 @@ public:
     // of line in retail at 0x00406DF0 (drops the static counted pointer 0x013B7D4C; between ClampResolution 0x00406D90 and CreateSaveGame
     // 0x00406E30, as in Ego_r). Declaration only.
     static void __fastcall Release();                                     // 0x00406DF0
+#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_PCLASS_MEMBER
+// Opt-in (row 0x00406DF0): declaration only, no layout change. Needs engine/CCountedPointer.h first.
+private:
+    static CCountedPointer<CUserProfileManager> PClass;                   // 0x013B7D4C (Ego_r / FableWin dynamic initializer; as in fable_user_profile.h)
+public:
+#endif
 #endif
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_DEFAULTPROFILENAME
     // NF235 opt-in (2026-11-22, q12656; row 0x00496070 ~ the CFrontendGameComponent ctor, which expands CFrontendGameComponent::LoadProfile
