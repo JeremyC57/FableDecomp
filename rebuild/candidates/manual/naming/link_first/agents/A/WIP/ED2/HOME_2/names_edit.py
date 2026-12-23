@@ -4,7 +4,7 @@ SC="// Inline-budget: scaffolding, not retail: makes this object emit the constr
 def D(*n): return ''.join('#define %s\n'%x for x in n)
 def ref(c,copy=False):
     if copy: return "\nnamespace {\n"+SC+"void* ReferenceCopyConstructor(const %s& other)\n{\n#pragma inline_depth(0)\n    void* copy = new %s(other);\n#pragma inline_depth()\n    return copy;\n}\n}\n"%(c,c)
-    return "\nnamespace {\n"+SC+"#pragma inline_depth(0)\nvoid* ReferenceConstructor() { return new %s(); }\n#pragma inline_depth()\n}\n"%c
+    return "\nnamespace {\n"+SC+"void* ReferenceConstructor()\n{\n#pragma inline_depth(0)\n    void* object = new %s();\n#pragma inline_depth()\n    return object;\n}\n}\n"%c
 ACT=('FABLE_RETAIL_BASE_OBJECT','FABLE_RETAIL_DEF_CLASS_BASE','FABLE_RETAIL_CCREATUREACTIONBASE','FABLE_RETAIL_KRAKEN_ROAR')
 COMB=('FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY','FABLE_RETAIL_STLP_MAP_COPY_OUTOFLINE','FABLE_RETAIL_C3DVECTOR','FABLE_RETAIL_C3DVECTOR_PACKED','FABLE_RETAIL_CINTELLIGENTPOINTER','FABLE_RETAIL_CINTELLIGENTPOINTER_COPY','FABLE_RETAIL_DEF_CLASS_BASE','FABLE_RETAIL_CCHARSTRING','FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG')
 B={
