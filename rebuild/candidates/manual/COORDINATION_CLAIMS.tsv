@@ -3452,3 +3452,6 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CPSCSplineBase.h	naming	claimed	plan K3_10: new header or add-only opt-in
 2026-12-23	B	rebuild/include/engine/CEnginePrimitiveParticleDecalGroup.h	naming	claimed	plan K3_10: new header or add-only opt-in
 2026-12-23	B	00923cb0,009b8990,009b94f0,009e7ec0,00a34950,00a6f1d0,00a72380,00a92740,00a98680,00a986b0,00a98710,00a98740,00aacd00,00ab4690,00ac44c0,00aea8e0,00af3080,00b059f0,00b15b50,00b179a0,00beeb80	naming	claimed	plans K3_SHARED, K3_HOT, K3_8, K3_6, K3_10, K3_5, K3_13 of the original lists
+2026-12-23	B	rebuild/include/fable_retail_banks.h	naming	claimed	plan O2_11A: add-only opt-in
+2026-12-23	B	rebuild/include/engine/CAFile.h	naming	claimed	plan O2_11B: add-only opt-in
+2026-12-23	B	rebuild/include/engine/NProfileTimer_CProfilingInfo.h	naming	claimed	plan O2_11B: new header
