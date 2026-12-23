@@ -1,0 +1,6 @@
+Step 6b, the owner's rule of 2026-12-23 on unused copies. One home becomes pick-any beside a copy in a landed row that differs from it. The kit does not edit this row, and the row does not include the one header that the kit edits (engine/CVertexGroupBlock.h).
+1. Home 00655a2e, list<long>::pop_front (22 bytes). Copy of 22 bytes in 00ac8170 (COptimisedPrimitive::PaintSegment). Same body, erase(begin()): the copy has erase expanded, the home calls erase 0x00429B02.
+Nothing in the object refers to the copy: its only relocation against the symbol is the .debug$F record of the copy's own section; no .text or .data relocation names it.
+The copy stands there at HEAD under exactly the name that the home now takes.
+Removing it was tried: with the member declared only, the row has 338 bytes against 295.
+The home comes first in link order (catalog entry 13452 against 52885), so the link keeps the home's body, which is retail's.

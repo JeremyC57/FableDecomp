@@ -1,0 +1,52 @@
+00419650 EQUAL LEAFEQ PASS (19 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+00427f31 EQUAL LEAFEQ PASS (617 bytes, 32 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0042819a EQUAL LEAFEQ PASS (762 bytes, 39 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00458a4f EQUAL LEAFEQ PASS (88 bytes, 8 relocations, map 5 lines) | NEQ at HEAD 0, new 0
+00463732 EQUAL LEAFEQ PASS (233 bytes, 12 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+0046c3b9 EQUAL LEAFEQ PASS (119 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+00471865 EQUAL LEAFEQ PASS (239 bytes, 6 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+00471a4f EQUAL LEAFEQ PASS (35 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+004d1e20 EQUAL LEAFEQ PASS (95 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+00545b10 EQUAL LEAFEQ PASS (730 bytes, 18 relocations, map 2 lines) | NEQ at HEAD 13, new 12
+00555440 EQUAL LEAFEQ PASS (674 bytes, 18 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+005556f0 EQUAL LEAFEQ PASS (734 bytes, 19 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0056d0c0 EQUAL LEAFEQ PASS (108 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+005dd670 EQUAL LEAFEQ PASS (5317 bytes, 302 relocations, map 2 lines) | NEQ at HEAD 1, new 0, reached copy with no address: ??_GCAnimComponentStrikeResponseAnim@@UAEPAXI@Z
+005e10b0 EQUAL LEAFEQ PASS (186 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 2, new 1
+005e2770 EQUAL LEAFEQ PASS (121 bytes, 3 relocations, map 4 lines) | NEQ at HEAD 2, new 1
+005e2e50 EQUAL LEAFEQ PASS (92 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 1, new 1
+005e3110 EQUAL LEAFEQ PASS (65 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+005e3170 EQUAL LEAFEQ PASS (123 bytes, 4 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+005e31f0 EQUAL LEAFEQ PASS (254 bytes, 6 relocations, map 4 lines) | NEQ at HEAD 0, new 0
+005e34b0 EQUAL LEAFEQ PASS (81 bytes, 3 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+005e3620 EQUAL LEAFEQ PASS (114 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+005e38c0 EQUAL LEAFEQ PASS (95 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 3, new 1
+005e3920 EQUAL LEAFEQ PASS (180 bytes, 5 relocations, map 4 lines) | NEQ at HEAD 0, new 0
+005e3cd0 EQUAL LEAFEQ PASS (83 bytes, 2 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+00655a2e EQUAL LEAFEQ PASS (22 bytes, 1 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+006594bb EQUAL LEAFEQ PASS (362 bytes, 21 relocations, map 2 lines) | NEQ at HEAD 2, new 1
+0066b1d0 EQUAL LEAFEQ PASS (164 bytes, 9 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00698840 EQUAL LEAFEQ PASS (105 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+006988b0 EQUAL LEAFEQ PASS (147 bytes, 3 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00698c30 EQUAL LEAFEQ PASS (218 bytes, 10 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00698e40 EQUAL LEAFEQ PASS (269 bytes, 11 relocations, map 6 lines) | NEQ at HEAD 1, new 0
+0069a010 EQUAL LEAFEQ PASS (389 bytes, 8 relocations, map 2 lines) | NEQ at HEAD 2, new 0
+0069a1a0 EQUAL LEAFEQ PASS (242 bytes, 4 relocations, map 3 lines) | NEQ at HEAD 2, new 0
+0069a850 EQUAL LEAFEQ PASS (85 bytes, 3 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+0069a8b0 EQUAL LEAFEQ PASS (100 bytes, 5 relocations, map 3 lines) | NEQ at HEAD 2, new 0
+0069a920 EQUAL LEAFEQ PASS (104 bytes, 5 relocations, map 3 lines) | NEQ at HEAD 1, new 0
+0069ac90 EQUAL LEAFEQ PASS (124 bytes, 2 relocations, map 3 lines) | NEQ at HEAD 2, new 0
+0069adc0 EQUAL LEAFEQ PASS (177 bytes, 8 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+0069ae80 EQUAL LEAFEQ PASS (1923 bytes, 70 relocations, map 2 lines) | NEQ at HEAD 2, new 0, reached copy with no address: ??_G?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEPAXI@Z ??_GCGameCameraManager@@UAEPAXI@Z
+0069b610 EQUAL LEAFEQ PASS (63 bytes, 6 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+0069ce80 EQUAL LEAFEQ PASS (108 bytes, 1 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+0069d2b0 EQUAL LEAFEQ PASS (50 bytes, 0 relocations, map 1 lines) | NEQ at HEAD 0, new 0
+006c9e40 EQUAL LEAFEQ PASS (156 bytes, 4 relocations, map 2 lines) | NEQ at HEAD 2, new 1
+006dba50 EQUAL LEAFEQ PASS (228 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+007b7140 EQUAL LEAFEQ PASS (343 bytes, 14 relocations, map 2 lines) | NEQ at HEAD 3, new 4, GAINED ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ, DEBT CHANGED ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+00ad90c0 EQUAL LEAFEQ PASS (83 bytes, 2 relocations, map 2 lines) | NEQ at HEAD 0, new 0
+00ad9b20 EQUAL LEAFEQ PASS (494 bytes, 12 relocations, map 3 lines) | NEQ at HEAD 0, new 0
+00adc190 EQUAL LEAFEQ PASS (141 bytes, 4 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+00adc250 EQUAL LEAFEQ PASS (183 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+00adc4e0 EQUAL LEAFEQ PASS (193 bytes, 5 relocations, map 2 lines) | NEQ at HEAD 1, new 0
+LEAFEQ 51 rows, 0 not equal

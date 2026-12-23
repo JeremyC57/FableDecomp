@@ -1,0 +1,11 @@
+address	module	name	manifest_name_now	manifest_module_now
+00471a4f	std::vector<std::pair<unsigned long, CAnimationEntry> >	_M_clear	StdList_Dtor_00471a4f	_global
+0056d0c0	CDefinitionManager	GetDef<CCameraModeDef>	GetDef_0056d0c0	CDefinitionManager
+005e31f0	std::vector<std::pair<unsigned long, CAnimationEntry> >	_M_insert_overflow	_M_insert_overflow	std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry>>>
+005e34b0	std	__final_insertion_sort<std::pair<unsigned long, CAnimationEntry>*>	FinalInsertionSort_SElement20_005e34b0	_global
+005e3620	CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >	Insert	Add	CKeyedCountedList
+005e3cd0	std	sort<std::pair<unsigned long, CAnimationEntry>*>	Sort_SElement20_005e3cd0	_global
+0069ce80	CDefinitionManager	GetDef<CCameraManagerDef>	GetDef_0069ce80	CDefinitionManager
+0069d2b0	std	__destroy_aux<CDefPointer<CCameraModeDef const>*>	Destroy_0069d2b0	_global
+00ad90c0	CVertexGroupBlock	Clear	Clear	CByteVectorTreePair00ad90c0
+00419650	CRegion	GetPRegionDef	GetPBaseDef	CThing

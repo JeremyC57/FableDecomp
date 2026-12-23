@@ -1,0 +1,4 @@
+new-self definers (N4_TOOLS3): 39 landed objects outside the kit define 6 of the 21 new selves (orphan cache census)
+strong-definition pre-check: 55 row objects, 281 self hits compiled, 0 clashes, 6 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 3 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 23 new selves (0 homes define no copy, 0 anonymous-namespace), 1330 candidate objects read (98 landed compiled, 0 not compilable), 86 define the self: 85 identical pick-any copies, 0 T3 pick-any debt, 1 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
