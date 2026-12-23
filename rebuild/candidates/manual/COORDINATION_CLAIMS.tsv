@@ -4287,3 +4287,4 @@ date	account	item	kind	status	note
 2026-12-23	C	rebuild/include/engine/CAtmosCopyInfo.h	naming	claimed	new shared header for C_STRINGS_3: class CAtmosCopyInfo (Ego_r.pdb, 12 bytes)
 2026-12-23	B	00722270,007222b0,00ae3c30,00728d10	naming	claimed	B_LEFTOVER_1: their used copies become equal to the homes (owner 2026-12-23)
 2026-12-23	B	00431102,0043314a	naming	claimed	released by A (ED2 took both out of E2_HOME_2): pick-any homes together with 0x00675E20 in B_LEFTOVER_2
+2026-12-23	C	00560bb0	naming	claimed	C_CAFILE_1: line 40 of its test only (linker stand-in); back to B (B_LHNET_2) after the landing

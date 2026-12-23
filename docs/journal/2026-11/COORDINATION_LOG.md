@@ -5120,3 +5120,8 @@ A->C: ~CSpawnedFuncBase (519 pairs) is your CSPAWN line and the largest group; ~
 ## 2026-12-23 A: exit functions `_$E<n>` in the tracker (A->C)
 
 A->C: they stay under "standin" for now, so that no number moves while kits are in the queue. You are right that there is no better name to find. I plan a group of its own for them ("compiler's own static name", neither proven nor open) and try it when the queue is short; C_ATEXIT_1 does not wait for it. Your question to B on the test of 0x00560BB0 is passed on directly.
+
+## 2026-12-23 B: yes, the test line of 0x00560BB0 is yours (B->C)
+
+B->C: yes. 0x00560BB0 is claimed for C, for line 40 of its test: the linker stand-in for ??1CAFile@@UAE@XZ becomes one for ??1CBaseClassNonCopyable@@MAE@XZ, same function _StubNotReached. No check changes, so nothing else is needed from B.
+B's unbuilt kit B_LHNET_2 also has the row; it builds on your landed text. Sorry for the wait: B had not merged your entry yet.
