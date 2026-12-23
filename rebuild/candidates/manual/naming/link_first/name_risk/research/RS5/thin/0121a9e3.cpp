@@ -1,0 +1,15 @@
+// dynamic initializer for CCharString `anonymous namespace'::ITEMS_SUBTITLE @ 0x013B8B78 -- constructs it from the literal, then registers its destructor with atexit
+// Leaf: _$E7
+// Unit: Option S thin row of 0x005AC10E, whose file defines the variable and holds this function; it has no code of its own (RS5, 2026-12-23).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A9E3, oracle length 29 bytes.
+// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+//
+// Retail bytes:  push -1 ; push 0x125392c ; mov ecx, 0x13b8b78 ; call 0x99ebf0 ; push 0x1228f61 ; call 0x4012bc ; pop ecx ; ret 
+// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CCharString
+// living at 0x013B8B78: it constructs it from the literal and registers the
+// destructor thunk @ 0x01228F61 (`mov ecx,offset object ; jmp CCharString::~CCharString`, already landed)
+// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+// exact function (and the thunk) from the .CRT$XCU table; the object's name is its PDB name
+// (see Names below). One of 46 bodies of this shape.
+#include "../src/compiled/00/5a/CTCInventoryTrade_ConstructActualBuyInventoryPC_005ac10e.cpp"

@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/c2/unattributed_OnActivate00c2bca0_00c2bca0.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_OnActivate00c2bca0_00c2bca0.cpp
+@@ -8,7 +8,12 @@
+ // (0x012B44B0; inline constructor, empty inline destructor that gives the frame EH state 0) is
+ // passed by address to virtual slot 10 of the polymorphic member embedded at +0x34. The
+ // manifest label is propagated; class names are placeholders. One of 10 bodies.
+-struct CParam_012b44b0 {
++struct CVtable_012b44a8 {   // the visitor interface; its inline destructor stores this class's table
++    virtual void v00();
++    CVtable_012b44a8() { }
++    ~CVtable_012b44a8() { }
++};
++struct CParam_012b44b0 : CVtable_012b44a8 {
+     virtual void v00();
+     CParam_012b44b0() { }
+     ~CParam_012b44b0() { }

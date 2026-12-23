@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/65/CVectorMapunsignedlong_LowerBound_0065e412.cpp: 1 declarations added to the local model of CVectorMap, which has a shared header
+NOTE	rebuild/src/compiled/00/9a/CDefinitionManager_RemoveUnusedMemory_009ae5f0.cpp: 1 declarations added to the local model of CDefClassBase, which has a shared header
+NOTE	rebuild/src/compiled/00/9a/CDefinitionManager_RemoveUnusedMemory_009ae5f0.cpp: 1 declarations added to the local model of CDefinitionManager, which has a shared header
+NOTE	rebuild/src/compiled/00/9b/CParentDefClassBase_InternalSaveBinary_009b0200.cpp: 1 declarations added to the local model of CDefClassBase, which has a shared header
+NOTE	rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b02e0.cpp: 1 declarations added to the local model of CDefinitionManager, which has a shared header
+NOTE	rebuild/src/compiled/00/9b/CArrayCInstantiatedDefInfo_DeallocateUnusedMemory_009b6eb0.cpp: new local class __true_type (no shared header)
+NOTE	rebuild/src/compiled/00/9b/CArrayCInstantiatedDefInfo_DeallocateUnusedMemory_009b6eb0.cpp: new local class input_iterator_tag (no shared header)

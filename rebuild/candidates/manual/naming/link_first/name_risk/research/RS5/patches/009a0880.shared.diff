@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/9a/CCharString_SetAsSubString_009a0880.cpp
++++ b/rebuild/src/compiled/00/9a/CCharString_SetAsSubString_009a0880.cpp
+@@ -1,4 +1,4 @@
+-// CCharString::SetAsSubString(const char* text, long length) -- release the current block and, for a
++// CCharString::SetAsSubString_009a0880(const char* text, long length) -- release the current block and, for a
+ // non-empty text, allocate a block holding the first `length` characters.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009A0880, length 45 bytes (0x0099EF40 and 0x009A0880 are
+ // byte-identical bodies: the same member compiled into two translation units).
+@@ -29,10 +29,10 @@
+     CCharStringData* PStringData;               // +0x00
+     protected: void UnassignString(); public:                      // 0x0099E9B0
+     protected: CCharStringData* AllocStringData(const char* text, long length); public: // 0x0099EA60
+-    void SetAsSubString(const char* text, long length);
++    void SetAsSubString_009a0880(const char* text, long length);
+ };
+ 
+-void CCharString::SetAsSubString(const char* text, long length)
++void CCharString::SetAsSubString_009a0880(const char* text, long length)
+ {
+     if (PStringData != 0)
+         UnassignString();

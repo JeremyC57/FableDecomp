@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/53/CTCCameraPointScripted_GetLookDirection_00535320.cpp
++++ b/rebuild/src/compiled/00/53/CTCCameraPointScripted_GetLookDirection_00535320.cpp
+@@ -1,5 +1,5 @@
+ // CTCCameraPointScripted::GetLookDirection(...) -- catalog label; the body is the SGI `find(first, last, value)` front end over tree iterators: forward to the out-of-line `__find` with an input-iterator tag
+-// Leaf: FindInTreeRange
++// Leaf: ?find_00535320@@YI?AUSTreeIterator@@U1@0ABJ@Z
+ //
+ // Retail 0x00535320, 31 bytes (`ret 8`). Callee: the tree-iterator `__find` @ 0x00534F20 (manifest
+ // "std::__find_in_tree_by_key"; a second instance of the 0x0052DEC0 body for another tree type):
+@@ -35,7 +35,7 @@
+ STreeIterator __fastcall FindInTreeRangeTagged_00534f20(STreeIterator first, STreeIterator last, const long& value,
+                                                const SInputIteratorTag& tag);   // 0x00534F20
+ 
+-STreeIterator __fastcall FindInTreeRange(STreeIterator first, STreeIterator last, const long& value)
++STreeIterator __fastcall find_00535320(STreeIterator first, STreeIterator last, const long& value)
+ {
+     return FindInTreeRangeTagged_00534f20(first, last, value, SInputIteratorTag());
+ }
+\ No newline at end of file

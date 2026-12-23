@@ -42,6 +42,8 @@
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_PASSIVEINPUTS
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_RESETASSIGNEDINPUTS
 #define FABLE_RETAIL_STLP_VECTOR_C   // required: the vector<CActionInputControl>::operator= call 0x00411B90 (569v557 without it; VECTOR_ASSIGN matches too)
+#define FABLE_RETAIL_STLP_COPY_NOINLINE       // the copy of 0x00411B90 as in its own unit
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #include "fable_string.h"
 #include "fable_game.h"
 #include "engine/CUserProfileManager.h"

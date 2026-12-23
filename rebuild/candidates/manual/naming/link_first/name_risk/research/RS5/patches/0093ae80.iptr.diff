@@ -1,0 +1,46 @@
+--- a/rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_IsRunnable_0093ae80.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_IsRunnable_0093ae80.cpp
+@@ -85,16 +85,19 @@
+ };
+ class CThingObject;
+ 
+-struct CIntelligentPointerThingObject : CBaseIntelligentPointer {   // CIntelligentPointer<CThingObject>, vtable 0x0125A858
+-    virtual void v00();
+-    CIntelligentPointerThingObject(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThingObject& operator=(const CIntelligentPointerThingObject& other)
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (0065d7ba)
++template<> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingObject>, vtable 0x0125A858
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingObject>& operator=(const CIntelligentPointer<CThingObject>& other)
+     {
+         CThing* item = ((CThing*)other.GetPItem());       // fetched before the member address is formed (GOTCHAS chunk 148)
+         SetPItem((CBaseObject*)item);
+         return *this;
+     }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ class CMainGameComponent {
+ protected:
+@@ -105,7 +108,7 @@
+ class CWorld { public: static long __fastcall GetFrame(); };            // 0x0049D870
+ 
+ struct CAIStateGroup_BanditSitRoundCampfire : CAIStateGroupBase {
+-    CIntelligentPointerThingObject PCampfire;   // +0x14
++    CIntelligentPointer<CThingObject> PCampfire;   // +0x14
+     long SeatPosIndex;                          // +0x1c
+     bool GotSeatPos;                            // +0x20
+     bool Sitting;                               // +0x21
+@@ -131,8 +134,8 @@
+     GotSeatPos = false;
+     Sitting = false;
+     SeatPosIndex = -1;
+-    PCampfire = CIntelligentPointerThingObject(0);
+-    PCampfire = CIntelligentPointerThingObject((CThing*)GetPNearCampfire());
++    PCampfire = CIntelligentPointer<CThingObject>(0);
++    PCampfire = CIntelligentPointer<CThingObject>((CThing*)GetPNearCampfire());
+     bool alive = IS_THING_ALIVE(PCampfire);
+     if (!alive) {
+         long framesPerSecond = CMainGameComponent::GetConstantFPS();

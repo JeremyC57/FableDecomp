@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/96/CAIStateGroupBanditKingLunge_IsRunnable_009614a0.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupBanditKingLunge_IsRunnable_009614a0.cpp
+@@ -31,10 +31,10 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer    // CIntelligentPointer<CThingCreatureBase>, vtable 0x01231C4C
++template<> class CIntelligentPointer<CThingPlayerCreature> : public CBaseIntelligentPointer    // CIntelligentPointer<CThingCreatureBase>, vtable 0x01231C4C
+ {
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) { SetPItem((CBaseObject*)item); }
++ public:
++    CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+ };
+ 
+ class CAIBrain
+@@ -71,7 +71,7 @@
+     if (CanLungeAtPlayer(hero)
+         && GetDistanceSquaredXY(hero->GetPos(), PBrain->Creature->GetPos()) < 16.0f)
+     {
+-        PTargetThing.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointerThing(hero).GetPItem())));
++        PTargetThing.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointer<CThingPlayerCreature>(hero).GetPItem())));
+         return true;
+     }
+     return false;

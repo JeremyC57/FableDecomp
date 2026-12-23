@@ -1,0 +1,148 @@
+addr       parity           behav  name
+004085f0   WARN SHARED_HEADER_AVAILABLE CControlsDef (engine/CControlsDef.h)
+004085f0   RELOCATION_MATCH PASS   ResetAssignedInputs
+0048d5c0   RELOCATION_MATCH PASS   for_each
+004940ac   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+004940ac   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+004940ac   RELOCATION_MATCH PASS   erase
+004d1eb0   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+004d1eb0   RELOCATION_MATCH PASS   Insert
+00518b80   RELOCATION_MATCH PASS   _Destroy
+00613e30   RELOCATION_MATCH PASS   __uninitialized_fill_n
+00618990   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00618990   RELOCATION_MATCH PASS   _M_fill_insert
+0066eab7   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+0066eab7   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0066eab7   RELOCATION_MATCH PASS   CManager
+00675980   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+00675980   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00675980   WARN RELOC_NAME: ??$__uninitialized_copy@PBV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PBV1@0PAV1@ABU__false_type@0@@Z -> 00675820 labelled '_global::UninitCopy_CElement12_00675230_00675820'
+00675980   RELOCATION_MATCH PASS   operator=
+006984a0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006984a0   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+006984a0   RELOCATION_MATCH PASS   RemoveCameraPoint
+006a2370   RELOCATION_MATCH PASS   OnSetInLimbo
+006be770   RELOCATION_MATCH PASS   __uninitialized_fill_n
+006c2d40   WARN RELOC_NAME: ??$__copy@PBVCLevelFiles@CObject@CLevelLoader@@PAV123@H@std@@YIPAVCLevelFiles@CObject@CLevelLoader@@PBV123@0PAV123@ABUrandom_access_iterator_tag@0@PAH@Z -> 006c2b10 labelled 'std::__copy<const CLevelLoader::CObject::CLevelFiles *, CLevelLoader::CObject::CLevelFiles *, int>'
+006c2d40   RELOCATION_MATCH PASS   operator=
+009b0200   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+009b0200   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+009b0200   WARN SHARED_HEADER_AVAILABLE CParentDefClassBase (engine/CParentDefClassBase.h)
+009b0200   RELOCATION_MATCH PASS   InternalSaveBinary
+009b8070   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009b8070   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009b8070   RELOCATION_MATCH PASS   __destroy_aux
+
+WINS: 15
+  004085f0 RELOCATION_MATCH CUserProfileManager::?ResetAssignedInputs@CUserProfileManager@@QAEXXZ
+  0048d5c0 RELOCATION_MATCH std::??$for_each@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@VCFillListIfPlayerStart@@@std@@YI?AVCFillListIfPlayerStart@@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@0@0V1@@Z
+  004940ac RELOCATION_MATCH std::vector::?erase@?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@QAEPAVCEmbeddedHighlight@CSubtitleRenderer@@PAV34@0@Z
+  004d1eb0 RELOCATION_MATCH CVectorMap<float,CSubtitledMessage::CCameraTag>::?Insert@?$CVectorMap@MVCCameraTag@CSubtitledMessage@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@@QAEXABMABVCCameraTag@CSubtitledMessage@@@Z
+  00518b80 RELOCATION_MATCH std::??$_Destroy@PAVCLevelFiles@CObject@CLevelLoader@@@std@@YIXPAVCLevelFiles@CObject@CLevelLoader@@0@Z
+  00613e30 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCUIMiniMapMarker@CTCInventoryMap@@IV12@@std@@YIPAVCUIMiniMapMarker@CTCInventoryMap@@PAV12@IABV12@ABU__false_type@0@@Z
+  00618990 RELOCATION_MATCH std::vector::?_M_fill_insert@?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@QAEXPAVCUIRegionInfo@CTCInventoryMap@@IABV34@@Z
+  0066eab7 RELOCATION_MATCH NHeroInformationScreens::CManager::??0CManager@NHeroInformationScreens@@QAE@AAVCWorld@@@Z
+  00675980 RELOCATION_MATCH std::vector::??4?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEAAV01@ABV01@@Z
+  006984a0 RELOCATION_MATCH CGameCameraManager::?RemoveCameraPoint@CGameCameraManager@@QAEXAAVCThing@@@Z
+  006a2370 RELOCATION_MATCH CTCCarrying::?OnSetInLimbo@CTCCarrying@@UAEX_N@Z
+  006be770 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@IU12@@std@@YIPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  006c2d40 RELOCATION_MATCH std::vector<CLevelLoader::CObject::CLevelFiles,std::allocator<CLevelLoader::CObject::CLevelFiles> >::??4?$vector@VCLevelFiles@CObject@CLevelLoader@@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QAEAAV01@ABV01@@Z
+  009b0200 RELOCATION_MATCH CParentDefClassBase::?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z
+  009b8070 RELOCATION_MATCH std::??$__destroy_aux@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0ABU__false_type@0@@Z
+addr       parity           behav  name
+00408820   WARN SHARED_HEADER_AVAILABLE CControlsDef (engine/CControlsDef.h)
+00408820   RELOCATION_MATCH PASS   ResetAssignedInputsWASD
+00493e2c   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+00493e2c   RELOCATION_MATCH PASS   erase
+004adcb0   RELOCATION_MATCH PASS   for_each
+004e1c5c   RELOCATION_MATCH PASS   __destroy_aux
+0059aeaf   RELOCATION_MATCH PASS   erase
+006182f0   RELOCATION_MATCH PASS   _M_insert_overflow
+0065e412   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+0065e412   MATCH            PASS   LowerBound
+0066ecbe   WARN RELOC_NAME: ??0?$_Vector_base@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAE@IABV?$allocator@PBVCBase@NHeroInformationScreens@@@1@@Z -> 0066ec8a labelled 'Vector_AllocateUints'
+0066ecbe   RELOCATION_MATCH PASS   vector
+00680a40   WARN SHARED_HEADER_AVAILABLE CSimVoice (engine/CSimVoice.h)
+00680a40   RELOCATION_MATCH PASS   Add
+006991f0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006991f0   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+006991f0   RELOCATION_MATCH PASS   AddCameraPoint
+006a23e0   RELOCATION_MATCH PASS   ResetAllCarriedThingsAsBypassFilter
+006bf1a0   RELOCATION_MATCH PASS   _M_insert_overflow
+00818ca0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00818ca0   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAU?$pair@VCHitLocation@NHitLocations@@J@std@@IU12@@std@@YIPAU?$pair@VCHitLocation@NHitLocations@@J@0@PAU10@IABU10@ABU__false_type@0@@Z -> 008181e0 labelled '_global::UninitFillN_TwoPointerRecord_008181e0'
+00818ca0   RELOCATION_MATCH PASS   _M_insert_overflow
+009b02e0   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+009b02e0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009b02e0   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+009b02e0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009b02e0   RELOCATION_MATCH PASS   ~CDefinitionManager
+009b8dd0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009b8dd0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009b8dd0   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 15
+  00408820 RELOCATION_MATCH CUserProfileManager::?ResetAssignedInputsWASD@CUserProfileManager@@QAEXXZ
+  00493e2c RELOCATION_MATCH std::vector::?erase@?$vector@VCEmbeddedGraphic@CSubtitleRenderer@@V?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@@std@@QAEPAVCEmbeddedGraphic@CSubtitleRenderer@@PAV34@0@Z
+  004adcb0 RELOCATION_MATCH std::??$for_each@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@VCFillListIfPlayerStart@?A0x72298f75@@@std@@YI?AVCFillListIfPlayerStart@?A0x72298f75@@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@0@0V12@@Z
+  004e1c5c RELOCATION_MATCH std::??$__destroy_aux@PAU?$pair@VCHitLocation@NHitLocations@@J@std@@@std@@YIXPAU?$pair@VCHitLocation@NHitLocations@@J@0@0ABU__false_type@0@@Z
+  0059aeaf RELOCATION_MATCH std::vector::?erase@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAEPAVCDateAndTime@@PAV3@@Z
+  006182f0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@IAEXPAVCUIMiniMapMarker@CTCInventoryMap@@ABV34@ABU__false_type@2@I_N@Z
+  0065e412 MATCH CVectorMap<unsigned long,CSoundPair>::?LowerBound@?$CVectorMap@KVCSoundPair@@V?$CKeyPairCompareLess@KVCSoundPair@@@@@@QBEPBU?$pair@KVCSoundPair@@@std@@ABK@Z
+  0066ecbe RELOCATION_MATCH std::vector<const NHeroInformationScreens::CBase*>::??0?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAE@IABQBVCBase@NHeroInformationScreens@@ABV?$allocator@PBVCBase@NHeroInformationScreens@@@1@@Z
+  00680a40 RELOCATION_MATCH CSimVoice::?Add@CSimVoice@@QAEXW4EReactionSpeechType@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+  006991f0 RELOCATION_MATCH CGameCameraManager::?AddCameraPoint@CGameCameraManager@@QAEXAAVCThing@@@Z
+  006a23e0 RELOCATION_MATCH CTCCarrying::?ResetAllCarriedThingsAsBypassFilter@CTCCarrying@@QAEXXZ
+  006bf1a0 RELOCATION_MATCH std::vector<std::pair<long,CMusicManager::CRegisteredMusicEntry>>::?_M_insert_overflow@?$vector@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@2@@std@@IAEXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@2@ABU32@ABU__false_type@2@I_N@Z
+  00818ca0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@U?$pair@VCHitLocation@NHitLocations@@J@std@@V?$allocator@U?$pair@VCHitLocation@NHitLocations@@J@std@@@2@@std@@IAEXPAU?$pair@VCHitLocation@NHitLocations@@J@2@ABU32@ABU__false_type@2@I_N@Z
+  009b02e0 RELOCATION_MATCH CDefinitionManager::??1CDefinitionManager@@QAE@XZ
+  009b8dd0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@V?$allocator@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@2@@std@@IAEXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@2@ABU32@ABU__false_type@2@I_N@Z
+addr       parity           behav  name
+0040e350   MATCH            PASS   __copy<CDateAndTime *, CDateAndTime *, int>
+00493ff8   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00493ff8   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+00493ff8   RELOCATION_MATCH PASS   _M_insert_overflow
+004ce1b0   WARN SHARED_HEADER_AVAILABLE CCRCSymbolMap (engine/CCRCSymbolMap.h)
+004ce1b0   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+004ce1b0   RELOCATION_MATCH PASS   AddMasterShotCameraTagFromText
+0050f980   RELOCATION_MATCH PASS   ~CLevelFiles
+00613dd0   RELOCATION_MATCH PASS   __uninitialized_copy
+00618860   RELOCATION_MATCH PASS   _M_fill_insert
+0065fba4   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0065fba4   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0065fba4   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+0065fba4   WARN SHARED_HEADER_AVAILABLE CSoundMap (engine/CSoundMap.h)
+0065fba4   RELOCATION_MATCH PASS   GetPSoundPair
+006758b0   WARN RELOC_NAME: ??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z -> 00675230 labelled 'std::vector::vector'
+006758b0   RELOCATION_MATCH PASS   _M_allocate_and_copy
+006811c0   RELOCATION_MATCH PASS   Insert
+006a2220   RELOCATION_MATCH PASS   GetAllCarriedThings
+006a2f00   RELOCATION_MATCH PASS   CThingGraphicArgPasser
+006c2b10   RELOCATION_MATCH PASS   CLevelFiles *, int>
+009ae5f0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009ae5f0   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009ae5f0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+009ae5f0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009ae5f0   RELOCATION_MATCH PASS   RemoveUnusedMemory
+009b6eb0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009b6eb0   WARN RELOC_NAME: ??$_M_range_insert@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@00ABUforward_iterator_tag@1@@Z -> 009b4430 labelled 'std::vector<CDefinitionManager::CInstantiatedDefInfo *>::_M_range_insert<CDefinitionManager::CInstantiatedDefInfo **>'
+009b6eb0   RELOCATION_MATCH PASS   DeallocateUnusedMemory
+00675820   WARN RELOC_NAME: ??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z -> 00675230 labelled 'std::vector::vector'
+00675820   RELOCATION_MATCH PASS   UninitCopy_CElement12_00675230_00675820
+
+WINS: 15
+  0040e350 MATCH std::??$__copy@PAVCDateAndTime@@PAV1@H@std@@YIPAVCDateAndTime@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00493ff8 RELOCATION_MATCH std::vector<CSubtitleRenderer::CEmbeddedGraphic>::?_M_insert_overflow@?$vector@VCEmbeddedGraphic@CSubtitleRenderer@@V?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@@std@@IAEXPAVCEmbeddedGraphic@CSubtitleRenderer@@ABV34@ABU__false_type@2@I_N@Z
+  004ce1b0 RELOCATION_MATCH CSubtitledMessage::?AddMasterShotCameraTagFromText@CSubtitledMessage@@AAE_NMABVCCharString@@@Z
+  0050f980 RELOCATION_MATCH CLevelLoader::CObject::CLevelFiles::??1CLevelFiles@CObject@CLevelLoader@@QAE@XZ
+  00613dd0 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCUIMiniMapMarker@CTCInventoryMap@@PAV12@@std@@YIPAVCUIMiniMapMarker@CTCInventoryMap@@PAV12@00ABU__false_type@0@@Z
+  00618860 RELOCATION_MATCH std::vector::?_M_fill_insert@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXPAVCUIMiniMapMarker@CTCInventoryMap@@IABV34@@Z
+  0065fba4 RELOCATION_MATCH CSoundMap::?GetPSoundPair@CSoundMap@@QBEPBVCSoundPair@@ABVCCharString@@@Z
+  006758b0 RELOCATION_MATCH std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh>>::??$_M_allocate_and_copy@PBV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@IAEPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@IPBV2@0@Z
+  006811c0 RELOCATION_MATCH CVectorMap::?Insert@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QAEXABW4EReactionSpeechType@@ABJ@Z
+  006a2220 RELOCATION_MATCH CTCCarrying::?GetAllCarriedThings@CTCCarrying@@QBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  006a2f00 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser::??0CThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAE@PAVCThing@@_N@Z
+  006c2b10 RELOCATION_MATCH std::??$__copy@PBVCLevelFiles@CObject@CLevelLoader@@PAV123@H@std@@YIPAVCLevelFiles@CObject@CLevelLoader@@PBV123@0PAV123@ABUrandom_access_iterator_tag@0@PAH@Z
+  009ae5f0 RELOCATION_MATCH CDefinitionManager::?RemoveUnusedMemory@CDefinitionManager@@IAEXXZ
+  009b6eb0 RELOCATION_MATCH CArray<CInstantiatedDefInfo*>::?DeallocateUnusedMemory@?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEXXZ
+  00675820 RELOCATION_MATCH _global::??$__uninitialized_copy@PBV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@@std@@YIPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PBV1@0PAV1@ABU__false_type@0@@Z

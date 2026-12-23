@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesUnholyPowerDef_CSpecialAbilitiesUnholyPowerDef_004581f8.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesUnholyPowerDef_CSpecialAbilitiesUnholyPowerDef_004581f8.cpp
+@@ -38,6 +38,7 @@
+     float                     SmallRingRadius;               // +0xf4
+     float                     LargeRingRadius;               // +0xf8
+     CSpecialAbilitiesUnholyPowerDef();
++    public: virtual ~CSpecialAbilitiesUnholyPowerDef();   // its own function in retail
+ };
+ 
+ CSpecialAbilitiesUnholyPowerDef::CSpecialAbilitiesUnholyPowerDef()

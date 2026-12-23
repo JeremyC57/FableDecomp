@@ -1,0 +1,14 @@
+# leaf ?Add@CSimVoice@@QAEXJAAU?$vector@J@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@J@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JJ@@@@QAEPAU?$pair@JJ@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@JJ@@@@QAEPAU?$pair@JJ@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@J@@QAEPAJXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@JJ@@QAE@ABJ0@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$pair@JJ@@QAE@ABU0@@Z
+NEQ	NEQ	00680e60	a	pickany	35	259	y	y	?_M_insert_overflow@?$vector@U?$pair@JJ@@@@QAEXPAU?$pair@JJ@@ABU2@ABU__true_type@@K_N@Z
+NEQ	NEQ	005fa496	b	pickany	32	25	n	n	?Sort@?$CVectorMap@JJV?$CKeyPairCompareLess@JJ@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@J@@QAEAAJK@Z
+NEQ	NEQ	005947b6	b	pickany	58	57	n	n	?push_back@?$vector@U?$pair@JJ@@@@QAEXABU?$pair@JJ@@@Z
+NOADDR	NOADDR	-	-	pickany	96	-	n	n	?Add@?$CVectorMap@JJV?$CKeyPairCompareLess@JJ@@@@QAEXABJ0@Z

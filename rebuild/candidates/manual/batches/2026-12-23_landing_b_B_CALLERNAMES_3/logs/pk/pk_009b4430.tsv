@@ -1,0 +1,15 @@
+# leaf ??$_M_range_insert@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@00ABUforward_iterator_tag@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?__copy_trivial_backward@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@QAEPAPAVCInstantiatedDefInfo@CDefinitionManager@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@I@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$distance@PAPAVCInstantiatedDefInfo@CDefinitionManager@@I@std@@YAXABQAPAVCInstantiatedDefInfo@CDefinitionManager@@0AAI@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__uninitialized_copy@PAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@@std@@YAPAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$__copy_backward_ptrs@PAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@@std@@YAPAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$advance@PAPAVCInstantiatedDefInfo@CDefinitionManager@@I@std@@YAXAAPAPAVCInstantiatedDefInfo@CDefinitionManager@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@std@@YAXPAPAVCInstantiatedDefInfo@CDefinitionManager@@0@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__copy_ptrs@PAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@@std@@YAPAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$copy@PAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@@std@@YAPAPAVCInstantiatedDefInfo@CDefinitionManager@@PAPAV12@00@Z

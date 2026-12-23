@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDeath_Initialise_008c4cb0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDeath_Initialise_008c4cb0.cpp
+@@ -64,11 +64,11 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentThingPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentThingPointer() : CBaseIntelligentPointer() { }
+-    FABLE_FORCEINLINE CIntelligentThingPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentThingPointer& operator=(const CIntelligentThingPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
++    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThing>& operator=(const CIntelligentPointer<CThing>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ class CCombatActionBase { public:                      // retail sizeof 0x114
+     virtual void v00();
+@@ -79,7 +79,7 @@
+     void SetCombatAnimation(const CCharString& name);   // 0x008574D0
+ };
+ class CCreatureAction_WaspQueenDeath : public CCombatActionBase { public:
+-    CIntelligentThingPointer PDeathEffect;      // +0x114
++    CIntelligentPointer<CThing> PDeathEffect;      // +0x114
+     virtual void Initialise();
+ };
+ 
+@@ -100,7 +100,7 @@
+         if (found) {
+             CThing* effect = CTCDParticleEmitter::Create(effectType, *(&((CThing*)PCreature.GetPItem())->GetPos()), false);
+             if (effect && !(effect->m_flags91 & 1)) {
+-                PDeathEffect = CIntelligentThingPointer(effect);
++                PDeathEffect = CIntelligentPointer<CThing>(effect);
+                 CTCDParticleEmitter* emitter;
+                 if (effect->GetTCParticleEmitter(&emitter)) {
+                     CCharString helper("TARGET_CURSOR_POINT");

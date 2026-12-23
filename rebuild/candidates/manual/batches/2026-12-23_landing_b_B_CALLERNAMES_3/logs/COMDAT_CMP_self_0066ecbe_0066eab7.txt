@@ -1,0 +1,8 @@
+selection	2	2	same
+size	40	40	same
+value	0	0	same
+bytes	2e35681e29b6d92c0727d41350f632588fdbbcf1	2e35681e29b6d92c0727d41350f632588fdbbcf1	same
+relocs	2	2	same
+  reloc	+c	type 20	??0?$_Vector_base@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAE@IABV?$allocator@PBVCBase@NHeroInformationScreens@@@1@@Z
+  reloc	+1b	type 20	??$fill_n@PAPBVCBase@NHeroInformationScreens@@IPBV12@@std@@YIPAPBVCBase@NHeroInformationScreens@@PAPBV12@IABQBV12@@Z
+IDENTICAL

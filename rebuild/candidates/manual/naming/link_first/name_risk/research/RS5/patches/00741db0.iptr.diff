@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeIntangible_CModeIntangible_00741db0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeIntangible_CModeIntangible_00741db0.cpp
+@@ -52,16 +52,17 @@
+ };
+ 
+ struct CBaseIntelligentPointer {           // 8 bytes: vptr + the pointed-to item
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     CBaseObject* PItem;                    // +4
+     CBaseIntelligentPointer();             // 0x00A01B10
+     void SetPItem(void* item);             // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing() { }
+-    CIntelligentPointerThing(CThing* item) { SetPItem(item); }
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:      // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer() { }
++    CIntelligentPointer(CThing* item) { SetPItem(item); }
+ };
+ 
+ struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+@@ -141,7 +142,7 @@
+ // base here; this local model keeps its layout (CModeBase 0x1c, Filter +0x1c, PTarget +0x28; 0x30 bytes).
+ struct CModeDragonBase : CModeBase {       // vtable 0x012684E0
+     CAnimFilterOfGroup       Filter;       // +0x1c
+-    CIntelligentPointerThing PTarget;      // +0x28
++    CIntelligentPointer<CThing> PTarget;      // +0x28
+     virtual void v00();
+     CModeDragonBase(CThing* thing, const CCharString& group)
+         : CModeBase(thing)

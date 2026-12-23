@@ -1,49 +1,27 @@
-// NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser::CThingGraphicArgPasser(CThing* thing, bool bypassSet) -- remember the thing in an intelligent pointer and the bypass flag
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A2F00, length 39 bytes.
-// Leaf: ??0CThingGraphicArgPasser
-// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, SetPItem @ 0x00A01B90. Vtable
-// 0x01238C6C = CIntelligentPointer<CThing> (landed sources).
-// Label correction: the manifest's "CIntelligentPointer<const CThing>::CIntelligentPointer" is propagated. The
-// object is a CIntelligentPointer<CThing> at +0 followed by a bool at +8, built from a pointer and a bool passed
-// by value (`ret 8`). Ego_r.pdb has exactly two 9-byte { CIntelligentPointer<CThing> thing; bool ... } structs,
-// and FableWin.pdb names the constructor of one of them with this signature:
-// ??0CThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAE@PAVCThing@@_N@Z (thing, bypassSet).
-// Shape: base constructor, the pointer's own vtable store scheduled between the argument push and SetPItem
-// (the `CIntelligentPointer(T*)` constructor), then the flag byte.
-class CThing;
-class CBaseObject;
+// CScreenEffectPriorityStack::CThingGraphicArgPasser::CThingGraphicArgPasser(CThing* thing, bool bypassSet) -- remember the thing in an intelligent pointer and the bypass flag
+// Leaf: ??0CThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAE@PAVCThing@@_N@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A2F00, 39 bytes. Callees: CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10, SetPItem 0x00A01B90; vtable 0x01238C6C = CIntelligentPointer<CThing>.
+// Pick-any: the body is the inline constructor of engine/NScreenEffect_CScreenEffectPriorityStack.h; other units (0x0079D360, 0x008A9880) emit it too.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_ARGPASSER
+#define FABLE_RETAIL_STLP_VECTOR
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThing.h"
+#include "engine/NScreenEffect_CScreenEffectPriorityStack.h"
 
-#pragma pack(push, 1)
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C for CThing
-    CIntelligentPointer() { }
-    CIntelligentPointer(T* item) { SetPItem((CThing*)item); }
-
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-
-namespace NScreenEffect {
-class CScreenEffectPriorityStack { public:
-    struct CThingGraphicArgPasser {
-        CIntelligentPointer<CThing> thing;      // +0x00
-        bool                        bypassSet;  // +0x08
-        CThingGraphicArgPasser(CThing* thing_, bool bypassSet_);
-    };
-};
-
-CScreenEffectPriorityStack::CThingGraphicArgPasser::CThingGraphicArgPasser(CThing* thing_, bool bypassSet_)
-    : thing(thing_), bypassSet(bypassSet_)
+// Fidelity: scaffolding, not retail: the smallest out-of-line use of the inline constructor, with inline expansion switched off for this one
+// helper, so that this object emits it as a pick-any COMDAT (the form of the landed 0x0041C780). Nothing calls it.
+namespace {
+#pragma inline_depth(0)
+void ReferenceThingGraphicArgPasserCtor(CThing* thing)
 {
+    NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser passer(thing, true);
 }
+#pragma inline_depth()
 }
-#pragma pack(pop)

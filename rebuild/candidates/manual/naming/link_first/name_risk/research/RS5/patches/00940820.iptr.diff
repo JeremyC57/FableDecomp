@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskHorn_IsRunnable_00940820.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskHorn_IsRunnable_00940820.cpp
+@@ -16,11 +16,15 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x0128B0A8
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++class CVillageTaskHorn;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (008feacd)
++template<> class CIntelligentPointer<CVillageTaskHorn> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x0128B0A8
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CVillageTaskHorn>& operator=(const CIntelligentPointer<CVillageTaskHorn>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ class CTCVillage { public:
+     CThing* GetHornForCreature(CThing* creature);   // 0x006590D4
+@@ -48,7 +52,7 @@
+ 
+ struct CAIStateGroup_VillageTaskHorn : CAIStateGroupBase {
+     CTCVillager* PVillager;                     // +0x14 the creature's villager component
+-    CIntelligentPointerThing PTaskThing;        // +0x18 CIntelligentPointer<CThing>
++    CIntelligentPointer<CVillageTaskHorn> PTaskThing;        // +0x18 CIntelligentPointer<CThing>
+     virtual bool IsRunnable();
+ };
+ 

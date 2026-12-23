@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/44/Destvalstd_allocatorCMacroCMacro_004404b0.cpp
++++ b/rebuild/src/compiled/00/44/Destvalstd_allocatorCMacroCMacro_004404b0.cpp
+@@ -1,5 +1,5 @@
+ // _Dest_val<std::allocator<CMacro>,CMacro> @ 0x004404b0 (leading function only).
+-// Leaf: ?Dest_val@@YIXPAUHost@@@Z
++// Leaf: ?DestroyElementMembers_004404b0@@YIXPAUHost@@@Z
+ //
+ // Genuine C++ reconstruction (real statements only, no inline assembly).
+ //
+@@ -42,7 +42,7 @@
+ };
+ 
+ // _Dest_val destroys the four sub-objects in reverse: +0xc, +0x8, +0x4, +0x0.
+-void __fastcall Dest_val(Host* self)
++void __fastcall DestroyElementMembers_004404b0(Host* self)
+ {
+     CMacro_dtor(&self->m_c);
+     CMacro_dtor(&self->m_8);

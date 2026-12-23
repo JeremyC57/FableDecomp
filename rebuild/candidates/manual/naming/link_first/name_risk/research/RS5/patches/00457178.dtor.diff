@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesMultiStrikeDef_CSpecialAbilitiesMultiStrikeDef_00457178.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesMultiStrikeDef_CSpecialAbilitiesMultiStrikeDef_00457178.cpp
+@@ -38,6 +38,7 @@
+     CRetailVector<float>       PerHitDamagerMultiplier; // +0x84
+     CRetailVector<CCharString> AttachmentPoint;         // +0x90
+     CSpecialAbilitiesMultiStrikeDef();
++    public: virtual ~CSpecialAbilitiesMultiStrikeDef();   // its own function in retail
+ };
+ 
+ CSpecialAbilitiesMultiStrikeDef::CSpecialAbilitiesMultiStrikeDef()

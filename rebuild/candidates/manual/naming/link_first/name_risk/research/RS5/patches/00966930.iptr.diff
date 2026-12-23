@@ -1,0 +1,53 @@
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_InitStateGroup_00966930.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_InitStateGroup_00966930.cpp
+@@ -39,11 +39,15 @@
+ // The (T*) constructor of CIntelligentPointer<CThingBuilding> (ctor 0x0050F380, expanded in place here) on the incomplete CThingBuilding:
+ // the header's body static_casts to CBaseObject, so the row supplies the same body (base ctor, vptr 0x01244344, SetPItem).
+ template<> FABLE_FORCEINLINE CIntelligentPointer<CThingBuilding>::CIntelligentPointer(CThingBuilding* pointer) { SetPItem((CBaseObject*)pointer); }
+-struct CIntelligentPointerObject : CBaseIntelligentPointer {   // CIntelligentPointer<CThingObject>, vtable 0x0125A858
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerObject(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    FABLE_FORCEINLINE CIntelligentPointerObject& operator=(const CIntelligentPointerObject& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++class CThingObject;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (0065d7ba)
++template<> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingObject>, vtable 0x0125A858
++    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    FABLE_FORCEINLINE CIntelligentPointer<CThingObject>& operator=(const CIntelligentPointer<CThingObject>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+     CThingCreatureSpeed* PCreature;             // +0x18
+@@ -51,10 +55,10 @@
+ 
+ struct CAIStateGroupTavernServerMethods : CAIStateGroup_TavernServer {
+     CAIBrain* Brain() const { return *(CAIBrain* const*)_pad_0x04; }
+-    CIntelligentPointerObject& Jug() { return *(CIntelligentPointerObject*)PJug; }
+-    CIntelligentPointerObject& Bar() { return *(CIntelligentPointerObject*)PBar; }
+-    CIntelligentPointerObject& Table() { return *(CIntelligentPointerObject*)PTable; }
+-    CIntelligentPointerObject& Tankard() { return *(CIntelligentPointerObject*)PTankard; }
++    CIntelligentPointer<CThingObject>& Jug() { return *(CIntelligentPointer<CThingObject>*)PJug; }
++    CIntelligentPointer<CThingObject>& Bar() { return *(CIntelligentPointer<CThingObject>*)PBar; }
++    CIntelligentPointer<CThingObject>& Table() { return *(CIntelligentPointer<CThingObject>*)PTable; }
++    CIntelligentPointer<CThingObject>& Tankard() { return *(CIntelligentPointer<CThingObject>*)PTankard; }
+     CIntelligentPointer<CThingBuilding>& Pub() { return *(CIntelligentPointer<CThingBuilding>*)PPub; }   // vtable 0x01244344
+     void InitStateGroup(const CWorld& world, CThingAICreature& creature);
+ };
+@@ -63,11 +67,11 @@
+ {
+     C3DVector direction(0.0f, 0.0f, 0.0f);
+     AverageWalkSpeed = Brain()->PCreature->GetWalkSpeed(direction);
+-    Jug() = CIntelligentPointerObject(0);
+-    Bar() = CIntelligentPointerObject(0);
+-    Table() = CIntelligentPointerObject(0);
++    Jug() = CIntelligentPointer<CThingObject>(0);
++    Bar() = CIntelligentPointer<CThingObject>(0);
++    Table() = CIntelligentPointer<CThingObject>(0);
+     Pub() = CIntelligentPointer<CThingBuilding>(0);
+-    Tankard() = CIntelligentPointerObject(0);
++    Tankard() = CIntelligentPointer<CThingObject>(0);
+     ServingActionPointIndex = -1;
+     BarActionPointIndex = -1;
+     ActionPointIndex = -1;

@@ -1,0 +1,4 @@
+004085f0 no-home debt copy changed: ??$_M_allocate_and_copy@PBVCActionInputControl@@@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEPAVCActionInputControl@@IPBV2@0@Z
+00408820 no-home debt copy changed: ??$_M_allocate_and_copy@PBVCActionInputControl@@@?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEPAVCActionInputControl@@IPBV2@0@Z
+00618860 no-home debt copy changed: ??$_Construct@VCUIMiniMapMarker@CTCInventoryMap@@V12@@std@@YAXPAVCUIMiniMapMarker@CTCInventoryMap@@ABV12@@Z
+006991f0 no-home debt copy changed: ??$?8VCThing@@@@YA_NABV?$CIntelligentPointer@VCThing@@@@0@Z

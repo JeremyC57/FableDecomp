@@ -1,0 +1,43 @@
+--- a/rebuild/src/compiled/00/8b/CCreatureActionCastWillHealLifeSpell_PerformAction_008b97e0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionCastWillHealLifeSpell_PerformAction_008b97e0.cpp
+@@ -22,10 +22,10 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing(const CIntelligentPointerThing& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
+-    CIntelligentPointerThing& operator=(CIntelligentPointerThing other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer(const CIntelligentPointer<CThing>& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
++    CIntelligentPointer<CThing>& operator=(CIntelligentPointer<CThing> other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ 
+ class CThing { public:
+@@ -48,14 +48,14 @@
+     long _pad04;
+     CBaseIntelligentPointer PCreature;          // +0x08 (the owning creature)
+     unsigned char _pad10[0x2c - 0x10];
+-    CIntelligentPointerThing PItemRemoved;      // +0x2c (CCreatureActionBase, Ego_r.pdb name; the spell's target here)
++    CIntelligentPointer<CThing> PItemRemoved;      // +0x2c (CCreatureActionBase, Ego_r.pdb name; the spell's target here)
+     unsigned char _pad34[0x114 - 0x34];
+     virtual void Initialise();                  // 0x00857520
+ };
+ 
+ class CTCHealLife { public:                         // the component added by name
+     unsigned char _pad00[0x1c];
+-    CIntelligentPointerThing PTarget;           // +0x1c
++    CIntelligentPointer<CThing> PTarget;           // +0x1c
+     void SetAICast(long level);                 // 0x007C3EA0 (stores +0x18; manifest label "CObservable::AddExclusiveObserver" is propagated)
+     void StartHealingEffect();                  // 0x007C4430
+ };
+@@ -70,7 +70,7 @@
+     CTCHealLife* tc = (CTCHealLife*)((CThing*)PCreature.GetPItem())->AddTC("CTCHealLife", true, 0);
+     if (((CThing*)PCreature.GetPItem())->m_state == 1)
+         tc->SetAICast(Level);
+-    CIntelligentPointerThing target = PItemRemoved;
++    CIntelligentPointer<CThing> target = PItemRemoved;
+     if (((CThing*)target.GetPItem()) && !(((CThing*)target.GetPItem())->m_flags91 & 1))
+         tc->PTarget = target;
+     tc->StartHealingEffect();

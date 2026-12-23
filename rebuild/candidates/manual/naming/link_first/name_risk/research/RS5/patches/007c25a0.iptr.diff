@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/7c/CTCShotDefinitionBase_InitAttachedEffects_007c25a0.cpp
++++ b/rebuild/src/compiled/00/7c/CTCShotDefinitionBase_InitAttachedEffects_007c25a0.cpp
+@@ -146,8 +146,8 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    CIntelligentPointerThing(CThing* item) { SetPItem((CBaseObject*)item); }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+ };
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+@@ -178,7 +178,7 @@
+     if (!effect || (effect->m_flags91 & 1))
+         return;
+     {
+-        CIntelligentPointerThing effectPointer(effect);
++        CIntelligentPointer<CThing> effectPointer(effect);
+         PEffect.SetPItem((CBaseObject*)(((CThing*)effectPointer.GetPItem())));
+     }
+     CTCDParticleEmitter* emitter;

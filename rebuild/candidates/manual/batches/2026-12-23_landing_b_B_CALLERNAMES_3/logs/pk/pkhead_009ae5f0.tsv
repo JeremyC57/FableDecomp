@@ -1,0 +1,5 @@
+# leaf ?RemoveUnusedMemory@CDefinitionManager@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@SDefClassVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ASDefClassVector@@QAEAAUSDefClassEntry@@K@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CArray@PAUCInstantiatedDefInfo@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAUCInstantiatedDefInfo@@@@QAEAAPAUCInstantiatedDefInfo@@K@Z

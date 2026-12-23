@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_InitCreaturePosition_0094c850.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_InitCreaturePosition_0094c850.cpp
+@@ -17,10 +17,11 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01244344
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item=0) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++class CThingBuilding;
++template<> class CIntelligentPointer<CThingBuilding> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01244344
++    CIntelligentPointer(CThing* item=0) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingBuilding>& operator=(const CIntelligentPointer<CThingBuilding>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ 
+ struct CCreatureWorkView {
+@@ -36,7 +37,7 @@
+ };
+ extern float GameMasterPlacementRadius; // 0138CEC8
+ struct CAIStateGroup_GameMaster : CAIStateGroupBase {
+- CIntelligentPointerThing Building;
++ CIntelligentPointer<CThingBuilding> Building;
+  unsigned char _beforeSeat[0x40-0x1c]; C3DVector SeatPosition;
+  protected:
+  virtual bool InitCreaturePosition();
+@@ -44,7 +45,7 @@
+ bool CAIStateGroup_GameMaster::InitCreaturePosition() {
+  CCreatureWorkView* creature=(CCreatureWorkView*)PBrain->Creature;
+  {
+- CIntelligentPointerThing work(((CThing*)creature->GetWorkBuilding().GetPItem()));
++ CIntelligentPointer<CThingBuilding> work(((CThing*)creature->GetWorkBuilding().GetPItem()));
+  CThing* item=((CThing*)work.GetPItem());
+  Building.SetPItem((CBaseObject*)item);
+  }

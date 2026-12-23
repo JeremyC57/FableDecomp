@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4e/CTCBoastingPodium_CTCBoastingPodium_004e7513.cpp
++++ b/rebuild/src/compiled/00/4e/CTCBoastingPodium_CTCBoastingPodium_004e7513.cpp
+@@ -42,6 +42,7 @@
+     bool                      BoastingActive;               // +0x24
+     CBoastingPodiumDefPointer PDef;                         // +0x28
+     CTCBoastingPodium(CThing& thing);
++    public: virtual ~CTCBoastingPodium();   // its own function in retail
+ };
+ 
+ CTCBoastingPodium::CTCBoastingPodium(CThing& thing)

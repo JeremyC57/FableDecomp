@@ -1,0 +1,27 @@
+# leaf ??4?$vector@VCLevelFiles@CObject@CLevelLoader@@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?capacity@?$vector@VCLevelFiles@CObject@CLevelLoader@@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@VCLevelFiles@CObject@CLevelLoader@@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@QAEPAVCLevelFiles@CObject@CLevelLoader@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCAFile@@@@QAE@ABV0@@Z
+EQ	EQ	0050d5b0	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCAFile@@@@QAEXXZ
+EQ	EQ	0050d340	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCAFile@@@@QAEXPAVCAFile@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ	EQ	0050d700	c	pickany	53	53	n	n	??1?$CCountedPointer@VCAFile@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCAFile@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	0050f980	a2,b,c	pickany	129	129	n	y	??1CLevelFiles@CObject@CLevelLoader@@QAE@XZ
+EQ	EQ	006c2940	a2,b	pickany	194	194	n	y	??4CLevelFiles@CObject@CLevelLoader@@QAEAAV012@ABV012@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	??0CLevelFiles@CObject@CLevelLoader@@QAE@ABV012@@Z
+EQ	EQ	00512030	b,c	pickany	30	30	n	n	??_GCLevelFiles@CObject@CLevelLoader@@QAEPAXI@Z
+EQ	EQ	006c2b10	a,b,c	pickany	71	71	y	y	??$__copy@PBVCLevelFiles@CObject@CLevelLoader@@PAV123@H@std@@YIPAVCLevelFiles@CObject@CLevelLoader@@PBV123@0PAV123@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	71	-	n	n	??$_Construct@VCLevelFiles@CObject@CLevelLoader@@V123@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@ABV123@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCLevelFiles@CObject@CLevelLoader@@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PBVCLevelFiles@CObject@CLevelLoader@@PAV123@@std@@YAPAVCLevelFiles@CObject@CLevelLoader@@PBV123@0PAV123@ABU__false_type@0@@Z
+EQ	EQ	006c2aa0	a,b,c	pickany	99	99	y	y	??$__uninitialized_copy@PBVCLevelFiles@CObject@CLevelLoader@@PAV123@@std@@YIPAVCLevelFiles@CObject@CLevelLoader@@PBV123@0PAV123@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy_aux@PAVCLevelFiles@CObject@CLevelLoader@@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$_M_allocate_and_copy@PBVCLevelFiles@CObject@CLevelLoader@@@?$vector@VCLevelFiles@CObject@CLevelLoader@@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@QAEPAVCLevelFiles@CObject@CLevelLoader@@IPBV234@0@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy@PAVCLevelFiles@CObject@CLevelLoader@@V123@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@00@Z
+EQ	EQ	00518b80	a,b,c	pickany	33	33	y	y	??$_Destroy@PAVCLevelFiles@CObject@CLevelLoader@@@std@@YIXPAVCLevelFiles@CObject@CLevelLoader@@0@Z

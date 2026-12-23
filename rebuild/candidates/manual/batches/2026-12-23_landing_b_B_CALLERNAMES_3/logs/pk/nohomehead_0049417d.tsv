@@ -1,0 +1,15 @@
+??$_Construct@VCEmbeddedGraphic@CSubtitleRenderer@@V12@@std@@YAXPAVCEmbeddedGraphic@CSubtitleRenderer@@ABV12@@Z
+??$_Destroy@PAVCEmbeddedGraphic@CSubtitleRenderer@@@std@@YAXPAVCEmbeddedGraphic@CSubtitleRenderer@@0@Z
+??$_Destroy@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@YAXPAVCEmbeddedGraphic@CSubtitleRenderer@@@Z
+??$__destroy@PAVCEmbeddedGraphic@CSubtitleRenderer@@V12@@std@@YAXPAVCEmbeddedGraphic@CSubtitleRenderer@@00@Z
+??$__destroy_aux@PAVCEmbeddedGraphic@CSubtitleRenderer@@@std@@YAXPAVCEmbeddedGraphic@CSubtitleRenderer@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@@std@@YAPAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCEmbeddedGraphic@CSubtitleRenderer@@IV12@@std@@YAPAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@IABV12@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0C2DVector@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@VCEmbeddedGraphic@CSubtitleRenderer@@V?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCEmbeddedGraphic@CSubtitleRenderer@@V?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@@std@@IAEXPAVCEmbeddedGraphic@CSubtitleRenderer@@00@Z
+?allocate@?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@QAEPAVCEmbeddedGraphic@CSubtitleRenderer@@IPBX@Z
+?deallocate@?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@QAEXPAVCEmbeddedGraphic@CSubtitleRenderer@@I@Z
+?size@?$vector@VCEmbeddedGraphic@CSubtitleRenderer@@V?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@@std@@QBEIXZ

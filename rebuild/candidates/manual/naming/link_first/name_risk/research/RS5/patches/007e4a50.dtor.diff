@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/7e/CTCCreditsUI_CTCCreditsUI_007e4a50.cpp
++++ b/rebuild/src/compiled/00/7e/CTCCreditsUI_CTCCreditsUI_007e4a50.cpp
+@@ -31,6 +31,7 @@
+     CCharString CreditPart;                 // +0x20
+     double LastRenderTime;                  // +0x28
+     CTCCreditsUI(CThing& parent);
++    public: virtual ~CTCCreditsUI();   // its own function in retail
+ };
+ 
+ CTCCreditsUI::CTCCreditsUI(CThing& parent)

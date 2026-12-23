@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c810.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c810.cpp
+@@ -1,15 +1,10 @@
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
++// CScriptDefinitionManager::`scalar deleting destructor'(unsigned int)
++// Leaf: ??_GCScriptDefinitionManager@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3C810
++// Name: the destructor it calls, 00c331a0; in no table.
++class CScriptDefinitionManager { public:
++    ~CScriptDefinitionManager();   // 0x00C331A0
+ };
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c331a0(CLandscapeBackgroundPatch* self);
+-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c331a0(self);
+-    if (flags & 1)
+-        CodaFree(self);
+-    return self;
++namespace {
++void DeleteOne(CScriptDefinitionManager* p) { delete p; }   // emits the leaf as its own COMDAT
+ }
+\ No newline at end of file

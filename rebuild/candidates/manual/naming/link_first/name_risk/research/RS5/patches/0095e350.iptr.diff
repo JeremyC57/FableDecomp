@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/95/CAIStateGroupReactToDeadLeader_IsRunnable_0095e350.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupReactToDeadLeader_IsRunnable_0095e350.cpp
+@@ -56,19 +56,23 @@
+ };
+ 
+ struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
+-    virtual void v00();
+     CThing* m_pItem;                            // +0x04
+     CBaseIntelligentPointerCtor();              // 0x00A01B10
+     CThing* GetPItem() const;                   // 0x00A01B50
+     void SetPItem(CThing* item);                // 0x00A01B90
+-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
++    virtual ~CBaseIntelligentPointerCtor();             // 0x00A01C10
+ };
+ 
+ // `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
+-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
+-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
+-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
++class CThingCreatureBase;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointerCtor { public:
++    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
++    FABLE_FORCEINLINE CIntelligentPointer<CThingCreatureBase>& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { SetPItem(other.GetPItem()); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ class C2DVector { public:
+     float X, Y;
+@@ -103,7 +107,7 @@
+ };
+ 
+ struct CAIStateGroup_ReactToDeadLeader : CAIStateGroupBase {
+-    CIntelligentPointerThing PEnemy;            // +0x14 CIntelligentPointer<CThingCreatureBase>
++    CIntelligentPointer<CThingCreatureBase> PEnemy;            // +0x14 CIntelligentPointer<CThingCreatureBase>
+     long FramesRunning;                         // +0x1c
+     protected:
+     virtual bool IsRunnable();

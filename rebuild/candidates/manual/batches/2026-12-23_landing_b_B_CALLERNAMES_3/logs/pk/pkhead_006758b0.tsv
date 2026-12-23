@@ -1,0 +1,5 @@
+# leaf ?_M_allocate_and_copy@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@QAEPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@IPBV3@0@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?allocate@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@@std@@SAPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V1@@std@@YAXPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??$__uninitialized_copy@PBV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PAV1@@std@@YAPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@PBV1@0PAV1@ABU__false_type@0@@Z

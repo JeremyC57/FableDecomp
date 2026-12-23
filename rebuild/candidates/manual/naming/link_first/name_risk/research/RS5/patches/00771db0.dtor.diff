@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/77/CTCHeroPodium_CTCHeroPodium_00771db0.cpp
++++ b/rebuild/src/compiled/00/77/CTCHeroPodium_CTCHeroPodium_00771db0.cpp
+@@ -32,6 +32,7 @@
+     C3DVector   E_X;                           // +0x1C (PDB +0x20)
+     C3DVector   E_Y;                           // +0x28 (PDB +0x2C)
+     CTCHeroPodium(CThing& parent);
++    public: virtual ~CTCHeroPodium();   // its own function in retail
+ };
+ 
+ CTCHeroPodium::CTCHeroPodium(CThing& parent)

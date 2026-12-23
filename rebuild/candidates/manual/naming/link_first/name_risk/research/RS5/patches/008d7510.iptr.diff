@@ -1,0 +1,43 @@
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonGetHit_OnActivate_008d7510.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonGetHit_OnActivate_008d7510.cpp
+@@ -42,7 +42,6 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CBaseObject* m_pItem;                          // +4
+     CBaseIntelligentPointer();                     // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                    // 0x00A01C10
+@@ -50,10 +49,11 @@
+     CBaseObject* GetPItem() const;                 // 0x00A01B50
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+     CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
++    CIntelligentPointer<CThing>& operator=(const CIntelligentPointer<CThing>& other) { SetPItem(other.GetPItem()); return *this; }
+ };
+ 
+ namespace NCreatureMode {
+@@ -71,7 +71,7 @@
+ 
+ struct CModeDragonGetHit : CModeStandBase {
+     unsigned char       _filter[0xc];              // +0x68 CAnimFilterOfGroup Filter
+-    CIntelligentPointer PTarget;                   // +0x74
++    CIntelligentPointer<CThing> PTarget;                   // +0x74
+     long                Timer;                     // +0x7c
+     virtual void OnActivate();
+ };
+@@ -79,7 +79,7 @@
+ void CModeDragonGetHit::OnActivate()
+ {
+     CModeStandBase::OnActivate();
+-    PTarget = CIntelligentPointer(CMainGameComponent::Get()->m_pPlayerManager->GetMainPlayer().GetPControlledCreature());
++    PTarget = CIntelligentPointer<CThing>(CMainGameComponent::Get()->m_pPlayerManager->GetMainPlayer().GetPControlledCreature());
+     if (m_pThing->m_type == 1)
+         ((CThingAICreature*)m_pThing)->SuspendAI(true, this);
+ }

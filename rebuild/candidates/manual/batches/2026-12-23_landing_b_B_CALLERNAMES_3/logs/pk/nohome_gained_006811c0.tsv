@@ -1,0 +1,11 @@
+??$_Destroy@PAU?$pair@W4EReactionSpeechType@@J@std@@@std@@YAXPAU?$pair@W4EReactionSpeechType@@J@0@0@Z
+??$_Destroy@U?$pair@W4EReactionSpeechType@@J@std@@@std@@YAXPAU?$pair@W4EReactionSpeechType@@J@0@@Z
+??$__destroy@PAU?$pair@W4EReactionSpeechType@@J@std@@U12@@std@@YAXPAU?$pair@W4EReactionSpeechType@@J@0@00@Z
+??$__destroy_aux@PAU?$pair@W4EReactionSpeechType@@J@std@@@std@@YAXPAU?$pair@W4EReactionSpeechType@@J@0@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAU?$pair@W4EReactionSpeechType@@J@std@@PAU12@@std@@YAPAU?$pair@W4EReactionSpeechType@@J@0@PAU10@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAU?$pair@W4EReactionSpeechType@@J@std@@IU12@@std@@YAPAU?$pair@W4EReactionSpeechType@@J@0@PAU10@IABU10@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+?_M_set@?$vector@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@IAEXPAU?$pair@W4EReactionSpeechType@@J@2@00@Z
+?allocate@?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@std@@QAEPAU?$pair@W4EReactionSpeechType@@J@2@IPBX@Z
+?deallocate@?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@std@@QAEXPAU?$pair@W4EReactionSpeechType@@J@2@I@Z
+?size@?$vector@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@QBEIXZ

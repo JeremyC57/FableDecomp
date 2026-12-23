@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/95/CTCInventoryItem_OnDie_00953890.cpp
++++ b/rebuild/src/compiled/00/95/CTCInventoryItem_OnDie_00953890.cpp
+@@ -1,6 +1,6 @@
+-// Byte-exact reconstruction of CTCInventoryItem::OnDie @ 0x00953890
+-// Leaf: OnDie
+-// __fastcall void OnDie(CTCInventoryItem* self)
++// Byte-exact reconstruction of CTCInventoryItem::DestroyActionAndBuffer_00953890 @ 0x00953890
++// Leaf: ?DestroyActionAndBuffer_00953890@@YIXPAVCTCInventoryItem@@@Z
++// __fastcall void DestroyActionAndBuffer_00953890(CTCInventoryItem* self)
+ 
+ class CCombatActionBase {
+ public:
+@@ -14,10 +14,10 @@
+ // cdecl helper freeing the member (call 0xbfea14, add esp,4 -> cdecl)
+ extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+ 
+-// base class OnDie, tail-called (mov ecx,esi; jmp 0x62e900) -> __fastcall
++// base class DestroyActionAndBuffer_00953890, tail-called (mov ecx,esi; jmp 0x62e900) -> __fastcall
+ struct CBase { };
+ 
+-void __fastcall OnDie(CTCInventoryItem* self)
++void __fastcall DestroyActionAndBuffer_00953890(CTCInventoryItem* self)
+ {
+     void* p = self->m120;
+     if (p != 0)

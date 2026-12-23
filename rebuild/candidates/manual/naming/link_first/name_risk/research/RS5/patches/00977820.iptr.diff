@@ -1,0 +1,58 @@
+--- a/rebuild/src/compiled/00/97/CAIStateGroupGuildmaster_GetBetterTeleportPos_00977820.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupGuildmaster_GetBetterTeleportPos_00977820.cpp
+@@ -28,10 +28,11 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CThingPointer : CBaseIntelligentPointer {             // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CThingPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CThingPointer& operator=(const CThingPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++class CThing;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:             // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThing>& operator=(const CIntelligentPointer<CThing>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+@@ -50,9 +51,9 @@
+     return false;
+ }
+ struct CThingPointerVector {                    // vector<CIntelligentPointer<CThing> > (retail: first, last, end of storage)
+-    CThingPointer* first;
+-    CThingPointer* last;
+-    CThingPointer* endOfStorage;
++    CIntelligentPointer<CThing>* first;
++    CIntelligentPointer<CThing>* last;
++    CIntelligentPointer<CThing>* endOfStorage;
+ };
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+@@ -64,7 +65,7 @@
+     CAIBrain* Brain() const { return *(CAIBrain* const*)_pad_0x04; }
+     CThing* GetCreature() const { return Brain()->PCreature; }
+     CBaseIntelligentPointer& Enemy() { return *(CBaseIntelligentPointer*)PEnemy; }
+-    CThingPointer& LastTeleportMarker() { return *(CThingPointer*)PLastTeleportMarker; }
++    CIntelligentPointer<CThing>& LastTeleportMarker() { return *(CIntelligentPointer<CThing>*)PLastTeleportMarker; }
+     CThingPointerVector& Markers() { return *(CThingPointerVector*)TeleportMarkers; }
+     bool GetBetterTeleportPos(C3DVector& pos);
+ };
+@@ -75,7 +76,7 @@
+     CThing* best = 0;
+     double length = Distance2D(creature->GetPos(), ((CThing*)Enemy().GetPItem())->GetPos());
+     float bestDistance = (float)length;
+-    for (CThingPointer* it = Markers().first; it != Markers().last; ++it) {
++    for (CIntelligentPointer<CThing>* it = Markers().first; it != Markers().last; ++it) {
+         if (IS_THING_ALIVE(*it)) {
+             CThing* enemy = ((CThing*)Enemy().GetPItem());
+             float distance = Distance2D(enemy->GetPos(), ((CThing*)it->GetPItem())->GetPos());
+@@ -87,7 +88,7 @@
+     }
+     if (IS_THING_ALIVE(best) && best != ((CThing*)LastTeleportMarker().GetPItem())) {
+         pos = best->GetPos();
+-        LastTeleportMarker() = CThingPointer(best);
++        LastTeleportMarker() = CIntelligentPointer<CThing>(best);
+         return true;
+     }
+     return false;

@@ -1,0 +1,45 @@
+--- a/rebuild/src/compiled/00/8b/CCreatureActionCastWillSummonSpell_Initialise_008b9b00.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionCastWillSummonSpell_Initialise_008b9b00.cpp
+@@ -18,10 +18,10 @@
+ class CThing;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing(const CIntelligentPointerThing& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
+-    CIntelligentPointerThing& operator=(CIntelligentPointerThing other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer(const CIntelligentPointer<CThing>& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
++    CIntelligentPointer<CThing>& operator=(CIntelligentPointer<CThing> other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ 
+ class CCombatActionBase { public:
+@@ -29,7 +29,7 @@
+     long _pad04;
+     CBaseIntelligentPointer PCreature;          // +0x08 (the owning creature)
+     unsigned char _pad10[0x2c - 0x10];
+-    CIntelligentPointerThing PItemRemoved;      // +0x2c (CCreatureActionBase, Ego_r.pdb name; the spell's target here)
++    CIntelligentPointer<CThing> PItemRemoved;      // +0x2c (CCreatureActionBase, Ego_r.pdb name; the spell's target here)
+     unsigned char _pad34[0x114 - 0x34];
+     virtual void Initialise();                  // 0x00857520
+ };
+@@ -38,7 +38,7 @@
+     unsigned char _pad00[0x24];
+     long AICastLevel;                           // +0x24 (stored inline)
+     unsigned char _pad28[0x2c - 0x28];
+-    CIntelligentPointerThing PTarget;           // +0x2c
++    CIntelligentPointer<CThing> PTarget;           // +0x2c
+ };
+ 
+ class CCreatureAction_CastWillSummonSpell : public CCombatActionBase { public:
+@@ -52,7 +52,7 @@
+     CTCSummonSpell* tc = (CTCSummonSpell*)((CThing*)PCreature.GetPItem())->AddTC("CTCSummonSpell", true, 0);
+     if (((CThing*)PCreature.GetPItem())->GetType() == 1)
+         tc->AICastLevel = LevelToCast;
+-    CIntelligentPointerThing target = PItemRemoved;
++    CIntelligentPointer<CThing> target = PItemRemoved;
+     if (((CThing*)target.GetPItem()) && !((CThing*)target.GetPItem())->IsDead())
+         tc->PTarget = target;
+ }
+\ No newline at end of file

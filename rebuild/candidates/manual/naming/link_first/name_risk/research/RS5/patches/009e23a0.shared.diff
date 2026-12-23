@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/9e/global_GFXToY_009e23a0.cpp
++++ b/rebuild/src/compiled/00/9e/global_GFXToY_009e23a0.cpp
+@@ -1,6 +1,6 @@
+-// GFXToY(float) -- rescale a virtual X extent into virtual Y units for the current render target: x * renderTargetWidth / renderTargetHeight
++// GFXScaleByWidth_009e23a0(float) -- rescale a virtual X extent into virtual Y units for the current render target: x * renderTargetWidth / renderTargetHeight
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E23A0, length 70 bytes (+ int3 padding).
+-// PDB (FableWin): ?GFXToY@@YIMM@Z -- __fastcall with the float on the stack (`ret 4`).
++// PDB (FableWin): ?GFXScaleByWidth_009e23a0@@YIMM@Z -- __fastcall with the float on the stack (`ret 4`).
+ // Callees: GFGetSystemManager (0x009A4EC0; +0x60 = display manager), twice, and
+ // CDisplayManager::GetRenderTargetDimensions (0x009BEDC0, C2DExtentsI {X, Y} by hidden pointer), twice.
+ // Shape: both display-manager pointers are fetched first (esi / edi) -- two named locals; the product
+@@ -27,7 +27,7 @@
+ 
+ CSystemManager* __fastcall GFGetSystemManager();       // 0x009A4EC0
+ 
+-float __fastcall GFXToY(float x)
++float __fastcall GFXScaleByWidth_009e23a0(float x)
+ {
+     CDisplayManager* widthSource = GFGetSystemManager()->m_pDisplayManager;
+     CDisplayManager* heightSource = GFGetSystemManager()->m_pDisplayManager;

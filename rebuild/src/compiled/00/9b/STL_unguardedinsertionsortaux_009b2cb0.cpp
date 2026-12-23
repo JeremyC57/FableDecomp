@@ -1,5 +1,5 @@
-// std::__unguarded_insertion_sort_aux(pair<unsigned long, SValue8>* first, pair<unsigned long, SValue8>* last, pair<unsigned long, SValue8>*, CKeyPairCompareLess<unsigned long, SValue8> comp) -- STLport final unguarded insertion sort over 12-byte map entries
-// Leaf: ??$__unguarded_insertion_sort_aux@
+// std::__unguarded_insertion_sort_aux(pair<unsigned long, CDefClassBase::CSubDefInfo>* first, pair<unsigned long, CDefClassBase::CSubDefInfo>* last, pair<unsigned long, CDefClassBase::CSubDefInfo>*, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> comp) -- STLport final unguarded insertion sort over 12-byte map entries
+// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009B2CB0, 103 bytes, `ret 8`: `__fastcall` (/Gr algorithm TU: first in ecx, last in
 // edx, the value-type tag pointer and the empty comparator on the stack). Catalog name "_Copy_impl<CNavigationPosition*,...>"
 // is a propagated Dinkumware label and wrong. Callers: 0x009B3887, 0x009B6865 (__final_insertion_sort front ends).
@@ -36,15 +36,13 @@ void __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter __first, _Rando
 }
 }
 
-struct SValue8 {                                // 8-byte mapped value (two words)
-    long a;                                     // +0x00
-    long b;                                     // +0x04
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefClassBase.h"   // CDefClassBase::CSubDefInfo, 8 bytes
 
 template <class K, class V> class CKeyPairCompareLess { public:
     bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
 };
 
-typedef std::pair<unsigned long, SValue8> SEntry12;
-template void __fastcall std::__unguarded_insertion_sort_aux<SEntry12*, SEntry12, CKeyPairCompareLess<unsigned long, SValue8> >(
-    SEntry12* __first, SEntry12* __last, SEntry12*, CKeyPairCompareLess<unsigned long, SValue8> __comp);
+typedef std::pair<unsigned long, CDefClassBase::CSubDefInfo> SEntry12;
+template void __fastcall std::__unguarded_insertion_sort_aux<SEntry12*, SEntry12, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >(
+    SEntry12* __first, SEntry12* __last, SEntry12*, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> __comp);

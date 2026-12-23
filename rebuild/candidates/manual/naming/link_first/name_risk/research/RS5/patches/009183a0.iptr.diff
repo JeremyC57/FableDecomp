@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/91/CAIStateGroupGaze_OnReplace_009183a0.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupGaze_OnReplace_009183a0.cpp
+@@ -131,10 +131,11 @@
+ };
+ 
+ 
+-struct CIntelligentPointerGameObject : CBaseIntelligentPointer {    // CIntelligentPointer<CThingGameObject>, vtable 0x0127B4D8
+-    virtual void v00();
+-    CIntelligentPointerGameObject(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerGameObject& operator=(const CIntelligentPointerGameObject& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++class CThingGameObject;
++template<> class CIntelligentPointer<CThingGameObject> : public CBaseIntelligentPointer {
++ public:    // CIntelligentPointer<CThingGameObject>, vtable 0x0127B4D8
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingGameObject>& operator=(const CIntelligentPointer<CThingGameObject>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ 
+ struct CTCMarker {                              // interface 0x2f
+@@ -143,7 +144,7 @@
+ };
+ 
+ struct CAIStateGroup_Gaze : CAIStateGroupBase {
+-    CIntelligentPointerGameObject GazeMarker;   // +0x14
++    CIntelligentPointer<CThingGameObject> GazeMarker;   // +0x14
+     float ChanceOfRunning;                      // +0x1c
+     float MinJourneyForRunning;                 // +0x20
+     float MaxDistanceForCreaturesToLookAt;      // +0x24
+@@ -159,5 +160,5 @@
+         ((CThing*)GazeMarker.GetPItem())->GetTC(TCI_EXCLUSIVE_USE, &marker);
+         marker->PUser = CIntelligentPointer<CThing>(0);
+     }
+-    GazeMarker = CIntelligentPointerGameObject(0);
++    GazeMarker = CIntelligentPointer<CThingGameObject>(0);
+ }
+\ No newline at end of file

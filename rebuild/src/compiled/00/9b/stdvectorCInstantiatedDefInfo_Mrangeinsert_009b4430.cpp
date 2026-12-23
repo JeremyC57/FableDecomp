@@ -1,10 +1,11 @@
-// std::vector<CInstantiatedDefInfo*>::_M_range_insert(iterator pos, CInstantiatedDefInfo* const* first, CInstantiatedDefInfo* const* last, const forward_iterator_tag&) -- STLport insert of a POD range: memmove the tail inside the spare capacity, else reallocate to size + max(size, n) and memmove prefix, range and suffix into the new block
-// Leaf: ??$_M_range_insert@PBQAUCInstantiatedDefInfo@@@?$vector@PAUCInstantiatedDefInfo@@V?$allocator@PAUCInstantiatedDefInfo@@@std@@@std@@QAEXPAPAUCInstantiatedDefInfo@@PBQAU2@1ABUforward_iterator_tag@1@@Z
+// std::vector<CInstantiatedDefInfo*>::_M_range_insert(iterator pos, CInstantiatedDefInfo** first, CInstantiatedDefInfo** last, const forward_iterator_tag&) -- STLport insert of a POD range: memmove the tail inside the spare capacity, else reallocate to size + max(size, n) and memmove prefix, range and suffix into the new block
+// Leaf: ??$_M_range_insert@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@00ABUforward_iterator_tag@1@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009b4430, 496 bytes, thiscall, `ret 10h` (pos, first, last, the tag reference).
 // Identity (proven): bound (reloc_bindings) as ?_M_range_insert@?$vector@PAVCInstantiatedDefInfo@@V?$allocator@PAVCInstantiatedDefInfo@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@@PBQAV3@1ABUforward_iterator_tag@2@@Z (a non-template spelling); caller the landed CArray<CInstantiatedDefInfo*>::DeallocateUnusedMemory 0x009B6EB0.
 // Callees: memmove 0x00BFEAE6 (every __true_type copy), malloc 0x00BFEA0E, free 0x00BFEA14.
 // Shape (family L068): the landed vector<unsigned char>::_M_range_insert 0x009B3630 verbatim with a 4-byte element.
-struct CInstantiatedDefInfo;
+#define FABLE_RETAIL_CDEFINITIONMANAGER_CINSTANTIATEDEFINFO_DECL
+#include "engine/CDefinitionManager.h"   // CDefinitionManager::CInstantiatedDefInfo (nested, declaration only)
 extern "C" void* __cdecl malloc(unsigned int size);                                // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                                         // 0x00BFEA14
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);   // 0x00BFEAE6
@@ -145,4 +146,5 @@ public:
 };
 
 }
-template void std::vector<CInstantiatedDefInfo* >::_M_range_insert<CInstantiatedDefInfo* const*>(CInstantiatedDefInfo**, CInstantiatedDefInfo* const*, CInstantiatedDefInfo* const*, const std::forward_iterator_tag&);
+typedef CDefinitionManager::CInstantiatedDefInfo* Element;
+template void std::vector<Element>::_M_range_insert<Element*>(Element*, Element*, Element*, const std::forward_iterator_tag&);

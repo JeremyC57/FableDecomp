@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CMeleeCombatAbilityDef_CMeleeCombatAbilityDef_00458c19.cpp
++++ b/rebuild/src/compiled/00/45/CMeleeCombatAbilityDef_CMeleeCombatAbilityDef_00458c19.cpp
+@@ -62,6 +62,7 @@
+     long                    ComboMultiplierUpperBound;      // +0x7c
+     virtual void v00();
+     CMeleeCombatAbilityDef();
++    public: virtual ~CMeleeCombatAbilityDef();   // its own function in retail
+ };
+ 
+ CMeleeCombatAbilityDef::CMeleeCombatAbilityDef()

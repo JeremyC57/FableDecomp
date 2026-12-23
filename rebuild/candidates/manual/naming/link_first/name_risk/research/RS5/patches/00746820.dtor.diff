@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/74/CTCBed_CTCBed_00746820.cpp
++++ b/rebuild/src/compiled/00/74/CTCBed_CTCBed_00746820.cpp
+@@ -27,6 +27,7 @@
+     long                       BedSleepAnim;                // +0x10
+     CDefPointer<const CBedDef> PDef;                        // +0x14
+     CTCBed(CThing& parent);
++    public: virtual ~CTCBed();   // its own function in retail
+ };
+ 
+ CTCBed::CTCBed(CThing& parent)

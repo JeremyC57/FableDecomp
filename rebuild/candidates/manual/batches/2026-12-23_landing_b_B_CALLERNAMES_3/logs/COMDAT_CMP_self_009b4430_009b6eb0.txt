@@ -1,0 +1,17 @@
+selection	2	2	same
+size	496	496	same
+value	0	0	same
+bytes	9491ebf85bd3f8d31e02a95dc18bd35d0348cc18	9491ebf85bd3f8d31e02a95dc18bd35d0348cc18	same
+relocs	11	11	same
+  reloc	+66	type 20	_memmove
+  reloc	+89	type 20	_memmove
+  reloc	+a0	type 20	_memmove
+  reloc	+cc	type 20	_memmove
+  reloc	+f2	type 20	_memmove
+  reloc	+11b	type 20	_memmove
+  reloc	+154	type 20	_malloc
+  reloc	+185	type 20	_memmove
+  reloc	+19a	type 20	_memmove
+  reloc	+1b8	type 20	_memmove
+  reloc	+1cf	type 20	_free
+IDENTICAL

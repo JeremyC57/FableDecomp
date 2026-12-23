@@ -1,0 +1,11 @@
+# leaf ?erase@?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@QAEPAVCEmbeddedHighlight@CSubtitleRenderer@@PAV34@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NEQ	NEQ	004936ec	b	pickany	48	45	n	y	??4CEmbeddedHighlight@CSubtitleRenderer@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEmbeddedHighlight@CSubtitleRenderer@@QAE@XZ
+NEQ	NEQ	00493a5a	a,b	pickany	51	50	y	y	??$__copy@PAVCEmbeddedHighlight@CSubtitleRenderer@@PAV12@H@std@@YIPAVCEmbeddedHighlight@CSubtitleRenderer@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCEmbeddedHighlight@CSubtitleRenderer@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$__copy_ptrs@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@YAPAVCEmbeddedHighlight@CSubtitleRenderer@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$_Destroy@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@YAXPAVCEmbeddedHighlight@CSubtitleRenderer@@@Z
+NEQ	NEQ	00440ba0	a,b,c	pickany	29	35	y	y	??$__destroy_aux@PAVCEmbeddedHighlight@CSubtitleRenderer@@@std@@YIXPAVCEmbeddedHighlight@CSubtitleRenderer@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@YAXPAVCEmbeddedHighlight@CSubtitleRenderer@@0@Z

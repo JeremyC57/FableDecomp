@@ -1,0 +1,15 @@
+??$_Destroy@PAPAUCInstantiatedDefInfo@@@std@@YAXPAPAUCInstantiatedDefInfo@@0@Z
+??$__copy_backward_ptrs@PAPAUCInstantiatedDefInfo@@PAPAU1@@std@@YAPAPAUCInstantiatedDefInfo@@PAPAU1@00ABU__true_type@0@@Z
+??$__copy_ptrs@PBQAUCInstantiatedDefInfo@@PAPAU1@@std@@YAPAPAUCInstantiatedDefInfo@@PBQAU1@0PAPAU1@ABU__true_type@0@@Z
+??$__uninitialized_copy@PAPAUCInstantiatedDefInfo@@PAPAU1@@std@@YAPAPAUCInstantiatedDefInfo@@PAPAU1@00ABU__true_type@0@@Z
+??$__uninitialized_copy@PBQAUCInstantiatedDefInfo@@PAPAU1@@std@@YAPAPAUCInstantiatedDefInfo@@PBQAU1@0PAPAU1@ABU__true_type@0@@Z
+??$advance@PBQAUCInstantiatedDefInfo@@I@std@@YAXAAPBQAUCInstantiatedDefInfo@@I@Z
+??$copy@PBQAUCInstantiatedDefInfo@@PAPAU1@@std@@YAPAPAUCInstantiatedDefInfo@@PBQAU1@0PAPAU1@@Z
+??$distance@PBQAUCInstantiatedDefInfo@@I@std@@YAXABQBQAUCInstantiatedDefInfo@@0AAI@Z
+??$max@I@std@@YAABIABI0@Z
+??0__true_type@std@@QAE@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?__copy_trivial_backward@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@PAUCInstantiatedDefInfo@@@std@@QAEPAPAUCInstantiatedDefInfo@@IPBX@Z
+?deallocate@?$allocator@PAUCInstantiatedDefInfo@@@std@@QAEXPAPAUCInstantiatedDefInfo@@I@Z
+?size@?$vector@PAUCInstantiatedDefInfo@@V?$allocator@PAUCInstantiatedDefInfo@@@std@@@std@@QBEIXZ

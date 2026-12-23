@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_Update_00952e80.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_Update_00952e80.cpp
+@@ -61,11 +61,15 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++class CThingCreatureBase;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingCreatureBase>& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -112,7 +116,7 @@
+ };
+ 
+ struct CAIStateGroup_JackDragon : CAIStateGroupBase {
+-    CIntelligentPointerCreature PEnemy;         // +0x14
++    CIntelligentPointer<CThingCreatureBase> PEnemy;         // +0x14
+     CBaseIntelligentPointer PLandedMarker;      // +0x1c
+     CBaseIntelligentPointer PHoverMarker1;      // +0x24
+     CBaseIntelligentPointer PHoverMarker2;      // +0x2c
+@@ -137,7 +141,7 @@
+ 
+ void CAIStateGroup_JackDragon::Update()
+ {
+-    PEnemy = CIntelligentPointerCreature(GetPlayerManager().GetMainPlayer().GetPControlledCreature());
++    PEnemy = CIntelligentPointer<CThingCreatureBase>(GetPlayerManager().GetMainPlayer().GetPControlledCreature());
+     CTCBoss* boss;
+     while (IS_THING_ALIVE(PEnemy) && !IsStopping()) {
+         GetCreature()->GetInterface(&boss, 0xad);

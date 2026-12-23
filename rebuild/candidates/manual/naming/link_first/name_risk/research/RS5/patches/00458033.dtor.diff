@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesDivineWrathDef_CSpecialAbilitiesDivineWrathDef_00458033.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesDivineWrathDef_CSpecialAbilitiesDivineWrathDef_00458033.cpp
+@@ -38,6 +38,7 @@
+     float                     SmallRingRadius;               // +0xf4
+     float                     LargeRingRadius;               // +0xf8
+     CSpecialAbilitiesDivineWrathDef();
++    public: virtual ~CSpecialAbilitiesDivineWrathDef();   // its own function in retail
+ };
+ 
+ CSpecialAbilitiesDivineWrathDef::CSpecialAbilitiesDivineWrathDef()

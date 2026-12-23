@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e600.cpp
++++ b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_0082e600.cpp
+@@ -197,6 +197,7 @@
+     CScriptedMapBrush();
+     CScriptedMapBrush(const CScriptedMapBrushInit& init);
+     void RemoveThing(unsigned __int64 uid);
++    public: virtual ~CScriptedMapBrush();   // its own function in retail
+ };
+ 
+ CScriptedMapBrush::CScriptedMapBrush(const CScriptedMapBrushInit& init)

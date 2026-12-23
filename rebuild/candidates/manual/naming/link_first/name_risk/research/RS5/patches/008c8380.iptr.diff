@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_Initialise_008c8380.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_Initialise_008c8380.cpp
+@@ -70,10 +70,10 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // vtable 0x01238C6C
++    CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThing>& operator=(const CIntelligentPointer<CThing>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
+ 
+ class CTCDParticleEmitter {
+@@ -93,7 +93,7 @@
+ };
+ class CCreatureAction_BanditKingStuck : public CCombatActionBase { public:
+     long                     TimesToLoop;             // +0x114
+-    CIntelligentPointerThing PStuckEffect;            // +0x118
++    CIntelligentPointer<CThing> PStuckEffect;            // +0x118
+     void Initialise();
+ };
+ 
+@@ -110,7 +110,7 @@
+             long effect = 0;
+             found = ((CThing*)PCreature.GetPItem())->GetDef()->GetSubDef(&effects) && effects->GetEffectFromString("STUCKLOOP", effect);
+             if (found) {
+-                PStuckEffect = CIntelligentPointerThing(CTCDParticleEmitter::Create(effect, ((CThing*)PCreature.GetPItem())->GetPos(), false));
++                PStuckEffect = CIntelligentPointer<CThing>(CTCDParticleEmitter::Create(effect, ((CThing*)PCreature.GetPItem())->GetPos(), false));
+             }
+         }
+         if (found) {

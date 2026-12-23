@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/c3/CTextSlider_OnDeactivate_00c37bf0.cpp
++++ b/rebuild/src/compiled/00/c3/CTextSlider_OnDeactivate_00c37bf0.cpp
+@@ -12,7 +12,12 @@
+     void SyncVoice3D();
+ };
+ 
+-struct CSliderVisitor_00c37bf0 {           // vtable 0x012B5284
++struct CVtable_012b527c {   // the visitor interface; its inline destructor stores this class's table
++    virtual void v00();
++    CVtable_012b527c() { }
++    ~CVtable_012b527c() { }
++};
++struct CSliderVisitor_00c37bf0 : CVtable_012b527c {           // vtable 0x012B5284
+     virtual void v00();
+     CSliderVisitor_00c37bf0() { }
+     ~CSliderVisitor_00c37bf0() { }

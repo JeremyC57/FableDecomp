@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/7f/CDualArrayRecord_CDualArrayRecord_007f3de0.cpp
++++ b/rebuild/src/compiled/00/7f/CDualArrayRecord_CDualArrayRecord_007f3de0.cpp
+@@ -1,5 +1,5 @@
+-// CDualArrayRecord::~CDualArrayRecord() -- free the second array's buffer, then the first's
+-// Leaf: ??1CDualArrayRecord
++// LightningArrays_007f3de0::~LightningArrays_007f3de0() -- free the second array's buffer, then the first's
++// Leaf: ??1LightningArrays_007f3de0@@QAE@XZ
+ // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F3DE0, length 36 bytes (+ int3 padding).
+ // Callee: free @ 0x00BFEA14 (twice).
+@@ -16,13 +16,13 @@
+ 
+ #include "engine/CArray.h"
+ 
+-class CDualArrayRecord {
++class LightningArrays_007f3de0 {
+ public:
+-    ~CDualArrayRecord();
++    ~LightningArrays_007f3de0();
+     CArray<long> m_first;                        // +0x00
+     CArray<long> m_second;                       // +0x0c
+ };
+ 
+-CDualArrayRecord::~CDualArrayRecord()
++LightningArrays_007f3de0::~LightningArrays_007f3de0()
+ {
+ }
+\ No newline at end of file

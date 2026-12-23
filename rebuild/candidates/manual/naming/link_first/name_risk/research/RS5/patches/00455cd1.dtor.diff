@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CMaterialDef_CMaterialDef_00455cd1.cpp
++++ b/rebuild/src/compiled/00/45/CMaterialDef_CMaterialDef_00455cd1.cpp
+@@ -36,6 +36,7 @@
+     CRetailVector<long> BerserkedSwordHitParticleEffect;     // +0x80
+     CBlendedEffectsMap  BlendedSwordHitEffects;              // +0x8c   sizeof == 0x98
+     CMaterialDef();
++    public: virtual ~CMaterialDef();   // its own function in retail
+ };
+ FABLE_STATIC_ASSERT(sizeof(CMaterialDef) == 0x98);
+ CMaterialDef::CMaterialDef()

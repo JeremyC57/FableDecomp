@@ -1,0 +1,8 @@
+# leaf ??$_Destroy@PAVCLevelFiles@CObject@CLevelLoader@@@std@@YIXPAVCLevelFiles@CObject@CLevelLoader@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+EQ	EQ	0050d700	c	pickany	53	53	n	n	??1?$CCountedPointer@VCAFile@@@@QAE@XZ
+EQ	EQ	0050f980	a,a2,b,c	pickany	129	129	y	y	??1CLevelFiles@CObject@CLevelLoader@@QAE@XZ
+EQ	EQ	00512030	b,c	pickany	30	30	n	n	??_GCLevelFiles@CObject@CLevelLoader@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCLevelFiles@CObject@CLevelLoader@@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy_aux@PAVCLevelFiles@CObject@CLevelLoader@@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy@PAVCLevelFiles@CObject@CLevelLoader@@V123@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@00@Z

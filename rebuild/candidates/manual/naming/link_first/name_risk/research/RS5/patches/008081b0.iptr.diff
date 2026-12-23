@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/80/global_popheap_008081b0.cpp
++++ b/rebuild/src/compiled/00/80/global_popheap_008081b0.cpp
+@@ -18,16 +18,17 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerThing(const CIntelligentPointerThing& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
++class CThing;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer<CThing>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++    FABLE_FORCEINLINE CIntelligentPointer<CThing>& operator=(const CIntelligentPointer<CThing>& other) { SetPItem(other.GetPItem()); return *this; }
+ };
+ struct CDoNotUseBinaryPredicate { };
+-void __fastcall __adjust_heap(CIntelligentPointerThing* first, long holeIndex, long len,
+-                              CIntelligentPointerThing value, CDoNotUseBinaryPredicate comp);   // 0x00807520
+-void __fastcall __pop_heap(CIntelligentPointerThing* first, CIntelligentPointerThing* last, CIntelligentPointerThing* result,
+-                           CIntelligentPointerThing value, CDoNotUseBinaryPredicate comp, long*)
++void __fastcall __adjust_heap(CIntelligentPointer<CThing>* first, long holeIndex, long len,
++                              CIntelligentPointer<CThing> value, CDoNotUseBinaryPredicate comp);   // 0x00807520
++void __fastcall __pop_heap(CIntelligentPointer<CThing>* first, CIntelligentPointer<CThing>* last, CIntelligentPointer<CThing>* result,
++                           CIntelligentPointer<CThing> value, CDoNotUseBinaryPredicate comp, long*)
+ {
+     *result = *first;
+     __adjust_heap(first, 0, long(last - first), value, comp);

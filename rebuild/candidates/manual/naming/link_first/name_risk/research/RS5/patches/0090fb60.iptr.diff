@@ -1,0 +1,42 @@
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtInn_GetSeat_0090fb60.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtInn_GetSeat_0090fb60.cpp
+@@ -77,21 +77,25 @@
+ unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
+ 
+ struct CBaseIntelligentPointerCtor {            // the full CBaseIntelligentPointer interface (converting temporaries)
+-    virtual void v00();
+     CThing* m_pItem;                            // +0x04
+     CBaseIntelligentPointerCtor();              // 0x00A01B10
+     CThing* GetPItem() const;                   // 0x00A01B50
+     void SetPItem(CThing* item);                // 0x00A01B90
+-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
++    virtual ~CBaseIntelligentPointerCtor();             // 0x00A01C10
+ };
+ 
+ // `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment (the landed
+ // 0x00902045 shape): base constructor, the derived vtable store, SetPItem on the temporary, GetPItem from it,
+ // SetPItem on the member, destructor.
+-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
+-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
+-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
++class CThingObject;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (0065d7ba)
++template<> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointerCtor { public:
++    FABLE_FORCEINLINE CIntelligentPointer(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
++    FABLE_FORCEINLINE CIntelligentPointer<CThingObject>& operator=(const CIntelligentPointer<CThingObject>& other) { SetPItem(other.GetPItem()); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ class CThingObject;
+ class CTCTavern { public:                              // interface type 0xAB
+@@ -110,7 +114,7 @@
+ };
+ 
+ struct CAIStateGroup_MinionSitAtInn : CAIStateGroupBase {
+-    CIntelligentPointerThing PSeat;             // +0x14 CIntelligentPointer<CThingObject>
++    CIntelligentPointer<CThingObject> PSeat;             // +0x14 CIntelligentPointer<CThingObject>
+     protected:
+     virtual void GetSeat(CThing* owner);
+     public:

@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/91/CAIStateGroupKidHurtSelfRunToMother_SendMessageToMother_00915290.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupKidHurtSelfRunToMother_SendMessageToMother_00915290.cpp
+@@ -138,14 +138,14 @@
+ };
+ }
+ 
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+ 
+ namespace NEntityEvents {
+ class CEventChildHurtGoToMother : public NEntityEvents::CEventBase { public:   // vtable 0x0128FA80
+-    CIntelligentPointerConstThing m_child;      // +0x08
++    CIntelligentPointer<const CThing> m_child;      // +0x08
+     virtual void v00();
+     FABLE_FORCEINLINE CEventChildHurtGoToMother(CThing* child) : NEntityEvents::CEventBase(), m_child(child) { }
+ };

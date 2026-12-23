@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/7b/CTCTavernTable_CTCTavernTable_007b8710.cpp
++++ b/rebuild/src/compiled/00/7b/CTCTavernTable_CTCTavernTable_007b8710.cpp
+@@ -52,6 +52,7 @@
+     long  ActionPointMaidStrlen;                // +0x58
+     bool  AvailableForUse;                      // +0x5c
+     CTCTavernTable(CThing& owner);
++    public: virtual ~CTCTavernTable();   // its own function in retail
+ };
+ 
+ CTCTavernTable::CTCTavernTable(CThing& owner)

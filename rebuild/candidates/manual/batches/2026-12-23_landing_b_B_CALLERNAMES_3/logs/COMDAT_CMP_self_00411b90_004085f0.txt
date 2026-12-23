@@ -1,0 +1,12 @@
+selection	2	2	same
+size	323	323	same
+value	0	0	same
+bytes	b8e9aefd83974cdb0fddbc495cdb9b9cbabbe022	b8e9aefd83974cdb0fddbc495cdb9b9cbabbe022	same
+relocs	6	6	same
+  reloc	+5a	type 20	_malloc
+  reloc	+74	type 20	??$__uninitialized_copy@PBVCActionInputControl@@PAV1@@std@@YIPAVCActionInputControl@@PBV1@0PAV1@ABU__false_type@0@@Z
+  reloc	+80	type 20	_free
+  reloc	+d2	type 20	??$__copy@PBVCActionInputControl@@PAV1@H@std@@YIPAVCActionInputControl@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+f8	type 20	??$__copy@PBVCActionInputControl@@PAV1@H@std@@YIPAVCActionInputControl@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+12d	type 20	??$__uninitialized_copy@PBVCActionInputControl@@PAV1@@std@@YIPAVCActionInputControl@@PBV1@0PAV1@ABU__false_type@0@@Z
+IDENTICAL

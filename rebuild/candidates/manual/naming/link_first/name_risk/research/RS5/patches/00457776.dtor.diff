@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesPhysicalShieldDef_CSpecialAbilitiesPhysicalShieldDef_00457776.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesPhysicalShieldDef_CSpecialAbilitiesPhysicalShieldDef_00457776.cpp
+@@ -60,6 +60,7 @@
+     CRetailVector<float> ManaDamage;                    // +0x138
+     bool                 ShieldCoversCarriedItems;      // +0x144
+     CSpecialAbilitiesPhysicalShieldDef();
++    public: virtual ~CSpecialAbilitiesPhysicalShieldDef();   // its own function in retail
+ };
+ CSpecialAbilitiesPhysicalShieldDef::CSpecialAbilitiesPhysicalShieldDef()
+ {

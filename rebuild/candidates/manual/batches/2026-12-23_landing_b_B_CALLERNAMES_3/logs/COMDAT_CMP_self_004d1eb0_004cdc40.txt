@@ -1,0 +1,7 @@
+selection	2	2	same
+size	84	84	same
+value	0	0	same
+bytes	51b6395795135fa8f14f14aadd1ee3408e08dac4	51b6395795135fa8f14f14aadd1ee3408e08dac4	same
+relocs	1	1	same
+  reloc	+45	type 20	?push_back@?$CArray@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@@QAEXABU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@Z
+IDENTICAL

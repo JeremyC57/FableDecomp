@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskSecuritySweep_IsRunnable_0093fbc0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskSecuritySweep_IsRunnable_0093fbc0.cpp
+@@ -23,11 +23,15 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x0128B098
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++class CVillageTaskSecuritySweep;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (008fea95)
++template<> class CIntelligentPointer<CVillageTaskSecuritySweep> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x0128B098
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CVillageTaskSecuritySweep>& operator=(const CIntelligentPointer<CVillageTaskSecuritySweep>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ class CTCVillage { public:
+     CThing* GetSecuritySweepThing(CThing* creature);   // 0x006590F4
+@@ -55,7 +59,7 @@
+ 
+ struct CAIStateGroup_VillageTaskSecuritySweep : CAIStateGroupBase {
+     CTCVillager* PVillager;                     // +0x14 the creature's villager component
+-    CIntelligentPointerThing PTaskThing;        // +0x18 CIntelligentPointer<CThing>
++    CIntelligentPointer<CVillageTaskSecuritySweep> PTaskThing;        // +0x18 CIntelligentPointer<CThing>
+     virtual bool IsRunnable();
+ };
+ 

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_CTCHeroAttachableAppearanceModifiers_00706d10.cpp
++++ b/rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_CTCHeroAttachableAppearanceModifiers_00706d10.cpp
+@@ -121,6 +121,7 @@
+     CModifierListVector                          AppearanceModifiers;      // +0x30
+     CRetailVector<CModifierGraphic>              Graphics;                 // +0x3c
+     CTCHeroAttachableAppearanceModifiers(CThing& owner);
++    public: virtual ~CTCHeroAttachableAppearanceModifiers();   // its own function in retail
+ };
+ 
+ CTCHeroAttachableAppearanceModifiers::CTCHeroAttachableAppearanceModifiers(CThing& owner)

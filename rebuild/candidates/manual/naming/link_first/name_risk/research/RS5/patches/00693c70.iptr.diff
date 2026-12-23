@@ -1,0 +1,52 @@
+--- a/rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693c70.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693c70.cpp
+@@ -32,13 +32,16 @@
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CCreaturePointer : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CCreaturePointer(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    CIntelligentPointer(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
+ };
+-struct CThingPointer : CBaseIntelligentPointer {        // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CThingPointer() : CBaseIntelligentPointer() {}
++class CBaseObject;
++#pragma optimize("",on)
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:        // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer() : CBaseIntelligentPointer() {}
+ };
+ class CCPPointerInfo { public:
+     long Count;
+@@ -98,7 +101,7 @@
+ };
+ 
+ class CCreatureActionBase : public CBaseObject { public:  // vtable 0x01259D24
+-    CCreaturePointer       PCreature;                   // +0x08
++    CIntelligentPointer<CThingCreatureBase>       PCreature;                   // +0x08
+     long                   TotalTime;                   // +0x10
+     long                   ActionTime;                  // +0x14
+     long                   AnimDelayTime;               // +0x18
+@@ -106,7 +109,7 @@
+     long                   InterruptionGroupID;         // +0x20
+     long                   InterruptionPriority;        // +0x24
+     long                   ActionID;                    // +0x28
+-    CThingPointer          PItemRemoved;                // +0x2c
++    CIntelligentPointer<CThing>          PItemRemoved;                // +0x2c
+     CSoundPair             Sounds;                      // +0x34
+     unsigned long          PlayingSoundID;              // +0x3c
+     float                  RunningTimeSeconds;          // +0x40
+@@ -125,7 +128,7 @@
+     CAnimationEntryPointer PPreceedingPAnimEntry;       // +0x7c
+     CVector<CActionEventPointer> ActionEvents;                // +0x84
+     CCutSceneEventMap      CutSceneEvents;              // +0x90
+-    CVector<CThingPointer> DependentThings;             // +0x9c
++    CVector<CIntelligentPointer<CThing> > DependentThings;             // +0x9c
+     virtual void v00();
+     static long NextActionID;               // 0x013BA8B4
+     CCreatureActionBase(CThingCreatureBase& creature, const CSoundPair& sounds, long interruptionGroupID, long interruptionPriority);

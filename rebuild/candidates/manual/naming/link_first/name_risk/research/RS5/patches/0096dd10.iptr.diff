@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/96/NCreatureModeCModeScreamerAggressive_CModeScreamerAggressive_0096dd10.cpp
++++ b/rebuild/src/compiled/00/96/NCreatureModeCModeScreamerAggressive_CModeScreamerAggressive_0096dd10.cpp
+@@ -43,14 +43,15 @@
+ };
+ 
+ struct CBaseIntelligentPointer {           // 8 bytes: vptr + the pointed-to item
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     CBaseObject* m_pItem;                  // +4
+     CBaseIntelligentPointer();             // 0x00A01B10
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+     CIntelligentPointer() { }
+     CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+ };
+@@ -65,8 +66,8 @@
+ 
+ struct CModeScreamerAggressive : CModeStandBase {   // vtable 0x012681EC
+     CAnimFilterOfGroup  Filter;            // +0x68
+-    CIntelligentPointer PEffect;           // +0x74
+-    CIntelligentPointer PTarget;           // +0x7c
++    CIntelligentPointer<CThing> PEffect;           // +0x74
++    CIntelligentPointer<CThing> PTarget;           // +0x7c
+     virtual void v00();
+     CModeScreamerAggressive(CThing& thing, CThing& target);
+ };

@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_InitStateGroup_0094c7e0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_InitStateGroup_0094c7e0.cpp
+@@ -17,10 +17,11 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<..>, vtable 0x01244344
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++class CThingBuilding;
++template<> class CIntelligentPointer<CThingBuilding> : public CBaseIntelligentPointer {
++ public:      // CIntelligentPointer<..>, vtable 0x01244344
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingBuilding>& operator=(const CIntelligentPointer<CThingBuilding>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ 
+ class CAIStateGroupBase { public:
+@@ -35,7 +36,7 @@
+ };
+ 
+ struct CAIStateGroup_GoToPub : CAIStateGroupBase {
+-    CIntelligentPointerThing PBaseThing;            // +0x14
++    CIntelligentPointer<CThingBuilding> PBaseThing;            // +0x14
+     unsigned char _pad_0x1c[0xa8 - 0x1c];           // +0x1c..+0xa7
+ protected:
+     virtual void InitStateGroup(const CWorld& world, CThingAICreature& creature);   // 0x00947DB0
+@@ -53,5 +54,5 @@
+     CAIStateGroup_GoToPub::InitStateGroup(world, creature);
+     TimeNextReactToPlayer = 0;
+     WasAllowedToFollowPlayer = false;
+-    PBaseThing = CIntelligentPointerThing(0);
++    PBaseThing = CIntelligentPointer<CThingBuilding>(0);
+ }
+\ No newline at end of file

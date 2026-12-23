@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/8b/CCreatureActionCastWillReclaimUndeadFollower_CCreatureActionCastWillReclaimUndeadFollower_008be820.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionCastWillReclaimUndeadFollower_CCreatureActionCastWillReclaimUndeadFollower_008be820.cpp
+@@ -12,15 +12,17 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     CBaseObject* GetPItem() const;         // 0x00A01B50
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++class CThingGameObject;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThingGameObject> : public CBaseIntelligentPointer {
++ public:
++    CIntelligentPointer(const CIntelligentPointer<CThingGameObject>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+ struct CBase_0062f3b0 {
+@@ -30,7 +32,7 @@
+ 
+ class CCreatureAction_CastWillReclaimUndeadFollower : public CBase_0062f3b0 { public:
+     unsigned char _pad[0x110];
+-    CIntelligentPointer m_target;                       // +0x114
++    CIntelligentPointer<CThingGameObject> m_target;                       // +0x114
+     virtual void v00();
+     CCreatureAction_CastWillReclaimUndeadFollower(const CCreatureAction_CastWillReclaimUndeadFollower& other);
+ };

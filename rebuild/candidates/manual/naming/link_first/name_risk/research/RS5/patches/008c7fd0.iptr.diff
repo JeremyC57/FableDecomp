@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingThrowWeapons_CCreatureActionBanditKingThrowWeapons_008c7fd0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingThrowWeapons_CCreatureActionBanditKingThrowWeapons_008c7fd0.cpp
+@@ -35,15 +35,18 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature() : CBaseIntelligentPointer() { }
+-    CIntelligentPointerCreature(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem(other.GetPItem()); return *this; }
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
++    CIntelligentPointer(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingCreatureBase>& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { SetPItem(other.GetPItem()); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ class CCreatureAction_BanditKingThrowWeapons : public CCreatureActionBase { public:   // vtable 0x0128193C
+-    CIntelligentPointerCreature Target;     // +0xa8 (PDB +0xb4)
++    CIntelligentPointer<CThingCreatureBase> Target;     // +0xa8 (PDB +0xb4)
+     virtual void v00();
+     CCreatureAction_BanditKingThrowWeapons(CThingCreatureBase& owner, CThingCreatureBase& target);
+ };
+@@ -51,5 +54,5 @@
+ CCreatureAction_BanditKingThrowWeapons::CCreatureAction_BanditKingThrowWeapons(CThingCreatureBase& owner, CThingCreatureBase& target)
+     : CCreatureActionBase(&owner, -1.0f, 0.75f, GetAnimationEntry(&owner, "BK_THROW_WEAPONS"), CSoundPair(), 0, 0)
+ {
+-    Target = CIntelligentPointerCreature(&target);
++    Target = CIntelligentPointer<CThingCreatureBase>(&target);
+ }
+\ No newline at end of file

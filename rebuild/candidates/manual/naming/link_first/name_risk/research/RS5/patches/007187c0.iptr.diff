@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/71/NCameraModesCScriptModuleGoToLookAt_CScriptModuleGoToLookAt_007187c0.cpp
++++ b/rebuild/src/compiled/00/71/NCameraModesCScriptModuleGoToLookAt_CScriptModuleGoToLookAt_007187c0.cpp
+@@ -26,13 +26,15 @@
+ }; } using NCameraModes::CScriptModuleBase;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     void* m_pThing;                        // +4
+     CBaseIntelligentPointer();             // 0x00A01B10
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();                    // own vtable (0x01237F1C)
++class CThing;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
+@@ -40,7 +42,7 @@
+ 
+ struct CScriptModuleGoToLookAt : CScriptModuleBase {
+     virtual void v00();                    // own vtable (0x012657D8)
+-    CIntelligentPointer m_pLookAtThing;    // +0x4C
++    CIntelligentPointer<const CThing> m_pLookAtThing;    // +0x4C
+     C3DVector           m_goToPosition;    // +0x54
+     C3DVector           m_lookAtPosition;  // +0x60
+     CScriptModuleGoToLookAt(const C3DVector& goTo, const C3DVector& lookAt);

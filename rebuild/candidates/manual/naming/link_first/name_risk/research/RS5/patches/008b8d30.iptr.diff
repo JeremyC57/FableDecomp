@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/8b/CCreatureActionScreamerDie_Initialise_008b8d30.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionScreamerDie_Initialise_008b8d30.cpp
+@@ -65,10 +65,10 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // vtable 0x01238C6C
++    CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThing>& operator=(const CIntelligentPointer<CThing>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
+ 
+ struct CTCInterface9 {                                // interface 9 component
+@@ -91,7 +91,7 @@
+     virtual void Initialise();                                // 0x00857520
+ };
+ class CCreatureAction_ScreamerDie : public CCombatActionBase { public:
+-    CIntelligentPointerThing PDieEffect;            // +0x114
++    CIntelligentPointer<CThing> PDieEffect;            // +0x114
+     void Initialise();
+ };
+ 
+@@ -111,7 +111,7 @@
+         found = ((CThing*)PCreature.GetPItem())->GetDef()->GetSubDef(&effects) && effects->GetEffectFromString("SCREAMER_DEATH", effect);
+         if (found) {
+             CThing* created = CTCDParticleEmitter::Create(effect, ((CThing*)PCreature.GetPItem())->GetPos(), false);
+-            PDieEffect = CIntelligentPointerThing(created);
++            PDieEffect = CIntelligentPointer<CThing>(created);
+         }
+     }
+     if (found) {

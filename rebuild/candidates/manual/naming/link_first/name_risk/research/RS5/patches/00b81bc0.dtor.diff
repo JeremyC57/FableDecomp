@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationManager_CEngineSimulationManager_00b81bc0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationManager_CEngineSimulationManager_00b81bc0.cpp
+@@ -77,6 +77,7 @@
+     unsigned long PausedStepsPending;              // +0x1074
+     virtual void v01();
+     CEngineSimulationManager();
++    public: virtual ~CEngineSimulationManager();   // its own function in retail
+ };
+ 
+ CEngineSimulationManager::CEngineSimulationManager()

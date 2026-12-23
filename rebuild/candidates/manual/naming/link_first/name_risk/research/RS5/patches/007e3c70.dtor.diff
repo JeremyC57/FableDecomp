@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/7e/CTCWillResponse_CTCWillResponse_007e3c70.cpp
++++ b/rebuild/src/compiled/00/7e/CTCWillResponse_CTCWillResponse_007e3c70.cpp
+@@ -54,6 +54,7 @@
+     bool IsEpicSpellable : 1;                           // +0x10 bit 6
+     virtual void VFunc00();
+     CTCWillResponse(CThing& thing);
++    public: virtual ~CTCWillResponse();   // its own function in retail
+ };
+ CTCWillResponse::CTCWillResponse(CThing& thing) : CTCBase(thing), PDef() {
+     if (ParentThing->PBaseDef.Object->GetSubDef(&PDef)) {

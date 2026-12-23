@@ -1,0 +1,6 @@
+# leaf ?push_back@?$vector@VCEmbeddedGraphic@CSubtitleRenderer@@V?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@@std@@QAEXABVCEmbeddedGraphic@CSubtitleRenderer@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+EQ	EQ	004935f8	a,b,c	pickany	31	31	y	y	??0CEmbeddedGraphic@CSubtitleRenderer@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$_Construct@VCEmbeddedGraphic@CSubtitleRenderer@@V12@@std@@YAXPAVCEmbeddedGraphic@CSubtitleRenderer@@ABV12@@Z

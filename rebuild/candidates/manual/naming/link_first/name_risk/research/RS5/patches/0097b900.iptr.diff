@@ -1,0 +1,70 @@
+--- a/rebuild/src/compiled/00/97/CAIStateGroupScorpionKing_IsRunnable_0097b900.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupScorpionKing_IsRunnable_0097b900.cpp
+@@ -53,16 +53,20 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {        // CIntelligentPointer<CThing> (vtable 0x01238C6C)
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:        // CIntelligentPointer<CThing> (vtable 0x01238C6C)
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThing>& operator=(const CIntelligentPointer<CThing>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase> (vtable 0x0123E7D8)
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++class CThingCreatureBase;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:     // CIntelligentPointer<CThingCreatureBase> (vtable 0x0123E7D8)
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingCreatureBase>& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ class CThingFilter_HasScriptName { public:
+     CCharString ScriptName;
+     CThingFilter_HasScriptName(const CCharString& name) : ScriptName(name) { }
+@@ -120,11 +124,11 @@
+ };
+ struct CThingVector12 { void* _M_start; void* _M_finish; void* _M_end_of_storage; };
+ struct CAIStateGroup_ScorpionKing : CAIStateGroupBase {
+-    CIntelligentPointerThing PArenaCentre;      // +0x14
++    CIntelligentPointer<CThing> PArenaCentre;      // +0x14
+     CThingVector12 TrapThings;                  // +0x1c (retail STLport vector: 12 bytes)
+     bool bIsRangeAttack;                        // +0x28
+     long ChargeCount;                           // +0x2c
+-    CIntelligentPointerCreature PEnemy;         // +0x30
++    CIntelligentPointer<CThingCreatureBase> PEnemy;         // +0x30
+     long EnemyKnockDownFrame;                   // +0x38
+     long HealthAtLastTailStrike;                // +0x3c
+     protected:
+@@ -139,20 +143,20 @@
+         CCharString name("ScorpionArenaCentre", -1);
+         PeekThingSearchTools().GetPFirstThing(CThingFilter_HasScriptName(name), &arena);
+     }
+-    PArenaCentre = CIntelligentPointerThing(arena);
++    PArenaCentre = CIntelligentPointer<CThing>(arena);
+     CTCEnemySource* source;
+     PBrain->PCreature->GetInterface(&source, 8);
+     CThing* enemy = source->GetEnemy();
+     if (enemy != 0) {
+         if (NCreatureAI::IsAwareOfThing((const CThingAICreature*)(PBrain->PCreature), enemy, false)) {
+-            PEnemy = CIntelligentPointerCreature(enemy);
++            PEnemy = CIntelligentPointer<CThingCreatureBase>(enemy);
+             HealthAtLastTailStrike = PBrain->PCreature->Health;
+             CThing* creature = PBrain->PCreature;
+             CCombatManager* combat = GetWorld().PCombatManager;
+             combat->RegisterCombatant(*(CThingCreatureBase*)creature, *(CThingCreatureBase*)(((CThing*)PEnemy.GetPItem())), true);
+             return true;
+         }
+-        PEnemy = CIntelligentPointerCreature(0);
++        PEnemy = CIntelligentPointer<CThingCreatureBase>(0);
+     }
+     return false;
+ }
+\ No newline at end of file

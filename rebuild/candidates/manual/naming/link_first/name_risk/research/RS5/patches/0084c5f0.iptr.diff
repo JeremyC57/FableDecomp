@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/84/CCreatureActionFillBucket_CCreatureActionFillBucket_0084c5f0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionFillBucket_CCreatureActionFillBucket_0084c5f0.cpp
+@@ -12,16 +12,21 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     CBaseObject* GetPItem() const;         // 0x00A01B50
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++class CThingAICreature;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6931)
++template<> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer {
++ public:
++    CIntelligentPointer(const CIntelligentPointer<CThingAICreature>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ class CCreatureActionBase { public:
+     virtual void v00();
+@@ -30,7 +35,7 @@
+ 
+ class CCreatureAction_FillBucket : public CCreatureActionBase { public:
+     unsigned char _pad[0xa4];
+-    CIntelligentPointer m_target;                       // +0xa8
++    CIntelligentPointer<CThingAICreature> m_target;                       // +0xa8
+     virtual void v00();
+     CCreatureAction_FillBucket(const CCreatureAction_FillBucket& other);
+ };

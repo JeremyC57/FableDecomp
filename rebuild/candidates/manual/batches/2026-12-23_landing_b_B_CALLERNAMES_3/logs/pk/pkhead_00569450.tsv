@@ -1,0 +1,17 @@
+# leaf ?_M_insert_overflow@?$vector@U?$pair@HVCWideString@@@FableVector_00569450@@@FableVector_00569450@@QAEXPAU?$pair@HVCWideString@@@2@ABU32@ABU__false_type@2@I_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??2@YIPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@FableVector_00569450@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@HVCWideString@@@FableVector_00569450@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0?$pair@HVCWideString@@@FableVector_00569450@@QAE@ABU01@@Z
+EQ_AMBIG	EQ	0040ec50	b,c	pickany	30	30	n	n	??_GCWideString@@QAEPAXI@Z
+EQ_AMBIG	EQ	0043dd40	c	pickany	30	30	n	n	??_GCWideString@@QAEPAXI@Z
+EQ_AMBIG	EQ	0043f960	c	pickany	30	30	n	n	??_GCWideString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	004852d1	c	pickany	30	28	n	n	??_GCWideString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	005d8135	c	pickany	30	28	n	n	??_GCWideString@@QAEPAXI@Z
+EQ_AMBIG	EQ	00a606f0	c	pickany	30	30	n	n	??_GCWideString@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?Size@?$vector@U?$pair@HVCWideString@@@FableVector_00569450@@@FableVector_00569450@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$max@I@FableVector_00569450@@YIABIABI0@Z
+NEQ	NEQ	00565400	a	strong	63	54	y	y	?__uninitialized_copy@FableVector_00569450@@YIPAU?$pair@HVCWideString@@@1@PBU21@0PAU21@ABU__false_type@1@@Z
+NEQ	NEQ	00565440	a	strong	50	50	y	y	?__uninitialized_fill_n@FableVector_00569450@@YIPAU?$pair@HVCWideString@@@1@PAU21@IABU21@ABU__false_type@1@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$pair@HVCWideString@@@FableVector_00569450@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?_Destroy@FableVector_00569450@@YIXPAU?$pair@HVCWideString@@@1@0ABU__false_type@1@@Z

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesEnflameDef_CSpecialAbilitiesEnflameDef_00457716.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesEnflameDef_CSpecialAbilitiesEnflameDef_00457716.cpp
+@@ -38,6 +38,7 @@
+     CSpecialAbilitiesEnflameDef();
+     unsigned char _scalars[0x5c];                       // +0x3c .. scalars, not constructed here
+     std::vector<float> RadiusOfEffect;           // +0x98
++    public: virtual ~CSpecialAbilitiesEnflameDef();   // its own function in retail
+ };
+ CSpecialAbilitiesEnflameDef::CSpecialAbilitiesEnflameDef()
+ {

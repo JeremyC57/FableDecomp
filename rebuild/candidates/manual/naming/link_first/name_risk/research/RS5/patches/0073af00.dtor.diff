@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/73/CTCCreatureModeManager_CTCCreatureModeManager_0073af00.cpp
++++ b/rebuild/src/compiled/00/73/CTCCreatureModeManager_CTCCreatureModeManager_0073af00.cpp
+@@ -60,6 +60,7 @@
+     CTCCreatureModeManager(CThing& parent);
+ public:
+     bool AddMode(unsigned long);   // 0x0073AE10
++    public: virtual ~CTCCreatureModeManager();   // its own function in retail
+ };
+ 
+ CTCCreatureModeManager::CTCCreatureModeManager(CThing& parent)

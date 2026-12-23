@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/68/unattributed_AssignTarget006873d0_006873d0.cpp
++++ b/rebuild/src/compiled/00/68/unattributed_AssignTarget006873d0_006873d0.cpp
+@@ -12,7 +12,6 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+     CBaseIntelligentPointer();             // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+@@ -21,8 +20,10 @@
+     CBaseObject* GetPItem() const;   // 0x00A01B50
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++class CThing;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
+@@ -34,7 +35,7 @@
+ 
+ void CClass_006873d0::AssignTarget_006873d0(CBaseObject* thing)
+ {
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThing> pointer;
+     pointer.SetPItem(thing);
+     m_target.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file

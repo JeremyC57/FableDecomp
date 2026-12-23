@@ -1,0 +1,44 @@
+--- a/rebuild/src/compiled/00/91/CAIStateGroupGuard_Update_00911630.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupGuard_Update_00911630.cpp
+@@ -130,14 +130,15 @@
+ struct CAIStateGroupBaseW : CAIStateGroupBase {
+ };
+ 
+-struct CIntelligentPointerTarget : CBaseIntelligentPointer {        // vtable 0x0125C29C
+-    virtual void v00();
+-    CIntelligentPointerTarget(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++class CThingGameObject;
++template<> class CIntelligentPointer<const CThingGameObject> : public CBaseIntelligentPointer {
++ public:        // vtable 0x0125C29C
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+ 
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {     // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing(const CBaseIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:     // CIntelligentPointer<const CThing>, vtable 0x01237F1C
++    CIntelligentPointer(const CBaseIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
+ };
+ 
+ enum EAIActionRepeat { AI_ACTION_REPEAT_NONE, AI_ACTION_REPEAT_ONCE };
+@@ -149,8 +150,8 @@
+ #include "engine/CThingAICreature.h"
+ 
+ struct CAIStateGroupBaseA : CAIStateGroupBase {
+-    EAIActionReturn AIAction_LookAtThing(EAIActionRepeat repeat, CIntelligentPointerConstThing target, long frames, float speed);   // 0x0097D6F0
+-    EAIActionReturn AIAction_MoveToThingProximity(EAIActionRepeat repeat, CIntelligentPointerConstThing target, float proximity,
++    EAIActionReturn AIAction_LookAtThing(EAIActionRepeat repeat, CIntelligentPointer<const CThing> target, long frames, float speed);   // 0x0097D6F0
++    EAIActionReturn AIAction_MoveToThingProximity(EAIActionRepeat repeat, CIntelligentPointer<const CThing> target, float proximity,
+         bool* pArrived, EMovementType movement, bool a, bool b, bool c, bool d, float e);    // 0x0097E380
+ };
+ 
+@@ -160,7 +161,7 @@
+ 
+ void CAIStateGroup_Guard::Update()
+ {
+-    CIntelligentPointerTarget target((CThing*)((const CThingAICreature*)PBrain->PCreature)->PeekPLoudestDetectableSound());
++    CIntelligentPointer<const CThingGameObject> target((CThing*)((const CThingAICreature*)PBrain->PCreature)->PeekPLoudestDetectableSound());
+     if (((CThing*)target.GetPItem())) {
+         if (AIAction_LookAtThing(AI_ACTION_REPEAT_ONCE, target, 0x11, 0.0027777f) == AI_ACTION_RETURN_SUCCEEDED) {
+             bool arrived = false;

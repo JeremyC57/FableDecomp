@@ -1,0 +1,7 @@
+# leaf ??$__uninitialized_copy@PBVCLevelFiles@CObject@CLevelLoader@@PAV123@@std@@YIPAVCLevelFiles@CObject@CLevelLoader@@PBV123@0PAV123@ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCAFile@@@@QAE@ABV0@@Z
+EQ	EQ	0050d5b0	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCAFile@@@@QAEXXZ
+EQ	EQ	0050d700	c	pickany	53	53	n	n	??1?$CCountedPointer@VCAFile@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	??0CLevelFiles@CObject@CLevelLoader@@QAE@ABV012@@Z
+NOADDR	NOADDR	-	-	pickany	71	-	n	n	??$_Construct@VCLevelFiles@CObject@CLevelLoader@@V123@@std@@YAXPAVCLevelFiles@CObject@CLevelLoader@@ABV123@@Z

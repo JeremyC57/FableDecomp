@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/94/CAIStateGroupWorkAtSchool_Update_009432c0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupWorkAtSchool_Update_009432c0.cpp
+@@ -59,9 +59,10 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // vtable 0x01244344
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) { SetPItem((CBaseObject*)item); }
++class CThingBuilding;
++template<> class CIntelligentPointer<CThingBuilding> : public CBaseIntelligentPointer {
++ public:   // vtable 0x01244344
++    CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+ };
+ class CThingCreatureBase : public CThing { public:
+     unsigned char _pad91[0x170 - 0x68];
+@@ -131,7 +132,7 @@
+ 
+ void CAIStateGroup_WorkAtSchool::Update()
+ {
+-    CIntelligentPointerThing school(((CThing*)GetCreature()->Workplace.GetPItem()));
++    CIntelligentPointer<CThingBuilding> school(((CThing*)GetCreature()->Workplace.GetPItem()));
+     if (!((CThing*)school.GetPItem())) {
+         Terminate();
+         return;

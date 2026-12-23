@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/92/CAIStateGroupMinionFindPersonalSpace_IsRunnable_0092e950.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupMinionFindPersonalSpace_IsRunnable_0092e950.cpp
+@@ -127,14 +127,17 @@
+     unsigned char _pad[0x20];
+     CThingSearchTools* m_pSearchTools;          // +0x20
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingCreatureBase>
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingCreatureBase>& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ struct CAIStateGroup_MinionFindPersonalSpace : CAIStateGroupBase {
+-    CIntelligentPointerCreature PSpaceInvader;  // +0x14
++    CIntelligentPointer<CThingCreatureBase> PSpaceInvader;  // +0x14
+     bool IsSpaceInvader(CThingCreatureBase* creature);  // 0x0092E890
+     CThingCreatureBase* GetCreature() const { return (CThingCreatureBase*)PBrain->PCreature; }
+     virtual bool IsRunnable();
+@@ -171,7 +174,7 @@
+         for (CThingCreatureBase** it = found.m_pFirst; it != found.m_pLast; ++it) {
+             CThingCreatureBase* creature = *it;
+             if (IsSpaceInvader(creature)) {
+-                PSpaceInvader = CIntelligentPointerCreature(creature);
++                PSpaceInvader = CIntelligentPointer<CThingCreatureBase>(creature);
+                 return true;
+             }
+         }

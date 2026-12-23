@@ -1,0 +1,6 @@
+# leaf ?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Save@CSubDefInfo@CDefClassBase@@QBEXAAVCDataOutputStream@@@Z
+EQ	EQ	009acab0	b,c	pickany	74	74	n	n	?InternalSaveBinary@CDefClassBase@@UAEXAAVCDataOutputStream@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?Sort@CSubDefInfoMap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@CSubDefInfoMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACSubDefInfoMap@@QAEAAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@K@Z

@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_OnReplace_0090ca60.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_OnReplace_0090ca60.cpp
+@@ -183,14 +183,18 @@
+ public:
+     static long __fastcall GetFrame();   // 0x0049D870
+ };
+-struct CIntelligentPointerGossip : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase> (vtable 0x0123E7E0)
+-    virtual void v00();
+-    CIntelligentPointerGossip(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerGossip& operator=(const CIntelligentPointerGossip& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
++class CThingAICreature;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6931)
++template<> class CIntelligentPointer<CThingAICreature> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingCreatureBase> (vtable 0x0123E7E0)
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingAICreature>& operator=(const CIntelligentPointer<CThingAICreature>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++};
++class CBaseObject;
++#pragma optimize("",on)
+ class CTCGossip { public:                              // interface 0xC1
+     unsigned char _pad[0x0c];
+-    CIntelligentPointerGossip PGossipTarget;    // +0x0c
++    CIntelligentPointer<CThingAICreature> PGossipTarget;    // +0x0c
+ };
+ class CTCCreatureModeManager { public:         // interface 0x31 (Ego_r.pdb class name)
+     void RemoveMode(unsigned long mode);        // 0x0073ABA0
+@@ -216,7 +220,7 @@
+         GetWorld().GetPMessageManager()->RemoveMessage(message);
+     CTCGossip* gossip;
+     PBrain->PCreature->GetInterfaceV(&gossip, 0xc1);
+-    gossip->PGossipTarget = CIntelligentPointerGossip(0);
++    gossip->PGossipTarget = CIntelligentPointer<CThingAICreature>(0);
+     CTCCreatureModeManager* modes;
+     PBrain->PCreature->GetInterfaceV(&modes, 0x31);
+     modes->RemoveMode(0x1b);

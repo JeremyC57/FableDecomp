@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/c1/CNavButton_CNavButton00c10320dtor_00c10320.cpp
++++ b/rebuild/src/compiled/00/c1/CNavButton_CNavButton00c10320dtor_00c10320.cpp
+@@ -20,7 +20,7 @@
+     ~CMember_00c17b10();                     // 0x00C17B10
+ };
+ 
+-struct CRoot_00c10320 {                    // vtable 0x012B1AB0 (folded)
++struct CTypedListBase {                    // vtable 0x012B1AB0 (folded)
+     virtual void v00();
+     virtual void v04();
+     virtual void v08();
+@@ -34,15 +34,19 @@
+     virtual void v28();
+     virtual IEntry_00c10320* First();      // slot 0x2c
+     CMember_00c17b10* m_pNode;               // +4
+-    ~CRoot_00c10320() { }
++    ~CTypedListBase() { }
+ };
+ 
+-struct CContainerA_00c10320 : CRoot_00c10320 {   // vtable 0x012B1C40: the button's own list
++struct CVtable_012b1d50 : CTypedListBase {   // the typed list below CContainerA_00c10320
++    virtual void v00();
++    ~CVtable_012b1d50() { }
++};
++struct CContainerA_00c10320 : CVtable_012b1d50 {   // vtable 0x012B1C40: the button's own list
+     CMember_00c17b10 m_node;                 // +8
+     ~CContainerA_00c10320() { }
+ };
+ 
+-struct CContainerB_00c10320 : CRoot_00c10320 {   // vtable 0x012B1B78: the member list at +0x10
++struct CContainerB_00c10320 : CTypedListBase {   // vtable 0x012B1B78: the member list at +0x10
+     CMember_00c17b10 m_node;                 // +8
+     ~CContainerB_00c10320() { }
+ };

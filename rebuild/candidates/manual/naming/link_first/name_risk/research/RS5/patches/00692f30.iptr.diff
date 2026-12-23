@@ -1,0 +1,42 @@
+--- a/rebuild/src/compiled/00/69/CCreatureActionBase_GetPrecedingAction_00692f30.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionBase_GetPrecedingAction_00692f30.cpp
+@@ -40,9 +40,9 @@
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointer_CThing : CBaseIntelligentPointer {
+- CIntelligentPointer_CThing() {}
+- CIntelligentPointer_CThing(CThing* p){SetPItem((CBaseObject*)p);}
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:
++ CIntelligentPointer() {}
++ CIntelligentPointer(CThing* p){SetPItem((CBaseObject*)p);}
+ };
+ struct CIntelligentPointer_CThingCreatureBase : CBaseIntelligentPointer {
+  CIntelligentPointer_CThingCreatureBase() {}
+@@ -152,7 +152,7 @@
+     virtual bool WaitForMeshToLoad() const; // native slot69 00692840
+  CIntelligentPointer_CThingCreatureBase PCreature;
+  long TotalTime,ActionTime,AnimDelayTime,FramesRunning,InterruptionGroupID,InterruptionPriority,ActionID;
+- mutable CIntelligentPointer_CThing PItemRemoved;
++ mutable CIntelligentPointer<CThing> PItemRemoved;
+  CSoundPair Sounds;
+  unsigned long PlayingSoundID;
+  float RunningTimeSeconds,LastRunningTimeSeconds;
+@@ -164,7 +164,7 @@
+  CAnimationEntryPointer PAnimEntry,PPreceedingPAnimEntry;
+  CActionVector<CActionEventPointer> ActionEvents;
+  CCutSceneEventMap CutSceneEvents;
+- CActionVector<CIntelligentPointer_CThing> DependentThings;
++ CActionVector<CIntelligentPointer<CThing> > DependentThings;
+  bool HasPrecedingAction() const; //0x00692EC0
+  void GetPrecedingAction(CCreatureActionBase*&) const;
+  void SetAnimation(const CAnimationEntry&,float,float); //0x00693030
+@@ -188,7 +188,7 @@
+   creature->GetCarrying(&carrying);
+   {
+    CThing* heldThing=carrying->GetThingInPrimarySlot();
+-   CIntelligentPointer_CThing held(heldThing);
++   CIntelligentPointer<CThing> held(heldThing);
+    PItemRemoved.SetPItem((CBaseObject*)(((CThing*)held.GetPItem())));
+   }
+   void* storage=::operator new(sizeof(CCreatureAction_SheatheItemToInventory));

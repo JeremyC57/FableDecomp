@@ -1,0 +1,44 @@
+--- a/rebuild/src/compiled/00/8b/CCreatureActionCastWillDrainLifeSpell_PerformAction_008ba7f0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionCastWillDrainLifeSpell_PerformAction_008ba7f0.cpp
+@@ -28,10 +28,10 @@
+ class CThing;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerThing(const CIntelligentPointerThing& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
+-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(CIntelligentPointerThing other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer<CThing>& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
++    FABLE_FORCEINLINE CIntelligentPointer<CThing>& operator=(CIntelligentPointer<CThing> other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ 
+ #include "engine/CVectorMap.h"
+@@ -42,7 +42,7 @@
+     long _pad04;
+     CBaseIntelligentPointer PCreature;          // +0x08 (the owning creature)
+     unsigned char _pad10[0x2c - 0x10];
+-    CIntelligentPointerThing PItemRemoved;      // +0x2c (CCreatureActionBase, Ego_r.pdb name; the spell's target thing)
++    CIntelligentPointer<CThing> PItemRemoved;      // +0x2c (CCreatureActionBase, Ego_r.pdb name; the spell's target thing)
+     unsigned char _pad34[0xa8 - 0x34];
+     CBaseIntelligentPointer PTarget;            // +0xa8
+     unsigned char _padb0[0x114 - 0xb0];
+@@ -60,7 +60,7 @@
+ };
+ class CTCDrainLife { public:
+     unsigned char _pad00[0x14];
+-    CIntelligentPointerThing PTarget;           // +0x14
++    CIntelligentPointer<CThing> PTarget;           // +0x14
+     void SetAICast(long level, long power);     // 0x007C3040
+ };
+ 
+@@ -79,7 +79,7 @@
+             casting->SetSpellTarget(((CThing*)PTarget.GetPItem()));
+             if (((CThing*)PCreature.GetPItem())->GetType() == 1)
+                 drain->SetAICast(SpellLevel, SpellPower);
+-            CIntelligentPointerThing target = PItemRemoved;
++            CIntelligentPointer<CThing> target = PItemRemoved;
+             if (((CThing*)target.GetPItem()) && !((CThing*)target.GetPItem())->IsDead())
+                 drain->PTarget = target;
+         }

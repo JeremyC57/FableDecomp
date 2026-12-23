@@ -1,5 +1,5 @@
 // std::__find(first, last, const CIntelligentPointer<const CThing>& val, const input_iterator_tag&) -- STLport linear search of a list of intelligent thing pointers for the node holding the same thing as val
-// Leaf: __find
+// Leaf: ??$__find@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@V?$CIntelligentPointer@VCThing@@@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0ABV?$CIntelligentPointer@VCThing@@@@ABUinput_iterator_tag@0@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe @ 0x0069CAF0, 60 bytes, `ret 0Ch`: __fastcall with the hidden iterator result in ecx, val BY REFERENCE
 // in edx (kept in ebx) and first / last / the unused category tag on the stack. Call sites 0x006984E5, 0x0069923C,
@@ -47,7 +47,7 @@ InputIter __fastcall __find(InputIter first, InputIter last, const T& val, const
         ++first;
     return first;
 }
-typedef CIntelligentPointer<const CThing> CThingPointer;
+typedef CIntelligentPointer<CThing> CThingPointer;
 typedef _List_iterator<CThingPointer, _Nonconst_traits<CThingPointer> > _ThingListIter;
 template _ThingListIter __fastcall __find(_ThingListIter, _ThingListIter, const CThingPointer&, const input_iterator_tag&);
 }

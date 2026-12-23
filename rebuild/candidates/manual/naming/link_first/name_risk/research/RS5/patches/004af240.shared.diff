@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004af240.cpp
++++ b/rebuild/src/compiled/00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004af240.cpp
+@@ -1,5 +1,5 @@
+ // std::pair _Dest_val: release the second member, then tail-call the first
+-// Leaf: ?Destroy@Pair@@QAEXXZ
++// Leaf: ?DestroyPairMembers_004af240@Pair@@QAEXXZ
+ // (this+0x0 and this+0x4). __fastcall this=ecx. pack(1) pins the offsets.
+ #pragma pack(push,1)
+ struct Part { void Release(); };
+@@ -7,10 +7,10 @@
+     Part first;
+     char pad[0x3];
+     Part second;
+-    void Destroy();
++    void DestroyPairMembers_004af240();
+ };
+ #pragma pack(pop)
+-void Pair::Destroy() {
++void Pair::DestroyPairMembers_004af240() {
+     this->second.Release();
+     this->first.Release();
+ }
+\ No newline at end of file

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CThingMarkerDef_CThingMarkerDef_00454df4.cpp
++++ b/rebuild/src/compiled/00/45/CThingMarkerDef_CThingMarkerDef_00454df4.cpp
+@@ -70,6 +70,7 @@
+     float          ApproxMaxMeshHeight;                 // +0x64 (Ego_r +0x68)
+     CDefString     DefaultScriptName;                   // +0x68 (Ego_r +0x6C)
+     CDefString     DefaultScriptData;                   // +0x6C (Ego_r +0x70)
++    public: virtual ~CThingBaseDef();   // its own function in retail
+ };
+ #pragma pack(pop)
+ enum ESwitchTriggerType { };                      // Ego_r.pdb (enumerators not needed)

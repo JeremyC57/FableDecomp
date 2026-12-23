@@ -1,0 +1,23 @@
+# leaf ?RemoveCameraPoint@CGameCameraManager@@QAEXAAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0input_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0_List_iterator_base@std@@QAE@PAV_List_node_base@1@@Z
+EQ	EQ	0041c7a0	b	pickany	7	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??8_List_iterator_base@std@@QBE_NABV01@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9_List_iterator_base@std@@QBE_NABV01@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@V?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV01@@Z
+EQ	EQ	004a96f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+NOHOME_EQ	NOHOME_EQ	004a9710	nohome	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@V?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@PAV_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$iterator_category@V?$CIntelligentPointer@VCThing@@@@V?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@YA?AUbidirectional_iterator_tag@0@ABV?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@V?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@V?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@V?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEAAV01@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??$?8VCThing@@@@YA_NABV?$CIntelligentPointer@VCThing@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AV?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@V?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AV?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@V?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?erase@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AV?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@V?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@V32@@Z
+EQ	EQ	0069caf0	a	pickany	60	60	y	y	??$__find@V?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@V?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@V?$CIntelligentPointer@VCThing@@@@@std@@YI?AV?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@V?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@V10@0ABV?$CIntelligentPointer@VCThing@@@@ABUinput_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$find@V?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@V?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@V?$CIntelligentPointer@VCThing@@@@@std@@YA?AV?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@V?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@V10@0ABV?$CIntelligentPointer@VCThing@@@@@Z

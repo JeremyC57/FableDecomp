@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/78/CTCFlammable_CTCFlammable_00780820.cpp
++++ b/rebuild/src/compiled/00/78/CTCFlammable_CTCFlammable_00780820.cpp
+@@ -40,6 +40,7 @@
+     bool DamagePerPoint;                                    // +0x30
+     bool HasFirePoint;                                      // +0x31
+     CTCFlammable(CThing& thing);
++    public: virtual ~CTCFlammable();   // its own function in retail
+ };
+ 
+ CTCFlammable::CTCFlammable(CThing& thing)

@@ -1,0 +1,50 @@
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingTailPlunge_CModeScorpionKingTailPlunge_008d81f0.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingTailPlunge_CModeScorpionKingTailPlunge_008d81f0.cpp
+@@ -51,22 +51,26 @@
+ };
+ 
+ struct CBaseIntelligentPointer {           // 8 bytes: vptr + the pointed-to item
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     CBaseObject* PItem;                    // +4
+     CBaseIntelligentPointer();             // 0x00A01B10
+     void SetPItem(void* item);             // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing() { }
+-    CIntelligentPointerThing(CThing* item) { SetPItem(item); }
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:      // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer() { }
++    CIntelligentPointer(CThing* item) { SetPItem(item); }
+ };
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature() { }
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    CIntelligentPointer() { }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ template <class T> struct CAllocator {     // STLport allocator<T>: empty
+     CAllocator() { }
+@@ -111,9 +115,9 @@
+     bool                         bRecovering;        // +0x88
+     C3DVector                    TargetPos;          // +0x89
+     C3DVector                    TailPos;            // +0x95
+-    CIntelligentPointerCreature  PTarget;            // +0xa1
+-    CIntelligentPointerThing     PTailEmitter;       // +0xa9
+-    CIntelligentPointerThing     PDustTrailEmitter;  // +0xb1
++    CIntelligentPointer<CThingCreatureBase>  PTarget;            // +0xa1
++    CIntelligentPointer<CThing>     PTailEmitter;       // +0xa9
++    CIntelligentPointer<CThing>     PDustTrailEmitter;  // +0xb1
+     virtual void v00();
+     CModeScorpionKingTailPlunge(CThing& thing);
+ };

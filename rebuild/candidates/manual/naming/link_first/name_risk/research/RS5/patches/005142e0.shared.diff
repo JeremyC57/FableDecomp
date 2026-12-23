@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/51/CActiveFile_OnReadFinished_005142e0.cpp
++++ b/rebuild/src/compiled/00/51/CActiveFile_OnReadFinished_005142e0.cpp
+@@ -1,24 +1,12 @@
+-// CActiveFile::OnReadFinished @ 005142e0
+-// Leaf: OnReadFinished
+-// 56 8bf1 e8.. 8b36 85f6 7409 56 e8.. 83c404 5e c3
+-//   push esi; mov esi,ecx; call base(this); mov esi,[esi];
+-//   test esi,esi; je +; push esi; call free; add esp,4; pop esi; ret
++// std::list<CIntelligentPointer<CThingAICreature >, std::allocator<CIntelligentPointer<CThingAICreature > > > destructor
++// Leaf: ??1?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005142E0
++// Name: calls the same clear; ~_List_base lies below ~list in all 16 landed pairs; STLport names are in no PDB set: descriptive one-source.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "engine/CThingAICreature.h"
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ 
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-struct CActiveFile;
+-
+-// base method @ 0x510d40, __fastcall(this)
+-void __fastcall CActiveFile_base_00510d40(CActiveFile* self);
+-
+-struct CActiveFile {
+-    void* buffer; // +0
+-};
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_base_00510d40(self);
+-    void* p = self->buffer;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++template std::list<CIntelligentPointer<CThingAICreature >, std::allocator<CIntelligentPointer<CThingAICreature > > >::~list();
+\ No newline at end of file

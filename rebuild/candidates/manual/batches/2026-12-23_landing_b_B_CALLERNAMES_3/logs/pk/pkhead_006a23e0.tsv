@@ -1,0 +1,19 @@
+# leaf ?ResetAllCarriedThingsAsBypassFilter@CTCCarrying@NRemap006a23e0@@QAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0Ptr@NRemap006a23e0@@QAE@PAUObject@1@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0Ptr@NRemap006a23e0@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1Ptr@NRemap006a23e0@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??0Entry@NRemap006a23e0@@QAE@PAUObject@1@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0Entry@NRemap006a23e0@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1Entry@NRemap006a23e0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GEntry@NRemap006a23e0@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@NRemap006a23e0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0vector@NRemap006a23e0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0Objects@NRemap006a23e0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1Objects@NRemap006a23e0@@QAE@XZ
+NEQ	NEQ	006a2220	a	strong	287	161	y	y	?GetAllCarriedThings@CTCCarrying@NRemap006a23e0@@QAEXAAUObjects@2@@Z
+NEQ	NEQ	006a3950	a	pickany	347	282	y	y	??$_M_insert_overflow@U__false_type@NRemap006a23e0@@@vector@NRemap006a23e0@@QAEXPAUEntry@1@ABU21@ABU__false_type@1@HH@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GPtr@NRemap006a23e0@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?_Destroy@NRemap006a23e0@@YAXPAUEntry@1@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1vector@NRemap006a23e0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?push_back@vector@NRemap006a23e0@@QAEXABUEntry@2@@Z

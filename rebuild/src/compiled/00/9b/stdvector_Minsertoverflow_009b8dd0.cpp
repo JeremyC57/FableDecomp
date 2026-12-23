@@ -1,5 +1,5 @@
 // std::vector::_M_insert_overflow(pair* pos, const pair& x, const __false_type&, unsigned int fill_len, bool atend) -- (vector<pair<unsigned long, CDefinitionManager::CDefClassInfo> >) STLport grow path: allocate size + max(size, fill_len), copy the prefix, construct fill_len copies of x, copy the suffix unless atend, destroy and free the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@
+// Leaf: ?_M_insert_overflow@?$vector@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@V?$allocator@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@2@@std@@IAEXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@2@ABU32@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009B8DD0, 288 bytes, thiscall `ret 14h` (pos, &x, the tag reference, fill_len,
 //   atend). Called by the landed vector::push_back 0x009B9170 (`_M_insert_overflow(_M_finish, x, _IsPODType(), 1, true)`)
 //   and referenced from three unwind/descriptor sites. The catalog label "Vector_InsertRange_24byte_CSpeechFrame" is a
@@ -63,7 +63,11 @@ public:
         _M_finish = _M_start;
         _M_end_of_storage._M_data = _M_start + __n;
     }
-    ~_Vector_base() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+    ~_Vector_base()
+    {
+        if (_M_start != 0)
+            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+    }
     _Tp* _M_start;
     _Tp* _M_finish;
     _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;

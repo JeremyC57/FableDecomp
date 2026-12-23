@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4e/CTCSearchableContainer_CTCSearchableContainer_004e48a7.cpp
++++ b/rebuild/src/compiled/00/4e/CTCSearchableContainer_CTCSearchableContainer_004e48a7.cpp
+@@ -27,6 +27,7 @@
+ public:
+     CTCSearchableContainer(CThing& thing);
+     long NumberOfSearchesRemaining;                    // +0x1c
++    public: virtual ~CTCSearchableContainer();   // its own function in retail
+ };
+ CTCSearchableContainer::CTCSearchableContainer(CThing& thing)
+     : CTCContainerRewardHero(thing), NumberOfSearchesRemaining(0)

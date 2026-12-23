@@ -1,0 +1,67 @@
+--- a/rebuild/src/compiled/00/93/CAIStateGroupPerformAction_Update_009352c0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupPerformAction_Update_009352c0.cpp
+@@ -78,19 +78,23 @@
+ };
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     CThing* m_pItem;                            // +0x04
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     void SetPItem(CBaseObject* item);          // 0x00A01B90
+ };
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // vtable 0x01237F1C
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerConstThing(const CThing* item) { SetPItem((CBaseObject*)item); }
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:    // vtable 0x01237F1C
++    FABLE_FORCEINLINE CIntelligentPointer(const CThing* item) { SetPItem((CBaseObject*)item); }
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {      // vtable 0x0123E7D8
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerCreature(CThingCreatureBase* item) { SetPItem((CBaseObject*)item); }
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:      // vtable 0x0123E7D8
++    FABLE_FORCEINLINE CIntelligentPointer(CThingCreatureBase* item) { SetPItem((CBaseObject*)item); }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ class CCreatureActionBase { public:
+     virtual void v00();
+ };
+@@ -120,11 +124,11 @@
+     CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
+     protected: const CPlayerManager& PeekPlayerManager() const; public:   // 0x008FCF80 ?PeekPlayerManager@CAIStateGroupBase@@IBEABVCPlayerManager@@XZ (Ego_r / FableWin, engine/CAIStateGroupBase.h; NF153: was the stand-in GetPPlayerManager_008fcf80)
+     void Terminate();                           // 0x008FCF40
+-    long AIAction_LookAtThing(long repeat, CIntelligentPointerConstThing thing, long frames, float speed);   // 0x0097D6F0
++    long AIAction_LookAtThing(long repeat, CIntelligentPointer<const CThing> thing, long frames, float speed);   // 0x0097D6F0
+ protected:
+     EAIActionReturn AIAction_PerformAction(const CCreatureActionBase& action);   // 0x0097D8B0 (NF35: Ego_r + FableWin IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@@Z)
+ public:
+-    long AIAction_SpeakToTarget(long repeat, CIntelligentPointerCreature speaker, CIntelligentPointerConstThing target,
++    long AIAction_SpeakToTarget(long repeat, CIntelligentPointer<CThingCreatureBase> speaker, CIntelligentPointer<const CThing> target,
+         unsigned long speech, bool interrupt, long priority, bool wait);   // 0x00980BD0
+ };
+ // Respell (agent BEH63, the PerformAction unit): the base is the template CAIStateGroup_ScriptingBase<CAIStateGroupBase> (retail vftable 0x0128B044,
+@@ -154,7 +158,7 @@
+                 Terminate();
+                 return;
+             }
+-        } while (AIAction_LookAtThing(2, CIntelligentPointerConstThing(perceive->GetPerceivedThing()), 11, 0.013888889f) == 4
++        } while (AIAction_LookAtThing(2, CIntelligentPointer<const CThing>(perceive->GetPerceivedThing()), 11, 0.013888889f) == 4
+                 && IsAlive(perceive->GetPerceivedThing()));
+         Fired();
+     }
+@@ -173,8 +177,8 @@
+                 break;
+             }
+             case 2:
+-                result = AIAction_SpeakToTarget(2, CIntelligentPointerCreature(GetCreature()),
+-                    CIntelligentPointerConstThing(hero), 0, true, 0x93, false);
++                result = AIAction_SpeakToTarget(2, CIntelligentPointer<CThingCreatureBase>(GetCreature()),
++                    CIntelligentPointer<const CThing>(hero), 0, true, 0x93, false);
+                 break;
+             default:
+                 continue;

@@ -1,0 +1,15 @@
+??$_Construct@PAVCThing@@PAV1@@std@@YAXPAPAVCThing@@ABQAV1@@Z
+??$_Destroy@PAPAVCThing@@@std@@YAXPAPAVCThing@@0@Z
+??$__destroy@PAPAVCThing@@PAV1@@std@@YAXPAPAVCThing@@00@Z
+??$__destroy_aux@PAPAVCThing@@@std@@YAXPAPAVCThing@@0ABU__true_type@0@@Z
+??$fill_n@PAPAVCThing@@IPAV1@@std@@YAPAPAVCThing@@PAPAV1@IABQAV1@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__true_type@std@@QAE@XZ
+?_M_clear@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@00@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@PAVCThing@@@std@@QAEPAPAVCThing@@IPBX@Z
+?begin@?$vector@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@@@@QBEPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@@XZ
+?deallocate@?$allocator@PAVCThing@@@std@@QAEXPAPAVCThing@@I@Z
+?size@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBEIXZ
+?size@?$vector@U?$pair@JV?$CIntelligentPointer@VCThing@@@@@@@@QBEKXZ

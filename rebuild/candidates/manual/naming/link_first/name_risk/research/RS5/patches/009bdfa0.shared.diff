@@ -1,0 +1,42 @@
+--- a/rebuild/src/compiled/00/9b/CSubTitle_CSubTitle_009bdfa0.cpp
++++ b/rebuild/src/compiled/00/9b/CSubTitle_CSubTitle_009bdfa0.cpp
+@@ -1,14 +1,14 @@
+-// CSubTitle::~CSubTitle() -- destroy a movie subtitle: the sound name, the formatted text, then release the shared text entry
+-// Leaf: ??1CSubTitle
++// SubTitleOwner_009bdfa0::~SubTitleOwner_009bdfa0() -- destroy a movie subtitle: the sound name, the formatted text, then release the shared text entry
++// Leaf: ??1SubTitleOwner_009bdfa0@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009BDFA0, length 43 bytes, plain `ret`; no call or address references (an
+-// unreferenced COMDAT next to the landed CSubTitle copy ctor 0x009BDE00 / ??_GCSubTitle 0x009BDF10 and the list<CSubTitle>
++// unreferenced COMDAT next to the landed SubTitleOwner_009bdfa0 copy ctor 0x009BDE00 / ??_GCSubTitle 0x009BDF10 and the list<SubTitleOwner_009bdfa0>
+ // helpers of the CMovieSubtitles TU; 0x009BDE90 and 0x009BDFA0 are the same destructor emitted twice). The manifest label
+ // (_Dest_val<allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>>>) is propagated and wrong.
+ // Callees: CCharString::~CCharString @ 0x0099EAE0, CWideString::~CWideString @ 0x0099B510, the text entry's virtual
+ // slot 1 (+4, its self-delete).
+-// Layout: Ego_r.pdb CSubTitle {TextEntry +0, FormattedText +4, Sound +8, FrameStart, FrameEnd, StartTime, EndTime}, the
++// Layout: Ego_r.pdb SubTitleOwner_009bdfa0 {TextEntry +0, FormattedText +4, Sound +8, FrameStart, FrameEnd, StartTime, EndTime}, the
+ // model of the landed ??_GCSubTitle 0x009BDF10.
+-// Shape: the compiler-generated destructor (CSubTitle declares none) emitted out of line through a qualified explicit
++// Shape: the compiler-generated destructor (SubTitleOwner_009bdfa0 declares none) emitted out of line through a qualified explicit
+ // destructor call; members in reverse order, the CIVCountedPointer zeroes its object inside the non-null arm.
+ class CCharString {
+ public:
+@@ -43,7 +43,7 @@
+     }
+ };
+ 
+-struct CSubTitle {                                           // 0x1c bytes
++struct SubTitleOwner_009bdfa0 {                                           // 0x1c bytes
+     CIVCountedPointer<NGameText::CTextEntry> TextEntry;      // +0x00 CIVCountedPointer<const NGameText::CTextEntry>
+     CWideString FormattedText;                               // +0x04
+     CCharString Sound;                                       // +0x08
+@@ -53,7 +53,7 @@
+     float EndTime;                                           // +0x18
+ };
+ 
+-void DestroySubTitle(CSubTitle* subTitle)                    // emits the implicit destructor; not part of the retail body
++void DestroySubTitle(SubTitleOwner_009bdfa0* subTitle)                    // emits the implicit destructor; not part of the retail body
+ {
+-    subTitle->CSubTitle::~CSubTitle();
++    subTitle->SubTitleOwner_009bdfa0::~SubTitleOwner_009bdfa0();
+ }
+\ No newline at end of file

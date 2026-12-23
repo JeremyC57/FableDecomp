@@ -1,0 +1,45 @@
+--- a/rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693b30.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693b30.cpp
+@@ -18,13 +18,16 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ // Actual typed-pointer native single-slot vtables: Thing1238C6C->4A9710;Creature123E7D8->4D6915.
+-struct CIntelligentPointer_CThing : CBaseIntelligentPointer {
+- CIntelligentPointer_CThing() {}
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:
++ CIntelligentPointer() {}
+ };
+-struct CIntelligentPointer_CThingCreatureBase : CBaseIntelligentPointer {
+- CIntelligentPointer_CThingCreatureBase() {}
+- CIntelligentPointer_CThingCreatureBase(CThingCreatureBase* p) {SetPItem((CBaseObject*)p);}
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:
++ CIntelligentPointer() {}
++ CIntelligentPointer(CThingCreatureBase* p) {SetPItem((CBaseObject*)p);}
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ class CAnimationEntry { public:
+  long BankIndex; unsigned long AnimName,GroupName; void* Components;
+  CAnimationEntry(long,long,long,long); //0x005DED00
+@@ -128,9 +131,9 @@
+     virtual bool CanAnimationTransitionOut() const; // native slot67 006928B0
+     virtual void OnAnimationLoaded(); // native slot68 00692830
+     virtual bool WaitForMeshToLoad() const; // native slot69 00692840
+- public: CIntelligentPointer_CThingCreatureBase PCreature;
++ public: CIntelligentPointer<CThingCreatureBase> PCreature;
+  long TotalTime,ActionTime,AnimDelayTime,FramesRunning,InterruptionGroupID,InterruptionPriority,ActionID;
+- CIntelligentPointer_CThing PItemRemoved;
++ CIntelligentPointer<CThing> PItemRemoved;
+  CSoundPair Sounds;
+  unsigned long PlayingSoundID;
+  float RunningTimeSeconds,LastRunningTimeSeconds;
+@@ -142,7 +145,7 @@
+  CAnimationEntryPointer PAnimEntry,PPreceedingPAnimEntry;
+  CActionVector<CActionEventPointer> ActionEvents;
+  CCutSceneEventMap CutSceneEvents;
+- CActionVector<CIntelligentPointer_CThing> DependentThings;
++ CActionVector<CIntelligentPointer<CThing> > DependentThings;
+  CCreatureActionBase(CThingCreatureBase*,float,float,const CAnimationEntry&,const CSoundPair&,long,long);
+  protected:
+  void SetAnimation(const CAnimationEntry&,float,float); //0x00693030

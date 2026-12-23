@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cdbd00.cpp
++++ b/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cdbd00.cpp
+@@ -1,15 +1,14 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
++// NScript::CQ_AmbushTradersScript::TeleportData::`scalar deleting destructor'(unsigned int)
++// Leaf: ??_GTeleportData@CQ_AmbushTradersScript@NScript@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CDBD00
++// Name: the destructor it calls, 00cdbc50; in no table.
++namespace NScript {
++namespace CQ_AmbushTradersScript {
++class TeleportData { public:
++    ~TeleportData();   // 0x00CDBC50
+ };
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00cdbc50(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00cdbc50(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
++}
++}
++namespace {
++void DeleteOne(NScript::CQ_AmbushTradersScript::TeleportData* p) { delete p; }   // emits the leaf as its own COMDAT
+ }
+\ No newline at end of file

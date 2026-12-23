@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/c2/CTCDPhysicalObstruction_CTCDPhysicalObstructiondtor00c2a9b0_00c2a9b0.cpp
++++ b/rebuild/src/compiled/00/c2/CTCDPhysicalObstruction_CTCDPhysicalObstructiondtor00c2a9b0_00c2a9b0.cpp
+@@ -17,9 +17,21 @@
+     ~CRoot_00c2a9b0() { }
+ };
+ 
+-struct CContainerA_00c2a9b0 : CRoot_00c2a9b0 { PKCTRRedblackTree m_node; ~CContainerA_00c2a9b0() { } };   // vtable 0x012B4460, +8
+-struct CContainerB_00c2a9b0 : CRoot_00c2a9b0 { PKCTRRedblackTree m_node; ~CContainerB_00c2a9b0() { } };   // vtable 0x012B4268, +0x38
+-struct CContainerC_00c2a9b0 : CRoot_00c2a9b0 { PKCTRRedblackTree m_node; ~CContainerC_00c2a9b0() { } };   // vtable 0x012B42B0, +0x68
++struct CVtable_012b4340 : CRoot_00c2a9b0 {   // the typed list below CContainerA_00c2a9b0
++    virtual void v00();
++    ~CVtable_012b4340() { }
++};
++struct CVtable_012b4388 : CRoot_00c2a9b0 {   // the typed list below CContainerB_00c2a9b0
++    virtual void v00();
++    ~CVtable_012b4388() { }
++};
++struct CVtable_012b43d0 : CRoot_00c2a9b0 {   // the typed list below CContainerC_00c2a9b0
++    virtual void v00();
++    ~CVtable_012b43d0() { }
++};
++struct CContainerA_00c2a9b0 : CVtable_012b4340 { PKCTRRedblackTree m_node; ~CContainerA_00c2a9b0() { } };   // vtable 0x012B4460, +8
++struct CContainerB_00c2a9b0 : CVtable_012b4388 { PKCTRRedblackTree m_node; ~CContainerB_00c2a9b0() { } };   // vtable 0x012B4268, +0x38
++struct CContainerC_00c2a9b0 : CVtable_012b43d0 { PKCTRRedblackTree m_node; ~CContainerC_00c2a9b0() { } };   // vtable 0x012B42B0, +0x68
+ struct CContainerD_00c2a9b0 : CRoot_00c2a9b0 { PKCTRRedblackTree m_node; ~CContainerD_00c2a9b0() { } };   // vtable 0x012B42F8, +0x98
+ 
+ struct CTCDPhysicalObstruction_00c2a9b0 {

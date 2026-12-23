@@ -1,0 +1,15 @@
+??$_Construct@VCUIMiniMapMarker@CTCInventoryMap@@V12@@std@@YAXPAVCUIMiniMapMarker@CTCInventoryMap@@ABV12@@Z
+??$_Destroy@PAVCUIMiniMapMarker@CTCInventoryMap@@@std@@YAXPAVCUIMiniMapMarker@CTCInventoryMap@@0@Z
+??$_Destroy@VCUIMiniMapMarker@CTCInventoryMap@@@std@@YAXPAVCUIMiniMapMarker@CTCInventoryMap@@@Z
+??$__destroy@PAVCUIMiniMapMarker@CTCInventoryMap@@V12@@std@@YAXPAVCUIMiniMapMarker@CTCInventoryMap@@00@Z
+??$__destroy_aux@PAVCUIMiniMapMarker@CTCInventoryMap@@@std@@YAXPAVCUIMiniMapMarker@CTCInventoryMap@@0ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0C2DVector@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??1CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ
+??_GCUIMiniMapMarker@CTCInventoryMap@@QAEPAXI@Z
+?_M_clear@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@IAEXPAVCUIMiniMapMarker@CTCInventoryMap@@00@Z
+?allocate@?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@QAEPAVCUIMiniMapMarker@CTCInventoryMap@@IPBX@Z
+?deallocate@?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@QAEXPAVCUIMiniMapMarker@CTCInventoryMap@@I@Z
+?size@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QBEIXZ

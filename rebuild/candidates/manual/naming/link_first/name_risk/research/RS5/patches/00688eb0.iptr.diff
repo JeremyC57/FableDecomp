@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/68/CInputProcessZTarget_ProcessInput_00688eb0.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessZTarget_ProcessInput_00688eb0.cpp
+@@ -54,15 +54,15 @@
+ };
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CThing* m_pItem;                               // +4
+     CBaseIntelligentPointer();                     // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                    // 0x00A01C10
+     CBaseObject* GetPItem() const;                      // 0x00A01B50
+     void SetPItem(CBaseObject*a0);                   // 0x00A01B90
+ };
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ bool __fastcall operator!=(const CBaseIntelligentPointer& pointer, const CThing* thing);   // 0x00689270
+@@ -118,7 +118,7 @@
+         if (IS_THING_ALIVE(PCreature) && ((CThing*)PCreature.GetPItem())->GetInterface(&targeting, 8))
+             target = targeting->GetPTargetedThing();
+         {
+-            CIntelligentPointer pointer;
++            CIntelligentPointer<const CThing> pointer;
+             pointer.SetPItem((CBaseObject*)target);
+             PTarget.SetPItem((CBaseObject*)(((CThing*)pointer.GetPItem())));
+         }
