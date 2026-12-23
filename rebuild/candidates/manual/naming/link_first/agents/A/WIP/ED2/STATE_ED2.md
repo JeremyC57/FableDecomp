@@ -96,3 +96,7 @@
 - plan faults: 00550010/20: add #define FABLE_RETAIL_CSYSTEMMANAGER_FONTMANAGER (PFontManager +0x84); 00917bb0: local CCreatureActionBase has its virtual dtor at slot 12, move to slot 0 (or shared header). In HOME_3.
 - E2_HOME_2 build 80/80 (5th), finish running. HOME_3 faults: HOME_2/faults_edit.py
 - E2_HOME_2 DONE, handed over (871dca389a). Next E2_HOME_3 with the three fault rows.
+- E2_HOME_2 QUEUED by main; do not touch its kit folder until landed. From now on EVERY differing-copy line needs the found/tried mistake numbers (also those from RS4 COVERAGE: run emu_set/emu_valid myself) and each mistake not found explained (or directed memory modes). E2_HOME_3 building (83 rows: 80 homes + 00550010 00550020 00917bb0, trial equal to retail).
+- 00523540 -> account B (B_HOTNAMES_2) until that kit has landed; then back to me.
+- 21:25 E2_HOME_3 rebuild with 006a5d90 00835fd0 (strong ctor of CTCParamsPhysicsBase -> pick-any), 85 rows
+- candidates for E2_HOME_5 (O class whose supplier object is not the class's own file; own file has most members): 00403c20 00405f70 0040f0e0 00415d90 00419680 0041a810 0041bdb0 00485c90 0048daa2 0049d310 004ac800 004af000 004bbe10 004c3200 005485d0 0058148d 005b3440 00628e80 00642390 00643970 00668a80 0066f9b0 006dfda0 0075b600 0075b6c0 007767a0 00826380 00871cb0 0090c780 00916640 00968090 + the ctors with args; free functions 00437160 006614f0 00661540 need another look; 008f6f90 008c6390 007817f0 00781b90 007fd3f0 likely strong. Ask main when kits 3 and 4 are done.

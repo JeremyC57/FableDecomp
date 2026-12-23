@@ -21,4 +21,4 @@ for a in sorted(r5):
     elif dt and all('virtual '+x+'(' in t for x in dt): how['RS2 has the destructor']+=1
     else: how['LOOK']+=1; note.append((a,'merge',sorted(dt)))
     rows.append(a)
-open(K+'/TABDTOR_1/rows.txt','w').write('\n'.join(rows)+'\n'); print(len(rows),'rows',dict(how)); print(note)
+open(K+'/TABDTOR_1/rows64.txt','w').write('\n'.join(rows)+'\n'); print(len(rows),'rows',dict(how)); print(note)

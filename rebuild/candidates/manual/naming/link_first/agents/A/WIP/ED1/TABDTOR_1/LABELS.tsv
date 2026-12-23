@@ -1,0 +1,5 @@
+address	name	evidence
+0077ee50	CTCHeroCentre::`scalar deleting destructor'	compiler-made; slot 0 of vftable 0x0126AF94
+0077ee70	CTCHeroCentre::~CTCHeroCentre	Ego_r.pdb, FableWin.pdb
+00781cc0	CTCFlammable::`scalar deleting destructor'	compiler-made; slot 0 of vftable 0x0126B1A4
+00781ce0	CTCFlammable::~CTCFlammable	Ego_r.pdb, FableWin.pdb

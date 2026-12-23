@@ -16,3 +16,8 @@ for a in '008be290 008be790 008be9c0 008beab0 008c5dc0 008cfb70 008f5740 00925d9
     open(root+'/'+f,'w',encoding='utf-8',newline='').write('\n'.join(L[:i])+('\n' if i else '')+X+H+('\n'.join(rest)+'\n' if rest else '')+'\n'.join(body).rstrip('\n')+'\n'); n+=1
     if rest: print(a,'kept',rest[:6])
 print(n,'clones')
+for a in ('008cc650','008cc6a0'):   # the same header in place of the three local base classes
+    f=subprocess.run(['git','ls-files','rebuild/src/compiled/*_%s.cpp'%a],capture_output=True,text=True).stdout.split()[0]; t=open(root+'/'+f,encoding='utf-8',newline='').read().replace('\r\n','\n')
+    i=t.index('#ifdef _MSC_VER\n'); j=t.index('enum EUnsheatheWeaponType{')
+    open(root+'/'+f,'w',encoding='utf-8',newline='').write(t[:i]+H+t[j:])
+print('2 clones of derived actions')

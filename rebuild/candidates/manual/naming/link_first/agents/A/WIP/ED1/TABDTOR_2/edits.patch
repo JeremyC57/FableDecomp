@@ -1,0 +1,503 @@
+diff --git a/rebuild/src/compiled/00/4d/CTCObstacle_CTCObstacle_004d63fb.cpp b/rebuild/src/compiled/00/4d/CTCObstacle_CTCObstacle_004d63fb.cpp
+index 91e0aadc77..761606ed6e 100644
+--- a/rebuild/src/compiled/00/4d/CTCObstacle_CTCObstacle_004d63fb.cpp
++++ b/rebuild/src/compiled/00/4d/CTCObstacle_CTCObstacle_004d63fb.cpp
+@@ -8,18 +8,21 @@
+ // Callees: CTCBase::CTCBase(CThing&) 0x00686800.
+ // Layout: Ego_r.pdb CTCObstacle::SteeringAgent (CSteeringAgent*) at retail +0x0c; CTCBase modelled locally as the landed G056 rows do (engine/CTCBase.h
+ //   has no constructor), Review at landing.
++#define FABLE_RETAIL_CTCBASE
++#include "engine/CTCBase.h"
++class CCharString; enum ETCInterfaceType;
+ #pragma optimize("s", on)
+ class CThing;
+ class CSteeringAgent;
+-class CTCBase {                                            // retail 0x0C bytes
+-public:
+-    CTCBase(CThing& thing);                                // 0x00686800
+-    virtual ~CTCBase();
+-    CThing* ParentThing;                                   // +0x04
+-    bool ToBeRemoved;                                      // +0x08
+-    bool IsInGlobalUpdateTCs;                              // +0x09
+-};
+ class CTCObstacle : public CTCBase {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual ETCInterfaceType GetInterfaceType() const;
++    virtual CCharString GetClassTypeName() const;
++    virtual ~CTCObstacle();
++    virtual void OnInitialActivate();
++    virtual void OnKill();
++
+ public:
+     CTCObstacle(CThing& thing);
+     CSteeringAgent* SteeringAgent;                    // +0x0c
+diff --git a/rebuild/src/compiled/00/4e/CTCCreatureGroup_CTCCreatureGroup_004e5c2f.cpp b/rebuild/src/compiled/00/4e/CTCCreatureGroup_CTCCreatureGroup_004e5c2f.cpp
+index af0b4764c1..b74b4e2a2f 100644
+--- a/rebuild/src/compiled/00/4e/CTCCreatureGroup_CTCCreatureGroup_004e5c2f.cpp
++++ b/rebuild/src/compiled/00/4e/CTCCreatureGroup_CTCCreatureGroup_004e5c2f.cpp
+@@ -18,6 +18,7 @@
+ 
+ #define FABLE_RETAIL_CTCBASE
+ #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
++class CCharString; class CThingAICreature; enum ETCInterfaceType;
+ class CThing;
+ 
+ struct CGroupMemberMap {                         // std::map<unsigned __int64, CGroupMemberData> (retail 12 bytes)
+@@ -27,12 +28,22 @@ struct CGroupMemberMap {                         // std::map<unsigned __int64, C
+     CGroupMemberMap();                           // 0x004E4082
+ };
+ 
+-class CTCCreatureGroup : public CTCBase { public:        // vtable 0x0124326C
++class CTCCreatureGroup : public CTCBase {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual ETCInterfaceType GetInterfaceType() const;
++    virtual CCharString GetClassTypeName() const;
++    virtual bool AddNewMember(const CThingAICreature *);
++    virtual bool RemoveMember(const CThingAICreature *);
++    virtual bool DeactivateMember(const CThingAICreature *);
++    virtual bool ActivateMember(const CThingAICreature *);
++ public:        // vtable 0x0124326C
+     unsigned long   MemberCount;                 // +0x0C
+     unsigned long   ActiveMemberCount;           // +0x10
+     bool            ShutdownOnEmpty;             // +0x14
+     CGroupMemberMap Members;                     // +0x18
+     CTCCreatureGroup(CThing& thing);
++    public: virtual ~CTCCreatureGroup();   // its own function in retail
+ };
+ 
+ CTCCreatureGroup::CTCCreatureGroup(CThing& thing)
+diff --git a/rebuild/src/compiled/00/73/CTCCreatureModeManager_CTCCreatureModeManager_0073af00.cpp b/rebuild/src/compiled/00/73/CTCCreatureModeManager_CTCCreatureModeManager_0073af00.cpp
+index 5e2e8b6214..7227380fa4 100644
+--- a/rebuild/src/compiled/00/73/CTCCreatureModeManager_CTCCreatureModeManager_0073af00.cpp
++++ b/rebuild/src/compiled/00/73/CTCCreatureModeManager_CTCCreatureModeManager_0073af00.cpp
+@@ -18,6 +18,7 @@
+ // frame count is converted AFTER the vector zero stores, so it is a body assignment, not an initialiser.
+ #define FABLE_RETAIL_CTCBASE
+ #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
++class CCharString; enum ETCInterfaceType;
+ class CThing;
+ extern "C" void* __cdecl malloc(unsigned int size);    // 0x00BFEA0E
+ class CMainGameComponent {
+@@ -52,7 +53,18 @@ struct CModePointer {                                   // CCountedPointer<CTCCr
+     void* m_pCount;
+ };
+ 
+-class CTCCreatureModeManager : public CTCBase { public:         // vtable 0x01268854
++class CTCCreatureModeManager : public CTCBase {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual ETCInterfaceType GetInterfaceType() const;
++    virtual CCharString GetClassTypeName() const;
++    virtual ~CTCCreatureModeManager();
++protected:
++    virtual bool HasFrameUpdate() const;
++    virtual void FrameUpdate();
++    virtual void OnCreate();
++    virtual void InitialActivate();
++ public:         // vtable 0x01268854
+     CRetailList<CModePointer> PModes;                   // +0x0C
+     long TimeLeftForCurrentMode;                        // +0x10
+     long TimeForNextIdleMode;                           // +0x14
+diff --git a/rebuild/src/compiled/00/7b/CTCOverheadDisplay_CTCOverheadDisplay_007b7bc0.cpp b/rebuild/src/compiled/00/7b/CTCOverheadDisplay_CTCOverheadDisplay_007b7bc0.cpp
+index 93d58287a2..3e583c6e46 100644
+--- a/rebuild/src/compiled/00/7b/CTCOverheadDisplay_CTCOverheadDisplay_007b7bc0.cpp
++++ b/rebuild/src/compiled/00/7b/CTCOverheadDisplay_CTCOverheadDisplay_007b7bc0.cpp
+@@ -15,6 +15,7 @@ extern "C" void* __cdecl malloc(unsigned int size);       // 0x00BFEA0E
+ 
+ #define FABLE_RETAIL_CTCBASE
+ #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
++class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
+ class CThing;
+ struct CRetailList_node0x10 {                   // list<pair<long, float> >
+     struct node { node* next; node* prev; long first; float second; };
+@@ -42,14 +43,23 @@ template <class T> struct CRetailVector {       // STLport vector (12 bytes): _V
+     CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+ };
+ class CEnginePrimitiveHandle;
+-class CTCOverheadDisplay : public CTCBase { public:
++class CTCOverheadDisplay : public CTCBase {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual ETCInterfaceType GetInterfaceType() const;
++    virtual CCharString GetClassTypeName() const;
++    virtual void OnCreate();
++    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
++    virtual bool HasFrameUpdate() const;
++    virtual void FrameUpdate();
++ public:
+     CRetailList_node0x10 DamageValues;          // +0x0c
+     CRetailList_node0x10 RepairValues;          // +0x10
+     CRetailList_node0x10 RenownValues;          // +0x14
+     CDefPointer_COverheadDisplayDef PDef;       // +0x18
+     CRetailVector<CEnginePrimitiveHandle> PrimitiveHandles;  // +0x1c
+-    virtual void v01();
+     CTCOverheadDisplay(CThing& parent);
++    public: virtual ~CTCOverheadDisplay();   // its own function in retail
+ };
+ 
+ CTCOverheadDisplay::CTCOverheadDisplay(CThing& parent)
+diff --git a/rebuild/src/compiled/00/7e/CTCSmashableBase_CTCSmashableBase_007eebe0.cpp b/rebuild/src/compiled/00/7e/CTCSmashableBase_CTCSmashableBase_007eebe0.cpp
+index db8e6f378a..5c56c33730 100644
+--- a/rebuild/src/compiled/00/7e/CTCSmashableBase_CTCSmashableBase_007eebe0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCSmashableBase_CTCSmashableBase_007eebe0.cpp
+@@ -6,15 +6,10 @@
+ // Shape (family K017, representative 0x00702AA0): the base call, the vtable store, then the one zero store at 0x14
+ //   (an init-list zero or an embedded CDefPointer's inline default ctor) -- agent952 H073's TC ctor shape in a speed TU.
+ //   CTCBase is modelled locally as the landed G056/H073 rows do (engine/CTCBase.h has no constructor).
++#define FABLE_RETAIL_CTCBASE
++#include "engine/CTCBase.h"
++enum ETCInterfaceType;
+ class CThing;
+-class CTCBase {                                          // retail 0x0C bytes (Ego_r.pdb)
+-public:
+-    CTCBase(CThing& thing);                              // 0x00686800
+-    virtual ~CTCBase();
+-    CThing* ParentThing;                                 // +0x04
+-    bool ToBeRemoved;                                    // +0x08
+-    bool IsInGlobalUpdateTCs;                            // +0x09
+-};
+ class CSmashableDef;
+ class CDefPointeeBase;
+ template <class T> class CDefPointer {                    // Ego_r.pdb: CDefPointeeBase* Object
+@@ -23,12 +18,22 @@ public:
+     CDefPointer() : Object(0) { }
+ };
+ class CTCSmashableBase : public CTCBase {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual ETCInterfaceType GetInterfaceType() const;
++    virtual void OnDie();
++protected:
++    virtual void OnCreate();
++    virtual void OnInitialActivate();
++    virtual void Smash();
++
+ protected:
+     CTCSmashableBase(CThing& thing);
+ public:
+     long LastWorldFrameHit;                              // +0x0C (not initialised here)
+     bool Smashed;                                        // +0x10
+     CDefPointer<const CSmashableDef> Definition;         // +0x14
++    public: virtual ~CTCSmashableBase();   // its own function in retail
+ };
+ CTCSmashableBase::CTCSmashableBase(CThing& thing)
+     : CTCBase(thing)
+diff --git a/rebuild/src/compiled/00/8b/CCreatureActionLeapLong_CCreatureActionLeapLong_008b8190.cpp b/rebuild/src/compiled/00/8b/CCreatureActionLeapLong_CCreatureActionLeapLong_008b8190.cpp
+index a2952fd7f1..7094f6cf2d 100644
+--- a/rebuild/src/compiled/00/8b/CCreatureActionLeapLong_CCreatureActionLeapLong_008b8190.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionLeapLong_CCreatureActionLeapLong_008b8190.cpp
+@@ -2,8 +2,44 @@
+ // Leaf: ??0CCreatureAction_LeapLong@@QAE@AAVCThingCreatureBase@@0@Z
+ // Identity: proven; own RTTI 0127A9EC and both PDB two-creature-reference ctor; actual CCombatActionBase00857F30 and Landed donor300->retail276 after container contraction; exact original RTTI CCreatureActionBase->CBaseObject->CBaseClass chain.
+ // Layout: generated action/base headers flatten polymorphic bases, omit constructor API and have donor-derived member offsets; local actual real base chain preserves action168/combat276/Landed276. CThing tags only provide reference conversions, never object fields or size. Shared CSoundPair header absent.
+-class CThing{};class CThingCreatureBase:public CThing{};class CSoundPair{public:long FirstSound,LastSound;CSoundPair():FirstSound(0),LastSound(0){}};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);};
+-class CCreatureAction_LeapLong:public CCombatActionBase{public:bool Landed;CCreatureAction_LeapLong(CThingCreatureBase&,CThingCreatureBase&);};
+-CCreatureAction_LeapLong::CCreatureAction_LeapLong(CThingCreatureBase& creature,CThingCreatureBase& enemy):CCombatActionBase(creature,enemy,50,CSoundPair()),Landed(false){}
+\ No newline at end of file
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ALLOWSCOMBINATIONANIMS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SCREAMER_VTABLE_PASS27
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
++#include "fable_string.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++class CCreatureAction_LeapLong:public CCombatActionBase{
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual CCreatureActionBase *Clone() const;
++    virtual bool IsToEvadeAllHits() const;
++    virtual void Initialise();
++    virtual void FinishAction();
++    virtual bool IsToRetainSafeDistance() const;
++    virtual bool IsPhysicsPushableByHero() const;
++    virtual void PerformAction();
++public:bool Landed;CCreatureAction_LeapLong(CThingCreatureBase&,CThingCreatureBase&);};
++CCreatureAction_LeapLong::CCreatureAction_LeapLong(CThingCreatureBase& creature,CThingCreatureBase& enemy):CCombatActionBase(creature,enemy,50,CSoundPair()),Landed(false){}
+diff --git a/rebuild/src/compiled/00/8e/CTCDegradableBase_CTCDegradableBase_008ec850.cpp b/rebuild/src/compiled/00/8e/CTCDegradableBase_CTCDegradableBase_008ec850.cpp
+index 4da64c0e37..e05529158c 100644
+--- a/rebuild/src/compiled/00/8e/CTCDegradableBase_CTCDegradableBase_008ec850.cpp
++++ b/rebuild/src/compiled/00/8e/CTCDegradableBase_CTCDegradableBase_008ec850.cpp
+@@ -6,15 +6,10 @@
+ // Shape (family K017, representative 0x00702AA0): the base call, the vtable store, then the one zero store at 0x10
+ //   (an init-list zero or an embedded CDefPointer's inline default ctor) -- agent952 H073's TC ctor shape in a speed TU.
+ //   CTCBase is modelled locally as the landed G056/H073 rows do (engine/CTCBase.h has no constructor).
++#define FABLE_RETAIL_CTCBASE
++#include "engine/CTCBase.h"
++class C3DVector; class CThing; enum ETCInterfaceType;
+ class CThing;
+-class CTCBase {                                          // retail 0x0C bytes (Ego_r.pdb)
+-public:
+-    CTCBase(CThing& thing);                              // 0x00686800
+-    virtual ~CTCBase();
+-    CThing* ParentThing;                                 // +0x04
+-    bool ToBeRemoved;                                    // +0x08
+-    bool IsInGlobalUpdateTCs;                            // +0x09
+-};
+ class CDegradableDef;
+ class CDegradableInfo;
+ class CThingPhysical;
+@@ -25,6 +20,16 @@ public:
+     CDefPointer() : Object(0) { }
+ };
+ class CTCDegradableBase : public CTCBase {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual ETCInterfaceType GetInterfaceType() const;
++    virtual void OnHitByMelee(const C3DVector &, const C3DVector &, CThing &);
++    virtual void OnHitByShot(const C3DVector &, const C3DVector &, CThing &);
++    virtual void OnHit(const C3DVector &, const C3DVector &);
++protected:
++    virtual void OnCreate();
++    virtual void OnInitialActivate();
++
+ protected:
+     CTCDegradableBase(CThing& thing);
+ public:
+@@ -32,6 +37,7 @@ public:
+     CDefPointer<const CDegradableDef> PDefinition;       // +0x10
+     CDegradableInfo* PCurrentDegradableInfo;             // +0x14
+     CThingPhysical* PParentThingPhysical;                // +0x18
++    public: virtual ~CTCDegradableBase();   // its own function in retail
+ };
+ CTCDegradableBase::CTCDegradableBase(CThing& thing)
+     : CTCBase(thing)
+diff --git a/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_Clone_008f5740.cpp b/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_Clone_008f5740.cpp
+index 0313da0369..74c659ca00 100644
+--- a/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_Clone_008f5740.cpp
++++ b/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_Clone_008f5740.cpp
+@@ -14,21 +14,47 @@
+ //   polymorphic base chain with its out-of-line copy constructor is modelled locally over the same offsets (the landed
+ //   CCreatureAction_TentacleStrikeLoop::Clone model, 0x008CFB70).
+ // Shape (family K037): `return new X(*this);` with X's implicit copy constructor inlined; null-tested allocation.
+-class CCreatureActionBase {                                  // retail sizeof 0xA8 (Ego_r.pdb 0xB4)
+-public:
+-    virtual ~CCreatureActionBase();
+-    virtual CCreatureActionBase* Clone() const = 0;          // slot 11
+-};
+-class CCombatActionBase : public CCreatureActionBase {       // retail sizeof 0x114 (Ego_r.pdb 0x12C)
+-public:
+-    CCombatActionBase(const CCombatActionBase& other);      // 0x0062F3B0
+-private:
+-    unsigned char _body[0x114 - 4];
+-};
+ 
+-class CCreatureAction_DragonFlight : public CCombatActionBase {   // vtable 0x01288544
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ALLOWSCOMBINATIONANIMS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SCREAMER_VTABLE_PASS27
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
++#include "fable_string.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++class CCreatureAction_DragonFlight : public CCombatActionBase {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual long GetAnimDelayTime() const;
++    virtual bool IsToFaceTarget() const;
++    virtual bool IsUsingAnimationMovement() const;
++    virtual bool IsMovementUsingPhysics() const;
++    virtual void Initialise();
++    virtual void FrameUpdate();
++    virtual void PerformAction();
++   // vtable 0x01288544
+ public:
+-    virtual CCreatureActionBase* Clone() const;
+     bool  FaceTarget;                                        // +0x114
+     float TurnRate;                                          // +0x118
+ };
+@@ -36,4 +62,4 @@ public:
+ CCreatureActionBase* CCreatureAction_DragonFlight::Clone() const
+ {
+     return new CCreatureAction_DragonFlight(*this);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackLoop_Clone_00925d90.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackLoop_Clone_00925d90.cpp
+index af6d7f39c7..b4d25ce717 100644
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackLoop_Clone_00925d90.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackLoop_Clone_00925d90.cpp
+@@ -17,23 +17,46 @@
+ //   is the landed CCreatureAction_TentacleStrikeLoop::Clone model (0x008CFB70) over the same offsets.
+ // Shape (family K037): `return new X(*this);` with X's implicit copy constructor inlined; null-tested allocation. The class
+ //   is defined in `namespace { }` (the vftable store references Clone, so the virtual body is emitted; leaf by prefix).
+-class CCreatureActionBase {                                  // retail sizeof 0xA8 (Ego_r.pdb 0xB4)
+-public:
+-    virtual ~CCreatureActionBase();
+-    virtual CCreatureActionBase* Clone() const = 0;          // slot 11
+-};
+-class CCombatActionBase : public CCreatureActionBase {       // retail sizeof 0x114 (Ego_r.pdb 0x12C)
+-public:
+-    CCombatActionBase(const CCombatActionBase& other);      // 0x0062F3B0
+-private:
+-    unsigned char _body[0x114 - 4];
+-};
+ 
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ALLOWSCOMBINATIONANIMS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SCREAMER_VTABLE_PASS27
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
++#include "fable_string.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
+ namespace {
+ 
+-class CCreatureAction_KrakenLowAttackLoop : public CCombatActionBase {   // vtable 0x01290C64
++class CCreatureAction_KrakenLowAttackLoop : public CCombatActionBase {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual void FrameUpdate();
++    virtual void FinishAction();
++    virtual bool IsUsingAnimationMovement() const;
++   // vtable 0x01290C64
+ public:
+-    virtual CCreatureActionBase* Clone() const;
+     bool Interrupt;                                          // +0x114
+     long LoopNum;                                            // +0x118
+ };
+@@ -43,4 +66,4 @@ CCreatureActionBase* CCreatureAction_KrakenLowAttackLoop::Clone() const
+     return new CCreatureAction_KrakenLowAttackLoop(*this);
+ }
+ 
+-}   // namespace
+\ No newline at end of file
++}   // namespace
+diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackLoop_Clone_00925e40.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackLoop_Clone_00925e40.cpp
+index 68470488ac..4a71063546 100644
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackLoop_Clone_00925e40.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackLoop_Clone_00925e40.cpp
+@@ -17,23 +17,46 @@
+ //   is the landed CCreatureAction_TentacleStrikeLoop::Clone model (0x008CFB70) over the same offsets.
+ // Shape (family K037): `return new X(*this);` with X's implicit copy constructor inlined; null-tested allocation. The class
+ //   is defined in `namespace { }` (the vftable store references Clone, so the virtual body is emitted; leaf by prefix).
+-class CCreatureActionBase {                                  // retail sizeof 0xA8 (Ego_r.pdb 0xB4)
+-public:
+-    virtual ~CCreatureActionBase();
+-    virtual CCreatureActionBase* Clone() const = 0;          // slot 11
+-};
+-class CCombatActionBase : public CCreatureActionBase {       // retail sizeof 0x114 (Ego_r.pdb 0x12C)
+-public:
+-    CCombatActionBase(const CCombatActionBase& other);      // 0x0062F3B0
+-private:
+-    unsigned char _body[0x114 - 4];
+-};
+ 
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ALLOWSCOMBINATIONANIMS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SCREAMER_VTABLE_PASS27
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
++#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
++#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
++#include "fable_string.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
+ namespace {
+ 
+-class CCreatureAction_KrakenHighAttackLoop : public CCombatActionBase {   // vtable 0x0129107C
++class CCreatureAction_KrakenHighAttackLoop : public CCombatActionBase {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual void FrameUpdate();
++    virtual void FinishAction();
++    virtual bool IsUsingAnimationMovement() const;
++   // vtable 0x0129107C
+ public:
+-    virtual CCreatureActionBase* Clone() const;
+     bool Interrupt;                                          // +0x114
+     long LoopNum;                                            // +0x118
+ };
+@@ -43,4 +66,4 @@ CCreatureActionBase* CCreatureAction_KrakenHighAttackLoop::Clone() const
+     return new CCreatureAction_KrakenHighAttackLoop(*this);
+ }
+ 
+-}   // namespace
+\ No newline at end of file
++}   // namespace
