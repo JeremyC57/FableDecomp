@@ -22,3 +22,5 @@ address	module	name	manifest_name_now	manifest_module_now
 00a717a0	std	__insertion_sort	InsertionSort_SNamedRecord14_00a717a0	_global
 00a735a0	std	sort	Sort_SElement20_00a735a0	_global
 00a841f0	std	sort	Sort_SElement16_00a841f0	_global
+00a73770	CVectorMap<CCharString,C3DHelperPoint,CCompareString<C3DHelperPoint> >	Sort	Sort	CVectorMap<T_20_00a73770>
+00a73790	CVectorMap<CCharString,C3DDummyObject,CCompareString<C3DDummyObject> >	Sort	Sort	CVectorMap<T_00a73790>

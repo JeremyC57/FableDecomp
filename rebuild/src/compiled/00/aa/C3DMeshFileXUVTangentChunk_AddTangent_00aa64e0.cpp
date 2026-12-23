@@ -14,6 +14,7 @@
 // Shape: two inline STLport push_backs: `lea ecx,[esi+member]`, the placement copy (three dword moves) under its null
 //   test and `add [ecx+4],0Ch`, or the overflow call with the empty tag homed in the first argument's slot.
 
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // only declared here: vector::_M_insert_overflow 0x0066E370
 #include "engine/C3DVector.h"
 
 #include "engine/CArray.h"

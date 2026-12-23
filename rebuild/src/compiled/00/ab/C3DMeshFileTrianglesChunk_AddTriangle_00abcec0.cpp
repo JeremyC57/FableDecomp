@@ -17,6 +17,7 @@ public:
     unsigned short VertexIndex[3];
 };
 
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // only declared here: vector::_M_insert_overflow 0x00A71550
 #include "engine/CArray.h"
 
 

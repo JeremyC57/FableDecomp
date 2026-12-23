@@ -1,0 +1,44 @@
+step4 regrade 59 / 59
+CALLTARGETS C_SORTFAM_1: 135 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_SORTFAM_1: 59 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+step5 C_SORTFAM_1 59 rows done
+new-self definers (N4_TOOLS3): 2 landed objects outside the kit define 3 of the 55 new selves (orphan cache census)
+strong-definition pre-check: 59 row objects, 17 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 55 new selves (0 homes define no copy, 0 anonymous-namespace), 3222 candidate objects read (32 landed compiled, 0 not compilable), 17 define the self: 17 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 009e67c0 NODUPLICATES -> ANY NOT STATED (template) ??$__push_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@HU12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@HHU10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+SELECTION_CHANGE 009e7060 NODUPLICATES -> ANY NOT STATED (template) ??$__pop_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@H@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@PAH@Z
+SELECTION_CHANGE 009e7950 NODUPLICATES -> ANY NOT STATED (template) ??$sort_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+SELECTION_CHANGE 00a31410 NODUPLICATES -> ANY NOT STATED (template) ??$__push_heap@PAU?$pair@KVC3DDummyObject@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@HHU10@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z
+SELECTION_CHANGE 00a323d0 NODUPLICATES -> ANY NOT STATED (template) ??$__unguarded_insertion_sort_aux@PAU?$pair@KVC3DDummyObject@@@std@@U12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@00V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z
+SELECTION_CHANGE 00a32440 NODUPLICATES -> ANY NOT STATED (template) ??$__adjust_heap@PAU?$pair@KVC3DHelperPoint@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@HHU10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+SELECTION_CHANGE 00a32500 NODUPLICATES -> ANY NOT STATED (template) ??$__adjust_heap@PAU?$pair@KVC3DDummyObject@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@HHU10@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z
+SELECTION_CHANGE 00a329b0 NODUPLICATES -> ANY NOT STATED (template) ??$__unguarded_partition@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+SELECTION_CHANGE 00a32a70 NODUPLICATES -> ANY NOT STATED (template) ??$__unguarded_partition@PAU?$pair@KVC3DDummyObject@@@std@@U12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIPAU?$pair@KVC3DDummyObject@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z
+SELECTION_CHANGE 00a32b50 NODUPLICATES -> ANY NOT STATED (template) ??$__pop_heap@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@H@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@00U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@PAH@Z
+SELECTION_CHANGE 00a32c20 NODUPLICATES -> ANY NOT STATED (template) ??$__make_heap@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@U12@H@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@0PAH@Z
+SELECTION_CHANGE 00a32cc0 NODUPLICATES -> ANY NOT STATED (template) ??$__make_heap@PAU?$pair@KVC3DDummyObject@@@std@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@U12@H@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@0V?$CKeyPairCompareLess@KVC3DDummyObject@@@@0PAH@Z
+SELECTION_CHANGE 00a338c0 NODUPLICATES -> ANY NOT STATED (template) ??$sort_heap@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+SELECTION_CHANGE 00a339a0 NODUPLICATES -> ANY NOT STATED (template) ??$sort_heap@PAU?$pair@KVC3DDummyObject@@@std@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@0V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z
+SELECTION_CHANGE 00a35150 NODUPLICATES -> ANY NOT STATED (template) ??$sort@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+SELECTION_CHANGE 00a586d0 NODUPLICATES -> ANY NOT STATED (template) ??$__push_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z
+SELECTION_CHANGE 00a5aba0 NODUPLICATES -> ANY NOT STATED (template) ??$sort@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z
+SELECTION_CHANGE 00a6b4f0 NODUPLICATES -> ANY NOT STATED (template) ??$__adjust_heap@PAU?$pair@KK@std@@HU12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@HHU10@U?$less@U?$pair@KK@std@@@0@@Z
+SELECTION_CHANGE 00a6b950 NODUPLICATES -> ANY NOT STATED (template) ??$__insertion_sort@PAU?$pair@KK@std@@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@0U?$less@U?$pair@KK@std@@@0@@Z
+SELECTION_CHANGE 00a6b990 NODUPLICATES -> ANY NOT STATED (template) ??$sort_heap@PAU?$pair@KK@std@@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@0U?$less@U?$pair@KK@std@@@0@@Z
+SELECTION_CHANGE 00a6e7c0 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_backward@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 00a6f0f0 NODUPLICATES -> ANY NOT STATED (template) ??$__push_heap@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@HU12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@HHU10@V?$CCompareString@VC3DHelperPoint@@@@@Z
+SELECTION_CHANGE 00a701d0 NODUPLICATES -> ANY NOT STATED (template) ??$__pop_heap@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@V?$CCompareString@VC3DHelperPoint@@@@H@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@00U10@V?$CCompareString@VC3DHelperPoint@@@@PAH@Z
+SELECTION_CHANGE 00a717a0 NODUPLICATES -> ANY NOT STATED (template) ??$__insertion_sort@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@0V?$CCompareString@VC3DHelperPoint@@@@@Z
+SELECTION_CHANGE 00a719a0 NODUPLICATES -> ANY NOT STATED (template) ??$sort_heap@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@0V?$CCompareString@VC3DHelperPoint@@@@@Z
+SELECTION_CHANGE 00a735a0 NODUPLICATES -> ANY NOT STATED (template) ??$sort@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@0V?$CCompareString@VC3DHelperPoint@@@@@Z
+SELECTION_CHANGE 00a73770 NODUPLICATES -> ANY NOT STATED (template) ?Sort@?$CVectorMap@VCCharString@@VC3DHelperPoint@@V?$CCompareString@VC3DHelperPoint@@@@@@QAEXXZ
+SELECTION_CHANGE 00a73790 NODUPLICATES -> ANY NOT STATED (template) ?Sort@?$CVectorMap@VCCharString@@VC3DDummyObject@@V?$CCompareString@VC3DDummyObject@@@@@@QAEXXZ
+SELECTION_CHANGE 00a82820 NODUPLICATES -> ANY NOT STATED (template) ??$__insertion_sort@PAU?$pair@_K_N@std@@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@0V?$CKeyPairCompareLess@_K_N@@@Z
+SELECTION_CHANGE 00a82870 NODUPLICATES -> ANY NOT STATED (template) ??$__insertion_sort@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
+SELECTION_CHANGE 00a841f0 NODUPLICATES -> ANY NOT STATED (template) ??$sort@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
+SELECTION_CHANGE summary: 59 rows measured, 28 unchanged, 31 changed, 0 not measured
+ 
+step6 C_SORTFAM_1: 0 objects with class tables, exit 0

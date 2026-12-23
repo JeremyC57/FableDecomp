@@ -22,3 +22,5 @@ address	field	old	new
 00a717a0	name	_global::InsertionSort_SNamedRecord14_00a717a0	std::__insertion_sort
 00a735a0	name	_global::Sort_SElement20_00a735a0	std::sort
 00a841f0	name	_global::Sort_SElement16_00a841f0	std::sort
+00a73770	name	CVectorMap<T_20_00a73770>::Sort	CVectorMap<CCharString,C3DHelperPoint,CCompareString<C3DHelperPoint> >::Sort
+00a73790	name	CVectorMap<T_00a73790>::Sort	CVectorMap<CCharString,C3DDummyObject,CCompareString<C3DDummyObject> >::Sort

@@ -1,5 +1,5 @@
 // C3DAnimationBuilder::C3DAnimationBuilder() -- CBaseClassNonCopyable base, this class's vtable, an empty AddedBonePrefixes string vector (+4), then the two default bone prefixes "x" and "sub" pushed into it
-// Leaf: ??0C3DAnimationBuilder
+// Leaf: ??0C3DAnimationBuilder@@QAE@XZ
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB1660, length 219 bytes (+5 int3), plain `ret`.
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, CCharString(const char*, long) @ 0x0099EBF0,
@@ -27,6 +27,7 @@ protected:                                         // ctor and virtual dtor are 
     virtual ~CBaseClassNonCopyable();
 };
 
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // only declared here: vector::_M_insert_overflow 0x00433530
 #include "engine/CArray.h"
 
 

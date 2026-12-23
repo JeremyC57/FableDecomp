@@ -43,6 +43,8 @@ old_symbol	target
 ?sort_heap@@YIXPAUSHelperPair@@0UCCompareString@@@Z	00a719a0
 ??$__partial_sort@PAV?$pair@VCCharString@@VC3DHelperPoint@@@std@@V12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DHelperPoint@@@0@000V?$CCompareString@VC3DHelperPoint@@@@@Z	00a72300
 ?Sort_SElement20_00a735a0@@YIXPAUSElement20@@0USCompare@@@Z	00a735a0
+?Sort@CVectorMap_T_20_00a73770@@QAEXXZ	00a73770
+?Sort@CVectorMap_T_00a73790@@QAEXXZ	00a73790
 ??$__unguarded_linear_insert@PAV?$pair@_K_N@std@@V12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAV?$pair@_K_N@0@V10@V?$CKeyPairCompareLess@_K_N@@@Z	00a7d570
 ??$__unguarded_linear_insert@PAV?$pair@_KPAVCANavQuadTreeNode@@@std@@V12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAV?$pair@_KPAVCANavQuadTreeNode@@@0@V10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z	00a7d610
 ??$__unguarded_insertion_sort_aux@PAV?$pair@_K_N@std@@V12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAV?$pair@_K_N@0@00V?$CKeyPairCompareLess@_K_N@@@Z	00a7efe0

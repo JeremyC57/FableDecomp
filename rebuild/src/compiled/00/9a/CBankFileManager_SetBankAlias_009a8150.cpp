@@ -9,6 +9,7 @@
 // Shape: both arguments loaded, the VALUE pushed first (it is the argument of the outer operator= call,
 // evaluated before its object expression) and left on the stack across the operator[] call, which takes the
 // KEY; then `mov ecx,eax ; call operator=` and `ret 8` (no tail jump: the pending argument is in the way).
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY   // only declared here: map::operator[] 0x009AC700
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_CWIDESTRING

@@ -1,0 +1,2 @@
+stand-in 00a81bc0 -> 00a7fe70 ??$swap@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@std@@ | home self ??$iter_swap@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@
+CALLTARGETS C_SORTFAM_1: 135 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

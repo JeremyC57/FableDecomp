@@ -13,6 +13,7 @@
 // Layout: retail CArray<T> is an STLport vector (12 bytes); C3DGroup2 {long BoneIndex; CArray<C3DVertexBlend2>} 16 bytes.
 // Shape: the inline stream Read of the landed ReadVectorArray 0x00AE1730 (64-bit range check, memcpy fast path, private
 //   overflow call); the count loop is a down-counter like WriteGroups.
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL   // only declared here: vector::resize 0x00AE8540
 #include "fable_compiler.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)

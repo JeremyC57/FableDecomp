@@ -1,0 +1,2 @@
+00a62120 GATE2 OK
+00ab1660 GATE2 OK (owner: HEAD verdict unchanged)

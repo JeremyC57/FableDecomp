@@ -1,0 +1,4 @@
+00ac40c0	??0C3DGroup2@@QAE@XZ
+00ae7a20	??$__copy@PAVC3DGroup2@@PAV1@H@std@@YIPAVC3DGroup2@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00ae7f30	?erase@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEPAVC3DGroup2@@PAV3@0@Z
+00ae8540	?resize@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXI@Z

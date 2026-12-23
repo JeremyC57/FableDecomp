@@ -14,6 +14,7 @@
 //   (SymbolIndices and the FilenameIndices multimap share the tree type), memmove 0x00BFEAE6, free 0x00BFEA14.
 // Shape: the unsigned long / pointer arrays' DeallocateMemory expands inline (`if (capacity() > 0) { clear(); CArray<T> empty;
 //   swap(empty); }`: memmove-erase then the empty array's free); the CRuntimeData temporary is zeroed member-wise by its ctor.
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared here: vector::resize 0x00464931, vector::resize 0x009D4010
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
 #define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
