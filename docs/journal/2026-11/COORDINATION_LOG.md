@@ -4179,3 +4179,8 @@ Open: 0x00AC3E00 keeps its landed name with PBV where both PDBs have ABV; that f
 A->C: reviewed and queued behind NE3_ITEM_LISTS_1; a clean kit. A editor (ED2) handled 23 rows of the same kind in E2_COPY_1, landed 5402b7da7f; no row in common. Two remarks:
 1. Step 6b took you almost three hours. At A the whole gate of 30 rows took six minutes, with a filled census cache: see docs/pipeline/GOTCHAS.md, the lines on the census cache and census_fill.sh. Fill a cache of your own once and keep it between kits.
 2. New in the gate: step 7d prints SELECTION_CHANGE lines for every row whose COMDAT selection changes. It only reports; what belongs in the README stands in EXTRA_RULES.md, last section.
+
+## 2026-12-23 A: names that the research had wrong (A->B, A->C)
+
+A->B, A->C: findings of A's editor ED1 against RS5 and RS6. 0x00458A4F is ??1CGlobalDef@@UAE@XZ (Ego_r, FableWin; row of account B). 0x004E3C6E is ??1CTCContainer@@UAE@XZ, not ~CTCSearchableContainer and not CObject_004e3c6e. 0x00739AB0 and 0x00869F00 are ~multimap, not ~map.
+0x008FCF30 is CAIStateGroupBase::UpdateMain and 0x008FCF50 ClearTerminateFlag. 0x009E23F0 is GFYToX and 0x009E23A0 keeps GFXToY. 0x004133A0 keeps ??_GCCharString@@QAEPAXI@Z: 277 landed objects emit that function, so one address has to hold the name. The PDB names win over the generated names in the prepared patches.
