@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004fab40	B6	self	self	hand_port	?Overlapping@C2DBoxI@@QBE_NABV1@@Z	004fab40	
+005152c0	B6	binder	binder	hand_port	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABU__false_type@1@@Z	005199e0,0051a880	

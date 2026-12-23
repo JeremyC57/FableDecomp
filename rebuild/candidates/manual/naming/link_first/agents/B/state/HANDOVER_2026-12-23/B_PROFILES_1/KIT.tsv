@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0084b010	PROFILES	self	self	hand_port	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z	0084b010	
+00593666	PROFILES	binder	binder	hand_port	??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z	008954a0	
+005955ab	PROFILES	binder	binder	hand_port	?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	00599d5c	
+0084b010	PROFILES	binder	binder	hand_port	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z	008954a0	
+00a01b90	PROFILES	binder	binder	hand_port	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	0084b010	
+0123e7d8	PROFILES	binder	binder	hand_port	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	0084b010	

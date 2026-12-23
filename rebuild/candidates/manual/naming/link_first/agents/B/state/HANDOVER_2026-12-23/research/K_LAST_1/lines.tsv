@@ -1,0 +1,97 @@
+row	kind	address	old	new	note
+00a787d0	self	00a787d0	?AddToIndexTable@CNavNavigableLeafNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z	?AddToIndexTable@CNavNavigableLeafNode@@MBEXAAJAAV?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z	same
+00a787d0	source		00/a7/CNavNavigableLeafNode_AddToIndexTable_00a787d0.cpp	<plans>/src2/00a787d0.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+00a787d0	test		00/a7/CNavNavigableLeafNode_AddToIndexTable_00a787d0_test.cpp	unchanged	PASS
+00a787d0	call	00a819b0	?insert_unique@_Rep_type@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE?AU?$pair@Uiterator@?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_N@3@ABU?$pair@QBVCANavQuadTreeNode@@J@3@@Z	?insert_unique@?$_Rb_tree@PBVCANavQuadTreeNode@@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Select1st@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@U?$less@PBVCANavQuadTreeNode@@@3@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QBVCANavQuadTreeNode@@J@std@@U?$_Nonconst_traits@U?$pair@QBVCANavQuadTreeNode@@J@std@@@2@@std@@_N@2@ABU?$pair@QBVCANavQuadTreeNode@@J@2@@Z	evidence none; is the self
+00c46c40	self	00c46c40	?IsEqual@CUnprovenKeyedList_00c46c40@@UBEHPAVCUnprovenItem_00c46c40@@0@Z	?IsEqual@CUnprovenKeyedList_00c46c40@@UBEHPAVCUnprovenItem_00c46c40@@0@Z	same
+00c46c40	source		00/c4/CUnprovenKeyedList00c46c40_IsEqual_00c46c40.cpp	<plans>/src2/00c46c40.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+00c46c40	test		00/c4/CUnprovenKeyedList00c46c40_IsEqual_00c46c40_test.cpp	unchanged	PASS
+00c46c40	call	00c466b0	??8@YI_NABVCUnprovenKey_00c46c40@@0@Z	??8@YI_NABUSRegionLookupKey@@0@Z	evidence none; is the self
+00c46c60	self	00c46c60	?IsLess@CUnprovenKeyedList_00c46c40@@UBEHPAVCUnprovenItem_00c46c40@@0@Z	?IsLess@CUnprovenKeyedList_00c46c40@@UBEHPAVCUnprovenItem_00c46c40@@0@Z	same
+00c46c60	source		00/c4/CUnprovenKeyedList00c46c40_IsLess_00c46c60.cpp	<plans>/src2/00c46c60.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+00c46c60	test		00/c4/CUnprovenKeyedList00c46c40_IsLess_00c46c60_test.cpp	unchanged	PASS
+00c46c60	call	00c466c0	??M@YI_NABVCUnprovenKey_00c46c40@@0@Z	??M@YI_NABUSRegionLookupKey@@0@Z	evidence none; is the self
+00c46c80	self	00c46c80	?IsKeyEqual@CUnprovenKeyedList_00c46c40@@UBEHPBVCUnprovenKey_00c46c40@@PAVCUnprovenItem_00c46c40@@@Z	?IsKeyEqual@CUnprovenKeyedList_00c46c40@@UBEHPBUSRegionLookupKey@@PAVCUnprovenItem_00c46c40@@@Z	evidence none
+00c46c80	source		00/c4/CUnprovenKeyedList00c46c40_IsKeyEqual_00c46c80.cpp	<plans>/src2/00c46c80.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+00c46c80	test		00/c4/CUnprovenKeyedList00c46c40_IsKeyEqual_00c46c80_test.cpp	unchanged	PASS
+00c46c80	call	00c466b0	??8@YI_NABVCUnprovenKey_00c46c40@@0@Z	??8@YI_NABUSRegionLookupKey@@0@Z	evidence none; is the self
+00c46ca0	self	00c46ca0	?IsKeyLess@CUnprovenKeyedList_00c46c40@@UBEHPBVCUnprovenKey_00c46c40@@PAVCUnprovenItem_00c46c40@@@Z	?IsKeyLess@CUnprovenKeyedList_00c46c40@@UBEHPBUSRegionLookupKey@@PAVCUnprovenItem_00c46c40@@@Z	evidence none
+00c46ca0	source		00/c4/CUnprovenKeyedList00c46c40_IsKeyLess_00c46ca0.cpp	<plans>/src2/00c46ca0.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+00c46ca0	test		00/c4/CUnprovenKeyedList00c46c40_IsKeyLess_00c46ca0_test.cpp	unchanged	PASS
+00c46ca0	call	00c466c0	??M@YI_NABVCUnprovenKey_00c46c40@@0@Z	??M@YI_NABUSRegionLookupKey@@0@Z	evidence none; is the self
+00c5c130	self	00c5c130	?MillibelsToAmplitude_00c5c130@@YAMJ@Z	?sal_levelToGain@@YAMH@Z	evidence none
+00c5c130	option_s		-	../src/compiled/00/c5/CSalSw2DVoice_CalcParams_00c5ca60.cpp	thin row
+00c5c130	source		00/c5/global_MillibelsToAmplitude00c5c130_00c5c130.cpp	<plans>/src2/00c5c130.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+00c5c130	test		00/c5/global_MillibelsToAmplitude00c5c130_00c5c130_test.cpp	unchanged	PASS
+00c449a0	self	00c449a0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	same
+00c449a0	source		00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c449a0.cpp	<plans>/src2/00c449a0.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+00c449a0	test		00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c449a0_test.cpp	unchanged	PASS
+00c449a0	call	00c3d0d0	?CLandscapeBackgroundPatch_dtor_00c3d0d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CCoda2DSource@@UAE@XZ	evidence none; is the self
+00bd91c0	self	00bd91c0	??0_Rb_tree_T_node0x20_00bd91c0@std@@QAE@XZ	??0CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ	evidence FableWin
+00bd91c0	source		00/bd/std__Rb_tree_T_node0x20_00bd91c0__Rb_tree_00bd91c0.cpp	<plans>/src2/00bd91c0.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+00bd91c0	test		00/bd/std__Rb_tree_T_node0x20_00bd91c0__Rb_tree_00bd91c0_test.cpp	unchanged	PASS
+00bd9200	self	00bd9200	??1CRetailTree_erase00bd8a10@@QAE@XZ	??1CCache@CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ	evidence FableWin
+00bd9200	source		00/bd/CRetailTreeerase00bd8a10_CRetailTreeerase00bd8a10_00bd9200.cpp	<plans>/src2/00bd9200.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+00bd9200	test		00/bd/CRetailTreeerase00bd8a10_CRetailTreeerase00bd8a10_00bd9200_test.cpp	unchanged	PASS
+00bd9200	call	00bd8a10	?Erase@CRetailTree_erase00bd8a10@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@Z	evidence none; self of target: ?Erase@CRetailTree_erase00bd8a10@@QAEXPAUnode@1@@Z
+0090ba50	self	0090ba50	??_GSVectorPair_0090ba50@@QAEPAXI@Z	??_GDatagrammPacket@LHNetworkLib@@QAEPAXI@Z	evidence FableWin
+0090ba50	source		00/90/SVectorPair0090ba50_scalardeletingdestructor_0090ba50.cpp	<plans>/src2/0090ba50.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+0090ba50	test		00/90/SVectorPair0090ba50_scalardeletingdestructor_0090ba50_test.cpp	unchanged	PASS
+00b88ed0	self	00b88ed0	?Render@CEngineScreenEffectDisplacementRenderer_Render@@QAEXABVCEngineComponentRenderParams@@@Z	?Render@CEngineScreenEffectDisplacementRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	evidence Ego_r+FableWin
+00b88ed0	source		00/b8/CEngineScreenEffectDisplacementRenderer_Render_00b88ed0.cpp	<plans>/src2/00b88ed0.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+00b88ed0	test		00/b8/CEngineScreenEffectDisplacementRenderer_Render_00b88ed0_test.cpp	unchanged	PASS
+00b88ed0	call	009bf5e0	?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ	?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ	evidence Ego_r+FableWin; is the self
+00b88ed0	call	00b87870	?ApplyDisplacement@CEngineScreenEffectDisplacementRenderer_Render@@QAEXXZ	?ApplyDisplacement@CEngineScreenEffectDisplacementRenderer@@AAEXXZ	evidence Ego_r+FableWin; is the self
+00b88ed0	call	00b88bc0	?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer_Render@@QAEXXZ	?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer@@AAEXXZ	evidence Ego_r+FableWin; self of target: ?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer_Methods@@QAEXXZ
+0090f110	self	0090f110	?FindAlertEvent@CAIStateGroup_MinionReactToAlert@@AAEPBVCMessageEvent@@XZ	?FindAlertEvent@CAIStateGroup_MinionReactToAlert@@AAEPBVCMessageEvent@@XZ	same
+0090f110	source		00/90/CAIStateGroupMinionReactToAlert_FindAlertEvent_0090f110.cpp	<plans>/src2/0090f110.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+0090f110	test		00/90/CAIStateGroupMinionReactToAlert_FindAlertEvent_0090f110_test.cpp	unchanged	PASS
+0090f110	call	00746260	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsForThing@@@@@Z	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	evidence Ego_r+FableWin; self of target: ??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessa
+0090f110	call	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	evidence Ego_r+FableWin; is the self
+006d41f0	self	006d41f0	?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z	?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z	same
+006d41f0	source		00/6d/CPersistTraitsCSimVoice_TransferIn_006d41f0.cpp	<plans>/src2/006d41f0.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+006d41f0	test		00/6d/CPersistTraitsCSimVoice_TransferIn_006d41f0_test.cpp	unchanged	PASS
+006d41f0	call	0099e4b0	??0CCharString@N006d41f0@@QAE@XZ	??0CCharString@@QAE@XZ	evidence Ego_r+FableWin; is the self
+006d41f0	call	009ba790	?ReadAsString@Parser@N006d41f0@@QAE?AUCCharString@2@XZ	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	evidence Ego_r+FableWin; is the self
+006d41f0	call	00411570	?Compare@N006d41f0@@YIHPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z	evidence Ego_r+FableWin; is the self
+006d41f0	call	0099eae0	??1CCharString@N006d41f0@@QAE@XZ	??1CCharString@@QAE@XZ	evidence Ego_r+FableWin; is the self
+006d41f0	call	004115a0	?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z	??8?$CBasicString@D@@QBE_NPBD@Z	evidence Ego_r+FableWin; is the self
+00a3f470	self	00a3f470	?Destroy@Pair@@QAEXXZ	?Destroy@Pair@@QAEXXZ	same
+00a3f470	source		00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470.cpp	<plans>/src2/00a3f470.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+00a3f470	test		00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470_test.cpp	unchanged	PASS
+00a3f470	call	0099eae0	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ	evidence Ego_r+FableWin; is the self
+0090ba20	self	0090ba20	??1CDualArrayRecord@@QAE@XZ	??1DatagrammPacket@LHNetworkLib@@QAE@XZ	evidence FableWin
+0090ba20	option_s		-	../src/compiled/00/90/SVectorPair0090ba50_scalardeletingdestructor_0090ba50.cpp	thin row
+0090ba20	source		00/90/CDualArrayRecord_CDualArrayRecord_0090ba20.cpp	<plans>/src2/0090ba20.cpp	HEAD grade RELOCATION_MATCH; new grade ?
+0090ba20	test		00/90/CDualArrayRecord_CDualArrayRecord_0090ba20_test.cpp	unchanged	PASS
+00c46c80	descriptive	00c46c80		?IsKeyEqual@CUnprovenKeyedList_00c46c40@@UBEHPBUSRegionLookupKey@@PAVCUnprovenItem_00c46c40@@@Z	no PDB line found by ev(); see note in KITS2.md
+00c46ca0	descriptive	00c46ca0		?IsKeyLess@CUnprovenKeyedList_00c46c40@@UBEHPBUSRegionLookupKey@@PAVCUnprovenItem_00c46c40@@@Z	no PDB line found by ev(); see note in KITS2.md
+00c5c130	descriptive	00c5c130		?sal_levelToGain@@YAMH@Z	no PDB line found by ev(); see note in KITS2.md
+00411570	stays_open	00411570	split_fixable	stays: 008330d0 binds ?Compare@@YIJPBD0@Z 00787f29 binds ?Compare_00411570@@YIJPBD0@Z	
+004115a0	stays_open	004115a0	split_fixable	stays: 004fe630 binds ??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z	
+006d41f0	move	006d41f0	split_unknown	agree_pdb	
+00746260	stays_open	00746260	split_unknown	stays: own self binds ??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilt	
+0090ba20	move	0090ba20	standin	agree_pdb	
+0090ba50	move	0090ba50	standin	agree_pdb	
+0099e4b0	stays_open	0099e4b0	split_fixable	stays: 009cb910 binds ?HelperReset@C3DAnimationBlendState@@QAEXXZ 00a16d50 binds ?Init@SubInit@@QAEXXZ	
+0099eae0	stays_open	0099eae0	split_fixable	stays: 005dcf70 binds ??1CCharString@NErase005dcf70@@QAE@XZ 00820e20 binds ??1CCharString@NManager00820e20@@QAE@XZ 00546140 binds ??1CCharString@NUISystem@@QAE@XZ	
+009ba790	move	009ba790	split_fixable	agree_pdb	
+009bf5e0	move	009bf5e0	split_fixable	agree_pdb	
+00a01b50	stays_open	00a01b50	split_fixable	stays: 006c17b0 binds ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ 0065935e binds ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVC 008d06c0 binds ?GetPItem@CBaseIntelligentPointer@@QBEPAUCThing_Retail@@XZ	
+00a3f470	move	00a3f470	standin	agree_unverified	
+00a819b0	move	00a819b0	split_unknown	agree_std	
+00b87870	move	00b87870	split_fixable	agree_pdb	
+00b88bc0	stays_open	00b88bc0	split_unknown	stays: own self binds ?ShowDisplacementTexture@CEngineScreenEffectDisplacementRend	
+00b88ed0	move	00b88ed0	rtti_identified	agree_pdb	
+00bd8a10	stays_open	00bd8a10	split_unknown	stays: 00bd8cc0 binds ?Detach_00bd8a10@CTCCarryable@@QAEXI@Z 00bd8d00 binds ?Erase@CRetailTree_00bd8b30@@QAEXPAUnode@1@@Z 00bd9010 binds ?Erase@CRetailTree_erase00bd8a10@@QAEXPAUnode@1@@Z	
+00bd91c0	move	00bd91c0	standin	agree_pdb	
+00bd9200	move	00bd9200	standin	agree_pdb	
+00c3d0d0	move	00c3d0d0	split_unknown	agree_descriptive	
+00c449a0	move	00c449a0	standin	agree_unverified	
+00c466b0	move	00c466b0	split_unknown	agree_descriptive	
+00c466c0	move	00c466c0	split_unknown	agree_unverified	
+00c46c40	move	00c46c40	standin	agree_unverified	
+00c46c60	move	00c46c60	standin	agree_unverified	
+00c46c80	move	00c46c80	standin	agree_descriptive	
+00c46ca0	move	00c46ca0	standin	agree_descriptive	
+00c5c130	move	00c5c130	split_unknown	agree_descriptive	

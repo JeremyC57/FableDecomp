@@ -1,0 +1,31 @@
+Emulator runs for the 8 copies of DIFFCOPY_OK.txt (2026-12-23). Run in the repository root; needs python3 with unicorn and capstone, llvm-undname in the PATH.
+
+  python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . --spec spec.tsv
+
+obj/0070b240.obj obj/0070aaf0.obj obj/00ae3c30.obj are the kit's texts, obj/0070b1c0.obj the landed row, each compiled with the row's own flags.
+--spec makes 120 runs with a memory mode (`-` = RS4's 90 general ones) and the full control. One copy alone, 60 runs:
+
+  python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . obj/00ae3c30.obj 00a96f00 --mem fillins:6 --mut
+
+spec.tsv (home, object, memory, symbol):
+
+005baa6b	obj/0070b240.obj	-	??0?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@IABV?$allocator@VCCompositeBlendDesc@@@1@@Z
+005bb346	obj/0070b240.obj	copy:16	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z
+0070aa50	obj/0070b240.obj	range:0x14:8/16	??$__uninitialized_copy@PAVCEngineTextureDecal@@PAV1@@std@@YIPAVCEngineTextureDecal@@PAV1@00ABU__false_type@0@@Z
+005baa6b	obj/0070aaf0.obj	-	??0?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@IABV?$allocator@VCCompositeBlendDesc@@@1@@Z
+005bb346	obj/0070aaf0.obj	copy:16	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z
+0070b240	obj/0070b1c0.obj	insert:0x14:8/16	?_M_insert_overflow@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXPAVCEngineTextureDecal@@ABV3@ABU__false_type@2@I_N@Z
+00a71550	obj/00ae3c30.obj	insert:6	?_M_insert_overflow@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEXPAVC3DTriangle2@@ABV3@ABU__false_type@2@I_N@Z
+00a96f00	obj/00ae3c30.obj	fillins:6	?_M_fill_insert@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z
+
+Output, complete:
+
+home	object	bytes_copy_home	behaviour	runs	blocks_home_copy	mistakes_found_tried	not_found	note	symbol
+005baa6b	obj/0070b240.obj	56/54	same	90	3/3 3/3	7/8	constant +e mov dword ptr [esi + 4], eax		??0?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@IABV?$allocator@VCCompositeBlendDesc@@@1@@Z
+005bb346	obj/0070b240.obj	87/55	same	120	1/1 3/3	10/13	constant +19 mov dword ptr [edi + 4], eax ; constant +32 lea ecx, [esp + 0x10] ; constant +3b mov dword ptr [edi + 4], eax		??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z
+0070aa50	obj/0070b240.obj	156/155	same	120	10/10 10/10	27/29	constant +40 mov dword ptr [edi + 4], ecx ; constant +5a lea edx, [esp + 0x1c]		??$__uninitialized_copy@PAVCEngineTextureDecal@@PAV1@@std@@YIPAVCEngineTextureDecal@@PAV1@00ABU__false_type@0@@Z
+005baa6b	obj/0070aaf0.obj	56/54	same	90	3/3 3/3	7/8	constant +e mov dword ptr [esi + 4], eax		??0?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@IABV?$allocator@VCCompositeBlendDesc@@@1@@Z
+005bb346	obj/0070aaf0.obj	87/55	same	120	1/1 3/3	10/13	constant +19 mov dword ptr [edi + 4], eax ; constant +32 lea ecx, [esp + 0x10] ; constant +3b mov dword ptr [edi + 4], eax		??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z
+0070b240	obj/0070b1c0.obj	231/218	same	120	13/13 13/13	34/37	constant +54 lea ecx, [esp + 0x28] ; constant +96 lea ecx, [esp + 0x28] ; constant +b7 lea eax, [esp + 0x28]		?_M_insert_overflow@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXPAVCEngineTextureDecal@@ABV3@ABU__false_type@2@I_N@Z
+00a71550	obj/00ae3c30.obj	210/279	same	120	25/25 15/15	28/31	constant +4c lea ecx, [esp + 0x28] ; constant +81 lea eax, [esp + 0x28] ; constant +9c lea edx, [esp + 0x28]		?_M_insert_overflow@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEXPAVC3DTriangle2@@ABV3@ABU__false_type@2@I_N@Z
+00a96f00	obj/00ae3c30.obj	305/311	same	120	8/8 7/7	38/43	constant +64 lea eax, [esp + 0x24] ; constant +82 lea ecx, [esp + 0x24] ; constant +b1 lea edx, [esp + 0x24] ; constant +db lea edx, [esp + 0x24] ; constant +11b lea edx, [esp + 0x24]		?_M_fill_insert@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z

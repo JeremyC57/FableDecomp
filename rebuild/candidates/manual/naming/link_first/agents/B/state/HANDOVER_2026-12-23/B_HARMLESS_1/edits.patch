@@ -1,0 +1,292 @@
+diff --git a/rebuild/src/compiled/00/70/std_uninitializedfillnCEngineTextureDecalunsignedint_0070aaf0.cpp b/rebuild/src/compiled/00/70/std_uninitializedfillnCEngineTextureDecalunsignedint_0070aaf0.cpp
+index 3e9b2f2d924c713e53fc4fc947f052fa48469102..c300384abadf4941a24f3cef06c0baee8aff689a 100644
+--- a/rebuild/src/compiled/00/70/std_uninitializedfillnCEngineTextureDecalunsignedint_0070aaf0.cpp
++++ b/rebuild/src/compiled/00/70/std_uninitializedfillnCEngineTextureDecalunsignedint_0070aaf0.cpp
+@@ -1,5 +1,4 @@
+ // std::__uninitialized_fill_n<CEngineTextureDecal*,unsigned int,CEngineTextureDecal>(first, n, x, const __false_type&) -- placement-copy one engine texture decal (with its overlaid blend list) into n raw slots, return the end of the built range
+-// Leaf: ??$__uninitialized_fill_n@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0070AAF0, length 135 bytes. `__fastcall` (/Gr algorithm TU): first in ecx,
+ //         n in edx, the value + the tag reference on the stack, `ret 8`.
+ // Callees: malloc (CRT import thunk) @ 0x00BFEA0E (the copied blend list's storage), __uninitialized_copy<
+@@ -16,70 +15,12 @@
+ //   x.get_allocator())` (three zero stores, `n != 0 ? malloc(n * 16) : 0`, start/finish/end) then
+ //   `_M_finish = __uninitialized_copy(x._M_start, x._M_finish, _M_start, __false_type())` with the tag homed in the dead
+ //   value slot. One eax zero serves the null test and the zero stores and is re-materialised after the call.
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (import thunk)
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __false_type { __false_type() {} };
++// Pick-any: std::vector<CCompositeBlendDesc>::vector(const vector&) 87 bytes here, 55 at 0x005BB346; same behaviour, shown in DIFFCOPY_OK.txt.
++// Pick-any: ??0?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@IABV?$allocator@VCCompositeBlendDesc@@@1@@Z 56 bytes here, 54 at 0x005BAA6B; nothing refers to it, equal to the copy 0x0070B1C0's object has.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "stlport/fable_containers.h"
++#include "engine/CEngineTextureDecal.h"
+ 
+-class CRGBColour { public: unsigned char B, G, R, A; };
+-class CCompositeBlendDesc { public:                    // Ego_r.pdb, 16 bytes
+-    unsigned long TextureIndex;                 // +0x00
+-    long          BlendType;                    // +0x04 ECompositeBlendType
+-    CRGBColour    DiffuseColour;                // +0x08
+-    CRGBColour    SpecularColour;               // +0x0C
+-    CCompositeBlendDesc(const CCompositeBlendDesc& other);   // 0x005BA48A
+-};
+-
+-namespace std {
+-template <class _InputIter, class _ForwardIter>
+-_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&);   // 0x005BAF28 for CCompositeBlendDesc
+-}
+-
+-template <class _Tp> struct allocator {        // std::allocator (empty)
+-    allocator() {}
+-    allocator(const allocator&) {}
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-};
+-template <class _Value, class _Alloc> struct _STLP_alloc_proxy : _Alloc {   // the end-of-storage pointer
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _Alloc& __a, _Value __p) : _Alloc(__a), _M_data(__p) {}
+-};
+-template <class _Tp> struct _Vector_base {
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, allocator<_Tp> > _M_end_of_storage;
+-    _Vector_base(unsigned int __n, const allocator<_Tp>& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0)
+-    {
+-        _M_start = _M_end_of_storage.allocate(__n);
+-        _M_finish = _M_start;
+-        _M_end_of_storage._M_data = _M_start + __n;
+-    }
+-};
+-template <class _Tp> struct vector : _Vector_base<_Tp> {   // STLport vector (12 bytes)
+-    unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
+-    allocator<_Tp> get_allocator() const { return allocator<_Tp>(); }
+-    vector(const vector& __x) : _Vector_base<_Tp>(__x.size(), __x.get_allocator())
+-    {
+-        this->_M_finish = std::__uninitialized_copy((const _Tp*)__x._M_start, (const _Tp*)__x._M_finish, this->_M_start, __false_type());
+-    }
+-};
+-
+-class CEngineTextureDecal { public:                    // Ego_r.pdb; 20 bytes retail
+-    long OriginalTextureIndex;                  // +0x00
+-    long DecalID;                               // +0x04
+-    vector<CCompositeBlendDesc> OverlaidBlends; // +0x08
+-};
+-
+-template <class _T1, class _T2>
+-inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+-namespace std {
+-template <class _ForwardIter, class _Size, class _Tp>
+-_ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+-{
+-    _ForwardIter __cur = __first;
+-    for ( ; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-template CEngineTextureDecal* __fastcall __uninitialized_fill_n(CEngineTextureDecal*, unsigned int, const CEngineTextureDecal&, const __false_type&);
+-}
+\ No newline at end of file
++extern template CCompositeBlendDesc* __fastcall std::__uninitialized_copy(const CCompositeBlendDesc*, const CCompositeBlendDesc*, CCompositeBlendDesc*, const std::__false_type&);   // 0x005BAF28
++template CEngineTextureDecal* __fastcall std::__uninitialized_fill_n(CEngineTextureDecal*, unsigned int, const CEngineTextureDecal&, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/70/stdvectorCEngineTextureDecal_Minsertoverflow_0070b240.cpp b/rebuild/src/compiled/00/70/stdvectorCEngineTextureDecal_Minsertoverflow_0070b240.cpp
+index 297777afaebf344e3c7cf6ac309487b2d937ec98..6fbaa84e95a91c76678f53e5f9b8be59c9ad1e28 100644
+--- a/rebuild/src/compiled/00/70/stdvectorCEngineTextureDecal_Minsertoverflow_0070b240.cpp
++++ b/rebuild/src/compiled/00/70/stdvectorCEngineTextureDecal_Minsertoverflow_0070b240.cpp
+@@ -1,5 +1,5 @@
+ // std::vector<CEngineTextureDecal>::_M_insert_overflow(pointer pos, const CEngineTextureDecal& x, const __false_type&, size_type fill_len, bool atend) -- STLport grow-and-insert of engine texture decals: allocate old + max(old, fill_len), copy the head, construct fill_len copies, copy the tail unless appending, free the old block
+-// Leaf: _M_insert_overflow
++// Leaf: ?_M_insert_overflow@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXPAVCEngineTextureDecal@@ABV3@ABU__false_type@2@I_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0070B240, length 218 bytes (+ int3 padding). __fastcall (this in ecx), `ret 14h`.
+ // Callees: malloc (CRT import thunk) @ 0x00BFEA0E, __uninitialized_copy<CEngineTextureDecal*> @ 0x0070AA50 (twice),
+ //          vector<CCompositeBlendDesc>::vector(const vector&) @ 0x005BB346 (the single-element construct; its manifest
+@@ -16,92 +16,16 @@
+ //   out-of-line blend-list copy), then `_M_clear()` and `_M_set(new_start, new_finish, new_start + len)`.
+ //   The two algorithm callees are same-TU stand-in bodies under auto_inline(off): with declarations only VC7.1 gives the
+ //   first tag temporary its own frame byte (`sub esp,8`, `lea ecx,[esp+13h]`) instead of the dead `atend` slot.
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (import thunk)
+-inline void* operator new(unsigned int, void* where) { return where; }
+-struct __false_type { __false_type() {} };
+-
+-class CCompositeBlendDesc;
+-struct CCompositeBlendDescVector {              // vector<CCompositeBlendDesc> (retail STLport, 12 bytes)
+-    CCompositeBlendDesc* _M_start;
+-    CCompositeBlendDesc* _M_finish;
+-    CCompositeBlendDesc* _M_end_of_storage;
+-    CCompositeBlendDescVector(const CCompositeBlendDescVector& __x);   // 0x005BB346
+-};
+-
+-class CEngineTextureDecal { public:                    // Ego_r.pdb; 20 bytes retail
+-    long OriginalTextureIndex;                  // +0x00
+-    long DecalID;                               // +0x04
+-    CCompositeBlendDescVector OverlaidBlends;   // +0x08
+-};
+-
+-template <class _Tp>
+-inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-
+-template <class _T1, class _T2>
+-inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-
+ // Same-TU stand-in bodies (the real ones are out of line in this TU): VC7.1 uses what it learns from them.
+-#pragma auto_inline(off)
+-namespace std {
+-template <class _InputIter, class _ForwardIter>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)   // 0x0070AA50
+-{
+-    _ForwardIter __cur = __result;
+-    for ( ; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)   // 0x0070AAF0
+-{
+-    _ForwardIter __cur = __first;
+-    for ( ; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-}
+-#pragma auto_inline(on)
+-
+-template <class _Tp> struct allocator {        // std::allocator (empty)
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-};
+-template <class _Value, class _Alloc> struct _STLP_alloc_proxy : _Alloc {   // the end-of-storage pointer
+-    _Value _M_data;
+-};
+-
+-template <class _Tp> struct vector {           // STLport vector (12 bytes)
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, allocator<_Tp> > _M_end_of_storage;
+-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+-    void _M_clear();                            // 0x0070B1C0
+-    void _M_set(_Tp* __s, _Tp* __f, _Tp* __e)
+-    {
+-        _M_start = __s;
+-        _M_finish = __f;
+-        _M_end_of_storage._M_data = __e;
+-    }
+-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend);
+-};
+-
+-template <class _Tp>
+-void vector<_Tp>::_M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend)
+-{
+-    const unsigned int __old_size = size();
+-    const unsigned int __len = __old_size + (max)(__old_size, __fill_len);
+-
+-    _Tp* __new_start = _M_end_of_storage.allocate(__len);
+-    _Tp* __new_finish = __new_start;
+-    __new_finish = std::__uninitialized_copy(_M_start, __position, __new_start, __false_type());
+-    if (__fill_len == 1) {
+-        _Construct(__new_finish, __x);
+-        ++__new_finish;
+-    } else
+-        __new_finish = std::__uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-    if (!__atend)
+-        __new_finish = std::__uninitialized_copy(__position, _M_finish, __new_finish, __false_type());
+-    _M_clear();
+-    _M_set(__new_start, __new_finish, __new_start + __len);
+-}
+-
+-template struct vector<CEngineTextureDecal>;
+\ No newline at end of file
++// Copies: retail compiled this unit for speed; its linker kept the size-compiled copies of three helpers of other units.
++// Pick-any: std::vector<CCompositeBlendDesc>::vector(const vector&) 87 bytes here, 55 at 0x005BB346;
++//   __uninitialized_copy<CEngineTextureDecal*> 156 / 155 at 0x0070AA50. Same behaviour, shown in DIFFCOPY_OK.txt.
++// Pick-any: ??0?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@IABV?$allocator@VCCompositeBlendDesc@@@1@@Z 56 bytes here, 54 at 0x005BAA6B; nothing refers to it, equal to the copy 0x0070B1C0's object has.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
++#include "stlport/fable_containers.h"
++#include "engine/CEngineTextureDecal.h"
++
++extern template CCompositeBlendDesc* __fastcall std::__uninitialized_copy(const CCompositeBlendDesc*, const CCompositeBlendDesc*, CCompositeBlendDesc*, const std::__false_type&);   // 0x005BAF28
++template void std::vector<CEngineTextureDecal>::_M_insert_overflow(CEngineTextureDecal*, const CEngineTextureDecal&, const std::__false_type&, unsigned int, bool);
+diff --git a/rebuild/src/compiled/00/70/stdvector_pushback_0070b350.cpp b/rebuild/src/compiled/00/70/stdvector_pushback_0070b350.cpp
+index e6583b8329a94056517819b91d585dcc1b468f4b..56720162a7de9bf938855f915847fe768cc5d77b 100644
+--- a/rebuild/src/compiled/00/70/stdvector_pushback_0070b350.cpp
++++ b/rebuild/src/compiled/00/70/stdvector_pushback_0070b350.cpp
+@@ -1,45 +1,12 @@
+ // std::vector::push_back(value) -- Append an element, growing the buffer when full.
+ // Leaf: ?push_back@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAEXABVCEngineTextureDecal@@@Z
+-#include <stddef.h>
+-inline void* operator new(size_t, void* where) { return where; }
+-class CRGBColour { public: unsigned char B,G,R,A; };
+-enum ECompositeBlendType { COMPOSITE_BLEND_NONE };
+-class CCompositeBlendDesc {
+-public:
+-    unsigned long TextureIndex;
+-    ECompositeBlendType BlendType;
+-    CRGBColour DiffuseColour, SpecularColour;
+-    CCompositeBlendDesc();
+-    CCompositeBlendDesc(const CCompositeBlendDesc&);
+-};
+-namespace std {
+-struct __false_type { __false_type() {} };
+-template<class A,class B> struct pair {
+-    A first; B second;
+-    pair(const pair& x):first(x.first),second(x.second){}
+-};
+-template<class T> class allocator { public: allocator() {} };
+-template<class V,class A> class _STLP_alloc_proxy : public A { public: V _M_data; };
+-template<class T,class A> class _Vector_base {
+-public:
+-    T* _M_start; T* _M_finish;
+-    _STLP_alloc_proxy<T*,A> _M_end_of_storage;
+-};
+-template<class T,class A=allocator<T> > class vector : public _Vector_base<T,A> {
+-public:
+-    vector();
+-    vector(const vector&);
+-    void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool);
+-    void push_back(const T&);
+-};
+-template<class T,class A> void vector<T,A>::push_back(const T& value)
+-{
+-    if(this->_M_finish != this->_M_end_of_storage._M_data) {
+-        new(this->_M_finish) T(value);
+-        ++this->_M_finish;
+-    } else
+-        _M_insert_overflow(this->_M_finish,value,__false_type(),1,true);
+-}
+-}
+-class CEngineTextureDecal { public: long OriginalTextureIndex; long DecalID; std::vector<CCompositeBlendDesc> OverlaidBlends; };
+-template void std::vector<CEngineTextureDecal>::push_back(const CEngineTextureDecal&);
+\ No newline at end of file
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#include "stlport/fable_containers.h"
++#include "engine/CEngineTextureDecal.h"
++
++extern template std::vector<CCompositeBlendDesc>::vector(const std::vector<CCompositeBlendDesc>&);   // 0x005BB346
++extern template std::_Vector_base<CCompositeBlendDesc, std::allocator<CCompositeBlendDesc> >::_Vector_base(size_t, const std::allocator<CCompositeBlendDesc>&);   // 0x005BAA6B
++extern template CCompositeBlendDesc* __fastcall std::__uninitialized_copy(const CCompositeBlendDesc*, const CCompositeBlendDesc*, CCompositeBlendDesc*, const std::__false_type&);   // 0x005BAF28
++extern template void std::vector<CEngineTextureDecal>::_M_insert_overflow(CEngineTextureDecal*, const CEngineTextureDecal&, const std::__false_type&, unsigned int, bool);   // 0x0070B240
++template void std::vector<CEngineTextureDecal>::push_back(const CEngineTextureDecal&);
+diff --git a/rebuild/src/compiled/00/ae/CParticleProgram_ReadFromFile_00ae3c30.cpp b/rebuild/src/compiled/00/ae/CParticleProgram_ReadFromFile_00ae3c30.cpp
+index e9e0dc22edf223d5106631c86d14d7486fad1367..8ff7719e2c8c8ac86eb8188c8a16e65d59984989 100644
+--- a/rebuild/src/compiled/00/ae/CParticleProgram_ReadFromFile_00ae3c30.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleProgram_ReadFromFile_00ae3c30.cpp
+@@ -10,6 +10,8 @@
+ //   (the other arrays expand STLport's resize).
+ // Leaf: ?ReadFromFile@CParticleProgram@@QAE_NAAVCDataInputStream@@AAVCMovableResourceMemoryPool@@@Z
+ // Retail: 0x00AE3C30, 2310 bytes, thiscall `ret 8`.
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+ #define FABLE_RETAIL_CPARTICLEPROGRAM_READ_PASS24
+ #define FABLE_RETAIL_CPARTICLEPROGRAM_TEXCOORDACCESS
+ #define FABLE_RETAIL_CPARTICLEPROGRAM_PASS22_CLEARGROUPS
+@@ -37,6 +39,10 @@
+ #include "engine/CDataInputStream.h"
+ #include "engine/CParticleProgram.h"
+ 
++// Called, not instantiated here: homes 0x00AE6F90 and 0x00440F00 (this unit's own copies would differ from them).
++extern template void std::vector<C3DClothRenderVertex>::_M_fill_insert(C3DClothRenderVertex*, unsigned int, const C3DClothRenderVertex&);
++extern template void std::vector<long>::_M_fill_insert(long*, unsigned int, const long&);
++
+ // Retail calls these resize(n) instances out of line (the default value built inside them); the others expand resize(n).
+ template<> void std::vector<C3DQuad2>::resize(size_type n);
+ template<> void std::vector<C2DVector>::resize(size_type n);

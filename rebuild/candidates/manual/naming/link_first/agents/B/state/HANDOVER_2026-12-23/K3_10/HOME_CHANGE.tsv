@@ -1,0 +1,2 @@
+address	from	to	rule
+00bbbdb0	NODUPLICATES	ANY	inline in the class header: expanded at 0x00BBBFA0 (in 0x00BBBF70) and at 0x00BE0D0F (in 0x00BE0CD0, another object than the home); MAY list of account A, 2026-12-23

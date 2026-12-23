@@ -1,0 +1,56 @@
+The copies that differ from their home (DIFFCOPY_REF.tsv, 15 lines) and the proof that each does the same.
+Tool: rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py (in the repository; its head describes the options and how to read the output).
+Run in the root of the repository. Fable.exe is the retail program, only read. obj/<address>.obj is the object of the landed row, compiled from its source at 9e5bfcbc07 with its catalogue flags
+(the kit does not change these rows); obj/00675e20.obj is the kit's object. The columns mistakes_found_tried and not_found are the control: one deliberate mistake at every branch, constant and call of the copy.
+
+== 1. The three functions CPersistContext::Transfer ==
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . --spec spec.tsv
+home	object	bytes_copy_home	behaviour	runs	blocks_home_copy	mistakes_found_tried	not_found	note	symbol
+00431020	obj/00520670.obj	65/65	same	103	5/5 5/5	10/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +34 lea ecx, [esp + 0x10]		??$Transfer@K@CPersistContext@@QAEXAAK@Z
+00431020	obj/00521620.obj	65/65	same	103	5/5 5/5	10/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +34 lea ecx, [esp + 0x10]		??$Transfer@K@CPersistContext@@QAEXAAK@Z
+00431020	obj/00524ec0.obj	65/65	same	103	5/5 5/5	10/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +34 lea ecx, [esp + 0x10]		??$Transfer@K@CPersistContext@@QAEXAAK@Z
+00431020	obj/00675e20.obj	61/65	same	103	5/5 5/5	7/9	constant +1b mov eax, dword ptr [ebp + 8] ; constant +2d lea ecx, [ebp - 4]		??$Transfer@K@CPersistContext@@QAEXAAK@Z
+00431102	obj/00520670.obj	65/65	same	103	5/5 5/5	10/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +34 lea ecx, [esp + 0x10]		??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+00431102	obj/00521620.obj	65/65	same	103	5/5 5/5	10/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +34 lea ecx, [esp + 0x10]		??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+00431102	obj/00524290.obj	65/65	same	103	5/5 5/5	10/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +34 lea ecx, [esp + 0x10]		??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+00431102	obj/00524ec0.obj	65/65	same	103	5/5 5/5	10/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +34 lea ecx, [esp + 0x10]		??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+00431102	obj/00675e20.obj	61/65	same	103	5/5 5/5	7/9	constant +1b mov eax, dword ptr [ebp + 8] ; constant +2d lea ecx, [ebp - 4]		??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+0043314a	obj/004c84b0.obj	67/67	same	102	5/5 5/5	9/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +2d mov edx, dword ptr [esp + 8] ; constant +36 lea ecx, [esp + 0x10]		??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+0043314a	obj/004ca390.obj	67/67	same	102	5/5 5/5	9/12	constant +18 mov eax, dword ptr [esp + 8] ; constant +2d mov edx, dword ptr [esp + 8] ; constant +36 lea ecx, [esp + 0x10]		??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+0043314a	obj/00675e20.obj	63/67	same	102	5/5 5/5	7/9	constant +1b mov eax, dword ptr [ebp + 8] ; constant +2f lea ecx, [ebp - 4]		??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+exit 0
+
+spec.tsv (home, object, memory, symbol):
+00431020	obj/00520670.obj	persist:4	??$Transfer@K@CPersistContext@@QAEXAAK@Z
+00431020	obj/00521620.obj	persist:4	??$Transfer@K@CPersistContext@@QAEXAAK@Z
+00431020	obj/00524ec0.obj	persist:4	??$Transfer@K@CPersistContext@@QAEXAAK@Z
+00431020	obj/00675e20.obj	persist:4	??$Transfer@K@CPersistContext@@QAEXAAK@Z
+00431102	obj/00520670.obj	persist:4	??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+00431102	obj/00521620.obj	persist:4	??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+00431102	obj/00524290.obj	persist:4	??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+00431102	obj/00524ec0.obj	persist:4	??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+00431102	obj/00675e20.obj	persist:4	??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+0043314a	obj/004c84b0.obj	persist:1	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+0043314a	obj/004ca390.obj	persist:1	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+0043314a	obj/00675e20.obj	persist:1	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+
+== 2. The destructor 0x0043E1C0 ==
+
+The copies are one `jmp` to ReleaseData in the same object, so there is no place for a mistake; the emulator follows the jump.
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . obj/0064f93f.obj 0043e1c0 --name \?\?1\?\$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ --mut 
+0043e1c0  5/53  same  89 runs  blocks home 4/4 copy 1/1    ??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ
+   mistakes found 0 of 0
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . obj/0064fa77.obj 0043e1c0 --name \?\?1\?\$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ --mut 
+0043e1c0  5/53  same  89 runs  blocks home 4/4 copy 1/1    ??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ
+   mistakes found 0 of 0
+exit 0
+
+$ python3 rebuild/candidates/manual/naming/link_first/agents/B/state/emu_valid.py --exe Fable.exe --repo . obj/0064fadf.obj 0043e1c0 --name \?\?1\?\$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ --mut 
+0043e1c0  5/53  same  89 runs  blocks home 4/4 copy 1/1    ??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ
+   mistakes found 0 of 0
+exit 0
+

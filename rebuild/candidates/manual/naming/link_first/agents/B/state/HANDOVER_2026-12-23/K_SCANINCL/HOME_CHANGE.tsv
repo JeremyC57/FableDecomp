@@ -1,0 +1,2 @@
+address	from	to	rule
+0048bc40	NODUPLICATES	ANY	inline in the shared header: both PDBs supply CThing::IsIncludedInThingScans from global_console.obj, which has nothing to do with CThing; MAY list, coordinator 2026-12-23

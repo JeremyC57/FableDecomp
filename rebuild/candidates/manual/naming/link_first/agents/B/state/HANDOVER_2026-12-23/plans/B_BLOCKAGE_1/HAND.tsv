@@ -1,0 +1,7 @@
+owner	old	new	target
+004fab40	?Overlapping@C2DBoxI@@QBEHABV1@@Z	?Overlapping@C2DBoxI@@QBE_NABV1@@Z	004fab40
+004ff150	?GetAllMapsInArea@CWorldMap@@UBEXABVC2DBoxI@@AAV?$vector@KV?$allocator@K@std@@@std@@@Z	?GetAllMapsInArea@CWorldMap@@UBEXABVC2DBoxI@@AAV?$vector@KV?$allocator@K@std@@@std@@@Z	004ff150
+005199e0	??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@ABV01@@Z	??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@ABV01@@Z	005199e0
+0059b79a	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z	0059b79a
+005a04f7	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	005a04f7
+004fb160	?AreaCoversOneLevel@CWorldMap@@QBE_NABVC2DBoxI@@@Z	?AreaCoversOneLevel@CWorldMap@@QBE_NABVC2DBoxI@@@Z	004fb160

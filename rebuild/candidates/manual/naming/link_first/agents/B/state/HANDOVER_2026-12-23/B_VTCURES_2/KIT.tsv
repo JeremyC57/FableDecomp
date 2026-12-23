@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00b05ad0	B7	self	self	hand_port	??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z	00b05ad0	
+00b017f0	B7	binder	binder	hand_port	??1CPSCRenderMesh@NParticleEngine@@UAE@XZ	00b05ad0	
+00b1ffa0	B7	self	self	hand_port	??_GCPSCDecalRenderer@NParticleEngine@@UAEPAXI@Z	00b1ffa0	
+00b1ffc0	B7	binder	binder	hand_port	??1CPSCDecalRenderer@NParticleEngine@@UAE@XZ	00b1ffa0	
+00afe5a0	B7	self	self	hand_port	??_GCPSCRenderSprite@NParticleEngine@@UAEPAXI@Z	00afe5a0	
+00afbbd0	B7	binder	binder	hand_port	??1CPSCRenderSprite@NParticleEngine@@UAE@XZ	00afe5a0	
+004de431	B7	self	self	hand_port	??_GCTCStockItem@@UAEPAXI@Z	004de431	

@@ -1,0 +1,31 @@
+row	kind	address	old	new	note
+00501d30	self	00501d30	?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	same
+00501d30	flags		(catalog)	/Gr /O2 /Oy /W3	`// Flags:` line of the source
+00501d30	source		00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30.cpp	<plans>/src_K6_WAD/00501d30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00501d30	test		00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30_test.cpp	unchanged	PASS
+00501d30	call	0129aaf4	?NullChar@CCharString@@2DB	?NullChar@CCharString@@1DB	evidence Ego_d; is the self
+00501d30	call	004046b0	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	evidence none; is the self
+00501d30	call	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	??1CAFile@@UAE@XZ	evidence FableWin; is the self
+00502170	self	00502170	?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z	?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z	same
+00502170	flags		(catalog)	/Gr /O2 /Oy /W3	`// Flags:` line of the source
+00502170	source		00/50/CWorldMap_CreateWorldLevelWad_00502170.cpp	<plans>/src_K6_WAD/00502170.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00502170	test		00/50/CWorldMap_CreateWorldLevelWad_00502170_test.cpp	unchanged	PASS
+00502170	call	00501d30	?GetLevelFilesFromWorldFile@CWorldMap@@QAEXABVCWideString@@AAU?$vector@VCWideString@@@@@Z	?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	evidence Ego_r+FableWin; is the self
+00502170	call	009d5200	?OpenFileReadWrite@CBankFileAsync@@QAEXABVCWideString@@KK@Z	?OpenFileReadWrite@CBankFileAsync@@UAEXABVCWideString@@KK@Z	evidence Ego_r+FableWin; is the self
+0050b450	self	0050b450	?CWADBank_GetDataFormatVersion@@YAHXZ	?GetDataFormatVersion@CWADBank@@MAEKXZ	evidence FableWin
+0050b450	source		00/50/CWADBank_GetDataFormatVersion_0050b450.cpp	<plans>/src_K6_WAD/0050b450.cpp	HEAD grade MATCH; new grade MATCH
+0050b450	test		00/50/CWADBank_GetDataFormatVersion_0050b450_test.cpp	<lane>/0050b450_test.cpp	PASS new text
+00501d30	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+00502170	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0050b450	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+004046b0	binding	004046b0	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ		STAYS, binders 00402510 00756d00 007ae3d0 0088b0c0
+00501d30	binding	00501d30	?GetLevelFilesFromWorldFile@CWorldMap@@QAEXABVCWideString@@AAU?$vector@VCWideString@@@@@Z		goes
+0099a300	binding	0099a300	??1CBaseClassNonCopyable@@MAE@XZ		STAYS, binders 00401630 00401f30 00408990 0040a740 0040d350 00418b7a
+009d5200	binding	009d5200	?OpenFileReadWrite@CBankFileAsync@@QAEXABVCWideString@@KK@Z		goes
+0129aaf4	binding	0129aaf4	?NullChar@CCharString@@2DB		goes
+004046b0	stays_open	004046b0	split_fixable	stays: 00402510 binds ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCSt 00756d00 binds ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCSt 007ae3d0 binds ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCSt 0088b0c0 binds ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCSt	
+00501d30	move	00501d30	split_fixable	agree_pdb	
+0050b450	move	0050b450	rtti_identified	agree_pdb	
+0099a300	stays_open	0099a300	split_fixable	stays: 00719120 binds ??1CActionBase@CTCScriptedControl@@UAE@XZ 0071a430 binds ??1CActionBase@CTCScriptedControl@@UAE@XZ 00905440 binds ??1CActionBase@CTCScriptedControl@@UAE@XZ 00719120 binds ??1CActionTurnToFacePosition@NTCScriptedControl@@UAE@XZ	
+009d5200	move	009d5200	split_fixable	agree_pdb	
+0129aaf4	stays_open	0129aaf4	split_fixable	stays: 00830150 binds ?CUnprovenGlobal_0129aaf4@@3QBDB 008e72d0 binds ?CUnprovenGlobal_0129aaf4@@3QBDB 005dcf70 binds ?Empty@NErase005dcf70@@3QBDB 00a63db0 binds ?EmptyString@@3PADA	

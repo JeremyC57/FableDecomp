@@ -1,0 +1,2 @@
+# syncxh.sh : xh = pristine HEAD tree (w2's origin/FullDecomp) for the HEAD objects
+cd LANEROOT/p9_b4; R=$(git -C w2 rev-parse refs/remotes/origin/FullDecomp); [ "$R" = "$(cat xh/REF 2>/dev/null)" ] && exit; rm -rf xh.n; mkdir xh.n; git -C w2 archive $R rebuild/include rebuild/src rebuild/build_candidates.ps1 rebuild/oracles rebuild/manifest tools ghidra_out/struct_layouts_egor.tsv | tar x -C xh.n && { echo $R > xh.n/REF; rm -rf xh; mv xh.n xh; }

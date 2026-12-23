@@ -1,0 +1,38 @@
+--- a/rebuild/include/engine/CSoundManagerLH.h
++++ b/rebuild/include/engine/CSoundManagerLH.h
+@@ -128,6 +128,12 @@
+     virtual void SetGainFader(unsigned long groupMask, float gain, float fadeTime);       // slot 46 0x00A3E9D0
+     virtual float GetGainFader(unsigned long groupMask);                                  // slot 47 0x00A3EA20
+     virtual float GetInstantGainFader(unsigned long groupMask);                           // slot 48 0x00A3EA80
++#ifdef FABLE_RETAIL_CSOUNDMANAGERLH_WIDE_NAMES
++    // Nested opt-in: the two overrides that take a file name (rows 0x00A3E4B0, 0x00A3E800). Not for a row that writes the class table.
++    virtual void PlayMusic(const CWideString& fileName, unsigned long fadeOutMS, unsigned long fadeInMS,
++                           float gain, float offset, long loopCount);                     // slot 17 0x00A3E4B0
++    virtual bool ExtractMetaData(const CWideString& fileName, class CBinaryFileDataWriter* writer);        // slot 51 0x00A3E800
++#endif
+     LHA::CSystem* SoundSystem;                                           // +0x40 (descriptive)
+     CASoundEmitter* Emitter2D;                                           // +0x44 the 2-D CSoundEmitterLH (descriptive)
+     CASoundReceiver* Receiver;                                           // +0x48 the CSoundReceiverLH (descriptive)
+--- a/rebuild/include/engine/LHA_CMusicSystem.h
++++ b/rebuild/include/engine/LHA_CMusicSystem.h
+@@ -4,7 +4,20 @@
+ // the slot order, names and parameter lists below; slot 0 the virtual destructor. The libpk implementation is the table 0x012B2A74
+ // (landed CSoundPlayer::Stop 0x00C15CD0, ::SetOutputPCMBufferCount 0x00C15F30 .. at slots 2 and 7..12).
+ namespace LHA {
++#ifdef FABLE_RETAIL_LHA_CMUSICPLAYOPTIONS
++// Retail opt-in (row 0x00A3E4B0): Ego_r.pdb type record LHA::CMusicPlayOptions, 24 bytes, six members.
++class CMusicPlayOptions {
++public:
++    float        SeekOffset;                                             // +0x00
++    unsigned int SeekType;                                               // +0x04
++    float        BalanceGain;                                            // +0x08
++    int          LoopCount;                                              // +0x0C
++    unsigned int FadeIn;                                                 // +0x10
++    unsigned int FadeOut;                                                // +0x14
++};
++#else
+ class CMusicPlayOptions;
++#endif
+ class CMusicSystem {
+ public:
+     enum EStatus { E_STATUS_STOPPED, E_STATUS_PRIMING, E_STATUS_PLAYING };

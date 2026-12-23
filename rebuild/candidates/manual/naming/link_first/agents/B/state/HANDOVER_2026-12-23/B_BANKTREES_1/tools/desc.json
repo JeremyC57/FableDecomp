@@ -1,0 +1,70 @@
+{
+ "0070b8a0": [
+  "one-source:callee-tree",
+  "Identity: the clear of CAnimateThing's animation-set lists; the landed 0x0070BA90 (~CAnimateThing), 0x0070E710 and 0x0070E8B0 (Update) bind this name here, 0x0070D510 (ClearCombinationAnims) and 0x0070EC30 (ClearAllAnims) call it on the list members that Ego_r.pdb names. No PDB set lists this STLport instance."
+ ],
+ "0098d320": [
+  "one-source:callee-tree",
+  "Identity: the map of the two change counters of anonymous namespace'::CShaderStats (Ego_r.pdb): std::map<std::pair<CCharString, CCharString>, CInitialisedValue<unsigned long, 0> >. ~CShaderStats 0x0098DD90 calls 0x0098D120 for both. Order: the only clear() over this _M_erase; the unit only destroys its maps, so it is the tree's. No PDB set lists this STLport instance."
+ ],
+ "0098d910": [
+  "best-evidence:callee spelling + order of the two destructors in one object",
+  "Tree type from the _M_erase 0x0098D120 it calls. Byte-identical twin 0x0098DBE0 is the container's own destructor (FableWin.pdb spells it). VC7.1 writes a called function before its caller, so the lower address is ~_Rb_tree; no PDB set has a ~_Rb_tree name. RC1: in 212 compiled object sets and in 31 landed pairs the tree destructor is the lower twin."
+ ],
+ "00999f50": [
+  "one-source:callee-tree",
+  "Identity: CAFile::DebugReadOnlyDrives 0x013BCA04 (private static set<char>, Ego_d.pdb). CAFile::SetDebugUseReadOnlyDrives 0x00999950 assigns to it through 0x0099A1F0, and its atexit destructor 0x0122A4F0 calls 0x00999E50. Order: the only clear() over this _M_erase; a unit that only destroys the container has the tree's clear and no clear of the container. No PDB set lists this STLport instance."
+ ],
+ "0099a020": [
+  "best-evidence:callee spelling + order of the two destructors in one object",
+  "Tree type from the _M_erase 0x00999E50 it calls. Byte-identical twin 0x0099A0F0 is the container's own destructor (FableWin.pdb spells it). VC7.1 writes a called function before its caller, so the lower address is ~_Rb_tree; no PDB set has a ~_Rb_tree name. RC1: in 212 compiled object sets and in 31 landed pairs the tree destructor is the lower twin."
+ ],
+ "009aad20": [
+  "one-source:callee-tree",
+  "Identity: CBankFileManager::CreatedRetailBanks (+0x28, Ego_r.pdb): ~CBankFileManager 0x009A7B70 calls 0x009AA880 for it, which destroys a CWideString in each node. Order: the only clear() over this _M_erase; a unit that only destroys the container has the tree's clear and no clear of the container. No PDB set lists this STLport instance."
+ ],
+ "009ab700": [
+  "best-evidence:callee spelling + order of the two destructors in one object",
+  "Tree type from the _M_erase 0x009AA7C0 it calls. Byte-identical twin 0x009AC200 is the container's own destructor (FableWin.pdb spells it). VC7.1 writes a called function before its caller, so the lower address is ~_Rb_tree; no PDB set has a ~_Rb_tree name. RC1: in 212 compiled object sets and in 31 landed pairs the tree destructor is the lower twin."
+ ],
+ "009ab7c0": [
+  "best-evidence:callee spelling + order of the two destructors in one object",
+  "Tree type from the _M_erase 0x009AA880 it calls. Byte-identical twin 0x009AC3C0 is the container's own destructor (FableWin.pdb spells it). VC7.1 writes a called function before its caller, so the lower address is ~_Rb_tree; no PDB set has a ~_Rb_tree name. RC1: in 212 compiled object sets and in 31 landed pairs the tree destructor is the lower twin."
+ ],
+ "009b6010": [
+  "best-evidence:callee spelling + order of the two destructors in one object",
+  "Tree type from the _M_erase 0x009B40F0 it calls. Byte-identical twin 0x009B6F80 is the container's own destructor (FableWin.pdb spells it). VC7.1 writes a called function before its caller, so the lower address is ~_Rb_tree; no PDB set has a ~_Rb_tree name. RC1: in 212 compiled object sets and in 31 landed pairs the tree destructor is the lower twin."
+ ],
+ "009d4070": [
+  "one-source:callee-tree",
+  "Identity: the type is bound by the landed CBankFile::WriteSymbolHeaderFile 0x009CF3A0, which calls 0x009D3E80 for its local map. Order: the only clear() over this _M_erase; a unit that only destroys the container has the tree's clear and no clear of the container. No PDB set lists this STLport instance."
+ ],
+ "009d4330": [
+  "best-evidence:callee spelling + order of the two destructors in one object",
+  "Tree type from the _M_erase 0x009D3E80 it calls. Byte-identical twin 0x009D4710 is the container's own destructor (FableWin.pdb spells it). VC7.1 writes a called function before its caller, so the lower address is ~_Rb_tree; no PDB set has a ~_Rb_tree name. RC1: in 212 compiled object sets and in 31 landed pairs the tree destructor is the lower twin."
+ ],
+ "009d7670": [
+  "one-source:callee-tree",
+  "Identity: it calls 0x009D7430, the _M_erase of the two sets of CBankFileAsync (AsyncDataInstances and ReadsToRestart, Ego_r.pdb; name landed there). Order: in one unit the lower of two equal clear() is the tree's, the higher one (0x009D7A90) the container's: VC7.1 writes a called function first. No PDB set lists this STLport instance."
+ ],
+ "009d7a90": [
+  "one-source:callee-tree",
+  "Identity: it calls 0x009D7430, the _M_erase of the two sets of CBankFileAsync (AsyncDataInstances and ReadsToRestart, Ego_r.pdb; name landed there). Order: in one unit the lower of two equal clear() is the tree's (0x009D7670), the higher one the container's: VC7.1 writes a called function first. No PDB set lists this STLport instance."
+ ],
+ "009d7b80": [
+  "best-evidence:callee spelling + order of the two destructors in one object",
+  "Tree type from the _M_erase 0x009D7430 it calls. Byte-identical twin 0x009D7E50 is the container's own destructor (FableWin.pdb spells it). VC7.1 writes a called function before its caller, so the lower address is ~_Rb_tree; no PDB set has a ~_Rb_tree name. RC1: in 212 compiled object sets and in 31 landed pairs the tree destructor is the lower twin."
+ ],
+ "009d84a0": [
+  "one-source:callee-tree",
+  "Identity: NProfileTimer::ProfilingInfo 0x013CA86C (static, both PDBs): its atexit destructor 0x0122A7C0 calls 0x009D8460. The string of CProfilingInfo lies at +0x1C of the node, as the pair (long, CProfilingInfo) of 0x18 bytes gives it. Order: the only clear() over this _M_erase; a unit that only destroys the container has the tree's clear and no clear of the container. No PDB set lists this STLport instance."
+ ],
+ "009d84e0": [
+  "best-evidence:callee spelling + order of the two destructors in one object",
+  "Tree type from the _M_erase 0x009D8460 it calls. Byte-identical twin 0x009D8570 is the container's own destructor (FableWin.pdb spells it). VC7.1 writes a called function before its caller, so the lower address is ~_Rb_tree; no PDB set has a ~_Rb_tree name. RC1: in 212 compiled object sets and in 31 landed pairs the tree destructor is the lower twin."
+ ],
+ "00b97d90": [
+  "best-evidence:callee spelling + order of the two destructors in one object",
+  "Identity: it calls 0x00B97580, the _M_erase of the tree of std::map<long, CCountedPointer<CEngineSceneMap> > (landed 0x00B97580, the map copy constructor 0x00B97DE0 and map::operator[] 0x00B97C10). Order (ruling RC1): the twin 0x00B98040 has the same body and the same callee; the lower one is the tree's destructor, the higher one the container's. Both twins (0x00B97D90, 0x00B98040) lie between the constructor and the deleting destructor 0x00B98A10 of CEngineScene, whose class table 0x012A3E68 is stored only at 0x00B94A8C and 0x00B94B5A. RC1: in 212 compiled object sets and in 31 landed pairs the tree destructor is the lower twin. No PDB set lists this STLport instance."
+ ]
+}

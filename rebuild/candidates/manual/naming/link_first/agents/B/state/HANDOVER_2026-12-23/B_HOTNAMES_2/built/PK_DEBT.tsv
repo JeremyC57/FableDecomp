@@ -1,0 +1,5 @@
+address	symbol	emitter
+00a2cfe0	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ	004304e0
+00a2cfe0	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ	004304e0
+00a4aa10	??0CLipSyncFrameData@@QAE@ABV0@@Z	00a495f0
+00a4aa70	??0CLipSyncFrameData@@QAE@ABV0@@Z	00a495f0

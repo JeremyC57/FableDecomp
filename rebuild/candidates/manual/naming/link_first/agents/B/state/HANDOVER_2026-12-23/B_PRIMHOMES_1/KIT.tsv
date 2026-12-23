@@ -1,0 +1,19 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005bb32e	B6	self	self	hand_port	??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z	005bb32e	
+005bb9e4	B6	self	self	hand_port	??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z	005bb9e4	
+00b31fe0	B6	self	self	hand_port	?UpdateRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	00b31fe0	
+00b32f70	B6	self	self	hand_port	?AddRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	00b32f70	
+00b991d0	B6	self	self	hand_port	?UpdateRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	00b991d0	
+00b9ab30	B6	self	self	hand_port	?AddRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	00b9ab30	
+00bdf6d0	B6	self	self	hand_port	?RenderUpdate@CLocalDetailPrimitiveBase@@UAEXABVCEngineCamera@@_NKPBVCLocalDetailObjectCollectionType@@M@Z	00bdf6d0	
+00bdf720	B6	self	self	hand_port	??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z	00bdf720	
+00bdfd60	B6	self	self	hand_port	??_GCLocalDetailPrimitiveMesh@@UAEPAXI@Z	00bdfd60	
+00bf9bc0	B6	self	self	hand_port	?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@AAE?AUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@XZ	00bf9bc0	
+00b31fe0	B6	binder	binder	hand_port	?UpdateRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	00bf9cc0	
+00b32f70	B6	binder	binder	hand_port	?AddRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	00bfaba0	
+00b991d0	B6	binder	binder	hand_port	?UpdateRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	00b31fe0,00b9ab30	
+00b9ab30	B6	binder	binder	hand_port	?AddRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	00b32f70	
+00bf9bc0	B6	binder	binder	hand_port	?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@AAE?AUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@XZ	00bf9cc0,00bfaba0	
+0122f598	B6	binder	binder	hand_port	??_7CEnginePrimitiveHandle@@6B@	00b9ab30	
+00b94d30	B6	binder	binder	hand_port	?AddPrimitive@CEngineScene@@QAEXPAVCEngineInternalPrimitiveBase@@K@Z	00b9ab30	
+00bfb750	B6	binder	binder	hand_port	??$GFDataIsInsideBlock@PAVC4DVector@@@@YI_NAAPAVC4DVector@@PAXJ@Z	00bf9cc0	

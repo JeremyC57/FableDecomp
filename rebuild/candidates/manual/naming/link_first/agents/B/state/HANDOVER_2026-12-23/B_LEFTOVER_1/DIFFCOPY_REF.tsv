@@ -1,0 +1,16 @@
+home	row	symbol	reason
+0057f5e1	00682810	?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ	as at HEAD, unused in its own object; same source text (stlport/fable_containers.h, _List_base::clear), speed options where the home has size options
+0057f5e1	00685bc0	?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ	as at HEAD, unused in its own object; same source text (stlport/fable_containers.h, _List_base::clear), speed options where the home has size options
+0057f5e1	006860c0	?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ	as at HEAD, unused in its own object; same source text (stlport/fable_containers.h, _List_base::clear), speed options where the home has size options
+0057f5e1	00985a60	?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ	as at HEAD, unused in its own object; same source text (stlport/fable_containers.h, _List_base::clear), speed options where the home has size options
+0057f5e1	00986510	?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ	as at HEAD, unused in its own object; same source text (stlport/fable_containers.h, _List_base::clear), speed options where the home has size options
+00471a09	005dec70	??4CAnimationEntry@@QAEAAV0@ABV0@@Z	as at HEAD, unused in its own object; the same memberwise operator=, speed options where the home has size options
+00471a09	005e0e20	??4CAnimationEntry@@QAEAAV0@ABV0@@Z	as at HEAD, unused in its own object; the same memberwise operator=, speed options where the home has size options
+00471a09	005e0e70	??4CAnimationEntry@@QAEAAV0@ABV0@@Z	as at HEAD, unused in its own object; the same memberwise operator=, speed options where the home has size options
+00471a09	005e1020	??4CAnimationEntry@@QAEAAV0@ABV0@@Z	as at HEAD, unused in its own object; the same memberwise operator=, speed options where the home has size options
+00471a09	005e1820	??4CAnimationEntry@@QAEAAV0@ABV0@@Z	as at HEAD, unused in its own object; the same memberwise operator=, speed options where the home has size options
+00471a09	005e18b0	??4CAnimationEntry@@QAEAAV0@ABV0@@Z	as at HEAD, unused in its own object; the same memberwise operator=, speed options where the home has size options
+00471a09	005e1cb0	??4CAnimationEntry@@QAEAAV0@ABV0@@Z	as at HEAD, unused in its own object; the same memberwise operator=, speed options where the home has size options
+00471a09	005e21f0	??4CAnimationEntry@@QAEAAV0@ABV0@@Z	as at HEAD, unused in its own object; the same memberwise operator=, speed options where the home has size options
+00471a09	005e2fb0	??4CAnimationEntry@@QAEAAV0@ABV0@@Z	as at HEAD, unused in its own object; the same memberwise operator=, speed options where the home has size options
+00471a09	005e32f0	??4CAnimationEntry@@QAEAAV0@ABV0@@Z	as at HEAD, unused in its own object; the same memberwise operator=, speed options where the home has size options

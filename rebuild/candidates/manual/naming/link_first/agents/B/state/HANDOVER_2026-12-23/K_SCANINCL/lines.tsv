@@ -1,0 +1,47 @@
+row	kind	address	old	new	note
+0048bc40	self	0048bc40	?CThing_IsIncludedInThingScans@@YIHPAVCThing@@@Z	?IsIncludedInThingScans@CThing@@QBE_NXZ	evidence Ego_r+FableWin
+0048bc40	source		00/48/CThing_IsIncludedInThingScans_0048bc40.cpp	0048bc40.cpp	HEAD grade MATCH; new grade MATCH
+0048bc40	test		00/48/CThing_IsIncludedInThingScans_0048bc40_test.cpp	unchanged	PASS
+00518850	self	00518850	??$GetAllThings@VCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	??$GetAllThings@VCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	evidence Ego_r+FableWin
+00518850	source		00/51/CThingSearchTools_GetAllThings_00518850.cpp	00518850.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00518850	test		00/51/CThingSearchTools_GetAllThings_00518850_test.cpp	unchanged	PASS
+006ae830	self	006ae830	??$GetAllLeafThings@VCThingAICreature@@U?$CResultList@PAVCThingAICreature@@@@VCThingFilter_None@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_None@@AAU?$CResultList@PAVCThingAICreature@@@@@Z	??$GetAllLeafThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	evidence Ego_r+FableWin
+006ae830	source		00/6a/CThingSearchTools_GetAllLeafThings_006ae830.cpp	006ae830.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006ae830	test		00/6a/CThingSearchTools_GetAllLeafThings_006ae830_test.cpp	unchanged	PASS
+006ae830	call	0049c780	?PeekTypeList@CThingSearchToolsMethods@@QAEPAUCThingList@@J@Z	?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z	evidence Ego_r+FableWin; is the self
+0050a650	self	0050a650	?GetMapNavigationAreaInit@CWorldMap@@IBEXJPBVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaInit@@@Z	?GetMapNavigationAreaInit@CWorldMap@@IBEXJPBVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaInit@@@Z	same
+0050a650	source		00/50/CWorldMap_GetMapNavigationAreaInit_0050a650.cpp	0050a650.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0050a650	test		00/50/CWorldMap_GetMapNavigationAreaInit_0050a650_test.cpp	unchanged	PASS
+006ac140	self	006ac140	?ResetThingReactions@CThingPlayerCreature@@IAEXXZ	?ResetThingReactions@CThingPlayerCreature@@IAEXXZ	same
+006ac140	source		00/6a/CThingPlayerCreature_ResetThingReactions_006ac140.cpp	006ac140.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+006ac140	test		00/6a/CThingPlayerCreature_ResetThingReactions_006ac140_test.cpp	unchanged	PASS
+006ac140	call	006ae830	?GetAllLeafThings@CThingSearchTools@@QAEXABVCThingFilter_None@@AAUCThingList@@@Z	??$GetAllLeafThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	evidence Ego_r+FableWin; is the self
+005fd1d0	self	005fd1d0	?FindTeleportsForActiveRegion@CTCInventoryMap@@AAEXXZ	?FindTeleportsForActiveRegion@CTCInventoryMap@@AAEXXZ	same
+005fd1d0	source		00/5f/CTCInventoryMap_FindTeleportsForActiveRegion_005fd1d0.cpp	005fd1d0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005fd1d0	test		00/5f/CTCInventoryMap_FindTeleportsForActiveRegion_005fd1d0_test.cpp	unchanged	PASS
+005fd1d0	call	00617780	?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z	??$GetAllLeafThings@VCThingMarker@@V?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@@Z	evidence Ego_r+FableWin; is the self
+005fd1d0	call	00618550	?_M_insert_overflow@CCoordVector@@QAEXPAVC2DCoordI@@ABV2@ABU__false_type@@K_N@Z	?_M_insert_overflow@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@IAEXPAVC2DCoordI@@ABV3@ABU__false_type@2@I_N@Z	evidence none; is the self
+0048bc40	move	0048bc40	split_fixable	agree_pdb	
+0049c780	stays_open	0049c780	split_fixable	stays: 005163b0 binds ?PeekTypeList@CThingSearchTools@@QBEPAUCThingList@@J@Z 00516530 binds ?PeekTypeList@CThingSearchTools@@QBEPAUCThingList@@J@Z 005166b0 binds ?PeekTypeList@CThingSearchTools@@QBEPAUCThingList@@J@Z	
+00518850	move	00518850	split_fixable	agree_pdb	
+005fd1d0	stays_open	005fd1d0	split_fixable	stays: 005fe830 binds ?dv_h2_005fd1d0@@YIXPAX@Z	
+00617780	move	00617780	split_fixable	agree_pdb	
+00618550	stays_open	00618550	split_unknown	stays: 00656a40 binds ?_M_insert_overflow@?$vector@VC2DCoordI@@@std@@QAEXPAVC2DCoo 005fd0f0 binds ?_M_insert_overflow@CCoordVector@@QAEXPAVC2DCoordI@@ABV2@ABU 0063eb20 binds ?_M_insert_overflow@CCoordVector@@QAEXPAVC2DCoordI@@ABV2@ABU	
+006ae830	move	006ae830	split_unknown	agree_pdb	
+00b3ea70	self	00b3ea70	?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@IAEXPAVCTextureManagerPoolInfo@@ABV3@ABU__false_type@@I_N@Z	?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@IAEXPAVCTextureManagerPoolInfo@@ABV3@ABU__false_type@2@I_N@Z	evidence none (STLport form)
+00b3ea70	source		00/b3/STLvector_Minsertoverflow_00b3ea70.cpp	00b3ea70.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b3ea70	test		00/b3/STLvector_Minsertoverflow_00b3ea70_test.cpp	unchanged	PASS
+00b3ea70	call	00b3e340	??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@@@Z	??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@0@@Z	evidence none; is the self
+00b3ea70	call	00b3e390	??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@0@@Z	evidence none; is the self
+00b3e340	self	00b3e340	??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@@@Z	??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@0@@Z	evidence none (STLport form)
+00b3e340	source		00/b3/STL_uninitializedcopy_00b3e340.cpp	00b3e340.cpp	HEAD grade MATCH; new grade MATCH
+00b3e340	test		00/b3/STL_uninitializedcopy_00b3e340_test.cpp	unchanged	PASS
+00b3e390	self	00b3e390	??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@0@@Z	evidence none (STLport form)
+00b3e390	source		00/b3/std_uninitializedfilln_00b3e390.cpp	00b3e390.cpp	HEAD grade MATCH; new grade MATCH
+00b3e390	test		00/b3/std_uninitializedfilln_00b3e390_test.cpp	unchanged	PASS
+00b3e920	self	00b3e920	??0?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@QAE@I@Z	??0?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureManagerPoolInfo@@@std@@@std@@QAE@I@Z	same
+00b3e920	source		00/b3/STLvector_vector_00b3e920.cpp	00b3e920.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b3e920	test		00/b3/STLvector_vector_00b3e920_test.cpp	unchanged	PASS
+00b3e920	call	00b3e390	??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@0@@Z	evidence none; is the self
+00b3e390	move	00b3e390	split_unknown	agree_std	
+00b3ea70	move	00b3ea70	split_unknown	agree_std	

@@ -1,0 +1,9 @@
+/*
+!/rebuild/candidates/manual/pending/*
+!/rebuild/candidates/manual/batches/*
+/rebuild/candidates/manual/pending/2026-11-21_codex_pass26/tools/
+/rebuild/candidates/manual/pending/2026-11-29_nf499_handback/tools/
+/rebuild/candidates/manual/pending/2026-11-28_codex_pass31/GRADES_AT_BASE.json
+/rebuild/candidates/manual/pending/2026-10-31_chatgpt_pass10/RESERVED.tsv
+/rebuild/candidates/manual/pending/2026-12-10_codex_pass32/RESERVED.tsv
+/rebuild/candidates/manual/pending/2026-11-22_codex_pass28/RESERVED.tsv

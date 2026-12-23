@@ -1,0 +1,22 @@
+address	name	evidence
+00c16950	PKCWideString::operator=	descriptive (libpk has no PDB and no RTTI); Assign 0x00C16820 of GetText 0x00C16800
+00c17740	PKCAutoDelete<CBankData>::GetChecked	descriptive (libpk has no PDB and no RTTI); trace string libpk\PKCAutoDelete.h, line 32
+00c2f070	PKCAutoDelete<SSampleHeader>::Release	descriptive (libpk has no PDB and no RTTI); trace string libpk\PKCAutoDelete.h, line 42
+00c2f190	PKCAutoDelete<SDriverRecord>::Release	descriptive (libpk has no PDB and no RTTI); trace string libpk\PKCAutoDelete.h, line 42
+00c2f2b0	PKCAutoDelete<CEventRecord>::Release	descriptive (libpk has no PDB and no RTTI); trace string libpk\PKCAutoDelete.h, line 42
+00c2f7d0	CBankRecordList<SSampleHeader>::Transfer	descriptive (libpk has no PDB and no RTTI); libpk/CBankProcessor.h
+00c2fa20	CBankRecordList<SDriverRecord>::Transfer	descriptive (libpk has no PDB and no RTTI); libpk/CBankProcessor.h
+00c2fc70	CBankRecordList<CEventRecord>::Transfer	descriptive (libpk has no PDB and no RTTI); libpk/CBankProcessor.h
+00c37bd0	CCreateEntryVisitor::CCreateEntryVisitor	descriptive (libpk has no PDB and no RTTI); class table 0x012B528C
+00c37c40	CSoundEmitter::CreateEntriesForSource	descriptive (libpk has no PDB and no RTTI); last step of the constructor 0x00C37C90
+00c3baf0	SDriverRecord::SDriverRecord	descriptive (libpk has no PDB and no RTTI); built by 0x00C2FA20
+00c379f0	CCreateEntryVisitor::Visit	descriptive (libpk has no PDB and no RTTI); slot 0 of 0x012B528C
+00c37f10	CCreateEntryVisitor::~CCreateEntryVisitor	descriptive (libpk has no PDB and no RTTI); called by slot 1 of 0x012B528C
+00c37f20	CCreateEntryVisitor::`scalar deleting destructor'	descriptive (libpk has no PDB and no RTTI); slot 1 of 0x012B528C
+00c37990	CSoundEmitter::CreateEntry	descriptive (libpk has no PDB and no RTTI); called by CCreateEntryVisitor::Visit on the emitter
+00c36260	CAllocateVisitor::Visit	descriptive (libpk has no PDB and no RTTI); slot 0 of 0x012B50CC
+00c36690	CAllocateVisitor::~CAllocateVisitor	descriptive (libpk has no PDB and no RTTI); called by slot 1 of 0x012B50CC
+00c366a0	CAllocateVisitor::`scalar deleting destructor'	descriptive (libpk has no PDB and no RTTI); slot 1 of 0x012B50CC
+00c2f030	PKCAutoDelete<SSampleHeader>::~PKCAutoDelete	descriptive (libpk has no PDB and no RTTI); unwind code of 0x00C2F7D0, libpk\PKCAutoDelete.h
+00c2f150	PKCAutoDelete<SDriverRecord>::~PKCAutoDelete	descriptive (libpk has no PDB and no RTTI); unwind code of 0x00C2FA20, libpk\PKCAutoDelete.h
+00c2f270	PKCAutoDelete<CEventRecord>::~PKCAutoDelete	descriptive (libpk has no PDB and no RTTI); unwind code of 0x00C2FC70, libpk\PKCAutoDelete.h

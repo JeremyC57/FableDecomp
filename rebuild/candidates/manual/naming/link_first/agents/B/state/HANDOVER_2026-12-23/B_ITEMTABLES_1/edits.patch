@@ -1,0 +1,594 @@
+diff --git a/rebuild/src/compiled/00/54/NUISystemCMovie_scalardeletingdestructor_00548550.cpp b/rebuild/src/compiled/00/54/NUISystemCMovie_scalardeletingdestructor_00548550.cpp
+index 85a700350f44f741eb7e2c6c1d0786c4c11e641a..31237339d0d8ed9f355b0a6f9aa41607182df763 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCMovie_scalardeletingdestructor_00548550.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCMovie_scalardeletingdestructor_00548550.cpp
+@@ -1,14 +1,9 @@
+-struct CMovie {
+-    void* vftable;
+-};
+-
+-void __fastcall CMovie_dtor(CMovie* movie);
+-void operator delete(void*);
+-
+-void* __fastcall CMovie_scalar_deleting_destructor(CMovie* movie, int edx_unused, unsigned int flags)
+-{
+-    CMovie_dtor(movie);
+-    if (flags & 1)
+-        operator delete(movie);
+-    return movie;
+-}
+\ No newline at end of file
++// NUISystem::CMovie::`scalar deleting destructor'(unsigned int) -- destroys the movie component with ~CMovie 0x005483C0 and frees it when bit 0 of the flags is set
++// Leaf: ??_GCMovie@NUISystem@@UAEPAXI@Z
++// Flags: none
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00548550, 28 bytes. Compiler-generated.
++// Identity: slot 0 of the class table 0x0124881C, which the constructor 0x005482D0 stores (RTTI .?AVCMovie@NUISystem@@); the two adjustor thunks 0x00548530
++//   and 0x00548540 jump here. Class name: Ego_r.pdb and FableWin.pdb.
++// TU: Option S, one compiland with the constructor 0x005482D0, whose file holds the class; this row adds no code.
++// Header: engine/CMovie.h (FABLE_RETAIL_CMOVIE + FABLE_RETAIL_CMOVIE_MEMBERS).
++#include "../src/compiled/00/54/NUISystemCMovie_CMovie_005482d0.cpp"
+diff --git a/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp b/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp
+index 486dc09444c67b0bb45e65eaa18e99f2604de320..403132c3b7fcca7c0d0f5fd204e2bdb06f96c104 100644
+--- a/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp
++++ b/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp
+@@ -1,40 +1,25 @@
+-// CHashedItem::CHashedItem(unsigned long hash) -- EH-framed: vtable 0x012B3474, the hash kept at +0x4, the 8-byte member at +0x8 default-constructed out of line
++// CHashedItem::CHashedItem(unsigned long hash) -- the hash-keyed item: keeps the key and builds its one-entry table
+ // Leaf: ??0CHashedItem@@QAE@K@Z
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1F640, oracle length 78 bytes (`ret 4`). Built under /EHsc.
+-// Naming (sweep1, 2026-10-25): was landed as CVtable_012b3474::CVtable_012b3474(void*); descriptive (no PDB covers this
+-//   library). Its callers are CItemAction::CItemAction 0x00C1EEE0 (landed: `new (0x10) CHashedItem(name.GetHash())`,
+-//   push GetHash 0x00C0DBB0's result, ecx = new block; the source declares CHashedItem(unsigned long hash) 0x00C1F640)
+-//   and 0x00C1F07C. The named item 0x00C20230 (CNamedItem, 0x14 bytes) builds this same base part inline (vtable
+-//   0x012B3474, hash +4, member +8 via 0x00C35170) before its own vtable 0x012B3600.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esp+18h] ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset CHashedItem::`vftable' ; mov [esi+0x4],eax ; call CMember_00c35170::CMember_00c35170 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// The item root has an empty inline destructor (no code, but EH state 0 once it is constructed); this class installs
+-// its vtable (0x012B3474), stores the hash at +0x4 and default-constructs the member at +0x8 out of line @ 0x00C35170
+-// (labelled CBaseIntelligentPointer; the landed relocation name CMember_00c35170 is kept, since a game-side
+-// constructor 0x00A01B10 also emits that name).
+-struct CItem {
+-    virtual void v00();
+-    CItem() { }
+-    ~CItem() { }
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1F640, 78 bytes (`ret 4`), EH-framed: once the item root is built, the unwind funclet 0x012126E0 destroys it.
++// Callers: CItemAction::CItemAction 0x00C1EEE0 (`new CHashedItem(name.GetHash())`) and the factory 0x00C1EFC0; the named item 0x00C20230 expands the same body.
++// Callee: CSingleItemTable::CSingleItemTable 0x00C35170, the item's own table at +8 (slot 5 GetTable answers it).
++// Home: a pick-any COMDAT, because the constructor 0x00C20230 holds a copy too.
++// Name: descriptive (libpk has no PDB or RTTI).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
+ 
+-struct CMember_00c35170 {
+-    void* m_data;
+-    CMember_00c35170();                    // 0x00C35170
+-    ~CMember_00c35170();
+-};
+-
+-struct CHashedItem : CItem {
+-    unsigned long m_hash;                  // +0x4
+-    CMember_00c35170 m_member;             // +0x8
+-    virtual void v00();
+-    CHashedItem(unsigned long hash);
+-};
++inline CHashedItem::CHashedItem(unsigned long hash)
++    : m_hash(hash)
++{
++}
+ 
+-CHashedItem::CHashedItem(unsigned long hash)
+-    : CItem()
+-    , m_hash(hash)
+-    , m_member()
++namespace {
++// Fidelity: scaffolding, not retail: constructs an item out of line, so that this file emits the constructor as a pick-any copy.
++#pragma inline_depth(0)
++CHashedItem* NewCHashedItem(unsigned long hash)
+ {
++    return new CHashedItem(hash);
++}
++#pragma inline_depth()
+ }
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp b/rebuild/src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp
+index 525421b84af24d6939bfa2a5c4b3a7ed2d534524..2ee339955db8799f7d347c8a03c349c39ea24192 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp
+@@ -1,35 +1,15 @@
+-// CVtable_012b3498::CVtable_012b3498(void*) -- EH-framed: vtable, argument kept at +0x4, CMember_00c35170 member at +0x8 default-constructed out of line
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1F720, oracle length 78 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esp+18h] ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset CVtable_012b3498::`vftable' ; mov [esi+0x4],eax ; call CMember_00c35170::CMember_00c35170 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// Built with C++ exceptions enabled (/EHsc). The base has an empty inline destructor (no code,
+-// but EH state 0 once it is constructed); this class installs its vtable (0x012B3498), stores the
+-// argument at +0x4 and default-constructs the member at +0x8 out of line @ 0x00C35170.
+-// One of 8 bodies of this shape.
+-struct CVtable_012b3498_Base {
+-    virtual void v00();
+-    CVtable_012b3498_Base() { }
+-    ~CVtable_012b3498_Base() { }
+-};
++// CKeyedItem::CKeyedItem(long key) -- the item with a long key: keeps the key and builds its one-entry table
++// Leaf: ??0CKeyedItem@@QAE@J@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1F720, 78 bytes (`ret 4`), EH-framed: once the item root is built, the unwind funclet 0x01212700 destroys it.
++// Identity: stores the class table 0x012B3498, whose slots are the landed CKeyedItem rows (0x00C1F770 to 0x00C1F7D0). CItemAction::CItemAction 0x00C1EE60 calls it
++//   as CKeyedItem(long). Twin of CHashedItem::CHashedItem 0x00C1F640.
++// Callee: CSingleItemTable::CSingleItemTable 0x00C35170.
++// Name: descriptive (libpk has no PDB or RTTI).
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
+ 
+-struct CMember_00c35170 {
+-    void* m_data;
+-    CMember_00c35170();                              // 0x00C35170
+-    ~CMember_00c35170();
+-};
+-
+-struct CVtable_012b3498 : CVtable_012b3498_Base {
+-    void* m_pValue;                        // +0x4
+-    CMember_00c35170 m_member;                       // +0x8
+-    virtual void v00();
+-    CVtable_012b3498(void* value);
+-};
+-
+-CVtable_012b3498::CVtable_012b3498(void* value)
+-    : CVtable_012b3498_Base()
+-    , m_pValue(value)
+-    , m_member()
++CKeyedItem::CKeyedItem(long key)
++    : m_key(key)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp b/rebuild/src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp
+index 3f9497692d1d16f0eda98328965bfcbff4ed9061..79095f7d93d2c24a976fdfba3fe16d7944baef0d 100644
+--- a/rebuild/src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp
++++ b/rebuild/src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp
+@@ -1,49 +1,20 @@
+-// CNamedItem::CNamedItem(const CString& name, unsigned long hash) -- EH-framed constructor: the item root (EH state 0), the hashed-item base (vtable 0x012B3474: hash at +4, an 8-byte member at +8 built out of line @ 0x00C35170), then this class's vtable (0x012B3600) and the name copy at +0x10 (CString copy constructor @ 0x00C0DAB0, state 1)
++// CNamedItem::CNamedItem(const CString& name, unsigned long hash) -- the named item: the hash-keyed item, expanded, then the kept name
+ // Leaf: ??0CNamedItem@@QAE@ABVCString@@K@Z
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C20230, oracle length 105 bytes (`ret 8`). Built under /EHsc.
+-// Naming (sweep1, 2026-10-25): was landed as _unattributed::CIntelligentPointer_00c20230(void* source, void* item);
+-//   descriptive (no PDB covers this library). Its two callers are CItemAction::CItemAction 0x00C1EEE0 (landed), which
+-//   runs `new (0x14) CNamedItem(name, name.GetHash())` (push GetHash 0x00C0DBB0 result, push &name, ecx = new block)
+-//   and declares this constructor as CNamedItem(const CString& name, unsigned long hash), and 0x00C1F046. The same
+-//   caller builds the 0x10-byte hashed item through 0x00C1F640, which stores vtable 0x012B3474 / hash +4 / the +8
+-//   member exactly as this body's base part does. 0x00C0DAB0 is the landed CString::CString(const CString&).
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[hash] ; lea ecx,[esi+8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset base vtable ; mov [esi+4],eax ; call member8 ctor ; mov ecx,[name] ; push ecx ; lea ecx,[esi+0x10] ; mov dword ptr [esp+14h],1 ; mov dword ptr [esi],offset vtable ; call CString copy ctor ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 8
+-// Two-level EH-framed constructor: the item root (a polymorphic root at +0 with an out-of-line destructor and no
+-// vtable store of its own (`novtable`), which is what puts the frame in EH state 0 before any member exists -- its
+-// funclet destroys it on `this` with no offset); the hashed-item base, whose own destructor is out of line too, so
+-// state 1's funclet destroys the whole base through it rather than the member; and the class itself (vtable,
+-// state 1, the name constructed from the first argument). `this` is kept in the frame for the unwind funclets.
+-class CString {
+-public:
+-    char* m_pchData;                       // +0
+-    CString(const CString& stringSrc);     // 0x00C0DAB0
+-    ~CString();                            // 0x00C0BA40
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C20230, 105 bytes (`ret 8`), EH-framed.
++// Callers: CItemAction::CItemAction 0x00C1EEE0 (`new CNamedItem(name, name.GetHash())`) and the factory 0x00C1EFC0.
++// Callees: CSingleItemTable::CSingleItemTable 0x00C35170, CString::CString(const CString&) 0x00C0DAB0. The unwind funclets 0x012129D0 and 0x012129D8 destroy the item root and the hash-keyed item.
++// Name: descriptive (libpk has no PDB or RTTI).
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
+ 
+-namespace N_00c35170 { struct CMember8 {  // 8 bytes, default-constructed out of line (the landed 0x00C35170 is labelled
+-    unsigned char _body[0x8];              // CBaseIntelligentPointer::CBaseIntelligentPointer, a name a game-side
+-    CMember8();                            // 0x00C35170 constructor (0x00A01B10) also emits, so the landed
+-    ~CMember8();                           // relocation name is kept)
+-}; } using N_00c35170::CMember8;
+-
+-struct __declspec(novtable) CItem {        // polymorphic root at +0 (no vtable store of its own) with an out-of-line
+-    virtual void v00();                    // destructor: EH state 0 while the first member is built; its funclet
+-    ~CItem();                              // destroys it on `this` (+0), which is why the root owns the vptr
+-};
+-
+-struct CHashedItem : CItem {               // 0x10 bytes, vtable 0x012B3474
+-    unsigned long m_hash;                  // +4
+-    CMember8 m_pointer;                    // +8
+-    CHashedItem(unsigned long hash) : m_hash(hash), m_pointer() { }
+-    ~CHashedItem();                        // out of line: the unwind funclet for state 1 destroys the whole base through it
+-};
+-
+-struct CNamedItem : CHashedItem {          // 0x14 bytes, vtable 0x012B3600
+-    CString m_name;                        // +0x10
+-    CNamedItem(const CString& name, unsigned long hash);
+-};
++// The hash-keyed item's constructor (row 0x00C1F640), which this constructor expands.
++inline CHashedItem::CHashedItem(unsigned long hash)
++    : m_hash(hash)
++{
++}
+ 
+ CNamedItem::CNamedItem(const CString& name, unsigned long hash)
+     : CHashedItem(hash), m_name(name)
+diff --git a/rebuild/tests/00/c1/CHashedItem_CHashedItem_00c1f640_test.cpp b/rebuild/tests/00/c1/CHashedItem_CHashedItem_00c1f640_test.cpp
+index b0e0fa5fcea609c3468c223d9a4149911e9a0819..a355dc97f6aed909d003cbc2883e25100a3cfdd2 100644
+--- a/rebuild/tests/00/c1/CHashedItem_CHashedItem_00c1f640_test.cpp
++++ b/rebuild/tests/00/c1/CHashedItem_CHashedItem_00c1f640_test.cpp
+@@ -1,10 +1,39 @@
++// The hash-keyed item: the key at +4, its table built once at +8, the class table.
++#include "../src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp"
+ #include <cstdio>
+-static int g_m = 0; struct CItem { virtual void v00() {} CItem() {} ~CItem() {} }; struct M { void* d; M() : d(0) { ++g_m; } ~M() {} };
+-struct CHashedItem : CItem { unsigned long m_hash; M m; virtual void v00() {} CHashedItem(unsigned long h) : CItem(), m_hash(h), m() {} };
++#include <new>
++// Stand-ins for the functions of other rows.
++static long g_rootName[1];
++const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(g_rootName); }
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++unsigned long CSingleItemTable::GetType() { return 81; }
++long CSingleItemTable::Insert(unsigned long, CTableEntry*) { return 82; }
++unsigned long CSingleItemTable::GetColumnCount(unsigned long) { return 83; }
++unsigned long CSingleItemTable::GetRowCount() { return 84; }
++CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }
++CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }
++void CSingleItemTable::Remove(unsigned long, unsigned long) { }
++static int g_tables; static void* g_table;
++CSingleItemTable::CSingleItemTable() { ++g_tables; g_table = this; m_pEntry = reinterpret_cast<CTableEntry*>(0x7777); }
++// ... of the item class.
++const void* CHashedItem::GetKey() const { return 0; }
++void* CHashedItem::GetKey() { return 0; }
++void CHashedItem::Validate() { }
++unsigned long CHashedItem::GetKeyType() { return 2; }
++CItemTable* CHashedItem::GetTable() { return &m_table; }
++void CHashedItem::Attach(CItemDispatcher*) { }
++void CHashedItem::Detach(CItemDispatcher*) { }
++#define CHECK(x) if (!(x)) { std::printf("00c1f640 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    CHashedItem x(0xBEEFu); if (x.m_hash != 0xBEEFu || x.m.d != 0 || g_m != 1) { std::printf("00c1f640_TEST FAIL\n"); return 1; }
+-
++    long m[5] = { 0x1111, 0x2222, 0x3333, 0x4444, 0x5555 };
++    CItem* item = new (m) CHashedItem(0x89ABCDEF);
++    CHECK(sizeof(CHashedItem) == 0x10 && item == reinterpret_cast<CItem*>(m));
++    CHECK(static_cast<unsigned long>(m[1]) == 0x89ABCDEFu && g_tables == 1 && g_table == &m[2] && m[3] == 0x7777 && m[4] == 0x5555);
++    CHECK(item->GetKeyType() == 2 && item->GetTable() == reinterpret_cast<CItemTable*>(&m[2]) && item->GetTable()->GetType() == 81);
+     std::printf("00c1f640_TEST PASS\n");
+     return 0;
+ }
+diff --git a/rebuild/tests/00/c1/CVtable012b3498_CVtable012b3498_00c1f720_test.cpp b/rebuild/tests/00/c1/CVtable012b3498_CVtable012b3498_00c1f720_test.cpp
+index f2029fc1c05596fe6296ffab5d750818e8391dd6..9bf356262800380b60e99f46fd66cc5cf25d23a9 100644
+--- a/rebuild/tests/00/c1/CVtable012b3498_CVtable012b3498_00c1f720_test.cpp
++++ b/rebuild/tests/00/c1/CVtable012b3498_CVtable012b3498_00c1f720_test.cpp
+@@ -1,10 +1,39 @@
++// The item with a long key: the key at +4, its table built once at +8, the class table.
++#include "../src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp"
+ #include <cstdio>
+-static int g_m = 0; struct B { virtual void v00() {} B() {} ~B() {} }; struct M { void* d; M() : d(0) { ++g_m; } ~M() {} };
+-struct X : B { void* p; M m; virtual void v00() {} X(void* v) : B(), p(v), m() {} };
++#include <new>
++// Stand-ins for the functions of other rows.
++static long g_rootName[1];
++const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(g_rootName); }
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++unsigned long CSingleItemTable::GetType() { return 81; }
++long CSingleItemTable::Insert(unsigned long, CTableEntry*) { return 82; }
++unsigned long CSingleItemTable::GetColumnCount(unsigned long) { return 83; }
++unsigned long CSingleItemTable::GetRowCount() { return 84; }
++CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }
++CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }
++void CSingleItemTable::Remove(unsigned long, unsigned long) { }
++static int g_tables; static void* g_table;
++CSingleItemTable::CSingleItemTable() { ++g_tables; g_table = this; m_pEntry = reinterpret_cast<CTableEntry*>(0x7777); }
++// ... of the item class.
++const void* CKeyedItem::GetKey() const { return 0; }
++void* CKeyedItem::GetKey() { return 0; }
++void CKeyedItem::Validate() { }
++unsigned long CKeyedItem::GetKeyType() { return 1; }
++CItemTable* CKeyedItem::GetTable() { return &m_table; }
++void CKeyedItem::Attach(CItemDispatcher*) { }
++void CKeyedItem::Detach(CItemDispatcher*) { }
++#define CHECK(x) if (!(x)) { std::printf("00c1f720 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    int q; X x(&q); if (x.p != &q || g_m != 1) { std::printf("00c1f720_TEST FAIL\n"); return 1; }
+-
++    long m[5] = { 0x1111, 0x2222, 0x3333, 0x4444, 0x5555 };
++    CItem* item = new (m) CKeyedItem(0x89ABCDEF);
++    CHECK(sizeof(CKeyedItem) == 0x10 && item == reinterpret_cast<CItem*>(m));
++    CHECK(static_cast<unsigned long>(m[1]) == 0x89ABCDEFu && g_tables == 1 && g_table == &m[2] && m[3] == 0x7777 && m[4] == 0x5555);
++    CHECK(item->GetKeyType() == 1 && item->GetTable() == reinterpret_cast<CItemTable*>(&m[2]) && item->GetTable()->GetType() == 81);
+     std::printf("00c1f720_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c2/CNamedItem_CNamedItem_00c20230_test.cpp b/rebuild/tests/00/c2/CNamedItem_CNamedItem_00c20230_test.cpp
+index 708bcef5bd2d73abb8a829fcced3d8810e6f4e2f..9ebd28ae9aad080536aa6c8a4bde5b0650e4a080 100644
+--- a/rebuild/tests/00/c2/CNamedItem_CNamedItem_00c20230_test.cpp
++++ b/rebuild/tests/00/c2/CNamedItem_CNamedItem_00c20230_test.cpp
+@@ -1,14 +1,48 @@
++// The named item: hash, table and name in place, the class table.
++#include "../src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp"
+ #include <cstdio>
+-static int g_a = 0, g_b = 0;
+-struct CBaseIntelligentPointer { unsigned char b[8]; CBaseIntelligentPointer() { ++g_a; } ~CBaseIntelligentPointer() {} };
+-struct CString { const char* p; CString(const char* s) : p(s) {} CString(const CString& o) : p(o.p) { ++g_b; } ~CString() {} };
+-struct CItem { ~CItem() {} };
+-struct CHashedItem : CItem { virtual void v() {} unsigned long m_hash; CBaseIntelligentPointer m_pointer; CHashedItem(unsigned long h) : m_hash(h), m_pointer() {} };
+-struct CNamedItem : CHashedItem { CString m_name; CNamedItem(const CString& n, unsigned long h) : CHashedItem(h), m_name(n) {} };
++#include <new>
++// Stand-ins for the functions of other rows.
++static long g_rootName[1];
++const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(g_rootName); }
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++unsigned long CSingleItemTable::GetType() { return 81; }
++long CSingleItemTable::Insert(unsigned long, CTableEntry*) { return 82; }
++unsigned long CSingleItemTable::GetColumnCount(unsigned long) { return 83; }
++unsigned long CSingleItemTable::GetRowCount() { return 84; }
++CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }
++CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }
++void CSingleItemTable::Remove(unsigned long, unsigned long) { }
++static int g_tables; static void* g_table;
++CSingleItemTable::CSingleItemTable() { ++g_tables; g_table = this; m_pEntry = reinterpret_cast<CTableEntry*>(0x7777); }
++// ... of the item class.
++const void* CHashedItem::GetKey() const { return 0; }
++void* CHashedItem::GetKey() { return 0; }
++void CHashedItem::Validate() { }
++unsigned long CHashedItem::GetKeyType() { return 2; }
++CItemTable* CHashedItem::GetTable() { return &m_table; }
++void CHashedItem::Attach(CItemDispatcher*) { }
++void CHashedItem::Detach(CItemDispatcher*) { }
++// ... of the string.
++static int g_copies, g_strings; static void* g_to; static const void* g_from;
++CString::CString(const CString& from) { ++g_copies; g_to = this; g_from = &from; }
++CString::~CString() { ++g_strings; }
++const CString& CNamedItem::GetName() { return m_name; }
++void CNamedItem::Validate() { }
++unsigned long CNamedItem::GetKeyType() { return 3; }
++#define CHECK(x) if (!(x)) { std::printf("00c20230 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    CString n("Sword"); CNamedItem x(n, 0x1234u);
+-    if (x.m_hash != 0x1234u || x.m_name.p != n.p || g_a != 1 || g_b != 1) { std::printf("00c20230_TEST FAIL\n"); return 1; }
++    long name[1] = { 0x6666 }; const CString& text = *reinterpret_cast<const CString*>(name);
++    long m[6] = { 0x1111, 0x2222, 0x3333, 0x4444, 0x5555, 0x5656 };
++    CItem* item = new (m) CNamedItem(text, 0x89ABCDEF);
++    CHECK(sizeof(CNamedItem) == 0x14 && item == reinterpret_cast<CItem*>(m));
++    CHECK(static_cast<unsigned long>(m[1]) == 0x89ABCDEFu && g_tables == 1 && g_table == &m[2] && m[3] == 0x7777 && m[5] == 0x5656);
++    CHECK(g_copies == 1 && g_to == &m[4] && g_from == name && g_strings == 0);
++    CHECK(item->GetKeyType() == 3 && item->GetTable() == reinterpret_cast<CItemTable*>(&m[2]) && item->GetTable()->GetType() == 81);
+     std::printf("00c20230_TEST PASS\n");
+     return 0;
+ }
+diff --git a/rebuild/tests/01/21/global_Unwind012126e0_012126e0_test.cpp b/rebuild/tests/01/21/global_Unwind012126e0_012126e0_test.cpp
+index 180fcc644ae39f383e315e37f4425be505a7b3cf..1442c3c1506e68df89a5f947593337d68aa09307 100644
+--- a/rebuild/tests/01/21/global_Unwind012126e0_012126e0_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind012126e0_012126e0_test.cpp
+@@ -1,10 +1,39 @@
++// The funclet belongs to the constructor 0x00C1F640, whose source it includes: the same test on that unit.
++#include "../src/compiled/01/21/global_Unwind012126e0_012126e0.cpp"
+ #include <cstdio>
+-static int g_m = 0; struct B { virtual void v00() {} B() {} ~B() {} }; struct M { void* d; M() : d(0) { ++g_m; } ~M() {} };
+-struct X : B { void* p; M m; virtual void v00() {} X(void* v) : B(), p(v), m() {} };
++#include <new>
++// Stand-ins for the functions of other rows.
++static long g_rootName[1];
++const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(g_rootName); }
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++unsigned long CSingleItemTable::GetType() { return 81; }
++long CSingleItemTable::Insert(unsigned long, CTableEntry*) { return 82; }
++unsigned long CSingleItemTable::GetColumnCount(unsigned long) { return 83; }
++unsigned long CSingleItemTable::GetRowCount() { return 84; }
++CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }
++CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }
++void CSingleItemTable::Remove(unsigned long, unsigned long) { }
++static int g_tables; static void* g_table;
++CSingleItemTable::CSingleItemTable() { ++g_tables; g_table = this; m_pEntry = reinterpret_cast<CTableEntry*>(0x7777); }
++// ... of the item class.
++const void* CHashedItem::GetKey() const { return 0; }
++void* CHashedItem::GetKey() { return 0; }
++void CHashedItem::Validate() { }
++unsigned long CHashedItem::GetKeyType() { return 2; }
++CItemTable* CHashedItem::GetTable() { return &m_table; }
++void CHashedItem::Attach(CItemDispatcher*) { }
++void CHashedItem::Detach(CItemDispatcher*) { }
++#define CHECK(x) if (!(x)) { std::printf("012126e0 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    int q; X x(&q); if (x.p != &q || g_m != 1) { std::printf("00c1f640_TEST FAIL\n"); return 1; }
+-
++    long m[5] = { 0x1111, 0x2222, 0x3333, 0x4444, 0x5555 };
++    CItem* item = new (m) CHashedItem(0x89ABCDEF);
++    CHECK(sizeof(CHashedItem) == 0x10 && item == reinterpret_cast<CItem*>(m));
++    CHECK(static_cast<unsigned long>(m[1]) == 0x89ABCDEFu && g_tables == 1 && g_table == &m[2] && m[3] == 0x7777 && m[4] == 0x5555);
++    CHECK(item->GetKeyType() == 2 && item->GetTable() == reinterpret_cast<CItemTable*>(&m[2]) && item->GetTable()->GetType() == 81);
+     std::printf("012126e0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/01/21/global_Unwind01212700_01212700_test.cpp b/rebuild/tests/01/21/global_Unwind01212700_01212700_test.cpp
+index 755a5be19b57b321d648b8114536a1e824bf8412..c8db82f3e62ca5efaea5163b62f9740770cc0cb6 100644
+--- a/rebuild/tests/01/21/global_Unwind01212700_01212700_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind01212700_01212700_test.cpp
+@@ -1,10 +1,39 @@
++// The funclet belongs to the constructor 0x00C1F720, whose source it includes: the same test on that unit.
++#include "../src/compiled/01/21/global_Unwind01212700_01212700.cpp"
+ #include <cstdio>
+-static int g_m = 0; struct B { virtual void v00() {} B() {} ~B() {} }; struct M { void* d; M() : d(0) { ++g_m; } ~M() {} };
+-struct X : B { void* p; M m; virtual void v00() {} X(void* v) : B(), p(v), m() {} };
++#include <new>
++// Stand-ins for the functions of other rows.
++static long g_rootName[1];
++const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(g_rootName); }
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++unsigned long CSingleItemTable::GetType() { return 81; }
++long CSingleItemTable::Insert(unsigned long, CTableEntry*) { return 82; }
++unsigned long CSingleItemTable::GetColumnCount(unsigned long) { return 83; }
++unsigned long CSingleItemTable::GetRowCount() { return 84; }
++CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }
++CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }
++void CSingleItemTable::Remove(unsigned long, unsigned long) { }
++static int g_tables; static void* g_table;
++CSingleItemTable::CSingleItemTable() { ++g_tables; g_table = this; m_pEntry = reinterpret_cast<CTableEntry*>(0x7777); }
++// ... of the item class.
++const void* CKeyedItem::GetKey() const { return 0; }
++void* CKeyedItem::GetKey() { return 0; }
++void CKeyedItem::Validate() { }
++unsigned long CKeyedItem::GetKeyType() { return 1; }
++CItemTable* CKeyedItem::GetTable() { return &m_table; }
++void CKeyedItem::Attach(CItemDispatcher*) { }
++void CKeyedItem::Detach(CItemDispatcher*) { }
++#define CHECK(x) if (!(x)) { std::printf("01212700 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    int q; X x(&q); if (x.p != &q || g_m != 1) { std::printf("00c1f720_TEST FAIL\n"); return 1; }
+-
++    long m[5] = { 0x1111, 0x2222, 0x3333, 0x4444, 0x5555 };
++    CItem* item = new (m) CKeyedItem(0x89ABCDEF);
++    CHECK(sizeof(CKeyedItem) == 0x10 && item == reinterpret_cast<CItem*>(m));
++    CHECK(static_cast<unsigned long>(m[1]) == 0x89ABCDEFu && g_tables == 1 && g_table == &m[2] && m[3] == 0x7777 && m[4] == 0x5555);
++    CHECK(item->GetKeyType() == 1 && item->GetTable() == reinterpret_cast<CItemTable*>(&m[2]) && item->GetTable()->GetType() == 81);
+     std::printf("01212700_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/01/21/global_Unwind012129d0_012129d0_test.cpp b/rebuild/tests/01/21/global_Unwind012129d0_012129d0_test.cpp
+index fa56e4e1c3895a38b9a2f78b379e033e41727a89..9f40b049542eb6d178c84f00916019d4a183b55d 100644
+--- a/rebuild/tests/01/21/global_Unwind012129d0_012129d0_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind012129d0_012129d0_test.cpp
+@@ -1,11 +1,48 @@
++// The funclet belongs to the constructor 0x00C20230, whose source it includes: the same test on that unit.
++#include "../src/compiled/01/21/global_Unwind012129d0_012129d0.cpp"
+ #include <cstdio>
+-static int g_a = 0, g_b = 0; struct M8 { unsigned char b[8]; M8() { ++g_a; } ~M8() {} }; struct MN { unsigned char b[4]; MN(void*) { ++g_b; } ~MN() {} };
+-struct D { ~D() {} }; struct PB : D { virtual void v() {} void* p; M8 m; PB(void* i) : p(i), m() {} };
+-struct X : PB { MN n; X(void* s, void* i) : PB(i), n(s) {} };
++#include <new>
++// Stand-ins for the functions of other rows.
++static long g_rootName[1];
++const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(g_rootName); }
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++unsigned long CSingleItemTable::GetType() { return 81; }
++long CSingleItemTable::Insert(unsigned long, CTableEntry*) { return 82; }
++unsigned long CSingleItemTable::GetColumnCount(unsigned long) { return 83; }
++unsigned long CSingleItemTable::GetRowCount() { return 84; }
++CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }
++CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }
++void CSingleItemTable::Remove(unsigned long, unsigned long) { }
++static int g_tables; static void* g_table;
++CSingleItemTable::CSingleItemTable() { ++g_tables; g_table = this; m_pEntry = reinterpret_cast<CTableEntry*>(0x7777); }
++// ... of the item class.
++const void* CHashedItem::GetKey() const { return 0; }
++void* CHashedItem::GetKey() { return 0; }
++void CHashedItem::Validate() { }
++unsigned long CHashedItem::GetKeyType() { return 2; }
++CItemTable* CHashedItem::GetTable() { return &m_table; }
++void CHashedItem::Attach(CItemDispatcher*) { }
++void CHashedItem::Detach(CItemDispatcher*) { }
++// ... of the string.
++static int g_copies, g_strings; static void* g_to; static const void* g_from;
++CString::CString(const CString& from) { ++g_copies; g_to = this; g_from = &from; }
++CString::~CString() { ++g_strings; }
++const CString& CNamedItem::GetName() { return m_name; }
++void CNamedItem::Validate() { }
++unsigned long CNamedItem::GetKeyType() { return 3; }
++#define CHECK(x) if (!(x)) { std::printf("012129d0 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    int v; X x(&v, &v); if (x.p != &v || g_a != 1 || g_b != 1) { std::printf("00c20230_TEST FAIL\n"); return 1; }
+-
++    long name[1] = { 0x6666 }; const CString& text = *reinterpret_cast<const CString*>(name);
++    long m[6] = { 0x1111, 0x2222, 0x3333, 0x4444, 0x5555, 0x5656 };
++    CItem* item = new (m) CNamedItem(text, 0x89ABCDEF);
++    CHECK(sizeof(CNamedItem) == 0x14 && item == reinterpret_cast<CItem*>(m));
++    CHECK(static_cast<unsigned long>(m[1]) == 0x89ABCDEFu && g_tables == 1 && g_table == &m[2] && m[3] == 0x7777 && m[5] == 0x5656);
++    CHECK(g_copies == 1 && g_to == &m[4] && g_from == name && g_strings == 0);
++    CHECK(item->GetKeyType() == 3 && item->GetTable() == reinterpret_cast<CItemTable*>(&m[2]) && item->GetTable()->GetType() == 81);
+     std::printf("012129d0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/01/21/global_Unwind012129d8_012129d8_test.cpp b/rebuild/tests/01/21/global_Unwind012129d8_012129d8_test.cpp
+index 349fdafe2d936abd5b7158284dbe61171278f3f7..b29d3b03b4c9874ca015e942500aeb1435ee6f80 100644
+--- a/rebuild/tests/01/21/global_Unwind012129d8_012129d8_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind012129d8_012129d8_test.cpp
+@@ -1,11 +1,48 @@
++// The funclet belongs to the constructor 0x00C20230, whose source it includes: the same test on that unit.
++#include "../src/compiled/01/21/global_Unwind012129d8_012129d8.cpp"
+ #include <cstdio>
+-static int g_a = 0, g_b = 0; struct M8 { unsigned char b[8]; M8() { ++g_a; } ~M8() {} }; struct MN { unsigned char b[4]; MN(void*) { ++g_b; } ~MN() {} };
+-struct D { ~D() {} }; struct PB : D { virtual void v() {} void* p; M8 m; PB(void* i) : p(i), m() {} };
+-struct X : PB { MN n; X(void* s, void* i) : PB(i), n(s) {} };
++#include <new>
++// Stand-ins for the functions of other rows.
++static long g_rootName[1];
++const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(g_rootName); }
++long CItemTable::GetMaxRowCount() { return -71; }
++long CItemTable::GetMaxColumnCount() { return -72; }
++void CItemTable::Validate() { }
++long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }
++unsigned long CSingleItemTable::GetType() { return 81; }
++long CSingleItemTable::Insert(unsigned long, CTableEntry*) { return 82; }
++unsigned long CSingleItemTable::GetColumnCount(unsigned long) { return 83; }
++unsigned long CSingleItemTable::GetRowCount() { return 84; }
++CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }
++CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }
++void CSingleItemTable::Remove(unsigned long, unsigned long) { }
++static int g_tables; static void* g_table;
++CSingleItemTable::CSingleItemTable() { ++g_tables; g_table = this; m_pEntry = reinterpret_cast<CTableEntry*>(0x7777); }
++// ... of the item class.
++const void* CHashedItem::GetKey() const { return 0; }
++void* CHashedItem::GetKey() { return 0; }
++void CHashedItem::Validate() { }
++unsigned long CHashedItem::GetKeyType() { return 2; }
++CItemTable* CHashedItem::GetTable() { return &m_table; }
++void CHashedItem::Attach(CItemDispatcher*) { }
++void CHashedItem::Detach(CItemDispatcher*) { }
++// ... of the string.
++static int g_copies, g_strings; static void* g_to; static const void* g_from;
++CString::CString(const CString& from) { ++g_copies; g_to = this; g_from = &from; }
++CString::~CString() { ++g_strings; }
++const CString& CNamedItem::GetName() { return m_name; }
++void CNamedItem::Validate() { }
++unsigned long CNamedItem::GetKeyType() { return 3; }
++#define CHECK(x) if (!(x)) { std::printf("012129d8 FAIL: %s\n", #x); return 1; }
+ int main()
+ {
+-    int v; X x(&v, &v); if (x.p != &v || g_a != 1 || g_b != 1) { std::printf("00c20230_TEST FAIL\n"); return 1; }
+-
++    long name[1] = { 0x6666 }; const CString& text = *reinterpret_cast<const CString*>(name);
++    long m[6] = { 0x1111, 0x2222, 0x3333, 0x4444, 0x5555, 0x5656 };
++    CItem* item = new (m) CNamedItem(text, 0x89ABCDEF);
++    CHECK(sizeof(CNamedItem) == 0x14 && item == reinterpret_cast<CItem*>(m));
++    CHECK(static_cast<unsigned long>(m[1]) == 0x89ABCDEFu && g_tables == 1 && g_table == &m[2] && m[3] == 0x7777 && m[5] == 0x5656);
++    CHECK(g_copies == 1 && g_to == &m[4] && g_from == name && g_strings == 0);
++    CHECK(item->GetKeyType() == 3 && item->GetTable() == reinterpret_cast<CItemTable*>(&m[2]) && item->GetTable()->GetType() == 81);
+     std::printf("012129d8_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

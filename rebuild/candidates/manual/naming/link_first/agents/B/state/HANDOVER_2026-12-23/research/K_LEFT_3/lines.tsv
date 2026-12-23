@@ -1,0 +1,15 @@
+row	kind	address	old	new	note
+00b97cb0	self	00b97cb0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSceneGrid@@@@ABV3@ABU__false_type@2@I_N@Z	evidence none (STLport form)
+00b97cb0	source		00/b9/stdvector_Minsertoverflow_00b97cb0.cpp	<plans>/src4/00b97cb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b97cb0	test		00/b9/stdvector_Minsertoverflow_00b97cb0_test.cpp	unchanged	PASS; PASS (new text)
+00b97cb0	call	00b95f60	??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABU__false_type@0@@Z	evidence none; self of target: ?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z
+00b97cb0	call	00b95fa0	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@IV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@IABV1@ABU__false_type@0@@Z	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSceneGrid@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@IABV1@ABU__false_type@0@@Z	evidence none; self of target: ?UninitFillN_CCountedPointer_00b95fa0@@YIPAUCCountedPointer@@PAU1@KABU1@UCRetail
+00b97cb0	call	00b96920	??$__destroy_aux@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@0ABU__false_type@0@@Z	??$__destroy_aux@PAV?$CCountedPointer@VCEngineSceneGrid@@@@@std@@YIXPAV?$CCountedPointer@VCEngineSceneGrid@@@@0ABU__false_type@0@@Z	evidence none; is the self
+00722130	self	00722130	?DestroyAux_SNestedVectorRecord10_00722130@@YIXPAUSNestedVectorRecord10@@0ABUSFalseType@@@Z	??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@0ABU__false_type@0@@Z	evidence none (STLport form)
+00722130	source		00/72/global_DestroyAuxSNestedVectorRecord1000722130_00722130.cpp	<plans>/src4/K_LEFT_3/00722130.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00722130	test		00/72/global_DestroyAuxSNestedVectorRecord1000722130_00722130_test.cpp	unchanged	PASS
+00722130	move	00722130	split_unknown	agree_std	
+00b95f60	stays_open	00b95f60	split_unknown	stays: 00b97e90 binds ??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPoint own self binds ?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	
+00b95fa0	stays_open	00b95fa0	split_unknown	stays: own self binds ?UninitFillN_CCountedPointer_00b95fa0@@YIPAUCCountedPointer@	
+00b96920	move	00b96920	split_unknown	agree_std	
+00b97cb0	move	00b97cb0	standin	split_* (stays: 00b97e90 binds ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPo)	

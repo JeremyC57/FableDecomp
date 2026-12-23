@@ -1,0 +1,26 @@
+--- a/rebuild/include/engine/CMapInfo.h
++++ b/rebuild/include/engine/CMapInfo.h
+@@ -42,6 +42,23 @@
+  // ?SaveBinary@CMapInfo@@QAEXAAVCDataOutputStream@@@Z, out of line in retail (0x004FB3E0). Declaration only.
+  void SaveBinary(class CDataOutputStream& stream);           // 0x004FB3E0
+ #endif
++#ifdef FABLE_RETAIL_CMAPINFO_ASSIGN_BODY
++ // Opt-in (kit B_CALLERNAMES_6, row 0x00513BF0): the memberwise assignment written out, member by member, so that 0x00513BF0 and the units that
++ // use it (std::__copy 0x005150E0, vector<CMapInfo>::_M_range_insert 0x00519CD0) hold one pick-any function.
++ CMapInfo& operator=(const CMapInfo& other)
++ {
++  Area=other.Area;PMap=other.PMap;LevelName=other.LevelName;LevelScriptName=other.LevelScriptName;
++  MapUID=other.MapUID;Used=other.Used;Placed=other.Placed;Activated=other.Activated;Loading=other.Loading;
++  LoadedOnPlayerProximity=other.LoadedOnPlayerProximity;SerialiseScript=other.SerialiseScript;
++#ifdef _MSC_VER
++  LevStamp=other.LevStamp;TngStamp=other.TngStamp;
++#else
++  for(int i=0;i<8;++i){LevStamp[i]=other.LevStamp[i];TngStamp[i]=other.TngStamp[i];}
++#endif
++  IsSea=other.IsSea;
++  return *this;
++ }
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(34, sizeof(CMapInfo)==72);
+ #ifdef FABLE_RETAIL_CMAPINFO_VECTOR_RESIZE_VALUE_DECL

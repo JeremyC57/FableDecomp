@@ -1,0 +1,2 @@
+00ae37d0	?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z	the kit takes the table line away; step 5 passed
+00ae3920	?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z	the kit takes the table line away; step 5 passed

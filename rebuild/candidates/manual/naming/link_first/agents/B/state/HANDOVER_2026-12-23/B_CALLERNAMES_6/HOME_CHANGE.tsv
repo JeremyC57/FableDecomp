@@ -1,0 +1,2 @@
+address	from	to	rule
+00513bf0	NODUPLICATES	ANY	memberwise assignment, inline in the class of the shared header (opt-in); MAY list, account A 2026-12-23

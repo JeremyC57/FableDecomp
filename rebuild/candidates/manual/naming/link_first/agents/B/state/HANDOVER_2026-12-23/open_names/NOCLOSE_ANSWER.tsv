@@ -1,0 +1,202 @@
+address	answer	kit_or_plan	reason	who
+00401400	b	K_LEFT_2	home row takes the name its callers bind; copy: same source text	SR29
+0040e130	a	B_FILLN_1	closes when the kit lands	SR29
+004115a0	b	K_LEFT_4	row 006d41f0; matched only with two local models so far	SR29
+0042ab01	b	K_STALELINES	table only: one wrong witness line each in reloc_bindings.tsv	SR29
+00436ac0	a	B_CALLERNAMES_10	closes when the kit lands (also in B_CALLERNAMES_4, B_CALLERNAMES_6, B_CALLTARGETS_2, B_UIQUEST_1, b7/k4x)	SR29
+00440180	b	K_LEFT_1		SR29
+00450a3c	b	K_LEFT_4	row 0047616e, left out of B_RESIZE_2	SR29
+0046ffd0	a	B_RESIZE_1	closes when the kit lands	SR29
+00472038	b	K_LEFT_2	row 00472033 calls ~_Vector_base<EOpinionAttitudeType> by its name	SR29
+0048bc40	b	K_SCANINCL	lands after B_CALLERNAMES_4; copy: same (IsIncludedInThingScans of the landed rows run for all 256 values of the state byte against retail: the returned bool is equal; both branches of every test ran)	SR29
+0049c370	a	B_CALLERNAMES_10	closes when the kit lands (also in B_CALLTARGETS_2)	SR29
+004ab490	a	B_STRONG_35	closes when the kit lands	SR29
+004ab4f0	a	B_CALLERNAMES_4	closes when the kit lands (also in b7/k4x)	SR29
+004ad520	b	K_ITEMS	11 callers with spellings of their own; no drafts yet	SR29
+004b73a0	a	B_CALLTARGETS_2	closes when the kit lands	SR29
+004b7ca0	b	K_VILLAGEFIND	0065b6dd with the six std::find homes 0065f4e2..0065f5aa, which were named as constructors; no differing copy is left	SR29
+004b8050	a	B_ATEXIT_1	closes when the kit lands (also in B_EVENTVEC_QUEST_1)	SR29
+004baa50	a	B_STRONG_35	closes when the kit lands	SR29
+004c7ab0	a	B_CALLTARGETS_2	closes when the kit lands	SR29
+004cc220	b	K_STALELINES	table only: one wrong witness line each in reloc_bindings.tsv	SR29
+004e366b	b	K_LEFT_2	the table already has the name, the source did not	SR29
+0050e540	b	K_STALELINES	table only: one wrong witness line each in reloc_bindings.tsv	SR29
+00515250	a	B_CALLERNAMES_6	closes when the kit lands	SR29
+00518850	b	K_SCANINCL	lands after B_CALLERNAMES_4; copy: same (IsIncludedInThingScans of the landed rows run for all 256 values of the state byte against retail: the returned bool is equal; both branches of every test ran)	SR29
+005672d0	a	B_LHNET_2	closes when the kit lands	SR29
+005693b0	a	B_LHNET_2	closes when the kit lands	SR29
+0056d050	b	K_LEFT_1	with B_STRONG_35	SR29
+00579ef5	a	B_RESIZE_1	closes when the kit lands	SR29
+0057f5e1	b	K_WIVES	the list of GetWivesInMarriageState 0057ae53: clear, push_back, insert, _M_create_node	SR29
+00591f62	a	B_STLHOMES_1	closes when the kit lands	SR29
+0059266b	b	K_LEFT_1		SR29
+005955ab	b	K_LEFT_1		SR29
+0059ab7c	a	B_FILLN_1	closes when the kit lands	SR29
+005ba7f9	a	B_FILLN_1	closes when the kit lands	SR29
+005c1121	a	B_STRONG_35	closes when the kit lands	SR29
+005c135e	a	B_STRONG_35	closes when the kit lands	SR29
+005c2a13	a	B_FILLN_1	closes when the kit lands (also in B_SHARED_1)	SR29
+006148a0	a	B_CALLTARGETS_2	closes when the kit lands	SR29
+00615520	b	K_LEFT_2	home row takes the name its callers bind; copy: same source text	SR29
+0063fd40	e	-	settled: 0063e950 keeps its text, no edit	SR29
+00656fab	a	B_FILLN_1	closes when the kit lands	SR29
+00673c60	b	K_LEFT_1		SR29
+00673ca0	b	K_LEFT_1		SR29
+00673cf0	b	K_LEFT_1		SR29
+006ae830	b	K_SCANINCL	lands after B_CALLERNAMES_4; copy: same (IsIncludedInThingScans of the landed rows run for all 256 values of the state byte against retail: the returned bool is equal; both branches of every test ran)	SR29
+006b6560	b	K_LEFT_1		SR29
+006d7640	a	B_TARGETING_1	closes when the kit lands	SR29
+0070aa50	b	CURE_0070b240.md (SR28)	src2/0070b240.cpp with /d2inlT41: every copy equal	SR29
+00722130	b	K_LEFT_3	home row only; copy: same source text (the 36-byte __destroy_aux of 00722270 007222b0 00728d10 calls ~vector, the home has it expanded)	SR29
+00725f10	a	B_CALLERNAMES_10	closes when the kit lands	SR29
+0076aae0	a	B_RESIZE_1	closes when the kit lands	SR29
+0076d4f0	a	B_TARGETING_1	closes when the kit lands	SR29
+007a0d90	a	B_STLHOMES_1	closes when the kit lands	SR29
+007d9ef0	a	B_IPTR_1	closes when the kit lands	SR29
+007ea960	a	B_TARGETING_1	closes when the kit lands	SR29
+008028d0	a	B_TARGETING_1	closes when the kit lands	SR29
+00807320	a	B_TARGETING_1	closes when the kit lands	SR29
+00807520	a	B_TARGETING_1	closes when the kit lands	SR29
+00809f30	a	B_TARGETING_1	closes when the kit lands	SR29
+0080af70	a	B_TARGETING_1	closes when the kit lands	SR29
+00815f00	a	B_TARGETING_1	closes when the kit lands	SR29
+008175d0	a	B_TARGETING_1	closes when the kit lands	SR29
+00818240	a	B_TARGETING_1	closes when the kit lands	SR29
+00818b00	a	B_TARGETING_1	closes when the kit lands	SR29
+00819940	a	B_MORPHSORT_1	closes when the kit lands	SR29
+0081bda0	a	B_MORPHSORT_1	closes when the kit lands	SR29
+0081d920	a	B_MORPHSORT_1	closes when the kit lands	SR29
+0081e030	a	B_MORPHSORT_1	closes when the kit lands	SR29
+0083ebd0	a	B_LHNET_1	closes when the kit lands	SR29
+00856780	b	K_LEFT_2	row 00859a70; lands after B_STRONG_35	SR29
+0085b720	b	K_LEFT_2	row 00859a70; lands after B_STRONG_35	SR29
+0086a4a0	b	K_STALELINES	table only: one wrong witness line each in reloc_bindings.tsv	SR29
+0086a6e0	b	K_STALELINES	table only: one wrong witness line each in reloc_bindings.tsv	SR29
+008b2140	a	B_FILLN_1	closes when the kit lands	SR29
+008b2580	a	B_FILLN_1	closes when the kit lands	SR29
+008d46d0	a	B_STRONG_35	closes when the kit lands	SR29
+0090ba20	d	K5 (SR24)	rest through 00b88ed0	SR29
+0090dee0	a	B_STRONG_35	closes when the kit lands	SR29
+00930d20	a	B_IPTR_1	closes when the kit lands	SR29
+00969760	a	B_STRONG_35	closes when the kit lands	SR29
+00991e10	a	B_STLHOMES_1	closes when the kit lands	SR29
+0099a2e0	d	C_STRINGS, C_BASEDTOR, C_COMP and the plans K5 K1_3 K3_* K_STRCTOR B_ATEXIT_1 B_BANKTREES_1	many callers, no kit has them all	SR29
+0099a300	d	C_STRINGS, C_BASEDTOR, C_COMP and the plans K5 K1_3 K3_* K_STRCTOR B_ATEXIT_1 B_BANKTREES_1	many callers, no kit has them all	SR29
+0099a380	d	C_STRINGS, C_BASEDTOR, C_COMP and the plans K5 K1_3 K3_* K_STRCTOR B_ATEXIT_1 B_BANKTREES_1	many callers, no kit has them all	SR29
+0099b510	d	C_STRINGS, C_BASEDTOR, C_COMP and the plans K5 K1_3 K3_* K_STRCTOR B_ATEXIT_1 B_BANKTREES_1	many callers, no kit has them all	SR29
+0099eae0	d	C_STRINGS, C_BASEDTOR, C_COMP and the plans K5 K1_3 K3_* K_STRCTOR B_ATEXIT_1 B_BANKTREES_1	many callers, no kit has them all	SR29
+0099ebf0	d	C_STRINGS, C_BASEDTOR, C_COMP and the plans K5 K1_3 K3_* K_STRCTOR B_ATEXIT_1 B_BANKTREES_1	many callers, no kit has them all	SR29
+0099ec30	d	C_STRINGS, C_BASEDTOR, C_COMP and the plans K5 K1_3 K3_* K_STRCTOR B_ATEXIT_1 B_BANKTREES_1	many callers, no kit has them all	SR29
+009bf5e0	d	K5 (SR24)	rest through 00b88ed0	SR29
+009fc5c0	a	B_CALLERNAMES_10	closes when the kit lands	SR29
+00a01b10	a	K5_IPTR (SR24)		SR29
+00a01b50	a	K5_IPTR (SR24)		SR29
+00a0a550	e	K_TWINS	no caller; the PDB has the names (CRightHandedSet::Normalise, CMeshDataBankInfo::Sizeof, GFSizeof of it, ~CSmallVector)	SR29
+00a0a610	e	K_TWINS	no caller; the PDB has the names (CRightHandedSet::Normalise, CMeshDataBankInfo::Sizeof, GFSizeof of it, ~CSmallVector)	SR29
+00a0be10	e	K_TWINS	no caller; the PDB has the names (CRightHandedSet::Normalise, CMeshDataBankInfo::Sizeof, GFSizeof of it, ~CSmallVector)	SR29
+00a2cfe0	a	B_HOTNAMES_2	closes when the kit lands	SR29
+00a555c0	c	B_ENGINETABLES_1	B_SOUNDDTORS_1 could not reach them: what is left are the thunks 00a55400 00b38cc0 00b86510; their ??_E is a weak alias of ??_G in the same object	SR29
+00a7bf70	e	K_TWINS	no caller; the PDB has the names (CRightHandedSet::Normalise, CMeshDataBankInfo::Sizeof, GFSizeof of it, ~CSmallVector)	SR29
+00a819b0	d	A (TH1_THINQ_1)	row 00a787d0	SR29
+00abea40	a	B_RESIZE_1	closes when the kit lands	SR29
+00ad3a10	a	PLAN K3_6	closes when the kit lands	SR29
+00af0710	b	K_PARTSYS		SR29
+00af0a60	b	K_PARTSYS		SR29
+00af0d80	b	K_PARTSYS		SR29
+00b28f60	a	B_FILLN_1	closes when the kit lands	SR29
+00b2e5e0	b	K_STALELINES	table only: one wrong witness line each in reloc_bindings.tsv	SR29
+00b31fe0	a	B_PRIMHOMES_1	closes when the kit lands	SR29
+00b38d10	c	B_ENGINETABLES_1	B_SOUNDDTORS_1 could not reach them: what is left are the thunks 00a55400 00b38cc0 00b86510; their ??_E is a weak alias of ??_G in the same object	SR29
+00b3ea70	b	K_POOLINFO	false type of namespace std in 00b3e340 00b3e390 00b3e920; lands after B_CALLERNAMES_7 (O2_9M), which gives 0085e200 its own element	SR29
+00b82cc0	a	B_FILLN_1	closes when the kit lands	SR29
+00b866a0	c	B_ENGINETABLES_1	B_SOUNDDTORS_1 could not reach them: what is left are the thunks 00a55400 00b38cc0 00b86510; their ??_E is a weak alias of ??_G in the same object	SR29
+00b96920	b	K_LEFT_3	row 00b97cb0; copy: same source text (vector::_M_insert_overflow in 00b94540, unused, the inner helpers expanded)	SR29
+00bd9200	e	-	question stays: three functions with one body (00bd9010 00bd90c0 00bd9200); no witness for the order	SR29
+00c26580	d	A (NE4)	only row 00c123b0; text ready: ORIG_OPEN/src4/00c123b0.cpp	SR29
+00c29580	a	B_FILLN_1	closes when the kit lands	SR29
+00c3d0d0	d	A (sheet CODA2DSOURCE_DTOR)	00c449a0 needs ??_GCCoda2DSource@@UAEPAXI@Z	SR29
+00c466b0	d	A (GEN5)	rows 00c46c40 00c46c80	SR29
+00c5c130	e	-	settled by A and B 2026-12-22: internal function of the unit, no edit	SR29
+00c9ec20	e	-	no edit: file-local ilog	SR29
+00cb9840	a	B_SCRIPTMAP_1	closes when the kit lands	SR29
+00cbc850	a	B_SCRIPTMAP_1	closes when the kit lands	SR29
+00565a30	a	B_LHNET_1 and B_LHNET_2	binders 00777db0 (k65) and 00567d00 00568e70 00568f10 (k67) stand in the current KIT.tsv under the name of the home; no other wrong binder at HEAD	SR24
+00567d00	a	B_LHNET_2	the kit's new own name equals the name of every binder, in the current KIT.tsv and at HEAD	SR24
+00568e70	a	B_LHNET_2	the kit's new own name equals the name of every binder, in the current KIT.tsv and at HEAD	SR24
+00569e30	a	B_LHNET_2	the kit's new own name equals the name of every binder, in the current KIT.tsv and at HEAD	SR24
+00a65e70	in work	K_REST_1	taken over from SR30 2026-12-23; a later line of SR29 gives the answer	SR29
+00a65ec0	in work	K_REST_1	taken over from SR30 2026-12-23; a later line of SR29 gives the answer	SR29
+00a6b000	in work	K_REST_1	taken over from SR30 2026-12-23; a later line of SR29 gives the answer	SR29
+00a82ac0	in work	K_REST_1	taken over from SR30 2026-12-23; a later line of SR29 gives the answer	SR29
+00abeb40	in work	K_REST_1	taken over from SR30 2026-12-23; a later line of SR29 gives the answer	SR29
+00ada7e0	in work	K_REST_1	taken over from SR30 2026-12-23; a later line of SR29 gives the answer	SR29
+00c16950	in work	K_REST_1	taken over from SR30 2026-12-23; a later line of SR29 gives the answer	SR29
+00c17640	in work	K_REST_1	taken over from SR30 2026-12-23; a later line of SR29 gives the answer	SR29
+00c17740	in work	K_REST_1	taken over from SR30 2026-12-23; a later line of SR29 gives the answer	SR29
+00c2f070	in work	K_REST_1	taken over from SR30 2026-12-23; a later line of SR29 gives the answer	SR29
+00c2f190	in work	K_REST_1	taken over from SR30 2026-12-23; a later line of SR29 gives the answer	SR29
+00c2f2b0	in work	K_REST_1	taken over from SR30 2026-12-23; a later line of SR29 gives the answer	SR29
+00c37bd0	in work	K_REST_1	taken over from SR30 2026-12-23; a later line of SR29 gives the answer	SR29
+00f37d30	in work	K_REST_1	taken over from SR30 2026-12-23; a later line of SR29 gives the answer	SR29
+00593666	b	K6_EVX	caller 008954a0 on the shared headers, with the constructor 0084b010; 0084b010 and one header are booked for A's editors	SR24
+0040f8a0	b	K6_WMAP	callers 004fde80 005079c0 on the shared headers; the home keeps its name	SR24
+00412130	e	-	no wrong name: the K1_WSTR rows 0044c72b 00596cce 00597006 00598463 00598a1c 00599e3f 005ad571 005cd6b7 005ce0e6 005d1f0c call it by its right name and bring a 30-byte copy of the same source text (compiled for size); every block ran (RS4 COVERAGE.tsv.gz; 005cd6b7 holds the same bytes as 005ce0e6) and the home stands first in address order: harmless, no kit needed. 00599d5c is in K_LEFT_1	SR24
+004ad520	in work	SR24	handed to SR24 2026-12-23 (replaces the line K_ITEMS)	SR29
+004115a0	in work	SR24	handed to SR24 2026-12-23 (replaces the line K_LEFT_4)	SR29
+00501d30	b	K6_WAD	caller 00502170 with the real body in view, in a new shared header; lands after C_CTABLES group BANK (account C)	SR24
+00567240	b	K6_CLAN	with 00567a40 and 00563920; add-only switch in fable_string.h	SR24
+004855a3	b	K_STALELINES_2	table only: one wrong witness line each in reloc_bindings.tsv	SR29
+006d7080	b	K_STALELINES_2	table only: one wrong witness line each in reloc_bindings.tsv	SR29
+00993c10	b	K_STALELINES_2	table only: one wrong witness line each in reloc_bindings.tsv	SR29
+00c16950	in work	K_LIBPK	drafts match; 00c17740 closes with A's row 00c17400 (FOR_NE4.tsv)	SR29
+00c17740	in work	K_LIBPK	drafts match; 00c17740 closes with A's row 00c17400 (FOR_NE4.tsv)	SR29
+00c2f070	in work	K_LIBPK	drafts match; 00c17740 closes with A's row 00c17400 (FOR_NE4.tsv)	SR29
+00c2f190	in work	K_LIBPK	drafts match; 00c17740 closes with A's row 00c17400 (FOR_NE4.tsv)	SR29
+00c2f2b0	in work	K_LIBPK	drafts match; 00c17740 closes with A's row 00c17400 (FOR_NE4.tsv)	SR29
+00c37bd0	in work	K_LIBPK	drafts match; 00c17740 closes with A's row 00c17400 (FOR_NE4.tsv)	SR29
+00567240	b	K6_CLAN	corrects the line above: with 00567a40 and 00563920; the add-only switch is in engine/CTCHeroOnlineScoreboard.h, fable_string.h is not touched	SR24
+00b0f670	a	K3_10	closes (closes.py)	SR30
+00b1b4d0	a	K3_10	closes (closes.py)	SR30
+00b20b60	a	K3_10	closes (closes.py)	SR30
+00b21a00	a	K3_10	closes (closes.py)	SR30
+00b2efb0	a	K3_10	closes (closes.py)	SR30
+00b96150	a	K3_10	closes (closes.py)	SR30
+00bbbdb0	a	K3_10	closes (closes.py)	SR30
+00bedb60	a	K3_10	closes (closes.py)	SR30
+00bee7b0	a	K3_10	closes (closes.py)	SR30
+00a82000	a	K3_10	closes (closes.py)	SR30
+00b6b700	d	K3_10B	waits for C: name of 00987cf0 and plan C5	SR30
+00b6bab0	d	K3_10B	waits for C: name of 00987cf0 and plan C5	SR30
+00bee420	in work	SR24	handed to SR24 2026-12-23	SR30
+004ad520	b	K6_PUSH	replaces "in work": its 11 wrong binders on the shared headers; also closes 004be000 and 004bde90	SR24
+004115a0	b	K6_TEXTEQ	replaces "in work": 006d41f0 on the shared headers with a new small header; closes together with K5 (004fe630)	SR24
+00a53650	a	K3_5	closes (closes.py)	SR30
+00adb670	a	K3_5	closes (closes.py)	SR30
+00adc120	a	K3_5	closes (closes.py)	SR30
+00ae4ea0	a	K3_5	closes (closes.py)	SR30
+00ae4ee0	a	K3_5	closes (closes.py)	SR30
+00ae5d80	a	K3_5	closes (closes.py)	SR30
+00ae83d0	a	K3_5	closes (closes.py)	SR30
+00abeb40	a	K3_5	replaces "in work": closes (closes.py), given back by SR29	SR30
+00ada7e0	a	K3_5	replaces "in work": closes (closes.py), given back by SR29	SR30
+00bee420	b	K6_DECAL	replaces "in work": closes, after K1_15; the body of vector::operator= has to be in view	SR24
+00bee4e0	b	K6_DECAL	right std name with 00bee420; the name was private to the row	SR24
+0049c9b0	b	K6_GUILDSEAL	include row of 004a3740; after K_SCANINCL	SR24
+0043e1c0	b	K6_QUESTEL	closes; dropped from K1_12.2 by B7, new text for 0064a3ed	SR24
+006ac140	a	K_SCANINCL	in a plan already (SR29, READY)	SR24
+0050a650	a	K_SCANINCL	in a plan already (SR29, READY)	SR24
+0050f910	none		not an open name: one spelling, not in OPEN.tsv; engine/CMapInfo.h belongs to B_CALLERNAMES_6	SR24
+00c16950	b	K_LIBPK	replaces "in work": plan READY, 25 rows (built as B_LIBPK_1)	SR29
+00c17740	b	K_LIBPK	replaces "in work": plan READY, 25 rows (built as B_LIBPK_1)	SR29
+00c2f070	b	K_LIBPK	replaces "in work": plan READY, 25 rows (built as B_LIBPK_1)	SR29
+00c2f190	b	K_LIBPK	replaces "in work": plan READY, 25 rows (built as B_LIBPK_1)	SR29
+00c2f2b0	b	K_LIBPK	replaces "in work": plan READY, 25 rows (built as B_LIBPK_1)	SR29
+00c37bd0	b	K_LIBPK	replaces "in work": plan READY, 25 rows (built as B_LIBPK_1)	SR29
+00a6b000	b	K_REST_1	replaces "in work": plan READY, 5 rows (built in B_LEFTOVER_2)	SR29
+00a82ac0	b	K_REST_1	replaces "in work": plan READY, 5 rows (built in B_LEFTOVER_2)	SR29
+00f37d30	b	K_REST_1	replaces "in work": plan READY, 5 rows (built in B_LEFTOVER_2)	SR29
+00a65e70	b	K_FIXEDALLOC	replaces "in work": plan READY, 8 rows, freed by C	SR29
+00a65ec0	b	K_FIXEDALLOC	replaces "in work": plan READY, 8 rows, freed by C	SR29
+00450a3c	b	K_LEFT_4	plan READY, 1 row (built in B_LEFTOVER_2)	SR29
+00b6b700	a	B_SMALL_1	replaces "waits for C": name of 00987cf0 is at HEAD since C_COMP_1; READY	SR24
+00b6bab0	a	B_SMALL_1	replaces "waits for C": name of 00987cf0 is at HEAD since C_COMP_1; READY	SR24

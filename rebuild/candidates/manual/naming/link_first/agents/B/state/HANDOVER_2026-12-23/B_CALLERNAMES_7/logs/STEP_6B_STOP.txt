@@ -1,0 +1,2 @@
+new-self check (S2_CST-2): 53 new selves (0 homes define no copy, 0 anonymous-namespace), 4007 candidate objects read (94 landed compiled, 0 not compilable), 68 define the self: 67 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+0x007CEB00 new self (strong) v 0x007CED40 (strong): ??0CTCElectrocutedEffect@@QAE@AAVCThing@@@Z [S2_CST-2: a landed object defines the new self]

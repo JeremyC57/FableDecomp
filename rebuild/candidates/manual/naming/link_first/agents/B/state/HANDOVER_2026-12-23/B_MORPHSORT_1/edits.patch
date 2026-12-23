@@ -1,0 +1,1130 @@
+diff --git a/rebuild/include/engine/CTCHeroMorph.h b/rebuild/include/engine/CTCHeroMorph.h
+index 54ac32db3f5b40821845d6fb97104270b77b3902..ffb3e25267325dcbe4ed9a58e5402275889da357 100644
+--- a/rebuild/include/engine/CTCHeroMorph.h
++++ b/rebuild/include/engine/CTCHeroMorph.h
+@@ -36,6 +36,14 @@ public:
+ class CTextureMorphs {
+ public:
+     bool GetAllMorphsOfType(EHeroMorphType type, std::vector<CTextureMorphEntry>& entries) const;   // 0x0081B0B0 family
++#ifdef FABLE_RETAIL_CTEXTUREMORPHS_ADD
++    // Opt-in (row 0x0081B2A0): declaration only.
++    void Add(const CTextureMorphEntry& entry);
++#endif
++#ifdef FABLE_RETAIL_CTEXTUREMORPHS_TRANSFERBINARYIN
++    // Opt-in (row 0x0081B300): declaration only.
++    void TransferBinaryIn(class CMemoryDataInputStream& stream);
++#endif
+ private:
+     CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> > Morphs;
+ #ifdef FABLE_RETAIL_CHEROMORPHDEF_ASSIGN_DECL
+diff --git a/rebuild/src/compiled/00/81/CExpressionSet_TransferBinaryIn_0081b300.cpp b/rebuild/src/compiled/00/81/CExpressionSet_TransferBinaryIn_0081b300.cpp
+index 5e1e38ed7cffc586cd75365712a839aa1372252e..71290a5e665a29b552c493e52f3559440d156f43 100644
+--- a/rebuild/src/compiled/00/81/CExpressionSet_TransferBinaryIn_0081b300.cpp
++++ b/rebuild/src/compiled/00/81/CExpressionSet_TransferBinaryIn_0081b300.cpp
+@@ -15,7 +15,34 @@
+ // with the value-initialised pair as a 6-dword frame temporary, the inlined block read into GetData()
+ // (the vector's own address when empty), the re-sort of a dirty map, then a trailing marker read whose
+ // unused result drops the fast-path copy (as in the landed COpinionSet 0x007020D0 / CSimVoice 0x00680950).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_CTEXTUREMORPHS_TRANSFERBINARYIN
+ #include "fable_compiler.h"
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -64,45 +91,19 @@ class CMemoryDataInputStream { public:
+     FABLE_FORCEINLINE unsigned long ReadULong() { unsigned long value; Read(&value, sizeof(value)); return value; }
+ };
+ 
+-struct SExpressionValue {                  // 20-byte mapped value
+-    long m_words[5];
+-};
+-struct SExpressionPair {                   // 24-byte pair<key, value>
+-    long first;
+-    SExpressionValue second;
+-    SExpressionPair() : first(long()), second(SExpressionValue()) {}
+-};
+-struct SExpressionCompare {};              // empty comparator
+-
+-void __fastcall SortExpressionPairs(SExpressionPair* first, SExpressionPair* last, SExpressionCompare comp);  // 0x0081E030
+-
+-struct CExpressionPairVector {
+-    SExpressionPair* m_begin; SExpressionPair* m_end; SExpressionPair* m_capacity;
+-    unsigned long size() const { return (unsigned long)(m_end - m_begin); }
+-    void resize(unsigned long n, const SExpressionPair& value);         // 0x0081D920
+-};
+-inline SExpressionPair* GetData(CExpressionPairVector& a)
++typedef std::pair<EHeroMorphType, CTextureMorphEntry> TMorphPair;
++inline TMorphPair* GetData(std::vector<TMorphPair>& a)
+ {
+     if (a.size() > 0)
+-        return a.m_begin;
+-    return reinterpret_cast<SExpressionPair*>(&a);
++        return &a[0];
++    return reinterpret_cast<TMorphPair*>(&a);
+ }
+ 
+-class CTextureMorphs { public:
+-    CExpressionPairVector Pairs;           // +0x00
+-    SExpressionCompare Compare;            // +0x0C
+-    bool Dirty;                            // +0x0D
+-    void TransferBinaryIn(CMemoryDataInputStream& stream);
+-};
+-
+ void CTextureMorphs::TransferBinaryIn(CMemoryDataInputStream& stream)
+ {
+     unsigned long count = stream.ReadULong();
+-    Pairs.resize(count, SExpressionPair());
+-    stream.ReadBlock(GetData(Pairs), Pairs.size() * sizeof(SExpressionPair));
+-    if (Dirty) {
+-        SortExpressionPairs(Pairs.m_begin, Pairs.m_end, Compare);
+-        Dirty = false;
+-    }
++    Morphs.resize(count, TMorphPair());                       // 0x0081D920
++    stream.ReadBlock(GetData(Morphs), Morphs.size() * sizeof(TMorphPair));
++    Morphs.Update();                                          // the re-sort of a dirty map: std::sort 0x0081E030, then Dirty = false
+     stream.ReadULong();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/81/CRetailVectorSPair24_PushBackSPair240081d620_0081d620.cpp b/rebuild/src/compiled/00/81/CRetailVectorSPair24_PushBackSPair240081d620_0081d620.cpp
+index a22ce8f5121a49e8fe284552fe3f2e7ab553a877..faa1dd50ef0feae91e001f5deaa735c54c94c568 100644
+--- a/rebuild/src/compiled/00/81/CRetailVectorSPair24_PushBackSPair240081d620_0081d620.cpp
++++ b/rebuild/src/compiled/00/81/CRetailVectorSPair24_PushBackSPair240081d620_0081d620.cpp
+@@ -1,43 +1,30 @@
+-// CRetailVector_SPair24::PushBack_SPair24_0081d620(const SPair24& value) -- retail vector push_back of a 24-byte record: placement-copy at `last` when there is room, else InsertGrow @ 0x0081C890
+-// Leaf: PushBack_SPair24_0081d620
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081D620, length 86 bytes.
+-// Callees: the reallocating insert @ 0x0081C890 (one element, `noTail` set) when the vector is full.
+-// Shape: `this` stays in ecx (no frame); the element is a pair-style record {long key; POD value} whose copy constructor copies the key,
+-// then the 20-byte POD value as a whole: VC re-bases both pointers (`add edx,4 ; add eax,4`) and
+-// moves the value dword by dword (a memberwise value copy constructor folds the offsets instead).
+-// The full branch passes a const reference to an empty iterator-category tag whose 1-byte temporary
+-// VC homes in this function's dead argument slot (`lea edx,[esp+0Ch]` after the two `push 1`).
+-// The manifest label "CScriptModuleFullTransition::OnInitLeaf" is propagated from an unrelated body (the bytes are
+-// a vector {first, last, end} push_back); named by element size and address.
+-#include <new>
+-
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+-
+-struct SValue20 {                     // plain POD record: copied as a whole through re-based pointers
+-    long m_a, m_b, m_c, m_d, m_e;
+-};
+-
+-struct SPair24 {                      // 24-byte element: pair<long, SValue20> with a pair-style copy constructor
+-    long m_key;
+-    SValue20 m_value;
+-    SPair24() { }
+-    SPair24(const SPair24& other) : m_key(other.m_key), m_value(other.m_value) { }
+-};
+-
+-struct CRetailVector_SPair24 {
+-    SPair24* first;
+-    SPair24* last;
+-    SPair24* end;
+-    void InsertGrow(SPair24* where, const SPair24& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x0081C890
+-    void PushBack_SPair24_0081d620(const SPair24& value);
+-};
+-
+-void CRetailVector_SPair24::PushBack_SPair24_0081d620(const SPair24& value)
+-{
+-    if (last != end) {
+-        new (last) SPair24(value);
+-        ++last;
+-    }
+-    else
+-        InsertGrow(last, value, SScalarTag(), 1, true);
+-}
+\ No newline at end of file
++// std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >::push_back(const value_type& value) -- appends a 24-byte pair, growing the storage when it is full
++// Leaf: ?push_back@?$vector@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@QAEXABU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0081D620, 86 bytes.
++// Identity: its callee 0x0081C890 is _M_insert_overflow of the same vector.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CTextureMorphEntry> TElem;
++template void std::vector<TElem>::push_back(const TElem&);
+diff --git a/rebuild/src/compiled/00/81/CTCVillage_OnInitialActivate_0081e1b0.cpp b/rebuild/src/compiled/00/81/CTCVillage_OnInitialActivate_0081e1b0.cpp
+index 60ac6a654c1ae33933821c96c866c1ae6e02af85..9890382378a105152778bb5dcb221e07e56cf7b7 100644
+--- a/rebuild/src/compiled/00/81/CTCVillage_OnInitialActivate_0081e1b0.cpp
++++ b/rebuild/src/compiled/00/81/CTCVillage_OnInitialActivate_0081e1b0.cpp
+@@ -1,28 +1,35 @@
+-// CTCVillage::OnInitialActivate reconstruction
++// CVectorMap<EHeroMorphType, CTextureMorphEntry>::Update() -- when Dirty is set: std::sort over [begin, end) with the stored Compare, then clears Dirty
++// Leaf: ?Update@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0081E1B0, thiscall, no caller in the image.
++// Identity: its callee 0x0081E030 is std::sort of pair<EHeroMorphType, CTextureMorphEntry>; the member is FableWin.pdb 0x027B9180
++//   ?Update@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@..@@QAEXXZ. 0x0081E150 is Sort of the same map, expanded here.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_CVECTORMAP_SORT
+ 
+-struct Target;
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
+ 
+-// callee at 0x81e030: __fastcall on Target*, takes a byte-sized arg.
+-// ecx=[esi], edx=[esi+4]. Model as __fastcall(ecx, edx, arg).
+-void __fastcall Callee(Target* ecxObj, void* edxArg, unsigned char arg);
+-
+-class CTCVillage
+-{ public:
+-    Target* field0;   // +0 -> ecx
+-    void*   ParentThing;   // +4 -> edx
+-    char    pad8;      // +8
+-    char    pad9;
+-    char    padA;
+-    char    padB;
+-    unsigned char fieldC; // +0xc
+-    unsigned char fieldD; // +0xd flag
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->fieldD)
+-    {
+-        Callee(self->field0, self->ParentThing, self->fieldC);
+-        self->fieldD = 0;
+-    }
+-}
+\ No newline at end of file
++template void CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> >::Update();
+diff --git a/rebuild/src/compiled/00/81/CVectorMapMorph20_AddEntry_0081b2a0.cpp b/rebuild/src/compiled/00/81/CVectorMapMorph20_AddEntry_0081b2a0.cpp
+index 7194848cbaca65a630c4822e847913a5aa106a84..f66b08bc9f03673cdb3cd3c6d00b92db5567c156 100644
+--- a/rebuild/src/compiled/00/81/CVectorMapMorph20_AddEntry_0081b2a0.cpp
++++ b/rebuild/src/compiled/00/81/CVectorMapMorph20_AddEntry_0081b2a0.cpp
+@@ -1,59 +1,40 @@
+-// CVectorMap_Morph20::AddEntry(const SMorphEntry20& entry) -- CVectorMap<EHeroMorphType, 20-byte entry keyed by its first word>: appends {entry.key, entry}, marks the map dirty, then sorts the pair vector at once and clears the flag
+-// Leaf: ?AddEntry@CVectorMap_Morph20
+-// Retail: Fable.exe @ 0x0081B2A0, 93 bytes (+ int3 padding).
+-// Callees: the pair vector's push_back @ 0x0081D620 (shared with the Add instantiation 0x0081D7D0), the SGI
+-// sort(first, last, CKeyPairCompareLess) @ 0x0081E030 (a /Gr algorithm TU: first in ecx, last in edx, the 1-byte
+-// comparator pushed; 0x2AAAAAAB / 4 = the 0x18-byte pair stride; manifest "std::make_heap_Sift").
+-// Label: the manifest's "CTextureMorphs::Add" is propagated: this is a one-argument member of the same CVectorMap
+-// instantiation as 0x0081D7D0 (vector +0, Compare +0xc, Dirty +0xd); the pair's key is the entry's first word
+-// (`mov edx,ecx` stores the one load twice). Its neighbour 0x0081B240 has the same Add-then-sort tail. No caller
+-// references it, so the member is named for what it does.
+-// Shape: the inline Add (pair temporary, push_back, Dirty = true) followed by an inline Sort (sort over the vector with
+-// the comparator byte zero-extended into a register, Dirty = false); the Dirty = true store is kept before the call.
+-struct SMorphEntry20 {
+-    long m_words[20 / 4];                          // m_words[0] = the morph type (key)
+-};
++// CTextureMorphs::Add(const CTextureMorphEntry& entry) -- appends {entry's morph type, entry} to the map, then sorts it
++// Leaf: ?Add@CTextureMorphs@@QAEXABVCTextureMorphEntry@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0081B2A0, 93 bytes.
++// Name: Ego_r.pdb and FableWin.pdb, where it stands before TransferBinaryIn of the class, as here (0x0081B300). No caller in the exe.
++// Callees: push_back of the pair vector 0x0081D620; std::sort 0x0081E030 of the same pair.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
+ 
+-struct SMorphPair20 {
+-    long          first;                           // EHeroMorphType
+-    SMorphEntry20 second;
+-    SMorphPair20(const long& key, const SMorphEntry20& value) : first(key), second(value) { }
+-};
+-
+-struct CMorphPairVector20 {
+-    SMorphPair20* m_pFirst;
+-    SMorphPair20* m_pLast;
+-    SMorphPair20* m_pEnd;
+-    void PushBack(const SMorphPair20& pair);       // 0x0081D620
+-};
+-
+-struct CKeyPairCompareLess { };
+-
+-void __fastcall SortMorphPairs(SMorphPair20* first, SMorphPair20* last, CKeyPairCompareLess compare);   // 0x0081E030
+-
+-struct CVectorMap_Morph20 {
+-    CMorphPairVector20  m_vector;                  // +0x00
+-    CKeyPairCompareLess Compare;                   // +0x0c (empty)
+-    bool                Dirty;                     // +0x0d
+-
+-    void Add(const long& key, const SMorphEntry20& value)
+-    {
+-        {
+-            SMorphPair20 pair(key, value);
+-            m_vector.PushBack(pair);
+-        }
+-        Dirty = true;
+-    }
+-    void Sort()
+-    {
+-        SortMorphPairs(m_vector.m_pFirst, m_vector.m_pLast, Compare);
+-        Dirty = false;
+-    }
+-    void AddEntry(const SMorphEntry20& entry);
+-};
+-
+-void CVectorMap_Morph20::AddEntry(const SMorphEntry20& entry)
++void CTextureMorphs::Add(const CTextureMorphEntry& entry)
+ {
+-    Add(entry.m_words[0], entry);
+-    Sort();
+-}
+\ No newline at end of file
++    Morphs.Insert(EHeroMorphType(entry.MorphType), entry);
++    Morphs.Sort();
++}
+diff --git a/rebuild/src/compiled/00/81/CVectorMapMorph20_Add_0081d7d0.cpp b/rebuild/src/compiled/00/81/CVectorMapMorph20_Add_0081d7d0.cpp
+index e6e37db7ee564f1f53b16a96b8a992259798c022..92b7c81bbbf9b8f917a8a233cee467b51ffa1dae 100644
+--- a/rebuild/src/compiled/00/81/CVectorMapMorph20_Add_0081d7d0.cpp
++++ b/rebuild/src/compiled/00/81/CVectorMapMorph20_Add_0081d7d0.cpp
+@@ -1,41 +1,37 @@
+-// CVectorMap_Morph20::Add(const EHeroMorphType& key, const SMorphEntry20& value) -- CVectorMap<EHeroMorphType, 20-byte entry>: appends a {key, entry} pair to the vector at +0 and marks the map dirty (+0xd, re-sorted on the next lookup)
+-// Leaf: ?Add@CVectorMap_Morph20
+-// Retail: Fable.exe @ 0x0081D7D0, 77 bytes (+ int3 padding). Callee: the pair vector's push_back @ 0x0081D620 (manifest "OnInitLeaf" labels are propagated).
+-// Label: the manifest's "CTextureMorphs::Add" is propagated: the body is a CVectorMap<K,V>::Add instantiation (family
+-// 0x006FCF40 / 0x0077F270: vector at +0, empty CKeyPairCompareLess +0xc, Dirty +0xd); no caller references it. The value
+-// type is a 20-byte record (PDB CVectorMap<EHeroMorphType, CTextureMorphEntry> is CTextureMorphs::Morphs; the entry
+-// type here is named by its size because the instantiation could not be tied to one map).
+-// Shape: the pair temporary (key + entry) is built by an inline pair constructor with a POD entry copied dword by dword
+-// through two alternating registers, interleaved with the push_back set-up; no destructor, then the Dirty store.
+-struct SMorphEntry20 {
+-    long m_words[20 / 4];
+-};
++// CVectorMap<EHeroMorphType, CTextureMorphEntry>::Insert(const EHeroMorphType& key, const CTextureMorphEntry& value) -- appends the {key, value} pair and marks the map dirty (+0x0D)
++// Leaf: ?Insert@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QAEXABW4EHeroMorphType@@ABVCTextureMorphEntry@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0081D7D0, 77 bytes (+ int3 padding), no caller in the image. Callee: the push_back of the pair vector 0x0081D620.
++// Identity: the callee is push_back of vector<pair<EHeroMorphType, CTextureMorphEntry> >; the member is FableWin.pdb 0x027B91B0
++//   ?Insert@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@..@@QAEXABW4EHeroMorphType@@ABVCTextureMorphEntry@@@Z.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
+ 
+-struct SMorphPair20 {
+-    long             first;                       // EHeroMorphType
+-    SMorphEntry20   second;
+-    SMorphPair20(const long& key, const SMorphEntry20& value) : first(key), second(value) { }
+-};
+-
+-struct CMorphPairVector20 {
+-    SMorphPair20* m_pFirst;
+-    SMorphPair20* m_pLast;
+-    SMorphPair20* m_pEnd;
+-    void PushBack(const SMorphPair20& pair);   // 0x0081D620
+-};
+-
+-struct CVectorMap_Morph20 {
+-    CMorphPairVector20 m_vector;             // +0x00
+-    unsigned char      Compare;                    // +0x0c (empty CKeyPairCompareLess)
+-    bool               Dirty;                      // +0x0d
+-    void Add(const long& key, const SMorphEntry20& value);
+-};
+-
+-void CVectorMap_Morph20::Add(const long& key, const SMorphEntry20& value)
+-{
+-    {
+-        SMorphPair20 pair(key, value);
+-        m_vector.PushBack(pair);
+-    }
+-    Dirty = true;
+-}
+\ No newline at end of file
++template void CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> >::Insert(const EHeroMorphType&, const CTextureMorphEntry&);
+diff --git a/rebuild/src/compiled/00/81/CVectorMap_T_0081e150_Sort_0081e150.cpp b/rebuild/src/compiled/00/81/CVectorMap_T_0081e150_Sort_0081e150.cpp
+index 8437946b7160ef8c2ede3875d73695368e015a04..30b3c04d194729d3a38f5146ec9f89da193f75d3 100644
+--- a/rebuild/src/compiled/00/81/CVectorMap_T_0081e150_Sort_0081e150.cpp
++++ b/rebuild/src/compiled/00/81/CVectorMap_T_0081e150_Sort_0081e150.cpp
+@@ -1,46 +1,34 @@
+-// CVectorMap<T_0081e150>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
+-// Leaf: ?Sort@CVectorMap_T_0081e150@
+-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/81/CGuiVarTransferBool_TransferToGui_0081e150.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `std::sort`; the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
+-// CVectorMap_T_0081e150::Sort  @ 0x0081e150
+-// __fastcall void Sort(CVectorMap_T_0081e150* this)
+-//
+-// Disasm:
+-//   push esi
+-//   mov  esi, ecx
+-//   mov  edx, [esi+4]
+-//   mov  ecx, [esi]
+-//   xor  eax, eax
+-//   mov  al,  [esi+0xc]
+-//   push eax
+-//   call 0x81e030
+-//   mov  byte [esi+0xd], 0
+-//   pop  esi
+-//   ret
+-//
+-// The callee at 0x81e030 takes this=[esi] in ecx, a second pointer=[esi+4]
+-// in edx, and a zero-extended value from [esi+0xc] on the stack.  Modeling it
+-// as __fastcall(ecx, edx, stack) with an unsigned char param reproduces the
+-// retail xor eax,eax / mov al / push eax widening idiom exactly.
++// CVectorMap<EHeroMorphType, CTextureMorphEntry>::Sort() -- std::sort over [begin, end) with the stored Compare, then clears Dirty
++// Leaf: ?Sort@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0081E150, 28 bytes, thiscall.
++// Identity: its callee 0x0081E030 is std::sort of pair<EHeroMorphType, CTextureMorphEntry>; the member is Ego_r.pdb ?Sort@?$CVectorMap@..@@QAEXXZ (58 instances
++//   in FableWin.pdb). The landed twin for another element is 0x009B89B0.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
+ 
+-struct GuiObjA;
+-struct GuiObjB;
+-
+-// helper @ 0x81e030 : __fastcall(A* self [ecx], B* other [edx], unsigned char val [stack])
+-void __fastcall CGuiVarTransferBool_helper(GuiObjA* self, GuiObjB* other, unsigned char val);
+-
+-struct CVectorMap_T_0081e150
+-{
+-	GuiObjA*      m_pSource;   // +0x00 -> ecx
+-	GuiObjB*      m_pTarget;   // +0x04 -> edx
+-	char          pad8[4];     // +0x08
+-	signed char   m_value;     // +0x0c
+-	unsigned char m_dirty;     // +0x0d
+-
+-	void Sort();
+-};
+-
+-void CVectorMap_T_0081e150::Sort()
+-{
+-	CGuiVarTransferBool_helper(m_pSource, m_pTarget, m_value);
+-	m_dirty = 0;
+-}
+\ No newline at end of file
++template void CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> >::Sort();
+diff --git a/rebuild/src/compiled/00/81/global_CopyBackwardSElement2400819670_00819670.cpp b/rebuild/src/compiled/00/81/global_CopyBackwardSElement2400819670_00819670.cpp
+index b7d321055b79c6d1e62c069e2df83f310fc6e77e..f0e17aa878f5f83d503c88d6f351cc68e41b9f29 100644
+--- a/rebuild/src/compiled/00/81/global_CopyBackwardSElement2400819670_00819670.cpp
++++ b/rebuild/src/compiled/00/81/global_CopyBackwardSElement2400819670_00819670.cpp
+@@ -1,173 +1,33 @@
+-// struct std::pair<enum EHeroMorphType, class CTextureMorphEntry> * __fastcall std::__copy_backward<struct std::pair<enum EHeroMorphType, class CTextureMorphEntry> *, struct std::pair<enum EHeroMorphTyp
++// std::__copy_backward<pair<EHeroMorphType, CTextureMorphEntry>*>(first, last, result, random_access_iterator_tag, Distance*) -- moves 24-byte pairs back to front
+ // Leaf: ??$__copy_backward@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@PAU12@H@std@@YIPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00819670; MATCH, and the COMDAT is identical (bytes, relocation names) to the caller's copy.
+-// Identity (LF23, LF23_ALIAS_3; best evidence, one source): the retail caller 0x0081CBB0 () binds this address under
+-//   exactly this spelling (census) and emits a pick-any copy of it that is byte-identical to this function; no PDB name
+-//   set lists this instance (descriptive_names basis one-source:caller-binding).
+-//   Was the stand-in spelling ?CopyBackward_SElement24_00819670@@YIPAUSElement24@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z.
+-// Model: the caller 0x0081CBB0's own declarations (its directives, forward declarations and type definitions, no function bodies) and one
+-//   explicit instantiation of the member (FZ2 template-instance generator, tinst3; generated at 39c64f0375).
+-enum EHeroMorphType { HERO_MORPH_TYPE_NONE };
+-enum ECompositeBlendType { COMPOSITE_BLEND_NONE };
+-class CTextureMorphEntry {                            
+-public:
+-    EHeroMorphType      MorphType;                    
+-    long                TextureLayer;                 
+-    long                ReplacingTextureIndex;        
+-    long                BankIndex;                    
+-    ECompositeBlendType Blend;                        
+-};
+-inline void* operator new(unsigned int, void* where) { return where; }
+-extern "C" void* __cdecl malloc(unsigned int size);
+-extern "C" void __cdecl free(void* p);
+-namespace std {
+-struct __false_type { __false_type() { } };
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _ForwardIterator>
+-inline void _Destroy(_ForwardIterator, _ForwardIterator) { }
+-#pragma auto_inline(off)
+-template <class _InputIter, class _ForwardIter>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+-                                                                  _ForwardIter __result, const __false_type&)    
+-{
+-    _ForwardIter __cur = __result;
+-    for (; __first != __last; ++__first, ++__cur)
+-        _Construct(&*__cur, *__first);
+-    return __cur;
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x,
+-                                                                    const __false_type&)                         
+-{
+-    _ForwardIter __cur = __first;
+-    for (; __n > 0; --__n, ++__cur)
+-        _Construct(&*__cur, __x);
+-    return __cur;
+-}
+-template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+-__declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                                                   _BidirectionalIter __result,
+-                                                                   const random_access_iterator_tag&, _Distance*)    
+-{
+-    for (_Distance __n = __last - __first; __n > 0; --__n)
+-        *--__result = *--__last;
+-    return __result;
+-}
+-template <class _ForwardIter, class _Tp>
+-__declspec(noinline) void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)           
+-{
+-    for (; __first != __last; ++__first)
+-        *__first = __val;
+-}
+-#pragma auto_inline(on)
+-template <class _BidirectionalIter1, class _BidirectionalIter2>
+-inline _BidirectionalIter2 __copy_backward_ptrs(_BidirectionalIter1 __first, _BidirectionalIter1 __last,
+-                                                _BidirectionalIter2 __result, const __false_type&)
+-{
+-    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-template <class _ForwardIter, class _Size, class _Tp>
+-inline _ForwardIter uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
+-{
+-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
+-}
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    pair(const pair& __o) : first(__o.first), second(__o.second) { }
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : protected _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef _Tp* iterator;
+-    typedef unsigned int size_type;
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-#pragma auto_inline(off)
+-    protected:
+-    __declspec(noinline) void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
+-                                                 size_type __fill_len, bool __atend = false)              
+-    {
+-        const size_type __old_size = size();
+-        const size_type __len = __old_size + (max)(__old_size, __fill_len);
+-        pointer __new_start = this->_M_end_of_storage.allocate(__len);
+-        pointer __new_finish = __new_start;
+-        __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, __false_type());
+-        if (__fill_len == 1) {
+-            _Construct(__new_finish, __x);
+-            ++__new_finish;
+-        }
+-        else
+-            __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+-        if (!__atend)
+-            __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, __false_type());
+-        _M_clear();
+-        _M_set(__new_start, __new_finish, __new_start + __len);
+-    }
+-    public:
+-#pragma auto_inline(on)
+-    void _M_fill_insert(iterator __position, size_type __n, const _Tp& __x);
+-protected:
+-    void _M_clear()
+-    {
+-        _Destroy(this->_M_start, this->_M_finish);
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-    void _M_set(pointer __s, pointer __f, pointer __e)
+-    {
+-        this->_M_start = __s;
+-        this->_M_finish = __f;
+-        this->_M_end_of_storage._M_data = __e;
+-    }
+-};
+-template <class _Tp, class _Alloc>
+-void vector<_Tp, _Alloc>::_M_fill_insert(iterator __position, size_type __n, const _Tp& __x)
+-{
+-    if (__n != 0) {
+-        if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= __n) {
+-            _Tp __x_copy = __x;
+-            const size_type __elems_after = this->_M_finish - __position;
+-            pointer __old_finish = this->_M_finish;
+-            if (__elems_after > __n) {
+-                __uninitialized_copy(this->_M_finish - __n, this->_M_finish, this->_M_finish, __false_type());
+-                this->_M_finish += __n;
+-                __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, __false_type());
+-                fill(__position, __position + __n, __x_copy);
+-            }
+-            else {
+-                uninitialized_fill_n(this->_M_finish, __n - __elems_after, __x_copy);
+-                this->_M_finish += __n - __elems_after;
+-                __uninitialized_copy(__position, __old_finish, this->_M_finish, __false_type());
+-                this->_M_finish += __elems_after;
+-                fill(__position, __old_finish, __x_copy);
+-            }
+-        }
+-        else
+-            _M_insert_overflow(__position, __x, __false_type(), __n);
+-    }
+-}
+-typedef pair<EHeroMorphType, CTextureMorphEntry> TElem;
+-}
+-
+-template std::pair<EHeroMorphType, CTextureMorphEntry> * __fastcall std::__copy_backward<std::pair<EHeroMorphType, CTextureMorphEntry> *, std::pair<EHeroMorphType, CTextureMorphEntry> *, int>(std::pair<EHeroMorphType, CTextureMorphEntry> *, std::pair<EHeroMorphType, CTextureMorphEntry> *, std::pair<EHeroMorphType, CTextureMorphEntry> *, std::random_access_iterator_tag const &, int *);
++// Flags: /Gr
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00819670, 95 bytes, __fastcall.
++// Identity: the landed _M_fill_insert 0x0081CBB0 of the vector of this pair and the landed __linear_insert 0x0081BDA0 call it. Four other landed functions of 24-byte elements share the body.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template (STLport 4.6) on the pair of CTextureMorphs::Morphs (Ego_r.pdb).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CTextureMorphEntry> TElem;
++typedef CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> TLess;
++template TElem* __fastcall std::__copy_backward<TElem*, TElem*, int>(TElem*, TElem*, TElem*, const std::random_access_iterator_tag&, int*);
+diff --git a/rebuild/src/compiled/00/81/global_InsertionSort0081c490_0081c490.cpp b/rebuild/src/compiled/00/81/global_InsertionSort0081c490_0081c490.cpp
+index ca87950a1b53a1434661dbe59e249aca3efb0f0f..c508f98d7b2b7be5b5a1d102a2af23b8c400bc98 100644
+--- a/rebuild/src/compiled/00/81/global_InsertionSort0081c490_0081c490.cpp
++++ b/rebuild/src/compiled/00/81/global_InsertionSort0081c490_0081c490.cpp
+@@ -1,36 +1,32 @@
+-// _global::InsertionSort_0081c490(SPair* first, SPair* last, SCompare comp) -- insertion-sort [first, last) of 0x18-byte {key, 5-word POD} elements by linear insertion of each element
+-// Leaf: InsertionSort_0081c490
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081C490, length 95 bytes (`ret 4`).
+-// Identity: the catalog `_Move<...>` label is propagated; the landed callers (SGI `sort` / `__final_insertion_sort`) name this
+-//   body `__insertion_sort`. Callee: `__linear_insert(first, last, value, comp)` @ 0x0081BDA0 (`__fastcall`; its manifest
+-//   label is propagated too). The element type stays descriptive (key word first, as the CKeyPairCompareLess callers sort).
+-// Callers: the __final_insertion_sort helper 0x0081D340 (two calls).
+-// Shape: SGI/STLport `__insertion_sort(first, last, comp)`, `__fastcall` (first in ecx, last in edx, the 4-byte functor on
+-//   the stack, `ret 4`): an empty range returns at once; for every i in [first + 1, last) the out-of-line
+-//   `__linear_insert(first, i, *i, comp)` is called with the element passed BY VALUE (STLport supplies `*__i` as `__val`):
+-//   the functor is pushed, `sub esp,N ; mov eax,esp` reserves the value slot and the copy constructor fills it in place.
+-//   STLport pair user copy constructor: key first, then the 5-word POD second through `add eax,4 ; mov edx,edi` (the
+-//   implicit pair copy constructor block-copies all six words: tried).
+-struct SRecord20 {                              // 5-word POD (implicit copy: block copy through pointer registers)
+-    long m_a, m_b, m_c, m_d, m_e;
+-};
+-
+-struct SPair {                                  // 0x18-byte {key, POD record} element
+-    long        first;                          // +0x00
+-    SRecord20   second;                         // +0x04
+-    SPair(const SPair& p) : first(p.first), second(p.second) { }   // STLport pair's user copy constructor
+-};
+-
+-struct SCompare {                               // 4-byte comparison functor passed by value (plain dword push)
+-    void* m_context;
+-};
+-
+-void __fastcall LinearInsert_0081bda0(SPair* first, SPair* last, SPair value, SCompare comp);   // 0x0081BDA0
+-
+-void __fastcall InsertionSort_0081c490(SPair* first, SPair* last, SCompare comp)
+-{
+-    if (first == last)
+-        return;
+-    for (SPair* i = first + 1; i != last; ++i)
+-        LinearInsert_0081bda0(first, i, *i, comp);
+-}
+\ No newline at end of file
++// std::__insertion_sort<pair<EHeroMorphType, CTextureMorphEntry>*>(first, last, comp) -- __linear_insert 0x0081BDA0 of each pair
++// Leaf: ??$__insertion_sort@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081C490, 95 bytes, __fastcall, `ret 4`.
++// Identity: its only caller, the landed __final_insertion_sort 0x0081D340 of this pair, binds it under this name.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template (STLport 4.6) on the pair of CTextureMorphs::Morphs (Ego_r.pdb).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CTextureMorphEntry> TElem;
++typedef CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> TLess;
++template void __fastcall std::__insertion_sort(TElem*, TElem*, TLess);
+diff --git a/rebuild/src/compiled/00/81/global_linearinsert_0081bda0.cpp b/rebuild/src/compiled/00/81/global_linearinsert_0081bda0.cpp
+index 8b139a1781cd7909203825f1f7ca9cc6153c91d5..50cfad03a12483063a752cb77c91568ca615cbf5 100644
+--- a/rebuild/src/compiled/00/81/global_linearinsert_0081bda0.cpp
++++ b/rebuild/src/compiled/00/81/global_linearinsert_0081bda0.cpp
+@@ -1,49 +1,32 @@
+-// _global::__linear_insert(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord value, SKeyLess comp) -- SGI insertion-sort step: if `value` sorts before the first element, shift [first, last) up one slot and put it first, otherwise sink it from `last` with __unguarded_linear_insert
+-// Leaf: __linear_insert
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081BDA0, length 135 bytes (`ret 1Ch`: the 24-byte value and the comparator on
+-// the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
+-// Label correction: the manifest's "CDateAndTime::CDateAndTime" is propagated over byte-identical skeletons and wrong.
+-// Callees: __copy_backward(first, last, result, random_access_iterator_tag, Distance*) @ 0x00819670 (manifest
+-// "_Move_backward<pair<unsigned __int64, CPersistInfo>*>" is propagated), __unguarded_linear_insert(last, value, comp)
+-// @ 0x00819940 (`ret 1Ch`, 24-byte records keyed by their first long, signed).
+-// Element: STLport pair<long, SRecordInfo> (24 bytes, the 20-byte second a POD); the comparator is an empty functor
+-// comparing the signed keys (`cmp edi,eax ; jge`).
+-// Shape: the key is read once into edi and serves the compare, the assignment and the by-value copy; the copy_backward
+-// front end is inlined (its empty iterator tag a const-ref temporary homed in the dead comparator slot, a null Distance*);
+-// the record's implicit assignment copies the words from the argument slots; on the other branch STLport's explicit pair
+-// copy constructor rebuilds the record in the argument area (the key, then the POD second as a struct copy through a
+-// re-based pointer) after the comparator is pushed.
+-struct SRecordInfo {                              // 20 bytes, POD
+-    long m_words[5];
+-};
+-
+-struct SKeyedRecord {                             // STLport std::pair<long, SRecordInfo>, 24 bytes
+-    long        first;                            // +0x00 key
+-    SRecordInfo second;                           // +0x04
+-    SKeyedRecord(const SKeyedRecord& o) : first(o.first), second(o.second) { }   // STLport's explicit pair copy constructor
+-};
+-
+-struct SKeyLess {                                 // CKeyPairCompareLess<long, SRecordInfo>
+-    bool operator()(const SKeyedRecord& a, const SKeyedRecord& b) const { return a.first < b.first; }
+-};
+-
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
+-
+-SKeyedRecord* __fastcall __copy_backward_00819670(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord* result,
+-                                         const SRandomAccessIteratorTag& category, long* distance);   // 0x00819670
+-void __fastcall __unguarded_linear_insert_00819940(SKeyedRecord* last, SKeyedRecord value, SKeyLess comp);   // 0x00819940
+-
+-static inline SKeyedRecord* copy_backward(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord* result)
+-{
+-    return __copy_backward_00819670(first, last, result, SRandomAccessIteratorTag(), (long*)0);
+-}
+-
+-void __fastcall __linear_insert(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord value, SKeyLess comp)
+-{
+-    if (comp(value, *first)) {
+-        copy_backward(first, last, last + 1);
+-        *first = value;
+-    }
+-    else
+-        __unguarded_linear_insert_00819940(last, value, comp);
+-}
+\ No newline at end of file
++// std::__linear_insert<pair<EHeroMorphType, CTextureMorphEntry>*>(first, last, value, comp) -- to the front in one move when value is smallest, else __unguarded_linear_insert
++// Leaf: ??$__linear_insert@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081BDA0, 135 bytes, __fastcall, `ret 1Ch`.
++// Identity: its only caller is __insertion_sort 0x0081C490 of this pair. Callees: __copy_backward 0x00819670, __unguarded_linear_insert 0x00819940.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template (STLport 4.6) on the pair of CTextureMorphs::Morphs (Ego_r.pdb).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CTextureMorphEntry> TElem;
++typedef CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> TLess;
++template void __fastcall std::__linear_insert(TElem*, TElem*, TElem, TLess);
+diff --git a/rebuild/src/compiled/00/81/std_sort_0081e030.cpp b/rebuild/src/compiled/00/81/std_sort_0081e030.cpp
+index 8a6ec6a55b06040b22e1d0b6ac4affe19291e812..bb081f0f940c0517e750f346d04d3c10a81dc537 100644
+--- a/rebuild/src/compiled/00/81/std_sort_0081e030.cpp
++++ b/rebuild/src/compiled/00/81/std_sort_0081e030.cpp
+@@ -1,40 +1,34 @@
+-// SGI sort<SElement24*, Compare>(24-byte elements) -- introsort loop @ 0x0081DB70 to depth 2*lg(n), then the final insertion sort @ 0x0081D340
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E030, oracle length 83 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 24) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; push ebx ; mov edx,esi ; mov ecx,edi ; call __final_insertion_sort ; pop ebx ; E: pop edi ; pop esi ; ret 4
+-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
+-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
+-// `__final_insertion_sort` out of line @ 0x0081D340.
+-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+-// propagated; the body is SGI's `sort`. One of 10 bodies of this shape.
+-struct SElement24 {
+-    unsigned char _body[0x18];
+-};
+-
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-template<class Size> inline Size Lg(Size n)
+-{
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-
+-void __fastcall IntrosortLoop_0081db70(SElement24* first, SElement24* last, SElement24* valueType, long depthLimit, SCompare comp);   // 0x0081DB70
+-
+-
+-void __fastcall FinalInsertionSort_0081d340(SElement24* first, SElement24* last, SCompare comp);   // 0x0081D340
+-
+-void __fastcall Sort_SElement24_0081e030(SElement24* first, SElement24* last, SCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_0081db70(first, last, (SElement24*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort_0081d340(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++// std::sort<pair<EHeroMorphType, CTextureMorphEntry>*>(first, last, comp) -- the introsort loop 0x0081DB70, then the final insertion sort 0x0081D340
++// Leaf: ??$sort@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E030, 83 bytes, __fastcall, `ret 4`.
++// Identity: its two callees are landed with this element; the callers are CVectorMap<EHeroMorphType, CTextureMorphEntry>::Sort 0x0081E150 and the two CTextureMorphs members 0x0081B2A0 and 0x0081B300.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template (STLport 4.6) on the pair of CTextureMorphs::Morphs (Ego_r.pdb).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CTextureMorphEntry> TElem;
++typedef CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> TLess;
++template void __fastcall std::sort(TElem*, TElem*, TLess);
+diff --git a/rebuild/src/compiled/00/81/std_unguardedinsertionsortaux_0081a8b0.cpp b/rebuild/src/compiled/00/81/std_unguardedinsertionsortaux_0081a8b0.cpp
+index 3713a2bd29dca051aad2544a8fd78c707c26893a..be9094ea3502e708e07ff37998c83ef6ec19c161 100644
+--- a/rebuild/src/compiled/00/81/std_unguardedinsertionsortaux_0081a8b0.cpp
++++ b/rebuild/src/compiled/00/81/std_unguardedinsertionsortaux_0081a8b0.cpp
+@@ -1,35 +1,32 @@
+-// std::__unguarded_insertion_sort_aux(SKeyedRecord* first, SKeyedRecord* last, SKeyedRecord*, SKeyLess comp) -- STLport unguarded insertion sort over 24-byte (long key, 20-byte POD) pairs: sink every element of [first, last) with __unguarded_linear_insert
+-// Leaf: ??$__unguarded_insertion_sort_aux@
+-// Retail: Fable.exe @ 0x0081A8B0, 80 bytes, `ret 8`: __fastcall (the algorithm TUs are /Gr), first in ecx, last in edx;
+-// the value-type tag pointer and the empty 4-byte predicate on the stack.
+-// Callers: 0x0081B7F7 and 0x0081D376 (the __final_insertion_sort front ends of this element, landed relative 0x0081D400).
+-// Callee: __unguarded_linear_insert 0x00819940 (this chunk).
+-// Label: catalogued `_Copy_impl<CNavigationPosition*,CNavigationPosition*>`, a propagated name (CNavigationPosition is
+-// 12 bytes in Ego_r.pdb; this stride is 0x18). The element is the 24-byte STLport pair<long, 20-byte POD> of the
+-// landed 0x0081BDA0 / 0x0081B910 neighbours; its real second type is not recoverable from these bytes.
+-// Shape: STLport `__unguarded_insertion_sort_aux` -- `for (i = first; i != last; ++i) __unguarded_linear_insert(i,
+-// Tp(*i), comp);` -- the by-value Tp(*i) is built in the argument area by STLport's explicit pair copy constructor
+-// (the key, then the POD second as one struct copy through re-based pointers: `add eax,4 ; lea edx,[esi+4]`).
+-struct SRecordInfo {                              // 20 bytes, POD
+-    long m_words[5];
+-};
+-struct SKeyedRecord {                             // STLport std::pair<long, SRecordInfo>, 24 bytes
+-    long        first;                            // +0x00 key
+-    SRecordInfo second;                           // +0x04
+-    SKeyedRecord(const SKeyedRecord& o) : first(o.first), second(o.second) { }   // STLport's explicit pair copy constructor
+-};
+-struct SKeyLess {                                 // CKeyPairCompareLess<long, SRecordInfo>, empty
+-    bool operator()(const SKeyedRecord& a, const SKeyedRecord& b) const { return a.first < b.first; }
+-};
+-namespace std {
+-template <class RandomAccessIter, class Tp, class Compare>
+-void __fastcall __unguarded_linear_insert(RandomAccessIter last, Tp val, Compare comp);   // 0x00819940
+-
+-template <class RandomAccessIter, class Tp, class Compare>
+-void __fastcall __unguarded_insertion_sort_aux(RandomAccessIter first, RandomAccessIter last, Tp*, Compare comp)
+-{
+-    for (RandomAccessIter i = first; i != last; ++i)
+-        __unguarded_linear_insert(i, Tp(*i), comp);
+-}
+-template void __fastcall __unguarded_insertion_sort_aux(SKeyedRecord*, SKeyedRecord*, SKeyedRecord*, SKeyLess);
+-}
+\ No newline at end of file
++// std::__unguarded_insertion_sort_aux<pair<EHeroMorphType, CTextureMorphEntry>*>(first, last, T*, comp) -- __unguarded_linear_insert 0x00819940 of each pair
++// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@00V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0081A8B0, 80 bytes, __fastcall, `ret 8`.
++// Identity: the landed __final_insertion_sort 0x0081D340 of this pair binds it under this name.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template (STLport 4.6) on the pair of CTextureMorphs::Morphs (Ego_r.pdb).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CTextureMorphEntry> TElem;
++typedef CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> TLess;
++template void __fastcall std::__unguarded_insertion_sort_aux(TElem*, TElem*, TElem*, TLess);
+diff --git a/rebuild/src/compiled/00/81/std_unguardedlinearinsert_00819940.cpp b/rebuild/src/compiled/00/81/std_unguardedlinearinsert_00819940.cpp
+index a5c2477ca026fa2bcdfbad166f6d188cc6566056..c10f426d57090a2f07fbae9758d7d0fbde69007e 100644
+--- a/rebuild/src/compiled/00/81/std_unguardedlinearinsert_00819940.cpp
++++ b/rebuild/src/compiled/00/81/std_unguardedlinearinsert_00819940.cpp
+@@ -1,37 +1,33 @@
+-// std::__unguarded_linear_insert(SKeyedRecord* last, SKeyedRecord val, SKeyLess comp) -- STLport insertion-sort sink step over 24-byte (long key, 20-byte POD) pairs: shift larger keys up one slot, then drop val in the hole
+-// Leaf: ??$__unguarded_linear_insert@
+-// Retail: Fable.exe @ 0x00819940, 112 bytes, `ret 1Ch`: __fastcall (the algorithm TUs are /Gr), last in ecx; the
+-// 24-byte value and the empty 4-byte predicate on the stack (24 + 4 = 0x1C).
+-// Callers: the landed __linear_insert 0x0081BDA0 and __unguarded_insertion_sort_aux 0x0081A8B0 (this chunk).
+-// Label: catalogued `std_InsertionSort_6Elements` (descriptive). The element is the 24-byte STLport pair<long, 20-byte
+-// POD> of the landed 0x0081BDA0 / 0x0081B910 neighbours (signed key compare `cmp edx,[eax] ; jge`); its real
+-// second type is not recoverable from these bytes.
+-// Shape: STLport `__unguarded_linear_insert` -- `next = last; --next; while (comp(val, *next)) { *last = *next;
+-// last = next; --next; } *last = val;` -- the moves are the trivial implicit assignment (six dword pairs), the key
+-// of val stays in edx.
+-struct SRecordInfo {                              // 20 bytes, POD
+-    long m_words[5];
+-};
+-struct SKeyedRecord {                             // STLport std::pair<long, SRecordInfo>, 24 bytes
+-    long        first;                            // +0x00 key
+-    SRecordInfo second;                           // +0x04
+-    SKeyedRecord(const SKeyedRecord& o) : first(o.first), second(o.second) { }   // STLport's explicit pair copy constructor
+-};
+-struct SKeyLess {                                 // CKeyPairCompareLess<long, SRecordInfo>, empty
+-    bool operator()(const SKeyedRecord& a, const SKeyedRecord& b) const { return a.first < b.first; }
+-};
+-namespace std {
+-template <class RandomAccessIter, class Tp, class Compare>
+-void __fastcall __unguarded_linear_insert(RandomAccessIter last, Tp val, Compare comp)
+-{
+-    RandomAccessIter next = last;
+-    --next;
+-    while (comp(val, *next)) {
+-        *last = *next;
+-        last = next;
+-        --next;
+-    }
+-    *last = val;
+-}
+-template void __fastcall __unguarded_linear_insert(SKeyedRecord*, SKeyedRecord, SKeyLess);
+-}
+\ No newline at end of file
++// std::__unguarded_linear_insert<pair<EHeroMorphType, CTextureMorphEntry>*>(last, value, comp) -- shifts the pairs above value up and stores it
++// Leaf: ??$__unguarded_linear_insert@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00819940, 112 bytes, __fastcall, `ret 1Ch`.
++// Identity: called by __linear_insert 0x0081BDA0 and __unguarded_insertion_sort_aux 0x0081A8B0 only, both of the sort chain of this pair.
++// Form: explicit instantiation of the shared stlport/fable_containers.h template (STLport 4.6) on the pair of CTextureMorphs::Morphs (Ego_r.pdb).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CTextureMorphEntry> TElem;
++typedef CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry> TLess;
++template void __fastcall std::__unguarded_linear_insert(TElem*, TElem, TLess);
