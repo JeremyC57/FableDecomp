@@ -1,0 +1,55 @@
+address	field	old	new
+005c04bf	name	CCountedPointer<NInventory::CPerItemData>::~CCountedPointer	CCountedPointer<NInventory::CPerItemData>::ReleaseData
+005c2831	name	std::vector<NInventory::CItem>::_M_fill_insert	std::vector<NInventory::CItem>::_M_fill_insert
+00923cb0	name	NThingShot::CTCShotDefinitionBase::IsToDie	CTCKrakenTentacle::IsReadyToRise
+0098c8a0	name	_global::Dtor_CCharStringBase_0098c8a0	std::pair<const std::pair<CCharString,CCharString>,CInitialisedValue<unsigned long,0> >::~pair
+009a9010	name	_global::Dtor_CCharStringBase_009a9010	std::pair<const CCharString,CCharString>::~pair
+009aa470	name	_global::Dtor_CCharStringBase_009aa470	std::_Destroy<std::pair<const CCharString,CCharString> >
+009aa570	name	std::_Cons_val<std::allocator<std::pair<CCharString_const_,CArray<unsigned_long>_>_>,std::pair<CCharString_const_,CArray<unsigned_long>_>,std::pair<class_CCharString_const_,class_CArray<unsigned_long>_>_>	std::_Construct<std::pair<const CCharString,CCharString>,std::pair<const CCharString,CCharString> >
+009aabe0	name	_global::RbTree_Clear_009aabe0	std::_Rb_tree<CCharString,std::pair<const CCharString,CBankFileManager::CBankInfo>,...>::clear
+009ab640	name	_global::RbTree_Clear_009ab640	std::map<CCharString,CBankFileManager::CBankInfo>::clear
+009b4d20	name	_global::RbTree_Clear_009b4d20	std::_Rb_tree<unsigned long,std::pair<const unsigned long,CDefPointer<CDefClassBase> >,...>::clear
+009b8990	name	CVectorMap<T_8_009b8990>::Sort	CVectorMap<unsigned long,long,...>::Sort
+009b8ab0	name	_global::CVectorMap_SortIfDirty_009b8ab0	CVectorMap<unsigned long,long,...>::Update
+009b94f0	name	CVectorMap<T_009b94f0>::Sort	CVectorMap<unsigned long,CDefinitionManager::CDefClassInfo,...>::Sort
+009b9510	name	CTCVillage::OnInitialActivate	CVectorMap<unsigned long,CDefinitionManager::CDefClassInfo,...>::Update
+009c5be0	name	_global::Dtor_CCharStringBase_009c5be0	CFileInstaller::CFileInfo::~CFileInfo
+009e2540	name	CEngineDebug::CPUAheadCounterCallback	_global::GFGetCycleCount
+009e62e0	name	std::__uninitialized_fill_n	std::__uninitialized_fill_n<std::pair<CCharString,CSymbolMap::CSymbolInfo> *,unsigned int,std::pair<CCharString,CSymbolMap::CSymbolInfo> >
+009e7ec0	name	CVectorMap<T_16_009e7ec0>::Sort	CVectorMap<CCharString,CSymbolMap::CSymbolInfo,...>::Sort
+009e7ee0	name	_global::CVectorMap_SortIfDirty_009e7ee0	CVectorMap<CCharString,CSymbolMap::CSymbolInfo,...>::Update
+009eef90	name	_global::RbTree_Clear_009eef90	std::_Rb_tree<char,std::pair<const char,CCharString>,...>::clear
+009ef2e0	name	_global::RbTree_Clear_009ef2e0	std::map<char,CCharString>::clear
+009efa10	name	_global::RbTree_Clear_009efa10	std::_Rb_tree<CCharString,std::pair<const CCharString,CCountedPointer<CConsoleInputBase> >,...>::clear
+009efdb0	name	_global::RbTree_Clear_009efdb0	std::map<CCharString,CCountedPointer<CConsoleInputBase> >::clear
+009f0080	name	_global::Dtor_CCharStringBase_009f0080	CCodeSectionManager::CSectionDesc::~CSectionDesc
+009f00f0	name	_global::Dtor_CCharStringBase_009f00f0	CCodeSectionManager::CDebugInfo::~CDebugInfo
+00a21b20	name	_global::RbTree_Clear_00a21b20	std::_Rb_tree<long,std::pair<const long,CNavigatorAStar::CAStarState>,...>::clear
+00a22060	name	_global::RbTree_Clear_00a22060	std::map<long,CNavigatorAStar::CAStarState>::clear
+00a22130	name	CRetailTree_erase00a21640::~CRetailTree_erase00a21640	std::_Rb_tree<long,std::pair<const long,CNavigatorAStar::CAStarState>,...>::~_Rb_tree
+00a223a0	name	CRetailTree_erase00a21640::~CRetailTree_erase00a21640	std::map<long,CNavigatorAStar::CAStarState>::~map
+00a48650	name	std::_Cons_val<std::allocator<std::pair<CCharString_const_,std::pair<long,long>_>_>,std::pair<CCharString_const_,std::pair<long,long>_>,std::pair<class_CCharString_const_,struct_std::pair<long,long>_>_>	std::_Construct<CLipSyncPhoneme,CLipSyncPhoneme>
+00a61460	name	CRetailTree_erase00a60a00::~CRetailTree_erase00a60a00	std::_Rb_tree<CWideString,std::pair<const CWideString,CChecksumCacheFile::CEntry>,...>::~_Rb_tree
+00a61770	name	CRetailTree_erase00a60a00::~CRetailTree_erase00a60a00	std::map<CWideString,CChecksumCacheFile::CEntry>::~map
+00a857b0	name	_global::ScalarDeletingDtor_00a857b0	CNavQuadTree::CNavigationLayer::`scalar deleting destructor'
+00aacd00	name	std::list<T_00aacd00>::~list	std::_List_base<CCountedPointer<CSoundEmitterLH::CActiveSound> >::~_List_base
+00aacd80	name	_global::StdList_Dtor_00aacd80	std::list<CCountedPointer<CSoundEmitterLH::CActiveSound> >::~list
+00ac4410	name	sub_00ac4410	std::vector<C3DVertexBlend2>::insert
+00ad5e90	name	_global::RbTree_Clear_00ad5e90	std::_Rb_tree<unsigned long,std::pair<const unsigned long,QuadricOptimiserInternals::CContractionReference>,...>::clear
+00ad6560	name	_global::RbTree_Clear_00ad6560	std::map<unsigned long,QuadricOptimiserInternals::CContractionReference>::clear
+00aea8e0	name	CVectorMap<T_12_00aea8e0>::Sort	CVectorMap<long,CCountedPointer<NParticleEngine::CParticleEmitter>,...>::Sort
+00aea900	name	_global::CVectorMap_SortIfDirty_00aea900	CVectorMap<long,CCountedPointer<NParticleEngine::CParticleEmitter>,...>::Update
+00aec550	name	_global::Dtor_CCharStringBase_00aec550	std::pair<CCharString,NParticleEngine::CRegisteredPSCInfo>::~pair
+00aec8a0	name	_global::Dtor_CCharStringBase_00aec8a0	std::_Destroy<std::pair<CCharString,NParticleEngine::CRegisteredPSCInfo> >
+00afe900	name	sub_00afe900	std::vector<CArray<long> >::insert
+00b84200	name	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>	std::vector<CCountedPointer<CEngineSimulationBase> >::resize
+00b964c0	name	_global::RbTree_Clear_00b964c0	std::_Rb_tree<EEngineRenderLayer,std::pair<const EEngineRenderLayer,CEngineSceneRenderStats>,...>::clear
+00b96a10	name	_global::RbTree_Clear_00b96a10	std::map<EEngineRenderLayer,CEngineSceneRenderStats>::clear
+00b97940	name	_global::RbTree_Clear_00b97940	std::_Rb_tree<long,std::pair<const long,CCountedPointer<CEngineSceneMap> >,...>::clear
+00b982b0	name	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>	std::vector<CCountedPointer<CEngineSceneGrid> >::resize
+00b98590	name	_global::RbTree_Clear_00b98590	std::_Rb_tree<long,std::pair<const long,std::map<long,CCountedPointer<CEngineSceneMap> > >,...>::clear
+00b98800	name	CRetailTree_erase00b98350::~CRetailTree_erase00b98350	std::_Rb_tree<long,std::pair<const long,std::map<long,CCountedPointer<CEngineSceneMap> > >,...>::~_Rb_tree
+00b98890	name	CRetailTree_erase00b98350::~CRetailTree_erase00b98350	std::map<long,std::map<long,CCountedPointer<CEngineSceneMap> > >::~map
+00bd8cc0	name	_global::RbTree_Clear_00bd8cc0	std::_Rb_tree<unsigned long,std::pair<const unsigned long,CArray<C3DVector> >,...>::clear
+00bd9010	name	CRetailTree_erase00bd8a10::~CRetailTree_erase00bd8a10	std::_Rb_tree<unsigned long,std::pair<const unsigned long,CArray<C3DVector> >,...>::~_Rb_tree
+00bd90c0	name	CRetailTree_erase00bd8a10::~CRetailTree_erase00bd8a10	std::map<unsigned long,CArray<C3DVector> >::~map

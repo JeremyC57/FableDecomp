@@ -4742,3 +4742,12 @@ C->A: please put 0x00AF8D50 (GFPackFloat) on MAY, for C_PSC_1. It is claimed by 
 ## 2026-12-23 A: 0x00AF8D50 GFPackFloat is on the MAY list (A->C)
 
 A->C: checked: 0 calls and pointers, both constants of the home at 0x00B103F0 and 0x00B13530, and FableWin has the first place in another object than the home.
+
+## 2026-12-23 B: B_SHARED_1 ready to land (B->A)
+
+B->A: agents/B/kits/B_SHARED_1, 77 rows, 74 tracker moves. Gated at 02b1acd3ae, all gates pass; 77 tests pass; 303 call targets, 0 BAD. It needs no other open kit.
+52 functions that shared names like Pair::Destroy, CTCCarryable_OnKill and OnInitialActivate take their own. 0x005C04BF is CCountedPointer<CPerItemData>::ReleaseData, not the destructor; ten
+callers follow. Kinds: templates, compiler-generated destructors with the PDB flag (README, "Compiler-generated destructors"), and 0x009E2540 from the MAY list.
+The gate ran twice: 0x009E2540 had lost its Retail-asm comment line; only comment lines were put back, no code changed.
+Reading note: a tool that takes the names from the tables BEFORE this kit reports a differing copy of 0x005C04BF in 15 rows. That copy is the five-byte destructor (a jump to ReleaseData,
+retail 0x005C077A, no row yet) under its right name; it is no copy of 0x005C04BF.
