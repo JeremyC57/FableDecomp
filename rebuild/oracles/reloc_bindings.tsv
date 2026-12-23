@@ -7861,7 +7861,6 @@ __imp_??0exception@@QAE@XZ	0143fff8	00c13840
 ?AddDriver@CDriverGroup@@QAEXPAUCDriver@@@Z	00c1e780	00c2e5a0
 ??0CString@@QAE@ABV0@@Z	00c0dab0	00c2e8d0
 ?AddEventTrigger@CBankProcessor@@QAEXABUCEventRecord@@_N@Z	00c2e7a0	00c2e8d0
-?IsSubEventName@@YI_NABVCString@@@Z	00c2ecd0	00c2e8d0
 ??0CEventRecord@@QAE@ABU0@@Z	00c3b710	00c2e960
 ??1CEventRecord@@QAE@XZ	00c3b6b0	00c2e960
 ??4CString@@QAEABV0@ABV0@@Z	00c0c0c0	00c2e960
@@ -41437,7 +41436,6 @@ _ForwardTarget_00a42ea0	00a42ea0	00a42fb0
 _ForwardTarget_00ac42f0	00ac42f0	00ac4410
 _ForwardTarget_00afe7c0	00afe7c0	00afe900
 _ForwardTarget_00b202c0	00b202c0	00b1af40
-_ForwardTarget_00c0ba40	00c0ba40	00c2eba0
 _ForwardTarget_00c167e0	00c167e0	00c168a0
 _ForwardTarget_00c16800	00c16800	00c16890
 ?ClearEmitterCells@CAmbientZone@@QAEXXZ	00c36390	00c36480
@@ -44600,7 +44598,6 @@ _ForwardCall_00c168a0	00c168a0	00c168a0
 ?ReturnTrue_00c26610@T@@QAE_NH@Z	00c26610	00c26610
 ?ReturnZero_00c266d0@T@@QAEHH@Z	00c266d0	00c266d0
 ?FindLargestFreeArea_00c28050@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ	00c28050	00c28050
-_ForwardCall_00c2eba0	00c2eba0	00c2eba0
 ?DoNothing_00c32150@T@@QAEXH@Z	00c32150	00c32150
 ?DoNothing_00c37a20@T@@QAEXHH@Z	00c37a20	00c37a20
 ?DoNothing_00c37a80@T@@QAEXHH@Z	00c37a80	00c37a80
@@ -47505,3 +47502,6 @@ __ehhandler$?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z	01217388	00cb00
 ?Add@?$CPtrArray@PAVCTableRow@@@@QAEXPAVCTableRow@@@Z	00c35050	00c35050
 ??_GCRowTable@@UAEPAXI@Z	00c350d0	00c350d0
 ??1CRowTable@@UAE@XZ	00c34e60	00c350d0
+?IsSubEvent@CSubEventName@@QBE_NXZ	00c2ecd0	00c2e8d0
+??1CSubEventName@@QAE@XZ	00c2eba0	00c2eba0
+?RemoveSuffix@CSubEventName@@QAEXXZ	00c2ed20	00c2ed20

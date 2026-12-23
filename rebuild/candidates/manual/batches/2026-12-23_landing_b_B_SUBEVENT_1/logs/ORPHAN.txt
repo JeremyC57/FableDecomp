@@ -1,0 +1,12 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14239 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 2 landed candidate objects
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: _ForwardCall_00c2eba0 _ForwardTarget_00c0ba40
+orphan check: preprocessor cache 3 hits, 0 preprocessed, 3 hits repeated in full, 0 differ
+orphan check: symbol cache 2 hits (1 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsSubAnimationName@@YIHABVCString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsSubEventName@@YI_NABVCString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StripSubAnimationSuffix@@YIXAAVCString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _ForwardCall_00c2eba0: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00c0ba40: 0 landed objects define or reference it, 0 not cleared

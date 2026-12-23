@@ -1,0 +1,5 @@
+# leaf ?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	strong	73	-	y	y	?IsSubEventName@@YI_NABVCString@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L347
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L348
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z

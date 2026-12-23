@@ -1,0 +1,8 @@
+00c2e0a0	??BCString@@QBEPBDXZ	listed: unbooked, unreached
+00c2e8d0	??BCString@@QBEPBDXZ	listed: unbooked, unreached
+00c2e960	??BCString@@QBEPBDXZ	listed: unbooked, unreached
+00c2eba0	??BCString@@QBEPBDXZ	listed: unbooked, unreached
+00c2ed20	??BCString@@QBEPBDXZ	listed: unbooked, unreached
+01213c2c	??BCString@@QBEPBDXZ	listed: unbooked, unreached
+01213c3e	??BCString@@QBEPBDXZ	listed: unbooked, unreached
+01213c46	??BCString@@QBEPBDXZ	listed: unbooked, unreached

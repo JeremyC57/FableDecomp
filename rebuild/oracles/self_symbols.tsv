@@ -22885,13 +22885,13 @@ address	symbol	status	leaf_given
 00c2e480	?AddDrivers@CBankProcessor@@QAEXXZ	RELOCATION_MATCH	AddDrivers
 00c2e4d0	?AddNumberTriggers@CBankProcessor@@QAEXXZ	RELOCATION_MATCH	AddNumberTriggers
 00c2e5a0	?AddDriverToGroup@CBankProcessor@@QAEXKK@Z	RELOCATION_MATCH	AddDriverToGroup
-00c2e8d0	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	RELOCATION_MATCH	?AddEvent@CBankProcessor
-00c2e960	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	RELOCATION_MATCH	?AddSubEvent@CBankProcessor
+00c2e8d0	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	RELOCATION_MATCH	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z
+00c2e960	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	RELOCATION_MATCH	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z
 00c2ea30	?AddEvents@CBankProcessor@@QAEXXZ	RELOCATION_MATCH	AddEvents
 00c2ea70	?AddSubEvents@CBankProcessor@@QAEXXZ	RELOCATION_MATCH	AddSubEvents
 00c2ebc0	?At@CAutoDeleteArray_00c2ebc0@@QAEPAJK@Z	RELOCATION_MATCH	PKCAutoDeleteArray_RangeCheck_Abort
-00c2ecd0	?IsSubAnimationName@@YIHABVCString@@@Z	RELOCATION_MATCH	IsSubAnimationName
-00c2ed20	?StripSubAnimationSuffix@@YIXAAVCString@@@Z	RELOCATION_MATCH	StripSubAnimationSuffix
+00c2ecd0	?IsSubEvent@CSubEventName@@QBE_NXZ	RELOCATION_MATCH	?IsSubEvent@CSubEventName@@QBE_NXZ
+00c2ed20	?RemoveSuffix@CSubEventName@@QAEXXZ	RELOCATION_MATCH	?RemoveSuffix@CSubEventName@@QAEXXZ
 00c2ed70	??RCIsThingAlive@@QAE_NXZ	MATCH	??RCIsThingAlive@
 00c2ee80	?Transfer@CPKSerialisedShaderGroup_00c2ee80@@QAEHAAUPKSerialiseCParser@@@Z	RELOCATION_MATCH	Transfer
 00c2f440	??_GCVtable_012b4964@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
@@ -25904,7 +25904,7 @@ address	symbol	status	leaf_given
 012120c6	?Remove@PKCTRRedblackTree@@UAEXPAX0@Z	RELOCATION_MATCH	Unwind@012120c6
 012120d8	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	RELOCATION_MATCH	Unwind@012120d8
 012120e0	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	RELOCATION_MATCH	Unwind@012120e0
-01212100	?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z	RELOCATION_MATCH	Unwind@01212100
+01212100	?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	RELOCATION_MATCH	Unwind@01212100
 01212112	?QueryDamage@CHeroExperience_00c19760@@QAEJPAUIStats_00c19760@@KK@Z	RELOCATION_MATCH	Unwind@01212112
 01212124	?GetDamageValue@CDamageQuery_00c19850@@QAEJPAUCHero_00c19850@@@Z	RELOCATION_MATCH	Unwind@01212124
 01212136	?QueryClampedValue_00c198c0@@YGJPAUCEntry_00c198c0@@K@Z	RELOCATION_MATCH	Unwind@01212136
@@ -32256,7 +32256,7 @@ address	symbol	status	leaf_given
 00514f40	?_M_insert_overflow@?$vector@PBVCTCCreatureGenerator@@V?$allocator@PBVCTCCreatureGenerator@@@std@@@std@@IAEXPAPBVCTCCreatureGenerator@@ABQBV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PBVCTCCreatureGenerator@@V?$allocator@PBVCTCCreatureGenerator@@@std@@@std@@IAEXPAPBVCTCCreatureGenerator@@ABQBV3@ABU__true_type@2@I_N@Z
 006422b0	?_M_insert_overflow@?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@IAEXPAPAVCPrimitive@NGraphicAppearance@@ABQAV34@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@IAEXPAPAVCPrimitive@NGraphicAppearance@@ABQAV34@ABU__true_type@2@I_N@Z
 00765130	?_M_insert_overflow@?$vector@PAVC3DVector@@V?$allocator@PAVC3DVector@@@std@@@std@@IAEXPAPAVC3DVector@@ABQAV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PAVC3DVector@@V?$allocator@PAVC3DVector@@@std@@@std@@IAEXPAPAVC3DVector@@ABQAV3@ABU__true_type@2@I_N@Z
-00c2eba0	_ForwardCall_00c2eba0	RELOCATION_MATCH	_ForwardCall_00c2eba0
+00c2eba0	??1CSubEventName@@QAE@XZ	RELOCATION_MATCH	??1CSubEventName@@QAE@XZ
 00c49640	?GetFrame@CCodaFrameStreamer@@UAEPAVCCodaFrame@@XZ	RELOCATION_MATCH	?GetFrame@CCodaFrameStreamer@@UAEPAVCCodaFrame@@XZ
 0042a1e3	?clear_0042a1e3@List@@QAEXXZ	RELOCATION_MATCH	?clear_0042a1e3@List@@QAEXXZ
 004da3e7	?clear_004da3e7@List@@QAEXXZ	RELOCATION_MATCH	?clear_004da3e7@List@@QAEXXZ
@@ -33468,3 +33468,4 @@ address	symbol	status	leaf_given
 00c42ad0	??1CTableRow@@QAE@XZ	RELOCATION_MATCH	??1CTableRow@@QAE@XZ
 00c42b50	?Add@CTableRow@@QAEXPAUCTableEntry@@@Z	RELOCATION_MATCH	?Add@CTableRow@@QAEXPAUCTableEntry@@@Z
 00c42b80	?RemoveAt@CTableRow@@QAEXK@Z	RELOCATION_MATCH	?RemoveAt@CTableRow@@QAEXK@Z
+00c2e0a0	??0CSubEventName@@QAE@ABVCString@@@Z	RELOCATION_MATCH	??0CSubEventName@@QAE@ABVCString@@@Z

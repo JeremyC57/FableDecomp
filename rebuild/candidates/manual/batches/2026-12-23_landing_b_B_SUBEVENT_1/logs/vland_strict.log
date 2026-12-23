@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00c2e0a0   RELOCATION_MATCH PASS   CSubEventName
+01212100   RELOCATION_MATCH PASS   Unwind@01212100
+01213c46   RELOCATION_MATCH PASS   Unwind@01213c46
+
+WINS: 3
+  00c2e0a0 RELOCATION_MATCH CSubEventName::??0CSubEventName@@QAE@ABVCString@@@Z
+  01212100 RELOCATION_MATCH _global::Unwind@01212100
+  01213c46 RELOCATION_MATCH _global::Unwind@01213c46
+addr       parity           behav  name
+00c19680   MATCH            PASS   GetScope
+01213c2c   RELOCATION_MATCH PASS   Unwind@01213c2c
+
+WINS: 2
+  00c19680 MATCH CObjectMap::?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z
+  01213c2c RELOCATION_MATCH _global::Unwind@01213c2c
+addr       parity           behav  name
+00c2eba0   RELOCATION_MATCH PASS   ~CSubEventName
+01213c3e   RELOCATION_MATCH PASS   Unwind@01213c3e
+
+WINS: 2
+  00c2eba0 RELOCATION_MATCH CSubEventName::??1CSubEventName@@QAE@XZ
+  01213c3e RELOCATION_MATCH _global::Unwind@01213c3e

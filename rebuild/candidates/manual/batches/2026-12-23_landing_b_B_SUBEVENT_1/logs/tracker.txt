@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00c0ba40	split_unknown	->	agree_unverified	1	??1CString@@QAE@XZ
+MOVE	00c2e0a0	-	->	agree_descriptive	1	??0CSubEventName@@QAE@ABVCString@@@Z
+MOVE	00c2eba0	generated_linkonly	->	agree_descriptive	1	??1CSubEventName@@QAE@XZ
+MOVE	00c2ecd0	split_unknown	->	agree_descriptive	1	?IsSubEvent@CSubEventName@@QBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

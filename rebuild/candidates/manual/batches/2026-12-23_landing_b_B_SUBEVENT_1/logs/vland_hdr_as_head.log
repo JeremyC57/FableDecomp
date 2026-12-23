@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00c196a0   RELOCATION_MATCH PASS   Find
+00c2ecd0   RELOCATION_MATCH PASS   IsSubEvent
+00c2e0a0   RELOCATION_MATCH PASS   CSubEventName
+01213c2c   RELOCATION_MATCH PASS   Unwind@01213c2c
+
+WINS: 4
+  00c196a0 RELOCATION_MATCH CObjectMap::?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
+  00c2ecd0 RELOCATION_MATCH CSubEventName::?IsSubEvent@CSubEventName@@QBE_NXZ
+  00c2e0a0 RELOCATION_MATCH CSubEventName::??0CSubEventName@@QAE@ABVCString@@@Z
+  01213c2c RELOCATION_MATCH _global::Unwind@01213c2c
+addr       parity           behav  name
+00c2e8d0   RELOCATION_MATCH PASS   AddEvent
+00c2ed20   RELOCATION_MATCH PASS   RemoveSuffix
+00c2eba0   RELOCATION_MATCH PASS   ~CSubEventName
+01213c3e   RELOCATION_MATCH PASS   Unwind@01213c3e
+
+WINS: 4
+  00c2e8d0 RELOCATION_MATCH CBankProcessor::?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z
+  00c2ed20 RELOCATION_MATCH CSubEventName::?RemoveSuffix@CSubEventName@@QAEXXZ
+  00c2eba0 RELOCATION_MATCH CSubEventName::??1CSubEventName@@QAE@XZ
+  01213c3e RELOCATION_MATCH _global::Unwind@01213c3e
+addr       parity           behav  name
+00c2e960   WARN RELOC_NAME: ??0CEventRecord@@QAE@ABU0@@Z -> 00c3b710 labelled 'CShaderResourceArray::CShaderResourceArray::Assign'
+00c2e960   WARN RELOC_NAME: ??1CEventRecord@@QAE@XZ -> 00c3b6b0 labelled 'CUnprovenTransferRecord_00C3B7A0::~CUnprovenTransferRecord_00C3B7A0'
+00c2e960   RELOCATION_MATCH PASS   AddSubEvent
+00c19680   MATCH            PASS   GetScope
+01212100   RELOCATION_MATCH PASS   Unwind@01212100
+01213c46   RELOCATION_MATCH PASS   Unwind@01213c46
+
+WINS: 4
+  00c2e960 RELOCATION_MATCH CBankProcessor::?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z
+  00c19680 MATCH CObjectMap::?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z
+  01212100 RELOCATION_MATCH _global::Unwind@01212100
+  01213c46 RELOCATION_MATCH _global::Unwind@01213c46

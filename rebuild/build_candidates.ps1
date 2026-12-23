@@ -122174,9 +122174,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2eba0'
-        Module = '_global'
+        Module = 'CSubEventName'
         Source = '00/c2/CCharStringData_Release_00c2eba0.cpp'
         TestSource = '00/c2/CCharStringData_Release_00c2eba0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2eba0'
     }
     [pscustomobject]@{
@@ -306955,16 +306956,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ecd0'
-        Module = '_global'
+        Module = 'CSubEventName'
         Source = '00/c2/global_IsSubAnimationName_00c2ecd0.cpp'
         TestSource = '00/c2/global_IsSubAnimationName_00c2ecd0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c2ecd0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2ed20'
-        Module = '_global'
+        Module = 'CSubEventName'
         Source = '00/c2/global_StripSubAnimationSuffix_00c2ed20.cpp'
         TestSource = '00/c2/global_StripSubAnimationSuffix_00c2ed20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c2ed20_TEST PASS'
     }
     [pscustomobject]@{
@@ -417341,6 +417344,14 @@ $catalog = @(
         TestSource = '00/c6/CFloatReverbConstants_CFloatReverbConstants_00c69840_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c69840_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c2e0a0'
+        Module = 'CSubEventName'
+        Source = '00/c2/CSubEventName_CSubEventName_00c2e0a0.cpp'
+        TestSource = '00/c2/CSubEventName_CSubEventName_00c2e0a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /O2 /Oy /W3 /EHsc'
+        PassPattern = '00c2e0a0_TEST PASS'
     }
 )
 

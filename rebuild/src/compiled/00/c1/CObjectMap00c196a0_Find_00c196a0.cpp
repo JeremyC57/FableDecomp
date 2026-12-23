@@ -16,21 +16,12 @@
 // Key: LHA::CET (engine/LHA_CET.h, both PDBs). The offsets read here are NumType +4, NumId +8, TextId +0xc and Bank +0x10; FindEvent 0x00C11AC0 passes its CET on.
 // TU: Option S. This file also holds GetScope 0x00C19680, whose row includes it. Likely one source file, not proven: the two are adjacent, and with GetScope only declared this
 //   function is 190 v 186 bytes.
-class CString { public:                  // MFC-style string: one word
-    char* m_pchData;
-    CString(const char* text);    // 0x00C0BFE0
-    ~CString();                   // 0x00C0BA40
-};
-
-struct CItem;                             // the keyed item
-class CNamedEntry;
-struct CItemDispatcher {                  // the landed spelling of the set's id finder
-    CItem* FindItem(long id);                              // 0x00C10140
-};
-class CNamedSet { public:                 // the named set in a scope record
-    CItem* Find(const CString& name, long* index);         // 0x00C101D0
-    CNamedEntry* FindByHash(unsigned long hash);           // 0x00C10120
-};
+#define FABLE_RETAIL_BANK_SAMPLE_TRIGGERS_PASS23
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CNAMEDSET_FINDBYHASH
+#define FABLE_RETAIL_CITEMDISPATCHER_FINDITEM
+#include "libpk/CItem.h"
+#include "libpk/CBankProcessor.h"
 struct SScopeRecord {                     // the part of the bank read here
     unsigned char _pad[0xc];
     unsigned char m_set[4];                // +0x0c

@@ -67,6 +67,15 @@ public:
     CString& __fastcall operator<<(long value);              // 0x00C0DF00 ??6CString@@QAIAAV0@J@Z
     CString& __fastcall operator<<(double value);            // 0x00C0DED0 ??6CString@@QAIAAV0@N@Z
 #endif
+#ifdef FABLE_RETAIL_CSTRING_ASSIGN_SETAT
+    // Opt-in (row 0x00C2E8D0 and its unit; use with FABLE_RETAIL_CSTRING_BUILDERS): MFC strcore.cpp's copy assignment and SetAt, and the checked
+    // length. Declarations only: no layout change. FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23 and FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23 declare the length too.
+    const CString& operator=(const CString& other);          // 0x00C0C0C0
+    void SetAt(int nIndex, char ch);                         // 0x00C0C970
+#if !defined(FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23) && !defined(FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23)
+    static int __stdcall SafeStrlen(const char* text);       // 0x00C0BCC0
+#endif
+#endif
 #ifdef FABLE_RETAIL_CSTRING_ALLOCCOPY
     // Chunk 767 (row 0x00C0BF90): MFC strcore.cpp AllocCopy / AllocBuffer / Init, the spellings Mid 0x00C0DF50, Right 0x00C0E0F0 and
     // Left 0x00C0E1F0 bind (?AllocCopy@CString@@QBEXAAV1@HHH@Z, ?AllocBuffer@CString@@QAEXH@Z 0x00C0BDA0). Init() is inline in retail:

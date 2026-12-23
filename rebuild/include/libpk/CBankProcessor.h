@@ -50,6 +50,9 @@ struct SDriverRecord {unsigned long m_number,m_sample;};
 #endif
 #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
 struct CEventRecord {CString m_name;unsigned long* m_pValues;unsigned long m_valueCount; // 0x0C bytes: copy ctor 0x00C3B710
+#ifdef FABLE_RETAIL_CBANKPROCESSOR_ADDEVENT
+ CEventRecord(const CEventRecord& other);                            // 0x00C3B710
+#endif
  CEventRecord();~CEventRecord();bool Serialise(PKSerialiseCParser& parser);};  // 0x00C3B690, 0x00C3B6B0, 0x00C3B7A0
 #else
 struct CEventRecord;
@@ -111,6 +114,9 @@ class CDriverIndexList:public PKCTRList<SDriverIndexNode>{public:
 };
 #endif
 class CItem;
+#ifdef FABLE_RETAIL_CNAMEDSET_FINDBYHASH
+class CNamedEntry;
+#endif
 class CNamedIndex:public PKCTRList<CItem>{public:
  CNamedIndex();
  virtual int IsEqual(const void*,const void*)const;
@@ -122,7 +128,12 @@ class CNamedIndex:public PKCTRList<CItem>{public:
  unsigned char Unrecovered08[8];
 };
 // NativeC101D0 named-key index+10; unconsumed receiver fields stay opaque.
+#ifdef FABLE_RETAIL_CNAMEDSET_FINDBYHASH
+class CNamedSet{public:unsigned char Unrecovered00[0x10];CNamedIndex Index;CItem*Find(const CString&,long*);
+ CNamedEntry*FindByHash(unsigned long hash);};                        // 0x00C10120
+#else
 class CNamedSet{public:unsigned char Unrecovered00[0x10];CNamedIndex Index;CItem*Find(const CString&,long*);};
+#endif
 // NativeC1EEE0 two pointer words; actual217B ctor and76B insertion dispatcher.
 struct CEventTriggerRef{
  CEventTriggerRef(CNamedSet*,CString,bool);
@@ -198,6 +209,10 @@ struct CBankProcessor{
 #endif
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
  bool m_option74,m_option75,m_option76,m_option77,m_option78;
+#elif defined(FABLE_RETAIL_CBANKPROCESSOR_ADDEVENT)
+ // Opt-in (row 0x00C2E8D0 and its unit): the option +0x76, LHA::CLoadBankOptions::AllowSubEventDecoding (+0x0A; Ego_r.pdb, FableWin.pdb), which 0x00C08EA5
+ // copies to the bank settings (+0x0E) and 0x00C16D2E from there to this place. Same size and offsets.
+ unsigned char UnrecoveredOptions74[2];bool m_bAllowSubEventDecoding;unsigned char UnrecoveredOptions77[2];
 #else
  unsigned char UnrecoveredOptions74[5];
 #endif
@@ -214,6 +229,12 @@ struct CBankProcessor{
  // AddSubEvent 0x00C2E960 bind (?AddEventTrigger@CBankProcessor@@QAEXABUCEventRecord@@_N@Z; descriptive, libpk has no PDB). Out of line.
  // The includer defines CEventRecord. Declaration only.
  void AddEventTrigger(const CEventRecord& record, bool subEvent);    // 0x00C2E7A0
+#endif
+#ifdef FABLE_RETAIL_CBANKPROCESSOR_ADDEVENT
+ // Opt-in (row 0x00C2E8D0 and its unit; use with FABLE_RETAIL_CBANKPROCESSOR_ADDEVENTTRIGGER and FABLE_RETAIL_CBANKRECORDS_SERIALISE): one event record as a plain
+ // event and as a sub-event, the landed names. Declarations only.
+ void AddEvent(const CEventRecord& record);                          // 0x00C2E8D0
+ void AddSubEvent(const CEventRecord& record);                       // 0x00C2E960
 #endif
 #ifdef FABLE_RETAIL_CBANKPROCESSOR_STEPS
  // NF63 (round 7, row 0x00C2EB00 Load): the processor's steps in Load's call order, catalog names (descriptive; libpk has no PDB; the

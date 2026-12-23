@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/c2/CBankProcessor_AddEvent_00c2e8d0_test.cpp: new local class SRecord (no shared header)
+NOTE	rebuild/tests/00/c2/CBankProcessor_AddSubEvent_00c2e960_test.cpp: new local class SRecord (no shared header)

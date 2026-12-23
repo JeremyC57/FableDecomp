@@ -1,0 +1,5 @@
+# leaf ?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z  source_a=yes  
+EQ_AMBIG	EQ	00c196a0	b,c	strong	186	186	n	n	?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
+EQ_AMBIG	NEQ	01212100	c	strong	186	8	n	n	?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L407
+EQ	EQ	01212108	a2	static	10	-	n	n	__ehhandler$?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z

@@ -1,0 +1,9 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 338 landed candidate objects
+orphan check: preprocessor cache 398 hits, 48 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 338 hits (108 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CSubEventName@@QAE@ABVCString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CSubEventName@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z: 12 landed objects define or reference it, 12 not cleared
+  ?IsSubEvent@CSubEventName@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveSuffix@CSubEventName@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

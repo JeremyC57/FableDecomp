@@ -1,0 +1,9 @@
+LEAFEQ_SITE 01213c3e section 1 +0x4: ??1CString@@QAE@XZ -> ??1CSubEventName@@QAE@XZ, retail 0x00c2eba0; elsewhere ??1CString@@QAE@XZ, at HEAD 0x00c0ba40
+LEAFEQ_SITE lines used: 1 of 1
+LEAFEQ_EH funclet: label $L347 in HEAD, $L1627 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CString@@QAE@XZ -> ??1CString@@QAE@XZ
+LEAFEQ_EH map line used: ?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z -> ?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z
+LEAFEQ_EH map line used: ?IsSubEventName@@YI_NABVCString@@@Z -> ?IsSubEvent@CSubEventName@@QBE_NXZ
+LEAFEQ_EH map line used: __ehhandler$?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z -> __ehhandler$?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 7 in new
+LEAFEQ PASS (--eh: leaf 207 bytes, 2 tied and 0 named sections, 70 bytes, 21 relocations, 4 map lines used)

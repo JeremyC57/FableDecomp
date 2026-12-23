@@ -1,0 +1,4 @@
+# leaf ?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z  source_a=yes  
+NEQ	NEQ	00c2ecd0	a	strong	73	77	y	y	?IsSubEventName@@YI_NABVCString@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L339
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z

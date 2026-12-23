@@ -1,0 +1,3 @@
+stand-in 00c196a0 -> 00c101d0 ?Find@CNamedSet@@QAEPAUCItem@@ABVCString@@PAJ@Z | home self ?Find@CNamedSet@@QAEPAUCNamedEntry@@ABUCString@@PAJ@Z
+stand-in 00c2e960 -> 00c3b6b0 ??1CEventRecord@@QAE@XZ | home self ??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ
+CALLTARGETS B_SUBEVENT_1: 43 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 4 funclet rows left out

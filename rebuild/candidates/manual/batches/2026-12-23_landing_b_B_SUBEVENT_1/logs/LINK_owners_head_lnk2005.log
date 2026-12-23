@@ -1,0 +1,11 @@
+00c196a0.obj : error LNK2005: "public: class CNamedSet * __thiscall CObjectMap::GetScope(class LHA::CBank *)" (?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z) already defined in 00c19680.obj
+00c196a0.obj : error LNK2005: "public: class CNamedEntry * __thiscall CObjectMap::Find(class LHA::CET const &)" (?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z) already defined in 00c19680.obj
+00c2e960.obj : error LNK2005: "bool __fastcall IsSubEventName(class CString const &)" (?IsSubEventName@@YI_NABVCString@@@Z) already defined in 00c2e8d0.obj
+01212100.obj : error LNK2005: "public: class CNamedSet * __thiscall CObjectMap::GetScope(class LHA::CBank *)" (?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z) already defined in 00c19680.obj
+01212100.obj : error LNK2005: "public: class CNamedEntry * __thiscall CObjectMap::Find(class LHA::CET const &)" (?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z) already defined in 00c19680.obj
+01213c2c.obj : error LNK2005: "bool __fastcall IsSubEventName(class CString const &)" (?IsSubEventName@@YI_NABVCString@@@Z) already defined in 00c2e8d0.obj
+01213c2c.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddEvent(struct CEventRecord const &)" (?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e8d0.obj
+01213c3e.obj : error LNK2005: "bool __fastcall IsSubEventName(class CString const &)" (?IsSubEventName@@YI_NABVCString@@@Z) already defined in 00c2e8d0.obj
+01213c3e.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddSubEvent(struct CEventRecord const &)" (?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e960.obj
+01213c46.obj : error LNK2005: "bool __fastcall IsSubEventName(class CString const &)" (?IsSubEventName@@YI_NABVCString@@@Z) already defined in 00c2e8d0.obj
+01213c46.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddSubEvent(struct CEventRecord const &)" (?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e960.obj

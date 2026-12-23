@@ -1,0 +1,5 @@
+??0CSubEventName@@QAE@ABVCString@@@Z
+??1CSubEventName@@QAE@XZ
+?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
+?IsSubEvent@CSubEventName@@QBE_NXZ
+?RemoveSuffix@CSubEventName@@QAEXXZ

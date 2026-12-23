@@ -1,0 +1,5 @@
+address	name	evidence
+00c2ecd0	CSubEventName::IsSubEvent	true when the event name ends in "_SUB" and one more character; Lionhead writes SubEvent: LHA::CLoadBankOptions::AllowSubEventDecoding and LHA::CEventTriggers::GetSubEventCount (Ego_r.pdb, FableWin.pdb)
+00c2ed20	CSubEventName::RemoveSuffix	cuts these five characters off; Lionhead writes SubEvent: LHA::CLoadBankOptions::AllowSubEventDecoding and LHA::CEventTriggers::GetSubEventCount (Ego_r.pdb, FableWin.pdb)
+00c2eba0	CSubEventName::~CSubEventName	an empty inline destructor over CString::~CString 0x00C0BA40, reached by the unwinding code 0x01213C2C and 0x01213C3E; Lionhead writes SubEvent: LHA::CLoadBankOptions::AllowSubEventDecoding and LHA::CEventTriggers::GetSubEventCount (Ego_r.pdb, FableWin.pdb)
+00c2e0a0	CSubEventName::CSubEventName	copies the string with 0x00C0DAB0; likely this class, not proven: no caller, the first function of the bank processor's run; Lionhead writes SubEvent: LHA::CLoadBankOptions::AllowSubEventDecoding and LHA::CEventTriggers::GetSubEventCount (Ego_r.pdb, FableWin.pdb)

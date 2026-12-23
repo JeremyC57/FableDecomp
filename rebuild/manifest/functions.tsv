@@ -45531,10 +45531,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c2ea70	AddSubEvents	CBankProcessor	unknown	undefined	0		0	yes	accepted									
 00c2eab0	ProcessAllDrivers	CBankProcessor	unknown	undefined	0		0	yes	accepted									
 00c2eb00	Load	CBankProcessor	unknown	undefined	0		0	yes	accepted									
-00c2eba0	TailJmp_Release_00c2eba0	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CCharStringData_Release_00c2eba0.cpp
+00c2eba0	~CSubEventName	CSubEventName	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CCharStringData_Release_00c2eba0.cpp
 00c2ebc0	PKCAutoDeleteArray_RangeCheck_Abort	_global	unknown	undefined	0		0	yes	accepted									
-00c2ecd0	IsSubAnimationName	_global	unknown	undefined	0		0	yes	accepted									
-00c2ed20	StripSubAnimationSuffix	_global	unknown	undefined	0		0	yes	accepted									
+00c2ecd0	IsSubEvent	CSubEventName	unknown	undefined	0		0	yes	accepted									
+00c2ed20	RemoveSuffix	CSubEventName	unknown	undefined	0		0	yes	accepted									
 00c2ed50	Prepare	CBankData	__thiscall	bool	1	CIsThingAlive *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CIsThingAlive_operator_00c2ed50.cpp
 00c2ed70	operator()	NScript::CIsThingAlive	__thiscall	bool	1	CIsThingAlive *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CIsThingAlive_operator_00c2ed70.cpp
 00c2ed90	Visit	CUnprovenTransferVisitor_00C2ED90	unknown	undefined	0		0	yes	accepted									
@@ -58992,3 +58992,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00564b80	boost::scoped_ptr<LHNetworkLib::LHHttp2>::get	boost::scoped_ptr<LHNetworkLib::LHHttp2>	unknown	undefined	0		0			discovered	function_partition							
 0042a990	CCharString::operator<	CCharString	unknown	undefined	0		0			discovered	function_partition							
 00c69840	CFloatReverbConstants::CFloatReverbConstants	CFloatReverbConstants	unknown	undefined	0		0			discovered	function_partition							
+00c2e0a0	CSubEventName::CSubEventName	CSubEventName	unknown	undefined	0		0			discovered	function_partition							
