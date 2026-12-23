@@ -1,0 +1,14 @@
+??$GetInterface@VCTCHeroRangedAttacks@@@CThing@@QAE_NPAPAVCTCHeroRangedAttacks@@J@Z
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureAbilityDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCCreatureAbilityDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCCreatureAbilityDef@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??D?$CDefPointer@$$CBVCCreatureAbilityDef@@@@QBEABVCCreatureAbilityDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCCreatureAbilityDef@@@@QBEPBVCCreatureAbilityDef@@XZ
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCCreatureAbilityDef@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

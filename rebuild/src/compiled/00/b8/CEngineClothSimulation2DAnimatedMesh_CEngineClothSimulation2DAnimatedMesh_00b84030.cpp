@@ -9,19 +9,15 @@
 // allocator temporary by const reference in the high byte of the `push ecx` frame slot) and `free`
 // 0x00BFEA14 of the block; finally CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300 (manifest label "CBase") (a call: the frame slot is popped after).
 // Ego_r.pdb: ParticleSims +0x0C (CArray<CCountedPointer<CParticleSimulation>>), CurrentTransform +0x1C.
-// Leaf: ??1CEngineClothSimulation2DAnimatedMesh
+// Leaf: ??1CEngineClothSimulation2DAnimatedMesh@@UAE@XZ
 
 extern "C" void __cdecl free(void* block);         // 0x00BFEA14
 
-struct SScalarTag {
-    SScalarTag() { }
-};
-
-struct CParticleSimulationPointer {                // CCountedPointer<CParticleSimulation>
-    void* m_pObject;
-    void* m_pCount;
-};
-void __fastcall _Destroy_range(CParticleSimulationPointer* first, CParticleSimulationPointer* last, const SScalarTag& tag);   // 0x00B833F0
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL   // std::__destroy_aux 0x00B833F0 is a call
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+class CParticleSimulation;
+typedef CCountedPointer<CParticleSimulation> CParticleSimulationPointer;
 
 struct SParticleSimArray {
     CParticleSimulationPointer* _M_start;
@@ -29,7 +25,7 @@ struct SParticleSimArray {
     CParticleSimulationPointer* _M_end_of_storage;
     ~SParticleSimArray()
     {
-        _Destroy_range(_M_start, _M_finish, SScalarTag());
+        std::__destroy_aux(_M_start, _M_finish, std::__false_type());
         if (_M_start)
             free(_M_start);
     }

@@ -1,5 +1,5 @@
 // CTCCreatureOpinionOfHero::SetOpinionDeedMask(long defIndex) -- reset the 0x5C-entry deed mask to all enabled; for a def index naming an OPINION_DEED_MASK def, fill the mask with the def's default and then apply each per-deed override from its DeedEnabled map
-// Leaf: ?SetOpinionDeedMask@
+// Leaf: ?SetOpinionDeedMask@CTCCreatureOpinionOfHero@@QAEXJ@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006821E0, 256 bytes (241 without padding), thiscall `ret 4`. Ego_r.pdb
 //   `?SetOpinionDeedMask@CTCCreatureOpinionOfHero@@QAEXJ@Z`; callers 0x006822FE (the CCharString overload), 0x006845F2,
 //   0x0079976E, 0x00799BB7, 0x0089C2D4 (CGameScriptInterface::EntitySetOpinionDeedMask), 0x00958BF3.
@@ -7,7 +7,7 @@
 //   catalog "std::vector_insert_value"; resize is 0x00467686), CTCBase::GetWorld
 //   0x00686A70 (catalog "CViewBase::GetDisplayEngine"), CDefinitionManager::GetDefClassTypeNameFromGlobalIndex 0x009ACCE0
 //   (CDefString by hidden pointer), CDefString::operator==(const char*) 0x005B3440 ("OPINION_DEED_MASK" 0x01235D20),
-//   CDefinitionManager::GetDef<COpinionDeedMaskDef> 0x00685E00 (COMDAT-folded, catalog "GetDef<CThingPhysicalSwitchDef>"),
+//   CDefinitionManager::GetDef<COpinionDeedMaskDef> 0x00685E00,
 //   std::fill<bool*, bool> 0x00685430 (`__fastcall`, catalog "fill<char*,char>"), malloc 0x00BFEA0E / free 0x00BFEA14 (the
 //   scratch vector), the map iterator's operator++ 0x006856C0 (catalog "std::tree_node::GetNext").
 // Label: catalog "CViewBase_SetOpinionDeedMask" -- this is CTCCreatureOpinionOfHero::SetOpinionDeedMask(long) (PDB name).
@@ -15,43 +15,29 @@
 //   (Ego_r +0x24/+0x38/+0x4c with 20-byte vectors); COpinionDeedMaskDef DeedEnabledDefault +0x39, DeedEnabled map +0x3c (Ego_r
 //   +0x3d/+0x40); CWorld DefinitionManager +0x10; the def keeps its count at +4 (`dec [ebp+4] ; jne ; call [vt+4]`).
 // Shape: the def pointer lives in the dead defIndex slot (zeroed with the first call's pushes) and its slot is reused by the map
-//   iterator; GetDef and the iterator's operator++ are template members compiled in this TU -- same-TU noinline stand-ins keep
-//   both uncaptured, so the deed key stays in ecx across the byte stores. The deed key is a named local; the map end is a local
+//   iterator; GetDef (engine/CDefinitionManager.h, GETDEF_GLOBAL_BODY) and the iterator's operator++ are template members compiled in
+//   this TU: their bodies are visible, so the deed key stays in ecx across the byte stores. The deed key is a named local; the map end is a local
 //   read once (edi); the scratch "applied" vector is constructed with an inline zero fill (`rep stosd`, 0x17 dwords) after the
 //   std::fill and freed on the way out. The assign's `true` temporary is the high byte of the 4-byte frame word.
-#include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFSTRING_EQUALS
+#define FABLE_RETAIL_CDEFINITIONMANAGER_CLASSTYPENAME
+#include "fable_string.h"
+#include "engine/EOpinionDeedType.h"
+#include "engine/CDefString.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CGameDefinitionManager.h"
 extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
 extern "C" void __cdecl free(void* p);               // 0x00BFEA14
 extern "C" void* __cdecl memset(void* d, int c, unsigned int n);
 #pragma intrinsic(memset)
-
-class CDefString {
-public:
-    long Index;
-    CDefString(long index = -1) : Index(index) { }
-    bool operator==(const char* name) const;           // 0x005B3440
-};
-class CDefVirtual {
-public:
-    virtual void v00();
-    virtual void Destroy() const;                      // slot 1
-};
-class CDefPointeeBase : public CDefVirtual {
-public:
-    mutable long RefCount;                             // +0x04
-};
-template <class T> class CDefPointer {
-public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer()
-    {
-        T* object = Object;
-        if (object && --object->RefCount == 0)
-            object->Destroy();
-    }
-    T* operator->() const { return Object; }
-};
 
 namespace std {
 struct __false_type { __false_type() { } };
@@ -160,31 +146,15 @@ public:
 };
 }
 
-enum EOpinionDeedType { OPINION_DEED_TYPE_COUNT = 0x5c };
 
-class COpinionDeedMaskDef : public CDefPointeeBase {
+class COpinionDeedMaskDef : public CDefClassBase {
 public:
-    unsigned char _pad08[0x39 - 0x08];
+    unsigned char _pad25[0x39 - 0x25];
     bool DeedEnabledDefault;                           // +0x39
     unsigned char _pad3a[0x3c - 0x3a];
     std::map<EOpinionDeedType, bool> DeedEnabled;      // +0x3c
 };
 
-class CDefinitionManager {
-public:
-    CDefString GetDefClassTypeNameFromGlobalIndex(long index) const;   // 0x009ACCE0
-    template <class T> bool GetDef(long index, CDefPointer<T>* out) const;   // 0x00685E00 (COMDAT-folded)
-};
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(long index, CDefPointer<T>* out) const
-{
-    if (index < 0)
-        return false;
-    out->Object = (T*)(this + index);
-    return true;
-}
-#pragma auto_inline(on)
-class CGameDefinitionManager : public CDefinitionManager { };
 class CWorld {
 public:
     unsigned char _pad00[0x10];
@@ -209,17 +179,17 @@ public:
 
 void CTCCreatureOpinionOfHero::SetOpinionDeedMask(long defIndex)
 {
-    DeedMask.assign(OPINION_DEED_TYPE_COUNT, true);
+    DeedMask.assign(OPINION_DEED_TYPE_LAST, true);
     if (defIndex) {
         CGameDefinitionManager* defManager = GetWorld().DefinitionManager;
         CDefPointer<const COpinionDeedMaskDef> def;
         if (defManager->GetDefClassTypeNameFromGlobalIndex(defIndex) == "OPINION_DEED_MASK" && defManager->GetDef(defIndex, &def)) {
             std::fill(DeedMask.begin(), DeedMask.end(), def->DeedEnabledDefault);
-            std::vector<bool> applied(OPINION_DEED_TYPE_COUNT, false);
+            std::vector<bool> applied(OPINION_DEED_TYPE_LAST, false);
             std::map<EOpinionDeedType, bool>::const_iterator end = def->DeedEnabled.end();
             for (std::map<EOpinionDeedType, bool>::const_iterator it = def->DeedEnabled.begin(); it != end; ++it) {
                 EOpinionDeedType deed = it->first;
-                if (deed < OPINION_DEED_TYPE_COUNT) {
+                if (deed < OPINION_DEED_TYPE_LAST) {
                     applied[deed] = true;
                     DeedMask[deed] = it->second;
                 }

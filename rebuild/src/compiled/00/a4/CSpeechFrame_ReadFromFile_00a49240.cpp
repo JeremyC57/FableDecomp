@@ -1,3 +1,4 @@
+// Leaf: ?ReadFromFile@CSpeechFrame@@QAEXPAVCMemoryDataInputStream@@@Z
 // CSpeechFrame::ReadFromFile(CMemoryDataInputStream* stream) -- load one lip-sync analysis frame: skip the tag, read the frequency count, resize the array, read each frequency's real part (imaginary 0), then amplitude, median, base frequency and variance
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A49240, 699 bytes, `ret 4`. Mirror of the landed WriteToFile 0x00A48AC0.
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0 (slow path of every inlined Read),
@@ -7,7 +8,11 @@
 // Shape: every value is read through a __forceinline ReadX() helper returning a local (all reads share the dead
 //   stream-argument slot; the tag read keeps only the pointer/position updates); CComplexNumber has an empty
 //   default ctor (resize's `T()` stores nothing) and a (real, imag) ctor whose 0.0f store is hoisted out of the loop.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
 #include "fable_compiler.h"
+#include "engine/CArray.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
 
@@ -47,24 +52,6 @@ class CComplexNumber { public:
     CComplexNumber(float real, float imaginary) : Real(real), Imaginary(imaginary) { }
 };
 
-template <class T> class CArray { public:                  // 12-byte retail STLport vector {first, last, end}
-    T* m_first; T* m_last; T* m_end;
-    unsigned long size() const { return m_last - m_first; }
-    T* begin() { return m_first; }
-    T* end() { return m_last; }
-    T& operator[](unsigned long i) { return m_first[i]; }
-    T* erase(T* first, T* last);                                    // 0x00A49F20
-    void _M_fill_insert(T* position, unsigned long n, const T& x);  // 0x00A4A3D0
-    void insert(T* position, unsigned long n, const T& x) { _M_fill_insert(position, n, x); }
-    void resize(unsigned long newSize, const T& x)
-    {
-        if (newSize < size())
-            erase(begin() + newSize, end());
-        else
-            insert(end(), newSize - size(), x);
-    }
-    void resize(unsigned long newSize) { resize(newSize, T()); }
-};
 
 class CSpeechFrame { public:
     CArray<CComplexNumber> Frequencies;             // +0x00

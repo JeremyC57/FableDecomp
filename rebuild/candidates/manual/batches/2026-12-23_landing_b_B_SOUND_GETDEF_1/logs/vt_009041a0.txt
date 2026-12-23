@@ -1,0 +1,8 @@
+009041a0.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+009041a0.obj ??_7CEventBase@NEntityEvents@@6B@ retail 0124f2c4 slots 5 OK notes 0
+  0 OK 0057a502 ??_ECEventBase@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (29)
+009041a0.obj ??_7CEventExpressionPerformedTo@NEntityEvents@@6B@ retail 01274240 slots 5 BAD notes 0
+  0 OK 0084b670 ??_ECEventExpressionPerformedTo@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (30)
+  3 BAD 00810ee0 ?GetLifeTime@CEventBase@NEntityEvents@@UBEJXZ want ?GetLifeTime@CEventExpressionPerformedTo@NEntityEvents@@UBEJXZ
+GATE2 BAD

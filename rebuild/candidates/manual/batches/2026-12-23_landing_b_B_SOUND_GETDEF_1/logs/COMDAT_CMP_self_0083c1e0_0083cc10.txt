@@ -1,0 +1,8 @@
+selection	2	2	same
+size	76	76	same
+value	0	0	same
+bytes	6314e24970f21e4d43420d475f29610ceabef241	6314e24970f21e4d43420d475f29610ceabef241	same
+relocs	2	2	same
+  reloc	+18	type 20	?PeekDefinitionManager@CThing@@QBEABVCGameDefinitionManager@@XZ
+  reloc	+1f	type 20	??$GetDef@VCThingSwitchDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z
+IDENTICAL

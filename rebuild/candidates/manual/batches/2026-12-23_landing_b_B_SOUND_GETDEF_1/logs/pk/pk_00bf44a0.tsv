@@ -1,0 +1,22 @@
+# leaf ?RenderForegroundWater@CEngineLandscapePatch@@QAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0C3DBoundingBox@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	y	??0SBoxedWaterPatch@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@PAVCWaterPatchMesh@@PAV1@@std@@YAXPAPAVCWaterPatchMesh@@ABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@IAEXPAPAVCWaterPatchMesh@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCWaterPatchMesh@@@std@@QAEPAPAVCWaterPatchMesh@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCWaterPatchMesh@@@std@@QAEXPAPAVCWaterPatchMesh@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$fill_n@PAPAVCWaterPatchMesh@@IPAV1@@std@@YAPAPAVCWaterPatchMesh@@PAPAV1@IABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCWaterPatchMesh@@@std@@YAXPAPAVCWaterPatchMesh@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??0SBoxedWaterPatch@@QAE@ABVC3DBoundingBox@@PAVCWaterPatchMesh@@@Z
+NEQ	NEQ	00bf5fe0	a,b	strong	56	88	y	y	?push_back@CBoxedWaterPatchVector@@QAEXABUSBoxedWaterPatch@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCWaterPatchMesh@@PAV1@@std@@YAXPAPAVCWaterPatchMesh@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCWaterPatchMesh@@@std@@YAXPAPAVCWaterPatchMesh@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@IAEXXZ
+EQ	EQ	00bf5db0	a,a2,b,c	pickany	216	216	y	y	?_M_insert_overflow@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@IAEXPAPAVCWaterPatchMesh@@ABQAV3@ABU__true_type@2@I_N@Z
+EQ	EQ	00bf5ea0	a,b,c	pickany	50	50	y	y	?push_back@?$vector@PAVCWaterPatchMesh@@V?$allocator@PAVCWaterPatchMesh@@@std@@@std@@QAEXABQAVCWaterPatchMesh@@@Z

@@ -13,16 +13,10 @@
 // Leaf: ?OnFileReadBegin@CBankFileAsyncData@@UAE_NPAPAXW4EThreadedFilePriority@@@Z
 // Name fix (PLAN3 S2_E2X, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CBankFileAsyncData);
 //   the local model declares it public virtual, taking the PDB EThreadedFilePriority (engine/EThreadedFilePriority.h; the body does not read it) (the model already has its vptr, so nothing moves).
-struct CRITICAL_SECTION_Fable {          // Win32 RTL_CRITICAL_SECTION, 24 bytes
-    unsigned char _body[0x18];
-};
-
-struct CCriticalSectionLock_Retail {            // 8 bytes on the stack
-    CRITICAL_SECTION_Fable* m_pSection;  // +0x00
-    bool                    m_locked;    // +0x04 set by a try-only acquisition
-    CCriticalSectionLock_Retail(CRITICAL_SECTION_Fable* section, bool tryOnly);   // 0x00A62920
-    ~CCriticalSectionLock_Retail();                                               // 0x00A629A0
-};
+#define FABLE_RETAIL_CCRITICALSECTIONLOCK
+#define FABLE_RETAIL_BANK_WAIT_PASS33
+#include "engine/Win32Types.h"
+#include "engine/CCriticalSectionLock.h"
 
 struct CHandleBasedMemoryPool_Calls {
     void Lock(long handle);              // 0x00A026F0
@@ -31,12 +25,12 @@ struct CHandleBasedMemoryPool_Calls {
 
 class CBankFileAsync { public:                  // the owning bank (+0x28); its critical section sits at +0x14c
     unsigned char _pad[0x14c];
-    CRITICAL_SECTION_Fable m_section;    // +0x14c
+    _RTL_CRITICAL_SECTION m_section;    // +0x14c
 };
 
 struct CMovableResourceMemoryPool_Calls {      // the relocating pool (+0x24); its critical section sits at +0x14c
     unsigned char _pad[0x14c];
-    CRITICAL_SECTION_Fable m_section;    // +0x14c
+    _RTL_CRITICAL_SECTION m_section;    // +0x14c
 };
 
 #include "engine/EThreadedFilePriority.h"
@@ -64,8 +58,8 @@ class CBankFileAsyncData { public:
 
 bool CBankFileAsyncData::OnFileReadBegin(void** ppBuffer, EThreadedFilePriority priority)
 {
-    CCriticalSectionLock_Retail lock(&m_pBank->m_section, true);
-    if (lock.m_locked) {
+    CCriticalSectionLock lock(m_pBank->m_section, true);
+    if (lock.IsLocked()) {
         if (SetupBuffer(false)) {
             *ppBuffer = m_pReadBuffer;
             return true;

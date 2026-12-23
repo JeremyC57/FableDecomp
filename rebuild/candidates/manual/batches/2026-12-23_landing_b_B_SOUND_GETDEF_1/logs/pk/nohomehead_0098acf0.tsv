@@ -1,0 +1,12 @@
+??0C4DVector@@QAE@MMMM@Z
+??0CRGBColour@@QAE@EEEE@Z
+??A?$CArray@PBVCVertexShaderConstantLayout@@@@QAEAAPBVCVertexShaderConstantLayout@@I@Z
+??A?$CArray@V?$CCountedPointer@VCShaderResource@@@@@@QAEAAV?$CCountedPointer@VCShaderResource@@@@I@Z
+??A?$CArray@VC4DVector@@@@QAEAAVC4DVector@@I@Z
+??C?$CCountedPointer@VCShaderResource@@@@QBEPAVCShaderResource@@XZ
+?Initialise@CRGBFloatColour@@QAEXMMMM@Z
+?SetIdentity@CMatrix4x4@@QAEXXZ
+?begin@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEPAVC4DVector@@XZ
+?end@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEPAVC4DVector@@XZ
+?size@?$vector@V?$CCountedPointer@VCShaderResource@@@@V?$allocator@V?$CCountedPointer@VCShaderResource@@@@@std@@@std@@QBEIXZ
+?size@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QBEIXZ

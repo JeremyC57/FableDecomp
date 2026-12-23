@@ -1,0 +1,4 @@
+# leaf ?GetEnvironmentFishWeightMult@CWorld@@QAEMABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+NEQ	NEQ	004aba00	a	pickany	34	108	y	y	??$GetDef@VCEnvironmentThemeDaySetDef@@@CDefinitionManager@@QAE_NJAAPAVCEnvironmentThemeDaySetDef@@@Z

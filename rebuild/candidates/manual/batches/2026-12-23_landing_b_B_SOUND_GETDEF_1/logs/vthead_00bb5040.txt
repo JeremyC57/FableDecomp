@@ -1,0 +1,16 @@
+00bb5040.obj ??_7CEngineClothRenderer@@6B@ retail 012a56ec slots 2 OK notes 0
+  0 OK 00bb6710 ??_ECEngineClothRenderer@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CEnginePrimitiveRenderUtil@@6B@ retail vftable ambiguous 00cc076c,012a3bd0
+00bb5040.obj ??_7CIndexBuffer@@6B@ retail 0129ef2c slots 4 OK notes 0
+  0 OK 00ac2070 ??_ECIndexBuffer@@UAEPAXI@Z ??_G bytes EQ (42)
+00bb5040.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+00bb5040.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 BAD notes 0
+  0 OK 00987d10 ??_ECShaderBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  1 BAD 00987cf0 ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00bb5040.obj ??_7CSimpleMemoryPool@@6B@ retail 0129a064 slots 1 OK notes 0
+  0 OK 00987f30 ??_ECSimpleMemoryPool@@UAEPAXI@Z ??_G bytes EQ (43)
+00bb5040.obj ??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 BAD notes 0
+  0 OK 009c1ae0 ??_ECVertexShader@@UAEPAXI@Z ??_G bytes EQ (55)
+  1 BAD 00987cf0 ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+GATE2 BAD

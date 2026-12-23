@@ -1,0 +1,5 @@
+# leaf ??$UpdateElement@VCAStarStateTotalGreaterThan@@@?$CPriorityQueue@PAVCAStarState@CNavigatorAStar@@@@QAEXABQAVCAStarState@CNavigatorAStar@@ABVCAStarStateTotalGreaterThan@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CStateVector@PAVCAStarState@CNavigatorAStar@@@@QAEPAPAVCAStarState@CNavigatorAStar@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CStateVector@PAVCAStarState@CNavigatorAStar@@@@QAEPAPAVCAStarState@CNavigatorAStar@@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??$__push_heap_aux@PAPAVCAStarState@CNavigatorAStar@@VCAStarStateTotalGreaterThan@@HPAV12@@std@@YAXPAPAVCAStarState@CNavigatorAStar@@0VCAStarStateTotalGreaterThan@@PAH0@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??$push_heap@PAPAVCAStarState@CNavigatorAStar@@VCAStarStateTotalGreaterThan@@@std@@YAXPAPAVCAStarState@CNavigatorAStar@@0VCAStarStateTotalGreaterThan@@@Z

@@ -9,16 +9,9 @@
 // Virtual (RTTI name ?CanRelocateData@CBankFileAsyncData@@UBE_NJ@Z): the lock is taken on the
 // movable resource pool at +0x24 (its critical section also at +0x14c), the two bytes at +0x40/+0x41
 // decide, and the long argument is unused.
-struct CRITICAL_SECTION_Fable {          // Win32 RTL_CRITICAL_SECTION, 24 bytes
-    unsigned char _body[0x18];
-};
-
-struct CCriticalSectionLock_Retail {            // 8 bytes on the stack
-    CRITICAL_SECTION_Fable* m_pSection;  // +0x00
-    bool                    m_locked;    // +0x04 set by a try-only acquisition
-    CCriticalSectionLock_Retail(CRITICAL_SECTION_Fable* section, bool tryOnly);   // 0x00A62920
-    ~CCriticalSectionLock_Retail();                                               // 0x00A629A0
-};
+#define FABLE_RETAIL_CCRITICALSECTIONLOCK
+#include "engine/Win32Types.h"
+#include "engine/CCriticalSectionLock.h"
 
 struct CHandleBasedMemoryPool_Calls {
     void Lock(long handle);              // 0x00A026F0
@@ -27,12 +20,12 @@ struct CHandleBasedMemoryPool_Calls {
 
 class CBankFileAsync { public:                  // the owning bank (+0x28); its critical section sits at +0x14c
     unsigned char _pad[0x14c];
-    CRITICAL_SECTION_Fable m_section;    // +0x14c
+    _RTL_CRITICAL_SECTION m_section;    // +0x14c
 };
 
 struct CMovableResourceMemoryPool_Calls {      // the relocating pool (+0x24); its critical section sits at +0x14c
     unsigned char _pad[0x14c];
-    CRITICAL_SECTION_Fable m_section;    // +0x14c
+    _RTL_CRITICAL_SECTION m_section;    // +0x14c
 };
 
 class CBankFileAsyncData { public:
@@ -58,7 +51,7 @@ class CBankFileAsyncData { public:
 
 bool CBankFileAsyncData::CanRelocateData(long size) const
 {
-    CCriticalSectionLock_Retail lock(&m_pMovablePool->m_section, false);
+    CCriticalSectionLock lock(m_pMovablePool->m_section, false);
     if (m_relocatable && !m_relocating)
         return true;
     return false;

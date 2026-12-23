@@ -1,5 +1,5 @@
 // CEnginePrimitiveManagerParticleMeshGroup::CEnginePrimitiveManagerParticleMeshGroup(CEngineSceneArray* scenes) -- constructs the particle mesh group manager: sizes the point-light vertex shader table to five and looks up the mesh-group vertex and pixel shaders by name
-// Leaf: ??0CEnginePrimitiveManagerParticleMeshGroup
+// Leaf: ??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@PAUCEngineSceneArray@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC34D0, length 1520 bytes (`ret 4`, no EH frame). Vtable 0x012A63B8.
 // Callees: CEnginePrimitiveGroupManager ctor @ 0x00BEBC30, CVertexShader() @ 0x00A62FB0, CPixelShader() @ 0x00A5EC00,
 //   vector<CVertexShader>::resize @ 0x00B6CBD0, CCharString @ 0x0099EBF0 / ~ @ 0x0099EAE0, GetVertexShader @ 0x00A5D5F0 /

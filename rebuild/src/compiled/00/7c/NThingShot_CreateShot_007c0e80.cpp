@@ -104,18 +104,16 @@ public:
     const T* Get() const { return static_cast<const T*>(Object); }
     const T* operator->() const { return Get(); }
     bool IsNull() const { return Object == 0; }
-    void Reset(const T* object)
+    void Release() { if (Object) { Object->Release(); Object = 0; } }
+    // the text of engine/CDefPointer.h under FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD: the copy of GetDef<CThingShotDef> equals its home 0x0078B230
+    template <class TOther> void SetDynamicCast(const CDefPointer<TOther>& other)
     {
-        if (Object != object) {
-            if (Object)
-                Object->Release();
-            Object = 0;
-            Object = (CDefPointeeBase*)object;
-            if (Object)
-                Object->AddRef();
+        if (Object != other.Object) {
+            Release();
+            Object = other.Object;
+            if (Object) Object->AddRef();
         }
     }
-    template <class TOther> void SetDynamicCast(const CDefPointer<TOther>& other) { Reset(static_cast<const T*>(other.Get())); }
 };
 class CDefClassBase : public CDefPointeeBase { };
 class CThingShotDef : public CDefClassBase {

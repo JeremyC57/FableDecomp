@@ -1,3 +1,4 @@
+// Leaf: ?PlayerInit@CPlayer@@QAE_NPBVCPlayerInit@@@Z
 // CPlayer::PlayerInit(const CPlayerInit* init) -- base initialisation, pushes the null mode, copies the init block, resolves the player def, clears the controlled creature and mode flags, builds the hero log book and (local players only) the interface, joystick device, input processes, modes and GUI
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0048A210, length 410 bytes, `ret 4`; returns true.
 // Identity: Ego_r.pdb `?PlayerInit@CPlayer@@QAE_NPBVCPlayerInit@@@Z` (the parameter is a pointer).
@@ -10,6 +11,15 @@
 //   0x00487AA0) is inlined here with the landed body; ControlledCreature = CIntelligentPointer(0) temporary.
 // Layout: local retail view of CPlayer -- engine/CPlayer.h is right below +0x210 but the retail PlayerModes list is
 //   4 bytes (PDB 12), so every member from SuppressFullModeRemoval (+0x214) on sits 8 bytes below the PDB/header offset.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CGameDefinitionManager.h"
 #include <stddef.h>
 extern "C" void* __cdecl malloc(size_t size);    // 0x00BFEA0E
 inline void* __cdecl operator new(size_t, void* place) { return place; }
@@ -24,12 +34,6 @@ class CThingPlayerCreature;
 class CDefPointeeBase;
 class CPlayerDef;
 
-template <class T> class CDefPointer { public:
-    CDefPointeeBase* Object;
-};
-class CGameDefinitionManager { public:
-    bool GetDef(long type, CDefPointer<CPlayerDef>* out);    // 0x0044BA90 (GetDef<T> shared body)
-};
 // CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
 //   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
 //   GetMainPlayerNumber 0x00449700).
@@ -122,7 +126,7 @@ class CPlayer : public CInitBaseClass { public:
     bool                     ExpressionShiftMode;      // +0x219
     bool                     PCProjectileWeaponThirdPersonAimingMode; // +0x21a
     bool                     KillEverythingMode;       // +0x21b
-    CDefPointer<CPlayerDef>  PlayerDef;                // +0x21c
+    CDefPointer<const CPlayerDef> PlayerDef;                // +0x21c
     bool                     UsingFreeCamera;          // +0x220
     bool                     FreeCameraTrackingPlayer; // +0x221
     bool                     FreeCameraTrackingPlayerYZ; // +0x222

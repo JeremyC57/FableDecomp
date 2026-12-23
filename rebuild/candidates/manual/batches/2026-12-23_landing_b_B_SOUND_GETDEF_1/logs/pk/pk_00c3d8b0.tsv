@@ -1,0 +1,7 @@
+# leaf ??_ECCoda2DSource@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c33100	b,c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??_UCCodaObjectBase@@SAPAXI@Z
+EQ	EQ	00c33110	b,c	pickany	5	5	n	n	??_VCCodaObjectBase@@SAXPAX@Z
+NOADDR	NOADDR	-	-	strong	141	-	n	n	?NewArray_00c3d8b0@?A0x3b638b69@@YAPAVCCoda2DSource@@I@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L665
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?NewArray_00c3d8b0@?A0x3b638b69@@YAPAVCCoda2DSource@@I@Z

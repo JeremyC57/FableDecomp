@@ -1,0 +1,24 @@
+00b73760.obj ??_7?$CWaterPatchTesselatorBase@VCTVertexSeaBackground@@@@6B@ retail 012a334c slots 5 OK notes 0
+00b73760.obj ??_7?$CWaterPatchTesselatorBase@VCTVertexWaterBackground@@@@6B@ retail 012a3334 slots 5 OK notes 0
+00b73760.obj ??_7CEngineWaterRenderer@@6B@ retail 012a3364 slots 14 BAD notes 0
+  0 OK 00b7ee60 ??_ECEngineWaterRenderer@@UAEPAXI@Z ??_G bytes EQ (30)
+  13 BAD 00b6d6a0 ?SetEffectQuality@CEngineWaterRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z want ?SetEffectQuality@CEngineWaterRenderer@@QAE_NPBUCEffectQualitySettings_00b6d6a0@@@Z
+00b73760.obj ??_7CIndexBuffer@@6B@ retail 0129ef2c slots 4 OK notes 0
+  0 OK 00ac2070 ??_ECIndexBuffer@@UAEPAXI@Z ??_G bytes EQ (42)
+00b73760.obj ??_7CLandscapeTesselatorBase@@6B@ retail 012a2b24 slots 5 OK notes 0
+00b73760.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+00b73760.obj ??_7CPixelShader@@6B@ retail 0129a054 slots 3 BAD notes 0
+  0 OK 0098c3d0 ??_ECPixelShader@@UAEPAXI@Z ??_G bytes EQ (55)
+  1 BAD 00987cf0 ?GetDebugName@CPixelShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00b73760.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 BAD notes 0
+  0 OK 00987d10 ??_ECShaderBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  1 BAD 00987cf0 ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+00b73760.obj ??_7CVertexBufferBase@@6B@ retail 0129ba08 slots 5 OK notes 0
+  0 OK 009e2b20 ??_ECVertexBufferBase@@UAEPAXI@Z ??_G bytes EQ (30)
+00b73760.obj ??_7CVertexBufferWin32@@6B@ retail 0129ba20 slots 5 OK notes 0
+  0 OK 009e2890 ??_ECVertexBufferWin32@@UAEPAXI@Z ??_G bytes EQ (43)
+00b73760.obj ??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 BAD notes 0
+  0 OK 009c1ae0 ??_ECVertexShader@@UAEPAXI@Z ??_G bytes EQ (55)
+  1 BAD 00987cf0 ?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ want ?GetName_Unknown@global_Methods@@QAE?AVCCharString@@XZ
+GATE2 BAD

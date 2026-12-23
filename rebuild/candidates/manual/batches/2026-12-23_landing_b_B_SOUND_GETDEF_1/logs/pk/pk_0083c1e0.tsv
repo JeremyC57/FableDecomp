@@ -1,0 +1,15 @@
+# leaf ?PeekDefinition@CThingSwitch@@IBE?AV?$CDefPointer@$$CBVCThingSwitchDef@@@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCThingSwitchDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCThingSwitchDef@@@@QAE@ABV0@@Z
+EQ	EQ	0083ce90	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCThingSwitchDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+EQ	EQ	0083cec0	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCThingSwitchDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingSwitchDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+EQ	EQ	0083cfa0	a,b,c	pickany	108	108	y	y	??$GetDef@VCThingSwitchDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@SPeekDefinitionAccess@?A0xbe84e691@@SAP8CThingSwitch@@BE?AV?$CDefPointer@$$CBVCThingSwitchDef@@@@XZXZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?AddressOfPeekDefinition@?A0xbe84e691@@YAP8CThingSwitch@@BE?AV?$CDefPointer@$$CBVCThingSwitchDef@@@@XZXZ

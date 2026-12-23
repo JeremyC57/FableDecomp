@@ -10,16 +10,9 @@
 // byte count is zeroed, and when a pool handle is held (+0x20 != -1) the completion flag at +0x46 is
 // raised too (the compiler shares the `1` in al between the two byte stores).  The success
 // argument is unused.
-struct CRITICAL_SECTION_Fable {          // Win32 RTL_CRITICAL_SECTION, 24 bytes
-    unsigned char _body[0x18];
-};
-
-struct CCriticalSectionLock_Retail {            // 8 bytes on the stack
-    CRITICAL_SECTION_Fable* m_pSection;  // +0x00
-    bool                    m_locked;    // +0x04 set by a try-only acquisition
-    CCriticalSectionLock_Retail(CRITICAL_SECTION_Fable* section, bool tryOnly);   // 0x00A62920
-    ~CCriticalSectionLock_Retail();                                               // 0x00A629A0
-};
+#define FABLE_RETAIL_CCRITICALSECTIONLOCK
+#include "engine/Win32Types.h"
+#include "engine/CCriticalSectionLock.h"
 
 struct CHandleBasedMemoryPool_Calls {
     void Lock(long handle);              // 0x00A026F0
@@ -28,12 +21,12 @@ struct CHandleBasedMemoryPool_Calls {
 
 class CBankFileAsync { public:                  // the owning bank (+0x28); its critical section sits at +0x14c
     unsigned char _pad[0x14c];
-    CRITICAL_SECTION_Fable m_section;    // +0x14c
+    _RTL_CRITICAL_SECTION m_section;    // +0x14c
 };
 
 struct CMovableResourceMemoryPool_Calls {      // the relocating pool (+0x24); its critical section sits at +0x14c
     unsigned char _pad[0x14c];
-    CRITICAL_SECTION_Fable m_section;    // +0x14c
+    _RTL_CRITICAL_SECTION m_section;    // +0x14c
 };
 
 class CBankFileAsyncData { public:
@@ -59,7 +52,7 @@ class CBankFileAsyncData { public:
 
 void CBankFileAsyncData::OnFileReadCompletion(bool success)
 {
-    CCriticalSectionLock_Retail lock(&m_pBank->m_section, false);
+    CCriticalSectionLock lock(m_pBank->m_section, false);
     m_finished = true;
     m_bytesPending = 0;
     if (m_handle != -1)

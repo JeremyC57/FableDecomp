@@ -1,0 +1,8 @@
+# leaf ??_GCSalRenderPanSSE2@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+EQ	EQ	00c33100	b,c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+EQ	EQ	00c55090	b,c	pickany	18	18	n	n	??0CSalRenderPanSSE2@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	80	-	n	n	?Fable_Create_00c554f0@?A0xe700784b@@YAPAVCSalRender@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1372
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?Fable_Create_00c554f0@?A0xe700784b@@YAPAVCSalRender@@XZ
+EQ	EQ	00c55510	a,b,c	pickany	5	5	y	y	??1CSalRenderPanSSE2@@UAE@XZ

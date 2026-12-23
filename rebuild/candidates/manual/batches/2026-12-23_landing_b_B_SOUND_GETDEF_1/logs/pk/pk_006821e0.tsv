@@ -1,0 +1,25 @@
+# leaf ?SetOpinionDeedMask@CTCCreatureOpinionOfHero@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??A?$vector@_NV?$allocator@_N@std@@@std@@QAEAA_NI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?assign@?$vector@_NV?$allocator@_N@std@@@std@@QAEXIAB_N@Z
+NOADDR	NOADDR	-	-	pickany	83	-	n	n	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_N@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@_NV?$allocator@_N@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCOpinionDeedMaskDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@std@@QBEPBU?$pair@$$CBW4EOpinionDeedType@@_N@1@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCOpinionDeedMaskDef@@@@QBEPBVCOpinionDeedMaskDef@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCOpinionDeedMaskDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+EQ	EQ	006856c0	a,b	pickany	62	62	y	y	??E?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$map@W4EOpinionDeedType@@_NU?$less@W4EOpinionDeedType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@W4EOpinionDeedType@@_NU?$less@W4EOpinionDeedType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCOpinionDeedMaskDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCOpinionDeedMaskDef@@@@QBEPBVCOpinionDeedMaskDef@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCOpinionDeedMaskDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+EQ	EQ	00685e00	a,b,c	pickany	108	108	y	y	??$GetDef@VCOpinionDeedMaskDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionDeedMaskDef@@@@@Z

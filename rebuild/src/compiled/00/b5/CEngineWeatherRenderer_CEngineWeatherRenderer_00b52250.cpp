@@ -1,5 +1,5 @@
 // CEngineWeatherRenderer::CEngineWeatherRenderer() -- constructs the weather renderer: rain / snow / mist vertex and index buffers, shader members, settings and the three weather masks, looks up the mist / snow / rain shaders by name, builds the buffers and resets the rain / snow overrides
-// Leaf: ??0CEngineWeatherRenderer
+// Leaf: ??0CEngineWeatherRenderer@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B52250, length 1472 bytes (plain `ret`, no EH frame).
 // Label correction: catalogued "CEnginePrimitiveManagerParticleLineGroup" (propagated); the body calls the CEngineComponent ctor
 //   @ 0x00B59710, stores vtable 0x012A2434 and its member offsets are exactly engine/CEngineWeatherRenderer.h (0x1328 bytes).

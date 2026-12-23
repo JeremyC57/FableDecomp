@@ -1,0 +1,13 @@
+??0?$CDefPointer@$$CBVCThingSwitchDef@@@@QAE@ABV0@@Z
+??0?$CDefPointer@$$CBVCThingSwitchDef@@@@QAE@XZ
+??8CCharString@@QBE_NABV0@@Z
+??C?$CDefPointer@$$CBVCThingSwitchDef@@@@QBEPBVCThingSwitchDef@@XZ
+?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+?HasTC@CThing@@QBE_NJ@Z
+?PeekDefinition@CThingSwitch@@QBE?AV?$CDefPointer@$$CBVCThingSwitchDef@@@@XZ
+?Release@CDefPointeeBase@@QBEXXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?sqrt@@YAMM@Z
+_fabsf
+_sqrtf

@@ -1,0 +1,11 @@
+selection	2	2	same
+size	87	87	same
+value	0	0	same
+bytes	27347eeccf98df4fd2788cc0133db514c16fcd73	27347eeccf98df4fd2788cc0133db514c16fcd73	same
+relocs	5	5	same
+  reloc	+12	type 6	??1CCoda3DSource@@UAE@XZ
+  reloc	+21	type 20	??_M@YGXPAXIHP6EX0@Z@Z
+  reloc	+2c	type 20	_CodaFree
+  reloc	+3e	type 20	??1CCoda3DSource@@UAE@XZ
+  reloc	+49	type 20	_CodaFree
+IDENTICAL

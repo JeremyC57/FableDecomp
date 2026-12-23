@@ -63,7 +63,8 @@ class CPixelShader : public CShaderBase { public:                  // vtable 0x0
     }
 };
 
-struct CPixelShaderData {                            // the bank's per-shader data
+class CShaderBankEntry {                            // the bank's per-shader data
+public:
     unsigned char             _pad00[8];
     CArray<unsigned long>     Code;                  // +0x08
     CArray<CCharString>       Constants;             // +0x14
@@ -75,7 +76,7 @@ public:
 };
 
 class CShaderDataBank : public CBankFile { public:
-    CPixelShaderData* GetShaderData(unsigned long index);   // 0x00A61FB0
+    CShaderBankEntry* GetPixelShader(unsigned long index) const;   // 0x00A61FB0
 };
 class CShaderRenderManager {
     CPixelShader CreatePixelShader(const CArray<unsigned long>& code, const CArray<CCharString>& constants,
@@ -95,7 +96,7 @@ CPixelShader CShaderResource::GetPixelShader(unsigned long index) const
 {
     if (Shaders.begin()[index])
         return *static_cast<CPixelShader*>(Shaders.begin()[index]);
-    CPixelShaderData* data = ShaderBank->GetShaderData(index);
+    CShaderBankEntry* data = ShaderBank->GetPixelShader(index);
     CCharString name = ShaderBank->GetEntrySymbol(index);
     CPixelShader shader = ShaderRenderManager->CreatePixelShader(data->Code, data->Constants, name);
     Shaders.begin()[index] = new CPixelShader(shader);

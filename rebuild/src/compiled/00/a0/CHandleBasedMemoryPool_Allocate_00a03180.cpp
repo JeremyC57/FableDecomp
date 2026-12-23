@@ -44,6 +44,8 @@ class CHandleBasedMemoryPool { public:
     void*                        Name;                       // +0x448 CCharString
     _RTL_CRITICAL_SECTION_Retail CriticalSection;            // +0x44c
 
+private:                                                     // both PDBs: BeginCritical / EndCritical are private (AAE)
+    friend struct CScopedCritical;
     bool BeginCritical(bool tryOnly)
     {
         if (!MultiThreaded)
@@ -61,6 +63,7 @@ class CHandleBasedMemoryPool { public:
         if (MultiThreaded)
             LeaveCriticalSection(&CriticalSection);
     }
+public:
     bool PartialDefragment(long size);                       // 0x00A02DF0
     private: bool InternalAllocate(long* handle, unsigned long size); public: // 0x00A030D0 ?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z (private; P4A_C7A: was QAE)
     bool Allocate(long* handle, unsigned long size, unsigned long flags);

@@ -1,0 +1,13 @@
+??0CComplexNumber@@QAE@MM@Z
+??0CComplexNumber@@QAE@XZ
+??A?$CArray@VCComplexNumber@@@@QAEAAVCComplexNumber@@K@Z
+?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+?ReadFloat@CMemoryDataInputStream@@QAEMXZ
+?ReadULong@CMemoryDataInputStream@@QAEKXZ
+?begin@?$CArray@VCComplexNumber@@@@QAEPAVCComplexNumber@@XZ
+?end@?$CArray@VCComplexNumber@@@@QAEPAVCComplexNumber@@XZ
+?insert@?$CArray@VCComplexNumber@@@@QAEXPAVCComplexNumber@@KABV2@@Z
+?resize@?$CArray@VCComplexNumber@@@@QAEXK@Z
+?resize@?$CArray@VCComplexNumber@@@@QAEXKABVCComplexNumber@@@Z
+?size@?$CArray@VCComplexNumber@@@@QBEKXZ

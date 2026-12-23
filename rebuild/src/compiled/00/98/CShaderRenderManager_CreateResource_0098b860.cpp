@@ -26,22 +26,12 @@
 class CShaderRenderManager;
 class CShaderResource { public:                            // 0x3c bytes
     CShaderResource();                              // 0x00A5D870
+    friend class CShaderRenderManager;
+private:
     void Initialise(CShaderRenderManager& manager); // 0x00A5D4D0
+public:
     unsigned char _body[0x3c];
 };
-void* FindRef_CShaderResource_Initialise_1();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
-// VC7.1 knows the caller's address-taken local does not escape the call.
-#pragma auto_inline(off)
-__declspec(noinline) void CShaderResource::Initialise(CShaderRenderManager& manager)
-{
-    void* p = FindRef_CShaderResource_Initialise_1();
-    if (!p)
-        return;
-    *(void**)&manager = p;
-    
-}
-#pragma auto_inline(on)
 
 class CShaderRenderManager { public:
     void* __vftable;                                // +0x000

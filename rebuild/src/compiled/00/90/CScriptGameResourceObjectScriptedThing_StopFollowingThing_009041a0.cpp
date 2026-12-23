@@ -1,4 +1,5 @@
 // Leaf: ?StopFollowingThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z
+#define FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_CTOR_BODY
 #define FABLE_RETAIL_SCRIPTEDTHING_STOP_INLINE_SIZE
 #define FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY
 #define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
@@ -9,6 +10,7 @@
 #define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_CEXPRESSIONDEF_SIZE_BODY
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CTHINGCREATUREBASE
@@ -78,29 +80,12 @@
 #include "engine/CExpressionDef.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CTCEntityEvents.h"
-#include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
 #pragma optimize("ty", on)
 template<> inline CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer(CThingCreatureBase* pointer) { SetPointer(pointer); }
 #pragma optimize("s", on)
 template CIntelligentPointer<CThingCreatureBase>::~CIntelligentPointer();
 #pragma optimize("", on)
-#pragma optimize("s", on)
-#pragma optimize("y", off)
-template<> bool CDefinitionManager::GetDef<CExpressionDef>(const CCharString& name, CDefPointer<const CExpressionDef>* out) const
-{
-    CDefPointer<const CDefClassBase> def = GetPDefFromInstantiationName(name);
-    if (def.Get()) {
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
-#pragma optimize("", on)
-NEntityEvents::CEventExpressionPerformedTo::CEventExpressionPerformedTo(
-    CThingCreatureBase* performedBy, long durationInFrames, const CDefPointer<const CExpressionDef>& expression,
-    long extraData1, long extraData2)
-    : PerformedBy(performedBy), PExpressionDef(expression), DurationInFrames(durationInFrames),
-      ExtraData1(extraData1), ExtraData2(extraData2) { }
+#include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
 void CScriptGameResourceObjectScriptedThing::StopFollowingThing(const CScriptThing& target)
 {
     if (IS_THING_ALIVE(PThing)) {

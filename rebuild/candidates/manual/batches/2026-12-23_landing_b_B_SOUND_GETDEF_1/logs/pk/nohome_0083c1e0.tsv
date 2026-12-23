@@ -1,0 +1,10 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingSwitchDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCThingSwitchDef@@@@QAE@ABV0@@Z
+??0?$CDefPointer@$$CBVCThingSwitchDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+?Get@SPeekDefinitionAccess@?A0xbe84e691@@SAP8CThingSwitch@@BE?AV?$CDefPointer@$$CBVCThingSwitchDef@@@@XZXZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

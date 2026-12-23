@@ -1,5 +1,5 @@
 // CEnginePrimitiveManagerRepeatedStaticMeshes::CEnginePrimitiveManagerRepeatedStaticMeshes(CEngineSceneArray* scenes) -- constructs the repeated static mesh manager: registers EnableRepeatedMeshes, looks up the plain / stipple / depth-shadowed shader pairs (and the colour-buffer-shadowed pairs when the texture quality allows), points the active shadowed shaders at the depth-buffer set and allocates the 16-aligned SIMD variable block
-// Leaf: ??0CEnginePrimitiveManagerRepeatedStaticMeshes
+// Leaf: ??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@PAUCEngineSceneArray@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B99D90, length 1808 bytes (`ret 4`, no EH frame). Vtable 0x012A3E9C.
 // Callees: CEnginePrimitiveGroupManager ctor @ 0x00BEBC30, CPixelShader() @ 0x00A5EC00, CVertexShader() @ 0x00A62FB0,
 //   AddEnableConsoleVariable @ 0x00BACD80, CCharString @ 0x0099EBF0 / ~ @ 0x0099EAE0, GetVertexShader @ 0x00A5D5F0 / GetPixelShader @ 0x00A5D720,

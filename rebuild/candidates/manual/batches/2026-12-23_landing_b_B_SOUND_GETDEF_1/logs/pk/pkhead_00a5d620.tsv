@@ -1,0 +1,12 @@
+# leaf ?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?AddRef@CRefCount@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCount@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCount@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?Release@CShaderData@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@UAE@XZ
+EQ	EQ	00987d10	c	pickany	31	31	n	y	??_GCShaderBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??1CPixelShader@@UAE@XZ
+NEQ	NEQ	0098c3d0	c	pickany	63	55	n	y	??_GCPixelShader@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CShaderBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@QAEPAPAVCShaderBase@@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CPixelShader@@QAE@ABV0@@Z

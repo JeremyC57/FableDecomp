@@ -1,0 +1,14 @@
+# leaf ?Initialise@CShaderRenderManager@@QAEXPAVCRenderManager@@PAUIDirect3DDevice9@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C4DVector@@QAE@MMMM@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBFloatColour@@QAEXMMMM@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?SetIdentity@CMatrix4x4@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PBVCVertexShaderConstantLayout@@@@QAEAAPBVCVertexShaderConstantLayout@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@VC4DVector@@@@QAEAAVC4DVector@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEPAVC4DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@V?$CCountedPointer@VCShaderResource@@@@@@QAEAAV?$CCountedPointer@VCShaderResource@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VCShaderResource@@@@V?$allocator@V?$CCountedPointer@VCShaderResource@@@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCShaderResource@@@@QBEPAVCShaderResource@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEPAVC4DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QBEIXZ
+EQ	EQ	0098da90	b	pickany	68	68	n	n	?resize@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEXIABVC4DVector@@@Z

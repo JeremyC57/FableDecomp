@@ -1,0 +1,7 @@
+selection	2	2	same
+size	21	21	same
+value	0	0	same
+bytes	0cfba8edef59268f686c82a89fdbee35ee89021a	0cfba8edef59268f686c82a89fdbee35ee89021a	same
+relocs	1	1	same
+  reloc	+10	type 6	__imp__LeaveCriticalSection@4
+IDENTICAL

@@ -27,11 +27,16 @@ public:
     void SetVertexFormat(EVertexType type);                              // ?SetVertexFormat@CShaderResource@@QAEXW4EVertexType@@@Z
     void SetVertexShaderDeclaration(const _D3DVERTEXELEMENT9* decl);     // ?SetVertexShaderDeclaration@CShaderResource@@QAEXPBU_D3DVERTEXELEMENT9@@@Z
     void SetVertexShaderInput(const CVertexShaderInput& input);          // ?SetVertexShaderInput@CShaderResource@@QAEXABVCVertexShaderInput@@@Z
-    void Initialise(CShaderRenderManager& manager);                      // 0x00A5D4D0 ?Initialise@CShaderResource@@QAEXAAVCShaderRenderManager@@@Z (CShaderRenderManager::Initialise 0x0098ACF0)
+private: friend class CShaderRenderManager; void Initialise(CShaderRenderManager& manager);   // 0x00A5D4D0 ?Initialise@CShaderResource@@AAEXAAVCShaderRenderManager@@@Z; called by 0x0098ACF0 and 0x0098B860
 private:
     CShaderResource();                                                   // ??0CShaderResource@@AAE@XZ
 public:
     const CShaderDataBank* ShaderBank;                                   // +0x04
+#ifdef FABLE_RETAIL_CSHADERRESOURCE_MANAGER_MEMBER   // opt-in (row 0x00A5D4D0): the member at its retail offset; the bytes before it stay opaque
+private:
+    unsigned char         _pad_0x08[0xC];                                // +0x08 CArray<CShaderBase*> Shaders
+    CShaderRenderManager* ShaderRenderManager;                            // +0x14
+#endif
 };
 
 #endif // FABLE_ENGINE_CSHADERRESOURCE_H

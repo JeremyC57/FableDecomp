@@ -1,5 +1,5 @@
 // std::__destroy_aux(CCountedPointer<CParticleSimulation>* first, CCountedPointer<CParticleSimulation>* last, const __false_type&) -- STLport non-trivial destroy loop: run the inline counted-pointer destructor on every element of [first, last)
-// Leaf: ??$__destroy_aux@PAV?$CCountedPointer@VCParticleSimulation@@@@@std@@YIXPAV?$CCountedPointer@VCParticleSimulation@@@@0ABU__false_type@@@Z
+// Leaf: ??$__destroy_aux@PAV?$CCountedPointer@VCParticleSimulation@@@@@std@@YIXPAV?$CCountedPointer@VCParticleSimulation@@@@0ABU__false_type@0@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B833F0, length 76 bytes, `__fastcall` (first ecx, last edx, the
 //   __false_type reference on the stack), `ret 4`.
@@ -17,9 +17,9 @@
 class CParticleSimulation;
 typedef CCountedPointer<CParticleSimulation> CParticleSimulationPtr;
 
-struct __false_type { __false_type() {} };
 
 namespace std {
+struct __false_type { __false_type() {} };
 template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
 
 template <class _ForwardIterator>
@@ -31,4 +31,4 @@ void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last,
 }
 
 template void __fastcall std::__destroy_aux<CParticleSimulationPtr*>(CParticleSimulationPtr*, CParticleSimulationPtr*,
-    const __false_type&);
+    const std::__false_type&);

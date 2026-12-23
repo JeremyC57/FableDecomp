@@ -39,9 +39,18 @@
 #include "engine/CThingSwitch.h"
 #include "engine/CGameDefinitionManager.h"
 
-CDefPointer<const CThingSwitchDef> CThingSwitch::PeekDefinition() const
+inline CDefPointer<const CThingSwitchDef> CThingSwitch::PeekDefinition() const
 {
     CDefPointer<const CThingSwitchDef> def;
     PeekDefinitionManager().GetDef(DefGlobalIndex, &def);
     return def;
+}
+
+// Fidelity: scaffolding, not retail: takes the address of the inline member (protected, hence the derived class), so that this object emits it as a pick-any COMDAT.
+namespace {
+struct SPeekDefinitionAccess : public CThingSwitch {
+    typedef CDefPointer<const CThingSwitchDef> (CThingSwitch::*Fn)() const;
+    static Fn Get() { return &SPeekDefinitionAccess::PeekDefinition; }
+};
+SPeekDefinitionAccess::Fn AddressOfPeekDefinition() { return SPeekDefinitionAccess::Get(); }
 }

@@ -1,0 +1,6 @@
+NOTE	rebuild/src/compiled/00/66/CThingCreatureBase_UseAbility_00665510.cpp: new local class CCreatureAbilityDef (no shared header)
+NOTE	rebuild/src/compiled/00/83/CThingSwitch_PeekDefinition_0083c1e0.cpp: new local class SPeekDefinitionAccess (no shared header)
+NOTE	rebuild/src/compiled/00/98/CShaderRenderManager_CreateResource_0098b860.cpp: 1 declarations added to the local model of CShaderResource, which has a shared header
+NOTE	rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_Allocate_00a03180.cpp: 1 declarations added to the local model of CHandleBasedMemoryPool, which has a shared header
+NOTE	rebuild/src/compiled/00/a5/CShaderResource_GetPixelShader_00a5d620.cpp: new local class CShaderBankEntry (no shared header)
+NOTE	rebuild/src/compiled/00/a6/CMovableResourceMemoryPool_AllocateResource_00a62e40.cpp: 1 declarations added to the local model of CHandleBasedMemoryPool, which has a shared header

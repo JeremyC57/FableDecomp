@@ -1,0 +1,12 @@
+??0CComplexNumber@@QAE@MM@Z
+??0CComplexNumber@@QAE@XZ
+??A?$CArray@VCComplexNumber@@@@QAEAAVCComplexNumber@@I@Z
+?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+?ReadFloat@CMemoryDataInputStream@@QAEMXZ
+?ReadULong@CMemoryDataInputStream@@QAEKXZ
+?begin@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEPAVCComplexNumber@@XZ
+?end@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEPAVCComplexNumber@@XZ
+?resize@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEXI@Z
+?resize@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QAEXIABVCComplexNumber@@@Z
+?size@?$vector@VCComplexNumber@@V?$allocator@VCComplexNumber@@@std@@@std@@QBEIXZ

@@ -1,21 +1,11 @@
-// CPersistTraits<CReactionFrequencyTraitsArray>::~CPersistTraits
-// retail 0x00cb1900:  mov eax,[ecx]; push eax; call 0xcb13f0; ret
-//
-// The destructor loads the object's first member (a pointer, field0),
-// passes it to a __stdcall helper (callee-cleans, so no add esp), and returns.
+// CAudioFormat::GetApproxDurationInSecs() -- seconds of audio in the whole byte length
+// Leaf: ?GetApproxDurationInSecs@CAudioFormat@@QAEMXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2D9A0, 9 bytes (`mov eax,[ecx] ; push eax ; call BytesToSeconds ; ret`; callee 0x00C2D890).
+// Descriptive (libpk, no PDB): the shared header's name.
+#define FABLE_RETAIL_SAMPLE_PLAYBACK_PASS33
+#include "libpk/CAudioFormat.h"
 
-class CReactionFrequencyTraitsArray;
-
-// External helper at 0xcb13f0: one pointer arg, callee-cleans the stack.
-void __stdcall PersistTraitsHelper(void* p);
-
-struct CPersistTraits_CReactionFrequencyTraitsArray_
+float CAudioFormat::GetApproxDurationInSecs()
 {
-    void* field0;
-};
-
-void __fastcall dtor_CPersistTraits_CReactionFrequencyTraitsArray_(
-        CPersistTraits_CReactionFrequencyTraitsArray_* self)
-{
-    PersistTraitsHelper(self->field0);
+    return BytesToSeconds(m_length);
 }
