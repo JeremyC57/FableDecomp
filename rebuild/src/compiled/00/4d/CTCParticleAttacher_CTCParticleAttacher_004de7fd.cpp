@@ -12,6 +12,8 @@
 
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
+namespace NTCMessages { class CMessageBase; }
 class CThing;
 
 struct CDefPointer {                        // CDefPointer<CParticleAttacherDef const>
@@ -26,10 +28,18 @@ struct CThingPointerVector {                // vector<CIntelligentPointer<CThing
     CThingPointerVector() : First(0), Last(0), End(0) { }
 };
 
-class CTCParticleAttacher : public CTCBase { public:
+class CTCParticleAttacher : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual void HandleMessage(const NTCMessages::CMessageBase &);
+ public:
     CDefPointer PDef;                       // +0x0c
     CThingPointerVector ParticleList;       // +0x10
     CTCParticleAttacher(CThing& parent);
+    public: virtual ~CTCParticleAttacher();   // its own function in retail
 };
 
 CTCParticleAttacher::CTCParticleAttacher(CThing& parent)

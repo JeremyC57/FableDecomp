@@ -1,0 +1,3 @@
+# leaf ??0CCreatureAction_AddFoodToTable@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PutDownThingAtTable@@UAE@XZ
+NOHOME_EQ	NOHOME_EQ	00923b90	nohome	pickany	30	30	n	y	??_GCCreatureAction_AddFoodToTable@@UAEPAXI@Z

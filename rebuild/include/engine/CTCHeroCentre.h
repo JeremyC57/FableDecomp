@@ -52,6 +52,16 @@ public:
  // (??_7CTCHeroCentre@@6B@ 0x0126AF94 slot 4). Declaration only; no layout change.
  virtual void OnCreate();
 #endif
+#ifdef FABLE_RETAIL_CTCHEROCENTRE_UNIT
+    // Opt-in (rows 0x0077D470, 0x0077EE70, 0x0077EE50): the constructor and the other overrides in ??_7CTCHeroCentre@@6B@ 0x0126AF94, all
+    // spelled as in FableWin.pdb. The destructor is not declared: Ego_r.pdb and FableWin.pdb flag it as compiler-generated. No layout change.
+    enum EGUIMode { GUI_MODE_NONE = 0, GUI_MODE_TRAINING = 1 };
+    CTCHeroCentre(CThing& thing);                                        //    0x0077D470
+    virtual void OnCreate();                                             //  4 0x0077D3D0
+    virtual void OnInitialActivate();                                    //  6 0x0077DC40
+    virtual ETCInterfaceType GetInterfaceType() const;                   // 21 0x0077EB60
+    virtual CCharString GetClassTypeName() const;                        // 22 0x0077EB70
+#endif
     virtual bool HasFrameUpdate() const;                                 //  8 0x0077EB90
     virtual void FrameUpdate();                                          //  9 0x0077D5B0
     bool GetQuestCards(std::vector<CIntelligentPointer<CThing> >& cards) const;   // 0x0077DBC0
@@ -59,7 +69,11 @@ public:
     void OpenTrainingScreen();                                           // 0x0077D4B0
 protected:
     CDefPointer<const CHeroCentreDef>          PDef;                     // +0x0c
+#ifdef FABLE_RETAIL_CTCHEROCENTRE_UNIT
+    EGUIMode                                   CurrentGUIMode;           // +0x10
+#else
     unsigned char                              CurrentGUIMode[0x4];      // +0x10 EGUIMode
+#endif
     unsigned long                              FrameQuestCardListFrom;   // +0x14
     std::vector<CIntelligentPointer<CThing> >  QuestCards;               // +0x18
     std::vector<C3DVector>                     QuestCardPositions;       // +0x24

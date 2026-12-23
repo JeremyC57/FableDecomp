@@ -14,6 +14,7 @@
 //        : 0`), the temporary destroyed right after; VC duplicates the epilogue into both arms of the last length test.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 class CThingAICreature;
 
@@ -36,7 +37,13 @@ template<class T> struct CRetailVector {        // retail STLport vector (12 byt
 };
 struct CIntelligentPointerSlot { void* _vfptr; void* m_pItem; };   // CIntelligentPointer<CThingObject> element
 
-class CTCTavernTable : public CTCBase { public:               // vtable 0x0126DBB4
+class CTCTavernTable : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+ public:               // vtable 0x0126DBB4
     bool  BeingServed;                          // +0x0c
     CRetailVector<CThingAICreature*>        Occupants;    // +0x10
     CRetailVector<CIntelligentPointerSlot>  Tankards;     // +0x1c
@@ -52,6 +59,7 @@ class CTCTavernTable : public CTCBase { public:               // vtable 0x0126DB
     long  ActionPointMaidStrlen;                // +0x58
     bool  AvailableForUse;                      // +0x5c
     CTCTavernTable(CThing& owner);
+    public: virtual ~CTCTavernTable();   // its own function in retail
 };
 
 CTCTavernTable::CTCTavernTable(CThing& owner)

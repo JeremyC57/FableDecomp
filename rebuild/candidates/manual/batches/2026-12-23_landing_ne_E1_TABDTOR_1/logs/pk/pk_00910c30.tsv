@@ -1,0 +1,6 @@
+# leaf ??0CCreatureAction_DeclarePlayerACriminal@@QAE@AAVCThingCreatureBase@@AAVCThingPlayerCreature@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingPlayerCreature@@@@UAE@XZ
+EQ	EQ	0048bd00	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingPlayerCreature@@@@QAE@PAVCThingPlayerCreature@@@Z
+EQ	EQ	0044aa60	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z
+NOHOME_EQ	NOHOME_EQ	00910c90	nohome	pickany	43	43	n	y	??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z

@@ -9,16 +9,11 @@
 // Layout: Ego_r.pdb CTCHasName::PDef (CDefPointer<const CHasNameDef>) at +0x0C.
 // Shape: agent951 G056 (0x004D369B) with a CDefPointer member: its inline default constructor nulls Object (`and dword ptr [esi+0Ch],0`
 //   under /Os).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 #pragma optimize("s", on)
 class CThing;
-class CTCBase {                                            // retail 0x0C bytes
-public:
-    CTCBase(CThing& thing);                                // 0x00686800
-    virtual ~CTCBase();
-    CThing* ParentThing;                                   // +0x04
-    bool ToBeRemoved;                                      // +0x08
-    bool IsInGlobalUpdateTCs;                              // +0x09
-};
 class CDefPointeeBase;
 template <class T> class CDefPointer {                     // Ego_r.pdb 4 bytes
 public:
@@ -27,9 +22,16 @@ public:
 };
 class CHasNameDef;
 class CTCHasName : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+
 public:
     CTCHasName(CThing& thing);
     CDefPointer<const CHasNameDef> PDef;                    // +0x0c
+    public: virtual ~CTCHasName();   // its own function in retail
 };
 CTCHasName::CTCHasName(CThing& thing)
     : CTCBase(thing)

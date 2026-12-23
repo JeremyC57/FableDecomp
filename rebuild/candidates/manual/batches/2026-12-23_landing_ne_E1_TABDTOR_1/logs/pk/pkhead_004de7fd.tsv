@@ -1,0 +1,4 @@
+# leaf ??0CTCParticleAttacher@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CThingPointerVector@@QAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	004e0bda	nohome	pickany	28	28	n	y	??_GCTCParticleAttacher@@UAEPAXI@Z

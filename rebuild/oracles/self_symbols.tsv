@@ -10359,8 +10359,8 @@ address	symbol	status	leaf_given
 0077e2e0	??$__uninitialized_fill_n@PAU?$pair@VCCharString@@VC3DVector@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@VC3DVector@@@0@PAU10@IABU10@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@PAU?$pair@VCCharString@@VC3DVector@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@VC3DVector@@@0@PAU10@IABU10@ABU__false_type@0@@Z
 0077ea10	??$__unguarded_insertion_sort_aux@PAU?$pair@VCCharString@@VC3DVector@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VC3DVector@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DVector@@@0@00V?$CKeyPairCompareLess@VCCharString@@VC3DVector@@@@@Z	RELOCATION_MATCH	??$__unguarded_insertion_sort_aux@
 0077eb70	?GetClassTypeName@CTCHeroCentre@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCHeroCentre@@UBE?AVCCharString@@XZ
-0077ee50	?CTCHeroCentre_scalar_deleting_destructor@@YIPAXPAVCTCHeroCentre@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0077ee70	??1CTCHeroCentre@@QAE@XZ	RELOCATION_MATCH	??1CTCHeroCentre
+0077ee50	??_GCTCHeroCentre@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCHeroCentre@@UAEPAXI@Z
+0077ee70	??1CTCHeroCentre@@UAE@XZ	RELOCATION_MATCH	??1CTCHeroCentre@@UAE@XZ
 0077ef30	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VC3DVector@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DVector@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VC3DVector@@@2@ABU32@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
 0077f270	?Add@CVectorMap_TargetPoints@@QAEXABVCCharString@@ABUSTargetPoint@@@Z	RELOCATION_MATCH	Add
 0077f5c0	??1CTCHeroCentreDoorMarker@@UAE@XZ	RELOCATION_MATCH	??1CTCHeroCentreDoorMarker
@@ -10393,8 +10393,8 @@ address	symbol	status	leaf_given
 007817b0	??$__destroy_aux@PAVCFirePoint@NFire@@@std@@YIXPAVCFirePoint@NFire@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAVCFirePoint@NFire@@@std@@
 007819d0	?GetClassTypeName@CTCFlammable@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCFlammable@@UBE?AVCCharString@@XZ
 00781a80	?_M_insert_overflow@?$vector@VCFirePoint@NFire@@V?$allocator@VCFirePoint@NFire@@@std@@@std@@IAEXPAVCFirePoint@NFire@@ABV34@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
-00781cc0	?CTCFlammable_scalar_deleting_destructor@@YIPAXPAVCTCFlammable@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00781ce0	??1CEngineInternalPrimitiveMeshBase_00781ce0@@QAE@XZ	RELOCATION_MATCH	??1CEngineInternalPrimitiveMeshBase_00781ce0@
+00781cc0	??_GCTCFlammable@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCFlammable@@UAEPAXI@Z
+00781ce0	??1CTCFlammable@@UAE@XZ	RELOCATION_MATCH	??1CTCFlammable@@UAE@XZ
 00781d30	?PushBack_CFirePoint_00781d30@CRetailVector_CFirePoint@@QAEXABUCFirePoint@@@Z	RELOCATION_MATCH	PushBack_CFirePoint_00781d30
 00781da0	??0CTCBoastingPosition@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCBoastingPosition
 00781df0	??1CTCBoastingPosition@@UAE@XZ	RELOCATION_MATCH	??1CTCBoastingPosition

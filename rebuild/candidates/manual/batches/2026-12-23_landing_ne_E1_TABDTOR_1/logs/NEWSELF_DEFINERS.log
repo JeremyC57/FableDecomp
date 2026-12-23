@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 620 landed candidate objects
+orphan check: preprocessor cache 627 hits, 12 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 620 hits (19 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1CTCFlammable@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCHeroCentre@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCFlammable@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCHeroCentre@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

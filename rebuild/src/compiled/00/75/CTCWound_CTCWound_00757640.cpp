@@ -10,6 +10,7 @@
 // sentinel is linked to itself before it is stored. CWound is 0x44 bytes (node 0x4c).
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CThing;
 extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
 
@@ -29,7 +30,17 @@ template <class T> struct CRetailList {
 
 struct CWound { unsigned char _body[0x44]; };      // CTCWound::CWound (retail 0x44 bytes)
 
-class CTCWound : public CTCBase { public:                  // vtable 0x012698B4
+class CTCWound : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCWound();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+ public:                  // vtable 0x012698B4
     unsigned long        LastFrameChanged;         // +0x0c
     CRetailList<CWound>  Wounds;                   // +0x10
     CTCWound(CThing& parent);

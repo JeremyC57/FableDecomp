@@ -1,0 +1,3 @@
+007e4a50.obj ??_7CTCCreditsUI@@6B@ retail 012705ac slots 28 OK notes 0
+  0 OK 007e4c50 ??_ECTCCreditsUI@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

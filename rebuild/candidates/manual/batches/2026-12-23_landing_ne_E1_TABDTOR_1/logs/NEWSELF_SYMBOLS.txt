@@ -1,0 +1,4 @@
+??1CTCFlammable@@UAE@XZ
+??1CTCHeroCentre@@UAE@XZ
+??_GCTCFlammable@@UAEPAXI@Z
+??_GCTCHeroCentre@@UAEPAXI@Z

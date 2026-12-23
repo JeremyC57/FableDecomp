@@ -1,0 +1,9 @@
+# leaf ??0CCreatureAction_BriarRoseIntoInvulnerable@@QAE@AAVCThingCreatureBase@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CBaseObject@@UAE@XZ
+EQ	EQ	00668b60	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z
+NEQ	NEQ	004d6915	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+NEQ	NEQ	00693ef0	b,c	pickany	5	289	n	n	??1CCreatureActionBase@@UAE@XZ
+NEQ	NEQ	0062e900	b,c	pickany	5	123	n	n	??1CCombatActionBase@@UAE@XZ
+NOHOME_NEQ	NOHOME_NEQ	00957340	nohome	pickany	43	43	n	y	??_GCCreatureAction_BriarRoseIntoInvulnerable@@UAEPAXI@Z

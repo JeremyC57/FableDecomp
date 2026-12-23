@@ -1,0 +1,3 @@
+008be790.obj ??_7CCreatureAction_CastWillRaiseDeadSpell@@6B@ retail 0127d41c slots 81 OK notes 0
+  0 OK 008bdfc0 ??_ECCreatureAction_CastWillRaiseDeadSpell@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

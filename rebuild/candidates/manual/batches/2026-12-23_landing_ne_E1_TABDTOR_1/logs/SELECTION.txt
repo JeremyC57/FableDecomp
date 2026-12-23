@@ -1,0 +1,5 @@
+SELECTION_CHANGE 0077ee50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCHeroCentre@@UAEPAXI@Z
+SELECTION_CHANGE 0077ee70 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CTCHeroCentre@@UAE@XZ
+SELECTION_CHANGE 00781cc0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCFlammable@@UAEPAXI@Z
+SELECTION_CHANGE 00781ce0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CTCFlammable@@UAE@XZ
+SELECTION_CHANGE summary: 58 rows measured, 54 unchanged, 4 changed, 0 not measured

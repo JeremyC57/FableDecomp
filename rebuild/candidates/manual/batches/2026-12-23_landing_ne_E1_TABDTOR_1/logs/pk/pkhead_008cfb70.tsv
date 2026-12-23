@@ -1,0 +1,4 @@
+# leaf ?Clone@CCreatureAction_TentacleStrikeLoop@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NEQ	NEQ	0062e900	b,c	pickany	5	123	n	n	??1CCombatActionBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??0CCreatureAction_TentacleStrikeLoop@@QAE@ABV0@@Z
+NOHOME_NEQ	NOHOME_NEQ	008cfae0	nohome	pickany	30	30	n	y	??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z

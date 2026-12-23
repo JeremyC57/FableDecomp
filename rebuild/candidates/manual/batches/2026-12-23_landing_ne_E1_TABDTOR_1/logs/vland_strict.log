@@ -1,0 +1,11 @@
+addr       parity           behav  name
+004db3db   WARN RELOC_NAME: ??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z -> 004a96f0 labelled 'CIntelligentPointer<class CThing>::CIntelligentPointer'
+004db3db   RELOCATION_MATCH PASS   CTCDiceGame
+
+WINS: 1
+  004db3db RELOCATION_MATCH CTCDiceGame::??0CTCDiceGame@@QAE@AAVCThing@@@Z
+addr       parity           behav  name
+007e4a50   RELOCATION_MATCH PASS   CTCCreditsUI
+
+WINS: 1
+  007e4a50 RELOCATION_MATCH CTCCreditsUI::??0CTCCreditsUI@@QAE@AAVCThing@@@Z

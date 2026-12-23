@@ -1,0 +1,12 @@
+??0?$CAllocProxy@PAX@@QAE@ABU?$CAllocator@PAX@@PAPAX@Z
+??0?$CAllocProxy@UCDefPointer@@@@QAE@ABU?$CAllocator@UCDefPointer@@@@PAUCDefPointer@@@Z
+??0?$CAllocator@PAX@@QAE@XZ
+??0?$CAllocator@UCDefPointer@@@@QAE@XZ
+??0?$CVector@PAX@@QAE@XZ
+??0?$CVector@UCDefPointer@@@@QAE@XZ
+??0?$CVectorBase@PAX@@QAE@ABU?$CAllocator@PAX@@@Z
+??0?$CVectorBase@UCDefPointer@@@@QAE@ABU?$CAllocator@UCDefPointer@@@@@Z
+??0CDefPointer@@QAE@XZ
+??0CRbTree@@QAE@XZ
+??0CRbTreeBase@@QAE@XZ
+??_GCTCCombat@@UAEPAXI@Z

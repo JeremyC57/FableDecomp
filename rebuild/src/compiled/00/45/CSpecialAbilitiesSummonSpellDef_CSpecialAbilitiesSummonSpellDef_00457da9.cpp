@@ -13,6 +13,7 @@
 // vector, then the two out-of-line CCharString default constructors in declaration order.
 // CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
 //   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+class CDefClassBase; class CPersistContext;
 class CDefString { public:                             // a def-name table index, -1 = none
     long m_index;
     CDefString() : m_index(-1) { }
@@ -44,7 +45,13 @@ public:
     void* m_pData;
 };
 
-class CSpecialAbilitiesSummonSpellDef : public CParentDefClassBase { public:
+class CSpecialAbilitiesSummonSpellDef : public CParentDefClassBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void Copy(const CDefClassBase *);
+    virtual unsigned long GetSizeofClass();
+    virtual void Transfer(CPersistContext &);
+ public:
     CRetailVector<float> TimeOfSummon;              // +0x3c
     CDefString           BaseSummonCreatureName;    // +0x48
     float                FadeInTime;                // +0x4c
@@ -53,8 +60,8 @@ class CSpecialAbilitiesSummonSpellDef : public CParentDefClassBase { public:
     CRetailVector<long>  SummonTintColour;          // +0x58
     CCharString          EyeLeftDummyPointName;     // +0x64
     CCharString          EyeRightDummyPointName;    // +0x68
-    virtual void v00();
     CSpecialAbilitiesSummonSpellDef();
+    public: virtual ~CSpecialAbilitiesSummonSpellDef();   // its own function in retail
 };
 
 CSpecialAbilitiesSummonSpellDef::CSpecialAbilitiesSummonSpellDef()

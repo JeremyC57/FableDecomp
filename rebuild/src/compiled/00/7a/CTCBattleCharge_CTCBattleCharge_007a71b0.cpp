@@ -20,6 +20,7 @@
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 #include "engine/EHeroAbility.h"   // NF34: ?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z (Ego_r + FableWin)
 #include "fable_compiler.h"
+class CCharString; enum ETCInterfaceType;
 class CThing;
 class CBaseObject;
 class CTCBase;
@@ -54,13 +55,12 @@ public:
 };
 
 struct CBaseIntelligentPointer {
-    virtual void v00();
+    virtual ~CBaseIntelligentPointer();             // 0x00A01C10
     CThing* m_pItem;                                // +0x04
     CBaseIntelligentPointer();                      // 0x00A01B10
     void SetPItem(CBaseObject* item);               // 0x00A01B90
 };
 template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
-    virtual void v00();
     CIntelligentPointer() : CBaseIntelligentPointer() {}
     CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
 };
@@ -139,7 +139,18 @@ template<class T> struct CVector {                  // retail STLport vector, 12
     CVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
 };
 
-class CTCBattleCharge : public CTCBase {            // vtable 0x0126CBFC
+class CTCBattleCharge : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCBattleCharge();
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+            // vtable 0x0126CBFC
 public:
     CIntelligentPointer<CThing> PTarget;            // +0x0c
     CDefPointer<const CSpecialAbilitiesBattleChargeDef> PDef;   // +0x14

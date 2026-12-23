@@ -15,6 +15,7 @@
 // as immediates).
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 class CThingCreatureBase;
 class CHeroCombatDef;
@@ -22,7 +23,15 @@ template<class T> class CDefPointer { public:
     T* Object;
     CDefPointer() : Object(0) { }
 };
-class CTCHeroRangedAttacks : public CTCBase { public:             // vtable 0x0126BAF4
+class CTCHeroRangedAttacks : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+ public:             // vtable 0x0126BAF4
     CThingCreatureBase* PParentCreature;            // +0x0c
     CDefPointer<const CHeroCombatDef> PHeroCombatDef;   // +0x10
     bool  FireCycleInProgress;                      // +0x14
@@ -43,6 +52,7 @@ class CTCHeroRangedAttacks : public CTCBase { public:             // vtable 0x01
     long  ProjectileWeaponFirstPersonZoomModeIndex; // +0x44
     unsigned long BowDrawbackSoundID;               // +0x48
     CTCHeroRangedAttacks(CThing& thing);
+    public: virtual ~CTCHeroRangedAttacks();   // its own function in retail
 };
 
 CTCHeroRangedAttacks::CTCHeroRangedAttacks(CThing& thing)

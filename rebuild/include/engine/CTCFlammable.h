@@ -23,6 +23,16 @@ private:
  void InitFirePoints();
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCFLAMMABLE_UNIT
+ // Opt-in (rows 0x00780820, 0x00781CE0, 0x00781CC0): the constructor and the other overrides in ??_7CTCFlammable@@6B@ 0x0126B1A4, all spelled
+ // as in FableWin.pdb. The destructor is not declared: Ego_r.pdb and FableWin.pdb flag it as compiler-generated. No layout change.
+ CTCFlammable(CThing& thing);                       //    0x00780820
+ virtual void OnInitialActivate();                  //  6 0x00780D20
+ virtual bool HasFrameUpdate() const;               //  8 0x007819F0
+ virtual void OnSetInLimbo(bool);                   // 16 0x007803F0
+ virtual ETCInterfaceType GetInterfaceType() const; // 21 0x007819C0
+ virtual CCharString GetClassTypeName() const;      // 22 0x007819D0
+#endif
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_FLAMMABLE;}
 #ifdef FABLE_RETAIL_CTCFLAMMABLE_GETCLOSESTFIREPOINTTO
  // Retail opt-in (p25Q, row 0x00780430; needs FABLE_RETAIL_CTCFLAMMABLE_FIREPOINTS): Ego_r.pdb

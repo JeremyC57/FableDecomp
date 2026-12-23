@@ -13,6 +13,7 @@
 // sizeof 0x20 (the landed factory 0x004DC620). No engine header.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CThing;
 
 class CVillageMemberDef;
@@ -28,11 +29,22 @@ struct CIntelligentPointer {
     CIntelligentPointer(CThing* thing);     // 0x004A96F0
 };
 
-class CTCVillageMember : public CTCBase { public:
+class CTCVillageMember : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void OnKill();
+    virtual void OnInitialActivate();
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool IsComponentSerialisable() const;
+ public:
     CDefPointerVillageMemberDef PDef;       // +0x0C
     CIntelligentPointer         PVillage;   // +0x10
     unsigned __int64            VillageUID; // +0x18
     CTCVillageMember(CThing& thing);
+    public: virtual ~CTCVillageMember();   // its own function in retail
 };
 
 CTCVillageMember::CTCVillageMember(CThing& thing)

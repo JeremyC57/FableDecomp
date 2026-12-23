@@ -1,0 +1,9 @@
+# leaf ?Clone@CCreatureAction_SummonerSheatheWeapon@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CBaseObject@@UAE@XZ
+NEQ	NEQ	00693ef0	b,c	pickany	5	289	n	n	??1CCreatureActionBase@@UAE@XZ
+NEQ	NEQ	0062e900	b,c	pickany	5	123	n	n	??1CCombatActionBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CCreatureAction_SheatheWeapons@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_SheatheWeapons@@UAE@XZ
+EQ	EQ	008cc3f0	b,c	pickany	30	30	n	y	??_GCCreatureAction_SheatheWeapons@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CCreatureAction_SummonerSheatheWeapon@@QAE@ABV0@@Z
+NOHOME_NEQ	NOHOME_NEQ	008cc4e0	nohome	pickany	30	30	n	y	??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z

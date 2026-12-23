@@ -1,0 +1,4 @@
+# leaf ??0CTCFlammable@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCFirePoint@NFire@@@@QAE@XZ
+EQ	EQ	00781cc0	b,c	pickany	30	30	n	y	??_GCTCFlammable@@UAEPAXI@Z

@@ -12,6 +12,7 @@
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; enum ETCInterfaceType;
 class CThing;
 
 struct CIntelligentPointer_CThing {                         // vptr + PData
@@ -20,10 +21,16 @@ struct CIntelligentPointer_CThing {                         // vptr + PData
     CIntelligentPointer_CThing(CThing* thing);              // 0x004A96F0
 };
 
-class CTCDiceGame : public CTCBase { public:
+class CTCDiceGame : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+ public:
     long                       NumberOfPlayers;             // +0x0c
     CIntelligentPointer_CThing CurrentPlayer;               // +0x10
     CTCDiceGame(CThing& parent);
+    public: virtual ~CTCDiceGame();   // its own function in retail
 };
 
 CTCDiceGame::CTCDiceGame(CThing& parent)

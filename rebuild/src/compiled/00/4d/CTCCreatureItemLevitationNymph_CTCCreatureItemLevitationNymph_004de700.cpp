@@ -10,25 +10,45 @@
 //   (RTTI .?AV?$CIntelligentPointer@$$CBVCThing@@@@).
 // Layout: Ego_r.pdb CTCCreatureItemLevitationNymph::PTarget at retail +0x28 (Ego_r.pdb +0x30: the base's list is 12 bytes there); the members before it have trivial constructors. CTCBase and the
 //   intelligent pointers are modelled locally as the landed TC constructors do (engine/CTCBase.h has no constructor), Review at landing.
-#pragma optimize("s", on)
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CCharString; enum ETCInterfaceType;
 class CThing;
-class C2DVector { public: float X, Y; };                  // 8 bytes, trivial
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-class CTCBase {                                            // retail 0x0C bytes
+// Fidelity: scaffolding, not retail: declared before the size pragma, so the deleting destructor of this pointer class gets the speed form of its home 0x0048A4F0.
+template <> inline CIntelligentPointer<const CThing>::~CIntelligentPointer() { }
+template <> inline CIntelligentPointer<const CThing>::CIntelligentPointer() { }
+FABLE_STATIC_ASSERT(sizeof(CIntelligentPointer<const CThing>) == 8);
+#pragma optimize("s", on)
+class C2DVector { public: float X, Y; };                  // 8 bytes, trivial
+class CTCCreatureItemLevitationBase : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
-    CTCBase(CThing& thing);                                // 0x00686800
-    virtual ~CTCBase();
-    CThing* ParentThing;                                   // +0x04
-    bool ToBeRemoved;                                      // +0x08
-    bool IsInGlobalUpdateTCs;                              // +0x09
-};
-class CTCCreatureItemLevitationBase : public CTCBase {    // retail 0x18 bytes (a 4-byte list and two words after CTCBase)
+    enum ELevitationLeaves;
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual CTCCreatureItemLevitationBase::ELevitationLeaves GetLeafType() const = 0;
+    virtual void DropItems();
+protected:
+    virtual long GetMaxNumItems() const = 0;
+    virtual void LeafUpdate();
+    // retail 0x18 bytes (a 4-byte list and two words after CTCBase)
 public:
     CTCCreatureItemLevitationBase(CThing& thing);          // 0x004DE6B6
     unsigned char _CTCCreatureItemLevitationBase[0x0C];    // +0x0C
+    public: virtual ~CTCCreatureItemLevitationBase();   // its own function in retail
 };
 class CTCCreatureItemLevitationNymph : public CTCCreatureItemLevitationBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual CCharString GetClassTypeName() const;
+    virtual CTCCreatureItemLevitationBase::ELevitationLeaves GetLeafType() const;
+protected:
+    virtual long GetMaxNumItems() const;
+    virtual void LeafUpdate();
+
 public:
     CTCCreatureItemLevitationNymph(CThing& thing);
     C2DVector NymphHoverXYDirectionFromTarget;              // +0x18

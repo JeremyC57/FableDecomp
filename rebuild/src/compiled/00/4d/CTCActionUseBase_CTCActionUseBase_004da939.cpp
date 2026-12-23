@@ -16,6 +16,7 @@
 
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CThing; enum ETCInterfaceType; enum EWhenToActivate;
 class CThing;
 class CActionUseDef;
 
@@ -25,10 +26,21 @@ class CDefPointer { public:
     CDefPointer() : m_pDef(0) { }
 };
 
-class CTCActionUseBase : public CTCBase { public:                   // vtable 0x0123F09C
+class CTCActionUseBase : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual void OnCreate();
+    virtual void OnInitialActivate();
+    virtual void OnActionUse(CThing &);
+    virtual EWhenToActivate GetWhenToActivate() const;
+    virtual bool IsUsableWhileThingPerformingAction() const;
+    virtual bool IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess() const;
+ public:                   // vtable 0x0123F09C
     CDefPointer<CActionUseDef> PActionUseDef;               // +0x0c
     bool                       Usable;                      // +0x10
     CTCActionUseBase(CThing& owner);
+    public: virtual ~CTCActionUseBase();   // its own function in retail
 };
 
 CTCActionUseBase::CTCActionUseBase(CThing& owner)

@@ -15,6 +15,7 @@
 // zero store). engine/CTCBase.h holds the layout only, so the base is modelled as `CTCBase_Calls`.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CThing;
 class CAIScratchpadDef;
 
@@ -31,7 +32,17 @@ class CDefPointer { public:
 
 #include "engine/C3DVector.h"
 
-class CTCAIScratchpad : public CTCBase { public:                    // vtable 0x0126D07C
+class CTCAIScratchpad : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+private:
+    virtual void OnCreate();
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool IsComponentSerialisable() const;
+ public:                    // vtable 0x0126D07C
     unsigned long  ThankingPhrase;                          // +0x0c
     unsigned long  IgnoringPhrase;                          // +0x10
     C3DVector      WanderCentrePoint;                       // +0x14
@@ -67,6 +78,7 @@ class CTCAIScratchpad : public CTCBase { public:                    // vtable 0x
     float          TargetingDistanceOffset;                 // +0x7c
     CDefPointer<CAIScratchpadDef> PDef;                     // +0x80
     CTCAIScratchpad(CThing& owner);
+    public: virtual ~CTCAIScratchpad();   // its own function in retail
 };
 
 CTCAIScratchpad::CTCAIScratchpad(CThing& owner)

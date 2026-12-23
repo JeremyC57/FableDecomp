@@ -1,0 +1,3 @@
+stand-in 004daee9 -> 004a96f0 ??0CIntelligentPointer@@QAE@PAVCThing@@@Z | home self ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+stand-in 004db3db -> 004a96f0 ??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z | home self ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+CALLTARGETS E1_TABDTOR_1: 226 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

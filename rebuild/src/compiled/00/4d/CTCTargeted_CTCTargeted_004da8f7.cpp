@@ -11,6 +11,7 @@
 // Shape: a size-optimised TU (`push dword ptr [esp+8]` pass-through of the owner): `#pragma optimize("s",on)`.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CThing;
 class CTargetingDef;
 
@@ -19,13 +20,23 @@ template<class T> class CDefPointer { public:
     CDefPointer() : Object(0) { }
 };
 
-class CTCTargeted : public CTCBase { public:               // vtable 0x0123F024
+class CTCTargeted : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual bool IsComponentSerialisable() const;
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+ public:               // vtable 0x0123F024
     unsigned long TargetingFlags;            // +0x0c
     bool          Targetable;                // +0x10
     bool          UseTargetGlow;             // +0x11
     bool          ValidTargetWithoutLOS;     // +0x12
     CDefPointer<const CTargetingDef> PTargetingDef;   // +0x14
     CTCTargeted(CThing& owner);
+    public: virtual ~CTCTargeted();   // its own function in retail
 };
 
 CTCTargeted::CTCTargeted(CThing& owner)

@@ -21256,7 +21256,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00781a80	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 00781b90	GetAllFireHelpers	CFlammableDef	unknown	undefined	0		0	yes	accepted									
 00781cc0	`scalar_deleting_destructor'	CTCFlammable	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\78\CLandscapeBackgroundPatch_vectordeletingdestructor_00781cc0.cpp
-00781ce0	~CEngineInternalPrimitiveMeshBase_00781ce0	CEngineInternalPrimitiveMeshBase_00781ce0	__thiscall	void	1	CEngineInternalPrimitiveMeshBase *	1	yes	accepted									
+00781ce0	~CTCFlammable	CTCFlammable	__thiscall	void	1	CEngineInternalPrimitiveMeshBase *	1	yes	accepted									
 00781d30	PushBack_CFirePoint_00781d30	_global	unknown	undefined	0		0	yes	accepted									
 00781d80	IsPositionActivated	CTCBoastingPosition	__thiscall	bool	2	CTCBoastingPosition *,long *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\78\CTCBoastingPosition_IsPositionActivated_00781d80.cpp
 00781da0	CTCBoastingPosition	CTCBoastingPosition	__thiscall	undefined	2	CTCBoastingPosition *,CThing *	0	yes	accepted									
