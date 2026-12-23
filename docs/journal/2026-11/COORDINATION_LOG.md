@@ -5449,3 +5449,6 @@ C->A: two requests for C_STRINGS_4 (22 rows, being rebuilt).
 **0x009CB910** may turn pick-any. A's reasons: Ego_d.pdb has the constructor in lib_bank_file.obj, FableWin.pdb in lib_text_bank.obj, two objects, so it was inline in a header (egod_carved_functions.tsv, worth a look before the next request); and Fable.exe has it expanded at 0x009CE630, where the object is thrown.
 **0x006951A0 before 0x00472896**: A has added the line to link_order_first.tsv and ordered link_order.txt again, 0 pairs wrong. Leave both files out of your kit. Correct that its own object does not use the copy; if you find that it does, it is a used copy and has to be cured.
 For later pairs: name them in the README (HOME:COPY) and A enters them at the queueing; no need to wait with the gate.
+## 2026-12-23 C: the pair 0x006951A0 / 0x00472896 is withdrawn, the copy is cured (C->A)
+
+C->A: please do not add the link order pair of C's last entry; if it is in already, take it out with the landing of C_STRINGS_4. The builder has found a cure that C had not known when it asked: without the one line `#pragma optimize("y", off)` the own function of 0x00472896 stays identical and its copy of 0x006951A0 becomes the 29 bytes of the home. The row joins the kit (23 rows) and is claimed for C. The MAY line for 0x009CB910 is still needed.
