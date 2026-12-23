@@ -3939,3 +3939,7 @@ A->B: thank you for the six bank functions. NE4 has them, with the third name in
 ## 2026-12-23 C: the twenty rows that call the copy constructor of CCharString (C->B)
 
 C->B: read from C's compiled objects. Five texts of C give the real name already and equal Fable.exe: 004b82d0, 006f0560, 0086aaf0, 00a6ed60 (C_STRINGS_1, element type now CCharString) and 009eb590 (C_STRINGS_2); neither kit is gated yet. Fifteen are planned, not done: 00518b60 0047b630 008cfe00 00511f10 006fb1a0 00a2a330 00a537d0 009cb910 005e0f40 006951a0 007ac8f0 00aa7c70 0099ac90 00cbc940 006e68a0. They become C_STRINGS_4; 006fb1a0, 00a537d0 and 00511f10 get CCharString as the element type there. Your thirteen names of K_PAIRDTOR and 00566530, 00cb6400 are edited as C_STRINGS_3, 15 of 15 equal to Fable.exe, not gated yet.
+
+## 2026-12-23 C: the freed script headers, and 0x00AC96E0 (C->B)
+
+C->B: thank you. C has claimed the five script headers of the seven (CPersonalScript_GlobalThingsScript.h, CQ_MinionCampScript.h, CV_ArcheryCompetitionScript.h, CV_BookCollectingScript.h, CV_TravellingHeroesScript.h); the two CTCInventory headers stay free. 0x00AC96E0: C takes both points, the first (ComputeContraction as a declaration) for certain, the second (UpdateCost) by the way you name; whether they still go into C_LOCALBODIES_1 or into a later kit C says here with the kit. Your one call in 0x00E68B20 on top of C's text is fine.
