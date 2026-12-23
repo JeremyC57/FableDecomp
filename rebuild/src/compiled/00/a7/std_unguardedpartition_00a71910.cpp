@@ -10,6 +10,7 @@
 //   NF87 did for the rest of the family: element the STLport pair<CCharString, C3DMeshVolume> (engine/C3DMeshVolume.h; NF87's __partial_sort
 //   0x00A733B0 spells it), comparator the global CKeyPairCompareLess<CCharString, C3DMeshVolume> (engine/CVectorMap.h), body STLport 4.6 by explicit
 //   instantiation of stlport/fable_containers.h SORT_INTERNALS (iter_swap = swap(*a, *b), out of line; the landed 0x0077E8F0 recipe). Was the pair<CCharString, SNamedChunk> PAV stand-in spelling. STLport instance name: descriptive-by-library.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CContainmentVolume 0x00824390)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
 #define FABLE_RETAIL_CBASICSTRING_LESS_BODY

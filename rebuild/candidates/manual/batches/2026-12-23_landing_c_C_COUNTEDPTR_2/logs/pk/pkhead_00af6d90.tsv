@@ -1,0 +1,7 @@
+# leaf ??$fill@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@U12@@std@@YIXPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@0ABU10@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??4CBaseClass@@QAEAAV0@ABV0@@Z
+NEQ	NEQ	00af5e10	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXXZ
+EQ	EQ	00af5e50	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00af6690	b	pickany	88	88	n	n	??4CComponentInstance@NParticleEngine@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??4?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@QAEAAU01@ABU01@@Z

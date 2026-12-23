@@ -1,0 +1,74 @@
+addr       parity           behav  name
+009e3090   RELOCATION_MATCH PASS   Reset
+00a33050   RELOCATION_MATCH PASS   __copy_backward
+00a34260   RELOCATION_MATCH PASS   __unguarded_partition
+00a34d80   RELOCATION_MATCH PASS   sort_heap
+00a703c0   RELOCATION_MATCH PASS   __unguarded_linear_insert
+00a708e0   RELOCATION_MATCH PASS   __push_heap
+00a71880   RELOCATION_MATCH PASS   __unguarded_partition
+00a71be0   RELOCATION_MATCH PASS   __pop_heap
+00a72aa0   RELOCATION_MATCH PASS   sort_heap
+00b8f950   RELOCATION_MATCH PASS   insert
+00b96280   RELOCATION_MATCH PASS   __copy_backward<CCountedPointer<CEngineSceneGrid> *, CCountedPointer<CEngineSceneGrid> *, int>
+
+WINS: 11
+  009e3090 RELOCATION_MATCH CCountedPointer<CFontDataBank>::?Reset@?$CCountedPointer@VCFontDataBank@@@@QAEXPAVCFontDataBank@@@Z
+  00a33050 RELOCATION_MATCH std::??$__copy_backward@PAU?$pair@KVC3DMeshVolume@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DMeshVolume@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00a34260 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@KVC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@std@@YIPAU?$pair@KVC3DMeshVolume@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@Z
+  00a34d80 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@KVC3DMeshVolume@@@std@@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@std@@YIXPAU?$pair@KVC3DMeshVolume@@@0@0V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@Z
+  00a703c0 RELOCATION_MATCH std::??$__unguarded_linear_insert@PAU?$pair@JVC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@std@@YIXPAU?$pair@JVC3DMeshVolume@@@0@U10@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@Z
+  00a708e0 RELOCATION_MATCH std::??$__push_heap@PAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@HU12@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@HHU10@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@Z
+  00a71880 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@JVC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@std@@YIPAU?$pair@JVC3DMeshVolume@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@Z
+  00a71be0 RELOCATION_MATCH std::??$__pop_heap@PAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@H@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@00U10@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@PAH@Z
+  00a72aa0 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@JVC3DMeshVolume@@@std@@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@std@@YIXPAU?$pair@JVC3DMeshVolume@@@0@0V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@Z
+  00b8f950 RELOCATION_MATCH std::vector::?insert@?$vector@U?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@V?$allocator@U?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@QAEPAU?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@2@PAU32@ABU32@@Z
+  00b96280 RELOCATION_MATCH std::??$__copy_backward@PAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSceneGrid@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+addr       parity           behav  name
+009fc950   RELOCATION_MATCH PASS   InitialiseAsSurface
+00a33250   RELOCATION_MATCH PASS   __unguarded_linear_insert
+00a34420   RELOCATION_MATCH PASS   __pop_heap
+00a5acc0   RELOCATION_MATCH PASS   pair<long,CCountedPointer<CContainmentVolume> >*,int>
+00a70540   RELOCATION_MATCH PASS   __unguarded_linear_insert
+00a70ab0   RELOCATION_MATCH PASS   __copy_backward
+00a71910   RELOCATION_MATCH PASS   __unguarded_partition
+00a728f0   RELOCATION_MATCH PASS   __linear_insert
+00a72b10   RELOCATION_MATCH PASS   sort_heap
+00b94bf0   RELOCATION_MATCH PASS   GetMapAt
+00b8ec90   WARN STANDIN_LEAF ??4?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@QAEAAU01@ABU01@@Z (catalog SCountedRecord_00b8ec90::operator=; names another function)
+00b8ec90   RELOCATION_MATCH PASS   operator=
+
+WINS: 11
+  009fc950 RELOCATION_MATCH CGraphicFrameData::?InitialiseAsSurface@CGraphicFrameData@@QAE_NABV?$CCountedPointer@VCTexture@@@@JJ_N1@Z
+  00a33250 RELOCATION_MATCH std::??$__unguarded_linear_insert@PAU?$pair@KVC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@std@@YIXPAU?$pair@KVC3DMeshVolume@@@0@U10@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@Z
+  00a34420 RELOCATION_MATCH std::??$__pop_heap@PAU?$pair@KVC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@H@std@@YIXPAU?$pair@KVC3DMeshVolume@@@0@00U10@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@PAH@Z
+  00a5acc0 RELOCATION_MATCH std::??$__copy@PBU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z
+  00a70540 RELOCATION_MATCH std::??$__unguarded_linear_insert@PAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@U10@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@Z
+  00a70ab0 RELOCATION_MATCH std::??$__copy_backward@PAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00a71910 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@std@@YIPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@PAU10@0U10@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@Z
+  00a728f0 RELOCATION_MATCH std::??$__linear_insert@PAU?$pair@JVC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@std@@YIXPAU?$pair@JVC3DMeshVolume@@@0@0U10@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@Z
+  00a72b10 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@0V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@Z
+  00b94bf0 RELOCATION_MATCH CEngineScene::?GetMapAt@CEngineScene@@QAEAAVCEngineSceneMap@@ABVC2DVector@@@Z
+  00b8ec90 RELOCATION_MATCH SCountedRecord_00b8ec90::??4?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@QAEAAU01@ABU01@@Z
+addr       parity           behav  name
+009fca40   RELOCATION_MATCH PASS   InitialiseAsSurfaceSection
+00a333a0   RELOCATION_MATCH PASS   __push_heap
+00a34820   RELOCATION_MATCH PASS   __linear_insert
+00a5b210   RELOCATION_MATCH PASS   OpenFromFile
+00a707d0   RELOCATION_MATCH PASS   __push_heap
+00a71370   RELOCATION_MATCH PASS   __adjust_heap
+00a71b40   RELOCATION_MATCH PASS   __pop_heap
+00a729b0   RELOCATION_MATCH PASS   __linear_insert
+00b8ef60   RELOCATION_MATCH PASS   pair<unsigned long, CCountedPointer<CVertexBufferWin32>> *, int>
+00b95aa0   RELOCATION_MATCH PASS   Reset
+
+WINS: 10
+  009fca40 RELOCATION_MATCH CGraphicFrameData::?InitialiseAsSurfaceSection@CGraphicFrameData@@QAE_NABV?$CCountedPointer@VCTexture@@@@MMJJ_N1@Z
+  00a333a0 RELOCATION_MATCH std::??$__push_heap@PAU?$pair@KVC3DMeshVolume@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@std@@YIXPAU?$pair@KVC3DMeshVolume@@@0@HHU10@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@Z
+  00a34820 RELOCATION_MATCH std::??$__linear_insert@PAU?$pair@KVC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@std@@YIXPAU?$pair@KVC3DMeshVolume@@@0@0U10@V?$CKeyPairCompareLess@KVC3DMeshVolume@@@@@Z
+  00a5b210 RELOCATION_MATCH CCachedFile::?OpenFromFile@CCachedFile@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z
+  00a707d0 RELOCATION_MATCH std::??$__push_heap@PAU?$pair@JVC3DMeshVolume@@@std@@HU12@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@std@@YIXPAU?$pair@JVC3DMeshVolume@@@0@HHU10@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@Z
+  00a71370 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@HU12@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@HHU10@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@Z
+  00a71b40 RELOCATION_MATCH std::??$__pop_heap@PAU?$pair@JVC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@H@std@@YIXPAU?$pair@JVC3DMeshVolume@@@0@00U10@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@PAH@Z
+  00a729b0 RELOCATION_MATCH std::??$__linear_insert@PAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@0U10@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@Z
+  00b8ef60 RELOCATION_MATCH std::??$__copy_backward@PAU?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@PAU12@H@std@@YIPAU?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00b95aa0 RELOCATION_MATCH CCountedPointer<CEngineSceneMap>::?Reset@?$CCountedPointer@VCEngineSceneMap@@@@QAEXPAVCEngineSceneMap@@@Z

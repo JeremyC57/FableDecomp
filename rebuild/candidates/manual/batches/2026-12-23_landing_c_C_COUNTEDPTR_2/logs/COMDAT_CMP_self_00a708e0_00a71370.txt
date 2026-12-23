@@ -1,0 +1,15 @@
+selection	2	2	same
+size	292	292	same
+value	0	0	same
+bytes	e521c2d001c692ca9ef29460d55540cc6673b080	e521c2d001c692ca9ef29460d55540cc6673b080	same
+relocs	9	9	same
+  reloc	+46	type 20	??M?$CBasicString@D@@QBE_NABV0@@Z
+  reloc	+57	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+65	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+8f	type 20	??3@YAXPAX@Z
+  reloc	+cc	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+d9	type 20	??4C3DMeshVolume@@QAEAAV0@ABV0@@Z
+  reloc	+fd	type 20	??3@YAXPAX@Z
+  reloc	+111	type 20	??1CCharString@@QAE@XZ
+  reloc	+11a	type 20	??1CCharString@@QAE@XZ
+IDENTICAL
