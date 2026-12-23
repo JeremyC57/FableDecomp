@@ -1,0 +1,12 @@
+address	name	evidence
+00440bd0	std::__destroy_aux	STLport 4.6 instantiation from the shared header; element pair<C3DVector,CCharString>
+004d799a	CCountedPointer<CTCLightningNode::CLightningBranch>::ReleaseData	FableWin.pdb 0x01C43B66
+0053cc6a	std::__destroy_aux	STLport 4.6 instantiation from the shared header; element map<unsigned long,NUISystem::CUIState>
+0053cda0	std::vector<std::map<unsigned long,NUISystem::CUIState> >::_M_clear	STLport 4.6 instantiation from the shared header; only caller _M_insert_overflow 0x0053CEF6
+005b26e9	std::__destroy_aux	STLport 4.6 instantiation from the shared header; element CDefPointer<const CThingBaseDef>
+005bc0a3	std::vector<std::vector<std::pair<long,long> > >::_M_clear	STLport 4.6 instantiation from the shared header; only caller _M_insert_overflow 0x005BC0FB
+00c540e0	CSalReverb::AddSwInput	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol, same body, slot 4 of 0x012B95A8, 0x012B95C4, 0x012B89C8, 0x012BEDF4; no PDB name
+00c540f0	CSalBaseReverb::GetFrame	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol, slot 7 of 0x012B95C4, 0x012B89C8; no PDB name
+00c6ac00	CSalReverb::Release	name of the derived class's override in the same slot (slot 2 of 0x012B95C4 against slot 2 of 0x012B89C8, 0x00C54170); the SDK has no body for the base class; no PDB name
+00c6ac10	CSalReverb::IsSoftware	GameCODA SDK 2.10 CODAApi.lib SalBaseReverb.obj defines this symbol, same body, slot 3 of 0x012B95A8, 0x012B95C4, 0x012BEDF4; no PDB name
+00c71740	CSalOpenALReverb::Process	GameCODA SDK 2.10 CODAApi.lib SalOpenALReverb.obj defines this symbol, same body, slot 6 of 0x012BEDF4; no PDB name

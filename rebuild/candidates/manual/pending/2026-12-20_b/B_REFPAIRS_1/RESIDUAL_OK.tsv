@@ -1,0 +1,6 @@
+symbol	reason
+?Dtor_005b1b5e@CFlash@@QAEXH@Z	respell_batch: the text census greps `CFlash::Dtor_005b1b5e`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005B1B5E
+_Forward	respell_batch: the text census greps `?::?`, which also matches 2018 other landed rows and 828 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004DA6F7
+?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	respell_batch: the text census greps `?::?`, which also matches 18 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0053CDA0
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	respell_batch: the text census greps `?::?`, which also matches 15 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005BC080
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	respell_batch: the text census greps `?::?`, which also matches 15 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005BC0A3

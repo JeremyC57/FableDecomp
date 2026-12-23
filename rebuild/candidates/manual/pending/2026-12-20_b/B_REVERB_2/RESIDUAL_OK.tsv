@@ -1,0 +1,7 @@
+symbol	reason
+?s_pOps@CDspObject@@2PAVCReverbFns@@A	respell_batch: the text census greps `CDspObject::s_pOps`, which also matches 0 other landed rows and 7 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0143CCDC
+?s_pSharedTable@CVtable_012BF050@@2PAXA	respell_batch: the text census greps `CVtable_012BF050::s_pSharedTable`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0143CCDC
+?s_refCount@CDspObject@@2JA	respell_batch: the text census greps `CDspObject::s_refCount`, which also matches 0 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0143CCE0
+?s_refCount@CVtable_012BF050@@2JA	respell_batch: the text census greps `CVtable_012BF050::s_refCount`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0143CCE0
+?StartBlend@CVtable_012bf0c8@@QAEXXZ	respell_batch: the text census greps `CVtable_012bf0c8::StartBlend`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C77410
+?StopBlend@CVtable_012bf0c8@@QAEXXZ	respell_batch: the text census greps `CVtable_012bf0c8::StopBlend`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C77430
