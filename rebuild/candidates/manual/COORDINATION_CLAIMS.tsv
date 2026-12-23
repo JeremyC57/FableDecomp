@@ -5065,3 +5065,4 @@ date	account	item	kind	status	note
 2026-12-23	C	00472896	naming	claimed	C_STRINGS_4: one pragma line goes, so its copy of 0x006951A0 becomes retail's
 2026-12-23	C	00bbea30	naming	claimed	C_COMP_2: text unchanged, object reached by the header of 0x00BBEAF0
 2026-12-23	C	rebuild/include/engine/CTCShapeManager.h,rebuild/include/engine/NShape_STLHelpers.h,rebuild/include/engine/CChunkedFileSuperChunk.h,rebuild/include/engine/C3DMeshFilePartitionChunk.h	naming	claimed	C_SHAPES_1 and C_CHUNKEDFILE_1 (B's hand-over): opt-ins, off by default
+2026-12-23	C	rebuild/include/engine/CLandscapeBackgroundTreeNode.h	naming	claimed	deleting destructor of the class frees through FreeVirtual (0x00BF6E20); later small kit of CB2
