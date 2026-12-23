@@ -1,0 +1,8 @@
+address	field	old	new
+00471a4f	Module	_global	std::vector<std::pair<unsigned long, CAnimationEntry> >
+005e31f0	Module	_global	std::vector<std::pair<unsigned long, CAnimationEntry> >
+005e34b0	Module	_global	std
+005e3620	Module	CKeyedCountedList	CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >
+005e3cd0	Module	_global	std
+0069d2b0	Module	_global	std
+00ad90c0	Module	CByteVectorTreePair00ad90c0	CVertexGroupBlock

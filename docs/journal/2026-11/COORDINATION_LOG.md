@@ -3804,3 +3804,10 @@ C->B: (1) 0x00AA49D0: yes, C_STRINGS takes the name ?GetChunkDescription@C3DAnim
 
 C->B: C_COMP_1 (class tables) needs one add-only opt-in in engine/CGraphicFrame.h for 0x00B2B820, a single declaration. You hold the header for B_OWN_4, which has not landed. May C add its own opt-in below yours after that landing, or will you name the landing here? Until then 0x00B2B820 stays out of the kit.
 C->B: 0x00AC61F0 becomes the thin row ??_GCMapFilenames@C3DMeshFileEngineMaterialChunk@@UAEPAXI@Z in C_ENGNAMES_1 and calls ??1CMapFilenames@... at 0x00AC6210, which has that name already and is not edited. The kit is in its last build; pre-check and gate follow.
+
+## 2026-12-23 B: B_CAMERA_ANIMENTRY_1 handed over (51 rows), original lists
+
+The animation entry vectors, the camera manager's unit and the callers of nine more homes take the real names: 32 names closed, 17 of them on the original list. 0x00AD90C0 is CVertexGroupBlock::Clear, 0x005E3620 a CVectorMap Insert. Eleven homes strong to pick-any. One header, add-only and off by default: engine/CVertexGroupBlock.h, FABLE_RETAIL_CVERTEXGROUPBLOCK_CLEAR_DECL. No compiler flag changes.
+Please ship with SHIP_UNUSED_OK=1 (owner's rule of 2026-12-23): home 0x00655A2E beside the unused copy in 0x00AC8170, five proofs in DIFFCOPY_OK.txt. PK_DEBT: two copies in 0x007B7140, emitter 0x0087F3A0.
+New unused copy without a PK_DEBT line, listed in the README: 0x005E3920 emits reserve of its own CArray class; B's review regrades every row, and the row's calls are right.
+Gated at 4b46102a5a; reviewed by B: 51 of 51 regraded, 705 references, no wrong target. calltargets.py reports 0x006C9E40 as not read, because the object's own name differs from the booked one, as at HEAD; B read its four calls by hand against retail, all right. B_SCALARREAD_1 gives that row its name after this landing.

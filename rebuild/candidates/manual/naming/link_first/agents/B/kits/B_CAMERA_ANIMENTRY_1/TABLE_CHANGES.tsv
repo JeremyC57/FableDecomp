@@ -1,0 +1,64 @@
+action	symbol	target	witness	note
+delete	??$GetDef@$$CBVCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	0056d0c0	0069a010	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (0069a010)
+delete	??$GetDef@$$CBVCCameraModeDef@@@CGameDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	0056d0c0	0069a1a0	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (0069a1a0)
+delete	??$GetSubDef@$$CBVCCrateStackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCrateStackDef@@@@@Z	0065f7b4	007b7140	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (007b7140)
+delete	??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z	0065f604	006594bb	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (006594bb)
+delete	??$__copy@PBV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCCameraModeDef@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	0069cb80	0069a1a0	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (0069a1a0)
+delete	??0CCameraModePointer@@QAE@ABU0@@Z	0056c050	00698e40	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00698e40)
+delete	??A?$map@KVCUIState@NUISystem@@@std@@QAEAAVCUIState@NUISystem@@ABK@Z	0042d5b1	00545b10	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00545b10)
+delete	??ACStateMap@NUISystem@@QAEAAUSComponentState@1@ABK@Z	0042d5b1	00427f31	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00427f31,0042819a)
+delete	??ACStateMap@NUISystem@@QAEAAVCUIState@1@ABK@Z	0042d5b1	00555440	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00555440,005556f0)
+delete	?AddMeleeCameraMode@CGameCameraManager@@QAEXXZ	0069a8b0	0069b610	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (0069b610)
+delete	?AllocMain@CBaseInit@NCameraModes@@QAEPAVCBase@2@PAVCGameCameraManager@@AAUCDefPointer_CCameraModeDef@@@Z	0084d270	00698840	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00698840)
+delete	?AutoTinyFinishRead_00454404@@YIXPAX0PAD@Z	00454404	00471a4f	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00471a4f)
+delete	?CopyDown@@YIPAUSAnimationPair@@PAU1@00ABUSCopyTag@@PAJ@Z	005e18b0	005e3170	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e3170)
+delete	?DestroyBlocks@@YIXPAVCVertexGroupBlock@@0ABU__false_type@@@Z	00adc190	00ad9b20	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00ad9b20)
+delete	?DestroyRange@@YIXPAUSAnimationPair@@0ABU__false_type@@@Z	00454404	005e3170	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e3170,005e3920)
+delete	?DestroyRange@@YIXPAUSPair@@0ABUSAlloc@@@Z	00454404	00471865	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00471865)
+delete	?EraseSubtree@CRetailTree@@QAEXPAUnode@1@@Z	004507a1	00ad90c0	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00ad90c0)
+delete	?FinalInsertionSort_005e34b0@@YIXPAUSElement20@@0USCompare@@@Z	005e34b0	005e3cd0	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e3cd0)
+delete	?GetDef@CGameDefinitionManager@@QAE_NJPAUCCameraDefPointer@@@Z	0056d0c0	00698e40	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00698e40)
+delete	?GetSubDef_0065f604@CDefClassBase@@QAE_NAAU?$CDefOut@VCEntitySoundDef@@@@@Z	0065f604	0066b1d0	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (0066b1d0)
+delete	?InsertOverflow@CEntryVector@@QAEXPAUSKeyedEntry@@ABU2@ABUSScalarTag@@K_N@Z	005e29d0	005e3620	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e3620)
+delete	?InsertionSort_005e2e50@@YIXPAUSElement20@@0USCompare@@@Z	005e2e50	005e34b0	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e34b0)
+delete	?IntrosortLoop_005e3b50@@YIXPAUSElement20@@00JUSCompare@@@Z	005e3b50	005e3cd0	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e3cd0)
+delete	?PlayCameraSoundThroughObservedThing@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z	00698a30	00698e40	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00698e40)
+delete	?PreparePendingMode@CGameCameraManager@@QAEXUCCameraDefPointer@@@Z	00698840	00698c30	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00698c30,00698e40)
+delete	?PreparePendingMode@CGameCameraManager@@QAEXUCDefPointer_CCameraModeDef@@@Z	00698840	006988b0	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00698840,006988b0)
+delete	?SetCameraManagerDef@CGameCameraManager@@QAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	0069a850	0069a8b0	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (0069a8b0)
+delete	?SetCameraManagerDef@CGameCameraManager@@QAEXABV?$CDefPointer@VCCameraManagerDef@@@@@Z	0069a850	0069a920	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (0069a920,0069ac90)
+delete	?SetCameraMode@CGameCameraManager@@QAEXUCCameraModePointer@@@Z	00697e20	00698e40	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00698e40)
+delete	?TransferBinaryIn@?$CPersistTraits@J@@QAEXPAVCDataInputStream@@PAJ@Z	0040fe60	0046c3b9	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (0046c3b9)
+delete	?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z	0040fe60	00463732	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00463732,006c9e40)
+delete	?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAVCMemoryDataInputStream@@PAJ@Z	0040fe60	006dba50	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (006dba50)
+delete	?UnguardedInsertionSortAux_005e1ac0@@YIXPAUSElement20@@00USCompare@@@Z	005e1ac0	005e34b0	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e34b0)
+delete	?_Destroy@Row005e31f0@@YIXPAUElement@1@0AB_N@Z	00454404	005e31f0	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e31f0)
+rewitness	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$less@K@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z	004507a1	00adcb90	respell_batch: 0x00ADCB90 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+rewitness	?_M_erase@CGroupToIndexMap@@QAEXPAUCRbNode@@@Z	004507a1	00ada240	respell_batch: 0x00ADA240 still references this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	?_M_insert_overflow@?$vector@U?$pair@MW4EConversationAttitude@@@@@@QAEXPAU?$pair@MW4EConversationAttitude@@@@ABU2@ABU__false_type@@I_N@Z	004d1250	004d1e20	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (004d1e20)
+delete	?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAEXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@ABU2@ABU__false_type@@I_N@Z	005e29d0	005e3110	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e3110)
+delete	?_M_range_insert@?$CArray@USAnimationPair@@@@QAEXPAUSAnimationPair@@00ABUforward_iterator_tag@@@Z	005e2c20	005e3920	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e3920)
+delete	?__copy_backward@@YIPAU?$pair@KVCAnimationEntry@@@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	005e0e70	005e2770	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e2770)
+delete	?__linear_insert@@YIXPAU?$pair@KVCAnimationEntry@@@@0U1@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z	005e2770	005e2e50	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e2770,005e2e50)
+delete	?__unguarded_linear_insert@@YIXPAU?$pair@KVCAnimationEntry@@@@U1@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z	005e10b0	005e2770	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e10b0,005e2770)
+delete	?__uninitialized_copy@Row005e31f0@@YIPAUElement@1@PAU21@00AB_N@Z	005e16f0	005e31f0	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e31f0)
+delete	?__uninitialized_fill_n@Row005e31f0@@YIPAUElement@1@PAU21@IABU21@AB_N@Z	005e1740	005e31f0	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e31f0)
+delete	?erase@MyList@@QAE?AUListIt@@U2@@Z	00429b02	00655a2e	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00655a2e)
+delete	?reserve@?$CArray@USAnimationPair@@@@QAEXK@Z	005e2b30	005e3920	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (005e3920)
+delete	@CGlobalDef_dtor_0f4@4	004543af	00458a4f	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00458a4f)
+delete	@CGlobalDef_dtor_100@4	00414ea0	00458a4f	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00458a4f)
+delete	@CGlobalDef_dtor_10c@4	0045322c	00458a4f	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00458a4f)
+delete	@CGlobalDef_dtor_shared@4	0099eae0	00458a4f	respell_batch B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (00458a4f)
+add	?Insert@?$CVectorMap@MW4EConversationAttitude@@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@@QAEXABMABW4EConversationAttitude@@@Z	004d1e20	004d1e20	respell_batch B_CAMERA_ANIMENTRY_1: the PDB spelling, bound by 004d1e20
+add	??$__linear_insert@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0U10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z	005e2770	005e2770	respell_batch B_CAMERA_ANIMENTRY_1: the PDB spelling, bound by 005e2770
+add	??$__insertion_sort@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z	005e2e50	005e2e50	respell_batch B_CAMERA_ANIMENTRY_1: the PDB spelling, bound by 005e2e50
+add	??$__final_insertion_sort@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z	005e34b0	005e34b0	respell_batch B_CAMERA_ANIMENTRY_1: the PDB spelling, bound by 005e34b0
+add	??$__unguarded_insertion_sort_aux@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@00V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z	005e1ac0	005e34b0	respell_batch B_CAMERA_ANIMENTRY_1: the PDB spelling, bound by 005e34b0
+add	?Insert@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAEXABW4EAnimComponent@@ABV?$CIVCountedPointer@VCAnimComponentBase@@@@@Z	005e3620	005e3620	respell_batch B_CAMERA_ANIMENTRY_1: the PDB spelling, bound by 005e3620
+add	??$sort@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z	005e3cd0	005e3cd0	respell_batch B_CAMERA_ANIMENTRY_1: the PDB spelling, bound by 005e3cd0
+add	?SetCameraManagerDef@CGameCameraManager@@AAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	0069a850	0069a850	respell_batch B_CAMERA_ANIMENTRY_1: the PDB spelling, bound by 0069a850
+add	??$GetDef@VCCameraManagerDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	0069ce80	0069a8b0	respell_batch B_CAMERA_ANIMENTRY_1: the PDB spelling, bound by 0069a8b0
+add	?Clear@CVertexGroupBlock@@QAEXXZ	00ad90c0	00ad90c0	respell_batch B_CAMERA_ANIMENTRY_1: the PDB spelling, bound by 00ad90c0
+add	?clear@?$_List_base@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEXXZ	00adc250	00adc250	respell_batch B_CAMERA_ANIMENTRY_1: the PDB spelling, bound by 00adc250
+delete	?GetDef@CDefinitionManager@@QAE_NJAAV?$CDefPointer@VCCameraManagerDef@@@@@Z	0069ce80	0069a920	B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (0069a920 0069ac90)
+delete	?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	0069ce80	0069a8b0	B_CAMERA_ANIMENTRY_1: every binder of this spelling is respelt (0069a8b0)
