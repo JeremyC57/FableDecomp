@@ -1,0 +1,67 @@
+[step 0] 13:57:43 +1s
+[step 0b] 13:57:55 +13s
+[step 0e] 13:57:57 +15s
+header snapshot: 0 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 13:57:59 +17s
+include_gate: 0 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 1 file(s)
+placeholder_gate: 1 staged files, 0 new placeholder identifiers
+[step 1e] 13:58:00 +17s
+header policy: 0 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 13:58:00 +18s
+oracle edits 0
+rows: 0; owners: 0
+[step 2] 13:58:01 +19s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 13:58:02 +20s
+strict headers: 0 rows, 0 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 0 owners, 0 the regrade refuses
+[step 3] 13:58:03 +21s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 786, now 786; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+names with several addresses: 27 (HEAD 27)
+[step 3d] 13:58:03 +21s
+orphan check: 0 symbols lose their last address
+[step 3b] 13:58:05 +23s
+# residual binders: 0
+[step 4] 13:58:05 +23s
+regrade 0 / 0 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 13:58:06 +24s
+CALLTARGETS C_CREATUREMODEHDR_1: 0 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 13:58:07 +25s
+ROWDATA C_CREATUREMODEHDR_1: header-only kit, no row to read
+[step 4b] 13:58:07 +25s
+header includers to check 535 via 27 headers
+header equivalence: 535 includers, 0 differ (kit rows only: yes)
+[step 4w] 13:58:27 +45s
+datum witnesses: none
+[step 4p] 13:58:27 +45s
+einit proc anchors: none; einit thunks: none
+[step 5] 13:58:27 +45s
+pk_all EQ 0 NOADDR 0 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 13:58:27 +45s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 13:58:27 +45s
+[step 7] 13:58:27 +45s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 13:58:27 +45s
+[step 7d] 13:58:27 +45s
+[step 7b] 13:58:27 +45s
+[step 8] 13:58:27 +45s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 13:58:43 +61s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 13:58:43 +61s
+[step end] 13:58:43 +61s
+steps (s): 0=12 0b=2 0e=2 1=0 1e=1 1b=1 2=1 2b=1 3=0 3d=2 3b=0 4=1 4c=1 4d=0 4b=20 4w=0 4p=0 5=0 6=0 6b=0 7=0 7c=0 7d=0 7b=0 8=16 9=0 10=0 total=61
+KIT_C_CREATUREMODEHDR_1_GATES_PASS
