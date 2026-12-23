@@ -1,0 +1,114 @@
+action	symbol	target	witness	note
+delete	?AudioSystem_SetListenerTarget@@YGXPAX@Z	00c336f0	00c1bed0	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c1bed0,00c336f0)
+delete	?CUnprovenForwarder_00c33820@@YGXPAX@Z	00c33820	00c1c230	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c1c230,00c33820)
+delete	?CUnprovenMethod_00c3d310@CUnprovenSingleton_0143bb58@@QAEXPAX@Z	00c3d310	00c33600	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c33600)
+delete	?CUnprovenMethod_00c3d660@CUnprovenSingleton_0143bb58@@QAEXPAX@Z	00c3d660	00c33820	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c33820)
+delete	?CreateVoice@@YGPAXXZ	00c33810	00c1c700	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c1c700)
+delete	?FreeBlockC_00c35980@@YGXPAX@Z	00c35980	00c27a60	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c27a60,0121343b)
+rewitness	?GetDefaultSettings@@YGXPAUCDefaultSettings@@@Z	00c33400	00c1c030	respell_batch GEN_CODA_1: the witness is respelt; 2 binders remain
+delete	?GetFirstInfo@CAudioDevice@@QAEKXZ	00c3ea60	00c33590	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c33590)
+delete	?GetOutputMode@CCodaSystem@@QAEJXZ	00c3ea60	00c59960	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c59960,00c599c0)
+delete	?GetSecondInfo@CAudioDevice@@QAEKXZ	00c3ea80	00c33590	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c33590)
+delete	?InitTimerGlobals@@YAXXZ	00c33770	00c1c1a0	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c1c1a0,00c33770)
+delete	?Initialise@CAudioSystem@@QAE_NKPBX@Z	00c3dfd0	00c334d0	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c334d0)
+delete	?Invoke_00c3d470@AutoTinyThunkTarget@@QAEXXZ	00c3d470	00c336a0	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c336a0)
+delete	?Invoke_00c3d610@AutoTinyThunkTarget@@QAEXXZ	00c3d610	00c35980	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c35980)
+delete	?Invoke_00c3dcd0@AutoTinyThunkTarget@@QAEXXZ	00c3dcd0	00c33810	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c33810)
+delete	?LookupSteeringWorldEntry@@YIPAUCSteeringWorldEntry@@PAX0@Z	00c1c1a0	00c096e0	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c096e0)
+delete	?NoOp@@YGXK@Z	00c333e0	00c1c1a0	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c1c1a0)
+delete	?PrepareDescriptor@@YGXPAUCTimerDescriptor@@@Z	00c33470	00c1c1a0	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c1c1a0)
+delete	?PushFree@CNodePool_00c3d660@@QAEXPAUCMorphEvent_00c3d660@@@Z	00c3ca00	00c3d660	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c3d660)
+delete	?QueryDevice@@YGXPAJ0@Z	00c33590	00c1c700	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c1c700)
+delete	?RegisterDescriptor@@YGPAXKPAUCTimerDescriptor@@@Z	00c334d0	00c1c1a0	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c1c1a0)
+delete	?RemoveActive@CNodePool_00c3d660@@QAEXPAUCMorphEvent_00c3d660@@@Z	00c3c9e0	00c3d660	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c3d660)
+delete	?SetCallback@@YGXPAX@Z	00c33670	00c1c700	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c1c700)
+delete	?SetModeFlags@CAudioSystem@@QAEXK@Z	00c3db80	00c33dc0	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c33dc0)
+delete	?SetOutputFlags@CAudioSystem@@QAEXK@Z	00c3da60	00c35ec0	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c35ec0)
+delete	?SetSource@CAudioObject@@QAE_NPAUCAudioSource@@@Z	00c43e20	00c35990	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c35990)
+delete	?SetStreamFlags@@YGXJ@Z	00c33600	00c1c700	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c1c700)
+delete	?g_AutoTinyThunkObject@@3UAutoTinyThunkTarget@@A	0143bb58	00c336a0	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c336a0,00c33810,00c35980)
+delete	?g_CUnprovenSingleton_0143bb58@@3VCUnprovenSingleton_0143bb58@@A	0143bb58	00c33600	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c33600,00c33820)
+delete	?g_ErrorState@@3UCErrorState@@A	0143bb58	00c44360	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c44360)
+delete	?g_allocInstance@@3UAlloc@@A	0143bb58	00c33670	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c33670)
+delete	?g_audioSystem@@3UCAudioSystem@@A	0143bb58	00c334d0	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c334d0,00c33590,00c336f0,00c33dc0,00c35990,00c35a10,00c35ec0)
+delete	?g_pCodaSystem@@3PAVCCodaSystem@@A	0143bc2c	00c59960	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c59960,00c599c0)
+delete	?g_resultLog_0143bb58@@3UCResultLog_0143bb58@@A	0143bb58	00c3cd00	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c3cd00)
+delete	@RealConsVal@12	00c3d3e0	00c33670	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c33670)
+delete	_Callback_00C3E260	00c3e260	00c33470	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c33470)
+delete	_CreateSource_00c35ec0@4	00c35ec0	00c49820	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c49820,01215bdd,01215be5,01215bf0,01215bfb,01215c06,01215c0e,01215c19)
+delete	_DestroySource_00c49650@4	00c35980	00c49650	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c49650,01215b9a,01215ba2,01215bad,01215bb8,01215bc3,01215bcb)
+delete	_Flush_00c336a0	00c336a0	00c1c110	respell_batch GEN_CODA_1: every binder of this spelling is respelt (00c1c110,01212460)
+add	?CreateCodaContext@@YIPAXPAXK@Z	00c1c1a0	00c096e0	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c096e0
+add	_CODA_SetHeadroom@4	00c336f0	00c1bed0	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c1bed0
+add	_CODA_Process@0	00c336a0	00c1c110	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c1c110
+add	_CODA_DebugSetMessages@4	00c333e0	00c1c1a0	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c1c1a0
+add	_CODA_GetPlatformDefaults@4	00c33470	00c1c1a0	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c1c1a0
+add	_CODA_Create@8	00c334d0	00c1c1a0	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c1c1a0
+add	_CODA_HRTFFull@0	00c33770	00c1c1a0	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c1c1a0
+add	_CODA_ListenerRelease@4	00c33820	00c1c230	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c1c230
+add	_CODA_GetOutputConfig@8	00c33590	00c1c700	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c1c700
+add	_CODA_SetCoordinateSystem@4	00c33600	00c1c700	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c1c700
+add	_CODA_SetMacroFXFactor@4	00c33670	00c1c700	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c1c700
+add	_CODA_ListenerCreate@0	00c33810	00c1c700	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c1c700
+add	_CODA_SourceRelease@4	00c35980	00c27a60	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c27a60
+add	_SAL_GetPlatformDefaults	00c3e260	00c33470	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c33470
+add	?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	00c3dfd0	00c334d0	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c334d0
+add	?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ	00c3ea60	00c33590	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c33590
+add	?GetSpeakerSeparation@CSalPlatform@@QBEHXZ	00c3ea80	00c33590	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c33590
+add	?SetCoords@CCodaContext@@QAEXW4CCOORDINATES@@@Z	00c3d310	00c33600	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c33600
+add	?SetMacroFxFactor@CCodaContext@@QAEXM@Z	00c3d3e0	00c33670	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c33670
+add	?Process@CCodaContext@@QAEXXZ	00c3d470	00c336a0	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c336a0
+add	?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ	00c3dcd0	00c33810	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c33810
+add	?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z	00c3d660	00c33820	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c33820
+add	_CODA_3DSourceCreate@4	00c33dc0	00c33dc0	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c33dc0
+add	?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z	00c3db80	00c33dc0	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c33dc0
+add	_CODA_SourceSetBuffer@8	00c35990	00c35990	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c35990
+add	_CODA_2DSourceCreate@4	00c35ec0	00c35ec0	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c35ec0
+add	?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z	00c3da60	00c35ec0	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c35ec0
+add	?CreateHw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	00c3ec30	00c3ec30	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c3ec30
+add	?Create@CCodaListener@@QAE_NXZ	00c40410	00c40410	respell_batch GEN_CODA_1: the PDB spelling, bound by 00c40410
+delete	??0CMaster_00c4d340@@QAE@XZ	00c3e520	00c4d340	GEN_CODA_1: every row that used this name is respelt (00c4d340)
+delete	??2CSystemDevice@@SAPAXI@Z	00c3c360	00c3fd20	GEN_CODA_1: every row that used this name is respelt (00c3fd20)
+delete	??_7CMorphAction_00c3dcd0@@6B@	012b5a80	00c3dcd0	GEN_CODA_1: every row that used this name is respelt (00c3ce50,00c3dcd0)
+delete	??_7CSystemDevice@@6B@	012b5bb0	00c3fd20	GEN_CODA_1: every row that used this name is respelt (00c3fd20)
+delete	?Discard@CTCHeroStats_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z	00c3d660	00c3dcd0	GEN_CODA_1: every row that used this name is respelt (00c3dcd0)
+delete	?GetDefaultSystemInitParams@@YAXPAUSSystemInitParams@@@Z	00c3e260	00c3fd20	GEN_CODA_1: every row that used this name is respelt (00c3fd20)
+delete	?Init@CAction_00c3dcd0@@QAE_NXZ	00c40410	00c3dcd0	GEN_CODA_1: every row that used this name is respelt (00c3dcd0)
+delete	?Init@CMaster_00c4d340@@QAEJPAX0@Z	00c3fd20	00c4d340	GEN_CODA_1: every row that used this name is respelt (00c4d340)
+delete	?InitSubSystemA@CUnknownSystem1D8@@QAE_NPAXPAUSSystemInitParams@@@Z	00c3ec30	00c3fd20	GEN_CODA_1: every row that used this name is respelt (00c3fd20)
+delete	?InitSubSystemB@CUnknownSystem1D8@@QAE_NPAXPAUSSystemInitParams@@@Z	00c3f9d0	00c3fd20	GEN_CODA_1: every row that used this name is respelt (00c3fd20)
+delete	?Register@CPool_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z	00c3c9b0	00c3dcd0	GEN_CODA_1: every row that used this name is respelt (00c3dcd0)
+delete	?Take@CPool_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	00c3c9a0	00c3dcd0	GEN_CODA_1: every row that used this name is respelt (00c3dcd0)
+delete	?Touch@CPool_00c3dcd0@@QAEXXZ	00c3ca30	00c3dcd0	GEN_CODA_1: every row that used this name is respelt (00c3dcd0)
+delete	?g_UnprovenAudioConfig_0139C988@@3UCUnprovenAudioConfiguration24@@A	0139c988	00c448a0	GEN_CODA_1: every row that used this name is respelt (00c448a0)
+delete	?g_audioSystem@@3VCAudioSystem@@A	0143bb58	00c43390	GEN_CODA_1: every row that used this name is respelt (00c43390,00c44460,00c449c0)
+delete	?g_pMaster_0143bc2c@@3PAUCMaster_00c4d340@@A	0143bc2c	00c4d340	GEN_CODA_1: every row that used this name is respelt (00c4d340)
+delete	?g_record_0139c988@@3USRecord_00c4d340@@A	0139c988	00c4d340	GEN_CODA_1: every row that used this name is respelt (00c4d340)
+delete	?g_voiceCaps@@3PAUSVoiceCaps@@A	0139c988	00c43910	GEN_CODA_1: every row that used this name is respelt (00c43910,00c449c0)
+delete	?k_defaults_012b5ad8@@3USRecord_00c4d340@@B	012b5ad8	00c4d340	GEN_CODA_1: every row that used this name is respelt (00c4d340)
+delete	_AudioObject_SetSource@8	00c35990	00c271f0	GEN_CODA_1: every row that used this name is respelt (00c271f0)
+delete	_AudioSystem_SetModeFlags@4	00c33dc0	00c271f0	GEN_CODA_1: every row that used this name is respelt (00c271f0)
+delete	_AudioSystem_SetOutputFlags@4	00c35ec0	00c271f0	GEN_CODA_1: every row that used this name is respelt (00c271f0)
+add	?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	00c3fd20	00c3fd20	GEN_CODA_1: bound by 00c3fd20
+add	??_7CSalOutputConfigDs@@6B@	012b5bb0	00c3fd20	GEN_CODA_1: bound by 00c3fd20
+add	?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	00c3f9d0	00c3fd20	GEN_CODA_1: bound by 00c3fd20
+delete	?g_pNotificationManager@@3PAUCNotificationManager@@A	0143bb5c	00c3c450	GEN_CODA_1: a part of CODA; every row that used the name now reads the member
+delete	?g_defaultWord_0139c9b8@@3KA	0139c9b8	00c3e260	GEN_CODA_1: a part of g_SalCaps; every row that used the name now reads the member
+delete	?g_defaultWord_0139c9d0@@3KA	0139c9d0	00c3e260	GEN_CODA_1: a part of g_SalCaps; every row that used the name now reads the member
+delete	?g_defaultWord_0139c9f4@@3KA	0139c9f4	00c3e260	GEN_CODA_1: a part of g_SalCaps; every row that used the name now reads the member
+delete	?g_pVoiceManager@@3PAVCVoiceManager@@A	0143bb5c	00c43570	GEN_CODA_1: a part of CODA; every row that used the name now reads the member
+delete	?g_audioFlags@@3KA	0139c9fc	00c43910	GEN_CODA_1: a part of g_SalCaps; every row that used the name now reads the member
+delete	?g_speakerCount@@3JA	0139ca04	00c448d0	GEN_CODA_1: a part of g_SalCaps; every row that used the name now reads the member
+delete	?g_speakerMask@@3KA	0139ca08	00c448d0	GEN_CODA_1: a part of g_SalCaps; every row that used the name now reads the member
+delete	?g_pHardwareEAX@@3PAUCHardwareEAX@@A	0143bb5c	00c52980	GEN_CODA_1: a part of CODA; every row that used the name now reads the member
+delete	?g_UnprovenAudioConfig_0139C9A0@@3UCUnprovenAudioConfiguration24@@A	0139c9a0	00c418c0	GEN_CODA_1: a part of g_SalCaps; every row that used the name now reads the member
+delete	?g_UnprovenAudioConfig_0139C9D0@@3UCUnprovenAudioConfiguration24@@A	0139c9d0	00c418c0	GEN_CODA_1: a part of g_SalCaps; every row that used the name now reads the member
+delete	?g_UnprovenAudioCount_0139C9FC@@3IA	0139c9fc	00c418c0	GEN_CODA_1: a part of g_SalCaps; every row that used the name now reads the member
+delete	?g_UnprovenAudioConfig_0139C9B8@@3UCUnprovenAudioConfiguration24@@A	0139c9b8	00c448a0	GEN_CODA_1: a part of g_SalCaps; every row that used the name now reads the member
+delete	?g_audioDirtyFlags@@3KA	0143bbfc	00c43a10	GEN_CODA_1: a part of CODA; every row that used the name now reads the member
+delete	?g_pEAXManager@@3PAVCEAXManager@@A	0143bb70	00c54f30	GEN_CODA_1: a part of CODA; every row that used the name now reads the member
+delete	?g_AudioClockRate@@3_JA	0139ca20	00c72200	GEN_CODA_1: a part of g_SalCaps; every row that used the name now reads the member
+delete	?CurrentSetting@X_00c3f110@@3IA	0139ca04	00c3f110	GEN_CODA_1: a part of g_SalCaps; every row that used the name now reads the member
+delete	?Device@X_00c3f110@@3PAXA	0139c9f4	00c3f110	GEN_CODA_1: a part of g_SalCaps; every row that used the name now reads the member
+delete	?g_pfnReport_0143bbd4@@3P6GXJ@ZA	0143bbd4	00c3dcd0	GEN_CODA_1: a part of CODA; every row that used the name now reads the member
+add	??_7CSalOutputConfig@@6B@	012b5ba0	00c3e3b0	GEN_CODA_1: the class table before 0x012B5BB0: slot 0 is the landed ??_GCSalOutputConfig 0x00C3E3E0, slots 1 to 3 are __purecall; witness: the constructor 0x00C3E3B0 (16 bytes, no row) stores it

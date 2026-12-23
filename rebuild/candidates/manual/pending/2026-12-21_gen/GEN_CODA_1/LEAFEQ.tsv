@@ -1,0 +1,68 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c1c700	??0CAudioResources@@QAE@PAX0@Z	??0CAudioResources@@QAE@PAX0@Z	?GetDefaultSettings@@YGXPAUCDefaultSettings@@@Z	_CODA_GetCaps@4
+00c1c700	??0CAudioResources@@QAE@PAX0@Z	??0CAudioResources@@QAE@PAX0@Z	?QueryDevice@@YGXPAJ0@Z	_CODA_GetOutputConfig@8
+00c1c700	??0CAudioResources@@QAE@PAX0@Z	??0CAudioResources@@QAE@PAX0@Z	?SetStreamFlags@@YGXJ@Z	_CODA_SetCoordinateSystem@4
+00c1c700	??0CAudioResources@@QAE@PAX0@Z	??0CAudioResources@@QAE@PAX0@Z	?SetCallback@@YGXPAX@Z	_CODA_SetMacroFXFactor@4
+00c1c700	??0CAudioResources@@QAE@PAX0@Z	??0CAudioResources@@QAE@PAX0@Z	?CreateVoice@@YGPAXXZ	_CODA_ListenerCreate@0
+00c33590	?AudioSystem_GetDeviceInfo@@YGXPAK0@Z	_CODA_GetOutputConfig@8	?GetFirstInfo@CAudioDevice@@QAEKXZ	?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ
+00c33590	?AudioSystem_GetDeviceInfo@@YGXPAK0@Z	_CODA_GetOutputConfig@8	?GetSecondInfo@CAudioDevice@@QAEKXZ	?GetSpeakerSeparation@CSalPlatform@@QBEHXZ
+00c33590	?AudioSystem_GetDeviceInfo@@YGXPAK0@Z	_CODA_GetOutputConfig@8	?g_audioSystem@@3UCAudioSystem@@A	?CODA@@3VCCodaContext@@A
+00c33670	?Cons_val_forwarder@@YIXPAUAlloc@@PAUPair@@1@Z	_CODA_SetMacroFXFactor@4	@RealConsVal@12	?SetMacroFxFactor@CCodaContext@@QAEXM@Z
+00c33670	?Cons_val_forwarder@@YIXPAUAlloc@@PAUPair@@1@Z	_CODA_SetMacroFXFactor@4	?g_allocInstance@@3UAlloc@@A	?CODA@@3VCCodaContext@@A
+00c336f0	?AudioSystem_SetListenerTarget@@YGXPAX@Z	_CODA_SetHeadroom@4	?g_audioSystem@@3UCAudioSystem@@A	?CODA@@3VCCodaContext@@A
+00c35990	?AudioObject_SetSource@@YGHPAUCAudioObject@@PAUCAudioSource@@@Z	_CODA_SourceSetBuffer@8	?SetSource@CAudioObject@@QAE_NPAUCAudioSource@@@Z	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z
+00c35990	?AudioObject_SetSource@@YGHPAUCAudioObject@@PAUCAudioSource@@@Z	_CODA_SourceSetBuffer@8	?g_audioSystem@@3UCAudioSystem@@A	?CODA@@3VCCodaContext@@A
+00c3d660	?DiscardMorphEvent@CAudioEventManager_00c3d660@@QAEXPAUCMorphEvent_00c3d660@@@Z	?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z	?RemoveActive@CNodePool_00c3d660@@QAEXPAUCMorphEvent_00c3d660@@@Z	?Remove@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c3d660	?DiscardMorphEvent@CAudioEventManager_00c3d660@@QAEXPAUCMorphEvent_00c3d660@@@Z	?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z	?PushFree@CNodePool_00c3d660@@QAEXPAUCMorphEvent_00c3d660@@@Z	?AddFree@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c3ea60	?GetData@CGuiControlListBox@@QAEHXZ	?GetOutputConfig@CSalPlatform@@QAE?AW4COUTPUTCONFIG@@XZ
+00c40410	?Init@CVtable_012B5A80@@QAE_NXZ	?Create@CCodaListener@@QAE_NXZ
+00c3c450	?Close@CVtable_012b4f74@@UAEXXZ	?Close@CVtable_012b4f74@@UAEXXZ
+00c3dcd0	?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ	??_7CMorphAction_00c3dcd0@@6B@	??_7CCodaListener@@6B@
+00c3dcd0	?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ	?Discard@CTCHeroStats_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z	?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z
+00c3dcd0	?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ	?Init@CAction_00c3dcd0@@QAE_NXZ	?Create@CCodaListener@@QAE_NXZ
+00c3dcd0	?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ	?Register@CPool_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z	?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c3dcd0	?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ	?Take@CPool_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ
+00c3dcd0	?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ	?Touch@CPool_00c3dcd0@@QAEXXZ	?RemoveFree@CCodaObjectList@@QAEXXZ
+00c3dcd0	?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ	?g_lastError_0143bb48@@3JA	?CODA_Error@@3HA
+00c3dcd0	?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ	__ehhandler$?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	__ehhandler$?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+00c3df10	?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ	?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+00c3e260	?InitDefaultDescriptor_00c3e260@@YAXPAUSDescriptor_00c3e260@@@Z	_SAL_GetPlatformDefaults
+00c3f110	?SetRenderScale@CCombatRenderer@X_00c3f110@@QAE_NI@Z	?SetRenderScale@CCombatRenderer@X_00c3f110@@QAE_NI@Z
+00c418c0	?AttachBackend@CUnprovenExclusiveAudioObject_00C3D910@@UAEHPAVCUnprovenAudioSource@@PAPAVCUnprovenAudioBackend@@@Z	?AttachBackend@CUnprovenExclusiveAudioObject_00C3D910@@UAEHPAVCUnprovenAudioSource@@PAPAVCUnprovenAudioBackend@@@Z
+00c42dd0	?Open@CAudioObject@@UAE_NK@Z	?Open@CAudioObject@@UAE_NK@Z
+00c43570	?SetState@CAudioObject@@QAEXK@Z	?SetState@CAudioObject@@QAEXK@Z
+00c43890	?Devirtualize@CAudioObject@@QAEXJ@Z	?Devirtualize@CAudioObject@@QAEXJ@Z
+00c43910	?CanPlay@CAudioObject@@QAE_NXZ	?CanPlay@CAudioObject@@QAE_NXZ	?g_voiceCaps@@3PAUSVoiceCaps@@A	?g_SalCaps@@3U_CCAPS@@A
+00c43980	?Stop@CAudioObject@@QAEXKK@Z	?Stop@CAudioObject@@QAEXKK@Z
+00c43a10	?Update@CAudioObject@@QAEX_J@Z	?Update@CAudioObject@@QAEX_J@Z
+00c43b30	?AttachConfiguredBackend@CAudioObject@@QAEJPAUCSoundBuffer@@KPBUSVoiceCaps@@1PAPAVCVoice@@@Z	?AttachConfiguredBackend@CAudioObject@@QAEJPAUCSoundBuffer@@KPBUSVoiceCaps@@1PAPAVCVoice@@@Z
+00c448a0	?AttachBackend@CUnprovenCurveAudioObject_00C3D8B0@@UAEHPAVCUnprovenAudioSource@@PAPAVCUnprovenAudioBackend@@@Z	?AttachBackend@CUnprovenCurveAudioObject_00C3D8B0@@UAEHPAVCUnprovenAudioSource@@PAPAVCUnprovenAudioBackend@@@Z	?g_UnprovenAudioConfig_0139C988@@3UCUnprovenAudioConfiguration24@@A	?g_SalCaps@@3U_CCAPS@@A
+00c448d0	?InitSpeakerMaps@C2DAudioObject@@QAE_NXZ	?InitSpeakerMaps@C2DAudioObject@@QAE_NXZ
+00c449c0	?Open@C2DAudioObject@@UAE_NK@Z	?Open@C2DAudioObject@@UAE_NK@Z	?g_audioSystem@@3VCAudioSystem@@A	?CODA@@3VCCodaContext@@A
+00c449c0	?Open@C2DAudioObject@@UAE_NK@Z	?Open@C2DAudioObject@@UAE_NK@Z	?g_voiceCaps@@3PAUSVoiceCaps@@A	?g_SalCaps@@3U_CCAPS@@A
+00c52980	?SetListenerProperty@CEAXManager@@QAEJPBXKPAXK@Z	?SetListenerProperty@CEAXManager@@QAEJPBXKPAXK@Z
+00c54f30	?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z	?Mix@CSalSw3DVoice@@UAEXAAVCSalSwBuffer@@I_N@Z
+00c59820	?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	?EAXGet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z
+00c5b250	?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z	?PlayQueue@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z
+00c71f10	?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z
+00c720c0	?StartExponentialFade@CAudioSource@@QAEX_JM@Z	?StartExponentialFade@CAudioSource@@QAEX_JM@Z
+00c72130	?StartLinearFade@CAudioSource@@QAEX_JM@Z	?StartLinearFade@CAudioSource@@QAEX_JM@Z
+00c72200	?UpdateGain@CAudioSource@@QAE_NPBUCFadeParams@@_N_J@Z	?UpdateGain@CAudioSource@@QAE_NPBUCFadeParams@@_N_J@Z
+01215020	?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+00c3fd20	?Init@CUnknownSystem1D8@@QAEJPAXPBUSSystemInitParams@@@Z	?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	??2CSystemDevice@@SAPAXI@Z	_CodaMalloc
+00c3fd20	?Init@CUnknownSystem1D8@@QAEJPAXPBUSSystemInitParams@@@Z	?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	??_7CSystemDevice@@6B@	??_7CSalOutputConfigDs@@6B@
+00c3fd20	?Init@CUnknownSystem1D8@@QAEJPAXPBUSSystemInitParams@@@Z	?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?GetDefaultSystemInitParams@@YAXPAUSSystemInitParams@@@Z	_SAL_GetPlatformDefaults
+00c3fd20	?Init@CUnknownSystem1D8@@QAEJPAXPBUSSystemInitParams@@@Z	?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?InitSubSystemA@CUnknownSystem1D8@@QAE_NPAXPAUSSystemInitParams@@@Z	?CreateHw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+00c3fd20	?Init@CUnknownSystem1D8@@QAEJPAXPBUSSystemInitParams@@@Z	?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?InitSubSystemB@CUnknownSystem1D8@@QAE_NPAXPAUSSystemInitParams@@@Z	?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+00c4d340	?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z	?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z	??0CMaster_00c4d340@@QAE@XZ	??0CSalPlatform@@QAE@XZ
+00c4d340	?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z	?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z	?Init@CMaster_00c4d340@@QAEJPAX0@Z	?Create@CSalPlatform@@QAEHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+00c4d340	?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z	?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z	?g_pMaster_0143bc2c@@3PAUCMaster_00c4d340@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c4d340	?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z	?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z	?g_record_0139c988@@3USRecord_00c4d340@@A	?g_SalCaps@@3U_CCAPS@@A
+00c4d340	?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z	?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z	?k_defaults_012b5ad8@@3USRecord_00c4d340@@B	?SAL_DefaultCaps@@3U_CCAPS@@B
+00c4d340	?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z	?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z	__ehhandler$?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z	__ehhandler$?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z
+012160a0	?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z	?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z
+00c271f0	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	_AudioObject_SetSource@8	_CODA_SourceSetBuffer@8
+00c271f0	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	_AudioSystem_SetModeFlags@4	_CODA_3DSourceCreate@4
+00c271f0	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	_AudioSystem_SetOutputFlags@4	_CODA_2DSourceCreate@4
+012133c0	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z
+00c3ce50	??0CMorphAction_00c3dcd0@@QAE@XZ	??0CCodaListener@@QAE@XZ	??_7CMorphAction_00c3dcd0@@6B@	??_7CCodaListener@@6B@

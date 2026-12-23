@@ -1,0 +1,2 @@
+address	verdict
+00c3fd20	two tables without RTTI: ??_7CSalOutputConfigDs@@6B@ 0x012B5BB0 (slots 0x00C3E4F0, 0x00C53260, 0x00C53310, 0x00C53340, all landed) and its base ??_7CSalOutputConfig@@6B@ 0x012B5BA0 (slot 0 0x00C3E3E0, slots 1 to 3 __purecall), which the constructor 0x00C3E3B0 stores
