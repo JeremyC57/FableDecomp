@@ -2985,3 +2985,7 @@ date	account	item	kind	status	note
 2026-12-23	B	00548550,00cbfb7d	naming	claimed	B_MOVIE_1: 00548550; B_FINDSYMBOL_1: 00cbfb7d
 2026-12-23	B	rebuild/include/stlport/fable_map.h	naming	claimed	B_FINDSYMBOL_1: add-only opt-in FABLE_RETAIL_CUTSCENE_STRING_INSERT_UNIQUE_DECL_ONLY
 2026-12-23	B	00603000,0064a639,00595cc1,009c46b0	naming	claimed	B_CUTSCENECOPY_1: rows with their own differing copy of _M_find
+2026-12-23	B	00cb1380,00cb13a0,00cb13c0,00cb1460,00cb14d0,00cb15d0,00cb16a0,00cb1540,00caf580,00caf750,00caf8f0,00cafa10,00caafc0,01217260,0121726b,01217276,01217281,01217300,01217320	naming	claimed	B_DSHOW_3: CBaseList homes under their protected names, CCmdQueue users, funclets
+2026-12-23	B	rebuild/include/engine/CBaseList.h	naming	claimed	B_DSHOW_3: add-only, FABLE_RETAIL_CBASELIST_POSITIONS
+2026-12-23	B	rebuild/include/engine/CBaseVideoRenderer.h	naming	claimed	B_DSHOW_3: add-only, FABLE_RETAIL_CREFTIME_ADD
+2026-12-23	B	rebuild/include/engine/CBasePin.h	naming	claimed	B_DSHOW_3: add-only, inline IsConnected under the existing CTORS opt-in

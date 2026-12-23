@@ -17,6 +17,12 @@ for f in $(cd $KD/stage && find rebuild/src -name '*.cpp' 2>/dev/null); do
   old=$(git show refs/remotes/origin/FullDecomp:$f 2>/dev/null | localmodels)
   add=$(comm -23 <(echo "$new") <(echo "$old") | grep -v '^$'); [ -n "$add" ] && { echo "NEW LOCAL MODEL in $f: $(echo $add)"; NEWMODELS="$NEWMODELS $add"; for c in $add; do h=$(ls rebuild/include/engine/$c.h rebuild/include/engine/*_$c.h 2>/dev/null | head -1); [ -n "$h" ] && { if [ -n "$SHIP_HDRMODEL_OK" ] && grep -qP "^[0-9a-fA-Fx]+\t$c\t" $KD/LOCAL_MODEL_CLEANUP.tsv 2>/dev/null; then echo "  ^ owner cleanup exception (LOCAL_MODEL_CLEANUP.tsv lists $c)"; else echo "  ^ STOP: shared header $h exists for $c"; bad=1; fi; }; done; }
 done
+# (2026-12-23, GEN_TICK_1 changed libpk/CSoundEventManager.h, which account B had claimed, and B_STRONG_31B had to be built again) no kit of ours may replace a
+# header or a row source that B holds. A kit with tag b is B's own. SHIP_CLAIM_OK=1 passes after B has agreed.
+if [ "$T" != b ]; then git fetch -q origin FullDecomp-B; CL=$(mktemp -d); (cd $KD/stage && find rebuild/include rebuild/src -type f 2>/dev/null) > $CL/f; CC=rebuild/candidates/manual/COORDINATION_CLAIMS.tsv
+  git show refs/remotes/origin/FullDecomp:$CC > $CL/a; git show refs/remotes/origin/FullDecomp-B:$CC > $CL/b; git show refs/remotes/origin/FullDecomp:tools/decomp_pipeline/linux_lane/lane_tools/link_first/coordinator/claims_of.py > $CL/claims_of.py
+  cb=$(python3 -I $CL/claims_of.py B $CL/f $CL/a $CL/b 2>&1); cr=$?; rm -r -- "$CL"
+  [ $cr = 0 ] || { echo "$cb" | cut -c1-200 | head -12; echo "STOP: account B holds a header or row of this kit, or its claims could not be read (override SHIP_CLAIM_OK=1 after B has agreed)"; [ "$SHIP_CLAIM_OK" = 1 ] || bad=1; }; fi
 # (2026-12-23) a compiler-generated destructor is no rule 3 home (EXTRA_RULES 2026-12-19, owner): SHIP_GENDTOR=<address>, set after review, passes when every
 # differing copy that DIFFCOPY_OK.txt lists belongs to that one home, a destructor, and the README says that it becomes compiler-generated
 gendtor_only() { [ -n "$SHIP_GENDTOR" ] && [ -s $KD/DIFFCOPY_OK.txt ] || return 1; local h; h=$(grep -oE '^- home 0x[0-9A-Fa-f]{8} [^ ]+' $KD/DIFFCOPY_OK.txt)

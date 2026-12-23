@@ -1,0 +1,8 @@
+address	field	old	new
+00c1f540	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c1fea0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c1fef0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c1feb0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c1fed0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c35170	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c35190	CompilerFlags	-	/O2 /Oy /W3 /EHsc

@@ -1,0 +1,16 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c1ed80	??1T@@QAE@XZ	??1CItem@@UAE@XZ	??_7T@@6B@	??_7CItem@@6B@
+00c1ed90	??_GCVtable_012b3420@@UAEPAXI@Z	??_GCItem@@UAEPAXI@Z	??_7CVtable_012b3420@@6B@	??_7CItem@@6B@
+00c1edb0	??1T@@QAE@XZ	??1CItemTable@@UAE@XZ	??_7T@@6B@	??_7CItemTable@@6B@
+00c1ede0	??_GCVtable_012b3444@@UAEPAXI@Z	??_GCItemTable@@UAEPAXI@Z	??_7CVtable_012b3444@@6B@	??_7CItemTable@@6B@
+00c1f540	??1T@@QAE@XZ	??1CSingleItemTable@@UAE@XZ	??_7T@@6B@	??_7CItemTable@@6B@
+00c1fea0	?M@C00c1fea0@@QAEXXZ	??1CHashedItem@@UAE@XZ
+00c1feb0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCHashedItem@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c1fea0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CHashedItem@@UAE@XZ
+00c1fed0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCKeyedItem@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c1fef0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CKeyedItem@@UAE@XZ
+00c1fef0	?M@C00c1fef0@@QAEXXZ	??1CKeyedItem@@UAE@XZ
+00c202f0	??1CVtable_012b3420_Derived_00c202f0@@UAE@XZ	??1CNamedItem@@UAE@XZ	??_7CVtable_012b3420@@6B@	??_7CItem@@6B@
+00c202f0	??1CVtable_012b3420_Derived_00c202f0@@UAE@XZ	??1CNamedItem@@UAE@XZ	??_7CVtable_012b3444@@6B@	??_7CItemTable@@6B@
+00c202f0	??1CVtable_012b3420_Derived_00c202f0@@UAE@XZ	??1CNamedItem@@UAE@XZ	__ehhandler$??1CVtable_012b3420_Derived_00c202f0@@UAE@XZ	__ehhandler$??1CNamedItem@@UAE@XZ
+00c35170	??0CBaseIntelligentPointer@@QAE@XZ	??0CSingleItemTable@@QAE@XZ	??_7CBaseIntelligentPointer@@6B@	??_7CSingleItemTable@@6B@
+00c35190	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCSingleItemTable@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c1f540@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CSingleItemTable@@UAE@XZ
+012129f0	??1CVtable_012b3420_Derived_00c202f0@@UAE@XZ	??1CNamedItem@@UAE@XZ	??1CBase_00c202f0@@UAE@XZ	??1CHashedItem@@UAE@XZ

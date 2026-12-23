@@ -1,0 +1,10 @@
+00c35170.obj ??_7CItemTable@@6B@ retail 012b3444 slots 12 OK notes 0
+  BOUND 012b3444 from the landed bindings; stored by the instruction at 00c1edb0, 00c1ede8, 00c1f540
+  11 OK 00c1ede0 ??_ECItemTable@@UAEPAXI@Z ??_G by name
+  END next table 012b3474 starts here, stored by the instruction at 00c1f66c
+00c35170.obj ??_7CSingleItemTable@@6B@ retail 012b504c slots 12 BAD notes 0
+  BINDING_BY_KIT 012b504c: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b504c from the landed bindings; stored by the instruction at 00c35172
+  BAD the address 012b504c is no landed class table: only the kit binds it
+  11 OK 00c35190 ??_ECSingleItemTable@@UAEPAXI@Z ??_G by name
+GATE2 BAD

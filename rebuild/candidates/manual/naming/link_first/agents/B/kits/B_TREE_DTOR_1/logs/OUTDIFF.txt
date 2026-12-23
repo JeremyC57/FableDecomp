@@ -1,0 +1,3 @@
+? kit 004bbf00 new self not in NEWOBJ_DIR ?GetRenderPositionForThing@?A0xf1fed120@@YI?AVC3DVector@@ABVCThing@@M@Z
+11 pick-any selves; 7 copies in 7 landed objects
+strong at HEAD: {'kit': 1}

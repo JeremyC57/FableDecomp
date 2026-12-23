@@ -3529,3 +3529,7 @@ instantiations of stlport/fable_containers.h under the names their callers bind.
 To look at: 0x00469012 has the shared member body in the row (existing opt-in leaves the header's out), with STLport's backward copy loop expanded where retail expands it. Homes strong ->
 pick-any: 0x00454586, 0x00469149; no landed object outside the kit holds a copy of any of the 15 names.
 Reviewed by B: 15 of 15 rows match, 25 references with 0 BAD. Order: free.
+
+## 2026-12-23 B: B_TREE_DTOR_1 handed over (21 rows)
+
+Four STLport tree destructors, the fire effect map and its set (0x004E0A05 family), ~_List_base of the datagram packet list, one body of CTCLight::DrawLight (0x006414A0 from 0x00641C30) and CTCPhysicsBase::GetPosition(float) 0x0049D150 from its class. Ten homes go strong to pick-any, all outside copies equal to them (0x005B7049; seven of 0x0049D150). Gated at dc5d55518e with the new orphan check; reviewed by B: 357 call targets, 0 wrong.

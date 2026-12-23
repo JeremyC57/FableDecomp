@@ -1,0 +1,8 @@
+??_7CItemTable@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b3444
+00c35170.obj ??_7CItemTable@@6B@ retail 012b3444 slots 12 OK notes 0
+  11 OK 00c1ede0 ??_ECItemTable@@UAEPAXI@Z ??_G bytes EQ (31)
+  END next table 012b3474 starts here: its address is stored by the instruction at 00c1f66c
+??_7CSingleItemTable@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b504c
+00c35170.obj ??_7CSingleItemTable@@6B@ retail 012b504c slots 12 OK notes 0
+  11 OK 00c35190 ??_ECSingleItemTable@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
