@@ -4268,3 +4268,4 @@ date	account	item	kind	status	note
 2026-12-23	C	00560d00,006f9f90	naming	claimed	C_CAFILE_1: one line each (CAFILE_DTOR_DECL_ONLY goes); B's kits B_LHNET_2 and B_HOTNAMES_1 follow on C's landed text
 2026-12-23	B	00cdbc50,00cd3e7b	naming	claimed	B_FILLN_1: 00cdbc50 becomes a thin row (destructor flagged compiler generated in both PDBs); 00cd3e7b loses its optimize pragma and takes the shared headers
 2026-12-23	C	rebuild/include/engine/CTCScriptedControl.h	naming	claimed	C_BASEDTOR_3: opt-in, off by default, that leaves out the declared destructor of CActionBase
+2026-12-23	A	0077ee70,00781ce0	naming	claimed	editor ED1: E1_TABDTOR_1 (~CTCHeroCentre, ~CTCFlammable)
