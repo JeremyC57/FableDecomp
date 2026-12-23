@@ -1,0 +1,12 @@
+address	field	old	new	evidence
+0053c9bc	Module	std::list<NUISystem::CList*>	std	the STLport list base destructor (README)
+006153c0	Module	_global	std	the STLport list base destructor (README)
+0065f1fa	Module	_global	std	the STLport list base destructor (README)
+0065f300	Module	_global	std	the STLport list base destructor (README)
+00660611	Module	_global	std	the STLport list base destructor (README)
+005bb5ae	Module	_global	std	the STLport list base destructor (README)
+005f8908	Module	_global	std	the STLport list base destructor (README)
+005f8197	Module	_global	std	the STLport list base destructor (README)
+00936910	Module	std::list<CThingDeadCreature*,std::allocator<CThingDeadCreature*>>	std	the STLport list base destructor (README)
+00a16cb0	Module	std::list<std::pair<long,CNavigatorBase const*>,std::allocator<std::pair<long,CNavigatorBase const*>>>	std	the STLport list base destructor (README)
+00a17570	Module	std::list<CNavQuadTreeMap,std::allocator<CNavQuadTreeMap>>	std	the STLport list base destructor (README)

@@ -1,0 +1,1419 @@
+diff --git a/rebuild/src/compiled/00/53/stdlist_list_0053c9bc.cpp b/rebuild/src/compiled/00/53/stdlist_list_0053c9bc.cpp
+index d01f2a6906..b54d6f2829 100644
+--- a/rebuild/src/compiled/00/53/stdlist_list_0053c9bc.cpp
++++ b/rebuild/src/compiled/00/53/stdlist_list_0053c9bc.cpp
+@@ -1,16 +1,12 @@
+-// std::list<NUISystem::CList*>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x004855A3) then free the sentinel node
+-// Leaf: ??1?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/53/CActiveFile_OnReadFinished_0053c9bc.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x004855A3) ; if (sentinel) free(sentinel)`; (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins) (size-optimised TU: pop ecx)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0053C9BC, 23 bytes.
+-// Name fix (NF202, 2026-11-20, q12208 / q12212): the element type is proven: the only reference is the atexit thunk 0x01228E44
+-//   (`mov ecx,0x013B8A98 ; jmp`) of NUISystem::CList::GPreviousSelected, a list<NUISystem::CList*> (FableWin accessor), and the clear
+-//   callee 0x004855A3 is std::_List_base<NUISystem::CList*>::clear (catalog). FableWin.pdb 0x021A8566 names
+-//   ??1?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ. The local list_T_0053c9bc stand-in is replaced by
+-//   stlport/fable_containers.h (FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST: the clear+free body in ~list itself, as row 0x0042ABCA;
+-//   FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE: _List_base::clear declared only). Was ??1list_T_0053c9bc@std@@QAE@XZ.
++// std::_List_base<NUISystem::CList*, std::allocator<NUISystem::CList*> >::~_List_base() -- STLport 4.6 list base destructor: clear the nodes (0x004855A3), then free the sentinel
++// Leaf: ??1?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0053C9BC, 23 bytes, size-optimised TU.
++// Element type: the only reference is the atexit thunk 0x01228E44 of NUISystem::CList::GPreviousSelected, a list<NUISystem::CList*>; the callee
++//   0x004855A3 is _List_base<NUISystem::CList*>::clear.
++// Model: explicit instantiation of the shared header, clear declared only (FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE).
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+-#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
+ #include "stlport/fable_containers.h"
+ namespace NUISystem { class CList; }
+-template std::list<NUISystem::CList*, std::allocator<NUISystem::CList*> >::~list();
++template std::_List_base<NUISystem::CList*, std::allocator<NUISystem::CList*> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_scalardeletingdestructor_00558b30.cpp b/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_scalardeletingdestructor_00558b30.cpp
+index 34a8a6c237..2fc02e6f75 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_scalardeletingdestructor_00558b30.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_scalardeletingdestructor_00558b30.cpp
+@@ -1,7 +1,7 @@
+ // NUISystem::CKeyRedefiner::`scalar deleting destructor'(unsigned int flags) -- destroy a key-redefiner control (drop it as the selected redefiner, destroy its list member, then the CClickable base) and free it when bit 0 is set
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00558B30, length 81 bytes (`ret 4`). Vtable slot 0 of NUISystem::CKeyRedefiner
+ // (0x0124ADBC, rtti-vtables.tsv); the adjustor thunks 0x00558B10 (vtable 0x0124AD98) and 0x00558B20 (0x0124AD90) jump here.
+-// Callees: the list member's destructor @ 0x00558AA0 (frees every node, relinks and frees the head), CClickable::~CClickable
++// Callees: ~_List_base<EGameAction> @ 0x00558AA0 for the member Keys (frees every node, relinks and frees the head), CClickable::~CClickable
+ // @ 0x0055B760 (stores CClickable's vtables 0x0124BD2C/..08/..00), operator delete @ 0x00BFE9BC.
+ // Label correction: the manifest calls this a CRedefinerList `vector_deleting_destructor' (propagated); its vtables are
+ // NUISystem::CKeyRedefiner's. The selected-redefiner global 0x013B8AC8 is the one the landed CKeyRedefiner::CancelSelection
+@@ -10,6 +10,10 @@
+ // Shape: the derived vtable stores, the body `if (s_pSelected == this) s_pSelected = 0;` (global on the left), the member
+ // destructor (`lea ecx,[esi+19Ch]`), the base destructor, then the flag-tested delete.
+ // Leaf: ??_GCKeyRedefiner
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE   // ~_List_base declared only
++#include "stlport/fable_containers.h"
++#include "engine/EGameAction.h"
+ namespace NUISystem {
+ 
+ struct CComponentRoot_00558b30 {                        // primary base (vptr at +0x00)
+@@ -28,14 +32,8 @@ class CClickable : public CComponentRoot_00558b30, public CGuiControl_00558b30,
+     virtual ~CClickable();                              // 0x0055B760
+ };
+ 
+-struct CKeyList_00558b30 {                              // VC6-era list: head node pointer, count
+-    void*         m_pHead;
+-    unsigned long m_size;
+-    ~CKeyList_00558b30();                               // 0x00558AA0
+-};
+-
+ class CKeyRedefiner : public CClickable { public:
+-    CKeyList_00558b30     m_keys;                       // +0x19c
++    std::list<EGameAction> Keys;                        // +0x19c
+     static CKeyRedefiner* s_pSelected;                  // 0x013B8AC8
+     virtual ~CKeyRedefiner();
+ };
+diff --git a/rebuild/src/compiled/00/5b/CActiveFile_OnReadFinished_005bb5ae.cpp b/rebuild/src/compiled/00/5b/CActiveFile_OnReadFinished_005bb5ae.cpp
+index bc6012a4fe..3e052d424e 100644
+--- a/rebuild/src/compiled/00/5b/CActiveFile_OnReadFinished_005bb5ae.cpp
++++ b/rebuild/src/compiled/00/5b/CActiveFile_OnReadFinished_005bb5ae.cpp
+@@ -1,12 +1,12 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-extern "C" void __fastcall CActiveFile_OnReadHelper(void* self);
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-struct CActiveFile { void* buf; };
+-void __fastcall OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_OnReadHelper(self);
+-    void* p = self->buf;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++// std::_List_base<CDefPointer<const CAppearanceModifierDef>, std::allocator<CDefPointer<const CAppearanceModifierDef> > >::~_List_base() -- clear (out of line 0x005BB190), then free the sentinel node
++// Leaf: ??1?$_List_base@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@V?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BB5AE, 23 bytes, thiscall; size TU
++// Identity: the landed caller 0x005B4EBA binds this name; the clear callee 0x005BB190 is the clear of the same list.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++class CAppearanceModifierDef;
++#include "engine/CDefPointer.h"
++#include "stlport/fable_containers.h"
++template std::_List_base<CDefPointer<const CAppearanceModifierDef>, std::allocator<CDefPointer<const CAppearanceModifierDef> > >::~_List_base();
+diff --git a/rebuild/src/compiled/00/5f/CActiveFile_OnReadFinished_005f8908.cpp b/rebuild/src/compiled/00/5f/CActiveFile_OnReadFinished_005f8908.cpp
+index 6894b99936..8204ad974e 100644
+--- a/rebuild/src/compiled/00/5f/CActiveFile_OnReadFinished_005f8908.cpp
++++ b/rebuild/src/compiled/00/5f/CActiveFile_OnReadFinished_005f8908.cpp
+@@ -1,17 +1,10 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-
+-struct CActiveFile {
+-    void* buf;
+-};
+-
+-extern "C" void __fastcall CActiveFile_PreRead_005f8197(CActiveFile* self);
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
+-
+-void __fastcall OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_PreRead_005f8197(self);
+-    void* p = self->buf;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++// std::_List_base<EHeroAbility, std::allocator<EHeroAbility> >::~_List_base() -- clear (out of line 0x005F8197), then free the sentinel node
++// Leaf: ??1?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005F8908, 23 bytes, thiscall; size TU
++// Identity: the landed caller 0x005F1B10 binds this name.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "engine/EHeroAbility.h"
++#include "stlport/fable_containers.h"
++template std::_List_base<EHeroAbility, std::allocator<EHeroAbility> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/5f/CGuiControlTreePane_SortTreeRecursively_005f8197.cpp b/rebuild/src/compiled/00/5f/CGuiControlTreePane_SortTreeRecursively_005f8197.cpp
+index a238e08293..766afcf1a2 100644
+--- a/rebuild/src/compiled/00/5f/CGuiControlTreePane_SortTreeRecursively_005f8197.cpp
++++ b/rebuild/src/compiled/00/5f/CGuiControlTreePane_SortTreeRecursively_005f8197.cpp
+@@ -1,18 +1,10 @@
+-#pragma optimize("s",on)
+-// Leaf: ?Clear@List@@QAEXXZ
+-// Circular doubly-linked list clear (mislabelled `SortTreeRecursively` in the manifest).
+-// __fastcall this=ecx. this+0 = sentinel node; node[0]=next, node[4]=prev.
+-// The head re-reads are faithful: the free helper may alias, so the loop test reloads it.
+-struct Node { Node* next; Node* prev; };
+-struct List { Node* head; void Clear(); };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void List::Clear() {
+-    Node* n = this->head->next;
+-    while (n != this->head) {
+-        Node* cur = n;
+-        n = n->next;
+-        free(cur);
+-    }
+-    this->head->next = this->head;
+-    this->head->prev = this->head;
+-}
+\ No newline at end of file
++// std::_List_base<EHeroAbility, std::allocator<EHeroAbility> >::clear() -- STLport 4.6 _list.c: free every node, then relink the sentinel to itself
++// Leaf: ?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005F8197, thiscall; size TU
++// Identity: its caller 0x005F8908 is ~_List_base<EHeroAbility>, the name the landed 0x005F1B10 binds.
++// Model: explicit instantiation of the shared header.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_LIST
++#include "engine/EHeroAbility.h"
++#include "stlport/fable_containers.h"
++template void std::_List_base<EHeroAbility, std::allocator<EHeroAbility> >::clear();
+diff --git a/rebuild/src/compiled/00/5f/CTCInventoryMap_TeleportHeroToGuild_005fbd90.cpp b/rebuild/src/compiled/00/5f/CTCInventoryMap_TeleportHeroToGuild_005fbd90.cpp
+index bb22d2afb6..6b66cc3079 100644
+--- a/rebuild/src/compiled/00/5f/CTCInventoryMap_TeleportHeroToGuild_005fbd90.cpp
++++ b/rebuild/src/compiled/00/5f/CTCInventoryMap_TeleportHeroToGuild_005fbd90.cpp
+@@ -10,7 +10,7 @@
+ // CThingFilter_HasTC> 0x00617860,
+ // CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CGameDefinitionManager::Get 0x0044C6B0
+ // (__fastcall), CDefinitionManager::GetDefGlobalIndexFromName 0x009AD410, TeleportHeroToTeleporter 0x005FBD20
+-// (landed), the out-of-line list destructor 0x006153C0 (manifest "CGuiControlTreePane::SortTreeRecursively" is a
++// (landed), the out-of-line ~_List_base<CThingMarker*> 0x006153C0 (manifest "CGuiControlTreePane::SortTreeRecursively" is a
+ // propagated twin), free 0x00BFEA14.
+ // Shape: list<CThingMarker*> of every marker with a teleporter component (0xDD); the first whose def global index (short at
+ // +0x8C) equals the "HERO_GUILD_TELEPORT_MARKER" def gets the hero; the compare is taken into a bool before the
+@@ -47,7 +47,6 @@
+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+ #define FABLE_RETAIL_CRESOURCELIST
+ #define FABLE_RETAIL_CTCBASE_PEEKPLAYERMANAGER
+-#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
+ #define FABLE_RETAIL_PLAYER
+ #define FABLE_RETAIL_CPLAYERMANAGER
+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+diff --git a/rebuild/src/compiled/00/61/CGuiControlTreePane_SortTreeRecursively_006153c0.cpp b/rebuild/src/compiled/00/61/CGuiControlTreePane_SortTreeRecursively_006153c0.cpp
+index a67764b480..6ee42cccaa 100644
+--- a/rebuild/src/compiled/00/61/CGuiControlTreePane_SortTreeRecursively_006153c0.cpp
++++ b/rebuild/src/compiled/00/61/CGuiControlTreePane_SortTreeRecursively_006153c0.cpp
+@@ -1,45 +1,9 @@
+-#include "rebuild_abi.h"
+-// Leaf: SortTreeRecursively
+-
+-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
+-// __fastcall (modeled as __fastcall this-only), void return.
+-//
+-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
+-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
+-// deleting every node until it loops back to the head, resets the head to
+-// the empty (self-referential) state, then frees the head node itself.
+-// Callee 0x7c8114 is operator delete.
+-
+-class TreeNode
+-{ public:
+-    TreeNode* next;   // +0x0
+-    TreeNode* prev;   // +0x4
+-};
+-
+-struct TreeList
+-{
+-    TreeNode* head;   // +0x0
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
+-{
+-    TreeNode* head = thisptr->head;   // mov eax,[edi]
+-    TreeNode* cur = head->next;       // mov esi,[eax]
+-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
+-    {
+-        TreeNode* n = cur;            // mov eax,esi
+-        cur = cur->next;              // mov esi,[esi]
+-        free(n);    // push eax / call
+-    }
+-
+-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
+-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
+-
+-    TreeNode* h = thisptr->head;      // mov edi,[edi]
+-    if (h != 0)                       // test edi,edi / je
+-    {
+-        free(h);    // push edi / call
+-    }
+-}
+\ No newline at end of file
++// std::_List_base<CThingMarker*, std::allocator<CThingMarker* > >::~_List_base() -- STLport 4.6 list base destructor: free every node, then the sentinel
++// Leaf: ??1?$_List_base@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006153C0, 62 bytes, thiscall.
++// Element type: the local list of CTCInventoryMap::TeleportHeroToGuild 0x005FBD90, which calls it.
++// Model: explicit instantiation of the shared header (as the landed 0x00436900).
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++class CThingMarker;
++template std::_List_base<CThingMarker*, std::allocator<CThingMarker* > >::~_List_base();
+diff --git a/rebuild/src/compiled/00/65/CActiveFile_OnReadFinished_0065f1fa.cpp b/rebuild/src/compiled/00/65/CActiveFile_OnReadFinished_0065f1fa.cpp
+index d5d63415c4..3f4e12c1e0 100644
+--- a/rebuild/src/compiled/00/65/CActiveFile_OnReadFinished_0065f1fa.cpp
++++ b/rebuild/src/compiled/00/65/CActiveFile_OnReadFinished_0065f1fa.cpp
+@@ -1,17 +1,14 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-#include <stdlib.h>
+-
+-struct CActiveFile {
+-    void* buf;
+-};
+-
+-extern "C" void __fastcall Helper_65f1fa(CActiveFile* self);
+-
+-void __fastcall OnReadFinished_65f1fa(CActiveFile* self)
+-{
+-    Helper_65f1fa(self);
+-    void* p = self->buf;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++// std::_List_base<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject> > >::~_List_base() -- clear (out of line 0x0065E503), then free the sentinel node
++// Leaf: ??1?$_List_base@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0065F1FA, 23 bytes, thiscall; size TU
++// Identity: its only call is ~CTCVillage 0x0065B598 for VillageCrops +0x3C (Ego_r.pdb member type). A 5-byte jump to this address stands behind the list constructor: that jump is ~list, the body is ~_List_base.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++class CThingObject;
++class CBaseObject;
++class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
++template std::_List_base<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject> > >::~_List_base();
+diff --git a/rebuild/src/compiled/00/65/CActiveFile_OnReadFinished_0065f300.cpp b/rebuild/src/compiled/00/65/CActiveFile_OnReadFinished_0065f300.cpp
+index 1884aa9bc4..01510b1c47 100644
+--- a/rebuild/src/compiled/00/65/CActiveFile_OnReadFinished_0065f300.cpp
++++ b/rebuild/src/compiled/00/65/CActiveFile_OnReadFinished_0065f300.cpp
+@@ -1,17 +1,14 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-#include <stdlib.h>
+-
+-struct CActiveFile {
+-    void* buf;
+-};
+-
+-extern "C" void __fastcall Helper_65f300(CActiveFile* self);
+-
+-void __fastcall OnReadFinished_65f300(CActiveFile* self)
+-{
+-    Helper_65f300(self);
+-    void* p = self->buf;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++// std::_List_base<CIntelligentPointer<CThingMarker>, std::allocator<CIntelligentPointer<CThingMarker> > >::~_List_base() -- clear (out of line 0x0065E567), then free the sentinel node
++// Leaf: ??1?$_List_base@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0065F300, 23 bytes, thiscall; size TU
++// Identity: its only call is ~CTCVillage 0x0065B598 for VillageMarkers +0x70 (Ego_r.pdb member type). A 5-byte jump to this address stands behind the list constructor: that jump is ~list, the body is ~_List_base.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++class CThingMarker;
++class CBaseObject;
++class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
++template std::_List_base<CIntelligentPointer<CThingMarker>, std::allocator<CIntelligentPointer<CThingMarker> > >::~_List_base();
+diff --git a/rebuild/src/compiled/00/65/CTCVillage_CTCVillage_0065b598.cpp b/rebuild/src/compiled/00/65/CTCVillage_CTCVillage_0065b598.cpp
+index 745c85e02e..7c1fe02135 100644
+--- a/rebuild/src/compiled/00/65/CTCVillage_CTCVillage_0065b598.cpp
++++ b/rebuild/src/compiled/00/65/CTCVillage_CTCVillage_0065b598.cpp
+@@ -27,6 +27,8 @@
+ //   instead of emitting its own /Os copies of ~_Rb_tree / _M_erase (pick-any NEQ at 0x004AC140 / 0x004A9CB0 otherwise).
+ // B_LISTSWAP_1 (2026-12-22): CThingPointerList (VillageTorches, VillageHorns, VillageGates, VillageCages, VillageCampfires, VillageDummies) is the shared STLport
+ //   list; its six destructor calls bind ~_List_base 0x004B8940 (was the stand-in ??1CThingPointerList@@QAE@XZ).
++// The other list members are the shared STLport list too: each destructor call binds ~_List_base of its element type (were the stand-ins ??1CMarkerPointerList and
++//   eight like it). VillagePeople keeps its own model.
+ #include "fable_compiler.h"
+ #pragma optimize("s", on)
+ class CTCBase;
+@@ -68,6 +70,8 @@ class CTCVillageMember { public:
+ class CBaseObjectPointer;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#include "engine/CCountedPointer.h"
+ 
+ struct SPersonNode {                            // STLport list node: next, prev, value
+     SPersonNode* _M_next;
+@@ -76,20 +80,22 @@ struct SPersonNode {                            // STLport list node: next, prev
+ };
+ 
+ typedef std::list<CIntelligentPointer<CThing> > CThingPointerList;                  // ~_List_base 0x004B8940
+-struct CMarkerPointerList         { void* _M_node; ~CMarkerPointerList(); };         // 0x0065F300 list<CIntelligentPointer<CThingMarker>>
+-struct CCrateTaskList             { void* _M_node; ~CCrateTaskList(); };             // 0x0066066D list<CCountedPointer<CVillageTaskCarryCrate>>
+-struct CSecuritySweepTaskList     { void* _M_node; ~CSecuritySweepTaskList(); };     // 0x00660656 list<CCountedPointer<CVillageTaskSecuritySweep>>
+-struct CCropTaskList              { void* _M_node; ~CCropTaskList(); };              // 0x0066063F list<CCountedPointer<CVillageTaskPickCrops>>
+-struct CPatrolTaskList            { void* _M_node; ~CPatrolTaskList(); };            // 0x00660628 list<CCountedPointer<CVillageTaskPatrol>>
+-struct CHornTaskList              { void* _M_node; ~CHornTaskList(); };              // 0x00660611 list<CCountedPointer<CVillageTaskHorn>>
+-struct CTorchTaskList             { void* _M_node; ~CTorchTaskList(); };             // 0x006605FA list<CCountedPointer<CVillageTaskTorch>>
+-struct CTrackNodePointerList      { void* _M_node; ~CTrackNodePointerList(); };      // 0x0065F22C list<CIntelligentPointer<CThingTrackNode>>
+-struct CObjectPointerList         { void* _M_node; ~CObjectPointerList(); };         // 0x0065F1FA list<CIntelligentPointer<CThingObject>>
++class CThingMarker; class CThingTrackNode; class CThingObject; class CThingBuilding;
++class CVillageTaskCarryCrate; class CVillageTaskSecuritySweep; class CVillageTaskPickCrops; class CVillageTaskPatrol; class CVillageTaskHorn; class CVillageTaskTorch;
++typedef std::list<CIntelligentPointer<CThingMarker> > CMarkerPointerList;                     // ~_List_base 0x0065F300
++typedef std::list<CCountedPointer<CVillageTaskCarryCrate> > CCrateTaskList;                   // ~_List_base 0x0066066D
++typedef std::list<CCountedPointer<CVillageTaskSecuritySweep> > CSecuritySweepTaskList;        // ~_List_base 0x00660656
++typedef std::list<CCountedPointer<CVillageTaskPickCrops> > CCropTaskList;                     // ~_List_base 0x0066063F
++typedef std::list<CCountedPointer<CVillageTaskPatrol> > CPatrolTaskList;                      // ~_List_base 0x00660628
++typedef std::list<CCountedPointer<CVillageTaskHorn> > CHornTaskList;                          // ~_List_base 0x00660611
++typedef std::list<CCountedPointer<CVillageTaskTorch> > CTorchTaskList;                        // ~_List_base 0x006605FA
++typedef std::list<CIntelligentPointer<CThingTrackNode> > CTrackNodePointerList;               // ~_List_base 0x0065F22C
++typedef std::list<CIntelligentPointer<CThingObject> > CObjectPointerList;                     // ~_List_base 0x0065F1FA
++typedef std::list<CIntelligentPointer<CThingBuilding> > CBuildingPointerList;                 // ~_List_base 0x0065F1C8
+ struct CCreaturePointerList {                   // list<CIntelligentPointer<CThingAICreature>>
+     SPersonNode* _M_node;
+     ~CCreaturePointerList();                    // 0x00512890
+ };
+-struct CBuildingPointerList       { void* _M_node; ~CBuildingPointerList(); };       // 0x0065F1C8 list<CIntelligentPointer<CThingBuilding>>
+ 
+ struct CDefPointee {
+     virtual void v00();
+diff --git a/rebuild/src/compiled/00/66/CActiveFile_OnReadFinished_00660611.cpp b/rebuild/src/compiled/00/66/CActiveFile_OnReadFinished_00660611.cpp
+index fab43376fc..16822e5d7b 100644
+--- a/rebuild/src/compiled/00/66/CActiveFile_OnReadFinished_00660611.cpp
++++ b/rebuild/src/compiled/00/66/CActiveFile_OnReadFinished_00660611.cpp
+@@ -1,17 +1,12 @@
+-#pragma optimize("s",on)
+-// Leaf: OnReadFinished
+-#include <stdlib.h>
+-
+-struct CActiveFile {
+-    void* buf;
+-};
+-
+-extern "C" void __fastcall Helper_660611(CActiveFile* self);
+-
+-void __fastcall OnReadFinished_660611(CActiveFile* self)
+-{
+-    Helper_660611(self);
+-    void* p = self->buf;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++// std::_List_base<CCountedPointer<CVillageTaskHorn>, std::allocator<CCountedPointer<CVillageTaskHorn> > >::~_List_base() -- clear (out of line 0x0065FE69), then free the sentinel node
++// Leaf: ??1?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00660611, 23 bytes, thiscall; size TU
++// Identity: its only call is ~CTCVillage 0x0065B598 for HornTasks +0x50 (Ego_r.pdb member type). A 5-byte jump to this address stands behind the list constructor: that jump is ~list, the body is ~_List_base.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++class CVillageTaskHorn;
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++template std::_List_base<CCountedPointer<CVillageTaskHorn>, std::allocator<CCountedPointer<CVillageTaskHorn> > >::~_List_base();
+diff --git a/rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_CTCCreatureOpinionOfHero_006866f0.cpp b/rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_CTCCreatureOpinionOfHero_006866f0.cpp
+index 065f4bc99e..fa09e19314 100644
+--- a/rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_CTCCreatureOpinionOfHero_006866f0.cpp
++++ b/rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_CTCCreatureOpinionOfHero_006866f0.cpp
+@@ -5,8 +5,8 @@
+ //   0x0125BC3C slot 0 = CTCCreatureOpinionOfHero, rtti-vtables.tsv).
+ // Label correction: the catalog's "CEngineInternalPrimitiveMeshBase::~CEngineInternalPrimitiveMeshBase" is propagated; the
+ //   vtable that reaches this body is CTCCreatureOpinionOfHero's.
+-// Callees: ~CBaseIntelligentPointer 0x00A01C10 (PUnknownThreatOpinionSource), the out-of-line list dtors 0x00450DAB
+-//   (TransientOffsets) and 0x0042AB73 (PendingDeeds; both size-optimised copies whose manifest label "OnReadFinished" is
++// Callees: ~CBaseIntelligentPointer 0x00A01C10 (PUnknownThreatOpinionSource), the out-of-line list base destructors 0x00450DAB
++//   (~_List_base<COpinionTransientOffset>, TransientOffsets) and 0x0042AB73 (PendingDeeds; both size-optimised copies whose manifest label "OnReadFinished" is
+ //   propagated), free 0x00BFEA14, the def pointees' slot 1 (+4, destroy), ~CTCBase 0x00686830 (tail jump).
+ // Layout (retail; Ego_r.pdb / engine/CTCCreatureOpinionOfHero.h agree up to +0x24, then the retail containers are 12-byte
+ //   vectors and 4-byte lists): PDef +0x1c, PPersonalityDef +0x20, AttitudeMask +0x24, ReactionMask +0x30, DeedMask +0x3c,
+@@ -49,10 +49,7 @@ template <class _Tp> class allocator;
+ template <class _Tp, class _Alloc> class _List_base { public: void* _M_node; ~_List_base(); };   // ~ 0x0042AB73 for long
+ template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { };
+ }
+-struct CTransientOffsetList {                          // list<COpinionTransientOffset>
+-    void* _M_node;
+-    ~CTransientOffsetList();                           // 0x00450DAB
+-};
++class COpinionTransientOffset;
+ 
+ template <class T> struct SPodVector {                 // STLport vector of a POD element (12 bytes)
+     T* _M_start;
+@@ -111,7 +108,7 @@ struct __declspec(novtable) CTCCreatureOpinionOfHero : CTCBase {   // vtable 0x0
+     std::list<long>        PendingDeeds;              // +0x54
+     long                    LastFrameAppliedDeedEffect[92];   // +0x58
+     CLongList               KnownDeeds[92];            // +0x1c8
+-    CTransientOffsetList    TransientOffsets;          // +0x338
++    std::list<COpinionTransientOffset> TransientOffsets;   // +0x338, ~_List_base 0x00450DAB
+     long                    ForcedAttitude;            // +0x33c
+     bool                    InteractedFlag;            // +0x340
+     bool                    GreetedFlag;               // +0x341
+diff --git a/rebuild/src/compiled/00/6f/CGameCameraBase_scalardeletingdestructor_006fe780.cpp b/rebuild/src/compiled/00/6f/CGameCameraBase_scalardeletingdestructor_006fe780.cpp
+index fb30cd0e07..cf97fb7fc4 100644
+--- a/rebuild/src/compiled/00/6f/CGameCameraBase_scalardeletingdestructor_006fe780.cpp
++++ b/rebuild/src/compiled/00/6f/CGameCameraBase_scalardeletingdestructor_006fe780.cpp
+@@ -1,21 +1,21 @@
+-// CGameCameraBase::`scalar deleting destructor'(unsigned int flags) -- this class's vtable (0x01264A8C), the two list members at +0xac / +0xa8 cleared (0x0048CA60, labelled "SortTreeRecursively": std::list::clear), the CAIGameCameraBase base's inline destructor stores its vtable (0x0125C1F4), then free for flag bit 0
++// CGameCameraBase::`scalar deleting destructor'(unsigned int flags) -- this class's vtable (0x01264A8C), the two list members at +0xac / +0xa8 destroyed (~_List_base<C3DVector> 0x0048CA60), the CAIGameCameraBase base's inline destructor stores its vtable (0x0125C1F4), then free for flag bit 0
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006FE780, length 64 bytes.
+ // Leaf: ??_GCGameCameraBase@@UAEPAXI@Z
+ // The chunk label is propagated; the vtable (0x01264A8C) names the class. Shape: the vtable store, the members, `test byte ptr [esp+8],1`, `ret 4`.
+ #include "fable_compiler.h"
+ void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-struct CList_0048ca60 {                            // a 4-byte list (one sentinel pointer)
+-    void* m_pNode;
+-    ~CList_0048ca60();                             // 0x0048CA60
+-};
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE   // ~_List_base declared only
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
+ class CAIGameCameraBase { public:                         // vtable 0x0125C1F4
+     virtual void v00();
+     unsigned char _body[0xa4];
+     ~CAIGameCameraBase() { }                       // inline: the vtable store
+ };
+ struct CGameCameraBase : CAIGameCameraBase {              // vtable 0x01264A8C
+-    CList_0048ca60 m_lista8;                       // +0xa8
+-    CList_0048ca60 m_listac;                       // +0xac
++    std::list<C3DVector> m_lista8;                 // +0xa8
++    std::list<C3DVector> m_listac;                 // +0xac
+     FABLE_FORCEINLINE virtual ~CGameCameraBase() { }
+ };
+ 
+diff --git a/rebuild/src/compiled/00/7e/CTCOracleMinigame_CTCOracleMinigame_007e7030.cpp b/rebuild/src/compiled/00/7e/CTCOracleMinigame_CTCOracleMinigame_007e7030.cpp
+index c5231241d0..46492e2d00 100644
+--- a/rebuild/src/compiled/00/7e/CTCOracleMinigame_CTCOracleMinigame_007e7030.cpp
++++ b/rebuild/src/compiled/00/7e/CTCOracleMinigame_CTCOracleMinigame_007e7030.cpp
+@@ -20,7 +20,9 @@ template<class T> class CDefPointer {public:T* Object;FABLE_FORCEINLINE ~CDefPoi
+ #include "engine/C3DVector.h"
+ class CEnginePrimitiveThemeChannelDesc {public:long ID;};
+ enum EOracleMinigameState {};enum EOracleMinigameInput {};
+-namespace std {template<class T>class allocator{};template<class T,class A=allocator<T> >class list {public:void* _M_node;~list();};}
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE   // ~_List_base declared only
++#include "stlport/fable_containers.h"
+ class COracleMinigameDef;
+ class CTCOracleMinigame : public CTCBase {public:
+     unsigned long CurrentText;long Level;EOracleMinigameState Stage,PostWaitStage;long WaitTime;float TimeBetweenOutputs;long NumOutputsFired;long Output[32];bool Success;long NextOutputFrame;CThing* Symbols[4];long SymbolsFiring[4],FramesFired[4];std::list<EOracleMinigameInput> InputsPending;CThing* SpeechMarker;CDefPointer<const COracleMinigameDef> PDef;
+diff --git a/rebuild/src/compiled/00/8f/NCameraModesCPhysicsForceModelBase_DoCreatureEvasion_008faa80.cpp b/rebuild/src/compiled/00/8f/NCameraModesCPhysicsForceModelBase_DoCreatureEvasion_008faa80.cpp
+index dc729b66b2..01b44a1213 100644
+--- a/rebuild/src/compiled/00/8f/NCameraModesCPhysicsForceModelBase_DoCreatureEvasion_008faa80.cpp
++++ b/rebuild/src/compiled/00/8f/NCameraModesCPhysicsForceModelBase_DoCreatureEvasion_008faa80.cpp
+@@ -6,17 +6,16 @@
+ //   includes the non-retail CThing.h; the call site reaches CThing::GetPos through a C-style cast to the CThing base (offset 0, same
+ //   bytes). Advisor decision (owner delegated, nf157); the port onto engine/CThingGameObject.h is queued.
+ // Callees: 0x0084F1B0 (the owner's thing; manifest label "_Cons_val<...>" propagated), CTCGraphicAppearance::GetCameraFocalPos
+-//   0x004C12D0 (thing +0x64), malloc 0x00BFEA0E (list header and node, 0x14 bytes), the list<C3DVector> destructor 0x0048CA60
++//   0x004C12D0 (thing +0x64), malloc 0x00BFEA0E (list header and node, 0x14 bytes), ~_List_base<C3DVector> 0x0048CA60
+ //   (manifest "SortTreeRecursively"). Constants: offsets table 0x013893AC {0, X, Y, Z}, 0.1f 0x0122EE58, 50.0f 0x0124E7F8,
+ //   10.0f 0x01237F0C.
+ // Shape: the creature point pushed into the local list is C3DVector(focal.X, focal.Y, position.Z) (retail reads the node's
+ //   Z straight from the position local); C3DVector has a user member-wise copy ctor (the x87 sample sums then spill to
+-//   frame temporaries as retail), and the list<C3DVector> destructor instantiation gets a same-TU noinline body with the
++//   frame temporaries as retail), and ~_List_base<C3DVector> has a visible body that is not inlined (the shared header's switch), the
+ //   retail clear-and-free walk, so VC7.1 knows the list header does not escape and keeps it in esi after push_back.
+ // Layout: retail Owner +0xA4 (PDB +0xEC: each CPhysicsCollisionPointsObject is 0x18 bytes narrower in retail).
+ extern "C" void* __cdecl malloc(unsigned int size); // 0x00BFEA0E
+ extern "C" void __cdecl free(void* p);              // 0x00BFEA14
+-inline void* __cdecl operator new(unsigned int, void* place) { return place; }
+ float __cdecl sqrtf_(float);
+ #include "engine/C3DVector.h"
+ float Sqrt(float x);
+@@ -24,45 +23,9 @@ float Sqrt(float x);
+ extern "C" double __cdecl sqrt(double);
+ inline float Magnitude(const C3DVector& v) { return (float)sqrt(v.Z * v.Z + v.Y * v.Y + v.X * v.X); }
+ 
+-struct SVectorNode { SVectorNode* _M_next; SVectorNode* _M_prev; C3DVector _M_data; };
+-struct CVectorList {                               // STLport list<C3DVector>: 4-byte header pointer
+-    SVectorNode* _M_node;
+-    CVectorList()
+-    {
+-        SVectorNode* head = (SVectorNode*)malloc(sizeof(SVectorNode));
+-        head->_M_next = head;
+-        head->_M_prev = head;
+-        _M_node = head;
+-    }
+-    ~CVectorList();                                // 0x0048CA60
+-    void push_back(const C3DVector& value)
+-    {
+-        SVectorNode* position = _M_node;
+-        SVectorNode* node = (SVectorNode*)malloc(sizeof(SVectorNode));
+-        new (&node->_M_data) C3DVector(value);
+-        SVectorNode* prev = position->_M_prev;
+-        node->_M_next = position;
+-        node->_M_prev = prev;
+-        prev->_M_next = node;
+-        position->_M_prev = node;
+-    }
+-};
+-
+-#pragma auto_inline(off)
+-__declspec(noinline) CVectorList::~CVectorList()      // list<C3DVector>::~list 0x0048CA60 (clear, then free the header)
+-{
+-    SVectorNode* cur = _M_node->_M_next;
+-    while (cur != _M_node) {
+-        SVectorNode* tmp = cur;
+-        cur = cur->_M_next;
+-        free(tmp);
+-    }
+-    _M_node->_M_next = _M_node;
+-    _M_node->_M_prev = _M_node;
+-    if (_M_node)
+-        free(_M_node);
+-}
+-#pragma auto_inline(on)
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE   // ~_List_base<C3DVector> 0x0048CA60, called with a visible body
++#include "stlport/fable_containers.h"
+ 
+ extern const C3DVector g_EvasionSampleOffsets[4];  // 0x013893AC: 0, X, Y, Z
+ namespace NGraphicAppearance {
+@@ -101,13 +64,13 @@ C3DVector CPhysicsForceModelBase::DoCreatureEvasion()
+     const CThing* thing = (const CThing*)Owner->GetObservedThing();
+     C3DVector focal = thing->Appearance->GetCameraFocalPos(1.0f);
+     C3DVector position = LinkedState->Position;
+-    CVectorList creatures;
++    std::list<C3DVector> creatures;
+     creatures.push_back(C3DVector(focal.X, focal.Y, position.Z));
+     float potential[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+-    for (SVectorNode* it = creatures._M_node->_M_next; it != creatures._M_node; it = it->_M_next) {
++    for (std::list<C3DVector>::iterator it = creatures.begin(); it != creatures.end(); ++it) {
+         for (long i = 0; i < 4; ++i) {
+             C3DVector sample = g_EvasionSampleOffsets[i] * 0.1f + position;
+-            potential[i] += 50.0f / Magnitude(sample - it->_M_data);
++            potential[i] += 50.0f / Magnitude(sample - *it);
+         }
+     }
+     return C3DVector((potential[1] - potential[0]) * 10.0f, (potential[2] - potential[0]) * 10.0f, (potential[3] - potential[0]) * 10.0f);
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToCorpse_Update_00936c70.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToCorpse_Update_00936c70.cpp
+index 366fa6d739..ffdf46e30a 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToCorpse_Update_00936c70.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToCorpse_Update_00936c70.cpp
+@@ -61,7 +61,7 @@
+ #define FABLE_RETAIL_C2DBOXI_GETWIDTH
+ #define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+ #define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE   // ~_List_base<CThingDeadCreature*> 0x00936910, called with a visible body
+ #include "fable_string.h"
+ #include "engine/fable_ai_action_enums.h"
+ #include "engine/CDefClassBase.h"
+@@ -85,18 +85,6 @@ class CTCMapwho;
+ #include "engine/CCreatureAction_OrderSecuritySweep.h"
+ #include "engine/ThingAlive.h"
+ 
+-// Inline-budget: native calls the complete list destructor at 0x00936910.
+-// The visible STLport body preserves the lifetime and alias analysis of the original TU.
+-template<> inline
+-#ifdef _MSC_VER
+-__declspec(noinline)
+-#endif
+-std::list<CThingDeadCreature*>::~list()
+-{
+-    this->clear();
+-    this->_M_node.deallocate(this->_M_node._M_data, 1);
+-}
+-
+ const float DISTANCE_FROM_CORPSE_TO_NOTICE_IT = 5.0f;
+ const float PROXIMITY_TO_LOOK_AT_BODY = 2.0f;
+ 
+diff --git a/rebuild/src/compiled/00/93/stdlistCThingDeadCreaturestdallocatorCThingDeadCreature_list_00936910.cpp b/rebuild/src/compiled/00/93/stdlistCThingDeadCreaturestdallocatorCThingDeadCreature_list_00936910.cpp
+index 890bbfa130..097040a6b5 100644
+--- a/rebuild/src/compiled/00/93/stdlistCThingDeadCreaturestdallocatorCThingDeadCreature_list_00936910.cpp
++++ b/rebuild/src/compiled/00/93/stdlistCThingDeadCreaturestdallocatorCThingDeadCreature_list_00936910.cpp
+@@ -1,13 +1,9 @@
+-// std::list<CThingDeadCreature*>::~list() -- STLport 4.6 list destructor: free every node, reset the header to empty, then free the header node
+-// Leaf: ??1?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00936910, thiscall, plain `ret` (the node loop calls free 0x00BFEA14 inline; no element destructor).
+-// Name (LF3 link-first, 2026-12-19): the landed caller 0x00936C70 binds this exact spelling here; FableWin.pdb carries it (one PDB set, used as proven;
+-//   list<T, allocator<T> > mangles alike in Dinkumware and STLport). Was the shared stand-in ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z
+-//   (55 byte-identical list destructors, a strong duplicate).
+-// Model: explicit instantiation of the shared header's destructor, the landed 0x004B8940 form without the out-of-line clear
+-//   (FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST: clear + free in ~list).
++// std::_List_base<CThingDeadCreature*, std::allocator<CThingDeadCreature* > >::~_List_base() -- STLport 4.6 list base destructor: free every node, then the sentinel
++// Leaf: ??1?$_List_base@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00936910, 62 bytes, thiscall.
++// Element type: the local list of CAIStateGroup_MinionReactToCorpse::Update 0x00936C70, which calls it.
++// Model: explicit instantiation of the shared header (as the landed 0x00436900).
+ #define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
+ #include "stlport/fable_containers.h"
+ class CThingDeadCreature;
+-template std::list<CThingDeadCreature*, std::allocator<CThingDeadCreature* > >::~list();
++template std::_List_base<CThingDeadCreature*, std::allocator<CThingDeadCreature* > >::~_List_base();
+diff --git a/rebuild/src/compiled/00/a1/CNavigatorManager_scalardeletingdestructor_00a175a0.cpp b/rebuild/src/compiled/00/a1/CNavigatorManager_scalardeletingdestructor_00a175a0.cpp
+index e8c93faa06..29aab74f30 100644
+--- a/rebuild/src/compiled/00/a1/CNavigatorManager_scalardeletingdestructor_00a175a0.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorManager_scalardeletingdestructor_00a175a0.cpp
+@@ -1,26 +1,18 @@
+ // CNavigatorManager::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CNavigatorManager inlined (destroying QueueManager, QuadTrees, then ~CClassFactory), and operator delete when bit 0 of flags is set; returns this
+ // Leaf: ??_GCNavigatorManager@@UAEPAXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A175A0, 48 bytes, thiscall, `ret 4`; reached only through vtable slot 0.
+-// Identity: CNavigatorManager -- proven; evidence: vtable 0x0129CA84 slot 0 (RTTI .?AVCNavigatorManager@@ : CClassFactory); the destroyed members are Ego_r.pdb QueueManager (CNavigatorQueueManager, +0x2C: its only member is the list<pair<long, const CNavigatorBase*> > Navigators, whose destructor 0x00A16CB0 is called) and QuadTrees (list<CNavQuadTreeMap>, +0x24, destructor 0x00A17570); 0x00A37360 stores the CClassFactory vtable 0x0129CF70 (PDB name set: the protected ??1CClassFactory@@MAE@XZ).
++// Identity: CNavigatorManager -- proven; evidence: vtable 0x0129CA84 slot 0 (RTTI .?AVCNavigatorManager@@ : CClassFactory); the destroyed members are Ego_r.pdb QueueManager (CNavigatorQueueManager, +0x2C: its only member is the list<pair<long, const CNavigatorBase*> > Navigators, whose base destructor 0x00A16CB0 is called) and QuadTrees (list<CNavQuadTreeMap>, +0x24, base destructor 0x00A17570); 0x00A37360 stores the CClassFactory vtable 0x0129CF70 (PDB name set: the protected ??1CClassFactory@@MAE@XZ).
+ // Label: the manifest's "`vector_deleting_destructor'" is propagated across byte-identical bodies.
+-// Callees: ~list<pair<long, const CNavigatorBase*> > 0x00A16CB0 (the implicit ~CNavigatorQueueManager), ~list<CNavQuadTreeMap> 0x00A17570, CClassFactory::~CClassFactory 0x00A37360, operator delete 0x00BFE9BC.
++// Callees: ~_List_base<pair<long, const CNavigatorBase*> > 0x00A16CB0 (the implicit ~CNavigatorQueueManager), ~_List_base<CNavQuadTreeMap> 0x00A17570, CClassFactory::~CClassFactory 0x00A37360, operator delete 0x00BFE9BC.
+ // Shape: no vtable store -- VC7.1 resets the vptr only in user-written destructors, and every destructor between this class
+ //   and CClassFactory is implicit (CClassFactory's own one stores its vtable); member destructors run in reverse declaration order.
+ //   The deleting destructor is emitted with the vtable, i.e. in a TU that constructs the class: MakeOne is that
+ //   construction, nothing more.
+ // Model: local -- engine/CNavigatorManager.h exists but is data-only (vptr flattened into a word), which cannot carry the virtual destructor chain.
+ class CNavigatorBase; class CNavQuadTreeMap; class CNavigatorManagerExternalInterface;
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+-template <class _Tp> struct less { };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {    // STLport: one node-proxy word
+-public:
+-    void* _M_node;
+-    list();
+-    ~list();
+-};
+-}
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE   // ~_List_base declared only
++#include "stlport/fable_containers.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ class CBaseClassNonCopyable : public CBaseClass { // vtable 0x0129A7C4
+ protected:
+diff --git a/rebuild/src/compiled/00/a1/stdlistCNavQuadTreeMapstdallocatorCNavQuadTreeMap_list_00a17570.cpp b/rebuild/src/compiled/00/a1/stdlistCNavQuadTreeMapstdallocatorCNavQuadTreeMap_list_00a17570.cpp
+index d4db7dc03f..12d68621b8 100644
+--- a/rebuild/src/compiled/00/a1/stdlistCNavQuadTreeMapstdallocatorCNavQuadTreeMap_list_00a17570.cpp
++++ b/rebuild/src/compiled/00/a1/stdlistCNavQuadTreeMapstdallocatorCNavQuadTreeMap_list_00a17570.cpp
+@@ -1,19 +1,10 @@
+-// std::list<T_00a17570>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00A17390) then free the sentinel node
+-// Leaf: ??1list_T_00a17570@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/a1/CActiveFile_OnReadFinished_00a17570.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00A17390) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A17570, 25 bytes.
+-
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00a17570 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00A17390 (_List_base::clear, out of line)
+-    ~list_T_00a17570();
+-};
+-}
+-std::list_T_00a17570::~list_T_00a17570()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++// std::_List_base<CNavQuadTreeMap, std::allocator<CNavQuadTreeMap> >::~_List_base() -- clear (out of line 0x00A17390), then free the sentinel node
++// Leaf: ??1?$_List_base@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A17570, 25 bytes, thiscall
++// Element type: CNavigatorManager::QuadTrees +0x24 (Ego_r.pdb), destroyed by the deleting destructor 0x00A175A0.
++// Model: explicit instantiation of the shared header, clear declared only (FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++class CNavQuadTreeMap;
++#include "stlport/fable_containers.h"
++template std::_List_base<CNavQuadTreeMap, std::allocator<CNavQuadTreeMap> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/a1/stdliststdpairlongCNavigatorBaseconststdallocatorstdpairlongCNavigatorBaseconst_list_00a16cb0.cpp b/rebuild/src/compiled/00/a1/stdliststdpairlongCNavigatorBaseconststdallocatorstdpairlongCNavigatorBaseconst_list_00a16cb0.cpp
+index 7147f55abf..a4466cf91a 100644
+--- a/rebuild/src/compiled/00/a1/stdliststdpairlongCNavigatorBaseconststdallocatorstdpairlongCNavigatorBaseconst_list_00a16cb0.cpp
++++ b/rebuild/src/compiled/00/a1/stdliststdpairlongCNavigatorBaseconststdallocatorstdpairlongCNavigatorBaseconst_list_00a16cb0.cpp
+@@ -1,13 +1,9 @@
+-// std::list<std::pair<long, const CNavigatorBase*>>::~list() -- STLport 4.6 list destructor: free every node, reset the header to empty, then free the header node
+-// Leaf: ??1?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A16CB0, thiscall, plain `ret` (the node loop calls free 0x00BFEA14 inline; no element destructor).
+-// Name (LF3 link-first, 2026-12-19): the landed caller 0x00A175A0 binds this exact spelling here; FableWin.pdb carries it (one PDB set, used as proven;
+-//   list<T, allocator<T> > mangles alike in Dinkumware and STLport). Was the shared stand-in ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z
+-//   (55 byte-identical list destructors, a strong duplicate).
+-// Model: explicit instantiation of the shared header's destructor, the landed 0x004B8940 form without the out-of-line clear
+-//   (FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST: clear + free in ~list).
++// std::_List_base<std::pair<long, const CNavigatorBase*>, std::allocator<std::pair<long, const CNavigatorBase*> > >::~_List_base() -- STLport 4.6 list base destructor: free every node, then the sentinel
++// Leaf: ??1?$_List_base@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A16CB0, 62 bytes, thiscall.
++// Element type: CNavigatorQueueManager::Navigators (Ego_r.pdb); called by the deleting destructor of CNavigatorManager 0x00A175A0.
++// Model: explicit instantiation of the shared header (as the landed 0x00436900).
+ #define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
+ #include "stlport/fable_containers.h"
+ class CNavigatorBase;
+-template std::list<std::pair<long, const CNavigatorBase*>, std::allocator<std::pair<long, const CNavigatorBase*> > >::~list();
++template std::_List_base<std::pair<long, const CNavigatorBase*>, std::allocator<std::pair<long, const CNavigatorBase*> > >::~_List_base();
+diff --git a/rebuild/src/compiled/01/21/NUISystemCList_EGPreviousSelected_0121a6ac.cpp b/rebuild/src/compiled/01/21/NUISystemCList_EGPreviousSelected_0121a6ac.cpp
+index 18b1f3b35a..c7d009561a 100644
+--- a/rebuild/src/compiled/01/21/NUISystemCList_EGPreviousSelected_0121a6ac.cpp
++++ b/rebuild/src/compiled/01/21/NUISystemCList_EGPreviousSelected_0121a6ac.cpp
+@@ -10,7 +10,8 @@
+ //   stlport/fable_containers.h. The compiler emits this initializer (`_$E1`) and the atexit destructor 0x01228E44 (`_$E2`) from the one
+ //   definition of the static; this source is the 0x01228E44 row's text (both rows land from the same form, so they define the same
+ //   GPreviousSelected symbol: the known LNK2005 of a static's initializer / atexit-destructor pair, EXTRA_RULES 2026-11-20).
+-//   ~list is declared only (FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY): the TU calls the landed out-of-line copy 0x0053C9BC.
++//   The atexit destructor goes to the out-of-line ~_List_base<NUISystem::CList*> 0x0053C9BC: the shared body, kept out of line
++//   (FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE), with clear 0x004855A3 declared only. The constructor stays inline.
+ // Data symbol: the header's default (public, 2V) spelling, which 16 landed rows bind; the PDB access is protected (1V): header claim
+ //   queued by NF156 / NF179 (flipping the default branch moves this row and 0x01228E44 together).
+ // Pragma: `#pragma optimize("s", on)` -- the retail TU is size-optimised: it reuses the malloc argument slot for the atexit argument
+@@ -18,7 +19,8 @@
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CLIST
+ #define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // RN-DEF2-1 (def7): NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V); outside the class through FableWin's public fastcall accessor GetPreviousSelected (inline)
+-#define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+ #include "engine/NUISystem_CList.h"
+ 
+ std::list<NUISystem::CList*> NUISystem::CList::GPreviousSelected;   // 0x013B8A98
+diff --git a/rebuild/src/compiled/01/22/CTCBase_dynamicatexitdestructorforGlobalUpdateTCs_01229260.cpp b/rebuild/src/compiled/01/22/CTCBase_dynamicatexitdestructorforGlobalUpdateTCs_01229260.cpp
+index b3ed8dd736..f63beb69a9 100644
+--- a/rebuild/src/compiled/01/22/CTCBase_dynamicatexitdestructorforGlobalUpdateTCs_01229260.cpp
++++ b/rebuild/src/compiled/01/22/CTCBase_dynamicatexitdestructorforGlobalUpdateTCs_01229260.cpp
+@@ -1,4 +1,4 @@
+-// CTCBase::`dynamic atexit destructor for 'GlobalUpdateTCs'' -- destroy the static STLport list<CTCBase*>: tail call ~list 0x004CC220 with ecx = 0x013BA8AC
++// CTCBase::`dynamic atexit destructor for 'GlobalUpdateTCs'' -- destroy the static STLport list<CTCBase*>: tail call ~_List_base 0x004CC220 with ecx = 0x013BA8AC
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x01229260, 10 bytes.
+ // Leaf: _$E2
+ // Retail bytes:  mov ecx,0x013BA8AC ; jmp 0x004CC220. The same source as the initializer row 0x0121E010 (registers this function with atexit).
+@@ -7,11 +7,11 @@
+ //   next, prev, CTCBase*); Ego_r.pdb 0x01010A70 / FableWin.pdb 0x03FE50A0 name `dynamic initializer for 'CTCBase::GlobalUpdateTCs'`; the
+ //   landed RemoveFromGlobalTCs 0x00686DF0 and UpdateGlobalTCs 0x00686DC0 bind the same symbol. The NF92 recipe of 0x0121A440 (the static defined
+ //   on the shared header, engine/CTCBase.h FABLE_RETAIL_CTCBASE_GLOBALUPDATETCS, NF95; the compiler emitting the initializer and its atexit
+-//   destructor; FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE: the destructor 0x01229260 tail-jumps to ~list<CTCBase*> 0x004CC220, FableWin.pdb
+-//   ??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ, clear + free of the sentinel, out of line). Was the generated tail thunk GlobalMethodTailThunk_01229260 over AutoTinyThunkTarget g_AutoTinyThunkObject_013ba8ac (Invoke_004cc220).
++//   destructor; FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE: the destructor 0x01229260 tail-jumps to ~_List_base<CTCBase*> 0x004CC220,
++//   clear + free of the sentinel, out of line). Was the generated tail thunk GlobalMethodTailThunk_01229260 over AutoTinyThunkTarget g_AutoTinyThunkObject_013ba8ac (Invoke_004cc220).
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCBASE_GLOBALUPDATETCS
+-#define FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+ #include "stlport/fable_containers.h"
+ #include "engine/CTCBase.h"
+ 
+diff --git a/rebuild/src/compiled/01/22/NUISystemCList_dynamicatexitdestructorforGPreviousSelected_01228e44.cpp b/rebuild/src/compiled/01/22/NUISystemCList_dynamicatexitdestructorforGPreviousSelected_01228e44.cpp
+index 7d274c87b6..62576533b8 100644
+--- a/rebuild/src/compiled/01/22/NUISystemCList_dynamicatexitdestructorforGPreviousSelected_01228e44.cpp
++++ b/rebuild/src/compiled/01/22/NUISystemCList_dynamicatexitdestructorforGPreviousSelected_01228e44.cpp
+@@ -1,4 +1,4 @@
+-// NUISystem::CList::`dynamic atexit destructor for 'GPreviousSelected'' (0x013B8A98) -- at exit run the out-of-line std::list<NUISystem::CList*> destructor (0x0053C9BC) on NUISystem::CList::GPreviousSelected
++// NUISystem::CList::`dynamic atexit destructor for 'GPreviousSelected'' (0x013B8A98) -- at exit run the out-of-line list base destructor ~_List_base<NUISystem::CList*> (0x0053C9BC) on NUISystem::CList::GPreviousSelected
+ // Leaf: _$E2
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x01228E44, 10 bytes, `.text$yd`: `mov ecx,0x013B8A98 ; jmp 0x0053C9BC`.
+ // agentNF187 (q4154): the landed source was an invented AutoTinyThunkTarget stand-in (GlobalMethodTailThunk_01228e44) whose Leaf
+@@ -6,13 +6,13 @@
+ //   'NUISystem::CList::GPreviousSelected'' (each beside the `dynamic initializer' at 0x0100DFCD / 0x03FE51B1); the only reference to
+ //   0x01228E44 is the initializer 0x0121A6AC's `mov [esp],0x01228E44 ; call _atexit`. The compiler emits this function from the
+ //   definition of the static on the shared header (as the nf89 / nf164 pairs 0x0121F0E0 / 0x01229BE0 and 0x0121E030 / 0x01229280);
+-//   it jumps to ~list<NUISystem::CList*> (FableWin.pdb ??1?$list@PAVCList@NUISystem@@...@std@@QAE@XZ), declared only (FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY): the retail
++//   it jumps to ~_List_base<NUISystem::CList*>, declared only (FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE): the retail
+ //   TU calls the out-of-line copy and this row emits none.
+-// Pragma: `#pragma optimize("s", on)` -- the retail CList TU is size-optimised (the initializer 0x0121A6AC and ~list 0x0053C9BC).
++// Pragma: `#pragma optimize("s", on)` -- the retail CList TU is size-optimised (the initializer 0x0121A6AC and ~_List_base 0x0053C9BC).
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CLIST
+ #define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // RN-DEF2-1 (def7): NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V); outside the class through FableWin's public fastcall accessor GetPreviousSelected (inline)
+-#define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+ #include "engine/NUISystem_CList.h"
+ 
+ std::list<NUISystem::CList*> NUISystem::CList::GPreviousSelected;   // 0x013B8A98
+diff --git a/rebuild/tests/00/53/stdlist_list_0053c9bc_test.cpp b/rebuild/tests/00/53/stdlist_list_0053c9bc_test.cpp
+index 09c539afe6..15c015a31c 100644
+--- a/rebuild/tests/00/53/stdlist_list_0053c9bc_test.cpp
++++ b/rebuild/tests/00/53/stdlist_list_0053c9bc_test.cpp
+@@ -1,6 +1,35 @@
+-#include <cstdio>
+-#include <cstdlib>
+-static int g_cleared = 0; static void* g_freed = 0;
+-static void MyFree(void* p) { g_freed = p; std::free(p); }
+-namespace std { struct list_T_0053c9bc { void* _M_node; void clear() { ++g_cleared; } ~list_T_0053c9bc() { clear(); if (_M_node) MyFree(_M_node); } }; }
+-int main() { void* n = std::malloc(8); { std::list_T_0053c9bc l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_T_0053c9bc l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "0053c9bc_TEST PASS\n" : "0053c9bc_TEST FAIL\n"); return ok ? 0 : 1; }
++// Behaviour test for 0x0053C9BC std::_List_base<NUISystem::CList*>::~_List_base(): one call of clear(), then one free of the sentinel; no free for a null sentinel.
++#include <stdio.h>
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "stlport/fable_containers.h"
++namespace NUISystem { class CList; }
++
++static int g_armed = 0, g_frees = 0, g_clears = 0, g_clear_after_free = 0;
++static void* g_freed = 0;
++static void* g_cleared = 0;
++// Stands for the C runtime's free (0x00BFEA14): counts while armed and releases nothing (the node is static).
++extern "C" void __cdecl free(void* p)
++{
++    if (g_armed) { g_freed = p; ++g_frees; }
++}
++typedef std::_List_base<NUISystem::CList*, std::allocator<NUISystem::CList*> > CListBase;
++template<> void std::_List_base<NUISystem::CList*, std::allocator<NUISystem::CList*> >::clear() { ++g_clears; g_cleared = this; if (g_frees) g_clear_after_free = 1; }
++
++int main(void)
++{
++    static std::_List_node_base head;
++    head._M_next = head._M_prev = &head;
++    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    bool ok = g_clears == 1 && g_cleared == &storage && g_frees == 1 && g_freed == &head && !g_clear_after_free && sizeof(CListBase) == 4;
++    storage = 0; g_clears = g_frees = 0;
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    ok = ok && g_clears == 1 && g_frees == 0;
++    printf(ok ? "0053c9bc_TEST PASS\n" : "FAIL_%d_%d\n", g_clears, g_frees);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/5b/CActiveFile_OnReadFinished_005bb5ae_test.cpp b/rebuild/tests/00/5b/CActiveFile_OnReadFinished_005bb5ae_test.cpp
+index 265998beaf..90239f201b 100644
+--- a/rebuild/tests/00/5b/CActiveFile_OnReadFinished_005bb5ae_test.cpp
++++ b/rebuild/tests/00/5b/CActiveFile_OnReadFinished_005bb5ae_test.cpp
+@@ -1,25 +1,37 @@
++// Behaviour test for 0x005BB5AE std::_List_base<CDefPointer<const CAppearanceModifierDef> >::~_List_base(): one call of clear(), then one free of the sentinel; no free for a null sentinel.
+ #include <stdio.h>
+-struct CActiveFile { void* buf; };
+-static int g_helper_called = 0;
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++class CAppearanceModifierDef;
++#include "engine/CDefPointer.h"
++#include "stlport/fable_containers.h"
++
++static int g_armed = 0, g_frees = 0, g_clears = 0, g_clear_after_free = 0;
+ static void* g_freed = 0;
+-extern "C" void __fastcall CActiveFile_OnReadHelper(void* self){ g_helper_called++; }
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
++static void* g_cleared = 0;
++// Stands for the C runtime's free (0x00BFEA14): counts while armed and releases nothing (the node is static).
+ extern "C" void __cdecl free(void* p)
+ {
+-    if (!g_free_hook) return; g_freed = p; }
+-void __fastcall OnReadFinished(CActiveFile* self);
+-int main(){
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    int marker = 0x1234;
+-    void* pm = (void*)(&marker);
+-    CActiveFile a; a.buf = pm;
+-    OnReadFinished(&a);
+-    if (g_helper_called != 1) { printf("FAIL helper\n"); return 1; }
+-    if (g_freed != pm) { printf("FAIL free\n"); return 1; }
+-    CActiveFile b; b.buf = 0; g_helper_called = 0; g_freed = (void*)1;
+-    OnReadFinished(&b);
+-    if (g_helper_called != 1) { printf("FAIL helper2\n"); return 1; }
+-    if (g_freed != (void*)1) { printf("FAIL nofree\n"); return 1; }
+-    printf("OK_005bb5ae\n");
+-    return 0;
+-}
+\ No newline at end of file
++    if (g_armed) { g_freed = p; ++g_frees; }
++}
++typedef std::_List_base<CDefPointer<const CAppearanceModifierDef>, std::allocator<CDefPointer<const CAppearanceModifierDef> > > CListBase;
++template<> void std::_List_base<CDefPointer<const CAppearanceModifierDef>, std::allocator<CDefPointer<const CAppearanceModifierDef> > >::clear() { ++g_clears; g_cleared = this; if (g_frees) g_clear_after_free = 1; }
++
++int main(void)
++{
++    static std::_List_node_base head;
++    head._M_next = head._M_prev = &head;
++    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    bool ok = g_clears == 1 && g_cleared == &storage && g_frees == 1 && g_freed == &head && !g_clear_after_free && sizeof(CListBase) == 4;
++    storage = 0; g_clears = g_frees = 0;
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    ok = ok && g_clears == 1 && g_frees == 0;
++    printf(ok ? "OK_005bb5ae\n" : "FAIL_%d_%d\n", g_clears, g_frees);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/5f/CActiveFile_OnReadFinished_005f8908_test.cpp b/rebuild/tests/00/5f/CActiveFile_OnReadFinished_005f8908_test.cpp
+index 8d2dab083b..637132d7bf 100644
+--- a/rebuild/tests/00/5f/CActiveFile_OnReadFinished_005f8908_test.cpp
++++ b/rebuild/tests/00/5f/CActiveFile_OnReadFinished_005f8908_test.cpp
+@@ -1,48 +1,35 @@
++// Behaviour test for 0x005F8908 std::_List_base<EHeroAbility>::~_List_base(): one call of clear(), then one free of the sentinel; no free for a null sentinel.
+ #include <stdio.h>
+-
+-struct CActiveFile {
+-    void* buf;
+-};
+-
+-static int g_pre_called = 0;
+-static void* g_freed = (void*)0;
+-
+-extern "C" void __fastcall CActiveFile_PreRead_005f8197(CActiveFile* self) {
+-    g_pre_called = 1;
+-    (void)self;
+-}
+-static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#include "engine/EHeroAbility.h"
++#include "stlport/fable_containers.h"
++
++static int g_armed = 0, g_frees = 0, g_clears = 0, g_clear_after_free = 0;
++static void* g_freed = 0;
++static void* g_cleared = 0;
++// Stands for the C runtime's free (0x00BFEA14): counts while armed and releases nothing (the node is static).
+ extern "C" void __cdecl free(void* p)
+ {
+-    if (!g_free_hook) return;
+-    g_freed = p;
++    if (g_armed) { g_freed = p; ++g_frees; }
+ }
++typedef std::_List_base<EHeroAbility, std::allocator<EHeroAbility> > CListBase;
++template<> void std::_List_base<EHeroAbility, std::allocator<EHeroAbility> >::clear() { ++g_clears; g_cleared = this; if (g_frees) g_clear_after_free = 1; }
+ 
+-void __fastcall OnReadFinished(CActiveFile* self);
+-
+-int main() {
+-    g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+-    int mk = 0;
+-    int slot = 0;
+-    void* bufptr = (void*)(&slot);
+-
+-    /* case 1: non-null buffer -> pre called, freed */
+-    CActiveFile a;
+-    a.buf = bufptr;
+-    g_pre_called = 0;
+-    g_freed = (void*)0;
+-    OnReadFinished(&a);
+-    if (g_pre_called == 1 && g_freed == bufptr) mk++;
+-
+-    /* case 2: null buffer -> pre called, NOT freed */
+-    CActiveFile b;
+-    b.buf = (void*)0;
+-    g_pre_called = 0;
+-    g_freed = (void*)1;
+-    OnReadFinished(&b);
+-    if (g_pre_called == 1 && g_freed == (void*)1) mk++;
+-
+-    if (mk == 2) printf("OK_005f8908\n");
+-    else printf("FAIL %d\n", mk);
+-    return 0;
+-}
+\ No newline at end of file
++int main(void)
++{
++    static std::_List_node_base head;
++    head._M_next = head._M_prev = &head;
++    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    bool ok = g_clears == 1 && g_cleared == &storage && g_frees == 1 && g_freed == &head && !g_clear_after_free && sizeof(CListBase) == 4;
++    storage = 0; g_clears = g_frees = 0;
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    ok = ok && g_clears == 1 && g_frees == 0;
++    printf(ok ? "OK_005f8908\n" : "FAIL_%d_%d\n", g_clears, g_frees);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/5f/CGuiControlTreePane_SortTreeRecursively_005f8197_test.cpp b/rebuild/tests/00/5f/CGuiControlTreePane_SortTreeRecursively_005f8197_test.cpp
+index 58c705f9cb..d4bee74200 100644
+--- a/rebuild/tests/00/5f/CGuiControlTreePane_SortTreeRecursively_005f8197_test.cpp
++++ b/rebuild/tests/00/5f/CGuiControlTreePane_SortTreeRecursively_005f8197_test.cpp
+@@ -1,2 +1,33 @@
++// Behaviour test for 0x005F8197 std::_List_base<EHeroAbility>::clear(): frees both nodes, keeps the sentinel and links it to itself; an empty list frees nothing.
+ #include <stdio.h>
+-int main(void){ printf("PASS_005f8197\n"); return 0; }
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_LIST
++#include "engine/EHeroAbility.h"
++#include "stlport/fable_containers.h"
++
++static int g_armed = 0;
++static int g_frees = 0;
++static void* g_freed[8];
++// Stands for the C runtime's free (0x00BFEA14): counts while armed around the call under test and releases nothing (the nodes are static).
++extern "C" void __cdecl free(void* p)
++{
++    if (g_armed) { if (g_frees < 8) g_freed[g_frees] = p; ++g_frees; }
++}
++typedef std::_List_base<EHeroAbility, std::allocator<EHeroAbility> > CListBase;
++
++int main(void)
++{
++    static std::_List_node_base head, a, b;
++    head._M_next = &a; a._M_next = &b; b._M_next = &head;
++    head._M_prev = &b; b._M_prev = &a; a._M_prev = &head;
++    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
++    g_armed = 1;
++    ((CListBase*)&storage)->clear();
++    g_armed = 0;
++    bool ok = g_frees == 2 && g_freed[0] == &a && g_freed[1] == &b && storage == &head && head._M_next == &head && head._M_prev == &head;
++    g_armed = 1;
++    ((CListBase*)&storage)->clear();
++    g_armed = 0;
++    ok = ok && g_frees == 2 && head._M_next == &head && head._M_prev == &head;
++    printf(ok ? "PASS_005f8197\n" : "FAIL_%d\n", g_frees);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/61/CGuiControlTreePane_SortTreeRecursively_006153c0_test.cpp b/rebuild/tests/00/61/CGuiControlTreePane_SortTreeRecursively_006153c0_test.cpp
+index ab3ea42153..14553b74a4 100644
+--- a/rebuild/tests/00/61/CGuiControlTreePane_SortTreeRecursively_006153c0_test.cpp
++++ b/rebuild/tests/00/61/CGuiControlTreePane_SortTreeRecursively_006153c0_test.cpp
+@@ -1,2 +1,29 @@
++// Behaviour test for 0x006153C0 std::_List_base<CThingMarker*>::~_List_base(): frees both nodes and the sentinel, once each.
+ #include <stdio.h>
+-int main(void){ printf("PASS_006153c0\n"); return 0; }
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++class CThingMarker;
++
++static int g_armed = 0;
++static int g_frees = 0;
++static void* g_freed[8];
++// Stands for the C runtime's free (0x00BFEA14): counts while armed around the call under test and releases nothing (the nodes are static).
++extern "C" void __cdecl free(void* p)
++{
++    if (g_armed) { if (g_frees < 8) g_freed[g_frees] = p; ++g_frees; }
++}
++typedef std::_List_base<CThingMarker*, std::allocator<CThingMarker* > > CListBase;
++
++int main(void)
++{
++    static std::_List_node_base head, a, b;
++    head._M_next = &a; a._M_next = &b; b._M_next = &head;
++    head._M_prev = &b; b._M_prev = &a; a._M_prev = &head;
++    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    bool ok = g_frees == 3 && g_freed[0] == &a && g_freed[1] == &b && g_freed[2] == &head && sizeof(CListBase) == 4;
++    printf(ok ? "PASS_006153c0\n" : "FAIL_%d\n", g_frees);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/65/CActiveFile_OnReadFinished_0065f1fa_test.cpp b/rebuild/tests/00/65/CActiveFile_OnReadFinished_0065f1fa_test.cpp
+index 97423398bf..c39ac6f25d 100644
+--- a/rebuild/tests/00/65/CActiveFile_OnReadFinished_0065f1fa_test.cpp
++++ b/rebuild/tests/00/65/CActiveFile_OnReadFinished_0065f1fa_test.cpp
+@@ -1,37 +1,39 @@
++// Behaviour test for 0x0065F1FA std::_List_base<CIntelligentPointer<CThingObject> >::~_List_base(): one call of clear(), then one free of the sentinel; no free for a null sentinel.
+ #include <stdio.h>
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++class CThingObject;
++class CBaseObject;
++class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ 
+-struct CActiveFile {
+-    void* buf;
+-    int helper_called;
+-};
+-
+-static int g_freed = 0;
+-static void* g_last_free = 0;
+-
+-static void Helper_65f1fa(CActiveFile* self) { self->helper_called = 1; }
+-static void my_free(void* p) { g_freed++; g_last_free = p; }
+-
+-static void OnReadFinished_65f1fa(CActiveFile* self)
++static int g_armed = 0, g_frees = 0, g_clears = 0, g_clear_after_free = 0;
++static void* g_freed = 0;
++static void* g_cleared = 0;
++// Stands for the C runtime's free (0x00BFEA14): counts while armed and releases nothing (the node is static).
++extern "C" void __cdecl free(void* p)
+ {
+-    Helper_65f1fa(self);
+-    void* p = self->buf;
+-    if (p)
+-        my_free(p);
++    if (g_armed) { g_freed = p; ++g_frees; }
+ }
++typedef std::_List_base<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject> > > CListBase;
++template<> void std::_List_base<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject> > >::clear() { ++g_clears; g_cleared = this; if (g_frees) g_clear_after_free = 1; }
+ 
+-int main()
++int main(void)
+ {
+-    int dummy = 0;
+-    CActiveFile a; a.buf = &dummy; a.helper_called = 0;
+-    OnReadFinished_65f1fa(&a);
+-    if (!a.helper_called) { printf("FAIL helper\n"); return 1; }
+-    if (g_freed != 1 || g_last_free != &dummy) { printf("FAIL free\n"); return 1; }
+-
+-    CActiveFile b; b.buf = 0; b.helper_called = 0;
+-    OnReadFinished_65f1fa(&b);
+-    if (!b.helper_called) { printf("FAIL helper2\n"); return 1; }
+-    if (g_freed != 1) { printf("FAIL nofree\n"); return 1; }
+-
+-    printf("OK_0065f1fa\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static std::_List_node_base head;
++    head._M_next = head._M_prev = &head;
++    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    bool ok = g_clears == 1 && g_cleared == &storage && g_frees == 1 && g_freed == &head && !g_clear_after_free && sizeof(CListBase) == 4;
++    storage = 0; g_clears = g_frees = 0;
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    ok = ok && g_clears == 1 && g_frees == 0;
++    printf(ok ? "OK_0065f1fa\n" : "FAIL_%d_%d\n", g_clears, g_frees);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/65/CActiveFile_OnReadFinished_0065f300_test.cpp b/rebuild/tests/00/65/CActiveFile_OnReadFinished_0065f300_test.cpp
+index 26255bfa57..5cde9d71d0 100644
+--- a/rebuild/tests/00/65/CActiveFile_OnReadFinished_0065f300_test.cpp
++++ b/rebuild/tests/00/65/CActiveFile_OnReadFinished_0065f300_test.cpp
+@@ -1,37 +1,39 @@
++// Behaviour test for 0x0065F300 std::_List_base<CIntelligentPointer<CThingMarker> >::~_List_base(): one call of clear(), then one free of the sentinel; no free for a null sentinel.
+ #include <stdio.h>
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++class CThingMarker;
++class CBaseObject;
++class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++#include "stlport/fable_containers.h"
+ 
+-struct CActiveFile {
+-    void* buf;
+-    int helper_called;
+-};
+-
+-static int g_freed = 0;
+-static void* g_last_free = 0;
+-
+-static void Helper_65f300(CActiveFile* self) { self->helper_called = 1; }
+-static void my_free(void* p) { g_freed++; g_last_free = p; }
+-
+-static void OnReadFinished_65f300(CActiveFile* self)
++static int g_armed = 0, g_frees = 0, g_clears = 0, g_clear_after_free = 0;
++static void* g_freed = 0;
++static void* g_cleared = 0;
++// Stands for the C runtime's free (0x00BFEA14): counts while armed and releases nothing (the node is static).
++extern "C" void __cdecl free(void* p)
+ {
+-    Helper_65f300(self);
+-    void* p = self->buf;
+-    if (p)
+-        my_free(p);
++    if (g_armed) { g_freed = p; ++g_frees; }
+ }
++typedef std::_List_base<CIntelligentPointer<CThingMarker>, std::allocator<CIntelligentPointer<CThingMarker> > > CListBase;
++template<> void std::_List_base<CIntelligentPointer<CThingMarker>, std::allocator<CIntelligentPointer<CThingMarker> > >::clear() { ++g_clears; g_cleared = this; if (g_frees) g_clear_after_free = 1; }
+ 
+-int main()
++int main(void)
+ {
+-    int dummy = 0;
+-    CActiveFile a; a.buf = &dummy; a.helper_called = 0;
+-    OnReadFinished_65f300(&a);
+-    if (!a.helper_called) { printf("FAIL helper\n"); return 1; }
+-    if (g_freed != 1 || g_last_free != &dummy) { printf("FAIL free\n"); return 1; }
+-
+-    CActiveFile b; b.buf = 0; b.helper_called = 0;
+-    OnReadFinished_65f300(&b);
+-    if (!b.helper_called) { printf("FAIL helper2\n"); return 1; }
+-    if (g_freed != 1) { printf("FAIL nofree\n"); return 1; }
+-
+-    printf("OK_0065f300\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static std::_List_node_base head;
++    head._M_next = head._M_prev = &head;
++    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    bool ok = g_clears == 1 && g_cleared == &storage && g_frees == 1 && g_freed == &head && !g_clear_after_free && sizeof(CListBase) == 4;
++    storage = 0; g_clears = g_frees = 0;
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    ok = ok && g_clears == 1 && g_frees == 0;
++    printf(ok ? "OK_0065f300\n" : "FAIL_%d_%d\n", g_clears, g_frees);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/66/CActiveFile_OnReadFinished_00660611_test.cpp b/rebuild/tests/00/66/CActiveFile_OnReadFinished_00660611_test.cpp
+index 3323997a55..33333611b3 100644
+--- a/rebuild/tests/00/66/CActiveFile_OnReadFinished_00660611_test.cpp
++++ b/rebuild/tests/00/66/CActiveFile_OnReadFinished_00660611_test.cpp
+@@ -1,28 +1,37 @@
+-#include <stdlib.h>
++// Behaviour test for 0x00660611 std::_List_base<CCountedPointer<CVillageTaskHorn> >::~_List_base(): one call of clear(), then one free of the sentinel; no free for a null sentinel.
+ #include <stdio.h>
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++class CVillageTaskHorn;
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
+ 
+-struct CActiveFile {
+-    void* buf;
+-};
++static int g_armed = 0, g_frees = 0, g_clears = 0, g_clear_after_free = 0;
++static void* g_freed = 0;
++static void* g_cleared = 0;
++// Stands for the C runtime's free (0x00BFEA14): counts while armed and releases nothing (the node is static).
++extern "C" void __cdecl free(void* p)
++{
++    if (g_armed) { g_freed = p; ++g_frees; }
++}
++typedef std::_List_base<CCountedPointer<CVillageTaskHorn>, std::allocator<CCountedPointer<CVillageTaskHorn> > > CListBase;
++template<> void std::_List_base<CCountedPointer<CVillageTaskHorn>, std::allocator<CCountedPointer<CVillageTaskHorn> > >::clear() { ++g_clears; g_cleared = this; if (g_frees) g_clear_after_free = 1; }
+ 
+-static int g_helper_called = 0;
+-extern "C" void __fastcall Helper_660611(CActiveFile* self) { g_helper_called++; }
+-
+-void __fastcall OnReadFinished_660611(CActiveFile* self);
+-
+-int main() {
+-    CActiveFile a;
+-    a.buf = malloc(64);
+-    g_helper_called = 0;
+-    OnReadFinished_660611(&a);
+-    if (g_helper_called != 1) { printf("FAIL helper\n"); return 1; }
+-
+-    CActiveFile b;
+-    b.buf = 0;
+-    g_helper_called = 0;
+-    OnReadFinished_660611(&b);
+-    if (g_helper_called != 1) { printf("FAIL helper2\n"); return 1; }
+-
+-    printf("OK_00660611\n");
+-    return 0;
+-}
+\ No newline at end of file
++int main(void)
++{
++    static std::_List_node_base head;
++    head._M_next = head._M_prev = &head;
++    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    bool ok = g_clears == 1 && g_cleared == &storage && g_frees == 1 && g_freed == &head && !g_clear_after_free && sizeof(CListBase) == 4;
++    storage = 0; g_clears = g_frees = 0;
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    ok = ok && g_clears == 1 && g_frees == 0;
++    printf(ok ? "OK_00660611\n" : "FAIL_%d_%d\n", g_clears, g_frees);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/93/stdlistCThingDeadCreaturestdallocatorCThingDeadCreature_list_00936910_test.cpp b/rebuild/tests/00/93/stdlistCThingDeadCreaturestdallocatorCThingDeadCreature_list_00936910_test.cpp
+index 3d0b875d4b..06809b9ccc 100644
+--- a/rebuild/tests/00/93/stdlistCThingDeadCreaturestdallocatorCThingDeadCreature_list_00936910_test.cpp
++++ b/rebuild/tests/00/93/stdlistCThingDeadCreaturestdallocatorCThingDeadCreature_list_00936910_test.cpp
+@@ -1,2 +1,29 @@
++// Behaviour test for 0x00936910 std::_List_base<CThingDeadCreature*>::~_List_base(): frees both nodes and the sentinel, once each.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00936910\n"); return 0; }
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++class CThingDeadCreature;
++
++static int g_armed = 0;
++static int g_frees = 0;
++static void* g_freed[8];
++// Stands for the C runtime's free (0x00BFEA14): counts while armed around the call under test and releases nothing (the nodes are static).
++extern "C" void __cdecl free(void* p)
++{
++    if (g_armed) { if (g_frees < 8) g_freed[g_frees] = p; ++g_frees; }
++}
++typedef std::_List_base<CThingDeadCreature*, std::allocator<CThingDeadCreature* > > CListBase;
++
++int main(void)
++{
++    static std::_List_node_base head, a, b;
++    head._M_next = &a; a._M_next = &b; b._M_next = &head;
++    head._M_prev = &b; b._M_prev = &a; a._M_prev = &head;
++    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    bool ok = g_frees == 3 && g_freed[0] == &a && g_freed[1] == &b && g_freed[2] == &head && sizeof(CListBase) == 4;
++    printf(ok ? "PASS_00936910\n" : "FAIL_%d\n", g_frees);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/a1/stdlistCNavQuadTreeMapstdallocatorCNavQuadTreeMap_list_00a17570_test.cpp b/rebuild/tests/00/a1/stdlistCNavQuadTreeMapstdallocatorCNavQuadTreeMap_list_00a17570_test.cpp
+index 5e6cbc64e7..95878798aa 100644
+--- a/rebuild/tests/00/a1/stdlistCNavQuadTreeMapstdallocatorCNavQuadTreeMap_list_00a17570_test.cpp
++++ b/rebuild/tests/00/a1/stdlistCNavQuadTreeMapstdallocatorCNavQuadTreeMap_list_00a17570_test.cpp
+@@ -1,6 +1,35 @@
+-#include <cstdio>
+-#include <cstdlib>
+-static int g_cleared = 0; static void* g_freed = 0;
+-static void MyFree(void* p) { g_freed = p; std::free(p); }
+-namespace std { struct list_T_00a17570 { void* _M_node; void clear() { ++g_cleared; } ~list_T_00a17570() { clear(); if (_M_node) MyFree(_M_node); } }; }
+-int main() { void* n = std::malloc(8); { std::list_T_00a17570 l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_T_00a17570 l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "00a17570_TEST PASS\n" : "00a17570_TEST FAIL\n"); return ok ? 0 : 1; }
++// Behaviour test for 0x00A17570 std::_List_base<CNavQuadTreeMap>::~_List_base(): one call of clear(), then one free of the sentinel; no free for a null sentinel.
++#include <stdio.h>
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++class CNavQuadTreeMap;
++#include "stlport/fable_containers.h"
++
++static int g_armed = 0, g_frees = 0, g_clears = 0, g_clear_after_free = 0;
++static void* g_freed = 0;
++static void* g_cleared = 0;
++// Stands for the C runtime's free (0x00BFEA14): counts while armed and releases nothing (the node is static).
++extern "C" void __cdecl free(void* p)
++{
++    if (g_armed) { g_freed = p; ++g_frees; }
++}
++typedef std::_List_base<CNavQuadTreeMap, std::allocator<CNavQuadTreeMap> > CListBase;
++template<> void std::_List_base<CNavQuadTreeMap, std::allocator<CNavQuadTreeMap> >::clear() { ++g_clears; g_cleared = this; if (g_frees) g_clear_after_free = 1; }
++
++int main(void)
++{
++    static std::_List_node_base head;
++    head._M_next = head._M_prev = &head;
++    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    bool ok = g_clears == 1 && g_cleared == &storage && g_frees == 1 && g_freed == &head && !g_clear_after_free && sizeof(CListBase) == 4;
++    storage = 0; g_clears = g_frees = 0;
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    ok = ok && g_clears == 1 && g_frees == 0;
++    printf(ok ? "00a17570_TEST PASS\n" : "FAIL_%d_%d\n", g_clears, g_frees);
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/a1/stdliststdpairlongCNavigatorBaseconststdallocatorstdpairlongCNavigatorBaseconst_list_00a16cb0_test.cpp b/rebuild/tests/00/a1/stdliststdpairlongCNavigatorBaseconststdallocatorstdpairlongCNavigatorBaseconst_list_00a16cb0_test.cpp
+index 7f73e0f457..124802bd21 100644
+--- a/rebuild/tests/00/a1/stdliststdpairlongCNavigatorBaseconststdallocatorstdpairlongCNavigatorBaseconst_list_00a16cb0_test.cpp
++++ b/rebuild/tests/00/a1/stdliststdpairlongCNavigatorBaseconststdallocatorstdpairlongCNavigatorBaseconst_list_00a16cb0_test.cpp
+@@ -1,2 +1,29 @@
++// Behaviour test for 0x00A16CB0 std::_List_base<std::pair<long, const CNavigatorBase*> >::~_List_base(): frees both nodes and the sentinel, once each.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00a16cb0\n"); return 0; }
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++class CNavigatorBase;
++
++static int g_armed = 0;
++static int g_frees = 0;
++static void* g_freed[8];
++// Stands for the C runtime's free (0x00BFEA14): counts while armed around the call under test and releases nothing (the nodes are static).
++extern "C" void __cdecl free(void* p)
++{
++    if (g_armed) { if (g_frees < 8) g_freed[g_frees] = p; ++g_frees; }
++}
++typedef std::_List_base<std::pair<long, const CNavigatorBase*>, std::allocator<std::pair<long, const CNavigatorBase*> > > CListBase;
++
++int main(void)
++{
++    static std::_List_node_base head, a, b;
++    head._M_next = &a; a._M_next = &b; b._M_next = &head;
++    head._M_prev = &b; b._M_prev = &a; a._M_prev = &head;
++    std::_List_node_base* storage = &head;      // the list is one word: the sentinel pointer
++    g_armed = 1;
++    ((CListBase*)&storage)->~CListBase();
++    g_armed = 0;
++    bool ok = g_frees == 3 && g_freed[0] == &a && g_freed[1] == &b && g_freed[2] == &head && sizeof(CListBase) == 4;
++    printf(ok ? "PASS_00a16cb0\n" : "FAIL_%d\n", g_frees);
++    return ok ? 0 : 1;
++}

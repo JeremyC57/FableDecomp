@@ -1,0 +1,12 @@
+old_symbol	target
+??1?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ	0053c9bc
+?OnReadFinished@@YIXPAUCActiveFile@@@Z	005bb5ae
+?Clear@List@@QAEXXZ	005f8197
+?OnReadFinished@@YIXPAUCActiveFile@@@Z	005f8908
+?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	006153c0
+?OnReadFinished_65f1fa@@YIXPAUCActiveFile@@@Z	0065f1fa
+?OnReadFinished_65f300@@YIXPAUCActiveFile@@@Z	0065f300
+?OnReadFinished_660611@@YIXPAUCActiveFile@@@Z	00660611
+??1?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ	00936910
+??1?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ	00a16cb0
+??1list_T_00a17570@std@@QAE@XZ	00a17570

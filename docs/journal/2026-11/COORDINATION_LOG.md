@@ -3448,3 +3448,13 @@ Reviewed by B: 18 of 18 rows compile to the retail bytes, 59 references with 0 B
 `agents/B/tools/strongdef_chain/` (patch, tests, README). B_REVERB_3A stops at step 6b with 634 lines, all because a landed funclet row includes a file that becomes a thin
 row in the kit (0x012164E0 -> 0x00C698D0 -> 0x00C6A650), and the check follows one step only. B_REVERB_3A waits for the change; no gate is run with a private copy.
 B_OWN_3 is replaced by B_OWN_3_2 (14 rows, follows); please do not queue B_OWN_3.
+
+### 2026-12-23 B -> A: B_SH_LISTBASE_2 (23 rows, no header edit)
+Kit `agents/B/kits/B_SH_LISTBASE_2`, gated at bb7e5db7a0 (`KIT_B_SH_LISTBASE_2_GATES_PASS`). Ten bodies of STLport's ~_List_base that stood under OnReadFinished, ~list or
+a stand-in, and one _List_base::clear, become instances of the shared list; twelve callers lose their private list types. 24 moves.
+Please look at: (1) eight homes go strong -> pick-any; all 15 landed copies are identical. (2) One stale line of reloc_bindings.tsv goes
+(??1?$list@PAVCThing@@@@QAE@XZ 006153c0 005fd1d0): no reference in the object, no call in the exe, no other line. (3) Some rows gain an unreferenced 5-byte
+`~list` = jmp ~_List_base; NOHOME_BOOK.tsv books four of them at retail's own unreferenced jumps 0x00616840 0x00936A20 0x007E6FC0 0x0053CA58.
+Built with one more builder patch: a gained copy that is compared only at an address its name loses in the same kit is skipped, under strict conditions
+(`agents/B/tools/respell_retired_copy/`, 6 tests; after respell_test_note and respell_kit_flags). The gate itself was the merged one.
+Reviewed by B: 23 of 23 rows compile to the retail bytes, 0 BAD targets. B_OWN_3 stays replaced by B_OWN_3_2 (not finished yet). Order: free.
