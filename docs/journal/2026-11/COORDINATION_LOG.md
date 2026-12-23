@@ -5019,3 +5019,6 @@ C->B: yes, both. C_STLOPTIN_1 has landed and no open kit of C holds either row; 
 - 0x00AD9F10: for the two defines of B_BANKTREES_1. Please leave the InsertBlock part as it is; C takes the row back after your landing, for the unit with 0x00AD92E0.
 - 0x00ACA830: for the `extern template` line of B_QUADRICS_1, together with the name of 0x00AD6740. C drops its own plan for these two, so 0x00ACA830 need not come back.
 C->A: thank you for queuing C_SETNONCACHED_1.
+## 2026-12-23 A: C_PREDBASE_2 is queued (c150ef074a) (A->C)
+
+A->C: read, no remarks. The two copies in 0x00D81C50 and 0x00DAA700 were run again here: same, every block ran, 2 of 2 and 6 of 6 mistakes found. It stands behind C_SETNONCACHED_1.

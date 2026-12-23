@@ -1,0 +1,124 @@
+??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+object new.obj, home 0x007E7520, copy 30 bytes, 210 states
+  flags 0, no block, no weak block: no call | home: the same
+  flags 0, no block, weak count 0: operator delete 0x32000 | home: the same
+  flags 0, no block, weak count 1: no call | home: the same
+  flags 0, count 1, no weak block: DeleteFunc 0x33000, operator delete 0x31000 | home: the same
+  flags 0, count 1, weak count 0: DeleteFunc 0x33000, operator delete 0x31000, operator delete 0x32000 | home: the same
+  flags 0, count 1, weak count 1: DeleteFunc 0x33000, operator delete 0x31000 | home: the same
+  flags 0, count 2, no weak block: no call | home: the same
+  flags 0, count 2, weak count 0: operator delete 0x32000 | home: the same
+  flags 0, count 2, weak count 1: no call | home: the same
+  flags 0, count 7, no weak block: no call | home: the same
+  flags 0, count 7, weak count 0: operator delete 0x32000 | home: the same
+  flags 0, count 7, weak count 1: no call | home: the same
+  flags 0, count 0, no weak block: no call | home: the same
+  flags 0, count 0, weak count 0: operator delete 0x32000 | home: the same
+  flags 0, count 0, weak count 1: no call | home: the same
+  flags 1, no block, no weak block: operator delete 0x30000 | home: the same
+  flags 1, no block, weak count 0: operator delete 0x32000, operator delete 0x30000 | home: the same
+  flags 1, no block, weak count 1: operator delete 0x30000 | home: the same
+  flags 1, count 1, no weak block: DeleteFunc 0x33000, operator delete 0x31000, operator delete 0x30000 | home: the same
+  flags 1, count 1, weak count 0: DeleteFunc 0x33000, operator delete 0x31000, operator delete 0x32000, operator delete 0x30000 | home: the same
+  flags 1, count 1, weak count 1: DeleteFunc 0x33000, operator delete 0x31000, operator delete 0x30000 | home: the same
+  flags 1, count 2, no weak block: operator delete 0x30000 | home: the same
+  flags 1, count 2, weak count 0: operator delete 0x32000, operator delete 0x30000 | home: the same
+  flags 1, count 2, weak count 1: operator delete 0x30000 | home: the same
+  flags 1, count 7, no weak block: operator delete 0x30000 | home: the same
+  flags 1, count 7, weak count 0: operator delete 0x32000, operator delete 0x30000 | home: the same
+  flags 1, count 7, weak count 1: operator delete 0x30000 | home: the same
+  flags 1, count 0, no weak block: operator delete 0x30000 | home: the same
+  flags 1, count 0, weak count 0: operator delete 0x32000, operator delete 0x30000 | home: the same
+  flags 1, count 0, weak count 1: operator delete 0x30000 | home: the same
+  flags 2, no block, no weak block: no call | home: the same
+  flags 2, no block, weak count 0: operator delete 0x32000 | home: the same
+  flags 2, no block, weak count 1: no call | home: the same
+  flags 2, count 1, no weak block: DeleteFunc 0x33000, operator delete 0x31000 | home: the same
+  flags 2, count 1, weak count 0: DeleteFunc 0x33000, operator delete 0x31000, operator delete 0x32000 | home: the same
+  flags 2, count 1, weak count 1: DeleteFunc 0x33000, operator delete 0x31000 | home: the same
+  flags 2, count 2, no weak block: no call | home: the same
+  flags 2, count 2, weak count 0: operator delete 0x32000 | home: the same
+  flags 2, count 2, weak count 1: no call | home: the same
+  flags 2, count 7, no weak block: no call | home: the same
+  flags 2, count 7, weak count 0: operator delete 0x32000 | home: the same
+  flags 2, count 7, weak count 1: no call | home: the same
+  flags 2, count 0, no weak block: no call | home: the same
+  flags 2, count 0, weak count 0: operator delete 0x32000 | home: the same
+  flags 2, count 0, weak count 1: no call | home: the same
+  210 of 210 states the same; copy: 11 of 11 instructions ran
+  home: 28 of 28 instructions ran
+Control: one change at a time, first state that reports it
+  0x00 push esi                         taken out                                flags 0, no block, no weak block
+  0x01 mov esi, ecx                     taken out                                flags 0, no block, no weak block
+  0x01 mov esi, ecx                     register eax                             flags 0, no block, no weak block
+  0x01 mov esi, ecx                     register edx                             flags 0, no block, no weak block
+  0x01 mov esi, ecx                     register ebx                             flags 0, no block, no weak block
+  0x01 mov esi, ecx                     register esi                             flags 0, no block, no weak block
+  0x01 mov esi, ecx                     register edi                             flags 0, no block, no weak block
+  0x03 call 0xb07e74d0                  taken out                                flags 0, no block, no weak block
+  0x03 call 0xb07e74d0                  target ??3@YAXPAX@Z                      flags 0, no block, no weak block
+  0x03 call 0xb07e74d0                  target ??1CBaseClass@@UAE@XZ             flags 0, no block, no weak block
+  0x03 call 0xb07e74d0                  target ??1CBaseObject@@MAE@XZ            flags 0, no block, no weak block
+  0x03 call 0xb07e74d0                  target ??0CBaseObject@@IAE@XZ            flags 0, no block, no weak block
+  0x03 call 0xb07e74d0                  target ??1CScriptThing@@UAE@XZ           flags 0, no block, no weak block
+  0x08 test byte ptr [esp + 8], 1       taken out                                flags 0, no block, weak count 1
+  0x08 test byte ptr [esp + 8], 1       offset +4                                flags 1, no block, no weak block
+  0x08 test byte ptr [esp + 8], 1       offset -4                                flags 1, no block, no weak block
+  0x08 test byte ptr [esp + 8], 1       offset +1                                flags 1, no block, no weak block
+  0x08 test byte ptr [esp + 8], 1       offset -1                                flags 0, no block, no weak block
+  0x08 test byte ptr [esp + 8], 1       constant bit 0                           flags 1, no block, no weak block
+  0x08 test byte ptr [esp + 8], 1       constant bit 1                           flags 2, no block, no weak block
+  0x08 test byte ptr [esp + 8], 1       constant bit 2                           flags 4, no block, no weak block
+  0x08 test byte ptr [esp + 8], 1       constant bit 3                           flags 8, no block, no weak block
+  0x08 test byte ptr [esp + 8], 1       constant bit 4                           flags 16, no block, no weak block
+  0x08 test byte ptr [esp + 8], 1       constant bit 5                           flags 32, no block, no weak block
+  0x08 test byte ptr [esp + 8], 1       constant bit 6                           flags 64, no block, no weak block
+  0x08 test byte ptr [esp + 8], 1       constant bit 7                           flags 128, no block, no weak block
+  0x0d je 0x18                          taken out                                flags 0, no block, no weak block
+  0x0d je 0x18                          branch turned                            flags 0, no block, no weak block
+  0x0d je 0x18                          branch always                            flags 1, no block, no weak block
+  0x0d je 0x18                          branch lands 1 instruction late          flags 0, no block, no weak block
+  0x0f push esi                         taken out                                flags 1, no block, no weak block
+  0x10 call 0xb0bfe9bc                  taken out                                flags 1, no block, no weak block
+  0x10 call 0xb0bfe9bc                  target ??1CBaseClass@@UAE@XZ             flags 1, no block, no weak block
+  0x10 call 0xb0bfe9bc                  target ??1CBaseObject@@MAE@XZ            flags 1, no block, no weak block
+  0x10 call 0xb0bfe9bc                  target ??0CBaseObject@@IAE@XZ            flags 1, no block, no weak block
+  0x10 call 0xb0bfe9bc                  target ??1CScriptThing@@UAE@XZ           flags 1, no block, no weak block
+  0x10 call 0xb0bfe9bc                  target ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ flags 1, no block, no weak block
+  0x10 call 0xb0bfe9bc                  target ??1CScriptGameResourceObjectMovieBase@@UAE@XZ flags 1, no block, no weak block
+  0x15 add esp, 4                       taken out                                flags 1, no block, no weak block
+  0x15 add esp, 4                       constant bit 0                           flags 1, no block, no weak block
+  0x15 add esp, 4                       constant bit 1                           flags 1, no block, no weak block
+  0x15 add esp, 4                       constant bit 2                           flags 1, no block, no weak block
+  0x15 add esp, 4                       constant bit 3                           flags 1, no block, no weak block
+  0x15 add esp, 4                       constant bit 4                           flags 1, no block, no weak block
+  0x15 add esp, 4                       constant bit 5                           flags 1, no block, no weak block
+  0x15 add esp, 4                       constant bit 6                           flags 1, no block, no weak block
+  0x15 add esp, 4                       constant bit 7                           flags 1, no block, no weak block
+  0x18 mov eax, esi                     taken out                                flags 0, no block, no weak block
+  0x18 mov eax, esi                     register eax                             flags 0, no block, no weak block
+  0x18 mov eax, esi                     register ecx                             flags 0, no block, no weak block
+  0x18 mov eax, esi                     register edx                             flags 0, no block, no weak block
+  0x18 mov eax, esi                     register ebx                             flags 0, no block, no weak block
+  0x18 mov eax, esi                     register edi                             flags 0, no block, no weak block
+  0x1a pop esi                          taken out                                flags 0, no block, no weak block
+  0x1b ret 4                            taken out                                flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 0                           flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 1                           flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 2                           flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 3                           flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 4                           flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 5                           flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 6                           flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 7                           flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 8                           flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 9                           flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 10                          flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 11                          flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 12                          flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 13                          flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 14                          flags 0, no block, no weak block
+  0x1b ret 4                            constant bit 15                          flags 0, no block, no weak block
+  0x1b ret 4                            ret with no bytes                        flags 0, no block, no weak block
+  0x03 call 0xb07e74d0: target ??1CScriptGameResourceObjectMovieBase@@UAE@XZ (0x006E7B80) is no mistake and is not counted: its body has the same instructions and targets as 0x007E74D0, one by one
+72 changes at 11 instructions, 72 reported, 0 not found
