@@ -44,7 +44,7 @@ HOMES
 
 **Tests.** Eight CVectorMap tests and the one of ~CGlobalDef are new: they run the row's own object with recording stand-ins for its callees. The old ones called the old names, or tested a copy of the code, or only printed PASS. Three of them were tried on an object with one changed byte (0x0076C180, 0x0076C360, 0x00458A4F): each fails. The other tests are unchanged; some of them only print PASS or test a copy (0x00784180, 0x00458A33).
 
-**Naming moves.** Two are not in the builder's forecast: 0x00454AD1 gets its first proven name (map<long,CCharString>, from CGlobalDef's constructor; its own row still has a stand-in), and 0x004AD960 is now the only row with the name `~CRetailTree_erase004aa650`. That one is no tree destructor: it stands in FableWin.pdb's world.obj as `??1CBulletTimeManager@@QAE@XZ`, whose first member is this map. It is in no list and not changed here.
+**Naming moves.** Three are not in the builder's forecast: 0x0065E37E is now the only row with the pointer's copy constructor name, which the six constructors of part F no longer share; 0x00454AD1 gets its first proven name (map<long,CCharString>, from CGlobalDef's constructor; its own row still has a stand-in), and 0x004AD960 is now the only row with the name `~CRetailTree_erase004aa650`. That one is no tree destructor: it stands in FableWin.pdb's world.obj as `??1CBulletTimeManager@@QAE@XZ`, whose first member is this map. It is in no list and not changed here.
 
 **Checks.** CHECKS
 
