@@ -1,0 +1,11 @@
+home copy_in verdict symbol
+004a96f0 007674a0 IDENTICAL ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+004a96f0 007677e0 IDENTICAL ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+004a96f0 008c0900 IDENTICAL ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+004a96f0 008da690 IDENTICAL ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+004a96f0 008da890 IDENTICAL ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+004a96f0 008f3100 IDENTICAL ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+006a2e20 006a3300 IDENTICAL ??$__push_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
+0078b230 008c0900 IDENTICAL ??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z
+0078b230 008f3100 IDENTICAL ??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z
+COPIES 9, 0 not IDENTICAL

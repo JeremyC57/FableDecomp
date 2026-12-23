@@ -1,0 +1,13 @@
+old_symbol	target
+?__uninitialized_copy@std@@YIPAU?$pair@JU?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@FableCopy_006a31d0@@@FableCopy_006a31d0@@PBU23@0PAU23@ABU__false_type@@@Z	006a31d0
+?_Adjust_heap@FableHeap_006a3300@@YIXPAU?$pair@JU?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@@1@JJU21@UCKeyPairCompareLess@1@@Z	006a3300
+??$remove_copy_if@PAU?$pair@U?$CIntelligentPointer@$$CBUCThing@N00748d80@@@N00748d80@@UCDangerStatus@NStealth@2@@N00748d80@@PAU12@UCDeadDangerThing@2@@N00748d80@@YIPAU?$pair@U?$CIntelligentPointer@$$CBUCThing@N00748d80@@@N00748d80@@UCDangerStatus@NStealth@2@@0@PAU10@00UCDeadDangerThing@0@@Z	00748d80
+?__destroy_aux@std@@YIXPAU?$CRetailVector@UParticleAndEndPoints@FableDestroy_0076bd70@@@FableDestroy_0076bd70@@0ABU__false_type@@@Z	0076bd70
+?__destroy_aux@std@@YIXPAU?$CRetailVector@UAttackParticleAndEndPoints@FableDestroy_0076bdd0@@@FableDestroy_0076bdd0@@0ABU__false_type@@@Z	0076bdd0
+?GetCompareValue@CVectorCompare_BestForTargeting@@QBEMMM@Z	007f9480
+?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@QBEMPAVCThing@@@Z	007f9e70
+??RCThingCompare_BestForTargeting2@@QAE_NPAVCThing@@0@Z	007f9f00
+??$remove_copy_if@PAUCTargetPoint@NPlayerTargeting@N00809d60@@PAU123@U?$CFilter_Bind2@UCThingFilter_IsInFOV@N00809d60@@UCTargetPointFilter_IsStealableStockItem@2@@3@@N00809d60@@YIPAUCTargetPoint@NPlayerTargeting@0@PAU120@00U?$CFilter_Bind2@UCThingFilter_IsInFOV@N00809d60@@UCTargetPointFilter_IsStealableStockItem@2@@0@@Z	00809d60
+??$__median@PAVCThing@@VCThingCompare_BestForTargeting2@@@std@@YIPAVCThing@@PAV1@00VCThingCompare_BestForTargeting2@@@Z	0080a140
+?OnDeactivate@ModeScreamer@@QAEXXZ	008da690
+?FrameUpdate@ModeDrained@@QAEXXZ	008da890
