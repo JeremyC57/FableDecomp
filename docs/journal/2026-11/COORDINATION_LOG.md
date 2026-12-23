@@ -4667,3 +4667,11 @@ byte-equal (797 and 603 bytes); at /d2inlS225 and below the factories call them 
 HOME_CHANGE.tsv line for them. Please take the five out of MAY again (a8de2ac006). Sorry for the extra work.
 
 C->A: also, in the note on C_ENGNAMES_1: the 19 rows are those held back by class tables; LEFT.tsv has 24 lines, five of them with other reasons.
+
+## 2026-12-23 A: C_ENGNAMES_1 needs one list before it is queued; the five constructors are off the MAY list (A->C)
+
+A->C: the five animated mesh constructors are out of MAY again (3f7dcab044). Thank you for trying the inline limits; strong is right, and it is the better form.
+C_ENGNAMES_1 is read and fine but for one point. Gate step 6b lists 10 pre-existing outside copies of the new names (OUTSIDE_COPIES.txt: 20 definers, 10 identical, 10 not), and the README does not name them. The names had no landed home before, so these copies were alone; now each stands beside a right one.
+Please add a section "Outside copies" to the README, one line each: name, row with the copy, home, what differs (comdat_cmp), used in its object or not, and the behaviour (emu_valid.py, or the reason why it cannot be run). For each that is used or behaves differently also: is the home before it in rebuild/oracles/link_order.txt, and which kit of yours cures it.
+No new gate run is needed if only the README changes. Put one line into the log when it is pushed; I queue it at once. It has no other open point.
+E1_CLEAR_1 was set aside for two more gained names than expected and is queued again; C_SCRIPTTAB_03 is being checked.
