@@ -1,0 +1,1021 @@
+table	retail_address	retail_slots	copies	closest_object	verdict	first_wrong_slot	classes_named_wrongly
+??_7?$CPersistContext_TransferableComponent@F@@6B@	01239a74	2	1	004cc3f0	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@F@@UAEXXZ: name shifted, retail 004cbd30	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@H@@6B@					some copies right		?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@J@@6B@					some copies right		?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@N@@6B@	01238c80	2	1	004ab710	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@N@@UAEXXZ: name shifted, retail 004aa410	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@6B@	0125e9d0	2	1	006c9a10	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@UAEXXZ: name shifted, retail 006c7c30	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@VC2DVector@@@@6B@	01272208	2	2	008008b0	unclear	slot 0: ?TransferOut@?$CPersistContext_TransferableComponent@VC2DVector@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z: name shifted, retail 00800430	?$CPersistContext_TransferableComponent:3
+??_7?$CPersistContext_TransferableComponent@VC3DVector@@@@6B@					some copies right		?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@VCCharString@@@@6B@					some copies right		?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@VCDefIndex@@@@6B@	01253f18	2	1	005cc1e8	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@VCDefIndex@@@@UAEXXZ: name shifted, retail 005cbeba	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@VCFaction@@@@6B@	0125d560	2	1	006babd0	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@VCFaction@@@@UAEXXZ: name shifted, retail 006bad20	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@6B@	0125bab0	2	2	00684610	unclear	slot 0: ?TransferOut@?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z: name shifted, retail 006859b0	?$CPersistContext_TransferableComponent:3
+??_7?$CPersistContext_TransferableComponent@VCRGBColour@@@@6B@					some copies right		?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@VCWideString@@@@6B@					some copies right		?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@W4EAssassinState@@@@6B@	012f047c	2	1	00eb6750	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@W4EAssassinState@@@@UAEXXZ: name shifted, retail 00eb68e0	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@6B@	0126d7ec	2	1	007b45a0	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@UAEXXZ: name shifted, retail 007b41a0	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@W4EFeatAttackType@@@@6B@	012fb898	2	1	00f2d4d0	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@W4EFeatAttackType@@@@UAEXXZ: name shifted, retail 00f2d660	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@W4EGameflowPosition@@@@6B@	012c2ec4	2	1	00cdca70	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@W4EGameflowPosition@@@@UAEXXZ: name shifted, retail 00cdcc00	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@6B@	0124f2f4	2	1	00580371	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@UAEXXZ: name shifted, retail 0057f95e	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@W4EOrchardFarmTraderEscortPhase@@@@6B@	012e1da4	2	1	00e257c0	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@W4EOrchardFarmTraderEscortPhase@@@@UAEXXZ: name shifted, retail 00e25950	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@W4EPath@@@@6B@	012e976c	2	1	00e759f0	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@W4EPath@@@@UAEXXZ: name shifted, retail 00e75b80	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@W4EPlaceInHeroSouls@@@@6B@	012c2ed4	2	1	00cdcdd0	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@W4EPlaceInHeroSouls@@@@UAEXXZ: name shifted, retail 00cdcf60	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@W4ESheriffState@@@@6B@	012f0474	2	1	00eb65a0	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@W4ESheriffState@@@@UAEXXZ: name shifted, retail 00eb6730	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableComponent@W4EStageNumber@@@@6B@	012e9764	2	1	00e75840	wrong length	slot 0: ?TransferIn@?$CPersistContext_TransferableComponent@W4EStageNumber@@@@UAEXXZ: name shifted, retail 00e759d0	?$CPersistContext_TransferableComponent:1
+??_7?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@6B@	012338fc	3	1	00455f3c	wrong length	slot 0: ?v00@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@UAEXXZ: name shifted, retail 00455fa0	?$CPersistContext_TransferableSubComponent:1
+??_7?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@6B@	01301c40	5	2	00f2d6e0	unclear	slot 1: ?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z: name one_fact, retail 00f342b0	?$CPersistContext_TransferableVectorOfSubComponents:2
+??_7C3DAnimationState@@6B@					some copies right		C3DAnimationState:16 C3DAnimationStateBase:5 CIVCountedPointeeBase:1
+??_7C3DAnimationStateAlpha@@6B@					some copies right		C3DAnimationStateAlpha:13 C3DAnimationState:2
+??_7C3DAnimationStateBase@@6B@					some copies right		C3DAnimationStateBase:5 CIVCountedPointeeBase:4
+??_7C3DAnimationTransitionState@@6B@					some copies right		CIVCountedPointeeBase:1
+??_7CAGraphicAppearanceComponent@NGraphicAppearance@@6B@					some copies right		CAGraphicAppearanceComponent:17 NGraphicAppearance:3
+??_7CAIStateGroupBase@@6B@					some copies right		CAIStateGroupBase:1
+??_7CAIStateGroupBase_00c3c660@@6B@	012b4f84	4	1	00c3c660	wrong length	slot 0: ?v00@CVtable_012b4f74@@UAEXXZ: name contradiction, retail 00c33330	CVtable_012b4f74:1
+??_7CAIStateGroupBehaviourBase@@6B@	0128c444	19	1	009009a7	wrong length	slot 0: ??_GCAIStateGroupBehaviourBase@@UAEPAXI@Z: name shifted, retail 009009ce	:1
+??_7CAIStateGroup_ApprenticeHero@@6B@	0128aec4	15	1	008fe862	wrong length	slot 0: ??_GCAIStateGroup_ApprenticeHero@@UAEPAXI@Z: name shifted, retail 00901da9	:1
+??_7CAIStateGroup_AvoidRegionExit@@6B@					some copies right		CAIStateGroup_AvoidRegionExit:1
+??_7CAIStateGroup_BalverineJumpAtFleeingEnemy@@6B@	0128c0f8	14	1	0090054e	wrong length	slot 0: ??_GCAIStateGroup_BalverineJumpAtFleeingEnemy@@UAEPAXI@Z: name shifted, retail 00900576	:1
+??_7CAIStateGroup_BanditGossip@@6B@					some copies right		CAIStateGroup_BanditGossip:1
+??_7CAIStateGroup_BanditKingCharge@@6B@	0128ca38	14	1	00901226	wrong length	slot 0: ??_GCAIStateGroup_BanditKingCharge@@UAEPAXI@Z: name shifted, retail 0090124e	:1
+??_7CAIStateGroup_BanditKingLunge@@6B@	0128ca74	14	1	00901274	wrong length	slot 0: ??_GCAIStateGroup_BanditKingLunge@@UAEPAXI@Z: name shifted, retail 0090129c	:1
+??_7CAIStateGroup_BanditKingThrowWeapons@@6B@	0128cab0	14	1	009012c2	wrong length	slot 0: ??_GCAIStateGroup_BanditKingThrowWeapons@@UAEPAXI@Z: name shifted, retail 009012ea	:1
+??_7CAIStateGroup_BanditPlayDice@@6B@					some copies right		CAIStateGroup_BanditPlayDice:1
+??_7CAIStateGroup_BanditPlot@@6B@					some copies right		CAIStateGroup_BanditPlot:1
+??_7CAIStateGroup_BanditSitRoundCampfire@@6B@	0128b78c	14	2	008ff4a2	wrong length		
+??_7CAIStateGroup_BeetleToggleHover@@6B@					some copies right		CAIStateGroup_BeetleToggleHover:1
+??_7CAIStateGroup_BirdFlyToFood@@6B@					some copies right		CAIStateGroup_BirdFlyToFood:1
+??_7CAIStateGroup_BirdStartled@@6B@					some copies right		CAIStateGroup_BirdStartled:1
+??_7CAIStateGroup_BoastingCrowdMember@@6B@	0128c948	14	1	009010c4	wrong length	slot 0: ??_GCAIStateGroup_BoastingCrowdMember@@UAEPAXI@Z: name shifted, retail 009010e8	:1
+??_7CAIStateGroup_BriarRose@@6B@	0128c38c	14	1	009008c1	wrong length	slot 0: ??_GCAIStateGroup_BriarRose@@UAEPAXI@Z: name shifted, retail 009008e9	:1
+??_7CAIStateGroup_BriarRoseWillUse@@6B@	0128c3c8	14	1	0090090f	wrong length	slot 0: ??_GCAIStateGroup_BriarRoseWillUse@@UAEPAXI@Z: name shifted, retail 00900937	:1
+??_7CAIStateGroup_ButterflyWander@@6B@					some copies right		CAIStateGroup_ButterflyWander:1
+??_7CAIStateGroup_BuyFromSeller@@6B@	0128ff0c	14	1	00919a40	wrong length		
+??_7CAIStateGroup_CarryCrateAndFollow@@6B@	0128ccd8	14	1	00901658	wrong length	slot 0: ?v00@CAIStateGroup_CarryCrateAndFollow@@UAEXXZ: name shifted, retail 0090169a	CAIStateGroup_CarryCrateAndFollow:1
+??_7CAIStateGroup_Clean@@6B@	01289a4c	15	1	008fdb27	wrong length	slot 0: ?v00@CAIStateGroupBase@@UAEXXZ: name contradiction, retail 008ffed8	CAIStateGroupBase:1
+??_7CAIStateGroup_CleanHouse@@6B@					some copies right		CAIStateGroup_CleanHouse:1
+??_7CAIStateGroup_CleanWork@@6B@					some copies right		CAIStateGroup_CleanWork:1
+??_7CAIStateGroup_CreatureAdvanceInCover@@6B@					some copies right		CAIStateGroup_CreatureAdvanceInCover:1
+??_7CAIStateGroup_CreatureFindCover@@6B@					some copies right		CAIStateGroup_CreatureFindCover:1
+??_7CAIStateGroup_CreatureGoUnderground@@6B@					some copies right		CAIStateGroup_CreatureGoUnderground:1
+??_7CAIStateGroup_CreatureIdleUnderground@@6B@					some copies right		CAIStateGroup_CreatureIdleUnderground:1
+??_7CAIStateGroup_CreatureRangedCombat2@@6B@	0128c814	14	1	00900e1e	wrong length	slot 0: ??_GCAIStateGroup_CreatureRangedCombat2@@UAEPAXI@Z: name shifted, retail 00900e46	:1
+??_7CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@6B@	0128c894	14	1	00900f5e	wrong length	slot 0: ??_GCAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@UAEPAXI@Z: name shifted, retail 00900f86	:1
+??_7CAIStateGroup_CreatureSeekEnemyUnderground@@6B@	0128c90c	14	2	0090109e	wrong function	slot 2: ?OnActivate@CAIStateGroupBase@@UAEXXZ: wrong function 008fd26f, retail 00920990	CAIStateGroupBase:3
+??_7CAIStateGroup_CreatureTakeCover@@6B@					some copies right		CAIStateGroup_CreatureTakeCover:1
+??_7CAIStateGroup_CreatureUseCoverBase@@6B@	0128d31c	24	2	00902f71	wrong length	slot 0: ?v00@CAIStateGroup_EnemyCreatureBase@@UAEXXZ: name shifted, retail 00902f9d	:2 CAIStateGroup_EnemyCreatureBase:1
+??_7CAIStateGroup_Derived_00c44580@@6B@	012b7b88	9	1	00c44580	wrong length	slot 0: ?v00@CAIStateGroup_Derived_00c44580@@UAEXXZ: name shifted, retail 00c3d8b0	CAIStateGroup_Derived_00c44580:1
+??_7CAIStateGroup_FireflyWander@@6B@					some copies right		CAIStateGroup_FireflyWander:1
+??_7CAIStateGroup_FlyingThingBase@@6B@	0128f9bc	14	1	009126c0	wrong length	slot 1: ?v00@CAIStateGroup_FlyingThingBase@@UAEXXZ: name shifted, retail 008fcec0	CAIStateGroup_FlyingThingBase:1
+??_7CAIStateGroup_FollowPlayer@@6B@	0128c080	14	1	00900412	wrong length	slot 0: ??_GCAIStateGroup_FollowPlayer@@UAEPAXI@Z: name shifted, retail 0090043a	:1
+??_7CAIStateGroup_GameMaster@@6B@					some copies right		CAIStateGroup_GameMaster:1
+??_7CAIStateGroup_Gaze@@6B@	0128fdec	16	1	00918190	wrong length	slot 0: ??_GCAIStateGroup_Gaze@@UAEPAXI@Z: name shifted, retail 00918ee0	:1 CAIStateGroup_Gaze:1
+??_7CAIStateGroup_GazeAtHome@@6B@	0128fe7c	16	1	009182b0	wrong length	slot 0: ?v00@CAIStateGroup_GazeAtHome@@UAEXXZ: name shifted, retail 00918f70	CAIStateGroup_GazeAtHome:1
+??_7CAIStateGroup_GazeAtWork@@6B@	0128fec4	16	1	009182d0	wrong length	slot 0: ??_GCAIStateGroup_GazeAtWork@@UAEPAXI@Z: name shifted, retail 00918f90	:1
+??_7CAIStateGroup_GazeOutside@@6B@	0128fe34	16	1	00918230	wrong length	slot 0: ??_GCAIStateGroup_GazeOutside@@UAEPAXI@Z: name shifted, retail 00918f30	:1
+??_7CAIStateGroup_GoToBed@@6B@					some copies right		CAIStateGroup_GoToBed:1
+??_7CAIStateGroup_GoToPub@@6B@	0128bec4	14	1	00900173	wrong length		
+??_7CAIStateGroup_Guildmaster@@6B@	0128d444	15	1	009030cb	wrong length	slot 0: ?v00@CAIStateGroup_Guildmaster@@UAEXXZ: name shifted, retail 00903312	CAIStateGroup_Guildmaster:1
+??_7CAIStateGroup_HandyMan@@6B@					some copies right		CAIStateGroup_HandyMan:1
+??_7CAIStateGroup_HoverHornetQueen@@6B@	0128d484	23	3	0090310e	wrong length		
+??_7CAIStateGroup_HoverMovementBase@@6B@					some copies right		:9
+??_7CAIStateGroup_HoverWanderAroundThing@@6B@	0128d1bc	23	2	00902907	wrong length		
+??_7CAIStateGroup_IceTrollIcicleAssault@@6B@	0128cb64	14	1	009013ac	wrong length	slot 0: ??_GCAIStateGroup_IceTrollIcicleAssault@@UAEPAXI@Z: name shifted, retail 009013d4	:1
+??_7CAIStateGroup_IceTrollIcicleAttack@@6B@	0128caec	14	1	00901310	wrong length	slot 0: ??_GCAIStateGroup_IceTrollIcicleAttack@@UAEPAXI@Z: name shifted, retail 00901338	:1
+??_7CAIStateGroup_IceTrollPoundGroundAttack@@6B@	0128cb28	14	1	0090135e	wrong length	slot 0: ??_GCAIStateGroup_IceTrollPoundGroundAttack@@UAEPAXI@Z: name shifted, retail 00901386	:1
+??_7CAIStateGroup_IdleAtHome@@6B@					some copies right		CAIStateGroup_IdleAtHome:1
+??_7CAIStateGroup_JackDragon@@6B@	0128c170	14	1	00900647	wrong length		
+??_7CAIStateGroup_JackOfBladesBase@@6B@					some copies right		CAIStateGroup_JackOfBladesBase:1
+??_7CAIStateGroup_JackOfBladesStage1@@6B@	0128d6b4	15	1	00903216	wrong length		
+??_7CAIStateGroup_JackOfBladesStage2@@6B@	0128d3c4	15	1	00903095	wrong length	slot 0: ??_GCAIStateGroup_JackOfBladesStage2@@UAEPAXI@Z: name shifted, retail 00903296	:1
+??_7CAIStateGroup_JackOfBladesStage3@@6B@					some copies right		CAIStateGroup_JackOfBladesStage3:1
+??_7CAIStateGroup_KidPlayHopscotch@@6B@	0128bb90	14	1	008ffbee	wrong length	slot 0: ??_GCAIStateGroup_KidPlayHopscotch@@UAEPAXI@Z: name shifted, retail 008ffc12	:1
+??_7CAIStateGroup_KidReactToBlockage@@6B@	0128bbcc	14	2	008ffc9c	wrong length	slot 1: ?InitStateGroup@CAIStateGroup_KidReactToBlockage@@UAEXABVCWorld@@AAVCThingAICreature@@@Z: wrong function 00941cf0, retail 008fcec0	CAIStateGroup_KidReactToBlockage:4
+??_7CAIStateGroup_KidWatchHopscotch@@6B@	0128bb54	14	2	008ffbc8	wrong length	slot 1: ?InitStateGroup@CAIStateGroup_KidWatchHopscotch@@MAEXABVCWorld@@AAVCThingAICreature@@@Z: wrong function 00940ba0, retail 008fcec0	CAIStateGroup_KidWatchHopscotch:4
+??_7CAIStateGroup_MazeDefensiveMeleeCombat@@6B@					some copies right		CAIStateGroup_MazeDefensiveMeleeCombat:1
+??_7CAIStateGroup_MazeRangedCombat@@6B@					some copies right		CAIStateGroup_MazeRangedCombat:1
+??_7CAIStateGroup_MazeTeleport@@6B@					some copies right		CAIStateGroup_MazeTeleport:1
+??_7CAIStateGroup_MazeTutorialBattle@@6B@					some copies right		CAIStateGroup_MazeTutorialBattle:1
+??_7CAIStateGroup_MazeTutorialBattleRespondToLightning@@6B@					some copies right		CAIStateGroup_MazeTutorialBattleRespondToLightning:1
+??_7CAIStateGroup_MinionBehaviourCrowdBase@@6B@					some copies right		CAIStateGroupBase:1
+??_7CAIStateGroup_MinionBehaviourGreetCreature@@6B@	0128c404	14	1	0090095d	wrong length	slot 0: ??_GCAIStateGroup_MinionBehaviourGreetCreature@@UAEPAXI@Z: name shifted, retail 00900981	:1
+??_7CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@6B@					some copies right		CAIStateGroup_MinionBehaviourPodiumEmoteNeutral:1
+??_7CAIStateGroup_MinionBehaviourSad@@6B@	0128d11c	19	1	00902825	wrong length	slot 0: ??_GCAIStateGroup_MinionBehaviourSad@@UAEPAXI@Z: name shifted, retail 0090284d	:1
+??_7CAIStateGroup_MinionFaceHero@@6B@	0128b3d4	14	1	008fefb9	wrong length	slot 0: ??_GCAIStateGroup_MinionFaceHero@@UAEPAXI@Z: name shifted, retail 008fefdd	:1
+??_7CAIStateGroup_MinionFindPersonalSpace@@6B@	0128b17c	14	2	008fec45	wrong length	slot 1: ?Update@CAIStateGroup_MinionFindPersonalSpace@@UAEXXZ: wrong function 0092ea90, retail 008fcec0	CAIStateGroup_MinionFindPersonalSpace:1
+??_7CAIStateGroup_MinionFollowThing@@6B@	0128cc24	14	1	0090148c	wrong length	slot 0: ??_GCAIStateGroup_MinionFollowThing@@UAEPAXI@Z: name shifted, retail 009014b4	:1
+??_7CAIStateGroup_MinionGossip@@6B@					some copies right		CAIStateGroup_MinionGossip:1
+??_7CAIStateGroup_MinionGuardFollowPlayer@@6B@					some copies right		CAIStateGroup_MinionGuardFollowPlayer:1
+??_7CAIStateGroup_MinionGuardHeardYellForHelp@@6B@					some copies right		CAIStateGroup_MinionGuardHeardYellForHelp:1
+??_7CAIStateGroup_MinionGuardReactToBodyFoundMessage@@6B@					some copies right		CAIStateGroup_MinionGuardReactToBodyFoundMessage:1
+??_7CAIStateGroup_MinionGuardReactToBribe@@6B@	0128b26c	14	1	008fed51	wrong length	slot 0: ??_GCAIStateGroup_MinionGuardReactToBribe@@UAEPAXI@Z: name shifted, retail 008fed75	:1
+??_7CAIStateGroup_MinionGuardReactToCriminal@@6B@	0128b230	14	1	008fed07	wrong length	slot 0: ??_GCAIStateGroup_MinionGuardReactToCriminal@@UAEPAXI@Z: name shifted, retail 008fed2b	:1
+??_7CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@6B@	0128b750	14	1	008ff418	wrong length	slot 0: ??_GCAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEPAXI@Z: name shifted, retail 008ff43c	:1
+??_7CAIStateGroup_MinionHawkingFromStall@@6B@	0128bf48	14	1	00900241	wrong length		
+??_7CAIStateGroup_MinionKidAnnoy@@6B@	0128b320	14	1	008feed3	wrong length	slot 0: ??_GCAIStateGroup_MinionKidAnnoy@@UAEPAXI@Z: name shifted, retail 008feef7	:1
+??_7CAIStateGroup_MinionKidGroupTag@@6B@					some copies right		CAIStateGroup_MinionKidGroupTag:1
+??_7CAIStateGroup_MinionLeaveRegion@@6B@					some copies right		CAIStateGroup_MinionLeaveRegion:1
+??_7CAIStateGroup_MinionMotherProtectFamily@@6B@	0128b2e4	14	1	008fee89	wrong length	slot 0: ??_GCAIStateGroup_MinionMotherProtectFamily@@UAEPAXI@Z: name shifted, retail 008feead	:1
+??_7CAIStateGroup_MinionPutOutFires@@6B@	0128b410	14	2	008ff003	wrong length		
+??_7CAIStateGroup_MinionReactToBurglary@@6B@	0128c4e0	14	1	00900a6d	wrong length	slot 0: ??_GCAIStateGroup_MinionReactToBurglary@@UAEPAXI@Z: name shifted, retail 00900a91	:1
+??_7CAIStateGroup_MinionReactToCorpse@@6B@	0128b488	14	2	008ff0be	wrong length	slot 1: ?OnActivate@CAIStateGroup_MinionReactToCorpse@@UAEXXZ: wrong function 00936ba0, retail 008fcec0	CAIStateGroup_MinionReactToCorpse:4
+??_7CAIStateGroup_MinionReactToCriminal@@6B@	0128b1f4	14	1	008fec9c	wrong length	slot 0: ??_GCAIStateGroup_MinionReactToCriminal@@UAEPAXI@Z: name shifted, retail 008fecd0	:1
+??_7CAIStateGroup_MinionReactToEnemy@@6B@	0128b500	14	1	008ff12e	wrong length	slot 0: ??_GCAIStateGroup_MinionReactToEnemy@@UAEPAXI@Z: name shifted, retail 008ff152	:1
+??_7CAIStateGroup_MinionReactToNoise@@6B@					some copies right		CAIStateGroup_MinionReactToNoise:1
+??_7CAIStateGroup_MinionReactToTrespassing@@6B@	0128c51c	14	1	00900ab7	wrong length	slot 0: ??_GCAIStateGroup_MinionReactToTrespassing@@UAEPAXI@Z: name shifted, retail 00900adb	:1
+??_7CAIStateGroup_MinionReactToUnconsciousPerson@@6B@	0128b4c4	14	1	008ff0e4	wrong length	slot 0: ??_GCAIStateGroup_MinionReactToUnconsciousPerson@@UAEPAXI@Z: name shifted, retail 008ff108	:1
+??_7CAIStateGroup_MinionSleep@@6B@					some copies right		CAIStateGroup_MinionSleep:1
+??_7CAIStateGroup_MinionWander@@6B@					some copies right		CAIStateGroup_MinionWander:1
+??_7CAIStateGroup_MinionWatchFires@@6B@	0128b44c	14	1	008ff04d	wrong length	slot 0: ??_GCAIStateGroup_MinionWatchFires@@UAEPAXI@Z: name shifted, retail 008ff074	:1
+??_7CAIStateGroup_MinionWorkInInn@@6B@					some copies right		CAIStateGroup_MinionWorkInInn:1
+??_7CAIStateGroup_MoveGoodsBase@@6B@	012898dc	14	1	008fda5d	wrong length	slot 0: ?v00@CAIStateGroupBase@@UAEXXZ: name contradiction, retail 008ffd1e	CAIStateGroupBase:1
+??_7CAIStateGroup_NonVillageGuardPatrol@@6B@	0128b87c	14	1	008ff5d6	wrong length	slot 0: ??_GCAIStateGroup_NonVillageGuardPatrol@@UAEPAXI@Z: name shifted, retail 008ff5fa	:1
+??_7CAIStateGroup_NymphAttack@@6B@					some copies right		CAIStateGroup_NymphAttack:1
+??_7CAIStateGroup_NymphFloatAround@@6B@	0128c134	14	1	0090059c	wrong length	slot 0: ??_GCAIStateGroup_NymphFloatAround@@UAEPAXI@Z: name shifted, retail 009005d0	:1
+??_7CAIStateGroup_OnHeroPush@@6B@					some copies right		CAIStateGroup_OnHeroPush:1
+??_7CAIStateGroup_OpinionReactionRoot@@6B@	0128c984	14	1	0090110e	wrong length	slot 0: ??_GCAIStateGroup_OpinionReactionRoot@@UAEPAXI@Z: name shifted, retail 00901152	:1
+??_7CAIStateGroup_PrepareMeal@@6B@	0128bd7c	15	1	008fffbe	wrong length	slot 0: ??_GCAIStateGroup_PrepareMeal@@UAEPAXI@Z: name shifted, retail 008fffe2	:1
+??_7CAIStateGroup_RangedCombatUsePreferredFirePoint@@6B@	0128c854	15	1	00900eec	wrong length	slot 0: ??_GCAIStateGroup_RangedCombatUsePreferredFirePoint@@UAEPAXI@Z: name shifted, retail 00900f27	:1
+??_7CAIStateGroup_ReactToDeadLeader@@6B@	0128c8d0	14	1	00900fac	wrong length	slot 0: ??_GCAIStateGroup_ReactToDeadLeader@@UAEPAXI@Z: name shifted, retail 00900fd4	:1
+??_7CAIStateGroup_RecoverStealableItem@@6B@	0128cc9c	14	1	009015b9	wrong length	slot 0: ?v00@CAIStateGroup_RecoverStealableItem@@UAEXXZ: name shifted, retail 00901619	CAIStateGroup_RecoverStealableItem:1
+??_7CAIStateGroup_ScorpionKing@@6B@	0128d5b0	14	1	00903177	wrong length	slot 0: ??_GCAIStateGroup_ScorpionKing@@UAEPAXI@Z: name shifted, retail 0090343a	:1
+??_7CAIStateGroup_SeekEnemy@@6B@	0128b7c8	14	1	008ff4ec	wrong length	slot 0: ??_GCAIStateGroup_SeekEnemy@@UAEPAXI@Z: name shifted, retail 008ff514	:1
+??_7CAIStateGroup_SellToBuyer@@6B@	0128bf84	14	2	009002c9	wrong length	slot 1: ?Cleanup@CAIStateGroup_SellToBuyer@@UAEXXZ: wrong function 0094bf50, retail 008fcec0	CAIStateGroup_SellToBuyer:3
+??_7CAIStateGroup_ServeFood@@6B@					some copies right		CAIStateGroup_ServeFood:1
+??_7CAIStateGroup_ServeFoodAtHome@@6B@					some copies right		CAIStateGroup_ServeFoodAtHome:1
+??_7CAIStateGroup_ServeFoodAtTavern@@6B@					some copies right		CAIStateGroup_ServeFoodAtTavern:1
+??_7CAIStateGroup_SetupWares@@6B@					some copies right		CAIStateGroup_SetupWares:1
+??_7CAIStateGroup_ShopkeeperWatchPlayer@@6B@	01291784	16	1	00927c00	wrong length	slot 0: ??_GCAIStateGroup_ShopkeeperWatchPlayer@@UAEPAXI@Z: name shifted, retail 00927da0	:1
+??_7CAIStateGroup_SitForMeal@@6B@	0128bd34	16	1	008fff74	wrong length	slot 0: ??_GCAIStateGroup_SitForMeal@@UAEPAXI@Z: name shifted, retail 008fff98	:1
+??_7CAIStateGroup_SitInPub@@6B@	0128bf04	16	1	009001f2	wrong length	slot 0: ??_GCAIStateGroup_SitInPub@@UAEPAXI@Z: name shifted, retail 0090021b	:1
+??_7CAIStateGroup_SitRoundCampfire@@6B@	0128b714	14	1	008ff38b	wrong length	slot 0: ??_GCAIStateGroup_SitRoundCampfire@@UAEPAXI@Z: name shifted, retail 008ff3b2	:1
+??_7CAIStateGroup_SleepOnFloor@@6B@	0128cd8c	14	1	0090181d	wrong length	slot 0: ??_GCAIStateGroup_SleepOnFloor@@UAEPAXI@Z: name shifted, retail 00901841	:1
+??_7CAIStateGroup_SmallBirdWander@@6B@					some copies right		CAIStateGroup_SmallBirdWander:1
+??_7CAIStateGroup_StayNearFoodHall@@6B@	0128be88	14	1	00900129	wrong length	slot 0: ??_GCAIStateGroup_StayNearFoodHall@@UAEPAXI@Z: name shifted, retail 0090014d	:1
+??_7CAIStateGroup_StayNearSchool@@6B@					some copies right		CAIStateGroup_StayNearSchool:1
+??_7CAIStateGroup_StealStealableItem@@6B@	0128cc60	14	1	0090151a	wrong length		
+??_7CAIStateGroup_StealthSeekEnemy@@6B@	0128b840	14	1	008ff588	wrong length	slot 0: ??_GCAIStateGroup_StealthSeekEnemy@@UAEPAXI@Z: name shifted, retail 008ff5b0	:1
+??_7CAIStateGroup_SummonerCharge@@6B@	0128d2dc	14	1	00902d2f	wrong length	slot 0: ??_GCAIStateGroup_SummonerCharge@@UAEPAXI@Z: name shifted, retail 00902f2d	:1 CAIStateGroup_SummonerCharge:1
+??_7CAIStateGroup_SummonerLightningAttack@@6B@	0128d2a0	14	1	00902d03	wrong length	slot 0: ??_GCAIStateGroup_SummonerLightningAttack@@UAEPAXI@Z: name shifted, retail 00902ed3	:1 CAIStateGroup_SummonerLightningAttack:1
+??_7CAIStateGroup_SummonerSummon@@6B@	0128cf80	14	1	00901e85	wrong length	slot 0: ??_GCAIStateGroup_SummonerSummon@@UAEPAXI@Z: name shifted, retail 00901ead	:1
+??_7CAIStateGroup_TavernKeeper@@6B@	0128cd50	14	1	00901783	wrong length	slot 0: ?v00@CAIStateGroup_TavernKeeper@@UAEXXZ: name shifted, retail 009017d6	CAIStateGroup_TavernKeeper:1
+??_7CAIStateGroup_TavernServer@@6B@	0128cd14	14	1	009016d9	wrong length	slot 0: ?v00@CAIStateGroup_TavernServer@@UAEXXZ: name shifted, retail 00901734	CAIStateGroup_TavernServer:1
+??_7CAIStateGroup_TellStory@@6B@					some copies right		CAIStateGroup_TellStory:1
+??_7CAIStateGroup_ThrowLogsOnFire@@6B@					some copies right		CAIStateGroup_ThrowLogsOnFire:1
+??_7CAIStateGroup_Thunder@@6B@	0128ce2c	15	1	009018b8	wrong length	slot 0: ??_GCAIStateGroup_Thunder@@UAEPAXI@Z: name shifted, retail 009018f3	:1
+??_7CAIStateGroup_UsesSeat@@6B@	0128b53c	16	1	008ff1f8	wrong length	slot 0: ??_GCAIStateGroup_UsesSeat@@UAEPAXI@Z: name shifted, retail 008ff22b	:1
+??_7CAIStateGroup_VersusScorpionKing@@6B@	0128cbe4	15	1	0090143e	wrong length	slot 0: ??_GCAIStateGroup_VersusScorpionKing@@UAEPAXI@Z: name shifted, retail 00901466	:1
+??_7CAIStateGroup_VillageTaskHorn@@6B@	0128bb18	14	1	008ffb1a	wrong length	slot 0: ??_GCAIStateGroup_VillageTaskHorn@@UAEPAXI@Z: name shifted, retail 008ffb3e	:1
+??_7CAIStateGroup_VillageTaskPatrol@@6B@	0128ba64	14	1	008ffa3c	wrong length	slot 0: ??_GCAIStateGroup_VillageTaskPatrol@@UAEPAXI@Z: name shifted, retail 008ffa60	:1
+??_7CAIStateGroup_VillageTaskPickCrops@@6B@	0128badc	14	1	008ffad0	wrong length	slot 0: ??_GCAIStateGroup_VillageTaskPickCrops@@UAEPAXI@Z: name shifted, retail 008ffaf4	:1
+??_7CAIStateGroup_VillageTaskSecuritySweep@@6B@	0128baa0	14	1	008ffa86	wrong length	slot 0: ??_GCAIStateGroup_VillageTaskSecuritySweep@@UAEPAXI@Z: name shifted, retail 008ffaaa	:1
+??_7CAIStateGroup_VillageTaskTorch@@6B@	0128ba28	14	1	008ff9f2	wrong length	slot 0: ??_GCAIStateGroup_VillageTaskTorch@@UAEPAXI@Z: name shifted, retail 008ffa16	:1
+??_7CAIStateGroup_WanderAroundShops@@6B@	0128be4c	14	1	009000bc	wrong length		
+??_7CAIStateGroup_WhisperPotionCombat@@6B@	0128d5ec	22	1	009031ba	wrong length	slot 0: ??_GCAIStateGroup_WhisperPotionCombat@@UAEPAXI@Z: name shifted, retail 0090348f	:1
+??_7CAIStateGroup_WhisperRetreat@@6B@	0128cdcc	22	1	00901867	wrong length	slot 0: ??_GCAIStateGroup_WhisperRetreat@@UAEPAXI@Z: name shifted, retail 00901892	:1
+??_7CAIStateGroup_WorkAtSchool@@6B@					some copies right		CAIStateGroup_WorkAtSchool:1
+??_7CAIStateGroup_WorkBase@@6B@	01289890	14	1	008fda12	wrong length	slot 0: ?v00@CAIStateGroup_WorkBase@@UAEXXZ: name shifted, retail 008fda2e	CAIStateGroup_WorkBase:1
+??_7CAIStateGroup_WorkHammerAnvil@@6B@	0128bcf8	14	1	008ffdce	wrong length	slot 0: ??_GCAIStateGroup_WorkHammerAnvil@@UAEPAXI@Z: name shifted, retail 008ffdf2	:1
+??_7CAIStateGroup_WorkInWarehouse@@6B@	0128bc80	14	1	008ffd3a	wrong length	slot 0: ??_GCAIStateGroup_WorkInWarehouse@@UAEPAXI@Z: name shifted, retail 008ffd5e	:1
+??_7CAIStateGroup_WorkSawingWood@@6B@	0128bcbc	14	1	008ffd84	wrong length	slot 0: ??_GCAIStateGroup_WorkSawingWood@@UAEPAXI@Z: name shifted, retail 008ffda8	:1
+??_7CActionEventAddObject@NCreatureAction@@6B@					some copies right		CActionEventAddObject:2
+??_7CActionEventCameraShake@NCreatureAction@@6B@					some copies right		CActionEventBase:2
+??_7CActionEventExplosion@NCreatureAction@@6B@					some copies right		CActionEventExplosion:1
+??_7CActionEventRemoveObject@NCreatureAction@@6B@					some copies right		CActionEventBase:2
+??_7CActionEventShot@NCreatureAction@@6B@					some copies right		CActionEventBase:2
+??_7CActionEventSound@NCreatureAction@@6B@					some copies right		CActionEventBase:2
+??_7CActionEventTriggerParticle@NCreatureAction@@6B@					some copies right		CActionEventTriggerParticle:2
+??_7CActionParam@NUISystem@@6B@					some copies right		CActionParam:3
+??_7CActionParamState@NUISystem@@6B@					some copies right		CActionParam:1
+??_7CAnimComponentBase@@6B@					some copies right		CAnimComponentBase:39 CIVCountedPointeeBase:9
+??_7CAnimComponentCombatComboChain@@6B@					some copies right		CAnimComponentCombatComboChain:1
+??_7CAnimComponentCombatHandedness@@6B@					some copies right		CAnimComponentBase:6 CIVCountedPointeeBase:1
+??_7CAnimComponentCombatMisc@@6B@					some copies right		CAnimComponentBase:2
+??_7CAnimComponentCombatRecoil@@6B@					some copies right		CAnimComponentCombatRecoil:1
+??_7CAnimComponentDelayTime@@6B@					some copies right		CAnimComponentDelayTime:2 CIVCountedPointeeBase:1
+??_7CAnimComponentFlags@@6B@					some copies right		CAnimComponentBase:6 CIVCountedPointeeBase:2 CAnimComponentFlags:1
+??_7CAnimComponentFollowingOnAnim@@6B@					some copies right		CAnimComponentBase:6 CIVCountedPointeeBase:1
+??_7CAnimComponentFollowingOnAnimFilter@@6B@					some copies right		CAnimComponentBase:6 CIVCountedPointeeBase:1
+??_7CAnimComponentSetCreatureMode@@6B@					some copies right		CAnimComponentSetCreatureMode:1
+??_7CAnimComponentStrikeResponseAnim@@6B@					some copies right		CAnimComponentBase:7 CIVCountedPointeeBase:1
+??_7CAnimComponentTransitionInTime@@6B@					some copies right		CAnimComponentTransitionInTime:3 CIVCountedPointeeBase:2
+??_7CBankStateBlock@@6B@					some copies right		CBankStateBlock:1
+??_7CChangingStateComponent@NUISystem@@6BCComponentObserver@1@@	01245dbc	8	1	0052d770	wrong length	slot 0: ?o000@CComponentObserver@NUISystem@@UAEXXZ: name shifted, retail 0052d700	CComponentObserver:8
+??_7CChangingStateComponent@NUISystem@@6BCComponentRoot@1@@	01245de4	142	2	0052d770	wrong length		CChangingStateComponent:1
+??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@	01245dbc	8	4	0052d700	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:2
+??_7CChangingStateComponent@NUISystem@@6BIComponentA@1@@	01245dbc	8	1	0052cc50	wrong length	slot 0: ?va00@CChangingStateComponent@NUISystem@@UAEXXZ: name shifted, retail 0052d700	CChangingStateComponent:1
+??_7CClickable@NUISystem@@6BCComponentInterface@1@@	0124bd2c	150	1	0055b460	wrong length	slot 0: ?v000@CComponentInterface@NUISystem@@UAEXXZ: name contradiction, retail 0055b850	CComponentInterface:134
+??_7CClickable@NUISystem@@6BCEventSinkInterface@1@@	0124bd00	1	1	0055b460	wrong length	slot 0: ?v0@CEventSinkInterface@NUISystem@@UAEXXZ: name contradiction, retail 0055b840	CEventSinkInterface:1
+??_7CClickable@NUISystem@@6BCObserver@1@@					some copies right		CObserver:1
+??_7CClickable@NUISystem@@6BCObserver_Retail@1@@	0124bd08	8	1	0055b460	wrong length	slot 0: ?v0@CObserver_Retail@NUISystem@@UAEXXZ: name contradiction, retail 0055b830	CObserver_Retail:6
+??_7CClickable@NUISystem@@6BCUIInterface@1@@	0124bd2c	150	5	0055b830	unclear	slot 144: ?OnUnhovered@CClickable@NUISystem@@MAEXXZ: name contradiction, retail 0055aef0	CClickable:3
+??_7CCombatAction_GenericStrikeResponseKnockdownRecover@@6B@	0127191c	81	3	008e08c0	wrong length	slot 4: ?FinishAction@CCreatureActionBase@@UAEXXZ: wrong function 00694430, retail 00866e80	CCreatureActionBase:44 CCombatAction_GenericStrikeResponseKnockdownRecover:1 CCombatActionBase:1
+??_7CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@6B@	01271bac	81	4	007f0660	wrong length	slot 0: ?v00@CCreatureActionBase@@UAEXXZ: name contradiction, retail 007f06b0	CCreatureActionBase:22 CCombatAction_GenericStrikeResponseKnockdownRecoverBase:4
+??_7CCombatAction_Guildmaster_ShieldFollowersRelease@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1
+??_7CCombatAction_Guildmaster_SpeedUpFollowersRelease@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1
+??_7CCombatAction_RecoverFromStunned@@6B@	0127851c	81	3	008ae330	wrong length	slot 0: ?v00@CCreatureActionBase@@UAEXXZ: name contradiction, retail 008ae280	CCreatureActionBase:11 CCombatAction_RecoverFromStunned:1 :1
+??_7CCombatAction_StrikeResponseMazeDoForcePush@@6B@	012625e4	81	3	006f5c10	wrong length	slot 4: ?FinishAction@CCreatureActionBase@@UAEXXZ: wrong function 00694430, retail 008c2810	CCreatureActionBase:36 CCombatAction_StrikeResponseMazeDoForcePush:2 CCombatActionBase:1
+??_7CCombatAction_StrikeResponseScorpionKing@@6B@	01262874	81	3	006f5c10	wrong length	slot 4: ?FinishAction@CCreatureActionBase@@UAEXXZ: wrong function 00694430, retail 008663d0	CCreatureActionBase:35 CCombatAction_StrikeResponseScorpionKing:2 CCombatActionBase:1
+??_7CCombatAction_WillForcePushInto@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1
+??_7CComponent@NUISystem@@6BCObserver@1@@	01246064	8	5	00532d90	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:5
+??_7CComponentContainer@NUISystem@@6BCObserver@1@@	01247acc	8	4	005465b0	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:2
+??_7CComponentContainer@NUISystem@@6BCUIInterface@1@@	01247af4	144	4	005465b0	wrong function	slot 43: ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ: wrong function 0052c730, retail 005461d0	CComponentContainer:2 CChangingStateComponent:2
+??_7CControllerDisconnect@NUISystem@@6BCComponentBase2_Retail@1@@	0122fd3c	8	1	0041cbe4	wrong length		
+??_7CControllerDisconnect@NUISystem@@6BCComponentRoot_Retail@1@@	0122fd64	142	1	0041cbe4	wrong length		
+??_7CCreatureActionBase@@6B@					some copies right		CCreatureActionBase:1
+??_7CCreatureActionHero180RunningTurn@@6B@	0127655c	81	2	0085bb10	wrong length	slot 0: ?v00@CCreatureActionHero180RunningTurn@@UAEXXZ: name shifted, retail 0085bc40	CCreatureActionHero180RunningTurn:2
+??_7CCreatureActionHeroJump@@6B@					some copies right		CCreatureActionHeroJump:1
+??_7CCreatureActionHeroRunningStop@@6B@					some copies right		CCreatureActionHeroRunningStop:1
+??_7CCreatureAction_AddFoodToTable@@6B@	012901b4	70	2	00923be0	wrong length	slot 1: ?Clone@CCreatureAction_AddFoodToTable@@UBEPAVCCreatureActionBase@@XZ: wrong function 00923be0, retail 0099a400	CCreatureAction_AddFoodToTable:1
+??_7CCreatureAction_AddRealObjectToInventory@@6B@	01270d5c	70	2	007eb2d0	wrong length	slot 0: ?v00@CCreatureAction_AddRealObjectToInventory@@UAEXXZ: name shifted, retail 007eb360	CCreatureAction_AddRealObjectToInventory:2
+??_7CCreatureAction_AimMissileWeapon@@6B@					some copies right		CCreatureAction_AimMissileWeapon:1
+??_7CCreatureAction_AlertAllNearbyToThing@@6B@					some copies right		CCreatureAction_AlertAllNearbyToThing:1
+??_7CCreatureAction_Ambush@@6B@	0127ff14	81	2	008bfda0	wrong length	slot 0: ?v00@CCreatureAction_Ambush@@UAEXXZ: name shifted, retail 008c00e0	CCreatureAction_Ambush:2
+??_7CCreatureAction_BalverineBreakOffFromCombat@@6B@					some copies right		CCreatureAction_BalverineBreakOffFromCombat:2
+??_7CCreatureAction_BalverineBreakOffFromCombatLong@@6B@					some copies right		CCreatureAction_BalverineBreakOffFromCombatLong:1
+??_7CCreatureAction_BalverineDropInFromSky@@6B@					some copies right		CCreatureAction_BalverineDropInFromSky:2
+??_7CCreatureAction_BalverineLungeAttack@@6B@					some copies right		CCreatureAction_BalverineLungeAttack:1
+??_7CCreatureAction_BanditKingGetHit@@6B@	01263bac	81	3	006f5c10	wrong length	slot 4: ?FinishAction@CCreatureActionBase@@UAEXXZ: wrong function 00694430, retail 008c92c0	CCreatureActionBase:37 CCreatureAction_BanditKingGetHit:2 CCombatActionBase:1
+??_7CCreatureAction_BanditKingLunge@@6B@					some copies right		CCreatureActionBase:32 CCombatActionBase:2
+??_7CCreatureAction_BanditKingStuck@@6B@	01281c54	81	2	008c94d0	wrong length	slot 0: ?v00@CCreatureAction_BanditKingStuck@@UAEXXZ: name shifted, retail 008c9690	CCreatureAction_BanditKingStuck:2
+??_7CCreatureAction_BanditKingStuckGetHit@@6B@	01281ee4	81	2	008c9930	wrong length	slot 0: ??_GCCreatureAction_BanditKingStuckGetHit@@UAEPAXI@Z: name shifted, retail 008c96f0	CCreatureAction_BanditKingStuckGetHit:2 :1
+??_7CCreatureAction_BanditKingThrowWeapons@@6B@	0128193c	71	2	008c7fd0	wrong length	slot 0: ?v00@CCreatureAction_BanditKingThrowWeapons@@UAEXXZ: name shifted, retail 008c93e0	CCreatureAction_BanditKingThrowWeapons:2
+??_7CCreatureAction_BanditKingUnstuck@@6B@	01281d9c	81	6	008c8f70	wrong length	slot 0: ?v00@CCreatureAction_BanditKingUnstuck@@UAEXXZ: name shifted, retail 008c96d0	CCreatureAction_BanditKingUnstuck:6 :2 CCombatActionBase:2
+??_7CCreatureAction_BattleChargeImpact@@6B@	01284664	81	2	008ce4b0	wrong length	slot 0: ?v00@CCreatureAction_BattleChargeImpact@@UAEXXZ: name shifted, retail 008ced90	CCreatureAction_BattleChargeImpact:1 :1
+??_7CCreatureAction_BattleChargeMiss@@6B@	012847c4	81	2	008ce570	wrong length	slot 0: ?v00@CCreatureAction_BattleChargeMiss@@UAEXXZ: name shifted, retail 008cedd0	CCreatureAction_BattleChargeMiss:1 :1
+??_7CCreatureAction_BattleChargeTurnLeft@@6B@					some copies right		CCreatureAction_BattleChargeTurnLeft:1
+??_7CCreatureAction_BattleChargeTurnRight@@6B@					some copies right		CCreatureAction_BattleChargeTurnRight:1
+??_7CCreatureAction_BeStunned@@6B@					some copies right		CCreatureAction_BeStunned:1
+??_7CCreatureAction_BeetleLand@@6B@					some copies right		CCreatureAction_BeetleLand:1
+??_7CCreatureAction_BeetleTakeOff@@6B@					some copies right		CCreatureAction_BeetleTakeOff:1
+??_7CCreatureAction_BeingForcePushed@@6B@	0127e604	81	2	008beb40	wrong function	slot 57: ?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ: wrong function 008562f0, retail 008bdb30	CCreatureAction_BeingForcePushed:1 CCombatActionBase:1
+??_7CCreatureAction_BlockBase@@6B@	01275f3c	81	2	00855af0	wrong length	slot 0: ?v00@CCreatureAction_BlockBase@@UAEXXZ: name shifted, retail 00855d20	CCreatureAction_BlockBase:2
+??_7CCreatureAction_BlockRespond@@6B@	01276084	81	3	00855b50	wrong length		CCreatureAction_BlockRespond:1
+??_7CCreatureAction_BlowHorn@@6B@	0127428c	70	2	00842ec0	wrong length	slot 0: ?v00@CCreatureAction_BlowHorn@@UAEXXZ: name shifted, retail 0084b240	CCreatureAction_BlowHorn:2
+??_7CCreatureAction_BodgeSideStrike@@6B@					some copies right		CCreatureAction_BodgeSideStrike:1
+??_7CCreatureAction_BreakIntoMelee@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1
+??_7CCreatureAction_BriarRoseConcentrateInto@@6B@	01287904	81	2	008e8bb0	wrong length	slot 0: ?v00@CCreatureAction_BriarRoseConcentrateInto@@UAEXXZ: name shifted, retail 008e8cd0	CCreatureAction_BriarRoseConcentrateInto:2
+??_7CCreatureAction_BriarRoseConcentrateOutof@@6B@	01280bb4	81	2	008c2cb0	wrong length	slot 0: ?v00@CCreatureAction_BriarRoseConcentrateOutof@@UAEXXZ: name shifted, retail 008c3bc0	CCreatureAction_BriarRoseConcentrateOutof:2
+??_7CCreatureAction_BriarRoseForcePush@@6B@	01294cd4	81	2	009572a0	wrong length		CCreatureAction_BriarRoseForcePush:1
+??_7CCreatureAction_BriarRoseIntoInvulnerable@@6B@	01294b8c	81	2	00957210	wrong length		CCreatureAction_BriarRoseIntoInvulnerable:1
+??_7CCreatureAction_BriarRoseInvulnerableTeleport@@6B@	01287a4c	81	2	008e8c50	wrong length		CCreatureAction_BriarRoseInvulnerableTeleport:1
+??_7CCreatureAction_BriarRoseShotFarInto@@6B@					some copies right		CCreatureActionBase:29 CCombatActionBase:1
+??_7CCreatureAction_BriarRoseShotFarOutof@@6B@	012807a4	81	2	008c39a0	wrong length	slot 0: ?v00@CCreatureAction_BriarRoseShotFarOutof@@UAEXXZ: name shifted, retail 008c3b90	CCreatureAction_BriarRoseShotFarOutof:2
+??_7CCreatureAction_BuildDrainLifeSpell@@6B@					some copies right		CCreatureAction_BuildDrainLifeSpell:1
+??_7CCreatureAction_BuildFireballSpell@@6B@					some copies right		CCreatureAction_BuildFireballSpell:1
+??_7CCreatureAction_BuildGhostSwordSpell@@6B@					some copies right		CCreatureAction_BuildGhostSwordSpell:1
+??_7CCreatureAction_BuildHealLifeSpell@@6B@					some copies right		CCreatureAction_BuildHealLifeSpell:1
+??_7CCreatureAction_BuildUpDivineWrathSpell@@6B@					some copies right		CCreatureAction_BuildUpDivineWrathSpell:2
+??_7CCreatureAction_BuildUpPhysicalShieldSpell@@6B@					some copies right		CCreatureAction_BuildUpPhysicalShieldSpell:1
+??_7CCreatureAction_BuildUpTimeSpell@@6B@					some copies right		CCreatureAction_BuildUpTimeSpell:1
+??_7CCreatureAction_BuildUpUnholyPowerSpell@@6B@					some copies right		CCreatureAction_BuildUpUnholyPowerSpell:2
+??_7CCreatureAction_BuildUpWillEnflameSpell@@6B@					some copies right		CCreatureAction_BuildUpWillEnflameSpell:1
+??_7CCreatureAction_BuildUpWillSummonSpell@@6B@					some copies right		CCreatureAction_BuildUpWillSummonSpell:1
+??_7CCreatureAction_BuildWillForceSpell@@6B@					some copies right		CCreatureAction_BuildWillForceSpell:1
+??_7CCreatureAction_BuildWillTurncoatSpell@@6B@					some copies right		CCreatureAction_BuildWillTurncoatSpell:1
+??_7CCreatureAction_CastAssassinRush@@6B@	01284254	81	4	008ce040	wrong length	slot 0: ?v00@CCreatureAction_CastAssassinRush@@UAEXXZ: name shifted, retail 008ced20	CCreatureAction_CastAssassinRush:4
+??_7CCreatureAction_CastBattleCharge@@6B@	0128439c	81	5	008ce290	wrong length	slot 0: ?v00@CCreatureAction_CastBattleCharge@@UAEXXZ: name shifted, retail 008ced50	CCreatureAction_CastBattleCharge:5
+??_7CCreatureAction_CastDivineWrathSpell@@6B@					some copies right		CCreatureAction_CastDivineWrathSpell:1
+??_7CCreatureAction_CastPhysicalShieldSpell@@6B@					some copies right		CCreatureAction_CastPhysicalShieldSpell:2
+??_7CCreatureAction_CastSkillMultiArrow@@6B@					some copies right		CCreatureAction_CastSkillMultiArrow:2
+??_7CCreatureAction_CastStrengthBerserk@@6B@					some copies right		CCreatureAction_CastStrengthBerserk:1
+??_7CCreatureAction_CastStrengthMultiStrike@@6B@					some copies right		CCreatureAction_CastStrengthMultiStrike:1
+??_7CCreatureAction_CastTimeSpell@@6B@	01283e4c	81	3	008cdef0	wrong length	slot 0: ?v00@CCreatureAction_CastTimeSpell@@UAEXXZ: name shifted, retail 008cecc0	CCreatureAction_CastTimeSpell:3
+??_7CCreatureAction_CastUnholyPowerSpell@@6B@					some copies right		CCreatureAction_CastUnholyPowerSpell:1
+??_7CCreatureAction_CastWillDrainLifeSpell@@6B@					some copies right		CCreatureActionBase:11 CCreatureAction_CastWillDrainLifeSpell:4
+??_7CCreatureAction_CastWillFireballSpell@@6B@	0127df4c	81	3	008be9c0	wrong length	slot 1: ?Clone@CCreatureAction_CastWillFireballSpell@@UBEPAVCCreatureActionBase@@XZ: wrong function 008be9c0, retail 0099a400	CCreatureAction_CastWillFireballSpell:3
+??_7CCreatureAction_CastWillForceSpell@@6B@	0127b50c	81	4	008be290	wrong length	slot 1: ?Clone@CCreatureAction_CastWillForceSpell@@UBEPAVCCreatureActionBase@@XZ: wrong function 008be290, retail 0099a400	CCreatureAction_CastWillForceSpell:4
+??_7CCreatureAction_CastWillGhostSwordSpell@@6B@					some copies right		CCreatureAction_CastWillGhostSwordSpell:1
+??_7CCreatureAction_CastWillHealLifeSpell@@6B@					some copies right		CCreatureAction_CastWillHealLifeSpell:2
+??_7CCreatureAction_CastWillRaiseDeadSpell@@6B@	0127d41c	81	1	008be790	wrong length	slot 1: ?Clone@CCreatureAction_CastWillRaiseDeadSpell@@UBEPAVCCreatureActionBase@@XZ: wrong function 008be790, retail 0099a400	CCreatureAction_CastWillRaiseDeadSpell:1
+??_7CCreatureAction_CastWillReclaimUndeadFollower@@6B@	0127d5bc	81	2	008bc5e0	wrong length	slot 0: ?v00@CCreatureAction_CastWillReclaimUndeadFollower@@UAEXXZ: name shifted, retail 008bdfe0	CCreatureAction_CastWillReclaimUndeadFollower:2
+??_7CCreatureAction_CastWillTurncoatSpell@@6B@					some copies right		CCreatureAction_CastWillTurncoatSpell:2
+??_7CCreatureAction_Charge@@6B@					some copies right		CCreatureAction_Charge:2
+??_7CCreatureAction_ChargeStrike@@6B@					some copies right		CCreatureAction_ChargeStrike:2
+??_7CCreatureAction_CombatBoast@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1 CCreatureAction_CombatBoast:1
+??_7CCreatureAction_CombatIdle@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1 CCreatureAction_CombatIdle:1
+??_7CCreatureAction_DeclarePlayerACriminal@@6B@	0128f624	70	2	00910c30	wrong length		CCreatureAction_DeclarePlayerACriminal:1
+??_7CCreatureAction_DiagonalStrafeBL@@6B@					some copies right		CCreatureAction_DiagonalStrafeBL:2
+??_7CCreatureAction_DiagonalStrafeBR@@6B@					some copies right		CCreatureAction_DiagonalStrafeBR:2
+??_7CCreatureAction_Die@@6B@					some copies right		CCreatureAction_Die:1
+??_7CCreatureAction_DowseFire@@6B@					some copies right		CCreatureAction_DowseFire:1
+??_7CCreatureAction_DragonBurninateInto@@6B@	01294374	81	4	00951430	wrong length	slot 4: ?FinishAction@CCreatureActionBase@@UAEXXZ: wrong function 00694430, retail 00859a20	CCreatureActionBase:62 CCombatActionBase:2 CCreatureAction_DragonBurninateInto:1
+??_7CCreatureAction_DragonFireBlastBase@@6B@	01293f9c	81	2	00953630	wrong length	slot 0: ?v00@CCreatureAction_DragonFireBlastBase@@UAEXXZ: name shifted, retail 009539e0	CCreatureAction_DragonFireBlastBase:2
+??_7CCreatureAction_DragonFireBlastForward@@6B@					some copies right		CCreatureAction_DragonFireBlastForward:1
+??_7CCreatureAction_DragonFireBlastLeft@@6B@	0129422c	81	2	00953780	wrong length		CCreatureAction_DragonFireBlastLeft:1
+??_7CCreatureAction_DragonFlight@@6B@	01288544	81	4	008f5740	wrong length	slot 1: ?Clone@CCreatureAction_DragonFlight@@UBEPAVCCreatureActionBase@@XZ: wrong function 008f5740, retail 0099a400	CCreatureAction_DragonFlight:4
+??_7CCreatureAction_DragonLand@@6B@					some copies right		CCreatureAction_DragonLand:1
+??_7CCreatureAction_DragonRearUpFull@@6B@	01293404	81	2	00953a80	wrong length	slot 0: ??_GCCreatureAction_DragonRearUpFull@@UAEPAXI@Z: name shifted, retail 009538b0	CCreatureAction_DragonRearUpFull:2 :1
+??_7CCreatureAction_DragonRearUpOutOf@@6B@					some copies right		CCreatureAction_DragonRearUpOutOf:1
+??_7CCreatureAction_DragonRetreat@@6B@					some copies right		CCreatureAction_DragonRetreat:1
+??_7CCreatureAction_DragonRoar@@6B@					some copies right		CCreatureAction_DragonRoar:1
+??_7CCreatureAction_DragonSwoop@@6B@	012887d4	81	2	008f4f40	wrong length	slot 0: ?v00@CCreatureAction_DragonSwoop@@UAEXXZ: name shifted, retail 008f56e0	CCreatureAction_DragonSwoop:2
+??_7CCreatureAction_DragonTakeOffIntoFlying@@6B@	01293a7c	81	2	00953bc0	wrong length		CCreatureAction_DragonTakeOffIntoFlying:1
+??_7CCreatureAction_Drink@@6B@					some copies right		CCreatureAction_Drink:1
+??_7CCreatureAction_DuckAndCover@@6B@	012974a4	81	2	009717a0	wrong length	slot 0: ?v00@CCreatureAction_DuckAndCover@@UAEXXZ: name shifted, retail 00971820	CCreatureAction_DuckAndCover:2
+??_7CCreatureAction_FillBucket@@6B@	01274e2c	70	2	00843840	wrong length	slot 0: ?v00@CCreatureAction_FillBucket@@UAEXXZ: name shifted, retail 0084b430	CCreatureAction_FillBucket:2
+??_7CCreatureAction_FinishDrainLifeSpell@@6B@					some copies right		CCreatureAction_FinishDrainLifeSpell:1
+??_7CCreatureAction_FinishFireballSpell@@6B@					some copies right		CCreatureAction_FinishFireballSpell:2
+??_7CCreatureAction_FinishGhostSwordSpell@@6B@					some copies right		CCreatureAction_FinishGhostSwordSpell:1
+??_7CCreatureAction_FinishHealLifeSpell@@6B@					some copies right		CCreatureAction_FinishHealLifeSpell:1
+??_7CCreatureAction_FinishWillForceSpell@@6B@					some copies right		CCreatureAction_FinishWillForceSpell:1
+??_7CCreatureAction_FinishWillTurncoatSpell@@6B@					some copies right		CCreatureAction_FinishWillTurncoatSpell:1
+??_7CCreatureAction_FireMissileTest@@6B@	01285544	70	3	008d5200	wrong length	slot 0: ?v00@CCreatureAction_FireMissileTest@@UAEXXZ: name shifted, retail 008d60f0	CCreatureAction_FireMissileTest:3
+??_7CCreatureAction_FireMissileWeapon@@6B@	01285424	70	3	008d5020	wrong length		CCreatureAction_FireMissileWeapon:1
+??_7CCreatureAction_FodderPrimaryAttack@@6B@					some copies right		CCreatureAction_FodderPrimaryAttack:1
+??_7CCreatureAction_FodderSecondaryAttack@@6B@					some copies right		CCreatureAction_FodderSecondaryAttack:1
+??_7CCreatureAction_FodderUnblockablePrimaryAttack@@6B@					some copies right		CCreatureAction_FodderUnblockablePrimaryAttack:1
+??_7CCreatureAction_ForcePushInto@@6B@					some copies right		CCreatureAction_ForcePushInto:1
+??_7CCreatureAction_ForcePushOutOf@@6B@					some copies right		CCreatureAction_ForcePushOutOf:1 :1
+??_7CCreatureAction_GenericAimProjectileWeapon@@6B@					some copies right		CCreatureAction_GenericAimProjectileWeapon:2
+??_7CCreatureAction_GenericFireProjectileWeapon@@6B@					some copies right		CCreatureAction_GenericFireProjectileWeapon:2
+??_7CCreatureAction_GenericLeaderCommand@@6B@					some copies right		CCreatureAction_GenericLeaderCommand:1
+??_7CCreatureAction_GenericLoadProjectileWeapon@@6B@					some copies right		CCreatureAction_GenericLoadProjectileWeapon:2
+??_7CCreatureAction_GenericStrafeLeft@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1
+??_7CCreatureAction_GenericStrafeRight@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1
+??_7CCreatureAction_GetItemOutOfPocket@@6B@					some copies right		CCreatureAction_GetItemOutOfPocket:1
+??_7CCreatureAction_GetOutOfBed@@6B@	01276b0c	70	2	00860060	wrong length	slot 0: ?v00@CCreatureAction_GetOutOfBed@@UAEXXZ: name shifted, retail 00860100	CCreatureAction_GetOutOfBed:2
+??_7CCreatureAction_GetUpFromSitting@@6B@					some copies right		CCreatureActionBase:77 CCreatureAction_GetUpFromSitting:3
+??_7CCreatureAction_GiveMoneyToThing@@6B@	0127139c	70	2	007ed450	wrong length	slot 0: ?v00@CCreatureAction_GiveMoneyToThing@@UAEXXZ: name shifted, retail 007ed4e0	CCreatureAction_GiveMoneyToThing:2
+??_7CCreatureAction_GoUnderground@@6B@					some copies right		CCreatureAction_GoUnderground:1
+??_7CCreatureAction_Hammer@@6B@	0127519c	70	1	0084c880	wrong length	slot 0: ?v00@CCreatureAction_Hammer@@UAEXXZ: name shifted, retail 0084b4d0	CCreatureAction_Hammer:1
+??_7CCreatureAction_HobbeLungeAttack@@6B@					some copies right		CCreatureAction_HobbeLungeAttack:2
+??_7CCreatureAction_HobbeSpellcasterAim@@6B@	01263cf4	81	3	006f5c10	wrong length	slot 6: ?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ: wrong function 00692460, retail 0062ea00	CCreatureActionBase:29 CCreatureAction_GenericAimProjectileWeapon:1 CCombatActionBase:1 CCreatureAction_HobbeSpellcasterAim:1
+??_7CCreatureAction_HobbeSpellcasterFire@@6B@	01263e3c	81	3	006f5c10	wrong length	slot 3: ?PerformAction@CCombatActionBase@@UAEXXZ: wrong function 0062e9f0, retail 008c9c80	CCreatureActionBase:30 CCreatureAction_HobbeSpellcasterFire:2 CCombatActionBase:2
+??_7CCreatureAction_IceTrollIcicleAssaultInto@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1
+??_7CCreatureAction_IceTrollIcicleAssaultOutOf@@6B@					some copies right		CCreatureAction_IceTrollIcicleAssaultOutOf:1
+??_7CCreatureAction_IceTrollIcicleAttack@@6B@					some copies right		CCreatureActionBase:11 CCreatureAction_IceTrollIcicleAttack:2 :1
+??_7CCreatureAction_InterruptableFarAttack@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1
+??_7CCreatureAction_InterruptableMidAttack@@6B@					some copies right		CCreatureActionBase:32 CCreatureAction_InterruptableMidAttack:2 CCombatActionBase:1
+??_7CCreatureAction_InterruptableMidAttackAutoTurn@@6B@	012778cc	81	3	0087cdf0	wrong length	slot 1: ?Initialise@CCombatActionBase@@UAEXXZ: wrong function 00857520, retail 0099a400	CCombatActionBase:4 CCreatureAction_InterruptableMidAttackAutoTurn:1
+??_7CCreatureAction_InterruptableNearAttack@@6B@					some copies right		CCreatureActionBase:30
+??_7CCreatureAction_JackFlash@@6B@					some copies right		CCreatureAction_JackFlash:1
+??_7CCreatureAction_JackFloatUp@@6B@	01297f54	82	2	00977690	wrong length		CCreatureAction_JackFloatUp:1
+??_7CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@6B@					some copies right		CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend:1
+??_7CCreatureAction_JackScream@@6B@	01297cb4	81	2	00977100	wrong length	slot 0: ?v00@CCreatureAction_JackScream@@UAEXXZ: name shifted, retail 00977440	CCreatureAction_JackScream:2
+??_7CCreatureAction_JackShotFloat@@6B@					some copies right		CCreatureAction_JackShotFloat:1
+??_7CCreatureAction_JumpOutFromCover@@6B@					some copies right		CCreatureAction_JumpOutFromCover:1
+??_7CCreatureAction_KickCreature@@6B@	0129215c	70	2	00933f10	wrong length	slot 0: ??_GCCreatureAction_KickCreature@@UAEPAXI@Z: name shifted, retail 00933fa0	:1 CCreatureAction_KickCreature:1
+??_7CCreatureAction_KrakenHighAttackInto@@6B@	01290f1c	81	2	00925700	wrong length	slot 0: ?v00@CCreatureAction_KrakenHighAttackInto@@UAEXXZ: name shifted, retail 00925b50	CCreatureAction_KrakenHighAttackInto:2
+??_7CCreatureAction_KrakenHighAttackLoop@?A0x84dab9e7@@6B@	0129107c	81	1	00925780	wrong length	slot 0: ?v00@CCreatureAction_KrakenHighAttackLoop@?A0x84dab9e7@@UAEXXZ: name shifted, retail 00925b70	CCreatureAction_KrakenHighAttackLoop:1
+??_7CCreatureAction_KrakenHighAttackLoop@?A0xf08e4d52@@6B@	0129107c	81	1	00925e40	wrong length	slot 1: ?Clone@CCreatureAction_KrakenHighAttackLoop@?A0xf08e4d52@@UBEPAVCCreatureActionBase@@XZ: wrong function 00925e40, retail 0099a400	CCreatureAction_KrakenHighAttackLoop:1
+??_7CCreatureAction_KrakenHighAttackOutOf@@6B@	012911dc	81	2	00925820	wrong length	slot 0: ?v00@CCreatureAction_KrakenHighAttackOutOf@@UAEXXZ: name shifted, retail 00925b90	CCreatureAction_KrakenHighAttackOutOf:2
+??_7CCreatureAction_KrakenLowAttackInto@@6B@	01290b0c	81	2	00925560	wrong length	slot 0: ?v00@CCreatureAction_KrakenLowAttackInto@@UAEXXZ: name shifted, retail 00925af0	CCreatureAction_KrakenLowAttackInto:2
+??_7CCreatureAction_KrakenLowAttackLoop@?A0x5df32c0c@@6B@	01290c64	81	1	00925d90	wrong length	slot 1: ?Clone@CCreatureAction_KrakenLowAttackLoop@?A0x5df32c0c@@UBEPAVCCreatureActionBase@@XZ: wrong function 00925d90, retail 0099a400	CCreatureAction_KrakenLowAttackLoop:1
+??_7CCreatureAction_KrakenLowAttackLoop@@6B@	01290c64	81	1	009255e0	wrong length	slot 0: ?v00@CCreatureAction_KrakenLowAttackLoop@@UAEXXZ: name shifted, retail 00925b10	CCreatureAction_KrakenLowAttackLoop:1
+??_7CCreatureAction_KrakenLowAttackOutOf@@6B@	01290dbc	81	2	00925680	wrong length	slot 0: ?v00@CCreatureAction_KrakenLowAttackOutOf@@UAEXXZ: name shifted, retail 00925b30	CCreatureAction_KrakenLowAttackOutOf:2
+??_7CCreatureAction_KrakenLowChargeLoop@@6B@	012909c4	81	2	009254c0	wrong length	slot 0: ?v00@CCreatureAction_KrakenLowChargeLoop@@UAEXXZ: name shifted, retail 00925ad0	CCreatureAction_KrakenLowChargeLoop:2
+??_7CCreatureAction_KrakenLowPoseInto@@6B@	01290854	81	2	00925440	wrong length	slot 0: ?v00@CCreatureAction_KrakenLowPoseInto@@UAEXXZ: name shifted, retail 00925ab0	CCreatureAction_KrakenLowPoseInto:2
+??_7CCreatureAction_KrakenReturnToWater@@6B@	012906f4	81	3	00924c70	wrong length	slot 6: ?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ: wrong function 00692460, retail 0062ea00	CCreatureActionBase:29 CCreatureAction_KrakenReturnToWater:3
+??_7CCreatureAction_KrakenRiseUp@@6B@	01290594	81	2	00925330	wrong length	slot 0: ?v00@CCreatureAction_KrakenRiseUp@@UAEXXZ: name shifted, retail 00925a70	CCreatureAction_KrakenRiseUp:2
+??_7CCreatureAction_KrakenRoarInto@@6B@	0129133c	81	2	009258a0	wrong length	slot 0: ?v00@CCreatureAction_KrakenRoarInto@@UAEXXZ: name shifted, retail 00925bb0	CCreatureAction_KrakenRoarInto:2
+??_7CCreatureAction_KrakenRoarLoop@?A0x89d129e1@@6B@	01291494	81	1	00925920	wrong length		
+??_7CCreatureAction_KrakenRoarLoop@@6B@	01291494	81	1	00925ef0	wrong length	slot 0: ?v00@CCreatureAction_KrakenRoarLoop@@UAEXXZ: name shifted, retail 00925bd0	CCreatureAction_KrakenRoarLoop:1
+??_7CCreatureAction_KrakenRoarOutOf@@6B@	012915ec	81	2	009259b0	wrong length	slot 0: ?v00@CCreatureAction_KrakenRoarOutOf@@UAEXXZ: name shifted, retail 00925bf0	CCreatureAction_KrakenRoarOutOf:2
+??_7CCreatureAction_LeapBack@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1
+??_7CCreatureAction_LeapLong@@6B@	0127a9ec	82	2	008b8190	wrong length		CCreatureAction_LeapLong:1
+??_7CCreatureAction_MagicBlast@@6B@	0129935c	70	2	00982150	wrong length	slot 0: ??_GCCreatureAction_MagicBlast@@UAEPAXI@Z: name shifted, retail 009821e0	:1 CCreatureAction_MagicBlast:1
+??_7CCreatureAction_MidAttackKnockdown@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1
+??_7CCreatureAction_MidAttackSide@@6B@					some copies right		CCreatureAction_MidAttackSide:1
+??_7CCreatureAction_NymphGetHit@@6B@	01263f84	81	3	006f5c10	wrong length	slot 3: ?PerformAction@CCombatActionBase@@UAEXXZ: wrong function 0062e9f0, retail 008ca310	CCreatureActionBase:34 CCreatureAction_NymphGetHit:2 CCombatActionBase:2
+??_7CCreatureAction_NymphGetHitDie@@6B@	012640cc	81	3	006f5c10	wrong length	slot 6: ?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ: wrong function 00692460, retail 0062ea00	CCreatureActionBase:34 CCreatureAction_NymphGetHitDie:2 CCombatActionBase:1
+??_7CCreatureAction_NymphSummonInto@@6B@					some copies right		CCreatureAction_NymphSummonInto:1
+??_7CCreatureAction_NymphTeleportIntoLimbo@@6B@	012828a4	82	2	008ca800	wrong length	slot 0: ?v00@CCreatureAction_NymphTeleportIntoLimbo@@UAEXXZ: name shifted, retail 008ca9c0	CCreatureAction_NymphTeleportIntoLimbo:2
+??_7CCreatureAction_NymphTeleportLimboBase@@6B@	01282754	82	2	008ca780	wrong length	slot 0: ?v00@CCreatureAction_NymphTeleportLimboBase@@UAEXXZ: name shifted, retail 008ca960	CCreatureAction_NymphTeleportLimboBase:2
+??_7CCreatureAction_NymphTeleportOutOfLimbo@@6B@	01282a04	82	2	008ca860	wrong length	slot 0: ?v00@CCreatureAction_NymphTeleportOutOfLimbo@@UAEXXZ: name shifted, retail 008ca9e0	CCreatureAction_NymphTeleportOutOfLimbo:2
+??_7CCreatureAction_OnGenerate@@6B@					some copies right		CCreatureActionBase:64 CCombatActionBase:2
+??_7CCreatureAction_OpenChest@@6B@	0127173c	70	2	007ee7e0	wrong length	slot 0: ?v00@CCreatureAction_OpenChest@@UAEXXZ: name shifted, retail 007ee870	CCreatureAction_OpenChest:2
+??_7CCreatureAction_PerformExpression@@6B@	012743dc	70	2	008430b0	wrong length		
+??_7CCreatureAction_PerformExpressionExtended@@6B@					some copies right		CCreatureAction_PerformExpressionExtended:1
+??_7CCreatureAction_PickCrop@@6B@	012925f4	70	2	009405f0	wrong length	slot 0: ??_GCCreatureAction_PickCrop@@UAEPAXI@Z: name shifted, retail 00940680	:1 CCreatureAction_PickCrop:1
+??_7CCreatureAction_PickUpFoodAtTable@@6B@	01296c9c	70	1	0096c9a0	wrong length	slot 0: ?v00@CCreatureAction_PickUpFoodAtTable@@UAEXXZ: name shifted, retail 0096d480	CCreatureAction_PickUpFoodAtTable:1 :1
+??_7CCreatureAction_PickUpGenericBox@@6B@	01274bd4	70	2	00843700	wrong length	slot 0: ??_GCCreatureAction_PickUpGenericBox@@UAEPAXI@Z: name shifted, retail 0084b3b0	:1 CCreatureAction_PickUpGenericBox:1
+??_7CCreatureAction_PickUpGoods@@6B@	0128fbf4	70	2	00916710	wrong length	slot 0: ??_GCCreatureAction_PickUpGoods@@UAEPAXI@Z: name shifted, retail 00916610	CCreatureAction_PickUpGoods:2 :1
+??_7CCreatureAction_PickUpJug@@6B@	012963a4	70	2	00967930	wrong length	slot 0: ?v00@CCreatureAction_PickUpJug@@UAEXXZ: name shifted, retail 00968040	CCreatureAction_PickUpJug:2 :1
+??_7CCreatureAction_PickUpJugToFill@@6B@	01275504	70	2	00844140	wrong length	slot 0: ??_GCCreatureAction_PickUpJugToFill@@UAEPAXI@Z: name shifted, retail 0084b570	:1 CCreatureAction_PickUpJugToFill:1
+??_7CCreatureAction_PickUpTankard@@6B@					some copies right		CCreatureAction_PickUpTankard:1
+??_7CCreatureAction_PickUpThingAtTable@@6B@	012753e4	70	2	008440c0	wrong length	slot 0: ?v00@CCreatureAction_PickUpThingAtTable@@UAEXXZ: name shifted, retail 0084b540	CCreatureAction_PickUpThingAtTable:2
+??_7CCreatureAction_PickupGameObject@@6B@					some copies right		CCreatureAction_PickupGameObject:1
+??_7CCreatureAction_PlayAnimation@@6B@	01273a0c	70	5	00843a80	wrong length		CCreatureAction_PlayAnimation:4
+??_7CCreatureAction_PlayAnimationWithLookTurning@@6B@	012740f4	70	4	00842db0	wrong length	slot 0: ?v00@CCreatureAction_PlayAnimationWithLookTurning@@UAEXXZ: name shifted, retail 0084ac70	CCreatureAction_PlayAnimationWithLookTurning:4
+??_7CCreatureAction_PlayCombatAnimation@@6B@					some copies right		CCreatureAction_PlayCombatAnimation:3
+??_7CCreatureAction_PlayCombatAnimationWithLooking@@6B@	0127a74c	81	2	008b80e0	wrong length		CCreatureAction_PlayCombatAnimationWithLooking:1
+??_7CCreatureAction_PlayConversationAnimation@@6B@					some copies right		CCreatureAction_PlayConversationAnimation:1
+??_7CCreatureAction_PlayIntoLoopOutOfAnimation@@6B@	01273b2c	70	5	008427e0	wrong length		CCreatureAction_PlayIntoLoopOutOfAnimation:3
+??_7CCreatureAction_PlayerInteractionBribe@@6B@	01259664	70	2	0062dd80	wrong length	slot 0: ??_GCCreatureAction_PlayerInteractionBribe@@UAEPAXI@Z: name shifted, retail 0062de30	:1 CCreatureAction_PlayerInteractionBribe:1
+??_7CCreatureAction_PlayerInteractionFlirt@@6B@	01259794	70	2	0062de60	wrong length	slot 0: ??_GCCreatureAction_PlayerInteractionFlirt@@UAEPAXI@Z: name shifted, retail 0062df10	:1 CCreatureAction_PlayerInteractionFlirt:1
+??_7CCreatureAction_PlayerInteractionGreet@@6B@	012592d4	70	2	0062dad0	wrong length	slot 0: ??_GCCreatureAction_PlayerInteractionGreet@@UAEPAXI@Z: name shifted, retail 0062db90	:1 CCreatureAction_PlayerInteractionGreet:1
+??_7CCreatureAction_PlayerInteractionInsult@@6B@	01259404	70	2	0062dbc0	wrong length	slot 0: ??_GCCreatureAction_PlayerInteractionInsult@@UAEPAXI@Z: name shifted, retail 0062dc70	:1 CCreatureAction_PlayerInteractionInsult:1
+??_7CCreatureAction_PlayerInteractionThreaten@@6B@	01259534	70	2	0062dca0	wrong length	slot 0: ??_GCCreatureAction_PlayerInteractionThreaten@@UAEPAXI@Z: name shifted, retail 0062dd50	:1 CCreatureAction_PlayerInteractionThreaten:1
+??_7CCreatureAction_ProjectileCrouch@@6B@	0127ac94	81	3	008b8260	wrong length	slot 1: ?Initialise@CCombatActionBase@@UAEXXZ: wrong function 00857520, retail 0099a400	CCombatActionBase:4
+??_7CCreatureAction_PutDownJug@@6B@	012964dc	70	2	00968100	wrong length	slot 1: ?Clone@CCreatureAction_PutDownJug@@UBEPAVCCreatureActionBase@@XZ: wrong function 00968100, retail 0099a400	CCreatureAction_PutDownJug:2 :1
+??_7CCreatureAction_PutDownJugFromFilling@@6B@	01275634	70	2	008441d0	wrong length	slot 0: ??_GCCreatureAction_PutDownJugFromFilling@@UAEPAXI@Z: name shifted, retail 0084b5a0	:1 CCreatureAction_PutDownJugFromFilling:1
+??_7CCreatureAction_PutDownTankard@@6B@	01292e9c	70	2	0094b6d0	wrong length	slot 1: ?Clone@CCreatureAction_PutDownTankard@@UBEPAVCCreatureActionBase@@XZ: wrong function 0094b6d0, retail 0099a400	CCreatureAction_PutDownTankard:1
+??_7CCreatureAction_PutDownThingAtTable@@6B@					some copies right		__purecall:4 CCreatureAction_PutDownThingAtTable:1
+??_7CCreatureAction_QueenHornetShootBabies@@6B@					some copies right		CCreatureAction_QueenHornetShootBabies:1
+??_7CCreatureAction_ReleaseAndLoopDivineWrathSpell@@6B@					some copies right		CCreatureAction_ReleaseAndLoopDivineWrathSpell:1
+??_7CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@6B@					some copies right		CCreatureAction_ReleaseAndLoopUnholyPowerSpell:1
+??_7CCreatureAction_ReleaseDivineWrathSpell@@6B@					some copies right		CCreatureAction_ReleaseDivineWrathSpell:1
+??_7CCreatureAction_ReleasePhysicalShieldSpell@@6B@					some copies right		CCreatureAction_ReleasePhysicalShieldSpell:1
+??_7CCreatureAction_ReleaseStrengthBerserk@@6B@					some copies right		CCreatureActionBase:33 CCombatActionBase:2
+??_7CCreatureAction_ReleaseTimeSpell@@6B@					some copies right		CCreatureAction_ReleaseTimeSpell:1
+??_7CCreatureAction_ReleaseUnholyPowerSpell@@6B@					some copies right		CCreatureAction_ReleaseUnholyPowerSpell:1
+??_7CCreatureAction_ReleaseWillEnflameSpell@@6B@					some copies right		CCreatureAction_ReleaseWillEnflameSpell:1
+??_7CCreatureAction_ReleaseWillSummonSpell@@6B@					some copies right		CCreatureAction_ReleaseWillSummonSpell:1
+??_7CCreatureAction_ReloadMissileWeapon@@6B@	012656a4	70	2	00718710	wrong function	slot 4: ?FinishAction@CCreatureActionBase@@UAEXXZ: wrong function 00694430, retail 008d5480	CCreatureActionBase:1 CCreatureAction_ReloadMissileWeapon:1
+??_7CCreatureAction_RemoveFoodFromTable@@6B@					some copies right		CCreatureAction_RemoveFoodFromTable:1
+??_7CCreatureAction_RemovePhysicalShieldSpell@@6B@					some copies right		CCreatureAction_RemovePhysicalShieldSpell:1
+??_7CCreatureAction_RiseUp@@6B@					some copies right		CCreatureAction_RiseUp:3
+??_7CCreatureAction_RockTrollFallToDeath@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1
+??_7CCreatureAction_RockTrollShakeAndExplode@@6B@					some copies right		CCreatureAction_RockTrollShakeAndExplode:2
+??_7CCreatureAction_ScorpionCharge@@6B@	01281024	83	2	008c5dc0	wrong length		CCreatureAction_ScorpionCharge:1
+??_7CCreatureAction_ScorpionChargeInto@@6B@	01280ed4	83	2	008c4e20	wrong length	slot 4: ?FinishAction@CCreatureActionBase@@UAEXXZ: wrong function 00694430, retail 008c5490	CCreatureActionBase:31 CCombatActionBase:1 CCreatureAction_ScorpionChargeInto:1
+??_7CCreatureAction_ScorpionChargeStrike@@6B@	01281184	83	2	008c5e40	wrong length		CCreatureAction_ScorpionChargeStrike:1
+??_7CCreatureAction_ScorpionKingDeath@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1
+??_7CCreatureAction_ScorpionPrepareTailPlunge@@6B@	01298cd4	81	2	0097c920	wrong length	slot 0: ?v00@CCreatureAction_ScorpionPrepareTailPlunge@@UAEXXZ: name shifted, retail 0097ca00	CCreatureAction_ScorpionPrepareTailPlunge:2
+??_7CCreatureAction_ScorpionRecover@@6B@					some copies right		CCreatureAction_ScorpionRecover:1
+??_7CCreatureAction_ScorpionSummon@@6B@					some copies right		CCreatureAction_ScorpionSummon:1
+??_7CCreatureAction_ScorpionTailPlunge@@6B@	01286494	81	2	008e4640	wrong length	slot 0: ?v00@CCreatureAction_ScorpionTailPlunge@@UAEXXZ: name shifted, retail 008e4ca0	CCreatureAction_ScorpionTailPlunge:2
+??_7CCreatureAction_ScorpionTailWithdraw@@6B@	01286334	81	2	008e45b0	wrong length	slot 0: ?v00@CCreatureAction_ScorpionTailWithdraw@@UAEXXZ: name shifted, retail 008e4c80	CCreatureAction_ScorpionTailWithdraw:2
+??_7CCreatureAction_ScorpionUnblockableLeftTurnAttack@@6B@					some copies right		CCreatureAction_ScorpionUnblockableLeftTurnAttack:1
+??_7CCreatureAction_ScorpionUnblockableRightTurnAttack@@6B@					some copies right		CCreatureAction_ScorpionUnblockableRightTurnAttack:1
+??_7CCreatureAction_ScreamerAdvance@@6B@					some copies right		CCreatureActionBase:31 CCreatureAction_ScreamerAdvance:1 CCombatActionBase:1
+??_7CCreatureAction_ScreamerBackOff@@6B@					some copies right		CCreatureActionBase:31 CCreatureAction_ScreamerBackOff:1 CCombatActionBase:1
+??_7CCreatureAction_ScreamerDie@@6B@	0127b374	81	2	008b9110	wrong length	slot 0: ?v00@CCreatureAction_ScreamerDie@@UAEXXZ: name shifted, retail 008b91e0	CCreatureAction_ScreamerDie:2
+??_7CCreatureAction_ScreamerDrainAttack@@6B@	01261f7c	81	3	006f5c10	wrong length	slot 3: ?PerformAction@CCombatActionBase@@UAEXXZ: wrong function 0062e9f0, retail 008ba7f0	CCreatureActionBase:41 CCreatureAction_ScreamerDrainAttack:1 CCombatActionBase:1
+??_7CCreatureAction_ScreamerDrainOutOf@@6B@					some copies right		CCreatureActionBase:61 CCombatActionBase:2 CCreatureAction_ScreamerDrainOutOf:1
+??_7CCreatureAction_ScreamerIdle@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1
+??_7CCreatureAction_ScreamerIntoAggressive@?A0x652f5078@@6B@	01296f14	81	1	0096ddb0	unclear	slot 11: ?Clone@CCreatureAction_ScreamerIntoAggressive@?A0x652f5078@@UBEPAVCCreatureActionBase@@XZ: not external in its object, retail 0096e510	
+??_7CCreatureAction_ScreamerIntoAggressive@?A0x74da945b@@6B@	01296f14	81	1	0096db60	unclear	slot 11: ?Clone@CCreatureAction_ScreamerIntoAggressive@?A0x74da945b@@UBEPAVCCreatureActionBase@@XZ: not external in its object, retail 0096e510	
+??_7CCreatureAction_ScreamerIntoAggressive@?A0x92a84362@@6B@	01296f14	81	1	0096dba0	unclear	slot 11: ?Clone@CCreatureAction_ScreamerIntoAggressive@?A0x92a84362@@UBEPAVCCreatureActionBase@@XZ: not external in its object, retail 0096e510	
+??_7CCreatureAction_ScreamerIntoAggressive@?A0xa34059ff@@6B@	01296f14	81	1	0096dbb0	unclear	slot 11: ?Clone@CCreatureAction_ScreamerIntoAggressive@?A0xa34059ff@@UBEPAVCCreatureActionBase@@XZ: not external in its object, retail 0096e510	
+??_7CCreatureAction_ScreamerIntoAggressive@?A0xc178803c@@6B@	01296f14	81	1	0096df50	unclear	slot 11: ?Clone@CCreatureAction_ScreamerIntoAggressive@?A0xc178803c@@UBEPAVCCreatureActionBase@@XZ: not external in its object, retail 0096e510	
+??_7CCreatureAction_ScreamerIntoAggressive@?A0xd9f89af7@@6B@	01296f14	81	1	0096e3f0	unclear	slot 11: ?Clone@CCreatureAction_ScreamerIntoAggressive@?A0xd9f89af7@@UBEPAVCCreatureActionBase@@XZ: not external in its object, retail 0096e510	
+??_7CCreatureAction_ScreamerIntoAggressive@?A0xf9e54449@@6B@	01296f14	81	1	0096e510	unclear	slot 12: ?Initialise@CCreatureAction_ScreamerIntoAggressive@?A0xf9e54449@@UAEXXZ: not external in its object, retail 0096dbc0	
+??_7CCreatureAction_SendMessage@@6B@					some copies right		CCreatureAction_SendMessage:1
+??_7CCreatureAction_SheatheItemToInventory@@6B@					some copies right		CCreatureAction_SheatheItemToInventory:1
+??_7CCreatureAction_SheatheWeapons@@6B@					some copies right		__purecall:1
+??_7CCreatureAction_ShopkeeperGetOut@@6B@	01273fcc	70	2	00842c70	wrong length	slot 0: ?v00@CCreatureAction_ShopkeeperGetOut@@UAEXXZ: name shifted, retail 0084ac40	CCreatureAction_ShopkeeperGetOut:2
+??_7CCreatureAction_ShopkeeperPutAway@@6B@	01274aac	70	2	00843670	wrong length	slot 0: ??_GCCreatureAction_ShopkeeperPutAway@@UAEPAXI@Z: name shifted, retail 0084b360	:1 CCreatureAction_ShopkeeperPutAway:1
+??_7CCreatureAction_ShowLove@@6B@	01274f4c	70	2	008438c0	wrong length	slot 0: ?v00@CCreatureAction_ShowLove@@UAEXXZ: name shifted, retail 0084b460	CCreatureAction_ShowLove:2
+??_7CCreatureAction_ShowToSheatheTrophy@@6B@	0125f9f4	70	3	006dd8f0	wrong length	slot 0: ?v00@CCreatureAction_ShowToSheatheTrophy@@UAEXXZ: name shifted, retail 006df8c0	CCreatureAction_ShowToSheatheTrophy:2 :1
+??_7CCreatureAction_ShowTrophy@@6B@					some copies right		CCreatureActionBase:1 CCreatureAction_ShowTrophy:1
+??_7CCreatureAction_SitDown@@6B@	012781fc	70	2	008ae2a0	wrong length	slot 0: ??_GCCreatureAction_SitDown@@UAEPAXI@Z: name shifted, retail 008ac330	CCreatureAction_SitDown:2 :1
+??_7CCreatureAction_SnapDragon@@6B@					some copies right		CCreatureAction_SnapDragon:1
+??_7CCreatureAction_SnapDragonFast@@6B@					some copies right		CCreatureAction_SnapDragonFast:1
+??_7CCreatureAction_SnapDragonOutOf@@6B@					some copies right		CCreatureAction_SnapDragonOutOf:1
+??_7CCreatureAction_SpiritHitResponse@@6B@	01275b34	70	2	00854610	wrong length	slot 0: ?v00@CCreatureAction_SpiritHitResponse@@UAEXXZ: name shifted, retail 008550c0	CCreatureAction_SpiritHitResponse:2
+??_7CCreatureAction_SpiritReturnToHero@@6B@					some copies right		CCreatureAction_SpiritReturnToHero:1
+??_7CCreatureAction_StabbedToDeath@@6B@					some copies right		CCreatureAction_StabbedToDeath:1
+??_7CCreatureAction_StandUp@@6B@	01276c2c	81	1	0093afc0	wrong length	slot 0: ?v00@CCreatureAction_StandUp@@UAEXXZ: name shifted, retail 008601f0	CCreatureActionBase:11 CCreatureAction_StandUp:1 :1
+??_7CCreatureAction_StartBlocking@@6B@					some copies right		CCreatureAction_StartBlocking:1
+??_7CCreatureAction_StopEatingAtTable@@6B@	01296dcc	70	2	0096d500	wrong length	slot 1: ?Clone@CCreatureAction_StopEatingAtTable@@UBEPAVCCreatureActionBase@@XZ: wrong function 0096d500, retail 0099a400	CCreatureAction_StopEatingAtTable:1
+??_7CCreatureAction_StrafeBackward@@6B@					some copies right		CCreatureAction_StrafeBackward:2
+??_7CCreatureAction_StrafeForward@@6B@					some copies right		CCreatureAction_StrafeForward:2
+??_7CCreatureAction_SummonerCharge@@6B@	012971ec	81	2	009702d0	wrong length	slot 0: ?v00@CCreatureAction_SummonerCharge@@UAEXXZ: name shifted, retail 00970490	CCreatureAction_SummonerCharge:2
+??_7CCreatureAction_SummonerChargeInto@@6B@	012971ec	81	1	0096ff10	wrong length	slot 0: ?v00@CCreatureAction_SummonerChargeInto@@UAEXXZ: name shifted, retail 00970490	CCreatureAction_SummonerChargeInto:1 :1
+??_7CCreatureAction_SummonerChargeSuccess@?A0xd3a0314d@@6B@	0129733c	81	1	00970420	wrong length		
+??_7CCreatureAction_SummonerChargeSuccess@@6B@	0129733c	81	2	00970370	wrong length	slot 0: ?v00@CCreatureAction_SummonerChargeSuccess@@UAEXXZ: name shifted, retail 009704b0	CCreatureAction_SummonerChargeSuccess:2
+??_7CCreatureAction_SummonerDead@@6B@					some copies right		CCreatureAction_SummonerDead:2 :1
+??_7CCreatureAction_SummonerDie@@6B@					some copies right		CCreatureActionBase:32 CCombatActionBase:1
+??_7CCreatureAction_SummonerFlameSlice@@6B@					some copies right		CCreatureActionBase:30 CCreatureAction_SummonerFlameSlice:3 CCombatActionBase:2
+??_7CCreatureAction_SummonerLightningIdle@@6B@	0129708c	81	2	00970240	wrong length	slot 0: ?v00@CCreatureAction_SummonerLightningIdle@@UAEXXZ: name shifted, retail 00970470	CCreatureAction_SummonerLightningIdle:2
+??_7CCreatureAction_SummonerLightningOrbInto@@6B@	012830ec	81	2	008cc5a0	wrong length	slot 0: ??_GCCreatureAction_SummonerLightningOrbInto@@UAEPAXI@Z: name shifted, retail 008cc450	CCreatureAction_SummonerLightningOrbInto:2 :1
+??_7CCreatureAction_SummonerSheatheWeapon@@6B@	0128360c	81	2	008cc6a0	wrong length	slot 1: ?Clone@CCreatureAction_SummonerSheatheWeapon@@UBEPAVCCreatureActionBase@@XZ: wrong function 008cc6a0, retail 0099a400	CCreatureAction_SummonerSheatheWeapon:2
+??_7CCreatureAction_SummonerStrike@@6B@					some copies right		CCreatureActionBase:32 CCombatActionBase:1
+??_7CCreatureAction_SummonerSummonOutOf@@6B@					some copies right		CCreatureAction_SummonerSummonOutOf:1
+??_7CCreatureAction_SummonerUnsheatheStrike@@6B@	012834c4	81	2	008cc650	wrong length	slot 1: ?Clone@CCreatureAction_SummonerUnsheatheStrike@@UBEPAVCCreatureActionBase@@XZ: wrong function 008cc650, retail 0099a400	CCreatureAction_SummonerUnsheatheStrike:2
+??_7CCreatureAction_Talk@@6B@					some copies right		CCreatureAction_Talk:1
+??_7CCreatureAction_TavernGameMasterInteraction@@6B@	012598c4	70	2	0062df40	wrong length	slot 0: ??_GCCreatureAction_TavernGameMasterInteraction@@UAEPAXI@Z: name shifted, retail 0062dff0	:1 CCreatureAction_TavernGameMasterInteraction:1
+??_7CCreatureAction_TeleportOut@@6B@	0127e344	81	4	008beab0	wrong length		CCreatureAction_TeleportOut:3
+??_7CCreatureAction_TentacleIdle@@6B@					some copies right		CCreatureAction_TentacleIdle:3 :2 CCombatActionBase:1
+??_7CCreatureAction_TentacleRise@@6B@					some copies right		CCreatureAction_TentacleRise:2 :1
+??_7CCreatureAction_TentacleStrikeInto@@6B@					some copies right		CCreatureAction_TentacleStrikeInto:2 :1
+??_7CCreatureAction_TentacleStrikeLoop@@6B@	01284ef4	81	3	008cf700	wrong length	slot 0: ?v00@CCreatureAction_TentacleStrikeLoop@@UAEXXZ: name shifted, retail 008cfae0	CCreatureAction_TentacleStrikeLoop:3 :1 CCombatActionBase:1
+??_7CCreatureAction_TentacleStrikeOutOf@@6B@					some copies right		CCreatureAction_TentacleStrikeOutOf:2 :1 CCombatActionBase:1
+??_7CCreatureAction_ThrowGameObject@@6B@					some copies right		CCreatureAction_ThrowGameObject:2
+??_7CCreatureAction_ThrowShotObject@@6B@	012944d4	81	4	009551a0	wrong length	slot 4: ?FinishAction@CCreatureActionBase@@UAEXXZ: wrong function 00694430, retail 00859a20	CCreatureActionBase:122
+??_7CCreatureAction_TrollGetProjectile@@6B@					some copies right		CCreatureAction_TrollGetProjectile:1
+??_7CCreatureAction_TrollThrowProjectile@@6B@	01281694	82	3	008c7390	wrong length	slot 0: ?v00@CCreatureAction_TrollThrowProjectile@@UAEXXZ: name shifted, retail 008c7d00	CCreatureAction_TrollThrowProjectile:3
+??_7CCreatureAction_TrollVulnerableInto@@6B@					some copies right		CCreatureAction_TrollVulnerableInto:1
+??_7CCreatureAction_TrollVulnerableOutOf@@6B@					some copies right		CCreatureAction_TrollVulnerableOutOf:1
+??_7CCreatureAction_TrollWhackGroundBase@@6B@					some copies right		CCreatureAction_TrollWhackGroundBase:1
+??_7CCreatureAction_TurnStrikeLeft@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1
+??_7CCreatureAction_TurnStrikeRight@@6B@					some copies right		CCreatureActionBase:31 CCombatActionBase:1
+??_7CCreatureAction_UnblockableMidAttack@@6B@					some copies right		CCreatureAction_UnblockableMidAttack:1
+??_7CCreatureAction_UndeadIdleUnderground@@6B@					some copies right		CCreatureAction_UndeadIdleUnderground:2 :1 CCombatActionBase:1
+??_7CCreatureAction_UndeadReturnToEarth@@6B@					some copies right		CCreatureAction_UndeadReturnToEarth:1
+??_7CCreatureAction_UndeadRiseUp@@6B@	01268f44	81	2	0074ace0	wrong length	slot 3: ?PerformAction@CCombatActionBase@@UAEXXZ: wrong function 0062e9f0, retail 0074dcb0	CCreatureActionBase:33 CCombatActionBase:3 CCreatureAction_UndeadRiseUp:1
+??_7CCreatureAction_UnsheatheItemFromInventory@@6B@					some copies right		CCreatureAction_UnsheatheItemFromInventory:1
+??_7CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@6B@	0125cddc	70	2	0069f1f0	wrong length	slot 0: ?v00@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEXXZ: name shifted, retail 006a08d0	CCreatureAction_UnsheatheItemFromInventoryWithHasteAction:2
+??_7CCreatureAction_UnsheatheToShowToSheatheTrophy@@6B@					some copies right		CCreatureAction_UnsheatheToShowToSheatheTrophy:1
+??_7CCreatureAction_UnsheatheWeapons@@6B@					some copies right		CCreatureActionBase:31 CCreatureAction_UnsheatheWeapons:2 CCombatActionBase:2 __purecall:1
+??_7CCreatureAction_UseLamp@@6B@	0127486c	70	2	008435b0	wrong length		CCreatureAction_UseLamp:1
+??_7CCreatureAction_UseObject@@6B@					some copies right		CCreatureAction_UseObject:1
+??_7CCreatureAction_UseSwitch@@6B@	01271604	70	2	007ee010	wrong length	slot 0: ??_GCCreatureAction_UseSwitch@@UAEPAXI@Z: name shifted, retail 007ee0a0	:1 CCreatureAction_UseSwitch:1
+??_7CCreatureAction_UseWallMount@@6B@	0127498c	70	2	00843610	wrong length		CCreatureAction_UseWallMount:1
+??_7CCreatureAction_VillagerAttack@@6B@					some copies right		CCreatureAction_VillagerAttack:1
+??_7CCreatureAction_WaspQueenDeath@@6B@	012629bc	81	2	006f5c10	wrong length	slot 4: ?FinishAction@CCreatureActionBase@@UAEXXZ: wrong function 00694430, retail 008c52c0	CCreatureActionBase:31 CCombatActionBase:1 CCreatureAction_WaspQueenDeath:1
+??_7CCreatureAction_WaspQueenDie@@6B@					some copies right		CCreatureActionBase:30 CCombatActionBase:1 CCreatureAction_WaspQueenDie:1
+??_7CCreatureAction_WaspQueenLashOutAttack@@6B@					some copies right		CCreatureAction_WaspQueenLashOutAttack:1
+??_7CCreatureAction_WaspQueenPrimaryAttack@@6B@					some copies right		CCreatureAction_WaspQueenPrimaryAttack:1
+??_7CCreatureAction_WhisperJumpIntoSky@@6B@					some copies right		CCreatureAction_WhisperJumpIntoSky:2 :1
+??_7CDraggable@NUISystem@@6BCComponentInterface@1@@	0124ba94	154	1	0055a9c0	wrong length	slot 0: ?v000@CComponentInterface@NUISystem@@UAEXXZ: name contradiction, retail 0055ac70	CComponentInterface:134
+??_7CDraggable@NUISystem@@6BCComponentRoot@1@@	0124ba94	154	1	0055aba0	wrong length		
+??_7CDraggable@NUISystem@@6BCEventSinkInterface@1@@	0124ba68	1	1	0055a9c0	wrong length	slot 0: ?v0@CEventSinkInterface@NUISystem@@UAEXXZ: name contradiction, retail 0055ac60	CEventSinkInterface:1
+??_7CDraggable@NUISystem@@6BCGuiControl@1@@	0124ba70	8	1	0055aba0	wrong length		
+??_7CDraggable@NUISystem@@6BCObserver_Retail@1@@	0124ba70	8	1	0055a9c0	wrong length	slot 0: ?v0@CObserver_Retail@NUISystem@@UAEXXZ: name contradiction, retail 0055ac50	CObserver_Retail:6
+??_7CDraggable@NUISystem@@6BCUIInterface@1@@	0124ba94	154	3	0055ac50	wrong function	slot 74: ?AddActionOnDropped@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z: wrong function 0052f080, retail 0055aa80	CComponent:4 CClickable:2 CDraggable:2
+??_7CDraggableInto@NUISystem@@6BCComponentRoot@1@@	0124b2d4	146	4	00558fd0	wrong length		
+??_7CDraggableInto@NUISystem@@6BCGuiControl@1@@	0124b2b0	8	4	00558fd0	wrong length		
+??_7CDraggableInto@NUISystem@@6BCObserver@1@@	0124b2b0	8	1	00558ec0	unclear	slot 1: ?ProcessEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 00558d90	CHoverable:1
+??_7CDraggableInto@NUISystem@@6BCUIInterface@1@@	0124b2d4	146	1	00558ec0	wrong function	slot 43: ?Initialise@CHoverable@NUISystem@@UAEXXZ: wrong function 0055b880, retail 00558d80	CComponent:2 CHoverable:1
+??_7CDynamicList@NUISystem@@6BCComponentRoot@1@@	01246e44	150	1	00541870	wrong length		
+??_7CDynamicList@NUISystem@@6BCObserver@1@@	01246e20	8	4	00541850	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 00540e10	CComponent:2 CDynamicList:1
+??_7CDynamicList@NUISystem@@6BCUIInterface@1@@	01246e44	150	4	00541850	wrong length	slot 1: ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z: wrong function 0052c7e0, retail 00541020	CChangingStateComponent:6 CComponent:2 CDynamicList:1
+??_7CDynamicList@NUISystem@@6BIComponentA@1@@	01246e20	8	1	00541870	wrong length	slot 0: ?va00@CDynamicList@NUISystem@@UAEXXZ: name shifted, retail 00541850	CDynamicList:1
+??_7CEngineBillboardGenerator@@6BCEngineComponent@@@	012a3bfc	13	3	00b8b630	wrong length		
+??_7CEngineComponent@@6B@					some copies right		CEngineComponent:1
+??_7CEngineLightingManager@@6BCEngineComponent@@@	012a223c	13	2	00b482a0	wrong function	slot 1: ?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z: wrong function 00b28c20, retail 00b484b0	CEngineComponent:2
+??_7CEngineOcclusionManager@@6B@	012a3cd0	13	2	00b8d780	wrong function	slot 1: ?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z: wrong function 00b28c20, retail 00b8dbe0	CEngineComponent:2 __purecall:1 CEngineOcclusionManager:1 :1
+??_7CEnginePrimitiveAttachmentManager@@6BCEngineComponent@@@	012a1a78	13	4	00b39f70	wrong function	slot 1: ?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z: wrong function 00b28c20, retail 00b3a110	CEngineComponent:3
+??_7CEnginePrimitiveOcclusionManager@@6B@	012a124c	13	1	00b2f760	wrong function	slot 1: ?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z: wrong function 00b28c20, retail 00b2f7c0	CEngineComponent:2
+??_7CEnginePrimitiveRenderer2D@@6B@	012a2308	13	2	00b4ac10	wrong function	slot 1: ?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z: wrong function 00b28c20, retail 00b4a5d0	CEngineComponent:4
+??_7CEnginePrimitiveRenderer@@6BCEngineComponent@@@	012a1348	13	2	00b33b50	wrong function	slot 1: ?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z: wrong function 00b28c20, retail 00b32660	CEngineComponent:5
+??_7CEnginePrimitiveTypeInfo@@6BCEngineComponent@@@	012a3d14	13	3	00b8faa0	wrong length		
+??_7CEngineResourceManager@@6BCEngineComponent@@@	012a1b3c	13	3	00b3cb30	wrong function	slot 2: ?FrameEnd@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z: wrong function 00b28c30, retail 00b3ec90	CEngineComponent:10
+??_7CEngineScreenEffectColourFilter@@6B@	012a25cc	13	3	00b5a1d0	wrong length	slot 4: ?Render@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z: wrong function 00b28c50, retail 00b5af60	CEngineComponent:2 __purecall:1
+??_7CEngineScreenEffectDisplacementRenderer@@6B@	012a3a94	14	2	00b86c00	wrong length	slot 4: ?Render@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z: wrong function 00b28c50, retail 00b88ed0	CEngineComponent:3
+??_7CEngineScreenEffectGlowRenderer@@6B@	012a27cc	14	2	00b5ee80	wrong function	slot 4: ?Render@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z: wrong function 00b28c50, retail 00b619b0	CEngineComponent:6 __purecall:1 CEngineScreenEffectGlowRenderer:1
+??_7CEngineScreenEffectOutlineGlow@@6B@					some copies right		CEngineComponent:2 __purecall:1
+??_7CEngineScreenEffectRadialBlurRenderer@@6B@	012a2658	14	3	00b5c050	wrong length	slot 4: ?Render@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z: wrong function 00b28c50, retail 00b5ea30	CEngineComponent:6 __purecall:1
+??_7CEngineSimulationManager@@6BCEngineComponent@@@	012a394c	13	3	00b81cf0	wrong length	slot 0: ?v01@CEngineSimulationManager@@UAEXXZ: name shifted, retail 00b83d20	CEngineSimulationManager:3 :2
+??_7CEngineSkyRenderer@@6B@	012a293c	13	2	00b625e0	wrong function	slot 1: ?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z: wrong function 00b28c20, retail 00b61db0	CEngineComponent:5
+??_7CEngineStateBlocks@@6B@	012a0ecc	13	1	00b28bc0	wrong length	slot 0: ?v00@CEngineStateBlocks@@UAEXXZ: name shifted, retail 00b28cf0	CEngineStateBlocks:1
+??_7CEngineSurfaceCompositionManager@@6BCEngineComponent@@@	012a1200	13	3	00b2cb40	wrong function	slot 2: ?FrameEnd@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z: wrong function 00b28c30, retail 00b2b820	CEngineComponent:3
+??_7CEngineWeatherRenderer@@6B@	012a2434	13	2	00b52250	wrong function	slot 1: ?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z: wrong function 00b28c20, retail 00b53f60	CEngineComponent:4 __purecall:1
+??_7CFireballSpellLevelDef@@6B@					some copies right		CFireballSpellLevelDef:1
+??_7CFrontEndButton@NUISystem@@6BCComponentInterface@1@@	01249554	151	1	0054e0b0	wrong length	slot 0: ?v000@CFrontEndButton@NUISystem@@UAEXXZ: name shifted, retail 0054e1c0	CComponentInterface:3 CFrontEndButton:1
+??_7CFrontEndButton@NUISystem@@6BCEventSinkInterface@1@@	01249528	1	1	0054e0b0	wrong length	slot 0: ?v0@CEventSinkInterface@NUISystem@@UAEXXZ: name contradiction, retail 0054e1b0	CEventSinkInterface:1
+??_7CFrontEndButton@NUISystem@@6BCObserver@1@@	01249530	8	4	0054ded0	wrong function	slot 1: ?ProcessEvent@CClickable@NUISystem@@UAEXW4EEvent@2@@Z: wrong function 0055ad60, retail 0054dbc0	CClickable:4
+??_7CFrontEndButton@NUISystem@@6BCObserver_Retail@1@@	01249530	8	1	0054e0b0	wrong length	slot 0: ?v0@CObserver_Retail@NUISystem@@UAEXXZ: name contradiction, retail 0054e1a0	CObserver_Retail:5 CFrontEndButton:1
+??_7CFrontEndButton@NUISystem@@6BCUIInterface@1@@	01249554	151	4	0054ded0	wrong length	slot 43: ?Initialise@CClickable@NUISystem@@UAEXXZ: wrong function 0055ac90, retail 0054db50	CClickable:28 CComponent:8
+??_7CFrontEndScreen@NUISystem@@6BCObserver@1@@	012497bc	8	4	0054e560	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0054e280	CComponent:2
+??_7CFrontEndScreen@NUISystem@@6BCUIInterface@1@@	012497e4	143	4	0054e560	wrong length	slot 43: ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ: wrong function 0052c730, retail 0054e4b0	CComponent:2 CChangingStateComponent:2
+??_7CGraphicBankStateBlock@@6B@					some copies right		CGraphicBankStateBlock:3
+??_7CHoverable@NUISystem@@6BCComponentRoot@1@@	0124bfb4	146	2	0055bc30	wrong length	slot 1: ?v001@CChangingStateComponent@NUISystem@@UAEXXZ: name shifted, retail 0055b890	CChangingStateComponent:65 CHoverable:1
+??_7CHoverable@NUISystem@@6BCObserver@1@@	0124bf90	8	3	0055c1f0	unclear	slot 1: ?ProcessEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0055b9d0	CHoverable:2
+??_7CHoverable@NUISystem@@6BIComponentA@1@@	0124bf90	8	2	0055ba20	wrong length	slot 0: ?va00@CHoverable@NUISystem@@UAEXXZ: name shifted, retail 0055c1f0	CHoverable:1 IComponentA:1
+??_7CIconText@NUISystem@@6BCObserver@1@@	012470a8	8	5	00543b40	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:2
+??_7CIconText@NUISystem@@6BCUIInterface@1@@	012470cc	152	5	00543b40	wrong function	slot 23: ?GetSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ: wrong function 00533d30, retail 00543a40	CComponent:5 CIconText:4
+??_7CKeyRedefiner@NUISystem@@6BCComponentRoot_00558b30@1@@	0124adbc	151	1	00558b30	wrong length		
+??_7CKeyRedefiner@NUISystem@@6BCGuiControl_00558b30@1@@	0124ad98	8	1	00558b30	wrong length		
+??_7CKeyRedefiner@NUISystem@@6BCObserver@1@@					some copies right		CClickable:3
+??_7CKeyRedefiner@NUISystem@@6BCUIInterface@1@@					some copies right		CClickable:15 CChangingStateComponent:3
+??_7CListArrow@NUISystem@@6BCObserver@1@@	01248f6c	8	4	0054c340	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:2
+??_7CListArrow@NUISystem@@6BCUIInterface@1@@	01248f94	151	4	0054c340	wrong length	slot 1: ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z: wrong function 0052c7e0, retail 0054c2a0	CChangingStateComponent:4 CSprite:2
+??_7CMenuEntry@NUISystem@@6BCObserver@1@@	01246604	8	5	0053dfe0	wrong function	slot 1: ?ProcessEvent@CClickable@NUISystem@@UAEXW4EEvent@2@@Z: wrong function 0055ad60, retail 0053d200	CClickable:5
+??_7CMenuEntry@NUISystem@@6BCUIInterface@1@@	0124662c	157	5	0053dfe0	wrong length	slot 1: ?Update@CClickable@NUISystem@@UAEXM@Z: wrong function 0055acb0, retail 0053d4b0	CComponent:55 CClickable:45 CChangingStateComponent:10
+??_7CMesh@NUISystem@@6BCObserver@1@@	01249f74	8	3	00550c10	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:2
+??_7CMesh@NUISystem@@6BIViewportPrimary_00550190@@@	01249f9c	149	1	00550190	wrong length	slot 0: ?v00@CMesh@NUISystem@@UAEXXZ: name shifted, retail 00550c30	CMesh:1
+??_7CMesh@NUISystem@@6BIViewportSecondaryA_00550190@@@	01249f74	8	1	00550190	wrong length	slot 0: ?a00@CMesh@NUISystem@@UAEXXZ: name shifted, retail 00550c10	CMesh:1
+??_7CMeshBankStateBlock@@6B@	0129ce7c	4	1	00a2d650	wrong length		
+??_7CModeBase@CTCCreatureModeManager@@6B@					some copies right		CModeBaseRoot_00739ee0:1 CTCCreatureModeManager:1 CModeBase:1 CModeBaseRoot:1
+??_7CModeHitByEpicSpell@NCreatureMode@@6B@	01268498	12	1	00741c40	wrong length	slot 2: ?GetAnimFilter@CModeHitByEpicSpell@NCreatureMode@@UBEABVCAnimFilterBase@@XZ: wrong function 00741cd0, retail 00862ec0	CModeHitByEpicSpell:1
+??_7CMorphingSprite@NUISystem@@6BCObserver@1@@	0124a474	8	4	00555120	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:3
+??_7CMorphingSprite@NUISystem@@6BCObserver@@@	0124a474	8	1	005545d0	wrong length	slot 0: ?a00@CMorphingSprite@NUISystem@@UAEXXZ: name shifted, retail 00555120	CMorphingSprite:1
+??_7CMorphingSprite@NUISystem@@6BIPrimary_005545d0@@@	0124a49c	152	1	005545d0	wrong length	slot 0: ?v00@CMorphingSprite@NUISystem@@UAEXXZ: name shifted, retail 00555140	CMorphingSprite:1
+??_7CMouseCursor@NUISystem@@6BCObserver@1@@	0124c208	8	2	0055c8b0	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0055c6f0	CComponent:2
+??_7CMouseCursor@NUISystem@@6BCObserver@@@	0124c208	8	2	0055c650	wrong length	slot 0: ?a00@CMouseCursor@NUISystem@@UAEXXZ: name shifted, retail 0055c8b0	CMouseCursor:2
+??_7CMouseCursor@NUISystem@@6BCUIInterface@1@@	0124c22c	152	2	0055c8b0	wrong length	slot 1: ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z: wrong function 0052c7e0, retail 0055c580	CSprite:4 CChangingStateComponent:2 CComponent:2
+??_7CMouseCursor@NUISystem@@6BIPrimary_0055c650@@@	0124c22c	152	1	0055c650	wrong length	slot 0: ?v00@CMouseCursor@NUISystem@@UAEXXZ: name shifted, retail 0055c8d0	CMouseCursor:1 NUISystem:1
+??_7CMouseCursor@NUISystem@@6BIPrimary_0055c8d0@@@	0124c22c	152	1	0055c8d0	wrong length	slot 0: ?v00@CMouseCursor@NUISystem@@UAEXXZ: name shifted, retail 0055c8d0	CMouseCursor:1 NUISystem:1
+??_7CMouseCursor@NUISystem@@6BISpriteListener_0055c510@@@	0124c208	8	1	0055c510	wrong length	slot 0: ?a00@CMouseCursor@NUISystem@@UAEXXZ: name shifted, retail 0055c8b0	CMouseCursor:1
+??_7CMouseCursor@NUISystem@@6BISpritePrimary_0055c510@@@	0124c22c	152	1	0055c510	wrong length	slot 0: ?v00@CMouseCursor@NUISystem@@UAEXXZ: name shifted, retail 0055c8d0	CMouseCursor:1 NUISystem:1
+??_7CMovie@NUISystem@@6BCComponentInterface@1@@	0124881c	144	1	00548350	wrong length		
+??_7CMovie@NUISystem@@6BCDrawableInterface@1@@	012487f4	8	1	00548350	wrong length		
+??_7CMovie@NUISystem@@6BCObserver@1@@	012487f4	8	2	005482d0	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:1
+??_7CMovie@NUISystem@@6BCUIInterface@1@@					some copies right		CComponent:89
+??_7CNavButton@NUISystem@@6BCUIInterface@1@@	0124b04c	150	3	00558b90	unclear	slot 144: ?OnUnhovered@CClickable@NUISystem@@MAEXXZ: name contradiction, retail 0055aef0	CClickable:1
+??_7COk@NUISystem@@6BCComponentBase2_Retail@1@@	0122fad0	8	1	0041cb70	wrong length		
+??_7COk@NUISystem@@6BCComponentRoot_Retail@1@@	0122faf4	143	1	0041cb70	wrong length		
+??_7COpinionState_00c37c90@@6B@	012b5370	12	1	00c37c90	wrong length	slot 0: ?v00@COpinionState_00c37c90@@UAEXXZ: name shifted, retail 00c38320	COpinionState_00c37c90:1
+??_7CParticleEffect@NUISystem@@6BCComponentRoot@1@@	0124735c	142	2	005440b0	wrong length		CParticleEffect:1
+??_7CParticleEffect@NUISystem@@6BCObserver@1@@	01247338	8	3	00544090	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:2
+??_7CParticleEffect@NUISystem@@6BCUIInterface@1@@	0124735c	142	3	00544090	wrong function	slot 1: ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z: wrong function 0052c7e0, retail 00543ed0	CChangingStateComponent:6 CComponent:2
+??_7CParticleEffect@NUISystem@@6BIComponentA@1@@	01247338	8	2	00544010	wrong length	slot 0: ?va00@CParticleEffect@NUISystem@@UAEXXZ: name shifted, retail 00544090	CParticleEffect:2
+??_7CPersistContext_TransferableComponentGenericType@@6B@					some copies right		CPersistContext_TransferableComponentGenericType:24
+??_7CPhysicsLeaf@@6B@	01275974	4	1	00850670	wrong length	slot 0: ?v00@CSubComponentBase@NCameraModes@@UAEXXZ: name contradiction, retail 00850640	CSubComponentBase:1 :1
+??_7CPhysicsLeaf_0085ca40@@6B@	01276aec	4	1	0085ca40	wrong length	slot 0: ?v00@CSubComponentBase@NCameraModes@@UAEXXZ: name contradiction, retail 0085ca10	CSubComponentBase:1 :1
+??_7CRedefinerList@NUISystem@@6BCGuiControl_00557360@1@@	0124a970	8	1	00557360	wrong length		
+??_7CRedefinerList@NUISystem@@6BCListRoot_00557360@1@@	0124a994	142	1	00557360	wrong length		
+??_7CRedefinerList@NUISystem@@6BCObserver@1@@	0124a970	8	2	00557340	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 00555cf0	CComponent:2
+??_7CRedefinerList@NUISystem@@6BCUIInterface@1@@	0124a994	142	2	00557340	wrong function	slot 1: ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z: wrong function 0052c7e0, retail 00557080	CChangingStateComponent:8
+??_7CRedefinerList@NUISystem@@6BCUIPrimaryBase@1@@	0124a994	142	1	00556350	wrong length	slot 0: ?p00@CRedefinerList@NUISystem@@UAEXXZ: name shifted, retail 00557360	CRedefinerList:1
+??_7CRedefinerList@NUISystem@@6BCUISecondaryBaseA@1@@	0124a970	8	1	00556350	wrong length	slot 0: ?a00@CRedefinerList@NUISystem@@UAEXXZ: name shifted, retail 00557340	CRedefinerList:1
+??_7CScrollBar@NUISystem@@6BCComponentInterface@1@@	0124b7e4	160	1	00559830	wrong length	slot 0: ?v000@CScrollBar@NUISystem@@UAEXXZ: name shifted, retail 0055a3a0	CScrollBar:1
+??_7CScrollBar@NUISystem@@6BCObserver_Retail@1@@	0124b7bc	8	1	00559830	wrong length	slot 0: ?ProcessEvent@CScrollBar@NUISystem@@UAEXXZ: name shifted, retail 0055a380	CScrollBar:1
+??_7CScrollBar@NUISystem@@6BCUIInterface@1@@	0124b7e4	160	4	0055a380	wrong function	slot 74: ?AddActionOnDropped@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z: wrong function 0052f080, retail 0055aa80	CComponent:12 CClickable:3 CDraggable:3
+??_7CScrollBarOutside@NUISystem@@6BCComponentInterface@1@@	0124b54c	153	1	00559360	wrong length	slot 0: ?v000@CScrollBarOutside@NUISystem@@UAEXXZ: name shifted, retail 005595c0	CScrollBarOutside:1
+??_7CScrollBarOutside@NUISystem@@6BCObserver_Retail@1@@	0124b528	8	1	00559360	wrong length	slot 0: ?ProcessEvent@CScrollBarOutside@NUISystem@@UAEXXZ: name shifted, retail 005595a0	CScrollBarOutside:1
+??_7CScrollBarOutside@NUISystem@@6BCUIInterface@1@@	0124b54c	153	3	005595a0	wrong length	slot 43: ?Initialise@CClickable@NUISystem@@UAEXXZ: wrong function 0055ac90, retail 005590a0	CClickable:6
+??_7CScrollableList@NUISystem@@6BCComponentBase2_Retail@1@@	0124a708	8	1	00555180	wrong length		
+??_7CScrollableList@NUISystem@@6BCComponentRoot_Retail@1@@	0124a72c	142	1	00555180	wrong length		
+??_7CScrollableList@NUISystem@@6BCObserver@1@@	0124a708	8	4	00555390	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 00555cf0	CComponent:3
+??_7CScrollableList@NUISystem@@6BCUIInterface@1@@	0124a72c	142	4	00555390	wrong function	slot 1: ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z: wrong function 0052c7e0, retail 00555220	CChangingStateComponent:12
+??_7CScrollingComponent@NUISystem@@6BCObserver@1@@	012482a8	8	4	00547240	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:2
+??_7CScrollingComponent@NUISystem@@6BCUIInterface@1@@	012482cc	142	4	00547240	wrong function	slot 1: ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z: wrong function 0052c7e0, retail 00546fc0	CChangingStateComponent:6 CComponent:2
+??_7CScrollingViewport@NUISystem@@6BIViewportPrimary_0053f120@@@	012468d4	145	1	0053f120	wrong length	slot 0: ?v00@CScrollingViewport@NUISystem@@UAEXXZ: name shifted, retail 0053fc30	CScrollingViewport:1
+??_7CScrollingViewport@NUISystem@@6BIViewportSecondaryA_0053f120@@@	012468ac	8	1	0053f120	wrong length	slot 0: ?a00@CScrollingViewport@NUISystem@@UAEXXZ: name shifted, retail 0053fc10	CScrollingViewport:1
+??_7CShaderBankStateBlock@@6B@					some copies right		CShaderBankStateBlock:1
+??_7CSharedData@C3DAnimationBlendState@@6B@					some copies right		CSharedData:1
+??_7CSpecialAbilitiesLightningSpellDef@@6B@	0123460c	25	1	00457b8b	wrong length	slot 0: ?v00@CSpecialAbilitiesLightningSpellDef@@UAEXXZ: name shifted, retail 00457c84	CSpecialAbilitiesLightningSpellDef:1
+??_7CSpecialAbilitiesSummonSpellDef@@6B@	01234674	25	1	00457da9	wrong length	slot 18: __purecall: wrong function 00bfea08, retail 0046a6dd	__purecall:3
+??_7CSpecialAbilitiesTurncoatSpellDef@@6B@	0123453c	25	1	00457a83	wrong length	slot 0: ??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z: name shifted, retail 00457ac8	__purecall:3 :1
+??_7CSpellContainer@NUISystem@@6BCComponentInterface@1@@	0124786c	149	1	00545720	wrong length	slot 0: ?v000@CSpellContainer@NUISystem@@UAEXXZ: name shifted, retail 005460a0	CSpellContainer:109
+??_7CSpellContainer@NUISystem@@6BCObserver@1@@	01247848	8	3	00546080	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:2
+??_7CSpellContainer@NUISystem@@6BCObserver_Retail@1@@	01247848	8	1	00545720	wrong length	slot 0: ?ProcessEvent@CSpellContainer@NUISystem@@UAEXXZ: name shifted, retail 00546080	CSpellContainer:1
+??_7CSpellContainer@NUISystem@@6BCUIInterface@1@@	0124786c	149	3	00546080	wrong length	slot 43: ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ: wrong function 0052c730, retail 00545e60	CComponent:2 CChangingStateComponent:2
+??_7CSpellContainerList@NUISystem@@6BCComponentRoot@1@@	012475c4	153	1	00544c10	wrong length		
+??_7CSpellContainerList@NUISystem@@6BCObserver@1@@					some copies right		CSpellContainerList:1
+??_7CSprite@NUISystem@@6BCComponentInterface@1@@	0122f5d4	149	1	0041b800	wrong length		
+??_7CSprite@NUISystem@@6BCDrawableInterface@1@@	0122f5ac	8	1	0041b800	wrong length		
+??_7CSprite@NUISystem@@6BCObserver@1@@	0122f5ac	8	10	0041c680	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:8
+??_7CSprite@NUISystem@@6BCUIInterface@1@@	0122f5d4	149	10	0041c680	unclear	slot 43: ?Initialise@CSprite@NUISystem@@UAEXXZ: name contradiction, retail 0041a8d0	CSprite:8
+??_7CSubComponentBase@NCameraModes@@6B@					some copies right		CSubComponentBase:4 NCameraModes:1
+??_7CSwappingStateComponent@NUISystem@@6BCComponentInterface@1@@	012485ac	143	1	00547600	wrong length	slot 0: ?v000@CSwappingStateComponent@NUISystem@@UAEXXZ: name shifted, retail 00547ab0	CSwappingStateComponent:1
+??_7CSwappingStateComponent@NUISystem@@6BCComponentRoot@1@@	012485ac	143	1	00547ab0	wrong length		
+??_7CSwappingStateComponent@NUISystem@@6BCObserver@1@@	01248584	8	3	00547980	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:2
+??_7CSwappingStateComponent@NUISystem@@6BCObserver_Retail@1@@	01248584	8	1	00547600	wrong length	slot 0: ?ProcessEvent@CSwappingStateComponent@NUISystem@@UAEXXZ: name shifted, retail 00547980	CSwappingStateComponent:1
+??_7CSwappingStateComponent@NUISystem@@6BCUIInterface@1@@	012485ac	143	3	00547980	wrong length	slot 1: ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z: wrong function 0052c7e0, retail 00547380	CChangingStateComponent:4
+??_7CSwappingStateComponent@NUISystem@@6BIComponentA@1@@	01248584	8	1	00547ab0	wrong length	slot 0: ?va00@CSwappingStateComponent@NUISystem@@UAEXXZ: name shifted, retail 00547980	CSwappingStateComponent:1
+??_7CTCAICreatureWillPowerIndicator@@6B@	0126ff2c	28	1	007e0e30	wrong function	slot 8: ?HasFrameUpdate@CTCBase@@UBE_NXZ: wrong function 00686890, retail 007e1170	CTCBase:2 __purecall:2
+??_7CTCAIScratchpad@@6B@	0126d07c	28	2	007adaa0	wrong function	slot 23: ?IsComponentSerialisable@CTCBase@@UBE_NXZ: wrong function 00686970, retail 007acdd0	CTCBase:4 __purecall:2
+??_7CTCAISummon@@6B@	01241c8c	28	2	004df2d4	wrong function	slot 0: ??_GCTCAISummon@@UAEPAXI@Z: name shifted, retail 004e183a	CTCBase:3 __purecall:2 :1
+??_7CTCAbsorbHits@@6B@	0123e764	28	1	004d6760	wrong length		
+??_7CTCActionUseAcceptBoast@@6B@	0123f674	32	2	004dc211	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCActionUseAcceptBoast:2 CTCBase:2
+??_7CTCActionUseBase@@6B@	0123f09c	32	3	004da939	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCBase:3 __purecall:1 CTCActionUseBase:1
+??_7CTCActionUseBed@@6B@	0123f784	32	2	004dabbc	wrong length	slot 0: ?v00@CTCActionUseBed@@UAEXXZ: name shifted, retail 004dac1a	CTCActionUseBed:1 :1
+??_7CTCActionUseBlowHorn@@6B@	0123f564	32	2	004dc19f	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCActionUseBlowHorn:2 CTCBase:2
+??_7CTCActionUseBuyHouse@@6B@	01266a7c	32	3	0072e6c0	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 0072e7f0	CTCBase:3 __purecall:2 CTCActionUseBuyHouse:1
+??_7CTCActionUseBuyOrSteal@@6B@	0126679c	32	3	0072a680	wrong length	slot 0: ?v00@CTCActionUseBuyOrSteal@@UAEXXZ: name shifted, retail 0072a730	CTCActionUseBuyOrSteal:2 :2 CTCBase:1
+??_7CTCActionUseChest@@6B@	012400f4	32	2	004dc69e	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCActionUseChest:2 CTCBase:2
+??_7CTCActionUseKickChicken@@6B@	0123f80c	32	2	004dc2a0	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCActionUseKickChicken:2 CTCBase:2
+??_7CTCActionUseMapTable@@6B@	0123f454	32	2	004dc12d	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCActionUseMapTable:2 CTCBase:2
+??_7CTCActionUsePickUp@@6B@	0123f2bc	32	2	004dc082	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCActionUsePickUp:2 CTCBase:2
+??_7CTCActionUsePickUpGenericBox@@6B@	0123f344	32	2	004dc0bb	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCActionUsePickUpGenericBox:2 CTCBase:2
+??_7CTCActionUsePutInInventory@@6B@	0123f3cc	32	2	004dc0f4	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCActionUsePutInInventory:2 CTCBase:2
+??_7CTCActionUseReadable@@6B@	0123f234	32	2	004dc03d	wrong length		CTCActionUseReadable:1
+??_7CTCActionUseSearch@@6B@	0123f4dc	32	2	004dc166	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCActionUseSearch:2 CTCBase:2
+??_7CTCActionUseSign@@6B@	0123f1ac	32	2	004dbfe8	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCActionUseSign:2 CTCBase:2
+??_7CTCActionUseStartExtrapolationMorph@@6B@	0123f6fc	32	2	004dc24a	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCActionUseStartExtrapolationMorph:2 CTCBase:2
+??_7CTCActionUseSwitch@@6B@	0123ff7c	32	2	004dc5ab	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCActionUseSwitch:2 CTCBase:2
+??_7CTCActionUseTorch@@6B@	0123f124	32	2	004dbfaf	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eaf20	CTCActionUseTorch:2 CTCBase:2
+??_7CTCActionUseWallMount@@6B@	012405ac	32	2	004dcc0b	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCActionUseWallMount:2 CTCBase:2
+??_7CTCActionUseWindow@@6B@	0123f5ec	32	2	004dc1d8	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCActionUseWindow:2 CTCBase:2
+??_7CTCActivationTrigger@@6B@	0123bbac	31	1	004d43b9	wrong length		
+??_7CTCActivationTrigger_00c37da0@@6B@	012b5370	12	1	00c37da0	wrong length	slot 0: ?v00@CTCActivationTrigger_00c37da0@@UAEXXZ: name shifted, retail 00c38320	CTCActivationTrigger_00c37da0:1
+??_7CTCAmbientBird@@6B@	0123dc0c	28	1	004d5efb	wrong length	slot 0: ?v00@CTCAmbientBird@@UAEXXZ: name shifted, retail 004d9305	CTCAmbientBird:1
+??_7CTCAnimatingObject@@6B@	012417e4	28	1	004de839	wrong function	slot 0: ??_GCTCAnimatingObject@@UAEPAXI@Z: name shifted, retail 004e0c3b	CTCBase:4 __purecall:2 :1
+??_7CTCAnimationComplex@@6B@	012650a4	32	3	0070bb80	wrong length	slot 0: ?v00@CTCBase@@UAEXXZ: name contradiction, retail 0070bb80	CTCAnimationComplex:1 CTCBase:1 :1
+??_7CTCAppearanceMorphBase@@6B@	01265b34	30	1	00727580	wrong length	slot 1: ?UnknownCTCSlot1@CTCBase@@UAEXXZ: name shifted, retail 00686960	CTCBase:2
+??_7CTCAssassinRush@@6B@	0126cf2c	28	2	007a9e40	wrong function	slot 2: ?OnRemove@CTCBase@@UAEXXZ: wrong function 006867f0, retail 007aa830	CTCBase:5 __purecall:2
+??_7CTCAtmosPlayer@@6B@	01270484	28	1	007e35a0	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 007e36a0	CTCBase:4 __purecall:2
+??_7CTCAvoidRegionExit@@6B@	0123efac	28	1	004d975c	wrong function	slot 2: ?OnRemove@CTCBase@@UAEXXZ: wrong function 006867f0, retail 007e93c0	CTCBase:5 __purecall:2
+??_7CTCBandit@@6B@	0126a534	28	1	0076d930	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 0076d950	__purecall:2
+??_7CTCBase@@6B@	0125be0c	28	4	0070bb80	wrong length	slot 0: ?v00@CTCBase@@UAEXXZ: name contradiction, retail 00687050	CTCBase:1 :1
+??_7CTCBaseShell@@6B@	012b27e0	18	2	00c14e40	wrong length	slot 0: ??_GCTCBaseShell@@UAEPAXI@Z: name shifted, retail 00bfea08	:2
+??_7CTCBattleCharge@@6B@	0126cbfc	28	2	007a71b0	wrong function	slot 2: ?OnRemove@CTCBase@@UAEXXZ: wrong function 006867f0, retail 007a7be0	CTCBase:5 __purecall:2
+??_7CTCBed@@6B@	01268964	28	1	00746820	wrong function	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 00746860	CTCBase:3 __purecall:2
+??_7CTCBerserk@@6B@	0126bb94	28	2	0078c210	wrong function	slot 2: ?OnRemove@CTCBase@@UAEXXZ: wrong function 006867f0, retail 0078c8b0	CTCBase:4 __purecall:2
+??_7CTCBetting@@6B@	01270624	29	1	007e57c0	wrong length	slot 8: ?HasFrameUpdate@CTCBase@@UBE_NXZ: wrong function 00686890, retail 007e5910	CTCBase:3 __purecall:2
+??_7CTCBlacksmiths@@6B@	0123b6c4	28	1	004d40bf	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 004d40d7	__purecall:2
+??_7CTCBoastUI@@6B@	0124dcfc	28	2	0056ac80	wrong length		CTCBoastUI:1
+??_7CTCBoastingArea@@6B@	0126b314	28	1	00782770	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 007827a0	CTCBase:5 __purecall:2
+??_7CTCBoastingCrowdControl@@6B@	0126b3ac	28	1	007837c0	wrong length	slot 0: ??_GCTCBoastingCrowdControl@@UAEPAXI@Z: name shifted, retail 00784180	:1
+??_7CTCBoastingPodium@@6B@	0124346c	28	1	004e7513	wrong function	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 00813b70	CTCBase:4 __purecall:2
+??_7CTCBoastingPosition@@6B@	0126b24c	28	2	00781df0	wrong length	slot 0: ?v00@CTCBoastingPosition@@UAEXXZ: name shifted, retail 00782700	CTCBoastingPosition:2 :1
+??_7CTCBob@@6B@	0126b76c	28	1	00787750	wrong length	slot 0: ?v00@CTCBob@@UAEXXZ: name shifted, retail 00787a40	CTCBob:1
+??_7CTCBoss@@6B@	0126d494	28	2	007aefd0	wrong function	slot 8: ?HasFrameUpdate@CTCBase@@UBE_NXZ: wrong function 00686890, retail 007afd00	__purecall:2 CTCBase:1
+??_7CTCBulletTime@@6B@	0126c49c	28	2	0079d360	wrong function	slot 8: ?HasFrameUpdate@CTCBase@@UBE_NXZ: wrong function 00686890, retail 0079dc80	CTCBase:3 __purecall:2
+??_7CTCBurntEffect@@6B@	0126efbc	28	2	007cdfe0	wrong function	slot 2: ?OnRemove@CTCBase@@UAEXXZ: wrong function 006867f0, retail 007cd990	CTCBase:4 __purecall:2
+??_7CTCBuyableHouse@@6B@	0125d6a4	28	1	006bf8a0	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 006c0810	CTCBase:6 __purecall:2
+??_7CTCCameraCollision@@6B@	01270394	28	2	007e3020	wrong length		
+??_7CTCCameraPointBuilding@@6B@	0123ecbc	36	1	004d8193	wrong length	slot 0: ?v00@CTCCameraPointBuilding@@UAEXXZ: name shifted, retail 004d81ca	CTCCameraPointBuilding:1
+??_7CTCCameraPointDead@@6B@	0123b23c	36	1	004d3b9f	wrong length	slot 0: ?v00@CTCCameraPointDead@@UAEXXZ: name shifted, retail 004d82ff	CTCCameraPointDead:1
+??_7CTCCameraPointDefinitionBase@@6B@	01269b04	36	1	0075c180	wrong length	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 0075c670	CTCBase:4 __purecall:1
+??_7CTCCameraPointFixedDolly@@6B@	0123b03c	36	1	004d3ab5	wrong length	slot 0: ?v00@CTCCameraPointFixedDolly@@UAEXXZ: name shifted, retail 004d8242	CTCCameraPointFixedDolly:1
+??_7CTCCameraPointFixedPoint@@6B@	0123af8c	36	1	004d3a73	wrong length	slot 0: ??_GCTCCameraPointFixedPoint@@UAEPAXI@Z: name shifted, retail 004d8203	:1
+??_7CTCCameraPointGeneralCase@@6B@	0123b194	36	1	004d3b41	wrong length	slot 0: ?v00@CTCCameraPointGeneralCase@@UAEXXZ: name shifted, retail 004d82c0	CTCCameraPointGeneralCase:1
+??_7CTCCameraPointShapeActivationBase@@6B@	0123aedc	36	1	004d3a03	wrong length	slot 0: ?v00@CTCCameraPointShapeActivationBase@@UAEXXZ: name shifted, retail 004d3a3e	CTCCameraPointShapeActivationBase:1
+??_7CTCCameraPointTrack@@6B@	0123b0e4	36	1	004d3af4	wrong length	slot 0: ??_GCTCCameraPointTrack@@UAEPAXI@Z: name shifted, retail 004d8281	:1
+??_7CTCCarriedActionUseAbility@@6B@	01240b1c	33	2	004dcf8b	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseAbility:2 CTCBase:2
+??_7CTCCarriedActionUseBase@@6B@	0123f894	33	2	004dc2bc	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseBase:2 CTCBase:2
+??_7CTCCarriedActionUseDrop@@6B@	0123f9a4	33	2	004dc32e	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseDrop:2 CTCBase:2
+??_7CTCCarriedActionUseDropGenericBox@@6B@	0123fa2c	33	2	004dc367	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseDropGenericBox:2 CTCBase:2
+??_7CTCCarriedActionUseExpression@@6B@	0124026c	33	2	004dc805	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseExpression:2 CTCBase:2
+??_7CTCCarriedActionUseFish@@6B@	0123fd5c	33	2	004dc4bd	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseFish:2 CTCBase:2
+??_7CTCCarriedActionUseFishingRod@@6B@	01240634	33	2	004dcc44	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseFishingRod:2 CTCBase:2
+??_7CTCCarriedActionUseFood@@6B@	0123fcd4	33	2	004dc484	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseFood:2 CTCBase:2
+??_7CTCCarriedActionUseGive@@6B@	0123fab4	33	2	004dc3a0	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseGive:2 CTCBase:2
+??_7CTCCarriedActionUseGiveBeer@@6B@	0123fb3c	33	2	004dc3d9	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseGiveBeer:2 CTCBase:2
+??_7CTCCarriedActionUseGoldBag@@6B@	0123fbc4	33	2	004dc412	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseGoldBag:2 CTCBase:2
+??_7CTCCarriedActionUseLamp@@6B@	0123f91c	33	2	004dc2f5	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseLamp:2 CTCBase:2
+??_7CTCCarriedActionUsePotion@@6B@	0123fde4	33	2	004dc4f6	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUsePotion:2 CTCBase:2
+??_7CTCCarriedActionUseRead@@6B@	01240834	33	2	004dcd88	wrong length	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 007e1e00	CTCBase:4 CTCCarriedActionUseRead:2
+??_7CTCCarriedActionUseShow@@6B@	0123fc4c	33	2	004dc44b	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseShow:2 CTCBase:2
+??_7CTCCarriedActionUseSpade@@6B@	012406bc	33	2	004dcc7d	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseSpade:2 CTCBase:2
+??_7CTCCarriedActionUseTrophy@@6B@	0123fef4	33	2	004dc568	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCCarriedActionUseTrophy:2 CTCBase:2
+??_7CTCCarriedActionUseWallMount@@6B@	0123fe6c	33	3	004dc52f	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007eac10	CTCBase:4 CTCCarriedActionUseWallMount:3
+??_7CTCCarryable@@6B@	0123b35c	28	1	004d3d0e	wrong function	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 00705c30	CTCBase:2 __purecall:2
+??_7CTCCarrying@@6B@	012433f4	28	1	004e748a	wrong function	slot 0: ??_GCTCCarrying@@UAEPAXI@Z: name shifted, retail 004e74dc	CTCBase:5 __purecall:2 :1
+??_7CTCChest@@6B@	0126957c	28	2	00750850	wrong length		CTCChest:1
+??_7CTCClock@@6B@	01267044	28	1	00732780	wrong length	slot 1: ?UnknownCTCSlot1@CTCBase@@UAEXXZ: name shifted, retail 00686960	CTCBase:2
+??_7CTCCombat@@6B@	0126724c	28	2	00735540	wrong function	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007363a0	CTCBase:5 __purecall:2
+??_7CTCCombatLeader@@6B@	0123c5ac	28	1	004d4eef	wrong length		
+??_7CTCContainer@@6B@	012693ac	28	1	0074e6b0	wrong length	slot 0: ?v00@CTCContainer@@UAEXXZ: name shifted, retail 0074fde0	CTCContainer:1
+??_7CTCContainerRewardHero@@6B@	01269424	28	1	0074e6b0	wrong length	slot 0: ?v00@CTCContainerRewardHero@@UAEXXZ: name shifted, retail 0074fe30	CTCContainerRewardHero:1
+??_7CTCCrateStack@@6B@					some copies right		__purecall:2 CTCBase:1
+??_7CTCCreatedEntity@@6B@	0123ead4	28	1	004d7de2	wrong length		
+??_7CTCCreatureFlyInCircles@@6B@	0126fb04	28	1	007ddf90	wrong length	slot 0: ??_GCTCCreatureFlyInCircles@@UAEPAXI@Z: name shifted, retail 007de420	CTCBase:2 __purecall:2 :1
+??_7CTCCreatureFlyOnSpline@@6B@	0126f9f4	28	1	007dcf90	wrong function	slot 0: ??_GCTCCreatureFlyOnSpline@@UAEPAXI@Z: name shifted, retail 007dd1c0	CTCBase:3 __purecall:2 :1
+??_7CTCCreatureGenerator@@6B@	01268c24	28	1	0074aa00	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 0074b900	CTCBase:6 __purecall:2
+??_7CTCCreatureGeneratorCreator@@6B@	0126eb3c	28	1	007c9720	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 007c9770	CTCBase:6 __purecall:2
+??_7CTCCreatureGroup@@6B@	0124326c	32	2	004e5c2f	wrong length	slot 21: __purecall: wrong function 00bfea08, retail 004e5c5b	__purecall:2 CTCBase:1 CTCCreatureGroup:1
+??_7CTCCreatureGroupBoastingCrowd@@6B@	0126b5dc	32	2	00784b30	wrong length	slot 0: ?v00@CTCBase@@UAEXXZ: name contradiction, retail 00784ce0	CTCBase:1 CTCCreatureGroup:1 CTCCreatureGroupBoastingCrowd:1
+??_7CTCCreatureGroupTag@@6B@	012432f4	32	1	004e5f18	wrong length	slot 0: ?v00@CTCCreatureGroupTag@@UAEXXZ: name shifted, retail 004e764a	CTCCreatureGroupTag:1
+??_7CTCCreatureHive@@6B@	0123bdcc	28	1	004d45c7	wrong length		
+??_7CTCCreatureItemLevitationBase@@6B@	0124156c	32	1	004de6b6	wrong length	slot 0: ??_GCTCCreatureItemLevitationBase@@UAEPAXI@Z: name shifted, retail 004e0968	CTCBase:2 :1 __purecall:1
+??_7CTCCreatureItemLevitationHero@@6B@	0124167c	32	1	004de742	wrong length	slot 0: ?v00@CTCCreatureItemLevitationHero@@UAEXXZ: name shifted, retail 004e09e4	CTCCreatureItemLevitationHero:1
+??_7CTCCreatureItemLevitationNymph@@6B@	012415f4	32	1	004de700	wrong length		
+??_7CTCCreatureModeManager@@6B@	01268854	28	2	0073aea0	wrong function	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 0073b110	CTCBase:8 __purecall:4
+??_7CTCCreatureNavigation@@6B@	0125ec24	28	2	006cc170	wrong length	slot 0: ??_GCTCCreatureNavigation@@UAEPAXI@Z: name shifted, retail 006cd7f0	CTCBase:5 __purecall:2 :1
+??_7CTCCreatureOpinionOfHero@@6B@	0125bc3c	28	1	00684420	wrong function	slot 0: ??_GCTCCreatureOpinionOfHero@@UAEPAXI@Z: name shifted, retail 006866d0	CTCBase:6 __purecall:2 :1
+??_7CTCCreatureTintEffect@@6B@	0126f13c	28	2	007cf0b0	wrong function	slot 0: ??_GCTCCreatureTintEffect@@UAEPAXI@Z: name shifted, retail 007cf390	CTCBase:5 __purecall:2 :1
+??_7CTCCreditsUI@@6B@	012705ac	28	1	007e4a50	wrong function	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007e49b0	CTCBase:4 __purecall:2
+??_7CTCCupboard@@6B@	0123ab9c	28	1	004d369b	wrong length		
+??_7CTCDCameraPoint@@6B@	0123ec3c	30	1	004d812a	wrong length		
+??_7CTCDExperienceOrb@@6B@	0126abfc	30	3	00779cd0	wrong length	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 00779ef0	CTCBase:5 __purecall:2 CTCDExperienceOrb:1
+??_7CTCDExplosion@@6B@	01242a54	30	1	004e30e7	wrong length	slot 0: ?v00@CTCDExplosion@@UAEXXZ: name shifted, retail 004e3ec5	CTCDExplosion:1
+??_7CTCDExplosiveTrail@@6B@	01242b4c	30	1	004e3401	wrong length	slot 0: ??_GCTCDExplosiveTrail@@UAEPAXI@Z: name shifted, retail 004e4029	:1 CTCDExplosiveTrail:1
+??_7CTCDHeroSuit@@6B@	01242004	30	1	004e079c	wrong length	slot 0: ?v00@CTCDHeroSuit@@UAEXXZ: name shifted, retail 004e2747	CTCDHeroSuit:1
+??_7CTCDInternalMarker@@6B@	0123b9e4	30	1	004d4260	wrong length	slot 0: ?v00@CTCDInternalMarker@@UAEXXZ: name shifted, retail 004d85e3	CTCDInternalMarker:1
+??_7CTCDNavigationSeed@@6B@	0123b944	30	1	004d41f6	wrong length	slot 0: ?v00@CTCDNavigationSeed@@UAEXXZ: name shifted, retail 004d85aa	CTCDNavigationSeed:1
+??_7CTCDNone@@6B@	0123b504	30	1	004d3f10	wrong length	slot 0: ?v00@CTCDNone@@UAEXXZ: name shifted, retail 004d83bd	CTCDNone:1
+??_7CTCDParticleEmitter@@6B@	0125feec	30	1	006dff30	wrong length	slot 0: ?v00@CTCDriverBase@@UAEXXZ: name shifted, retail 006e1e40	CTCDriverBase:1 CTCDParticleEmitter:1
+??_7CTCDPhysicalObstruction@@6B@	01241c0c	30	2	004e160c	wrong length		CTCDPhysicalObstruction:1
+??_7CTCDRegionEntrance@@6B@	0123ba74	30	1	004d42b2	wrong length		
+??_7CTCDRegionExit@@6B@	0126ab54	30	2	007795a0	wrong length		CTCDRegionExit:1
+??_7CTCDRumble@@6B@	012408bc	30	1	004db399	wrong length		
+??_7CTCDayOrNightOnlySupport@@6B@	01264d3c	28	1	00702aa0	wrong length		
+??_7CTCDeadShotInThingTracker@@6B@	0127040c	28	1	007e3450	wrong function	slot 0: ??_GCTCDeadShotInThingTracker@@UAEPAXI@Z: name shifted, retail 007e3570	CTCBase:2 __purecall:2 :1
+??_7CTCDecapitation@@6B@	01240534	28	1	004db207	wrong function	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007ef700	CTCBase:2 __purecall:2
+??_7CTCDegradableBarrier@@6B@	0126a6a4	31	2	007710a0	wrong length		CTCDegradableBarrier:1
+??_7CTCDegradableBase@@6B@	01287f2c	31	1	008ec850	wrong length		
+??_7CTCDestroyThingOnActionFinish@@6B@	0123e16c	28	1	004d6379	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 004d6391	__purecall:2
+??_7CTCDestroyThingOnSpecialAbilityFinish@@6B@	0123e20c	28	1	004d63ba	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 004d63d2	__purecall:2
+??_7CTCDiceGame@@6B@	0124093c	28	1	004db3db	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 004db401	__purecall:2
+??_7CTCDiggingSpot@@6B@	0127017c	28	1	007e2500	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 007e2530	CTCBase:2 __purecall:2
+??_7CTCDiscovery@@6B@	012695f4	28	1	007509a0	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 00750a30	__purecall:2
+??_7CTCDoor@@6B@	01266de4	28	1	00730630	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 00731170	CTCBase:7 __purecall:2
+??_7CTCDrainLife@@6B@	0126e284	28	2	007c31c0	wrong function	slot 2: ?OnRemove@CTCBase@@UAEXXZ: wrong function 006867f0, retail 007c3030	CTCBase:4 __purecall:2 CTCDrainLife:1
+??_7CTCDriverBase@@6B@	0126a79c	30	1	00771200	wrong length	slot 11: ?DrawPreparePrimitivesForRendering@CTCBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z: wrong function 006868c0, retail 00771230	CTCBase:2
+??_7CTCDrunkenness@@6B@	0126deb4	28	1	007bb800	wrong length	slot 0: ?v00@CTCDrunkenness@@UAEXXZ: name shifted, retail 007bba30	CTCDrunkenness:1
+??_7CTCDummyVillager@@6B@	01266cdc	28	1	0072f0f0	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 0072f380	CTCBase:6 __purecall:2
+??_7CTCEffectOnDie@@6B@	0126feb4	28	3	007e0b50	wrong function	slot 8: ?HasFrameUpdate@CTCBase@@UBE_NXZ: wrong function 00686890, retail 007e0da0	CTCBase:4 __purecall:2 :2 CTCEffectOnDie:1
+??_7CTCElectrocuteOnTouch@@6B@	012701fc	28	1	007e25e0	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 007e26e0	__purecall:2
+??_7CTCEmoteIcon@@6B@	01265abc	28	1	0071afe0	wrong length	slot 0: ?v00@CTCEmoteIcon@@UAEXXZ: name shifted, retail 0071b100	CTCEmoteIcon:1
+??_7CTCEntityEvents@@6B@	01242fdc	28	1	004e3cd7	wrong function	slot 0: ??_GCTCEntityEvents@@UAEPAXI@Z: name shifted, retail 004e4913	CTCBase:2 __purecall:2 :1
+??_7CTCExclusiveUse@@6B@	0123ea5c	28	1	004d7d7e	wrong length		
+??_7CTCExplodingObject@@6B@	01269674	28	2	00750cd0	wrong length		CTCExplodingObject:1
+??_7CTCExpression@@6B@	012401f4	28	1	004db050	wrong length		
+??_7CTCFadeOutAndIn@@6B@	0125da0c	28	1	006c3c30	wrong length	slot 0: ?v00@CTCFadeOutAndIn@@UAEXXZ: name shifted, retail 006c4430	CTCFadeOutAndIn:1
+??_7CTCFineDialogue@@6B@	01270274	28	3	007e2760	wrong length		CTCFineDialogue:1
+??_7CTCFireRangedWeaponOnLeavingStateGroup@@6B@	0123e464	29	1	004d656f	wrong length		
+??_7CTCFireballSpell@@6B@	0126e964	28	2	007c8760	wrong length		CTCFireballSpell:1
+??_7CTCFireheartMinigame@@6B@	012709cc	28	1	007e7640	wrong function	slot 0: ??_GCTCFireheartMinigame@@UAEPAXI@Z: name shifted, retail 007e7eb0	CTCBase:3 __purecall:2 :1
+??_7CTCFish@@6B@	0126fd2c	28	1	007dfb20	wrong length	slot 0: ?v00@CTCFish@@UAEXXZ: name shifted, retail 007dfc80	CTCFish:1
+??_7CTCFishing@@6B@	0126d5cc	28	1	007b0800	wrong function	slot 0: ??_GCTCFishing@@UAEPAXI@Z: name shifted, retail 007b2700	CTCBase:2 __purecall:2 :1
+??_7CTCFishingRod@@6B@	01270104	28	2	007e2450	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 007e2480	__purecall:2
+??_7CTCFishingSpot@@6B@					some copies right		CTCBase:6 __purecall:2 :1
+??_7CTCFlammable@@6B@	0126b1a4	28	1	00780820	wrong function	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 00780d20	CTCBase:4 __purecall:2
+??_7CTCFlourishTarget@@6B@	0123ef34	28	1	004d966f	wrong function	slot 2: ?OnRemove@CTCBase@@UAEXXZ: wrong function 006867f0, retail 007e8a20	CTCBase:2 __purecall:2
+??_7CTCFollowed@@6B@	0125f644	28	1	006d4e10	wrong function	slot 0: ??_GCTCFollowed@@UAEPAXI@Z: name shifted, retail 006d58f0	CTCBase:2 __purecall:2 :1
+??_7CTCForcePushPower@@6B@	0126c9bc	28	3	007a5460	wrong function	slot 2: ?OnRemove@CTCBase@@UAEXXZ: wrong function 006867f0, retail 007a5450	CTCBase:4 __purecall:2 CTCForcePushPower:1
+??_7CTCForcePushed@@6B@	0126c09c	28	2	00798620	wrong length		CTCForcePushed:1
+??_7CTCGamePlayer@@6B@	0123eebc	28	1	004d8fdd	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 004d900b	__purecall:2
+??_7CTCGatherPointBase@@6B@	012421e4	31	1	004e0aab	wrong length	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 007ffe40	CTCBase:5 __purecall:1
+??_7CTCGatherPointBuilding@@6B@	01242264	31	1	004e0afb	wrong length	slot 0: ?v00@CTCGatherPointBuilding@@UAEXXZ: name shifted, retail 004e290e	CTCGatherPointBuilding:1
+??_7CTCGatherPointRadialArea@@6B@	012422e4	31	1	004e0b23	wrong length	slot 0: ?v00@CTCGatherPointRadialArea@@UAEXXZ: name shifted, retail 004e2947	CTCGatherPointRadialArea:1
+??_7CTCGeneratedCreature@@6B@	0123ebc4	28	1	004d7ff6	wrong length		
+??_7CTCGeneratesExperienceOnKilling@@6B@	0123d224	28	1	004d5769	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 004d5781	__purecall:2
+??_7CTCGhostSword@@6B@	0126e494	28	2	007c5660	wrong length		CTCGhostSword:1
+??_7CTCGift@@6B@	0123b83c	28	1	004d416d	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 004d4185	__purecall:2
+??_7CTCGold@@6B@	0126ed04	28	1	007cbda0	wrong length		
+??_7CTCGossip@@6B@	0123ee44	28	1	004d8c27	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 004d8c55	__purecall:2
+??_7CTCGraphicAppearance@NGraphicAppearance@@6B@	0123986c	28	1	004c00e0	wrong length		
+??_7CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@	0126acc0	5	3	0077b290	wrong function	slot 2: ?GetMeshesUsed@CAGraphicAppearanceComponent@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z: wrong function 006407b0, retail 0077b2e0	CAGraphicAppearanceComponent:2 NGraphicAppearance:1 CTCGraphicAppearanceAnimatedMesh:1
+??_7CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@6BCTCBase@@@	0126acdc	28	3	0077b290	wrong function	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 0077b2d0	CTCBase:3
+??_7CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@					some copies right		CTCGraphicAppearanceMultipleStaticMeshes:1
+??_7CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@6BCTCBase@@@					some copies right		CTCGraphicAppearanceMultipleStaticMeshes:1
+??_7CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@					some copies right		CTCGraphicAppearanceReplaceableMesh:1
+??_7CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@6BCTCBase@@@					some copies right		CTCGraphicAppearanceReplaceableMesh:1
+??_7CTCGraphicAppearanceSprite@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@	0126ae78	5	3	0077c440	wrong function	slot 2: ?GetMeshesUsed@CAGraphicAppearanceComponent@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z: wrong function 006407b0, retail 0077c3d0	CTCGraphicAppearanceSprite:2 CAGraphicAppearanceComponent:2
+??_7CTCGraphicAppearanceSprite@NGraphicAppearance@@6BCTCBase@@@	0126ae94	28	3	0077c440	wrong function	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 0077c480	CTCBase:3 CTCGraphicAppearanceSprite:1
+??_7CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@	0126ad50	5	3	0077b9f0	wrong function	slot 2: ?GetMeshesUsed@CAGraphicAppearanceComponent@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z: wrong function 006407b0, retail 0077bc80	CAGraphicAppearanceComponent:2 NGraphicAppearance:1 CTCGraphicAppearanceStaticMesh:1
+??_7CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@6BCTCBase@@@	0126ad6c	28	3	0077b9f0	wrong function	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 0077ba30	CTCBase:1
+??_7CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@	0126adec	5	3	0077be80	wrong function	slot 2: ?GetMeshesUsed@CAGraphicAppearanceComponent@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z: wrong function 006407b0, retail 0077c160	CAGraphicAppearanceComponent:2 NGraphicAppearance:1 CTCGraphicAppearanceStaticMeshFadeOutOnProximity:1
+??_7CTCGuard@@6B@	0126d80c	28	1	007b2db0	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 007b3760	CTCBase:6 __purecall:2
+??_7CTCHasName@@6B@	01240aa4	28	1	004db543	wrong length		
+??_7CTCHaste@@6B@	012423cc	28	1	004e0c61	wrong function	slot 0: ??_GCTCHaste@@UAEPAXI@Z: name shifted, retail 004e2b68	CTCBase:2 __purecall:2 :1
+??_7CTCHealLife@@6B@	0126e36c	28	2	007c3f10	wrong length		CTCHealLife:1
+??_7CTCHero@@6B@	0125eb54	28	1	006c9fe0	wrong function	slot 0: ??_GCTCHero@@UAEPAXI@Z: name shifted, retail 006ca740	CTCBase:7 __purecall:2 :1
+??_7CTCHeroAttachableAppearanceModifiers@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@	01264ef4	5	2	00706d10	wrong length	slot 0: ?v00@CAGraphicAppearanceComponent@NGraphicAppearance@@UAEXXZ: name contradiction, retail 00707440	CAGraphicAppearanceComponent:1 CTCHeroAttachableAppearanceModifiers:1
+??_7CTCHeroAttachableAppearanceModifiers@@6BCTCBase@@@	01264f0c	28	2	00706d10	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 00706f40	CTCBase:7 __purecall:2
+??_7CTCHeroCentre@@6B@	0126af94	28	1	0077d470	wrong function	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 0077d3d0	CTCBase:4 __purecall:2
+??_7CTCHeroCentreDoorMarker@@6B@	0126b044	28	2	0077f570	wrong function	slot 0: ??_GCTCHeroCentreDoorMarker@@UAEPAXI@Z: name shifted, retail 0077fed0	CTCBase:5 __purecall:2 :1
+??_7CTCHeroGuide@@6B@	0126b0f4	28	1	00780070	wrong function	slot 0: ??_GCTCHeroGuide@@UAEPAXI@Z: name shifted, retail 00780310	__purecall:2 :1
+??_7CTCHeroMorph@@6B@	01265cf4	30	2	0071e180	wrong length	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 0071d020	CTCBase:6 __purecall:2
+??_7CTCHeroOnlineScoreboard@@6B@	0124db34	28	2	00562ec0	wrong length		
+??_7CTCHeroPodium@@6B@	0126a89c	28	2	00771db0	wrong function	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 00771bd0	CTCBase:3 __purecall:2
+??_7CTCHeroRangedAttacks@@6B@	0126baf4	28	1	00789bb0	wrong function	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 00789c20	CTCBase:3 __purecall:2
+??_7CTCHeroReceiveItems@@6B@	0126ebfc	28	2	007ca8e0	wrong length		CTCHeroReceiveItems:1
+??_7CTCHeroSpecialMovement@@6B@					some copies right		CTCBase:3 __purecall:2
+??_7CTCHeroStats@@6B@	0124f70c	28	1	0057cdb5	wrong function	slot 0: ??_GCTCHeroStats@@UAEPAXI@Z: name shifted, retail 005814c9	CTCBase:6 __purecall:2 :1
+??_7CTCHighlightItem@@6B@					some copies right		CTCBase:5 __purecall:2
+??_7CTCHitLocations@@6B@	012434e4	28	1	004e75d9	wrong function	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 00816ac0	__purecall:2 CTCBase:1
+??_7CTCHitOnCollision@@6B@	0126e7a4	28	3	007c8540	wrong length		CTCHitOnCollision:1
+??_7CTCInGameMenu@@6B@	01236804	28	2	0047e07f	wrong length		CTCInGameMenu:1
+??_7CTCInfoDisplay@@6B@	01270044	28	1	007e1ac0	wrong function	slot 0: ??_GCTCInfoDisplay@@UAEPAXI@Z: name shifted, retail 007e1c30	CTCBase:4 __purecall:2 :1
+??_7CTCInterestingToVillagers@@6B@	012402f4	28	1	004db0ca	wrong length		
+??_7CTCInventoryClothing@@6BCTCInventoryBase@@@	0124356c	87	1	004e7cc3	wrong length		
+??_7CTCInventoryExperience@@6BCBase@NHeroInformationScreens@@@					some copies right		:1
+??_7CTCInventoryExperience@@6BCTCInventoryBase@@@	0124f11c	91	1	0057832d	wrong length		
+??_7CTCInventoryExperience@@6BCTCInventoryBase@NInventory@@@	0124f11c	91	1	0057846f	wrong length		
+??_7CTCInventoryItem@@6B@	01240004	28	1	004daea9	wrong length	slot 0: ?v00@CTCInventoryItem@@UAEXXZ: name shifted, retail 004dc5e4	CTCInventoryItem:1
+??_7CTCInventoryMap@@6BCBase@NHeroInformationScreens@@@					some copies right		:1
+??_7CTCInventoryMap@@6BCTCInventoryBase@@@	01257a9c	86	1	00606d20	wrong length	slot 0: ?v00@CTCInventoryMap@@UAEXXZ: name shifted, retail 00619f50	CTCInventoryMap:1
+??_7CTCInventoryMap@@6BCTCInventoryBase@NInventory@@@	01257a9c	86	1	00606f80	wrong length		
+??_7CTCInventoryTrade@@6BCBase@NHeroInformationScreens@@@					some copies right		CTCInventoryTrade:1
+??_7CTCInventoryTrade@@6BCTCInventoryBase@NInventory@@@					some copies right		CTCInventoryTrade:1
+??_7CTCInventoryWeapons@@6BCBase@NHeroInformationScreens@@@					some copies right		CTCInventoryWeapons:1 :1
+??_7CTCJackPillar@@6B@	01266e84	28	1	007315f0	wrong function	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 007319a0	__purecall:2 CTCBase:1
+??_7CTCJackShield@@6B@	01266efc	28	1	00731610	wrong function	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 00731970	__purecall:2 CTCBase:1
+??_7CTCKraken@@6B@	01241b94	28	1	004defa7	wrong length	slot 0: ??_GCTCKraken@@UAEPAXI@Z: name shifted, retail 004e141b	CTCBase:4 __purecall:2 :1
+??_7CTCLifeTimer@@6B@	012706a4	28	1	007e5970	wrong length	slot 1: ?v01@CTCLifeTimer@@UAEXXZ: name shifted, retail 00686960	CTCLifeTimer:1
+??_7CTCLight@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@	0125a208	5	2	00640f00	wrong length	slot 0: ?OnAppearanceDraw@CTCLight@@UAEXXZ: name shifted, retail 00641c30	CTCLight:2
+??_7CTCLight@@6BCTCBase@@@	0125a194	28	2	00640f00	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 00641020	CTCBase:5 __purecall:2
+??_7CTCLightningNode@@6B@	0124337c	28	2	004e6d17	wrong length	slot 2: ?OnRemove@CTCBase@@UAEXXZ: wrong function 006867f0, retail 007f20f0	CTCBase:5 __purecall:2 CTCLightningNode:1
+??_7CTCLightningOrb@@6B@	01240a2c	28	2	004db4d7	wrong length	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 007f23d0	CTCBase:4 __purecall:2 CTCLightningOrb:1
+??_7CTCLook@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@	012697b8	5	2	00753290	wrong length		CTCLook:1
+??_7CTCLook@@6BCTCBase@@@	01269744	28	2	00753170	wrong length		
+??_7CTCMapwho@@6B@					some copies right		__purecall:2 CTCBase:1
+??_7CTCMeleeTrap@@6B@	0126b884	32	1	00787dbc	wrong length		
+??_7CTCMeshAutomaticEntityCreator@@6B@	0123a54c	28	1	004d3161	wrong function	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 0072e550	CTCBase:2 __purecall:2
+??_7CTCMoneyReceiver@@6B@	0123c1c4	28	1	004d49dd	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 004d49fd	__purecall:2
+??_7CTCMultiArrow@@6B@	0126ed7c	28	2	007cc7d0	wrong function	slot 0: ??_GCTCMultiArrow@@UAEPAXI@Z: name shifted, retail 007cc990	CTCBase:4 __purecall:2 :1
+??_7CTCMultiStrike@@6B@	0126ee0c	28	3	007cd390	wrong function	slot 2: ?OnRemove@CTCBase@@UAEXXZ: wrong function 006867f0, retail 007cce10	CTCBase:4 __purecall:2
+??_7CTCNamedUserActionPoints@@6B@	01241f24	29	1	004e0398	wrong length	slot 0: ??_GCTCNamedUserActionPoints@@UAEPAXI@Z: name shifted, retail 004e241c	:1
+??_7CTCNoise@@6B@					some copies right		CTCBase:3
+??_7CTCNymph@@6B@	01242ad4	28	2	004e3325	wrong function	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 0080fd90	CTCBase:3 __purecall:2 CTCNymph:1
+??_7CTCObjectAugmentations@@6B@	0126a3a4	28	2	007673c0	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 00767200	CTCBase:6 __purecall:2
+??_7CTCObstacle@@6B@	0123e28c	28	2	004d95eb	wrong length	slot 0: ?v00@CTCBase@@UAEXXZ: name contradiction, retail 004d95cf	CTCBase:1 :1
+??_7CTCOnHeroPush@@6B@	0123cbc4	28	1	004d5341	wrong function	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 004d5372	CTCBase:3 __purecall:2
+??_7CTCOpinionSource@@6B@	0126a81c	28	3	00771a70	wrong length		CTCOpinionSource:1
+??_7CTCOracleMinigame@@6B@	012707b4	28	1	007e5f00	wrong length		
+??_7CTCOverheadDisplay@@6B@	0126da94	28	1	007b7bc0	wrong length	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007b7b60	CTCBase:4 __purecall:2
+??_7CTCOwnedEntity@@6B@	0123eb4c	28	1	004d7e46	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 007e8460	CTCBase:5 __purecall:2
+??_7CTCParticleAttacher@@6B@	0124176c	28	2	004de7fd	wrong function	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 007f8b50	CTCBase:2 __purecall:2
+??_7CTCParticleAttachmentTracker@@6B@	01241ab4	28	1	004ded6f	wrong function	slot 0: ??_GCTCParticleAttachmentTracker@@UAEPAXI@Z: name shifted, retail 004e1261	__purecall:2 :1 CTCBase:1
+??_7CTCPerceiveThing@@6B@	012688cc	28	1	007445e0	wrong function	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 00744ed0	CTCBase:8 __purecall:2
+??_7CTCPhysicsBase@@6B@	0125d2c4	97	1	006b0730	wrong length	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 006b08f0	CTCBase:9 __purecall:1
+??_7CTCPhysicsControlled@@6B@	0126616c	99	1	00724f50	wrong length	slot 0: ?v000@CTCPhysicsControlled@@UAEXXZ: name shifted, retail 00725ef0	CTCPhysicsControlled:1
+??_7CTCPhysicsLight@@6B@	01265dfc	97	1	00723400	wrong length	slot 0: ?v000@CTCPhysicsLight@@UAEXXZ: name shifted, retail 00723450	CTCPhysicsLight:1
+??_7CTCPhysicsNavigator@@6B@	01266314	99	1	007266c0	wrong length	slot 0: ?v000@CTCPhysicsNavigator@@UAEXXZ: name shifted, retail 00727200	CTCPhysicsNavigator:1
+??_7CTCPhysicsRigidBody@@6B@	0126996c	98	2	0075a480	wrong length		
+??_7CTCPhysicsStandard@@6B@	01265f84	99	3	00723f90	wrong length		CTCPhysicsStandard:1
+??_7CTCPlot@@6B@	012409b4	28	1	004db433	wrong length	slot 0: ?v00@CTCPlot@@UAEXXZ: name shifted, retail 004db461	CTCPlot:1
+??_7CTCPreCalculatedNavigationRoute@@6B@	01242444	28	1	004e0cdf	wrong function	slot 0: ??_GCTCPreCalculatedNavigationRoute@@UAEPAXI@Z: name shifted, retail 004e2bab	CTCBase:3 __purecall:2 :1
+??_7CTCProjectileTrap@@6B@	0126b90c	32	1	00787ddc	wrong length	slot 0: ?v00@CTCProjectileTrap@@UAEXXZ: name shifted, retail 007894ef	CTCProjectileTrap:1
+??_7CTCQuickAccessMenu@@6B@	01258b74	28	2	00625a20	wrong length		CTCQuickAccessMenu:1
+??_7CTCRandomAppearanceMorph@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@	01266520	5	2	00727b40	wrong length	slot 2: ?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z: name shifted, retail 00727c20	CTCRandomAppearanceMorph:2
+??_7CTCRandomAppearanceMorph@@6BCTCAppearanceMorphBase@@@	0126653c	30	1	00727b40	wrong length		
+??_7CTCRandomAppearanceMorph@@6BCTCBase@@@	0126653c	30	1	00728000	wrong length	slot 0: ?v00@CTCRandomAppearanceMorph@@UAEXXZ: name shifted, retail 00728590	CTCRandomAppearanceMorph:1
+??_7CTCRegionDisplay@@6B@	0125a0ec	28	3	00639900	wrong function	slot 8: ?HasFrameUpdate@CTCBase@@UBE_NXZ: wrong function 00686890, retail 0063a220	CTCBase:2 __purecall:2 CTCRegionDisplay:1
+??_7CTCRegionFollower@@6B@	0125d234	28	1	006aed80	wrong function	slot 0: ??_GCTCRegionFollower@@UAEPAXI@Z: name shifted, retail 006af080	__purecall:2 :1
+??_7CTCResurrectionItem@@6B@	01240744	28	1	004db2b5	wrong length		
+??_7CTCRockTrollShield@@6B@	0126d41c	28	1	007aee10	wrong function	slot 8: ?HasFrameUpdate@CTCBase@@UBE_NXZ: wrong function 00686890, retail 007af860	CTCBase:2 __purecall:2
+??_7CTCRotate@@6B@	0123a024	28	1	004d2b2a	wrong function	slot 0: ??_GCTCRotate@@UAEPAXI@Z: name shifted, retail 004d7aad	CTCBase:2 __purecall:2 :1
+??_7CTCSearchableContainer@@6B@	012431f4	28	1	004e48a7	wrong length		
+??_7CTCShapeManager@@6B@	0126a2a4	29	2	00762090	wrong length		
+??_7CTCShop@@6B@	0126a94c	28	1	007744a0	wrong function	slot 0: ??_GCTCShop@@UAEPAXI@Z: name shifted, retail 007783d0	CTCBase:6 __purecall:2 :1
+??_7CTCShopKeeper@@6B@	0126c154	28	1	00798e70	wrong function	slot 0: ??_GCTCShopKeeper@@UAEPAXI@Z: name shifted, retail 0079a4b0	CTCBase:4 __purecall:2 :1
+??_7CTCShotDefinitionBase@NThingShot@@6B@	0126e1a4	44	2	007bf2b0	wrong length		CTCShotDefinitionBase:1
+??_7CTCShotDefinitionDragonFireball@@6B@	0123d0cc	44	1	004d5575	wrong length	slot 0: ?v00@CTCShotDefinitionDragonFireball@@UAEXXZ: name shifted, retail 004d8e70	CTCShotDefinitionDragonFireball:1
+??_7CTCShotDefinitionDrainLife@NThingShot@@6B@	012403f4	44	2	004db15e	wrong length	slot 0: ?v00@CTCShotDefinitionDrainLife@NThingShot@@UAEXXZ: name shifted, retail 004db1a6	CTCShotDefinitionDrainLife:1 NThingShot:1
+??_7CTCShotDefinitionFireballSpell@@6B@	01241064	44	1	004dcae9	wrong length	slot 0: ?v00@CTCShotDefinitionFireballSpell@@UAEXXZ: name shifted, retail 004dcb20	CTCShotDefinitionFireballSpell:1
+??_7CTCShotDefinitionFireballSpell@NThingShot@@6B@	01241064	44	1	007bd7ca	wrong length	slot 0: ??_GCTCShotDefinitionFireballSpell@NThingShot@@UAEPAXI@Z: name shifted, retail 004dcb20	NThingShot:1
+??_7CTCShotDefinitionForcePushBall@NThingShot@@6B@	01240fac	44	1	004dcab9	wrong length	slot 0: ?v00@CTCShotDefinitionForcePushBall@NThingShot@@UAEXXZ: name shifted, retail 004deb67	CTCShotDefinitionForcePushBall:1
+??_7CTCShotDefinitionMultiArrow@NThingShot@@6B@	0126df34	44	1	007bbc65	wrong length	slot 0: ?v00@CTCShotDefinitionMultiArrow@NThingShot@@UAEXXZ: name shifted, retail 007be696	CTCShotDefinitionMultiArrow:1
+??_7CTCShotDefinitionNymphFun@NThingShot@@6B@	01240e3c	44	1	004dca62	wrong length		
+??_7CTCShotDefinitionProjectile@NThingShot@@6B@	01240ccc	44	1	004dc991	wrong length	slot 0: ?v00@CTCShotDefinitionProjectile@NThingShot@@UAEXXZ: name shifted, retail 004dea77	CTCShotDefinitionProjectile:1
+??_7CTCShotDefinitionProjectilePredictive@@6B@	01240ef4	44	1	004dca91	wrong length	slot 0: ?v00@CTCShotDefinitionProjectilePredictive@@UAEXXZ: name shifted, retail 004deb2b	CTCShotDefinitionProjectilePredictive:1
+??_7CTCShotDefinitionQueenHornetShot@@6B@	0126dfec	44	1	007bcf67	wrong length	slot 0: ?v00@CTCShotDefinitionQueenHornetShot@@UAEXXZ: name shifted, retail 007be9ec	CTCShotDefinitionQueenHornetShot:1
+??_7CTCShotDefinitionSpreadShotProjectile@@6B@	01240d84	44	1	004dca3a	wrong length	slot 0: ?v00@CTCShotDefinitionSpreadShotProjectile@@UAEXXZ: name shifted, retail 004deab3	CTCShotDefinitionSpreadShotProjectile:1
+??_7CTCShotDefinitionTearInGround@@6B@	0123cf9c	44	1	004d5500	wrong length	slot 0: ?v00@CTCShotDefinitionTearInGround@@UAEXXZ: name shifted, retail 004d8e34	CTCShotDefinitionTearInGround:1
+??_7CTCShotDefinitionThrow@@6B@	0123cdc4	44	1	004d545a	wrong length	slot 0: ?v00@CTCShotDefinitionThrow@@UAEXXZ: name shifted, retail 004d8dbc	CTCShotDefinitionThrow:1
+??_7CTCShotDefinitionThrowPredictive@@6B@	0123ce9c	44	1	004d54b2	wrong length	slot 0: ?v00@CTCShotDefinitionThrowPredictive@@UAEXXZ: name shifted, retail 004d8df8	CTCShotDefinitionThrowPredictive:1
+??_7CTCSimpleAppearanceMorph@@6B@	012664a4	30	1	00727580	wrong length	slot 1: ?UnknownCTCSlot1@CTCBase@@UAEXXZ: name shifted, retail 00686960	CTCBase:2
+??_7CTCSinglePersonOccupiable@@6B@	0123ed54	28	1	004d8896	wrong length		
+??_7CTCSingleUserActionPoints@@6B@	01241eac	29	1	004e0350	wrong length	slot 0: ?v00@CTCSingleUserActionPoints@@UAEXXZ: name shifted, retail 004e037c	CTCSingleUserActionPoints:1
+??_7CTCSkeletalMorph@@6B@	0126b6f4	28	2	007865e0	wrong function	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 007868a0	CTCBase:3 __purecall:2 :1
+??_7CTCSleep@@6B@	0123dd94	28	1	004d60e5	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 004d610c	__purecall:2
+??_7CTCSmashableBarrier@@6B@	0124017c	29	1	004db024	wrong length	slot 0: ?v00@CTCSmashableBarrier@@UAEXXZ: name shifted, retail 004dc71b	CTCSmashableBarrier:1
+??_7CTCSmashableBase@@6B@	0127185c	29	1	007eebe0	wrong length		
+??_7CTCSmashableWindow@@6B@	01240ba4	29	1	004dc6ba	wrong length	slot 0: ?v00@CTCSmashableWindow@@UAEXXZ: name shifted, retail 004dc6e2	CTCSmashableWindow:1
+??_7CTCSmokeGenerator@@6B@	01265d74	29	1	00722540	wrong length	slot 0: ??_GCTCSmokeGenerator@@UAEPAXI@Z: name shifted, retail 00723240	CTCBase:6 __purecall:2 :1
+??_7CTCSolidToThing@@6B@	0126a62c	28	1	00770e50	wrong length	slot 0: ??_GCTCSolidToThing@@UAEPAXI@Z: name shifted, retail 00771030	:1
+??_7CTCSoundAtmosphere@@6B@	01271dfc	29	2	007f5620	wrong length	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 007f53a0	CTCBase:5 CTCSoundAtmosphere:2
+??_7CTCSoundPlayer@@6B@	0125b1c4	28	1	0066ac80	wrong function	slot 0: ??_GCTCSoundPlayer@@UAEPAXI@Z: name shifted, retail 0066c2d0	CTCBase:4 __purecall:2 :1
+??_7CTCSpecialAbilities@@6B@	0126683c	28	1	0072c6e0	wrong length		
+??_7CTCSpotLight@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@	01266fa4	5	2	00731db0	wrong length		CTCSpotLight:1
+??_7CTCSpotLight@@6BCTCBase@@@	01266fbc	29	2	00731d40	wrong length	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 007320e0	CTCBase:5 __purecall:2
+??_7CTCStealableItemLocation@@6B@	0123c65c	28	1	004d4f94	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 007b2800	CTCBase:2 __purecall:2
+??_7CTCStealth@@6B@	012689ec	28	1	00747820	wrong length		
+??_7CTCSummonSpell@@6B@	0126c2b4	28	3	0079a620	wrong function	slot 2: ?OnRemove@CTCBase@@UAEXXZ: wrong function 006867f0, retail 0079a600	CTCBase:5 __purecall:2 CTCSummonSpell:1 :1
+??_7CTCSummonableCreature@@6B@	0126c41c	28	3	0079c200	wrong function	slot 8: ?HasFrameUpdate@CTCBase@@UBE_NXZ: wrong function 00686890, retail 0079c4a0	CTCBase:4 __purecall:4
+??_7CTCSwitchableNavigation@@6B@	0123c02c	28	2	007876d0	wrong length	slot 0: ?v00@CTCSwitchableNavigation@@UAEXXZ: name shifted, retail 004d486f	CTCSwitchableNavigation:1 :1
+??_7CTCTalk@@6B@	0125ffec	28	2	006e27e0	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 006e2cb0	CTCBase:3 __purecall:2
+??_7CTCTargeted@@6B@	0123f024	28	1	004da8f7	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 007ea550	CTCBase:3 __purecall:2
+??_7CTCTargetingAI@@6B@	012411fc	40	1	004dda37	wrong length	slot 0: ?v00@CTCTargetingAI@@UAEXXZ: name shifted, retail 004e0064	CTCTargetingAI:1
+??_7CTCTargetingBase@@6B@	01271e74	40	1	007f58e0	wrong length	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 007f59c0	CTCBase:2 __purecall:1
+??_7CTCTargetingPlayer@@6B@	0124280c	40	1	004e2250	wrong length	slot 0: ?v00@CTCTargetingPlayer@@UAEXXZ: name shifted, retail 004e37a3	CTCTargetingPlayer:1
+??_7CTCTargetingSpirit@@6B@	012419a4	40	1	004debd4	wrong length	slot 0: ??_GCTCTargetingSpirit@@UAEPAXI@Z: name shifted, retail 004e1023	:1
+??_7CTCTavern@@6B@	0126dd24	28	1	007babc0	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 007bacd0	__purecall:2
+??_7CTCTavernGame@@6B@	012560bc	51	1	005ec8a0	wrong length	slot 0: ?v00@CTCTavernGame@@UAEXXZ: name shifted, retail 005eda30	CTCTavernGame:1
+??_7CTCTavernGameCardBase@@6B@	01288294	62	1	008f1cd0	wrong length		
+??_7CTCTavernGameCardBlackjack@@6B@	0126f8f4	62	1	007db280	wrong length	slot 0: ?v00@CTCTavernGameCardBlackjack@@UAEXXZ: name shifted, retail 007dca70	CTCTavernGameCardBlackjack:1
+??_7CTCTavernGameCardPairs@@6B@	0126f6fc	62	1	007d7520	wrong length	slot 0: ?v00@CTCTavernGameCardPairs@@UAEXXZ: name shifted, retail 007d79a0	CTCTavernGameCardPairs:1
+??_7CTCTavernGameCardSorting@@6B@	0126f5b4	62	1	007d5ad0	wrong length	slot 0: ?v00@CTCTavernGameCardSorting@@UAEXXZ: name shifted, retail 007d5f10	CTCTavernGameCardSorting:1
+??_7CTCTavernGameCoinGolf@@6B@	0126f49c	51	1	007d49e0	wrong length	slot 0: ?v00@CTCTavernGameCoinGolf@@UAEXXZ: name shifted, retail 007d4d90	CTCTavernGameCoinGolf:1
+??_7CTCTavernGameMaster@@6B@	0123d664	28	1	004d5b2c	wrong length		
+??_7CTCTavernGameShoveHaPenny@@6B@	0126f2f4	51	1	007d09c0	wrong length	slot 0: ?v00@CTCTavernGameShoveHaPenny@@UAEXXZ: name shifted, retail 007d2240	CTCTavernGameShoveHaPenny:1
+??_7CTCTavernGameSpotTheAddition@@6B@	0126f814	51	1	007d8da0	wrong length	slot 0: ?v00@CTCTavernGameSpotTheAddition@@UAEXXZ: name shifted, retail 007d9ed0	CTCTavernGameSpotTheAddition:1
+??_7CTCTavernJug@@6B@	0123ca14	28	1	004d51c8	wrong function	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 004d51f6	__purecall:2 CTCBase:1
+??_7CTCTavernTable@@6B@	0126dbb4	28	1	007b8710	wrong function	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 007b90f0	__purecall:2 CTCBase:1
+??_7CTCTavernTankard@@6B@	0123edcc	28	1	004d8b3c	wrong length		
+??_7CTCTeleporter@@6B@	0126fda4	28	2	007dfe20	wrong length		CTCTeleporter:1
+??_7CTCTextureDecal@@6B@	01264fac	28	1	0070a520	wrong function	slot 0: ??_GCTCTextureDecal@@UAEPAXI@Z: name shifted, retail 0070b320	__purecall:2 :1
+??_7CTCThingOwner@@6B@	012412a4	28	1	004ddaed	wrong function	slot 0: ??_GCTCThingOwner@@UAEPAXI@Z: name shifted, retail 004e0122	CTCBase:4 __purecall:2 :1
+??_7CTCThingUIDDummyForSerialisation@@6B@	0126a724	28	1	00771140	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 007711b0	__purecall:2
+??_7CTCTimeAppearanceFade@@6B@	0126aa64	28	1	007785e0	wrong function	slot 4: ?OnCreate@CTCBase@@UAEXXZ: wrong function 00686850, retail 00778600	CTCBase:3 __purecall:2
+??_7CTCTrapBase@@6B@	0126b7fc	32	1	0078918d	wrong length	slot 0: ??_GCTCTrapBase@@UAEPAXI@Z: name shifted, retail 007894b7	CTCBase:5 :1 __purecall:1
+??_7CTCTrespassable@@6B@	0126dd9c	28	1	007bad20	wrong function	slot 21: __purecall: wrong function 00bfea08, retail 007bad50	__purecall:2
+??_7CTCTrespasser@@6B@	0126de14	29	1	007bae00	wrong length	slot 0: ??_GCTCTrespasser@@UAEPAXI@Z: name shifted, retail 007bb630	CTCBase:2 __purecall:2 :1
+??_7CTCTrophy@@6B@	0125fc54	28	3	006ddb80	wrong length		CTCTrophy:1
+??_7CTCTurncoat@@6B@	0126e6f4	28	2	007c7960	wrong length		CTCTurncoat:1
+??_7CTCTurncoatSpell@@6B@	0126e5c4	28	3	007c6760	wrong function	slot 2: ?OnRemove@CTCBase@@UAEXXZ: wrong function 006867f0, retail 007c75e0	CTCBase:4 __purecall:2
+??_7CTCUnholyPower@@6B@	0126bfdc	28	2	007941d0	wrong function	slot 2: ?OnRemove@CTCBase@@UAEXXZ: wrong function 006867f0, retail 007952f0	CTCBase:5 __purecall:2
+??_7CTCUserActionPointBase@@6B@	0127216c	29	1	007fec60	wrong length	slot 0: ??_GCTCUserActionPointBase@@UAEPAXI@Z: name shifted, retail 007fefa0	:1
+??_7CTCVillage@@6B@	0125a9ac	28	2	0065b400	wrong length	slot 0: ??_GCTCVillage@@UAEPAXI@Z: name shifted, retail 0066126b	CTCBase:7 __purecall:2 :1
+??_7CTCVillageMember@@6B@	0124007c	28	2	004daee9	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 007ee3d0	CTCBase:5 __purecall:2
+??_7CTCVolumeContainmentTracker@@6B@	0126b66c	28	1	00785110	wrong function	slot 0: ??_GCTCVolumeContainmentTracker@@UAEPAXI@Z: name shifted, retail 00785d60	CTCBase:3 __purecall:2 :1
+??_7CTCVolumeContainmentTrackerDef@@6B@					some copies right		CTCVolumeContainmentTrackerDef:1
+??_7CTCWallMount@@6B@	0126fb7c	28	1	007de4a0	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 007de530	CTCBase:3 __purecall:2
+??_7CTCWallMountEffects@@6B@	0126fc84	28	2	007df610	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 007df670	CTCBase:5 __purecall:2
+??_7CTCWaterWader@@6B@	0126d95c	28	2	007b5b40	wrong function	slot 0: ??_GCTCWaterWader@@UAEPAXI@Z: name shifted, retail 007b62e0	CTCBase:2 __purecall:2 :1
+??_7CTCWeapon@@6B@	012554fc	28	1	005da6a0	wrong length	slot 0: ?v00@CTCWeapon@@UAEXXZ: name shifted, retail 005dae20	CTCWeapon:1
+??_7CTCWeaponTrail@@6B@	0126a5b4	28	1	0076e620	wrong length	slot 0: ?v00@CTCWeaponTrail@@UAEXXZ: name shifted, retail 00770aa0	CTCWeaponTrail:1
+??_7CTCWeatherVane@@6B@	0123a984	28	1	004d34ab	wrong function	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 00732d00	CTCBase:3 __purecall:2
+??_7CTCWife@@6B@	0125ed5c	28	2	006cf040	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 006d2bd0	CTCBase:9 __purecall:2 :1 CTCWife:1
+??_7CTCWillEnflame@@6B@	0126c824	28	3	007a4310	wrong function	slot 2: ?OnRemove@CTCBase@@UAEXXZ: wrong function 006867f0, retail 007a4300	CTCBase:9 __purecall:4 :1
+??_7CTCWillLightning@@6B@	0126c724	28	2	007a09b0	wrong function	slot 2: ?OnRemove@CTCBase@@UAEXXZ: wrong function 006867f0, retail 007a0d80	CTCBase:4 __purecall:2
+??_7CTCWillResponse@@6B@	01270534	28	1	007e3c70	wrong length	slot 21: __purecall: wrong function 00bfea08, retail 007e4890	__purecall:2
+??_7CTCWobble@@6B@	0123df34	28	1	004d61ca	wrong function	slot 6: ?OnInitialActivate@CTCBase@@UAEXXZ: wrong function 00686870, retail 007e2df0	CTCBase:3 __purecall:2
+??_7CTCWound@@6B@	012698b4	28	2	00757640	wrong function	slot 1: ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z: wrong function 00686960, retail 00757c90	CTCBase:4 __purecall:2
+??_7CTable@NUISystem@@6BCComponentInterface@1@@	0124a224	145	1	005517e0	wrong length	slot 0: ?v000@CTable@NUISystem@@UAEXXZ: name shifted, retail 005540d0	CTable:1
+??_7CTable@NUISystem@@6BCObserver@1@@	0124a1fc	8	4	00553fd0	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:3
+??_7CTable@NUISystem@@6BCObserver_Retail@1@@	0124a1fc	8	1	005517e0	wrong length	slot 0: ?ProcessEvent@CTable@NUISystem@@UAEXXZ: name shifted, retail 00553fd0	CTable:1
+??_7CTable@NUISystem@@6BCUIInterface@1@@	0124a224	145	4	00553fd0	wrong length	slot 1: ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z: wrong function 0052c7e0, retail 00550c50	CChangingStateComponent:6 CComponent:3
+??_7CText@NUISystem@@6BCComponentInterface@1@@	01249ccc	151	1	0054f5c0	wrong length		
+??_7CText@NUISystem@@6BCDrawableInterface@1@@	01249ca4	8	1	0054f5c0	wrong length		
+??_7CText@NUISystem@@6BCObserver@1@@	01249ca4	8	3	00550010	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:2
+??_7CText@NUISystem@@6BCUIInterface@1@@	01249ccc	151	3	00550010	wrong function	slot 23: ?GetSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ: wrong function 00533d30, retail 0054ff30	CComponent:15 CChangingStateComponent:2
+??_7CTextContainer@NUISystem@@6BCComponentInterface@1@@	01248064	142	1	00546d30	wrong length	slot 0: ?v000@CTextContainer@NUISystem@@UAEXXZ: name shifted, retail 00546f00	CTextContainer:1
+??_7CTextContainer@NUISystem@@6BCObserver@1@@	0124803c	8	3	00546ee0	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:2
+??_7CTextContainer@NUISystem@@6BCObserver_Retail@1@@	0124803c	8	1	00546d30	wrong length	slot 0: ?ProcessEvent@CTextContainer@NUISystem@@UAEXXZ: name shifted, retail 00546ee0	CTextContainer:1
+??_7CTextContainer@NUISystem@@6BCUIInterface@1@@	01248064	142	3	00546ee0	wrong function	slot 43: ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ: wrong function 0052c730, retail 00546d90	CChangingStateComponent:2 CComponent:2
+??_7CThingGraphicByPassFlagState@@6B@	012b4cc0	18	1	00c308f0	wrong length	slot 0: ?v00@CRoot_00c308f0@@UAEXXZ: name contradiction, retail 00c30d30	CRoot_00c308f0:1
+??_7CUIComponent_00c1e110@@6B@	012b33c0	7	1	00c1e110	wrong length	slot 0: ?v00@CUIComponentBase_00c1e110@@UAEXXZ: name shifted, retail 00c1e230	CUIComponentBase_00c1e110:1
+??_7CUIComponent_00c1e180@@6B@	012b33c0	7	1	00c1e180	wrong length	slot 0: ?v00@CUIComponentBase_00c1e180@@UAEXXZ: name shifted, retail 00c1e230	CUIComponentBase_00c1e180:1
+??_7CUIDef@NUISystem@@6B@					some copies right		CUIDef:1 NUISystem:1
+??_7CUIStateDef@@6B@	0125871c	26	1	00630350	wrong length	slot 0: ?v00@CUIStateDef@@UAEXXZ: name shifted, retail 00625160	CUIStateDef:1
+??_7CUIStateDef@NUISystem@@6B@	0125871c	26	2	006250b0	wrong length		
+??_7CViewport@NUISystem@@6BCComponentRoot@1@@	01249a5c	143	1	0054ea00	wrong length	slot 0: ?v00@CViewport@NUISystem@@UAEXXZ: name shifted, retail 0054ec70	CViewport:1
+??_7CViewport@NUISystem@@6BCObserver@1@@	01249a38	8	5	0054eac0	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 0052e830	CComponent:4
+??_7CViewport@NUISystem@@6BIComponentA@1@@	01249a38	8	1	0054ea00	wrong length	slot 0: ?va00@CViewport@NUISystem@@UAEXXZ: name shifted, retail 0054ec50	CViewport:1
+??_7CYesNo@NUISystem@@6BCComponentBase2_Retail@1@@	0122f85c	8	1	0041cadc	wrong length		
+??_7CYesNo@NUISystem@@6BCComponentRoot_Retail@1@@	0122f884	144	1	0041cadc	wrong length		
+??_7CZoomingComponent@NUISystem@@6BCComponentInterface@1@@	01247dc4	147	1	00546b00	wrong length	slot 0: ?v000@CZoomingComponent@NUISystem@@UAEXXZ: name shifted, retail 00546c20	CZoomingComponent:1
+??_7CZoomingComponent@NUISystem@@6BCObserver@1@@	01247da0	8	4	00546c00	unclear	slot 1: ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z: name contradiction, retail 005467f0	CComponent:2
+??_7CZoomingComponent@NUISystem@@6BCObserver_Retail@1@@	01247da0	8	1	00546b00	wrong length	slot 0: ?ProcessEvent@CZoomingComponent@NUISystem@@UAEXXZ: name shifted, retail 00546c00	CZoomingComponent:1
+??_7CZoomingComponent@NUISystem@@6BCUIInterface@1@@	01247dc4	147	4	00546c00	wrong length	slot 1: ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z: wrong function 0052c7e0, retail 00546a50	CChangingStateComponent:6

@@ -1,0 +1,24 @@
+row	plan_of_B	found	closes
+0041cadc	K1_4	proven text of mine in for_b/0041cadc.cpp: removed v00	0
+0041cb70	K1_4	proven text of mine in for_b/0041cb70.cpp: removed v00	0
+0041cbe4	K1_4	proven text of mine in for_b/0041cbe4.cpp: removed v00	0
+0041cc11	K1_4	proven text of mine in for_b/0041cc11.cpp: no room for the base of NUISystem::CControllerDisconnect (+348 bytes) ; own name ?ProcessEvent@CControllerDisconnect@NUISystem@@UAEXW4EEvent@2@@Z	0
+0042982f	K1_4	proven text of mine in for_b/0042982f.cpp: thin of 0041cbe4 ; own name ??_ECControllerDisconnect@NUISystem@@W3AEPAXI@Z	1
+0042983f	K1_4	proven text of mine in for_b/0042983f.cpp: thin of 0041cadc ; own name ??_ECYesNo@NUISystem@@W3AEPAXI@Z	1
+0042984f	K1_4	proven text of mine in for_b/0042984f.cpp: thin of 0041cb70 ; own name ??_ECOk@NUISystem@@W3AEPAXI@Z	1
+004298f3	K1_4	proven text of mine in for_b/004298f3.cpp: thin of 0041cadc ; own name ??_GCYesNo@NUISystem@@UAEPAXI@Z	1
+0042990f	K1_4	proven text of mine in for_b/0042990f.cpp: thin of 0041cb70 ; own name ??_GCOk@NUISystem@@UAEPAXI@Z	1
+0042992b	K1_4	proven text of mine in for_b/0042992b.cpp: thin of 0041cbe4 ; own name ??_GCControllerDisconnect@NUISystem@@UAEPAXI@Z	1
+0047e07f	landed on main after the fixed commit: merge	proven text of mine in for_b/0047e07f.cpp: 	1
+0052ccf0	K1_4	proven text of mine in for_b/0052ccf0.cpp: containers from stlport/fable_containers.h	1
+005cc1e8	K1_6	proven text of mine in for_b/005cc1e8.cpp: template	3
+0065b400	K1_12	proven text of mine in for_b/0065b400.cpp: removed v01	11
+00706e00	O2_7B	proven text of mine in for_b/00706e00.cpp: other signature removed: virtual void OnAppearanceDraw();; other signature removed: virtual void OnAppearanceDraw();	5
+007223d0	K1_7	proven text of mine in for_b/007223d0.cpp: 	1
+00750be0	O2_6B	proven text of mine in for_b/00750be0.cpp: removed v00	2
+007e1990	O2_7B	proven text of mine in for_b/007e1990.cpp: definition respelled ; own name ?GetMeshesUsed@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	1
+006c3c30	O2_3A	its class table is wrong: 	2
+00727c20	O2_7B	retail name of the slot: ?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z (FableWin+Ego_r)	2
+00857f30	B: rows of the 68 planned link-first kits, homes and callers (p	own name ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z is in no PDB set; retail and the edited callers have ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	0
+005ec8a0	B: B_IPTR_1: CTCTavernGame constructor and its callers	own name ??0CTCTavernGame@@QAE@PAVCThing@@@Z is in no PDB set; retail and the edited callers have ??0CTCTavernGame@@QAE@AAVCThing@@@Z	0
+006c3c30 (claimed kit B_CALLERNAMES_2, engine/CTCFadeOutAndIn.h)	B_CALLERNAMES_2	table ??_7CTCFadeOutAndIn@@6B@ 0x0125DA0C, 28 slots, base CTCBase; what the class must declare: virtual public ETCInterfaceType GetInterfaceType() const; virtual public CCharString GetClassTypeName() const; virtual public bool HasFrameUpdate() const; virtual public void FrameUpdate(); virtual public void OnRemove() ; slot by slot: 0:006c4430:??_GCTCFadeOutAndIn@@UAEPAXI@Z 1:00686960:?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z 2:006c3b50:?OnRemove@CTCFadeOutAndIn@@UAEXXZ 3:00686840:?ConstructFromParams@CTCBase@@UAEXABVCTCParamsBase@@@Z 4:00686850:?OnCreate@CTCBase@@UAEXXZ 5:00686860:?InitialActivate@CTCBase@@UAEXXZ 6:00686870:?OnInitialActivate@CTCBase@@UAEXXZ 7:00686880:?RenderUpdate@CTCBase@@UAEXM@Z 8:006c4420:?HasFrameUpdate@CTCFadeOutAndIn@@UBE_NXZ 9:006c3f40:?FrameUpdate@CTCFadeOutAndIn@@UAEXXZ 10:006868b0:?BulletTimeFrameUpdate@CTCBase@@UAEXXZ 11:006868c0:?DrawPreparePrimitivesForRendering@CTCBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z 12:006868d0:?Copy@CTCBase@@UAEXABV1@@Z 13:006868e0:?OnDie@CTCBase@@UAEXXZ 14:006868f0:?OnKill@CTCBase@@UAEXXZ 15:00686900:?OnLevelUnload@CTCBase@@UAEXXZ 16:00686910:?OnSetInLimbo@CTCBase@@UAEX_N@Z 17:00686920:?Validate@CTCBase@@UBE_NAAVCCharString@@@Z 18:00686930:?IsFreeForDeletion@CTCBase@@UBE_NXZ 19:00686940:?IsSerialiseCreatable@CTCBase@@UBE_NXZ 20:00686950:?IsSerialisableForHeroState@CTCBase@@UBE_NXZ 21:006c43f0:?GetInterfaceType@CTCFadeOutAndIn@@UBE?AW4ETCInterfaceType@@XZ 22:006c4400:?GetClassTypeName@CTCFadeOutAndIn@@UBE?AVCCharString@@XZ 23:00686970:?IsComponentSerialisable@CTCBase@@UBE_NXZ 24:00686980:?IsDriver@CTCBase@@UBE_NXZ 25:00686990:?IsCopyable@CTCBase@@UBE_NXZ 26:006869a0:?GlobalUpdate@CTCBase@@UAEX_N@Z 27:006869b0:?HandleMessage@CTCBase@@UAEXABVCMessageBase@NTCMessages@@@Z	0

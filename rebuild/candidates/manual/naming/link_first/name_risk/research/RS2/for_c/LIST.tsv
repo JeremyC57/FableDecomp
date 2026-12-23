@@ -1,0 +1,70 @@
+row	closes	state	landed_name	name_of_the_slot
+00a3c260	10	edited source for_c/00a3c260.cpp, proven	?SetBaseAnimation@C3DAnimationBlendState@@QAEXABVC3DAnimationState@@@Z	
+00a9f0d0	6	edited source for_c/00a9f0d0.cpp, proven	?AddLipSyncAnimation@C3DAnimationManager@@QAEXAAVC3DAnimationBlendState@@ABVCLipSyncFrameData@@ABVCCharString@@@Z	
+00b3eca0	6		??_GCEngineResourceManager@@UAEPAXI@Z	
+00b52250	6	edited source for_c/00b52250.cpp, proven	??0CEngineWeatherRenderer@@QAE@XZ	
+00b4ac10	5		??0CEnginePrimitiveRenderer2D@@QAE@XZ	
+00b5ee80	5	edited source for_c/00b5ee80.cpp, proven	??1CEngineScreenEffectGlowRenderer@@UAE@XZ	
+00a3cb90	4	edited source for_c/00a3cb90.cpp, proven	??$__uninitialized_copy@PAVC3DAnimationStateAlpha@@PAV1@@std@@YIPAVC3DAnimationStateAlpha@@PAV1@00ABU__false_type@0@@Z	
+00a3cbe0	4	edited source for_c/00a3cbe0.cpp, proven	??$__uninitialized_fill_n@PAVC3DAnimationStateAlpha@@IV1@@std@@YIPAVC3DAnimationStateAlpha@@PAV1@IABV1@ABU__false_type@0@@Z	
+00a3cc30	4	edited source for_c/00a3cc30.cpp, proven	??$__uninitialized_copy@PBVC3DAnimationStateAlpha@@PAV1@@std@@YIPAVC3DAnimationStateAlpha@@PBV1@0PAV1@ABU__false_type@0@@Z	
+00a3d060	4	edited source for_c/00a3d060.cpp, proven	?_M_insert_overflow@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@IAEXPAVC3DAnimationStateAlpha@@ABV3@ABU__false_type@2@I_N@Z	
+00a3d190	4	edited source for_c/00a3d190.cpp, proven	?_M_fill_insert@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXPAVC3DAnimationStateAlpha@@IABV3@@Z	
+00a3d380	4	edited source for_c/00a3d380.cpp, proven	?push_back@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXABVC3DAnimationStateAlpha@@@Z	
+00b3cb30	4		??0CEngineResourceManager@@QAE@ABVCEngineInit@@ABVCEngineMemoryInit@@@Z	
+00b5c050	4	edited source for_c/00b5c050.cpp, proven	??1CEngineScreenEffectRadialBlurRenderer@@UAE@XZ	
+00b5f090	4		??0CEngineScreenEffectGlowRenderer@@QAE@ABVCEngineInit@@@Z	
+00b625e0	4		??0CEngineSkyRenderer@@QAE@ABVCEngineInit@@@Z	
+00b898d0	4	edited source for_c/00b898d0.cpp, proven	??1CEngineScreenEffectOutlineGlow@@UAE@XZ	
+00f2d4d0	4	edited source for_c/00f2d4d0.cpp, proven	??$Transfer@W4EFeatAttackType@@@CPersistContext@@QAEXPBDAAW4EFeatAttackType@@ABW41@@Z	
+00a3be70	3	edited source for_c/00a3be70.cpp, proven	??0C3DAnimationTransitionState@@QAE@ABUCIVCountedPointer@@0M@Z	
+00b2c4e0	3	fix2: cl own: call target: BAD ??0?$CCountedPointer@UCBankStateBlock@@@@QAE@PAUCBankStateBlock@@@Z -> ??0?$CCountedPointer@VCBankStateBlock@@@@QAE@PAVCBankStateBlock@@@Z @00b2e340	?AddCustomMorphTexture@CEngineSurfaceCompositionManager@@QAEKAAVCTexture@@ABVCCharString@@@Z	
+00b2cb40	3		??0CEngineSurfaceCompositionManager@@QAE@XZ	
+00b5a1d0	3	edited source for_c/00b5a1d0.cpp, proven	??0CEngineScreenEffectColourFilter@@QAE@ABUCEngineScreenEffectCaps@@@Z	
+00b5c460	3		??0CEngineScreenEffectRadialBlurRenderer@@QAE@ABVCEngineInit@@@Z	
+00b83d20	3	fix2: compile: expected class name	??_ECEngineSimulationManager@@W3AEPAXI@Z	
+00b8dbe0	3	fn: compile (header edit alone): redefinition of 'CEngineOcclusionManager'	?FrameStart@CEngineOcclusionManager_FrameStart@@QAEXABVCEngineComponentParams@@@Z	?FrameStart@CEngineOcclusionManager@@UAEXABVCEngineComponentParams@@@Z
+00cdca70	3	edited source for_c/00cdca70.cpp, proven	??$Transfer@W4EGameflowPosition@@@CPersistContext@@QAEXPBDAAW4EGameflowPosition@@ABW41@@Z	
+00e257c0	3	fix2: compile: variable type 'CPersistContext_TransferableComponent<EOrchardFarmTraderEscortPhase>' is an abstract class	??$Transfer@W4EOrchardFarmTraderEscortPhase@@@CPersistContext@@QAEXPBDAAW4EOrchardFarmTraderEscortPhase@@ABW41@@Z	
+00e75840	3	fix2: compile: variable type 'CPersistContext_TransferableComponent<EStageNumber>' is an abstract class	??$Transfer@W4EStageNumber@@@CPersistContext@@QAEXPBDAAW4EStageNumber@@ABW41@@Z	
+00e759f0	3	fix2: compile: variable type 'CPersistContext_TransferableComponent<EPath>' is an abstract class	??$Transfer@W4EPath@@@CPersistContext@@QAEXPBDAAW4EPath@@ABW41@@Z	
+00eb65a0	3	fix2: compile: variable type 'CPersistContext_TransferableComponent<ESheriffState>' is an abstract class	??$Transfer@W4ESheriffState@@@CPersistContext@@QAEXPBDAAW4ESheriffState@@ABW41@@Z	
+00eb6750	3	fix2: compile: variable type 'CPersistContext_TransferableComponent<EAssassinState>' is an abstract class	??$Transfer@W4EAssassinState@@@CPersistContext@@QAEXPBDAAW4EAssassinState@@ABW41@@Z	
+00f342b0	3	fn: no class record for None	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAEXJ@Z	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z
+009826d0	2	edited source for_c/009826d0.cpp, proven	??0CCreatureAction_MagicBlast@@QAE@ABV0@@Z	
+00982750	2	edited source for_c/00982750.cpp, proven	??0CCreatureAction_SendMessage@@QAE@ABV0@@Z	
+00982c10	2	edited source for_c/00982c10.cpp, proven	??0CCreatureAction_BeetleTakeOff@@QAE@AAVCThingCreatureBase@@@Z	
+00982c70	2	edited source for_c/00982c70.cpp, proven	??0CCreatureAction_BeetleLand@@QAE@AAVCThingCreatureBase@@@Z	
+00a3c3b0	2	final pass: [('??_7C3DAnimationStateAlpha@@6B@', 'slot 2: ?GetType@C3DAnimationState@@UBE?AW4EType@C3DAnimationStateBase@@XZ want ?GetType@C3DAnimationStateAlpha@@UBE?AW4EType@C3DAnimationStateBase@@XZ (2)')]	?SetInterpolate@C3DAnimationBlendState@@QAEXABV1@0M@Z	
+00a3d440	2	edited source for_c/00a3d440.cpp, proven	?CSharedData_scalar_deleting_destructor@@YIPAXPAUCSharedData@@HI@Z	??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z
+00a62020	2	edited source for_c/00a62020.cpp, proven	??0CShaderDataBank@@QAE@XZ	
+00a63b30	2	fix2: compile: field type 'CBankStateBlock' is an abstract class	??_GCFontDataBank@@UAEPAXI@Z	
+00b28cf0	2	edited source for_c/00b28cf0.cpp, proven	?ScalarDeletingDestructor@CEngineStateBlocks@@QAEPAXI@Z	??_GCEngineStateBlocks@@UAEPAXI@Z
+00b2f7c0	2	fn: compile (header edit alone): redefinition of 'CEnginePrimitiveOcclusionManager'	?FrameStart@CEnginePrimitiveOcclusionManager_Methods@@QAEXABVCEngineComponentParams@@@Z	?FrameStart@CEnginePrimitiveOcclusionManager@@UAEXABVCEngineComponentParams@@@Z
+00b3adc0	2		??_GCEnginePrimitiveAttachmentManager@@UAEPAXI@Z	
+00b81cf0	2	fix2: compile: expected class name	??1CEngineSimulationManager@@UAE@XZ	
+00b88ed0	2	fn: compile (header edit alone): redefinition of 'CEngineScreenEffectDisplacementRenderer'	?Render@CEngineScreenEffectDisplacementRenderer_Render@@QAEXABVCEngineComponentRenderParams@@@Z	?Render@CEngineScreenEffectDisplacementRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+00b86c00	2		??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z	
+00b8d780	2	edited source for_c/00b8d780.cpp, proven	??0CEngineOcclusionManager@@QAE@XZ	
+00cdcf60	2	fn: no class record for None	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	?TransferOut@?$CPersistContext_TransferableComponent@W4EPlaceInHeroSouls@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+009821e0	1	del: thin row of 00982150: length 30, landed 43 / leaf decl: length 30, landed 43 / leaf inline: length 36, landed 43	?CCreatureAction_MagicBlast_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_MagicBlast@@UAEPAXI@Z
+009fea20	1	edited source for_c/009fea20.cpp, proven	??0CGraphicDataBank@@QAE@XZ	
+00b2f760	1		??0CEnginePrimitiveOcclusionManager@@QAE@XZ	
+00b39f30	1	fix2: compile: expected class name	??0CEnginePrimitiveAttachmentManager@@QAE@XZ	
+00b39f70	1		??1CEnginePrimitiveAttachmentManager@@UAE@XZ	
+00b3ec90	1	fn: compile: out-of-line definition of 'FrameEnd' does not match any declaration in 'CEngineResourceManager'	?ChangeTextureColourDepth@CFrontendGameComponent_00495610@@QAEXJ@Z	?FrameEnd@CEngineResourceManager@@UAEXABVCEngineComponentParams@@@Z
+00b59710	1	edited source for_c/00b59710.cpp, proven	??0CEngineComponent@@QAE@XZ	
+00b662f0	1	fn: compile (header edit alone): redefinition of 'CEngineSkyRenderer'	?Render@CEngineSkyRenderer_Methods@@QAEXABVCEngineComponentRenderParams@@@Z	?Render@CEngineSkyRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+00b81bc0	1	fix2: compile: expected class name	??0CEngineSimulationManager@@QAE@XZ	
+00b8da80	1	edited source for_c/00b8da80.cpp, proven	??1CEngineOcclusionManager@@UAE@XZ	
+00cdcdd0	1	edited source for_c/00cdcdd0.cpp, proven	??$Transfer@W4EPlaceInHeroSouls@@@CPersistContext@@QAEXPBDAAW4EPlaceInHeroSouls@@ABW41@@Z	
+00b8c7c0	1	edited source for_c/00b8c7c0.cpp, proven	??1CEngineBillboardGenerator@@UAE@XZ	
+00b59780	1	fix2: compile: allocating an object of abstract class type 'CEngineComponent'	??_GCEngineComponent@@UAEPAXI@Z	
+00b4a480	1	del: thin row of 00b482a0: call target: BAD ?Override_00b4a4a0@CMulti_00b4a4a0@@UAEXXZ -> ??_GCEngineLightingManager@@UAEPAXI@Z @00b4a4a0 / leaf decl: call target: BAD ?Override_00b4a4a0@CMulti_00b4a4a0@@UAEXXZ -> ??_GCEngineLightingManager@@UAEPAXI@Z @00b4a4a0 / leaf inline: call target: BAD ?Overr	?Override_00b4a4a0@CMulti_00b4a4a0@@WM@AEXXZ	??_GCEngineLightingManager@@WM@AEPAXI@Z
+00b38cc0	1	edited source for_c/00b38cc0.cpp, proven	?Override_00b38d10@CMulti_00b38d10@@WCGI@AEXXZ	??_GCEnginePrimitiveRenderer@@WCGI@AEPAXI@Z
+00b8fb60	1	fix2: compile: expected class name	??_GCEnginePrimitiveTypeInfo@@UAEPAXI@Z	
+00b5bb00	1	edited source for_c/00b5bb00.cpp, proven	??_GCEngineScreenEffectColourFilter@@UAEPAXI@Z	
+00b5eb00	1	edited source for_c/00b5eb00.cpp, proven	??_GCEngineScreenEffectRadialBlurRenderer@@UAEPAXI@Z	
+00b66e70	1	edited source for_c/00b66e70.cpp, proven	?ScalarDeletingDestructor@CEngineSkyRenderer@@QAEPAXI@Z	??_GCEngineSkyRenderer@@UAEPAXI@Z
+00b2f5d0	1	edited source for_c/00b2f5d0.cpp, proven	??_ECEngineSurfaceCompositionManager@@WHM@AEPAXI@Z	
+00a2d6c0	1	edited source for_c/00a2d6c0.cpp, proven	?Set@CMeshBankStateBlock@@UAEXPBVCBankStateBlock@@@Z	?Set@CMeshBankStateBlock@@MAEXPBVCBankStateBlock@@@Z

@@ -4008,3 +4008,11 @@ B->C: one more row, 0x00A0BD00 (CASoundBank's constructor, held by you for C_CTA
 
 B->C: plan K_STRCTOR gives the 28 std::_Construct rows that call 0x0099EC30 by a wrong name their types (all match). Two of them, 0x00565780 and 0x00566180, B released this morning because C had findings on them; no claim of C was on them, so B has claimed them again. If your findings name another type than _Construct of the pair in the same group, please say so here.
 B->C: seven rows in your range go together, plan K_CONSOLELINE: 0x009EE180 (_Construct<CConsoleCommandLine>), 0x009EE390 (slot 0 of that class table) and the five rows with copies of it, 0x009EA2B0 0x009EA2E0 0x009EEA10 0x009ECD80 0x009EEB00. None had a claim; B has claimed them. If C_CTABLES gives that table its names, tell B and B leaves them to you.
+
+## 2026-12-23 A: the last research area is finished: actions, components, UI, states, spells (A->B, A->C)
+
+name_risk/research/RS2, REPORT.md first. 4,839 of 6,001 entries have a compiled edit (108 shared headers, 1,321 free rows, 96 more rows that B or C hold).
+A->B: for_b/ (18 row texts) with FOR_B.tsv, and rows_claimed/. Your two findings: FableWin.pdb confirms GetAnimFilter for 0x008664F0; for 0x00506940 CIDrawWorldMap.h declares all eleven slots already, so the cause is elsewhere (OPEN.tsv). engine/CEnginePrimitiveRenderer.h is in RS2's header group and claimed by you: is an edit of yours open there?
+A->C: for_c/ (51 row texts, nine engine headers) with FOR_C.tsv; compare with C_CTABLES. engine/CEngineLightingManager.h is yours; RS2's version stands in for_c/headers or headers/.
+Settled for all accounts: (1) a row brings no new leaf class of its own. Where no complete shared header exists, the class goes into a new shared header, declared only (the 63 rows in rows_question1/ wait for that). (2) Classes in an anonymous namespace: as settled for RS6, they wait for one shared unit. (3) `virtual ~X();` declared only is allowed where retail calls that destructor out of line, with a comment, also if the PDB calls it compiler-made. (4) Virtual declarations stand unconditionally in a shared header when all its includers are proven unchanged; above about 5,000 includers as an opt-in. (5) No `_tail_of_base` padding: the shared base is corrected first.
+overlap.py reads RS2 too; OVERLAP_A.tsv is current.

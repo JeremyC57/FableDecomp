@@ -1,0 +1,49 @@
+// CCreatureAction_GoUnderground::CCreatureAction_GoUnderground(CThingCreatureBase&) -- combat action with an unnamed sound pair (action code 220), animation "GO_UNDERGROUND"
+// Leaf: ??0CCreatureAction_GoUnderground@@QAE@AAVCThingCreatureBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008B8110, length 116 bytes, `ret 4`. Vtable 0x0127A894.
+// Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetSoundPair (__fastcall) @ 0x008561A0,
+//          CCombatActionBase::CCombatActionBase(owner, actionCode, const CSoundPair&) @ 0x00858030,
+//          CCharString::~CCharString @ 0x0099EAE0, CCombatActionBase::SetCombatAnimation(const CCharString&) @ 0x008574D0
+//          (manifest label "CTCInGameMenu::SetPDef" is propagated; the name is the Ego_r/FableWin PDB one).
+// Shape: the sound name is a NULL pointer converted implicitly (`push -1 ; push 0`), the hidden-pointer CSoundPair
+//   feeds the base constructor, the string dies after it; then a scoped named CCharString for the animation (its
+//   constructor pushes are scheduled above the vtable store, GOTCHAS family wave) and the setter call.
+// Layout: engine/CCreatureAction_GoUnderground.h is the PDB build; this constructor touches no member of its own.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SETCOMBATANIMATION
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#include "engine/CCombatActionBase.h"
+class CCreatureActionBase;
+class CThingCreatureBase;
+
+
+class CSoundPair { public:                         // user constructor: the 8-byte result comes back through the hidden pointer
+    long FirstSound;
+    long LastSound;
+    CSoundPair() : FirstSound(0), LastSound(0) { }
+};
+
+
+
+class CCreatureAction_GoUnderground : public CCombatActionBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual bool IsToEvadeAllHits() const;
+    virtual void FinishAction();
+    virtual void PerformAction();
+    virtual void Initialise();
+ public:   // vtable 0x0127A894
+    CCreatureAction_GoUnderground(CThingCreatureBase& owner);   // Ego_r / FableWin signature (reference; plan 3 kit S2_07)
+};
+
+CCreatureAction_GoUnderground::CCreatureAction_GoUnderground(CThingCreatureBase& owner)
+    : CCombatActionBase(owner, 220, GetSoundPair(owner, (const char*)0))
+{
+    {
+        CCharString name("GO_UNDERGROUND", -1);
+        SetCombatAnimation(name);
+    }
+}

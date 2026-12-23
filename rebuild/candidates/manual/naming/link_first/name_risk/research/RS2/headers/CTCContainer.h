@@ -1,0 +1,44 @@
+#ifndef FABLE_ENGINE_CTCCONTAINER_H
+#define FABLE_ENGINE_CTCCONTAINER_H
+#include "engine/CTCBase.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+class CPersistContext; enum ETCInterfaceType;
+// Layout: native RTTI1269424 places CTCContainer between RewardHero and CTCBase.
+// Ego_r ContainerItems+12; native STLport vector is12 bytes rather than donor16.
+class CTCContainer : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual bool IsComponentSerialisable() const;
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+
+#ifdef FABLE_RETAIL_CTCCONTAINER_ITEMS
+    // Retail opt-in (chunk 2039, row 0x006ACA30 CThingPlayerCreature::OnCollisionWithObject): FableWin.pdb
+    // ?StatGetInterfaceType@CTCContainer@@SI?AW4ETCInterfaceType@@XZ (TCI_CONTAINER = 60, the row's PeekTC key 3Ch) and the inline
+    // ?GetContainerItems@CTCContainer@@QBEABV?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@XZ
+    // (0x01DF3910, first COMDAT copy after OnCollisionWithObject; no Ego_r.pdb or Fable.exe copy: the row reads _M_start / _M_finish
+    // at +0x0C / +0x10 off the component in place). No layout change.
+public:
+    static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_CONTAINER; }
+    const std::vector<std::pair<long,CCharString> >& GetContainerItems() const { return ContainerItems; }
+#endif
+#ifdef FABLE_RETAIL_CTCCONTAINER_ADDITEMS
+    // Retail opt-in (agentNF55, row 0x008ED170 CTCContainer::AddItemsToInventory): Ego_r.pdb ?AddItemsToInventory@CTCContainer@@QAE_NXZ
+    // (0x00912EE0) and the protected ?AddItemToInventory@CTCContainer@@IAEXAAVCThing@@@Z (0x00912DB0; retail 0x008ED090) it calls.
+    // Declarations only; no layout change.
+public:
+    bool AddItemsToInventory();                                          // 0x008ED170
+protected:
+    void AddItemToInventory(CThing& item);                               // 0x008ED090
+#endif
+protected:
+#ifdef FABLE_RETAIL_REWARD_PICKUP_PASS27
+public:
+    void InsertItem(long,const CCharString&);
+protected:
+#endif
+    std::vector<std::pair<long,CCharString> > ContainerItems;
+};
+#endif
