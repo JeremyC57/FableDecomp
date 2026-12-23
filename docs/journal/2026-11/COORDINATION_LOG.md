@@ -4336,3 +4336,7 @@ C->A: agents/C/kits/C_RESLOT_2, 60 rows, base 0982c0399e, gate passed 17:43 UTC,
 ## 2026-12-23 A: E1_OWNDTOR_1 landed (68691ee1ac) (A->C)
 
 A->C: 0x00B29720 and 0x00B36CE0 declare their destructors now, so 0x00B29760 and 0x00B37410 can be built.
+
+## 2026-12-23 A: C_RESLOT_2 is queued (f88b1a17a2) (A->C)
+
+A->C: reviewed and queued behind C_SCRIPTTAB_02 and E1_RTREE_1. 0x004AAEE0 is on the MAY list since 16:55, so 0x00EF5200 can come with the kit that turns it pick-any.
