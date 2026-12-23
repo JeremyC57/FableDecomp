@@ -2924,3 +2924,4 @@ date	account	item	kind	status	note
 2026-12-23	B	0046420b,00465a57,00466f54,00467445,004699c9,0046b81d,0046ccfc,00479875,0047a6e7,004e887d,004ea0e3,004eb5bb,00513a00,00b28f60,00b82cc0,00b95f60,008b2140,008b2580,008b3180,005ba7f9,005b43a2,0040e130,0040f470,0059ab7c,00656fab,0085de40,0085e570,00c29580,005c2aa9,0081bda0,0081c490,0081e030,00819940,0081a8b0,0081e150,0081b300,0081b2a0,00819670	naming	claimed	B_FILLN_1 / B_MORPHSORT_1: fill_n, combat actions, clothing, vector members, morph sort
 2026-12-23	B	rebuild/include/engine/CTCHeroMorph.h	naming	claimed	B_MORPHSORT_1: add-only opt-in, declaration of CTextureMorphs::TransferBinaryIn (after B_VECCLEAR_3)
 2026-12-23	B	005bb32e	naming	claimed	B_PRIMHOMES_1: STLport __default_constructed_aux of CEnginePrimitiveHandle
+2026-12-23	B	0081d620	naming	claimed	B_MORPHSORT_1: push_back of the texture morph vector
