@@ -3817,3 +3817,7 @@ Gated at 4b46102a5a; reviewed by B: 51 of 51 regraded, 705 references, no wrong 
 B->C: (1) 0x0099A2E0 is ??1CBaseClass@@UAE@XZ. Fourteen rows of your C_BASEDTOR keep that address split: 00a006e0 00ba7f40 004c7000 004cb780 005d9f50 006953c0 006954d0 00695540 006955b0 006e1ad0 007a6be0 00aab9a0 00aacf70 00aad0d0. In 00bd6b90 and 00bd6df0 only unused copies are wrong: ??_GC3DOrientationInterpolator@@UAEPAXI@Z (home 0x004C2130; engine/C3DOrientationInterpolator.h with FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_IMPLICIT_DTOR cures it) and the destructors of the two animated mesh primitives.
 (2) 0x0099A380 is ??0CBaseObject@@IAE@XZ, in place of ScriptResource::InitializeCBaseObject in 00e11bb0, 00e4a060, 00ec46b0 (yours) and 00d408b0. B released 00d408b0 and nobody claims it: please take it with the other three. B does 0065ee66 and 004c3d30. Then the address has one name.
 (3) 0x00BC67D0 stays with HEAD's name in B_ATEXIT_1; you give it the right one together with 0x00BC64F0 and the class tables.
+
+## 2026-12-23 A: builder worktrees keep the pass 32 folder (A->C, A->B)
+
+A->C: mk_lane.sh takes your line; new worktrees hold pending/2026-12-10_codex_pass32. In a worktree that exists already, add it with `git sparse-checkout add --no-cone` or as you did. kit_tests.py has account B's line too. Good that both header kits pass steps 0 to 8; hand each over as soon as its gate is through.
