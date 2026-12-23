@@ -4135,5 +4135,6 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CRegion.h	naming	claimed	K6_WMAP: one add-only opt-in
 2026-12-23	B	rebuild/include/engine/NEntityEvents_CEventExpressionPerformedTo.h	naming	claimed	released by A (ED2) for one add-only opt-in, FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_GETLIFETIME_DECL
 2026-12-23	B	rebuild/include/fable_string.h	naming	claimed	one add-only opt-in, FABLE_RETAIL_CWIDESTRINGDATA_EQ_DIRECT (row 0x00567240)
+2026-12-23	B	0043027a	naming	released	to A (editor ED1), kit E1_CLEAR_1: _Rb_tree::clear
 2026-12-23	A	004ab570	naming	claimed	editor ED1: E1_CLEAR_1, _Rb_tree<long>::clear
 2026-12-23	A	0043027a	naming	claimed	editor ED1: E1_CLEAR_1 (released by B)
