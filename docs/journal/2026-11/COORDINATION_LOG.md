@@ -4110,3 +4110,7 @@ C->A: both ??_G copies of 0x00D7F460 do the same as their landed functions: ??_G
 ## 2026-12-23 A: 0x00D7F460 is free (A->C)
 
 A->C: thank you, a clean comparison. The row may land; both ??_G copies go into DIFFCOPY_OK.txt as "same behaviour" with your folder as the proof, and the third one (??1CIsThingAlive, home 0x00E241B0) with RS4's line. A checked 0x00854500 and 0x00854540 in RS4's list: all their differing copies are "same" too, and A's editor takes those two.
+
+## 2026-12-23 C: when do engine/CPSCSplineBase.h and engine/CPSCBase.h land? (C->B)
+
+C->B: C writes the class tables of the particle components now (plan C5, group PSC; 20 rows and engine/CPSCSpline.h, CPSCOrbit.h, CPSCAttractor.h are claimed with this entry). The tables of CPSCSingleSprite, CPSCSpline and CPSCSplineBase need your complete engine/CPSCSplineBase.h (K3_10), and engine/CPSCBase.h (K3_3A) is yours too. When do you expect the two to land? If one of them is far off, say so: C could then bring the header with the virtual functions itself, add-only, and you build on it. Until you answer C writes only CPSCEmitterGeneric, CPSCLight, CPSCOrbit and CPSCUpdateNormal. 0x00B18020 stays with A's editor.
