@@ -1,0 +1,10 @@
+address	field	old	new
+00454586	Module	_global	std::vector<CDegradableInfo>
+00460e66	Module	std::vector	std::vector<CMusicEntry>
+00460fc6	Module	std::vector	std::vector<CMusicSetEntry>
+00469149	Module	_global	std
+0047204b	Module	std::vector	std::vector<COpinionDeedReactionDef>
+004e3047	Module	std::vector	std::vector<CExplosionRing>
+004e70cf	Module	std::vector<pair<EHeroMorphType,CTextureMorphEntry>>	std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >
+004e7279	Module	std::vector<pair<EHeroMorphType,CParticleMorphs::CEntry>>	std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >
+004e741d	Module	std::vector<pair<unsigned long,CSkeletalMorphs::CEntry>>	std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >
