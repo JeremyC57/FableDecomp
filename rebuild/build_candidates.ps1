@@ -212122,7 +212122,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00737160'
-        Module = 'CTCCameraPointDefinitionBase'
+        Module = 'CCombatAbilityData'
         Source = '00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160.cpp'
         TestSource = '00/73/CTCCameraPointDefinitionBase_GetPointTypeCTCCameraPointFixedPoint_00737160_test.cpp'
         PassPattern = '00737160_TEST PASS'
@@ -213649,7 +213649,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0076d850'
-        Module = '_global'
+        Module = 'std'
         Source = '00/76/global_FindThingInList_0076d850.cpp'
         TestSource = '00/76/global_FindThingInList_0076d850_test.cpp'
         PassPattern = '0076d850_TEST PASS'
@@ -220212,7 +220212,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00982db0'
-        Module = 'CThingFilter_HasBuildingAsHome'
+        Module = 'CThingFilter_IsCreatureType'
         Source = '00/98/CThingFilterHasBuildingAsHome_operator_00982db0.cpp'
         TestSource = '00/98/CThingFilterHasBuildingAsHome_operator_00982db0_test.cpp'
         PassPattern = '00982db0_TEST PASS'

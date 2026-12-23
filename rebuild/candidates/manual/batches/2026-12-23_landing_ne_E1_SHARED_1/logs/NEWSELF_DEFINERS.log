@@ -1,0 +1,28 @@
+orphan check: 23 symbols to census (--symbols)
+orphan check: operator ??RCThingFilter_IsCreatureType@@QBE_NABVCThingCreatureBase@@@Z: 5 class-token rows, 5 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 27572 landed candidate objects
+orphan check: preprocessor cache 28119 hits, 5 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27567 hits (549 of them thin rows read from their unit), 5 compiled ($S/orphan_cache)
+  ??$GetDataType@VCCombatAbilityBlockingData@@@CCombatAbilityData@@QAE_NPAPAVCCombatAbilityBlockingData@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetPointType@VCTCCameraPointFixedDolly@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointFixedDolly@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointFixedPoint@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetPointType@VCTCCameraPointScripted@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointScripted@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$GetPointType@VCTCCameraPointTrack@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointTrack@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??RCThingFilter_IsCreatureType@@QBE_NABVCThingCreatureBase@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?GFYToX@@YIMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_0043dd40@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_0043f960@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_004509f8@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_004852d1@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_004b75e0@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_004b77e0@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_005d8135@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_006f8fa0@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_0073d7a0@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_0077e0a0@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_009a9940@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00a3f730@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00a606f0@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00a6e570@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00cd22a4@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared

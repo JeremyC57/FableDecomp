@@ -1,4 +1,4 @@
-// Behaviour test for 005ecfd0 GetPointType<T>: type id 6 stores this and returns true, any other id returns false and leaves *out alone.
+// Behaviour test for 005ecfd0 GetPointType<CTCCameraPointScripted>: type id 6 stores this and returns true, any other id returns false and leaves *out alone.
 #include <cstdio>
 
 class CTCCameraPointDefinitionBase
@@ -20,17 +20,17 @@ public:
     long m_id;
 };
 
-class CTCCameraPointFixedPoint : public CTCCameraPointDefinitionBase
+class CTCCameraPointScripted : public CTCCameraPointDefinitionBase
 {
 public:
     enum { POINT_TYPE_ID = 6 };
-    CTCCameraPointFixedPoint(long id) : CTCCameraPointDefinitionBase(id) {}
+    CTCCameraPointScripted(long id) : CTCCameraPointDefinitionBase(id) {}
 };
 
 int main()
 {
-    CTCCameraPointFixedPoint hit(6), miss(6 + 1);
-    CTCCameraPointFixedPoint* out = 0;
+    CTCCameraPointScripted hit(6), miss(6 + 1);
+    CTCCameraPointScripted* out = 0;
     if (!hit.GetPointType(&out) || out != &hit) { std::printf("005ecfd0_TEST FAIL\n"); return 1; }
     out = 0;
     if (miss.GetPointType(&out) || out != 0) { std::printf("005ecfd0_TEST FAIL\n"); return 1; }

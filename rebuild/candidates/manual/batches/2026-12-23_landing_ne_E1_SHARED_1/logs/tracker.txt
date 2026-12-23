@@ -1,0 +1,20 @@
+moves 17 expected 17
+
+MOVE	0043dd40	agree_pdb	->	generated_linkonly	1	?ScalarDeletingDestructor_0043dd40@@YIPAXPAXHI@Z
+MOVE	0043f960	agree_pdb	->	generated_linkonly	1	?ScalarDeletingDestructor_0043f960@T@@QAEPAXI@Z
+MOVE	004509f8	agree_pdb	->	generated_linkonly	1	?ScalarDeletingDestructor_004509f8@@YIPAXPAXHI@Z
+MOVE	004852d1	agree_pdb	->	generated_linkonly	1	?ScalarDeletingDestructor_004852d1@T@@QAEPAXI@Z
+MOVE	004b75e0	agree_pdb	->	generated_linkonly	1	?ScalarDeletingDestructor_004b75e0@@YIPAXPAXHI@Z
+MOVE	004b77e0	agree_pdb	->	generated_linkonly	1	?ScalarDeletingDestructor_004b77e0@@YIPAXPAXHI@Z
+MOVE	005d8135	agree_pdb	->	generated_linkonly	1	?ScalarDeletingDestructor_005d8135@T@@QAEPAXI@Z
+MOVE	006f8fa0	agree_pdb	->	generated_linkonly	1	?ScalarDeletingDestructor_006f8fa0@@YIPAXPAXHI@Z
+MOVE	0073d7a0	agree_pdb	->	generated_linkonly	1	?ScalarDeletingDestructor_0073d7a0@@YIPAXPAXHI@Z
+MOVE	0076d760	split_unknown	->	agree_std	1	??$__find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@ABUinput_iterator_tag@0@@Z
+MOVE	0076d850	agree_unverified	->	agree_std	1	??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z
+MOVE	0077e0a0	agree_pdb	->	generated_linkonly	1	?ScalarDeletingDestructor_0077e0a0@@YIPAXPAXHI@Z
+MOVE	009a9940	agree_pdb	->	generated_linkonly	1	?ScalarDeletingDestructor_009a9940@@YIPAXPAXHI@Z
+MOVE	00a3f730	agree_pdb	->	generated_linkonly	1	?ScalarDeletingDestructor_00a3f730@@YIPAXPAXHI@Z
+MOVE	00a606f0	agree_pdb	->	generated_linkonly	1	?ScalarDeletingDestructor_00a606f0@T@@QAEPAXI@Z
+MOVE	00a6e570	agree_pdb	->	generated_linkonly	1	?ScalarDeletingDestructor_00a6e570@@YIPAXPAXHI@Z
+MOVE	00cd22a4	agree_pdb	->	generated_linkonly	1	?ScalarDeletingDestructor_00cd22a4@@YIPAXPAXHI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

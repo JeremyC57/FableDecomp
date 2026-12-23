@@ -1,0 +1,18 @@
+SELECTION_CHANGE 0043dd40 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?ScalarDeletingDestructor_0043dd40@@YIPAXPAXHI@Z
+SELECTION_CHANGE 0043f960 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?ScalarDeletingDestructor_0043f960@T@@QAEPAXI@Z
+SELECTION_CHANGE 004509f8 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?ScalarDeletingDestructor_004509f8@@YIPAXPAXHI@Z
+SELECTION_CHANGE 004852d1 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?ScalarDeletingDestructor_004852d1@T@@QAEPAXI@Z
+SELECTION_CHANGE 004b75e0 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?ScalarDeletingDestructor_004b75e0@@YIPAXPAXHI@Z
+SELECTION_CHANGE 004b77e0 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?ScalarDeletingDestructor_004b77e0@@YIPAXPAXHI@Z
+SELECTION_CHANGE 005d8135 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?ScalarDeletingDestructor_005d8135@T@@QAEPAXI@Z
+SELECTION_CHANGE 006f8fa0 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?ScalarDeletingDestructor_006f8fa0@@YIPAXPAXHI@Z
+SELECTION_CHANGE 0073d7a0 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?ScalarDeletingDestructor_0073d7a0@@YIPAXPAXHI@Z
+SELECTION_CHANGE 0076d850 NODUPLICATES -> ANY NOT STATED (template) ??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z
+SELECTION_CHANGE 0077e0a0 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?ScalarDeletingDestructor_0077e0a0@@YIPAXPAXHI@Z
+SELECTION_CHANGE 00982db0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??RCThingFilter_IsCreatureType@@QBE_NABVCThingCreatureBase@@@Z
+SELECTION_CHANGE 009a9940 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?ScalarDeletingDestructor_009a9940@@YIPAXPAXHI@Z
+SELECTION_CHANGE 00a3f730 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?ScalarDeletingDestructor_00a3f730@@YIPAXPAXHI@Z
+SELECTION_CHANGE 00a606f0 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?ScalarDeletingDestructor_00a606f0@T@@QAEPAXI@Z
+SELECTION_CHANGE 00a6e570 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?ScalarDeletingDestructor_00a6e570@@YIPAXPAXHI@Z
+SELECTION_CHANGE 00cd22a4 ANY -> NODUPLICATES NOT STATED (no template and no deleting destructor) ?ScalarDeletingDestructor_00cd22a4@@YIPAXPAXHI@Z
+SELECTION_CHANGE summary: 23 rows measured, 6 unchanged, 17 changed, 0 not measured

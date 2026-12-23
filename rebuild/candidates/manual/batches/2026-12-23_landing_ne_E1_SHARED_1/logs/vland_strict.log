@@ -1,0 +1,31 @@
+addr       parity           behav  name
+0043f960   RELOCATION_MATCH PASS   ScalarDeletingDestructor_0043f960
+005ecfd0   MATCH            PASS   GetPointType<CTCCameraPointScripted>
+00850780   MATCH            PASS   GetPointType<CTCCameraPointFixedPoint>
+00a606f0   RELOCATION_MATCH PASS   ScalarDeletingDestructor_00a606f0
+
+WINS: 4
+  0043f960 RELOCATION_MATCH _global::?ScalarDeletingDestructor_0043f960@T@@QAEPAXI@Z
+  005ecfd0 MATCH CTCCameraPointDefinitionBase::??$GetPointType@VCTCCameraPointScripted@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointScripted@@@Z
+  00850780 MATCH CTCCameraPointDefinitionBase::??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointFixedPoint@@@Z
+  00a606f0 RELOCATION_MATCH _global::?ScalarDeletingDestructor_00a606f0@T@@QAEPAXI@Z
+addr       parity           behav  name
+004852d1   RELOCATION_MATCH PASS   ScalarDeletingDestructor_004852d1
+00737160   MATCH            PASS   GetDataType<CCombatAbilityBlockingData>
+0087b7e0   MATCH            PASS   GetPointType<CTCCameraPointFixedDolly>
+00cd22a4   RELOCATION_MATCH PASS   ScalarDeletingDestructor_00cd22a4
+
+WINS: 4
+  004852d1 RELOCATION_MATCH _global::?ScalarDeletingDestructor_004852d1@T@@QAEPAXI@Z
+  00737160 MATCH CCombatAbilityData::??$GetDataType@VCCombatAbilityBlockingData@@@CCombatAbilityData@@QAE_NPAPAVCCombatAbilityBlockingData@@@Z
+  0087b7e0 MATCH CTCCameraPointDefinitionBase::??$GetPointType@VCTCCameraPointFixedDolly@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointFixedDolly@@@Z
+  00cd22a4 RELOCATION_MATCH _global::?ScalarDeletingDestructor_00cd22a4@@YIPAXPAXHI@Z
+addr       parity           behav  name
+005d8135   RELOCATION_MATCH PASS   ScalarDeletingDestructor_005d8135
+0076d850   RELOCATION_MATCH PASS   const_iterator,CThing const *>
+0087b9f0   MATCH            PASS   GetPointType<CTCCameraPointTrack>
+
+WINS: 3
+  005d8135 RELOCATION_MATCH _global::?ScalarDeletingDestructor_005d8135@T@@QAEPAXI@Z
+  0076d850 RELOCATION_MATCH std::??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z
+  0087b9f0 MATCH CTCCameraPointDefinitionBase::??$GetPointType@VCTCCameraPointTrack@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointTrack@@@Z
