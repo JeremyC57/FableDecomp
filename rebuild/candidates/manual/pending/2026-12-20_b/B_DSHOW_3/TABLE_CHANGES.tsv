@@ -1,0 +1,46 @@
+action	symbol	target	witness	note
+delete	??0CTask_00caf680@@QAE@PAUCEngineLandscapePatch_00caf680@@JPAJPAXN22222222@Z	00caf230	00caf680	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00caf680,012172a0,012172a8)
+delete	?AddBefore@?$CGenericList@UCScheduledItem@@@@QAEPAXPAXPAUCScheduledItem@@@Z	00cb16a0	00cafe90	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00cafe90,01217340)
+delete	?AddHeadI@CBaseList@@QAEPAU__POSITION@@PAX@Z	00cb14d0	00cb16a0	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00cb14d0,00cb15d0,00cb16a0)
+delete	?AddTail@?$CGenericList@UCScheduledItem@@@@QAEPAXPAUCScheduledItem@@@Z	00cb1460	00cafe90	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00cafe90,01217340)
+delete	?AddTailI@CBaseList@@QAEPAU__POSITION@@PAX@Z	00cb1460	00cb1540	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00caafc0,00cb1460,00cb1540,00cb15d0,00cb16a0)
+delete	?DoOpen@CEngineProfileLog@@QAEXXZ	00caf750	00caf890	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00caf890,012172e0)
+delete	?FindI@CBaseList@@QBEPAU__POSITION@@PAX@Z	00cb13c0	00caafc0	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00caafc0,00cb13c0)
+delete	?Get@?$CGenericList@UCScheduledItem@@@@QBEPAUCScheduledItem@@PAX@Z	00cb13a0	00cafe90	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00cafe90,01217340)
+delete	?GetAt@CNodeList_00caff70@@QAEPAXPAX@Z	00cb13a0	00caff70	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00caff70,01217360)
+delete	?GetI@CBaseList@@QBEPAXPAU__POSITION@@@Z	00cb13a0	00cafa10	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00caf8f0,00cafa10,00cb13a0,01217300,01217320)
+delete	?GetI@CBaseList@@QBEPAXPAVCNode@1@@Z	00cb13a0	00caf750	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00caf750)
+delete	?GetNext@CNodeList_00caff70@@QAEPAXAAPAX@Z	00cb1380	00caff70	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00caff70,01217360)
+delete	?GetNextI@CBaseList@@QBEPAXAAPAUCNode@1@@Z	00cb1380	00caf580	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00caf580,01217260,0121726b,01217276,01217281)
+delete	?GetNextI@CBaseList@@QBEPAXAAPAX@Z	00cb1380	00cafe90	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00cafe90,01217340)
+delete	?Rebuild@CRenderEffectHolder_00cb0040@@QAEXXZ	00caf750	00cb0040	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00cb0040,01217380)
+delete	?Refresh@CEditControlCentre@@QAEXXZ	00caf750	00cafe90	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00cafe90,01217340)
+delete	?Refresh@CEditControlCentre_00caff70@@QAEXXZ	00caf750	00caff70	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00caff70,01217360)
+delete	?RemoveAt@CNodeList_00caff70@@QAEXPAX@Z	00cb13f0	00caff70	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00caff70,01217360)
+delete	?Update@CLockedUpdater_00caf820@@QAEXXZ	00caf750	00caf820	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00caf820,012172c0)
+delete	_AmGetLastErrorToHResult@0	00cb0bc0	00cac920	respell_batch B_DSHOW_3: every binder of this spelling is respelt (00cab870,00cac400,00cac920,00cb0bc0,01216fc0)
+add	__ehhandler$?Stop@CBaseFilter@@UAGJXZ	01216e88	00caab30	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caab30
+add	__ehhandler$?Pause@CBaseFilter@@UAGJXZ	01216ea8	00caabe0	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caabe0
+add	?FindI@CBaseList@@IBEPAU__POSITION@@PAX@Z	00cb13c0	00caafc0	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caafc0
+add	?AddTailI@CBaseList@@IAEPAU__POSITION@@PAX@Z	00cb1460	00caafc0	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caafc0
+add	__ehhandler$?RegisterMediaTime@CRendererPosPassThru@@QAEJPAUIMediaSample@@@Z	01217168	00cadc10	respell_batch B_DSHOW_3: the PDB spelling, bound by 00cadc10
+add	_TIME_FORMAT_MEDIA_TIME	012aa3f4	00cadd00	respell_batch B_DSHOW_3: the PDB spelling, bound by 00cadd00
+add	?GetNextI@CBaseList@@IBEPAXAAPAU__POSITION@@@Z	00cb1380	00caf580	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caf580
+add	?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z	00caf680	00caf680	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caf680
+add	??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z	00caf230	00caf680	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caf680
+add	__ehhandler$?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z	012172b3	00caf680	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caf680
+add	?GetI@CBaseList@@IBEPAXPAU__POSITION@@@Z	00cb13a0	00caf750	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caf750
+add	?Run@CCmdQueue@@UAEJ_J@Z	00caf820	00caf820	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caf820
+add	?SetTimeAdvise@CCmdQueue@@IAEXXZ	00caf750	00caf820	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caf820
+add	__ehhandler$?Run@CCmdQueue@@UAEJ_J@Z	012172c8	00caf820	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caf820
+add	?EndRun@CCmdQueue@@UAEJXZ	00caf890	00caf890	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caf890
+add	__ehhandler$?EndRun@CCmdQueue@@UAEJXZ	012172e8	00caf890	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caf890
+add	?Insert@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z	00cafe90	00cafe90	respell_batch B_DSHOW_3: the PDB spelling, bound by 00cafe90
+add	?AddBeforeI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z	00cb16a0	00cafe90	respell_batch B_DSHOW_3: the PDB spelling, bound by 00cafe90
+add	__ehhandler$?Insert@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z	01217348	00cafe90	respell_batch B_DSHOW_3: the PDB spelling, bound by 00cafe90
+add	?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z	00caff70	00caff70	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caff70
+add	__ehhandler$?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z	01217368	00caff70	respell_batch B_DSHOW_3: the PDB spelling, bound by 00caff70
+add	?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z	00cb0040	00cb0040	respell_batch B_DSHOW_3: the PDB spelling, bound by 00cb0040
+add	__ehhandler$?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z	01217388	00cb0040	respell_batch B_DSHOW_3: the PDB spelling, bound by 00cb0040
+add	?AddHeadI@CBaseList@@IAEPAU__POSITION@@PAX@Z	00cb14d0	00cb14d0	respell_batch B_DSHOW_3: the PDB spelling, bound by 00cb14d0
+add	?AddAfterI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z	00cb15d0	00cb15d0	respell_batch B_DSHOW_3: the PDB spelling, bound by 00cb15d0
