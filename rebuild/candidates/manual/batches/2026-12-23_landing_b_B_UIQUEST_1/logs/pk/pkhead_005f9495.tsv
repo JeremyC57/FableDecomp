@@ -1,0 +1,12 @@
+# leaf ?_M_insert_overflow@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NEQ	NEQ	005f79bd	a	strong	34	31	y	y	?__uninitialized_copy@std@@YIPAW4EHeroAbility@@PBW42@0PAW42@ABU__false_type@1@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@W4EHeroAbility@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?_M_set@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@W4EHeroAbility@@@std@@QAEPAW4EHeroAbility@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?deallocate@?$allocator@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@I@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Copy_Construct@W4EHeroAbility@@W41@@std@@YAXPAW4EHeroAbility@@ABW41@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??$__uninitialized_fill_n@PAW4EHeroAbility@@IW41@@std@@YAPAW4EHeroAbility@@PAW41@IABW41@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@W4EHeroAbility@@@std@@QAEXXZ

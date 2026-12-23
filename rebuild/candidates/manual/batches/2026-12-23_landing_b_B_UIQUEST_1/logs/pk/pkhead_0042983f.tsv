@@ -1,0 +1,6 @@
+# leaf ?Override_004298f3@CMulti_004298f3@@W3AEXXZ  source_a=yes  
+NEQ	NEQ	004298f3	a	strong	1	28	y	y	?Override_004298f3@CMulti_004298f3@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CFirstBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSecondBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CMulti_004298f3@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	38	-	n	n	?MakeOne@?A0x67a9a26b@@YAPAXXZ

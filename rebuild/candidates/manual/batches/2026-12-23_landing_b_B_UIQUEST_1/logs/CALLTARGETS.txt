@@ -1,0 +1,18 @@
+stand-in 0042982f -> 0042992b ??_ECControllerDisconnect@NUISystem@@UAEPAXI@Z | home self ??_GCControllerDisconnect@NUISystem@@UAEPAXI@Z
+stand-in 00429837 -> 0042992b ??_ECControllerDisconnect@NUISystem@@UAEPAXI@Z | home self ??_GCControllerDisconnect@NUISystem@@UAEPAXI@Z
+stand-in 0042983f -> 004298f3 ??_ECYesNo@NUISystem@@UAEPAXI@Z | home self ??_GCYesNo@NUISystem@@UAEPAXI@Z
+stand-in 00429847 -> 004298f3 ??_ECYesNo@NUISystem@@UAEPAXI@Z | home self ??_GCYesNo@NUISystem@@UAEPAXI@Z
+stand-in 0042984f -> 0042990f ??_ECOk@NUISystem@@UAEPAXI@Z | home self ??_GCOk@NUISystem@@UAEPAXI@Z
+stand-in 00429857 -> 0042990f ??_ECOk@NUISystem@@UAEPAXI@Z | home self ??_GCOk@NUISystem@@UAEPAXI@Z
+stand-in 004a0d90 -> 004a08d0 ?ClearRegisteredQuests@CWorld@@QAEXXZ | home self ?ClearRegisteredQuests@CWorld_RetailLayout@@QAEXXZ
+stand-in 004a0d90 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 005bfcd9 -> 005c2aa9 ?resize@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@s | home self ?resize@?$vector@VCItem@NInventory@@@std@@QAEXI@Z
+stand-in 0061ad60 -> 005bce49 ?DrawInventoryText@CTCInventoryBase@NInventory@@QAEXVC2DVector@@ABVCFo | home self ?DrawInventoryText@CTCInventoryBase_Retail@@QAEXVC2DVector@@PAVCFontBa
+stand-in 0061ad60 -> 005bce49 ?DrawInventoryText@CTCInventoryBase@NInventory@@QAEXVC2DVector@@ABVCFo | home self ?DrawInventoryText@CTCInventoryBase_Retail@@QAEXVC2DVector@@PAVCFontBa
+stand-in 0061ad60 -> 005bce49 ?DrawInventoryText@CTCInventoryBase@NInventory@@QAEXVC2DVector@@ABVCFo | home self ?DrawInventoryText@CTCInventoryBase_Retail@@QAEXVC2DVector@@PAVCFontBa
+stand-in 0061ad60 -> 005bce49 ?DrawInventoryText@CTCInventoryBase@NInventory@@QAEXVC2DVector@@ABVCFo | home self ?DrawInventoryText@CTCInventoryBase_Retail@@QAEXVC2DVector@@PAVCFontBa
+stand-in 0061ad60 -> 005bce49 ?DrawInventoryText@CTCInventoryBase@NInventory@@QAEXVC2DVector@@ABVCFo | home self ?DrawInventoryText@CTCInventoryBase_Retail@@QAEXVC2DVector@@PAVCFontBa
+stand-in 0061ad60 -> 005bce49 ?DrawInventoryText@CTCInventoryBase@NInventory@@QAEXVC2DVector@@ABVCFo | home self ?DrawInventoryText@CTCInventoryBase_Retail@@QAEXVC2DVector@@PAVCFontBa
+stand-in 00888ee0 -> 00885ed0 ??$__copy@PBUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnviron | home self ?Copy_SElement12_00885ed0@@YIPAUSElement12@@PAU1@00USRandomAccessItera
+stand-in 00888ee0 -> 00885ed0 ??$__copy@PBUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnviron | home self ?Copy_SElement12_00885ed0@@YIPAUSElement12@@PAU1@00USRandomAccessItera
+CALLTARGETS B_UIQUEST_1: 1247 references, 0 BAD, 0 BAD VALUE, 17 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

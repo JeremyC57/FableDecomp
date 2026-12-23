@@ -1,5 +1,5 @@
 // CTCInventoryStats::OnSerialise(CPersistContext&, bool) -- serialises the inventory base, then the CreaturesKilled map under the key "CreaturesKilled2"
-// Leaf: ?OnSerialise@CTCInventoryStats
+// Leaf: ?OnSerialise@CTCInventoryStats@@UAEXAAVCPersistContext@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005D7FAB, 41 bytes. rtti-vtables: CTCInventoryStats 0x01254ADC slot 1
 // (catalog label "vfunc_1"; the base call it makes is CTCInventoryBase::OnSerialise, so the slot is OnSerialise).
 // Callees: CTCInventoryBase::OnSerialise(CPersistContext*, bool) @ 0x005BFD5E, CPersistContext::Transfer<map<unsigned
@@ -11,11 +11,10 @@
 // address formed in place with `add esi,134h` (CreaturesKilled is the first Stats member, after the 4-byte CBase vptr
 // at +0x130). Local model (no engine header for CTCInventoryStats).
 #pragma optimize("s", on)
-struct CCreatureKillMap {
-    unsigned char _body[0xc];
-};
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
 class CPersistContext { public:
-    template <class T> void Transfer(const char* name, T* value);
+    template <class _Tp, class _Key> void TransferMap(const char* name, std::map<_Key, _Tp>& map);   // 0x005D8C6A
 };
 namespace NInventory {
 class CTCInventoryBase { public:
@@ -31,11 +30,11 @@ class CBase { public:
 };
 }
 class CTCInventoryStats : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase { public:
-    CCreatureKillMap CreaturesKilled;         // +0x134
+    std::map<unsigned long, long> CreaturesKilled;   // +0x134
     virtual void OnSerialise(CPersistContext& context, bool loading);   // Ego_r.pdb ?OnSerialise@CTCInventoryStats@@UAEXAAVCPersistContext@@_N@Z
 };
 void CTCInventoryStats::OnSerialise(CPersistContext& context, bool loading)
 {
     NInventory::CTCInventoryBase::OnSerialise(context, loading);
-    context.Transfer("CreaturesKilled2", &CreaturesKilled);
+    context.TransferMap("CreaturesKilled2", CreaturesKilled);
 }

@@ -1,0 +1,19 @@
+# leaf ?_M_insert_overflow@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@IAEXPAVCTestQuest@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@IAEXPAVCTestQuest@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCTestQuest@@@std@@QAEPAVCTestQuest@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCTestQuest@@@std@@QAEXPAVCTestQuest@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+EQ	EQ	004a89d0	a,b,c	pickany	87	87	y	y	??0CTestQuest@@QAE@ABV0@@Z
+EQ	EQ	004a7750	c	pickany	51	51	n	n	??1CTestQuest@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@VCTestQuest@@V1@@std@@YAXPAVCTestQuest@@ABV1@@Z
+EQ	EQ	004aa0d0	a,b,c	pickany	108	108	y	y	??$__uninitialized_fill_n@PAVCTestQuest@@IV1@@std@@YIPAVCTestQuest@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??_GCTestQuest@@QAEPAXI@Z
+EQ	EQ	004aa060	a,b	pickany	112	112	y	y	??$__uninitialized_copy@PAVCTestQuest@@PAV1@@std@@YIPAVCTestQuest@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??$_Destroy@VCTestQuest@@@std@@YAXPAVCTestQuest@@@Z
+EQ	EQ	004abd90	a,b,c	pickany	75	75	y	y	??$__destroy_aux@PAVCTestQuest@@@std@@YIXPAVCTestQuest@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCTestQuest@@V1@@std@@YAXPAVCTestQuest@@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCTestQuest@@@std@@YAXPAVCTestQuest@@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_M_clear@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@IAEXXZ

@@ -1,0 +1,69 @@
+moves 66 expected 66
+
+MOVE	0041cc11	agree_unverified	->	agree_pdb	1	?ProcessEvent@CControllerDisconnect@NUISystem@@UAEXW4EEvent@2@@Z
+MOVE	0042982f	standin	->	agree_pdb	1	??_GCControllerDisconnect@NUISystem@@W3AEPAXI@Z
+MOVE	00429837	standin	->	agree_std	1	??_GCControllerDisconnect@NUISystem@@WBI@AEPAXI@Z
+MOVE	0042983f	standin	->	agree_pdb	1	??_GCYesNo@NUISystem@@W3AEPAXI@Z
+MOVE	00429847	standin	->	agree_std	1	??_GCYesNo@NUISystem@@WBI@AEPAXI@Z
+MOVE	0042984f	standin	->	agree_pdb	1	??_GCOk@NUISystem@@W3AEPAXI@Z
+MOVE	00429857	standin	->	agree_std	1	??_GCOk@NUISystem@@WBI@AEPAXI@Z
+MOVE	004298f3	split_unknown	->	agree_pdb	1	??_GCYesNo@NUISystem@@UAEPAXI@Z
+MOVE	0042990f	split_unknown	->	agree_pdb	1	??_GCOk@NUISystem@@UAEPAXI@Z
+MOVE	0042992b	split_unknown	->	agree_pdb	1	??_GCControllerDisconnect@NUISystem@@UAEPAXI@Z
+MOVE	004aa0d0	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAVCTestQuest@@IV1@@std@@YIPAVCTestQuest@@PAV1@IABV1@ABU__false_type@0@@Z
+MOVE	004adb50	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@IAEXPAVCTestQuest@@ABV3@ABU__false_type@2@I_N@Z
+MOVE	0052ccf0	split_fixable	->	agree_pdb	1	??1CChangingStateComponent@NUISystem@@UAE@XZ
+MOVE	00582027	split_fixable	->	agree_pdb	1	?GetQuickAccessNextFreeSlot@CTCInventory@@QBEJJ@Z
+MOVE	005bfcd9	split_fixable	->	agree_pdb	1	??0CCategory@NInventory@@QAE@V?$CDefPointer@$$CBVCInventoryCategoryDef@@@@PAVCTCInventoryBase@1@J@Z
+MOVE	005c024a	split_fixable	->	agree_pdb	1	?AddCategory@CTCInventoryBase@NInventory@@IAEXPAV12@JPAVCThing@@@Z
+MOVE	005c0c99	split_fixable	->	agree_pdb	1	??$GetDef@VCInventoryCategoryDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCInventoryCategoryDef@@@@@Z
+MOVE	005c2aa9	split_unknown	->	split_fixable	2	?resize@?$vector@VCItem@NInventory@@@std@@QAEXI@Z
+MOVE	005d8978	split_fixable	->	agree_pdb	1	??$TransferMap@JK@CPersistContext@@QAEXPBDAAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABJ@Z
+MOVE	005d8c6a	split_unknown	->	agree_pdb	1	??$TransferMap@JK@CPersistContext@@QAEXPBDAAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z
+MOVE	005edea3	split_fixable	->	agree_pdb	1	?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z
+MOVE	005eef84	split_fixable	->	agree_pdb	1	?ForceAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z
+MOVE	005f3eca	standin	->	agree_pdb	1	?ForceAllAbilitiesToLevel@CTCInventoryAbilities@@QAEXJ@Z
+MOVE	005f3f14	standin	->	agree_pdb	1	?ForceAllAbilitiesToNextLevel@CTCInventoryAbilities@@QAEXXZ
+MOVE	005f79bd	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAW4EHeroAbility@@PAW41@@std@@YIPAW4EHeroAbility@@PAW41@00ABU__false_type@0@@Z
+MOVE	005f7c13	split_unknown	->	agree_std	1	??$__copy_backward@PAW4EHeroAbility@@PAW41@H@std@@YIPAW4EHeroAbility@@PAW41@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	005f8220	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAW4EHeroAbility@@IW41@@std@@YIPAW4EHeroAbility@@PAW41@IABW41@@Z
+MOVE	005f82fb	standin	->	agree_std	1	??$__copy_backward_ptrs@PAW4EHeroAbility@@PAW41@@std@@YIPAW4EHeroAbility@@PAW41@00ABU__false_type@0@@Z
+MOVE	0061a8a0	split_fixable	->	agree_pdb	1	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z
+MOVE	00623390	split_unknown	->	agree_std	1	??$__copy_backward@PAVCTestQuest@@PAV1@H@std@@YIPAVCTestQuest@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00623e90	split_unknown	->	agree_std	1	??$__unguarded_linear_insert@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@V1@VCTestQuestNameCompare@@@Z
+MOVE	00624760	agree_unverified	->	agree_std	1	??$__linear_insert@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0V1@VCTestQuestNameCompare@@@Z
+MOVE	00624a30	split_fixable	->	agree_pdb	1	??4?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	00624c90	split_unknown	->	agree_std	1	??$__insertion_sort@PAVCTestQuest@@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@@Z
+MOVE	006257c0	split_unknown	->	agree_std	1	??$sort@PAVCTestQuest@@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@@Z
+MOVE	00657ba0	split_fixable	->	agree_pdb	1	?GetExpressionPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@IAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+MOVE	006b56f0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PBUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PBU123@0PAU123@ABU__false_type@0@@Z
+MOVE	006b62b0	split_fixable	->	agree_pdb	1	??0CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAE@ABV01@@Z
+MOVE	006b6710	split_unknown	->	agree_std	1	??$__uninitialized_copy@PBVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PBV12@0PAV12@ABU__false_type@0@@Z
+MOVE	00885ca0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@00ABU__false_type@0@@Z
+MOVE	00885d90	split_unknown	->	agree_pdb	1	??$fill@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@U123@@std@@YIXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0ABU123@@Z
+MOVE	00885dd0	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@IU123@@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@IABU123@@Z
+MOVE	00885e60	split_unknown	->	agree_std	1	??$__copy_backward@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@H@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00888ee0	split_unknown	->	agree_pdb	1	??4?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	00889010	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@IAEXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@ABU345@ABU__false_type@2@I_N@Z
+MOVE	008890f0	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@IABU345@@Z
+MOVE	00889230	split_unknown	->	agree_std	1	??$__uninitialized_fill_n@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@IV12@@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@IABV12@ABU__false_type@0@@Z
+MOVE	00889300	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z
+MOVE	008893d0	split_unknown	->	agree_std	1	??$__copy_backward@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@H@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	008895f0	split_unknown	->	agree_std	1	??$fill@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V12@@std@@YIXPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0ABV12@@Z
+MOVE	00889b20	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@IAEXPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@ABV34@ABU__false_type@2@I_N@Z
+MOVE	00889da0	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEXPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@IABV34@@Z
+MOVE	008d4a90	split_unknown	->	agree_pdb	1	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithFlourish@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithFlourish@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z
+MOVE	008d4b50	split_unknown	->	agree_pdb	1	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithDecapitate@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithDecapitate@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z
+MOVE	008d4c10	split_unknown	->	agree_pdb	1	??$GetEvent@VCEventHitBySpecialAbility@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithDecapitate@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBySpecialAbility@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithDecapitate@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z
+MOVE	008d4e30	split_unknown	->	agree_pdb	1	??$GetEvent@VCEventHitThing@NEntityEvents@@V?$CFilter_Bind3@VCEventFilter_HitThingWithFlourish@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@4@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitThing@NEntityEvents@@ABV?$CFilter_Bind3@VCEventFilter_HitThingWithFlourish@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@4@@@@Z
+MOVE	008e60d0	split_unknown	->	agree_pdb	1	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+MOVE	0122f854	standin	->	agree_pdb	1	
+MOVE	0122f85c	standin	->	agree_pdb	1	
+MOVE	0122f884	standin	->	agree_pdb	1	
+MOVE	0122fac8	standin	->	agree_pdb	1	
+MOVE	0122fad0	standin	->	agree_pdb	1	
+MOVE	0122faf4	standin	->	agree_pdb	1	
+MOVE	0122fd34	standin	->	agree_pdb	1	
+MOVE	0122fd3c	standin	->	agree_pdb	1	
+MOVE	0122fd64	standin	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

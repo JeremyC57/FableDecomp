@@ -1,0 +1,10 @@
+??0?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAE@ABV0@@Z
+??0?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAEXXZ
+?end@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEPAVCCategory@NInventory@@XZ

@@ -1,0 +1,13 @@
+# leaf ?MsgIsHitByWithDecapitate@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?LastFrame@@YAJPAUActiveQuest@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?CurrentFrame@@YAJPAUActiveQuest@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CIsEventCreatedAfter@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CIsEventCreatedBeforeOrOn@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CIsHitEventHitByThingWithScriptName@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CEventFilter_HitWithDecapitate@@QAE@_N@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIsHitEventHitByThingWithScriptName@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$CFilter_Bind4@UCIsHitEventHitByThingWithScriptName@@UCEventFilter_HitWithDecapitate@@UCIsEventCreatedBeforeOrOn@@UCIsEventCreatedAfter@@@@QAE@ABUCIsHitEventHitByThingWithScriptName@@ABUCEventFilter_HitWithDecapitate@@ABUCIsEventCreatedBeforeOrOn@@ABUCIsEventCreatedAfter@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	103	-	n	n	??$HasEventFor@UCEventHitBy@@@@YA_NPBUCTCEntityEventsNative@@ABVCCharString@@ABUCEventFilter_HitWithDecapitate@@JJ@Z
+NOADDR	NOADDR	-	-	pickany	103	-	n	n	??$HasEventFor@UCEventKilledBy@@@@YA_NPBUCTCEntityEventsNative@@ABVCCharString@@ABUCEventFilter_HitWithDecapitate@@JJ@Z

@@ -1,0 +1,4 @@
+# leaf ?GetQuickAccessNextFreeSlot@CTCInventory@@QBEJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+EQ	EQ	0058509f	b,c	strong	64	64	n	n	?OnItemAdded@CTCInventory@@MAEXJ_N0@Z

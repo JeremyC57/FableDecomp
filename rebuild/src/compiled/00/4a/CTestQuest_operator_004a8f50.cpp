@@ -1,39 +1,19 @@
-// CTestQuest::operator=(const CTestQuest& other) -- assignment: the six CCharString members assigned in order and ColourIndex copied; returns *this
-// Leaf: ??4CTestQuest
-// Retail: Fable.exe @ 0x004A8F50, 87 bytes (+ int3 padding). Callees: CCharString::operator=(const CCharString&) @ 0x0099EFB0 (six times).
-// Layout: PDB CTestQuest (0x1c bytes, no vtable): QuestName +0, HSPName +4, ColourIndex +8, DisplayName +0xc,
-// IniFile +0x10, OutiFile +0x14, QuestCardDefName +0x18 (no engine header; modelled locally with the PDB names).
-// Shape: memberwise in declaration order with the source pointer in edi; the ColourIndex dword is copied between the
-// second and third string calls, its load scheduled before the `lea` of the next source member; the last source address
-// is formed with `add edi,18h`. Written out by hand: the DDK out-lines the compiler-generated
-// copy/assignment of a record whose members have their own (out-of-line) copy operations.
-class CCharString { public:
-    void* m_pData;
-    CCharString(const CCharString& other);             // 0x0099EC30
-    const CCharString& operator=(const CCharString& other);  // 0x0099EFB0
-};
+// CTestQuest::operator=(const CTestQuest& other) -- assignment: the six CCharString members in declaration order, ColourIndex copied between the second and the third
+// Leaf: ??4CTestQuest@@QAEAAV0@ABV0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004A8F50, 87 bytes. Callee: CCharString::operator=(const CCharString&) 0x0099EFB0 (six times).
+// Name: Ego_r.pdb ??4CTestQuest@@QAEAAV0@ABV0@@Z. Class: engine/CTestQuest.h (Ego_r.pdb, 28 bytes, no vtable).
+// Shape: the source pointer stays in edi; the ColourIndex dword is copied between the second and the third call.
+// Kind: the body stands inline in the class (FABLE_RETAIL_CTESTQUEST_ASSIGN_INLINE_BODY), so this home is a pick-any copy. The landed rows that copy CTestQuest records
+//   emit the same function as a pick-any copy. Was a strong definition over a class written out in the row.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTESTQUEST_ASSIGN_INLINE_BODY
+#include "fable_string.h"
+#include "engine/CTestQuest.h"
 
-class CTestQuest {
-public:
-    CCharString QuestName;                         // +0x00
-    CCharString HSPName;                           // +0x04
-    long        ColourIndex;                       // +0x08
-    CCharString DisplayName;                       // +0x0c
-    CCharString IniFile;                           // +0x10
-    CCharString OutiFile;                          // +0x14
-    CCharString QuestCardDefName;                  // +0x18
-    CTestQuest(const CTestQuest& other);
-    CTestQuest& operator=(const CTestQuest& other);
-};
-
-CTestQuest& CTestQuest::operator=(const CTestQuest& other)
+namespace {
+// Fidelity: scaffolding, not retail. It makes the compiler emit the inline operator as a COMDAT. Internal to this TU (hashed name), never called.
+void EmitAssignment(CTestQuest* target, const CTestQuest& source)
 {
-    QuestName = other.QuestName;
-    HSPName = other.HSPName;
-    ColourIndex = other.ColourIndex;
-    DisplayName = other.DisplayName;
-    IniFile = other.IniFile;
-    OutiFile = other.OutiFile;
-    QuestCardDefName = other.QuestCardDefName;
-    return *this;
+    target->CTestQuest::operator=(source);
+}
 }

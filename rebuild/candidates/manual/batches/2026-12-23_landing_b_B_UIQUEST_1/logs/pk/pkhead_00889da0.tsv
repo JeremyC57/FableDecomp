@@ -1,0 +1,10 @@
+# leaf ?_M_fill_insert@?$vector@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@QAEXPAUCEnvironmentThemePriorityStackEntry@2@IABU32@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@N00889da0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@N00889da0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1ThemeVector@N00889da0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??1CEnvironmentThemePriorityStackEntry@N00889da0@@QAE@XZ
+NEQ	NEQ	00889300	a	pickany	53	90	y	y	??$__uninitialized_copy@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@YIPAUCEnvironmentThemePriorityStackEntry@0@PAU10@00ABU__false_type@0@@Z
+NEQ	NEQ	008895f0	a	pickany	37	82	y	y	??$fill@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@YIXPAUCEnvironmentThemePriorityStackEntry@0@0ABU10@@Z
+NEQ	NEQ	00889230	a	pickany	40	86	y	y	??$__uninitialized_fill_n@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@YIPAUCEnvironmentThemePriorityStackEntry@0@PAU10@IABU10@ABU__false_type@0@@Z
+NEQ	NEQ	008893d0	a	pickany	67	112	y	y	??$__copy_backward@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@YIPAUCEnvironmentThemePriorityStackEntry@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_backward_ptrs@UCEnvironmentThemePriorityStackEntry@N00889da0@@@N00889da0@@YAPAUCEnvironmentThemePriorityStackEntry@0@PAU10@00ABU__false_type@0@@Z

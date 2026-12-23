@@ -1,0 +1,4 @@
+# leaf ?GetAbilityMaximumLevel@CTCInventoryAbilities_Retail@@QAEJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CLongVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACAbilityEntryVector@@QAEAAUSAbilityEntry@@K@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$Min@J@@YAABJABJ0@Z

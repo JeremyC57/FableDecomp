@@ -1,0 +1,6 @@
+# leaf ?ForceAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CLongVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACAbilityEntryVector@@QAEAAUSAbilityEntry@@K@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACAbilityEntryVector@@QBEABUSAbilityEntry@@K@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$Min@J@@YAABJABJ0@Z
+EQ	EQ	005edea3	a,b,c	strong	72	72	y	y	?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z

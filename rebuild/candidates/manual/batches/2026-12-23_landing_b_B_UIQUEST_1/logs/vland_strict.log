@@ -1,0 +1,95 @@
+addr       parity           behav  name
+0041cadc   RELOCATION_MATCH PASS   CYesNo
+0041cc11   MATCH            PASS   ProcessEvent
+0042983f   WARN RELOC_NAME: ??_ECYesNo@NUISystem@@UAEPAXI@Z -> 004298f3 labelled 'NUISystem::CYesNo::`scalar_deleting_destructor''
+0042983f   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+00429857   WARN RELOC_NAME: ??_ECOk@NUISystem@@UAEPAXI@Z -> 0042990f labelled 'NUISystem::COk::`scalar_deleting_destructor''
+00429857   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+0042992b   WARN STANDIN_LEAF ??_GCControllerDisconnect@NUISystem@@UAEPAXI@Z (catalog NUISystem::CControllerDisconnect::`scalar_deleting_destructor'; names another function)
+0042992b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005f3eca   RELOCATION_MATCH PASS   ForceAllAbilitiesToLevel
+005f79bd   MATCH            PASS   __uninitialized_copy
+005f9495   RELOCATION_MATCH PASS   _M_insert_overflow
+00623390   RELOCATION_MATCH PASS   CopyBackward_SStringRecord1C_00623390
+00885dd0   MATCH            PASS   uninitialized_fill_n
+008890f0   WARN RELOC_NAME: ??$__uninitialized_copy@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@00ABU__false_type@0@@Z -> 00885ca0 labelled 'std::__uninitialized_copy<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight*>'
+008890f0   WARN RELOC_NAME: ??$__copy_backward@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@H@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@00ABUrandom_access_iterator_tag@0@PAH@Z -> 00885e60 labelled 'std::__copy_backward<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight*>'
+008890f0   WARN RELOC_NAME: ??$fill@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@U123@@std@@YIXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0ABU123@@Z -> 00885d90 labelled 'std::fill<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight*>'
+008890f0   RELOCATION_MATCH PASS   _M_fill_insert
+008d17b0   RELOCATION_MATCH PASS   MsgPerformedSuccessfulFlourish
+
+WINS: 12
+  0041cadc RELOCATION_MATCH NUISystem::CYesNo::??0CYesNo@NUISystem@@QAE@J@Z
+  0041cc11 MATCH NUISystem::CControllerDisconnect::?ProcessEvent@CControllerDisconnect@NUISystem@@UAEXW4EEvent@2@@Z
+  0042983f RELOCATION_MATCH NUISystem::CYesNo::??_ECYesNo@NUISystem@@W3AEPAXI@Z
+  00429857 RELOCATION_MATCH NUISystem::COk::??_ECOk@NUISystem@@WBI@AEPAXI@Z
+  0042992b RELOCATION_MATCH NUISystem::CControllerDisconnect::??_GCControllerDisconnect@NUISystem@@UAEPAXI@Z
+  005f3eca RELOCATION_MATCH CTCInventoryAbilities::?ForceAllAbilitiesToLevel@CTCInventoryAbilities@@QAEXJ@Z
+  005f79bd MATCH std::??$__uninitialized_copy@PAW4EHeroAbility@@PAW41@@std@@YIPAW4EHeroAbility@@PAW41@00ABU__false_type@0@@Z
+  005f9495 RELOCATION_MATCH std::vector<EHeroAbility>::?_M_insert_overflow@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z
+  00623390 RELOCATION_MATCH _global::??$__copy_backward@PAVCTestQuest@@PAV1@H@std@@YIPAVCTestQuest@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00885dd0 MATCH std::??$uninitialized_fill_n@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@IU123@@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@IABU123@@Z
+  008890f0 RELOCATION_MATCH std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight>::?_M_fill_insert@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@IABU345@@Z
+  008d17b0 RELOCATION_MATCH CGameScriptThing::?MsgPerformedSuccessfulFlourish@CGameScriptThing@@UBE_NXZ
+addr       parity           behav  name
+0041cb70   RELOCATION_MATCH PASS   COk
+0042982f   WARN RELOC_NAME: ??_ECControllerDisconnect@NUISystem@@UAEPAXI@Z -> 0042992b labelled 'NUISystem::CControllerDisconnect::`scalar_deleting_destructor''
+0042982f   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+00429847   WARN RELOC_NAME: ??_ECYesNo@NUISystem@@UAEPAXI@Z -> 004298f3 labelled 'NUISystem::CYesNo::`scalar_deleting_destructor''
+00429847   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+004298f3   WARN STANDIN_LEAF ??_GCYesNo@NUISystem@@UAEPAXI@Z (catalog NUISystem::CYesNo::`scalar_deleting_destructor'; names another function)
+004298f3   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004a0d90   RELOCATION_MATCH PASS   LoadQuestsFromFile
+005f3f14   RELOCATION_MATCH PASS   ForceAllAbilitiesToNextLevel
+005f8220   MATCH            PASS   uninitialized_fill_n<EHeroAbility*, unsigned int, EHeroAbility>
+005f9633   RELOCATION_MATCH PASS   _M_fill_insert
+006689e0   RELOCATION_MATCH PASS   operator()
+00885e60   MATCH            PASS   CThemeWeight*>
+008893d0   RELOCATION_MATCH PASS   CEnvironmentThemePriorityStackEntry*>
+008e57d0   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 008e60d0 labelled '_global::GetAllThingsInRoughArea<CThing, std::vector<CThing*>, CFilter_Bind3<..> >'
+008e57d0   RELOCATION_MATCH PASS   GetPossibleInteractedWithList
+
+WINS: 12
+  0041cb70 RELOCATION_MATCH NUISystem::COk::??0COk@NUISystem@@QAE@J@Z
+  0042982f RELOCATION_MATCH NUISystem::CControllerDisconnect::??_ECControllerDisconnect@NUISystem@@W3AEPAXI@Z
+  00429847 RELOCATION_MATCH NUISystem::CYesNo::??_ECYesNo@NUISystem@@WBI@AEPAXI@Z
+  004298f3 RELOCATION_MATCH NUISystem::CYesNo::??_GCYesNo@NUISystem@@UAEPAXI@Z
+  004a0d90 RELOCATION_MATCH CWorld::?LoadQuestsFromFile@CWorld@@QAEXAAVCAFile@@_N@Z
+  005f3f14 RELOCATION_MATCH CTCInventoryAbilities::?ForceAllAbilitiesToNextLevel@CTCInventoryAbilities@@QAEXXZ
+  005f8220 MATCH std::??$uninitialized_fill_n@PAW4EHeroAbility@@IW41@@std@@YIPAW4EHeroAbility@@PAW41@IABW41@@Z
+  005f9633 RELOCATION_MATCH std::vector<EHeroAbility>::?_M_fill_insert@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@IABW43@@Z
+  006689e0 RELOCATION_MATCH CThingFilter_OverlappingSphere::??RCThingFilter_OverlappingSphere@@QBE_NABVCThing@@@Z
+  00885e60 MATCH std::??$__copy_backward@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@H@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@00ABUrandom_access_iterator_tag@0@PAH@Z
+  008893d0 RELOCATION_MATCH std::??$__copy_backward@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@H@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  008e57d0 RELOCATION_MATCH CTCPhysicsStandard::?GetPossibleInteractedWithList@CTCPhysicsStandard@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@M@Z
+addr       parity           behav  name
+0041cbe4   RELOCATION_MATCH PASS   CControllerDisconnect
+00429837   WARN RELOC_NAME: ??_ECControllerDisconnect@NUISystem@@UAEPAXI@Z -> 0042992b labelled 'NUISystem::CControllerDisconnect::`scalar_deleting_destructor''
+00429837   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+0042984f   WARN RELOC_NAME: ??_ECOk@NUISystem@@UAEPAXI@Z -> 0042990f labelled 'NUISystem::COk::`scalar_deleting_destructor''
+0042984f   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+0042990f   WARN STANDIN_LEAF ??_GCOk@NUISystem@@UAEPAXI@Z (catalog NUISystem::COk::`scalar_deleting_destructor'; names another function)
+0042990f   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005f1b10   WARN RELOC_NAME: ??0?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@ABV?$allocator@W4EHeroAbility@@@1@@Z -> 005f88ed labelled 'std_CircularList_Construct'
+005f1b10   RELOCATION_MATCH PASS   ConstructPCMagicList
+005f519f   WARN RELOC_NAME: ??0?$_List_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@@Z -> 005f8944 labelled 'StdList_Construct_005f8944'
+005f519f   RELOCATION_MATCH PASS   ConstructScreen
+005f82fb   RELOCATION_MATCH PASS   __copy_backward_ptrs<EHeroAbility*, EHeroAbility*>
+0061ad60   RELOCATION_MATCH PASS   DrawActiveTestQuests
+00885d90   MATCH            PASS   CThemeWeight*>
+00888ee0   WARN RELOC_NAME: ??$__uninitialized_copy@PBUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PBU123@0PAU123@ABU__false_type@0@@Z -> 006b56f0 labelled '_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,unsigned_int*,std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,unsigned_int*,std::allocator<unsigned_int>_>'
+00888ee0   RELOCATION_MATCH PASS   operator=
+008d1330   RELOCATION_MATCH PASS   MsgIsHitByWithFlourish
+
+WINS: 11
+  0041cbe4 RELOCATION_MATCH NUISystem::CControllerDisconnect::??0CControllerDisconnect@NUISystem@@QAE@J@Z
+  00429837 RELOCATION_MATCH NUISystem::CControllerDisconnect::??_ECControllerDisconnect@NUISystem@@WBI@AEPAXI@Z
+  0042984f RELOCATION_MATCH NUISystem::COk::??_ECOk@NUISystem@@W3AEPAXI@Z
+  0042990f RELOCATION_MATCH NUISystem::COk::??_GCOk@NUISystem@@UAEPAXI@Z
+  005f1b10 RELOCATION_MATCH CTCInventoryAbilities::?ConstructPCMagicList@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+  005f519f RELOCATION_MATCH CTCInventoryAbilities::?ConstructScreen@CTCInventoryAbilities@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+  005f82fb RELOCATION_MATCH std::??$__copy_backward_ptrs@PAW4EHeroAbility@@PAW41@@std@@YIPAW4EHeroAbility@@PAW41@00ABU__false_type@0@@Z
+  0061ad60 RELOCATION_MATCH CTCInventoryQuests::?DrawActiveTestQuests@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  00885d90 MATCH std::??$fill@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@U123@@std@@YIXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0ABU123@@Z
+  00888ee0 RELOCATION_MATCH std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight>::??4?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEAAV01@ABV01@@Z
+  008d1330 RELOCATION_MATCH CGameScriptThing::?MsgIsHitByWithFlourish@CGameScriptThing@@UBE_NABVCCharString@@@Z

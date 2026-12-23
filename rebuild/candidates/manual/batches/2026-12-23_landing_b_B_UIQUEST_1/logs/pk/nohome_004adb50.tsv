@@ -1,0 +1,12 @@
+??$_Construct@VCTestQuest@@V1@@std@@YAXPAVCTestQuest@@ABV1@@Z
+??$_Destroy@PAVCTestQuest@@@std@@YAXPAVCTestQuest@@0@Z
+??$_Destroy@VCTestQuest@@@std@@YAXPAVCTestQuest@@@Z
+??$__destroy@PAVCTestQuest@@V1@@std@@YAXPAVCTestQuest@@00@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+??_GCTestQuest@@QAEPAXI@Z
+?_M_clear@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@IAEXPAVCTestQuest@@00@Z
+?allocate@?$allocator@VCTestQuest@@@std@@QAEPAVCTestQuest@@IPBX@Z
+?deallocate@?$allocator@VCTestQuest@@@std@@QAEXPAVCTestQuest@@I@Z
+?size@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QBEIXZ

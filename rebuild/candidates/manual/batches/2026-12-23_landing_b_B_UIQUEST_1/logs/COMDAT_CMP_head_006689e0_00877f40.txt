@@ -1,0 +1,7 @@
+selection	2	2	same
+size	112	112	same
+value	0	0	same
+bytes	fc89bc9dfd08b51f57c3bd46068e1099e442b6b1	fc89bc9dfd08b51f57c3bd46068e1099e442b6b1	same
+relocs	1	1	same
+  reloc	+18	type 20	?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z
+IDENTICAL

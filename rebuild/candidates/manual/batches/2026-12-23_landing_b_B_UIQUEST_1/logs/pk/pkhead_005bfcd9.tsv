@@ -1,0 +1,8 @@
+# leaf ??0CCategory_Retail@@QAE@VCDefPointer@@PAUCTCInventoryBase@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CDefPointer@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CItemVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NEQ	NEQ	004a9710	c	pickany	28	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z

@@ -1,0 +1,103 @@
+addr       parity           behav  name
+004a8f50   RELOCATION_MATCH PASS   operator=
+00582027   MATCH            PASS   GetQuickAccessNextFreeSlot
+005c0121   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005c0121   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+005c0121   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+005c0121   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005c0121   WARN SHARED_HEADER_AVAILABLE CCategory (engine/CCategory.h)
+005c0121   RELOCATION_MATCH PASS   OnCreate
+005d7fab   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+005d7fab   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+005d7fab   RELOCATION_MATCH PASS   OnSerialise
+005eeee6   RELOCATION_MATCH PASS   UpgradeAbility
+0061a9d0   RELOCATION_MATCH PASS   MoveToNextTestQuest
+0061ac60   RELOCATION_MATCH PASS   DeactivateSelectedTestQuest
+00624c90   RELOCATION_MATCH PASS   __insertion_sort<CTestQuest*, CTestQuestNameCompare>
+006b62b0   RELOCATION_MATCH PASS   CEnvironmentThemePriorityStackEntry
+00885ca0   MATCH            PASS   CThemeWeight*>
+008895f0   RELOCATION_MATCH PASS   fill
+008d1440   RELOCATION_MATCH PASS   MsgIsHitByWithDecapitate
+008d4c10   RELOCATION_MATCH PASS   GetEvent
+008d1330   RELOCATION_MATCH PASS   MsgIsHitByWithFlourish
+
+WINS: 14
+  004a8f50 RELOCATION_MATCH CTestQuest::??4CTestQuest@@QAEAAV0@ABV0@@Z
+  00582027 MATCH CTCInventory::?GetQuickAccessNextFreeSlot@CTCInventory@@QBEJJ@Z
+  005c0121 RELOCATION_MATCH NInventory::CTCInventoryBase::?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ
+  005d7fab RELOCATION_MATCH CTCInventoryStats::?OnSerialise@CTCInventoryStats@@UAEXAAVCPersistContext@@_N@Z
+  005eeee6 RELOCATION_MATCH CTCInventoryAbilities::?UpgradeAbility@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z
+  0061a9d0 RELOCATION_MATCH CTCInventoryQuests::?MoveToNextTestQuest@CTCInventoryQuests@@QAEXXZ
+  0061ac60 RELOCATION_MATCH CTCInventoryQuests::?DeactivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ
+  00624c90 RELOCATION_MATCH std::??$__insertion_sort@PAVCTestQuest@@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@@Z
+  006b62b0 RELOCATION_MATCH NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::??0CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAE@ABV01@@Z
+  00885ca0 MATCH std::??$__uninitialized_copy@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@00ABU__false_type@0@@Z
+  008895f0 RELOCATION_MATCH std::??$fill@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V12@@std@@YIXPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0ABV12@@Z
+  008d1440 RELOCATION_MATCH CGameScriptThing::?MsgIsHitByWithDecapitate@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d4c10 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventHitBySpecialAbility@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithDecapitate@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBySpecialAbility@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithDecapitate@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z
+  008d1330 RELOCATION_MATCH CGameScriptThing::?MsgIsHitByWithFlourish@CGameScriptThing@@UBE_NABVCCharString@@@Z
+addr       parity           behav  name
+004aa0d0   RELOCATION_MATCH PASS   __uninitialized_fill_n
+0058509f   RELOCATION_MATCH PASS   OnItemAdded
+005c024a   RELOCATION_MATCH PASS   AddCategory
+005d8c6a   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+005d8c6a   RELOCATION_MATCH PASS   TransferMap<long, unsigned long>
+005eef84   RELOCATION_MATCH PASS   ForceAbilityLevelTo
+0061aa80   RELOCATION_MATCH PASS   MoveToPreviousTestQuest
+00623e90   RELOCATION_MATCH PASS   __unguarded_linear_insert<CTestQuest*, CTestQuest, CTestQuestNameCompare>
+00657ba0   RELOCATION_MATCH PASS   GetExpressionPositionMapping
+006b6710   RELOCATION_MATCH PASS   __uninitialized_copy
+00889300   RELOCATION_MATCH PASS   __uninitialized_copy
+00889650   RELOCATION_MATCH PASS   CEnvironmentThemePriorityStackEntry*,int>
+008d4a90   RELOCATION_MATCH PASS   GetEvent
+008d4e30   RELOCATION_MATCH PASS   GetEvent
+008d17b0   RELOCATION_MATCH PASS   MsgPerformedSuccessfulFlourish
+
+WINS: 14
+  004aa0d0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCTestQuest@@IV1@@std@@YIPAVCTestQuest@@PAV1@IABV1@ABU__false_type@0@@Z
+  0058509f RELOCATION_MATCH CTCInventory::?OnItemAdded@CTCInventory@@MAEXJ_N0@Z
+  005c024a RELOCATION_MATCH NInventory::CTCInventoryBase::?AddCategory@CTCInventoryBase@NInventory@@IAEXPAV12@JPAVCThing@@@Z
+  005d8c6a RELOCATION_MATCH CPersistContext::??$TransferMap@JK@CPersistContext@@QAEXPBDAAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z
+  005eef84 RELOCATION_MATCH CTCInventoryAbilities::?ForceAbilityLevelTo@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z
+  0061aa80 RELOCATION_MATCH CTCInventoryQuests::?MoveToPreviousTestQuest@CTCInventoryQuests@@QAEXXZ
+  00623e90 RELOCATION_MATCH std::??$__unguarded_linear_insert@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@V1@VCTestQuestNameCompare@@@Z
+  00657ba0 RELOCATION_MATCH NPlayerGui::CDrawAbilityButtonsPC::?GetExpressionPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@IAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+  006b6710 RELOCATION_MATCH std::??$__uninitialized_copy@PBVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PBV12@0PAV12@ABU__false_type@0@@Z
+  00889300 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z
+  00889650 RELOCATION_MATCH std::??$__copy@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@H@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  008d4a90 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithFlourish@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithFlourish@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z
+  008d4e30 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventHitThing@NEntityEvents@@V?$CFilter_Bind3@VCEventFilter_HitThingWithFlourish@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@4@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitThing@NEntityEvents@@ABV?$CFilter_Bind3@VCEventFilter_HitThingWithFlourish@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@4@@@@Z
+  008d17b0 RELOCATION_MATCH CGameScriptThing::?MsgPerformedSuccessfulFlourish@CGameScriptThing@@UBE_NXZ
+addr       parity           behav  name
+004adb50   RELOCATION_MATCH PASS   _M_insert_overflow
+005bfcd9   RELOCATION_MATCH PASS   CCategory
+005c0c99   RELOCATION_MATCH PASS   GetDef<CInventoryCategoryDef>
+005edea3   RELOCATION_MATCH PASS   GetAbilityMaximumLevel
+0061a8a0   RELOCATION_MATCH PASS   GetTestQuestsToDisplay
+0061ab30   RELOCATION_MATCH PASS   ActivateSelectedTestQuest
+00624760   RELOCATION_MATCH PASS   __linear_insert<CTestQuest*, CTestQuest, CTestQuestNameCompare>
+00657d90   RELOCATION_MATCH PASS   DrawExpressionList
+006fe5b0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+006fe5b0   RELOCATION_MATCH PASS   operator()<CThingGameObject>
+00889440   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00889440   WARN SHARED_HEADER_AVAILABLE CEnvironmentThemePriorityStackEntry (engine/CEnvironmentThemePriorityStackEntry.h)
+00889440   RELOCATION_MATCH PASS   resize
+00889da0   WARN RELOC_NAME: ??$__copy_backward@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@H@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z -> 008893d0 labelled 'std::__copy_backward<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry*>'
+00889da0   RELOCATION_MATCH PASS   _M_fill_insert
+008d4b50   RELOCATION_MATCH PASS   GetEvent
+008e60d0   RELOCATION_MATCH PASS   vector<CThing*>, CFilter_Bind3<..> >
+
+WINS: 13
+  004adb50 RELOCATION_MATCH std::vector<CTestQuest>::?_M_insert_overflow@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@IAEXPAVCTestQuest@@ABV3@ABU__false_type@2@I_N@Z
+  005bfcd9 RELOCATION_MATCH NInventory::CCategory::??0CCategory@NInventory@@QAE@V?$CDefPointer@$$CBVCInventoryCategoryDef@@@@PAVCTCInventoryBase@1@J@Z
+  005c0c99 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCInventoryCategoryDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCInventoryCategoryDef@@@@@Z
+  005edea3 RELOCATION_MATCH CTCInventoryAbilities::?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z
+  0061a8a0 RELOCATION_MATCH CTCInventoryQuests::?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z
+  0061ab30 RELOCATION_MATCH CTCInventoryQuests::?ActivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ
+  00624760 RELOCATION_MATCH std::??$__linear_insert@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0V1@VCTestQuestNameCompare@@@Z
+  00657d90 RELOCATION_MATCH NPlayerGui::CDrawAbilityButtonsPC::?DrawExpressionList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z
+  006fe5b0 RELOCATION_MATCH CFilter_Bind2::??$?RVCThingGameObject@@@?$CFilter_Bind2@VCThingFilter_MinAllowedRadius@@VCThingFilter_OverlappingSphere@@@@QBE_NABVCThingGameObject@@@Z
+  00889440 RELOCATION_MATCH std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight>::?resize@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEXIABUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@Z
+  00889da0 RELOCATION_MATCH std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry>::?_M_fill_insert@?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEXPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@IABV34@@Z
+  008d4b50 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithDecapitate@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitWithDecapitate@?A0x70a0c557@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z
+  008e60d0 RELOCATION_MATCH _global::??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z

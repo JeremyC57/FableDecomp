@@ -15,9 +15,15 @@ public:
 // the first new virtual after CChangingStateComponent 0..141, as CYesNo::SetYesCallBack). Declaration only.
     virtual void SetOkCallBack(void (__fastcall* callback)());      // slot 142, 0x0041CBD7
 #endif // FABLE_RETAIL_COK_VSLOTS
+#ifdef FABLE_RETAIL_COK_OVERRIDES
+    // Per-TU opt-in (Ego_r.pdb / FableWin.pdb): the overrides that the vftable of the constructor's object names. Declarations only, no new slot.
+public:
+    virtual void ProcessEvent(EEvent event);                        // 0x0041CB9D
+    virtual void ChangeState(unsigned long state);                  // 0x0042D65B
+#endif
 protected:
     void (*OkCallback)();                                           // +0x15c (Ego_r +0x18c, a __cdecl void function pointer)
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NUISystem::COk) == 0x160);
+FABLE_STATIC_ASSERT_AT(22, sizeof(NUISystem::COk) == 0x160);
 #endif

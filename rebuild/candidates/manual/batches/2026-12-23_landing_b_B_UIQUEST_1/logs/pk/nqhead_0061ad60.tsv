@@ -1,0 +1,5 @@
+00484ff9	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ
+0048548b	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ
+004adb50	?_M_insert_overflow@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@IAEXPAVCTestQuest@@ABV3@ABU__false_type@2@I_N@Z
+0061a8a0	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z
+00624a30	??4?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEAAV01@ABV01@@Z

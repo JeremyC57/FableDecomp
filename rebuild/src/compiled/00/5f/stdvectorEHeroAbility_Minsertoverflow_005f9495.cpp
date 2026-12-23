@@ -1,5 +1,5 @@
 // std::vector<EHeroAbility>::_M_insert_overflow(pointer position, const EHeroAbility& x, const __false_type&, unsigned int fill_len, bool atend) -- STLport grow-and-insert for a 4-byte enum vector: allocate max(2*size, size+fill_len) slots, copy the prefix, place fill_len copies of x, copy the suffix unless appending, free the old block
-// Leaf: ?_M_insert_overflow@
+// Leaf: ?_M_insert_overflow@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005F9495, 180 bytes, `ret 14h`; callers: _M_fill_insert 0x005F9633 (this
 //   chunk) and push_back 0x005F9BCD (landed callers declare it as vector<EHeroAbility>::push_back).
 // Callees: malloc 0x00BFEA0E / free 0x00BFEA14 (the inline allocate / deallocate), __uninitialized_copy(first, last,
@@ -12,7 +12,6 @@
 //   the `atend` slot (`lea eax,[ebp+1Bh]`) thanks to the same-TU `__uninitialized_copy` body; `max` works on references
 //   (`lea ecx,[ebp+14h]` / `lea ecx,[ebp-4]`), the old size's frame word is reused for the new block.
 #include "fable_compiler.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #include <stddef.h>
 #include <new>
@@ -29,10 +28,10 @@ struct __false_type { __false_type() { } };
 // Same-TU stand-in for the out-of-line helper (its STLport body, tag unnamed and untouched): with it visible VC7.1
 // homes every empty tag over the dead `atend` byte, as retail.
 #pragma auto_inline(off)
-EHeroAbility* __fastcall __uninitialized_copy(const EHeroAbility* __first, const EHeroAbility* __last,
-                                              EHeroAbility* __result, const __false_type&)            // 0x005F79BD
+template <class _InputIter, class _ForwardIter>
+__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)   // 0x005F79BD
 {
-    EHeroAbility* __cur = __result;
+    _ForwardIter __cur = __result;
     for (; __first != __last; ++__first, ++__cur)
         new (__cur) EHeroAbility(*__first);
     return __cur;

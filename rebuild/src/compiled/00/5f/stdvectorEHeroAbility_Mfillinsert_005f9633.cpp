@@ -1,5 +1,5 @@
 // std::vector<EHeroAbility>::_M_fill_insert(EHeroAbility* position, unsigned int n, const EHeroAbility& x) -- STLport insert of n copies of x: slide the tail inside the spare capacity, or grow through _M_insert_overflow
-// Leaf: ?_M_fill_insert@
+// Leaf: ?_M_fill_insert@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@IABW43@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005F9633, 225 bytes, `ret 0Ch`; callers: the tail jump of insert(pos, n, x)
 //   0x005F9C4A and resize(n, x) 0x005F9DF8 (landed stdvector<EHeroAbility>::resize).
 // Callees (STLport `__fastcall` helpers of this /Gr TU): __uninitialized_copy(first, last, result, const __false_type&)
@@ -16,7 +16,6 @@
 //   `__uninitialized_copy` stand-in counts down in edx so edx is not assumed to survive the call -- retail re-reads
 //   `old_finish - n` and `old_finish` from their slots after it (a `first != last` stand-in keeps them in edx: 222 v 225).
 #include "fable_compiler.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #include <new>
 
@@ -28,26 +27,28 @@ struct __false_type { __false_type() { } };
 struct random_access_iterator_tag { random_access_iterator_tag() { } };
 
 #pragma auto_inline(off)
-EHeroAbility* __fastcall __uninitialized_copy(EHeroAbility* __first, EHeroAbility* __last, EHeroAbility* __result,
-                                              const __false_type&)                                       // 0x005F79BD
-{                                                        // stand-in (clobbers edx like an unknown callee)
-    EHeroAbility* __cur = __result;
-    for (int __n = int(__last - __first); __n > 0; --__n, ++__first, ++__cur)
+template <class _InputIter, class _ForwardIter>
+__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)   // 0x005F79BD
+{
+    _ForwardIter __cur = __result;
+    for (; __first != __last; ++__first, ++__cur)
         new (__cur) EHeroAbility(*__first);
     return __cur;
 }
-EHeroAbility* __fastcall __copy_backward(EHeroAbility* __first, EHeroAbility* __last, EHeroAbility* __result,
-                                         const random_access_iterator_tag&, int*)                        // 0x005F7C13
+template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+__declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result,
+                                                                   const random_access_iterator_tag&, _Distance*)      // 0x005F7C13
 {
-    for (int __n = int(__last - __first); __n > 0; --__n)
+    for (_Distance __n = __last - __first; __n > 0; --__n)
         *--__result = *--__last;
     return __result;
 }
-EHeroAbility* __fastcall uninitialized_fill_n(EHeroAbility* __first, unsigned int __n, const EHeroAbility& __x)  // 0x005F8220
+template <class _ForwardIter, class _Size, class _Tp>
+__declspec(noinline) _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)     // 0x005F8220
 {
-    EHeroAbility* __cur = __first;
+    _ForwardIter __cur = __first;
     for (; __n > 0; --__n, ++__cur)
-        new (__cur) EHeroAbility(__x);
+        new (__cur) _Tp(__x);
     return __cur;
 }
 #pragma auto_inline(on)

@@ -1,0 +1,15 @@
+# leaf ?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXPAUCTestQuestVector@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CTestQuestLess@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CTestQuestVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CTestQuestVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CTestQuestVector@@QAEPAVCTestQuest@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CTestQuestVector@@QAEPAVCTestQuest@@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@CTestQuestVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??ACTestQuestVector@@QAEAAVCTestQuest@@K@Z
+NEQ	NEQ	004adb50	a	strong	96	226	y	y	?_M_insert_overflow@CTestQuestVector@@QAEXPAVCTestQuest@@ABV2@ABU__false_type@@K_N@Z
+NEQ	NEQ	00624a30	a	strong	89	345	y	y	??4CTestQuestVector@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?push_back@CTestQuestVector@@QAEXABVCTestQuest@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

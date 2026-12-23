@@ -1,0 +1,27 @@
+SELECTION_CHANGE 004298f3 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCYesNo@NUISystem@@UAEPAXI@Z
+SELECTION_CHANGE 0042990f NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCOk@NUISystem@@UAEPAXI@Z
+SELECTION_CHANGE 0042992b NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCControllerDisconnect@NUISystem@@UAEPAXI@Z
+SELECTION_CHANGE 004a8f50 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??4CTestQuest@@QAEAAV0@ABV0@@Z
+SELECTION_CHANGE 004aa0d0 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_fill_n@PAVCTestQuest@@IV1@@std@@YIPAVCTestQuest@@PAV1@IABV1@ABU__false_type@0@@Z
+SELECTION_CHANGE 004adb50 NODUPLICATES -> ANY NOT STATED (template) ?_M_insert_overflow@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@IAEXPAVCTestQuest@@ABV3@ABU__false_type@2@I_N@Z
+SELECTION_CHANGE 005c0c99 NODUPLICATES -> ANY NOT STATED (template) ??$GetDef@VCInventoryCategoryDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCInventoryCategoryDef@@@@@Z
+SELECTION_CHANGE 005d8c6a NODUPLICATES -> ANY NOT STATED (template) ??$TransferMap@JK@CPersistContext@@QAEXPBDAAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z
+SELECTION_CHANGE 005f79bd NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_copy@PAW4EHeroAbility@@PAW41@@std@@YIPAW4EHeroAbility@@PAW41@00ABU__false_type@0@@Z
+SELECTION_CHANGE 005f8220 NODUPLICATES -> ANY NOT STATED (template) ??$uninitialized_fill_n@PAW4EHeroAbility@@IW41@@std@@YIPAW4EHeroAbility@@PAW41@IABW41@@Z
+SELECTION_CHANGE 005f82fb NODUPLICATES -> ANY NOT STATED (template) ??$__copy_backward_ptrs@PAW4EHeroAbility@@PAW41@@std@@YIPAW4EHeroAbility@@PAW41@00ABU__false_type@0@@Z
+SELECTION_CHANGE 0061a8a0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z
+SELECTION_CHANGE 00623390 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_backward@PAVCTestQuest@@PAV1@H@std@@YIPAVCTestQuest@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 00623e90 NODUPLICATES -> ANY NOT STATED (template) ??$__unguarded_linear_insert@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@V1@VCTestQuestNameCompare@@@Z
+SELECTION_CHANGE 00624760 NODUPLICATES -> ANY NOT STATED (template) ??$__linear_insert@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0V1@VCTestQuestNameCompare@@@Z
+SELECTION_CHANGE 00624c90 NODUPLICATES -> ANY NOT STATED (template) ??$__insertion_sort@PAVCTestQuest@@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@@Z
+SELECTION_CHANGE 006689e0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??RCThingFilter_OverlappingSphere@@QBE_NABVCThing@@@Z
+SELECTION_CHANGE 006b62b0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAE@ABV01@@Z
+SELECTION_CHANGE 00885d90 NODUPLICATES -> ANY NOT STATED (template) ??$fill@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@U123@@std@@YIXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0ABU123@@Z
+SELECTION_CHANGE 00885e60 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_backward@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@H@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 008893d0 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_backward@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@H@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 008d4a90 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 008d4b50 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 008d4c10 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 008d4e30 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 008e60d0 NODUPLICATES -> ANY NOT STATED (template) ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+SELECTION_CHANGE summary: 70 rows measured, 48 unchanged, 22 changed, 4 not measured

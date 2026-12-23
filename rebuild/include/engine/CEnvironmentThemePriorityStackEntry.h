@@ -3,11 +3,19 @@
 #include "engine/CEnvironmentThemeResourcePallette.h"
 namespace NEnvironmentInternal {
 class CEnvironmentThemePriorityStackEntry {
+#ifdef FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACKENTRY_THEMEWEIGHT_ACCESS
+public:
+    // Opt-in (rows 0x00885CA0 0x00885D90 0x00885DD0 0x00885E60 0x00888EE0 0x008890F0, the vector helpers of the theme weights): their
+    // explicit instantiations name the private struct. Access device only, no layout change.
+#endif
     struct CThemeWeight {
         long ThemeID;
         float Weight;
         bool LockWeight;
     };
+#ifdef FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACKENTRY_THEMEWEIGHT_ACCESS
+private:
+#endif
 #ifdef FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACKENTRY_STACK_FRIEND
     // Opt-in (agentNF25b, row 0x008889C0 CEnvironmentThemePriorityStack::CalculateTheme): the owning stack reads BaseWeight (+0x00)
     // of each entry directly (0x00888A0B `fsub dword [ecx]`); access device only, no layout change.
@@ -36,5 +44,5 @@ public:
     void GetLevelTheme(CBlendedEnvironmentTheme&,float,const CEnvironmentThemeResourcePallette&);
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NEnvironmentInternal::CEnvironmentThemePriorityStackEntry)==48);
+FABLE_STATIC_ASSERT_AT(39, sizeof(NEnvironmentInternal::CEnvironmentThemePriorityStackEntry)==48);
 #endif

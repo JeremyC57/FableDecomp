@@ -1,0 +1,4 @@
+00405c10	??2@YAPAXIPAX@Z
+005f79bd	?__uninitialized_copy@std@@YIPAW4EHeroAbility@@PAW42@00ABU__false_type@1@@Z
+005f7c13	?__copy_backward@std@@YIPAW4EHeroAbility@@PAW42@00ABUrandom_access_iterator_tag@1@PAH@Z
+005f8220	?uninitialized_fill_n@std@@YIPAW4EHeroAbility@@PAW42@IABW42@@Z

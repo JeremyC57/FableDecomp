@@ -1,0 +1,2 @@
+OUTSIDE	0x006689E0 selection 1 -> 2 (pickany) v 0x00877EB0 (pickany): ??RCThingFilter_OverlappingSphere@@QBE_NABVCThing@@@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00877EB0's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x006689E0 selection 1 -> 2 (pickany) v 0x00877F40 (pickany): ??RCThingFilter_OverlappingSphere@@QBE_NABVCThing@@@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00877F40's own copy at HEAD: pre-existing, listed; unreferenced]

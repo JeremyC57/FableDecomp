@@ -1,17 +1,14 @@
-// fill<T*, T> -- assign value over [first, last) (12-byte POD elements)
+// std::fill for NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight -- STLport 4.6
+// Leaf: ??$fill@PAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@U123@@std@@YIXPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@0ABU123@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00885D90, oracle length 49 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
 // Retail bytes:  cmp ecx,edx ; je R ; mov eax,[value] ; push regs ; (alignment pad) ; L: <copy 12 bytes [eax] -> [ecx]> ; add ecx,0xc ; cmp ecx,edx ; jne L ; pop regs ; R: ret 4
-// `std::fill` over a 12-byte POD element: the value reference is loaded once and assigned to every
-// element of the range (dword moves). Fastcall: first in ecx, last in edx, the value on the
-// stack. The manifest label is propagated; the element type is modelled by size. One of
-// 6 bodies of this shape.
-struct SElement { unsigned char _body[0xc]; };
-
-void __fastcall Fill_00885d90(SElement* first, SElement* last, const SElement& value)
-{
-    for (; first != last; ++first)
-        *first = value;
-}
+// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACKENTRY_THEMEWEIGHT_ACCESS
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+// The element type is private in engine/CEnvironmentThemePriorityStackEntry.h, which an explicit instantiation cannot name: the same
+// model as landed 0x00885CE0.
+#include "engine/CEnvironmentThemePriorityStackEntry.h"
+template void __fastcall std::fill(NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight*, NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight*, const NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight&);

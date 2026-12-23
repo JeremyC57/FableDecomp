@@ -1,0 +1,4 @@
+# leaf ??$__uninitialized_copy@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABU__false_type@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	006b62b0	b,c	pickany	67	67	n	n	??0CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	??$_Construct@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V12@@std@@YAXPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@ABV12@@Z
