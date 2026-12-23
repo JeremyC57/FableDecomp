@@ -2,7 +2,7 @@
 # commit_kit.sh KIT PENDING_DIR TAG "subject": copy a gated kit into the pending dir, commit, push, queue it.
 # Refuses a kit with any file over 400 KB, total over 2 MB, scratch paths in README/sources, or a mid-landing / dirty / detached tree.
 set -e
-S=/tmp/claude-0/s/998039617953/scratchpad; R=/home/user/FableDecomp
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; R=/home/user/FableDecomp
 KIT=$1; D=$2; TAG=$3; SUBJ=$4; K=$S/codex_review/kits/$KIT
 [ -d "$K" ] || { echo "no kit $K"; exit 1; }
 big=$(find "$K" -type f -size +400k); [ -z "$big" ] || { echo "REFUSED: files over 400 KB:"; echo "$big"; exit 1; }

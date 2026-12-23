@@ -23,6 +23,8 @@ while true; do
     nfail=0; echo "$k	$h" >> $S/landq.done; echo "$(date +%T) $k landed $h"
     [ -n "$TAG" ] && [ -n "$k" ] && [ -d "$S/land_${TAG}_$k" ] && rm -rf "$S/land_${TAG}_$k"   # landing work dir: logs are already copied into the committed kit folder
   else why=$(grep -E 'CHAIN_STOP|RESTORE' $S/land_${TAG}_$k.out | head -2 | tr '\n' ' '); nfail=$((nfail + 1))
+    # 2026-12-22 (GEN_HAND_2): a refused kit's own new files stay untracked after the restore; remove those that equal the kit's stage copy, nothing else
+    kp=$(ls -d rebuild/candidates/manual/pending/*/$k 2>/dev/null | tail -1); [ -n "$kp" ] && git status --porcelain --untracked-files=all | sed -n 's/^?? //p' | while read -r u; do [ -f "$kp/stage/$u" ] && cmp -s "$u" "$kp/stage/$u" && rm -- "$u" && echo "$(date +%T) $k: removed its own leftover $u"; done
     if [ $nfail -lt 2 ] && [[ "$why" == *"CHAIN_STOP land_check"* ]] && [[ "$why" != *RESTORE* ]] && [ -z "$(git status --porcelain)" ]; then
       printf '%s\t%s\t%s\n' "$k" "$(date +%T)" "$why" >> $S/landq.aside; echo "$(date +%T) $k SET ASIDE: $why"; continue; fi
     echo "$(date +%T) $k FAILED: $why" | tee $S/landq.stop; exit 1; fi

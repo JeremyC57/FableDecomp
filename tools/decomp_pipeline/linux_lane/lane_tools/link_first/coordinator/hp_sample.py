@@ -6,7 +6,7 @@ shared header engine/<Class>.h or engine/<NS>_<Class>.h. Rows in committed, unla
 Writes $S/hp_samples/round<ROUND>.tsv (address, lane, status, self_symbol, class, header) and prints the population size."""
 import csv, glob, os, random, re, subprocess, sys
 csv.field_size_limit(10 ** 9)
-S = '/tmp/claude-0/s/998039617953/scratchpad'; R = '/home/user/FableDecomp'
+S = '/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad'; R = '/home/user/FableDecomp'
 rnd, seed, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 excl = set()
 if '--exclude' in sys.argv:

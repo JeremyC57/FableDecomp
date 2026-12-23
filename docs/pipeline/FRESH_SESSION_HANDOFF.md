@@ -39,6 +39,10 @@ functions, 91.6%; no agents running; coordinator commands in `tools/decomp_pipel
   `pgrep -f`). Files are the channel; the coordinator lands. Give landed/total and the percentage after each landing.
 
 ## 2. Build the Linux lane (about 20 minutes)
+**In one command since 2026-12-23** (tested in an empty folder on 2026-12-23; about 10 minutes when archive.org is quick): `GAME_ID=<id> PDB_IDS="Ego_r.pdb=<id> Ego_d.pdb=<id> FableWin.pdb=<id> FableWin.exe=<id>" bash
+tools/decomp_pipeline/linux_lane/lane_tools/link_first/coordinator/rebuild_lane.sh $S`. It does every step of this section, checks every checksum, restores the coordinator's scripts, worktrees and
+claim lists, and ends with `LANE_OK`. The Google Drive ids come from the owner or from the other account's session; never write them into the repository. Afterwards fill the census
+(`bash $S/census/fill.sh 5`, about an hour) before anything lands. The steps by hand:
 Use your scratchpad as `S`. Never put the toolchain in the repo.
 ```
 export S=<your scratchpad>; cd /home/user/FableDecomp

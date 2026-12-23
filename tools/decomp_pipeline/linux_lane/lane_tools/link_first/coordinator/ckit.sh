@@ -3,7 +3,7 @@
 # pending/2026-12-15_plan3/KIT on a fresh origin/FullDecomp, commit only that folder, push (merge on reject, 4 tries),
 # then queue it with queue_kit.py. Subject defaults to "docs: kit KIT (PLAN5) handed back by agent LANE". Never amends/rebases/forces.
 set -o pipefail
-S=/tmp/claude-0/s/998039617953/scratchpad; W=$S/wt_coord; L=$1; K=$2
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; W=$S/wt_coord; L=$1; K=$2
 P=rebuild/candidates/manual/pending/2026-12-15_plan3/$K; SRC=$S/$L/kits/$K
 SUBJ=${3:-"docs: PLAN5 kit $K, gated by agent lane $L, ready for the landing queue"}
 TR="Co-Authored-By: Claude Code <noreply@anthropic.com>

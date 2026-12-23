@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-S=/tmp/claude-0/s/998039617953/scratchpad; R=/home/user/FableDecomp; P=rebuild/candidates/manual/pending/2026-12-17_codex_plan5; A=rebuild/candidates/manual/pending/2026-12-18_autoport
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; R=/home/user/FableDecomp; P=rebuild/candidates/manual/pending/2026-12-17_codex_plan5; A=rebuild/candidates/manual/pending/2026-12-18_autoport
 bash $S/wait_idle.sh 2400 || exit 1
 cd $R; git pull -q --ff-only origin FullDecomp; [ -z "$(git status --porcelain)" ] || { echo DIRTY; exit 1; }
 for k in P3_DABFWD P1_DECL_BH_1 P1_DECL_UPM_1; do K=$S/codex_review/kits/$k; [ -z "$(find $K -size +400k)" ] || { echo BIG $k; exit 1; }; [ -z "$(find $K -type d -name _work)" ] || { echo WORK $k; exit 1; }; ! grep -rlq /tmp/claude $K/README.md $K/stage || { echo SCRATCH $k; exit 1; }; cp -r $K $A/; done
