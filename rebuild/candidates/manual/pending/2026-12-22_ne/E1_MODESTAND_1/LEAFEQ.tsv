@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+0073d860	??1CModeStandBase@@QAE@XZ	??1CModeStandBase@@UAE@XZ	??_7CModeBase@@6B@	??_7CModeBase@CTCCreatureModeManager@@6B@
+008db030	??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@M@Z	??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@M@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008db0e0	??0CModeGuildmasterPowerUpShield@NCreatureMode@@QAE@AAVCThing@@M@Z	??0CModeGuildmasterPowerUpShield@NCreatureMode@@QAE@AAVCThing@@M@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008db190	??0CModeGuildmasterPowerUpSpeed@NCreatureMode@@QAE@AAVCThing@@M@Z	??0CModeGuildmasterPowerUpSpeed@NCreatureMode@@QAE@AAVCThing@@M@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB

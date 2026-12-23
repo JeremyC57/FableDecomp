@@ -1,0 +1,6 @@
+old	new	address	note
+??1CModeStandBase@@QAE@XZ	??1CModeStandBase@@UAE@XZ	0073d860	the self (respell_batch)
+??_7CModeBase@@6B@	??_7CModeBase@CTCCreatureModeManager@@6B@	0073d860	the call / reference to 0x012673CC (respell_batch)
+??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	008db030	the call / reference to 0x0129AAF4 (respell_batch)
+??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	008db0e0	the call / reference to 0x0129AAF4 (respell_batch)
+??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	008db190	the call / reference to 0x0129AAF4 (respell_batch)
