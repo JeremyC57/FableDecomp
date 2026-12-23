@@ -1061,8 +1061,8 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     if pkd:
         W('PK_DEBT.tsv', 'address\tsymbol\temitter\n', [(o, s, e) for o, s, e, _ in pkd])
         W('T3_ADD.tsv', 'source\taddress\tunit\treason\n', [(kid, '0x' + t.upper(), 'pick-any debt (copy)', 'unreferenced pick-any NEQ copy %s gained by row 0x%s '
-          '(only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x%s\'s copy; booked by respell_batch --pk-debt '
-          '(coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt' % (s, o.upper(), e.upper())) for o, s, e, t in pkd])
+          '(only its own .debug$F / associative sections refer to it), emitted by 1 row(s): %s, comdat_cmp IDENTICAL to landed 0x%s\'s copy; booked by respell_batch --pk-debt '
+          '(coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt' % (s, o.upper(), o.lower(), e.upper())) for o, s, e, t in pkd])
     harm = [d for d in getattr(a, '_harm', []) if d[0] in ok]   # --harmless: copies of rows that proved; a home of this kit must have proved too
     lost = sorted({t for _, _, t in harm if t in {l['owner'] for l in L} and t not in ok})
     if lost: sys.exit('--harmless: the home did not prove, so its copy has no landed function of the name: ' + ', '.join(lost))
