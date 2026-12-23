@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L820 in HEAD, $L1383 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?GetCommandDueFor@CCmdQueue@@UAEJ_JPAPAVCDeferredCommand@@@Z -> ?GetCommandDueFor@CCmdQueue@@UAEJ_JPAPAVCDeferredCommand@@@Z
+LEAFEQ_EH map line used: ?GetI@CBaseList@@QBEPAXPAU__POSITION@@@Z -> ?GetI@CBaseList@@IBEPAXPAU__POSITION@@@Z
+LEAFEQ_EH map line used: __ehhandler$?GetCommandDueFor@CCmdQueue@@UAEJ_JPAPAVCDeferredCommand@@@Z -> __ehhandler$?GetCommandDueFor@CCmdQueue@@UAEJ_JPAPAVCDeferredCommand@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 14 in HEAD, 13 in new
+LEAFEQ PASS (--eh: leaf 395 bytes, 2 tied and 0 named sections, 54 bytes, 19 relocations, 3 map lines used)

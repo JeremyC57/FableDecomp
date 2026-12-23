@@ -1,0 +1,5 @@
+# leaf ?Next@CEnumPins@@UAGJKPAPAUIPin@@PAK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?AreWeOutOfSync@CEnumPins@@AAEHXZ
+NOADDR	NOADDR	-	-	strong	40	-	n	n	?Refresh@CEnumPins@@AAGJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Find@?$CGenericList@VCBasePin@@@@QBEPAU__POSITION@@PAVCBasePin@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?AddTail@?$CGenericList@VCBasePin@@@@QAEPAU__POSITION@@PAVCBasePin@@@Z

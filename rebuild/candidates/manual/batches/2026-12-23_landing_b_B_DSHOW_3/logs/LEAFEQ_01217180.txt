@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L362 in HEAD, $L973 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CSectionLock_00cadd00@@QAE@XZ -> ??1CAutoLock@@QAE@XZ
+LEAFEQ_EH map line used: ??_C@_0M@DCFALO@ExecuteTask?$AA@ -> _TIME_FORMAT_MEDIA_TIME
+LEAFEQ_EH map line used: ?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z -> ?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z
+LEAFEQ_EH map line used: __ehhandler$?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z -> __ehhandler$?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 179 bytes, 2 tied and 0 named sections, 54 bytes, 15 relocations, 4 map lines used)

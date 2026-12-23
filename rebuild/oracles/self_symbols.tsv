@@ -24103,8 +24103,8 @@ address	symbol	status	leaf_given
 00caa760		LIBRARY_MISMATCH	AddRef`adjustor{148}'
 00caa790	??1CVolume_00caa790@@UAE@XZ	RELOCATION_MATCH	??1CVolume_00caa790@
 00caaac0	??1CBaseFilter@@UAE@XZ	RELOCATION_MATCH	??1CBaseFilter@@UAE@XZ
-00caab30	?CollectPartStatus_00caab30@@YGJAAUCPrimitivePart_00caab30@@@Z	RELOCATION_MATCH	CAudioBank_PauseAllSounds
-00caabe0	?ResumeAllSounds@CAudioBank_00caabe0@@SGJPAUCBankState_00caabe0@@@Z	RELOCATION_MATCH	CAudioBank_ResumeAllSounds
+00caab30	?Stop@CBaseFilter@@UAGJXZ	RELOCATION_MATCH	?Stop@CBaseFilter@@UAGJXZ
+00caabe0	?Pause@CBaseFilter@@UAGJXZ	RELOCATION_MATCH	?Pause@CBaseFilter@@UAGJXZ
 00caaca0	?Run@CBaseFilter@@UAGJ_J@Z	RELOCATION_MATCH	?Run@CBaseFilter@@
 00caadb0	?FindPin@CBaseFilter@@UAGJPBGPAPAUIPin@@@Z	RELOCATION_MATCH	?FindPin@CBaseFilter
 00caaea0	?Register@CBaseFilter@@UAGJXZ	RELOCATION_MATCH	?Register@CBaseFilter
@@ -24142,7 +24142,7 @@ address	symbol	status	leaf_given
 00cad810	?SetRate@CPosPassThru@@UAGJN@Z	RELOCATION_MATCH	?SetRate@CPosPassThru
 00cad970	?put_StopTime@CPosPassThru@@UAGJN@Z	RELOCATION_MATCH	?put_StopTime@CPosPassThru
 00cada80	?put_Rate@CPosPassThru@@UAGJN@Z	RELOCATION_MATCH	?put_Rate@CPosPassThru
-00cadc10	?InitializeFromSource@CAudioDevice_00cadc10@@QAEJPAUISourceInfo_00cadc10@@@Z	RELOCATION_MATCH	COM_InitializeFromDispatch
+00cadc10	?RegisterMediaTime@CRendererPosPassThru@@QAEJPAUIMediaSample@@@Z	RELOCATION_MATCH	?RegisterMediaTime@CRendererPosPassThru@@QAEJPAUIMediaSample@@@Z
 00cadd00	?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z	RELOCATION_MATCH	?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z
 00caddc0	?ResetMediaTime@CRendererPosPassThru@@QAEJXZ	RELOCATION_MATCH	ResetMediaTime
 00caddf0	?EOS@CRendererPosPassThru@@QAEJXZ	RELOCATION_MATCH	?EOS@CRendererPosPassThru
@@ -24158,15 +24158,15 @@ address	symbol	status	leaf_given
 00caf090	?GetCurrentPosition@CPosPassThru@@UAGJPA_J@Z	RELOCATION_MATCH	?GetCurrentPosition@CPosPassThru
 00caf160	?GetPreroll@CPosPassThru@@UAGJPA_J@Z	RELOCATION_MATCH	?GetPreroll@CPosPassThru
 00caf580	??1CCmdQueue@@UAE@XZ	RELOCATION_MATCH	??1CCmdQueue
-00caf680	?AllocateTask@CEngineLandscapePatch_00caf680@@QAEJPAPAUCTask_00caf680@@PAXN11111111@Z	RELOCATION_MATCH	AllocateTask
+00caf680	?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z	RELOCATION_MATCH	?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z
 00caf750	?SetTimeAdvise@CCmdQueue@@IAEXXZ	RELOCATION_MATCH	?SetTimeAdvise@CCmdQueue
-00caf820	?Set@CLockedUpdater_00caf820@@QAEJJJ@Z	RELOCATION_MATCH	Set
-00caf890	?Open@CEngineProfileLog@@QAEJXZ	RELOCATION_MATCH	Open
+00caf820	?Run@CCmdQueue@@UAEJ_J@Z	RELOCATION_MATCH	?Run@CCmdQueue@@UAEJ_J@Z
+00caf890	?EndRun@CCmdQueue@@UAEJXZ	RELOCATION_MATCH	?EndRun@CCmdQueue@@UAEJXZ
 00cafd60		LIBRARY_MISMATCH	`vector deleting destructor'`adjustor{8}'
 00cafd90		LIBRARY_MATCH	??1CRendererPosPassThru@@UAE@XZ
-00cafe90	?InsertTrackNodeSorted@CEditControlCentre@@QAEJPAUCScheduledItem@@@Z	RELOCATION_MATCH	InsertTrackNodeSorted
-00caff70	?RemoveTrackNode@CEditControlCentre_00caff70@@QAEJPAUCTrackNode_00caff70@@@Z	RELOCATION_MATCH	RemoveTrackNode
-00cb0040	?SetRenderEffect@CRenderEffectHolder_00cb0040@@QAEJPAUIEffect_00cb0040@@@Z	RELOCATION_MATCH	SetRenderEffect
+00cafe90	?Insert@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z	RELOCATION_MATCH	?Insert@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z
+00caff70	?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z	RELOCATION_MATCH	?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z
+00cb0040	?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z	RELOCATION_MATCH	?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z
 00cb0160	?EnlargedUnsignedDivide@@YGKT_ULARGE_INTEGER@@KPAK@Z	MATCH	?EnlargedUnsignedDivide@@
 00cb01b0	??1CAMEvent@@QAE@XZ	RELOCATION_MATCH	??1CAMEvent@@QAE@XZ
 00cb01c0	?WaitMsg@CAMMsgEvent@@QAEHK@Z	RELOCATION_MATCH	?WaitMsg@CAMMsgEvent
@@ -24181,11 +24181,11 @@ address	symbol	status	leaf_given
 00cb1030	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z	RELOCATION_MATCH	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z
 00cb12e0	??0CBaseList@@QAE@PAG@Z	MATCH	??0CBaseList@@QAE@PAG@Z
 00cb1340	?RemoveAll@CBaseList@@QAEXXZ	RELOCATION_MATCH	?RemoveAll@CBaseList@@
-00cb13c0	?FindI@CBaseList@@QBEPAU__POSITION@@PAX@Z	MATCH	?FindI@CBaseList@@
-00cb1460	?AddTailI@CBaseList@@QAEPAU__POSITION@@PAX@Z	RELOCATION_MATCH	?AddTailI@CBaseList@@
-00cb14d0	?AddHeadI@CBaseList@@QAEPAU__POSITION@@PAX@Z	RELOCATION_MATCH	?AddHeadI@CBaseList@@
+00cb13c0	?FindI@CBaseList@@IBEPAU__POSITION@@PAX@Z	MATCH	?FindI@CBaseList@@IBEPAU__POSITION@@PAX@Z
+00cb1460	?AddTailI@CBaseList@@IAEPAU__POSITION@@PAX@Z	RELOCATION_MATCH	?AddTailI@CBaseList@@IAEPAU__POSITION@@PAX@Z
+00cb14d0	?AddHeadI@CBaseList@@IAEPAU__POSITION@@PAX@Z	RELOCATION_MATCH	?AddHeadI@CBaseList@@IAEPAU__POSITION@@PAX@Z
 00cb1540	?AddTail@CBaseList@@QAEHPAV1@@Z	RELOCATION_MATCH	?AddTail@CBaseList@@
-00cb16a0	?AddBeforeI@CBaseList@@QAEPAU__POSITION@@PAU2@PAX@Z	RELOCATION_MATCH	?AddBeforeI@CBaseList@@
+00cb16a0	?AddBeforeI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z	RELOCATION_MATCH	?AddBeforeI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z
 00cb1900	?RemoveHeadI@CBaseList@@IAEPAXXZ	RELOCATION_MATCH	?RemoveHeadI@CBaseList@@IAEPAXXZ
 00cb1920	?IsValid@CMediaType@@QBEHXZ	RELOCATION_MATCH	?IsValid@CMediaType@@
 00cb19c0	?ResetFormatBuffer@CMediaType@@QAEXXZ	RELOCATION_MATCH	ResetFormatBuffer
@@ -26854,8 +26854,8 @@ address	symbol	status	leaf_given
 01216dc0	??1CMemAllocator@@UAE@XZ	RELOCATION_MATCH	Unwind@01216dc0
 01216de0	??1CVolume_00caa790@@UAE@XZ	RELOCATION_MATCH	Unwind@01216de0
 01216e60	??1CBaseFilter@@UAE@XZ	RELOCATION_MATCH	Unwind@01216e60
-01216e80	?CollectPartStatus_00caab30@@YGJAAUCPrimitivePart_00caab30@@@Z	RELOCATION_MATCH	Unwind@01216e80
-01216ea0	?ResumeAllSounds@CAudioBank_00caabe0@@SGJPAUCBankState_00caabe0@@@Z	RELOCATION_MATCH	Unwind@01216ea0
+01216e80	?Stop@CBaseFilter@@UAGJXZ	RELOCATION_MATCH	Unwind@01216e80
+01216ea0	?Pause@CBaseFilter@@UAGJXZ	RELOCATION_MATCH	Unwind@01216ea0
 01216ec0	?Run@CBaseFilter@@UAGJ_J@Z	RELOCATION_MATCH	Unwind@01216ec0
 01216ee0	?FindPin@CBaseFilter@@UAGJPBGPAPAUIPin@@@Z	RELOCATION_MATCH	Unwind@01216ee0
 01216f00	?Next@CEnumMediaTypes@@UAGJKPAPAU_AMMediaType@@PAK@Z	RELOCATION_MATCH	Unwind@01216f00
@@ -26881,7 +26881,7 @@ address	symbol	status	leaf_given
 01217100	?Alloc@CMemAllocator@@MAEJXZ	RELOCATION_MATCH	Unwind@01217100
 01217120	?EnumPins@CBaseFilter@@UAGJPAPAUIEnumPins@@@Z	RELOCATION_MATCH	Unwind@01217120
 01217140	?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z	RELOCATION_MATCH	Unwind@01217140
-01217160	?InitializeFromSource@CAudioDevice_00cadc10@@QAEJPAUISourceInfo_00cadc10@@@Z	RELOCATION_MATCH	Unwind@01217160
+01217160	?RegisterMediaTime@CRendererPosPassThru@@QAEJPAUIMediaSample@@@Z	RELOCATION_MATCH	Unwind@01217160
 01217180	?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z	RELOCATION_MATCH	Unwind@01217180
 012171a0	??1CAudioObjectBase00caefb0@@UAE@XZ	RELOCATION_MATCH	Unwind@012171a0
 012171e0	??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z	RELOCATION_MATCH	Unwind@012171e0
@@ -26896,15 +26896,15 @@ address	symbol	status	leaf_given
 0121726b	??1CCmdQueue@@UAE@XZ	RELOCATION_MATCH	Unwind@0121726b
 01217276	??1CCmdQueue@@UAE@XZ	RELOCATION_MATCH	Unwind@01217276
 01217281	??1CCmdQueue@@UAE@XZ	RELOCATION_MATCH	Unwind@01217281
-012172a0	?AllocateTask@CEngineLandscapePatch_00caf680@@QAEJPAPAUCTask_00caf680@@PAXN11111111@Z	RELOCATION_MATCH	Unwind@012172a0
-012172a8	?AllocateTask@CEngineLandscapePatch_00caf680@@QAEJPAPAUCTask_00caf680@@PAXN11111111@Z	RELOCATION_MATCH	Unwind@012172a8
-012172c0	?Set@CLockedUpdater_00caf820@@QAEJJJ@Z	RELOCATION_MATCH	Unwind@012172c0
-012172e0	?Open@CEngineProfileLog@@QAEJXZ	RELOCATION_MATCH	Unwind@012172e0
+012172a0	?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z	RELOCATION_MATCH	Unwind@012172a0
+012172a8	?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z	RELOCATION_MATCH	Unwind@012172a8
+012172c0	?Run@CCmdQueue@@UAEJ_J@Z	RELOCATION_MATCH	Unwind@012172c0
+012172e0	?EndRun@CCmdQueue@@UAEJXZ	RELOCATION_MATCH	Unwind@012172e0
 01217300	?GetDueCommand@CCmdQueue@@UAEJPAPAVCDeferredCommand@@J@Z	RELOCATION_MATCH	Unwind@01217300
 01217320	?GetCommandDueFor@CCmdQueue@@UAEJ_JPAPAVCDeferredCommand@@@Z	RELOCATION_MATCH	Unwind@01217320
-01217340	?InsertTrackNodeSorted@CEditControlCentre@@QAEJPAUCScheduledItem@@@Z	RELOCATION_MATCH	Unwind@01217340
-01217360	?RemoveTrackNode@CEditControlCentre_00caff70@@QAEJPAUCTrackNode_00caff70@@@Z	RELOCATION_MATCH	Unwind@01217360
-01217380	?SetRenderEffect@CRenderEffectHolder_00cb0040@@QAEJPAUIEffect_00cb0040@@@Z	RELOCATION_MATCH	Unwind@01217380
+01217340	?Insert@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z	RELOCATION_MATCH	Unwind@01217340
+01217360	?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z	RELOCATION_MATCH	Unwind@01217360
+01217380	?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z	RELOCATION_MATCH	Unwind@01217380
 012173a0	??1CMsgThread@@QAE@XZ	RELOCATION_MATCH	Unwind@012173a0
 012173ab	??1CMsgThread@@QAE@XZ	RELOCATION_MATCH	Unwind@012173ab
 012173c0	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z	RELOCATION_MATCH	Unwind@012173c0
@@ -33452,3 +33452,7 @@ address	symbol	status	leaf_given
 00afb7c0	??0CPSCRenderSprite@NParticleEngine@@QAE@XZ	RELOCATION_MATCH	??0CPSCRenderSprite@NParticleEngine@@QAE@XZ
 00b012e0	??0CPSCRenderMesh@NParticleEngine@@QAE@XZ	RELOCATION_MATCH	??0CPSCRenderMesh@NParticleEngine@@QAE@XZ
 00b1dfd0	??0CPSCDecalRenderer@NParticleEngine@@QAE@XZ	RELOCATION_MATCH	??0CPSCDecalRenderer@NParticleEngine@@QAE@XZ
+00cb0bc0	?AmGetLastErrorToHResult@@YGJXZ	RELOCATION_MATCH	?AmGetLastErrorToHResult@@YGJXZ
+00cb1380	?GetNextI@CBaseList@@IBEPAXAAPAU__POSITION@@@Z	RELOCATION_MATCH	?GetNextI@CBaseList@@IBEPAXAAPAU__POSITION@@@Z
+00cb13a0	?GetI@CBaseList@@IBEPAXPAU__POSITION@@@Z	RELOCATION_MATCH	?GetI@CBaseList@@IBEPAXPAU__POSITION@@@Z
+00cb15d0	?AddAfterI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z	RELOCATION_MATCH	?AddAfterI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z

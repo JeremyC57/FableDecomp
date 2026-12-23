@@ -1,0 +1,11 @@
+# leaf ??1CCmdQueue@@UAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00ca4870	b,c	pickany	8	8	n	n	??1CCritSec@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetHeadPositionI@CBaseList@@QBEPAUCNode@1@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CGenericList@UCDeferredCommand@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetHeadPosition@?$CGenericList@UCDeferredCommand@@@@QBEPAUCNode@CBaseList@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetNext@?$CGenericList@UCDeferredCommand@@@@QBEPAUCDeferredCommand@@AAPAUCNode@CBaseList@@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L685
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L686
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L687
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L688
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CCmdQueue@@UAE@XZ

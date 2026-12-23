@@ -1,0 +1,45 @@
+moves 42 expected 42
+
+MOVE	00caab30	split_unknown	->	agree_std	1	?Stop@CBaseFilter@@UAGJXZ
+MOVE	00caabe0	split_unknown	->	agree_std	1	?Pause@CBaseFilter@@UAGJXZ
+MOVE	00cadc10	split_unknown	->	agree_std	1	?RegisterMediaTime@CRendererPosPassThru@@QAEJPAUIMediaSample@@@Z
+MOVE	00caf230	split_unknown	->	agree_std	1	??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z
+MOVE	00caf680	standin	->	agree_std	1	?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z
+MOVE	00caf750	split_unknown	->	agree_std	1	?SetTimeAdvise@CCmdQueue@@IAEXXZ
+MOVE	00caf820	standin	->	agree_std	1	?Run@CCmdQueue@@UAEJ_J@Z
+MOVE	00caf890	agree_unverified	->	agree_std	1	?EndRun@CCmdQueue@@UAEJXZ
+MOVE	00cafe90	agree_unverified	->	agree_std	1	?Insert@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z
+MOVE	00caff70	standin	->	agree_std	1	?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z
+MOVE	00cb0040	standin	->	agree_std	1	?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z
+MOVE	00cb0bc0	split_unknown	->	agree_std	1	?AmGetLastErrorToHResult@@YGJXZ
+MOVE	00cb13a0	split_unknown	->	agree_unverified	1	?GetI@CBaseList@@IBEPAXPAU__POSITION@@@Z
+MOVE	00cb13c0	agree_unverified	->	agree_std	1	?FindI@CBaseList@@IBEPAU__POSITION@@PAX@Z
+MOVE	00cb13f0	split_unknown	->	agree_std	1	?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z
+MOVE	00cb1460	split_unknown	->	agree_std	1	?AddTailI@CBaseList@@IAEPAU__POSITION@@PAX@Z
+MOVE	00cb14d0	agree_unverified	->	agree_std	1	?AddHeadI@CBaseList@@IAEPAU__POSITION@@PAX@Z
+MOVE	00cb15d0	agree_unverified	->	agree_std	1	?AddAfterI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z
+MOVE	00cb16a0	split_unknown	->	agree_std	1	?AddBeforeI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z
+MOVE	01216e80	standin	->	agree_std	1	?Stop@CBaseFilter@@UAGJXZ
+MOVE	01216e88	-	->	agree_unverified	1	
+MOVE	01216ea0	standin	->	agree_std	1	?Pause@CBaseFilter@@UAGJXZ
+MOVE	01216ea8	-	->	agree_unverified	1	
+MOVE	01217160	standin	->	agree_std	1	?RegisterMediaTime@CRendererPosPassThru@@QAEJPAUIMediaSample@@@Z
+MOVE	01217168	-	->	agree_unverified	1	
+MOVE	012171e0	agree_unverified	->	agree_std	1	??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z
+MOVE	012171e8	agree_unverified	->	agree_std	1	??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z
+MOVE	012171f3	agree_unverified	->	agree_std	1	??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z
+MOVE	012172a0	standin	->	agree_std	1	?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z
+MOVE	012172a8	standin	->	agree_std	1	?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z
+MOVE	012172b3	-	->	agree_std	1	
+MOVE	012172c0	standin	->	agree_std	1	?Run@CCmdQueue@@UAEJ_J@Z
+MOVE	012172c8	-	->	agree_unverified	1	
+MOVE	012172e0	agree_unverified	->	agree_std	1	?EndRun@CCmdQueue@@UAEJXZ
+MOVE	012172e8	-	->	agree_unverified	1	
+MOVE	01217340	agree_unverified	->	agree_std	1	?Insert@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z
+MOVE	01217348	-	->	agree_unverified	1	
+MOVE	01217360	standin	->	agree_std	1	?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z
+MOVE	01217368	-	->	agree_unverified	1	
+MOVE	01217380	standin	->	agree_std	1	?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z
+MOVE	01217388	-	->	agree_unverified	1	
+MOVE	012aa3f4	-	->	agree_unverified	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

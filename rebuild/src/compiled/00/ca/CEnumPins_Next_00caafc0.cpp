@@ -11,8 +11,8 @@
 //   VFW_E_ENUM_OUT_OF_SYNC 0x80040203 on NULL, m_PinCache.Find (CBaseList::FindI 0x00CB13C0) and AddTail
 //   (CBaseList::AddTailI 0x00CB1460); `return (cPins == cFetched ? NOERROR : S_FALSE)` is the closing setne.
 // Model: the landed CEnumPins / CBaseFilter / CBasePin strmbase model of 0x00CA7B60 (CEnumPins: m_Position +4,
-//   m_PinCount +8, m_pFilter +0x0C, m_Version +0x10, m_cRef +0x14, m_PinCache +0x18); POSITION is the SDK's
-//   `__POSITION*` so FindI/AddTailI mangle as their landed bound spellings (public, as landed).
+//   m_PinCount +8, m_pFilter +0x0C, m_Version +0x10, m_cRef +0x14, m_PinCache +0x18); the pin
+//   cache is engine/CBaseList.h's CGenericList<CBasePin>; FindI and AddTailI are protected, as in wxlist.h.
 // ---- DirectShow BaseClasses model (strmbase, DX9 SDK era, UNICODE build; combase.h / wxutil.h) ----
 typedef long HRESULT;
 typedef unsigned long ULONG;
@@ -298,37 +298,7 @@ public:
     virtual HRESULT GetMediaType(int iPosition, CMediaType* pMediaType);   // 13
     WCHAR* Name() { return m_pName; }
 };
-struct __POSITION { int unused; };
-typedef __POSITION* POSITION;
-class CBaseList {                                 // wxlist.h (release build: no CBaseObject base), 0x18 bytes
-public:
-    class CNode {
-        CNode* m_pPrev;
-        CNode* m_pNext;
-        void* m_pObject;
-    };
-    class CNodeCache {
-        int m_iCacheSize;
-        int m_iUsed;
-        CNode* m_pHead;
-    };
-protected:
-    CNode* m_pFirst;                              // +0x00
-    CNode* m_pLast;                               // +0x04
-    LONG m_Count;                                 // +0x08
-private:
-    CNodeCache m_Cache;                           // +0x0C
-public:
-    ~CBaseList();
-    POSITION FindI(void* pObj) const;             // 0x00CB13C0
-    POSITION AddTailI(void* pObj);                // 0x00CB1460
-};
-template <class OBJECT> class CGenericList : public CBaseList {
-public:
-    ~CGenericList() {}
-    POSITION Find(OBJECT* pObj) const { return FindI(pObj); }
-    POSITION AddTail(OBJECT* pObj) { return (POSITION)AddTailI((void*)pObj); }
-};
+#include "engine/CBaseList.h"                     // wxlist.h: CBaseList, CGenericList
 class CEnumPins : public IEnumPins {              // amfilter.h, 0x30 bytes
     int m_Position;                               // +0x04
     int m_PinCount;                               // +0x08

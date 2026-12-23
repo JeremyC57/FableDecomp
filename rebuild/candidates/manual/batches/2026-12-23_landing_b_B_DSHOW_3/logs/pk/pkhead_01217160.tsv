@@ -1,0 +1,5 @@
+# leaf ?InitializeFromSource@CAudioDevice_00cadc10@@QAEJPAUISourceInfo_00cadc10@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CSectionLock_00cadc10@@QAE@PAX@Z
+EQ	EQ	00ca48c0	a	pickany	10	10	y	y	??1CSectionLock_00cadc10@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L364
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?InitializeFromSource@CAudioDevice_00cadc10@@QAEJPAUISourceInfo_00cadc10@@@Z

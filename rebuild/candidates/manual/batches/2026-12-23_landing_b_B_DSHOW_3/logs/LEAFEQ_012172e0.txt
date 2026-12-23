@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L327 in HEAD, $L1296 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CCriticalSectionLock_00caf890@@QAE@XZ -> ??1CAutoLock@@QAE@XZ
+LEAFEQ_EH map line used: ?DoOpen@CEngineProfileLog@@QAEXXZ -> ?SetTimeAdvise@CCmdQueue@@IAEXXZ
+LEAFEQ_EH map line used: ?Open@CEngineProfileLog@@QAEJXZ -> ?EndRun@CCmdQueue@@UAEJXZ
+LEAFEQ_EH map line used: __ehhandler$?Open@CEngineProfileLog@@QAEJXZ -> __ehhandler$?EndRun@CCmdQueue@@UAEJXZ
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 82 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 4 map lines used)

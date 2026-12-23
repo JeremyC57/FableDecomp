@@ -1,0 +1,17 @@
+?AddAfterI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z
+?AddBeforeI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z
+?AddHeadI@CBaseList@@IAEPAU__POSITION@@PAX@Z
+?AddTailI@CBaseList@@IAEPAU__POSITION@@PAX@Z
+?AmGetLastErrorToHResult@@YGJXZ
+?EndRun@CCmdQueue@@UAEJXZ
+?FindI@CBaseList@@IBEPAU__POSITION@@PAX@Z
+?GetI@CBaseList@@IBEPAXPAU__POSITION@@@Z
+?GetNextI@CBaseList@@IBEPAXAAPAU__POSITION@@@Z
+?Insert@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z
+?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z
+?Pause@CBaseFilter@@UAGJXZ
+?RegisterMediaTime@CRendererPosPassThru@@QAEJPAUIMediaSample@@@Z
+?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z
+?Run@CCmdQueue@@UAEJ_J@Z
+?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z
+?Stop@CBaseFilter@@UAGJXZ

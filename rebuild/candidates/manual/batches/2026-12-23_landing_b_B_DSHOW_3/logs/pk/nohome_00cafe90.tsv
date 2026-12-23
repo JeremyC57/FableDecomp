@@ -1,0 +1,11 @@
+??0CRefTime@@QAE@_J@Z
+??BCRefTime@@QBE_JXZ
+?AddBefore@?$CGenericList@VCDeferredCommand@@@@QAEPAU__POSITION@@PAU2@PAVCDeferredCommand@@@Z
+?AddTail@?$CGenericList@VCDeferredCommand@@@@QAEPAU__POSITION@@PAVCDeferredCommand@@@Z
+?Get@?$CGenericList@VCDeferredCommand@@@@QBEPAVCDeferredCommand@@PAU__POSITION@@@Z
+?GetHeadPosition@?$CGenericList@VCDeferredCommand@@@@QBEPAU__POSITION@@XZ
+?GetNext@?$CGenericList@VCDeferredCommand@@@@QBEPAVCDeferredCommand@@AAPAU__POSITION@@@Z
+?GetTime@CDeferredCommand@@QAE?AVCRefTime@@XZ
+?IsStreamTime@CDeferredCommand@@QAEHXZ
+?Lock@CCritSec@@QAEXXZ
+?Unlock@CCritSec@@QAEXXZ

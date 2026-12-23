@@ -236,7 +236,7 @@ extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventW(void* lpEventAttr
                                                                const unsigned short* lpName);   // IAT 0x0143FDC8
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(HANDLE hHandle, unsigned long dwMilliseconds);   // IAT 0x0143FEAC
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(HANDLE hObject);   // IAT 0x0143FE30
-extern "C" long __stdcall AmGetLastErrorToHResult();   // wxutil.cpp, 0x00CB0BC0
+long __stdcall AmGetLastErrorToHResult();   // wxutil.cpp, 0x00CB0BC0
 #define CreateEvent CreateEventW
 #define INFINITE 0xFFFFFFFF
 #define WAIT_OBJECT_0 0

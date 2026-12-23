@@ -43,6 +43,17 @@ public:
                 delete pNode;
             }
         }
+#ifdef FABLE_RETAIL_CBASELIST_POSITIONS
+        CNode* RemoveFromCache()
+        {
+            CNode* pFirst = m_pHead;
+            if (pFirst) {
+                m_pHead = pFirst->Next();
+                --m_iUsed;
+            }
+            return pFirst;
+        }
+#endif
     private:
         int    m_iCacheSize;                        // +0x0c
         int    m_iUsed;                             // +0x10
@@ -74,6 +85,13 @@ protected:
     POSITION AddHeadI(void* pObj);                  // 0x00CB14D0
     void* RemoveHeadI();                            // 0x00CB1900
     void* RemoveTailI();                            // 0x00CB1910
+#ifdef FABLE_RETAIL_CBASELIST_POSITIONS
+    // Retail opt-in (B_DSHOW_3): the other protected internals of wxlist.h and its inline positions and counts, CGenericList's wrappers below.
+    POSITION AddAfterI(POSITION pos, void* pObj);   // 0x00CB15D0
+    POSITION AddBeforeI(POSITION pos, void* pObj);  // 0x00CB16A0
+    int GetCountI() const { return m_Count; }
+    POSITION GetHeadPositionI() const { return (POSITION)m_pFirst; }
+#endif
 };
 FABLE_STATIC_ASSERT_AT(75, sizeof(CBaseList) == 0x18);
 
@@ -94,5 +112,10 @@ public:
     POSITION AddHead(OBJECT* pObj) { return AddHeadI(pObj); }
     OBJECT* RemoveHead() { return (OBJECT*)RemoveHeadI(); }
     OBJECT* RemoveTail() { return (OBJECT*)RemoveTailI(); }
+#ifdef FABLE_RETAIL_CBASELIST_POSITIONS
+    int GetCount() const { return m_Count; }
+    POSITION GetHeadPosition() const { return (POSITION)m_pFirst; }
+    POSITION AddBefore(POSITION pos, OBJECT* pObj) { return AddBeforeI(pos, pObj); }
+#endif
 };
 #endif

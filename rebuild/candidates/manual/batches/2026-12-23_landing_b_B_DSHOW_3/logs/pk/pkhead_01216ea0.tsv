@@ -1,0 +1,5 @@
+# leaf ?ResumeAllSounds@CAudioBank_00caabe0@@SGJPAUCBankState_00caabe0@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CSectionLock_00caabe0@@QAE@PAX@Z
+EQ	EQ	00ca48c0	a	pickany	10	10	y	y	??1CSectionLock_00caabe0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L390
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ResumeAllSounds@CAudioBank_00caabe0@@SGJPAUCBankState_00caabe0@@@Z

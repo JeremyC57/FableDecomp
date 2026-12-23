@@ -1,0 +1,12 @@
+# leaf ?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Lock@CCritSec@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Unlock@CCritSec@@QAEXXZ
+EQ	EQ	00ca48a0	b	pickany	22	22	n	n	??0CAutoLock@@QAE@PAVCCritSec@@@Z
+EQ	EQ	00ca48c0	a,b,c	pickany	10	10	y	y	??1CAutoLock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsStreamTime@CDeferredCommand@@QAEHXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetNext@?$CGenericList@VCDeferredCommand@@@@QBEPAVCDeferredCommand@@AAPAU__POSITION@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CGenericList@VCDeferredCommand@@@@QBEPAVCDeferredCommand@@PAU__POSITION@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Remove@?$CGenericList@VCDeferredCommand@@@@QAEPAVCDeferredCommand@@PAU__POSITION@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetHeadPosition@?$CGenericList@VCDeferredCommand@@@@QBEPAU__POSITION@@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1338
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z

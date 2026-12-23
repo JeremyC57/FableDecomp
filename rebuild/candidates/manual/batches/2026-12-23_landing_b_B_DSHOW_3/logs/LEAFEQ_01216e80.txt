@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L389 in HEAD, $L1265 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CSectionLock_00caab30@@QAE@XZ -> ??1CAutoLock@@QAE@XZ
+LEAFEQ_EH map line used: ?CollectPartStatus_00caab30@@YGJAAUCPrimitivePart_00caab30@@@Z -> ?Stop@CBaseFilter@@UAGJXZ
+LEAFEQ_EH map line used: __ehhandler$?CollectPartStatus_00caab30@@YGJAAUCPrimitivePart_00caab30@@@Z -> __ehhandler$?Stop@CBaseFilter@@UAGJXZ
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 5 in new
+LEAFEQ PASS (--eh: leaf 162 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 3 map lines used)

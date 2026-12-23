@@ -1,0 +1,7 @@
+?Get@?$CGenericList@VCDeferredCommand@@@@QBEPAVCDeferredCommand@@PAU__POSITION@@@Z
+?GetHeadPosition@?$CGenericList@VCDeferredCommand@@@@QBEPAU__POSITION@@XZ
+?GetNext@?$CGenericList@VCDeferredCommand@@@@QBEPAVCDeferredCommand@@AAPAU__POSITION@@@Z
+?IsStreamTime@CDeferredCommand@@QAEHXZ
+?Lock@CCritSec@@QAEXXZ
+?Remove@?$CGenericList@VCDeferredCommand@@@@QAEPAVCDeferredCommand@@PAU__POSITION@@@Z
+?Unlock@CCritSec@@QAEXXZ

@@ -1,0 +1,12 @@
+address	name	evidence
+00caab30	CBaseFilter::Stop	DirectShow BaseClasses (dxsdk-sum2004) BaseClasses/amfilter.cpp defines the symbol; vendor-proof line of the row
+00caabe0	CBaseFilter::Pause	DirectShow BaseClasses (dxsdk-sum2004) BaseClasses/amfilter.cpp defines the symbol; vendor-proof line of the row
+00cadc10	CRendererPosPassThru::RegisterMediaTime	DirectShow BaseClasses (dxsdk-sum2004) BaseClasses/ctlutil.cpp defines the symbol; vendor-proof line of the row
+00cadd00	CRendererPosPassThru::GetMediaTime	DirectShow BaseClasses (dxsdk-sum2004) BaseClasses/ctlutil.cpp defines the symbol; vendor-proof line of the row
+00caf680	CCmdQueue::New	DirectShow BaseClasses (dxsdk-sum2004) BaseClasses/ctlutil.cpp defines the symbol; vendor-proof line of the row
+00caf820	CCmdQueue::Run	DirectShow BaseClasses (dxsdk-sum2004) BaseClasses/ctlutil.cpp defines the symbol; vendor-proof line of the row
+00caf890	CCmdQueue::EndRun	DirectShow BaseClasses (dxsdk-sum2004) BaseClasses/ctlutil.cpp defines the symbol; vendor-proof line of the row
+00cafe90	CCmdQueue::Insert	DirectShow BaseClasses (dxsdk-sum2004) BaseClasses/ctlutil.cpp defines the symbol; vendor-proof line of the row
+00caff70	CCmdQueue::Remove	DirectShow BaseClasses (dxsdk-sum2004) BaseClasses/ctlutil.cpp defines the symbol; vendor-proof line of the row
+00cb0040	CCmdQueue::SetSyncSource	DirectShow BaseClasses (dxsdk-sum2004) BaseClasses/ctlutil.cpp defines the symbol; vendor-proof line of the row
+00cb1030	CMsgThread::GetThreadMsg	DirectShow BaseClasses (dxsdk-sum2004) BaseClasses/wxutil.cpp defines the symbol; vendor-proof line of the row

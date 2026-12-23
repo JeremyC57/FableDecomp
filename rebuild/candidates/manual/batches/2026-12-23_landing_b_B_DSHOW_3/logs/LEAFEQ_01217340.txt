@@ -1,0 +1,10 @@
+LEAFEQ_EH funclet: label $L494 in HEAD, $L1357 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?AddBefore@?$CGenericList@UCScheduledItem@@@@QAEPAXPAXPAUCScheduledItem@@@Z -> ?AddBeforeI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z
+LEAFEQ_EH map line used: ?AddTail@?$CGenericList@UCScheduledItem@@@@QAEPAXPAUCScheduledItem@@@Z -> ?AddTailI@CBaseList@@IAEPAU__POSITION@@PAX@Z
+LEAFEQ_EH map line used: ?Get@?$CGenericList@UCScheduledItem@@@@QBEPAUCScheduledItem@@PAX@Z -> ?GetI@CBaseList@@IBEPAXPAU__POSITION@@@Z
+LEAFEQ_EH map line used: ?GetNextI@CBaseList@@QBEPAXAAPAX@Z -> ?GetNextI@CBaseList@@IBEPAXAAPAU__POSITION@@@Z
+LEAFEQ_EH map line used: ?InsertTrackNodeSorted@CEditControlCentre@@QAEJPAUCScheduledItem@@@Z -> ?Insert@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z
+LEAFEQ_EH map line used: ?Refresh@CEditControlCentre@@QAEXXZ -> ?SetTimeAdvise@CCmdQueue@@IAEXXZ
+LEAFEQ_EH map line used: __ehhandler$?InsertTrackNodeSorted@CEditControlCentre@@QAEJPAUCScheduledItem@@@Z -> __ehhandler$?Insert@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 6 in HEAD, 13 in new
+LEAFEQ PASS (--eh: leaf 216 bytes, 2 tied and 0 named sections, 54 bytes, 17 relocations, 7 map lines used)

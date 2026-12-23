@@ -1,0 +1,5 @@
+# leaf ?SetRenderEffect@CRenderEffectHolder_00cb0040@@QAEJPAUIEffect_00cb0040@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CSectionLock_00cb0040@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??1CSectionLock_00cb0040@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L350
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetRenderEffect@CRenderEffectHolder_00cb0040@@QAEJPAUIEffect_00cb0040@@@Z

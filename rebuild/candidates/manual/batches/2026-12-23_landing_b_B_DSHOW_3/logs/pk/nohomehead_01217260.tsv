@@ -1,0 +1,4 @@
+??1?$CGenericList@UCDeferredCommand@@@@QAE@XZ
+?GetHeadPosition@?$CGenericList@UCDeferredCommand@@@@QBEPAUCNode@CBaseList@@XZ
+?GetHeadPositionI@CBaseList@@QBEPAUCNode@1@XZ
+?GetNext@?$CGenericList@UCDeferredCommand@@@@QBEPAUCDeferredCommand@@AAPAUCNode@CBaseList@@@Z

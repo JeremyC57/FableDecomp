@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T07:21:53+00:00",
+  "generated_at": "2026-12-23T07:27:06+00:00",
   "catalog_functions": 49568,
   "manifest_rows": 57097,
   "modules": 3433,
@@ -49,7 +49,7 @@
   "landed_asm_bake": 0,
   "landed_library_source": 8,
   "landed_vendor_library": 55,
-  "landed_vendor_source": 603,
+  "landed_vendor_source": 594,
   "landed_missing_source": 0,
   "landed_matched_bytes": 10229852,
   "landed_matched_bytes_genuine": 10229852,

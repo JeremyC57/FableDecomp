@@ -1,13 +1,32 @@
-#include <cstdio>
-#include <new>
-static int g_enter = 0, g_leave = 0, g_add = 0, g_rel = 0, g_det = 0, g_rb = 0; static void Enter(void* s) { ++g_enter; } static void Leave(void* s) { ++g_leave; }
-struct Lk { void* p; Lk(void* s) : p(s) { Enter(p); } ~Lk() { Leave(p); } }; struct IE { virtual long QI() { return 0; } virtual unsigned long AddRef() { return ++g_add; } virtual unsigned long Release() { return ++g_rel; } virtual void v3() {} virtual void v4() {} virtual void v5() {} virtual long Detach(void* t) { ++g_det; return 0; } };
-struct X { unsigned char p[8]; unsigned char sec[0x18]; unsigned char q[0x34]; void* pend; unsigned char r[8]; IE* eff; void Rebuild() { ++g_rb; } long Set(IE* e) { Lk l(sec); if (e) e->AddRef(); if (eff) { if (pend) { eff->Detach(pend); pend = 0; } eff->Release(); } eff = e; Rebuild(); return 0; } };
-static bool Check() { IE a, b; X x; x.pend = 0; x.eff = 0; x.Set(&a); int t; x.pend = &t; x.Set(&b); x.Set(0); return g_enter == 3 && g_leave == 3 && g_add == 2 && g_rel == 2 && g_det == 1 && g_rb == 3 && x.eff == 0 && x.pend == 0; }
-
+// Behaviour test of 0x00CB0040: links with the row's object, the callees are supplied here.
+#include <stdio.h>
+#include <string.h>
+#define FABLE_RETAIL_CBASELIST_POSITIONS
+#include "engine/CCmdQueue.h"
+static int g_fail = 0;
+#define CHECK(c) do { if (!(c)) { g_fail = 1; printf("check failed: line %d\n", __LINE__); } } while (0)
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION* section);
+static bool Free(void* section) { return ((long*)section)[2] == 0 && ((long*)section)[3] == 0; }   // RecursionCount, OwningThread
+static int g_advise = 0;
+void CCmdQueue::SetTimeAdvise() { ++g_advise; }
+static __int64 g_mem[14];                       // the queue's storage: m_Lock +0x08, m_dwAdvise +0x54, m_pClock +0x60, m_bRunning +0x64, m_StreamTimeOffset +0x68
+#define AT(type, offset) (*(type*)((char*)g_mem + (offset)))
+static CCmdQueue* Queue() { memset(g_mem, 0, sizeof(g_mem)); InitializeCriticalSection(&AT(CRITICAL_SECTION, 8)); return (CCmdQueue*)g_mem; }
+struct Clock {                                  // IReferenceClock's vtable
+    virtual long __stdcall QueryInterface() { return 0; } virtual unsigned long __stdcall AddRef() { return ++m_refs; } virtual unsigned long __stdcall Release() { return --m_refs; }
+    virtual long __stdcall GetTime() { return 0; } virtual long __stdcall AdviseTime() { return 0; } virtual long __stdcall AdvisePeriodic() { return 0; }
+    virtual long __stdcall Unadvise(unsigned long cookie) { m_cookie = cookie; return 0; }
+    int m_refs; unsigned long m_cookie;
+};
 int main()
 {
-    if (!Check()) { std::printf("00cb0040_TEST FAIL\n"); return 1; }
-    std::printf("00cb0040_TEST PASS\n");
+    CCmdQueue* q = Queue(); static Clock a, b;
+    CHECK(q->CCmdQueue::SetSyncSource((IReferenceClock*)&a) == 0 && AT(void*, 0x60) == &a && a.m_refs == 1 && g_advise == 1);
+    CHECK(q->CCmdQueue::SetSyncSource((IReferenceClock*)&b) == 0 && AT(void*, 0x60) == &b && a.m_refs == 0 && a.m_cookie == 0 && b.m_refs == 1);
+    AT(unsigned long, 0x54) = 77;
+    CHECK(q->CCmdQueue::SetSyncSource(0) == 0 && AT(void*, 0x60) == 0 && b.m_refs == 0 && b.m_cookie == 77 && AT(unsigned long, 0x54) == 0 && g_advise == 3);
+    CHECK(Free(&AT(CRITICAL_SECTION, 8)));
+    if (g_fail) return 1;
+    printf("00cb0040_TEST PASS\n");
     return 0;
 }

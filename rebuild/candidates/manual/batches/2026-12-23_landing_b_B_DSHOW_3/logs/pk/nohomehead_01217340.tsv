@@ -1,0 +1,4 @@
+?GetHeadPosition@CBaseList@@QBEPAXXZ
+?GetNext@?$CGenericList@UCScheduledItem@@@@QBEPAUCScheduledItem@@AAPAX@Z
+?Lock@CCritSec@@QAEXXZ
+?Unlock@CCritSec@@QAEXXZ

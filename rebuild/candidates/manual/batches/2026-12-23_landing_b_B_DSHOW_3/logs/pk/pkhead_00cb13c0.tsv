@@ -1,0 +1,6 @@
+# leaf ?FindI@CBaseList@@QBEPAU__POSITION@@PAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Next@CNode@CBaseList@@QBEPAV12@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetData@CNode@CBaseList@@QBEPAXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetHeadPositionI@CBaseList@@QBEPAU__POSITION@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?Next@CBaseList@@QBEPAU__POSITION@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetI@CBaseList@@QBEPAXPAU__POSITION@@@Z

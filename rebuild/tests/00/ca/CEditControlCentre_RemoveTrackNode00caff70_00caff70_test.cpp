@@ -1,15 +1,46 @@
-#include <cstdio>
-#include <new>
-static int g_l = 0; struct G {}; static G g_g; struct L { void* t; long s; L(void* x) : t(x), s(0) { ++g_l; } ~L() { --g_l; } };
-static int g_rel = 0, g_ref = 0; struct Nd { Nd* prev; Nd* next; void* data; }; struct Rf; typedef void (*PFR)(Rf** s); static void Rel(Rf** s) { ++g_rel; } struct Rf { void* a; void* b; PFR rel; }; struct Tn { unsigned char p[0xc]; Rf* ref; unsigned char q[0x20]; long sec; };
-struct Lst { Nd* head; Nd* tail; long n; unsigned char p[0xc]; void* Head() { return head; } void* At(void* pos) { return pos ? ((Nd*)pos)->data : 0; } void* Next(void*& pos) { Nd* x = (Nd*)pos; pos = x->next; return x->data; } void Remove(void* pos) { Nd* x = (Nd*)pos; if (x->prev) x->prev->next = x->next; else head = x->next; if (x->next) x->next->prev = x->prev; else tail = x->prev; --n; }
-  void* Find(void* d, void*& pos) { for (pos = Head(); pos; Next(pos)) if (At(pos) == d) return pos; return 0; } };
-struct X { unsigned char p[8]; unsigned char sec[0x18]; Lst a; Lst b; long Refresh() { return ++g_ref; } long Remove(Tn* t) { L l(sec); long r = 0; Lst* ls = t->sec ? &b : &a; void* pos; if (!ls->Find(t, pos)) r = 0x80040216; else { ls->Remove(pos); t->ref->rel(&t->ref); Refresh(); } return r; } };
-static bool Check() { X x; Tn t1, t2; Rf rf; rf.rel = Rel; t1.ref = &rf; t2.ref = &rf; t1.sec = 0; t2.sec = 1; Nd n1, n2; n1.prev = 0; n1.next = &n2; n1.data = &t2; n2.prev = &n1; n2.next = 0; n2.data = &t1; x.a.head = &n1; x.a.tail = &n2; x.a.n = 2; x.b.head = 0; x.b.tail = 0; x.b.n = 0; if (x.Remove(&t2) != (long)0x80040216 || g_rel) return false; if (x.Remove(&t1) != 0 || g_rel != 1 || g_ref != 1 || x.a.n != 1 || x.a.head != &n1 || x.a.tail != &n1) return false; return x.Remove(&t1) == (long)0x80040216 && g_l == 0; }
-
+// Behaviour test of 0x00CAFF70: links with the row's object, the callees are supplied here.
+#include <stdio.h>
+#include <string.h>
+#define FABLE_RETAIL_CBASELIST_POSITIONS
+#include "engine/CCmdQueue.h"
+static int g_fail = 0;
+#define CHECK(c) do { if (!(c)) { g_fail = 1; printf("check failed: line %d\n", __LINE__); } } while (0)
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION* section);
+static bool Free(void* section) { return ((long*)section)[2] == 0 && ((long*)section)[3] == 0; }   // RecursionCount, OwningThread
+static int g_advise = 0;
+void CCmdQueue::SetTimeAdvise() { ++g_advise; }
+static __int64 g_mem[14];                       // the queue's storage: m_Lock +0x08, m_dwAdvise +0x54, m_pClock +0x60, m_bRunning +0x64, m_StreamTimeOffset +0x68
+#define AT(type, offset) (*(type*)((char*)g_mem + (offset)))
+static CCmdQueue* Queue() { memset(g_mem, 0, sizeof(g_mem)); InitializeCriticalSection(&AT(CRITICAL_SECTION, 8)); return (CCmdQueue*)g_mem; }
+// the list members the row calls, over the shared model
+void* CBaseList::GetI(POSITION p) const { return p ? ((CNode*)p)->GetData() : 0; }
+void* CBaseList::GetNextI(POSITION& rp) const { CNode* n = (CNode*)rp; rp = (POSITION)n->Next(); return n->GetData(); }
+void* CBaseList::RemoveI(POSITION pos)
+{
+    CNode* n = (CNode*)pos;
+    if (n->Prev()) n->Prev()->SetNext(n->Next()); else m_pFirst = n->Next();
+    if (n->Next()) n->Next()->SetPrev(n->Prev()); else m_pLast = n->Prev();
+    --m_Count; return n->GetData();
+}
+struct Cmd {                                    // CDeferredCommand: IDeferredCommand's vtable at +0x0C, m_time +0x18, m_bStream +0x30
+    struct Com {
+        virtual long __stdcall QueryInterface() { return 0; } virtual unsigned long __stdcall AddRef() { return ++m_refs; } virtual unsigned long __stdcall Release() { return --m_refs; }
+        int m_refs;
+    };
+    int m_pad[3]; Com m_com; int m_pad2; REFERENCE_TIME m_time; int m_pad3[4]; int m_bStream; int m_pad4[7];
+};
+static CDeferredCommand* C(Cmd& c) { return (CDeferredCommand*)&c; }
+static void* Data(int list, int n) { CBaseList::CNode* p = AT(CBaseList::CNode*, list); while (p && n--) p = p->Next(); return p ? p->GetData() : 0; }
 int main()
 {
-    if (!Check()) { std::printf("00caff70_TEST FAIL\n"); return 1; }
-    std::printf("00caff70_TEST PASS\n");
+    CCmdQueue* q = Queue(); static Cmd c[4]; static CBaseList::CNode n[3];
+    for (int i = 0; i < 3; ++i) { c[i].m_com.m_refs = 1; n[i].SetData(&c[i]); n[i].SetPrev(i == 1 ? &n[0] : 0); n[i].SetNext(i == 0 ? &n[1] : 0); }
+    c[2].m_bStream = 1; AT(CBaseList::CNode*, 0x20) = &n[0]; AT(CBaseList::CNode*, 0x24) = &n[1]; AT(CBaseList::CNode*, 0x38) = AT(CBaseList::CNode*, 0x3c) = &n[2];
+    CHECK(q->CCmdQueue::Remove(C(c[3])) == (long)0x80040216 && g_advise == 0);                     // VFW_E_NOT_FOUND
+    CHECK(q->CCmdQueue::Remove(C(c[1])) == 0 && c[1].m_com.m_refs == 0 && Data(0x20, 0) == &c[0] && Data(0x20, 1) == 0 && Data(0x38, 0) == &c[2]);
+    CHECK(q->CCmdQueue::Remove(C(c[2])) == 0 && c[2].m_com.m_refs == 0 && Data(0x38, 0) == 0 && c[0].m_com.m_refs == 1 && g_advise == 2);
+    CHECK(Free(&AT(CRITICAL_SECTION, 8)));
+    if (g_fail) return 1;
+    printf("00caff70_TEST PASS\n");
     return 0;
 }

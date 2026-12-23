@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L364 in HEAD, $L950 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CSectionLock_00cadc10@@QAE@XZ -> ??1CAutoLock@@QAE@XZ
+LEAFEQ_EH map line used: ?InitializeFromSource@CAudioDevice_00cadc10@@QAEJPAUISourceInfo_00cadc10@@@Z -> ?RegisterMediaTime@CRendererPosPassThru@@QAEJPAUIMediaSample@@@Z
+LEAFEQ_EH map line used: __ehhandler$?InitializeFromSource@CAudioDevice_00cadc10@@QAEJPAUISourceInfo_00cadc10@@@Z -> __ehhandler$?RegisterMediaTime@CRendererPosPassThru@@QAEJPAUIMediaSample@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 169 bytes, 2 tied and 0 named sections, 54 bytes, 13 relocations, 3 map lines used)

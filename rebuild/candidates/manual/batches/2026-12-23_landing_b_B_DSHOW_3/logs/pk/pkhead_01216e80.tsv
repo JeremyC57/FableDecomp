@@ -1,0 +1,5 @@
+# leaf ?CollectPartStatus_00caab30@@YGJAAUCPrimitivePart_00caab30@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CSectionLock_00caab30@@QAE@PAX@Z
+EQ	EQ	00ca48c0	a	pickany	10	10	y	y	??1CSectionLock_00caab30@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L389
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CollectPartStatus_00caab30@@YGJAAUCPrimitivePart_00caab30@@@Z

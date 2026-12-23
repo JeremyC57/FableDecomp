@@ -1,0 +1,75 @@
+addr       parity           behav  name
+00caafc0   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00caafc0   WARN SHARED_HEADER_AVAILABLE CMediaType (engine/CMediaType.h)
+00caafc0   WARN SHARED_HEADER_AVAILABLE CEnumPins (engine/CEnumPins.h)
+00caafc0   RELOCATION_MATCH PASS   Next
+00cac920   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00cac920   WARN SHARED_HEADER_AVAILABLE CMediaType (engine/CMediaType.h)
+00cac920   WARN SHARED_HEADER_AVAILABLE CDynamicOutputPin (engine/CDynamicOutputPin.h)
+00cac920   RELOCATION_MATCH PASS   Block
+00caf820   RELOCATION_MATCH PASS   Run
+00cafe90   RELOCATION_MATCH PASS   Insert
+00cb13c0   MATCH            PASS   FindI
+00cb1540   RELOCATION_MATCH PASS   AddTail
+01216fc0   RELOCATION_MATCH PASS   Unwind@01216fc0
+01217276   RELOCATION_MATCH PASS   Unwind@01217276
+01217300   RELOCATION_MATCH PASS   Unwind@01217300
+
+WINS: 9
+  00caafc0 RELOCATION_MATCH CEnumPins::?Next@CEnumPins@@UAGJKPAPAUIPin@@PAK@Z
+  00cac920 RELOCATION_MATCH CDynamicOutputPin::?Block@CDynamicOutputPin@@UAGJKPAX@Z
+  00caf820 RELOCATION_MATCH CCmdQueue::?Run@CCmdQueue@@UAEJ_J@Z
+  00cafe90 RELOCATION_MATCH CCmdQueue::?Insert@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z
+  00cb13c0 MATCH CBaseList::?FindI@CBaseList@@IBEPAU__POSITION@@PAX@Z
+  00cb1540 RELOCATION_MATCH CBaseList::?AddTail@CBaseList@@QAEHPAV1@@Z
+  01216fc0 RELOCATION_MATCH _global::?AsynchronousBlockOutputPin@CDynamicOutputPin@@IAEJPAX@Z
+  01217276 RELOCATION_MATCH _global::??1CCmdQueue@@UAE@XZ
+  01217300 RELOCATION_MATCH _global::?GetDueCommand@CCmdQueue@@UAEJPAPAVCDeferredCommand@@J@Z
+addr       parity           behav  name
+00cab870   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00cab870   WARN SHARED_HEADER_AVAILABLE CMediaType (engine/CMediaType.h)
+00cab870   WARN SHARED_HEADER_AVAILABLE CDynamicOutputPin (engine/CDynamicOutputPin.h)
+00cab870   RELOCATION_MATCH PASS   AsynchronousBlockOutputPin
+00caf580   RELOCATION_MATCH PASS   ~CCmdQueue
+00caf8f0   RELOCATION_MATCH PASS   GetDueCommand
+00cb1380   MATCH            PASS   GetNextI
+00cb1460   RELOCATION_MATCH PASS   AddTailI
+00cb15d0   RELOCATION_MATCH PASS   AddAfterI
+01217260   RELOCATION_MATCH PASS   Unwind@01217260
+01217281   RELOCATION_MATCH PASS   Unwind@01217281
+01217320   RELOCATION_MATCH PASS   Unwind@01217320
+
+WINS: 9
+  00cab870 RELOCATION_MATCH CDynamicOutputPin::?AsynchronousBlockOutputPin@CDynamicOutputPin@@IAEJPAX@Z
+  00caf580 RELOCATION_MATCH CCmdQueue::??1CCmdQueue@@UAE@XZ
+  00caf8f0 RELOCATION_MATCH CCmdQueue::?GetDueCommand@CCmdQueue@@UAEJPAPAVCDeferredCommand@@J@Z
+  00cb1380 MATCH CBaseList::?GetNextI@CBaseList@@IBEPAXAAPAU__POSITION@@@Z
+  00cb1460 RELOCATION_MATCH CBaseList::?AddTailI@CBaseList@@IAEPAU__POSITION@@PAX@Z
+  00cb15d0 RELOCATION_MATCH CBaseList::?AddAfterI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z
+  01217260 RELOCATION_MATCH _global::??1CCmdQueue@@UAE@XZ
+  01217281 RELOCATION_MATCH _global::??1CCmdQueue@@UAE@XZ
+  01217320 RELOCATION_MATCH _global::?GetCommandDueFor@CCmdQueue@@UAEJ_JPAPAVCDeferredCommand@@@Z
+addr       parity           behav  name
+00cac400   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00cac400   WARN SHARED_HEADER_AVAILABLE CMediaType (engine/CMediaType.h)
+00cac400   WARN SHARED_HEADER_AVAILABLE CDynamicOutputPin (engine/CDynamicOutputPin.h)
+00cac400   RELOCATION_MATCH PASS   SynchronousBlockOutputPin
+00caf750   RELOCATION_MATCH PASS   SetTimeAdvise
+00cafa10   RELOCATION_MATCH PASS   GetCommandDueFor
+00cb13a0   MATCH            PASS   GetI
+00cb14d0   RELOCATION_MATCH PASS   AddHeadI
+00cb16a0   RELOCATION_MATCH PASS   AddBeforeI
+0121726b   RELOCATION_MATCH PASS   Unwind@0121726b
+012172c0   RELOCATION_MATCH PASS   Unwind@012172c0
+01217340   RELOCATION_MATCH PASS   Unwind@01217340
+
+WINS: 9
+  00cac400 RELOCATION_MATCH CDynamicOutputPin::?SynchronousBlockOutputPin@CDynamicOutputPin@@IAEJXZ
+  00caf750 RELOCATION_MATCH CCmdQueue::?SetTimeAdvise@CCmdQueue@@IAEXXZ
+  00cafa10 RELOCATION_MATCH CCmdQueue::?GetCommandDueFor@CCmdQueue@@UAEJ_JPAPAVCDeferredCommand@@@Z
+  00cb13a0 MATCH CBaseList::?GetI@CBaseList@@IBEPAXPAU__POSITION@@@Z
+  00cb14d0 RELOCATION_MATCH CBaseList::?AddHeadI@CBaseList@@IAEPAU__POSITION@@PAX@Z
+  00cb16a0 RELOCATION_MATCH CBaseList::?AddBeforeI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z
+  0121726b RELOCATION_MATCH _global::??1CCmdQueue@@UAE@XZ
+  012172c0 RELOCATION_MATCH _global::?Run@CCmdQueue@@UAEJ_J@Z
+  01217340 RELOCATION_MATCH _global::?Insert@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z

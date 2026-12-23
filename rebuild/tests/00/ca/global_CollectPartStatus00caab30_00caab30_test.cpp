@@ -1,14 +1,42 @@
-#include <cstdio>
-#include <new>
-static int g_enter = 0, g_leave = 0; static void Enter(void* s) { ++g_enter; } static void Leave(void* s) { ++g_leave; } struct Lk { void* p; Lk(void* s) : p(s) { Enter(p); } ~Lk() { Leave(p); } };
-struct It { virtual void v0() {} virtual void v1() {} virtual void v2() {} virtual void v3() {} virtual void v4() {} virtual void v5() {} virtual long Status() { return st; } unsigned char p[0x14]; void* h; long st; }; static It g_it[3];
-struct Pt { long m0, m4, pend; unsigned char p[0x20]; void* sec; }; struct Hd { virtual void v0() {} virtual void v1() {} virtual void v2() {} virtual void v3() {} virtual void v4() {} virtual void v5() {} virtual long Count() { return 3; } virtual It* GetAt(long i) { return &g_it[i]; } long a, b; }; struct Pm : Hd, Pt {};
-static long Collect(Pt& part) { Lk l(part.sec); long r = 0; if (part.pend != 0) { Pm& pm = static_cast<Pm&>(part); long n = pm.Count(); for (long i = 0; i < n; ++i) { It* it = pm.GetAt(i); if (it->h) { long s = it->Status(); if (s < 0 && r >= 0) r = s; } } } part.pend = 0; return r; }
-static bool Check() { int h; g_it[0].h = &h; g_it[0].st = 1; g_it[1].h = &h; g_it[1].st = -4; g_it[2].h = &h; g_it[2].st = -9; Pm pm; unsigned char sec[8]; pm.sec = sec; pm.pend = 1; long r = Collect(pm); return r == -4 && pm.pend == 0 && g_enter == 1 && g_leave == 1; }
-
+// Behaviour test of 0x00CAAB30: links with the row's object, the callees are supplied here.
+#include <stdio.h>
+#include <string.h>
+#define FABLE_RETAIL_STRMBASE_TABLES
+#define FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23
+#include "engine/CBasePin.h"
+static int g_fail = 0;
+#define CHECK(c) do { if (!(c)) { g_fail = 1; printf("check failed: line %d\n", __LINE__); } } while (0)
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION* section);
+static bool Free(void* section) { return ((long*)section)[2] == 0 && ((long*)section)[3] == 0; }   // RecursionCount, OwningThread
+struct Pin {                                    // CBasePin's vtable, m_Connected at +0x18
+    virtual void v0() {} virtual void v1() {} virtual void v2() {} virtual void v3() {} virtual void v4() {}
+    virtual long Active() { ++m_active; return m_result; }
+    virtual long Inactive() { ++m_inactive; return m_result; }
+    int m_active, m_inactive; long m_result; int m_pad[2]; void* m_Connected;
+};
+static Pin g_pin[4];
+struct Filter {                                 // CBaseFilter's vtable, m_State +0x14, m_pLock +0x38
+    virtual void v0() {} virtual void v1() {} virtual void v2() {} virtual void v3() {} virtual void v4() {} virtual void v5() {}
+    virtual int GetPinCount() { return 4; }
+    virtual void* GetPin(int n) { return &g_pin[n]; }
+    int m_pad[4]; int m_State; int m_pad2[8]; void* m_pLock; int m_pad3[8];
+};
+static void Reset(Filter& f, int state) { f.m_State = state; for (int i = 0; i < 4; ++i) { g_pin[i].m_active = g_pin[i].m_inactive = 0; g_pin[i].m_result = 0; g_pin[i].m_Connected = &f; } }
 int main()
 {
-    if (!Check()) { std::printf("00caab30_TEST FAIL\n"); return 1; }
-    std::printf("00caab30_TEST PASS\n");
+    CHECK((char*)&g_pin[0].m_Connected - (char*)&g_pin[0] == 0x18);
+    static Filter f; CRITICAL_SECTION cs; InitializeCriticalSection(&cs); f.m_pLock = &cs;
+    CHECK((char*)&f.m_State - (char*)&f == 0x14 && (char*)&f.m_pLock - (char*)&f == 0x38);
+    CBaseFilter* p = (CBaseFilter*)&f;
+    Reset(f, 0);
+    CHECK(p->CBaseFilter::Stop() == 0 && f.m_State == 0 && g_pin[0].m_inactive == 0);              // stopped already: no pin is asked
+    Reset(f, 2); g_pin[1].m_Connected = 0;
+    CHECK(p->CBaseFilter::Stop() == 0 && f.m_State == 0);
+    CHECK(g_pin[0].m_inactive == 1 && g_pin[1].m_inactive == 0 && g_pin[2].m_inactive == 1 && g_pin[3].m_inactive == 1 && g_pin[0].m_active == 0);
+    Reset(f, 1); g_pin[0].m_result = 1; g_pin[1].m_result = -5; g_pin[2].m_result = -6;
+    CHECK(p->CBaseFilter::Stop() == -5 && f.m_State == 0 && g_pin[3].m_inactive == 1);             // the first error, but every pin is stopped
+    CHECK(Free(&cs));
+    if (g_fail) return 1;
+    printf("00caab30_TEST PASS\n");
     return 0;
 }

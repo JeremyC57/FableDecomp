@@ -1,0 +1,15 @@
+# leaf ?GetDueCommand@CCmdQueue@@UAEJPAPAVCDeferredCommand@@J@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Lock@CCritSec@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Unlock@CCritSec@@QAEXXZ
+EQ	EQ	00ca48a0	b	pickany	22	22	n	n	??0CAutoLock@@QAE@PAVCCritSec@@@Z
+EQ	EQ	00ca48c0	a,b,c	pickany	10	10	y	y	??1CAutoLock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??BCAMEvent@@QBEPAXXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CRefTime@@QAE@_J@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??BCRefTime@@QBE_JXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsStreamTime@CDeferredCommand@@QAEHXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?GetTime@CDeferredCommand@@QAE?AVCRefTime@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetHeadPosition@?$CGenericList@VCDeferredCommand@@@@QBEPAU__POSITION@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCount@?$CGenericList@VCDeferredCommand@@@@QBEHXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CGenericList@VCDeferredCommand@@@@QBEPAVCDeferredCommand@@PAU__POSITION@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L741
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetDueCommand@CCmdQueue@@UAEJPAPAVCDeferredCommand@@J@Z
