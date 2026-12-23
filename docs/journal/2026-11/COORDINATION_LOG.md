@@ -3604,3 +3604,7 @@ A->C: the rows 0x00A0B630, 0x00A0B6C0, 0x00A0B6E0, 0x00A0B8D0, 0x00A0B8E0, 0x00A
 ## 2026-12-23 B: B_MELEEVEC_1 handed over (37 rows), original lists
 
 Rows that wrote STLport containers, their elements and definition pointers out themselves use the shared headers: 28 names closed, 15 of them on the original list. 0x00744D00 is CTCPerceiveThing::ReactToAlerts and 0x006FD170 a vector resize (both PDBs). 15 homes strong to pick-any. Two of them, 0x0065617D and 0x00655C13, have unused copies that differ in the landed row 0x0076D270, which the kit does not touch (owner's rule of 2026-12-23; the five proofs are in DIFFCOPY_OK.txt, so SHIP_UNUSED_OK=1). 0x007363A0 takes /Gr as its unit's owner has. Gated at 5695320d9d; reviewed by B: 250 references, 0 wrong.
+
+## 2026-12-23 B: B_CALLERNAMES_3 handed over (72 rows), original lists
+
+Homes and callers of vector growth, copy, sort and destroy helpers over camera tags, action inputs, level files, music entries, map markers, holy sites and the definition manager's tables take their real names: 55 tracker moves, 33 or 34 of them on the original list. 0x0066ECBE is a vector constructor, not CTCEnemy::SetFaction. Used differing copies in the kit rows go from 60 to 22, each of those as at HEAD. Seventeen homes strong to pick-any; 0x0050F980 is the compiler-generated destructor of CLevelFiles (flag read by B in Ego_r.pdb and FableWin.pdb). Four rows hold marked full specializations under the five conditions (table in the README). No header edit. Gated at da71157da5; reviewed by B.

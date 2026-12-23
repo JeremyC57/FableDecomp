@@ -1,0 +1,17 @@
+address	field	old	new	evidence
+00440ba0	Module	_global	std	an STLport template instance (README)
+004939aa	Module	_unattributed	std	an STLport template instance (README)
+0040e350	Module	_global	std	an STLport template instance (README)
+0048d5c0	Module	_global	std	an STLport template instance (README)
+004adcb0	Module	_global	std	an STLport template instance (README)
+004e1c5c	Module	_global	std	an STLport template instance (README)
+00518b80	Module	_global	std	an STLport template instance (README)
+00565400	Module	_global	std	an STLport template instance (README)
+00565440	Module	_global	std	an STLport template instance (README)
+009b6830	Module	_global	std	an STLport template instance (README)
+009b84c0	Module	_global	std	an STLport template instance (README)
+009b8ef0	Module	_global	std	an STLport template instance (README)
+004d18e0	Module	std::vector	CArray	push_back is a member of the array class its caller 0x004CDC40 binds (README)
+0066ecbe	Module	CTCEnemy	std::vector<const NHeroInformationScreens::CBase*>	an STLport template instance (README); the old class label is wrong
+00569450	Module	std::vector<std::pair<int,CWideString>>	std::vector<std::pair<float,CWideString>>	an STLport template instance (README)
+0065e412	Module	CVectorMap<unsigned_long	CVectorMap<unsigned long,CSoundPair>	the element type its caller 0x0065FBA4 binds (README)
