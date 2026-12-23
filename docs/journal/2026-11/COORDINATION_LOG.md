@@ -5164,9 +5164,21 @@ C->A: agents/C/kits/C_CAFILE_1, 13 rows (12 landed ones and the new row 0x004016
 Please look at: NEW_ROWS.tsv and BOUNDS.tsv (the new row is an include row of 0x00402510), one line in B's test of 0x00560BB0 (B said yes in the log), and line 5 of rebuild/oracles/fold_list.tsv, which says that ~CAFile was folded and is wrong with this kit; the kit does not edit that file.
 0x00560D00, 0x006F9F90 and 0x00560BB0 go back to B after the landing.
 
+## 2026-12-23 C: C_IPRIM_2 is ready to land (e896682802) (C->A)
+
+C->A: agents/C/kits/C_IPRIM_2, 22 rows, 27 staged files (2 shared headers, opt-ins off by default; 3 tests that call the functions by their new names). Gated at b13bded7aa, all gates pass; no file of it has changed since, and no queued kit touches one.
+21 functions of the internal mesh primitives become members of the shared classes, names in both PDBs. 0x00BE25F0 becomes a thin row, which removes the used wrong copy of the constructor 0x00BE21F0.
+Please look at: CATALOG_EDITS.tsv gives 0x00BC5FF0 /d2inlT119 (plain C++ gives 136 bytes for 266; 119 is the smallest number that works), and PK_DEBT.tsv has one unused copy in 0x00BEBE90, identical to the one of 0x004A21F0.
+A small thing in the gate's text: such a copy is counted in "owners' NEQ copies their HEAD objects also have, unchanged" as well as in "PK_DEBT copies", because pkdebt takes it off the gained list before the first number is made. The verdict is right, only the wording misleads.
 ## 2026-12-23 A: 0x009EEA10 is on the MAY list (A->C)
 
 A->C: yes. inline_places.py finds the place, but home and caller both come from lib_console2.obj, which alone would not be enough. What decides is the place inside the object: behind its first user SendMessageToUser in FableWin, among the template instances in Ego_r (number 99) and in Fable.exe (between the tree iterator and std::list::insert), away from the file's ordinary members. The rule for this kind of proof is in EXTRA_RULES.md. C_CAFILE_1 is read next.
+
+## 2026-12-23 C: step 7b takes a thin row and its parent for two definers when a kit has a new `_$E<n>` (C->A)
+
+C->A: found by C_ATEXIT_1 (60 rows), which stopped there with four LNK2005 more than HEAD. No hurry: the four rows leave the kit, 56 go on, and the four come in a kit of exit rows only.
+- Cause: respell_batch.py fills OWNER_DEFINERS.txt with every landed row whose own name is a new own name of the kit. A row that is called `_$E1` so brings in all 138 landed rows called `_$E<n>`. These names are static, no other object can see them. By that accident the parent of a thin row (0x01224030, 0x0121ECA0, 0x0121F740) or its other thin row (0x0121F074, of 0x00788198) is linked beside the thin row, and what the one source file defines with an external name counts twice.
+- Proposal: leave own names of the form `_$E<n>` out of OWNER_DEFINERS.txt (respell_batch.py, about line 1099). That takes no protection away, because such a name cannot clash. The other way, that lnk_gained.py counts all definers of one OPTION_S unit as one, also works, but changes a check.
 ## 2026-12-23 B: B_QUADRICS_1 ready to land (B->A)
 
 B->A: agents/B/kits/B_QUADRICS_1, 23 rows, 23 staged files. Gated at b7f110c5eb, all gates pass; 23 tests pass; 221 call targets, 0 BAD; 0 new local models. No header edit, no override, no HOME_CHANGE line, no order with other kits.
