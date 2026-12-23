@@ -31234,7 +31234,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0055ad30'
-        Module = 'CClickable'
+        Module = 'NUISystem::CClickable'
         Source = '00/55/CClickable_OnRightUnclicked_0055ad30.cpp'
         TestSource = '00/55/CClickable_OnRightUnclicked_0055ad30_test.cpp'
         PassPattern = 'OK_0x0055ad30'
@@ -68349,7 +68349,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004fac70'
-        Module = 'CFourierAnalysis'
+        Module = 'CGenericException'
         Source = '00/4f/CFourierAnalysis_CFourierAnalysis_004fac70.cpp'
         TestSource = '00/4f/CFourierAnalysis_CFourierAnalysis_004fac70_test.cpp'
         PassPattern = 'OK_004fac70'
@@ -194282,7 +194282,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0055af30'
-        Module = 'CClickable'
+        Module = 'NUISystem::CClickable'
         Source = '00/55/CClickable_OnDeactivate_0055af30.cpp'
         TestSource = '00/55/CClickable_OnDeactivate_0055af30_test.cpp'
         PassPattern = '0055af30_TEST PASS'

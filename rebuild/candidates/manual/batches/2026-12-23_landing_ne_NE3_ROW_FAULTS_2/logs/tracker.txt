@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	004fac70	split_unknown	->	agree_pdb	1	??0CGenericException@@QAE@PBD@Z
+MOVE	0055ad30	standin	->	agree_pdb	1	?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ
+MOVE	0055af30	standin	->	agree_pdb	1	?OnDeactivate@CClickable@NUISystem@@MAEXXZ
+MOVE	0055bde0	split_fixable	->	agree_pdb	1	?OnDeactivate@CHoverable@NUISystem@@MAEXXZ
+MOVE	005da680	split_fixable	->	agree_pdb	1	?IncrementNumThingsKilled@CTCWeapon@@QAEXPAVCThing@@@Z
+MOVE	00c102b0	standin	->	agree_unverified	1	?OnRightUnclicked@CClickable@@QAEXXZ
+MOVE	013692f8	split_unknown	->	agree_unverified	1	
+MOVE	01369380	split_unknown	->	agree_unverified	1	
+MOVE	01369548	agree_descriptive	->	agree_unverified	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

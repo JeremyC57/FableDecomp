@@ -1,0 +1,7 @@
+# leaf ?Right@CString@@QBE?AV1@H@Z  source_a=yes  
+EQ	EQ	00c0b8c0	b,c	pickany	42	42	n	n	?GetData@CString@@QBEPAUCStringData@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L353
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L356
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Right@CString@@QBE?AV1@H@Z

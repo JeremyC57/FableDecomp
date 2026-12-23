@@ -1,0 +1,4 @@
+# leaf ?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CPixelFormat@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetD3DFormat@CPixelFormat@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CD3DFailure@@QAE@XZ

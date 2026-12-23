@@ -1,17 +1,34 @@
+// Behaviour test for the mailbox's take (0x00C48860); runs the row's own code: wait, lock, take the first message; an empty queue is reported with file,
+// line and text and stops, and the queue is asked all the same.
+#include "../src/compiled/00/c4/unattributed_CMailboxTake00c48860_00c48860.cpp"
 #include <cstdio>
-#include <new>
+#include <cstdlib>
 #include <cstring>
-static char g_nil[1] = { 0 }; static char* g_pchNil = g_nil; static char g_buf[256]; static int g_lines = 0, g_trace = 0; static const char* g_sunk = 0;
-struct Ln { char* p; Ln() : p(g_pchNil) { g_buf[0] = 0; ++g_lines; } ~Ln() {} Ln* Append(const char* t) { std::strcat(g_buf, t); p = g_buf; return this; } Ln* AppendNumber(long v) { char n[16]; std::sprintf(n, "%ld", v); std::strcat(g_buf, n); p = g_buf; return this; } }; typedef void (*Sink)(const char*); static void Sk(const char* t) { g_sunk = t; } static Sink g_sink = Sk; struct Tr { Tr() { ++g_trace; } };
-#define WARN(FILE, LINE, TEXT) { { Ln line; line.Append(FILE)->Append("(")->AppendNumber((long)(LINE))->Append(") : ")->Append(TEXT)->Append("\n"); if (g_sink) g_sink(line.p); } Tr(); }
-static int g_acq = 0, g_lk = 0, g_pop = 0, g_md = 0; static unsigned long g_count = 2; struct Pl { void* s; unsigned long t; Pl(void* x) : s(x), t(0) { ++g_lk; } ~Pl() { --g_lk; } }; struct Ms { void* p; ~Ms() { ++g_md; } };
-struct Iq { virtual Ms Pop() { Ms m; m.p = (void*)7; ++g_pop; return m; } virtual void v1() {} virtual unsigned long Count() { return g_count; } }; struct Sm { void Acquire() { ++g_acq; } };
-struct X { unsigned char p[0x18]; Iq* q; Sm s; Ms Take() { s.Acquire(); Pl l(this); if (!(q->Count() > 0)) WARN("d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCMailbox.h", 63, "the queue is out of step with the mailbox handler"); return q->Pop(); } };
-static bool Check() { Iq q; X x; x.q = &q; { Ms m = x.Take(); if (m.p != (void*)7 || g_acq != 1 || g_pop != 1 || g_lines || g_lk != 0) return false; } g_count = 0; { Ms m = x.Take(); if (m.p != (void*)7 || g_lines != 1 || g_trace != 1 || std::strstr(g_buf, "(63) : the queue") == 0) return false; } return g_lk == 0; }
-
+static char g_steps[32], g_line[256]; static int g_sinks, g_breaks; static unsigned long g_count; static char g_empty[1]; char* _afxPchNil = g_empty; static const void* g_section;
+static void Step(char c) { size_t n = std::strlen(g_steps); g_steps[n] = c; g_steps[n + 1] = 0; }
+static void __fastcall Sink(const char* text) { ++g_sinks; if (text != g_line) g_sinks += 100; Step('s'); }
+PFNLOGSINK_00c48860 g_pfnLogSink_0143bb2c = Sink;
+CString::~CString() { Step('d'); }
+CString& __fastcall CString::operator<<(const char* text) { if (m_pchData == _afxPchNil) { g_line[0] = 0; m_pchData = g_line; } std::strcat(g_line, text); return *this; }
+CString& __fastcall CString::operator<<(long value) { char number[16]; std::sprintf(number, "%ld", value); return *this << number; }
+CDebugBreak::CDebugBreak() { ++g_breaks; Step('b'); }
+CMessage_00c48860::~CMessage_00c48860() { }
+CMessage_00c48860 IQueue_00c48860::Pop() { Step('p'); CMessage_00c48860 m; m.m_p = reinterpret_cast<void*>(0x1230 + g_count); return m; }
+void IQueue_00c48860::Slot4() { Step('4'); }
+unsigned long IQueue_00c48860::Count() { Step('c'); return g_count; }
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { g_section = section; Step('('); }
+PKCProtectionInstance::~PKCProtectionInstance() { Step(')'); }
+void PKCSemaphore::Wait() { Step('w'); }
+#define CHECK(x) if (!(x)) { std::printf("00c48860 FAIL: %s\n", #x); return 1; }
 int main()
 {
-    if (!Check()) { std::printf("00c48860_TEST FAIL\n"); return 1; }
+    IQueue_00c48860 queue; long raw[sizeof(CMailbox_00c48860) / 4]; CMailbox_00c48860* box = reinterpret_cast<CMailbox_00c48860*>(raw); box->m_pQueue = &queue;
+    g_count = 1; { CMessage_00c48860 m = box->Take(); CHECK(m.m_p == reinterpret_cast<void*>(0x1231)); }
+    CHECK(std::strcmp(g_steps, "w(cp)") == 0 && g_section == box && g_sinks == 0 && g_breaks == 0);
+    g_count = 0; g_steps[0] = 0; { CMessage_00c48860 m = box->Take(); CHECK(m.m_p == reinterpret_cast<void*>(0x1230)); }
+    CHECK(std::strcmp(g_steps, "w(csdbp)") == 0 && g_sinks == 1 && g_breaks == 1);
+    CHECK(std::strcmp(g_line, "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCMailbox.h(63) : the queue is out of step with the mailbox handler\n") == 0);
+    g_pfnLogSink_0143bb2c = 0; { CMessage_00c48860 m = box->Take(); } CHECK(g_sinks == 1 && g_breaks == 2);
     std::printf("00c48860_TEST PASS\n");
     return 0;
 }

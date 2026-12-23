@@ -2,7 +2,7 @@
 #include <cstdio>
 struct Init { long w, h, depth; bool use2D, shaders; };
 struct Display { bool windowed, use2D, shaders; long devW, devH, devDepth; int created, renderManagers, shaderInits; };
-struct Failed {};
+#include "engine/CGenericException.h"
 static int CreateDevice(Display& d, long w, long h, long depth, bool ok) { d.devW = w; d.devH = h; d.devDepth = depth; ++d.created; return ok ? 2 : 0; }
 static void DoInit(Display& d, const Init& init, bool windowed, bool deviceOk)
 {
@@ -13,7 +13,7 @@ static void DoInit(Display& d, const Init& init, bool windowed, bool deviceOk)
     if (width < 32) width = 32;
     if (height < 32) height = 32;
     if (CreateDevice(d, width, height, depth, deviceOk) != 2)
-        throw Failed();
+        throw CGenericException();
     if (d.use2D) {
         ++d.renderManagers;
         if (d.shaders) ++d.shaderInits;
@@ -31,7 +31,7 @@ int main()
     DoInit(e, i, false, true);
     if (e.devW != 800 || e.devH != 32 || e.shaders || e.renderManagers != 0) bad |= 2;
     bool threw = false;
-    try { Display f = Display(); DoInit(f, i, false, false); } catch (const Failed&) { threw = true; }
+    try { Display f = Display(); DoInit(f, i, false, false); } catch (const CExceptionBase&) { threw = true; }
     if (!threw) bad |= 4;
     if (bad) { std::printf("009c0e50_TEST FAIL\n"); return 1; }
     std::printf("009c0e50_TEST PASS\n");

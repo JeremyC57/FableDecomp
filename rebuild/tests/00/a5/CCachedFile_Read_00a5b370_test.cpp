@@ -1,66 +1,50 @@
+// Behaviour test for CCachedFile::Read (0x00A5B370); runs the row's own code over a disk file of 23 bytes and a buffer of 5: what is copied, how often the
+// disk is read, and the class CBBBFileException (base CExceptionBase) with BAD_PARAMETERS or END_OF_FILE.
+#include "../src/compiled/00/a5/CCachedFile_Read_00a5b370.cpp"
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
-#include <vector>
-// Copy of the model: a disk file over a byte array, a cached file with a small buffer.
-struct DiskFile {
-    const unsigned char* data; long length; long position; int reads;
-    void SetPosition(long p) { position = p; }
-    long GetPosition() const { return position; }
-    long GetLength() const { return length; }
-    void Read(void* dst, long n) { std::memcpy(dst, data + position, n); position += n; ++reads; }
+static int g_alive; static char g_said[128];                               // living strings; the last text read as const char*
+#define TEXT_OF(s) (*reinterpret_cast<char* const*>(&(s)))
+static char* Copy(const char* text) { ++g_alive; return std::strcpy(static_cast<char*>(std::malloc(std::strlen(text) + 1)), text); }
+CCharString::CCharString(const char* text, long length) { *reinterpret_cast<char**>(this) = Copy(length == -1 ? text : "wrong length"); }
+CCharString::CCharString(const CCharString& other) { *reinterpret_cast<char**>(this) = Copy(TEXT_OF(other)); }
+CCharString::~CCharString() { --g_alive; std::free(TEXT_OF(*this)); }
+CCharString::operator const char*() const { return std::strcpy(g_said, TEXT_OF(*this)); }
+CCharString __fastcall operator+(const CCharString& left, const char* right) { char both[128]; std::strcpy(both, TEXT_OF(left)); std::strcat(both, right); return CCharString(both, -1); }
+static unsigned char g_bytes[23]; static long g_at, g_reads, g_others, g_last; static CASuspendableProcess* g_process;
+struct SDisk {                                              // a class table of its own, in the slot order of the file classes
+    virtual long S0() { return ++g_others; } virtual long S1() { return ++g_others; } virtual long S2() { return ++g_others; }
+    virtual void Read(void* to, long size, CASuspendableProcess* process) { std::memcpy(to, g_bytes + g_at, size); g_at += size; ++g_reads; g_last = size; g_process = process; }
+    virtual long S4() { return ++g_others; }
+    virtual void SetPosition(long position) { g_at = position; }
+    virtual long S6() { return ++g_others; }
+    virtual long GetPosition() { return g_at; }
+    virtual long S8() { return ++g_others; }
+    virtual long GetLength() { return 23; }
 };
-template <class T> inline const T& Min(const T& a, const T& b) { return a < b ? a : b; }
-struct CachedFile {
-    long Position, BufferStartPosition; std::vector<unsigned char> DataBuffer; DiskFile* PDiskFile; bool BufferValid;
-    int Read(void* destination, long size)   // returns 0 ok, else the exception type
-    {
-        unsigned char* out = (unsigned char*)destination;
-        if (destination == 0) return 1;
-        if (size == 0) return 0;
-        if (Position + size > PDiskFile->GetLength()) return 3;
-        if (!BufferValid) {
-            BufferStartPosition = Position;
-            PDiskFile->SetPosition(Position);
-            long remaining = -PDiskFile->GetPosition() + PDiskFile->GetLength();
-            long bufferSize = (long)DataBuffer.size();
-            PDiskFile->Read(&DataBuffer[0], Min(remaining, bufferSize));
-            BufferValid = true;
-        }
-        long bytesLeft = size;
-        while (bytesLeft > 0) {
-            while ((unsigned long)(Position - BufferStartPosition) < (unsigned long)(DataBuffer.end() - DataBuffer.begin()) && Position - BufferStartPosition >= 0 && bytesLeft > 0) {
-                *out++ = DataBuffer[Position - BufferStartPosition];
-                ++Position;
-                --bytesLeft;
-            }
-            if (bytesLeft > 0) {
-                BufferStartPosition = Position;
-                PDiskFile->SetPosition(Position);
-                long remaining = PDiskFile->GetLength() - PDiskFile->GetPosition();
-                long bufferSize = (long)DataBuffer.size();
-                PDiskFile->Read(&DataBuffer[0], Min(remaining, bufferSize));
-            }
-        }
-        return 0;
-    }
-};
+static long g_file[10]; static CASuspendableProcess* const PROCESS = reinterpret_cast<CASuspendableProcess*>(0x50);
+static int Read(void* to, long size, bool asBase = false)
+{
+    CCachedFile* file = reinterpret_cast<CCachedFile*>(g_file);
+    if (asBase) { try { file->CCachedFile::Read(to, size, PROCESS); } catch (CExceptionBase&) { return 100; } catch (...) { return -1; } return 0; }
+    try { file->CCachedFile::Read(to, size, PROCESS); } catch (CBBBFileException& e) { return *reinterpret_cast<long*>(&e); } catch (...) { return -1; }
+    return 0;
+}
+#define CHECK(x) if (!(x)) { std::printf("00a5b370 FAIL: %s\n", #x); return 1; }
 int main()
 {
-    unsigned char src[23];
-    for (int i = 0; i < 23; ++i) src[i] = (unsigned char)(i * 7 + 1);
-    DiskFile disk = { src, 23, 0, 0 };
-    CachedFile f; f.Position = 0; f.BufferStartPosition = 0; f.DataBuffer.resize(5); f.PDiskFile = &disk; f.BufferValid = false;
-    unsigned char out[32]; std::memset(out, 0, sizeof out);
-    bool ok = true;
-    if (f.Read(0, 3) != 1) ok = false;
-    if (f.Read(out, 24) != 3) ok = false;
-    if (f.Read(out, 0) != 0 || disk.reads != 0) ok = false;
-    if (f.Read(out, 7) != 0) ok = false;              // 0..6: two buffer fills
-    if (std::memcmp(out, src, 7) != 0 || f.Position != 7 || disk.reads != 2) ok = false;
-    if (f.Read(out + 7, 16) != 0) ok = false;         // 7..22, last fill clipped to what is left
-    if (std::memcmp(out, src, 23) != 0 || f.Position != 23) ok = false;
-    if (f.Read(out, 1) != 3) ok = false;
-    if (!ok) { std::printf("00a5b370_TEST FAIL\n"); return 1; }
+    static unsigned char buffer[5], out[32]; SDisk disk; int i;
+    for (i = 0; i < 23; ++i) g_bytes[i] = static_cast<unsigned char>(i * 7 + 1);
+    g_file[3] = reinterpret_cast<long>(buffer); g_file[4] = g_file[5] = reinterpret_cast<long>(buffer + 5); g_file[7] = reinterpret_cast<long>(&disk);
+    CHECK(Read(0, 3) == 1 && std::strcmp(g_said, "Null dst parameter") == 0 && Read(0, 3, true) == 100);
+    CHECK(Read(out, 24) == 3 && std::strcmp(g_said, "Cannot read past end of file") == 0 && Read(out, 24, true) == 100);
+    CHECK(Read(out, 0) == 0 && g_reads == 0 && g_file[1] == 0);
+    CHECK(Read(out, 7) == 0 && std::memcmp(out, g_bytes, 7) == 0 && out[7] == 0 && g_file[1] == 7 && g_reads == 2 && g_process == PROCESS);
+    CHECK(Read(out + 7, 16) == 0 && std::memcmp(out, g_bytes, 23) == 0 && out[23] == 0 && g_file[1] == 23 && g_reads == 5 && g_last == 3);   // the last read is clipped
+    g_file[1] = 20; reinterpret_cast<unsigned char*>(g_file)[0x25] = 0;
+    CHECK(Read(out, 2) == 0 && out[0] == g_bytes[20] && out[1] == g_bytes[21] && g_file[2] == 20 && g_reads == 6 && g_last == 3); g_file[1] = 23;
+    CHECK(Read(out, 1) == 3 && g_file[1] == 23 && g_others == 0);
     std::printf("00a5b370_TEST PASS\n");
     return 0;
 }

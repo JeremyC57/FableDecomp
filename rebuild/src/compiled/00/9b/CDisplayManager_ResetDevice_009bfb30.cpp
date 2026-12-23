@@ -103,7 +103,7 @@ class CSurface { public:
 class CTexture { public: void* _vtable; void* PD3DTexture; void Uninitialise(); };   // 0x009F9F70
 struct C2DExtentsIRet { long X; long Y; };
 #include "engine/CVsyncCallbackTimer.h"   // CVsyncCallbackTimer (RP1; was a row-local model)
-struct CD3DFailure { CD3DFailure() {} };
+#include "engine/CGenericException.h"     // class CGenericException : CExceptionBase (throw info 0x013692F8)
 
 class CDisplayManager { public:
     // NF140 (q4056): Ego_r.pdb / FableWin.pdb ?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z:
@@ -222,7 +222,7 @@ CDisplayManager::ECreateDeviceSuccess CDisplayManager::ResetDevice(const CCreate
     {
         _D3DDISPLAYMODE mode;
         if (D3D->GetAdapterDisplayMode(0, &mode) < 0)
-            throw CD3DFailure();
+            throw CGenericException();
         RefreshRate = mode.RefreshRate;
         PresentationIntervalTime = (float)PresentationInterval.VSyncCount / (long)mode.RefreshRate;
     }

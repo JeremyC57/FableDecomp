@@ -4032,7 +4032,7 @@ address	symbol	status	leaf_given
 004fa9a0	?GFFloatToLongCeil@@YIJM@Z	MATCH	GFFloatToLongCeil
 004fab10	?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z	MATCH	?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z
 004fab40	?Overlapping@C2DBoxI@@QBEHABV1@@Z	MATCH	Overlapping
-004fac70	?M@C004fac70@@QAEPAU1@H@Z	MATCH	??0CFourierAnalysis@
+004fac70	??0CGenericException@@QAE@PBD@Z	MATCH	??0CGenericException@@QAE@PBD@Z
 004facd0	??0CThingAICreatureInit@@QAE@PAVCThingPhysical@@0_NABVCCharString@@21@Z	RELOCATION_MATCH	??0CThingAICreatureInit@@QAE@PAVCThingPhysical@@0_NABVCCharString@@21@Z
 004fad50	?Destroy@Pair@@QAEXXZ	RELOCATION_MATCH	CRegisteredMusicEntry>_>
 004fae90	?GetIntMember_004fae90@T@@QAEHXZ	MATCH	?GetIntMember_004fae90@T@@QAEHXZ
@@ -4866,10 +4866,10 @@ address	symbol	status	leaf_given
 0055ac70	?CDraggable_scalar_deleting_destructor@@YIPAXPAUCDraggable@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0055ac90	?Initialise@CClickable@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CClickable@NUISystem@@UAEXXZ
 0055acf0	?OnLeftUnclicked@CClickable@NUISystem@@UAEXXZ	MATCH	?OnLeftUnclicked@CClickable@NUISystem@@UAEXXZ
-0055ad30	?OnRightUnclicked@CClickable@@QAEXXZ	MATCH	OnRightUnclicked
+0055ad30	?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ	MATCH	?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ
 0055ad60	?ProcessEvent@CClickable@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	ProcessEvent
 0055aef0	?OnUnhovered@CClickable_Retail@@QAEXXZ	RELOCATION_MATCH	OnUnhovered
-0055af30	?OnDeactivate@CClickable_Retail@@QAEXXZ	RELOCATION_MATCH	OnDeactivate
+0055af30	?OnDeactivate@CClickable@NUISystem@@MAEXXZ	RELOCATION_MATCH	?OnDeactivate@CClickable@NUISystem@@MAEXXZ
 0055af60	?OnLeftClicked@CClickable@NUISystem@@UAEXXZ	MATCH	?OnLeftClicked@CClickable@NUISystem@@UAEXXZ
 0055afd0	?OnRightClicked@CClickable@NUISystem@@UAEXXZ	MATCH	OnRightClicked
 0055b460	??0CClickable@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CClickable@
@@ -5872,7 +5872,7 @@ address	symbol	status	leaf_given
 005da300	??$GetSubDef@VCTrophyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrophyDef@@@@@Z	RELOCATION_MATCH	??$GetSubDef@VCTrophyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrophyDef@@@@@Z
 005da4d0	?SetAiming@CTCWeapon@@QAEXXZ	MATCH	?SetAiming@CTCWeapon@@QAEXXZ
 005da510	?IsMeleeWeaponClass@CTCWeapon@@SI_NW4EWeaponClass@@@Z	MATCH	IsMeleeWeaponClass@CTCWeapon
-005da680	?IncrementNumThingsKilled@CTCWeapon_Methods@@QAEXPAUThing@@@Z	MATCH	IncrementNumThingsKilled
+005da680	?IncrementNumThingsKilled@CTCWeapon@@QAEXPAVCThing@@@Z	MATCH	?IncrementNumThingsKilled@CTCWeapon@@QAEXPAVCThing@@@Z
 005da6a0	??0CTCWeapon@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CTCWeapon@
 005da750	?GetCreatedShotDefGlobalIndex@CTCWeapon@@QBEJXZ	RELOCATION_MATCH	GetCreatedShotDefGlobalIndex
 005da7d0	?GetWeaponType@CTCWeapon@@QBE?AW4EWeaponType@@XZ	MATCH	GetWeaponType@CTCWeapon

@@ -1,0 +1,9 @@
+??0CCreateDeviceFailed@@QAE@XZ
+??0CCreateDeviceParameters@@QAE@KJJJ_N0J000JJ@Z
+??0CRenderManager@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z
+??4?$CAutoPtr@VCRenderManager@@@@QAEXPAVCRenderManager@@@Z
+??4?$CAutoPtr@VCVsyncCallbackTimer@@@@QAEXPAVCVsyncCallbackTimer@@@Z
+??B?$CAutoPtr@VCRenderManager@@@@QBEPAVCRenderManager@@XZ
+??C?$CAutoPtr@VCRenderManager@@@@QBEPAVCRenderManager@@XZ
+??_GCRenderManager@@UAEPAXI@Z
+?Get@CShaderRenderManager@@SIAAV1@XZ

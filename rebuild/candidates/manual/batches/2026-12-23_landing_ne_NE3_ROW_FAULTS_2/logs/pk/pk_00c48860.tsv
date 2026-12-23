@@ -1,0 +1,6 @@
+# leaf ?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L417
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L418
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L419
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ

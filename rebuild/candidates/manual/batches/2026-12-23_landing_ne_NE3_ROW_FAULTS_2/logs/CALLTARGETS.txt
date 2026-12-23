@@ -1,0 +1,10 @@
+stand-in 009c0e50 -> 009bf7e0 ?CreateDevice@CDisplayManager@@QAE?AW4ECreateDeviceSuccess@@ABUCCreate | home self ?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreat
+stand-in 009c0e50 -> 009d9a30 ??0CRenderManager2D@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z | home self ??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z
+stand-in 009c0e50 -> 00a0a940 ?Init@CRenderManagerCore@@QAEXPAUIDirect3DDevice9@@@Z | home self ?Init@CRenderManagerCore_Init@@QAEXPAUIDirect3DDevice9@@@Z
+stand-in 00a44740 -> 00a446a0 ?MicrothreadEntry@@YAXPAX@Z | home self ?ThreadEntry@CSuspendableProcessMicrothread@@CAXPAX@Z
+stand-in 00a44740 -> 009d8710 ?CreateMicroThread@@YIPAUMicroThreadInfo@@P6AXPAX@Z0@Z | home self ?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@Q6AXPAX@ZQAX@Z
+stand-in 00a447d0 -> 009d8640 ?DeleteMicroThread@@YIXPAUMicroThreadInfo@@@Z | home self ?DeleteData@@YIXPAUIDataHolder@@@Z
+stand-in 00a447d0 -> 00a446a0 ?MicrothreadEntry@@YAXPAX@Z | home self ?ThreadEntry@CSuspendableProcessMicrothread@@CAXPAX@Z
+stand-in 00a447d0 -> 009d8710 ?CreateMicroThread@@YIPAUMicroThreadInfo@@P6AXPAX@Z0@Z | home self ?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@Q6AXPAX@ZQAX@Z
+stand-in 00aa79c0 -> 00a9a350 ??1CRootPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCUnprovenPointee_00a9a350@@@@QAE@XZ
+CALLTARGETS NE3_ROW_FAULTS_2: 167 references, 0 BAD, 0 BAD VALUE, 9 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

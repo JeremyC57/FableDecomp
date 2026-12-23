@@ -1,0 +1,4 @@
+??0CGenericException@@QAE@PBD@Z
+?IncrementNumThingsKilled@CTCWeapon@@QAEXPAVCThing@@@Z
+?OnDeactivate@CClickable@NUISystem@@MAEXXZ
+?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ

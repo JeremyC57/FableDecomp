@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/a5/CCachedFile_Read_00a5b370_test.cpp: new local class SDisk (no shared header)

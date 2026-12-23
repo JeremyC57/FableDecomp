@@ -961,9 +961,6 @@ __stricmp	00bfeba8	004fb880
 ??_7CRedefinerList@NUISystem@@6BCListRoot_00557360@1@@	0124a994	00557360
 ?g_buttonCountA@@3HA	013b8acc	00557840
 ?g_buttonCountB@@3HA	013b8ad0	00557840
-??_7CKeyRedefiner@NUISystem@@6BCComponentRoot@1@@	0124adbc	00558540
-??_7CKeyRedefiner@NUISystem@@6BCGuiControl@1@@	0124ad98	00558540
-??_7CKeyRedefiner@NUISystem@@6BCHoverable@1@@	0124ad90	00558540
 ??1CClickable@NUISystem@@UAE@XZ	0055b760	00558b30
 ??_7CKeyRedefiner@NUISystem@@6BCComponentRoot_00558b30@1@@	0124adbc	00558b30
 ??_7CKeyRedefiner@NUISystem@@6BCGuiControl_00558b30@1@@	0124ad98	00558b30
@@ -978,7 +975,6 @@ __stricmp	00bfeba8	004fb880
 ?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	00559700	00559830
 ?Initialise@CHoverable@NUISystem@@UAEXXZ	0055b880	0055ac90
 ?OnUnhovered@CHoverable_Retail@@QAEXXZ	0055b9a0	0055aef0
-?OnDeactivate@CHoverable_Retail@@QAEXXZ	0055bde0	0055af30
 ??_7CHoverable@NUISystem@@6BCComponentRoot@1@@	0124bfb4	0055ba20
 ??_7CHoverable@NUISystem@@6BIComponentA@1@@	0124bf90	0055ba20
 ??_7CHoverable@NUISystem@@6BIComponentB@1@@	0124bf88	0055ba20
@@ -3375,10 +3371,8 @@ __imp__CoInitialize@4	01440644	00a3bc70
 ?TerminateProcess@CASuspendableProcess@@QAEXXZ	00a4b200	00a44620
 ?g_NumMicrothreads@@3JA	013d283c	00a44620
 ??0CASuspendableProcess@@QAE@_NJJ@Z	00a445d0	00a44740
-??0CFibreException@@QAE@PBD@Z	004fac70	00a44740
 ?CreateMicroThread@@YIPAUMicroThreadInfo@@P6AXPAX@Z0@Z	009d8710	00a44740
 ?MicrothreadEntry@@YAXPAX@Z	00a446a0	00a44740
-__TI1?AUCFibreException@@	013692f8	00a44740
 ?CheckTermination@CASuspendableProcess@@QBE_NXZ	00a4b220	00a44840
 ??1CSuspendableProcessMicrothread@@UAE@XZ	00a44620	00a44a40
 ??_7C3DSkeletalMorphParameter@@6B@	0129d490	00a44d80
@@ -5472,7 +5466,6 @@ __imp__VirtualFree@12	0143fd40	00caa3c0
 __imp__DispatchMessageW@4	01440368	009a4f20
 __imp__PeekMessageW@20	01440370	009a4f20
 __imp__TranslateMessage@4	0144036c	009a4f20
-__TI1?AVCBBBFileException@@	01369380	009e90c0
 ?ResetFlags@CGameCameraManager@@AAEXXZ	00699130	0069a990
 ?erase@CQuakeVector@@QAEPAUCQuake@@PAU2@0@Z	0069d180	0069a990
 ?AllowUIToOpen@CTCBoastUI@@QAEX_N@Z	0056a930	0089e540
@@ -5758,7 +5751,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?RebalanceForErase@@YAPAUSRbTreeNode@@PAU1@AAPAU1@11@Z	0042a34e	009d6490
 ?clear@CDisposalList@@QAEXXZ	009d7db0	009d6490
 ??1CRootPointer@@QAE@XZ	00a9a350	00aa79c0
-__TI1?AUCChunkedFileException@@	01369548	00aa79c0
 ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	007e7450	00cdfb00
 ??1CBaseObjectDtor@@UAE@XZ	0099a430	00ce15e0
 ??_7CScriptGameResourceObjectBaseDtor@@6B@	0126008c	00ce15e0
@@ -26999,7 +26991,6 @@ _g_LeaderboardApproachDistance	013bb6ac	0092ae70
 ?Initialise@CShaderRenderManager@@QAEXPAVCRenderManager@@PAUIDirect3DDevice9@@@Z	0098acf0	009c0e50
 ?ResizeWindowToBackBufferSize@CDisplayManager@@QAEXXZ	009be490	009c0e50
 _Direct3DCreate9@4	00bfefb0	009c0e50
-__TI1?AUCCreateDeviceFailed@@	013692f8	009c0e50
 ?DisablePixelShaders@CShaderRenderManager@@QAEXXZ	00988190	009d8ad0
 ?DisableVertexShaders@CShaderRenderManager@@QAEXXZ	009880e0	009d8ad0
 ?EnablePixelShaders@CShaderRenderManager@@QAEXXZ	00988110	009d8ad0
@@ -30130,7 +30121,6 @@ __imp__SetPriorityClass@8	0143fd70	009a59a0
 ?PostDeviceReset@CDisplayManager@@AAE_NXZ	009bf550	009bfb30
 ?PreDeviceReset@CDisplayManager@@AAEXXZ	009bf500	009bfb30
 ?g_PixelFormatTable@@3PAUSPixelFormatInfo@@A	0129ba40	009bfb30
-__TI1?AUCD3DFailure@@	013692f8	009bfb30
 ??0CCreateDeviceParameters@CDisplayManager@@QAE@ABU01@@Z	009c11a0	009c00c0
 ?ClearBuffers@CFileInstaller@@QAEXXZ	009c5110	009c5310
 ?Resize@CBufferChunkArray@@QAEXK@Z	009c7850	009c5310
@@ -47497,3 +47487,7 @@ __ehhandler$?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z	01217388	00cb00
 ?GetAllEventNames@C3DAnimationStats@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	00a4ef90	006f9240
 ?GetExtraEventNames@CManager@NAnimationEvents@@ABEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	006f9ac0	006f9ac0
 ??_GCTCCreatureExpression@@UAEPAXI@Z	00729a00	00729a00
+??0CGenericException@@QAE@PBD@Z	004fac70	004fac70
+?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ	0055ad30	0055ad30
+?OnDeactivate@CClickable@NUISystem@@MAEXXZ	0055af30	0055af30
+__TI2?AVCChunkedFileException@@	01369548	00aa79c0

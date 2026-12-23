@@ -25,17 +25,12 @@ class CCharString { public:
 
 CCharString __fastcall operator+(const CCharString& left, const char* right);   // 0x0099F600
 
-inline void DebugOutput(const char*) { }            // compiled out in the retail build
-inline void ReportError(CCharString message) { DebugOutput(message); }
-
-enum EFileExceptionType {
-    FILE_EXCEPTION_SEEK_PAST_END = 11
-};
-class CBBBFileException {
-public:
-    EFileExceptionType Type;                        // +0x00
-    CBBBFileException(EFileExceptionType type, const CCharString& message) : Type(type) { ReportError(message); }
-};
+#define FABLE_RETAIL_CWAVELOADER_PASS22_EXCEPTIONS
+#include "engine/CBBBFileException.h"               // class CBBBFileException : CExceptionBase
+inline CBBBFileException::CBBBFileException(CCharString message, EFileExceptionType type)
+    : CExceptionBase(static_cast<const char*>(message)), Type(type)
+{
+}
 
 class CMemoryFile { public:
     virtual void v00();
@@ -49,7 +44,7 @@ void CMemoryFile::SetPosition(long position)
 {
     if (position > Length) {
         CCharString message = CCharString("", -1) + "Cannot seek past end of file";   // literals 0x0122D70E / 0x0129A898 (masked)
-        throw CBBBFileException(FILE_EXCEPTION_SEEK_PAST_END, message);
+        throw CBBBFileException(message, CBBBFileException::BAD_SEEK);
     }
     Position = position;
 }

@@ -15,7 +15,7 @@
 // first); width, height AND bit depth are read into locals before the clamps (loading only width/height reorders the loads); the device
 // parameters come from an inline member-init ctor; the exception is an empty class with a user ctor (no zero store; the byte copy reads the
 // dead bool slot); the render-manager base is polymorphic so the derived ctor overwrites the vptr and the object is 0x3ea4 bytes.
-// Leaf: Init
+// Leaf: ?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z
 // NF52 (round 7): the made-up global g_ShaderRenderManager (0x013BC470) is the private static
 //   ?SingletonInstance@CShaderRenderManager@@0V1@A, reached through the public inline ?Get@CShaderRenderManager@@SIAAV1@XZ of the
 //   shared engine/CShaderRenderManager.h (its Initialise 0x0098ACF0 declaration too); the local CShaderRenderManager and CWideString
@@ -106,7 +106,7 @@ class CDisplayManagerInit { public:
     unsigned long RenderFlags;                         // +0x34
     CWideString FontPath;                              // +0x38
 };
-struct CCreateDeviceFailed { CCreateDeviceFailed() {} };
+#include "engine/CGenericException.h"     // class CGenericException : CExceptionBase (throw info 0x013692F8)
 enum ECreateDeviceSuccess { CREATE_DEVICE_FAILED, CREATE_DEVICE_RETRY, CREATE_DEVICE_OK };
 class CDisplayManager { public:
     unsigned char _pad000[8];
@@ -163,7 +163,7 @@ void CDisplayManager::Init(const CDisplayManagerInit& init, bool windowed)
     CCreateDeviceParameters params(Window, width, height, bitDepth, init.A, init.B, init.RefreshRate, windowed, init.C, init.D,
                                    init.F, init.G);
     if (CreateDevice(params) != CREATE_DEVICE_OK)
-        throw CCreateDeviceFailed();
+        throw CGenericException();
     ResizeWindowToBackBufferSize();
     RenderFlags = init.RenderFlags;
     if (Use2D) {

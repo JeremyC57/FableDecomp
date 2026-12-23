@@ -27,20 +27,12 @@ public:
 };
 CCharString __fastcall operator+(const CCharString& left, const char* right);   // 0x0099F600
 
-inline void ReportFileError(CCharString message)  // the release build keeps only the conversion
+#define FABLE_RETAIL_CWAVELOADER_PASS22_EXCEPTIONS
+#include "engine/CBBBFileException.h"               // class CBBBFileException : CExceptionBase
+inline CBBBFileException::CBBBFileException(CCharString message, EFileExceptionType type)
+    : CExceptionBase(static_cast<const char*>(message)), Type(type)
 {
-    (const char*)message;
 }
-
-enum EFileExceptionType {
-    FILE_EXCEPTION_SEEK_PAST_END = 11
-};
-class CBBBFileException {
-public:
-    EFileExceptionType Type;                  // +0x00
-    CBBBFileException(EFileExceptionType type) : Type(type) { }
-    CBBBFileException(EFileExceptionType type, const CCharString& message) : Type(type) { ReportFileError(message); }
-};
 
 class CAFile { public:
     virtual void v00();
@@ -75,7 +67,7 @@ void CCachedFile::SetPosition(long position)
 {
     if (position > PDiskFile.m_pObject->GetSize()) {
         CCharString message = CCharString("", -1) + "Cannot seek past end of file";
-        throw CBBBFileException(FILE_EXCEPTION_SEEK_PAST_END, message);
+        throw CBBBFileException(message, CBBBFileException::BAD_SEEK);
     }
     Position = position;
 }

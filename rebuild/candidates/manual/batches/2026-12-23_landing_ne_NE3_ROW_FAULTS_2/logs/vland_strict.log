@@ -1,0 +1,19 @@
+addr       parity           behav  name
+004fac70   MATCH            PASS   CGenericException
+005da680   MATCH            PASS   IncrementNumThingsKilled
+
+WINS: 2
+  004fac70 MATCH CGenericException::??0CGenericException@@QAE@PBD@Z
+  005da680 MATCH CTCWeapon::?IncrementNumThingsKilled@CTCWeapon@@QAEXPAVCThing@@@Z
+addr       parity           behav  name
+0055ad30   MATCH            PASS   OnRightUnclicked
+00c064d0   RELOCATION_MATCH PASS   inflate_table
+
+WINS: 2
+  0055ad30 MATCH NUISystem::CClickable::?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ
+  00c064d0 RELOCATION_MATCH _global::_inflate_table
+addr       parity           behav  name
+0055af30   RELOCATION_MATCH PASS   OnDeactivate
+
+WINS: 1
+  0055af30 RELOCATION_MATCH NUISystem::CClickable::?OnDeactivate@CClickable@NUISystem@@MAEXXZ

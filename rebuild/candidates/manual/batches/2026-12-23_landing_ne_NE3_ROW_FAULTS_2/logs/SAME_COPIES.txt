@@ -1,0 +1,3 @@
+SAME	0x004FAC70 new self (pickany) v 0x00501D30 (pickany): ??0CGenericException@@QAE@PBD@Z [comdat_cmp IDENTICAL]
+SAME	0x004FAC70 new self (pickany) v 0x009A7CA0 (pickany): ??0CGenericException@@QAE@PBD@Z [comdat_cmp IDENTICAL]
+SAME	0x004FAC70 new self (pickany) v 0x009A7D40 (pickany): ??0CGenericException@@QAE@PBD@Z [comdat_cmp IDENTICAL]

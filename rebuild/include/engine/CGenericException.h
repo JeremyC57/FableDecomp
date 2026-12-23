@@ -12,6 +12,11 @@
 class CGenericException : public CExceptionBase {
 public:
     CGenericException() { }
+#ifdef FABLE_RETAIL_CGENERICEXCEPTION_TEXT_CTOR_DECL
+    // Opt-in (kit NE3_ROW_FAULTS_2, rows 0x00A44740 / 0x00A447D0): the same constructor, declaration only. Their unit is built without
+    // optimisation and calls the copy at 0x004FAC70, which the unit of CWorldMap::GetLevelFilesFromWorldFile 0x00501D30 emits.
+    CGenericException(const char* text);                     // 0x004FAC70
+#endif
 #ifdef FABLE_RETAIL_CGENERICEXCEPTION_TEXT_CTOR
     // Opt-in (Account B re-port, 2026-11-20): Ego_r.pdb / FableWin.pdb ??0CGenericException@@QAE@PBD@Z, parameter `text` (Ego_d method
     // list 0xCA77), for the rows that throw a message: CBankFileManager::GetDevBankFilePath 0x009A7CA0 / GetRetailBankFilePath 0x009A7D40 and

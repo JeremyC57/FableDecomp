@@ -17,19 +17,19 @@
 //   outer loop test re-reads the size from its argument slot. The first refill evaluates GetLength before GetPosition
 //   (spelled `-GetPosition() + GetLength()`), the second GetPosition first (`GetLength() - GetPosition()`), both with
 //   the disk file pointer cached in edi; the window test is spelled on the raw end - begin difference (size() first).
-//   Enumerator names of EFileExceptionType are descriptive (no PDB carries them).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CAFILE
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #include "engine/CAFile.h"
 #include "engine/CArray.h"
 #include "engine/CCountedPointer.h"
-class CBBBFileException {
-public:
-    enum EFileExceptionType { NullParameter = 1, ReadPastEnd = 3 };
-    EFileExceptionType Type;
-    CBBBFileException(CCharString message, EFileExceptionType type) : Type(type) { (const char*)message; }
-};
+#define FABLE_RETAIL_CWAVELOADER_PASS22_EXCEPTIONS
+#include "engine/CBBBFileException.h"               // class CBBBFileException : CExceptionBase
+inline CBBBFileException::CBBBFileException(CCharString message, EFileExceptionType type)
+    : CExceptionBase(static_cast<const char*>(message)), Type(type)
+{
+}
+
 template <class T> inline const T& Min(const T& a, const T& b) { return a < b ? a : b; }
 class CCachedFile : public CAFile { public:
     long                    Position;            // +0x04
@@ -47,13 +47,13 @@ void CCachedFile::Read(void* destination, long size, CASuspendableProcess* proce
     unsigned char* out = (unsigned char*)destination;
     if (destination == 0) {
         CCharString message = CCharString("", -1) + "Null dst parameter";
-        throw CBBBFileException(message, CBBBFileException::NullParameter);
+        throw CBBBFileException(message, CBBBFileException::BAD_PARAMETERS);
     }
     if (size == 0)
         return;
     if (Position + size > PDiskFile->GetLength()) {
         CCharString message = CCharString("", -1) + "Cannot read past end of file";
-        throw CBBBFileException(message, CBBBFileException::ReadPastEnd);
+        throw CBBBFileException(message, CBBBFileException::END_OF_FILE);
     }
     if (!BufferValid) {
         BufferStartPosition = Position;

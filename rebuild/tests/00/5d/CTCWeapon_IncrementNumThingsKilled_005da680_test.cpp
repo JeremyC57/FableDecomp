@@ -1,57 +1,21 @@
-#include <stdio.h>
-
-struct Thing {
-    unsigned char pad_00[0x6c];
-    unsigned char flags6c;
-    unsigned char pad_6d[0x91 - 0x6d];
-    unsigned char flags91;
-};
-
-class CTCWeapon { public:
-    unsigned char pad_00[0x1c];
-    int numThingsKilled;
-    void IncrementNumThingsKilled(Thing* thing);
-};
-
-void CTCWeapon::IncrementNumThingsKilled(Thing* thing)
+// Behaviour test for CTCWeapon::IncrementNumThingsKilled (0x005DA680); runs the row's own code: only a living thing with type flag 8 counts.
+#include "../src/compiled/00/5d/CTCWeapon_IncrementNumThingsKilled_005da680.cpp"
+#include <cstdio>
+#include <cstring>
+#define CHECK(x) if (!(x)) { std::printf("005da680 FAIL: %s\n", #x); return 1; }
+int main()
 {
-    if (thing == 0) return;
-    if (thing->flags91 & 0x1) return;
-    if (!(thing->flags6c & 0x8)) return;
-    ++this->numThingsKilled;
-}
-
-int main() {
-    CTCWeapon w;
-    w.numThingsKilled = 0;
-
-    Thing t;
-    t.flags6c = 0x08;   // eligible bit set
-    t.flags91 = 0x00;   // not-eligible bit clear
-
-    // valid kill -> increments
-    w.IncrementNumThingsKilled(&t);
-    if (w.numThingsKilled != 1) { printf("FAIL count=%d\n", w.numThingsKilled); return 1; }
-
-    // flags91 bit0 set -> skip
-    t.flags91 = 0x01;
-    w.IncrementNumThingsKilled(&t);
-    if (w.numThingsKilled != 1) { printf("FAIL flags91 skip\n"); return 1; }
-
-    // flags6c bit3 clear -> skip
-    t.flags91 = 0x00; t.flags6c = 0x00;
-    w.IncrementNumThingsKilled(&t);
-    if (w.numThingsKilled != 1) { printf("FAIL flags6c skip\n"); return 1; }
-
-    // null -> no crash, no increment
-    w.IncrementNumThingsKilled(0);
-    if (w.numThingsKilled != 1) { printf("FAIL null\n"); return 1; }
-
-    // another valid kill
-    t.flags6c = 0x08; t.flags91 = 0x00;
-    w.IncrementNumThingsKilled(&t);
-    if (w.numThingsKilled != 2) { printf("FAIL count2=%d\n", w.numThingsKilled); return 1; }
-
-    printf("OK_0x005da680 kills=%d\n", w.numThingsKilled);
+    long weaponBytes[sizeof(CTCWeapon) / 4], thingBytes[sizeof(CThing) / 4 + 1];
+    std::memset(weaponBytes, 0, sizeof weaponBytes); std::memset(thingBytes, 0, sizeof thingBytes);
+    CTCWeapon* weapon = reinterpret_cast<CTCWeapon*>(weaponBytes); CThing* thing = reinterpret_cast<CThing*>(thingBytes);
+    unsigned char* raw = reinterpret_cast<unsigned char*>(thingBytes);
+    raw[0x6c] = 0x08; weapon->IncrementNumThingsKilled(thing); CHECK(weaponBytes[7] == 1);
+    raw[0x91] = 0xfe; weapon->IncrementNumThingsKilled(thing); CHECK(weaponBytes[7] == 2);   // the other bits of +0x91 do not matter
+    raw[0x91] = 0x01; weapon->IncrementNumThingsKilled(thing); CHECK(weaponBytes[7] == 2);   // dead
+    raw[0x91] = 0; raw[0x6c] = 0xf7; weapon->IncrementNumThingsKilled(thing); CHECK(weaponBytes[7] == 2);   // without flag 8
+    weapon->IncrementNumThingsKilled(0); CHECK(weaponBytes[7] == 2);
+    raw[0x6c] = 0xff; weapon->IncrementNumThingsKilled(thing); CHECK(weaponBytes[7] == 3);
+    for (int i = 0; i < 10; ++i) CHECK(i == 7 || weaponBytes[i] == 0);
+    std::printf("OK_0x005da680\n");
     return 0;
 }

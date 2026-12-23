@@ -1,0 +1,19 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14231 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 63 landed candidate objects
+orphan check: 5 names no text rule can read, candidates from the symbol cache only: __TI1?AUCChunkedFileException@@ __TI1?AUCCreateDeviceFailed@@ __TI1?AUCD3DFailure@@ __TI1?AUCFibreException@@ __TI1?AVCBBBFileException@@
+orphan check: preprocessor cache 53 hits, 10 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 63 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CFibreException@@QAE@PBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CKeyRedefiner@NUISystem@@6BCComponentRoot@1@@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CKeyRedefiner@NUISystem@@6BCGuiControl@1@@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CKeyRedefiner@NUISystem@@6BCHoverable@1@@: 0 landed objects define or reference it, 0 not cleared
+  ?IncrementNumThingsKilled@CTCWeapon_Methods@@QAEXPAUThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?M@C004fac70@@QAEPAU1@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnDeactivate@CClickable_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnDeactivate@CHoverable_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  __TI1?AUCChunkedFileException@@: 0 landed objects define or reference it, 0 not cleared
+  __TI1?AUCCreateDeviceFailed@@: 0 landed objects define or reference it, 0 not cleared
+  __TI1?AUCD3DFailure@@: 0 landed objects define or reference it, 0 not cleared
+  __TI1?AUCFibreException@@: 0 landed objects define or reference it, 0 not cleared
+  __TI1?AVCBBBFileException@@: 0 landed objects define or reference it, 0 not cleared

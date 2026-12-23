@@ -9,7 +9,8 @@
 extern "C" void __cdecl NF420TrapHit(const char* sym) { printf("FAIL unexpected call %s\n", sym); exit(3); }
 extern "C" char NF420TrapData[4096] = { 0 };
 class CCharString { public: void* PStringData; const CCharString& operator=(const CCharString& other); ~CCharString(); };
-class CChunkedFileLoader;
+#define FABLE_RETAIL_CCHUNKEDFILEEXCEPTION
+#include "engine/CChunkedFileLoader.h"
 class CDataInputStream { public:
     unsigned long StreamPos; long StreamSize; const unsigned char* CurrentSourcePtr; unsigned long SourceChunkStreamPos; long SourceChunkBytesRemaining;
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
@@ -47,6 +48,13 @@ int main()
     bool threw = false;
     try { NF420_Row(loader, 0, chunk, &stream); } catch (...) { threw = true; }
     bool ok = !threw && *(unsigned long*)(chunk + 0xc) == 3 && *(void**)(chunk + 0x10) == g_comment && g_rootSize == 99 && g_loader == loader && !g_bad;
+    for (int k = 0; k < 6; ++k) {                          // a wrong file id, file type or root type throws retail's class, also as its base
+        static const int at[3] = { 0, 4, 12 }; unsigned char good = file[at[k / 2]]; file[at[k / 2]] = '#'; int caught = 0;
+        stream.StreamPos = 0; stream.CurrentSourcePtr = file; stream.SourceChunkBytesRemaining = 20;
+        if (k & 1) { try { NF420_Row(loader, 0, chunk, &stream); } catch (CExceptionBase&) { caught = 1; } catch (...) { } }
+        else { try { NF420_Row(loader, 0, chunk, &stream); } catch (CChunkedFileException&) { caught = 1; } catch (...) { } }
+        file[at[k / 2]] = good; if (!caught) ok = false;
+    }
     if (ok) printf("00aa79c0_TEST PASS\n");
     else printf("FAIL threw=%d version=%lu size=%lu bad=%d\n", (int)threw, *(unsigned long*)(chunk + 0xc), g_rootSize, g_bad);
     return ok ? 0 : 1;

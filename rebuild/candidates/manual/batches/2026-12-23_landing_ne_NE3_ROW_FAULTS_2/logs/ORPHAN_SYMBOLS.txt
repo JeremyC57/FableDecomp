@@ -1,0 +1,13 @@
+??0CFibreException@@QAE@PBD@Z	004fac70
+??_7CKeyRedefiner@NUISystem@@6BCComponentRoot@1@@	0124adbc
+??_7CKeyRedefiner@NUISystem@@6BCGuiControl@1@@	0124ad98
+??_7CKeyRedefiner@NUISystem@@6BCHoverable@1@@	0124ad90
+?IncrementNumThingsKilled@CTCWeapon_Methods@@QAEXPAUThing@@@Z	005da680
+?M@C004fac70@@QAEPAU1@H@Z	004fac70
+?OnDeactivate@CClickable_Retail@@QAEXXZ	0055af30
+?OnDeactivate@CHoverable_Retail@@QAEXXZ	0055bde0
+__TI1?AUCChunkedFileException@@	01369548
+__TI1?AUCCreateDeviceFailed@@	013692f8
+__TI1?AUCD3DFailure@@	013692f8
+__TI1?AUCFibreException@@	013692f8
+__TI1?AVCBBBFileException@@	01369380

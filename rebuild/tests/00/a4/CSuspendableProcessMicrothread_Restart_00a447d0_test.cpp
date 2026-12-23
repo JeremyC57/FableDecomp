@@ -1,35 +1,32 @@
-// Behaviour test for CSuspendableProcessMicrothread::Restart (0x00A447D0): old microthread deleted, new one created for this,
-// StopRunning cleared, a throw when creation fails.
+// Behaviour test for CSuspendableProcessMicrothread::Restart (0x00A447D0); runs the row's own code: the old fibre goes, a new one is made and the stop
+// flag is cleared; without a fibre the class CGenericException (base CExceptionBase) is thrown.
+#include "../src/compiled/00/a4/CSuspendableProcessMicrothread_Restart_00a447d0.cpp"
 #include <cstdio>
-struct Thread { int id; };
-static int g_deleted; static Thread g_thread; static bool g_fail; static void* g_param;
-static Thread* CreateMicroThread(void (*)(void*), void* param) { g_param = param; return g_fail ? 0 : &g_thread; }
-static void DeleteMicroThread(Thread*) { ++g_deleted; }
-static void Entry(void*) {}
-struct FibreException { FibreException(const char*) {} };
-struct Process {
-    bool Running, StopRunning; Thread* PMicrothread;
-    void Restart()
-    {
-        if (PMicrothread)
-            DeleteMicroThread(PMicrothread);
-        PMicrothread = CreateMicroThread(Entry, this);
-        StopRunning = false;
-        if (PMicrothread == 0)
-            throw FibreException("Failed to create Microthread");
-    }
-};
+#include <cstdlib>
+#include <cstring>
+static int g_made, g_deleted; static void (*g_entry)(void*); static void* g_param; static MicroThreadInfo* g_answer; static char g_said[64];
+MicroThreadInfo* __fastcall CreateMicroThread(void (*entry)(void*), void* param) { ++g_made; g_entry = entry; g_param = param; return g_answer; }
+void MicrothreadEntry(void*) { }
+CGenericException::CGenericException(const char* text) { std::strcpy(g_said, text); }
+static MicroThreadInfo* g_gone; void __fastcall DeleteMicroThread(MicroThreadInfo* thread) { ++g_deleted; g_gone = g_made == 0 || g_made == 1 ? thread : g_gone; }
+CASuspendableProcess::~CASuspendableProcess() { } CSuspendableProcessMicrothread::~CSuspendableProcessMicrothread() { }
+static int Again(CSuspendableProcessMicrothread& process, bool asBase)
+{
+    if (asBase) { try { process.Restart(); } catch (CExceptionBase&) { return 1; } catch (...) { return -1; } return 0; }
+    try { process.Restart(); } catch (CGenericException&) { return 1; } catch (...) { return -1; }
+    return 0;
+}
+#define CHECK(x) if (!(x)) { std::printf("00a447d0 FAIL: %s\n", #x); return 1; }
 int main()
 {
-    Process p; p.StopRunning = true; p.PMicrothread = 0;
-    p.Restart();
-    if (g_deleted != 0 || p.PMicrothread != &g_thread || p.StopRunning || g_param != &p) { std::printf("00a447d0_TEST FAIL\n"); return 1; }
-    p.StopRunning = true;
-    p.Restart();
-    if (g_deleted != 1 || p.StopRunning) { std::printf("00a447d0_TEST FAIL\n"); return 1; }
-    g_fail = true; bool threw = false;
-    try { p.Restart(); } catch (FibreException&) { threw = true; }
-    if (!threw || g_deleted != 2 || p.PMicrothread != 0) { std::printf("00a447d0_TEST FAIL\n"); return 1; }
+    CSuspendableProcessMicrothread process; process.PMicrothread = 0; process.StopRunning = true; process.Running = true;
+    g_answer = reinterpret_cast<MicroThreadInfo*>(0x40);
+    CHECK(Again(process, false) == 0 && g_deleted == 0 && g_made == 1 && g_entry == MicrothreadEntry && g_param == &process && process.PMicrothread == g_answer && !process.StopRunning && process.Running);
+    g_answer = reinterpret_cast<MicroThreadInfo*>(0x80);
+    CHECK(Again(process, false) == 0 && g_deleted == 1 && g_gone == reinterpret_cast<MicroThreadInfo*>(0x40) && process.PMicrothread == g_answer);
+    g_answer = 0; process.StopRunning = true;
+    CHECK(Again(process, false) == 1 && !process.StopRunning && process.PMicrothread == 0 && std::strcmp(g_said, "Failed to create Microthread") == 0);
+    CHECK(Again(process, true) == 1 && g_deleted == 2);
     std::printf("00a447d0_TEST PASS\n");
     return 0;
 }

@@ -1,4 +1,6 @@
 // CMailbox_00c48860::Take() -- EH-framed by-value pop (the manifest's "PKCMailbox_ProcessMessage" is propagated): the counting semaphore at +0x1c is acquired (@ 0x00C2A090), the mailbox's own section held through a profiling lock (@ 0x00C0FFC0 / 0x00C0FFE0, state 1); an empty queue (slot 2 count, unsigned) raises the warning at PKCMailbox.h line 63 (MFC-style string in a nested block, log sink at 0x0143BB2C, the trace temporary on a free frame byte), then the queue's slot-0 virtual pops the message straight into the hidden result (its constructed flag at +0xc set before the lock is released)
+// Leaf: ?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ
+// Flags: /O2 /Oy /W3 /EHsc
 // Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Vendor naming wave V1 (one address, one name): 0x00C2A090 ?Wait@PKCSemaphore@@QAEXXZ (was ?Acquire@CSemaphore_00c48860@@QAEXXZ)
@@ -50,7 +52,7 @@ CMessage_00c48860 CMailbox_00c48860::Take()
     if (!(m_pQueue->Count() > 0)) {
         {
             CString line;
-            line << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCMailbox.h" << "(" << 63L << ") : " << "MESSAGE TEXT" << "\n";
+            line << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCMailbox.h" << "(" << 63L << ") : " << "the queue is out of step with the mailbox handler" << "\n";
             if (g_pfnLogSink_0143bb2c)
                 g_pfnLogSink_0143bb2c(line.m_pchData);
         }

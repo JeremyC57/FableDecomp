@@ -1,0 +1,9 @@
+# leaf ?Read@CCachedFile@@UAEXPAXJPAVCASuspendableProcess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0CExceptionBase@@QAE@PBD@Z
+EQ	EQ	0099ae50	b,c	pickany	33	33	n	n	??0CBBBFileException@@QAE@VCCharString@@W4EFileExceptionType@0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??A?$CArray@E@@QAEAAEI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCAFile@@@@QBEPAVCAFile@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$Min@J@@YAABJABJ0@Z

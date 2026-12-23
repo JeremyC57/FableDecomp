@@ -1,0 +1,4 @@
+00a44740.obj ??_7CSuspendableProcessMicrothread@@6B@ retail 0129d440 slots 1 BAD notes 0
+  0 BAD 00a44a40 ?v00@CSuspendableProcessMicrothread@@UAEXXZ want ??_GCSuspendableProcessMicrothread@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00a44880 is a manifest function start
+GATE2 BAD

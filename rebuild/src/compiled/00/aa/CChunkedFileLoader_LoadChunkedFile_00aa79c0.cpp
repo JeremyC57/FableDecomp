@@ -75,18 +75,12 @@ class CChunkedFile { public:
     unsigned long Version;                              // +0x0c
     CCharString  FileComment;                           // +0x10
 };
-struct CChunkedFileException { CChunkedFileException() {} };
+#define FABLE_RETAIL_CCHUNKEDFILEEXCEPTION
+#define FABLE_RETAIL_CCHUNKEDFILELOADER_LOADCHUNKEDFILE
+#include "engine/CChunkedFileLoader.h"              // CChunkedFileLoader, CChunkedFileException
 // Literal (NF420, 2026-11-25): made-up data symbol(s) replaced by retail's pooled literal (/GF-merged ??_C@) at each use site:
 //   CHUNKED_FILE_ID (table ?CHUNKED_FILE_ID@@3QBDB -> 0x0129E454) -> ">>>>"
 static FABLE_FORCEINLINE bool SameID(const void* a, const void* b) { return memcmp(a, b, 4) == 0; }
-class CChunkedFileLoader { public:
-    virtual void v0();
-    long ReadUnknownChunkTypes;                         // +0x04
-    char SupportedFileType[5];                          // +0x08
-    protected:
-    void LoadChunkedFile(CChunkedFile& chunk, CDataInputStream& stream);
-    public:
-};
 
 void CChunkedFileLoader::LoadChunkedFile(CChunkedFile& chunk, CDataInputStream& stream)
 {

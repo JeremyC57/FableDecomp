@@ -1,0 +1,4 @@
+# leaf ?SetPosition@CMemoryFile@@UAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?DebugOutput@@YAXPBD@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?ReportError@@YAXVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0CBBBFileException@@QAE@W4EFileExceptionType@@ABVCCharString@@@Z

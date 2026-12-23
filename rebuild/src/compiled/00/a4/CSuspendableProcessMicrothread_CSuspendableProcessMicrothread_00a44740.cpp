@@ -1,6 +1,6 @@
 // CSuspendableProcessMicrothread::CSuspendableProcessMicrothread(bool, long, long) -- base CASuspendableProcess(terminateUsingExceptions, unused, timesliceLength), own vtable (0x0129D440), PMicrothread cleared then set to a new microthread running the process entry (throws "Failed to create fibre" when none could be made), the global microthread count bumped
 // Label: the manifest row says CCreatureAction_CastBattleCharge (propagated); the stored vtable 0x0129D440 is CSuspendableProcessMicrothread (rtti-vtables.tsv).
-// Leaf: ??0CSuspendableProcessMicrothread
+// Leaf: ??0CSuspendableProcessMicrothread@@QAE@_NJJ@Z
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A44740, length 130 bytes (+ int3 padding).
 // Callees: CASuspendableProcess::CASuspendableProcess(bool, long, long) @ 0x00A445D0 (landed), CreateMicroThread(void (*)(void*), void*)
@@ -16,9 +16,8 @@ MicroThreadInfo* __fastcall CreateMicroThread(void (*entry)(void*), void* param)
 void MicrothreadEntry(void* param);        // 0x00A446A0: the fibre body that runs the process
 extern long g_NumMicrothreads;             // 0x013D283C
 
-struct CFibreException {                   // one byte, no state: the constructor @ 0x004FAC70 ignores its text
-    CFibreException(const char* text);
-};
+#define FABLE_RETAIL_CGENERICEXCEPTION_TEXT_CTOR_DECL
+#include "engine/CGenericException.h"      // class CGenericException : CExceptionBase; its constructor 0x004FAC70 ignores the text
 
 struct CBase {
     virtual void v00();
@@ -46,6 +45,6 @@ CSuspendableProcessMicrothread::CSuspendableProcessMicrothread(bool terminateUsi
     PMicrothread = 0;
     PMicrothread = CreateMicroThread(MicrothreadEntry, this);
     if (PMicrothread == 0)
-        throw CFibreException("Failed to create fibre");
+        throw CGenericException("Failed to create fibre");
     g_NumMicrothreads = g_NumMicrothreads + 1;
 }

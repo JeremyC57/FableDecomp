@@ -123,7 +123,7 @@ class CSurface { public:
 class CTexture { public: void* _vtable; void* PD3DTexture; void Uninitialise(); };   // 0x009F9F70
 struct C2DExtentsIRet { long X; long Y; };
 class CVsyncCallbackTimer { public: IDirect3DDevice9* Device; };
-struct CD3DFailure { CD3DFailure() {} };
+#include "engine/CGenericException.h"
 enum ECreateDeviceResult { CREATE_DEVICE_FAILED = 0, CREATE_DEVICE_LOST = 1, CREATE_DEVICE_OK = 2 };
 
 class CDisplayManager { public:
@@ -228,7 +228,7 @@ ECreateDeviceResult CDisplayManager::ResetDevice(const CCreateDeviceParameters& 
     {
         _D3DDISPLAYMODE mode;
         if (D3D->GetAdapterDisplayMode(0, &mode) < 0)
-            throw CD3DFailure();
+            throw CGenericException();
         RefreshRate = mode.RefreshRate;
         PresentationIntervalTime = (float)PresentationInterval.VSyncCount / (long)mode.RefreshRate;
     }
@@ -384,7 +384,7 @@ int main()
     // adapter mode failure throws
     Reset(); g_modeResult = -1;
     bool thrown = false;
-    try { g_dm.ResetDevice(p); } catch (CD3DFailure&) { thrown = true; }
+    try { g_dm.ResetDevice(p); } catch (CExceptionBase&) { thrown = true; }
     Check(thrown && g_wrapCalls == 0, "throws");
     // later failures
     Reset(); g_bbResult = -1;

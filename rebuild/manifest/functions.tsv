@@ -8216,7 +8216,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004fa9a0	GFFloatToLongCeil	_global	__thiscall	long	1	CTCBulletTime *	1	yes	accepted									
 004fab10	ContainsPoint	C2DBoxI	__thiscall	bool	2	C2DBoxI *,C2DCoordI *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4f\C2DBoxI_ContainsPoint_004fab10.cpp
 004fab40	Overlapping	C2DBoxI	__thiscall	bool	2	C2DBoxI *,C2DBoxI *	1	yes	accepted									
-004fac70	CFourierAnalysis	CFourierAnalysis	__thiscall	undefined	1	CFourierAnalysis *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4f\CFourierAnalysis_CFourierAnalysis_004fac70.cpp
+004fac70	CGenericException	CGenericException	__thiscall	undefined	1	CFourierAnalysis *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4f\CFourierAnalysis_CFourierAnalysis_004fac70.cpp
 004facd0	CThingAICreatureInit	CThingAICreatureInit	__thiscall	undefined	7	CThingAICreatureInit *,CThingPhysical *,CThingPhysical *,bool,CCharString *,CCharString *,bool	0	yes	accepted									
 004fad50	_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>	std	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4f\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004fad50.cpp
 004fae90	sub_004fae90	_global	unknown	undefined	0		0			discovered	gapscan							
@@ -10032,7 +10032,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0055ad60	ProcessEvent	NUISystem::CClickable	__thiscall	void	2	CClickable *,EEvent	1	yes	accepted									
 0055aeb0	OnHovered	NUISystem::CClickable	__thiscall	void	1	CClickable *	1	yes	accepted									
 0055aef0	OnUnhovered	CClickable	__thiscall	void	1	CClickable *	1	yes	accepted									
-0055af30	OnDeactivate	CClickable	__thiscall	void	1	CClickable *	1	yes	accepted									
+0055af30	OnDeactivate	NUISystem::CClickable	__thiscall	void	1	CClickable *	1	yes	accepted									
 0055af60	OnLeftClicked	NUISystem::CClickable	__thiscall	void	1	CClickable *	1	yes	accepted									
 0055afd0	OnRightClicked	NUISystem::CClickable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0055b040	GetDataFromDef	NUISystem::CClickable	unknown	undefined	0		0	yes	accepted									

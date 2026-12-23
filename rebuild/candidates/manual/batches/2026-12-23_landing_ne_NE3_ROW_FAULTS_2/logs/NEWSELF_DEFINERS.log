@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 286 landed candidate objects
+orphan check: preprocessor cache 282 hits, 11 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 286 hits (7 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CGenericException@@QAE@PBD@Z: 3 landed objects define or reference it, 3 not cleared
+  ?IncrementNumThingsKilled@CTCWeapon@@QAEXPAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnDeactivate@CClickable@NUISystem@@MAEXXZ: 25 landed objects define or reference it, 25 not cleared
+  ?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ: 25 landed objects define or reference it, 25 not cleared

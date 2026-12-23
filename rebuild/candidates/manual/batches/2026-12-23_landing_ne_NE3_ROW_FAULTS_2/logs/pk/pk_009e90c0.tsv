@@ -1,0 +1,3 @@
+# leaf ?SetPosition@CMemoryFile@@UAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0CExceptionBase@@QAE@PBD@Z
+EQ	EQ	0099ae50	b,c	pickany	33	33	n	n	??0CBBBFileException@@QAE@VCCharString@@W4EFileExceptionType@0@@Z
