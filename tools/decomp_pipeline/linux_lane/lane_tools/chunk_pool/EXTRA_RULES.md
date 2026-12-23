@@ -1996,7 +1996,9 @@ Asked (in account B's session, for the four used copies of B_LEFTOVER_1 in lande
 - **Used copy, form found in Fable.exe** (its code, call targets masked, stands there as this function): it stays, with the address in the README.
 - **Used copy, form not found:** it is fixed in the kit that turns the home pick-any, or the home waits. This holds for copies in landed rows outside the kit too: such a row comes into the kit. `ship.sh` keeps its stop; no exception is added.
 - **Unused copies** stay under the owner's earlier decision ("Allow unused copies").
-- **How the coordinator reads it for copies that cannot be fixed** (told to the owner): where every cure costs the row's own match, or makes a class table wrong, the decision above ("harmless copies may stay") still holds, with the "Cures tried" lines and the proof as before. "Works the same" alone is no reason any more to leave a used copy that can be fixed.
+- **Said again by the owner at 21:45 in A's session:** "If retail has those harmless copies you can keep them". So a used copy that retail does not have is never settled, however well it is tested.
+- **Copies that nobody can fix yet** (every cure costs the row's own match, or makes a class table wrong): a kit that makes something else right may still land with them, with "Cures tried" and proof as before, but they count as OPEN work, not as accepted. The list is `name_risk/research/used_copies/USED_COPIES.tsv`.
+- **Tools:** `coordinator/inretail.py OBJ SYMBOL_PART` (one copy), `coordinator/used_copies_scan.py` (all used pairs of link_order_first.tsv, half a minute). A shape found elsewhere is no proof: the call targets have to be this function's. Fable.exe holds one version per name; copies that retail's linker threw away cannot be seen in it.
 - Kits that have landed or stand in the queue are not opened again for this; their used copies go on the editors' lists.
 
 ## Wide text is `unsigned short`, mangled `G` (owner, 2026-10-29; repeated here 2026-12-23)
