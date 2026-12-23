@@ -3052,3 +3052,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/LHStringFunctions_bodies.h	naming	claimed	B_LHNET_1: add-only opt-ins, off by default
 2026-12-23	B	rebuild/include/engine/LHHttpHeaders_bodies.h	naming	claimed	B_LHNET_1: add-only opt-ins, off by default
 2026-12-23	B	0081e1b0,0081d7d0	naming	claimed	B_MORPHSORT_1: last callers with private names of 0x0081E030 and 0x0081D620
+2026-12-23	A	0099a6a0,009944a0,0047eee4	naming	claimed	NE4: wrong exception type and two wrong strings, found in the linked exe
