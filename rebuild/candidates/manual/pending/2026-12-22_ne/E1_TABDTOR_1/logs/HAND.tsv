@@ -1,0 +1,6 @@
+owner	old	new	target
+0077ee50	?CTCHeroCentre_dtor@@YIXPAVCTCHeroCentre@@@Z	??1CTCHeroCentre@@UAE@XZ	0077ee70
+0077ee70	??1CTCBase@@QAE@XZ	??1CTCBase@@UAE@XZ	00686830
+00781cc0	?CTCFlammable_dtor@@YIXPAVCTCFlammable@@@Z	??1CTCFlammable@@UAE@XZ	00781ce0
+00781ce0	?DestroyRange_007817b0@@YIXPAUSMeshElement@@0ABUCRetailAllocator@@@Z	??$__destroy_aux@PAVCFirePoint@NFire@@@std@@YIXPAVCFirePoint@NFire@@0ABU__false_type@0@@Z	007817b0
+00781ce0	??1CTCBase@@QAE@XZ	??1CTCBase@@UAE@XZ	00686830

@@ -1,0 +1,10 @@
+old	new	address	note
+?CTCHeroCentre_scalar_deleting_destructor@@YIPAXPAVCTCHeroCentre@@HI@Z	??_GCTCHeroCentre@@UAEPAXI@Z	0077ee50	the self (respell_batch)
+?CTCHeroCentre_dtor@@YIXPAVCTCHeroCentre@@@Z	??1CTCHeroCentre@@UAE@XZ	0077ee50	the call / reference to 0x0077EE70 (respell_batch)
+??1CTCHeroCentre@@QAE@XZ	??1CTCHeroCentre@@UAE@XZ	0077ee70	the self (respell_batch)
+??1CTCBase@@QAE@XZ	??1CTCBase@@UAE@XZ	0077ee70	the call / reference to 0x00686830 (respell_batch)
+?CTCFlammable_scalar_deleting_destructor@@YIPAXPAVCTCFlammable@@HI@Z	??_GCTCFlammable@@UAEPAXI@Z	00781cc0	the self (respell_batch)
+?CTCFlammable_dtor@@YIXPAVCTCFlammable@@@Z	??1CTCFlammable@@UAE@XZ	00781cc0	the call / reference to 0x00781CE0 (respell_batch)
+??1CEngineInternalPrimitiveMeshBase_00781ce0@@QAE@XZ	??1CTCFlammable@@UAE@XZ	00781ce0	the self (respell_batch)
+?DestroyRange_007817b0@@YIXPAUSMeshElement@@0ABUCRetailAllocator@@@Z	??$__destroy_aux@PAVCFirePoint@NFire@@@std@@YIXPAVCFirePoint@NFire@@0ABU__false_type@0@@Z	00781ce0	the call / reference to 0x007817B0 (respell_batch)
+??1CTCBase@@QAE@XZ	??1CTCBase@@UAE@XZ	00781ce0	the call / reference to 0x00686830 (respell_batch)

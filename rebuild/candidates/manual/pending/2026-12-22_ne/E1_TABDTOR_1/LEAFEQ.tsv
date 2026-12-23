@@ -1,0 +1,60 @@
+address	head_leaf	new_leaf	map_old	map_new
+00457da9	??0CSpecialAbilitiesSummonSpellDef@@QAE@XZ	??0CSpecialAbilitiesSummonSpellDef@@QAE@XZ
+004d483f	??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z	??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z
+004da8f7	??0CTCTargeted@@QAE@AAVCThing@@@Z	??0CTCTargeted@@QAE@AAVCThing@@@Z
+004da939	??0CTCActionUseBase@@QAE@AAVCThing@@@Z	??0CTCActionUseBase@@QAE@AAVCThing@@@Z
+004daee9	??0CTCVillageMember@@QAE@AAVCThing@@@Z	??0CTCVillageMember@@QAE@AAVCThing@@@Z
+004db050	??0CTCExpression@@QAE@AAVCThing@@@Z	??0CTCExpression@@QAE@AAVCThing@@@Z
+004db0ca	??0CTCInterestingToVillagers@@QAE@AAVCThing@@@Z	??0CTCInterestingToVillagers@@QAE@AAVCThing@@@Z
+004db207	??0CTCDecapitation@@QAE@AAVCThing@@@Z	??0CTCDecapitation@@QAE@AAVCThing@@@Z
+004db2b5	??0CTCResurrectionItem@@QAE@AAVCThing@@@Z	??0CTCResurrectionItem@@QAE@AAVCThing@@@Z
+004db399	??0CTCDRumble@@QAE@AAVCThing@@@Z	??0CTCDRumble@@QAE@AAVCThing@@@Z
+004db3db	??0CTCDiceGame@@QAE@AAVCThing@@@Z	??0CTCDiceGame@@QAE@AAVCThing@@@Z
+004db543	??0CTCHasName@@QAE@AAVCThing@@@Z	??0CTCHasName@@QAE@AAVCThing@@@Z
+004de700	??0CTCCreatureItemLevitationNymph@@QAE@AAVCThing@@@Z	??0CTCCreatureItemLevitationNymph@@QAE@AAVCThing@@@Z
+004de7fd	??0CTCParticleAttacher@@QAE@AAVCThing@@@Z	??0CTCParticleAttacher@@QAE@AAVCThing@@@Z
+004e0aab	??0CTCGatherPointBase@@QAE@AAVCThing@@@Z	??0CTCGatherPointBase@@QAE@AAVCThing@@@Z
+004e7513	??0CTCBoastingPodium@@QAE@AAVCThing@@@Z	??0CTCBoastingPodium@@QAE@AAVCThing@@@Z
+004e75d9	??0CTCHitLocations@@QAE@AAVCThing@@@Z	??0CTCHitLocations@@QAE@AAVCThing@@@Z
+006cf040	??0CTCWife@@QAE@AAVCThing@@@Z	??0CTCWife@@QAE@AAVCThing@@@Z
+00735540	??0CTCCombat@@QAE@AAVCThing@@@Z	??0CTCCombat@@QAE@AAVCThing@@@Z
+00746820	??0CTCBed@@QAE@AAVCThing@@@Z	??0CTCBed@@QAE@AAVCThing@@@Z
+00757640	??0CTCWound@@QAE@AAVCThing@@@Z	??0CTCWound@@QAE@AAVCThing@@@Z
+00771db0	??0CTCHeroPodium@@QAE@AAVCThing@@@Z	??0CTCHeroPodium@@QAE@AAVCThing@@@Z
+0077d470	??0CTCHeroCentre@@QAE@AAVCThing@@@Z	??0CTCHeroCentre@@QAE@AAVCThing@@@Z
+0077ee50	?CTCHeroCentre_scalar_deleting_destructor@@YIPAXPAVCTCHeroCentre@@HI@Z	??_GCTCHeroCentre@@UAEPAXI@Z	?CTCHeroCentre_dtor@@YIXPAVCTCHeroCentre@@@Z	??1CTCHeroCentre@@UAE@XZ
+0077ee70	??1CTCHeroCentre@@QAE@XZ	??1CTCHeroCentre@@UAE@XZ	??1CTCBase@@QAE@XZ	??1CTCBase@@UAE@XZ
+00780820	??0CTCFlammable@@QAE@AAVCThing@@@Z	??0CTCFlammable@@QAE@AAVCThing@@@Z
+00781cc0	?CTCFlammable_scalar_deleting_destructor@@YIPAXPAVCTCFlammable@@HI@Z	??_GCTCFlammable@@UAEPAXI@Z	?CTCFlammable_dtor@@YIXPAVCTCFlammable@@@Z	??1CTCFlammable@@UAE@XZ
+00781ce0	??1CEngineInternalPrimitiveMeshBase_00781ce0@@QAE@XZ	??1CTCFlammable@@UAE@XZ	?DestroyRange_007817b0@@YIXPAUSMeshElement@@0ABUCRetailAllocator@@@Z	??$__destroy_aux@PAVCFirePoint@NFire@@@std@@YIXPAVCFirePoint@NFire@@0ABU__false_type@0@@Z
+00781ce0	??1CEngineInternalPrimitiveMeshBase_00781ce0@@QAE@XZ	??1CTCFlammable@@UAE@XZ	??1CTCBase@@QAE@XZ	??1CTCBase@@UAE@XZ
+00789bb0	??0CTCHeroRangedAttacks@@QAE@AAVCThing@@@Z	??0CTCHeroRangedAttacks@@QAE@AAVCThing@@@Z
+007a71b0	??0CTCBattleCharge@@QAE@AAVCThing@@@Z	??0CTCBattleCharge@@QAE@AAVCThing@@@Z
+007abb80	??0CTCAIScratchpad@@QAE@AAVCThing@@@Z	??0CTCAIScratchpad@@QAE@AAVCThing@@@Z
+007b8710	??0CTCTavernTable@@QAE@AAVCThing@@@Z	??0CTCTavernTable@@QAE@AAVCThing@@@Z
+007e08e0	??0CTCHeroSpecialMovement@@QAE@AAVCThing@@@Z	??0CTCHeroSpecialMovement@@QAE@AAVCThing@@@Z
+007e3020	??0CTCCameraCollision@@QAE@AAVCThing@@@Z	??0CTCCameraCollision@@QAE@AAVCThing@@@Z
+007e3c70	??0CTCWillResponse@@QAE@AAVCThing@@@Z	??0CTCWillResponse@@QAE@AAVCThing@@@Z
+007e4a50	??0CTCCreditsUI@@QAE@AAVCThing@@@Z	??0CTCCreditsUI@@QAE@AAVCThing@@@Z
+008435b0	??0CCreatureAction_UseLamp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	??0CCreatureAction_UseLamp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+00843610	??0CCreatureAction_UseWallMount@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	??0CCreatureAction_UseWallMount@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+008be290	?Clone@CCreatureAction_CastWillForceSpell@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_CastWillForceSpell@@UBEPAVCCreatureActionBase@@XZ
+008be790	?Clone@CCreatureAction_CastWillRaiseDeadSpell@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_CastWillRaiseDeadSpell@@UBEPAVCCreatureActionBase@@XZ
+008be9c0	?Clone@CCreatureAction_CastWillFireballSpell@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_CastWillFireballSpell@@UBEPAVCCreatureActionBase@@XZ
+008beab0	??0CCreatureAction_TeleportOut@@QAE@ABV0@@Z	??0CCreatureAction_TeleportOut@@QAE@ABV0@@Z
+008c5dc0	??0CCreatureAction_ScorpionCharge@@QAE@ABV0@@Z	??0CCreatureAction_ScorpionCharge@@QAE@ABV0@@Z
+008cc650	?Clone@CCreatureAction_SummonerUnsheatheStrike@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_SummonerUnsheatheStrike@@UBEPAVCCreatureActionBase@@XZ
+008cc6a0	?Clone@CCreatureAction_SummonerSheatheWeapon@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_SummonerSheatheWeapon@@UBEPAVCCreatureActionBase@@XZ
+008cfb70	?Clone@CCreatureAction_TentacleStrikeLoop@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_TentacleStrikeLoop@@UBEPAVCCreatureActionBase@@XZ
+008e8c50	??0CCreatureAction_BriarRoseInvulnerableTeleport@@QAE@AAVCThingCreatureBase@@0@Z	??0CCreatureAction_BriarRoseInvulnerableTeleport@@QAE@AAVCThingCreatureBase@@0@Z
+00910c30	??0CCreatureAction_DeclarePlayerACriminal@@QAE@AAVCThingCreatureBase@@AAVCThingPlayerCreature@@@Z	??0CCreatureAction_DeclarePlayerACriminal@@QAE@AAVCThingCreatureBase@@AAVCThingPlayerCreature@@@Z
+00922f50	??0CCreatureAction_AddFoodToTable@@QAE@AAVCThingCreatureBase@@@Z	??0CCreatureAction_AddFoodToTable@@QAE@AAVCThingCreatureBase@@@Z
+00923be0	?Clone@CCreatureAction_AddFoodToTable@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_AddFoodToTable@@UBEPAVCCreatureActionBase@@XZ
+00947be0	??0CCreatureAction_PutDownTankard@@QAE@AAVCThingCreatureBase@@@Z	??0CCreatureAction_PutDownTankard@@QAE@AAVCThingCreatureBase@@@Z
+0094b6d0	?Clone@CCreatureAction_PutDownTankard@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_PutDownTankard@@UBEPAVCCreatureActionBase@@XZ
+00957210	??0CCreatureAction_BriarRoseIntoInvulnerable@@QAE@AAVCThingCreatureBase@@0@Z	??0CCreatureAction_BriarRoseIntoInvulnerable@@QAE@AAVCThingCreatureBase@@0@Z
+009572a0	??0CCreatureAction_BriarRoseForcePush@@QAE@AAVCThingCreatureBase@@0@Z	??0CCreatureAction_BriarRoseForcePush@@QAE@AAVCThingCreatureBase@@0@Z
+00968100	?Clone@CCreatureAction_PutDownJug@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_PutDownJug@@UBEPAVCCreatureActionBase@@XZ
+0096c820	??0CCreatureAction_StopEatingAtTable@@QAE@AAVCThingCreatureBase@@@Z	??0CCreatureAction_StopEatingAtTable@@QAE@AAVCThingCreatureBase@@@Z
+0096d500	?Clone@CCreatureAction_StopEatingAtTable@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_StopEatingAtTable@@UBEPAVCCreatureActionBase@@XZ
+00977690	??0CCreatureAction_JackFloatUp@@QAE@ABV0@@Z	??0CCreatureAction_JackFloatUp@@QAE@ABV0@@Z
