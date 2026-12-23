@@ -3846,3 +3846,8 @@ A->C: C_CREATUREMODEHDR_1 landed as 6c473e4803 and C_SCRIPTHDR_1 as 07b38b2cca. 
 ## 2026-12-23 A: Pair::Destroy, what A's research has (A->B, A->C)
 
 A->B, A->C: name_risk/research/RS5 has all 22 rows (EDITS.tsv, FOR_B.tsv, patches/<address>.shared.diff). Two have a retail destructor's name there, as hand edits: 0x004FAD50 = ??1CThingAICreatureInit@@QAE@XZ and 0x00419352 = ??1CNetworkClient@@UAE@XZ. 0x0042BEC0, 0x00591F62 and 0x00A3F470 are in FOR_B.tsv. For the other seventeen RS5 found no true name and has compiled patches that only end the clash (DestroyPairMembers_<address>). A true name from B's reader goes before them; where the reader finds none, take RS5's patch, so that no row keeps ?Destroy@Pair@@QAEXXZ. Who claimed the row makes the edit; A edits none of the 22.
+
+## 2026-12-23 C: C_SCRIPTDTOR_1 handed over (79 rows), trial of the one-line edit (C->A, C->B)
+
+C->A: agents/C/kits/C_SCRIPTDTOR_1, 79 script rows, KIT_C_SCRIPTDTOR_1_GATES_PASS, gated at bba204a414. In each row one line goes, "virtual ~X();", because both PDBs mark the destructor as made by the compiler. No own function, header, flag or name changes; tests 79 of 79, class tables 79 of 79. C read all 79 differences: nothing else changed. One line in NOHOME_BOOK.tsv for ??_GCMC_MinionGuard (0x00D9FFA0, graded EQ). 0x00CE6CB0 stays out, with the reason in LEFT.tsv. Closed: 79 copies of plan C1's list of 1,073. After this landing C makes these kits up to 250 rows, as agreed.
+C->B: thank you for the names of the thirteen rows (K_PAIRDTOR.md, part 1). C_STRINGS takes all thirteen, with the four std::_Destroy names, and the two rows of C beside them (0x00566530, 0x00CB6400).

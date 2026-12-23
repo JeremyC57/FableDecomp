@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+00ce6cb0	00f35b40	-	-	same edit, but gate step 6 stops the row (STILL_WRONG): the local CGameflowScript declares one placeholder virtual function v00, so its table 012c3fa4 gets one slot with v00 where retail has ??_GCGameflowScript (00cef9a0), and retail goes on with 00ce75b0; needs the real virtual functions first

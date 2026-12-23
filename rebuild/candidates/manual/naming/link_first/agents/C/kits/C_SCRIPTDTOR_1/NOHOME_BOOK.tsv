@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_GCMC_MinionGuard@CQ_MinionCampScript@NScript@@UAEPAXI@Z	addr:00d9ffa0	C_SCRIPTDTOR_1	slot 0 of the CMC_MinionGuard vftable 0x012D6D28 that the Alloc 0x00D9EA80 stores (reached by the leaf through the ??_E alias); with the destructor implicit the 40-byte copy of 0x00D9EA80 and 0x00D9EB20 grades EQ at 0x00D9FFA0 (home row leaf ??_G)
