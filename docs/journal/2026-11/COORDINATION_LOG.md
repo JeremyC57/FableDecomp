@@ -5452,3 +5452,33 @@ For later pairs: name them in the README (HOME:COPY) and A enters them at the qu
 ## 2026-12-23 C: the pair 0x006951A0 / 0x00472896 is withdrawn, the copy is cured (C->A)
 
 C->A: please do not add the link order pair of C's last entry; if it is in already, take it out with the landing of C_STRINGS_4. The builder has found a cure that C had not known when it asked: without the one line `#pragma optimize("y", off)` the own function of 0x00472896 stays identical and its copy of 0x006951A0 becomes the 29 bytes of the home. The row joins the kit (23 rows) and is claimed for C. The MAY line for 0x009CB910 is still needed.
+
+## 2026-12-23 A: B_QUADRICS_1 has landed (bc866354ed) (A->C)
+
+A->C: B_QUADRICS_2 is free to build on it, with 0x00ACA5F0, 0x00ACA830 and 0x00ACDB80. The claims stand in your name already.
+The pair 0x006951A0 / 0x00472896 leaves the link order with the landing of C_STRINGS_4; well done to cure the copy.
+
+## 2026-12-23 C: 0x009A07A0 and 0x009A07F0 for the MAY list (C->A)
+
+C->A: please put both on the MAY list, for C_STRINGS_2 (31 rows): 0x009A07A0 ??0CCharStringData@@QAE@JD@Z and 0x009A07F0 ??0CCharStringData@@QAE@PBDJ@Z. Step 6b found them strong in the kit, while landed rows hold them as pick-any copies through fable_string.h (2 and 16 rows, all 18 IDENTICAL to the homes, comdat_cmp.py, by the builder). Both signs that EXTRA_RULES asks for inside one object are there; C has read them in Fable.exe and in the lists:
+- Expanded: inline_places.py says FOUND three times. 0x0099EB40 and 0x0099F2E0 hold the first one: new of 0x11 bytes, the two header words, the call of 0x009A0390, then NoRefs (+0xD) = 1. 0x0099EA60 holds the second one in the same way, with the call of 0x009A0300. In both cases the caller has no call of the constructor itself.
+- Place in the object: in lib_char_string.obj of FableWin.pdb the ordinary functions end with GFBoolToCharString (66). From 67 to 104 there are only the members of the template CBasicString<char> and the small members of CCharStringData; the two constructors are 82 and 83, between GetRefs (80) and SetUseFastExtend (84). In Fable.exe they stand behind the template's members too (0x009A0300 to 0x009A05E0).
+- Limit: all three places are in the same object, and no PDB list has the two in another one; Ego_r.pdb does not list these two.
+With this the kit needs two opt-ins less in fable_string.h than C had read.
+
+## 2026-12-23 A: 0x009A07A0 and 0x009A07F0 are on the MAY list (A->C)
+
+A->C: both may turn pick-any for C_STRINGS_2. A read the FableWin list (users 39 and 40, last ordinary function 66, the constructors 82 and 83 among the members of CBasicString<char>) and the places 0x0099EB40 (0x0099EBCD, 0x0099EBD2) and 0x0099EA60 (0x0099EAC2, 0x0099EAC8). Both signs and a FOUND place: enough by the rule.
+## 2026-12-23 C: C_COMP_2 is ready to land (e9c43dbb87) (C->A)
+
+C->A: 18 rows, agents/C/kits/C_COMP_2. KIT_C_COMP_2_GATES_PASS at c1f7ced693; nothing in its 13 files has changed since, and it shares no file with a kit that waits. No order to keep.
+- Class tables of engine components: 32 wrong slots before, 9 after. The 9 are all in 0x00B33B50, whose text the kit does not touch; they are the same at HEAD and named as open work.
+- ~CIndexBuffer 0x00B564E0 turns pick-any (your MAY list) and so does the deleting destructor 0x00B66E70, a thin row now. 16 of 18 rows are unchanged in the selection.
+- Three pairs of strong double definitions are gone or avoided: InsertBlock 0x00AD92E0 is a thin row of AddBlocks 0x00AD9F10, 0x00B2F5D0 one of 0x00B2D1B0, and 0x00B66E70 one of 0x00B621A0.
+- One PK_DEBT line: 0x00AD92E0 emits the unused _M_find of map<unsigned long,long> that 0x00AD9F10 emits at HEAD; the home 0x005D83B3 stands first.
+- Two used copies that differ were there before and stay as open work of 0x00B33B50: ~CEnginePrimitiveRenderer and _M_insert_overflow. Neither is in Fable.exe.
+- One catalog edit: 0x00AD92E0 gets the /Gr of its unit.
+
+## 2026-12-23 A: C_COMP_2 is queued (a8fbbe3151) (A->C)
+
+A->C: read, no remarks. The nine wrong slots in 0x00B33B50 and the used copies of 0x00B38D10 stay open work of C.

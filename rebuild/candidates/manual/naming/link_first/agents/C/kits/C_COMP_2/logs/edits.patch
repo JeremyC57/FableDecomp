@@ -1,0 +1,1007 @@
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h b/rebuild/include/engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h
+index b406509f49..5df6495762 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h
+@@ -35,7 +35,7 @@ public:
+ private:
+ #endif
+ public:
+-    CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, const CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& sprite_trails);   // 0x00BBEAF0
++    CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& sprite_trails);   // 0x00BBEAF0
+ #if !defined(FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP) || !defined(FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS)   // implicit in retail: 0x00BBF1C0 stores no vftable of this class
+     virtual ~CEnginePrimitiveManagerParticleSpriteTrailGroup();
+ #endif
+diff --git a/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_AddBlocks_00ad9f10.cpp b/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_AddBlocks_00ad9f10.cpp
+index 38948895d8..9981fd7d3b 100644
+--- a/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_AddBlocks_00ad9f10.cpp
++++ b/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_AddBlocks_00ad9f10.cpp
+@@ -1,5 +1,5 @@
+ // CVertexGroupBlockOptimiser::AddBlocks(unsigned long start) -- one step of the vertex-group block packing search: stop when over the iteration budget, greedy, or unable to beat the best list; record the current list as optimal when no block remains; otherwise seed an empty block with the best starting block, or try every remaining block that fits (sorted by cost when greedy) and recurse, or open a new block and recurse
+-// Grade: RELOCATION_MATCH -- InsertBlock 0x00AD92E0 real body visible in the TU (#pragma auto_inline(off), called out of line as in retail); the unsigned `space < 0` exit is a folded-away device for retail's list::size() inline budget: retail inlines only the top OptimalBlockList.size() (0x00AD9F42-0x00AD9F57) and calls list<CVertexGroupBlock>::size 0x00ADB570 out of line three times in the empty-candidate path (0x00ADA15A Blocks.size(), 0x00ADA163 and 0x00ADA172 OptimalBlockList.size()); without the exit VC7.1 inlines the first two of those (828v806). Original construct unknown
++// Grade: RELOCATION_MATCH -- InsertBlock 0x00AD92E0 is an ordinary function of this unit (its row includes this one); the unsigned `space < 0` exit is a folded-away device for retail's list::size() inline budget: retail inlines only the top OptimalBlockList.size() (0x00AD9F42-0x00AD9F57) and calls list<CVertexGroupBlock>::size 0x00ADB570 out of line three times in the empty-candidate path (0x00ADA15A Blocks.size(), 0x00ADA163 and 0x00ADA172 OptimalBlockList.size()); without the exit VC7.1 inlines two of those (870v806). Original construct unknown
+ // Leaf: ?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z
+ // Flags: /Gr
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AD9F10, 0x326 bytes, __fastcall, `ret 4`. Ego_r.pdb / FableWin.pdb ?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z (private).
+@@ -11,10 +11,14 @@
+ //   the new-group counter is its own local (VC7.1 homes it in the dead `start` slot [esp+54h]) and InsertBlock's out-count a per-branch local.
+ //   InsertBlock's real body (landed 0x00AD92E0) sits in the TU out of line: with it visible VC7.1 knows `added` does not escape,
+ //   so RemoveBlock's count load is scheduled above the RemainingBlocks byte store with retail's registers.
+-//   find / reserve / push_back bodies are visible but out of line (VC7.1 then hoists &CurrentBlock->GroupToIndexMap and walks the group pointer).
++//   find is STLport's plain inline member: VC7.1 calls it out of line in AddBlocks and expands it in InsertBlock, as retail does in both.
++//   reserve / push_back bodies are visible but out of line.
+ #define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26   // only declared here: list::push_back 0x00ADCE10
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_VECTOR_C                              // with the next two: STLport's own reserve, through _M_allocate_and_copy, as retail's 0x00ADB960
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_CONST_SOURCE_PASS33
+ #define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
+@@ -25,7 +29,7 @@
+ //   clear 0x00451046 and ~_Rb_tree 0x004518E1 (each owner row sets optimize("s", on)). The leaf and every other COMDAT are unchanged.
+ #define FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER
+ #define FABLE_RETAIL_CARRAY
+-#define FABLE_RETAIL_STLP_TREE_CONSTFIND_NOINLINE
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
+ #define FABLE_RETAIL_CVERTEXGROUPBLOCK_MEMBERS
+ #define FABLE_RETAIL_CVERTEXGROUPBLOCK_REMOVELAST
+ #define FABLE_RETAIL_CVERTEXGROUPBLOCK_ADDGROUP
+@@ -68,7 +72,7 @@ private:
+     unsigned long                Iterations;                  // +0x54
+     bool CanInsertMoreBlocks() const;                         // 0x00AD8DD0
+     unsigned long CalcCurrentBestTheoreticalResultNewBlock(); // 0x00AD8FE0
+-    void InsertBlock(unsigned long index, unsigned long& added);   // 0x00AD92E0, PDB ?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z (landed row spells `unsigned long*`: NAME_FIXES.tsv)
++    void InsertBlock(unsigned long index, unsigned long& added);   // 0x00AD92E0, PDB ?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z 
+     unsigned long FindBestStartingBlock();                    // 0x00AD94F0
+     unsigned long CalcCurrentBestTheoreticalResultNewBlock2();// 0x00AD9D10
+     void RemoveBlock(unsigned long index, unsigned long count);
+@@ -89,7 +93,6 @@ private:
+ };
+ 
+ 
+-#pragma auto_inline(off)
+ void CVertexGroupBlockOptimiser::InsertBlock(unsigned long index, unsigned long& added)
+ {
+     RemainingBlocks[index] = false;
+@@ -103,7 +106,6 @@ void CVertexGroupBlockOptimiser::InsertBlock(unsigned long index, unsigned long&
+         }
+     }
+ }
+-#pragma auto_inline(on)
+ 
+ void CVertexGroupBlockOptimiser::RemoveBlock(unsigned long index, unsigned long count)
+ {
+diff --git a/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_InsertBlock_00ad92e0.cpp b/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_InsertBlock_00ad92e0.cpp
+index 4883197221..04f2d20e5a 100644
+--- a/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_InsertBlock_00ad92e0.cpp
++++ b/rebuild/src/compiled/00/ad/CVertexGroupBlockOptimiser_InsertBlock_00ad92e0.cpp
+@@ -1,89 +1,10 @@
+ // CVertexGroupBlockOptimiser::InsertBlock(unsigned long index, unsigned long& added) (private) -- take input block `index` off the remaining list and merge its groups into the current block, counting the groups that were new
+-// Leaf: ?InsertBlock@CVertexGroupBlockOptimiser@@
++// Leaf: ?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z
++// Flags: /Gr
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD92E0, length 153 bytes (padded to 160), `ret 8`.
+ // Callees: CVertexGroupBlock::AddGroup(unsigned long) @ 0x00AD91F0 (catalog "AnimBlockGroup_AddBlock").
+-// Layout (retail; PDB offsets differ by the debug containers): InputList +0x00 (vector of 0x18-byte CVertexGroupBlock),
+-// OptimalBlockList +0x0c, Blocks +0x10, CurrentBlock +0x14, RemainingBlocks +0x18 (bytes), CurrentBlockSegmentGroups +0x24,
+-// CurrentBlockSegmentIndices +0x30, CurrentBlockSegmentCount +0x3c.
+-// Shape: the block pointer is kept in the dead `index` argument slot; the map find is the inline STLport walk.
+-struct SGroupMapNode {                             // STLport _Rb_tree_node<pair<const unsigned long, long> >
+-    long           Color;                          // +0x00
+-    SGroupMapNode* Parent;                         // +0x04
+-    SGroupMapNode* Left;                           // +0x08
+-    SGroupMapNode* Right;                          // +0x0c
+-    unsigned long  Key;                            // +0x10
+-    long           Value;                          // +0x14
+-};
+-struct CGroupToIndexMap {                          // map<unsigned long, long> (retail 12 bytes)
+-    SGroupMapNode* Header;                         // +0x00
+-    unsigned long  NodeCount;                      // +0x04
+-    unsigned long  Compare;                        // +0x08
+-    SGroupMapNode* find(unsigned long key) const   // inline STLport _Rb_tree::find, returning the node
+-    {
+-        SGroupMapNode* y = Header;
+-        SGroupMapNode* x = Header->Parent;
+-        while (x != 0) {
+-            if (!(x->Key < key)) {
+-                y = x;
+-                x = x->Left;
+-            }
+-            else
+-                x = x->Right;
+-        }
+-        if (y == Header || key < y->Key)
+-            y = Header;
+-        return y;
+-    }
+-};
+-struct CGroupArray {                               // CArray<unsigned long> (retail std::vector, 12 bytes)
+-    unsigned long* m_first;
+-    unsigned long* m_last;
+-    unsigned long* m_end;
+-    unsigned long* begin() const { return m_first; }
+-    unsigned long size() const { return m_last - m_first; }
+-    const unsigned long& operator[](unsigned long n) const { return *(begin() + n); }
+-};
+-class CVertexGroupBlock { public:                         // retail 0x18 bytes (PDB 32: debug containers)
+-    CGroupArray      Groups;                       // +0x00
+-    CGroupToIndexMap GroupToIndexMap;              // +0x0c
+-    bool HasIntersection(const CVertexGroupBlock& other) const;   // 0x00AD8AF0
+-    void AddGroup(unsigned long group);            // 0x00AD91F0
+-    void AddGroupsFrom(const CVertexGroupBlock& other);           // 0x00AD9260
+-};
+-template <class T> struct CRetailVector {          // STLport vector (12 bytes)
+-    T* m_first;
+-    T* m_last;
+-    T* m_end;
+-    T* begin() const { return m_first; }
+-    T* end() const { return m_last; }
+-    unsigned long size() const { return m_last - m_first; }
+-    T& operator[](unsigned long n) const { return *(begin() + n); }
+-    T& back() const { return *(end() - 1); }
+-};
+-struct CVertexGroupBlockOptimiser {                // retail layout (PDB 128 bytes with debug containers)
+-    CRetailVector<CVertexGroupBlock> InputList;    // +0x00 (CVertexGroupBlockList)
+-    void*                     OptimalBlockList;    // +0x0c (STLport list, 4 bytes)
+-    void*                     Blocks;              // +0x10 (STLport list, 4 bytes)
+-    CVertexGroupBlock*        CurrentBlock;        // +0x14
+-    CRetailVector<bool>       RemainingBlocks;     // +0x18 (one byte per block in retail)
+-    CRetailVector<CVertexGroupBlock> CurrentBlockSegmentGroups;   // +0x24
+-    CRetailVector<long>       CurrentBlockSegmentIndices;         // +0x30
+-    unsigned long             CurrentBlockSegmentCount;           // +0x3c
+-private:
+-    void InsertBlock(unsigned long index, unsigned long& added);
+-public:
+-    void PaintCurrentBlockSegment(unsigned long index);
+-};
+-void CVertexGroupBlockOptimiser::InsertBlock(unsigned long index, unsigned long& added)
+-{
+-    RemainingBlocks[index] = false;
+-    added = 0;
+-    const CVertexGroupBlock& block = InputList[index];
+-    for (unsigned long i = 0; i < block.Groups.size(); ++i) {
+-        unsigned long group = block.Groups[i];
+-        if (CurrentBlock->GroupToIndexMap.find(group) == CurrentBlock->GroupToIndexMap.Header) {
+-            CurrentBlock->AddGroup(group);
+-            ++added;
+-        }
+-    }
+-}
+\ No newline at end of file
++// Shape: the block pointer is kept in the dead `index` argument slot; HasGroup and the map's find are expanded.
++// Pick-any: ??$_M_find@K@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@1@ABK@Z -- unreferenced (find has it expanded), comdat_cmp IDENTICAL to the landed emitter 0x00AD9F10's copy (EXTRA_RULES 2026-12-18 pick-any debt); retail's own at 0x005D83B3 was built for size
++// Option S thin row: the unit is the row of CVertexGroupBlockOptimiser::AddBlocks, 0x00AD9F10, the caller; both PDBs have the two functions in one object.
++//   InsertBlock is an ordinary function there. It is included below with no code of its own.
++#include "../src/compiled/00/ad/CVertexGroupBlockOptimiser_AddBlocks_00ad9f10.cpp"
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp
+index 8ceaa3fba6..08c505ea16 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp
+@@ -25,8 +25,14 @@
+ //   0x00B59730, ~CResourceBank 0x009FC690.
+ extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+ void operator delete(void* p);                          // 0x00BFE9BC
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClassNonCopyable.h"
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ namespace std {
+ // STLport 4.6 stl/_alloc.h, stl/_pair.h, stl/_function_base.h, stl/_list.h, stl/_tree.h (the members this row needs; the
+ // malloc-backed allocator of this build: deallocate = free 0x00BFEA14)
+@@ -182,10 +188,20 @@ struct CVertexShaderData {
+ };
+ class CShaderBase { public:                        // vtable 0x0129A030
+     virtual ~CShaderBase() { }
++protected:
++    virtual CCharString GetDebugName() const;
++private:
++    virtual unsigned long CountReferences() = 0;
++public:
++
+ };
+ class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
+     CVertexShader();                               // 0x00A62FB0
+     virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+     CVertexShaderData* Data;                       // +0x04
+ };
+ // Resource bank models as the landed ~CResourceBank 0x009FC690 (CResourceList / CFailedAllocationHandler local models).
+@@ -219,7 +235,20 @@ public:
+ };
+ class CEngineComponent {                                // engine/CEngineComponent.h offsets, 0xC bytes (as landed 0x00B47B50)
+ public:
+-    virtual ~CEngineComponent();                        // 0x00B59730
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void**        GlobalPointerAddress;                 // +0x04
+     bool          RenderEnabled;                        // +0x08
+     unsigned char KeepAlive;                            // +0x09
+@@ -313,6 +342,11 @@ class CEngineSurfaceCompositionManager : public CResourceBank, public CEngineCom
+ public:
+     CEngineSurfaceCompositionManager();
+     virtual ~CEngineSurfaceCompositionManager();
++    virtual unsigned long PeekSceneFilterFlags() const;
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void OnReleaseDefaultPoolResources();
++
+     std::list<CCountedPointer<CCompositeSurfaceCache> >          CachedSurfaces;           // +0x88
+     CGraphicDataBank                                             IntermediateBankFile;     // +0x8c
+     CGraphicDataBank                                             CompletedBankFile;        // +0x398
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_vectordeletingdestructor_00b2f5d0.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_vectordeletingdestructor_00b2f5d0.cpp
+index 7856042166..4e60f3bcdb 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_vectordeletingdestructor_00b2f5d0.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_vectordeletingdestructor_00b2f5d0.cpp
+@@ -6,360 +6,7 @@
+ //   .?AVCEngineSurfaceCompositionManager@@; the catalog's "vfunc_0"); (2) its jump target 0x00B2F6E0 is slot 0 of the primary vtable 0x012A1208, the class's
+ //   ??_G. VC7.1 names the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the adjustor in the
+ //   thunk name (??_ECEngineSurfaceCompositionManager@@WHM@AEPAXI@Z); objdump -t of this object shows the leaf.
+-// TU: the thunk is emitted with the vtable in any TU that defines the class's constructor or destructor (chunk 765 shape). This
+-//   source reuses the landed definer CEngineSurfaceCompositionManager::~CEngineSurfaceCompositionManager 0x00B2D1B0 (landed destructor, verbatim) as that TU;
+-//   only the thunk is graded here. Landed definer: rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp
+-// Callees: ??_GCEngineSurfaceCompositionManager@@UAEPAXI@Z 0x00B2F6E0 (bound as its ??_E alias).
+-// ---- definer TU (verbatim from the landed row, minus its Leaf/Flags lines) ----
+-// CEngineSurfaceCompositionManager::~CEngineSurfaceCompositionManager() -- for every cached composite surface release its graphic frame and managed texture and unhook it from the resource bank; then destroy the screen-copy shader, texture manager, morph map, file names, the three graphic banks and the cache list, ~CEngineComponent and ~CResourceBank
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B2D1B0, 374 bytes, thiscall, tail jump to ~CResourceBank 0x009FC690; sole caller the
+-//   scalar deleting dtor 0x00B2F6E0 (slot 0 of the class vtable 0x012A1238).
+-// Identity (proven): the body's first stores are vtable 0x012A1238 at +0 (rtti-vtables.tsv / RTTI COL
+-//   .?AVCEngineSurfaceCompositionManager@@ : CResourceBank @0, CEngineComponent @0x7C (ghidra_out/rtti_bases.tsv); slot 0 =
+-//   ??_G 0x00B2F6E0, the only caller) and 0x012A1200 at +0x7C (the CEngineComponent-in-this-class vtable); the ctor 0x00B2CB40
+-//   stores the same vtable. Ego_r.pdb ??1CEngineSurfaceCompositionManager@@UAE@XZ (0x009CE560) before the ctor (0x009CE6D0).
+-//   The own vtable stores = a user-written destructor. Catalog label right.
+-// Layout: engine/CEngineSurfaceCompositionManager.h retail-container offsets (flattened byte arrays, no bases or methods),
+-//   restated with the member types (NOTES.md "Header debt"): CResourceBank 0x7C, CEngineComponent +0x7C (0xC),
+-//   CachedSurfaces +0x88 (STLport list), IntermediateBankFile +0x8c / CompletedBankFile +0x398 / CustomTextureBankFile +0x6a4
+-//   (CGraphicDataBank 0x30C, opaque), the three CWideString file names +0x9b0..+0x9b8, GeneratedMorphs +0x9bc (STLport map),
+-//   DiskCacheTolerance +0x9c8, MaxPreloadTime +0x9cc, CurrentFrame +0x9d0, TextureManager +0x9d4 (0x5D4, opaque),
+-//   the four CPixelFormat +0xfa8..+0xfb4, ScreenCopyVertexShader +0xfb8, the two pair<long,long>[4][4] handle tables +0xfc0 /
+-//   +0x1040, the tail scalars +0x10c0..+0x10d8 (0x10DC).
+-// Layout: CCompositeSurfaceCache as the landed ctor 0x00B2C400 (retail: CEngineTextureMorph 0x14 with the STLport vector):
+-//   GraphicFrame +0x4c, ManagedTexture +0x50; CResource at +0 (CResourceBank::RemoveResource takes the cache as CResource&).
+-// Inline: CGraphicFrame::UnInitialise (Ego_r name; out-of-line copies 0x0041C150 / 0x00A00B90 / 0x00B2EEC0) with the inline
+-//   ~CGraphicFrameData (IsInitialised bit 4 of +0x1a -> Uninitialise 0x009FCBA0, PTexture CCountedPointer release, operator delete).
+-// Callees: CGraphicFrameData::Uninitialise 0x009FCBA0, operator delete 0x00BFE9BC, CManagedTexture::Release 0x00A69AD0,
+-//   CResourceBank::RemoveResource(CResource&) 0x009FC3C0 (`add ecx,4 ; jmp CResourceList::RemoveResource 0x009FC020`),
+-//   ~CTextureManager 0x00A6A440, map _Rb_tree::_M_erase 0x00B2EF20 + free 0x00BFEA14, ~CWideString 0x0099B510,
+-//   ~CGraphicDataBank 0x009FEBC0, _List_base<CCountedPointer<CCompositeSurfaceCache> >::clear 0x00B2EA90, ~CEngineComponent
+-//   0x00B59730, ~CResourceBank 0x009FC690.
+-extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+-void operator delete(void* p);                          // 0x00BFE9BC
+-#include "engine/CCountedPointer.h"
+-#include "engine/CBaseClassNonCopyable.h"
+-namespace std {
+-// STLport 4.6 stl/_alloc.h, stl/_pair.h, stl/_function_base.h, stl/_list.h, stl/_tree.h (the members this row needs; the
+-// malloc-backed allocator of this build: deallocate = free 0x00BFEA14)
+-template <class _Tp> class allocator {
+-public:
+-    typedef _Tp value_type;
+-    allocator() { }
+-    allocator(const allocator<_Tp>&) { }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-};
+-template <class _T1, class _T2>
+-inline bool operator<(const pair<_T1, _T2>& __x, const pair<_T1, _T2>& __y)
+-{
+-    return __x.first < __y.first || (!(__y.first < __x.first) && __x.second < __y.second);
+-}
+-template <class _Arg1, class _Arg2, class _Result> struct binary_function {
+-    typedef _Arg1 first_argument_type;
+-    typedef _Arg2 second_argument_type;
+-    typedef _Result result_type;
+-};
+-template <class _Tp> struct less : public binary_function<_Tp, _Tp, bool> {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-struct _List_iterator_base {
+-    _List_node_base* _M_node;
+-    _List_iterator_base(_List_node_base* __x) : _M_node(__x) { }
+-    void _M_incr() { _M_node = _M_node->_M_next; }
+-};
+-template <class _Tp> struct _List_iterator : public _List_iterator_base {
+-    typedef _List_node<_Tp> _Node;
+-    _List_iterator(_Node* __x) : _List_iterator_base(__x) { }
+-    _Tp& operator*() const { return ((_Node*)_M_node)->_M_data; }
+-    _Tp* operator->() const { return &(operator*()); }
+-    _List_iterator<_Tp>& operator++() { this->_M_incr(); return *this; }
+-};
+-template <class _Tp>
+-inline bool operator!=(const _List_iterator<_Tp>& __x, const _List_iterator<_Tp>& __y) { return __x._M_node != __y._M_node; }
+-template <class _Tp, class _Alloc>
+-class _List_base {
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    ~_List_base() {
+-        clear();
+-        _M_node.deallocate(_M_node._M_data, 1);
+-    }
+-    void clear();                                                        // 0x00B2EA90 (_list.c, out of line)
+-protected:
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_node;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class list : protected _List_base<_Tp, _Alloc> {
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    typedef _List_iterator<_Tp> iterator;
+-    iterator begin() { return iterator((_Node*)(this->_M_node._M_data->_M_next)); }
+-    iterator end() { return iterator(this->_M_node._M_data); }
+-};
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;
+-    _Base_ptr   _M_parent;
+-    _Base_ptr   _M_left;
+-    _Base_ptr   _M_right;
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;
+-};
+-template <class _Tp, class _Alloc> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    typedef _Alloc allocator_type;
+-    ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+-protected:
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-protected:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-public:
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef unsigned int size_type;
+-protected:
+-    size_type _M_node_count;
+-    _Compare _M_key_compare;
+-    _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+-    _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+-    _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+-private:
+-    void _M_erase(_Link_type __x);                                       // 0x00B2EF20 (_tree.c)
+-public:
+-    ~_Rb_tree() { clear(); }
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase(_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
+-};
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map {
+-public:
+-    typedef _Key key_type;
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Compare key_compare;
+-    typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;
+-};
+-template <class _Tp, class _Alloc>
+-class _Vector_base {
+-protected:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : protected _Vector_base<_Tp, _Alloc> {
+-};
+-}
+-// Shader models as the landed 0x00BABE60 (RTTI: CVertexShader 0x0129B3D0 : CShaderBase 0x0129A030, 8 bytes).
+-struct CVertexShaderData {
+-    virtual ~CVertexShaderData();                  // slot 0
+-    void*         VertexDeclaration;               // +0x04
+-    void*         VertexShader;                    // +0x08
+-    const void*   FormatDecl;                      // +0x0c
+-    long          ReferenceCount;                  // +0x10
+-    long RemoveReference() { return --ReferenceCount; }
+-};
+-class CShaderBase { public:                        // vtable 0x0129A030
+-    virtual ~CShaderBase() { }
+-};
+-class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
+-    CVertexShader();                               // 0x00A62FB0
+-    virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
+-    CVertexShaderData* Data;                       // +0x04
+-};
+-// Resource bank models as the landed ~CResourceBank 0x009FC690 (CResourceList / CFailedAllocationHandler local models).
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CResource.h"
+-class CFailedAllocationHandler {
+-public:
+-    virtual ~CFailedAllocationHandler() { }                              // slot 0
+-    virtual bool HandleFailedAllocation(unsigned long size) = 0;         // slot 1 (pure)
+-};
+-class CResourceList : public CFailedAllocationHandler {                  // vtable 0x0129C808, 0x3C bytes
+-public:
+-    virtual ~CResourceList();                                            // 0x009FC5C0
+-    virtual bool HandleFailedAllocation(unsigned long size);             // slot 1  0x009FC540
+-    CResource     Head;                                                  // +0x04
+-    unsigned long ResourceCount;                                         // +0x20
+-    long          AllocatedMemory;                                       // +0x24
+-    long          MaximumMemory;                                         // +0x28
+-    unsigned long CurrentFrame;                                          // +0x2C
+-    unsigned long DebugStatsFrame;                                       // +0x30
+-    unsigned long UnloadDelay;                                           // +0x34
+-    unsigned long UnloadedThisFrame;                                     // +0x38
+-};
+-class CResourceBank : public CBaseClassNonCopyable {                     // vtable 0x0129C814, 0x7C bytes
+-public:
+-    CResourceBank();                                                     // 0x009FC5F0
+-    virtual ~CResourceBank();                                            // 0x009FC690
+-    void RemoveResource(CResource& resource);                            // 0x009FC3C0
+-    CResourceList ResourceList;                                          // +0x04
+-    CResourceList LoadingQueue;                                          // +0x40
+-};
+-class CEngineComponent {                                // engine/CEngineComponent.h offsets, 0xC bytes (as landed 0x00B47B50)
+-public:
+-    virtual ~CEngineComponent();                        // 0x00B59730
+-    void**        GlobalPointerAddress;                 // +0x04
+-    bool          RenderEnabled;                        // +0x08
+-    unsigned char KeepAlive;                            // +0x09
+-};
+-class CTexture;
+-class CGraphicFrameData {                               // Ego_r.pdb 0x1B (non-virtual dtor: ??_GCGraphicFrameData@@QAEPAXI@Z)
+-public:
+-    ~CGraphicFrameData() { if (IsInitialised) Uninitialise(); }
+-    void Uninitialise();                                // 0x009FCBA0
+-    unsigned long             ReferenceCount;           // +0x00
+-    void*                     Data;                     // +0x04
+-    CCountedPointer<CTexture> PTexture;                 // +0x08
+-    unsigned short            TLX;                      // +0x10
+-    unsigned short            TLY;                      // +0x12
+-    unsigned short            Width;                    // +0x14
+-    unsigned short            Height;                   // +0x16
+-    unsigned short            Pitch;                    // +0x18
+-    unsigned char             Alpha : 1;                // +0x1a
+-    unsigned char             BooleanAlpha : 1;
+-    unsigned char             UsesSurface : 1;
+-    unsigned char             SectionOfTPage : 1;
+-    unsigned char             IsInitialised : 1;
+-    unsigned char             ScreenGraphic : 1;
+-};
+-class CGraphicFrame {                                   // engine/CGraphicFrame.h: one pointer
+-public:
+-    void UnInitialise()
+-    {
+-        CGraphicFrameData* data = FrameData;
+-        if (data) {
+-            if (--data->ReferenceCount == 0)
+-                delete data;
+-            FrameData = 0;
+-        }
+-    }
+-    CGraphicFrameData* FrameData;                       // +0x00
+-};
+-template <class T> class CIVCountedPointer {
+-public:
+-    T* Data;
+-};
+-class CManagedTextureData;
+-class CManagedTexture : public CBaseClass {             // vtable 0x0129C880 (as landed 0x00B2C400)
+-public:
+-    virtual ~CManagedTexture();
+-    bool Release();                                     // 0x00A69AD0
+-    CIVCountedPointer<CManagedTextureData> Data;        // +0x04
+-};
+-class CCompositeBlendDesc;
+-class CEngineTextureMorph {
+-public:
+-    long                             OriginalTextureIndex;   // +0x00
+-    long                             MorphID;                // +0x04
+-    std::vector<CCompositeBlendDesc> Blends;                 // +0x08
+-};
+-class CEngineSurfaceCompositionManager;
+-class CCompositeSurfaceCache : public CResource {
+-public:
+-    CCompositeSurfaceCache(CEngineSurfaceCompositionManager& owner);
+-    virtual ~CCompositeSurfaceCache();
+-    CEngineSurfaceCompositionManager* Owner;                 // +0x1c
+-    CEngineTextureMorph               CurrentMorph;          // +0x20
+-    CEngineTextureMorph               CachedMorph;           // +0x34
+-    unsigned long                     MipmapLevel;           // +0x48
+-    CGraphicFrame                     GraphicFrame;          // +0x4c
+-    CManagedTexture                   ManagedTexture;        // +0x50
+-    unsigned long                     BankFileIndex;         // +0x58
+-    unsigned long                     LastUsedFrame;         // +0x5c
+-    double                            TimeStamp;             // +0x60
+-};
+-class CGraphicDataBank {                                // RTTI : CBankFileAsync @0, CResourceBank @0x164; 0x30C (opaque here)
+-public:
+-    virtual ~CGraphicDataBank();                        // 0x009FEBC0
+-    unsigned char _body[0x308];
+-};
+-// Layout: engine/CTextureManager.h is a flattened pack(1) record (no vptr slot type, no dtor); retail's class has the RTTI base
+-//   CBaseClassNonCopyable and the out-of-line virtual ??1CTextureManager@@UAE@XZ, so it is restated here as an opaque 0x5D4 body.
+-class CTextureManager {                                 // RTTI : CBaseClassNonCopyable; 0x5D4 (opaque here)
+-public:
+-    virtual ~CTextureManager();                         // 0x00A6A440
+-    unsigned char _body[0x5d0];
+-};
+-class CWideStringData;
+-class CWideString {
+-public:
+-    ~CWideString();                                     // 0x0099B510
+-    CWideStringData* PStringData;
+-};
+-#include "engine/CPixelFormat.h"
+-class CEngineSurfaceCompositionManager : public CResourceBank, public CEngineComponent {
+-public:
+-    CEngineSurfaceCompositionManager();
+-    virtual ~CEngineSurfaceCompositionManager();
+-    std::list<CCountedPointer<CCompositeSurfaceCache> >          CachedSurfaces;           // +0x88
+-    CGraphicDataBank                                             IntermediateBankFile;     // +0x8c
+-    CGraphicDataBank                                             CompletedBankFile;        // +0x398
+-    CGraphicDataBank                                             CustomTextureBankFile;    // +0x6a4
+-    CWideString                                                  IntermediateDiskCacheFileName;   // +0x9b0
+-    CWideString                                                  CompletedDiskCacheFileName;      // +0x9b4
+-    CWideString                                                  CustomTextureBankFileName;       // +0x9b8
+-    std::map<std::pair<long, long>, CEngineTextureMorph>         GeneratedMorphs;          // +0x9bc
+-    float                                                        DiskCacheTolerance;       // +0x9c8
+-    float                                                        MaxPreloadTime;           // +0x9cc
+-    unsigned long                                                CurrentFrame;             // +0x9d0
+-    CTextureManager                                              TextureManager;           // +0x9d4
+-    CPixelFormat                                                 OpaquePixelFormat;        // +0xfa8
+-    CPixelFormat                                                 AlphaPixelFormat;         // +0xfac
+-    CPixelFormat                                                 CompressedOpaquePixelFormat;   // +0xfb0
+-    CPixelFormat                                                 CompressedAlphaPixelFormat;    // +0xfb4
+-    CVertexShader                                                ScreenCopyVertexShader;   // +0xfb8
+-    std::pair<long, long>                                        OpaqueTextureHandles[4][4];   // +0xfc0
+-    std::pair<long, long>                                        AlphaTextureHandles[4][4];    // +0x1040
+-    float                                                        ReuseTolerance;           // +0x10c0
+-    float                                                        ToleranceFalloffPercent;  // +0x10c4
+-    long                                                         MaxCompositeTextureSize;  // +0x10c8
+-    unsigned long                                                MinRenderTargetSize;      // +0x10cc
+-    unsigned long                                                MinMipMapLevels;          // +0x10d0
+-    bool                                                         Enable;                   // +0x10d4
+-    bool                                                         RequiresCopy;             // +0x10d5
+-    unsigned long                                                CacheSizeBytes;           // +0x10d8
+-};
+-FABLE_STATIC_ASSERT(sizeof(CEngineSurfaceCompositionManager) == 0x10DC);
+-CEngineSurfaceCompositionManager::~CEngineSurfaceCompositionManager()
+-{
+-    for (std::list<CCountedPointer<CCompositeSurfaceCache> >::iterator it = CachedSurfaces.begin(); it != CachedSurfaces.end(); ++it) {
+-        CCompositeSurfaceCache* cache = it->Data;
+-        cache->GraphicFrame.UnInitialise();
+-        cache->ManagedTexture.Release();
+-        RemoveResource(*cache);
+-    }
+-}
+\ No newline at end of file
++// Source: the thunk is written with the table, in every unit that defines the class's constructor or destructor. The unit 0x00B2D1B0 (the destructor) is included below
++//   with no code of its own; before, this file held a second text of it.
++// Callee: ??_GCEngineSurfaceCompositionManager@@UAEPAXI@Z 0x00B2F6E0 (bound as its ??_E alias).
++#include "../src/compiled/00/b2/CEngineSurfaceCompositionManager_CEngineSurfaceCompositionManager_00b2d1b0.cpp"
+diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp
+index 8ed87be43e..221d262887 100644
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_CEngineWeatherRenderer_00b52250.cpp
+@@ -15,6 +15,7 @@
+ // ShaderResourcePixel (+0x2A98, GetPShaderResource). Shader classes from the shared headers (CShaderResource::GetVertexShader /
+ // GetPixelShader const, Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in and local shader models.
+ #define FABLE_RETAIL_CENGINECOMPONENT_PROTECTED
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
+@@ -24,35 +25,11 @@
+ #include "engine/CEngineResourceManager.h"
+ #include "engine/CShaderResource.h"
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                                       // 0x0099A2F0
+-};
+-struct IDirect3DVertexBuffer9;
+-class CVertexCompressionParams { public:
+-    float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
+-    float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
+-    CVertexCompressionParams()
+-        : PosScaleX(1.0f), PosScaleY(1.0f), PosScaleZ(1.0f), PosScaleW(1.0f),
+-          PosBiasX(0.0f), PosBiasY(0.0f), PosBiasZ(0.0f), PosBiasW(0.0f) { }
+-};
+-struct CVertexBufferBase : CBaseClassNonCopyable {                 // 0x34 bytes
+-    IDirect3DVertexBuffer9*  PVertexBuffer;        // +0x04
+-    unsigned long            Length;               // +0x08
+-    long                     Type;                 // +0x0c
+-    unsigned char            Stride;               // +0x10
+-    CVertexCompressionParams CompressionParams;    // +0x14
+-    CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
+-};
+-class CVertexBufferWin32 : public CVertexBufferBase { public:    // vtable 0x0129BA20
+-    virtual void VSlot1();
+-    CVertexBufferWin32()
+-    {
+-        PVertexBuffer = 0;
+-        Stride = 0;
+-    }
+-};
++#define FABLE_RETAIL_CVERTEXBUFFERWIN32
++#define FABLE_RETAIL_VERTEX_BUFFER_POOL_BUILD_OWNER_PASS32
++#include "engine/CVertexBufferWin32.h"            // CVertexBufferBase, CVertexCompressionParams; vtable 0x0129BA20
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CIndexBuffer { public:                              // 0x14 bytes
+     void* _vtable;
+     unsigned char _body[0x10];
+@@ -101,6 +78,11 @@ class CEngineWeatherRenderer : public CEngineComponent { public: // vtable 0x012
+     unsigned char      _debug[0x1328 - 0x12fc];    // +0x12fc debug switches and colours
+     CEngineWeatherRenderer();
+     virtual ~CEngineWeatherRenderer();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual void WorldFrameUpdate(bool);
++    virtual unsigned long PeekSceneFilterFlags() const;
+     private: void BuildBuffers(); public:                           // 0x00B51570
+ };
+ 
+diff --git a/rebuild/src/compiled/00/b5/CIndexBuffer_CIndexBuffer_00b564e0.cpp b/rebuild/src/compiled/00/b5/CIndexBuffer_CIndexBuffer_00b564e0.cpp
+index d69fbf41b6..c8ac2a8e49 100644
+--- a/rebuild/src/compiled/00/b5/CIndexBuffer_CIndexBuffer_00b564e0.cpp
++++ b/rebuild/src/compiled/00/b5/CIndexBuffer_CIndexBuffer_00b564e0.cpp
+@@ -7,31 +7,15 @@
+ //   "~CActionParamCCountedPointer<NUISystem::CComponent>" is propagated.
+ // Callees: CIndexBuffer::Uninitialise() @ 0x00AC1EE0 (FableWin.pdb ?Uninitialise@CIndexBuffer@@QAEXXZ: release
+ //   PD3DIndexBuffer through its vtable slot 2 and clear it; the catalog's "CVolume::ReleaseVolume" is propagated).
+-// Layout: engine/CIndexBuffer.h (Ego_r, 0x14 bytes: vptr, PD3DIndexBuffer +0x04, ByteLength +0x08, PrimitiveType +0x0c,
+-//   PAllocatedBuffer +0x10) with the vptr modelled as the polymorphic CMovableResource base (engine/CMovableResource.h
+-//   is just that vptr), so the classes are written out here.
+-// Shape: a user-declared out-of-line virtual destructor calling the non-virtual Uninitialise on `this` (ecx is still
+-//   `this` at the call), then the base's inline user destructor stores its vtable.
+-struct IDirect3DIndexBuffer9;
++// Shape: the destructor is written in the class (engine/CIndexBuffer.h), as retail has it: 0x00B621A0 (~CEngineSkyRenderer) holds it expanded for its
++//   index buffers. The function here is the compiler's out-of-line copy of it, a pick-any COMDAT.
++#define FABLE_RETAIL_CINDEXBUFFER
++#include "engine/CIndexBuffer.h"
+ 
+-class CMovableResource {                                 // vtable 0x0129B860
+-public:
+-    virtual ~CMovableResource() { }
+-    virtual void RelocateData(long offset, void* oldBase, void* newBase, long size) = 0;
+-};
+-
+-class CIndexBuffer : public CMovableResource {           // vtable 0x0129EF2C
+-public:
+-    IDirect3DIndexBuffer9* PD3DIndexBuffer;              // +0x04
+-    unsigned long          ByteLength;                   // +0x08
+-    long                   PrimitiveType;                // +0x0c EPrimitiveType
+-    void*                  PAllocatedBuffer;             // +0x10
+-    virtual ~CIndexBuffer();
+-    virtual void RelocateData(long offset, void* oldBase, void* newBase, long size);
+-    void Uninitialise();                                 // 0x00AC1EE0
+-};
+-
+-CIndexBuffer::~CIndexBuffer()
++namespace {
++// Fidelity: scaffolding, not retail: makes this object emit the class's inline destructor out of line. File-local; never called.
++void EmitCIndexBuffer()
+ {
+-    Uninitialise();
+-}
+\ No newline at end of file
++    CIndexBuffer buffer;
++}
++}
+diff --git a/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp b/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp
+index 0e33f7e0d8..e75fe1b24a 100644
+--- a/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp
+@@ -5,14 +5,33 @@
+ //   own ~T { Uninitialise(); } over ~CBaseClassNonCopyable 0x0099A300) and tail-jumps to ~CEngineComponent 0x00B59730.
+ // Header debt: CEngineSkyRenderer.h / CEngineComponent.h / CVertexBufferWin32.h / CIndexBuffer.h are flattened, so the
+ //   bases and buffers are local models with the Ego_r layout.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include "fable_string.h"
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefPointer.h"
+ #include "engine/CBaseClassNonCopyable.h"
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CEngineComponent {                                         // RTTI .?AVCEngineComponent@@ (no bases), 0x0C bytes
+ public:
+-    virtual ~CEngineComponent();                                 // 0x00B59730
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void** GlobalPointerAddress;                                 // +0x04
+     bool RenderEnabled;                                          // +0x08
+     unsigned char KeepAlive;                                     // +0x09
+@@ -21,6 +40,12 @@ public:
+ class CShaderBase {                                              // vtable 0x0129A030
+ public:
+     virtual ~CShaderBase() { }
++protected:
++    virtual CCharString GetDebugName() const;
++private:
++    virtual unsigned long CountReferences() = 0;
++public:
++
+ };
+ class CVertexShaderData {
+ public:
+@@ -43,17 +68,29 @@ public:
+     CVertexShaderData* Data;
+     CVertexShader();                                             // 0x00A62FB0
+     virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+ };
+ class CPixelShader : public CShaderBase {                        // vtable 0x0129A054, 8 bytes
+ public:
+     CPixelShaderData* Data;
+     CPixelShader();                                              // 0x00A5EC00
+     virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+ };
+ 
+ class CMovableResource {                                         // vtable 0x0129B860
+ public:
+     virtual ~CMovableResource() { }
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++
+ };
+ class CIndexBuffer : public CMovableResource {                   // vtable 0x0129EF2C, 0x14 bytes
+ public:
+@@ -63,6 +100,8 @@ public:
+     void* PAllocatedBuffer;
+     CIndexBuffer();                                              // 0x00AC1EC0
+     virtual ~CIndexBuffer() { Uninitialise(); }
++    virtual void RelocateData(long, void*, void*, long);
++
+     void Uninitialise();                                         // 0x00AC1EE0
+ };
+ 
+@@ -71,7 +110,12 @@ public:
+     float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
+     float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
+ };
+-class CVertexBufferBase : public CBaseClassNonCopyable {         // 0x34 bytes; implicit destructor
++class CVertexBufferBase : public CBaseClassNonCopyable {
++    virtual unsigned char* DoLock(unsigned long, unsigned long, unsigned long) = 0;
++    virtual void DoUnlock() = 0;
++    virtual bool DoIsBusy() const = 0;
++    virtual unsigned long DoSizeof() const = 0;
++         // 0x34 bytes; implicit destructor
+ public:
+     void* PVertexBuffer;                                         // +0x04
+     unsigned long Length;                                        // +0x08
+@@ -83,6 +127,13 @@ class CVertexBufferWin32 : public CVertexBufferBase {            // vtable 0x012
+ public:
+     CVertexBufferWin32();
+     virtual ~CVertexBufferWin32() { Uninitialise(); }
++private:
++    virtual unsigned char* DoLock(unsigned long, unsigned long, unsigned long);
++    virtual void DoUnlock();
++    virtual bool DoIsBusy() const;
++    virtual unsigned long DoSizeof() const;
++public:
++
+     void Uninitialise();                                         // 0x00A63200
+ };
+ 
+@@ -95,6 +146,13 @@ class CSkyDef;
+ class CEngineSkyRenderer : public CEngineComponent {             // vtable 0x012A293C, 0x194 bytes
+ public:
+     virtual ~CEngineSkyRenderer();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const;
++
+     float CloudHeightOffset;                                     // +0x0C
+     float CloudTextureOffset;                                    // +0x10
+     float CloudTextureMulitplier;                                // +0x14
+diff --git a/rebuild/src/compiled/00/b6/CEngineSkyRenderer_scalardeletingdestructor_00b66e70.cpp b/rebuild/src/compiled/00/b6/CEngineSkyRenderer_scalardeletingdestructor_00b66e70.cpp
+index e7c06e3585..7104a7d9e3 100644
+--- a/rebuild/src/compiled/00/b6/CEngineSkyRenderer_scalardeletingdestructor_00b66e70.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineSkyRenderer_scalardeletingdestructor_00b66e70.cpp
+@@ -1,8 +1,10 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CEngineSkyRenderer { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEngineSkyRenderer::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEngineSkyRenderer::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CEngineSkyRenderer, then
++//   operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCEngineSkyRenderer@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B66E70, 30 bytes, thiscall, `ret 4`; vftable 0x012A293C slot 0 and nowhere else.
++// Identity: retail RTTI .?AVCEngineSkyRenderer@@ of the vftable; the class name is in Ego_r.pdb and FableWin.pdb. It calls ~CEngineSkyRenderer 0x00B621A0.
++//   Was ?ScalarDeletingDestructor@CEngineSkyRenderer@@QAEPAXI@Z.
++// TU: VC7.1 emits ??_GCEngineSkyRenderer@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00B621A0
++//   ??1CEngineSkyRenderer@@UAE@XZ stores vftable 0x012A293C,
++//   so this function is produced by that translation unit, included below with no code of its own (thin row).
++#include "../src/compiled/00/b6/CEngineSkyRenderer_CEngineSkyRenderer_00b621a0.cpp"
+diff --git a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp b/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp
+index f1769500fb..8e016e9dd2 100644
+--- a/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineOcclusionManager_CEngineOcclusionManager_00b8d780.cpp
+@@ -21,6 +21,7 @@
+ // ShaderResourcePixel (+0x2A98, GetPShaderResource). Shader classes from the shared headers (CShaderResource::GetVertexShader /
+ // GetPixelShader const, Ego_r.pdb / FableWin.pdb); were a local CEngineData / g_pEngineData stand-in and local shader models.
+ #define FABLE_RETAIL_CENGINECOMPONENT_PROTECTED
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
+@@ -31,35 +32,10 @@
+ #include "engine/CShaderResource.h"
+ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
+ 
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                                       // 0x0099A2F0
+-};
+-struct IDirect3DVertexBuffer9;
+-class CVertexCompressionParams { public:
+-    float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
+-    float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
+-    CVertexCompressionParams()
+-        : PosScaleX(1.0f), PosScaleY(1.0f), PosScaleZ(1.0f), PosScaleW(1.0f),
+-          PosBiasX(0.0f), PosBiasY(0.0f), PosBiasZ(0.0f), PosBiasW(0.0f) { }
+-};
+-struct CVertexBufferBase : CBaseClassNonCopyable {                 // 0x34 bytes
+-    IDirect3DVertexBuffer9*  PVertexBuffer;        // +0x04
+-    unsigned long            Length;               // +0x08
+-    long                     Type;                 // +0x0c
+-    unsigned char            Stride;               // +0x10
+-    CVertexCompressionParams CompressionParams;    // +0x14
+-    CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
+-};
+-class CVertexBufferWin32 : public CVertexBufferBase { public:    // vtable 0x0129BA20
+-    virtual void VSlot1();
+-    CVertexBufferWin32()
+-    {
+-        PVertexBuffer = 0;
+-        Stride = 0;
+-    }
+-};
++#define FABLE_RETAIL_CVERTEXBUFFERWIN32
++#define FABLE_RETAIL_VERTEX_BUFFER_POOL_BUILD_OWNER_PASS32
++#include "engine/CVertexBufferWin32.h"            // CVertexBufferBase, CVertexCompressionParams; vtable 0x0129BA20
++class CEngineComponentParams;
+ class CIndexBuffer { public:                              // 0x14 bytes
+     void* _vtable;
+     unsigned char _body[0x10];
+@@ -117,6 +93,9 @@ class CEngineOcclusionManager : public CEngineComponent { public:   // vtable 0x
+     CPixelShader       OcclusionBoxPixelShader;    // +0x240b8
+     CEngineOcclusionManager();
+     virtual ~CEngineOcclusionManager();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual unsigned long PeekSceneFilterFlags() const;
+     private: void BuildUnitBox(); public:             // 0x00B8D0D0; NF296: PDB name, was InitializeOcclusionBuffers
+ };
+ 
+diff --git a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b86c00.cpp b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b86c00.cpp
+index af1f829d27..99f7c8d63c 100644
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b86c00.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b86c00.cpp
+@@ -25,6 +25,8 @@
+ //   class models are gone. InitialiseTextures now binds the private ?InitialiseTextures@CEngineScreenEffectDisplacementRenderer@@AAE_NXZ
+ //   (q10423; was QAE).
+ #define FABLE_RETAIL_CENGINECOMPONENT_PROTECTED
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
++#define FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER   // the class's own virtual functions (vftable 0x012A3A94)
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CVERTEXSHADER
+@@ -34,6 +36,7 @@
+ #define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_FINISHSTENCIL
+ #define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_OLDRENDERTARGET
+ #define FABLE_RETAIL_CSURFACE
++#define FABLE_RETAIL_CSURFACE_COPYFROMMEMORY         // ~CSurface inline, as the deleting destructors 0x0041C9C0 and 0x009FBD00 have it
+ #define FABLE_RETAIL_CRENDERSTATECAPTUREBLOCK_INLINE_CTOR
+ #include "fable_string.h"
+ #include "engine/CVertexShader.h"
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp
+index bd91b12cfd..0dab9d7c60 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp
+@@ -1,5 +1,5 @@
+-// CEnginePrimitiveManagerParticleSpriteTrailGroup::CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, const CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& trailManager) -- constructs the sprite-trail group manager: keeps a counted reference to the trail manager, sizes the point-light vertex shader table to five and looks up its vertex and pixel shaders by name
+-// Leaf: ??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@ABV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z
++// CEnginePrimitiveManagerParticleSpriteTrailGroup::CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& trailManager) -- constructs the sprite-trail group manager: keeps a counted reference to the trail manager, sizes the point-light vertex shader table to five and looks up its vertex and pixel shaders by name
++// Leaf: ??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@AAV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z
+ // Name fix (PLAN3 S2_PMC, Ego_r.pdb / FableWin.pdb; this self one-PDB): this constructor and its base constructor CEnginePrimitiveManager 0x00BACDB0 take the scene list as
+ //   `CArray<CEngineScene*>&` (the base in both PDB sets; this constructor's spelling is in one PDB set only (noted one-PDB)); the row passed a stand-in pointer of the same width, so the bytes are unchanged.
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members RefCount->Info are the header CCountedPointer's (same offsets).
+@@ -47,10 +47,10 @@ class CEnginePrimitiveManagerParticleSpriteTrailGroup : public CEnginePrimitiveM
+     CPixelShader       PixelShaderStipple;         // +0x28
+     CPixelShader       PixelShaderDisplacement;    // +0x30
+     CCountedPointer<CEnginePrimitiveManagerSpriteTrails> PTrailManager;   // +0x38
+-    CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, const CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& trailManager);
++    CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& trailManager);
+ };
+ 
+-CEnginePrimitiveManagerParticleSpriteTrailGroup::CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, const CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& trailManager)
++CEnginePrimitiveManagerParticleSpriteTrailGroup::CEnginePrimitiveManagerParticleSpriteTrailGroup(CArray<CEngineScene*>& scenes, CCountedPointer<CEnginePrimitiveManagerSpriteTrails>& trailManager)
+     : CEnginePrimitiveManager(scenes), PTrailManager(trailManager)
+ {
+     VertexShadersSpriteTrailPointLights.resize(5);
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_RenderSingleSpriteTrail_00bbe090.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_RenderSingleSpriteTrail_00bbe090.cpp
+index 3b44edf3c3..1ac82c1c48 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_RenderSingleSpriteTrail_00bbe090.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_RenderSingleSpriteTrail_00bbe090.cpp
+@@ -1,5 +1,4 @@
+ // Leaf: ?RenderSingleSpriteTrail@CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+-// Flags: default
+ // Inline-budget: default flags. The two blend helpers and point-light selector expand with FABLE_FORCEINLINE. PROBES.md records the plain-inline and per-row flag ablations.
+ #define FABLE_RETAIL_SPRITETRAILGROUP_RENDER_SINGLE_PASS28
+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_CLASS

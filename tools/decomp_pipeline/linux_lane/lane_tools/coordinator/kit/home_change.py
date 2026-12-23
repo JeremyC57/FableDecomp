@@ -93,6 +93,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00b8b5e0',   # CEnginePrimitiveRenderUtil() (C_BILLBOARD_1): expanded in another object, CEngineClothRenderer's constructor 0x00BB5040 (engine_primitive_manager_cloth.obj), and at 0x00B8B630
        '00b80660',   # CParticleContext() (C_CLOTHSIM_1): compiler-generated in Ego_r and FableWin; expanded in 0x00B80900 and 0x00B81AD0, whose own table store overwrites its store
        '009cb910',   # CBankCreatorException(const CCharString&) (C_STRINGS_4): lib_bank_file.obj in Ego_d, lib_text_bank.obj in FableWin; expanded at 0x009CE630 (thrown there)
+       '009a07a0', '009a07f0',   # CCharStringData(long, char) and (const char*, long) (C_STRINGS_2): expanded at 0x0099EB40, 0x0099F2E0 and 0x0099EA60; 82nd and 83rd in lib_char_string.obj (FableWin), behind their users and the file's last ordinary function (66th), among the inline members
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

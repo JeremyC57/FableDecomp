@@ -1,0 +1,2 @@
+source	address	unit	reason
+C_COMP_2	0x005D83B3	pick-any debt (copy)	unreferenced pick-any NEQ copy ??$_M_find@K@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@1@ABK@Z gained by row 0x00AD92E0 (only its own .debug$F / associative sections refer to it), emitted by 1 row(s): 00ad92e0, comdat_cmp IDENTICAL to landed 0x00AD9F10's copy; booked by respell_batch --pk-debt (coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt

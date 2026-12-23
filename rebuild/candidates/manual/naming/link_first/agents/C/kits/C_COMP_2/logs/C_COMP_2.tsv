@@ -1,0 +1,17 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00ad92e0	CB2	self	self	hand_port	?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z	00ad92e0	
+00ad9f10	CB2	self	self	hand_port	?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z	00ad9f10	
+00b2d1b0	CB2	self	self	hand_port	??1CEngineSurfaceCompositionManager@@UAE@XZ	00b2d1b0	
+00b2f5d0	CB2	self	self	hand_port	??_ECEngineSurfaceCompositionManager@@WHM@AEPAXI@Z	00b2f5d0	
+00b33b50	CB2	self	self	hand_port	??0CEnginePrimitiveRenderer@@QAE@XZ	00b33b50	
+00b52250	CB2	self	self	hand_port	??0CEngineWeatherRenderer@@QAE@XZ	00b52250	
+00b564e0	CB2	self	self	hand_port	??1CIndexBuffer@@UAE@XZ	00b564e0	
+00b56690	CB2	self	self	hand_port	??_GCEngineWeatherRenderer@@UAEPAXI@Z	00b56690	
+00b621a0	CB2	self	self	hand_port	??1CEngineSkyRenderer@@UAE@XZ	00b621a0	
+00b66e70	CB2	self	self	hand_port	??_GCEngineSkyRenderer@@UAEPAXI@Z	00b66e70	
+00b86c00	CB2	self	self	hand_port	??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z	00b86c00	
+00b89050	CB2	self	self	hand_port	??_GCEngineScreenEffectDisplacementRenderer@@UAEPAXI@Z	00b89050	
+00b8d780	CB2	self	self	hand_port	??0CEngineOcclusionManager@@QAE@XZ	00b8d780	
+00b8f930	CB2	self	self	hand_port	??_GCEngineOcclusionManager@@UAEPAXI@Z	00b8f930	
+00bbeaf0	CB2	self	self	hand_port	??0CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@AAV?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@@Z	00bbeaf0	
+00bbe090	CB2	self	self	hand_port	?RenderSingleSpriteTrail@CEnginePrimitiveManagerParticleSpriteTrailGroup@@QAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	00bbe090	
