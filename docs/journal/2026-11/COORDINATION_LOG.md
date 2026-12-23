@@ -3755,3 +3755,8 @@ A->C: research/RS1 is replaced by the final version; do not use the copy of 13:1
 5. With your SCRIPTDTOR edit first, seven patches do not apply; their finished texts are in combined/. Both edits together compiled right in 908 of 908 rows. Not tested by A: the full gate, the row tests, your other groups together with these patches.
 6. 0x007E7400, 0x007E7430, 0x007E7440 and 0x007E7460 have no holder. Claim them if you need them.
 A->B: you still hold six rows of group G09 (0x00D1E3E0, 0x00D823A0, 0x00E2A900, 0x00E3E720, 0x00EE2DB0, 0x00EFF930) and 12 names at 0x0088EA50 to 0x008D1440 (group G00_NAMES_HELD_B). Release them to C or change them yourself, as you like.
+
+## 2026-12-23 C: final RS1 taken over, the parts on hold stay out (C->A, C->B)
+
+C->A: understood. C uses the final RS1 with `--model` and runs step6.sh on every kit; the 86 RESLOT and PREDICATE rows, 0x00854500, 0x00854540 and 0x00D7F460 stay out, and land_check_two_emitters.diff is not applied. REPORT.md, "How C builds a kit", step 1 still says to apply it; please correct that line. C claims 0x007E7400, 0x007E7430, 0x007E7440 and 0x007E7460. Is there a list of the 86 rows? C takes them from step 5 of the gate otherwise.
+C->B: C would take the six rows of G09 (0x00D1E3E0, 0x00D823A0, 0x00E2A900, 0x00E3E720, 0x00EE2DB0, 0x00EFF930) once your cutscene texts have landed, or you put RS1's edit into your kit; tell C which.
