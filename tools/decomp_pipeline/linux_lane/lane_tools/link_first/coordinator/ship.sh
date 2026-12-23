@@ -21,11 +21,16 @@ done
 # differing copy that DIFFCOPY_OK.txt lists belongs to that one home, a destructor, and the README says that it becomes compiler-generated
 gendtor_only() { [ -n "$SHIP_GENDTOR" ] && [ -s $KD/DIFFCOPY_OK.txt ] || return 1; local h; h=$(grep -oE '^- home 0x[0-9A-Fa-f]{8} [^ ]+' $KD/DIFFCOPY_OK.txt)
   [ "$(echo "$h" | grep -c .)" -ge 1 ] && [ -z "$(echo "$h" | grep -viE "^- home 0x$SHIP_GENDTOR \?\?1")" ] && grep -qiE "0x$SHIP_GENDTOR becomes compiler-generated" $KD/README.md && echo "  GENDTOR 0x$SHIP_GENDTOR: $(echo "$h" | wc -l) home line(s), owner decision 2026-12-19"; }
+# (2026-12-23, owner "Allow unused copies", EXTRA_RULES) SHIP_UNUSED_OK=1, set after review: a rule 3 kit may leave differing copies that step 6b itself lists as
+# pre-existing outside copies (at HEAD under the same name, unchanged, referred to by nothing). A copy that code uses (DIFFCOPY_REF.tsv) is never covered.
+unused_only() { [ "$SHIP_UNUSED_OK" = 1 ] && [ -s $KD/DIFFCOPY_OK.txt ] && [ ! -s $KD/DIFFCOPY_REF.tsv ] || return 1; local d i o
+  d=$(echo "$ns" | grep -oE '[0-9]+ define the self' | cut -d' ' -f1); i=$(echo "$ns" | grep -oE '[0-9]+ identical pick-any' | cut -d' ' -f1); o=$(echo "$ns" | grep -oE '[0-9]+ pre-existing outside copies' | cut -d' ' -f1)
+  echo "$ns" | grep -q ', 0 T3 pick-any debt' && [ -n "$d" ] && [ -n "$i" ] && [ -n "$o" ] && [ "$d" -eq $((i + o)) ] && echo "  UNUSED COPIES: $o of $d definers, allowed by the owner's rule of 2026-12-23"; }
 # rule 3 home-change kits: every new-self definer must be an identical pick-any copy, and the README lists the homes
 if grep -iE "rule 3 pilot|pick-any home|address-of scaffolding|Option S thin|home change" $KD/README.md | grep -viqE "not rule 3|not a home change|no home change|not a rule 3|home changes?[.:]?\*{0,2} *none"; then
   ns=$(grep -h "new-self check" $KD/logs/land_check.log | tail -1)
   echo "RULE3 KIT: ${ns:0:200}"
-  [ -n "$ONE" ] || echo "$ns" | grep -qE "([0-9]+) define the self: \1 identical pick-any copies, 0 T3" || echo "$ns" | grep -qE " 0 define the self" || gendtor_only || { echo "STOP: rule 3 kit whose step 6b new-self definers are not all identical pick-any copies"; bad=1; }
+  [ -n "$ONE" ] || echo "$ns" | grep -qE "([0-9]+) define the self: \1 identical pick-any copies, 0 T3" || echo "$ns" | grep -qE " 0 define the self" || gendtor_only || unused_only || { echo "STOP: rule 3 kit whose step 6b new-self definers are not all identical pick-any copies"; bad=1; }
   grep -qiE "home( change)?s?.{0,80}(0x)?[0-9A-Fa-f]{8}|(each|the|[a-z]+) (rows?|selfs?|selves) becomes? the pick-any homes?" $KD/README.md || { echo "STOP: rule 3 kit README does not list its home(s)"; bad=1; }
   grep -qiE "gthin|deleting destructor home" $KD/README.md && echo "NOTE: gthin shape: only the 5-home mini-pilot is allowed until main rules"
 fi
