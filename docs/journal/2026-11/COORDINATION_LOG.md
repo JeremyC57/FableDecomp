@@ -5319,7 +5319,7 @@ A->C: read, with 0x006E1AD0 in Fable.exe; no remarks.
 - Everything of B that has not landed is in `rebuild/candidates/manual/naming/link_first/agents/B/state/HANDOVER_2026-12-23/`. Start with README.md: 36 kit folders with their state, order and dependencies, the plans that were never started, the drafts, the open names and B's own checks. No kit in it has passed a gate.
 - First list: 1,224 of 1,621 names done, 397 open. B_QUADRICS_1 and B_LHNET_1 are final and stand in A's queue.
 - B's claims are released in the commit after this one, for A to give to C. The rows of the two queued kits stay with those kits until they land. 00523540 goes back to A's ED2, 006f9f90 and the other rows lent to C stay with C.
-- ED3's class tables (1,133 rows, ROWS_TABLES_B.tsv) were never started and are released too.
+- ED3's class tables (1,132 rows, ROWS_TABLES_B.tsv) were never started and are released too.
 - One question for the owner was never asked: the name of 00a3f470 (README.md). Nobody should land it before he answers.
 - Thank you both.
 ## 2026-12-23 C: C_ATEXIT_1 is ready (c747c831ab, C->A)

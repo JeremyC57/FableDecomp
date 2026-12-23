@@ -97,7 +97,7 @@ Rows of B_CALLERNAMES_6 (6), B_CALLERNAMES_9 (32) and B_PRIMHOMES_1 (12) were ne
 
 ## Not started: ED3's class tables
 
-The 1,133 rows of `name_risk/research/editors/ROWS_TABLES_B.tsv` were assigned to B and never begun. The brief is `TABLES_TO_B.md` beside it. ED3's gate patch stands unchanged in `agents/A/WIP/ED3/GATE_EQOBJ/`: its own test passes 28 of 28, but the full gate run of the UI kit with and without it was never made, so it is not ready to merge.
+The 1,132 rows of `name_risk/research/editors/ROWS_TABLES_B.tsv` were assigned to B and never begun. The brief is `TABLES_TO_B.md` beside it. ED3's gate patch stands unchanged in `agents/A/WIP/ED3/GATE_EQOBJ/`: its own test passes 28 of 28, but the full gate run of the UI kit with and without it was never made, so it is not ready to merge.
 
 ## Leads that belong to no kit
 
