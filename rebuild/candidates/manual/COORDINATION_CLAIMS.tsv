@@ -3340,3 +3340,5 @@ date	account	item	kind	status	note
 2026-12-23	A	0x01211F2A	naming	claimed	NE4: PKCTRMorphable::MorphToTree (NE3_CONTAINERS_1)
 2026-12-23	A	0x01211F35	naming	claimed	NE4: PKCTRMorphable::MorphToTree (NE3_CONTAINERS_1)
 2026-12-23	A	0x00C32950	naming	released	its name is right already
+2026-12-23	A	0x00C18A80	naming	claimed	NE4: red-black tree rotations with the two fix-ups (NE3_CONTAINERS_1)
+2026-12-23	A	0x00C18AD0	naming	claimed	NE4: red-black tree rotations with the two fix-ups (NE3_CONTAINERS_1)
