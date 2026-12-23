@@ -3102,3 +3102,5 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CPhysicsMesh.h	naming	claimed	plan K3_1: add-only opt-in
 2026-12-23	B	rebuild/include/engine/CIPhysicsFacesSegmentBase.h	naming	claimed	plan K3_1: add-only opt-in
 2026-12-23	B	rebuild/include/engine/CUserProfileManager.h	naming	claimed	plan K3_1: add-only opt-in
+2026-12-23	A	0x009971E0	naming	claimed	NE4: the stream constructor 0x009944A0 and its stand-in go together in one kit
+2026-12-23	A	0x00993B50	naming	claimed	NE4: the stream constructor 0x009944A0 and its stand-in go together in one kit
