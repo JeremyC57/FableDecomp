@@ -3119,3 +3119,7 @@ date	account	item	kind	status	note
 2026-12-23	B	008d1330,008d1440,008d17b0,008d4a90,008d4b50,008d4c10,008d4e30	naming	claimed	plan O2_5B of the original lists
 2026-12-23	A	0x0055AF30	naming	claimed	NE4: two CClickable functions in the class table of 0x00558540 (NE3_ROW_FAULTS_2)
 2026-12-23	A	0x0055AD30	naming	claimed	NE4: two CClickable functions in the class table of 0x00558540 (NE3_ROW_FAULTS_2)
+2026-12-23	B	rebuild/include/engine/CDefendingCombatantInfo.h	naming	claimed	plan O2_4B: add-only opt-in, declaration only
+2026-12-23	B	rebuild/include/engine/NEntityEvents_CEventHitBy.h	naming	claimed	plan O2_5B: add-only opt-in
+2026-12-23	B	rebuild/include/engine/NEntityEvents_CEventHitThing.h	naming	claimed	plan O2_5B: add-only opt-in
+2026-12-23	B	00cb0ca0	naming	released	to account A: thin row of 0x00CB0F10 in its wrong-binding repair kit
