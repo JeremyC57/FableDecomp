@@ -1,0 +1,9 @@
+??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z
+??1PKRASlaveObject@@UAE@XZ
+??1PKRASlaveObject_Local@@UAE@XZ
+??_GPKRASlaveObject@@UAEPAXI@Z
+??_GPKRASlaveObject_Local@@UAEPAXI@Z
+?GetBuffer@PKRASlaveObject_Local@@QAEPAXXZ
+?OnComplete@PKRASlaveObject_Local@@UAEX_NJ@Z
+?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z
+_$E2

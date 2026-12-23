@@ -1,0 +1,5 @@
+# leaf _$E2  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	81	-	n	n	??0COpinionReactionBehaviour@@QAE@P8CAIStateGroup_OpinionReactionRoot@@AE_NXZABVCCharString@@0@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1COpinionReactionBehaviour@@QAE@XZ
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	static	7990	-	n	n	_$E1

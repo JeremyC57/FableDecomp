@@ -1,0 +1,2 @@
+  STOP NEW_WRONG ??_7PKRASlaveCallback@@6B@: ??_7PKRASlaveCallback@@6B@ retail 012b93dc slots 1 BAD notes 0 | BINDING_BY_KIT 012b93dc: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b93dc from the landed bindings; stored by the instruction at 00c62f52 | BAD the address 012b93dc is no landed class table: only the kit bin
+VTBETTER 00c62e60 tables compared: HEAD 0 of 0, now 1 of 1; cured or new 0, gone 0, stopping 1

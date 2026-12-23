@@ -1,0 +1,14 @@
+??0CSBAgents_00c4c8b0@@QAE@PAUCMasterObject_00c4c8b0@@KPAX11@Z	00c62c70
+??0CSBAgents_00c62c70@@QAE@PAXK000@Z	00c62c70,01216492,0121649a,012164a2
+??1CInventoryItemBase_00c62bb0@@QAE@XZ	00c62e10
+??1CTCInventoryItem_00c62bb0@@QAE@XZ	00c62bb0,01216480
+??_7CSBAgents_00c62c70@@6B@	012b938c
+??_7CTCInventoryItem_00c62bb0@@6B@	012b938c
+?CLandscapeBackgroundPatch_dtor_00c62bb0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c62bb0
+?Dtor_00c62e10@T@@QAEXXZ	00c62e10
+?GetBuffer@CSBAgents_00c4c8b0@@QAEPAXXZ	00c62c20
+?Invoke@AutoTinyReverseLoopTarget@@QAEXXZ	0099eae0
+?PassToSlave@PKRASlaveObject@@UAEXPAXPAV1@@Z	00c62e60,012164c0
+?g_AutoTinyReverseLoopObjects_013bab40@@3PAUAutoTinyReverseLoopTarget@@A	013bab40
+?g_AutoTinyReverseLoopObjects_013baeb0@@3PAUAutoTinyReverseLoopTarget@@A	013baeb0
+?g_slaveClass_0139ca38@@3UCSlaveClass_00c4c8b0@@A	0139ca38

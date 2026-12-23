@@ -1,0 +1,5 @@
+00c62e60.obj ??_7PKRASlaveCallback@@6B@ retail 012b93dc slots 1 BAD notes 0
+  BINDING_BY_KIT 012b93dc: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b93dc from the landed bindings; stored by the instruction at 00c62f52
+  BAD the address 012b93dc is no landed class table: only the kit binds it
+GATE2 BAD

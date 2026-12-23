@@ -4580,8 +4580,6 @@ __imp__DeviceIoControl@32	0143fec0	00c5e050
 ??_7CActionParamCountedPointer_00c5eef0@@6B@	012b9174	00c5eef0
 ?GetHandleTable_00c62150@@YGPAUCHandleTable_00c62180@@J@Z	00c62150	00c62180
 ?GetHandleTable@CHandleOwner_00c62500@@QAEPAUCHandleTable_00c62500@@PAUSContext_00c62500@@@Z	00c62440	00c62500
-??1CInventoryItemBase_00c62bb0@@QAE@XZ	00c62e10	00c62bb0
-??_7CTCInventoryItem_00c62bb0@@6B@	012b938c	00c62bb0
 ?CSimpleMemoryPool_vtbl@@3QAXA	012b95c4	00c6ad70
 ??1CTimerList_00c6ae90@@QAE@XZ	00c6a780	00c6ae90
 ??_7CTimerSlot_00c6ae90@@6B@	012b89c4	00c6ae90
@@ -4779,8 +4777,6 @@ _rand	00bfeb16	00d2c530
 ?Erase_005e1f30@CRetailTree@@QAEXPAUSNode@@@Z	005e1f30	012290c0
 _g_BinaryTree_RefcountedNode_Deleter_012290c0	013b8c1c	012290c0
 _g_CSoundPair_Tree_Deleter_012292e0	013ba8c8	012292e0
-?Invoke@AutoTinyReverseLoopTarget@@QAEXXZ	0099eae0	01229480
-?g_AutoTinyReverseLoopObjects_013bab40@@3PAUAutoTinyReverseLoopTarget@@A	013bab40	01229480
 _g_List_RecursiveDestroy_Deleter2_01229d00	013bae50	01229d00
 _g_List_RecursiveDestroy_Deleter3_01229d60	013bae5c	01229d60
 _g_Cleanup_LTextTreeWalker_0_01229e80	013baf00	01229e80
@@ -26627,16 +26623,12 @@ _AudioObject_Play@16	00c359e0	00c49820
 ??_7PKCBufferedReader@@6B@	012b8458	00c4b300
 ?CopyOutOfBuffers@PKCBufferedReader@@QAEKPAXK@Z	00c4b640	00c4b890
 ?Complete@CMasterObject_00c4c7a0@@QAEXXZ	00c4c440	00c4c7a0
-??0CSBAgents_00c4c8b0@@QAE@PAUCMasterObject_00c4c8b0@@KPAX11@Z	00c62c70	00c4c8b0
 ?Commit@CMasterObject_00c4c8b0@@QAEXXZ	00c4c6c0	00c4c8b0
-?GetBuffer@CSBAgents_00c4c8b0@@QAEPAXXZ	00c62c20	00c4c8b0
 ?Reset@CMasterObject_00c4c8b0@@QAEXXZ	00c4c330	00c4c8b0
-?g_slaveClass_0139ca38@@3UCSlaveClass_00c4c8b0@@A	0139ca38	00c4c8b0
 ??0PKRASlaveObject@@QAE@PAX@Z	00c62e20	00c4cab0
 ??0CConsoleVariable_00c4cc90@@QAE@PAX0@Z	00c4c2f0	00c4cc90
 ??1CMasterObject_00c4cd80@@QAE@XZ	00c4c370	00c4cd80
 ?Complete@CMasterObject_00c4cd80@@QAEXXZ	00c4c440	00c4cd80
-??_7CSBAgents_00c62c70@@6B@	012b938c	00c62c70
 ?g_ForceTestTone@@3_NA	0143ccd8	00c73a00
 ??_7?$CSpawnedFunc1@VCQ_MinionCampScript@NScript@@VCScriptThing@@@@6B@	012d7064	00da0ef0
 ?CheckBriarHit@CQ_MinionCampScript@NScript@@QAEXVCScriptThing@@@Z	00da2860	00da0ef0
@@ -33705,7 +33697,6 @@ _UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION	013b8be4	0121acd0
 ?Dtor_00c2b940@T@@QAEXXZ	00c2b940	00c2ba80
 ?Dtor_00c3f030@T@@QAEXXZ	00c3f030	00c3f090
 ?GetPItem_00c42ac0@CBaseIntelligentPointer@@QAEPAXXZ	00c42ac0	00c34a40
-?Dtor_00c62e10@T@@QAEXXZ	00c62e10	00c62f30
 ?CLandscapeBackgroundPatch_dtor_00c6ac20@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c6ac20	00c6ac30
 ??$swap@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXAAU?$pair@VCCharString@@VCScriptInfo@@@0@0@Z	00cb6230	00cb67b0
 ?ArenaIntroduction@CQ_CinemaTestScript@NScript@@QAEXXZ	00f02210	00f02170
@@ -40405,7 +40396,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CLandscapeBackgroundPatch_dtor_00c555a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c555a0	00c55580
 ?CLandscapeBackgroundPatch_dtor_00c555d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c555d0	00c555b0
 ?CLandscapeBackgroundPatch_dtor_00c62340@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c62340	00c474b0
-?CLandscapeBackgroundPatch_dtor_00c62bb0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c62bb0	00c62df0
 ?CLandscapeBackgroundPatch_dtor_00c6ac50@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c6ac50	00c6ad90
 ?CLandscapeBackgroundPatch_dtor_00c6da30@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c6da30	00c6e1d0
 ?CLandscapeBackgroundPatch_dtor_00c6e780@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c6e780	00c6ecb0
@@ -41415,7 +41405,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyOptionalObject_013d2828@@3PAXA	013d2828	0122aa80
 ?g_AutoTinyOptionalObject_013d2d1c@@3PAXA	013d2d1c	0122aab0
 ?g_AutoTinyOptionalObject_013d2d48@@3PAXA	013d2d48	0122aaf0
-?g_AutoTinyReverseLoopObjects_013baeb0@@3PAUAutoTinyReverseLoopTarget@@A	013baeb0	01229e20
 ?g_AutoTinyReverseLoopObjects_013bb768@@3PAUAutoTinyReverseLoopTarget@@A	013bb768	0122a460
 ?g_AutoTinyThunkObject_013b875c@@3UAutoTinyThunkTarget@@A	013b875c	01228ae7
 ?g_AutoTinyThunkObject_013b8a54@@3UAutoTinyThunkTarget@@A	013b8a54	01228dd0
@@ -41658,7 +41647,6 @@ _sub	004292c0	005925ca
 ??_7T@@6B@	012b50c4	00c366d0
 ??_7T@@6B@	012b527c	00c37ec0
 ??_7T@@6B@	012b5868	00c6ac20
-??_7T@@6B@	012b93d4	00c62e10
 ??_7T@@6B@	012beffc	00c73ea0
 ??_7T@@6B@	01301cd4	00f36c90
 ?GetTargetingRangeForTargetType@?A0x58ed6966@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z	008028d0	00802b60
@@ -47494,3 +47482,14 @@ _CODA_2DSourceCreate@4	00c35ec0	00c35ec0
 ??$fill@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@U12@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0ABU10@@Z	00758220	00758220
 ??$__copy_backward_ptrs@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@PAU12@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PAU10@00ABU__false_type@0@@Z	007587a0	00759290
 ??$uninitialized_fill_n@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@IU12@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PAU10@IABU10@@Z	007587e0	00759290
+?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z	00c62e60	00c62e60
+?g_RASlaveCallback@@3VPKRASlaveCallback@@A	0139ca38	00c4cab0
+??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	00c62c70	00c4c8b0
+?GetBuffer@PKRASlaveObject_Local@@QAEPAXXZ	00c62c20	00c4c8b0
+??1PKRASlaveObject@@UAE@XZ	00c62e10	00c62e10
+??_GPKRASlaveObject@@UAEPAXI@Z	00c62f30	00c62f30
+?OnComplete@PKRASlaveObject_Local@@UAEX_NJ@Z	00c62c30	00c62c30
+??1PKRASlaveObject_Local@@UAE@XZ	00c62bb0	00c62bb0
+??_7PKRASlaveObject_Local@@6B@	012b938c	00c62bb0
+??_GPKRASlaveObject_Local@@UAEPAXI@Z	00c62df0	00c62df0
+??_7PKRASlaveCallback@@6B@	012b93dc	00c62e60

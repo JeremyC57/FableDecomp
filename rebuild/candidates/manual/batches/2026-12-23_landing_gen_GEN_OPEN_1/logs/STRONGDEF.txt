@@ -1,0 +1,9 @@
+SAME	0x00C62F30 new self (pickany) v 0x00C62E10 (pickany): ??_GPKRASlaveObject@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C62DF0 new self (pickany) v 0x00C62BB0 (pickany): ??_GPKRASlaveObject_Local@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C62DF0 new self (pickany) v 0x01216480 (pickany): ??_GPKRASlaveObject_Local@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+NOCOPY	0x01229480: the home object defines no copy of its new self
+NOCOPY	0x01229E20: the home object defines no copy of its new self
+NOCOPY	0x0122A460: the home object defines no copy of its new self
+HEAD	009d9c80 (pickany) v 0x009D8AD0 (strong): ??0CScopedShadersEnable@@QAE@_N0@Z
+HEAD	009d9c80 (pickany) v 0x009D8B40 (strong): ??1CScopedShadersEnable@@QAE@XZ
+HEAD	009d9c80 (pickany) v 0x009DE6F0 (strong): ??4CQuickDrawTriInfo@@QAEAAV0@ABV0@@Z

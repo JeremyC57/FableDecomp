@@ -1,0 +1,13 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1PKRASlaveObject@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1PKRASlaveObject_Local@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GPKRASlaveObject@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GPKRASlaveObject_Local@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBuffer@PKRASlaveObject_Local@@QAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnComplete@PKRASlaveObject_Local@@UAEX_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  _$E2: 0 landed objects define or reference it, 0 not cleared

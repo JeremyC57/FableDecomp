@@ -1,0 +1,7 @@
+stand-in 009d9c80 -> 0098b230 ?RegisterVertexShaderConstantLayout@CShaderRenderManager@@QAEXJPBVCVer | home self ?RegisterVertexShaderConstantLayout@CShaderRenderManagerRegisterLayout
+stand-in 009d9c80 -> 00989bf0 ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ | home self ?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsVi
+stand-in 00c4c8b0 -> 00c4c6c0 ?Commit@CMasterObject_00c4c8b0@@QAEXXZ | home self ?OnFinalized@CDependency_00c4c6c0@@QAEXXZ
+stand-in 00c4cab0 -> 00c4c6c0 ?Commit@CMasterObject_00c4c8b0@@QAEXXZ | home self ?OnFinalized@CDependency_00c4c6c0@@QAEXXZ
+stand-in 00c62c30 -> 00c4c7a0 ?ReceiveObject@PKRACMasterObject@@QAEX_N@Z | home self ?ReceiveObject@CMasterObject_00c4c7a0@@QAEX_N@Z
+stand-in 00c62e40 -> 00c4c7a0 ?ReceiveObject@PKRACMasterObject@@QAEX_N@Z | home self ?ReceiveObject@CMasterObject_00c4c7a0@@QAEX_N@Z
+CALLTARGETS GEN_OPEN_1: 247 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 8 funclet rows left out

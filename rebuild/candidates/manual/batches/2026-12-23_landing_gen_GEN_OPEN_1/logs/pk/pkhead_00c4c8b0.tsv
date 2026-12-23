@@ -1,0 +1,7 @@
+# leaf ?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXKPAD1K@Z  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L452
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L453
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L454
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L455
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?LoadScriptInfo@CMasterObject_00c4c8b0@@QAEXPAUIScriptReader_00c4c8b0@@PAXKPAD1K@Z

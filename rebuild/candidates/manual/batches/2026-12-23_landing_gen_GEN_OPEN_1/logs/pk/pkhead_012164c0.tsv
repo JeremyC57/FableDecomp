@@ -1,0 +1,4 @@
+# leaf ?PassToSlave@PKRASlaveObject@@UAEXPAXPAV1@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CString@@QAE@PAD@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L353
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PassToSlave@PKRASlaveObject@@UAEXPAXPAV1@@Z

@@ -23761,9 +23761,9 @@ address	symbol	status	leaf_given
 00c628d0	?ForwardToMemberVirtualIfSet_00c628d0@CAIBrain@@QAEHXZ	MATCH	?ForwardToMemberVirtualIfSet_00c628d0@CAIBrain@@QAEHXZ
 00c628f0	?GetIndex@CHandleOwner_00c628f0@@QAEJXZ	MATCH	GetIndex
 00c62a30	?StreamBuffer_AdvancePosition@StreamBuffer@@QAEXJ@Z	MATCH	StreamBuffer_AdvancePosition
-00c62bb0	??1CTCInventoryItem_00c62bb0@@QAE@XZ	RELOCATION_MATCH	??1CTCInventoryItem_00c62bb0@
-00c62c70	??0CSBAgents_00c62c70@@QAE@PAXK000@Z	RELOCATION_MATCH	??0CSBAgents@
-00c62e60	?PassToSlave@PKRASlaveObject@@UAEXPAXPAV1@@Z	RELOCATION_MATCH	?PassToSlave@PKRASlaveObject@@
+00c62bb0	??1PKRASlaveObject_Local@@UAE@XZ	RELOCATION_MATCH	??1PKRASlaveObject_Local@@UAE@XZ
+00c62c70	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	RELOCATION_MATCH	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z
+00c62e60	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z	RELOCATION_MATCH	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z
 00c62fb0	?GainToMillibels@@YAMM@Z	RELOCATION_MATCH	?GainToMillibels@@
 00c6a8b0	?Create@CFloatReverbDspEngine@@QAE_NPAVCFloatReverbConstants@@@Z	RELOCATION_MATCH	?Create@CFloatReverbDspEngine@@QAE_NPAVCFloatReverbConstants@@@Z
 00c6aae0	?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z	RELOCATION_MATCH	?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z
@@ -26749,11 +26749,11 @@ address	symbol	status	leaf_given
 01216442	??0CPKDecompressedStream@@QAE@PAVPKCFileManager@@PBGABUPKCBufferedReaderParams@@@Z	RELOCATION_MATCH	Unwind@01216442
 01216460	??0C16BitSamplePtr@@QAE@PAFJ@Z	RELOCATION_MATCH	Unwind@01216460
 01216468	??0C16BitSamplePtr@@QAE@PAFJ@Z	RELOCATION_MATCH	Unwind@01216468
-01216480	??1CTCInventoryItem_00c62bb0@@QAE@XZ	RELOCATION_MATCH	Unwind@01216480
-01216492	??0CSBAgents_00c62c70@@QAE@PAXK000@Z	RELOCATION_MATCH	Unwind@01216492
-0121649a	??0CSBAgents_00c62c70@@QAE@PAXK000@Z	RELOCATION_MATCH	Unwind@0121649a
-012164a2	??0CSBAgents_00c62c70@@QAE@PAXK000@Z	RELOCATION_MATCH	Unwind@012164a2
-012164c0	?PassToSlave@PKRASlaveObject@@UAEXPAXPAV1@@Z	RELOCATION_MATCH	Unwind@012164c0
+01216480	??1PKRASlaveObject_Local@@UAE@XZ	RELOCATION_MATCH	Unwind@01216480
+01216492	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	RELOCATION_MATCH	Unwind@01216492
+0121649a	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	RELOCATION_MATCH	Unwind@0121649a
+012164a2	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z	RELOCATION_MATCH	Unwind@012164a2
+012164c0	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z	RELOCATION_MATCH	Unwind@012164c0
 012164e0	??0CFloatShortReverbModule@@QAE@XZ	RELOCATION_MATCH	Unwind@012164e0
 01216500	??1CFloatShortReverbModule@@UAE@XZ	RELOCATION_MATCH	Unwind@01216500
 01216520	??1CFloatLongReverbModule@@UAE@XZ	RELOCATION_MATCH	Unwind@01216520
@@ -27004,7 +27004,7 @@ address	symbol	status	leaf_given
 012290c0	_$E2	RELOCATION_MATCH	BinaryTree_RefcountedNode_Deleter_012290c0
 01229190	?Release_013ba854@@YAXXZ	RELOCATION_MATCH	Release_013ba854
 012292e0	_$E2	RELOCATION_MATCH	CSoundPair_Tree_Deleter_012292e0
-01229480	?CreateCRC@@YIXXZ	RELOCATION_MATCH	CreateCRC
+01229480	_$E2	RELOCATION_MATCH	_$E2
 012294a0	?CreateCRC@@YIXXZ	RELOCATION_MATCH	CreateCRC
 012294d0	?CreateCRC@@YIXXZ	RELOCATION_MATCH	InstructionsText'` (the TU-local _$E2 of row 0x0121E3A0's TU; never bind _$E names)
 012294f0	?DisplayProgress@@YIXXZ	RELOCATION_MATCH	DisplayProgress
@@ -27019,12 +27019,12 @@ address	symbol	status	leaf_given
 01229d00	_$E2	RELOCATION_MATCH	List_RecursiveDestroy_Deleter2_01229d00
 01229d60	_$E2	RELOCATION_MATCH	List_RecursiveDestroy_Deleter3_01229d60
 01229df0	?CreateCRC@@YIXXZ	RELOCATION_MATCH	CreateCRC
-01229e20	?CreateCRC@@YIXXZ	RELOCATION_MATCH	CreateCRC
+01229e20	_$E2	RELOCATION_MATCH	_$E2
 01229e40	?ClearGlobalList_01229e40@@YIXXZ	RELOCATION_MATCH	?ClearGlobalList_01229e40@@YIXXZ
 01229e60	?ClearGlobalList_01229e60@@YIXXZ	RELOCATION_MATCH	?ClearGlobalList_01229e60@@YIXXZ
 01229e80	_$E2	RELOCATION_MATCH	Cleanup_LTextTreeWalker_0_01229e80
 01229ef0	?ClearGlobalList_01229ef0@@YIXXZ	RELOCATION_MATCH	?ClearGlobalList_01229ef0@@YIXXZ
-0122a460	?CreateCRC@@YIXXZ	RELOCATION_MATCH	CreateCRC
+0122a460	_$E2	RELOCATION_MATCH	_$E2
 0122a4f0	_$E2	RELOCATION_MATCH	Cleanup_LTextTreeWalker_5_0122a4f0
 0122a660	?DisplayProgress@@YIXXZ	RELOCATION_MATCH	DisplayProgress
 0122a700	?Release_013ca7f8@@YAXXZ	RELOCATION_MATCH	Release_013ca7f8
@@ -33406,3 +33406,8 @@ address	symbol	status	leaf_given
 008f6bb0	?_M_insert_overflow@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@IAEXPAVCHeightMapCell@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@IAEXPAVCHeightMapCell@@ABV3@ABU__false_type@2@I_N@Z
 0098d240	?_M_insert_overflow@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@IAEXPAVC4DVector@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@IAEXPAVC4DVector@@ABV3@ABU__false_type@2@I_N@Z
 00ae5a30	??$_M_allocate_and_copy@PBVC3DVertexBlend2@@@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@IAEPAVC3DVertexBlend2@@IPBV2@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@PBVC3DVertexBlend2@@@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@IAEPAVC3DVertexBlend2@@IPBV2@0@Z
+00c62e10	??1PKRASlaveObject@@UAE@XZ	RELOCATION_MATCH	??1PKRASlaveObject@@UAE@XZ
+00c62f30	??_GPKRASlaveObject@@UAEPAXI@Z	RELOCATION_MATCH	??_GPKRASlaveObject@@UAEPAXI@Z
+00c62c20	?GetBuffer@PKRASlaveObject_Local@@QAEPAXXZ	RELOCATION_MATCH	?GetBuffer@PKRASlaveObject_Local@@QAEPAXXZ
+00c62c30	?OnComplete@PKRASlaveObject_Local@@UAEX_NJ@Z	RELOCATION_MATCH	?OnComplete@PKRASlaveObject_Local@@UAEX_NJ@Z
+00c62df0	??_GPKRASlaveObject_Local@@UAEPAXI@Z	RELOCATION_MATCH	??_GPKRASlaveObject_Local@@UAEPAXI@Z

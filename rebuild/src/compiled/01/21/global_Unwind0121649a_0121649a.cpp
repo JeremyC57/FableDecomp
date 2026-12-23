@@ -1,4 +1,4 @@
-// EH unwind funclet @ 0x0121649A of CSBAgents::CSBAgents_CSBAgents00c62c70ctor_00c62c70 (parent @ 0x00C62C70): VC7.1 emits the
+// EH unwind funclet @ 0x0121649A of PKRASlaveObject_Local::PKRASlaveObject_Local (parent @ 0x00C62C70): VC7.1 emits the
 // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
 // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
 // block and is produced by the parent's translation unit, included below (no code of its own).

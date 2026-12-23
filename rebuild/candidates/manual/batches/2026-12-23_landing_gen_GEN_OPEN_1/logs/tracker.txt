@@ -1,0 +1,24 @@
+moves 21 expected 21
+
+MOVE	00c62bb0	split_unknown	->	agree_descriptive	1	??1PKRASlaveObject_Local@@UAE@XZ
+MOVE	00c62c20	split_unknown	->	agree_descriptive	1	?GetBuffer@PKRASlaveObject_Local@@QAEPAXXZ
+MOVE	00c62c30	standin	->	agree_descriptive	1	?OnComplete@PKRASlaveObject_Local@@UAEX_NJ@Z
+MOVE	00c62c70	split_unknown	->	agree_descriptive	1	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z
+MOVE	00c62df0	standin	->	agree_descriptive	1	??_GPKRASlaveObject_Local@@UAEPAXI@Z
+MOVE	00c62e10	split_unknown	->	agree_descriptive	1	??1PKRASlaveObject@@UAE@XZ
+MOVE	00c62e60	agree_unverified	->	agree_descriptive	1	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z
+MOVE	00c62f30	standin	->	agree_descriptive	1	??_GPKRASlaveObject@@UAEPAXI@Z
+MOVE	01216480	standin	->	agree_std	1	??1PKRASlaveObject_Local@@UAE@XZ
+MOVE	01216492	standin	->	agree_std	1	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z
+MOVE	0121649a	standin	->	agree_std	1	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z
+MOVE	012164a2	standin	->	agree_std	1	??0PKRASlaveObject_Local@@QAE@PAXKKK0@Z
+MOVE	012164c0	agree_unverified	->	agree_std	1	?ReplyToUser@PKRASlaveCallback@@UAEX_NPAX@Z
+MOVE	01229480	split_unknown	->	standin	1	_$E2
+MOVE	01229e20	split_unknown	->	standin	1	_$E2
+MOVE	0122a460	split_unknown	->	standin	1	_$E2
+MOVE	012b938c	split_unknown	->	agree_descriptive	1	
+MOVE	012b93d4	split_unknown	->	agree_descriptive	1	
+MOVE	012b93dc	-	->	agree_descriptive	1	
+MOVE	0139ca38	standin	->	agree_descriptive	1	
+MOVE	013baeb0	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

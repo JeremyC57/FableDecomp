@@ -1,0 +1,1 @@
+leaf equality 0122a460: LEAFEQ_DATA_ADDEND +0x3 ?g_AutoTinyReverseLoopObjects_013bb768@@3PAUAutoTinyReverseLoopTarget@@A 0x013BB768+3160 == ?Behaviours@CAIStateGroup_OpinionReactionRoot@@0QBVCOpinionReactionBehaviour@@B 0x013BB748+3192 = 0x013BC3C0 ; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R-B2-1)

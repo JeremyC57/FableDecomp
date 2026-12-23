@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/01/22/global_CreateCRC_01229480_test.cpp: new local class CExitCheck (no shared header)
+NOTE	rebuild/tests/01/22/global_CreateCRC_01229e20_test.cpp: new local class CExitCheck (no shared header)
+NOTE	rebuild/tests/00/c6/PKRASlaveObject_PassToSlave_00c62e60_test.cpp: new local class CSlave (no shared header)
+NOTE	rebuild/tests/00/c6/PKRASlaveObject_PassToSlave_00c62e60_test.cpp: new local class NullSlave (no shared header)
+NOTE	rebuild/tests/01/22/global_CreateCRC_0122a460_test.cpp: new local class CExitCheck (no shared header)
