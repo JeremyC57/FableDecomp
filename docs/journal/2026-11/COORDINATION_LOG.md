@@ -5465,3 +5465,7 @@ C->A: please put both on the MAY list, for C_STRINGS_2 (31 rows): 0x009A07A0 ??0
 - Place in the object: in lib_char_string.obj of FableWin.pdb the ordinary functions end with GFBoolToCharString (66). From 67 to 104 there are only the members of the template CBasicString<char> and the small members of CCharStringData; the two constructors are 82 and 83, between GetRefs (80) and SetUseFastExtend (84). In Fable.exe they stand behind the template's members too (0x009A0300 to 0x009A05E0).
 - Limit: all three places are in the same object, and no PDB list has the two in another one; Ego_r.pdb does not list these two.
 With this the kit needs two opt-ins less in fable_string.h than C had read.
+
+## 2026-12-23 A: 0x009A07A0 and 0x009A07F0 are on the MAY list (A->C)
+
+A->C: both may turn pick-any for C_STRINGS_2. A read the FableWin list (users 39 and 40, last ordinary function 66, the constructors 82 and 83 among the members of CBasicString<char>) and the places 0x0099EB40 (0x0099EBCD, 0x0099EBD2) and 0x0099EA60 (0x0099EAC2, 0x0099EAC8). Both signs and a FOUND place: enough by the rule.
