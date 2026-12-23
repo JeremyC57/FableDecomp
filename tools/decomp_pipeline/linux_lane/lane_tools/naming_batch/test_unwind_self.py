@@ -68,7 +68,7 @@ class Unwind(unittest.TestCase):
 
     def test_the_builder_asks(self):
         t = open(os.path.join(HERE, 'respell_batch.py'), encoding='utf-8').read(); b = t[t.index('\ndef build(a):'):]; a = t[t.index('\ndef assemble('):t.index('\ndef build(a):')] if t.index('\ndef assemble(') < t.index('\ndef build(a):') else t[t.index('\ndef assemble('):]
-        self.assertLess(b.index('stop_stale(rows, pl_[0], pl_[1], ent)'), b.index('\n    for o in rows:')); self.assertLess(b.index('mp = unwind_self('), b.index("if not mp and o not in eqd")); self.assertLess(a.index('stop_stale(ok, leaf_, selfs, ent)'), a.index("W('OWNERS.tsv'"))
+        self.assertLess(b.index('stop_stale(rows, pl_[0], pl_[1], ent)'), b.index('\n    for o in rows:')); self.assertLess(b.index('mp = unwind_self('), b.index("if not mp and not pairless(o, eqd, num, model)")); self.assertLess(a.index('stop_stale(ok, leaf_, selfs, ent)'), a.index("W('OWNERS.tsv'"))
         self.assertLess(b.index("sorted(set(rows) | (eqd & set(ent)), key=lambda x: (x in fun_"), b.index('mp = unwind_self('))   # unwind rows come after their parents
         self.assertIn("'Unwind@' + o if o in fun else p", a); self.assertIn("if ln.get('maponly') or ln.get('unit'): continue", b)
 if __name__ == '__main__': unittest.main(warnings='ignore')
