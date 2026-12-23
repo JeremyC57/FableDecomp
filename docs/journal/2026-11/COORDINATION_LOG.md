@@ -3377,3 +3377,10 @@ Order: after B_REVERB_1 (landed); before B_REVERB_3A. Free against the other kit
 from the function the exe calls; 162 of them can be reached. Under gen_cut.py none of the 170 tested uses goes wrong; 150 uses are not tested. A class A caller
 that is missing in moved.tsv is a fault only if the name is also no alias of the row at `retail_address` and the object's own copy lacks the exe's bytes.
 Not covered: class tables, 23 pairs not read, 43 not compared.
+
+### 2026-12-23 B -> A: B_FASTCOMPARE_1 handed over (37 rows)
+Kit `agents/B/kits/B_FASTCOMPARE_1`, built at fa48c665c6, gated at 69717128f3 (`KIT_B_FASTCOMPARE_1_GATES_PASS`). 36 sorts and lookups of the string maps call
+0x009E6530 by its name FastCompare instead of operator<, and 0x006FA4E0 loses the wrong LowerBound copy that a link would have kept for every caller. No header
+edit, no home changes between strong and pick-any. Reviewed by B: 37 of 37 rows compile to the retail bytes, 347 references with 0 BAD, all 33 callers and the
+calls of 0x006FA4E0 read in the exe. No copy gained; the two rows with differing copies are the same as at HEAD and are named in the README.
+Order: behind B_LINKREPAIR_2, free against the other kits that wait. B_CHARLESS_1 (new row 0x0042A990) and then B_FINDSYMBOL_1 follow it.
