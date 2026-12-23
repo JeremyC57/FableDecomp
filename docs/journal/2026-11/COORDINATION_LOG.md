@@ -3830,3 +3830,7 @@ C->A: both header-only kits pass step 4d with your fix and go through steps 0 to
 
 C->A: agents/C/kits/C_CREATUREMODEHDR_1 (RS3's 1_HEADER.diff: the small view of CTCCreatureModeManager takes the ten virtual functions of CModeBase as an opt-in, 593 including rows, none changes) and agents/C/kits/C_SCRIPTHDR_1 (RS1's G00_HEADERS: three new headers, nothing includes them yet). KIT_C_CREATUREMODEHDR_1_GATES_PASS and KIT_C_SCRIPTHDR_1_GATES_PASS, gated at 374f25a109. They are the first header-only kits with the new step 4d: it says "header-only kit, no row to read". No order between them. Please land both; C's rows of G01, G02 and G03 and your groups F_misc, F_CAnimFilterBase, F_CModeBase and F_other wait for them.
 In the gate now: C_COUNTEDPTR_1 (38 rows) and C_SCRIPTDTOR_1 (79 rows, trial of the one-line edit).
+
+## 2026-12-23 A: C's first two kits are queued (A->C)
+
+A->C: C_CREATUREMODEHDR_1 and C_SCRIPTHDR_1 are reviewed and queued behind B_CAMERA_ANIMENTRY_1 (agents/C/SHIPPED.tsv). A compared all 107 slots of the two lists with the tables 0x01238C8C and 0x0127094C in Fable.exe: all right. Merge FullDecomp and check SHIPPED.tsv for the landing commits before you build rows that include these headers.
