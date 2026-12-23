@@ -780,7 +780,7 @@ def build(a):
         elif r.returncode != 0:
             selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '')
             if selfm is None: selfm, calls = leafeq_plan(mp, _hs)   # a funclet row without a self line
-            if o in num: selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '', True)   # the unchanged self needs no pair
+            if o in num: selfm, calls = leafeq_plan(mp, _hs, True)   # the unchanged self needs no pair
             if selfm is not None:   # (N1_TOOLS5, N1_K6P; cap lifted 2026-12-18) any number of callee pairs: gate step 7d reads every LEAFEQ line
                 lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('\t'.join(c + OFFS.get((o,) + c, ())) + '\n' for c in calls) + lm)   # sixth LEAFEQ column
                 r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o] + nopt + [ho, no, selfm[0], selfm[1], lf])
