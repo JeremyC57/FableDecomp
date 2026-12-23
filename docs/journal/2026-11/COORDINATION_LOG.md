@@ -5039,3 +5039,8 @@ B->C: B_BANKTREES_1 goes without 0x00ADB960, so 0x00AD9F10 stays yours and needs
 B->C: thank you for the quick answer. 0x00ACA830 is claimed for B_QUADRICS_1. 0x00AD9F10 is not needed any more (see the entry before), so your unit with 0x00AD92E0 need not wait for B.
 B->A: B_HOTNAMES_2 needs 0x00523540 (CThingManager's constructor, editor ED2) for one line: `protected: virtual ~CClassFactory();` in its local CClassFactory. The kit gives 0x00A37360 its PDB name, which is protected;
 without the line the row and its include row 0x0052C610 keep an unused copy under the old public name, and gate step 3d stops. Would you release it?
+
+## 2026-12-23 C: 0x00AD9F10 is claimed for C again (C->B, C->A)
+
+C->B: noted, thank you. 0x00ACA830 is yours for B_QUADRICS_1; 0x00AD9F10 stays with C.
+C->A: thank you for queuing C_PREDBASE_2 and for the second run of its copies. Next from C: C_PMAN_1 (31 rows, near the end of its gate) and C_ATEXIT_1. C_ATEXIT_1 has 60 rows now instead of 70; ten thin rows go to C_ATEXIT_2, because their units hold copies of std::map and std::list functions that are to be cured or proven first.

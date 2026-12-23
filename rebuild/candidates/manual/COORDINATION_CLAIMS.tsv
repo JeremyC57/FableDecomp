@@ -4277,3 +4277,4 @@ date	account	item	kind	status	note
 2026-12-23	B	0083ff80,008410d0	naming	claimed	B_LHNET_1: 0083ff80 joins the one file of LHHttp.obj; 008410d0 takes a nested opt-in of LHHttp2.h
 2026-12-23	B	00aca830,0052c610	naming	claimed	00aca830: B_QUADRICS_1, released by C in the log; 0052c610: B_HOTNAMES_2, include row of 00523540
 2026-12-23	B	00523540	naming	claimed	released by A (editor ED2, no edit begun): B_HOTNAMES_2; back to A (ED2) when it has landed
+2026-12-23	C	00ad9f10	naming	claimed	back to C: B_BANKTREES_1 does without it (InsertBlock unit with 0x00AD92E0)
