@@ -1,0 +1,2 @@
+symbol	reason
+?AddObserver@CObservable@@QAEXPAX@Z	respell_batch: the text census greps `CObservable::AddObserver`, which also matches 7 other landed rows and 21 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C25E20
