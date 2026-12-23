@@ -1,0 +1,3 @@
+symbol	target	landed rows (row:use:verdict)
+?IsComboSuccess@CAttackHistoryCombo@@QBE_NABUCRetailList@@@Z	006d7080	006d6870:defines:ORPHAN
+?SetPositionAssumeWithinSourceChunk@CMemoryDataInputStream@@QAEXK@Z	00993c10	00995b10:defines:ORPHAN

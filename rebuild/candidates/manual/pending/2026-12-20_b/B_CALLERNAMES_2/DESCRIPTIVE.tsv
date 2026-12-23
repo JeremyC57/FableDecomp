@@ -1,0 +1,4 @@
+action	address	symbol	basis	note
+delete	006efdb0	??$__uninitialized_copy@VC3DVector@@@std@@YIPAVC3DVector@@PBV1@0PAV1@ABU__false_type@0@@Z	retired	was:??$__uninitialized_copy@VC3DVector@@@std@@YIPAVC3DVector@@PBV1@0PAV1@ABU__false_type@0@@Z
+add	00c32160	?FindValueIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z	style:libpk-PKCTRArray.cpp-__FILE__-string	binary search by value through the comparator slots of the typed list; callers 00c322e0 00c32470 00c32cd0 assert with .\PKCTRArray.cpp; libpk is in none of the three PDB name sets
+add	00c32220	?FindKeyIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z	style:libpk-PKCTRArray.cpp-__FILE__-string	binary search by key through comparator slots 2 and 3 of the typed list; caller 00c324b0 asserts with .\PKCTRArray.cpp; libpk is in none of the three PDB name sets
