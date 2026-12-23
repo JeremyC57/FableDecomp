@@ -3438,3 +3438,16 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CTCInventoryTrade_ComponentMapFinds.h	naming	claimed	plan K1_16: new header, ten rows share two map find bodies
 2026-12-23	B	00722f30,0076b320,0084f740,007b4f70,007b5270,007b4980,005fa10a,005f9f5a,005f83d7,005bbb7d,005bacec,005f915d,005f91e5,0059db82,0059e6bd,0059fafe,005af64e,0059d0b8,0059d1b1,0059d65a,0059d761,005a3734,005a8175,005e3c60,005dd440	naming	claimed	plans K1_23, K1_16 and K1_22 of the original lists
 2026-12-23	B	00622a00,0077d5b0,007f8860,0095ab50,006d1e30,006d2bd0,00626110,00859ef0,00b52250,00b86c00,00b8d780	naming	claimed	B_CALLERNAMES_6 and B_SOUND_GETDEF_1 (six constructors: leaf comment line only)
+2026-12-23	B	rebuild/include/engine/CCodeSectionManager.h	naming	claimed	plan K3_SHARED: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CTCKrakenTentacle.h	naming	claimed	plan K3_SHARED: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/NParticleEngine_CRegisteredPSCInfo.h	naming	claimed	plan K3_SHARED: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CVertexShaderInput.h	naming	claimed	plan K3_HOT: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CVertexStreamConverter.h	naming	claimed	plan K3_HOT: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/N3DPrimitive_CVertexShaderInputStatic.h	naming	claimed	plan K3_HOT: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/N3DPrimitive_CVertexShaderInputAnimated.h	naming	claimed	plan K3_HOT: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CScriptGameResourceObjectScriptedThingBase.h	naming	claimed	plan K3_7: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CQ_AmbushTradersScript.h	naming	claimed	plan K3_7: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CFireHeartPatternDef.h	naming	claimed	plan K3_7: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CGPUScratchBufferTextureManager.h	naming	claimed	plan K3_7: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CPSCSplineBase.h	naming	claimed	plan K3_10: new header or add-only opt-in
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveParticleDecalGroup.h	naming	claimed	plan K3_10: new header or add-only opt-in
