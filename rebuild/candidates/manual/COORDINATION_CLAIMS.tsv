@@ -3813,3 +3813,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CDataMarkerOutput.h	naming	claimed	plan K_STRCTOR: class with its PDB names, add-only opt-in
 2026-12-23	B	rebuild/include/engine/CConsoleCommandLine.h	naming	claimed	plan K_CONSOLELINE: add-only opt-in
 2026-12-23	C	00982150,00982550,00982750,00982c10,00982c70,009fea20,00a2d6c0,00a3d440,00b59710,00cdca70,00cdcdd0,00f2d4d0	naming	claimed	C_CTABLES: rows of A's research RS2 for_c (class tables), compared with plan C5
+2026-12-23	C	00cdd160,00cdd330,00cddbc0,00cde350,00d5dc50,00d5e070,00d61bb0,00d61c30,00d66530,00d677a0,00d80ba0,00dfa0b0,00e00610,00e6e2b0,00e93d50,00e93e60,00e96dd0,00e9c300,00ea86f0,00eae890,00ebcca0,00ec1210,00efc930,00efe3e0,00eff060,00eff7d0,00f01390,00f017c0	naming	claimed	C_TABSWITCH_1: RS6 group G028, the rows take the switch FABLE_RETAIL_CLEVELSCRIPTBASE
