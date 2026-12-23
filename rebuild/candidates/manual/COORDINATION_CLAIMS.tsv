@@ -4294,3 +4294,4 @@ date	account	item	kind	status	note
 2026-12-23	C	rebuild/include/engine/CLocalDetailCacheMap.h	naming	claimed	C_RES_1: nested class CObjectTypeCollection as an opt-in, off by default (row 0x00BDDDE0)
 2026-12-23	B	rebuild/include/engine/LSocket.h	naming	claimed	B_LHNET_2: one add-only opt-in, FABLE_RETAIL_LSOCKET_OPEN (declarations)
 2026-12-23	B	00709970	naming	claimed	B_CALLERNAMES_5: thin row of 00706e00, slot 0 of the class table 0x01264F0C
+2026-12-23	B	0121a7ca,0121f86f,01228ed8,0122a20a	naming	claimed	B_STRONG_35: their used copies of 00401400 become equal to the home
