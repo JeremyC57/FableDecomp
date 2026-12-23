@@ -142,10 +142,11 @@ class E_stops(Base):
     def test_other_address(s): s.pk = PK.replace(HOME, OTHER); s.no('e) pk_all')
     def test_two_lines(s): s.pk = PK + PK.splitlines()[1].replace(HOME, OTHER) + '\n'; s.no('e) pk_all')
     def test_no_address(s): s.pk = PK.replace('NEQ\tNEQ\t' + HOME, 'NOADDR\tNOADDR\t-'); s.no('e) pk_all')
-    def test_nothing_refers_to_it(s): s.o = unit('un.obj', used=False); s.sha = H.copy_hash(H.Obj(s.o), 2); s.ok(); s.no('e) nothing refers')
+    def test_nothing_refers_to_it(s):   # allowed with the same proof, refused without it
+        s.o = unit('un.obj', used=False); s.sha = '0' * 40; s.ok(); s.no('d) the copy is not'); s.sha = H.copy_hash(H.Obj(s.o), 2); s.ok(); s.assertEqual(s.run_(), '')
     def test_only_records_refer_to_it(s):
         for m in (dict(sec='.debug$S', raw=b'\0' * 8, rel=[SYM], code=False, sel=None), dict(sec='.xdata$x', raw=b'\0' * 8, rel=[SYM], code=False, asc=2)):
-            s.o = unit('rec.obj', used=False, more=[m]); s.sha = H.copy_hash(H.Obj(s.o), 2); s.ok(); s.no('e) nothing refers')
+            s.o = unit('rec.obj', used=False, more=[m]); s.sha = H.copy_hash(H.Obj(s.o), 2); s.ok(); s.assertEqual(s.run_(), '')
     def test_data_refers_to_it(s): s.o = unit('dat.obj', used=False, more=[dict(sec='.rdata', sym='?t@@3PAXA', raw=b'\0' * 4, rel=[SYM], code=False)]); s.assertEqual(s.run_(), '')
     def test_no_cures(s): s.w(s.kit, 'README.md', '# Kit\n'); s.no('e) the README')
     def test_cures_of_another_home(s): s.w(s.kit, 'README.md', 'Cures tried for 0x%s 0x%s: declaration only, no match\n' % (ROW, OTHER)); s.no('e) the README')
@@ -216,7 +217,7 @@ MUTANTS = [("if len(R) != 1: return 'a) DIFF", "if len(R) < 1: return 'a) DIFF")
     ("if not OL.wrong(", "if True or not OL.wrong("), ("if not OL.wrong(", "if OL.wrong("), ("key=s.pos.get)", "key=str)"), ("if hu == ru: return", "if False: return"), ("if not u: return", "if False: return"), ("if not s.pos: return", "if False: return"), ("if home not in s.src: return", "if False: return"),
     ("if len(code) == 1 else ''", "if code else ''"), ("OL.owner(a, s.pos, s.read)", "(a if a in s.pos else '')"), ("OL.owner(a, s.pos, s.read)", "OL.owner(a, s.pos)"), ("if (home, row) in rings: return", "if False: return"), ("rings, [(home, row)])", "rings, [])"), ("if got != want", "if False"),
     ("+ o.raw(c))", ")"), ("'' if priv and sc > 0 else ANON.sub('?A0x', name)", "''"), ("'' if priv and sc > 0 else ANON.sub('?A0x', name)", "name"), ("ANON.sub('?A0x', name)", "name"), ("            if sc > 0: add(sc)\n", "            if sc > 0: num.setdefault(sc, 0)\n"),
-    ("if hk is None: return", "if False: return"), ("if not leaf_ok(root, home_obj, home", "if False and not leaf_ok(root, home_obj, home"), ("if not o.referred(k)", "if False"), ("and not s.name(j).startswith('.debug')", "and True"), ("if j not in mine and", "if"),
+    ("if hk is None: return", "if False: return"), ("if not leaf_ok(root, home_obj, home", "if False and not leaf_ok(root, home_obj, home"),
     ("0x%s 0x%s: \\S.{10,}'", "0x%s 0x%s'"), ("% (row, home), t, re.M", "% (row, '.*'), t, re.M"), ("if not home_obj or not os.path.isfile(home_obj)", "if False"), ("== ['home', 'row', 'symbol', 'reason']", "is not None")]
 CALLERS = [('B', "if why: keepg.append(g); a._pkwhy[(o, g[1])] = 'refused", "if False: keepg.append(g); a._pkwhy[(o, g[1])] = 'refused"), ('B', "HARM.named(a.harmless, o, g[0], g[1]): keepg.append(g); continue", "HARM.named(a.harmless, o, g[0], g[1]): continue"),
     ('B', "if d[0] in ok]   # --harmless", "]   # --harmless"), ('B', "if lost: sys.exit('--harmless", "if False: sys.exit('--harmless"), ('B', " + sorted(g for g in neq(nk, {}) - set(gained)", " + sorted(g for g in []"), ('B', "if g in neq(hk, {}) and HARM.named(a.harmless, o, g[0], g[1])", "if g in neq(hk, {})"), ('B', "csv, glob,", "csv,"),
