@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/5e/CTCInventoryAbilities_InitialiseAbilities_005eede2.cpp: 1 declarations added to the local model of CDefPointer, which has a shared header
+NOTE	rebuild/src/compiled/00/5e/CTCInventoryAbilities_InitialiseAbilities_005eede2.cpp: 1 declarations added to the local model of CDefinitionManager, which has a shared header

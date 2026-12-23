@@ -1,0 +1,10 @@
+SAME	0x005F89F2 new self (pickany) v 0x005EEDE2 (pickany): ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@ [comdat_cmp IDENTICAL]
+SAME	0x005F89F2 new self (pickany) v 0x008111F0 (pickany): ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@ [comdat_cmp IDENTICAL]
+SAME	0x005F89F2 new self (pickany) v 0x00811830 (pickany): ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@ [comdat_cmp IDENTICAL]
+SAME	0x008111F0 selection 1 -> 2 (pickany) v 0x005EEDE2 (pickany): ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@ [comdat_cmp IDENTICAL]
+SAME	0x008111F0 selection 1 -> 2 (pickany) v 0x005F89F2 (pickany): ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@ [comdat_cmp IDENTICAL]
+SAME	0x008111F0 selection 1 -> 2 (pickany) v 0x00811830 (pickany): ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@ [comdat_cmp IDENTICAL]
+SAME	0x00811830 selection 1 -> 2 (pickany) v 0x005EEDE2 (pickany): ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@ [comdat_cmp IDENTICAL]
+SAME	0x00811830 selection 1 -> 2 (pickany) v 0x005F89F2 (pickany): ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@ [comdat_cmp IDENTICAL]
+SAME	0x00811830 selection 1 -> 2 (pickany) v 0x008111F0 (pickany): ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@ [comdat_cmp IDENTICAL]
+HEAD	005eede2 (strong) v 0x005EE3B3 (strong): ?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ

@@ -1,0 +1,67 @@
+addr       parity           behav  name
+005eede2   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005eede2   WARN SHARED_HEADER_AVAILABLE CHeroAbilityDef (engine/CHeroAbilityDef.h)
+005eede2   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005eede2   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+005eede2   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+005eede2   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005eede2   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+005eede2   RELOCATION_MATCH PASS   InitialiseAbilities
+008111f0   RELOCATION_MATCH PASS   CEventPerformedSpecialAbility
+009170b0   WARN SHARED_HEADER_AVAILABLE CClass (engine/CClass.h)
+009170b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009170b0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+009170b0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+009170b0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+009170b0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+009170b0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+009170b0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009170b0   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+009170b0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+009170b0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ThrowLogsOnFire (engine/CAIStateGroup_ThrowLogsOnFire.h)
+009170b0   RELOCATION_MATCH PASS   GetPNearestBonfire
+
+WINS: 3
+  005eede2 RELOCATION_MATCH CTCInventoryAbilities::?InitialiseAbilities@CTCInventoryAbilities@@QAEXXZ
+  008111f0 RELOCATION_MATCH NEntityEvents::CEventPerformedSpecialAbility::??0CEventPerformedSpecialAbility@NEntityEvents@@QAE@W4EHeroAbility@@@Z
+  009170b0 RELOCATION_MATCH cleanup1::?GetPNearestBonfire@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ
+addr       parity           behav  name
+005f89f2   RELOCATION_MATCH PASS   GetDef<CHeroAbilityDef>
+00811830   RELOCATION_MATCH PASS   CEventHitBySpecialAbility
+009652c0   WARN SHARED_HEADER_AVAILABLE CClass (engine/CClass.h)
+009652c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009652c0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+009652c0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+009652c0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+009652c0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+009652c0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+009652c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009652c0   WARN SHARED_HEADER_AVAILABLE CThingMarker (engine/CThingMarker.h)
+009652c0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTC (engine/CThingFilter_HasTC.h)
+009652c0   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+009652c0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+009652c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_RecoverStealableItem (engine/CAIStateGroup_RecoverStealableItem.h)
+009652c0   RELOCATION_MATCH PASS   FindPTargetPoint
+
+WINS: 3
+  005f89f2 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z
+  00811830 RELOCATION_MATCH NEntityEvents::CEventHitBySpecialAbility::??0CEventHitBySpecialAbility@NEntityEvents@@QAE@ABVCHitParameters@@W4EHeroAbility@@@Z
+  009652c0 RELOCATION_MATCH cleanup1::?FindPTargetPoint@CAIStateGroup_RecoverStealableItem@@ABEPBVCThing@@XZ
+addr       parity           behav  name
+00697c10   RELOCATION_MATCH PASS   SetMainThing
+00917050   WARN SHARED_HEADER_AVAILABLE CClass (engine/CClass.h)
+00917050   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00917050   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00917050   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00917050   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00917050   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00917050   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+00917050   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00917050   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+00917050   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+00917050   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ThrowLogsOnFire (engine/CAIStateGroup_ThrowLogsOnFire.h)
+00917050   RELOCATION_MATCH PASS   GetPNearestFreeLogPile
+
+WINS: 2
+  00697c10 RELOCATION_MATCH CGameCameraManager::?SetMainThing@CGameCameraManager@@UAEXPBVCThingCreatureBase@@@Z
+  00917050 RELOCATION_MATCH cleanup1::?GetPNearestFreeLogPile@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ

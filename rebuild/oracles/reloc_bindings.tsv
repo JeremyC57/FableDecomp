@@ -40677,7 +40677,6 @@ _sub	004292c0	005925ca
 ??_7CIntelligentPointer@@6B@	0123e7e0	00843840
 ??_7CIntelligentPointer@@6B@	0125a858	00719d50
 ??_7CIntelligentPointer@@6B@	0125aaec	00669230
-??_7CIntelligentPointer@@6B@	0125c29c	00697c10
 ??_7CIntelligentPointer@@6B@	01264bac	00812890
 ??_7CIntelligentPointer@@6B@	0126552c	00712c20
 ??_7CIntelligentPointer@@6B@	0127b4d8	008be820
@@ -47440,3 +47439,4 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??_G?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@UAEPAXI@Z	00bf3490	00bf3490
 ??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z	00bfc860	00bfc860
 ??_GCTriangleList@N3DPrimitive@@UAEPAXI@Z	00a97830	00a97830
+?SetMainThing@CGameCameraManager@@UAEXPBVCThingCreatureBase@@@Z	00697c10	00697c10

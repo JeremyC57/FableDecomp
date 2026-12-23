@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 11233 landed candidate objects
+orphan check: preprocessor cache 11383 hits, 110 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 11233 hits (260 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMainThing@CGameCameraManager@@UAEXPBVCThingCreatureBase@@@Z: 1 landed objects define or reference it, 1 not cleared

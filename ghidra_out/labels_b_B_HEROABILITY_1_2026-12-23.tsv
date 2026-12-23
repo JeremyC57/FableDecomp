@@ -1,0 +1,2 @@
+address	name	evidence
+00697c10	CGameCameraManager::SetMainThing	both PDBs; slot 27 of the class table 0x0125C754

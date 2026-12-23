@@ -1,0 +1,13 @@
+??$IsThingOfType@VCThingObject@@@@YA_NPBVCThing@@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0CIsFreeLogPile@@QAE@XZ
+??0CThingCompare_Nearest@@QAE@ABVC3DVector@@@Z
+??0const_iterator@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@2@@Z
+??9const_iterator@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE_NABU012@@Z
+??Dconst_iterator@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ
+??Econst_iterator@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAEAAU012@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AUconst_iterator@12@XZ
+?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AUconst_iterator@12@XZ

@@ -1,6 +1,7 @@
 //   lets the misc def share the loop def's frame word and stay in esi; the palette count is read into a local before the
 //   resize call so the misc load precedes the value temporary's zero store
 // CTCInventoryAbilities::InitialiseAbilities() -- binds every HERO_ABILITY def to its ability slot and clears the experience spent on it, then sizes the received-ability order list from the UI misc-things def
+// Leaf: ?InitialiseAbilities@CTCInventoryAbilities@@QAEXXZ
 // Retail 0x005EEDE2, 260 bytes. Frame-pointer size TU: optimize("y", off) + ("s", on).
 // Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CTCBase::GetDefinitionManager 0x006869D0
 // const, CDefinitionManager::GetNoInstantiatedDefsOfType(const CCharString&) const 0x009AD3B0, GetDef<CHeroAbilityDef>(const
@@ -66,8 +67,27 @@ template <class T> class CDefPointer { public:
         return *this;
     }
     T* operator->() const { return static_cast<T*>(Object); }
+    FABLE_FORCEINLINE void SetDynamicCast(const CDefPointer<const class CDefClassBase>& other);
 };
+class CDefClassBase;
+template <> class CDefPointer<const CDefClassBase> { public:   // the handle inside GetDef: may be null
+    CDefPointeeBase* Object;
+    FABLE_FORCEINLINE ~CDefPointer() { if (Object) { Object->Release(); Object = 0; } }
+    bool IsNull() const { return Object == 0; }
+};
+template <class T> FABLE_FORCEINLINE void CDefPointer<T>::SetDynamicCast(const CDefPointer<const CDefClassBase>& other)
+{
+    if (Object != other.Object) {
+        if (Object) {
+            Object->Release();
+            Object = 0;
+        }
+        Object = other.Object;
+        if (Object) Object->AddRef();
+    }
+}
 class CDefinitionManager { public:
+    CDefPointer<const CDefClassBase> GetPDefFromClassIndex(const CCharString& typeName, long index) const;   // 0x009ADE10
     long GetNoInstantiatedDefsOfType(const CCharString& typeName) const;                             // 0x009AD3B0 (Ego_r / FableWin QBE)
     template <class T> bool GetDef(const CCharString& typeName, long index, CDefPointer<const T>* out) const;   // 0x005F89F2 GetDef<CHeroAbilityDef> (FableWin template)
 };
@@ -101,10 +121,17 @@ private:
 
 extern "C" int StandInSink(int, int);
 #pragma auto_inline(off)
-template <class T> bool CDefinitionManager::GetDef(const CCharString&, long, CDefPointer<const T>* out2) const
+// The body of the home 0x005F89F2 (engine/CDefinitionManager.h), so that this object's copy is equal to it.
+template <class T> bool CDefinitionManager::GetDef(const CCharString& typeName, long index, CDefPointer<const T>* out) const
 {
-    *(int*)out2 = StandInSink((int)this, 1);
-    return (bool)StandInSink((int)this, 101);
+    if (index <= 0)
+        return false;
+    CDefPointer<const CDefClassBase> def = GetPDefFromClassIndex(typeName, index);
+    if (!def.IsNull()) {
+        out->SetDynamicCast(def);
+        return true;
+    }
+    return false;
 }
 const CDefPointer<const NUISystem::CUIMiscThingsDef> CTCInventoryAbilities::GetMiscThingsDef() const
 {

@@ -1,0 +1,2 @@
+??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z
+?SetMainThing@CGameCameraManager@@UAEXPBVCThingCreatureBase@@@Z

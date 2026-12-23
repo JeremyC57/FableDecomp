@@ -1,0 +1,6 @@
+# leaf ?SetMainThing@CGameCameraManager@@UAEXPBVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAE@XZ
+EQ	EQ	0069c480	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@$$CBVCThingGameObject@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@$$CBVCThingGameObject@@@@AAEXPBVCThingGameObject@@@Z
+EQ	EQ	0069c450	c	pickany	32	32	n	n	??0?$CIntelligentPointer@$$CBVCThingGameObject@@@@QAE@PBVCThingGameObject@@@Z
+EQ	EQ	0069baf0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEPAXI@Z
