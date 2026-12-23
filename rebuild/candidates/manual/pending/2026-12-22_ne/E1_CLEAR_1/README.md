@@ -103,3 +103,5 @@ T3_ADD.tsv: the words "emitted by 1 row(s): <row>" were added to the builder's t
 ## Landing
 - Queue subject: `land: clear() of 31 STLport trees gets its own name, 15 rows leave a name of another class (E1_CLEAR_1)`
 - Body: `Name-risk work, list RS5, and account B's plan O2_CLEARA. VC7.1 writes a called function before its caller, so the lower twin is the tree's clear. Nineteen landed pairs exchange their names, 15 rows leave a name of another class, two more a stand-in, two callers follow. No function byte changes.`
+
+**Two more moves than the pre-check said (coordinator, 2026-12-23 19:20).** `_M_erase` 0x004C2950 and 0x004C4490 close too, 21 moves in all: their other wrong callers (0x004C3F10 and 0x004C53B0) got the right name with E1_RTREE_1 (7af5895285), which landed after this kit was pre-checked. No row of the kit changed.

@@ -1,0 +1,44 @@
+#include "engine/CEngineInternalPrimitiveOcclusionGroup.h"
+#include <stdio.h>
+
+class C3DBoundingBox { public: float mn[3]; float mx[3]; };
+
+class CEngineSceneGrid { public:
+    int tag;
+    bool GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long f58, unsigned long f5c);
+};
+
+static CEngineSceneGrid* g_self;
+static C3DBoundingBox* g_bbox;
+static int g_f58, g_f5c;
+
+bool CEngineSceneGrid::GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long f58, unsigned long f5c)
+{
+    g_self = this;
+    g_bbox = &bbox;
+    g_f58 = f58;
+    g_f5c = f5c;
+    return true;
+}
+
+
+bool __fastcall CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace(
+        CEngineInternalPrimitiveOcclusionGroup* self, int /*edx*/, C3DBoundingBox& bbox);
+
+int main()
+{
+    CEngineInternalPrimitiveOcclusionGroup obj;
+    CEngineSceneGrid inner; inner.tag = 0x1234;
+    obj.Grid = &inner;
+    obj.GridX = 0x58585858;
+    obj.GridY = 0x5c5c5c5c;
+    C3DBoundingBox bb;
+
+    bool r = CEngineInternalPrimitiveOcclusionGroup_GetBoundingBoxWorldSpace(&obj, 0, bb);
+
+    if (r && g_self == &inner && g_bbox == &bb && g_f58 == 0x58585858 && g_f5c == 0x5c5c5c5c)
+        printf("00bacba0_TEST PASS\n");
+    else
+        printf("FAIL r=%d self=%p bbox=%p f58=%x f5c=%x\n", r, g_self, g_bbox, g_f58, g_f5c);
+    return 0;
+}

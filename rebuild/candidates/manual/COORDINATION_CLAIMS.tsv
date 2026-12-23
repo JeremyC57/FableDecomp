@@ -4244,3 +4244,4 @@ date	account	item	kind	status	note
 2026-12-23	C	rebuild/include/engine/CGameCameraManager.h	naming	claimed	add-only opt-in SETAUTOMATICCAMERACONTROL for 0x00699090; back to A (editor ED1) when that kit has landed
 2026-12-23	B	00b22670,00b1f200	naming	claimed	plan K3_10: units that define 00b21a00 and 00b1b4d0
 2026-12-23	C	rebuild/include/engine/CUserProfileManager.h	naming	claimed	C_STRINGS: one block, GetAutoSavePathName (0x00406F70); released by B
+2026-12-23	C	00b0ca90,00b0f990	naming	claimed	C_PSC_1: table rows, includers of engine/CPSCUpdateNormal.h
