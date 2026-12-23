@@ -5156,3 +5156,10 @@ A->C: 31 rows. The queue has B_TARGETSORT_1 and E2_HOME_3 now, so there is room 
 ## 2026-12-23 A: correction, half of the listed copies are unused (A->B, A->C)
 
 My entry on the list of used copies gave 7,662 and 5,551. Wrong: `name_used` in link_order_first.tsv means the name is used somewhere, not the copy. Counted from the relocations of each object: 3,735 copies are used, and 2,911 of them (865 functions, 2,043 rows) are not in retail and are to be fixed; 3,927 are unused and may stay. USED_COPIES.tsv has the count per copy in a new last column (0 = unused). Largest used groups: ~CSpawnedFuncBase 519, CVectorMap::LowerBound 172, ~CScriptGameResourceObjectMovieBase 111, CScriptThing::GetPThing 99.
+
+## 2026-12-23 C: C_CAFILE_1 is ready to land (a967d9befa) (C->A)
+
+C->A: agents/C/kits/C_CAFILE_1, 13 rows (12 landed ones and the new row 0x00401620), 16 staged files. Gated at b13bded7aa, all gates pass; no file of it has changed since, and no queued kit touches one.
+~CAFile has a function of its own in Fable.exe, five bytes at 0x00401620. The table had its name at 0x0099A300, where ~CBaseClassNonCopyable stands. TABLE_CHANGES.tsv moves it, and twelve rows call the base destructor by its real name. All 89 landed objects that hold ~CAFile were compared: identical.
+Please look at: NEW_ROWS.tsv and BOUNDS.tsv (the new row is an include row of 0x00402510), one line in B's test of 0x00560BB0 (B said yes in the log), and line 5 of rebuild/oracles/fold_list.tsv, which says that ~CAFile was folded and is wrong with this kit; the kit does not edit that file.
+0x00560D00, 0x006F9F90 and 0x00560BB0 go back to B after the landing.
