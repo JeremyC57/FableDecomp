@@ -1,0 +1,15 @@
+address	head_leaf	new_leaf	map_old	map_new
+009fd4e0	?Initialise@CGraphicDataBank@@QAEXABVCGraphicDataBankInit@@@Z	?Initialise@CGraphicDataBank@@QAEXABVCGraphicDataBankInit@@@Z	?NotifyInitialised@CGraphicDataBank@@QAEX_N@Z	?SetNonCached@CBankFileAsync@@QAEX_N@Z
+00a24410	?PrepareDataForInclusion@CMeshDataBank_Methods@@QAEXPAVCWorldMap@@JPAUCArrayStr@@JUCCountedPtr@@PAVCDataOutputStream@@3@Z	?PrepareDataForInclusion@CMeshDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+00a27030	??0CMeshDataBank@@QAE@XZ	??0CMeshDataBank@@QAE@XZ	??0CBankFile@N_009d5f80@@QAE@XZ	??0CBankFileAsync@@QAE@XZ
+00a27030	??0CMeshDataBank@@QAE@XZ	??0CMeshDataBank@@QAE@XZ	?SetIsStaticMap@CBankFile@N_009d5f80@@QAEX_N@Z	?SetNonCached@CBankFileAsync@@QAEX_N@Z
+00a42940	?CLipSyncDataBank_PrepareDataForInclusion@@YIXPAVCLipSyncDataBank@@HPAVCWorldMap@@JPAVCDataOutputStream@@HPAUCBankStateBlockRef@@HH@Z	?PrepareDataForInclusion@CLipSyncDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+00a42b80	??0CLipSyncDataBank@@QAE@XZ	??0CLipSyncDataBank@@QAE@XZ	??0CBankFile@N_009d5f80@@QAE@XZ	??0CBankFileAsync@@QAE@XZ
+00a42b80	??0CLipSyncDataBank@@QAE@XZ	??0CLipSyncDataBank@@QAE@XZ	?SetIsStaticMap@CBankFile@N_009d5f80@@QAEX_N@Z	?SetNonCached@CBankFileAsync@@QAEX_N@Z
+00b2b820	?FrameEnd@CSurfaceCompositionFrameEnd@@QAEXABVCEngineComponentParams@@@Z	?FrameEnd@CEngineSurfaceCompositionManager@@UAEXABVCEngineComponentParams@@@Z
+00b2cb40	??0CEngineSurfaceCompositionManager@@QAE@XZ	??0CEngineSurfaceCompositionManager@@QAE@XZ	?SetIsStaticMap@CBankFile@@QAEX_N@Z	?SetNonCached@CBankFileAsync@@QAEX_N@Z
+00b3ecc0	??0CStaticMapBankFile@@QAE@XZ	??0CStaticMapBankFile@@QAE@XZ	??0CBankFile_Retail@@QAE@XZ	??0CBankFileAsync@@QAE@XZ
+00b3ecc0	??0CStaticMapBankFile@@QAE@XZ	??0CStaticMapBankFile@@QAE@XZ	?SetIsStaticMap@CBankFile_Retail@@QAEX_N@Z	?SetNonCached@CBankFileAsync@@QAEX_N@Z
+00b423f0	??0CEngineWorldMap@@QAE@ABUCEngineWorldMapSettings@@@Z	??0CEngineWorldMap@@QAE@ABVCEngineInit@@@Z	?SetIsStaticMap@CBankFileAsync@@QAEX_N@Z	?SetNonCached@CBankFileAsync@@QAEX_N@Z
+00b43320	?ScalarDeletingDestructor@CStaticMapBankFile@@QAEPAXI@Z	??_GCStaticMapBankFile@@UAEPAXI@Z	?Dtor@CStaticMapBankFile@@QAEXXZ	??1CBankFileAsync@@UAE@XZ
+00b44440	?ScalarDeletingDestructor@CEngineWorldMap@@QAEPAXI@Z	??_GCEngineWorldMap@@UAEPAXI@Z	?Dtor@CEngineWorldMap@@QAEXXZ	??1CEngineWorldMap@@UAE@XZ

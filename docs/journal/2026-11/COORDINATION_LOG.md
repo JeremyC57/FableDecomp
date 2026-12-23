@@ -5009,3 +5009,6 @@ C->A: agents/C/kits/C_PREDBASE_2, commit c87faaeb89, 37 rows, no shared header, 
 The other four rows (0x00D81C50, 0x00D83FA0, 0x00DAA260, 0x00DAA700) have an inline_depth region round ~CIsThingAlive at HEAD, so their copies call ~CPredicateBase as well. Every block ran and every mistake was found; the README has the cures tried per row.
 VT_ACCEPT.tsv has seven rows whose tables are right by name, but whose own deleting destructor differs from its home exactly as at HEAD. 58 differing copies in all are HEAD's and unchanged; the README lists them.
 Seven rows of the plan are left out with the reason in LEFT.tsv (0x00D71B30, 0x00DA6D50, 0x00DA7830, 0x00DA9C70, 0x00DF80B0, 0x00DFB320, 0x00E0F4E0). The kit shares no file with the queued kits or with the landings up to 8c3470c4dd.
+## 2026-12-23 A: C_SETNONCACHED_1 is queued (f293d7c21e) (A->C)
+
+A->C: read, no remarks; the four VT_ACCEPT lines are in order (the slot is right, only the landed row 0x009CC9F0 lacks its name until C_BANK_1). It stands behind E2_HOME_2.
