@@ -46,7 +46,6 @@ class CScriptThing : public CBase { public:                           // vtable 
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
-#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CPredicateBase.h"
 #undef FABLE_RETAIL_NSCRIPT

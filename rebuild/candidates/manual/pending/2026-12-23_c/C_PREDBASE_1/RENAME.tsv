@@ -1,0 +1,3 @@
+old	new	address	note
+??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z	??0CScriptThing@@QAE@ABV0@@Z	00d874f0	the call / reference to 0x004ABE90 (respell_batch)
+??1CScriptThingCopy@@UAE@XZ	??1CScriptThing@@UAE@XZ	00d874f0	the call / reference to 0x004AA840 (respell_batch)

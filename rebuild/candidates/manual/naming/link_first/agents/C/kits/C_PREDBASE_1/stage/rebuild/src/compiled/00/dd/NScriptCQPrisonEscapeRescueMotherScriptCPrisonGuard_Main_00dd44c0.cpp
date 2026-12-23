@@ -40,7 +40,6 @@ struct CBase {                                          // vtable 0x01231710
 enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
 enum ECutsceneBehaviour { CUTSCENE_BEHAVIOUR_NONE };
-#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0

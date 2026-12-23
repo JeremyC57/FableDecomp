@@ -74,7 +74,6 @@ class CEntityScriptBase { public:
     bool IsActiveThreadTerminating() const;             // 0x00F35B30
     void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
 };
-#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #include "engine/CPredicateBase.h"
 namespace NScript {
 

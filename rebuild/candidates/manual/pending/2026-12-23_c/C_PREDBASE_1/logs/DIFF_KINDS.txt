@@ -1,0 +1,34 @@
+# C_PREDBASE_1: every changed line against 5d3e655eb7: 39 source files, 407 lines. X is the class the row declares.
+# lines	files	pattern
+39	39	+ #include "engine/CPredicateBase.h"
+39	39	+ virtual CPredicateBase* Clone() const;
+39	39	+ virtual bool operator()() const;
+39	38	- };
+37	37	- namespace NScript {
+37	37	- }
+35	35	- public:
+35	35	- {
+31	31	- virtual void v00();
+30	30	- class CPredicateBase
+5	5	+ #define FABLE_RETAIL_NSCRIPT
+5	5	+ #undef FABLE_RETAIL_NSCRIPT
+5	4	+ (empty line)
+5	5	- class __declspec(novtable) CPredicateBase
+4	4	- virtual void f00();
+3	3	+ #define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
+3	3	- virtual bool IsTrue() = 0;
+3	3	- virtual bool IsTrue();
+2	2	- class __declspec(novtable) CPredicateBase { public: // ...
+1	1	- class CPredicateBase { public:
+1	1	- virtual bool operator()() const; virtual CPredicateBase* Clone() const;
+1	1	- virtual void s001();
+
+# lines that fit no pattern, in full: 8
+00cfd6c0	- class CPredicateBase { public: virtual bool operator()() const = 0; virtual CPredicateBase* Clone() const = 0; };
+00d874f0	- struct CScriptThingCopy : CBase {                       // CScriptThing as the filter holds it: out-of-line copy and destructor
+00d874f0	-     CCountedPointer<CScriptThingImpl> PImp;             // +0x04
+00d874f0	-     CScriptThingCopy(const CScriptThing& other);        // 0x004ABE90
+00d874f0	-     ~CScriptThingCopy();                                // 0x004AA840
+00d874f0	-     CScriptThingCopy m_thing;                           // +0x04
+00d874f0	+     CScriptThing     m_thing;                           // +0x04
+00e6af20	+ // Leaf: ?WatchForAcolyteHit@CV_ChapelOfEvilScript@@QAEXVCScriptThing@@@Z

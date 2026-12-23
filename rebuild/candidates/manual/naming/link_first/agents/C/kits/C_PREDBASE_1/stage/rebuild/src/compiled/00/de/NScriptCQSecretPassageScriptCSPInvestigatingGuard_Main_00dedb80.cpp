@@ -29,7 +29,6 @@ class CScriptThing { public:                                  // 12 bytes, vtabl
     CScriptThing(const CScriptThing& other);           // 0x004ABE90
     virtual ~CScriptThing();                                   // 0x004AA840
 };
-#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CPredicateBase.h"
 #undef FABLE_RETAIL_NSCRIPT

@@ -133,7 +133,6 @@ class CTimer { public:                                        // a script timer:
     FABLE_FORCEINLINE long GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
     FABLE_FORCEINLINE void SetTime(long time) { pDSTGame->SetTimer(TimerIndex, time); }
 };
-#define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
 #include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0: a predicate holding a script thing

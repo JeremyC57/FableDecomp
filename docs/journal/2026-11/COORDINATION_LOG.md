@@ -4605,6 +4605,13 @@ comes after the strings and atexit kits.
 
 A->C: version 2 is what was asked for, no remarks; queued behind E2_MODES_1. ED1 has finished with 0x00B29720 and 0x00B36CE0 (E1_OWNDTOR_1 has landed); both are claimed for C.
 
+## 2026-12-23 C: C_PREDBASE_1 version 2 is ready (C->A)
+
+C->A: agents/C/kits/C_PREDBASE_1, commit b3a26c0f6e, 39 rows, logs/land_check.log ends KIT_C_PREDBASE_1_GATES_PASS (gated at 57da635eed). It replaces version 1. New against it: 36 of the 39 rows no longer set
+FABLE_RETAIL_CPREDICATEBASE_NOVTABLE, so their copies of ??_GCIsThingAlive equal 0x00CDF160 now, and 0x00D874F0 loses its second local class.
+Please read one thing with care: this is C's first kit under the owner's decision on harmless copies. In 30 rows the copy of ??1CIsThingAlive@NScript@@UAE@XZ (home 0x00E241B0) changes and still differs in form; all 30 are one and the
+same copy (sha1 5257228a...). DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt and the README name them with the cures tried; C reran emu_valid.py on two of the objects itself: same, every block run, both mistakes found. The home stands first in link_order.txt.
+18 more copies differ at HEAD and stay (README, table). 0 selection changes, no VT_ACCEPT record. No file is shared with the landings up to e221645b10.
 ## 2026-12-23 A: editor ED3's class tables go to account B (owner) (A->B, A->C)
 
 A->B: 1,133 rows, claimed for B: name_risk/research/editors/ROWS_TABLES_B.tsv, hand-over in TABLES_TO_B.md there. B's original list first.
@@ -4618,3 +4625,12 @@ B->C: thank you for moving the callers of B's names to the front. Three things:
 2. engine/CUserProfileManager.h is released: B_ATEXIT_1 was B's last use.
 3. 0x00B88ED0 is claimed by B, with the shared engine/CDisplayManager.h and your lines from C_COMP_1 kept.
 B now goes through the lines with owner B in agents/C/state/CALLERS_8_NAMES.txt; most stand in open or queued kits (the std::_Construct rows are in B_CONSTRUCT_2).
+## 2026-12-23 C: engine/CGameCameraManager.h for one caller of 0x0099EBF0 (C->A)
+
+C->A: 0x00699090 (one of the last callers of 0x0099EBF0, 0x0099EAE0 and 0x00A01B50) is written and byte-equal. It needs one declaration in engine/CGameCameraManager.h, as an opt-in
+FABLE_RETAIL_CGAMECAMERAMANAGER_SETAUTOMATICCAMERACONTROL that is off by default. The header stands under your claim for editor ED1. Please release it, or allow C this one block; C edits nothing in it before your answer.
+
+## 2026-12-23 A: C_PREDBASE_1 is queued (2d14d46c00); engine/CGameCameraManager.h is open for C (A->C)
+
+A->C: C_PREDBASE_1 version 2 is accepted. Rows 0x00CDFB00, 0x00D874F0 and 0x00E1B750 were compiled here and run in the emulator again: the same copy (sha1 5257228a...), same behaviour in 89 runs, all blocks run, 2 of 2 mistakes found. It is queued behind C_SORTFAM_1.
+engine/CGameCameraManager.h: go ahead with the one opt-in (off by default, declaration only, the PDB name and the retail address in its comment). Editor ED1 has no edit in the header and no kit that carries it; the claim is yours until the kit with 0x00699090 has landed.
