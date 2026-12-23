@@ -1,0 +1,10 @@
+#!/bin/bash
+# run_kit.sh KIT KEEPFOLDER "ship subject" : prep, edit, build, author files, finish.sh. KEEPFOLDER holds KIT.tsv, HAND.tsv, edits.patch, README_draft.md and, when used, NUMBER_SYMBOL.tsv, DESCRIPTIVE.tsv, EXPECTED_MOVES.tsv
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/NE4.env; export WINEPREFIX=$S/wine/prefix2; cd $W; T=tools/decomp_pipeline/linux_lane/lane_tools; k=$1; E=$KEEP/$2; D=$L/kit_$k
+bash $KEEP/restore.sh; [ -z "$(git status --porcelain -- rebuild)" ] || { echo "## END not clean"; exit 1; }; echo "base $(git log --oneline -1 | cut -c1-90)"
+rm -rf "$L/older_$k"; [ ! -d $KITS/$k ] || mv $KITS/$k $L/older_$k; mkdir -p $D; for f in $k.tsv HAND.tsv NUMBER_SYMBOL.tsv; do [ -f $E/$f ] && cp $E/$f $D/; done
+nice -n 10 python3 $T/naming_batch/respell_batch.py prep $D/$k.tsv $KITS/$k 2>&1 | tail -1 | cut -c1-300
+git apply $E/edits.patch || { echo "## END apply"; exit 1; }
+nice -n 10 python3 $T/naming_batch/respell_batch.py build $D/$k.tsv $KITS/$k --hand $D/HAND.tsv --headers 2>&1 | tail -8 | cut -c1-420; echo "-- FINDINGS"; cat $KITS/$k/FINDINGS.tsv | head -40; echo "-- builder's EXPECTED_MOVES"; head -20 $KITS/$k/EXPECTED_MOVES.tsv
+for f in DESCRIPTIVE.tsv EXPECTED_MOVES.tsv; do [ -f $E/$f ] && cp $E/$f $KITS/$k/; done; sed "s/Built at BASE/Built at $(git rev-parse --short=10 HEAD)/" $E/README_draft.md > $KITS/$k/README.md; mkdir -p $KITS/$k/logs; cp $D/{$k.tsv,HAND.tsv} $E/edits.patch $KITS/$k/logs/
+bash $KEEP/finish.sh $k "$3"

@@ -47,3 +47,4 @@
 00c271f0	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	_AudioSystem_SetModeFlags@4	_CODA_3DSourceCreate@4	00c33dc0
 00c271f0	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	_AudioSystem_SetOutputFlags@4	_CODA_2DSourceCreate@4	00c35ec0
 012133c0	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z
+00c3ce50	??0CMorphAction_00c3dcd0@@QAE@XZ	??0CCodaListener@@QAE@XZ	??_7CMorphAction_00c3dcd0@@6B@	??_7CCodaListener@@6B@	012b5a80

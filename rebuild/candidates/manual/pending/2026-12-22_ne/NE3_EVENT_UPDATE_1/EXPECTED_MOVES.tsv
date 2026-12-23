@@ -1,0 +1,16 @@
+address	from	to
+00c12000	split_unknown	agree_descriptive
+00c12040	split_unknown	agree_descriptive
+00c13700	split_unknown	agree_descriptive
+00c1c210	split_unknown	agree_descriptive
+00c1c220	split_unknown	agree_descriptive
+00c25de0	split_unknown	agree_descriptive
+00c25e00	split_unknown	agree_descriptive
+00c25e20	split_unknown	agree_descriptive
+00c25e50	split_unknown	agree_descriptive
+00c25e80	split_unknown	agree_descriptive
+00c25f40	split_unknown	agree_unverified
+00c271e0	split_unknown	agree_descriptive
+00c27540	split_unknown	agree_descriptive
+01211860	agree_unverified	agree_std
+012b3238	-	agree_descriptive

@@ -7,3 +7,12 @@ Claimed rows (NE3.txt) fall in two groups: (1) items 00c1ec60..00c202d0 (destruc
 CVtable_012b4fbc (00c349c0..00c34a90), CEntryList (ctor 00c34aa0? / 00c34b30, 00c34af0..00c34cd0), CRowTable (ctor 00c34dd0, 00c34df0..00c350d0), CSingleItemTable (ctor 00c35170, 00c350f0..00c35190).
 Rows still under foreign or shared labels: 00c1ed80 00c1edb0 00c1f540 (??1T), 00c1feb0 00c1fed0 00c202d0 00c34cb0 00c35190 (CLandscapeBackgroundPatch ??_G), 00c34cd0 00c350d0 (VecDel@T), 00c34aa0 (??0CProfile), 00c1fea0 00c1fef0.
 ASK claim: 00c1ed90 (??_G of CItem).
+Table classes (12 slots each; slots 1,2 = base 00c1edc0/00c1edd0, 9 = 00c348f0 Validate, 10 = 00c34930 Find):
+ 012b4fbc CVtable_012b4fbc/CProfile (one embedded entry, ctor 00c34aa0, ~ 00c349c0): 0 00c34af0, 3 00c34a10, 4 00c34a40, 5 00c34a50, 6 00c34a70, 7 00c34a80, 8 00c34a90, 11 00c34b00
+ 012b4fec CEntryList (ctor 00c34b30, ~ 00c34b80): 0 00c34ca0, 3 00c34c40, 4 00c34b20, 5 00c34b50, 6 00c34b60, 7 00c34b70, 8 00c34c80, 11 00c34cb0
+ 012b501c CRowTable (ctor 00c34dd0, ~ 00c34e60): 0 00c35040, 3 00c34f30, 4 00c34df0, 5 00c34e10, 6 00c34e20, 7 00c34e40, 8 00c34ff0, 11 00c350d0
+ 012b504c CSingleItemTable (ctor 00c35170; no table name bound): 0 00c35180, 3 00c350f0, 4 00c35120, 5 00c35130, 6 00c35140, 7 00c35150, 8 00c35160, 11 00c35190
+tool: $KEEP/ITEM_TABLE/tab.py TABLE COUNT ... | dis ADDR LEN
+Identities (2026-12-23): 00c1ed80 = ~CItem (21 funclets jump to it), 00c1edb0 = ~CItemTable (4 funclets), 00c1f540 = ~CSingleItemTable (called by its ??_G 00c35190), 00c1f550 = ~ of 012b3528 class (called by ??_G 00c20053), 00c1ff20 = ~012b34bc class,
+ 00c200d0 = ~012b3594 class. CItemTable slots 1, 2 (-1): no override, no caller in libpk (scan of 00c08000..00c70000) -> best-guess names GetMaxRowCount / GetMaxColumnCount, say so in the basis. Slot 2 of CItem = GetName (named classes return the CString at +0x10).
+PLAN: KIT 1 = base classes: 00c1ec60 00c1ed80 00c1ed90 00c1edb0 00c1edc0 00c1edd0 00c1ede0 00c1f540 00c1fea0 00c1feb0 00c1fed0 00c1fef0 00c35190 (class_table.patch needed for 00c1fea0, 00c1fef0). KIT 2 = the rest (items with other tables, four table classes).

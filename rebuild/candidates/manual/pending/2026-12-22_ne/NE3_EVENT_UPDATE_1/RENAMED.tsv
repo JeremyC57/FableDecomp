@@ -1,0 +1,9 @@
+old_symbol	target
+?ApplyEntries@CEntryOwner_00c12000@@QAEXXZ	00c12000
+?HeroWorksInBrothel@CV_BordelloScript@@QAEXXZ	00c12040
+?M@C00c1c210@@QAEXH@Z	00c1c210
+?CallWith_00c1c220@CClass_00c1c220@@QAEXXZ	00c1c220
+?CTCOnHeroPush_IsAngry@@YI_NPAVCTCOnHeroPush@@@Z	00c25de0
+?FreeBuffer@@YIXPAVCBankFileAsyncData@@@Z	00c25e00
+?SetMaxRate@CFader@@QAEXM@Z	00c25e80
+_ForwardCall_00c27540	00c27540

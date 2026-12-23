@@ -1,0 +1,25 @@
+action	symbol	target	witness	note
+delete	?AddObserver@CObservable@@QAEXPAX@Z	00c25e20	00c11780	respell_batch NE3_EVENT_UPDATE_1: every binder of this spelling is respelt (00c11780,01211596)
+delete	?AddObserver_00c25e50@CObservable@@QAEXPAX@Z	00c25e50	00c117f0	respell_batch NE3_EVENT_UPDATE_1: every binder of this spelling is respelt (00c117f0,012115a8)
+delete	?AddObserver_00c25e80@CObservable@@QAEXPAX@Z	00c25e80	00c11710	respell_batch NE3_EVENT_UPDATE_1: every binder of this spelling is respelt (00c11710,01211584)
+delete	?Apply@CEntry@@QAEXPAUCEntryOwner_00c12000@@@Z	00c27540	00c12000	respell_batch NE3_EVENT_UPDATE_1: every binder of this spelling is respelt (00c12000)
+delete	?Get@CCheckedArray@@QAEPAUCEntry@@K@Z	00c13700	00c12000	respell_batch NE3_EVENT_UPDATE_1: every binder of this spelling is respelt (00c12000)
+delete	?Handle@CRequestHandler@@QAEXPAX@Z	00c1c210	00c12040	respell_batch NE3_EVENT_UPDATE_1: every binder of this spelling is respelt (00c12040)
+delete	?HasElapsed@CRequestTimer@@QAE_NXZ	00c25de0	00c12040	respell_batch NE3_EVENT_UPDATE_1: every binder of this spelling is respelt (00c12040)
+delete	?Method@CClass_00c1c220@@QAEXJ@Z	00c1c210	00c1c220	respell_batch NE3_EVENT_UPDATE_1: every binder of this spelling is respelt (00c1c220)
+delete	?Rebuild@CSoundEventManager@@QAEXXZ	00c12040	00c12880	respell_batch NE3_EVENT_UPDATE_1: every binder of this spelling is respelt (00c12880)
+delete	?Reset@CRequestTimer@@QAEXXZ	00c25e00	00c12040	respell_batch NE3_EVENT_UPDATE_1: every binder of this spelling is respelt (00c12040)
+delete	?SetMaxRate@CFader@@QAEXM@Z	00c25e80	00c26010	respell_batch NE3_EVENT_UPDATE_1: every binder of this spelling is respelt (00c25e80,00c26010)
+delete	?Update@CRequestTimer@@QAEXXZ	00c25f40	00c12040	respell_batch NE3_EVENT_UPDATE_1: every binder of this spelling is respelt (00c12040)
+delete	?UpdateChildren@CV_BordelloScript@@QAEXXZ	00c12000	00c12040	respell_batch NE3_EVENT_UPDATE_1: every binder of this spelling is respelt (00c12040)
+delete	_ForwardCall_00c27540	00c27540	00c27540	respell_batch NE3_EVENT_UPDATE_1: every binder of this spelling is respelt (00c27540)
+delete	_ForwardTarget_00c271e0	00c271e0	00c27540	respell_batch NE3_EVENT_UPDATE_1: every binder of this spelling is respelt (00c27540)
+add	?SetTailWaitTime@CFader@@QAEXM@Z	00c25e80	00c11710	respell_batch NE3_EVENT_UPDATE_1: the PDB spelling, bound by 00c11710
+add	?UpdateReverbLevel@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z	00c27540	00c12000	respell_batch NE3_EVENT_UPDATE_1: the PDB spelling, bound by 00c12000
+add	?UpdatePlaybackReverbLevels@CSoundEventManager@@QAEXXZ	00c12000	00c12000	respell_batch NE3_EVENT_UPDATE_1: the PDB spelling, bound by 00c12000
+add	?Update@CFader@@QAEXXZ	00c25f40	00c12040	respell_batch NE3_EVENT_UPDATE_1: the PDB spelling, bound by 00c12040
+add	?IsTailOver@CFader@@QAE_NXZ	00c25de0	00c12040	respell_batch NE3_EVENT_UPDATE_1: the PDB spelling, bound by 00c12040
+add	?FadeIn@CFader@@QAEXXZ	00c25e00	00c12040	respell_batch NE3_EVENT_UPDATE_1: the PDB spelling, bound by 00c12040
+add	?SetReverbParameters@CAudioResources@@QAEXABVCReverbParameters@LHA@@@Z	00c1c210	00c12040	respell_batch NE3_EVENT_UPDATE_1: the PDB spelling, bound by 00c12040
+add	?UpdateReverb@CSoundEventManager@@QAEXXZ	00c12040	00c12040	respell_batch NE3_EVENT_UPDATE_1: the PDB spelling, bound by 00c12040
+add	_DefaultReverbParameters	012b3238	00c1c220	respell_batch: the address row 00c1c220 held as a number at +0x1

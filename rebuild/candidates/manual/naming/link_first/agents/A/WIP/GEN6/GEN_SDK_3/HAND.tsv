@@ -57,8 +57,6 @@ owner	old	new	target
 00c35ec0	?SetOutputFlags@CAudioSystem@@QAEXK@Z	?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z	00c3da60
 00c35ec0	?g_audioSystem@@3UCAudioSystem@@A	?CODA@@3VCCodaContext@@A	0143bb58
 00c3cd00	?g_resultLog_0143bb58@@3UCResultLog_0143bb58@@A	?CODA@@3VCCodaContext@@A	0143bb58
-00c3ce50	??0CMorphAction_00c3dcd0@@QAE@XZ	??0CCodaListener@@QAE@XZ	00c3ce50
-00c3ce50	??_7CMorphAction_00c3dcd0@@6B@	??_7CCodaListener@@6B@	012b5a80
 00c3d310	?SetSign8C@CVtable_012B5870@@QAEXJ@Z	?SetCoords@CCodaContext@@QAEXW4CCOORDINATES@@@Z	00c3d310
 00c3d3e0	?SetFloat9C@CLibpkStateA4@@QAEXM@Z	?SetMacroFxFactor@CCodaContext@@QAEXM@Z	00c3d3e0
 00c3d610	?DiscardEvent@CAudioSystem@@QAEXPAUCAudioEvent@@@Z	?ReleaseSource@CCodaContext@@QAEXPAVCCodaSource@@@Z	00c3d610

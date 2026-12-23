@@ -1,0 +1,11 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c11710	?SetReverbTailWaitTimeMS@CSoundEventManager@@UAEXM@Z	?SetReverbTailWaitTimeMS@CSoundEventManager@@UAEXM@Z	?AddObserver_00c25e80@CObservable@@QAEXPAX@Z	?SetTailWaitTime@CFader@@QAEXM@Z
+00c11780	?SetReverbFadeUpTimeMS@CSoundEventManager@@UAEXM@Z	?SetReverbFadeUpTimeMS@CSoundEventManager@@UAEXM@Z	?AddObserver@CObservable@@QAEXPAX@Z	?SetFadeInTime@CFader@@QAEXM@Z
+00c117f0	?SetReverbFadeDownTimeMS@CSoundEventManager@@UAEXM@Z	?SetReverbFadeDownTimeMS@CSoundEventManager@@UAEXM@Z	?AddObserver_00c25e50@CObservable@@QAEXPAX@Z	?SetFadeOutTime@CFader@@QAEXM@Z
+00c1c220	?CallWith_00c1c220@CClass_00c1c220@@QAEXXZ	?Init@CAudioResources@@QAEXXZ	?Method@CClass_00c1c220@@QAEXJ@Z	?SetReverbParameters@CAudioResources@@QAEXABVCReverbParameters@LHA@@@Z
+00c25e20	?SetFadeInTime@CFader@@QAEXM@Z	?SetFadeInTime@CFader@@QAEXM@Z
+00c25e50	?SetFadeOutTime@CFader@@QAEXM@Z	?SetFadeOutTime@CFader@@QAEXM@Z
+00c25e80	?SetMaxRate@CFader@@QAEXM@Z	?SetTailWaitTime@CFader@@QAEXM@Z
+01211584	?SetReverbTailWaitTimeMS@CSoundEventManager@@UAEXM@Z	?SetReverbTailWaitTimeMS@CSoundEventManager@@UAEXM@Z	?AddObserver_00c25e80@CObservable@@QAEXPAX@Z	?SetTailWaitTime@CFader@@QAEXM@Z
+01211596	?SetReverbFadeUpTimeMS@CSoundEventManager@@UAEXM@Z	?SetReverbFadeUpTimeMS@CSoundEventManager@@UAEXM@Z	?AddObserver@CObservable@@QAEXPAX@Z	?SetFadeInTime@CFader@@QAEXM@Z
+012115a8	?SetReverbFadeDownTimeMS@CSoundEventManager@@UAEXM@Z	?SetReverbFadeDownTimeMS@CSoundEventManager@@UAEXM@Z	?AddObserver_00c25e50@CObservable@@QAEXPAX@Z	?SetFadeOutTime@CFader@@QAEXM@Z
