@@ -1,0 +1,11 @@
+old_symbol	target
+?AddToBoundingSphere@CPSCBase@@QAE_NHHHH@Z	00af2a30
+?ClearAllPrimitives@CPSCBase@@QAEXHH@Z	00af2ac0
+?ScalarDeletingDestructor@CPSCBase@@QAEPAXI@Z	00af2af0
+?GetComponentCost@CPSCEmitterGeneric@@QAEXHHHH@Z	00b0fbe0
+?CPSCEmitterGeneric_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00b15b20
+?GetComponentCost@CPSCOrbit@@QAEXHHHH@Z	00b16210
+?GetGUIName@CPSCOrbit@NParticleEngine@@QBE?AVCCharString@@XZ	00b17910
+?CPSCOrbit_scalar_deleting_destructor@@YIPAXPAUCPSCOrbit@@HI@Z	00b17930
+?GetComponentCost@CPSCAttractor@@QAEXHHHH@Z	00b17990
+?DatabaseCopy@CPSCAttractor@@QAEXABV1@@Z	00b18060

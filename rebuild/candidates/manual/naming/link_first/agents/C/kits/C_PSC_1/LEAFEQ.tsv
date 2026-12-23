@@ -1,0 +1,14 @@
+address	head_leaf	new_leaf	map_old	map_new
+00af2620	??0CPSCBase@NParticleEngine@@QAE@XZ	??0CPSCBase@NParticleEngine@@QAE@XZ
+00af2af0	?ScalarDeletingDestructor@CPSCBase@@QAEPAXI@Z	??_GCPSCBase@NParticleEngine@@UAEPAXI@Z	?Dtor@CPSCBase@@QAEXXZ	??1CBaseClassNonCopyable@@MAE@XZ
+00af8d50	?GFPackFloat@@YIKMKMMK@Z	?GFPackFloat@@YIKMKMMK@Z
+00b0a060	??1CPSCSplineBase@NParticleEngine@@UAE@XZ	??1CPSCSplineBase@NParticleEngine@@UAE@XZ
+00b0c9c0	??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ	??0CPSCUpdateNormal@NParticleEngine@@QAE@XZ
+00b0ca90	??1CPSCUpdateNormal@NParticleEngine@@UAE@XZ	??1CPSCUpdateNormal@NParticleEngine@@UAE@XZ
+00b0f990	??_GCPSCUpdateNormal@NParticleEngine@@UAEPAXI@Z	??_GCPSCUpdateNormal@NParticleEngine@@UAEPAXI@Z
+00b103f0	??0CPSCEmitterGeneric@NParticleEngine@@QAE@XZ	??0CPSCEmitterGeneric@NParticleEngine@@QAE@XZ
+00b15b20	?CPSCEmitterGeneric_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z	?DestructFirstMember_0075f2b0@@YIXPAX@Z	??1?$CCountedPointer@VCCardinalSpline@@@@QAE@XZ
+00b15b20	?CPSCEmitterGeneric_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z	?CPSCEmitterGeneric_Destruct@@YIXPAX@Z	??1CBaseClassNonCopyable@@MAE@XZ
+00b16eb0	??0CPSCOrbit@NParticleEngine@@QAE@XZ	??0CPSCOrbit@NParticleEngine@@QAE@XZ
+00b17930	?CPSCOrbit_scalar_deleting_destructor@@YIPAXPAUCPSCOrbit@@HI@Z	??_GCPSCOrbit@NParticleEngine@@UAEPAXI@Z	?CPSCOrbit_dtor@@YIXPAUCPSCOrbit@@@Z	??1CBaseClassNonCopyable@@MAE@XZ
+00b18060	?DatabaseCopy@CPSCAttractor@@QAEXABV1@@Z	?DatabaseCopy@CPSCAttractor@NParticleEngine@@UAEXABVCPSCBase@2@@Z
