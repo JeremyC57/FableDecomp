@@ -29,7 +29,6 @@ owner	old	new	target
 00782fe0	?FreeTree_CTreeOwner_00782fe0@CTreeOwner_00782fe0@@QAEXPAUSNode@@@Z	?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Select1st@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@Z	00782fe0
 00782fe0	??1CMember_00a01c10@@QAE@XZ	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10
 00458994	??0CConversationCameraMap@@QAE@XZ	??0?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAE@XZ	00454ad1
-0073d860	??_7CModeBase@@6B@	??_7CModeBase@CTCCreatureModeManager@@6B@	012673cc
 00784180	?DestructMember_00783ff0@@YIXPAX@Z	??1?$map@_KV?$CIntelligentPointer@VCThing@@@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@3@@std@@QAE@XZ	00783ff0
 00458a33	?CGlobalDef_Destruct@@YIXPAX@Z	??1CGlobalDef@@UAE@XZ	00458a4f
 006daec0	?Detach_004da27f@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?$pair@$$CBJVCDefString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCDefString@@@std@@@2@@Z	004da27f

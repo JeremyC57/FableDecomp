@@ -1434,113 +1434,6 @@ index 7bc1a7d45f..f83652ade0 100644
 -}
 \ No newline at end of file
 +template std::map<unsigned __int64, CCombatantInfo, std::less<unsigned __int64 >, std::allocator<std::pair<unsigned __int64 const, CCombatantInfo > > >::~map();
-diff --git a/rebuild/src/compiled/00/73/CModeStandBase_CModeStandBase_0073d860.cpp b/rebuild/src/compiled/00/73/CModeStandBase_CModeStandBase_0073d860.cpp
-index 9a1ca7b624..f8ba0c7a9b 100644
---- a/rebuild/src/compiled/00/73/CModeStandBase_CModeStandBase_0073d860.cpp
-+++ b/rebuild/src/compiled/00/73/CModeStandBase_CModeStandBase_0073d860.cpp
-@@ -1,66 +1,40 @@
--// CModeStandBase::~CModeStandBase() -- release the six stand/walk/jog/run animation counted pointers (last first), destroy PoseAnimName, then the inlined CModeBase destructor (weapon filter's group string and both vtable stores)
--// Leaf: ??1CModeStandBase
--// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pBlock->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pItem->DeleteFunc are the header CCPPointerInfo's (same offsets).
-+// CModeStandBase::~CModeStandBase() -- release the six stand/walk/jog/run animation counted pointers (last first), destroy PoseAnimName, then the inlined
-+//   CModeBase destructor (weapon filter's group string and both vtable stores)
-+// Leaf: ??1CModeStandBase@@UAE@XZ
- // Retail: Fable.exe (TLC, VC7.1) @ 0x0073D860, 278 bytes (`ret`).
-+// Name: Ego_r.pdb and FableWin.pdb, both virtual; was spelt ...@@QAE@XZ (editors ED2 and ED1, 2026-12-23). Slot 0 of the class's table is 0x00863110, which calls this.
- // Callees: operator delete @ 0x00BFE9BC (each count block), ~CCharString @ 0x0099EAE0 (PoseAnimName, the filter's group).
--// Vtables stored: 0x012673CC (CTCCreatureModeManager::CModeBase), 0x0122FFCC (CAnimFilterBase, the filter at +8) -- never
--// CModeStandBase's own.
--// Layout: Ego_r.pdb CModeStandBase (0x68; rebuild/include/engine/CModeStandBase.h has the same offsets as a flat record,
--// so the base/novtable chain is modelled locally as in the landed CModeSleepBed dtor 0x0084B840): IdleCounter +0x1c,
--// FramesToKeepUpdatingMovement +0x20, ForceAddNewAnims +0x24, Max{Run,Jog,Walk}Speed +0x28..+0x30, PoseAnimName +0x34,
--// PStand/PSlowWalk/PWalk/PJog/PRun/PSprintAnimation +0x38..+0x64.
--// Shape: CCountedPointer's inline destructor (re-read the block after the decrement, destroy through the block's
--// pointer-to-member, delete the block, clear both words); a NON-virtual destructor on a `__declspec(novtable)` class.
--void __cdecl operator delete(void* block);          // 0x00BFE9BC
--
--class CCharString { public:
--    void* m_pData;
--    ~CCharString();                                  // 0x0099EAE0
--};
--
--struct CCountedItem { };
--#include "engine/CCountedPointer.h"
--
--
--class CAnimFilterBase { public:                             // vtable 0x0122FFCC
--    virtual void v00();
--    ~CAnimFilterBase() { }
--};
--
--class CAnimFilterOfGroup : public CAnimFilterBase { public:        // vtable 0x01267568 (not stored by the implicit destructor)
--    CCharString   Group;                             // +4
--    unsigned long GroupCRC;                          // +8
--};
--
--class CThing;
--struct CModeBase {                                   // CTCCreatureModeManager::CModeBase, vtable 0x012673CC
--    virtual void v00();
--    CThing*            ParentThing;                  // +0x04
--    CAnimFilterOfGroup WeaponBasedFilter;            // +0x08
--    long               FramesBeforeRemovingSelf;     // +0x14
--    bool               Active;                       // +0x18
--    ~CModeBase() { }
--};
--
--namespace NAnimationEntryBodge { class CAnimEntryLite; }
--
--struct __declspec(novtable) CModeStandBase : CModeBase {
--    long          IdleCounter;                       // +0x1c
--    long          FramesToKeepUpdatingMovement;      // +0x20
--    bool          ForceAddNewAnims;                  // +0x24
--    float         MaxRunSpeed;                       // +0x28
--    float         MaxJogSpeed;                       // +0x2c
--    float         MaxWalkSpeed;                      // +0x30
--    CCharString   PoseAnimName;                      // +0x34
--    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PStandAnimation;      // +0x38
--    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PSlowWalkAnimation;   // +0x40
--    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PWalkAnimation;       // +0x48
--    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PJogAnimation;        // +0x50
--    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PRunAnimation;        // +0x58
--    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PSprintAnimation;     // +0x60
--    ~CModeStandBase();
--};
-+// Vtables stored: 0x012673CC (CTCCreatureModeManager::CModeBase), 0x0122FFCC (CAnimFilterBase, the filter at +8), never CModeStandBase's own: the class is
-+//   abstract and declared `novtable` (as in the landed CModeSleepBed destructor 0x0084B840). The word stands on a forward declaration, so the shared class stays as it is.
-+// Classes: engine/CModeStandBase.h and engine/CTCCreatureModeManager.h (Ego_r.pdb layout, 0x68 bytes); the row's own copies of them are gone.
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
-+#define FABLE_RETAIL_CDEFSTRINGTABLE
-+#define FABLE_RETAIL_CCLASS
-+#define FABLE_RETAIL_BASE_OBJECT
-+#define FABLE_RETAIL_CTHING
-+#define FABLE_RETAIL_CTCBASE
-+#define FABLE_RETAIL_CINTELLIGENTPOINTER
-+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
-+#define FABLE_RETAIL_C3DVECTOR
-+#define FABLE_RETAIL_CMODESTANDBASE
-+#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
-+#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
-+#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
-+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27   // its deleting destructor as 0x0041CCE4
-+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
-+#define FABLE_RETAIL_CMODEBASE_INLINE_DTOR
-+#define FABLE_RETAIL_DRAGONBASE_LIFETIME_PASS29
-+#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
-+#include "fable_string.h"
-+#include "engine/ETCInterfaceType.h"
-+#include "engine/CThing.h"
-+#include "engine/CIntelligentPointer.h"
-+#include "engine/CTCCreatureModeManager.h"
-+#include "engine/CAnimFilterOfGroup.h"
-+class __declspec(novtable) CModeStandBase;
-+#include "engine/CModeStandBase.h"
- 
- CModeStandBase::~CModeStandBase()
- {
--}
-\ No newline at end of file
-+}
 diff --git a/rebuild/src/compiled/00/76/CGuiVarTransferBool_TransferToGui_0076c180.cpp b/rebuild/src/compiled/00/76/CGuiVarTransferBool_TransferToGui_0076c180.cpp
 index 102f202e9d..d57e78346b 100644
 --- a/rebuild/src/compiled/00/76/CGuiVarTransferBool_TransferToGui_0076c180.cpp
@@ -1614,6 +1507,21 @@ index 45b39c5a01..03c71c2a17 100644
 -}
 \ No newline at end of file
 +template void CVectorMap<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long >, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareParamDesc<unsigned long > >::Sort();
+diff --git a/rebuild/src/compiled/00/76/CTCObjectAugmentations_UpdateParticleAttachment_00767da0.cpp b/rebuild/src/compiled/00/76/CTCObjectAugmentations_UpdateParticleAttachment_00767da0.cpp
+index 09aa39d4aa..5be3445dc0 100644
+--- a/rebuild/src/compiled/00/76/CTCObjectAugmentations_UpdateParticleAttachment_00767da0.cpp
++++ b/rebuild/src/compiled/00/76/CTCObjectAugmentations_UpdateParticleAttachment_00767da0.cpp
+@@ -159,8 +159,8 @@ public:
+     CVectorMap() : Dirty(false) { }
+     value_type* LowerBound(const K& key);                     // 0x0040F020 for the TC map
+     void Insert(const value_type& value) { Data.push_back(value); Dirty = true; }
+-    void Sort() { std::sort(Data.begin(), Data.end(), Compare); }
+-    void Update() { if (Dirty) { Sort(); Dirty = false; } }
++    void Sort() { std::sort(Data.begin(), Data.end(), Compare); Dirty = false; }   // 0x0076C180 / 0x0076C380
++    void Update() { if (Dirty) Sort(); }                                           // 0x0076C360 / 0x0076C6B0
+ };
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ namespace NParticleEngine {
 diff --git a/rebuild/src/compiled/00/76/CTCVillage_OnInitialActivate_0076c360.cpp b/rebuild/src/compiled/00/76/CTCVillage_OnInitialActivate_0076c360.cpp
 index 8ddaff3c2e..76fb837b7c 100644
 --- a/rebuild/src/compiled/00/76/CTCVillage_OnInitialActivate_0076c360.cpp
@@ -1696,6 +1604,39 @@ index 3e4ee19993..3c874b5f3e 100644
 -}
 \ No newline at end of file
 +template void CVectorMap<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long >, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareParamDesc<unsigned long > >::Update();
+diff --git a/rebuild/src/compiled/00/76/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_Update_0076c750.cpp b/rebuild/src/compiled/00/76/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_Update_0076c750.cpp
+index 47fd6af009..ccbd771978 100644
+--- a/rebuild/src/compiled/00/76/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_Update_0076c750.cpp
++++ b/rebuild/src/compiled/00/76/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_Update_0076c750.cpp
+@@ -11,7 +11,7 @@
+ // CParticleUpdateCCompareParamDesc<unsigned long> comparators.
+ // Layout: as the constructor 0x006E24D0 / the landed CParticleEmitter: VectorParams +0x04 (data +4/+8, comparator
+ // byte +0x10, Dirty +0x11), UpdateParams +0x14 (data +0x14/+0x18, comparator +0x20, Dirty +0x21).
+-// Shape: each map's inline Sort() -- `if (Dirty) { sort(begin, end, Compare); Dirty = false; }`; the comparator
++// Shape: each map's inline Update() -- `if (Dirty) { sort(begin, end, Compare); Dirty = false; }`; the comparator
+ // byte is zero-extended into the pushed dword.
+ #include "engine/C3DVector.h"
+ 
+@@ -30,7 +30,7 @@ template <class K, class V, class C> class CVectorMap { public:   // retail 16 b
+     CVector<std::pair<K, V> > Data;                   // +0x00
+     C                          Compare;                // +0x0c empty comparator
+     bool                       Dirty;                  // +0x0d
+-    void Sort()
++    void Update()                                     // 0x0076C360 / 0x0076C6B0, inline here
+     {
+         if (Dirty) {
+             std::sort(Data.begin(), Data.end(), Compare);
+@@ -58,8 +58,8 @@ template <class A, class B> class CParticleUpdateParameters { public:        //
+ 
+ template <class A, class B> void CParticleUpdateParameters<A, B>::Update()
+ {
+-    VectorParams.Sort();
+-    UpdateParams.Sort();
++    VectorParams.Update();
++    UpdateParams.Update();
+ }
+ 
+ template void CParticleUpdateParameters<unsigned long, unsigned long>::Update();
 diff --git a/rebuild/src/compiled/00/78/CRetailTreeerase00782fe0_CRetailTreeerase00782fe0_00783e60.cpp b/rebuild/src/compiled/00/78/CRetailTreeerase00782fe0_CRetailTreeerase00782fe0_00783e60.cpp
 index 7077b97631..6a18b8cf5c 100644
 --- a/rebuild/src/compiled/00/78/CRetailTreeerase00782fe0_CRetailTreeerase00782fe0_00783e60.cpp
@@ -2261,6 +2202,18 @@ index 25f405e8b8..fa3983dc09 100644
 -}
 \ No newline at end of file
 +template void std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CIntelligentPointer<CThing > >, std::_Select1st<std::pair<unsigned __int64 const, CIntelligentPointer<CThing > > >, std::less<unsigned __int64 >, std::allocator<std::pair<unsigned __int64 const, CIntelligentPointer<CThing > > > >::_M_erase(std::_Rb_tree_node<std::pair<unsigned __int64 const, CIntelligentPointer<CThing > > >*);
+diff --git a/rebuild/src/compiled/00/7f/CTCLightningNode_FrameUpdate_007f2dc0.cpp b/rebuild/src/compiled/00/7f/CTCLightningNode_FrameUpdate_007f2dc0.cpp
+index 8d03de3c5a..dffa38bed1 100644
+--- a/rebuild/src/compiled/00/7f/CTCLightningNode_FrameUpdate_007f2dc0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCLightningNode_FrameUpdate_007f2dc0.cpp
+@@ -76,6 +76,7 @@
+ #define FABLE_RETAIL_C2DBOXI_CENTRE_RADIUS_OUTOFLINE
+ #define FABLE_RETAIL_CHITPARAMETERS_CTOR
+ #define FABLE_RETAIL_CHITPARAMETERS_ADDDAMAGE
++#define FABLE_RETAIL_STLP_SORT_FASTCALL   // std::sort is __fastcall in retail: the Update copies 0x0076C360 / 0x0076C6B0
+ #define FABLE_RETAIL_CVECTORMAP_INSERT
+ #define FABLE_RETAIL_CVECTORMAP_CTOR
+ #define FABLE_RETAIL_CVECTORMAP_INSERT_FORCEINLINE
 diff --git a/rebuild/src/compiled/00/80/CTCCarryable_OnKill_00801570.cpp b/rebuild/src/compiled/00/80/CTCCarryable_OnKill_00801570.cpp
 index 732b13e07e..26c820e60f 100644
 --- a/rebuild/src/compiled/00/80/CTCCarryable_OnKill_00801570.cpp
