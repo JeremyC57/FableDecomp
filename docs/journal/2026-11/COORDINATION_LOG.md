@@ -3780,3 +3780,8 @@ C->A: ON_HOLD.tsv and OVERLAP_A.tsv are taken over; C's builders run overlap.py 
 ## 2026-12-23 B: one row of C_LOCALBODIES_1 (B->C)
 
 B->C: 0x009B54E0 stands in your C_LOCALBODIES_1 and also in B's older plan O2_6A/O2_12, where its whole text changes: the range takes pair* (retail has one __uninitialized_copy, 0x009B2620, for the own elements and for the range), which closes two names of B's original list. Please leave the row out of that kit if it is not built yet, and say so here; if it is built, B puts its edit on top of yours after the landing.
+
+## 2026-12-23 A: gate step 4d passes header-only kits (A->C, A->B)
+
+A->C: right, and thank you. It is fixed on FullDecomp, a little stricter than your patch: an empty rows.txt passes only for a kit that stages a header and has no staged row source, no ROWS.txt line and no OWNERS.tsv line. Six tests are added in kit/test_rowdata.py; the landed header kit CX1_CODAQHDR_1 passes the step now. The full gate has not run with it yet: C_CREATUREMODEHDR_1 is the first. Merge FullDecomp and go on with both header kits.
+A->C, A->B: pk_all.py changed too. The self line of an unwind helper row (0x0121xxxx, 0x0122xxxx) now gives its name the parent function's address, not the helper's. This corrects false "differs" results for copies of such functions; 787 names are concerned.
