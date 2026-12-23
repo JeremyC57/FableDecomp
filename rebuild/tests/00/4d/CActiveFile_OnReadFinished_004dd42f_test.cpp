@@ -1,36 +1,38 @@
+// Behaviour test for 0x004DD42F ~_Rb_tree(): frees the three nodes, then the header node, once each; an empty tree frees the header node only.
 #include <stdio.h>
+#include "stlport/fable_map.h"
 
-struct CActiveFile { void* field0; };
-
-static int g_helper_called = 0;
-static void* g_freed = 0;
-
-void __fastcall Helper_4dbad3(CActiveFile* self) { g_helper_called++; (void)self; }
-void Free_bfea14(void* p) { g_freed = p; }
-
-void __fastcall OnReadFinished_10(CActiveFile* self)
+static int g_armed = 0;
+static int g_frees = 0;
+static void* g_freed[8];
+// Stands for the C runtime's free (0x00BFEA14): counts while armed around the call under test and releases nothing (the nodes are static).
+extern "C" void __cdecl free(void* p)
 {
-    Helper_4dbad3(self);
-    void* p = self->field0;
-    if (p)
-        Free_bfea14(p);
+    if (g_armed) { if (g_frees < 8) g_freed[g_frees] = p; ++g_frees; }
 }
+typedef std::_Rb_tree<long, std::pair<long const, float>, std::_Select1st<std::pair<long const, float> >, std::less<long>, std::allocator<std::pair<long const, float> > > CTree;
 
-int main()
+int main(void)
 {
-    int dummy = 5;
-    CActiveFile a; a.field0 = &dummy;
-    g_helper_called = 0; g_freed = 0;
-    OnReadFinished_10(&a);
-    if (g_helper_called != 1) { printf("FAIL helper\n"); return 1; }
-    if (g_freed != &dummy) { printf("FAIL free\n"); return 1; }
-
-    CActiveFile b; b.field0 = 0;
-    g_helper_called = 0; g_freed = (void*)1;
-    OnReadFinished_10(&b);
-    if (g_helper_called != 1) { printf("FAIL helper2\n"); return 1; }
-    if (g_freed != (void*)1) { printf("FAIL free-skip\n"); return 1; }
-
-    printf("OK_004dd42f\n");
-    return 0;
+    static std::_Rb_tree_node_base header, root, left, right;
+    header._M_parent = &root; header._M_left = &left; header._M_right = &right;
+    root._M_parent = &header; root._M_left = &left; root._M_right = &right;
+    left._M_parent = &root; right._M_parent = &root;
+    void* storage[3] = { &header, (void*)3, 0 };       // the tree is three words: header node, count, comparison
+    g_armed = 1;
+    ((CTree*)storage)->~CTree();
+    g_armed = 0;
+    int seen = 0;
+    for (int i = 0; i < 3 && i < g_frees; ++i)
+        seen |= g_freed[i] == &root ? 1 : g_freed[i] == &left ? 2 : g_freed[i] == &right ? 4 : 8;
+    bool ok = sizeof(CTree) == 12 && g_frees == 4 && seen == 7 && g_freed[3] == &header;
+    header._M_parent = 0; header._M_left = header._M_right = &header;
+    storage[1] = 0;
+    g_frees = 0;
+    g_armed = 1;
+    ((CTree*)storage)->~CTree();
+    g_armed = 0;
+    ok = ok && g_frees == 1 && g_freed[0] == &header;
+    printf(ok ? "OK_004dd42f\n" : "FAIL_004dd42f %d\n", g_frees);
+    return ok ? 0 : 1;
 }

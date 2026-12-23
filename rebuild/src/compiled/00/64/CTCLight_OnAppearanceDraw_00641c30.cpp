@@ -7,10 +7,11 @@
 //   Globals MESH_LIGHT_POINT_NAME 0x013BACC8, MESH_FLARE_POINT_NAME 0x013BACCC; floats 0.35f 0x0125A264, 1.0f 0x0122DED8.
 // Shape: for a class-2 thing the fallback position is the interpolated physics position + facing * 0.35, lifted 1.0 in Z; otherwise
 //   CThing::GetPos().
-// Same-TU callee: CTCLight::DrawLight 0x006414A0 is defined first in retail's CTCLight.cpp. Its body below is the landed row's text,
-//   unchanged (rebuild/src/compiled/00/64/CTCLight_DrawLight_006414a0.cpp, byte-proven; this file also grades RELOCATION_MATCH against
-//   0x006414A0). With the body visible VC7.1 knows the `const C3DVector&` argument does not escape and keeps the fallback position in
+// Same-TU callee: CTCLight::DrawLight 0x006414A0 is defined first in retail's CTCLight.cpp, and so here; the row of 0x006414A0 includes this
+//   file. With the body visible VC7.1 knows the `const C3DVector&` argument does not escape and keeps the fallback position in
 //   registers through the if / else (stored once at the merge); with a declaration only the row is DIFFER(502v490).
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
 #define FABLE_RETAIL_CTCPHYSICSBASE_INTERPOLATED_POSITION
 #define FABLE_RETAIL_CTCPHYSICSBASE_INTERPOLATED_POSITION_BODY
 #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPERNAMES

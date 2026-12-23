@@ -1,0 +1,6 @@
+004ecafd.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 2 BAD notes 1
+  0 BAD 0042d9a0 ?v00@CDefPointeeBase@@UAEXXZ want ??_ECDefPointeeBase@@UAEPAXI@Z;??_GCDefPointeeBase@@UAEPAXI@Z
+  1 BAD 0042d930 ??_ECDefPointeeBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (34; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 0042d940 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 9, 2 emitted (our table is short)
+GATE2 BAD

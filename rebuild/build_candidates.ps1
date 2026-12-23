@@ -42953,7 +42953,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd32b'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4d/CActiveFile_OnReadFinished_004dd32b.cpp'
         TestSource = '00/4d/CActiveFile_OnReadFinished_004dd32b_test.cpp'
         PassPattern = 'OK_004dd32b'
@@ -42981,14 +42981,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd42f'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4d/CActiveFile_OnReadFinished_004dd42f.cpp'
         TestSource = '00/4d/CActiveFile_OnReadFinished_004dd42f_test.cpp'
         PassPattern = 'OK_004dd42f'
     }
     [pscustomobject]@{
         Address = '004dd470'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4d/CActiveFile_OnReadFinished_004dd470.cpp'
         TestSource = '00/4d/CActiveFile_OnReadFinished_004dd470_test.cpp'
         PassPattern = 'OK_004dd470'
@@ -43030,7 +43030,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e6df5'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4e/CActiveFile_OnReadFinished_004e6df5.cpp'
         TestSource = '00/4e/CActiveFile_OnReadFinished_004e6df5_test.cpp'
         PassPattern = 'OK_004e6df5'
@@ -88006,7 +88006,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0090b7d0'
-        Module = 'std::list<LHNetworkLib::DatagrammPacket*,std::allocator<LHNetworkLib::DatagrammPacket*>>'
+        Module = 'std'
         Source = '00/90/stdlistLHNetworkLibDatagrammPacketstdallocatorLHNetworkLibDatagrammPacket_list_0090b7d0.cpp'
         TestSource = '00/90/stdlistLHNetworkLibDatagrammPacketstdallocatorLHNetworkLibDatagrammPacket_list_0090b7d0_test.cpp'
         PassPattern = 'PASS_0090b7d0'
@@ -94258,7 +94258,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004df974'
-        Module = 'std::map<T_004df974>'
+        Module = 'std'
         Source = '00/4d/std_map_T_004df974_map_004df974.cpp'
         TestSource = '00/4d/std_map_T_004df974_map_004df974_test.cpp'
         PassPattern = '004df974_TEST PASS'
@@ -124858,7 +124858,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dbb49'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4d/global_Alloc24ByteStruct10_004dbb49.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct10_004dbb49_test.cpp'
         PassPattern = 'ALLOC22_004dbb49_PASS'
@@ -125355,7 +125355,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd446'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4d/global_TextureFormatHandler13_004dd446.cpp'
         TestSource = '00/4d/global_TextureFormatHandler13_004dd446_test.cpp'
         PassPattern = 'LISTINIT_004dd446_PASS'

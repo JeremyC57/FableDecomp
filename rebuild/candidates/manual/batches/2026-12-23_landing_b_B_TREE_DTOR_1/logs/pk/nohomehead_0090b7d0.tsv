@@ -1,0 +1,4 @@
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PAUDatagrammPacket@LHNetworkLib@@@std@@U12@V?$allocator@U?$_List_node@PAUDatagrammPacket@LHNetworkLib@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ
+?clear@?$_List_base@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAEXPAU?$_List_node@PAUDatagrammPacket@LHNetworkLib@@@2@I@Z

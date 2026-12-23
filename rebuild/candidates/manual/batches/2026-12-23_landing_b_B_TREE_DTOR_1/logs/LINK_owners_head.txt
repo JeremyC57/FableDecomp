@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+004bbf00.obj : error LNK2005: "public: class C3DVector __thiscall CTCPhysicsBase::GetPosition(float)const " (?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z) already defined in 0049d150.obj
+00641c30.obj : error LNK2005: "public: class C3DVector __thiscall CTCPhysicsBase::GetPosition(float)const " (?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z) already defined in 0049d150.obj
+00641c30.obj : error LNK2005: "protected: void __thiscall CTCLight::DrawLight(long,class C3DVector const &,class NGraphicAppearance::CTCGraphicAppearance &,class NGraphicAppearance::CGraphicAppearanceDrawInfo const &)" (?DrawLight@CTCLight@@IAEXJABVC3DVector@@AAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@4@@Z) already defined in 006414a0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_b_B_TREE_DTOR_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -1,0 +1,28 @@
+addr       parity           behav  name
+0049d150   MATCH            PASS   GetPosition
+004df974   RELOCATION_MATCH PASS   map
+006414a0   RELOCATION_MATCH PASS   DrawLight
+
+WINS: 3
+  0049d150 MATCH CTCPhysicsBase::?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z
+  004df974 RELOCATION_MATCH std::??0?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@QAE@XZ
+  006414a0 RELOCATION_MATCH CTCLight::?DrawLight@CTCLight@@IAEXJABVC3DVector@@AAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@4@@Z
+addr       parity           behav  name
+004dbb49   RELOCATION_MATCH PASS   _Rb_tree_base
+004e0a1f   RELOCATION_MATCH PASS   ~CFireEffectCreationSet
+00641c30   RELOCATION_MATCH PASS   OnAppearanceDraw
+
+WINS: 3
+  004dbb49 RELOCATION_MATCH std::??0?$_Rb_tree_base@U?$pair@$$CBVCDefString@@J@std@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCDefString@@J@std@@@1@@Z
+  004e0a1f RELOCATION_MATCH CFireEffectCreationSet::??1CFireEffectCreationSet@@UAE@XZ
+  00641c30 RELOCATION_MATCH CTCLight::?OnAppearanceDraw@CTCLight@@UAE_NAAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@3@@Z
+addr       parity           behav  name
+004dd446   RELOCATION_MATCH PASS   _Rb_tree
+004e0a32   WARN STANDIN_LEAF ??_GCFireEffectCreationSet@@UAEPAXI@Z (catalog CFireEffectCreationSet::`scalar_deleting_destructor'; names another function)
+004e0a32   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090b7d0   RELOCATION_MATCH PASS   ~_List_base
+
+WINS: 3
+  004dd446 RELOCATION_MATCH std::??0?$_Rb_tree@VCDefString@@U?$pair@$$CBVCDefString@@J@std@@U?$_Select1st@U?$pair@$$CBVCDefString@@J@std@@@3@V?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@3@@std@@QAE@ABV?$CCompareDefString@J@@ABV?$allocator@U?$pair@$$CBVCDefString@@J@std@@@1@@Z
+  004e0a32 RELOCATION_MATCH CFireEffectCreationSet::??_GCFireEffectCreationSet@@UAEPAXI@Z
+  0090b7d0 RELOCATION_MATCH std::??1?$_List_base@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ

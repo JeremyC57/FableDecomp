@@ -1,6 +1,6 @@
 // CPersistContext::Transfer<CFireEffectCreationSet>(CFireEffectCreationSet& value) -- binary-only, unnamed transfer of a
 // fire-effect creation set: CRC check, a default traits value, then read or write the ContainmentMap by mode
-// Leaf: ??$Transfer@VCFireEffectCreationSet@@@CPersistContext@@
+// Leaf: ??$Transfer@VCFireEffectCreationSet@@@CPersistContext@@QAEXAAVCFireEffectCreationSet@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004E59E1, 88 bytes, `leave ; ret 4`; one caller, CFlammableDef::Transfer (call at
 // 0x004E59D7, ecx = the context, the pushed field is CFlammableDef +0x38 = Ego_r.pdb CFlammableDef::EffectCreationSet).
 // Identity: Ego_r.pdb has Transfer<CFireEffectCreationSet>(const char*, CFireEffectCreationSet&[, const&]) and the
@@ -12,27 +12,21 @@
 // CFireEffectCreationSet (constructor 0x004E0A05; Ego_r.pdb layout: an 8-byte base, then
 // map<CDefString,long,CCompareDefString<long> > ContainmentMap +8); Mode 2: GFSerialiseMapBinaryIn(*PLoadStream,
 // value.ContainmentMap) (0x004E5A76, PDB-exact template), Mode 3: GFSerialiseMapBinaryOut(*PSaveStream,
-// value.ContainmentMap) (0x004E5A39); then the traits value's destructor inlines: the map (0x004DD470) and the base
+// value.ContainmentMap) (0x004E5A39); then the traits value's destructor inlines: the map's tree (0x004DD470) and the base
 // (0x0099A410).
 // Shape: the frame-pointer module (`leave`), the mode decoded with `dec ; dec ; je ; dec ; jne`.
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 class CMemoryDataInputStream;
 class CDataOutputStream;
-class CDefString;
-template <class T> class CCompareDefString;
-
-namespace std {
-template <class T> class allocator;
-template <class T1, class T2> struct pair;
-template <class K, class V, class C, class A> class map {
-public:
-    unsigned char _body[12];                            // STLport _Rb_tree: header, node count, comparator
-    ~map();                                             // 0x004DD470 for the ContainmentMap type
-};
-}
-typedef std::map<CDefString, long, CCompareDefString<long>, std::allocator<std::pair<const CDefString, long> > >
-    TContainmentMap;
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#include "stlport/fable_map.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_COMPARE_FRIEND
+#define FABLE_RETAIL_CFIREEFFECTCREATIONSET_CTOR_DECL
+#include "engine/CFireEffectCreationSet.h"              // the set, its base CInitBaseClass and the map
 
 template <class V, class K, class C>
 void __fastcall GFSerialiseMapBinaryIn(CMemoryDataInputStream& stream,
@@ -40,16 +34,6 @@ void __fastcall GFSerialiseMapBinaryIn(CMemoryDataInputStream& stream,
 template <class V, class K, class C>
 void __fastcall GFSerialiseMapBinaryOut(CDataOutputStream& stream,
     const std::map<K, V, C, std::allocator<std::pair<const K, V> > >& value);           // 0x004E5A39 for <long,CDefString>
-
-// The 8-byte base (C32X, h12 caller respell): the shared engine/CInitBaseClass.h, whose destructor 0x0099A410 is virtual
-// (Ego_r.pdb + FableWin.pdb ??1CInitBaseClass@@UAE@XZ; CBaseClass's destructor is virtual), not a local non-virtual stand-in.
-#include "engine/CInitBaseClass.h"
-
-class CFireEffectCreationSet : public CInitBaseClass {
-public:
-    TContainmentMap ContainmentMap;                     // +0x08
-    CFireEffectCreationSet();                           // 0x004E0A05
-};
 
 template <class T> class CPersistTraits;
 template <> class CPersistTraits<CFireEffectCreationSet> {
@@ -93,3 +77,4 @@ void CPersistContext::Transfer<CFireEffectCreationSet>(CFireEffectCreationSet& v
         break;
     }
 }
+#pragma optimize("y", on)   // the template members of the map take the state at the end of the file; retail's copies have no frame pointer

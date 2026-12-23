@@ -1,8 +1,8 @@
 // CObjectAugmentationsDef::~CObjectAugmentationsDef() -- destroy the trail-attachment string, the two sound maps, the two long vectors and the particle map in reverse order, then the inlined CDefPointeeBase destructor (vtable store + root-destructor tail jump)
-// Leaf: ??1CObjectAugmentationsDef
+// Leaf: ??1CObjectAugmentationsDef@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004ECAFD, length 80 bytes.
-// Callees: CCharString::~CCharString @ 0x0099EAE0, the map<EObjectAugmentationType, CDefString> destructor @ 0x004DD32B
-// twice (labelled "CActiveFile::OnReadFinished", propagated), free @ 0x00BFEA14 twice (the inline vector<long>
+// Callees: CCharString::~CCharString @ 0x0099EAE0, ~_Rb_tree @ 0x004DD32B of the two map<EObjectAugmentationType, CDefString> (~map is empty)
+// twice, free @ 0x00BFEA14 twice (the inline vector<long>
 // destructors), the map<EObjectAugmentationType, CObjectAugmentationParticleSet> destructor @ 0x004EB98F, the def root
 // destructor @ 0x009FC550 (tail jump; labelled "~CMemoryBlock"). Evidence: the only caller is the scalar deleting
 // destructor @ 0x004ECAE1, slot 0 of CObjectAugmentationsDef's vtable 0x01243974 (rtti-vtables.tsv); the catalog label
@@ -15,6 +15,9 @@
 // member destructors and right before the base-destructor tail jump.
 #include "fable_compiler.h"
 #pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#include "stlport/fable_map.h"
+#include "engine/EObjectAugmentationType.h"
 
 extern "C" void __cdecl free(void* block);         // 0x00BFEA14
 
@@ -38,12 +41,8 @@ struct CAugmentationParticleMap {                  // retail map<EObjectAugmenta
     unsigned long m_compare;
     ~CAugmentationParticleMap();                   // 0x004EB98F
 };
-struct CAugmentationSoundMap {                     // retail map<EObjectAugmentationType, CDefString>
-    void*         m_pHeader;
-    unsigned long m_count;
-    unsigned long m_compare;
-    ~CAugmentationSoundMap();                      // 0x004DD32B
-};
+class CDefString;
+typedef std::map<EObjectAugmentationType, CDefString> CAugmentationSoundMap;   // Ego_r.pdb / FableWin.pdb type; its tree destructor is 0x004DD32B
 struct CLongVector {                               // retail vector<long>: first / last / end
     long* m_pFirst;
     long* m_pLast;

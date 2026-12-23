@@ -1,13 +1,9 @@
-// std::list<LHNetworkLib::DatagrammPacket*>::~list() -- STLport 4.6 list destructor: free every node, reset the header to empty, then free the header node
-// Leaf: ??1?$list@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0090B7D0, thiscall, plain `ret` (the node loop calls free 0x00BFEA14 inline; no element destructor).
-// Name (LF3 link-first, 2026-12-19): the landed caller 0x0090AA40 binds this exact spelling here; FableWin.pdb carries it (one PDB set, used as proven;
-//   list<T, allocator<T> > mangles alike in Dinkumware and STLport). Was the shared stand-in ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z
-//   (55 byte-identical list destructors, a strong duplicate).
-// Model: explicit instantiation of the shared header's destructor, the landed 0x004B8940 form without the out-of-line clear
-//   (FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST: clear + free in ~list).
+// std::_List_base<LHNetworkLib::DatagrammPacket*, std::allocator<LHNetworkLib::DatagrammPacket* > >::~_List_base() -- STLport 4.6 list base destructor: free every node, then the sentinel
+// Leaf: ??1?$_List_base@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0090B7D0, 62 bytes, thiscall.
+// Element type: LSocketServer::ListOfUDPDatagramms; called by ~LSocketServer 0x0090AA40.
+// Model: explicit instantiation of the shared header (as the landed 0x00436900).
 #define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
 #include "stlport/fable_containers.h"
 namespace LHNetworkLib { struct DatagrammPacket; }
-template std::list<LHNetworkLib::DatagrammPacket*, std::allocator<LHNetworkLib::DatagrammPacket* > >::~list();
+template std::_List_base<LHNetworkLib::DatagrammPacket*, std::allocator<LHNetworkLib::DatagrammPacket* > >::~_List_base();

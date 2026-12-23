@@ -1,0 +1,5 @@
+??0?$CPersistTraits@VCFireEffectCreationSet@@@@QAE@XZ
+??1?$CPersistTraits@VCFireEffectCreationSet@@@@QAE@XZ
+??1?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@QAE@XZ
+?TransferBinaryIn@?$CPersistTraits@VCFireEffectCreationSet@@@@QAEXAAVCMemoryDataInputStream@@AAVCFireEffectCreationSet@@@Z
+?TransferBinaryOut@?$CPersistTraits@VCFireEffectCreationSet@@@@QAEXAAVCDataOutputStream@@ABVCFireEffectCreationSet@@@Z

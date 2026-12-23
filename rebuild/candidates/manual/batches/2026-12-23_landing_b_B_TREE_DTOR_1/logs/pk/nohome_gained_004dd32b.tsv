@@ -1,0 +1,5 @@
+??$_Destroy@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@std@@YAXPAU?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@0@@Z
+??1?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@2@I@Z

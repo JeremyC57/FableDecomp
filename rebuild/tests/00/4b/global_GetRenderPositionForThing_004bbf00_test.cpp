@@ -1,47 +1,21 @@
-// Behaviour test for 0x004BBF00 GetRenderPositionForThing(thing, t): the physics position interpolated from the old
-// position by t (exactly Position when t == 1), plus the physics render Z offset when the thing is a creature (type 2).
-#include <cstdio>
-
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector() {}
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
-    C3DVector operator-(const C3DVector& o) const { return C3DVector(X - o.X, Y - o.Y, Z - o.Z); }
-    C3DVector operator+(const C3DVector& o) const { return C3DVector(X + o.X, Y + o.Y, Z + o.Z); }
-    C3DVector operator*(float s) const { return C3DVector(X * s, Y * s, Z * s); }
-};
-class CTCPhysicsBase { public:
-    C3DVector Position, OldPosition;
-    float ZOffset;
-    int calls;
-    virtual float GetRenderZOffset(float t) const { const_cast<CTCPhysicsBase*>(this)->calls++; return ZOffset * t; }
-    C3DVector GetPosition(float t) const { return t == 1.0f ? Position : (Position - OldPosition) * t + OldPosition; }
-    virtual ~CTCPhysicsBase() {}
-};
-class CThing { public: unsigned char ThingType; CTCPhysicsBase* PhysicsTC; };
-
-static C3DVector GetRenderPositionForThing(const CThing& thing, float t)
-{
-    const CTCPhysicsBase* physics = thing.PhysicsTC;
-    C3DVector pos = physics->GetPosition(t);
-    if (thing.ThingType == 2)
-        pos.Z += physics->GetRenderZOffset(t);
-    return pos;
-}
-
+// 0x004BBF00 GetRenderPositionForThing: the row's function on the real CThing / CTCPhysicsBase layouts; slot 79 (GetRenderZOffset) is a recording member
+#include "../src/compiled/00/4b/global_GetRenderPositionForThing_004bbf00.cpp"
+#include <stdio.h>
+static int g_calls;
+struct SOffset { float Get(float t) const { ++g_calls; return 8.0f * t; } };
+static bool Is(const C3DVector& v, float x, float y, float z) { return v.X == x && v.Y == y && v.Z == z; }
 int main()
 {
-    CTCPhysicsBase p; p.Position = C3DVector(10.0f, 20.0f, 30.0f); p.OldPosition = C3DVector(0.0f, 4.0f, 6.0f);
-    p.ZOffset = 8.0f; p.calls = 0;
-    CThing obj = { 1, &p };
-    C3DVector a = GetRenderPositionForThing(obj, 1.0f);
-    C3DVector b = GetRenderPositionForThing(obj, 0.5f);
-    if (a.X != 10.0f || a.Y != 20.0f || a.Z != 30.0f || b.X != 5.0f || b.Y != 12.0f || b.Z != 18.0f || p.calls != 0) {
-        std::printf("004bbf00_TEST FAIL\n"); return 1;
-    }
-    CThing creature = { 2, &p };
-    C3DVector c = GetRenderPositionForThing(creature, 0.5f);
-    if (c.X != 5.0f || c.Y != 12.0f || c.Z != 22.0f || p.calls != 1) { std::printf("004bbf00_TEST FAIL\n"); return 1; }
-    std::printf("004bbf00_TEST PASS\n");
-    return 0;
+    void* table[128] = { 0 }; float body[0x400 / 4] = { 0 }; unsigned char thing[0x200] = { 0 };
+    float (SOffset::*get)(float) const = &SOffset::Get; table[79] = *(void**)&get;
+    *(void***)body = table;
+    body[0x0C / 4] = 10.0f; body[0x10 / 4] = 20.0f; body[0x14 / 4] = 30.0f;       // Position
+    body[0x18 / 4] = 0.0f; body[0x1C / 4] = 4.0f; body[0x20 / 4] = 6.0f;          // OldPosition
+    *(void**)(thing + 0x60) = body; thing[0x10] = 1;
+    const CThing& t = *(const CThing*)thing;
+    bool ok = Is(CallGetRenderPositionForThing(t, 1.0f), 10.0f, 20.0f, 30.0f) && Is(CallGetRenderPositionForThing(t, 0.5f), 5.0f, 12.0f, 18.0f) && g_calls == 0;
+    thing[0x10] = 2;                                                              // a creature
+    ok = ok && Is(CallGetRenderPositionForThing(t, 0.5f), 5.0f, 12.0f, 22.0f) && g_calls == 1;
+    printf(ok ? "004bbf00_TEST PASS\n" : "004bbf00_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

@@ -128,12 +128,9 @@ class CTCInventory { public:
     void OpenInventoryShortcut(long shortcut);    // 0x0058E99F ?OpenInventoryShortcut@CTCInventory@@QAEXJ@Z
 };
 class CThingPlayerCreature : public CThing { };
-// IS_THING_ALIVE<CThingPlayerCreature*> 0x0043DBD0: the header template, visible here and out of line as in retail (as the landed
-// 0x0056FBED), so VC7.1 knows the hero is only read through the reference and keeps it in esi.
-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)
-{
-    return thing != 0 && thing->IsDead() == 0;
-}
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER   // 0x0043DBD0, called with a visible body (VC7.1 then knows the reference is not kept)
+#include "engine/ThingAlive.h"
 class CPlayer {
 public:
     CThingPlayerCreature* GetPControlledCreature() const;                     // 0x00487DC0

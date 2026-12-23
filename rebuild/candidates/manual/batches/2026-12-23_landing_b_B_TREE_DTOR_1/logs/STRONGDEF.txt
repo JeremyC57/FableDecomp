@@ -1,0 +1,36 @@
+SAME	0x0049D150 new self (pickany) v 0x004BBF00 (pickany): ?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z [comdat_cmp IDENTICAL]
+SAME	0x0049D150 new self (pickany) v 0x006414A0 (pickany): ?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z [comdat_cmp IDENTICAL]
+SAME	0x0049D150 new self (pickany) v 0x00641C30 (pickany): ?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z [comdat_cmp IDENTICAL]
+SAME	0x0049D150 new self (pickany) v 0x00705240 (pickany): ?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z [comdat_cmp IDENTICAL]
+SAME	0x0049D150 new self (pickany) v 0x007EA2F0 (pickany): ?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z [comdat_cmp IDENTICAL]
+SAME	0x0049D150 new self (pickany) v 0x007EA580 (pickany): ?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z [comdat_cmp IDENTICAL]
+SAME	0x0049D150 new self (pickany) v 0x00837B30 (pickany): ?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z [comdat_cmp IDENTICAL]
+SAME	0x0049D150 new self (pickany) v 0x0083B6B0 (pickany): ?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z [comdat_cmp IDENTICAL]
+SAME	0x0049D150 new self (pickany) v 0x0083DC80 (pickany): ?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z [comdat_cmp IDENTICAL]
+SAME	0x004DBB49 new self (pickany) v 0x004DD446 (pickany): ??0?$_Rb_tree_base@U?$pair@$$CBVCDefString@@J@std@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@2@@std@@QAE@A [comdat_cmp IDENTICAL]
+SAME	0x004DBB49 new self (pickany) v 0x004DF974 (pickany): ??0?$_Rb_tree_base@U?$pair@$$CBVCDefString@@J@std@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@2@@std@@QAE@A [comdat_cmp IDENTICAL]
+SAME	0x004DBB49 new self (pickany) v 0x004E0A05 (pickany): ??0?$_Rb_tree_base@U?$pair@$$CBVCDefString@@J@std@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@2@@std@@QAE@A [comdat_cmp IDENTICAL]
+SAME	0x004DBB49 new self (pickany) v 0x004E0A32 (pickany): ??0?$_Rb_tree_base@U?$pair@$$CBVCDefString@@J@std@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@2@@std@@QAE@A [comdat_cmp IDENTICAL]
+SAME	0x004DD446 new self (pickany) v 0x004DF974 (pickany): ??0?$_Rb_tree@VCDefString@@U?$pair@$$CBVCDefString@@J@std@@U?$_Select1st@U?$pair@$$CBVCDefString@@J@std@@@3@V? [comdat_cmp IDENTICAL]
+SAME	0x004DD446 new self (pickany) v 0x004E0A05 (pickany): ??0?$_Rb_tree@VCDefString@@U?$pair@$$CBVCDefString@@J@std@@U?$_Select1st@U?$pair@$$CBVCDefString@@J@std@@@3@V? [comdat_cmp IDENTICAL]
+SAME	0x004DD446 new self (pickany) v 0x004E0A32 (pickany): ??0?$_Rb_tree@VCDefString@@U?$pair@$$CBVCDefString@@J@std@@U?$_Select1st@U?$pair@$$CBVCDefString@@J@std@@@3@V? [comdat_cmp IDENTICAL]
+SAME	0x004DD470 new self (pickany) v 0x004DF974 (pickany): ??1?$_Rb_tree@VCDefString@@U?$pair@$$CBVCDefString@@J@std@@U?$_Select1st@U?$pair@$$CBVCDefString@@J@std@@@3@V? [comdat_cmp IDENTICAL]
+SAME	0x004DD470 new self (pickany) v 0x004E0A05 (pickany): ??1?$_Rb_tree@VCDefString@@U?$pair@$$CBVCDefString@@J@std@@U?$_Select1st@U?$pair@$$CBVCDefString@@J@std@@@3@V? [comdat_cmp IDENTICAL]
+SAME	0x004DD470 new self (pickany) v 0x004E0A32 (pickany): ??1?$_Rb_tree@VCDefString@@U?$pair@$$CBVCDefString@@J@std@@U?$_Select1st@U?$pair@$$CBVCDefString@@J@std@@@3@V? [comdat_cmp IDENTICAL]
+SAME	0x004DF974 new self (pickany) v 0x004E0A05 (pickany): ??0?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x004DF974 new self (pickany) v 0x004E0A32 (pickany): ??0?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x004E0A1F new self (pickany) v 0x004E59E1 (pickany): ??1CFireEffectCreationSet@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x004E6DF5 new self (pickany) v 0x005B7049 (pickany): ??1?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@ [comdat_cmp IDENTICAL]
+HEAD	006414a0 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	006414a0 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	006414a0 (pickany) v 0x00642000 (strong): ??0CEnginePrimitiveLight@@QAE@_KABVC3DVector@@ABVCRGBColour@@MMW4EEngineInterpolationSet@@K@Z
+HEAD	006414a0 (pickany) v 0x00642390 (strong): ??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@1@J@Z
+HEAD	006414a0 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	006414a0 (pickany) v 0x00405F70 (strong): ??XCRGBFloatColour@@QAEAAV0@M@Z
+HEAD	00641c30 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00641c30 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	00641c30 (pickany) v 0x00642000 (strong): ??0CEnginePrimitiveLight@@QAE@_KABVC3DVector@@ABVCRGBColour@@MMW4EEngineInterpolationSet@@K@Z
+HEAD	00641c30 (pickany) v 0x00642390 (strong): ??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@1@J@Z
+HEAD	00641c30 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	00641c30 (pickany) v 0x00405F70 (strong): ??XCRGBFloatColour@@QAEAAV0@M@Z
+HEAD	00689df0 (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z

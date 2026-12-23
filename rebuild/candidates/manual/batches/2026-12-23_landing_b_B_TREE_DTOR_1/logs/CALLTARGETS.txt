@@ -1,0 +1,8 @@
+stand-in 004e284b -> 0044c0c0 ??0CBase_0044c0c0@@QAE@XZ | home self ??0CSubDefClassBase@@QAE@XZ
+stand-in 004e59e1 -> 004e5a39 ??$GFSerialiseMapBinaryOut@JVCDefString@@V?$CCompareDefString@J@@@@YIX | home self ?WriteState_004e5a39@@YIXPAVCDataOutputStream@@PAUSTree@@@Z
+stand-in 004ecafd -> 004eb98f ??1CAugmentationParticleMap@@QAE@XZ | home self ??1list_T_004eb98f@std@@QAE@XZ
+stand-in 00689df0 -> 009f1760 ?Copy@CMemoryBuffer@@QAEXKPBX@Z | home self ?AddData@CGameEvent@@QAEXJPBX@Z
+stand-in 00689df0 -> 0068a01d $notRedefined$4410 | home self $notRedefined$4401
+stand-in 0090aa40 -> 008f9f50 ??1?$_List_base@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNet | home self ??1?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLi
+stand-in 0090aa40 -> 008f9f50 ??1?$_List_base@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNet | home self ??1?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLi
+CALLTARGETS B_TREE_DTOR_1: 357 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

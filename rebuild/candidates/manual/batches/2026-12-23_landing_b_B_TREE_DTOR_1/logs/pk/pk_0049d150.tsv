@@ -1,0 +1,6 @@
+# leaf ?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?EmitGetPosition@?A0x8c1d3c73@@YAP8CTCPhysicsBase@@BE?AVC3DVector@@M@ZXZ

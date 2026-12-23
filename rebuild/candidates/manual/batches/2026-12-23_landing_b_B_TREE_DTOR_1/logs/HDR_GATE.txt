@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/4b/global_GetRenderPositionForThing_004bbf00_test.cpp: new local class SOffset (no shared header)
+NOTE	rebuild/src/compiled/00/90/LHNetworkLibLSocketServer_LSocketServer_0090aa40.cpp: new local class _List_base (no shared header)

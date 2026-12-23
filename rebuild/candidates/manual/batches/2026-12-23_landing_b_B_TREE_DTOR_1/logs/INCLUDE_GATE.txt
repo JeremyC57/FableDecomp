@@ -1,0 +1,5 @@
+includer	004e0a32	rebuild/src/compiled/00/4e/CFireEffectCreationSet_scalardeletingdestructor_004e0a32.cpp	../src/compiled/00/4e/CFireEffectCreationSet_CFireEffectCreationSet_004e0a05.cpp	rebuild/src/compiled/00/4e/CFireEffectCreationSet_CFireEffectCreationSet_004e0a05.cpp	carried
+includer	006414a0	rebuild/src/compiled/00/64/CTCLight_DrawLight_006414a0.cpp	../src/compiled/00/64/CTCLight_OnAppearanceDraw_00641c30.cpp	rebuild/src/compiled/00/64/CTCLight_OnAppearanceDraw_00641c30.cpp	carried
+includer	0049d150	rebuild/tests/00/49/CTCPhysicsBase_GetPosition_0049d150_test.cpp	../src/compiled/00/49/CTCPhysicsBase_GetPosition_0049d150.cpp	rebuild/src/compiled/00/49/CTCPhysicsBase_GetPosition_0049d150.cpp	carried
+includer	004bbf00	rebuild/tests/00/4b/global_GetRenderPositionForThing_004bbf00_test.cpp	../src/compiled/00/4b/global_GetRenderPositionForThing_004bbf00.cpp	rebuild/src/compiled/00/4b/global_GetRenderPositionForThing_004bbf00.cpp	carried
+include_gate: 32 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 4 src/compiled include(s) checked in 43 file(s)

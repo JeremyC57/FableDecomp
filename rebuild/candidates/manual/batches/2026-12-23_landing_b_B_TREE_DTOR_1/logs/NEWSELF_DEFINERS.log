@@ -1,0 +1,19 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 38495 landed candidate objects
+orphan check: preprocessor cache 39726 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 38495 hits (1231 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0?$_Rb_tree@VCDefString@@U?$pair@$$CBVCDefString@@J@std@@U?$_Select1st@U?$pair@$$CBVCDefString@@J@std@@@3@V?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@3@@std@@QAE@ABV?$CCompareDefString@J@@ABV?$allocator@U?$pair@$$CBVCDefString@@J@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree_base@U?$pair@$$CBVCDefString@@J@std@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCDefString@@J@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_List_base@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_Rb_tree@JU?$pair@$$CBJM@std@@U?$_Select1st@U?$pair@$$CBJM@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJM@std@@@2@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$_Rb_tree@VCDefString@@U?$pair@$$CBVCDefString@@J@std@@U?$_Select1st@U?$pair@$$CBVCDefString@@J@std@@@3@V?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@3@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CDefPointeeBase_Derived_004e27e0@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CFireEffectCreationSet@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1LSocketServer@LHNetworkLib@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??_GCFireEffectCreationSet@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawLight@CTCLight@@IAEXJABVC3DVector@@AAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@4@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z: 12 landed objects define or reference it, 12 not cleared
+  ?OnAppearanceDraw@CTCLight@@UAE_NAAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@3@@Z: 0 landed objects define or reference it, 0 not cleared

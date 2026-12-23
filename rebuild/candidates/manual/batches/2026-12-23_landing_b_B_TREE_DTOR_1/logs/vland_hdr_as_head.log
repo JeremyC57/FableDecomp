@@ -1,0 +1,60 @@
+addr       parity           behav  name
+004bbf00   RELOCATION_MATCH PASS   GetRenderPositionForThing
+004dd470   RELOCATION_MATCH PASS   ~_Rb_tree
+004e284b   WARN SHARED_HEADER_AVAILABLE CFlammableDef (engine/CFlammableDef.h)
+004e284b   WARN RELOC_NAME: ??0CBase_0044c0c0@@QAE@XZ -> 0044c0c0 labelled 'CSubDefClassBase::CSubDefClassBase'
+004e284b   RELOCATION_MATCH PASS   CFlammableDef
+004ecafd   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004ecafd   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004ecafd   WARN RELOC_NAME: ??1CAugmentationParticleMap@@QAE@XZ -> 004eb98f labelled 'std::list<T_004eb98f>::~list'
+004ecafd   RELOCATION_MATCH PASS   ~CObjectAugmentationsDef
+004e0a32   WARN STANDIN_LEAF ??_GCFireEffectCreationSet@@UAEPAXI@Z (catalog CFireEffectCreationSet::`scalar_deleting_destructor'; names another function)
+004e0a32   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 5
+  004bbf00 RELOCATION_MATCH _global::?GetRenderPositionForThing@?A0x8dc0ed62@@YI?AVC3DVector@@ABVCThing@@M@Z
+  004dd470 RELOCATION_MATCH std::??1?$_Rb_tree@VCDefString@@U?$pair@$$CBVCDefString@@J@std@@U?$_Select1st@U?$pair@$$CBVCDefString@@J@std@@@3@V?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@3@@std@@QAE@XZ
+  004e284b RELOCATION_MATCH CFlammableDef::??0CFlammableDef@@QAE@XZ
+  004ecafd RELOCATION_MATCH CObjectAugmentationsDef::??1CObjectAugmentationsDef@@UAE@XZ
+  004e0a32 RELOCATION_MATCH CFireEffectCreationSet::??_GCFireEffectCreationSet@@UAEPAXI@Z
+addr       parity           behav  name
+004dd32b   RELOCATION_MATCH PASS   ~_Rb_tree
+004e0a05   RELOCATION_MATCH PASS   CFireEffectCreationSet
+004e59e1   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e59e1   WARN RELOC_NAME: ??$GFSerialiseMapBinaryOut@JVCDefString@@V?$CCompareDefString@J@@@@YIXAAVCDataOutputStream@@ABV?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@@Z -> 004e5a39 labelled '_global::WriteState_004e5a39'
+004e59e1   RELOCATION_MATCH PASS   Transfer<CFireEffectCreationSet>
+00689df0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CInputProcessGameBase (engine/CInputProcessGameBase.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CInputProcessInventoryBase (engine/CInputProcessInventoryBase.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CInputProcessInventory (engine/CInputProcessInventory.h)
+00689df0   RELOCATION_MATCH PASS   ProcessInput
+
+WINS: 4
+  004dd32b RELOCATION_MATCH std::??1?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@@std@@QAE@XZ
+  004e0a05 RELOCATION_MATCH CFireEffectCreationSet::??0CFireEffectCreationSet@@QAE@XZ
+  004e59e1 RELOCATION_MATCH CPersistContext::??$Transfer@VCFireEffectCreationSet@@@CPersistContext@@QAEXAAVCFireEffectCreationSet@@@Z
+  00689df0 RELOCATION_MATCH CInputProcessInventory::?ProcessInput@CInputProcessInventory@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+addr       parity           behav  name
+004dd42f   RELOCATION_MATCH PASS   ~_Rb_tree
+004e27e0   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004e27e0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004e27e0   RELOCATION_MATCH PASS   ~CDefPointeeBase_Derived_004e27e0
+004e6df5   RELOCATION_MATCH PASS   ~_Rb_tree
+0090aa40   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+0090aa40   RELOCATION_MATCH PASS   ~LSocketServer
+
+WINS: 4
+  004dd42f RELOCATION_MATCH std::??1?$_Rb_tree@JU?$pair@$$CBJM@std@@U?$_Select1st@U?$pair@$$CBJM@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJM@std@@@2@@std@@QAE@XZ
+  004e27e0 RELOCATION_MATCH CDefPointeeBase_Derived_004e27e0::??1CDefPointeeBase_Derived_004e27e0@@UAE@XZ
+  004e6df5 RELOCATION_MATCH std::??1?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@XZ
+  0090aa40 RELOCATION_MATCH LHNetworkLib::LSocketServer::??1LSocketServer@LHNetworkLib@@QAE@XZ

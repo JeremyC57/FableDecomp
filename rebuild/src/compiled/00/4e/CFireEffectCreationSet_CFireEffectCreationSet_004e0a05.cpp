@@ -1,31 +1,20 @@
-// CFireEffectCreationSet::CFireEffectCreationSet() -- base CInitBaseClass(), this vtable, then the embedded CMember_004df974 member at +0x8
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E0A05, oracle length 26 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call CInitBaseClass::CInitBaseClass ; lea ecx,[esi+0x8] ; mov dword ptr [esi],offset CFireEffectCreationSet::`vftable' ; call CMember_004df974::CMember_004df974 ; mov eax,esi ; pop esi ; ret
-// Default constructor: base CInitBaseClass() @ 0x0099A310, this class's vtable (0x012421D4, named
-// through rtti-vtables.tsv), then the member object at +0x8 is constructed out of line
-// @ 0x004DF974. Base and member class names come from unique manifest labels, else from the
-// callee address. One of 16 bodies of this shape.
-class CInitBaseClass { public:
-    virtual void v00();
-    CInitBaseClass();                           // 0x0099A310
-};
-
-struct CMember_004df974 {
-    CMember_004df974();                              // 0x004DF974
-};
-
-class CFireEffectCreationSet : public CInitBaseClass { public:
-    unsigned char _pad[0x4];
-    CMember_004df974 m_member;                       // +0x8
-    virtual void v00();
-    CFireEffectCreationSet();
-};
-
+// CFireEffectCreationSet::CFireEffectCreationSet() -- CInitBaseClass(), the class table, then the ContainmentMap member's constructor
+// Leaf: ??0CFireEffectCreationSet@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E0A05, 26 bytes, compiled for size.
+// Identity: stores the class table 0x012421D4 (RTTI .?AVCFireEffectCreationSet@@) after CInitBaseClass(), then builds ContainmentMap at +0x08
+//   (0x004DF974). Callers 0x004E285C and 0x004E59F7.
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
+#include "stlport/fable_map.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_COMPARE_FRIEND
+#define FABLE_RETAIL_CFIREEFFECTCREATIONSET_CTOR_DECL
+#define FABLE_RETAIL_CFIREEFFECTCREATIONSET_DTOR_DECL
+#define FABLE_RETAIL_CINITBASECLASS_VALIDATE   // the class table 0x012421D4 has two slots: 0x004E0A32 and Validate 0x0099A340
+#include "engine/CFireEffectCreationSet.h"
+#pragma optimize("s", on)
 CFireEffectCreationSet::CFireEffectCreationSet()
-    : CInitBaseClass()
-    , m_member()
 {
 }

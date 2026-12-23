@@ -1,0 +1,29 @@
+orphan check: 23 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14261 live self addresses added)
+orphan check: 23 symbols lose their last address
+orphan check: 43502 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: @FableDestVal_004e0a1f@4
+orphan check: preprocessor cache 44915 hits, 73 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 43486 hits (1486 of them thin rows read from their unit), 16 compiled ($S/orphan_cache)
+  ??0CMember_004df974@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CMember_004e0a05@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE@XZ: 3 landed objects define or reference it, 0 not cleared
+  ??1?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAugmentationSoundMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CContainer_004dd42f@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_24ByteStruct_10@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CFireEffectCreationSet_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CFireEffectCreationSet_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Helper_4dbad3@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_004dd446@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished_10@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished_11@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished_3@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished_6@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TextureFormat_Handler_13@ListNodeOwner_004dd446@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_004dd446@map_T_004df974@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?helper_read@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?inner@FableDestVal_004e0a1f_t@@QAIXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_004df974@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?sub_4dbb20@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  @FableDestVal_004e0a1f@4: 0 landed objects define or reference it, 0 not cleared

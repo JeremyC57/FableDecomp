@@ -6077,18 +6077,18 @@ address	name	length	bytes
 004dd1c4	std::_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_long>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_long>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_long>>>::~_Rb_tree<class_NUISystem::CComponent_*,_struct_std::pair<class_NUISystem::CComponent_*const,_long>,_struct_std::_Select1st<struct_std::pair<class_NUISystem::CComponent_*const,_long>>,_struct_std::less<class_NUISystem::CComponent_*>,_class_std::allocator<struct_std::pair<class_NUISystem::CComponent_*const,_long>>>	23	568bf1e83ae6ffff8b3685f6740756e83c187200595ec3
 004dd1db	std::_Rb_tree<EHeroExperienceStatCategory, std::pair<EHeroExperienceStatCategory const, float>, std::_Select1st<std::pair<EHeroExperienceStatCategory const, float> >, std::less<EHeroExperienceStatCategory >, std::allocator<std::pair<EHeroExperienceStatCategory const, float> > >::~_Rb_tree	23	568bf1e870e6ffff8b3685f6740756e825187200595ec3
 004dd21c	std::_Rb_tree<long, std::pair<long const, CDefString>, std::_Select1st<std::pair<long const, CDefString> >, std::less<long >, std::allocator<std::pair<long const, CDefString> > >::~_Rb_tree	23	568bf1e866e6ffff8b3685f6740756e8e4177200595ec3
-004dd32b	_global::StdList_Dtor_004dd32b	23	568bf1e86ce6ffff8b3685f6740756e8d5167200595ec3
+004dd32b	std::_Rb_tree<EObjectAugmentationType, CDefString>::~_Rb_tree	23	568bf1e86ce6ffff8b3685f6740756e8d5167200595ec3
 004dd36c	std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet>, std::_Select1st<std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> >, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, CWeaponTrailGraphicSet> > >::~_Rb_tree	23	568bf1e878e6ffff8b3685f6740756e894167200595ec3
 004dd3ad	_global::StdList_Dtor_004dd3ad	23	568bf1e884e6ffff8b3685f6740756e853167200595ec3
 004dd3ee	std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, float>, std::_Select1st<std::pair<EOpinionAttitudeType const, float> >, std::less<EOpinionAttitudeType>, std::allocator<std::pair<EOpinionAttitudeType const, float> > >::~_Rb_tree	23	568bf1e890e6ffff8b3685f6740756e812167200595ec3
-004dd42f	_global::StdList_Dtor_004dd42f	23	568bf1e89ce6ffff8b3685f6740756e8d1157200595ec3
-004dd470	_global::StdList_Dtor_004dd470	23	568bf1e8a8e6ffff8b3685f6740756e890157200595ec3
+004dd42f	std::_Rb_tree<long, float>::~_Rb_tree	23	568bf1e89ce6ffff8b3685f6740756e8d1157200595ec3
+004dd470	std::_Rb_tree<CDefString, long>::~_Rb_tree	23	568bf1e8a8e6ffff8b3685f6740756e890157200595ec3
 004dd52b	std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, long>, std::_Select1st<std::pair<EIdleStateGroup const, long>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, long>>>::~_Rb_tree	23	568bf1e8bae6ffff8b3685f6740756e8d5147200595ec3
 004dd56c	std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, CAIStateGroupBase *>, std::_Select1st<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>::~_Rb_tree	23	568bf1e8c6e6ffff8b3685f6740756e894147200595ec3
 004dfb47	std::_List_base::~_List_base	23	568bf1e8f2daffff8b3685f6740756e8b9ee7100595ec3
 004e1bbb	_global::StdList_Dtor_004e1bbb	23	568bf1e89bdfffff8b3685f6740756e845ce7100595ec3
 004e350f	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CGroupMemberData>, std::_Select1st<std::pair<unsigned __int64 const, CGroupMemberData>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CGroupMemberData>>>::~_Rb_tree	23	568bf1e8bbe6ffff8b3685f6740756e8f1b47100595ec3
-004e6df5	_global::StdList_Dtor_004e6df5	23	568bf1e80bd3ffff8b3685f6740756e80b7c7100595ec3
+004e6df5	std::_Rb_tree<long, CEnginePrimitiveHandle>::~_Rb_tree	23	568bf1e80bd3ffff8b3685f6740756e80b7c7100595ec3
 0051af00	CCountedPointer<CLevelLoader::CObject>::DeleteData	23	568bf185f6740ee8a4e6ffff56e8aa3a6e0083c4045ec3
 00580a64	std::_Rb_tree::~_Rb_tree	23	568bf1e8a1fbffff8b3685f6740756e89cdf6700595ec3
 00593ac7	std::_Rb_tree<long,std::pair<long const,NUISystem::CComponent*>,std::_Select1st<std::pair<long const,NUISystem::CComponent*> >,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >::~_Rb_tree	23	568bf1e866f7ffff8b3685f6740756e839af6600595ec3
@@ -12490,7 +12490,7 @@ address	name	length	bytes
 00874cc0	_global::StdList_Clear_00874cc0	62	56578bf98b078b303bf074178d6424008bc68b3650e83a9d38008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e81c9d380083c4045f5ec3
 008f9f50	std::_List_base<LHNetworkLib::LSocket*>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e8aa4a30008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e88c4a300083c4045f5ec3
 0090b750	_global::StdList_Clear_0090b750	62	56578bf98b078b303bf074178d6424008bc68b3650e8aa322f008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e88c322f0083c4045f5ec3
-0090b7d0	std::list<LHNetworkLib::DatagrammPacket*,std::allocator<LHNetworkLib::DatagrammPacket*>>::~list	62	56578bf98b078b303bf074178d6424008bc68b3650e82a322f008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e80c322f0083c4045f5ec3
+0090b7d0	std::_List_base<LHNetworkLib::DatagrammPacket*>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e82a322f008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e80c322f0083c4045f5ec3
 0091b910	std::_List_base<CTCPerceiveThing*>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e8ea302e008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8cc302e0083c4045f5ec3
 00936910	std::_List_base<CThingDeadCreature*>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e8ea802c008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8cc802c0083c4045f5ec3
 009c2220	std::_List_base<CDeviceResetCallback*,std::allocator<CDeviceResetCallback*> >::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e8dac723008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8bcc7230083c4045f5ec3
@@ -13373,7 +13373,7 @@ address	name	length	bytes
 004df86c	std::map<long, long, std::less<long>, std::allocator<std::pair<long const, long>>>::map	25	558bec51568d45ff508d45ff508bf1e807daffff8bc65ec9c3
 004df8ad	std::map<EObjectAugmentationType,CDefString,std::less<EObjectAugmentationType>,std::allocator<std::pair<EObjectAugmentationType const,CDefString>>>::map	25	558bec51568d45ff508d45ff508bf1e840daffff8bc65ec9c3
 004df92a	std::map<T_004df92a>::map	25	558bec51568d45ff508d45ff508bf1e886daffff8bc65ec9c3
-004df974	std::map<T_004df974>::map	25	558bec51568d45ff508d45ff508bf1e8bedaffff8bc65ec9c3
+004df974	std::map<CDefString, long>::map	25	558bec51568d45ff508d45ff508bf1e8bedaffff8bc65ec9c3
 004df9a0	std::map<T_004df9a0>::map	25	558bec51568d45ff508d45ff508bf1e8fddaffff8bc65ec9c3
 004dfa89	std::map<EIdleStateGroup, long, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, long>>>::map	25	558bec51568d45ff508d45ff508bf1e864daffff8bc65ec9c3
 004dfaa7	std::map<EIdleStateGroup, CAIStateGroupBase *, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>::map	25	558bec51568d45ff508d45ff508bf1e887daffff8bc65ec9c3
@@ -14147,7 +14147,7 @@ address	name	length	bytes
 004dba62	Alloc_24ByteStruct_7	22	568bf18326006a18e89f2f72008906598bc65ec20400
 004dbaaf	Alloc_24ByteStruct_8	22	568bf18326006a18e8522f72008906598bc65ec20400
 004dbafc	std::_Rb_tree_base<std::pair<long const, float>, std::allocator<std::pair<long const, float>>>::_Rb_tree_base	22	568bf18326006a18e8052f72008906598bc65ec20400
-004dbb49	Alloc_24ByteStruct_10	22	568bf18326006a18e8b82e72008906598bc65ec20400
+004dbb49	std::_Rb_tree_base<CDefString, long>::_Rb_tree_base	22	568bf18326006a18e8b82e72008906598bc65ec20400
 004dbb6d	Alloc_48ByteStruct	22	568bf18326006a30e8942e72008906598bc65ec20400
 004dbbba	Alloc_24ByteStruct_11	22	568bf18326006a18e8472e72008906598bc65ec20400
 004dbc16	std::_Rb_tree_base<std::pair<EIdleStateGroup const, long>, std::allocator<std::pair<EIdleStateGroup const, long>>>::_Rb_tree_base	22	568bf18326006a18e8eb2d72008906598bc65ec20400
@@ -14218,7 +14218,7 @@ address	name	length	bytes
 004dd383	TextureFormat_Handler_10	42	56ff74240c8bf1e8d3e6ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 004dd3c4	TextureFormat_Handler_11	42	56ff74240c8bf1e8dfe6ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 004dd405	std::_Rb_tree<long, std::pair<long const, float>, std::_Select1st<std::pair<long const, float>>, std::less<long>, std::allocator<std::pair<long const, float>>>::_Rb_tree	42	56ff74240c8bf1e8ebe6ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
-004dd446	TextureFormat_Handler_13	42	56ff74240c8bf1e8f7e6ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
+004dd446	std::_Rb_tree<CDefString, long>::_Rb_tree	42	56ff74240c8bf1e8f7e6ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 004dd487	TextureFormat_Handler_14	42	56ff74240c8bf1e8dae6ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 004dd4b1	TextureFormat_Handler_15	42	56ff74240c8bf1e8fde6ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 004dd501	std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, long>, std::_Select1st<std::pair<EIdleStateGroup const, long>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, long>>>::_Rb_tree	42	56ff74240c8bf1e809e7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800

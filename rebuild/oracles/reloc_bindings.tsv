@@ -691,9 +691,6 @@ _EnterShadowScope@4	00404500	004522f4
 @base_ORF@4	004db99f	004dd32b
 ?ListNode_AllocateNode_004dd383@@YGXK@Z	004dba62	004dd383
 ?ListNode_AllocateNode_004dd3c4@@YGXK@Z	004dbaaf	004dd3c4
-?Helper_4dbad3@@YIXPAUCActiveFile@@@Z	004dbad3	004dd42f
-?ListNode_AllocateNode_004dd446@@YGXK@Z	004dbb49	004dd446
-?sub_4dbb20@@YIXPAUCActiveFile@@@Z	004dbb20	004dd470
 ?ListNode_AllocateNode_004dd487@@YGXK@Z	004dbb6d	004dd487
 ?ListNode_AllocateNode_004dd4b1@@YGXK@Z	004dbbba	004dd4b1
 ?ListNode_AllocateNode_004dd583@@YGXK@Z	004dbcb0	004dd583
@@ -732,9 +729,7 @@ _EnterShadowScope@4	00404500	004522f4
 ??_7CTCActivationReceptorChest@@6B@	01242084	004e07e3
 ??0CMember_004df7ff@@QAE@XZ	004df7ff	004e0900
 ??_7CHeroSuitDef@@6B@	0124216c	004e0900
-??0CMember_004df974@@QAE@XZ	004df974	004e0a05
 ??_7CFireEffectCreationSet@@6B@	012421d4	004e0a05
-?inner@FableDestVal_004e0a1f_t@@QAIXXZ	004dd470	004e0a1f
 ??_7CTCGatherPointBase@@6B@	012421e4	004e0aab
 ??_7CTCGatherPointBuilding@@6B@	01242264	004e0afb
 ??_7CTCGatherPointRadialArea@@6B@	012422e4	004e0b23
@@ -753,7 +748,6 @@ _EnterShadowScope@4	00404500	004522f4
 ??_7CContainerRewardHeroDef@@6B@	012428b4	004e247a
 ?Copy@Member28@@QAEXABU1@@Z	004e24ba	004e249b
 ??1CMember16_004dd3ee@@QAE@XZ	004dd3ee	004e26f1
-??0CMember_004e0a05@@QAE@XZ	004e0a05	004e284b
 ??_7CFlammableDef@@6B@	01242984	004e284b
 ??_7CSkeletalMorphDef@@6B@	012429ec	004e2895
 ?AllocateAndCopy@CParticleAttachmentInfoVector@@QAEPAUParticleAttachmentInfo@@IPBU2@0@Z	004e2aab	004e29ba
@@ -789,7 +783,6 @@ _EnterShadowScope@4	00404500	004522f4
 ?Transfer_004e504a@CPersistContext@@QAEXPAJ@Z	004e504a	004e5011
 ?Transfer_004e527e@CPersistContext@@QAEXPAJ@Z	004e527e	004e5011
 ??0CFireEffectCreationSet@@QAE@XZ	004e0a05	004e59e1
-??1?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@QAE@XZ	004dd470	004e59e1
 ??$GFSerialiseMapBinaryOut@JVCDefString@@V?$CCompareDefString@J@@@@YIXAAVCDataOutputStream@@ABV?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@@Z	004e5a39	004e59e1
 ??0CGroupMemberMap@@QAE@XZ	004e4082	004e5c2f
 ??_7CTCCreatureGroup@@6B@	0124326c	004e5c2f
@@ -797,7 +790,6 @@ _EnterShadowScope@4	00404500	004522f4
 ??_7CTCCreatureGroupTag@@6B@	012432f4	004e5f18
 ??_7CTCLightningNode@@6B@	0124337c	004e6d17
 ?push_back@CRetailVector_SPair@@QAEXABUSPair@@@Z	004e40c3	004e6d8a
-?helper_read@@YIXPAUCActiveFile@@@Z	004e4108	004e6df5
 ??0CRetailList_CIntelligentPointer@@QAE@ABUCRetailAllocator@@@Z	004b8920	004e748a
 ??_7CTCCarrying@@6B@	012433f4	004e748a
 ??_7CTCBoastingPodium@@6B@	0124346c	004e7513
@@ -818,7 +810,6 @@ _EnterShadowScope@4	00404500	004522f4
 ??4CCardDefVector@@QAEAAU0@ABU0@@Z	004ebf32	004ebc16
 ??4CCardPositionsVector@@QAEAAU0@ABU0@@Z	004ebca9	004ebc16
 ??1CAugmentationParticleMap@@QAE@XZ	004eb98f	004ecafd
-??1CAugmentationSoundMap@@QAE@XZ	004dd32b	004ecafd
 ??0CShopItemDef@@QAE@XZ	004d405a	004ed04d
 ?Erase@?$CArray@USElement48@@@@QAEXPAUSElement48@@0@Z	004edab7	004eda6c
 ?Insert@?$CArray@USElement48@@@@QAEXPAUSElement48@@KABU2@@Z	004edb3e	004eda6c
@@ -9891,8 +9882,6 @@ _fclose	00bfea20	00402130
 ??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z	00cd2725	00cd3228
 ??$__copy@PAV?$CArray@G@@PAV1@H@std@@YIPAV?$CArray@G@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00f3b8a0	00f3f7c0
 ?g_ForceModelPotentialSampleOffsets@@3PAVC3DVector@@A	013893ac	008fbb90
-??1?$list@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ	0090b7d0	0090aa40
-??1?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE@XZ	008f9f50	0090aa40
 ??1LSocket@LHNetworkLib@@QAE@XZ	008f9780	0090aa40
 ?Close@LSocket@LHNetworkLib@@QAE_NXZ	008f8c70	0090aa40
 ?ListOfSocketContainers@LSocketServer@LHNetworkLib@@2V?$list@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@A	013bb664	0090aa40
@@ -12329,7 +12318,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CTCKrakenTentacle_Destruct@@YIXPAX@Z	004dcd2b	004dcd0f
 ?ScalarDtor@CLandscapeBackgroundPatch@@QAEXXZ	004da6c8	004dd7ea
 ?CBuyableHouseDef_Destruct@@YIXPAX@Z	004e017a	004e015e
-?CFireEffectCreationSet_Destruct@@YIXPAX@Z	004e0a1f	004e0a32
 ?CBossDef_Destruct@@YIXPAX@Z	004e0d7e	004e0d62
 ?CTavernGameSpotTheAdditionDef_Destruct@@YIXPAX@Z	004e11f8	004e11dc
 ?CTCKraken_Destruct@@YIXPAX@Z	004e1437	004e141b
@@ -27923,7 +27911,6 @@ __imp__recvfrom@24	01440518	008f9320
 ?clear@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAEXXZ	0045128d	004614c0
 ?clear@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAEXXZ	004512da	00461bf0
 ??0?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z	004dd287	004df86c
-??1CContainer_004dd42f@@QAE@XZ	004dd42f	004e27e0
 ?GetPDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@J@Z	005d97d0	00581ddb
 ?GetItemToSelectUponRemoval@CTCInventoryItem@@SIJJ@Z	005d99b0	005b4340
 ?IsItemSelected@CTCInventoryBase@NInventory@@IBE_NJ@Z	005bca87	005b4340
@@ -41229,7 +41216,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?_Rb_tree_004dd2d7@map_T_004ebab0@std@@QAEXPAD0@Z	004dd2d7	004ebab0
 ?_Rb_tree_004dd301@map_T_004df8ad@std@@QAEXPAD0@Z	004dd301	004df8ad
 ?_Rb_tree_004dd3c4@map_T_004df92a@std@@QAEXPAD0@Z	004dd3c4	004df92a
-?_Rb_tree_004dd446@map_T_004df974@std@@QAEXPAD0@Z	004dd446	004df974
 ?_Rb_tree_004dd4b1@map_T_004df9a0@std@@QAEXPAD0@Z	004dd4b1	004df9a0
 ?_Rb_tree_004dd583@map_T_004dfac5@std@@QAEXPAD0@Z	004dd583	004dfac5
 ?_Rb_tree_0059b06e@map_T_0059b32a@std@@QAEXPAD0@Z	0059b06e	0059b32a
@@ -47486,3 +47472,14 @@ _CODA_2DSourceCreate@4	00c35ec0	00c35ec0
 ?TransferBinaryOut@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z	0047931e	004792cf
 ?TransferBinaryIn@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z	00479369	004792cf
 ?size@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QBEIXZ	00479359	0047931e
+??0?$_Rb_tree_base@U?$pair@$$CBVCDefString@@J@std@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCDefString@@J@std@@@1@@Z	004dbb49	004dbb49
+??1?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@@std@@QAE@XZ	004dd32b	004dd32b
+??1?$_Rb_tree@JU?$pair@$$CBJM@std@@U?$_Select1st@U?$pair@$$CBJM@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJM@std@@@2@@std@@QAE@XZ	004dd42f	004dd42f
+??0?$_Rb_tree@VCDefString@@U?$pair@$$CBVCDefString@@J@std@@U?$_Select1st@U?$pair@$$CBVCDefString@@J@std@@@3@V?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@3@@std@@QAE@ABV?$CCompareDefString@J@@ABV?$allocator@U?$pair@$$CBVCDefString@@J@std@@@1@@Z	004dd446	004dd446
+??1?$_Rb_tree@VCDefString@@U?$pair@$$CBVCDefString@@J@std@@U?$_Select1st@U?$pair@$$CBVCDefString@@J@std@@@3@V?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@3@@std@@QAE@XZ	004dd470	004dd470
+??0?$map@VCDefString@@JV?$CCompareDefString@J@@V?$allocator@U?$pair@$$CBVCDefString@@J@std@@@std@@@std@@QAE@XZ	004df974	004df974
+??_GCFireEffectCreationSet@@UAEPAXI@Z	004e0a32	004e0a32
+??1CDefPointeeBase_Derived_004e27e0@@UAE@XZ	004e27e0	004e27e0
+?OnAppearanceDraw@CTCLight@@UAE_NAAVCTCGraphicAppearance@NGraphicAppearance@@ABVCGraphicAppearanceDrawInfo@3@@Z	00641c30	00641c30
+?ProcessInput@CInputProcessInventory@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	00689df0	00689df0
+??1?$_List_base@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ	0090b7d0	0090aa40

@@ -4,7 +4,7 @@
 // Identity: Ego_r.pdb `??1LSocketServer@LHNetworkLib@@QAE@XZ` (non-virtual); the catalog's "CGuiControlTreePane_Destructor"
 //   is a propagated label. Callers: the scalar-deleting destructor and LSocketServer::KillListener / CloseAllListeners.
 // Callees: LSocket::Close 0x008F8C70 and LSocket::~LSocket 0x008F9780 (landed), operator delete 0x00BFE9BC, free
-//   0x00BFEA14, list<DatagrammPacket*>::~list 0x0090B7D0, list<LSocket*>::~list 0x008F9F50 (twice, the last a tail jmp).
+//   0x00BFEA14, ~_List_base<DatagrammPacket*> 0x0090B7D0, ~_List_base<LSocket*> 0x008F9F50 (twice, the last a tail jmp).
 // Layout: the landed LSocketServer() 0x0090AEC0 (retail 0x34 bytes): ListenerSocket +0, MaxConnections +4, Paused +8,
 //   ListOfAcceptedConnections +0xC, ListOfConnectedSockets +0x10, ListOfUDPDatagramms +0x14 (STLport lists: one sentinel
 //   pointer), UDPListenerAddress +0x18 (retail LAddress, 12-byte STLport string first); the static
@@ -84,13 +84,16 @@ inline _InputIter find(_InputIter __first, _InputIter __last, const _Tp& __val)
         ++__first;
     return __first;
 }
+template <class _Tp, class _Alloc> class _List_base {
+public:
+    _STLP_alloc_proxy<_List_node_base*, _List_node<_Tp>, allocator<_List_node<_Tp> > > _M_node;
+    ~_List_base();                                      // out of line (0x008F9F50 / 0x0090B7D0)
+};
 template <class _Tp, class _Alloc = allocator<_Tp> >
-class list {
+class list : public _List_base<_Tp, _Alloc> {
 public:
     typedef _List_iterator<_Tp> iterator;
     typedef _List_node<_Tp> _Node;
-    _STLP_alloc_proxy<_List_node_base*, _Node, allocator<_Node> > _M_node;
-    ~list();                                            // out of line (0x008F9F50 / 0x0090B7D0)
     iterator begin() { return iterator(_M_node._M_data->_M_next); }
     iterator end() { return iterator(_M_node._M_data); }
     iterator erase(iterator __position)
