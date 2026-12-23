@@ -3795,3 +3795,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/LHA_CEventTriggers.h	naming	claimed	plan B_SOUNDBANK_1: class with its PDB names
 2026-12-23	B	00a0b9a0,00a3e430,0042e17c,00991c10,00991750,00417a58,0066b080,0066a920,0066b120,0066b280,0066ace0,006e5a00	naming	claimed	plan B_SOUNDBANK_1: virtual functions of the sound bank and their callers
 2026-12-23	B	009fc690	naming	claimed	plan K5: helper copy of ~CResourceList
+2026-12-23	B	00a13650,00a26830,00a26aa0,00a26ad0,00a2def0,00cd3a79,00a2d770	naming	claimed	plans K3_8 and K3_7: rows with differing copies or stand-in callees of their homes
