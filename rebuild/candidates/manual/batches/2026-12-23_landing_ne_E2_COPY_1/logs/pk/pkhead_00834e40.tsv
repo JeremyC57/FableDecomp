@@ -1,0 +1,4 @@
+# leaf ?Reset@?$CCountedPointer@VCAIBrain@@@@QAEXPAVCAIBrain@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCAIBrain@@@@QAEXXZ
+NEQ	NEQ	00834a10	a,b	pickany	8	11	y	y	?DeleteData@?$CCountedPointer@VCAIBrain@@@@SIXPAX@Z

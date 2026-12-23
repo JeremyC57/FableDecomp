@@ -10,6 +10,7 @@
 //   (CModeSitChairBored / CModeSitChairSleeping ctors, CAIStateGroup_UsesSeat::AllocChairSittingMode).
 // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
 //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00938060
 #include "engine/CCountedPointer.h"
 namespace NCreatureMode { class CModeSitBase; }
 template void CCountedPointer<NCreatureMode::CModeSitBase>::Reset(NCreatureMode::CModeSitBase*);

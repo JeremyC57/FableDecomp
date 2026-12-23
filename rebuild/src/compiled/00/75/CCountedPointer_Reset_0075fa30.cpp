@@ -7,6 +7,7 @@
 //   with this spelling (RELOCATION_MATCH).
 // Shape: engine/CCountedPointer.h Reset (the 0x00834E40 recipe): ReleaseData expanded (its trailing Data store is dead), Data = data, then
 //   the count block for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x0075F830
 #include "engine/CCountedPointer.h"
 class CCardinalSpline;
 template void CCountedPointer<CCardinalSpline>::Reset(CCardinalSpline*);

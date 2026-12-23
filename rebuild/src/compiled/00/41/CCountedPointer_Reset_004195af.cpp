@@ -5,6 +5,7 @@
 //   ?Reset@?$CCountedPointer@VCPlayerGui@@@@QAEXPAVCPlayerGui@@@Z; the body stores CCountedPointer<CPlayerGui>::DeleteData 0x00419091 (FAM10, row MATCH) as the count block's DeleteFunc.
 // Shape: size-optimised TU (odd entry): ReleaseData<CPlayerGui> 0x0041915A is called out of line (FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY),
 //   then Data = data and the count block for a non-null data (Data re-read through `this`).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00419091
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
 #include "engine/CCountedPointer.h"

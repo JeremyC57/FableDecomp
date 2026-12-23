@@ -9,6 +9,7 @@
 // Callees: std::vector<CThemeWeight>::resize(size_type, const CThemeWeight&) 0x00889440 (STLport; the inline resize(n)
 //   passes a value-initialised CThemeWeight). The landed 0x00889440 is bound as vector<CBrainBehaviour>::resize (the
 //   hand953 J112 correction: it is vector<CThemeWeight>::resize).
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared: resize is 0x00889440
 #include "engine/CArray.h"
 namespace NEnvironmentInternal {
 class CEnvironmentThemePriorityStackEntry {

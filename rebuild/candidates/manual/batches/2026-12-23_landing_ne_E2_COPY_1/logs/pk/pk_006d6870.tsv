@@ -1,0 +1,7 @@
+# leaf ?GetMeleeStrikeAnimationSpeedMultiplier@CTCHeroExperience@@QBEMXZ  source_a=yes  
+EQ	EQ	0040f020	b	strong	60	60	n	n	?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z
+NEQ	NEQ	0050e540	b	strong	10	112	n	n	?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z
+NEQ	NEQ	006d7080	b	strong	20	146	n	n	?IsComboSuccess@CAttackHistoryCombo@@QBE_NABUCRetailList@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@VCHeroCombatDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@VCHeroCombatDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCHeroCombatDef@@@@QBEPAVCHeroCombatDef@@XZ

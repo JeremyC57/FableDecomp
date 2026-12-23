@@ -19,6 +19,7 @@ class CPhysicsTargetModelGoTo;
 class CPhysicsForceModelRigid;
 class CPhysicsCoordRigid;
 }
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00850000
 #include "engine/CCountedPointer.h"
 namespace NCameraModes {
 class CSubComponentBase {

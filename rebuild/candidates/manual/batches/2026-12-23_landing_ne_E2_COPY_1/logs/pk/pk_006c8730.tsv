@@ -1,0 +1,7 @@
+# leaf ??4?$back_insert_iterator@V?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@@std@@QAEAAV01@ABU?$pair@JPAVCOpinionDeed@@@1@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$back_insert_iterator@V?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@@std@@QAE@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@1@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$pair@JPAVCOpinionDeed@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$_Construct@U?$pair@JPAVCOpinionDeed@@@std@@U12@@std@@YAXPAU?$pair@JPAVCOpinionDeed@@@0@ABU10@@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?push_back@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QAEXABU?$pair@JPAVCOpinionDeed@@@2@@Z

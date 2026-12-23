@@ -1,0 +1,4 @@
+# leaf ?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCCodeSectionManager@@@@QAEXXZ
+NEQ	NEQ	00413300	a,b	pickany	8	11	y	y	?DeleteData@?$CCountedPointer@VCCodeSectionManager@@@@SIXPAX@Z

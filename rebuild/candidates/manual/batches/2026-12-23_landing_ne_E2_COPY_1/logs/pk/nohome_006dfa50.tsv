@@ -1,0 +1,14 @@
+??$?RVCThingAICreature@@@?$CFilter_Bind5@VCThingFilter_HasTC@@V1@VCThingFilter_HasScriptSupervision@@V?$CFilter_Not@VCThingFilter_AICreatureHasProperty@@@@V?$CFilter_Not@VCThingFilter_IsLyingDown@@@@@@QBE_NABVCThingAICreature@@@Z
+??$?RVCThingAICreature@@@?$CFilter_Not@VCThingFilter_AICreatureHasProperty@@@@QBE_NABVCThingAICreature@@@Z
+??$?RVCThingAICreature@@@?$CFilter_Not@VCThingFilter_IsLyingDown@@@@QBE_NABVCThingAICreature@@@Z
+??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ
+??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ
+??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z
+?GetTypeFlags@CThing@@QBEKXZ
+?IsAlive@CThing@@QBE_NXZ
+?SetPointer@?$CIntelligentPointer@VCThingAICreature@@@@AAEXPBVCThingAICreature@@@Z
+?StatGetTypeFlags@CThingAICreature@@SIKXZ
+?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ
+?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ

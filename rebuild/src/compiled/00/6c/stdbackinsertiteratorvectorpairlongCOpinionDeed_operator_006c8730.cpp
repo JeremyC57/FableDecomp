@@ -1,5 +1,5 @@
 // std::back_insert_iterator<vector<pair<long, COpinionDeed*> > >::operator=(const value_type& value) -- push_back the (handle, deed) pair onto the container, return *this
-// Leaf: ??4?$back_insert_iterator@
+// Leaf: ??4?$back_insert_iterator@V?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@@std@@QAEAAV01@ABU?$pair@JPAVCOpinionDeed@@@1@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006C8730, 69 bytes, thiscall, `ret 4`, returns this.
 // Identity: the manifest's "std::vector<pair<long,?>>::emplace_back" is the inlined push_back. The body reads the
 //   container pointer at +0 and returns `this`: STLport `back_insert_iterator::operator=(v) { container->push_back(v);
@@ -8,8 +8,8 @@
 //   arguments). No direct caller survives (the COMDAT is emitted for the copy instances).
 // Callees: vector<pair<long, COpinionDeed*> >::_M_insert_overflow(pos, x, __false_type, 1, true) 0x006C80E0.
 // Shape: STLport 4.6 push_back inline (placement copy behind the null test: the pair's user copy constructor copies the
-//   two words through edi/edx; else the out-of-line overflow with the tag homed in the value's argument slot, which
-//   needs the overflow's same-TU noinline stand-in that never reads the tag).
+//   two words through edi/edx; else the out-of-line overflow with the tag homed in the value's argument slot;
+//   the overflow is only declared, it is the landed row 0x006C80E0).
 inline void* operator new(unsigned int, void* p) { return p; }
 
 class COpinionDeed;
@@ -61,17 +61,6 @@ public:
             _M_insert_overflow(this->_M_finish, __x, __false_type(), 1UL, true);
     }
 };
-
-// Same-TU stand-in for the out-of-line overflow 0x006C80E0 (landed elsewhere): never reads the tag.
-#pragma auto_inline(off)
-template <class _Tp, class _Alloc>
-void vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&,
-                                             unsigned int __fill_len, bool __atend)
-{
-    if (__atend && __fill_len == 1)
-        this->_M_finish = __position + (&__x != 0);
-}
-#pragma auto_inline(on)
 
 template <class _Container> class back_insert_iterator {
 protected:

@@ -11,8 +11,7 @@
 // Model: local retail-layout model of CTCInventoryMap (no engine header; the PDB's 16-byte containers put the vectors
 //   0x20 higher); the vectors are STLport 4.6 templates.
 // Shape: four STLport `push_back`s inlined; VC7.1 hoists the `++_M_finish` element size into ebx; the growth members are
-//   same-TU noinline stand-ins (auto_inline off) that read x through its reference and never touch the empty tag, so
-//   the `__false_type()` temporaries are homed in the dead `name` argument slot, as retail.
+//   only declared (they are other landed rows); the `__false_type()` temporaries are homed in the dead `name` argument slot, as retail.
 inline void* operator new(unsigned int, void* __p) throw() { return __p; }
 
 class CWideStringData;
@@ -72,15 +71,6 @@ public:
     }
 };
 
-#pragma auto_inline(off)
-template <class _Tp, class _Alloc>
-__declspec(noinline) void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
-                                                                  size_type __fill_len, bool __atend)
-{                                    // stand-in for 0x00412330 / 0x00618200: reads x, never touches the tag
-    if (__atend && __fill_len == 1)
-        this->_M_finish = __position + (*(const char*)&__x != 0);
-}
-#pragma auto_inline(on)
 }
 
 class CTCInventoryMap {

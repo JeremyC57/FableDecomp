@@ -1,0 +1,3 @@
+stand-in 006dfa50 -> 006a7530 ??RCThingFilter_HasScriptSupervision@@QBE_NABVCThing@@@Z | home self ?CThingFilter_HasScriptSupervision__op@@YI_NPAVCThingFilter_HasScriptS
+stand-in 006dfa50 -> 006a7400 ??RCThingFilter_IsLyingDown@@QBE_NABVCThing@@@Z | home self _Cons_val_pair_morph_c@4
+CALLTARGETS E2_COPY_1: 116 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -34,14 +34,6 @@ class CThingPlayerCreature : public CThing { };
 class CTCLook { public:
     void LookAtPos(const C3DVector& position, long priority);   // 0x00753E90
 };
-void LookAtSink_s7(CTCLook* look, float x, long priority);   // stand-in: the look update (outside the bytes graded here)
-#pragma auto_inline(off)
-// Same-TU stand-in for CTCLook::LookAtPos (0x00753E90): reads the position through its const reference, lets nothing escape.
-__declspec(noinline) void CTCLook::LookAtPos(const C3DVector& position, long priority)
-{
-    LookAtSink_s7(this, *(const float*)&position, priority);
-}
-#pragma auto_inline(on)
 class CPlayer { public:
     CThingPlayerCreature* GetPControlledCreature() const;                             // 0x00487DC0
 };

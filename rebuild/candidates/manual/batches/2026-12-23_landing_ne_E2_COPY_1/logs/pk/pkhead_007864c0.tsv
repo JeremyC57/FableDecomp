@@ -1,0 +1,7 @@
+# leaf ?ForceSkeletalMorph@CTCSkeletalMorph@@QAEXABVC3DSkeletalMorphTarget@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VC3DSkeletalMorph@@@@QBEPAVC3DSkeletalMorph@@XZ
+EQ	EQ	00786cb0	c	pickany	53	53	n	n	??1?$CCountedPointer@VC3DSkeletalMorphParameter@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VC3DSkeletalMorphParameter@@@@QBEPAVC3DSkeletalMorphParameter@@XZ
+NEQ	NEQ	00786a30	a,b	pickany	8	11	y	y	?DeleteData@?$CCountedPointer@VC3DSkeletalMorphParameter@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0?$CCountedPointer@VC3DSkeletalMorphParameter@@@@QAE@PAVC3DSkeletalMorphParameter@@@Z

@@ -1,0 +1,3 @@
+# leaf ?Reset@?$CCountedPointer@VCPlayerGui@@@@QAEXPAVCPlayerGui@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NEQ	NEQ	00419091	a,b	pickany	8	11	y	y	?DeleteData@?$CCountedPointer@VCPlayerGui@@@@SIXPAX@Z

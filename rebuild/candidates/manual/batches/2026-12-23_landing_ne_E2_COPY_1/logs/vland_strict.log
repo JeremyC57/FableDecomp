@@ -1,0 +1,55 @@
+addr       parity           behav  name
+00403d20   RELOCATION_MATCH PASS   CCountedPointer
+004195af   RELOCATION_MATCH PASS   Reset
+0042fd6f   RELOCATION_MATCH PASS   Reset
+00695880   RELOCATION_MATCH PASS   CCountedPointer
+007642c0   RELOCATION_MATCH PASS   Reset
+00834e40   RELOCATION_MATCH PASS   Reset
+0087b770   RELOCATION_MATCH PASS   GetPhysicsMode
+00938070   RELOCATION_MATCH PASS   Reset
+
+WINS: 8
+  00403d20 RELOCATION_MATCH CCountedPointer<CAProgressDisplay>::??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@PAVCAProgressDisplay@@@Z
+  004195af RELOCATION_MATCH CCountedPointer<CPlayerGui>::?Reset@?$CCountedPointer@VCPlayerGui@@@@QAEXPAVCPlayerGui@@@Z
+  0042fd6f RELOCATION_MATCH CCountedPointer::?Reset@?$CCountedPointer@VCASoundBank@@@@QAEXPAVCASoundBank@@@Z
+  00695880 RELOCATION_MATCH CCountedPointer<CCreatureActionBase>::??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@PAVCCreatureActionBase@@@Z
+  007642c0 RELOCATION_MATCH CCountedPointer<NShape::CShape>::?Reset@?$CCountedPointer@VCShape@NShape@@@@QAEXPAVCShape@NShape@@@Z
+  00834e40 RELOCATION_MATCH CCountedPointer<CAIBrain>::?Reset@?$CCountedPointer@VCAIBrain@@@@QAEXPAVCAIBrain@@@Z
+  0087b770 RELOCATION_MATCH NCameraModes::CFixedDolly::?GetPhysicsMode@CFixedDolly@NCameraModes@@UAE?AV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@XZ
+  00938070 RELOCATION_MATCH CCountedPointer<NCreatureMode::CModeSitBase>::?Reset@?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAEXPAVCModeSitBase@NCreatureMode@@@Z
+addr       parity           behav  name
+0040f1b0   RELOCATION_MATCH PASS   Reset
+0041c030   RELOCATION_MATCH PASS   CCountedPointer
+00450142   RELOCATION_MATCH PASS   Reset
+006c8730   RELOCATION_MATCH PASS   operator=
+007f3f60   RELOCATION_MATCH PASS   CCountedPointer
+00873250   RELOCATION_MATCH PASS   SetUpPhysics
+008ab380   RELOCATION_MATCH PASS   CCountedPointer
+0094b3a0   RELOCATION_MATCH PASS   CCountedPointer
+
+WINS: 8
+  0040f1b0 RELOCATION_MATCH CCountedPointer<CUserProfileManager>::?Reset@?$CCountedPointer@VCUserProfileManager@@@@QAEXPAVCUserProfileManager@@@Z
+  0041c030 RELOCATION_MATCH CCountedPointer<CTexture>::??0?$CCountedPointer@VCTexture@@@@QAE@PAVCTexture@@@Z
+  00450142 RELOCATION_MATCH CCountedPointer<CGameDefinitionManager>::?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z
+  006c8730 RELOCATION_MATCH std::back_insert_iterator<vector<pair<long, COpinionDeed*> > >::??4?$back_insert_iterator@V?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@@std@@QAEAAV01@ABU?$pair@JPAVCOpinionDeed@@@1@@Z
+  007f3f60 RELOCATION_MATCH CCountedPointer<CTCLightningNode::CLightningBranch>::??0?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@PAVCLightningBranch@CTCLightningNode@@@Z
+  00873250 RELOCATION_MATCH NCameraModes::CStringAndCage::?SetUpPhysics@CStringAndCage@NCameraModes@@MAEXXZ
+  008ab380 RELOCATION_MATCH CCountedPointer<NCreatureMode::CModeSitFloor>::??0?$CCountedPointer@VCModeSitFloor@NCreatureMode@@@@QAE@PAVCModeSitFloor@NCreatureMode@@@Z
+  0094b3a0 RELOCATION_MATCH CCountedPointer<NCreatureMode::CModeSitBase>::??0?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@PAVCModeSitBase@NCreatureMode@@@Z
+addr       parity           behav  name
+00413590   RELOCATION_MATCH PASS   Reset
+0042fd04   RELOCATION_MATCH PASS   Reset
+00668d90   RELOCATION_MATCH PASS   Reset
+0075fa30   RELOCATION_MATCH PASS   Reset
+007f4780   RELOCATION_MATCH PASS   Reset
+008732d0   RELOCATION_MATCH PASS   SetUpPhysics
+008ebe90   RELOCATION_MATCH PASS   CCountedPointer
+
+WINS: 7
+  00413590 RELOCATION_MATCH CCountedPointer<CCodeSectionManager>::?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z
+  0042fd04 RELOCATION_MATCH CCountedPointer::?Reset@?$CCountedPointer@VCIEngine@@@@QAEXPAVCIEngine@@@Z
+  00668d90 RELOCATION_MATCH CCountedPointer<CCreatureActionBase>::?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z
+  0075fa30 RELOCATION_MATCH CCountedPointer<CCardinalSpline>::?Reset@?$CCountedPointer@VCCardinalSpline@@@@QAEXPAVCCardinalSpline@@@Z
+  007f4780 RELOCATION_MATCH CCountedPointer<NBBBMaths::CLinearSpline>::?Reset@?$CCountedPointer@VCLinearSpline@NBBBMaths@@@@QAEXPAVCLinearSpline@NBBBMaths@@@Z
+  008732d0 RELOCATION_MATCH NCameraModes::CSACCombat::?SetUpPhysics@CSACCombat@NCameraModes@@MAEXXZ
+  008ebe90 RELOCATION_MATCH CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>::??0?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@QAE@PAVCHoverAnim@CModeHoverBase@NCreatureMode@@@Z

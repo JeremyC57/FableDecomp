@@ -12,6 +12,7 @@
 //   they are <CModeSitFloor>.
 // Member: the in-class (T*) constructor of engine/CCountedPointer.h, emitted out of line as its own COMDAT; the count block stores
 //   CCountedPointer<T>::DeleteData (its own COMDAT; T is only forward-declared here).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x008AA810
 #include "engine/CCountedPointer.h"
 namespace NCreatureMode { class CModeSitFloor; }
 template CCountedPointer<NCreatureMode::CModeSitFloor>::CCountedPointer(NCreatureMode::CModeSitFloor*);

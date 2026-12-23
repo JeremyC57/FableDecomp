@@ -5,6 +5,7 @@
 //   ?Reset@?$CCountedPointer@VCShape@NShape@@@@QAEXPAVCShape@NShape@@@Z; the body stores CCountedPointer<NShape::CShape>::DeleteData 0x00763A10 (FAM10, row MATCH) as the count block's DeleteFunc.
 // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
 //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00763A10
 #include "engine/CCountedPointer.h"
 namespace NShape { class CShape; }
 template void CCountedPointer<NShape::CShape>::Reset(NShape::CShape*);

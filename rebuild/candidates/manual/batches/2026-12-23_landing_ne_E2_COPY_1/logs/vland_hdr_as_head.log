@@ -1,0 +1,53 @@
+addr       parity           behav  name
+005fd9c0   WARN SHARED_HEADER_AVAILABLE CHeroLogBook (engine/CHeroLogBook.h)
+005fd9c0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+005fd9c0   RELOCATION_MATCH PASS   AddLogBookSaveInfo
+007864c0   WARN SHARED_HEADER_AVAILABLE C3DSkeletalMorph (engine/C3DSkeletalMorph.h)
+007864c0   WARN SHARED_HEADER_AVAILABLE CTCSkeletalMorph (engine/CTCSkeletalMorph.h)
+007864c0   RELOCATION_MATCH PASS   ForceSkeletalMorph
+00887380   WARN SHARED_HEADER_AVAILABLE CEnvironmentThemePriorityStackEntry (engine/CEnvironmentThemePriorityStackEntry.h)
+00887380   RELOCATION_MATCH PASS   RestoreDefaultTheme
+
+WINS: 3
+  005fd9c0 RELOCATION_MATCH CTCInventoryMap::?AddLogBookSaveInfo@CTCInventoryMap@@QAEXABVCWideString@@00W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z
+  007864c0 RELOCATION_MATCH CTCSkeletalMorph::?ForceSkeletalMorph@CTCSkeletalMorph@@QAEXABVC3DSkeletalMorphTarget@@@Z
+  00887380 RELOCATION_MATCH NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::?RestoreDefaultTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ
+addr       parity           behav  name
+006d6870   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006d6870   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006d6870   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+006d6870   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006d6870   WARN SHARED_HEADER_AVAILABLE CFloatRange (engine/CFloatRange.h)
+006d6870   WARN SHARED_HEADER_AVAILABLE CHeroAbilityStatWeight (engine/CHeroAbilityStatWeight.h)
+006d6870   WARN SHARED_HEADER_AVAILABLE CAttackHistoryCombo (engine/CAttackHistoryCombo.h)
+006d6870   WARN SHARED_HEADER_AVAILABLE CComboMultiplierData (engine/CComboMultiplierData.h)
+006d6870   WARN SHARED_HEADER_AVAILABLE CHeroExperienceDef (engine/CHeroExperienceDef.h)
+006d6870   WARN SHARED_HEADER_AVAILABLE CHeroCombatDef (engine/CHeroCombatDef.h)
+006d6870   WARN SHARED_HEADER_AVAILABLE CAbilityTrackLevelDef (engine/CAbilityTrackLevelDef.h)
+006d6870   WARN SHARED_HEADER_AVAILABLE CAbilityTrackDef (engine/CAbilityTrackDef.h)
+006d6870   WARN SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+006d6870   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+006d6870   RELOCATION_MATCH PASS   GetMeleeStrikeAnimationSpeedMultiplier
+00787e12   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00787e12   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+00787e12   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00787e12   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00787e12   WARN SHARED_HEADER_AVAILABLE CTrapDef (engine/CTrapDef.h)
+00787e12   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00787e12   WARN SHARED_HEADER_AVAILABLE CTCTrapBase (engine/CTCTrapBase.h)
+00787e12   RELOCATION_MATCH PASS   UpdateTrap
+
+WINS: 2
+  006d6870 RELOCATION_MATCH CTCHeroExperience::?GetMeleeStrikeAnimationSpeedMultiplier@CTCHeroExperience@@QBEMXZ
+  00787e12 RELOCATION_MATCH CTCProjectileTrap::?UpdateTrap@CTCProjectileTrap@@MAEXXZ
+addr       parity           behav  name
+006dfa50   WARN SHARED_HEADER_AVAILABLE CFilter_Not (engine/CFilter_Not.h)
+006dfa50   RELOCATION_MATCH PASS   list<CIntelligentPointer<CThingAICreature> >,CFilter_Bind5<..> >
+007e2f00   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+007e2f00   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+007e2f00   WARN SHARED_HEADER_AVAILABLE CTCWobble (engine/CTCWobble.h)
+007e2f00   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 2
+  006dfa50 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThingAICreature@@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@V?$CFilter_Bind5@VCThingFilter_HasTC@@V1@VCThingFilter_HasScriptSupervision@@V?$CFilter_Not@VCThingFilter_AICreatureHasProperty@@@@V?$CFilter_Not@VCThingFilter_IsLyingDown@@@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind5@VCThingFilter_HasTC@@V1@VCThingFilter_HasScriptSupervision@@V?$CFilter_Not@VCThingFilter_AICreatureHasProperty@@@@V?$CFilter_Not@VCThingFilter_IsLyingDown@@@@@@AAV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@Z
+  007e2f00 RELOCATION_MATCH CTCWobble::?FrameUpdate@CTCWobble@@UAEXXZ

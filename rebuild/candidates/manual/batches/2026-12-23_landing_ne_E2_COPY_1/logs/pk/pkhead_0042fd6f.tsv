@@ -1,0 +1,4 @@
+# leaf ?Reset@?$CCountedPointer@VCASoundBank@@@@QAEXPAVCASoundBank@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NEQ	NEQ	0042f9a0	a,b	pickany	44	44	y	y	?ReleaseData@?$CCountedPointer@VCASoundBank@@@@QAEXXZ
+NEQ	NEQ	0042f8a4	a,b	pickany	8	11	y	y	?DeleteData@?$CCountedPointer@VCASoundBank@@@@SIXPAX@Z

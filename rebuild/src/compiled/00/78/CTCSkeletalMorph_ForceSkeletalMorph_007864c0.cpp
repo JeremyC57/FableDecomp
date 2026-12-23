@@ -1,3 +1,4 @@
+// Leaf: ?ForceSkeletalMorph@CTCSkeletalMorph@@QAEXABVC3DSkeletalMorphTarget@@@Z
 // CTCSkeletalMorph::ForceSkeletalMorph(C3DSkeletalMorphTarget* target) -- reset the skeletal morph to a single parameter driving the given target at full weight
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007864C0, 182 bytes (`ret 4`).
 // Callees: C3DSkeletalMorph members on PSkeletalMorph @ 0x00A45410 (clear the parameters), @ 0x00A45470 (add a parameter, by
@@ -14,6 +15,7 @@
 //   sibling CalculateSkeletalMorph 0x00786700. Were local CCPPointerInfo / CCountedPointer<T> models and the stand-in deleter Destroy_00786a30.
 //   The local C3DSkeletalMorphParameter / C3DSkeletalMorph / CTCSkeletalMorph models are pre-existing.
 // Naming (NF491 sr491): self ?ForceSkeletalMorph@CTCSkeletalMorph@@QAEXPAVC3DSkeletalMorphTarget@@@Z -> ?ForceSkeletalMorph@CTCSkeletalMorph@@QAEXABVC3DSkeletalMorphTarget@@@Z (ptr2cref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00786A30
 #include "engine/CCountedPointer.h"
 class C3DSkeletalMorphTarget;
 class C3DSkeletalMorphParameter { public:

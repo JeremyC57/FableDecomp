@@ -13,19 +13,6 @@
 // Layout: Ego_r.pdb CTCWobble (0x30): ParentThing +0x04, ParentRHSet +0x0c (Up +0x0c, Forward +0x18), FramesOfWobbleRemaining
 //         +0x24, DirectionLastRotated +0x28, AngleOfWobble +0x2c. CThing PhysicsTC +0x60.
 #include "engine/C3DVector.h"
-void* FindRef_C3DVector_Rotate_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
-// VC7.1 knows the caller's address-taken local does not escape the call.
-#pragma auto_inline(off)
-__declspec(noinline) void C3DVector::Rotate(const C3DVector& axis, float angle)
-{
-    void* p = FindRef_C3DVector_Rotate_0();
-    if (!p)
-        return;
-    *(void**)&axis = p;
-    
-}
-#pragma auto_inline(on)
 class CRightHandedSet { public:
     C3DVector Up;                                  // +0x00
     C3DVector Forward;                             // +0x0c

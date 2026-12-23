@@ -6,6 +6,7 @@
 //   instantiation, with the define set of its landed caller 0x006DDD30 (same retail TU) and that row's row-local filter classes, plus
 //   STLP_LIST_PUSHBACK_NOINLINE (push_back called at 0x006DFB14), CTHINGAICREATURE_STATTYPEFLAGS (`and edx,1Fh`, 0x006DFAA5) and
 //   CTHING_SCANINCLUSION_ISALIVE (`not cl ; test cl,1`, 0x006DFA8F).
+#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26   // only declared: push_back is 0x006604EB
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE

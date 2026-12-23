@@ -1,5 +1,5 @@
 // CTCHeroExperience::GetMeleeStrikeAnimationSpeedMultiplier() const -- the combat def's melee strike animation-speed fraction, interpolated between its low and high values by the hero's melee-strike stat weighting
-// Leaf: GetMeleeStrikeAnimationSpeedMultiplier
+// Leaf: ?GetMeleeStrikeAnimationSpeedMultiplier@CTCHeroExperience@@QBEMXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006D6870, length 82 bytes (+ int3 padding).
 // Callees: CHeroAbilityStatWeight::GetParameter(const CTCHeroExperience&) const @ 0x00851BD0, the def's slot 1 on release.
 // Match: `low` named from PHeroCombatDef->...LowValue, then `low + (PHeroCombatDef->...HighValue - low) * fraction` read through the raw member twice (no CFloatRange reference / GetValue member: those form the member address, `add eax,0F0h`).
@@ -148,19 +148,6 @@ class CHeroAbilityStatWeight { public:
     unsigned char StatWeights[0xc];
     float GetParameter(const CTCHeroExperience& experience) const;   // 0x00851BD0
 };
-void* FindRef_CHeroAbilityStatWeight_GetParameter_1();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
-// VC7.1 knows the caller's address-taken local does not escape the call.
-#pragma auto_inline(off)
-__declspec(noinline) float CHeroAbilityStatWeight::GetParameter(const CTCHeroExperience& experience) const
-{
-    void* p = FindRef_CHeroAbilityStatWeight_GetParameter_1();
-    if (!p)
-        return 0.0f;
-    *(void**)&experience = p;
-    return 0.0f;
-}
-#pragma auto_inline(on)
 
 class CAttackHistoryCombo { public:
     CRetailVector<long> AttackCombo;            // +0x00

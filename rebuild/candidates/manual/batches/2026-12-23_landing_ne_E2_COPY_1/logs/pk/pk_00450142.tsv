@@ -1,0 +1,3 @@
+# leaf ?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+EQ	EQ	0044f3de	a,b	pickany	44	44	y	y	?ReleaseData@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXXZ

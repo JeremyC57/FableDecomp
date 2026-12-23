@@ -1,0 +1,4 @@
+# leaf ?Reset@?$CCountedPointer@VCCardinalSpline@@@@QAEXPAVCCardinalSpline@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NEQ	NEQ	0075f060	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCCardinalSpline@@@@QAEXXZ
+NEQ	NEQ	0075f830	a,b	pickany	8	33	y	y	?DeleteData@?$CCountedPointer@VCCardinalSpline@@@@SIXPAX@Z

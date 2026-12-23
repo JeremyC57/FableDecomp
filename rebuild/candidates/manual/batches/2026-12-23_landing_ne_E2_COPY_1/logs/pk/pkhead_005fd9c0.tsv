@@ -1,0 +1,9 @@
+# leaf ?AddLogBookSaveInfo@CTCInventoryMap@@QAEXABVCWideString@@00W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NEQ	NEQ	00412330	a,a2,b	pickany	43	280	y	y	?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@ABV3@ABU__false_type@2@I_N@Z
+NEQ	NEQ	00618200	a,b	pickany	43	227	y	y	?_M_insert_overflow@?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@IAEXPAW4ECategory@CHeroLogBookEntry@CHeroLogBook@@ABW4345@ABU__false_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@VCWideString@@V1@@std@@YAXPAVCWideString@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@W4123@@std@@YAXPAW4ECategory@CHeroLogBookEntry@CHeroLogBook@@ABW4123@@Z
+EQ	EQ	004128a0	b	pickany	59	59	n	n	?push_back@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXABVCWideString@@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAEXABW4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z

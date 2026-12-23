@@ -7,6 +7,7 @@
 //   CCountedPointer<CCreatureActionBase> 0x00695880): Ego_r.pdb 0x007ED280 / FableWin.pdb 0x027B0EB0
 //   ??0?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@QAE@PAVCLightningBranch@CTCLightningNode@@@Z; FrameUpdate 0x007F2DC0 wraps the
 //   new branch with it before push_back and binds this symbol. The nested class comes from engine/CTCLightningNode.h.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x007F3F00
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE

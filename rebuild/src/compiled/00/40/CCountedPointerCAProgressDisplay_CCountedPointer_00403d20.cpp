@@ -5,6 +5,7 @@
 // T = CAProgressDisplay, proven by: CGameInitialiser::SetupProgressDisplay and CWorld::StartAutoSaveProgress wrap a new progress display in it before NProgressDisplay::SetProgressDisplay(CCountedPointer<CAProgressDisplay>&) (FableWin.pdb); 0x0049E7C0 binds it with a CAProgressDisplay* parameter; FableWin.pdb ??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@PAVCAProgressDisplay@@@Z (and the WinMain TU's COMDAT set holds CAProgressDisplay).
 // Member: the in-class (T*) constructor of engine/CCountedPointer.h, emitted out of line as its own COMDAT (`ret 4`); the count
 //   block stores CCountedPointer<T>::DeleteData (its own COMDAT; T is only forward-declared here).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00403600
 #include "engine/CCountedPointer.h"
 class CAProgressDisplay;
 template CCountedPointer<CAProgressDisplay>::CCountedPointer(CAProgressDisplay*);

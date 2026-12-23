@@ -10,6 +10,7 @@
 //   0x00713140 (NF79) binds this address as ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z.
 //   Was the stand-in CCountedPointer_00668610::Reset(void*) over a local SCountBlock model.
 // Port (NF83): one explicit instantiation of the shared engine/CCountedPointer.h Reset (the 0x009EE540 recipe).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // only declared: DeleteData is 0x00668610
 #include "engine/CCountedPointer.h"
 class CCreatureActionBase;
 template void CCountedPointer<CCreatureActionBase>::Reset(CCreatureActionBase*);

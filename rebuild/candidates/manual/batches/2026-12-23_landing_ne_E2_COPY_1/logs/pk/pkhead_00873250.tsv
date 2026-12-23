@@ -1,0 +1,5 @@
+# leaf ?SetUpPhysics@CStringAndCage@NCameraModes@@MAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@QAE@XZ
+NEQ	NEQ	00850000	a,b	pickany	11	12	y	y	?DeleteData@?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@QAE@PAVCSubComponentBase@NCameraModes@@@Z
