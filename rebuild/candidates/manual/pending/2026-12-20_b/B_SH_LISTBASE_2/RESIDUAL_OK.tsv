@@ -1,0 +1,8 @@
+symbol	reason
+??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004CC220
+??1CTransientOffsetList@@QAE@XZ	respell_batch: the text census greps `CTransientOffsetList::~CTransientOffsetList`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00450DAB
+??1CVectorList@@QAE@XZ	respell_batch: the text census greps `CVectorList::~CVectorList`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0048CA60
+?OnReadFinished@@YIXPAUCActiveFile@@@Z	respell_batch: the text census greps `?::?`, which also matches 3 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005BB5AE
+?Clear@List@@QAEXXZ	respell_batch: the text census greps `List::Clear`, which also matches 5 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005F8197
+?OnReadFinished@@YIXPAUCActiveFile@@@Z	respell_batch: the text census greps `?::?`, which also matches 3 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005F8908
+?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	respell_batch: the text census greps `?::?`, which also matches 29 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x006153C0
