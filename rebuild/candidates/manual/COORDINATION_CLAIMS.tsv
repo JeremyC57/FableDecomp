@@ -3812,3 +3812,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CGraphicBankManager.h	naming	claimed	plan K_STRCTOR: class with its PDB names, add-only opt-in
 2026-12-23	B	rebuild/include/engine/CDataMarkerOutput.h	naming	claimed	plan K_STRCTOR: class with its PDB names, add-only opt-in
 2026-12-23	B	rebuild/include/engine/CConsoleCommandLine.h	naming	claimed	plan K_CONSOLELINE: add-only opt-in
+2026-12-23	B	00a39610,00ab3b10	naming	claimed	plans K3_8 and K3_HOT: rows whose copies follow the right names
