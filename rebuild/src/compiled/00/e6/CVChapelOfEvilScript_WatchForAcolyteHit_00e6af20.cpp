@@ -1,3 +1,4 @@
+// Leaf: ?WatchForAcolyteHit@CV_ChapelOfEvilScript@@QAEXVCScriptThing@@@Z
 // CV_ChapelOfEvilScript::WatchForAcolyteHit(CScriptThing acolyte) -- with an is-alive predicate on the acolyte, flag AttackedByHero whenever the hero hits him and, the first time, have the sound altar deliver the TEXT_QST_019_WEAPON_02 warning
 // Inline-split: exits wrapped individually; retail's construct is unproven
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00E6AF20, length 725 bytes, `ret 0Ch` (the by-value CScriptThing).
@@ -88,17 +89,15 @@ struct GameCalls {                                       // CGameScriptInterface
  virtual void AddPersonToConversation(long, CScriptThing const &) const; //slot365 0x00890710
  virtual void AddLineToConversation(long, CCharString const &, bool, CScriptThing const &, CScriptThing const &) const; //slot366 0x00890750
 };
-namespace NScript {
-class __declspec(novtable) CPredicateBase { public:               // vtable 0x012C2FF4 (never stored: novtable)
-    virtual bool IsTrue() = 0;
-};
-}
+#include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:            // vtable 0x012C32F0, 16 bytes
     CScriptThing Thing;                                     // +0x04
     CIsThingAlive(const CScriptThing& thing) : Thing(thing) {}
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     virtual ~CIsThingAlive();                                       // 0x00E241B0
-    virtual bool IsTrue();
+    
 };
 }
 using NScript::CIsThingAlive;

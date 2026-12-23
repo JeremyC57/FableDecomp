@@ -1,0 +1,11 @@
+# leaf ?Main@CATO_MagicBarrier@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ  source_a=yes  
+NEQ	NEQ	004ab130	b,c	pickany	30	28	n	n	?IsAlive@CScriptThing@@UBE_NXZ
+NEQ	NEQ	008ab980	b,c	pickany	25	74	n	n	??4CScriptThing@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetHeading@CScriptThing@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00e799f0,00d04ae0	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+EQ	EQ	00cddb40	b	pickany	31	31	n	y	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00e241b0	b,c	pickany	25	84	n	n	??1CIsThingAlive@NScript@@UAE@XZ
+EQ	EQ	00cdf160	b	pickany	45	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?BothGone@@YA_NABVCScriptThing@@0@Z

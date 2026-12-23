@@ -1,0 +1,8 @@
+# leaf ?Main@CMagicBarrierGraveyard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00e241b0	b,c	pickany	14	84	n	y	??1CIsThingAlive@NScript@@UAE@XZ
+NEQ	NEQ	00cdf160	b	pickany	30	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z

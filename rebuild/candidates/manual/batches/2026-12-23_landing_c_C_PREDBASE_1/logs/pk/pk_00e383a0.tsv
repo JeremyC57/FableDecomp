@@ -1,0 +1,20 @@
+# leaf ?Main@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBase@@UAE@XZ
+EQ	EQ	006e70a0	c	pickany	36	36	n	y	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00e799f0,00d04ae0	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+EQ	EQ	00cddb40	b	pickany	31	31	n	n	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00cdf160	b	pickany	30	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+NEQ	NEQ	00415dd0	b,c	pickany	17	25	n	n	??BCDefString@@QBE?AVCCharString@@XZ
+EQ	EQ	006e7a60	b,c	pickany	18	18	n	n	??0CScriptGameResourceObjectBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QBEPBVCDefString@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+EQ	EQ	007e72a0	b	pickany	26	26	n	n	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+EQ	EQ	007e74d0	a,b	pickany	66	66	y	y	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+EQ	EQ	007e7520	c	pickany	87	87	n	y	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QBEABVCDefString@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ

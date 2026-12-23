@@ -121,17 +121,13 @@ struct GameCalls {                                     // CGameScriptInterface v
     virtual void EntityUnsetThingAsAllyOfThing(const CScriptThing& thing, const CScriptThing& ally) const;   // slot 600 (+0x960)
     virtual void EntitySetInFaction(const CScriptThing& thing, const CCharString& faction) const;   // slot 601 (+0x964)
 };
-namespace NScript {
-class __declspec(novtable) CPredicateBase
-{
-public:
-    virtual void v00();
-};
-}
+#include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0: a predicate holding a script thing
     CScriptThing m_thing;                              // +0x04
     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     virtual ~CIsThingAlive() { }
 };
 }

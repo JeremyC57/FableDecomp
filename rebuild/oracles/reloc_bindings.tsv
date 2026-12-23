@@ -5915,7 +5915,6 @@ _g_FableImeSymbolTranslucence_013B7CF1	013b7cf1	00405350
 ??$AdjustHeap@U?$Pair_00a71a40@VCCharString@@UPayload_00a71a40@@@@UCompare_00a71a40@@@@YIXPAU?$Pair_00a71a40@VCCharString@@UPayload_00a71a40@@@@HHU0@UCompare_00a71a40@@@Z	00a6fb40	00a71a40
 ??$PushHeap@U?$Pair_00cb9fa0@_KUPersist_00cb9fa0@@@@UCompare_00cb9fa0@@@@YIXPAU?$Pair_00cb9fa0@_KUPersist_00cb9fa0@@@@HHU0@UCompare_00cb9fa0@@@Z	00cb93e0	00cb9fa0
 ??0Entry_00870370@@QAE@XZ	008702d0	00870370
-??1CScriptThingCopy@@UAE@XZ	004aa840	00d874f0
 ?PhaseMe@CFadeinSummoner@@QAEXXZ	00d9fd80	00d9f6c0
 ??BCCharString@@QBEPBDXZ	0099e4c0	00eb10c0
 ?GUID_SysKeyboard@@3UGUID_Retail@@B	012aca94	00ab64e0
@@ -11536,7 +11535,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	004aa900	00d73970
 ?IsDistanceBetweenThingsOver@@YI_NABVCScriptThing@@0M@Z	00cbe3ea	00d73ae0
 ?PlayCutscene@CQ_HeroSoulsMotherScript@NScript@@QAEXVCCharString@@@Z	00d848d0	00d835d0
-??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z	004abe90	00d874f0
+??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z	004abe90	00e82950
 ?FadeOutThing@@YIXAAVCScriptThing@@MM@Z	00cbe814	00d89380
 ?MakeBanditComment@CQ_HobbeCaveScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	00d905c0	00d91320
 ?AreAllThingsInVectorDead@@YI_NABV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	00cbed00	00d91740

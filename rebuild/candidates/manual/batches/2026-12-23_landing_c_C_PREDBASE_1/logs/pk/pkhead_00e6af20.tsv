@@ -1,0 +1,12 @@
+# leaf ?WatchForAcolyteHit@CV_ChapelOfEvilScript@@QAEXVCScriptThing@@@Z  source_a=yes  
+NEQ	NEQ	004ab130	b,c	pickany	21	28	n	y	?IsAlive@CScriptThing@@UBE_NXZ
+EQ	EQ	004aad60	b,c	pickany	20	20	n	y	?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	004aaaf0	b,c	pickany	17	17	n	y	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z
+EQ	EQ	004aab30	b,c	pickany	17	17	n	y	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00cdf160	b	pickany	30	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z

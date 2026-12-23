@@ -60,12 +60,16 @@ class CScriptThing : public CBaseClass { public:                     // vtable 0
     CScriptThing& operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
     float GetHeading() const { return !PImp.Data ? 0.0f : PImp.Data->GetHeading(); }
 };
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CPredicateBase.h"
+#undef FABLE_RETAIL_NSCRIPT
 namespace NScript {
-class CPredicateBase { public: virtual bool operator()() const = 0; virtual CPredicateBase* Clone() const = 0; };
+
 class CIsThingAlive : public CPredicateBase { public:                // vtable 0x012C32F0
     CScriptThing Thing;
     FABLE_FORCEINLINE CIsThingAlive(const CScriptThing& t) : Thing(t) { }
-    virtual bool operator()() const; virtual CPredicateBase* Clone() const;
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const; 
     virtual ~CIsThingAlive() { }
 };
 }

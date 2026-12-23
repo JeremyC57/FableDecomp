@@ -1,0 +1,220 @@
+[step 0] 19:55:52 +1s
+[step 0b] 19:56:10 +19s
+[step 0e] 19:56:33 +42s
+header snapshot: 39 staged sources / tests (0 new); HDR_AS_HEAD 39 rows
+[step 1] 19:56:34 +43s
+include_gate: 39 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 78 file(s)
+placeholder_gate: 39 staged files, 0 new placeholder identifiers
+[step 1e] 19:56:54 +63s
+header policy: 39 staged sources / tests, 0 gained warnings, 38 notes (HDR_GATE.txt)
+[step 1b] 19:56:54 +63s
+oracle edits 0
+rows: 0; owners: 39
+[step 2] 19:56:55 +64s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 19:56:57 +66s
+strict headers: 39 rows, 39 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 39 owners, 0 the regrade refuses
+[step 3] 19:56:58 +67s
+table lines 2 to apply; 0 adds already in the table
+{'rewitness': 1, 'delete': 1} misses 0
+multi-target before 26 after 26 new []
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 764, now 764; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+names with several addresses: 26 (HEAD 26)
+[step 3d] 19:57:00 +69s
+orphan check: 1 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14044 live self addresses added)
+orphan check: 1 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: preprocessor cache 1 hits, 0 preprocessed, 1 hits repeated in full, 0 differ
+orphan check: symbol cache 1 hits (0 of them thin rows read from their unit), 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??1CScriptThingCopy@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 19:57:07 +76s
+# residual binders: 0
+[step 4] 19:57:08 +77s
+regrade 39 / 39 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 19:57:38 +107s
+CALLTARGETS C_PREDBASE_1: 1320 references, 0 BAD, 0 BAD VALUE, 9 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 19:57:39 +108s
+ROWDATA C_PREDBASE_1: 39 rows read, 170 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 19:57:39 +108s
+[step 4w] 19:57:39 +108s
+datum witnesses: none
+[step 4p] 19:57:39 +108s
+einit proc anchors: none; einit thunks: none
+[step 5] 19:57:39 +108s
+00cdfb00 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00cdfb00 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00cdfb00 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ce0600 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cfc990 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00cfc990 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00cfc990 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cfd6c0 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00cfd6c0 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00cfd6c0 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d08790 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00d08790 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00d08790 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d25d80 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00d25d80 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00d25d80 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d25f50 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00d25f50 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00d25f50 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d69f50 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00d69f50 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00d69f50 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d6a0d0 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00d6a0d0 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00d6a0d0 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d73f40 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00d73f40 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00d73f40 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d81820 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00d81820 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00d81820 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d86150 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00d86150 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00d86150 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d86680 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00d86680 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00d86680 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d86c30 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00d86c30 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00d86c30 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d874f0 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00d874f0 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00d874f0 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00da47a0 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00da47a0 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00da47a0 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00da5490 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00da68e0 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00da68e0 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00da68e0 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00dcdc50 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00dd44c0 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00dd44c0 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00dd44c0 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00de21d0 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00de21d0 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00de21d0 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00de3830 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00de3830 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00de3830 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ded540 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00ded540 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00ded540 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ded810 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00ded810 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00ded810 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00dedb80 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00dedb80 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00dedb80 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00dedf30 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00dedf30 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00dedf30 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00df8970 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00df8970 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00df8970 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00df8970 no-home pick-any copies gained 2: booked and graded EQ 1, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00df9180 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00df9180 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00df9180 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00df9180 no-home pick-any copies gained 2: booked and graded EQ 1, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00e05360 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00e05360 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00e05360 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e0ad40 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00e0ad40 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00e0ad40 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e11450 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00e11450 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00e11450 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e1af30 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00e1af30 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00e1af30 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e1b750 debt copy changed: ??1CIsThingAlive@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/land_c_C_PREDBASE_1/pk/debtcmp)
+00e1b750 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00e1b750 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e383a0 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e4a280 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e6af20 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00e6af20 no-home pick-any copies gained 2: booked and graded EQ 1, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00e82950 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ec42f0 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ec5010 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00ec5010 no-home pick-any copies gained 2: booked and graded EQ 1, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 188 NOADDR 235 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 30; owners' NEQ copies their HEAD objects also have, unchanged: 18; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 30 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 4 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 20:01:05 +314s
+vtgate2: 39 objects with a vftable, 39 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 20:02:01 +370s
+strong-definition pre-check: 39 row objects, 234 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 0 new selves (0 homes define no copy, 0 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 20:02:11 +380s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 20:02:11 +380s
+[step 7d] 20:02:11 +380s
+SELECTION_CHANGE summary: 39 rows measured, 39 unchanged, 0 changed, 0 not measured
+leaf equality 00cdfb00: LEAFEQ PASS (563 bytes, 28 relocations, map 1 lines)
+leaf equality 00ce0600: LEAFEQ PASS (795 bytes, 43 relocations, map 1 lines)
+leaf equality 00cfc990: LEAFEQ PASS (198 bytes, 11 relocations, map 1 lines)
+leaf equality 00cfd6c0: LEAFEQ PASS (1499 bytes, 80 relocations, map 1 lines)
+leaf equality 00d08790: LEAFEQ PASS (730 bytes, 33 relocations, map 1 lines)
+leaf equality 00d25d80: LEAFEQ PASS (176 bytes, 7 relocations, map 1 lines)
+leaf equality 00d25f50: LEAFEQ PASS (176 bytes, 7 relocations, map 1 lines)
+leaf equality 00d69f50: LEAFEQ PASS (121 bytes, 7 relocations, map 1 lines)
+leaf equality 00d6a0d0: LEAFEQ PASS (121 bytes, 7 relocations, map 1 lines)
+leaf equality 00d73f40: LEAFEQ PASS (1256 bytes, 42 relocations, map 1 lines)
+leaf equality 00d81820: LEAFEQ PASS (822 bytes, 33 relocations, map 1 lines)
+leaf equality 00d86150: LEAFEQ PASS (563 bytes, 28 relocations, map 1 lines)
+leaf equality 00d86680: LEAFEQ PASS (762 bytes, 36 relocations, map 1 lines)
+leaf equality 00d86c30: LEAFEQ PASS (1296 bytes, 60 relocations, map 1 lines)
+leaf equality 00d874f0: LEAFEQ PASS (1418 bytes, 64 relocations, map 3 lines)
+leaf equality 00da47a0: LEAFEQ PASS (371 bytes, 16 relocations, map 1 lines)
+leaf equality 00da5490: LEAFEQ PASS (779 bytes, 43 relocations, map 1 lines)
+leaf equality 00da68e0: LEAFEQ PASS (1125 bytes, 58 relocations, map 1 lines)
+leaf equality 00dcdc50: LEAFEQ PASS (454 bytes, 22 relocations, map 1 lines)
+leaf equality 00dd44c0: LEAFEQ PASS (1241 bytes, 58 relocations, map 1 lines)
+leaf equality 00de21d0: LEAFEQ PASS (809 bytes, 38 relocations, map 1 lines)
+leaf equality 00de3830: LEAFEQ PASS (972 bytes, 43 relocations, map 1 lines)
+leaf equality 00ded540: LEAFEQ PASS (470 bytes, 19 relocations, map 1 lines)
+leaf equality 00ded810: LEAFEQ PASS (639 bytes, 26 relocations, map 1 lines)
+leaf equality 00dedb80: LEAFEQ PASS (697 bytes, 27 relocations, map 1 lines)
+leaf equality 00dedf30: LEAFEQ PASS (623 bytes, 26 relocations, map 1 lines)
+leaf equality 00df8970: LEAFEQ PASS (1852 bytes, 77 relocations, map 1 lines)
+leaf equality 00df9180: LEAFEQ PASS (1215 bytes, 50 relocations, map 1 lines)
+leaf equality 00e05360: LEAFEQ PASS (585 bytes, 20 relocations, map 1 lines)
+leaf equality 00e0ad40: LEAFEQ PASS (531 bytes, 30 relocations, map 1 lines)
+leaf equality 00e11450: LEAFEQ PASS (291 bytes, 14 relocations, map 1 lines)
+leaf equality 00e1af30: LEAFEQ PASS (452 bytes, 23 relocations, map 1 lines)
+leaf equality 00e1b750: LEAFEQ PASS (499 bytes, 25 relocations, map 1 lines)
+leaf equality 00e383a0: LEAFEQ PASS (547 bytes, 28 relocations, map 1 lines)
+leaf equality 00e4a280: LEAFEQ PASS (992 bytes, 48 relocations, map 1 lines)
+leaf equality 00e6af20: LEAFEQ PASS (725 bytes, 31 relocations, map 1 lines)
+leaf equality 00e82950: LEAFEQ PASS (1574 bytes, 72 relocations, map 1 lines)
+leaf equality 00ec42f0: LEAFEQ PASS (412 bytes, 25 relocations, map 1 lines)
+leaf equality 00ec5010: LEAFEQ PASS (293 bytes, 15 relocations, map 1 lines)
+[step 7b] 20:02:30 +399s
+owner link: 39 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 20:02:32 +401s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 20:02:45 +414s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 20:02:45 +414s
+[step end] 20:02:45 +414s
+steps (s): 0=18 0b=23 0e=1 1=20 1e=0 1b=1 2=2 2b=1 3=2 3d=7 3b=1 4=30 4c=1 4d=0 4b=0 4w=0 4p=0 5=206 6=56 6b=10 7=0 7c=0 7d=19 7b=2 8=13 9=0 10=0 total=414
+KIT_C_PREDBASE_1_GATES_PASS

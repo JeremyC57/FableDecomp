@@ -1,0 +1,5 @@
+# leaf ?Main@CChunkCollectionIndicator@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ  source_a=yes  
+NEQ	NEQ	00e241b0	b,c	pickany	14	84	n	n	??1CIsThingAlive@NScript@@UAE@XZ
+NEQ	NEQ	00cdf160	b	pickany	39	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z

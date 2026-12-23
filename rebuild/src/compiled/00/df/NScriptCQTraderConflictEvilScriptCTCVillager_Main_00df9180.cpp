@@ -133,17 +133,13 @@ class CTimer { public:                                        // a script timer:
     FABLE_FORCEINLINE long GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
     FABLE_FORCEINLINE void SetTime(long time) { pDSTGame->SetTimer(TimerIndex, time); }
 };
-namespace NScript {
-class __declspec(novtable) CPredicateBase
-{
-public:
-    virtual void v00();
-};
-}
+#include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0: a predicate holding a script thing
     CScriptThing m_thing;                              // +0x04
     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     virtual ~CIsThingAlive() { }
 };
 }

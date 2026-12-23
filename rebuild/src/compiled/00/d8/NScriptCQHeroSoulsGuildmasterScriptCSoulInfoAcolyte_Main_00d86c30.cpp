@@ -37,17 +37,13 @@ struct CBase {
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/EHeroAbility.h"
 #include "engine/CScriptThing.h"
-namespace NScript {
-class CPredicateBase
-{
-public:
-    virtual void v00();
-};
-}
+#include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
     CScriptThing m_thing;                               // +0x04
     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
+    virtual bool operator()() const;
+    virtual CPredicateBase* Clone() const;
     virtual ~CIsThingAlive() { }
 };
 }

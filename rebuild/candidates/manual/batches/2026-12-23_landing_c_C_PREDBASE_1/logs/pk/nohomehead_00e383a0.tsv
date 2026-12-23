@@ -1,0 +1,10 @@
+??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+??0CPredicateBase@NScript@@QAE@XZ
+??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??1CScriptGameResourceObjectBase@@UAE@XZ
+??A?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QBEABVCDefString@@I@Z
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?begin@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QBEPBVCDefString@@XZ
+?size@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QBEIXZ

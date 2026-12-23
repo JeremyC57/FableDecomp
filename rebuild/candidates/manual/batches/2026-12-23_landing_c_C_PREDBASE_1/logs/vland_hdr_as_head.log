@@ -1,0 +1,219 @@
+addr       parity           behav  name
+00cdfb00   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00cdfb00   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00cdfb00   WARN SHARED_HEADER_AVAILABLE CPersonalScript_GlobalThingsScript (engine/CPersonalScript_GlobalThingsScript.h)
+00cdfb00   RELOCATION_MATCH PASS   Main
+00cfd6c0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00cfd6c0   WARN SHARED_HEADER_AVAILABLE CBaseClass (engine/CBaseClass.h)
+00cfd6c0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00cfd6c0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00cfd6c0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00cfd6c0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00cfd6c0   WARN SHARED_HEADER_AVAILABLE CQ_AwakeningTheOracleScript (engine/CQ_AwakeningTheOracleScript.h)
+00cfd6c0   RELOCATION_MATCH PASS   Main
+00d25f50   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d25f50   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d25f50   WARN SHARED_HEADER_AVAILABLE CQ_DragonBossFightScript (engine/CQ_DragonBossFightScript.h)
+00d25f50   RELOCATION_MATCH PASS   Main
+00d73f40   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d73f40   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d73f40   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00d73f40   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d73f40   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d73f40   RELOCATION_MATCH PASS   Main
+00d86680   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d86680   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d86680   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d86680   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d86680   RELOCATION_MATCH PASS   Main
+00da47a0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00da47a0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00da47a0   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da47a0   RELOCATION_MATCH PASS   Main
+00dcdc50   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00dcdc50   WARN SHARED_HEADER_AVAILABLE CQ_OrchardFarmRaidScript (engine/CQ_OrchardFarmRaidScript.h)
+00dcdc50   RELOCATION_MATCH PASS   Main
+00de3830   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00de3830   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00de3830   WARN SHARED_HEADER_AVAILABLE CQ_RansomVictimScript (engine/CQ_RansomVictimScript.h)
+00de3830   RELOCATION_MATCH PASS   Main
+00dedb80   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00dedb80   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00dedb80   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00dedb80   RELOCATION_MATCH PASS   Main
+00df9180   WARN SHARED_HEADER_AVAILABLE CGameScriptInterfaceBase (engine/CGameScriptInterfaceBase.h)
+00df9180   WARN SHARED_HEADER_AVAILABLE CTimer (engine/CTimer.h)
+00df9180   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00df9180   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00df9180   WARN SHARED_HEADER_AVAILABLE CQ_TraderConflictEvilScript (engine/CQ_TraderConflictEvilScript.h)
+00df9180   RELOCATION_MATCH PASS   Main
+00e11450   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e11450   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e11450   RELOCATION_MATCH PASS   Main
+00e383a0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e383a0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e383a0   WARN SHARED_HEADER_AVAILABLE CV_AssassinAttacksScript (engine/CV_AssassinAttacksScript.h)
+00e383a0   RELOCATION_MATCH PASS   Main
+00e82950   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00e82950   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00e82950   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e82950   WARN SHARED_HEADER_AVAILABLE CV_FisticuffsClubScript (engine/CV_FisticuffsClubScript.h)
+00e82950   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e82950   WARN RELOC_NAME: ??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z -> 004abe90 labelled 'CScriptThing::CScriptThing'
+00e82950   RELOCATION_MATCH PASS   Main
+
+WINS: 13
+  00cdfb00 RELOCATION_MATCH NScript::CPersonalScript_GlobalThingsScript::CBSGateGuard::?Main@CBSGateGuard@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ
+  00cfd6c0 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::CATO_MagicBarrier::?Main@CATO_MagicBarrier@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ
+  00d25f50 RELOCATION_MATCH NScript::CQ_DragonBossFightScript::CDBSummoner::?Main@CDBSummoner@CQ_DragonBossFightScript@NScript@@EAEXXZ
+  00d73f40 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Executioner::?Main@CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+  00d86680 RELOCATION_MATCH NScript::CQ_HeroSoulsGuildmasterScript::CWaitingGuardInWoods::?Main@CWaitingGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ
+  00da47a0 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMinionEscortEnd::?Main@CMinionEscortEnd@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+  00dcdc50 RELOCATION_MATCH NScript::CQ_OrchardFarmRaidScript::CArtefact::?Main@CArtefact@CQ_OrchardFarmRaidScript@NScript@@EAEXXZ
+  00de3830 RELOCATION_MATCH NScript::CQ_RansomVictimScript::CRansomRevenge::?Main@CRansomRevenge@CQ_RansomVictimScript@NScript@@EAEXXZ
+  00dedb80 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_InvestigatingGuard::?Main@CSP_InvestigatingGuard@CQ_SecretPassageScript@NScript@@EAEXXZ
+  00df9180 RELOCATION_MATCH NScript::CQ_TraderConflictEvilScript::CTC_Villager::?Main@CTC_Villager@CQ_TraderConflictEvilScript@NScript@@EAEXXZ
+  00e11450 RELOCATION_MATCH NScript::CQ_WaspBossScript::CWaspAttacker::?Main@CWaspAttacker@CQ_WaspBossScript@NScript@@EAEXXZ
+  00e383a0 RELOCATION_MATCH NScript::CV_AssassinAttacksScript::CAttackingAssassin::?Main@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ
+  00e82950 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::CFisticuffsClubRing::?Main@CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00ce0600   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00ce0600   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ce0600   WARN SHARED_HEADER_AVAILABLE CPersonalScript_GlobalThingsScript (engine/CPersonalScript_GlobalThingsScript.h)
+00ce0600   RELOCATION_MATCH PASS   Main
+00d08790   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d08790   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d08790   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d08790   RELOCATION_MATCH PASS   Main
+00d69f50   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00d69f50   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d69f50   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d69f50   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d69f50   RELOCATION_MATCH PASS   Main
+00d81820   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d81820   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d81820   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsBriarScript (engine/CQ_HeroSoulsBriarScript.h)
+00d81820   RELOCATION_MATCH PASS   Main
+00d86c30   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d86c30   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d86c30   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d86c30   RELOCATION_MATCH PASS   Main
+00da5490   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00da5490   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da5490   RELOCATION_MATCH PASS   Main
+00dd44c0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00dd44c0   WARN SHARED_HEADER_AVAILABLE CQ_PrisonEscapeRescueMotherScript (engine/CQ_PrisonEscapeRescueMotherScript.h)
+00dd44c0   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00dd44c0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00dd44c0   RELOCATION_MATCH PASS   Main
+00ded540   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ded540   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00ded540   RELOCATION_MATCH PASS   Main
+00dedf30   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00dedf30   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00dedf30   RELOCATION_MATCH PASS   Main
+00e05360   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e05360   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e05360   WARN SHARED_HEADER_AVAILABLE CQ_TraderEscortScript (engine/CQ_TraderEscortScript.h)
+00e05360   RELOCATION_MATCH PASS   Main
+00e1af30   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e1af30   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e1af30   WARN SHARED_HEADER_AVAILABLE CQ_WizardBattleScript (engine/CQ_WizardBattleScript.h)
+00e1af30   RELOCATION_MATCH PASS   Main
+00e4a280   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e4a280   WARN SHARED_HEADER_AVAILABLE CV_BanditTollScript (engine/CV_BanditTollScript.h)
+00e4a280   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e4a280   RELOCATION_MATCH PASS   Main
+00ec42f0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00ec42f0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ec42f0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00ec42f0   WARN SHARED_HEADER_AVAILABLE CV_RockTrollFirstEncounterScript (engine/CV_RockTrollFirstEncounterScript.h)
+00ec42f0   RELOCATION_MATCH PASS   Main
+
+WINS: 13
+  00ce0600 RELOCATION_MATCH NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::?Main@CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ
+  00d08790 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CCampHostage2::?Main@CCampHostage2@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+  00d69f50 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_Prisoner::?Main@CHTE_Prisoner@CQ_HangingTreeEvilScript@NScript@@EAEXXZ
+  00d81820 RELOCATION_MATCH NScript::CQ_HeroSoulsBriarScript::CBRIAR_ROSE_IMPOSTER::?Main@CBRIAR_ROSE_IMPOSTER@CQ_HeroSoulsBriarScript@NScript@@EAEXXZ
+  00d86c30 RELOCATION_MATCH NScript::CQ_HeroSoulsGuildmasterScript::CSoulInfoAcolyte::?Main@CSoulInfoAcolyte@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ
+  00da5490 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMagicBarrierGraveyard::?Main@CMagicBarrierGraveyard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+  00dd44c0 RELOCATION_MATCH NScript::CQ_PrisonEscapeRescueMotherScript::CPrisonGuard::?Main@CPrisonGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXXZ
+  00ded540 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_AmbushGuard::?Main@CSP_AmbushGuard@CQ_SecretPassageScript@NScript@@EAEXXZ
+  00dedf30 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_DeskGuard::?Main@CSP_DeskGuard@CQ_SecretPassageScript@NScript@@EAEXXZ
+  00e05360 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CTraderComment::?Main@CTraderComment@CQ_TraderEscortScript@NScript@@EAEXXZ
+  00e1af30 RELOCATION_MATCH NScript::CQ_WizardBattleScript::CChasingScreamer::?Main@CChasingScreamer@CQ_WizardBattleScript@NScript@@EAEXXZ
+  00e4a280 RELOCATION_MATCH NScript::CV_BanditTollScript::CSafeTrader::?Main@CSafeTrader@CV_BanditTollScript@NScript@@EAEXXZ
+  00ec42f0 RELOCATION_MATCH NScript::CV_RockTrollFirstEncounterScript::CM_RTFERockTrollTrigger::?Main@CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00cfc990   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00cfc990   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00cfc990   WARN SHARED_HEADER_AVAILABLE CQ_AwakeningTheOracleScript (engine/CQ_AwakeningTheOracleScript.h)
+00cfc990   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00cfc990   RELOCATION_MATCH PASS   Main
+00d25d80   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d25d80   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d25d80   WARN SHARED_HEADER_AVAILABLE CQ_DragonBossFightScript (engine/CQ_DragonBossFightScript.h)
+00d25d80   RELOCATION_MATCH PASS   Main
+00d6a0d0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00d6a0d0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d6a0d0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d6a0d0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6a0d0   RELOCATION_MATCH PASS   Main
+00d86150   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d86150   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d86150   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d86150   RELOCATION_MATCH PASS   Main
+00d874f0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00d874f0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d874f0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d874f0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00d874f0   RELOCATION_MATCH PASS   Main
+00da68e0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00da68e0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00da68e0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00da68e0   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da68e0   RELOCATION_MATCH PASS   Main
+00de21d0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00de21d0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00de21d0   WARN SHARED_HEADER_AVAILABLE CQ_RansomVictimScript (engine/CQ_RansomVictimScript.h)
+00de21d0   RELOCATION_MATCH PASS   Main
+00ded810   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ded810   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00ded810   RELOCATION_MATCH PASS   Main
+00df8970   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00df8970   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00df8970   WARN SHARED_HEADER_AVAILABLE CQ_TraderConflictEvilScript (engine/CQ_TraderConflictEvilScript.h)
+00df8970   RELOCATION_MATCH PASS   Main
+00e0ad40   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e0ad40   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e0ad40   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00e0ad40   WARN SHARED_HEADER_AVAILABLE CQ_TraderEscortScript (engine/CQ_TraderEscortScript.h)
+00e0ad40   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e0ad40   WARN RELOC_NAME: ?Destroy@CScriptGameResourceObjectMovieBase@@QAEXXZ -> 006e7b80 labelled 'CScriptGameResourceObjectMovieBase::~CScriptGameResourceObjectMovieBase'
+00e0ad40   WARN RELOC_NAME: ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ -> 007e74d0 labelled 'CScriptGameResourceObjectScriptedThingBase::~CScriptGameResourceObjectScriptedThingBase'
+00e0ad40   RELOCATION_MATCH PASS   Main
+00e1b750   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e1b750   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e1b750   WARN SHARED_HEADER_AVAILABLE CQ_WizardBattleScript (engine/CQ_WizardBattleScript.h)
+00e1b750   RELOCATION_MATCH PASS   Main
+00e6af20   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e6af20   WARN SHARED_HEADER_AVAILABLE CV_ChapelOfEvilScript (engine/CV_ChapelOfEvilScript.h)
+00e6af20   RELOCATION_MATCH PASS   WatchForAcolyteHit
+00ec5010   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ec5010   WARN SHARED_HEADER_AVAILABLE CV_RockTrollFirstEncounterScript (engine/CV_RockTrollFirstEncounterScript.h)
+00ec5010   RELOCATION_MATCH PASS   WatchForRockTrollKilled
+
+WINS: 13
+  00cfc990 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::CChunkCollectionIndicator::?Main@CChunkCollectionIndicator@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ
+  00d25d80 RELOCATION_MATCH NScript::CQ_DragonBossFightScript::CDBMinion::?Main@CDBMinion@CQ_DragonBossFightScript@NScript@@EAEXXZ
+  00d6a0d0 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_Executioner::?Main@CHTE_Executioner@CQ_HangingTreeEvilScript@NScript@@EAEXXZ
+  00d86150 RELOCATION_MATCH NScript::CQ_HeroSoulsGuildmasterScript::CMuteGuardOutsideWoods::?Main@CMuteGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ
+  00d874f0 RELOCATION_MATCH NScript::CQ_HeroSoulsGuildmasterScript::CGuardOutsideWoods::?Main@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ
+  00da68e0 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CGuardNotThisWay::?Main@CGuardNotThisWay@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+  00de21d0 RELOCATION_MATCH NScript::CQ_RansomVictimScript::CRandomAttacker::?Main@CRandomAttacker@CQ_RansomVictimScript@NScript@@EAEXXZ
+  00ded810 RELOCATION_MATCH NScript::CQ_SecretPassageScript::CSP_SecretPassageGuard::?Main@CSP_SecretPassageGuard@CQ_SecretPassageScript@NScript@@EAEXXZ
+  00df8970 RELOCATION_MATCH NScript::CQ_TraderConflictEvilScript::CTC_BanditFighter::?Main@CTC_BanditFighter@CQ_TraderConflictEvilScript@NScript@@EAEXXZ
+  00e0ad40 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CRockTrollTrigger::?Main@CRockTrollTrigger@CQ_TraderEscortScript@NScript@@EAEXXZ
+  00e1b750 RELOCATION_MATCH NScript::CQ_WizardBattleScript::CHKC_ScreamerPoint::?Main@CHKC_ScreamerPoint@CQ_WizardBattleScript@NScript@@EAEXXZ
+  00e6af20 RELOCATION_MATCH CV_ChapelOfEvilScript::?WatchForAcolyteHit@CV_ChapelOfEvilScript@@QAEXVCScriptThing@@@Z
+  00ec5010 RELOCATION_MATCH NScript::CV_RockTrollFirstEncounterScript::?WatchForRockTrollKilled@CV_RockTrollFirstEncounterScript@NScript@@QAEXVCScriptThing@@@Z
