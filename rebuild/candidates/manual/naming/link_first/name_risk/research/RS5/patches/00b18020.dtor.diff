@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_CPSCAttractor_00b18020.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_CPSCAttractor_00b18020.cpp
+@@ -44,6 +44,7 @@
+     float          AttractorInfluenceForce;         // +0x20
+     C3DVectorArray AttractorUserPointsArray;        // +0x24
+     CPSCAttractor();
++    public: virtual ~CPSCAttractor();   // its own function in retail
+ };
+ 
+ CPSCAttractor::CPSCAttractor()

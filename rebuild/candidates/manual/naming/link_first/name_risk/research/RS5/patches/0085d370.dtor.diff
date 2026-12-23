@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/85/NThingMapCThingMap_CThingMap_0085d370.cpp
++++ b/rebuild/src/compiled/00/85/NThingMapCThingMap_CThingMap_0085d370.cpp
+@@ -42,6 +42,7 @@
+     CThingMap(CThingMapManager& manager, const C2DBoxI& area);
+     protected: void InitMapwhoLevels(); public:                       // 0x0085D180
+     void Clear();                                  // 0x0085CEC0
++    public: virtual ~CThingMap();   // its own function in retail
+ };
+ 
+ CThingMap::CThingMap(CThingMapManager& manager, const C2DBoxI& area)

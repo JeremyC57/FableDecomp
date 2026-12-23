@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/a0/CInputProcessManager_RemoveAllInputProcesses_00a0d5f0.cpp
++++ b/rebuild/src/compiled/00/a0/CInputProcessManager_RemoveAllInputProcesses_00a0d5f0.cpp
+@@ -1,6 +1,6 @@
+-// CInputProcessManager::RemoveAllInputProcesses() -- walk the input-process list with a registered (mutation-safe) scan and detach every process from the interface, then unregister the scan
+-// Leaf: RemoveAllInputProcesses
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0D5F0, 179 bytes: a byte-identical second copy of RemoveAllInputProcesses
++// CInputProcessManager::RemoveAllInputProcesses_00a0d5f0() -- walk the input-process list with a registered (mutation-safe) scan and detach every process from the interface, then unregister the scan
++// Leaf: ?RemoveAllInputProcesses_00a0d5f0@CInputProcessManager@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0D5F0, 179 bytes: a byte-identical second copy of RemoveAllInputProcesses_00a0d5f0
+ //   (0x00A0D530, called by the manager's destructors) with no caller and no address reference in the image: an
+ //   unreferenced duplicate body (same callee 0x00A0D2D0, same frame), authored from the same source.
+ // Callees: CAInputProcess::RemoveFromInterface() @ 0x00A0D2D0 (landed; it calls RemoveInputProcess, which unlinks the
+@@ -84,10 +84,10 @@
+     CInputProcessList InputProcessList;            // +0x04
+     unsigned char QueuedProcessedInputs[10][0xb0]; // +0x14 CProcessedInput[10]
+     long NoQueuedProcessedInputs;                  // +0x6f4
+-    void RemoveAllInputProcesses();
++    void RemoveAllInputProcesses_00a0d5f0();
+ };
+ 
+-void CInputProcessManager::RemoveAllInputProcesses()
++void CInputProcessManager::RemoveAllInputProcesses_00a0d5f0()
+ {
+     CLinkedListScanInfo scan;
+     for (CAInputProcess* p = InputProcessList.StartScanAtHead(&scan); p; p = InputProcessList.ScanForward(&scan))

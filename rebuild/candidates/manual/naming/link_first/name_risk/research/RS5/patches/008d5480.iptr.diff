@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/8d/CCreatureActionReloadMissileWeapon_FinishAction_008d5480.cpp
++++ b/rebuild/src/compiled/00/8d/CCreatureActionReloadMissileWeapon_FinishAction_008d5480.cpp
+@@ -21,17 +21,21 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CThing* m_pItem;                                  // +4
+     CBaseIntelligentPointer();                        // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                       // 0x00A01C10
+     CBaseObject* GetPItem() const;                         // 0x00A01B50
+     void SetPItem(CBaseObject*a0);                      // 0x00A01B90
+ };
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x0125A858
+-    virtual void v00();
++class CThingObject;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (0065d7ba)
++template<> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer {
++ public:   // vtable 0x0125A858
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -66,7 +70,7 @@
+         carrying->RemoveThing(*((CThing*)PAmmo.GetPItem()));
+         ((CThing*)PAmmo.GetPItem())->Kill(true);
+         {
+-            CIntelligentPointer none;
++            CIntelligentPointer<CThingObject> none;
+             none.SetPItem(0);
+             PAmmo.SetPItem((CBaseObject*)(((CThing*)none.GetPItem())));
+         }

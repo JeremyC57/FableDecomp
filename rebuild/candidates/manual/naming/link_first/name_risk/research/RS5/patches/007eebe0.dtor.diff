@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/7e/CTCSmashableBase_CTCSmashableBase_007eebe0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCSmashableBase_CTCSmashableBase_007eebe0.cpp
+@@ -29,6 +29,7 @@
+     long LastWorldFrameHit;                              // +0x0C (not initialised here)
+     bool Smashed;                                        // +0x10
+     CDefPointer<const CSmashableDef> Definition;         // +0x14
++    public: virtual ~CTCSmashableBase();   // its own function in retail
+ };
+ CTCSmashableBase::CTCSmashableBase(CThing& thing)
+     : CTCBase(thing)

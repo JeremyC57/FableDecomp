@@ -1,0 +1,45 @@
+--- a/rebuild/src/compiled/00/8c/CCreatureActionCastBattleCharge_Initialise_008cd5a0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionCastBattleCharge_Initialise_008cd5a0.cpp
+@@ -22,10 +22,10 @@
+ class CThing;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerThing(const CIntelligentPointerThing& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
+-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(CIntelligentPointerThing other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer<CThing>& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
++    FABLE_FORCEINLINE CIntelligentPointer<CThing>& operator=(CIntelligentPointer<CThing> other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ #include "engine/C3DVector.h"
+ class CRightHandedSet { public: C3DVector Up, Forward; };
+@@ -43,7 +43,7 @@
+     unsigned char _pad00[0x3c];
+     float Distance;                             // +0x3c
+     long  Level;                                // +0x40
+-    CIntelligentPointerThing PTarget;           // +0x44
++    CIntelligentPointer<CThing> PTarget;           // +0x44
+     void SetPTarget(CThing* target, bool zTargetting);   // 0x007A7150
+ };
+ 
+@@ -52,7 +52,7 @@
+     long _pad04;
+     CBaseIntelligentPointer PCreature;          // +0x08
+     unsigned char _pad10[0x2c - 0x10];
+-    CIntelligentPointerThing PItemRemoved;      // +0x2c
++    CIntelligentPointer<CThing> PItemRemoved;      // +0x2c
+     unsigned char _pad34[0xa8 - 0x34];
+     CBaseIntelligentPointer PTarget;            // +0xa8
+     unsigned char _padb0[0x114 - 0xb0];
+@@ -92,7 +92,7 @@
+     }
+     if (((CThing*)PCreature.GetPItem())->GetType() == 1)
+         tc->Level = Level;
+-    CIntelligentPointerThing target = PItemRemoved;
++    CIntelligentPointer<CThing> target = PItemRemoved;
+     if (((CThing*)target.GetPItem()) && !((CThing*)target.GetPItem())->IsDead())
+         tc->PTarget = target;
+ }
+\ No newline at end of file

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CBrainDef_CBrainDef_00459a6f.cpp
++++ b/rebuild/src/compiled/00/45/CBrainDef_CBrainDef_00459a6f.cpp
+@@ -42,6 +42,7 @@
+     std::vector<CBrainBehaviour> Behaviours;     // +0x3c
+     std::vector<CDefString> DisabledBehaviours;  // +0x48
+     std::vector<CBrainUpdateZone> UpdateZones;   // +0x54
++    public: virtual ~CBrainDef();   // its own function in retail
+ };
+ CBrainDef::CBrainDef()
+ {

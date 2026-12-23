@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/91/CAIStateGroupNymphFloatAround_Update_0091c3d0.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupNymphFloatAround_Update_0091c3d0.cpp
+@@ -63,11 +63,14 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerCreature(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    FABLE_FORCEINLINE CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    FABLE_FORCEINLINE CIntelligentPointer(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    FABLE_FORCEINLINE CIntelligentPointer<CThingCreatureBase>& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ #pragma pack(push, 1)
+ class CTCNymph { public:
+     unsigned char _pad0[0x40];
+@@ -78,7 +81,7 @@
+     bool ReadyToSummon;                         // +0x5a
+     bool HasBeenInLimbo;                        // +0x5b
+     unsigned char _pad5c[0x68 - 0x5c];
+-    CIntelligentPointerCreature PTarget;        // +0x68
++    CIntelligentPointer<CThingCreatureBase> PTarget;        // +0x68
+     void StartFlyingAround(long frames);        // 0x0080F5E0
+     void CheckIfCanAttack(long frame);          // 0x0080F210
+     void StopFlyingAround(long mode);           // 0x0080F870
+@@ -129,7 +132,7 @@
+     GetCreature()->GetTC(TCI_NYMPH, &nymph);
+     nymph->CanAttack = false;
+     nymph->ReadyToAttack = false;
+-    nymph->PTarget = CIntelligentPointerCreature(0);
++    nymph->PTarget = CIntelligentPointer<CThingCreatureBase>(0);
+     if (!nymph->FlyingAround) {
+         if (nymph->HasBeenInLimbo) {
+             if (AIAction_PerformActionAndWait(CCreatureAction_NymphTeleportIntoLimbo(*GetCreature()), false) != 2) {

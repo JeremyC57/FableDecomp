@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/6c/CTCWife_CTCWife_006cf040.cpp
++++ b/rebuild/src/compiled/00/6c/CTCWife_CTCWife_006cf040.cpp
+@@ -104,6 +104,7 @@
+     float LastFatnessChangePoint;               // +0xe4
+     bool BooleanHusbandAppearances[4];          // +0xe8
+     CTCWife(CThing& thing);
++    public: virtual ~CTCWife();   // its own function in retail
+ };
+ 
+ CTCWife::CTCWife(CThing& thing)

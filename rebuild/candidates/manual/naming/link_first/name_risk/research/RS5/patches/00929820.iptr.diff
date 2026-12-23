@@ -1,0 +1,54 @@
+--- a/rebuild/src/compiled/00/92/CAIStateGroupMinionGuardGreetPlayer_Update_00929820.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupMinionGuardGreetPlayer_Update_00929820.cpp
+@@ -107,19 +107,22 @@
+ };
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CThing* m_pItem;                            // +0x04
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+     void SetPItem(CBaseObject* item);          // 0x00A01B90
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    CIntelligentPointer(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++class CBaseObject;
++#pragma optimize("",on)
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
++    CIntelligentPointer(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+@@ -133,8 +136,8 @@
+     const CWorld& PeekWorld() const;    // 0x008FCFA0
+ public:
+     void Terminate();                           // 0x008FCF40
+-    long AIAction_SpeakAISpeechToTarget(long repeat, CIntelligentPointerCreature speaker,
+-        CIntelligentPointerConstThing target, unsigned long speech, bool interrupt, long priority);   // 0x009812C0
++    long AIAction_SpeakAISpeechToTarget(long repeat, CIntelligentPointer<CThingCreatureBase> speaker,
++        CIntelligentPointer<const CThing> target, unsigned long speech, bool interrupt, long priority);   // 0x009812C0
+ };
+ struct CAIStateGroup_MinionGuardGreetPlayer : CAIStateGroupBase {
+     virtual void Update();
+@@ -168,8 +171,8 @@
+             speech = opinionTC->GetGreetDialogueGroupIndex((EOpinionAttitudeType)0x12);   // 18 = the enum count value; the source enumerator is not proven
+         }
+         float when;
+-        if (speech && AIAction_SpeakAISpeechToTarget(1, CIntelligentPointerCreature(GetCreature()),
+-                CIntelligentPointerConstThing(player), speech, false, 0x93) == 2)
++        if (speech && AIAction_SpeakAISpeechToTarget(1, CIntelligentPointer<CThingCreatureBase>(GetCreature()),
++                CIntelligentPointer<const CThing>(player), speech, false, 0x93) == 2)
+             when = (float)(CWorld::GetFrame() + 1200);
+         else
+             when = (float)(CWorld::GetFrame() + 120);

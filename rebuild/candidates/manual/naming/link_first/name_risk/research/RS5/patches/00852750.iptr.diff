@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleBase_SetPThingOrigin_00852750.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleBase_SetPThingOrigin_00852750.cpp
+@@ -67,11 +67,11 @@
+ struct CIntelligentPointer_CThing : CBaseIntelligentPointer {        // vtable 0x01238C6C
+     virtual void v00();
+ };
+-struct CIntelligentPointer_CThingConst : CBaseIntelligentPointer {   // vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointer_CThingConst() {}
+-    CIntelligentPointer_CThingConst(const CThing* thing) { SetPItem((CBaseObject*)((const CBaseObject*)thing)); }
+-    CIntelligentPointer_CThingConst& operator=(const CIntelligentPointer_CThingConst& other)
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:   // vtable 0x01237F1C
++    CIntelligentPointer() {}
++    CIntelligentPointer(const CThing* thing) { SetPItem((CBaseObject*)((const CBaseObject*)thing)); }
++    CIntelligentPointer<const CThing>& operator=(const CIntelligentPointer<const CThing>& other)
+     {
+         const CBaseObject* item = other.GetPItem();
+         SetPItem((CBaseObject*)item);
+@@ -88,7 +88,7 @@
+ class CScriptModuleBase { public:                           // vtable 0x01255F74
+     virtual void v00();
+     CIntelligentPointer_CThing      PCamPoint;       // +0x04
+-    CIntelligentPointer_CThingConst PThingOrigin;    // +0x0c
++    CIntelligentPointer<const CThing> PThingOrigin;    // +0x0c
+     C3DVector                       CoordOrigin;     // +0x14
+     CRightHandedSet                 CoordAxis;       // +0x20
+     CBase*                          POwner;          // +0x38

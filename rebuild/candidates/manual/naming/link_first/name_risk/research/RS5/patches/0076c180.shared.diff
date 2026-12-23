@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/76/CGuiVarTransferBool_TransferToGui_0076c180.cpp
++++ b/rebuild/src/compiled/00/76/CGuiVarTransferBool_TransferToGui_0076c180.cpp
+@@ -1,17 +1,14 @@
+-class CGuiVarTransferBool { public:
+-// Leaf: TransferToGui
+-    void*        field_0;   // +0x00 -> ecx for callee
+-    int          field_4;   // +0x04 -> edx for callee
+-    char         pad_8[4];  // +0x08
+-    unsigned char value;    // +0x0c -> pushed byte arg
+-    unsigned char flag;     // +0x0d -> cleared to 0
+-};
++// CVectorMap<unsigned long, C3DVector, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareVector<unsigned long > >::Sort()
++// Leaf: ?Sort@?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0076C180
++// Name: CParticleUpdateParameters<unsigned long,unsigned long>::Update 0076c750 sorts the member at +4 (VectorParams) with it; the sort it calls works on elements of that size; FableWin instance (one PDB set).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++#include "engine/CVectorMap.h"
+ 
+-// Callee: ecx = this->field_0, edx = this->field_4, one stack byte arg.
+-extern void __fastcall CGuiVarTransferBool_Sink_0076c000(void* ecx, int edx, unsigned char val);
+-
+-void __fastcall CGuiVarTransferBool_TransferToGui(CGuiVarTransferBool* thisptr)
+-{
+-    CGuiVarTransferBool_Sink_0076c000(thisptr->field_0, thisptr->field_4, (unsigned char)thisptr->value);
+-    thisptr->flag = 0;
+-}
+\ No newline at end of file
++template void CVectorMap<unsigned long, C3DVector, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long >::CParticleUpdateCCompareVector<unsigned long > >::Sort();
+\ No newline at end of file

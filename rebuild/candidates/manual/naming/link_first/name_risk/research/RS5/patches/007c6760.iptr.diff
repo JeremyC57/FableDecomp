@@ -1,0 +1,49 @@
+--- a/rebuild/src/compiled/00/7c/CTCTurncoatSpell_CTCTurncoatSpell_007c6760.cpp
++++ b/rebuild/src/compiled/00/7c/CTCTurncoatSpell_CTCTurncoatSpell_007c6760.cpp
+@@ -75,12 +75,16 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CThingIntelligentPointer : CBaseIntelligentPointer {         // vtable 0x0123E7D8
+-    CThingIntelligentPointer() { }
++class CThingCreatureBase;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:         // vtable 0x0123E7D8
++    CIntelligentPointer() { }
+ };
+-struct CCreatureIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x01238C6C
+-    CCreatureIntelligentPointer() { }
+-    CCreatureIntelligentPointer(CBaseObject* item) { SetPItem(item); }
++class CBaseObject;
++#pragma optimize("",on)
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:      // vtable 0x01238C6C
++    CIntelligentPointer() { }
++    CIntelligentPointer(CBaseObject* item) { SetPItem(item); }
+ };
+ struct CFloatVector { float* First; float* Last; float* EndOfStorage; };
+ struct CTurncoatSpellDef {
+@@ -110,19 +114,19 @@
+ class CTCTurncoatSpell : public CTCBase { public:
+     CWillButtonHelperTimer Timer;                       // +0x0c
+     CDefPointer<CTurncoatSpellDef> Def;                 // +0x40
+-    CThingIntelligentPointer Target;                    // +0x44
++    CIntelligentPointer<CThingCreatureBase> Target;                    // +0x44
+     long Level;                                         // +0x4c
+     long State;                                         // +0x50
+-    CCreatureIntelligentPointer Caster;                 // +0x54
++    CIntelligentPointer<CThing> Caster;                 // +0x54
+     float DurationFraction;                             // +0x5c
+     long Counter;                                       // +0x60
+     long DurationFrames;                                // +0x64
+     float ChargeFraction;                               // +0x68
+     long Counter2;                                      // +0x6c
+     long ChargeFrames;                                  // +0x70
+-    CCreatureIntelligentPointer Creature1;              // +0x74
+-    CCreatureIntelligentPointer Creature2;              // +0x7c
+-    CCreatureIntelligentPointer Creature3;              // +0x84
++    CIntelligentPointer<CThing> Creature1;              // +0x74
++    CIntelligentPointer<CThing> Creature2;              // +0x7c
++    CIntelligentPointer<CThing> Creature3;              // +0x84
+     bool Active;                                        // +0x8c
+     long CooldownLeft;                                  // +0x90
+     long Cooldown;                                      // +0x94

@@ -1,0 +1,47 @@
+--- a/rebuild/src/compiled/00/6a/CVectorMapThings_Add_006a3da0.cpp
++++ b/rebuild/src/compiled/00/6a/CVectorMapThings_Add_006a3da0.cpp
+@@ -14,7 +14,6 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CBaseObject* m_pItem;                  // +4
+     CBaseIntelligentPointer();             // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+@@ -22,16 +21,18 @@
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++class CThing;
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++    CIntelligentPointer(const CIntelligentPointer<CThing>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+ };
+ 
+ struct SKeyedThing {
+     unsigned long       m_key;             // +0
+-    CIntelligentPointer m_thing;           // +4
+-    SKeyedThing(const unsigned long& key, const CIntelligentPointer& thing) : m_key(key), m_thing(thing) { }
++    CIntelligentPointer<CThing> m_thing;           // +4
++    SKeyedThing(const unsigned long& key, const CIntelligentPointer<CThing>& thing) : m_key(key), m_thing(thing) { }
+ };
+ 
+ struct CKeyedThingVector {
+@@ -45,10 +46,10 @@
+     CKeyedThingVector m_records;           // +0
+     unsigned char     Compare;             // +0xc (empty CKeyPairCompareLess)
+     bool              Dirty;               // +0xd
+-    void Add(const unsigned long& key, const CIntelligentPointer& thing);
++    void Add(const unsigned long& key, const CIntelligentPointer<CThing>& thing);
+ };
+ 
+-void CVectorMap_Things::Add(const unsigned long& key, const CIntelligentPointer& thing)
++void CVectorMap_Things::Add(const unsigned long& key, const CIntelligentPointer<CThing>& thing)
+ {
+     {
+         SKeyedThing record(key, thing);

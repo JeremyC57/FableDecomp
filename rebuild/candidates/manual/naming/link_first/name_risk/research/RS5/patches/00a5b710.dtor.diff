@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a5/CCachedFile_Clone_00a5b710.cpp
++++ b/rebuild/src/compiled/00/a5/CCachedFile_Clone_00a5b710.cpp
+@@ -57,6 +57,7 @@
+         Copy(other);
+     }
+     private: void Copy(const CCachedFile& other); public:        // 0x00A5B650
++    public: virtual ~CCachedFile();   // its own function in retail
+ };
+ 
+ CAFile* CCachedFile::Clone() const

@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/c1/CMemberHandler00c08940_Handle_00c104f0.cpp
++++ b/rebuild/src/compiled/00/c1/CMemberHandler00c08940_Handle_00c104f0.cpp
+@@ -42,6 +42,11 @@
+     ~CTypedListBase() { }
+ };
+ 
++struct CVtable_012b1d50 : CTypedListBase {   // the typed list below CVtable_012b1c40
++    CVtable_012b1d50(CListImpl* impl) : CTypedListBase(impl) { }
++    virtual void v00();
++    ~CVtable_012b1d50() { }
++};
+ struct CItemList : public CTypedListBase {      // vtable 0x012B1B78
+     CListImpl m_impl;                           // +0x8
+     virtual void Slot0();
+@@ -52,10 +57,10 @@
+     CListItem* GetFirst() { return m_pImpl->GetFirst(); }
+ };
+ 
+-struct CVtable_012b1c40 : public CTypedListBase {   // vtable 0x012B1C40 (the second item kind's list)
++struct CVtable_012b1c40 : public CVtable_012b1d50 {   // vtable 0x012B1C40 (the second item kind's list)
+     CListImpl m_impl;                           // +0x8
+     virtual void Slot0();
+-    CVtable_012b1c40(long mode) : CTypedListBase(&m_impl), m_impl(mode) { }
++    CVtable_012b1c40(long mode) : CVtable_012b1d50(&m_impl), m_impl(mode) { }
+     ~CVtable_012b1c40() { }
+     unsigned int GetCount() { return m_pImpl->GetCount(); }
+     bool Remove(CListItem* item) { return m_pImpl->Remove(this, item); }

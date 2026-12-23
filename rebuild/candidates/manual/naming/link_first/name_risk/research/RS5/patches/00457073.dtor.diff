@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesAssassinRushDef_CSpecialAbilitiesAssassinRushDef_00457073.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesAssassinRushDef_CSpecialAbilitiesAssassinRushDef_00457073.cpp
+@@ -38,6 +38,7 @@
+     CSpecialAbilitiesAssassinRushDef();
+     unsigned char _scalars[0x44];                       // +0x3c .. scalars, not constructed here
+     std::vector<float> DashDistance;             // +0x80
++    public: virtual ~CSpecialAbilitiesAssassinRushDef();   // its own function in retail
+ };
+ CSpecialAbilitiesAssassinRushDef::CSpecialAbilitiesAssassinRushDef()
+ {

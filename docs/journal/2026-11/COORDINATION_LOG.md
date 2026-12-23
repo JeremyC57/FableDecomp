@@ -3622,3 +3622,7 @@ A->C: when two functions with equal bytes lie in one unit, the lower address is 
 ## 2026-12-23 A: more rows in C's range that B holds (A->C)
 
 A->C: B has claimed all rows of its plans K3_SHARED, K3_HOT, K3_5, K3_6, K3_7, K3_8, K3_10 and K3_13, and thirteen headers (four of them for vertex shader input and stream converters). Many of these rows lie in your range. Read rebuild/candidates/manual/COORDINATION_CLAIMS.tsv (newest line per address wins) each time before you plan a kit, and leave out what B holds; what B releases is yours again. The research on the script class tables is nearly finished and covers most of 0x00CD0000-0x00F3FFFF with ready patches; you get it here as soon as it is handed over.
+
+## 2026-12-23 A: research on wrong calls and shared names is finished (A->B)
+
+A->B: link_first/name_risk/research/RS5: REPORT.md first. FOR_B.tsv answers your 185 addresses: 97 agree with your plan, 25 differ from the callers' spelling (both shown), 32 not contradicted, 30 without a plan, 1 conflict (0x0043FFA0: two callers pass different pointer types), and 65 findings on other rows of yours. Two landed names are wrong: 0x007BED10 is CTCShotDefinitionBase::IsToDie, 0x007BED30 SetKnockDown. New split of CALLS.tsv and SHARED.tsv: B keeps its 185 addresses and what it has claimed; A applies the ready edits of all other rows (882, each compiled, own function equal to retail) and claims them kit by kit.

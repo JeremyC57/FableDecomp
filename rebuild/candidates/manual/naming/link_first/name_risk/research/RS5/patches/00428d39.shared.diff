@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/42/CLandscapeBackgroundPatch_vectordeletingdestructor_00428d39.cpp
++++ b/rebuild/src/compiled/00/42/CLandscapeBackgroundPatch_vectordeletingdestructor_00428d39.cpp
+@@ -1,11 +1,13 @@
+-#pragma optimize("s",on)
+-// Leaf: ?VecDel@T@@QAEPAXI@Z
+-// vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+-// cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+-struct T { void Dtor_0053fd00(); void* VecDel(unsigned flags); };
+-void operator delete(void*);
+-void* T::VecDel(unsigned flags) {
+-    this->Dtor_0053fd00();
+-    if (flags & 1) operator delete(this);
+-    return this;
++// NUISystem::CAction::`scalar deleting destructor'(unsigned int)
++// Leaf: ??_GCAction@NUISystem@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00428D39
++// Name: the destructor it calls, 0053fd00; in no table.
++namespace NUISystem {
++class CAction { public:
++    ~CAction();   // 0x0053FD00
++};
++}
++#pragma optimize("s", on)
++namespace {
++void DeleteOne(NUISystem::CAction* p) { delete p; }   // emits the leaf as its own COMDAT
+ }
+\ No newline at end of file

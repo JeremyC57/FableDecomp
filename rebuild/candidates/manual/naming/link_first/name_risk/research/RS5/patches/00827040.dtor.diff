@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp
++++ b/rebuild/src/compiled/00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp
+@@ -48,6 +48,7 @@
+     long                   CreationPattern;           // +0x50
+     virtual void v00();
+     CScriptedMapBrush(const CScriptedMapBrush& other);
++    public: virtual ~CScriptedMapBrush();   // its own function in retail
+ };
+ 
+ CScriptedMapBrush::CScriptedMapBrush(const CScriptedMapBrush& other)

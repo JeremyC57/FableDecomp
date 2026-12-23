@@ -1,0 +1,13 @@
+--- a/rebuild/src/compiled/00/e0/CEngineSubPrimitiveText_scalardeletingdestructor_00e00660.cpp
++++ b/rebuild/src/compiled/00/e0/CEngineSubPrimitiveText_scalardeletingdestructor_00e00660.cpp
+@@ -1,8 +1,8 @@
+ #pragma optimize("t", on)
+-// Leaf: ?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
++// Leaf: ?ScalarDeletingDestructor_00e00660@@YIPAXPAXHI@Z
+ extern void __fastcall AutoTinyMemberDestructor_008ac970(void* member);
+ extern void __fastcall AutoTinyCompositeDestructor_00cbd510(void* self);
+-void* __fastcall CEngineSubPrimitiveText_CompositeScalarDeletingDestructor(void* self, int, unsigned int flags)
++void* __fastcall ScalarDeletingDestructor_00e00660(void* self, int, unsigned int flags)
+ {
+     AutoTinyMemberDestructor_008ac970(static_cast<unsigned char*>(self) + 72);
+     AutoTinyCompositeDestructor_00cbd510(self);

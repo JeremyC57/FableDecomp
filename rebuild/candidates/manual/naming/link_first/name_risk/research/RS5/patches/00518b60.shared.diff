@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/51/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00518b60.cpp
++++ b/rebuild/src/compiled/00/51/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00518b60.cpp
+@@ -16,7 +16,7 @@
+ };
+ 
+ // self = ecx (dest pair), src = edx (source pair)
+-void __fastcall Cons_val_pair(PairT* self, PairT* src)
++void __fastcall ConstructPairCopy_00518b60(PairT* self, PairT* src)
+ {
+     if (self) {
+         self->first.copy(&src->first);

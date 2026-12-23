@@ -1,0 +1,45 @@
+--- a/rebuild/src/compiled/00/86/CTCVillage_OnInitialActivate_0086e090.cpp
++++ b/rebuild/src/compiled/00/86/CTCVillage_OnInitialActivate_0086e090.cpp
+@@ -1,25 +1,15 @@
+-// CTCVillage::OnInitialActivate  0x0086e090
+-// Leaf: OnInitialActivate
+-class CTCVillage;
+-
+-// callee 0x86dd80: __fastcall(ecx, edx, stack byte)
+-extern int __fastcall sub_86dd80(void* ecx, void* edx, unsigned char b);
+-
+-class CTCVillage { public:
+-    void* m0;     // +0x00
+-    void* ParentThing;     // +0x04
+-    unsigned char ToBeRemoved;   // +0x08
+-    unsigned char IsInGlobalUpdateTCs;
+-    unsigned char ma;
+-    unsigned char mb;
+-    unsigned char mc;   // +0x0c
+-    unsigned char md;   // +0x0d
+-};
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->md) {
+-        sub_86dd80(self->m0, self->ParentThing, self->mc);
+-        self->md = 0;
+-    }
+-}
+\ No newline at end of file
++// void CVectorMap<long, CRandomAppearanceMorph::CSkeletalMorph, CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph > >::Update()
++// Leaf: ?Update@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0086E090
++// Name: the landed sort 0086dd80 names the element type; the sort it calls works on elements of that size; FableWin instance (one PDB set).
++// Model: as the landed row 0x0086DE90.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CArray.h"
++#include "engine/CRandomAppearanceMorph.h"
++template void CVectorMap<long, CRandomAppearanceMorph::CSkeletalMorph, CKeyPairCompareLess<long, CRandomAppearanceMorph::CSkeletalMorph > >::Update();
+\ No newline at end of file

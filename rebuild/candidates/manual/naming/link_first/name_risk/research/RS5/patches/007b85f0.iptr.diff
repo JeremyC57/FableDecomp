@@ -1,0 +1,50 @@
+--- a/rebuild/src/compiled/00/7b/CSeatTable007b85f0_SetOccupant_007b85f0.cpp
++++ b/rebuild/src/compiled/00/7b/CSeatTable007b85f0_SetOccupant_007b85f0.cpp
+@@ -12,7 +12,6 @@
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CThing* m_pItem;                        // +0x04
+     CBaseIntelligentPointer();              // 0x00A01B10
+     CBaseObject* GetPItem() const;               // 0x00A01B50
+@@ -20,18 +19,23 @@
+     virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
++class CThingObject;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (0065d7ba)
++template<> class CIntelligentPointer<CThingObject> : public CBaseIntelligentPointer {
++ public:
+     CIntelligentPointer() {}
+     CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++    CIntelligentPointer<CThingObject>& operator=(const CIntelligentPointer<CThingObject>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ struct COccupantVector {                            // STLport vector<CIntelligentPointer<CThing> >
+-    CIntelligentPointer* _M_start;
+-    CIntelligentPointer* _M_finish;
+-    CIntelligentPointer* _M_end_of_storage;
+-    CIntelligentPointer* begin() { return _M_start; }
+-    CIntelligentPointer& operator[](long n) { return *(begin() + n); }
++    CIntelligentPointer<CThingObject>* _M_start;
++    CIntelligentPointer<CThingObject>* _M_finish;
++    CIntelligentPointer<CThingObject>* _M_end_of_storage;
++    CIntelligentPointer<CThingObject>* begin() { return _M_start; }
++    CIntelligentPointer<CThingObject>& operator[](long n) { return *(begin() + n); }
+ };
+ struct CSeatTable_007b85f0 {
+     unsigned char        _pad00[0x28];
+@@ -40,5 +44,5 @@
+ };
+ void CSeatTable_007b85f0::SetOccupant(long seat, CThing* occupant)
+ {
+-    m_occupants[seat] = CIntelligentPointer(occupant);
++    m_occupants[seat] = CIntelligentPointer<CThingObject>(occupant);
+ }
+\ No newline at end of file

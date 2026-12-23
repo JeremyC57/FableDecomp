@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4d/CTCVillageMember_CTCVillageMember_004daee9.cpp
++++ b/rebuild/src/compiled/00/4d/CTCVillageMember_CTCVillageMember_004daee9.cpp
+@@ -33,6 +33,7 @@
+     CIntelligentPointer         PVillage;   // +0x10
+     unsigned __int64            VillageUID; // +0x18
+     CTCVillageMember(CThing& thing);
++    public: virtual ~CTCVillageMember();   // its own function in retail
+ };
+ 
+ CTCVillageMember::CTCVillageMember(CThing& thing)

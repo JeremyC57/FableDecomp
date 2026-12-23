@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44f80.cpp
++++ b/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44f80.cpp
+@@ -37,7 +37,11 @@
+     ~CRoot_00c44f80() { }
+ };
+ 
+-struct CContainerA_00c44f80 : CRoot_00c44f80 {   // vtable 0x012B7CA0
++struct CVtable_012b7c10 : CRoot_00c44f80 {   // the typed list below CContainerA_00c44f80
++    virtual void v00();
++    ~CVtable_012b7c10() { }
++};
++struct CContainerA_00c44f80 : CVtable_012b7c10 {   // vtable 0x012B7CA0
+     PKCTRRedblackTree m_node;                 // +8
+     ~CContainerA_00c44f80() { }
+ };

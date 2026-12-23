@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36e50_00c36e50.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36e50_00c36e50.cpp
+@@ -5,7 +5,12 @@
+ #define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+ #include "libpk/CGridCursor.h"
+ 
+-struct CParam_012b51d8 {
++struct CResourceWorldVisitor {   // the visitor interface; its inline destructor stores this class's table
++    virtual void v00();
++    CResourceWorldVisitor() { }
++    ~CResourceWorldVisitor() { }
++};
++struct CParam_012b51d8 : CResourceWorldVisitor {
+     virtual void v00();
+     CParam_012b51d8() { }
+     ~CParam_012b51d8() { }

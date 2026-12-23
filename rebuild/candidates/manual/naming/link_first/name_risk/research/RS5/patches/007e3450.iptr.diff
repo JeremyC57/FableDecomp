@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/7e/CTCDeadShotInThingTracker_CTCDeadShotInThingTracker_007e3450.cpp
++++ b/rebuild/src/compiled/00/7e/CTCDeadShotInThingTracker_CTCDeadShotInThingTracker_007e3450.cpp
+@@ -17,19 +17,20 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {                            // sizeof 8: vptr + PData
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     void* PData;                                            // +0x04 CBaseObjectPointer*
+     CBaseIntelligentPointer();                              // 0x00A01B10
+     void SetPItem(CBaseObject* item);                       // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x01237F1C
+-    virtual void v00();
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:      // vtable 0x01237F1C
+     CIntelligentPointer(CBaseObject* item = 0) : CBaseIntelligentPointer() { SetPItem(item); }
+ };
+ 
+ class CTCDeadShotInThingTracker : public CTCBase { public:
+-    CIntelligentPointer PThingStuckIn;                      // +0x0c CIntelligentPointer<const CThing>
++    CIntelligentPointer<const CThing> PThingStuckIn;                      // +0x0c CIntelligentPointer<const CThing>
+     bool                HasThingStuckIn;                    // +0x14
+     CTCDeadShotInThingTracker(CThing& parent);
+ };

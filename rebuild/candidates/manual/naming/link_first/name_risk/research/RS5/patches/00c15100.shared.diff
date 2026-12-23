@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/c1/CBase_CBase_00c15100.cpp
++++ b/rebuild/src/compiled/00/c1/CBase_CBase_00c15100.cpp
+@@ -1,9 +1,10 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
++// CParam_012b283c::~CParam_012b283c(): empty, only the base class's table store is left
++// Leaf: ??1CParam_012b283c@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C15100
++// Name: called by the deleting destructor 00c15110, slot 1 of table 012b283c; class by table name in the landed rows; base table 0x012B2834: the functions that stand only in this table.
++struct CVtable_012b2834 {   // table 0x012B2834
++    virtual void v0() = 0;
++    virtual ~CVtable_012b2834() { }
+ };
+-T::~T() {}
+\ No newline at end of file
++struct CParam_012b283c : CVtable_012b2834 { virtual ~CParam_012b283c(); };
++CParam_012b283c::~CParam_012b283c() { }
+\ No newline at end of file

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/9a/CBankFileManager_CBankFileManager_009a7ac0.cpp
++++ b/rebuild/src/compiled/00/9a/CBankFileManager_CBankFileManager_009a7ac0.cpp
+@@ -148,6 +148,7 @@
+     std::set<CWideString>                                      CreatedRetailBanks;  // +0x28
+     unsigned long                                               FileVersion;         // +0x34
+     CBankFileManager();
++    public: virtual ~CBankFileManager();   // its own function in retail
+ };
+ 
+ CBankFileManager::CBankFileManager()

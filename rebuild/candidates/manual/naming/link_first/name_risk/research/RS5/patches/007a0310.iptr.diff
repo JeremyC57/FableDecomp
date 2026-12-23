@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/7a/CTCWillLightning_Deactivate_007a0310.cpp
++++ b/rebuild/src/compiled/00/7a/CTCWillLightning_Deactivate_007a0310.cpp
+@@ -22,18 +22,23 @@
+ class CThing;
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     void* m_pItem;                               // +4
+     CBaseIntelligentPointer();                   // 0x00A01B10
+     CBaseObject* GetPItem() const;                    // 0x00A01B50
+     void SetPItem(CBaseObject*a0);                 // 0x00A01B90
+ };
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
++class CThingCreatureBase;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    CIntelligentPointer(const CIntelligentPointer<CThingCreatureBase>& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ struct CLightningBeam {
+     long m_lsState;                              // +0x00 ELightningState
+-    void Deactivate(CIntelligentPointer player); // 0x0079FE90
++    void Deactivate(CIntelligentPointer<CThingCreatureBase> player); // 0x0079FE90
+ };
+ class CTCWillLightning { public:
+     void* __vftable;                             // +0x00
+@@ -42,7 +47,7 @@
+     float m_fTimeBase;                           // +0x64
+     CRetailList<CCountedPointer<CLightningBeam> > m_lbBeams;     // +0x68
+     long m_lsState;                              // +0x6c ELightningState
+-    CIntelligentPointer m_cbpPlayer;             // +0x70
++    CIntelligentPointer<CThingCreatureBase> m_cbpPlayer;             // +0x70
+     private:
+     void Deactivate();
+     public:

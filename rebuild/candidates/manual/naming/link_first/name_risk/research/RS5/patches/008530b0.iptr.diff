@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenChest_CScriptModuleOpenChest_008530b0.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenChest_CScriptModuleOpenChest_008530b0.cpp
+@@ -24,9 +24,9 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer_CThingConst : CBaseIntelligentPointer {   // vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointer_CThingConst(const CThing* thing) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((const CBaseObject*)thing)); }
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:   // vtable 0x01237F1C
++    CIntelligentPointer(const CThing* thing) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((const CBaseObject*)thing)); }
+ };
+ 
+ #include "engine/C3DVector.h"
+@@ -51,8 +51,8 @@
+ };
+ 
+ struct CScriptModuleOpenChest : CScriptModuleSelfTerminateBase {   // vtable 0x01275ABC
+-    CIntelligentPointer_CThingConst PCreature;       // +0x54
+-    CIntelligentPointer_CThingConst PChest;           // +0x5c
++    CIntelligentPointer<const CThing> PCreature;       // +0x54
++    CIntelligentPointer<const CThing> PChest;           // +0x5c
+     C3DVector Origin;                                // +0x64
+     float     Theta;                                 // +0x70
+     float     Rad;                                   // +0x74

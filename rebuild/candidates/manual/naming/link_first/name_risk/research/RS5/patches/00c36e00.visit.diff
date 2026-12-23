@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/c3/CSequencePlayer00c36ea0_Begin_00c36e00.cpp
++++ b/rebuild/src/compiled/00/c3/CSequencePlayer00c36ea0_Begin_00c36e00.cpp
+@@ -13,7 +13,12 @@
+ #define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+ #include "libpk/CGridCursor.h"
+ 
+-struct CVtable_012b51d0 {                                         // vtable 0x012B51D0, 8 bytes
++struct CResourceWorldVisitor {   // the visitor interface; its inline destructor stores this class's table
++    virtual void v00();
++    CResourceWorldVisitor() { }
++    ~CResourceWorldVisitor() { }
++};
++struct CVtable_012b51d0 : CResourceWorldVisitor {                                         // vtable 0x012B51D0, 8 bytes
+     virtual void v00();
+     CVtable_012b51d0(void* first);                               // 0x00C36D60
+     ~CVtable_012b51d0() { }

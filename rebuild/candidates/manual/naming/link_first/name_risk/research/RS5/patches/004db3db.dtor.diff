@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4d/CTCDiceGame_CTCDiceGame_004db3db.cpp
++++ b/rebuild/src/compiled/00/4d/CTCDiceGame_CTCDiceGame_004db3db.cpp
+@@ -24,6 +24,7 @@
+     long                       NumberOfPlayers;             // +0x0c
+     CIntelligentPointer_CThing CurrentPlayer;               // +0x10
+     CTCDiceGame(CThing& parent);
++    public: virtual ~CTCDiceGame();   // its own function in retail
+ };
+ 
+ CTCDiceGame::CTCDiceGame(CThing& parent)

@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/c4/unattributed_CPredicateOwner00c473f0dtor_00c473f0.cpp
++++ b/rebuild/src/compiled/00/c4/unattributed_CPredicateOwner00c473f0dtor_00c473f0.cpp
+@@ -28,7 +28,11 @@
+     ~CRoot_00c473f0() { }
+ };
+ 
+-struct CContainerA_00c473f0 : CRoot_00c473f0 {   // vtable 0x012B7F88
++struct CVtable_012b7ef8 : CRoot_00c473f0 {   // the typed list below CContainerA_00c473f0
++    virtual void v00();
++    ~CVtable_012b7ef8() { }
++};
++struct CContainerA_00c473f0 : CVtable_012b7ef8 {   // vtable 0x012B7F88
+     PKCTRRedblackTree m_node;                 // +8
+     ~CContainerA_00c473f0() { }
+ };

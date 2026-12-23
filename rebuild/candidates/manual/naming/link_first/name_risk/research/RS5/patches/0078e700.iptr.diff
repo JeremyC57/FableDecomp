@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/78/CTargetAndThing0078e700_CTargetAndThing0078e700_0078e700.cpp
++++ b/rebuild/src/compiled/00/78/CTargetAndThing0078e700_CTargetAndThing0078e700_0078e700.cpp
+@@ -13,18 +13,22 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7D8
+-    CIntelligentPointerCreature() : CBaseIntelligentPointer() { }
++class CThingCreatureBase;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // vtable 0x0123E7D8
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x01238C6C
+-    CIntelligentPointerThing() : CBaseIntelligentPointer() { }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:      // vtable 0x01238C6C
++    CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
+ struct CTargetAndThing_0078e700 {
+-    CIntelligentPointerCreature PTargetCreature;   // +0x00
++    CIntelligentPointer<CThingCreatureBase> PTargetCreature;   // +0x00
+     long m_value;                               // +0x08 (not initialised here)
+-    CIntelligentPointerThing PThing;            // +0x0c
++    CIntelligentPointer<CThing> PThing;            // +0x0c
+     bool m_flag14;                              // +0x14
+     bool m_flag15;                              // +0x15
+     bool m_flag16;                              // +0x16

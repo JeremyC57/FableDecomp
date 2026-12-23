@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/84/CCreatureActionBlowHorn_CCreatureActionBlowHorn_00842ec0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionBlowHorn_CCreatureActionBlowHorn_00842ec0.cpp
+@@ -58,13 +58,13 @@
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+ 
+ class CCreatureAction_BlowHorn : public CCreatureActionBase { public:   // vtable 0x0127428C
+-    CIntelligentPointerThing PObjectToUse;     // +0xa8 (PDB +0xb4)
++    CIntelligentPointer<CThing> PObjectToUse;     // +0xa8 (PDB +0xb4)
+     virtual void v00();
+     CCreatureAction_BlowHorn(CThingCreatureBase& owner, CThing& horn);
+ };

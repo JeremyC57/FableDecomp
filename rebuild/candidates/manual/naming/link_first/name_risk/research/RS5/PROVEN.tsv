@@ -1,0 +1,957 @@
+row	proof	edit	compiled	own_function	other	ready_file
+00c098c0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b1d98@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c098c0.shared.diff
+00c098d0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b1c00@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c098d0.shared.diff
+00c09ad0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b1b40@@UAE@XZ ; also in the object: ??1CRequest_00c09110@@UAE@XZ ??_GCRequest_00c09110@@UAEPAXI@Z ??_7CRequest_00c09110@@6B@ ??_GCRequest_00c09110@@UAEPAXI@Z	patches/00c09ad0.shared.diff
+00c09b60	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b1d50@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c09b60.shared.diff
+00c09db0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b1de0@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c09db0.shared.diff
+00c0ef90	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b22c8@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c0ef90.shared.diff
+00c0f000	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b2240@@UAE@XZ ; also in the object: ??1CVtable_012b2238@@UAE@XZ ??_GCVtable_012b2238@@UAEPAXI@Z ??_7CVtable_012b2238@@6B@ ??_GCVtable_012b2238@@UAEPAXI@Z	patches/00c0f000.shared.diff
+00c0f040	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b2488@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c0f040.shared.diff
+00c0f050	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b24d0@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c0f050.shared.diff
+00c0f060	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b2518@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c0f060.shared.diff
+00c0f4d0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b2440@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c0f4d0.shared.diff
+00c107a0	D1	destructor of its own class over the base class	yes	equal	??1CClickVisitor_00c102b0@@UAE@XZ ; also in the object: ??1CItemVisitor@@UAE@XZ ??_GCItemVisitor@@UAEPAXI@Z ??_7CItemVisitor@@6B@ ??_GCItemVisitor@@UAEPAXI@Z	patches/00c107a0.shared.diff
+00c107d0	D1	destructor of its own class over the base class	yes	equal	??1CReleaseVisitor_00c102b0@@UAE@XZ ; also in the object: ??1CItemVisitor@@UAE@XZ ??_GCItemVisitor@@UAEPAXI@Z ??_7CItemVisitor@@6B@ ??_GCItemVisitor@@UAEPAXI@Z	patches/00c107d0.shared.diff
+00c15100	D1	destructor of its own class over the base class	yes	equal	??1CParam_012b283c@@UAE@XZ ; also in the object: ??1CVtable_012b2834@@UAE@XZ ??_GCVtable_012b2834@@UAEPAXI@Z ??_7CVtable_012b2834@@6B@ ??_GCVtable_012b2834@@UAEPAXI@Z	patches/00c15100.shared.diff
+00c15150	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b2848@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c15150.shared.diff
+00c15170	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b2968@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c15170.shared.diff
+00c15440	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b2920@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c15440.shared.diff
+00c16620	D1	destructor of its own class over the base class	yes	equal	??1CDefaultAllocator_00c166f0@@UAE@XZ ; also in the object: ??1CAllocator@LHA@@UAE@XZ ??_GCAllocator@LHA@@UAEPAXI@Z ??_7CAllocator@LHA@@6B@ ??_GCAllocator@LHA@@UAEPAXI@Z	patches/00c16620.shared.diff
+00c19f00	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b2f88@@UAE@XZ ; also in the object: ??1CItemVisitor@@UAE@XZ ??_GCItemVisitor@@UAEPAXI@Z ??_7CItemVisitor@@6B@ ??_GCItemVisitor@@UAEPAXI@Z	patches/00c19f00.shared.diff
+00c19f10	D1	destructor of its own class over the base class	yes	equal	??1CNodeVisitor_00c19d90@@UAE@XZ ; also in the object: ??1CItemVisitor@@UAE@XZ ??_GCItemVisitor@@UAEPAXI@Z ??_7CItemVisitor@@6B@ ??_GCItemVisitor@@UAEPAXI@Z	patches/00c19f10.shared.diff
+00c1b990	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b3224@@UAE@XZ ; also in the object: ??1PKCFileManager@@UAE@XZ ??_GPKCFileManager@@UAEPAXI@Z ??_7PKCFileManager@@6B@ ??_GPKCFileManager@@UAEPAXI@Z	patches/00c1b990.shared.diff
+00c227b0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b39f8@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c227b0.shared.diff
+00c227c0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b3a38@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c227c0.shared.diff
+00c227d0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b3df0@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c227d0.shared.diff
+00c227e0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b3e38@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c227e0.shared.diff
+00c227f0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b3e80@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c227f0.shared.diff
+00c22e80	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b3938@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c22e80.shared.diff
+00c22e90	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b3978@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c22e90.shared.diff
+00c22ea0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b39b8@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c22ea0.shared.diff
+00c22eb0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b3cd0@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c22eb0.shared.diff
+00c22ec0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b3d18@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c22ec0.shared.diff
+00c22ed0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b3d60@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c22ed0.shared.diff
+00c22ee0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b3da8@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c22ee0.shared.diff
+00c24310	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b3bf8@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c24310.shared.diff
+00c243c0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b3c40@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c243c0.shared.diff
+00c24470	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b3c88@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c24470.shared.diff
+00c2aca0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b4190@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c2aca0.shared.diff
+00c2acb0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b41d0@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c2acb0.shared.diff
+00c2acd0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b4388@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c2acd0.shared.diff
+00c2ace0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b43d0@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c2ace0.shared.diff
+00c2acf0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b4418@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c2acf0.shared.diff
+00c2b170	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b4340@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c2b170.shared.diff
+00c2bee0	D1	destructor of its own class over the base class	yes	equal	??1CEmitterDeactivateVisitor@@UAE@XZ ; also in the object: ??1CVtable_012b44a8@@UAE@XZ ??_GCVtable_012b44a8@@UAEPAXI@Z ??_7CVtable_012b44a8@@6B@ ??_GCVtable_012b44a8@@UAEPAXI@Z	patches/00c2bee0.shared.diff
+00c2bf30	D1	destructor of its own class over the base class	yes	equal	??1CEmitterCreateEntryVisitor@@UAE@XZ ; also in the object: ??1CVtable_012b44a8@@UAE@XZ ??_GCVtable_012b44a8@@UAEPAXI@Z ??_7CVtable_012b44a8@@6B@ ??_GCVtable_012b44a8@@UAEPAXI@Z	patches/00c2bf30.shared.diff
+00c2bf60	D1	destructor of its own class over the base class	yes	equal	??1CEmitterDestroyEntryVisitor@@UAE@XZ ; also in the object: ??1CVtable_012b44a8@@UAE@XZ ??_GCVtable_012b44a8@@UAEPAXI@Z ??_7CVtable_012b44a8@@6B@ ??_GCVtable_012b44a8@@UAEPAXI@Z	patches/00c2bf60.shared.diff
+00c2bfa0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b45a0@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c2bfa0.shared.diff
+00c2c0c0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b4558@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c2c0c0.shared.diff
+00c2cd40	D1	destructor of its own class over the base class	yes	equal	??1CParam_012b4664@@UAE@XZ ; also in the object: ??1CVtable_012b465c@@UAE@XZ ??_GCVtable_012b465c@@UAEPAXI@Z ??_7CVtable_012b465c@@6B@ ??_GCVtable_012b465c@@UAEPAXI@Z	patches/00c2cd40.shared.diff
+00c2f3b0	D1	destructor of its own class over the base class	yes	equal	??1CUnprovenTransferVisitor_00C2ED90@@UAE@XZ ; also in the object: ??1CVtable_012b4964@@UAE@XZ ??_GCVtable_012b4964@@UAEPAXI@Z ??_7CVtable_012b4964@@6B@ ??_GCVtable_012b4964@@UAEPAXI@Z	patches/00c2f3b0.shared.diff
+00c2f3e0	D1	destructor of its own class over the base class	yes	equal	??1CUnprovenTransferVisitor_00C2EDC0@@UAE@XZ ; also in the object: ??1CVtable_012b496c@@UAE@XZ ??_GCVtable_012b496c@@UAEPAXI@Z ??_7CVtable_012b496c@@6B@ ??_GCVtable_012b496c@@UAEPAXI@Z	patches/00c2f3e0.shared.diff
+00c2f410	D1	destructor of its own class over the base class	yes	equal	??1CUnprovenTransferVisitor_00C2EDF0@@UAE@XZ ; also in the object: ??1CVtable_012b4974@@UAE@XZ ??_GCVtable_012b4974@@UAEPAXI@Z ??_7CVtable_012b4974@@6B@ ??_GCVtable_012b4974@@UAEPAXI@Z	patches/00c2f410.shared.diff
+00c2f970	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b4a70@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c2f970.shared.diff
+00c2fbc0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b4ab8@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c2fbc0.shared.diff
+00c2fe10	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b4b00@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c2fe10.shared.diff
+00c30bd0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b4c78@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c30bd0.shared.diff
+00c33040	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b4f4c@@UAE@XZ ; also in the object: ??1CVtable_012b4f38@@UAE@XZ ??_GCVtable_012b4f38@@UAEPAXI@Z ??_7CVtable_012b4f38@@6B@ ??_GCVtable_012b4f38@@UAEPAXI@Z	patches/00c33040.shared.diff
+00c330e0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b4f60@@UAE@XZ ; also in the object: ??1CVtable_012b4f38@@UAE@XZ ??_GCVtable_012b4f38@@UAEPAXI@Z ??_7CVtable_012b4f38@@6B@ ??_GCVtable_012b4f38@@UAEPAXI@Z	patches/00c330e0.shared.diff
+00c366d0	D1	destructor of its own class over the base class	yes	equal	??1CAmbientEmitterUpdateVisitor@@UAE@XZ ; also in the object: ??1CVtable_012b50c4@@UAE@XZ ??_GCVtable_012b50c4@@UAEPAXI@Z ??_7CVtable_012b50c4@@6B@ ??_GCVtable_012b50c4@@UAEPAXI@Z	patches/00c366d0.shared.diff
+00c36730	D1	destructor of its own class over the base class	yes	equal	??1CEmitterClearCellsVisitor@@UAE@XZ ; also in the object: ??1CVtable_012b50c4@@UAE@XZ ??_GCVtable_012b50c4@@UAEPAXI@Z ??_7CVtable_012b50c4@@6B@ ??_GCVtable_012b50c4@@UAEPAXI@Z	patches/00c36730.shared.diff
+00c36760	D1	destructor of its own class over the base class	yes	equal	??1CEmitterAddCellVisitor@@UAE@XZ ; also in the object: ??1CVtable_012b50c4@@UAE@XZ ??_GCVtable_012b50c4@@UAEPAXI@Z ??_7CVtable_012b50c4@@6B@ ??_GCVtable_012b50c4@@UAEPAXI@Z	patches/00c36760.shared.diff
+00c368b0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b5138@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c368b0.shared.diff
+00c37360	D1	destructor of its own class over the base class	yes	equal	??1CGridRestartVisitor@@UAE@XZ ; also in the object: ??1CResourceWorldVisitor@@UAE@XZ ??_GCResourceWorldVisitor@@UAEPAXI@Z ??_7CResourceWorldVisitor@@6B@ ??_GCResourceWorldVisitor@@UAEPAXI@Z	patches/00c37360.shared.diff
+00c37390	D1	destructor of its own class over the base class	yes	equal	??1CGridBeginVisitor@@UAE@XZ ; also in the object: ??1CResourceWorldVisitor@@UAE@XZ ??_GCResourceWorldVisitor@@UAEPAXI@Z ??_7CResourceWorldVisitor@@6B@ ??_GCResourceWorldVisitor@@UAEPAXI@Z	patches/00c37390.shared.diff
+00c373d0	D1	destructor of its own class over the base class	yes	equal	??1CGridEndVisitor@@UAE@XZ ; also in the object: ??1CResourceWorldVisitor@@UAE@XZ ??_GCResourceWorldVisitor@@UAEPAXI@Z ??_7CResourceWorldVisitor@@6B@ ??_GCResourceWorldVisitor@@UAEPAXI@Z	patches/00c373d0.shared.diff
+00c37460	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b5238@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c37460.shared.diff
+00c37ec0	D1	destructor of its own class over the base class	yes	equal	??1CAmbientSourceUpdateVisitor@@UAE@XZ ; also in the object: ??1CVtable_012b527c@@UAE@XZ ??_GCVtable_012b527c@@UAEPAXI@Z ??_7CVtable_012b527c@@6B@ ??_GCVtable_012b527c@@UAEPAXI@Z	patches/00c37ec0.shared.diff
+00c37f10	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b528c@@UAE@XZ ; also in the object: ??1CVtable_012b465c@@UAE@XZ ??_GCVtable_012b465c@@UAEPAXI@Z ??_7CVtable_012b465c@@6B@ ??_GCVtable_012b465c@@UAEPAXI@Z	patches/00c37f10.shared.diff
+00c38060	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b52e0@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c38060.shared.diff
+00c3ade0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b5530@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c3ade0.shared.diff
+00c3b370	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b5608@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c3b370.shared.diff
+00c45070	D1	destructor of its own class over the base class	yes	equal	??1CAmbientVolumeVisitor@@UAE@XZ ; also in the object: ??1CVtable_012b4150@@UAE@XZ ??_GCVtable_012b4150@@UAEPAXI@Z ??_7CVtable_012b4150@@6B@ ??_GCVtable_012b4150@@UAEPAXI@Z	patches/00c45070.shared.diff
+00c45210	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b7c10@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c45210.shared.diff
+00c452c0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b7c58@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c452c0.shared.diff
+00c469c0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b7d68@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c469c0.shared.diff
+00c46ae0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b7db0@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c46ae0.shared.diff
+00c47820	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b7ef8@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c47820.shared.diff
+00c478d0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012b7f40@@UAE@XZ ; also in the object: ??1CTypedListBase@@UAE@XZ ??_GCTypedListBase@@UAEPAXI@Z ??_7CTypedListBase@@6B@ ??_GCTypedListBase@@UAEPAXI@Z	patches/00c478d0.shared.diff
+00c73ea0	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012bf014@@UAE@XZ ; also in the object: ??1IAudioStream@@UAE@XZ ??_GIAudioStream@@UAEPAXI@Z ??_7IAudioStream@@6B@ ??_GIAudioStream@@UAEPAXI@Z	patches/00c73ea0.shared.diff
+00c88890	D1	destructor of its own class over the base class	yes	equal	??1CVtable_012bf1dc@@UAE@XZ ; also in the object: ??1IAudioStream@@UAE@XZ ??_GIAudioStream@@UAEPAXI@Z ??_7IAudioStream@@6B@ ??_GIAudioStream@@UAEPAXI@Z	patches/00c88890.shared.diff
+00428d39	DD	deleting destructor of the class whose destructor it calls	yes	equal	??_GCAction@NUISystem@@QAEPAXI@Z ; also in the object: ?DeleteOne@?A0x12588be1@@YAXPAVCAction@NUISystem@@@Z	patches/00428d39.shared.diff
+0053e880	DD	deleting destructor of the class whose destructor it calls	yes	equal	??_G?$_List_base@JV?$allocator@J@std@@@std@@QAEPAXI@Z ; also in the object: ?DeleteOne@?A0x98887a85@@YAXPAV?$_List_base@JV?$allocator@J@std@@@std@@@Z	patches/0053e880.shared.diff
+005938d5	DD	deleting destructor of the class whose destructor it calls	yes	equal	??_G?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEPAXI@Z ; also in the object: ?DeleteOne@?A0x3a5ac0c0@@YAXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@Z	patches/005938d5.shared.diff
+0065e935	DD	deleting destructor of the class whose destructor it calls	yes	equal	??_G?$CCountedPointer@VCVillageTaskHorn@@@@QAEPAXI@Z ; also in the object: ?DeleteOne@?A0x9214a914@@YAXPAV?$CCountedPointer@VCVillageTaskHorn@@@@@Z	patches/0065e935.shared.diff
+00c14720	DD	deleting destructor of the class whose destructor it calls	yes	equal	??_GCVtable_012b401c@@QAEPAXI@Z ; also in the object: ?DeleteOne@?A0x140fa508@@YAXPAVCVtable_012b401c@@@Z	patches/00c14720.shared.diff
+00c15090	DD	deleting destructor of the class whose destructor it calls	yes	equal	??_GCLineCountedMemoryDataOutputStream_00c2be10@@QAEPAXI@Z ; also in the object: ?DeleteOne@?A0x0bb6eca8@@YAXPAVCLineCountedMemoryDataOutputStream_00c2be10@@@Z	patches/00c15090.shared.diff
+00c16280	DD	deleting destructor of the class whose destructor it calls	yes	equal	??_GCArtResourceSet_00c2d3b0@@QAEPAXI@Z ; also in the object: ?DeleteOne@?A0xd669dca4@@YAXPAVCArtResourceSet_00c2d3b0@@@Z	patches/00c16280.shared.diff
+00c2aa70	DD	deleting destructor of the class whose destructor it calls	yes	equal	??_GCResourceMapOwner_00c36590@@QAEPAXI@Z ; also in the object: ?DeleteOne@?A0x068ccfd4@@YAXPAVCResourceMapOwner_00c36590@@@Z	patches/00c2aa70.shared.diff
+00c2aa90	DD	deleting destructor of the class whose destructor it calls	yes	equal	??_GCResourceMap_00c37130@@QAEPAXI@Z ; also in the object: ?DeleteOne@?A0x56b3b489@@YAXPAVCResourceMap_00c37130@@@Z	patches/00c2aa90.shared.diff
+00c2dca0	DD	deleting destructor of the class whose destructor it calls	yes	equal	??_GSSegment@@QAEPAXI@Z ; also in the object: ?DeleteOne@?A0x4e3b516b@@YAXPAVSSegment@@@Z	patches/00c2dca0.shared.diff
+00c30a90	DD	deleting destructor of the class whose destructor it calls	yes	equal	??_GCClass_00c309e0@@QAEPAXI@Z ; also in the object: ?DeleteOne@?A0xdc588a82@@YAXPAVCClass_00c309e0@@@Z	patches/00c30a90.shared.diff
+00c3c810	DD	deleting destructor of the class whose destructor it calls	yes	equal	??_GCScriptDefinitionManager@@QAEPAXI@Z ; also in the object: ?DeleteOne@?A0xee0151bb@@YAXPAVCScriptDefinitionManager@@@Z	patches/00c3c810.shared.diff
+00c4ceb0	DD	deleting destructor of the class whose destructor it calls	yes	equal	??_GCMasterObject_00c4c370@@QAEPAXI@Z ; also in the object: ?DeleteOne@?A0xd0c35fff@@YAXPAVCMasterObject_00c4c370@@@Z	patches/00c4ceb0.shared.diff
+00cdbd00	DD	deleting destructor of the class whose destructor it calls	yes	equal	??_GTeleportData@CQ_AmbushTradersScript@NScript@@QAEPAXI@Z ; also in the object: ?DeleteOne@?A0x064c35f4@@YAXPAVTeleportData@CQ_AmbushTradersScript@NScript@@@Z	patches/00cdbd00.shared.diff
+0040ec50	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_0040ec50@T@@QAEPAXI@Z ; also in the object: ??_GCWideString@@QAEPAXI@Z	patches/0040ec50.shared.diff
+004133a0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_004133a0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z ; also in the object: ??_GCCharString@@QAEPAXI@Z	patches/004133a0.shared.diff
+0043dd40	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_0043dd40@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z ; also in the object: ??_GCWideString@@QAEPAXI@Z	patches/0043dd40.shared.diff
+0043f960	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_0043f960@T@@QAEPAXI@Z ; also in the object: ??_GCWideString@@QAEPAXI@Z	patches/0043f960.shared.diff
+004509f8	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_004509f8@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z ; also in the object: ??_GCCharString@@QAEPAXI@Z	patches/004509f8.shared.diff
+004852d1	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_004852d1@T@@QAEPAXI@Z ; also in the object: ??_GCWideString@@QAEPAXI@Z	patches/004852d1.shared.diff
+004b75e0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_004b75e0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z ; also in the object: ??_GCCharString@@QAEPAXI@Z	patches/004b75e0.shared.diff
+004b7630	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_004b7630@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/004b7630.shared.diff
+004b77e0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_004b77e0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z ; also in the object: ??_GCCharString@@QAEPAXI@Z	patches/004b77e0.shared.diff
+005b157d	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_005b157d@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z ; also in the object: ??_GCWideString@@QAEPAXI@Z	patches/005b157d.shared.diff
+005d8135	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_005d8135@T@@QAEPAXI@Z ; also in the object: ??_GCWideString@@QAEPAXI@Z	patches/005d8135.shared.diff
+006f8fa0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_006f8fa0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z ; also in the object: ??_GCCharString@@QAEPAXI@Z	patches/006f8fa0.shared.diff
+0073d7a0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_0073d7a0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z ; also in the object: ??_GCCharString@@QAEPAXI@Z	patches/0073d7a0.shared.diff
+0077e0a0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_0077e0a0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z ; also in the object: ??_GCCharString@@QAEPAXI@Z	patches/0077e0a0.shared.diff
+007ca500	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_007ca500@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/007ca500.shared.diff
+009a9940	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_009a9940@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z ; also in the object: ??_GCCharString@@QAEPAXI@Z	patches/009a9940.shared.diff
+00a3f730	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00a3f730@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z ; also in the object: ??_GCCharString@@QAEPAXI@Z	patches/00a3f730.shared.diff
+00a606f0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00a606f0@T@@QAEPAXI@Z ; also in the object: ??_GCWideString@@QAEPAXI@Z	patches/00a606f0.shared.diff
+00a6e570	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00a6e570@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z ; also in the object: ??_GCCharString@@QAEPAXI@Z	patches/00a6e570.shared.diff
+00c09dc0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c09dc0@T@@QAEPAXI@Z	patches/00c09dc0.shared.diff
+00c09f10	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c09f10@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c09f10.shared.diff
+00c0a450	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c0a450@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c0a450.shared.diff
+00c0a470	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c0a470@T@@QAEPAXI@Z	patches/00c0a470.shared.diff
+00c0f380	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c0f380@T@@QAEPAXI@Z	patches/00c0f380.shared.diff
+00c0f4b0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c0f4b0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c0f4b0.shared.diff
+00c0fb80	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c0fb80@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c0fb80.shared.diff
+00c0fba0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c0fba0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c0fba0.shared.diff
+00c0fdd0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c0fdd0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c0fdd0.shared.diff
+00c0ff80	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c0ff80@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c0ff80.shared.diff
+00c0ffa0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c0ffa0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c0ffa0.shared.diff
+00c15660	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c15660@T@@QAEPAXI@Z	patches/00c15660.shared.diff
+00c158e0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c158e0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c158e0.shared.diff
+00c159f0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c159f0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c159f0.shared.diff
+00c15a10	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c15a10@T@@QAEPAXI@Z	patches/00c15a10.shared.diff
+00c1b6b0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c1b6b0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c1b6b0.shared.diff
+00c1b970	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c1b970@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c1b970.shared.diff
+00c1dd30	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c1dd30@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c1dd30.shared.diff
+00c1ec40	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c1ec40@T@@QAEPAXI@Z	patches/00c1ec40.shared.diff
+00c202d0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c202d0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c202d0.shared.diff
+00c234d0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c234d0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c234d0.shared.diff
+00c234f0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c234f0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c234f0.shared.diff
+00c23510	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c23510@T@@QAEPAXI@Z	patches/00c23510.shared.diff
+00c23990	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c23990@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c23990.shared.diff
+00c24be0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c24be0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c24be0.shared.diff
+00c24c00	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c24c00@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c24c00.shared.diff
+00c24c20	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c24c20@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c24c20.shared.diff
+00c24c40	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c24c40@T@@QAEPAXI@Z	patches/00c24c40.shared.diff
+00c25640	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c25640@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c25640.shared.diff
+00c25660	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c25660@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c25660.shared.diff
+00c25680	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c25680@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c25680.shared.diff
+00c26a80	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c26a80@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c26a80.shared.diff
+00c26ee0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c26ee0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c26ee0.shared.diff
+00c2b640	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c2b640@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c2b640.shared.diff
+00c2b660	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c2b660@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c2b660.shared.diff
+00c2b8d0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c2b8d0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c2b8d0.shared.diff
+00c2bf40	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c2bf40@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c2bf40.shared.diff
+00c2bf70	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c2bf70@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c2bf70.shared.diff
+00c2c460	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c2c460@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c2c460.shared.diff
+00c2c570	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c2c570@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c2c570.shared.diff
+00c2c6e0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c2c6e0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c2c6e0.shared.diff
+00c2f3c0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c2f3c0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c2f3c0.shared.diff
+00c2f3f0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c2f3f0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c2f3f0.shared.diff
+00c30290	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c30290@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c30290.shared.diff
+00c303a0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c303a0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c303a0.shared.diff
+00c303c0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c303c0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c303c0.shared.diff
+00c303e0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c303e0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c303e0.shared.diff
+00c30db0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c30db0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c30db0.shared.diff
+00c30e70	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c30e70@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c30e70.shared.diff
+00c32f10	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c32f10@T@@QAEPAXI@Z	patches/00c32f10.shared.diff
+00c33020	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c33020@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c33020.shared.diff
+00c330c0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c330c0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c330c0.shared.diff
+00c33170	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c33170@T@@QAEPAXI@Z	patches/00c33170.shared.diff
+00c34790	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c34790@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c34790.shared.diff
+00c36740	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c36740@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c36740.shared.diff
+00c36770	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c36770@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c36770.shared.diff
+00c36a90	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c36a90@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c36a90.shared.diff
+00c36b50	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c36b50@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c36b50.shared.diff
+00c37370	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c37370@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c37370.shared.diff
+00c373e0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c373e0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c373e0.shared.diff
+00c37700	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c37700@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c37700.shared.diff
+00c37f20	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c37f20@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c37f20.shared.diff
+00c38240	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c38240@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c38240.shared.diff
+00c38680	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c38680@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c38680.shared.diff
+00c3afd0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c3afd0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c3afd0.shared.diff
+00c3b090	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c3b090@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c3b090.shared.diff
+00c3b560	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c3b560@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c3b560.shared.diff
+00c3c600	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c3c600@T@@QAEPAXI@Z	patches/00c3c600.shared.diff
+00c3f090	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c3f090@T@@QAEPAXI@Z	patches/00c3f090.shared.diff
+00c3f690	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c3f690@T@@QAEPAXI@Z	patches/00c3f690.shared.diff
+00c3f7d0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c3f7d0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c3f7d0.shared.diff
+00c45080	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c45080@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c45080.shared.diff
+00c45640	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c45640@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c45640.shared.diff
+00c457a0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c457a0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c457a0.shared.diff
+00c457c0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c457c0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c457c0.shared.diff
+00c46ac0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c46ac0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c46ac0.shared.diff
+00c46d80	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c46d80@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c46d80.shared.diff
+00c47cf0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c47cf0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c47cf0.shared.diff
+00c47e50	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c47e50@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c47e50.shared.diff
+00c554c0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c554c0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c554c0.shared.diff
+00c554f0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c554f0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c554f0.shared.diff
+00c55520	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c55520@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c55520.shared.diff
+00c55550	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c55550@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c55550.shared.diff
+00c55580	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c55580@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c55580.shared.diff
+00c555b0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c555b0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c555b0.shared.diff
+00c5edf0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c5edf0@T@@QAEPAXI@Z	patches/00c5edf0.shared.diff
+00c5ef40	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c5ef40@T@@QAEPAXI@Z	patches/00c5ef40.shared.diff
+00c6e1d0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c6e1d0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c6e1d0.shared.diff
+00c6ecb0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00c6ecb0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c6ecb0.shared.diff
+00cd22a4	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00cd22a4@@YIPAXPAXHI@Z ; also in the object: ??_GCCharString@@QAEPAXI@Z	patches/00cd22a4.shared.diff
+00cd2ccc	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00cd2ccc@T@@QAEPAXI@Z	patches/00cd2ccc.shared.diff
+00ce0ec0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00ce0ec0@@YIPAXPAXHI@Z	patches/00ce0ec0.shared.diff
+00d2d900	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00d2d900@@YIPAXPAXHI@Z	patches/00d2d900.shared.diff
+00d732c0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00d732c0@@YIPAXPAXHI@Z	patches/00d732c0.shared.diff
+00e00660	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00e00660@@YIPAXPAXHI@Z	patches/00e00660.shared.diff
+00e37660	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00e37660@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00e37660.shared.diff
+00e57a80	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00e57a80@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00e57a80.shared.diff
+00e5fcb0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00e5fcb0@@YIPAXPAXHI@Z	patches/00e5fcb0.shared.diff
+00e5fce0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00e5fce0@@YIPAXPAXHI@Z	patches/00e5fce0.shared.diff
+00e5fd10	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00e5fd10@@YIPAXPAXHI@Z	patches/00e5fd10.shared.diff
+00e839d0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00e839d0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00e839d0.shared.diff
+00ea5130	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00ea5130@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00ea5130.shared.diff
+00ecca10	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00ecca10@T@@QAEPAXI@Z	patches/00ecca10.shared.diff
+00ee1be0	DDgen	generated name, retail class unknown	yes	equal	?ScalarDeletingDestructor_00ee1be0@@YIPAXPAXHI@Z	patches/00ee1be0.shared.diff
+004455d0	RTTI	deleting destructor from the shared header	no	fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\004455d0.cpp(5) : error C2061: syntax error : identifier 'CInputTypeBase'	??_GCInputTypeBase@@UAEPAXI@Z	
+00447ab0	RTTI	deleting destructor from the shared header	yes	none	??_GCInputTypeMouseButtonEvent@@UAEPAXI@Z ; also in the object: ??2@YAPAXIPAX@Z ?E@?A0x2ab289d8@@YAXPAX@Z	
+0045ce06	RTTI	deleting destructor from the shared header	no	timeout	??_GCEntitySoundDef@@UAEPAXI@Z	
+0067f710	RTTI	deleting destructor from the shared header	no	timeout	??_GCPhysicalPrimitiveSphere@NHitLocations@@UAEPAXI@Z	
+0069e6b0	RTTI	deleting destructor from the shared header	no	a32d96bb1c2d\scratchpad\wt_gen\rebuild\include\engine\NCameraModes_CStringAndCage.h(10) : error C2143: syntax error : missing ')' before '&' a32d96bb1c2d\scratchpad\wt_gen\rebuild\include\engine\NCameraModes_CStringAndCage.h(10) : error C2143: syntax error : missing ';' before '&' ndCage.h(10) : error C2460: 'NCameraModes::CStringAndCage::CGameCameraManager' : uses 'NCameraModes::CStringAndCage', which is being defined bec-fb18-575f-8649-a32d96bb1c2d\scratchpad\wt_gen\rebuild\include\engine\NCameraModes_CStringAndCage.h(10) : error C2059: syntax error : ','	??_GCStringAndCage@NCameraModes@@UAEPAXI@Z	
+007108e0	RTTI	deleting destructor from the shared header	yes	none	??_GC3DAnimationTransitionState@@UAEPAXI@Z ; also in the object: ??2@YAPAXIPAX@Z ?E@?A0xbed69f37@@YAXPAX@Z	
+009d5110	RTTI	deleting destructor from the shared header	yes	none	??_GCMovableResource@@UAEPAXI@Z ; also in the object: ??2@YAPAXIPAX@Z ?E@?A0x31df6afd@@YAXPAX@Z	
+00ba81b0	RTTI	deleting destructor from the shared header	yes	none	??_GCEngineInternalPrimitive2DStaticMesh@@UAEPAXI@Z ; also in the object: ??2@YAPAXIPAX@Z ?E@?A0x6f1befa4@@YAXPAX@Z	
+00bd9a40	RTTI	deleting destructor from the shared header	no	bb1c2d\scratchpad\wt_gen\rebuild\include\engine\CEngineInternalPrimitiveMeshBase.h(34) : error C2061: syntax error : identifier 'CMatrix3x4' bb1c2d\scratchpad\wt_gen\rebuild\include\engine\CEngineInternalPrimitiveMeshBase.h(35) : error C2061: syntax error : identifier 'CMatrix3x4' 6bb1c2d\scratchpad\wt_gen\rebuild\include\engine\CEngineInternalPrimitiveMeshBase.h(68) : error C2143: syntax error : missing ';' before '<' ernalPrimitiveMeshBase.h(68) : error C2501: 'CEngineInternalPrimitiveMeshBase::CIVCountedPointer' : missing storage-class or type specifiers	??_GCEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAXI@Z	
+00bd9a70	RTTI	deleting destructor from the shared header	no	_gen\rebuild\include\stlport\fable_containers.h(1851) : error C2079: 'std::pair<_T1,_T2>::second' uses undefined class 'CEngineTextureDecal'	??_GCEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEPAXI@Z	
+00403510	SH2	fn	yes	equal	?DestroyElementMembers_00403510@@YIXPAUHost@@@Z	patches/00403510.shared.diff
+0042fc66	SH2	fn	yes	equal	?Attach_0042fc66@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z ; also in the object: ?Release@CIVCountedPointeeBase@@QAEXXZ	patches/0042fc66.shared.diff
+004347d0	SH2	fn	yes	equal	?RoundToCoord_004347d0@C2DVector@@QBE?AVC2DCoordI@@XZ ; also in the object: ??0C2DCoordI@@QAE@JJ@Z	patches/004347d0.shared.diff
+004404b0	SH2	fn	yes	equal	?DestroyElementMembers_004404b0@@YIXPAUHost@@@Z	patches/004404b0.shared.diff
+004405d0	SH2	lst	no	75f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\004405d0.cpp(10) : error C2653: 'NPlayerGui' : is not a class or namespace name 18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\004405d0.cpp(10) : error C2065: 'CScriptScreenText' : undeclared identifier 75f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\004405d0.cpp(10) : error C2653: 'NPlayerGui' : is not a class or namespace name d\research\RS5\work\cc\shared\004405d0.cpp(10) : error C3861: 'CScriptScreenText': identifier not found, even with argument-dependent lookup	??1?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ	
+00440cb0	SH2	lst	no	75f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\00440cb0.cpp(10) : error C2653: 'NPlayerGui' : is not a class or namespace name 18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\00440cb0.cpp(10) : error C2065: 'CScriptScreenText' : undeclared identifier 75f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\00440cb0.cpp(10) : error C2653: 'NPlayerGui' : is not a class or namespace name d\research\RS5\work\cc\shared\00440cb0.cpp(10) : error C3861: 'CScriptScreenText': identifier not found, even with argument-dependent lookup	??1?$list@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ	
+00440d40	SH2	lst	yes	callee:?clear@?$_List_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXXZ->0043fe40	??1?$list@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ ; also in the object: ??1?$allocator@U?$_List_node@VCWideString@@@std@@@std@@QAE@XZ ?deallocate@?$allocator@U?$_List_node@VCWideString@@@std@@@std@@QAEXPAU?$_List_node@VCWideString@@@2@I@Z ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCWideString@@@std@@U12@V?$allocator@U?$_List_node@VCWideString@@@std@@@2@@std@@QAE@XZ ??1?$_List_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ	
+0044ac20	SH2	fn	yes	equal	@DeleteIfSet_0044ac20@4	patches/0044ac20.shared.diff
+0044c160	SH2	fn	yes	equal	?FreeArrayAndClearFlag_0044c160@@YIXPAVCThingComponentSet@@@Z	patches/0044c160.shared.diff
+0044f6a0	SH2	fn	yes	equal	?FreeArrayAndClearFlag_0044f6a0@@YIXPAVCThingComponentSet@@@Z	patches/0044f6a0.shared.diff
+004a8fb0	SH2	fn	yes	equal	?DestroyPairMembers_004a8fb0@Pair@@QAEXXZ	patches/004a8fb0.shared.diff
+004abc00	SH2	fn	yes	equal	?DestroyPairMembers_004abc00@Pair@@QAEXXZ	patches/004abc00.shared.diff
+004ae2f0	SH2	fn	yes	equal	_ForwardCall_004ae2f0	patches/004ae2f0.shared.diff
+004af240	SH2	fn	yes	equal	?DestroyPairMembers_004af240@Pair@@QAEXXZ	patches/004af240.shared.diff
+004b65c0	SH2	fn	yes	equal	?DestroyPairMembers_004b65c0@Pair@@QAEXXZ	patches/004b65c0.shared.diff
+004b82d0	SH2	fn	yes	equal	?ConstructPairCopy_004b82d0@@YIXPAUWPair@@0@Z ; also in the object: ??2@YAPAXIPAX@Z	patches/004b82d0.shared.diff
+004b8330	SH2	fn	yes	equal	?ConstructPairCopy_004b8330@@YIXPAUMyPair@@0@Z ; also in the object: ??2@YAPAXIPAX@Z	patches/004b8330.shared.diff
+004b83b0	SH2	fn	yes	equal	?DestroyPairMembers_004b83b0@Pair@@QAEXXZ	patches/004b83b0.shared.diff
+004d2600	SH2	cvm	yes	equal	?Sort@?$CVectorMap@MW4EConversationAttitude@@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@@QAEXXZ ; also in the object: ?begin@?$vector@U?$pair@MW4EConversationAttitude@@@std@@V?$allocator@U?$pair@MW4EConversationAttitude@@@std@@@2@@std@@QAEPAU?$pair@MW4EConversationAttitude@@@2@XZ ?end@?$vector@U?$pair@MW4EConversationAttitude@@@std@@V?$allocator@U?$pair@MW4EConversationAttitude@@@std@@@2@@std@@QAEPAU?$pair@MW4EConversationAttitude@@@2@XZ	patches/004d2600.shared.diff
+00512890	SH2	lst	yes	equal	??1?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ ; also in the object: ??1?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ ?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@2@I@Z ??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@@std@@QAE@XZ	patches/00512890.shared.diff
+005142e0	SH2	lst	yes	equal	??1?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ ; also in the object: ??1?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ ?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@2@I@Z ??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@@std@@QAE@XZ ??1?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ	patches/005142e0.shared.diff
+00518b60	SH2	fn	yes	equal	?ConstructPairCopy_00518b60@@YIXPAUPairT@@0@Z	patches/00518b60.shared.diff
+0051d2d0	SH2	fn	yes	equal	_ForwardCall_0051d2d0	patches/0051d2d0.shared.diff
+00525df0	SH2	fn	yes	equal	?DestroyPairMembers_00525df0@Pair@@QAEXXZ	patches/00525df0.shared.diff
+0052e0a0	SH2	fn	yes	equal	?find_0052e0a0@@YI?AUSTreeIterator@@U1@0ABJ@Z ; also in the object: ??0SInputIteratorTag@@QAE@XZ	patches/0052e0a0.shared.diff
+00535320	SH2	fn	yes	equal	?find_00535320@@YI?AUSTreeIterator@@U1@0ABJ@Z ; also in the object: ??0SInputIteratorTag@@QAE@XZ	patches/00535320.shared.diff
+00564890	SH2	fn	yes	equal	?DestroyPairMembers_00564890@Pair@@QAEXXZ	patches/00564890.shared.diff
+00566550	SH2	fn	yes	equal	?DestroyPairMembers_00566550@Pair@@QAEXXZ	patches/00566550.shared.diff
+005790fc	SH2	fn	yes	equal	?ConstructElement_005790fc@@YIPAUEWeaponClass@@PAUAllocT@@HPAU1@@Z	patches/005790fc.shared.diff
+00580133	SH2	fn	yes	equal	?distance_00580133@@YADKK@Z	patches/00580133.shared.diff
+005b1975	SH2	fn	yes	equal	?distance_005b1975@@YADKK@Z	patches/005b1975.shared.diff
+005ba222	SH2	fn	yes	equal	?Increment_005ba222@@YIPAVCRegion@@PAV1@@Z	patches/005ba222.shared.diff
+005baeac	SH2	fn	yes	equal	?distance_005baeac@@YADKK@Z	patches/005baeac.shared.diff
+005cbfc1	SH2	fn	yes	equal	?distance_005cbfc1@@YADKK@Z	patches/005cbfc1.shared.diff
+005d847a	SH2	fn	yes	equal	?distance_005d847a@@YADKK@Z	patches/005d847a.shared.diff
+005e0f40	SH2	fn	yes	equal	?ConstructPairCopy_005e0f40@@YIXPAUPair@@0@Z	patches/005e0f40.shared.diff
+005e3cb0	SH2	cvm	yes	equal	?Sort@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAEXXZ ; also in the object: ?begin@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@QAEPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@XZ ?end@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@QAEPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@XZ	patches/005e3cb0.shared.diff
+005e3d50	SH2	cvm	no	omp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\wt_gen\rebuild\include\engine\CAnimComponentBase.h(30) : error C2118: negative subscript engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it	?Sort@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAEXXZ	
+005e3d70	SH2	cvm	no	omp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\wt_gen\rebuild\include\engine\CAnimComponentBase.h(30) : error C2118: negative subscript engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it	?Update@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAEXXZ	
+005ecfd0	SH2	tok	yes	equal	??$GetPointType@VCTCCameraPointScripted@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointScripted@@@Z	patches/005ecfd0.shared.diff
+00655230	SH2	fn	yes	equal	?Attach_00655230@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z ; also in the object: ?Release@CIVCountedPointeeBase@@QAEXXZ	patches/00655230.shared.diff
+00676ad0	SH2	fn	yes	equal	?FreeArrayAndClearFlag_00676ad0@@YIXPAVCThingComponentSet@@@Z	patches/00676ad0.shared.diff
+00681420	SH2	cvm	yes	equal	?Sort@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QAEXXZ ; also in the object: ?begin@?$vector@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@QAEPAU?$pair@W4EReactionSpeechType@@J@2@XZ ?end@?$vector@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@QAEPAU?$pair@W4EReactionSpeechType@@J@2@XZ	patches/00681420.shared.diff
+006bf700	SH2	cvm	no	timeout	?Sort@?$CVectorMap@JVCRegisteredMusicEntry@CMusicManager@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@@QAEXXZ	
+006bf720	SH2	cvm	no	timeout	?Update@?$CVectorMap@JVCRegisteredMusicEntry@CMusicManager@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@@QAEXXZ	
+006f0560	SH2	fn	yes	equal	?ConstructPairCopy_006f0560@@YIXPAUWPair@@0@Z ; also in the object: ??2@YAPAXIPAX@Z	patches/006f0560.shared.diff
+006f8fc0	SH2	fn	yes	equal	?DestroyPairMembers_006f8fc0@Pair@@QAEXXZ	patches/006f8fc0.shared.diff
+006fb460	SH2	tok	yes	equal	??1?$pair_006fb460@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ ; also in the object: ??1CSymbolInfo@CSymbolMap@@QAE@XZ ?DestroySymbolEntry@@YAXPAU?$pair_006fb460@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@Z	patches/006fb460.shared.diff
+0070d510	SH2	fn	yes	equal	?DestroyPairMembers_0070d510@Pair@@QAEXXZ	patches/0070d510.shared.diff
+00722070	SH2	cvm	no	bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\00722070.cpp(13) : error C2027: use of undefined type 'CTCHeroMorph' c-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\00722070.cpp(13) : error C2065: 'CTextureLayer' : undeclared identifier bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\00722070.cpp(13) : error C2027: use of undefined type 'CTCHeroMorph' chpad\research\RS5\work\cc\shared\00722070.cpp(13) : error C3861: 'CTextureLayer': identifier not found, even with argument-dependent lookup	?Sort@?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@@QAEXXZ	
+007220c0	SH2	cvm	no	bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\007220c0.cpp(13) : error C2027: use of undefined type 'CTCHeroMorph' c-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\007220c0.cpp(13) : error C2065: 'CTextureLayer' : undeclared identifier bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\007220c0.cpp(13) : error C2027: use of undefined type 'CTCHeroMorph' chpad\research\RS5\work\cc\shared\007220c0.cpp(13) : error C3861: 'CTextureLayer': identifier not found, even with argument-dependent lookup	?Update@?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@@QAEXXZ	
+00737160	SH2	fn	yes	equal	??$GetIfTypeOne_00737160@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointFixedPoint@@@Z	patches/00737160.shared.diff
+0073cf70	SH2	fn	yes	equal	?DestroyPairMembers_0073cf70@Pair@@QAEXXZ	patches/0073cf70.shared.diff
+0073dec0	SH2	fn	yes	equal	?DestroyPairMembers_0073dec0@Pair@@QAEXXZ	patches/0073dec0.shared.diff
+007442d0	SH2	cvm	no	96bb1c2d\scratchpad\wt_gen\rebuild\include\engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall' d\scratchpad\research\RS5\work\cc\shared\007442d0.cpp(13) : error C2039: 'CRegisteredModeInfo' : is not a member of 'CTCCreatureModeManager' -575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\007442d0.cpp(13) : error C2065: 'CRegisteredModeInfo' : undeclared identifier d\scratchpad\research\RS5\work\cc\shared\007442d0.cpp(13) : error C2039: 'CRegisteredModeInfo' : is not a member of 'CTCCreatureModeManager'	?Sort@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QAEXXZ	
+007442f0	SH2	cvm	no	96bb1c2d\scratchpad\wt_gen\rebuild\include\engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall' d\scratchpad\research\RS5\work\cc\shared\007442f0.cpp(13) : error C2039: 'CRegisteredModeInfo' : is not a member of 'CTCCreatureModeManager' -575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\007442f0.cpp(13) : error C2065: 'CRegisteredModeInfo' : undeclared identifier d\scratchpad\research\RS5\work\cc\shared\007442f0.cpp(13) : error C2039: 'CRegisteredModeInfo' : is not a member of 'CTCCreatureModeManager'	?Update@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QAEXXZ	
+00754b90	SH2	fn	yes	equal	?DestroyPairMembers_00754b90@Pair@@QAEXXZ	patches/00754b90.shared.diff
+00755c60	SH2	fn	yes	equal	?ConstructPairCopy_00755c60@@YIXPAUMyPair@@0@Z ; also in the object: ??2@YAPAXIPAX@Z	patches/00755c60.shared.diff
+00761bd0	SH2	tok	yes	equal	??1ShapeBasePart_00761bd0@NShape@@QAE@XZ ; also in the object: ??1CRetailVector_pod@@QAE@XZ ??_7ShapeBasePart_00761bd0@NShape@@6B@ ??_GShapeBasePart_00761bd0@NShape@@QAEPAXI@Z ?Destroy_CShape_00761bd0@@YAXPAVShapeBasePart_00761bd0@NShape@@@Z	patches/00761bd0.shared.diff
+00768fa0	SH2	tok	yes	equal	??0NamedRecord_00768fa0@@QAE@XZ	patches/00768fa0.shared.diff
+007699e0	SH2	fn	yes	equal	?DestroyPairMembers_007699e0@Pair@@QAEXXZ	patches/007699e0.shared.diff
+0076c180	SH2	cvm	yes	equal	?Sort@?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QAEXXZ ; also in the object: ?begin@?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVector@@@std@@@2@@std@@QAEPAU?$pair@KVC3DVector@@@2@XZ ?end@?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVector@@@std@@@2@@std@@QAEPAU?$pair@KVC3DVector@@@2@XZ	patches/0076c180.shared.diff
+0076c360	SH2	cvm	yes	equal	?Update@?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QAEXXZ ; also in the object: ?begin@?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVector@@@std@@@2@@std@@QAEPAU?$pair@KVC3DVector@@@2@XZ ?end@?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVector@@@std@@@2@@std@@QAEPAU?$pair@KVC3DVector@@@2@XZ ?Sort@?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QAEXXZ	patches/0076c360.shared.diff
+0076c380	SH2	cvm	yes	equal	?Sort@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QAEXXZ ; also in the object: ?begin@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QAEPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@2@XZ ?end@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QAEPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@2@XZ	patches/0076c380.shared.diff
+0076c6b0	SH2	cvm	yes	equal	?Update@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QAEXXZ ; also in the object: ?begin@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QAEPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@2@XZ ?end@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QAEPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@2@XZ ?Sort@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QAEXXZ	patches/0076c6b0.shared.diff
+0076d850	SH2	fn	yes	equal	?find_0076d850@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z ; also in the object: ??0CIteratorTag@@QAE@XZ	patches/0076d850.shared.diff
+0078df30	SH2	fn	yes	equal	?DestroyPairMembers_0078df30@Pair@@QAEXXZ	patches/0078df30.shared.diff
+007936c0	SH2	fn	yes	equal	?DestroyPairMembers_007936c0@Pair@@QAEXXZ	patches/007936c0.shared.diff
+007bed10	SH2	fn	yes	equal	?HasFrameLimitPassed_007bed10@@YIHPAUCTCShotDefinitionBase@@@Z	
+007cbc20	SH2	lst	no	fb18-575f-8649-a32d96bb1c2d\scratchpad\wt_gen\rebuild\include\engine\CThingObject.h(28) : error C2143: syntax error : missing ';' before '*' \scratchpad\wt_gen\rebuild\include\engine\CThingObject.h(28) : error C2501: 'CThingObject::Alloc' : missing storage-class or type specifiers	??1?$_List_base@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAE@XZ	
+007f3de0	SH2	tok	yes	equal	??1LightningArrays_007f3de0@@QAE@XZ ; also in the object: ??0__true_type@std@@QAE@XZ ??1?$allocator@J@std@@QAE@XZ ?deallocate@?$allocator@J@std@@QAEXPAJI@Z ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ ??$__destroy@PAJJ@std@@YAXPAJ00@Z ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ ??$_Destroy@PAJ@std@@YAXPAJ0@Z ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ ??1?$CArray@J@@QAE@XZ	patches/007f3de0.shared.diff
+0081e1d0	SH2	cvm	no	-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\0081e1d0.cpp(14) : error C2065: 'EHeroMorphType' : undeclared identifier 649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\0081e1d0.cpp(14) : error C2653: 'CParticleMorphs' : is not a class or namespace name 5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\0081e1d0.cpp(14) : error C2065: 'CEntry' : undeclared identifier hpad\research\RS5\work\cc\shared\0081e1d0.cpp(14) : error C3861: 'EHeroMorphType': identifier not found, even with argument-dependent lookup	?Update@?$CVectorMap@W4EHeroMorphType@@VCEntry@CParticleMorphs@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@@QAEXXZ	
+0085d680	SH2	fn	yes	equal	??$fill_0085d680@PAVCTextureManagerPoolInfo@@V1@@std@@YIXPAVCTextureManagerPoolInfo@@0ABV1@@Z	patches/0085d680.shared.diff
+0086aaf0	SH2	fn	yes	equal	?ConstructPairCopy_0086aaf0@@YIXPAUWPair@@0@Z ; also in the object: ??2@YAPAXIPAX@Z	patches/0086aaf0.shared.diff
+0086e070	SH2	cvm	no	timeout	?Update@?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@QAEXXZ	
+0086e090	SH2	cvm	yes	equal	?Update@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QAEXXZ ; also in the object: ?begin@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@XZ ?end@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@2@XZ ?Sort@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QAEXXZ	patches/0086e090.shared.diff
+0087b7e0	SH2	tok	yes	equal	??$GetPointType@VCTCCameraPointFixedDolly@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointFixedDolly@@@Z	patches/0087b7e0.shared.diff
+0087b9f0	SH2	tok	yes	equal	??$GetPointType@VCTCCameraPointTrack@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointTrack@@@Z	patches/0087b9f0.shared.diff
+008e3150	SH2	tok	yes	equal	??$swap_008e3150@VC3DVector@@@std@@YIXAAVC3DVector@@0@Z ; also in the object: ??0C3DVector@@QAE@ABV0@@Z	patches/008e3150.shared.diff
+008fcf30	SH2	tok	yes	equal	?Process@CAIStateGroupBase@@QAEXXZ	patches/008fcf30.shared.diff
+0093e870	SH2	conv	yes	equal	??$?0VCVillageTaskTorch@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVillageTaskTorch@@@@@Z ; also in the object: ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z ??_7?$CIntelligentPointer@VCVillageTaskBase@@@@6B@ ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	patches/0093e870.shared.diff
+0093edb0	SH2	conv	yes	equal	??$?0VCVillageTaskPatrol@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVillageTaskPatrol@@@@@Z ; also in the object: ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z ??_7?$CIntelligentPointer@VCVillageTaskBase@@@@6B@ ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	patches/0093edb0.shared.diff
+0093fa90	SH2	conv	yes	equal	??$?0VCVillageTaskSecuritySweep@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@@Z ; also in the object: ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z ??_7?$CIntelligentPointer@VCVillageTaskBase@@@@6B@ ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	patches/0093fa90.shared.diff
+009405a0	SH2	conv	yes	equal	??$?0VCVillageTaskPickCrops@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVillageTaskPickCrops@@@@@Z ; also in the object: ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z ??_7?$CIntelligentPointer@VCVillageTaskBase@@@@6B@ ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	patches/009405a0.shared.diff
+009407e0	SH2	conv	yes	equal	??$?0VCVillageTaskHorn@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVillageTaskHorn@@@@@Z ; also in the object: ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z ??_7?$CIntelligentPointer@VCVillageTaskBase@@@@6B@ ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	patches/009407e0.shared.diff
+00943aa0	SH2	conv	yes	equal	??$?0VCVillageTaskCarryCrate@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@@Z ; also in the object: ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z ??_7?$CIntelligentPointer@VCVillageTaskBase@@@@6B@ ??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	patches/00943aa0.shared.diff
+00953890	SH2	fn	yes	equal	?DestroyActionAndBuffer_00953890@@YIXPAVCTCInventoryItem@@@Z	patches/00953890.shared.diff
+00982db0	SH2	tok	yes	equal	??RCThingFilter_IsCreatureType@@QBE_NABVCThingCreatureBase@@@Z	patches/00982db0.shared.diff
+009a0880	SH2	fn	yes	equal	?SetAsSubString_009a0880@CCharString@@QAEXPBDJ@Z	patches/009a0880.shared.diff
+009bdfa0	SH2	tok	yes	equal	??1SubTitleOwner_009bdfa0@@QAE@XZ ; also in the object: ??1?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAE@XZ ?DestroySubTitle@@YAXPAUSubTitleOwner_009bdfa0@@@Z	patches/009bdfa0.shared.diff
+009e23a0	SH2	fn	yes	equal	?GFXScaleByWidth_009e23a0@@YIMM@Z	patches/009e23a0.shared.diff
+009e23f0	SH2	fn	yes	equal	?GFXScaleByHeight_009e23f0@@YIMM@Z	patches/009e23f0.shared.diff
+00a0d5f0	SH2	fn	yes	equal	?RemoveAllInputProcesses_00a0d5f0@CInputProcessManager@@QAEXXZ ; also in the object: ??0CLinkedListScanInfo@@QAE@XZ ?StartScanAtHead@CInputProcessList@@QBEPAVCAInputProcess@@PAVCLinkedListScanInfo@@@Z ?ScanForward@CInputProcessList@@QBEPAVCAInputProcess@@PAVCLinkedListScanInfo@@@Z ?RemoveScanInfo@CInputProcessList@@QBEXPAVCLinkedListScanInfo@@@Z	patches/00a0d5f0.shared.diff
+00a3fb90	SH2	fn	yes	equal	?ConstructPairCopy_00a3fb90@@YIXPAUWPair@@0@Z ; also in the object: ??2@YAPAXIPAX@Z	patches/00a3fb90.shared.diff
+00a4ab10	SH2	fn	yes	equal	?push_back_00a4ab10@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAEXABVCLipSyncPhoneme@@@Z ; also in the object: ??2@YAPAXIPAX@Z ??0__false_type@std@@QAE@XZ ??0CLipSyncPhoneme@@QAE@ABV0@@Z ??$_Construct@VCLipSyncPhoneme@@V1@@std@@YAXPAVCLipSyncPhoneme@@ABV1@@Z	patches/00a4ab10.shared.diff
+00a70130	SH2	tok	yes	equal	??1?$pair_00a70130@VCCharString@@VC3DMeshVolume@@@std@@QAE@XZ ; also in the object: ??1?$CCountedPointer@VCContainmentVolume@@@@QAE@XZ ??1C3DMeshVolume@@QAE@XZ ?DestroyNamedMeshVolume@@YAXPAU?$pair_00a70130@VCCharString@@VC3DMeshVolume@@@std@@@Z	patches/00a70130.shared.diff
+00a7dad0	SH2	tok	yes	equal	??1FlaggedArray_00a7dad0@@QAE@XZ	patches/00a7dad0.shared.diff
+00a7daf0	SH2	tok	yes	equal	??1FlaggedArray_00a7daf0@@QAE@XZ	patches/00a7daf0.shared.diff
+00a7ef90	SH2	tok	yes	equal	??$swap_00a7ef90@U?$pair@_K_N@std@@@std@@YIXAAU?$pair@_K_N@0@0@Z ; also in the object: ??0?$pair@_K_N@std@@QAE@ABU01@@Z	patches/00a7ef90.shared.diff
+00a8d190	SH2	fn	yes	equal	?Clear_00a8d190@CScopedMemoryHandle@@QAEXXZ	patches/00a8d190.shared.diff
+00a96ae0	SH2	fn	yes	equal	?erase_00a96ae0@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z ; also in the object: ?Copy@CRetailVector_pod8@@SAPAUSElement8@@PAU2@00@Z	patches/00a96ae0.shared.diff
+00ad01f0	SH2	fn	yes	equal	?S_minimum_00ad01f0@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	patches/00ad01f0.shared.diff
+00af3c10	SH2	cvm	no	649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\00af3c10.cpp(12) : error C2653: 'NParticleEngine' : is not a class or namespace name 8-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\00af3c10.cpp(12) : error C2065: 'CRegisteredPSCInfo' : undeclared identifier 649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\shared\00af3c10.cpp(12) : error C2653: 'NParticleEngine' : is not a class or namespace name \research\RS5\work\cc\shared\00af3c10.cpp(12) : error C3861: 'CRegisteredPSCInfo': identifier not found, even with argument-dependent lookup	?Update@?$CVectorMap@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@@QAEXXZ	
+00c258d0	SH2	fn	yes	equal	?NormaliseReturnLength_00c258d0@C3DVector@@QAEMXZ ; also in the object: _sqrtf ?sqrt@@YAMM@Z	patches/00c258d0.shared.diff
+00c37980	SH2	fn	yes	equal	?GetByteMember_00c37980@T@@QAEDH@Z	patches/00c37980.shared.diff
+00c3d970	SH2	tok	yes	equal	??0CCoda3DSource@@QAE@XZ ; also in the object: ??_7CCoda3DSource@@6B@	patches/00c3d970.shared.diff
+00c3f660	SH2	tok	yes	equal	??0CSalMixerLimiterMMX@@QAE@XZ ; also in the object: ??_7CSalMixerLimiterMMX@@6B@	patches/00c3f660.shared.diff
+00c3f7b0	SH2	tok	yes	equal	??0CSalMixerLimiterSSE2@@QAE@XZ ; also in the object: ??_7CSalMixerLimiterSSE2@@6B@	patches/00c3f7b0.shared.diff
+00c46ed0	SH2	fn	yes	equal	?RoundToCoord_00c46ed0@C2DVector@@QBE?AVC2DCoordI@@XZ ; also in the object: ??0C2DCoordI@@QAE@JJ@Z	patches/00c46ed0.shared.diff
+00c474b0	SH2	fn	yes	equal	?ScalarDeletingDestructor_00c474b0@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	patches/00c474b0.shared.diff
+00c52a80	SH2	fn	yes	equal	_ReadTimeStamp_00c52a80	patches/00c52a80.shared.diff
+00c573e0	SH2	tok	yes	equal	??0CVtable_012b8e20@@QAE@XZ ; also in the object: ??_7CVtable_012b8e20@@6B@	patches/00c573e0.shared.diff
+00cb6000	SH2	fn	yes	equal	?DestroyPairMembers_00cb6000@Pair@@QAEXXZ	patches/00cb6000.shared.diff
+00cd23da	SH2	fn	yes	equal	?Attach_00cd23da@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z ; also in the object: ?Release@CIVCountedPointeeBase@@QAEXXZ	patches/00cd23da.shared.diff
+00451c83	dtor	class model gets its destructor	no patch		CIVPointerRecord: no local class	
+00454404	dtor	class model gets its destructor	no patch		CIVPointerRecord: no local class	
+00454d9e	dtor	class model gets its destructor	yes	equal	??_GCThingHolySiteDef@@UAEPAXI@Z calls ~CThingBaseDef: yes, copy v home: retail table slot: equal	patches/00454d9e.dtor.diff
+00454df4	dtor	class model gets its destructor	yes	equal	??_GCThingMarkerDef@@UAEPAXI@Z calls ~CThingBaseDef: yes, copy v home: retail table slot: equal	patches/00454df4.dtor.diff
+00454f32	dtor	class model gets its destructor	yes	equal	??_GCThingVillageDef@@UAEPAXI@Z calls ~CThingBaseDef: yes, copy v home: retail table slot: equal	patches/00454f32.dtor.diff
+00455cd1	dtor	class model gets its destructor	yes	equal	??_GCMaterialDef@@UAEPAXI@Z calls ~CMaterialDef: yes, copy v home: equal	patches/00455cd1.dtor.diff
+00455da3	dtor	class model gets its destructor	yes	equal	??_GCCombatTypeDef@@UAEPAXI@Z calls ~CCombatTypeDef: yes, copy v home: retail table slot: equal	patches/00455da3.dtor.diff
+0045604d	dtor	class model gets its destructor	yes	equal	??_GCHeroAbilityDef@@UAEPAXI@Z calls ~CHeroAbilityDef: yes, copy v home: equal	patches/0045604d.dtor.diff
+004560e1	dtor	class model gets its destructor	yes	equal	??_GCHeroStatsDef@@UAEPAXI@Z calls ~CHeroStatsDef: yes, copy v home: retail table slot: equal	patches/004560e1.dtor.diff
+00456f71	dtor	class model gets its destructor	yes	equal	??_GCOpinionPersonalityDef@@UAEPAXI@Z calls ~COpinionPersonalityDef: yes, copy v home: retail table slot: equal	patches/00456f71.dtor.diff
+00457073	dtor	class model gets its destructor	yes	equal	??_GCSpecialAbilitiesAssassinRushDef@@UAEPAXI@Z calls ~CSpecialAbilitiesAssassinRushDef: yes, copy v home: equal	patches/00457073.dtor.diff
+004570d3	dtor	class model gets its destructor	yes	equal	??_GCSpecialAbilitiesBattleChargeDef@@UAEPAXI@Z calls ~CSpecialAbilitiesBattleChargeDef: yes, copy v home: retail table slot: equal	patches/004570d3.dtor.diff
+00457178	dtor	class model gets its destructor	yes	equal	??_GCSpecialAbilitiesMultiStrikeDef@@UAEPAXI@Z calls ~CSpecialAbilitiesMultiStrikeDef: yes, copy v home: retail table slot: equal	patches/00457178.dtor.diff
+0045767e	dtor	class model gets its destructor	yes	equal	??_GCSpecialAbilitiesForcePushDef@@UAEPAXI@Z calls ~CSpecialAbilitiesForcePushDef: yes, copy v home: retail table slot: equal	patches/0045767e.dtor.diff
+00457716	dtor	class model gets its destructor	yes	equal	??_GCSpecialAbilitiesEnflameDef@@UAEPAXI@Z calls ~CSpecialAbilitiesEnflameDef: yes, copy v home: equal	patches/00457716.dtor.diff
+00457776	dtor	class model gets its destructor	yes	equal	??_GCSpecialAbilitiesPhysicalShieldDef@@UAEPAXI@Z calls ~CSpecialAbilitiesPhysicalShieldDef: yes, copy v home: retail table slot: equal	patches/00457776.dtor.diff
+00457973	dtor	class model gets its destructor	yes	equal	??_GCSpecialAbilitiesHealLifeDef@@UAEPAXI@Z calls ~CSpecialAbilitiesHealLifeDef: yes, copy v home: retail table slot: equal	patches/00457973.dtor.diff
+00457da9	dtor	class model gets its destructor	yes	equal	??_GCSpecialAbilitiesSummonSpellDef@@UAEPAXI@Z calls ~CSpecialAbilitiesSummonSpellDef: yes, copy v home: retail table slot: equal	patches/00457da9.dtor.diff
+00458033	dtor	class model gets its destructor	yes	equal	??_GCSpecialAbilitiesDivineWrathDef@@UAEPAXI@Z calls ~CSpecialAbilitiesDivineWrathDef: yes, copy v home: retail table slot: equal	patches/00458033.dtor.diff
+004581f8	dtor	class model gets its destructor	yes	equal	??_GCSpecialAbilitiesUnholyPowerDef@@UAEPAXI@Z calls ~CSpecialAbilitiesUnholyPowerDef: yes, copy v home: equal	patches/004581f8.dtor.diff
+00458994	dtor	class model gets its destructor	yes	equal	??_GCGlobalDef@@UAEPAXI@Z calls ~CGlobalDef: yes, copy v home: retail table slot: equal	patches/00458994.dtor.diff
+00458c19	dtor	class model gets its destructor	yes	equal	??_GCMeleeCombatAbilityDef@@UAEPAXI@Z calls ~CMeleeCombatAbilityDef: yes, copy v home: equal	patches/00458c19.dtor.diff
+00459102	dtor	class model gets its destructor	yes	equal	??_GCThingObjectDef@@UAEPAXI@Z calls ~CThingBaseDef: yes, copy v home: retail table slot: equal	patches/00459102.dtor.diff
+00459a6f	dtor	class model gets its destructor	yes	equal	??_GCBrainDef@@UAEPAXI@Z calls ~CBrainDef: yes, copy v home: equal	patches/00459a6f.dtor.diff
+00459bb6	dtor	class model gets its destructor	yes	equal	??_GCPlayerGuiDef@@UAEPAXI@Z calls ~CPlayerGuiDef: yes, copy v home: retail table slot: equal	patches/00459bb6.dtor.diff
+004773f1	dtor	class model gets its destructor	yes	equal	??_GCEngineLocalDetailLayerDef@@UAEPAXI@Z calls ~CEngineLocalDetailLayerDef: yes, copy v home: equal	patches/004773f1.dtor.diff
+004d42b2	dtor	class model gets its destructor	no patch		CTCBase: no local class	
+004d483f	dtor	class model gets its destructor	yes	equal	??_GCTCSwitchableNavigation@@UAEPAXI@Z calls ~CTCSwitchableNavigation: yes, copy v home: retail table slot: equal	patches/004d483f.dtor.diff
+004d63fb	dtor	class model gets its destructor	yes	equal	??_GCTCObstacle@@UAEPAXI@Z calls ~CTCObstacle: yes, copy v home: retail table slot: equal	patches/004d63fb.dtor.diff
+004da8f7	dtor	class model gets its destructor	yes	equal	??_GCTCTargeted@@UAEPAXI@Z calls ~CTCTargeted: yes, copy v home: retail table slot: equal	patches/004da8f7.dtor.diff
+004da939	dtor	class model gets its destructor	yes	equal	??_GCTCActionUseBase@@UAEPAXI@Z calls ~CTCActionUseBase: yes, copy v home: retail table slot: equal	patches/004da939.dtor.diff
+004daee9	dtor	class model gets its destructor	yes	equal	??_GCTCVillageMember@@UAEPAXI@Z calls ~CTCVillageMember: yes, copy v home: retail table slot: equal	patches/004daee9.dtor.diff
+004db050	dtor	class model gets its destructor	yes	equal	??_GCTCExpression@@UAEPAXI@Z calls ~CTCExpression: yes, copy v home: retail table slot: equal	patches/004db050.dtor.diff
+004db0ca	dtor	class model gets its destructor	yes	equal	??_GCTCInterestingToVillagers@@UAEPAXI@Z calls ~CTCInterestingToVillagers: yes, copy v home: retail table slot: equal	patches/004db0ca.dtor.diff
+004db207	dtor	class model gets its destructor	yes	equal	??_GCTCDecapitation@@UAEPAXI@Z calls ~CTCDecapitation: yes, copy v home: retail table slot: equal	patches/004db207.dtor.diff
+004db2b5	dtor	class model gets its destructor	yes	equal	??_GCTCResurrectionItem@@UAEPAXI@Z calls ~CTCResurrectionItem: yes, copy v home: retail table slot: equal	patches/004db2b5.dtor.diff
+004db399	dtor	class model gets its destructor	yes	equal	??_GCTCDRumble@@UAEPAXI@Z calls ~CTCDRumble: yes, copy v home: retail table slot: equal	patches/004db399.dtor.diff
+004db3db	dtor	class model gets its destructor	yes	equal	??_GCTCDiceGame@@UAEPAXI@Z calls ~CTCDiceGame: yes, copy v home: retail table slot: equal	patches/004db3db.dtor.diff
+004db543	dtor	class model gets its destructor	yes	equal	??_GCTCHasName@@UAEPAXI@Z calls ~CTCHasName: yes, copy v home: retail table slot: equal	patches/004db543.dtor.diff
+004de700	dtor	class model gets its destructor	yes	equal	??_GCTCCreatureItemLevitationNymph@@UAEPAXI@Z calls ~CTCCreatureItemLevitationBase: yes, copy v home: retail table slot: equal	patches/004de700.dtor.diff
+004de7fd	dtor	class model gets its destructor	yes	equal	??_GCTCParticleAttacher@@UAEPAXI@Z calls ~CTCParticleAttacher: yes, copy v home: retail table slot: equal	patches/004de7fd.dtor.diff
+004de8c2	dtor	class model gets its destructor	yes	equal	??_GCBossDef@@UAEPAXI@Z calls ~CBossDef: yes, copy v home: retail table slot: equal	patches/004de8c2.dtor.diff
+004e0aab	dtor	class model gets its destructor	yes	equal	??_GCTCGatherPointBase@@UAEPAXI@Z calls ~CTCGatherPointBase: yes, copy v home: retail table slot: equal	patches/004e0aab.dtor.diff
+004e1195	dtor	class model gets its destructor	yes	equal	??_GCTavernGameCardBaseDef@@UAEPAXI@Z calls ~CTavernGameCardBaseDef: yes, copy v home: equal	patches/004e1195.dtor.diff
+004e48a7	dtor	class model gets its destructor	yes	equal	??_GCTCSearchableContainer@@UAEPAXI@Z calls ~CTCSearchableContainer: yes, copy v home: retail table slot: equal	patches/004e48a7.dtor.diff
+004e5c2f	dtor	class model gets its destructor	yes	equal	??_GCTCCreatureGroup@@UAEPAXI@Z calls ~CTCCreatureGroup: yes, copy v home: retail table slot: equal	patches/004e5c2f.dtor.diff
+004e7513	dtor	class model gets its destructor	yes	equal	??_GCTCBoastingPodium@@UAEPAXI@Z calls ~CTCBoastingPodium: yes, copy v home: retail table slot: equal	patches/004e7513.dtor.diff
+004e75d9	dtor	class model gets its destructor	yes	equal	??_GCTCHitLocations@@UAEPAXI@Z calls ~CTCHitLocations: yes, copy v home: retail table slot: equal	patches/004e75d9.dtor.diff
+005bc29e	dtor	class model gets its destructor	no	ome-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\dtor\005bc29e.cpp(15) : error C2238: unexpected token(s) preceding ';'		
+005e2b30	dtor	class model gets its destructor	no patch		CIVPointerRecord: no local class	
+006a0c90	dtor	class model gets its destructor	no patch		CCreatureAction_SheatheItemToInventory: no local class	
+006cf040	dtor	class model gets its destructor	yes	equal	??_GCTCWife@@UAEPAXI@Z calls ~CTCWife: yes, copy v home: retail table slot: equal	patches/006cf040.dtor.diff
+006e11f0	dtor	class model gets its destructor	no	tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\dtor\006e11f0.cpp(35) : error C2059: syntax error : '?'		
+006e7630	dtor	class model gets its destructor	yes	equal	??_GCScriptGameResourceObjectMovie@@UAEPAXI@Z calls ~CScriptGameResourceObjectMovie: yes, copy v home: equal	patches/006e7630.dtor.diff
+006f5c10	dtor	class model gets its destructor	no patch		CCombatAction_GenericStrikeResponseBase: no local class	
+00706d10	dtor	class model gets its destructor	yes	equal	??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@ calls ~CTCHeroAttachableAppearanceModifiers: yes, copy v home: retail table slot: equal	patches/00706d10.dtor.diff
+0071e180	dtor	class model gets its destructor	yes	equal	??_GCTCHeroMorph@@UAEPAXI@Z calls ~CTCHeroMorph: yes, copy v home: retail table slot: equal	patches/0071e180.dtor.diff
+00735540	dtor	class model gets its destructor	yes	equal	??_GCTCCombat@@UAEPAXI@Z calls ~CTCCombat: yes, copy v home: retail table slot: equal	patches/00735540.dtor.diff
+0073af00	dtor	class model gets its destructor	yes	equal	??_GCTCCreatureModeManager@@UAEPAXI@Z calls ~CTCCreatureModeManager: yes, copy v home: retail table slot: equal	patches/0073af00.dtor.diff
+00746820	dtor	class model gets its destructor	yes	equal	??_GCTCBed@@UAEPAXI@Z calls ~CTCBed: yes, copy v home: retail table slot: equal	patches/00746820.dtor.diff
+00757640	dtor	class model gets its destructor	yes	equal	??_GCTCWound@@UAEPAXI@Z calls ~CTCWound: yes, copy v home: retail table slot: equal	patches/00757640.dtor.diff
+00771db0	dtor	class model gets its destructor	yes	equal	??_GCTCHeroPodium@@UAEPAXI@Z calls ~CTCHeroPodium: yes, copy v home: retail table slot: equal	patches/00771db0.dtor.diff
+00778ae0	dtor	class model gets its destructor	yes	equal	??_GCTCFamilyMember@@UAEPAXI@Z calls ~CTCFamilyMember: yes, copy v home: retail table slot: equal	patches/00778ae0.dtor.diff
+0077d470	dtor	class model gets its destructor	yes	equal	??_GCTCHeroCentre@@UAEPAXI@Z calls ~CTCHeroCentre: yes, copy v home: retail table slot: equal	patches/0077d470.dtor.diff
+00780820	dtor	class model gets its destructor	yes	equal	??_GCTCFlammable@@UAEPAXI@Z calls ~CTCFlammable: yes, copy v home: retail table slot: equal	patches/00780820.dtor.diff
+00789bb0	dtor	class model gets its destructor	yes	equal	??_GCTCHeroRangedAttacks@@UAEPAXI@Z calls ~CTCHeroRangedAttacks: yes, copy v home: retail table slot: equal	patches/00789bb0.dtor.diff
+007a71b0	dtor	class model gets its destructor	yes	equal	??_GCTCBattleCharge@@UAEPAXI@Z calls ~CTCBattleCharge: yes, copy v home: retail table slot: equal	patches/007a71b0.dtor.diff
+007abb80	dtor	class model gets its destructor	yes	equal	??_GCTCAIScratchpad@@UAEPAXI@Z calls ~CTCAIScratchpad: yes, copy v home: retail table slot: equal	patches/007abb80.dtor.diff
+007b7bc0	dtor	class model gets its destructor	yes	equal	??_GCTCOverheadDisplay@@UAEPAXI@Z calls ~CTCOverheadDisplay: yes, copy v home: retail table slot: equal	patches/007b7bc0.dtor.diff
+007b8710	dtor	class model gets its destructor	yes	equal	??_GCTCTavernTable@@UAEPAXI@Z calls ~CTCTavernTable: yes, copy v home: retail table slot: equal	patches/007b8710.dtor.diff
+007e08e0	dtor	class model gets its destructor	yes	equal	??_GCTCHeroSpecialMovement@@UAEPAXI@Z calls ~CTCHeroSpecialMovement: yes, copy v home: retail table slot: equal	patches/007e08e0.dtor.diff
+007e3020	dtor	class model gets its destructor	yes	equal	??_GCTCCameraCollision@@UAEPAXI@Z calls ~CTCCameraCollision: yes, copy v home: retail table slot: equal	patches/007e3020.dtor.diff
+007e3c70	dtor	class model gets its destructor	yes	equal	??_GCTCWillResponse@@UAEPAXI@Z calls ~CTCWillResponse: yes, copy v home: retail table slot: equal	patches/007e3c70.dtor.diff
+007e4a50	dtor	class model gets its destructor	yes	equal	??_GCTCCreditsUI@@UAEPAXI@Z calls ~CTCCreditsUI: yes, copy v home: retail table slot: equal	patches/007e4a50.dtor.diff
+007eebe0	dtor	class model gets its destructor	yes	equal	??_GCTCSmashableBase@@UAEPAXI@Z calls ~CTCSmashableBase: yes, copy v home: retail table slot: equal	patches/007eebe0.dtor.diff
+00827040	dtor	class model gets its destructor	yes	equal	??_GCScriptedMapBrush@@UAEPAXI@Z calls ~CScriptedMapBrush: yes, copy v home: retail table slot: equal	patches/00827040.dtor.diff
+0082e600	dtor	class model gets its destructor	yes	equal	??_GCScriptedMapBrush@@UAEPAXI@Z calls ~CScriptedMapBrush: yes, copy v home: retail table slot: equal	patches/0082e600.dtor.diff
+0082e6e0	dtor	class model gets its destructor	no			
+008435b0	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_UseLamp@@UAEPAXI@Z calls ~CCreatureActionBase: yes, copy v home: retail table slot: equal	patches/008435b0.dtor.diff
+00843610	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_UseWallMount@@UAEPAXI@Z calls ~CCreatureActionBase: yes, copy v home: retail table slot: equal	patches/00843610.dtor.diff
+00852e10	dtor	class model gets its destructor	no patch		CScriptModuleFOVZoom: no local class	
+0085d370	dtor	class model gets its destructor	yes	equal	??_GCThingMap@NThingMap@@UAEPAXI@Z calls ~CThingMap: yes, copy v home: retail table slot: equal	patches/0085d370.dtor.diff
+00867990	dtor	class model gets its destructor	no patch		CCombatAction_GenericStrikeResponseBase: already declared	
+008b8190	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_LeapLong@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008b8190.dtor.diff
+008b8a10	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_ProjectileCrouch@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008b8a10.dtor.diff
+008be290	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_CastWillForceSpell@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008be290.dtor.diff
+008be790	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_CastWillRaiseDeadSpell@@UAEPAX calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008be790.dtor.diff
+008be9c0	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_CastWillFireballSpell@@UAEPAXI calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008be9c0.dtor.diff
+008beab0	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_TeleportOut@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008beab0.dtor.diff
+008c3810	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_JackGetUp@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008c3810.dtor.diff
+008c5410	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_WaspQueenDiveAttack@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008c5410.dtor.diff
+008c5dc0	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_ScorpionCharge@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008c5dc0.dtor.diff
+008c5e40	dtor	class model gets its destructor	no			
+008ca680	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_NymphShot@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008ca680.dtor.diff
+008ca700	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_NymphIdleAfterShot@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008ca700.dtor.diff
+008cc650	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_SummonerUnsheatheStrike@@UAEPA calls ~CCombatActionBase: yes, copy v home: retail table slot: equal ; ??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: equal	patches/008cc650.dtor.diff
+008cc6a0	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_SheatheWeapons@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: equal ; ??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008cc6a0.dtor.diff
+008cfb70	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008cfb70.dtor.diff
+008e4a60	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_DragonFireBeamOutOf@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008e4a60.dtor.diff
+008e8c50	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_BriarRoseInvulnerableTeleport@ calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008e8c50.dtor.diff
+008ec850	dtor	class model gets its destructor	yes	equal	??_GCTCDegradableBase@@UAEPAXI@Z calls ~CTCDegradableBase: yes, copy v home: retail table slot: equal	patches/008ec850.dtor.diff
+008f5740	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_DragonFlight@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/008f5740.dtor.diff
+009074c0	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_FodderIdle@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/009074c0.dtor.diff
+00910c30	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAX calls ~CCreatureActionBase: yes, copy v home: retail table slot: equal	patches/00910c30.dtor.diff
+00919a40	dtor	class model gets its destructor	no patch		?: already declared	
+00922f50	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_AddFoodToTable@@UAEPAXI@Z calls ~CCreatureActionBase: yes, copy v home: retail table slot: equal	patches/00922f50.dtor.diff
+00923be0	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_AddFoodToTable@@UAEPAXI@Z calls ~CCreatureActionBase: yes, copy v home: retail table slot: equal ; ??_GCCreatureAction_PutDownThingAtTable@@UAEPAXI@Z calls ~CCreatureActionBase: yes, copy v home: equal	patches/00923be0.dtor.diff
+00925d90	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_KrakenLowAttackLoop@?A0x5df32c calls ~CCombatActionBase: yes, copy v home: retail table slot: no RTTI table	patches/00925d90.dtor.diff
+00925e40	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_KrakenHighAttackLoop@?A0xf08e4 calls ~CCombatActionBase: yes, copy v home: retail table slot: no RTTI table	patches/00925e40.dtor.diff
+00947be0	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_PutDownTankard@@UAEPAXI@Z calls ~CCreatureActionBase: yes, copy v home: retail table slot: equal	patches/00947be0.dtor.diff
+0094b6d0	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_PutDownTankard@@UAEPAXI@Z calls ~CCreatureActionBase: yes, copy v home: retail table slot: equal ; ??_GCCreatureAction_PutDownThingAtTable@@UAEPAXI@Z calls ~CCreatureActionBase: yes, copy v home: equal	patches/0094b6d0.dtor.diff
+00957210	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_BriarRoseIntoInvulnerable@@UAE calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/00957210.dtor.diff
+009572a0	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_BriarRoseForcePush@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/009572a0.dtor.diff
+00968100	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_PutDownJug@@UAEPAXI@Z calls ~CCreatureActionBase: yes, copy v home: retail table slot: equal ; ??_GCCreatureAction_PutDownThingAtTable@@UAEPAXI@Z calls ~CCreatureActionBase: yes, copy v home: equal	patches/00968100.dtor.diff
+0096bf10	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_WhisperSommersaultForward@@UAE calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/0096bf10.dtor.diff
+0096bf90	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_WhisperSommersaultBackward@@UA calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/0096bf90.dtor.diff
+0096c820	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_StopEatingAtTable@@UAEPAXI@Z calls ~CCreatureActionBase: yes, copy v home: retail table slot: equal	patches/0096c820.dtor.diff
+0096d500	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_PutDownThingAtTable@@UAEPAXI@Z calls ~CCreatureActionBase: yes, copy v home: equal ; ??_GCCreatureAction_StopEatingAtTable@@UAEPAXI@Z calls ~CCreatureActionBase: yes, copy v home: retail table slot: equal	patches/0096d500.dtor.diff
+009771f0	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_JackDeathInto@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/009771f0.dtor.diff
+00977320	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_JackFall@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/00977320.dtor.diff
+00977690	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_JackFloatUp@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/00977690.dtor.diff
+0097cff0	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_VillagerAdvance@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/0097cff0.dtor.diff
+0097d050	dtor	class model gets its destructor	yes	equal	??_GCCreatureAction_VillagerBackOff@@UAEPAXI@Z calls ~CCombatActionBase: yes, copy v home: retail table slot: equal	patches/0097d050.dtor.diff
+0098ab00	dtor	class model gets its destructor	yes	equal	??_GCShaderRenderManager@@UAEPAXI@Z calls ~CShaderRenderManager: yes, copy v home: retail table slot: equal	patches/0098ab00.dtor.diff
+009944a0	dtor	class model gets its destructor	no patch		CBufferedFileDataOutputStream: no local class	
+009a7ac0	dtor	class model gets its destructor	yes	equal	??_GCBankFileManager@@UAEPAXI@Z calls ~CBankFileManager: yes, copy v home: retail table slot: equal	patches/009a7ac0.dtor.diff
+009f8690	dtor	class model gets its destructor	yes	equal	??_GCGraphicBankManager@@UAEPAXI@Z calls ~CGraphicBankManager: yes, copy v home: retail table slot: equal	patches/009f8690.dtor.diff
+00a44e80	dtor	class model gets its destructor	yes	equal	??_GC3DSkeletalMorph@@UAEPAXI@Z calls ~C3DSkeletalMorph: yes, copy v home: retail table slot: equal	patches/00a44e80.dtor.diff
+00a4eb00	dtor	class model gets its destructor	yes	equal	??_GC3DAnimationStats@@UAEPAXI@Z calls ~C3DAnimationStats: yes, copy v home: equal	patches/00a4eb00.dtor.diff
+00a5b710	dtor	class model gets its destructor	yes	equal	??_GCCachedFile@@UAEPAXI@Z calls ~CCachedFile: yes, copy v home: equal	patches/00a5b710.dtor.diff
+00a5b760	dtor	class model gets its destructor	yes	equal	??_GCCachedFile@@UAEPAXI@Z calls ~CCachedFile: yes, copy v home: equal	patches/00a5b760.dtor.diff
+00a5f110	dtor	class model gets its destructor	yes	equal	??_GCStreamingFontDataBankEntry@@UAEPAXI@Z calls ~CStreamingFontDataBankEntry: yes, copy v home: equal	patches/00a5f110.dtor.diff
+00a63440	dtor	class model gets its destructor	yes	equal	??_GCFontDataBankEntry@@UAEPAXI@Z calls ~CFontDataBankEntry: yes, copy v home: equal	patches/00a63440.dtor.diff
+00a76580	dtor	class model gets its destructor	yes	equal	??_GCNavQuadTreeNode@@UAEPAXI@Z calls ~CNavQuadTreeNode: yes, copy v home: equal	patches/00a76580.dtor.diff
+00a79930	dtor	class model gets its destructor	no patch		CNavNavigableLeafNode: no local class	
+00a79a30	dtor	class model gets its destructor	no patch		CNavNavigableLeafNode: no local class	
+00a7a760	dtor	class model gets its destructor	yes	equal	??_GCNavQuadTree@@UAEPAXI@Z calls ~CNavQuadTree: yes, copy v home: retail table slot: equal	patches/00a7a760.dtor.diff
+00a98100	dtor	class model gets its destructor	yes	equal	??_GCDeviceIndependent@N3DPrimitive@@UAEPAXI@Z calls ~CDeviceIndependent: yes, copy v home: retail table slot: equal	patches/00a98100.dtor.diff
+00ab3b10	dtor	class model gets its destructor	yes	equal	??_GCVertexShaderInput@@UAEPAXI@Z calls ~CVertexShaderInput: yes, copy v home: retail table slot: equal	patches/00ab3b10.dtor.diff
+00af0380	dtor	class model gets its destructor	no	tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\dtor\00af0380.cpp(16) : error C2059: syntax error : '?'		
+00af4e10	dtor	class model gets its destructor	no patch		?: already declared	
+00b18020	dtor	class model gets its destructor	yes	equal	??_GCPSCAttractor@NParticleEngine@@UAEPAXI@Z calls ~CPSCAttractor: yes, copy v home: retail table slot: equal	patches/00b18020.dtor.diff
+00b29720	dtor	class model gets its destructor	yes	equal	??_GCEngineLayerRenderer@@UAEPAXI@Z calls ~CEngineLayerRenderer: yes, copy v home: retail table slot: equal	patches/00b29720.dtor.diff
+00b36ce0	dtor	class model gets its destructor	yes	equal	??_GCEnginePrimitiveRendererSharedData@@UAEPAXI@Z calls ~CEnginePrimitiveRendererSharedData: yes, copy v home: retail table slot: equal	patches/00b36ce0.dtor.diff
+00b81bc0	dtor	class model gets its destructor	yes	equal	??_GCEngineSimulationManager@@UAEPAXI@Z calls ~CEngineSimulationManager: yes, copy v home: retail table slot: equal	patches/00b81bc0.dtor.diff
+00be8e60	dtor	class model gets its destructor	yes	equal	??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z calls ~CPatchTesselationEdgeStrip: yes, copy v home: retail table slot: equal	patches/00be8e60.dtor.diff
+00bfc2e0	dtor	class model gets its destructor	yes	equal	??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z calls ~CPatchTesselationEdgeStrip: yes, copy v home: retail table slot: equal	patches/00bfc2e0.dtor.diff
+00bfc370	dtor	class model gets its destructor	yes	equal	??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z calls ~CPatchTesselationEdgeStrip: yes, copy v home: retail table slot: equal	patches/00bfc370.dtor.diff
+0121a6d0	dtor	class model gets its destructor	no	ome-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\dtor\0121a6d0.cpp(16) : error C2238: unexpected token(s) preceding ';'		
+01221840	dtor	class model gets its destructor	no	ome-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\dtor\01221840.cpp(16) : error C2238: unexpected token(s) preceding ';'		
+00c0a6d0	lists	typed list class per member	yes	equal	??1CVtable_012b1d98@@QAE@XZ copy v 00c098c0: equal	patches/00c0a6d0.lists.diff
+00c10320	lists	typed list class per member	yes	equal	??1CVtable_012b1d50@@QAE@XZ copy v 00c09b60: equal	patches/00c10320.lists.diff
+00c104f0	lists	typed list class per member	yes	equal	??1CVtable_012b1d50@@QAE@XZ copy v 00c09b60: equal	patches/00c104f0.lists.diff
+00c14e40	lists	typed list class per member	yes	equal	??1CVtable_012b2968@@UAE@XZ copy v 00c15170: equal	patches/00c14e40.lists.diff
+00c14f90	lists	typed list class per member	yes	equal	??1CVtable_012b2920@@UAE@XZ copy v 00c15440: equal	patches/00c14f90.lists.diff
+00c222d0	lists	typed list class per member	yes	equal	??1CVtable_012b3da8@@QAE@XZ copy v 00c22ee0: equal ; ??1CVtable_012b3df0@@QAE@XZ copy v 00c227d0: equal ; ??1CVtable_012b3e38@@QAE@XZ copy v 00c227e0: equal ; ??1CVtable_012b3e80@@QAE@XZ copy v 00c227f0: equal	patches/00c222d0.lists.diff
+00c22520	lists	typed list class per member	yes	equal	??1CVtable_012b3bf8@@UAE@XZ copy v 00c24310: equal ; ??1CVtable_012b3c40@@UAE@XZ copy v 00c243c0: equal ; ??1CVtable_012b3c88@@UAE@XZ copy v 00c24470: equal ; ??1CVtable_012b3cd0@@UAE@XZ copy v 00c22eb0: equal ; ??1CVtable_012b3d18@@UAE@XZ copy v 00c22ec0: equal ; ??1CVtable_012b3d60@@UAE@XZ copy v 00c22ed0: equal ; ??1CVtable_012b3da8@@UAE@XZ copy v 00c22ee0: equal ; ??1CVtable_012b3df0@@UAE@XZ copy v 00c227d0: equal ; ??1CVtable_012b3e38@@UAE@XZ copy v 00c227e0: equal	patches/00c22520.lists.diff
+00c2a8c0	lists	typed list class per member	yes	equal	??1CVtable_012b4388@@QAE@XZ copy v 00c2acd0: equal ; ??1CVtable_012b43d0@@QAE@XZ copy v 00c2ace0: equal ; ??1CVtable_012b4418@@QAE@XZ copy v 00c2acf0: equal	patches/00c2a8c0.lists.diff
+00c2a9b0	lists	typed list class per member	yes	equal	??1CVtable_012b4340@@QAE@XZ copy v 00c2b170: equal ; ??1CVtable_012b4388@@QAE@XZ copy v 00c2acd0: equal ; ??1CVtable_012b43d0@@QAE@XZ copy v 00c2ace0: equal	patches/00c2a9b0.lists.diff
+00c2bd90	lists	typed list class per member	yes	equal	??1CVtable_012b45a0@@QAE@XZ copy v 00c2bfa0: equal	patches/00c2bd90.lists.diff
+00c2be10	lists	typed list class per member	yes	equal	??1CVtable_012b4558@@QAE@XZ copy v 00c2c0c0: equal	patches/00c2be10.lists.diff
+00c44f80	lists	typed list class per member	yes	equal	??1CVtable_012b7c10@@QAE@XZ copy v 00c45210: equal	patches/00c44f80.lists.diff
+00c47340	lists	typed list class per member	yes	equal	??1CVtable_012b7f40@@QAE@XZ copy v 00c478d0: equal	patches/00c47340.lists.diff
+00c473f0	lists	typed list class per member	yes	equal	??1CVtable_012b7ef8@@QAE@XZ copy v 00c47820: equal	patches/00c473f0.lists.diff
+00550800	simple	class of the table it stores	yes	equal	??_7CIVCountedPointeeBase@@6B@ at 012354d0	patches/00550800.shared.diff
+00c17ad0	simple	class of the table it stores	yes	equal	??_7CVtable_012b2db0@@6B@ at 012b2db0	patches/00c17ad0.shared.diff
+00c17b10	simple	class of the table it stores	yes	equal	??_7CMorphableNode_00c185b0@@6B@ at 012b2dec ; ??_7CPixelShaderDataBase@@6B@ at 012b2db0	patches/00c17b10.shared.diff
+00c31e80	simple	class of the table it stores	yes	equal	??_7CVtable_012b4e00@@6B@ at 012b4e00	patches/00c31e80.shared.diff
+00c331a0	simple	class of the table it stores	yes	equal	??_7CAIStateGroupBase_00c3c660@@6B@ at 012b4f84	patches/00c331a0.shared.diff
+00c5d790	simple	class of the table it stores	yes	equal	??_7CLockedHandler_00c5d750@@6B@ at 012b8fcc ; ??_7CLockedHandler_00c5d750@@6B@ at 012b8fcc ; ??_7CSalMutex@@6B@ at 012b8fc8 ; ??_7CActionBase_00c5d790@@6B@ at 012b5868	patches/00c5d790.shared.diff
+00f36c90	simple	class of the table it stores	yes	equal	??_7CDynamicObjectHeapBase@@6B@ at 01301cd4	patches/00f36c90.shared.diff
+009580e0	thin	thin row of 009582d0	yes	callee:?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z->004365b	?IsStillRunnable@CAIStateGroup_MinionReactToTrespassing@@AAE_N_N@Z	thin/009580e0.cpp
+00b7c510	thin	thin row of 00b70230	yes	equal	?SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	thin/00b7c510.cpp
+00c96800	thin	thin row of 00c969d0	yes	equal	_drfti1@12	thin/00c96800.cpp
+00c969b0	thin	thin row of 00c969d0	yes	equal	@fdrffti@12	thin/00c969b0.cpp
+00c96d20	thin	thin row of 00c969d0	yes	equal	_dradf4@28	thin/00c96d20.cpp
+00c97600	thin	thin row of 00c969d0	yes	equal	_dradfg@40	thin/00c97600.cpp
+00c98e80	thin	thin row of 00c969d0	yes	equal	_drftf1@20	thin/00c98e80.cpp
+00c99060	thin	thin row of 00c969d0	yes	equal	_dradb2@20	thin/00c99060.cpp
+00c99400	thin	thin row of 00c969d0	yes	equal	_dradb3@24	thin/00c99400.cpp
+00c998b0	thin	thin row of 00c969d0	yes	equal	_dradb4@28	thin/00c998b0.cpp
+00c9a230	thin	thin row of 00c969d0	yes	equal	_dradbg@40	thin/00c9a230.cpp
+00c9b9f0	thin	thin row of 00c969d0	yes	equal	_drftb1@20	thin/00c9b9f0.cpp
+00c9bc10	thin	thin row of 00c969d0	yes	equal	@drft_forward@8	thin/00c9bc10.cpp
+00c9bc30	thin	thin row of 00c969d0	yes	equal	@drft_backward@8	thin/00c9bc30.cpp
+00c9bc50	thin	thin row of 00c969d0	yes	equal	@drft_init@8	thin/00c9bc50.cpp
+00cb2590	thin	thin row of 00cb38e0	yes	equal	?ComposeCandidateLine@@YIXPAGHPBG@Z	thin/00cb2590.cpp
+00cb48a0	thin	thin row of 00cb38e0	yes	equal	?ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z	thin/00cb48a0.cpp
+0121a7ca	thin	thin row of 01228ed8	yes	equal	_$E1	thin/0121a7ca.cpp
+0121a8c1	thin	thin row of 00590f0b	yes	equal	_$E1	thin/0121a8c1.cpp
+0121a9a9	thin	thin row of 005ac10e	yes	equal	_$E1	thin/0121a9a9.cpp
+0121a9c6	thin	thin row of 005ac10e	yes	equal	_$E4	thin/0121a9c6.cpp
+0121a9e3	thin	thin row of 005ac10e	yes	equal	_$E7	thin/0121a9e3.cpp
+0121ae9c	thin	thin row of 005f59c7	yes	equal	_$E1	thin/0121ae9c.cpp
+0121dfe0	thin	thin row of 00682810	yes	equal	_$E1	thin/0121dfe0.cpp
+0121ee30	thin	thin row of 00761c00	yes	equal	_$E1	thin/0121ee30.cpp
+0121ee50	thin	thin row of 00761c00	yes	equal	_$E4	thin/0121ee50.cpp
+0121f590	thin	thin row of 00839940	yes	equal	_$E1	thin/0121f590.cpp
+0121f5c0	thin	thin row of 00839940	yes	equal	_$E4	thin/0121f5c0.cpp
+0121f780	thin	thin row of 0121f7a0	yes	equal	_$E1	thin/0121f780.cpp
+01221980	thin	thin row of 00926060	yes	equal	_$E1	thin/01221980.cpp
+012219e0	thin	thin row of 00932b50	yes	equal	_$E1	thin/012219e0.cpp
+01221a00	thin	thin row of 00932b50	yes	equal	_$E4	thin/01221a00.cpp
+01221a20	thin	thin row of 00932b50	yes	equal	_$E7	thin/01221a20.cpp
+01221a40	thin	thin row of 00932b50	yes	equal	_$E10	thin/01221a40.cpp
+01221a60	thin	thin row of 00932b50	yes	equal	_$E13	thin/01221a60.cpp
+01221a80	thin	thin row of 00932b50	yes	equal	_$E16	thin/01221a80.cpp
+01221b20	thin	thin row of 009392a0	yes	equal	_$E2	thin/01221b20.cpp
+01221b40	thin	thin row of 009397e0	yes	equal	_$E4	thin/01221b40.cpp
+01221b60	thin	thin row of 009392a0	yes	equal	_$E5	thin/01221b60.cpp
+01221b80	thin	thin row of 009392a0	yes	equal	_$E7	thin/01221b80.cpp
+01221b90	thin	thin row of 009397e0	yes	equal	_$E11	thin/01221b90.cpp
+01221ba0	thin	thin row of 009397e0	yes	equal	_$E13	thin/01221ba0.cpp
+01223cb0	thin	thin row of 009866c0	yes	equal	_$E4	thin/01223cb0.cpp
+01223f00	thin	thin row of 01223f60	yes	equal	_$E7	thin/01223f00.cpp
+01224830	thin	thin row of 00b61dd0	yes	equal	_$E1	thin/01224830.cpp
+01229150	thin	thin row of 005eb180	yes	equal	_$E2	thin/01229150.cpp
+01229160	thin	thin row of 005e9e70	yes	equal	_$E2	thin/01229160.cpp
+01229170	thin	thin row of 005eb3a0	yes	equal	_$E2	thin/01229170.cpp
+01229370	thin	thin row of 006b3e60	yes	equal	_$E2	thin/01229370.cpp
+01229390	thin	thin row of 006b42f0	yes	equal	_$E2	thin/01229390.cpp
+01229630	thin	thin row of 0070d940	yes	equal	_$E2	thin/01229630.cpp
+01229dd0	thin	thin row of 007e4d70	yes	equal	_$E2	thin/01229dd0.cpp
+01229de0	thin	thin row of 007e5ff0	yes	equal	_$E2	thin/01229de0.cpp
+01229e10	thin	thin row of 007e7580	yes	equal	_$E2	thin/01229e10.cpp
+01229fc0	thin	thin row of 00839940	yes	equal	_$E2	thin/01229fc0.cpp
+0122a010	thin	thin row of 00839940	yes	equal	_$E5	thin/0122a010.cpp
+0122a310	thin	thin row of 00932b50	yes	equal	_$E2	thin/0122a310.cpp
+0122a320	thin	thin row of 00932b50	yes	equal	_$E5	thin/0122a320.cpp
+0122a330	thin	thin row of 00932b50	yes	equal	_$E8	thin/0122a330.cpp
+0122a340	thin	thin row of 00932b50	yes	equal	_$E11	thin/0122a340.cpp
+0122a350	thin	thin row of 00932b50	yes	equal	_$E14	thin/0122a350.cpp
+0122a360	thin	thin row of 00932b50	yes	equal	_$E17	thin/0122a360.cpp
+0122a3c0	thin	thin row of 009397e0	yes	equal	_$E5	thin/0122a3c0.cpp
+0122a940	thin	thin row of 009f0240	yes	equal	_$E2	thin/0122a940.cpp
+0122ad60	thin	thin row of 00b4ac10	yes	equal	_$E2	thin/0122ad60.cpp
+0122adb0	thin	thin row of 00bdf100	yes	equal	_$E2	thin/0122adb0.cpp
+00c0ea70	visit	visitor base class	yes	equal	??_7CTorrentVisitor_00c0ea70@@6B@ at 012b2240	patches/00c0ea70.visit.diff
+00c102b0	visit	visitor base class	no patch			
+00c14d80	visit	visitor base class	yes	equal	??_7CParam_012b283c@@6B@ at 012b283c	patches/00c14d80.visit.diff
+00c2bca0	visit	visitor base class	yes	equal	??_7CParam_012b44b0@@6B@ at 012b44b0	patches/00c2bca0.visit.diff
+00c2bcf0	visit	visitor base class	yes	equal		patches/00c2bcf0.visit.diff
+00c2bd40	visit	visitor base class	yes	equal		patches/00c2bd40.visit.diff
+00c2cb80	visit	visitor base class	yes	equal	??_7CParam_012b4664@@6B@ at 012b4664	patches/00c2cb80.visit.diff
+00c36340	visit	visitor base class	yes	equal	??_7CParam_012b50d4@@6B@ at 012b50d4	patches/00c36340.visit.diff
+00c36390	visit	visitor base class	yes	equal	??_7CParam_012b50dc@@6B@ at 012b50dc	patches/00c36390.visit.diff
+00c363e0	visit	visitor base class	yes	equal		patches/00c363e0.visit.diff
+00c36db0	visit	visitor base class	yes	equal	??_7CParam_012b51c8@@6B@ at 012b51c8	patches/00c36db0.visit.diff
+00c36e00	visit	visitor base class	yes	equal		patches/00c36e00.visit.diff
+00c36e50	visit	visitor base class	yes	equal	??_7CParam_012b51d8@@6B@ at 012b51d8	patches/00c36e50.visit.diff
+00c37bf0	visit	visitor base class	yes	equal	??_7CSliderVisitor_00c37bf0@@6B@ at 012b5284	patches/00c37bf0.visit.diff
+0047c880	tree	retail template file	yes	equal		rows/0047c880.cpp
+0047cae0	tree	retail template file	yes	equal		rows/0047cae0.cpp
+0048d6e0	tree	retail template file	yes	equal		rows/0048d6e0.cpp
+0048d770	tree	retail template file	yes	equal		rows/0048d770.cpp
+004ac4e0	tree	retail template file	yes	equal		rows/004ac4e0.cpp
+004ad1d0	tree	retail template file	yes	equal		rows/004ad1d0.cpp
+004adff0	tree	retail template file	yes	equal		rows/004adff0.cpp
+004ae200	tree	retail template file	yes	equal		rows/004ae200.cpp
+004ae6c0	tree	retail template file	yes	equal		rows/004ae6c0.cpp
+004ae710	tree	retail template file	yes	equal		rows/004ae710.cpp
+004c3620	tree	retail template file	yes	equal		rows/004c3620.cpp
+004c3f10	tree	retail template file	yes	equal		rows/004c3f10.cpp
+004c4310	tree	retail template file	yes	equal		rows/004c4310.cpp
+004c4cd0	tree	retail template file	yes	equal		rows/004c4cd0.cpp
+004c53b0	tree	retail template file	yes	equal		rows/004c53b0.cpp
+004c5840	tree	retail template file	yes	equal		rows/004c5840.cpp
+00528340	tree	retail template file	yes	equal		rows/00528340.cpp
+00528b40	tree	retail template file	yes	equal		rows/00528b40.cpp
+00528e90	tree	retail template file	yes	equal		rows/00528e90.cpp
+00529ee0	tree	retail template file	yes	equal		rows/00529ee0.cpp
+00529fb0	tree	retail template file	yes	equal		rows/00529fb0.cpp
+0052af40	tree	retail template file	yes	equal		rows/0052af40.cpp
+0052de50	tree	retail template file	yes	equal		rows/0052de50.cpp
+0052dfd0	tree	retail template file	yes	equal		rows/0052dfd0.cpp
+00553c00	tree	retail template file	yes	equal		rows/00553c00.cpp
+00553f20	tree	retail template file	yes	equal		rows/00553f20.cpp
+005689c0	tree	retail template file	yes	equal		rows/005689c0.cpp
+00569260	tree	retail template file	yes	equal		rows/00569260.cpp
+0056a320	tree	retail template file	yes	equal		rows/0056a320.cpp
+0056a5c0	tree	retail template file	yes	equal		rows/0056a5c0.cpp
+0056dd20	tree	retail template file	yes	equal		rows/0056dd20.cpp
+0056de00	tree	retail template file	yes	equal		rows/0056de00.cpp
+0056dfe0	tree	retail template file	yes	equal		rows/0056dfe0.cpp
+0056e450	tree	retail template file	yes	equal		rows/0056e450.cpp
+0056e4e0	tree	retail template file	yes	equal		rows/0056e4e0.cpp
+005e2980	tree	retail template file	yes	equal		rows/005e2980.cpp
+005e30c0	tree	retail template file	yes	equal		rows/005e30c0.cpp
+00619d00	tree	retail template file	yes	equal		rows/00619d00.cpp
+00619e70	tree	retail template file	yes	equal		rows/00619e70.cpp
+00630b20	tree	retail template file	yes	equal		rows/00630b20.cpp
+00630d00	tree	retail template file	yes	equal		rows/00630d00.cpp
+00630f90	tree	retail template file	yes	equal		rows/00630f90.cpp
+00638e50	tree	retail template file	yes	equal		rows/00638e50.cpp
+00674790	tree	retail template file	yes	equal		rows/00674790.cpp
+0067b160	tree	retail template file	yes	equal		rows/0067b160.cpp
+0067b2e0	tree	retail template file	yes	equal		rows/0067b2e0.cpp
+00696d60	tree	retail template file	yes	equal		rows/00696d60.cpp
+00696eb0	tree	retail template file	yes	equal		rows/00696eb0.cpp
+006daec0	tree	retail template file	yes	equal		rows/006daec0.cpp
+006f19a0	tree	retail template file	no	not compiled	timeout	
+006f2350	tree	retail template file	no	not compiled	timeout	
+006f4cc0	tree	retail template file	yes	equal		rows/006f4cc0.cpp
+006f4df0	tree	retail template file	yes	equal		rows/006f4df0.cpp
+006f5040	tree	retail template file	yes	equal		rows/006f5040.cpp
+00739910	tree	retail template file	yes	equal		rows/00739910.cpp
+00739ab0	tree	retail template file	yes	equal		rows/00739ab0.cpp
+00756720	tree	retail template file	yes	equal		rows/00756720.cpp
+00756ab0	tree	retail template file	yes	equal		rows/00756ab0.cpp
+00783d90	tree	retail template file	yes	equal		rows/00783d90.cpp
+00783e20	tree	retail template file	yes	equal		rows/00783e20.cpp
+00783e60	tree	retail template file	yes	equal		rows/00783e60.cpp
+00783ff0	tree	retail template file	yes	equal		rows/00783ff0.cpp
+00792880	tree	retail template file	yes	equal		rows/00792880.cpp
+00792b70	tree	retail template file	yes	equal		rows/00792b70.cpp
+00797c20	tree	retail template file	yes	equal		rows/00797c20.cpp
+00797e70	tree	retail template file	yes	equal		rows/00797e70.cpp
+007ace20	tree	retail template file	yes	equal		rows/007ace20.cpp
+007adaf0	tree	retail template file	yes	equal		rows/007adaf0.cpp
+007e99a0	tree	retail template file	yes	equal		rows/007e99a0.cpp
+007e9d00	tree	retail template file	yes	equal		rows/007e9d00.cpp
+00801570	tree	retail template file	yes	equal		rows/00801570.cpp
+008015b0	tree	retail template file	yes	equal		rows/008015b0.cpp
+00825830	tree	retail template file	yes	equal		rows/00825830.cpp
+00825880	tree	retail template file	no	not compiled	bleDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\tree\00825880.cpp(15) : error C3861: 'CThingPosAndOrientation': identifier not found, even with argument-dependent lookup	
+00825f20	tree	retail template file	yes	equal		rows/00825f20.cpp
+00825f70	tree	retail template file	no	not compiled	bleDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\tree\00825f70.cpp(16) : error C3861: 'CThingPosAndOrientation': identifier not found, even with argument-dependent lookup	
+0082f310	tree	retail template file	yes	equal		rows/0082f310.cpp
+00869e70	tree	retail template file	yes	equal		rows/00869e70.cpp
+00869f00	tree	retail template file	yes	equal		rows/00869f00.cpp
+0099a020	tree	retail template file	no	not compiled	FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\tree\0099a020.cpp(14) : error C3861: 'CUnprovenKey_00999e50': identifier not found, even with argument-dependent lookup	
+009aad20	tree	retail template file	yes	callee:?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharSt		rows/009aad20.cpp
+009ab700	tree	retail template file	yes	equal		rows/009ab700.cpp
+009ac200	tree	retail template file	yes	equal		rows/009ac200.cpp
+009b6010	tree	retail template file	no	not compiled	timeout	
+009b6f80	tree	retail template file	no	not compiled	timeout	
+009d4330	tree	retail template file	yes	equal		rows/009d4330.cpp
+009d4710	tree	retail template file	yes	equal		rows/009d4710.cpp
+009d7b80	tree	retail template file	yes	equal		rows/009d7b80.cpp
+009d7e50	tree	retail template file	yes	equal		rows/009d7e50.cpp
+009d84e0	tree	retail template file	no	not compiled	FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS5\work\cc\tree\009d84e0.cpp(14) : error C3861: 'CUnprovenKey_009d8410': identifier not found, even with argument-dependent lookup	
+00a22130	tree	retail template file	yes	equal		rows/00a22130.cpp
+00a223a0	tree	retail template file	yes	equal		rows/00a223a0.cpp
+00a61460	tree	retail template file	yes	equal		rows/00a61460.cpp
+00a61770	tree	retail template file	yes	equal		rows/00a61770.cpp
+00b97d90	tree	retail template file	yes	equal		rows/00b97d90.cpp
+00b98040	tree	retail template file	yes	equal		rows/00b98040.cpp
+00b98800	tree	retail template file	yes	equal		rows/00b98800.cpp
+00b98890	tree	retail template file	yes	equal		rows/00b98890.cpp
+00bd9010	tree	retail template file	yes	equal		rows/00bd9010.cpp
+00bd90c0	tree	retail template file	yes	equal		rows/00bd90c0.cpp
+00487b80	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	patches/00487b80.iptr.diff
+004ab270	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/004ab270.iptr.diff
+004cbfb0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/004cbfb0.iptr.diff
+005ed070	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer_CThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ??_7CIntelligentPointer_CThingConst@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/005ed070.iptr.diff
+005ed440	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/005ed440.iptr.diff
+0062ef60	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0062ef60.iptr.diff
+0062efe0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0062efe0.iptr.diff
+0062f060	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0062f060.iptr.diff
+0062f0e0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0062f0e0.iptr.diff
+0062f160	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0062f160.iptr.diff
+0062f1e0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0062f1e0.iptr.diff
+0062f330	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0062f330.iptr.diff
+0065ee66	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerConstThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/0065ee66.iptr.diff
+006624f0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/006624f0.iptr.diff
+00666090	iptr	typed pointer table	yes	equal	??_7CThingPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ??_7CCreaturePointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/00666090.iptr.diff
+00669230	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@	patches/00669230.iptr.diff
+006873d0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/006873d0.iptr.diff
+00687420	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00687420.iptr.diff
+00688eb0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00688eb0.iptr.diff
+00692f30	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer_CThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00692f30.iptr.diff
+00693b30	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer_CThingCreatureBase@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??_7CIntelligentPointer_CThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00693b30.iptr.diff
+00693c70	iptr	typed pointer table	yes	equal	??_7CCreaturePointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??_7CThingPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00693c70.iptr.diff
+00693dc0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer_CThingCreatureBase@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??_7CIntelligentPointer_CThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00693dc0.iptr.diff
+00697c10	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@	patches/00697c10.iptr.diff
+006a23e0	iptr	typed pointer table	no			
+006a31d0	iptr	typed pointer table	no		table name ??_7?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@FableCopy_006a31d0@@6B@	
+006a3300	iptr	typed pointer table	no		table name ??_7?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@6B@	
+006a3da0	iptr	typed pointer table	yes	equal	?Add@CVectorMap_Things@@QAEXABKABUCIntelligentPointer@@@Z -> ?Add@CVectorMap_Things@@QAEXABKABV?$CIntelligentPointer@VCThing@@@@@Z ??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/006a3da0.iptr.diff
+006d50c0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ?push_back@CThingPointerList@@QAEXABUCIntelligentPointer@@@Z -> ?push_back@CThingPointerList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z ??_7CIntelligentPointerAICreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ ?push_back@CAICreaturePointerList@@QAEXABUCIntelligentPointerAICreature@@@Z -> ?push_back@CAICreaturePointerList@@QAEXABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	patches/006d50c0.iptr.diff
+006dff30	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/006dff30.iptr.diff
+006e4bd0	iptr	typed pointer table	no		table name ??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@	
+006e5790	iptr	typed pointer table	no			
+006e8b60	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/006e8b60.iptr.diff
+006e9140	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/006e9140.iptr.diff
+006f17a0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/006f17a0.iptr.diff
+006f5720	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/006f5720.iptr.diff
+006f8560	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/006f8560.iptr.diff
+006f8890	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/006f8890.iptr.diff
+006f89f0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/006f89f0.iptr.diff
+007004b0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ??_7CIntelligentPointerConstCreature@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThingAICreature@@@@6B@	patches/007004b0.iptr.diff
+00712c20	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@6B@	patches/00712c20.iptr.diff
+00712c80	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@6B@	patches/00712c80.iptr.diff
+00713850	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@6B@	patches/00713850.iptr.diff
+007187c0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/007187c0.iptr.diff
+00719d50	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingObject@@@@6B@	patches/00719d50.iptr.diff
+00719dd0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingObject@@@@6B@	patches/00719dd0.iptr.diff
+0072a4a0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0072a4a0.iptr.diff
+00740450	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00740450.iptr.diff
+00741db0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00741db0.iptr.diff
+007446b0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/007446b0.iptr.diff
+0074d0d0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/0074d0d0.iptr.diff
+007509d0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/007509d0.iptr.diff
+00773dc0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ?PushBack@CShopperList@@QAEXABUCIntelligentPointer@@@Z -> ?PushBack@CShopperList@@QAEXABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	patches/00773dc0.iptr.diff
+00784b30	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00784b30.iptr.diff
+0078e700	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0078e700.iptr.diff
+0078e820	iptr	typed pointer table	no		does not compile: reatureBase>::operator =(const CIntelligentPointer<CThingCreatureBase> &)' : member function already defined or declared | no operator found which takes a right-hand operand of type 'CThingCreatureBase *' (or there is no acceptable conversion)	
+0078f4d0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointer@@@Z -> ?push_back@CIntelligentPointerVector@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	patches/0078f4d0.iptr.diff
+00792430	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00792430.iptr.diff
+00793c00	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00793c00.iptr.diff
+00793d20	iptr	typed pointer table	no		does not compile: reatureBase>::operator =(const CIntelligentPointer<CThingCreatureBase> &)' : member function already defined or declared | eBase> &)' : cannot convert parameter 1 from 'CThingCreatureBase *' to 'const CIntelligentPointer<CThingCreatureBase> &'	
+00797890	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00797890.iptr.diff
+00798e10	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/00798e10.iptr.diff
+0079f910	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0079f910.iptr.diff
+0079fe90	iptr	typed pointer table	yes	equal	?Deactivate@CLightningBeam@@QAEXUCIntelligentPointer@@@Z -> ?Deactivate@CLightningBeam@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z ??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/0079fe90.iptr.diff
+007a0310	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ?Deactivate@CLightningBeam@@QAEXUCIntelligentPointer@@@Z -> ?Deactivate@CLightningBeam@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	patches/007a0310.iptr.diff
+007a09b0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ??_7CCreaturePointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/007a09b0.iptr.diff
+007a4350	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/007a4350.iptr.diff
+007a7150	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/007a7150.iptr.diff
+007a9ab0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/007a9ab0.iptr.diff
+007b85f0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingObject@@@@6B@	patches/007b85f0.iptr.diff
+007c21a0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerConstThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ?find@@YIPAUCIntelligentPointerConstThing@@PAU1@0ABU1@ABUrandom_access_iterator_tag@@@Z -> ?find@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z ?remove_copy@@YIPAUCIntelligentPointerConstThing@@PAU1@00ABU1@@Z -> ?remove_copy@@YIPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@00ABV1@@Z ?erase@CPtrVector@@QAEPAUCIntelligentPointerConstThing@@PAU2@0@Z -> ?erase@CPtrVector@@QAEPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV2@0@Z	patches/007c21a0.iptr.diff
+007c25a0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/007c25a0.iptr.diff
+007c6760	iptr	typed pointer table	yes	equal	??_7CThingIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??_7CCreatureIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/007c6760.iptr.diff
+007c76d0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/007c76d0.iptr.diff
+007ddf90	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ??_7CIntelligentPointerConstCreature@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@	patches/007ddf90.iptr.diff
+007e3450	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/007e3450.iptr.diff
+007e3490	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/007e3490.iptr.diff
+007eb260	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/007eb260.iptr.diff
+007eb2d0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingObject@@@@6B@	patches/007eb2d0.iptr.diff
+007eb420	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingObject@@@@6B@	patches/007eb420.iptr.diff
+007eb600	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/007eb600.iptr.diff
+007ee160	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/007ee160.iptr.diff
+007eea80	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/007eea80.iptr.diff
+007f0810	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/007f0810.iptr.diff
+007f3b10	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/007f3b10.iptr.diff
+007f3b60	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/007f3b60.iptr.diff
+007f5890	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/007f5890.iptr.diff
+007f83f0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerConstThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/007f83f0.iptr.diff
+007fcd00	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/007fcd00.iptr.diff
+00802650	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00802650.iptr.diff
+008081b0	iptr	typed pointer table	yes	equal	?__pop_heap@@YIXPAUCIntelligentPointerThing@@00U1@UCDoNotUseBinaryPredicate@@PAJ@Z -> ?__pop_heap@@YIXPAV?$CIntelligentPointer@VCThing@@@@00V1@UCDoNotUseBinaryPredicate@@PAJ@Z ??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ?__adjust_heap@@YIXPAUCIntelligentPointerThing@@JJU1@UCDoNotUseBinaryPredicate@@@Z -> ?__adjust_heap@@YIXPAV?$CIntelligentPointer@VCThing@@@@JJV1@UCDoNotUseBinaryPredicate@@@Z	patches/008081b0.iptr.diff
+008110a0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008110a0.iptr.diff
+00812890	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThingAICreature@@@@6B@	patches/00812890.iptr.diff
+0082c5e0	iptr	typed pointer table	no		table name ??_7CThingConstPointer@N0082c5e0@@6B@	
+00830360	iptr	typed pointer table	yes	equal	??_7CBuildingPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	patches/00830360.iptr.diff
+00831f80	iptr	typed pointer table	yes	equal	??_7CBuildingPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@ ??_7CAICreaturePointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	patches/00831f80.iptr.diff
+00835c20	iptr	typed pointer table	yes	equal	??_7CCreaturePointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@	patches/00835c20.iptr.diff
+00842ec0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00842ec0.iptr.diff
+00843790	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerAICreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ ??_7CIntelligentPointerBuilding@@6B@ -> ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	patches/00843790.iptr.diff
+00843840	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	patches/00843840.iptr.diff
+008438c0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	patches/008438c0.iptr.diff
+00843f50	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00843f50.iptr.diff
+008448e0	iptr	typed pointer table	no		does not compile: \cc\iptr\008448e0.cpp(52) : error C2908: explicit specialization; 'CIntelligentPointer<T>' has already been instantiated | \cc\iptr\008448e0.cpp(54) : error C2766: explicit specialization; 'CIntelligentPointer<CThing>' has already been defined | 008448e0.cpp(52) : error C2500: 'CIntelligentPointer<CThing>' : 'CBaseIntelligentPointer' is already a direct base class | 53) : error C2535: 'CIntelligentPointer<CThing>::CIntelligentPointer(T *)' : member function already defined or declared	
+00845350	iptr	typed pointer table	yes	equal	??_7CIntelligentThingPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00845350.iptr.diff
+008455c0	iptr	typed pointer table	yes	equal	??_7CIntelligentThingPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008455c0.iptr.diff
+0084ae00	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0084ae00.iptr.diff
+0084b010	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/0084b010.iptr.diff
+0084b1c0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0084b1c0.iptr.diff
+0084c070	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0084c070.iptr.diff
+0084c0f0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0084c0f0.iptr.diff
+0084c240	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0084c240.iptr.diff
+0084c2c0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0084c2c0.iptr.diff
+0084c5f0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	patches/0084c5f0.iptr.diff
+0084c670	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0084c670.iptr.diff
+0084c750	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	patches/0084c750.iptr.diff
+0084c880	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0084c880.iptr.diff
+0084cac0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0084cac0.iptr.diff
+0084cb40	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0084cb40.iptr.diff
+00852750	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer_CThingConst@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00852750.iptr.diff
+00852d10	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer_CThingConst@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00852d10.iptr.diff
+00852d90	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer_CThingConst@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00852d90.iptr.diff
+008530b0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer_CThingConst@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/008530b0.iptr.diff
+00853120	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer_CThingConst@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00853120.iptr.diff
+00853190	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer_CThingConst@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00853190.iptr.diff
+00857e40	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ??_7CConstIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00857e40.iptr.diff
+00857f30	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ??_7CConstIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00857f30.iptr.diff
+00858030	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ??_7CConstIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00858030.iptr.diff
+0085ab00	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/0085ab00.iptr.diff
+00860240	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00860240.iptr.diff
+00860560	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00860560.iptr.diff
+00860750	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00860750.iptr.diff
+00860a00	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00860a00.iptr.diff
+00860c00	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00860c00.iptr.diff
+00860e20	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00860e20.iptr.diff
+00860e70	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00860e70.iptr.diff
+008678b0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer_CThingConst@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/008678b0.iptr.diff
+00868220	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00868220.iptr.diff
+0087e690	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/0087e690.iptr.diff
+00883180	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00883180.iptr.diff
+00883a30	iptr	typed pointer table	no		own function gone: ??0CIntelligentPointer_01238c6c@@QAE@J@Z	
+008840b0	iptr	typed pointer table	no		own function gone: ??0CIntelligentPointer_01238c6c@@QAE@XZ	
+008abba0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/008abba0.iptr.diff
+008abc90	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008abc90.iptr.diff
+008b8d30	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008b8d30.iptr.diff
+008b9240	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008b9240.iptr.diff
+008b97e0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008b97e0.iptr.diff
+008b9970	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008b9970.iptr.diff
+008b9b00	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008b9b00.iptr.diff
+008ba220	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008ba220.iptr.diff
+008ba3c0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008ba3c0.iptr.diff
+008ba7f0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008ba7f0.iptr.diff
+008be820	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingGameObject@@@@6B@	patches/008be820.iptr.diff
+008c0900	iptr	typed pointer table	no			
+008c3d10	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008c3d10.iptr.diff
+008c4cb0	iptr	typed pointer table	yes	equal	??_7CIntelligentThingPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008c4cb0.iptr.diff
+008c7fd0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/008c7fd0.iptr.diff
+008c8380	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008c8380.iptr.diff
+008c87a0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008c87a0.iptr.diff
+008c8f70	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008c8f70.iptr.diff
+008c91e0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008c91e0.iptr.diff
+008c94d0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008c94d0.iptr.diff
+008c9790	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/008c9790.iptr.diff
+008cd5a0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008cd5a0.iptr.diff
+008cd730	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008cd730.iptr.diff
+008cffe0	iptr	typed pointer table	yes	equal	??_7IntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008cffe0.iptr.diff
+008d5480	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingObject@@@@6B@	patches/008d5480.iptr.diff
+008d7510	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@@6B@	patches/008d7510.iptr.diff
+008d8120	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008d8120.iptr.diff
+008d81f0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008d81f0.iptr.diff
+008d8330	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008d8330.iptr.diff
+008d8580	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008d8580.iptr.diff
+008da690	iptr	typed pointer table	no		another virtual in CIntelligentPointer<CThing>	
+008da890	iptr	typed pointer table	no		another virtual in CIntelligentPointer<CThing>	
+008e1580	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008e1580.iptr.diff
+008e78c0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/008e78c0.iptr.diff
+008e8bb0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/008e8bb0.iptr.diff
+008e8d60	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/008e8d60.iptr.diff
+008e8de0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/008e8de0.iptr.diff
+008f3100	iptr	typed pointer table	no			
+008f5060	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointerThing@@@Z -> ?push_back@CIntelligentPointerVector@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	patches/008f5060.iptr.diff
+008f5220	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointerThing@@@Z -> ?push_back@CIntelligentPointerVector@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	patches/008f5220.iptr.diff
+009009ea	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerOfThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ??_7CIntelligentPointerOfCrowd@@6B@ -> ??_7?$CIntelligentPointer@VCVillageTaskCrowd@@@@6B@	patches/009009ea.iptr.diff
+0090151a	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ??_7CIntelligentPointerConstThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/0090151a.iptr.diff
+00902233	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	patches/00902233.iptr.diff
+0090ca60	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerGossip@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	patches/0090ca60.iptr.diff
+0090fb60	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThingObject@@@@6B@ ??1CBaseIntelligentPointerCtor@@QAE@XZ -> ??1CBaseIntelligentPointerCtor@@UAE@XZ	patches/0090fb60.iptr.diff
+00911020	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	patches/00911020.iptr.diff
+00911630	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerTarget@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@ ??_7CIntelligentPointerConstThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ?AIAction_LookAtThing@CAIStateGroupBaseA@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerConstThing@@JM@Z -> ?AIAction_LookAtThing@CAIStateGroupBaseA@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@JM@Z ?AIAction_MoveToThingProximity@CAIStateGroupBaseA@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerConstThing@@MPA_NW4EMovementType@@_N444M@Z -> ?AIAction_MoveToThingProximity@CAIStateGroupBaseA@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@MPA_NW4EMovementType@@_N444M@Z	patches/00911630.iptr.diff
+00915290	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerConstThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00915290.iptr.diff
+00916910	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerConstThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ?AIAction_MoveToThingProximity@CAIStateGroup_StayNearSchoolU@@QAEJJUCIntelligentPointerConstThing@@MPA_NJ_N222M@Z -> ?AIAction_MoveToThingProximity@CAIStateGroup_StayNearSchoolU@@QAEJJV?$CIntelligentPointer@$$CBVCThing@@@@MPA_NJ_N222M@Z	patches/00916910.iptr.diff
+009183a0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerGameObject@@6B@ -> ??_7?$CIntelligentPointer@VCThingGameObject@@@@6B@	patches/009183a0.iptr.diff
+0091c080	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/0091c080.iptr.diff
+0091c3d0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/0091c3d0.iptr.diff
+009236c0	iptr	typed pointer table	no		no made-up virtual in CIntelligentPointer	
+00929820	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerConstThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAEJJUCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ@Z -> ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAEJJV?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	patches/00929820.iptr.diff
+00929b10	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerPlayerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	patches/00929b10.iptr.diff
+0092a8a0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerConstThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJUCIntelligentPointerConstThing@@JM@Z -> ?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJV?$CIntelligentPointer@$$CBVCThing@@@@JM@Z	patches/0092a8a0.iptr.diff
+0092b3e0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerConstThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJUCIntelligentPointerConstThing@@JM@Z -> ?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJV?$CIntelligentPointer@$$CBVCThing@@@@JM@Z	patches/0092b3e0.iptr.diff
+0092e950	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/0092e950.iptr.diff
+00931010	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerPlayer@@6B@ -> ??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	patches/00931010.iptr.diff
+00933280	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	patches/00933280.iptr.diff
+00933310	iptr	typed pointer table	no		does not compile: \cc\iptr\00933310.cpp(65) : error C2908: explicit specialization; 'CIntelligentPointer<T>' has already been instantiated | 310.cpp(69) : error C2766: explicit specialization; 'CIntelligentPointer<CThingPlayerCreature>' has already been defined | 5) : error C2500: 'CIntelligentPointer<CThingPlayerCreature>' : 'CBaseIntelligentPointer' is already a direct base class | rCreature>::operator =(const CIntelligentPointer<CThingPlayerCreature> &)' : member function already defined or declared	
+00934000	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/00934000.iptr.diff
+009352c0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerConstThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJUCIntelligentPointerConstThing@@JM@Z -> ?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJV?$CIntelligentPointer@$$CBVCThing@@@@JM@Z ??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ?AIAction_SpeakToTarget@CAIStateGroupBase@@QAEJJUCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ2@Z -> ?AIAction_SpeakToTarget@CAIStateGroupBase@@QAEJJV?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ2@Z	patches/009352c0.iptr.diff
+00935530	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@6B@	patches/00935530.iptr.diff
+00937d20	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??1CBaseIntelligentPointerCtor@@QAE@XZ -> ??1CBaseIntelligentPointerCtor@@UAE@XZ	patches/00937d20.iptr.diff
+00937f70	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??1CBaseIntelligentPointerCtor@@QAE@XZ -> ??1CBaseIntelligentPointerCtor@@UAE@XZ	patches/00937f70.iptr.diff
+0093ae80	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThingObject@@6B@ -> ??_7?$CIntelligentPointer@VCThingObject@@@@6B@	patches/0093ae80.iptr.diff
+0093e8c0	iptr	typed pointer table	yes	equal	??_7CTaskPointer@@6B@ -> ??_7?$CIntelligentPointer@VCVillageTaskTorch@@@@6B@	patches/0093e8c0.iptr.diff
+0093fbc0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@6B@	patches/0093fbc0.iptr.diff
+00940180	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCVillageTaskPickCrops@@@@6B@	patches/00940180.iptr.diff
+00940240	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerTask@@6B@ -> ??_7?$CIntelligentPointer@VCVillageTaskBase@@@@6B@ ?RemoveThingFromTask@CTCVillage@@QAEXUCIntelligentPointerTask@@PAVCThing@@@Z -> ?RemoveThingFromTask@CTCVillage@@QAEXV?$CIntelligentPointer@VCVillageTaskBase@@@@PAVCThing@@@Z ??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCVillageTaskPickCrops@@@@6B@	patches/00940240.iptr.diff
+009406e0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingObject@@@@6B@	patches/009406e0.iptr.diff
+00940820	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCVillageTaskHorn@@@@6B@	patches/00940820.iptr.diff
+00941210	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00941210.iptr.diff
+009432c0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	patches/009432c0.iptr.diff
+00944470	iptr	typed pointer table	yes	equal	??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@UCIntelligentPointerCrate@@UCIntelligentPointerThing@@PAVCTCVillage@@@Z -> ??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@V?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@V?$CIntelligentPointer@VCThingAICreature@@@@PAVCTCVillage@@@Z ??_7CIntelligentPointerCrate@@6B@ -> ??_7?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@6B@ ??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	patches/00944470.iptr.diff
+0094bad0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/0094bad0.iptr.diff
+0094c7e0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	patches/0094c7e0.iptr.diff
+0094c850	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	patches/0094c850.iptr.diff
+0094c900	iptr	typed pointer table	yes	equal	??_7CBuildingPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	patches/0094c900.iptr.diff
+0094ce60	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerConstThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ@Z -> ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	patches/0094ce60.iptr.diff
+0094d020	iptr	typed pointer table	yes	equal	??_7CBuildingPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	patches/0094d020.iptr.diff
+0094d480	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	patches/0094d480.iptr.diff
+0094dac0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/0094dac0.iptr.diff
+0094e6b0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??1CBaseIntelligentPointerCtor@@QAE@XZ -> ??1CBaseIntelligentPointerCtor@@UAE@XZ	patches/0094e6b0.iptr.diff
+0094ef90	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	patches/0094ef90.iptr.diff
+00952e80	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/00952e80.iptr.diff
+00954690	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerTarget@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00954690.iptr.diff
+00956b00	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??1CBaseIntelligentPointerCtor@@QAE@XZ -> ??1CBaseIntelligentPointerCtor@@UAE@XZ	patches/00956b00.iptr.diff
+00957400	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/00957400.iptr.diff
+00957480	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/00957480.iptr.diff
+009575c0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ??1CBaseIntelligentPointerCtor@@QAE@XZ -> ??1CBaseIntelligentPointerCtor@@UAE@XZ	patches/009575c0.iptr.diff
+0095aa60	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/0095aa60.iptr.diff
+0095b5a0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/0095b5a0.iptr.diff
+0095d3a0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0095d3a0.iptr.diff
+0095d590	iptr	typed pointer table	no			
+0095e350	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ??1CBaseIntelligentPointerCtor@@QAE@XZ -> ??1CBaseIntelligentPointerCtor@@UAE@XZ	patches/0095e350.iptr.diff
+00960f80	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	patches/00960f80.iptr.diff
+009612f0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	patches/009612f0.iptr.diff
+009614a0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	patches/009614a0.iptr.diff
+00962c10	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/00962c10.iptr.diff
+00963640	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/00963640.iptr.diff
+00965320	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ??_7CIntelligentPointerConstThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	patches/00965320.iptr.diff
+00966930	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerObject@@6B@ -> ??_7?$CIntelligentPointer@VCThingObject@@@@6B@	patches/00966930.iptr.diff
+00967650	iptr	typed pointer table	no		does not compile: \cc\iptr\00967650.cpp(50) : error C2908: explicit specialization; 'CIntelligentPointer<T>' has already been instantiated | \00967650.cpp(54) : error C2766: explicit specialization; 'CIntelligentPointer<CThingBuilding>' has already been defined | .cpp(50) : error C2500: 'CIntelligentPointer<CThingBuilding>' : 'CBaseIntelligentPointer' is already a direct base class | <CThingBuilding>::operator =(const CIntelligentPointer<CThingBuilding> &)' : member function already defined or declared	
+00967a20	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerObject@@6B@ -> ??_7?$CIntelligentPointer@VCThingObject@@@@6B@	patches/00967a20.iptr.diff
+009683a0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	patches/009683a0.iptr.diff
+00968bc0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	patches/00968bc0.iptr.diff
+00968e00	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	patches/00968e00.iptr.diff
+0096c2e0	iptr	typed pointer table	no		does not compile: reatureBase>::operator =(const CIntelligentPointer<CThingCreatureBase> &)' : member function already defined or declared | hingCreatureBase>::CIntelligentPointer(CThing *)' : cannot convert parameter 1 from 'CThingCreatureBase *' to 'CThing *'	
+0096dd10	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/0096dd10.iptr.diff
+0096f180	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ??1CBaseIntelligentPointerCtor@@QAE@XZ -> ??1CBaseIntelligentPointerCtor@@UAE@XZ	patches/0096f180.iptr.diff
+0096f770	iptr	typed pointer table	no		does not compile: cc\iptr\0096f770.cpp(107) : error C2766: explicit specialization; 'CIntelligentPointer<CThing>' has already been defined | 096f770.cpp(103) : error C2500: 'CIntelligentPointer<CThing>' : 'CBaseIntelligentPointer' is already a direct base class |  error C2535: 'CIntelligentPointer<CThing>::CIntelligentPointer(CThing *)' : member function already defined or declared | telligentPointer<CThing>::operator =(const CIntelligentPointer<CThing> &)' : member function already defined or declared	
+00972280	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/00972280.iptr.diff
+009723d0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/009723d0.iptr.diff
+009725b0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/009725b0.iptr.diff
+00977820	iptr	typed pointer table	yes	equal	??_7CThingPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@	patches/00977820.iptr.diff
+0097b900	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@VCThing@@@@6B@ ??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	patches/0097b900.iptr.diff
+0097fbe0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerConstCreature@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@	patches/0097fbe0.iptr.diff
+009812c0	iptr	typed pointer table	yes	equal	?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerThing@@K_NJ@Z -> ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z ??_7CIntelligentPointerThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ?AIAction_SpeakToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerThing@@K_NJ3@Z -> ?AIAction_SpeakToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ3@Z	patches/009812c0.iptr.diff
+00982320	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	patches/00982320.iptr.diff
+009826d0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointer@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@	patches/009826d0.iptr.diff
+009857d0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerConstThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ@Z -> ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	patches/009857d0.iptr.diff
+009859a0	iptr	typed pointer table	yes	equal	??_7CIntelligentPointerConstThing@@6B@ -> ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ??_7CIntelligentPointerCreature@@6B@ -> ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ@Z -> ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z	patches/009859a0.iptr.diff

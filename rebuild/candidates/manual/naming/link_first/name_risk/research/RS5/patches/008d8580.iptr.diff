@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonHover_CModeDragonHover_008d8580.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonHover_CModeDragonHover_008d8580.cpp
+@@ -47,14 +47,15 @@
+ };
+ 
+ struct CBaseIntelligentPointer {           // 8 bytes: vptr + the pointed-to item
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     CBaseObject* m_pItem;                  // +4
+     CBaseIntelligentPointer();             // 0x00A01B10
+     void SetPItem(CBaseObject* item);      // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+     CIntelligentPointer() { }
+     CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+ };
+@@ -69,7 +70,7 @@
+ 
+ class CModeDragonHover : public CModeStandBase { public:   // vtable 0x0126845C
+     CAnimFilterOfGroup  Filter;            // +0x68
+-    CIntelligentPointer PTarget;           // +0x74
++    CIntelligentPointer<CThing> PTarget;           // +0x74
+     bool                UseHeadTurning;    // +0x7c
+     virtual void v00();
+     CModeDragonHover(CThing& thing, CThing& target);

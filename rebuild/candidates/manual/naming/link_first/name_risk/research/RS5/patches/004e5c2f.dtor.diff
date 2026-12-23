@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4e/CTCCreatureGroup_CTCCreatureGroup_004e5c2f.cpp
++++ b/rebuild/src/compiled/00/4e/CTCCreatureGroup_CTCCreatureGroup_004e5c2f.cpp
+@@ -33,6 +33,7 @@
+     bool            ShutdownOnEmpty;             // +0x14
+     CGroupMemberMap Members;                     // +0x18
+     CTCCreatureGroup(CThing& thing);
++    public: virtual ~CTCCreatureGroup();   // its own function in retail
+ };
+ 
+ CTCCreatureGroup::CTCCreatureGroup(CThing& thing)

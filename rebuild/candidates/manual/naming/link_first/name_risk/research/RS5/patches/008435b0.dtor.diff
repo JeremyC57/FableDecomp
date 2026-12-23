@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/84/CCreatureActionUseLamp_CCreatureActionUseLamp_008435b0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionUseLamp_CCreatureActionUseLamp_008435b0.cpp
+@@ -8,6 +8,6 @@
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ #define FABLE_RETAIL_BASE_OBJECT
+ #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];CCreatureActionBase(CThingCreatureBase&,const CSoundPair&,long,long);};
++class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];CCreatureActionBase(CThingCreatureBase&,const CSoundPair&,long,long); public: virtual ~CCreatureActionBase(); };
+ class CCreatureAction_UseLamp:public CCreatureActionBase{public:CIntelligentPointer<CThing> PObjectToUse;CCreatureAction_UseLamp(CThingCreatureBase&,CThing&);};
+ CCreatureAction_UseLamp::CCreatureAction_UseLamp(CThingCreatureBase& creature,CThing& target):CCreatureActionBase(creature,CSoundPair(),0,0),PObjectToUse(&target){}
+\ No newline at end of file

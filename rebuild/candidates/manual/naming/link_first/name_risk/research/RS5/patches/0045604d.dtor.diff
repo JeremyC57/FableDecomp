@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CHeroAbilityDef_CHeroAbilityDef_0045604d.cpp
++++ b/rebuild/src/compiled/00/45/CHeroAbilityDef_CHeroAbilityDef_0045604d.cpp
+@@ -61,6 +61,7 @@
+     float                        MoralityCostFactor;         // +0x90
+     bool                         Aggressive;                 // +0x94
+     CDefIndex                    DummyObject;                // +0x98
++    public: virtual ~CHeroAbilityDef();   // its own function in retail
+ };
+ CHeroAbilityDef::CHeroAbilityDef()
+ {

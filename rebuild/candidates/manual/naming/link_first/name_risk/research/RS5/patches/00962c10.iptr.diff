@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/96/CAIStateGroupVersusRockTroll_IsRunnable_00962c10.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupVersusRockTroll_IsRunnable_00962c10.cpp
+@@ -239,15 +239,19 @@
+     return true;
+ }
+ #pragma auto_inline(on)
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
++class CThingCreatureBase;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingCreatureBase>
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingCreatureBase>& operator=(const CIntelligentPointer<CThingCreatureBase>& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
++};
++class CBaseObject;
++#pragma optimize("",on)
+ inline CDefClassBase* GetThingDef(CThing* thing) { return *(CDefClassBase**)((unsigned char*)thing + 0x70); }
+ 
+ struct CAIStateGroup_VersusRockTroll : CAIStateGroupBase {
+-    CIntelligentPointerCreature PEnemy;         // +0x14
++    CIntelligentPointer<CThingCreatureBase> PEnemy;         // +0x14
+     bool UseRockThrowing;                       // +0x1c (descriptive)
+     protected:
+     virtual bool IsRunnable();
+@@ -270,7 +274,7 @@
+             unsigned long rotated = GFROR13(next);
+             *seed = rotated;
+             UseRockThrowing = rotated % 100 > 50;
+-            PEnemy = CIntelligentPointerCreature(enemy);
++            PEnemy = CIntelligentPointer<CThingCreatureBase>(enemy);
+             ability->Release();
+             return true;
+         }

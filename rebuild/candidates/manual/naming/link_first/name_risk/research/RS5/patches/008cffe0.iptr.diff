@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/8c/CGameScriptThing_InitFromThing_008cffe0.cpp
++++ b/rebuild/src/compiled/00/8c/CGameScriptThing_InitFromThing_008cffe0.cpp
+@@ -17,17 +17,18 @@
+ struct IntelligentInfo{CBaseObject* Object;long References;};
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct IntelligentPointer:CBaseIntelligentPointer{IntelligentPointer(){}explicit IntelligentPointer(CBaseObject* thing){SetPItem(thing);}IntelligentPointer& operator=(const IntelligentPointer& other){SetPItem(other.GetPItem());return *this;}}; //nativeVT1238C6C only deleting destructor004A9710
+-FABLE_FORCEINLINE float PhysicsAngle(const IntelligentPointer& pointer){return pointer.GetPItem()->GetPhysicsTC()->GetAngleXY();}
++class CThing;
++template<> class CIntelligentPointer<CThing>:public CBaseIntelligentPointer{ public:CIntelligentPointer(){}explicit CIntelligentPointer(CBaseObject* thing){SetPItem(thing);}CIntelligentPointer<CThing>& operator=(const CIntelligentPointer<CThing>& other){SetPItem(other.GetPItem());return *this;}}; //nativeVT1238C6C only deleting destructor004A9710
++FABLE_FORCEINLINE float PhysicsAngle(const CIntelligentPointer<CThing>& pointer){return pointer.GetPItem()->GetPhysicsTC()->GetAngleXY();}
+ // Typed native projection permits actual intelligent-pointer/string members on either host ABI; offsets asserted against actual header.
+-struct GameScriptThingNative{void* VTable;unsigned char Prefix[8];IntelligentPointer PThing;long ScriptCounter;unsigned __int64 ThingUID;CCharString Name,DataString;Vector3 Pos,HomePos;float AngleXY;CWorld* World;void InitFromThing(const CBaseObject&);};
++struct GameScriptThingNative{void* VTable;unsigned char Prefix[8];CIntelligentPointer<CThing> PThing;long ScriptCounter;unsigned __int64 ThingUID;CCharString Name,DataString;Vector3 Pos,HomePos;float AngleXY;CWorld* World;void InitFromThing(const CBaseObject&);};
+ FABLE_STATIC_ASSERT(sizeof(GameScriptThingNative)==sizeof(CGameScriptThing));
+ FABLE_STATIC_ASSERT(offsetof(GameScriptThingNative,PThing)==offsetof(CGameScriptThing,PThing));
+ FABLE_STATIC_ASSERT(offsetof(GameScriptThingNative,ThingUID)==offsetof(CGameScriptThing,ThingUID));
+ FABLE_STATIC_ASSERT(offsetof(GameScriptThingNative,HomePos)==offsetof(CGameScriptThing,HomePos_X));
+ extern const float DELTA_NOTIONAL_ZERO;          //0129BA3C actual float0.0001, not a folded square literal
+ void GameScriptThingNative::InitFromThing(const CBaseObject& thing){
+- {IntelligentPointer temporary(const_cast<CBaseObject*>(&thing));CBaseObject* rebound=temporary.GetPItem();PThing.SetPItem(rebound);}Name=PThing.GetPItem()->Name;ThingUID=PThing.GetPItem()->UniqueID;DataString=PThing.GetPItem()->DataString;
++ {CIntelligentPointer<CThing> temporary(const_cast<CBaseObject*>(&thing));CBaseObject* rebound=temporary.GetPItem();PThing.SetPItem(rebound);}Name=PThing.GetPItem()->Name;ThingUID=PThing.GetPItem()->UniqueID;DataString=PThing.GetPItem()->DataString;
+  if(!(HomePos.LengthSquared()>DELTA_NOTIONAL_ZERO*DELTA_NOTIONAL_ZERO)&&PThing.GetPItem()->Category==1)HomePos=PThing.GetPItem()->Home;
+  if(PThing.GetPItem()->GetPhysicsTC()){const Vector3& position=PThing.GetPItem()->GetPhysicsTC()->GetPosition();Pos=position;AngleXY=PThing.GetPItem()->GetPhysicsTC()->GetAngleXY();}
+ }
+\ No newline at end of file

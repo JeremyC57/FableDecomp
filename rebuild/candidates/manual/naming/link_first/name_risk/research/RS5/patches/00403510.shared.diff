@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/40/DestvalstdallocatorCEditLevelMergerCConflictCEditLevelMerger_CConflict_00403510.cpp
++++ b/rebuild/src/compiled/00/40/DestvalstdallocatorCEditLevelMergerCConflictCEditLevelMerger_CConflict_00403510.cpp
+@@ -34,7 +34,7 @@
+ //   target self rows' Leaf), as a qualified destructor call on a bodiless declaration (no layout; rulings r2/r3):
+ //   0x0099B510 ??1CWideString@@QAE@XZ (was @dtorA_0099b510@4)
+ class CWideString { public: ~CWideString(); };
+-void __fastcall Dest_val(Host* self)
++void __fastcall DestroyElementMembers_00403510(Host* self)
+ {
+     // Reverse declaration order.
+     reinterpret_cast<CWideString*>(&self->m_bc)->CWideString::~CWideString();

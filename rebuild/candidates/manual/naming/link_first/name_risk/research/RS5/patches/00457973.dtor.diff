@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesHealLifeDef_CSpecialAbilitiesHealLifeDef_00457973.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesHealLifeDef_CSpecialAbilitiesHealLifeDef_00457973.cpp
+@@ -39,6 +39,7 @@
+     std::vector<float> HealthIncreasePerFrame;   // +0x3c
+     std::vector<float> TotalHealthIncrease;      // +0x48
+     std::vector<float> RadiusOfEffect;           // +0x54
++    public: virtual ~CSpecialAbilitiesHealLifeDef();   // its own function in retail
+ };
+ CSpecialAbilitiesHealLifeDef::CSpecialAbilitiesHealLifeDef()
+ {

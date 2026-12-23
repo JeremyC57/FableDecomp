@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionRunAwayFrom_0097fbe0.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionRunAwayFrom_0097fbe0.cpp
+@@ -86,9 +86,9 @@
+     return false;
+ }
+ 
+-struct CIntelligentPointerConstCreature : CBaseIntelligentPointer {   // CIntelligentPointer<const CThingCreatureBase>, vtable 0x0125AAEC
+-    virtual void v00();
+-    CIntelligentPointerConstCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++template<> class CIntelligentPointer<const CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<const CThingCreatureBase>, vtable 0x0125AAEC
++    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+ };
+ class CThingAICreature;
+ namespace NCreatureAI { bool __fastcall IsAwareOfThingIndirectly(const CThingAICreature* creature, const CThing* thing, bool flag); }   // 0x00864700  NF37: Ego_r + FableWin ?IsAwareOfThingIndirectly@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z
+@@ -117,7 +117,7 @@
+ {
+     if (!IS_THING_ALIVE(threat) || !(((CThing*)threat.GetPItem())->m_flags6c & 8))
+         return AI_ACTION_ABORTED;
+-    CIntelligentPointerConstCreature enemy(((CThing*)threat.GetPItem()));
++    CIntelligentPointer<const CThingCreatureBase> enemy(((CThing*)threat.GetPItem()));
+     for (;;) {
+         if (!IS_THING_ALIVE(enemy) || !NCreatureAI::IsAwareOfThingIndirectly((const CThingAICreature*)GetCreature(), ((CThing*)enemy.GetPItem()), false))
+             return AI_ACTION_DONE;

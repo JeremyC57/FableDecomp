@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4d/CTCHasName_CTCHasName_004db543.cpp
++++ b/rebuild/src/compiled/00/4d/CTCHasName_CTCHasName_004db543.cpp
+@@ -30,6 +30,7 @@
+ public:
+     CTCHasName(CThing& thing);
+     CDefPointer<const CHasNameDef> PDef;                    // +0x0c
++    public: virtual ~CTCHasName();   // its own function in retail
+ };
+ CTCHasName::CTCHasName(CThing& thing)
+     : CTCBase(thing)

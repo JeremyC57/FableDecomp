@@ -1,0 +1,52 @@
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingVulnerable_CModeScorpionKingVulnerable_008d8120.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingVulnerable_CModeScorpionKingVulnerable_008d8120.cpp
+@@ -56,22 +56,26 @@
+ 
+ #pragma pack(push, 1)
+ struct CBaseIntelligentPointer {           // 8 bytes: vptr + the pointed-to item
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     CBaseObject* PItem;                    // +4
+     CBaseIntelligentPointer();             // 0x00A01B10
+     void SetPItem(void* item);             // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing() { }
+-    CIntelligentPointerThing(CThing* item) { SetPItem(item); }
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:      // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer() { }
++    CIntelligentPointer(CThing* item) { SetPItem(item); }
+ };
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature() { }
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
++    CIntelligentPointer() { }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ #pragma pack(pop)
+ 
+@@ -113,10 +117,10 @@
+     CAnimFilterOfGroup                 Filter;            // +0x6c
+     CThingCreatureBase*                PCreature;         // +0x78
+     bool                               bRecovering;       // +0x7c
+-    CIntelligentPointerCreature        PTarget;           // +0x7d
+-    CVector<CIntelligentPointerThing>  Obstructions;      // +0x88
+-    CIntelligentPointerThing           PEyeEmitter;       // +0x94
+-    CIntelligentPointerThing           PStingEmitter;     // +0x9c
++    CIntelligentPointer<CThingCreatureBase>        PTarget;           // +0x7d
++    CVector<CIntelligentPointer<CThing> >  Obstructions;      // +0x88
++    CIntelligentPointer<CThing>           PEyeEmitter;       // +0x94
++    CIntelligentPointer<CThing>           PStingEmitter;     // +0x9c
+     long                               FrameCount;        // +0xa4
+     bool                               EffectsDone;       // +0xa8
+     long                               TailEffectIndex;   // +0xac

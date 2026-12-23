@@ -1,0 +1,41 @@
+--- a/rebuild/src/compiled/00/75/CTCDiscovery_SetDiscovered_007509d0.cpp
++++ b/rebuild/src/compiled/00/75/CTCDiscovery_SetDiscovered_007509d0.cpp
+@@ -18,7 +18,6 @@
+ 
+ #pragma pack(push, 1)
+ struct CBaseIntelligentPointer {                            // sizeof 8: vptr + PData
+-    virtual void v00();
+     void* PData;                                            // +0x04 CBaseObjectPointer*
+     CBaseIntelligentPointer();                              // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+@@ -26,17 +25,18 @@
+     void SetPItem(CBaseObject* item);                       // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x01237F1C
+-    virtual void v00();
++template<class T> class CIntelligentPointer;
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:      // vtable 0x01237F1C
+     CIntelligentPointer(CBaseObject* item = 0) : CBaseIntelligentPointer() { SetPItem(item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CBaseObject* item = other.GetPItem(); SetPItem(item); return *this; }
++    CIntelligentPointer<const CThing>& operator=(const CIntelligentPointer<const CThing>& other) { CBaseObject* item = other.GetPItem(); SetPItem(item); return *this; }
+ };
+ 
+ class CTCDiscovery { public:
+     virtual void v00();
+     unsigned char       _base[0x8];                         // CTCBase: ParentThing +4, flags +8/+9
+     bool                Discovered;                         // +0x0c
+-    CIntelligentPointer Discoverer;                         // +0x0d CIntelligentPointer<const CThing>
++    CIntelligentPointer<const CThing> Discoverer;                         // +0x0d CIntelligentPointer<const CThing>
+     void SetDiscovered(bool discovered, const CThing* discoverer);
+ };
+ #pragma pack(pop)
+@@ -46,5 +46,5 @@
+     if (!discovered && discoverer != 0)
+         discoverer = 0;
+     Discovered = discovered;
+-    Discoverer = CIntelligentPointer((CBaseObject*)discoverer);
++    Discoverer = CIntelligentPointer<const CThing>((CBaseObject*)discoverer);
+ }
+\ No newline at end of file

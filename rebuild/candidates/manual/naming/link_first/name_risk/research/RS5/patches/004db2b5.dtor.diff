@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4d/CTCResurrectionItem_CTCResurrectionItem_004db2b5.cpp
++++ b/rebuild/src/compiled/00/4d/CTCResurrectionItem_CTCResurrectionItem_004db2b5.cpp
+@@ -30,6 +30,7 @@
+ public:
+     CTCResurrectionItem(CThing& thing);
+     CDefPointer<const CResurrectionItemDef> PDef;                    // +0x0c
++    public: virtual ~CTCResurrectionItem();   // its own function in retail
+ };
+ CTCResurrectionItem::CTCResurrectionItem(CThing& thing)
+     : CTCBase(thing)

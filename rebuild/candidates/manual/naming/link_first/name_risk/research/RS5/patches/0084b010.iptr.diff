@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventExpressionPerformedTo_CEventExpressionPerformedTo_0084b010.cpp
+@@ -10,16 +10,21 @@
+ };
+ 
+ struct CBaseIntelligentPointer {                   // 8 bytes: vptr + the pointee link
+-    virtual void v00();
++    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+     void* m_pItem;                                 // +0x04
+     CBaseIntelligentPointer();                     // 0x00A01B10
+     void SetPItem(void* item);                     // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
+-    virtual void v00();
++class CThingCreatureBase;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:   // vtable 0x01238C6C
+     CIntelligentPointer(void* item) : CBaseIntelligentPointer() { SetPItem(item); }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ class CIVCountedPointeeBase { public:
+     virtual void Destroy(int flags);               // slot 0
+     virtual void Delete();                         // slot 1
+@@ -46,7 +51,7 @@
+ 
+ namespace NEntityEvents {
+ class CEventExpressionPerformedTo : public CEventBase_NEntityEvents { public:   // vtable 0x01274240
+-    CIntelligentPointer m_target;                  // +0x08
++    CIntelligentPointer<CThingCreatureBase> m_target;                  // +0x08
+     CIVCountedPointer   m_data;                    // +0x10
+     long                m_expression;              // +0x14
+     long                m_a;                       // +0x18

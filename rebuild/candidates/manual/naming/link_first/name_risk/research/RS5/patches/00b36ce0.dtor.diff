@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveRendererSharedData_CEnginePrimitiveRendererSharedData_00b36ce0.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveRendererSharedData_CEnginePrimitiveRendererSharedData_00b36ce0.cpp
+@@ -99,6 +99,7 @@
+     CPixelShader PixelShaderOutlineSmoothFillDP3Alpha;                      // +0x214
+     CPixelShader* PixelShaderShadowBufferRender;                            // +0x21c
+     unsigned char _rest[0x268 - 0x220];         // +0x220 the remaining shader pointers and debug flags
++    public: virtual ~CEnginePrimitiveRendererSharedData();   // its own function in retail
+ };
+ 
+ CEnginePrimitiveRendererSharedData::CEnginePrimitiveRendererSharedData()

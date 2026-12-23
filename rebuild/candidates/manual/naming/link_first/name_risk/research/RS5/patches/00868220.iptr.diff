@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/86/NCreatureModeCModeDrained_CModeDrained_00868220.cpp
++++ b/rebuild/src/compiled/00/86/NCreatureModeCModeDrained_CModeDrained_00868220.cpp
+@@ -55,10 +55,10 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerThing() { }
+-    CIntelligentPointerThing(CThing* item) { SetPItem((CBaseObject*)item); }
++template<> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer {
++ public:      // CIntelligentPointer<CThing>, vtable 0x01238C6C
++    CIntelligentPointer() { }
++    CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+ };
+ 
+ struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+@@ -135,7 +135,7 @@
+ 
+ struct CModeDrained : CModeStandBase {     // vtable 0x01268234
+     CAnimFilterOfGroup        Filter;      // +0x68
+-    CIntelligentPointerThing  PDrainer;    // +0x74
++    CIntelligentPointer<CThing>  PDrainer;    // +0x74
+     unsigned long             DrainerMode; // +0x7c
+     virtual void v00();
+     CModeDrained(CThing& thing, CThing& drainer);

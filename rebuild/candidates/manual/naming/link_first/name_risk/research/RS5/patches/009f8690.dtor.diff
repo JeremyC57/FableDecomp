@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/9f/CGraphicBankManager_CGraphicBankManager_009f8690.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicBankManager_CGraphicBankManager_009f8690.cpp
+@@ -32,6 +32,7 @@
+ class CGraphicBankManager : public CBaseClassNonCopyable { public:               // vtable 0x0129C7E4
+     CRetailList<CGraphicDataBankInfo> GraphicDataBanks;   // +0x04
+     CGraphicBankManager();
++    public: virtual ~CGraphicBankManager();   // its own function in retail
+ };
+ 
+ CGraphicBankManager::CGraphicBankManager()

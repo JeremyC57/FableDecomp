@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/c0/CBase_CBase_00c0f040.cpp
++++ b/rebuild/src/compiled/00/c0/CBase_CBase_00c0f040.cpp
+@@ -1,9 +1,7 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CVtable_012b2488::~CVtable_012b2488(): empty, only the base class's table store is left
++// Leaf: ??1CVtable_012b2488@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0F040
++// Name: called by the deleting destructor 00c0fd50, slot 4 of table 012b2488; class by no name: from the address.
++#include "libpk/PKCTRList.h"
++struct CVtable_012b2488 : CTypedListBase { virtual ~CVtable_012b2488(); };
++CVtable_012b2488::~CVtable_012b2488() { }
+\ No newline at end of file

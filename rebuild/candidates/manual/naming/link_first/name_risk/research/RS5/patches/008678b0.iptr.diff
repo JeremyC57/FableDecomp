@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseBase_CCombatActionGenericStrikeResponseBase_008678b0.cpp
++++ b/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseBase_CCombatActionGenericStrikeResponseBase_008678b0.cpp
+@@ -27,9 +27,9 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer_CThingConst : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointer_CThingConst(const CThing* item) { SetPItem((CBaseObject*)item); }
++template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer {
++ public:   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
++    CIntelligentPointer(const CThing* item) { SetPItem((CBaseObject*)item); }
+ };
+ 
+ class CCombatActionBase { public:                  // retail sizeof 0x114
+@@ -40,7 +40,7 @@
+ };
+ 
+ class CCombatAction_GenericStrikeResponseBase : public CCombatActionBase { public:   // vtable 0x01264734
+-    CIntelligentPointer_CThingConst PThingThatHit;  // +0x114
++    CIntelligentPointer<const CThing> PThingThatHit;  // +0x114
+     float PointOfHit_X;                     // +0x11c
+     float PointOfHit_Y;                     // +0x120
+     float PointOfHit_Z;                     // +0x124

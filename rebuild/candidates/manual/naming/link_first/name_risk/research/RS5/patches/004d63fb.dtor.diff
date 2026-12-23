@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4d/CTCObstacle_CTCObstacle_004d63fb.cpp
++++ b/rebuild/src/compiled/00/4d/CTCObstacle_CTCObstacle_004d63fb.cpp
+@@ -23,6 +23,7 @@
+ public:
+     CTCObstacle(CThing& thing);
+     CSteeringAgent* SteeringAgent;                    // +0x0c
++    public: virtual ~CTCObstacle();   // its own function in retail
+ };
+ CTCObstacle::CTCObstacle(CThing& thing)
+     : CTCBase(thing), SteeringAgent(0)

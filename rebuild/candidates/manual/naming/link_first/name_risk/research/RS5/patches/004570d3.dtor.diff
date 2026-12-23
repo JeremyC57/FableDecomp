@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesBattleChargeDef_CSpecialAbilitiesBattleChargeDef_004570d3.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesBattleChargeDef_CSpecialAbilitiesBattleChargeDef_004570d3.cpp
+@@ -52,6 +52,7 @@
+     float                DragonExtraGumphRadius;                // +0xa0
+     virtual void v00();
+     CSpecialAbilitiesBattleChargeDef();
++    public: virtual ~CSpecialAbilitiesBattleChargeDef();   // its own function in retail
+ };
+ 
+ CSpecialAbilitiesBattleChargeDef::CSpecialAbilitiesBattleChargeDef()

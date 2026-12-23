@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/6e/CProng_SetBlocked_006e9140.cpp
++++ b/rebuild/src/compiled/00/6e/CProng_SetBlocked_006e9140.cpp
+@@ -11,7 +11,6 @@
+ class CBaseObject;
+ 
+ struct CBaseIntelligentPointer {
+-    virtual void v00();
+     CBaseObject* m_pItem;                                   // +4 (an 8-byte temporary: `sub esp,8`)
+     CBaseIntelligentPointer();                              // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+@@ -19,10 +18,15 @@
+     void SetPItem(CBaseObject* item);                       // 0x00A01B90
+ };
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x0123E7D8 (CIntelligentPointer<CThingCreatureBase>)
+-    virtual void v00();
++class CThingCreatureBase;
++template<class T> class CIntelligentPointer;
++#pragma optimize("s",on)      // the deleting destructor of this class is compiled for size (004d6915)
++template<> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer {
++ public:      // vtable 0x0123E7D8 (CIntelligentPointer<CThingCreatureBase>)
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
++class CBaseObject;
++#pragma optimize("",on)
+ 
+ class CThingCreatureBase { public:                                 // only the dead bit is read here
+     unsigned char _pad00[0x91];
+@@ -45,7 +49,7 @@
+     CBaseIntelligentPointer POccupier;                      // +0x14 CIntelligentPointer<CThingCreatureBase>
+     FABLE_FORCEINLINE void SetPOccupierItem(CBaseObject* item)  // the landed SetPTarget shape: a temporary pointer set to the
+     {                                                       // item, read back into the member, destroyed
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CThingCreatureBase> pointer;
+         pointer.SetPItem(item);
+         POccupier.SetPItem(pointer.GetPItem());
+     }

@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa90.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa90.cpp
+@@ -1,15 +1,10 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
++// CResourceMap_00c37130::`scalar deleting destructor'(unsigned int)
++// Leaf: ??_GCResourceMap_00c37130@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2AA90
++// Name: the destructor it calls, 00c37130; in no table.
++class CResourceMap_00c37130 { public:
++    ~CResourceMap_00c37130();   // 0x00C37130
+ };
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c37130(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c37130(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
++namespace {
++void DeleteOne(CResourceMap_00c37130* p) { delete p; }   // emits the leaf as its own COMDAT
+ }
+\ No newline at end of file

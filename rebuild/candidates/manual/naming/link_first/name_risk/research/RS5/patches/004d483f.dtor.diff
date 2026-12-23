@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/4d/CTCSwitchableNavigation_CTCSwitchableNavigation_004d483f.cpp
++++ b/rebuild/src/compiled/00/4d/CTCSwitchableNavigation_CTCSwitchableNavigation_004d483f.cpp
+@@ -22,6 +22,7 @@
+ public:
+     CTCSwitchableNavigation(CThing& thing);
+     long MapIndex;                    // +0x0c
++    public: virtual ~CTCSwitchableNavigation();   // its own function in retail
+ };
+ CTCSwitchableNavigation::CTCSwitchableNavigation(CThing& thing)
+     : CTCBase(thing), MapIndex(0)

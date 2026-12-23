@@ -1,0 +1,75 @@
+--- a/rebuild/src/compiled/00/c2/CSoundEventSet_CSoundEventSet_00c222d0.cpp
++++ b/rebuild/src/compiled/00/c2/CSoundEventSet_CSoundEventSet_00c222d0.cpp
+@@ -24,39 +24,59 @@
+     PKCTRRedblackTree(PKCTRAllocator* allocator);  // 0x00C194F0
+     ~PKCTRRedblackTree();                          // 0x00C19250
+ };
+-struct CKeyedTreeBase {                            // the keyed-tree interface: handed the derived tree's address
++struct CTypedListBase {                            // the keyed-tree interface: handed the derived tree's address
+     virtual void v00();
+     PKCTRRedblackTree* m_pTree;                    // +0x04
+-    CKeyedTreeBase(PKCTRRedblackTree* tree) : m_pTree(tree) { }
+-    ~CKeyedTreeBase() { }
++    CTypedListBase(PKCTRRedblackTree* tree) : m_pTree(tree) { }
++    ~CTypedListBase() { }
+ };
+-struct CVtable_012b3ec8 : CKeyedTreeBase {         // 0x30 bytes
++struct CVtable_012b3da8 : CTypedListBase {   // the typed list below CVtable_012b3ba8
++    CVtable_012b3da8(PKCTRRedblackTree* tree) : CTypedListBase(tree) { }
++    virtual void v00();
++    ~CVtable_012b3da8() { }
++};
++struct CVtable_012b3df0 : CTypedListBase {   // the typed list below CVtable_012b3860
++    CVtable_012b3df0(PKCTRRedblackTree* tree) : CTypedListBase(tree) { }
++    virtual void v00();
++    ~CVtable_012b3df0() { }
++};
++struct CVtable_012b3e38 : CTypedListBase {   // the typed list below CVtable_012b38a8
++    CVtable_012b3e38(PKCTRRedblackTree* tree) : CTypedListBase(tree) { }
++    virtual void v00();
++    ~CVtable_012b3e38() { }
++};
++struct CVtable_012b3e80 : CTypedListBase {   // the typed list below CVtable_012b38f0
++    CVtable_012b3e80(PKCTRRedblackTree* tree) : CTypedListBase(tree) { }
++    virtual void v00();
++    ~CVtable_012b3e80() { }
++};
++struct CVtable_012b3ec8 : CTypedListBase {         // 0x30 bytes
+     PKCTRRedblackTree m_tree;                      // +0x08
+-    CVtable_012b3ec8() : CKeyedTreeBase(&m_tree), m_tree(0) { }
++    CVtable_012b3ec8() : CTypedListBase(&m_tree), m_tree(0) { }
+     virtual void v00();
+     ~CVtable_012b3ec8();
+ };
+-struct CVtable_012b3ba8 : CKeyedTreeBase {
++struct CVtable_012b3ba8 : CVtable_012b3da8 {
+     PKCTRRedblackTree m_tree;
+-    CVtable_012b3ba8() : CKeyedTreeBase(&m_tree), m_tree(0) { }
++    CVtable_012b3ba8() : CVtable_012b3da8(&m_tree), m_tree(0) { }
+     virtual void v00();
+     ~CVtable_012b3ba8();                           // 0x00C249E0
+ };
+-struct CVtable_012b3860 : CKeyedTreeBase {
++struct CVtable_012b3860 : CVtable_012b3df0 {
+     PKCTRRedblackTree m_tree;
+-    CVtable_012b3860() : CKeyedTreeBase(&m_tree), m_tree(0) { }
++    CVtable_012b3860() : CVtable_012b3df0(&m_tree), m_tree(0) { }
+     virtual void v00();
+     ~CVtable_012b3860();
+ };
+-struct CVtable_012b38a8 : CKeyedTreeBase {
++struct CVtable_012b38a8 : CVtable_012b3e38 {
+     PKCTRRedblackTree m_tree;
+-    CVtable_012b38a8() : CKeyedTreeBase(&m_tree), m_tree(0) { }
++    CVtable_012b38a8() : CVtable_012b3e38(&m_tree), m_tree(0) { }
+     virtual void v00();
+     ~CVtable_012b38a8();
+ };
+-struct CVtable_012b38f0 : CKeyedTreeBase {
++struct CVtable_012b38f0 : CVtable_012b3e80 {
+     PKCTRRedblackTree m_tree;
+-    CVtable_012b38f0() : CKeyedTreeBase(&m_tree), m_tree(0) { }
++    CVtable_012b38f0() : CVtable_012b3e80(&m_tree), m_tree(0) { }
+     virtual void v00();
+     ~CVtable_012b38f0();
+ };
