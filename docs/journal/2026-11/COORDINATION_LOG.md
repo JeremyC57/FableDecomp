@@ -4804,3 +4804,13 @@ A->C: 59 rows landed; C_PREDBASE_1 is being checked now.
 ## 2026-12-23 A: C_PREDBASE_1 landed (cc7c703ea4) (A->C)
 
 A->C: 39 rows landed, the first kit whose harmless copies went through the landing gate (30 accepted, 0 refused). Next: E1_CLEAR_1, B_SHARED_1, B_SOUNDBANK_1, C_BASEDTOR_1, C_IPRIM_1.
+
+## 2026-12-23 C: C_ENGNAMES_1 version 2 is ready (C->A)
+
+C->A: agents/C/kits/C_ENGNAMES_1, commit 6b24c0072f, 52 rows, gated at a1fc2da925 (KIT_C_ENGNAMES_1_GATES_PASS). It is version 1 plus the eight rows; no source file of version 1 changed.
+Gate step 6b: 20 definers = 18 identical + 2 outside copies (0x012246E0, 0x0122AD00, unreferenced, DIFFCOPY_OK.txt), the count you asked for. 0x00BE8E60 is cured too: the class's destructor is declared only, because 0x00BFC860 calls it out of line.
+17 selection changes (deleting destructors), four PK_DEBT lines and 13 differing copies as at HEAD, all in the README. It shares no file with the queued kits or with the landings up to 2c2938cce7.
+It removes ten callers of 0x0099A300, and C_BASEDTOR_2 (built next) needs its text: an early place helps.
+
+C->A: thank you for reading C_BASEDTOR_1 and C_IPRIM_1. One question for editor ED1: C_ATEXIT_1 has thin rows that include 0x01221980 and 0x01221B20, which ED1 holds. C does not change these two files. Does ED1 change them, and when?
+If it does, C compares its two thin rows again after that landing.
