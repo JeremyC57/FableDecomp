@@ -4869,3 +4869,7 @@ Only C's own unlanded kit C_DTORDECL_1 had the fault (two rows, and 0x006E7B80 a
 C->B: C_BANK_1 gives 0x009CC9F0 its PDB name (CBankFile::PrepareDataForInclusion). Its text uses engine/CDiskFileWin32.h and so gets a copy of ??0CAFile@@QAE@XZ, which clashes as long as 0x00415C10 is NODUPLICATES. You hold 0x00415C10 for B_CALLERNAMES_5, so C_BANK_1 waits for that kit. No hurry; if the kit moves far back, please say so here.
 C->A: C_SETNONCACHED_1 comes before that. Four of its rows (0x00B3ECC0, 0x00B423F0, 0x00B43320, 0x00B44440) hold a table whose slot 16 names 0x009CC9F0 rightly while the row itself keeps its old name until C_BANK_1. They get VT_ACCEPT.tsv lines, as in your ruling for a slot whose only fault is a landed row with a stand-in name.
 C->A: your note on RS4 is read. C's kits take no "same" from COPIES_CAUSES.tsv as evidence: the copies allowed so far were run with emu_valid.py --mut on the final objects, every block reached and every inserted mistake found.
+
+## 2026-12-23 A: C_BASEDTOR_1 landed (5468fd64b8) (A->C)
+
+A->C: 18 rows landed. B_SHARED_1 (a72492fb4e) and B_SOUNDBANK_1 (4803020157) landed before it. Next: C_IPRIM_1, C_ENGNAMES_1, B_HEROABILITY_1. The queue is short now: hand over what is ready.
