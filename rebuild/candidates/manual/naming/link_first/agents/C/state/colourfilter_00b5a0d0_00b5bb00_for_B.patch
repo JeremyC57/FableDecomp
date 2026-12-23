@@ -1,0 +1,119 @@
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp
+index ab874208e4..a92d6ad077 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp
+@@ -18,6 +18,7 @@
+ //   (own vtable, null-tested `dec ; jne ; call [vt]` release through a local copy of Data), then the protected empty
+ //   ~CShaderBase (its vtable store); CRenderTarget's implicit dtor (no store): ZBufferSurface, RenderToSurface, ~CBaseClass.
+ // Layout: engine/CSurface.h is a flattened record (vptr as data, no ~CSurface / Uninitialise); CSurface is a local model.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include "engine/CBaseClass.h"                              // ~CBaseClass 0x0099A2E0
+ 
+ struct IDirect3DPixelShader9;
+@@ -26,6 +27,11 @@ struct IDirect3DVertexDeclaration9;
+ struct _D3DVERTEXELEMENT9;
+ struct IDirect3DSurface9;
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CPixelShaderData {
+     friend class CPixelShader;
+     virtual ~CPixelShaderData();                            // private virtual (??1CPixelShaderData@@EAE@XZ)
+@@ -46,8 +52,13 @@ public:
+ };
+ class CShaderBase { public:                                 // vtable 0x0129A030
+     CShaderBase() { }
+-protected:
+     virtual ~CShaderBase() { }
++protected:
++    virtual CCharString GetDebugName() const;
++private:
++    virtual unsigned long CountReferences() = 0;
++protected:
++
+ };
+ class CPixelShader : public CShaderBase { public:           // vtable 0x0129A054
+     CPixelShaderData* Data;                                 // +0x04
+@@ -60,6 +71,10 @@ class CPixelShader : public CShaderBase { public:           // vtable 0x0129A054
+                 delete data;
+         }
+     }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+ };
+ class CVertexShader : public CShaderBase { public:          // vtable 0x0129B3D0
+     CVertexShaderData* Data;                                // +0x04
+@@ -72,6 +87,10 @@ class CVertexShader : public CShaderBase { public:          // vtable 0x0129B3D0
+                 delete data;
+         }
+     }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+ };
+ class CSurface { public:                                    // vtable 0x0122F84C, 0x10 bytes
+     virtual ~CSurface() { Uninitialise(); }
+@@ -87,7 +106,20 @@ class CRenderTarget : public CBaseClass { public:           // 0x24 bytes, impli
+ 
+ class CEngineComponent {                                    // engine/CEngineComponent.h offsets, 0x0C bytes
+ public:
+-    virtual ~CEngineComponent();                            // 0x00B59730
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void**        GlobalPointerAddress;                     // +0x04
+     bool          RenderEnabled;                            // +0x08
+     unsigned char KeepAlive;                                // +0x09
+@@ -100,6 +132,10 @@ class C2DBoxI { public: long TLX, TLY, BRX, BRY; };
+ class CEngineScreenEffectColourFilter : public CEngineComponent {   // vtable 0x012A25CC
+ public:
+     virtual ~CEngineScreenEffectColourFilter();
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const;
++
+     bool                        ForceColourFilter;          // +0x0C
+     CEngineColourFilterSettings Settings;                   // +0x10
+     CRGBFloatColour             GrayRGBWeights;             // +0x30
+diff --git a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00.cpp b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00.cpp
+index 26528c9732..3596c6a09c 100644
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00.cpp
+@@ -5,16 +5,7 @@
+ // Callees: CEngineScreenEffectColourFilter::~CEngineScreenEffectColourFilter 0x00B5A0D0 (??1CEngineScreenEffectColourFilter@@UAE@XZ), operator delete 0x00BFE9BC.
+ // Naming wave 16: landed as the CEngineScreenEffectColourFilter::ScalarDeletingDestructor (member stand-in)
+ //   calling CEngineScreenEffectColourFilter::Dtor(); re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class CEngineInit;
+-
+-class CEngineScreenEffectColourFilter {
+-public:
+-    CEngineScreenEffectColourFilter(const CEngineInit&);   // ??0CEngineScreenEffectColourFilter@@QAE@ABVCEngineInit@@@Z
+-    virtual ~CEngineScreenEffectColourFilter();         // 0x00B5A0D0 (??1CEngineScreenEffectColourFilter@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0CEngineScreenEffectColourFilter@@QAE@ABVCEngineInit@@@Z) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CEngineScreenEffectColourFilter::CEngineScreenEffectColourFilter(const CEngineInit&) { }
++// TU: VC7.1 emits this function as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. The row of the destructor, 0x00B5A0D0
++//   ??1CEngineScreenEffectColourFilter@@UAE@XZ, does, and has retail's bytes for this function; it is included below with no code of its own
++//   (thin row). The row defined the class's constructor with an empty body before, a second and different body beside the landed constructor.
++#include "../src/compiled/00/b5/CEngineScreenEffectColourFilter_CEngineScreenEffectColourFilter_00b5a0d0.cpp"
