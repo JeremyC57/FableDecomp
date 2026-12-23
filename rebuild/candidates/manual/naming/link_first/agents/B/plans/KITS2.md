@@ -213,25 +213,20 @@ Order: READY TO BUILD AFTER B_SOUND_GETDEF_1 (B7, contains K3_4) HAS LANDED: 009
 Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
 Risks: selpick: 6 names lose a strong definition, 8 outside objects, 8 STOP, all for ONE name: ?Compare@@YIJPBD0@Z, a stand-in body that HEAD's 009e6a70 defines strong and the new text does not need. Read by hand: 7 of the 8 (00f058d0 00d91320 004af610 0076df90 00e3ac70 00dcdf60 004b9250) define it strong themselves with the same 40 bytes as the one that goes, so the link still takes that body; 004636cf has an own pick-any copy of 37 bytes, as today. Not a change. 00a5b650 keeps two unused differing copies of HEAD (ReleaseData 0050d5b0, vector<unsigned char>::erase 00485b18): DIFFCOPY_OK. 8 names retired, none bound outside. 00a5d4d0 (CShaderResource::Initialise) stays split until its other caller 0098acf0 follows (K3_4). Lines for the README: STOP 00f058d0 no reference copy differs and is referred to: read by hand, defines ?Compare@@YIJPBD0@Z strong itself with the same 40 bytes as the body that 009e6a70 drops, no change | STOP 004636cf no reference copy differs and is referred to: read by hand, own pick-any copy of 37 bytes as today, no change | STOP 00d91320 no reference copy differs and is referred to: read by hand, defines ?Compare@@YIJPBD0@Z strong itself with the same 40 bytes as the body that 009e6a70 drops, no change | STOP 004af610 no reference copy differs and is referred to: read by hand, defines ?Compare@@YIJPBD0@Z strong itself with the same 40 bytes as the body that 009e6a70 drops, no change | STOP 0076df90 no reference copy differs and is referred to: read by hand, defines ?Compare@@YIJPBD0@Z strong itself with the same 40 bytes as the body that 009e6a70 drops, no change | STOP 00e3ac70 no reference copy differs and is referred to: read by hand, defines ?Compare@@YIJPBD0@Z strong itself with the same 40 bytes as the body that 009e6a70 drops, no change | STOP 00dcdf60 no reference copy differs and is referred to: read by hand, defines ?Compare@@YIJPBD0@Z strong itself with the same 40 bytes as the body that 009e6a70 drops, no change | STOP 004b9250 no reference copy differs and is referred to: read by hand, defines ?Compare@@YIJPBD0@Z strong itself with the same 40 bytes as the body that 009e6a70 drops, no change
 
-## O2_8 (order 1): console, cutscene maps, body parts, copy instances
+## O2_8 (order 1): console parameter lists, cutscene argument maps, body part meshes, route copy
 
 Names closed (5): 008001f0 0086d870 0086d8c0 009aace0 009ef900
-Rows to edit (27):
+Rows to edit (20):
 
-- no draft, edit by <lane>/SHEET.md [sheet VECOVF_CONSOLE]: 009ebd90 009ed190 00b31700 009ebb30 009ebb80 009ebc00 009ebcb0
-- <lane>/src [sheet MAP_CLEAR_CUTSCENE]: 00d823a0 (not compiled) 00e2a900 (not compiled) 00e3e720 (not compiled) 00e80d60 (not compiled) 00ee2db0 (not compiled)
-- no draft, edit by <lane>/SHEET.md [sheet MAP_CLEAR_CUTSCENE]: 009ecf30
-- <lane>/src [sheet BODYPARTMESH]: 0086d870 0086d8c0 0086e3b0 0086e5c0
-- <lane>/recipes [sheet BODYPARTMESH]: 006755a0 0086bfb0 0086e880
-- <plans>/src2 [sheet BODYPARTMESH]: 0086ea80 (trial: DIFFER(108v95))
-- no draft, edit by <lane>/SHEET.md [sheet BODYPARTMESH]: 0086bde0
-- <lane>/src [sheet COPY_INSTANCES]: 008001f0 (trial: SRC_FAIL) 00af0d00 00800c60 00aeefe0
-- no draft, edit by <lane>/SHEET.md [sheet COPY_INSTANCES]: 00a1d5d0
+- <plans>/src2 [sheet VECOVF_CONSOLE]: 009ebb30 009ebb80 009ebc00 009ebcb0 009ebd90 009ed190 00b31700 00b2aa50 (thin row) 00b31c70 (thin row)
+- <plans>/src2 [sheet MAP_CLEAR_CUTSCENE]: 00d823a0 00e2a900 00e3e720 00e80d60 00ee2db0
+- <plans>/src2 [sheet BODYPARTMESH]: 006755a0 0086d870 0086e3b0 0086e880
+- <plans>/src2 [sheet COPY_INSTANCES]: 008001f0 00800c60
 
-Headers: none
-Checked: 10 of 27 rows graded in single compiles; the others are marked: not compiled, trial with its result, or no draft.
-Claims needed before the build (newest line is not "B claimed"): 009ecf30 009ed190 00a1d5d0 00b31700
-Risks: 0086ea80 (108 v 95) and 008001f0 do not fit yet.
+Headers: engine/CConsoleCommandBase.h: one add-only opt-in FABLE_RETAIL_CCONSOLECOMMANDPARAMETERS_ADDPARAMETERTYPE, patch in <plans>/src2/O2_8_header.patch.
+Order: READY TO BUILD (2026-12-23). 20 rows, 5 names (009ef900, 009aace0 and 0086d8c0 without an edit), claimed. Header patch first (O2_8_header.patch, add-only; 17 files include engine/CConsoleCommandBase.h). Unit: 00b31700 with its thin rows 00b2aa50 and 00b31c70 (texts unchanged; they lose the private name of 009ebd90 with the owner): build the owner first. The five cutscene scripts share one change: their argument map derives from the shared std::map and its clear() is declared with `extern template`. 0086e3b0, 0086e880, 00800c60 and 008001f0 are explicit instantiations of the shared templates. New name: 009ebd90 = CConsoleCommandParameters::AddParameterType (both PDBs, directly after the four constructors, as in retail). Lines: O2_8_lines.tsv. Tests: all landed tests pass unchanged.
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+Risks: uc: 0 STOP. 006755a0 is in the kit only for its copies: it held a used differing copy of 0086e3b0 (255 v 242) under the name that the home takes now. Its new text (two opt-ins and one file-local overload, marked) makes that copy and those of 00673e10 and 00675230 equal; its copy of 0086dc50 (92 bytes, differing) stays byte for byte as at HEAD. lmpre: 0 new models. selpick: 0 STOP. 009ed190 had a differing copy of 009ef900; its new text gives the home body. The kit does not decide whether 009aace0 is the clear() of the map or of its tree (see SHARED.md, order of clear); the name of HEAD is kept.
 
 ## O2_7A (order 1): danger status pairs, spline key cameras, string pointer vector, heap sorts
 
@@ -336,5 +331,25 @@ Headers: none.
 Order: READY TO BUILD (2026-12-23), after O2_4B (B_EVENTVEC_QUEST_1). 4 rows taken out of O2_4B by B4. All drafts match, tests pass.
 Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
 Risks: 007677e0 has a file-local overload of __destroy_aux (marked): the unused pick-any copy of 0076bd70 is gone, and every other copy (0076c470 206 bytes, 0076c590, 0076b760, 0076b850) stays byte for byte as at HEAD.
+
+## O2_11A (order 1): bank files and definition map: destructors of trees, maps and sets
+
+Names closed (12): 009ab700 009ab7c0 009ac200 009ac3c0 009b6010 009b6f80 009d3e80 009d4330 009d4710 009d7430 009d7b80 009d7e50
+Rows to edit (18):
+
+- <plans>/src2 [sheet TREE_DTORS]: 009a7b70 009aa880 009aad20 009ab700 009ab7c0 009ac200 009ac3c0 009b6010 009b6f80 009d3e80 009d4070 009d4330 009d4710 009d5a90 009d7670 009d7a90 009d7b80 009d7e50
+
+Headers: none
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
+
+## O2_11B (order 1): file, profiler and shader statistics: destructors of trees, maps and sets
+
+Names closed (6): 0098d910 0098dbe0 0099a020 0099a0f0 009d84e0 009d8570
+Rows to edit (18):
+
+- <plans>/src2 [sheet TREE_DTORS]: 0098d120 (thin row) 0098d320 (thin row) 0098d910 (thin row) 0098dbe0 (thin row) 00999e50 00999f50 0099a020 0099a0f0 0099a140 0099a1f0 01223d40 0122a4f0 (thin row) 009d8460 009d84a0 009d84e0 009d8570 012240c0 0122a7c0 (thin row)
+
+Headers: none
+Checked: every edited row compiled alone (HEAD b8ea67a34e to 052447ab6e): MATCH / RELOCATION_MATCH; every binder in the kit names the home right.
 
 

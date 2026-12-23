@@ -1,79 +1,127 @@
 row	kind	address	old	new	note
 005f8c1f	self	005f8c1f	?_M_create_node@?$_Rb_tree@UCUnprovenKey_005f8c1f@@UCUnprovenValue_005f8c1f@@UCUnprovenKeyOfValue_005f8c1f@@U?$less@UCUnprovenKey_005f8c1f@@@std@@V?$allocator@UCUnprovenValue_005f8c1f@@@5@@std@@IAEPAU?$_Rb_tree_node@UCUnprovenValue_005f8c1f@@@2@ABUCUnprovenValue_005f8c1f@@@Z	?_M_create_node@?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@2@ABU?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@2@@Z	evidence none
-005f8c1f	source		00/5f/stdRbtreeCUnprovenKey005f8c1fCUnprovenValue005f8c1fCUnprovenKeyOfValue005f8c1fst_Mcreatenode_005f8c1f.cpp	<plans>/src1/005f8c1f.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f8c1f	source		00/5f/stdRbtreeCUnprovenKey005f8c1fCUnprovenValue005f8c1fCUnprovenKeyOfValue005f8c1fst_Mcreatenode_005f8c1f.cpp	<plans>/src_K1_16/005f8c1f.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 005f8c1f	test		00/5f/stdRbtreeCUnprovenKey005f8c1fCUnprovenValue005f8c1fCUnprovenKeyOfValue005f8c1fst_Mcreatenode_005f8c1f_test.cpp	unchanged	PASS
 005b1a43	self	005b1a43	?_M_find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@ABQAVCComponent@NUISystem@@@Z	??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z	evidence none
-005b1a43	source		00/5b/stdRbtree_Mfind_005b1a43.cpp	<plans>/src1/005b1a43.cpp	HEAD grade MATCH; new grade MATCH
+005b1a43	source		00/5b/stdRbtree_Mfind_005b1a43.cpp	<plans>/src_K1_16/005b1a43.cpp	HEAD grade MATCH; new grade MATCH
 005b1a43	test		00/5b/stdRbtree_Mfind_005b1a43_test.cpp	unchanged	PASS
 005b1a8d	self	005b1a8d	?_M_find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@ABQAVCComponent@NUISystem@@@Z	??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@ABQAVCComponent@NUISystem@@@Z	evidence none
-005b1a8d	source		00/5b/stdRbtree_Mfind_005b1a8d.cpp	<plans>/src1/005b1a8d.cpp	HEAD grade MATCH; new grade MATCH
+005b1a8d	source		00/5b/stdRbtree_Mfind_005b1a8d.cpp	<plans>/src_K1_16/005b1a8d.cpp	HEAD grade MATCH; new grade MATCH
 005b1a8d	test		00/5b/stdRbtree_Mfind_005b1a8d_test.cpp	unchanged	PASS
 005bbc4e	self	005bbc4e	??A?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@@std@@QAEAA_NABW4EClothingSuitPart@@@Z	??A?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAEAA_NABW4EClothingSuitPart@@@Z	evidence FableWin
-005bbc4e	source		00/5b/STLmap_operator_005bbc4e.cpp	<plans>/src1/005bbc4e.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005bbc4e	source		00/5b/STLmap_operator_005bbc4e.cpp	<plans>/src_K1_16/005bbc4e.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 005bbc4e	test		00/5b/STLmap_operator_005bbc4e_test.cpp	unchanged	PASS
-005bbc4e	call	005bacec	?_M_lower_bound@?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@@std@@QBEPAU_Rb_tree_node_base@2@ABW4EClothingSuitPart@@@Z	?_M_lower_bound@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@ABW4EClothingSuitPart@@@Z	evidence none; self of target: ?RBTree_FindNode_Dup@@YIPAUNode@@PAUTree@@HPBH@Z
-005bbc4e	call	005bbb7d	?insert@?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@U32@ABU?$pair@$$CBW4EClothingSuitPart@@_N@2@@Z	?insert@?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@@2@U32@ABU?$pair@$$CBW4EClothingSuitPart@@_N@2@@Z	evidence none; self of target: none
+005bbc4e	call	005bacec	?_M_lower_bound@?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@@std@@QBEPAU_Rb_tree_node_base@2@ABW4EClothingSuitPart@@@Z	?_M_lower_bound@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@ABW4EClothingSuitPart@@@Z	evidence none; is the self
+005bbc4e	call	005bbb7d	?insert@?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@U32@ABU?$pair@$$CBW4EClothingSuitPart@@_N@2@@Z	?insert@?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@@2@U32@ABU?$pair@$$CBW4EClothingSuitPart@@_N@2@@Z	evidence none; is the self
 005f9f14	self	005f9f14	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	??1?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAE@XZ	evidence FableWin
-005f9f14	source		00/5f/stdvectorCDefPointerCHeroAbilityDefconststdallocatorCDefPointerCHeroAbilityDefco_vector_005f9f14.cpp	<plans>/src1/005f9f14.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f9f14	source		00/5f/stdvectorCDefPointerCHeroAbilityDefconststdallocatorCDefPointerCHeroAbilityDefco_vector_005f9f14.cpp	<plans>/src_K1_16/005f9f14.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 005f9f14	test		00/5f/stdvectorCDefPointerCHeroAbilityDefconststdallocatorCDefPointerCHeroAbilityDefco_vector_005f9f14_test.cpp	unchanged	PASS
 005f9f14	call	005f939f	?AutoTinyFinishRead_005f939f@@YIXPAX0PAD@Z	??$__destroy_aux@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@0ABU__false_type@0@@Z	evidence none; is the self
 005fa3a5	self	005fa3a5	?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEXABV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z	?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z	evidence Ego_r+FableWin
-005fa3a5	source		00/5f/stdvectorCDefPointerconstCHeroAbilityDef_pushback_005fa3a5.cpp	<plans>/src1/005fa3a5.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005fa3a5	source		00/5f/stdvectorCDefPointerconstCHeroAbilityDef_pushback_005fa3a5.cpp	<plans>/src_K1_16/005fa3a5.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 005fa3a5	test		00/5f/stdvectorCDefPointerconstCHeroAbilityDef_pushback_005fa3a5_test.cpp	unchanged	PASS
 005fa3a5	call	005fa10a	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@ABV3@ABU__false_type@2@I_N@Z	evidence none; is the self
 005f4c45	self	005f4c45	?GetAvailableAbilityDefs@CTCInventoryAbilities_Retail@@QAEXPAUCHeroAbilityDefPointerVector@@@Z	?GetAvailableAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z	evidence Ego_r+FableWin
-005f4c45	source		00/5f/CTCInventoryAbilities_GetAvailableAbilityDefs_005f4c45.cpp	<plans>/src1/005f4c45.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f4c45	source		00/5f/CTCInventoryAbilities_GetAvailableAbilityDefs_005f4c45.cpp	<plans>/src_K1_16/005f4c45.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 005f4c45	test		00/5f/CTCInventoryAbilities_GetAvailableAbilityDefs_005f4c45_test.cpp	unchanged	PASS
 005f4c45	call	005ee02e	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities_Retail@@QAE_NJ@Z	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z	evidence Ego_r+FableWin; is the self
 005f4c45	call	005fa3a5	?push_back@CHeroAbilityDefPointerVector@@QAEXABUCHeroAbilityDefPointer@@@Z	?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z	evidence Ego_r+FableWin; is the self
 005ba23a	self	005ba23a	??$__find_if@PAUSKeyedRecord12@@UCIsRecordKeyEqualTo@@@std@@YIPAUSKeyedRecord12@@PAU1@0UCIsRecordKeyEqualTo@@ABUrandom_access_iterator_tag@0@@Z	??$__find_if@PAVCMeshInfo@NGraphicAppearance@@VCIsMeshInfoWithIndex@@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@0VCIsMeshInfoWithIndex@@ABUrandom_access_iterator_tag@0@@Z	evidence none
-005ba23a	source		00/5b/std_findif_005ba23a.cpp	<plans>/src1/005ba23a.cpp	HEAD grade MATCH; new grade MATCH
+005ba23a	source		00/5b/std_findif_005ba23a.cpp	<plans>/src_K1_16/005ba23a.cpp	HEAD grade MATCH; new grade MATCH
 005ba23a	test		00/5b/std_findif_005ba23a_test.cpp	unchanged	PASS
 005ba2a3	self	005ba2a3	??$__find_if@PAUSKeyedRecord24@@UCIsRecordKeyEqualTo@@@std@@YIPAUSKeyedRecord24@@PAU1@0UCIsRecordKeyEqualTo@@ABUrandom_access_iterator_tag@0@@Z	??$__find_if@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@VCIsMeshAndMorphInfoWithIndex@@@std@@YIPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@PAU10@0VCIsMeshAndMorphInfoWithIndex@@ABUrandom_access_iterator_tag@0@@Z	evidence none
-005ba2a3	source		00/5b/std_findif_005ba2a3.cpp	<plans>/src1/005ba2a3.cpp	HEAD grade MATCH; new grade MATCH
+005ba2a3	source		00/5b/std_findif_005ba2a3.cpp	<plans>/src_K1_16/005ba2a3.cpp	HEAD grade MATCH; new grade MATCH
 005ba2a3	test		00/5b/std_findif_005ba2a3_test.cpp	unchanged	PASS
 00599d5c	self	00599d5c	(no line)	?DoPressStart@CFrontEndManager@NUISystem@@IAEXXZ	evidence Ego_r+FableWin
 00599d5c	flags		(catalog)	/GS	`// Flags:` line of the source
-00599d5c	source		00/59/NUISystemCFrontEndManager_DoPressStart_00599d5c.cpp	<plans>/src1/00599d5c.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00599d5c	source		00/59/NUISystemCFrontEndManager_DoPressStart_00599d5c.cpp	<plans>/src_K1_16/00599d5c.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 00599d5c	test		00/59/NUISystemCFrontEndManager_DoPressStart_00599d5c_test.cpp	unchanged	PASS
 00599d5c	call	005955ab	?GetProfileNames@CFrontEndManager@NUISystem@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	evidence Ego_r+FableWin; is the self
 005aecc0	self	005aecc0	?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z	?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z	same
-005aecc0	source		00/5a/CTCInventoryTrade_SellItem_005aecc0.cpp	<plans>/src1/005aecc0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005aecc0	source		00/5a/CTCInventoryTrade_SellItem_005aecc0.cpp	<plans>/src_K1_16/005aecc0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 005aecc0	test		00/5a/CTCInventoryTrade_SellItem_005aecc0_test.cpp	unchanged	PASS
 005b76d1	self	005b76d1	?ConstructScreen@CTCInventoryClothing@@UAEPAVCComponent@NUISystem@@PAV23@@Z	?ConstructScreen@CTCInventoryClothing@@UAEPAVCComponent@NUISystem@@PAV23@@Z	same
-005b76d1	source		00/5b/CTCInventoryClothing_ConstructScreen_005b76d1.cpp	<plans>/src1/005b76d1.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005b76d1	source		00/5b/CTCInventoryClothing_ConstructScreen_005b76d1.cpp	<plans>/src_K1_16/005b76d1.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 005b76d1	test		00/5b/CTCInventoryClothing_ConstructScreen_005b76d1_test.cpp	unchanged	PASS
 005b8743	self	005b8743	?ConstructScreenPC@CTCInventoryClothing@@QAEPAVCComponent@NUISystem@@PAV23@@Z	?ConstructScreenPC@CTCInventoryClothing@@QAEPAVCComponent@NUISystem@@PAV23@@Z	same
-005b8743	source		00/5b/CTCInventoryClothing_ConstructScreenPC_005b8743.cpp	<plans>/src1/005b8743.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005b8743	source		00/5b/CTCInventoryClothing_ConstructScreenPC_005b8743.cpp	<plans>/src_K1_16/005b8743.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 005b8743	test		00/5b/CTCInventoryClothing_ConstructScreenPC_005b8743_test.cpp	unchanged	PASS
 005f64dd	self	005f64dd	(no line)	?CycleAssignedAbilities@CTCInventoryAbilities@@QAEX_N@Z	evidence Ego_r+FableWin
-005f64dd	source		00/5f/CTCInventoryAbilities_CycleAssignedAbilities_005f64dd.cpp	<plans>/src1/005f64dd.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f64dd	source		00/5f/CTCInventoryAbilities_CycleAssignedAbilities_005f64dd.cpp	<plans>/src_K1_16/005f64dd.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 005f64dd	test		00/5f/CTCInventoryAbilities_CycleAssignedAbilities_005f64dd_test.cpp	unchanged	PASS
 005f4b30	self	005f4b30	?GetPrioritisedAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z	?GetPrioritisedAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z	same
-005f4b30	source		00/5f/CTCInventoryAbilities_GetPrioritisedAbilityDefs_005f4b30.cpp	<plans>/src1/005f4b30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f4b30	source		00/5f/CTCInventoryAbilities_GetPrioritisedAbilityDefs_005f4b30.cpp	<plans>/src_K1_16/005f4b30.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 005f4b30	test		00/5f/CTCInventoryAbilities_GetPrioritisedAbilityDefs_005f4b30_test.cpp	unchanged	PASS
 0064db2b	self	0064db2b	?DrawAbilityList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	?DrawAbilityList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	same
-0064db2b	source		00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityList_0064db2b.cpp	<plans>/src1/0064db2b.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0064db2b	source		00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityList_0064db2b.cpp	<plans>/src_K1_16/0064db2b.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 0064db2b	test		00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityList_0064db2b_test.cpp	unchanged	PASS
 005fa10a	self	005fa10a	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@ABV3@ABU__false_type@2@I_N@Z	evidence none
-005fa10a	source		00/5f/stdvectorCDefPointerconstCHeroAbilityDef_Minsertoverflow_005fa10a.cpp	<plans>/src1/005fa10a.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005fa10a	source		00/5f/stdvectorCDefPointerconstCHeroAbilityDef_Minsertoverflow_005fa10a.cpp	<plans>/src_K1_16/005fa10a.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 005fa10a	test		00/5f/stdvectorCDefPointerconstCHeroAbilityDef_Minsertoverflow_005fa10a_test.cpp	unchanged	PASS
 005fa10a	call	005f9f37	?_M_clear@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEXXZ	?_M_clear@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEXXZ	evidence none; is the self
 005f9f37	self	005f9f37	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	?_M_clear@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEXXZ	evidence none
-005f9f37	source		00/5f/CActiveFile_OnReadFinished_005f9f37.cpp	<plans>/src1/005f9f37.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f9f37	source		00/5f/CActiveFile_OnReadFinished_005f9f37.cpp	<plans>/src_K1_16/005f9f37.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 005f9f37	test		00/5f/CActiveFile_OnReadFinished_005f9f37_test.cpp	unchanged	PASS
 005f9f37	call	005f939f	?AutoTinyFinishRead_005f939f@@YIXPAX0PAD@Z	??$__destroy_aux@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@0ABU__false_type@0@@Z	evidence none; is the self
 005f9f5a	self	005f9f5a	??4?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEAAV01@ABV01@@Z	evidence Ego_r+FableWin
-005f9f5a	source		00/5f/stdvectorCDefPointerconstCHeroAbilityDef_operator_005f9f5a.cpp	<plans>/src1/005f9f5a.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f9f5a	source		00/5f/stdvectorCDefPointerconstCHeroAbilityDef_operator_005f9f5a.cpp	<plans>/src_K1_16/005f9f5a.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 005f9f5a	test		00/5f/stdvectorCDefPointerconstCHeroAbilityDef_operator_005f9f5a_test.cpp	unchanged	PASS
 005f9f5a	call	005f83d7	?_M_allocate_and_copy@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@IPBV3@0@Z	??$_M_allocate_and_copy@PBV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@IPBV2@0@Z	evidence none; is the self
 005f9f5a	call	005f9f37	?_M_clear@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEXXZ	?_M_clear@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEXXZ	evidence none; is the self
 005f83d7	self	005f83d7	?_M_allocate_and_copy@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@IPBV3@0@Z	??$_M_allocate_and_copy@PBV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@IPBV2@0@Z	evidence none
-005f83d7	source		00/5f/stdvectorCDefPointerconstCHeroAbilityDef_Mallocateandcopy_005f83d7.cpp	<plans>/src1/005f83d7.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f83d7	source		00/5f/stdvectorCDefPointerconstCHeroAbilityDef_Mallocateandcopy_005f83d7.cpp	<plans>/src_K1_16/005f83d7.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
 005f83d7	test		00/5f/stdvectorCDefPointerconstCHeroAbilityDef_Mallocateandcopy_005f83d7_test.cpp	unchanged	PASS
-005f8c1f	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 005f915d! 005f91e5!
-005b1a43	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 0059b79a= 0059db82! 0059e6bd! 0059fafe! 005a04f7= 005a4cdd= 005a5b31= 005a94bd= 005ac10e= 005af64e!
-005b1a8d	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 0059b79a= 0059d0b8! 0059d1b1! 0059d65a! 0059d761! 005a04f7= 005a3734! 005a4cdd= 005a5b31= 005a8175! 005a94bd= 005ac10e= 005af64e!
+005bbb7d	self	005bbb7d	(no line)	?insert@?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@@2@U32@ABU?$pair@$$CBW4EClothingSuitPart@@_N@2@@Z	evidence none
+005bbb7d	source		00/5b/STLmapEClothingSuitPartboolSTLlessEClothingSuitPart_insert_005bbb7d.cpp	<plans>/src_K1_16/005bbb7d.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005bbb7d	test		00/5b/STLmapEClothingSuitPartboolSTLlessEClothingSuitPart_insert_005bbb7d_test.cpp	unchanged	PASS
+005bbb7d	call	005bb85a	?insert_unique@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@U32@ABU?$pair@$$CBW4EClothingSuitPart@@_N@2@@Z	?insert_unique@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@@2@U32@ABU?$pair@$$CBW4EClothingSuitPart@@_N@2@@Z	evidence none; is the self
+005bacec	self	005bacec	?RBTree_FindNode_Dup@@YIPAUNode@@PAUTree@@HPBH@Z	?_M_lower_bound@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@ABW4EClothingSuitPart@@@Z	evidence none
+005bacec	source		00/5b/global_RBTreeFindNodeDup_005bacec.cpp	<plans>/src_K1_16/005bacec.cpp	HEAD grade MATCH; new grade MATCH
+005bacec	test		00/5b/global_RBTreeFindNodeDup_005bacec_test.cpp	unchanged	PASS
+005f915d	self	005f915d	(no line)	?_M_insert@?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@2@0@Z	evidence none
+005f915d	source		00/5f/stdRbtree_Minsert_005f915d.cpp	<plans>/src_K1_16/005f915d.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f915d	test		00/5f/stdRbtree_Minsert_005f915d_test.cpp	unchanged	not run
+005f91e5	self	005f91e5	(no line)	?insert_unique@?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@2@@Z	evidence none
+005f91e5	source		00/5f/stdRbtree_insertunique_005f91e5.cpp	<plans>/src_K1_16/005f91e5.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005f91e5	test		00/5f/stdRbtree_insertunique_005f91e5_test.cpp	unchanged	not run
+0059db82	self	0059db82	?RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	?RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	same
+0059db82	source		00/59/CTCInventoryTrade_RefreshEntriesAmountsAndAvailabilities_0059db82.cpp	<plans>/src_K1_16/0059db82.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0059db82	test		00/59/CTCInventoryTrade_RefreshEntriesAmountsAndAvailabilities_0059db82_test.cpp	unchanged	not run
+0059e6bd	self	0059e6bd	?RecurseRefreshEntriesAmountsAndAvailabilitiesPC@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	?RecurseRefreshEntriesAmountsAndAvailabilitiesPC@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	same
+0059e6bd	source		00/59/CTCInventoryTrade_RecurseRefreshEntriesAmountsAndAvailabilitiesPC_0059e6bd.cpp	<plans>/src_K1_16/0059e6bd.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0059e6bd	test		00/59/CTCInventoryTrade_RecurseRefreshEntriesAmountsAndAvailabilitiesPC_0059e6bd_test.cpp	unchanged	not run
+0059fafe	self	0059fafe	?RefreshEntriesAmountsAndAvailabilitiesPC@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	?RefreshEntriesAmountsAndAvailabilitiesPC@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	same
+0059fafe	source		00/59/CTCInventoryTrade_RefreshEntriesAmountsAndAvailabilitiesPC_0059fafe.cpp	<plans>/src_K1_16/0059fafe.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0059fafe	test		00/59/CTCInventoryTrade_RefreshEntriesAmountsAndAvailabilitiesPC_0059fafe_test.cpp	unchanged	not run
+005af64e	self	005af64e	(no line)	?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z	evidence Ego_r+FableWin
+005af64e	source		00/5a/CTCInventoryTrade_BuyItem_005af64e.cpp	<plans>/src_K1_16/005af64e.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005af64e	test		00/5a/CTCInventoryTrade_BuyItem_005af64e_test.cpp	unchanged	not run
+0059d0b8	self	0059d0b8	(no line)	?FinalConstructSubtitles@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@@Z	evidence Ego_r+FableWin
+0059d0b8	source		00/59/CTCInventoryTrade_FinalConstructSubtitles_0059d0b8.cpp	<plans>/src_K1_16/0059d0b8.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0059d0b8	test		00/59/CTCInventoryTrade_FinalConstructSubtitles_0059d0b8_test.cpp	unchanged	not run
+0059d1b1	self	0059d1b1	(no line)	?FinalRefreshSubtitles@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@@Z	evidence Ego_r+FableWin
+0059d1b1	source		00/59/CTCInventoryTrade_FinalRefreshSubtitles_0059d1b1.cpp	<plans>/src_K1_16/0059d1b1.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0059d1b1	test		00/59/CTCInventoryTrade_FinalRefreshSubtitles_0059d1b1_test.cpp	unchanged	not run
+0059d65a	self	0059d65a	(no line)	?FinalConstructSubtitlesPC@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@0@Z	evidence Ego_r+FableWin
+0059d65a	source		00/59/CTCInventoryTrade_FinalConstructSubtitlesPC_0059d65a.cpp	<plans>/src_K1_16/0059d65a.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0059d65a	test		00/59/CTCInventoryTrade_FinalConstructSubtitlesPC_0059d65a_test.cpp	unchanged	not run
+0059d761	self	0059d761	(no line)	?FinalRefreshSubtitlesPC@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@@Z	evidence Ego_r+FableWin
+0059d761	source		00/59/CTCInventoryTrade_FinalRefreshSubtitlesPC_0059d761.cpp	<plans>/src_K1_16/0059d761.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0059d761	test		00/59/CTCInventoryTrade_FinalRefreshSubtitlesPC_0059d761_test.cpp	unchanged	not run
+005a3734	self	005a3734	(no line)	?RefreshBuyPossibilityNumbers@CTCInventoryTrade@@AAEXXZ	evidence Ego_r+FableWin
+005a3734	source		00/5a/CTCInventoryTrade_RefreshBuyPossibilityNumbers_005a3734.cpp	<plans>/src_K1_16/005a3734.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005a3734	test		00/5a/CTCInventoryTrade_RefreshBuyPossibilityNumbers_005a3734_test.cpp	unchanged	not run
+005a8175	self	005a8175	(no line)	?RefreshBuyPossibilityNumbersPC@CTCInventoryTrade@@AAEXXZ	evidence Ego_r+FableWin
+005a8175	source		00/5a/CTCInventoryTrade_RefreshBuyPossibilityNumbersPC_005a8175.cpp	<plans>/src_K1_16/005a8175.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005a8175	test		00/5a/CTCInventoryTrade_RefreshBuyPossibilityNumbersPC_005a8175_test.cpp	unchanged	not run
+005ee0e7	self	005ee0e7	?SetAllAbilitiesAsAvailable@CTCInventoryAbilities_Retail@@QAEX_N@Z	?SetAllAbilitiesAsAvailable@CTCInventoryAbilities@@QAEX_N@Z	evidence Ego_r+FableWin
+005ee0e7	source		00/5e/CTCInventoryAbilities_SetAllAbilitiesAsAvailable_005ee0e7.cpp	<plans>/src_K1_16/005ee0e7.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+005ee0e7	test		00/5e/CTCInventoryAbilities_SetAllAbilitiesAsAvailable_005ee0e7_test.cpp	unchanged	not run
+005ee0e7	call	005ee02e	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities_Retail@@QAE_NJ@Z	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z	evidence Ego_r+FableWin; is the self
+005ee0e7	call	006ac690	?LearnAbility@CThingPlayerCreature@@QAE_NJ_NJ0@Z	?LearnAbility@CThingPlayerCreature@@QAE_NW4EHeroAbility@@_NJ1@Z	evidence Ego_r+FableWin; is the self
+005f8c1f	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005b1a43	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 0059b79a= 005a04f7= 005a4cdd= 005a5b31= 005a94bd= 005ac10e=
+005b1a8d	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): 0059b79a= 005a04f7= 005a4cdd= 005a5b31= 005a94bd= 005ac10e=
 005bbc4e	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 005f9f14	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 005fa3a5	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
@@ -91,23 +139,42 @@ row	kind	address	old	new	note
 005f9f37	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 005f9f5a	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 005f83d7	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005bbb7d	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005bacec	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005f915d	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005f91e5	kind			any	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0059db82	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0059e6bd	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0059fafe	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005af64e	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0059d0b8	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0059d1b1	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0059d65a	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+0059d761	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005a3734	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005a8175	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
+005ee0e7	kind			strong	definers of the name outside the kit (= equal, ! differs, ? not compared): none
 005955ab	binding	005955ab	?GetProfileNames@CFrontEndManager@NUISystem@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z		goes
 005bacec	binding	005bacec	?_M_lower_bound@?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@@std@@QBEPAU_Rb_tree_node_base@2@ABW4EClothingSuitPart@@@Z		goes
+005bb85a	binding	005bb85a	?insert_unique@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@U32@ABU?$pair@$$CBW4EClothingSuitPart@@_N@2@@Z		goes
 005bbb7d	binding	005bbb7d	?insert@?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@U32@ABU?$pair@$$CBW4EClothingSuitPart@@_N@2@@Z		goes
-005ee02e	binding	005ee02e	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities_Retail@@QAE_NJ@Z		STAYS, binders 005ee0e7
+005ee02e	binding	005ee02e	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities_Retail@@QAE_NJ@Z		goes
 005f83d7	binding	005f83d7	?_M_allocate_and_copy@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@IPBV3@0@Z		goes
 005f939f	binding	005f939f	?AutoTinyFinishRead_005f939f@@YIXPAX0PAD@Z		no line
 005f9f37	binding	005f9f37	?_M_clear@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEXXZ		goes
 005fa10a	binding	005fa10a	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@ABV3@ABU__false_type@2@I_N@Z		goes
 005fa3a5	binding	005fa3a5	?push_back@CHeroAbilityDefPointerVector@@QAEXABUCHeroAbilityDefPointer@@@Z		goes
+006ac690	binding	006ac690	?LearnAbility@CThingPlayerCreature@@QAE_NJ_NJ0@Z		goes
 005955ab	move	005955ab	split_fixable	agree_pdb	
 005b1a43	move	005b1a43	split_unknown	agree_std	
 005b1a8d	move	005b1a8d	split_unknown	agree_std	
 005ba23a	move	005ba23a	split_unknown	agree_std	
 005ba2a3	move	005ba2a3	split_unknown	agree_std	
-005bacec	stays_open	005bacec	split_unknown	stays: own self binds ?RBTree_FindNode_Dup@@YIPAUNode@@PAUTree@@HPBH@Z	
+005bacec	move	005bacec	split_unknown	agree_std	
+005bb85a	move	005bb85a	split_unknown	agree_std	
 005bbc4e	move	005bbc4e	split_fixable	agree_pdb	
-005ee02e	stays_open	005ee02e	split_fixable	stays: 005ee0e7 binds ?IsAbilityPotentiallyAvailable@CTCInventoryAbilities_Retail@	
+005ee02e	move	005ee02e	split_fixable	agree_pdb	
+005ee0e7	move	005ee0e7	standin	agree_pdb	
 005f4c45	move	005f4c45	standin	agree_pdb	
 005f83d7	move	005f83d7	split_unknown	agree_std	
 005f8c1f	move	005f8c1f	split_unknown	agree_std	
@@ -116,3 +183,4 @@ row	kind	address	old	new	note
 005f9f37	move	005f9f37	split_unknown	agree_std	
 005f9f5a	move	005f9f5a	split_fixable	agree_pdb	
 005fa3a5	move	005fa3a5	split_fixable	agree_pdb	
+006ac690	move	006ac690	split_fixable	agree_pdb	

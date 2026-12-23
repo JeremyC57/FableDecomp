@@ -1,0 +1,297 @@
+row	kind	address	old	new	note
+00923cb0	self	00923cb0	?IsToDie@@YIHPAUCTCShotDefinitionBase@@@Z	?IsReadyToRise@CTCKrakenTentacle@@QBE_NXZ	evidence FableWin
+00923cb0	source		00/92/CTCShotDefinitionBase_IsToDie_00923cb0.cpp	<plans>/src3/SHARED/src/00923cb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00923cb0	test		00/92/CTCShotDefinitionBase_IsToDie_00923cb0_test.cpp	unchanged	PASS
+0098c8a0	self	0098c8a0	?Destroy@Pair@@QAEXXZ	??1?$pair@$$CBU?$pair@VCCharString@@V1@@std@@V?$CInitialisedValue@K$0A@@?A0xdcb4c42a@@@std@@QAE@XZ	evidence FableWin
+0098c8a0	source		00/98/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0098c8a0.cpp	<plans>/src3/SHARED/src/0098c8a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+0098c8a0	test		00/98/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0098c8a0_test.cpp	unchanged	PASS
+0098c8a0	call	0099eae0	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009a9010	self	009a9010	?Destroy@Pair@@QAEXXZ	??1?$pair@$$CBVCCharString@@V1@@std@@QAE@XZ	evidence FableWin
+009a9010	source		00/9a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009a9010.cpp	<plans>/src3/SHARED/src/009a9010.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009a9010	test		00/9a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009a9010_test.cpp	unchanged	PASS
+009a9010	call	0099eae0	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009aa470	self	009aa470	?Destroy@Pair@@QAEXXZ	??$_Destroy@U?$pair@$$CBVCCharString@@V1@@std@@@std@@YIXPAU?$pair@$$CBVCCharString@@V1@@0@@Z	evidence FableWin
+009aa470	source		00/9a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009aa470.cpp	<plans>/src3/SHARED/src/009aa470.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009aa470	test		00/9a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009aa470_test.cpp	unchanged	PASS
+009aa470	call	0099eae0	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009aa570	self	009aa570	?Cons_val_pair@@YIXPAUPairT@@0@Z	??$_Construct@U?$pair@$$CBVCCharString@@V1@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V1@@0@ABU10@@Z	evidence none
+009aa570	source		00/9a/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_009aa570.cpp	<plans>/src3/SHARED/src/009aa570.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009aa570	test		00/9a/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_009aa570_test.cpp	unchanged	PASS
+009aa570	call	0099ec30	?copy@CCharString@@QAEXPBV1@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+009aabe0	self	009aabe0	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@@std@@QAEXXZ	evidence none
+009aabe0	source		00/9a/CTCCarryable_OnKill_009aabe0.cpp	<plans>/src3/SHARED/src/009aabe0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009aabe0	test		00/9a/CTCCarryable_OnKill_009aabe0_test.cpp	unchanged	PASS
+009aabe0	call	009aa7c0	?Detach_009aa7c0@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@2@@Z	evidence none; self of target: none
+009ab640	self	009ab640	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$map@VCCharString@@VCBankInfo@CBankFileManager@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@5@@std@@QAEXXZ	evidence none
+009ab640	source		00/9a/CTCCarryable_OnKill_009ab640.cpp	<plans>/src3/SHARED/src/009ab640.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009ab640	test		00/9a/CTCCarryable_OnKill_009ab640_test.cpp	unchanged	PASS
+009ab640	call	009aa7c0	?Detach_009aa7c0@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@2@@Z	evidence none; self of target: none
+009b4d20	self	009b4d20	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$_Rb_tree@KU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@std@@QAEXXZ	evidence none
+009b4d20	source		00/9b/CTCCarryable_OnKill_009b4d20.cpp	<plans>/src3/SHARED/src/009b4d20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b4d20	test		00/9b/CTCCarryable_OnKill_009b4d20_test.cpp	unchanged	PASS
+009b4d20	call	009b40f0	?Detach_009b40f0@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@Z	evidence none; self of target: none
+009b8990	self	009b8990	?Sort@CVectorMap_T_8_009b8990@@QAEXXZ	?Sort@?$CVectorMap@KJV?$CKeyPairCompareLess@KJ@@@@QAEXXZ	evidence FableWin
+009b8990	source		00/9b/CVectorMap_T_8_009b8990_Sort_009b8990.cpp	<plans>/src3/SHARED/src/009b8990.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b8990	test		00/9b/CVectorMap_T_8_009b8990_Sort_009b8990_test.cpp	unchanged	PASS
+009b8990	call	009b8520	?GuiVarTransferBoolCommit@@YIXPAXHE@Z	??$sort@PAU?$pair@KJ@std@@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@0V?$CKeyPairCompareLess@KJ@@@Z	evidence none; self of target: ?Sort_SElement8_009b8520@@YIXPAUSElement8@@0USCompare@@@Z
+009b8ab0	self	009b8ab0	?OnInitialActivate@@YIXPAVCTCVillage@@@Z	?Update@?$CVectorMap@KJV?$CKeyPairCompareLess@KJ@@@@QAEXXZ	evidence FableWin
+009b8ab0	source		00/9b/CTCVillage_OnInitialActivate_009b8ab0.cpp	<plans>/src3/SHARED/src/009b8ab0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b8ab0	test		00/9b/CTCVillage_OnInitialActivate_009b8ab0_test.cpp	unchanged	PASS
+009b8ab0	call	009b8520	?Sub_Do@@YIXPAUSub@@HE@Z	??$sort@PAU?$pair@KJ@std@@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@0V?$CKeyPairCompareLess@KJ@@@Z	evidence none; self of target: ?Sort_SElement8_009b8520@@YIXPAUSElement8@@0USCompare@@@Z
+009b94f0	self	009b94f0	?Sort@CVectorMap_T_009b94f0@@QAEXXZ	?Sort@?$CVectorMap@KVCDefClassInfo@CDefinitionManager@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@@QAEXXZ	evidence FableWin
+009b94f0	source		00/9b/CVectorMap_T_009b94f0_Sort_009b94f0.cpp	<plans>/src3/SHARED/src/009b94f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b94f0	test		00/9b/CVectorMap_T_009b94f0_Sort_009b94f0_test.cpp	unchanged	PASS
+009b94f0	call	009b9490	?GuiVarSetBool@@YIXPAXHE@Z	??$sort@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@Z	evidence none; self of target: ?Sort_SElement24_009b9490@@YIXPAUSElement24@@0USCompare@@@Z
+009b9510	self	009b9510	?OnInitialActivate@@YIXPAVCTCVillage@@@Z	?Update@?$CVectorMap@KVCDefClassInfo@CDefinitionManager@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@@QAEXXZ	evidence FableWin
+009b9510	source		00/9b/CTCVillage_OnInitialActivate_009b9510.cpp	<plans>/src3/SHARED/src/009b9510.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009b9510	test		00/9b/CTCVillage_OnInitialActivate_009b9510_test.cpp	unchanged	PASS
+009b9510	call	009b9490	?Callee@@YIXPAX0E@Z	??$sort@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@Z	evidence none; self of target: ?Sort_SElement24_009b9490@@YIXPAUSElement24@@0USCompare@@@Z
+009c5be0	self	009c5be0	?Destroy@Pair@@QAEXXZ	??1CFileInfo@CFileInstaller@@QAE@XZ	evidence FableWin
+009c5be0	source		00/9c/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009c5be0.cpp	<plans>/src3/SHARED/src/009c5be0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009c5be0	test		00/9c/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009c5be0_test.cpp	unchanged	PASS
+009c5be0	call	0099b510	?Release_0099b510@Part@@QAEXXZ	??1CWideString@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009e2540	self	009e2540	_CPUAheadCounterCallback	?GFGetCycleCount@@YI_JXZ	evidence FableWin
+009e2540	source		00/9e/global_CPUAheadCounterCallback_009e2540.cpp	<plans>/src3/SHARED/src/009e2540.cpp	HEAD grade MATCH; new grade MATCH
+009e2540	test		00/9e/global_CPUAheadCounterCallback_009e2540_test.cpp	unchanged	PASS
+009e62e0	self	009e62e0	?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z	??$__uninitialized_fill_n@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@IABU10@ABU__false_type@0@@Z	evidence none
+009e62e0	source		00/9e/std_uninitializedfilln_009e62e0.cpp	<plans>/src3/SHARED/src/009e62e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009e62e0	test		00/9e/std_uninitializedfilln_009e62e0_test.cpp	unchanged	PASS
+009e7ec0	self	009e7ec0	?Sort@CVectorMap_T_16_009e7ec0@@QAEXXZ	?Sort@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QAEXXZ	evidence FableWin
+009e7ec0	source		00/9e/CVectorMap_T_16_009e7ec0_Sort_009e7ec0.cpp	<plans>/src3/SHARED/src/009e7ec0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009e7ec0	test		00/9e/CVectorMap_T_16_009e7ec0_Sort_009e7ec0_test.cpp	unchanged	PASS
+009e7ec0	call	009e7e40	?TransferBoolHelper@@YIXPAX0_N@Z	??$sort@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z	evidence none; self of target: ?Sort_SElement16_009e7e40@@YIXPAUSElement16@@0USCompare@@@Z
+009e7ee0	self	009e7ee0	?OnInitialActivate@@YIXPAVCTCVillage@@@Z	?Update@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QAEXXZ	evidence FableWin
+009e7ee0	source		00/9e/CTCVillage_OnInitialActivate_009e7ee0.cpp	<plans>/src3/SHARED/src/009e7ee0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009e7ee0	test		00/9e/CTCVillage_OnInitialActivate_009e7ee0_test.cpp	unchanged	PASS
+009e7ee0	call	009e7e40	?InnerActivate_009e7e40@@YIXPAUCInner@@PAXE@Z	??$sort@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z	evidence none; self of target: ?Sort_SElement16_009e7e40@@YIXPAUSElement16@@0USCompare@@@Z
+009eef90	self	009eef90	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$_Rb_tree@DU?$pair@$$CBDVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBDVCCharString@@@std@@@2@U?$less@D@2@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@2@@std@@QAEXXZ	evidence none
+009eef90	source		00/9e/CTCCarryable_OnKill_009eef90.cpp	<plans>/src3/SHARED/src/009eef90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009eef90	test		00/9e/CTCCarryable_OnKill_009eef90_test.cpp	unchanged	PASS
+009eef90	call	009eecc0	?Detach_009eecc0@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@DU?$pair@$$CBDVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBDVCCharString@@@std@@@2@U?$less@D@2@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBDVCCharString@@@std@@@2@@Z	evidence none; self of target: none
+009ef2e0	self	009ef2e0	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$map@DVCCharString@@U?$less@D@std@@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@3@@std@@QAEXXZ	evidence none
+009ef2e0	source		00/9e/CTCCarryable_OnKill_009ef2e0.cpp	<plans>/src3/SHARED/src/009ef2e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009ef2e0	test		00/9e/CTCCarryable_OnKill_009ef2e0_test.cpp	unchanged	PASS
+009ef2e0	call	009eecc0	?Detach_009eecc0@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@DU?$pair@$$CBDVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBDVCCharString@@@std@@@2@U?$less@D@2@V?$allocator@U?$pair@$$CBDVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBDVCCharString@@@std@@@2@@Z	evidence none; self of target: none
+009efa10	self	009efa10	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@QAEXXZ	evidence none
+009efa10	source		00/9e/CTCCarryable_OnKill_009efa10.cpp	<plans>/src3/SHARED/src/009efa10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009efa10	test		00/9e/CTCCarryable_OnKill_009efa10_test.cpp	unchanged	PASS
+009efa10	call	009ef6e0	?Detach_009ef6e0@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@2@@Z	evidence none; self of target: none
+009efdb0	self	009efdb0	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$map@VCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@4@@std@@QAEXXZ	evidence none
+009efdb0	source		00/9e/CTCCarryable_OnKill_009efdb0.cpp	<plans>/src3/SHARED/src/009efdb0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009efdb0	test		00/9e/CTCCarryable_OnKill_009efdb0_test.cpp	unchanged	PASS
+009efdb0	call	009ef6e0	?Detach_009ef6e0@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@2@@Z	evidence none; self of target: none
+009f0080	self	009f0080	?Destroy@Pair@@QAEXXZ	??1CSectionDesc@CCodeSectionManager@@QAE@XZ	evidence FableWin
+009f0080	source		00/9f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009f0080.cpp	<plans>/src3/SHARED/src/009f0080.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009f0080	test		00/9f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009f0080_test.cpp	unchanged	PASS
+009f0080	call	0099eae0	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ	evidence Ego_r+FableWin; is the self
+009f00f0	self	009f00f0	?Destroy@Pair@@QAEXXZ	??1CDebugInfo@CCodeSectionManager@@QAE@XZ	evidence FableWin
+009f00f0	source		00/9f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009f00f0.cpp	<plans>/src3/SHARED/src/009f00f0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+009f00f0	test		00/9f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009f00f0_test.cpp	unchanged	PASS
+009f00f0	call	0099eae0	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00a21b20	self	00a21b20	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAEXXZ	evidence none
+00a21b20	source		00/a2/CTCCarryable_OnKill_00a21b20.cpp	<plans>/src3/SHARED/src/00a21b20.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a21b20	test		00/a2/CTCCarryable_OnKill_00a21b20_test.cpp	unchanged	PASS
+00a21b20	call	00a21640	?Detach_00a21640@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@Z	evidence none; is the self
+00a22060	self	00a22060	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$map@JVCAStarState@CNavigatorAStar@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@4@@std@@QAEXXZ	evidence none
+00a22060	source		00/a2/CTCCarryable_OnKill_00a22060.cpp	<plans>/src3/SHARED/src/00a22060.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a22060	test		00/a2/CTCCarryable_OnKill_00a22060_test.cpp	unchanged	PASS
+00a22060	call	00a21640	?Detach_00a21640@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@Z	evidence none; is the self
+00a22130	self	00a22130	??1CRetailTree_erase00a21640@@QAE@XZ	??1?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAE@XZ	evidence none
+00a22130	source		00/a2/CRetailTreeerase00a21640_CRetailTreeerase00a21640_00a22130.cpp	<plans>/src3/SHARED/src/00a22130.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a22130	test		00/a2/CRetailTreeerase00a21640_CRetailTreeerase00a21640_00a22130_test.cpp	unchanged	PASS
+00a22130	call	00a21640	?Erase@CRetailTree_erase00a21640@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@Z	evidence none; is the self
+00a223a0	self	00a223a0	??1CRetailTree_erase00a21640@@QAE@XZ	??1?$map@JVCAStarState@CNavigatorAStar@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@4@@std@@QAE@XZ	evidence FableWin
+00a223a0	source		00/a2/CRetailTreeerase00a21640_CRetailTreeerase00a21640_00a223a0.cpp	<plans>/src3/SHARED/src/00a223a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a223a0	test		00/a2/CRetailTreeerase00a21640_CRetailTreeerase00a21640_00a223a0_test.cpp	unchanged	PASS
+00a223a0	call	00a21640	?Erase@CRetailTree_erase00a21640@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@Z	evidence none; is the self
+00a3f470	self	00a3f470	?Destroy@Pair@@QAEXXZ	??1?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@QAE@XZ	evidence none
+00a3f470	source		00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470.cpp	<plans>/src3/SHARED/src/00a3f470.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a3f470	test		00/a3/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00a3f470_test.cpp	unchanged	PASS
+00a3f470	call	0099eae0	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00a48650	self	00a48650	?Cons_val@@YIXPAUPair@@0@Z	??$_Construct@VCLipSyncPhoneme@@V1@@std@@YIXPAVCLipSyncPhoneme@@ABV1@@Z	evidence none
+00a48650	source		00/a4/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_00a48650.cpp	<plans>/src3/SHARED/src/00a48650.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a48650	test		00/a4/ConsvalstdallocatorstdpairCCharStringconststdpairlonglongstdpairCCharStringconst_pairlonglong_00a48650_test.cpp	unchanged	PASS
+00a48650	call	0099ec30	?CopyFrom@CCharString@@QAEXPAV1@@Z	??0CCharString@@QAE@ABV0@@Z	evidence Ego_r+FableWin; is the self
+00a61460	self	00a61460	??1CRetailTree_erase00a60a00@@QAE@XZ	??1?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@QAE@XZ	evidence none
+00a61460	source		00/a6/CRetailTreeerase00a60a00_CRetailTreeerase00a60a00_00a61460.cpp	<plans>/src3/SHARED/src/00a61460.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a61460	test		00/a6/CRetailTreeerase00a60a00_CRetailTreeerase00a60a00_00a61460_test.cpp	unchanged	PASS
+00a61460	call	00a60a00	?Erase@CRetailTree_erase00a60a00@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@2@@Z	evidence none; self of target: none
+00a61770	self	00a61770	??1CRetailTree_erase00a60a00@@QAE@XZ	??1?$map@VCWideString@@UCEntry@CChecksumCacheFile@@U?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@5@@std@@QAE@XZ	evidence FableWin
+00a61770	source		00/a6/CRetailTreeerase00a60a00_CRetailTreeerase00a60a00_00a61770.cpp	<plans>/src3/SHARED/src/00a61770.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a61770	test		00/a6/CRetailTreeerase00a60a00_CRetailTreeerase00a60a00_00a61770_test.cpp	unchanged	PASS
+00a61770	call	00a60a00	?Erase@CRetailTree_erase00a60a00@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@2@@Z	evidence none; self of target: none
+00a857b0	self	00a857b0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCNavigationLayer@CNavQuadTree@@QAEPAXI@Z	evidence FableWin
+00a857b0	source		00/a8/CLandscapeBackgroundPatch_vectordeletingdestructor_00a857b0.cpp	<plans>/src3/SHARED/src/00a857b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00a857b0	test		00/a8/CLandscapeBackgroundPatch_vectordeletingdestructor_00a857b0_test.cpp	unchanged	PASS
+00a857b0	call	00a851e0	?CLandscapeBackgroundPatch_dtor_00a851e0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CNavigationLayer@CNavQuadTree@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00aacd00	self	00aacd00	??1list_T_00aacd00@std@@QAE@XZ	??1?$_List_base@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@XZ	evidence none
+00aacd00	source		00/aa/std_list_T_00aacd00_dtor_00aacd00.cpp	<plans>/src3/SHARED/src/00aacd00.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aacd00	test		00/aa/std_list_T_00aacd00_dtor_00aacd00_test.cpp	unchanged	PASS
+00aacd00	call	00aacc60	?clear@list_T_00aacd00@std@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAEXXZ	evidence none; self of target: none
+00aacd80	self	00aacd80	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	??1?$list@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@XZ	evidence none
+00aacd80	source		00/aa/CActiveFile_OnReadFinished_00aacd80.cpp	<plans>/src3/SHARED/src/00aacd80.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aacd80	test		00/aa/CActiveFile_OnReadFinished_00aacd80_test.cpp	<plans>/src3t/00aacd80_test.cpp	PASS (new text)
+00aacd80	call	00aacc60	?CActiveFile_PostReadStep@@YIXPAUCActiveFile@@@Z	?clear@?$_List_base@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAEXXZ	evidence none; self of target: none
+00ac4410	self	00ac4410	_Forward	?insert@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEXPAVC3DVertexBlend2@@IABV3@@Z	evidence none
+00ac4410	source		00/ac/gapscan_sub00ac4410_00ac4410.cpp	<plans>/src3/SHARED/src/00ac4410.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ac4410	test		00/ac/gapscan_sub00ac4410_00ac4410_test.cpp	unchanged	PASS
+00ac4410	call	00ac42f0	_ForwardTarget_00ac42f0	?_M_fill_insert@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEXPAVC3DVertexBlend2@@IABV3@@Z	evidence none; is the self
+00ad5e90	self	00ad5e90	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAEXXZ	evidence none
+00ad5e90	source		00/ad/CTCCarryable_OnKill_00ad5e90.cpp	<plans>/src3/SHARED/src/00ad5e90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ad5e90	test		00/ad/CTCCarryable_OnKill_00ad5e90_test.cpp	unchanged	PASS
+00ad5e90	call	00ad5240	?Detach_00ad5240@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@Z	evidence none; self of target: none
+00ad6560	self	00ad6560	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAEXXZ	evidence none
+00ad6560	source		00/ad/CTCCarryable_OnKill_00ad6560.cpp	<plans>/src3/SHARED/src/00ad6560.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00ad6560	test		00/ad/CTCCarryable_OnKill_00ad6560_test.cpp	unchanged	PASS
+00ad6560	call	00ad5240	?Detach_00ad5240@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@Z	evidence none; self of target: none
+00aea8e0	self	00aea8e0	?Sort@CVectorMap_T_12_00aea8e0@@QAEXXZ	?Sort@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@@QAEXXZ	evidence FableWin
+00aea8e0	source		00/ae/CVectorMap_T_12_00aea8e0_Sort_00aea8e0.cpp	<plans>/src3/SHARED/src/00aea8e0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aea8e0	test		00/ae/CVectorMap_T_12_00aea8e0_Sort_00aea8e0_test.cpp	unchanged	PASS
+00aea8e0	call	00aea880	?CGuiVarTransferBool_Apply_00aea880@@YIXPAXH_N@Z	??$sort@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z	evidence none; self of target: ?Sort_SElement12_00aea880@@YIXPAUSElement12@@0USCompare@@@Z
+00aea900	self	00aea900	?OnInitialActivate@@YIXPAVCTCVillage@@@Z	?Update@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@@QAEXXZ	evidence FableWin
+00aea900	source		00/ae/CTCVillage_OnInitialActivate_00aea900.cpp	<plans>/src3/SHARED/src/00aea900.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aea900	test		00/ae/CTCVillage_OnInitialActivate_00aea900_test.cpp	unchanged	PASS
+00aea900	call	00aea880	?InnerActivate_00aea880@@YIXPAUCInner@@PAXE@Z	??$sort@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z	evidence none; self of target: ?Sort_SElement12_00aea880@@YIXPAUSElement12@@0USCompare@@@Z
+00aec550	self	00aec550	?Destroy@Pair@@QAEXXZ	??1?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@QAE@XZ	evidence FableWin
+00aec550	source		00/ae/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00aec550.cpp	<plans>/src3/SHARED/src/00aec550.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aec550	test		00/ae/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00aec550_test.cpp	unchanged	PASS
+00aec550	call	0099eae0	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00aec8a0	self	00aec8a0	?Destroy@Pair@@QAEXXZ	??$_Destroy@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@@Z	evidence FableWin
+00aec8a0	source		00/ae/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00aec8a0.cpp	<plans>/src3/SHARED/src/00aec8a0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00aec8a0	test		00/ae/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00aec8a0_test.cpp	unchanged	PASS
+00aec8a0	call	0099eae0	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ	evidence Ego_r+FableWin; is the self
+00afe900	self	00afe900	_Forward	?insert@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXPAV?$CArray@J@@IABV3@@Z	evidence none
+00afe900	source		00/af/gapscan_sub00afe900_00afe900.cpp	<plans>/src3/SHARED/src/00afe900.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00afe900	test		00/af/gapscan_sub00afe900_00afe900_test.cpp	unchanged	PASS
+00afe900	call	00afe7c0	_ForwardTarget_00afe7c0	?_M_fill_insert@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXPAV?$CArray@J@@IABV3@@Z	evidence none; self of target: none
+00b84200	self	00b84200	?f@@YIPAHPAXHH@Z	?resize@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAEXI@Z	evidence FableWin
+00b84200	source		00/b8/vectorEWeaponClass_UmoveEWeaponClass_00b84200.cpp	<plans>/src3/SHARED/src/00b84200.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b84200	test		00/b8/vectorEWeaponClass_UmoveEWeaponClass_00b84200_test.cpp	unchanged	PASS
+00b84200	call	00b840c0	?callee_a98540_00b840c0@@YIPAHPAXHHPAUIter8@@@Z	?resize@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VCEngineSimulationBase@@@@@Z	evidence none; self of target: none
+00b964c0	self	00b964c0	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$_Rb_tree@W4EEngineRenderLayer@@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@U?$_Select1st@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@U?$less@W4EEngineRenderLayer@@@3@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@@std@@QAEXXZ	evidence none
+00b964c0	source		00/b9/CTCCarryable_OnKill_00b964c0.cpp	<plans>/src3/SHARED/src/00b964c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b964c0	test		00/b9/CTCCarryable_OnKill_00b964c0_test.cpp	unchanged	PASS
+00b964c0	call	00b95ee0	?Detach_00b95ee0@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@W4EEngineRenderLayer@@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@U?$_Select1st@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@U?$less@W4EEngineRenderLayer@@@3@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@2@@Z	evidence none; self of target: none
+00b96a10	self	00b96a10	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$map@W4EEngineRenderLayer@@VCEngineSceneRenderStats@@U?$less@W4EEngineRenderLayer@@@std@@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@4@@std@@QAEXXZ	evidence none
+00b96a10	source		00/b9/CTCCarryable_OnKill_00b96a10.cpp	<plans>/src3/SHARED/src/00b96a10.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b96a10	test		00/b9/CTCCarryable_OnKill_00b96a10_test.cpp	unchanged	PASS
+00b96a10	call	00b95ee0	?Detach_00b95ee0@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@W4EEngineRenderLayer@@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@U?$_Select1st@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@U?$less@W4EEngineRenderLayer@@@3@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@2@@Z	evidence none; self of target: none
+00b97940	self	00b97940	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@QAEXXZ	evidence none
+00b97940	source		00/b9/CTCCarryable_OnKill_00b97940.cpp	<plans>/src3/SHARED/src/00b97940.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b97940	test		00/b9/CTCCarryable_OnKill_00b97940_test.cpp	unchanged	PASS
+00b97940	call	00b97580	?Detach_00b97580@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@Z	evidence none; self of target: none
+00b97d90	self	00b97d90	??1CRetailTree_erase00b97580@@QAE@XZ	??1?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@QAE@XZ	evidence none
+00b97d90	source		00/b9/CRetailTreeerase00b97580_CRetailTreeerase00b97580_00b97d90.cpp	<plans>/src3/SHARED/src/00b97d90.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b97d90	test		00/b9/CRetailTreeerase00b97580_CRetailTreeerase00b97580_00b97d90_test.cpp	unchanged	PASS
+00b97d90	call	00b97580	?Erase@CRetailTree_erase00b97580@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@Z	evidence none; self of target: none
+00b98040	self	00b98040	??1CRetailTree_erase00b97580@@QAE@XZ	??1?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@QAE@XZ	evidence FableWin
+00b98040	source		00/b9/CRetailTreeerase00b97580_CRetailTreeerase00b97580_00b98040.cpp	<plans>/src3/SHARED/src/00b98040.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b98040	test		00/b9/CRetailTreeerase00b97580_CRetailTreeerase00b97580_00b98040_test.cpp	unchanged	PASS
+00b98040	call	00b97580	?Erase@CRetailTree_erase00b97580@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@Z	evidence none; self of target: none
+00b982b0	self	00b982b0	?f@@YIPAHPAXHH@Z	?resize@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEXI@Z	evidence FableWin
+00b982b0	source		00/b9/vectorEWeaponClass_UmoveEWeaponClass_00b982b0.cpp	<plans>/src3/SHARED/src/00b982b0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b982b0	test		00/b9/vectorEWeaponClass_UmoveEWeaponClass_00b982b0_test.cpp	unchanged	PASS
+00b982b0	call	00b98170	?callee_a98540_00b98170@@YIPAHPAXHHPAUIter8@@@Z	?resize@?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAEXIABV?$CCountedPointer@VCEngineSceneGrid@@@@@Z	evidence none; self of target: none
+00b98590	self	00b98590	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$_Rb_tree@JU?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@QAEXXZ	evidence none
+00b98590	source		00/b9/CTCCarryable_OnKill_00b98590.cpp	<plans>/src3/SHARED/src/00b98590.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b98590	test		00/b9/CTCCarryable_OnKill_00b98590_test.cpp	unchanged	PASS
+00b98590	call	00b98350	?Detach_00b98350@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@Z	evidence none; self of target: none
+00b98800	self	00b98800	??1CRetailTree_erase00b98350@@QAE@XZ	??1?$_Rb_tree@JU?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@QAE@XZ	evidence none
+00b98800	source		00/b9/CRetailTreeerase00b98350_CRetailTreeerase00b98350_00b98800.cpp	<plans>/src3/SHARED/src/00b98800.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b98800	test		00/b9/CRetailTreeerase00b98350_CRetailTreeerase00b98350_00b98800_test.cpp	unchanged	PASS
+00b98800	call	00b98350	?Erase@CRetailTree_erase00b98350@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@Z	evidence none; self of target: none
+00b98890	self	00b98890	??1CRetailTree_erase00b98350@@QAE@XZ	??1?$map@JV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@QAE@XZ	evidence FableWin
+00b98890	source		00/b9/CRetailTreeerase00b98350_CRetailTreeerase00b98350_00b98890.cpp	<plans>/src3/SHARED/src/00b98890.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00b98890	test		00/b9/CRetailTreeerase00b98350_CRetailTreeerase00b98350_00b98890_test.cpp	unchanged	PASS
+00b98890	call	00b98350	?Erase@CRetailTree_erase00b98350@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@Z	evidence none; self of target: none
+00bd8cc0	self	00bd8cc0	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAEXXZ	evidence none
+00bd8cc0	source		00/bd/CTCCarryable_OnKill_00bd8cc0.cpp	<plans>/src3/SHARED/src/00bd8cc0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bd8cc0	test		00/bd/CTCCarryable_OnKill_00bd8cc0_test.cpp	unchanged	PASS
+00bd8cc0	call	00bd8a10	?Detach_00bd8a10@CTCCarryable@@QAEXI@Z	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@Z	evidence none; self of target: none
+00bd9010	self	00bd9010	??1CRetailTree_erase00bd8a10@@QAE@XZ	??1?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE@XZ	evidence none
+00bd9010	source		00/bd/CRetailTreeerase00bd8a10_CRetailTreeerase00bd8a10_00bd9010.cpp	<plans>/src3/SHARED/src/00bd9010.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bd9010	test		00/bd/CRetailTreeerase00bd8a10_CRetailTreeerase00bd8a10_00bd9010_test.cpp	unchanged	PASS
+00bd9010	call	00bd8a10	?Erase@CRetailTree_erase00bd8a10@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@Z	evidence none; self of target: none
+00bd90c0	self	00bd90c0	??1CRetailTree_erase00bd8a10@@QAE@XZ	??1?$map@KV?$CArray@VC3DVector@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@3@@std@@QAE@XZ	evidence FableWin
+00bd90c0	source		00/bd/CRetailTreeerase00bd8a10_CRetailTreeerase00bd8a10_00bd90c0.cpp	<plans>/src3/SHARED/src/00bd90c0.cpp	HEAD grade RELOCATION_MATCH; new grade RELOCATION_MATCH
+00bd90c0	test		00/bd/CRetailTreeerase00bd8a10_CRetailTreeerase00bd8a10_00bd90c0_test.cpp	unchanged	PASS
+00bd90c0	call	00bd8a10	?Erase@CRetailTree_erase00bd8a10@@QAEXPAUnode@1@@Z	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@Z	evidence none; self of target: none
+00923cb0	move	00923cb0	standin	agree_pdb	
+0098c8a0	move	0098c8a0	standin	agree_pdb	
+0099b510	stays_open	0099b510	split_fixable	stays: 004b7630 binds ?CLandscapeBackgroundPatch_dtor_0099b510@@YIXPAVCLandscapeBa 0122a5a0 binds ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ 004a8fb0 binds ?Release_0099b510@Part@@QAEXXZ	
+0099eae0	stays_open	0099eae0	split_fixable	stays: 006d41f0 binds ??1CCharString@N006d41f0@@QAE@XZ 005dcf70 binds ??1CCharString@NErase005dcf70@@QAE@XZ 00820e20 binds ??1CCharString@NManager00820e20@@QAE@XZ	
+0099ec30	stays_open	0099ec30	split_fixable	stays: 007696a0 binds ??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z 00786d60 binds ??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z 009edfe0 binds ??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z	
+009a9010	move	009a9010	standin	agree_pdb	
+009aa470	move	009aa470	standin	agree_pdb	
+009aa570	move	009aa570	standin	agree_std	
+009aa7c0	stays_open	009aa7c0	split_unknown	stays: 009ab700 binds ?Erase@CRetailTree_erase009aa7c0@@QAEXPAUnode@1@@Z	
+009aabe0	move	009aabe0	standin	agree_std	
+009ab640	move	009ab640	standin	agree_std	
+009b40f0	stays_open	009b40f0	split_unknown	stays: 009b02e0 binds ?Erase@?$CRetailMap@UCRecompiledDefNode@@@@QAEXPAUCRecompile 009b6010 binds ?Erase@CRetailTree_erase009b40f0@@QAEXPAUnode@1@@Z	
+009b4d20	move	009b4d20	standin	agree_std	
+009b8520	stays_open	009b8520	split_unknown	stays: own self binds ?Sort_SElement8_009b8520@@YIXPAUSElement8@@0USCompare@@@Z	
+009b8990	move	009b8990	standin	agree_pdb	
+009b8ab0	move	009b8ab0	standin	agree_pdb	
+009b9490	stays_open	009b9490	split_unknown	stays: 009b0ac0 binds ?SortDefClassInfo@@YIXPAUSDefClassInfoPair@@0UCKeyPairCompar own self binds ?Sort_SElement24_009b9490@@YIXPAUSElement24@@0USCompare@@@Z	
+009b94f0	move	009b94f0	standin	agree_pdb	
+009b9510	move	009b9510	standin	agree_pdb	
+009c5be0	move	009c5be0	standin	agree_pdb	
+009e2540	move	009e2540	standin	agree_pdb	
+009e62e0	move	009e62e0	split_unknown	agree_std	
+009e7e40	stays_open	009e7e40	split_unknown	stays: own self binds ?Sort_SElement16_009e7e40@@YIXPAUSElement16@@0USCompare@@@Z	
+009e7ec0	move	009e7ec0	standin	agree_pdb	
+009e7ee0	move	009e7ee0	standin	agree_pdb	
+009eecc0	move	009eecc0	split_unknown	agree_std	
+009eef90	move	009eef90	standin	agree_std	
+009ef2e0	move	009ef2e0	standin	agree_std	
+009ef6e0	move	009ef6e0	split_unknown	agree_std	
+009efa10	move	009efa10	standin	agree_std	
+009efdb0	move	009efdb0	standin	agree_std	
+009f0080	move	009f0080	standin	agree_pdb	
+009f00f0	move	009f00f0	standin	agree_pdb	
+00a21640	move	00a21640	split_unknown	agree_std	
+00a21b20	move	00a21b20	standin	agree_std	
+00a22060	move	00a22060	standin	agree_std	
+00a22130	move	00a22130	standin	agree_std	
+00a223a0	move	00a223a0	standin	agree_pdb	
+00a3f470	move	00a3f470	standin	agree_std	
+00a48650	move	00a48650	standin	agree_std	
+00a60a00	stays_open	00a60a00	split_unknown	stays: 00a60c30 binds ?_M_erase@CRetailEntryMap@@QAEXPAUSEntryNode@@@Z	
+00a61460	move	00a61460	standin	agree_std	
+00a61770	move	00a61770	standin	agree_pdb	
+00a851e0	move	00a851e0	split_fixable	agree_pdb	
+00a857b0	move	00a857b0	standin	agree_pdb	
+00aacc60	stays_open	00aacc60	split_unknown	stays: 00aacea0 binds ?DestroyElements@CEmitterArray@@QAEXXZ	
+00aacd00	move	00aacd00	standin	agree_std	
+00aacd80	move	00aacd80	standin	agree_std	
+00ac42f0	stays_open	00ac42f0	split_unknown	stays: 00ac41d0 binds ?insert@CRetailVector_simulation@@QAEXPAUSSimulationEntry@@K	
+00ac4410	move	00ac4410	standin	agree_std	
+00ad5240	move	00ad5240	split_unknown	agree_std	
+00ad5e90	move	00ad5e90	standin	agree_std	
+00ad6560	move	00ad6560	standin	agree_std	
+00aea880	stays_open	00aea880	split_unknown	stays: own self binds ?Sort_SElement12_00aea880@@YIXPAUSElement12@@0USCompare@@@Z	
+00aea8e0	move	00aea8e0	standin	agree_pdb	
+00aea900	move	00aea900	standin	agree_pdb	
+00aec550	move	00aec550	standin	agree_pdb	
+00aec8a0	move	00aec8a0	standin	agree_pdb	
+00afe7c0	move	00afe7c0	split_unknown	agree_std	
+00afe900	move	00afe900	standin	agree_std	
+00b840c0	stays_open	00b840c0	split_unknown	stays: 00b82330 binds ?resize@CSimulationArray@@QAEXKABUCCountedPointer@@@Z	
+00b84200	move	00b84200	standin	agree_pdb	
+00b95ee0	stays_open	00b95ee0	split_unknown	stays: 00b93df0 binds ?Erase@CBoneConfigTree@@QAEXPAUSRbTreeNodeBase@@@Z	
+00b964c0	move	00b964c0	standin	agree_std	
+00b96a10	move	00b96a10	standin	agree_std	
+00b97580	stays_open	00b97580	split_unknown	stays: 00b98230 binds ?EraseFrom@CRetailEntryList_00b98230@@QAEXPAUSEntryNode_00b9	
+00b97940	move	00b97940	standin	agree_std	
+00b97d90	move	00b97d90	standin	agree_std	
+00b98040	move	00b98040	standin	agree_pdb	
+00b98170	stays_open	00b98170	split_unknown	stays: 00b949a0 binds ?resize@?$CRetailArray@V?$CCountedPointer@VCEngineSceneGrid@	
+00b982b0	move	00b982b0	standin	agree_pdb	
+00b98350	move	00b98350	split_unknown	agree_std	
+00b98590	move	00b98590	standin	agree_std	
+00b98800	move	00b98800	standin	agree_std	
+00b98890	move	00b98890	standin	agree_pdb	
+00bd8a10	stays_open	00bd8a10	split_unknown	stays: 00bd8d00 binds ?Erase@CRetailTree_00bd8b30@@QAEXPAUnode@1@@Z	
+00bd8cc0	move	00bd8cc0	standin	agree_std	
+00bd9010	move	00bd9010	standin	agree_std	
+00bd90c0	move	00bd90c0	standin	agree_pdb	
