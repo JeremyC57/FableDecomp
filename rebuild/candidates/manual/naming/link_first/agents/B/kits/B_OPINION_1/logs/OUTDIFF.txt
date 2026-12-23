@@ -1,0 +1,5 @@
+9 pick-any selves; 4 copies in 1 landed objects
+DIFF kit 00471c79 home at HEAD None | 1 copies, 1 differ: 00684610(size 33 60 DIFF) | ?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@
+DIFF kit 00479359 home at HEAD None | 1 copies, 1 differ: 00684610(size 16 24 DIFF) | ?size@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QBEIXZ
+DIFF kit 00479449 home at HEAD None | 1 copies, 1 differ: 00684610(size 29 77 DIFF) | ?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXA
+strong at HEAD: {'kit': 0}

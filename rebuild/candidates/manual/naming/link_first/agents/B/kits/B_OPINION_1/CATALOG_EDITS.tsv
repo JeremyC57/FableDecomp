@@ -1,0 +1,6 @@
+address	field	old	new	evidence
+00450855	Module	_global	std::list<COpinionTransientOffset>	an STLport template instance (README)
+00450d90	Module	_global	std::list<COpinionTransientOffset>	an STLport template instance (README)
+00471c79	Module	_global	std::list<COpinionTransientOffset>	an STLport template instance (README)
+00479359	Module	_global	std::list<COpinionTransientOffset>	an STLport template instance (README)
+00471c9a	Module	CNearestBuildingWithProperty	COpinionTransientOffset	called by _M_create_node 0x00471C79 (README)

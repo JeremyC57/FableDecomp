@@ -1,0 +1,1194 @@
+diff --git a/rebuild/include/engine/COpinionDeedEffectsDef.h b/rebuild/include/engine/COpinionDeedEffectsDef.h
+index c3fd60ed7e..bea8048332 100644
+--- a/rebuild/include/engine/COpinionDeedEffectsDef.h
++++ b/rebuild/include/engine/COpinionDeedEffectsDef.h
+@@ -25,8 +25,12 @@ public:
+  static CCharString FABLE_FASTCALL StatGetTypeName();
+  virtual void Transfer(CPersistContext&);
+  COpinionDeedEffectsDef();
++#ifndef FABLE_RETAIL_COPINIONDEEDEFFECTSDEF_IMPLICIT_COPY_AND_DTOR
+  COpinionDeedEffectsDef(const COpinionDeedEffectsDef&);
+  virtual ~COpinionDeedEffectsDef();
++#endif
++ // Opt-in above (B6, rows 0x00456DC0 and 0x00456DA4): the copy constructor and the destructor left implicit; both PDBs flag the destructor as
++ // compiler-generated, and 0x00456DC0 stores no class table (a written one would) before it destroys WarningText, Reaction, Effects and the base.
+  COpinionDeedEffectsDef& operator=(const COpinionDeedEffectsDef&);
+  long KnowledgeLifeInSeconds;
+  long MinimumSecondsBetweenPostings;
+@@ -52,6 +56,6 @@ public:
+  bool AllowIndirectReactWhileCarrying:1;
+  bool BlockWhileFollowingPlayer:1;
+ };
+-FABLE_STATIC_ASSERT(offsetof(COpinionDeedEffectsDef,CrimeFineAmount)==0x74);
+-FABLE_STATIC_ASSERT(sizeof(COpinionDeedEffectsDef)==128);
++FABLE_STATIC_ASSERT_AT(55, offsetof(COpinionDeedEffectsDef,CrimeFineAmount)==0x74);
++FABLE_STATIC_ASSERT_AT(56, sizeof(COpinionDeedEffectsDef)==128);
+ #endif
+diff --git a/rebuild/include/engine/COpinionDeedReactionDef.h b/rebuild/include/engine/COpinionDeedReactionDef.h
+index ea2b5702ef..e0ff8e324e 100644
+--- a/rebuild/include/engine/COpinionDeedReactionDef.h
++++ b/rebuild/include/engine/COpinionDeedReactionDef.h
+@@ -25,6 +25,10 @@ class CPersistContext;
+ class COpinionDeedReactionDef : public CParentDefClassBase {
+ public:
+     COpinionDeedReactionDef();                       // 0x00479574 (??0COpinionDeedReactionDef@@QAE@XZ)
++#ifdef FABLE_RETAIL_COPINIONDEEDREACTIONDEF_COPY_DECL
++    // Opt-in (B6, row 0x00456DA4): the copy constructor, out of line in retail and landed. Declaration only.
++    COpinionDeedReactionDef(const COpinionDeedReactionDef&);           // 0x00471F60
++#endif
+     virtual ~COpinionDeedReactionDef();                 // slot 0 0x0047200d (scalar deleting); ~ 0x0047955B (??1COpinionDeedReactionDef@@UAE@XZ)
+     virtual void Transfer(CPersistContext&);                 // slot 18
+     virtual void Copy(const CDefClassBase*);                 // slot 19
+diff --git a/rebuild/include/engine/CTCCreatureOpinionOfHero.h b/rebuild/include/engine/CTCCreatureOpinionOfHero.h
+index 85362f85aa..484d875732 100644
+--- a/rebuild/include/engine/CTCCreatureOpinionOfHero.h
++++ b/rebuild/include/engine/CTCCreatureOpinionOfHero.h
+@@ -56,7 +56,12 @@ class COpinionTransientOffset {
+ public:
+     // ??0COpinionTransientOffset@@QAE@XZ (Ego_r / FableWin), inline in retail: the stores run Opinion, the run-in pair, the run-out pair,
+     // then FramesOfCappedPeak (0x00684F5E..0x00684F7A).
++#ifdef FABLE_RETAIL_COPINIONTRANSIENTOFFSET_CTOR_DECL
++    // Opt-in (B6, row 0x00479369, which calls it): the default constructor declared only, for a row that must not carry its own copy.
++    COpinionTransientOffset();                                         // 0x006815F0
++#else
+     COpinionTransientOffset() { Opinion = (EOpinion)0; OffsetPerFrameRunIn = 0.0f; FramesToRunIn = 0; OffsetPerFrameRunOut = 0.0f; FramesToRunOut = 0; FramesOfCappedPeak = 0; }
++#endif
+ #ifdef FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
+     // Chunk 824 (row 0x00684610 CTCCreatureOpinionOfHero::OnSerialise): Ego_r.pdb ?TransferBinaryIn@COpinionTransientOffset@@QAEXAAVCMemoryDataInputStream@@@Z,
+     // reached through the ILT thunk 0x004793F8 from Transfer<COpinionTransientOffset> 0x00685F80 (binary-load arm).
+diff --git a/rebuild/src/compiled/00/45/CGuiControlTreePane_SortTreeRecursively_00450855.cpp b/rebuild/src/compiled/00/45/CGuiControlTreePane_SortTreeRecursively_00450855.cpp
+index 5009e6d9b3..42fb3272a8 100644
+--- a/rebuild/src/compiled/00/45/CGuiControlTreePane_SortTreeRecursively_00450855.cpp
++++ b/rebuild/src/compiled/00/45/CGuiControlTreePane_SortTreeRecursively_00450855.cpp
+@@ -1,26 +1,15 @@
+-#pragma optimize("s",on)
+-// Leaf: SortTreeRecursively
+-struct Node {
+-    Node* next;   // +0x0
+-    Node* prev;   // +0x4
+-};
+-struct Tree {
+-    Node* sentinel;  // +0x0 : pointer to the list sentinel node
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void __fastcall CGuiControlTreePane_SortTreeRecursively(Tree* self)
+-{
+-    Node* head = self->sentinel;
+-    Node* n = head->next;
+-    if (n != head) {
+-        do {
+-            Node* cur = n;
+-            n = n->next;
+-            free(cur);
+-        } while (n != self->sentinel);
+-    }
+-    self->sentinel->next = self->sentinel;
+-    self->sentinel->prev = self->sentinel;
+-}
+\ No newline at end of file
++// std::_List_base<COpinionTransientOffset, std::allocator<COpinionTransientOffset> >::clear() -- STLport 4.6: free every node, then link the head node to itself
++// Leaf: ?clear@?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00450855, 39 bytes, compiled for size.
++// Identity: called by ~_List_base 0x00450DAB, which already binds this name, and by TransferBinaryIn 0x00479369. Was
++//   CGuiControlTreePane_SortTreeRecursively (propagated label).
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
++#pragma optimize("s", on)
++template void std::_List_base<COpinionTransientOffset, std::allocator<COpinionTransientOffset> >::clear();
+diff --git a/rebuild/src/compiled/00/45/COpinionDeedEffectsDef_COpinionDeedEffectsDef_00456d69.cpp b/rebuild/src/compiled/00/45/COpinionDeedEffectsDef_COpinionDeedEffectsDef_00456d69.cpp
+index bd58de0da1..9c208f7366 100644
+--- a/rebuild/src/compiled/00/45/COpinionDeedEffectsDef_COpinionDeedEffectsDef_00456d69.cpp
++++ b/rebuild/src/compiled/00/45/COpinionDeedEffectsDef_COpinionDeedEffectsDef_00456d69.cpp
+@@ -1,63 +1,25 @@
+-// COpinionDeedEffectsDef::COpinionDeedEffectsDef() -- base CParentDefClassBase(), own vtable, the Effects list built with a default allocator, the Reaction and WarningText vectors empty
+-// Leaf: ??0COpinionDeedEffectsDef
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00456D69, length 53 bytes.
+-// Callees: CParentDefClassBase::CParentDefClassBase @ 0x00430370, the STLport list constructor
+-// list(const allocator_type&) @ 0x00450D90 (zeroes the node word, mallocs the 0x20-byte sentinel and links
+-// it to itself; manifest "LinkedList_Initialize"). Vtable 0x01233E54 = COpinionDeedEffectsDef.
+-// Label: the catalog name "CUILocaleGraphicsDef::CUILocaleGraphicsDef" is propagated; the vtable stored is
+-// COpinionDeedEffectsDef's (rtti-vtables.tsv slot 0 = 0x00456DA4, the sibling right after this body).
+-// Layout: PDB COpinionDeedEffectsDef (148 bytes) sits 4 bytes high from the list on (STLport list = one
+-// node word in retail): the four timing fields +0x3c..+0x48, Effects (list) +0x4c, ReactionPriority +0x50,
+-// Reaction (vector) +0x54, ReactionDialogueLayer +0x60, WarningText (vector) +0x64, CrimeSeverity +0x70,
+-// CrimeFineAmount +0x74, Tutorial +0x78, the two flag bits +0x7c.
+-// Shape: the list's default allocator argument is an empty temporary homed in the high byte of the
+-// `push ecx` frame slot (`lea eax,[esp+7]`); the STLport vectors' inline constructors zero their three
+-// words from one `xor eax,eax` after the list (members with inline constructors follow the vtable store).
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// COpinionDeedEffectsDef::COpinionDeedEffectsDef() -- the base, the class table, the Effects list, the two vectors
++// Leaf: ??0COpinionDeedEffectsDef@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00456D69, 53 bytes, compiled for size.
++// Identity: stores the class table 0x01233E54 (RTTI .?AVCOpinionDeedEffectsDef@@); called by COpinionDeedEffectsDef::Alloc 0x0045E53C. The list base
++//   constructor 0x00450D90 is called, the two vectors are cleared in place.
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CParentDefClassBase.h"
+-
+-template <class T> struct allocator {
+-    allocator() { }
+-};
+-
+-class COpinionTransientOffset;
+-class COpinionDeedReactionDef;
+-class CCharString;
+-
+-template <class T> struct list {                   // STLport list: one node word
+-    void* _M_node;
+-    list(const allocator<T>& a = allocator<T>());  // 0x00450D90
+-};
+-
+-template <class T> struct vector {                 // STLport vector: start, finish, end of storage
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-};
+-
+-class COpinionDeedEffectsDef : public CParentDefClassBase { public:   // vtable 0x01233E54
+-    long                              KnowledgeLifeInSeconds;                     // +0x3c
+-    long                              MinimumSecondsBetweenPostings;              // +0x40
+-    long                              MinimumSecondsBetweenEffectsForIndividual;  // +0x44
+-    float                             PreReactionDelayIgnoreOnDelay;              // +0x48
+-    list<COpinionTransientOffset>     Effects;                                    // +0x4c
+-    long                              ReactionPriority;                           // +0x50
+-    vector<COpinionDeedReactionDef>   Reaction;                                   // +0x54
+-    long                              ReactionDialogueLayer;                      // +0x60 EDialogueLayer
+-    vector<CCharString>               WarningText;                                // +0x64
+-    long                              CrimeSeverity;                              // +0x70 ECrimeSeverity
+-    long                              CrimeFineAmount;                            // +0x74
+-    long                              Tutorial;                                   // +0x78 ETutorialCategory
+-    unsigned char                     CanBeHeard : 1;                             // +0x7c
+-    unsigned char                     ReactionRestrictToTarget : 1;
+-    virtual void v00();
+-    COpinionDeedEffectsDef();
+-};
+-
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_COPINIONDEEDEFFECTSDEF_IMPLICIT_COPY_AND_DTOR
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
++#include "engine/COpinionDeedReactionDef.h"
++#include "engine/COpinionDeedEffectsDef.h"
++#pragma optimize("s", on)
+ COpinionDeedEffectsDef::COpinionDeedEffectsDef()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/45/COpinionDeedEffectsDef_scalardeletingdestructor_00456da4.cpp b/rebuild/src/compiled/00/45/COpinionDeedEffectsDef_scalardeletingdestructor_00456da4.cpp
+index 8a74bb03c1..6b489b5b47 100644
+--- a/rebuild/src/compiled/00/45/COpinionDeedEffectsDef_scalardeletingdestructor_00456da4.cpp
++++ b/rebuild/src/compiled/00/45/COpinionDeedEffectsDef_scalardeletingdestructor_00456da4.cpp
+@@ -1,11 +1,30 @@
+-#pragma optimize("s",on)
+-class COpinionDeedEffectsDef { public: int f0; };
+-extern "C" void __fastcall COpinionDeedEffectsDef_dtor(COpinionDeedEffectsDef* def);
+-
+-void* __fastcall COpinionDeedEffectsDef_scalar_deleting_destructor(COpinionDeedEffectsDef* def, int /*edx*/, unsigned int flags)
+-{
+-    COpinionDeedEffectsDef_dtor(def);
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++// COpinionDeedEffectsDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor
++// Leaf: ??_GCOpinionDeedEffectsDef@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00456DA4, 28 bytes, compiled for size.
++// Identity: slot 0 of the class table 0x01233E54. It calls the destructor 0x00456DC0. Was a free __fastcall function.
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
++#define FABLE_RETAIL_COPINIONDEEDREACTIONDEF_COPY_DECL
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_BUY_FROM_SELLER_LIST_INSERT_PASS30
++#define FABLE_RETAIL_STLP_LIST_CREATE_NODE_NOINLINE
++#define FABLE_RETAIL_COPINIONDEEDEFFECTSDEF_IMPLICIT_COPY_AND_DTOR
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
++#include "engine/COpinionDeedReactionDef.h"
++#include "engine/COpinionDeedEffectsDef.h"
++// the copy constructor below copies WarningText; its vector copy constructor 0x007ACEA0 is declared as instantiated elsewhere, so that the object holds no copy that differs from the home
++extern template std::vector<CCharString>::vector(const std::vector<CCharString>&);
++#pragma optimize("s", on)
++namespace {   // Fidelity: scaffolding, not retail (never called): makes VC7.1 emit the class table and with it the deleting destructor (this row), through the implicit copy constructor
++void CopyOne(const COpinionDeedEffectsDef& one) { delete new COpinionDeedEffectsDef(one); }
++}
+diff --git a/rebuild/src/compiled/00/45/Destvalstd_allocatorCMacroCMacro_00456dc0.cpp b/rebuild/src/compiled/00/45/Destvalstd_allocatorCMacroCMacro_00456dc0.cpp
+index 85651d1446..2faf4a11fb 100644
+--- a/rebuild/src/compiled/00/45/Destvalstd_allocatorCMacroCMacro_00456dc0.cpp
++++ b/rebuild/src/compiled/00/45/Destvalstd_allocatorCMacroCMacro_00456dc0.cpp
+@@ -1,26 +1,26 @@
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// COpinionDeedEffectsDef::~COpinionDeedEffectsDef() -- the implicit destructor: WarningText, Reaction, Effects, then ~CParentDefClassBase
++// Leaf: ??1COpinionDeedEffectsDef@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00456DC0, 35 bytes.
++// Identity: called by the deleting destructor 0x00456DA4. It calls ~vector<CCharString> 0x00414EA0 at +0x64, ~vector<COpinionDeedReactionDef> 0x00453483
++//   at +0x54, ~_List_base<COpinionTransientOffset> 0x00450DAB at +0x4C and jumps to ~CParentDefClassBase 0x00430300. No class table is stored: the
++//   implicit destructor. Was the free function Dest_val.
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CParentDefClassBase.h"
+-struct MA { char pad[0x4c]; char a; };
+-// Leaf: ?Dest_val@@YIXPAD@Z
+-struct MB { char pad[0x54-0x4c]; char b; };
+-struct MC { char pad[0x64-0x54]; char c; };
+-struct Obj {
+-    char base[0x4c];
+-    MA ma;   /* +0x4c */
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_COPINIONDEEDEFFECTSDEF_IMPLICIT_COPY_AND_DTOR
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
++#include "engine/COpinionDeedReactionDef.h"
++#include "engine/COpinionDeedEffectsDef.h"
+ 
+-extern "C" void __fastcall sub_A(void* p);   /* dtor for +0x64 */
+-extern "C" void __fastcall sub_B(void* p);   /* dtor for +0x54 */
+-extern "C" void __fastcall sub_C(void* p);   /* dtor for +0x4c */
+- /* dtor for this */
+-
+-void __fastcall Dest_val(char* self)
+-{
+-    sub_A(self + 0x64);
+-    sub_B(self + 0x54);
+-    sub_C(self + 0x4c);
+-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++namespace {   // Fidelity: scaffolding, not retail (never called): one local object makes VC7.1 emit the implicit destructor
++void DropOne() { COpinionDeedEffectsDef def; }
++}
+diff --git a/rebuild/src/compiled/00/45/global_LinkedListInitialize_00450d90.cpp b/rebuild/src/compiled/00/45/global_LinkedListInitialize_00450d90.cpp
+index 26cb9991e9..dfa8318726 100644
+--- a/rebuild/src/compiled/00/45/global_LinkedListInitialize_00450d90.cpp
++++ b/rebuild/src/compiled/00/45/global_LinkedListInitialize_00450d90.cpp
+@@ -1,22 +1,15 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-struct LinkedListNode
+-{
+-    LinkedListNode* next;
+-    LinkedListNode* previous;
+-    unsigned char reserved[0x18];
+-};
+-void** __fastcall LinkedList_Initialize(
+-    void** listHead,
+-    void* unusedRegisterArgument,
+-    void* unusedStackArgument)
+-{
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)listHead &= 0;
+-    LinkedListNode* node = (LinkedListNode*)std::malloc(0x20);
+-    node->next = node;
+-    node->previous = node;
+-    *listHead = node;
+-    return listHead;
+-}
+\ No newline at end of file
++// std::_List_base<COpinionTransientOffset, std::allocator<COpinionTransientOffset> >::_List_base(const allocator&) -- STLport 4.6: allocate the head node and link it to itself
++// Leaf: ??0?$_List_base@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAE@ABV?$allocator@VCOpinionTransientOffset@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00450D90, 27 bytes, compiled for size.
++// Identity: called by COpinionDeedEffectsDef::COpinionDeedEffectsDef 0x00456D69 (member Effects) and by 0x004792CF; the node is 0x20 bytes (8 + 0x18).
++//   Its partner ~_List_base is 0x00450DAB. Was the free function LinkedList_Initialize.
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
++#pragma optimize("s", on)
++template std::_List_base<COpinionTransientOffset, std::allocator<COpinionTransientOffset> >::_List_base(const std::allocator<COpinionTransientOffset>&);
+diff --git a/rebuild/src/compiled/00/47/CNearestBuildingWithProperty_CNearestBuildingWithProperty_00471c9a.cpp b/rebuild/src/compiled/00/47/CNearestBuildingWithProperty_CNearestBuildingWithProperty_00471c9a.cpp
+index c9df499cfe..c257632d83 100644
+--- a/rebuild/src/compiled/00/47/CNearestBuildingWithProperty_CNearestBuildingWithProperty_00471c9a.cpp
++++ b/rebuild/src/compiled/00/47/CNearestBuildingWithProperty_CNearestBuildingWithProperty_00471c9a.cpp
+@@ -1,7 +1,18 @@
+-class CNearestBuildingWithProperty { public:
+-    int m0, m1, m2, m3, m4, m5;
+-    CNearestBuildingWithProperty(const CNearestBuildingWithProperty& o);
+-};
++// COpinionTransientOffset::COpinionTransientOffset(const COpinionTransientOffset& other) -- copy the six words in member order
++// Leaf: ??0COpinionTransientOffset@@QAE@ABV0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00471C9A, 43 bytes. No callees.
++// Identity: called by 0x00471C79 (std::list<COpinionTransientOffset>::_M_create_node); Ego_r.pdb names the user copy constructor. Was under the propagated name CNearestBuildingWithProperty.
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
+ 
+-CNearestBuildingWithProperty::CNearestBuildingWithProperty(const CNearestBuildingWithProperty& o)
+-    : m0(o.m0), m1(o.m1), m2(o.m2), m3(o.m3), m4(o.m4), m5(o.m5) {}
+\ No newline at end of file
++#include <new>
++#include "rebuild_abi.h"
++namespace {   // Fidelity: scaffolding, not retail (never called): makes VC7.1 emit the class's inline copy constructor (this row) out of line
++void CopyOne(void* to, const COpinionTransientOffset& from) { new (to) COpinionTransientOffset(from); }
++}
+diff --git a/rebuild/src/compiled/00/47/CPersistContextTransferstd_listCOpinionTransientOffset_004792cf.cpp b/rebuild/src/compiled/00/47/CPersistContextTransferstd_listCOpinionTransientOffset_004792cf.cpp
+index c9bb969029..57c7f9a917 100644
+--- a/rebuild/src/compiled/00/47/CPersistContextTransferstd_listCOpinionTransientOffset_004792cf.cpp
++++ b/rebuild/src/compiled/00/47/CPersistContextTransferstd_listCOpinionTransientOffset_004792cf.cpp
+@@ -1,99 +1,37 @@
+-// CPersistContext::Transfer<std::list<COpinionTransientOffset> >(std::list<COpinionTransientOffset>& value) -- binary persist of an opinion-offset list: CRC check, then the list traits read it from the load stream (mode 2) or write it to the save stream (mode 3)
+-// Grade: RELOCATION_MATCH (near-miss retry agent901) -- the switch arms return instead of break (landed 0x004E9550 shape): the traits this is formed once above the first je and the default arm falls into the destructor call
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x004792CF, 79 bytes, `ret 4`.
+-// Callers: COpinionDeedEffectsDef::Transfer @ 0x00478EE2 (landed: "Transfer(list<COpinionTransientOffset>&)
+-// 0x004792CF", the Effects list at +0x4C).
+-// Callees: CPersistContext::CheckCRC(const char*) @ 0x00404500 ("" @ 0x0122D70E), list(const allocator_type&) @
+-// 0x00450D90 / ~list() @ 0x00450DAB (the traits' DefaultVal), CPersistTraits<list<COpinionTransientOffset> >::
+-// TransferBinaryIn @ 0x00479369 and TransferBinaryOut @ 0x0047931E (both landed; traits in ecx, `ret 8`).
+-// Layout: Ego_r.pdb CPersistContext (Mode +0x18, PLoadStream +0x24, PSaveStream +0x28); no engine header.
+-// Shape: the traits object is a frame local whose only member is the default value list (built with an
+-// `allocator_type()` temporary homed in the argument area, destroyed on every path); the two-way switch is the
+-// size TU's `dec ; dec ; je ; dec ; jne`. Def TU settings: `optimize("y",off)` + `("s",on)`.
+-// Label correction: catalog "COpinionDeedEffectsDef_Transfer" names the caller; this is the context's typed transfer.
+-// Leaf: ??$Transfer@V?$list@VCOpinionTransientOffset@@@std@@@CPersistContext@@QAEXAAV?$list@VCOpinionTransientOffset@@@std@@@Z
+-// Fix (agent901): the switch arms RETURN instead of break (the landed 0x004E9550 TransferHelper shape): VC7.1 then
+-//   forms the traits `this` once above the first `je` and the default arm falls straight into the destructor call.
++// CPersistContext::Transfer<std::list<COpinionTransientOffset> >(std::list<COpinionTransientOffset>& value) -- the one-argument persist transfer: CheckCRC(""), then the list traits read or write the value by mode
++// Leaf: ??$Transfer@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@CPersistContext@@QAEXAAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004792CF, 79 bytes, compiled for size.
++// Identity: called by COpinionDeedEffectsDef::Transfer 0x00478EE2 for Effects at +0x4C, which already binds this name; the traits functions are
++//   0x00479369 and 0x0047931E. Ego_r.pdb and FableWin.pdb have the form with a name argument; TLC's persist macro drops it.
+ #pragma optimize("y", off)
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTTRAITS_EMPTY_DTOR
++#define FABLE_RETAIL_CPERSISTTRAITS_BINARYOUT_CONSTREF
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
++#include "stlport/fable_containers.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistContext.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
+ #pragma optimize("s", on)
+-
+-extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
+-
+-class CMemoryDataInputStream;
+-class CDataOutputStream;
+-
+-class COpinionTransientOffset {                             // 0x18 bytes
+-public:
+-    unsigned char m_data[0x18];
+-};
+-
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-};
+-
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-
+-template <class _Tp> class list {
+-public:
+-    _List_node_base* _M_node;                               // +0x00 the sentinel
+-    explicit list(const allocator<_Tp>& __a = allocator<_Tp>());   // 0x00450D90
+-    ~list();                                                // 0x00450DAB
+-};
+-
+-// 0x00450D90 (its folded copy), defined here and kept out of line: the call site then knows the allocator argument is
+-// never touched and homes the empty `allocator_type()` temporary in the argument area ([ebp+0Bh]), as retail does.
+-#pragma auto_inline(off)
+-template <class _Tp> list<_Tp>::list(const allocator<_Tp>&) : _M_node(0)
+-{
+-    _List_node_base* __node = (_List_node_base*)malloc(sizeof(_List_node<_Tp>));
+-    __node->_M_next = __node;
+-    __node->_M_prev = __node;
+-    _M_node = __node;
+-}
+-#pragma auto_inline(on)
+-}
+-
+-template <class T> class CPersistTraits {
+-public:
+-    T DefaultVal;
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value) const;    // 0x00479369
+-    void TransferBinaryOut(CDataOutputStream& stream, const T& value) const;  // 0x0047931E
+-};
+-
+-class CPersistContext {
+-public:
+-    enum EMode { MODE_NONE, MODE_TEXT_IN, MODE_BINARY_IN, MODE_BINARY_OUT };
+-    unsigned char           _pad00[0x18];
+-    EMode                   Mode;                           // +0x18
+-    bool                    Binary;                         // +0x1c
+-    void*                   PStringToSaveTo;                // +0x20
+-    CMemoryDataInputStream* PLoadStream;                    // +0x24
+-    CDataOutputStream*      PSaveStream;                    // +0x28
+-    protected: void CheckCRC(const char* name); public:                        // 0x00404500
+-    template <class T> void Transfer(T& value);
+-};
+-
+-template <class T> void CPersistContext::Transfer(T& value)
++template<> void CPersistContext::Transfer<std::list<COpinionTransientOffset> >(std::list<COpinionTransientOffset>& value)
+ {
+     CheckCRC("");
+-    CPersistTraits<T> traits;
++    CPersistTraits<std::list<COpinionTransientOffset> > traits;
+     switch (Mode) {
+-    case MODE_BINARY_IN:
++    case MODE_LOAD_BINARY:
+         traits.TransferBinaryIn(*PLoadStream, value);
+-        return;
+-    case MODE_BINARY_OUT:
++        return;                                          // Shape: with break each arm forms the traits' address again (+3 bytes)
++    case MODE_SAVE_BINARY:
+         traits.TransferBinaryOut(*PSaveStream, value);
+         return;
+     }
+ }
+-
+-template void CPersistContext::Transfer<std::list<COpinionTransientOffset> >(std::list<COpinionTransientOffset>&);
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/47/CPersistTraitsstdlistCOpinionTransientOffset_TransferBinaryIn_00479369.cpp b/rebuild/src/compiled/00/47/CPersistTraitsstdlistCOpinionTransientOffset_TransferBinaryIn_00479369.cpp
+index 66d2e794ba..6eb5423812 100644
+--- a/rebuild/src/compiled/00/47/CPersistTraitsstdlistCOpinionTransientOffset_TransferBinaryIn_00479369.cpp
++++ b/rebuild/src/compiled/00/47/CPersistTraitsstdlistCOpinionTransientOffset_TransferBinaryIn_00479369.cpp
+@@ -1,82 +1,34 @@
+-// CPersistTraits<std::list<COpinionTransientOffset> >::TransferBinaryIn(CMemoryDataInputStream*, std::list<COpinionTransientOffset>*) -- binary persist read of an opinion-offset list: clear it, read the count, then read and append each 0x18-byte element
+-// Leaf: TransferBinaryIn
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00479369, 143 bytes, `__fastcall` (the traits object in ecx is never read), `ret 8`;
+-//   ebp frame of a size TU (`#pragma optimize("y", off)` + `("s", on)`: the 4-byte memcpy is a `movsd`, `leave`).
+-// Callees: list::clear @ 0x00450855 (frees the nodes; propagated label "CGuiControlTreePane::SortTreeRecursively"),
+-//   CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0, COpinionTransientOffset() @ 0x006815F0 (out of line;
+-//   propagated label "CVsyncCallbackTimerInfo"), COpinionTransientOffset::TransferBinaryIn(CMemoryDataInputStream&) @ 0x004793F8 (NF104 q6539: Ego_r/FableWin take the stream by reference)
+-//   (reads the 0x18-byte element), list::push_back(const T&) @ 0x00479449. Sibling TransferBinaryOut is landed at 0x0047931E.
+-// Shape: the count is read through an inlined CPersistTraits<long>::TransferBinaryIn (its own `value` local, then
+-//   `*out = value`): only then does VC7.1 home it in the stream-argument slot ([ebp+8]) although the stream stays live in
+-//   ebx -- reading straight into the function's `count` gives it a frame word of its own (`sub esp,1Ch`). The
+-//   loop counts it down (`dec esi ; jne`) and builds a fresh element in the 0x18-byte frame each pass (no destructor).
+-// The stream uses engine/CMemoryDataInputStream.h with an inline Read (the header's `position` is long; the sum is
+-// taken unsigned, matching retail's zero high dword).
+-#include "fable_compiler.h"
++// CPersistTraits<std::list<COpinionTransientOffset> >::TransferBinaryIn(CMemoryDataInputStream& stream, std::list<COpinionTransientOffset>& value) -- clear the list, read the count, then read and append each record
++// Leaf: ?TransferBinaryIn@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00479369, 143 bytes, compiled for size.
++// Identity: called by 0x004792CF; Ego_r.pdb and FableWin.pdb spell it so. The read of the count is expanded; clear 0x00450855, the record's constructor
++//   0x006815F0, its reader 0x004793F8 and push_back 0x00479449 are called.
+ #pragma optimize("y", off)
+-#pragma optimize("s", on)
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_CTOR_DECL
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#include "stlport/fable_containers.h"
++#include <string.h>
+ #include "engine/CMemoryDataInputStream.h"
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-#pragma intrinsic(memcpy)
+-
+-class CDataInputStream { friend struct CMemoryDataInputStreamReader;
+-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
+-};
+-struct CMemoryDataInputStreamReader : CMemoryDataInputStream {
+-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 newPosition) { return newPosition >= 0 && newPosition <= 0x7fffffff; }
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)
+-    {
+-        __int64 newPosition = (__int64)((unsigned long)position + size);
+-        if (!IsValidPosition(newPosition))
+-            return;
+-        if (chunkLength >= size) {
+-            memcpy(buffer, (const void*)chunkBase, size);
+-            chunkBase += size;
+-            chunkLength -= size;
+-            position += size;
+-        }
+-        else
+-            ((CDataInputStream*)this)->ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-};
+-
+-
+-class COpinionTransientOffset {                                      // 0x18 bytes
+-public:
+-    unsigned char m_data[0x18];
+-    COpinionTransientOffset();                                       // 0x006815F0
+-    void TransferBinaryIn(CMemoryDataInputStream& stream);           // 0x004793F8
+-};
+-
+-namespace std {
+-template <class T> class list {
+-public:
+-    void* _M_node;
+-    void clear();                                                    // 0x00450855
+-    void push_back(const T& value);                                  // 0x00479449
+-};
+-}
+-
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    void TransferBinaryIn(CMemoryDataInputStreamReader* stream, T* out) const;
+-};
+-
+-template <> FABLE_FORCEINLINE void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStreamReader* stream, long* out) const
+-{
+-    long value;
+-    stream->Read(&value, sizeof(value));
+-    *out = value;
+-}
+-
+-template <> void CPersistTraits<std::list<COpinionTransientOffset> >::TransferBinaryIn(CMemoryDataInputStreamReader* stream, std::list<COpinionTransientOffset>* out) const
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
++#pragma optimize("s", on)
++template<> void CPersistTraits<std::list<COpinionTransientOffset> >::TransferBinaryIn(CMemoryDataInputStream& stream, std::list<COpinionTransientOffset>& value)
+ {
+-    out->clear();
+-    long count;
+-    CPersistTraits<long>().TransferBinaryIn(stream, &count);
+-    for (long i = count; i > 0; --i) {
+-        COpinionTransientOffset value;
+-        value.TransferBinaryIn(*stream);
+-        out->push_back(value);
++    value.clear();
++    for (long i = stream.ReadSLONG(); i > 0; --i) {
++        COpinionTransientOffset offset;
++        offset.TransferBinaryIn(stream);
++        value.push_back(offset);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/47/CPersistTraitsstdlistCOpinionTransientOffset_TransferBinaryOut_0047931e.cpp b/rebuild/src/compiled/00/47/CPersistTraitsstdlistCOpinionTransientOffset_TransferBinaryOut_0047931e.cpp
+index 3af20ccd93..e2e70c50e4 100644
+--- a/rebuild/src/compiled/00/47/CPersistTraitsstdlistCOpinionTransientOffset_TransferBinaryOut_0047931e.cpp
++++ b/rebuild/src/compiled/00/47/CPersistTraitsstdlistCOpinionTransientOffset_TransferBinaryOut_0047931e.cpp
+@@ -1,64 +1,25 @@
+-#pragma optimize("s",on)
+-#include "rebuild_abi.h"
+-
+-// CPersistTraits<std::list<COpinionTransientOffset> >::TransferBinaryOut @ 0x0047931e
+-//
+-// Retail is __fastcall / void / 3 params, but `this` (ecx) is never used by the
+-// body, so it is modelled as __fastcall with an explicit (unused) edx slot; the
+-// two real args arrive on the stack: [esp+0x10]=stream, [esp+0x14]=list.
+-//
+-// Semantics (genuine C++, no asm):
+-//   count = list->Size();          // __fastcall helper, this=list, no stack arg
+-//   stream->PutCount(count);       // __fastcall helper, this=stream, count pushed
+-//   for (Node* p = list->head->next; p != list->head; p = p->next)
+-//       stream->TransferBytes(&p->value, 0x18);   // virtual slot 4 (vtbl+0x10)
+-//
+-// Node layout: next @ +0x0, value @ +0x8 (0x18 bytes copied per node).  The list
+-// object holds a pointer to its sentinel node at +0x0 (`head`).  The circular
+-// walk starts at head->next and stops when it cycles back to the sentinel.
+-//
+-// Both non-virtual helpers (Size, PutCount) are reloc-masked rel32 calls, so
+-// Size is declared extern and PutCount is an out-of-line member; the per-element
+-// sink is a genuine virtual dispatch through vtable slot 4.
+-
+-struct OpinionNode
++// CPersistTraits<std::list<COpinionTransientOffset> >::TransferBinaryOut(CDataOutputStream& os, const std::list<COpinionTransientOffset>& value) -- write the count, then each 0x18-byte record
++// Leaf: ?TransferBinaryOut@?$CPersistTraits@V?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0047931E, 59 bytes, compiled for size.
++// Identity: called by 0x004792CF; Ego_r.pdb and FableWin.pdb spell it so. The list size 0x00479359 is called out of line; each record goes through the
++//   stream's virtual Write (slot 4). Was a free __fastcall function.
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_SIZE_DECL
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTTRAITS_BINARYOUT_CONSTREF
++#include "stlport/fable_containers.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
++#pragma optimize("s", on)
++template<> void CPersistTraits<std::list<COpinionTransientOffset> >::TransferBinaryOut(CDataOutputStream& os, const std::list<COpinionTransientOffset>& value)
+ {
+-    OpinionNode* next;          // +0x00
+-    OpinionNode* prev;          // +0x04
+-    unsigned char value[0x18];  // +0x08
+-};
+-
+-struct OpinionList
+-{
+-    OpinionNode* head;          // +0x00  pointer to sentinel node
+-};
+-
+-// Stream: vptr @ +0x0.  Non-virtual PutCount (direct rel32 call) plus a virtual
+-// TransferBytes at vtable index 4 (byte offset 0x10).
+-struct OpinionStream
+-{
+-    virtual void v0();
+-    virtual void v1();
+-    virtual void v2();
+-    virtual void v3();
+-    virtual void TransferBytes(const void* src, int len);  // vtbl+0x10
+-};
+-
+-// Reloc-masked helper.
+-extern "C" fable_u32 FABLE_FASTCALL OpinionList_Size_0047931e(OpinionList* list);
+-
+-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x00993EB0 ?WriteSLONG@CDataOutputStream@@QAEXJ@Z (was ?PutCount@OpinionStream@@QAEXI@Z)
+-class CDataOutputStream { public: void WriteSLONG(long); };
+-void __fastcall
+-CPersistTraits_OpinionList_TransferBinaryOut_0047931e(
+-    void* /*self ecx*/, void* /*edx*/, OpinionStream* stream, OpinionList* list)
+-{
+-    fable_u32 count = OpinionList_Size_0047931e(list);
+-    reinterpret_cast<CDataOutputStream*>(stream)->WriteSLONG(count);
+-    for (OpinionNode* p = list->head->next; p != list->head; p = p->next)
+-    {
+-        stream->TransferBytes(&p->value, 0x18);
+-    }
+-}
+\ No newline at end of file
++    os.WriteSLONG(value.size());
++    for (std::list<COpinionTransientOffset>::const_iterator it = value.begin(); it != value.end(); ++it)
++        os.Write(&*it, sizeof(COpinionTransientOffset));
++}
+diff --git a/rebuild/src/compiled/00/47/global_Alloc_00471c79.cpp b/rebuild/src/compiled/00/47/global_Alloc_00471c79.cpp
+index fefc3ef828..416a913923 100644
+--- a/rebuild/src/compiled/00/47/global_Alloc_00471c79.cpp
++++ b/rebuild/src/compiled/00/47/global_Alloc_00471c79.cpp
+@@ -1,22 +1,12 @@
+-#pragma optimize("s",on)
+-// Leaf: Alloc
+-// Reconstruction of Alloc @ 0x00471c79
+-#include <new>
+-extern "C" void* __cdecl malloc(unsigned int size);   // MSVCR71 import thunk 0x00BFEA0E
+-
+-class CScriptDataBase;
+-
+-// Subobject at +8 whose constructor takes the long arg (native thiscall, value-returning).
+-struct SubObj {
+-    SubObj(long a);   // extern ctor
+-    int pad[6];
+-};
+-
+-CScriptDataBase* __stdcall Alloc(long a) {
+-    void* base = malloc(0x20);
+-    SubObj* p = (SubObj*)((char*)base + 8);
+-    if (p) {
+-        new (p) SubObj(a);   // placement construct -> native thiscall, arg on stack
+-    }
+-    return (CScriptDataBase*)base;
+-}
+\ No newline at end of file
++// std::list<COpinionTransientOffset>::_M_create_node(const COpinionTransientOffset&) -- STLport 4.6: allocate a 0x20-byte node and copy-construct its value
++// Leaf: ?_M_create_node@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@IAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
++#pragma optimize("s", on)
++template std::_List_node<COpinionTransientOffset>* std::list<COpinionTransientOffset>::_M_create_node(const COpinionTransientOffset&);
+diff --git a/rebuild/src/compiled/00/47/global_CalcStringLength_00479359.cpp b/rebuild/src/compiled/00/47/global_CalcStringLength_00479359.cpp
+index 33f447c571..6b6326886b 100644
+--- a/rebuild/src/compiled/00/47/global_CalcStringLength_00479359.cpp
++++ b/rebuild/src/compiled/00/47/global_CalcStringLength_00479359.cpp
+@@ -1,16 +1,14 @@
+-#pragma optimize("s",on)
+-struct Node { Node* next; };
+-struct List {
+-    Node* head;
+-    int CalcStringLength();
+-};
+-int List::CalcStringLength() {
+-    Node* sentinel = head;
+-    Node* p = sentinel->next;
+-    int n = 0;
+-    while (p != sentinel) {
+-        p = p->next;
+-        ++n;
+-    }
+-    return n;
+-}
+\ No newline at end of file
++// std::list<COpinionTransientOffset>::size() const -- STLport 4.6: count the nodes
++// Leaf: ?size@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QBEIXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00479359, 16 bytes, compiled for size.
++// Identity: called by TransferBinaryOut 0x0047931E only, for the count it writes. Was List::CalcStringLength (propagated label).
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
++#pragma optimize("s", on)
++template unsigned int std::list<COpinionTransientOffset>::size() const;
+diff --git a/rebuild/src/compiled/00/47/stdlistCOpinionTransientOffset_Minsertdispatch_00471c40.cpp b/rebuild/src/compiled/00/47/stdlistCOpinionTransientOffset_Minsertdispatch_00471c40.cpp
+index 562e048eb9..cb67dadc7a 100644
+--- a/rebuild/src/compiled/00/47/stdlistCOpinionTransientOffset_Minsertdispatch_00471c40.cpp
++++ b/rebuild/src/compiled/00/47/stdlistCOpinionTransientOffset_Minsertdispatch_00471c40.cpp
+@@ -1,74 +1,19 @@
+-// std::list<COpinionTransientOffset>::_M_insert_dispatch(iterator position, const_iterator first, const_iterator last, const __false_type&) -- STLport range insert: build a node copy of every source element and link it in before position
+-// Leaf: _M_insert_dispatch
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00471C40, 57 bytes, `ret 10h` (thiscall: position, first, last by value and the
+-//   __false_type tag by reference).
+-// Identity: the catalog's "LinkedList_InsertScriptData" is behavioural. The single caller is list::insert(position, first,
+-//   last) @ 0x00471C19 (builds the tag with `stosb`), called from list::operator= @ 0x00471B73, which the member-wise
+-//   COpinionDeedEffectsDef::operator= @ 0x00471A77 (reached from COpinionDeedEffectsDef::Copy @ 0x00471A72) runs for the
+-//   list at +0x4c: Ego_r.pdb COpinionDeedEffectsDef::Effects is list<COpinionTransientOffset> (24-byte element, 32-byte
+-//   node {next, prev, data}).
+-// Callees: list::_M_create_node(const COpinionTransientOffset&) @ 0x00471C79 (landed as "Alloc"; out of line).
+-// Model: STLport 4.x `_M_insert_dispatch(.., const __false_type&)`: `for (; first != last; ++first) insert(position, *first)`
+-//   with the single-element insert inlined (create the node, then tmp->next = n, tmp->prev = p, p->next = tmp,
+-//   n->prev = tmp). COpinionTransientOffset is local (no engine header).
+-// Shape: size TU (#pragma optimize("s", on)), no frame pointer.
++// std::list<COpinionTransientOffset>::_M_insert_dispatch<const_iterator>(iterator position, const_iterator first, const_iterator last, const __false_type&) -- STLport 4.6: insert a copy of each element of the range
++// Leaf: ??$_M_insert_dispatch@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@std@@@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXU?$_List_iterator@VCOpinionTransientOffset@@U?$_Nonconst_traits@VCOpinionTransientOffset@@@std@@@1@U?$_List_iterator@VCOpinionTransientOffset@@U?$_Const_traits@VCOpinionTransientOffset@@@std@@@1@1ABU__false_type@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00471C40, 57 bytes, compiled for size.
++// Identity: called by the range insert 0x00471C19 only, from list::operator= 0x00471B73; it calls _M_create_node 0x00471C79. Same function as before,
++//   now with the two-argument list type and STLport's iterator traits.
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_BUY_FROM_SELLER_LIST_INSERT_PASS30
++#define FABLE_RETAIL_STLP_LIST_CREATE_NODE_NOINLINE
+ #include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
+ #pragma optimize("s", on)
+-
+-class COpinionTransientOffset { public:                    // PDB 24 bytes
+-    long  Opinion;                                  // +0x00 EOpinion
+-    float OffsetPerFrameRunIn;                      // +0x04
+-    long  FramesToRunIn;                            // +0x08
+-    long  FramesOfCappedPeak;                       // +0x0C
+-    float OffsetPerFrameRunOut;                     // +0x10
+-    long  FramesToRunOut;                           // +0x14
+-};
+-
+-namespace std {
+-struct __false_type { };
+-
+-struct _List_node_base {
+-    _List_node_base* _M_next;                       // +0x00
+-    _List_node_base* _M_prev;                       // +0x04
+-};
+-template <class T> struct _List_node : _List_node_base {
+-    T _M_data;                                      // +0x08
+-};
+-
+-template <class T> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* x) : _M_node(x) { }
+-    _List_iterator(const _List_iterator& x) : _M_node(x._M_node) { }
+-    T& operator*() const { return static_cast<_List_node<T>*>(_M_node)->_M_data; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-    bool operator!=(const _List_iterator& y) const { return _M_node != y._M_node; }
+-};
+-
+-template <class T> class list {
+-public:
+-    typedef _List_iterator<T> iterator;
+-    typedef _List_iterator<T> const_iterator;
+-    _List_node_base* _M_node;                       // +0x00 the header node
+-    _List_node<T>* _M_create_node(const T& x);     // 0x00471C79
+-    FABLE_FORCEINLINE iterator insert(iterator position, const T& x)
+-    {
+-        _List_node<T>* tmp = _M_create_node(x);
+-        _List_node_base* n = position._M_node;
+-        _List_node_base* p = n->_M_prev;
+-        tmp->_M_next = n;
+-        tmp->_M_prev = p;
+-        p->_M_next = tmp;
+-        n->_M_prev = tmp;
+-        return tmp;
+-    }
+-    template <class InputIter>
+-    void _M_insert_dispatch(iterator position, InputIter first, InputIter last, const __false_type&)
+-    {
+-        for (; first != last; ++first)
+-            insert(position, *first);
+-    }
+-};
+-
+-template void list<COpinionTransientOffset>::_M_insert_dispatch(iterator position, const_iterator first, const_iterator last,
+-                                                                const __false_type&);
+-}
+\ No newline at end of file
++typedef std::list<COpinionTransientOffset> TTransientOffsets;
++template void TTransientOffsets::_M_insert_dispatch<TTransientOffsets::const_iterator>(TTransientOffsets::iterator, TTransientOffsets::const_iterator, TTransientOffsets::const_iterator, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/47/stdlistCOpinionTransientOffset_pushback_00479449.cpp b/rebuild/src/compiled/00/47/stdlistCOpinionTransientOffset_pushback_00479449.cpp
+index 107f6e8553..22374c75f8 100644
+--- a/rebuild/src/compiled/00/47/stdlistCOpinionTransientOffset_pushback_00479449.cpp
++++ b/rebuild/src/compiled/00/47/stdlistCOpinionTransientOffset_pushback_00479449.cpp
+@@ -1,68 +1,18 @@
+-// std::list<COpinionTransientOffset>::push_back(const COpinionTransientOffset& x) -- STLport list append: build the node, link it in front of the sentinel
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00479449, 29 bytes, `ret 4`.
+-// Callees: _M_create_node @ 0x00471C79 (malloc(0x20) + placement copy of the 0x18-byte value at node+8;
+-//          landed as global_Alloc_00471c79, it never reads `this`).
+-// Shape: STLport 4.x `push_back(x) { insert(end(), x); }` with `insert` inlined: end() (the sentinel word at
+-// this+0) is read into esi BEFORE the node is created because it is the by-value position argument; then
+-// `prev = pos->_M_prev` into a local, next/prev of the new node, prev->next, pos->prev (STLport store order).
+-// The manifest label "LinkedList_Insert_CDanyalTestScriptsData" is propagated; the body is shared by every
+-// list whose element copy goes through 0x00471C79 (four call sites: 0x004793EA, 0x00682198, 0x006821CF,
+-// 0x0068344F). The element is named after the 0x004793EA caller (COpinionTransientOffset::TransferBinaryIn).
+-// Pragma: optimize("s") (the pass-through `push dword ptr [esp+8]`); the size TU only inlines insert/end when
+-// they are `__forceinline`.
+-// Leaf: push_back
++// std::list<COpinionTransientOffset>::push_back(const COpinionTransientOffset&) -- STLport 4.6: insert(end(), x)
++// Leaf: ?push_back@?$list@VCOpinionTransientOffset@@V?$allocator@VCOpinionTransientOffset@@@std@@@std@@QAEXABVCOpinionTransientOffset@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00479449, 29 bytes, compiled for size.
++// Identity: called by 0x00479369, 0x00682140 (twice) and 0x00682810; insert() is expanded in it and _M_create_node 0x00471C79 is called. Same function
++//   as before, now with the two-argument list type.
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_BUY_FROM_SELLER_LIST_INSERT_PASS30
++#define FABLE_RETAIL_STLP_LIST_CREATE_NODE_NOINLINE
+ #include "fable_compiler.h"
++#include "stlport/fable_containers.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
+ #pragma optimize("s", on)
+-
+-class COpinionTransientOffset { public:
+-    unsigned char _data[0x18];          // opaque 24-byte record (only copied by the out-of-line node builder)
+-};
+-
+-namespace std {
+-
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;
+-};
+-
+-template <class _Tp> struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* x) : _M_node(x) { }
+-    _List_iterator(const _List_iterator& x) : _M_node(x._M_node) { }
+-};
+-
+-template <class _Tp> class list {
+-public:
+-    typedef _List_node<_Tp> _Node;
+-    typedef _List_iterator<_Tp> iterator;
+-
+-    _List_node_base* _M_node;           // +0x00 sentinel
+-
+-    _Node* _M_create_node(const _Tp& x);                   // 0x00471C79
+-    FABLE_FORCEINLINE iterator end() { return iterator(_M_node); }
+-    FABLE_FORCEINLINE iterator insert(iterator position, const _Tp& x)
+-    {
+-        _Node* tmp = _M_create_node(x);
+-        _List_node_base* n = position._M_node;
+-        _List_node_base* p = n->_M_prev;
+-        tmp->_M_next = n;
+-        tmp->_M_prev = p;
+-        p->_M_next = tmp;
+-        n->_M_prev = tmp;
+-        return iterator(tmp);
+-    }
+-    void push_back(const _Tp& x);
+-};
+-
+-template <class _Tp> void list<_Tp>::push_back(const _Tp& x)
+-{
+-    insert(end(), x);
+-}
+-
+-template void list<COpinionTransientOffset>::push_back(const COpinionTransientOffset&);
+-
+-}
+\ No newline at end of file
++template void std::list<COpinionTransientOffset>::push_back(const COpinionTransientOffset&);
+diff --git a/rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_InformOfDeed_00682810.cpp b/rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_InformOfDeed_00682810.cpp
+index f5c05b50ef..68e6826bfc 100644
+--- a/rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_InformOfDeed_00682810.cpp
++++ b/rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_InformOfDeed_00682810.cpp
+@@ -127,6 +127,8 @@
+ #include "engine/COpinionPersonalityDef.h"
+ #include "engine/CTCCreatureOpinionOfHero.h"
+ #include "engine/ThingAlive.h"
++// push_back 0x00479449 is out of line in retail and this row only calls it: declared as instantiated elsewhere, so that the object holds no copy of its own (it would be speed code, the home is size code)
++extern template void std::list<COpinionTransientOffset>::push_back(const COpinionTransientOffset&);
+ // IS_THING_ALIVE<T> (engine/ThingAlive.h): retail calls the <CThingAICreature*> COMDAT 0x004A88F0 (2 sites) and the
+ // <CIntelligentPointer<CThing> > COMDAT 0x004CC340 (3 sites) and expands the <CThing*> tests of hero_thing inline.
+ 
+diff --git a/rebuild/tests/00/47/CPersistTraitsstdlistCOpinionTransientOffset_TransferBinaryOut_0047931e_test.cpp b/rebuild/tests/00/47/CPersistTraitsstdlistCOpinionTransientOffset_TransferBinaryOut_0047931e_test.cpp
+index 7e41dfc3f0..fdbc54f61b 100644
+--- a/rebuild/tests/00/47/CPersistTraitsstdlistCOpinionTransientOffset_TransferBinaryOut_0047931e_test.cpp
++++ b/rebuild/tests/00/47/CPersistTraitsstdlistCOpinionTransientOffset_TransferBinaryOut_0047931e_test.cpp
+@@ -1,153 +1,52 @@
++// Behaviour test for 0x0047931E CPersistTraits<std::list<COpinionTransientOffset> >::TransferBinaryOut(CDataOutputStream&, const std::list<COpinionTransientOffset>&):
++// writes the count, then each 0x18-byte record in list order; an empty list writes the count 0 alone.
+ #include <stdio.h>
+-#include <string.h>
+-
+-// ---- Mock circular doubly-linked list node/container: value at +0x8 ----
+-struct OpinionNode
+-{
+-    OpinionNode* next;          // +0x00
+-    OpinionNode* prev;          // +0x04
+-    unsigned char value[0x18];  // +0x08
+-};
+-
+-struct OpinionList
+-{
+-    OpinionNode* head;          // +0x00  sentinel pointer
+-};
+-
+-// Recording state for verification.
+-namespace
+-{
+-    const int    MAX_REC = 8;
+-    const void*  g_recSrc[MAX_REC];
+-    int          g_recLen[MAX_REC];
+-    int          g_recCount;
+-    unsigned int g_lastCount;
+-    void*        g_sizeThis;
+-    void*        g_putThis;
+-    unsigned int g_fakeSize;
+-
+-    void Reset()
+-    {
+-        memset(g_recSrc, 0, sizeof(g_recSrc));
+-        memset(g_recLen, 0, sizeof(g_recLen));
+-        g_recCount = 0;
+-        g_lastCount = 0;
+-        g_sizeThis = 0;
+-        g_putThis = 0;
+-    }
+-}
+-
+-// ---- Stream must match the source's layout and NAME exactly: 5 virtuals
+-//      (TransferBytes = slot 4), plus a non-virtual PutCount.  source.obj leaves
+-//      OpinionStream::PutCount (?PutCount@OpinionStream@@QAEXI@Z) undefined and
+-//      mangles the target's OpinionStream* parameter as PAUOpinionStream@@; giving
+-//      this struct the identical name + members makes both the callee definition
+-//      and the target's mangled reference resolve on the fallback link. ----
+-struct OpinionStream
+-{
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
++#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
++#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTTRAITS_BINARYOUT_CONSTREF
++#include "stlport/fable_containers.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
++typedef std::list<COpinionTransientOffset> COffsets;
++template<> void CPersistTraits<COffsets>::TransferBinaryOut(CDataOutputStream& os, const COffsets& value);   // the row
++template unsigned int std::list<COpinionTransientOffset>::size() const;                                       // 0x00479359, the header's body
++
++static int g_writes = 0, g_counts = 0;
++static long g_count = -1, g_sizes[8];
++static const void* g_data[8];
++static void* g_this = 0;
++// Stands for 0x00993EB0
++void CDataOutputStream::WriteSLONG(long value) { g_this = this; g_count = value; ++g_counts; }
++
++struct FakeStream {   // the stream's table: Write is slot 4
+     virtual void v0() {}
+     virtual void v1() {}
+     virtual void v2() {}
+     virtual void v3() {}
+-    virtual void TransferBytes(const void* src, int len)
+-    {
+-        if (g_recCount < MAX_REC)
+-        {
+-            g_recSrc[g_recCount] = src;
+-            g_recLen[g_recCount] = len;
+-        }
+-        ++g_recCount;
+-    }
+-    // Non-virtual member the source calls directly (reloc-masked rel32 call).
+-    // Declared here, DEFINED out-of-line below so it is always emitted into
+-    // test.obj (an inline body would be discarded because the test never calls it).
++    virtual void Write(const void* data, long size) { if (g_writes < 8) { g_data[g_writes] = data; g_sizes[g_writes] = size; } ++g_writes; }
+ };
++struct Node { Node* next; Node* prev; unsigned char value[0x18]; };
+ 
+-// Out-of-line so this definition satisfies source.obj's undefined
+-// ?PutCount@OpinionStream@@QAEXI@Z even though the test never calls PutCount itself.
+-// Naming (NF443, 2026-11-25; NF438 q2): the callee stub follows the row's rebind to the PDB spelling
+-// ?WriteSLONG@CDataOutputStream@@QAEXJ@Z (was ?PutCount@OpinionStream@@QAEXI@Z).
+-class CDataOutputStream { public: void WriteSLONG(long count); };
+-void CDataOutputStream::WriteSLONG(long count)
+-{
+-    g_lastCount = (unsigned int)count;
+-    g_putThis = reinterpret_cast<OpinionStream*>(this);
+-}
+-
+-// ---- Reloc-masked helper stub (matches the source's extern "C" __fastcall decl:
+-//      undefined symbol @OpinionList_Size_0047931e@4) ----
+-extern "C" unsigned int __fastcall OpinionList_Size_0047931e(OpinionList* list)
++int main(void)
+ {
+-    g_sizeThis = list;
+-    return g_fakeSize;
++    static Node head, a, b;
++    head.next = &a; a.next = &b; b.next = &head;
++    head.prev = &b; b.prev = &a; a.prev = &head;
++    Node* storage = &head;                      // the list is one word: the sentinel pointer
++    FakeStream fake; char traits[4];
++    CDataOutputStream& stream = *(CDataOutputStream*)(void*)&fake;
++    ((CPersistTraits<COffsets>*)(void*)traits)->TransferBinaryOut(stream, *(const COffsets*)(const void*)&storage);
++    bool ok = sizeof(COffsets) == 4 && sizeof(COpinionTransientOffset) == 0x18 && g_this == (void*)&fake && g_counts == 1 && g_count == 2 && g_writes == 2
++        && g_data[0] == a.value && g_sizes[0] == 0x18 && g_data[1] == b.value && g_sizes[1] == 0x18;
++    head.next = head.prev = &head; g_writes = g_counts = 0; g_count = -1;
++    ((CPersistTraits<COffsets>*)(void*)traits)->TransferBinaryOut(stream, *(const COffsets*)(const void*)&storage);
++    ok = ok && g_counts == 1 && g_count == 0 && g_writes == 0;
++    printf(ok ? "CPERSISTTRAITS_OPINION_TRANSFER_OUT_TEST PASS\n" : "CPERSISTTRAITS_OPINION_TRANSFER_OUT_TEST FAIL\n");
++    return ok ? 0 : 1;
+ }
+-
+-// The function under test is DEFINED in source_cpp, declared there WITHOUT
+-// extern "C", so it mangles as
+-//   ?CPersistTraits_OpinionList_TransferBinaryOut_0047931e@@YIXPAX0PAUOpinionStream@@PAUOpinionList@@@Z
+-// Declare it here with the IDENTICAL C++ signature (plain __fastcall, same struct
+-// names) so this reference produces that same mangled symbol and resolves to the
+-// source.obj definition on the fallback link.  (No extern "C" here -- that was the
+-// LINK_FAIL: it produced @...@16 which source.obj never defines.)
+-void __fastcall
+-CPersistTraits_OpinionList_TransferBinaryOut_0047931e(
+-    void* self_ecx, void* edx, OpinionStream* stream, OpinionList* list);
+-
+-int main()
+-{
+-    OpinionStream stream;
+-
+-    // Populated list: sentinel + two value nodes, circular.
+-    OpinionNode sentinel, a, b;
+-    memset(&sentinel, 0, sizeof(sentinel));
+-    memset(&a, 0, sizeof(a));
+-    memset(&b, 0, sizeof(b));
+-    a.value[0] = 0xAA;
+-    b.value[0] = 0xBB;
+-    sentinel.next = &a;   sentinel.prev = &b;
+-    a.next = &b;          a.prev = &sentinel;
+-    b.next = &sentinel;   b.prev = &a;
+-    OpinionList list;
+-    list.head = &sentinel;
+-
+-    Reset();
+-    g_fakeSize = 2;
+-    CPersistTraits_OpinionList_TransferBinaryOut_0047931e(
+-        (void*)0xF00D, (void*)0, &stream, &list);
+-
+-    bool okPopulated =
+-        g_sizeThis == &list &&
+-        g_putThis == &stream &&
+-        g_lastCount == 2 &&
+-        g_recCount == 2 &&
+-        g_recSrc[0] == a.value && g_recLen[0] == 0x18 &&
+-        g_recSrc[1] == b.value && g_recLen[1] == 0x18;
+-
+-    // Empty list: sentinel points to itself.
+-    OpinionNode emptySentinel;
+-    memset(&emptySentinel, 0, sizeof(emptySentinel));
+-    emptySentinel.next = &emptySentinel;
+-    emptySentinel.prev = &emptySentinel;
+-    OpinionList emptyList;
+-    emptyList.head = &emptySentinel;
+-
+-    Reset();
+-    g_fakeSize = 0;
+-    CPersistTraits_OpinionList_TransferBinaryOut_0047931e(
+-        (void*)0xF00D, (void*)0, &stream, &emptyList);
+-
+-    bool okEmpty =
+-        g_sizeThis == &emptyList &&
+-        g_putThis == &stream &&
+-        g_lastCount == 0 &&
+-        g_recCount == 0;
+-
+-    if (!okPopulated || !okEmpty)
+-    {
+-        printf("CPERSISTTRAITS_OPINION_TRANSFER_OUT_TEST FAIL\n");
+-        return 1;
+-    }
+-
+-    printf("CPERSISTTRAITS_OPINION_TRANSFER_OUT_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
