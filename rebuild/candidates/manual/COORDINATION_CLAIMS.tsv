@@ -3462,3 +3462,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CWorldMap.h	naming	claimed	plans K1_H and K1_15: add-only opt-in
 2026-12-23	B	rebuild/include/engine/CTCTextureDecal.h	naming	claimed	plans K1_H and K1_15: add-only opt-in
 2026-12-23	B	rebuild/include/engine/CEngineTextureDecal_STLHelpers.h	naming	claimed	plans K1_H and K1_15: add-only opt-in
+2026-12-23	B	0041c830,00567a40,0082e250,005ee0e7	naming	claimed	plans K1_H and K1_16 of the original lists
