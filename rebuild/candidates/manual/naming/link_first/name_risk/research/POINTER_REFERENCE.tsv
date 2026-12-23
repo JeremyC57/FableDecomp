@@ -1,0 +1,70 @@
+row	name_used	pdb_name	claim	lists_with_the_pdb_name	lists_that_touch_the_row
+00408c90	?GetAssignedInputForAction@CUserProfileManager@@QAE_NW4EGameAction@@_NPAVCActionInputControl@@@Z	?GetAssignedInputForAction@CUserProfileManager@@QAE_NW4EGameAction@@_NAAVCActionInputControl@@@Z	free/-		
+004671ca	?TransferBinaryIn@?$CPersistTraits@VCBrainBehaviour@@@@QAEXPAVCMemoryDataInputStream@@PAVCBrainBehaviour@@@Z	?TransferBinaryIn@?$CPersistTraits@VCBrainBehaviour@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainBehaviour@@@Z	free/-		RS6
+0047cf3f	?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXPAVCMemoryDataInputStream@@PAVC3DVector@@@Z	?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC3DVector@@@Z	free/-	RS6	RS6
+0047df8a	??0CTCInGameMenu@@QAE@PAVCThing@@@Z	??0CTCInGameMenu@@QAE@AAVCThing@@@Z	free/-		RS2+RS6
+004dc991	??0CTCShotDefinitionProjectile@NThingShot@@QAE@PAVCThing@@@Z	??0CTCShotDefinitionProjectile@NThingShot@@QAE@AAVCThing@@@Z	B/done	RS6	RS2+RS6
+0056ac10	??0CTCBoastUI@@QAE@PAVCThing@@@Z	??0CTCBoastUI@@QAE@AAVCThing@@@Z	free/-		RS2+RS6
+0059eb0c	??0CTCInventoryTrade@@QAE@PAVCThing@@@Z	??0CTCInventoryTrade@@QAE@AAVCThing@@@Z	free/-		RS2+RS6
+005ec8a0	??0CTCTavernGame@@QAE@PAVCThing@@@Z	??0CTCTavernGame@@QAE@AAVCThing@@@Z	B/claimed		RS2
+00614af0	?TransferBinaryIn@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXPAVCMemoryDataInputStream@@PAVCUIMiniMapMarker@CTCInventoryMap@@@Z	?TransferBinaryIn@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCMemoryDataInputStream@@AAVCUIMiniMapMarker@CTCInventoryMap@@@Z	free/-		RS6
+00638540	?Init@CThingMapManager@NThingMap@@QAEXPAVCWorld@@J@Z	?Init@CThingMapManager@NThingMap@@QAEXAAVCWorld@@J@Z	free/-		RS6
+006859f0	?TransferOut@?$CPersistTraits@VCOpinionTransientOffset@@@@QAEXPAVCPersistContext@@AAVCCharString@@ABVCOpinionTransientOffset@@@Z	?TransferOut@?$CPersistTraits@VCOpinionTransientOffset@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCOpinionTransientOffset@@@Z	free/-		RS6
+00693b30	??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	A/done	RS6	RS5+RS6
+006ddae0	??0CTCTrophy@@QAE@PAVCThing@@@Z	??0CTCTrophy@@QAE@AAVCThing@@@Z	free/-		RS2
+006e7630	??0CScriptGameResourceObjectMovie@@QAE@PAVCGameScriptInterface@@_N@Z	??0CScriptGameResourceObjectMovie@@QAE@AAVCGameScriptInterface@@_N@Z	free/-		RS5
+007026a0	??0CTCQuestCard@@QAE@PAVCThing@@@Z	??0CTCQuestCard@@QAE@AAVCThing@@@Z	free/-		RS6
+007266c0	??0CTCPhysicsNavigator@@QAE@PAVCThing@@@Z	??0CTCPhysicsNavigator@@QAE@AAVCThing@@@Z	free/-		RS2
+00741b60	??0CModeDragonHover@NCreatureMode@@QAE@PAVCThing@@@Z	??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@@Z	free/-		RS3+RS6
+007710d0	??0CTCDegradableBarrier@@QAE@PAVCThing@@@Z	??0CTCDegradableBarrier@@QAE@AAVCThing@@@Z	free/-		RS2+RS6
+0077c3e0	??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@PAVCThing@@@Z	??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@AAVCThing@@@Z	free/-		RS2+RS6
+007a66a0	??0CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAE@PAVCThing@@@Z	??0CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAE@AAVCThing@@@Z	free/-		RS2+RS6
+007bf460	??0CTCShotDefinitionBase@NThingShot@@QAE@PAVCThing@@@Z	??0CTCShotDefinitionBase@NThingShot@@QAE@AAVCThing@@@Z	free/-	RS2	RS2+RS6
+007d09c0	??0CTCTavernGameShoveHaPenny@@QAE@PAVCThing@@@Z	??0CTCTavernGameShoveHaPenny@@QAE@AAVCThing@@@Z	B/claimed		RS2
+007e14c0	??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@PAVCThing@@@Z	??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@AAVCThing@@@Z	free/-		RS2+RS6
+007e2730	??0CTCFineDialogue@@QAE@PAVCThing@@@Z	??0CTCFineDialogue@@QAE@AAVCThing@@@Z	free/-		RS2
+00842740	??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@11J_NJJ@Z	??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@11J_NJJ@Z	free/-		RS2+RS6
+00843790	??0CCreatureAction_DowseFire@@QAE@PAVCThingAICreature@@PAVCThingBuilding@@K@Z	??0CCreatureAction_DowseFire@@QAE@AAVCThingAICreature@@AAVCThingBuilding@@K@Z	free/-		RS2+RS3+RS5+RS6
+008530b0	??0CScriptModuleOpenChest@NCameraModes@@QAE@PBVCThing@@0J@Z	??0CScriptModuleOpenChest@NCameraModes@@QAE@ABVCThing@@0J@Z	free/-		RS3+RS5
+00853190	??0CScriptModuleOpenGate@NCameraModes@@QAE@PBVCThing@@J@Z	??0CScriptModuleOpenGate@NCameraModes@@QAE@ABVCThing@@J@Z	free/-		RS3+RS5
+00857f30	??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	B/claimed	RS3+RS6	RS3+RS5+RS6
+0085bb10	??0CCreatureActionHero180RunningTurn@@QAE@PAVCThingCreatureBase@@ABVC3DVector@@@Z	??0CCreatureActionHero180RunningTurn@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@@Z	free/-		RS2
+0088ba40	?ForceReset@CAIBrain@@QAE_NPAVCBrainOutput@@@Z	?ForceReset@CAIBrain@@QAE_NAAVCBrainOutput@@@Z	free/-		RS6
+008b9150	??0CCreatureAction_ScreamerDrainOutOf@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z	free/-		RS2
+008bb320	??0CCreatureAction_FinishWillForceSpell@@QAE@PAVCThingCreatureBase@@J@Z	??0CCreatureAction_FinishWillForceSpell@@QAE@AAVCThingCreatureBase@@J@Z	free/-		RS2
+008bbe40	??0CCreatureAction_BuildHealLifeSpell@@QAE@PAVCThingCreatureBase@@_N@Z	??0CCreatureAction_BuildHealLifeSpell@@QAE@AAVCThingCreatureBase@@_N@Z	free/-		RS2
+008bbeb0	??0CCreatureAction_FinishHealLifeSpell@@QAE@PAVCThingCreatureBase@@_N@Z	??0CCreatureAction_FinishHealLifeSpell@@QAE@AAVCThingCreatureBase@@_N@Z	free/-		RS2
+008bc5e0	??0CCreatureAction_CastWillReclaimUndeadFollower@@QAE@PAVCThingCreatureBase@@PAVCThingGameObject@@@Z	??0CCreatureAction_CastWillReclaimUndeadFollower@@QAE@AAVCThingCreatureBase@@AAVCThingGameObject@@@Z	free/-		RS2+RS6
+008c2cb0	??0CCreatureAction_BriarRoseConcentrateOutof@@QAE@PAVCThingCreatureBase@@0@Z	??0CCreatureAction_BriarRoseConcentrateOutof@@QAE@AAVCThingCreatureBase@@0@Z	free/-		RS2+RS6
+008c5b30	??0CCreatureAction_WaspQueenDie@@QAE@PAVCThingCreatureBase@@J@Z	??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z	free/-		RS2
+008c95b0	??0CCreatureAction_BanditKingUnstuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	B/claimed		RS2+RS6
+008c9620	??0CCreatureAction_BanditKingUnstuck@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z	free/-		RS2
+008cbca0	??0CCreatureAction_SummonerFlameSlice@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_SummonerFlameSlice@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	B/claimed		RS2+RS6
+008ccbd0	??0CCreatureAction_BalverineDropInFromSky@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@@Z	B/claimed		RS2+RS6
+008ccc10	??0CCreatureAction_BalverineDropInFromSky@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	B/claimed		RS2+RS6
+008cdef0	??0CCreatureAction_CastTimeSpell@@QAE@PAVCThingCreatureBase@@_NABVCCharString@@@Z	??0CCreatureAction_CastTimeSpell@@QAE@AAVCThingCreatureBase@@_NABVCCharString@@@Z	free/-		RS2
+008cdf40	??0CCreatureAction_CastTimeSpell@@QAE@PAVCThingCreatureBase@@ABVCCharString@@@Z	??0CCreatureAction_CastTimeSpell@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z	free/-		RS2
+008ce340	??0CCreatureAction_CastBattleCharge@@QAE@PAVCThingCreatureBase@@ABVC3DVector@@MJ@Z	??0CCreatureAction_CastBattleCharge@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@MJ@Z	free/-		RS2
+008ce4b0	??0CCreatureAction_BattleChargeImpact@@QAE@PAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z	??0CCreatureAction_BattleChargeImpact@@QAE@AAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z	free/-		RS2
+008ce570	??0CCreatureAction_BattleChargeMiss@@QAE@PAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z	??0CCreatureAction_BattleChargeMiss@@QAE@AAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z	free/-		RS2
+008ce900	??0CCreatureAction_CastSkillMultiArrow@@QAE@PAVCThingCreatureBase@@J@Z	??0CCreatureAction_CastSkillMultiArrow@@QAE@AAVCThingCreatureBase@@J@Z	free/-		RS2
+008d8620	??0CModeDragonFireBeam@NCreatureMode@@QAE@PAVCThing@@@Z	??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@@Z	free/-		RS3
+008ddfb0	??0CModeDragonStrafe@NCreatureMode@@QAE@PAVCThing@@MMMM@Z	??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@MMMM@Z	free/-		RS3+RS6
+008e49c0	??0CCreatureAction_SnapDragonOutOf@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_SnapDragonOutOf@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	B/claimed		RS2+RS6
+008f4cb0	??0CCreatureAction_DragonFlight@@QAE@PAVCThingCreatureBase@@ABVCCharString@@@Z	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z	free/-		RS2
+008f4d00	??0CCreatureAction_DragonFlight@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z	B/claimed		RS2+RS6
+008f4d60	??0CCreatureAction_DragonFlight@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@@Z	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@@Z	free/-		RS2
+008f4ef0	??0CCreatureAction_DragonRetreat@@QAE@PAVCThingCreatureBase@@ABVCCharString@@@Z	??0CCreatureAction_DragonRetreat@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z	free/-		RS2
+008f4f40	??0CCreatureAction_DragonSwoop@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@22@Z	??0CCreatureAction_DragonSwoop@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@22@Z	free/-		RS2
+0090a760	??0CCreatureAction_ForcePushInto@@QAE@PAVCThingCreatureBase@@_N@Z	??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z	free/-		RS2
+00916590	??0CCreatureAction_PickUpGoods@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z	??0CCreatureAction_PickUpGoods@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z	free/-		RS2+RS6
+00922ee0	??0CCreatureAction_RemoveFoodFromTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_RemoveFoodFromTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	free/-		RS2+RS6
+00962920	??0CCreatureAction_IceTrollIcicleAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	B/claimed		RS2+RS6
+0096c010	??0CCreatureAction_WhisperJumpIntoSky@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_WhisperJumpIntoSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	B/claimed		RS2+RS6
+009e7f00	?TransferOut@?$CPersistTraits@VC2DVector@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVC2DVector@@@Z	?TransferOut@?$CPersistTraits@VC2DVector@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVC2DVector@@@Z	free/-		
+009f1650	?AddEvent@CGameEventPackage@@QAEXABVCGameEvent@@@Z	?AddEvent@CGameEventPackage@@QAEXPBVCGameEvent@@@Z	free/-		
+00a2e5b0	?LoadBinary@C3DGeneratorObject@@QAEXPAVCMemoryDataInputStream@@@Z	?LoadBinary@C3DGeneratorObject@@QAEXAAVCMemoryDataInputStream@@@Z	free/-		
+00a5c300	?GFClear4DVectors@NVectorMath@@YAXPAVC4DVector@@KPBV2@@Z	?GFClear4DVectors@NVectorMath@@YAXPAVC4DVector@@KABV2@@Z	free/-		
+00ac3e00	??0C3DClothPrimitive@@QAE@PBVC3DMeshFileClothChunk@@@Z	??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z	C/claimed		
+00aed2f0	?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMPBVCEnginePrimitivePrepareInfo@@@Z	?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMABVCEnginePrimitivePrepareInfo@@@Z	free/-		RS5
+00b94d30	?AddPrimitive@CEngineScene@@QAEXPAVCEngineInternalPrimitiveBase@@K@Z	?AddPrimitive@CEngineScene@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z	free/-		
