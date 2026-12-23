@@ -1875,3 +1875,7 @@ against CODAApi.lib, or stay compiled C++?
   The cause was the spelling of two inlines between the test and the setter, C3DVector::Normalise and GFFastOneOverSqrt. Written as the
   FableWin donor's text (0x01ACDFD0 / 0x01ACE0A0) through existing C3DVector.h opt-ins, the row is RELOCATION_MATCH. Other opt-in sets
   also match; the donor-text set was chosen because it has direct evidence (coordinator ruling in the kit README).
+
+## 2026-12-23: two functions of Fable.exe that the catalog does not know
+0x00C0A490 and 0x00C0A4D0 (18 bytes each, read in the exe): `mov eax,ecx; mov ecx,[esp+4]; mov [eax+4],ecx; mov [eax],table; ret 4`, the constructors of the two keyed list bases (tables 0x012B1D50 and 0x012B1D98, libpk). No direct call or jump in .text reaches either.
+They are in no catalog row, no coverage file and no oracle table, so "all known functions match" does not count them. After NE3_ITEM_LISTS_1 the shared header has the class they belong to: two small rows for NE4. Worth one sweep for more such uncalled bodies between known functions.

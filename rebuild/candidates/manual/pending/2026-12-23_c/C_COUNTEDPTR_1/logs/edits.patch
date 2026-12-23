@@ -1,0 +1,495 @@
+diff --git a/rebuild/src/compiled/00/99/CASoundManager_CASoundManager_00991910.cpp b/rebuild/src/compiled/00/99/CASoundManager_CASoundManager_00991910.cpp
+index a9ca9aa6b6..1606b61057 100644
+--- a/rebuild/src/compiled/00/99/CASoundManager_CASoundManager_00991910.cpp
++++ b/rebuild/src/compiled/00/99/CASoundManager_CASoundManager_00991910.cpp
+@@ -20,6 +20,7 @@
+ // null test feeds Reset; the counted pointer's operator-> re-reads Data for each use.
+ // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+ //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CResourceBank 0x00991E00): only declared here
+ #include <stddef.h>
+ 
+ void* __cdecl operator new(size_t size);       // 0x00BFEA1A
+diff --git a/rebuild/src/compiled/00/9a/CBankFileManager_OpenRetailBank_009a8840.cpp b/rebuild/src/compiled/00/9a/CBankFileManager_OpenRetailBank_009a8840.cpp
+index 62d39e3f98..9f0fb1c35c 100644
+--- a/rebuild/src/compiled/00/9a/CBankFileManager_OpenRetailBank_009a8840.cpp
++++ b/rebuild/src/compiled/00/9a/CBankFileManager_OpenRetailBank_009a8840.cpp
+@@ -18,6 +18,7 @@
+ // Stream reads are the __forceinline CDataInputStream::Read / ReadULONG (the 64-bit position range test before the chunk copy).
+ // Layout: fable_retail_banks.h retail branch (FABLE_RETAIL_CBANKFILEMANAGER), engine/CDiskFileWin32.h default ctor
+ // (FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR), fable_threaded_file.h retail CThreadedFile (FABLE_RETAIL_CTHREADEDFILE).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CThreadedFile 0x009A9040): only declared here
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CAFILE
+diff --git a/rebuild/src/compiled/00/9a/CCountedPointer_CCountedPointer_009a9b60.cpp b/rebuild/src/compiled/00/9a/CCountedPointer_CCountedPointer_009a9b60.cpp
+index 0eb9e40383..4d8f2a4f62 100644
+--- a/rebuild/src/compiled/00/9a/CCountedPointer_CCountedPointer_009a9b60.cpp
++++ b/rebuild/src/compiled/00/9a/CCountedPointer_CCountedPointer_009a9b60.cpp
+@@ -6,6 +6,7 @@
+ //   `CCountedPointer<CDiskFileWin32> disk_file(new CDiskFileWin32)` (0x009A8890), which binds this spelling. The count block's deleter
+ //   0x009A9030 is CCountedPointer<CDiskFileWin32>::DeleteData (catalog name; FableWin.pdb ?DeleteData@?$CCountedPointer@VCDiskFileWin32@@@@SIXPAX@Z).
+ // Member: the in-class (T*) constructor of engine/CCountedPointer.h, emitted out of line as its own COMDAT (the 0x00695880 recipe).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CDiskFileWin32 0x009A9030): only declared here
+ #include "engine/CCountedPointer.h"
+ class CDiskFileWin32;
+ template CCountedPointer<CDiskFileWin32>::CCountedPointer(CDiskFileWin32*);
+diff --git a/rebuild/src/compiled/00/9a/CCountedPointer_CCountedPointer_009a9d10.cpp b/rebuild/src/compiled/00/9a/CCountedPointer_CCountedPointer_009a9d10.cpp
+index 9acb0bf72a..54f723a873 100644
+--- a/rebuild/src/compiled/00/9a/CCountedPointer_CCountedPointer_009a9d10.cpp
++++ b/rebuild/src/compiled/00/9a/CCountedPointer_CCountedPointer_009a9d10.cpp
+@@ -7,6 +7,7 @@
+ //   `CCountedPointer<CRetailBank> bank(new CRetailBank)` (0x009A89BE), which binds this spelling. The stored deleter 0x009A90B0 is now
+ //   the relocation CCountedPointer<NBankFileManager::CRetailBank>::DeleteData (no catalog row; the only referencer is this row).
+ // Member: the in-class (T*) constructor of engine/CCountedPointer.h, emitted out of line as its own COMDAT (the 0x00695880 recipe).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (NBankFileManager::CRetailBank 0x009A90B0): only declared here
+ #include "engine/CCountedPointer.h"
+ namespace NBankFileManager { class CRetailBank; }
+ template CCountedPointer<NBankFileManager::CRetailBank>::CCountedPointer(NBankFileManager::CRetailBank*);
+diff --git a/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a6fd0.cpp b/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a6fd0.cpp
+index 83436b919c..68ee9f6849 100644
+--- a/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a6fd0.cpp
++++ b/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a6fd0.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCDisplayManager@@@@QAEXPAVCDisplayManager@@@Z; the body stores CCountedPointer<CDisplayManager>::DeleteData 0x009A6BA0 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CDisplayManager 0x009A6BA0): only declared here
+ #include "engine/CCountedPointer.h"
+ class CDisplayManager;
+ template void CCountedPointer<CDisplayManager>::Reset(CDisplayManager*);
+diff --git a/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a7180.cpp b/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a7180.cpp
+index c89b908a97..3a0d95207b 100644
+--- a/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a7180.cpp
++++ b/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a7180.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCInputManager@@@@QAEXPAVCInputManager@@@Z; the body stores CCountedPointer<CInputManager>::DeleteData 0x009A6BD0 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CInputManager 0x009A6BD0): only declared here
+ #include "engine/CCountedPointer.h"
+ class CInputManager;
+ template void CCountedPointer<CInputManager>::Reset(CInputManager*);
+diff --git a/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a71f0.cpp b/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a71f0.cpp
+index 09e6995dc2..f13fe11845 100644
+--- a/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a71f0.cpp
++++ b/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a71f0.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCGraphicBankManager@@@@QAEXPAVCGraphicBankManager@@@Z; the body stores CCountedPointer<CGraphicBankManager>::DeleteData 0x009A6BE0 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CGraphicBankManager 0x009A6BE0): only declared here
+ #include "engine/CCountedPointer.h"
+ class CGraphicBankManager;
+ template void CCountedPointer<CGraphicBankManager>::Reset(CGraphicBankManager*);
+diff --git a/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a7260.cpp b/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a7260.cpp
+index cd16e155f9..e6ac4f8155 100644
+--- a/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a7260.cpp
++++ b/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a7260.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCMeshBankManager@@@@QAEXPAVCMeshBankManager@@@Z; the body stores CCountedPointer<CMeshBankManager>::DeleteData 0x009A6BF0 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CMeshBankManager 0x009A6BF0): only declared here
+ #include "engine/CCountedPointer.h"
+ class CMeshBankManager;
+ template void CCountedPointer<CMeshBankManager>::Reset(CMeshBankManager*);
+diff --git a/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a7340.cpp b/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a7340.cpp
+index 2edfd6b948..025a351b71 100644
+--- a/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a7340.cpp
++++ b/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a7340.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCFontManager@@@@QAEXPAVCFontManager@@@Z; the body stores CCountedPointer<CFontManager>::DeleteData 0x009A6C10 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CFontManager 0x009A6C10): only declared here
+ #include "engine/CCountedPointer.h"
+ class CFontManager;
+ template void CCountedPointer<CFontManager>::Reset(CFontManager*);
+diff --git a/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a73d0.cpp b/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a73d0.cpp
+index ce353e6b72..872d485b65 100644
+--- a/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a73d0.cpp
++++ b/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a73d0.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCDriveManager@@@@QAEXPAVCDriveManager@@@Z; the body stores CCountedPointer<CDriveManager>::DeleteData 0x009A6C20 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CDriveManager 0x009A6C20): only declared here
+ #include "engine/CCountedPointer.h"
+ class CDriveManager;
+ template void CCountedPointer<CDriveManager>::Reset(CDriveManager*);
+diff --git a/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a9c80.cpp b/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a9c80.cpp
+index 6ae02d31b8..682eb28de0 100644
+--- a/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a9c80.cpp
++++ b/rebuild/src/compiled/00/9a/CCountedPointer_Reset_009a9c80.cpp
+@@ -7,6 +7,7 @@
+ //   spelling. The deleter 0x009A9040 is CCountedPointer<CThreadedFile>::DeleteData (catalog name).
+ // Shape: engine/CCountedPointer.h Reset (the 0x00834E40 recipe): ReleaseData expanded (its trailing Data store is dead), Data = data,
+ //   then the count block for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CThreadedFile 0x009A9040): only declared here
+ #include "engine/CCountedPointer.h"
+ class CThreadedFile;
+ template void CCountedPointer<CThreadedFile>::Reset(CThreadedFile*);
+diff --git a/rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b0470.cpp b/rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b0470.cpp
+index 2d7aa57089..8ea2a6f23c 100644
+--- a/rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b0470.cpp
++++ b/rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b0470.cpp
+@@ -89,6 +89,7 @@ class CSymbolMap { public:                                    // 0x24 bytes
+     void UpdateDirty() const;                          // 0x009E5C30 (Ego_r.pdb / FableWin.pdb)
+ };
+ struct SCountBlock;
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CSymbolMap 0x009B0E90): only declared here
+ #include "engine/CCountedPointer.h"
+ class CResourceList { public:                                 // the manager's base (0x40 bytes with the vptr)
+     virtual void v00();
+diff --git a/rebuild/src/compiled/00/9b/CXMVPlayer_GlobalRegisterPlayer_009bd020.cpp b/rebuild/src/compiled/00/9b/CXMVPlayer_GlobalRegisterPlayer_009bd020.cpp
+index aeea259d16..e81877dc64 100644
+--- a/rebuild/src/compiled/00/9b/CXMVPlayer_GlobalRegisterPlayer_009bd020.cpp
++++ b/rebuild/src/compiled/00/9b/CXMVPlayer_GlobalRegisterPlayer_009bd020.cpp
+@@ -20,6 +20,7 @@
+ // arguments are built in their stack slots right to left (`push ecx ; mov ecx,esp ; push -1 ; push lit`) after the
+ // two bools (false, true); the handle and the flag are stored after the call.
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CCodeSectionManager 0x00413300): only declared here
+ #include "fable_compiler.h"
+ class CCharString {
+ public:
+diff --git a/rebuild/src/compiled/00/9b/CXMVPlayer_StaticLoadXMVCode_009bcf70.cpp b/rebuild/src/compiled/00/9b/CXMVPlayer_StaticLoadXMVCode_009bcf70.cpp
+index eaee0b8fd2..38f66e786c 100644
+--- a/rebuild/src/compiled/00/9b/CXMVPlayer_StaticLoadXMVCode_009bcf70.cpp
++++ b/rebuild/src/compiled/00/9b/CXMVPlayer_StaticLoadXMVCode_009bcf70.cpp
+@@ -16,6 +16,7 @@
+ // static members).
+ // Shape: `if (count == 0) Get().LoadSection(handle); ++count;` -- the increment is the shared tail (`inc dword ptr`).
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CCodeSectionManager 0x00413300): only declared here
+ #include "fable_compiler.h"
+ class CCharString {
+ public:
+diff --git a/rebuild/src/compiled/00/9b/CXMVPlayer_StaticReleaseXMVCode_009bcfc0.cpp b/rebuild/src/compiled/00/9b/CXMVPlayer_StaticReleaseXMVCode_009bcfc0.cpp
+index 8909cb142b..88dd55f4c9 100644
+--- a/rebuild/src/compiled/00/9b/CXMVPlayer_StaticReleaseXMVCode_009bcfc0.cpp
++++ b/rebuild/src/compiled/00/9b/CXMVPlayer_StaticReleaseXMVCode_009bcfc0.cpp
+@@ -17,6 +17,7 @@
+ // Shape: `if (--count == 0) Get().UnloadSection(handle);` (`dec dword ptr ; jne`), then a signed clamp
+ // `if (count < 0) count = 0;` re-reading the count (`jge` over an immediate store).
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CCodeSectionManager 0x00413300): only declared here
+ #include "fable_compiler.h"
+ class CCharString {
+ public:
+diff --git a/rebuild/src/compiled/00/9c/CCountedPointer_CCountedPointer_009c6a70.cpp b/rebuild/src/compiled/00/9c/CCountedPointer_CCountedPointer_009c6a70.cpp
+index eeefc424a3..13d675a896 100644
+--- a/rebuild/src/compiled/00/9c/CCountedPointer_CCountedPointer_009c6a70.cpp
++++ b/rebuild/src/compiled/00/9c/CCountedPointer_CCountedPointer_009c6a70.cpp
+@@ -7,6 +7,7 @@
+ //   CCountedPointer<CCreatureActionBase> 0x00695880), T the nested class of engine/CFileInstaller.h: Ego_r.pdb 0x00B149F0 + FableWin.pdb
+ //   0x0304CAB0 ??0?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@QAE@PBVCFileInfo@CFileInstaller@@@Z; its landed caller AddFile
+ //   0x009C47A0 already binds this symbol.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (const CFileInstaller::CFileInfo 0x009C6640): only declared here
+ #include "engine/CCountedPointer.h"
+ #include "engine/CFileInstaller.h"
+ 
+diff --git a/rebuild/src/compiled/00/9d/CBankFileAsync_OpenFileReadOnly_009d5820.cpp b/rebuild/src/compiled/00/9d/CBankFileAsync_OpenFileReadOnly_009d5820.cpp
+index 1bb02d96a0..c8f0aa1400 100644
+--- a/rebuild/src/compiled/00/9d/CBankFileAsync_OpenFileReadOnly_009d5820.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFileAsync_OpenFileReadOnly_009d5820.cpp
+@@ -19,6 +19,7 @@
+ // onto fable_string.h, fable_threaded_file.h, engine/CBankFile.h and engine/CBankFileAsync.h, so the base call binds the 0x009D1090
+ // self-row symbol ?OpenFileReadOnly@CBankFile@@UAE_NABVCWideString@@K@Z and the path getter Ego_r.pdb / FableWin.pdb
+ // ?GetBankPathname@CBankFile@@QBE?AVCWideString@@XZ (0x009CBF10; its only other referencer 0x009D56C0 moves in the same hand-back).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CThreadedFile 0x009A9040): only declared here
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CTHREADEDFILE
+diff --git a/rebuild/src/compiled/00/9d/CBankFileAsync_OpenReadOnly_009d56c0.cpp b/rebuild/src/compiled/00/9d/CBankFileAsync_OpenReadOnly_009d56c0.cpp
+index 54bfec7850..0d6727eb27 100644
+--- a/rebuild/src/compiled/00/9d/CBankFileAsync_OpenReadOnly_009d56c0.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFileAsync_OpenReadOnly_009d56c0.cpp
+@@ -25,6 +25,7 @@
+ // self row's explicit instantiation), FindContainedBank takes both outputs by reference (Ego_r.pdb, as the landed 0x009A7F80 Leaf), the
+ // manager is NBankFileManager::GBankFileManager (both PDBs name its initializer / atexit destructor), the threaded-file getter is FableWin.pdb
+ // NBankFileManager::CRetailBank::GetThreadedFile (inline, QAE) and the path is Ego_r.pdb CBankFile::GetBankPathname (QBE).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CThreadedFile 0x009A9040): only declared here
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CTHREADEDFILE
+diff --git a/rebuild/src/compiled/00/9d/CCountedPointer_Reset_009d1ee0.cpp b/rebuild/src/compiled/00/9d/CCountedPointer_Reset_009d1ee0.cpp
+index 06a4bb3bc0..9dc9ba962b 100644
+--- a/rebuild/src/compiled/00/9d/CCountedPointer_Reset_009d1ee0.cpp
++++ b/rebuild/src/compiled/00/9d/CCountedPointer_Reset_009d1ee0.cpp
+@@ -7,6 +7,7 @@
+ //   CCountedPointer<CDiskFileWin32>) already bind this spelling. The deleter 0x009A9030 is CCountedPointer<CDiskFileWin32>::DeleteData
+ //   (catalog name; FableWin.pdb ?DeleteData@?$CCountedPointer@VCDiskFileWin32@@@@SIXPAX@Z), as the (T*) ctor 0x009A9B60 stores it.
+ // Shape: engine/CCountedPointer.h Reset (the 0x00834E40 / 0x009A9C80 recipe).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CDiskFileWin32 0x009A9030): only declared here
+ #include "engine/CCountedPointer.h"
+ class CDiskFileWin32;
+ template void CCountedPointer<CDiskFileWin32>::Reset(CDiskFileWin32*);
+diff --git a/rebuild/src/compiled/00/a0/CCountedPointer_Reset_00a002e0.cpp b/rebuild/src/compiled/00/a0/CCountedPointer_Reset_00a002e0.cpp
+index b4c86e8c04..86c70943a7 100644
+--- a/rebuild/src/compiled/00/a0/CCountedPointer_Reset_00a002e0.cpp
++++ b/rebuild/src/compiled/00/a0/CCountedPointer_Reset_00a002e0.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCTextureManager@@@@QAEXPAVCTextureManager@@@Z; the body stores CCountedPointer<CTextureManager>::DeleteData 0x009FFD20 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CTextureManager 0x009FFD20): only declared here
+ #include "engine/CCountedPointer.h"
+ class CTextureManager;
+ template void CCountedPointer<CTextureManager>::Reset(CTextureManager*);
+diff --git a/rebuild/src/compiled/00/a0/CCountedPointer_Reset_00a01aa0.cpp b/rebuild/src/compiled/00/a0/CCountedPointer_Reset_00a01aa0.cpp
+index 4c347e02c0..b7394b043b 100644
+--- a/rebuild/src/compiled/00/a0/CCountedPointer_Reset_00a01aa0.cpp
++++ b/rebuild/src/compiled/00/a0/CCountedPointer_Reset_00a01aa0.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCCRCSymbolMap@@@@QAEXPAVCCRCSymbolMap@@@Z; the body stores CCountedPointer<CCRCSymbolMap>::DeleteData 0x00A018D0 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CCRCSymbolMap 0x00A018D0): only declared here
+ #include "engine/CCountedPointer.h"
+ class CCRCSymbolMap;
+ template void CCountedPointer<CCRCSymbolMap>::Reset(CCRCSymbolMap*);
+diff --git a/rebuild/src/compiled/00/a2/CCountedPointer_Reset_00a29800.cpp b/rebuild/src/compiled/00/a2/CCountedPointer_Reset_00a29800.cpp
+index 14063cd55f..44dbe939c2 100644
+--- a/rebuild/src/compiled/00/a2/CCountedPointer_Reset_00a29800.cpp
++++ b/rebuild/src/compiled/00/a2/CCountedPointer_Reset_00a29800.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VC3DAnimationManager@@@@QAEXPAVC3DAnimationManager@@@Z; the body stores CCountedPointer<C3DAnimationManager>::DeleteData 0x00A281B0 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (C3DAnimationManager 0x00A281B0): only declared here
+ #include "engine/CCountedPointer.h"
+ class C3DAnimationManager;
+ template void CCountedPointer<C3DAnimationManager>::Reset(C3DAnimationManager*);
+diff --git a/rebuild/src/compiled/00/a2/CCountedPointer_Reset_00a29f50.cpp b/rebuild/src/compiled/00/a2/CCountedPointer_Reset_00a29f50.cpp
+index 1261e56d3c..dd2baa5a53 100644
+--- a/rebuild/src/compiled/00/a2/CCountedPointer_Reset_00a29f50.cpp
++++ b/rebuild/src/compiled/00/a2/CCountedPointer_Reset_00a29f50.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VC3DQuadricBasedMeshOptimiser@@@@QAEXPAVC3DQuadricBasedMeshOptimiser@@@Z; the body stores CCountedPointer<C3DQuadricBasedMeshOptimiser>::DeleteData 0x00A28510 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (C3DQuadricBasedMeshOptimiser 0x00A28510): only declared here
+ #include "engine/CCountedPointer.h"
+ class C3DQuadricBasedMeshOptimiser;
+ template void CCountedPointer<C3DQuadricBasedMeshOptimiser>::Reset(C3DQuadricBasedMeshOptimiser*);
+diff --git a/rebuild/src/compiled/00/a2/CCountedPointer_Reset_00a29fc0.cpp b/rebuild/src/compiled/00/a2/CCountedPointer_Reset_00a29fc0.cpp
+index 3928d90f2a..5e943a027f 100644
+--- a/rebuild/src/compiled/00/a2/CCountedPointer_Reset_00a29fc0.cpp
++++ b/rebuild/src/compiled/00/a2/CCountedPointer_Reset_00a29fc0.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VC3DMeshStripifier@@@@QAEXPAVC3DMeshStripifier@@@Z; the body stores CCountedPointer<C3DMeshStripifier>::DeleteData 0x00A28520 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (C3DMeshStripifier 0x00A28520): only declared here
+ #include "engine/CCountedPointer.h"
+ class C3DMeshStripifier;
+ template void CCountedPointer<C3DMeshStripifier>::Reset(C3DMeshStripifier*);
+diff --git a/rebuild/src/compiled/00/a4/C3DSkeletalMorphParameter_C3DSkeletalMorphParameter_00a454f0.cpp b/rebuild/src/compiled/00/a4/C3DSkeletalMorphParameter_C3DSkeletalMorphParameter_00a454f0.cpp
+index 3a5d9b8e87..17506c18af 100644
+--- a/rebuild/src/compiled/00/a4/C3DSkeletalMorphParameter_C3DSkeletalMorphParameter_00a454f0.cpp
++++ b/rebuild/src/compiled/00/a4/C3DSkeletalMorphParameter_C3DSkeletalMorphParameter_00a454f0.cpp
+@@ -1,5 +1,5 @@
+ // C3DSkeletalMorphParameter::C3DSkeletalMorphParameter(const C3DSkeletalMorphTarget& positive, const C3DSkeletalMorphTarget& negative) -- create the shared target pair, copy both targets in, mark it valid and start at value 0
+-// Leaf: ??0C3DSkeletalMorphParameter
++// Leaf: ??0C3DSkeletalMorphParameter@@QAE@ABVC3DSkeletalMorphTarget@@0@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, Block->Info are the header CCountedPointer's (same offsets).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A454F0, length 172 bytes (`ret 8`). Vtable 0x0129D490 (rtti-vtables:
+ // C3DSkeletalMorphParameter slot 0 = 0x00A46420). Animation/mesh layer.
+@@ -13,6 +13,7 @@
+ // second target before its last zero store); one `xor ebp,ebp` zero for every zero store; the counted pointer zeroes inline before the allocation; the
+ // target assignment is an inline memberwise operator= (Name, then BoneMorphs); CurrentValue/SkeletalMorph are body
+ // assignments after the copies.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (C3DSkeletalMorphParameter::CShared 0x00A47040): only declared here
+ #include "fable_compiler.h"
+ class CCharString
+ { public:
+diff --git a/rebuild/src/compiled/00/a4/C3DSkeletalMorphParameter_C3DSkeletalMorphParameter_00a455a0.cpp b/rebuild/src/compiled/00/a4/C3DSkeletalMorphParameter_C3DSkeletalMorphParameter_00a455a0.cpp
+index 1bdb661855..a3b1593eae 100644
+--- a/rebuild/src/compiled/00/a4/C3DSkeletalMorphParameter_C3DSkeletalMorphParameter_00a455a0.cpp
++++ b/rebuild/src/compiled/00/a4/C3DSkeletalMorphParameter_C3DSkeletalMorphParameter_00a455a0.cpp
+@@ -1,6 +1,6 @@
+ // C3DSkeletalMorphParameter::C3DSkeletalMorphParameter(const C3DSkeletalMorphTarget& target) -- CBase(), vtable, a new shared block whose positive target is a copy of `target` (unsigned), value 0, no owning morph
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A455A0, length 141 bytes.
+-// Leaf: ??0C3DSkeletalMorphParameter
++// Leaf: ??0C3DSkeletalMorphParameter@@QAE@ABVC3DSkeletalMorphTarget@@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Callees: 0x0099A2F0 CBaseClassNonCopyable::CBaseClassNonCopyable, 0x00BFEA1A operator new(0x24), 0x0099E4B0 CCharString() (x2, the two target
+ // names), 0x00A47060 CCountedPointer<CShared>::Reset(CShared*), 0x0099EFB0 CCharString::operator=, 0x00A46790
+@@ -46,6 +46,7 @@ class C3DSkeletalMorphTarget { public:                          // 16 bytes (ret
+         return *this;
+     }
+ };
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (C3DSkeletalMorphParameter::CShared 0x00A47040): only declared here
+ #include "engine/CCountedPointer.h"
+ 
+ class CBaseClassNonCopyable {
+diff --git a/rebuild/src/compiled/00/a4/CLipSyncDataBank_CLipSyncDataBank_00a42b80.cpp b/rebuild/src/compiled/00/a4/CLipSyncDataBank_CLipSyncDataBank_00a42b80.cpp
+index b7d26067fd..277d3ed4a1 100644
+--- a/rebuild/src/compiled/00/a4/CLipSyncDataBank_CLipSyncDataBank_00a42b80.cpp
++++ b/rebuild/src/compiled/00/a4/CLipSyncDataBank_CLipSyncDataBank_00a42b80.cpp
+@@ -1,5 +1,5 @@
+ // CLipSyncDataBank::CLipSyncDataBank() -- CBankFile base, empty Entries, null resource bank / phoneme bank, SkipUpdate false, clear the static-map flag, then ResourceBank takes a new CResourceBank
+-// Leaf: ??0CLipSyncDataBank
++// Leaf: ??0CLipSyncDataBank@@QAE@XZ
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe 0x00A42B80, 118 bytes (plain `ret`). Vtable 0x0129D3D4 = CLipSyncDataBank (rtti-vtables); only
+ // caller 0x00991B17.
+@@ -14,6 +14,7 @@
+ // (CCountedPointer<CResourceBank>) +0x170, SkipUpdate +0x178, PhonemeBank (CPhonemeDataBank*) +0x17C. The PDB's
+ // CCountedPointer<CSpeechAnalyser> SpeechAnalyser (PDB +0x1F0) is absent from the retail object.
+ // Shape: one shared zero register (ebx); the setter's false is that register; the new-expression's null test feeds Reset.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CResourceBank 0x00991E00): only declared here
+ #include <stddef.h>
+ void* __cdecl operator new(size_t size);            // 0x00BFEA1A
+ namespace N_009d5f80 { struct CBankFile {
+diff --git a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
+index 33be23b143..9704d4748f 100644
+--- a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
++++ b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
+@@ -4,6 +4,7 @@
+ // Inline-budget: /d2inlT106 (smallest N that matches; measured window /d2inlT106..110 on this source: T105 and below change the expand/call set (4170 bytes at T102..105, 5764 at T101), T111 4296 bytes, no flag 5700) -- inline-decision residue carried from the earlier lanes
+ // FITTED (grading only): `if (count)` guard round the vertex-list loop (device a, redundant-but-real guard; zero bytes: the loop's own count test absorbs it). It re-keys a c2 record-count tie: without it the material-loop store 0x00A91BF9 comes out [esi+ecx+1Ch] (SIB base/index swapped, the only differing instruction); any code-free extra IL before the loop flips it (measured: a dead self-assignment of TriangleCount anywhere before the loop does the same; dead asserts / unused locals do not). `unsigned long staticBytes` named + unnamed size sum written twice (guard / AllocateResource argument); `if (IsValidSize) {..material loop} else return false;` block end (EVIDENCED by the packer probe: group/cloth function scope); vector<C3DVector>::resize explicit specialization with the landed body as inline __declspec(noinline) (EVIDENCED: frame slot of the default-argument temporary)
+ // Leaf: ?InitialiseFromMeshFileData@C3DPrimitive2@@QAE_NABVC3DMeshFilePrimitiveChunk@@_NKKAAVCScopedMemoryHandle@@@Z
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (C3DClothPrimitive 0x00A93A60, C3DGroup2 0x00A982D0): only declared here
+ #define FABLE_RETAIL_C3DPRIMITIVE2_LOADER
+ #define FABLE_RETAIL_CDEVICEINDEPENDENT_ADDTRIANGLELIST_PRIVATE   // NF314: N3DPrimitive::CDeviceIndependent::AddTriangleList is private in Ego_r / FableWin (friend C3DPrimitive2)
+ #define FABLE_RETAIL_C3DPRIMITIVE2_STREAMFLAGS_MEMBER
+diff --git a/rebuild/src/compiled/00/ab/CCountedPointer_Reset_00ab5e80.cpp b/rebuild/src/compiled/00/ab/CCountedPointer_Reset_00ab5e80.cpp
+index 2e01e6c5df..dfd8534f82 100644
+--- a/rebuild/src/compiled/00/ab/CCountedPointer_Reset_00ab5e80.cpp
++++ b/rebuild/src/compiled/00/ab/CCountedPointer_Reset_00ab5e80.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCSurface@@@@QAEXPAVCSurface@@@Z; the body stores CCountedPointer<CSurface>::DeleteData 0x00AB5DF0 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CSurface 0x00AB5DF0): only declared here
+ #include "engine/CCountedPointer.h"
+ class CSurface;
+ template void CCountedPointer<CSurface>::Reset(CSurface*);
+diff --git a/rebuild/src/compiled/00/ac/C3DClothPrimitive_C3DClothPrimitive_00ac3e00.cpp b/rebuild/src/compiled/00/ac/C3DClothPrimitive_C3DClothPrimitive_00ac3e00.cpp
+index 99b5853ca0..a887fd1bd8 100644
+--- a/rebuild/src/compiled/00/ac/C3DClothPrimitive_C3DClothPrimitive_00ac3e00.cpp
++++ b/rebuild/src/compiled/00/ac/C3DClothPrimitive_C3DClothPrimitive_00ac3e00.cpp
+@@ -1,5 +1,5 @@
+ // C3DClothPrimitive::C3DClothPrimitive(const C3DMeshFileClothChunk* chunk) -- build the cloth's particle program from the chunk: read the program from the chunk's data, take the material index, then add one C3DGroup2 per VGRP sub-chunk
+-// Leaf: ??0C3DClothPrimitive
++// Leaf: ??0C3DClothPrimitive@@QAE@PBVC3DMeshFileClothChunk@@@Z
+ // NF131 (2026-11-20, q6182): the row-local CMemoryDataInputStream ctor declaration respelled in place to the PDB (const void*, unsigned long):
+ //   ??0CMemoryDataInputStream@@QAE@PBXK@Z (Ego_r.pdb 0x00AFCA20 + FableWin.pdb 0x030849C0), the spelling the other landed callers of 0x00994930 bind.
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, Count->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members references->RefCount, destroy->DeleteFunc, object->Data are the header CCPPointerInfo's (same offsets).
+@@ -19,6 +19,7 @@
+ //   (??1CDataStream@@UAE@XZ, Ego_r.pdb 0x00AFBBB0 + FableWin.pdb 0x03080440; engine/CDataInputStream.h retry11a note).
+ extern "C" void __cdecl free(void* block);        // 0x00BFEA14
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CParticleProgram 0x00AC3FD0): only declared here
+ #include "engine/CCountedPointer.h"
+ 
+ template <class T> class CArray { public:                 // retail STLport vector layout
+diff --git a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_CreateEmitterTemplate_00ae8c30.cpp b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_CreateEmitterTemplate_00ae8c30.cpp
+index 90fc251ebd..0b8a64cf9e 100644
+--- a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_CreateEmitterTemplate_00ae8c30.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterDatabase_CreateEmitterTemplate_00ae8c30.cpp
+@@ -22,6 +22,7 @@
+ //   with its __uninitialized_copy / __uninitialized_fill_n / __destroy_aux helpers is defined in the TU (retail emits them
+ //   here: 0x00AEA440 calls 0x00AE9860 / 0x00AE98A0 / 0x00AE9D50), else the escaped pair temporary is reloaded after every
+ //   reference-count write (grade 2, 301v275) -- the landed Insert 0x00AEA6F0 needed the same.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (NParticleEngine::CParticleEmitter 0x00AE91D0): only declared here
+ #include "fable_compiler.h"
+ extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
+ extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+diff --git a/rebuild/src/compiled/00/ae/NParticleEngine_Initialise_00aebe20.cpp b/rebuild/src/compiled/00/ae/NParticleEngine_Initialise_00aebe20.cpp
+index 59ce4ef347..e269cf1292 100644
+--- a/rebuild/src/compiled/00/ae/NParticleEngine_Initialise_00aebe20.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngine_Initialise_00aebe20.cpp
+@@ -29,6 +29,7 @@ public:
+ 
+ struct CCountBlock;
+ 
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (NParticleEngine::CParticleEmitterDatabase 0x00AECCA0, NParticleEngine::CParticleEmitterManager 0x00AECA50, NParticleEngine::CPSCManager 0x00AECBF0): only declared here
+ #include "engine/CCountedPointer.h"
+ 
+ namespace NParticleEngine {
+diff --git a/rebuild/src/compiled/00/af/CCountedPointer_Reset_00af1860.cpp b/rebuild/src/compiled/00/af/CCountedPointer_Reset_00af1860.cpp
+index 964240fbe3..2f06068207 100644
+--- a/rebuild/src/compiled/00/af/CCountedPointer_Reset_00af1860.cpp
++++ b/rebuild/src/compiled/00/af/CCountedPointer_Reset_00af1860.cpp
+@@ -7,6 +7,7 @@
+ //   (Ego_r keeps Reset out of line for every T); the only landed referencer 0x00AF12A0 calls it on EmitterTemplate
+ //   (CCountedPointer<NParticleEngine::CParticleEmitter>) and already binds this spelling; the stored deleter 0x00AE91D0 is the
+ //   CParticleEmitter DeleteData. Now the shared engine/CCountedPointer.h Reset, explicitly instantiated (the 0x00834E40 recipe).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (NParticleEngine::CParticleEmitter 0x00AE91D0): only declared here
+ #include "engine/CCountedPointer.h"
+ namespace NParticleEngine { class CParticleEmitter; }
+ template void CCountedPointer<NParticleEngine::CParticleEmitter>::Reset(NParticleEngine::CParticleEmitter*);
+diff --git a/rebuild/src/compiled/00/af/CCountedPointer_Reset_00af6010.cpp b/rebuild/src/compiled/00/af/CCountedPointer_Reset_00af6010.cpp
+index f908cfe63e..a5ee3ae5a6 100644
+--- a/rebuild/src/compiled/00/af/CCountedPointer_Reset_00af6010.cpp
++++ b/rebuild/src/compiled/00/af/CCountedPointer_Reset_00af6010.cpp
+@@ -5,6 +5,8 @@
+ //   ?Reset@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@@Z; the body stores CCountedPointer<NParticleEngine::CPSCBase>::DeleteData 0x00AF5CD0 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (NParticleEngine::CPSCBase 0x00AF5CD0): only declared here
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (NParticleEngine::CPSCBase 0x00AF5E10)
+ #include "engine/CCountedPointer.h"
+ namespace NParticleEngine { class CPSCBase; }
+ template void CCountedPointer<NParticleEngine::CPSCBase>::Reset(NParticleEngine::CPSCBase*);
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_DatabaseCopy_00af4ee0.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_DatabaseCopy_00af4ee0.cpp
+index 413d07219a..637282b4fd 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_DatabaseCopy_00af4ee0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_DatabaseCopy_00af4ee0.cpp
+@@ -1,5 +1,5 @@
+ // NParticleEngine::CParticleSystem::DatabaseCopy(const CParticleSystem& other) -- copy a database system into this one: the name, then the component list entry by entry (a component of the same type copies in place, otherwise it is replaced by a clone owned by this system), then the Enabled flag, Scale and the ScaleParticles flag
+-// Leaf: DatabaseCopy
++// Leaf: ?DatabaseCopy@CParticleSystem@NParticleEngine@@QAEXABV12@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data are the header CCountedPointer's (same offsets).
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF4EE0, 299 bytes, `ret 4`. PDB: ?DatabaseCopy@CParticleSystem@NParticleEngine@@QAEXABV12@@Z.
+@@ -17,6 +17,8 @@
+ //   ?Reset@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@@Z for 0x00AF6010, storing
+ //   DeleteData<NParticleEngine::CPSCBase> 0x00AF5CD0): the shared header is included at file scope here, so the later include inside
+ //   namespace NParticleEngine is a no-op (it had declared NParticleEngine::CCountedPointer, ?Reset@?$CCountedPointer@...@NParticleEngine@@).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (NParticleEngine::CPSCBase 0x00AF5CD0): only declared here
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (NParticleEngine::CPSCBase 0x00AF5E10)
+ #include "engine/CCountedPointer.h"
+ namespace NParticleEngine {
+ 
+diff --git a/rebuild/src/compiled/00/b3/CCountedPointer_Reset_00b3e4a0.cpp b/rebuild/src/compiled/00/b3/CCountedPointer_Reset_00b3e4a0.cpp
+index a18155a1df..47beee83a5 100644
+--- a/rebuild/src/compiled/00/b3/CCountedPointer_Reset_00b3e4a0.cpp
++++ b/rebuild/src/compiled/00/b3/CCountedPointer_Reset_00b3e4a0.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCMovableResourceMemoryPool@@@@QAEXPAVCMovableResourceMemoryPool@@@Z; the body stores CCountedPointer<CMovableResourceMemoryPool>::DeleteData 0x00B3E070 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CMovableResourceMemoryPool 0x00B3E070): only declared here
+ #include "engine/CCountedPointer.h"
+ class CMovableResourceMemoryPool;
+ template void CCountedPointer<CMovableResourceMemoryPool>::Reset(CMovableResourceMemoryPool*);
+diff --git a/rebuild/src/compiled/00/b8/CCountedPointer_Reset_00b82a50.cpp b/rebuild/src/compiled/00/b8/CCountedPointer_Reset_00b82a50.cpp
+index affaa06689..927a75821e 100644
+--- a/rebuild/src/compiled/00/b8/CCountedPointer_Reset_00b82a50.cpp
++++ b/rebuild/src/compiled/00/b8/CCountedPointer_Reset_00b82a50.cpp
+@@ -5,6 +5,7 @@
+ //   ?Reset@?$CCountedPointer@VCParticleSimulation@@@@QAEXPAVCParticleSimulation@@@Z; the body stores CCountedPointer<CParticleSimulation>::DeleteData 0x00B825D0 (FAM10, row MATCH) as the count block's DeleteFunc.
+ // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
+ //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CParticleSimulation 0x00B825D0): only declared here
+ #include "engine/CCountedPointer.h"
+ class CParticleSimulation;
+ template void CCountedPointer<CParticleSimulation>::Reset(CParticleSimulation*);
+diff --git a/rebuild/src/compiled/00/b8/CCountedPointer_Reset_00b8ec10.cpp b/rebuild/src/compiled/00/b8/CCountedPointer_Reset_00b8ec10.cpp
+index 2eb554a7f7..0eb095a184 100644
+--- a/rebuild/src/compiled/00/b8/CCountedPointer_Reset_00b8ec10.cpp
++++ b/rebuild/src/compiled/00/b8/CCountedPointer_Reset_00b8ec10.cpp
+@@ -16,6 +16,8 @@
+ //   ?DeleteData@?$CCountedPointer@VCVertexBufferWin32@@@@SIXPAX@Z 0x00B8E690 (`if (p) p->~T()` through slot 0: CVertexBufferWin32 is
+ //   polymorphic), the vertex-buffer TU next to the map<ulong, CCountedPointer<CVertexBufferWin32> > helpers 0x00B8DA80 / 0x00B8F470.
+ //   The Reset family shape of engine/CCountedPointer.h (0x008AB2B0 and 197 more), explicitly instantiated.
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CVertexBufferWin32 0x00B8E690): only declared here
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CVertexBufferWin32 0x00B8E770)
+ #include "engine/CCountedPointer.h"
+ class CVertexBufferWin32;
+ template void CCountedPointer<CVertexBufferWin32>::Reset(CVertexBufferWin32*);
