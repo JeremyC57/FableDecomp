@@ -4156,8 +4156,10 @@ date	account	item	kind	status	note
 2026-12-23	C	00a42790,00a42940	naming	claimed	C_SETNONCACHED_1: slots 8 and 16 of the class table that 0x00A42B80 stores
 2026-12-23	B	rebuild/include/engine/CIDrawEnvironment.h	naming	claimed	B_LEFTOVER_1: CThemeChannel for rows 0x006B6180 0x006B6560 0x006B6B30, add-only opt-in
 2026-12-23	B	rebuild/include/engine/CWorld.h	naming	claimed	B_LEFTOVER_1: one comment line (790)
+2026-12-23	C	009b54e0	naming	released	C_LOCALBODIES_1 has landed; free for B (plan O2_12B)
 2026-12-23	B	00c17400,00c37c90,00c379f0,00c37f10,00c37f20	naming	claimed	K_LIBPK (released by A, 00c17400 from NE4)
 2026-12-23	B	rebuild/include/engine/CWorld.h	naming	released	stays with A (editor ED1), B's line above was a mistake; B_LEFTOVER_1 corrects one comment line (790) at A's request
 2026-12-23	B	009b54e0	naming	claimed	plan O2_12B, after C_LOCALBODIES_1 (fc5c37f09b)
 2026-12-23	A	004c3550	naming	claimed	editor ED1: E1_RTREE_1 (~_List_base of CTCGraphicAppearance)
+2026-12-23	A	00743990,008e1580	naming	claimed	editor ED2: E2_MODES_1, constructors of CModeDragonStrafeBurninate (008e1580 from ED1, with all its list entries)
 2026-12-23	B	00c37990,00c2bab0,00a83d70	naming	claimed	plans K_LIBPK (CSoundEmitter::CreateEntry and its caller) and K_REST_1 (caller of 00a82ac0)

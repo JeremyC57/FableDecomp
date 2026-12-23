@@ -3358,7 +3358,7 @@ row	editor	lists	claim	changed
 008e08c0	tables	RS2		
 008e0d20	calls	RS6:G006		
 008e1150	copies	RS3		
-008e1580	calls	RS5 RS6:G032		
+008e1580	copies	RS5 RS6:G032		
 008e3150	calls	RS5		
 008e3570	copies	RS3		
 008e3610	calls	RS6:G029		

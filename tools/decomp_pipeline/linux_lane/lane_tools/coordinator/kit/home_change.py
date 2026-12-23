@@ -42,6 +42,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '006af2b0', '00401400',   # ... CMessageEventFilter_IsOriginatedByThing's constructor, inline at 0x009415B0; ??_I, the compiler's own vector destructor iterator
        '00a0be10', '0084b010',   # account B: CRightHandedSet::Normalise, inline at 0x00A0C570; CEventExpressionPerformedTo's constructor (every member of the class comes from objects that are not its own: creature_action, tc_guard, game_script_thing, ...)
        '00a32960',   # C3DMeshVolume::operator=, compiler-generated in both PDBs (account C)
+       '00742fd0', '00743000', '0073a5d0',   # ~CModeDragonFlyingBase, ~CModeDragonFlying, ~CModeDragonBase: compiler-generated in both PDBs, no table of their own stored (editor ED2)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

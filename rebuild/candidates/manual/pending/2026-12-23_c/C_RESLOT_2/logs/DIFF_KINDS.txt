@@ -1,0 +1,218 @@
+# C_RESLOT_2: every changed line against dcd0b91f84: 60 source files, 668 lines. X is the class the row declares.
+# lines	files	pattern
+64	60	+ #define FABLE_SLOT_FIRST 1
+60	60	+ #include "engine/fable_slot_types.h"
+52	52	+ #define FABLE_SLOT_LAST 29
+52	52	+ #include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+36	19	+ (empty line)
+35	34	+ public:
+15	12	+ #include "engine/CScriptThingSlots.h"
+13	13	+ enum EScriptAIPriority;
+13	13	- typedef long EScriptAIPriority;
+12	12	+ #define FABLE_SLOT_LAST 78
+12	12	+ enum EHeroAbility;
+12	12	- typedef long EHeroAbility;
+12	6	- virtual void v00();
+11	11	- virtual bool IsPerformingScriptTask() const; // ...
+8	6	+ virtual ~X();
+7	7	- virtual void PlayAnimation(const X&, bool, bool, bool, bool, bool, bool, bool); // ...
+6	6	- virtual void ClearCommands(); // ...
+6	6	- virtual void MoveToPosition(const C3DVector&, float, EScriptEntityMoveType, bool, bool); // ...
+6	6	- virtual void PlayLoopingAnimation(const X&, long, bool, bool, bool, bool, bool, bool, bool); // ...
+5	5	+ enum ETextGroupSelectionMethod;
+5	5	- typedef long ETextGroupSelectionMethod;
+4	4	+ virtual void Init();
+4	4	+ virtual void OnPersist(CPersistContext&);
+3	3	+ class CPersistContext;
+3	3	+ class CScriptBase;
+3	3	+ protected:
+3	3	+ virtual CScriptBase* GetParentScript() const = 0;
+3	3	+ virtual CScriptBase* GetParentScript() const;
+3	3	+ virtual void Main() = 0;
+3	3	+ virtual void OnInterrupted();
+3	3	+ virtual void OnPredicateFail();
+3	3	- virtual X GetScriptThing() const; // ...
+3	3	- virtual void FollowThing(const X&, float, bool); // ...
+3	3	- virtual ~X(); // ...
+2	2	+ #define FABLE_SLOT_FIRST 7
+2	2	+ #define FABLE_SLOT_LAST 5
+2	2	+ };
+2	2	- virtual bool IsAlive() const; // ...
+2	2	- };
+1	1	+ #define FABLE_SLOT_FIRST 76
+1	1	+ #define FABLE_SLOT_LAST 74
+1	1	+ virtual void Main();
+1	1	+ virtual void RegisterMain();
+1	1	- virtual CCharString GetDataString() const; // ...
+1	1	- virtual X* GetThing() const; // ...
+1	1	- virtual bool IsDead() const;
+1	1	- virtual bool IsValid() const; // ...
+1	1	- virtual bool MsgIsHitBy(const X& name) const; // ...
+1	1	- virtual bool MsgIsTalkedToBy(const X& name) const; // ...
+1	1	- virtual const C3DVector& GetPos() const; // ...
+1	1	- virtual const X& GetName() const;
+1	1	- virtual const X& GetPos() const; // ...
+1	1	- virtual void ClearAllActionsIncludingLoopingAnimations(); // ...
+1	1	- virtual void FollowPreCalculatedRoute(const CScriptThing& thing, EScriptEntityMoveType moveType, bool a, bool b); // ...
+1	1	- virtual void FollowThing(const CScriptThing& thing, float distance, bool run); // ...
+1	1	- virtual void FollowThing(const CScriptThing&, float, bool); // ...
+1	1	- virtual void MoveToPosition(const C3DVector& pos, float speed, EScriptEntityMoveType moveType, bool a, bool b); // ...
+1	1	- virtual void MoveToPosition(const C3DVector& position, float a2, EScriptEntityMoveType moveType, bool a4, bool a5); // ...
+1	1	- virtual void MoveToPosition(const C3DVector& position, float speed, EScriptEntityMoveType moveType, bool a, bool b); // ...
+1	1	- virtual void MoveToPosition(const X&, float, EScriptEntityMoveType, bool, bool); // ...
+1	1	- virtual void MoveToThing(const CScriptThing& thing, float distance, EScriptEntityMoveType moveType, bool a, bool b, bool c, bool d); // ...
+1	1	- virtual void MoveToThing(const X&, float, EScriptEntityMoveType, bool, bool, bool, bool); // ...
+1	1	- virtual void PlayAnimation(const CCharString&, bool, bool, bool, bool, bool, bool, bool); // ...
+1	1	- virtual void PlayCombatAnimation(const X&, bool, bool, bool, bool, bool, bool); // ...
+1	1	- virtual void PlayLoopingAnimation(const CCharString&, long, bool, bool, bool, bool, bool, bool, bool); // ...
+1	1	- virtual void SetFriendsWithEverythingFlag(bool on); // ...
+1	1	- virtual void Speak(const X& listener, const char* text, ETextGroupSelectionMethod method, bool a, bool b, bool c); // ...
+1	1	- virtual void SummonerLightningOrbAttackTarget(const CScriptThing& target); // ...
+1	1	- virtual void _slot3();
+1	1	- virtual void _slot4();
+1	1	- virtual void _slot5();
+1	1	- virtual void h001() const;
+1	1	- virtual void h001(); virtual void h002(); virtual void h003();
+1	1	- virtual void h003() const; virtual void h004() const; virtual void h005() const; virtual void h006() const; virtual void h007() const; virtual void h008() const; virtual void h009() const; virtual void h010() const;
+1	1	- virtual void h005(); virtual void h006(); virtual void h007(); virtual void h008(); virtual void h009();
+1	1	- virtual void h011() const; virtual void h012() const; virtual void h013() const; virtual void h014() const; virtual void h015() const; virtual void h016() const; virtual void h017() const; virtual void h018() const;
+1	1	- virtual void h011();
+1	1	- virtual void h014(); virtual void h015(); virtual void h016(); virtual void h017(); virtual void h018(); virtual void h019(); virtual void h020(); virtual void h021();
+1	1	- virtual void h019() const; virtual void h020() const; virtual void h021() const; virtual void h022() const; virtual void h023() const; virtual void h024() const; virtual void h025() const;
+1	1	- virtual void h022(); virtual void h023(); virtual void h024(); virtual void h025();
+1	1	- virtual void s001(); virtual void s002(); virtual void s003(); virtual void s004(); virtual void s005(); virtual void s006(); virtual void s007();
+1	1	- virtual void s001(); virtual void s002(); virtual void s003(); virtual void s004(); virtual void s005(); virtual void s006(); virtual void s007(); virtual void s008();
+1	1	- virtual void s008(); virtual void s009(); virtual void s010();
+1	1	- virtual void s009(); virtual void s010(); virtual void s011(); virtual void s012(); virtual void s013(); virtual void s014(); virtual void s015(); virtual void s016();
+1	1	- virtual void s012(); virtual void s013(); virtual void s014(); virtual void s015(); virtual void s016(); virtual void s017(); virtual void s018(); virtual void s019();
+1	1	- virtual void s017(); virtual void s018(); virtual void s019(); virtual void s020(); virtual void s021(); virtual void s022(); virtual void s023(); virtual void s024();
+1	1	- virtual void s020(); virtual void s021(); virtual void s022(); virtual void s023(); virtual void s024(); virtual void s025(); virtual void s026(); virtual void s027();
+1	1	- virtual void s025(); virtual void s026();
+1	1	- virtual void s028(); virtual void s029(); virtual void s030(); virtual void s031(); virtual void s032(); virtual void s033(); virtual void s034(); virtual void s035();
+1	1	- virtual void s036(); virtual void s037(); virtual void s038(); virtual void s039(); virtual void s040(); virtual void s041(); virtual void s042(); virtual void s043();
+1	1	- virtual void s044(); virtual void s045(); virtual void s046(); virtual void s047(); virtual void s048(); virtual void s049(); virtual void s050(); virtual void s051();
+1	1	- virtual void s052(); virtual void s053(); virtual void s054(); virtual void s055(); virtual void s056(); virtual void s057(); virtual void s058(); virtual void s059();
+1	1	- virtual void s060(); virtual void s061(); virtual void s062(); virtual void s063(); virtual void s064(); virtual void s065(); virtual void s066(); virtual void s067();
+1	1	- virtual void s068(); virtual void s069(); virtual void s070(); virtual void s071(); virtual void s072(); virtual void s073(); virtual void s074();
+1	1	- virtual void t001(); virtual void t002(); virtual void t003(); virtual void t004(); virtual void t005();
+1	1	- virtual void t007(); virtual void t008(); virtual void t009(); virtual void t010(); virtual void t011(); virtual void t012(); virtual void t013(); virtual void t014(); virtual void t015(); virtual void t016(); virtual void t017(); virtual void t018(); virtual void t019(); virtual void t020(); virtual bool MsgIsHitBy(const X& by) const; virtual void t022(); virtual void t023(); virtual void t024(); virtual void t025(); virtual void t026(); virtual void t027(); virtual void t028(); virtual void t029(); virtual void t030(); virtual void t031(); virtual void t032(); virtual void t033(); virtual void t034(); virtual void t035(); virtual void t036(); virtual void t037(); virtual void t038(); virtual void t039(); virtual void t040(); virtual bool MsgIsHitBySpecialAbilityFrom(long ability, const X& by) const; virtual bool MsgIsHitByAnySpecialAbilityFrom(const X& by) const; virtual void t043(); virtual void t044(); virtual void t045(); virtual void t046(); virtual void t047(); virtual void t048(); virtual void t049(); virtual void t050(); virtual void t051(); virtual void t052(); virtual void t053(); virtual void t054(); virtual void t055(); virtual void t056(); virtual void t057(); virtual void t058(); virtual void t059(); virtual void t060(); virtual void t061(); virtual void t062(); virtual void t063(); virtual void t064(); virtual void t065(); virtual void t066(); virtual void t067(); virtual void t068(); virtual void t069(); virtual void t070(); virtual void t071(); virtual void t072(); virtual void t073(); virtual void t074();
+1	1	- virtual void t07(); virtual void t08(); virtual void t09(); virtual void t10(); virtual void t11(); virtual void t12(); virtual void t13(); virtual void t14();
+1	1	- virtual void t1(); virtual void t2();
+1	1	- virtual void t15(); virtual void t16(); virtual void t17(); virtual void t18(); virtual void t19(); virtual void t20(); virtual void t21(); virtual void t22();
+1	1	- virtual void t23(); virtual void t24(); virtual void t25(); virtual void t26(); virtual void t27(); virtual void t28(); virtual void t29(); virtual void t30();
+1	1	- virtual void t31(); virtual void t32(); virtual void t33(); virtual void t34(); virtual void t35(); virtual void t36(); virtual void t37(); virtual void t38();
+1	1	- virtual void t39(); virtual void t40(); virtual void t41(); virtual void t42(); virtual void t43(); virtual void t44(); virtual void t45(); virtual void t46();
+1	1	- virtual void t4(); virtual void t5();
+1	1	- virtual void t47(); virtual void t48(); virtual void t49(); virtual void t50(); virtual void t51(); virtual void t52(); virtual void t53(); virtual void t54();
+1	1	- virtual void t55(); virtual void t56(); virtual void t57(); virtual void t58(); virtual void t59(); virtual void t60(); virtual void t61(); virtual void t62();
+1	1	- virtual void t63(); virtual void t64(); virtual void t65(); virtual void t66(); virtual void t67(); virtual void t68(); virtual void t69(); virtual void t70();
+1	1	- virtual void t71(); virtual void t72(); virtual void t73(); virtual void t74();
+1	1	- virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004();
+1	1	- virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+1	1	- virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
+1	1	- virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66();
+1	1	- virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74();
+
+# lines that fit no pattern, in full: 102
+004bb600	+ // Leaf: ??1CGameScriptThingManager@@QAE@XZ
+00704a80	- // Leaf: ??0CGameScriptThingManager
+00704a80	+ // Leaf: ??0CGameScriptThingManager@@QAE@XZ
+00896120	-     CThing* thing = village.GetThing();
+00896120	+     CThing* thing = village.GetPThing();
+008adf90	- // Leaf: ?push_back@
+008adf90	+ // Leaf: ?push_back@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXABVCScriptThing@@@Z
+00905330	- // Leaf: ??0CScriptGameResourceObjectScriptedThingBase
+00905330	+ // Leaf: ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+00d50c60	+     public: virtual void Validate() const;
+00d50c60	+                               // 0x0099A430
+00d50c60	-     while (!Game->StartScriptingEntity(Me, scripted, 4)) {
+00d50c60	+     while (!Game->StartScriptingEntity(Me, scripted, (EScriptAIPriority)4)) {
+00d50c60	-         while (!Game->StartScriptingEntity(Game->GetHero(), hero, 4)) {
+00d50c60	+         while (!Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4)) {
+00d6aea0	-  while (!Game->StartScriptingEntity(Me, handle, 3)) {
+00d6aea0	+  while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)3)) {
+00d6b240	-  while (!Game->StartScriptingEntity(Me, handle, 4)) {
+00d6b240	+  while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)4)) {
+00d6b240	-  while (!Game->StartScriptingEntity(Me, handle, 4)) {
+00d6b240	+  while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)4)) {
+00d701c0	-  while (!Game->StartScriptingEntity(Me, handle, 4)) {
+00d701c0	+  while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)4)) {
+00d72200	-  void PlayAnimation(const CCharString& anim, bool waitForFinish, bool stayOnLastFrame, bool b3, bool b4, bool b5, bool b6, bool b7);   // slot 18, 0x007E73D0
+00d72200	-  void PlayLoopingAnimation(const CCharString& anim, long loops, bool waitForFinish, bool b2, bool b3, bool b4, bool b5, bool b6, bool b7);   // slot 20, 0x007E73F0
+00d72200	-  while (!Game->StartScriptingEntity(Me, handle, 4)) {
+00d72200	+  while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)4)) {
+00d72590	-  while (!Game->StartScriptingEntity(Me, handle, 4)) {
+00d72590	+  while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)4)) {
+00d7f880	-  while (!Game->StartScriptingEntity(Me, handle, 4)) {
+00d7f880	+  while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)4)) {
+00d9e930	+     private: virtual void Main(); public:
+00d9e930	+     private: virtual void Init(); public:
+00d9e930	+     private: virtual void OnPredicateFail(); public:
+00da2ca0	+     public: virtual void Validate() const;
+00da2ca0	+                              // 0x0099A430
+00db8300	-  while (!Game->StartScriptingEntity(Me, handle, 4)) {
+00db8300	+  while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)4)) {
+00dbf2d0	- // Leaf: Main
+00dbf2d0	+ // Leaf: ?Main@CQ_OakValeBanditRaidScript@NScript@@UAEXXZ
+00dd1af0	- // Leaf: DoMultiplierCutscene
+00dd1af0	+ // Leaf: ?DoMultiplierCutscene@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ
+00dd84b0	- class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C
+00dd84b0	+ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:
+00dd84b0	+    // vtable 0x0127094C
+00dd84b0	-  void PlayAnimation(const CCharString& anim, bool waitForFinish, bool stayOnLastFrame, bool b3, bool b4, bool b5, bool b6, bool b7);   // slot 18, 0x007E73D0
+00dd84b0	-  void PlayLoopingAnimation(const CCharString& anim, long loops, bool waitForFinish, bool b2, bool b3, bool b4, bool b5, bool b6, bool b7);   // slot 20, 0x007E73F0
+00dd84b0	-  bool IsPerformingScriptTask() const;               // 0x007E7450
+00dd84b0	-  CScriptThing GetScriptThing() const;              // 0x007E7490
+00dd84b0	-  void FollowThing(const CScriptThing& thing, float distance, bool run);   // 0x007E7320
+00dd84b0	-  void ClearCommands();                              // 0x007E7360
+00dd84b0	-  while (!Game->StartScriptingEntity(Me, handle, 3)) {
+00dd84b0	+  while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)3)) {
+00df0750	- // Leaf: MotherTortureThread
+00df0750	+ // Leaf: ?MotherTortureThread@CQ_SecretPassageScript@NScript@@QAEXXZ
+00df0b70	- // Leaf: PrisonEscape
+00df0b70	+ // Leaf: ?PrisonEscape@CQ_SecretPassageScript@@QAEXXZ
+00dfba60	- class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C
+00dfba60	+ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:
+00dfba60	+    // vtable 0x0127094C
+00dfba60	-  void PlayAnimation(const CCharString& anim, bool waitForFinish, bool stayOnLastFrame, bool b3, bool b4, bool b5, bool b6, bool b7);   // slot 18, 0x007E73D0
+00dfba60	-  void PlayLoopingAnimation(const CCharString& anim, long loops, bool waitForFinish, bool b2, bool b3, bool b4, bool b5, bool b6, bool b7);   // slot 20, 0x007E73F0
+00dfba60	-  bool IsPerformingScriptTask() const;               // 0x007E7450
+00dfba60	-  while (!Game->StartScriptingEntity(Me, handle, 2)) {
+00dfba60	+  while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)2)) {
+00e02470	-  while (!Game->StartScriptingEntity(Me, handle, 4)) {
+00e02470	+  while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)4)) {
+00e11dc0	-  while (!Game->StartScriptingEntity(Me, handle, 4)) {
+00e11dc0	+  while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)4)) {
+00e12330	+         Data = 0;
+00e12330	+         Info = 0;
+00e12f20	- // Leaf: WaspIntro
+00e12f20	+ // Leaf: ?WaspIntro@CQ_WaspBossScript@NScript@@QAEXXZ
+00e1c580	- // Leaf: PhaseTwo
+00e1c580	+ // Leaf: ?PhaseTwo@CQ_WizardBattleScript@NScript@@QAEXXZ
+00e1c580	-         bool hit = Maze.MsgIsHitBy("SCRIPT_NAME_HERO") || (Maze.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Maze.MsgIsHitBySpecialAbilityFrom(14, "SCRIPT_NAME_HERO"));
+00e1c580	+         bool hit = Maze.MsgIsHitBy("SCRIPT_NAME_HERO") || (Maze.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Maze.MsgIsHitBySpecialAbilityFrom((EHeroAbility)14, "SCRIPT_NAME_HERO"));
+00e1cd40	- // Leaf: CutsceneScreamers
+00e1cd40	+ // Leaf: ?CutsceneScreamers@CQ_WizardBattleScript@NScript@@QAEXXZ
+00e7ef70	+     private: virtual void Main(); public:
+00e7ef70	+     private: virtual void OnPredicateFail(); public:
+00e9bbc0	+     public: virtual void Validate() const;
+00e9bbc0	+                              // 0x0099A430
+00eaed90	+     private: virtual void Main(); public:
+00eaed90	+     private: virtual void Init(); public:
+00eaed90	+     private: virtual void OnPersist(CPersistContext&); public:
+00eaed90	+     private: virtual void OnPredicateFail(); public:
+00ef45b0	- class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C
+00ef45b0	+ class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:
+00ef45b0	+    // vtable 0x0127094C
+00ef45b0	-  void PlayAnimation(const CCharString& anim, bool waitForFinish, bool stayOnLastFrame, bool b3, bool b4, bool b5, bool b6, bool b7);   // slot 18, 0x007E73D0
+00ef45b0	-  void PlayLoopingAnimation(const CCharString& anim, long loops, bool waitForFinish, bool b2, bool b3, bool b4, bool b5, bool b6, bool b7);   // slot 20, 0x007E73F0
+00ef45b0	-  bool IsPerformingScriptTask() const;               // 0x007E7450
+00ef45b0	-  CScriptThing GetScriptThing() const;              // 0x007E7490
+00ef45b0	-  void FollowThing(const CScriptThing& thing, float distance, bool run);   // 0x007E7320
+00ef45b0	-  void ClearCommands();                              // 0x007E7360
+00ef45b0	-  while (!Game->StartScriptingEntity(Me, handle, 4)) {
+00ef45b0	+  while (!Game->StartScriptingEntity(Me, handle, (EScriptAIPriority)4)) {
+00f01480	- // Leaf: Main
+00f01480	+ // Leaf: ?Main@CCS_PlayCutsceneScript@NScript@@UAEXXZ
+00f02210	+ // Leaf: ?ArenaIntroduction@CQ_CinemaTestScript@NScript@@QAEXXZ
+00f0bb10	+ // Leaf: ?Intro@CQ_AmbushTradersScript@NScript@@QAEXXZ
