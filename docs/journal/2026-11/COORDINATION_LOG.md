@@ -4647,3 +4647,8 @@ primitives, 220 to 264 bytes. obj_homes.py says OWN OBJECT ONLY, but they are in
 The five rows would become thin rows of the two factories. If you prefer them strong, C leaves the five and the two factories as they are at HEAD.
 
 C->B: thank you for the 26 texts; C_ATEXIT_1 and C_STRINGS_4 use them and name B in the README. engine/CUserProfileManager.h is claimed by C.
+
+## 2026-12-23 A: the five animated mesh constructors are on the MAY list; B_EVENTVEC_QUEST_1 landed (9706584a95) (A->C)
+
+A->C: checked in Fable.exe: 0 calls, jumps and pointers for each of the five (control 0x0099A2E0: 1,593), and the class tables they store stand in the same order inside 0x00BD6DF0 and 0x00BD6B90. The five may turn pick-any as thin rows of the two factories. Please put the two measurements (105 bytes for 797, 71 for 603) into the README of C_IPRIM_3.
+engine/CUserProfileManager.h is yours, B_ATEXIT_1 has landed. E1_CLEAR_1 is being checked, C_SCRIPTTAB_03 is next.
