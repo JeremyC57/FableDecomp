@@ -1,0 +1,32 @@
+address	module	name	manifest_name_now	manifest_module_now
+0042fc66	CIVCountedPointer	Attach_0042fc66	CIVCountedPointer_Attach_0042fc66	_global
+004347d0	C2DVector	RoundToCoord_004347d0	ToC2DCoordI	C2DVector
+0044ac20	_global	DeleteIfSet_0044ac20	sub_0044ac20	_global
+0044c160	_global	FreeArrayAndClearFlag_0044c160	~CThingComponentSet	CThingComponentSet
+0044f6a0	_global	FreeArrayAndClearFlag_0044f6a0	~CThingComponentSet	CThingComponentSet
+0053e880	std::_List_base<long, std::allocator<long>>	`scalar_deleting_destructor'	ScalarDeletingDtor_0053e880	_global
+005b157d	std::pair<NUISystem::CComponent *const, std::pair<CWideString, long>>	`scalar_deleting_destructor'	ScalarDeletingDtor_005b157d	_global
+005ba222	_global	Increment_005ba222	RbTreeIterator_PreIncrement_005ba222	_global
+00655230	CIVCountedPointer	Attach_00655230	CIVCountedPointer_Attach_00655230	_global
+0065e935	CCountedPointer<CVillageTaskHorn>	`scalar_deleting_destructor'	ScalarDeletingDtor_0065e935	_global
+00676ad0	_global	FreeArrayAndClearFlag_00676ad0	~CThingComponentSet	CThingComponentSet
+006fb460	std::pair_006fb460	~pair_006fb460	~pair	std::pair<CCharString,CSymbolMap::CSymbolInfo>
+00755c60	_global	ConstructPairCopy_00755c60	_Cons_val<std::allocator<std::pair<CCharString_const_,std::pair<long,long>_>_>,std::pair<CCharString_const_,std::pair<long,long>_>,std::pair<class_CCharString_const_,struct_std::pair<long,long>_>_>	std
+007ca500	_global	ScalarDeletingDestructor_007ca500	ScalarDeletingDtor_of_CBaseIntelligentPointer_derived_007ca500	_global
+007f3de0	LightningArrays_007f3de0	~LightningArrays_007f3de0	~CDualArrayRecord	CDualArrayRecord
+008e3150	std	swap_008e3150	swap	std
+009a0880	CCharString	SetAsSubString_009a0880	SetAsSubString	CCharString
+009bdfa0	SubTitleOwner_009bdfa0	~SubTitleOwner_009bdfa0	~CSubTitle	CSubTitle
+00a0d5f0	CInputProcessManager	RemoveAllInputProcesses_00a0d5f0	RemoveAllInputProcesses	CInputProcessManager
+00a4ab10	std::vector	push_back_00a4ab10	push_back	std::vector<CLipSyncPhoneme>
+00a70130	std::pair_00a70130	~pair_00a70130	~pair	std::pair<CCharString,C3DMeshVolume>
+00a7dad0	FlaggedArray_00a7dad0	~FlaggedArray_00a7dad0	~CThingComponentSet	CThingComponentSet
+00a7daf0	FlaggedArray_00a7daf0	~FlaggedArray_00a7daf0	~CThingComponentSet	CThingComponentSet
+00a7ef90	std	swap_00a7ef90	swap<std::pair<unsigned __int64, bool>>	std
+00a8d190	CScopedMemoryHandle	Clear_00a8d190	Clear	CScopedMemoryHandle
+00a96ae0	std::vector	erase	erase	CRetailVector_pod8
+00ad01f0	std::_Rb_tree_node_base	S_minimum_00ad01f0	_S_minimum	std::_Rb_tree_node_base
+00c46ed0	C2DVector	RoundToCoord_00c46ed0	ToC2DCoordI	C2DVector
+00c52a80	_global	_ReadTimeStamp_00c52a80	CPUAheadCounterCallback	CEngineDebug
+00cd23da	CIVCountedPointer	Attach_00cd23da	CIVCountedPointer_Attach_00cd23da	_global
+00cdbd00	NScript::CQ_AmbushTradersScript::TeleportData	`scalar_deleting_destructor'	ScalarDeletingDtor_00cdbd00	_global

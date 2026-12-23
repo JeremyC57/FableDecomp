@@ -1,0 +1,32 @@
+address	name	evidence
+0042fc66	CIVCountedPointer::Attach_0042fc66	descriptive (generated link-only name)
+004347d0	C2DVector::RoundToCoord_004347d0	descriptive (generated link-only name)
+0044ac20	_global::DeleteIfSet_0044ac20	descriptive (generated link-only name)
+0044c160	_global::FreeArrayAndClearFlag_0044c160	descriptive (generated link-only name)
+0044f6a0	_global::FreeArrayAndClearFlag_0044f6a0	descriptive (generated link-only name)
+0053e880	std::_List_base<long, std::allocator<long>>::`scalar_deleting_destructor'	called or used so: the destructor it calls, ~_List_base<long> 0x0042AB73
+005b157d	std::pair<NUISystem::CComponent *const, std::pair<CWideString, long>>::`scalar_deleting_destructor'	called or used so: element of the tree whose _M_erase 0x005B1E23 calls it
+005ba222	_global::Increment_005ba222	descriptive (generated link-only name)
+00655230	CIVCountedPointer::Attach_00655230	descriptive (generated link-only name)
+0065e935	CCountedPointer<CVillageTaskHorn>::`scalar_deleting_destructor'	called or used so: the destructor it calls, ~CCountedPointer<CVillageTaskHorn> 0x0065D5A0
+00676ad0	_global::FreeArrayAndClearFlag_00676ad0	descriptive (generated link-only name)
+006fb460	std::pair_006fb460::~pair_006fb460	descriptive (generated link-only name)
+00755c60	_global::ConstructPairCopy_00755c60	descriptive (generated link-only name)
+007ca500	_global::ScalarDeletingDestructor_007ca500	descriptive (generated link-only name)
+007f3de0	LightningArrays_007f3de0::~LightningArrays_007f3de0	descriptive (generated link-only name)
+008e3150	std::swap_008e3150	descriptive (generated link-only name)
+009a0880	CCharString::SetAsSubString_009a0880	descriptive (generated link-only name)
+009bdfa0	SubTitleOwner_009bdfa0::~SubTitleOwner_009bdfa0	descriptive (generated link-only name)
+00a0d5f0	CInputProcessManager::RemoveAllInputProcesses_00a0d5f0	descriptive (generated link-only name)
+00a4ab10	std::vector::push_back_00a4ab10	descriptive (generated link-only name)
+00a70130	std::pair_00a70130::~pair_00a70130	descriptive (generated link-only name)
+00a7dad0	FlaggedArray_00a7dad0::~FlaggedArray_00a7dad0	descriptive (generated link-only name)
+00a7daf0	FlaggedArray_00a7daf0::~FlaggedArray_00a7daf0	descriptive (generated link-only name)
+00a7ef90	std::swap_00a7ef90	descriptive (generated link-only name)
+00a8d190	CScopedMemoryHandle::Clear_00a8d190	descriptive (generated link-only name)
+00a96ae0	std::vector::erase	called or used so: its callers hand the same vector to _M_fill_insert<C3DIndexedBoneWeight> 0x00A97180
+00ad01f0	std::_Rb_tree_node_base::S_minimum_00ad01f0	descriptive (generated link-only name)
+00c46ed0	C2DVector::RoundToCoord_00c46ed0	descriptive (generated link-only name)
+00c52a80	_global::_ReadTimeStamp_00c52a80	descriptive (generated link-only name)
+00cd23da	CIVCountedPointer::Attach_00cd23da	descriptive (generated link-only name)
+00cdbd00	NScript::CQ_AmbushTradersScript::TeleportData::`scalar_deleting_destructor'	called or used so: the destructor it calls, ~TeleportData 0x00CDBC50

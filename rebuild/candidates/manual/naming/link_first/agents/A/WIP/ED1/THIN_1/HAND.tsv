@@ -5,7 +5,6 @@ owner	old	new	target
 01221a40	_$E2	_$E11	0122a340
 01221a60	_$E2	_$E14	0122a350
 01221a80	_$E2	_$E17	0122a360
-01221b40	_$E2	_$E5	0122a3c0
 01229150	?no_text_entry@?4??SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@2@@Z@4V3@A	?no_text_entry@?5??SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@2@@Z@4V3@A	013b8c50
 01229370	?ThemeWeights@?1??SetWeightedThemes@CEnvironment@@QAEXJJPAJPAMJ@Z@4V?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@A	?ThemeWeights@?9??SetWeightedThemes@CEnvironment@@QAEXJJPAJPAMJ@Z@4V?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@A	013ba8ec
 01221b60	_$E1	_$E5	01221b60
@@ -15,12 +14,10 @@ owner	old	new	target
 0122a340	_$E2	_$E11	0122a340
 0122a350	_$E2	_$E14	0122a350
 0122a360	_$E2	_$E17	0122a360
-0122a3c0	_$E2	_$E5	0122a3c0
-01221b40	_$E1	_$E4	01221b40
 01221a00	_$E1	_$E4	01221a00
-01221b90	_$E1	_$E11	01221b90
-01221ba0	_$E1	_$E13	01221ba0
 01221a20	_$E1	_$E7	01221a20
 01221a40	_$E1	_$E10	01221a40
 01221a60	_$E1	_$E13	01221a60
 01221a80	_$E1	_$E16	01221a80
+012219e0	_$E1	_$E1	012219e0
+0122a310	_$E2	_$E2	0122a310

@@ -1,0 +1,32 @@
+action	address	symbol	basis	note
+add	0042fc66	?Attach_0042fc66@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z	generated:link-only:template=CIVCountedPointer::Attach	generated link-only stand-in, insufficient naming evidence: three addresses had one name with the same code; no caller
+add	004347d0	?RoundToCoord_004347d0@C2DVector@@QBE?AVC2DCoordI@@XZ	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x00405F40, which keeps the name; no caller
+add	0044ac20	@DeleteIfSet_0044ac20@4	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x00991E10, which keeps the name; no caller
+add	0044c160	?FreeArrayAndClearFlag_0044c160@@YIXPAVCThingComponentSet@@@Z	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x00A7BF70, which keeps the name; no caller
+add	0044f6a0	?FreeArrayAndClearFlag_0044f6a0@@YIXPAVCThingComponentSet@@@Z	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x00A7BF70, which keeps the name; no caller
+add	0053e880	??_G?$_List_base@JV?$allocator@J@std@@@std@@QAEPAXI@Z	one-source:callee	the destructor it calls, ~_List_base<long> 0x0042AB73
+add	005b157d	??_G?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAEPAXI@Z	one-source:caller	element of the tree whose _M_erase 0x005B1E23 calls it
+add	005ba222	?Increment_005ba222@@YIPAVCRegion@@PAV1@@Z	generated:link-only:template=_Rb_tree_iterator::operator++	generated link-only stand-in, insufficient naming evidence: same code as 0x00CD2410, which keeps the name; no caller
+add	00655230	?Attach_00655230@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z	generated:link-only:template=CIVCountedPointer::Attach	generated link-only stand-in, insufficient naming evidence: three addresses had one name with the same code; no caller
+add	0065e935	??_G?$CCountedPointer@VCVillageTaskHorn@@@@QAEPAXI@Z	one-source:callee	the destructor it calls, ~CCountedPointer<CVillageTaskHorn> 0x0065D5A0
+add	00676ad0	?FreeArrayAndClearFlag_00676ad0@@YIXPAVCThingComponentSet@@@Z	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x00A7BF70, which keeps the name; no caller
+add	006fb460	??1?$pair_006fb460@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x004B86B0, which keeps the name; no caller
+add	00755c60	?ConstructPairCopy_00755c60@@YIXPAUMyPair@@0@Z	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x004B8330, which keeps the name; no caller
+add	007ca500	?ScalarDeletingDestructor_007ca500@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	generated:link-only:dtor-shape	generated link-only stand-in, insufficient naming evidence: deleting destructor over 0x00A01C10; no table, no caller
+add	007f3de0	??1LightningArrays_007f3de0@@QAE@XZ	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x0090BA20, which keeps the name; no caller
+add	008e3150	??$swap_008e3150@VC3DVector@@@std@@YIXAAVC3DVector@@0@Z	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x008E2DB0, which keeps the name; no caller
+add	009a0880	?SetAsSubString_009a0880@CCharString@@QAEXPBDJ@Z	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x0099EF40, which keeps the name; no caller
+add	009bdfa0	??1SubTitleOwner_009bdfa0@@QAE@XZ	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x009BDE90, which keeps the name; no caller
+add	00a0d5f0	?RemoveAllInputProcesses_00a0d5f0@CInputProcessManager@@QAEXXZ	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x00A0D530, which keeps the name; no caller
+add	00a4ab10	?push_back_00a4ab10@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAEXABVCLipSyncPhoneme@@@Z	generated:link-only:template=std::vector::push_back	generated link-only stand-in, insufficient naming evidence: same code as 0x00A4A8C0, which keeps the name; no caller
+add	00a70130	??1?$pair_00a70130@VCCharString@@VC3DMeshVolume@@@std@@QAE@XZ	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x00A6F390, which keeps the name; no caller
+add	00a7dad0	??1FlaggedArray_00a7dad0@@QAE@XZ	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x00450BA0, which keeps the name; no caller
+add	00a7daf0	??1FlaggedArray_00a7daf0@@QAE@XZ	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x00450BA0, which keeps the name; no caller
+add	00a7ef90	??$swap_00a7ef90@U?$pair@_K_N@std@@@std@@YIXAAU?$pair@_K_N@0@0@Z	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x00A7D520, which keeps the name; no caller
+add	00a8d190	?Clear_00a8d190@CScopedMemoryHandle@@QAEXXZ	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x00A03870, which keeps the name; no caller
+add	00a96ae0	?erase@?$vector@VC3DIndexedBoneWeight@@V?$allocator@VC3DIndexedBoneWeight@@@std@@@std@@QAEPAVC3DIndexedBoneWeight@@PAV3@0@Z	one-source:caller	its callers hand the same vector to _M_fill_insert<C3DIndexedBoneWeight> 0x00A97180
+add	00ad01f0	?S_minimum_00ad01f0@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	generated:link-only:template=_Rb_tree_node_base::_S_minimum	generated link-only stand-in, insufficient naming evidence: same code as 0x0041C7E0, which keeps the name; no caller
+add	00c46ed0	?RoundToCoord_00c46ed0@C2DVector@@QBE?AVC2DCoordI@@XZ	generated:link-only	generated link-only stand-in, insufficient naming evidence: same code as 0x00405F40, which keeps the name; no caller
+add	00c52a80	_ReadTimeStamp_00c52a80	generated:link-only	generated link-only stand-in, insufficient naming evidence: the PDB name belongs to another function; no caller
+add	00cd23da	?Attach_00cd23da@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z	generated:link-only:template=CIVCountedPointer::Attach	generated link-only stand-in, insufficient naming evidence: three addresses had one name with the same code; no caller
+add	00cdbd00	??_GTeleportData@CQ_AmbushTradersScript@NScript@@QAEPAXI@Z	one-source:callee	the destructor it calls, ~TeleportData 0x00CDBC50

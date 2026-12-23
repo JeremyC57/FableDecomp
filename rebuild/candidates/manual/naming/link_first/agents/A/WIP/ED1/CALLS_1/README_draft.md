@@ -1,15 +1,19 @@
 # E1_CALLS_1: 73 rows call landed functions by their own names
 
-Built at BASE with `respell_batch.py prep / build --hand` (edits: `logs/edits.patch`). No function byte changes.
+Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `logs/edits.patch`). No function byte changes.
 
 **Problem.** The code of these rows calls a landed function by a name that the function does not have: an invented name, or the right function with other parameter or return types. A linker finds no such function, or a stand-in that is bound to it by hand.
 
 **Change.** 73 rows of the research list RS6 (groups G001, G002) use the name of the landed function now. For each line the place in Fable.exe was read: the call goes to the address in the table, and that address is the landed row with the new name. The class is declared by its shared header where one exists.
 
+**Shared headers.** Declarations only, each under its own new switch: `CGamePlayerInterface.h`, `CPlayerGui.h`, `CTCInventoryExperience.h`, `CTCInventoryItem.h`, `CThingBaseDef.h`. Nothing else in them changes.
+
+**Two texts more.** 0x004AB210 (CGameNavigatorManagerExternalInterface::Clone) had a local class whose table named an invented `Initialise`; it uses the shared header now, and all three slots of its table are retail's. The test of 0x004644FA defines `CThingBaseDef::operator=` in place of the invented `base_clone`; what it checks stays the same. Many `// Leaf:` lines had a shortened name; they have the whole symbol now.
+
 | | |
 |---|---|
 | rows | 73 |
-| names corrected | 84 |
+| names corrected | 80 |
 | rows that change their own name | 3 |
 
 ## Per line
@@ -31,13 +35,11 @@ Built at BASE with `respell_batch.py prep / build --hand` (edits: `logs/edits.pa
 | 0x004644FA | `void CThingSwitchDef::base_clone(CDefClassBase const *)` | `CThingBaseDef & CThingBaseDef::operator=(CThingBaseDef const &)` | 0x00463950 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x0046975A | `void CPersistTraits<ECreatureGeneratorGenerateType>::TransferBinaryIn(CMemoryDataInputStream &, ECreatureGeneratorGenerateType *) const` | `void CPersistTraits<ECreatureGeneratorGenerateType>::TransferBinaryIn(CMemoryDataInputStream &, ECreatureGeneratorGenerateType &)` | 0x004697EE | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x00472E83 | `CEnvironmentThemeDefArray & CEnvironmentThemeDefArray::operator=(CEnvironmentThemeDefArray const &)` | `CEnvironmentThemeDefVector & CEnvironmentThemeDefVector::operator=(CEnvironmentThemeDefVector const &)` | 0x00472EDA | the landed name stands; Fable.exe: 1 uses go to the row |
-| 0x00475453 | `std::_Rb_tree_node_base * std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long>>, std::les ...` | `std::_Rb_tree_node<std::pair<CCharString const, long>> * std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCha ...` | 0x0047547D | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x00475453 | `std::_Rb_tree_node_base * std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long>>, std::les ...` | `std::_Rb_tree_node<std::pair<CCharString const, long>> * std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCha ...` | 0x004754C6 | the landed name stands; Fable.exe: 1 uses go to the row |
-| 0x00475CDD | `std::_Rb_tree_node_base * std::_Rb_tree<CCharString, std::pair<CCharString const, EGameAction>, std::_Select1st<std::pair<CCharString const, EGameActi ...` | `std::_Rb_tree_node<std::pair<CCharString const, EGameAction>> * std::_Rb_tree<CCharString, std::pair<CCharString const, EGameAction>, std::_Select1st< ...` | 0x00475D07 | the landed name stands; Fable.exe: 1 uses go to the row |
+| 0x00475453 | `std::_Rb_tree_node_base * std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long>>, std::les ...` | `std::_Rb_tree_node<std::pair<CCharString const, long>> * std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCha ...` | 0x0047547D | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x00475CDD | `std::_Rb_tree_node_base * std::_Rb_tree<CCharString, std::pair<CCharString const, EGameAction>, std::_Select1st<std::pair<CCharString const, EGameActi ...` | `std::_Rb_tree_node<std::pair<CCharString const, EGameAction>> * std::_Rb_tree<CCharString, std::pair<CCharString const, EGameAction>, std::_Select1st< ...` | 0x00475D50 | the landed name stands; Fable.exe: 1 uses go to the row |
-| 0x00477964 | `CEngineLocalDetailObjectDef * CEngineLocalDetailObjectDef::operator=(CEngineLocalDetailObjectDef &)` | `CEngineLocalDetailObjectDef & CEngineLocalDetailObjectDef::operator=(CEngineLocalDetailObjectDef const &)` | 0x00477964 | follows the renamed row |
+| 0x00475CDD | `std::_Rb_tree_node_base * std::_Rb_tree<CCharString, std::pair<CCharString const, EGameAction>, std::_Select1st<std::pair<CCharString const, EGameActi ...` | `std::_Rb_tree_node<std::pair<CCharString const, EGameAction>> * std::_Rb_tree<CCharString, std::pair<CCharString const, EGameAction>, std::_Select1st< ...` | 0x00475D07 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x0047989B | `void CPersistContext::Xfer_004798ab(void *)` | `void CPersistContext::TransferVectorOfSubComponents<CEngineLocalDetailLayerDef>(std::vector<CEngineLocalDetailLayerDef, std::allocator<CEngineLocalDet ...` | 0x004798AB | the landed name stands; Fable.exe: 1 uses go to the row |
-| 0x004AB210 | `void CGameNavigatorManagerExternalInterface::Initialise(void)` | `void CGameNavigatorManagerExternalInterface::GetNavigationInformation(C2DBoxF const &, CNavigationAreaUpdate &) const` | 0x006B2960 | the landed name stands |
 | 0x004B1340 | `CThing_Retail * CQuestManager::GetActiveQuestCardFromScriptName(CCharString const &)` | `CThing * CQuestManager::GetActiveQuestCardFromScriptName(CCharString const &) const` | 0x004B0C80 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004BAE90 | `void std::list_T_004bae90::clear(void)` | `void std::_List_base<CGameScriptThingManager::CScriptThingInfo, std::allocator<CGameScriptThingManager::CScriptThingInfo>>::clear(void)` | 0x004BA810 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004E5011 | `void CPersistContext::Transfer_004e504a(long *)` | `void CPersistContext::TransferMap<float, long>(std::map<long, float, std::less<long>, std::allocator<std::pair<long const, float>>> &)` | 0x004E504A | the landed name stands; Fable.exe: 2 uses go to the row |
@@ -52,12 +54,12 @@ Built at BASE with `respell_batch.py prep / build --hand` (edits: `logs/edits.pa
 | 0x00663B10 | `bool IsThingRunningAwayFromCombat(CThing *)` | `bool NCreatureAI::IsThingRunningAwayFromCombat(CThing const &)` | 0x00864CB0 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x008685A0 | `bool CTCShotDefinitionBase::CanBeHitByMeleeStrike(void)` | `bool NHitLocations::CHitLocation::IsToPlayGetHitResponse(void) const` | 0x00815270 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x008685A0 | `bool IsPlayHitResponse_0085ee90(CThing_008685a0 *)` | `bool IsPlayHitResponse(CThing *)` | 0x0085EE90 | the landed name stands; Fable.exe: 1 uses go to the row |
-| 0x00892050 | `void Hud_Disable(CHud *)` | `void CPlayerGui::ForceClose(void)` | 0x00438440 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x00892050 | `void Hud_Enable(CHud *)` | `void CPlayerGui::ForceOpen(void)` | 0x004374D0 | the landed name stands; Fable.exe: 1 uses go to the row |
+| 0x00892050 | `void Hud_Disable(CHud *)` | `void CPlayerGui::ForceClose(void)` | 0x00438440 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x00930A70 | `bool CTCVillage::IsDeedHandled(long)` | `bool CTCVillage::HasCrimeBeenReported(long)` | 0x0065914B | B settles it (K1_12); Fable.exe: 1 uses go to the row |
 | 0x00930A70 | `bool CAIStateGroup_MinionReactToPlayerInteraction::TestOrDoInteraction(bool, CThing *)` | `bool CAIStateGroup_MinionReactToPlayerInteraction::TestOrDoInteraction(bool, CThingPlayerCreature *)` | 0x0092FAB0 | the landed name stands; Fable.exe: 1 uses go to the row |
-| 0x00C52980 | `void CEAXManager::QueueCommit(unsigned long, CEAXVoice *)` | `void CEAXManager::QueueCommit(_CHANGES *, CEAXVoice *)` | 0x00C51A20 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x00C52980 | `long CHardwareEAX::SetProperty(void const *, unsigned long, void *, unsigned long)` | `long CCodaSystem::SetEAXProperty(void const *, unsigned long, void *, unsigned long)` | 0x00C3EB60 | the landed name stands; Fable.exe: 1 uses go to the row |
+| 0x00C52980 | `void CEAXManager::QueueCommit(unsigned long, CEAXVoice *)` | `void CEAXManager::QueueCommit(_CHANGES *, CEAXVoice *)` | 0x00C51A20 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004BB140 | `void std::list_T_004bb140::clear(void)` | `void std::_List_base<CGameScriptThingManager::CScriptThingInfo, std::allocator<CGameScriptThingManager::CScriptThingInfo>>::clear(void)` | 0x004BA810 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004BB7F0 | `void CGameScriptThingManager_dtor(CGameScriptThingManager *)` | `CGameScriptThingManager::~CGameScriptThingManager(void)` | 0x004BB600 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x004C0000 | `void CComponentListObject::remove(NGraphicAppearance::CAGraphicAppearanceComponent *const &)` | `void std::list<NGraphicAppearance::CAGraphicAppearanceComponent *, std::allocator<NGraphicAppearance::CAGraphicAppearanceComponent *>>::remove(NGraphi ...` | 0x004C3460 | the landed name stands; Fable.exe: 1 uses go to the row |
@@ -91,14 +93,12 @@ Built at BASE with `respell_batch.py prep / build --hand` (edits: `logs/edits.pa
 | 0x005C2F27 | `void CTCInventoryBase_Weapons::OpenInventory(void)` | `void NInventory::CTCInventoryBase::OpenInventory(void)` | 0x005BD4EA | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x005D8933 | `std::_Rb_tree_node<std::pair<unsigned long const, long>> * std::_Rb_tree<unsigned long, std::pair<unsigned long const, long>, std::_Select1st<std::pai ...` | `std::_Rb_tree_node<std::pair<unsigned long const, long>> * std::_Rb_tree<unsigned long, std::pair<unsigned long const, long>, std::_Select1st<std::pai ...` | 0x005D84F2 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x005E3E70 | `bool CTCQuestCompletionUI_IsOverridingScreenFade(CTCQuestCompletionUI *)` | `bool CTCQuestCompletionUI::IsOverridingScreenFade(void) const` | 0x005E3E70 | follows the renamed row |
-| 0x005E9C30 | `int CTCTavernGame_IsBetting(CTCTavernGame const *)` | `bool CTCTavernGame::IsBetting(void)` | 0x005E9C30 | follows the renamed row |
 | 0x00637A10 | `void NThingMap::CThingMapManager::RemoveMapwhoNodeFromCell(CThingMapCell *, CMapwhoNode *)` | `void NThingMap::CThingMapManager::RemoveMapwhoNodeFromCell(CMapwhoCell *, CMapwhoNode *)` | 0x00637980 | the landed name stands; Fable.exe: 4 uses go to the row |
 | 0x00637AE0 | `long CThingMapCalls::GetMemoryFootprint(void)` | `long NThingMap::CThingMap::GetMemoryFootprint(void) const` | 0x0085CFE0 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x0063A420 | `float CMap::GetWaterSizeZOffsetAt(C3DVector const &) const` | `float CMap::GetWaterSizeZOffsetAt(C3DVector const &)` | 0x0081FEC0 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x00640500 | `void CRetailViewVector::erase(SViewEntry *, SViewEntry *)` | `C2DBoxI * std::vector<C2DBoxI, std::allocator<C2DBoxI>>::erase(C2DBoxI *, C2DBoxI *)` | 0x00515BC0 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x00643D8C | `CPlayerGuiDef const * PeekGuiDef(void)` | `static CPlayerGuiDef const & CPlayerGui::PeekGuiDef(void)` | 0x00438570 | the landed name stands; Fable.exe: 1 uses go to the row |
 | 0x00646A46 | `void CGameUI::Draw2DText(C2DVector const &, CWideString const &, CFontBank *, CRGBColour const &, float, EEngine2DLayer, bool)` | `void CPlayerGui::Draw2DText(C2DVector const &, CWideString const &, CFontBank const &, CRGBColour const &, float, EEngine2DLayer, bool)` | 0x00438010 | the landed name stands; Fable.exe: 1 uses go to the row |
-| 0x0064DD4D | `void NPlayerGui::CDrawSpiritTargetingCursor::ClearPrimitivesIfNecessary(void)` | `void NPlayerGui::CDrawBase::ClearPrimitivesIfNecessary(void)` | 0x00644627 | the landed name stands |
 
 **Checks.** CHECKS
 

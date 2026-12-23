@@ -1,0 +1,346 @@
+diff --git a/rebuild/src/compiled/00/43/CFadeInFadeOutBase_Update_00434870.cpp b/rebuild/src/compiled/00/43/CFadeInFadeOutBase_Update_00434870.cpp
+index a773663ee1..57204d56a2 100644
+--- a/rebuild/src/compiled/00/43/CFadeInFadeOutBase_Update_00434870.cpp
++++ b/rebuild/src/compiled/00/43/CFadeInFadeOutBase_Update_00434870.cpp
+@@ -10,7 +10,7 @@
+ #define FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS
+ #include "engine/CRGBColour.h"
+ #include "engine/CFadeInFadeOutBase.h"
+-void CFadeInFadeOutBase::Update(float timeDelta)
++inline void CFadeInFadeOutBase::Update(float timeDelta)
+ {
+     if (Opening) {
+         OpenTimer += timeDelta;
+@@ -24,4 +24,10 @@ void CFadeInFadeOutBase::Update(float timeDelta)
+             Opening = false;
+         }
+     }
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef void (CFadeInFadeOutBase::*FunctionPtr)(float);
++FunctionPtr AddressOfFunction() { return &CFadeInFadeOutBase::Update; }
++}
+diff --git a/rebuild/src/compiled/00/47/CTCInGameMenu_AddRegionAndTimeInfo_0047f58b.cpp b/rebuild/src/compiled/00/47/CTCInGameMenu_AddRegionAndTimeInfo_0047f58b.cpp
+index 25818ddb63..104d9d065b 100644
+--- a/rebuild/src/compiled/00/47/CTCInGameMenu_AddRegionAndTimeInfo_0047f58b.cpp
++++ b/rebuild/src/compiled/00/47/CTCInGameMenu_AddRegionAndTimeInfo_0047f58b.cpp
+@@ -51,7 +51,10 @@
+ #include "engine/CAFile.h"
+ #include "engine/CDiskFileWin32.h"
+ #include "engine/CFileDataInputStream.h"
++// Speed setting for this header: its default constructor is a speed function in retail (0x00485400).
++#pragma optimize("", on)
+ #include "engine/CMemoryDataInputStream.h"
++#pragma optimize("s", on)
+ #include "engine/CStringParser.h"
+ #include "engine/CPersistContext.h"
+ #include "engine/CPersistContextReadSection.h"
+diff --git a/rebuild/src/compiled/00/48/CMemoryDataInputStream_CMemoryDataInputStream_00485400.cpp b/rebuild/src/compiled/00/48/CMemoryDataInputStream_CMemoryDataInputStream_00485400.cpp
+index 44b01fe647..c761ba8f1e 100644
+--- a/rebuild/src/compiled/00/48/CMemoryDataInputStream_CMemoryDataInputStream_00485400.cpp
++++ b/rebuild/src/compiled/00/48/CMemoryDataInputStream_CMemoryDataInputStream_00485400.cpp
+@@ -1,34 +1,23 @@
+-// CMemoryDataInputStream::CMemoryDataInputStream() -- base CBase_00993b20(), this vtable, then 1 members zeroed
++// CMemoryDataInputStream::CMemoryDataInputStream() -- base CDataInputStream(), this vtable, then 1 members zeroed
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00485400, oracle length 25 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push esi ; mov esi,ecx ; call CBase_00993b20::CBase_00993b20 ; mov dword ptr [esi],offset CMemoryDataInputStream::`vftable' ; mov [esi+0x18],0 ; mov eax,esi ; pop esi ; ret
+-// Default constructor: base CBase_00993b20() @ 0x00993B20, this class's vtable (0x0123675C, named
+-// through rtti-vtables.tsv), then the 1 consecutive dword members at +0x18..+0x18
+-// are zeroed. The vtable store comes BEFORE the stores only when the zeroed
+-// members belong to an embedded member object whose inline constructor is inlined here (a plain
+-// init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+-// body (any 4-byte scalar or pointer); `long` models them. One of 10 bodies.
+-struct CBase_00993b20 {
+-    virtual void v00();
+-    CBase_00993b20();                           // 0x00993B20
+-};
++// Retail bytes:  push esi ; mov esi,ecx ; call CDataInputStream::CDataInputStream ; mov dword ptr [esi],offset CMemoryDataInputStream::`vftable' ; mov [esi+0x18],0 ; mov eax,esi ; pop esi ; ret
++// Default constructor: base CDataInputStream() @ 0x00993B20, this class's vtable (0x0123675C, named
++// through rtti-vtables.tsv), then the dword member StreamSource at +0x18 is zeroed.
++// The class comes from its shared header; the constructor is its inline body.
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#include "engine/CMemoryDataInputStream.h"
+ 
+-struct SZeroed {                        // the zeroed block is one embedded member object
+-    long m_00;                          // +0x18
+-    SZeroed() : m_00(0) { }           // inlined into every constructor that embeds it
+-};
+-
+-class CMemoryDataInputStream : public CBase_00993b20 { public:
+-    unsigned char _pad[0x14];
+-    SZeroed m_data;                        // +0x18
+-    virtual void v00();
+-    CMemoryDataInputStream();
+-};
+-
+-CMemoryDataInputStream::CMemoryDataInputStream()
+-    : CBase_00993b20()
+-    , m_data()
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the constructor above as the pick-any copy its callers have. Internal to this TU; never called.
++void* ReferenceConstructor()
+ {
+-}
+\ No newline at end of file
++#pragma inline_depth(0)
++    void* object = new CMemoryDataInputStream();
++#pragma inline_depth()
++    return object;
++}
++}
+diff --git a/rebuild/src/compiled/00/48/CSubtitleRenderer_DrawButtonGraphics_0048e78e.cpp b/rebuild/src/compiled/00/48/CSubtitleRenderer_DrawButtonGraphics_0048e78e.cpp
+index 999bcca5d8..15a171ea48 100644
+--- a/rebuild/src/compiled/00/48/CSubtitleRenderer_DrawButtonGraphics_0048e78e.cpp
++++ b/rebuild/src/compiled/00/48/CSubtitleRenderer_DrawButtonGraphics_0048e78e.cpp
+@@ -18,7 +18,6 @@
+ // 0x01A662C6) is visible too (new opt-in ..._BOX_CTOR_BODY, MATCH v 0x0041BEB0 alone), with the position ctor (..._CRIME_CTOR, v 0x00493AC2):
+ // with the box body visible c2 CSEs both arm-A offset addresses (lea eax 5FC / lea ecx 600) in retail's TLX-first order.
+ #include "fable_compiler.h"
+-#pragma optimize("s", on)
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CRGBCOLOUR
+@@ -78,7 +77,11 @@
+ #include "engine/C2DBoxF.h"
+ #include "engine/CRGBColour.h"
+ #include "engine/CEnginePrimitiveHandle.h"
++// The position constructor of the sprite is a size function in retail (0x00493AC2), the box constructor a speed function (0x0041BEB0).
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_BOX_OWNER_SPEED_PASS26
+ #include "engine/CEnginePrimitive2DSprite.h"
++#pragma optimize("", on)
+ #include "engine/CEnginePrimitivePrepareInfo.h"
+ #include "engine/CIEngine.h"
+ #include "engine/CFontBank.h"
+@@ -95,6 +98,8 @@
+ #include "engine/CWorld.h"
+ #include "engine/CPlayerManager.h"
+ #include "engine/CPlayer.h"
++// Behind the headers: inline functions of the headers then keep the speed setting that their landed homes have.
++#pragma optimize("s", on)
+ 
+ // Free functions with no shared header (declare in the row; exact PDB spellings):
+ float __fastcall GFVXToAX(float x);                                      // 0x009E1E10 ?GFVXToAX@@YIMM@Z (Ego_r + FableWin)
+@@ -287,4 +292,4 @@ bool CSubtitleRenderer::DrawButtonGraphics(const CEnginePrimitivePrepareInfo& in
+     }
+     return drawn;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/57/SExpSpendUndo_SExpSpendUndo_00579c35.cpp b/rebuild/src/compiled/00/57/SExpSpendUndo_SExpSpendUndo_00579c35.cpp
+index 380f9e3973..0e6e385c4d 100644
+--- a/rebuild/src/compiled/00/57/SExpSpendUndo_SExpSpendUndo_00579c35.cpp
++++ b/rebuild/src/compiled/00/57/SExpSpendUndo_SExpSpendUndo_00579c35.cpp
+@@ -6,73 +6,19 @@
+ // Shape: the memberwise copy (what the implicit copy constructor generates), emitted out of line as a COMDAT;
+ //   the ten longs are copied one by one through eax.
+ // Layout: as SExpSpendUndo::SaveBefore 0x0056E93D (Ego_r.pdb names, 4-byte STLport lists).
++// The class comes from its shared header; the constructor is the compiler-generated one (Ego_r.pdb and FableWin.pdb flag it so).
+ #pragma optimize("s", on)
+-enum EHeroExperienceStatCategory { HERO_STAT_STRENGTH = 0, HERO_STAT_SKILL = 1, HERO_STAT_WILL = 2 };
++#define FABLE_RETAIL_COMPONENT_LIST_COPY_RANGE_PASS33
++#define FABLE_RETAIL_SEXPSPENDUNDO_ONLY
++#include "engine/CTCInventoryExperience.h"
+ 
+-struct CTCHeroExperience_Calls {                      // engine/CTCHeroExperience.h is data-only; call view (as the landed TU-mate 0x005724CD)
+-    unsigned char _pad00[0x14];
+-    long ExperiencePointsAvailableToSpend;            // +0x14
+-    long GetExperiencePointsAvailableToSpend() const { return ExperiencePointsAvailableToSpend; }
+-    long GetStatExperience(EHeroExperienceStatCategory category) const;                 // 0x006D6510
+-    void ForceSpendableExperienceTo(long amount);                                       // 0x006D6470
+-    void ForceTrainableStatExperienceTo(EHeroExperienceStatCategory category, long amount);  // 0x006D6830
+-};
+-
+-struct SLongListNode {                                // STLport _List_node<long>
+-    SLongListNode* _M_next;                           // +0x0
+-    SLongListNode* _M_prev;                           // +0x4
+-    long _M_data;                                     // +0x8
+-};
+-
+-struct CLongListIterator {                            // STLport _List_iterator<long>
+-    SLongListNode* _M_node;
+-    CLongListIterator(SLongListNode* node) : _M_node(node) { }
+-    long& operator*() const { return _M_node->_M_data; }
+-    CLongListIterator& operator--() { _M_node = _M_node->_M_prev; return *this; }
+-};
+-
+-struct CLongList {                                    // STLport list<long>: the header node pointer only (4 bytes)
+-    SLongListNode* _M_node;
+-    CLongList(const CLongList& other);                // 0x00579A1C
+-    CLongListIterator end() { return CLongListIterator(_M_node); }
+-    long& back() { CLongListIterator tmp = end(); --tmp; return *tmp; }
+-    void push_back(const long& value);                // 0x0042B687
+-    void pop_back();                                  // 0x005791B5
+-};
+-
+-struct SExpSpendUndo {                                // Ego_r.pdb SExpSpendUndo (retail 0x34: 4-byte STLport lists)
+-    CLongList Generals;                               // +0x00
+-    CLongList Strengths;                              // +0x04
+-    CLongList Skills;                                 // +0x08
+-    CLongList Wills;                                  // +0x0c
+-    long Levels;                                      // +0x10
+-    long General;                                     // +0x14
+-    long Strength;                                    // +0x18
+-    long Skill;                                       // +0x1c
+-    long Will;                                        // +0x20
+-    long aGeneral;                                    // +0x24
+-    long aStrength;                                   // +0x28
+-    long aSkill;                                      // +0x2c
+-    long aWill;                                       // +0x30
+-    SExpSpendUndo(const SExpSpendUndo& other);
+-    void SaveBefore(CTCHeroExperience_Calls* experience);
+-    void SaveAfter(CTCHeroExperience_Calls* experience);
+-    void RevertExperiencePoints(CTCHeroExperience_Calls* experience);
+-};
+-
+-SExpSpendUndo::SExpSpendUndo(const SExpSpendUndo& other)
+-    : Generals(other.Generals)
+-    , Strengths(other.Strengths)
+-    , Skills(other.Skills)
+-    , Wills(other.Wills)
+-    , Levels(other.Levels)
+-    , General(other.General)
+-    , Strength(other.Strength)
+-    , Skill(other.Skill)
+-    , Will(other.Will)
+-    , aGeneral(other.aGeneral)
+-    , aStrength(other.aStrength)
+-    , aSkill(other.aSkill)
+-    , aWill(other.aWill)
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the constructor above as the pick-any copy its callers have. Internal to this TU; never called.
++void* ReferenceCopyConstructor(const SExpSpendUndo& other)
+ {
+-}
+\ No newline at end of file
++#pragma inline_depth(0)
++    void* copy = new SExpSpendUndo(other);
++#pragma inline_depth()
++    return copy;
++}
++}
+diff --git a/rebuild/src/compiled/00/57/stdRbtree_Minsert_00579fd8.cpp b/rebuild/src/compiled/00/57/stdRbtree_Minsert_00579fd8.cpp
+index add51ac1ec..1c5573251b 100644
+--- a/rebuild/src/compiled/00/57/stdRbtree_Minsert_00579fd8.cpp
++++ b/rebuild/src/compiled/00/57/stdRbtree_Minsert_00579fd8.cpp
+@@ -10,13 +10,18 @@
+ //   STLport 4.6.2 _tree.c (private member), descriptive-by-library (both PDBs are Dinkumware builds). Was the stand-in
+ //   `CRetailTree_longkey_buy00579f3e::Insert`; now the explicit instantiation of stlport/fable_map.h
+ //   FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY (the landed 0x0042CB08 pattern).
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++#define FABLE_RETAIL_COMPONENT_LIST_COPY_RANGE_PASS33
+ #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+ #include "stlport/fable_map.h"
+ #define FABLE_RETAIL_SEXPSPENDUNDO_ONLY
+ #include "engine/EHeroTrainableStatType.h"
+ #include "engine/CTCInventoryExperience.h"
++// Behind the headers: inline functions of the headers then keep the speed setting that their landed homes have.
++#pragma optimize("y", off)
++#pragma optimize("s", on)
+ namespace std {
+ template _Rb_tree<EHeroTrainableStatType, pair<EHeroTrainableStatType const, SExpSpendUndo>, _Select1st<pair<EHeroTrainableStatType const, SExpSpendUndo> >, less<EHeroTrainableStatType >, allocator<pair<EHeroTrainableStatType const, SExpSpendUndo> > >::iterator _Rb_tree<EHeroTrainableStatType, pair<EHeroTrainableStatType const, SExpSpendUndo>, _Select1st<pair<EHeroTrainableStatType const, SExpSpendUndo> >, less<EHeroTrainableStatType >, allocator<pair<EHeroTrainableStatType const, SExpSpendUndo> > >::_M_insert(_Rb_tree_node_base*, _Rb_tree_node_base*, const pair<EHeroTrainableStatType const, SExpSpendUndo>&, _Rb_tree_node_base*);
+ }
++// VC7.1 compiles template functions with the setting that stands at the end of the file: size, as their landed homes.
++#pragma optimize("", on)
++#pragma optimize("s", on)
+diff --git a/rebuild/src/compiled/00/57/stdRbtree_Minsert_0057a060.cpp b/rebuild/src/compiled/00/57/stdRbtree_Minsert_0057a060.cpp
+index 25027833f2..8ce3f3cc0d 100644
+--- a/rebuild/src/compiled/00/57/stdRbtree_Minsert_0057a060.cpp
++++ b/rebuild/src/compiled/00/57/stdRbtree_Minsert_0057a060.cpp
+@@ -10,13 +10,18 @@
+ //   STLport 4.6.2 _tree.c (private member), descriptive-by-library (both PDBs are Dinkumware builds). Was the stand-in
+ //   `CRetailTree_longkey_buy00579f5f::Insert`; now the explicit instantiation of stlport/fable_map.h
+ //   FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY (the landed 0x0042CB08 pattern).
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
++#define FABLE_RETAIL_COMPONENT_LIST_COPY_RANGE_PASS33
+ #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+ #include "stlport/fable_map.h"
+ #define FABLE_RETAIL_SEXPSPENDUNDO_ONLY
+ #include "engine/EHeroAbility.h"
+ #include "engine/CTCInventoryExperience.h"
++// Behind the headers: inline functions of the headers then keep the speed setting that their landed homes have.
++#pragma optimize("y", off)
++#pragma optimize("s", on)
+ namespace std {
+ template _Rb_tree<EHeroAbility, pair<EHeroAbility const, SExpSpendUndo>, _Select1st<pair<EHeroAbility const, SExpSpendUndo> >, less<EHeroAbility >, allocator<pair<EHeroAbility const, SExpSpendUndo> > >::iterator _Rb_tree<EHeroAbility, pair<EHeroAbility const, SExpSpendUndo>, _Select1st<pair<EHeroAbility const, SExpSpendUndo> >, less<EHeroAbility >, allocator<pair<EHeroAbility const, SExpSpendUndo> > >::_M_insert(_Rb_tree_node_base*, _Rb_tree_node_base*, const pair<EHeroAbility const, SExpSpendUndo>&, _Rb_tree_node_base*);
+ }
++// VC7.1 compiles template functions with the setting that stands at the end of the file: size, as their landed homes.
++#pragma optimize("", on)
++#pragma optimize("s", on)
+diff --git a/rebuild/src/compiled/00/57/stdpair_pair_00579cde.cpp b/rebuild/src/compiled/00/57/stdpair_pair_00579cde.cpp
+index 778a541a45..22a0a8981b 100644
+--- a/rebuild/src/compiled/00/57/stdpair_pair_00579cde.cpp
++++ b/rebuild/src/compiled/00/57/stdpair_pair_00579cde.cpp
+@@ -7,8 +7,12 @@
+ //   _M_create_node 0x00579F3E (NF61) binds this spelling. The member copy now binds the Ego_r.pdb implicit ??0SExpSpendUndo@@QAE@ABU0@@Z
+ //   0x00579C35. Was the generated stand-in `SPairLongCSecond_00579c35::SPairLongCSecond_00579c35` (a CSecond_00579c35 member stand-in).
+ //   Descriptive-by-library (retail is STLport 4.6; both PDBs are Dinkumware builds).
++#define FABLE_RETAIL_COMPONENT_LIST_COPY_RANGE_PASS33
+ #define FABLE_RETAIL_SEXPSPENDUNDO_ONLY
+ #include "stlport/fable_containers.h"
+ #include "engine/EHeroTrainableStatType.h"
+ #include "engine/CTCInventoryExperience.h"
+ template std::pair<EHeroTrainableStatType const, SExpSpendUndo>::pair(const std::pair<EHeroTrainableStatType const, SExpSpendUndo>&);
++// VC7.1 compiles template functions with the setting that stands at the end of the file: size, as their landed homes.
++#pragma optimize("", on)
++#pragma optimize("s", on)
+diff --git a/rebuild/src/compiled/00/57/stdpair_pair_00579e1b.cpp b/rebuild/src/compiled/00/57/stdpair_pair_00579e1b.cpp
+index 8538136fd3..bcdcc64c72 100644
+--- a/rebuild/src/compiled/00/57/stdpair_pair_00579e1b.cpp
++++ b/rebuild/src/compiled/00/57/stdpair_pair_00579e1b.cpp
+@@ -5,8 +5,12 @@
+ // NF64 (round 7, q10685): an explicit instantiation of the stlport/fable_containers.h pair constructor (STLport 4.6 _pair.h); the landed
+ //   caller binds this spelling (see the entry). Was the generated stand-in `SPairLongCSecond_00579c35::SPairLongCSecond_00579c35`. Descriptive-by-library (retail is STLport 4.6; both
+ //   PDBs are Dinkumware builds).
++#define FABLE_RETAIL_COMPONENT_LIST_COPY_RANGE_PASS33
+ #define FABLE_RETAIL_SEXPSPENDUNDO_ONLY
+ #include "stlport/fable_containers.h"
+ #include "engine/EHeroAbility.h"
+ #include "engine/CTCInventoryExperience.h"
+ template std::pair<EHeroAbility const, SExpSpendUndo>::pair(const std::pair<EHeroAbility, SExpSpendUndo>&);
++// VC7.1 compiles template functions with the setting that stands at the end of the file: size, as their landed homes.
++#pragma optimize("", on)
++#pragma optimize("s", on)
+diff --git a/rebuild/src/compiled/00/57/stdpair_pair_00579e4e.cpp b/rebuild/src/compiled/00/57/stdpair_pair_00579e4e.cpp
+index 344c459fa6..774aedd223 100644
+--- a/rebuild/src/compiled/00/57/stdpair_pair_00579e4e.cpp
++++ b/rebuild/src/compiled/00/57/stdpair_pair_00579e4e.cpp
+@@ -5,8 +5,12 @@
+ // NF64 (round 7, q10684): an explicit instantiation of the stlport/fable_containers.h pair constructor (STLport 4.6 _pair.h); the landed
+ //   caller binds this spelling (see the entry). Was the generated stand-in `SPairLongCSecond_00579c35::SPairLongCSecond_00579c35`. Descriptive-by-library (retail is STLport 4.6; both
+ //   PDBs are Dinkumware builds).
++#define FABLE_RETAIL_COMPONENT_LIST_COPY_RANGE_PASS33
+ #define FABLE_RETAIL_SEXPSPENDUNDO_ONLY
+ #include "stlport/fable_containers.h"
+ #include "engine/EHeroTrainableStatType.h"
+ #include "engine/CTCInventoryExperience.h"
+ template std::pair<EHeroTrainableStatType const, SExpSpendUndo>::pair(const std::pair<EHeroTrainableStatType, SExpSpendUndo>&);
++// VC7.1 compiles template functions with the setting that stands at the end of the file: size, as their landed homes.
++#pragma optimize("", on)
++#pragma optimize("s", on)
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_AddRegionAndTimeInfo_00597228.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_AddRegionAndTimeInfo_00597228.cpp
+index 7c5d44748f..b30a56630e 100644
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_AddRegionAndTimeInfo_00597228.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_AddRegionAndTimeInfo_00597228.cpp
+@@ -50,7 +50,10 @@
+ #include "engine/CAFile.h"
+ #include "engine/CDiskFileWin32.h"
+ #include "engine/CFileDataInputStream.h"
++// Speed setting for this header: its default constructor is a speed function in retail (0x00485400).
++#pragma optimize("", on)
+ #include "engine/CMemoryDataInputStream.h"
++#pragma optimize("s", on)
+ #include "engine/CStringParser.h"
+ #include "engine/CPersistContext.h"
+ #include "engine/CPersistContextReadSection.h"

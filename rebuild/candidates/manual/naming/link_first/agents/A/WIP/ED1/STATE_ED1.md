@@ -136,3 +136,19 @@ edit.py [ROOT] makes the edits; trial tree $L/tree2. cop.py ADDR OBJ checks ever
 - 22:15 THIN_1: 53 EQUAL, HAND 12 lines, build started (run_THIN.log)
 - 22:25 THIN_1 = 44 rows (build run_THIN2.log), nine rows in THIN_2 (units need cures: NEQ copies; 009582d0 LowerBound const)
 - THIN_2 units: all five NEQ copies really differ (other flags/shape); postponed to the end of the list
+- 22:35 THIN_1 = 39 rows, SELF_MULTI_OK (14 _$E lines, precedent B_ATEXIT_1), build run_THIN4.log; THIN_2 = 14 rows
+- E1_TABDTOR_1 queued (4252e19b24): leave its folder. 00d167c0 00d16bb0 -> C; 00c2ed90 00c2edf0 00c3b7a0 -> B (in NEVER.txt)
+- 007560c0 007563e0 00756d00 are MINE now (B_CALLERNAMES_4 landed 76d56c9364; read at new HEAD), into a next kit. TABDTOR_2 waits for C (B winds down); hold nothing for it.
+- 22:42 E1_THIN_1 all checks done (39 rows, base 316196c4a2); hand over after the unit-file check.
+- 22:47 E1_THIN_1 handed over. Now CALLS_1 trial (trial_C1.log).
+- E1_THIN_1 accepted and queued. RULE from main: name every strong->pick-any change in HOME_CHANGE.tsv too (not only README).
+- 22:44 CALLS_1 = 76 rows (73 + 007560c0 007563e0 00756d00); order: edit, trial, bycode.py, doc.py, CALLS_1/author.py; build run_C1.log
+- ASK main with CALLS_1 hand-over: RS6 owner questions 2 (quick forms, G008-G012, ~240 of my rows) and 3 (address-made landed names, G013-G016)
+- 00756d00 (first C, B_SHAPES_1) and 00e00660 (C) out, in NEVER. PAIR_756/ = 007560c0 007563e0 + ready edit of 00756d00: lands only together with or after the caller. CALLS_1 back to 73 rows, build run_C1b.log
+- PLAN LINK_1: RS5 link-only/retail dtor/deleting dtor rows with no other list's edit (~40); rows with RS6 HU/G023 second edits: take ??_G of the class whose ~ they call, not a generated name; 00c45210.. CVtable vs CTypedListBase = RS6 question 4
+- PAIR_756: all three rows are C's for good (with my edit). LINK_1/rows.txt = 35 rows chosen, edit.py still to write (keep HEAD's comments, rename only code + Leaf; 0065e935 over the shared CCountedPointer.h).
+- LINK_1 = 32 rows; 009e23a0, 0040ec50 (called in Fable.exe under the name they have, only home), 004133a0 stay as they are: RS5's lines wrong/not needed. To do: same-code check with real sizes after the compile
+- LINK_1: 005b157d = ??_G of pair<CComponent* const, pair<CWideString,long>> (bound by caller 005b1e23): give that name; 0044ac20 (0054f6ac) and 00a96ae0 (00a97ddb, 00a9829e) are referenced in Fable.exe: check the callers' names in compiled objects before renaming; 00c45070 needs caller 00c45080 (mine, RS6 HU) in the kit
+- 00a96ae0 = std::vector<C3DIndexedBoneWeight>::erase(first,last): callers 00a97dc0/00a98280 (unlanded resize) call it and _M_fill_insert 00a97180 on the same this
+- LINK_1: edit.py + author.py + fix/ ready (31 rows; order: edit, git diff, author.py ., trial, real-size same-code check, README)
+- CALLS_1 third build run_C1c.log (004ab210 shared header, 004644fa test, full Leaf lines by bycode.py --leaf). For CALLS_2/3: edit, pin.sh, trial, bycode --leaf, git diff src include tests, doc.py

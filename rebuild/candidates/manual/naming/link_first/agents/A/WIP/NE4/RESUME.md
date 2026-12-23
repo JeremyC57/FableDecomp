@@ -37,3 +37,5 @@ respell_batch.py: site_options(...) near line 800 lacks the `if target` filter o
 - 2026-12-23 17:50: CStreamSoundBank (class of table 0x012B25A8, now CScriptHost) stays on NE4's list as ONE change: libpk/CScriptHost.h with all its rows, 0x00C17400 included, after K_LIBPK (account B) has landed. This replaces the 17:40 line's last sentence.
 - 2026-12-23 17:56: 0x00C362F0 0x00C36260 0x00C36270 0x00C36690 0x00C366A0 and libpk/CAllocateVisitor.h are account B's (K_LIBPK). Do not edit them.
 - 2026-12-23 18:54: B's open name 0x00C17640 waits for the caller 0x00C08D40 (your CStreamSoundBank change): it closes one of B's 520 names, so do it first after K_LIBPK has landed.
+
+2026-12-23 22:18 (main): 00c2ed90, 00c2edf0, 00c3b7a0 went to account B (B_LIBPK_1), which also names 00c3b7a0, 00c3b840, 00c3b850, 00c3b960, 00c3b970 after libpk/CBankProcessor.h. MORPHABLE_1 has 00c30550 (calls 00c3b840) and 00c30640 (calls 00c3b960) with stand-in classes: once B_LIBPK_1 has landed, bind B's names there and rebuild the kit.

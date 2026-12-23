@@ -4,3 +4,8 @@ owner	old	new	target
 01229630	?sorted_combination_anims@?1??CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@2@ABVCDelayedAnimation@2@M@Z@4V?$vector@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@V?$allocator@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@2@@std@@A	?sorted_combination_anims@?BH@??CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@2@ABVCDelayedAnimation@2@M@Z@4V?$vector@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@V?$allocator@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@2@@std@@A	013bac20
 0121f5c0	_$E1	_$E4	0121f5c0
 0122a010	_$E2	_$E5	0122a010
+01221b40	_$E2	_$E5	0122a3c0
+0122a3c0	_$E2	_$E5	0122a3c0
+01221b40	_$E1	_$E4	01221b40
+01221b90	_$E1	_$E11	01221b90
+01221ba0	_$E1	_$E13	01221ba0

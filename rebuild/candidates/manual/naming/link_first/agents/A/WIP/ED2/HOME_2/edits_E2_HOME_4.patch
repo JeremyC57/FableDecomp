@@ -1,0 +1,1569 @@
+diff --git a/rebuild/src/compiled/00/71/CAnimSet_CAnimSet_00710b80.cpp b/rebuild/src/compiled/00/71/CAnimSet_CAnimSet_00710b80.cpp
+index 7fd2ec5485..57d680e951 100644
+--- a/rebuild/src/compiled/00/71/CAnimSet_CAnimSet_00710b80.cpp
++++ b/rebuild/src/compiled/00/71/CAnimSet_CAnimSet_00710b80.cpp
+@@ -17,7 +17,7 @@
+ #define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+ #include "engine/CAnimSet.h"
+ 
+-CAnimSet::CAnimSet(const CAnimSet& other)
++inline CAnimSet::CAnimSet(const CAnimSet& other)
+     : UpdateMode(other.UpdateMode), Anims(other.Anims), InternalAlphas(other.InternalAlphas),
+       CurrentPercentageComplete(other.CurrentPercentageComplete), LastPercentageComplete(other.LastPercentageComplete),
+       Speed(other.Speed), FrameInternalAlphasUpdated(other.FrameInternalAlphasUpdated), CurrentAlpha(other.CurrentAlpha),
+@@ -31,3 +31,10 @@ CAnimSet::CAnimSet(const CAnimSet& other)
+     HadUpdate = other.HadUpdate;
+     OwnedByMainAnim = other.OwnedByMainAnim;
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(class CAnimSet const & a0) { return new CAnimSet(a0); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/71/CAnimateThingCDelayedAnimation_CDelayedAnimation_00711d50.cpp b/rebuild/src/compiled/00/71/CAnimateThingCDelayedAnimation_CDelayedAnimation_00711d50.cpp
+index 1cb093183b..e41e5d11fb 100644
+--- a/rebuild/src/compiled/00/71/CAnimateThingCDelayedAnimation_CDelayedAnimation_00711d50.cpp
++++ b/rebuild/src/compiled/00/71/CAnimateThingCDelayedAnimation_CDelayedAnimation_00711d50.cpp
+@@ -64,6 +64,13 @@ public:
+     };
+ };
+ 
+-CAnimateThing::CDelayedAnimation::CDelayedAnimation()
++inline CAnimateThing::CDelayedAnimation::CDelayedAnimation()
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAnimateThing::CDelayedAnimation(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/78/CTCDivineWrathPerCreatureInfo_PerCreatureInfo_0078e300.cpp b/rebuild/src/compiled/00/78/CTCDivineWrathPerCreatureInfo_PerCreatureInfo_0078e300.cpp
+index 1ef9430dd1..9bd413158c 100644
+--- a/rebuild/src/compiled/00/78/CTCDivineWrathPerCreatureInfo_PerCreatureInfo_0078e300.cpp
++++ b/rebuild/src/compiled/00/78/CTCDivineWrathPerCreatureInfo_PerCreatureInfo_0078e300.cpp
+@@ -8,4 +8,11 @@ class CThing; class CThingCreatureBase;
+ #include "engine/CIntelligentPointer.h"
+ class CEnginePrimitiveThemeChannelDesc { public: unsigned char ChannelIndex0,ChannelIndex1,ChannelBlendFactor,Pad; CEnginePrimitiveThemeChannelDesc():ChannelIndex0(0),ChannelIndex1(0),ChannelBlendFactor(0) {} };
+ class CTCDivineWrath { public: struct PerCreatureInfo { CIntelligentPointer<CThingCreatureBase> ActualCreature; long FramesToGetHit; CIntelligentPointer<CThing> Effect; CEnginePrimitiveThemeChannelDesc DefaultChannel; PerCreatureInfo(); }; };
+-CTCDivineWrath::PerCreatureInfo::PerCreatureInfo() {}
+\ No newline at end of file
++inline CTCDivineWrath::PerCreatureInfo::PerCreatureInfo() {}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CTCDivineWrath::PerCreatureInfo(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/79/CTCUnholyPowerPerCreatureInfo_PerCreatureInfo_00793940.cpp b/rebuild/src/compiled/00/79/CTCUnholyPowerPerCreatureInfo_PerCreatureInfo_00793940.cpp
+index 2bcb877f1b..767968d8b3 100644
+--- a/rebuild/src/compiled/00/79/CTCUnholyPowerPerCreatureInfo_PerCreatureInfo_00793940.cpp
++++ b/rebuild/src/compiled/00/79/CTCUnholyPowerPerCreatureInfo_PerCreatureInfo_00793940.cpp
+@@ -8,4 +8,11 @@ class CThing; class CThingCreatureBase;
+ #include "engine/CIntelligentPointer.h"
+ class CEnginePrimitiveThemeChannelDesc { public: unsigned char ChannelIndex0,ChannelIndex1,ChannelBlendFactor,Pad; CEnginePrimitiveThemeChannelDesc():ChannelIndex0(0),ChannelIndex1(0),ChannelBlendFactor(0) {} };
+ class CTCUnholyPower { public: struct PerCreatureInfo { CIntelligentPointer<CThingCreatureBase> ActualCreature; long FramesToGetHit; CIntelligentPointer<CThing> Effect; CEnginePrimitiveThemeChannelDesc DefaultChannel; PerCreatureInfo(); }; };
+-CTCUnholyPower::PerCreatureInfo::PerCreatureInfo() {}
+\ No newline at end of file
++inline CTCUnholyPower::PerCreatureInfo::PerCreatureInfo() {}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CTCUnholyPower::PerCreatureInfo(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/79/CWillButtonHelperTimer_CWillButtonHelperTimer_00792830.cpp b/rebuild/src/compiled/00/79/CWillButtonHelperTimer_CWillButtonHelperTimer_00792830.cpp
+index 2b2ebddfa1..163c89dc2b 100644
+--- a/rebuild/src/compiled/00/79/CWillButtonHelperTimer_CWillButtonHelperTimer_00792830.cpp
++++ b/rebuild/src/compiled/00/79/CWillButtonHelperTimer_CWillButtonHelperTimer_00792830.cpp
+@@ -11,4 +11,11 @@ namespace std { template<class T> class allocator {}; template<class V,class T,c
+ class CThing; class CBaseIntelligentPointer { public: virtual ~CBaseIntelligentPointer(); CBaseIntelligentPointer(); void* PData; }; template<class T> class CIntelligentPointer:public CBaseIntelligentPointer {};
+ enum EHeroAbility {}; enum EButtonHeldState {};
+ class CWillButtonHelperTimer { public: long ButtonHeldDownTimer,WillAccumulatedLevel; CIntelligentPointer<CThing> PCreature; EHeroAbility MyAbility; EButtonHeldState CurrentState; std::vector<float> WillPowerUpAccumulatedTimings; float MaxNumberLevels,CurMaxLevels; bool WillIncrementedFlag,UpdateAccLevel,IsAICasting,IsAIHoldingDown; long LevelToCast; ~CWillButtonHelperTimer(); };
+-CWillButtonHelperTimer::~CWillButtonHelperTimer() {}
+\ No newline at end of file
++inline CWillButtonHelperTimer::~CWillButtonHelperTimer() {}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void ReferenceDestructor(CWillButtonHelperTimer& object) { object.CWillButtonHelperTimer::~CWillButtonHelperTimer(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/7b/NEntityEventsCEventShotStruck_GetType_007beb10.cpp b/rebuild/src/compiled/00/7b/NEntityEventsCEventShotStruck_GetType_007beb10.cpp
+index f7cd6335a3..7779fbed20 100644
+--- a/rebuild/src/compiled/00/7b/NEntityEventsCEventShotStruck_GetType_007beb10.cpp
++++ b/rebuild/src/compiled/00/7b/NEntityEventsCEventShotStruck_GetType_007beb10.cpp
+@@ -8,8 +8,15 @@ class CEventShotStruck {
+ public:
+     virtual NEntityEvents::EEventType GetType() const;
+ };
+-NEntityEvents::EEventType CEventShotStruck::GetType() const
++inline NEntityEvents::EEventType CEventShotStruck::GetType() const
+ {
+     return (EEventType)0x27;
+ }
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void ReferenceFunction(const NEntityEvents::CEventShotStruck& object) { object.NEntityEvents::CEventShotStruck::GetType(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/7d/CShoveHaPennyRegionDef_CShoveHaPennyRegionDef_007d10f0.cpp b/rebuild/src/compiled/00/7d/CShoveHaPennyRegionDef_CShoveHaPennyRegionDef_007d10f0.cpp
+index 55309f0e5a..367c44ba2a 100644
+--- a/rebuild/src/compiled/00/7d/CShoveHaPennyRegionDef_CShoveHaPennyRegionDef_007d10f0.cpp
++++ b/rebuild/src/compiled/00/7d/CShoveHaPennyRegionDef_CShoveHaPennyRegionDef_007d10f0.cpp
+@@ -30,6 +30,13 @@ public:
+     float Start;                                          // +0x28
+     float Score;                                          // +0x2c
+ };
+-CShoveHaPennyRegionDef::CShoveHaPennyRegionDef()
++inline CShoveHaPennyRegionDef::CShoveHaPennyRegionDef()
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CShoveHaPennyRegionDef(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/81/CGroupMemberData_CGroupMemberData_008126b0.cpp b/rebuild/src/compiled/00/81/CGroupMemberData_CGroupMemberData_008126b0.cpp
+index b78a0efb81..9d56ae1398 100644
+--- a/rebuild/src/compiled/00/81/CGroupMemberData_CGroupMemberData_008126b0.cpp
++++ b/rebuild/src/compiled/00/81/CGroupMemberData_CGroupMemberData_008126b0.cpp
+@@ -36,7 +36,14 @@ public:
+     CGroupMemberData(const CGroupMemberData& other);
+ };
+ 
+-CGroupMemberData::CGroupMemberData(const CGroupMemberData& other)
++inline CGroupMemberData::CGroupMemberData(const CGroupMemberData& other)
+     : PMember(other.PMember), IsActive(other.IsActive), JoinedFrame(other.JoinedFrame), DeactivatedFrame(other.DeactivatedFrame)
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(class CGroupMemberData const & a0) { return new CGroupMemberData(a0); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/82/CMiniMapDisplayCMarkerInfo_CMarkerInfo_0082c370.cpp b/rebuild/src/compiled/00/82/CMiniMapDisplayCMarkerInfo_CMarkerInfo_0082c370.cpp
+index e589771bf0..38eaeabcaf 100644
+--- a/rebuild/src/compiled/00/82/CMiniMapDisplayCMarkerInfo_CMarkerInfo_0082c370.cpp
++++ b/rebuild/src/compiled/00/82/CMiniMapDisplayCMarkerInfo_CMarkerInfo_0082c370.cpp
+@@ -37,7 +37,14 @@ public:
+     };
+ };
+ 
+-CMiniMapDisplay::CMarkerInfo::CMarkerInfo(const CMarkerInfo& other)
++inline CMiniMapDisplay::CMarkerInfo::CMarkerInfo(const CMarkerInfo& other)
+     : PThing(other.PThing), GraphicIndex(other.GraphicIndex), AutoMarker(other.AutoMarker)
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(class CMiniMapDisplay::CMarkerInfo const & a0) { return new CMiniMapDisplay::CMarkerInfo(a0); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/85/NCameraModesCPhysicsCollisionPointsObject_CPhysicsCollisionPointsObject_00850330.cpp b/rebuild/src/compiled/00/85/NCameraModesCPhysicsCollisionPointsObject_CPhysicsCollisionPointsObject_00850330.cpp
+index d79c811c80..45a7eae8ec 100644
+--- a/rebuild/src/compiled/00/85/NCameraModesCPhysicsCollisionPointsObject_CPhysicsCollisionPointsObject_00850330.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCPhysicsCollisionPointsObject_CPhysicsCollisionPointsObject_00850330.cpp
+@@ -26,7 +26,14 @@ public:
+     long                                                DebugGraphicsBlue;  // +0x20
+ };
+ 
+-CPhysicsCollisionPointsObject::~CPhysicsCollisionPointsObject()
++inline CPhysicsCollisionPointsObject::~CPhysicsCollisionPointsObject()
+ {
+ }
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void ReferenceDestructor(NCameraModes::CPhysicsCollisionPointsObject& object) { object.NCameraModes::CPhysicsCollisionPointsObject::~CPhysicsCollisionPointsObject(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8a/CCountedPointerCScriptGameResourceObjectMovieBase_Reset_008ab2b0.cpp b/rebuild/src/compiled/00/8a/CCountedPointerCScriptGameResourceObjectMovieBase_Reset_008ab2b0.cpp
+index cfd4fef469..e5ec24adcf 100644
+--- a/rebuild/src/compiled/00/8a/CCountedPointerCScriptGameResourceObjectMovieBase_Reset_008ab2b0.cpp
++++ b/rebuild/src/compiled/00/8a/CCountedPointerCScriptGameResourceObjectMovieBase_Reset_008ab2b0.cpp
+@@ -17,7 +17,7 @@
+ class CScriptGameResourceObjectMovieBase;
+ 
+ template <>
+-void CCountedPointer<CScriptGameResourceObjectMovieBase>::Reset(CScriptGameResourceObjectMovieBase* data)
++inline void CCountedPointer<CScriptGameResourceObjectMovieBase>::Reset(CScriptGameResourceObjectMovieBase* data)
+ {
+     if (Info) {
+         --Info->RefCount;
+@@ -31,3 +31,9 @@ void CCountedPointer<CScriptGameResourceObjectMovieBase>::Reset(CScriptGameResou
+     if (data)
+         Info = new CCPPointerInfo(1, DeleteData, (void*)Data);   // re-read through `this` (retail loads [esi] for the block), not the argument
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef void (CCountedPointer<class CScriptGameResourceObjectMovieBase>::*FunctionPtr)(class CScriptGameResourceObjectMovieBase *);
++FunctionPtr AddressOfFunction() { return &CCountedPointer<class CScriptGameResourceObjectMovieBase>::Reset; }
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupBalverineWander_CAIStateGroupBalverineWander_008fde40.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupBalverineWander_CAIStateGroupBalverineWander_008fde40.cpp
+index 1dd5a4aa1a..257b16eda0 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupBalverineWander_CAIStateGroupBalverineWander_008fde40.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupBalverineWander_CAIStateGroupBalverineWander_008fde40.cpp
+@@ -23,7 +23,14 @@ public:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_BalverineWander) == 0x14);
+ 
+-CAIStateGroup_BalverineWander::CAIStateGroup_BalverineWander()
++inline CAIStateGroup_BalverineWander::CAIStateGroup_BalverineWander()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_BalverineWander(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupBanditGossip_CAIStateGroupBanditGossip_008fd3f8.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupBanditGossip_CAIStateGroupBanditGossip_008fd3f8.cpp
+index 735e5eba05..e6a574e74c 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupBanditGossip_CAIStateGroupBanditGossip_008fd3f8.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupBanditGossip_CAIStateGroupBanditGossip_008fd3f8.cpp
+@@ -18,7 +18,14 @@ struct CAIStateGroup_BanditGossip : CAIStateGroupBase {
+     CAIStateGroup_BanditGossip();
+ };
+ 
+-CAIStateGroup_BanditGossip::CAIStateGroup_BanditGossip()
++inline CAIStateGroup_BanditGossip::CAIStateGroup_BanditGossip()
+     : CAIStateGroupBase()
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_BanditGossip(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupBase_CAIStateGroupBase_008fd255.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupBase_CAIStateGroupBase_008fd255.cpp
+index 76690a9b11..f637dfd457 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupBase_CAIStateGroupBase_008fd255.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupBase_CAIStateGroupBase_008fd255.cpp
+@@ -12,6 +12,13 @@
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+ 
+-CAIStateGroupBase::CAIStateGroupBase()
++inline CAIStateGroupBase::CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroupBase(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupBirdGroundWander_CAIStateGroupBirdGroundWander_008fd880.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupBirdGroundWander_CAIStateGroupBirdGroundWander_008fd880.cpp
+index ef271763bb..beb9da6d51 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupBirdGroundWander_CAIStateGroupBirdGroundWander_008fd880.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupBirdGroundWander_CAIStateGroupBirdGroundWander_008fd880.cpp
+@@ -18,7 +18,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_BIRDGROUNDWANDER_CTOR
+ #include "engine/CAIStateGroup_BirdGroundWander.h"
+ 
+-CAIStateGroup_BirdGroundWander::CAIStateGroup_BirdGroundWander()
++inline CAIStateGroup_BirdGroundWander::CAIStateGroup_BirdGroundWander()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_BirdGroundWander(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupChickenBeg_CAIStateGroupChickenBeg_008fd7c7.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupChickenBeg_CAIStateGroupChickenBeg_008fd7c7.cpp
+index 1b18b19774..a974fd295d 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupChickenBeg_CAIStateGroupChickenBeg_008fd7c7.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupChickenBeg_CAIStateGroupChickenBeg_008fd7c7.cpp
+@@ -17,7 +17,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_CHICKENBEG_CTOR
+ #include "engine/CAIStateGroup_ChickenBeg.h"
+ 
+-CAIStateGroup_ChickenBeg::CAIStateGroup_ChickenBeg()
++inline CAIStateGroup_ChickenBeg::CAIStateGroup_ChickenBeg()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_ChickenBeg(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupChickenPanic_CAIStateGroupChickenPanic_008fd7a2.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupChickenPanic_CAIStateGroupChickenPanic_008fd7a2.cpp
+index 50ebb46fc2..1e122169cc 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupChickenPanic_CAIStateGroupChickenPanic_008fd7a2.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupChickenPanic_CAIStateGroupChickenPanic_008fd7a2.cpp
+@@ -24,7 +24,14 @@ public:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_ChickenPanic) == 0x14);
+ 
+-CAIStateGroup_ChickenPanic::CAIStateGroup_ChickenPanic()
++inline CAIStateGroup_ChickenPanic::CAIStateGroup_ChickenPanic()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_ChickenPanic(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupChickenWander_CAIStateGroupChickenWander_008fd732.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupChickenWander_CAIStateGroupChickenWander_008fd732.cpp
+index 93d332744a..e744dcac66 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupChickenWander_CAIStateGroupChickenWander_008fd732.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupChickenWander_CAIStateGroupChickenWander_008fd732.cpp
+@@ -23,7 +23,14 @@ public:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_ChickenWander) == 0x14);
+ 
+-CAIStateGroup_ChickenWander::CAIStateGroup_ChickenWander()
++inline CAIStateGroup_ChickenWander::CAIStateGroup_ChickenWander()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_ChickenWander(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupCreatureRangedCombatUseWillShield_CAIStateGroupCreatureRangedCombatUseWillShield_008fe272.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupCreatureRangedCombatUseWillShield_CAIStateGroupCreatureRangedCombatUseWillShield_008fe272.cpp
+index 1ecbdcb28e..8ec5822045 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupCreatureRangedCombatUseWillShield_CAIStateGroupCreatureRangedCombatUseWillShield_008fe272.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupCreatureRangedCombatUseWillShield_CAIStateGroupCreatureRangedCombatUseWillShield_008fe272.cpp
+@@ -17,7 +17,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_CREATURERANGEDCOMBATUSEWILLSHIELD_CTOR
+ #include "engine/CAIStateGroup_CreatureRangedCombatUseWillShield.h"
+ 
+-CAIStateGroup_CreatureRangedCombatUseWillShield::CAIStateGroup_CreatureRangedCombatUseWillShield()
++inline CAIStateGroup_CreatureRangedCombatUseWillShield::CAIStateGroup_CreatureRangedCombatUseWillShield()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_CreatureRangedCombatUseWillShield(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupDrunk_CAIStateGroupDrunk_008fe5b8.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupDrunk_CAIStateGroupDrunk_008fe5b8.cpp
+index cbfa2ed8aa..1682090b3d 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupDrunk_CAIStateGroupDrunk_008fe5b8.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupDrunk_CAIStateGroupDrunk_008fe5b8.cpp
+@@ -17,7 +17,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_DRUNK_CTOR
+ #include "engine/CAIStateGroup_Drunk.h"
+ 
+-CAIStateGroup_Drunk::CAIStateGroup_Drunk()
++inline CAIStateGroup_Drunk::CAIStateGroup_Drunk()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_Drunk(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_CAIStateGroupEnemyCreatureBase_008ff720.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_CAIStateGroupEnemyCreatureBase_008ff720.cpp
+index 70ea0cffe6..f2db928fcd 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_CAIStateGroupEnemyCreatureBase_008ff720.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_CAIStateGroupEnemyCreatureBase_008ff720.cpp
+@@ -26,6 +26,13 @@ public:
+     CAIStateGroup_EnemyCreatureBase();
+ };
+ 
+-CAIStateGroup_EnemyCreatureBase::CAIStateGroup_EnemyCreatureBase()
++inline CAIStateGroup_EnemyCreatureBase::CAIStateGroup_EnemyCreatureBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_EnemyCreatureBase(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupFreeze_CAIStateGroupFreeze_008fe593.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupFreeze_CAIStateGroupFreeze_008fe593.cpp
+index b7bc4347a5..539104a6cf 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupFreeze_CAIStateGroupFreeze_008fe593.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupFreeze_CAIStateGroupFreeze_008fe593.cpp
+@@ -24,7 +24,14 @@ public:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_Freeze) == 0x14);
+ 
+-CAIStateGroup_Freeze::CAIStateGroup_Freeze()
++inline CAIStateGroup_Freeze::CAIStateGroup_Freeze()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_Freeze(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupGuard_CAIStateGroupGuard_008fd6e8.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupGuard_CAIStateGroupGuard_008fd6e8.cpp
+index 6ba296de87..0419a0eeb1 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupGuard_CAIStateGroupGuard_008fd6e8.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupGuard_CAIStateGroupGuard_008fd6e8.cpp
+@@ -23,7 +23,14 @@ public:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_Guard) == 0x14);
+ 
+-CAIStateGroup_Guard::CAIStateGroup_Guard()
++inline CAIStateGroup_Guard::CAIStateGroup_Guard()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_Guard(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupHoverAllAroundTest_CAIStateGroupHoverAllAroundTest_008fe191.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupHoverAllAroundTest_CAIStateGroupHoverAllAroundTest_008fe191.cpp
+index 9509211307..25d59b31df 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupHoverAllAroundTest_CAIStateGroupHoverAllAroundTest_008fe191.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupHoverAllAroundTest_CAIStateGroupHoverAllAroundTest_008fe191.cpp
+@@ -23,7 +23,14 @@ public:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_HoverAllAroundTest) == 0x14);
+ 
+-CAIStateGroup_HoverAllAroundTest::CAIStateGroup_HoverAllAroundTest()
++inline CAIStateGroup_HoverAllAroundTest::CAIStateGroup_HoverAllAroundTest()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_HoverAllAroundTest(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupInfo_CAIStateGroupInfo_008fe940.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupInfo_CAIStateGroupInfo_008fe940.cpp
+index 3df032521d..53ab0e59bc 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupInfo_CAIStateGroupInfo_008fe940.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupInfo_CAIStateGroupInfo_008fe940.cpp
+@@ -21,4 +21,11 @@ public:
+     TAIStateGroupAllocFunc AllocFunc;                      // +0x4
+     CAIStateGroupInfo(const CAIStateGroupInfo& other);     // PDB ??0CAIStateGroupInfo@@QAE@ABV0@@Z
+ };
+-CAIStateGroupInfo::CAIStateGroupInfo(const CAIStateGroupInfo& other) : StateGroupName(other.StateGroupName), AllocFunc(other.AllocFunc) { }
++inline CAIStateGroupInfo::CAIStateGroupInfo(const CAIStateGroupInfo& other) : StateGroupName(other.StateGroupName), AllocFunc(other.AllocFunc) { }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(class CAIStateGroupInfo const & a0) { return new CAIStateGroupInfo(a0); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupKidHurtSelfRunToMother_CAIStateGroupKidHurtSelfRunToMother_008fd9da.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupKidHurtSelfRunToMother_CAIStateGroupKidHurtSelfRunToMother_008fd9da.cpp
+index 3a3b6d4a3d..9f37bac9b0 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupKidHurtSelfRunToMother_CAIStateGroupKidHurtSelfRunToMother_008fd9da.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupKidHurtSelfRunToMother_CAIStateGroupKidHurtSelfRunToMother_008fd9da.cpp
+@@ -17,7 +17,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_KIDHURTSELFRUNTOMOTHER_CTOR
+ #include "engine/CAIStateGroup_KidHurtSelfRunToMother.h"
+ 
+-CAIStateGroup_KidHurtSelfRunToMother::CAIStateGroup_KidHurtSelfRunToMother()
++inline CAIStateGroup_KidHurtSelfRunToMother::CAIStateGroup_KidHurtSelfRunToMother()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_KidHurtSelfRunToMother(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupKidWanderNearKids_CAIStateGroupKidWanderNearKids_008fd98c.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupKidWanderNearKids_CAIStateGroupKidWanderNearKids_008fd98c.cpp
+index 1d0283bf94..5b036a8590 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupKidWanderNearKids_CAIStateGroupKidWanderNearKids_008fd98c.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupKidWanderNearKids_CAIStateGroupKidWanderNearKids_008fd98c.cpp
+@@ -17,7 +17,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_KIDWANDERNEARKIDS_CTOR
+ #include "engine/CAIStateGroup_KidWanderNearKids.h"
+ 
+-CAIStateGroup_KidWanderNearKids::CAIStateGroup_KidWanderNearKids()
++inline CAIStateGroup_KidWanderNearKids::CAIStateGroup_KidWanderNearKids()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_KidWanderNearKids(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupKrakenAttack_CAIStateGroupKrakenAttack_008fe697.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupKrakenAttack_CAIStateGroupKrakenAttack_008fe697.cpp
+index 095fb6d395..8a8c6f5646 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupKrakenAttack_CAIStateGroupKrakenAttack_008fe697.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupKrakenAttack_CAIStateGroupKrakenAttack_008fe697.cpp
+@@ -24,7 +24,14 @@ protected:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_KrakenAttack) == 0x14);
+ 
+-CAIStateGroup_KrakenAttack::CAIStateGroup_KrakenAttack()
++inline CAIStateGroup_KrakenAttack::CAIStateGroup_KrakenAttack()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_KrakenAttack(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupKrakenTentacleAttack_CAIStateGroupKrakenTentacleAttack_008fe706.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupKrakenTentacleAttack_CAIStateGroupKrakenTentacleAttack_008fe706.cpp
+index 83e9aad500..31b7b96998 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupKrakenTentacleAttack_CAIStateGroupKrakenTentacleAttack_008fe706.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupKrakenTentacleAttack_CAIStateGroupKrakenTentacleAttack_008fe706.cpp
+@@ -25,7 +25,14 @@ protected:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_KrakenTentacleAttack) == 0x14);
+ 
+-CAIStateGroup_KrakenTentacleAttack::CAIStateGroup_KrakenTentacleAttack()
++inline CAIStateGroup_KrakenTentacleAttack::CAIStateGroup_KrakenTentacleAttack()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_KrakenTentacleAttack(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupKrakenTentacleIdle_CAIStateGroupKrakenTentacleIdle_008fe6bc.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupKrakenTentacleIdle_CAIStateGroupKrakenTentacleIdle_008fe6bc.cpp
+index 09f67b2424..f2ba04cfc7 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupKrakenTentacleIdle_CAIStateGroupKrakenTentacleIdle_008fe6bc.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupKrakenTentacleIdle_CAIStateGroupKrakenTentacleIdle_008fe6bc.cpp
+@@ -24,7 +24,14 @@ protected:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_KrakenTentacleIdle) == 0x14);
+ 
+-CAIStateGroup_KrakenTentacleIdle::CAIStateGroup_KrakenTentacleIdle()
++inline CAIStateGroup_KrakenTentacleIdle::CAIStateGroup_KrakenTentacleIdle()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_KrakenTentacleIdle(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupKrakenTentacleRise_CAIStateGroupKrakenTentacleRise_008fe6e1.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupKrakenTentacleRise_CAIStateGroupKrakenTentacleRise_008fe6e1.cpp
+index 323f838e60..c6a55de847 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupKrakenTentacleRise_CAIStateGroupKrakenTentacleRise_008fe6e1.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupKrakenTentacleRise_CAIStateGroupKrakenTentacleRise_008fe6e1.cpp
+@@ -25,7 +25,14 @@ protected:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_KrakenTentacleRise) == 0x14);
+ 
+-CAIStateGroup_KrakenTentacleRise::CAIStateGroup_KrakenTentacleRise()
++inline CAIStateGroup_KrakenTentacleRise::CAIStateGroup_KrakenTentacleRise()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_KrakenTentacleRise(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupLookAtInterestingThings_CAIStateGroupLookAtInterestingThings_008fdc7c.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupLookAtInterestingThings_CAIStateGroupLookAtInterestingThings_008fdc7c.cpp
+index cd0d1867f8..9b20e1ca94 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupLookAtInterestingThings_CAIStateGroupLookAtInterestingThings_008fdc7c.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupLookAtInterestingThings_CAIStateGroupLookAtInterestingThings_008fdc7c.cpp
+@@ -17,7 +17,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_LOOKATINTERESTINGTHINGS_CTOR
+ #include "engine/CAIStateGroup_LookAtInterestingThings.h"
+ 
+-CAIStateGroup_LookAtInterestingThings::CAIStateGroup_LookAtInterestingThings()
++inline CAIStateGroup_LookAtInterestingThings::CAIStateGroup_LookAtInterestingThings()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_LookAtInterestingThings(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearby2_CAIStateGroupMeleeCombatNearby2_008ff98e.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearby2_CAIStateGroupMeleeCombatNearby2_008ff98e.cpp
+index 1aaeded3e5..dec20d3829 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearby2_CAIStateGroupMeleeCombatNearby2_008ff98e.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearby2_CAIStateGroupMeleeCombatNearby2_008ff98e.cpp
+@@ -20,6 +20,13 @@ public:
+     CAIStateGroup_MeleeCombatNearby2();
+ };
+ 
+-CAIStateGroup_MeleeCombatNearby2::CAIStateGroup_MeleeCombatNearby2()
++inline CAIStateGroup_MeleeCombatNearby2::CAIStateGroup_MeleeCombatNearby2()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MeleeCombatNearby2(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyAttackWhenVeryClose_CAIStateGroupMeleeCombatNearbyAttackWhenVeryClos_008ff9c0.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyAttackWhenVeryClose_CAIStateGroupMeleeCombatNearbyAttackWhenVeryClos_008ff9c0.cpp
+index 44eb9f0ae5..b01747e226 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyAttackWhenVeryClose_CAIStateGroupMeleeCombatNearbyAttackWhenVeryClos_008ff9c0.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyAttackWhenVeryClose_CAIStateGroupMeleeCombatNearbyAttackWhenVeryClos_008ff9c0.cpp
+@@ -20,6 +20,13 @@ public:
+     CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose();
+ };
+ 
+-CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose::CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose()
++inline CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose::CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyBase_CAIStateGroupMeleeCombatNearbyBase_008ff94e.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyBase_CAIStateGroupMeleeCombatNearbyBase_008ff94e.cpp
+index 9c1234a079..abd953a108 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyBase_CAIStateGroupMeleeCombatNearbyBase_008ff94e.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyBase_CAIStateGroupMeleeCombatNearbyBase_008ff94e.cpp
+@@ -26,6 +26,13 @@ public:
+     CAIStateGroup_MeleeCombatNearbyBase();
+ };
+ 
+-CAIStateGroup_MeleeCombatNearbyBase::CAIStateGroup_MeleeCombatNearbyBase()
++inline CAIStateGroup_MeleeCombatNearbyBase::CAIStateGroup_MeleeCombatNearbyBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MeleeCombatNearbyBase(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionCuriosity_CAIStateGroupMinionCuriosity_008feddb.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionCuriosity_CAIStateGroupMinionCuriosity_008feddb.cpp
+index 9be6007877..9bbf229734 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionCuriosity_CAIStateGroupMinionCuriosity_008feddb.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionCuriosity_CAIStateGroupMinionCuriosity_008feddb.cpp
+@@ -26,7 +26,14 @@ public:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionCuriosity) == 0x20);
+ 
+-CAIStateGroup_MinionCuriosity::CAIStateGroup_MinionCuriosity()
++inline CAIStateGroup_MinionCuriosity::CAIStateGroup_MinionCuriosity()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionCuriosity(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardBribed_CAIStateGroupMinionGuardBribed_008fe83d.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardBribed_CAIStateGroupMinionGuardBribed_008fe83d.cpp
+index 0448f38b45..5e3c5921b8 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardBribed_CAIStateGroupMinionGuardBribed_008fe83d.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardBribed_CAIStateGroupMinionGuardBribed_008fe83d.cpp
+@@ -24,7 +24,14 @@ public:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionGuardBribed) == 0x14);
+ 
+-CAIStateGroup_MinionGuardBribed::CAIStateGroup_MinionGuardBribed()
++inline CAIStateGroup_MinionGuardBribed::CAIStateGroup_MinionGuardBribed()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionGuardBribed(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardGreetPlayer_CAIStateGroupMinionGuardGreetPlayer_008fe818.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardGreetPlayer_CAIStateGroupMinionGuardGreetPlayer_008fe818.cpp
+index e652fab6d6..9c66c75158 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardGreetPlayer_CAIStateGroupMinionGuardGreetPlayer_008fe818.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardGreetPlayer_CAIStateGroupMinionGuardGreetPlayer_008fe818.cpp
+@@ -17,7 +17,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDGREETPLAYER_CTOR
+ #include "engine/CAIStateGroup_MinionGuardGreetPlayer.h"
+ 
+-CAIStateGroup_MinionGuardGreetPlayer::CAIStateGroup_MinionGuardGreetPlayer()
++inline CAIStateGroup_MinionGuardGreetPlayer::CAIStateGroup_MinionGuardGreetPlayer()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionGuardGreetPlayer(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionHasInformation_CAIStateGroupMinionHasInformation_008fd532.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionHasInformation_CAIStateGroupMinionHasInformation_008fd532.cpp
+index 0c4fee7052..622e7b3e7f 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionHasInformation_CAIStateGroupMinionHasInformation_008fd532.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionHasInformation_CAIStateGroupMinionHasInformation_008fd532.cpp
+@@ -17,7 +17,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONHASINFORMATION_CTOR
+ #include "engine/CAIStateGroup_MinionHasInformation.h"
+ 
+-CAIStateGroup_MinionHasInformation::CAIStateGroup_MinionHasInformation()
++inline CAIStateGroup_MinionHasInformation::CAIStateGroup_MinionHasInformation()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionHasInformation(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionKidCalledToMother_CAIStateGroupMinionKidCalledToMother_008fd459.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionKidCalledToMother_CAIStateGroupMinionKidCalledToMother_008fd459.cpp
+index 308e981181..d6ec2f653f 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionKidCalledToMother_CAIStateGroupMinionKidCalledToMother_008fd459.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionKidCalledToMother_CAIStateGroupMinionKidCalledToMother_008fd459.cpp
+@@ -16,7 +16,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONKIDCALLEDTOMOTHER
+ #include "engine/CAIStateGroup_MinionKidCalledToMother.h"
+ 
+-CAIStateGroup_MinionKidCalledToMother::CAIStateGroup_MinionKidCalledToMother()
++inline CAIStateGroup_MinionKidCalledToMother::CAIStateGroup_MinionKidCalledToMother()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionKidCalledToMother(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionListenToStory_CAIStateGroupMinionListenToStory_008fd5ce.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionListenToStory_CAIStateGroupMinionListenToStory_008fd5ce.cpp
+index b3e4e6619b..a59947f5d7 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionListenToStory_CAIStateGroupMinionListenToStory_008fd5ce.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionListenToStory_CAIStateGroupMinionListenToStory_008fd5ce.cpp
+@@ -17,7 +17,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONLISTENTOSTORY_CTOR
+ #include "engine/CAIStateGroup_MinionListenToStory.h"
+ 
+-CAIStateGroup_MinionListenToStory::CAIStateGroup_MinionListenToStory()
++inline CAIStateGroup_MinionListenToStory::CAIStateGroup_MinionListenToStory()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionListenToStory(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionMotherConsoleChild_CAIStateGroupMinionMotherConsoleChild_008fe227.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionMotherConsoleChild_CAIStateGroupMinionMotherConsoleChild_008fe227.cpp
+index 537e8d4b69..0ccbc384a7 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionMotherConsoleChild_CAIStateGroupMinionMotherConsoleChild_008fe227.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionMotherConsoleChild_CAIStateGroupMinionMotherConsoleChild_008fe227.cpp
+@@ -24,7 +24,14 @@ public:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionMotherConsoleChild) == 0x14);
+ 
+-CAIStateGroup_MinionMotherConsoleChild::CAIStateGroup_MinionMotherConsoleChild()
++inline CAIStateGroup_MinionMotherConsoleChild::CAIStateGroup_MinionMotherConsoleChild()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionMotherConsoleChild(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToAlert_CAIStateGroupMinionReactToAlert_008fd50d.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToAlert_CAIStateGroupMinionReactToAlert_008fd50d.cpp
+index 18ee09c955..480922c4a5 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToAlert_CAIStateGroupMinionReactToAlert_008fd50d.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToAlert_CAIStateGroupMinionReactToAlert_008fd50d.cpp
+@@ -27,7 +27,14 @@ public:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionReactToAlert) == 0x1C);
+ 
+-CAIStateGroup_MinionReactToAlert::CAIStateGroup_MinionReactToAlert()
++inline CAIStateGroup_MinionReactToAlert::CAIStateGroup_MinionReactToAlert()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionReactToAlert(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToApology_CAIStateGroupMinionReactToApology_008fe0cd.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToApology_CAIStateGroupMinionReactToApology_008fe0cd.cpp
+index f23914b425..dd021bc841 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToApology_CAIStateGroupMinionReactToApology_008fe0cd.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToApology_CAIStateGroupMinionReactToApology_008fe0cd.cpp
+@@ -24,7 +24,14 @@ public:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionReactToApology) == 0x14);
+ 
+-CAIStateGroup_MinionReactToApology::CAIStateGroup_MinionReactToApology()
++inline CAIStateGroup_MinionReactToApology::CAIStateGroup_MinionReactToApology()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionReactToApology(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToPlayerInteraction_CAIStateGroupMinionReactToPlayerInteraction_008fec6b.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToPlayerInteraction_CAIStateGroupMinionReactToPlayerInteraction_008fec6b.cpp
+index c4fe78bcdd..bdb24a556e 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToPlayerInteraction_CAIStateGroupMinionReactToPlayerInteraction_008fec6b.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionReactToPlayerInteraction_CAIStateGroupMinionReactToPlayerInteraction_008fec6b.cpp
+@@ -17,7 +17,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOPLAYERINTERACTION_CTOR
+ #include "engine/CAIStateGroup_MinionReactToPlayerInteraction.h"
+ 
+-CAIStateGroup_MinionReactToPlayerInteraction::CAIStateGroup_MinionReactToPlayerInteraction()
++inline CAIStateGroup_MinionReactToPlayerInteraction::CAIStateGroup_MinionReactToPlayerInteraction()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionReactToPlayerInteraction(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtHome_CAIStateGroupMinionSitAtHome_008ff35a.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtHome_CAIStateGroupMinionSitAtHome_008ff35a.cpp
+index b2dbf066a0..ea2d4d0bb3 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtHome_CAIStateGroupMinionSitAtHome_008ff35a.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtHome_CAIStateGroupMinionSitAtHome_008ff35a.cpp
+@@ -34,6 +34,13 @@ public:
+     CAIStateGroup_MinionSitAtHome();
+ };
+ 
+-CAIStateGroup_MinionSitAtHome::CAIStateGroup_MinionSitAtHome()
++inline CAIStateGroup_MinionSitAtHome::CAIStateGroup_MinionSitAtHome()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionSitAtHome(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtInn_CAIStateGroupMinionSitAtInn_008ff2bb.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtInn_CAIStateGroupMinionSitAtInn_008ff2bb.cpp
+index 694cefa714..d76b63d409 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtInn_CAIStateGroupMinionSitAtInn_008ff2bb.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtInn_CAIStateGroupMinionSitAtInn_008ff2bb.cpp
+@@ -34,6 +34,13 @@ public:
+     CAIStateGroup_MinionSitAtInn();
+ };
+ 
+-CAIStateGroup_MinionSitAtInn::CAIStateGroup_MinionSitAtInn()
++inline CAIStateGroup_MinionSitAtInn::CAIStateGroup_MinionSitAtInn()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionSitAtInn(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_CAIStateGroupMinionSitAtSchool_008ff2ec.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_CAIStateGroupMinionSitAtSchool_008ff2ec.cpp
+index 88201e5ed1..567c1b5f12 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_CAIStateGroupMinionSitAtSchool_008ff2ec.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitAtSchool_CAIStateGroupMinionSitAtSchool_008ff2ec.cpp
+@@ -34,6 +34,13 @@ public:
+     CAIStateGroup_MinionSitAtSchool();
+ };
+ 
+-CAIStateGroup_MinionSitAtSchool::CAIStateGroup_MinionSitAtSchool()
++inline CAIStateGroup_MinionSitAtSchool::CAIStateGroup_MinionSitAtSchool()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionSitAtSchool(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitOnSeatBase_CAIStateGroupMinionSitOnSeatBase_008ff247.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitOnSeatBase_CAIStateGroupMinionSitOnSeatBase_008ff247.cpp
+index 0fcdab9e7f..78438368c6 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitOnSeatBase_CAIStateGroupMinionSitOnSeatBase_008ff247.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionSitOnSeatBase_CAIStateGroupMinionSitOnSeatBase_008ff247.cpp
+@@ -39,6 +39,13 @@ public:
+     CAIStateGroup_MinionSitOnSeatBase();
+ };
+ 
+-CAIStateGroup_MinionSitOnSeatBase::CAIStateGroup_MinionSitOnSeatBase()
++inline CAIStateGroup_MinionSitOnSeatBase::CAIStateGroup_MinionSitOnSeatBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionSitOnSeatBase(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMinionWalkToMarker_CAIStateGroupMinionWalkToMarker_008fe4c3.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMinionWalkToMarker_CAIStateGroupMinionWalkToMarker_008fe4c3.cpp
+index 7c73380a3d..4bebaa05f7 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupMinionWalkToMarker_CAIStateGroupMinionWalkToMarker_008fe4c3.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupMinionWalkToMarker_CAIStateGroupMinionWalkToMarker_008fe4c3.cpp
+@@ -25,7 +25,14 @@ protected:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionWalkToMarker) == 0x14);
+ 
+-CAIStateGroup_MinionWalkToMarker::CAIStateGroup_MinionWalkToMarker()
++inline CAIStateGroup_MinionWalkToMarker::CAIStateGroup_MinionWalkToMarker()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionWalkToMarker(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupOpenAndCloseShop_CAIStateGroupOpenAndCloseShop_008fe750.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupOpenAndCloseShop_CAIStateGroupOpenAndCloseShop_008fe750.cpp
+index 4ee79ee23e..b6a359246d 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupOpenAndCloseShop_CAIStateGroupOpenAndCloseShop_008fe750.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupOpenAndCloseShop_CAIStateGroupOpenAndCloseShop_008fe750.cpp
+@@ -28,7 +28,14 @@ public:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_OpenAndCloseShop) == 0x18);
+ 
+-CAIStateGroup_OpenAndCloseShop::CAIStateGroup_OpenAndCloseShop()
++inline CAIStateGroup_OpenAndCloseShop::CAIStateGroup_OpenAndCloseShop()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_OpenAndCloseShop(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupPerformAction_CAIStateGroupPerformAction_008fef8b.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupPerformAction_CAIStateGroupPerformAction_008fef8b.cpp
+index aab0aae4b0..7d26990cf3 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupPerformAction_CAIStateGroupPerformAction_008fef8b.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupPerformAction_CAIStateGroupPerformAction_008fef8b.cpp
+@@ -16,6 +16,13 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_PERFORMACTION
+ #include "engine/CAIStateGroup_PerformAction.h"
+ 
+-CAIStateGroup_PerformAction::CAIStateGroup_PerformAction()
++inline CAIStateGroup_PerformAction::CAIStateGroup_PerformAction()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_PerformAction(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupSeekPerceivedThing_CAIStateGroupSeekPerceivedThing_008fdde3.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupSeekPerceivedThing_CAIStateGroupSeekPerceivedThing_008fdde3.cpp
+index 885970b1f1..f89a840651 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupSeekPerceivedThing_CAIStateGroupSeekPerceivedThing_008fdde3.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupSeekPerceivedThing_CAIStateGroupSeekPerceivedThing_008fdde3.cpp
+@@ -17,7 +17,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_SEEKPERCEIVEDTHING_CTOR
+ #include "engine/CAIStateGroup_SeekPerceivedThing.h"
+ 
+-CAIStateGroup_SeekPerceivedThing::CAIStateGroup_SeekPerceivedThing()
++inline CAIStateGroup_SeekPerceivedThing::CAIStateGroup_SeekPerceivedThing()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_SeekPerceivedThing(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupSkillPractice_CAIStateGroupSkillPractice_008fe8a6.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupSkillPractice_CAIStateGroupSkillPractice_008fe8a6.cpp
+index 62b49ab18a..bbb34daeba 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupSkillPractice_CAIStateGroupSkillPractice_008fe8a6.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupSkillPractice_CAIStateGroupSkillPractice_008fe8a6.cpp
+@@ -20,6 +20,13 @@ public:
+     CAIStateGroup_SkillPractice();
+ };
+ 
+-CAIStateGroup_SkillPractice::CAIStateGroup_SkillPractice()
++inline CAIStateGroup_SkillPractice::CAIStateGroup_SkillPractice()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_SkillPractice(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupStandStill_CAIStateGroupStandStill_008fde1b.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupStandStill_CAIStateGroupStandStill_008fde1b.cpp
+index d1a133c6ec..f52fa4e234 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupStandStill_CAIStateGroupStandStill_008fde1b.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupStandStill_CAIStateGroupStandStill_008fde1b.cpp
+@@ -17,7 +17,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_STANDSTILL
+ #include "engine/CAIStateGroup_StandStill.h"
+ 
+-CAIStateGroup_StandStill::CAIStateGroup_StandStill()
++inline CAIStateGroup_StandStill::CAIStateGroup_StandStill()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_StandStill(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupTestTestTest_CAIStateGroupTestTestTest_008fe29b.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupTestTestTest_CAIStateGroupTestTestTest_008fe29b.cpp
+index f98b544ba7..2f23a47e89 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupTestTestTest_CAIStateGroupTestTestTest_008fe29b.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupTestTestTest_CAIStateGroupTestTestTest_008fe29b.cpp
+@@ -17,7 +17,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_TESTTESTTEST_CTOR
+ #include "engine/CAIStateGroup_TestTestTest.h"
+ 
+-CAIStateGroup_TestTestTest::CAIStateGroup_TestTestTest()
++inline CAIStateGroup_TestTestTest::CAIStateGroup_TestTestTest()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_TestTestTest(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupWanderAroundInitialPos_CAIStateGroupWanderAroundInitialPos_008fd757.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupWanderAroundInitialPos_CAIStateGroupWanderAroundInitialPos_008fd757.cpp
+index 2f1f6e5263..eea1bd7f25 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupWanderAroundInitialPos_CAIStateGroupWanderAroundInitialPos_008fd757.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupWanderAroundInitialPos_CAIStateGroupWanderAroundInitialPos_008fd757.cpp
+@@ -24,7 +24,14 @@ public:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_WanderAroundInitialPos) == 0x14);
+ 
+-CAIStateGroup_WanderAroundInitialPos::CAIStateGroup_WanderAroundInitialPos()
++inline CAIStateGroup_WanderAroundInitialPos::CAIStateGroup_WanderAroundInitialPos()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_WanderAroundInitialPos(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupWander_CAIStateGroupWander_008fd70d.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupWander_CAIStateGroupWander_008fd70d.cpp
+index 943477ec72..b67ab41fa4 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupWander_CAIStateGroupWander_008fd70d.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupWander_CAIStateGroupWander_008fd70d.cpp
+@@ -23,7 +23,14 @@ public:
+ };
+ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_Wander) == 0x14);
+ 
+-CAIStateGroup_Wander::CAIStateGroup_Wander()
++inline CAIStateGroup_Wander::CAIStateGroup_Wander()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_Wander(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupWifeGiveYouGift_CAIStateGroupWifeGiveYouGift_008fe72b.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupWifeGiveYouGift_CAIStateGroupWifeGiveYouGift_008fe72b.cpp
+index 2d3d33a2a1..9b0519c286 100644
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupWifeGiveYouGift_CAIStateGroupWifeGiveYouGift_008fe72b.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupWifeGiveYouGift_CAIStateGroupWifeGiveYouGift_008fe72b.cpp
+@@ -17,7 +17,14 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_WIFEGIVEYOUGIFT_CTOR
+ #include "engine/CAIStateGroup_WifeGiveYouGift.h"
+ 
+-CAIStateGroup_WifeGiveYouGift::CAIStateGroup_WifeGiveYouGift()
++inline CAIStateGroup_WifeGiveYouGift::CAIStateGroup_WifeGiveYouGift()
+     : CAIStateGroupBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_WifeGiveYouGift(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8f/Coin_operator_008f0080.cpp b/rebuild/src/compiled/00/8f/Coin_operator_008f0080.cpp
+index 5890bc2a37..cd0e79ab55 100644
+--- a/rebuild/src/compiled/00/8f/Coin_operator_008f0080.cpp
++++ b/rebuild/src/compiled/00/8f/Coin_operator_008f0080.cpp
+@@ -68,7 +68,7 @@ public:
+     Coin& operator=(const Coin& other);
+ };
+ 
+-Coin& Coin::operator=(const Coin& other)
++inline Coin& Coin::operator=(const Coin& other)
+ {
+     Mass::operator=(other);
+     Owned = other.Owned;
+@@ -77,4 +77,10 @@ Coin& Coin::operator=(const Coin& other)
+     Owner = other.Owner;
+     Sound = other.Sound;
+     return *this;
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef class Coin & (Coin::*FunctionPtr)(class Coin const &);
++FunctionPtr AddressOfFunction() { return &Coin::operator=; }
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupDeedReactionRootFromSleep_CAIStateGroupDeedReactionRootFromSleep_009011b8.cpp b/rebuild/src/compiled/00/90/CAIStateGroupDeedReactionRootFromSleep_CAIStateGroupDeedReactionRootFromSleep_009011b8.cpp
+index cf9093208d..c4c993a2e7 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupDeedReactionRootFromSleep_CAIStateGroupDeedReactionRootFromSleep_009011b8.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupDeedReactionRootFromSleep_CAIStateGroupDeedReactionRootFromSleep_009011b8.cpp
+@@ -20,6 +20,13 @@ public:
+     CAIStateGroup_DeedReactionRootFromSleep();
+ };
+ 
+-CAIStateGroup_DeedReactionRootFromSleep::CAIStateGroup_DeedReactionRootFromSleep()
++inline CAIStateGroup_DeedReactionRootFromSleep::CAIStateGroup_DeedReactionRootFromSleep()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_DeedReactionRootFromSleep(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupDeedReactionRoot_CAIStateGroupDeedReactionRoot_00901178.cpp b/rebuild/src/compiled/00/90/CAIStateGroupDeedReactionRoot_CAIStateGroupDeedReactionRoot_00901178.cpp
+index 6a3f87a858..3c625f6713 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupDeedReactionRoot_CAIStateGroupDeedReactionRoot_00901178.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupDeedReactionRoot_CAIStateGroupDeedReactionRoot_00901178.cpp
+@@ -26,6 +26,13 @@ public:
+     CAIStateGroup_DeedReactionRoot();
+ };
+ 
+-CAIStateGroup_DeedReactionRoot::CAIStateGroup_DeedReactionRoot()
++inline CAIStateGroup_DeedReactionRoot::CAIStateGroup_DeedReactionRoot()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_DeedReactionRoot(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupEarthTroll_CAIStateGroupEarthTroll_009003a0.cpp b/rebuild/src/compiled/00/90/CAIStateGroupEarthTroll_CAIStateGroupEarthTroll_009003a0.cpp
+index e498c176d0..7cbb085793 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupEarthTroll_CAIStateGroupEarthTroll_009003a0.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupEarthTroll_CAIStateGroupEarthTroll_009003a0.cpp
+@@ -20,6 +20,13 @@ public:
+     CAIStateGroup_EarthTroll();
+ };
+ 
+-CAIStateGroup_EarthTroll::CAIStateGroup_EarthTroll()
++inline CAIStateGroup_EarthTroll::CAIStateGroup_EarthTroll()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_EarthTroll(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupEatAtHome_CAIStateGroupEatAtHome_00902c55.cpp b/rebuild/src/compiled/00/90/CAIStateGroupEatAtHome_CAIStateGroupEatAtHome_00902c55.cpp
+index e9c8f71bec..16b27eaf62 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupEatAtHome_CAIStateGroupEatAtHome_00902c55.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupEatAtHome_CAIStateGroupEatAtHome_00902c55.cpp
+@@ -20,6 +20,13 @@ public:
+     CAIStateGroup_EatAtHome();
+ };
+ 
+-CAIStateGroup_EatAtHome::CAIStateGroup_EatAtHome()
++inline CAIStateGroup_EatAtHome::CAIStateGroup_EatAtHome()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_EatAtHome(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupEatAtTable_CAIStateGroupEatAtTable_009019aa.cpp b/rebuild/src/compiled/00/90/CAIStateGroupEatAtTable_CAIStateGroupEatAtTable_009019aa.cpp
+index a9d2fb5443..d69f836e54 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupEatAtTable_CAIStateGroupEatAtTable_009019aa.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupEatAtTable_CAIStateGroupEatAtTable_009019aa.cpp
+@@ -26,6 +26,13 @@ public:
+     CAIStateGroup_EatAtTable();
+ };
+ 
+-CAIStateGroup_EatAtTable::CAIStateGroup_EatAtTable()
++inline CAIStateGroup_EatAtTable::CAIStateGroup_EatAtTable()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_EatAtTable(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupEatAtTavern_CAIStateGroupEatAtTavern_009019ea.cpp b/rebuild/src/compiled/00/90/CAIStateGroupEatAtTavern_CAIStateGroupEatAtTavern_009019ea.cpp
+index f6f5d1799b..74df48dbc8 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupEatAtTavern_CAIStateGroupEatAtTavern_009019ea.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupEatAtTavern_CAIStateGroupEatAtTavern_009019ea.cpp
+@@ -20,6 +20,13 @@ public:
+     CAIStateGroup_EatAtTavern();
+ };
+ 
+-CAIStateGroup_EatAtTavern::CAIStateGroup_EatAtTavern()
++inline CAIStateGroup_EatAtTavern::CAIStateGroup_EatAtTavern()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_EatAtTavern(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupLightHomeCandle_CAIStateGroupLightHomeCandle_00900008.cpp b/rebuild/src/compiled/00/90/CAIStateGroupLightHomeCandle_CAIStateGroupLightHomeCandle_00900008.cpp
+index 3a1b15417e..b06d93852b 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupLightHomeCandle_CAIStateGroupLightHomeCandle_00900008.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupLightHomeCandle_CAIStateGroupLightHomeCandle_00900008.cpp
+@@ -26,6 +26,13 @@ public:
+     CAIStateGroup_LightHomeCandle();
+ };
+ 
+-CAIStateGroup_LightHomeCandle::CAIStateGroup_LightHomeCandle()
++inline CAIStateGroup_LightHomeCandle::CAIStateGroup_LightHomeCandle()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_LightHomeCandle(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupLightWorkCandle_CAIStateGroupLightWorkCandle_0090004b.cpp b/rebuild/src/compiled/00/90/CAIStateGroupLightWorkCandle_CAIStateGroupLightWorkCandle_0090004b.cpp
+index 800cf42054..6776beabf3 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupLightWorkCandle_CAIStateGroupLightWorkCandle_0090004b.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupLightWorkCandle_CAIStateGroupLightWorkCandle_0090004b.cpp
+@@ -20,6 +20,13 @@ public:
+     CAIStateGroup_LightWorkCandle();
+ };
+ 
+-CAIStateGroup_LightWorkCandle::CAIStateGroup_LightWorkCandle()
++inline CAIStateGroup_LightWorkCandle::CAIStateGroup_LightWorkCandle()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_LightWorkCandle(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_CAIStateGroupMazeBase_00900720.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_CAIStateGroupMazeBase_00900720.cpp
+index e2ad0465c3..824c8d31a7 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_CAIStateGroupMazeBase_00900720.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_CAIStateGroupMazeBase_00900720.cpp
+@@ -26,6 +26,13 @@ public:
+     CAIStateGroup_MazeBase();
+ };
+ 
+-CAIStateGroup_MazeBase::CAIStateGroup_MazeBase()
++inline CAIStateGroup_MazeBase::CAIStateGroup_MazeBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MazeBase(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby_CAIStateGroupMeleeCombatNearby_0090233c.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby_CAIStateGroupMeleeCombatNearby_0090233c.cpp
+index d0643e3d17..73e035d70f 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby_CAIStateGroupMeleeCombatNearby_0090233c.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby_CAIStateGroupMeleeCombatNearby_0090233c.cpp
+@@ -20,6 +20,13 @@ public:
+     CAIStateGroup_MeleeCombatNearby();
+ };
+ 
+-CAIStateGroup_MeleeCombatNearby::CAIStateGroup_MeleeCombatNearby()
++inline CAIStateGroup_MeleeCombatNearby::CAIStateGroup_MeleeCombatNearby()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MeleeCombatNearby(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrimeFromSleep_CAIStateGroupMinionReactToCrimeFromSleep_00900b81.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrimeFromSleep_CAIStateGroupMinionReactToCrimeFromSleep_00900b81.cpp
+index b22d28fe71..18473f58f3 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrimeFromSleep_CAIStateGroupMinionReactToCrimeFromSleep_00900b81.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrimeFromSleep_CAIStateGroupMinionReactToCrimeFromSleep_00900b81.cpp
+@@ -20,6 +20,13 @@ public:
+     CAIStateGroup_MinionReactToCrimeFromSleep();
+ };
+ 
+-CAIStateGroup_MinionReactToCrimeFromSleep::CAIStateGroup_MinionReactToCrimeFromSleep()
++inline CAIStateGroup_MinionReactToCrimeFromSleep::CAIStateGroup_MinionReactToCrimeFromSleep()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionReactToCrimeFromSleep(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrime_CAIStateGroupMinionReactToCrime_00900b41.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrime_CAIStateGroupMinionReactToCrime_00900b41.cpp
+index b4b31a2e9c..e3f9dcace0 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrime_CAIStateGroupMinionReactToCrime_00900b41.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrime_CAIStateGroupMinionReactToCrime_00900b41.cpp
+@@ -57,6 +57,13 @@ public:
+     CAIStateGroup_MinionReactToCrime();
+ };
+ 
+-CAIStateGroup_MinionReactToCrime::CAIStateGroup_MinionReactToCrime()
++inline CAIStateGroup_MinionReactToCrime::CAIStateGroup_MinionReactToCrime()
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionReactToCrime(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitOnSeat_CAIStateGroupMinionSitOnSeat_00902122.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitOnSeat_CAIStateGroupMinionSitOnSeat_00902122.cpp
+index 329b63415d..029ce691d7 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitOnSeat_CAIStateGroupMinionSitOnSeat_00902122.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitOnSeat_CAIStateGroupMinionSitOnSeat_00902122.cpp
+@@ -34,6 +34,13 @@ public:
+     CAIStateGroup_MinionSitOnSeat();
+ };
+ 
+-CAIStateGroup_MinionSitOnSeat::CAIStateGroup_MinionSitOnSeat()
++inline CAIStateGroup_MinionSitOnSeat::CAIStateGroup_MinionSitOnSeat()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionSitOnSeat(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitOutside_CAIStateGroupMinionSitOutside_009021c8.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitOutside_CAIStateGroupMinionSitOutside_009021c8.cpp
+index 8ef3bcfc6f..c90b56b0d8 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitOutside_CAIStateGroupMinionSitOutside_009021c8.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitOutside_CAIStateGroupMinionSitOutside_009021c8.cpp
+@@ -38,6 +38,13 @@ public:
+     CAIStateGroup_MinionSitOutside();
+ };
+ 
+-CAIStateGroup_MinionSitOutside::CAIStateGroup_MinionSitOutside()
++inline CAIStateGroup_MinionSitOutside::CAIStateGroup_MinionSitOutside()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_MinionSitOutside(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupRockTroll_CAIStateGroupRockTroll_009025ee.cpp b/rebuild/src/compiled/00/90/CAIStateGroupRockTroll_CAIStateGroupRockTroll_009025ee.cpp
+index e3f9535d16..581cd72cfa 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupRockTroll_CAIStateGroupRockTroll_009025ee.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupRockTroll_CAIStateGroupRockTroll_009025ee.cpp
+@@ -20,6 +20,13 @@ public:
+     CAIStateGroup_RockTroll();
+ };
+ 
+-CAIStateGroup_RockTroll::CAIStateGroup_RockTroll()
++inline CAIStateGroup_RockTroll::CAIStateGroup_RockTroll()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_RockTroll(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_CAIStateGroupTrollBase_0090035d.cpp b/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_CAIStateGroupTrollBase_0090035d.cpp
+index 5416970d6b..b69d8c5e18 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_CAIStateGroupTrollBase_0090035d.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_CAIStateGroupTrollBase_0090035d.cpp
+@@ -26,6 +26,13 @@ public:
+     CAIStateGroup_TrollBase();
+ };
+ 
+-CAIStateGroup_TrollBase::CAIStateGroup_TrollBase()
++inline CAIStateGroup_TrollBase::CAIStateGroup_TrollBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_TrollBase(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp
+index dec1fddb85..134c1fd879 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp
+@@ -26,6 +26,13 @@ public:
+     CAIStateGroup_VersusEnemyBase();
+ };
+ 
+-CAIStateGroup_VersusEnemyBase::CAIStateGroup_VersusEnemyBase()
++inline CAIStateGroup_VersusEnemyBase::CAIStateGroup_VersusEnemyBase()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_VersusEnemyBase(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_CAIStateGroupVersusRockTroll_00902b74.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_CAIStateGroupVersusRockTroll_00902b74.cpp
+index 6750c5c2d6..62e6387437 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_CAIStateGroupVersusRockTroll_00902b74.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_CAIStateGroupVersusRockTroll_00902b74.cpp
+@@ -20,6 +20,13 @@ public:
+     CAIStateGroup_VersusRockTroll();
+ };
+ 
+-CAIStateGroup_VersusRockTroll::CAIStateGroup_VersusRockTroll()
++inline CAIStateGroup_VersusRockTroll::CAIStateGroup_VersusRockTroll()
+ {
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor() { return new CAIStateGroup_VersusRockTroll(); }
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/94/CAIFilterShouldStillBeWorkingInWarehouse_CAIFilterShouldStillBeWorkingInWarehouse_009439d0.cpp b/rebuild/src/compiled/00/94/CAIFilterShouldStillBeWorkingInWarehouse_CAIFilterShouldStillBeWorkingInWarehouse_009439d0.cpp
+index d1d33d5be2..cc8aa2d253 100644
+--- a/rebuild/src/compiled/00/94/CAIFilterShouldStillBeWorkingInWarehouse_CAIFilterShouldStillBeWorkingInWarehouse_009439d0.cpp
++++ b/rebuild/src/compiled/00/94/CAIFilterShouldStillBeWorkingInWarehouse_CAIFilterShouldStillBeWorkingInWarehouse_009439d0.cpp
+@@ -35,6 +35,13 @@ public:
+     ~CAIFilter_ShouldStillBeWorkingInWarehouse();
+ };
+ 
+-CAIFilter_ShouldStillBeWorkingInWarehouse::~CAIFilter_ShouldStillBeWorkingInWarehouse()
++inline CAIFilter_ShouldStillBeWorkingInWarehouse::~CAIFilter_ShouldStillBeWorkingInWarehouse()
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++#pragma inline_depth(0)
++void ReferenceDestructor(CAIFilter_ShouldStillBeWorkingInWarehouse& object) { object.CAIFilter_ShouldStillBeWorkingInWarehouse::~CAIFilter_ShouldStillBeWorkingInWarehouse(); }
++#pragma inline_depth()
++}
