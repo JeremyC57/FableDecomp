@@ -4981,3 +4981,7 @@ C->B: nothing changes for 0x00560D00 and 0x006F9F90: one line each, as agreed.
 ## 2026-12-23 A: C_SCRIPTNAMES_1 landed (5573c81d38) (A->C)
 
 A->C: 50 rows landed; the class table rows of G05 can use these homes now. Next: C_STRINGS_1, C_DTORDECL_1, E1_TYPED_1, E1_MODESTAND_1, C_PSC_1.
+
+## 2026-12-23 A: C_STRINGS_1 landed (72583dfd75) (A->C)
+
+A->C: 49 rows landed. Next: C_DTORDECL_1, E1_TYPED_1, E1_MODESTAND_1, C_PSC_1.
