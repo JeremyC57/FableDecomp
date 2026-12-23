@@ -1,0 +1,26 @@
+address	head_leaf	new_leaf	map_old	map_new
+00413c50	?InitialiseConsoleVariables@@YIXXZ	?InitialiseConsoleVariables@@YIXXZ
+004350d0	?Init@CDisplayEngine@@QAEXXZ	?Init@CDisplayEngine@@QAEXXZ
+004a6550	?PostInit@CWorld@@UAEXAAVCDisplayEngine@@@Z	?PostInit@CWorld@@UAEXAAVCDisplayEngine@@@Z
+004b4590	??0CQuestManager@@QAE@AAVCWorld@@AAVCScriptInfoManager@@AAVCGameScriptInterface@@@Z	??0CQuestManager@@QAE@AAVCWorld@@AAVCScriptInfoManager@@AAVCGameScriptInterface@@@Z
+004c7e90	?IsUnderScriptSupervision@CThing@@QBE_NXZ	?IsUnderScriptSupervision@CThing@@QBE_NXZ
+004ff080	?LoadTopologyFromFile@CWorldMap@@UAEXJV?$CCountedPointer@VCAFile@@@@AAVCASuspendableProcess@@@Z	?LoadTopologyFromFile@CWorldMap@@UAEXJV?$CCountedPointer@VCAFile@@@@AAVCASuspendableProcess@@@Z
+005424b0	??1CIconText@NUISystem@@UAE@XZ	??1CIconText@NUISystem@@UAE@XZ
+00550010	??_ECText@NUISystem@@W3AEPAXI@Z	??_ECText@NUISystem@@W3AEPAXI@Z
+00550020	??_ECText@NUISystem@@WBI@AEPAXI@Z	??_ECText@NUISystem@@WBI@AEPAXI@Z
+00664490	?AddQueuedAction@CThingCreatureBase@@QAEXABVCCreatureActionBase@@@Z	?AddQueuedAction@CThingCreatureBase@@QAEXABVCCreatureActionBase@@@Z
+00697c60	?UpdateCleanupFlags@CGameCameraManager@@AAEXXZ	?UpdateCleanupFlags@CGameCameraManager@@AAEXXZ
+006faa90	?InitialiseManagers@NAnimationEvents@@YIXABVCMeshDataBank@@@Z	?InitialiseManagers@NAnimationEvents@@YIXABVCMeshDataBank@@@Z
+00717710	?OnActivate@CActionTalkBase@NTCScriptedControl@@UAEXXZ	?OnActivate@CActionTalkBase@NTCScriptedControl@@UAEXXZ
+0072a090	?GlobalUpdate@CTCActionUseScriptedHook@@UAEX_N@Z	?GlobalUpdate@CTCActionUseScriptedHook@@UAEX_N@Z
+00786700	?CalculateSkeletalMorph@CTCSkeletalMorph@@ABEXXZ	?CalculateSkeletalMorph@CTCSkeletalMorph@@ABEXXZ
+007a1b20	?FrameUpdate@CLightningBeam@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@PAK@Z	?FrameUpdate@CLightningBeam@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@PAK@Z
+007a9b10	?ResetCameraOnStick@CTCAssassinRush@@AAEXXZ	?ResetCameraOnStick@CTCAssassinRush@@AAEXXZ
+008320c0	??1CThingAICreature@@UAE@XZ	??1CThingAICreature@@UAE@XZ
+0084dc10	?FrameUpdate@CBase@NCameraModes@@QAEXXZ	?FrameUpdate@CBase@NCameraModes@@QAEXXZ
+008af6e0	?CanSaySpeech@CombatDialogueManager@@QBE_NAAVCThingCreatureBase@@K@Z	?CanSaySpeech@CombatDialogueManager@@QBE_NAAVCThingCreatureBase@@K@Z
+009130d0	?AIAction_RandomFlyToPos@CAIStateGroup_FlyingThingBase@@IAE?AW4EAIActionReturn@@ABVC3DVector@@@Z	?AIAction_RandomFlyToPos@CAIStateGroup_FlyingThingBase@@IAE?AW4EAIActionReturn@@ABVC3DVector@@@Z
+00951430	?IntoGroundSwoop@CAIStateGroup_JackDragon@@AAEXXZ	?IntoGroundSwoop@CAIStateGroup_JackDragon@@AAEXXZ
+00952890	?UpdateGround@CAIStateGroup_JackDragon@@AAEXXZ	?UpdateGround@CAIStateGroup_JackDragon@@AAEXXZ
+00969ae0	?OnReplace@CAIStateGroup_SleepOnFloor@@UAEXXZ	?OnReplace@CAIStateGroup_SleepOnFloor@@UAEXXZ
+0097dcb0	?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@_N@Z	?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@_N@Z

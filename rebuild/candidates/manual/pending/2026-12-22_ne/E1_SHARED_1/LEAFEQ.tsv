@@ -1,0 +1,22 @@
+address	head_leaf	new_leaf	map_old	map_new
+0043dd40	??_GCWideString@@QAEPAXI@Z	?ScalarDeletingDestructor_0043dd40@@YIPAXPAXHI@Z
+0043f960	??_GCWideString@@QAEPAXI@Z	?ScalarDeletingDestructor_0043f960@T@@QAEPAXI@Z
+004509f8	??_GCCharString@@QAEPAXI@Z	?ScalarDeletingDestructor_004509f8@@YIPAXPAXHI@Z
+004852d1	??_GCWideString@@QAEPAXI@Z	?ScalarDeletingDestructor_004852d1@T@@QAEPAXI@Z
+004b75e0	??_GCCharString@@QAEPAXI@Z	?ScalarDeletingDestructor_004b75e0@@YIPAXPAXHI@Z
+004b77e0	??_GCCharString@@QAEPAXI@Z	?ScalarDeletingDestructor_004b77e0@@YIPAXPAXHI@Z
+005d8135	??_GCWideString@@QAEPAXI@Z	?ScalarDeletingDestructor_005d8135@T@@QAEPAXI@Z
+006f8fa0	??_GCCharString@@QAEPAXI@Z	?ScalarDeletingDestructor_006f8fa0@@YIPAXPAXHI@Z
+00737160	??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointFixedPoint@@@Z	??$GetDataType@VCCombatAbilityBlockingData@@@CCombatAbilityData@@QAE_NPAPAVCCombatAbilityBlockingData@@@Z
+0073d7a0	??_GCCharString@@QAEPAXI@Z	?ScalarDeletingDestructor_0073d7a0@@YIPAXPAXHI@Z
+0076d850	?FindThingInList@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z	??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z	?FindThingInListImpl_0076d760@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@ABUCIteratorTag@@@Z	??$__find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@ABUinput_iterator_tag@0@@Z
+0077e0a0	??_GCCharString@@QAEPAXI@Z	?ScalarDeletingDestructor_0077e0a0@@YIPAXPAXHI@Z
+00850780	??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointFixedPoint@@@Z	??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointFixedPoint@@@Z
+0087b7e0	??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointFixedPoint@@@Z	??$GetPointType@VCTCCameraPointFixedDolly@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointFixedDolly@@@Z
+0087b9f0	??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointFixedPoint@@@Z	??$GetPointType@VCTCCameraPointTrack@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointTrack@@@Z
+00982db0	??RCThingFilter_HasBuildingAsHome@@QBE_NABVCThingAICreature@@@Z	??RCThingFilter_IsCreatureType@@QBE_NABVCThingCreatureBase@@@Z
+009a9940	??_GCCharString@@QAEPAXI@Z	?ScalarDeletingDestructor_009a9940@@YIPAXPAXHI@Z
+00a3f730	??_GCCharString@@QAEPAXI@Z	?ScalarDeletingDestructor_00a3f730@@YIPAXPAXHI@Z
+00a606f0	??_GCWideString@@QAEPAXI@Z	?ScalarDeletingDestructor_00a606f0@T@@QAEPAXI@Z
+00a6e570	??_GCCharString@@QAEPAXI@Z	?ScalarDeletingDestructor_00a6e570@@YIPAXPAXHI@Z
+00cd22a4	??_GCCharString@@QAEPAXI@Z	?ScalarDeletingDestructor_00cd22a4@@YIPAXPAXHI@Z

@@ -1989,3 +1989,13 @@ Asked "May the harmless copies stay as long as our matched version always links 
 ## Wide text is `unsigned short`, mangled `G` (owner, 2026-10-29; repeated here 2026-12-23)
 `docs/journal/FINDINGS_LOG.md`, "Owner decision REVERSED": no `/Zc:wchar_t`, no `__wchar_t`. A landed name takes the `G` form of the PDB name (`PB_W` in the PDB is `PBG` here, `_W` is `G`); the PDB's `_W` spelling stays in labels only. Neither a coordinator nor an editor can change this.
 Prepared edits that must be read this way: RS3 H_NAMES 0x00404F60 and 0x00405020 (keep `PBG`), RS6 HR 0x00401490 (`?GFStringsAreEqual@@YI_NPBG0@Z`). Two landed rows still have `_W`: 0x00A10390 and 0x00A10310.
+
+## 2026-12-23: every change of a row's COMDAT selection is reported
+Finding of NE4: ten rows of NE3_ITEM_LISTS_1 went from NODUPLICATES to ANY and the gate said nothing, because `home_change.py` measured only the rows that HOME_CHANGE.tsv names. Step 7d now measures every row and prints `SELECTION_CHANGE`
+lines (`land_*/SELECTION.txt`); it reports, it does not stop. Such a change is harmless as long as every other copy is equal, which the new-self check of step 6b has to show.
+- Template functions, members of a class template and deleting destructors (`??_G`, `??_E`) are pick-any by the compiler's own rule: name them in the README, no line in HOME_CHANGE.tsv.
+- Every other row (an inline function of a shared header) is listed in the README with the places where Fable.exe has it inline, and goes into HOME_CHANGE.tsv after the coordinator has put it on the MAY list, as before.
+- To get a row on the MAY list, name the places and run `coordinator/kit/inline_places.py HOME:PLACE,PLACE`. "The place does not call the home" and "the object at the place holds a copy that nothing calls" are no proof: a place that never uses the function looks the same (three rows were accepted by mistake that way on 2026-12-23,
+  found by account B). The tool therefore looks for what the home itself refers to. FOUND is the evidence; READ IT means that a person compares the instructions and quotes them in the README; MISSING needs an explanation in the README (for example a base class's table store that the derived constructor overwrites), else the place does not count.
+  Without a place the home stays strong and the callers only declare it.
+- A destructor or copy constructor that falls under the four conditions of the 2026-12-19 rule (compiler-generated in the PDB type record) needs no inline place. The static `_$E` functions of a source file are named in the README only.

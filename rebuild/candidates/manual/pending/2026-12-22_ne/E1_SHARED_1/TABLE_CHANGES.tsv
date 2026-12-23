@@ -1,0 +1,26 @@
+action	symbol	target	witness	note
+delete	?FindThingInListImpl_0076d760@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@ABUCIteratorTag@@@Z	0076d760	0076d850	respell_batch E1_SHARED_1: every binder of this spelling is respelt (0076d850)
+add	?ScalarDeletingDestructor_0043dd40@@YIPAXPAXHI@Z	0043dd40	0043dd40	respell_batch E1_SHARED_1: the PDB spelling, bound by 0043dd40
+add	?ScalarDeletingDestructor_0043f960@T@@QAEPAXI@Z	0043f960	0043f960	respell_batch E1_SHARED_1: the PDB spelling, bound by 0043f960
+add	?ScalarDeletingDestructor_004509f8@@YIPAXPAXHI@Z	004509f8	004509f8	respell_batch E1_SHARED_1: the PDB spelling, bound by 004509f8
+add	?ScalarDeletingDestructor_004852d1@T@@QAEPAXI@Z	004852d1	004852d1	respell_batch E1_SHARED_1: the PDB spelling, bound by 004852d1
+add	?ScalarDeletingDestructor_004b75e0@@YIPAXPAXHI@Z	004b75e0	004b75e0	respell_batch E1_SHARED_1: the PDB spelling, bound by 004b75e0
+add	?ScalarDeletingDestructor_004b77e0@@YIPAXPAXHI@Z	004b77e0	004b77e0	respell_batch E1_SHARED_1: the PDB spelling, bound by 004b77e0
+add	?ScalarDeletingDestructor_005d8135@T@@QAEPAXI@Z	005d8135	005d8135	respell_batch E1_SHARED_1: the PDB spelling, bound by 005d8135
+add	??$GetPointType@VCTCCameraPointScripted@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointScripted@@@Z	005ecfd0	005ecfd0	respell_batch E1_SHARED_1: the PDB spelling, bound by 005ecfd0
+add	?ScalarDeletingDestructor_006f8fa0@@YIPAXPAXHI@Z	006f8fa0	006f8fa0	respell_batch E1_SHARED_1: the PDB spelling, bound by 006f8fa0
+add	??$GetDataType@VCCombatAbilityBlockingData@@@CCombatAbilityData@@QAE_NPAPAVCCombatAbilityBlockingData@@@Z	00737160	00737160	respell_batch E1_SHARED_1: the PDB spelling, bound by 00737160
+add	?ScalarDeletingDestructor_0073d7a0@@YIPAXPAXHI@Z	0073d7a0	0073d7a0	respell_batch E1_SHARED_1: the PDB spelling, bound by 0073d7a0
+add	??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z	0076d850	0076d850	respell_batch E1_SHARED_1: the PDB spelling, bound by 0076d850
+add	??$__find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@ABUinput_iterator_tag@0@@Z	0076d760	0076d850	respell_batch E1_SHARED_1: the PDB spelling, bound by 0076d850
+add	?ScalarDeletingDestructor_0077e0a0@@YIPAXPAXHI@Z	0077e0a0	0077e0a0	respell_batch E1_SHARED_1: the PDB spelling, bound by 0077e0a0
+add	??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointFixedPoint@@@Z	00850780	00850780	respell_batch E1_SHARED_1: the PDB spelling, bound by 00850780
+add	??$GetPointType@VCTCCameraPointFixedDolly@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointFixedDolly@@@Z	0087b7e0	0087b7e0	respell_batch E1_SHARED_1: the PDB spelling, bound by 0087b7e0
+add	??$GetPointType@VCTCCameraPointTrack@@@CTCCameraPointDefinitionBase@@QBE_NPAPBVCTCCameraPointTrack@@@Z	0087b9f0	0087b9f0	respell_batch E1_SHARED_1: the PDB spelling, bound by 0087b9f0
+add	??RCThingFilter_IsCreatureType@@QBE_NABVCThingCreatureBase@@@Z	00982db0	00982db0	respell_batch E1_SHARED_1: the PDB spelling, bound by 00982db0
+add	?ScalarDeletingDestructor_009a9940@@YIPAXPAXHI@Z	009a9940	009a9940	respell_batch E1_SHARED_1: the PDB spelling, bound by 009a9940
+add	?GFYToX@@YIMM@Z	009e23f0	009e23f0	respell_batch E1_SHARED_1: the PDB spelling, bound by 009e23f0
+add	?ScalarDeletingDestructor_00a3f730@@YIPAXPAXHI@Z	00a3f730	00a3f730	respell_batch E1_SHARED_1: the PDB spelling, bound by 00a3f730
+add	?ScalarDeletingDestructor_00a606f0@T@@QAEPAXI@Z	00a606f0	00a606f0	respell_batch E1_SHARED_1: the PDB spelling, bound by 00a606f0
+add	?ScalarDeletingDestructor_00a6e570@@YIPAXPAXHI@Z	00a6e570	00a6e570	respell_batch E1_SHARED_1: the PDB spelling, bound by 00a6e570
+add	?ScalarDeletingDestructor_00cd22a4@@YIPAXPAXHI@Z	00cd22a4	00cd22a4	respell_batch E1_SHARED_1: the PDB spelling, bound by 00cd22a4

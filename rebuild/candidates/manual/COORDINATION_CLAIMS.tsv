@@ -4094,3 +4094,23 @@ date	account	item	kind	status	note
 2026-12-23	A	008e72d0	naming	claimed	editor ED2: copies that differ (RS4); released by B
 2026-12-23	C	00404f00,00405650,0048e012,004900f5,00497a60,00498410,00498490,00540320,00540980,0054f4b0,0054f8e0,0054fb10,009a14e0,009a3c20,009bc900,009bcef0,009bd460,00a0fd90,00a0fdb0,00a10310,00a10390,00a10560,00ab7b00	naming	claimed	C_WIDETEXT_1: names with native wchar_t back to unsigned short, G (owner 2026-10-29; asked by A)
 2026-12-23	C	rebuild/include/engine/CFontBank.h,rebuild/include/engine/CStaticFontBank.h,rebuild/include/engine/WordWrapWideChar.h,rebuild/include/fable_ime.h	naming	claimed	C_WIDETEXT_1: names with native wchar_t back to unsigned short, G (owner 2026-10-29; asked by A)
+2026-12-23	B	00625ed0,0045228f,00452256,00463bff,00675e20,007e1e30,009c8990,00472033,0047200d,005dcf70,00ada240,00adcb90,004507a1,004b7980	naming	claimed	B_LEFTOVER_1: callers and copies of the last names
+2026-12-23	C	00af11e0,00af11f0,00af1200,rebuild/include/engine/CResourceList.h	naming	claimed	C_CTABLES group BANK: slots 8, 17 and 20 of CParticleDataBank's table; opt-in for SetResourceUnloadDelay
+2026-12-23	C	009d5230,009fd4e0,00a27030,rebuild/include/engine/CStaticMapBankFile.h,rebuild/include/engine/CBankFileAsync.h	naming	claimed	C_SETNONCACHED_1: 0x009D5230 is CBankFileAsync::SetNonCached, home and callers (plan C3); table of CStaticMapBankFile
+2026-12-23	B	0065f4e2,0065f50a,0065f532,0065f55a,0065f582,0065f5aa	naming	claimed	K_VILLAGEFIND: std::find over the village lists
+2026-12-23	A	01210ce0	naming	claimed	NE4: funclets of its rows, kit NE3_SYSTEM_LIST_1
+2026-12-23	A	01210d00	naming	claimed	NE4: funclets of its rows, kit NE3_SYSTEM_LIST_1
+2026-12-23	A	01210d20	naming	claimed	NE4: funclets of its rows, kit NE3_SYSTEM_LIST_1
+2026-12-23	A	01210da0	naming	claimed	NE4: funclets of its rows, kit NE3_SYSTEM_LIST_1
+2026-12-23	B	00adc330,00471a09	naming	claimed	B_LEFTOVER_1: home of the uninitialized copy 00adcb90 uses; 00471a09 turns pick-any
+2026-12-23	B	006b6180,0059310d,006741e0,00674400,006b6b30,006b5b80,006b6590,00615520,00859a70,00b97cb0,0048bc40,0057f5e1,0057f525,0057fe01,005805c9,006ae830,005fd1d0	naming	claimed	K_LEFT_1 to 3 and K_WIVES, K_SCANINCL: last names of the original lists
+2026-12-23	B	00c123b0	naming	claimed	released by A (NE4 range) to B: CPooledResource::Deactivate
+2026-12-23	B	0057ae53	naming	claimed	released by A (ED1): plan K_WIVES
+2026-12-23	B	005eda20	naming	claimed	released by A (ED3): QuitMidGame UAEXXZ, kit B_IPTR_1
+2026-12-23	A	00850780	naming	claimed	editor ED1: E1_SHARED_1 and E1_RTREE_1
+2026-12-23	A	004ae3b0	naming	claimed	editor ED1: E1_SHARED_1 and E1_RTREE_1
+2026-12-23	A	00756cc0	naming	claimed	editor ED1: E1_SHARED_1 and E1_RTREE_1
+2026-12-23	B	00458a4f	naming	released	to A (editor ED1): ~CGlobalDef lands with 00458994 and 00458a33
+2026-12-23	A	00458a4f	naming	claimed	editor ED1: CGlobalDef, released by B
+2026-12-23	A	00458994	naming	claimed	editor ED1: CGlobalDef, released by B
+2026-12-23	A	00458a33	naming	claimed	editor ED1: CGlobalDef, released by B

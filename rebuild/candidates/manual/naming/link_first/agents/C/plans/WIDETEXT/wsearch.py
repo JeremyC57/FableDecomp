@@ -1,6 +1,6 @@
 # wsearch.py: every symbol in landed objects (census cache) and tables whose type part holds native wchar_t (_W)
 import glob,re,os,sys,collections,subprocess
-R='./'   # run from the repository root
+R='./'; S=sys.argv[1]+'/'   # run from the repository root; argument: folder with orphan_cache/ and census/cache/ (symbols per compiled row)
 T=re.compile(r"\?[^\s,;|\"']*")
 def nat(n):
     if '_W' not in n: return False

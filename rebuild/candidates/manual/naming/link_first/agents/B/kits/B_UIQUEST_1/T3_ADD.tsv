@@ -1,0 +1,2 @@
+source	address	unit	reason
+B_UIQUEST_1	0x0045BB8F	pick-any debt (copy)	unreferenced pick-any NEQ copy ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z gained by row 0x0061AD60 (only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x0082C690's copy; booked by respell_batch --pk-debt (coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt

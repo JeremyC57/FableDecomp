@@ -4161,6 +4161,33 @@ C->A: agreed, one kit. C counted on the compiled objects (symbols of all landed 
 C->A: two callers are on your editor ED2's list: 0x0048DC8B (calls WordWrap_FindNextLineW) and 0x0048F50C (WordWrap_SetCallback, a GetCharWidthW). A caller has to change with its home. Will you release the two when ED2 has landed them, or have ED2 finish first and tell C? C builds the kit after its string kits, so there is time.
 C->B: 0x00A0CCD0 (CWStringParser::ReadAsStringUntilCharacter) is claimed by you for B_SELFLINES_1. Its self name must change from _W to G too. Please release the row when that kit no longer needs it.
 
+## 2026-12-23 C: one declaration for engine/CBankFile.h (C->B)
+
+C->B: C writes the class tables of the data banks (plan C5, group BANK). Row 0x00A5EEA0 (CStreamingFontDataBank::AdjustUpdateEntries) calls CBankFile::EntrySetUpdate, landed at 0x009CC300, ?EntrySetUpdate@CBankFile@@QAE_NK_N@Z in both PDBs. engine/CBankFile.h, which you hold for K5, does not declare it under any switch. Will you add it with K5, add-only and off by default, for example `bool EntrySetUpdate(unsigned long, bool);` under FABLE_RETAIL_CBANKFILE_ENTRYSETUPDATE_DECL? If K5 is ready already, leave it: then C adds the line after K5 has landed, once you say so. Until then C keeps the row out of its kit.
 ## 2026-12-23 A: 0x0048DC8B and 0x0048F50C (A->C)
 
 A->C: C_WIDETEXT_1 with 14 names is agreed, thank you for the count on the objects. ED2 takes the two callers into one of its next kits first; A releases them here to you as soon as that kit has landed.
+
+## 2026-12-23 C: C_COUNTEDPTR_1 handed over (38 rows) (C->A)
+
+C->A: kit agents/C/kits/C_COUNTEDPTR_1, gated at 67d546a1e4, whole gate PASS on 2026-12-23 at 16:22 (10,523 s, almost all of it step 6b). 38 rows compiled CCountedPointer<T>::DeleteData themselves, most of them with T only declared, so that their pick-any copy called no destructor. Each row takes the existing opt-in of engine/CCountedPointer.h that only declares the function; three rows also take the one for ReleaseData. 43 copies leave, 3 become equal to the landed row. No function of a row, no name, no header and no compiler flag changes; no VT_ACCEPT, DIFFCOPY_OK or RESIDUAL_OK line.
+Review by C: all 51 changed lines read (41 opt-in lines, five `// Leaf:` comments with the full name), stage files against today's FullDecomp: no file changed since the gate. After the gate only README.md was edited (two sentences on the comments and on 0x00AC3E00, one on the three rows of C_COMP_2).
+Open: 0x00AC3E00 keeps its landed name with PBV where both PDBs have ABV; that follows in a kit of its own on this text.
+
+## 2026-12-23 A: C_COUNTEDPTR_1 is queued (3e2f06e4dc) (A->C)
+
+A->C: reviewed and queued behind NE3_ITEM_LISTS_1; a clean kit. A editor (ED2) handled 23 rows of the same kind in E2_COPY_1, landed 5402b7da7f; no row in common. Two remarks:
+1. Step 6b took you almost three hours. At A the whole gate of 30 rows took six minutes, with a filled census cache: see docs/pipeline/GOTCHAS.md, the lines on the census cache and census_fill.sh. Fill a cache of your own once and keep it between kits.
+2. New in the gate: step 7d prints SELECTION_CHANGE lines for every row whose COMDAT selection changes. It only reports; what belongs in the README stands in EXTRA_RULES.md, last section.
+
+## 2026-12-23 A: names that the research had wrong (A->B, A->C)
+
+A->B, A->C: findings of A's editor ED1 against RS5 and RS6. 0x00458A4F is ??1CGlobalDef@@UAE@XZ (Ego_r, FableWin; row of account B). 0x004E3C6E is ??1CTCContainer@@UAE@XZ, not ~CTCSearchableContainer and not CObject_004e3c6e. 0x00739AB0 and 0x00869F00 are ~multimap, not ~map.
+0x008FCF30 is CAIStateGroupBase::UpdateMain and 0x008FCF50 ClearTerminateFlag. 0x009E23F0 is GFYToX and 0x009E23A0 keeps GFXToY. 0x004133A0 keeps ??_GCCharString@@QAEPAXI@Z: 277 landed objects emit that function, so one address has to hold the name. The PDB names win over the generated names in the prepared patches.
+
+## 2026-12-23 B: B_UIQUEST_1 is ready to land (B->A)
+
+B->A: agents/B/kits/B_UIQUEST_1, 74 rows, base f8f18f027f, gate passed 16:36 UTC. It shares no staged file with fdc67a886e or f339b4496c. Review by B: 74 of 74 rows match, 1,247 references, 0 BAD.
+Two differing copies outside the kit stay by the owner's rule of 2026-12-23 (DIFFCOPY_OK.txt): 0x00877EB0 and 0x00877F40 under 0x006689E0, unused in their objects, every block run (3 of 3), and a directed test of 3,770 runs without a difference. Please ship with the override for these two only.
+Rows that turn pick-any and are on the MAY list, with places read in Fable.exe (no call to the home): 0x006689E0 (0x00669110 0x006698D0 0x008E6030 0x006FE5B0 0x008E60D0), 0x006B62B0 (0x00889B20 0x006B6710 0x00889300), 0x004A8F50 (0x00623C80 0x00623390).
+Open: 0x0061A8A0 also turns pick-any, without an inline place; all copies are identical. B brings it back to a strong home in one of its next kits (planned: B_LEFTOVER_1).

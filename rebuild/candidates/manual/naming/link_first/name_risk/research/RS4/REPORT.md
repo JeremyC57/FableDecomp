@@ -30,3 +30,7 @@ Snapshot 83b8c40e2a. Input 14,596 copies. With the comparison corrected (content
 
 ## Not done
 Hand edits and spellings were not compiled; account C's lists neither. No link was run with the edits, no gate. "Same behaviour" rests on up to 90 random runs per function pair, not on proof.
+
+## Correction (2026-12-23 16:32, found by account B): "differs" can be false for container functions
+The emulator fills memory at random, so a vector may end before it begins and a tree is hardly ever ordered. For 0x00A96F00 the runs that "differ" used such vectors; with valid ones the copy in 0x00AE3C30 is the same (43 of 43 mistakes found).
+Before a copy of a vector, map, set or tree function is edited because of "differs", look at the failing run and repeat it with a valid container. "Same" for these functions needs the directed test of EXTRA_RULES.md ("What counts as shown").

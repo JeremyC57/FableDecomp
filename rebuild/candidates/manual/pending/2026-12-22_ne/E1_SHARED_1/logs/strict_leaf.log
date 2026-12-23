@@ -1,0 +1,46 @@
+0043f960   WARN STANDIN_LEAF ?ScalarDeletingDestructor_0043f960@T@@QAEPAXI@Z (catalog CWideString::`scalar deleting destructor'; generic placeholder)
+0043f960   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004852d1   WARN STANDIN_LEAF ?ScalarDeletingDestructor_004852d1@T@@QAEPAXI@Z (catalog CWideString::`scalar deleting destructor'; generic placeholder)
+004852d1   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005d8135   WARN STANDIN_LEAF ?ScalarDeletingDestructor_005d8135@T@@QAEPAXI@Z (catalog CWideString::`scalar deleting destructor'; generic placeholder)
+005d8135   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005ecfd0   MATCH            PASS   GetPointType<CTCCameraPointFixedPoint>
+00737160   WARN STANDIN_LEAF ??$GetDataType@VCCombatAbilityBlockingData@@@CCombatAbilityData@@QAE_NPAPAVCCombatAbilityBlockingData@@@Z (catalog CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>; names another function)
+00737160   MATCH            PASS   GetPointType<CTCCameraPointFixedPoint>
+0076d850   WARN STANDIN_LEAF ??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z (catalog _global::FindThingInList; names another function)
+0076d850   RELOCATION_MATCH PASS   FindThingInList
+00850780   MATCH            PASS   GetPointType<CTCCameraPointFixedPoint>
+0087b7e0   MATCH            PASS   GetPointType<CTCCameraPointFixedPoint>
+0087b9f0   MATCH            PASS   GetPointType<CTCCameraPointFixedPoint>
+00a606f0   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00a606f0@T@@QAEPAXI@Z (catalog CWideString::`scalar deleting destructor'; generic placeholder)
+00a606f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cd22a4   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00cd22a4@@YIPAXPAXHI@Z (catalog CCharString::`scalar deleting destructor'; address-only name)
+00cd22a4   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0043dd40   WARN STANDIN_LEAF ?ScalarDeletingDestructor_0043dd40@@YIPAXPAXHI@Z (catalog CWideString::`scalar deleting destructor'; address-only name)
+0043dd40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004509f8   WARN STANDIN_LEAF ?ScalarDeletingDestructor_004509f8@@YIPAXPAXHI@Z (catalog CCharString::`scalar deleting destructor'; address-only name)
+004509f8   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004b75e0   WARN STANDIN_LEAF ?ScalarDeletingDestructor_004b75e0@@YIPAXPAXHI@Z (catalog CCharString::`scalar deleting destructor'; address-only name)
+004b75e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004b77e0   WARN STANDIN_LEAF ?ScalarDeletingDestructor_004b77e0@@YIPAXPAXHI@Z (catalog CCharString::`scalar deleting destructor'; address-only name)
+004b77e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f8fa0   WARN STANDIN_LEAF ?ScalarDeletingDestructor_006f8fa0@@YIPAXPAXHI@Z (catalog CCharString::`scalar deleting destructor'; address-only name)
+006f8fa0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0073d7a0   WARN STANDIN_LEAF ?ScalarDeletingDestructor_0073d7a0@@YIPAXPAXHI@Z (catalog CCharString::`scalar deleting destructor'; address-only name)
+0073d7a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0077e0a0   WARN STANDIN_LEAF ?ScalarDeletingDestructor_0077e0a0@@YIPAXPAXHI@Z (catalog CCharString::`scalar deleting destructor'; address-only name)
+0077e0a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00982db0   WARN STANDIN_LEAF ??RCThingFilter_IsCreatureType@@QBE_NABVCThingCreatureBase@@@Z (catalog CThingFilter_HasBuildingAsHome::operator(); names another function)
+00982db0   RELOCATION_MATCH PASS   operator()
+009a9940   WARN STANDIN_LEAF ?ScalarDeletingDestructor_009a9940@@YIPAXPAXHI@Z (catalog CCharString::`scalar deleting destructor'; address-only name)
+009a9940   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009e23f0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009e23f0   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009e23f0   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009e23f0   WARN STANDIN_LEAF ?GFYToX@@YIMM@Z (catalog _global::GFXToY; names another function)
+009e23f0   RELOCATION_MATCH PASS   GFXToY
+00a3f730   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00a3f730@@YIPAXPAXHI@Z (catalog CCharString::`scalar deleting destructor'; address-only name)
+00a3f730   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a6e570   WARN STANDIN_LEAF ?ScalarDeletingDestructor_00a6e570@@YIPAXPAXHI@Z (catalog CCharString::`scalar deleting destructor'; address-only name)
+00a6e570   RELOCATION_MATCH PASS   `scalar deleting destructor'
+strict leaf + headers: 23 / 23 MATCH or RELOCATION_MATCH with PASS
