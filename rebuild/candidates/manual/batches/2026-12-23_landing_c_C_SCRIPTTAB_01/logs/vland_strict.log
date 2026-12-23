@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00ce1a00   RELOCATION_MATCH PASS   CHeroBoastsScript
+00cf88c0   RELOCATION_MATCH PASS   CLadyGreyWifeManagerScript
+
+WINS: 2
+  00ce1a00 RELOCATION_MATCH NScript::CHeroBoastsScript::??0CHeroBoastsScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00cf88c0 RELOCATION_MATCH NScript::CLadyGreyWifeManagerScript::??0CLadyGreyWifeManagerScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+addr       parity           behav  name
+00ce6c40   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00ce6c40 RELOCATION_MATCH NScript::CHeroBoastsScript::?Alloc@CHeroBoastsScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+addr       parity           behav  name
+00ce6c80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00ce6c80 RELOCATION_MATCH NScript::CHeroBoastsScript::??_GCHeroBoastsScript@NScript@@UAEPAXI@Z

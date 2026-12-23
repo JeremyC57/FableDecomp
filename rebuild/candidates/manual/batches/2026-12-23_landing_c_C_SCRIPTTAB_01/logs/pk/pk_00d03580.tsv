@@ -1,0 +1,6 @@
+# leaf ?Alloc@CQ_BanditCampScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0CQ_BanditCampScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+NOHOME_EQ	NOHOME_EQ	00d035c0	nohome	pickany	30	30	n	y	??_GCQ_BanditCampScript@NScript@@UAEPAXI@Z

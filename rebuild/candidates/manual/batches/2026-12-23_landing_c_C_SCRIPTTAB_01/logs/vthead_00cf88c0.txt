@@ -1,0 +1,9 @@
+00cf88c0.obj ??_7CLadyGreyWifeManagerScript@NScript@@6B@ retail 012c6c10 slots 5 BAD notes 0
+  BOUND 012c6c10 from the landed bindings; stored by the instruction at 00cf88dd
+  0 OK 00cf91f0 ??_ECLadyGreyWifeManagerScript@NScript@@UAEPAXI@Z ??_G by name
+  1 BAD 00cf9100 ?RegisterMain@CScriptBase@@MAEXXZ want ?RegisterMain@CLadyGreyWifeManagerScript@NScript@@UAEXXZ
+  2 BAD 00cf8a70 ?Main@CScriptBase@@MAEXXZ want ?Main@CLadyGreyWifeManagerScript@NScript@@UAEXXZ
+  3 BAD 00cf8970 ?Init@CScriptBase@@MAEXXZ want ?Init@CLadyGreyWifeManagerScript@NScript@@UAEXXZ
+00cf88c0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

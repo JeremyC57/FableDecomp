@@ -28,6 +28,8 @@ public:
     CGlobal_TeleportToHeroGuildScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     virtual void RegisterMain();
     virtual void Main();
+public:
+    virtual void Init();
 };
 CGlobal_TeleportToHeroGuildScript::CGlobal_TeleportToHeroGuildScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

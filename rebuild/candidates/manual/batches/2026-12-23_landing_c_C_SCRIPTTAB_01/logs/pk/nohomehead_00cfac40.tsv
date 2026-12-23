@@ -1,0 +1,14 @@
+??$_Destroy@PAVCArenaRoundDef@@@std@@YAXPAVCArenaRoundDef@@0@Z
+??$_Destroy@VCArenaRoundDef@@@std@@YAXPAVCArenaRoundDef@@@Z
+??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+??0?$_STLP_alloc_proxy@PAVCArenaRoundDef@@V1@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaRoundDef@@@1@PAVCArenaRoundDef@@@Z
+??0?$_Vector_base@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaRoundDef@@@1@@Z
+??0?$allocator@VCArenaRoundDef@@@std@@QAE@XZ
+??0?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaRoundDef@@@1@@Z
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ
+??1?$_Vector_base@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAE@XZ
+??1?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAE@XZ
+??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z
+??_GCQ_ArenaScript@NScript@@UAEPAXI@Z
+?deallocate@?$allocator@VCArenaRoundDef@@@std@@QAEXPAVCArenaRoundDef@@I@Z

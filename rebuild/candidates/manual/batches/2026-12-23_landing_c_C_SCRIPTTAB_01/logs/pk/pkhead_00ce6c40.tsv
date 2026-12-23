@@ -1,0 +1,5 @@
+# leaf ?Alloc@CHeroBoastsScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??0CHeroBoastsScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+NOHOME_NEQ	NOHOME_NEQ	00ce6c80	nohome	pickany	30	40	n	y	??_GCHeroBoastsScript@NScript@@UAEPAXI@Z

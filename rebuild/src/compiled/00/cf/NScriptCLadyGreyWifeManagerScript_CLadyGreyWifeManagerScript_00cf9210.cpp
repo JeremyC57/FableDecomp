@@ -40,7 +40,8 @@ namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CLadyGreyWifeManagerScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
-    CLadyGreyWifeManagerScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
+    CLadyGreyWifeManagerScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
     CScriptThing LadyGrey;                                               // +0x48
     CScriptThing BowerstoneNorthVillage;                                 // +0x54
     CScriptThing MayorsBedroomVillage;                                   // +0x60
@@ -50,8 +51,12 @@ public:
     bool         NewRegionEntered;                                       // +0x88
     CCharString  InteriorRegion;                                         // +0x8c
     CCharString  ExteriorRegion;                                         // +0x90
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
-CLadyGreyWifeManagerScript::CLadyGreyWifeManagerScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00CF88C0
+CLadyGreyWifeManagerScript::CLadyGreyWifeManagerScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00CF88C0
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

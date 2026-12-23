@@ -1,0 +1,5 @@
+00ce1a00 no-home debt copy changed: ??_GCHeroBoastsScript@NScript@@UAEPAXI@Z
+00ce6c40 no-home debt copy changed: ??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z
+00ce6c40 no-home debt copy changed: ??_GCHeroBoastsScript@NScript@@UAEPAXI@Z
+00d03580 no-home debt copy changed: ??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z
+00d03580 no-home debt copy changed: ??_GCQ_BanditCampScript@NScript@@UAEPAXI@Z

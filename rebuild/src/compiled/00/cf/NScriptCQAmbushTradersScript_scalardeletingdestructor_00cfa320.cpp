@@ -119,6 +119,7 @@ bool operator<(const CCharString& a, const CCharString& b);
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_AmbushTradersScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> { public:
+    virtual ~CQ_AmbushTradersScript();
     struct TeleportData {
         CCharString   defName;                              // +0x00
         unsigned long appearanceSeed;                       // +0x04
@@ -196,6 +197,11 @@ class CQ_AmbushTradersScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
     CCharString SpySpeechSentryRandom[5];                   // +0x1A4
     std::map<CCharString, bool> CSFlagMap;                  // +0x1B8
     std::vector<TeleportData> TeleportInfo;                 // +0x1C4
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CQ_AmbushTradersScript::CQ_AmbushTradersScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

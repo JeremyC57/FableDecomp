@@ -1,0 +1,7 @@
+00cf18b0.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00cf18b0.obj ??_7COakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@6B@ retail 012c6260 slots 7 OK notes 0
+  BOUND 012c6260 from the landed bindings; stored by the instruction at 00cf1824
+  0 OK 00cf18b0 ??_ECOakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI@Z ??_G by name
+GATE2 OK

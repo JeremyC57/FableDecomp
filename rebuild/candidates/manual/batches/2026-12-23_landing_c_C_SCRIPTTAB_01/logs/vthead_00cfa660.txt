@@ -1,0 +1,11 @@
+00cfa660.obj ??_7CQ_ArenaScript@NScript@@6B@ retail 012c7798 slots 6 BAD notes 0
+  BOUND 012c7798 from the landed bindings; stored by the instruction at 00cfa678
+  0 OK 00cfac20 ??_ECQ_ArenaScript@NScript@@UAEPAXI@Z ??_G by name
+  1 BAD 00cfaa50 ?RegisterMain@CScriptBase@@MAEXXZ want ?RegisterMain@CQ_ArenaScript@NScript@@UAEXXZ
+  2 BAD 00f0fb70 ?Main@CScriptBase@@MAEXXZ want ?Main@CQ_ArenaScript@NScript@@UAEXXZ
+  3 BAD 00cfa700 ?Init@CScriptBase@@MAEXXZ want ?Init@CQ_ArenaScript@NScript@@UAEXXZ
+  4 BAD 00cfab10 ?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z want ?OnPersist@CQ_ArenaScript@NScript@@UAEXAAVCPersistContext@@@Z
+  5 BAD retail slot 54584554 is not a code address in .text (our vftable longer than retail?)
+00cfa660.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

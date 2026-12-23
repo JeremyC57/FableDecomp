@@ -1,0 +1,9 @@
+00ce6c40.obj ??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ retail 012c2eec slots 5 OK notes 0
+  BOUND 012c2eec from the landed bindings; stored by the instruction at 00cdd173
+  0 OK 00cdd250 ??_E?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012c2f00 starts here, stored by the instruction at 00cdd1a3
+00ce6c40.obj ??_7CHeroBoastsScript@NScript@@6B@ retail 012c3688 slots 5 OK notes 0
+  BOUND 012c3688 from the landed bindings; stored by the instruction at 00ce1a19, 00ce6c67
+  0 OK 00ce6c80 ??_ECHeroBoastsScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c369c starts here, stored by the instruction at 00ce1a71
+GATE2 OK

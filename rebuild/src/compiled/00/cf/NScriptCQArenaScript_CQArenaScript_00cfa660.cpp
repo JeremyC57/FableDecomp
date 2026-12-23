@@ -86,6 +86,7 @@ class CArenaRoundDef;
 namespace NScript {
 class CQ_ArenaScript : public CScriptObject {
 public:              // vtable 0x012C7798
+    virtual ~CQ_ArenaScript();
     CCharString  CrowdLoopTags[4][5];                // +0x48
     CRetailVector<CArenaRoundDef> Rounds;            // +0x98
     long         ArenaState;                         // +0xa4
@@ -113,8 +114,13 @@ public:              // vtable 0x012C7798
     bool         PauseCrowdChecker;                  // +0x114
     bool         WhisperNeededForCutscene;           // +0x115
     long         StopTimeIndex;                      // +0x118
-    virtual void v00();
+    
     CQ_ArenaScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 } // namespace NScript
 using NScript::CQ_ArenaScript;

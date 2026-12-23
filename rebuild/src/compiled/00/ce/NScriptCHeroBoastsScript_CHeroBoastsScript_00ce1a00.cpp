@@ -33,9 +33,11 @@ namespace NScript {
 class CHeroBoastsScript : public CScriptObject {
 public:       // vtable 0x012C3688
     CCharString   m_name;                   // +0x48
-    virtual void v00();
+    
     CHeroBoastsScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-    virtual ~CHeroBoastsScript();    // ??1CHeroBoastsScript@NScript@@UAE@XZ
+public:
+    virtual void RegisterMain();
+    virtual void Main();
 };
 }
 using NScript::CHeroBoastsScript;

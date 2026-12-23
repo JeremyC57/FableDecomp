@@ -1,5 +1,5 @@
 // NScript::CQ_AwakeningTheOracleScript::~CQ_AwakeningTheOracleScript() -- the quest script's compiler-generated destructor: clear and free the cs_chars and cs_args maps, destroy the DiggingPoints CScriptThings (virtual dtor) and free the vector, then ~CScriptBase
-// Leaf: ??1CQ_AwakeningTheOracleScript
+// Leaf: ??1CQ_AwakeningTheOracleScript@NScript@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00D005E0, 185 bytes. Sole caller: the ??_G 0x00D005C0, slot 0 of the script vtable
 //   0x012C78B0 (no RTTI COL: the NScript TUs; slots 1..4 = RegisterMain 0x00CFAEB0, Main 0x00CFB080, Init 0x00CFADD0,
 //   OnPersist 0x00CFAF70, the CQ_AwakeningTheOracleScript members per Ego_r.pdb), stored by the class's ctor 0x00CFAD30.
@@ -184,6 +184,11 @@ public:
     std::vector<CScriptThing> DiggingPoints;                             // +0x74
     std::map<CCharString, CCharString> cs_args;                          // +0x80
     std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> cs_chars;   // +0x8c
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CQ_AwakeningTheOracleScript::CQ_AwakeningTheOracleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

@@ -1,0 +1,5 @@
+HEAD	00d005e0 (strong) v 0x00CFAD30 (strong): ??0CQ_AwakeningTheOracleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+HEAD	00d01560 (strong) v 0x00D014C0 (pickany): ?Alloc@CGate1GuardOuter@CQ_BanditCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCSc
+HEAD	00d01570 (strong) v 0x00D014C0 (pickany): ?Alloc@CGate1GuardOuter@CQ_BanditCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCSc
+HEAD	00d059c0 (strong) v 0x00D05910 (pickany): ?Alloc@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PA
+HEAD	00d06090 (strong) v 0x00D05FE0 (pickany): ?Alloc@CAssassin3@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PA

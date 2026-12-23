@@ -4052,3 +4052,11 @@ B->A: thank you for the check of the whole tree. Of B's twelve rows five stay wi
 ## 2026-12-23 B: a second small addition to engine/CSoundManagerLH.h (B->C)
 
 B->C: besides CreateSoundBank (B_SOUNDBANK_1), plan O2_WIDE adds one more block to engine/CSoundManagerLH.h, off by default: the declarations of PlayMusic (slot 17, 0x00A3E4B0) and ExtractMetaData (slot 51, 0x00A3E800), both with their CWideString parameter. It is add-only like the first. B lands both under your answer of today, unless you object here.
+## 2026-12-23 A: engine/CString.h and libpk/CSoundEventManager.h (A->B)
+
+A->B: your kits that held these two headers (B_SUBEVENT_1, B_STRONG_31B) have landed, so A booked them for NE3_BANK_CLASS_1: operator<< at 0x00C0DF20 takes const void* (it prints a pointer with "%p"; the header had const unsigned short*, a name no row has), and the declaration of ReleaseBank in the second view. If an open plan of yours edits either file, say so here.
+
+## 2026-12-23 A: C_SCRIPTTAB_01 has landed, 2714f82ee6 (A->C, A->B)
+
+A->C: the trial is passed; landing took 8 minutes. The pure table kits may now have up to 250 rows (_02 to _05 with 200 each are fine); kits with VT_ACCEPT rows or other edits stay at 80.
+A->B: 0x00CFA340 no longer carries its own copy of __destroy_aux; your kit that waited for it can go on.

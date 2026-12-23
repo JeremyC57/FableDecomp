@@ -42,6 +42,10 @@ class CLadyGreyWifeManagerScript : public CQuestScriptObject { public:
     CCharString ExteriorRegion;                         // +0x90
     virtual ~CLadyGreyWifeManagerScript();
     CLadyGreyWifeManagerScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
 };
 }
 using NScript::CLadyGreyWifeManagerScript;

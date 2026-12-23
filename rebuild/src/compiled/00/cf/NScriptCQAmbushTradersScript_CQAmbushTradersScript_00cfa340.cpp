@@ -170,10 +170,10 @@ class CQ_AmbushTradersScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
         unsigned long appearanceSeed;                       // +0x04
         float         health;                               // +0x08
         CCharString   scriptName;                           // +0x0C
-        CCharString   teleportTo;                           // +0x10
-        CCharString   teleportMkr;                          // +0x14
+        std::vector<CCharString> itemsCarried;                // +0x10 (landed ~TeleportData 0x00CDBC50, 28 bytes)
     };
-    CQ_AmbushTradersScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    struct EmitVftable;   // scaffolding, not retail: a constructor of its own type emits the vftable, no copy of the real constructor
+    CQ_AmbushTradersScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*);
     bool QuestFailed;                                       // +0x48
     bool QuestFinished;                                     // +0x49
     bool QuestSucceeded;                                    // +0x4A
@@ -242,10 +242,17 @@ class CQ_AmbushTradersScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
     CCharString SpySpeechSentryRandom[5];                   // +0x1A4
     std::map<CCharString, bool> CSFlagMap;                  // +0x1B8
     std::vector<TeleportData> TeleportInfo;                 // +0x1C4
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
-CQ_AmbushTradersScript::CQ_AmbushTradersScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00CF9350
+CQ_AmbushTradersScript::CQ_AmbushTradersScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*)   // 0x00CF9350
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }
 }
+// The TeleportData overload is declared only: its body is the landed 0x00CDC000, and this row's own copy of it differed (asked for by account B).
+extern template void __fastcall std::__destroy_aux(NScript::CQ_AmbushTradersScript::TeleportData*, NScript::CQ_AmbushTradersScript::TeleportData*, const std::__false_type&);
 FABLE_STATIC_ASSERT(sizeof(NScript::CQ_AmbushTradersScript) == 0x1D0);

@@ -1,0 +1,2 @@
+stand-in 00cfa340 -> 00cdc000 ??$__destroy_aux@PAUTeleportData@CQ_AmbushTradersScript@NScript@@@std@ | home self ?DestroyAux_SStringListRecord1C_00cdc000@@YIXPAUSStringListRecord1C@@0
+CALLTARGETS C_SCRIPTTAB_01: 293 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
