@@ -8,7 +8,7 @@
 #   CENSUS    the census cache of the same commit (tests)                              WORK  work folder of the tests, emptied by them
 #   All paths absolute. Stops at the first step that fails.
 #   FROM      name of a step as printed: leaves out the steps before it, to go on after a repair
-#   BEFORE, TABLES  lists of names and tables that were open before: then open_report.py runs. REPORT  its further arguments (--kits, --inflight, --claims, --known), paths without spaces
+#   BEFORE, TABLES  lists of names and tables that were open before: then open_report.py runs; it only reports, so the chain goes on when it fails and says so at the end. REPORT  its further arguments (--kits, --inflight, --claims, --known), paths without spaces
 #   EXE       folder outside every git tree for the exe (chain.sh exe); FORCE=/FORCE and PARTIAL=--partial for a link of some objects
 #   SITES     list of places (WRONG_BODY.tsv) for which check_copies.py states the verdict
 # `exe` links the exe from an existing $OUT and checks it: gen_exe.py, check_link.py on the sorted objects, link.exe, check_exe.py; `exetests` runs test_exe.py on it.
@@ -110,8 +110,8 @@ py gen_reach "${REACH[@]}" --objs "$O/data/objs.txt" --alias "$O/data/alias.rsp"
 LABEL="check_link of the finished objects" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --reach "$O/reach" --out "$O/link_reach"
 py check_data "${CDATA[@]}" --out "$O/check_data"
 if [ -n "${BEFORE:-}" ]; then
-  TAIL=60 py open_report --before "$BEFORE" --alias "$O/alias" --cut "$O/cut" --data "$O/data" --reach "$O/reach" "${NAMES[@]}" --link "$O/link_reach" ${TABLES:+--tables "$TABLES"} \
-    --uses "$O/uses.tsv" --root "$R" ${REPORT:-} --out "$O/report"
+  TESTS=1 TAIL=60 py open_report --before "$BEFORE" --alias "$O/alias" --cut "$O/cut" --data "$O/data" --reach "$O/reach" "${NAMES[@]}" --link "$O/link_reach" ${TABLES:+--tables "$TABLES"} \
+    "${COFF[@]}" --uses "$O/uses.tsv" --root "$R" ${REPORT:-} --out "$O/report"
 fi
 py find_addresses "${FADDR[@]}" --out "$O/plain_addresses.tsv"
 py gap_words --data "$O/data" "${FADDR[@]}" --out "$O/gap_words.tsv"

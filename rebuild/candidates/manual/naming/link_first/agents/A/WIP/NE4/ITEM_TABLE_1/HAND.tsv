@@ -19,6 +19,7 @@ owner	old	new	target
 00c1feb0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCHashedItem@@UAEPAXI@Z	00c1feb0
 00c1fed0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCKeyedItem@@UAEPAXI@Z	00c1fed0
 00c1fef0	?M@C00c1fef0@@QAEXXZ	??1CKeyedItem@@UAE@XZ	00c1fef0
+00c202f0	??1CVtable_012b3420_Derived_00c202f0@@UAE@XZ	??1CNamedItem@@UAE@XZ	00c202f0
 00c35130	?IsMemberNotNull_00c35130@T@@QAE_NXZ	?GetRowCount@CSingleItemTable@@UAEKXZ	00c35130
 00c35140	?GetIntMember_00c35140@T@@QAEHHH@Z	?GetAt@CSingleItemTable@@UAEPAUCTableEntry@@KK@Z	00c35140
 00c35150	?GetIntMember_00c35150@T@@QAEHH@Z	?GetByIndex@CSingleItemTable@@UAEPAUCTableEntry@@K@Z	00c35150
@@ -34,3 +35,7 @@ owner	old	new	target
 00c1ede0	??_7CVtable_012b3444@@6B@	??_7CItemTable@@6B@	012b3444
 00c1f540	??_7T@@6B@	??_7CItemTable@@6B@	012b3444
 00c35170	??_7CBaseIntelligentPointer@@6B@	??_7CSingleItemTable@@6B@	012b504c
+00c202f0	??_7CVtable_012b3420@@6B@	??_7CItem@@6B@	012b3420
+00c202f0	??_7CVtable_012b3444@@6B@	??_7CItemTable@@6B@	012b3444
+012129f0	??1CBase_00c202f0@@UAE@XZ	??1CHashedItem@@UAE@XZ	00c1fea0
+00c202f0	__ehhandler$??1CVtable_012b3420_Derived_00c202f0@@UAE@XZ	__ehhandler$??1CNamedItem@@UAE@XZ	-

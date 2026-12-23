@@ -1,0 +1,36 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/home_change.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/home_change.py
+index b2089335ee..14d759c8a8 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/home_change.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/home_change.py
+@@ -2,7 +2,8 @@
+ """home_change.py <kit> <measure.tsv> <STRONGDEF.txt> : the kit file HOME_CHANGE.tsv (address, from, to, rule), one line per row whose own COMDAT selection
+ changes on purpose from NODUPLICATES (a strong home) to ANY (pick-any), with the rule that allows it.
+ The file only states a change; for now it may hold these rows and nothing else: the five reverb rows (EXTRA_RULES 2026-12-22: the owner lets these five
+-land in the compiler-generated form, and such a function is pick-any), and 0x00C09B70 ~CItemList of kit GEN_CTR_1 (EXTRA_RULES "Inline-dtor header opt-in +
++land in the compiler-generated form, and such a function is pick-any), the four libpk item destructors (EXTRA_RULES 2026-12-23: the same answer for
++these four), and 0x00C09B70 ~CItemList of kit GEN_CTR_1 (EXTRA_RULES "Inline-dtor header opt-in +
+ DEFDTOR harness home: confirmed": a user-written destructor, inline in the shared header, all copies equal).
+ land_check runs this before step 7d. measure.tsv: address, HEAD object, new object, head leaf, new leaf, for the rows of the file. It stops when a
+ line is malformed, names a row that is not in the kit's rows.txt, does not fit the selections measured in the two objects, or when the
+@@ -11,6 +12,7 @@ import os, re, sys
+ sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+ FILE = 'HOME_CHANGE.tsv'
+ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RULES 2026-12-22, five reverb rows
++       '00c1f540', '00c1fea0', '00c1fef0', '00c202f0',   # EXTRA_RULES 2026-12-23, four libpk item destructors
+        '00c09b70')   # ~CItemList, inline-dtor header opt-in with a harness home (kit GEN_CTR_1)
+ NAMES = {0: 'NONE', 1: 'NODUPLICATES', 2: 'ANY', 3: 'SAME_SIZE', 4: 'EXACT_MATCH', 5: 'ASSOCIATIVE', 6: 'LARGEST'}
+ def name(sel): return NAMES.get(sel, str(sel))
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_leafeq_eh.py b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_leafeq_eh.py
+index f3051de977..dc6c29f116 100644
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_leafeq_eh.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_leafeq_eh.py
+@@ -161,6 +161,9 @@ class HomeChange(unittest.TestCase):
+         r = self.eh(self.kit(self.GOOD)); self.assertEqual(r[0], 0, r[1]); self.assertIn('LEAFEQ_EH HOME_CHANGE %s NODUPLICATES -> ANY (%s)\n' % (R1, RULE), r[1]); self.assertIn('LEAFEQ PASS', r[1])
+     def test_the_harness_home(self):
+         r = '00c09b70'; self.assertEqual(self.eh(self.kit((r,) + self.GOOD[1:], rows=(r,)), row=r)[0], 0)
++    def test_the_four_item_destructors(self):
++        for r in ('00c1f540', '00c1fea0', '00c1fef0', '00c202f0'): self.assertEqual(self.eh(self.kit((r,) + self.GOOD[1:], rows=(r,)), row=r)[0], 0, r)
++        for r in ('00c1ed80', '00c1edb0', '00c1feb0'): self.refused(self.eh(self.kit((r,) + self.GOOD[1:], rows=(r,)), row=r), 'none of the rows the file may hold')
+     def test_a_parent_without_a_line(self): self.refused(self.eh(self.kit()), 'no line for ' + R1); self.refused(self.eh(tempfile.mkdtemp(dir=TMP)), 'no line for ' + R1)
+     def test_a_line_for_another_row(self): self.refused(self.eh(self.kit((R2,) + self.GOOD[1:])), 'no line for ' + R1)
+     def test_a_line_in_the_wrong_direction(self):
