@@ -20,7 +20,14 @@ class CPlayerMovementDef : public CParentDefClassBase { public:
     CPlayerMovementDef();
 };
 
-CPlayerMovementDef::CPlayerMovementDef()
+inline CPlayerMovementDef::CPlayerMovementDef()
     : CParentDefClassBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CPlayerMovementDef* object) { object->CPlayerMovementDef::CPlayerMovementDef(); }
+#pragma inline_depth()
 }

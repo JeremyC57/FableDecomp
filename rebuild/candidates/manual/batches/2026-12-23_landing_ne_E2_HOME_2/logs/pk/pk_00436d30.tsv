@@ -1,0 +1,16 @@
+# leaf ??0CEngineManager@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CTBaseSingleton@VCEngineManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1?$CTBaseSingleton@VCEngineManager@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VC2DBoxI@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCIEngine@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVCIEngine@@@std@@U12@V?$allocator@U?$_List_node@PAVCIEngine@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PAVCIEngine@@@std@@@1@PAU?$_List_node@PAVCIEngine@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@PAVCIEngine@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?allocate@?$allocator@U?$_List_node@PAVCIEngine@@@std@@@std@@QAEPAU?$_List_node@PAVCIEngine@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVC2DBoxI@@V1@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@ABV?$allocator@VC2DBoxI@@@1@PAVC2DBoxI@@@Z
+EQ	EQ	004360f0	b,c	pickany	31	31	n	y	??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@ABV?$allocator@PAVCIEngine@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@ABV?$allocator@VC2DBoxI@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@ABV?$allocator@PAVCIEngine@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@ABV?$allocator@VC2DBoxI@@@1@@Z
+NEQ	NEQ	00437020	c	pickany	31	30	n	y	??_GCEngineManager@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?ReferenceConstructor@?A0x14923bdb@@YAPAXXZ

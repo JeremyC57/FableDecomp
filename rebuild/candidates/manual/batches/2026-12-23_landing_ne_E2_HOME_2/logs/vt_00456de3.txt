@@ -1,0 +1,8 @@
+00456de3.obj ??_7CCombatDialogueDef@@6B@ retail 01233ebc slots 26 BAD notes 1
+  0 BAD 00456eed ??_ECCombatDialogueDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 00456dfb __purecall want ?Transfer@CCombatDialogueDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 0045e555 __purecall want ?Copy@CCombatDialogueDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00456df5 __purecall want ?GetSizeofClass@CCombatDialogueDef@@UAEKXZ
+  25 BAD retail slot 01330200 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 00456f55 is a manifest function start
+GATE2 BAD

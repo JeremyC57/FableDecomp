@@ -1,3 +1,4 @@
+// Leaf: ??0CEmbeddedGraphic@CSubtitleRenderer@@QAE@ABV01@@Z
 // CSubtitleRenderer::CEmbeddedGraphic::CEmbeddedGraphic(const CEmbeddedGraphic& other) -- copy the graphic, the
 // character index and the 2D offset
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004935F8, 31 bytes, `ret 4` (__thiscall: ecx = this, returned in eax).
@@ -23,7 +24,14 @@ public:
     };
 };
 
-CSubtitleRenderer::CEmbeddedGraphic::CEmbeddedGraphic(const CEmbeddedGraphic& other)
+inline CSubtitleRenderer::CEmbeddedGraphic::CEmbeddedGraphic(const CEmbeddedGraphic& other)
     : Graphic(other.Graphic), CharIndex(other.CharIndex), Offset(other.Offset)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(class CSubtitleRenderer::CEmbeddedGraphic const & a0) { return new CSubtitleRenderer::CEmbeddedGraphic(a0); }
+#pragma inline_depth()
 }

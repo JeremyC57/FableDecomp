@@ -1,0 +1,6 @@
+00457f73.obj ??_7CSpecialAbilitiesThunderLightningStormDef@@6B@ retail 01234814 slots 25 BAD notes 0
+  0 OK 00458017 ??_ECSpecialAbilitiesThunderLightningStormDef@@UAEPAXI@Z ??_G bytes EQ (28)
+  18 BAD 00457f91 __purecall want ?Transfer@CSpecialAbilitiesThunderLightningStormDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 004605e0 __purecall want ?Copy@CSpecialAbilitiesThunderLightningStormDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00457f8d __purecall want ?GetSizeofClass@CSpecialAbilitiesThunderLightningStormDef@@UAEKXZ
+GATE2 BAD

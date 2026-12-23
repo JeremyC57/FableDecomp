@@ -95,6 +95,13 @@ public:
     bool           EnableRepeatedMeshes;                    // +0x73 (Ego_r +0x77)
     float          WeatherDensity;                          // +0x74 (Ego_r +0x78)
 };
-CEngineVideoOptionsDef::CEngineVideoOptionsDef()
+inline CEngineVideoOptionsDef::CEngineVideoOptionsDef()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CEngineVideoOptionsDef(); }
+#pragma inline_depth()
 }

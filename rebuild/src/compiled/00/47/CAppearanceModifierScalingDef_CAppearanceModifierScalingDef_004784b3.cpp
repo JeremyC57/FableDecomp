@@ -1,3 +1,4 @@
+// Leaf: ??0CAppearanceModifierScalingDef@@QAE@ABV0@@Z
 #pragma optimize("s", on)
 // CAppearanceModifierScalingDef::CAppearanceModifierScalingDef(const CAppearanceModifierScalingDef&) -- copy constructor: base CParentDefClassBase(other), own vtable, three dword members +0x3c..+0x44 copied memberwise
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004784B3, length 45 bytes.
@@ -20,10 +21,17 @@ class CAppearanceModifierScalingDef : public CParentDefClassBase { public:     /
     CAppearanceModifierScalingDef(const CAppearanceModifierScalingDef& other);
 };
 
-CAppearanceModifierScalingDef::CAppearanceModifierScalingDef(const CAppearanceModifierScalingDef& other)
+inline CAppearanceModifierScalingDef::CAppearanceModifierScalingDef(const CAppearanceModifierScalingDef& other)
     : CParentDefClassBase(other)
     , m_scaleX(other.m_scaleX)
     , m_scaleY(other.m_scaleY)
     , m_scaleZ(other.m_scaleZ)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CAppearanceModifierScalingDef* object, class CAppearanceModifierScalingDef const & a0) { object->CAppearanceModifierScalingDef::CAppearanceModifierScalingDef(a0); }
+#pragma inline_depth()
 }

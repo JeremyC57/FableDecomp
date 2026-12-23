@@ -1502,11 +1502,7 @@ _JR_Helper@8	00687d50	006a40b0
 ?FreeTree_CTreeOwner_006efc30@CTreeOwner_006efc30@@QAEXPAUSNode@@@Z	006efc30	006efc30
 ?Erase@CRetailTree_erase006efc30@@QAEXPAUnode@1@@Z	006efc30	006f19a0
 ?EraseSubtree@CSpeechGroupInfoMap@@QAEXPAUSRbTreeNode@@@Z	006efc30	006f2f60
-??0CAttackerMap@@QAE@ABU0@@Z	006f33a0	006f46d0
-??0CCombatRingVector@@QAE@ABU0@@Z	006f43c0	006f46d0
-??0CCountedPointerSequenceVector@@QAE@ABU0@@Z	006f19f0	006f4990
 ??_7CCreatureAction_ScreamerDrainAttack@@6B@	01261f7c	006f5530
-??0C3DAnimFileHelpersChunk@N_008bfce0@@QAE@XZ	008bfce0	006f5610
 ??_7CCreatureAction_ScreamerAdvance@@6B@	01262354	006f5610
 ??_7CCreatureAction_ScreamerBackOff@@6B@	0126249c	006f5650
 ??0CCombatAction_GenericStrikeResponseBase@@QAE@XZ	00867950	006f5690
@@ -32817,7 +32813,6 @@ _Unlink_0042a34e	0042a34e	006e6e50
 ?__copy_backward_00819670@@YIPAUSKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	00819670	0081bda0
 ?__unguarded_linear_insert_00819940@@YIXPAUSKeyedRecord@@U1@USKeyLess@@@Z	00819940	0081bda0
 ??0C3DAnimFileHelpersChunk@N_008bfa40@@QAE@XZ	008bfa40	006f5ac0
-??0C3DAnimFileHelpersChunk@N_008bfd40@@QAE@XZ	008bfd40	006f5650
 ??0CTCCameraCollision@N_008ec850@@QAE@PAVCThing@@@Z	008ec850	007710d0
 ??0?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAE@XZ	008fe95b	008fef8b
 ?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@@Z	0090dee0	0090ca60
@@ -47399,3 +47394,6 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?AddTrigger@CTCActivationReceptorBase@@QAEXAAVCTCActivationTrigger@@@Z	007f7810	0077b1c0
 ?SetDeadCreaturesAndExperienceOrbsAndDropBagsAsHidden@CGameScriptInterface@@UBEX_N@Z	00894ec0	00894ec0
 ?erase@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE?AU?$_List_iterator@PAVCClass@@U?$_Nonconst_traits@PAVCClass@@@std@@@2@U32@0@Z	00a37720	00a37940
+??0?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@QAE@ABV01@@Z	006f33a0	006f46d0
+??0?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z	006f43c0	006f46d0
+??0?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@V?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@@std@@QAE@ABV01@@Z	006f19f0	006f4990

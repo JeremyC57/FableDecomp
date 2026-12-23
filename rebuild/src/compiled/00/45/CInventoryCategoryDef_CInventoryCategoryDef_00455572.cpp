@@ -20,7 +20,14 @@ class CInventoryCategoryDef : public CParentDefClassBase { public:
     CInventoryCategoryDef();
 };
 
-CInventoryCategoryDef::CInventoryCategoryDef()
+inline CInventoryCategoryDef::CInventoryCategoryDef()
     : CParentDefClassBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CInventoryCategoryDef* object) { object->CInventoryCategoryDef::CInventoryCategoryDef(); }
+#pragma inline_depth()
 }

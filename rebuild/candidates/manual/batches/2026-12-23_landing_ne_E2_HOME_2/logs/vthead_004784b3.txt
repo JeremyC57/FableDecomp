@@ -1,0 +1,8 @@
+004784b3.obj ??_7CAppearanceModifierScalingDef@@6B@ retail 01236434 slots 26 BAD notes 0
+  0 OK 00478512 ??_ECAppearanceModifierScalingDef@@UAEPAXI@Z ??_G bytes EQ (28)
+  18 BAD 004784e4 __purecall want ?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 0047852e __purecall want ?Copy@CAppearanceModifierScalingDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 004784e0 __purecall want ?GetSizeofClass@CAppearanceModifierScalingDef@@UAEKXZ
+  25 BAD retail slot 01331700 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 00478706 is a manifest function start
+GATE2 BAD

@@ -1,0 +1,8 @@
+00458c87.obj ??_7CMeleeCombatKnockdownEffects@@6B@ retail 01234dc4 slots 26 BAD notes 1
+  0 BAD 00458d23 ??_ECMeleeCombatKnockdownEffects@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 00458c9d __purecall want ?Transfer@CMeleeCombatKnockdownEffects@@UAEXAAVCPersistContext@@@Z
+  19 BAD 004625f8 __purecall want ?Copy@CMeleeCombatKnockdownEffects@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00458c99 __purecall want ?GetSizeofClass@CMeleeCombatKnockdownEffects@@UAEKXZ
+  25 BAD retail slot 01330eb8 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 004590e6 is a manifest function start
+GATE2 BAD

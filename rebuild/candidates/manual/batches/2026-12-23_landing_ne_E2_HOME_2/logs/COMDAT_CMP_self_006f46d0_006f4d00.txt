@@ -1,0 +1,12 @@
+selection	2	2	same
+size	116	116	same
+value	0	0	same
+bytes	3193c17c6da02e07d12b6dc8ffd9f87c4e3fb108	3193c17c6da02e07d12b6dc8ffd9f87c4e3fb108	same
+relocs	6	6	same
+  reloc	+b	type 20	??0?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@QAE@ABV01@@Z
+  reloc	+17	type 20	??0?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z
+  reloc	+39	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+42	type 6	??_7?$CIntelligentPointer@VCThing@@@@6B@
+  reloc	+47	type 20	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+  reloc	+4f	type 20	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+IDENTICAL

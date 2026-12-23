@@ -6,8 +6,14 @@
 #include "engine/CPlayerManager.h"
 #include "engine/CPlayer.h"
 
-bool CPlayer::IsMainPlayer() const
+inline bool CPlayer::IsMainPlayer() const
 {
     long number = Number;
     return number == PlayerManager->GetMainPlayerNumber() ? true : false;
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef bool (CPlayer::*FunctionPtr)() const;
+FunctionPtr AddressOfFunction() { return &CPlayer::IsMainPlayer; }
 }

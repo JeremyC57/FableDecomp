@@ -20,7 +20,14 @@ class CLightningDef : public CParentDefClassBase { public:
     CLightningDef();
 };
 
-CLightningDef::CLightningDef()
+inline CLightningDef::CLightningDef()
     : CParentDefClassBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CLightningDef* object) { object->CLightningDef::CLightningDef(); }
+#pragma inline_depth()
 }

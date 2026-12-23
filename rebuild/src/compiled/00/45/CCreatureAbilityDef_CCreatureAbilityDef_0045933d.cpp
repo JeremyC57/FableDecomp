@@ -20,7 +20,14 @@ class CCreatureAbilityDef : public CParentDefClassBase { public:
     CCreatureAbilityDef();
 };
 
-CCreatureAbilityDef::CCreatureAbilityDef()
+inline CCreatureAbilityDef::CCreatureAbilityDef()
     : CParentDefClassBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CCreatureAbilityDef* object) { object->CCreatureAbilityDef::CCreatureAbilityDef(); }
+#pragma inline_depth()
 }

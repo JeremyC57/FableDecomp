@@ -1,0 +1,8 @@
+00455572.obj ??_7CInventoryCategoryDef@@6B@ retail 0123346c slots 26 BAD notes 1
+  0 BAD 0045569c ??_ECInventoryCategoryDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 00455588 __purecall want ?Transfer@CInventoryCategoryDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 0045bd3d __purecall want ?Copy@CInventoryCategoryDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00455584 __purecall want ?GetSizeofClass@CInventoryCategoryDef@@UAEKXZ
+  25 BAD retail slot 0132f8b8 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 0045585a is a manifest function start
+GATE2 BAD

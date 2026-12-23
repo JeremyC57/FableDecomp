@@ -20,7 +20,14 @@ class CThingGroupDef : public CParentDefClassBase { public:
     CThingGroupDef();
 };
 
-CThingGroupDef::CThingGroupDef()
+inline CThingGroupDef::CThingGroupDef()
     : CParentDefClassBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CThingGroupDef* object) { object->CThingGroupDef::CThingGroupDef(); }
+#pragma inline_depth()
 }

@@ -16,10 +16,16 @@
 #include "stlport/fable_map.h"
 
 namespace std {
-_Rb_tree_node_base* _Rb_tree_node_base::_S_maximum(_Rb_tree_node_base* n)
+inline _Rb_tree_node_base* _Rb_tree_node_base::_S_maximum(_Rb_tree_node_base* n)
 {
     while (n->_M_right)
         n = n->_M_right;
     return n;
 }
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef struct std::_Rb_tree_node_base * (*FunctionPtr)(struct std::_Rb_tree_node_base *);
+FunctionPtr AddressOfFunction() { return &std::_Rb_tree_node_base::_S_maximum; }
 }

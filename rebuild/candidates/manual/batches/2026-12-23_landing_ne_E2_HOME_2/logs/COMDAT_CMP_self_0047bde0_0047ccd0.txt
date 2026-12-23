@@ -1,0 +1,8 @@
+selection	2	2	same
+size	49	49	same
+value	0	0	same
+bytes	83ef608dd1cc9d064db5c7569421e11f2742c8d0	83ef608dd1cc9d064db5c7569421e11f2742c8d0	same
+relocs	2	2	same
+  reloc	+14	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+26	type 20	??0?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAE@ABV01@@Z
+IDENTICAL

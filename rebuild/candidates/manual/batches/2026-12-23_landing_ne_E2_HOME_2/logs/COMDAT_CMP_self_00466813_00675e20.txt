@@ -1,0 +1,10 @@
+selection	2	2	same
+size	53	56	DIFF
+value	0	0	same
+bytes	41ac39514b587e9004c374cb46503c358f313cd6	45c155deef9cf2487fb997df55db2018ebf66f1c	DIFF
+relocs	4	4	DIFF
+  reloc	+2	type 6	??_C@_00CNPNBAHC@?$AA@
+  reloc	+9	type 20	?CheckCRC@CPersistContext@@IAEXPBD@Z
+  reloc	+1f	type 20	??$GFSerialiseMapBinaryOut@MW4EHeroTrainableStatType@@U?$less@W4EHeroTrainableStatType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@@Z
+  reloc	+2d	type 20	??$GFSerialiseMapBinaryIn@MW4EHeroTrainableStatType@@U?$less@W4EHeroTrainableStatType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@@Z
+DIFFERENT

@@ -1,3 +1,4 @@
+// Leaf: ??0CCreatureAction_HobbeSpellcasterFire@@QAE@XZ
 // CCreatureAction_HobbeSpellcasterFire::CCreatureAction_HobbeSpellcasterFire() -- base C3DAnimFileHelpersChunk() then this class's vtable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006F5AC0, oracle length 18 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -18,7 +19,14 @@ class CCreatureAction_HobbeSpellcasterFire : public C3DAnimFileHelpersChunk { pu
     CCreatureAction_HobbeSpellcasterFire();
 };
 
-CCreatureAction_HobbeSpellcasterFire::CCreatureAction_HobbeSpellcasterFire()
+inline CCreatureAction_HobbeSpellcasterFire::CCreatureAction_HobbeSpellcasterFire()
     : C3DAnimFileHelpersChunk()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CCreatureAction_HobbeSpellcasterFire(); }
+#pragma inline_depth()
 }

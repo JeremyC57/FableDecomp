@@ -107,7 +107,14 @@ public:
     unsigned long  IconDownArrow;                           // +0xB4 (Ego_r +0xB8)
     unsigned long  IconListHighlight;                       // +0xB8 (Ego_r +0xBC)
 };
-CUIIconsDef::CUIIconsDef()
+inline CUIIconsDef::CUIIconsDef()
 {
 }
 }   // namespace NUISystem
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new NUISystem::CUIIconsDef(); }
+#pragma inline_depth()
+}

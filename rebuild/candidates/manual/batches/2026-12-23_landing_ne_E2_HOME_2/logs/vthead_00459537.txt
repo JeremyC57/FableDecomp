@@ -1,0 +1,8 @@
+00459537.obj ??_7CThingGroupDef@@6B@ retail 01234f8c slots 26 BAD notes 1
+  0 BAD 00459550 ??_ECThingGroupDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 0045954d __purecall want ?Transfer@CThingGroupDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 0046284b __purecall want ?Copy@CThingGroupDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00459549 __purecall want ?GetSizeofClass@CThingGroupDef@@UAEKXZ
+  25 BAD retail slot 0133101c is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 004595e3 is a manifest function start
+GATE2 BAD

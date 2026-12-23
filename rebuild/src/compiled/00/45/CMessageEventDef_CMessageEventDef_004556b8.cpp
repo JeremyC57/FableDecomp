@@ -20,7 +20,14 @@ class CMessageEventDef : public CParentDefClassBase { public:
     CMessageEventDef();
 };
 
-CMessageEventDef::CMessageEventDef()
+inline CMessageEventDef::CMessageEventDef()
     : CParentDefClassBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CMessageEventDef* object) { object->CMessageEventDef::CMessageEventDef(); }
+#pragma inline_depth()
 }

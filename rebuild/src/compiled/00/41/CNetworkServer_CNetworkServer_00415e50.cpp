@@ -1,3 +1,4 @@
+// Leaf: ??0CNetworkServer@@QAE@XZ
 // CNetworkServer::CNetworkServer() -- base CInitBaseClass() then this class's vtable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00415E50, oracle length 18 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -18,7 +19,14 @@ struct CNetworkServer : CInitBaseClass {
     CNetworkServer();
 };
 
-CNetworkServer::CNetworkServer()
+inline CNetworkServer::CNetworkServer()
     : CInitBaseClass()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CNetworkServer(); }
+#pragma inline_depth()
 }

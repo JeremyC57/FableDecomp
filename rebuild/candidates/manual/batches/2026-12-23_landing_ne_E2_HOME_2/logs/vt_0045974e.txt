@@ -1,0 +1,8 @@
+0045974e.obj ??_7CEngineThemeGroupDef@@6B@ retail 0123512c slots 26 BAD notes 1
+  0 BAD 00459767 ??_ECEngineThemeGroupDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 00459764 __purecall want ?Transfer@CEngineThemeGroupDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 004629b9 __purecall want ?Copy@CEngineThemeGroupDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00459760 __purecall want ?GetSizeofClass@CEngineThemeGroupDef@@UAEKXZ
+  25 BAD retail slot 0133117c is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 00459a53 is a manifest function start
+GATE2 BAD

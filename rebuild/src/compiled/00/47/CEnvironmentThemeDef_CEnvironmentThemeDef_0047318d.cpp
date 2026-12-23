@@ -1,5 +1,5 @@
 // CEnvironmentThemeDef::CEnvironmentThemeDef(const CEnvironmentThemeDef&) -- copy constructor: the CParentDefClassBase copy, own vtable, then the 34 theme fields copied memberwise
-// Leaf: ??0CEnvironmentThemeDef
+// Leaf: ??0CEnvironmentThemeDef@@QAE@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0047318D, length 333 bytes.
 // Pragma: #pragma optimize("s", on) (unaligned entry, the def module is size-optimised).
 // Callees: the CParentDefClassBase copy constructor @ 0x0046EE98.
@@ -55,7 +55,7 @@ class CEnvironmentThemeDef : public CParentDefClassBase { public:               
     CEnvironmentThemeDef(const CEnvironmentThemeDef& other);
 };
 
-CEnvironmentThemeDef::CEnvironmentThemeDef(const CEnvironmentThemeDef& other)
+inline CEnvironmentThemeDef::CEnvironmentThemeDef(const CEnvironmentThemeDef& other)
     : CParentDefClassBase(other)
     , TimeOfDay(other.TimeOfDay)
     , MoonLit(other.MoonLit)
@@ -92,4 +92,11 @@ CEnvironmentThemeDef::CEnvironmentThemeDef(const CEnvironmentThemeDef& other)
     , WaterShoreSwellFactor(other.WaterShoreSwellFactor)
     , WaterReflectionOffset(other.WaterReflectionOffset)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CEnvironmentThemeDef* object, class CEnvironmentThemeDef const & a0) { object->CEnvironmentThemeDef::CEnvironmentThemeDef(a0); }
+#pragma inline_depth()
 }

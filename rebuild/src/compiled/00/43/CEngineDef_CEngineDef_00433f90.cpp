@@ -91,6 +91,13 @@ public:
     long           InvalidTextureStandin;                   // +0x78 (Ego_r +0x7C)
     long           InvalidThemeStandin;                     // +0x7C (Ego_r +0x80)
 };
-CEngineDef::CEngineDef()
+inline CEngineDef::CEngineDef()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CEngineDef(); }
+#pragma inline_depth()
 }

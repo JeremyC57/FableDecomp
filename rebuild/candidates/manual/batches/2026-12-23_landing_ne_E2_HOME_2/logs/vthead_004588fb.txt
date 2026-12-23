@@ -1,0 +1,8 @@
+004588fb.obj ??_7CLightningDef@@6B@ retail 01234c24 slots 26 BAD notes 1
+  0 BAD 0045896b ??_ECLightningDef@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 00458911 __purecall want ?Transfer@CLightningDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 00461ed3 __purecall want ?Copy@CLightningDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 0045890d __purecall want ?GetSizeofClass@CLightningDef@@UAEKXZ
+  25 BAD retail slot 01330d58 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 00458a33 is a manifest function start
+GATE2 BAD

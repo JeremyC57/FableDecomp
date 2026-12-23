@@ -1,3 +1,4 @@
+// Leaf: ??0CAbilityButtonGuiDef@@QAE@ABV0@@Z
 #pragma optimize("s", on)
 // CAbilityButtonGuiDef::CAbilityButtonGuiDef(const CAbilityButtonGuiDef&) -- copy constructor: base CParentDefClassBase(other), own vtable, eight dword members +0x3c..+0x58 copied memberwise
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0046F1B4, length 75 bytes.
@@ -28,7 +29,7 @@ class CAbilityButtonGuiDef : public CParentDefClassBase { public:              /
     CAbilityButtonGuiDef(const CAbilityButtonGuiDef& other);
 };
 
-CAbilityButtonGuiDef::CAbilityButtonGuiDef(const CAbilityButtonGuiDef& other)
+inline CAbilityButtonGuiDef::CAbilityButtonGuiDef(const CAbilityButtonGuiDef& other)
     : CParentDefClassBase(other)
     , m_buttonX(other.m_buttonX)
     , m_buttonY(other.m_buttonY)
@@ -39,4 +40,11 @@ CAbilityButtonGuiDef::CAbilityButtonGuiDef(const CAbilityButtonGuiDef& other)
     , m_iconWidth(other.m_iconWidth)
     , m_iconHeight(other.m_iconHeight)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CAbilityButtonGuiDef* object, class CAbilityButtonGuiDef const & a0) { object->CAbilityButtonGuiDef::CAbilityButtonGuiDef(a0); }
+#pragma inline_depth()
 }

@@ -1,5 +1,5 @@
 // CPersistContext::TransferMap<float, EHeroTrainableStatType>(map<EHeroTrainableStatType, float>& map) -- unnamed binary-only map transfer: CRC check, then the binary map reader (Mode 2) or writer (Mode 3)
-// Leaf: ??$TransferMap@MW4EHeroTrainableStatType@@@CPersistContext@@QAEXAAV?$map@
+// Leaf: ??$TransferMap@MW4EHeroTrainableStatType@@@CPersistContext@@QAEXAAV?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@@Z
 // Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00466813, 53 bytes, `ret 4`; ecx = the context, one pushed map address; no frame.
 // Identity (V = float, K = EHeroTrainableStatType): CHeroCombatDef::Transfer (7 calls; map<EHeroTrainableStatType,float>).
@@ -19,7 +19,7 @@ enum EHeroTrainableStatType { };
 template <class V, class K, class C> void FABLE_FASTCALL GFSerialiseMapBinaryIn(CMemoryDataInputStream& is, std::map<K, V, C, std::allocator<std::pair<const K, V> > >& m);
 template <class V, class K, class C> void FABLE_FASTCALL GFSerialiseMapBinaryOut(CDataOutputStream& os, const std::map<K, V, C, std::allocator<std::pair<const K, V> > >& m);
 
-template <> void CPersistContext::TransferMap<float, EHeroTrainableStatType>(std::map<EHeroTrainableStatType, float, std::less<EHeroTrainableStatType>, std::allocator<std::pair<const EHeroTrainableStatType, float> > >& map)
+template <> inline void CPersistContext::TransferMap<float, EHeroTrainableStatType>(std::map<EHeroTrainableStatType, float, std::less<EHeroTrainableStatType>, std::allocator<std::pair<const EHeroTrainableStatType, float> > >& map)
 {
     CheckCRC("");
     switch (Mode) {
@@ -30,4 +30,10 @@ template <> void CPersistContext::TransferMap<float, EHeroTrainableStatType>(std
         GFSerialiseMapBinaryOut(*PSaveStream, map);
         break;
     }
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef void (CPersistContext::*FunctionPtr)(class std::map<enum EHeroTrainableStatType, float, struct std::less<enum EHeroTrainableStatType>, class std::allocator<struct std::pair<enum EHeroTrainableStatType const, float> > > &);
+FunctionPtr AddressOfFunction() { return &CPersistContext::TransferMap<float, enum EHeroTrainableStatType>; }
 }

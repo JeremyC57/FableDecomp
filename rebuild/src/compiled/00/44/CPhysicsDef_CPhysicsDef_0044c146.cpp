@@ -1,3 +1,4 @@
+// Leaf: ??0CPhysicsDef@@QAE@XZ
 // CPhysicsDef::CPhysicsDef() -- base CSubDefClassBase() then this class's vtable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0044C146, oracle length 18 bytes.
 // Name fix (NF380): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI base list (ghidra_out/rtti_bases.tsv) and the FableWin (debug) caller agree; was CShoveHaPennyRegionDef, whose own ctor is 0x007D10F0).
@@ -19,7 +20,14 @@ class CPhysicsDef : public CSubDefClassBase { public:
     CPhysicsDef();
 };
 
-CPhysicsDef::CPhysicsDef()
+inline CPhysicsDef::CPhysicsDef()
     : CSubDefClassBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CPhysicsDef(); }
+#pragma inline_depth()
 }

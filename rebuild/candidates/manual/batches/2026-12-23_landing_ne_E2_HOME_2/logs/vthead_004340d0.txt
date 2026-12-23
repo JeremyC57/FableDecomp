@@ -1,0 +1,17 @@
+004340d0.obj ??_7CDefClassBase@@6B@ retail 01230bcc slots 1 BAD notes 0
+  0 OK 0042dab0 ??_ECDefClassBase@@UAEPAXI@Z ??_G bytes EQ (36)
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 24, 1 emitted (our table is short)
+004340d0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 1 BAD notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 9, 1 emitted (our table is short)
+004340d0.obj ??_7CEngineVideoOptionsDef@@6B@ retail 012311f4 slots 1 BAD notes 0
+  0 OK 00434220 ??_ECEngineVideoOptionsDef@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+004340d0.obj ??_7CParentDefClassBase@@6B@ retail 01230cbc slots 1 BAD notes 0
+  0 OK 004303f0 ??_ECParentDefClassBase@@UAEPAXI@Z ??_G bytes EQ (54)
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 24, 1 emitted (our table is short)
+GATE2 BAD

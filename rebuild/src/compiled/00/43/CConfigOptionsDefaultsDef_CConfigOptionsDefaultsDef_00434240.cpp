@@ -88,6 +88,13 @@ public:
     float          EffectsDetail;                           // +0x6C (Ego_r +0x70)
     float          MaxEffectsDetail;                        // +0x70 (Ego_r +0x74)
 };
-CConfigOptionsDefaultsDef::CConfigOptionsDefaultsDef()
+inline CConfigOptionsDefaultsDef::CConfigOptionsDefaultsDef()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CConfigOptionsDefaultsDef(); }
+#pragma inline_depth()
 }

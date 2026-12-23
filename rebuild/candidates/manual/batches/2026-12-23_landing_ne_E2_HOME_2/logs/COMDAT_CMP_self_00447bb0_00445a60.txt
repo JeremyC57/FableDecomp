@@ -1,0 +1,7 @@
+selection	2	2	same
+size	23	23	same
+value	0	0	same
+bytes	bea3a579b6efd4c9a3dc0a7b64d600464155f786	bea3a579b6efd4c9a3dc0a7b64d600464155f786	same
+relocs	1	1	same
+  reloc	+7	type 20	??0CInputEvent@@QAE@XZ
+IDENTICAL

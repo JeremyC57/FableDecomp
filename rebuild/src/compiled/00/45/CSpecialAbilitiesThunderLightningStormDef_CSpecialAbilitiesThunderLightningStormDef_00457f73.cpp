@@ -34,6 +34,13 @@ public:
     CDefString InitSound;                               // +0x60
     CDefString LoopingSound;                            // +0x64
 };
-CSpecialAbilitiesThunderLightningStormDef::CSpecialAbilitiesThunderLightningStormDef()
+inline CSpecialAbilitiesThunderLightningStormDef::CSpecialAbilitiesThunderLightningStormDef()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceConstructor(CSpecialAbilitiesThunderLightningStormDef* object) { object->CSpecialAbilitiesThunderLightningStormDef::CSpecialAbilitiesThunderLightningStormDef(); }
+#pragma inline_depth()
 }
