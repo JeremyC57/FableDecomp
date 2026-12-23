@@ -9,6 +9,8 @@
 #   All paths absolute. Stops at the first step that fails.
 #   FROM      name of a step as printed: leaves out the steps before it, to go on after a repair
 #   BEFORE, TABLES  lists of names and tables that were open before: then open_report.py runs. REPORT  its further arguments (--kits, --inflight, --claims, --known), paths without spaces
+#   EXE       folder outside every git tree for the exe (chain.sh exe); FORCE=/FORCE and PARTIAL=--partial for a link of some objects
+# `exe` links the exe from an existing $OUT and checks it: gen_exe.py, check_link.py on the sorted objects, link.exe, check_exe.py; `exetests` runs test_exe.py on it.
 # `tests` runs the test programs on an existing $OUT, one after the other.
 set -u -o pipefail
 mkdir -p "$OUT"; G=$(cd "$(dirname "$0")" && pwd); O=$(cd "$OUT" && pwd); R=$FABLE_ROOT; UNRES=$LP/coffanon/unresolved.tsv
@@ -45,6 +47,16 @@ LAY=(--exe "$FABLE_EXE" --root "$R" --alias "$O/alias" --open "$O/link/open.tsv"
      --lib "$DXLIB/dinput8.lib" --lib "$DXLIB/dxguid.lib" --lib "$DXLIB/strmiids.lib")
 export FABLE_VENDOR_OBJ=$O/vendor/cache
 loose
+if [ "${1:-}" = exe ] || [ "${1:-}" = exetests ]; then
+  E=${EXE:?}; mkdir -p "$E"; E=$(cd "$E" && pwd)
+  CE=(--built "$E/build.exe" --map "$E/build.map" "${SRC[@]}" "${OBJ[@]}" --objs "$E/objs_sorted.txt" ${PARTIAL:-})
+  if [ "$1" = exetests ]; then py test_exe --work "$E/test" "${CE[@]}"; echo "TESTS ${BAD:-OK}"; exit; fi
+  py gen_exe "${SRC[@]}" "${OBJ[@]}" --objs "$O/reach/objs.txt" --alias "$O/data/alias.rsp" --libs "$O/libs/imports.rsp" --lib "$FABLE_VS2003_LIB/oldnames.lib" --lib "$UUID" ${LOOSE[@]+"${LOOSE[@]}"} --out "$E"
+  LABEL="check_link of the sorted objects" py check_link "${CLINK[@]}" "${OBJ[@]}" --vft "$O/vft/vft_names.tsv" --objs "$E/objs_sorted.txt" --alias "$O/data/alias.rsp" --reach "$O/reach" --out "$E/link"
+  TAIL=60 LABEL="link.exe" py run_link "$LINKEXE" "$E/exe.rsp" "$E/link.log" ${FORCE:-}
+  py check_exe "${CE[@]}" --out "$E/check"
+  echo "CHAIN ${BAD:-OK}"; exit
+fi
 if [ "${1:-}" = tests ]; then
   TESTS=1; TAIL=${TAIL:-90}
   W=${WORK:?}; mkdir -p "$W"

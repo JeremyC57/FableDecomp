@@ -38,6 +38,10 @@ probe's analysis into its own folder (`coffanon/`); give that path.
 | `open_report.py` | what became of each open name and table, and the list of what is still open: what to do, the rows, the kit that is under way for it and who has claimed a row |
 | `test_private_names.py` | two source files that name one variable of an anonymous namespace (other hash, or private to its file): retail's address joins them in the linked image; a wrong name gets no other variable |
 | `test_open_report.py` | the kit and claim columns on a made-up tree |
+| `gen_exe.py` | the link of the exe itself: settings from retail's header, the objects in the order of retail's start-up table, retail's resources, one response file. Its output holds data of the exe: it refuses a folder inside a git tree |
+| `run_link.py` | runs link.exe on a response file, with the seconds at which each of its phases starts, CPU time and memory |
+| `check_exe.py` | the linked exe against retail, from the two files and the linker's map: header, resources, imports, start-up table, every row's bytes, and for every use where it leads |
+| `test_exe.py` | eight deliberate mistakes in copies of the linked exe |
 | `find_addresses.py` | addresses that a row writes as a number, without a relocation: the linker does not see them (needs capstone). Its list was `LINK_PLAIN_ADDRESSES.tsv` |
 | `test_addresses.py` | 60 relocations replaced by the plain address: each must be reported, and nothing else |
 | `check_copies.py` | does a copy that differs from retail run in the build: private copies, uses that end at another function, class tables, start-up functions. Follows every use to the object whose copy the linker takes, and compares that copy with retail. Does not see calls through a register or a stored pointer (class tables are list 3) |

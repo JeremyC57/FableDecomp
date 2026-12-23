@@ -5,12 +5,13 @@
 Does a copy of a function that differs from retail run in the build? Rows bring copies of other functions along (inline copies, stand-in bodies). This reads
 the finished objects and follows every use, for the whole link. Four lists, names, addresses and sizes only:
   private.tsv   reached code that uses a function private to its object (gen_cut.py: the copies of a name without a home differ). `differs`: the copy lacks retail's
-                bytes at the address the use holds, an error. `not read`: no use of it can be read, so nothing is proven either way.
+                bytes at the address the use holds, an error. `not read`: no use of it can be read, so nothing is proven either way (each one with its reason in not_read.tsv).
                 used_from: code, exception code (funclets), exception data, table, data; a copy reached through another copy counts, too
   callers.tsv   every use of a function in proven code (of the original objects) that is not settled. It is settled if one of these holds: its name is the row at the use's own
                 address, moved.tsv sends it to that row, or the name is an alias of it, and the home object of the row supplies the name; the copy that the linker
                 takes (the object's own, or for a name without a home row the one of the object that defines it) has retail's bytes there; the use is itself in a copy that the linker leaves out; a library has that function under this name. `open`: nobody
-                defines the name, the linker reports it. None of them: `fault`, an error. The final binding of the same uses by check_link.py (wrong.tsv) is
+                defines the name, the linker reports it. None of them: `fault`, an error.
+                A funclet is placed by its object's own tables, never by a name; `not placed`: no table leads to it. The final binding of the same uses by check_link.py (wrong.tsv) is
                 compared: a use that is settled here and wrong there is an error too
   tables.tsv    class tables that something reaches and that are not retail's: the first slot that differs, copy against retail
   startup.tsv   start-up functions of the objects that are none of retail's table: is the pointer cut, and does the function still lead to a private copy
@@ -64,7 +65,7 @@ def origin(ob, k):
 
 
 def private_uses(p):
-    """[(object, private name, section of the copy, size of the copy, user, use address or 0, retail address or 0, equal, origin)] of a finished object, for reached sections.
+    """[(object, private name, section of the copy, size of the copy, user, use address or 0, retail address or 0, equal, origin, why it cannot be read)] of a finished object, for reached sections.
     A copy that equals retail at the address of a use is a proven place itself: what it uses is read there"""
     o = os.path.basename(p)[:-4]
     ob = L.Obj(open(p, "rb").read())
@@ -72,9 +73,11 @@ def private_uses(p):
     live = G["seen"].get(o, ())
     if not mine or not live:
         return []
-    ps = collections.defaultdict(set)                    # section -> {(offset, end, retail address)}
+    ps, off_ = collections.defaultdict(set), set()       # section -> {(offset, end, retail address)}; sections whose place is known and whose bytes differ there
     for (sec, off), v in U.places(o, ob)[0].items():
         ps[sec] |= {(off, x[0], x[1]) for x in v if x[4] is None}
+        off_ |= {sec for x in v if x[4] is not None}
+    copies = {s[1] for s in mine.values()}
     lead, out, todo = leads(ob), {}, {k for k in live if 0 < k <= len(ob.secs) and not ob.secs[k - 1][0].startswith(b".debug")}
     while todo:
         k = todo.pop()
@@ -84,7 +87,9 @@ def private_uses(p):
             s, ts = mine[si], {(va + ra - off, U.target(G["pe"], ob.data(k), ra, rt, va + ra - off)) for off, end, va in ps[k] if off <= ra < end}
             for use, t in ts or {(0, None)}:
                 good = bool(t) and equal(ob, s, t)
-                out[(k, ra, use)] = (o, s[0], s[1], ob.secs[s[1] - 1][3] - s[2], lead.get(k, "section %d" % k), use, t or 0, good, origin(ob, k))
+                out[(k, ra, use)] = (o, s[0], s[1], ob.secs[s[1] - 1][3] - s[2], lead.get(k, "section %d" % k), use, t or 0, good, origin(ob, k),
+                                       "" if t else "the user has other bytes than retail at its address" if k in off_ else "the user is a private copy without a proven address" if k in copies else
+                                       "the user is a copy of a function that has no row" if ob.secs[k - 1][9] & 0x20 else "nothing gives the address of the user (a table or exception data)")
                 x = (s[2], len(ob.data(s[1])), t)
                 if good and x not in ps[s[1]]:
                     ps[s[1]].add(x)
@@ -156,6 +161,12 @@ def callers(o):
                 n[v if v[0] != "fault" else ("fault", "")] += 1
                 if v[0] != "settled" or "leaves out" in v[1]:
                     out.append((o, nm, kind, "%08x" % (va + ra - off), x, r) + v)
+    at = {x[1] for ps in got.values() for x in ps if x[4] is None}
+    for r in sorted(G["covers"].get(o, ())):             # funclet rows have no name of their own: the tables of their object must place them
+        if r not in G["self"]:
+            n[("funclet row", "placed by its object" if int(r, 16) in at else "not placed")] += 1
+            if int(r, 16) not in at:
+                out.append((o, "", "funclet", r, "", "", "not placed", "no table of the object leads to this funclet row, so its uses are not in this list"))
     return n, out
 
 
@@ -217,6 +228,11 @@ def main(argv=None):
     for us in P.values():
         for u in us:
             kinds[u[8]]["equal to retail" if u[7] else "differs" if u[6] else "not read"] += 1
+    dark = [(u, k) for k, us in sorted(P.items()) for u in us if not u[6]]
+    with open(f"{a.out}/not_read.tsv", "w", encoding="utf-8") as f:
+        f.write("name\tobject\tused_by\tused_from\twhy\n")
+        f.writelines("\t".join((k[1], k[0], u[4], u[8], u[9])) + "\n" for u, k in dark)
+    print(f"   uses that cannot be read {len(dark)}: " + (", ".join(f"{x} {y}" for x, y in collections.Counter(u[9] for u, _ in dark).most_common()) or "none"))
     print(f"   names {len({k[1] for k in P})} of {len(G['private'])} private names; uses from " + "; ".join(f"{k} {sum(c.values())} (" + ", ".join(f"{x} {y}" for x, y in c.most_common()) + ")" for k, c in sorted(kinds.items())))
     # 2. callers
     n, out = collections.Counter(), []
@@ -237,7 +253,9 @@ def main(argv=None):
             f.write("\t".join((q[0], q[1], q[3], q[2], q[5], q[7], "against", "settled here, wrong in the finished link", q[6])) + "\n")
     faults = [x for x in out if x[6] == "fault"]
     errors += len(faults) + len(against)
-    print(f"2. uses of functions in proven code {sum(n.values())}: " + ", ".join(f"{x[1] or 'fault'} {k}" for x, k in n.most_common()) +
+    thin = {k[1]: n.pop(k) for k in list(n) if k[0] == "funclet row"}
+    print("2. rows without a name of their own (funclets): " + (", ".join(f"{x} {y}" for x, y in thin.items()) or "none"))
+    print(f"   uses of functions in proven code {sum(n.values())}: " + ", ".join(f"{x[1] or 'fault'} {k}" for x, k in n.most_common()) +
           f"; faults {len(faults)}, of them wrong in the finished link {sum((x[0], x[3]) in wrong for x in faults)}; settled here and wrong there {len(against)}")
     # 3. class tables
     T, k = [q for q in tsv(f"{a.link}/tables.tsv") if q[3] == "yes" and q[4] not in ("right", "written from the exe")], collections.Counter()
