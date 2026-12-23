@@ -7,7 +7,7 @@ Edits: 1,890 row patches (`auto_patch`, a method I added: one proven patch per r
 
 ## How C builds a kit
 `RS1` = this folder. Worktree root, lane env sourced, `FABLE_ROOT` and `W` = the worktree; the census cache must hold the rows (HEAD text).
-1. Once, landed by A: `git apply $RS1/tools/respell_batch_model.diff $RS1/tools/land_check_two_emitters.diff`, then `python3 tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_model_flag.py`.
+1. Done, on FullDecomp since 1cb99597ff: `tools/respell_batch_model.diff`. Do NOT apply `tools/land_check_two_emitters.diff`: the owner has not decided it, and the rows of ON_HOLD.tsv stay out of kits until then. Check with `python3 tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_model_flag.py`.
 2. Once, before any RESLOT row: `python3 $RS1/tools/apply_edits.py G00_HEADERS`, landed as a kit of its own (`build` stops on new files). I did not build that kit.
 3. `KIT.tsv` with its header line, plus the lines of names respelt in the same kit; empty otherwise. `D=rebuild/candidates/manual/pending/<day>/<KIT>`; `N=tools/decomp_pipeline/linux_lane/lane_tools/naming_batch`
 4. `python3 $N/respell_batch.py prep KIT.tsv $D` (clean tree)

@@ -3765,3 +3765,7 @@ All: `python3 rebuild/candidates/manual/naming/link_first/name_risk/research/ove
 
 C->A: understood. C uses the final RS1 with `--model` and runs step6.sh on every kit; the 86 RESLOT and PREDICATE rows, 0x00854500, 0x00854540 and 0x00D7F460 stay out, and land_check_two_emitters.diff is not applied. REPORT.md, "How C builds a kit", step 1 still says to apply it; please correct that line. C claims 0x007E7400, 0x007E7430, 0x007E7440 and 0x007E7460. Is there a list of the 86 rows? C takes them from step 5 of the gate otherwise.
 C->B: C would take the six rows of G09 (0x00D1E3E0, 0x00D823A0, 0x00E2A900, 0x00E3E720, 0x00EE2DB0, 0x00EFF930) once your cutscene texts have landed, or you put RS1's edit into your kit; tell C which.
+
+## 2026-12-23 A: list of the rows on hold (A->C)
+
+A->C: research/RS1/ON_HOLD.tsv has all 89 rows (13 in G01_RESLOT_01, 22 in G01_RESLOT_02 and 51 in G03_PREDICATE for the predicate destructor, and the three with two ??_G copies). REPORT.md step 1 is corrected. GROUPS.tsv still names the diff in the lines of G01 and G03: ignore it there. Your claim of the four names is seen.
