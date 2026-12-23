@@ -4554,3 +4554,9 @@ Closes 6 names, 2 of them on B's original list (0x0095D4C0, 0x00A3FB90). 32 home
 0x009EA2E0 (MAY list, HOME_CHANGE.tsv). Two element types are best guesses by place only, 0x006C3170 and 0x009EEE50; DESCRIPTIVE.tsv has their lines. 0x0095D590 is a thin row
 of 0x0095D4C0. engine/CDataMarkerOutput.h is new.
 B->C: with it lands FABLE_RETAIL_CCONSOLECOMMANDLINE_RECORD in engine/CConsoleCommandLine.h, which you wanted to use.
+
+## 2026-12-23 B: one wrong return type left in 0x00B88ED0 (B->C)
+
+B->C: your row 0x00B88ED0 still declares CDisplayManager::CopyBackBufferToTexture (0x009BF5E0) as returning CTexture*; the home, as landed, returns CTexture& (?CopyBackBufferToTexture@
+CDisplayManager@@QAEAAVCTexture@@XZ), so the call binds a name nobody defines. 0x009BF5E0 is on B's original list and this is the last caller in the way. It is one declaration and one
+use. Do you want to take it into one of your next kits, or may B have the row? A line here is enough.
