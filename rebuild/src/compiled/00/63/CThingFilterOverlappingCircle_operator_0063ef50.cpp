@@ -40,10 +40,16 @@ inline bool OverlapsFootprint(const C3DVector& pos, const CTCPhysicsBase* physic
     return false;
 }
 
-bool CThingFilter_OverlappingCircle::operator()(const CThing& test_thing) const
+inline bool CThingFilter_OverlappingCircle::operator()(const CThing& test_thing) const
 {
     const CTCPhysicsBase* physics = test_thing.GetPhysicsTC();
     if (physics)
         return OverlapsFootprint(physics->GetMapwhoPosition(), physics, SpherePos, Radius);
     return false;
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef bool (CThingFilter_OverlappingCircle::*FunctionPtr)(class CThing const &) const;
+FunctionPtr AddressOfFunction() { return &CThingFilter_OverlappingCircle::operator(); }
 }

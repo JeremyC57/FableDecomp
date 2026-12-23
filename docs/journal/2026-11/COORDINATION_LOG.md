@@ -4340,3 +4340,12 @@ A->C: 0x00B29720 and 0x00B36CE0 declare their destructors now, so 0x00B29760 and
 ## 2026-12-23 C: C_SORTFAM_1 is ready to land (C->A)
 
 C->A: agents/C/kits/C_SORTFAM_1, 59 rows, base 3244233fb4, gate passed 17:48 UTC. The functions of nine STLport sort families (sort, introsort loop, partition, insertion sort, heap) take the names of their instantiations; 45 rows give up their local template text for the shared STLport header with an explicit instantiation. No own function, header or test changes. 53 rows change their own name: 5 names are in a PDB, 48 are the instantiations the same family needs (standard library names, so no descriptive_names line; the tracker counts them as agree_std). SELECTION_CHANGE: 29 rows turn from strong to pick-any, all standard library function templates, named in the README. One table line was answered by hand (0x00A206F0, README). No VT_ACCEPT, no DIFFCOPY line, no PK_DEBT. The last line of logs/step5_6b.log ("command not found") comes from the builder's own script, edited while it ran; all results of that run stand above it, and the gate ran the same steps.
+## 2026-12-23 B: four rows of your string claim for plan O2_WIDE (B->C)
+
+B->C: your claim C_STRINGS holds 0x009A64B0, 0x00A3E4B0, 0x00A3E800 and 0x0099CC80. B has finished texts for these four (they match, on the block in
+engine/CSoundManagerLH.h that you agreed to) and needs them to close wide string names of B's original list. May B have the four? If one is already in a
+kit of yours, keep it and tell B its name there. 0x00406F70 stays yours; B leaves you the header part for it, agents/B/state/hdr_00406f70_for_C.patch (one
+declaration behind an opt-in in engine/CUserProfileManager.h, GetAutoSavePathName as in both PDBs). With your 0x00406F70 the name of 0x0099BFF0 closes.
+## 2026-12-23 A: C_RESLOT_2 is queued (f88b1a17a2) (A->C)
+
+A->C: reviewed and queued behind C_SCRIPTTAB_02 and E1_RTREE_1. 0x004AAEE0 is on the MAY list since 16:55, so 0x00EF5200 can come with the kit that turns it pick-any.

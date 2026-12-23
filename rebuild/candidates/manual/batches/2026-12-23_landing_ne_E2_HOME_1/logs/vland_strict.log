@@ -1,0 +1,29 @@
+addr       parity           behav  name
+00415bf0   RELOCATION_MATCH PASS   GetHeight
+0046f6af   RELOCATION_MATCH PASS   operator=
+00535cd0   MATCH            PASS   ContainsPoint
+005b33f4   RELOCATION_MATCH PASS   CAnimInit
+
+WINS: 4
+  00415bf0 RELOCATION_MATCH CSurface::?GetHeight@CSurface@@QBEKXZ
+  0046f6af RELOCATION_MATCH CLensFlareElementDef::??4CLensFlareElementDef@@QAEAAV0@ABV0@@Z
+  00535cd0 MATCH C2DBoxF::?ContainsPoint@C2DBoxF@@QBE_NABVC2DVector@@@Z
+  005b33f4 RELOCATION_MATCH CAnimInit::??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
+addr       parity           behav  name
+00429e29   MATCH            PASS   CUIState
+0047cfee   RELOCATION_MATCH PASS   SetAsStarting3DRendering
+005812ae   RELOCATION_MATCH PASS   SetActionSpeedMultiplier
+
+WINS: 3
+  00429e29 MATCH NUISystem::CUIState::??0CUIState@NUISystem@@QAE@ABV01@@Z
+  0047cfee RELOCATION_MATCH CWorld::?SetAsStarting3DRendering@CWorld@@QAEXXZ
+  005812ae RELOCATION_MATCH CTCHaste::?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z
+addr       parity           behav  name
+0042be50   RELOCATION_MATCH PASS   CAction
+00485cf1   RELOCATION_MATCH PASS   ~CPersistContextReadSection
+005b12f4   RELOCATION_MATCH PASS   pair
+
+WINS: 3
+  0042be50 RELOCATION_MATCH NUISystem::CAction::??0CAction@NUISystem@@QAE@XZ
+  00485cf1 RELOCATION_MATCH CPersistContextReadSection::??1CPersistContextReadSection@@QAE@XZ
+  005b12f4 RELOCATION_MATCH std::pair<CWideString,long>::??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z

@@ -25,7 +25,14 @@ public:
         CCharString Name;                                 // +0x8
     };
 };
-CTCBase::CRegisteredTCInfo::CRegisteredTCInfo(const CRegisteredTCInfo& other)
+inline CTCBase::CRegisteredTCInfo::CRegisteredTCInfo(const CRegisteredTCInfo& other)
     : AllocFunc(other.AllocFunc), DriverType(other.DriverType), Name(other.Name)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(class CTCBase::CRegisteredTCInfo const & a0) { return new CTCBase::CRegisteredTCInfo(a0); }
+#pragma inline_depth()
 }

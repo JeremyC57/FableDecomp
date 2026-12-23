@@ -15,7 +15,13 @@
 #include "stlport/fable_containers.h"
 #include "engine/CWorld.h"
 
-void CWorld::SetAsStarting3DRendering()
+inline void CWorld::SetAsStarting3DRendering()
 {
     FrameStarted3DRendering = GetFrame();
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef void (CWorld::*FunctionPtr)();
+FunctionPtr AddressOfFunction() { return &CWorld::SetAsStarting3DRendering; }
 }

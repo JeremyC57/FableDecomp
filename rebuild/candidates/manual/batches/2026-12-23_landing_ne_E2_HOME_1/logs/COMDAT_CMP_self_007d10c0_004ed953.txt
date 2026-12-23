@@ -1,0 +1,8 @@
+selection	2	2	same
+size	29	18	DIFF
+value	0	0	same
+bytes	76cf2ea1dc1a0646cad787efeae35ad9ec533f3d	8b10958bbd264be6a44a4656b3359749dce4cf5a	DIFF
+relocs	2	2	DIFF
+  reloc	+4	type 20	??0CResource@@QAE@XZ
+  reloc	+15	type 6	??_7CPrizeScoreDef@@6B@
+DIFFERENT

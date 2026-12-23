@@ -23,7 +23,7 @@ class CFadeInFadeOutBase { public:
     CRGBColour ToColour;                                 // +0x18
     void Open(float fade_in_time, float fade_out_time, CRGBColour to_colour);
 };
-void CFadeInFadeOutBase::Open(float fade_in_time, float fade_out_time, CRGBColour to_colour)
+inline void CFadeInFadeOutBase::Open(float fade_in_time, float fade_out_time, CRGBColour to_colour)
 {
     Active = true;
     FadeInTime = fade_in_time;
@@ -33,4 +33,10 @@ void CFadeInFadeOutBase::Open(float fade_in_time, float fade_out_time, CRGBColou
     OpenTimer = 0.0f;
     CloseTimer = fade_out_time;
     ToColour = to_colour;
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef void (CFadeInFadeOutBase::*FunctionPtr)(float, float, class CRGBColour);
+FunctionPtr AddressOfFunction() { return &CFadeInFadeOutBase::Open; }
 }

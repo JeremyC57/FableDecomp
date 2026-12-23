@@ -19,9 +19,16 @@
 #pragma optimize("s",on)
 #include "engine/NUISystem_CUIState.h"
 namespace NUISystem {
-CUIState::CUIState(const CUIState& other)
+inline CUIState::CUIState(const CUIState& other)
     : StateChangeFlag(other.StateChangeFlag), StateChangeType(other.StateChangeType), Position(other.Position),
       Zoom(other.Zoom), Colour(other.Colour), UpdateTime(other.UpdateTime), LinearChange(other.LinearChange)
 {
 }
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(class NUISystem::CUIState const & a0) { return new NUISystem::CUIState(a0); }
+#pragma inline_depth()
 }

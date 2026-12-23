@@ -1,3 +1,4 @@
+// Leaf: ??0CMapInfo@@QAE@ABV0@@Z
 // CMapInfo::CMapInfo(const CMapInfo& other) -- copy constructor of a world-map entry: the area box, the counted map pointer (reference count bumped), the level / script / serialise-script names, the UID, the five state flags, the two 64-bit file stamps and the sea flag
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005110B0, length 157 bytes.
@@ -45,9 +46,16 @@ class CMapInfo { public:                                  // PDB CMapInfo, 0x48,
     void SaveBinary(CDataOutputStream* s);
 };
 
-CMapInfo::CMapInfo(const CMapInfo& o)
+inline CMapInfo::CMapInfo(const CMapInfo& o)
     : Area(o.Area), PMap(o.PMap), LevelName(o.LevelName), LevelScriptName(o.LevelScriptName), MapUID(o.MapUID), Used(o.Used),
       Placed(o.Placed), Activated(o.Activated), Loading(o.Loading), LoadedOnPlayerProximity(o.LoadedOnPlayerProximity),
       SerialiseScript(o.SerialiseScript), LevStamp(o.LevStamp), TngStamp(o.TngStamp), IsSea(o.IsSea)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(class CMapInfo const & a0) { return new CMapInfo(a0); }
+#pragma inline_depth()
 }

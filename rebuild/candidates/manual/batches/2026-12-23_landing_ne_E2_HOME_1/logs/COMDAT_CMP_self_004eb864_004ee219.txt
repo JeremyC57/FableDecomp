@@ -1,0 +1,8 @@
+selection	2	2	same
+size	57	57	same
+value	0	0	same
+bytes	c6030db6a691e093818ccc1cb8654bef7e56ea38	c6030db6a691e093818ccc1cb8654bef7e56ea38	same
+relocs	2	2	DIFF
+  reloc	+a	type 20	??0CDefClassBase@@QAE@ABV0@@Z
+  reloc	+10	type 6	??_7CMultiStaticMeshEntryDef@@6B@
+DIFFERENT

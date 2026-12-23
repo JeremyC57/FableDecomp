@@ -30,6 +30,13 @@
 #include "engine/CPersistContext.h"
 #include "engine/CPersistContextReadSection.h"
 
-CPersistContextReadSection::~CPersistContextReadSection()
+inline CPersistContextReadSection::~CPersistContextReadSection()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceDestructor(CPersistContextReadSection& object) { object.CPersistContextReadSection::~CPersistContextReadSection(); }
+#pragma inline_depth()
 }

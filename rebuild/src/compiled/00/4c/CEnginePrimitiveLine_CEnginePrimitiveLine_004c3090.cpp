@@ -1,5 +1,5 @@
 // CEnginePrimitiveLine::CEnginePrimitiveLine(unsigned __int64 id, const C3DVector& start, const C3DVector& end, const CRGBColour& colour, float width, EEnginePrimitiveBlendMode blendMode, unsigned long flags, bool depthTest, EEngineInterpolationSet interpolation, EEnginePrimitiveBlendOp blendOp) -- fills a line primitive descriptor (type 6)
-// Leaf: ??0CEnginePrimitiveLine
+// Leaf: ??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C3090, length 143 bytes (144 with padding). No calls.
 // Shape: eleven stack slots (`ret 2Ch`, the manifest's parameter types); the leading 64-bit id is never read. The shared
@@ -46,7 +46,7 @@ class CEnginePrimitiveLine { public:
                          EEngineInterpolationSet interpolation, EEnginePrimitiveBlendOp blendOp);
 };
 
-CEnginePrimitiveLine::CEnginePrimitiveLine(unsigned __int64 id, const C3DVector& start, const C3DVector& end,
+inline CEnginePrimitiveLine::CEnginePrimitiveLine(unsigned __int64 id, const C3DVector& start, const C3DVector& end,
                                            const CRGBColour& colour, float width, EEnginePrimitiveBlendMode blendMode,
                                            unsigned long flags, bool depthTest, EEngineInterpolationSet interpolation,
                                            EEnginePrimitiveBlendOp blendOp)
@@ -54,4 +54,11 @@ CEnginePrimitiveLine::CEnginePrimitiveLine(unsigned __int64 id, const C3DVector&
       m_end(end), m_colour(colour), m_width(width), m_flags(flags), m_blendMode(blendMode), m_blendOp(blendOp),
       m_depthTest(depthTest)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(unsigned __int64 a0, class C3DVector const & a1, class C3DVector const & a2, class CRGBColour const & a3, float a4, enum EEnginePrimitiveBlendMode a5, unsigned long a6, bool a7, enum EEngineInterpolationSet a8, enum EEnginePrimitiveBlendOp a9) { return new CEnginePrimitiveLine(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9); }
+#pragma inline_depth()
 }

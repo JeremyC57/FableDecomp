@@ -1,0 +1,7 @@
+selection	2	2	same
+size	95	95	same
+value	0	0	same
+bytes	3de3c6633eb965a663841583cefaa2575f4e78d7	3de3c6633eb965a663841583cefaa2575f4e78d7	same
+relocs	1	1	same
+  reloc	+1a	type 20	?GetMapwhoPosition@CTCPhysicsBase@@QBE?AVC3DVector@@XZ
+IDENTICAL

@@ -8,7 +8,7 @@
 // Shape: base inline constructor (interpolation set argument, type immediate, zero channel bytes), the vector
 // copied memberwise, the colour through the inline Set(r, g, b, a) copy (bytes loaded A, B, G, R with B spilled
 // into the dead interpolation-set slot, stored R, G, B, A).
-// Leaf: ??0CEnginePrimitiveLight
+// Leaf: ??0CEnginePrimitiveLight@@QAE@_KABVC3DVector@@ABVCRGBColour@@MMW4EEngineInterpolationSet@@K@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Name (landing 2026-11-03h): the interpolation-set parameter is the enum (W4EEngineInterpolationSet@@), as the FableWin.pdb name set
 //   spells the constructor (the earlier note said Ego_r.pdb; the Ego_r name set has no entry); `ret 20h` = 8 stack words.
@@ -46,7 +46,7 @@ struct CEnginePrimitiveLight : CEnginePrimitive {
                           float spotRadius, EEngineInterpolationSet interpolationSet, unsigned long lightingChannelMask);
 };
 
-CEnginePrimitiveLight::CEnginePrimitiveLight(unsigned __int64 handle, const C3DVector& worldPos,
+inline CEnginePrimitiveLight::CEnginePrimitiveLight(unsigned __int64 handle, const C3DVector& worldPos,
                                              const CRGBColour& colour, float radius, float spotRadius,
                                              EEngineInterpolationSet interpolationSet, unsigned long lightingChannelMask)
     : CEnginePrimitive(0x0f, interpolationSet)           // ENGINE_PRIMITIVE_LIGHT
@@ -56,4 +56,11 @@ CEnginePrimitiveLight::CEnginePrimitiveLight(unsigned __int64 handle, const C3DV
     , SpotRadius(spotRadius)
     , LightingChannelMask(lightingChannelMask)
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(unsigned __int64 a0, class C3DVector const & a1, class CRGBColour const & a2, float a3, float a4, enum EEngineInterpolationSet a5, unsigned long a6) { return new CEnginePrimitiveLight(a0, a1, a2, a3, a4, a5, a6); }
+#pragma inline_depth()
 }

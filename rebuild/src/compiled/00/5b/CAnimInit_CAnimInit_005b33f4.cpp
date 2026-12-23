@@ -17,7 +17,14 @@
 #define FABLE_RETAIL_CANIMINIT_CTOR_OUTOFLINE
 #include "engine/CAnimInit.h"
 
-CAnimInit::CAnimInit(unsigned char type, unsigned long typeFlags, long anim, EAnimUpdateMode updateMode, bool looping, unsigned long flags, long priority)
+inline CAnimInit::CAnimInit(unsigned char type, unsigned long typeFlags, long anim, EAnimUpdateMode updateMode, bool looping, unsigned long flags, long priority)
 {
     Init(type, typeFlags, anim, updateMode, looping, flags, priority);
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor(unsigned char a0, unsigned long a1, long a2, enum EAnimUpdateMode a3, bool a4, unsigned long a5, long a6) { return new CAnimInit(a0, a1, a2, a3, a4, a5, a6); }
+#pragma inline_depth()
 }

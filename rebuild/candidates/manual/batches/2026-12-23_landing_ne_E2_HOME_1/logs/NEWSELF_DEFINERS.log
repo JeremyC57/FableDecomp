@@ -1,0 +1,44 @@
+orphan check: 39 symbols to census (--symbols)
+orphan check: operator ??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z: 467 class-token rows, 178 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 39343 landed candidate objects
+orphan check: preprocessor cache 40375 hits, 53 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39303 hits (782 of them thin rows read from their unit), 40 compiled ($S/orphan_cache)
+  ??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z: 20 landed objects define or reference it, 20 not cleared
+  ??0CAction@NUISystem@@QAE@XZ: 98 landed objects define or reference it, 98 not cleared
+  ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z: 126 landed objects define or reference it, 126 not cleared
+  ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z: 25 landed objects define or reference it, 25 not cleared
+  ??0CCardDef@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??0CCreatureStatsDef@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??0CEnginePrimitiveLight@@QAE@_KABVC3DVector@@ABVCRGBColour@@MMW4EEngineInterpolationSet@@K@Z: 3 landed objects define or reference it, 3 not cleared
+  ??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z: 15 landed objects define or reference it, 15 not cleared
+  ??0CEnginePrimitiveText@@QAE@_KABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NW4EEngineInterpolationSet@@@Z: 7 landed objects define or reference it, 7 not cleared
+  ??0CEngineTextureMorph@@QAE@ABV0@@Z: 11 landed objects define or reference it, 11 not cleared
+  ??0CFadeInFadeOutBase@@QAE@XZ: 9 landed objects define or reference it, 9 not cleared
+  ??0CGameEvent@@QAE@J@Z: 87 landed objects define or reference it, 87 not cleared
+  ??0CGameEventPackage@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??0CLensFlareElementDef@@QAE@ABV0@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??0CMapInfo@@QAE@ABV0@@Z: 8 landed objects define or reference it, 8 not cleared
+  ??0CMultiStaticMeshEntryDef@@QAE@ABV0@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??0CPixelFormat@@QAE@JJJJ@Z: 8 landed objects define or reference it, 8 not cleared
+  ??0CPrizeScoreDef@@QAE@ABV0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CPrizeScoreDef@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??0CRegisteredTCInfo@CTCBase@@QAE@ABV01@@Z: 11 landed objects define or reference it, 11 not cleared
+  ??0CSoundInit@@QAE@XZ: 43 landed objects define or reference it, 43 not cleared
+  ??0CUIState@NUISystem@@QAE@ABV01@@Z: 39 landed objects define or reference it, 39 not cleared
+  ??1CPersistContextReadSection@@QAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??1CRenderTarget@@UAE@XZ: 22 landed objects define or reference it, 22 not cleared
+  ??4CLensFlareElementDef@@QAEAAV0@ABV0@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??4CRegisteredTCInfo@CTCBase@@QAEAAV01@ABV01@@Z: 10 landed objects define or reference it, 10 not cleared
+  ??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z: 17 landed objects define or reference it, 17 not cleared
+  ?AddUBYTE@CGameEvent@@QAEXE@Z: 24 landed objects define or reference it, 24 not cleared
+  ?ContainsPoint@C2DBoxF@@QBE_NABVC2DVector@@@Z: 13 landed objects define or reference it, 13 not cleared
+  ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ: 14 landed objects define or reference it, 14 not cleared
+  ?GetHeight@CSurface@@QBEKXZ: 17 landed objects define or reference it, 17 not cleared
+  ?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ: 13 landed objects define or reference it, 13 not cleared
+  ?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ: 4 landed objects define or reference it, 4 not cleared
+  ?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ: 7 landed objects define or reference it, 7 not cleared
+  ?IsPerformingRegionLoad@CWorld@@QBE_NXZ: 7 landed objects define or reference it, 7 not cleared
+  ?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ: 8 landed objects define or reference it, 8 not cleared
+  ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z: 19 landed objects define or reference it, 19 not cleared
+  ?SetActionSpeedMultiplier@CTCHaste@@QAEXPAXM@Z: 8 landed objects define or reference it, 8 not cleared
+  ?SetAsStarting3DRendering@CWorld@@QAEXXZ: 10 landed objects define or reference it, 10 not cleared

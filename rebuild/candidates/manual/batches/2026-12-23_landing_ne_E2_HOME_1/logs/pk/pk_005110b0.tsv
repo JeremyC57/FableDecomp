@@ -1,0 +1,5 @@
+# leaf ??0CMapInfo@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C2DBoxI@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCMap@@@@QAE@ABV0@@Z
+EQ	EQ	0050d280	c	pickany	53	53	n	n	??1?$CCountedPointer@VCMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?ReferenceConstructor@?A0x88def7e8@@YAPAXABVCMapInfo@@@Z

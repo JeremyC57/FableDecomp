@@ -1,0 +1,9 @@
+selection	2	2	same
+size	28	56	DIFF
+value	0	0	same
+bytes	0551beb72a0f1dc79f1d798384efb9a01d45ab98	d3ddec71c1f353a51e8449de3bf44714f168d1a8	DIFF
+relocs	3	6	DIFF
+  reloc	+7	type 20	??1CCharString@@QAE@XZ
+  reloc	+f	type 20	??1CStringParser@@UAE@XZ
+  reloc	+18	type 20	??1CDataStream@@UAE@XZ
+DIFFERENT
