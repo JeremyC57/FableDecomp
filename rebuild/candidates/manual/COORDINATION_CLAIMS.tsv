@@ -4189,3 +4189,4 @@ date	account	item	kind	status	note
 2026-12-23	C	rebuild/include/engine/CCompositeSurfaceCache.h	naming	claimed	C_RES_1: add-only opt-in, declarations only, off by default
 2026-12-23	B	007f9730,00415c10	naming	claimed	B_TARGETSORT_1 (007f9730 released by A, editor ED2) and B_CALLERNAMES_5 / B_HOTNAMES_1
 2026-12-23	C	rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h	naming	claimed	C_RES_1 (then C_BANK_1; B's K3_HOT / B_HOTNAMES_1 uses it later): new header, released by B
+2026-12-23	B	00414e30	naming	claimed	released by A (editor ED2): home turns pick-any, small kit with 00431020 and 00403c60
