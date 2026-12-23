@@ -1,0 +1,20 @@
+00c30730.obj ??_7CContainer_00c30730@@6B@ retail 012b4bd8 slots 12 BAD notes 0
+  BOUND 012b4bd8 from the landed bindings; stored by the instruction at 00c3036d, 00c304d0, 00c306fd
+  0 BAD 00c30210 ?v00@CRoot_00c30730@@UAEXXZ want ?EqualValue@CEventCriteriaComparator@@UAEHPBX0@Z
+  1 BAD 00c30230 ?v01@CContainer_00c30730@@UAEXXZ want ?LessValue@CEventCriteriaComparator@@UAEHPBX0@Z
+  2 BAD 00c30250 ?v02@CContainer_00c30730@@UAEXXZ want ?EqualKey@CEventCriteriaComparator@@UAEHPBX0@Z
+  3 BAD 00c30270 ?v03@CContainer_00c30730@@UAEXXZ want ?LessKey@CEventCriteriaComparator@@UAEHPBX0@Z
+  4 BAD 00c303e0 ?v04@CContainer_00c30730@@UAEXXZ want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c2f6e0 ?v05@CContainer_00c30730@@UAEXXZ want ?MorphToArray@?$PKCTRList@UCEventRecord@@@@UAEXXZ
+  6 BAD 00c2f6f0 ?v06@CContainer_00c30730@@UAEXXZ want ?MorphToTree@?$PKCTRList@UCEventRecord@@@@UAEXXZ
+  7 BAD 00c2f700 ?v07@CContainer_00c30730@@UAEXXZ want ?Find@?$PKCTRList@UCEventRecord@@@@UAEPAUCEventRecord@@PBU2@@Z
+  8 BAD 00c2f720 ?OnRemove@CContainer_00c30730@@UAEXPAUCUnprovenTransferRecord_00C3B7A0@@@Z want ?Remove@?$PKCTRList@UCEventRecord@@@@UAEXPAUCEventRecord@@@Z
+  9 BAD 00c2f740 ?v09@CContainer_00c30730@@UAEXXZ want ?Add@?$PKCTRList@UCEventRecord@@@@UAEXPAUCEventRecord@@@Z
+  10 BAD 00c2fe20 ?v10@CContainer_00c30730@@UAEXXZ want ?ForEach@?$PKCTRList@UCEventRecord@@@@UAEXPAX@Z
+  11 BAD 00c2f760 ?RemoveFirst@CContainer_00c30730@@UAEPAUCUnprovenTransferRecord_00C3B7A0@@XZ want ?GetFirst@?$PKCTRList@UCEventRecord@@@@UAEPAUCEventRecord@@XZ
+  RETAIL_LONGER next dword 00c2f770 is a manifest function start
+00c30730.obj ??_7CRoot_00c30730@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CRoot_00c30730@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD

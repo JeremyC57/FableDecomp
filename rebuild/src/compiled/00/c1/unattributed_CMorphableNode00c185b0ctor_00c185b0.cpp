@@ -1,57 +1,33 @@
-// CMorphableNode_00c185b0::CMorphableNode(mode) -- EH-framed constructor of the 8-byte node holder (vtable 0x012B2DEC over a base with an out-of-line destructor @ 0x00C17AD0, state 0): the +4 pointer takes either a 0x28-byte tree node (mode != 0; @ 0x00C194F0 with 0, state 1) or a 0x10-byte flat node (@ 0x00C32BA0 with 0, state 2), both null-checked `new`; a null result raises the "Error: EMEM" warning (PKCTRMorphable.cpp line 12; state 3 covers the string, the trace temporary lands in the dead argument slot)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C185B0, oracle length 278 bytes. Built under /EHsc.
-// Retail bytes:  ... mov eax,[esp+1Ch] ; xor ebx,ebx ; cmp eax,ebx ; mov [esp+14h],ebx ; mov dword ptr [esi],12B2DECh ; mov [esi+4],ebx ; je flat ; push 28h ; call operator new ; add esp,4 ; mov [esp+1Ch],eax ; cmp eax,ebx ; mov byte ptr [esp+14h],1 ; je null ; push ebx ; mov ecx,eax ; call CTreeNode::CTreeNode ; jmp got ; flat: push 10h ; call operator new ; add esp,4 ; mov [esp+1Ch],eax ; cmp eax,ebx ; mov byte ptr [esp+14h],2 ; je null ; push ebx ; mov ecx,eax ; call CFlatNode::CFlatNode ; jmp got ; null: xor eax,eax ; got: cmp eax,ebx ; mov byte ptr [esp+14h],bl ; mov [esi+4],eax ; jne done ; ... (warning) ... done: ... mov eax,esi ; ... ret 4
-// The classes are named by address.
-void* __cdecl operator new(unsigned int size);
-extern char* _afxPchNil;            // 0x0139C900
-typedef void (__fastcall* PFNLOGSINK_00c185b0)(const char* text);
-extern PFNLOGSINK_00c185b0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
+// PKCTRMorphable::PKCTRMorphable(long mode) -- makes the container it holds at +4: a red-black tree when mode is not 0, else a sorted array; logs "Error: EMEM" when there is no memory
+// Leaf: ??0PKCTRMorphable@@QAE@J@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C185B0, 278 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. It stores the table 0x012B2DEC, that of libpk/PKCTRMorphable.h, and logs as ".\\PKCTRMorphable.cpp(12)".
+// Naming (kit NE3_MORPHABLE_1, 2026-12-23): it stood as ??0CMorphableNode_00c185b0@@QAE@J@Z, and its callers knew it under five more names.
+// Callees: PKCTRRedblackTree::PKCTRRedblackTree 0x00C194F0, PKCTRArray::PKCTRArray 0x00C32BA0, the CString appenders and CDebugBreak 0x00C16750.
+// Shape: the interface's own table store is dead and dropped; its inline destructor gives the frame EH state 0.
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_LIBPK_CONTAINER_ABSTRACT
+#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+#define FABLE_RETAIL_PKCTRARRAY_CTOR
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#include "libpk/PKCTRMorphable.h"
+#include "libpk/PKCTRRedblackTree.h"
+#include "libpk/PKCTRArray.h"
+#include "engine/CString.h"
 
-class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
-    char* m_pchData;
-    CString() : m_pchData(_afxPchNil) { }
-    ~CString();                       // 0x00C0BA40
-    CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
-    CString& __fastcall operator<<(long value);   // 0x00C0DF00
-};
-
-struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a dead frame byte (here the argument slot)
-    CDebugBreak();                         // 0x00C16750
-};
-
-struct CNodeBase_00c185b0 { };             // the common type of both node kinds
-
-struct CTreeNode_00c185b0 : CNodeBase_00c185b0 {   // 0x28 bytes
-    unsigned char _body[0x28];
-    CTreeNode_00c185b0(long mode);         // 0x00C194F0
-};
-
-struct CFlatNode_00c185b0 : CNodeBase_00c185b0 {   // 0x10 bytes
-    unsigned char _body[0x10];
-    CFlatNode_00c185b0(long mode);         // 0x00C32BA0
-};
-
-struct CHolderBase_00c185b0 {              // polymorphic base: its vtable store is dead and dropped
-    virtual void v00();
-    CHolderBase_00c185b0() { }
-    ~CHolderBase_00c185b0();               // 0x00C17AD0
-};
-
-struct CMorphableNode_00c185b0 : CHolderBase_00c185b0 {   // 8 bytes
-    CNodeBase_00c185b0* m_pNode;           // +4
-    CMorphableNode_00c185b0(long mode);
-};
-
-CMorphableNode_00c185b0::CMorphableNode_00c185b0(long mode)
-    : m_pNode(0)
+PKCTRMorphable::PKCTRMorphable(long mode)
+    : Implementation(0)
 {
-    m_pNode = mode ? (CNodeBase_00c185b0*)new CTreeNode_00c185b0(0) : (CNodeBase_00c185b0*)new CFlatNode_00c185b0(0);
-    if (m_pNode == 0) {
+    Implementation = mode ? (PKCContainer_00c17b70*)new PKCTRRedblackTree(0) : (PKCContainer_00c17b70*)new PKCTRArray(0);
+    if (Implementation == 0) {
         {
             CString line;
             line << ".\\PKCTRMorphable.cpp" << "(" << 12L << ") : " << "Error: EMEM" << "\n";
-            if (g_pfnLogSink_0143bb2c)
-                g_pfnLogSink_0143bb2c(line.m_pchData);
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
         }
         CDebugBreak();
     }

@@ -1,0 +1,20 @@
+00c30640.obj ??_7CContainer_00c30640@@6B@ retail 012b4b90 slots 12 BAD notes 0
+  BOUND 012b4b90 from the landed bindings; stored by the instruction at 00c3031d, 00c30480, 00c3060d
+  0 BAD 00c300c0 ?v00@CRoot_00c30640@@UAEXXZ want ?PKCTRList_IsEqual_00c300c0@@YG_NPAUT@@0@Z
+  1 BAD 00c300e0 ?v01@CContainer_00c30640@@UAEXXZ want ?PKCTRList_IsLess_00c300e0@@YGHPAUT@@0@Z
+  2 BAD 00c30100 ?v02@CContainer_00c30640@@UAEXXZ want ?PKCTRList_IsKeyEqual_00c30100@@YG_NPAUT@@0@Z
+  3 BAD 00c30120 ?v03@CContainer_00c30640@@UAEXXZ want ?PKCTRList_IsKeyLess_00c30120@@YGHPAUT@@0@Z
+  4 BAD 00c303c0 ?v04@CContainer_00c30640@@UAEXXZ want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c2f5d0 ?v05@CContainer_00c30640@@UAEXXZ want ?MorphToArray@?$PKCTRList@USDriverRecord@@@@UAEXXZ
+  6 BAD 00c2f5e0 ?v06@CContainer_00c30640@@UAEXXZ want ?MorphToTree@?$PKCTRList@USDriverRecord@@@@UAEXXZ
+  7 BAD 00c2f5f0 ?v07@CContainer_00c30640@@UAEXXZ want ?Find@?$PKCTRList@USDriverRecord@@@@UAEPAUSDriverRecord@@PBU2@@Z
+  8 BAD 00c2f610 ?OnRemove@CContainer_00c30640@@UAEXPAUCItem@N_00c3b960@@@Z want ?Remove@?$PKCTRList@USDriverRecord@@@@UAEXPAUSDriverRecord@@@Z
+  9 BAD 00c2f630 ?v09@CContainer_00c30640@@UAEXXZ want ?Add@?$PKCTRList@USDriverRecord@@@@UAEXPAUSDriverRecord@@@Z
+  10 BAD 00c2fbd0 ?v10@CContainer_00c30640@@UAEXXZ want ?ForEach@?$PKCTRList@USDriverRecord@@@@UAEXPAX@Z
+  11 BAD 00c2f650 ?RemoveFirst@CContainer_00c30640@@UAEPAUCItem@N_00c3b960@@XZ want ?GetFirst@?$PKCTRList@USDriverRecord@@@@UAEPAUSDriverRecord@@XZ
+  RETAIL_LONGER next dword 00c2f660 is a manifest function start
+00c30640.obj ??_7CRoot_00c30640@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CRoot_00c30640@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD

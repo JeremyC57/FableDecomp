@@ -22354,10 +22354,10 @@ address	symbol	status	leaf_given
 00c17740	?GetChecked@CAutoDeletePointer@@QAEPAXXZ	RELOCATION_MATCH	GetChecked
 00c17820	?TestThing@CMessageEventThingFilter@@QAI_NPAVCThing@@@Z	RELOCATION_MATCH	TestThing
 00c17910	??1?$PKCAutoDelete@UCBankData@@@@QAE@XZ	RELOCATION_MATCH	??1?$PKCAutoDelete@UCBankData@@@@QAE@XZ
-00c17af0	??_GCVtable_012b2db0@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-00c17b10	??1CPixelShaderData@@QAE@XZ	RELOCATION_MATCH	??1CMember_00c17b10@
+00c17af0	??_GPKCContainer_00c17b70@@UAEPAXI@Z	RELOCATION_MATCH	??_GPKCContainer_00c17b70@@UAEPAXI@Z
+00c17b10	??1PKCTRMorphable@@UAE@XZ	RELOCATION_MATCH	??1PKCTRMorphable@@UAE@XZ
 00c17b70	?MoveAllItems@@YIXPAXPAVPKCContainer_00c17b70@@1@Z	MATCH	MoveAllItems
-00c185b0	??0CMorphableNode_00c185b0@@QAE@J@Z	RELOCATION_MATCH	Initialize
+00c185b0	??0PKCTRMorphable@@QAE@J@Z	RELOCATION_MATCH	??0PKCTRMorphable@@QAE@J@Z
 00c18a40	?ReturnZero_00c18a40@T@@QAEHXZ	MATCH	?ReturnZero_00c18a40@T@@QAEHXZ
 00c18a50	?GetIntMember_00c18a50@T@@QAEHXZ	MATCH	?GetIntMember_00c18a50@T@@QAEHXZ
 00c18a60	?DoNothing_00c18a60@T@@QAEXH@Z	MATCH	?DoNothing_00c18a60@T@@QAEXH@Z
@@ -25873,7 +25873,7 @@ address	symbol	status	leaf_given
 01211ee8	??$PKSerialiseLoad@UCBankData@@@@YIPAUCBankData@@PAUIRemoteSource@@@Z	RELOCATION_MATCH	Unwind@01211ee8
 01211ef3	??$PKSerialiseLoad@UCBankData@@@@YIPAUCBankData@@PAUIRemoteSource@@@Z	RELOCATION_MATCH	Unwind@01211ef3
 01211efb	??$PKSerialiseLoad@UCBankData@@@@YIPAUCBankData@@PAUIRemoteSource@@@Z	RELOCATION_MATCH	Unwind@01211efb
-01211f10	??1CPixelShaderData@@QAE@XZ	RELOCATION_MATCH	Unwind@01211f10
+01211f10	??1PKCTRMorphable@@UAE@XZ	RELOCATION_MATCH	Unwind@01211f10
 01211f22	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z	RELOCATION_MATCH	Unwind@01211f22
 01211f2a	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z	RELOCATION_MATCH	Unwind@01211f2a
 01211f35	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z	RELOCATION_MATCH	Unwind@01211f35
@@ -25887,10 +25887,10 @@ address	symbol	status	leaf_given
 01211fc5	?GetFirst@PKCTRMorphable@@UAEPAXXZ	RELOCATION_MATCH	Unwind@01211fc5
 01211fd7	?GetLast@PKCTRMorphable@@UAEPAXXZ	RELOCATION_MATCH	Unwind@01211fd7
 01211fe9	?ForEach@PKCTRMorphable@@UAEXPAX@Z	RELOCATION_MATCH	Unwind@01211fe9
-01211ffb	??0CMorphableNode_00c185b0@@QAE@J@Z	RELOCATION_MATCH	Unwind@01211ffb
-01212003	??0CMorphableNode_00c185b0@@QAE@J@Z	RELOCATION_MATCH	Unwind@01212003
-0121200e	??0CMorphableNode_00c185b0@@QAE@J@Z	RELOCATION_MATCH	Unwind@0121200e
-01212019	??0CMorphableNode_00c185b0@@QAE@J@Z	RELOCATION_MATCH	Unwind@01212019
+01211ffb	??0PKCTRMorphable@@QAE@J@Z	RELOCATION_MATCH	Unwind@01211ffb
+01212003	??0PKCTRMorphable@@QAE@J@Z	RELOCATION_MATCH	Unwind@01212003
+0121200e	??0PKCTRMorphable@@QAE@J@Z	RELOCATION_MATCH	Unwind@0121200e
+01212019	??0PKCTRMorphable@@QAE@J@Z	RELOCATION_MATCH	Unwind@01212019
 0121202b	?IsArray@PKCTRMorphable@@UAEHXZ	RELOCATION_MATCH	Unwind@0121202b
 0121203d	?IsTree@PKCTRMorphable@@UAEHXZ	RELOCATION_MATCH	Unwind@0121203d
 0121204f	?MorphToArray@PKCTRMorphable@@UAEXPAX@Z	RELOCATION_MATCH	Unwind@0121204f
@@ -33542,3 +33542,5 @@ address	symbol	status	leaf_given
 009ae5f0	?RemoveUnusedMemory@CDefinitionManager@@IAEXXZ	RELOCATION_MATCH	?RemoveUnusedMemory@CDefinitionManager@@IAEXXZ
 009b0200	?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z
 009b4430	??$_M_range_insert@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@00ABUforward_iterator_tag@1@@Z	RELOCATION_MATCH	??$_M_range_insert@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@00ABUforward_iterator_tag@1@@Z
+00c17ad0	??1PKCContainer_00c17b70@@UAE@XZ	RELOCATION_MATCH	??1PKCContainer_00c17b70@@UAE@XZ
+00c18a20	??_GPKCTRMorphable@@UAEPAXI@Z	RELOCATION_MATCH	??_GPKCTRMorphable@@UAEPAXI@Z

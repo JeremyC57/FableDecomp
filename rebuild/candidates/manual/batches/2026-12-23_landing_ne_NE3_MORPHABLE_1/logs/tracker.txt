@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	00c17b10	split_unknown	->	agree_descriptive	1	??1PKCTRMorphable@@UAE@XZ
+MOVE	00c185b0	split_unknown	->	agree_descriptive	1	??0PKCTRMorphable@@QAE@J@Z
+MOVE	00c18a20	agree_unverified	->	agree_descriptive	1	??_GPKCTRMorphable@@UAEPAXI@Z
+MOVE	01211f10	agree_unverified	->	agree_std	1	??1PKCTRMorphable@@UAE@XZ
+MOVE	01211ffb	standin	->	agree_std	1	??0PKCTRMorphable@@QAE@J@Z
+MOVE	01212003	standin	->	agree_std	1	??0PKCTRMorphable@@QAE@J@Z
+MOVE	0121200e	standin	->	agree_std	1	??0PKCTRMorphable@@QAE@J@Z
+MOVE	01212019	standin	->	agree_std	1	??0PKCTRMorphable@@QAE@J@Z
+MOVE	012b2dec	split_fixable	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

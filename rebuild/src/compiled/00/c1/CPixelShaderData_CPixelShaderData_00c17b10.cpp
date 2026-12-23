@@ -1,29 +1,21 @@
-// CPixelShaderData::~CPixelShaderData() -- EH-framed destructor: own vtable (0x012B2DEC), the shader at +4 released through its virtual slot 14 with 1 and nulled when present, then the inline base destructor restores the base vtable (0x012B2DB0)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C17B10, oracle length 86 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset vtable ; mov ecx,[esi+4] ; test ecx,ecx ; mov dword ptr [esp+10h],0 ; je done ; mov eax,[ecx] ; push 1 ; call [eax+38h] ; mov dword ptr [esi+4],0 ; done: mov ecx,[esp+8] ; mov dword ptr [esi],offset base vtable ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
-// EH state 0 covers the body (the base is alive; its inline empty destructor only restores its
-// vtable). The class comes from the manifest label; the shader interface is descriptive.
-struct IShader_00c17b10 {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void Release(long flags);      // slot 14
-};
+// PKCTRMorphable::~PKCTRMorphable() -- deletes the container it holds at +4 (a tree or an array) through the interface's virtual destructor
+// Leaf: ??1PKCTRMorphable@@UAE@XZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C17B10, 86 bytes. Slot 14 of the table 0x012B2DEC reaches it through 0x00C18A20.
+// Identity: descriptive, libpk has no PDB or RTTI. The table 0x012B2DEC is that of libpk/PKCTRMorphable.h, whose other 14 slots are landed; its functions log as
+//   ".\\PKCTRMorphable.cpp", and libpk names its classes after their files.
+// Naming (kit NE3_MORPHABLE_1, 2026-12-23): it stood as ??1CPixelShaderData@@QAE@XZ, a propagated label. CPixelShaderData is a class of the engine with its own table 0x0129D58C
+//   (RTTI) and its own destructor 0x00A5EC10.
+// Shape: the interface's empty inline destructor stores its table 0x012B2DB0 at the end; EH state 0 covers the body and its funclet 0x01211F10 calls that destructor's copy.
+// TU: the unit also emits, pick-any, 0x00C17AD0, 0x00C17AF0 and 0x00C18A20; those three rows are Option S thin rows of this one.
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_LIBPK_CONTAINER_ABSTRACT
+#include "libpk/PKCTRMorphable.h"
 
-struct CPixelShaderDataBase {              // vtable 0x012B2DB0
-    virtual void v00();
-    ~CPixelShaderDataBase() { }
-};
-
-struct CPixelShaderData : CPixelShaderDataBase {   // vtable 0x012B2DEC
-    IShader_00c17b10* m_pShader;           // +4
-    ~CPixelShaderData();
-};
-
-CPixelShaderData::~CPixelShaderData()
+PKCTRMorphable::~PKCTRMorphable()
 {
-    if (m_pShader) {
-        m_pShader->Release(1);
-        m_pShader = 0;
+    if (Implementation) {
+        delete Implementation;
+        Implementation = 0;
     }
 }

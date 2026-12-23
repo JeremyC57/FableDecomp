@@ -1,0 +1,6 @@
+address	name	evidence
+00c17ad0	PKCContainer_00c17b70::~PKCContainer_00c17b70	descriptive (libpk, no PDB or RTTI): empty destructor of the container interface: stores table 0x012B2DB0 (_purecall in slots 0 to 13)
+00c17af0	PKCContainer_00c17b70::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 14 of table 0x012B2DB0: stores that table, then operator delete
+00c17b10	PKCTRMorphable::~PKCTRMorphable	descriptive (libpk, no PDB or RTTI): deletes the container held at +4; stores table 0x012B2DEC, whose 14 other slots are landed as PKCTRMorphable
+00c185b0	PKCTRMorphable::PKCTRMorphable	descriptive (libpk, no PDB or RTTI): makes the container held at +4 (tree or array); stores table 0x012B2DEC and logs as .\PKCTRMorphable.cpp
+00c18a20	PKCTRMorphable::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 14 of table 0x012B2DEC: calls 0x00C17B10, then operator delete

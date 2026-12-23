@@ -3926,14 +3926,11 @@ __except_list	00000000	00c088d0
 ??_7CRoot_00c09380@@6B@	012b1ab0	00c09380
 ?g_bJumping_0143baf8@@3EA	0143baf8	00c09380
 ??_7CVtable_012b1aa8@@6B@	012b1aa8	00c09b40
-??1CMember_00c17b10@@QAE@XZ	00c17b10	00c09b70
 ??_7CBase_012b1ab0@@6B@	012b1ab0	00c09f30
 ??_7CVtable_012b1c40@@6B@	012b1c40	00c09f30
 ??_7CVtable_012b1c90@@6B@	012b1c90	00c0a100
 ??_7CVtable_012b1c98@@6B@	012b1c98	00c0a160
-??0CMember_00c185b0@@QAE@PAX@Z	00c185b0	00c0a5c0
 ??0CMember_00c194f0@@QAE@PAX@Z	00c194f0	00c0a660
-??0CNode_00c0a6d0@@QAE@J@Z	00c185b0	00c0a6d0
 ??_7CInnerContainer_00c0a6d0@@6B@	012b1b78	00c0a6d0
 ??_7COuterContainer_00c0a6d0@@6B@	012b1c40	00c0a6d0
 ??_M@YGXPAXIHP6EX0@Z@Z	00bfeed8	00c0a9a0
@@ -3962,7 +3959,6 @@ __imp__memmove	01440144	00c0d970
 ?Fetch@CCollection_00c0eb70@@QAEPAXK@Z	00c0ea70	00c0eb70
 ??0CNavButton_00c0edf0@@QAE@XZ	00c0a6d0	00c0edf0
 ??0CNode_00c0edf0@@QAE@J@Z	00c194f0	00c0edf0
-??0CSmallNode_00c0edf0@@QAE@J@Z	00c185b0	00c0edf0
 ??_7CCombatAbilityStrafeDef_00c0edf0@@6B@	012b25a8	00c0edf0
 ??_7CContainerA_00c0edf0@@6B@	012b2560	00c0edf0
 ??_7CContainerB_00c0edf0@@6B@	012b2350	00c0edf0
@@ -4032,8 +4028,6 @@ __imp__memmove	01440144	00c0d970
 ??_7PKCCustomDrivers@@6B@	012b2ab0	00c165a0
 ?h@RG@@QAEHH@Z	00c16b10	00c167e0
 ?SetTarget@CIntelligentPointer@@QAEXPAVCThingCreatureBase@@@Z	00c16820	00c16950
-??_7CVtable_012b2db0@@6B@	012b2db0	00c17af0
-??_7CPixelShaderDataBase@@6B@	012b2db0	00c17b10
 ?FindNthInSubtree@CVtable_012b2f0c@@QAEPAXPAUSNode@@JPAJ@Z	00c18d90	00c190f0
 ?ResolveEntry@CClothingSuitMap_00c19ad0@@QAEJPAUCEntry_00c19ad0@@PAX1@Z	00c19760	00c19ad0
 ?ResolveEntry@CClothingSuitMap_00c19b70@@QAEJPAUCEntry_00c19b70@@@Z	00c19850	00c19b70
@@ -4231,7 +4225,6 @@ __imp__rand	01440124	00c2d100
 ??_7CVtable_012b4b48@@6B@	012b4b48	00c302b0
 ??_7CVtable_012b4b90@@6B@	012b4b90	00c30300
 ??_7CVtable_012b4bd8@@6B@	012b4bd8	00c30350
-??0CNode@@QAE@J@Z	00c185b0	00c304f0
 ??_7CContainer_00c304f0@@6B@	012b4b48	00c304f0
 ??1CItem@N_00c3b840@@QAE@XZ	00c3b840	00c30550
 ??_7CContainer_00c30550@@6B@	012b4b48	00c30550
@@ -4716,7 +4709,6 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ?ReleaseRequest@CEngineStaticMapFileBlockManager@@QAEXJ@Z	00be0400	00bdc3c0
 ?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ	00be04f0	00bdc3c0
 ??1CNavButton_00c0ece0@@QAE@XZ	00c10320	00c0ece0
-??1CSmallNode_00c0ece0@@QAE@XZ	00c17b10	00c0ece0
 ??_7CCombatAbilityStrafeDef_00c0ece0@@6B@	012b25a8	00c0ece0
 ??_7CContainerA_00c0ece0@@6B@	012b2560	00c0ece0
 ??_7CContainerB_00c0ece0@@6B@	012b2350	00c0ece0
@@ -7615,8 +7607,6 @@ __imp___mbschr	0144001c	00c0d740
 ?Compare@CString@@QBEHPBD@Z	00c0bce0	00c101d0
 ?GetHash@CString@@QBEKXZ	00c0dbb0	00c101d0
 ??0CItemAction@@QAE@PAUCItemDispatcher@@PAUCListItem@@@Z	00c1ee00	00c10400
-??0CListImpl@@QAE@J@Z	00c185b0	00c10400
-??1CListImpl@@QAE@XZ	00c17b10	00c10400
 ??_7CCollectAllItems@@6B@	012b2624	00c10400
 ??_7CItemList@@6B@	012b1b78	00c10400
 ??_7CItemVisitor@@6B@	012b260c	00c10400
@@ -26279,9 +26269,6 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ?Transfer@CBankData@@QAE_NAAUPKSerialiseCParser@@@Z	00c2ee80	00c17940
 ??0PKCTRRedblackTree@@QAE@PAVPKCTRAllocator@@@Z	00c194f0	00c17be0
 ?MoveAllItems@@YIXPAXPAVPKCContainer_00c17b70@@1@Z	00c17b70	00c17be0
-??0CFlatNode_00c185b0@@QAE@J@Z	00c32ba0	00c185b0
-??0CTreeNode_00c185b0@@QAE@J@Z	00c194f0	00c185b0
-??_7CMorphableNode_00c185b0@@6B@	012b2dec	00c185b0
 ??0PKCTRArray@@QAE@I@Z	00c32ba0	00c18870
 ?InsertFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z	00c18b20	00c18e20
 ?DeleteFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z	00c18c00	00c19340
@@ -33421,7 +33408,6 @@ _UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION	013b8be4	0121acd0
 ?Detach_00a21640@CTCCarryable@@QAEXI@Z	00a21640	00a21b20
 ?CEngineSimulationManager_dtor@@YIXPAVCEngineSimulationManager@@@Z	00b81cf0	00b83fa0
 ?Append@CString@@QAEXK@Z	00c0de00	00c0def0
-?Dtor@CPixelShaderData@@QAEXXZ	00c17b10	00c18a20
 ?Dtor_00c2b940@T@@QAEXXZ	00c2b940	00c2ba80
 ?Dtor_00c3f030@T@@QAEXXZ	00c3f030	00c3f090
 ??$swap@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXAAU?$pair@VCCharString@@VCScriptInfo@@@0@0@Z	00cb6230	00cb67b0
@@ -33499,7 +33485,6 @@ _vorbis_ftoi@8	00c89be0	00c8bb20
 ??_7CInputProcessManager@@6B@	0129ca38	00a0d810
 ??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d5f80@@@	0129f38c	00af1670
 ??_7CAudioParamBlock@@6B@	012b1e84	00c0a9a0
-??_7CPixelShaderData@@6B@	012b2dec	00c17b10
 ??_7CActionParamString@@6B@	012b4e80	00c32ba0
 ??_7C3DAnimationUtil@@6B@	012b5d40	00c3f660
 ??_7CCreatureAction_SummonerFlameSlice@@6B@	012b8fcc	00c5d790
@@ -41316,7 +41301,6 @@ _sub	004292c0	005925ca
 ??_7T@@6B@	012b2238	00c0f000
 ??_7T@@6B@	012b260c	00c19f00
 ??_7T@@6B@	012b2834	00c15100
-??_7T@@6B@	012b2db0	00c17ad0
 ??_7T@@6B@	012b2fb8	00c1b990
 ??_7T@@6B@	012b4150	00c45070
 ??_7T@@6B@	012b4160	00c37360
@@ -47469,3 +47453,9 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?DeallocateMemory@?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEXXZ	009b4b80	009b6eb0
 ?reserve@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXI@Z	009b4f30	009b6eb0
 ??$__insertion_sort@PAU?$pair@VCCharString@@K@std@@V?$CKeyPairCompareLess@VCCharString@@K@@@std@@YIXPAU?$pair@VCCharString@@K@0@0V?$CKeyPairCompareLess@VCCharString@@K@@@Z	009b69e0	009b8ef0
+??1PKCTRMorphable@@UAE@XZ	00c17b10	00c09b70
+??0PKCTRMorphable@@QAE@J@Z	00c185b0	00c0a5c0
+??1PKCContainer_00c17b70@@UAE@XZ	00c17ad0	00c17ad0
+??_GPKCContainer_00c17b70@@UAEPAXI@Z	00c17af0	00c17af0
+??_7PKCTRMorphable@@6B@	012b2dec	00c17b10
+??_GPKCTRMorphable@@UAEPAXI@Z	00c18a20	00c18a20
