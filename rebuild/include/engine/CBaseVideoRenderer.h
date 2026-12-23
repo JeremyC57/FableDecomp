@@ -1,6 +1,19 @@
 #ifndef FABLE_PASS11_CBASEVIDEORENDERER_H
 #define FABLE_PASS11_CBASEVIDEORENDERER_H
 // Layout: DirectShow BaseClasses renbase.h/amfilter.h/combase.h; native base 0xe0, renderer statistics through 0x158.
+#ifdef FABLE_RETAIL_STRMBASE_TABLES
+// Retail opt-in for a unit that emits the class tables of CBaseRenderer (0x012BF498 / 458 / 444), CBaseVideoRenderer (0x012BF5D8 / 598 /
+// 584 / 560 / 54C) or CTextureRenderer (0x0129D08C / 04C / 030 / 008 / CFF0): the overrides of the interface slots, the SDK's tag names in
+// their signatures and AM_NOVTABLE on the two abstract bases. Every slot name: the vendor object BaseClasses/renbase.obj (dxsdk-sum2004).
+#define FABLE_RETAIL_CBASEVIDEORENDERER_OVERRIDES
+#define FABLE_RETAIL_CCRITSEC_DTOR
+#define FABLE_RETAIL_CBASEVIDEORENDERER_SETUP_TAG
+#endif
+#if defined(FABLE_RETAIL_STRMBASE_TABLES) && defined(_MSC_VER)
+#define FABLE_AM_NOVTABLE __declspec(novtable)
+#else
+#define FABLE_AM_NOVTABLE
+#endif
 #ifdef FABLE_RETAIL_CBASEVIDEORENDERER
 // Retail opt-in (movie row 0x006286F0): GUID and CRITICAL_SECTION (with Enter/LeaveCriticalSection) come from the one
 // shared SDK shim, so this model can share a TU with engine/CSystemManager.h and engine/CVideoSys.h.
@@ -29,7 +42,7 @@ typedef __int64 LONGLONG;
 #define E_POINTER ((long)0x80004003L)
 #endif
 #define E_OUTOFMEMORY ((long)0x8007000EL)
-struct IUnknown {
+struct FABLE_AM_NOVTABLE IUnknown {
     virtual long __stdcall QueryInterface(const GUID& riid, void** ppv) = 0;   // 0
     virtual unsigned long __stdcall AddRef() = 0;                              // 1 (+0x04)
     virtual unsigned long __stdcall Release() = 0;                             // 2 (+0x08)
@@ -49,11 +62,17 @@ extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* event);         
 #ifdef FABLE_RETAIL_CCRITSEC_DTOR
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION* section);  // IAT 0x0143FDE4
 #endif
+#ifdef FABLE_RETAIL_CDYNAMICOUTPUTPIN_CTORS
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION* section);   // IAT 0x0143FEE4
+#endif
 class CCritSec {                                 // wxutil.h
     CRITICAL_SECTION m_CritSec;
 public:
 #ifdef FABLE_RETAIL_CCRITSEC_DTOR
     ~CCritSec() { DeleteCriticalSection(&m_CritSec); }   // wxutil.h; its out-of-line copy is 0x00CA4870
+#endif
+#ifdef FABLE_RETAIL_CDYNAMICOUTPUTPIN_CTORS
+    CCritSec() { InitializeCriticalSection(&m_CritSec); }   // wxutil.h; expanded by the two constructors of CDynamicOutputPin
 #endif
     void Lock() { EnterCriticalSection(&m_CritSec); }
     void Unlock() { LeaveCriticalSection(&m_CritSec); }
@@ -68,6 +87,10 @@ public:
 class CAMEvent {                                 // wxutil.h (holds only the HANDLE)
     void* m_hEvent;
 public:
+#ifdef FABLE_RETAIL_STRMBASE_TABLES
+    CAMEvent(int fManualReset = 0);              // 0x00CB0190
+    ~CAMEvent();                                 // 0x00CB01B0
+#endif
     operator void*() const { return m_hEvent; }
     void Set() { SetEvent(m_hEvent); }
     void Reset() { ResetEvent(m_hEvent); }
@@ -98,7 +121,7 @@ public:
 };
 #endif
 #ifdef FABLE_RETAIL_CBASEVIDEORENDERER
-class CUnknown : public INonDelegatingUnknown, public CMyBaseObject {
+class FABLE_AM_NOVTABLE CUnknown : public INonDelegatingUnknown, public CMyBaseObject {
 #else
 class CUnknown : public INonDelegatingUnknown, public CBaseObject {
 #endif
@@ -117,7 +140,12 @@ public:
     unsigned long __stdcall NonDelegatingAddRef();
     unsigned long __stdcall NonDelegatingRelease();
     long __stdcall NonDelegatingQueryInterface(const GUID& riid, void** ppv);   // 0x00CACCB0
+#ifdef FABLE_RETAIL_STRMBASE_TABLES
+    virtual ~CUnknown() {}               // combase.h; its out-of-line copy is 0x00CA7780
+    IUnknown* GetOwner() const { return m_pUnknown; }
+#else
     virtual ~CUnknown();                 // primary slot 3 (the virtual destructor)
+#endif
 };
 class CRefTime {                                 // reftime.h: exactly one REFERENCE_TIME, no virtuals
 public:
@@ -159,7 +187,11 @@ struct IMediaSample : IUnknown {
  virtual long __stdcall GetMediaTime(LONGLONG*,LONGLONG*) = 0;
  virtual long __stdcall SetMediaTime(LONGLONG*,LONGLONG*) = 0;
 };
+#ifdef FABLE_RETAIL_STRMBASE_TABLES
+struct _FilterInfo; typedef _FilterInfo FILTER_INFO;                          // strmif.h
+#else
 struct FILTER_INFO;
+#endif
 #ifdef FABLE_RETAIL_CBASEVIDEORENDERER_SETUP_TAG
 typedef struct _AMOVIESETUP_FILTER AMOVIESETUP_FILTER;   // axextend.h tag (the leaf spelling of slot 8, row 0x00A3BCD0)
 #else
@@ -170,7 +202,12 @@ class CMediaType;
 struct IPersist : IUnknown {
     virtual long __stdcall GetClassID(GUID* clsid) = 0;                        // 3
 };
+#ifdef FABLE_RETAIL_STRMBASE_TABLES
+enum _FilterState { State_Stopped, State_Paused, State_Running };             // strmif.h
+typedef _FilterState FILTER_STATE;
+#else
 enum FILTER_STATE { State_Stopped, State_Paused, State_Running };
+#endif
 struct IMediaFilter : IPersist {
     virtual long __stdcall Stop() = 0;                                         // 4
     virtual long __stdcall Pause() = 0;                                        // 5
@@ -190,7 +227,7 @@ struct IAMovieSetup : IUnknown {
     virtual long __stdcall Register() = 0;       // 3
     virtual long __stdcall Unregister() = 0;     // 4
 };
-class CBaseFilter : public CUnknown, public IBaseFilter, public IAMovieSetup {   // amfilter.h: IBaseFilter +0x0C, IAMovieSetup +0x10
+class FABLE_AM_NOVTABLE CBaseFilter : public CUnknown, public IBaseFilter, public IAMovieSetup {   // amfilter.h: IBaseFilter +0x0C, IAMovieSetup +0x10
 protected:
     FILTER_STATE m_State;                                // +0x14 FILTER_STATE (0 Stopped, 1 Paused, 2 Running)
     IReferenceClock* m_pClock;                   // +0x18
@@ -210,6 +247,21 @@ public:
     unsigned long __stdcall Release();
     long __stdcall NonDelegatingQueryInterface(const GUID& riid, void** ppv);   // 0x00CA7500
     long __stdcall JoinFilterGraph(IFilterGraph* pGraph, const unsigned short* pName);   // 0x00CA7850
+#ifdef FABLE_RETAIL_STRMBASE_TABLES
+    long __stdcall GetClassID(GUID* pClsID);                                  // 0x00CA7620
+    long __stdcall GetState(unsigned long dwMSecs, FILTER_STATE* State);
+    long __stdcall SetSyncSource(IReferenceClock* pClock);                    // 0x00CA7680
+    long __stdcall GetSyncSource(IReferenceClock** pClock);                   // 0x00CA76F0
+    long __stdcall Stop();
+    long __stdcall Pause();
+    long __stdcall Run(REFERENCE_TIME tStart);
+    long __stdcall EnumPins(IEnumPins** ppEnum);                              // 0x00CAC890
+    long __stdcall FindPin(const unsigned short* Id, IPin** ppPin);
+    long __stdcall QueryFilterInfo(FILTER_INFO* pInfo);                       // 0x00CA77F0
+    long __stdcall QueryVendorInfo(unsigned short** pVendorInfo);             // 0x00CA7920
+    long __stdcall Register();                                                // 0x00CAAEA0
+    long __stdcall Unregister();                                              // 0x00CAAF10
+#endif
     virtual long StreamTime(CRefTime& rtStream);         // primary slot 4
     virtual long GetPinVersion();                        // 5
     virtual int GetPinCount() = 0;                       // 6
@@ -220,6 +272,9 @@ public:
 class CRendererInputPin;
 class CRendererPosPassThru;
 class CBaseRenderer : public CBaseFilter {      // renbase.h; 0xE0 bytes
+#ifdef FABLE_RETAIL_STRMBASE_TABLES
+    friend class CRendererInputPin;              // renbase.h
+#endif
 protected:
     CRendererPosPassThru* m_pPosition;                           // +0x50 CRendererPosPassThru*
     CAMEvent m_RenderEvent;                      // +0x54
@@ -246,6 +301,13 @@ public:
     ~CBaseRenderer();
     // primary-vtable virtuals in renbase.h declaration order (slots 9..44)
 #ifdef FABLE_RETAIL_CBASEVIDEORENDERER_OVERRIDES   // vendor naming V1: strmbase override declarations
+#ifdef FABLE_RETAIL_STRMBASE_TABLES
+    long __stdcall Stop();                                                  // 0x00CA66D0
+    long __stdcall Pause();                                                 // 0x00CA67B0
+    long __stdcall Run(REFERENCE_TIME StartTime);                           // 0x00CA68F0
+    long __stdcall GetState(unsigned long dwMSecs, FILTER_STATE* State);    // 0x00CA6620
+    long __stdcall FindPin(const unsigned short* Id, IPin** ppPin);         // 0x00CA4910
+#endif
     int GetPinCount();                                                      // 6 (+0x18) 0x00CA48F0 (renbase.h override)
     CBasePin* GetPin(int n);                                                // 7 (+0x1c) 0x00CA6A30 (renbase.h override)
 #endif
@@ -253,7 +315,11 @@ public:
     long __stdcall NonDelegatingQueryInterface(const GUID& riid, void** ppv);
     virtual long SourceThreadCanWait(int bCanWait);                         // 10 (+0x28)
     virtual long WaitForRenderTime();                                       // 11 (+0x2c)
+#ifdef FABLE_RETAIL_STRMBASE_TABLES
+    virtual long CompleteStateChange(FILTER_STATE OldState);                // 12 (+0x30) 0x00CA6670
+#else
     virtual long CompleteStateChange(long OldState);                        // 12 (+0x30)
+#endif
     int IsEndOfStream() { return m_bEOS; }
     virtual void OnReceiveFirstSample(IMediaSample* pMediaSample);          // 13 (+0x34)
     void Ready() { m_evComplete.Set(); }
@@ -348,6 +414,22 @@ public:
     void PreparePerformanceData(int trLate,int trFrame);
 #ifdef FABLE_RETAIL_CBASEVIDEORENDERER_OVERRIDES   // vendor naming V1: strmbase override declarations
     // renbase.h CBaseVideoRenderer overrides of CBaseRenderer slots (vtable 0x012BF5D8; vendor naming wave V1)
+#ifdef FABLE_RETAIL_STRMBASE_TABLES
+    long __stdcall NonDelegatingQueryInterface(const GUID& riid, void** ppv);   // 0x00CA6080
+    long __stdcall JoinFilterGraph(IFilterGraph* pGraph, const unsigned short* pName);   // 0x00CA6110
+    long __stdcall SetSink(IQualityControl* piqc);                          // 0x00CA5690
+    long __stdcall Notify(IBaseFilter* pSelf, Quality q);                   // 0x00CA56A0
+    long __stdcall get_FramesDroppedInRenderer(int* cFramesDropped);        // 0x00CA5D50
+    long __stdcall get_FramesDrawn(int* pcFramesDrawn);                     // 0x00CA5DA0
+    long __stdcall get_AvgFrameRate(int* piAvgFrameRate);                   // 0x00CA5DF0
+    long __stdcall get_Jitter(int* piJitter);                               // 0x00CA6050
+    long __stdcall get_AvgSyncOffset(int* piAvg);                           // 0x00CA5E70
+    long __stdcall get_DevSyncOffset(int* piDev);                           // 0x00CA6020
+    // DECLARE_IUNKNOWN, inline in renbase.h: 0x00A3BD00, 0x00A3BD10, 0x00A3BD20 stand in the CTextureRenderer unit, the first that has them
+    long __stdcall QueryInterface(const GUID& riid, void** ppv) { return GetOwner()->QueryInterface(riid, ppv); }
+    unsigned long __stdcall AddRef() { return GetOwner()->AddRef(); }
+    unsigned long __stdcall Release() { return GetOwner()->Release(); }
+#endif
     void OnRenderStart(IMediaSample* pMediaSample);                         // 14 0x00CA55E0
     void OnRenderEnd(IMediaSample* pMediaSample);                           // 15 0x00CA5610
     void OnWaitStart();                                                     // 18 0x00CA53A0

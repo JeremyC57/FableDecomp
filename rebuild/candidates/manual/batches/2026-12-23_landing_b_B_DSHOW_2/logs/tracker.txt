@@ -1,0 +1,62 @@
+moves 59 expected 59
+
+MOVE	00a3b970	split_unknown	->	agree_unverified	1	??1CTextureRenderer@@UAE@XZ
+MOVE	00a3bd00	agree_unverified	->	agree_descriptive	1	?QueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z
+MOVE	00a3bdc0	agree_unverified	->	agree_std	1	??_GCTextureRenderer@@UAEPAXI@Z
+MOVE	00ca4780	split_unknown	->	agree_std	1	?NonDelegatingQueryInterface@CBaseRenderer@@UAGJABU_GUID@@PAPAX@Z
+MOVE	00ca48c0	split_unknown	->	agree_std	1	??1CAutoLock@@QAE@XZ
+MOVE	00ca4f40	split_unknown	->	agree_std	1	??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z
+MOVE	00ca53c0	split_unknown	->	agree_descriptive	1	?QueryInterface@CBaseInputPin@@UAGJABU_GUID@@PAPAX@Z
+MOVE	00ca53f0	split_unknown	->	agree_descriptive	1	?AddRef@CBaseInputPin@@UAGKXZ
+MOVE	00ca5510	split_unknown	->	agree_descriptive	1	?Release@CBaseInputPin@@UAGKXZ
+MOVE	00ca6080	agree_unverified	->	agree_std	1	?NonDelegatingQueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z
+MOVE	00ca6370	split_unknown	->	agree_std	1	??1CBaseRenderer@@UAE@XZ
+MOVE	00ca6620	agree_unverified	->	agree_std	1	?GetState@CBaseRenderer@@UAGJKPAW4_FilterState@@@Z
+MOVE	00ca6a30	standin	->	agree_std	1	?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
+MOVE	00ca71e0	standin	->	agree_descriptive	1	??_GCRendererInputPin@@UAEPAXI@Z
+MOVE	00ca7200	split_unknown	->	agree_unverified	1	??1CRendererInputPin@@UAE@XZ
+MOVE	00ca7310	split_unknown	->	agree_std	1	??1CBaseVideoRenderer@@UAE@XZ
+MOVE	00ca7340	standin	->	agree_descriptive	1	??_GCBaseRenderer@@UAEPAXI@Z
+MOVE	00ca73d0	standin	->	agree_descriptive	1	??_GCBaseVideoRenderer@@UAEPAXI@Z
+MOVE	00ca7620	agree_unverified	->	agree_std	1	?GetClassID@CBaseFilter@@UAGJPAU_GUID@@@Z
+MOVE	00ca77f0	agree_unverified	->	agree_std	1	?QueryFilterInfo@CBaseFilter@@UAGJPAU_FilterInfo@@@Z
+MOVE	00ca7a20	split_unknown	->	agree_std	1	??1CEnumPins@@UAE@XZ
+MOVE	00ca8420	agree_unverified	->	agree_std	1	?QueryPinInfo@CBasePin@@UAGJPAU_PinInfo@@@Z
+MOVE	00ca8590	standin	->	agree_unverified	1	?Notify@CBasePin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z
+MOVE	00ca8ec0	standin	->	agree_descriptive	1	?GetAllocatorRequirements@CBaseInputPin@@UAGJPAU_AllocatorProperties@@@Z
+MOVE	00ca9690	split_unknown	->	agree_std	1	??1CDynamicOutputPin@@UAE@XZ
+MOVE	00ca9ec0	agree_unverified	->	agree_std	1	?GetProperties@CBaseAllocator@@UAGJPAU_AllocatorProperties@@@Z
+MOVE	00caa290	agree_unverified	->	agree_std	1	?SetProperties@CMemAllocator@@UAGJPAU_AllocatorProperties@@0@Z
+MOVE	00caa410	split_unknown	->	agree_std	1	??1CMemAllocator@@UAE@XZ
+MOVE	00caaac0	split_fixable	->	agree_std	1	??1CBaseFilter@@UAE@XZ
+MOVE	00caaf90	standin	->	agree_descriptive	1	??_GCEnumPins@@UAEPAXI@Z
+MOVE	00cab750	standin	->	agree_descriptive	1	??_GCDynamicOutputPin@@UAEPAXI@Z
+MOVE	00cabc60	standin	->	agree_descriptive	1	??_GCMemAllocator@@UAEPAXI@Z
+MOVE	00cabe00	split_unknown	->	agree_std	1	??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z
+MOVE	00cac070	split_unknown	->	agree_unverified	1	??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
+MOVE	00cac260	split_unknown	->	agree_std	1	??0CBaseInputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+MOVE	012169f0	agree_unverified	->	agree_std	1	??1CBaseRenderer@@UAE@XZ
+MOVE	012169f8	agree_unverified	->	agree_std	1	??1CBaseRenderer@@UAE@XZ
+MOVE	01216a03	agree_unverified	->	agree_std	1	??1CBaseRenderer@@UAE@XZ
+MOVE	01216a0e	agree_unverified	->	agree_std	1	??1CBaseRenderer@@UAE@XZ
+MOVE	01216a19	agree_unverified	->	agree_std	1	??1CBaseRenderer@@UAE@XZ
+MOVE	01216a24	agree_unverified	->	agree_std	1	??1CBaseRenderer@@UAE@XZ
+MOVE	01216a32	agree_unverified	->	agree_std	1	??1CBaseRenderer@@UAE@XZ
+MOVE	01216ad0	standin	->	agree_std	1	?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
+MOVE	01216ad8	standin	->	agree_std	1	?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
+MOVE	01216ae3	-	->	agree_std	1	
+MOVE	01216c00	standin	->	agree_std	1	??1CEnumPins@@UAE@XZ
+MOVE	01216c0b	-	->	agree_unverified	1	
+MOVE	01216dc0	agree_unverified	->	agree_std	1	??1CMemAllocator@@UAE@XZ
+MOVE	01216e60	agree_pdb	->	agree_std	1	??1CBaseFilter@@UAE@XZ
+MOVE	01216e68	-	->	agree_unverified	1	
+MOVE	01217020	standin	->	agree_std	1	??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z
+MOVE	0121702b	-	->	agree_unverified	1	
+MOVE	0129d184	-	->	agree_std	1	
+MOVE	012bf388	standin	->	agree_descriptive	1	
+MOVE	012bf3ac	standin	->	agree_unverified	1	
+MOVE	012bf3c0	standin	->	agree_unverified	1	
+MOVE	012bf408	standin	->	agree_unverified	1	
+MOVE	012bf69c	split_unknown	->	agree_descriptive	1	
+MOVE	012bf738	agree_unverified	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

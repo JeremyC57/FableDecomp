@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L409 in HEAD, $L1413 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CBaseAllocator@@UAE@XZ -> ??1CBaseAllocator@@UAE@XZ
+LEAFEQ_EH map line used: ??1CMemAllocator@@UAE@XZ -> ??1CMemAllocator@@UAE@XZ
+LEAFEQ_EH map line used: __ehhandler$??1CMemAllocator@@UAE@XZ -> __ehhandler$??1CMemAllocator@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 4 in HEAD, 1 in new
+LEAFEQ PASS (--eh: leaf 96 bytes, 2 tied and 0 named sections, 54 bytes, 14 relocations, 3 map lines used)

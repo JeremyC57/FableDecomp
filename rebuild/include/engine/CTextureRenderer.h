@@ -18,6 +18,12 @@ class CVideoSys; class CTexture;
 enum _D3DFORMAT;                                                         // MS forward enum (d3d9types.h)
 class CTextureRenderer : public CBaseVideoRenderer {
 public:
+#ifdef FABLE_RETAIL_STRMBASE_TABLES   // the overrides that fill slots 3, 36, 43 and 44 of 0x0129D08C
+    ~CTextureRenderer();                                                 // 0x00A3B970
+    long SetMediaType(const CMediaType* pmt);                            // 36 0x00A3B5F0
+    long DoRenderSample(IMediaSample* pMediaSample);                     // 43 0x00A3B730
+    long CheckMediaType(const CMediaType* pmt);                          // 44 0x00A3B590
+#endif
     CTextureRenderer(IUnknown*,long*,CTexture*);                         // 0x00A3B510 ??0CTextureRenderer@@QAE@PAUIUnknown@@PAJPAVCTexture@@@Z
     CVideoSys* PVideoSys;                                                // +0x160
     CTexture*  Texture;                                                  // +0x164
@@ -27,5 +33,5 @@ public:
     int        Pitch;                                                    // +0x174
     bool       CreateOwnTexture;                                         // +0x178
 };
-FABLE_STATIC_ASSERT(sizeof(CTextureRenderer) == 0x180);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CTextureRenderer) == 0x180);
 #endif // FABLE_ENGINE_CTEXTURERENDERER_H

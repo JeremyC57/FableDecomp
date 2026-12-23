@@ -1,9 +1,9 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?VecDel@T@@QAEPAXI@Z
-struct T { void Dtor_00caa410(); void* VecDel(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::VecDel(unsigned flags) {
-    this->Dtor_00caa410();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// CMemAllocator::`scalar deleting destructor'(unsigned int) -- ~CMemAllocator 0x00CAA410, then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_GCMemAllocator@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CABC60, 30 bytes, thiscall, `ret 4`; slot 3 of CMemAllocator's primary vftable 0x012BF83C.
+// Name: DirectShow BaseClasses (dxsdk-sum2004) amfilter.cpp; the vendor object amfilter.obj holds this function with these bytes, and the only
+//   destructor it calls here is ??1CMemAllocator@@UAE@XZ.
+// TU: VC7.1 emits it beside the vftable, in the unit that stores the vftable: ~CMemAllocator 0x00CAA410, included below with no code of its own
+//   (Option S, the landed form of 0x00C3CB00 and 0x00C08790).
+#include "../src/compiled/00/ca/CMemAllocator_CMemAllocator_00caa410.cpp"

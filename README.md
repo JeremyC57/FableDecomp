@@ -106,7 +106,7 @@ parity, coverage, and naming reports:
 | Reconstruction | — landed rows that are toolchain/vendor library bytes (grade `toolchain_library`, counted as genuine) | 498 |
 | Reconstruction | — landed VC7.1 compiles of vendor CRT source (`// Library:` line, counted as genuine) | 8 |
 | Reconstruction | — of the `toolchain_library` rows, third-party vendor code rebuilt from unmodified source (`// Vendor-library:`) | 55 |
-| Reconstruction | — landed hand-written rows the unmodified vendor build also proves (`// Vendor-proof:` line) | 604 |
+| Reconstruction | — landed hand-written rows the unmodified vendor build also proves (`// Vendor-proof:` line) | 603 |
 | Reconstruction | — landed hand-written asm bakes (grade `asm_bake`, **not** counted as reconstruction) | 0 |
 | Code origin | Landed genuine, Fable game code (`docs/pipeline/LIBRARY_MAP.tsv`) | 53,398 / 53,398 (100.00%) |
 | Code origin | Landed genuine, Lionhead in-house libraries (libpk/CODA audio, LHNetworkLib) | 4,285 / 4,285 (100.00%) |

@@ -1,5 +1,5 @@
 // CTextureRenderer::SetMediaType(const CMediaType* pmt) -- DirectShow renderer: take the video size from the VIDEOINFO header, publish it to the video system, create the 8-bit-per-channel render texture on first use (else read the size back from the existing texture), and accept only A8R8G8B8 / A1R5G5B5 textures
-// Leaf: ?SetMediaType@CTextureRenderer
+// Leaf: ?SetMediaType@CTextureRenderer@@UAEJPBVCMediaType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A3B5F0, 305 bytes (+15 int3), `ret 4`. CTextureRenderer vtable 0x0129D08C slot 36
 //   (CBaseRenderer::SetMediaType override).
 // Callees: operator new @ 0x00BFEA1A, CPixelFormat::Initialise(long, long, long, long, bool) @ 0x009E3790,
@@ -14,6 +14,10 @@
 //   the pixel format is a named local (built in the dead pmt slot); two separate surface descriptors.
 // Layout (supersedes any local-model note above): engine/CVideoSys.h now has the retail STLport 4.6 offsets, so the data
 //   members come from the shared header; the class below keeps only the declarations this body needs.
+#define FABLE_RETAIL_STRMBASE_TABLES
+#define FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23
+#define FABLE_RETAIL_CBASEVIDEORENDERER
+#include "engine/CMediaType.h"
 #define CVideoSys CVideoSysDonor
 #include "engine/CVideoSys.h"
 #undef CVideoSys
@@ -24,8 +28,9 @@ struct IDirect3DTexture9 {
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
     virtual long __stdcall GetLevelDesc(unsigned int level, struct D3DSURFACE_DESC* desc);   // slot 17
 };
+enum _D3DFORMAT { D3DFMT_A8R8G8B8 = 21, D3DFMT_A1R5G5B5 = 25, D3DFMT_FORCE_DWORD = 0x7fffffff };   // d3d9types.h (the two used here)
 struct D3DSURFACE_DESC {
-    long          Format;               // +0x00 D3DFORMAT
+    _D3DFORMAT    Format;               // +0x00
     long          Type;                 // +0x04
     unsigned long Usage;                // +0x08
     long          Pool;                 // +0x0c
@@ -55,17 +60,6 @@ struct VIDEOINFOHEADER {
     __int64          AvgTimePerFrame;   // +0x28
     BITMAPINFOHEADER bmiHeader;         // +0x30
 };
-struct CMediaType {
-    unsigned char  majortype[16];       // +0x00
-    unsigned char  subtype[16];         // +0x10
-    int            bFixedSizeSamples;   // +0x20
-    int            bTemporalCompression;// +0x24
-    unsigned long  lSampleSize;         // +0x28
-    unsigned char  formattype[16];      // +0x2c
-    void*          pUnk;                // +0x3c
-    unsigned long  cbFormat;            // +0x40
-    unsigned char* pbFormat;            // +0x44
-};
 // Naming (NF160, 2026-11-20, q4297): CTexture::Initialise 0x009FA280 respelled in place on the row's existing CTexture declaration to
 //   Ego_r.pdb 0x00B6A590 + FableWin.pdb 0x030DA090 ?Initialise@CTexture@@QAE_NABVC2DExtentsI@@JABVCPixelFormat@@KW4ESurfacePool@@_N3@Z
 //   (references, the pool an ESurfacePool from engine/ESurfacePool.h), the spelling engine/CTexture.h declares and 16 landed callers bind.
@@ -88,17 +82,7 @@ class CTexture { public:
 struct CVideoSys : CVideoSysDonor {
 
 };
-struct CTextureRenderer {
-    unsigned char _base[0x160];         // CBaseVideoRenderer
-    CVideoSys*    PVideoSys;            // +0x160
-    CTexture*     Texture;              // +0x164
-    long          TextureFormat;        // +0x168
-    int           Width;                // +0x16c
-    int           Height;               // +0x170
-    int           Pitch;                // +0x174
-    bool          CreateOwnTexture;     // +0x178
-    long SetMediaType(const CMediaType* pmt);
-};
+#include "engine/CTextureRenderer.h"
 
 extern "C" int __cdecl abs(int value);
 #pragma intrinsic(abs)
@@ -128,7 +112,7 @@ long CTextureRenderer::SetMediaType(const CMediaType* pmt)
     if (hr < 0)
         return hr;
     TextureFormat = desc.Format;
-    if (TextureFormat != 21 && TextureFormat != 25)
+    if (TextureFormat != D3DFMT_A8R8G8B8 && TextureFormat != D3DFMT_A1R5G5B5)
         return 0x8004022A;
     return 0;
 }

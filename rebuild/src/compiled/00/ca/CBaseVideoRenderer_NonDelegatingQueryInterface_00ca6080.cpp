@@ -1,6 +1,6 @@
 // CBaseVideoRenderer::NonDelegatingQueryInterface(REFIID, void**) -- DirectShow base class: hand out IQualProp / IQualityControl, else defer to CBaseRenderer
 // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/renbase.cpp) ?NonDelegatingQueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z -- 129 bytes verified against Fable.exe 0x00CA6080
-// Leaf: NonDelegatingQueryInterface
+// Leaf: ?NonDelegatingQueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CA6080, 129 bytes. __stdcall (STDMETHODIMP, `ret 0Ch`).
 // Class: catalog "CTextureRenderer::vfunc_0" -- the body is the DirectShow strmbase (renbase.cpp)
 //        CBaseVideoRenderer::NonDelegatingQueryInterface, inherited into slot 0 of CTextureRenderer's primary vtable
@@ -11,37 +11,14 @@
 //          intrinsic, `mov ecx,4 ; repe cmpsd`).
 // Shape: `(IQualProp*)this` / `(IQualityControl*)this` are null-tested casts to the subobjects at +0xE0 / +0xE4 (the null
 //        arm of both shares one GetInterface(0, ppv) block).
-struct GUID { unsigned long Data1; unsigned short Data2; unsigned short Data3; unsigned char Data4[8]; };
-extern "C" int __cdecl memcmp(const void* a, const void* b, unsigned int n);
-#pragma intrinsic(memcmp)
-inline int IsEqualGUID(const GUID& a, const GUID& b) { return !memcmp(&a, &b, sizeof(GUID)); }
-inline int operator==(const GUID& a, const GUID& b) { return IsEqualGUID(a, b); }
-extern "C" const GUID IID_IQualProp;             // 0x012AAB04 {1BD0ECB0-F8E2-11CE-AAC6-0020AF0B99A3}
-extern "C" const GUID IID_IQualityControl;       // 0x012A99B4 {56A868A5-0AD4-11CE-B03A-0020AF0BA770}
-struct IUnknown {
-    virtual long __stdcall QueryInterface(const GUID& riid, void** ppv) = 0;
-    virtual unsigned long __stdcall AddRef() = 0;
-    virtual unsigned long __stdcall Release() = 0;
-};
-long __stdcall GetInterface(IUnknown* unknown, void** ppv);   // 0x00CACBE0 (strmbase combase.cpp)
-struct IQualProp : IUnknown {
-    virtual long __stdcall get_FramesDroppedInRenderer(int* frames) = 0;
-};
-struct IQualityControl : IUnknown {
-    virtual long __stdcall Notify(void* sender, long q) = 0;
-};
-struct INonDelegatingUnknown {
-    virtual long __stdcall NonDelegatingQueryInterface(const GUID& riid, void** ppv) = 0;
-    virtual unsigned long __stdcall NonDelegatingAddRef() = 0;
-    virtual unsigned long __stdcall NonDelegatingRelease() = 0;
-};
-struct CBaseRenderer : INonDelegatingUnknown {   // only the parts this body touches; size to +0xE0
-    unsigned char _pad04[0xe0 - 0x04];
-    long __stdcall NonDelegatingQueryInterface(const GUID& riid, void** ppv);   // 0x00CA4780
-};
-struct CBaseVideoRenderer : CBaseRenderer, IQualProp, IQualityControl {   // IQualProp +0xE0, IQualityControl +0xE4
-    long __stdcall NonDelegatingQueryInterface(const GUID& riid, void** ppv);
-};
+// Layout: engine/CBaseVideoRenderer.h, opt-in FABLE_RETAIL_STRMBASE_TABLES (the SDK signatures of the interface slots).
+#define FABLE_RETAIL_CBASEVIDEORENDERER
+#define FABLE_RETAIL_STRMBASE_TABLES
+#include "engine/CBaseVideoRenderer.h"
+long __stdcall GetInterface(IUnknown* unknown, void** ppv);                 // 0x00CACBE0 (combase.cpp)
+extern "C" const GUID IID_IQualProp;                                         // 0x012AAB04
+extern "C" const GUID IID_IQualityControl;                                   // 0x012A99B4
+
 long __stdcall CBaseVideoRenderer::NonDelegatingQueryInterface(const GUID& riid, void** ppv)
 {
     if (riid == IID_IQualProp) {

@@ -1,0 +1,10 @@
+stand-in 00ca6080 -> 00cacbe0 ?GetInterface@@YGJPAUIUnknown@@PAPAX@Z | home self _GetInterface@8
+stand-in 00ca6080 -> 00cacbe0 ?GetInterface@@YGJPAUIUnknown@@PAPAX@Z | home self _GetInterface@8
+stand-in 00ca6080 -> 00cacbe0 ?GetInterface@@YGJPAUIUnknown@@PAPAX@Z | home self _GetInterface@8
+stand-in 00ca71e0 -> 00ca7200 ??1CRendererInputPin@@UAE@XZ | home self ?CLandscapeBackgroundPatch_dtor_00ca7200@@YIXPAVCLandscapeBackgroundPa
+stand-in 00ca98e0 -> 00cb0bc0 ?AmGetLastErrorToHResult@@YGJXZ | home self _AmGetLastErrorToHResult@0
+stand-in 00caa410 -> 00caa3c0 ?ReallyFree@CMemAllocator@@IAEXXZ | home self ?ReallyFree@CMemAllocator@@QAEXXZ
+stand-in 00cab770 -> 00cb0bc0 ?AmGetLastErrorToHResult@@YGJXZ | home self _AmGetLastErrorToHResult@0
+stand-in 00cac300 -> 00cb0bc0 ?AmGetLastErrorToHResult@@YGJXZ | home self _AmGetLastErrorToHResult@0
+stand-in 00caf820 -> 00caf750 ?Update@CLockedUpdater_00caf820@@QAEXXZ | home self ?SetTimeAdvise@CCmdQueue@@IAEXXZ
+CALLTARGETS B_DSHOW_2: 185 references, 0 BAD, 0 BAD VALUE, 9 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 19 funclet rows left out

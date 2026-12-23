@@ -1,0 +1,13 @@
+# leaf ?Release@CDynamicOutputPin@@WJE@AGKXZ  source_a=yes  
+EQ	EQ	00ca85e0	b,c	pickany	5	5	n	n	??1CBaseOutputPin@@UAE@XZ
+NEQ	NEQ	00ca9690	b	strong	52	88	n	n	??1CDynamicOutputPin@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?QueryInternalConnections@CBasePin@@UAGJPAPAUIPin@@PAK@Z
+EQ	EQ	00ca96f0	a2,b	pickany	15	15	n	n	?QueryInterface@CDynamicOutputPin@@UAGJABU_GUID@@PAPAX@Z
+EQ	EQ	00ca9700	a2,b,c	pickany	16	16	n	n	?AddRef@CDynamicOutputPin@@UAGKXZ
+EQ	EQ	00ca9710	a,a2,b	pickany	16	16	y	y	?Release@CDynamicOutputPin@@UAGKXZ
+EQ	EQ	00caa720	c	pickany	10	10	n	n	?QueryInterface@CDynamicOutputPin@@W3AGJABU_GUID@@PAPAX@Z
+EQ	EQ	00caa730	c	pickany	10	10	n	n	?AddRef@CDynamicOutputPin@@W3AGKXZ
+EQ	EQ	00caa740	c	pickany	10	10	n	n	?Release@CDynamicOutputPin@@W3AGKXZ
+NOHOME_EQ	NOHOME_EQ	00caa750	nohome	pickany	13	13	n	n	?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z
+NOHOME_EQ	NOHOME_EQ	00caa760	nohome	pickany	13	13	n	n	?AddRef@CDynamicOutputPin@@WJE@AGKXZ
+NEQ	NEQ	00cab750	b,c	pickany	73	30	n	n	??_GCDynamicOutputPin@@UAEPAXI@Z

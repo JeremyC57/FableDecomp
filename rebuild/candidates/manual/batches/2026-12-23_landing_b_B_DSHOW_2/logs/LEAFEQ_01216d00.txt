@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L358 in HEAD, $L1288 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CAutoLock_00ca98e0@@QAE@XZ -> ??1CAutoLock@@QAE@XZ
+LEAFEQ_EH map line used: ?LastErrorToHResult_00ca98e0@@YAJXZ -> ?AmGetLastErrorToHResult@@YGJXZ
+LEAFEQ_EH map line used: ?StartUsingOutputPin@CDynamicOutputPin@@UAEJXZ -> ?StartUsingOutputPin@CDynamicOutputPin@@UAEJXZ
+LEAFEQ_EH map line used: __ehhandler$?StartUsingOutputPin@CDynamicOutputPin@@UAEJXZ -> __ehhandler$?StartUsingOutputPin@CDynamicOutputPin@@UAEJXZ
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 282 bytes, 2 tied and 0 named sections, 54 bytes, 17 relocations, 4 map lines used)

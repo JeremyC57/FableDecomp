@@ -1,40 +1,8 @@
-// CBasePin::QueryInterface(const _GUID& riid, void** ppv) -- DirectShow DECLARE_IUNKNOWN delegation: forward IPin::QueryInterface to the owning object's IUnknown (GetOwner()->QueryInterface)
-// Leaf: ?QueryInterface@CBasePin@@UAGJABU_GUID@@PAPAX@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00CA53C0, 15 bytes, __stdcall: `this` (the IPin sub-object) at [esp+4], the owner loaded
-//   from [this-8] (CUnknown::m_pUnknown) and written back over `this`, then `jmp [ecx]` (IUnknown slot 0).
-// Identity: slot 0 of the non-RTTI IPin vtable 0x012BF3C0; slot 1 0x00CA53F0 = AddRef (landed), slot 2 0x00CA5510 = Release; amfilter.h CBasePin : CUnknown, IPin, IQualityControl.
-//   Library: DirectShow BaseClasses (strmbase, DX9 SDK): combase.h DECLARE_IUNKNOWN, the same macro body as the landed
-//   CBasePin::AddRef 0x00CA53F0 (slot 1 of 0x012BF3C0).
-// Extent: the catalog row ran on into the next vtable slots; see SPLITS.tsv.
-// Layout: DirectShow base classes (strmbase), modelled as the landed CBasePin::AddRef 0x00CA53F0 does:
-//   CUnknown = INonDelegatingUnknown vptr +0x00, the release-build base object (no data), m_pUnknown +0x04, m_cRef +0x08;
-//   the first interface sub-object at +0x0C.
-struct _GUID;
-struct IUnknown {
-    virtual long __stdcall QueryInterface(const _GUID& riid, void** ppv) = 0;
-    virtual unsigned long __stdcall AddRef() = 0;
-    virtual unsigned long __stdcall Release() = 0;
-};
-struct INonDelegatingUnknown {
-    virtual long __stdcall NonDelegatingQueryInterface(const _GUID& riid, void** ppv) = 0;
-    virtual unsigned long __stdcall NonDelegatingAddRef() = 0;
-    virtual unsigned long __stdcall NonDelegatingRelease() = 0;
-};
-class CBaseObject { public:                      // release build: the debug object-name/cookie fields are absent
-};
-struct CUnknown : INonDelegatingUnknown, CBaseObject {
-    IUnknown* const m_pUnknown;                  // +0x04 the owner
-    long      m_cRef;                            // +0x08
-    IUnknown* GetOwner() const { return m_pUnknown; }
-};
-struct IPin : IUnknown { };
-struct IQualityControl : IUnknown { };
-
-struct CBasePin : CUnknown, IPin, IQualityControl {
-    long __stdcall QueryInterface(const _GUID& riid, void** ppv);
-};
-
-long __stdcall CBasePin::QueryInterface(const _GUID& riid, void** ppv)
-{
-    return GetOwner()->QueryInterface(riid, ppv);
-}
+// CBaseInputPin::QueryInterface(REFIID riid, void** ppv) -- combase.h DECLARE_IUNKNOWN: forwarded to the pin's owner
+// Leaf: ?QueryInterface@CBaseInputPin@@UAGJABU_GUID@@PAPAX@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CA53C0, 15 bytes, __stdcall: `this` is the IPin part (+0x0C), the owner (CUnknown::m_pUnknown) is read at [this-8].
+// Name: slot 0 of CRendererInputPin's IPin table 0x012BF3C0, where the vendor object renbase.obj has this symbol; the thunks 0x00CA6170 .. 0x00CA6190
+//   and 0x00CA61A0 .. 0x00CA61C0 of the same class jump here. CDynamicOutputPin has its own three at 0x00CA96F0 .. 0x00CA9710.
+// TU: inline in amfilter.h, so VC7.1 emits it with the vftable that holds it, in the unit of the constructor 0x00CA4F40, included below with no code of its own (Option S).
+#include "../src/compiled/00/ca/CEnginePrimitiveTypeInfoDerived00ca4f40_CEnginePrimitiveTypeInfoDerived00ca4f40_00ca4f40.cpp"

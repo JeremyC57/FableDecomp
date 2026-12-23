@@ -1,0 +1,9 @@
+??0CBaseOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+??0CCritSec@@QAE@XZ
+??0IPinFlowControl@@QAE@XZ
+??0IUnknown@@QAE@XZ
+?AddRef@CDynamicOutputPin@@WJE@AGKXZ
+?Initialize@CDynamicOutputPin@@QAEJXZ
+?QueryInterface@CDynamicOutputPin@@W3AGJABUGUID@@PAPAX@Z
+?QueryInterface@CDynamicOutputPin@@WJE@AGJABUGUID@@PAPAX@Z
+?SetReconnectWhenActive@CBasePin@@QAEX_N@Z

@@ -1,0 +1,43 @@
+orphan check: 39 symbols to census (--symbols)
+orphan check: 1606 landed candidate objects
+orphan check: preprocessor cache 1565 hits, 41 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1539 hits, 67 compiled ($S/orphan_cache)
+  ??0CAutoLock@@QAE@PAVCCritSec@@@Z: 86 landed objects define or reference it, 86 not cleared
+  ??0CBaseInputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CAutoLock@@QAE@XZ: 86 landed objects define or reference it, 86 not cleared
+  ??1CBaseFilter@@UAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??1CEnumPins@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRendererInputPin@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCBaseRenderer@@UAEPAXI@Z: 5 landed objects define or reference it, 5 not cleared
+  ??_GCBaseVideoRenderer@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCDynamicOutputPin@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEnumPins@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMemAllocator@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCRendererInputPin@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTextureRenderer@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddRef@CBaseInputPin@@UAGKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?AddRef@CBaseInputPin@@W3AGKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?AddRef@CDynamicOutputPin@@W3AGKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllocatorRequirements@CBaseInputPin@@UAGJPAU_AllocatorProperties@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetClassID@CBaseFilter@@UAGJPAU_GUID@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetProperties@CBaseAllocator@@UAGJPAU_AllocatorProperties@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetState@CBaseRenderer@@UAGJKPAW4_FilterState@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NonDelegatingQueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Notify@CBaseInputPin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Notify@CBasePin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?QueryFilterInfo@CBaseFilter@@UAGJPAU_FilterInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?QueryInterface@CBaseInputPin@@UAGJABU_GUID@@PAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?QueryInterface@CBaseInputPin@@W3AGJABU_GUID@@PAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?QueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?QueryInterface@CDynamicOutputPin@@W3AGJABU_GUID@@PAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?QueryPinInfo@CBasePin@@UAGJPAU_PinInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Receive@CRendererInputPin@@UAGJPAUIMediaSample@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Release@CBaseInputPin@@UAGKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CBaseInputPin@@W3AGKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CDynamicOutputPin@@W3AGKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CDynamicOutputPin@@WJE@AGKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetMediaType@CTextureRenderer@@UAEJPBVCMediaType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetProperties@CMemAllocator@@UAGJPAU_AllocatorProperties@@0@Z: 0 landed objects define or reference it, 0 not cleared

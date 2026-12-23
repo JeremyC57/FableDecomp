@@ -1,0 +1,7 @@
+selection	2	2	same
+size	10	10	same
+value	0	0	same
+bytes	6022d5c32b24b44505221e04fd98643e1e192beb	6022d5c32b24b44505221e04fd98643e1e192beb	same
+relocs	1	1	same
+  reloc	+6	type 20	?QueryInterface@CDynamicOutputPin@@UAGJABU_GUID@@PAPAX@Z
+IDENTICAL

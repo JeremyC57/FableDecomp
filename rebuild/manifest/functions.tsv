@@ -36839,7 +36839,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a3bce0	FUN_00a3bce0	_global	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00a3bcf0	FUN_00a3bcf0	_global	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00a3bd00	QueryInterface	CBaseVideoRenderer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00a3bdc0	`scalar_deleting_destructor'	CTextureRenderer	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\CLandscapeBackgroundPatch_vectordeletingdestructor_00a3bdc0.cpp
+00a3bdc0	`scalar deleting destructor'	CTextureRenderer	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\CLandscapeBackgroundPatch_vectordeletingdestructor_00a3bdc0.cpp
 00a3bde0	~CMovieSubtitles	CMovieSubtitles	__thiscall	void	1	CActiveFile *	1	yes	accepted									
 00a3be10	Validate	C3DAnimationState	__thiscall	void	1	C3DAnimationState *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\C3DAnimationState_Validate_00a3be10.cpp
 00a3be20	Validate	C3DAnimationStateAlpha	__thiscall	void	1	C3DAnimationStateAlpha *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\C3DAnimationStateAlpha_Validate_00a3be20.cpp
@@ -48183,7 +48183,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ca4860	operator&&<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>	NScript	__fastcall	CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>	2	CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive> *,CIsThingAlive *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ca\global_opand_00ca4860.cpp
 00ca4870	operator_new_00ca4870	_global	__fastcall	void *	1	uint	1	yes	accepted									
 00ca48a0	CAutoLock	CAutoLock	__thiscall	undefined	3	_List_unchecked_const_iterator<std::_List_val<CVsyncCallbackTimer::CPendingQuery,std::allocator<CVsyncCallbackTimer::CPendingQuery>_>,std::_Iterator_base0> *,_Node *,_List_val<CVsyncCallbackTimer::CPendingQuery,std::allocator<CVsyncCallbackTimer::CPendingQuery>_> *	0	yes	accepted									
-00ca48c0	~CClass_00ca48c0	_unattributed	__thiscall	void	1	CPersistTraits<CReactionFrequencyTraitsArray> *	1	yes	accepted									
+00ca48c0	~CAutoLock	CAutoLock	__thiscall	void	1	CPersistTraits<CReactionFrequencyTraitsArray> *	1	yes	accepted									
 00ca48f0	GetPinCount	CBaseRenderer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00ca4910	FindPin	CBaseRenderer	unknown	undefined	0		0	yes	accepted									
 00ca4990	EndFlush	CBaseRenderer	__thiscall	void	2	CEngineResourceManager *,bool	1	yes	accepted									
@@ -48219,10 +48219,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ca5380	OnStopStreaming	CBaseVideoRenderer	__thiscall	bool	1	CTCTalk *	1	yes	accepted									
 00ca53a0	OnWaitStart	CBaseVideoRenderer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00ca53b0	OnWaitEnd	CBaseVideoRenderer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00ca53c0	QueryInterface	CBasePin	__thiscall	void	2	CConsoleCommand<CNewFrontendGameComponent> *,vector<CGenericVar,std::allocator<CGenericVar>_> *	1	yes	accepted									
-00ca53f0	AddRef	CBasePin	__thiscall	bool	2	CScriptThing *,CScriptThing *	1	yes	accepted									
+00ca53c0	QueryInterface	CBaseInputPin	__thiscall	void	2	CConsoleCommand<CNewFrontendGameComponent> *,vector<CGenericVar,std::allocator<CGenericVar>_> *	1	yes	accepted									
+00ca53f0	AddRef	CBaseInputPin	__thiscall	bool	2	CScriptThing *,CScriptThing *	1	yes	accepted									
 00ca5400	RecordFrameLateness	CBaseVideoRenderer	unknown	undefined	0		0			discovered	boundary							
-00ca5510	func_00ca5510	_global	__thiscall	bool	2	CScriptThing *,CScriptThing *	1	yes	accepted									
+00ca5510	Release	CBaseInputPin	__thiscall	bool	2	CScriptThing *,CScriptThing *	1	yes	accepted									
 00ca5520	func_00ca5520	CScriptThing	unknown	undefined	0		0			discovered	gapscan		split_rows.py (skipped-ledger piece, chunk 901)					
 00ca5530	func_00ca5530	CScriptThing	unknown	undefined	0		0			discovered	gapscan		split_rows.py (skipped-ledger piece, chunk 901)					
 00ca5540	func_00ca5540	CScriptThing	unknown	undefined	0		0			discovered	gapscan		split_rows.py (skipped-ledger piece, chunk 901)					
@@ -48289,7 +48289,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ca7930	NotifyEvent	CBaseFilter	__thiscall	long	1	CSurface *	1	yes	accepted									
 00ca79f0	GetPinVersion	CBaseFilter	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00ca7a10	TailJmp__CEngineLandscapePatch_00cb1890_00ca7a10	_global	__thiscall	void	1	CEngineLandscapePatch *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ca\CEngineLandscapePatch_DestroyProceduralTextureVertexBuffers_00ca7a10.cpp
-00ca7a20	~CTCGraphicAppearanceAnimatedMesh_00ca7a20	_unattributed	__thiscall	void	2	CTCGraphicAppearanceAnimatedMesh *,vector<NGraphicAppearance::CMeshInfo,std::allocator<NGraphicAppearance::CMeshInfo>_> *	1	yes	accepted									
+00ca7a20	~CEnumPins	CEnumPins	__thiscall	void	2	CTCGraphicAppearanceAnimatedMesh *,vector<NGraphicAppearance::CMeshInfo,std::allocator<NGraphicAppearance::CMeshInfo>_> *	1	yes	accepted									
 00ca7a80	QueryInterface	CEnumPins	unknown	undefined	0		0			discovered	gapscan							
 00ca7ae0	AddRef	CEnumPins	unknown	undefined	0		0			discovered	gapscan							
 00ca7b00	Release	CEnumPins	unknown	undefined	0		0	yes	accepted									
@@ -48322,7 +48322,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ca8530	Run	CBasePin	unknown	undefined	0		0			discovered	gapscan							
 00ca8550	EndOfStream	CBaseInputPin	__thiscall	ulong	3	CEngineInternalPrimitiveBase *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ca\AddChildPrimitive_AddChildPrimitive_00ca8550.cpp
 00ca8560	SetSink	CBasePin	unknown	undefined	0		0			discovered	gapscan							
-00ca8590	sub_00ca8590	_global	unknown	undefined	0		0			discovered	gapscan							
+00ca8590	Notify	CBasePin	unknown	undefined	0		0			discovered	gapscan							
 00ca85a0	NewSegment	CBasePin	unknown	undefined	0		0			discovered	gapscan							
 00ca85e0	TailJmp__CVolumeData_00ca7c80_00ca85e0	_global	__thiscall	void	1	WaypointData *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ca\WaypointData_WaypointData_00ca85e0.cpp
 00ca8610	CheckConnect	CBaseOutputPin	unknown	undefined	0		0	yes	review-medium	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\ca\0x00CA8610_global_COM_QueryInterface_012a9a24.cpp				
@@ -48347,7 +48347,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ca8e10	BeginFlush	CBaseInputPin	__thiscall	void	1	CGraphicDataBank *	1	yes	accepted									
 00ca8e40	EndFlush	CBaseInputPin	unknown	undefined	0		0	yes	accepted									
 00ca8e70	Notify	CBaseInputPin	unknown	undefined	0		0			discovered	gapscan							
-00ca8ec0	sub_00ca8ec0	_global	unknown	undefined	0		0			discovered	gapscan							
+00ca8ec0	GetAllocatorRequirements	CBaseInputPin	unknown	undefined	0		0			discovered	gapscan							
 00ca8ed0	CheckStreaming	CBaseInputPin	unknown	undefined	0		0			discovered	gapscan							
 00ca9000	QueryInterface	CMediaSample	unknown	undefined	0		0			discovered	gapscan							
 00ca9060	AddRef	CMediaSample	unknown	undefined	0		0			discovered	gapscan							
@@ -48436,14 +48436,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cabae0	CBaseAllocator	CBaseAllocator	unknown	undefined	0		0			discovered	gapscan							
 00cabb70	ReleaseBuffer	CBaseAllocator	unknown	undefined	0		0			discovered	gapscan							
 00cabc60	`scalar deleting destructor'	CMemAllocator	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ca\CLandscapeBackgroundPatch_vectordeletingdestructor_00cabc60.cpp
-00cabe00	CVsyncCallbackTimer	CVsyncCallbackTimer::CVsyncCallbackTimer	unknown	undefined	0		0	yes	accepted									
+00cabe00	CEnumPins	CEnumPins	unknown	undefined	0		0	yes	accepted									
 00cabed0	Clone	CEnumPins	unknown	undefined	0		0			discovered	gapscan							
 00cabf70	CEnumMediaTypes	CEnumMediaTypes	unknown	undefined	0		0	yes	accepted									
 00cabfd0	Clone	CEnumMediaTypes	unknown	undefined	0		0			discovered	gapscan							
 00cac070	CBasePin	CBasePin	unknown	undefined	0		0	yes	accepted									
 00cac170	EnumMediaTypes	CBasePin	unknown	undefined	0		0			discovered	gapscan							
 00cac260	CBaseInputPin	CBaseInputPin	__thiscall	undefined	1	CEnginePrimitiveTypeInfo *	0	yes	accepted									
-00cac300	Initialize	CEngineScreenEffectRenderer	unknown	undefined	0		0	yes	accepted									
+00cac300	CDynamicOutputPin	CDynamicOutputPin	unknown	undefined	0		0	yes	accepted									
 00cac400	SynchronousBlockOutputPin	CDynamicOutputPin	unknown	undefined	0		0	yes	accepted									
 00cac4a0	OnRenderEffect	CEngineScreenEffectRenderer::CEngineScreenEffectRenderer	unknown	undefined	0		0	yes	accepted									
 00cac570	CBaseAllocator	CBaseAllocator	unknown	undefined	0		0			discovered	gapscan							

@@ -1,0 +1,12 @@
+# leaf ?AddRef@CBaseInputPin@@W3AGKXZ  source_a=yes  
+EQ	EQ	00ca4f40	b,c	strong	75	75	n	n	??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z
+EQ	EQ	00ca53c0	a2,b,c	pickany	15	15	n	n	?QueryInterface@CBaseInputPin@@UAGJABU_GUID@@PAPAX@Z
+EQ	EQ	00ca53f0	a,b,c	pickany	16	16	y	y	?AddRef@CBaseInputPin@@UAGKXZ
+EQ	EQ	00ca5510	a2,b,c	pickany	16	16	n	n	?Release@CBaseInputPin@@UAGKXZ
+EQ	EQ	00ca6170	c	pickany	10	10	n	n	?QueryInterface@CBaseInputPin@@W3AGJABU_GUID@@PAPAX@Z
+EQ	EQ	00ca6190	c	pickany	10	10	n	n	?Release@CBaseInputPin@@W3AGKXZ
+NOHOME_EQ	NOHOME_EQ	00ca61a0	nohome	pickany	13	13	n	n	?QueryInterface@CBaseInputPin@@WIM@AGJABU_GUID@@PAPAX@Z
+NOHOME_EQ	NOHOME_EQ	00ca61b0	nohome	pickany	13	13	n	n	?AddRef@CBaseInputPin@@WIM@AGKXZ
+NOHOME_EQ	NOHOME_EQ	00ca61c0	nohome	pickany	13	13	n	n	?Release@CBaseInputPin@@WIM@AGKXZ
+EQ	EQ	00ca71e0	b,c	pickany	30	30	n	n	??_GCRendererInputPin@@UAEPAXI@Z
+EQ	EQ	00ca7200	a2,b	pickany	5	5	n	n	??1CRendererInputPin@@UAE@XZ

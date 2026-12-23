@@ -1,0 +1,37 @@
+00a3bd00.obj : error LNK2005: "public: __thiscall CTextureRenderer::CTextureRenderer(struct IUnknown *,long *,class CTexture *)" (??0CTextureRenderer@@QAE@PAUIUnknown@@PAJPAVCTexture@@@Z) already defined in 00a3b510.obj
+00ca6180.obj : error LNK2005: "public: virtual __thiscall CRendererInputPin::~CRendererInputPin(void)" (??1CRendererInputPin@@UAE@XZ) already defined in 00ca6170.obj
+00ca6190.obj : error LNK2005: "public: virtual __thiscall CRendererInputPin::~CRendererInputPin(void)" (??1CRendererInputPin@@UAE@XZ) already defined in 00ca6170.obj
+00ca6370.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00a3bd00.obj
+00ca7310.obj : error LNK2005: "public: virtual __thiscall CBaseVideoRenderer::~CBaseVideoRenderer(void)" (??1CBaseVideoRenderer@@UAE@XZ) already defined in 00a3bd00.obj
+00ca7340.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00ca71e0.obj
+00ca9ec0.obj : error LNK2005: "public: __thiscall CAutoLock::CAutoLock(class CCritSec *)" (??0CAutoLock@@QAE@PAVCCritSec@@@Z) already defined in 00ca48a0.obj
+00caa290.obj : error LNK2005: "public: __thiscall CAutoLock::CAutoLock(class CCritSec *)" (??0CAutoLock@@QAE@PAVCCritSec@@@Z) already defined in 00ca48a0.obj
+00caa720.obj : error LNK2005: "public: virtual __thiscall CDynamicOutputPin::~CDynamicOutputPin(void)" (??1CDynamicOutputPin@@UAE@XZ) already defined in 00ca9690.obj
+00caa730.obj : error LNK2005: "public: virtual __thiscall CDynamicOutputPin::~CDynamicOutputPin(void)" (??1CDynamicOutputPin@@UAE@XZ) already defined in 00ca9690.obj
+00caa740.obj : error LNK2005: "public: virtual __thiscall CDynamicOutputPin::~CDynamicOutputPin(void)" (??1CDynamicOutputPin@@UAE@XZ) already defined in 00ca9690.obj
+00caa770.obj : error LNK2005: "public: virtual __thiscall CDynamicOutputPin::~CDynamicOutputPin(void)" (??1CDynamicOutputPin@@UAE@XZ) already defined in 00ca9690.obj
+00caaf90.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 00ca73d0.obj
+00cab750.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00ca71e0.obj
+00cabc60.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 00ca73d0.obj
+00caf820.obj : error LNK2005: "public: __thiscall CScopedSectionLock::~CScopedSectionLock(void)" (??1CScopedSectionLock@@QAE@XZ) already defined in 00ca48c0.obj
+012169f0.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00a3bd00.obj
+012169f8.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00a3bd00.obj
+01216a03.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00a3bd00.obj
+01216a0e.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00a3bd00.obj
+01216a19.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00a3bd00.obj
+01216a24.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00a3bd00.obj
+01216a32.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00a3bd00.obj
+01216ad0.obj : error LNK2005: "public: struct CAIStateGroup_00ca6a30 * __thiscall CAudioHost_00ca6a30::GetOrCreateStateGroup(long)" (?GetOrCreateStateGroup@CAudioHost_00ca6a30@@QAEPAUCAIStateGroup_00ca6a30@@J@Z) already defined in 00ca6a30.obj
+01216ad8.obj : error LNK2005: "public: struct CAIStateGroup_00ca6a30 * __thiscall CAudioHost_00ca6a30::GetOrCreateStateGroup(long)" (?GetOrCreateStateGroup@CAudioHost_00ca6a30@@QAEPAUCAIStateGroup_00ca6a30@@J@Z) already defined in 00ca6a30.obj
+01216c00.obj : error LNK2005: "public: __thiscall CTCGraphicAppearanceAnimatedMesh_00ca7a20::~CTCGraphicAppearanceAnimatedMesh_00ca7a20(void)" (??1CTCGraphicAppearanceAnimatedMesh_00ca7a20@@QAE@XZ) already defined in 00ca7a20.obj
+01216d00.obj : error LNK2005: "public: virtual long __thiscall CDynamicOutputPin::StartUsingOutputPin(void)" (?StartUsingOutputPin@CDynamicOutputPin@@UAEJXZ) already defined in 00ca98e0.obj
+01216dc0.obj : error LNK2005: "public: virtual __thiscall CMemAllocator::~CMemAllocator(void)" (??1CMemAllocator@@UAE@XZ) already defined in 00caa410.obj
+01216e60.obj : error LNK2005: "public: virtual __thiscall CJoystickDX::~CJoystickDX(void)" (??1CJoystickDX@@UAE@XZ) already defined in 00caaac0.obj
+01216fa0.obj : error LNK2005: "public: __thiscall CDynamicOutputPin::CDynamicOutputPin(char *,class CBaseFilter *,class CCritSec *,long *,unsigned short const *)" (??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z) already defined in 00cab770.obj
+01216fa8.obj : error LNK2005: "public: __thiscall CDynamicOutputPin::CDynamicOutputPin(char *,class CBaseFilter *,class CCritSec *,long *,unsigned short const *)" (??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z) already defined in 00cab770.obj
+01217020.obj : error LNK2005: "public: __thiscall CVsyncCallbackTimer_00cabe00::CVsyncCallbackTimer_00cabe00(struct CSource_00cabe00 *,struct CVsyncCallbackTimer_00cabe00 const *)" (??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z) already defined in 00cabe00.obj
+012170c0.obj : error LNK2005: "public: __thiscall CDynamicOutputPin::CDynamicOutputPin(unsigned short *,class CBaseFilter *,class CCritSec *,long *,unsigned short const *)" (??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z) already defined in 00cac300.obj
+012170c8.obj : error LNK2005: "public: __thiscall CDynamicOutputPin::CDynamicOutputPin(unsigned short *,class CBaseFilter *,class CCritSec *,long *,unsigned short const *)" (??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z) already defined in 00cac300.obj
+012172c0.obj : error LNK2005: "public: __thiscall CScopedSectionLock::~CScopedSectionLock(void)" (??1CScopedSectionLock@@QAE@XZ) already defined in 00ca48c0.obj
+012172c0.obj : error LNK2005: "public: long __thiscall CLockedUpdater_00caf820::Set(long,long)" (?Set@CLockedUpdater_00caf820@@QAEJJJ@Z) already defined in 00caf820.obj
+00ca7210.obj : error LNK2005: "public: __thiscall CAutoLock::CAutoLock(class CCritSec *)" (??0CAutoLock@@QAE@PAVCCritSec@@@Z) already defined in 00ca48a0.obj

@@ -1,0 +1,16 @@
+# leaf ?QueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCTexture@@QAEPAXI@Z
+EQ	EQ	00a3b970	a2,b	strong	89	89	n	n	??1CTextureRenderer@@UAE@XZ
+NOHOME_EQ	NOHOME_EQ	00a3bd10	nohome	pickany	16	16	n	n	?AddRef@CBaseVideoRenderer@@UAGKXZ
+NOHOME_EQ	NOHOME_EQ	00a3bd20	nohome	pickany	16	16	n	n	?Release@CBaseVideoRenderer@@UAGKXZ
+NOHOME_EQ	NOHOME_EQ	00a3bd30	nohome	pickany	10	10	n	n	?QueryInterface@CBaseVideoRenderer@@W3AGJABU_GUID@@PAPAX@Z
+NOHOME_EQ	NOHOME_EQ	00a3bd40	nohome	pickany	10	10	n	n	?AddRef@CBaseVideoRenderer@@W3AGKXZ
+NOHOME_EQ	NOHOME_EQ	00a3bd50	nohome	pickany	10	10	n	n	?Release@CBaseVideoRenderer@@W3AGKXZ
+NOHOME_EQ	NOHOME_EQ	00a3bd60	nohome	pickany	13	13	n	n	?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z
+NOHOME_EQ	NOHOME_EQ	00a3bd70	nohome	pickany	13	13	n	n	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ
+NOHOME_EQ	NOHOME_EQ	00a3bd80	nohome	pickany	13	13	n	n	?Release@CBaseVideoRenderer@@WNE@AGKXZ
+NOHOME_EQ	NOHOME_EQ	00a3bd90	nohome	pickany	13	13	n	n	?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z
+NOHOME_EQ	NOHOME_EQ	00a3bda0	nohome	pickany	13	13	n	n	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ
+NOHOME_EQ	NOHOME_EQ	00a3bdb0	nohome	pickany	13	13	n	n	?Release@CBaseVideoRenderer@@WNI@AGKXZ
+EQ	EQ	00a3bdc0	b,c	pickany	30	30	n	n	??_GCTextureRenderer@@UAEPAXI@Z

@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L547 in HEAD, $L1469 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z -> ??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z
+LEAFEQ_EH map line used: ??_7CVsyncCallbackTimer_00cabe00@@6B@ -> ??_7CEnumPins@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z -> __ehhandler$??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 5 in new
+LEAFEQ PASS (--eh: leaf 198 bytes, 2 tied and 0 named sections, 57 bytes, 13 relocations, 3 map lines used)

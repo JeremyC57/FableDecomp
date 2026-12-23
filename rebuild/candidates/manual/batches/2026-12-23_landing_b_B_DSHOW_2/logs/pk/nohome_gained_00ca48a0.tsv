@@ -1,0 +1,5 @@
+?IsEndOfStreamDelivered@CBaseRenderer@@QAEHXZ
+?IsFlushing@CBaseInputPin@@QAEHXZ
+?IsStopped@CBasePin@@QAEHXZ
+?IsStreaming@CBaseRenderer@@QAEHXZ
+?Unlock@CCritSec@@QAEXXZ

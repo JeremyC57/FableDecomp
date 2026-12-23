@@ -1,0 +1,10 @@
+01216a24.obj ??_7CBaseRenderer@@6BCUnknown@@@ retail 012bf498 slots 45 OK notes 0
+  BOUND 012bf498 from the landed bindings; stored by the instruction at 00ca6214, 00ca638e
+  3 OK 00ca7340 ??_ECBaseRenderer@@UAEPAXI@Z ??_G by name
+  END next table 012bf54c starts here, stored by the instruction at 00ca732e
+01216a24.obj ??_7CBaseRenderer@@6BIAMovieSetup@@@ retail 012bf444 slots 5 OK notes 0
+  BOUND 012bf444 from the landed bindings; stored by the instruction at 00ca6221, 00ca639b
+  END next table 012bf458 starts here, stored by the instruction at 00ca621a
+01216a24.obj ??_7CBaseRenderer@@6BIBaseFilter@@@ retail 012bf458 slots 15 OK notes 0
+  BOUND 012bf458 from the landed bindings; stored by the instruction at 00ca621a, 00ca6394
+GATE2 OK

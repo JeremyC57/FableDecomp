@@ -1,0 +1,7 @@
+# leaf ?StartUsingOutputPin@CDynamicOutputPin@@UAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Lock@CCritSec@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Unlock@CCritSec@@QAEXXZ
+EQ	EQ	00ca48a0	b	pickany	22	22	n	n	??0CAutoLock@@QAE@PAVCCritSec@@@Z
+EQ	EQ	00ca48c0	b,c	pickany	10	10	n	n	??1CAutoLock@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1287
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?StartUsingOutputPin@CDynamicOutputPin@@UAEJXZ

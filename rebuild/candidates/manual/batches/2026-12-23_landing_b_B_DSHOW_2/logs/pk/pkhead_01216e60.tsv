@@ -1,0 +1,4 @@
+# leaf ??1CJoystickDX@@UAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00ca7780	a,b	pickany	19	19	y	y	??1CUnknown@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L369
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CJoystickDX@@UAE@XZ

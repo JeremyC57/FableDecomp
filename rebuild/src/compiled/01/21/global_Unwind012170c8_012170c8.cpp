@@ -8,4 +8,5 @@
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x8) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
 // Leaf: ??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+// Flags: /O2 /Oy /W3 /GX
 #include "../src/compiled/00/ca/CDynamicOutputPin_Initialize_00cac300.cpp"

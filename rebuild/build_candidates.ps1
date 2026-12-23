@@ -56332,23 +56332,26 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ca71e0'
-        Module = 'CVtable_012bf408'
+        Module = 'CRendererInputPin'
         Source = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca71e0.cpp'
         TestSource = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca71e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00ca71e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00ca7340'
-        Module = 'CVtable_012bf498'
+        Module = 'CBaseRenderer'
         Source = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca7340.cpp'
         TestSource = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca7340_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00ca7340_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00cab750'
-        Module = 'CVtable_012bf7a8'
+        Module = 'CDynamicOutputPin'
         Source = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cab750.cpp'
         TestSource = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cab750_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00cab750_TEST PASS'
     }
     [pscustomobject]@{
@@ -82789,23 +82792,26 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ca73d0'
-        Module = 'CVtable_012bf5d8'
+        Module = 'CBaseVideoRenderer'
         Source = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca73d0.cpp'
         TestSource = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00ca73d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00ca73d0'
     }
     [pscustomobject]@{
         Address = '00caaf90'
-        Module = 'CVtable_012bf69c'
+        Module = 'CEnumPins'
         Source = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00caaf90.cpp'
         TestSource = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00caaf90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00caaf90'
     }
     [pscustomobject]@{
         Address = '00cabc60'
-        Module = 'CVtable_012bf83c'
+        Module = 'CMemAllocator'
         Source = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cabc60.cpp'
         TestSource = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cabc60_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00cabc60'
     }
     [pscustomobject]@{
@@ -107838,7 +107844,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ca8590'
-        Module = '_gapscan'
+        Module = 'CBasePin'
         Source = '00/ca/gapscan_sub00ca8590_00ca8590.cpp'
         TestSource = '00/ca/gapscan_sub00ca8590_00ca8590_test.cpp'
         PassPattern = 'PASS_00ca8590'
@@ -107866,7 +107872,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ca8ec0'
-        Module = '_gapscan'
+        Module = 'CBaseInputPin'
         Source = '00/ca/gapscan_sub00ca8ec0_00ca8ec0.cpp'
         TestSource = '00/ca/gapscan_sub00ca8ec0_00ca8ec0_test.cpp'
         PassPattern = 'PASS_00ca8ec0'
@@ -184282,9 +184288,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ca48c0'
-        Module = '_unattributed'
+        Module = 'CAutoLock'
         Source = '00/ca/unattributed_CClass00ca48c0_00ca48c0.cpp'
         TestSource = '00/ca/unattributed_CClass00ca48c0_00ca48c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00ca48c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -186602,7 +186609,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ca7a20'
-        Module = '_unattributed'
+        Module = 'CEnumPins'
         Source = '00/ca/unattributed_CTCGraphicAppearanceAnimatedMesh00ca7a20_00ca7a20.cpp'
         TestSource = '00/ca/unattributed_CTCGraphicAppearanceAnimatedMesh00ca7a20_00ca7a20_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187370,7 +187377,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00caaac0'
-        Module = 'CJoystickDX'
+        Module = 'CBaseFilter'
         Source = '00/ca/CJoystickDX_CJoystickDX_00caaac0.cpp'
         TestSource = '00/ca/CJoystickDX_CJoystickDX_00caaac0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189741,9 +189748,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ca4f40'
-        Module = 'CEnginePrimitiveTypeInfoDerived_00ca4f40'
+        Module = 'CRendererInputPin'
         Source = '00/ca/CEnginePrimitiveTypeInfoDerived00ca4f40_CEnginePrimitiveTypeInfoDerived00ca4f40_00ca4f40.cpp'
         TestSource = '00/ca/CEnginePrimitiveTypeInfoDerived00ca4f40_CEnginePrimitiveTypeInfoDerived00ca4f40_00ca4f40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00ca4f40_TEST PASS'
     }
     [pscustomobject]@{
@@ -193649,7 +193657,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cabe00'
-        Module = 'CVsyncCallbackTimer'
+        Module = 'CEnumPins'
         Source = '00/ca/CVsyncCallbackTimer_CVsyncCallbackTimer00cabe00ctor_00cabe00.cpp'
         TestSource = '00/ca/CVsyncCallbackTimer_CVsyncCallbackTimer00cabe00ctor_00cabe00_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -194022,7 +194030,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ca6a30'
-        Module = '_unattributed'
+        Module = 'CBaseRenderer'
         Source = '00/ca/unattributed_GetOrCreateStateGroup00ca6a30_00ca6a30.cpp'
         TestSource = '00/ca/unattributed_GetOrCreateStateGroup00ca6a30_00ca6a30_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -214744,9 +214752,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ca5510'
-        Module = '_global'
+        Module = 'CBaseInputPin'
         Source = '00/ca/global_func00ca5510_00ca5510.cpp'
         TestSource = '00/ca/global_func00ca5510_00ca5510_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00ca5510_TEST PASS'
     }
     [pscustomobject]@{
@@ -267424,9 +267433,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ca53f0'
-        Module = 'CBasePin'
+        Module = 'CBaseInputPin'
         Source = '00/ca/CBasePin_AddRef_00ca53f0.cpp'
         TestSource = '00/ca/CBasePin_AddRef_00ca53f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00ca53f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -313651,6 +313661,7 @@ $catalog = @(
         Module = 'CAutoLock'
         Source = '00/ca/CAutoLock_CAutoLock_00ca48a0.cpp'
         TestSource = '00/ca/CAutoLock_CAutoLock_00ca48a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00ca48a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -350556,6 +350567,7 @@ $catalog = @(
         Module = 'CDynamicOutputPin'
         Source = '00/ca/CDynamicOutputPin_Releaseadjustor148_00caa770.cpp'
         TestSource = '00/ca/CDynamicOutputPin_Releaseadjustor148_00caa770_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00caa770_TEST PASS'
     }
     [pscustomobject]@{
@@ -375600,6 +375612,7 @@ $catalog = @(
         Module = 'CBaseVideoRenderer'
         Source = '00/ca/CBaseVideoRenderer_CBaseVideoRenderer_00ca7310.cpp'
         TestSource = '00/ca/CBaseVideoRenderer_CBaseVideoRenderer_00ca7310_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00ca7310_TEST PASS'
     }
     [pscustomobject]@{
@@ -390957,6 +390970,7 @@ $catalog = @(
         Module = 'CBaseInputPin'
         Source = '00/ca/CBaseInputPin_QueryInterfaceadjustor4_00ca6170.cpp'
         TestSource = '00/ca/CBaseInputPin_QueryInterfaceadjustor4_00ca6170_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00ca6170_TEST PASS'
     }
     [pscustomobject]@{
@@ -390964,6 +390978,7 @@ $catalog = @(
         Module = 'CBaseInputPin'
         Source = '00/ca/CBaseInputPin_AddRefadjustor4_00ca6180.cpp'
         TestSource = '00/ca/CBaseInputPin_AddRefadjustor4_00ca6180_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00ca6180_TEST PASS'
     }
     [pscustomobject]@{
@@ -390971,6 +390986,7 @@ $catalog = @(
         Module = 'CBaseInputPin'
         Source = '00/ca/CBaseInputPin_Releaseadjustor4_00ca6190.cpp'
         TestSource = '00/ca/CBaseInputPin_Releaseadjustor4_00ca6190_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00ca6190_TEST PASS'
     }
     [pscustomobject]@{
@@ -390978,6 +390994,7 @@ $catalog = @(
         Module = 'CDynamicOutputPin'
         Source = '00/ca/CDynamicOutputPin_QueryInterfaceadjustor4_00caa720.cpp'
         TestSource = '00/ca/CDynamicOutputPin_QueryInterfaceadjustor4_00caa720_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00caa720_TEST PASS'
     }
     [pscustomobject]@{
@@ -390985,6 +391002,7 @@ $catalog = @(
         Module = 'CDynamicOutputPin'
         Source = '00/ca/CDynamicOutputPin_AddRefadjustor4_00caa730.cpp'
         TestSource = '00/ca/CDynamicOutputPin_AddRefadjustor4_00caa730_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00caa730_TEST PASS'
     }
     [pscustomobject]@{
@@ -390992,6 +391010,7 @@ $catalog = @(
         Module = 'CDynamicOutputPin'
         Source = '00/ca/CDynamicOutputPin_Releaseadjustor4_00caa740.cpp'
         TestSource = '00/ca/CDynamicOutputPin_Releaseadjustor4_00caa740_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00caa740_TEST PASS'
     }
     [pscustomobject]@{
@@ -393939,9 +393958,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ca53c0'
-        Module = 'CBasePin'
+        Module = 'CBaseInputPin'
         Source = '00/ca/CBasePin_QueryInterface_00ca53c0.cpp'
         TestSource = '00/ca/CBasePin_QueryInterface_00ca53c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00ca53c0_TEST PASS'
     }
     [pscustomobject]@{

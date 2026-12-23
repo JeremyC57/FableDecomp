@@ -1,0 +1,27 @@
+# leaf ?QueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z  source_a=yes  
+NEQ	NEQ	00ca7780	b	pickany	14	19	n	n	??1CUnknown@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??_GCUnknown@@UAEPAXI@Z
+NEQ_AMBIG	NEQ	00caaac0	b,c	pickany	14	101	n	n	??1CBaseFilter@@UAE@XZ
+NEQ_AMBIG	NEQ	01216e60	c	pickany	14	8	n	n	??1CBaseFilter@@UAE@XZ
+NEQ_AMBIG	NEQ	00ca6370	b	pickany	14	216	n	n	??1CBaseRenderer@@UAE@XZ
+NEQ_AMBIG	NEQ	012169f0	c	pickany	14	8	n	n	??1CBaseRenderer@@UAE@XZ
+NEQ_AMBIG	NEQ	012169f8	c	pickany	14	11	n	n	??1CBaseRenderer@@UAE@XZ
+NEQ_AMBIG	NEQ	01216a03	c	pickany	14	11	n	n	??1CBaseRenderer@@UAE@XZ
+NEQ_AMBIG	NEQ	01216a0e	c	pickany	14	11	n	n	??1CBaseRenderer@@UAE@XZ
+NEQ_AMBIG	NEQ	01216a19	c	pickany	14	11	n	n	??1CBaseRenderer@@UAE@XZ
+NEQ_AMBIG	NEQ	01216a24	c	pickany	14	14	n	n	??1CBaseRenderer@@UAE@XZ
+NEQ_AMBIG	NEQ	01216a32	c	pickany	14	14	n	n	??1CBaseRenderer@@UAE@XZ
+NEQ	NEQ	00ca7310	b	pickany	14	45	n	n	??1CBaseVideoRenderer@@UAE@XZ
+NEQ	NEQ	00a3b510	b	strong	76	113	n	n	??0CTextureRenderer@@QAE@PAUIUnknown@@PAJPAVCTexture@@@Z
+NOHOME_EQ	NOHOME_EQ	00a3bd10	nohome	pickany	16	16	n	n	?AddRef@CBaseVideoRenderer@@UAGKXZ
+NOHOME_EQ	NOHOME_EQ	00a3bd20	nohome	pickany	16	16	n	n	?Release@CBaseVideoRenderer@@UAGKXZ
+NOHOME_EQ	NOHOME_EQ	00a3bd30	nohome	pickany	10	10	n	n	?QueryInterface@CBaseVideoRenderer@@W3AGJABU_GUID@@PAPAX@Z
+NOHOME_EQ	NOHOME_EQ	00a3bd40	nohome	pickany	10	10	n	n	?AddRef@CBaseVideoRenderer@@W3AGKXZ
+NOHOME_EQ	NOHOME_EQ	00a3bd50	nohome	pickany	10	10	n	n	?Release@CBaseVideoRenderer@@W3AGKXZ
+NOHOME_EQ	NOHOME_EQ	00a3bd60	nohome	pickany	13	13	n	n	?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z
+NOHOME_EQ	NOHOME_EQ	00a3bd70	nohome	pickany	13	13	n	n	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ
+NOHOME_EQ	NOHOME_EQ	00a3bd80	nohome	pickany	13	13	n	n	?Release@CBaseVideoRenderer@@WNE@AGKXZ
+NOHOME_EQ	NOHOME_EQ	00a3bd90	nohome	pickany	13	13	n	n	?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z
+NOHOME_EQ	NOHOME_EQ	00a3bda0	nohome	pickany	13	13	n	n	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ
+NOHOME_EQ	NOHOME_EQ	00a3bdb0	nohome	pickany	13	13	n	n	?Release@CBaseVideoRenderer@@WNI@AGKXZ
+NEQ	NEQ	00a3bdc0	b,c	pickany	39	30	n	n	??_GCTextureRenderer@@UAEPAXI@Z

@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L746 in HEAD, $L1449 in new, at section 1 (.text$x) +0x42
+LEAFEQ_EH map line used: ??1CAMEvent@@QAE@XZ -> ??1CAMEvent@@QAE@XZ
+LEAFEQ_EH map line used: ??1CBaseRenderer@@UAE@XZ -> ??1CBaseRenderer@@UAE@XZ
+LEAFEQ_EH map line used: __ehhandler$??1CBaseRenderer@@UAE@XZ -> __ehhandler$??1CBaseRenderer@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 5 in new
+LEAFEQ PASS (--eh: leaf 216 bytes, 2 tied and 0 named sections, 174 bytes, 31 relocations, 3 map lines used)

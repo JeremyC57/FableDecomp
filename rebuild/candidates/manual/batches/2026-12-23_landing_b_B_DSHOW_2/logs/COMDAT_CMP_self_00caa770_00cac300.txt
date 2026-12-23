@@ -1,0 +1,7 @@
+selection	2	2	same
+size	13	13	same
+value	0	0	same
+bytes	fbfe1c1537a9ccd473e08a3776cca02a3a7adbb2	fbfe1c1537a9ccd473e08a3776cca02a3a7adbb2	same
+relocs	1	1	same
+  reloc	+9	type 20	?Release@CDynamicOutputPin@@UAGKXZ
+IDENTICAL

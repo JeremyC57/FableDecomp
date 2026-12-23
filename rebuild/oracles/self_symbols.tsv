@@ -18740,14 +18740,14 @@ address	symbol	status	leaf_given
 00a3b330	?IsFinished@CVideoSys@@QAE_NXZ	RELOCATION_MATCH	?IsFinished@CVideoSys@@QAE_NXZ
 00a3b380	?Close@CVideoSys@@QAEXXZ	RELOCATION_MATCH	Close
 00a3b590	?CheckMediaType@CTextureRenderer@@UAEJPBVCMediaType@@@Z	RELOCATION_MATCH	?CheckMediaType@CTextureRenderer
-00a3b5f0	?SetMediaType@CTextureRenderer@@QAEJPBUCMediaType@@@Z	RELOCATION_MATCH	?SetMediaType@CTextureRenderer
+00a3b5f0	?SetMediaType@CTextureRenderer@@UAEJPBVCMediaType@@@Z	RELOCATION_MATCH	?SetMediaType@CTextureRenderer@@UAEJPBVCMediaType@@@Z
 00a3b730	?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z	RELOCATION_MATCH	?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z
 00a3b920	?SetVolume@CVideoSys@@QAEXM@Z	RELOCATION_MATCH	SetVolume
 00a3bc70	??0CVideoSys@@QAE@XZ	RELOCATION_MATCH	??0CVideoSys@
 00a3bcd0	?GetSetupData@CBaseFilter@@UAEPAU_AMOVIESETUP_FILTER@@XZ	MATCH	?GetSetupData@CBaseFilter@@UAEPAU_AMOVIESETUP_FILTER@@XZ
 00a3bce0	?OnReceiveFirstSample@CBaseRenderer@@UAEXPAUIMediaSample@@@Z	MATCH	?OnReceiveFirstSample@CBaseRenderer@@UAEXPAUIMediaSample@@@Z
 00a3bcf0	?PrepareRender@CBaseRenderer@@UAEXXZ	MATCH	?PrepareRender@CBaseRenderer@@UAEXXZ
-00a3bdc0	?CTextureRenderer_scalar_deleting_destructor@@YIPAXPAUCTextureRenderer@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00a3bdc0	??_GCTextureRenderer@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTextureRenderer@@UAEPAXI@Z
 00a3be10	?Validate@C3DAnimationState@@UAEXXZ	MATCH	?Validate@C3DAnimationState@@UAEXXZ
 00a3be30	?Validate@C3DAnimationTransitionState@@UAEXXZ	MATCH	Validate
 00a3be70	??0C3DAnimationTransitionState@@QAE@ABUCIVCountedPointer@@0M@Z	RELOCATION_MATCH	??0C3DAnimationTransitionState@
@@ -23977,12 +23977,12 @@ address	symbol	status	leaf_given
 00ca47d0	?WaitForReceiveToComplete@CBaseRenderer@@QAEXXZ	RELOCATION_MATCH	?WaitForReceiveToComplete@CBaseRenderer@@
 00ca4860	?op_and@@YIPAXPAX@Z	RELOCATION_MATCH	CIsThingAlive>
 00ca4870	??1CCritSec@@QAE@XZ	RELOCATION_MATCH	??1CCritSec@@QAE@XZ
-00ca48c0	??1CScopedSectionLock@@QAE@XZ	RELOCATION_MATCH	??1CClass_00ca48c0@
+00ca48c0	??1CAutoLock@@QAE@XZ	RELOCATION_MATCH	??1CAutoLock@@QAE@XZ
 00ca4910	?FindPin@CBaseRenderer@@UAGJPBGPAPAUIPin@@@Z	RELOCATION_MATCH	?FindPin@CBaseRenderer@@
 00ca49f0	?GetSampleTimes@CBaseRenderer@@UAEJPAUIMediaSample@@PA_J1@Z	MATCH	?GetSampleTimes@CBaseRenderer
 00ca4aa0	?ScheduleSample@CBaseRenderer@@UAEHPAUIMediaSample@@@Z	RELOCATION_MATCH	?ScheduleSample@CBaseRenderer@@
 00ca4d60	?ClearTextures@@YIXPAVCLandscapeBackgroundPatch@@@Z	RELOCATION_MATCH	ClearTextures
-00ca4f40	??0CEnginePrimitiveTypeInfoOwned_00ca4f40@@QAE@PAUCOwnerBlock@@JJ@Z	RELOCATION_MATCH	??0CRendererInputPin@
+00ca4f40	??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z	RELOCATION_MATCH	??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z
 00ca4f90	?EndOfStream@CRendererInputPin@@UAGJXZ	RELOCATION_MATCH	?EndOfStream@CRendererInputPin@@
 00ca5030	?BeginFlush@CRendererInputPin@@UAGJXZ	RELOCATION_MATCH	?BeginFlush@CRendererInputPin@@
 00ca50d0	?EndFlush@CRendererInputPin@@UAGJXZ	RELOCATION_MATCH	?EndFlush@CRendererInputPin@@
@@ -23990,7 +23990,7 @@ address	symbol	status	leaf_given
 00ca5190	?CompleteConnect@CRendererInputPin@@UAEJPAUIPin@@@Z	RELOCATION_MATCH	?CompleteConnect@CRendererInputPin@@
 00ca51c0	?QueryId@CRendererInputPin@@UAGJPAPAG@Z	RELOCATION_MATCH	?QueryId@CRendererInputPin@@
 00ca5360	?OnStartStreaming@CBaseVideoRenderer@@UAEJXZ	MATCH	?OnStartStreaming@CBaseVideoRenderer@@
-00ca5510	?func_00ca5510@@YAXPAX@Z	MATCH	func_00ca5510
+00ca5510	?Release@CBaseInputPin@@UAGKXZ	MATCH	?Release@CBaseInputPin@@UAGKXZ
 00ca5520	?func_00ca5520@CLibraryObject_Retail@@QAEJXZ	MATCH	func_00ca5520
 00ca5530	?func_00ca5530@CLibraryObject_Retail@@QAEPAUCLibrarySubObject_Retail@@XZ	MATCH	func_00ca5530
 00ca5540	?func_00ca5540@CLibraryObject_Retail@@QAEXXZ	RELOCATION_MATCH	func_00ca5540
@@ -24005,16 +24005,16 @@ address	symbol	status	leaf_given
 00ca5f50	?GetStdDev@CBaseVideoRenderer@@QAEJHPAH_J1@Z	RELOCATION_MATCH	?GetStdDev@CBaseVideoRenderer@@
 00ca6020	?get_DevSyncOffset@CBaseVideoRenderer@@UAGJPAH@Z	RELOCATION_MATCH	?get_DevSyncOffset@CBaseVideoRenderer
 00ca6050	?get_Jitter@CBaseVideoRenderer@@UAGJPAH@Z	RELOCATION_MATCH	?get_Jitter@CBaseVideoRenderer
-00ca6080	?NonDelegatingQueryInterface@CBaseVideoRenderer@@UAGJABUGUID@@PAPAX@Z	RELOCATION_MATCH	NonDelegatingQueryInterface
+00ca6080	?NonDelegatingQueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z	RELOCATION_MATCH	?NonDelegatingQueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z
 00ca6110	?JoinFilterGraph@CBaseVideoRenderer@@UAGJPAUIFilterGraph@@PBG@Z	RELOCATION_MATCH	?JoinFilterGraph@CBaseVideoRenderer@@
 00ca61a0		LIBRARY_MISMATCH	QueryInterface`adjustor{140}'
 00ca61b0		LIBRARY_MISMATCH	AddRef`adjustor{140}'
 00ca61c0		LIBRARY_MISMATCH	Release`adjustor{140}'
 00ca6580	?SourceThreadCanWait@CBaseRenderer@@UAEJH@Z	RELOCATION_MATCH	?SourceThreadCanWait@CBaseRenderer
 00ca65b0	?WaitForRenderTime@CBaseRenderer@@UAEJXZ	RELOCATION_MATCH	?WaitForRenderTime@CBaseRenderer@@
-00ca6620	?GetState@CBaseRenderer@@UAGJKPAJ@Z	RELOCATION_MATCH	?GetState@CBaseRenderer@@
+00ca6620	?GetState@CBaseRenderer@@UAGJKPAW4_FilterState@@@Z	RELOCATION_MATCH	?GetState@CBaseRenderer@@UAGJKPAW4_FilterState@@@Z
 00ca66d0	?Stop@CBaseRenderer@@UAGJXZ	RELOCATION_MATCH	Stop
-00ca6a30	?GetOrCreateStateGroup@CAudioHost_00ca6a30@@QAEPAUCAIStateGroup_00ca6a30@@J@Z	RELOCATION_MATCH	GetPin
+00ca6a30	?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z	RELOCATION_MATCH	?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
 00ca6b00	?EndOfStream@CBaseRenderer@@UAEJXZ	RELOCATION_MATCH	?EndOfStream@CBaseRenderer@@
 00ca6b40	?BeginFlush@CBaseRenderer@@UAEJXZ	RELOCATION_MATCH	?BeginFlush@CBaseRenderer@@
 00ca6b80	?CompleteConnect@CBaseRenderer@@UAEJPAUIPin@@@Z	RELOCATION_MATCH	?CompleteConnect@CBaseRenderer@@
@@ -24023,14 +24023,14 @@ address	symbol	status	leaf_given
 00ca6f90	?SendEndOfStream@CBaseRenderer@@UAEJXZ	RELOCATION_MATCH	?SendEndOfStream@CBaseRenderer@@
 00ca7200		LIBRARY_MATCH	??1CRendererInputPin@@UAE@XZ
 00ca7500	?NonDelegatingQueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z	RELOCATION_MATCH	?NonDelegatingQueryInterface@CBaseFilter@@
-00ca7620	?GetClassID@CBaseFilter@@UAGJPAUGUID@@@Z	MATCH	?GetClassID@CBaseFilter
+00ca7620	?GetClassID@CBaseFilter@@UAGJPAU_GUID@@@Z	MATCH	?GetClassID@CBaseFilter@@UAGJPAU_GUID@@@Z
 00ca7680	?SetSyncSource@CBaseFilter@@UAGJPAUIReferenceClock@@@Z	RELOCATION_MATCH	SetSyncSource
 00ca76f0	?GetSyncSource@CBaseFilter@@UAGJPAPAUIReferenceClock@@@Z	RELOCATION_MATCH	GetSyncSource
 00ca77a0	?StreamTime@CBaseFilter@@UAEJAAVCRefTime@@@Z	MATCH	?StreamTime@CBaseFilter
-00ca77f0	?QueryFilterInfo@CBaseFilter@@UAGJPAUFILTER_INFO_Local@@@Z	RELOCATION_MATCH	QueryFilterInfo
+00ca77f0	?QueryFilterInfo@CBaseFilter@@UAGJPAU_FilterInfo@@@Z	RELOCATION_MATCH	?QueryFilterInfo@CBaseFilter@@UAGJPAU_FilterInfo@@@Z
 00ca7850	?JoinFilterGraph@CBaseFilter@@UAGJPAUIFilterGraph@@PBG@Z	RELOCATION_MATCH	?JoinFilterGraph@CBaseFilter@@
 00ca7930	?NotifyEvent@CBaseFilter@@QAEJJJJ@Z	MATCH	NotifyEvent
-00ca7a20	??1CTCGraphicAppearanceAnimatedMesh_00ca7a20@@QAE@XZ	RELOCATION_MATCH	??1CTCGraphicAppearanceAnimatedMesh_00ca7a20@
+00ca7a20	??1CEnumPins@@UAE@XZ	RELOCATION_MATCH	??1CEnumPins@@UAE@XZ
 00ca7b00	?Release@CEnumPins@@UAGKXZ	RELOCATION_MATCH	?Release@CEnumPins@@
 00ca7c30	?Release@CEnumMediaTypes@@UAGKXZ	RELOCATION_MATCH	?Release@CEnumMediaTypes
 00ca7ce0	?NonDelegatingQueryInterface@CBasePin@@UAGJABU_GUID@@PAPAX@Z	RELOCATION_MATCH	?NonDelegatingQueryInterface@CBasePin
@@ -24042,12 +24042,12 @@ address	symbol	status	leaf_given
 00ca7fb0	?AgreeMediaType@CBasePin@@IAEJPAUIPin@@PBVCMediaType@@@Z	RELOCATION_MATCH	?AgreeMediaType@CBasePin
 00ca80c0	?CheckConnect@CBasePin@@UAEJPAUIPin@@@Z	MATCH	?CheckConnect@CBasePin@@
 00ca8340	?ConnectedTo@CBasePin@@UAGJPAPAUIPin@@@Z	MATCH	?ConnectedTo@CBasePin@@
-00ca8420	?QueryPinInfo@CBasePin@@UAGJPAUPIN_INFO@@@Z	RELOCATION_MATCH	?QueryPinInfo@CBasePin
+00ca8420	?QueryPinInfo@CBasePin@@UAGJPAU_PinInfo@@@Z	RELOCATION_MATCH	?QueryPinInfo@CBasePin@@UAGJPAU_PinInfo@@@Z
 00ca8490	?QueryDirection@CBasePin@@UAGJPAW4_PinDirection@@@Z	MATCH	?QueryDirection@CBasePin@@
 00ca84b0	?QueryId@CBasePin@@UAGJPAPAG@Z	RELOCATION_MATCH	?QueryId@CBasePin@@
 00ca84c0	?QueryAccept@CBasePin@@UAGJPBU_AMMediaType@@@Z	MATCH	?QueryAccept@CBasePin@@
 00ca8560	?SetSink@CBasePin@@UAGJPAUIQualityControl@@@Z	RELOCATION_MATCH	?SetSink@CBasePin@@
-00ca8590	?Get@T@@QAEHHHHHHHHH@Z	MATCH	sub_00ca8590
+00ca8590	?Notify@CBasePin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z	MATCH	?Notify@CBasePin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z
 00ca85a0	?NewSegment@CBasePin@@UAGJ_J0N@Z	MATCH	?NewSegment@CBasePin
 00ca8610	?CheckConnect@CBaseOutputPin@@UAEJPAUIPin@@@Z	RELOCATION_MATCH	?CheckConnect@CBaseOutputPin
 00ca86b0	?InitAllocator@CBaseOutputPin@@UAEJPAPAUIMemAllocator@@@Z	RELOCATION_MATCH	?InitAllocator@CBaseOutputPin
@@ -24066,8 +24066,8 @@ address	symbol	status	leaf_given
 00ca8d50	?ReceiveCanBlock@CBaseInputPin@@UAGJXZ	RELOCATION_MATCH	?ReceiveCanBlock@CBaseInputPin
 00ca8e10	?BeginFlush@CBaseInputPin@@UAGJXZ	RELOCATION_MATCH	?BeginFlush@CBaseInputPin
 00ca8e40	?EndFlush@CBaseInputPin@@UAGJXZ	RELOCATION_MATCH	?EndFlush@CBaseInputPin
-00ca8e70	?Notify@CBaseInputPin@@UAGJPAUIBaseFilter@@UQuality@@@Z	MATCH	?Notify@CBaseInputPin
-00ca8ec0	?Get@T@@QAEHHH@Z	MATCH	sub_00ca8ec0
+00ca8e70	?Notify@CBaseInputPin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z	MATCH	?Notify@CBaseInputPin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z
+00ca8ec0	?GetAllocatorRequirements@CBaseInputPin@@UAGJPAU_AllocatorProperties@@@Z	MATCH	?GetAllocatorRequirements@CBaseInputPin@@UAGJPAU_AllocatorProperties@@@Z
 00ca8ed0	?CheckStreaming@CBaseInputPin@@UAEJXZ	MATCH	?CheckStreaming@CBaseInputPin
 00ca9000	?QueryInterface@CMediaSample@@UAGJABU_GUID@@PAPAX@Z	RELOCATION_MATCH	?QueryInterface@CMediaSample
 00ca9080	?Release@CMediaSample@@UAGKXZ	RELOCATION_MATCH	?Release@CMediaSample
@@ -24091,7 +24091,7 @@ address	symbol	status	leaf_given
 00ca9c80	?CompleteConnect@CDynamicOutputPin@@UAEJPAUIPin@@@Z	MATCH	?CompleteConnect@CDynamicOutputPin
 00ca9d00	??1CBaseAllocator@@UAE@XZ	RELOCATION_MATCH	??1CBaseAllocator
 00ca9d70	?NonDelegatingQueryInterface@CBaseAllocator@@UAGJABU_GUID@@PAPAX@Z	RELOCATION_MATCH	?NonDelegatingQueryInterface@CBaseAllocator
-00ca9ec0	?GetProperties@CBaseAllocator@@UAGJPAUALLOCATOR_PROPERTIES@@@Z	RELOCATION_MATCH	?GetProperties@CBaseAllocator
+00ca9ec0	?GetProperties@CBaseAllocator@@UAGJPAU_AllocatorProperties@@@Z	RELOCATION_MATCH	?GetProperties@CBaseAllocator@@UAGJPAU_AllocatorProperties@@@Z
 00ca9fc0	?SetNotify@CBaseAllocator@@UAGJPAUIMemAllocatorNotifyCallbackTemp@@@Z	RELOCATION_MATCH	?SetNotify@CBaseAllocator
 00caa040	?GetFreeCount@CBaseAllocator@@UAGJPAJ@Z	RELOCATION_MATCH	?GetFreeCount@CBaseAllocator
 00caa080	?ReleasePending@CSemaphoreOwner_00caa080@@QAEXXZ	RELOCATION_MATCH	ReleasePending
@@ -24102,7 +24102,7 @@ address	symbol	status	leaf_given
 00caa750		LIBRARY_MISMATCH	QueryInterface`adjustor{148}'
 00caa760		LIBRARY_MISMATCH	AddRef`adjustor{148}'
 00caa790	??1CVolume_00caa790@@UAE@XZ	RELOCATION_MATCH	??1CVolume_00caa790@
-00caaac0	??1CJoystickDX@@UAE@XZ	RELOCATION_MATCH	??1CBaseFilter@
+00caaac0	??1CBaseFilter@@UAE@XZ	RELOCATION_MATCH	??1CBaseFilter@@UAE@XZ
 00caab30	?CollectPartStatus_00caab30@@YGJAAUCPrimitivePart_00caab30@@@Z	RELOCATION_MATCH	CAudioBank_PauseAllSounds
 00caabe0	?ResumeAllSounds@CAudioBank_00caabe0@@SGJPAUCBankState_00caabe0@@@Z	RELOCATION_MATCH	CAudioBank_ResumeAllSounds
 00caaca0	?Run@CBaseFilter@@UAGJ_J@Z	RELOCATION_MATCH	?Run@CBaseFilter@@
@@ -24114,10 +24114,10 @@ address	symbol	status	leaf_given
 00cab2b0	?Skip@CEnumMediaTypes@@UAGJK@Z	RELOCATION_MATCH	?Skip@CEnumMediaTypes
 00cab370	??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	RELOCATION_MATCH	??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
 00cab6d0	??_GCBufferedReader_00cab6d0@@UAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
-00cabe00	??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z	RELOCATION_MATCH	??0CVsyncCallbackTimer@
+00cabe00	??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z	RELOCATION_MATCH	??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z
 00cabf70	??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z	RELOCATION_MATCH	??0CEnumMediaTypes
 00cac070	??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	RELOCATION_MATCH	??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
-00cac260	??0CEntryRecord_00cac260@@QAE@JJJJJ@Z	RELOCATION_MATCH	??0CBaseInputPin@
+00cac260	??0CBaseInputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	RELOCATION_MATCH	??0CBaseInputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
 00cac300	??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	RELOCATION_MATCH	??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
 00cac4a0	?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z	RELOCATION_MATCH	?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z
 00cac830	??0CBaseFilter@@QAE@PBGPAUIUnknown@@PAVCCritSec@@ABU_GUID@@@Z	RELOCATION_MATCH	??0CBaseFilter@@QAE@PBGPAUIUnknown@@PAVCCritSec@@ABU_GUID@@@Z
@@ -26822,8 +26822,8 @@ address	symbol	status	leaf_given
 01216a70	?Stop@CBaseRenderer@@UAGJXZ	RELOCATION_MATCH	Unwind@01216a70
 01216a90	?Pause@CBaseRenderer@@UAGJXZ	RELOCATION_MATCH	Unwind@01216a90
 01216ab0	?Run@CBaseRenderer@@UAGJ_J@Z	RELOCATION_MATCH	Unwind@01216ab0
-01216ad0	?GetOrCreateStateGroup@CAudioHost_00ca6a30@@QAEPAUCAIStateGroup_00ca6a30@@J@Z	RELOCATION_MATCH	Unwind@01216ad0
-01216ad8	?GetOrCreateStateGroup@CAudioHost_00ca6a30@@QAEPAUCAIStateGroup_00ca6a30@@J@Z	RELOCATION_MATCH	Unwind@01216ad8
+01216ad0	?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z	RELOCATION_MATCH	Unwind@01216ad0
+01216ad8	?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z	RELOCATION_MATCH	Unwind@01216ad8
 01216af0	?PrepareReceive@CBaseRenderer@@UAEJPAUIMediaSample@@@Z	RELOCATION_MATCH	Unwind@01216af0
 01216af8	?PrepareReceive@CBaseRenderer@@UAEJPAUIMediaSample@@@Z	RELOCATION_MATCH	Unwind@01216af8
 01216b10	?Receive@CBaseRenderer@@UAEJPAUIMediaSample@@@Z	RELOCATION_MATCH	Unwind@01216b10
@@ -26837,7 +26837,7 @@ address	symbol	status	leaf_given
 01216ba0	?SetSyncSource@CBaseFilter@@UAGJPAUIReferenceClock@@@Z	RELOCATION_MATCH	Unwind@01216ba0
 01216bc0	?GetSyncSource@CBaseFilter@@UAGJPAPAUIReferenceClock@@@Z	RELOCATION_MATCH	Unwind@01216bc0
 01216be0	?JoinFilterGraph@CBaseFilter@@UAGJPAUIFilterGraph@@PBG@Z	RELOCATION_MATCH	Unwind@01216be0
-01216c00	??1CTCGraphicAppearanceAnimatedMesh_00ca7a20@@QAE@XZ	RELOCATION_MATCH	Unwind@01216c00
+01216c00	??1CEnumPins@@UAE@XZ	RELOCATION_MATCH	Unwind@01216c00
 01216c20	??1CBasePin@@UAE@XZ	RELOCATION_MATCH	Unwind@01216c20
 01216c28	??1CBasePin@@UAE@XZ	RELOCATION_MATCH	Unwind@01216c28
 01216c40	?ReceiveConnection@CBasePin@@UAGJPAUIPin@@PBU_AMMediaType@@@Z	RELOCATION_MATCH	Unwind@01216c40
@@ -26853,7 +26853,7 @@ address	symbol	status	leaf_given
 01216da0	?Decommit@CBaseAllocator@@UAGJXZ	RELOCATION_MATCH	Unwind@01216da0
 01216dc0	??1CMemAllocator@@UAE@XZ	RELOCATION_MATCH	Unwind@01216dc0
 01216de0	??1CVolume_00caa790@@UAE@XZ	RELOCATION_MATCH	Unwind@01216de0
-01216e60	??1CJoystickDX@@UAE@XZ	RELOCATION_MATCH	Unwind@01216e60
+01216e60	??1CBaseFilter@@UAE@XZ	RELOCATION_MATCH	Unwind@01216e60
 01216e80	?CollectPartStatus_00caab30@@YGJAAUCPrimitivePart_00caab30@@@Z	RELOCATION_MATCH	Unwind@01216e80
 01216ea0	?ResumeAllSounds@CAudioBank_00caabe0@@SGJPAUCBankState_00caabe0@@@Z	RELOCATION_MATCH	Unwind@01216ea0
 01216ec0	?Run@CBaseFilter@@UAGJ_J@Z	RELOCATION_MATCH	Unwind@01216ec0
@@ -26869,7 +26869,7 @@ address	symbol	status	leaf_given
 01216fc0	?AsynchronousBlockOutputPin@CDynamicOutputPin@@IAEJPAX@Z	RELOCATION_MATCH	Unwind@01216fc0
 01216fe0	?ChangeMediaType@CDynamicOutputPin@@QAEJPBVCMediaType@@@Z	RELOCATION_MATCH	Unwind@01216fe0
 01217000	?ReleaseBuffer@CBaseAllocator@@UAGJPAUIMediaSample@@@Z	RELOCATION_MATCH	Unwind@01217000
-01217020	??0CVsyncCallbackTimer_00cabe00@@QAE@PAUCSource_00cabe00@@PBU0@@Z	RELOCATION_MATCH	Unwind@01217020
+01217020	??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z	RELOCATION_MATCH	Unwind@01217020
 01217040	?Clone@CEnumPins@@UAGJPAPAUIEnumPins@@@Z	RELOCATION_MATCH	Unwind@01217040
 01217060	?Clone@CEnumMediaTypes@@UAGJPAPAUIEnumMediaTypes@@@Z	RELOCATION_MATCH	Unwind@01217060
 01217080	??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	RELOCATION_MATCH	Unwind@01217080
@@ -33298,3 +33298,21 @@ address	symbol	status	leaf_given
 00e9fba0	??_GCV_IntroductionToTrophiesScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCV_IntroductionToTrophiesScript@NScript@@UAEPAXI@Z
 0053c9bc	??1?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ
 005f8197	?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ
+00ca53c0	?QueryInterface@CBaseInputPin@@UAGJABU_GUID@@PAPAX@Z	RELOCATION_MATCH	?QueryInterface@CBaseInputPin@@UAGJABU_GUID@@PAPAX@Z
+00ca53f0	?AddRef@CBaseInputPin@@UAGKXZ	RELOCATION_MATCH	?AddRef@CBaseInputPin@@UAGKXZ
+00ca71e0	??_GCRendererInputPin@@UAEPAXI@Z	RELOCATION_MATCH	??_GCRendererInputPin@@UAEPAXI@Z
+00ca7340	??_GCBaseRenderer@@UAEPAXI@Z	RELOCATION_MATCH	??_GCBaseRenderer@@UAEPAXI@Z
+00ca73d0	??_GCBaseVideoRenderer@@UAEPAXI@Z	RELOCATION_MATCH	??_GCBaseVideoRenderer@@UAEPAXI@Z
+00caa290	?SetProperties@CMemAllocator@@UAGJPAU_AllocatorProperties@@0@Z	RELOCATION_MATCH	?SetProperties@CMemAllocator@@UAGJPAU_AllocatorProperties@@0@Z
+00caaf90	??_GCEnumPins@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEnumPins@@UAEPAXI@Z
+00cab750	??_GCDynamicOutputPin@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDynamicOutputPin@@UAEPAXI@Z
+00cabc60	??_GCMemAllocator@@UAEPAXI@Z	RELOCATION_MATCH	??_GCMemAllocator@@UAEPAXI@Z
+00a3bd00	?QueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z	MATCH	?QueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z
+00ca6170	?QueryInterface@CBaseInputPin@@W3AGJABU_GUID@@PAPAX@Z	RELOCATION_MATCH	?QueryInterface@CBaseInputPin@@W3AGJABU_GUID@@PAPAX@Z
+00ca6180	?AddRef@CBaseInputPin@@W3AGKXZ	RELOCATION_MATCH	?AddRef@CBaseInputPin@@W3AGKXZ
+00ca6190	?Release@CBaseInputPin@@W3AGKXZ	RELOCATION_MATCH	?Release@CBaseInputPin@@W3AGKXZ
+00caa720	?QueryInterface@CDynamicOutputPin@@W3AGJABU_GUID@@PAPAX@Z	RELOCATION_MATCH	?QueryInterface@CDynamicOutputPin@@W3AGJABU_GUID@@PAPAX@Z
+00caa730	?AddRef@CDynamicOutputPin@@W3AGKXZ	RELOCATION_MATCH	?AddRef@CDynamicOutputPin@@W3AGKXZ
+00caa740	?Release@CDynamicOutputPin@@W3AGKXZ	RELOCATION_MATCH	?Release@CDynamicOutputPin@@W3AGKXZ
+00caa770	?Release@CDynamicOutputPin@@WJE@AGKXZ	RELOCATION_MATCH	?Release@CDynamicOutputPin@@WJE@AGKXZ
+00ca7210	?Receive@CRendererInputPin@@UAGJPAUIMediaSample@@@Z	RELOCATION_MATCH	?Receive@CRendererInputPin@@UAGJPAUIMediaSample@@@Z

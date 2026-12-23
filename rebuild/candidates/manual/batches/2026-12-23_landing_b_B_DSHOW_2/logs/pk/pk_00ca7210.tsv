@@ -1,0 +1,12 @@
+# leaf ?Receive@CRendererInputPin@@UAGJPAUIMediaSample@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Lock@CCritSec@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Unlock@CCritSec@@QAEXXZ
+EQ	EQ	00ca48a0	a,b	pickany	22	22	y	y	??0CAutoLock@@QAE@PAVCCritSec@@@Z
+EQ	EQ	00ca48c0	b,c	pickany	10	10	n	n	??1CAutoLock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?IsStopped@CBasePin@@QAEHXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?IsFlushing@CBaseInputPin@@QAEHXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsEndOfStreamDelivered@CBaseRenderer@@QAEHXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsStreaming@CBaseRenderer@@QAEHXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1316
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1317
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Receive@CRendererInputPin@@UAGJPAUIMediaSample@@@Z

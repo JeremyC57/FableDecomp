@@ -1,0 +1,6 @@
+# leaf ??_GCEnumPins@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00ca7a10	b,c	pickany	5	5	n	n	??1?$CGenericList@VCBasePin@@@@QAE@XZ
+EQ	EQ	00ca7a20	a,b,c	strong	88	88	y	y	??1CEnumPins@@UAE@XZ
+EQ	ADDR_CONFLICT(NEQ)	01216c00	c	strong	88	11	y	y	??1CEnumPins@@UAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1437
+EQ	EQ	01216c0b	a2	static	10	-	n	y	__ehhandler$??1CEnumPins@@UAE@XZ

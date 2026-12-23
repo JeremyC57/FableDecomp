@@ -1,0 +1,19 @@
+# leaf ??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z  source_a=yes  
+EQ	EQ	00ca4870	b,c	pickany	8	8	n	n	??1CCritSec@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0CCritSec@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetReconnectWhenActive@CBasePin@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??0CBaseOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+EQ	EQ	00ca85e0	b,c	pickany	5	5	n	n	??1CBaseOutputPin@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?Initialize@CDynamicOutputPin@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IUnknown@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IPinFlowControl@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1479
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L1480
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+EQ	EQ	00cab750	b,c	pickany	30	30	n	y	??_GCDynamicOutputPin@@UAEPAXI@Z
+EQ	EQ	00caa720	c	pickany	10	10	n	y	?QueryInterface@CDynamicOutputPin@@W3AGJABU_GUID@@PAPAX@Z
+EQ	EQ	00caa730	c	pickany	10	10	n	y	?AddRef@CDynamicOutputPin@@W3AGKXZ
+EQ	EQ	00caa740	c	pickany	10	10	n	y	?Release@CDynamicOutputPin@@W3AGKXZ
+NOHOME_EQ	NOHOME_EQ	00caa750	nohome	pickany	13	13	n	y	?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z
+NOHOME_EQ	NOHOME_EQ	00caa760	nohome	pickany	13	13	n	y	?AddRef@CDynamicOutputPin@@WJE@AGKXZ
+EQ	EQ	00caa770	c	pickany	13	13	n	y	?Release@CDynamicOutputPin@@WJE@AGKXZ

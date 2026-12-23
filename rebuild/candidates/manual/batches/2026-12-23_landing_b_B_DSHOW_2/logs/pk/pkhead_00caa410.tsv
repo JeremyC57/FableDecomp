@@ -1,0 +1,7 @@
+# leaf ??1CMemAllocator@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L408
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CMemAllocator@@UAE@XZ
+EQ	EQ	00cabc60	b,c	pickany	30	30	n	y	??_GCMemAllocator@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	y	?QueryInterface@CMemAllocator@@WM@AGJPBXPAPAX@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	y	?AddRef@CMemAllocator@@WM@AGKXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	y	?Release@CMemAllocator@@WM@AGKXZ

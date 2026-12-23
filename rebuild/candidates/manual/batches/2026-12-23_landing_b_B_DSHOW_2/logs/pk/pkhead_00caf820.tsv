@@ -1,0 +1,7 @@
+# leaf ?Set@CLockedUpdater_00caf820@@QAEJJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CScopedSectionLock@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??1CScopedSectionLock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DCoordI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4C2DCoordI@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L356
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Set@CLockedUpdater_00caf820@@QAEJJJ@Z

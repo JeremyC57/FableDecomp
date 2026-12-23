@@ -2,13 +2,20 @@
 #define FABLE_ENGINE_CDYNAMICOUTPUTPIN_PASS23_H
 #ifdef FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23
 #include "engine/CBaseOutputPin.h"
-struct IPinFlowControl : IUnknown {
+struct FABLE_AM_NOVTABLE IPinFlowControl : IUnknown {
     virtual long __stdcall Block(unsigned long,void*) = 0;
 };
 struct IGraphConfig;
 class CDynamicOutputPin : public CBaseOutputPin, public IPinFlowControl {
 public:
+#ifdef FABLE_RETAIL_CDYNAMICOUTPUTPIN_CTORS
+    // Retail opt-in (B_DSHOW_2, rows 0x00CAC300 and 0x00CAB770): amfilter.h's TCHAR and CHAR overloads, and Initialize 0x00CA9720, which both expand.
+    CDynamicOutputPin(unsigned short*,CBaseFilter*,CCritSec*,long*,const unsigned short*);
+    CDynamicOutputPin(char*,CBaseFilter*,CCritSec*,long*,const unsigned short*);
+    long Initialize();
+#else
     CDynamicOutputPin(const unsigned short*,CBaseFilter*,CCritSec*,long*,const unsigned short*);
+#endif
     ~CDynamicOutputPin();
     long __stdcall QueryInterface(const GUID&,void**);
     unsigned long __stdcall AddRef();

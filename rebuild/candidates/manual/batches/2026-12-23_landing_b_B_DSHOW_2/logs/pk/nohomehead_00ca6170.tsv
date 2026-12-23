@@ -1,0 +1,4 @@
+?AddRef@CBaseInputPin@@WIM@AGKXZ
+?QueryInterface@CBaseInputPin@@WIM@AGJABU_GUID@@PAPAX@Z
+?QueryInternalConnections@CBasePin@@UAGJPAPAUIPin@@PAK@Z
+?Release@CBaseInputPin@@WIM@AGKXZ

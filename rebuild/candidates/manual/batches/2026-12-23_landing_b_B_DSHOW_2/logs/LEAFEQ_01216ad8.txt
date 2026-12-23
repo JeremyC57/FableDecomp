@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L376 in HEAD, $L1402 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??0CAIStateGroup_00ca6a30@@QAE@PAUCAudioHost_00ca6a30@@PAJPBD@Z -> ??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z
+LEAFEQ_EH map line used: ??1CSectionLock_00ca6a30@@QAE@XZ -> ??1CAutoLock@@QAE@XZ
+LEAFEQ_EH map line used: ??_C@_01JPJNBJEM@I?$AA@ -> ??_C@_15LNJDIFMI@?$AAI?$AAn?$AA?$AA@
+LEAFEQ_EH map line used: ?GetOrCreateStateGroup@CAudioHost_00ca6a30@@QAEPAUCAIStateGroup_00ca6a30@@J@Z -> ?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
+LEAFEQ_EH map line used: __ehhandler$?GetOrCreateStateGroup@CAudioHost_00ca6a30@@QAEPAUCAIStateGroup_00ca6a30@@J@Z -> __ehhandler$?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 207 bytes, 2 tied and 0 named sections, 73 bytes, 18 relocations, 5 map lines used)

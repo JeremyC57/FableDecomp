@@ -1,0 +1,14 @@
+# leaf ??1CBaseRenderer@@UAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00ca4870	b,c	pickany	8	8	n	n	??1CCritSec@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1443
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1444
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1445
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1446
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1447
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L1448
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L1449
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CBaseRenderer@@UAE@XZ
+EQ	EQ	00ca7340	b,c	pickany	30	30	n	y	??_GCBaseRenderer@@UAEPAXI@Z
+NOHOME_EQ	NOHOME_EQ	00ca6340	nohome	pickany	10	10	n	y	?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z
+NOHOME_EQ	NOHOME_EQ	00ca6350	nohome	pickany	10	10	n	y	?AddRef@CBaseFilter@@W3AGKXZ
+NOHOME_EQ	NOHOME_EQ	00ca6360	nohome	pickany	10	10	n	y	?Release@CBaseFilter@@W3AGKXZ

@@ -1,0 +1,138 @@
+00a3b510	?AddRef@CBaseVideoRenderer@@UAGKXZ	booked addr EQ (00a3bd10, reached)
+00a3b510	?AddRef@CBaseVideoRenderer@@W3AGKXZ	booked addr EQ (00a3bd40, reached)
+00a3b510	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ	booked addr EQ (00a3bd70, reached)
+00a3b510	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ	booked addr EQ (00a3bda0, reached)
+00a3b510	?QueryInterface@CBaseVideoRenderer@@W3AGJABU_GUID@@PAPAX@Z	booked addr EQ (00a3bd30, reached)
+00a3b510	?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00a3bd60, reached)
+00a3b510	?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00a3bd90, reached)
+00a3b510	?Release@CBaseVideoRenderer@@UAGKXZ	booked addr EQ (00a3bd20, reached)
+00a3b510	?Release@CBaseVideoRenderer@@W3AGKXZ	booked addr EQ (00a3bd50, reached)
+00a3b510	?Release@CBaseVideoRenderer@@WNE@AGKXZ	booked addr EQ (00a3bd80, reached)
+00a3b510	?Release@CBaseVideoRenderer@@WNI@AGKXZ	booked addr EQ (00a3bdb0, reached)
+00a3b970	?AddRef@CBaseVideoRenderer@@UAGKXZ	booked addr EQ (00a3bd10, reached)
+00a3b970	?AddRef@CBaseVideoRenderer@@W3AGKXZ	booked addr EQ (00a3bd40, reached)
+00a3b970	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ	booked addr EQ (00a3bd70, reached)
+00a3b970	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ	booked addr EQ (00a3bda0, reached)
+00a3b970	?QueryInterface@CBaseVideoRenderer@@W3AGJABU_GUID@@PAPAX@Z	booked addr EQ (00a3bd30, reached)
+00a3b970	?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00a3bd60, reached)
+00a3b970	?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00a3bd90, reached)
+00a3b970	?Release@CBaseVideoRenderer@@UAGKXZ	booked addr EQ (00a3bd20, reached)
+00a3b970	?Release@CBaseVideoRenderer@@W3AGKXZ	booked addr EQ (00a3bd50, reached)
+00a3b970	?Release@CBaseVideoRenderer@@WNE@AGKXZ	booked addr EQ (00a3bd80, reached)
+00a3b970	?Release@CBaseVideoRenderer@@WNI@AGKXZ	booked addr EQ (00a3bdb0, reached)
+00a3bd00	??1CTexture@@QAE@XZ	listed: unbooked, unreached
+00a3bd00	??_GCTexture@@QAEPAXI@Z	listed: unbooked, unreached
+00a3bdc0	??1CTexture@@QAE@XZ	listed: unbooked, unreached
+00a3bdc0	??_GCTexture@@QAEPAXI@Z	listed: unbooked, unreached
+00a3bdc0	?AddRef@CBaseVideoRenderer@@UAGKXZ	booked addr EQ (00a3bd10, reached)
+00a3bdc0	?AddRef@CBaseVideoRenderer@@W3AGKXZ	booked addr EQ (00a3bd40, reached)
+00a3bdc0	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ	booked addr EQ (00a3bd70, reached)
+00a3bdc0	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ	booked addr EQ (00a3bda0, reached)
+00a3bdc0	?QueryInterface@CBaseVideoRenderer@@W3AGJABU_GUID@@PAPAX@Z	booked addr EQ (00a3bd30, reached)
+00a3bdc0	?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00a3bd60, reached)
+00a3bdc0	?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00a3bd90, reached)
+00a3bdc0	?Release@CBaseVideoRenderer@@UAGKXZ	booked addr EQ (00a3bd20, reached)
+00a3bdc0	?Release@CBaseVideoRenderer@@W3AGKXZ	booked addr EQ (00a3bd50, reached)
+00a3bdc0	?Release@CBaseVideoRenderer@@WNE@AGKXZ	booked addr EQ (00a3bd80, reached)
+00a3bdc0	?Release@CBaseVideoRenderer@@WNI@AGKXZ	booked addr EQ (00a3bdb0, reached)
+00ca48a0	?IsEndOfStreamDelivered@CBaseRenderer@@QAEHXZ	listed: unbooked, unreached
+00ca48a0	?IsFlushing@CBaseInputPin@@QAEHXZ	listed: unbooked, unreached
+00ca48a0	?IsStopped@CBasePin@@QAEHXZ	listed: unbooked, unreached
+00ca48a0	?IsStreaming@CBaseRenderer@@QAEHXZ	listed: unbooked, unreached
+00ca48a0	?Unlock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+00ca48c0	?Lock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+00ca48c0	?Unlock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+00ca4f40	?AddRef@CBaseInputPin@@WIM@AGKXZ	booked addr EQ (00ca61b0, reached)
+00ca4f40	?QueryInterface@CBaseInputPin@@WIM@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00ca61a0, reached)
+00ca4f40	?Release@CBaseInputPin@@WIM@AGKXZ	booked addr EQ (00ca61c0, reached)
+00ca53c0	?AddRef@CBaseInputPin@@WIM@AGKXZ	booked addr EQ (00ca61b0, unreached)
+00ca53c0	?QueryInterface@CBaseInputPin@@WIM@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00ca61a0, unreached)
+00ca53c0	?Release@CBaseInputPin@@WIM@AGKXZ	booked addr EQ (00ca61c0, unreached)
+00ca53f0	?AddRef@CBaseInputPin@@WIM@AGKXZ	booked addr EQ (00ca61b0, unreached)
+00ca53f0	?QueryInterface@CBaseInputPin@@WIM@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00ca61a0, unreached)
+00ca53f0	?Release@CBaseInputPin@@WIM@AGKXZ	booked addr EQ (00ca61c0, unreached)
+00ca5510	?AddRef@CBaseInputPin@@WIM@AGKXZ	booked addr EQ (00ca61b0, unreached)
+00ca5510	?QueryInterface@CBaseInputPin@@WIM@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00ca61a0, unreached)
+00ca5510	?Release@CBaseInputPin@@WIM@AGKXZ	booked addr EQ (00ca61c0, unreached)
+00ca6080	??8@YAHABU_GUID@@0@Z	listed: unbooked, unreached
+00ca6080	?IsEqualGUID@@YAHABU_GUID@@0@Z	listed: unbooked, unreached
+00ca6370	?AddRef@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6350, reached)
+00ca6370	?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z	booked addr EQ (00ca6340, reached)
+00ca6370	?Release@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6360, reached)
+00ca6a30	?Lock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+00ca6a30	?Unlock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+00ca71e0	?AddRef@CBaseInputPin@@WIM@AGKXZ	booked addr EQ (00ca61b0, unreached)
+00ca71e0	?QueryInterface@CBaseInputPin@@WIM@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00ca61a0, unreached)
+00ca71e0	?Release@CBaseInputPin@@WIM@AGKXZ	booked addr EQ (00ca61c0, unreached)
+00ca7310	?AddRef@CBaseVideoRenderer@@UAGKXZ	booked addr EQ (00a3bd10, reached)
+00ca7310	?AddRef@CBaseVideoRenderer@@W3AGKXZ	booked addr EQ (00a3bd40, reached)
+00ca7310	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ	booked addr EQ (00a3bd70, reached)
+00ca7310	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ	booked addr EQ (00a3bda0, reached)
+00ca7310	?QueryInterface@CBaseVideoRenderer@@W3AGJABU_GUID@@PAPAX@Z	booked addr EQ (00a3bd30, reached)
+00ca7310	?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00a3bd60, reached)
+00ca7310	?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00a3bd90, reached)
+00ca7310	?Release@CBaseVideoRenderer@@UAGKXZ	booked addr EQ (00a3bd20, reached)
+00ca7310	?Release@CBaseVideoRenderer@@W3AGKXZ	booked addr EQ (00a3bd50, reached)
+00ca7310	?Release@CBaseVideoRenderer@@WNE@AGKXZ	booked addr EQ (00a3bd80, reached)
+00ca7310	?Release@CBaseVideoRenderer@@WNI@AGKXZ	booked addr EQ (00a3bdb0, reached)
+00ca7340	?AddRef@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6350, reached)
+00ca7340	?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z	booked addr EQ (00ca6340, reached)
+00ca7340	?Release@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6360, reached)
+00ca73d0	?AddRef@CBaseVideoRenderer@@UAGKXZ	booked addr EQ (00a3bd10, reached)
+00ca73d0	?AddRef@CBaseVideoRenderer@@W3AGKXZ	booked addr EQ (00a3bd40, reached)
+00ca73d0	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ	booked addr EQ (00a3bd70, reached)
+00ca73d0	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ	booked addr EQ (00a3bda0, reached)
+00ca73d0	?QueryInterface@CBaseVideoRenderer@@W3AGJABU_GUID@@PAPAX@Z	booked addr EQ (00a3bd30, reached)
+00ca73d0	?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00a3bd60, reached)
+00ca73d0	?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00a3bd90, reached)
+00ca73d0	?Release@CBaseVideoRenderer@@UAGKXZ	booked addr EQ (00a3bd20, reached)
+00ca73d0	?Release@CBaseVideoRenderer@@W3AGKXZ	booked addr EQ (00a3bd50, reached)
+00ca73d0	?Release@CBaseVideoRenderer@@WNE@AGKXZ	booked addr EQ (00a3bd80, reached)
+00ca73d0	?Release@CBaseVideoRenderer@@WNI@AGKXZ	booked addr EQ (00a3bdb0, reached)
+00ca98e0	?Lock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+00ca98e0	?Unlock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+00cab750	?AddRef@CDynamicOutputPin@@WJE@AGKXZ	booked addr EQ (00caa760, reached)
+00cab750	?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00caa750, reached)
+00cab770	?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00caa750, reached)
+00cabe00	??0IEnumPins@@QAE@XZ	listed: unbooked, unreached
+00cabe00	??0IUnknown@@QAE@XZ	listed: unbooked, unreached
+00cac260	??0IMemInputPin@@QAE@XZ	listed: unbooked, unreached
+00cac260	??0IUnknown@@QAE@XZ	listed: unbooked, unreached
+00cac300	?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00caa750, reached)
+00caf820	?Lock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+00caf820	?Unlock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+012169f0	?AddRef@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6350, reached)
+012169f0	?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z	booked addr EQ (00ca6340, reached)
+012169f0	?Release@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6360, reached)
+012169f8	?AddRef@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6350, reached)
+012169f8	?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z	booked addr EQ (00ca6340, reached)
+012169f8	?Release@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6360, reached)
+01216a03	?AddRef@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6350, reached)
+01216a03	?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z	booked addr EQ (00ca6340, reached)
+01216a03	?Release@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6360, reached)
+01216a0e	?AddRef@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6350, reached)
+01216a0e	?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z	booked addr EQ (00ca6340, reached)
+01216a0e	?Release@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6360, reached)
+01216a19	?AddRef@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6350, reached)
+01216a19	?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z	booked addr EQ (00ca6340, reached)
+01216a19	?Release@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6360, reached)
+01216a24	?AddRef@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6350, reached)
+01216a24	?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z	booked addr EQ (00ca6340, reached)
+01216a24	?Release@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6360, reached)
+01216a32	?AddRef@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6350, reached)
+01216a32	?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z	booked addr EQ (00ca6340, reached)
+01216a32	?Release@CBaseFilter@@W3AGKXZ	booked addr EQ (00ca6360, reached)
+01216ad0	?Lock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+01216ad0	?Unlock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+01216ad8	?Lock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+01216ad8	?Unlock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+01216d00	?Lock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+01216d00	?Unlock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+01216fa0	?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00caa750, reached)
+01216fa8	?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00caa750, reached)
+01217020	??0IEnumPins@@QAE@XZ	listed: unbooked, unreached
+01217020	??0IUnknown@@QAE@XZ	listed: unbooked, unreached
+012170c0	?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00caa750, reached)
+012170c8	?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z	booked addr EQ (00caa750, reached)
+012172c0	?Lock@CCritSec@@QAEXXZ	listed: unbooked, unreached
+012172c0	?Unlock@CCritSec@@QAEXXZ	listed: unbooked, unreached

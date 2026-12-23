@@ -1,0 +1,80 @@
+addr       parity           behav  name
+00ca48a0   RELOCATION_MATCH PASS   CAutoLock
+00ca6620   RELOCATION_MATCH PASS   GetState
+00ca7620   MATCH            PASS   GetClassID
+00ca8590   MATCH            PASS   Notify
+00caaf90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cac260   RELOCATION_MATCH PASS   CBaseInputPin
+01216a03   RELOCATION_MATCH PASS   Unwind@01216a03
+01216a24   RELOCATION_MATCH PASS   Unwind@01216a24
+01216ad8   RELOCATION_MATCH PASS   Unwind@01216ad8
+01216dc0   RELOCATION_MATCH PASS   Unwind@01216dc0
+01216fa8   RELOCATION_MATCH PASS   Unwind@01216fa8
+012170c8   RELOCATION_MATCH PASS   Unwind@012170c8
+
+WINS: 12
+  00ca48a0 RELOCATION_MATCH CAutoLock::??0CAutoLock@@QAE@PAVCCritSec@@@Z
+  00ca6620 RELOCATION_MATCH CBaseRenderer::?GetState@CBaseRenderer@@UAGJKPAW4_FilterState@@@Z
+  00ca7620 MATCH CBaseFilter::?GetClassID@CBaseFilter@@UAGJPAU_GUID@@@Z
+  00ca8590 MATCH CBasePin::?Notify@CBasePin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z
+  00caaf90 RELOCATION_MATCH CEnumPins::??_GCEnumPins@@UAEPAXI@Z
+  00cac260 RELOCATION_MATCH CBaseInputPin::??0CBaseInputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  01216a03 RELOCATION_MATCH _global::??1CBaseRenderer@@UAE@XZ
+  01216a24 RELOCATION_MATCH _global::??1CBaseRenderer@@UAE@XZ
+  01216ad8 RELOCATION_MATCH _global::?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
+  01216dc0 RELOCATION_MATCH _global::??1CMemAllocator@@UAE@XZ
+  01216fa8 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  012170c8 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+addr       parity           behav  name
+00ca48c0   RELOCATION_MATCH PASS   ~CAutoLock
+00ca6a30   RELOCATION_MATCH PASS   GetPin
+00ca77f0   RELOCATION_MATCH PASS   QueryFilterInfo
+00ca8ec0   MATCH            PASS   GetAllocatorRequirements
+00cabc60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+012169f0   RELOCATION_MATCH PASS   Unwind@012169f0
+01216a0e   RELOCATION_MATCH PASS   Unwind@01216a0e
+01216a32   RELOCATION_MATCH PASS   Unwind@01216a32
+01216c00   RELOCATION_MATCH PASS   Unwind@01216c00
+01216e60   RELOCATION_MATCH PASS   Unwind@01216e60
+01217020   RELOCATION_MATCH PASS   Unwind@01217020
+012172c0   RELOCATION_MATCH PASS   Unwind@012172c0
+
+WINS: 12
+  00ca48c0 RELOCATION_MATCH CAutoLock::??1CAutoLock@@QAE@XZ
+  00ca6a30 RELOCATION_MATCH CBaseRenderer::?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
+  00ca77f0 RELOCATION_MATCH CBaseFilter::?QueryFilterInfo@CBaseFilter@@UAGJPAU_FilterInfo@@@Z
+  00ca8ec0 MATCH CBaseInputPin::?GetAllocatorRequirements@CBaseInputPin@@UAGJPAU_AllocatorProperties@@@Z
+  00cabc60 RELOCATION_MATCH CMemAllocator::??_GCMemAllocator@@UAEPAXI@Z
+  012169f0 RELOCATION_MATCH _global::??1CBaseRenderer@@UAE@XZ
+  01216a0e RELOCATION_MATCH _global::??1CBaseRenderer@@UAE@XZ
+  01216a32 RELOCATION_MATCH _global::??1CBaseRenderer@@UAE@XZ
+  01216c00 RELOCATION_MATCH _global::??1CEnumPins@@UAE@XZ
+  01216e60 RELOCATION_MATCH _global::??1CBaseFilter@@UAE@XZ
+  01217020 RELOCATION_MATCH _global::??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z
+  012172c0 RELOCATION_MATCH _global::?Set@CLockedUpdater_00caf820@@QAEJJJ@Z
+addr       parity           behav  name
+00ca5510   MATCH            PASS   Release
+00ca73d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ca7a20   RELOCATION_MATCH PASS   ~CEnumPins
+00caaac0   RELOCATION_MATCH PASS   ~CBaseFilter
+00cabe00   WARN RELOC_NAME: ??0CBaseList@@QAE@PAG@Z -> 00cb12e0 labelled 'SRecord_00cb12e0::SRecord_00cb12e0'
+00cabe00   RELOCATION_MATCH PASS   CEnumPins
+012169f8   RELOCATION_MATCH PASS   Unwind@012169f8
+01216a19   RELOCATION_MATCH PASS   Unwind@01216a19
+01216ad0   RELOCATION_MATCH PASS   Unwind@01216ad0
+01216d00   RELOCATION_MATCH PASS   Unwind@01216d00
+01216fa0   RELOCATION_MATCH PASS   Unwind@01216fa0
+012170c0   RELOCATION_MATCH PASS   Unwind@012170c0
+
+WINS: 11
+  00ca5510 MATCH CBaseInputPin::?Release@CBaseInputPin@@UAGKXZ
+  00ca73d0 RELOCATION_MATCH CBaseVideoRenderer::??_GCBaseVideoRenderer@@UAEPAXI@Z
+  00ca7a20 RELOCATION_MATCH CEnumPins::??1CEnumPins@@UAE@XZ
+  00caaac0 RELOCATION_MATCH CBaseFilter::??1CBaseFilter@@UAE@XZ
+  00cabe00 RELOCATION_MATCH CEnumPins::??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z
+  012169f8 RELOCATION_MATCH _global::??1CBaseRenderer@@UAE@XZ
+  01216a19 RELOCATION_MATCH _global::??1CBaseRenderer@@UAE@XZ
+  01216ad0 RELOCATION_MATCH _global::?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
+  01216d00 RELOCATION_MATCH _global::?StartUsingOutputPin@CDynamicOutputPin@@UAEJXZ
+  01216fa0 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  012170c0 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z

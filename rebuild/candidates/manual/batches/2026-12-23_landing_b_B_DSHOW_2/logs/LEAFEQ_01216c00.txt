@@ -1,0 +1,9 @@
+LEAFEQ_SITE 01216c00 section 1 +0x7: ??1CMember_00ca7a20@@QAE@XZ -> ??1?$CGenericList@VCBasePin@@@@QAE@XZ, retail 0x00ca7a10; elsewhere ??1CBaseList@@QAE@XZ, at HEAD 0x00cb1890
+LEAFEQ_SITE lines used: 1 of 1
+LEAFEQ_EH funclet: label $L333 in HEAD, $L1437 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CMember_00ca7a20@@QAE@XZ -> ??1CBaseList@@QAE@XZ
+LEAFEQ_EH map line used: ??1CTCGraphicAppearanceAnimatedMesh_00ca7a20@@QAE@XZ -> ??1CEnumPins@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CTCGraphicAppearanceAnimatedMesh_00ca7a20@@6B@ -> ??_7CEnumPins@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CTCGraphicAppearanceAnimatedMesh_00ca7a20@@QAE@XZ -> __ehhandler$??1CEnumPins@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 88 bytes, 2 tied and 0 named sections, 57 bytes, 11 relocations, 4 map lines used)

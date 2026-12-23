@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca6370.cpp: new local class IDispatch (no shared header)
+NOTE	rebuild/src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca6370.cpp: new local class IMediaPosition (no shared header)
+NOTE	rebuild/src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca6370.cpp: new local class IMediaSeeking (no shared header)
+NOTE	rebuild/src/compiled/00/ca/CBaseFilter_QueryFilterInfo_00ca77f0.cpp: new local class IFilterGraph (no shared header)
+NOTE	rebuild/src/compiled/00/ca/CBaseFilter_QueryFilterInfo_00ca77f0.cpp: new local class _FilterInfo (no shared header)
