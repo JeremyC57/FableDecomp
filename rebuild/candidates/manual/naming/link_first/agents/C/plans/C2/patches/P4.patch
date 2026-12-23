@@ -1,0 +1,222 @@
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage1_Init_00d167c0.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage1_Init_00d167c0.cpp
+@@ -33,6 +33,7 @@
+ #include "engine/CCountedPointer.h"
+ #include "engine/C3DVector.h"
+ 
++class CScriptThing;                                  // the retail by-value parameter type (only named here; both PDBs)
+ struct CScriptThingRuntime {
+     virtual ~CScriptThingRuntime(); // CScriptThing RTTI slot 0, 0x004AB170
+     CCountedPointer<CScriptThingRuntime> PImp;        // +0x04 Data, +0x08 Info
+@@ -162,14 +163,14 @@
+ namespace NScript {
+ class CQ_BountyHuntScript {
+ public:
+-    void WatchForHostage1Killed(CScriptThingRuntime thing);
++    void WatchForHostage1Killed(CScriptThing thing);
+     void Add(CSpawnedFuncPhase3* function, const CCharString& name); // 0x00CB7E50; observed function at +4, name at +8
+ public:
+     class CBH_Hostage1;              // the entity class below (naming wave 35)
+ };
+ }
+ using NScript::CQ_BountyHuntScript;
+-typedef void (CQ_BountyHuntScript::*SpawnedScriptCallback)(CScriptThingRuntime);
++typedef void (CQ_BountyHuntScript::*SpawnedScriptCallback)(CScriptThing);
+ struct CSpawnedFuncPhase3 : CSpawnedFuncBase {
+     SpawnedScriptCallback Func;
+     CQ_BountyHuntScript* PClass;
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_Init_00d16bb0.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_Init_00d16bb0.cpp
+@@ -35,6 +35,7 @@
+     CCPPointerImp() : Data(0), Info(0) {}
+     CCPPointerImp(const CCPPointerImp& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+ };
++class CScriptThing;                                  // the retail by-value parameter type (only named here; both PDBs)
+ struct CScriptThingRuntime {
+     virtual ~CScriptThingRuntime(); // CScriptThing RTTI slot 0, 0x004AB170
+     CCPPointerImp PImp;
+@@ -165,14 +166,14 @@
+ namespace NScript {
+ class CQ_BountyHuntScript {
+ public:
+-    void WatchForHostage2Killed(CScriptThingRuntime thing);
++    void WatchForHostage2Killed(CScriptThing thing);
+     void Add(CSpawnedFuncPhase3* function, const CCharString& name); // 0x00CB7E50; observed function at +4, name at +8
+ public:
+     class CBH_Hostage2;              // the entity class below (naming wave 35)
+ };
+ }
+ using NScript::CQ_BountyHuntScript;
+-typedef void (CQ_BountyHuntScript::*SpawnedScriptCallback)(CScriptThingRuntime);
++typedef void (CQ_BountyHuntScript::*SpawnedScriptCallback)(CScriptThing);
+ struct CSpawnedFuncPhase3 : CSpawnedFuncBase {
+     SpawnedScriptCallback Func;
+     CQ_BountyHuntScript* PClass;
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangLeader_Init_00d16dc0.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangLeader_Init_00d16dc0.cpp
+@@ -73,7 +73,9 @@
+ #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+ #include "engine/CSpawnedFuncBase.h"
+ 
+-struct CSpawnedFuncBounty;
++template <class T, class P1> struct CSpawnedFunc1;
++namespace NScript { class CQ_BountyHuntScript; }
++typedef CSpawnedFunc1<NScript::CQ_BountyHuntScript, CScriptThing> CSpawnedFuncBounty;   // the retail instantiation; short name used below
+ namespace NScript {
+ class CQ_BountyHuntScript {
+ public:
+@@ -86,12 +88,12 @@
+ }
+ using NScript::CQ_BountyHuntScript;
+ typedef void (CQ_BountyHuntScript::*SpawnedScriptCallback)(CScriptThing);
+-struct CSpawnedFuncBounty : CSpawnedFuncBase {
++template <class T, class P1> struct CSpawnedFunc1 : CSpawnedFuncBase {
+     SpawnedScriptCallback Func;
+     CQ_BountyHuntScript* PClass;
+     CScriptThingStored Par1;
+     virtual void SuspendableProcess(); // vtable 0x012CA5E0
+-    CSpawnedFuncBounty(const CCharString& name, unsigned long id,
++    CSpawnedFunc1(const CCharString& name, unsigned long id,
+                        SpawnedScriptCallback func, CQ_BountyHuntScript* owner,
+                        CScriptThingRuntime par1);
+ };
+@@ -123,7 +125,7 @@
+ FABLE_STATIC_ASSERT(offsetof(CBH_GangLeader, HealthCurrent) == 0x28);
+ #endif
+ 
+-CSpawnedFuncBounty::CSpawnedFuncBounty(const CCharString& name, unsigned long id,
++template <class T, class P1> CSpawnedFunc1<T, P1>::CSpawnedFunc1(const CCharString& name, unsigned long id,
+                                        SpawnedScriptCallback func, CQ_BountyHuntScript* owner,
+                                        CScriptThingRuntime par1)
+     : CSpawnedFuncBase(name, id), Func(func), PClass(owner), Par1(par1)
+--- a/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingZombieAttackerBoss_Main_00e0e2e0.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingZombieAttackerBoss_Main_00e0e2e0.cpp
+@@ -147,7 +147,7 @@
+ }
+ using NScript::CQ_UndeadRisingScript;
+ typedef void (CQ_UndeadRisingScript::*SpawnedThingCallback)(CScriptThing);
+-struct CSpawnedFunc1 : CSpawnedFuncBase {               // CSpawnedFunc1<CQ_UndeadRisingScript, CScriptThing>, vtable 0x012E0088
++template <class T, class P1> struct CSpawnedFunc1 : CSpawnedFuncBase {               // CSpawnedFunc1<CQ_UndeadRisingScript, CScriptThing>, vtable 0x012E0088
+     SpawnedThingCallback   Func;                        // +0x34
+     CQ_UndeadRisingScript* PClass;                      // +0x38
+     CScriptThing           Par1;                        // +0x3c
+@@ -193,7 +193,7 @@
+     }
+     if (IsActiveThreadTerminating())
+         return;
+-    ParentClass->AddSpawnedFunction(new CSpawnedFunc1(CCharString("ParentClass.") + CCharString("LookAfterHealth"), 0,
++    ParentClass->AddSpawnedFunction(new CSpawnedFunc1<NScript::CQ_UndeadRisingScript, CScriptThing>(CCharString("ParentClass.") + CCharString("LookAfterHealth"), 0,
+                                        &CQ_UndeadRisingScript::LookAfterHealth, ParentClass, Me), CCharString(""));
+     if (handle.IsValid())
+         handle.Release();
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_BanditHireSetup_00f081e0.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_BanditHireSetup_00f081e0.cpp
+@@ -92,7 +92,7 @@
+ namespace NScript {
+ class CQ_AmbushTradersScript : public CQuestScriptBase {
+ public:
+-    void WatchForBanditSpeechMarkers(CScriptThingParam bandit);   // 0x00F07B80
++    void WatchForBanditSpeechMarkers(CScriptThing bandit);   // 0x00F07B80
+     long AddBanditHealthBar(const CScriptThing& bandit);    // 0x00F07A80
+     long BanditHireSetup(const CScriptThing& bandit, CScriptGameResourceObjectScriptedThingBase& banditObject);
+ };
+@@ -112,7 +112,7 @@
+             return 0;
+     }
+     ++Data->BanditsHired;
+-    SpawnFunction(new CSpawnedFunc1<CQ_AmbushTradersScript, CScriptThingParam>("WatchForBanditSpeechMarkers", 0,
++    SpawnFunction(new CSpawnedFunc1<CQ_AmbushTradersScript, CScriptThing>("WatchForBanditSpeechMarkers", 0,
+         &NScript::CQ_AmbushTradersScript::WatchForBanditSpeechMarkers, this, bandit));
+     return AddBanditHealthBar(bandit);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase1Archer_Init_00f08a30.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATPhase1Archer_Init_00f08a30.cpp
+@@ -147,7 +147,6 @@
+ //   : CASuspendableProcess : CBaseClassNonCopyable : CBaseClass, 0x34, vtable 0x012C2F9C; ctor 0x00CDD450, implicit dtor 0x00CDD4C0).
+ #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+ #include "engine/CSpawnedFuncBase.h"
+-#include "engine/CSpawnedFunc1.h"                  // FABLE_SPAWNEDFUNC_INLINE: the retail CSpawnedFunc1<T, P1> constructor form
+ 
+ template <class T> struct vector {                     // STLport vector (retail 12 bytes)
+     T* _M_start;
+@@ -796,7 +795,9 @@
+     virtual void g636();
+     virtual void EntitySetAsAwareOfThing(const CScriptThingRuntime& a, const CScriptThingRuntime& b) const;   // slot 637 (+0x9f4) 0x0089D0E0
+ };
+-struct CSpawnedFuncAmbush;
++template <class T, class P1> struct CSpawnedFunc1;
++namespace NScript { class CQ_AmbushTradersScript; }
++typedef CSpawnedFunc1<NScript::CQ_AmbushTradersScript, CScriptThing> CSpawnedFuncAmbush;   // the retail instantiation; short name used below
+ namespace NScript {
+ class CQ_AmbushTradersScript {
+ public:
+@@ -810,12 +811,12 @@
+ }
+ using NScript::CQ_AmbushTradersScript;
+ typedef void (CQ_AmbushTradersScript::*SpawnedScriptCallback)(CScriptThing);
+-struct CSpawnedFuncAmbush : CSpawnedFuncBase {
++template <class T, class P1> struct CSpawnedFunc1 : CSpawnedFuncBase {
+     SpawnedScriptCallback Func;
+     CQ_AmbushTradersScript* PClass;
+     CScriptThingStored Par1;
+     virtual void SuspendableProcess(); // 0x00F06370 (vtable 0x012F7EBC)
+-    CSpawnedFuncAmbush(const CCharString& name, unsigned long id,
++    CSpawnedFunc1(const CCharString& name, unsigned long id,
+                        SpawnedScriptCallback func, CQ_AmbushTradersScript* owner,
+                        CScriptThingRuntime par1);
+ };
+@@ -855,7 +856,7 @@
+ //   CSpawnedFunc1<T, P1> constructor in (this local CSpawnedFuncAmbush stands for that instantiation): retail expands it in Init and keeps no
+ //   out-of-line copy. Written out of line it was a strong external definition that the sibling Init row of the same script also
+ //   defined (LNK2005); now each row's copy is a pick-any COMDAT, identical between the siblings. The leaf is unchanged.
+-FABLE_SPAWNEDFUNC_INLINE CSpawnedFuncAmbush::CSpawnedFuncAmbush(const CCharString& name, unsigned long id,
++template <class T, class P1> FABLE_FORCEINLINE CSpawnedFunc1<T, P1>::CSpawnedFunc1(const CCharString& name, unsigned long id,
+                                        SpawnedScriptCallback func, CQ_AmbushTradersScript* owner,
+                                        CScriptThingRuntime par1)
+     : CSpawnedFuncBase(name, id), Func(func), PClass(owner), Par1(par1)
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATConvoyMember_Init_00f08c30.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScriptCATConvoyMember_Init_00f08c30.cpp
+@@ -144,7 +144,6 @@
+ //   : CASuspendableProcess : CBaseClassNonCopyable : CBaseClass, 0x34, vtable 0x012C2F9C; ctor 0x00CDD450, implicit dtor 0x00CDD4C0).
+ #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+ #include "engine/CSpawnedFuncBase.h"
+-#include "engine/CSpawnedFunc1.h"                  // FABLE_SPAWNEDFUNC_INLINE: the retail CSpawnedFunc1<T, P1> constructor form
+ 
+ template <class T> struct vector {                     // STLport vector (retail 12 bytes)
+     T* _M_start;
+@@ -793,7 +792,9 @@
+     virtual void g636();
+     virtual void EntitySetAsAwareOfThing(const CScriptThingRuntime& a, const CScriptThingRuntime& b) const;   // slot 637 (+0x9f4) 0x0089D0E0
+ };
+-struct CSpawnedFuncAmbush;
++template <class T, class P1> struct CSpawnedFunc1;
++namespace NScript { class CQ_AmbushTradersScript; }
++typedef CSpawnedFunc1<NScript::CQ_AmbushTradersScript, CScriptThing> CSpawnedFuncAmbush;   // the retail instantiation; short name used below
+ namespace NScript {
+ class CQ_AmbushTradersScript {
+ public:
+@@ -807,12 +808,12 @@
+ }
+ using NScript::CQ_AmbushTradersScript;
+ typedef void (CQ_AmbushTradersScript::*SpawnedScriptCallback)(CScriptThing);
+-struct CSpawnedFuncAmbush : CSpawnedFuncBase {
++template <class T, class P1> struct CSpawnedFunc1 : CSpawnedFuncBase {
+     SpawnedScriptCallback Func;
+     CQ_AmbushTradersScript* PClass;
+     CScriptThingStored Par1;
+     virtual void SuspendableProcess(); // 0x00F06370 (vtable 0x012F7EBC)
+-    CSpawnedFuncAmbush(const CCharString& name, unsigned long id,
++    CSpawnedFunc1(const CCharString& name, unsigned long id,
+                        SpawnedScriptCallback func, CQ_AmbushTradersScript* owner,
+                        CScriptThingRuntime par1);
+ };
+@@ -852,7 +853,7 @@
+ //   CSpawnedFunc1<T, P1> constructor in (this local CSpawnedFuncAmbush stands for that instantiation): retail expands it in Init and keeps no
+ //   out-of-line copy. Written out of line it was a strong external definition that the sibling Init row of the same script also
+ //   defined (LNK2005); now each row's copy is a pick-any COMDAT, identical between the siblings. The leaf is unchanged.
+-FABLE_SPAWNEDFUNC_INLINE CSpawnedFuncAmbush::CSpawnedFuncAmbush(const CCharString& name, unsigned long id,
++template <class T, class P1> FABLE_FORCEINLINE CSpawnedFunc1<T, P1>::CSpawnedFunc1(const CCharString& name, unsigned long id,
+                                        SpawnedScriptCallback func, CQ_AmbushTradersScript* owner,
+                                        CScriptThingRuntime par1)
+     : CSpawnedFuncBase(name, id), Func(func), PClass(owner), Par1(par1)

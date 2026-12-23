@@ -1,0 +1,5 @@
+owner	old	new	target
+00d0c2c0	?ReferenceEntityFactory@?A0x3cbf6187@@YAP6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAVCQ_BanditCampBossBattleScript@NScript@@PAVCScriptDataBase@@ABVCScriptThing@@@ZXZ	?ReferenceEntityFactory@?A0x4e214e79@@YAP6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAVCQ_BanditCampBossBattleScript@NScript@@PAVCScriptDataBase@@ABVCScriptThing@@@ZXZ	
+00d0c410	?GetNecklaceCheck@?A0x6d057830@@YAP8CV_ParanoidWhispersScript@NScript@@AEXXZXZ	?GetNecklaceCheck@?A0x81ce8f7c@@YAP8CV_ParanoidWhispersScript@NScript@@AEXXZXZ	
+00d0c410	?GetPhaseOne@?A0x6d057830@@YAP8CQ_SecretPassageScript@NScript@@AEXXZXZ	?GetPhaseOne@?A0x81ce8f7c@@YAP8CQ_SecretPassageScript@NScript@@AEXXZXZ	
+00d0c410	?GetForgerAllocator@?A0x6d057830@@YAP6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAVCQ_BanditCampBossBattleScript@NScript@@PAVCScriptDataBase@@ABVCScriptThing@@@ZXZ	?GetForgerAllocator@?A0x81ce8f7c@@YAP6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAVCQ_BanditCampBossBattleScript@NScript@@PAVCScriptDataBase@@ABVCScriptThing@@@ZXZ	

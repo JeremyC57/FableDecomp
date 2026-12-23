@@ -1,0 +1,12 @@
+owner	old	new	target
+00d15170	?AssignTeleportData@@YAXAAUTeleportData@@ABU1@@Z	?AssignTeleportData@@YAXAAUTeleportData@CQ_BountyHuntScript@NScript@@ABU123@@Z	
+00d18c50	?CopyTeleportData@@YAPAUTeleportData@@PAXABU1@@Z	?CopyTeleportData@@YAPAUTeleportData@CQ_BountyHuntScript@NScript@@PAXABU123@@Z	
+00d68f00	??0CQuestScriptObject@@QAE@PAXPAVCGameScriptInterface@@@Z	??0CQuestScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00d80c30	??0CQuestScriptObject@@QAE@PAXPAVCGameScriptInterface@@@Z	??0CQuestScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00d9fd80	?SetAlpha@CFadeinSummoner@@QAEXM@Z	?SetAlpha@CFadeinSummoner@CQ_MinionCampScript@NScript@@QAEXM@Z	
+00d9fd80	?GetAlphaChange@CFadeinSummoner@@QAEMXZ	?GetAlphaChange@CFadeinSummoner@CQ_MinionCampScript@NScript@@QAEMXZ	00d9fe40
+00da0d90	?begin@?$list@VCScriptThing@@@std@@QBE?AU?$_List_const_iterator@VCScriptThing@@@2@XZ	?begin@?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBE?AU?$_List_const_iterator@VCScriptThing@@@2@XZ	
+00da0d90	?end@?$list@VCScriptThing@@@std@@QBE?AU?$_List_const_iterator@VCScriptThing@@@2@XZ	?end@?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBE?AU?$_List_const_iterator@VCScriptThing@@@2@XZ	
+00da0e40	?empty@CRetailList_CScriptThing@@QBE_NXZ	?empty@?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBE_NXZ	
+00da0e40	?begin@CRetailList_CScriptThing@@QBEPAUCListNode_CScriptThing@@XZ	?begin@?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEPAU?$_List_node@VCScriptThing@@@2@XZ	
+00da0e40	?end@CRetailList_CScriptThing@@QBEPAUCListNode_CScriptThing@@XZ	?end@?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEPAU?$_List_node@VCScriptThing@@@2@XZ	

@@ -1,0 +1,10 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00d16920	P4	respell	use	respell_existing_model	?WatchForHostage1Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d167c0	
+00d16d00	P4	respell	use	respell_existing_model	?WatchForHostage2Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d16bb0	
+00f07b80	P4	respell	use	respell_existing_model	?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z	00f081e0	
+00e0de50	P4	respell	use	respell_existing_model	?SuspendableProcess@?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@UAEXXZ	00e0e2e0	
+00e0e700	P4	respell	use	respell_existing_model	??_G?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	00e0e2e0	
+00d16780	P4	respell	use	respell_existing_model	?SuspendableProcess@?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@UAEXXZ	00d16dc0	
+00d172e0	P4	respell	use	respell_existing_model	??_G?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	00d16dc0	
+00f06370	P4	respell	use	respell_existing_model	?SuspendableProcess@?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEXXZ	00f08a30,00f08c30	
+00f09c70	P4	respell	use	respell_existing_model	??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	00f08a30,00f08c30	

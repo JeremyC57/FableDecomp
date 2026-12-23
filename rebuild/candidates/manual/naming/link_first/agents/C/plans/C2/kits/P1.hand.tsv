@@ -1,0 +1,6 @@
+owner	old	new	target
+00e257c0	??_7?$CPersistContext_TransferableComponent@W4EOrchardFarmTraderEscortPhase@@@@6B@	??_7?$CPersistContext_TransferableComponent@W4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@@@6B@	012e1da4
+00e75840	??_7?$CPersistContext_TransferableComponent@W4EStageNumber@@@@6B@	??_7?$CPersistContext_TransferableComponent@W4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@@@6B@	012e9764
+00e759f0	??_7?$CPersistContext_TransferableComponent@W4EPath@@@@6B@	??_7?$CPersistContext_TransferableComponent@W4PATH_ID@CV_ExposeMayorScript@NScript@@@@6B@	012e976c
+00eb65a0	??_7?$CPersistContext_TransferableComponent@W4ESheriffState@@@@6B@	??_7?$CPersistContext_TransferableComponent@W4ESheriffState@CV_MurderTwistFinalScript@NScript@@@@6B@	012f0474
+00eb6750	??_7?$CPersistContext_TransferableComponent@W4EAssassinState@@@@6B@	??_7?$CPersistContext_TransferableComponent@W4EAssassinState@CV_MurderTwistFinalScript@NScript@@@@6B@	012f047c

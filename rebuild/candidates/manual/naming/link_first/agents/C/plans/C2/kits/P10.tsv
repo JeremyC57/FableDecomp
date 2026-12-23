@@ -1,0 +1,2 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00d0ee40	P10	respell	use	respell_existing_model	?OnPersist@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@EAEXAAVCPersistContext@@@Z	00d0c2c0,00d0c410	

@@ -1,0 +1,656 @@
+--- a/rebuild/src/compiled/00/cd/stdpairconstCCharStringCUnprovenValue400cd237a_pair_00cd237a.cpp
++++ b/rebuild/src/compiled/00/cd/stdpairconstCCharStringCUnprovenValue400cd237a_pair_00cd237a.cpp
+@@ -1,5 +1,5 @@
+ // std::pair<const CCharString, CUnprovenValue4_00cd237a>::pair(const pair&) -- copy constructor: the first member through its out-of-line copy constructor, then the 4-byte second; returns this
+-// Leaf: ??0?$pair@$$CBVCCharString@@VCUnprovenValue4_00cd237a@@@std@@QAE@ABU01@@Z
++// Leaf: ??0?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@QAE@ABU01@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD237A, 27 bytes, thiscall `ret 4`.
+ // Identity (descriptive): std::pair<const CCharString, CUnprovenValue4_00cd237a>::pair(const pair&); evidence: descriptive value type: its callers are the node factory 0x00CD2C3A (0x00CD2C50, a 0x18-byte map node) and the `_Construct` helper 0x00CD2741; the node factory serves _M_insert 0x00CD2ECB <- insert_unique 0x00CD2F60 / 0x00CD3282 <- the landed map insert(hint) 0x00CD367C <- the landed operator[] 0x00CD39B1, used only by 0x00CBFAB8 on the global map at 0x0143E910 that CScriptManager::RegisterAllScripts fills with script name -> 4-byte value (0, or 0x33FFCC5B once). The landed rows call it map<CCharString, unsigned long>, but that operator[] is 0x0042D131 (CCodeSectionManager, PDB-typed) and retail has no identical-code folding, so this map's value type is a different 4-byte type; no PDB name pins it.
+ // Label: the manifest's "CComboMultiplierData" is propagated (family H044: six byte-identical bodies, each its own COMDAT; retail has
+@@ -7,23 +7,10 @@
+ // Callee: 0x0099EC30 (the first member's out-of-line copy).
+ // Shape: `first(o.first), second(o.second)` (or the matching assignments): edi holds the source, esi `this`, the 4-byte
+ //   second member is one eax move after the call.
+-#pragma optimize("s", on)                                 // size-optimised TU (unaligned start)
+-class CCharString {
+-public:
+-    void* PStringData;                                     // +0x0
+-    CCharString(const CCharString& other);                 // 0x0099EC30
+-    ~CCharString();                                        // 0x0099EAE0
+-};
+-class CUnprovenValue4_00cd237a {                          // descriptive: the map's 4-byte value type is not proven
+-public:
+-    unsigned long Value;
+-};
+-namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }   // STLport 4.6 _pair.h
+-};
+-template pair<const CCharString, CUnprovenValue4_00cd237a>::pair(const pair<const CCharString, CUnprovenValue4_00cd237a>&);
+-} // namespace std
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++enum EScriptActiveStatus { };                         // PDB enum: only its size is needed here
++#include "stlport/fable_map.h"
++
++template std::pair<const CCharString, EScriptActiveStatus>::pair(const std::pair<const CCharString, EScriptActiveStatus>&);
+--- a/rebuild/src/compiled/00/cd/ListconstiteratorCVsyncCallbackTimerCPendingQuery_GetPredecessorIterator_00cd2790.cpp
++++ b/rebuild/src/compiled/00/cd/ListconstiteratorCVsyncCallbackTimerCPendingQuery_GetPredecessorIterator_00cd2790.cpp
+@@ -2,22 +2,16 @@
+ // writes back to `this` - it only builds a fresh iterator over the node link at +8 and
+ // returns it through the hidden sret slot (`ret 4` with no visible argument). Modelled
+ // mechanically as that: a const accessor returning the predecessor iterator by value.
+-struct _List_node_CPendingQuery;
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
++#include "fable_compiler.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
++#include "stlport/fable_map.h"
+ 
+-struct _List_const_iterator_CPendingQuery {
+-    _List_node_CPendingQuery* _Ptr;
+-    _List_const_iterator_CPendingQuery GetPredecessorIterator() const;
+-};
+-
+-struct _List_node_CPendingQuery {
+-    _List_node_CPendingQuery* _Next;
+-    void* _Value0;
+-    _List_node_CPendingQuery* _Prev;
+-};
+-
+-_List_const_iterator_CPendingQuery
+-_List_const_iterator_CPendingQuery::GetPredecessorIterator() const {
+-    _List_const_iterator_CPendingQuery result;
+-    result._Ptr = _Ptr->_Prev;
+-    return result;
+-}
+\ No newline at end of file
++template std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>::iterator std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>::begin();
+--- a/rebuild/src/compiled/00/cd/global_Destval_00cd27b4.cpp
++++ b/rebuild/src/compiled/00/cd/global_Destval_00cd27b4.cpp
+@@ -1,22 +1,14 @@
+-#include "rebuild_abi.h"
+-// Leaf: @FableDestVal_00cd27b4@4
+-
+-// _Dest_val<std::allocator<...>,...> @ 0x00cd27b4
+-// Destructor forwarder: destroys the embedded member at +0x4, then
+-// tail-jumps to the base/next destructor with this in ecx. Shape:
+-//   push esi; mov esi,ecx; lea ecx,[esi+0x4]; call member_dtor;
+-//   mov ecx,esi; pop esi; jmp base_dtor.
+-class CScriptGameResourceObjectScriptedThingBase {
+-public:
+-    virtual ~CScriptGameResourceObjectScriptedThingBase();   // 0x007E74D0
++#define FABLE_RETAIL_CCHARSTRING
++// Leaf: ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
++#include "fable_string.h"
++class CScriptGameResourceObjectScriptedThingBase { public:   // vtable 0x0127094C, 0x10 bytes
++    CScriptGameResourceObjectScriptedThingBase(const CScriptGameResourceObjectScriptedThingBase& other);
++    virtual ~CScriptGameResourceObjectScriptedThingBase();    // 0x007E74D0
++    unsigned char _body[0xc];
+ };
+-struct FableDestMember_00cd27b4;
+-struct FableDestHost_00cd27b4;
+-
+-extern "C" void FABLE_FASTCALL FableBaseDtor_00cd27b4(FableDestHost_00cd27b4* self);
++#include "stlport/fable_map.h"
+ 
+-extern "C" void FABLE_FASTCALL FableDestVal_00cd27b4(FableDestHost_00cd27b4* self)
+-{
+-    ((CScriptGameResourceObjectScriptedThingBase*)((FableDestMember_00cd27b4*)((char*)self + 0x4)))->CScriptGameResourceObjectScriptedThingBase::~CScriptGameResourceObjectScriptedThingBase();
+-    FableBaseDtor_00cd27b4(self);
+-}
+\ No newline at end of file
++namespace {   // Fidelity: scaffolding, not retail: makes this file emit the implicit destructor
++typedef std::pair<const CCharString, CScriptGameResourceObjectScriptedThingBase> Emitted;
++void EmitDestructor(Emitted* object) { object->Emitted::~Emitted(); }
++}
+--- a/rebuild/src/compiled/00/cd/global_CListAllocateNode_00cd283c.cpp
++++ b/rebuild/src/compiled/00/cd/global_CListAllocateNode_00cd283c.cpp
+@@ -1,4 +1,4 @@
+-// Leaf: ?Construct_00cd283c@@YIPAPAXPAPAXPAX1@Z
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@1@@Z
+ // Name: Construct_00cd283c is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (Construct) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_Rb_tree_base::_Rb_tree_base; later evidence replaces it.
+@@ -6,6 +6,11 @@
+ //   defined at 0x00451303. Callers resolve through the alias table: they keep their spelling (?ListNode_AllocateNode_00cd2d37@@YGXK@Z), which only this address
+ //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+ //   The body is an instance of _Rb_tree_base<T>::_Rb_tree_base (masked bytes equal to its named rows); T not determinable.
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Construct_00cd283c(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++enum EScriptActiveStatus { };                         // PDB enum: only its size is needed here
++#include "stlport/fable_map.h"
++namespace std {
++template _Rb_tree_base<pair<CCharString const, EScriptActiveStatus>, allocator<pair<CCharString const, EScriptActiveStatus> > >::_Rb_tree_base(const allocator<pair<CCharString const, EScriptActiveStatus> >&);
++}
+--- a/rebuild/src/compiled/00/cd/global_CTreeAllocateNode_00cd2860.cpp
++++ b/rebuild/src/compiled/00/cd/global_CTreeAllocateNode_00cd2860.cpp
+@@ -1,3 +1,7 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall CTree_AllocateNode(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++namespace std {
++template _Rb_tree_base<pair<int const, CCharString>, allocator<pair<int const, CCharString> > >::_Rb_tree_base(const allocator<pair<int const, CCharString> >&);
++}
+--- a/rebuild/src/compiled/00/cd/CRetailListnode0x18_Buynode_00cd2c3a.cpp
++++ b/rebuild/src/compiled/00/cd/CRetailListnode0x18_Buynode_00cd2c3a.cpp
+@@ -1,28 +1,9 @@
+-#pragma optimize("s",on)
+-// Leaf: Buynode
+-// CRetailList_node0x18::Buynode(const T&) -- malloc a 0x18-byte node and copy-construct the 8-byte value at +0x10 in place
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD2C3A, oracle length 33 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push 0x18 ; call malloc ; mov esi,eax ; pop ecx ; lea ecx,[esi+0x10] ; test ecx,ecx ; je S ; push [esp+8] ; call T::T(const T&) ; S: mov eax,esi ; pop esi ; ret 4
+-// Retail std::list node factory: one malloc'd node (malloc @ 0x00BFEA0E) whose value is
+-// copy-constructed in place with placement new (hence the null test on the value address) by the
+-// out-of-line copy constructor @ 0x00CD237A; the node is returned. `this` (the list) is unused.
+-// The element type is not recoverable beyond its 8-byte size. One of 28 bodies.
+-#include <new>
+-extern "C" void* __cdecl malloc(unsigned int size);
+-
+-struct CRetailList_node0x18 {
+-    struct value_type_00cd237a { unsigned char _body[0x8]; value_type_00cd237a(const value_type_00cd237a& other); };   // copy ctor 0x00CD237A
+-    struct node { node* next; node* prev; unsigned char _gap[0x8]; value_type_00cd237a value; };
+-    node* head;
+-    node* Buynode(const value_type_00cd237a& value);
+-};
+-
+-CRetailList_node0x18::node* CRetailList_node0x18::Buynode(const value_type_00cd237a& value)
+-{
+-    node* n = (node*)malloc(sizeof(node));
+-    new (&n->value) value_type_00cd237a(value);
+-    return n;
+-}
+\ No newline at end of file
++#pragma optimize("s", on)
++// Leaf: ?_M_create_node@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@2@ABU?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@2@@Z
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++enum EScriptActiveStatus { };                         // PDB enum: only its size is needed here
++#include "stlport/fable_map.h"
++namespace std {
++template _Rb_tree<CCharString, pair<CCharString const, EScriptActiveStatus>, _Select1st<pair<CCharString const, EScriptActiveStatus> >, less<CCharString>, allocator<pair<CCharString const, EScriptActiveStatus> > >::_Link_type _Rb_tree<CCharString, pair<CCharString const, EScriptActiveStatus>, _Select1st<pair<CCharString const, EScriptActiveStatus> >, less<CCharString>, allocator<pair<CCharString const, EScriptActiveStatus> > >::_M_create_node(const pair<CCharString const, EScriptActiveStatus>&);
++}
+--- a/rebuild/src/compiled/00/cd/global_CListInitSentinelNode_00cd2d37.cpp
++++ b/rebuild/src/compiled/00/cd/global_CListInitSentinelNode_00cd2d37.cpp
+@@ -1,5 +1,8 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_00cd2d37(unsigned long variant);
+-struct ListNodeOwner_00cd2d37 { ListNodeEntry* node; unsigned long count; ListNodeOwner_00cd2d37* CList_InitSentinelNode(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_00cd2d37* ListNodeOwner_00cd2d37::CList_InitSentinelNode(unsigned long,unsigned long variant){ListNode_AllocateNode_00cd2d37(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++enum EScriptActiveStatus { };                         // PDB enum: only its size is needed here
++#include "stlport/fable_map.h"
++namespace std {
++template _Rb_tree<CCharString, pair<CCharString const, EScriptActiveStatus>, _Select1st<pair<CCharString const, EScriptActiveStatus> >, less<CCharString>, allocator<pair<CCharString const, EScriptActiveStatus> > >::_Rb_tree(const less<CCharString>&, const allocator<pair<CCharString const, EScriptActiveStatus> >&);
++}
+--- a/rebuild/src/compiled/00/cd/global_CTreeInitSentinelNode_00cd2d61.cpp
++++ b/rebuild/src/compiled/00/cd/global_CTreeInitSentinelNode_00cd2d61.cpp
+@@ -1,5 +1,7 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_00cd2d61(unsigned long variant);
+-struct ListNodeOwner_00cd2d61 { ListNodeEntry* node; unsigned long count; ListNodeOwner_00cd2d61* CTree_InitSentinelNode(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_00cd2d61* ListNodeOwner_00cd2d61::CTree_InitSentinelNode(unsigned long,unsigned long variant){ListNode_AllocateNode_00cd2d61(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++namespace std {
++template _Rb_tree<int, pair<int const, CCharString>, _Select1st<pair<int const, CCharString> >, less<int>, allocator<pair<int const, CCharString> > >::_Rb_tree(const less<int>&, const allocator<pair<int const, CCharString> >&);
++}
+--- a/rebuild/src/compiled/00/cd/CRegion_SetMiniMapRegionExitTextOffsetX_00cd3187.cpp
++++ b/rebuild/src/compiled/00/cd/CRegion_SetMiniMapRegionExitTextOffsetX_00cd3187.cpp
+@@ -1,23 +1,15 @@
+-#pragma optimize("s",on)
+-// Byte-exact reconstruction of 0x005937e1 CRegion::SetMiniMapRegionExitTextOffsetX
+-// Disasm:
+-//   push [esp+8]      ; forward stack arg2 (the float)
+-//   call 0x592f92     ; helper cleans its 4-byte arg, returns eax
+-//   mov ecx,[esp+4]   ; reload stack arg1 (dst ptr)
+-//   mov [ecx],eax     ; *dst = eax
+-//   mov eax,ecx       ; return dst
+-//   ret 8             ; stdcall-clean the 2 stack args
+-//
+-// Incoming ecx is never used -> not a real thiscall body. Two stack args
+-// cleaned via ret 8 -> __stdcall. Value-returning forwarder keeps call;ret.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
++#include "fable_compiler.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
++#include "stlport/fable_map.h"
+ 
+-class CCharString;
+-
+-// Helper at 0x592f92: takes the forwarded raw dword and cleans it (stdcall).
+-extern int __stdcall Helper592f92_00cd2b86(int f);
+-
+-extern "C" CCharString* __stdcall SetMiniMapRegionExitTextOffsetX(CCharString* dst, int f)
+-{
+-    *(int*)dst = Helper592f92_00cd2b86(f);
+-    return dst;
+-}
+\ No newline at end of file
++template std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>::iterator std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>::find(const CCharString&);
+--- a/rebuild/src/compiled/00/cd/CRetailListnode0x24_Buynode_00cd3604.cpp
++++ b/rebuild/src/compiled/00/cd/CRetailListnode0x24_Buynode_00cd3604.cpp
+@@ -1,27 +1,12 @@
+-#pragma optimize("s",on)
+-// CRetailList_node0x24::Buynode(const T&) -- malloc a 0x24-byte node and copy-construct the 20-byte value at +0x10 in place
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD3604, oracle length 33 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push 0x24 ; call malloc ; mov esi,eax ; pop ecx ; lea ecx,[esi+0x10] ; test ecx,ecx ; je S ; push [esp+8] ; call T::T(const T&) ; S: mov eax,esi ; pop esi ; ret 4
+-// Retail std::list node factory: one malloc'd node (malloc @ 0x00BFEA0E) whose value is
+-// copy-constructed in place with placement new (hence the null test on the value address) by the
+-// out-of-line copy constructor @ 0x00CD2CAB; the node is returned. `this` (the list) is unused.
+-// The element type is not recoverable beyond its 20-byte size. One of 28 bodies.
+-#include <new>
+-extern "C" void* __cdecl malloc(unsigned int size);
+-
+-struct CRetailList_node0x24 {
+-    struct value_type { unsigned char _body[0x14]; value_type(const value_type& other); };   // copy ctor 0x00CD2CAB
+-    struct node { node* next; node* prev; unsigned char _gap[0x8]; value_type value; };
+-    node* head;
+-    node* Buynode(const value_type& value);
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++class CScriptGameResourceObjectScriptedThingBase { public:   // vtable 0x0127094C, 0x10 bytes
++    CScriptGameResourceObjectScriptedThingBase(const CScriptGameResourceObjectScriptedThingBase& other);
++    virtual ~CScriptGameResourceObjectScriptedThingBase();    // 0x007E74D0
++    unsigned char _body[0xc];
+ };
+-
+-CRetailList_node0x24::node* CRetailList_node0x24::Buynode(const value_type& value)
+-{
+-    node* n = (node*)malloc(sizeof(node));
+-    new (&n->value) value_type(value);
+-    return n;
+-}
+\ No newline at end of file
++#include "stlport/fable_map.h"
++namespace std {
++template _Rb_tree<CCharString, pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>, _Select1st<pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> >, less<CCharString>, allocator<pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> > >::_Link_type _Rb_tree<CCharString, pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>, _Select1st<pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> >, less<CCharString>, allocator<pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> > >::_M_create_node(const pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>&);
++}
+--- a/rebuild/src/compiled/00/cd/std_map_T_00cd3640_map_00cd3640.cpp
++++ b/rebuild/src/compiled/00/cd/std_map_T_00cd3640_map_00cd3640.cpp
+@@ -1,31 +1,13 @@
+ // std::map<T_00cd3640>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00CD2D37); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_00cd3640@std@@
++// Leaf: ??0?$map@VCCharString@@W4EScriptActiveStatus@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@4@@std@@QAE@XZ
+ // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/cd/CDisplayManager_CopyBackBufferToTexture_00cd3640.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00CD2D37 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++enum EScriptActiveStatus { };                         // PDB enum: only its size is needed here
++#include "stlport/fable_map.h"
+ 
+-
+-namespace std {
+-struct map_T_00cd3640 {
+-    void _Rb_tree_00cd2d37(char* a, char* b);
+-    map_T_00cd3640* map();
+-};
+-}
+-
+-std::map_T_00cd3640* std::map_T_00cd3640::map()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    _Rb_tree_00cd2d37(p, q);
+-    return (map_T_00cd3640*)this;
+-}
+\ No newline at end of file
++template std::map<CCharString, EScriptActiveStatus>::map();
+--- a/rebuild/src/compiled/00/cd/stdmapintCCharStringstdlessintstdallocatorstdpairintconstCCharString_map_00cd365e.cpp
++++ b/rebuild/src/compiled/00/cd/stdmapintCCharStringstdlessintstdallocatorstdpairintconstCCharString_map_00cd365e.cpp
+@@ -1,20 +1,15 @@
+ // std::map<T_00cd365e>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00CD2D61); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_00cd365e@std@@
++// Leaf: ??0?$map@HVCCharString@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@3@@std@@QAE@XZ
+ // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/cd/CDisplayManager_CopyBackBufferToTexture_00cd365e.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00CD2D61 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+ 
+-namespace std {
+-struct map_T_00cd365e {
+-    int dummy;
+-    void Helper_00cd2d61(char* a, char* b);
+-    map_T_00cd365e* map();
+-};
+-}
+-
+ #pragma optimize("s", on)
+ #pragma optimize("y", off)
+-std::map_T_00cd365e* std::map_T_00cd365e::map()
+-{
+-    char local;
+-    this->Helper_00cd2d61(&local, &local + 1 - 1);
+-    return (map_T_00cd365e*)this;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++
++template std::map<int, CCharString>::map();
++#pragma optimize("y", on)
+--- a/rebuild/src/compiled/00/cd/global_Destroy00cdb790_00cdb790.cpp
++++ b/rebuild/src/compiled/00/cd/global_Destroy00cdb790_00cdb790.cpp
+@@ -6,13 +6,12 @@
+ // Retail bytes:  push esi ; push edi ; mov edi,edx ; mov esi,ecx ; cmp esi,edi ; je R ; (pad) ; L: mov eax,[esi] ; push 0 ; mov ecx,esi ; call [eax] ; add esi,0x5c ; cmp esi,edi ; jne L ; R: pop edi ; pop esi ; ret
+ // Dinkumware `_Destroy_range` over 92-byte elements: each element's virtual destructor is called through slot 0 with the deleting flag 0. Fastcall: first in ecx, last in edx. The manifest label is
+ // propagated; the element type is opaque. One of 5 bodies of this shape.
+-struct CElement {
+-    virtual ~CElement();                   // slot 0: the scalar deleting destructor (flag 0: no delete)
+-    unsigned char _body[0x5c - 4];
+-};
++#define FABLE_RETAIL_STLP_DESTROY_RANGE_NOINLINE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CConversation.h"
+ 
+-void __fastcall Destroy_00cdb790(CElement* first, CElement* last)
+-{
+-    for (; first != last; ++first)
+-        first->~CElement();
+-}
+\ No newline at end of file
++template void __fastcall std::_Destroy<CConversation*>(CConversation*, CConversation*);
+--- a/rebuild/src/compiled/00/cd/global_Destroy00cdb7c0_00cdb7c0.cpp
++++ b/rebuild/src/compiled/00/cd/global_Destroy00cdb7c0_00cdb7c0.cpp
+@@ -6,13 +6,12 @@
+ // Retail bytes:  push esi ; push edi ; mov edi,edx ; mov esi,ecx ; cmp esi,edi ; je R ; (pad) ; L: mov eax,[esi] ; push 0 ; mov ecx,esi ; call [eax] ; add esi,0x34 ; cmp esi,edi ; jne L ; R: pop edi ; pop esi ; ret
+ // Dinkumware `_Destroy_range` over 52-byte elements: each element's virtual destructor is called through slot 0 with the deleting flag 0. Fastcall: first in ecx, last in edx. The manifest label is
+ // propagated; the element type is opaque. One of 5 bodies of this shape.
+-struct CElement {
+-    virtual ~CElement();                   // slot 0: the scalar deleting destructor (flag 0: no delete)
+-    unsigned char _body[0x34 - 4];
+-};
++#define FABLE_RETAIL_STLP_DESTROY_RANGE_NOINLINE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CFireHeartPatternDef.h"
+ 
+-void __fastcall Destroy_00cdb7c0(CElement* first, CElement* last)
+-{
+-    for (; first != last; ++first)
+-        first->~CElement();
+-}
+\ No newline at end of file
++template void __fastcall std::_Destroy<CFireHeartPatternDef*>(CFireHeartPatternDef*, CFireHeartPatternDef*);
+--- a/rebuild/src/compiled/00/cd/global_Destroy00cdb7f0_00cdb7f0.cpp
++++ b/rebuild/src/compiled/00/cd/global_Destroy00cdb7f0_00cdb7f0.cpp
+@@ -6,13 +6,12 @@
+ // Retail bytes:  push esi ; push edi ; mov edi,edx ; mov esi,ecx ; cmp esi,edi ; je R ; (pad) ; L: mov eax,[esi] ; push 0 ; mov ecx,esi ; call [eax] ; add esi,0x38 ; cmp esi,edi ; jne L ; R: pop edi ; pop esi ; ret
+ // Dinkumware `_Destroy_range` over 56-byte elements: each element's virtual destructor is called through slot 0 with the deleting flag 0. Fastcall: first in ecx, last in edx. The manifest label is
+ // propagated; the element type is opaque. One of 5 bodies of this shape.
+-struct CElement {
+-    virtual ~CElement();                   // slot 0: the scalar deleting destructor (flag 0: no delete)
+-    unsigned char _body[0x38 - 4];
+-};
++#define FABLE_RETAIL_STLP_DESTROY_RANGE_NOINLINE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CArenaRoundDef.h"
+ 
+-void __fastcall Destroy_00cdb7f0(CElement* first, CElement* last)
+-{
+-    for (; first != last; ++first)
+-        first->~CElement();
+-}
+\ No newline at end of file
++template void __fastcall std::_Destroy<CArenaRoundDef*>(CArenaRoundDef*, CArenaRoundDef*);
+--- a/rebuild/src/compiled/00/cd/std__Rb_tree_T_node0x24_00cdbf70__Rb_tree_00cdbf70.cpp
++++ b/rebuild/src/compiled/00/cd/std__Rb_tree_T_node0x24_00cdbf70__Rb_tree_00cdbf70.cpp
+@@ -1,25 +1,18 @@
+ // std::_Rb_tree<T_node0x24_00cdbf70>::_Rb_tree -- STLport red-black tree constructor
+-// Leaf: ??0_Rb_tree_T_node0x24_00cdbf70@std@@
++// Leaf: ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ
+ // Renamed (fistp2, 2026-10-24) from CRetailTree_node0x24::CRetailTree_node0x24 @ 00/cd/CRetailTreenode0x24_CRetailTreenode0x24_00cdbf70.cpp: STLport red-black tree constructor: 0x24-byte head node malloc'd (16 bytes of colour/parent/left/right + a 0x14-byte value), size zeroed, colour/parent cleared, left/right self-linked; the key/value types are not recoverable from the bytes, so the name carries the node size and the address
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CDBF70, 54 bytes.
+-extern "C" void* __cdecl malloc(unsigned int size);
+-struct CRetailAllocator { };                      // empty by-value allocator argument
+-struct CRetailCompare { };                        // empty by-value comparator argument
+-namespace std {
+-struct _Rb_tree_T_node0x24_00cdbf70 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x24 - 16]; };
+-    node*         head;
+-    unsigned long size;
+-    _Rb_tree_T_node0x24_00cdbf70();
+-};
+-}
+-std::_Rb_tree_T_node0x24_00cdbf70::_Rb_tree_T_node0x24_00cdbf70()
+-    : head(0)
+-{
+-    head = (node*)malloc(sizeof(node));
+-    size = 0;
+-    head->colour = 0;
+-    head->parent = 0;
+-    head->left   = head;
+-    head->right  = head;
+-}
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
++#include "fable_compiler.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
++#include "stlport/fable_map.h"
++
++template std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>::map();
+--- a/rebuild/src/compiled/00/d3/CRetailVectorpoly0x34_CRetailVectorpoly0x34_00d34e80.cpp
++++ b/rebuild/src/compiled/00/d3/CRetailVectorpoly0x34_CRetailVectorpoly0x34_00d34e80.cpp
+@@ -9,26 +9,11 @@
+ // storage is not freed) runs over [first, last), then the buffer is released with free
+ // @ 0x00BFEA14 (null-checked). The element type is only known by its size and virtual
+ // destructor. One of 19 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CFireHeartPatternDef.h"
+ 
+-struct CPolyElement {
+-    virtual ~CPolyElement();
+-    unsigned char _body[0x34 - 4];
+-};
+-
+-struct CRetailVector_poly0x34 {
+-    CPolyElement* first;
+-    CPolyElement* last;
+-    CPolyElement* end;
+-    ~CRetailVector_poly0x34();
+-};
+-
+-CRetailVector_poly0x34::~CRetailVector_poly0x34()
+-{
+-    CPolyElement* p = first;
+-    CPolyElement* stop = last;             // named local: retail keeps `last` in a register across the virtual calls
+-    for (; p != stop; ++p)
+-        p->~CPolyElement();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++template void std::vector<CFireHeartPatternDef >::_M_clear();
+--- a/rebuild/src/compiled/00/e5/CRetailVectorpoly0x5c_CRetailVectorpoly0x5c_00e54c10.cpp
++++ b/rebuild/src/compiled/00/e5/CRetailVectorpoly0x5c_CRetailVectorpoly0x5c_00e54c10.cpp
+@@ -9,26 +9,11 @@
+ // storage is not freed) runs over [first, last), then the buffer is released with free
+ // @ 0x00BFEA14 (null-checked). The element type is only known by its size and virtual
+ // destructor. One of 19 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CConversation.h"
+ 
+-struct CPolyElement {
+-    virtual ~CPolyElement();
+-    unsigned char _body[0x5c - 4];
+-};
+-
+-struct CRetailVector_poly0x5c {
+-    CPolyElement* first;
+-    CPolyElement* last;
+-    CPolyElement* end;
+-    ~CRetailVector_poly0x5c();
+-};
+-
+-CRetailVector_poly0x5c::~CRetailVector_poly0x5c()
+-{
+-    CPolyElement* p = first;
+-    CPolyElement* stop = last;             // named local: retail keeps `last` in a register across the virtual calls
+-    for (; p != stop; ++p)
+-        p->~CPolyElement();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++template void std::vector<CConversation >::_M_clear();
+--- a/rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f27d10.cpp
++++ b/rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f27d10.cpp
+@@ -9,26 +9,11 @@
+ // storage is not freed) runs over [first, last), then the buffer is released with free
+ // @ 0x00BFEA14 (null-checked). The element type is only known by its size and virtual
+ // destructor. One of 19 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CHeroSoulsWaveDef.h"
+ 
+-struct CPolyElement {
+-    virtual ~CPolyElement();
+-    unsigned char _body[0x38 - 4];
+-};
+-
+-struct CRetailVector_poly0x38 {
+-    CPolyElement* first;
+-    CPolyElement* last;
+-    CPolyElement* end;
+-    ~CRetailVector_poly0x38();
+-};
+-
+-CRetailVector_poly0x38::~CRetailVector_poly0x38()
+-{
+-    CPolyElement* p = first;
+-    CPolyElement* stop = last;             // named local: retail keeps `last` in a register across the virtual calls
+-    for (; p != stop; ++p)
+-        p->~CPolyElement();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++template void std::vector<CHeroSoulsWaveDef >::_M_clear();
+--- a/rebuild/src/compiled/00/f2/CRetailVectorpoly0x64_CRetailVectorpoly0x64_00f2d1c0.cpp
++++ b/rebuild/src/compiled/00/f2/CRetailVectorpoly0x64_CRetailVectorpoly0x64_00f2d1c0.cpp
+@@ -9,26 +9,11 @@
+ // storage is not freed) runs over [first, last), then the buffer is released with free
+ // @ 0x00BFEA14 (null-checked). The element type is only known by its size and virtual
+ // destructor. One of 19 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CFeatDef.h"
+ 
+-struct CPolyElement {
+-    virtual ~CPolyElement();
+-    unsigned char _body[0x64 - 4];
+-};
+-
+-struct CRetailVector_poly0x64 {
+-    CPolyElement* first;
+-    CPolyElement* last;
+-    CPolyElement* end;
+-    ~CRetailVector_poly0x64();
+-};
+-
+-CRetailVector_poly0x64::~CRetailVector_poly0x64()
+-{
+-    CPolyElement* p = first;
+-    CPolyElement* stop = last;             // named local: retail keeps `last` in a register across the virtual calls
+-    for (; p != stop; ++p)
+-        p->~CPolyElement();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++template void std::vector<CFeatDef >::_M_clear();

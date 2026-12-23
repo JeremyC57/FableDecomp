@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00cd3ef0	P9	respell	use	respell_existing_model	?Get@CScriptDefinitionManager@@SIAAV1@XZ	00cb5d80,00cbf647	
+00f359f0	P9	respell	use	respell_existing_model	?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z	00cb7b00,00cb7b60	

@@ -1,0 +1,720 @@
+--- a/rebuild/src/compiled/00/ec/NScriptCVPicnicAreaAfterWaspBossScriptCPAAWBVillager_Alloc_00ec13f0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVPicnicAreaAfterWaspBossScriptCPAAWBVillager_Alloc_00ec13f0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CPAAWB_Villager();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_PicnicAreaAfterWaspBossScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVPicnicAreaAfterWaspBossScriptCPAAWBVillager_GetParentScript_00ec1490.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVPicnicAreaAfterWaspBossScriptCPAAWBVillager_GetParentScript_00ec1490.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CPAAWB_Villager();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_PicnicAreaAfterWaspBossScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVPicnicAreaAfterWaspBossScriptCPAAWBGuard_Alloc_00ec14e0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVPicnicAreaAfterWaspBossScriptCPAAWBGuard_Alloc_00ec14e0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CPAAWB_Guard();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_PicnicAreaAfterWaspBossScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVPicnicAreaAfterWaspBossScriptCPAAWBGuard_GetParentScript_00ec1580.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVPicnicAreaAfterWaspBossScriptCPAAWBGuard_GetParentScript_00ec1580.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CPAAWB_Guard();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_PicnicAreaAfterWaspBossScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCMRTFERockTrollTrigger_Alloc_00ec41f0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCMRTFERockTrollTrigger_Alloc_00ec41f0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CM_RTFERockTrollTrigger();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_RockTrollFirstEncounterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCMRTFERockTrollTrigger_GetParentScript_00ec4290.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCMRTFERockTrollTrigger_GetParentScript_00ec4290.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CM_RTFERockTrollTrigger();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_RockTrollFirstEncounterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCMRTFERockTrollTrigger_OnPersist_00ec42b0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCMRTFERockTrollTrigger_OnPersist_00ec42b0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CM_RTFERockTrollTrigger();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_RockTrollFirstEncounterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCMRTFERockTrollTrigger_OnPredicateFail_00ec42c0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCMRTFERockTrollTrigger_OnPredicateFail_00ec42c0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CM_RTFERockTrollTrigger();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_RockTrollFirstEncounterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCRTFERockTroll_Alloc_00ec4490.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCRTFERockTroll_Alloc_00ec4490.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CRTFE_RockTroll();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_RockTrollFirstEncounterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCRTFERockTroll_GetParentScript_00ec4530.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCRTFERockTroll_GetParentScript_00ec4530.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CRTFE_RockTroll();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_RockTrollFirstEncounterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCRTFERockTroll_OnPredicateFail_00ec4590.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCRTFERockTroll_OnPredicateFail_00ec4590.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CRTFE_RockTroll();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_RockTrollFirstEncounterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCRTFESparrow_Alloc_00ec45c0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCRTFESparrow_Alloc_00ec45c0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CRTFE_Sparrow();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_RockTrollFirstEncounterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCRTFESparrow_GetParentScript_00ec4660.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCRTFESparrow_GetParentScript_00ec4660.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CRTFE_Sparrow();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_RockTrollFirstEncounterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCRTFESparrow_OnPredicateFail_00ec4680.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVRockTrollFirstEncounterScriptCRTFESparrow_OnPredicateFail_00ec4680.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CRTFE_Sparrow();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_RockTrollFirstEncounterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChildsMother_Alloc_00ec5bc0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChildsMother_Alloc_00ec5bc0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CSickChildsMother();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_SickChildScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChild_Alloc_00ec5cd0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChild_Alloc_00ec5cd0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CSickChild();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_SickChildScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChildsSister_Alloc_00ec67b0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChildsSister_Alloc_00ec67b0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CSickChildsSister();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_SickChildScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCWitch_Alloc_00ec7ff0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCWitch_Alloc_00ec7ff0.cpp
+@@ -49,7 +49,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CWitch();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_SickChildScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCManInLove_Alloc_00ec8160.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCManInLove_Alloc_00ec8160.cpp
+@@ -50,7 +50,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CManInLove();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_SickChildScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCMansLover_Alloc_00ec9c00.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCMansLover_Alloc_00ec9c00.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CMansLover();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_SickChildScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCIngredientOwner_Alloc_00ecafa0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCIngredientOwner_Alloc_00ecafa0.cpp
+@@ -49,7 +49,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CIngredientOwner();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_SickChildScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCTalkingTrader1_Alloc_00ecbc80.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCTalkingTrader1_Alloc_00ecbc80.cpp
+@@ -49,7 +49,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTalkingTrader1();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_SickChildScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChildFishingSpot_Alloc_00ecd450.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChildFishingSpot_Alloc_00ecd450.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CSickChildFishingSpot();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_SickChildScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterStatue_Alloc_00ed40c0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterStatue_Alloc_00ed40c0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CStatueMasterStatue();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_StatueMasterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterStatue_GetParentScript_00ed4160.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterStatue_GetParentScript_00ed4160.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CStatueMasterStatue();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_StatueMasterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterCellarDoors_Alloc_00ed44c0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterCellarDoors_Alloc_00ed44c0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CStatueMasterCellarDoors();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_StatueMasterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterCellarDoors_GetParentScript_00ed4560.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterCellarDoors_GetParentScript_00ed4560.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CStatueMasterCellarDoors();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_StatueMasterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterChest_Alloc_00ed4770.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterChest_Alloc_00ed4770.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CStatueMasterChest();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_StatueMasterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterChest_GetParentScript_00ed4810.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterChest_GetParentScript_00ed4810.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CStatueMasterChest();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_StatueMasterScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScriptCSwordOfStrength_Alloc_00ed5130.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScriptCSwordOfStrength_Alloc_00ed5130.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CSwordOfStrength();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_SwordInTheStoneScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScriptCSwordOfStrength_GetParentScript_00ed51d0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScriptCSwordOfStrength_GetParentScript_00ed51d0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CSwordOfStrength();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_SwordInTheStoneScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScriptCSwordOfStrength_OnPredicateFail_00ed5230.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScriptCSwordOfStrength_OnPredicateFail_00ed5230.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CSwordOfStrength();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_SwordInTheStoneScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScriptCSwordCrowd_Alloc_00ed5260.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScriptCSwordCrowd_Alloc_00ed5260.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CSwordCrowd();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_SwordInTheStoneScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScriptCSwordCrowd_GetParentScript_00ed5300.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVSwordInTheStoneScriptCSwordCrowd_GetParentScript_00ed5300.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CSwordCrowd();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_SwordInTheStoneScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBardSpawnPoint_Alloc_00ed8050.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBardSpawnPoint_Alloc_00ed8050.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTB_BardSpawnPoint();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TalentlessBardScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBardSpawnPoint_GetParentScript_00ed80f0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBardSpawnPoint_GetParentScript_00ed80f0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTB_BardSpawnPoint();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TalentlessBardScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScriptCTOLAltarGood_Alloc_00edc2d0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScriptCTOLAltarGood_Alloc_00edc2d0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTOL_AltarGood();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TempleOfLightScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScriptCTOLAltarGood_GetParentScript_00edc370.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTempleOfLightScriptCTOLAltarGood_GetParentScript_00edc370.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTOL_AltarGood();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TempleOfLightScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderBoy_Alloc_00edf2b0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderBoy_Alloc_00edf2b0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_ThunderBoy();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderBoy_OnPredicateFail_00edf370.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderBoy_OnPredicateFail_00edf370.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_ThunderBoy();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_Alloc_00edf910.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_Alloc_00edf910.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_ThunderGirl();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_OnPredicateFail_00edf9d0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunderGirl_OnPredicateFail_00edf9d0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_ThunderGirl();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunder_Alloc_00edff70.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTravellingHeroesScriptCTHThunder_Alloc_00edff70.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Thunder();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMaze_Alloc_00ee0060.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMaze_Alloc_00ee0060.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Maze();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMaze_OnPredicateFail_00ee0120.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMaze_OnPredicateFail_00ee0120.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Maze();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHWhisper_Alloc_00ee0150.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHWhisper_Alloc_00ee0150.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Whisper();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHWhisper_OnPredicateFail_00ee0210.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHWhisper_OnPredicateFail_00ee0210.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Whisper();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerGuildMaze_Alloc_00ee03e0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerGuildMaze_Alloc_00ee03e0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Trigger_Guild_Maze();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerGuildMaze_OnPredicateFail_00ee04a0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerGuildMaze_OnPredicateFail_00ee04a0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Trigger_Guild_Maze();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerGuildRose_Alloc_00ee04d0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerGuildRose_Alloc_00ee04d0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Trigger_Guild_Rose();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerGuildRose_OnPredicateFail_00ee0590.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerGuildRose_OnPredicateFail_00ee0590.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Trigger_Guild_Rose();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerOakvaleGossip_Alloc_00ee05c0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerOakvaleGossip_Alloc_00ee05c0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Trigger_Oakvale_Gossip();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerOakvaleGossip_OnPredicateFail_00ee0680.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerOakvaleGossip_OnPredicateFail_00ee0680.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Trigger_Oakvale_Gossip();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerOakvale_Alloc_00ee0930.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerOakvale_Alloc_00ee0930.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Trigger_Oakvale();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerOakvale_OnPredicateFail_00ee09f0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerOakvale_OnPredicateFail_00ee09f0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Trigger_Oakvale();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerBowerstone_Alloc_00ee0b60.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerBowerstone_Alloc_00ee0b60.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Trigger_Bowerstone();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerBowerstone_OnPredicateFail_00ee0c20.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerBowerstone_OnPredicateFail_00ee0c20.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Trigger_Bowerstone();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMagicBarrier_Alloc_00ee1400.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHMagicBarrier_Alloc_00ee1400.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_MagicBarrier();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerNorthernWastes_Alloc_00ee1af0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerNorthernWastes_Alloc_00ee1af0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Trigger_NorthernWastes();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerNorthernWastes_OnPredicateFail_00ee1bb0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTravellingHeroesScriptCTHTriggerNorthernWastes_OnPredicateFail_00ee1bb0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTH_Trigger_NorthernWastes();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTourGuideScriptCTourGuideGuide_Alloc_00ee4bb0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTourGuideScriptCTourGuideGuide_Alloc_00ee4bb0.cpp
+@@ -49,7 +49,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTourGuideGuide();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TourGuideScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTourGuideScriptCTourGuideGuide_GetParentScript_00ee4c50.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTourGuideScriptCTourGuideGuide_GetParentScript_00ee4c50.cpp
+@@ -40,7 +40,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTourGuideGuide();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TourGuideScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTourGuideScriptCTourGuideGuide_OnPredicateFail_00ee4cc0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTourGuideScriptCTourGuideGuide_OnPredicateFail_00ee4cc0.cpp
+@@ -40,7 +40,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTourGuideGuide();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TourGuideScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTourGuideScriptCTourGuideFollower_Alloc_00ee4cf0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTourGuideScriptCTourGuideFollower_Alloc_00ee4cf0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTourGuideFollower();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TourGuideScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTourGuideScriptCTourGuideFollower_GetParentScript_00ee4d90.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTourGuideScriptCTourGuideFollower_GetParentScript_00ee4d90.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTourGuideFollower();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TourGuideScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTrophyDealerScriptCTrophyDealerInCave_Alloc_00ee7340.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTrophyDealerScriptCTrophyDealerInCave_Alloc_00ee7340.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTrophyDealerInCave();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TrophyDealerScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTrophyDealerScriptCTrophyDealerInCave_GetParentScript_00ee73e0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTrophyDealerScriptCTrophyDealerInCave_GetParentScript_00ee73e0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CTrophyDealerInCave();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TrophyDealerScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTrophyDealerScriptCDemonDoorFace_Alloc_00ee7430.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTrophyDealerScriptCDemonDoorFace_Alloc_00ee7430.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CDemonDoorFace();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TrophyDealerScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCVTrophyDealerScriptCDemonDoorFace_GetParentScript_00ee74d0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCVTrophyDealerScriptCDemonDoorFace_GetParentScript_00ee74d0.cpp
+@@ -39,7 +39,6 @@
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CDemonDoorFace();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TrophyDealerScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScriptCBurningPerson_Alloc_00eed4d0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScriptCBurningPerson_Alloc_00eed4d0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CalextestData*)data;
+         }
+-        virtual ~CBurningPerson();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CPersonalScript_alextestScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScriptCSignpost_Alloc_00eed5d0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScriptCSignpost_Alloc_00eed5d0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CalextestData*)data;
+         }
+-        virtual ~CSignpost();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CPersonalScript_alextestScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+--- a/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScriptCStopDrawing_Alloc_00eed7d0.cpp
++++ b/rebuild/src/compiled/00/ee/NScriptCPersonalScriptalextestScriptCStopDrawing_Alloc_00eed7d0.cpp
+@@ -48,7 +48,6 @@
+         {
+             PMasterData = (CalextestData*)data;
+         }
+-        virtual ~CStopDrawing();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CPersonalScript_alextestScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)

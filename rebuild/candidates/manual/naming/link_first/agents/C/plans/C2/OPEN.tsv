@@ -1,0 +1,2 @@
+entry	address	landed	used	reason	what_would_settle_it	proposal
+751	00f3b640	??4?$vector@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z	??4?$CArray@G@@QAEAAV0@ABV0@@Z	both names are proven (FableWin has the CArray form, the landed row the vector form); the two bodies are identical and the linker folded them at one address	a rule for folded pairs (owner question 1)	keep both: book the pair in the alias table, edit nothing

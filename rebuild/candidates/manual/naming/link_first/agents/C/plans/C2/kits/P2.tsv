@@ -1,0 +1,27 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00f28010	P2	respell	self	respell_existing_model	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEJXZ	00f28010	
+00f28030	P2	respell	self	respell_existing_model	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAE_NJ@Z	00f28030	
+00f28050	P2	respell	self	respell_existing_model	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXJ_N@Z	00f28050	
+00f28080	P2	respell	self	respell_existing_model	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXAAVCPersistContext@@J@Z	00f28080	
+00f28780	P2	respell	self	respell_existing_model	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEJXZ	00f28780	
+00f287a0	P2	respell	self	respell_existing_model	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAE_NJ@Z	00f287a0	
+00f287c0	P2	respell	self	respell_existing_model	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXJ_N@Z	00f287c0	
+00f287f0	P2	respell	self	respell_existing_model	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXAAVCPersistContext@@J@Z	00f287f0	
+00f33470	P2	respell	self	respell_existing_model	?Size@?$CPersistContext_TransferableVector@VCDefString@@@@EAEJXZ	00f33470	
+00f334a0	P2	respell	self	respell_existing_model	?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	00f334a0	
+00f33d00	P2	respell	self	respell_existing_model	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEJXZ	00f33d00	
+00f33d20	P2	respell	self	respell_existing_model	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAE_NJ@Z	00f33d20	
+00f33d40	P2	respell	self	respell_existing_model	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ_N@Z	00f33d40	
+00f33d70	P2	respell	self	respell_existing_model	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXAAVCPersistContext@@J@Z	00f33d70	
+00f34b60	P2	respell	self	respell_existing_model	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEJXZ	00f34b60	
+00f34b80	P2	respell	self	respell_existing_model	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAE_NJ@Z	00f34b80	
+00f34ba0	P2	respell	self	respell_existing_model	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ_N@Z	00f34ba0	
+00f34bd0	P2	respell	self	respell_existing_model	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXAAVCPersistContext@@J@Z	00f34bd0	
+00f35360	P2	respell	self	respell_existing_model	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEJXZ	00f35360	
+00f35380	P2	respell	self	respell_existing_model	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAE_NJ@Z	00f35380	
+00f353a0	P2	respell	self	respell_existing_model	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXJ_N@Z	00f353a0	
+00f353d0	P2	respell	self	respell_existing_model	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXAAVCPersistContext@@J@Z	00f353d0	
+00f26400	P2	respell	self	respell_existing_model	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@EAEJXZ	00f26400	
+00f344f0	P2	respell	self	respell_existing_model	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEJXZ	00f344f0	
+00f334c0	P2	respell	self	respell_existing_model	?Resize@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXJ@Z	00f334c0	
+004658df	P2	respell	use	respell_existing_model	?resize@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAEXIABVCDefString@@@Z	00f334c0	

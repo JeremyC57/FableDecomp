@@ -1,0 +1,15 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00e1cac0	P3	respell	self	respell_existing_model	?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ	00e1cac0,00e1c580	
+00eeed20	P3	respell	self	respell_existing_model	?TestForLampOff@CTestTheInventoryScript@NScript@@QAEXXZ	00eeed20	
+00d346f0	P3	respell	use	respell_existing_model	?SuspendableProcess@?$CSpawnedFunc@VCQ_FireHeartScript@NScript@@@@UAEXXZ	00d3ad60	
+00d34700	P3	respell	use	respell_existing_model	??_G?$CSpawnedFunc@VCQ_FireHeartScript@NScript@@@@UAEPAXI@Z	00d3ad60	
+00e377c0	P3	respell	use	respell_existing_model	?SuspendableProcess@?$CSpawnedFunc@VCV_AssassinAttacksScript@NScript@@@@UAEXXZ	00e39540	
+00e38d30	P3	respell	use	respell_existing_model	??_G?$CSpawnedFunc@VCV_AssassinAttacksScript@NScript@@@@UAEPAXI@Z	00e39540	
+00e75760	P3	respell	use	respell_existing_model	?SuspendableProcess@?$CSpawnedFunc@VCV_ExposeMayorScript@NScript@@@@UAEXXZ	00e76920	
+00e75770	P3	respell	use	respell_existing_model	??_G?$CSpawnedFunc@VCV_ExposeMayorScript@NScript@@@@UAEPAXI@Z	00e76920	
+00e7e1e0	P3	respell	use	respell_existing_model	?SuspendableProcess@?$CSpawnedFunc@VCV_FishingCompetitionScript@NScript@@@@UAEXXZ	00e7f030	
+00e7e1f0	P3	respell	use	respell_existing_model	??_G?$CSpawnedFunc@VCV_FishingCompetitionScript@NScript@@@@UAEPAXI@Z	00e7f030	
+00eeea60	P3	respell	use	respell_existing_model	?SuspendableProcess@?$CSpawnedFunc@VCTestTheInventoryScript@NScript@@@@UAEXXZ	00eeed20,00eeea90	
+00eeea70	P3	respell	use	respell_existing_model	??_G?$CSpawnedFunc@VCTestTheInventoryScript@NScript@@@@UAEPAXI@Z	00eeed20,00eeea90	
+00eeec00	P3	respell	use	respell_existing_model	?TestForLampOn@CTestTheInventoryScript@NScript@@QAEXXZ	00eeed20	
+00e1cd20	P3	respell	use	respell_existing_model	??_G?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEPAXI@Z	00e1c580	

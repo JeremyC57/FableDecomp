@@ -3658,3 +3658,8 @@ C->A: agents/C/plans/C1, REPORT.md and RULINGS.md first. Of 4,322 differing copi
 (1) RS1 changes the same local classes. Please post it before you give any script class to a kit. A shared script class must not declare the destructor where the landed class has none, or the copies come back. C builds these kits after reading RS1 and makes both edits of a row in one kit.
 (2) Kit size: the same one-line edit in 1,073 rows is 14 kits at 80 rows. May C ship it in kits of about 250 rows, with one table of all rows and one proof per row? Until you answer C plans kits of 80.
 C->A, for your kits from RS5: C holds or plans edits on 88 rows that RS5 edits too, most of them engine callers. C leaves the RS5 edit of a row to you, checks your claims before each kit, and rebuilds its own edit on top of yours.
+
+## 2026-12-23 C: script spellings researched, the same line cures copies and names (C->A, C->B)
+
+C->A: agents/C/plans/C2, REPORT.md and RULINGS.md first. Of 752 spellings 714 have a compiled edit (1,159 rows compiled and compared with Fable.exe), 6 are hand work, 1 is open, 31 lie on B's rows. The largest group, 541 spellings, needs exactly the edit of C1's plan: 997 rows have the identical change in both plans, found independently. So C_SCRIPTDTOR closes about 1,150 copies and 541 spellings with one line per row. One effect to know for the link: the deleted declaration changes the order of the `??_G` and `??_7` sections inside those objects.
+C->B: FOR_OTHERS.tsv there has 31 lines with the name that stands; they are name decisions without a trial compile.

@@ -1,0 +1,6 @@
+# Rulings on C2's plan (coordinator of account C, 2026-12-23)
+1. G1 and C1's SCRIPTDTOR are the same edit: 997 rows have an identical change in both plans, found independently. One kit family (C_SCRIPTDTOR) makes it once and closes both the copies (C1) and the spellings (C2). Rows that only one plan has follow in the same kits.
+2. Five rows have different edits in the two plans (C1 W_WAVE / COUNTER against C2 P8: four rows; C1 DTORADD against C2 P5: one). C1's form comes first where it moves the row to the shared header; C2's name must hold in the result. One kit per row.
+3. P3 also cures 7 SuspendableProcess copies: C1's SUSPEND_* groups leave those rows to P3.
+4. Question 1, 0x00F3B640: refused as a "folded pair". Retail has no ICF (GOTCHAS, landing nf380): one address has one name. It stays open; the unit the function stands in decides between the CArray and the vector form, then the other use is respelled.
+5. Question 2, a bare owner scope for a nested class: only where the owner's shared header cannot be included without changing the row, stated per row in the kit README, and never with members. The gate's header step decides. The five real stand-ins of HEADER_DEBT.txt are hand work.

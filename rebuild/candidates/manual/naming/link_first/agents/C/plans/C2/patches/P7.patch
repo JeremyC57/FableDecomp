@@ -1,0 +1,346 @@
+--- a/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScriptCPrisonRaceWarden_Main_00ddd030.cpp
++++ b/rebuild/src/compiled/00/dd/NScriptCQPrisonRaceScriptCPrisonRaceWarden_Main_00ddd030.cpp
+@@ -97,12 +97,15 @@
+     CScriptGameResourceObjectMovieBase();              // 0x006E7B60 (out-of-line ctor; Ego_r/FableWin ??0CScriptGameResourceObjectMovieBase@@QAE@XZ)
+     void Destroy();                                    // 0x006E7B80 (out-of-line dtor)
+ };
+-struct CCutsceneCastMap {                              // map<CCharString, CScriptGameResourceObjectScriptedThingBase>
+-    void* _body[3];
+-    void Construct();                                  // 0x00CDBF70
+-    void Destroy();                                    // 0x00CDBFB0
+-    CScriptGameResourceObjectScriptedThingBase& operator[](const CCharString& key);   // 0x00CD3D2E
+-};
++// map<CCharString, CScriptGameResourceObjectScriptedThingBase>: the shared STLport map (operator[] 0x00CD3D2E and _Rb_tree::_M_erase 0x00CD344A stay out of line)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_CTOR_NOINLINE
++#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "stlport/fable_map.h"
++typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> TCastMap;
+ struct CCutsceneFlagMap;                               // map<CCharString, bool>
+ struct CCutsceneArgMap;                                // map<CCharString, CCharString>
+ // PDB ?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@...@PAV?$map@VCCharString@@_N...@PAV?$map@VCCharString@@V1@...@_N4@Z
+@@ -204,8 +207,9 @@
+         heroStorage.Construct();
+         CScriptGameResourceObjectScriptedThingBase& hero = heroStorage.Object();
+         Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4);
+-        CCutsceneCastMap cast;
+-        cast.Construct();
++        void* castStorage[3];                          // the map is built and destroyed by explicit calls in this row
++        TCastMap& cast = *(TCastMap*)castStorage;
++        cast.TCastMap::map();                          // 0x00CDBF70
+         cast["HERO"] = hero;
+         cast["GUARD"] = scripted;
+         CScriptGameResourceObjectMovieBase movie;
+@@ -217,7 +221,7 @@
+             if (IsActiveThreadTerminating()) {
+                 game->PauseAllNonScriptedEntities(false);
+                 movie.Destroy();
+-                cast.Destroy();
++                cast.~TCastMap();
+                 hero.Destroy();
+                 scripted.Destroy();
+                 return;
+@@ -227,7 +231,7 @@
+             if (IsActiveThreadTerminating()) {
+                 game->PauseAllNonScriptedEntities(false);
+                 movie.Destroy();
+-                cast.Destroy();
++                cast.~TCastMap();
+                 hero.Destroy();
+                 scripted.Destroy();
+                 return;
+@@ -237,7 +241,7 @@
+         Game->FixMovieSequenceCamera(false);
+         game->PauseAllNonScriptedEntities(false);
+         movie.Destroy();
+-        cast.Destroy();
++        cast.~TCastMap();
+         hero.Destroy();
+     }
+     ParentClass->RaceEnded = true;
+--- a/rebuild/src/compiled/00/e1/NScriptCQWaspBossScript_WaspIntro_00e12f20.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWaspBossScript_WaspIntro_00e12f20.cpp
+@@ -50,36 +50,13 @@
+     CMovieImpPointer PImp;
+ };
+ 
+-struct CCutsceneCastMap {                               // map<CCharString, CScriptGameResourceObjectScriptedThingBase> (retail STLport, 12 bytes)
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x24 - 16]; };
+-    node*         head;
+-    unsigned long size;
+-    unsigned char compare;
+-    FABLE_FORCEINLINE CCutsceneCastMap()
+-        : head(0)
+-    {
+-        head = (node*)malloc(sizeof(node));
+-        size = 0;
+-        head->colour = 0;
+-        head->parent = 0;
+-        head->left   = head;
+-        head->right  = head;
+-    }
+-    ~CCutsceneCastMap()                                 // out of line: 0x00CDBFB0
+-    {
+-        if (size) {
+-            Erase(head->parent);
+-            head->left = head;
+-            head->parent = 0;
+-            head->right = head;
+-            size = 0;
+-        }
+-        if (head)
+-            free(head);
+-    }
+-    void Erase(node* root);                             // 0x00CD344A
+-    CScriptGameResourceObjectScriptedThingBase& operator[](const CCharString& key);   // 0x00CD3D2E
+-};
++// map<CCharString, CScriptGameResourceObjectScriptedThingBase>: the shared STLport map (operator[] 0x00CD3D2E and _Rb_tree::_M_erase 0x00CD344A stay out of line)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
++#define FABLE_RETAIL_CAST_TREE_CLEAR_SIZE_PASS33                // the copy of clear() here equals 0x00CD3699
++#include "stlport/fable_map.h"
++typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneCastMap;
+ struct CCutsceneFlagMap;
+ struct CCutsceneArgMap;
+ 
+--- a/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_CutsceneScreamers_00e1cd40.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWizardBattleScript_CutsceneScreamers_00e1cd40.cpp
+@@ -75,31 +75,13 @@
+     FABLE_FORCEINLINE _Rb_tree_base() : _M_header(0) { _M_header = (_Rb_tree_node_base*)malloc(0x24); }
+ };
+ 
+-struct CCutsceneCastMap : _Rb_tree_base {               // map<CCharString, CScriptGameResourceObjectScriptedThingBase> (12 bytes)
+-    unsigned long       _M_node_count;
+-    unsigned char       _M_key_compare;
+-    FABLE_FORCEINLINE CCutsceneCastMap() : _M_node_count(0)
+-    {
+-        _M_header->_M_color = 0;
+-        _M_header->_M_parent = 0;
+-        _M_header->_M_left = _M_header;
+-        _M_header->_M_right = _M_header;
+-    }
+-    ~CCutsceneCastMap()                   // out of line: 0x00CDBFB0
+-    {
+-        if (_M_node_count) {
+-            _M_erase(_M_header->_M_parent);
+-            _M_header->_M_left = _M_header;
+-            _M_header->_M_parent = 0;
+-            _M_header->_M_right = _M_header;
+-            _M_node_count = 0;
+-        }
+-        if (_M_header)
+-            free(_M_header);
+-    }
+-    void _M_erase(_Rb_tree_node_base* root);            // 0x00CD344A
+-    CScriptGameResourceObjectScriptedThingBase& operator[](const CCharString& key);   // 0x00CD3D2E
+-};
++// map<CCharString, CScriptGameResourceObjectScriptedThingBase>: the shared STLport map (operator[] 0x00CD3D2E and _Rb_tree::_M_erase 0x00CD344A stay out of line)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
++#define FABLE_RETAIL_CAST_TREE_CLEAR_SIZE_PASS33                // the copy of clear() here equals 0x00CD3699
++#include "stlport/fable_map.h"
++typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneCastMap;
+ struct CCutsceneFlagMap;
+ struct CCutsceneArgMap;
+ 
+--- a/rebuild/src/compiled/00/e2/NScriptCQSMeetSisterScriptCMeetSisterMessenger_Main_00e292c0.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSMeetSisterScriptCMeetSisterMessenger_Main_00e292c0.cpp
+@@ -28,7 +28,7 @@
+     ~CCharString();                                    // 0x0099EAE0
+ };
+ void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+-int __cdecl rand();                                     // 0x00BFEB16
++extern "C" int __cdecl rand();                                     // 0x00BFEB16
+ #include "engine/CCountedPointer.h"
+ struct CScriptThingImpl;
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (the row's local CBase)
+@@ -87,36 +87,13 @@
+ class CRGBColour { public:
+     unsigned char B, G, R, A;
+ };
+-struct CCutsceneCastMap {                               // map<CCharString, CScriptGameResourceObjectScriptedThingBase> (STLport, 12 bytes)
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x24 - 16]; };
+-    node*         head;
+-    unsigned long size;
+-    unsigned char compare;
+-    FABLE_FORCEINLINE CCutsceneCastMap()
+-        : head(0)
+-    {
+-        head = (node*)malloc(sizeof(node));
+-        size = 0;
+-        head->colour = 0;
+-        head->parent = 0;
+-        head->left   = head;
+-        head->right  = head;
+-    }
+-    inline ~CCutsceneCastMap()
+-    {
+-        if (size) {
+-            Erase(head->parent);
+-            head->left = head;
+-            head->parent = 0;
+-            head->right = head;
+-            size = 0;
+-        }
+-        if (head)
+-            free(head);
+-    }
+-    void Erase(node* root);                             // 0x00CD344A
+-    CScriptGameResourceObjectScriptedThingBase& operator[](const CCharString& key);   // 0x00CD3D2E
+-};
++// map<CCharString, CScriptGameResourceObjectScriptedThingBase>: the shared STLport map (operator[] 0x00CD3D2E and _Rb_tree::_M_erase 0x00CD344A stay out of line)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
++#define FABLE_RETAIL_CAST_TREE_CLEAR_SIZE_PASS33                // the copy of clear() here equals 0x00CD3699
++#include "stlport/fable_map.h"
++typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneCastMap;
+ struct CCutsceneFlagMap;
+ struct CCutsceneArgMap;
+ enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
+--- a/rebuild/src/compiled/00/f0/NScriptCCSPlayCutsceneScript_Main_00f01480.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCCSPlayCutsceneScript_Main_00f01480.cpp
+@@ -60,36 +60,14 @@
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+-struct CCutsceneCastMap {                              // map<CCharString, CScriptGameResourceObjectScriptedThingBase> (retail STLport, 12 bytes)
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x24 - 16]; };
+-    node*         head;
+-    unsigned long size;
+-    unsigned char compare;
+-    FABLE_FORCEINLINE CCutsceneCastMap()
+-        : head(0)
+-    {
+-        head = (node*)malloc(sizeof(node));
+-        size = 0;
+-        head->colour = 0;
+-        head->parent = 0;
+-        head->left   = head;
+-        head->right  = head;
+-    }
+-    FABLE_FORCEINLINE ~CCutsceneCastMap()
+-    {
+-        if (size) {
+-            Erase(head->parent);
+-            head->left = head;
+-            head->parent = 0;
+-            head->right = head;
+-            size = 0;
+-        }
+-        if (head)
+-            free(head);
+-    }
+-    void Erase(node* root);                            // 0x00CD344A
+-    CScriptGameResourceObjectScriptedThingBase& operator[](const CCharString& key);   // 0x00CD3D2E
+-};
++// map<CCharString, CScriptGameResourceObjectScriptedThingBase>: the shared STLport map (operator[] 0x00CD3D2E and _Rb_tree::_M_erase 0x00CD344A stay out of line)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_FORCEINLINE_DTOR
++#define FABLE_RETAIL_CAST_TREE_CLEAR_SIZE_PASS33                // the copy of clear() here equals 0x00CD3699
++#include "stlport/fable_map.h"
++typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneCastMap;
+ struct CCutsceneFlagMap;
+ struct CCutsceneArgMap;
+ extern CCharString GlobalConsoleCutsceneName;          // 0x0143E91C
+--- a/rebuild/src/compiled/00/f0/NScriptCQCinemaTestScript_ArenaIntroduction_00f02210.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQCinemaTestScript_ArenaIntroduction_00f02210.cpp
+@@ -57,36 +57,14 @@
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+-struct CCutsceneCastMap {                              // map<CCharString, CScriptGameResourceObjectScriptedThingBase> (retail STLport, 12 bytes)
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x24 - 16]; };
+-    node*         head;
+-    unsigned long size;
+-    unsigned char compare;
+-    FABLE_FORCEINLINE CCutsceneCastMap()
+-        : head(0)
+-    {
+-        head = (node*)malloc(sizeof(node));
+-        size = 0;
+-        head->colour = 0;
+-        head->parent = 0;
+-        head->left   = head;
+-        head->right  = head;
+-    }
+-    FABLE_FORCEINLINE ~CCutsceneCastMap()
+-    {
+-        if (size) {
+-            Erase(head->parent);
+-            head->left = head;
+-            head->parent = 0;
+-            head->right = head;
+-            size = 0;
+-        }
+-        if (head)
+-            free(head);
+-    }
+-    void Erase(node* root);                            // 0x00CD344A
+-    CScriptGameResourceObjectScriptedThingBase& operator[](const CCharString& key);   // 0x00CD3D2E
+-};
++// map<CCharString, CScriptGameResourceObjectScriptedThingBase>: the shared STLport map (operator[] 0x00CD3D2E and _Rb_tree::_M_erase 0x00CD344A stay out of line)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_FORCEINLINE_DTOR
++#define FABLE_RETAIL_CAST_TREE_CLEAR_SIZE_PASS33                // the copy of clear() here equals 0x00CD3699
++#include "stlport/fable_map.h"
++typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneCastMap;
+ struct CCutsceneFlagMap;
+ struct CCutsceneArgMap;
+ // Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+--- a/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_Intro_00f0bb10.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_Intro_00f0bb10.cpp
+@@ -71,36 +71,14 @@
+     CMovieImpPointer PImp;
+ };
+ 
+-struct CCutsceneCastMap {                               // map<CCharString, CScriptGameResourceObjectScriptedThingBase> (retail STLport, 12 bytes)
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x24 - 16]; };
+-    node*         head;
+-    unsigned long size;
+-    unsigned char compare;
+-    FABLE_FORCEINLINE CCutsceneCastMap()
+-        : head(0)
+-    {
+-        head = (node*)malloc(sizeof(node));
+-        size = 0;
+-        head->colour = 0;
+-        head->parent = 0;
+-        head->left   = head;
+-        head->right  = head;
+-    }
+-    FABLE_FORCEINLINE ~CCutsceneCastMap()                   // inline here (out of line elsewhere: 0x00CDBFB0)
+-    {
+-        if (size) {
+-            Erase(head->parent);
+-            head->left = head;
+-            head->parent = 0;
+-            head->right = head;
+-            size = 0;
+-        }
+-        if (head)
+-            free(head);
+-    }
+-    void Erase(node* root);                             // 0x00CD344A
+-    CScriptGameResourceObjectScriptedThingBase& operator[](const CCharString& key);   // 0x00CD3D2E
+-};
++// map<CCharString, CScriptGameResourceObjectScriptedThingBase>: the shared STLport map (operator[] 0x00CD3D2E and _Rb_tree::_M_erase 0x00CD344A stay out of line)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP_FORCEINLINE_DTOR
++#define FABLE_RETAIL_CAST_TREE_CLEAR_SIZE_PASS33                // the copy of clear() here equals 0x00CD3699
++#include "stlport/fable_map.h"
++typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneCastMap;
+ struct CCutsceneFlagMap {                               // map<CCharString, bool> (retail STLport, 12 bytes)
+     void* _body[3];
+ };

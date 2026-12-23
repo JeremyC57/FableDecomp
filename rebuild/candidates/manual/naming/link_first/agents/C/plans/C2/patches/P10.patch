@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/CQ_BanditCampBossBattleScript.h
++++ b/rebuild/include/engine/CQ_BanditCampBossBattleScript.h
+@@ -1494,8 +1494,8 @@
+         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D0C2C0
+ #endif
+         virtual CScriptBase* GetParentScript() const;                    // slot 3 0x00D0C360
+-        virtual void OnPersist(CPersistContext&);                        // slot 4 0x00D0EE40
+     private:
++        virtual void OnPersist(CPersistContext&);                        // slot 4 0x00D0EE40 (both PDBs: private, EAE)
+ #ifdef FABLE_RETAIL_BANDIT_FORGER_INLINE_PASS31
+         virtual void Main()
+         {

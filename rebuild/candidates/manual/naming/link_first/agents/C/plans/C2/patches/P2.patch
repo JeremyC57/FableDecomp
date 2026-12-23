@@ -1,0 +1,396 @@
+--- a/rebuild/src/compiled/00/f2/CPersistContextTransferableVector_Size_00f26400.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContextTransferableVector_Size_00f26400.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext_TransferableVector::Size() -- (<CArenaCreatureDef>) the number of elements in the wrapped vector
+-// Leaf: ?Size@?$CPersistContext_TransferableVector@VCArenaCreatureDef@@@@EAEJXZ
++// Leaf: ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@EAEJXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00F26400, 28 bytes, thiscall, plain `ret`.
+ // Identity (proven): slot 0 of the RTTI-less vtable 0x012FB41C, which TransferVectorOfSubComponents 0x00F26250 stores into its stack transferable vector (0x00F2639D) for the member vector at +0x2C that CArenaWaveDef's Transfer 0x00F261F0 passes with the name "Creatures" (0x012FB3FC; next to "NumWaveCreatures" +0x28 and "ShortWave" +0x38): Ego_r.pdb CArenaWaveDef::Creatures is vector<CArenaCreatureDef> (0x38-byte elements, the 56-byte stride here); slot 2/3 test and set the element's +0x24 def bit (Are/SetDefaultValsApplied) as in the other instantiations.
+ // Shape (family M012, representative 0x0040F9B0): `return (long)TransferableVector->size();` -- STLport size() is the
+@@ -21,25 +21,27 @@
+     _Tp* _M_end_of_storage;                               // +0x08
+ };
+ }
+-class CPersistContext_TransferableVectorGenericType {
++class CPersistContext_TransferableVectorOfSubComponentsGenericType {
+ public:
+     virtual long Size() = 0;
+     virtual void Resize(long count) = 0;
+-    virtual void TransferOut(CPersistContext& context, CCharString& out, long index) = 0;
+-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index) = 0;
++    virtual bool AreDefaultValsApplied(long index) = 0;
++    virtual void SetDefaultValsApplied(long index, bool applied) = 0;
++    virtual void Transfer(CPersistContext& context, long index) = 0;
+ };
+-template <class T> class CPersistContext_TransferableVector : public CPersistContext_TransferableVectorGenericType {
++template <class T> class CPersistContext_TransferableVectorOfSubComponents : public CPersistContext_TransferableVectorOfSubComponentsGenericType {
+ public:
+-    CPersistContext_TransferableVector(std::vector<T>& v) : TransferableVector(&v) { }
++    CPersistContext_TransferableVectorOfSubComponents(std::vector<T>& v) : TransferableVector(&v) { }
+ private:
+     virtual long Size();
+     virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext& context, CCharString& out, long index);
+-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index);
++    virtual bool AreDefaultValsApplied(long index);
++    virtual void SetDefaultValsApplied(long index, bool applied);
++    virtual void Transfer(CPersistContext& context, long index);
+     std::vector<T>* TransferableVector;                   // +0x4
+ };
+-template <class T> long CPersistContext_TransferableVector<T>::Size()
++template <class T> long CPersistContext_TransferableVectorOfSubComponents<T>::Size()
+ {
+     return (long)TransferableVector->size();
+ }
+-template long CPersistContext_TransferableVector<CArenaCreatureDef>::Size();
+\ No newline at end of file
++template long CPersistContext_TransferableVectorOfSubComponents<CArenaCreatureDef>::Size();
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCArenaWaveDef_Size_00f28010.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCArenaWaveDef_Size_00f28010.cpp
+@@ -45,6 +45,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCArenaWaveDef_AreDefaultValsApplied_00f28030.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCArenaWaveDef_AreDefaultValsApplied_00f28030.cpp
+@@ -45,6 +45,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCArenaWaveDef_SetDefaultValsApplied_00f28050.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCArenaWaveDef_SetDefaultValsApplied_00f28050.cpp
+@@ -47,6 +47,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCArenaWaveDef_Transfer_00f28080.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCArenaWaveDef_Transfer_00f28080.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::Transfer(CPersistContext& context, long index) -- forwards to element `index`'s virtual Transfer(CPersistContext&) (slot 18, +0x48)
+-// Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents
++// Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXAAVCPersistContext@@J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F28080, a slot of the no-RTTI vtable at 0x012FB598
+ // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+ // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@...`).
+@@ -45,6 +45,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsWaveDef_Size_00f28780.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsWaveDef_Size_00f28780.cpp
+@@ -45,6 +45,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsWaveDef_AreDefaultValsApplied_00f287a0.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsWaveDef_AreDefaultValsApplied_00f287a0.cpp
+@@ -45,6 +45,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsWaveDef_SetDefaultValsApplied_00f287c0.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsWaveDef_SetDefaultValsApplied_00f287c0.cpp
+@@ -47,6 +47,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsWaveDef_Transfer_00f287f0.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsWaveDef_Transfer_00f287f0.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::Transfer(CPersistContext& context, long index) -- forwards to element `index`'s virtual Transfer(CPersistContext&) (slot 18, +0x48)
+-// Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents
++// Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXAAVCPersistContext@@J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F287F0, a slot of the no-RTTI vtable at 0x012FB5AC
+ // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+ // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@...`).
+@@ -45,6 +45,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorCDefString_Size_00f33470.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorCDefString_Size_00f33470.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext_TransferableVector<CDefString>::Size() -- the element count `TransVector->size()` ((last - first) >> 2)
+-// Leaf: ?Size@?$CPersistContext_TransferableVector
++// Leaf: ?Size@?$CPersistContext_TransferableVector@VCDefString@@@@EAEJXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F33470, a slot of the no-RTTI vtable at 0x01301C1C (slots: Size
+ // 0x00F33470, Resize, TransferOut 0x00F334A0, TransferIn 0x00F33480 -- the PDB method set of
+ // CPersistContext_TransferableVector<CDefString>, `?Size@?$CPersistContext_TransferableVector@VCDefString@@@@...`).
+@@ -39,6 +39,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVector : CPersistContext_TransferableVectorGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual void TransferOut(CPersistContext& context, CCharString& out, long index);
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorCDefString_TransferOut_00f334a0.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorCDefString_TransferOut_00f334a0.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext_TransferableVector<CDefString>::TransferOut(CPersistContext& context, CCharString& out, long index) -- writes element `index` of the CDefString vector through an empty CPersistTraits<CDefString> (tail-jumps to 0x007E3930)
+-// Leaf: ?TransferOut@?$CPersistContext_TransferableVector
++// Leaf: ?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F334A0, a slot of the no-RTTI vtable at 0x01301C1C (slots: Size
+ // 0x00F33470, Resize, TransferOut 0x00F334A0, TransferIn 0x00F33480 -- the PDB method set of
+ // CPersistContext_TransferableVector<CDefString>, `?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@...`).
+@@ -52,6 +52,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVector : CPersistContext_TransferableVectorGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual void TransferOut(CPersistContext& context, CCharString& out, long index);
+--- a/rebuild/src/compiled/00/f3/vectorEWeaponClass_UmoveEWeaponClass_00f334c0.cpp
++++ b/rebuild/src/compiled/00/f3/vectorEWeaponClass_UmoveEWeaponClass_00f334c0.cpp
+@@ -1,16 +1,13 @@
+-struct EWeaponClass { int v; };
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#include "stlport/fable_containers.h"
++#include "engine/CDefString.h"
++#include "engine/CPersistContext_TransferableVector.h"
+ 
+-struct Alloc {
+-    EWeaponClass* mv(EWeaponClass* first, unsigned int* marker);
+-};
+-
+-struct VecBase {
+-    void*  _m0;
+-    Alloc* _al;
+-};
+-
+-EWeaponClass* __fastcall _Umove_EWeaponClass(VecBase* self, void* /*edx*/, EWeaponClass* first)
++template <class T>
++void CPersistContext_TransferableVector<T>::Resize(long size)
+ {
+-    unsigned int marker = 0xffffffff;
+-    return self->_al->mv(first, &marker);
+-}
+\ No newline at end of file
++    TransVector->resize(size, T());
++}
++template void CPersistContext_TransferableVector<CDefString>::Resize(long);
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Size_00f33d00.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Size_00f33d00.cpp
+@@ -45,6 +45,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_AreDefaultValsApplied_00f33d20.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_AreDefaultValsApplied_00f33d20.cpp
+@@ -45,6 +45,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_SetDefaultValsApplied_00f33d40.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_SetDefaultValsApplied_00f33d40.cpp
+@@ -47,6 +47,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Transfer_00f33d70.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Transfer_00f33d70.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Transfer(CPersistContext& context, long index) -- forwards to element `index`'s virtual Transfer(CPersistContext&) (slot 18, +0x48)
+-// Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents
++// Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXAAVCPersistContext@@J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F33D70, a slot of the no-RTTI vtable at 0x01301C40
+ // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+ // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@...`).
+@@ -45,6 +45,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVector_Size_00f344f0.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVector_Size_00f344f0.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext_TransferableVector::Size() -- (<CFeatDef>) the number of elements in the wrapped vector
+-// Leaf: ?Size@?$CPersistContext_TransferableVector@
++// Leaf: ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEJXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00F344F0, 26 bytes, thiscall, plain `ret`.
+ // Identity (proven): slot 0 of the RTTI-less vtable 0x01301C54, which the vector transfer 0x00F34330 stores; its only caller passes the key "Feats" (0x012FBA04) and the member at +0x1038 from the CScriptDef transfer 0x00F2D6E0: Ego_r.pdb CScriptDef::Feats is vector<CFeatDef> (0x64 bytes, the 100-byte stride here).
+ // Shape (family M166, representative 0x00614210; the M012 model): `return (long)TransferableVector->size();` -- STLport size() is the
+@@ -21,25 +21,27 @@
+     _Tp* _M_end_of_storage;                               // +0x08
+ };
+ }
+-class CPersistContext_TransferableVectorGenericType {
++class CPersistContext_TransferableVectorOfSubComponentsGenericType {
+ public:
+     virtual long Size() = 0;
+     virtual void Resize(long count) = 0;
+-    virtual void TransferOut(CPersistContext& context, CCharString& out, long index) = 0;
+-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index) = 0;
++    virtual bool AreDefaultValsApplied(long index) = 0;
++    virtual void SetDefaultValsApplied(long index, bool applied) = 0;
++    virtual void Transfer(CPersistContext& context, long index) = 0;
+ };
+-template <class T> class CPersistContext_TransferableVector : public CPersistContext_TransferableVectorGenericType {
++template <class T> class CPersistContext_TransferableVectorOfSubComponents : public CPersistContext_TransferableVectorOfSubComponentsGenericType {
+ public:
+-    CPersistContext_TransferableVector(std::vector<T>& v) : TransferableVector(&v) { }
++    CPersistContext_TransferableVectorOfSubComponents(std::vector<T>& v) : TransferableVector(&v) { }
+ private:
+     virtual long Size();
+     virtual void Resize(long count);
+-    virtual void TransferOut(CPersistContext& context, CCharString& out, long index);
+-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index);
++    virtual bool AreDefaultValsApplied(long index);
++    virtual void SetDefaultValsApplied(long index, bool applied);
++    virtual void Transfer(CPersistContext& context, long index);
+     std::vector<T>* TransferableVector;                   // +0x4
+ };
+-template <class T> long CPersistContext_TransferableVector<T>::Size()
++template <class T> long CPersistContext_TransferableVectorOfSubComponents<T>::Size()
+ {
+     return (long)TransferableVector->size();
+ }
+-template long CPersistContext_TransferableVector<CFeatDef>::Size();
+\ No newline at end of file
++template long CPersistContext_TransferableVectorOfSubComponents<CFeatDef>::Size();
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCArenaRoundDef_Size_00f34b60.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCArenaRoundDef_Size_00f34b60.cpp
+@@ -45,6 +45,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCArenaRoundDef_AreDefaultValsApplied_00f34b80.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCArenaRoundDef_AreDefaultValsApplied_00f34b80.cpp
+@@ -45,6 +45,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCArenaRoundDef_SetDefaultValsApplied_00f34ba0.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCArenaRoundDef_SetDefaultValsApplied_00f34ba0.cpp
+@@ -47,6 +47,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCArenaRoundDef_Transfer_00f34bd0.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCArenaRoundDef_Transfer_00f34bd0.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Transfer(CPersistContext& context, long index) -- forwards to element `index`'s virtual Transfer(CPersistContext&) (slot 18, +0x48)
+-// Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents
++// Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXAAVCPersistContext@@J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F34BD0, a slot of the no-RTTI vtable at 0x01301C68
+ // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+ // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@...`).
+@@ -45,6 +45,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsRoundDef_Size_00f35360.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsRoundDef_Size_00f35360.cpp
+@@ -45,6 +45,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsRoundDef_AreDefaultValsApplied_00f35380.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsRoundDef_AreDefaultValsApplied_00f35380.cpp
+@@ -45,6 +45,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsRoundDef_SetDefaultValsApplied_00f353a0.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsRoundDef_SetDefaultValsApplied_00f353a0.cpp
+@@ -47,6 +47,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsRoundDef_Transfer_00f353d0.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsRoundDef_Transfer_00f353d0.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Transfer(CPersistContext& context, long index) -- forwards to element `index`'s virtual Transfer(CPersistContext&) (slot 18, +0x48)
+-// Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents
++// Leaf: ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXAAVCPersistContext@@J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F353D0, a slot of the no-RTTI vtable at 0x01301C7C
+ // (slots: Size, Resize, AreDefaultValsApplied, SetDefaultValsApplied, Transfer -- the PDB method set of
+ // CPersistContext_TransferableVectorOfSubComponents<T>, mangled `?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@...`).
+@@ -45,6 +45,7 @@
+ 
+ template <class T> struct CPersistContext_TransferableVectorOfSubComponents : CPersistContext_TransferableVectorOfSubComponentsGenericType {
+     vector<T>* TransVector;                          // +0x4
++private:
+     virtual long Size();
+     virtual void Resize(long count);
+     virtual bool AreDefaultValsApplied(long index);

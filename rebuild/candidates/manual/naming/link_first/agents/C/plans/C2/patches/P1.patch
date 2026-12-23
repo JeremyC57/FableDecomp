@@ -1,0 +1,603 @@
+--- a/rebuild/src/compiled/00/cd/CPersistContext_Transfer_00cdca70.cpp
++++ b/rebuild/src/compiled/00/cd/CPersistContext_Transfer_00cdca70.cpp
+@@ -18,10 +18,10 @@
+ class CMemoryDataInputStream;
+ #include "engine/CQ_SunnyvaleMasterData.h"                // the global enum EGameflowPosition (Ego_r.pdb; CQ_SunnyvaleMasterData::PostSavePosition +4)
+ 
+-template <class T> struct CPersistTraits {
++template <class T> class CPersistTraits { public:
+     T DefaultVal;
+     CPersistTraits() : DefaultVal() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x00CDCB50 for this T
++    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x00CDCB50 for this T
+ };
+ 
+ class CPersistContext_TransferableComponentGenericType { public:
+@@ -60,7 +60,7 @@
+         PSaveStream->WriteSLONG(value);
+         break;
+     case 2:
+-        traits.TransferBinaryIn(PLoadStream, &value);
++        traits.TransferBinaryIn(*PLoadStream, value);
+         break;
+     case 1: {
+         CPersistContext_TransferableComponent<T> item(value);
+--- a/rebuild/src/compiled/00/cd/unattributed_TransferBinaryIn00cdcb50_00cdcb50.cpp
++++ b/rebuild/src/compiled/00/cd/unattributed_TransferBinaryIn00cdcb50_00cdcb50.cpp
+@@ -15,6 +15,9 @@
+ // The manifest label (`CPersistTraits<...>::TransferBinaryIn`) is propagated; the value type is
+ // modelled by size. One of 31 bodies of this shape.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -45,9 +48,11 @@
+     }
+ };
+ 
+-void __stdcall TransferBinaryIn_00cdcb50(CMemoryDataInputStream* stream, long* out)
++#include "engine/CQ_SunnyvaleMasterData.h"
++
++template <> void CPersistTraits<EGameflowPosition>::TransferBinaryIn(CMemoryDataInputStream& stream, EGameflowPosition& value)
+ {
+-    long value;
+-    stream->Read(&value, sizeof(value));
+-    *out = value;
++    EGameflowPosition number;
++    stream.Read(&number, sizeof(number));
++    value = number;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/cd/CPersistContext_Transfer_00cdcdd0.cpp
++++ b/rebuild/src/compiled/00/cd/CPersistContext_Transfer_00cdcdd0.cpp
+@@ -20,10 +20,10 @@
+ class CMemoryDataInputStream;
+ #include "engine/CQ_SunnyvaleMasterData.h"                // the global enum EPlaceInHeroSouls (Ego_r.pdb; CQ_SunnyvaleMasterData::CurrentHeroSoulsPosition +0x70)
+ 
+-template <class T> struct CPersistTraits {
++template <class T> class CPersistTraits { public:
+     T DefaultVal;
+     CPersistTraits() : DefaultVal() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x00CDCEB0 for this T
++    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x00CDCEB0 for this T
+ };
+ 
+ class CPersistContext_TransferableComponentGenericType { public:
+@@ -62,7 +62,7 @@
+         PSaveStream->WriteSLONG(value);
+         break;
+     case 2:
+-        traits.TransferBinaryIn(PLoadStream, &value);
++        traits.TransferBinaryIn(*PLoadStream, value);
+         break;
+     case 1: {
+         CPersistContext_TransferableComponent<T> item(value);
+--- a/rebuild/src/compiled/00/cd/unattributed_TransferBinaryIn00cdceb0_00cdceb0.cpp
++++ b/rebuild/src/compiled/00/cd/unattributed_TransferBinaryIn00cdceb0_00cdceb0.cpp
+@@ -15,6 +15,9 @@
+ // The manifest label (`CPersistTraits<...>::TransferBinaryIn`) is propagated; the value type is
+ // modelled by size. One of 31 bodies of this shape.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -45,9 +48,11 @@
+     }
+ };
+ 
+-void __stdcall TransferBinaryIn_00cdceb0(CMemoryDataInputStream* stream, long* out)
++#include "engine/CQ_SunnyvaleMasterData.h"
++
++template <> void CPersistTraits<EPlaceInHeroSouls>::TransferBinaryIn(CMemoryDataInputStream& stream, EPlaceInHeroSouls& value)
+ {
+-    long value;
+-    stream->Read(&value, sizeof(value));
+-    *out = value;
++    EPlaceInHeroSouls number;
++    stream.Read(&number, sizeof(number));
++    value = number;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/e1/CPersistTraitsNScriptCQREscortTraderScriptEscortTraderQuestStage_TransferBinaryIn_00e1e040.cpp
++++ b/rebuild/src/compiled/00/e1/CPersistTraitsNScriptCQREscortTraderScriptEscortTraderQuestStage_TransferBinaryIn_00e1e040.cpp
+@@ -15,6 +15,9 @@
+ // The manifest label (`CPersistTraits<...>::TransferBinaryIn`) is propagated; the value type is
+ // modelled by size. One of 31 bodies of this shape.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -45,9 +48,12 @@
+     }
+ };
+ 
+-void __stdcall TransferBinaryIn_00e1e040(CMemoryDataInputStream* stream, long* out)
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/NScript_CQR_EscortTraderScript.h"
++
++template <> void CPersistTraits<NScript::CQR_EscortTraderScript::EscortTraderQuestStage>::TransferBinaryIn(CMemoryDataInputStream& stream, NScript::CQR_EscortTraderScript::EscortTraderQuestStage& value)
+ {
+-    long value;
+-    stream->Read(&value, sizeof(value));
+-    *out = value;
++    NScript::CQR_EscortTraderScript::EscortTraderQuestStage number;
++    stream.Read(&number, sizeof(number));
++    value = number;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/e2/CPersistContext_TransferEOrchardFarmTraderEscortPhase_00e257c0.cpp
++++ b/rebuild/src/compiled/00/e2/CPersistContext_TransferEOrchardFarmTraderEscortPhase_00e257c0.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext::Transfer<EOrchardFarmTraderEscortPhase>(const char* name, EOrchardFarmTraderEscortPhase& value, const EOrchardFarmTraderEscortPhase& defaultValue) -- persist one enum member ("OrchardFarmTraderEscortPhase"): CRC-check the key, then by mode text load (seeding the default first when asked), text save, binary load, binary save as a long, or reset to the default
+-// Leaf: Transfer
++// Leaf: ??$Transfer@W4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@@CPersistContext@@QAEXPBDAAW4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@ABW4123@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00E257C0, `ret 0Ch`. Called from the quest-script persist function at 0x00E25750 with the key "OrchardFarmTraderEscortPhase".
+ // Callees: CPersistContext::CheckCRC 0x00404500, CDataOutputStream::WriteSLONG 0x00993EB0 (catalogued "WriteCBYTE"),
+ //   CPersistTraits<T>::TransferBinaryIn 0x00E258A0, CPersistContext::TransferObjectSaveText 0x009BAD60 and TransferObjectLoadText
+@@ -14,12 +14,14 @@
+     void WriteSLONG(long);   // 0x00993EB0
+ };
+ class CMemoryDataInputStream;
+-enum EOrchardFarmTraderEscortPhase { EOrchardFarmTraderEscortPhase_Default };
++#define FABLE_RETAIL_NSCRIPT
++class CGameScriptInterface;
++#include "engine/CQR_EscortTrader_ManagerScript.h"
+ 
+-template <class T> struct CPersistTraits {
++template <class T> class CPersistTraits { public:
+     T DefaultVal;
+-    CPersistTraits() : DefaultVal() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x00E258A0 for this T
++    CPersistTraits() : DefaultVal((T)0) {}       // `DefaultVal()` on a nested enum trips VC7.1 C2064
++    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x00E258A0 for this T
+ };
+ 
+ class CPersistContext_TransferableComponentGenericType { public:
+@@ -58,7 +60,7 @@
+         PSaveStream->WriteSLONG(value);
+         break;
+     case 2:
+-        traits.TransferBinaryIn(PLoadStream, &value);
++        traits.TransferBinaryIn(*PLoadStream, value);
+         break;
+     case 1: {
+         CPersistContext_TransferableComponent<T> item(value);
+@@ -77,4 +79,4 @@
+     }
+ }
+ 
+-template void CPersistContext::Transfer<EOrchardFarmTraderEscortPhase>(const char* name, EOrchardFarmTraderEscortPhase& value, const EOrchardFarmTraderEscortPhase& defaultValue);
+\ No newline at end of file
++template void CPersistContext::Transfer<NScript::CQR_EscortTrader_ManagerScript::EscortTraderManagerPhase>(const char* name, NScript::CQR_EscortTrader_ManagerScript::EscortTraderManagerPhase& value, const NScript::CQR_EscortTrader_ManagerScript::EscortTraderManagerPhase& defaultValue);
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/e2/unattributed_TransferBinaryIn00e258a0_00e258a0.cpp
++++ b/rebuild/src/compiled/00/e2/unattributed_TransferBinaryIn00e258a0_00e258a0.cpp
+@@ -15,6 +15,9 @@
+ // The manifest label (`CPersistTraits<...>::TransferBinaryIn`) is propagated; the value type is
+ // modelled by size. One of 31 bodies of this shape.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -45,9 +48,13 @@
+     }
+ };
+ 
+-void __stdcall TransferBinaryIn_00e258a0(CMemoryDataInputStream* stream, long* out)
++#define FABLE_RETAIL_NSCRIPT
++class CGameScriptInterface;
++#include "engine/CQR_EscortTrader_ManagerScript.h"
++
++template <> void CPersistTraits<NScript::CQR_EscortTrader_ManagerScript::EscortTraderManagerPhase>::TransferBinaryIn(CMemoryDataInputStream& stream, NScript::CQR_EscortTrader_ManagerScript::EscortTraderManagerPhase& value)
+ {
+-    long value;
+-    stream->Read(&value, sizeof(value));
+-    *out = value;
++    NScript::CQR_EscortTrader_ManagerScript::EscortTraderManagerPhase number;
++    stream.Read(&number, sizeof(number));
++    value = number;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/e3/CPersistTraitsNScriptCVAssassinAttacksScriptAALocationIdentifier_TransferBinaryIn_00e38eb0.cpp
++++ b/rebuild/src/compiled/00/e3/CPersistTraitsNScriptCVAssassinAttacksScriptAALocationIdentifier_TransferBinaryIn_00e38eb0.cpp
+@@ -15,6 +15,9 @@
+ // The manifest label (`CPersistTraits<...>::TransferBinaryIn`) is propagated; the value type is
+ // modelled by size. One of 31 bodies of this shape.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -45,9 +48,13 @@
+     }
+ };
+ 
+-void __stdcall TransferBinaryIn_00e38eb0(CMemoryDataInputStream* stream, long* out)
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CV_AssassinAttacksScript.h"
++
++template <> void CPersistTraits<NScript::CV_AssassinAttacksScript::AA_LocationIdentifier>::TransferBinaryIn(CMemoryDataInputStream& stream, NScript::CV_AssassinAttacksScript::AA_LocationIdentifier& value)
+ {
+-    long value;
+-    stream->Read(&value, sizeof(value));
+-    *out = value;
++    NScript::CV_AssassinAttacksScript::AA_LocationIdentifier number;
++    stream.Read(&number, sizeof(number));
++    value = number;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/e7/CPersistContext_TransferEStageNumber_00e75840.cpp
++++ b/rebuild/src/compiled/00/e7/CPersistContext_TransferEStageNumber_00e75840.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext::Transfer<EStageNumber>(const char* name, EStageNumber& value, const EStageNumber& defaultValue) -- persist one enum member ("StageNumber"): CRC-check the key, then by mode text load (seeding the default first when asked), text save, binary load, binary save as a long, or reset to the default
+-// Leaf: Transfer
++// Leaf: ??$Transfer@W4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@@CPersistContext@@QAEXPBDAAW4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@ABW4123@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00E75840, `ret 0Ch`. Called from the quest-script persist function at 0x00E75790 with the key "StageNumber".
+ // Callees: CPersistContext::CheckCRC 0x00404500, CDataOutputStream::WriteSLONG 0x00993EB0 (catalogued "WriteCBYTE"),
+ //   CPersistTraits<T>::TransferBinaryIn 0x00E75920, CPersistContext::TransferObjectSaveText 0x009BAD60 and TransferObjectLoadText
+@@ -14,12 +14,14 @@
+     void WriteSLONG(long);   // 0x00993EB0
+ };
+ class CMemoryDataInputStream;
+-enum EStageNumber { EStageNumber_Default };
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CV_ExposeMayorScript.h"
+ 
+-template <class T> struct CPersistTraits {
++template <class T> class CPersistTraits { public:
+     T DefaultVal;
+-    CPersistTraits() : DefaultVal() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x00E75920 for this T
++    CPersistTraits() : DefaultVal((T)0) {}       // `DefaultVal()` on a nested enum trips VC7.1 C2064
++    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x00E75920 for this T
+ };
+ 
+ class CPersistContext_TransferableComponentGenericType { public:
+@@ -58,7 +60,7 @@
+         PSaveStream->WriteSLONG(value);
+         break;
+     case 2:
+-        traits.TransferBinaryIn(PLoadStream, &value);
++        traits.TransferBinaryIn(*PLoadStream, value);
+         break;
+     case 1: {
+         CPersistContext_TransferableComponent<T> item(value);
+@@ -77,4 +79,4 @@
+     }
+ }
+ 
+-template void CPersistContext::Transfer<EStageNumber>(const char* name, EStageNumber& value, const EStageNumber& defaultValue);
+\ No newline at end of file
++template void CPersistContext::Transfer<NScript::CV_ExposeMayorScript::STAGE_IN_PATH>(const char* name, NScript::CV_ExposeMayorScript::STAGE_IN_PATH& value, const NScript::CV_ExposeMayorScript::STAGE_IN_PATH& defaultValue);
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/e7/unattributed_TransferBinaryIn00e75920_00e75920.cpp
++++ b/rebuild/src/compiled/00/e7/unattributed_TransferBinaryIn00e75920_00e75920.cpp
+@@ -15,6 +15,9 @@
+ // The manifest label (`CPersistTraits<...>::TransferBinaryIn`) is propagated; the value type is
+ // modelled by size. One of 31 bodies of this shape.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -45,9 +48,13 @@
+     }
+ };
+ 
+-void __stdcall TransferBinaryIn_00e75920(CMemoryDataInputStream* stream, long* out)
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CV_ExposeMayorScript.h"
++
++template <> void CPersistTraits<NScript::CV_ExposeMayorScript::STAGE_IN_PATH>::TransferBinaryIn(CMemoryDataInputStream& stream, NScript::CV_ExposeMayorScript::STAGE_IN_PATH& value)
+ {
+-    long value;
+-    stream->Read(&value, sizeof(value));
+-    *out = value;
++    NScript::CV_ExposeMayorScript::STAGE_IN_PATH number;
++    stream.Read(&number, sizeof(number));
++    value = number;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/e7/CPersistContext_TransferEPath_00e759f0.cpp
++++ b/rebuild/src/compiled/00/e7/CPersistContext_TransferEPath_00e759f0.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext::Transfer<EPath>(const char* name, EPath& value, const EPath& defaultValue) -- persist one enum member ("Path"): CRC-check the key, then by mode text load (seeding the default first when asked), text save, binary load, binary save as a long, or reset to the default
+-// Leaf: Transfer
++// Leaf: ??$Transfer@W4PATH_ID@CV_ExposeMayorScript@NScript@@@CPersistContext@@QAEXPBDAAW4PATH_ID@CV_ExposeMayorScript@NScript@@ABW4123@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00E759F0, `ret 0Ch`. Called from the quest-script persist function at 0x00E75790 with the key "Path".
+ // Callees: CPersistContext::CheckCRC 0x00404500, CDataOutputStream::WriteSLONG 0x00993EB0 (catalogued "WriteCBYTE"),
+ //   CPersistTraits<T>::TransferBinaryIn 0x00E75AD0, CPersistContext::TransferObjectSaveText 0x009BAD60 and TransferObjectLoadText
+@@ -14,12 +14,14 @@
+     void WriteSLONG(long);   // 0x00993EB0
+ };
+ class CMemoryDataInputStream;
+-enum EPath { EPath_Default };
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CV_ExposeMayorScript.h"
+ 
+-template <class T> struct CPersistTraits {
++template <class T> class CPersistTraits { public:
+     T DefaultVal;
+-    CPersistTraits() : DefaultVal() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x00E75AD0 for this T
++    CPersistTraits() : DefaultVal((T)0) {}       // `DefaultVal()` on a nested enum trips VC7.1 C2064
++    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x00E75AD0 for this T
+ };
+ 
+ class CPersistContext_TransferableComponentGenericType { public:
+@@ -58,7 +60,7 @@
+         PSaveStream->WriteSLONG(value);
+         break;
+     case 2:
+-        traits.TransferBinaryIn(PLoadStream, &value);
++        traits.TransferBinaryIn(*PLoadStream, value);
+         break;
+     case 1: {
+         CPersistContext_TransferableComponent<T> item(value);
+@@ -77,4 +79,4 @@
+     }
+ }
+ 
+-template void CPersistContext::Transfer<EPath>(const char* name, EPath& value, const EPath& defaultValue);
+\ No newline at end of file
++template void CPersistContext::Transfer<NScript::CV_ExposeMayorScript::PATH_ID>(const char* name, NScript::CV_ExposeMayorScript::PATH_ID& value, const NScript::CV_ExposeMayorScript::PATH_ID& defaultValue);
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/e7/unattributed_TransferBinaryIn00e75ad0_00e75ad0.cpp
++++ b/rebuild/src/compiled/00/e7/unattributed_TransferBinaryIn00e75ad0_00e75ad0.cpp
+@@ -15,6 +15,9 @@
+ // The manifest label (`CPersistTraits<...>::TransferBinaryIn`) is propagated; the value type is
+ // modelled by size. One of 31 bodies of this shape.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -45,9 +48,13 @@
+     }
+ };
+ 
+-void __stdcall TransferBinaryIn_00e75ad0(CMemoryDataInputStream* stream, long* out)
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CV_ExposeMayorScript.h"
++
++template <> void CPersistTraits<NScript::CV_ExposeMayorScript::PATH_ID>::TransferBinaryIn(CMemoryDataInputStream& stream, NScript::CV_ExposeMayorScript::PATH_ID& value)
+ {
+-    long value;
+-    stream->Read(&value, sizeof(value));
+-    *out = value;
++    NScript::CV_ExposeMayorScript::PATH_ID number;
++    stream.Read(&number, sizeof(number));
++    value = number;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/eb/CPersistContext_TransferESheriffState_00eb65a0.cpp
++++ b/rebuild/src/compiled/00/eb/CPersistContext_TransferESheriffState_00eb65a0.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext::Transfer<ESheriffState>(const char* name, ESheriffState& value, const ESheriffState& defaultValue) -- persist one enum member ("SheriffState"): CRC-check the key, then by mode text load (seeding the default first when asked), text save, binary load, binary save as a long, or reset to the default
+-// Leaf: Transfer
++// Leaf: ??$Transfer@W4ESheriffState@CV_MurderTwistFinalScript@NScript@@@CPersistContext@@QAEXPBDAAW4ESheriffState@CV_MurderTwistFinalScript@NScript@@ABW4123@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00EB65A0, `ret 0Ch`. Called from the quest-script persist function at 0x00EB6520 with the key "SheriffState".
+ // Callees: CPersistContext::CheckCRC 0x00404500, CDataOutputStream::WriteSLONG 0x00993EB0 (catalogued "WriteCBYTE"),
+ //   CPersistTraits<T>::TransferBinaryIn 0x00EB6680, CPersistContext::TransferObjectSaveText 0x009BAD60 and TransferObjectLoadText
+@@ -14,12 +14,14 @@
+     void WriteSLONG(long);   // 0x00993EB0
+ };
+ class CMemoryDataInputStream;
+-enum ESheriffState { ESheriffState_Default };
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CV_MurderTwistFinalScript.h"
+ 
+-template <class T> struct CPersistTraits {
++template <class T> class CPersistTraits { public:
+     T DefaultVal;
+-    CPersistTraits() : DefaultVal() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x00EB6680 for this T
++    CPersistTraits() : DefaultVal((T)0) {}       // `DefaultVal()` on a nested enum trips VC7.1 C2064
++    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x00EB6680 for this T
+ };
+ 
+ class CPersistContext_TransferableComponentGenericType { public:
+@@ -58,7 +60,7 @@
+         PSaveStream->WriteSLONG(value);
+         break;
+     case 2:
+-        traits.TransferBinaryIn(PLoadStream, &value);
++        traits.TransferBinaryIn(*PLoadStream, value);
+         break;
+     case 1: {
+         CPersistContext_TransferableComponent<T> item(value);
+@@ -77,4 +79,4 @@
+     }
+ }
+ 
+-template void CPersistContext::Transfer<ESheriffState>(const char* name, ESheriffState& value, const ESheriffState& defaultValue);
+\ No newline at end of file
++template void CPersistContext::Transfer<NScript::CV_MurderTwistFinalScript::ESheriffState>(const char* name, NScript::CV_MurderTwistFinalScript::ESheriffState& value, const NScript::CV_MurderTwistFinalScript::ESheriffState& defaultValue);
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/eb/unattributed_TransferBinaryIn00eb6680_00eb6680.cpp
++++ b/rebuild/src/compiled/00/eb/unattributed_TransferBinaryIn00eb6680_00eb6680.cpp
+@@ -15,6 +15,9 @@
+ // The manifest label (`CPersistTraits<...>::TransferBinaryIn`) is propagated; the value type is
+ // modelled by size. One of 31 bodies of this shape.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -45,9 +48,13 @@
+     }
+ };
+ 
+-void __stdcall TransferBinaryIn_00eb6680(CMemoryDataInputStream* stream, long* out)
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CV_MurderTwistFinalScript.h"
++
++template <> void CPersistTraits<NScript::CV_MurderTwistFinalScript::ESheriffState>::TransferBinaryIn(CMemoryDataInputStream& stream, NScript::CV_MurderTwistFinalScript::ESheriffState& value)
+ {
+-    long value;
+-    stream->Read(&value, sizeof(value));
+-    *out = value;
++    NScript::CV_MurderTwistFinalScript::ESheriffState number;
++    stream.Read(&number, sizeof(number));
++    value = number;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/eb/CPersistContext_TransferEAssassinState_00eb6750.cpp
++++ b/rebuild/src/compiled/00/eb/CPersistContext_TransferEAssassinState_00eb6750.cpp
+@@ -1,5 +1,5 @@
+ // CPersistContext::Transfer<EAssassinState>(const char* name, EAssassinState& value, const EAssassinState& defaultValue) -- persist one enum member ("AssassinState"): CRC-check the key, then by mode text load (seeding the default first when asked), text save, binary load, binary save as a long, or reset to the default
+-// Leaf: Transfer
++// Leaf: ??$Transfer@W4EAssassinState@CV_MurderTwistFinalScript@NScript@@@CPersistContext@@QAEXPBDAAW4EAssassinState@CV_MurderTwistFinalScript@NScript@@ABW4123@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00EB6750, `ret 0Ch`. Called from the quest-script persist function at 0x00EB6520 with the key "AssassinState".
+ // Callees: CPersistContext::CheckCRC 0x00404500, CDataOutputStream::WriteSLONG 0x00993EB0 (catalogued "WriteCBYTE"),
+ //   CPersistTraits<T>::TransferBinaryIn 0x00EB6830, CPersistContext::TransferObjectSaveText 0x009BAD60 and TransferObjectLoadText
+@@ -14,12 +14,14 @@
+     void WriteSLONG(long);   // 0x00993EB0
+ };
+ class CMemoryDataInputStream;
+-enum EAssassinState { EAssassinState_Default };
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CV_MurderTwistFinalScript.h"
+ 
+-template <class T> struct CPersistTraits {
++template <class T> class CPersistTraits { public:
+     T DefaultVal;
+-    CPersistTraits() : DefaultVal() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x00EB6830 for this T
++    CPersistTraits() : DefaultVal((T)0) {}       // `DefaultVal()` on a nested enum trips VC7.1 C2064
++    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x00EB6830 for this T
+ };
+ 
+ class CPersistContext_TransferableComponentGenericType { public:
+@@ -58,7 +60,7 @@
+         PSaveStream->WriteSLONG(value);
+         break;
+     case 2:
+-        traits.TransferBinaryIn(PLoadStream, &value);
++        traits.TransferBinaryIn(*PLoadStream, value);
+         break;
+     case 1: {
+         CPersistContext_TransferableComponent<T> item(value);
+@@ -77,4 +79,4 @@
+     }
+ }
+ 
+-template void CPersistContext::Transfer<EAssassinState>(const char* name, EAssassinState& value, const EAssassinState& defaultValue);
+\ No newline at end of file
++template void CPersistContext::Transfer<NScript::CV_MurderTwistFinalScript::EAssassinState>(const char* name, NScript::CV_MurderTwistFinalScript::EAssassinState& value, const NScript::CV_MurderTwistFinalScript::EAssassinState& defaultValue);
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/eb/unattributed_TransferBinaryIn00eb6830_00eb6830.cpp
++++ b/rebuild/src/compiled/00/eb/unattributed_TransferBinaryIn00eb6830_00eb6830.cpp
+@@ -15,6 +15,9 @@
+ // The manifest label (`CPersistTraits<...>::TransferBinaryIn`) is propagated; the value type is
+ // modelled by size. One of 31 bodies of this shape.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -45,9 +48,13 @@
+     }
+ };
+ 
+-void __stdcall TransferBinaryIn_00eb6830(CMemoryDataInputStream* stream, long* out)
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CV_MurderTwistFinalScript.h"
++
++template <> void CPersistTraits<NScript::CV_MurderTwistFinalScript::EAssassinState>::TransferBinaryIn(CMemoryDataInputStream& stream, NScript::CV_MurderTwistFinalScript::EAssassinState& value)
+ {
+-    long value;
+-    stream->Read(&value, sizeof(value));
+-    *out = value;
++    NScript::CV_MurderTwistFinalScript::EAssassinState number;
++    stream.Read(&number, sizeof(number));
++    value = number;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/f2/CPersistContext_Transfer_00f2d4d0.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContext_Transfer_00f2d4d0.cpp
+@@ -21,10 +21,10 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CFeatDef.h"                             // the global enum EFeatAttackType (Ego_r.pdb; CFeatDef::KN_AttackType +0x48)
+ 
+-template <class T> struct CPersistTraits {
++template <class T> class CPersistTraits { public:
+     T DefaultVal;
+     CPersistTraits() : DefaultVal() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x00F2D5B0 for this T
++    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x00F2D5B0 for this T
+ };
+ 
+ class CPersistContext_TransferableComponentGenericType { public:
+@@ -63,7 +63,7 @@
+         PSaveStream->WriteSLONG(value);
+         break;
+     case 2:
+-        traits.TransferBinaryIn(PLoadStream, &value);
++        traits.TransferBinaryIn(*PLoadStream, value);
+         break;
+     case 1: {
+         CPersistContext_TransferableComponent<T> item(value);
+--- a/rebuild/src/compiled/00/f2/unattributed_TransferBinaryIn00f2d5b0_00f2d5b0.cpp
++++ b/rebuild/src/compiled/00/f2/unattributed_TransferBinaryIn00f2d5b0_00f2d5b0.cpp
+@@ -15,6 +15,9 @@
+ // The manifest label (`CPersistTraits<...>::TransferBinaryIn`) is propagated; the value type is
+ // modelled by size. One of 31 bodies of this shape.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistTraits.h"
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -45,9 +48,14 @@
+     }
+ };
+ 
+-void __stdcall TransferBinaryIn_00f2d5b0(CMemoryDataInputStream* stream, long* out)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CFeatDef.h"
++
++template <> void CPersistTraits<EFeatAttackType>::TransferBinaryIn(CMemoryDataInputStream& stream, EFeatAttackType& value)
+ {
+-    long value;
+-    stream->Read(&value, sizeof(value));
+-    *out = value;
++    EFeatAttackType number;
++    stream.Read(&number, sizeof(number));
++    value = number;
+ }
+\ No newline at end of file

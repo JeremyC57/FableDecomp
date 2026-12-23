@@ -1,0 +1,984 @@
+--- a/rebuild/src/compiled/00/cd/CCrateTeamManager_CCrateTeamManager_00cdb3c0.cpp
++++ b/rebuild/src/compiled/00/cd/CCrateTeamManager_CCrateTeamManager_00cdb3c0.cpp
+@@ -1,5 +1,5 @@
+ // CCrateTeamManager::~CCrateTeamManager() -- destroy the two CScriptThing members (release their counted PImp, CBaseClass::~CBaseClass) and give the reinforcements timer back to the thing manager
+-// Leaf: ??1CCrateTeamManager
++// Leaf: ??1CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+ // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
+ //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
+@@ -125,7 +125,8 @@
+ #include "engine/CTimer.h"
+ inline CTimer::~CTimer() { pDSTGame->ReleaseTimer(TimerIndex); }
+ 
+-struct CCrateTeamManager {
++namespace NScript { class CQ_OrchardFarmRaidScript { public: class CCrateTeamManager; }; }
++class NScript::CQ_OrchardFarmRaidScript::CCrateTeamManager { public:
+     long               StateCounter[6];        // +0x00
+     long               MemberCount;            // +0x18
+     CTimer             TeamReinforcementsTimer;    // +0x1c
+@@ -136,6 +137,6 @@
+     ~CCrateTeamManager();
+ };
+ 
+-CCrateTeamManager::~CCrateTeamManager()
++NScript::CQ_OrchardFarmRaidScript::CCrateTeamManager::~CCrateTeamManager()
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/cf/COracleTablet_RemoveCursedTablets_00cfee30.cpp
++++ b/rebuild/src/compiled/00/cf/COracleTablet_RemoveCursedTablets_00cfee30.cpp
+@@ -909,14 +909,17 @@
+     bool IsActiveThreadTerminating() const;   // 0x00F35B30
+ };
+ 
+-struct COracleTablet : public CEntityScriptBase {
++namespace NScript { class CQ_AwakeningTheOracleScript { public: class COracleTablet; }; }
++class NScript::CQ_AwakeningTheOracleScript::COracleTablet : public CEntityScriptBase {
++public:
+  void* VTable; GameCalls* Game; CScriptThing Me;
+  void* ParentClass;                                  // +0x14
+  void* PMasterData;                                  // +0x18
+  bool AlreadyDugHere;                                // +0x1c
++private:
+  void RemoveCursedTablets();
+ };
+-void COracleTablet::RemoveCursedTablets()
++void NScript::CQ_AwakeningTheOracleScript::COracleTablet::RemoveCursedTablets()
+ {
+  if (Game->IsObjectInThingsPossession("OBJECT_SS_EXPRESSION_TABLET_CURSED_1", Game->GetHero())) {
+   if (IsActiveThreadTerminating()) return;
+--- a/rebuild/src/compiled/00/d1/TeleportData_operator_00d15170.cpp
++++ b/rebuild/src/compiled/00/d1/TeleportData_operator_00d15170.cpp
+@@ -1,5 +1,5 @@
+ // TeleportData::operator=(const TeleportData& other) -- compiler-generated memberwise assignment of the script teleport record: four CCharStrings and two plain words
+-// Leaf: ??4TeleportData
++// Leaf: ??4TeleportData@CQ_BountyHuntScript@NScript@@QAEAAU012@ABU012@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D15170, 69 bytes (+ int3 padding).
+ // Callee: CCharString::operator= @ 0x0099EFB0 (x4).  Only caller: 0x00D147FD (quest-script code).
+ // TeleportData (Ego_r.pdb, 24 bytes): CCharString defName +0x00, ulong appearanceSeed +0x04, float
+@@ -15,14 +15,20 @@
+     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+ };
+ 
+-struct TeleportData {
+-    CCharString defName;                        // +0x00
+-    unsigned long appearanceSeed;               // +0x04
+-    float health;                               // +0x08
+-    CCharString scriptName;                     // +0x0c
+-    CCharString teleportTo;                     // +0x10
+-    CCharString teleportMkr;                    // +0x14
++namespace NScript {
++class CQ_BountyHuntScript { public:
++    struct TeleportData {
++        CCharString defName;                        // +0x00
++        unsigned long appearanceSeed;               // +0x04
++        float health;                               // +0x08
++        CCharString scriptName;                     // +0x0c
++        CCharString teleportTo;                     // +0x10
++        CCharString teleportMkr;                    // +0x14
++    };
+ };
++}
++using NScript::CQ_BountyHuntScript;
++typedef CQ_BountyHuntScript::TeleportData TeleportData;
+ 
+ void AssignTeleportData(TeleportData& target, const TeleportData& source)
+ {
+--- a/rebuild/src/compiled/00/d1/TeleportData_TeleportData_00d18c50.cpp
++++ b/rebuild/src/compiled/00/d1/TeleportData_TeleportData_00d18c50.cpp
+@@ -1,5 +1,5 @@
+ // TeleportData::TeleportData(const TeleportData& other) -- compiler-generated memberwise copy constructor of the script teleport record: four CCharStrings and two plain words
+-// Leaf: ??0TeleportData
++// Leaf: ??0TeleportData@CQ_BountyHuntScript@NScript@@QAE@ABU012@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D18C50, 69 bytes (+ int3 padding).
+ // Callee: CCharString copy ctor @ 0x0099EC30 (x4).  Callers: 0x00D18C15, 0x00D18D17, 0x00D18D3A,
+ // 0x00D18D57, 0x00D18D81 (quest-script code; the assignment twin is 0x00D15170).
+@@ -16,14 +16,20 @@
+     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+ };
+ 
+-struct TeleportData {
+-    CCharString defName;                        // +0x00
+-    unsigned long appearanceSeed;               // +0x04
+-    float health;                               // +0x08
+-    CCharString scriptName;                     // +0x0c
+-    CCharString teleportTo;                     // +0x10
+-    CCharString teleportMkr;                    // +0x14
++namespace NScript {
++class CQ_BountyHuntScript { public:
++    struct TeleportData {
++        CCharString defName;                        // +0x00
++        unsigned long appearanceSeed;               // +0x04
++        float health;                               // +0x08
++        CCharString scriptName;                     // +0x0c
++        CCharString teleportTo;                     // +0x10
++        CCharString teleportMkr;                    // +0x14
++    };
+ };
++}
++using NScript::CQ_BountyHuntScript;
++typedef CQ_BountyHuntScript::TeleportData TeleportData;
+ 
+ inline void* operator new(unsigned int, void* where) { return where; }
+ 
+--- a/rebuild/src/compiled/00/d3/CFHPrisoner_MakeRoundStartComment_00d3a9b0.cpp
++++ b/rebuild/src/compiled/00/d3/CFHPrisoner_MakeRoundStartComment_00d3a9b0.cpp
+@@ -45,15 +45,18 @@
+ // CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+ #include "engine/CEntityScriptBase.h"
+ 
+-class CFH_Prisoner : public CEntityScriptBase {
++namespace NScript { class CQ_FireHeartScript { public: class CFH_Prisoner; }; }
++class NScript::CQ_FireHeartScript::CFH_Prisoner : public CEntityScriptBase {
++public:
+ public:
+         CQuestScript_Retail*    Quest;                      // +0x14
+     long                    _pad18[2];                  // +0x18
+     long                    Round;                      // +0x20
++private:
+     void MakeRoundStartComment();
+ };
+ 
+-void CFH_Prisoner::MakeRoundStartComment()
++void NScript::CQ_FireHeartScript::CFH_Prisoner::MakeRoundStartComment()
+ {
+     CCharString comment = "TEXT_QST_B01_PROPHET" + GFIntToCharString(Round + 1) + "_START";
+     if (Quest->RoundsStarted > 0) {
+--- a/rebuild/src/compiled/00/d3/CFishCompOrganiser_SpeakConversationLine_00d3ace0.cpp
++++ b/rebuild/src/compiled/00/d3/CFishCompOrganiser_SpeakConversationLine_00d3ace0.cpp
+@@ -77,14 +77,20 @@
+     bool& operator[](long n) { return *(begin() + n); }
+ };
+ 
++namespace NScript {
+ struct CQ_FireHeartScript {
++public:
++    class CFH_Prisoner;
+     unsigned char   _pad[0xe0];
+     CByteFlagVector m_shouldSpeak;            // +0xe0
+     unsigned char   _padEC[0x188 - 0xec];
+     CCharString     m_conversationLine;       // +0x188
+ };
++}
++using NScript::CQ_FireHeartScript;
+ 
+-class CFishCompOrganiser {
++class NScript::CQ_FireHeartScript::CFH_Prisoner {
++public:
+ public:
+     void*                 __vftable;          // +0x00
+     CGameScriptInterface* Game;               // +0x04
+@@ -93,10 +99,11 @@
+     void*                 PMasterData;        // +0x18
+     bool                  m_flag1c;           // +0x1c
+     long                  MyID;               // +0x20
+-    void SpeakConversationLine();
++private:
++    void MakeComment();
+ };
+ 
+-void CFishCompOrganiser::SpeakConversationLine()
++void NScript::CQ_FireHeartScript::CFH_Prisoner::MakeComment()
+ {
+     long speech = Game->StartSpeech(Me, 1, 0);
+     Game->SetSpeechListener(speech, Game->GetHero());
+--- a/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_CQHangingTreeEvilScript_00d68f00.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQHangingTreeEvilScript_CQHangingTreeEvilScript_00d68f00.cpp
+@@ -5,7 +5,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00D68F00, `ret 8`. Identity: its factory 0x00D6ED10 (`push 0D0h`) is registered at
+ //   0x00CD6694 under "S_QHTE" / "Q_HangingTreeEvil". Callees: CScriptBase::CScriptBase 0x00CB8110, CCharString() 0x0099E4B0,
+ //   CBaseClass::CBaseClass 0x0099A2D0, pDSTGame->RegisterTimer (slot 87).
+-// Leaf: ??0CQ_HangingTreeEvilScript
++// Leaf: ??0CQ_HangingTreeEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+ // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
+ //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
+ // Layout: PDB (Ego_r) names; retail = PDB - 0x14 (script base), and the three STLport vectors are 12 bytes (PDB 16):
+@@ -27,10 +27,11 @@
+ // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+ #include "engine/CScriptBase.h"
++class CScriptDataBase;
+ struct __declspec(novtable) CQuestScriptObject : CScriptBase {   // the argument-carrying intermediate base (landed model)
+-    CGameScriptInterface* Game;                         // +0x40 (second argument)
+-    void*                 Data;                         // +0x44 (first argument, the script data)
+-    CQuestScriptObject(void* data, CGameScriptInterface* game) : CScriptBase(), Game(game), Data(data) { }
++    CGameScriptInterfaceBase* Game;                         // +0x40 (second argument)
++    CScriptDataBase*                 Data;                         // +0x44 (first argument, the script data)
++    CQuestScriptObject(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), Data(data) { }
+ };
+ // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+ //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+@@ -66,9 +67,9 @@
+     CRetailVector<CScriptThing> CurrentBanditVector;    // +0xb8
+     CRetailVector<CCharString> AreasSpawnedIn;          // +0xc4
+     virtual ~CQ_HangingTreeEvilScript();
+-    CQ_HangingTreeEvilScript(void* data, CGameScriptInterface* game);
++    CQ_HangingTreeEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+ };
+-CQ_HangingTreeEvilScript::CQ_HangingTreeEvilScript(void* data, CGameScriptInterface* game)
++CQ_HangingTreeEvilScript::CQ_HangingTreeEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CQuestScriptObject(data, game)
+ {
+ }
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_CQHeroSoulsBriarScript_00d80c30.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsBriarScript_CQHeroSoulsBriarScript_00d80c30.cpp
+@@ -1,5 +1,5 @@
+ // CQ_HeroSoulsBriarScript::CQ_HeroSoulsBriarScript(void* data, CGameScriptInterface* game) -- quest-script ctor: script base, interface/data pair, own vtable, the empty Briar Rose entity handle, the empty cut-scene argument map and the two imposter timers
+-// Leaf: ??0CQ_HeroSoulsBriarScript
++// Leaf: ??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+ // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
+ //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D80C30, length 135 bytes (padded to 144), `ret 8`.
+@@ -28,10 +28,11 @@
+ // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+ #include "engine/CScriptBase.h"
++class CScriptDataBase;
+ struct __declspec(novtable) CQuestScriptObject : CScriptBase {   // the argument-carrying intermediate base: both words stored before the derived vtable
+-    CGameScriptInterface* Game;                    // +0x40 (second argument)
+-    void*                 Data;                    // +0x44 (first argument, the script data)
+-    CQuestScriptObject(void* data, CGameScriptInterface* game) : CScriptBase(), Game(game), Data(data) { }
++    CGameScriptInterfaceBase* Game;                    // +0x40 (second argument)
++    CScriptDataBase*                 Data;                    // +0x44 (first argument, the script data)
++    CQuestScriptObject(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), Data(data) { }
+ };
+ struct _Rb_tree_node_base {
+     char                _M_color;                  // +0x00
+@@ -70,11 +71,11 @@
+     CTimer           BriarRoseImposterTauntTimer;  // +0x68
+     CTimer           BriarRoseImposterHereTimer;   // +0x6c
+     bool             KickOffQuestStartScreen;      // +0x70
+-    CQ_HeroSoulsBriarScript(void* data, CGameScriptInterface* game);
++    CQ_HeroSoulsBriarScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+ };
+ } // namespace NScript
+ using NScript::CQ_HeroSoulsBriarScript;
+-NScript::CQ_HeroSoulsBriarScript::CQ_HeroSoulsBriarScript(void* data, CGameScriptInterface* game)
++NScript::CQ_HeroSoulsBriarScript::CQ_HeroSoulsBriarScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+     : CQuestScriptObject(data, game)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/d9/CMCMinionGuard_SetTarget_00d9ecf0.cpp
++++ b/rebuild/src/compiled/00/d9/CMCMinionGuard_SetTarget_00d9ecf0.cpp
+@@ -73,16 +73,19 @@
+     virtual void SetThingTarget(CScriptThing* thing, const CScriptThing* target);   // slot 451 (+0x70c)
+ };
+ 
+-struct CMC_MinionGuard {
++namespace NScript { class CQ_MinionCampScript { public: class CMC_MinionGuard; }; }
++class NScript::CQ_MinionCampScript::CMC_MinionGuard {
++public:
+     void*        __vftable;                        // +0x00
+     CQuestCalls* PQuest;                           // +0x04
+     CScriptThing Thing;                            // +0x08
+     unsigned char _pad14[8];                       // +0x14
+     CScriptThing Target;                           // +0x1c
++private:
+     void SetTarget(const CScriptThing& target);
+ };
+ 
+-void CMC_MinionGuard::SetTarget(const CScriptThing& target)
++void NScript::CQ_MinionCampScript::CMC_MinionGuard::SetTarget(const CScriptThing& target)
+ {
+     PQuest->SetThingTarget(&Thing, &target);
+     Target = target;
+--- a/rebuild/src/compiled/00/d9/CFadeinSummoner_PhaseMe_00d9fd80.cpp
++++ b/rebuild/src/compiled/00/d9/CFadeinSummoner_PhaseMe_00d9fd80.cpp
+@@ -16,14 +16,17 @@
+     bool IsActiveThreadTerminating() const;   // 0x00F35B30
+ };
+ 
+-struct CFadeinSummoner : public CEntityScriptBase {
++namespace NScript { class CQ_MinionCampScript { public: class CFadeinSummoner; }; }
++class NScript::CQ_MinionCampScript::CFadeinSummoner : public CEntityScriptBase {
++public:
+  void* ScriptVptr; CGameScriptInterface* Interface; CScriptThing Summoner;
+  void* ParentClass; void* PMasterData; float MyAlpha,AlphaGradient; bool AlphaMax;
+  float GetAlphaChange(); //00D9FE40
+  void SetAlpha(float alpha) { AlphaEntry slot; slot.Address=((void**)Interface->__vftable)[510]; (static_cast<ScriptInterfaceMethods*>(Interface)->*slot.Member)(Summoner,alpha,true); }
++private:
+  void PhaseMe();
+ };
+-void CFadeinSummoner::PhaseMe() {
++void NScript::CQ_MinionCampScript::CFadeinSummoner::PhaseMe() {
+  if(!AlphaMax) {
+   if(!IsActiveThreadTerminating()) {
+    MyAlpha+=GetAlphaChange(); SetAlpha(MyAlpha);
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_RunSpawnPointControl_00da0c40.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_RunSpawnPointControl_00da0c40.cpp
+@@ -23,7 +23,11 @@
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+-template <class T> struct list { void* _M_node; };      // STLport list (retail 4 bytes)
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class list { public: void* _M_node; };      // STLport list (retail 4 bytes)
++}
++using std::list;
+ extern "C" int __cdecl rand();                          // 0x00BFEB16
+ 
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_FindFurthestSpawnPoint_00da0d90.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_FindFurthestSpawnPoint_00da0d90.cpp
+@@ -1,5 +1,5 @@
+ // NScript::CQ_MinionCampScript::FindFurthestSpawnPoint(const list<CScriptThing>& spawnPoints, const CScriptThing*& furthest, float& furthestDistance) -- keep the spawn point furthest from the hero (a -1 distance means none yet); false when none was taken or the thread is terminating
+-// Leaf: ?FindFurthestSpawnPoint@
++// Leaf: ?FindFurthestSpawnPoint@CQ_MinionCampScript@NScript@@QAE_NABV?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@AAPBVCScriptThing@@AAM@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00DA0D90, 163 bytes, `__fastcall`, three stack arguments (`ret 0Ch`), bool
+ //   in al. FableWin symbol ?FindFurthestSpawnPoint@CQ_MinionCampScript@NScript@@QAE_NABV?$list... (truncated in the
+ //   dump). Callers: 0x00DA0CC1 / 0x00DA0CD9 (LeftSpawnPoints +0x90 then RightSpawnPoints +0x94, sharing one
+@@ -96,6 +96,7 @@
+ };
+ 
+ namespace std {
++template <class T> class allocator;
+ struct _List_node_base {
+     _List_node_base* _M_next;                           // +0
+     _List_node_base* _M_prev;                           // +4
+@@ -110,7 +111,7 @@
+     _List_const_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+     bool operator!=(const _List_const_iterator& other) const { return _M_node != other._M_node; }
+ };
+-template <class T> class list {
++template <class T, class A = allocator<T> > class list {
+ public:
+     typedef _List_const_iterator<T> const_iterator;
+     _List_node_base* _M_node;                           // the header node (alloc proxy)
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_GetRandomSpawnPoint_00da0e40.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionCampScript_GetRandomSpawnPoint_00da0e40.cpp
+@@ -16,29 +16,32 @@
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptThing.h"
+-struct CListNode_CScriptThing {
+-    CListNode_CScriptThing* _M_next;               // +0x00
+-    CListNode_CScriptThing* _M_prev;               // +0x04
+-    CScriptThing            _M_data;               // +0x08
++namespace std {
++template <class T> class allocator;
++template <class T> struct _List_node {
++    _List_node* _M_next;                           // +0x00
++    _List_node* _M_prev;                           // +0x04
++    T           _M_data;                           // +0x08
+ };
+-struct CRetailList_CScriptThing {                  // STLport list<CScriptThing>
+-    CListNode_CScriptThing* _M_node;               // the header
++template <class T, class A = allocator<T> > class list { public:   // STLport list (retail 4 bytes)
++    _List_node<T>* _M_node;                        // the header
+     bool empty() const { return _M_node->_M_next == _M_node; }
+     unsigned int size() const;                     // 0x00DA0ED0 (out of line in this module)
+-    CListNode_CScriptThing* begin() const { return _M_node->_M_next; }
+-    CListNode_CScriptThing* end() const { return _M_node; }
++    _List_node<T>* begin() const { return _M_node->_M_next; }
++    _List_node<T>* end() const { return _M_node; }
+ };
++}
+ // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+ #include "engine/CScriptBase.h"
+ namespace NScript {
+ class CQ_MinionCampScript : public CScriptBase {
+ public:
+-    void GetRandomSpawnPoint(CRetailList_CScriptThing& points, CScriptThing& out);
++    void GetRandomSpawnPoint(const std::list<CScriptThing>& points, CScriptThing& out);
+ };
+ } // namespace NScript
+ using NScript::CQ_MinionCampScript;
+-void NScript::CQ_MinionCampScript::GetRandomSpawnPoint(CRetailList_CScriptThing& points, CScriptThing& out)
++void NScript::CQ_MinionCampScript::GetRandomSpawnPoint(const std::list<CScriptThing>& points, CScriptThing& out)
+ {
+     if (points.empty())
+         return;
+@@ -46,7 +49,7 @@
+         return;
+     unsigned int index = rand() % points.size();
+     unsigned int i = 0;
+-    for (CListNode_CScriptThing* it = points.begin(); it != points.end(); it = it->_M_next, ++i) {
++    for (std::_List_node<CScriptThing>* it = points.begin(); it != points.end(); it = it->_M_next, ++i) {
+         if (IsActiveThreadTerminating())
+             return;
+         if (i == index) {
+--- a/rebuild/src/compiled/00/df/CQSecretPassageScript_PrisonEscape_00df0b70.cpp
++++ b/rebuild/src/compiled/00/df/CQSecretPassageScript_PrisonEscape_00df0b70.cpp
+@@ -88,7 +88,9 @@
+ // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+ #include "engine/CScriptBase.h"
+-struct CQ_SecretPassageScript : CScriptBase {
++namespace NScript { class CQ_SecretPassageScript; }
++class NScript::CQ_SecretPassageScript : public CScriptBase {
++public:
+     CGameScriptInterface*   Game;                       // +0x40
+     CQ_SunnyvaleMasterData* PMasterData;                // +0x44
+     unsigned char           _pad48[0x54 - 0x48];
+@@ -97,7 +99,7 @@
+     void PrisonEscape();
+ };
+ 
+-void CQ_SecretPassageScript::PrisonEscape()
++void NScript::CQ_SecretPassageScript::PrisonEscape()
+ {
+     while (!Game->IsLevelLoaded("PrisonSecretPassage")) {
+         Game->NewScriptFrame();
+--- a/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScriptCSTSBriarRose_FollowHero_00df2090.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQSummoningTheShipScriptCSTSBriarRose_FollowHero_00df2090.cpp
+@@ -1,6 +1,6 @@
+ // CScript_00df2090::Init(bool armed) -- when armed: the thing (+8) to the game's slot 452 (+0x710), then slot 229 (+0x394) with (the thing, the game's slot 70 (+0x118) with (1.0f, 1)); otherwise the thing to slot 230 (+0x398)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00DF2090, length 96 bytes.
+-// Leaf: Init
++// Leaf: ?FollowHero@CSTS_BriarRose@CQ_SummoningTheShipScript@NScript@@AAEX_N@Z
+ // The chunk label (CNavQuadTreeNode::RemoveNeighbours) is propagated; named by address. Shape: the nested call form (the outer slot's vtable fetched into ebx before the inner call), the thing in edi, `ret 4`.
+ class CCPPointerInfo;
+ #include "engine/CCountedPointer.h"
+@@ -463,14 +463,17 @@
+     virtual void Slot452(CScriptThing* thing);   // slot 452 (+0x710)
+ };
+ 
+-struct CScript_00df2090 {
++namespace NScript { class CQ_SummoningTheShipScript { public: class CSTS_BriarRose; }; }
++class NScript::CQ_SummoningTheShipScript::CSTS_BriarRose {
++public:
+     long                 m_0;
+     CGameCalls_00df2090* PGame;                    // +0x04
+     CScriptThing         Thing;                    // +0x08
+-    void Init(bool armed);
++private:
++    void FollowHero(bool armed);
+ };
+ 
+-void CScript_00df2090::Init(bool armed)
++void NScript::CQ_SummoningTheShipScript::CSTS_BriarRose::FollowHero(bool armed)
+ {
+     if (armed) {
+         PGame->Slot452(&Thing);
+--- a/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScriptCIsAGuard_Main_00df9710.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTraderConflictEvilScriptCIsAGuard_Main_00df9710.cpp
+@@ -985,24 +985,33 @@
+ #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+ extern GameCalls* g_pGameScriptInterface;          // 0x0143E8F8
+ bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
++namespace NScript {
+ struct CQ_TraderConflictEvilScript {
++public:
++    class CIsAGuard;
+  unsigned char BaseState[0x6a];
+  bool PlayerEngaged;                                // +0x6A (PDB +0x82)
+ };
++}
++using NScript::CQ_TraderConflictEvilScript;
+ class CEntityScriptBase
+ {
+ public:
++    virtual ~CEntityScriptBase();
++    virtual void Main() = 0;                  // slot 1
+     bool IsActiveThreadTerminating() const;   // 0x00F35B30
+     void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
+ };
+ 
+-struct CIsAGuard : public CEntityScriptBase {
+- void* VTable; GameCalls* Game; CScriptThing Me;
++class NScript::CQ_TraderConflictEvilScript::CIsAGuard : public CEntityScriptBase {
++public:
++ GameCalls* Game; CScriptThing Me;
+  CQ_TraderConflictEvilScript* ParentClass;          // +0x14
+  void* PMasterData;                                 // +0x18
+- void Main();
++private:
++ virtual void Main();
+ };
+-void CIsAGuard::Main()
++void NScript::CQ_TraderConflictEvilScript::CIsAGuard::Main()
+ {
+  SetPredicate(NScript::CIsThingAlive(Me));
+  Game->NewScriptFrame();
+--- a/rebuild/src/compiled/00/e3/CChunkCollectionIndicator_OnPredicateFail_00e32fe0.cpp
++++ b/rebuild/src/compiled/00/e3/CChunkCollectionIndicator_OnPredicateFail_00e32fe0.cpp
+@@ -338,17 +338,19 @@
+   virtual void fn(int a, int b, int c);
+ };
+ 
+-struct CChunkCollectionIndicator {
++namespace NScript { class CV_ArcheryCompetitionScript; }
++class NScript::CV_ArcheryCompetitionScript {
++public:
+   char pad00[0x40];
+   Callee* f40;
+   int     f44;
+   int     f48;
+   char    pad4c[0x5c-0x4c];
+   int     f5c;
+-  void OnPredicateFail();
++  void UpdateGameScore();
+ };
+ 
+-void CChunkCollectionIndicator::OnPredicateFail() {
++void NScript::CV_ArcheryCompetitionScript::UpdateGameScore() {
+   Callee* t = this->f40;
+   t->fn(this->f5c, this->f48, -1);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/e5/CVBeardyBaldyScript_GoTalkToBeardyBaldy_00e50650.cpp
++++ b/rebuild/src/compiled/00/e5/CVBeardyBaldyScript_GoTalkToBeardyBaldy_00e50650.cpp
+@@ -38,11 +38,13 @@
+     void*                 Owner;                         // +0x44
+ };
+ 
+-struct CV_BeardyBaldyScript : CQuestScriptBase {
++namespace NScript { class CV_BeardyBaldyScript; }
++class NScript::CV_BeardyBaldyScript : public CQuestScriptBase {
++public:
+     void GoTalkToBeardyBaldy();
+ };
+ 
+-void CV_BeardyBaldyScript::GoTalkToBeardyBaldy()
++void NScript::CV_BeardyBaldyScript::GoTalkToBeardyBaldy()
+ {
+     CScriptThing beardy = GSI->GetThingWithScriptName("BB_BeardyBaldyMan");
+     CScriptThing barber = GSI->GetNearestWithDefName(GSI->GetHero(), "CREATURE_BOWERSTONE_SLUMS_VILLAGER_FEMALE_BARBER");
+--- a/rebuild/src/compiled/00/e5/CBSTeacher_LookForBook_00e57530.cpp
++++ b/rebuild/src/compiled/00/e5/CBSTeacher_LookForBook_00e57530.cpp
+@@ -46,7 +46,10 @@
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
++namespace NScript {
+ struct CV_BookCollectingScript {
++public:
++    class CBS_Teacher;
+     unsigned char _pad[0x8c];
+     long         LastBookRequested;                    // +0x8c
+     long         BooksInGame;                          // +0x90
+@@ -56,6 +59,8 @@
+     void*        BookDonatedFinish[2];
+     bool*        BookOwned;                            // +0xac
+ };
++}
++using NScript::CV_BookCollectingScript;
+ struct CQ_SunnyvaleMasterData;
+ class CEntityScriptBase
+ {
+@@ -63,7 +68,8 @@
+     bool IsActiveThreadTerminating() const;   // 0x00F35B30
+ };
+ 
+-class CBS_Teacher : public CEntityScriptBase {
++class NScript::CV_BookCollectingScript::CBS_Teacher : public CEntityScriptBase {
++public:
+ public:
+     void*                    __vftable;                // +0x00
+     CGameScriptInterface*    Game;                     // +0x04
+@@ -77,11 +83,13 @@
+     long BooksComment;                                 // +0x2c
+     long MoralityReward;                               // +0x30
+     CScriptGameResourceObjectScriptedThingBase seh_me; // +0x34
++private:
+     bool AskForBook(long book, CCharString refusal);   // 0x00E55CE0
++private:
+     void LookForBook();
+ };
+ 
+-void CBS_Teacher::LookForBook()
++void NScript::CV_BookCollectingScript::CBS_Teacher::LookForBook()
+ {
+     bool newlyOwned = false;
+     long found = -1;
+--- a/rebuild/src/compiled/00/e6/CVChapelOfEvilScript_WatchForAcolyteHit_00e6af20.cpp
++++ b/rebuild/src/compiled/00/e6/CVChapelOfEvilScript_WatchForAcolyteHit_00e6af20.cpp
+@@ -106,7 +106,9 @@
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptBase.h"
+-struct CV_ChapelOfEvilScript : CScriptBase {
++namespace NScript { class CV_ChapelOfEvilScript; }
++class NScript::CV_ChapelOfEvilScript : public CScriptBase {
++public:
+     GameCalls*    Game;                                     // +0x40
+     void*         Owner;                                    // +0x44
+     unsigned char _pad48[0x5a - 0x48];
+@@ -115,7 +117,7 @@
+     void WatchForAcolyteHit(CScriptThing acolyte);
+ };
+ 
+-void CV_ChapelOfEvilScript::WatchForAcolyteHit(CScriptThing acolyte)
++void NScript::CV_ChapelOfEvilScript::WatchForAcolyteHit(CScriptThing acolyte)
+ {
+     SetPredicate(CIsThingAlive(acolyte));
+     Game->NewScriptFrame();
+--- a/rebuild/src/compiled/00/e7/CGameflowScript_DeclareGossipCategories_00e76040.cpp
++++ b/rebuild/src/compiled/00/e7/CGameflowScript_DeclareGossipCategories_00e76040.cpp
+@@ -21,13 +21,15 @@
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ 
+-struct CGameflowScript {
++namespace NScript { class CV_ExposeMayorScript; }
++class NScript::CV_ExposeMayorScript {
++public:
+     unsigned char          _pad00[0x40];
+     CGameScriptInterface*  GameScriptInterface;             // +0x40
+     void DeclareGossipCategories();
+ };
+ 
+-void CGameflowScript::DeclareGossipCategories()
++void NScript::CV_ExposeMayorScript::DeclareGossipCategories()
+ {
+     GameScriptInterface->AddRumourCategory("ExposedMayor");
+     GameScriptInterface->AddNewRumourToCategory("ExposedMayor", "TEXT_AI_GOSSIP_MAYOR_EXPOSED");
+--- a/rebuild/src/compiled/00/e7/CBountyHuntActivationChecker_RespawnFishermen_00e7f7f0.cpp
++++ b/rebuild/src/compiled/00/e7/CBountyHuntActivationChecker_RespawnFishermen_00e7f7f0.cpp
+@@ -70,17 +70,24 @@
+     void SetPredicate(void* predicate);       // 0x00F35B10
+     bool IsActiveThreadTerminating() const;            // 0x00F35B30
+ };
++namespace NScript {
+ struct CV_FishingCompetitionScript {
++public:
++    class CBountyHuntActivationChecker;
+     unsigned char _pad[0x4f];
+     bool CompetitorsAttacked;                          // +0x4f
+ };
+-struct CBountyHuntActivationChecker : CEntityScriptBase {
++}
++using NScript::CV_FishingCompetitionScript;
++class NScript::CV_FishingCompetitionScript::CBountyHuntActivationChecker : public CEntityScriptBase {
++public:
+     CV_FishingCompetitionScript* ParentClass;          // +0x14
+     void*                        PMasterData;          // +0x18 CQ_SunnyvaleMasterData*
++private:
+     void RespawnFishermen();
+ };
+ 
+-void CBountyHuntActivationChecker::RespawnFishermen()
++void NScript::CV_FishingCompetitionScript::CBountyHuntActivationChecker::RespawnFishermen()
+ {
+     Game->CreateCreature("CREATURE_FISHERMAN", Game->GetThingWithScriptName("MK_FC_ORG").GetPos(), "FishCompOrganiser", false);
+     if (!ParentClass->CompetitorsAttacked) {
+--- a/rebuild/src/compiled/00/e7/CBountyHuntActivationChecker_RemoveFishermen_00e7fb80.cpp
++++ b/rebuild/src/compiled/00/e7/CBountyHuntActivationChecker_RemoveFishermen_00e7fb80.cpp
+@@ -61,16 +61,19 @@
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ 
+-struct CBountyHuntActivationChecker {
++namespace NScript { class CV_FishingCompetitionScript { public: class CBountyHuntActivationChecker; }; }
++class NScript::CV_FishingCompetitionScript::CBountyHuntActivationChecker {
++public:
+     void*                 __vftable;               // +0x00
+     CGameScriptInterface* Game;                    // +0x04
+     CScriptThing          Me;                      // +0x08
+     void*                 ParentClass;             // +0x14 CV_FishingCompetitionScript*
+     void*                 PMasterData;             // +0x18
++private:
+     void RemoveFishermen();
+ };
+ 
+-void CBountyHuntActivationChecker::RemoveFishermen()
++void NScript::CV_FishingCompetitionScript::CBountyHuntActivationChecker::RemoveFishermen()
+ {
+     if (Game->GetThingWithScriptName("FishCompOrganiser").IsAlive())
+         Game->RemoveThing(Game->GetThingWithScriptName("FishCompOrganiser"), false, true);
+--- a/rebuild/src/compiled/00/e8/CGuiWindow_OnResize_00e80cd0.cpp
++++ b/rebuild/src/compiled/00/e8/CGuiWindow_OnResize_00e80cd0.cpp
+@@ -369,17 +369,20 @@
+     virtual void target(int a, int b);
+ };
+ 
+-class CGuiWindow { public:
++namespace NScript { class CV_FishingCompetitionScript { public: class CFishCompOrganiser; }; }
++class NScript::CV_FishingCompetitionScript::CFishCompOrganiser { public:
+     char pad0[4];
+     Obj* m_obj;   // +0x04
+     char pad1[0x44];
+     int m_id;     // +0x4c
++private:
++    void AbortActiveConversation();
+ };
+ 
+-void __fastcall CGuiWindow_OnResize(CGuiWindow* self)
++void NScript::CV_FishingCompetitionScript::CFishCompOrganiser::AbortActiveConversation()
+ {
+-    int id = self->m_id;
++    int id = m_id;
+     if (id != -1) {
+-        self->m_obj->target(id, 0);
++        m_obj->target(id, 0);
+     }
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/e8/CFishCompOrganiser_SpeakConversationLine_00e80cf0.cpp
++++ b/rebuild/src/compiled/00/e8/CFishCompOrganiser_SpeakConversationLine_00e80cf0.cpp
+@@ -69,7 +69,9 @@
+     virtual void AddSpeechLine(long speech, const CCharString& line, long a, const CScriptThing& speaker, long listener);   // slot 366 (+0x5b8)
+ };
+ 
+-class CFishCompOrganiser {
++namespace NScript { class CV_FishingCompetitionScript { public: class CFishCompOrganiser; }; }
++class NScript::CV_FishingCompetitionScript::CFishCompOrganiser {
++public:
+ public:
+     void*                 __vftable;          // +0x00
+     CGameScriptInterface* Game;               // +0x04
+@@ -81,10 +83,11 @@
+     unsigned char         csargs[0x0c];       // +0x3c
+     bool                  CommentHitByHero;   // +0x48
+     long                  Conversation;       // +0x4c
++private:
+     void SpeakConversationLine(CCharString line);
+ };
+ 
+-void CFishCompOrganiser::SpeakConversationLine(CCharString line)
++void NScript::CV_FishingCompetitionScript::CFishCompOrganiser::SpeakConversationLine(CCharString line)
+ {
+     Conversation = Game->StartSpeech(Me, 0, 0);
+     Game->SetSpeechListener(Conversation, Game->GetHero());
+--- a/rebuild/src/compiled/00/e8/CFishCompOrganiser_Initialize_00e81d10.cpp
++++ b/rebuild/src/compiled/00/e8/CFishCompOrganiser_Initialize_00e81d10.cpp
+@@ -1,5 +1,5 @@
+ // CFishCompOrganiser::Initialize() -- reset the conversation state, read the competition's rod/fish/prize counts from the script def and copy its rod and fish def names (stopping when the script is done), then set the organiser up (information marker, persistent, not pushable, no movement in actions) and attach it to the active quest
+-// Leaf: ?Initialize@CFishCompOrganiser@@
++// Leaf: ?Initialize@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00E81D10, 412 bytes, plain `ret`.
+ // Callees: CCharString() 0x0099E4B0 / ~CCharString 0x0099EAE0 / operator= 0x0099EFB0, std::vector<CCharString>::resize 0x0043332C
+@@ -39,7 +39,9 @@
+ // CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+ #include "engine/CEntityScriptBase.h"
+ 
+-class CFishCompOrganiser : public CEntityScriptBase {
++namespace NScript { class CV_FishingCompetitionScript { public: class CFishCompOrganiser; }; }
++class NScript::CV_FishingCompetitionScript::CFishCompOrganiser : public CEntityScriptBase {
++public:
+ public:
+         unsigned char         Body[0x34];         // +0x14
+     bool                  CommentHitByHero;   // +0x48
+@@ -50,10 +52,11 @@
+     CCharString           CompetitionEntry;   // +0x5c
+     std::vector<CCharString>   RodDef;             // +0x60
+     std::vector<CCharString>   FishDef;            // +0x6c
++private:
+     void Initialize();
+ };
+ 
+-void CFishCompOrganiser::Initialize()
++void NScript::CV_FishingCompetitionScript::CFishCompOrganiser::Initialize()
+ {
+     Conversation = -1;
+     CommentHitByHero = false;
+--- a/rebuild/src/compiled/00/e8/CFisticuffsMember_OnPredicateFail00e83990_00e83990.cpp
++++ b/rebuild/src/compiled/00/e8/CFisticuffsMember_OnPredicateFail00e83990_00e83990.cpp
+@@ -77,14 +77,16 @@
+     virtual void OnMemberFailed(CFisticuffsState_00e83990* state, long value);   // slot 451 (+0x70c)
+ };
+ 
+-struct CFisticuffsMember {
+-    long                   m_0;
++namespace NScript { class CV_FisticuffsClubScript { public: class CFisticuffsMember; }; }
++class NScript::CV_FisticuffsClubScript::CFisticuffsMember {
++public:
+     CCreature_00e83990*     m_pCreature;            // +0x04
+     CFisticuffsState_00e83990 m_state;              // +0x08 (polymorphic member)
+-    void OnPredicateFail_00e83990();
++private:
++    virtual void OnPredicateFail();
+ };
+ 
+-void CFisticuffsMember::OnPredicateFail_00e83990()
++void NScript::CV_FisticuffsClubScript::CFisticuffsMember::OnPredicateFail()
+ {
+     if (m_state.HasFailed())
+         m_pCreature->OnMemberFailed(&m_state, m_pCreature->GetFailValue());
+--- a/rebuild/src/compiled/00/e9/CMHeroInsideHouse_Main_00e96660.cpp
++++ b/rebuild/src/compiled/00/e9/CMHeroInsideHouse_Main_00e96660.cpp
+@@ -1,7 +1,7 @@
+ // CM_HeroInsideHouse::Main() -- haunted house: lock the door behind the hero once he is inside, raise the two small red
+ //   forcefields and a physical barrier, call the bodyguards, play CS_HAUNTED_DOORCLOSES; when the parent's clear flag is set
+ //   drop everything, play the two "_OFF" effects and enable teleporting
+-// Leaf: ?Main@CM_HeroInsideHouse@
++// Leaf: ?Main@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@EAEXXZ
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Shape: the barrier-here position is a __forceinline null-test accessor (the per-function inline budget otherwise puts the
+ //   "_OFF" lines out of line); the physical-barrier position is a virtual GetPos on the GetThingWithScriptName temporary,
+@@ -117,23 +117,26 @@
+ class CEntityScriptBase
+ {
+ public:
++    virtual ~CEntityScriptBase();
++    virtual void Main() = 0;                  // slot 1
+     bool IsActiveThreadTerminating() const;   // 0x00F35B30
+ };
+ 
+-struct CM_HeroInsideHouse : public CEntityScriptBase {
+-    void*                 __vftable;                    // +0x00
++namespace NScript { class CV_HauntedHouseScript { public: class CM_HeroInsideHouse; void SendBodyguardsToTheRightPlace(CCharString, CCharString); }; }
++class NScript::CV_HauntedHouseScript::CM_HeroInsideHouse : public CEntityScriptBase {
++public:
+     CGameScriptInterface* Game;                         // +0x04
+     CScriptThing          Me;                           // +0x08
+     CHauntedHouseScript*  ParentClass;                  // +0x14
+     void*                 PMasterData;                  // +0x18
+-    void Main();
++private:
++    virtual void Main();
+ };
+ 
+ // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+ //   0x00E96C30 ?SendBodyguardsToTheRightPlace@CV_HauntedHouseScript@NScript@@QAEXVCCharString@@0@Z (was ?DoMission_BodyGuardSimple@CHauntedHouseScript@@QAEXVCCharString@@0@Z)
+-namespace NScript { class CV_HauntedHouseScript { public: void SendBodyguardsToTheRightPlace(CCharString, CCharString); }; }
+-void CM_HeroInsideHouse::Main()
++void NScript::CV_HauntedHouseScript::CM_HeroInsideHouse::Main()
+ {
+     CScriptThing door = Game->GetThingWithScriptName("DoorToLock");
+     Game->OpenDoor(door);
+--- a/rebuild/src/compiled/00/e9/CVHeroDuelScript_WatchForHeroEnteringCave_00e9a270.cpp
++++ b/rebuild/src/compiled/00/e9/CVHeroDuelScript_WatchForHeroEnteringCave_00e9a270.cpp
+@@ -1,5 +1,5 @@
+ // CV_HeroDuelScript::WatchForHeroEnteringCave() -- once the duel has started wait for the hero to reach the cave, take control of Thunder and the hero and play the cave-start cutscene (which one depends on who got there first)
+-// Leaf: ?WatchForHeroEnteringCave@CV_HeroDuelScript@@QAEXXZ
++// Leaf: ?WatchForHeroEnteringCave@CV_HeroDuelScript@NScript@@QAEXXZ
+ // (Leaf line added by NF178, 2026-11-20: the symbol the HEAD object defines; the row had none.)
+ // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line).
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+@@ -68,7 +68,9 @@
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+-struct CV_HeroDuelScript : CScriptBase {
++namespace NScript { class CV_HeroDuelScript; }
++class NScript::CV_HeroDuelScript : public CScriptBase {
++public:
+     CGameScriptInterface* Game;                          // +0x40
+     void* PMasterData;                                   // +0x44
+     bool MissionSucceeded;                               // +0x48
+@@ -82,7 +84,7 @@
+     void WatchForHeroEnteringCave();
+ };
+ 
+-void CV_HeroDuelScript::WatchForHeroEnteringCave()
++void NScript::CV_HeroDuelScript::WatchForHeroEnteringCave()
+ {
+     while (!DuelStarted) {
+         Game->NewScriptFrame();
+--- a/rebuild/src/compiled/00/ea/CLostTraderTrader_MakeRandomComment_00ea4de0.cpp
++++ b/rebuild/src/compiled/00/ea/CLostTraderTrader_MakeRandomComment_00ea4de0.cpp
+@@ -1,4 +1,4 @@
+-// Leaf: ?MakeRandomComment@CLostTraderTrader@
++// Leaf: ?MakeRandomComment@CLostTraderTrader@CV_LostTraderScript@NScript@@AAEXXZ
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Grade: RELOCATION_MATCH 528/528 on the corrected span 0x00EA4DE0+528 (code + embedded jump table; bounds audit) -- catalog row 704 B ran into 0x00EA4FF0
+ // CLostTraderTrader::MakeRandomComment() (0x00EA4DE0) -- the lost trader's comment to the hero: the first six calls step
+@@ -36,13 +36,16 @@
+ #include "engine/CGameScriptInterface.h"
+ // CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+ #include "engine/CEntityScriptBase.h"
+-struct CLostTraderTrader : CEntityScriptBase {
++namespace NScript { class CV_LostTraderScript { public: class CLostTraderTrader; }; }
++class NScript::CV_LostTraderScript::CLostTraderTrader : public CEntityScriptBase {
++public:
+     unsigned char _pad14[0x14];
+     unsigned long CommentCount;                         // +0x28
++private:
+     void MakeRandomComment();
+ };
+ 
+-void CLostTraderTrader::MakeRandomComment()
++void NScript::CV_LostTraderScript::CLostTraderTrader::MakeRandomComment()
+ {
+     unsigned long index = CommentCount++;
+     if (index > 5) {
+--- a/rebuild/src/compiled/00/ed/CTBBard_GetRandomSpeech_00ed99d0.cpp
++++ b/rebuild/src/compiled/00/ed/CTBBard_GetRandomSpeech_00ed99d0.cpp
+@@ -29,7 +29,7 @@
+     const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
+     bool operator!=(const CCharString& other) const;       // 0x0099E900
+ };
+-namespace NScript { class CV_TalentlessBardScript { public:   // NF302: the PDB owner script (both PDBs ?ProcessSongs*@CV_TalentlessBardScript@NScript@@QAEXXZ); was a global stand-in struct
++namespace NScript { class CV_TalentlessBardScript { public: class CTB_Bard;   // NF302: the PDB owner script (both PDBs ?ProcessSongs*@CV_TalentlessBardScript@NScript@@QAEXXZ); was a global stand-in struct
+     unsigned char     _pad00[0x68];
+     std::vector<CCharString> SongItems;                           // +0x68
+     void ProcessSongsRenown();                             // 0x00EDAAD0
+@@ -52,7 +52,8 @@
+ // CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+ #include "engine/CEntityScriptBase.h"
+ 
+-class CTB_Bard : public CEntityScriptBase {
++class NScript::CV_TalentlessBardScript::CTB_Bard : public CEntityScriptBase {
++public:
+ public:
+         NScript::CV_TalentlessBardScript* ParentClass;                  // +0x14
+     CQ_SunnyvaleMasterData*  PMasterData;                  // +0x18
+@@ -61,10 +62,11 @@
+     CCharString              lastRandomSpeech1;            // +0x20
+     CCharString              lastRandomSpeech2;            // +0x24
+     CCharString              lastRandomSpeech3;            // +0x28
++private:
+     CCharString GetRandomSpeech();
+ };
+ 
+-CCharString CTB_Bard::GetRandomSpeech()
++CCharString NScript::CV_TalentlessBardScript::CTB_Bard::GetRandomSpeech()
+ {
+     CCharString empty;
+     CCharString noSpeech(empty);
+--- a/rebuild/src/compiled/00/ef/CBenTestScriptsScript_FadeEntityOut_00efe9f0.cpp
++++ b/rebuild/src/compiled/00/ef/CBenTestScriptsScript_FadeEntityOut_00efe9f0.cpp
+@@ -88,24 +88,26 @@
+ class CScriptBase { public:   // the PDB base the accessor belongs to (empty here: offset 0)
+     bool IsActiveThreadTerminating();   // 0x00CB7940 (Ego_r.pdb CScriptBase)
+ };
+-class CBenTestScriptsScript : public CScriptBase {
++namespace NScript { class CBenTestScriptsScript; }
++class NScript::CBenTestScriptsScript : public CScriptBase {
++public:
+ public:
+     void* __vftable;                                    // +0x00
+     unsigned char _base[0x3c];                          // +0x04 (CScriptBase)
+     CQuestCalls* PQuest;                                // +0x40
+-    void FadeEntityOut(const CScriptThing* thing, bool hideAtEnd);
++    void FadeEntityOut(const CScriptThing& thing, bool hideAtEnd);
+ };
+ 
+-void CBenTestScriptsScript::FadeEntityOut(const CScriptThing* thing, bool hideAtEnd)
++void NScript::CBenTestScriptsScript::FadeEntityOut(const CScriptThing& thing, bool hideAtEnd)
+ {
+     float alpha = g_fadeStartAlpha;
+     while (alpha > 0.0f) {
+-        PQuest->SetThingAlpha(thing, alpha, true);
++        PQuest->SetThingAlpha(&thing, alpha, true);
+         alpha -= g_fadeAlphaStep;
+         PQuest->Tick();
+         if (IsActiveThreadTerminating())
+             return;
+     }
+     if (hideAtEnd)
+-        PQuest->SetThingVisible(thing, false, true);
++        PQuest->SetThingVisible(&thing, false, true);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/f0/CATBanditAlly_SwitchBanditAllegience_00f079d0.cpp
++++ b/rebuild/src/compiled/00/f0/CATBanditAlly_SwitchBanditAllegience_00f079d0.cpp
+@@ -20,16 +20,19 @@
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ 
+-struct CAT_BanditAlly {
++namespace NScript { class CQ_AmbushTradersScript { public: class CAT_BanditAlly; }; }
++class NScript::CQ_AmbushTradersScript::CAT_BanditAlly {
++public:
+     virtual void v00();
+     CGameScriptInterface* m_pInterface;                 // +0x04
+     CScriptThing          m_thing;                      // +0x08
+     unsigned char         _pad_0x14[0x10];
+     long                  m_questInfoElement;           // +0x24
++private:
+     void SwitchBanditAllegience();
+ };
+ 
+-void CAT_BanditAlly::SwitchBanditAllegience()
++void NScript::CQ_AmbushTradersScript::CAT_BanditAlly::SwitchBanditAllegience()
+ {
+     m_pInterface->ClearThingHasInformation(m_thing);
+     m_pInterface->EntityUnsetThingAsAllyOfThing(m_thing, m_pInterface->GetHero());

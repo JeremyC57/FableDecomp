@@ -1,0 +1,16 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00cdcb50	P1	respell	self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@W4EGameflowPosition@@@@QAEXAAVCMemoryDataInputStream@@AAW4EGameflowPosition@@@Z	00cdcb50,00cdca70	
+00cdceb0	P1	respell	self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@W4EPlaceInHeroSouls@@@@QAEXAAVCMemoryDataInputStream@@AAW4EPlaceInHeroSouls@@@Z	00cdceb0,00cdcdd0	
+00f2d5b0	P1	respell	self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@W4EFeatAttackType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EFeatAttackType@@@Z	00f2d5b0,00f2d4d0	
+00e1e040	P1	respell	self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@Z	00e1e040	
+00e38eb0	P1	respell	self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@W4AA_LocationIdentifier@CV_AssassinAttacksScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4AA_LocationIdentifier@CV_AssassinAttacksScript@NScript@@@Z	00e38eb0	
+00e258a0	P1	respell	self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@W4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@@Z	00e258a0,00e257c0	
+00e257c0	P1	respell	self	respell_existing_model	??$Transfer@W4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@@CPersistContext@@QAEXPBDAAW4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@ABW4123@@Z	00e257c0	
+00e75920	P1	respell	self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@W4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@@Z	00e75920,00e75840	
+00e75840	P1	respell	self	respell_existing_model	??$Transfer@W4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@@CPersistContext@@QAEXPBDAAW4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@ABW4123@@Z	00e75840	
+00e75ad0	P1	respell	self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@W4PATH_ID@CV_ExposeMayorScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4PATH_ID@CV_ExposeMayorScript@NScript@@@Z	00e75ad0,00e759f0	
+00e759f0	P1	respell	self	respell_existing_model	??$Transfer@W4PATH_ID@CV_ExposeMayorScript@NScript@@@CPersistContext@@QAEXPBDAAW4PATH_ID@CV_ExposeMayorScript@NScript@@ABW4123@@Z	00e759f0	
+00eb6680	P1	respell	self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@W4ESheriffState@CV_MurderTwistFinalScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4ESheriffState@CV_MurderTwistFinalScript@NScript@@@Z	00eb6680,00eb65a0	
+00eb65a0	P1	respell	self	respell_existing_model	??$Transfer@W4ESheriffState@CV_MurderTwistFinalScript@NScript@@@CPersistContext@@QAEXPBDAAW4ESheriffState@CV_MurderTwistFinalScript@NScript@@ABW4123@@Z	00eb65a0	
+00eb6830	P1	respell	self	respell_existing_model	?TransferBinaryIn@?$CPersistTraits@W4EAssassinState@CV_MurderTwistFinalScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4EAssassinState@CV_MurderTwistFinalScript@NScript@@@Z	00eb6830,00eb6750	
+00eb6750	P1	respell	self	respell_existing_model	??$Transfer@W4EAssassinState@CV_MurderTwistFinalScript@NScript@@@CPersistContext@@QAEXPBDAAW4EAssassinState@CV_MurderTwistFinalScript@NScript@@ABW4123@@Z	00eb6750	

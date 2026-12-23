@@ -1,0 +1,11 @@
+owner	old	new	target
+00cd3ef0	?g_value_0143e920@@3HA	?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A	0143e920
+00dfde30	?ConstructCopy_CScriptThing_Retail@@YIXPAUCScriptThing_Retail@@ABU1@@Z	??$_Construct@VCScriptThing@@V1@@std@@YIXPAVCScriptThing@@ABV1@@Z	008ac120
+00f25cb0	??0CUnprovenDef_00f25cb0@@QAE@XZ	??0CArenaWaveDef@@QAE@XZ	
+00f25cb0	??_7CUnprovenDef_00f25cb0@@6B@	??_7CArenaWaveDef@@6B@	
+00f25cb0	??0CUnprovenMember_00f25cb0@@QAE@XZ	??0?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAE@XZ	
+00f25cb0	??_ECUnprovenDef_00f25cb0@@UAEPAXI@Z	??_ECArenaWaveDef@@UAEPAXI@Z	
+00f25cb0	?MakeDef_00f25cb0@@YAPAVCUnprovenDef_00f25cb0@@XZ	?MakeDef_00f25cb0@@YAPAVCArenaWaveDef@@XZ	
+00f344c0	??_7CVtable_012fb778@@6B@	??_7CFeatDef@@6B@	012fb778
+00f344c0	?v00@CVtable_012fb778@@UAEXXZ	?v00@CFeatDef@@UAEXXZ	
+00f39d10	?Dtor@CSurfaceCompositor@@QAEXXZ	??1CSurfaceCompositor@@UAE@XZ	00b2e6c0

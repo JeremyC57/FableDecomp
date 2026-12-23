@@ -1,0 +1,958 @@
+--- a/rebuild/src/compiled/00/cd/CAssoc_scalardeletingdestructor_00cd2c1e.cpp
++++ b/rebuild/src/compiled/00/cd/CAssoc_scalardeletingdestructor_00cd2c1e.cpp
+@@ -1,9 +1,12 @@
+ #pragma optimize("s", on)
+ // Leaf: ?CAssoc_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+-extern void __fastcall AutoTinyScalarDestructor_00cd27b4(void* self);
++class CCharString;
++class CScriptGameResourceObjectScriptedThingBase;
++namespace std { template <class T1, class T2> struct pair { ~pair(); }; }
++typedef std::pair<const CCharString, CScriptGameResourceObjectScriptedThingBase> TCastPair;
+ void* __fastcall CAssoc_ScalarDeletingDestructor(void* self, int, unsigned int flags)
+ {
+-    AutoTinyScalarDestructor_00cd27b4(self);
++    ((TCastPair*)self)->~TCastPair();                      // 0x00CD27B4
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/cd/unattributed_ForwardCForwarder00cd2eb6_00cd2eb6.cpp
++++ b/rebuild/src/compiled/00/cd/unattributed_ForwardCForwarder00cd2eb6_00cd2eb6.cpp
+@@ -1,25 +1,20 @@
+ #pragma optimize("s",on)
+-// CForwarder_00cd2eb6::Forward(void*, void*) -- frame-pointer forwarder to the __fastcall helper @ 0x00CD2BF1 with an empty tag (homed in the dead second slot) and a zero; the second argument is unused
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD2EB6, oracle length 21 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebp ; mov ebp,esp ; push 0 ; lea eax,[ebp+0Bh] ; push eax ; push [ebp+8] ; call Helper ; pop ebp ; ret 8
+-// A two-argument forwarder in a frame-pointer translation unit: the first argument and a zero
+-// are passed to the __fastcall helper @ 0x00CD2BF1 together with a 1-byte empty tag
+-// temporary that VC homes in the high byte of the (dead) second argument's slot; the helper's
+-// result rides through eax. The manifest label (`_Copy_impl<CArray<...>>`) is propagated.
+-// One of 46 bodies of this shape.
+ #pragma optimize("y", off)              // frame pointer kept in this TU
+ 
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
++class CScriptGameResourceObjectScriptedThingBase;
++namespace std {
++struct __false_type { };
++struct random_access_iterator_tag { random_access_iterator_tag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+ 
+-struct CForwarder_00cd2eb6 {
+-    void* Helper(void* first, const SScalarTag& tag, long zero);   // 0x00CD2BF1
+-    void* Forward_CForwarder_00cd2eb6(void* first, void* unused);
+-};
++template <class _RandomAccessIter, class _OutputIter, class _Distance>
++_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result, const random_access_iterator_tag&, _Distance*);
+ 
+-void* CForwarder_00cd2eb6::Forward_CForwarder_00cd2eb6(void* first, void* unused)
++template <class _InputIter, class _OutputIter>
++_OutputIter __fastcall __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
+ {
+-    return Helper(first, SScalarTag(), 0);
+-}
+\ No newline at end of file
++    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
++}
++
++typedef CScriptGameResourceObjectScriptedThingBase TElement;
++template TElement* __fastcall __copy_ptrs(TElement*, TElement*, TElement*, const __false_type&);
++}
+--- a/rebuild/src/compiled/00/cd/unattributed_ForwardCForwarder00cd3119_00cd3119.cpp
++++ b/rebuild/src/compiled/00/cd/unattributed_ForwardCForwarder00cd3119_00cd3119.cpp
+@@ -1,25 +1,20 @@
+ #pragma optimize("s",on)
+-// CForwarder_00cd3119::Forward(void*, void*) -- frame-pointer forwarder to the __fastcall helper @ 0x00CD2C7C with an empty tag (homed in the dead second slot) and a zero; the second argument is unused
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD3119, oracle length 21 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebp ; mov ebp,esp ; push 0 ; lea eax,[ebp+0Bh] ; push eax ; push [ebp+8] ; call Helper ; pop ebp ; ret 8
+-// A two-argument forwarder in a frame-pointer translation unit: the first argument and a zero
+-// are passed to the __fastcall helper @ 0x00CD2C7C together with a 1-byte empty tag
+-// temporary that VC homes in the high byte of the (dead) second argument's slot; the helper's
+-// result rides through eax. The manifest label (`_Copy_impl<CArray<...>>`) is propagated.
+-// One of 46 bodies of this shape.
+ #pragma optimize("y", off)              // frame pointer kept in this TU
+ 
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
++class CScriptGameResourceObjectScriptedThingBase;
++namespace std {
++struct __false_type { };
++struct random_access_iterator_tag { random_access_iterator_tag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+ 
+-struct CForwarder_00cd3119 {
+-    void* Helper(void* first, const SScalarTag& tag, long zero);   // 0x00CD2C7C
+-    void* Forward_CForwarder_00cd3119(void* first, void* unused);
+-};
++template <class _RandomAccessIter, class _OutputIter, class _Distance>
++_OutputIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result, const random_access_iterator_tag&, _Distance*);
+ 
+-void* CForwarder_00cd3119::Forward_CForwarder_00cd3119(void* first, void* unused)
++template <class _InputIter, class _OutputIter>
++_OutputIter __fastcall __copy_backward_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
+ {
+-    return Helper(first, SScalarTag(), 0);
+-}
+\ No newline at end of file
++    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
++}
++
++typedef CScriptGameResourceObjectScriptedThingBase TElement;
++template TElement* __fastcall __copy_backward_ptrs(TElement*, TElement*, TElement*, const __false_type&);
++}
+--- a/rebuild/src/compiled/00/cd/global_GFGetPreMainMemoryUsed_00cd3ef0.cpp
++++ b/rebuild/src/compiled/00/cd/global_GFGetPreMainMemoryUsed_00cd3ef0.cpp
+@@ -1,4 +1,7 @@
+ // Global getter: `mov eax,[g]; ret`. Free function, no `this`.
+-// Leaf: _GetGlobal
+-extern int g_value_0143e920;
+-extern "C" int GetGlobal() { return g_value_0143e920; }
+\ No newline at end of file
++// Leaf: ?Get@CScriptDefinitionManager@@SIAAV1@XZ
++#define FABLE_RETAIL_CSCRIPTDEFINITIONMANAGER_PCLASS
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptDefinitionManager.h"
++
++CScriptDefinitionManager& CScriptDefinitionManager::Get() { return *PClass.Data; }
+--- a/rebuild/src/compiled/00/cd/std_list_T_00cdb530_dtor_00cdb530.cpp
++++ b/rebuild/src/compiled/00/cd/std_list_T_00cdb530_dtor_00cdb530.cpp
+@@ -4,16 +4,18 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CDB530, 25 bytes.
+ 
+ extern "C" void __cdecl free(void*);
++class CScriptThing;
+ namespace std {
++template <class T> class allocator;
++template <class T, class A> class _List_base { public: void clear(); };   // 0x00CD4DF0
+ struct list_T_00cdb530 {
+     void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00CD4DF0 (_List_base::clear, out of line)
+     ~list_T_00cdb530();
+ };
+ }
+ std::list_T_00cdb530::~list_T_00cdb530()
+ {
+-    clear();
++    ((_List_base<CScriptThing, allocator<CScriptThing> >*)this)->clear();
+     if (_M_node)
+         free(_M_node);
+ }
+--- a/rebuild/src/compiled/00/cd/std_list_T_00cdb730_dtor_00cdb730.cpp
++++ b/rebuild/src/compiled/00/cd/std_list_T_00cdb730_dtor_00cdb730.cpp
+@@ -4,16 +4,18 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CDB730, 25 bytes.
+ 
+ extern "C" void __cdecl free(void*);
++class CScriptThing;
+ namespace std {
++template <class T> class allocator;
++template <class T, class A> class _List_base { public: void clear(); };   // 0x00CD4DF0
+ struct list_T_00cdb730 {
+     void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00CD4DF0 (_List_base::clear, out of line)
+     ~list_T_00cdb730();
+ };
+ }
+ std::list_T_00cdb730::~list_T_00cdb730()
+ {
+-    clear();
++    ((_List_base<CScriptThing, allocator<CScriptThing> >*)this)->clear();
+     if (_M_node)
+         free(_M_node);
+ }
+--- a/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cdbd00.cpp
++++ b/rebuild/src/compiled/00/cd/CLandscapeBackgroundPatch_vectordeletingdestructor_00cdbd00.cpp
+@@ -3,12 +3,13 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00cdbc50(CLandscapeBackgroundPatch* self);
++namespace NScript { class CQ_AmbushTradersScript { public: struct TeleportData { ~TeleportData(); }; }; }   // 0x00CDBC50
++typedef NScript::CQ_AmbushTradersScript::TeleportData TeleportData;
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00cdbc50(self);
++    ((TeleportData*)self)->~TeleportData();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/cd/stdvector_Minsertoverflow_00cdbdc0.cpp
++++ b/rebuild/src/compiled/00/cd/stdvector_Minsertoverflow_00cdbdc0.cpp
+@@ -1,5 +1,5 @@
+ // std::vector::_M_insert_overflow(...) -- Grow storage and insert string-bearing records.
+-// Leaf: ?_M_insert_overflow@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@QAEXPAVCElement@CDataMarkerOutput@@ABV34@ABU__false_type@2@I_N@Z
++// Leaf: ?_M_insert_overflow@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@IAEXPAVCElement@CDataMarkerOutput@@ABV34@ABU__false_type@2@I_N@Z
+ // Identity: Own parser00cd5170 and GetStringFromDataMarker00cd4ff0 prove CDataMarkerOutput::CElement, PDB original VariableName/DataAsString/DataAsULONG and class V. Replaces old descriptive CMarkerDataEntry with original name. Helpers00cd4e60/00cd4ea0/_M_clear00cdbcc0.
+ // Layout: original element12 with two CCharString pointers then one word; outer class used only as nested type scope; real STLport vector12.
+ #include "fable_compiler.h"
+@@ -20,7 +20,7 @@
+ template<class Iter,class Size,class T>__declspec(noinline) Iter __fastcall __uninitialized_fill_n(Iter first,Size count,const T& value,const __false_type&){for(;count>0;--count,++first)_Construct(first,value);return first;}
+ template<class T>FABLE_FORCEINLINE const T& max(const T& a,const T& b){return a<b?b:a;}
+ template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A> {public:
+-__declspec(noinline) void _M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd){
++protected:__declspec(noinline) void _M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd){
+ const unsigned int oldSize=this->_M_finish-this->_M_start;const unsigned int length=oldSize+max(oldSize,count);
+ T* start=length?(T*)malloc(length*sizeof(T)):0;
+ T* finish=__uninitialized_copy(this->_M_start,position,start,__false_type());
+@@ -29,7 +29,7 @@
+ _M_clear();
+ this->_M_finish=finish;this->_M_start=start;this->_M_end_of_storage._M_data=start+length;
+ }
+-void push_back(const T& value){if(this->_M_finish!=this->_M_end_of_storage._M_data){new(this->_M_finish)T(value);++this->_M_finish;}else _M_insert_overflow(this->_M_finish,value,__false_type(),1,true);}
++public:void push_back(const T& value){if(this->_M_finish!=this->_M_end_of_storage._M_data){new(this->_M_finish)T(value);++this->_M_finish;}else _M_insert_overflow(this->_M_finish,value,__false_type(),1,true);}
+ protected:__declspec(noinline) void _M_clear(){T* last=this->_M_finish;for(T* p=this->_M_start;p!=last;++p)p->~T();if(this->_M_start)free(this->_M_start);}
+ };
+ }
+--- a/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScript_PlayCutscene_00cff9a0.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScript_PlayCutscene_00cff9a0.cpp
+@@ -117,16 +117,7 @@
+     _Rb_tree(const _Compare& __comp, const allocator_type& __a)
+         : _Base(__a), _M_node_count(0), _M_key_compare(__comp) { _M_empty_initialize(); }
+     ~_Rb_tree() { clear(); }
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase(_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
++    void clear();                                       // 0x00CD3699 for the cast map, 0x009AACE0 for the argument map
+ };
+ template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+ class map {
+@@ -141,8 +132,9 @@
+ public:
+     map() : _M_t(_Compare(), allocator_type()) { }
+     _Tp& operator[](const key_type& __k);               // 0x00CD3D2E for <CCharString, CScriptGameResourceObjectScriptedThingBase>
+-    void clear();                                       // 0x009AACE0 <CCharString, CCharString>, 0x00CD3699 <CCharString, CScriptGameResourceObjectScriptedThingBase>
++    FABLE_FORCEINLINE void clear() { _M_t.clear(); }    // 0x009AACE0 <CCharString, CCharString>, 0x00CD3699 <CCharString, CScriptGameResourceObjectScriptedThingBase>
+ };
++template <> void map<CCharString, CCharString>::clear();   // 0x009AACE0
+ }   // namespace std
+ 
+ void __fastcall RunCutsceneMacro(const CCharString& name, std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>& cast,
+--- a/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCSummonerToKill_Main_00d7dd80.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHeroSoulsArenaScriptCSummonerToKill_Main_00d7dd80.cpp
+@@ -26,6 +26,7 @@
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ namespace NScript {
++class CPredicateBase;
+ class CIsThingAlive { public:                             // vtable 0x012C32F0: a filter holding a script thing
+     virtual void v00();
+     CScriptThing m_thing;                          // +0x04
+@@ -52,6 +53,7 @@
+ };
+ }
+ class CEntityScriptBase { public:   // the PDB class the accessor belongs to
++    void SetPredicate(const NScript::CPredicateBase& predicate);   // 0x00F35B10
+     bool IsActiveThreadTerminating() const;   // 0x00F35B30 (Ego_r.pdb CEntityScriptBase, const)
+ };
+ class NScript::CQ_HeroSoulsArenaScript::CSummonerToKill {
+@@ -60,7 +62,6 @@
+     CScriptThing                      Me;          // +0x08
+     NScript::CQ_HeroSoulsArenaScript* ParentClass; // +0x14
+     void*                             PMasterData; // +0x18
+-    void RegisterFilter(CIsThingAlive& filter);    // 0x00F35B10
+ private:
+     virtual void Main();
+ };
+@@ -69,7 +70,7 @@
+ {
+     {
+         CIsThingAlive filter(Me);
+-        RegisterFilter(filter);
++        ((CEntityScriptBase*)this)->SetPredicate((const NScript::CPredicateBase&)filter);
+     }
+     Game->NewScriptFrame();
+     if (((const CEntityScriptBase*)this)->IsActiveThreadTerminating())
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScriptCSummonerToKill_Main_00d83dc0.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScriptCSummonerToKill_Main_00d83dc0.cpp
+@@ -19,6 +19,7 @@
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ namespace NScript {
++class CPredicateBase;
+ class CIsThingAlive { public:                              // vtable 0x012C32F0: a filter holding a script thing
+     virtual void v00();
+     CScriptThing m_thing;                          // +0x04
+@@ -35,6 +36,7 @@
+ };
+ }
+ class CEntityScriptBase { public:   // the PDB class the accessor belongs to
++    void SetPredicate(const NScript::CPredicateBase& predicate);   // 0x00F35B10
+     bool IsActiveThreadTerminating() const;   // 0x00F35B30 (Ego_r.pdb CEntityScriptBase, const)
+ };
+ class NScript::CQ_HeroSoulsMotherScript::CSummonerToKill {
+@@ -43,7 +45,6 @@
+     CScriptThing                      Me;          // +0x08
+     NScript::CQ_HeroSoulsMotherScript*  ParentClass; // +0x14
+     void*                             PMasterData; // +0x18
+-    void RegisterFilter(CIsThingAlive& filter);    // 0x00F35B10
+ private:
+     virtual void Main();
+ };
+@@ -52,7 +53,7 @@
+ {
+     {
+         CIsThingAlive filter(Me);
+-        RegisterFilter(filter);
++        ((CEntityScriptBase*)this)->SetPredicate((const NScript::CPredicateBase&)filter);
+     }
+     Game->NewScriptFrame();
+     if (((const CEntityScriptBase*)this)->IsActiveThreadTerminating())
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_Main_00d87cb0.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScript_Main_00d87cb0.cpp
+@@ -69,7 +69,7 @@
+     struct CGuardNearGraveyardPath { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing); };  // 0x00D885E0
+     struct CUndeadSoldier { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing); };           // 0x00D88EC0
+     struct CNostro { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing); };                  // 0x00D892A0
+-    struct CSummonedCreature { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing); };        // 0x00D890A0
++    struct CSUMMONED_CREATURE { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing); };        // 0x00D890A0
+     CGameScriptInterface* Game;                          // +0x40
+     CNostroMasterData*    PMasterData;                   // +0x44
+     unsigned char         _pad_0x48[5];
+@@ -88,7 +88,7 @@
+     AddEntityScriptBinding(new CEntityScriptBinding<CQ_HeroSoulsNostroScript>("GuardNearGraveyardPath", this, &CGuardNearGraveyardPath::Alloc, 1));
+     AddEntityScriptBinding(new CEntityScriptBinding<CQ_HeroSoulsNostroScript>("UndeadSoldier", this, &CUndeadSoldier::Alloc, 0));
+     AddEntityScriptBinding(new CEntityScriptBinding<CQ_HeroSoulsNostroScript>("Nostro", this, &CNostro::Alloc, 0));
+-    AddEntityScriptBinding(new CEntityScriptBinding<CQ_HeroSoulsNostroScript>("SUMMONED_CREATURE", this, &CSummonedCreature::Alloc, 0));
++    AddEntityScriptBinding(new CEntityScriptBinding<CQ_HeroSoulsNostroScript>("SUMMONED_CREATURE", this, &CSUMMONED_CREATURE::Alloc, 0));
+     PostAddScriptedEntities();
+     Game->PostAddScriptedEntities();
+     while (!Game->IsRegionLoaded("GraveyardCircle")) {
+--- a/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScriptCSummonerToKill_Main_00d88540.cpp
++++ b/rebuild/src/compiled/00/d8/NScriptCQHeroSoulsNostroScriptCSummonerToKill_Main_00d88540.cpp
+@@ -19,6 +19,7 @@
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ namespace NScript {
++class CPredicateBase;
+ class CIsThingAlive { public:                              // vtable 0x012C32F0: a filter holding a script thing
+     virtual void v00();
+     CScriptThing m_thing;                          // +0x04
+@@ -35,6 +36,7 @@
+ };
+ }
+ class CEntityScriptBase { public:   // the PDB class the accessor belongs to
++    void SetPredicate(const NScript::CPredicateBase& predicate);   // 0x00F35B10
+     bool IsActiveThreadTerminating() const;   // 0x00F35B30 (Ego_r.pdb CEntityScriptBase, const)
+ };
+ class NScript::CQ_HeroSoulsNostroScript::CSummonerToKill {
+@@ -43,7 +45,6 @@
+     CScriptThing                      Me;          // +0x08
+     NScript::CQ_HeroSoulsNostroScript*  ParentClass; // +0x14
+     void*                             PMasterData; // +0x18
+-    void RegisterFilter(CIsThingAlive& filter);    // 0x00F35B10
+ private:
+     virtual void Main();
+ };
+@@ -52,7 +53,7 @@
+ {
+     {
+         CIsThingAlive filter(Me);
+-        RegisterFilter(filter);
++        ((CEntityScriptBase*)this)->SetPredicate((const NScript::CPredicateBase&)filter);
+     }
+     Game->NewScriptFrame();
+     if (((const CEntityScriptBase*)this)->IsActiveThreadTerminating())
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_Main_00d907b0.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_Main_00d907b0.cpp
+@@ -1040,11 +1040,14 @@
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)
++namespace NScript {
+ struct CQ_HobbeCaveScript {
+  unsigned char BaseState[0x6b];
+  bool HobbesCloseby;                                // +0x6B (PDB +0x7f)
+  bool MakeBanditComment(const CCharString& line, const CScriptThing& bandit);   // 0x00D905C0
+ };
++}
++using NScript::CQ_HobbeCaveScript;
+ class CEntityScriptBase
+ {
+ public:
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_Main_00d90b30.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_Main_00d90b30.cpp
+@@ -1041,11 +1041,14 @@
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)
++namespace NScript {
+ struct CQ_HobbeCaveScript {
+  unsigned char BaseState[0x6b];
+  bool HobbesCloseby;                                // +0x6B (PDB +0x7f)
+  bool MakeBanditComment(const CCharString& line, const CScriptThing& bandit);   // 0x00D905C0
+ };
++}
++using NScript::CQ_HobbeCaveScript;
+ class CEntityScriptBase
+ {
+ public:
+--- a/rebuild/src/compiled/00/df/CRetailVectorCScriptThingRetail00dfde30_CRetailVectorCScriptThingRetail00dfde30_00dfde30.cpp
++++ b/rebuild/src/compiled/00/df/CRetailVectorCScriptThingRetail00dfde30_CRetailVectorCScriptThingRetail00dfde30_00dfde30.cpp
+@@ -7,37 +7,37 @@
+ // (caller: CQ_TraderConflictGoodScript::AttackPeople @ 0x00DFD600; size() is the signed /12 reciprocal multiply). Shape: base-constructed with other.size() and a copied allocator (an empty temporary
+ // homed in the dead `other` argument slot), then uninitialized_copy into `first` with other's bounds in
+ // callee-saved registers, and the running destination stored as `last`. Named by what it does.
+-struct CRetailAllocator { CRetailAllocator() { } };   // empty; the user constructor keeps the temporary store-free
+-
+-struct CScriptThing_Retail {                                    // CScriptThing {vptr 0x01238C8C, object, count block}; engine/CScriptThing.h exists but only the 12-byte size matters here
+-    unsigned char _body[0xc];
+-};
+-
+-void __fastcall ConstructCopy_CScriptThing_Retail(CScriptThing_Retail* dest, const CScriptThing_Retail& src);   // 0x008AC120
+-
+-struct CRetailVectorBase_CScriptThing_Retail {
+-    CScriptThing_Retail* first;
+-    CScriptThing_Retail* last;
+-    CScriptThing_Retail* end_of_storage;
+-    CRetailVectorBase_CScriptThing_Retail(unsigned long n, const CRetailAllocator& allocator);   // 0x00DFDE90
+-};
+-
+-struct CRetailVector_CScriptThing_Retail_00dfde30 : CRetailVectorBase_CScriptThing_Retail {
+-    CRetailVector_CScriptThing_Retail_00dfde30(const CRetailVector_CScriptThing_Retail_00dfde30& other);
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    CRetailAllocator get_allocator() const { return CRetailAllocator(); }
++class CCPPointerInfo;
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CScriptThing.h"
++
++namespace std {
++template <class T1, class T2> void __fastcall _Construct(T1* p, const T2& value);   // 0x008AC120 for <CScriptThing, CScriptThing>
++template <class T> class allocator { public: allocator() { } };   // empty; the user constructor keeps the temporary store-free
++
++template <class T, class A> class _Vector_base { public:
++    T* _M_start;
++    T* _M_finish;
++    T* _M_end_of_storage;
++    _Vector_base(unsigned int n, const A& a);                 // 0x00DFDE90
+ };
+ 
+-// SGI uninitialized_copy for a non-trivial element type: placement-copy each element, return the end.
+-static inline CScriptThing_Retail* UninitializedCopy_CScriptThing_Retail(const CScriptThing_Retail* first, const CScriptThing_Retail* last, CScriptThing_Retail* result)
++static inline CScriptThing* CopyThings(const CScriptThing* first, const CScriptThing* last, CScriptThing* result)
+ {
+     for (; first != last; ++first, ++result)
+-        ConstructCopy_CScriptThing_Retail(result, *first);
++        _Construct(result, *first);
+     return result;
+ }
+ 
+-CRetailVector_CScriptThing_Retail_00dfde30::CRetailVector_CScriptThing_Retail_00dfde30(const CRetailVector_CScriptThing_Retail_00dfde30& other)
+-    : CRetailVectorBase_CScriptThing_Retail(other.size(), other.get_allocator())
+-{
+-    last = UninitializedCopy_CScriptThing_Retail(other.first, other.last, first);
+-}
+\ No newline at end of file
++template <class T, class A = allocator<T> > class vector : public _Vector_base<T, A> { public:
++    unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
++    A get_allocator() const { return A(); }
++    vector(const vector& other) : _Vector_base<T, A>(other.size(), other.get_allocator())
++    {
++        this->_M_finish = CopyThings(other._M_start, other._M_finish, this->_M_start);
++    }
++};
++}
++
++template std::vector<CScriptThing>::vector(const std::vector<CScriptThing>&);
+--- a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCDarkwoodAssassinSpawn_Main_00e02e50.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCDarkwoodAssassinSpawn_Main_00e02e50.cpp
+@@ -70,6 +70,7 @@
+ }
+ using NScript::CIsThingAlive;
+ class CEntityScriptBase { public:
++    void SetPredicate(const NScript::CPredicateBase& predicate);   // 0x00F35B10
+     bool IsActiveThreadTerminating() const;   // 0x00F35B30 (Ego_r.pdb ?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ)
+ };
+ namespace NScript {
+@@ -85,7 +86,6 @@
+     virtual ~CDarkwoodAssassinSpawn();
+     CGameScriptInterface* Game;                          // +0x04
+     CScriptThing Me;                                     // +0x08
+-    void SetPredicate(CIsThingAlive& filter);            // 0x00F35B10
+ private:
+     virtual void Main();                          // PDB ?Main@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@EAEXXZ
+ };
+@@ -95,7 +95,7 @@
+ {
+     {
+         CIsThingAlive filter(Me);
+-        SetPredicate(filter);
++        ((CEntityScriptBase*)this)->SetPredicate(filter);
+     }
+     Game->NewScriptFrame();
+     do { if (((CEntityScriptBase*)this)->IsActiveThreadTerminating()) return; } while (0);
+--- a/rebuild/src/compiled/00/e7/NScriptCVFishingCompetitionScriptCBountyHuntActivationChecker_Main_00e7f410.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVFishingCompetitionScriptCBountyHuntActivationChecker_Main_00e7f410.cpp
+@@ -75,9 +75,9 @@
+ public:
+     CV_FishingCompetitionScript* ParentClass;          // +0x14
+     void*                        PMasterData;          // +0x18 CQ_SunnyvaleMasterData*
++private:
+     void RespawnFishermen();                           // 0x00E7F7F0
+     void RemoveFishermen();                            // 0x00E7FB80
+-private:
+     virtual void Main();                          // PDB ?Main@CBountyHuntActivationChecker@CV_FishingCompetitionScript@NScript@@EAEXXZ
+ };
+ }
+--- a/rebuild/src/compiled/00/e8/CLandscapeBackgroundPatch_vectordeletingdestructor_00e839d0.cpp
++++ b/rebuild/src/compiled/00/e8/CLandscapeBackgroundPatch_vectordeletingdestructor_00e839d0.cpp
+@@ -3,12 +3,13 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00e839f0(CLandscapeBackgroundPatch* self);
++namespace NScript { class CV_FisticuffsClubScript { public: class CFisticuffsMember { public: virtual ~CFisticuffsMember(); }; }; }   // 0x00E839F0
++typedef NScript::CV_FisticuffsClubScript::CFisticuffsMember CFisticuffsMember;
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor_00e839f0(self);
++    ((CFisticuffsMember*)self)->CFisticuffsMember::~CFisticuffsMember();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/ea/CLandscapeBackgroundPatch_vectordeletingdestructor_00ea5130.cpp
++++ b/rebuild/src/compiled/00/ea/CLandscapeBackgroundPatch_vectordeletingdestructor_00ea5130.cpp
+@@ -3,12 +3,17 @@
+     void* vftable;
+ };
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor(CLandscapeBackgroundPatch* self);
++class CCPPointerInfo;
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CScriptThing.h"
++#include "engine/CEntityScriptBase.h"                   // ~CEntityScriptBase 0x00F35B40
++
+ void operator delete(void*);
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+-    CLandscapeBackgroundPatch_dtor(self);
++    ((CEntityScriptBase*)self)->CEntityScriptBase::~CEntityScriptBase();
+     if (flags & 1)
+         operator delete(self);
+     return self;
+--- a/rebuild/src/compiled/00/ec/CLandscapeBackgroundPatch_vectordeletingdestructor_00ecca10.cpp
++++ b/rebuild/src/compiled/00/ec/CLandscapeBackgroundPatch_vectordeletingdestructor_00ecca10.cpp
+@@ -1,9 +1,14 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+-struct T { void Dtor(); void* VecDel(unsigned flags); };
++class CCPPointerInfo;
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CScriptThing.h"
++#include "engine/CEntityScriptBase.h"                   // ~CEntityScriptBase 0x00F35B40
++struct T { void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* T::VecDel(unsigned flags) {
+-    this->Dtor();
++    ((CEntityScriptBase*)this)->CEntityScriptBase::~CEntityScriptBase();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterStatue_Main_00ed41d0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVStatueMasterScriptCStatueMasterStatue_Main_00ed41d0.cpp
+@@ -70,7 +70,7 @@
+ namespace NScript {
+ class CV_StatueMasterScript {
+ public:
+-    float GetStatueAngle();                                 // 0x00ED43D0
++    float GetTimeOfDayFraction();                                 // 0x00ED43D0
+     long GetStatuePointingPosition();                       // 0x00ED4420
+ public:
+     class CStatueMasterStatue;       // the entity class below (naming wave 35)
+@@ -105,7 +105,7 @@
+     for (;;) {
+         if (IsActiveThreadTerminating())
+             break;
+-        float angle = ParentClass->GetStatueAngle() + 0.5f;
++        float angle = ParentClass->GetTimeOfDayFraction() + 0.5f;
+         Game->EntitySetFacingAngle(Me, (float)fmod((double)angle, 1.0), true);
+         long previous = lastPosition;
+         long position = ParentClass->GetStatuePointingPosition();
+--- a/rebuild/src/compiled/00/f2/stdvectorCArenaRoundDef_operator_00f25980.cpp
++++ b/rebuild/src/compiled/00/f2/stdvectorCArenaRoundDef_operator_00f25980.cpp
+@@ -20,7 +20,7 @@
+ #endif
+ inline void* operator new(PlacementSize,void* p){return p;}
+ enum ENullDef{ENullDef_DescriptiveNull=0};
+-namespace std{struct __false_type;template<class T>class allocator{public:T* allocate(unsigned int n,const void* =0){return n?(T*)malloc(n*sizeof(T)):0;}void deallocate(T*p,unsigned int){if(p)free(p);}};template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};template<class T,class A>class _Vector_base{protected:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};template<class T,class A=allocator<T> >class vector:protected _Vector_base<T,A>{public:vector();vector(const vector&);~vector();vector& operator=(const vector&);unsigned int size()const{return (unsigned int)(this->_M_finish-this->_M_start);}unsigned int capacity()const{return (unsigned int)(this->_M_end_of_storage._M_data-this->_M_start);}protected:T* _M_allocate_and_copy(unsigned int,const T*,const T*);void _M_clear();void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool=false);};}
++namespace std{struct __false_type;template<class T>class allocator{public:T* allocate(unsigned int n,const void* =0){return n?(T*)malloc(n*sizeof(T)):0;}void deallocate(T*p,unsigned int){if(p)free(p);}};template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};template<class T,class A>class _Vector_base{protected:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};template<class T,class A=allocator<T> >class vector:protected _Vector_base<T,A>{public:vector();vector(const vector&);~vector();vector& operator=(const vector&);unsigned int size()const{return (unsigned int)(this->_M_finish-this->_M_start);}unsigned int capacity()const{return (unsigned int)(this->_M_end_of_storage._M_data-this->_M_start);}protected:template<class I>T* _M_allocate_and_copy(unsigned int,I,I);void _M_clear();void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool=false);};}
+ class CPersistContext;class CDefinitionManager;class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString();CCharString(const CCharString&);CCharString(const char*,long=-1);~CCharString();const CCharString& operator=(const CCharString&);};class CDefString{public:long TablePos;};
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefClassBase.h"
+--- a/rebuild/src/compiled/00/f2/CArenaWaveDef_GetSizeofClass_00f25ca0.cpp
++++ b/rebuild/src/compiled/00/f2/CArenaWaveDef_GetSizeofClass_00f25ca0.cpp
+@@ -9,17 +9,21 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
+ 
+-struct CArenaCreatureDefVector {                                          // retail std::vector<CArenaCreatureDef> (12 bytes)
+-    void* m_first;
+-    void* m_last;
+-    void* m_end;
+-    CArenaCreatureDefVector& operator=(const CArenaCreatureDefVector& other);   // 0x00F25F90
++class CArenaCreatureDef;
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector { public:   // STLport vector (12 bytes)
++    T* _M_start;
++    T* _M_finish;
++    T* _M_end_of_storage;
++    vector& operator=(const vector& other);                // 0x00F25F90
+ };
++}
+ 
+ // def vtable 0x012FB2F0: slot 0 0x00F25CB0 (implicit inline dtor); real overrides from the def vtable scan
+ class CArenaWaveDef : public CDefClassBase { public:                                    // vtable 0x012FB2F0 (no RTTI)
+     long                    NumWaveCreatures;                             // +0x28
+-    CArenaCreatureDefVector Creatures;                                    // +0x2c
++    std::vector<CArenaCreatureDef> Creatures;                                    // +0x2c
+     bool                    ShortWave;                                    // +0x38
+     virtual void v00();
+     CArenaWaveDef& operator=(const CArenaWaveDef& other);
+--- a/rebuild/src/compiled/00/f2/CUnprovenDef00f25cb0_scalardeletingdestructor_00f25cb0.cpp
++++ b/rebuild/src/compiled/00/f2/CUnprovenDef00f25cb0_scalardeletingdestructor_00f25cb0.cpp
+@@ -1,5 +1,5 @@
+ // CUnprovenDef_00f25cb0::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor (the member, then the base's inline destructor and the next base's), then free this when bit 0 of flags is set
+-// Leaf: ??_GCUnprovenDef_00f25cb0@@UAEPAXI@Z
++// Leaf: ??_GCArenaWaveDef@@UAEPAXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00F25CB0, 46 bytes, thiscall, `ret 4`, returns this.
+ // Identity (descriptive): no reference reaches it (an out-of-line COMDAT); it destroys a 12-byte container at +0x2C through 0x00F25CE0 (landed as a CRetailVector stand-in over 0x3c-byte polymorphic elements) and runs CDefPointeeBase's inline destructor (vptr 0x01230BA0) and ~CResource 0x009FC550: a def class of the def-system TU around 0x00F25CB0, unnamed by the PDB name sets.
+ // Callees: 0x00F25CE0 (the member's destructor), the CDefPointeeBase vptr (0x01230BA0), CResource::~CResource 0x009FC550, operator delete 0x00BFE9BC.
+@@ -17,15 +17,18 @@
+     CDefPointeeBase() { }
+     virtual ~CDefPointeeBase() { }                       // user-declared (Ego_r.pdb ??1CDefPointeeBase@@UAE@XZ): stores its vptr
+ };
+-class CUnprovenMember_00f25cb0 {                            // descriptive: the 12-byte container destroyed by 0x00F25CE0
+-public:
+-    CUnprovenMember_00f25cb0();
+-    ~CUnprovenMember_00f25cb0();                            // 0x00F25CE0 (destroys its 0x3c-byte polymorphic elements)
++class CArenaCreatureDef;
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector { public:   // STLport vector (12 bytes)
++    vector();
++    ~vector();                                              // 0x00F25CE0
+     unsigned char _body[12];
+ };
+-class CUnprovenDef_00f25cb0 : public CDefPointeeBase {      // descriptive: the def class owning the member at +0x2C
++}
++class CArenaWaveDef : public CDefPointeeBase {              // both PDBs; the members before +0x2C are not touched here
+ public:
+     unsigned char _pad_0x0c[0x2c - 0x0c];
+-    CUnprovenMember_00f25cb0 Member;                        // +0x2C
++    std::vector<CArenaCreatureDef> Creatures;                        // +0x2C
+ };
+-CUnprovenDef_00f25cb0* MakeDef_00f25cb0() { return new CUnprovenDef_00f25cb0; }
+\ No newline at end of file
++CArenaWaveDef* MakeDef_00f25cb0() { return new CArenaWaveDef; }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/f2/CArenaWaveDef_Copy_00f25f50.cpp
++++ b/rebuild/src/compiled/00/f2/CArenaWaveDef_Copy_00f25f50.cpp
+@@ -12,16 +12,20 @@
+     CDefClassBase(const CDefClassBase& other);                            // 0x0046644C
+ };
+ 
+-struct CArenaCreatureDefVector {                                          // retail std::vector<CArenaCreatureDef> (12 bytes)
+-    void* m_first;
+-    void* m_last;
+-    void* m_end;
+-    CArenaCreatureDefVector(const CArenaCreatureDefVector& other);        // 0x00F25D20
++class CArenaCreatureDef;
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector { public:   // STLport vector (12 bytes)
++    T* _M_start;
++    T* _M_finish;
++    T* _M_end_of_storage;
++    vector(const vector& other);                           // 0x00F25D20
+ };
++}
+ 
+ class CArenaWaveDef : public CDefClassBase { public:                                    // vtable 0x012FB2F0 (no RTTI)
+     long                    NumWaveCreatures;                             // +0x28
+-    CArenaCreatureDefVector Creatures;                                    // +0x2c
++    std::vector<CArenaCreatureDef> Creatures;                                    // +0x2c
+     bool                    ShortWave;                                    // +0x38
+     virtual void v00();
+     CArenaWaveDef(const CArenaWaveDef& other);
+--- a/rebuild/src/compiled/00/f2/stdvectorCArenaCreatureDef_operator_00f25f90.cpp
++++ b/rebuild/src/compiled/00/f2/stdvectorCArenaCreatureDef_operator_00f25f90.cpp
+@@ -21,7 +21,7 @@
+ typedef unsigned int PlacementSize;
+ #endif
+ inline void* operator new(PlacementSize,void* p){return p;}
+-namespace std{struct __false_type;template<class T>class allocator{public:T* allocate(unsigned int n,const void* =0){return n?(T*)malloc(n*sizeof(T)):0;}void deallocate(T*p,unsigned int){if(p)free(p);}};template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};template<class T,class A>class _Vector_base{protected:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};template<class T,class A=allocator<T> >class vector:protected _Vector_base<T,A>{public:vector();vector(const vector&);~vector();vector& operator=(const vector&);unsigned int size()const{return (unsigned int)(this->_M_finish-this->_M_start);}unsigned int capacity()const{return (unsigned int)(this->_M_end_of_storage._M_data-this->_M_start);}protected:T* _M_allocate_and_copy(unsigned int,const T*,const T*);void _M_clear();void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool=false);};}
++namespace std{struct __false_type;template<class T>class allocator{public:T* allocate(unsigned int n,const void* =0){return n?(T*)malloc(n*sizeof(T)):0;}void deallocate(T*p,unsigned int){if(p)free(p);}};template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};template<class T,class A>class _Vector_base{protected:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};template<class T,class A=allocator<T> >class vector:protected _Vector_base<T,A>{public:vector();vector(const vector&);~vector();vector& operator=(const vector&);unsigned int size()const{return (unsigned int)(this->_M_finish-this->_M_start);}unsigned int capacity()const{return (unsigned int)(this->_M_end_of_storage._M_data-this->_M_start);}protected:template<class I>T* _M_allocate_and_copy(unsigned int,I,I);void _M_clear();void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool=false);};}
+ class CPersistContext;class CDefinitionManager;class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString();CCharString(const CCharString&);CCharString(const char*,long=-1);~CCharString();const CCharString& operator=(const CCharString&);};class CDefString{public:long TablePos;};
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefClassBase.h"
+--- a/rebuild/src/compiled/00/f2/stdvectorCArenaWaveDef_operator_00f26920.cpp
++++ b/rebuild/src/compiled/00/f2/stdvectorCArenaWaveDef_operator_00f26920.cpp
+@@ -20,7 +20,7 @@
+ #endif
+ inline void* operator new(PlacementSize,void* p){return p;}
+ enum ENullDef{ENullDef_DescriptiveNull=0};
+-namespace std{struct __false_type;template<class T>class allocator{public:T* allocate(unsigned int n,const void* =0){return n?(T*)malloc(n*sizeof(T)):0;}void deallocate(T*p,unsigned int){if(p)free(p);}};template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};template<class T,class A>class _Vector_base{protected:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};template<class T,class A=allocator<T> >class vector:protected _Vector_base<T,A>{public:vector();vector(const vector&);~vector();vector& operator=(const vector&);unsigned int size()const{return (unsigned int)(this->_M_finish-this->_M_start);}unsigned int capacity()const{return (unsigned int)(this->_M_end_of_storage._M_data-this->_M_start);}protected:T* _M_allocate_and_copy(unsigned int,const T*,const T*);void _M_clear();void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool=false);};}
++namespace std{struct __false_type;template<class T>class allocator{public:T* allocate(unsigned int n,const void* =0){return n?(T*)malloc(n*sizeof(T)):0;}void deallocate(T*p,unsigned int){if(p)free(p);}};template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};template<class T,class A>class _Vector_base{protected:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};template<class T,class A=allocator<T> >class vector:protected _Vector_base<T,A>{public:vector();vector(const vector&);~vector();vector& operator=(const vector&);unsigned int size()const{return (unsigned int)(this->_M_finish-this->_M_start);}unsigned int capacity()const{return (unsigned int)(this->_M_end_of_storage._M_data-this->_M_start);}protected:template<class I>T* _M_allocate_and_copy(unsigned int,I,I);void _M_clear();void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool=false);};}
+ class CPersistContext;class CDefinitionManager;class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString();CCharString(const CCharString&);CCharString(const char*,long=-1);~CCharString();const CCharString& operator=(const CCharString&);};class CDefString{public:long TablePos;};
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefClassBase.h"
+--- a/rebuild/src/compiled/00/f2/stdvectorCHeroSoulsRoundDef_operator_00f26c30.cpp
++++ b/rebuild/src/compiled/00/f2/stdvectorCHeroSoulsRoundDef_operator_00f26c30.cpp
+@@ -20,7 +20,7 @@
+ #endif
+ inline void* operator new(PlacementSize,void* p){return p;}
+ enum ENullDef{ENullDef_DescriptiveNull=0};
+-namespace std{struct __false_type;template<class T>class allocator{public:T* allocate(unsigned int n,const void* =0){return n?(T*)malloc(n*sizeof(T)):0;}void deallocate(T*p,unsigned int){if(p)free(p);}};template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};template<class T,class A>class _Vector_base{protected:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};template<class T,class A=allocator<T> >class vector:protected _Vector_base<T,A>{public:vector();vector(const vector&);~vector();vector& operator=(const vector&);unsigned int size()const{return (unsigned int)(this->_M_finish-this->_M_start);}unsigned int capacity()const{return (unsigned int)(this->_M_end_of_storage._M_data-this->_M_start);}protected:T* _M_allocate_and_copy(unsigned int,const T*,const T*);void _M_clear();void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool=false);};}
++namespace std{struct __false_type;template<class T>class allocator{public:T* allocate(unsigned int n,const void* =0){return n?(T*)malloc(n*sizeof(T)):0;}void deallocate(T*p,unsigned int){if(p)free(p);}};template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};template<class T,class A>class _Vector_base{protected:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};template<class T,class A=allocator<T> >class vector:protected _Vector_base<T,A>{public:vector();vector(const vector&);~vector();vector& operator=(const vector&);unsigned int size()const{return (unsigned int)(this->_M_finish-this->_M_start);}unsigned int capacity()const{return (unsigned int)(this->_M_end_of_storage._M_data-this->_M_start);}protected:template<class I>T* _M_allocate_and_copy(unsigned int,I,I);void _M_clear();void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool=false);};}
+ class CPersistContext;class CDefinitionManager;class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString();CCharString(const CCharString&);CCharString(const char*,long=-1);~CCharString();const CCharString& operator=(const CCharString&);};class CDefString{public:long TablePos;};
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefClassBase.h"
+--- a/rebuild/src/compiled/00/f2/CRetailVectorelem60_resize_00f28100.cpp
++++ b/rebuild/src/compiled/00/f2/CRetailVectorelem60_resize_00f28100.cpp
+@@ -9,24 +9,14 @@
+ // Insert(last, n - size, value) @ 0x00F281E0 appends the missing elements (the size is
+ // re-derived from the re-read `last`). The manifest label (`CArray<...>::push_back`) is
+ // propagated. One of 9 bodies of this shape.
+-struct SElement60 {
+-    unsigned char _body[0x3c];
+-};
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CArenaWaveDef.h"
+ 
+-struct CRetailVector_elem60 {
+-    SElement60* first;
+-    SElement60* last;
+-    SElement60* end;
+-    SElement60* Erase(SElement60* f, SElement60* l);   // 0x00F28170
+-    void Insert(SElement60* where, unsigned long count, const SElement60& value);   // 0x00F281E0
+-    long size() const { return last - first; }
+-    void resize(unsigned long n, const SElement60& value);
+-};
+-
+-void CRetailVector_elem60::resize(unsigned long n, const SElement60& value)
+-{
+-    if (n < (unsigned long)size())
+-        Erase(first + n, last);
+-    else
+-        Insert(last, n - size(), value);
+-}
+\ No newline at end of file
++template void std::vector<CArenaWaveDef >::resize(unsigned int, const CArenaWaveDef&);
+--- a/rebuild/src/compiled/00/f2/CScriptInfoManager_RegisterDefs_00f2a0f0.cpp
++++ b/rebuild/src/compiled/00/f2/CScriptInfoManager_RegisterDefs_00f2a0f0.cpp
+@@ -26,7 +26,7 @@
+ public:
+     void AddDefClass(const CDefClassInit& init);       // 0x009B0AC0
+ };
+-CDefinitionManager* GFGetPDefinitionManager();         // 0x00CD3EF0
++class CScriptDefinitionManager { public: static CScriptDefinitionManager& __fastcall Get(); };   // 0x00CD3EF0
+ 
+ // Naming (NF487 gen): 0x00F2A0D0 ?Alloc@CCutsceneDef@@SIPAVCDefClassBase@@XZ (was ?AllocCCutsceneDef@@YAPAVCDefClassBase@@XZ, STATIC+ADDR); 0x00F29FA0 ?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ (was ?AllocCRegionScriptDef@@YAPAVCDefClassBase@@XZ, STATIC+ADDR); 0x00F29F40 ?Alloc@CScriptDef@@SIPAVCDefClassBase@@XZ (was ?AllocCScriptDef@@YAPAVCDefClassBase@@XZ, STATIC+ADDR)
+ class CScriptDef { public: static CDefClassBase * __fastcall Alloc(void); };  /* NF481: PDB declaration (bodiless, r3) */                      // 0x00F29F40
+@@ -42,7 +42,7 @@
+ 
+ void CScriptInfoManager::RegisterDefs()
+ {
+-    CDefinitionManager* manager = GFGetPDefinitionManager();
++    CDefinitionManager* manager = (CDefinitionManager*)&CScriptDefinitionManager::Get();
+     manager->AddDefClass(CDefClassInit("CScriptDef", reinterpret_cast<CDefClassBase * (__cdecl *)()>(&CScriptDef::Alloc)));
+     manager->AddDefClass(CDefClassInit("CCutsceneDef", reinterpret_cast<CDefClassBase * (__cdecl *)()>(&CCutsceneDef::Alloc)));
+     manager->AddDefClass(CDefClassInit("CRegionScriptDef", reinterpret_cast<CDefClassBase * (__cdecl *)()>(&CRegionScriptDef::Alloc)));
+--- a/rebuild/src/compiled/00/f3/CVtable012fb778_CVtable012fb778_00f344c0.cpp
++++ b/rebuild/src/compiled/00/f3/CVtable012fb778_CVtable012fb778_00f344c0.cpp
+@@ -24,14 +24,14 @@
+     SComponentIndices() : m_trackIndexA(-1), m_trackIndexB(-1), m_paramIndexA(-1), m_paramIndexB(-1), m_paramIndexC(-1), m_paramIndexD(-1) { }
+ };
+ 
+-struct CVtable_012fb778 : CPSCBase {
++class CFeatDef : public CPSCBase { public:
+     unsigned char _pad0[0x24];                  // +0x04 CPSCBase members, untouched here
+     SComponentIndices m_indices;                // +0x28
+     virtual void v00();
+-    CVtable_012fb778();
++    CFeatDef();                                 // FableWin ??0CFeatDef@@QAE@XZ
+ };
+ 
+-CVtable_012fb778::CVtable_012fb778()
++CFeatDef::CFeatDef()
+     : CPSCBase()
+     , m_indices()
+ {
+--- a/rebuild/src/compiled/00/f3/CRetailVectorelem56_resize_00f34c50.cpp
++++ b/rebuild/src/compiled/00/f3/CRetailVectorelem56_resize_00f34c50.cpp
+@@ -9,24 +9,13 @@
+ // Insert(last, n - size, value) @ 0x00F34D70 appends the missing elements (the size is
+ // re-derived from the re-read `last`). The manifest label (`CArray<...>::push_back`) is
+ // propagated. One of 9 bodies of this shape.
+-struct SElement56 {
+-    unsigned char _body[0x38];
+-};
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CArenaRoundDef.h"
+ 
+-struct CRetailVector_elem56 {
+-    SElement56* first;
+-    SElement56* last;
+-    SElement56* end;
+-    SElement56* Erase_00f34cc0(SElement56* f, SElement56* l);   // 0x00F34CC0
+-    void Insert_00f34d70(SElement56* where, unsigned long count, const SElement56& value);   // 0x00F34D70
+-    long size() const { return last - first; }
+-    void resize(unsigned long n, const SElement56& value);
+-};
+-
+-void CRetailVector_elem56::resize(unsigned long n, const SElement56& value)
+-{
+-    if (n < (unsigned long)size())
+-        Erase_00f34cc0(first + n, last);
+-    else
+-        Insert_00f34d70(last, n - size(), value);
+-}
+\ No newline at end of file
++template void std::vector<CArenaRoundDef >::resize(unsigned int, const CArenaRoundDef&);
+--- a/rebuild/src/compiled/00/f3/CRetailVectorelem56_resize_00f35450.cpp
++++ b/rebuild/src/compiled/00/f3/CRetailVectorelem56_resize_00f35450.cpp
+@@ -9,24 +9,13 @@
+ // Insert(last, n - size, value) @ 0x00F35570 appends the missing elements (the size is
+ // re-derived from the re-read `last`). The manifest label (`CArray<...>::push_back`) is
+ // propagated. One of 9 bodies of this shape.
+-struct SElement56 {
+-    unsigned char _body[0x38];
+-};
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CHeroSoulsRoundDef.h"
+ 
+-struct CRetailVector_elem56 {
+-    SElement56* first;
+-    SElement56* last;
+-    SElement56* end;
+-    SElement56* Erase_00f354c0(SElement56* f, SElement56* l);   // 0x00F354C0
+-    void Insert_00f35570(SElement56* where, unsigned long count, const SElement56& value);   // 0x00F35570
+-    long size() const { return last - first; }
+-    void resize(unsigned long n, const SElement56& value);
+-};
+-
+-void CRetailVector_elem56::resize(unsigned long n, const SElement56& value)
+-{
+-    if (n < (unsigned long)size())
+-        Erase_00f354c0(first + n, last);
+-    else
+-        Insert_00f35570(last, n - size(), value);
+-}
+\ No newline at end of file
++template void std::vector<CHeroSoulsRoundDef >::resize(unsigned int, const CHeroSoulsRoundDef&);
+--- a/rebuild/src/compiled/00/f3/EnableNavigator_EnableNavigator_00f359f0.cpp
++++ b/rebuild/src/compiled/00/f3/EnableNavigator_EnableNavigator_00f359f0.cpp
+@@ -1,3 +1,11 @@
+-struct C_00f359f0 { char pad[0x28]; unsigned char f; void M(unsigned char v); };
+-// Leaf: ?M@C_00f359f0@@QAEXE@Z
+-void C_00f359f0::M(unsigned char v){ this->f = v; }
+\ No newline at end of file
++#define FABLE_RETAIL_CCHARSTRING
++// Leaf: ?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#include "engine/CSpawnedFuncBase.h"
++
++void CSpawnedFuncBase::SetFuncAsPaused(bool paused)
++{
++    FuncPaused = paused;
++}
+--- a/rebuild/src/compiled/00/f3/CSpawnedFuncBase_TestPredicate_00f35a00.cpp
++++ b/rebuild/src/compiled/00/f3/CSpawnedFuncBase_TestPredicate_00f35a00.cpp
+@@ -1,4 +1,16 @@
+-// Leaf: ?CSpawnedFuncBase_TestPredicate@@YI_NPAVCSpawnedFuncBase@@@Z
+-#include "engine/CSpawnedFuncBase.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct CPredicateBase { virtual bool v0(); };
+-bool __fastcall CSpawnedFuncBase_TestPredicate(CSpawnedFuncBase* process){ CPredicateBase* p = process->PPredicate_Data; if(!p) return true; return p->v0(); }
+\ No newline at end of file
++// Leaf: ?TestPredicate@CSpawnedFuncBase@@QBE_NXZ
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#define FABLE_RETAIL_NSCRIPT
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CPredicateBase.h"
++#include "engine/CSpawnedFuncBase.h"
++
++bool CSpawnedFuncBase::TestPredicate() const
++{
++    const NScript::CPredicateBase* predicate = PPredicate.Data;
++    if (!predicate)
++        return true;
++    return (*predicate)();
++}
+--- a/rebuild/src/compiled/00/f3/CGPUScratchBufferTextureManager_scalardeletingdestructor_00f388d0.cpp
++++ b/rebuild/src/compiled/00/f3/CGPUScratchBufferTextureManager_scalardeletingdestructor_00f388d0.cpp
+@@ -1,8 +1,9 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CGPUScratchBufferTextureManager { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++class CGPUScratchBufferTextureManager { public:
++    CGPUScratchBufferTextureManager() { }
++    virtual ~CGPUScratchBufferTextureManager();
++};
+ void __cdecl operator delete(void* p);
+-void* CGPUScratchBufferTextureManager::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++
++// Fidelity: scaffolding, not retail: the compiler emits the scalar deleting destructor with the vtable, i.e. where an object is made
++CGPUScratchBufferTextureManager* Make_00f388d0() { return new CGPUScratchBufferTextureManager; }
+--- a/rebuild/src/compiled/00/f3/CSurfaceCompositor_scalardeletingdestructor_00f39d10.cpp
++++ b/rebuild/src/compiled/00/f3/CSurfaceCompositor_scalardeletingdestructor_00f39d10.cpp
+@@ -1,8 +1,9 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CSurfaceCompositor { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++class CSurfaceCompositor { public:
++    CSurfaceCompositor() { }
++    virtual ~CSurfaceCompositor();
++};
+ void __cdecl operator delete(void* p);
+-void* CSurfaceCompositor::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++
++// Fidelity: scaffolding, not retail: the compiler emits the scalar deleting destructor with the vtable, i.e. where an object is made
++CSurfaceCompositor* Make_00f39d10() { return new CSurfaceCompositor; }
