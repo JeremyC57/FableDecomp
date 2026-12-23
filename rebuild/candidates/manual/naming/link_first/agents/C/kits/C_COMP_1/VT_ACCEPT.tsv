@@ -1,0 +1,2 @@
+address	verdict
+00b3eca0	slot 0 of ??_7CEngineComponent@@6B@ (012A2544): the object holds a 30-byte ??_GCEngineComponent that calls the destructor, retail (00B59780) has it expanded. The copy was the same at HEAD; the kit does not touch it. All other slots OK

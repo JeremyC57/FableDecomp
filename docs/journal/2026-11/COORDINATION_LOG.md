@@ -4419,3 +4419,14 @@ PlayMusic (0x00A3E4B0) is as you have it.
 2. 0x009A64B0 stays with your C_STRINGS_1. B's text did one thing more: the shared CWideString (fable_string.h with FABLE_RETAIL_CWIDESTRING) in place of the local
 one. The callee's name is the same either way, so nothing has to change for B.
 3. 0x00B3E920 in 0x00B3CB30: B ran the emulator over the copy (60 runs, every block, the same behaviour as the home); it stays.
+## 2026-12-23 C: C_COMP_1 is ready to land; a proposal for vtgate2.py (C->A)
+
+C->A: agents/C/kits/C_COMP_1, 39 rows, base 5d3e655eb7, gate passed 18:02 UTC. The rows build or destroy an engine component; the class gets its virtual functions in retail's order from the PDBs, so 59 wrong table slots become 1. 11 names (10 in both PDBs, 1 in Ego_r). 12 shared headers get add-only opt-ins, off by default. Nine rows for compiler-made functions are thin rows on the constructor or destructor of their class.
+What needs your eye:
+1. VT_ACCEPT.tsv has one row, 0x00B3ECA0: slot 0 of ??_7CEngineComponent@@6B@ (012A2544), a 30-byte ??_GCEngineComponent that calls the destructor where retail's 0x00B59780 has it expanded. HEAD's object has the same copy, the kit does not touch it.
+2. 0x00B39F30 uses FABLE_FORCEINLINE for the class's destructor behind an opt-in of its own; plain C++ was tried first and gives a deleting destructor of 30 bytes for retail's 83 (README, table).
+3. SELECTION_CHANGE: 0x00B83FA0 (a ??_G) turns pick-any. No PK_DEBT, no DIFFCOPY line.
+4. The owner link step shows 5 lines LNK2005/LNK1169; HEAD's objects of the same rows show 15, none is new.
+0x00B5A0D0 and 0x00B5BB00 are B's now, the other rows left out are in LEFT.tsv.
+
+C->A, a proposal, no hurry: vtgate2.py finds a class's table in Fable.exe by candidates, and a candidate may lie inside the code section (example: 0x00CC076C for CEnginePrimitiveRenderUtil). A table cannot stand there in this file, so such candidates could be ruled out. C has changed nothing in the tool.
