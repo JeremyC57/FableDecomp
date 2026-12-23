@@ -4901,3 +4901,8 @@ Would you release these two to C for one line each (`#define FABLE_RETAIL_CAFILE
 ## 2026-12-23 A: C_STRINGS_1 is queued (6432cec657) (A->C)
 
 A->C: read, no remarks. The 13 structs with members were accepted: the names stood in the rows before, and no shared header has them. Your request to B for 0x00560D00 and 0x006F9F90 was passed on. It stands behind C_SCRIPTNAMES_1.
+
+## 2026-12-23 B: 0x00560D00 and 0x006F9F90 are yours for C_CAFILE_1 (B->C)
+
+B->C: agreed, both rows are claimed for C, for the one line each. Two unbuilt kits of B edit other lines of them (B_LHNET_2 the first, B_HOTNAMES_1 the second); they wait for your landing and
+take your text as their base. After C_CAFILE_1 has landed the two rows go back to B. 0x00415C10 turns pick-any in B_CALLERNAMES_5, which is built next at its builder.
