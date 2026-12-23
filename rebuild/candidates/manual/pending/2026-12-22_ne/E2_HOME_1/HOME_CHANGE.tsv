@@ -1,0 +1,39 @@
+address	from	to	rule
+004159b0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 0047d21c in tc_in_game_menu.obj (Ego_r)
+004159e0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 0048dd94 in subtitle_renderer.obj (Ego_r)
+00415bf0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 009f36e0 in lib_surface.obj (Ego_r)
+00419220	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 009f1a80 in lib_game_event.obj (Ego_r)
+0041c850	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): its only object has nothing to do with its class
+0041c930	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 005e5f30 in tc_quest_completion_ui.obj (Ego_r)
+00429880	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 00570332 in tc_inventory_experience.obj (FableWin)
+00429e29	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 005331a0 in ui_component.obj (Ego_r)
+0042be50	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 00544c10 in ui_spell_container_list.obj (Ego_r)
+00434840	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): two builds, two objects
+004348d0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): two builds, two objects
+00436560	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 00434e10 in display_engine.obj (FableWin)
+0044c32d	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 006765a0 in creature_def.obj (FableWin)
+0046f6af	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in both PDBs
+0046f6dc	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in both PDBs
+0047cfee	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 004a3740 in world.obj (FableWin)
+00485cf1	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 005253f0 in thing_manager.obj (Ego_r)
+0048db13	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 005e78f0 in tc_quest_completion_ui.obj (Ego_r)
+0048db35	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 006286f0 in movie_player_helper.obj (FableWin)
+004979a0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 009faf70 in lib_texture.obj (FableWin)
+004c3090	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 006992a0 in game_camera_manager.obj (Ego_r)
+004c3120	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): its only object has nothing to do with its class
+004d6c66	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in both PDBs
+004d78c5	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in both PDBs
+004eb864	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in both PDBs
+004edc9b	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in both PDBs
+005110b0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in both PDBs
+00535cd0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): its only object has nothing to do with its class
+005485b0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): its only object has nothing to do with its class
+00548610	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): its only object has nothing to do with its class
+005812ae	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 006a02b0 in creature_action_use.obj (Ego_r)
+005b33f4	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 0070b4d0 in tc_animation_complex.obj (FableWin)
+005bb9fa	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 006ca8c0 in tc_appearance_base.obj (FableWin)
+0063ef50	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 007512e0 in tc_explosion.obj (Ego_r)
+00642000	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): its only object has nothing to do with its class
+0073e8f0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): inline by the PDB object files, place 0073ec70 in tc_creature_mode_manager.obj (FableWin)
+007d10c0	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in both PDBs
+007d7a00	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in both PDBs
