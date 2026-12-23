@@ -1,0 +1,23 @@
+address	name	evidence
+008893d0	std::__copy_backward<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry*>	called by the vector members of the theme stack (STLport 4.6 name; both PDBs are Dinkumware builds)
+00889da0	std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry>::_M_fill_insert	calls 0x00889300 and 0x008893D0 (STLport 4.6 name; both PDBs are Dinkumware builds)
+00885ca0	std::__uninitialized_copy<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight*>	called by _M_fill_insert 0x008890F0 (STLport 4.6 name; both PDBs are Dinkumware builds)
+00885e60	std::__copy_backward<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight*>	called by _M_fill_insert 0x008890F0 (STLport 4.6 name; both PDBs are Dinkumware builds)
+00885d90	std::fill<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight*>	called by _M_fill_insert 0x008890F0 (STLport 4.6 name; both PDBs are Dinkumware builds)
+008890f0	std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight>::_M_fill_insert	called by resize 0x00889440 (STLport 4.6 name; both PDBs are Dinkumware builds)
+00889440	std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight>::resize	calls _M_fill_insert 0x008890F0 (STLport 4.6 name; both PDBs are Dinkumware builds)
+00888ee0	std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight>::operator=	the assignment inside the stack entry's copy (STLport 4.6 name; both PDBs are Dinkumware builds)
+008e60d0	_global::GetAllThingsInRoughArea<CThing, std::vector<CThing*>, CFilter_Bind3<..> >	FableWin.pdb template; called by CTCPhysicsStandard::GetPossibleInteractedWithList 0x008E57D0
+0042983f	NUISystem::CYesNo::`vector deleting destructor'`adjustor{4}'	slot 0 of the second sub-table; jumps to 0x004298F3
+0042984f	NUISystem::COk::`vector deleting destructor'`adjustor{4}'	slot 0 of the second sub-table; jumps to 0x0042990F
+0042982f	NUISystem::CControllerDisconnect::`vector deleting destructor'`adjustor{4}'	slot 0 of the second sub-table; jumps to 0x0042992B
+00624760	std::__linear_insert<CTestQuest*, CTestQuest, CTestQuestNameCompare>	called by __insertion_sort 0x00624C90 (STLport 4.6 name; both PDBs are Dinkumware builds)
+005d8c6a	CPersistContext::TransferMap<long, unsigned long>	the CPersistContext member template of the PDBs; called by CTCInventoryStats::OnSerialise 0x005D7FAB
+00429837	NUISystem::CControllerDisconnect::`vector deleting destructor'`adjustor{24}'	slot 0 of the third sub-table; jumps to 0x0042992B
+00429847	NUISystem::CYesNo::`vector deleting destructor'`adjustor{24}'	slot 0 of the third sub-table; jumps to 0x004298F3
+00429857	NUISystem::COk::`vector deleting destructor'`adjustor{24}'	slot 0 of the third sub-table; jumps to 0x0042990F
+00623e90	std::__unguarded_linear_insert<CTestQuest*, CTestQuest, CTestQuestNameCompare>	called by __linear_insert 0x00624760 (STLport 4.6 name; both PDBs are Dinkumware builds)
+00624c90	std::__insertion_sort<CTestQuest*, CTestQuestNameCompare>	calls 0x00624760 (STLport 4.6 name; both PDBs are Dinkumware builds)
+005f8220	std::uninitialized_fill_n<EHeroAbility*, unsigned int, EHeroAbility>	STLport 4.6 name; both PDBs are Dinkumware builds
+005f82fb	std::__copy_backward_ptrs<EHeroAbility*, EHeroAbility*>	calls __copy_backward 0x005F7C13 (STLport 4.6 name; both PDBs are Dinkumware builds)
+005c024a	NInventory::CTCInventoryBase::AddCategory	Ego_r.pdb / FableWin.pdb

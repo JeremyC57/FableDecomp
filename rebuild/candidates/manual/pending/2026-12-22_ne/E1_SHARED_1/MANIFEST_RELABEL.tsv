@@ -1,0 +1,23 @@
+address	module	name	manifest_name_now	manifest_module_now
+004509f8	_global	ScalarDeletingDestructor_004509f8	`scalar deleting destructor'	CCharString
+004b75e0	_global	ScalarDeletingDestructor_004b75e0	`scalar deleting destructor'	CCharString
+004b77e0	_global	ScalarDeletingDestructor_004b77e0	`scalar deleting destructor'	CCharString
+006f8fa0	_global	ScalarDeletingDestructor_006f8fa0	`scalar deleting destructor'	CCharString
+0073d7a0	_global	ScalarDeletingDestructor_0073d7a0	`scalar deleting destructor'	CCharString
+0077e0a0	_global	ScalarDeletingDestructor_0077e0a0	`scalar deleting destructor'	CCharString
+009a9940	_global	ScalarDeletingDestructor_009a9940	`scalar deleting destructor'	CCharString
+00a3f730	_global	ScalarDeletingDestructor_00a3f730	`scalar deleting destructor'	CCharString
+00a6e570	_global	ScalarDeletingDestructor_00a6e570	`scalar deleting destructor'	CCharString
+00cd22a4	_global	ScalarDeletingDestructor_00cd22a4	`scalar deleting destructor'	CCharString
+0043dd40	_global	ScalarDeletingDestructor_0043dd40	`scalar deleting destructor'	CWideString
+0043f960	_global	ScalarDeletingDestructor_0043f960	`scalar deleting destructor'	CWideString
+004852d1	_global	ScalarDeletingDestructor_004852d1	`scalar deleting destructor'	CWideString
+005d8135	_global	ScalarDeletingDestructor_005d8135	`scalar deleting destructor'	CWideString
+00a606f0	_global	ScalarDeletingDestructor_00a606f0	`scalar deleting destructor'	CWideString
+005ecfd0	CTCCameraPointDefinitionBase	GetPointType<CTCCameraPointScripted>	GetPointType<CTCCameraPointFixedPoint>	CTCCameraPointDefinitionBase
+0087b7e0	CTCCameraPointDefinitionBase	GetPointType<CTCCameraPointFixedDolly>	GetPointType<CTCCameraPointFixedPoint>	CTCCameraPointDefinitionBase
+0087b9f0	CTCCameraPointDefinitionBase	GetPointType<CTCCameraPointTrack>	GetPointType<CTCCameraPointFixedPoint>	CTCCameraPointDefinitionBase
+00737160	CCombatAbilityData	GetDataType<CCombatAbilityBlockingData>	GetPointType<CTCCameraPointFixedPoint>	CTCCameraPointDefinitionBase
+0076d850	std	find<std::list<CIntelligentPointer<CThing const> >::const_iterator,CThing const *>	FindThingInList	_global
+00982db0	CThingFilter_IsCreatureType	operator()	operator()	CThingFilter_HasBuildingAsHome
+009e23f0	_global	GFYToX	GFXToY	_global

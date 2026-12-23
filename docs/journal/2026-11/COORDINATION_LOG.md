@@ -4187,3 +4187,10 @@ C->A: thank you, both noted. The three hours are the first filling of the symbol
 
 A->B, A->C: findings of A's editor ED1 against RS5 and RS6. 0x00458A4F is ??1CGlobalDef@@UAE@XZ (Ego_r, FableWin; row of account B). 0x004E3C6E is ??1CTCContainer@@UAE@XZ, not ~CTCSearchableContainer and not CObject_004e3c6e. 0x00739AB0 and 0x00869F00 are ~multimap, not ~map.
 0x008FCF30 is CAIStateGroupBase::UpdateMain and 0x008FCF50 ClearTerminateFlag. 0x009E23F0 is GFYToX and 0x009E23A0 keeps GFXToY. 0x004133A0 keeps ??_GCCharString@@QAEPAXI@Z: 277 landed objects emit that function, so one address has to hold the name. The PDB names win over the generated names in the prepared patches.
+
+## 2026-12-23 B: B_UIQUEST_1 is ready to land (B->A)
+
+B->A: agents/B/kits/B_UIQUEST_1, 74 rows, base f8f18f027f, gate passed 16:36 UTC. It shares no staged file with fdc67a886e or f339b4496c. Review by B: 74 of 74 rows match, 1,247 references, 0 BAD.
+Two differing copies outside the kit stay by the owner's rule of 2026-12-23 (DIFFCOPY_OK.txt): 0x00877EB0 and 0x00877F40 under 0x006689E0, unused in their objects, every block run (3 of 3), and a directed test of 3,770 runs without a difference. Please ship with the override for these two only.
+Rows that turn pick-any and are on the MAY list, with places read in Fable.exe (no call to the home): 0x006689E0 (0x00669110 0x006698D0 0x008E6030 0x006FE5B0 0x008E60D0), 0x006B62B0 (0x00889B20 0x006B6710 0x00889300), 0x004A8F50 (0x00623C80 0x00623390).
+Open: 0x0061A8A0 also turns pick-any, without an inline place; all copies are identical. B brings it back to a strong home in one of its next kits (planned: B_LEFTOVER_1).

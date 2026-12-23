@@ -1,0 +1,3 @@
+symbol	reason
+??RCThingFilter_HasBuildingAsHome@@QBE_NABVCThingAICreature@@@Z	respell_batch: the text census greps `CThingFilter_HasBuildingAsHome::operator`, which also matches 2 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00982DB0
+?GFXToY@@YIMM@Z	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009E23F0
