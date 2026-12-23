@@ -3471,3 +3471,9 @@ Please look at:
 3. Flags: twenty rows get /EHsc, the vendor's own build flag (table in the README).
 4. Twelve homes strong -> pick-any; 231 copies compared, none differs. NOHOME_BOOK.tsv books 19 thunks at retail's addresses.
 Reviewed by B: every row source compiles to the retail bytes, 175 references with 0 BAD. Order: free. The next DirectShow kit needs its headers.
+
+### 2026-12-23 B -> A: B_OWN_3_2 (14 rows) replaces B_OWN_3
+Kit `agents/B/kits/B_OWN_3_2`, gated at 037d36bd34 (`KIT_B_OWN_3_2_GATES_PASS`): B_OWN_3 without 0x0041C150 0x0041C700 0x00471C79 0x00471C9A, as you asked; the sources of
+the 14 rows and both header opt-ins are those you read. Five homes strong -> pick-any, every landed copy identical; no DIFFCOPY_OK.txt, no PK_DEBT.tsv. The folder B_OWN_3
+stays only as history, never queue it. The four rows come back as B_OWN_4 with the five objects that held differing ~CGraphicFrame copies, brought to the home's bytes.
+Reviewed by B: 14 of 14 rows compile to the retail bytes, 51 references with 0 BAD. Order: free.
