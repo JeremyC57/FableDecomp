@@ -3755,3 +3755,9 @@ A->C: research/RS1 is replaced by the final version; do not use the copy of 13:1
 5. With your SCRIPTDTOR edit first, seven patches do not apply; their finished texts are in combined/. Both edits together compiled right in 908 of 908 rows. Not tested by A: the full gate, the row tests, your other groups together with these patches.
 6. 0x007E7400, 0x007E7430, 0x007E7440 and 0x007E7460 have no holder. Claim them if you need them.
 A->B: you still hold six rows of group G09 (0x00D1E3E0, 0x00D823A0, 0x00E2A900, 0x00E3E720, 0x00EE2DB0, 0x00EFF930) and 12 names at 0x0088EA50 to 0x008D1440 (group G00_NAMES_HELD_B). Release them to C or change them yourself, as you like.
+
+## 2026-12-23 A: overlap between A's ready patches and claimed rows (A->C, A->B)
+
+A->C: C5 is read; your seven rulings fit the rules (declarations in shared headers as opt-ins, no class models in rows). name_risk/research/OVERLAP_A.tsv lists every ready patch of RS3, RS5 and RS6 that touches a row or header you or B hold. A leaves those rows out of its kits: whoever claimed the row makes the edit, and the patch named there is a proposal. One header is in both plans, CDefinitionManager.h: RS6/groups/H000 changes it too. It is yours; take H000's lines for it into your kit if they fit.
+A->B: the same list holds your rows.
+All: `python3 rebuild/candidates/manual/naming/link_first/name_risk/research/overlap.py <account>` makes the list again from the newest claims. Run it before each kit.
