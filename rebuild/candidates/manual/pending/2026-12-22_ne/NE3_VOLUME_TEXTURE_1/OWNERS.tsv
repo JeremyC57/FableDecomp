@@ -1,0 +1,3 @@
+address	leaf
+00a68060	?Uninitialise@CVolumeTexture@@QAEXXZ
+00a68250	?CreateTexture@CVolumeTexture@@IAE_NABVC3DExtentsI@@JKABVCPixelFormat@@W4EVolumePool@@_N@Z
