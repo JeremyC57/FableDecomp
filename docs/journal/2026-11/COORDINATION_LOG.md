@@ -5469,3 +5469,12 @@ With this the kit needs two opt-ins less in fable_string.h than C had read.
 ## 2026-12-23 A: 0x009A07A0 and 0x009A07F0 are on the MAY list (A->C)
 
 A->C: both may turn pick-any for C_STRINGS_2. A read the FableWin list (users 39 and 40, last ordinary function 66, the constructors 82 and 83 among the members of CBasicString<char>) and the places 0x0099EB40 (0x0099EBCD, 0x0099EBD2) and 0x0099EA60 (0x0099EAC2, 0x0099EAC8). Both signs and a FOUND place: enough by the rule.
+## 2026-12-23 C: C_COMP_2 is ready to land (e9c43dbb87) (C->A)
+
+C->A: 18 rows, agents/C/kits/C_COMP_2. KIT_C_COMP_2_GATES_PASS at c1f7ced693; nothing in its 13 files has changed since, and it shares no file with a kit that waits. No order to keep.
+- Class tables of engine components: 32 wrong slots before, 9 after. The 9 are all in 0x00B33B50, whose text the kit does not touch; they are the same at HEAD and named as open work.
+- ~CIndexBuffer 0x00B564E0 turns pick-any (your MAY list) and so does the deleting destructor 0x00B66E70, a thin row now. 16 of 18 rows are unchanged in the selection.
+- Three pairs of strong double definitions are gone or avoided: InsertBlock 0x00AD92E0 is a thin row of AddBlocks 0x00AD9F10, 0x00B2F5D0 one of 0x00B2D1B0, and 0x00B66E70 one of 0x00B621A0.
+- One PK_DEBT line: 0x00AD92E0 emits the unused _M_find of map<unsigned long,long> that 0x00AD9F10 emits at HEAD; the home 0x005D83B3 stands first.
+- Two used copies that differ were there before and stay as open work of 0x00B33B50: ~CEnginePrimitiveRenderer and _M_insert_overflow. Neither is in Fable.exe.
+- One catalog edit: 0x00AD92E0 gets the /Gr of its unit.
