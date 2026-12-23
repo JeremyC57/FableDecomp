@@ -53,9 +53,6 @@ row	editor	lists	claim	changed
 0040ec50	calls	RS5		
 0040f0e0	copies	RS4equal		
 0040f1b0	copies	RS4		
-004109a0	tables	RS2		
-00410ac0	tables	RS2		
-00410be0	tables	RS2		
 00412d20	calls	RS6:G001		
 004131a0	copies	RS4equal		
 004131d0	copies	RS4equal		
@@ -81,16 +78,12 @@ row	editor	lists	claim	changed
 00419747	copies	RS3		
 0041977d	calls	RS6:G017		
 0041a810	copies	RS4equal		
-0041ab40	tables	RS2		
-0041b800	tables	RS2		
-0041b870	tables	RS2		
 0041bdb0	copies	RS4equal		
 0041c030	copies	RS4		
 0041c090	copies	RS4equal	B	
 0041c0e0	copies	RS4equal		
 0041c260	copies	RS4equal		
 0041c4a0	copies	RS4equal	B	
-0041c760	tables	RS2 RS3		
 0041c7b0	calls	RS6:G008		
 0041c800	copies	RS4		
 0041c850	copies	RS4		
@@ -297,9 +290,7 @@ row	editor	lists	claim	changed
 004579a6	copies	RS3 RS6:G018		
 004579f7	copies	RS3 RS4equal		
 00457a67	copies	RS3		
-00457a83	tables	RS2		
 00457ac8	calls	RS6:G018		
-00457b8b	tables	RS2		
 00457c84	calls	RS6:G018		
 00457da9	calls	RS2 RS5		
 00457de7	calls	RS6:G018		
@@ -405,10 +396,8 @@ row	editor	lists	claim	changed
 0047e186	calls	RS6:G001		
 004852d1	calls	RS5		
 00485400	copies	RS3 RS4		
-004859ad	tables	RS2 RS6:G033		
 00485c90	copies	RS4equal		
 00485cf1	copies	RS4		
-004861c3	tables	RS2 RS3		
 00487180	calls	RS6:G008		
 00487520	copies	RS4		
 00487aa0	copies	RS4equal		
@@ -465,7 +454,6 @@ row	editor	lists	claim	changed
 004ab210	calls	RS6:G001		
 004ab270	calls	RS3 RS5 RS6:G018		
 004ab470	calls	RS6:G008		
-004ab710	tables	RS2 RS6:G001		
 004abc00	calls	RS5	C	
 004ac4e0	calls	RS5		
 004ac800	copies	RS4equal		
@@ -498,7 +486,6 @@ row	editor	lists	claim	changed
 004b82d0	calls	RS5	C	
 004b8330	calls	RS5	C	
 004b83b0	calls	RS5	C	
-004b8d70	tables	RS2		
 004bae90	calls	RS6:G001		
 004bb140	calls	RS6:G002		
 004bb7f0	calls	RS6:G002		
@@ -507,7 +494,6 @@ row	editor	lists	claim	changed
 004be490	copies	RS4equal		
 004bf9a0	copies	RS4equal		
 004c0000	calls	RS6:G002		
-004c00e0	tables	RS2		
 004c20d0	copies	RS4equal		
 004c2110	copies	RS4equal		
 004c2dd0	copies	RS4equal		
@@ -524,7 +510,6 @@ row	editor	lists	claim	changed
 004c5840	calls	RS5		
 004c5c80	calls	RS6:G013		
 004c5ce0	calls	RS6:G013		
-004c5d80	tables	RS2 RS3		
 004c6fb0	calls	RS4equal RS6:G018		
 004c7000	copies	RS3	C	
 004c73d0	copies	RS4equal		
@@ -541,7 +526,6 @@ row	editor	lists	claim	changed
 004c9b80	copies	RS4equal	B	
 004cb780	copies	RS3	C	
 004cbfb0	calls	RS3 RS5		
-004cc3f0	tables	RS2		
 004cc8b0	calls	RS6:G002		
 004cc9b0	calls	RS6:G002		
 004ccc30	calls	RS6:G002		
@@ -551,10 +535,8 @@ row	editor	lists	claim	changed
 004d2470	calls	RS6:G013		
 004d2600	calls	RS5		
 004d29e1	calls	RS6:G008		
-004d2b2a	tables	RS2		
 004d2e44	calls	RS6:G008		
 004d3075	calls	RS6:G008		
-004d3161	tables	RS2		
 004d324b	copies	RS3 RS4equal		
 004d3291	copies	RS3 RS4equal		
 004d330a	copies	RS3 RS4equal		
@@ -562,81 +544,48 @@ row	editor	lists	claim	changed
 004d33c6	copies	RS3 RS4equal		
 004d340c	copies	RS3 RS4equal		
 004d3452	copies	RS3 RS4equal		
-004d34ab	tables	RS2		
 004d35cc	copies	RS3 RS4equal		
 004d3642	copies	RS3 RS4equal		
-004d369b	tables	RS2		
 004d36ce	calls	RS6:G008		
 004d36fe	copies	RS3		
 004d37c6	calls	RS6:G008		
 004d3826	copies	RS3 RS4equal		
 004d38b7	copies	RS3 RS4equal		
 004d3926	copies	RS3 RS4equal		
-004d3a03	tables	RS2		
-004d3a73	tables	RS2		
-004d3ab5	tables	RS2		
-004d3af4	tables	RS2		
-004d3b41	tables	RS2		
-004d3b9f	tables	RS2		
 004d3c61	calls	RS6:G008		
 004d3c91	calls	RS6:G008		
-004d3d0e	tables	RS2		
 004d3dc9	copies	RS3 RS4equal		
 004d3e13	calls	RS6:G002		
 004d3e99	calls	RS6:G002		
-004d3f10	tables	RS2		
-004d3f4d	tables	RS2		
 004d3f83	copies	RS3		
 004d405a	copies	RS3		
-004d40bf	tables	RS2		
 004d40fe	copies	RS3 RS4equal		
 004d4144	copies	RS3 RS4equal		
-004d416d	tables	RS2		
 004d4199	copies	RS3 RS4equal		
-004d41f6	tables	RS2		
-004d4260	tables	RS2		
-004d42b2	tables	RS2		
-004d43b9	tables	RS2		
 004d43f8	calls	RS6:G008		
 004d4428	calls	RS6:G008		
 004d4578	copies	RS3 RS4equal		
-004d45c7	tables	RS2		
 004d462a	copies	RS3 RS4equal		
 004d46e3	copies	RS3 RS4equal		
 004d4759	calls	RS6:G008		
 004d483f	calls	RS2 RS5		
-004d486f	tables	RS2		
 004d488b	copies	RS3 RS4equal		
-004d49dd	tables	RS2 RS6:G002		
 004d4a99	calls	RS6:G008		
 004d4acc	calls	RS6:G009		
 004d4b12	calls	RS6:G009		
 004d4b85	copies	RS3 RS4equal		
 004d4c3e	copies	RS3		
 004d4e66	copies	RS3 RS4equal		
-004d4eef	tables	RS2		
-004d4f94	tables	RS2		
 004d4fcf	copies	RS3		
 004d4ffd	copies	RS3 RS4equal		
 004d50a0	copies	RS3 RS4equal		
 004d5116	copies	RS3 RS4equal		
 004d512c	copies	RS3 RS4equal		
-004d51c8	tables	RS2		
 004d51ff	copies	RS3 RS4equal		
 004d52e8	copies	RS3 RS4equal		
-004d5341	tables	RS2		
-004d537c	tables	RS2 RS4equal		
 004d5392	copies	RS3 RS4equal		
-004d545a	tables	RS2		
-004d5472	tables	RS2 RS3		
-004d5476	tables	RS2 RS3		
-004d5482	tables	RS2		
-004d5500	tables	RS2		
-004d5518	tables	RS2		
-004d5575	tables	RS2		
 004d559d	calls	RS6:G009		
 004d56f3	calls	RS6:G009		
-004d5769	tables	RS2		
 004d583d	copies	RS3 RS4equal		
 004d5896	calls	RS6:G009		
 004d5969	copies	RS3 RS4equal		
@@ -645,7 +594,6 @@ row	editor	lists	claim	changed
 004d59c8	copies	RS3 RS4equal		
 004d5aaa	calls	RS6:G018	B	
 004d5b03	copies	RS3 RS4equal		
-004d5b2c	tables	RS2		
 004d5c31	copies	RS3 RS4equal		
 004d5c77	copies	RS3 RS4equal		
 004d5cbd	copies	RS3 RS4equal		
@@ -654,26 +602,18 @@ row	editor	lists	claim	changed
 004d5dd5	copies	RS3 RS4equal		
 004d5dfe	copies	RS3 RS4equal		
 004d5eca	copies	RS3		
-004d5efb	tables	RS2		
 004d5f95	copies	RS3 RS4equal		
 004d5fab	calls	RS6:G002		
-004d60e5	tables	RS2		
 004d6165	copies	RS3 RS4equal		
 004d618e	copies	RS3 RS4equal		
-004d61ca	tables	RS2		
 004d6239	copies	RS3 RS4equal		
-004d6320	tables	RS2 RS4equal		
-004d6379	tables	RS2		
-004d63ba	tables	RS2		
 004d63fb	calls	RS2 RS5		
 004d648d	copies	RS3 RS4equal		
 004d64e6	copies	RS3 RS4equal		
-004d656f	tables	RS2		
 004d65ef	copies	RS3 RS4equal		
 004d6638	copies	RS3		
 004d665e	copies	RS3 RS4equal		
 004d669a	copies	RS3 RS4equal		
-004d6760	tables	RS2		
 004d6c66	copies	RS4		
 004d78c5	copies	RS4		
 004d79f9	copies	RS3 RS4equal		
@@ -683,219 +623,64 @@ row	editor	lists	claim	changed
 004d7a60	copies	RS3 RS4equal		
 004d7ad3	copies	RS3 RS4equal		
 004d7b06	copies	RS3		
-004d7b3f	tables	RS2 RS3		
 004d7b5b	copies	RS3 RS6:G018		
 004d7b7f	copies	RS3		
-004d7d62	tables	RS2 RS3		
-004d7d7e	tables	RS2		
-004d7dbc	tables	RS2 RS3		
-004d7de2	tables	RS2		
-004d7e20	tables	RS2 RS3		
-004d7e46	tables	RS2		
-004d7e90	tables	RS2 RS3		
-004d7f5f	tables	RS2 RS3		
 004d7f91	copies	RS3		
 004d7fad	copies	RS3		
-004d7ff6	tables	RS2		
-004d8036	tables	RS2 RS3		
 004d805c	calls	RS6:G009		
 004d8072	copies	RS3		
-004d812a	tables	RS2		
-004d8177	tables	RS2 RS3		
-004d8193	tables	RS2		
-004d81ca	tables	RS2		
-004d833e	tables	RS2 RS3		
-004d83bd	tables	RS2		
 004d8427	copies	RS3		
-004d8466	tables	RS2 RS3		
 004d8482	copies	RS3 RS6:G018		
 004d84a6	copies	RS3		
-004d852b	tables	RS2 RS3		
-004d85aa	tables	RS2		
-004d85e3	tables	RS2		
-004d861c	tables	RS2		
-004d8655	tables	RS2 RS3		
-004d86d4	tables	RS2 RS3		
-004d87fc	tables	RS2 RS3		
-004d8896	tables	RS2		
-004d88d6	tables	RS2 RS3		
 004d88fc	copies	RS3 RS6:G018		
 004d8920	copies	RS3		
 004d8942	calls	RS6:G009		
-004d895f	tables	RS2 RS3		
-004d8998	tables	RS2 RS3		
 004d89b4	calls	RS6:G009		
 004d89ca	copies	RS3		
-004d8b3c	tables	RS2		
-004d8b82	tables	RS2 RS3		
-004d8bc5	tables	RS2 RS3		
-004d8c27	tables	RS2		
-004d8c6b	tables	RS2 RS3		
-004d8cf4	tables	RS2 RS3		
 004d8d9c	calls	RS6:G009		
-004d8dbc	tables	RS2		
 004d8dd8	calls	RS6:G009		
 004d8e14	calls	RS6:G009		
-004d8e34	tables	RS2		
-004d8e70	tables	RS2		
-004d8ea9	tables	RS2 RS3		
-004d8fdd	tables	RS2		
-004d9021	tables	RS2 RS3		
-004d90aa	tables	RS2 RS3		
 004d92b0	calls	RS6:G009		
 004d92c6	copies	RS3		
-004d9305	tables	RS2		
-004d9384	tables	RS2 RS3		
-004d9449	tables	RS2 RS3		
 004d9465	copies	RS3 RS6:G018		
 004d9489	copies	RS3		
-004d952b	tables	RS2 RS3		
-004d9564	tables	RS2 RS3		
-004d959d	tables	RS2		
-004d95cf	tables	RS2 RS3		
-004d95eb	tables	RS2		
-004d966f	tables	RS2		
-004d96b7	tables	RS2 RS3		
-004d9740	tables	RS2 RS3		
-004d975c	tables	RS2		
 004d982f	calls	RS6:G009		
 004d9845	copies	RS3		
-004d992b	tables	RS2 RS3		
 004da7ad	copies	RS3 RS6:G018		
 004da7d1	copies	RS3		
 004da809	copies	RS3		
 004da8f7	calls	RS2 RS5		
 004da939	calls	RS2 RS5		
-004da987	tables	RS2 RS4equal		
-004da9af	tables	RS2 RS4equal		
-004da9d7	tables	RS2		
-004daa54	tables	RS2 RS4equal		
-004daa7c	tables	RS2 RS4equal		
-004daaa4	tables	RS2 RS4equal		
-004daacc	tables	RS2 RS4equal		
-004daaf4	tables	RS2 RS4equal		
-004dab1c	tables	RS2 RS4equal		
-004dab44	tables	RS2 RS4equal		
-004dab6c	tables	RS2 RS4equal		
-004dab94	tables	RS2 RS4equal		
-004dabbc	tables	RS2		
-004dac1a	tables	RS2		
-004dac36	tables	RS2 RS4equal		
-004dac61	tables	RS2 RS4equal		
-004dac82	tables	RS2 RS4equal		
-004dacad	tables	RS2 RS4equal		
-004dacd5	tables	RS2 RS4equal		
-004dacfd	tables	RS2 RS4equal		
-004dad2a	tables	RS2 RS4equal		
-004dad52	tables	RS2 RS4equal		
-004dad7a	tables	RS2 RS4equal		
-004dada2	tables	RS2 RS4equal		
-004dadcd	tables	RS2 RS4equal		
-004dadf5	tables	RS2 RS4equal		
-004dae20	tables	RS2 RS4equal		
-004dae4d	tables	RS2 RS4equal		
-004dae81	tables	RS2 RS4equal		
-004daea9	tables	RS2		
 004daee9	calls	RS2 RS5		
 004daf4b	calls	RS6:G009		
-004dafa2	tables	RS2 RS4equal		
-004db024	tables	RS2		
-004db03c	tables	RS2 RS3		
 004db050	calls	RS2 RS5		
-004db085	tables	RS2 RS4equal		
 004db0ca	calls	RS2 RS5		
 004db0fc	copies	RS4equal		
 004db124	calls	RS6:G009		
 004db1c2	copies	RS4equal		
 004db207	calls	RS2 RS5		
-004db23d	tables	RS2 RS4equal		
-004db265	tables	RS2 RS4equal		
-004db28d	tables	RS2 RS4equal		
 004db2b5	calls	RS2 RS5		
-004db366	tables	RS2		
 004db399	calls	RS2 RS5		
 004db3db	calls	RS2 RS5		
-004db433	tables	RS2		
-004db4d7	tables	RS2		
 004db543	calls	RS2 RS5		
-004db575	tables	RS2 RS4equal		
 004db674	calls	RS6:G009		
 004db68f	calls	RS6:G013		
 004db72d	calls	RS6:G009		
-004dbfaf	tables	RS2		
-004dbfe8	tables	RS2		
-004dc021	tables	RS2 RS3		
-004dc03d	tables	RS2		
-004dc082	tables	RS2		
-004dc0bb	tables	RS2		
-004dc0f4	tables	RS2		
-004dc12d	tables	RS2		
-004dc166	tables	RS2		
-004dc19f	tables	RS2		
-004dc1d8	tables	RS2		
-004dc211	tables	RS2		
-004dc24a	tables	RS2		
-004dc2a0	tables	RS2		
-004dc2f5	tables	RS2		
-004dc32e	tables	RS2		
-004dc367	tables	RS2		
-004dc3a0	tables	RS2		
-004dc3d9	tables	RS2		
-004dc412	tables	RS2		
-004dc44b	tables	RS2		
-004dc484	tables	RS2		
-004dc4bd	tables	RS2		
-004dc4f6	tables	RS2		
-004dc52f	tables	RS2		
-004dc568	tables	RS2		
-004dc5ab	tables	RS2		
-004dc63d	tables	RS2 RS3		
-004dc659	tables	RS2		
-004dc69e	tables	RS2		
-004dc71b	tables	RS2		
-004dc805	tables	RS2		
 004dc821	calls	RS6:G009		
 004dc991	calls	PTRREF RS2 RS6:G002		
-004dca3a	tables	RS2		
-004dca62	tables	RS2		
-004dca91	tables	RS2		
-004dcae9	tables	RS2		
-004dcb20	tables	RS2		
-004dcc0b	tables	RS2		
-004dcc44	tables	RS2		
-004dcc7d	tables	RS2		
 004dcd0f	copies	RS3		
-004dcd88	tables	RS2		
-004dce6f	tables	RS2 RS3		
-004dcec1	tables	RS2 RS3		
-004dcedd	tables	RS2 RS6:G007		
-004dcf8b	tables	RS2		
 004dd5ad	calls	RS6:G002		
 004dd5ee	calls	RS6:G002		
 004dd7ea	calls	RS6:G018	B	
 004dd9dd	calls	RS6:G018		
-004dda37	tables	RS2		
-004dda7f	tables	RS2 RS3		
-004ddaed	tables	RS2		
 004ddb2c	copies	RS3		
 004de431	copies	RS3	B	
-004de6b6	tables	RS2		
 004de700	calls	RS2 RS5		
-004de742	tables	RS2		
 004de7fd	calls	RS2 RS5		
-004de839	tables	RS2		
 004de8c2	calls	RS3 RS5		
-004dea77	tables	RS2		
-004deaef	tables	RS2 RS3		
 004deb83	calls	RS6:G009		
-004debd4	tables	RS2		
-004debff	tables	RS2		
 004ded22	copies	RS3		
-004ded6f	tables	RS2		
 004def0f	calls	RS6:G018		
-004defa7	tables	RS2		
-004df14b	tables	RS2		
-004df2d4	tables	RS2		
 004df507	copies	RS3		
 004df532	copies	RS3		
 004df7d3	calls	RS6:G009		
@@ -906,19 +691,11 @@ row	editor	lists	claim	changed
 004dff04	copies	RS3		
 004e015e	calls	RS6:G018		
 004e017a	copies	RS3		
-004e0350	tables	RS2		
-004e0398	tables	RS2		
 004e06c3	copies	RS3		
-004e079c	tables	RS2		
 004e0860	copies	RS3		
 004e0900	copies	RS3 RS6:G023		
 004e0aab	calls	RS2 RS5		
-004e0afb	tables	RS2		
-004e0bda	tables	RS2 RS3		
-004e0bf6	tables	RS2		
 004e0c3b	calls	RS6:G018		
-004e0c61	tables	RS2		
-004e0cdf	tables	RS2		
 004e0d62	calls	RS6:G018		
 004e0d7e	copies	RS3		
 004e1049	copies	RS3		
@@ -929,12 +706,9 @@ row	editor	lists	claim	changed
 004e15f0	copies	RS3		
 004e1722	copies	RS3		
 004e1748	copies	RS3		
-004e183a	tables	RS2 RS3		
-004e1856	tables	RS2		
 004e1bbb	calls	RS6:G013		
 004e2154	copies	RS3		
 004e2170	copies	RS3		
-004e2250	tables	RS2		
 004e2365	copies	RS3		
 004e247a	copies	RS3		
 004e25f1	copies	RS4equal		
@@ -951,12 +725,7 @@ row	editor	lists	claim	changed
 004e2db2	calls	RS6:G009		
 004e2de7	copies	RS3		
 004e3096	calls	RS6:G009		
-004e30e7	tables	RS2		
 004e32c2	copies	RS3		
-004e3325	tables	RS2		
-004e339f	tables	RS2 RS3		
-004e33bb	tables	RS2 RS6:G007		
-004e3401	tables	RS2		
 004e366b	calls	RS6:G018	B	
 004e373b	copies	RS3		
 004e380e	copies	RS3		
@@ -976,7 +745,6 @@ row	editor	lists	claim	changed
 004e3c0e	copies	RS3 RS4equal		
 004e3c52	copies	RS3		
 004e3cb3	copies	RS3		
-004e3cd7	tables	RS2		
 004e3d2e	copies	RS3		
 004e3d4a	copies	RS3		
 004e3f65	copies	RS3 RS4equal		
@@ -985,24 +753,15 @@ row	editor	lists	claim	changed
 004e424b	copies	RS3		
 004e4648	calls	RS6:G018		
 004e48a7	calls	RS5		
-004e48c3	tables	RS2 RS3		
 004e48da	calls	RS6:G018		
 004e4913	calls	RS6:G018		
 004e5011	calls	RS6:G001		
 004e55f1	calls	RS6:G002		
 004e5c2f	calls	RS2 RS5		
-004e5f18	tables	RS2		
 004e6248	calls	RS6:G002		
-004e6d17	tables	RS2		
-004e748a	tables	RS2		
 004e74dc	calls	RS6:G018		
 004e7513	calls	RS2 RS5		
 004e75d9	calls	RS2 RS5		
-004e764a	tables	RS2		
-004e7683	tables	RS2 RS3		
-004e769f	tables	RS2 RS6:G007		
-004e7cc3	tables	RS2		
-004e7d7b	tables	RS2 RS3		
 004e7e36	calls	RS6:G002		
 004e860e	calls	RS6:G002		
 004e8987	calls	RS6:G031		
@@ -1105,15 +864,11 @@ row	editor	lists	claim	changed
 0052ada0	copies	RS4		
 0052af40	calls	RS5		
 0052c630	calls	RS6:G001		
-0052cc50	tables	RS2		
-0052cca0	tables	RS2		
-0052d770	tables	RS2		
 0052d9e0	copies	RS4equal		
 0052de50	calls	RS5		
 0052dfd0	calls	RS5		
 0052e0a0	calls	RS5		
 0052e360	copies	RS3		
-0052e830	tables	RS2		
 00530a40	copies	RS4equal		
 00530ce0	copies	RS4equal		
 00535320	calls	RS5		
@@ -1121,116 +876,33 @@ row	editor	lists	claim	changed
 005359a0	calls	RS6:G018	B	
 00535c10	copies	RS3		
 00535cd0	copies	RS4		
-0053d150	tables	RS2		
-0053d170	tables	RS2 RS6:G018		
 0053e880	calls	RS5		
-0053f120	tables	RS2		
 0053fd00	copies	RS4		
 0053fdb0	copies	RS4		
 005401b0	calls	RS6:G018		
 00540dd0	copies	RS3		
-00540e10	tables	RS2		
-00541350	tables	RS2		
 005414a0	calls	RS6:G018		
-005415f0	tables	RS2		
-00541870	tables	RS2		
-00542330	tables	RS2		
 005424b0	copies	RS4		
-00543a80	tables	RS2		
-00543a90	tables	RS2		
-00543b30	tables	RS2		
-00543cf0	tables	RS2		
-00544010	tables	RS2		
-005440b0	tables	RS2		
-00545720	tables	RS2		
-005460a0	tables	RS2 RS3		
-005460c0	tables	RS2		
-005465d0	tables	RS2		
-00546660	tables	RS2		
-00546b00	tables	RS2		
-00546c20	tables	RS2		
-00546d30	tables	RS2		
-00546f00	tables	RS2		
-00546f40	tables	RS2		
-00547260	tables	RS2		
-005474c0	tables	RS2		
-00547600	tables	RS2		
-00547ab0	tables	RS2		
 00547b90	copies	RS4equal		
 00547f60	calls	RS6:G002		
-00548350	tables	RS2		
-005483c0	tables	RS2		
 00548550	copies	RS3	B	
 005485b0	copies	RS4		
 005485d0	copies	RS4equal		
 00548610	copies	RS4		
 005486b0	calls	RS6:G009		
 005486d0	calls	RS6:G009		
-00549230	tables	RS2		
 0054a570	calls	RS6:G009		
-0054c1d0	tables	RS2		
-0054c360	tables	RS2		
 0054da50	calls	RS6:G005		
 0054da60	calls	RS6:G005		
-0054e0b0	tables	RS2		
-0054e3d0	tables	RS2		
-0054e450	tables	RS2		
-0054e4f0	tables	RS2		
-0054e580	tables	RS2 RS3		
-0054ea60	tables	RS2		
-0054f5c0	tables	RS2		
-0054ff70	tables	RS2		
-0054ff80	tables	RS2		
 00550010	copies	RS4		
 00550020	copies	RS4		
-00550030	tables	RS2 RS3		
-00550190	tables	RS2 RS3		
-00550230	tables	RS2		
 00550800	calls	RS3 RS5		
 005508d0	copies	RS4equal		
-00550be0	tables	RS2		
-00550c30	tables	RS2 RS3		
-00550d50	tables	RS2		
-005517e0	tables	RS2		
 00553c00	calls	RS5		
 00553f20	calls	RS5		
-005545d0	tables	RS2		
-00555180	tables	RS2		
-005551d0	tables	RS2		
-00555eb0	tables	RS2		
-005562f0	tables	RS2 RS3		
-00556350	tables	RS2		
-00557360	tables	RS2		
 00557a10	calls	RS6:G002		
 005580b0	calls	RS6:G002		
-00558b30	tables	RS2		
-00558bc0	tables	RS2		
-00558d30	tables	RS2		
-00558fd0	tables	RS2 RS6:G006		
-00559020	tables	RS2 RS6:G006		
-00559030	tables	RS2 RS6:G006		
-00559040	tables	RS2 RS6:G006		
-00559360	tables	RS2		
-00559520	tables	RS2		
-005595c0	tables	RS2 RS3		
-00559830	tables	RS2		
-00559a10	tables	RS2		
-0055a5b0	tables	RS2		
-0055a9c0	tables	RS2		
-0055aa20	tables	RS2		
-0055aba0	tables	RS2 RS6:G006		
-0055ac70	tables	RS2 RS3		
-0055b460	tables	RS2		
-0055b4c0	tables	RS2		
-0055b760	tables	RS2		
-0055ba20	tables	RS2		
-0055ba80	tables	RS2		
-0055bc30	tables	RS2		
-0055c4a0	tables	RS2 RS3		
-0055c600	tables	RS2		
 00562710	calls	RS6:G009		
-00562ec0	tables	RS2		
-00562ff0	tables	RS2		
 00564890	calls	RS5	C	
 00566550	calls	RS5	C	
 00566cd0	calls	RS6:G002		
@@ -1242,10 +914,8 @@ row	editor	lists	claim	changed
 00569260	calls	RS5		
 0056a320	calls	RS5		
 0056a5c0	calls	RS5		
-0056a740	tables	RS2 RS3 RS6:G018		
 0056a980	calls	RS6:G002		
 0056ac10	calls	PTRREF RS2		
-0056ac80	tables	RS2		
 0056be00	copies	RS4	B	
 0056cf20	calls	RS6:G011		
 0056d6e0	calls	RS6:G011		
@@ -1254,7 +924,6 @@ row	editor	lists	claim	changed
 0056dfe0	calls	RS5		
 0056e1f0	copies	RS3		
 0056e2d0	copies	RS4equal		
-0056e410	tables	RS2 RS3 RS6:G018		
 0056e450	calls	RS5		
 0056e4e0	calls	RS5		
 0056e59b	calls	RS6:G013		
@@ -1265,20 +934,15 @@ row	editor	lists	claim	changed
 0057462c	calls	RS6:G002		
 0057463b	calls	RS6:G002		
 0057598a	calls	RS6:G002		
-0057832d	tables	RS2		
 0057846f	copies	RS3		
-00578797	tables	RS2		
 005790fc	calls	RS5		
 0057988c	calls	RS6:G002		
 00579c35	copies	RS4		
-0057a28b	tables	RS2 RS3 RS6:G019		
 0057adf7	calls	RS6:G008		
 0057ae53	calls	RS6:G002	B	
 0057b3e2	calls	RS6:G009		
 0057cb4b	calls	RS6:G009		
-0057cdb5	tables	RS2		
 00580133	calls	RS5		
-00580371	tables	RS2		
 00580b2f	calls	RS6:G007		
 005810ae	calls	RS6:G013		
 005812ae	copies	RS4		
@@ -1309,7 +973,6 @@ row	editor	lists	claim	changed
 005b2724	calls	RS6:G009		
 005b2747	calls	RS6:G009		
 005b2e6c	calls	RS6:G009		
-005b320f	tables	RS2 RS3		
 005b33f4	copies	RS4		
 005b3440	copies	RS4equal		
 005b3d7a	calls	RS6:G030		
@@ -1337,10 +1000,8 @@ row	editor	lists	claim	changed
 005c2d16	copies	RS3		
 005c2f27	calls	RS6:G002		
 005c30d3	calls	RS6:G013		
-005c39f0	tables	RS2 RS3		
 005cbfc1	calls	RS5		
 005cc512	copies	RS3		
-005cd074	tables	RS2		
 005d8135	calls	RS5		
 005d847a	calls	RS5		
 005d8933	calls	RS6:G002		
@@ -1351,21 +1012,11 @@ row	editor	lists	claim	changed
 005da240	copies	RS4equal		
 005da540	calls	RS6:G009		
 005da5a0	calls	RS6:G009		
-005da6a0	tables	RS2		
 005da7d0	copies	RS4equal		
 005da850	calls	RS6:G012		
 005dad60	calls	RS6:G011		
 005dae20	calls	RS6:G019		
-005ded00	tables	RS2 RS3		
 005dedc0	calls	RS6:G031		
-005df690	tables	RS2 RS3		
-005df6b0	tables	RS2 RS3 RS4equal		
-005df750	tables	RS2		
-005df7f0	tables	RS2 RS3		
-005df890	tables	RS2 RS3		
-005df930	tables	RS2 RS3		
-005dfe90	tables	RS2 RS3		
-005e0030	tables	RS2 RS3		
 005e0f40	calls	RS5	C	
 005e2980	calls	RS5		
 005e2e00	calls	RS6:G013		
@@ -1374,7 +1025,6 @@ row	editor	lists	claim	changed
 005e3cb0	calls	RS5		
 005e3e70	calls	RS6:G002		
 005e9800	copies	RS3 RS6:G019		
-005e9aa0	tables	RS2		
 005e9c30	calls	RS6:G002		
 005ea9b0	copies	RS3		
 005ec0f0	calls	RS6:G024		
@@ -1386,7 +1036,6 @@ row	editor	lists	claim	changed
 005ed420	calls	RS6:G019		
 005ed440	calls	RS3 RS5		
 005eda20	tables	RS2	B	
-005eda30	tables	RS2 RS6:G019		
 005edc00	copies	RS3		
 005ede7f	calls	RS6:G009		
 005edeeb	calls	RS6:G011		
@@ -1405,7 +1054,6 @@ row	editor	lists	claim	changed
 005fbd20	calls	RS6:G011		
 005fc840	calls	RS6:G011		
 005fd9c0	copies	RS4		
-00606d20	tables	RS2		
 00613510	copies	RS4equal		
 00614af0	calls	PTRREF		
 00617a00	calls	RS6:G007	B	
@@ -1424,21 +1072,9 @@ row	editor	lists	claim	changed
 00624fc0	calls	RS6:G008		
 00625090	copies	RS3 RS6:G019		
 00625930	copies	RS4equal		
-006259e0	tables	RS2		
-00625a20	tables	RS2		
-00628610	tables	RS2 RS3 RS6:G019		
 00628e80	copies	RS4equal		
-0062d890	tables	RS2		
-0062dad0	tables	RS2		
-0062dbc0	tables	RS2		
-0062dca0	tables	RS2		
-0062dd80	tables	RS2		
-0062de60	tables	RS2		
-0062df40	tables	RS2		
-0062e020	tables	RS2		
 0062e820	calls	RS6:G013		
 0062e8e0	calls	RS6:G013		
-0062ed20	tables	RS2 RS3		
 0062ed40	calls	RS6:G024		
 0062ef60	calls	RS2 RS3 RS5		
 0062efe0	calls	RS2 RS3 RS5		
@@ -1446,7 +1082,6 @@ row	editor	lists	claim	changed
 0062f0e0	calls	RS2 RS3 RS5		
 0062f160	calls	RS2 RS3 RS5		
 0062f1e0	calls	RS2 RS3 RS5		
-0062f2c0	tables	RS2 RS4equal		
 0062f330	calls	RS2 RS3 RS4 RS5		
 0062f790	copies	RS4equal		
 00630b20	calls	RS5		
@@ -1461,9 +1096,6 @@ row	editor	lists	claim	changed
 00637ae0	calls	RS6:G002		
 00638540	calls	PTRREF RS6:G009		
 00638e50	calls	RS5		
-006398b0	tables	RS2		
-00639900	tables	RS2		
-0063a230	tables	RS2		
 0063a420	calls	RS6:G002		
 0063a660	calls	RS6:G005		
 0063a850	calls	RS6:G005		
@@ -1472,13 +1104,8 @@ row	editor	lists	claim	changed
 00640050	calls	RS6:G013		
 00640500	calls	RS6:G002		
 00640df0	copies	RS4equal		
-00640f00	tables	RS2		
-00640f80	tables	RS2		
-00641480	tables	RS2		
 00642000	copies	RS4		
-006420f0	tables	RS2		
 00642390	copies	RS4equal		
-00642670	tables	RS2 RS3 RS6:G019		
 006437d0	calls	RS6:G007		
 00643970	copies	RS4equal		
 00643be2	copies	RS4equal		
@@ -1529,7 +1156,6 @@ row	editor	lists	claim	changed
 0065a852	calls	RS6:G003		
 0065ac83	calls	RS6:G033		
 0065b0b4	calls	RS6:G019	B	
-0065b598	tables	RS2		
 0065c781	calls	RS6:G019	B	
 0065d8d0	calls	RS6:G003		
 0065d8f6	calls	RS6:G003		
@@ -1543,7 +1169,6 @@ row	editor	lists	claim	changed
 0065f116	copies	RS4		
 0065fbe1	calls	RS6:G033		
 00660213	calls	RS6:G003		
-0066126b	tables	RS2 RS3		
 006614f0	copies	RS4equal		
 00661540	copies	RS4equal		
 00661600	calls	RS6:G011		
@@ -1570,7 +1195,6 @@ row	editor	lists	claim	changed
 0066a560	copies	RS3		
 0066a690	copies	RS3 RS6:G026	B	
 0066a6f0	calls	RS6:G019		
-0066ac80	tables	RS2		
 0066c2d0	calls	RS6:G019		
 0066c810	copies	RS4equal		
 0066c880	copies	RS4equal		
@@ -1614,10 +1238,8 @@ row	editor	lists	claim	changed
 00681940	copies	RS4equal		
 00681980	copies	RS4equal		
 00684210	calls	RS6:G014		
-00684420	tables	RS2		
 006859b0	calls	RS6:G003		
 006859f0	calls	PTRREF		
-00685f80	tables	RS2		
 006866d0	calls	RS6:G019		
 00686830	copies	RS4		
 00687270	copies	RS4equal		
@@ -1639,9 +1261,7 @@ row	editor	lists	claim	changed
 00692170	copies	RS4equal	C	
 006921b0	copies	RS4equal	C	
 006921f0	copies	RS4equal	C	
-00692230	tables	RS2 RS4equal		
 00692270	copies	RS4equal		
-006922c0	tables	RS2 RS4equal		
 006922e0	calls	RS6:G019		
 00692380	calls	RS6:G031		
 006923a0	calls	RS6:G031		
@@ -1652,20 +1272,13 @@ row	editor	lists	claim	changed
 00693b30	calls	PTRREF RS5 RS6:G032		
 00693c70	calls	RS2 RS3 RS5		
 00693dc0	calls	RS5		
-00693ef0	tables	RS2		
 00694020	copies	RS3		
 006953c0	copies	RS3	C	
 00695450	copies	RS3		
-00695480	tables	RS2		
 006954d0	copies	RS3	C	
-006954f0	tables	RS2		
 00695540	copies	RS3	C	
-00695560	tables	RS2		
 006955b0	copies	RS3	C	
-00695640	tables	RS2 RS3		
 006956e0	copies	RS3		
-00695710	tables	RS2		
-00695760	tables	RS2 RS3		
 006957e0	copies	RS3		
 00695880	copies	RS4		
 00696d60	calls	RS5		
@@ -1688,16 +1301,10 @@ row	editor	lists	claim	changed
 0069e770	copies	RS3		
 0069e790	copies	RS3 RS6:G019		
 0069e980	calls	RS6:G033		
-0069f1f0	tables	RS2 RS6:G001		
-0069f230	tables	RS2		
 0069f9e0	calls	RS6:G006		
 0069fe60	copies	RS3		
 006a06e0	copies	RS4equal		
 006a0750	copies	RS3		
-006a0880	tables	RS2		
-006a0c50	tables	RS2		
-006a0e80	tables	RS2		
-006a0ef0	tables	RS2		
 006a32b0	copies	RS3		
 006a3da0	calls	RS3 RS5		
 006a3f20	calls	RS6:G019	B	
@@ -1714,21 +1321,15 @@ row	editor	lists	claim	changed
 006a9b70	calls	RS6:G007		
 006a9bc0	calls	RS6:G007		
 006aeb60	calls	RS6:G025		
-006aed80	tables	RS2		
 006aee40	calls	RS6:G019	B	
 006af1a0	calls	RS6:G003		
 006af290	calls	RS4equal RS6:G033	B	
 006af2b0	copies	RS4equal	B	
 006af570	copies	RS4equal		
 006af6d0	calls	RS6:G025		
-006af740	tables	RS2		
 006afd30	calls	RS6:G010		
 006b0170	calls	RS6:G010		
-006b0730	tables	RS2		
 006b0e00	copies	RS4equal		
-006b1070	tables	RS2		
-006b1080	tables	RS2		
-006b13c0	tables	RS2		
 006b14d0	calls	RS6:G033		
 006b1900	copies	RS4equal		
 006b2a70	copies	RS3		
@@ -1743,7 +1344,6 @@ row	editor	lists	claim	changed
 006b9530	copies	RS4		
 006ba100	calls	RS6:G003		
 006ba420	copies	RS4equal		
-006babd0	tables	RS2		
 006bb140	calls	RS6:G014		
 006bd760	copies	RS4equal		
 006bd780	copies	RS4equal		
@@ -1752,10 +1352,8 @@ row	editor	lists	claim	changed
 006bf480	calls	RS6:G014		
 006bf6a0	calls	RS6:G014		
 006bf7f0	calls	RS6:G010		
-006bf8a0	tables	RS2		
 006bfb10	calls	RS6:G010		
 006c0f70	copies	RS3		
-006c1bc0	tables	RS2 RS3 RS6:G033		
 006c3e80	calls	RS6:G024	B	
 006c52d0	copies	RS4equal		
 006c5460	copies	RS3		
@@ -1764,8 +1362,6 @@ row	editor	lists	claim	changed
 006c7b00	copies	RS4equal		
 006c8730	copies	RS4		
 006c8c50	copies	RS4equal		
-006c9a10	tables	RS2 RS6:G003		
-006c9fe0	tables	RS2		
 006ca4e0	copies	RS3		
 006ca680	copies	RS4equal		
 006ca740	calls	RS6:G019		
@@ -1773,16 +1369,10 @@ row	editor	lists	claim	changed
 006cb6a0	copies	RS4equal		
 006cb9d0	calls	RS6:G010		
 006cba80	calls	RS6:G006		
-006cc170	tables	RS2		
-006cc1e0	tables	RS2		
-006cd7f0	tables	RS2 RS3 RS6:G019		
 006cebf0	copies	RS4equal		
 006cec80	copies	RS4		
 006cf040	calls	RS2 RS5		
-006cf1d0	tables	RS2		
 006d03e0	copies	RS4equal		
-006d4730	tables	RS2 RS3 RS6:G019		
-006d4e10	tables	RS2		
 006d50c0	calls	RS3 RS5		
 006d5180	copies	RS3		
 006d6510	copies	RS4equal		
@@ -1800,30 +1390,20 @@ row	editor	lists	claim	changed
 006dc550	calls	RS6:G014		
 006dd4a0	copies	RS4		
 006dd580	calls	RS6:G003		
-006dd8f0	tables	RS2		
 006ddae0	calls	PTRREF RS2		
-006ddb80	tables	RS2		
 006ddcd0	copies	RS4		
 006df480	calls	RS6:G003		
-006df7c0	tables	RS2		
-006df8c0	tables	RS2		
 006dfa50	copies	RS4		
-006dfb90	tables	RS2		
-006dfc50	tables	RS2		
-006dfcb0	tables	RS2		
 006dfda0	copies	RS4equal		
 006dff30	calls	RS2 RS3 RS5		
 006e0fa0	calls	RS6:G003		
 006e1080	copies	RS3	B	
 006e1e40	calls	RS6:G019		
 006e2570	copies	RS4equal		
-006e27e0	tables	RS2		
 006e2860	copies	RS4equal		
 006e28a0	copies	RS4		
 006e28d0	copies	RS4		
-006e2cb0	tables	RS2		
 006e2cf0	copies	RS4	B	yes
-006e4690	tables	RS2		
 006e4900	copies	RS3 RS4equal		
 006e4d10	calls	RS6:G031	B	
 006e4e60	calls	RS6:G031	B	
@@ -1853,31 +1433,12 @@ row	editor	lists	claim	changed
 006f4cc0	calls	RS5		
 006f4df0	calls	RS5		
 006f5040	calls	RS5		
-006f5530	tables	RS2 RS4equal		
 006f5610	copies	RS4		
 006f5650	copies	RS4		
-006f5690	tables	RS2 RS4equal		
 006f5720	calls	RS3 RS5		
-006f5790	tables	RS2 RS4equal		
-006f5a40	tables	RS2 RS4equal		
-006f5a70	tables	RS2 RS4equal		
 006f5ac0	copies	RS4		
-006f5b00	tables	RS2 RS4equal		
-006f5b20	tables	RS2 RS4equal		
-006f5b50	tables	RS2 RS4equal		
-006f5c10	tables	RS2		
-006f7e40	tables	RS2 RS3		
-006f8110	tables	RS2 RS3		
-006f81a0	tables	RS2 RS3		
-006f8210	tables	RS2		
-006f8390	tables	RS2		
-006f8500	tables	RS2		
 006f8560	calls	RS2 RS3 RS5		
-006f8830	tables	RS2		
 006f8890	calls	RS3 RS5		
-006f88e0	tables	RS2		
-006f8940	tables	RS2		
-006f8980	tables	RS2		
 006f89f0	calls	RS2 RS3 RS5		
 006f8fa0	calls	RS5		
 006f8fc0	calls	RS5	C	
@@ -1893,18 +1454,14 @@ row	editor	lists	claim	changed
 00702560	calls	RS6:G010		
 007026a0	calls	PTRREF RS6:G007		
 00702a30	copies	RS3 RS6:G019		
-00702aa0	tables	RS2		
-00702bf0	tables	RS2 RS3		
 00704790	calls	RS6:G003		
 00705180	calls	RS6:G010		
 00706800	calls	RS6:G003		
 00706950	calls	RS6:G003		
 00706d10	calls	RS5		
 00707930	copies	RS4equal		
-00709970	tables	RS2 RS3 RS6:G019		
 007099e0	calls	RS6:G017		
 0070a3e0	calls	RS6:G003		
-0070a520	tables	RS2		
 0070b320	calls	RS6:G017		
 0070b930	copies	RS4		
 0070bd30	copies	RS4equal		
@@ -1930,20 +1487,14 @@ row	editor	lists	claim	changed
 00717710	copies	RS4		
 00717bc0	calls	RS6:G003		
 007185b0	copies	RS3	C	
-007186e0	tables	RS2 RS3		
-00718790	tables	RS2 RS3		
 007187c0	calls	RS3 RS4 RS5		
 00719c50	calls	RS6:G019		
 00719d50	calls	RS2 RS3 RS5		
 00719dd0	calls	RS2 RS3 RS5		
 0071a530	copies	RS3		
 0071a550	copies	RS3		
-0071a670	tables	RS2		
 0071a6d0	calls	RS6:G010		
-0071a810	tables	RS2 RS6:G007		
 0071aa50	calls	RS6:G003		
-0071afe0	tables	RS2		
-0071b100	tables	RS2 RS6:G019		
 0071b800	copies	RS4equal		
 0071b840	copies	RS3		
 0071c360	copies	RS3	B	
@@ -1953,50 +1504,26 @@ row	editor	lists	claim	changed
 0071fe70	calls	RS6:G006		
 00721400	calls	RS6:G006		
 007218e0	calls	RS6:G014		
-007223b0	tables	RS2 RS3 RS6:G019		
-00722540	tables	RS2		
 007229d0	copies	RS3		
 00722f30	calls	RS6:G003	B	
-00723400	tables	RS2		
 00723630	calls	RS6:G025		
-00723f90	tables	RS2		
-00723fd0	tables	RS2		
-00724f50	tables	RS2		
 00725290	calls	RS6:G025		
-00725ef0	tables	RS2		
 007266c0	calls	PTRREF RS2		
-00727200	tables	RS2		
 00728590	copies	RS3 RS6:G019		
 0072a090	copies	RS4		
 0072a4a0	calls	RS3 RS5		
-0072a630	tables	RS2 RS4equal		
-0072a680	tables	RS2		
-0072a730	tables	RS2		
-0072c6e0	tables	RS2		
-0072da40	tables	RS2 RS3 RS6:G019		
 0072dd30	copies	RS3		
 0072dd60	copies	RS4equal		
 0072ddb0	calls	RS6:G032		
 0072df50	calls	RS6:G032		
-0072e690	tables	RS2		
-0072e6c0	tables	RS2		
 0072ee30	calls	RS6:G033		
-0072f040	tables	RS2		
-0072f0f0	tables	RS2		
 00730070	copies	RS3		
 00730420	calls	RS6:G033		
 007305f0	calls	RS6:G010		
 007308f0	calls	RS6:G007		
 00730c00	calls	RS6:G019	B	
 00730dd0	calls	RS6:G019	B	
-00731310	tables	RS2 RS3 RS6:G019		
-007315f0	tables	RS2		
-00731610	tables	RS2 RS3		
-00731a00	tables	RS2 RS3		
-00731a50	tables	RS2 RS3		
 00731be0	calls	RS6:G010		
-00731d40	tables	RS2		
-00731db0	tables	RS2		
 00732950	calls	RS6:G006		
 00732c90	copies	RS3 RS6:G019		
 00733090	copies	RS4equal		
@@ -2005,7 +1532,6 @@ row	editor	lists	claim	changed
 00733750	calls	RS6:G017	B	
 00733950	calls	RS6:G017	B	
 00734570	calls	RS6:G017	B	
-00735340	tables	RS2		
 00735540	calls	RS2 RS5		
 00737160	calls	RS5		
 00737370	copies	RS3		
@@ -2014,14 +1540,10 @@ row	editor	lists	claim	changed
 00738f90	calls	RS6:G019	B	
 00739910	calls	RS5		
 00739ab0	calls	RS5		
-00739d20	tables	RS2 RS3 RS6:G019		
 00739df0	copies	RS3		
 0073a840	calls	RS6:G006		
 0073a8e0	copies	RS4equal		
-0073aea0	tables	RS2		
 0073af00	calls	RS2 RS5		
-0073b110	tables	RS2		
-0073b120	tables	RS2		
 0073cf70	calls	RS5	B	
 0073d7a0	calls	RS5		
 0073d860	calls	RS6:G003		
@@ -2163,78 +1685,51 @@ row	editor	lists	claim	changed
 00743ec0	calls	RS6:G003		
 00743fc0	copies	RS3		
 007441d0	calls	RS6:G014		
-007442b0	tables	RS2 RS3 RS6:G019		
 00744580	copies	RS4equal		
 007445d0	copies	RS4equal		
-007445e0	tables	RS2		
 007446b0	calls	RS3 RS5		
 007449e0	calls	RS6:G010		
 00744a00	copies	RS4equal		
 00744a70	copies	RS4equal		
-007462d0	tables	RS2 RS3 RS6:G019		
 00746820	calls	RS2 RS5		
 00746ce0	calls	RS6:G019		
 00747790	calls	RS6:G011		
-00747820	tables	RS2 RS6:G007		
 007479b0	calls	RS6:G010		
 00748570	copies	RS3		
-007495b0	tables	RS2 RS3 RS6:G020		
-00749a50	tables	RS2 RS3		
-00749a70	tables	RS2		
 00749b40	calls	RS6:G007		
 00749e20	calls	RS6:G003		
-0074aa00	tables	RS2		
 0074c5f0	calls	RS6:G006		
 0074d0d0	calls	RS3 RS5		
 0074d940	calls	RS6:G007		
 0074dac0	calls	RS6:G026	B	
-0074dd20	tables	RS2		
 0074dd90	calls	RS6:G020		
-0074ddf0	tables	RS2 RS3		
-0074df80	tables	RS2		
 0074e240	calls	RS6:G024		
-0074e6b0	tables	RS2		
 0074f6a0	copies	RS4		
 0074fe30	calls	RS6:G020		
 00750240	calls	RS6:G006		
 00750470	calls	RS6:G006		
 00750980	copies	RS3 RS6:G020		
-007509a0	tables	RS2		
 007509d0	calls	RS3 RS5		
-00750a60	tables	RS2 RS3		
-00750cd0	tables	RS2		
 00750e20	tables	RS2	B	
-007512a0	tables	RS2 RS3 RS6:G020		
 007517b0	copies	RS4equal		
 00751bc0	calls	RS6:G003		
 00752640	copies	RS3	B	
-00753170	tables	RS2		
-00753290	tables	RS2		
 007534b0	calls	RS6:G007		
 00753930	calls	RS6:G006		
 00754b90	calls	RS5	C	
-00755460	tables	RS2 RS3 RS6:G020		
 00755c60	calls	RS5		
 007565e0	copies	RS4		
 00756720	calls	RS5		
 00756ab0	calls	RS5		
 00757640	calls	RS2 RS5		
-00757680	tables	RS2		
 00757870	calls	RS6:G033		
 00757930	calls	RS6:G033		
 00757f90	calls	RS6:G003		
 00758b00	calls	RS6:G010		
-00759550	tables	RS2 RS3 RS6:G020		
-0075a480	tables	RS2		
-0075aa80	tables	RS2		
 0075b600	copies	RS4equal		
 0075b6c0	copies	RS4equal		
-0075c020	tables	RS2 RS3 RS6:G020		
-0075c180	tables	RS2		
-0075c950	tables	RS2 RS3		
 0075c9b0	copies	RS4equal		
 0075d050	copies	RS4equal		
-0075d8f0	tables	RS2		
 0075e270	calls	RS6:G006		
 0075e3f0	calls	RS6:G006		
 0075f7a0	calls	RS6:G003		
@@ -2245,10 +1740,7 @@ row	editor	lists	claim	changed
 00762480	copies	RS3		
 00762e10	calls	RS6:G020	B	
 007642c0	copies	RS4		
-00765810	tables	RS2 RS3 RS6:G020		
 00765b10	copies	RS3		
-007673c0	tables	RS2		
-007676a0	tables	RS2		
 00768fa0	calls	RS5		
 007699e0	calls	RS5	C	
 0076bf80	calls	RS6:G003		
@@ -2257,84 +1749,37 @@ row	editor	lists	claim	changed
 0076c360	calls	RS5		
 0076c380	calls	RS5		
 0076c6b0	calls	RS5		
-0076c790	tables	RS2 RS3 RS6:G020		
 0076d850	calls	RS5		
-0076d930	tables	RS2		
-0076d980	tables	RS2 RS3		
 0076de20	copies	RS4equal		
 0076e5f0	copies	RS4equal		
-0076e620	tables	RS2		
-00770aa0	tables	RS2 RS6:G020		
-00770e50	tables	RS2		
-007710a0	tables	RS2		
 007710d0	calls	PTRREF RS2		
-007710f0	tables	RS2 RS3		
-00771120	tables	RS2 RS3		
-00771140	tables	RS2		
-007711e0	tables	RS2 RS3		
-00771200	tables	RS2		
-00771250	tables	RS2 RS3		
-00771360	tables	RS2		
 00771660	copies	RS3	B	
-00771a90	tables	RS2		
 00771db0	calls	RS2 RS5		
 00771de0	calls	RS6:G033		
-00771f10	tables	RS2 RS3 RS6:G020		
-00771f30	tables	RS2		
-007720c0	tables	RS2		
 00773dc0	calls	RS3 RS5		
 007767a0	copies	RS4equal		
 00777ee0	calls	RS6:G033		
 007781b0	calls	RS6:G003		
 007783d0	calls	RS6:G020		
-007785e0	tables	RS2		
-00778860	tables	RS2 RS3		
 00778ae0	calls	RS5		
 00778d00	copies	RS3		
-00778fa0	tables	RS2		
-007795a0	tables	RS2		
-00779990	tables	RS2 RS3 RS6:G020		
-00779ca0	tables	RS2		
-00779cd0	tables	RS2		
 0077ace0	calls	RS6:G007		
 0077b1c0	calls	RS6:G020	B	
 0077b250	calls	RS6:G003		
-0077b290	tables	RS2		
-0077b2d0	tables	RS2		
-0077b6b0	tables	RS2 RS6:G007		
-0077b9f0	tables	RS2		
-0077bd20	tables	RS2 RS6:G007		
 0077bd70	copies	RS4equal		
-0077be80	tables	RS2		
-0077c2a0	tables	RS2 RS6:G007		
 0077c3e0	calls	PTRREF RS2		
-0077c440	tables	RS2		
-0077c480	tables	RS2		
-0077c7e0	tables	RS2 RS6:G007		
-0077c920	tables	RS2		
-0077d140	tables	RS2		
 0077d3e0	calls	RS6:G003		
 0077d470	calls	RS2 RS5		
 0077e0a0	calls	RS5		
 0077ee50	calls	RS6:G020		
-0077f570	tables	RS2		
-0077f5c0	tables	RS2		
-0077fed0	tables	RS2 RS3 RS6:G020		
-00780070	tables	RS2		
 00780310	calls	RS6:G020		
 00780400	copies	RS4equal		
 00780820	calls	RS2 RS5		
 007817f0	copies	RS4equal		
 00781b90	copies	RS4equal		
 00781cc0	calls	RS6:G020		
-00781da0	tables	RS2		
-00781df0	tables	RS2		
-00782700	tables	RS2 RS3 RS6:G020		
-00782770	tables	RS2		
-00782b20	tables	RS2 RS3		
 00783020	calls	RS6:G007		
 00783380	calls	RS6:G003		
-007837c0	tables	RS2		
 00783850	calls	RS6:G007		
 00783d90	calls	RS5		
 00783e20	calls	RS5		
@@ -2343,36 +1788,22 @@ row	editor	lists	claim	changed
 007849c0	calls	RS6:G003		
 00784b20	calls	RS6:G010		
 00784b30	calls	RS2 RS3 RS5		
-00784bd0	tables	RS2		
-00784ce0	tables	RS2 RS3 RS6:G020		
-00785110	tables	RS2		
 00785d60	calls	RS6:G020		
 007864c0	copies	RS4		
-007865e0	tables	RS2 RS4		
 00786700	copies	RS4		
-007874c0	tables	RS2		
-007876d0	tables	RS2		
-00787750	tables	RS2		
-00787a40	tables	RS2		
-00787dbc	tables	RS2		
-00787ddc	tables	RS2		
 00787e12	copies	RS4		
 00788388	calls	RS6:G010		
 00788555	calls	RS6:G007		
 007888b4	calls	RS6:G003		
 00788e53	copies	RS4		
-0078918d	tables	RS2		
 00789238	calls	RS6:G020	B	
-007894d3	tables	RS2 RS3		
 00789a60	copies	RS4equal		
 00789bb0	calls	RS2 RS5		
 0078afa0	calls	RS6:G020		
 0078be60	calls	RS6:G010		
 0078be70	calls	RS6:G010		
 0078bec0	calls	RS6:G010		
-0078c080	tables	RS2		
 0078c4c0	copies	RS3		
-0078db00	tables	RS2 RS3 RS6:G020		
 0078df30	calls	RS5	B	
 0078e300	copies	RS4equal		
 0078e700	calls	RS3 RS5		
@@ -2388,100 +1819,52 @@ row	editor	lists	claim	changed
 00793940	copies	RS4equal		
 00793c00	calls	RS3 RS5		
 00794180	copies	RS4equal		
-007941d0	tables	RS2		
-00794ac0	tables	RS2		
 00797890	calls	RS3 RS5		
 00797c20	calls	RS5		
 00797e70	calls	RS5		
-00798310	tables	RS2 RS3		
-00798570	tables	RS2		
-00798620	tables	RS2		
-00798cc0	tables	RS2 RS3 RS6:G020		
 00798e10	calls	RS5		
-00798e70	tables	RS2		
 00799000	copies	RS3		
 0079a4b0	calls	RS6:G020		
-0079a620	tables	RS2		
-0079a6e0	tables	RS2		
-0079bdf0	tables	RS2		
-0079c200	tables	RS2		
-0079c240	tables	RS2		
-0079c570	tables	RS2		
 0079c660	calls	RS6:G010		
 0079d020	calls	RS6:G010		
-0079d110	tables	RS2		
-0079dc90	tables	RS2 RS3 RS6:G020		
 0079e520	calls	RS6:G003		
 0079f510	copies	RS3		
 0079f910	calls	RS3 RS5 RS6:G024		
 0079fe90	calls	RS3 RS5		
 007a00e0	copies	RS3		
 007a0310	calls	RS3 RS5		
-007a07f0	tables	RS2		
 007a09b0	calls	RS2 RS3 RS5		
 007a1b20	copies	RS4		
 007a3b60	calls	RS6:G008		
-007a4090	tables	RS2 RS3 RS6:G020		
-007a4310	tables	RS2		
 007a4350	calls	RS3 RS5		
-007a43a0	tables	RS2		
-007a50f0	tables	RS2		
 007a5420	calls	RS6:G003		
-007a5460	tables	RS2		
-007a54a0	tables	RS2		
-007a62d0	tables	RS2		
 007a66a0	calls	PTRREF RS2		
 007a69f0	copies	RS3		
 007a6be0	copies	RS3	C	
-007a6df0	tables	RS2 RS3		
 007a6f00	copies	RS3		
 007a7150	calls	RS3 RS5		
 007a71b0	calls	RS2 RS5		
-007a73f0	tables	RS2		
 007a7bf0	copies	RS3 RS6:G032		
 007a7d10	calls	RS6:G032		
-007a9800	tables	RS2 RS3 RS6:G020		
 007a9ab0	calls	RS3 RS5		
 007a9b10	copies	RS4		
 007a9b70	copies	RS3		
-007a9d60	tables	RS2 RS4		
-007a9e40	tables	RS2		
 007a9fe0	calls	RS6:G005		
 007ab4b0	calls	RS6:G020		
-007ab5e0	tables	RS2 RS3 RS6:G020		
 007abb80	calls	RS2 RS5		
 007ace20	calls	RS5		
-007ad6d0	tables	RS2		
-007ada80	tables	RS2 RS3		
-007adaa0	tables	RS2		
 007adaf0	calls	RS5		
-007aee10	tables	RS2		
-007aefd0	tables	RS2		
-007af870	tables	RS2 RS3		
-007aff50	tables	RS2 RS3 RS6:G020		
-007aff70	tables	RS2		
-007b0150	tables	RS2		
 007b01c0	copies	RS3		
-007b06c0	tables	RS2		
-007b0800	tables	RS2		
 007b1f10	calls	RS6:G006		
 007b2700	calls	RS6:G020		
 007b2910	copies	RS4equal		
 007b2c70	copies	RS4equal		
-007b2db0	tables	RS2		
-007b45a0	tables	RS2		
 007b5110	calls	RS6:G023		
 007b5130	calls	RS6:G023		
 007b5210	calls	RS6:G003		
 007b5530	copies	RS4equal	B	
-007b5b40	tables	RS2		
-007b5ba0	tables	RS2		
-007b62e0	tables	RS2 RS3 RS6:G020		
-007b6610	tables	RS2		
 007b66c0	copies	RS3		
 007b6790	copies	RS3		
-007b6a80	tables	RS2 RS6:G020		
-007b7a70	tables	RS2		
 007b7bc0	calls	RS2 RS5		
 007b7e70	calls	RS6:G010		
 007b8090	calls	RS6:G020		
@@ -2492,75 +1875,27 @@ row	editor	lists	claim	changed
 007ba1d0	copies	RS3		
 007ba4f0	calls	RS6:G032		
 007ba8c0	copies	RS3 RS6:G032		
-007babc0	tables	RS2		
-007bad00	tables	RS2 RS3		
-007bad20	tables	RS2		
-007bad80	tables	RS2 RS3		
-007bae00	tables	RS2		
-007bb800	tables	RS2		
-007bba30	tables	RS2		
-007bbb35	tables	RS2		
 007bbc47	calls	RS6:G020		
-007bbc65	tables	RS2		
-007bd80a	tables	RS2		
-007be696	tables	RS2 RS6:G020		
 007beb10	copies	RS4equal		
-007bee10	tables	RS2		
-007bf2b0	tables	RS2		
 007bf460	calls	PTRREF RS2		
 007bf790	copies	RS4equal		
 007c21a0	calls	RS3 RS5 RS6:G032		
 007c25a0	calls	RS3 RS5		
-007c2ce0	tables	RS2		
-007c2cf0	tables	RS2 RS3		
-007c30e0	tables	RS2		
-007c31c0	tables	RS2		
-007c3e70	tables	RS2 RS3 RS6:G020		
-007c3f10	tables	RS2		
-007c4bd0	tables	RS2		
 007c4f20	calls	RS6:G033		
 007c5010	calls	RS6:G033		
-007c53d0	tables	RS2 RS3 RS6:G020		
-007c5560	tables	RS2		
-007c5660	tables	RS2		
-007c66b0	tables	RS2 RS3 RS6:G020		
-007c66f0	tables	RS2		
 007c6760	calls	RS2 RS5 RS6:G020		
 007c6aa0	copies	RS3		
 007c76d0	calls	RS3 RS5 RS6:G020		
 007c7810	calls	RS6:G010		
-007c78c0	tables	RS2		
-007c7960	tables	RS2		
-007c8100	tables	RS2 RS3 RS6:G020		
-007c81b0	tables	RS2		
-007c8560	tables	RS2		
-007c8760	tables	RS2		
-007c87f0	tables	RS2		
-007c95c0	tables	RS2 RS3 RS6:G020		
-007c9720	tables	RS2		
-007c9eb0	tables	RS2 RS3		
 007ca500	calls	RS5		
 007ca670	copies	RS3		
-007ca830	tables	RS2		
-007ca8e0	tables	RS2		
 007ca9e0	copies	RS3 RS6:G032		
 007cab30	copies	RS3		
 007cbc20	calls	RS6:G003		
 007cbc80	calls	RS6:G003		
-007cbd80	tables	RS2 RS3 RS6:G020		
-007cbda0	tables	RS2		
-007cbea0	tables	RS2 RS3		
-007cbf60	tables	RS2		
 007cc2b0	copies	RS3	B	
-007cc7d0	tables	RS2		
-007cc990	tables	RS2 RS3 RS6:G020		
 007cca80	calls	RS6:G010		
-007cca90	tables	RS2 RS4		
 007ccb00	copies	RS3		
-007cdc20	tables	RS2		
-007ce1b0	tables	RS2 RS3 RS6:G020		
-007cf0b0	tables	RS2		
-007cf390	tables	RS2 RS3		
 007d09c0	calls	PTRREF	B	
 007d10c0	copies	RS3 RS4		
 007d10f0	copies	RS3 RS4equal		
@@ -2575,62 +1910,24 @@ row	editor	lists	claim	changed
 007d7fd0	calls	RS6:G024		
 007da360	calls	RS6:G003		
 007da8b0	copies	RS4equal		
-007db280	tables	RS2		
 007dca70	calls	RS6:G020		
-007dcf90	tables	RS2		
 007ddf90	calls	RS2 RS3 RS5		
 007de420	calls	RS6:G020		
-007de4a0	tables	RS2		
 007df130	copies	RS3		
-007df2e0	tables	RS2 RS3		
-007df610	tables	RS2		
-007dfad0	tables	RS2 RS3 RS6:G020		
-007dfaf0	tables	RS2		
-007dfb20	tables	RS2 RS6:G007		
 007dfc80	calls	RS6:G021		
-007dfe20	tables	RS2		
-007dfee0	tables	RS2		
-007e0600	tables	RS2 RS3 RS6:G021		
 007e08e0	calls	RS2 RS5		
-007e0b00	tables	RS2 RS3		
-007e0b50	tables	RS2		
-007e0b90	tables	RS2		
-007e0db0	tables	RS2		
-007e0e30	tables	RS2		
-007e1180	tables	RS2 RS3		
 007e14c0	calls	PTRREF RS2		
-007e1aa0	tables	RS2 RS3		
-007e1ac0	tables	RS2		
-007e2450	tables	RS2		
-007e24b0	tables	RS2 RS3 RS6:G021		
-007e24d0	tables	RS2		
-007e2500	tables	RS2		
-007e25c0	tables	RS2 RS3		
-007e25e0	tables	RS2		
-007e2710	tables	RS2 RS3		
 007e2730	calls	PTRREF RS2		
-007e2760	tables	RS2		
-007e2d70	tables	RS2		
 007e2f00	copies	RS4		
 007e3020	calls	RS2 RS5		
-007e3350	tables	RS2 RS3 RS6:G021		
-007e3370	tables	RS2		
 007e3450	calls	RS2 RS3 RS5		
 007e3490	calls	RS3 RS5		
 007e3570	copies	RS3		
-007e35a0	tables	RS2		
-007e37a0	tables	RS2 RS3		
 007e3c70	calls	RS2 RS5		
 007e48c0	calls	RS6:G021		
 007e4a50	calls	RS2 RS5		
 007e4c50	calls	RS6:G021		
-007e5920	tables	RS2 RS3		
-007e5970	tables	RS2		
-007e5b10	tables	RS2 RS3		
-007e5f00	tables	RS2 RS6:G007		
 007e6ec0	calls	RS6:G007		
-007e7010	tables	RS2 RS3 RS6:G021		
-007e7640	tables	RS2		
 007e7ed0	calls	RS6:G007		
 007e8310	copies	RS4equal		
 007e8350	copies	RS3		
@@ -2643,27 +1940,17 @@ row	editor	lists	claim	changed
 007eb390	calls	RS6:G003		
 007eb420	calls	RS2 RS3 RS5		
 007eb600	calls	RS3 RS5		
-007ebdd0	tables	RS2		
 007ed0a0	calls	RS6:G011		
 007ed170	calls	RS6:G011		
 007ed420	calls	RS6:G010		
-007ed450	tables	RS2		
-007ed4e0	tables	RS2		
 007ed560	calls	RS6:G011		
-007ed700	tables	RS2		
-007ee010	tables	RS2		
 007ee160	calls	RS2 RS3 RS5		
 007ee270	copies	RS3		
-007ee7e0	tables	RS2 RS6:G032		
 007ee8f0	calls	RS6:G006		
 007eea80	calls	RS2 RS3 RS5		
 007eebe0	calls	RS2 RS5		
 007eef60	calls	RS6:G021		
 007eefe0	copies	RS4		
-007f05c0	tables	RS2		
-007f05f0	tables	RS2 RS3		
-007f0660	tables	RS2		
-007f06b0	tables	RS2		
 007f0810	calls	RS3 RS5		
 007f11d0	copies	RS3		
 007f2dc0	copies	RS4	B	
@@ -2678,8 +1965,6 @@ row	editor	lists	claim	changed
 007f3f60	copies	RS4		
 007f4780	copies	RS4		
 007f5890	calls	RS3 RS5		
-007f58e0	tables	RS2		
-007f5d00	tables	RS2 RS3		
 007f7850	calls	RS6:G003		
 007f83f0	calls	RS3 RS5		
 007f8890	copies	RS3 RS6:G032	B	
@@ -2700,9 +1985,7 @@ row	editor	lists	claim	changed
 007fbe50	calls	RS6:G032	B	
 007fcd00	calls	RS3 RS5		
 007fd3f0	copies	RS4equal		
-007fec60	tables	RS2		
 007fefa0	calls	RS6:G021		
-00800b90	tables	RS2		
 00801570	calls	RS5		
 008015b0	calls	RS5		
 00802370	calls	RS6:G010		
@@ -2813,35 +2096,16 @@ row	editor	lists	claim	changed
 0083fce0	copies	RS4	B	
 00840070	copies	RS4equal		
 00841fc0	calls	RS6:G007		
-00842370	tables	RS2 RS6:G032		
-008424f0	tables	RS2 RS6:G032		
-00842570	tables	RS2 RS6:G032		
-008425e0	tables	RS2		
 00842740	calls	PTRREF RS2 RS6:G032		
-008427e0	tables	RS2		
-008428b0	tables	RS2		
-00842960	tables	RS2 RS6:G032		
-00842a20	tables	RS2		
 00842b60	calls	RS6:G033		
-00842c70	tables	RS2 RS6:G032		
-00842db0	tables	RS2		
-00842df0	tables	RS2		
-00842e40	tables	RS2		
 00842ec0	calls	RS2 RS3 RS5		
 008430b0	calls	RS6:G032		
-00843510	tables	RS2 RS6:G032		
 008435b0	calls	RS2 RS5		
 00843610	calls	RS2 RS5		
-00843670	tables	RS2		
-00843700	tables	RS2		
 00843790	calls	PTRREF RS2 RS3 RS5 RS6:G032		
 00843840	calls	RS2 RS3 RS5 RS6:G032		
 008438c0	calls	RS2 RS3 RS5 RS6:G032		
-00843a80	tables	RS2		
 00843f50	calls	RS3 RS5		
-008440c0	tables	RS2 RS6:G032		
-00844140	tables	RS2		
-008441d0	tables	RS2		
 008445a0	calls	RS6:G005		
 008448e0	copies	RS3		
 00845350	calls	RS5		
@@ -2849,8 +2113,6 @@ row	editor	lists	claim	changed
 00845850	calls	RS6:G014		
 00848db0	copies	RS3		
 0084a5f0	calls	RS6:G004		
-0084aae0	tables	RS2 RS3		
-0084ac40	tables	RS2		
 0084ae00	calls	RS3 RS5		
 0084aee0	copies	RS3		
 0084af90	copies	RS3		
@@ -2859,30 +2121,18 @@ row	editor	lists	claim	changed
 0084b100	copies	RS3		
 0084b150	copies	RS3		
 0084b1c0	calls	RS3 RS5		
-0084b240	tables	RS2		
-0084b300	tables	RS2		
-0084b330	tables	RS2		
-0084b540	tables	RS2		
 0084b670	calls	RS6:G021		
 0084b690	copies	RS3		
 0084b7c0	copies	RS3		
 0084b820	copies	RS3		
-0084bd40	tables	RS2		
-0084be30	tables	RS2		
 0084c070	calls	RS2 RS3 RS5		
 0084c0f0	calls	RS2 RS3 RS5		
-0084c170	tables	RS2		
 0084c240	calls	RS2 RS3 RS5		
 0084c2c0	calls	RS2 RS3 RS5		
-0084c340	tables	RS2		
-0084c3e0	tables	RS2		
-0084c490	tables	RS2		
-0084c4e0	tables	RS2		
 0084c5f0	calls	RS2 RS3 RS5		
 0084c670	calls	RS2 RS3 RS5		
 0084c750	calls	RS2 RS3 RS5		
 0084c880	calls	RS2 RS3 RS5		
-0084c9a0	tables	RS2		
 0084cac0	calls	RS2 RS3 RS5		
 0084cb40	calls	RS2 RS3 RS5		
 0084d050	copies	RS4equal		
@@ -2908,20 +2158,10 @@ row	editor	lists	claim	changed
 00853190	calls	PTRREF RS3 RS5		
 008545b0	calls	RS6:G021		
 008545d0	calls	RS6:G021		
-00854610	tables	RS2		
-00854660	tables	RS2		
-008550c0	tables	RS2		
-008551c0	tables	RS2		
 00855260	copies	RS4		
 00855af0	calls	RS6:G026	B	
-00855b50	tables	RS2		
-00855b90	tables	RS2		
-00855be0	tables	RS2		
 00855c40	calls	RS6:G004		
-00855d90	tables	RS2		
 00855db0	copies	RS3		
-00855e80	tables	RS2		
-00855ee0	tables	RS2		
 00856250	copies	RS4equal		
 00856290	copies	RS4equal		
 00856a20	calls	RS6:G031		
@@ -2937,15 +2177,10 @@ row	editor	lists	claim	changed
 0085ab00	calls	RS3 RS5		
 0085baf0	calls	RS6:G021		
 0085bb10	calls	PTRREF RS2		
-0085bb60	tables	RS2		
-0085bba0	tables	RS2		
-0085bc40	tables	RS2		
-0085bce0	tables	RS2		
 0085c360	copies	RS3		
 0085d370	calls	RS5		
 0085d680	calls	RS5	B	
 0085ecf0	copies	RS3		
-00860060	tables	RS2 RS6:G032		
 00860240	calls	RS2 RS3 RS5		
 00860560	calls	RS3 RS5		
 00860750	calls	RS3 RS5		
@@ -2960,14 +2195,12 @@ row	editor	lists	claim	changed
 00864250	calls	RS6:G011		
 008645e0	copies	RS4equal		
 00864d00	calls	RS6:G011		
-00865940	tables	RS2 RS6:G032		
 00865ac0	calls	RS6:G015		
 00865e00	calls	RS6:G015		
 00865e10	calls	RS6:G015		
 00867010	copies	RS3 RS4 RS6:G030		
 008678b0	calls	RS3 RS5		
 00867950	copies	RS3		
-00867af0	tables	RS2		
 008680f0	copies	RS4equal		
 00868100	copies	RS3 RS6:G027		
 00868220	calls	RS3 RS5		
@@ -2996,10 +2229,7 @@ row	editor	lists	claim	changed
 0087b770	copies	RS4		
 0087b7e0	calls	RS5		
 0087b9f0	calls	RS5		
-0087cdf0	tables	RS2		
-0087cec0	tables	RS2		
 0087e690	calls	RS2 RS3 RS5		
-0087e7a0	tables	RS2 RS6:G032		
 0087fd20	copies	RS3 RS6:G026	B	
 0087fdf0	copies	RS3 RS6:G026	B	
 0087fed0	copies	RS3		
@@ -3060,51 +2290,25 @@ row	editor	lists	claim	changed
 008ab8a0	copies	RS3		
 008ab8d0	copies	RS3 RS4equal		
 008ab930	copies	RS3		
-008ab9d0	tables	RS2 RS6:G032		
 008abba0	calls	RS3 RS5		
 008abbf0	calls	RS6:G010		
 008abc90	calls	RS3 RS5		
 008ac180	calls	RS6:G021	C	
 008ac3c0	copies	RS4equal		
 008adf90	copies	RS4	C	
-008adfe0	tables	RS2 RS6:G004		
-008ae160	tables	RS2 RS4equal RS6:G021		
-008ae1b0	tables	RS2		
-008ae280	tables	RS2 RS3		
-008ae2a0	tables	RS2		
-008ae330	tables	RS2		
 008ae510	copies	RS4equal		
 008ae970	copies	RS4equal		
 008af1e0	copies	RS4equal		
 008af2b0	calls	RS6:G014		
 008af6e0	copies	RS4		
-008b6520	tables	RS2		
-008b7f80	tables	RS2		
-008b7ff0	tables	RS2		
-008b80e0	tables	RS2		
-008b8110	tables	RS2		
 008b8190	calls	RS2 RS5		
-008b81e0	tables	RS2		
-008b8260	tables	RS2		
-008b8310	tables	RS2		
 008b84a0	calls	RS6:G026	B	
-008b84e0	tables	RS2		
 008b8500	calls	RS6:G026	B	
-008b8540	tables	RS2		
-008b8560	tables	RS2		
-008b85d0	tables	RS2		
-008b8740	tables	RS2		
-008b87c0	tables	RS2 RS3		
-008b88a0	tables	RS2		
-008b8900	tables	RS2		
 008b8a10	calls	RS5		
 008b8bc0	calls	RS6:G004		
 008b8cb0	calls	RS6:G011		
 008b8d30	calls	RS3 RS5		
-008b9110	tables	RS2		
 008b9150	calls	PTRREF RS2		
-008b9190	tables	RS2 RS4equal RS6:G021		
-008b91e0	tables	RS2		
 008b9240	calls	RS2 RS3 RS5		
 008b97e0	calls	RS3 RS5		
 008b9970	calls	RS3 RS5		
@@ -3115,84 +2319,27 @@ row	editor	lists	claim	changed
 008ba7f0	calls	RS3 RS5		
 008ba970	calls	RS6:G014		
 008bb0b0	calls	RS6:G026	B	
-008bb2c0	tables	RS2		
 008bb320	calls	PTRREF RS2		
-008bb5b0	tables	RS2		
-008bb610	tables	RS2		
-008bb670	tables	RS2		
-008bb7d0	tables	RS2		
-008bb830	tables	RS2		
-008bb890	tables	RS2		
-008bb8f0	tables	RS2		
-008bb9a0	tables	RS2		
-008bba50	tables	RS2		
-008bbab0	tables	RS2		
-008bbb40	tables	RS2		
-008bbba0	tables	RS2		
-008bbc00	tables	RS2		
-008bbc60	tables	RS2		
-008bbcc0	tables	RS2		
-008bbd80	tables	RS2		
 008bbe40	calls	PTRREF RS2		
 008bbeb0	calls	PTRREF RS2		
-008bbf20	tables	RS2		
-008bbf90	tables	RS2 RS6:G004		
-008bc000	tables	RS2		
-008bc060	tables	RS2		
 008bc0c0	calls	RS6:G004		
 008bc5e0	calls	PTRREF RS2		
 008bc660	calls	RS6:G004		
-008bc6d0	tables	RS2		
-008bc730	tables	RS2		
-008bcd60	tables	RS2		
-008bcdb0	tables	RS2		
-008bce10	tables	RS2		
-008bcf20	tables	RS2		
 008bd040	calls	RS6:G004		
-008bd0b0	tables	RS2		
-008bd110	tables	RS2		
-008bd170	tables	RS2		
-008bd1c0	tables	RS2		
-008bd220	tables	RS2		
-008bd280	tables	RS2		
-008bd2e0	tables	RS2		
-008bd330	tables	RS2		
-008bd390	tables	RS2		
 008bd7f0	copies	RS3		
-008bd880	tables	RS2		
-008bdd00	tables	RS2		
 008bdfa0	copies	RS3		
-008bdfc0	tables	RS2		
-008be0d0	tables	RS2		
-008be130	tables	RS2		
 008be290	calls	RS2 RS5		
-008be430	tables	RS2 RS4equal		
 008be790	calls	RS2 RS5		
 008be820	calls	RS2 RS3 RS5		
 008be9c0	calls	RS2 RS5		
 008beab0	calls	RS2 RS5		
-008beb40	tables	RS2		
-008bfa40	tables	RS2		
-008bfa60	tables	RS2		
-008bfaa0	tables	RS2		
-008bfac0	tables	RS2		
-008bfb00	tables	RS2		
-008bfb20	tables	RS2		
-008bfb60	tables	RS2		
-008bfbc0	tables	RS2		
-008bfc20	tables	RS2		
 008bfc40	calls	RS6:G026	B	
-008bfc80	tables	RS2		
 008bfca0	calls	RS6:G026	B	
-008bfce0	tables	RS2		
 008bfd00	calls	RS6:G026	B	
-008bfd40	tables	RS2		
 008bfd60	calls	RS6:G026	B	
 008bfda0	calls	RS6:G026	B	
-008bfe00	tables	RS2		
 008bfe20	copies	RS3		
 008bfe80	copies	RS3		
-008c0300	tables	RS2		
 008c27b0	calls	RS6:G026	B	
 008c2cb0	calls	PTRREF RS2 RS6:G004		
 008c35d0	copies	RS3		
@@ -3200,123 +2347,62 @@ row	editor	lists	claim	changed
 008c36d0	copies	RS3	B	
 008c3700	copies	RS3		
 008c3810	calls	RS5		
-008c38b0	tables	RS2 RS4equal RS6:G021		
 008c39a0	calls	RS6:G026	B	
 008c3af0	copies	RS3		
-008c3b50	tables	RS2 RS3		
-008c3bc0	tables	RS2		
 008c3d10	calls	RS2 RS3 RS5		
-008c3d60	tables	RS2		
 008c4cb0	calls	RS5		
 008c4ea0	calls	RS6:G026	B	
 008c4f50	calls	RS6:G026	B	
-008c5370	tables	RS2		
 008c5410	calls	RS5		
 008c5b30	calls	PTRREF RS2		
-008c5c90	tables	RS2		
-008c5cb0	tables	RS2		
 008c5cf0	copies	RS3		
-008c5d40	tables	RS2		
 008c5dc0	calls	RS2 RS5		
-008c5e40	tables	RS2		
 008c6390	copies	RS4equal		
 008c6430	calls	RS6:G004		
 008c6b20	calls	RS6:G032	B	
 008c74f0	calls	RS6:G017	B	
 008c7c00	copies	RS3		
-008c7d80	tables	RS2		
 008c7fd0	calls	RS2 RS3 RS5 RS6:G032		
 008c8380	calls	RS3 RS5		
 008c87a0	calls	RS3 RS5		
 008c89d0	calls	RS6:G021		
 008c8f70	calls	RS3 RS5	B	
-008c91b0	tables	RS2		
 008c91e0	calls	RS3 RS5		
-008c93e0	tables	RS2		
 008c94d0	calls	RS3 RS5 RS6:G026	B	
 008c95b0	calls	PTRREF		
 008c9620	calls	PTRREF RS2 RS4equal		
-008c96d0	tables	RS2 RS3		
-008c96f0	tables	RS2		
 008c9790	calls	RS2 RS3 RS5		
-008c9860	tables	RS2		
-008c98e0	tables	RS2		
-008c9930	tables	RS2		
 008c9cc0	calls	RS6:G026	B	
-008c9d20	tables	RS2		
-008ca5a0	tables	RS2		
 008ca680	calls	RS5		
 008ca700	calls	RS5		
-008ca780	tables	RS2		
 008ca7c0	calls	RS6:G026	B	
-008ca960	tables	RS2		
-008ca9e0	tables	RS2		
 008caa00	copies	RS3		
 008caa20	copies	RS3		
-008caad0	tables	RS2		
-008cab70	tables	RS2		
 008cb500	calls	RS6:G004		
 008cbca0	calls	PTRREF RS6:G026		
-008cbd50	tables	RS2		
 008cbd90	calls	RS6:G026	B	
-008cbee0	tables	RS2		
-008cc370	tables	RS2 RS6:G001		
-008cc4c0	tables	RS2		
-008cc5a0	tables	RS2		
 008cc650	calls	RS2 RS5		
 008cc6a0	calls	RS2 RS5		
 008ccbd0	calls	PTRREF	B	
 008ccc10	calls	PTRREF RS6:G026	B	
-008ccc50	tables	RS2		
-008cccb0	tables	RS2		
 008cccd0	calls	RS6:G026	B	
-008ccd10	tables	RS2		
 008cd5a0	calls	RS3 RS5		
 008cd730	calls	RS3 RS5		
 008cdef0	calls	PTRREF RS2		
 008cdf40	calls	PTRREF RS2		
-008cdf90	tables	RS2		
-008cdff0	tables	RS2		
-008ce100	tables	RS2		
-008ce1b0	tables	RS2		
-008ce2f0	tables	RS2		
 008ce340	calls	PTRREF RS2		
-008ce3c0	tables	RS2		
 008ce3f0	calls	RS6:G004		
 008ce4b0	calls	PTRREF RS2		
 008ce570	calls	PTRREF RS2		
-008ce630	tables	RS2		
-008ce690	tables	RS2		
 008ce900	calls	PTRREF		
-008cecc0	tables	RS2		
-008ced20	tables	RS2		
-008ced50	tables	RS2		
 008ced70	copies	RS3		
-008ced90	tables	RS2		
-008cedd0	tables	RS2		
-008cee70	tables	RS2		
-008cef50	tables	RS2		
-008cf020	tables	RS2		
-008cf0f0	tables	RS2		
-008cf190	tables	RS2		
-008cf920	tables	RS2 RS4equal		
-008cf990	tables	RS2		
-008cfa10	tables	RS2 RS4equal		
-008cfae0	tables	RS2 RS3		
 008cfb70	calls	RS2 RS5		
 008cffe0	calls	RS5 RS6:G023		
 008d0200	calls	RS6:G023	B	
 008d0470	calls	RS6:G004		
 008d04e0	calls	RS6:G017	B	
 008d15b0	calls	RS6:G014		
-008d5020	tables	RS2		
-008d5110	tables	RS2		
-008d5200	tables	RS2 RS6:G032		
-008d5280	tables	RS2 RS6:G032		
 008d5480	calls	RS3 RS5		
-008d60f0	tables	RS2		
-008d6320	tables	RS2		
-008d63f0	tables	RS2		
 008d6650	calls	RS6:G024		
 008d6670	calls	RS6:G024		
 008d6a30	calls	RS6:G021		
@@ -3346,11 +2432,7 @@ row	editor	lists	claim	changed
 008db0e0	copies	RS3	B	
 008db190	copies	RS3	B	
 008ddfb0	copies	PTRREF RS3		
-008de650	tables	RS2		
-008dfef0	tables	RS2		
-008dff50	tables	RS2		
 008e0780	calls	RS6:G033		
-008e08c0	tables	RS2		
 008e0d20	calls	RS6:G006		
 008e1150	copies	RS3		
 008e1580	copies	RS5 RS6:G032		
@@ -3366,27 +2448,15 @@ row	editor	lists	claim	changed
 008e39d0	calls	RS6:G029		
 008e3a00	copies	RS3		
 008e43a0	copies	RS3		
-008e4420	tables	RS2		
-008e4490	tables	RS2		
-008e4560	tables	RS2		
 008e45b0	calls	RS6:G026	B	
 008e4640	calls	RS6:G026	B	
 008e46d0	calls	RS6:G026	B	
-008e4770	tables	RS2		
-008e4800	tables	RS2 RS4equal RS6:G021		
-008e48d0	tables	RS2 RS4equal		
-008e4940	tables	RS2 RS4equal		
 008e49c0	calls	PTRREF RS6:G026		
 008e4a60	calls	RS5		
 008e4ad0	calls	RS6:G004		
-008e4b80	tables	RS2 RS4equal		
-008e4d00	tables	RS2 RS3		
 008e4da0	copies	RS3		
 008e4dc0	copies	RS3		
-008e4f20	tables	RS2		
-008e4f90	tables	RS2		
 008e55e0	calls	RS6:G025		
-008e6880	tables	RS2		
 008e6a70	calls	RS6:G026	B	
 008e7040	copies	RS3 RS6:G017	B	
 008e72d0	copies	RS3 RS4 RS6:G030		
@@ -3395,16 +2465,12 @@ row	editor	lists	claim	changed
 008e8ac0	calls	RS6:G007		
 008e8bb0	calls	RS2 RS3 RS5		
 008e8c50	calls	RS2 RS5		
-008e8d00	tables	RS2		
 008e8d60	calls	RS2 RS3 RS5		
 008e8de0	calls	RS2 RS3 RS5		
 008ebe90	copies	RS4		
-008ec210	tables	RS2		
 008ec3f0	calls	RS6:G011		
-008ec6a0	tables	RS2		
 008ec850	calls	RS2 RS5		
 008ece80	calls	RS6:G021		
-008ed650	tables	RS2 RS6:G032		
 008eda90	calls	RS6:G026	B	
 008eddd0	calls	RS6:G033		
 008ef390	calls	RS6:G024		
@@ -3412,7 +2478,6 @@ row	editor	lists	claim	changed
 008f0620	copies	RS4equal		
 008f1720	calls	RS6:G032		
 008f1d40	calls	RS6:G004		
-008f2ac0	tables	RS2 RS3 RS6:G021		
 008f3020	calls	RS6:G004		
 008f4480	calls	RS6:G004		
 008f4cb0	calls	PTRREF RS2		
@@ -3420,14 +2485,10 @@ row	editor	lists	claim	changed
 008f4d60	calls	PTRREF RS2		
 008f4ef0	calls	PTRREF RS2		
 008f4f40	calls	PTRREF RS2		
-008f5020	tables	RS2		
 008f5060	calls	RS3 RS5	B	
 008f5220	calls	RS3 RS5 RS6:G032	B	
 008f5490	copies	RS3 RS6:G032	B	
-008f56a0	tables	RS2		
-008f56e0	tables	RS2		
 008f5740	calls	RS2 RS5		
-008f57f0	tables	RS2		
 008f6e30	calls	RS6:G004		
 008f6f90	copies	RS4equal		
 008f87a0	calls	RS6:G021	B	
@@ -3437,209 +2498,81 @@ row	editor	lists	claim	changed
 008fcf30	calls	RS5		
 008fd1b0	calls	RS6:G032		
 008fd255	copies	RS4equal		
-008fd29b	tables	RS2 RS3		
-008fd30b	tables	RS2 RS4equal		
-008fd38f	tables	RS2 RS4equal		
-008fd3c7	tables	RS2 RS4equal		
 008fd3f8	copies	RS4equal		
 008fd459	copies	RS4equal		
 008fd50d	copies	RS4equal		
 008fd532	copies	RS4equal		
 008fd5ce	copies	RS4equal		
-008fd62c	tables	RS2 RS4equal		
-008fd664	tables	RS2 RS4equal		
 008fd6e8	copies	RS4equal		
 008fd70d	copies	RS4equal		
 008fd732	copies	RS4equal		
 008fd757	copies	RS4equal		
 008fd7a2	copies	RS4equal		
 008fd7c7	copies	RS4equal		
-008fd804	tables	RS2 RS4equal		
-008fd829	tables	RS2 RS4equal		
-008fd84e	tables	RS2 RS4equal		
 008fd880	copies	RS4equal		
-008fd8b2	tables	RS2 RS4equal		
 008fd98c	copies	RS4equal		
 008fd9da	copies	RS4equal		
-008fda5d	tables	RS2		
-008fdac8	tables	RS2 RS4equal		
-008fdaed	tables	RS2 RS4equal		
-008fdb12	tables	RS2 RS4equal		
-008fdb27	tables	RS2		
-008fdb55	tables	RS2 RS4equal		
-008fdb7d	tables	RS2 RS4equal		
 008fdc7c	copies	RS4equal		
-008fdd72	tables	RS2 RS4equal		
 008fdde3	copies	RS4equal		
 008fde1b	copies	RS4equal		
 008fde40	copies	RS4equal		
-008fde9e	tables	RS2 RS4equal		
-008fe06f	tables	RS2 RS4equal		
 008fe0cd	copies	RS4equal		
 008fe191	copies	RS4equal		
-008fe202	tables	RS2 RS4equal		
 008fe227	copies	RS4equal		
 008fe272	copies	RS4equal		
 008fe29b	copies	RS4equal		
-008fe30c	tables	RS2 RS4equal		
-008fe331	tables	RS2 RS4equal		
-008fe3cd	tables	RS2 RS4equal		
 008fe4c3	copies	RS4equal		
 008fe593	copies	RS4equal		
 008fe5b8	copies	RS4equal		
-008fe616	tables	RS2 RS4equal		
-008fe65c	tables	RS2 RS4equal		
 008fe697	copies	RS4equal		
 008fe6bc	copies	RS4equal		
 008fe6e1	copies	RS4equal		
 008fe706	copies	RS4equal		
 008fe72b	copies	RS4equal		
 008fe750	copies	RS4equal		
-008fe79e	tables	RS2 RS4equal		
-008fe7c3	tables	RS2 RS4equal		
-008fe7f0	tables	RS2 RS4equal		
 008fe818	copies	RS4equal		
 008fe83d	copies	RS4equal		
-008fe862	tables	RS2		
 008fe8a6	copies	RS4equal		
-008fe8cb	tables	RS2 RS4equal		
-008fe8f0	tables	RS2 RS4equal		
 008fe940	copies	RS4equal		
-008feb3d	tables	RS2 RS4equal		
-008feb6b	tables	RS2 RS4equal		
-008febb3	tables	RS2 RS4equal		
-008fec21	tables	RS2		
 008fec6b	copies	RS4equal		
-008fec9c	tables	RS2		
-008fed07	tables	RS2		
-008fed51	tables	RS2		
 008feddb	copies	RS4equal		
-008fee89	tables	RS2		
-008feed3	tables	RS2		
-008fef1d	tables	RS2 RS4equal		
 008fef8b	copies	RS4equal		
-008fefb9	tables	RS2		
-008ff003	tables	RS2		
-008ff04d	tables	RS2		
-008ff09a	tables	RS2		
-008ff0e4	tables	RS2		
-008ff12e	tables	RS2		
-008ff1f8	tables	RS2		
 008ff247	copies	RS4equal		
 008ff2bb	copies	RS4equal		
 008ff2d0	copies	RS3		
 008ff2ec	copies	RS4equal		
 008ff2fe	copies	RS3		
 008ff35a	copies	RS4equal		
-008ff38b	tables	RS2		
-008ff418	tables	RS2		
-008ff4a2	tables	RS2		
-008ff4ec	tables	RS2		
-008ff588	tables	RS2		
-008ff5d6	tables	RS2		
 008ff720	copies	RS4equal		
 008ff744	copies	RS3		
-008ff7e0	tables	RS2 RS4equal		
 008ff94e	copies	RS4equal		
 008ff98e	copies	RS4equal		
 008ff9c0	copies	RS4equal		
-008ff9f2	tables	RS2		
-008ffa3c	tables	RS2		
-008ffa86	tables	RS2		
-008ffad0	tables	RS2		
-008ffb1a	tables	RS2		
-008ffba4	tables	RS2		
-008ffbee	tables	RS2		
-008ffc78	tables	RS2		
-008ffcc2	tables	RS2 RS4equal		
-008ffcf0	tables	RS2 RS4equal		
-008ffd1e	tables	RS2		
-008ffd3a	tables	RS2		
-008ffd84	tables	RS2		
-008ffdce	tables	RS2		
-008ffed8	tables	RS2		
-008fff74	tables	RS2		
-008fffbe	tables	RS2		
 00900008	copies	RS4equal		
 0090004b	copies	RS4equal		
-009000bc	tables	RS2		
-009000f2	tables	RS2 RS3		
-00900129	tables	RS2		
-00900173	tables	RS2		
-009001f2	tables	RS2		
-00900241	tables	RS2		
-009002a5	tables	RS2		
-0090032f	tables	RS2 RS4equal		
 0090035d	copies	RS4equal		
 009003a0	copies	RS4equal		
-00900412	tables	RS2		
-0090054e	tables	RS2		
-0090059c	tables	RS2		
 009005d0	calls	RS6:G021		
-00900647	tables	RS2		
-009006c1	tables	RS2 RS3		
 00900720	copies	RS4equal		
 00900744	copies	RS3		
-00900760	tables	RS2 RS4equal		
-00900792	tables	RS2 RS4equal		
-009007f9	tables	RS2 RS4equal		
-0090085d	tables	RS2 RS4equal		
-009008c1	tables	RS2		
-0090090f	tables	RS2		
-0090095d	tables	RS2		
-009009a7	tables	RS2		
 009009ea	calls	RS2 RS4 RS5		
-00900a6d	tables	RS2		
-00900ab7	tables	RS2		
 00900b41	copies	RS4equal		
 00900b81	copies	RS4equal		
-00900bef	tables	RS2 RS4equal		
-00900c01	tables	RS2 RS4equal		
 00900c19	copies	RS3		
-00900c3b	tables	RS2 RS4equal		
 00900c54	copies	RS3		
-00900c76	tables	RS2 RS4equal		
 00900c8f	copies	RS3		
-00900cf1	tables	RS2 RS4equal		
 00900d06	copies	RS3		
-00900d28	tables	RS2 RS4equal		
 00900d41	copies	RS3		
-00900d63	tables	RS2 RS4equal		
 00900d7c	copies	RS3		
-00900e1e	tables	RS2		
-00900eec	tables	RS2		
-00900f5e	tables	RS2		
-00900fac	tables	RS2		
-0090107a	tables	RS2		
-009010c4	tables	RS2		
-0090110e	tables	RS2		
 00901178	copies	RS4equal		
 009011b8	copies	RS4equal		
-00901226	tables	RS2		
-00901274	tables	RS2		
-009012c2	tables	RS2		
-00901310	tables	RS2		
-0090135e	tables	RS2		
-009013ac	tables	RS2		
 009013fa	copies	RS4equal		
-0090143e	tables	RS2		
-0090148c	tables	RS2		
 0090151a	calls	RS2 RS3 RS5		
-009015b9	tables	RS2		
 00901619	calls	RS6:G021		
-00901658	tables	RS2		
 0090169a	calls	RS6:G021		
-009016d9	tables	RS2		
-00901734	tables	RS2		
-00901783	tables	RS2		
-0090181d	tables	RS2		
-00901867	tables	RS2		
-009018b8	tables	RS2		
 009018f3	calls	RS6:G021		
 009019aa	copies	RS4equal		
 009019ea	copies	RS4equal		
-00901a18	tables	RS2 RS4equal		
-00901e85	tables	RS2		
 00902122	copies	RS4equal		
 00902140	copies	RS3		
 009021c8	copies	RS4equal		
@@ -3647,29 +2580,9 @@ row	editor	lists	claim	changed
 00902233	calls	RS3 RS5		
 0090233c	copies	RS4equal		
 009025ee	copies	RS4equal		
-009026b5	tables	RS2 RS4equal		
-00902825	tables	RS2		
-00902873	tables	RS2 RS4equal		
-00902907	tables	RS2 RS4		
-0090292e	tables	RS2		
 00902b74	copies	RS4equal		
 00902c55	copies	RS4equal		
-00902d03	tables	RS2		
-00902d2f	tables	RS2		
-00902f71	tables	RS2		
-00902fe8	tables	RS2 RS4equal		
-00903095	tables	RS2		
-009030b9	tables	RS2 RS4equal		
-009030cb	tables	RS2		
-0090310e	tables	RS2		
-0090313f	tables	RS2 RS4equal		
-0090315b	tables	RS2 RS4equal		
-00903177	tables	RS2		
-009031ba	tables	RS2		
-009031de	tables	RS2 RS4equal		
-00903216	tables	RS2		
 00903312	calls	RS6:G021		
-00903383	tables	RS2		
 0090343a	calls	RS6:G021		
 00903610	copies	RS4equal		
 00903660	copies	RS4equal		
@@ -3679,16 +2592,9 @@ row	editor	lists	claim	changed
 00905330	copies	RS4	C	
 009054d0	copies	RS3		
 00906a80	copies	RS4equal		
-00906ac0	tables	RS2 RS4equal		
-00906b00	tables	RS2 RS4equal		
 00906ba0	copies	RS4equal		
-00907320	tables	RS2		
-009073a0	tables	RS2		
-00907440	tables	RS2		
 009074c0	calls	RS5		
 00907590	copies	RS3		
-00907f50	tables	RS2 RS4equal		
-00907fb0	tables	RS2 RS4equal RS6:G021		
 009081f0	copies	RS4equal		
 009082d0	calls	RS6:G026	B	
 00909e30	calls	RS6:G026	B	
@@ -3700,17 +2606,14 @@ row	editor	lists	claim	changed
 0090f290	calls	RS6:G011		
 0090f830	copies	RS3 RS6:G032		
 0090fb60	calls	RS5	B	
-00910570	tables	RS2		
 00910740	calls	RS6:G007		
 009108e0	copies	RS3		
 00910c30	calls	RS2 RS5		
-00910c90	tables	RS2		
 00911020	calls	RS2 RS3 RS5		
 00911630	calls	RS3 RS5		
 00911a00	calls	RS6:G004		
 00911f00	calls	RS6:G004		
 00911f80	calls	RS6:G006		
-009126c0	tables	RS2		
 009130d0	copies	RS4		
 00913eb0	calls	RS6:G006		
 00914c60	calls	RS6:G014		
@@ -3719,15 +2622,9 @@ row	editor	lists	claim	changed
 00915720	copies	RS3		
 00916590	calls	PTRREF RS2 RS6:G032		
 00916640	copies	RS4equal		
-00916710	tables	RS2		
 00916910	calls	RS3 RS5		
 00917bb0	copies	RS4 RS6:G032		
-00918190	tables	RS2		
-00918230	tables	RS2		
-009182b0	tables	RS2		
-009182d0	tables	RS2		
 009183a0	calls	RS3 RS5		
-00918f70	tables	RS2		
 0091a570	calls	RS6:G021		
 0091b2f0	calls	RS6:G004		
 0091c080	calls	RS3 RS5		
@@ -3739,35 +2636,18 @@ row	editor	lists	claim	changed
 00922f50	calls	RS2 RS5		
 009236c0	calls	RS6:G013		
 009239c0	calls	RS6:G014		
-00923b90	tables	RS2		
 00923be0	calls	RS2 RS5		
 00924670	calls	RS6:G024	B	
 00924720	calls	RS6:G024	B	
 00924880	calls	RS6:G024	B	
 00924a90	calls	RS6:G021	B	
 00924c70	calls	RS6:G017	B	
-009250f0	tables	RS2		
-00925170	tables	RS2		
-009251e0	tables	RS2		
-00925250	tables	RS2 RS4equal		
-009252c0	tables	RS2 RS4equal		
 00925330	calls	RS6:G026	B	
 00925440	calls	RS6:G026	B	
 00925560	calls	RS6:G026	B	
 00925700	calls	RS6:G026	B	
-00925780	tables	RS2		
-00925920	tables	RS2		
-00925a90	tables	RS2		
-00925ad0	tables	RS2		
-00925b10	tables	RS2		
-00925b30	tables	RS2		
-00925b70	tables	RS2		
-00925b90	tables	RS2		
-00925bb0	tables	RS2		
-00925bf0	tables	RS2		
 00925d90	calls	RS2 RS5		
 00925e40	calls	RS2 RS5		
-00927c00	tables	RS2		
 00929820	calls	RS3 RS5		
 00929b10	calls	RS3 RS5		
 0092a0c0	calls	RS6:G032		
@@ -3783,7 +2663,6 @@ row	editor	lists	claim	changed
 00932990	calls	RS6:G011		
 009331e0	calls	RS6:G023		
 00933280	calls	RS3 RS5 RS6:G023		
-00933f10	tables	RS2		
 00934000	calls	RS2 RS3 RS5		
 009352c0	calls	RS5		
 00935530	calls	RS3 RS5		
@@ -3796,10 +2675,8 @@ row	editor	lists	claim	changed
 00938180	calls	RS6:G025		
 009381b0	copies	RS3		
 00938250	calls	RS6:G025		
-00938a10	tables	RS2		
 0093a080	copies	RS3	B	
 0093ae80	calls	RS3 RS5		
-0093afc0	tables	RS2 RS4		
 0093b1d0	copies	RS3	B	
 0093b5e0	copies	RS4equal		
 0093b740	calls	RS6:G007		
@@ -3818,7 +2695,6 @@ row	editor	lists	claim	changed
 00940180	calls	RS3 RS5 RS6:G032		
 00940240	calls	RS3 RS5		
 009405a0	calls	RS5		
-009405f0	tables	RS2		
 009406e0	calls	RS2 RS3 RS5		
 009407e0	calls	RS5		
 00940820	calls	RS3 RS5 RS6:G032		
@@ -3829,16 +2705,13 @@ row	editor	lists	claim	changed
 00943aa0	calls	RS5		
 00944470	calls	RS3 RS5		
 009444e0	calls	RS6:G011		
-00945410	tables	RS2 RS6:G032		
 009455b0	copies	RS4equal		
-00947b70	tables	RS2		
 00947be0	calls	RS2 RS5		
 00948060	copies	RS3		
 009490d0	copies	RS3		
 009498b0	copies	RS3		
 0094a840	copies	RS3		
 0094aac0	calls	RS6:G033		
-0094b380	tables	RS2		
 0094b3a0	copies	RS4		
 0094b530	copies	RS3		
 0094b5d0	calls	RS6:G029		
@@ -3868,22 +2741,10 @@ row	editor	lists	claim	changed
 00953260	calls	RS6:G026	B	
 00953300	calls	RS6:G026	B	
 00953370	calls	RS6:G026	B	
-009533e0	tables	RS2		
 009534d0	calls	RS6:G004		
 00953530	calls	RS4equal RS6:G022		
-00953630	tables	RS2 RS6:G026		
-00953750	tables	RS2 RS4equal RS6:G022		
-00953780	tables	RS2 RS6:G004		
 00953890	calls	RS5		
 00953980	copies	RS3		
-009539e0	tables	RS2 RS6:G022		
-00953a40	tables	RS2		
-00953a80	tables	RS2		
-00953bc0	tables	RS2		
-00953d30	tables	RS2		
-00953d60	tables	RS2		
-00953df0	tables	RS2		
-00953eb0	tables	RS2		
 00954130	copies	RS4equal		
 009542f0	copies	RS4equal		
 00954690	calls	RS5		
@@ -3893,8 +2754,6 @@ row	editor	lists	claim	changed
 00956ce0	copies	RS3		
 00957210	calls	RS2 RS5		
 009572a0	calls	RS2 RS5		
-00957340	tables	RS2		
-00957370	tables	RS2		
 00957400	calls	RS2 RS3 RS5		
 00957480	calls	RS2 RS3 RS5		
 009575c0	calls	RS5	B	
@@ -3906,14 +2765,11 @@ row	editor	lists	claim	changed
 0095ab30	calls	RS6:G022	B	
 0095b020	calls	RS6:G006		
 0095b5a0	calls	RS3 RS5		
-0095ca00	tables	RS2		
-0095cac0	tables	RS2		
 0095cb80	calls	RS6:G026	B	
 0095d3a0	calls	RS3 RS5		
 0095e260	copies	RS3		
 0095e350	calls	RS5 RS6:G022	B	
 0095e900	copies	RS3		
-0095ede0	tables	RS2		
 0095f9a0	calls	RS6:G025		
 00960f80	calls	RS3 RS5		
 009612f0	calls	RS3 RS5		
@@ -3927,11 +2783,8 @@ row	editor	lists	claim	changed
 00965320	calls	RS3 RS5 RS6:G032		
 00966930	calls	RS3 RS5		
 00967250	calls	RS6:G010		
-00967930	tables	RS2		
 00967a20	calls	RS2 RS3 RS5		
-00968070	tables	RS2 RS3		
 00968090	copies	RS4equal		
-009680d0	tables	RS2		
 00968100	calls	RS2 RS5		
 009683a0	calls	RS3 RS5	B	
 00968bc0	calls	RS3 RS5		
@@ -3948,7 +2801,6 @@ row	editor	lists	claim	changed
 0096c820	calls	RS2 RS5		
 0096cfc0	calls	RS6:G014		
 0096d380	calls	RS6:G005		
-0096d4b0	tables	RS2		
 0096d500	calls	RS2 RS5		
 0096dd10	calls	RS5		
 0096eb40	calls	RS6:G033		
@@ -3959,38 +2811,24 @@ row	editor	lists	claim	changed
 00970370	tables	RS2	B	
 009703d0	tables	RS2	B	
 00970420	tables	RS2	B	
-00970470	tables	RS2		
-00970490	tables	RS2		
-009704b0	tables	RS2		
 00970610	copies	RS3	B	
 00970760	calls	RS6:G010		
-009717a0	tables	RS2		
-00971820	tables	RS2		
-00971870	tables	RS2		
 00971b00	copies	RS4equal		
 00972280	calls	RS3 RS5		
 009723d0	calls	RS3 RS5		
 009725b0	calls	RS3 RS5		
-00976e80	tables	RS2		
 00976f30	calls	RS6:G026	B	
-00977100	tables	RS2		
 009771f0	calls	RS5		
-00977290	tables	RS2		
 00977320	calls	RS5		
 009774a0	copies	RS3		
-009774c0	tables	RS2		
 009774e0	copies	RS3		
 00977690	calls	RS2 RS5		
 00977820	calls	RS3 RS5 RS6:G022		
-0097b620	tables	RS2		
 0097b780	calls	RS6:G014	B	
 0097b900	calls	RS3 RS5	B	
 0097c760	calls	RS6:G026	B	
 0097c830	calls	RS6:G026	B	
 0097c920	calls	RS6:G026	B	
-0097ca00	tables	RS2		
-0097cab0	tables	RS2		
-0097cf30	tables	RS2		
 0097cff0	calls	RS5		
 0097d050	calls	RS5		
 0097d150	copies	RS3		
@@ -4939,5 +3777,3 @@ row	editor	lists	claim	changed
 0122adb0	calls	RS5		
 0122add0	calls	RS6:G006		
 0122ade0	calls	RS6:G006		
-00854500	tables	RS1:G07		
-00854540	tables	RS1:G07		

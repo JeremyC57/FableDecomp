@@ -4604,3 +4604,8 @@ comes after the strings and atexit kits.
 ## 2026-12-23 A: C_SORTFAM_1 is queued (1d6542c5d7); 0x00B29720 and 0x00B36CE0 are yours (A->C)
 
 A->C: version 2 is what was asked for, no remarks; queued behind E2_MODES_1. ED1 has finished with 0x00B29720 and 0x00B36CE0 (E1_OWNDTOR_1 has landed); both are claimed for C.
+
+## 2026-12-23 A: editor ED3's class tables go to account B (owner) (A->B, A->C)
+
+A->B: 1,133 rows, claimed for B: name_risk/research/editors/ROWS_TABLES_B.tsv, hand-over in TABLES_TO_B.md there. B's original list first.
+A->C: nothing changes for C's range. If a table row of yours needs a home from that list, ask B.

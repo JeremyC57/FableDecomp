@@ -1,0 +1,1134 @@
+row	editor	lists	claim	changed
+004109a0	tables	RS2		
+00410ac0	tables	RS2		
+00410be0	tables	RS2		
+0041ab40	tables	RS2		
+0041b800	tables	RS2		
+0041b870	tables	RS2		
+0041c760	tables	RS2 RS3		
+00457a83	tables	RS2		
+00457b8b	tables	RS2		
+004859ad	tables	RS2 RS6:G033		
+004861c3	tables	RS2 RS3		
+004ab710	tables	RS2 RS6:G001		
+004b8d70	tables	RS2		
+004c00e0	tables	RS2		
+004c5d80	tables	RS2 RS3		
+004cc3f0	tables	RS2		
+004d2b2a	tables	RS2		
+004d369b	tables	RS2		
+004d3a03	tables	RS2		
+004d3a73	tables	RS2		
+004d3ab5	tables	RS2		
+004d3af4	tables	RS2		
+004d3b41	tables	RS2		
+004d3b9f	tables	RS2		
+004d3d0e	tables	RS2		
+004d3f10	tables	RS2		
+004d3f4d	tables	RS2		
+004d40bf	tables	RS2		
+004d416d	tables	RS2		
+004d41f6	tables	RS2		
+004d4260	tables	RS2		
+004d42b2	tables	RS2		
+004d43b9	tables	RS2		
+004d45c7	tables	RS2		
+004d486f	tables	RS2		
+004d49dd	tables	RS2 RS6:G002		
+004d4eef	tables	RS2		
+004d4f94	tables	RS2		
+004d51c8	tables	RS2		
+004d537c	tables	RS2 RS4equal		
+004d545a	tables	RS2		
+004d5472	tables	RS2 RS3		
+004d5476	tables	RS2 RS3		
+004d5482	tables	RS2		
+004d5500	tables	RS2		
+004d5518	tables	RS2		
+004d5575	tables	RS2		
+004d5769	tables	RS2		
+004d5b2c	tables	RS2		
+004d5efb	tables	RS2		
+004d60e5	tables	RS2		
+004d6320	tables	RS2 RS4equal		
+004d6379	tables	RS2		
+004d63ba	tables	RS2		
+004d656f	tables	RS2		
+004d6760	tables	RS2		
+004d7b3f	tables	RS2 RS3		
+004d7d62	tables	RS2 RS3		
+004d7d7e	tables	RS2		
+004d7dbc	tables	RS2 RS3		
+004d7de2	tables	RS2		
+004d7e20	tables	RS2 RS3		
+004d7e90	tables	RS2 RS3		
+004d7f5f	tables	RS2 RS3		
+004d7ff6	tables	RS2		
+004d8036	tables	RS2 RS3		
+004d812a	tables	RS2		
+004d8177	tables	RS2 RS3		
+004d8193	tables	RS2		
+004d81ca	tables	RS2		
+004d833e	tables	RS2 RS3		
+004d83bd	tables	RS2		
+004d8466	tables	RS2 RS3		
+004d852b	tables	RS2 RS3		
+004d85aa	tables	RS2		
+004d85e3	tables	RS2		
+004d861c	tables	RS2		
+004d8655	tables	RS2 RS3		
+004d86d4	tables	RS2 RS3		
+004d87fc	tables	RS2 RS3		
+004d8896	tables	RS2		
+004d88d6	tables	RS2 RS3		
+004d895f	tables	RS2 RS3		
+004d8998	tables	RS2 RS3		
+004d8b3c	tables	RS2		
+004d8b82	tables	RS2 RS3		
+004d8bc5	tables	RS2 RS3		
+004d8c27	tables	RS2		
+004d8c6b	tables	RS2 RS3		
+004d8cf4	tables	RS2 RS3		
+004d8dbc	tables	RS2		
+004d8e34	tables	RS2		
+004d8e70	tables	RS2		
+004d8ea9	tables	RS2 RS3		
+004d8fdd	tables	RS2		
+004d9021	tables	RS2 RS3		
+004d90aa	tables	RS2 RS3		
+004d9305	tables	RS2		
+004d9384	tables	RS2 RS3		
+004d9449	tables	RS2 RS3		
+004d952b	tables	RS2 RS3		
+004d9564	tables	RS2 RS3		
+004d959d	tables	RS2		
+004d95cf	tables	RS2 RS3		
+004d95eb	tables	RS2		
+004d96b7	tables	RS2 RS3		
+004d9740	tables	RS2 RS3		
+004d992b	tables	RS2 RS3		
+004da987	tables	RS2 RS4equal		
+004da9af	tables	RS2 RS4equal		
+004da9d7	tables	RS2		
+004daa54	tables	RS2 RS4equal		
+004daa7c	tables	RS2 RS4equal		
+004daaa4	tables	RS2 RS4equal		
+004daacc	tables	RS2 RS4equal		
+004daaf4	tables	RS2 RS4equal		
+004dab1c	tables	RS2 RS4equal		
+004dab44	tables	RS2 RS4equal		
+004dab6c	tables	RS2 RS4equal		
+004dab94	tables	RS2 RS4equal		
+004dabbc	tables	RS2		
+004dac1a	tables	RS2		
+004dac36	tables	RS2 RS4equal		
+004dac61	tables	RS2 RS4equal		
+004dac82	tables	RS2 RS4equal		
+004dacad	tables	RS2 RS4equal		
+004dacd5	tables	RS2 RS4equal		
+004dacfd	tables	RS2 RS4equal		
+004dad2a	tables	RS2 RS4equal		
+004dad52	tables	RS2 RS4equal		
+004dad7a	tables	RS2 RS4equal		
+004dada2	tables	RS2 RS4equal		
+004dadcd	tables	RS2 RS4equal		
+004dadf5	tables	RS2 RS4equal		
+004dae20	tables	RS2 RS4equal		
+004dae4d	tables	RS2 RS4equal		
+004dae81	tables	RS2 RS4equal		
+004daea9	tables	RS2		
+004dafa2	tables	RS2 RS4equal		
+004db024	tables	RS2		
+004db03c	tables	RS2 RS3		
+004db085	tables	RS2 RS4equal		
+004db23d	tables	RS2 RS4equal		
+004db265	tables	RS2 RS4equal		
+004db28d	tables	RS2 RS4equal		
+004db366	tables	RS2		
+004db433	tables	RS2		
+004db4d7	tables	RS2		
+004db575	tables	RS2 RS4equal		
+004dbfaf	tables	RS2		
+004dbfe8	tables	RS2		
+004dc021	tables	RS2 RS3		
+004dc03d	tables	RS2		
+004dc082	tables	RS2		
+004dc0bb	tables	RS2		
+004dc0f4	tables	RS2		
+004dc12d	tables	RS2		
+004dc166	tables	RS2		
+004dc19f	tables	RS2		
+004dc1d8	tables	RS2		
+004dc211	tables	RS2		
+004dc24a	tables	RS2		
+004dc2a0	tables	RS2		
+004dc2f5	tables	RS2		
+004dc32e	tables	RS2		
+004dc367	tables	RS2		
+004dc3a0	tables	RS2		
+004dc3d9	tables	RS2		
+004dc412	tables	RS2		
+004dc44b	tables	RS2		
+004dc484	tables	RS2		
+004dc4bd	tables	RS2		
+004dc4f6	tables	RS2		
+004dc52f	tables	RS2		
+004dc568	tables	RS2		
+004dc5ab	tables	RS2		
+004dc63d	tables	RS2 RS3		
+004dc659	tables	RS2		
+004dc69e	tables	RS2		
+004dc71b	tables	RS2		
+004dc805	tables	RS2		
+004dca3a	tables	RS2		
+004dca62	tables	RS2		
+004dca91	tables	RS2		
+004dcae9	tables	RS2		
+004dcb20	tables	RS2		
+004dcc0b	tables	RS2		
+004dcc44	tables	RS2		
+004dcc7d	tables	RS2		
+004dcd88	tables	RS2		
+004dce6f	tables	RS2 RS3		
+004dcec1	tables	RS2 RS3		
+004dcedd	tables	RS2 RS6:G007		
+004dcf8b	tables	RS2		
+004dda37	tables	RS2		
+004dda7f	tables	RS2 RS3		
+004ddaed	tables	RS2		
+004de6b6	tables	RS2		
+004de742	tables	RS2		
+004de839	tables	RS2		
+004dea77	tables	RS2		
+004deaef	tables	RS2 RS3		
+004debd4	tables	RS2		
+004debff	tables	RS2		
+004ded6f	tables	RS2		
+004defa7	tables	RS2		
+004df14b	tables	RS2		
+004df2d4	tables	RS2		
+004e0350	tables	RS2		
+004e0398	tables	RS2		
+004e079c	tables	RS2		
+004e0afb	tables	RS2		
+004e0bda	tables	RS2 RS3		
+004e0bf6	tables	RS2		
+004e0c61	tables	RS2		
+004e0cdf	tables	RS2		
+004e183a	tables	RS2 RS3		
+004e1856	tables	RS2		
+004e2250	tables	RS2		
+004e30e7	tables	RS2		
+004e339f	tables	RS2 RS3		
+004e33bb	tables	RS2 RS6:G007		
+004e3401	tables	RS2		
+004e3cd7	tables	RS2		
+004e48c3	tables	RS2 RS3		
+004e5f18	tables	RS2		
+004e748a	tables	RS2		
+004e764a	tables	RS2		
+004e7683	tables	RS2 RS3		
+004e769f	tables	RS2 RS6:G007		
+004e7cc3	tables	RS2		
+004e7d7b	tables	RS2 RS3		
+0052cc50	tables	RS2		
+0052cca0	tables	RS2		
+0052d770	tables	RS2		
+0052e830	tables	RS2		
+0053d150	tables	RS2		
+0053d170	tables	RS2 RS6:G018		
+0053f120	tables	RS2		
+00540e10	tables	RS2		
+00541350	tables	RS2		
+005415f0	tables	RS2		
+00541870	tables	RS2		
+00542330	tables	RS2		
+00543a80	tables	RS2		
+00543a90	tables	RS2		
+00543b30	tables	RS2		
+00543cf0	tables	RS2		
+00544010	tables	RS2		
+005440b0	tables	RS2		
+00545720	tables	RS2		
+005460a0	tables	RS2 RS3		
+005460c0	tables	RS2		
+005465d0	tables	RS2		
+00546660	tables	RS2		
+00546b00	tables	RS2		
+00546c20	tables	RS2		
+00546d30	tables	RS2		
+00546f00	tables	RS2		
+00546f40	tables	RS2		
+00547260	tables	RS2		
+005474c0	tables	RS2		
+00547600	tables	RS2		
+00547ab0	tables	RS2		
+00548350	tables	RS2		
+005483c0	tables	RS2		
+00549230	tables	RS2		
+0054c1d0	tables	RS2		
+0054c360	tables	RS2		
+0054e0b0	tables	RS2		
+0054e3d0	tables	RS2		
+0054e450	tables	RS2		
+0054e4f0	tables	RS2		
+0054e580	tables	RS2 RS3		
+0054ea60	tables	RS2		
+0054f5c0	tables	RS2		
+0054ff70	tables	RS2		
+0054ff80	tables	RS2		
+00550030	tables	RS2 RS3		
+00550190	tables	RS2 RS3		
+00550230	tables	RS2		
+00550be0	tables	RS2		
+00550c30	tables	RS2 RS3		
+00550d50	tables	RS2		
+005517e0	tables	RS2		
+005545d0	tables	RS2		
+00555180	tables	RS2		
+005551d0	tables	RS2		
+00555eb0	tables	RS2		
+005562f0	tables	RS2 RS3		
+00556350	tables	RS2		
+00557360	tables	RS2		
+00558b30	tables	RS2		
+00558bc0	tables	RS2		
+00558d30	tables	RS2		
+00558fd0	tables	RS2 RS6:G006		
+00559020	tables	RS2 RS6:G006		
+00559030	tables	RS2 RS6:G006		
+00559040	tables	RS2 RS6:G006		
+00559360	tables	RS2		
+00559520	tables	RS2		
+005595c0	tables	RS2 RS3		
+00559830	tables	RS2		
+00559a10	tables	RS2		
+0055a5b0	tables	RS2		
+0055a9c0	tables	RS2		
+0055aa20	tables	RS2		
+0055aba0	tables	RS2 RS6:G006		
+0055ac70	tables	RS2 RS3		
+0055b460	tables	RS2		
+0055b4c0	tables	RS2		
+0055b760	tables	RS2		
+0055ba20	tables	RS2		
+0055ba80	tables	RS2		
+0055bc30	tables	RS2		
+0055c4a0	tables	RS2 RS3		
+0055c600	tables	RS2		
+00562ec0	tables	RS2		
+00562ff0	tables	RS2		
+0056a740	tables	RS2 RS3 RS6:G018		
+0056ac80	tables	RS2		
+0056e410	tables	RS2 RS3 RS6:G018		
+0057832d	tables	RS2		
+00578797	tables	RS2		
+0057a28b	tables	RS2 RS3 RS6:G019		
+0057cdb5	tables	RS2		
+00580371	tables	RS2		
+005b320f	tables	RS2 RS3		
+005c39f0	tables	RS2 RS3		
+005cd074	tables	RS2		
+005da6a0	tables	RS2		
+005ded00	tables	RS2 RS3		
+005df690	tables	RS2 RS3		
+005df6b0	tables	RS2 RS3 RS4equal		
+005df750	tables	RS2		
+005df7f0	tables	RS2 RS3		
+005df890	tables	RS2 RS3		
+005df930	tables	RS2 RS3		
+005dfe90	tables	RS2 RS3		
+005e0030	tables	RS2 RS3		
+005e9aa0	tables	RS2		
+005eda30	tables	RS2 RS6:G019		
+00606d20	tables	RS2		
+006259e0	tables	RS2		
+00625a20	tables	RS2		
+00628610	tables	RS2 RS3 RS6:G019		
+0062d890	tables	RS2		
+0062dad0	tables	RS2		
+0062dbc0	tables	RS2		
+0062dca0	tables	RS2		
+0062dd80	tables	RS2		
+0062de60	tables	RS2		
+0062df40	tables	RS2		
+0062e020	tables	RS2		
+0062ed20	tables	RS2 RS3		
+0062f2c0	tables	RS2 RS4equal		
+006398b0	tables	RS2		
+0063a230	tables	RS2		
+00640f00	tables	RS2		
+00640f80	tables	RS2		
+00641480	tables	RS2		
+006420f0	tables	RS2		
+00642670	tables	RS2 RS3 RS6:G019		
+0065b598	tables	RS2		
+0066126b	tables	RS2 RS3		
+0066ac80	tables	RS2		
+00684420	tables	RS2		
+00685f80	tables	RS2		
+00692230	tables	RS2 RS4equal		
+006922c0	tables	RS2 RS4equal		
+00693ef0	tables	RS2		
+00695480	tables	RS2		
+006954f0	tables	RS2		
+00695560	tables	RS2		
+00695640	tables	RS2 RS3		
+00695710	tables	RS2		
+00695760	tables	RS2 RS3		
+0069f1f0	tables	RS2 RS6:G001		
+0069f230	tables	RS2		
+006a0880	tables	RS2		
+006a0c50	tables	RS2		
+006a0e80	tables	RS2		
+006a0ef0	tables	RS2		
+006aed80	tables	RS2		
+006af740	tables	RS2		
+006b0730	tables	RS2		
+006b1070	tables	RS2		
+006b1080	tables	RS2		
+006b13c0	tables	RS2		
+006babd0	tables	RS2		
+006c1bc0	tables	RS2 RS3 RS6:G033		
+006c9a10	tables	RS2 RS6:G003		
+006c9fe0	tables	RS2		
+006cc170	tables	RS2		
+006cc1e0	tables	RS2		
+006cd7f0	tables	RS2 RS3 RS6:G019		
+006cf1d0	tables	RS2		
+006d4730	tables	RS2 RS3 RS6:G019		
+006d4e10	tables	RS2		
+006dd8f0	tables	RS2		
+006ddb80	tables	RS2		
+006df7c0	tables	RS2		
+006df8c0	tables	RS2		
+006dfb90	tables	RS2		
+006dfc50	tables	RS2		
+006dfcb0	tables	RS2		
+006e27e0	tables	RS2		
+006e2cb0	tables	RS2		
+006e4690	tables	RS2		
+006f5530	tables	RS2 RS4equal		
+006f5690	tables	RS2 RS4equal		
+006f5790	tables	RS2 RS4equal		
+006f5a40	tables	RS2 RS4equal		
+006f5a70	tables	RS2 RS4equal		
+006f5b00	tables	RS2 RS4equal		
+006f5b20	tables	RS2 RS4equal		
+006f5b50	tables	RS2 RS4equal		
+006f5c10	tables	RS2		
+006f7e40	tables	RS2 RS3		
+006f8110	tables	RS2 RS3		
+006f81a0	tables	RS2 RS3		
+006f8210	tables	RS2		
+006f8390	tables	RS2		
+006f8500	tables	RS2		
+006f8830	tables	RS2		
+006f88e0	tables	RS2		
+006f8940	tables	RS2		
+006f8980	tables	RS2		
+00702aa0	tables	RS2		
+00702bf0	tables	RS2 RS3		
+00709970	tables	RS2 RS3 RS6:G019		
+0070a520	tables	RS2		
+007186e0	tables	RS2 RS3		
+00718790	tables	RS2 RS3		
+0071a670	tables	RS2		
+0071a810	tables	RS2 RS6:G007		
+0071afe0	tables	RS2		
+0071b100	tables	RS2 RS6:G019		
+007223b0	tables	RS2 RS3 RS6:G019		
+00722540	tables	RS2		
+00723400	tables	RS2		
+00723f90	tables	RS2		
+00723fd0	tables	RS2		
+00724f50	tables	RS2		
+00725ef0	tables	RS2		
+00727200	tables	RS2		
+0072a630	tables	RS2 RS4equal		
+0072a680	tables	RS2		
+0072a730	tables	RS2		
+0072c6e0	tables	RS2		
+0072da40	tables	RS2 RS3 RS6:G019		
+0072e690	tables	RS2		
+0072e6c0	tables	RS2		
+0072f040	tables	RS2		
+00731310	tables	RS2 RS3 RS6:G019		
+007315f0	tables	RS2		
+00731610	tables	RS2 RS3		
+00731a00	tables	RS2 RS3		
+00731a50	tables	RS2 RS3		
+00731d40	tables	RS2		
+00731db0	tables	RS2		
+00735340	tables	RS2		
+00739d20	tables	RS2 RS3 RS6:G019		
+0073aea0	tables	RS2		
+0073b110	tables	RS2		
+0073b120	tables	RS2		
+007442b0	tables	RS2 RS3 RS6:G019		
+007445e0	tables	RS2		
+007462d0	tables	RS2 RS3 RS6:G019		
+00747820	tables	RS2 RS6:G007		
+007495b0	tables	RS2 RS3 RS6:G020		
+00749a50	tables	RS2 RS3		
+00749a70	tables	RS2		
+0074aa00	tables	RS2		
+0074dd20	tables	RS2		
+0074ddf0	tables	RS2 RS3		
+0074df80	tables	RS2		
+0074e6b0	tables	RS2		
+007509a0	tables	RS2		
+00750a60	tables	RS2 RS3		
+00750cd0	tables	RS2		
+007512a0	tables	RS2 RS3 RS6:G020		
+00753170	tables	RS2		
+00753290	tables	RS2		
+00755460	tables	RS2 RS3 RS6:G020		
+00757680	tables	RS2		
+00759550	tables	RS2 RS3 RS6:G020		
+0075a480	tables	RS2		
+0075aa80	tables	RS2		
+0075c020	tables	RS2 RS3 RS6:G020		
+0075c950	tables	RS2 RS3		
+0075d8f0	tables	RS2		
+00765810	tables	RS2 RS3 RS6:G020		
+007676a0	tables	RS2		
+0076c790	tables	RS2 RS3 RS6:G020		
+0076d930	tables	RS2		
+0076d980	tables	RS2 RS3		
+0076e620	tables	RS2		
+00770aa0	tables	RS2 RS6:G020		
+00770e50	tables	RS2		
+007710a0	tables	RS2		
+007710f0	tables	RS2 RS3		
+00771120	tables	RS2 RS3		
+00771140	tables	RS2		
+007711e0	tables	RS2 RS3		
+00771200	tables	RS2		
+00771250	tables	RS2 RS3		
+00771360	tables	RS2		
+00771a90	tables	RS2		
+00771f10	tables	RS2 RS3 RS6:G020		
+00771f30	tables	RS2		
+007720c0	tables	RS2		
+00778860	tables	RS2 RS3		
+00778fa0	tables	RS2		
+007795a0	tables	RS2		
+00779990	tables	RS2 RS3 RS6:G020		
+00779ca0	tables	RS2		
+00779cd0	tables	RS2		
+0077b290	tables	RS2		
+0077b2d0	tables	RS2		
+0077b6b0	tables	RS2 RS6:G007		
+0077b9f0	tables	RS2		
+0077bd20	tables	RS2 RS6:G007		
+0077be80	tables	RS2		
+0077c2a0	tables	RS2 RS6:G007		
+0077c440	tables	RS2		
+0077c480	tables	RS2		
+0077c7e0	tables	RS2 RS6:G007		
+0077c920	tables	RS2		
+0077d140	tables	RS2		
+0077f570	tables	RS2		
+0077f5c0	tables	RS2		
+0077fed0	tables	RS2 RS3 RS6:G020		
+00780070	tables	RS2		
+00781da0	tables	RS2		
+00781df0	tables	RS2		
+00782700	tables	RS2 RS3 RS6:G020		
+00782b20	tables	RS2 RS3		
+007837c0	tables	RS2		
+00784bd0	tables	RS2		
+00784ce0	tables	RS2 RS3 RS6:G020		
+00785110	tables	RS2		
+007865e0	tables	RS2 RS4		
+007874c0	tables	RS2		
+007876d0	tables	RS2		
+00787750	tables	RS2		
+00787a40	tables	RS2		
+00787dbc	tables	RS2		
+00787ddc	tables	RS2		
+0078918d	tables	RS2		
+007894d3	tables	RS2 RS3		
+0078c080	tables	RS2		
+0078db00	tables	RS2 RS3 RS6:G020		
+007941d0	tables	RS2		
+00794ac0	tables	RS2		
+00798310	tables	RS2 RS3		
+00798570	tables	RS2		
+00798620	tables	RS2		
+00798cc0	tables	RS2 RS3 RS6:G020		
+00798e70	tables	RS2		
+0079a6e0	tables	RS2		
+0079bdf0	tables	RS2		
+0079c240	tables	RS2		
+0079c570	tables	RS2		
+0079d110	tables	RS2		
+0079dc90	tables	RS2 RS3 RS6:G020		
+007a07f0	tables	RS2		
+007a4090	tables	RS2 RS3 RS6:G020		
+007a43a0	tables	RS2		
+007a50f0	tables	RS2		
+007a54a0	tables	RS2		
+007a62d0	tables	RS2		
+007a6df0	tables	RS2 RS3		
+007a73f0	tables	RS2		
+007a9800	tables	RS2 RS3 RS6:G020		
+007a9d60	tables	RS2 RS4		
+007ab5e0	tables	RS2 RS3 RS6:G020		
+007ad6d0	tables	RS2		
+007ada80	tables	RS2 RS3		
+007adaa0	tables	RS2		
+007aefd0	tables	RS2		
+007af870	tables	RS2 RS3		
+007aff50	tables	RS2 RS3 RS6:G020		
+007aff70	tables	RS2		
+007b0150	tables	RS2		
+007b0800	tables	RS2		
+007b45a0	tables	RS2		
+007b5b40	tables	RS2		
+007b5ba0	tables	RS2		
+007b62e0	tables	RS2 RS3 RS6:G020		
+007b6610	tables	RS2		
+007b6a80	tables	RS2 RS6:G020		
+007b7a70	tables	RS2		
+007babc0	tables	RS2		
+007bad00	tables	RS2 RS3		
+007bad20	tables	RS2		
+007bad80	tables	RS2 RS3		
+007bae00	tables	RS2		
+007bb800	tables	RS2		
+007bba30	tables	RS2		
+007bbb35	tables	RS2		
+007bbc65	tables	RS2		
+007bd80a	tables	RS2		
+007be696	tables	RS2 RS6:G020		
+007bee10	tables	RS2		
+007bf2b0	tables	RS2		
+007c2ce0	tables	RS2		
+007c2cf0	tables	RS2 RS3		
+007c30e0	tables	RS2		
+007c3e70	tables	RS2 RS3 RS6:G020		
+007c3f10	tables	RS2		
+007c4bd0	tables	RS2		
+007c53d0	tables	RS2 RS3 RS6:G020		
+007c5560	tables	RS2		
+007c5660	tables	RS2		
+007c66b0	tables	RS2 RS3 RS6:G020		
+007c66f0	tables	RS2		
+007c78c0	tables	RS2		
+007c7960	tables	RS2		
+007c8100	tables	RS2 RS3 RS6:G020		
+007c81b0	tables	RS2		
+007c8560	tables	RS2		
+007c8760	tables	RS2		
+007c87f0	tables	RS2		
+007c95c0	tables	RS2 RS3 RS6:G020		
+007c9eb0	tables	RS2 RS3		
+007ca830	tables	RS2		
+007ca8e0	tables	RS2		
+007cbd80	tables	RS2 RS3 RS6:G020		
+007cbda0	tables	RS2		
+007cbea0	tables	RS2 RS3		
+007cbf60	tables	RS2		
+007cc7d0	tables	RS2		
+007cc990	tables	RS2 RS3 RS6:G020		
+007cca90	tables	RS2 RS4		
+007cdc20	tables	RS2		
+007ce1b0	tables	RS2 RS3 RS6:G020		
+007cf0b0	tables	RS2		
+007cf390	tables	RS2 RS3		
+007db280	tables	RS2		
+007dcf90	tables	RS2		
+007df2e0	tables	RS2 RS3		
+007df610	tables	RS2		
+007dfad0	tables	RS2 RS3 RS6:G020		
+007dfaf0	tables	RS2		
+007dfb20	tables	RS2 RS6:G007		
+007dfe20	tables	RS2		
+007dfee0	tables	RS2		
+007e0600	tables	RS2 RS3 RS6:G021		
+007e0b00	tables	RS2 RS3		
+007e0b50	tables	RS2		
+007e0b90	tables	RS2		
+007e1180	tables	RS2 RS3		
+007e1aa0	tables	RS2 RS3		
+007e1ac0	tables	RS2		
+007e2450	tables	RS2		
+007e24b0	tables	RS2 RS3 RS6:G021		
+007e24d0	tables	RS2		
+007e25c0	tables	RS2 RS3		
+007e25e0	tables	RS2		
+007e2710	tables	RS2 RS3		
+007e2760	tables	RS2		
+007e2d70	tables	RS2		
+007e3350	tables	RS2 RS3 RS6:G021		
+007e3370	tables	RS2		
+007e37a0	tables	RS2 RS3		
+007e5920	tables	RS2 RS3		
+007e5970	tables	RS2		
+007e5b10	tables	RS2 RS3		
+007e5f00	tables	RS2 RS6:G007		
+007e7010	tables	RS2 RS3 RS6:G021		
+007e7640	tables	RS2		
+007ebdd0	tables	RS2		
+007ed450	tables	RS2		
+007ed4e0	tables	RS2		
+007ed700	tables	RS2		
+007ee010	tables	RS2		
+007ee7e0	tables	RS2 RS6:G032		
+007f05c0	tables	RS2		
+007f05f0	tables	RS2 RS3		
+007f0660	tables	RS2		
+007f06b0	tables	RS2		
+007f58e0	tables	RS2		
+007f5d00	tables	RS2 RS3		
+007fec60	tables	RS2		
+00800b90	tables	RS2		
+00842370	tables	RS2 RS6:G032		
+008424f0	tables	RS2 RS6:G032		
+00842570	tables	RS2 RS6:G032		
+008425e0	tables	RS2		
+008427e0	tables	RS2		
+008428b0	tables	RS2		
+00842960	tables	RS2 RS6:G032		
+00842a20	tables	RS2		
+00842c70	tables	RS2 RS6:G032		
+00842db0	tables	RS2		
+00842df0	tables	RS2		
+00842e40	tables	RS2		
+00843510	tables	RS2 RS6:G032		
+00843670	tables	RS2		
+00843700	tables	RS2		
+00843a80	tables	RS2		
+008440c0	tables	RS2 RS6:G032		
+00844140	tables	RS2		
+008441d0	tables	RS2		
+0084aae0	tables	RS2 RS3		
+0084ac40	tables	RS2		
+0084b240	tables	RS2		
+0084b300	tables	RS2		
+0084b330	tables	RS2		
+0084b540	tables	RS2		
+0084bd40	tables	RS2		
+0084be30	tables	RS2		
+0084c170	tables	RS2		
+0084c340	tables	RS2		
+0084c3e0	tables	RS2		
+0084c490	tables	RS2		
+0084c4e0	tables	RS2		
+0084c9a0	tables	RS2		
+00854610	tables	RS2		
+00854660	tables	RS2		
+008550c0	tables	RS2		
+008551c0	tables	RS2		
+00855b50	tables	RS2		
+00855b90	tables	RS2		
+00855be0	tables	RS2		
+00855d90	tables	RS2		
+00855e80	tables	RS2		
+00855ee0	tables	RS2		
+0085bb60	tables	RS2		
+0085bba0	tables	RS2		
+0085bc40	tables	RS2		
+0085bce0	tables	RS2		
+00860060	tables	RS2 RS6:G032		
+00865940	tables	RS2 RS6:G032		
+00867af0	tables	RS2		
+0087cdf0	tables	RS2		
+0087cec0	tables	RS2		
+0087e7a0	tables	RS2 RS6:G032		
+008ab9d0	tables	RS2 RS6:G032		
+008adfe0	tables	RS2 RS6:G004		
+008ae160	tables	RS2 RS4equal RS6:G021		
+008ae1b0	tables	RS2		
+008ae280	tables	RS2 RS3		
+008ae2a0	tables	RS2		
+008ae330	tables	RS2		
+008b6520	tables	RS2		
+008b7f80	tables	RS2		
+008b7ff0	tables	RS2		
+008b80e0	tables	RS2		
+008b8110	tables	RS2		
+008b81e0	tables	RS2		
+008b8260	tables	RS2		
+008b8310	tables	RS2		
+008b84e0	tables	RS2		
+008b8540	tables	RS2		
+008b8560	tables	RS2		
+008b85d0	tables	RS2		
+008b8740	tables	RS2		
+008b87c0	tables	RS2 RS3		
+008b88a0	tables	RS2		
+008b8900	tables	RS2		
+008b9110	tables	RS2		
+008b9190	tables	RS2 RS4equal RS6:G021		
+008b91e0	tables	RS2		
+008bb2c0	tables	RS2		
+008bb5b0	tables	RS2		
+008bb610	tables	RS2		
+008bb670	tables	RS2		
+008bb7d0	tables	RS2		
+008bb830	tables	RS2		
+008bb890	tables	RS2		
+008bb8f0	tables	RS2		
+008bb9a0	tables	RS2		
+008bba50	tables	RS2		
+008bbab0	tables	RS2		
+008bbb40	tables	RS2		
+008bbba0	tables	RS2		
+008bbc00	tables	RS2		
+008bbc60	tables	RS2		
+008bbcc0	tables	RS2		
+008bbd80	tables	RS2		
+008bbf20	tables	RS2		
+008bbf90	tables	RS2 RS6:G004		
+008bc000	tables	RS2		
+008bc060	tables	RS2		
+008bc6d0	tables	RS2		
+008bc730	tables	RS2		
+008bcd60	tables	RS2		
+008bcdb0	tables	RS2		
+008bce10	tables	RS2		
+008bcf20	tables	RS2		
+008bd0b0	tables	RS2		
+008bd110	tables	RS2		
+008bd170	tables	RS2		
+008bd1c0	tables	RS2		
+008bd220	tables	RS2		
+008bd280	tables	RS2		
+008bd2e0	tables	RS2		
+008bd330	tables	RS2		
+008bd390	tables	RS2		
+008bd880	tables	RS2		
+008bdd00	tables	RS2		
+008bdfc0	tables	RS2		
+008be0d0	tables	RS2		
+008be130	tables	RS2		
+008be430	tables	RS2 RS4equal		
+008beb40	tables	RS2		
+008bfa40	tables	RS2		
+008bfa60	tables	RS2		
+008bfaa0	tables	RS2		
+008bfac0	tables	RS2		
+008bfb00	tables	RS2		
+008bfb20	tables	RS2		
+008bfb60	tables	RS2		
+008bfbc0	tables	RS2		
+008bfc20	tables	RS2		
+008bfc80	tables	RS2		
+008bfce0	tables	RS2		
+008bfd40	tables	RS2		
+008bfe00	tables	RS2		
+008c0300	tables	RS2		
+008c38b0	tables	RS2 RS4equal RS6:G021		
+008c3b50	tables	RS2 RS3		
+008c3bc0	tables	RS2		
+008c3d60	tables	RS2		
+008c5370	tables	RS2		
+008c5c90	tables	RS2		
+008c5cb0	tables	RS2		
+008c5d40	tables	RS2		
+008c5e40	tables	RS2		
+008c7d80	tables	RS2		
+008c91b0	tables	RS2		
+008c93e0	tables	RS2		
+008c96d0	tables	RS2 RS3		
+008c96f0	tables	RS2		
+008c9860	tables	RS2		
+008c98e0	tables	RS2		
+008c9930	tables	RS2		
+008c9d20	tables	RS2		
+008ca5a0	tables	RS2		
+008ca780	tables	RS2		
+008ca960	tables	RS2		
+008ca9e0	tables	RS2		
+008caad0	tables	RS2		
+008cab70	tables	RS2		
+008cbd50	tables	RS2		
+008cbee0	tables	RS2		
+008cc370	tables	RS2 RS6:G001		
+008cc4c0	tables	RS2		
+008cc5a0	tables	RS2		
+008ccc50	tables	RS2		
+008cccb0	tables	RS2		
+008ccd10	tables	RS2		
+008cdf90	tables	RS2		
+008cdff0	tables	RS2		
+008ce100	tables	RS2		
+008ce1b0	tables	RS2		
+008ce2f0	tables	RS2		
+008ce3c0	tables	RS2		
+008ce630	tables	RS2		
+008ce690	tables	RS2		
+008cecc0	tables	RS2		
+008ced20	tables	RS2		
+008ced50	tables	RS2		
+008ced90	tables	RS2		
+008cedd0	tables	RS2		
+008cee70	tables	RS2		
+008cef50	tables	RS2		
+008cf020	tables	RS2		
+008cf0f0	tables	RS2		
+008cf190	tables	RS2		
+008cf920	tables	RS2 RS4equal		
+008cf990	tables	RS2		
+008cfa10	tables	RS2 RS4equal		
+008cfae0	tables	RS2 RS3		
+008d5020	tables	RS2		
+008d5110	tables	RS2		
+008d5200	tables	RS2 RS6:G032		
+008d5280	tables	RS2 RS6:G032		
+008d60f0	tables	RS2		
+008d6320	tables	RS2		
+008d63f0	tables	RS2		
+008de650	tables	RS2		
+008dfef0	tables	RS2		
+008dff50	tables	RS2		
+008e08c0	tables	RS2		
+008e4420	tables	RS2		
+008e4490	tables	RS2		
+008e4560	tables	RS2		
+008e4770	tables	RS2		
+008e4800	tables	RS2 RS4equal RS6:G021		
+008e48d0	tables	RS2 RS4equal		
+008e4940	tables	RS2 RS4equal		
+008e4b80	tables	RS2 RS4equal		
+008e4d00	tables	RS2 RS3		
+008e4f20	tables	RS2		
+008e4f90	tables	RS2		
+008e6880	tables	RS2		
+008e8d00	tables	RS2		
+008ec210	tables	RS2		
+008ec6a0	tables	RS2		
+008ed650	tables	RS2 RS6:G032		
+008f2ac0	tables	RS2 RS3 RS6:G021		
+008f5020	tables	RS2		
+008f56a0	tables	RS2		
+008f56e0	tables	RS2		
+008f57f0	tables	RS2		
+008fd29b	tables	RS2 RS3		
+008fd30b	tables	RS2 RS4equal		
+008fd38f	tables	RS2 RS4equal		
+008fd3c7	tables	RS2 RS4equal		
+008fd62c	tables	RS2 RS4equal		
+008fd664	tables	RS2 RS4equal		
+008fd804	tables	RS2 RS4equal		
+008fd829	tables	RS2 RS4equal		
+008fd84e	tables	RS2 RS4equal		
+008fd8b2	tables	RS2 RS4equal		
+008fda5d	tables	RS2		
+008fdac8	tables	RS2 RS4equal		
+008fdaed	tables	RS2 RS4equal		
+008fdb12	tables	RS2 RS4equal		
+008fdb27	tables	RS2		
+008fdb55	tables	RS2 RS4equal		
+008fdb7d	tables	RS2 RS4equal		
+008fdd72	tables	RS2 RS4equal		
+008fde9e	tables	RS2 RS4equal		
+008fe06f	tables	RS2 RS4equal		
+008fe202	tables	RS2 RS4equal		
+008fe30c	tables	RS2 RS4equal		
+008fe331	tables	RS2 RS4equal		
+008fe3cd	tables	RS2 RS4equal		
+008fe616	tables	RS2 RS4equal		
+008fe65c	tables	RS2 RS4equal		
+008fe79e	tables	RS2 RS4equal		
+008fe7c3	tables	RS2 RS4equal		
+008fe7f0	tables	RS2 RS4equal		
+008fe862	tables	RS2		
+008fe8cb	tables	RS2 RS4equal		
+008fe8f0	tables	RS2 RS4equal		
+008feb3d	tables	RS2 RS4equal		
+008feb6b	tables	RS2 RS4equal		
+008febb3	tables	RS2 RS4equal		
+008fec21	tables	RS2		
+008fec9c	tables	RS2		
+008fed07	tables	RS2		
+008fed51	tables	RS2		
+008fee89	tables	RS2		
+008feed3	tables	RS2		
+008fef1d	tables	RS2 RS4equal		
+008fefb9	tables	RS2		
+008ff003	tables	RS2		
+008ff04d	tables	RS2		
+008ff09a	tables	RS2		
+008ff0e4	tables	RS2		
+008ff12e	tables	RS2		
+008ff1f8	tables	RS2		
+008ff38b	tables	RS2		
+008ff418	tables	RS2		
+008ff4a2	tables	RS2		
+008ff4ec	tables	RS2		
+008ff588	tables	RS2		
+008ff5d6	tables	RS2		
+008ff7e0	tables	RS2 RS4equal		
+008ff9f2	tables	RS2		
+008ffa3c	tables	RS2		
+008ffa86	tables	RS2		
+008ffad0	tables	RS2		
+008ffb1a	tables	RS2		
+008ffba4	tables	RS2		
+008ffbee	tables	RS2		
+008ffc78	tables	RS2		
+008ffcc2	tables	RS2 RS4equal		
+008ffcf0	tables	RS2 RS4equal		
+008ffd1e	tables	RS2		
+008ffd3a	tables	RS2		
+008ffd84	tables	RS2		
+008ffdce	tables	RS2		
+008ffed8	tables	RS2		
+008fff74	tables	RS2		
+008fffbe	tables	RS2		
+009000bc	tables	RS2		
+009000f2	tables	RS2 RS3		
+00900129	tables	RS2		
+00900173	tables	RS2		
+009001f2	tables	RS2		
+00900241	tables	RS2		
+009002a5	tables	RS2		
+0090032f	tables	RS2 RS4equal		
+00900412	tables	RS2		
+0090054e	tables	RS2		
+0090059c	tables	RS2		
+00900647	tables	RS2		
+009006c1	tables	RS2 RS3		
+00900760	tables	RS2 RS4equal		
+00900792	tables	RS2 RS4equal		
+009007f9	tables	RS2 RS4equal		
+0090085d	tables	RS2 RS4equal		
+009008c1	tables	RS2		
+0090090f	tables	RS2		
+0090095d	tables	RS2		
+009009a7	tables	RS2		
+00900a6d	tables	RS2		
+00900ab7	tables	RS2		
+00900bef	tables	RS2 RS4equal		
+00900c01	tables	RS2 RS4equal		
+00900c3b	tables	RS2 RS4equal		
+00900c76	tables	RS2 RS4equal		
+00900cf1	tables	RS2 RS4equal		
+00900d28	tables	RS2 RS4equal		
+00900d63	tables	RS2 RS4equal		
+00900e1e	tables	RS2		
+00900eec	tables	RS2		
+00900f5e	tables	RS2		
+00900fac	tables	RS2		
+0090107a	tables	RS2		
+009010c4	tables	RS2		
+0090110e	tables	RS2		
+00901226	tables	RS2		
+00901274	tables	RS2		
+009012c2	tables	RS2		
+00901310	tables	RS2		
+0090135e	tables	RS2		
+009013ac	tables	RS2		
+0090143e	tables	RS2		
+0090148c	tables	RS2		
+009015b9	tables	RS2		
+00901658	tables	RS2		
+009016d9	tables	RS2		
+00901734	tables	RS2		
+00901783	tables	RS2		
+0090181d	tables	RS2		
+00901867	tables	RS2		
+009018b8	tables	RS2		
+00901a18	tables	RS2 RS4equal		
+00901e85	tables	RS2		
+009026b5	tables	RS2 RS4equal		
+00902825	tables	RS2		
+00902873	tables	RS2 RS4equal		
+00902907	tables	RS2 RS4		
+0090292e	tables	RS2		
+00902d03	tables	RS2		
+00902d2f	tables	RS2		
+00902f71	tables	RS2		
+00902fe8	tables	RS2 RS4equal		
+00903095	tables	RS2		
+009030b9	tables	RS2 RS4equal		
+009030cb	tables	RS2		
+0090310e	tables	RS2		
+0090313f	tables	RS2 RS4equal		
+0090315b	tables	RS2 RS4equal		
+00903177	tables	RS2		
+009031ba	tables	RS2		
+009031de	tables	RS2 RS4equal		
+00903216	tables	RS2		
+00903383	tables	RS2		
+00906ac0	tables	RS2 RS4equal		
+00906b00	tables	RS2 RS4equal		
+00907320	tables	RS2		
+009073a0	tables	RS2		
+00907440	tables	RS2		
+00907f50	tables	RS2 RS4equal		
+00907fb0	tables	RS2 RS4equal RS6:G021		
+00910570	tables	RS2		
+00910c90	tables	RS2		
+009126c0	tables	RS2		
+00916710	tables	RS2		
+00918190	tables	RS2		
+00918230	tables	RS2		
+009182b0	tables	RS2		
+009182d0	tables	RS2		
+00918f70	tables	RS2		
+00923b90	tables	RS2		
+009250f0	tables	RS2		
+00925170	tables	RS2		
+009251e0	tables	RS2		
+00925250	tables	RS2 RS4equal		
+009252c0	tables	RS2 RS4equal		
+00925780	tables	RS2		
+00925920	tables	RS2		
+00925a90	tables	RS2		
+00925ad0	tables	RS2		
+00925b10	tables	RS2		
+00925b30	tables	RS2		
+00925b70	tables	RS2		
+00925b90	tables	RS2		
+00925bb0	tables	RS2		
+00925bf0	tables	RS2		
+00927c00	tables	RS2		
+00933f10	tables	RS2		
+00938a10	tables	RS2		
+0093afc0	tables	RS2 RS4		
+009405f0	tables	RS2		
+00945410	tables	RS2 RS6:G032		
+00947b70	tables	RS2		
+0094b380	tables	RS2		
+009533e0	tables	RS2		
+00953630	tables	RS2 RS6:G026		
+00953750	tables	RS2 RS4equal RS6:G022		
+00953780	tables	RS2 RS6:G004		
+009539e0	tables	RS2 RS6:G022		
+00953a40	tables	RS2		
+00953a80	tables	RS2		
+00953bc0	tables	RS2		
+00953d30	tables	RS2		
+00953d60	tables	RS2		
+00953df0	tables	RS2		
+00953eb0	tables	RS2		
+00957340	tables	RS2		
+00957370	tables	RS2		
+0095ca00	tables	RS2		
+0095cac0	tables	RS2		
+0095ede0	tables	RS2		
+00967930	tables	RS2		
+00968070	tables	RS2 RS3		
+009680d0	tables	RS2		
+0096d4b0	tables	RS2		
+00970470	tables	RS2		
+00970490	tables	RS2		
+009704b0	tables	RS2		
+009717a0	tables	RS2		
+00971820	tables	RS2		
+00971870	tables	RS2		
+00976e80	tables	RS2		
+00977100	tables	RS2		
+00977290	tables	RS2		
+009774c0	tables	RS2		
+0097b620	tables	RS2		
+0097ca00	tables	RS2		
+0097cab0	tables	RS2		
+0097cf30	tables	RS2		
+00854500	tables	RS1:G07		
+00854540	tables	RS1:G07		
