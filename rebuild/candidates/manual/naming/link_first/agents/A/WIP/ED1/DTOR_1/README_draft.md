@@ -65,7 +65,7 @@ would destroy an object without freeing its members. (RS5, group "own destructor
 
 **Counts.** RS5 "own destructors": 34 of the 123 edits of ED1's rows.
 
-**Checks.** CHECKS
+**Checks.** strict leaf and strict headers 34 of 34; pre-check passed, no tracker move; kit tests 34 of 34; call targets 210 read, 0 bad (22 go through stand-in names, as before); class tables with the gate's own comparison (step 6): 12 objects OK, 22 with HEAD's verdict unchanged, none worse; strong definitions 0 clashes; pk_all 0 gained that differ, 33 booked copies graded equal, 17 unreached copies without a home listed. The names the new objects leave open are all names of landed rows; four of them (0x00778D20, 0x0085D0A0, 0x00B18780, 0x00B29780) stand only in the row's Leaf line, not in self_symbols.tsv.
 
 **Not checked.** The behaviour tests are the landed ones, mostly models of the constructor; none calls the deleting destructor. The bytes and call targets above are the evidence.
 
