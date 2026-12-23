@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/a0/CInputProcessManager_AddInputProcess_00a0d4f0.cpp
++++ b/rebuild/src/compiled/00/a0/CInputProcessManager_AddInputProcess_00a0d4f0.cpp
+@@ -17,9 +17,9 @@
+     SProcessNode_00a0d4f0* m_pLast;                // +0x08
+     long                   m_count;                // +0x0c
+-    void AddInputProcess(CInputProcessBase* process);
++    protected: void AddInputProcess(class CAInputProcess & process); public:
+ };
+ 
+-void CInputProcessManager::AddInputProcess(CInputProcessBase* process)
+-{
++void CInputProcessManager::AddInputProcess(class CAInputProcess & process_)
++{ struct CInputProcessBase * process = (struct CInputProcessBase *)&process_;
+     SProcessNode_00a0d4f0* node = &process->m_node;
+     node->m_pNext = 0;

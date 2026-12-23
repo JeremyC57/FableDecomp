@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/9f/CResourceBank_FrameEnd_009fc430.cpp
++++ b/rebuild/src/compiled/00/9f/CResourceBank_FrameEnd_009fc430.cpp
+@@ -8,4 +8,5 @@
+ // each). engine/CResourceList.h: +0x2C ulong CurrentFrame, +0x38 ulong UnloadedThisFrame. Both lists
+ // step their frame counter and clear this frame's unload tally.
++#include "engine/CResourceBank.h"
+ #include "engine/CResourceList.h"
+ 
+@@ -20,10 +21,10 @@
+     CResourceList_Methods ResourceList;     // +0x04
+     CResourceList_Methods LoadingQueue;     // +0x40
+-    void FrameEnd();
+ };
+ 
+-void CResourceBank_Retail::FrameEnd()
++void CResourceBank::FrameEnd()
+ {
+-    this->ResourceList.FrameEnd();
+-    this->LoadingQueue.FrameEnd();
++    CResourceBank_Retail* const self = (CResourceBank_Retail*)this;
++    self->ResourceList.FrameEnd();
++    self->LoadingQueue.FrameEnd();
+ }
+\ No newline at end of file

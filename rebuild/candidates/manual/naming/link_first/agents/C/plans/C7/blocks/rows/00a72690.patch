@@ -1,0 +1,45 @@
+--- a/rebuild/src/compiled/00/a7/CSkeletalMorphEntryVector_pushback_00a72690.cpp
++++ b/rebuild/src/compiled/00/a7/CSkeletalMorphEntryVector_pushback_00a72690.cpp
+@@ -10,9 +10,10 @@
+ // the dead `x` argument slot.
+ #include "fable_compiler.h"
++namespace std { template <class> class allocator; }
+ class CCharString { public:
+     void* m_pData;
+     CCharString(const CCharString& other);  // 0x0099EC30
+ };
+-struct SSkeletalMorphEntry {                // 20 bytes
++class C3DHelperPoint; namespace std { template <class, class> struct pair; template <> struct pair<class CCharString, class C3DHelperPoint> {                // 20 bytes
+     CCharString   m_name;                   // +0x00
+     long          m_04;                     // +0x04
+@@ -20,17 +21,16 @@
+     long          m_0c;                     // +0x0c
+     long          m_10;                     // +0x10
+-    FABLE_FORCEINLINE SSkeletalMorphEntry(const SSkeletalMorphEntry& o)
++    FABLE_FORCEINLINE pair(const pair& o)
+         : m_name(o.m_name), m_04(o.m_04), m_08(o.m_08), m_0c(o.m_0c), m_10(o.m_10) {}
+-};
+-struct __false_type { __false_type() {} };  // empty tag with a user constructor (no byte store)
++}; } typedef std::pair<class CCharString, class C3DHelperPoint> SSkeletalMorphEntry;
++namespace std { struct __false_type { __false_type() {} }; } using std::__false_type;  // empty tag with a user constructor (no byte store)
+ inline void* operator new(unsigned int, void* where) { return where; }
+-struct CSkeletalMorphEntryVector {
++class C3DHelperPoint; namespace std { template <class, class> class vector; template <> class vector<struct std::pair<class CCharString, class C3DHelperPoint>, class std::allocator<struct std::pair<class CCharString, class C3DHelperPoint> > > { public:
+     SSkeletalMorphEntry* m_start;             // +0x00
+     SSkeletalMorphEntry* m_finish;            // +0x04
+     SSkeletalMorphEntry* m_end_of_storage;    // +0x08
+-    void _M_insert_overflow(SSkeletalMorphEntry* position, const SSkeletalMorphEntry& x, const __false_type&,
+-                            unsigned long fill_len, bool atend);   // 0x00A71FC0
++    protected: void _M_insert_overflow(SSkeletalMorphEntry* position, const SSkeletalMorphEntry& x, const __false_type&, unsigned int fill_len, bool atend); public:   // 0x00A71FC0
+     void push_back(const SSkeletalMorphEntry& x);
+-};
++}; } typedef std::vector<struct std::pair<class CCharString, class C3DHelperPoint>, class std::allocator<struct std::pair<class CCharString, class C3DHelperPoint> > > CSkeletalMorphEntryVector;
+ void CSkeletalMorphEntryVector::push_back(const SSkeletalMorphEntry& x)
+ {
+@@ -40,4 +40,4 @@
+     }
+     else
+-        _M_insert_overflow(m_finish, x, __false_type(), 1, true);
++        _M_insert_overflow(m_finish, x, __false_type(), (unsigned int)(1), true);
+ }
+\ No newline at end of file

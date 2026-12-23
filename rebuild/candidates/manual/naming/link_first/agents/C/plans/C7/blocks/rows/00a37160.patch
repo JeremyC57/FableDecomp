@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/a3/CClass_UnregisterFromFactory_00a37160.cpp
++++ b/rebuild/src/compiled/00/a3/CClass_UnregisterFromFactory_00a37160.cpp
+@@ -10,4 +10,6 @@
+ // the Ego_r 16-byte vector / 12-byte list, hence `_Retail`); the type-info stride is 20 bytes and its
+ // NoAllocated count sits at +4. Retail lists carry no size, so erase is unlink + free.
++#define FABLE_RETAIL_CCLASS_HPORT_00A37160
++#include "engine/CClass.h"
+ #include <stdlib.h>
+ 
+@@ -33,5 +35,4 @@
+     CRetailList<CClass_Retail*>::node* TypeListPos;         // +0x0c
+     unsigned char Type;                                     // +0x10
+-    void UnregisterFromFactory(CClassFactory_Retail* factory);   // 0x00A37160
+ };
+ 
+@@ -70,7 +71,9 @@
+ };
+ 
+-void CClass_Retail::UnregisterFromFactory(CClassFactory_Retail* factory)
++void CClass::Unregister(class CClassFactory & factory_)
+ {
+-    factory->OnDeleteClass(this);
+-    factory->UnregisterAllocatedClass(this);
++    CClass_Retail* const self = (CClass_Retail*)this;
++    CClassFactory_Retail* factory = (CClassFactory_Retail*)&factory_;
++    factory->OnDeleteClass(self);
++    factory->UnregisterAllocatedClass(self);
+ }
+\ No newline at end of file

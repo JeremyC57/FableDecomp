@@ -1,0 +1,9 @@
+--- a/rebuild/src/compiled/00/9f/CInputManager_IsKeyboardEventInQueue_009f50a0.cpp
++++ b/rebuild/src/compiled/00/9f/CInputManager_IsKeyboardEventInQueue_009f50a0.cpp
+@@ -56,5 +56,5 @@
+     virtual bool SetExclusiveMode(bool); // vtable slot1
+     virtual void Update(); // slot2
+-    bool IsEventInQueue(const CInputEvent&) const; // 009F4D40
++    protected: bool IsEventInQueue(const CInputEvent&) const; public: // 009F4D40
+     bool IsKeyboardEventInQueue(EInputEventType,EInputKey,CInputEvent&) const;
+ };

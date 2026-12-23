@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleFOVZoomStayRelative_Update_00852fd0.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleFOVZoomStayRelative_Update_00852fd0.cpp
+@@ -15,4 +15,6 @@
+ // the second frame call), otherwise the position is copied; the base Update is ONE statement after the if/else (VC
+ // tail-duplicates it, popping edi first), the physics component is read through an inline accessor straight into ecx.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ class CWorld { public: static long __fastcall GetFrame(); };                 // 0x0049D870
+ 
+@@ -72,5 +74,5 @@
+ void CScriptModuleFOVZoomStayRelative::Update()
+ {
+-    C3DVector position = Thing.GetPItem()->GetPhysicsTC()->GetFacing();
++    C3DVector position = reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(Thing))->CBaseIntelligentPointer::GetPItem())->GetPhysicsTC()->GetFacing();
+     position.Rotate(Axis, Angle);
+     position *= Mag;

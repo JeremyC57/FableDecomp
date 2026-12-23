@@ -1,0 +1,43 @@
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToCriminal_OnReplace_00930e20.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToCriminal_OnReplace_00930e20.cpp
+@@ -13,4 +13,6 @@
+ // base, so the class is modelled locally.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ #include "fable_compiler.h"
+ class CTCBase;
+@@ -61,11 +63,11 @@
+ struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
+     FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
+-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
++    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(other))->CBaseIntelligentPointer::GetPItem())); return *this; }
+ };
+ 
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointerCtor& p)
+ {
+-    if (p.GetPItem() != 0) {
+-        if (!p.GetPItem()->IsDead())
++    if (reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(p))->CBaseIntelligentPointer::GetPItem()) != 0) {
++        if (!reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(p))->CBaseIntelligentPointer::GetPItem())->IsDead())
+             return true;
+     }
+@@ -86,5 +88,5 @@
+     unsigned char _pad[0x170];
+     CBaseIntelligentPointerCtor PHome;          // +0x170
+-    CThing* GetPHome() { return PHome.GetPItem(); }
++    CThing* GetPHome() { return reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PHome))->CBaseIntelligentPointer::GetPItem()); }
+ };
+ 
+@@ -106,8 +108,8 @@
+     PBrain->PCreature->GetTC(TCI_ENTITY_MODE_MANAGER, &modes);
+     modes->RemoveMode(0xf);
+-    if (OverrodeLocking && IS_THING_ALIVE(PHome) && ((CThingBuildingLock*)PHome.GetPItem())->Locked) {
++    if (OverrodeLocking && IS_THING_ALIVE(PHome) && ((CThingBuildingLock*)reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PHome))->CBaseIntelligentPointer::GetPItem()))->Locked) {
+         CThing* ownHome = ((CHomeOwner*)PBrain->PCreature)->GetPHome();
+-        if (PHome.GetPItem() != ownHome)
+-            ((CThingBuildingLock*)PHome.GetPItem())->Unlock();
++        if (reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PHome))->CBaseIntelligentPointer::GetPItem()) != ownHome)
++            ((CThingBuildingLock*)reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PHome))->CBaseIntelligentPointer::GetPItem()))->Unlock();
+     }
+     FrameLastLeftStategroup = CWorld::GetFrame();

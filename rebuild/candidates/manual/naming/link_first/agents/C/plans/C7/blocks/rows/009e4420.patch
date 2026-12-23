@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e4420.cpp
++++ b/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e4420.cpp
+@@ -1,4 +1,4 @@
+ // CJoystick::~CJoystick() -- base joystick destructor: reset the vtable, destroy the maintained-event list (clear it, free its sentinel node) and then the 64 stored input events, last to first
+-// Leaf: ??1CJoystick
++// Leaf: ??1CJoystick@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E4420, length 65 bytes.
+ // Label correction: the catalog's "JoystickGui_Destructor" is CJoystick's destructor: it stores CJoystick's vtable 0x0129C0EC
+@@ -30,5 +30,5 @@
+     long                 NoStoredEvents;           // +0xd10
+     long                 NoEventScansRunning;      // +0xd14
+-    ~CJoystick();
++    virtual ~CJoystick();
+ };
+ 

@@ -1,0 +1,9 @@
+--- a/rebuild/src/compiled/00/a3/C3DMeshObject_GetEventTime_00a36df0.cpp
++++ b/rebuild/src/compiled/00/a3/C3DMeshObject_GetEventTime_00a36df0.cpp
+@@ -21,5 +21,5 @@
+ };
+ class C3DAnimationInfo { public:
+-    CCountedPointer<const C3DAnimationStats> GetAnimationStats();   // 0x00A269C0
++    CCountedPointer<const C3DAnimationStats> GetAnimationStats() const;   // 0x00A269C0
+ };
+ class CMeshDataBank { public:

@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/9e/CPersistTraitsCRGBColour_TransferOut_009e8110.cpp
++++ b/rebuild/src/compiled/00/9e/CPersistTraitsCRGBColour_TransferOut_009e8110.cpp
+@@ -24,17 +24,17 @@
+ template<class T> struct CPersistTraits;
+ template<> struct CPersistTraits<CRGBColour> {
+-    void TransferOut(CPersistContext* context, CCharString* out, const CRGBColour* value);
++    void TransferOut(CPersistContext& context, CCharString& out, CRGBColour& value);
+ };
+ 
+-void CPersistTraits<CRGBColour>::TransferOut(CPersistContext* context, CCharString* out, const CRGBColour* value)
++void CPersistTraits<CRGBColour>::TransferOut(CPersistContext& context, CCharString& out, CRGBColour& value)
+ {
+-    *out += "CRGBColour(";
+-    *out += GFIntToCharString(value->R);
+-    *out += ",";
+-    *out += GFIntToCharString(value->G);
+-    *out += ",";
+-    *out += GFIntToCharString(value->B);
+-    *out += ",";
+-    *out += GFIntToCharString(value->A);
+-    *out += ")";
++    out += "CRGBColour(";
++    out += GFIntToCharString(value.R);
++    out += ",";
++    out += GFIntToCharString(value.G);
++    out += ",";
++    out += GFIntToCharString(value.B);
++    out += ",";
++    out += GFIntToCharString(value.A);
++    out += ")";
+ }
+\ No newline at end of file

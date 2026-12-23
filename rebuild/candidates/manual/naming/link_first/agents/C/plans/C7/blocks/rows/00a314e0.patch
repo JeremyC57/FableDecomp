@@ -1,0 +1,41 @@
+--- a/rebuild/src/compiled/00/a3/global_CopyBackwardPairULongDummyObject00a314e0_00a314e0.cpp
++++ b/rebuild/src/compiled/00/a3/global_CopyBackwardPairULongDummyObject00a314e0_00a314e0.cpp
+@@ -1,4 +1,4 @@
+ // _global::CopyBackward_PairULongDummyObject_00a314e0(pair<unsigned long,C3DDummyObject>*, pair<unsigned long,C3DDummyObject>*, pair<unsigned long,C3DDummyObject>*, const random_access_iterator_tag&, int*) -- SGI __copy_backward over 0x38-byte POD pairs
+-// Leaf: CopyBackward_PairULongDummyObject_00a314e0
++// Leaf: ??$__copy_backward@PAU?$pair@KVC3DDummyObject@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DDummyObject@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A314E0, length 73 bytes (+ int3 padding).
+ // SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)`, /Gr TU (__fastcall: first in
+@@ -9,20 +9,13 @@
+ // (landed by chunk 330) passes this pair type. The manifest's `_Copy_backward` label is the Dinkumware name propagated
+ // across byte-identical bodies.
+-class CMatrix3x4 { public: float M[12]; };
+-class C3DDummyObject { public:                // 0x34 bytes
+-    CMatrix3x4 Transform;              // +0x00
+-    long       BoneIndex;              // +0x30
+-};
+-struct PairULongDummyObject {          // pair<unsigned long, C3DDummyObject>, 0x38 bytes
+-    unsigned long  first;              // +0x00
+-    C3DDummyObject second;             // +0x04
+-};
+-
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+-
+-PairULongDummyObject* __fastcall CopyBackward_PairULongDummyObject_00a314e0(PairULongDummyObject* first, PairULongDummyObject* last, PairULongDummyObject* result, const random_access_iterator_tag& tag, int* distance)
+-{
+-    for (int n = last - first; n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+\ No newline at end of file
++// Form (link names): explicit instantiation of the shared STLport 4.6 header body on the element and comparator of the PDB; the comments above describe the local models it replaced.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DDummyObject.h"
++#include "engine/CVectorMap.h"
++typedef std::pair<unsigned long, C3DDummyObject> TElem;
++typedef CKeyPairCompareLess<unsigned long, C3DDummyObject> TLess;
++template TElem* __fastcall std::__copy_backward(TElem*, TElem*, TElem*, const std::random_access_iterator_tag&, int*);

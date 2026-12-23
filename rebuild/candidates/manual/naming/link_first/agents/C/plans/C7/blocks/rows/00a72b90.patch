@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/a7/CVectorMapNamedRecord16_Add_00a72b90.cpp
++++ b/rebuild/src/compiled/00/a7/CVectorMapNamedRecord16_Add_00a72b90.cpp
+@@ -20,19 +20,19 @@
+     SRecord16(const SRecord16& other) : m_word0(other.m_word0), m_word4(other.m_word4), m_word8(other.m_word8), m_wordC(other.m_wordC) { }
+ };
+-struct SNamedRecord16Pair {
++struct SSkeletalMorphEntry {
+     CCharString first;
+     SRecord16 second;
+-    SNamedRecord16Pair(const CCharString& key, const SRecord16& value) : first(key), second(value) { }
++    SSkeletalMorphEntry(const CCharString& key, const SRecord16& value) : first(key), second(value) { }
+ };
+ 
+-struct SNamedRecord16PairVector {
+-    SNamedRecord16Pair* m_pFirst;
+-    SNamedRecord16Pair* m_pLast;
+-    SNamedRecord16Pair* m_pEnd;
+-    void PushBack(const SNamedRecord16Pair& pair);   // 0x00A72690
++struct CSkeletalMorphEntryVector {
++    SSkeletalMorphEntry* m_pFirst;
++    SSkeletalMorphEntry* m_pLast;
++    SSkeletalMorphEntry* m_pEnd;
++    void push_back(const SSkeletalMorphEntry& pair);   // 0x00A72690
+ };
+ 
+ struct CVectorMap_NamedRecord16 {
+-    SNamedRecord16PairVector m_vector;               // +0x00
++    CSkeletalMorphEntryVector m_vector;               // +0x00
+     unsigned char Compare;                   // +0x0c (empty CKeyPairCompareLess)
+     bool          Dirty;                     // +0x0d
+@@ -43,6 +43,6 @@
+ {
+     {
+-        SNamedRecord16Pair pair(key, value);
+-        m_vector.PushBack(pair);
++        SSkeletalMorphEntry pair(key, value);
++        m_vector.push_back(pair);
+     }
+     Dirty = true;

@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/9c/CDisplayManager_SetClientWindow_009c1050.cpp
++++ b/rebuild/src/compiled/00/9c/CDisplayManager_SetClientWindow_009c1050.cpp
+@@ -18,11 +18,11 @@
+ class CSurface { public: void Uninitialise(); unsigned char _d[0x10]; };   // Uninitialise 0x009F2E20
+ class CDisplayManager;
+-struct CRenderManagerBase {
+-    CRenderManagerBase(CDisplayManager* display, const CWideString& shaderPath, unsigned long flags);
+-    virtual ~CRenderManagerBase();
++struct CRenderManagerCore {
++    CRenderManagerCore(CDisplayManager* display, const CWideString& shaderPath, unsigned long flags);
++    virtual ~CRenderManagerCore();
+     void Init(IDirect3DDevice9* device);
+ };
+-class CRenderManager : public CRenderManagerBase { public:
+-    CRenderManager(CDisplayManager* display, const CWideString& shaderPath, unsigned long flags) : CRenderManagerBase(display, shaderPath, flags) { }
++class CRenderManager : public CRenderManagerCore { public:
++    CRenderManager(CDisplayManager* display, const CWideString& shaderPath, unsigned long flags) : CRenderManagerCore(display, shaderPath, flags) { }
+     virtual ~CRenderManager();
+     unsigned char _d[0x3ea4 - 4];
+@@ -38,5 +38,5 @@
+     long _pad00;
+     void* SystemManager;                                  // +0x04
+-    CRenderManagerBase* PRenderManager;                   // +0x08
++    CRenderManagerCore* PRenderManager;                   // +0x08
+     CSurface RenderTargetSurface, RenderTargetDepthBuffer;// +0x0c, +0x1c
+     CSurface BackBufferSurface, DepthBufferSurface;       // +0x2c, +0x3c
+@@ -80,6 +80,6 @@
+     ResizeWindowToBackBufferSize();
+     if (PRenderManager) {
+-        CRenderManagerBase* manager = new CRenderManager(this, ShaderResourcePath, RenderManagerInitFlags);
+-        CRenderManagerBase* old = PRenderManager;
++        CRenderManagerCore* manager = new CRenderManager(this, ShaderResourcePath, RenderManagerInitFlags);
++        CRenderManagerCore* old = PRenderManager;
+         PRenderManager = manager;
+         delete old;

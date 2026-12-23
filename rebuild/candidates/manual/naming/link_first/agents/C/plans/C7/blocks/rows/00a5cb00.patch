@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/a5/CLayer_SetAllPolys_00a5cb00.cpp
++++ b/rebuild/src/compiled/00/a5/CLayer_SetAllPolys_00a5cb00.cpp
+@@ -6,13 +6,16 @@
+ // determinant out-value is a zeroed float local. The catalog label (CLayer::SetAllPolys) is propagated: the
+ // body is a 64-byte matrix's "set to inverse of" member, kept under the catalog name.
++#define FABLE_RETAIL_CMATRIX4X4_HPORT_00A5CB00
++#include "engine/CMatrix4x4.h"
+ struct D3DXMATRIX { float m[4][4]; };
+ extern "C" D3DXMATRIX* __stdcall D3DXMatrixInverse(D3DXMATRIX* out, float* determinant, const D3DXMATRIX* in);   // 0x00BFEFE0
+ struct CLayer {                                    // modelled as the 4x4 float matrix the body writes
+     float m[4][4];
+-    void SetAllPolys(const CLayer& source);
+ };
+ 
+-void CLayer::SetAllPolys(const CLayer& source)
++void CMatrix4x4::SetInverse(class CMatrix4x4 const & source_)
+ {
++    CLayer* const self = (CLayer*)this;
++    const CLayer& source = (const CLayer&)source_;
+     D3DXMATRIX in;
+     for (long column = 0; column < 4; ++column)
+@@ -24,4 +27,4 @@
+     for (long column = 0; column < 4; ++column)
+         for (long row = 0; row < 4; ++row)
+-            m[row][column] = out.m[row][column];
++            self->m[row][column] = out.m[row][column];
+ }
+\ No newline at end of file

@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/a1/stdlistCNavQuadTreeMap_insert_00a17480.cpp
++++ b/rebuild/src/compiled/00/a1/stdlistCNavQuadTreeMap_insert_00a17480.cpp
+@@ -1,4 +1,4 @@
+ // std::list<CNavQuadTreeMap>::insert(iterator) -- (label propagated; really an STLport list<SEntry>::insert(iterator where)) insert a default-constructed 0x20-byte entry before `where` and return the new node's iterator
+-// Leaf: insert
++// Leaf: ?insert@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE?AU?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@2@U32@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A17480, 139 bytes (incl. padding).
+ // Callees: CCharString::CCharString() 0x0099E4B0, malloc 0x00BFEA0E, entry copy constructor 0x00A16960,
+@@ -15,4 +15,5 @@
+ // pointer release (the `--count; if (count == 0)` re-read form).
+ #include "fable_string.h"
++namespace std { template <class> class allocator; template <class> struct _Nonconst_traits; }
+ 
+ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+@@ -58,10 +59,10 @@
+ };
+ 
+-struct SListIterator {
++class CNavQuadTreeMap; namespace std { template <class, class> struct _List_iterator; template <> struct _List_iterator<class CNavQuadTreeMap, struct std::_Nonconst_traits<class CNavQuadTreeMap> > {
+     SListNode* m_pNode;
+-    SListIterator(SListNode* node) : m_pNode(node) { }
+-};
++    _List_iterator(SListNode* node) : m_pNode(node) { }
++}; } typedef std::_List_iterator<class CNavQuadTreeMap, struct std::_Nonconst_traits<class CNavQuadTreeMap> > SListIterator;
+ 
+-struct CCombatSequence_WillForcePush {      // really std::list<SEntry> (STLport)
++class CNavQuadTreeMap; namespace std { template <class, class> class list; template <> class list<class CNavQuadTreeMap, class std::allocator<class CNavQuadTreeMap> > { public:      // really std::list<SEntry> (STLport)
+     SListNode* m_pHead;
+     SListNode* CreateNode(const SEntry& value)
+@@ -83,5 +84,5 @@
+     }
+     SListIterator insert(SListIterator where);
+-};
++}; } typedef std::list<class CNavQuadTreeMap, class std::allocator<class CNavQuadTreeMap> > CCombatSequence_WillForcePush;
+ 
+ SListIterator CCombatSequence_WillForcePush::insert(SListIterator where)

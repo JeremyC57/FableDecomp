@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/9f/CGraphicInfoFrame_InitialiseFrame_009fe550.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicInfoFrame_InitialiseFrame_009fe550.cpp
+@@ -1,4 +1,4 @@
+ // CGraphicInfoFrame::InitialiseFrame -- initialise resource frame, replace shared graphic and managed texture
+-// Leaf: InitialiseFrame
++// Leaf: ?InitialiseFrame@CGraphicInfoFrame@@AAEXAAVCGraphicFrame@@AAVCManagedTexture@@C@Z
+ // Retail 009FE550, 208 bytes. CFrameData ctor 009FE380; managed texture assignment A69B20 and ClearHandle A69AD0.
+ // No CGraphicInfoFrame/CManagedTexture headers exist. CResource header retained at native size 1C.
+@@ -55,8 +55,10 @@
+  FABLE_FORCEINLINE void Assign(T* p) { if(Object) { IVRelease((CIVCountedPointeeBase*)Object); Object=0; } Object=p; }
+ };
++class CGraphicFrame;
+ class CGraphicInfoFrame { public: class CFrameData; public:
+  unsigned long Unknown; unsigned short FrameNum; signed char SmallMipmapLevel; unsigned char Unknown7;
+  ResourcePointer<CFrameData> Data; void* GraphicInfo;
+- void InitialiseFrame(const SharedFrame&,const CManagedTexture&,signed char);
++private:
++    void InitialiseFrame(class CGraphicFrame & frame_, class CManagedTexture & texture_, signed char level);   // 0x009FE550
+ };
+ class CGraphicInfoFrame::CFrameData : public CResource { public:
+@@ -67,5 +69,8 @@
+ typedef CGraphicInfoFrame::CFrameData CFrameData;   // the row's free code keeps the unqualified name
+ 
+-void CGraphicInfoFrame::InitialiseFrame(const SharedFrame& frame,const CManagedTexture& texture,signed char level) {
++void CGraphicInfoFrame::InitialiseFrame(class CGraphicFrame & frame_, class CManagedTexture & texture_, signed char level)
++{
++    const SharedFrame& frame = (const SharedFrame&)frame_;
++    const CManagedTexture& texture = (const CManagedTexture&)texture_;
+  if(!Data.Object) Data.Assign(new CFrameData(this));
+  Data.Object->Frame.Assign(frame);

@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/a7/STLvectorpairCCharStringC3DDummyObject_pushback_00a72700.cpp
++++ b/rebuild/src/compiled/00/a7/STLvectorpairCCharStringC3DDummyObject_pushback_00a72700.cpp
+@@ -33,7 +33,7 @@
+ namespace std {
+ 
+-class __false_type { public: __false_type() { } };
++struct __false_type { private: public: __false_type() { } };
+ 
+-template <class _T1, class _T2> class pair {
++template <class _T1, class _T2> struct pair { private:
+ public:
+     _T1 first;

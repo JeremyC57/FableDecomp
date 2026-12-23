@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/a8/C3DMesh2_Sizeof_00a893c0.cpp
++++ b/rebuild/src/compiled/00/a8/C3DMesh2_Sizeof_00a893c0.cpp
+@@ -7,4 +7,7 @@
+ // elements); sizeof(C3DMesh2) = 0xEC. Each primitive adds its own Sizeof() minus the part already counted in
+ // the primitive array (`lea edi,[edi+eax-0A0h]`); the count is re-read after every call.
++#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_HPORT_00A026D0
++#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG
++#include "engine/CHandleBasedMemoryPool.h"
+ class CMovableResourceMemoryPool { public:
+     unsigned long GetAllocatedSize(long handle);    // 0x00A026D0
+@@ -59,9 +62,9 @@
+     unsigned long size = sizeof(C3DMesh2);
+     if (MemoryHandle != -1)
+-        size += MemoryPool->GetAllocatedSize(MemoryHandle);
++        size += reinterpret_cast<CHandleBasedMemoryPool*>(MemoryPool)->CHandleBasedMemoryPool::GetSizeFromHandle(MemoryHandle);
+     if (StatsMemoryHandle != -1)
+-        size += MemoryPool->GetAllocatedSize(StatsMemoryHandle);
++        size += reinterpret_cast<CHandleBasedMemoryPool*>(MemoryPool)->CHandleBasedMemoryPool::GetSizeFromHandle(StatsMemoryHandle);
+     if (PrimMemoryHandle != -1)
+-        size += MemoryPool->GetAllocatedSize(PrimMemoryHandle);
++        size += reinterpret_cast<CHandleBasedMemoryPool*>(MemoryPool)->CHandleBasedMemoryPool::GetSizeFromHandle(PrimMemoryHandle);
+     for (unsigned long i = 0; i < PrimitiveCount; ++i)
+         size += Primitives[i].Sizeof() - sizeof(C3DPrimitive2);

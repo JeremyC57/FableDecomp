@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/ac/C3DClothPrimitive_LoadBinary_00ac3bd0.cpp
++++ b/rebuild/src/compiled/00/ac/C3DClothPrimitive_LoadBinary_00ac3bd0.cpp
+@@ -48,5 +48,5 @@
+ };
+ class CHandleBasedMemoryPool { public:
+-    bool Allocate(CScopedMemoryHandle* handle, unsigned long size, unsigned long flags);   // 0x00A032F0
++    bool Allocate(class CScopedMemoryHandle & handle, unsigned long size, unsigned long flags);   // 0x00A032F0
+     void* GetPointerFromHandle(long handle);       // 0x00A026B0
+     void Free(long handle);                        // 0x00A02B30
+@@ -78,5 +78,5 @@
+     unsigned long size = in.ReadULONG();
+     CScopedMemoryHandle handle;
+-    if (!pool->Allocate(&handle, size, 0))
++    if (!pool->Allocate(handle, size, 0))
+         return false;
+     void* data = handle.GetPointer();

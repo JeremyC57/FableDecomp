@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_UpdateThingAttachment_008d0200.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_UpdateThingAttachment_008d0200.cpp
+@@ -26,9 +26,8 @@
+     long GetCurrentStateGroupType();               // 0x006D5AE0 (the label "_Cons_val<...>" is propagated)
+ };
+-struct CIntelligentPointer_Retail {                // 8 bytes: vptr + the pointee link
+-    virtual void v00();
+-    void* m_pItem;
+-    CThing_Retail* GetPItem();                     // 0x00A01B50 (CBaseIntelligentPointer::GetPItem)
+-};
++#ifndef FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#endif
++#include "engine/CIntelligentPointer.h"   // CBaseIntelligentPointer 0x00A01B10 / B50 / B90 / C10; was the local CIntelligentPointer_Retail
+ struct CThingManager_Retail {
+     CThing_Retail* GetThingWithUID(__int64 uid);   // 0x0051ED80
+@@ -43,5 +42,5 @@
+     virtual void v00();
+     unsigned char             _pad04[8];
+-    CIntelligentPointer_Retail m_thing;            // +0x0c
++    CBaseIntelligentPointer m_thing;            // +0x0c
+     unsigned char             _pad14[4];
+     __int64                   m_uid;               // +0x18
+@@ -55,5 +54,5 @@
+ void CGameScriptThing::UpdateThingAttachment()
+ {
+-    if (m_thing.GetPItem() == 0 || m_thing.GetPItem()->m_dead) {
++    if (((CThing_Retail*)m_thing.GetPItem()) == 0 || ((CThing_Retail*)m_thing.GetPItem())->m_dead) {
+         CThing_Retail* found = reinterpret_cast<CThing_Retail*>(reinterpret_cast<CThingManager*>((m_pWorld->GetThingManager()))->CThingManager::GetPThingWithUID((unsigned __int64)(m_uid)));
+         if (found)

@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/a4/CASuspendableProcess_TerminateProcess_00a4b200.cpp
++++ b/rebuild/src/compiled/00/a4/CASuspendableProcess_TerminateProcess_00a4b200.cpp
+@@ -1,3 +1,4 @@
+-// Leaf: ?CASuspendableProcess_TerminateProcess@@YIXPAVCASuspendableProcess@@@Z
++// Leaf: ?TerminateProcess@CASuspendableProcess@@QAEXXZ
++#define FABLE_RETAIL_CASUSPENDABLEPROCESS_HPORT_00A4B200
+ #include "engine/CASuspendableProcess.h"  // retyped onto the PDB layout; byte parity re-verified
+ 
+@@ -7,6 +8,7 @@
+ };
+ 
+-void __fastcall CASuspendableProcess_TerminateProcess(CASuspendableProcess* process)
++void CASuspendableProcess::TerminateProcess()
+ {
++    CASuspendableProcess* process = (CASuspendableProcess*)this;
+     process->StopRunning = true;
+     while (process->Running) {

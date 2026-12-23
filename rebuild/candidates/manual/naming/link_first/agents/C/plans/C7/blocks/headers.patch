@@ -1,0 +1,537 @@
+--- a/rebuild/include/engine/C3DAnimationInfo.h
++++ b/rebuild/include/engine/C3DAnimationInfo.h
+@@ -178,6 +178,11 @@
+     float                  MovementVector_Y;                 // +0x1c C3DVector::Y
+     float                  MovementVector_Z;                 // +0x20 C3DVector::Z
+     float                  Rotation;                         // +0x24
++#ifdef FABLE_RETAIL_C3DANIMATIONINFO_HPORT_00A23F00
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?IsCombinationAnimation@C3DAnimationInfo@@QBE_NXZ).
++public:
++    bool IsCombinationAnimation() const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/C3DAnimationSequenceData.h
++++ b/rebuild/include/engine/C3DAnimationSequenceData.h
+@@ -78,6 +78,11 @@
+  float PositionFactor,ScalingFactor;CQuaternion* RotationTrack;
+  unsigned short RotationTrackSize,PositionTrackSize,PalettedRotationTrackSize,PalettedPositionTrackSize;
+  C3DVectorWord* PositionTrack;unsigned char* PalettedRotationTrack;unsigned char* PalettedPositionTrack;
++#ifdef FABLE_RETAIL_C3DANIMATIONSEQUENCEDATA_HPORT_00A4CD70
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?RelocateData@C3DAnimationSequenceData@@QAEXPAX0@Z).
++public:
++    void RelocateData(void * oldBase, void * newBase);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(60, sizeof(C3DAnimationSequenceData)==0x2c);
+ #if defined(FABLE_RETAIL_C3DANIMATIONSEQUENCEDATA_READ) && !defined(FABLE_RETAIL_C3DANIMATIONSEQUENCEDATA_INTERPOLATE)
+--- a/rebuild/include/engine/C3DMeshInfo.h
++++ b/rebuild/include/engine/C3DMeshInfo.h
+@@ -205,6 +205,11 @@
+     long                   PhysicsMeshIndex;                 // +0x3c
+     float                  LODErrors[4];                     // +0x40
+     unsigned long          LODDataSizes[4];                  // +0x50
++#ifdef FABLE_RETAIL_C3DMESHINFO_HPORT_00A24A70
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?PeekPhysicsMesh@C3DMeshInfo@@QBEPBVCPhysicsMeshInfo@@XZ).
++public:
++    class CPhysicsMeshInfo const * PeekPhysicsMesh() const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CASuspendableProcess.h
++++ b/rebuild/include/engine/CASuspendableProcess.h
+@@ -71,6 +71,11 @@
+     unsigned char _pad_0x07[0x1];                            // +0x07
+     float         TimeProcessSliceStarted;                   // +0x08
+     float         TimesliceLength;                           // +0x0c
++#ifdef FABLE_RETAIL_CASUSPENDABLEPROCESS_HPORT_00A4B200
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?TerminateProcess@CASuspendableProcess@@QAEXXZ).
++public:
++    void TerminateProcess();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CClass.h
++++ b/rebuild/include/engine/CClass.h
+@@ -33,6 +33,11 @@
+     unsigned char ClassListPos[0x4];                                     // +0x08 _List_iterator<CClass*> (STLport)
+     unsigned char TypeListPos[0x4];                                      // +0x0c _List_iterator<CClass*> (STLport)
+     unsigned char Type;                                                  // +0x10
++#ifdef FABLE_RETAIL_CCLASS_HPORT_00A37160
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?Unregister@CClass@@QAEXAAVCClassFactory@@@Z).
++public:
++    void Unregister(class CClassFactory & factory_);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(32, sizeof(CClass) == 0x14);
+ FABLE_STATIC_ASSERT_AT(33, offsetof(CClass, Type) == 0x10);
+@@ -53,6 +58,11 @@
+     unsigned char ClassListPos[0x4];                         // +0x08 _List_iterator<std::_List_val<CClass_*,std::allocator<CClass_*>_>_>
+     unsigned char TypeListPos[0x4];                          // +0x0c _List_iterator<std::_List_val<CClass_*,std::allocator<CClass_*>_>_>
+     unsigned char Type;                                      // +0x10
++#ifdef FABLE_RETAIL_CCLASS_HPORT_00A37160
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?Unregister@CClass@@QAEXAAVCClassFactory@@@Z).
++public:
++    void Unregister(class CClassFactory & factory_);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CCompressorZlib.h
++++ b/rebuild/include/engine/CCompressorZlib.h
+@@ -138,6 +138,16 @@
+ public:
+     unsigned long InternalCompress(void const*, unsigned long, void*, unsigned long);
+ #endif
++#ifdef FABLE_RETAIL_CCOMPRESSORZLIB_HPORT_00A3A7F0
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?CompressStream@CCompressorZlib@@QAEKPAXK@Z).
++public:
++    unsigned long CompressStream(void * dest, unsigned long destSize);
++#endif
++#ifdef FABLE_RETAIL_CCOMPRESSORZLIB_HPORT_00A3A8C0
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?FinishCompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z).
++public:
++    unsigned long FinishCompressStream(void * dest, unsigned long destSize, bool & finished_);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CCriticalSectionLock.h
++++ b/rebuild/include/engine/CCriticalSectionLock.h
+@@ -36,6 +36,11 @@
+     _RTL_CRITICAL_SECTION* CriticalSection;                  // +0x00
+     bool                   Locked;                           // +0x04
+     unsigned char          _pad_0x05[0x3];                   // +0x05
++#ifdef FABLE_RETAIL_CCRITICALSECTIONLOCK_HPORT_00A62980
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?Lock@CCriticalSectionLock@@QAEXXZ).
++public:
++    void Lock();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CGameEventPackageSet.h
++++ b/rebuild/include/engine/CGameEventPackageSet.h
+@@ -34,6 +34,11 @@
+     // P4A_C7H opt-in (row 0x009F16F0): Ego_r.pdb + FableWin.pdb ?AddPackage@CGameEventPackageSet@@QAEXPBVCGameEventPackage@@@Z. Declaration only.
+     void AddPackage(const CGameEventPackage* package);       // 0x009F16F0
+ #endif
++#ifdef FABLE_RETAIL_CGAMEEVENTPACKAGESET_HPORT_009F1730
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?GetPackage@CGameEventPackageSet@@QBEPBVCGameEventPackage@@K@Z).
++public:
++    class CGameEventPackage const * GetPackage(unsigned long i_) const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CHandleBasedMemoryPool.h
++++ b/rebuild/include/engine/CHandleBasedMemoryPool.h
+@@ -164,6 +164,11 @@
+     long                      FirstUnusedHandle;             // +0x444
+     CCharString               Name;                          // +0x448
+     _RTL_CRITICAL_SECTION     CriticalSection;               // +0x44c
++#ifdef FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_HPORT_00A026D0
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?GetSizeFromHandle@CHandleBasedMemoryPool@@QAEKJ@Z).
++public:
++    unsigned long GetSizeFromHandle(long);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(114, sizeof(CHandleBasedMemoryPool) == 0x464);
+ #endif
+--- a/rebuild/include/engine/CJoystick.h
++++ b/rebuild/include/engine/CJoystick.h
+@@ -12,6 +12,9 @@
+ class CInputManager;
+ 
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_CJOYSTICK_HPORT_009E4470
++class CInputEvent;   // hport: types the opt-in declaration names
++#endif
+ class CJoystick {
+ #ifdef FABLE_RETAIL_CINPUTMANAGER_UPDATE_PASS29
+     friend class CInputManager;
+@@ -78,6 +81,11 @@
+ #endif
+     long           NoStoredEvents;                           // +0xd10
+     long           NoEventScansRunning;                      // +0xd14
++#ifdef FABLE_RETAIL_CJOYSTICK_HPORT_009E4470
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?ProcessMaintainedEvents@CJoystick@@IAEXPBVCInputEvent@@@Z).
++protected:
++    void ProcessMaintainedEvents(class CInputEvent const * event);
++#endif
+ };
+ #pragma pack(pop)
+ #if defined(FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT) || defined(FABLE_RETAIL_FISHING_UPDATE_PASS33) || defined(FABLE_RETAIL_RUMBLE_ACTIVATION_PASS33)
+--- a/rebuild/include/engine/CKeyboard.h
++++ b/rebuild/include/engine/CKeyboard.h
+@@ -44,6 +44,11 @@
+     mutable long                NoEventScansRunning;                     // +0x3408
+     std::list<CMaintainedEvent> MaintainedEventsList;                    // +0x340c
+     CInputManager*              InputManager;                            // +0x3410
++#ifdef FABLE_RETAIL_CKEYBOARD_HPORT_00A66760
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?EmptyEventStore@CKeyboard@@IAEXXZ).
++protected:
++    void EmptyEventStore();
++#endif
+ };
+ FABLE_STATIC_ASSERT(sizeof(CKeyboard) == 0x3414);
+ #else // flattened Ego_r layout (the landed default, unchanged)
+@@ -67,6 +72,11 @@
+     long           NoEventScansRunning;                      // +0x3408
+     unsigned char  MaintainedEventsList[0x4];                // +0x340c list<CMaintainedEvent,std::allocator<CMaintainedEvent>_>
+     CInputManager* InputManager;                             // +0x3410
++#ifdef FABLE_RETAIL_CKEYBOARD_HPORT_00A66760
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?EmptyEventStore@CKeyboard@@IAEXXZ).
++protected:
++    void EmptyEventStore();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CMatrix4x4.h
++++ b/rebuild/include/engine/CMatrix4x4.h
+@@ -20,6 +20,9 @@
+ #endif
+ #ifdef FABLE_RETAIL_CMATRIX4X4_INITIALISETRANSPOSED
+ #include "engine/CMatrix3x4.h"
++#endif
++#ifdef FABLE_RETAIL_CMATRIX4X4_HPORT_00A5CB00
++class CMatrix4x4;   // hport: types the opt-in declaration names
+ #endif
+ class CMatrix4x4 {
+ public:
+@@ -261,6 +264,11 @@
+         E12=0.0f; E13=0.0f; E14=0.0f; E21=0.0f; E23=0.0f; E24=0.0f; E31=0.0f; E32=0.0f; E34=0.0f; E41=0.0f; E42=0.0f; E43=0.0f;
+ #endif
+     }
++#ifdef FABLE_RETAIL_CMATRIX4X4_HPORT_00A5CB00
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?SetInverse@CMatrix4x4@@QAEXABV1@@Z).
++public:
++    void SetInverse(class CMatrix4x4 const & source_);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(86, sizeof(CMatrix4x4)==64);
+ #ifdef FABLE_RETAIL_CMATRIX4X4_OBB_INPLACE_PASS32
+--- a/rebuild/include/engine/CMemoryAllocator.h
++++ b/rebuild/include/engine/CMemoryAllocator.h
+@@ -166,6 +166,11 @@
+  };
+  static CDeallocator Deallocator;
+ #endif
++#ifdef FABLE_RETAIL_CMEMORYALLOCATOR_HPORT_009F1F10
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?GetNoAllocations@CMemoryAllocator@@QAEKXZ).
++public:
++    unsigned long GetNoAllocations();
++#endif
+ };
+ #ifdef FABLE_RETAIL_CMEMORYALLOCATOR_CTOR
+ #ifndef FABLE_RETAIL_CMEMORYALLOCATOR_SAVEBINARY_HOST_PASS23
+--- a/rebuild/include/engine/CMemoryAllocatorBase.h
++++ b/rebuild/include/engine/CMemoryAllocatorBase.h
+@@ -45,6 +45,21 @@
+ #endif
+  static unsigned long FABLE_FASTCALL StaticAlign(unsigned long value){return GFAlignShift(value,CurrentAlignment,CurrentAlignmentShift);}
+  unsigned long Align(unsigned long value)const{return GFAlignShift(value,Alignment,AlignmentShift);}
++#ifdef FABLE_RETAIL_CMEMORYALLOCATORBASE_HPORT_00A65C60
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling see EDITS.tsv 00a65c60).
++public:
++    static void __fastcall operator delete(void* block);
++#endif
++#ifdef FABLE_RETAIL_CMEMORYALLOCATORBASE_HPORT_00A66600
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling see EDITS.tsv 00a66600).
++public:
++    static void __fastcall operator delete(void* block);
++#endif
++#ifdef FABLE_RETAIL_CMEMORYALLOCATORBASE_HPORT_00A66750
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling see EDITS.tsv 00a66750).
++public:
++    static void __fastcall operator delete(void* p);
++#endif
+ };
+ FABLE_STATIC_ASSERT(sizeof(CMemoryAllocatorBase)==0xc1c);
+ #else
+@@ -54,6 +69,21 @@
+     unsigned char PerformanceStats[0xc10];                   // +0x04 CPerformanceStats
+     unsigned long Alignment;                                 // +0xc14
+     unsigned long AlignmentShift;                            // +0xc18
++#ifdef FABLE_RETAIL_CMEMORYALLOCATORBASE_HPORT_00A65C60
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling see EDITS.tsv 00a65c60).
++public:
++    static void __fastcall operator delete(void* block);
++#endif
++#ifdef FABLE_RETAIL_CMEMORYALLOCATORBASE_HPORT_00A66600
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling see EDITS.tsv 00a66600).
++public:
++    static void __fastcall operator delete(void* block);
++#endif
++#ifdef FABLE_RETAIL_CMEMORYALLOCATORBASE_HPORT_00A66750
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling see EDITS.tsv 00a66750).
++public:
++    static void __fastcall operator delete(void* p);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CMouse.h
++++ b/rebuild/include/engine/CMouse.h
+@@ -57,6 +57,11 @@
+     mutable long                NoEventScansRunning;                     // +0x3408
+     std::list<CMaintainedEvent> MaintainedEventsList;                    // +0x340c
+     CInputManager*              InputManager;                            // +0x3410
++#ifdef FABLE_RETAIL_CMOUSE_HPORT_00A66B10
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?EmptyEventStore@CMouse@@IAEXXZ).
++protected:
++    void EmptyEventStore();
++#endif
+ };
+ FABLE_STATIC_ASSERT(sizeof(CMouse) == 0x3414);
+ #else // flattened Ego_r layout (the landed default, unchanged)
+@@ -80,6 +85,11 @@
+     long           NoEventScansRunning;                      // +0x3408
+     unsigned char  MaintainedEventsList[0x4];                // +0x340c list<CMaintainedEvent,std::allocator<CMaintainedEvent>_>
+     CInputManager* InputManager;                             // +0x3410
++#ifdef FABLE_RETAIL_CMOUSE_HPORT_00A66B10
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?EmptyEventStore@CMouse@@IAEXXZ).
++protected:
++    void EmptyEventStore();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CNavQuadTree.h
++++ b/rebuild/include/engine/CNavQuadTree.h
+@@ -11,6 +11,11 @@
+     static CNavBlockedQuadTreeNode* __fastcall GetBlockedNode() { return &BlockedNode; }
+     static float __fastcall GetSmallestNodeSize();
+     static void __fastcall SetBlockedNode(float, float, long, long);
++#ifdef FABLE_RETAIL_CNAVQUADTREE_HPORT_00A77540
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?IsActionPoint@CNavQuadTree@@QBE_NABVC2DVector@@@Z).
++public:
++    bool IsActionPoint(class C2DVector const & position_) const;
++#endif
+ };
+ #elif defined(FABLE_RETAIL_CNAVQUADTREE)
+ // Retail opt-in (2026-11-03, chunk 736 rows 0x00A78E20 IsAreaClear / 0x00A7A0A0 SetUpRegions): the polymorphic retail class.
+@@ -162,6 +167,11 @@
+     // (private const; Ego_r donor order JoinNavigationLayers / VerifyTransitionPoints = retail 0x00A77480 / 0x00A77500). Declaration only.
+     void VerifyTransitionPoints() const;                                 // 0x00A77500
+ #endif
++#ifdef FABLE_RETAIL_CNAVQUADTREE_HPORT_00A77540
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?IsActionPoint@CNavQuadTree@@QBE_NABVC2DVector@@@Z).
++public:
++    bool IsActionPoint(class C2DVector const & position_) const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(89, sizeof(CNavQuadTree) == 0x88);
+ FABLE_STATIC_ASSERT_AT(90, offsetof(CNavQuadTree, MapPos) == 0x7);
+@@ -182,6 +192,9 @@
+ #include "rebuild_abi.h"
+ 
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_CNAVQUADTREE_HPORT_00A77540
++class C2DVector;   // hport: types the opt-in declaration names
++#endif
+ class CNavQuadTree {
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+@@ -201,6 +214,11 @@
+     unsigned char RegionSeeds[0xc];                          // +0x68 vector<CNavigationPosition,std::allocator<CNavigationPosition>_>
+     unsigned char Regions[0x4];                              // +0x74 list<CNavRegion,std::allocator<CNavRegion>_>
+     unsigned char ConnectorNodes[0x10];                      // +0x78 CVectorMap<long,CCountedPointer<CNavConnectorNode>,CKeyPairCompareLess<long,CCountedPointer<CNavConnectorNode>_>_>
++#ifdef FABLE_RETAIL_CNAVQUADTREE_HPORT_00A77540
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?IsActionPoint@CNavQuadTree@@QBE_NABVC2DVector@@@Z).
++public:
++    bool IsActionPoint(class C2DVector const & position_) const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CNavigatorManager.h
++++ b/rebuild/include/engine/CNavigatorManager.h
+@@ -108,6 +108,16 @@
+ #else
+     unsigned char                       QueueManager[0x4];   // +0x2c CNavigatorQueueManager
+ #endif
++#ifdef FABLE_RETAIL_CNAVIGATORMANAGER_HPORT_00A14E80
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?IsNavigationMapLoaded@CNavigatorManager@@QBE_NJ@Z).
++public:
++    bool IsNavigationMapLoaded(long mapIndex) const;
++#endif
++#ifdef FABLE_RETAIL_CNAVIGATORMANAGER_HPORT_00A14EB0
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?IsNavigationMapActivated@CNavigatorManager@@QBE_NJ@Z).
++public:
++    bool IsNavigationMapActivated(long mapIndex) const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CPixelFormat.h
++++ b/rebuild/include/engine/CPixelFormat.h
+@@ -149,6 +149,16 @@
+     // ?GetInit@CPixelFormat@@QBE?AVCPixelFormatInit@@XZ (const, CPixelFormatInit by value; retail 0x009E3870, landed). Declaration only.
+     class CPixelFormatInit GetInit() const;                  // 0x009E3870
+ #endif
++#ifdef FABLE_RETAIL_CPIXELFORMAT_HPORT_009E3940
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?IsCompressed@CPixelFormat@@QBE_NXZ).
++public:
++    bool IsCompressed() const;
++#endif
++#ifdef FABLE_RETAIL_CPIXELFORMAT_HPORT_009E3970
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?IsSigned@CPixelFormat@@QBE_NXZ).
++public:
++    bool IsSigned() const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CRenderManagerCore.h
++++ b/rebuild/include/engine/CRenderManagerCore.h
+@@ -4377,6 +4377,16 @@
+     bool                   FixedFunctionPipelineEnabled;     // +0x3cfd
+     unsigned char          _pad_0x3cfe[0x2];                 // +0x3cfe
+     IDirect3DBaseTexture9* CurrentlySelectedTextures[8];     // +0x3d00
++#ifdef FABLE_RETAIL_CRENDERMANAGERCORE_HPORT_00A0A940
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?Init@CRenderManagerCore@@QAEXPAUIDirect3DDevice9@@@Z).
++public:
++    void Init(struct IDirect3DDevice9 * device);
++#endif
++#ifdef FABLE_RETAIL_CRENDERMANAGERCORE_HPORT_00A0B0A0
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?SetViewTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z).
++public:
++    void SetViewTransform(class CMatrix3x4 const & matrix);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CRenderStateManager.h
++++ b/rebuild/include/engine/CRenderStateManager.h
+@@ -1016,6 +1016,11 @@
+     unsigned char     DeviceState[0x120c];                   // +0x2818 CDeviceState
+     unsigned char     BookmarkDummyState[0x14];              // +0x3a24 CStateInfo
+     unsigned long     InitFlags;                             // +0x3a38
++#ifdef FABLE_RETAIL_CRENDERSTATEMANAGER_HPORT_00A05840
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ).
++public:
++    void RestoreCaptureBlock();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CResource.h
++++ b/rebuild/include/engine/CResource.h
+@@ -70,6 +70,11 @@
+     // body calls CResourceList::RemoveResource(CResource&) 0x009FC020 when ResourceList is set). A declaration only.
+     void RemoveFromResourceList();                                       // 0x009FC440
+ #endif
++#ifdef FABLE_RETAIL_CRESOURCE_HPORT_009FC4A0
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?SetAsMRU@CResource@@QAEXXZ).
++public:
++    void SetAsMRU();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(68, sizeof(CResource) == 0x1c);
+ #else // flattened Ego_r layout (the landed default)
+@@ -93,6 +98,26 @@
+     // FableWin.pdb ?SetResourceSize@CResource@@QAEXK@Z (retail 0x009FBF20, landed), as the DEF_CLASS_BASE branch declares it. Declaration only.
+     void SetResourceSize(unsigned long);                     // 0x009FBF20
+ #endif
++#ifdef FABLE_RETAIL_CRESOURCE_HPORT_009FBF20
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?SetResourceSize@CResource@@QAEXK@Z).
++public:
++    void SetResourceSize(unsigned long);
++#endif
++#ifdef FABLE_RETAIL_CRESOURCE_HPORT_009FBF70
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?GetUnusedFrames@CResource@@QBEKXZ).
++public:
++    unsigned long GetUnusedFrames() const;
++#endif
++#ifdef FABLE_RETAIL_CRESOURCE_HPORT_009FC450
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?SetAsLRU@CResource@@QAEXXZ).
++public:
++    void SetAsLRU();
++#endif
++#ifdef FABLE_RETAIL_CRESOURCE_HPORT_009FC4A0
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?SetAsMRU@CResource@@QAEXXZ).
++public:
++    void SetAsMRU();
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CResourceList.h
++++ b/rebuild/include/engine/CResourceList.h
+@@ -50,6 +50,16 @@
+     unsigned long ResourceCount;
+     long AllocatedMemory,MaximumMemory;
+     unsigned long CurrentFrame,DebugStatsFrame,UnloadDelay,UnloadedThisFrame;
++#ifdef FABLE_RETAIL_CRESOURCELIST_HPORT_009FC160
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling see EDITS.tsv 009fc160).
++public:
++    void IncrementFrameCounter(unsigned long frames);
++#endif
++#ifdef FABLE_RETAIL_CRESOURCELIST_HPORT_009FD0C0
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling see EDITS.tsv 009fd0c0).
++public:
++    void IncrementFrameCounter(unsigned long frames);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(41, sizeof(CResourceList)==0x3c);
+ #ifdef FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
+@@ -93,6 +103,21 @@
+     // ?UnloadNextResource@CResourceList@@QAE_NK@Z (retail 0x009FC170, landed). Declaration only: no layout change.
+     bool UnloadNextResource(unsigned long frames);           // 0x009FC170
+ #endif
++#ifdef FABLE_RETAIL_CRESOURCELIST_HPORT_009FC250
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?ProcessLoadingQueue@CResourceList@@QAEX_NN@Z).
++public:
++    void ProcessLoadingQueue(bool limitTime, double endTime);
++#endif
++#ifdef FABLE_RETAIL_CRESOURCELIST_HPORT_009FC160
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling see EDITS.tsv 009fc160).
++public:
++    void IncrementFrameCounter(unsigned long frames);
++#endif
++#ifdef FABLE_RETAIL_CRESOURCELIST_HPORT_009FD0C0
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling see EDITS.tsv 009fd0c0).
++public:
++    void IncrementFrameCounter(unsigned long frames);
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CSimpleMemoryPool.h
++++ b/rebuild/include/engine/CSimpleMemoryPool.h
+@@ -112,6 +112,16 @@
+     unsigned long Capacity;                                  // +0x08
+     unsigned long GrowthGranularity;                         // +0x0c
+     unsigned char Root[0xc];                                 // +0x10 CArea
++#ifdef FABLE_RETAIL_CSIMPLEMEMORYPOOL_HPORT_00A5C790
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?Reset@CSimpleMemoryPool@@QAEXXZ).
++public:
++    void Reset();
++#endif
++#ifdef FABLE_RETAIL_CSIMPLEMEMORYPOOL_HPORT_00A5C850
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ).
++public:
++    unsigned long CalculateMemoryAllocatedByClient() const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/engine/CTexture.h
++++ b/rebuild/include/engine/CTexture.h
+@@ -231,6 +231,11 @@
+     IDirect3DTexture9* PD3DTexture;                          // +0x00
+     unsigned char      ByteLength[0x3];                      // +0x04 bitfield group: ulong:28
+     unsigned char      AllocationSource[0x1];                // +0x07 bitfield group: ulong:4
++#ifdef FABLE_RETAIL_CTEXTURE_HPORT_009F9E60
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?GenerateMipmaps@CTexture@@QAEXKK@Z).
++public:
++    void GenerateMipmaps(unsigned long a_, unsigned long b_);
++#endif
+ };
+ #pragma pack(pop)
+ 

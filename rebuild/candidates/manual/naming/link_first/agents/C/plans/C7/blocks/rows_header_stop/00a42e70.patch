@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/a4/CLipSyncDataBank_NotifyBankSize_00a42e70.cpp
++++ b/rebuild/src/compiled/00/a4/CLipSyncDataBank_NotifyBankSize_00a42e70.cpp
+@@ -5,15 +5,15 @@
+ //   declares it protected virtual, taking the PDB `const CArray<CBankFileDataTypeCount>&` (forward-declared; the body does not read it), with the vptr word taking the first 4 bytes of the old leading pad (same layout).
+ // Callees: 0x00A43F20 (vector resize, thiscall on the vector at +0x164). Shape: an 8-byte frame for the zero value, stores scheduled after the pushes, `ret 8`.
+-struct SEntry_00a42e70 {                           // two floats, zeroed by the inline constructor (immediate stores, scheduled after the pushes)
++class CLipSyncDataBankEntry { public:                           // two floats, zeroed by the inline constructor (immediate stores, scheduled after the pushes)
+     float m_0;
+     float m_4;
+-    SEntry_00a42e70() : m_0(0.0f), m_4(0.0f) { }
+-};
+-struct CRetailVector_00a42e70 {
+-    SEntry_00a42e70* m_first;
+-    SEntry_00a42e70* m_last;
+-    SEntry_00a42e70* m_end;
+-    void resize(unsigned long size, const SEntry_00a42e70& value);   // 0x00A43F20
++    CLipSyncDataBankEntry() : m_0(0.0f), m_4(0.0f) { }
+ };
++class CLipSyncDataBankEntry; namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class CLipSyncDataBankEntry, class std::allocator<class CLipSyncDataBankEntry> > { public:
++    CLipSyncDataBankEntry* m_first;
++    CLipSyncDataBankEntry* m_last;
++    CLipSyncDataBankEntry* m_end;
++    void resize(unsigned int size, const CLipSyncDataBankEntry& value);   // 0x00A43F20
++}; } typedef std::vector<class CLipSyncDataBankEntry, class std::allocator<class CLipSyncDataBankEntry> > CRetailVector_00a42e70;
+ template <class T> class CArray;                  // engine/CArray.h (forward declaration only)
+ class CBankFileDataTypeCount;
+@@ -28,4 +28,4 @@
+ void CLipSyncDataBank::NotifyBankSize(unsigned long size, const CArray<CBankFileDataTypeCount>& counts)
+ {
+-    m_entries.resize(size, SEntry_00a42e70());
++    m_entries.resize((unsigned int)(size), CLipSyncDataBankEntry());
+ }
+\ No newline at end of file

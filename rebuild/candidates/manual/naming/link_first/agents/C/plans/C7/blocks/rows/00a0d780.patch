@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/a0/CInputProcessManager_RemoveInputProcess_00a0d780.cpp
++++ b/rebuild/src/compiled/00/a0/CInputProcessManager_RemoveInputProcess_00a0d780.cpp
+@@ -1,4 +1,4 @@
+ // CInputProcessManager::RemoveInputProcess(CInputProcessBase* process) -- unlink the process's list node (+8: owner, next, prev) from the manager's process list, first moving every registered list cursor that sits on it to its neighbour
+-// Leaf: RemoveInputProcess
++// Leaf: ?RemoveInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0D780, length 132 bytes.
+ // Model: the list as the landed CInputProcessManager::AddInputProcess 0x00A0D4F0 (+4 first, +8 last, +0xc count, node at
+@@ -30,9 +30,9 @@
+     long            m_count;                       // +0x0c
+     SProcessCursor* m_pCursors;                    // +0x10
+-    void RemoveInputProcess(CInputProcessBase* process);
++    protected: void RemoveInputProcess(class CAInputProcess & process); public:
+ };
+ 
+-void CInputProcessManager::RemoveInputProcess(CInputProcessBase* process)
+-{
++void CInputProcessManager::RemoveInputProcess(class CAInputProcess & process_)
++{ struct CInputProcessBase * process = (struct CInputProcessBase *)&process_;
+     SProcessNode* node = &process->m_node;
+     for (SProcessCursor* cursor = m_pCursors; cursor; cursor = cursor->m_pNextCursor) {

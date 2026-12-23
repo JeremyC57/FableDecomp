@@ -1,0 +1,222 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009e3430	C7	use	USE	hand	?_M_fill_insert@?$vector@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAEXPAPAVCVertexBufferWin32@@IABQAV3@@Z	009e3580	
+009e3830	C7	use	USE	hand	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	009f9ee0	
+009e3940	C7	use	USE	hand	?IsCompressed@CPixelFormat@@QBE_NXZ	009fd2b0	
+009e3970	C7	use	USE	hand	?IsSigned@CPixelFormat@@QBE_NXZ	009fd2b0	
+009e41b0	C7	use	USE	hand	?Update@CJoystick@@UAEXXZ	00ab78d0	
+009e4420	C7	self	SELF	hand	??1CJoystick@@UAE@XZ	009e4420 009e4980	
+009e4470	C7	self	SELF	hand	?ProcessMaintainedEvents@CJoystick@@IAEXPBVCInputEvent@@@Z	009e4470	
+009e4710	C7	use	USE	hand	?clear@?$_List_base@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAEXXZ	009e4830 009e48f0	
+009e4a20	C7	use	USE	hand	?insert@?$list@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAE?AU?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@2@U32@@Z	009e4470	
+009e6480	C7	use	USE	hand	??$swap@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@std@@YIXAAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0@Z	009e6c80	
+009e66f0	C7	use	USE	hand	??$__unguarded_linear_insert@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z	009e6d10	
+009e67c0	C7	self	FAM	hand	??$__push_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@HU12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@HHU10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z	009e67c0	
+009e6d10	C7	self	FAM	hand	??$__unguarded_insertion_sort_aux@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z	009e6d10 009e7e40	
+009e6db0	C7	use	USE	hand	??$__adjust_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@HU12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@HHU10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z	009e7060	
+009e6fa0	C7	use	FAM	hand	??$__linear_insert@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z	009e7590	
+009e7060	C7	self	FAM	hand	??$__pop_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@H@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00U10@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@PAH@Z	009e7060 009e7950	
+009e7590	C7	self	FAM	hand	??$__insertion_sort@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z	009e7590 009e7e40	
+009e76f0	C7	use	USE	hand	?_M_insert_overflow@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXPAVCSymbolInfo@CSymbolMap@@ABV34@ABU__false_type@2@I_N@Z	009e5290	
+009e7950	C7	self	FAM	hand	??$sort_heap@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z	009e7950	
+009e7d30	C7	self	FAM	hand	??$__introsort_loop@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@HV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00HV?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z	009e7d30 009e7e40	
+009e7e40	C7	self	FAM	hand	??$sort@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z	009e7e40	
+009e7f00	C7	self	THIRD	hand	?TransferOut@?$CPersistTraits@VC2DVector@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVC2DVector@@@Z	0040fa20 00800430 009e7f00	
+009e7f90	C7	use	USE	hand	?TransferOut@?$CPersistTraits@VC3DVector@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVC3DVector@@@Z	00485348 006c7960	
+009e8110	C7	self	THIRD	hand	?TransferOut@?$CPersistTraits@VCRGBColour@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCRGBColour@@@Z	006421f0 009e8110	
+009e9f40	C7	use	USE	hand	?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z	00a01950 00a25530 00a25e70 00a262b0	
+009ecf30	C7	use	USE	hand	??1CConsole@@UAE@XZ	009f0040	
+009ee7b0	C7	use	SELF	hand	?clear@?$_List_base@VCConsoleCommandLine@@V?$allocator@VCConsoleCommandLine@@@std@@@std@@QAEXXZ	009eebb0 009eef20	
+009f0040	C7	self	SELF	hand	??_GCConsole@@UAEPAXI@Z	009f0040	
+009f0e30	C7	self	SELF	hand	?erase@?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@2@@Z	009f0e30	
+009f1650	C7	self	SELF	hand	?AddEvent@CGameEventPackage@@QAEXPBVCGameEvent@@@Z	009f1650	
+009f1730	C7	self	SELF	hand	?GetPackage@CGameEventPackageSet@@QBEPBVCGameEventPackage@@K@Z	009f1730	
+009f1f10	C7	self	SELF	hand	?GetNoAllocations@CMemoryAllocator@@QAEKXZ	009f1f10	
+009f3520	C7	use	USE	hand	?CopyToMemoryAutoUnswizzle@CSurface@@QAEXPAXJ@Z	00885f50	
+009f4980	C7	self	SELF	hand	?Lock@CScratchBuffer@@QAE_NPAPAX@Z	009f4980	
+009f4c60	C7	use	SELF	hand	?IsJoystickEventInQueue@CInputManager@@QBE_NW4EInputEventType@@JAAVCInputEvent@@J@Z	005bc5c6 007a7000 007a9960	
+009f4d40	C7	use	THIRD	hand	?IsEventInQueue@CInputManager@@IBE_NABVCInputEvent@@@Z	009f50a0	
+009f52a0	C7	self	SELF	hand	?Save@CInputEventPackage@@QAEXAAVCAFile@@@Z	009f52a0	
+009f6750	C7	use	USE	hand	??$__destroy_aux@PAV?$CCountedPointer@VCJoystick@@@@@std@@YIXPAV?$CCountedPointer@VCJoystick@@@@0ABU__false_type@0@@Z	00a5ffd0	
+009f67e0	C7	self	SELF	hand	?erase@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAEPAVCInputEvent@@PAV3@0@Z	009f67e0	
+009f6ac0	C7	use	USE	hand	?_M_insert_overflow@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@IAEXPAVCInputEvent@@ABV3@ABU__false_type@2@I_N@Z	009f6d50	
+009f86c0	C7	use	USE	hand	??1CGraphicBankManager@@UAE@XZ	009f8af0	
+009f8af0	C7	self	SELF	hand	??_GCGraphicBankManager@@UAEPAXI@Z	009f8af0	
+009f8c10	C7	self	THIRD	hand	?Update@CProfileManager@@QAEXXZ	004189c2 009f8c10	
+009f8d60	C7	self	SELF	hand	?DrawProfiles@CProfileManager@@QAEXABVC2DBoxF@@ABVCFontBank@@@Z	009f8d60	
+009f9b30	C7	use	SELF	hand	?clear@?$_List_base@UCProfileTreeEntry@CProfileManager@@V?$allocator@UCProfileTreeEntry@CProfileManager@@@std@@@std@@QAEXXZ	009f9b80 009f9c20	
+009f9e60	C7	self	SELF	hand	?GenerateMipmaps@CTexture@@QAEXKK@Z	009f9e60	
+009f9ee0	C7	use	SELF	hand	?CalcByteLength@CTexture@@AAEXXZ	009fa280	
+009fbf20	C7	use	USE	hand	?SetResourceSize@CResource@@QAEXK@Z	009fe380 00b2afd0	
+009fbf70	C7	use	USE	hand	?GetUnusedFrames@CResource@@QBEKXZ	009fe8e0	
+009fc160	C7	self	THIRD	hand	?IncrementFrameCounter@CResourceList@@QAEXK@Z	009fc160 009fd0c0	
+009fc250	C7	self	THIRD	hand	?ProcessLoadingQueue@CResourceList@@QAEX_NN@Z	009fc250	
+009fc380	C7	self	SELF	hand	?AddResource@CResourceBank@@QAEXAAVCResource@@@Z	009fc380 009fe380	
+009fc410	C7	use	SELF	hand	?ProcessLoadingQueue@CResourceBank@@QAEX_NN@Z	00a23b00 00b2ad90	
+009fc430	C7	self	SELF	hand	?FrameEnd@CResourceBank@@QAEXXZ	009fc430 00b3b180	
+009fc450	C7	self	SELF	hand	?SetAsLRU@CResource@@QAEXXZ	009fc450	
+009fc4a0	C7	self	THIRD	hand	?SetAsMRU@CResource@@QAEXXZ	009fc4a0 00a69830	
+009fc550	C7	use	USE	hand	??1CResource@@UAE@XZ	0044f71b 0044f753 0044f78b 0044f7c3 0044f98d 0044feeb	
+009fc5c0	C7	use	SELF	hand	??1CResourceList@@UAE@XZ	00a6a440	
+009fc690	C7	use	USE	hand	??1CResourceBank@@UAE@XZ	009c87c0 00af1600	
+009fe550	C7	self	SELF	hand	?InitialiseFrame@CGraphicInfoFrame@@AAEXAAVCGraphicFrame@@AAVCManagedTexture@@C@Z	009fe550	
+009febc0	C7	use	USE	hand	??1CGraphicDataBank@@UAE@XZ	00a01800	
+00a009a0	C7	self	SELF	hand	??_GCGraphicInfoFrame@@UAEPAXI@Z	00a009a0	
+00a00e60	C7	self	SELF	hand	?erase@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEPAVCGraphicInfo@@PAV3@0@Z	00a00e60	
+00a01800	C7	self	SELF	hand	??_GCGraphicDataBank@@UAEPAXI@Z	00a01800	
+00a01820	C7	use	USE	hand	?resize@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEXI@Z	009ff8b0	
+00a01b10	C7	use	USE	hand	??0CBaseIntelligentPointer@@QAE@XZ	006a31d0 006a3300 007004b0 008da690 008da890 00937f70 0094e6b0 00956b00 009575c0 0096f180	
+00a01b50	C7	use	USE	hand	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	005be119 0065f152 006e1080 00748d80 00771660 00809d60 00852c40 00852fd0 00853580 00859d80 00866d80 008b7350 008d0200 008d06c0 008d0960 008d09d0 008d0a40 008d0ac0 008d0b30 008d79a0 008df310 0090cb80 00930e20 00937f70 0093e8c0 0094bdf0 0094e6b0 00954220 00956b00 009575c0 0095e350 00967180 0096e540 0096f180 0097b780	
+00a01b90	C7	use	USE	hand	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	008110a0 0084ae00 00883180 00937f70 0094e6b0 00956b00 009575c0 0095e350 00967180 0096e540 0096f180 00982320	
+00a01c10	C7	use	USE	hand	??1CBaseIntelligentPointer@@UAE@XZ	0043f700 004cb450 004dcd2b 006a2900 006a3300 006c1be0 006dd6c0 006e1e60 006e44e0 0073cf70 0073dec0 00748370 00782f60 00782fe0 0078df30 007936c0 008131b0 00883230 008da690 008da890 0090190f 00937f70 0094e6b0 00956b00 009575c0 0096e540 0096f180	
+00a026d0	C7	use	THIRD	hand	?GetSizeFromHandle@CHandleBasedMemoryPool@@QAEKJ@Z	00a893c0	
+00a026f0	C7	self	SELF	hand	?Lock@CHandleBasedMemoryPool@@QAEXJ@Z	00a026f0	
+00a032f0	C7	use	THIRD	hand	?Allocate@CHandleBasedMemoryPool@@QAE_NAAVCScopedMemoryHandle@@KK@Z	00ac3bd0	
+00a03bb0	C7	use	USE	hand	?GetMouseWheelMovement@CInputEvent@@QBEMXZ	0068b2e0 0068b7c0 00691130	
+00a05840	C7	use	USE	hand	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ	00b870a0	
+00a0a150	C7	use	USE	hand	??1CMeshBankManager@@UAE@XZ	00a0a8a0	
+00a0a8a0	C7	self	SELF	hand	??_GCMeshBankManager@@UAEPAXI@Z	00a0a8a0	
+00a0a940	C7	self	SELF	hand	?Init@CRenderManagerCore@@QAEXPAUIDirect3DDevice9@@@Z	00a0a940	
+00a0ab50	C7	self	SELF	hand	?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z	00a0ab50	
+00a0b0a0	C7	self	SELF	hand	?SetViewTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z	00a0b0a0	
+00a0bac0	C7	use	USE	hand	??0CSoundBankLH@@QAE@J@Z	0042e17c 00a3e430	
+00a0d4f0	C7	self	SELF	hand	?AddInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z	00a0d4f0	
+00a0d780	C7	self	SELF	hand	?RemoveInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z	00a0d780	
+00a102b0	C7	use	USE	hand	?WordWrap_CanBreakLineAt@@YI_NPBG0@Z	00a10800	
+00a13440	C7	use	USE	hand	??$for_each@PAVC3DVector@@UCRescaleBy@@@std@@YI?AUCRescaleBy@@PAVC3DVector@@0U1@@Z	00a12840	
+00a14e80	C7	self	SELF	hand	?IsNavigationMapLoaded@CNavigatorManager@@QBE_NJ@Z	00a14e80	
+00a14eb0	C7	self	SELF	hand	?IsNavigationMapActivated@CNavigatorManager@@QBE_NJ@Z	00a14eb0	
+00a15670	C7	self	SELF	hand	??0CNavigatorManager@@QAE@KPAKABVCNavigatorManagerExternalInterface@@@Z	00a15670	
+00a17390	C7	use	USE	hand	?clear@?$_List_base@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAEXXZ	00a17510	
+00a17480	C7	self	THIRD	hand	?insert@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE?AU?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@2@U32@@Z	00a17480	
+00a1c950	C7	use	USE	hand	??1CSteeringAgent@@QAE@XZ	00a470e0	
+00a23f00	C7	self	THIRD	hand	?IsCombinationAnimation@C3DAnimationInfo@@QBE_NXZ	00a23f00	
+00a24a70	C7	self	SELF	hand	?PeekPhysicsMesh@C3DMeshInfo@@QBEPBVCPhysicsMeshInfo@@XZ	00a24a70	
+00a24a80	C7	use	SELF	hand	?BeginLoadingStats@C3DMeshInfo@@QBEX_N@Z	00b393d0	
+00a25e70	C7	use	USE	hand	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z	00b9bcc0	
+00a269c0	C7	use	USE	hand	?GetAnimationStats@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ	006f9790 00a36df0	
+00a2e9a0	C7	self	SELF	hand	??0C3DMeshVolume@@QAE@ABVC3DMeshFileConvexVolumeChunk@@PAVCMovableResourceMemoryPool@@@Z	00a2e9a0	
+00a2f190	C7	self	SELF	hand	??1C3DMeshStats@@UAE@XZ	00a2f190 00a353f0	
+00a31380	C7	self	FAM	hand	??$__push_heap@PAU?$pair@KVC3DHelperPoint@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@HHU10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	00a31380 00a32440	
+00a31410	C7	self	FAM	hand	??$__push_heap@PAU?$pair@KVC3DDummyObject@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@HHU10@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z	00a31410 00a32500	
+00a314e0	C7	self	FAM	hand	??$__copy_backward@PAU?$pair@KVC3DDummyObject@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DDummyObject@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a314e0	
+00a316b0	C7	use	USE	hand	?LowerBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@ABK@Z	00a2e900	
+00a31700	C7	use	USE	hand	?UpperBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@ABK@Z	00a2e910	
+00a31790	C7	use	USE	hand	?LowerBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPBU?$pair@KVC3DDummyObject@@@std@@ABK@Z	00a2e960	
+00a317e0	C7	use	USE	hand	?UpperBound@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPBU?$pair@KVC3DDummyObject@@@std@@ABK@Z	00a2e970	
+00a323d0	C7	self	FAM	hand	??$__unguarded_insertion_sort_aux@PAU?$pair@KVC3DDummyObject@@@std@@U12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@00V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z	00a323d0	
+00a32440	C7	self	FAM	hand	??$__adjust_heap@PAU?$pair@KVC3DHelperPoint@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@HHU10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	00a32440 00a32b50 00a32c20 00a338c0	
+00a32500	C7	self	FAM	hand	??$__adjust_heap@PAU?$pair@KVC3DDummyObject@@@std@@HU12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@HHU10@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z	00a32500 00a32cc0 00a339a0 00a34360	
+00a329b0	C7	self	FAM	hand	??$__unguarded_partition@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	00a329b0	
+00a32a70	C7	self	FAM	hand	??$__unguarded_partition@PAU?$pair@KVC3DDummyObject@@@std@@U12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIPAU?$pair@KVC3DDummyObject@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z	00a32a70	
+00a32b50	C7	self	FAM	hand	??$__pop_heap@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@H@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@00U10@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@PAH@Z	00a32b50 00a342f0	
+00a32c20	C7	self	FAM	hand	??$__make_heap@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@U12@H@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@0PAH@Z	00a32c20 00a342f0	
+00a338c0	C7	self	FAM	hand	??$sort_heap@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	00a338c0 00a342f0	
+00a339a0	C7	self	FAM	hand	??$sort_heap@PAU?$pair@KVC3DDummyObject@@@std@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@0V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z	00a339a0 00a34360	
+00a34150	C7	self	FAM	hand	??$__insertion_sort@PAU?$pair@KVC3DDummyObject@@@std@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@0V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z	00a34150	
+00a342f0	C7	self	FAM	hand	??$__partial_sort@PAU?$pair@KVC3DHelperPoint@@@std@@U12@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@000V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	00a342f0	
+00a34360	C7	self	FAM	hand	??$__partial_sort@PAU?$pair@KVC3DDummyObject@@@std@@U12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@000V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z	00a34360	
+00a34720	C7	use	USE	hand	??$__final_insertion_sort@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	00a35150	
+00a34b00	C7	use	USE	hand	??$__introsort_loop@PAU?$pair@KVC3DHelperPoint@@@std@@U12@HV?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@00HV?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	00a35150	
+00a34df0	C7	self	THIRD	hand	?resize@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEXI@Z	00a34df0	
+00a35150	C7	self	FAM	hand	??$sort@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z	00a35150	
+00a351b0	C7	use	USE	hand	??$sort@PAU?$pair@KVC3DDummyObject@@@std@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@0V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z	00a35330	
+00a35580	C7	use	USE	hand	?resize@CMeshVolumeVector@@QAEXI@Z	00a2f2d0	
+00a37160	C7	self	SELF	hand	?Unregister@CClass@@QAEXAAVCClassFactory@@@Z	00a37160	
+00a37300	C7	self	SELF	hand	?MoveAllocatedClassInLists@CClassFactory@@QAEXAAVCClass@@J_N@Z	00a37300	
+00a373b0	C7	use	USE	hand	??0CClassFactory@@IAE@E@Z	00a15670	
+00a399e0	C7	self	SELF	hand	??_GCCRCSymbolMap@@UAEPAXI@Z	00a399e0	
+00a39cc0	C7	use	THIRD	hand	?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z	00a39d80	
+00a3a7f0	C7	self	THIRD	hand	?CompressStream@CCompressorZlib@@QAEKPAXK@Z	009967e0 00a3a7f0	
+00a3a8c0	C7	self	THIRD	hand	?FinishCompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z	009967e0 00a3a8c0	
+00a3ab90	C7	self	SELF	hand	?SetStreamInput@CCompressorZlib@@QAEXPBXK@Z	00a3ab90	
+00a3b0f0	C7	use	USE	hand	?WaitForState@CVideoSys@@QAEXW4_FilterState@@@Z	00a3b330	
+00a3b1a0	C7	self	SELF	hand	?AttemptToPlay@CVideoSys@@QAE_NXZ	00a3b1a0	
+00a3bc20	C7	use	USE	hand	??1CVideoSys@@QAE@XZ	00547b70	
+00a3d3e0	C7	use	USE	hand	?erase@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEPAVC3DAnimationStateAlpha@@PAV3@0@Z	00a3c330	
+00a3e420	C7	use	USE	hand	?AllocateSampleID@CSoundManagerLH@@QAEJXZ	00aac530 00aac580	
+00a43960	C7	use	USE	hand	?Sizeof@CLipSyncSampleData@@QBEKXZ	00a42af0	
+00a44740	C7	use	SELF	hand	??0CSuspendableProcessMicrothread@@IAE@_NJM@Z	006c26b0 0088c160	
+00a44eb0	C7	use	USE	hand	??1C3DSkeletalMorph@@UAE@XZ	00a47020	
+00a45d20	C7	use	SELF	hand	??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ	00a46420	
+00a46420	C7	self	SELF	hand	??_GC3DSkeletalMorphParameter@@UAEPAXI@Z	00a46420	
+00a46530	C7	use	USE	hand	??$__linear_insert@PAVC3DSkeletalBoneMorph@@V1@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@0V1@P6I_NABV1@2@Z@Z	00a46680	
+00a47020	C7	self	SELF	hand	??_GC3DSkeletalMorph@@UAEPAXI@Z	00a47020	
+00a47d10	C7	use	USE	hand	?RemoveAgentFromLists@CNavigatorExternalInterface@@SIXPBVCSteeringAgent@@@Z	00a1c950	
+00a47ef0	C7	self	THIRD	hand	??1?$_List_base@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@QAE@XZ	00a47ef0	
+00a4b200	C7	self	SELF	hand	?TerminateProcess@CASuspendableProcess@@QAEXXZ	00a4b200	
+00a4b220	C7	self	THIRD	hand	?CheckTermination@CASuspendableProcess@@QAE_NXZ	00a44840 00a4b220	
+00a4cd70	C7	self	SELF	hand	?RelocateData@C3DAnimationSequenceData@@QAEXPAX0@Z	00a4cd70	
+00a53300	C7	use	USE	hand	?clear@?$_List_base@V?$CIntelligentPointer@VC3DAnimation2@@@@V?$allocator@V?$CIntelligentPointer@VC3DAnimation2@@@@@std@@@std@@QAEXXZ	00a54130 00a544c0	
+00a547c0	C7	self	SELF	hand	?_M_copy@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@M@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@M@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@M@std@@@2@PAU32@0@Z	00a547c0	
+00a552b0	C7	use	USE	hand	?_M_fill_insert@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@QAEXPAVC3DVectorWord@C3DAnimationSequenceData@@IABV34@@Z	00a55670	
+00a55420	C7	use	USE	hand	??1C3DAnimFileSequenceChunk@@UAE@XZ	00aafff0	
+00a55c00	C7	self	SELF	hand	?InitOpened@COpenCloseHelper@@QAEXXZ	00a55c00	
+00a586d0	C7	self	FAM	hand	??$__push_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z	00a586d0	
+00a593f0	C7	use	USE	hand	?GetFirstIntersectionWithTriangle@CCylinder@NBBBMaths@@QBE_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@1@Z	00815c40	
+00a59fd0	C7	use	USE	hand	?GetFirstIntersectionWithFiniteLine@CCylinder@NBBBMaths@@QBE_NABVC3DVector@@0AAV3@1@Z	00815ba0	
+00a5a540	C7	use	USE	hand	??$__unguarded_insertion_sort_aux@PAMMU?$less@M@std@@@std@@YIXPAM00U?$less@M@0@@Z	00a5aba0	
+00a5a860	C7	use	USE	hand	??$__insertion_sort@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z	00a5aba0	
+00a5aaa0	C7	use	USE	hand	??$__introsort_loop@PAMMHU?$less@M@std@@@std@@YIXPAM00HU?$less@M@0@@Z	00a5aba0	
+00a5aba0	C7	self	FAM	hand	??$sort@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z	00a5aba0	
+00a5c790	C7	self	SELF	hand	?Reset@CSimpleMemoryPool@@QAEXXZ	00a5c790	
+00a5c850	C7	self	SELF	hand	?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ	00a5c850	
+00a5cab0	C7	self	SELF	hand	?Transpose@CMatrix4x4@@QAEXXZ	00a5cab0	
+00a5cb00	C7	self	SELF	hand	?SetInverse@CMatrix4x4@@QAEXABV1@@Z	00a5cb00	
+00a5d4e0	C7	self	SELF	hand	?SetVertexShaderDeclaration@CShaderResource@@QAEXPBU_D3DVERTEXELEMENT9@@@Z	00a5d4e0	
+00a5d4f0	C7	self	SELF	hand	?SetVertexFormat@CShaderResource@@QAEXW4EVertexType@@@Z	00a5d4f0	
+00a5e3b0	C7	use	USE	hand	?_M_fill_insert@?$vector@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@QAEXPAPAVCShaderBase@@IABQAV3@@Z	00a5e6a0	
+00a5eb70	C7	use	USE	hand	??1CVertexShaderInput@@UAE@XZ	00ab4690	
+00a62920	C7	use	USE	hand	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z	009c4120 009d6420 009d6490	
+00a62980	C7	self	SELF	hand	?Lock@CCriticalSectionLock@@QAEXXZ	00a62980	
+00a65690	C7	self	THIRD	hand	??1CMemoryAllocatorVariableSize@@UAE@XZ	00a65690 00a65c60	
+00a66750	C7	self	THIRD	hand	??3CMemoryAllocatorBase@@SIXPAX@Z	00a65c60 00a66600 00a66750	
+00a66760	C7	self	THIRD	hand	?EmptyEventStore@CKeyboard@@IAEXXZ	00a66760	
+00a669e0	C7	self	THIRD	hand	?ProcessMaintainedEventsFromEvent@CKeyboard@@IAEXPBVCInputEvent@@@Z	00a669e0	
+00a66ac0	C7	self	SELF	hand	?SetHasInputFocus@CKeyboard@@UAEX_N@Z	00a66ac0	
+00a66b10	C7	self	SELF	hand	?EmptyEventStore@CMouse@@IAEXXZ	00a66b10	
+00a673a0	C7	self	SELF	hand	?SetHasInputFocus@CMouse@@UAEX_N@Z	00a673a0	
+00a6b1a0	C7	self	SELF	hand	??$__unguarded_linear_insert@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@U10@U?$less@U?$pair@KK@std@@@0@@Z	00a6b1a0 00a6b820	
+00a6b1e0	C7	self	FAM	hand	??$__push_heap@PAU?$pair@KK@std@@HU12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@HHU10@U?$less@U?$pair@KK@std@@@0@@Z	00a6b1e0 00a6b4f0	
+00a6b420	C7	self	FAM	hand	??$__unguarded_partition@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIPAU?$pair@KK@0@PAU10@0U10@U?$less@U?$pair@KK@std@@@0@@Z	00a6b420	
+00a6b480	C7	self	FAM	hand	??$__unguarded_insertion_sort_aux@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@00U?$less@U?$pair@KK@std@@@0@@Z	00a6b480	
+00a6b4f0	C7	self	FAM	hand	??$__adjust_heap@PAU?$pair@KK@std@@HU12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@HHU10@U?$less@U?$pair@KK@std@@@0@@Z	00a6b4f0 00a6b990 00a6bbb0	
+00a6b780	C7	use	USE	hand	??$__make_heap@PAU?$pair@KK@std@@U?$less@U?$pair@KK@std@@@2@U12@H@std@@YIXPAU?$pair@KK@0@0U?$less@U?$pair@KK@std@@@0@0PAH@Z	00a6bbb0	
+00a6b820	C7	self	FAM	hand	??$__linear_insert@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@0U10@U?$less@U?$pair@KK@std@@@0@@Z	00a6b820 00a6b950	
+00a6b950	C7	self	FAM	hand	??$__insertion_sort@PAU?$pair@KK@std@@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@0U?$less@U?$pair@KK@std@@@0@@Z	00a6b950	
+00a6b990	C7	self	FAM	hand	??$sort_heap@PAU?$pair@KK@std@@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@0U?$less@U?$pair@KK@std@@@0@@Z	00a6b990 00a6bbb0	
+00a6bbb0	C7	self	FAM	hand	??$__partial_sort@PAU?$pair@KK@std@@U12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@000U?$less@U?$pair@KK@std@@@0@@Z	00a6bbb0	
+00a6e5e0	C7	self	SELF	hand	??$swap@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@@std@@YIXAAU?$pair@VCCharString@@VC3DHelperPoint@@@0@0@Z	00a6e5e0 00a6f610	
+00a6e7c0	C7	self	FAM	hand	??$__copy_backward@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a6e7c0 00a70f40	
+00a6efd0	C7	self	FAM	hand	??$__unguarded_linear_insert@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@U10@V?$CCompareString@VC3DHelperPoint@@@@@Z	00a6efd0 00a70f40	
+00a6f0f0	C7	self	FAM	hand	??$__push_heap@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@HU12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@HHU10@V?$CCompareString@VC3DHelperPoint@@@@@Z	00a6f0f0 00a6fa20	
+00a6f610	C7	self	FAM	hand	??$__unguarded_partition@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@PAU10@0U10@V?$CCompareString@VC3DHelperPoint@@@@@Z	00a6f610	
+00a6f6f0	C7	self	FAM	hand	??$__unguarded_partition@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIPAU?$pair@VCCharString@@VC3DDummyObject@@@0@PAU10@0U10@V?$CCompareString@VC3DDummyObject@@@@@Z	00a6f6f0	
+00a6fa20	C7	self	FAM	hand	??$__adjust_heap@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@HU12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@HHU10@V?$CCompareString@VC3DHelperPoint@@@@@Z	00a6fa20 00a701d0 00a70630	
+00a6fc40	C7	use	USE	hand	?LowerBound@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QAEPAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@ABVCCharString@@@Z	00a6ca20 00a6ca80 00a6cbc0	
+00a6fcb0	C7	use	USE	hand	?UpperBound@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QAEPAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@ABVCCharString@@@Z	00a6ca20 00a6ca80	
+00a701d0	C7	self	FAM	hand	??$__pop_heap@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@V?$CCompareString@VC3DHelperPoint@@@@H@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@00U10@V?$CCompareString@VC3DHelperPoint@@@@PAH@Z	00a701d0 00a719a0 00a72300	
+00a70280	C7	use	FAM	hand	??$__pop_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@H@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@00U10@V?$CCompareString@VC3DDummyObject@@@@PAH@Z	00a72380	
+00a70f40	C7	self	FAM	hand	??$__linear_insert@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@0U10@V?$CCompareString@VC3DHelperPoint@@@@@Z	00a70f40 00a717a0	
+00a717a0	C7	self	FAM	hand	??$__insertion_sort@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@0V?$CCompareString@VC3DHelperPoint@@@@@Z	00a717a0	
+00a719a0	C7	self	FAM	hand	??$sort_heap@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@0V?$CCompareString@VC3DHelperPoint@@@@@Z	00a719a0 00a72300	
+00a71a40	C7	use	FAM	hand	??$sort_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@@Z	00a72380	
+00a71fc0	C7	use	USE	hand	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VC3DHelperPoint@@@2@ABU32@ABU__false_type@2@I_N@Z	00a72690	
+00a720e0	C7	use	USE	hand	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DDummyObject@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VC3DDummyObject@@@2@ABU32@ABU__false_type@2@I_N@Z	00a72700	
+00a72240	C7	use	USE	hand	??$__final_insertion_sort@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@0V?$CCompareString@VC3DHelperPoint@@@@@Z	00a735a0	
+00a72300	C7	self	FAM	hand	??$__partial_sort@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@000V?$CCompareString@VC3DHelperPoint@@@@@Z	00a72300	
+00a72380	C7	self	FAM	hand	??$__partial_sort@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@000V?$CCompareString@VC3DDummyObject@@@@@Z	00a72380	
+00a72690	C7	use	USE	hand	?push_back@CSkeletalMorphEntryVector@@QAEXABUSSkeletalMorphEntry@@@Z	00a72b90	
+00a72fa0	C7	use	USE	hand	??$__introsort_loop@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@U12@HV?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@00HV?$CCompareString@VC3DHelperPoint@@@@@Z	00a735a0	
+00a735a0	C7	self	FAM	hand	??$sort@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$CCompareString@VC3DHelperPoint@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@0V?$CCompareString@VC3DHelperPoint@@@@@Z	00a735a0 00a73770	
+00a73600	C7	use	USE	hand	??$sort@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@@Z	00a73790	
+00a752f0	C7	self	SELF	hand	??1CContainmentVolume@@UAE@XZ	00a752f0 00a758e0	
+00a759e0	C7	use	USE	hand	??$copy@PBVCPlane@@PAV1@@std@@YIPAVCPlane@@PBV1@0PAV1@@Z	00a755c0	
+00a77540	C7	self	THIRD	hand	?IsActionPoint@CNavQuadTree@@QBE_NABVC2DVector@@@Z	00a150a0 00a77540	
+00a7a7f0	C7	use	USE	hand	??1CNavQuadTree@@UAE@XZ	00a85e20	
+00a7d570	C7	self	SELF	hand	??$__unguarded_linear_insert@PAU?$pair@_K_N@std@@U12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@U10@V?$CKeyPairCompareLess@_K_N@@@Z	00a7d570 00a7efe0 00a81c50	
+00a7d610	C7	self	SELF	hand	??$__unguarded_linear_insert@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@U10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z	00a7d610 00a7f060 00a81cc0	
+00a7d850	C7	use	USE	hand	??$__copy_backward@PAU?$pair@_K_N@std@@PAU12@H@std@@YIPAU?$pair@_K_N@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a81c50	
+00a7d8a0	C7	use	USE	hand	??$__copy_backward@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@PAU12@H@std@@YIPAU?$pair@_KPAVCANavQuadTreeNode@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a81cc0	
+00a7efe0	C7	self	SELF	hand	??$__unguarded_insertion_sort_aux@PAU?$pair@_K_N@std@@U12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAU?$pair@_K_N@0@00V?$CKeyPairCompareLess@_K_N@@@Z	00a7efe0	
+00a7f060	C7	self	SELF	hand	??$__unguarded_insertion_sort_aux@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@00V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z	00a7f060 00a841f0	
+00a7fe70	C7	use	USE	hand	??$swap@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@std@@YIXAAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@0@Z	00a81bc0	

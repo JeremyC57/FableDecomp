@@ -1,0 +1,64 @@
+--- a/rebuild/src/compiled/00/a3/std_Sortheap_00a338c0.cpp
++++ b/rebuild/src/compiled/00/a3/std_Sortheap_00a338c0.cpp
+@@ -1,4 +1,4 @@
+ // std::_Sort_heap(SKeyedHelper* first, SKeyedHelper* last, CKeyPairCompareLess pred) -- Dinkumware _Sort_heap over 20-byte (CRC key, C3DHelperPoint) pairs: pop the root to the back until one element remains
+-// Leaf: _Sort_heap
++// Leaf: ??$sort_heap@PAU?$pair@KVC3DHelperPoint@@@std@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@std@@YIXPAU?$pair@KVC3DHelperPoint@@@0@0V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A338C0, length 217 bytes (+ int3 padding), `ret 4`.
+@@ -15,42 +15,14 @@
+ // plain `inline` VC7.1 keeps _Pop_heap out of line here (a local cdecl call, 133 v 217 bytes) -- its inliner
+ // declines it (the 0x0076AF10 sibling, whose pair has no implicit-copy member, inlines with plain `inline`).
+-#include "fable_compiler.h"
+-#include "engine/C3DVector.h"
+-
+-class C3DHelperPoint { public:
+-    C3DVector Position;
+-    long BoneIndex;
+-};
+-
+-template<class K, class V> struct pair {
+-    K first;
+-    V second;
+-    pair(const pair& other) : first(other.first), second(other.second) { }
+-};
+-
+-typedef pair<unsigned long, C3DHelperPoint> SKeyedHelper;
+-
+-struct CKeyPairCompareLess {
+-    char m_tag;
+-    bool operator()(const SKeyedHelper& a, const SKeyedHelper& b) const { return a.first < b.first; }
+-};
+-
+-void __fastcall _Adjust_heap(SKeyedHelper* first, long hole, long bottom, SKeyedHelper value, CKeyPairCompareLess pred);   // 0x00A32440
+-
+-FABLE_FORCEINLINE void _Pop_heap(SKeyedHelper* first, SKeyedHelper* last, SKeyedHelper* dest, SKeyedHelper value,
+-                      CKeyPairCompareLess pred, long*)
+-{
+-    *dest = *first;
+-    _Adjust_heap(first, 0, long(last - first), value, pred);
+-}
+-
+-FABLE_FORCEINLINE void _Pop_heap_0(SKeyedHelper* first, SKeyedHelper* last, CKeyPairCompareLess pred, SKeyedHelper*)
+-{
+-    _Pop_heap(first, last - 1, last - 1, SKeyedHelper(*(last - 1)), pred, (long*)0);
+-}
+-
+-void __fastcall _Sort_heap(SKeyedHelper* first, SKeyedHelper* last, CKeyPairCompareLess pred)
+-{
+-    for (; 1 < last - first; --last)
+-        _Pop_heap_0(first, last, pred, (SKeyedHelper*)0);
+-}
+\ No newline at end of file
++// Form (link names): explicit instantiation of the shared STLport 4.6 header body on the element and comparator of the PDB; the comments above describe the local models it replaced.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DHelperPoint.h"
++#include "engine/CVectorMap.h"
++typedef std::pair<unsigned long, C3DHelperPoint> TElem;
++typedef CKeyPairCompareLess<unsigned long, C3DHelperPoint> TLess;
++template void __fastcall std::sort_heap(TElem*, TElem*, TLess);

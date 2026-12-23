@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/9d/CLoadingMemoryFailureHandler_RegisterBank_009d6420.cpp
++++ b/rebuild/src/compiled/00/9d/CLoadingMemoryFailureHandler_RegisterBank_009d6420.cpp
+@@ -19,9 +19,9 @@
+ extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+ 
+-struct SCriticalSection { unsigned char _body[0x18]; };   // RTL_CRITICAL_SECTION
++struct _RTL_CRITICAL_SECTION { unsigned char _body[0x18]; };   // RTL_CRITICAL_SECTION
+ struct CCriticalSectionLock {                      // 8 bytes on the stack
+-    SCriticalSection* m_pSection;
++    _RTL_CRITICAL_SECTION* m_pSection;
+     bool              m_locked;
+-    CCriticalSectionLock(SCriticalSection* section, bool tryOnly);   // 0x00A62920
++    CCriticalSectionLock(_RTL_CRITICAL_SECTION& section, bool tryOnly);   // 0x00A62920
+     ~CCriticalSectionLock();                       // 0x00A629A0
+ };
+@@ -122,5 +122,5 @@
+ public:
+     CArray<CBankFileAsync*> Banks;                 // +0x04
+-    SCriticalSection        CriticalSection;       // +0x10
++    _RTL_CRITICAL_SECTION        CriticalSection;       // +0x10
+     virtual bool HandleFailedAllocation(unsigned long size);
+     void RegisterBank(CBankFileAsync* bank);
+@@ -130,5 +130,5 @@
+ void CLoadingMemoryFailureHandler::RegisterBank(CBankFileAsync* bank)
+ {
+-    CCriticalSectionLock lock(&CriticalSection, false);
++    CCriticalSectionLock lock(CriticalSection, false);
+     Banks.push_back(bank);
+ }
+\ No newline at end of file

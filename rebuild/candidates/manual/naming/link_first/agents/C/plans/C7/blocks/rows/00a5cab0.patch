@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/a5/unattributed_Transpose_00a5cab0.cpp
++++ b/rebuild/src/compiled/00/a5/unattributed_Transpose_00a5cab0.cpp
+@@ -8,11 +8,11 @@
+ //
+ #include "rebuild_abi.h"
+-struct __declspec(align(16)) CMatrix4x4Aligned {
++struct __declspec(align(16)) CMatrix4x4 {
+     float m[4][4];
+     void Transpose();
+ };
+-void CMatrix4x4Aligned::Transpose()
++void CMatrix4x4::Transpose()
+ {
+-    CMatrix4x4Aligned tmp = *this;
++    CMatrix4x4 tmp = *this;
+     for (int i = 0; i < 4; ++i)
+         for (int j = 0; j < 4; ++j)

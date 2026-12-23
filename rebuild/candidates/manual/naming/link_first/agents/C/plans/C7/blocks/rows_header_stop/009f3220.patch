@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/9f/unattributed_CopyC2DVector_009f3220.cpp
++++ b/rebuild/src/compiled/00/9f/unattributed_CopyC2DVector_009f3220.cpp
+@@ -9,11 +9,16 @@
+ // __fastcall returning an 8-byte struct: ecx is the hidden result slot, edx the source vector, and
+ // one 4-byte stack argument is accepted and ignored (`ret 4`). The result is the source, copied.
+-class C2DVector { public:
+-    float X;    // +0x00
+-    float Y;    // +0x04
+-    C2DVector() {}          // non-POD => returned through the hidden pointer (a POD comes back in edx:eax)
++class CPixelFormat;
++class C2DExtentsI { public:
++    long X;     // +0x00
++    long Y;     // +0x04
++    C2DExtentsI() {}          // non-POD => returned through the hidden pointer (a POD comes back in edx:eax)
+ };
+ 
+-C2DVector __fastcall CopyC2DVector(const C2DVector& source, long unused)
++class CSurface { public:
++    static C2DExtentsI __fastcall GetNextValidDimensions(const C2DExtentsI& extents, const CPixelFormat& format);
++};
++
++C2DExtentsI __fastcall CSurface::GetNextValidDimensions(const C2DExtentsI& source, const CPixelFormat&)
+ {
+     return source;

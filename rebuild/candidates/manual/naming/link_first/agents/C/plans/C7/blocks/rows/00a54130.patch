@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/a5/std_list_T_00a54130_dtor_00a54130.cpp
++++ b/rebuild/src/compiled/00/a5/std_list_T_00a54130_dtor_00a54130.cpp
+@@ -5,10 +5,11 @@
+ 
+ extern "C" void __cdecl free(void*);
++template <class> class CIntelligentPointer; class C3DAnimation2;
+ namespace std {
+-struct list_T_00a54130 {
++template <class> class allocator; template <class, class> class _List_base; template <> class _List_base<class CIntelligentPointer<class C3DAnimation2>, class std::allocator<class CIntelligentPointer<class C3DAnimation2> > > { public:
+     void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+     void clear();                                    // 0x00A53300 (_List_base::clear, out of line)
+-    ~list_T_00a54130();
+-};
++    ~_List_base();
++}; typedef _List_base<class CIntelligentPointer<class C3DAnimation2>, class std::allocator<class CIntelligentPointer<class C3DAnimation2> > > list_T_00a54130;
+ }
+ std::list_T_00a54130::~list_T_00a54130()

@@ -1,0 +1,9 @@
+--- a/rebuild/src/compiled/00/a2/C3DMeshStats_FindDummyObjectsBegin_00a2e960.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshStats_FindDummyObjectsBegin_00a2e960.cpp
+@@ -37,5 +37,5 @@
+     unsigned long        Size;                             // +0x08
+     bool                 Dirty;                            // +0x0C
+-    std::pair<K, V>* LowerBound(const K& key) const;
++    const std::pair<K, V>* LowerBound(const K& key) const;
+     std::pair<K, V>* UpperBound(const K& key) const;
+ };

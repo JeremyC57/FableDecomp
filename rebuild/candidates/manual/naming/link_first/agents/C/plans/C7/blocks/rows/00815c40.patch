@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetFirstIntersectionWithTriangle_00815c40.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetFirstIntersectionWithTriangle_00815c40.cpp
+@@ -12,4 +12,5 @@
+ // the last argument is unused; `ret 14h`.
+ #include "engine/C3DVector.h"
++namespace std { template <class> class allocator; template <class, class> class vector; }
+ struct CThingDef_Physics {                         // the thing's definition (only the collision radius is read)
+     unsigned char _pad[0x34];
+@@ -33,5 +34,5 @@
+     return radius;
+ }
+-struct CCylinder {
++namespace NBBBMaths { struct CCylinder {
+     float     Radius;                              // +0x00
+     C3DVector AxisBottom;                          // +0x04
+@@ -39,6 +40,6 @@
+     CCylinder(float radius, const C3DVector& bottom, const C3DVector& top) : Radius(radius), AxisBottom(bottom), AxisTop(top) { }
+     bool GetFirstIntersectionWithFiniteLine(const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal) const;   // 0x00A59FD0
+-    bool GetFirstIntersectionWithTriangle(const void* triangle, C3DVector* point, C3DVector* normal) const;                           // 0x00A593F0
+-};
++    bool GetFirstIntersectionWithTriangle(class std::vector<class C3DVector, class std::allocator<class C3DVector> > const & triangle, class C3DVector & point, class C3DVector & normal) const;                           // 0x00A593F0
++}; } using NBBBMaths::CCylinder;
+ class CDefString { public: long TablePos; };
+ struct CPhysicalPrimitiveCylinder {
+@@ -66,4 +67,4 @@
+     reinterpret_cast<const NHitLocations::CPhysicalPrimitiveCylinder*>(this)->NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(*(thing), bottom, top);
+     CCylinder cylinder(GetRadius(thing), bottom, top);
+-    return cylinder.GetFirstIntersectionWithTriangle(triangle, point, normal);
++    return cylinder.GetFirstIntersectionWithTriangle(*(class std::vector<class C3DVector, class std::allocator<class C3DVector> > const*)(triangle), *point, *normal);
+ }
+\ No newline at end of file

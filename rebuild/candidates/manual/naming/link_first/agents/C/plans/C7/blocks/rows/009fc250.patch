@@ -1,0 +1,43 @@
+--- a/rebuild/src/compiled/00/9f/CResourceList_ProcessLoadingQueue_009fc250.cpp
++++ b/rebuild/src/compiled/00/9f/CResourceList_ProcessLoadingQueue_009fc250.cpp
+@@ -12,4 +12,5 @@
+ // stores share the hoisted ebx zero -- then the count/memory bookkeeping), expanded once per arm; the successor is read
+ // into ebp before the tests; `GFGetTime() > endTime` gives `fcomp qword ; test ah,41h ; je exit`.
++#define FABLE_RETAIL_CRESOURCELIST_HPORT_009FC250
+ #include "engine/CResourceList.h"
+ 
+@@ -56,11 +57,11 @@
+         AllocatedMemory -= resource->ResourceSize;
+     }
+-    void ProcessLoadingQueue(bool limitTime, double endTime);
+ };
+ 
+-void CResourceList_Queue::ProcessLoadingQueue(bool limitTime, double endTime)
++void CResourceList::ProcessLoadingQueue(bool limitTime, double endTime)
+ {
+-    CResource* resource = GetHead()->NextResource;
+-    while (resource != GetHead()) {
++    CResourceList_Queue* const self = (CResourceList_Queue*)this;
++    CResource* resource = self->GetHead()->NextResource;
++    while (resource != self->GetHead()) {
+         if (!resource)
+             break;
+@@ -68,13 +69,13 @@
+             break;
+         CResource* next = resource->NextResource;
+-        if (g_bAbortResourceLoads && resource->CanAbortResourceLoad(GetCurrentFrame() - resource->GetLastUsedFrame())) {
+-            RemoveResource(resource);
++        if (g_bAbortResourceLoads && resource->CanAbortResourceLoad(self->GetCurrentFrame() - resource->GetLastUsedFrame())) {
++            self->RemoveResource(resource);
+             resource->OnResourceLoadAborted();
+-            resource = GetHead()->NextResource;
++            resource = self->GetHead()->NextResource;
+         }
+         else if (resource->IsResourceLoaded()) {
+-            RemoveResource(resource);
++            self->RemoveResource(resource);
+             resource->OnResourceLoaded();
+-            resource = GetHead()->NextResource;
++            resource = self->GetHead()->NextResource;
+         }
+         else

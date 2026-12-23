@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/a2/C3DMeshInfo_GetMeshStats_00a25530.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshInfo_GetMeshStats_00a25530.cpp
+@@ -52,5 +52,7 @@
+ #include "engine/C3DMeshInfo.h"
+ #include "fable_string.h"
+-void __fastcall DisplayProgress(const CCharString&,bool,float,bool);
++namespace NProgressDisplay {
++void __fastcall DisplayProgress(const CCharString& text, float fraction, bool flag, bool flag2);   // 0x009E9F40
++}
+ CCountedPointer<const C3DMeshStats> C3DMeshInfo::GetMeshStats() const
+ {
+@@ -82,5 +84,5 @@
+     if (!info)
+         info = MeshData->LODMeshes[GetBestCurrentDetailLevel()].Get();
+-    DisplayProgress("Asset Wait: Mesh Stats", false, -1.0f, false);
++    NProgressDisplay::DisplayProgress("Asset Wait: Mesh Stats", -1.0f, false, false);
+     info->FileData.Data->WaitUntilFinished();
+     info->RemoveFromResourceList();

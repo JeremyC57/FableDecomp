@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/8b/CCreatureActionFodderPrimaryAttack_Initialise_008b7350.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionFodderPrimaryAttack_Initialise_008b7350.cpp
+@@ -18,4 +18,6 @@
+ //   if/else implicit conversions merged by VC (`push -1` hoisted above the branch); the def releases are the DecRefToZero form (the null tests
+ //   fold away after the dereference).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ #include "fable_compiler.h"
+ class CCharString {
+@@ -97,13 +99,9 @@
+     bool IsDead() const { return (m_flags91 & 1) != 0; }   // Ego_r.pdb ?IsDead@CThing@@QBE_NXZ
+ };
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                                  // +4
+-    CThing* GetPItem() const;                         // 0x00A01B50
+-};
++
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+-    if (p.GetPItem() != 0) {
+-        if (!p.GetPItem()->IsDead())
++    if (reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(p))->CBaseIntelligentPointer::GetPItem()) != 0) {
++        if (!reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(p))->CBaseIntelligentPointer::GetPItem())->IsDead())
+             return true;
+     }
+@@ -127,9 +125,9 @@
+ {
+     CDefPointer<const CCreatureDef> creatureDef;
+-    CThing* creature = PCreature.GetPItem();
++    CThing* creature = reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PCreature))->CBaseIntelligentPointer::GetPItem());
+     creature->m_pDef->GetSubDef(&creatureDef);
+-    if (creatureDef->CreatureType == 0x100 && IS_THING_ALIVE(PTarget) && (PTarget.GetPItem()->m_flags6c & 8)) {
++    if (creatureDef->CreatureType == 0x100 && IS_THING_ALIVE(PTarget) && (reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PTarget))->CBaseIntelligentPointer::GetPItem())->m_flags6c & 8)) {
+         CDefPointer<const CCreatureDef> targetDef;
+-        CThing* target = PTarget.GetPItem();
++        CThing* target = reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PTarget))->CBaseIntelligentPointer::GetPItem());
+         target->m_pDef->GetSubDef(&targetDef);
+         if (targetDef->CreatureType == 0x100)

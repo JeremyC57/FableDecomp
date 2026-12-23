@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/a2/C3DAnimationInfo_IsCombinationAnimation_00a23f00.cpp
++++ b/rebuild/src/compiled/00/a2/C3DAnimationInfo_IsCombinationAnimation_00a23f00.cpp
+@@ -8,4 +8,5 @@
+ // (a CBankFile, whose GetEntryDataType @ 0x009CC210 is called on it) and this animation's bank
+ // entry index. Data types 7, 8 and 9 (low nibble) are the combination-animation kinds.
++#define FABLE_RETAIL_C3DANIMATIONINFO_HPORT_00A23F00
+ #include "engine/C3DAnimationInfo.h"
+ 
+@@ -15,9 +16,5 @@
+ };
+ 
+-struct C3DAnimationInfo_Methods : C3DAnimationInfo {
+-    bool IsCombinationAnimation();
+-};
+-
+-bool C3DAnimationInfo_Methods::IsCombinationAnimation()
++bool C3DAnimationInfo::IsCombinationAnimation() const
+ {
+     CBankFile* bank  = *(CBankFile**)&this->_pad_0x04[0];   // +0x04 owning bank

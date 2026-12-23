@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/9e/CConsole_ScrollToHistoryBeginning_009eac80.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_ScrollToHistoryBeginning_009eac80.cpp
+@@ -9,5 +9,5 @@
+ // Layout: retail CConsole offsets as in the landed CConsole::SetHistoryMode 0x009EAB80: CommandLineHistory +0x4c,
+ //   VisibleHistoryStart +0x50, VisibleHistoryFinish +0x54, NumberOfHistoryLinesOnscreen +0x58.
+-// Leaf: ?ScrollToHistoryBeginning@CConsole_Retail@@QAEXXZ
++// Leaf: ?ResetHistory@CConsole@@AAEXXZ
+ namespace std {
+ 
+@@ -87,5 +87,5 @@
+ };
+ 
+-struct CConsole_Retail                                          // retail offsets (see the landed CConsole::SetHistoryMode 0x009EAB80)
++struct CConsole                                          // retail offsets (see the landed CConsole::SetHistoryMode 0x009EAB80)
+ {
+     virtual void v00();
+@@ -100,8 +100,8 @@
+     long                NumberOfHistoryLinesOnscreen;           // +0x58
+ 
+-    void ScrollToHistoryBeginning();
++    private: void ResetHistory(); public:
+ };
+ 
+-void CConsole_Retail::ScrollToHistoryBeginning()
++void CConsole::ResetHistory()
+ {
+     VisibleHistoryStart = VisibleHistoryFinish = CommandLineHistory.begin();

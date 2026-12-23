@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/90/unattributed_CAggregate0090190f_0090190f.cpp
++++ b/rebuild/src/compiled/00/90/unattributed_CAggregate0090190f_0090190f.cpp
+@@ -14,14 +14,16 @@
+ };
+ 
+-struct CMember_00a01c10 {
+-    unsigned char _body[0x9];
+-    ~CMember_00a01c10();                            // 0x00A01C10
++#pragma pack(push,1)
++struct CBaseIntelligentPointer {
++    unsigned char _body[0x5];
++    virtual ~CBaseIntelligentPointer();                            // 0x00A01C10
+ };
++#pragma pack(pop)
+ 
+ struct CAggregate_0090190f {
+     CAIStateGroupBase m_first;            // +0 (its destructor is the tail call)
+     unsigned char _gap0[0x10];
+-    CMember_00a01c10 m_14;            // +0x14
+-    CMember_00a01c10 m_1d;            // +0x1d
++    CBaseIntelligentPointer m_14;            // +0x14
++    CBaseIntelligentPointer m_1d;            // +0x1d
+     ~CAggregate_0090190f();
+ };

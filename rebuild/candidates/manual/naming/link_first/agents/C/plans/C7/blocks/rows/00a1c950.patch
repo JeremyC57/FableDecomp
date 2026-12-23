@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/a1/CSteeringAgent_CSteeringAgent_00a1c950.cpp
++++ b/rebuild/src/compiled/00/a1/CSteeringAgent_CSteeringAgent_00a1c950.cpp
+@@ -12,4 +12,6 @@
+ //   +0x0c): STLport `_List_base::~_List_base` = inline clear() (free each node, reset the sentinel) + the allocator's
+ //   null-tested deallocate of the sentinel.
++#define FABLE_RETAIL_CNAVIGATOREXTERNALINTERFACE_AGENTLISTS
++#include "engine/CNavigatorExternalInterface.h"
+ extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+ 
+@@ -66,5 +68,5 @@
+ CSteeringAgent::~CSteeringAgent()
+ {
+-    RemoveAgentFromLists(this);
++    ::CNavigatorExternalInterface::RemoveAgentFromLists(reinterpret_cast<CSteeringAgent const*>(this));
+     NavigatorInterface = 0;
+     for (SListNode<CSB*>* b = SteeringBehaviours.begin(); b != SteeringBehaviours.end(); b = b->_M_next) {

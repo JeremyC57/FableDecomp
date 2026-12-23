@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/80/std_removecopyif_00809d60.cpp
++++ b/rebuild/src/compiled/00/80/std_removecopyif_00809d60.cpp
+@@ -19,4 +19,6 @@
+ // Label correction: catalog `_Remove_if<CTargetPoint*,CFilter_Bind2<...>>` is the remove_copy_if half (the
+ // caller inlines find_if and calls this from the element after the hit).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ #include "fable_compiler.h"
+ #include "engine/ETCInterfaceType.h"
+@@ -56,10 +58,5 @@
+     CTCShop* GetShopTC() const;                           // 0x007F4FC0
+ };
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                                      // +0x04
+-    CThing* GetPItem() const;                             // 0x00A01B50
+-    void SetPItem(CThing* item);                          // 0x00A01B90
+-};
++
+ template <class T> struct CIntelligentPointer : CBaseIntelligentPointer {
+     virtual void v00();
+@@ -87,5 +84,5 @@
+     FABLE_FORCEINLINE bool operator()(const CTargetPoint& tp) const
+     {
+-        const CThing* thing = tp.PThing.GetPItem();
++        const CThing* thing = reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(tp.PThing))->CBaseIntelligentPointer::GetPItem());
+         if (!thing->HasTC(TCI_STOCK_ITEM))
+             return false;

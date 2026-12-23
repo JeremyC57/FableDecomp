@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_GetInventoryShoppingValidity_005be119.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_GetInventoryShoppingValidity_005be119.cpp
+@@ -24,4 +24,6 @@
+ // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+ //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ #pragma optimize("s", on)
+ #include <math.h>
+@@ -54,9 +56,5 @@
+ #pragma optimize("s", on)
+ 
+-struct CBaseIntelligentPointer {
+-    void* __vftable;
+-    void* m_pItem;
+-    CThingCreatureBase* GetPItem() const;                   // 0x00A01B50
+-};
++
+ class CTCShop { public:                                            // interface 0x53
+     unsigned char _pad00[0x10];
+@@ -112,5 +110,5 @@
+         CTCShop* shop;
+         if (keeper->GetTC(TCI_SHOP, &shop)) {
+-            CThingCreatureBase* creature = shop->PKeeper.GetPItem();
++            CThingCreatureBase* creature = reinterpret_cast<CThingCreatureBase*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(shop->PKeeper))->CBaseIntelligentPointer::GetPItem());
+             if (IS_THING_ALIVE(creature)) {
+                 if (creature->IsFreeToFinishAction())

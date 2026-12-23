@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/a3/CCompressorZlib_SetStreamInput_00a3ab90.cpp
++++ b/rebuild/src/compiled/00/a3/CCompressorZlib_SetStreamInput_00a3ab90.cpp
+@@ -6,9 +6,11 @@
+     int field28;         // +0x28
+     int field2c;         // +0x2c
+-    void SetStreamInput(void* input, unsigned long size);
++public:
++    void SetStreamInput(void const * input_, unsigned long sz);   // 0x00A3AB90
+ };
+ 
+-void CCompressorZlib::SetStreamInput(void* input, unsigned long sz)
++void CCompressorZlib::SetStreamInput(void const * input_, unsigned long sz)
+ {
++    void* input = (void*)input_;
+     this->streamInput = input;
+     this->field28 = 0;

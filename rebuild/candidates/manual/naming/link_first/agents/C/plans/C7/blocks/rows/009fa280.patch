@@ -1,0 +1,9 @@
+--- a/rebuild/src/compiled/00/9f/CTexture_Initialise_009fa280.cpp
++++ b/rebuild/src/compiled/00/9f/CTexture_Initialise_009fa280.cpp
+@@ -46,5 +46,5 @@
+     unsigned long ByteLength : 28;          // +0x04
+     unsigned long AllocationSource : 4;
+-    void CalcByteLength();                  // 0x009F9EE0
++    private: void CalcByteLength(); public:                  // 0x009F9EE0
+     bool Initialise(const C2DExtentsI& size, long mipLevels, const CPixelFormat& format, unsigned long usage, ESurfacePool pool, bool, bool);
+ };

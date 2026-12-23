@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/9f/CGraphicInfo_UnloadFrame_009fe8e0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicInfo_UnloadFrame_009fe8e0.cpp
+@@ -1,4 +1,5 @@
+ // CGraphicInfo::UnloadFrame(ulong) -- PDB00B58F10
+ // Leaf: UnloadFrame
++#define FABLE_RETAIL_CRESOURCE_HPORT_009FBF70
+ #include "fable_compiler.h"
+ #include "engine/CIVCountedPointeeBase.h"
+@@ -32,6 +33,6 @@
+  if(count>1){
+  unsigned long age=~0UL;
+- for(unsigned long i=0;i<count;++i){GraphicInfoFrame&f=Frames[i];if(f.Data.P&&!f.Data.P->StopLoading())return;if(f.Data.P){unsigned long unused=f.Data.P->GetUnusedFrames();age=MinAge(unused,age);}}
++ for(unsigned long i=0;i<count;++i){GraphicInfoFrame&f=Frames[i];if(f.Data.P&&!f.Data.P->StopLoading())return;if(f.Data.P){unsigned long unused=reinterpret_cast<const CResource*>((f.Data.P))->CResource::GetUnusedFrames();age=MinAge(unused,age);}}
+  if(age>=Bank->UnloadFrameDelay)for(unsigned long i=0;i<count;++i)Frames[i].Data.Reset();
+- }else{GraphicInfoFrame&f=Frames[index];if(f.Data.P&&!f.Data.P->StopLoading())return;if(f.Data.P){unsigned long age=f.Data.P->GetUnusedFrames();if(f.Data.P)reinterpret_cast<CGraphicInfoFrame::CFrameData*>(f.Data.P)->FreeTextureMemory(age>=Bank->UnloadFrameDelay);}}
++ }else{GraphicInfoFrame&f=Frames[index];if(f.Data.P&&!f.Data.P->StopLoading())return;if(f.Data.P){unsigned long age=reinterpret_cast<const CResource*>((f.Data.P))->CResource::GetUnusedFrames();if(f.Data.P)reinterpret_cast<CGraphicInfoFrame::CFrameData*>(f.Data.P)->FreeTextureMemory(age>=Bank->UnloadFrameDelay);}}
+ }
+\ No newline at end of file

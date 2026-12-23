@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/a6/global_operatordelete_00a66750.cpp
++++ b/rebuild/src/compiled/00/a6/global_operatordelete_00a66750.cpp
+@@ -1,2 +1,5 @@
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_HPORT_00A66750
++#include "engine/CMemoryAllocatorBase.h"
+ extern "C" __declspec(dllimport) int __stdcall VirtualFree(void*, unsigned long, unsigned long);   // IAT 0x0143FD40 = KERNEL32.dll!VirtualFree
+-void __fastcall operator_delete(void* p){ VirtualFree(p, 0, 0x8000); }
+\ No newline at end of file
++
++void __fastcall CMemoryAllocatorBase::operator delete(void* p){ VirtualFree(p, 0, 0x8000); }
+\ No newline at end of file

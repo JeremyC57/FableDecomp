@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/a1/CNavigatorManager_IsActionPoint_00a150a0.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorManager_IsActionPoint_00a150a0.cpp
+@@ -3,8 +3,10 @@
+ // Leaf: ?IsActionPoint@CNavigatorManager@@QBE_NABVC2DVector@@@Z
+ // Callees: __ftol2 @ 0x00BFEA70 (the two coordinates truncated once, after the empty test), the tree's member. Shape: the sentinel in ebx, the node in esi, the integer coordinates in edi / eax, `ret`.
+-class C2DVector { public: float X, Y; };
+-class CNavQuadTree { public:
+-    bool IsActionPoint(const C2DVector* position);   // 0x00A77540 (labelled CTCBuyableHouse::MovedInNotification)
+-};
++#define FABLE_RETAIL_CNAVQUADTREE_HPORT_00A77540
++#define FABLE_RETAIL_CNAVQUADTREE
++#define FABLE_RETAIL_NAV_ACTIVATE_MAP_PASS30
++#include "engine/CNavQuadTree.h"
++
++
+ struct STreeNode_00a150a0 {                           // the navigation-map list node: id at +0x10, the tree at +8, the integer bounds at +0x14..+0x20
+     STreeNode_00a150a0* m_pNext;                      // +0x00
+@@ -31,5 +33,5 @@
+         long y = (long)position.Y;
+         if (x >= node->m_minX && x < node->m_maxX && y >= node->m_minY && y < node->m_maxY)
+-            return node->m_pTree->IsActionPoint(&position);
++            return reinterpret_cast<const CNavQuadTree*>((node->m_pTree))->CNavQuadTree::IsActionPoint(*(&position));
+     }
+     return false;

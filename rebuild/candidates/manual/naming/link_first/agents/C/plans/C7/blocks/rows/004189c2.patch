@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/41/CMainGameComponent_Run_004189c2.cpp
++++ b/rebuild/src/compiled/00/41/CMainGameComponent_Run_004189c2.cpp
+@@ -90,9 +90,9 @@
+ #define FABLE_RETAIL_CSYSTEMMANAGER_ESYSTEMRETURN_ONLY
+ #include "engine/CSystemManager.h"
+-struct CSystemObjectF8 { void Update(); };         // 0x009F8C10 (empty)
++class CProfileManager { public: void Update(); };         // 0x009F8C10 (empty)
+ class CSystemManager { public:
+     ESystemReturn Update();                        // 0x009A6460
+     unsigned char    _pad00[0xf8];
+-    CSystemObjectF8* m_f8;                         // +0xF8
++    CProfileManager* ProfileManager;                         // +0xF8
+ };
+ CSystemManager* __fastcall GFGetSystemManager();   // 0x009A4EC0
+@@ -175,6 +175,6 @@
+             Quit = true;
+         else if (result == 1) {
+-            if (GFGetSystemManager()->m_f8)
+-                GFGetSystemManager()->m_f8->Update();
++            if (GFGetSystemManager()->ProfileManager)
++                GFGetSystemManager()->ProfileManager->Update();
+             if (ForceUpdateTick)
+                 UpdateForcedTickSpeed();

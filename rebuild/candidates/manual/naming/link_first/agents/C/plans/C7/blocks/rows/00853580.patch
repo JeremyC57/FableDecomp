@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_Update_00853580.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_Update_00853580.cpp
+@@ -19,4 +19,6 @@
+ // lands in a named local (same frame slot) copied to LookAtPos (read back from the frame; the bare assignment copies through
+ // the returned pointer and loads the component into eax); the drift is an inline `+=` straight into the member.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ class CWorld { public: static long __fastcall GetFrame(); };                 // 0x0049D870
+ 
+@@ -76,6 +78,6 @@
+     if (CWorld::GetFrame() < EndFrame) {
+         POwner->Position = POwner->Position + Increment;
+-        if (PThing.GetPItem() && !PThing.GetPItem()->m_dead) {
+-            C3DVector focal = PThing.GetPItem()->GetPTCGraphicAppearance()->GetCameraFocalPos(1.0f);
++        if (reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PThing))->CBaseIntelligentPointer::GetPItem()) && !reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PThing))->CBaseIntelligentPointer::GetPItem())->m_dead) {
++            C3DVector focal = reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PThing))->CBaseIntelligentPointer::GetPItem())->GetPTCGraphicAppearance()->GetCameraFocalPos(1.0f);
+             LookAtPos = focal;
+         }

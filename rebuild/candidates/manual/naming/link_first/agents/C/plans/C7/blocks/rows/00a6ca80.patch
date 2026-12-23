@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/a6/CPhysicsMesh_PeekRoughProportionOfSphereContained_00a6ca80.cpp
++++ b/rebuild/src/compiled/00/a6/CPhysicsMesh_PeekRoughProportionOfSphereContained_00a6ca80.cpp
+@@ -35,6 +35,5 @@
+ 
+ namespace std {
+-template <class _T1, class _T2> class pair {
+-public:
++template <class _T1, class _T2> struct pair {
+     _T1 first;
+     _T2 second;
+@@ -50,4 +49,5 @@
+ public:
+     typedef std::pair<K, V> value_type;
++    typedef std::pair<K, V>* iterator;
+     typedef const value_type* const_iterator;
+     value_type* _M_start;                               // +0x00
+@@ -56,6 +56,6 @@
+     C           Compare;                                // +0x0C
+     bool        Dirty;                                  // +0x0D
+-    const_iterator LowerBound(const K& key) const;      // 0x00A6FC40
+-    const_iterator UpperBound(const K& key) const;      // 0x00A6FCB0
++    iterator LowerBound(const K& key);      // 0x00A6FC40
++    iterator UpperBound(const K& key);      // 0x00A6FCB0
+ };
+ 
+@@ -72,6 +72,6 @@
+ {
+     float total = 0.0f;
+-    TVolumeMap::const_iterator last = ContainmentVolumes.UpperBound(name);
+-    for (TVolumeMap::const_iterator it = ContainmentVolumes.LowerBound(name); it != last; ++it)
++    TVolumeMap::const_iterator last = ((TVolumeMap&)ContainmentVolumes).UpperBound(name);
++    for (TVolumeMap::const_iterator it = ((TVolumeMap&)ContainmentVolumes).LowerBound(name); it != last; ++it)
+         total += it->second.PeekRoughProportionOfSphereContained(position, radius);
+     if (total < 0.0f)

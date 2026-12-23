@@ -1,0 +1,9 @@
+--- a/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitive_GetChildInverseTransformStaticMesh_00b393d0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitive_GetChildInverseTransformStaticMesh_00b393d0.cpp
+@@ -69,5 +69,5 @@
+ class C3DMeshInfo { public:
+     bool IsLoadedStats() const;                             // 0x00A23E80
+-    void BeginLoadingStats(bool high);                      // 0x00A24A80
++    void BeginLoadingStats(bool high) const;                      // 0x00A24A80
+     CCountedPointer<const C3DMeshStats> GetMeshStats() const;   // 0x00A25530
+ };

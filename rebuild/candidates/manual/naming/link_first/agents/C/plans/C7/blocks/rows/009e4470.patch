@@ -1,0 +1,51 @@
+--- a/rebuild/src/compiled/00/9e/CJoystick_ProcessMaintainedEvents_009e4470.cpp
++++ b/rebuild/src/compiled/00/9e/CJoystick_ProcessMaintainedEvents_009e4470.cpp
+@@ -1,5 +1,7 @@
+ // CJoystick::ProcessMaintainedEvents(const CInputEvent*). Leaf: ProcessMaintainedEvents
++#define FABLE_RETAIL_CJOYSTICK_HPORT_009E4470
+ #include "engine/CJoystick.h"
+ #include <stdlib.h>
++namespace std { template <class> class allocator; template <class> struct _Nonconst_traits; }
+ class C2DVector{ public:float X,Y;C2DVector(){}C2DVector(const C2DVector& b):X(b.X),Y(b.Y){}};
+ enum EInputEventType { RetailEventNone=0, JoystickButtonPressed=19, JoystickButtonHeld=20, JoystickButtonReleased=21 };
+@@ -18,28 +20,29 @@
+ struct MaintainedEvent:BaseClassNative{CInputEvent Event;MaintainedEvent();virtual ~MaintainedEvent();};
+ struct EventNode{EventNode* Next;EventNode* Prev;MaintainedEvent Value;};
+-struct Iterator{EventNode* Node;Iterator(EventNode* p):Node(p){}Iterator(const Iterator& b):Node(b.Node){}};
+-struct EventList {
++class CMaintainedEvent; namespace std { template <class, class> struct _List_iterator; template <> struct _List_iterator<class CMaintainedEvent, struct std::_Nonconst_traits<class CMaintainedEvent> > {EventNode* Node;_List_iterator(EventNode* p):Node(p){}_List_iterator(const _List_iterator& b):Node(b.Node){}}; } typedef std::_List_iterator<class CMaintainedEvent, struct std::_Nonconst_traits<class CMaintainedEvent> > Iterator;
++class CMaintainedEvent; namespace std { template <class, class> class list; template <> class list<class CMaintainedEvent, class std::allocator<class CMaintainedEvent> > { public:
+  EventNode* Head;
+- Iterator InsertDefault(Iterator); //native9E4A20: hidden result + by-value iterator; constructs genuine maintained event.
+- void PushBack(){InsertDefault(Iterator(Head));}
++ Iterator insert(Iterator); //native9E4A20: hidden result + by-value iterator; constructs genuine maintained event.
++ void PushBack(){insert(Iterator(Head));}
+  MaintainedEvent& Back(){return Head->Prev->Value;}
+  void Erase(EventNode* node){EventNode* next=node->Next;EventNode* prev=node->Prev;prev->Next=next;next->Prev=prev;node->Value.~MaintainedEvent();free(node);}
+-};
++}; } typedef std::list<class CMaintainedEvent, class std::allocator<class CMaintainedEvent> > EventList;
+ // Retail list is a single sentinel pointer at D0C; donor list has extra size/allocator fields.
+ struct JoystickNative {
+  unsigned char Prefix[0xd0c];EventList MaintainedEventsList;
+- void ProcessMaintainedEvents(const CInputEvent*);
+ };
+-void JoystickNative::ProcessMaintainedEvents(const CInputEvent* event){
++void CJoystick::ProcessMaintainedEvents(class CInputEvent const * event)
++{
++    JoystickNative* const self = (JoystickNative*)this;
+  if(event->GetType()==19){
+-  MaintainedEventsList.PushBack();
+-  MaintainedEvent& held=MaintainedEventsList.Back();
++  self->MaintainedEventsList.PushBack();
++  MaintainedEvent& held=self->MaintainedEventsList.Back();
+   C2DVector position;position=event->GetJoystickPosition();
+   held.Event.SetAsJoystickButtonHeld(event->GetJoystickButton(),event->GetJoystickButtonPressureFraction(),position,event->StartTime);
+   held.Event.DeviceNumber=event->DeviceNumber;
+  }else if(event->GetType()==21){
+-  for(EventNode* node=MaintainedEventsList.Head->Next;node!=MaintainedEventsList.Head;node=node->Next){
++  for(EventNode* node=self->MaintainedEventsList.Head->Next;node!=self->MaintainedEventsList.Head;node=node->Next){
+    if(node->Value.Event.GetType()==20&&node->Value.Event.GetJoystickButton()==event->GetJoystickButton()){
+-    MaintainedEventsList.Erase(node);break;
++    self->MaintainedEventsList.Erase(node);break;
+    }
+   }

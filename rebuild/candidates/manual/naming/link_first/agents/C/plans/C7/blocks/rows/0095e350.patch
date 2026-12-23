@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/95/CAIStateGroupReactToDeadLeader_IsRunnable_0095e350.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupReactToDeadLeader_IsRunnable_0095e350.cpp
+@@ -16,4 +16,6 @@
+ // `not ecx ; test cl,0Fh`. Engine header names (PEnemy +0x14, FramesRunning +0x1c); base modelled locally.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ #include "fable_compiler.h"
+ class CTCBase;
+@@ -67,6 +69,6 @@
+ // `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
+ struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
+-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
+-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
++    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { reinterpret_cast<CBaseIntelligentPointer*>(this)->CBaseIntelligentPointer::SetPItem(reinterpret_cast<CBaseObject*>(item)); }
++    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { reinterpret_cast<CBaseIntelligentPointer*>(this)->CBaseIntelligentPointer::SetPItem(reinterpret_cast<CBaseObject*>(reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(other))->CBaseIntelligentPointer::GetPItem()))); return *this; }
+ };
+ 
+@@ -122,6 +124,6 @@
+         if (C2DVector(message->Pos.X - pos.X, message->Pos.Y - pos.Y).GetMagnitudeSquared() < 400.0f) {
+             CBaseIntelligentPointerCtor& killer = message->PKiller;
+-            if (killer.GetPItem() != 0 && (~((CThingState*)killer.GetPItem())->StateFlags & 0xf) == 0) {
+-                CThing* enemy = killer.GetPItem();
++            if (reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(killer))->CBaseIntelligentPointer::GetPItem()) != 0 && (~((CThingState*)reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(killer))->CBaseIntelligentPointer::GetPItem()))->StateFlags & 0xf) == 0) {
++                CThing* enemy = reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(killer))->CBaseIntelligentPointer::GetPItem());
+                 if (enemy != 0) {
+                     PEnemy = enemy;

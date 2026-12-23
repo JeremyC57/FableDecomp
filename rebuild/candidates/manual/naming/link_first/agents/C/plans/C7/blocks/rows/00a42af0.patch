@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/a4/C3DMeshLODInfo_Sizeof_00a42af0.cpp
++++ b/rebuild/src/compiled/00/a4/C3DMeshLODInfo_Sizeof_00a42af0.cpp
+@@ -5,4 +5,12 @@
+ // pointees are the LOD's C3DMesh2 (+0x1c) and CBankFileAsyncData (+0x24).
+ //
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_DESTROY_AUX_CLIPSYNCFRAMEDATA_NOINLINE
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#include "fable_string.h"
++#include "engine/CLipSyncSampleData.h"
+ #include "engine/C3DMeshLODInfo.h"   // PDB layout agrees with retail (Mesh +0x1c, FileData +0x24, MeshInfo +0x2c, LOD +0x30)
+ 
+@@ -23,5 +31,5 @@
+ unsigned long C3DMeshLODInfo_Methods::Sizeof() const
+ {
+-    unsigned long meshSize = Mesh_Data ? Mesh_Data->Sizeof_00a43960() + 8 : 8;
++    unsigned long meshSize = Mesh_Data ? reinterpret_cast<const CLipSyncSampleData*>(Mesh_Data)->CLipSyncSampleData::Sizeof() + 8 : 8;
+     unsigned long fileSize = FileData_Data ? FileData_Data->Sizeof() + 8 : 8;
+     return sizeof(C3DMeshLODInfo) + meshSize + fileSize;

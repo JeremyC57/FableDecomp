@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/9f/CMouse_GetEventFromStore_009f1730.cpp
++++ b/rebuild/src/compiled/00/9f/CMouse_GetEventFromStore_009f1730.cpp
+@@ -1,2 +1,8 @@
+-struct S { char* M(int i); };
+-char* S::M(int i){ return (char*)this + i*0x648 + 4; }
+\ No newline at end of file
++#define FABLE_RETAIL_CGAMEEVENTPACKAGESET_HPORT_009F1730
++#include "engine/CGameEventPackageSet.h"
++struct S {};
++class CGameEventPackage const * CGameEventPackageSet::GetPackage(unsigned long i_) const
++{
++    S* const self = (S*)this;
++    int i = (int)i_;
++ return (class CGameEventPackage const *)((char*)self+ i*0x648 + 4); }
+\ No newline at end of file

@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_GetActivationTriggerStatus_008d09d0.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_GetActivationTriggerStatus_008d09d0.cpp
+@@ -52,9 +52,8 @@
+     }
+ };
+-struct CBaseIntelligentPointer {                   // CIntelligentPointer<CThing>: vptr + item (8 bytes)
+-    void*          m_pVtbl;
+-    void*          m_pItem;
+-    CThing_Retail* GetPItem() const;               // 0x00A01B50
+-};
++#ifndef FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#endif
++#include "engine/CIntelligentPointer.h"   // CBaseIntelligentPointer 0x00A01B10 / B50 / B90 / C10; was the local CBaseIntelligentPointer
+ struct CTCActivationTrigger_Retail {
+     unsigned char  _pad00[0x18];
+@@ -69,6 +68,6 @@
+ bool CGameScriptThing::GetActivationTriggerStatus() const
+ {
+-    if (PThing.GetPItem() && !PThing.GetPItem()->m_dead)
+-        return ((const CTCActivationTrigger_Retail*)PThing.GetPItem()->GetTCIfPresent(0x66))->m_status;
++    if (((CThing_Retail*)PThing.GetPItem()) && !((CThing_Retail*)PThing.GetPItem())->m_dead)
++        return ((const CTCActivationTrigger_Retail*)((CThing_Retail*)PThing.GetPItem())->GetTCIfPresent(0x66))->m_status;
+     return false;
+ }
+\ No newline at end of file

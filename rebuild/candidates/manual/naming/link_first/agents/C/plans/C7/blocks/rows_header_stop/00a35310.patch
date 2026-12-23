@@ -1,0 +1,49 @@
+--- a/rebuild/src/compiled/00/a3/CSetIllustratorAsDrawing_operator_00a35310.cpp
++++ b/rebuild/src/compiled/00/a3/CSetIllustratorAsDrawing_operator_00a35310.cpp
+@@ -1,29 +1,22 @@
++class C3DHelperPoint;
++namespace std {
++template <class T1, class T2> struct pair;
++template <class _RandomAccessIter, class _Compare> void __fastcall sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp);
++}
++template <class K, class V> class CKeyPairCompareLess { };
++class C3DHelperPoint { public: float Position[3]; long BoneIndex; };
++namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }
++typedef std::pair<unsigned long, C3DHelperPoint> TElem;     // 20 bytes
+ struct CDrawBase;
+-
+-struct Elem { char pad[20]; };
+-
+-struct Base {
+-    Elem elems[1];
+-};
+-
+-// callee 0x00a35150: __fastcall(ecx=base, edx=elem, stack byte)
+-extern "C" void __fastcall callee(Base* base, Elem* elem, unsigned char b);
+-
+-struct CSetIllustratorAsDrawing {
+-    unsigned char flag;   // +0
+-    char pad[3];
+-    Base* base;           // +4
+-    int index;            // +8
+-    unsigned char done;   // +0xc
+-
++struct CSetIllustratorAsDrawing {                    // the pre-allocated vector map: Compare, Elements, Size, Dirty
++    CKeyPairCompareLess<unsigned long, C3DHelperPoint> Compare;   // +0
++    TElem*        Elements;       // +4
++    int           Size;           // +8
++    bool          Dirty;          // +0xc
+     void __fastcall operator()(CDrawBase* db);
+ };
+-
+ void __fastcall CSetIllustratorAsDrawing::operator()(CDrawBase* db)
+ {
+-    Base* b = this->base;
+-    unsigned char f = this->flag;
+-    Elem* elem = &b->elems[this->index];
+-    callee(b, elem, f);
+-    this->done = 0;
++    std::sort(Elements, Elements + Size, Compare);
++    Dirty = false;
+ }
+\ No newline at end of file

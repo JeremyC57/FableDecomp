@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/a1/CNavigatorManager_IsNavigationMapActivated_00a14eb0.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorManager_IsNavigationMapActivated_00a14eb0.cpp
+@@ -15,4 +15,6 @@
+ // and 8 bytes per list that precede them.
+ 
++#define FABLE_RETAIL_CNAVIGATORMANAGER_HPORT_00A14EB0
++#include "engine/CNavigatorManager.h"
+ struct CNavQuadTreeCalls {
+     unsigned char _pad_0x00[5];
+@@ -31,10 +33,10 @@
+     unsigned char        _pad_0x00[0x24];
+     CNavQuadTreeMapNode* QuadTrees_Head; // +0x24 (PDB +0x30)
+-    bool IsNavigationMapActivated(long mapIndex);
+ };
+ 
+-bool CNavigatorManager_Retail::IsNavigationMapActivated(long mapIndex)
++bool CNavigatorManager::IsNavigationMapActivated(long mapIndex) const
+ {
+-    CNavQuadTreeMapNode* head = this->QuadTrees_Head;
++    CNavigatorManager_Retail* const self = (CNavigatorManager_Retail*)this;
++    CNavQuadTreeMapNode* head = self->QuadTrees_Head;
+     for (CNavQuadTreeMapNode* node = head->Next; node != head; node = node->Next) {
+         if (node->Index == mapIndex)

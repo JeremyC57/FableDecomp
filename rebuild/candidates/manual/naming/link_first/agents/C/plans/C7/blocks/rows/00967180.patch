@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_GetJug_00967180.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_GetJug_00967180.cpp
+@@ -14,4 +14,6 @@
+ // operator= (`SetPItem(other.GetPItem())`). Engine header is padding only (PDB names from it), so a local model.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ #include "fable_compiler.h"
+ class CTCBase;
+@@ -97,6 +99,6 @@
+ // `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
+ struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
+-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
+-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
++    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { reinterpret_cast<CBaseIntelligentPointer*>(this)->CBaseIntelligentPointer::SetPItem(reinterpret_cast<CBaseObject*>(item)); }
++    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { reinterpret_cast<CBaseIntelligentPointer*>(this)->CBaseIntelligentPointer::SetPItem(reinterpret_cast<CBaseObject*>(reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(other))->CBaseIntelligentPointer::GetPItem()))); return *this; }
+ };
+ 
+@@ -104,6 +106,6 @@
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointerCtor& p)
+ {
+-    if (p.GetPItem() != 0) {
+-        if (!(p.GetPItem()->m_flags91 & 1))
++    if (reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(p))->CBaseIntelligentPointer::GetPItem()) != 0) {
++        if (!(reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(p))->CBaseIntelligentPointer::GetPItem())->m_flags91 & 1))
+             return true;
+     }
+@@ -145,10 +147,10 @@
+     if (IS_THING_ALIVE(PJug))
+         return true;
+-    CThing* bar = PBar.GetPItem();
++    CThing* bar = reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PBar))->CBaseIntelligentPointer::GetPItem());
+     if (bar->HasTC(0xB9)) {
+         CTCTavernBar* tavernBar = (CTCTavernBar*)bar->FindEntry(0xB9)->second;
+         CThing* creature = PBrain->PCreature;
+         if (tavernBar->GetPickupSlot(*creature, BarPos, BarRHSet, BarActionPointIndex, JugIndex, true)) {
+-            PJug.SetPItem(tavernBar->GetJug(JugIndex).GetPItem());
++            reinterpret_cast<CBaseIntelligentPointer*>(&(PJug))->CBaseIntelligentPointer::SetPItem(reinterpret_cast<CBaseObject*>(reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(tavernBar->GetJug(JugIndex)))->CBaseIntelligentPointer::GetPItem())));
+             return true;
+         }

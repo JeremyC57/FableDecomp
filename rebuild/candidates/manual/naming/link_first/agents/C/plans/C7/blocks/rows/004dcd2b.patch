@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/4d/CTCKrakenTentacle_CTCKrakenTentacle_004dcd2b.cpp
++++ b/rebuild/src/compiled/00/4d/CTCKrakenTentacle_CTCKrakenTentacle_004dcd2b.cpp
+@@ -44,8 +44,8 @@
+ };
+ 
+-struct CIntelligentPointer {                // CIntelligentPointer<CThing>
+-    void* __vftable;                        // +0x00
++struct CBaseIntelligentPointer {                // CIntelligentPointer<CThing>
++
+     void* PData;                            // +0x04
+-    ~CIntelligentPointer();                 // 0x00A01C10 (CBaseIntelligentPointer::~CBaseIntelligentPointer)
++    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10 (CBaseIntelligentPointer::~CBaseIntelligentPointer)
+ };
+ 
+@@ -59,7 +59,7 @@
+ class CTCKrakenTentacle : public CTCBase { public:
+     CDefPointer PTentacleDef;               // +0x0c
+-    CIntelligentPointer PKraken;            // +0x10
+-    CIntelligentPointer PObstruction;       // +0x18
+-    CIntelligentPointer PRippleEffect;      // +0x20
++    CBaseIntelligentPointer PKraken;            // +0x10
++    CBaseIntelligentPointer PObstruction;       // +0x18
++    CBaseIntelligentPointer PRippleEffect;      // +0x20
+     bool CanStrike;                         // +0x28
+     bool Tracking;                          // +0x29

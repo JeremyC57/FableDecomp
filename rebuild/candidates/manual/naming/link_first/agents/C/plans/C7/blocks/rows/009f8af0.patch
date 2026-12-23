@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/9f/CGraphicBankManager_scalardeletingdestructor_009f8af0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicBankManager_scalardeletingdestructor_009f8af0.cpp
+@@ -1,14 +1,2 @@
+-class CGraphicBankManager { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CGraphicBankManager_dtor(CGraphicBankManager* manager);
+-void operator delete(void*);
+-
+-void* __fastcall CGraphicBankManager_scalar_deleting_destructor(CGraphicBankManager* manager, int edx_unused, unsigned int flags)
+-{
+-    CGraphicBankManager_dtor(manager);
+-    if (flags & 1)
+-        operator delete(manager);
+-    return manager;
+-}
+\ No newline at end of file
++// Leaf: ??_GCGraphicBankManager@@UAEPAXI@Z
++#include "../src/compiled/00/9f/CGraphicBankManager_CGraphicBankManager_009f86c0.cpp"

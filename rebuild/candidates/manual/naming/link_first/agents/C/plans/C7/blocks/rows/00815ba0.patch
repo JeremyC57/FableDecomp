@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp
++++ b/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp
+@@ -33,12 +33,12 @@
+     return radius;
+ }
+-struct CCylinder {
++namespace NBBBMaths { struct CCylinder {
+     float     Radius;                              // +0x00
+     C3DVector AxisBottom;                          // +0x04
+     C3DVector AxisTop;                             // +0x10
+     CCylinder(float radius, const C3DVector& bottom, const C3DVector& top) : Radius(radius), AxisBottom(bottom), AxisTop(top) { }
+-    bool GetFirstIntersectionWithFiniteLine(const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal) const;   // 0x00A59FD0
++    bool GetFirstIntersectionWithFiniteLine(const C3DVector& start, const C3DVector& end, class C3DVector & point, class C3DVector & normal) const;   // 0x00A59FD0
+     bool GetFirstIntersectionWithTriangle(const void* triangle, C3DVector* point, C3DVector* normal) const;                           // 0x00A593F0
+-};
++}; } using NBBBMaths::CCylinder;
+ class CDefString { public: long TablePos; };
+ struct CPhysicalPrimitiveCylinder {
+@@ -66,4 +66,4 @@
+     reinterpret_cast<const NHitLocations::CPhysicalPrimitiveCylinder*>(this)->NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(*(thing), bottom, top);
+     CCylinder cylinder(GetRadius(thing), bottom, top);
+-    return cylinder.GetFirstIntersectionWithFiniteLine(start, end, point, normal);
++    return cylinder.GetFirstIntersectionWithFiniteLine(start, end, *point, *normal);
+ }
+\ No newline at end of file

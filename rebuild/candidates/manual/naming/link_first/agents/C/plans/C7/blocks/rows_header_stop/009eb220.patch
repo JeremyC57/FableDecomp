@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/9e/CConsole_GetRegisteredConsoleInput_009eb220.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_GetRegisteredConsoleInput_009eb220.cpp
+@@ -9,5 +9,5 @@
+ //   RegisteredConsoleInputs.find(...) hoists `lea esi,[ecx+40h]` above the ToLower call); end() is the header pointer.
+ // Layout: retail CConsole RegisteredConsoleInputs +0x40 (STLport map, 12 bytes); node value pair at +0x10.
+-// Leaf: ?GetRegisteredConsoleInput@CConsole_Retail@@QAEPAVCConsoleInputBase@@ABVCCharString@@@Z
++// Leaf: ?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z
+ #include "fable_compiler.h"
+ class CCharStringData;
+@@ -39,13 +39,13 @@
+     SInputNode* find(const CCharString& key);       // 0x009EED20 (the iterator in eax)
+ };
+-struct CConsole_Retail {
++struct CConsole {
+     virtual void v00();
+     unsigned char  _pad04[0x3c];            // +0x04 maps, command lines, HelpBarString
+     CInputMap      RegisteredConsoleInputs; // +0x40
+-    CConsoleInputBase* GetRegisteredConsoleInput(const CCharString& name);
++    private: CConsoleInputBase* GetRegisteredConsoleInput(const CCharString& name); public:
+     FABLE_FORCEINLINE SInputNode* FindInput(const CCharString& key) { return RegisteredConsoleInputs.find(key); }
+ };
+ 
+-CConsoleInputBase* CConsole_Retail::GetRegisteredConsoleInput(const CCharString& name)
++CConsoleInputBase* CConsole::GetRegisteredConsoleInput(const CCharString& name)
+ {
+     SInputNode* it = FindInput(name.GetAsLowerCase());

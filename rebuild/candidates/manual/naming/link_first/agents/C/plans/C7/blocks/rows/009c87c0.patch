@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/9c/NGameTextCDataBank_CDataBank_009c87c0.cpp
++++ b/rebuild/src/compiled/00/9c/NGameTextCDataBank_CDataBank_009c87c0.cpp
+@@ -16,4 +16,5 @@
+ // members in reverse order (the CCharString array's __destroy_aux inlines to a call loop; the two refcounted entry
+ // types call their out-of-line instantiations), then the bases in reverse order.
++#include "engine/CResourceBank.h"
+ extern "C" void __cdecl free(void* block);   // 0x00BFEA14
+ 
+@@ -105,14 +106,9 @@
+ };
+ 
+-class CBankSecondaryBase                               // the second base (vtable 0x0129B528 in CDataBank)
+-{
+-public:
+-    virtual ~CBankSecondaryBase();                     // 0x009FC690
+-    unsigned char _pad04[0x7c - 0x04];
+-};
++
+ 
+ namespace NGameText
+ {
+-    class CDataBank : public CBankFileAsync, public CBankSecondaryBase
++    class CDataBank : public CBankFileAsync, public CResourceBank
+     {
+     public:

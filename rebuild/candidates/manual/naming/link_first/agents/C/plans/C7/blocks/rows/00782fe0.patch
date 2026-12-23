@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/78/unattributed_FreeTreeCTreeOwner00782fe0_00782fe0.cpp
++++ b/rebuild/src/compiled/00/78/unattributed_FreeTreeCTreeOwner00782fe0_00782fe0.cpp
+@@ -12,7 +12,7 @@
+ extern "C" void __cdecl free(void* block);
+ 
+-struct CMember_00a01c10 {
++struct CBaseIntelligentPointer {
+     void* m_data;
+-    ~CMember_00a01c10();                             // 0x00A01C10
++    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+ };
+ 
+@@ -22,5 +22,5 @@
+     SNode* m_child;                       // +0xc
+     unsigned char _gap2[0x8];
+-    CMember_00a01c10 m_name;        // +0x18
++    CBaseIntelligentPointer m_name;        // +0x18
+ };
+ 
+@@ -34,5 +34,5 @@
+         FreeTree_CTreeOwner_00782fe0(node->m_child);
+         SNode* next = node->m_next;
+-        node->m_name.~CMember_00a01c10();
++        node->m_name.CBaseIntelligentPointer::~CBaseIntelligentPointer();
+         free(node);
+         node = next;

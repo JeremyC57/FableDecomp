@@ -1,0 +1,9 @@
+--- a/rebuild/src/compiled/00/65/HasGuardProperty_operator_0065f152.cpp
++++ b/rebuild/src/compiled/00/65/HasGuardProperty_operator_0065f152.cpp
+@@ -26,5 +26,5 @@
+     CBaseIntelligentPointer(const CBaseIntelligentPointer& other);   // (built by the caller)
+     virtual ~CBaseIntelligentPointer();                       // 0x00A01C10
+-    void* GetPItem() const;                           // 0x00A01B50
++    class CBaseObject * GetPItem() const;                           // 0x00A01B50
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:

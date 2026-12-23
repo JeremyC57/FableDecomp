@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe380.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe380.cpp
+@@ -5,4 +5,5 @@
+ // Bank native ResourceBank+164, CurrentFrame+194; donor bank base shrinks by STL layout differences.
+ // Callees CResource ctor009fbec0,CBase ctor0099a2d0,GraphicFrameData::Sizeof009fcbf0,ManagedTexture::Sizeof00a69e60,SetResourceSize009fbf20,ResourceBank::AddResource009fc380.
++#define FABLE_RETAIL_CRESOURCE_HPORT_009FBF20
+ #include "engine/CResource.h"
+ #include "engine/CResourceList.h"
+@@ -22,5 +23,5 @@
+ };
+ struct CResourceNative : CResource {CResourceNative();void SetResourceSize(unsigned long);}; //009fbec0,009fbf20
+-class CResourceBank { public:void* Vtable;CResourceList ResourceList;void AddResource_009fc380(CResource*);}; //009fc380
++class CResourceBank { public:void* Vtable;CResourceList ResourceList;void AddResource(class CResource & );}; //009fc380
+ class CGraphicDataBank { public:unsigned char Base[0x164];CResourceBank Resources;};
+ struct CGraphicHeader {unsigned char Data[0x1c];};
+@@ -43,5 +44,5 @@
+  CurrentMipmapLevel=-1;TouchedMipmapLevel=127;
+  TouchedFrame=frame->GraphicInfo->Bank->Resources.ResourceList.CurrentFrame-1;
+- SetResourceSize(Sizeof());
+- frame->GraphicInfo->Bank->Resources.AddResource_009fc380(this);
++ reinterpret_cast<CResource*>(this)->CResource::SetResourceSize(Sizeof());
++ frame->GraphicInfo->Bank->Resources.AddResource(*this);
+ }
+\ No newline at end of file

@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/94/CAIStateGroupMinionHawkingFromStall_IsStillValid_0094bdf0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupMinionHawkingFromStall_IsStillValid_0094bdf0.cpp
+@@ -64,11 +64,11 @@
+ struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
+     FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
+-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
++    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(other))->CBaseIntelligentPointer::GetPItem())); return *this; }
+ };
+ 
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointerCtor& p)
+ {
+-    if (p.GetPItem() != 0) {
+-        if (!p.GetPItem()->IsDead())
++    if (reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(p))->CBaseIntelligentPointer::GetPItem()) != 0) {
++        if (!reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(p))->CBaseIntelligentPointer::GetPItem())->IsDead())
+             return true;
+     }
+@@ -95,8 +95,8 @@
+     if (keeper->GetShopTC() != 0 && StayInShop() && IS_THING_ALIVE(PHawkTarget)) {
+         CThing* self = PBrain->PCreature;
+-        if (PHawkTarget.GetPItem() == self)
++        if (reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PHawkTarget))->CBaseIntelligentPointer::GetPItem()) == self)
+             return true;
+         CThing* shopThing = keeper->GetCustomer();
+-        if (shopThing == PHawkTarget.GetPItem())
++        if (shopThing == reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PHawkTarget))->CBaseIntelligentPointer::GetPItem()))
+             return true;
+     }

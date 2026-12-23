@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/4d/CPoolSurfaceOwner004d959d_ReleaseDefaultPoolSurfaces_004d959d.cpp
++++ b/rebuild/src/compiled/00/4d/CPoolSurfaceOwner004d959d_ReleaseDefaultPoolSurfaces_004d959d.cpp
+@@ -6,6 +6,6 @@
+ // destructor label (~CSteeringAgent) is itself propagated, so the two members are modelled locally.
+ #pragma optimize("s", on)
+-struct CSurfaceOwner_00a1c950 {
+-    ~CSurfaceOwner_00a1c950();                     // 0x00A1C950
++struct CSteeringAgent {
++    ~CSteeringAgent();                     // 0x00A1C950
+ };
+ 
+@@ -19,5 +19,5 @@
+ struct CPoolSurfaceOwner_004d959d {
+     unsigned char            _pad[0xc];
+-    CSurfaceOwner_00a1c950*  m_pOwner;             // +0x0c
++    CSteeringAgent*  m_pOwner;             // +0x0c
+     CSurface_004d959d*       m_pSurface;           // +0x10
+     void ReleaseDefaultPoolSurfaces();

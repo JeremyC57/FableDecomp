@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/a4/CLipSyncDataBank_NotifyEntryAdded_00a42df0.cpp
++++ b/rebuild/src/compiled/00/a4/CLipSyncDataBank_NotifyEntryAdded_00a42df0.cpp
+@@ -16,17 +16,17 @@
+     const T* GetData() const { return (m_last - m_first) ? m_first : (const T*)this; }
+ };
+-struct SLipSyncEntry {                             // two floats, zeroed by the inline constructor
++class CLipSyncDataBankEntry { public:                             // two floats, zeroed by the inline constructor
+     float m_0;
+     float m_length;                                // +0x04
+-    SLipSyncEntry() : m_0(0.0f), m_length(0.0f) { }
++    CLipSyncDataBankEntry() : m_0(0.0f), m_length(0.0f) { }
+ };
+-struct CLipSyncEntryVector {
+-    SLipSyncEntry* m_first;
+-    SLipSyncEntry* m_last;
+-    SLipSyncEntry* m_end;
++class CLipSyncDataBankEntry; namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class CLipSyncDataBankEntry, class std::allocator<class CLipSyncDataBankEntry> > { public:
++    CLipSyncDataBankEntry* m_first;
++    CLipSyncDataBankEntry* m_last;
++    CLipSyncDataBankEntry* m_end;
+     unsigned long size() const { return m_last - m_first; }
+-    SLipSyncEntry* begin() { return m_first; }
+-    void resize(unsigned long size, const SLipSyncEntry& value);   // 0x00A43F20
+-};
++    CLipSyncDataBankEntry* begin() { return m_first; }
++    void resize(unsigned int size, const CLipSyncDataBankEntry& value);   // 0x00A43F20
++}; } typedef std::vector<class CLipSyncDataBankEntry, class std::allocator<class CLipSyncDataBankEntry> > CLipSyncEntryVector;
+ class CBankFile {
+ public:
+@@ -45,5 +45,5 @@
+ {
+     if (index >= m_entries.size())
+-        m_entries.resize(index + 1, SLipSyncEntry());
++        m_entries.resize((unsigned int)(index + 1), CLipSyncDataBankEntry());
+     float length;
+     memcpy(&length, data.GetData(), sizeof(float));

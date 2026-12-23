@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/88/SThingPointerWithFlag00883180_SThingPointerWithFlag00883180_00883180.cpp
++++ b/rebuild/src/compiled/00/88/SThingPointerWithFlag00883180_SThingPointerWithFlag00883180_00883180.cpp
+@@ -15,10 +15,10 @@
+     void* PData;                                            // +4
+     CBaseIntelligentPointer();                              // 0x00A01B10
+-    void SetPItem(const CThing* item);                      // 0x00A01B90
++    void SetPItem(class CBaseObject * item);                      // 0x00A01B90
+ };
+ 
+ struct CIntelligentPointer : CBaseIntelligentPointer {      // CIntelligentPointer<CThing const>, vtable 0x01238C6C
+     virtual void v00();
+-    CIntelligentPointer(const CThing* item) : CBaseIntelligentPointer() { SetPItem(item); }
++    CIntelligentPointer(const CThing* item) : CBaseIntelligentPointer() { SetPItem((class CBaseObject *)(item)); }
+ };
+ 

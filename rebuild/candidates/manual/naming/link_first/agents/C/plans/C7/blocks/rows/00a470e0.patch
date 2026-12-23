@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/a4/CSteeringAgent_scalardeletingdestructor_00a470e0.cpp
++++ b/rebuild/src/compiled/00/a4/CSteeringAgent_scalardeletingdestructor_00a470e0.cpp
+@@ -1,12 +1,12 @@
+-class CSteeringAgent { public:
++class CSteeringAgent { public: ~CSteeringAgent(); public:
+     void* vftable;
+ };
+ 
+-void __fastcall CSteeringAgent_dtor(CSteeringAgent* agent);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CSteeringAgent_scalar_deleting_destructor(CSteeringAgent* agent, int edx_unused, unsigned int flags)
+ {
+-    CSteeringAgent_dtor(agent);
++    agent->CSteeringAgent::~CSteeringAgent();
+     if (flags & 1)
+         operator delete(agent);

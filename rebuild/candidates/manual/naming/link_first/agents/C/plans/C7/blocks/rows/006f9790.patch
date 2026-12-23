@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEventTimeInSeconds_006f9790.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEventTimeInSeconds_006f9790.cpp
+@@ -18,8 +18,8 @@
+     const C3DAnimationStats* m_pObject;
+ };
+-struct CCountedPointer_C3DAnimationStats {
++template <class> class CCountedPointer; template <> class CCountedPointer<class C3DAnimationStats const> { public:
+     const C3DAnimationStats* m_pObject;
+     SCountBlock*             m_pCount;
+-    FABLE_FORCEINLINE ~CCountedPointer_C3DAnimationStats()
++    FABLE_FORCEINLINE ~CCountedPointer()
+     {
+         if (m_pCount) {
+@@ -34,7 +34,7 @@
+     }
+     const C3DAnimationStats* operator->() const { return m_pObject; }
+-};
++}; typedef CCountedPointer<class C3DAnimationStats const> CCountedPointer_C3DAnimationStats;
+ class C3DAnimationInfo { public:
+-    CCountedPointer_C3DAnimationStats GetAnimationStats();   // 0x00A269C0
++    CCountedPointer_C3DAnimationStats GetAnimationStats() const;   // 0x00A269C0
+ };
+ class CMeshDataBank { public:

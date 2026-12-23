@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/99/CDataOutputStream_WriteZlibCompressed_009967e0.cpp
++++ b/rebuild/src/compiled/00/99/CDataOutputStream_WriteZlibCompressed_009967e0.cpp
+@@ -24,6 +24,6 @@
+     private: void Initialise(); public:                                             // 0x00A3AA10; NF299: PDB name, was Init
+     void SetStreamInput(const void* source, unsigned long sourceSize);   // 0x00A3AB90 (Ego_r + FableWin PBXK)
+-    long CompressStream(unsigned char* dest, long destSize); // 0x00A3A7F0
+-    long FinishCompressStream(unsigned char* dest, long destSize, bool* finished);   // 0x00A3A8C0
++    unsigned long CompressStream(void * dest, unsigned long destSize); // 0x00A3A7F0
++    unsigned long FinishCompressStream(void * dest, unsigned long destSize, bool & finished);   // 0x00A3A8C0
+     virtual ~CCompressorZlib();                              // 0x00A3ACC0
+     CCompressorZlib() : CACompressor(GetWorkspaceSize()) { Initialise(); }
+@@ -61,10 +61,10 @@
+         long dataPosition = GetPosition();
+         while (compressor.HasStreamInput()) {
+-            long written = compressor.CompressStream(buffer.GetAsCArray(), bufferSize);
++            long written = compressor.CompressStream((void *)(buffer.GetAsCArray()), (unsigned long)(bufferSize));
+             WriteData(buffer.GetAsCArray(), written);
+         }
+         bool finished = false;
+         do {
+-            long written = compressor.FinishCompressStream(buffer.GetAsCArray(), bufferSize, &finished);
++            long written = compressor.FinishCompressStream((void *)(buffer.GetAsCArray()), (unsigned long)(bufferSize), finished);
+             WriteData(buffer.GetAsCArray(), written);
+         } while (!finished);

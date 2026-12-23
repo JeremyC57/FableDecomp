@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/9f/std_list_T_009f9c20_dtor_009f9c20.cpp
++++ b/rebuild/src/compiled/00/9f/std_list_T_009f9c20_dtor_009f9c20.cpp
+@@ -5,10 +5,11 @@
+ 
+ extern "C" void __cdecl free(void*);
++class CProfileManager { public: struct CProfileTreeEntry; };
+ namespace std {
+-struct list_T_009f9c20 {
++template <class> class allocator; template <class, class> class _List_base; template <> class _List_base<struct CProfileManager::CProfileTreeEntry, class std::allocator<struct CProfileManager::CProfileTreeEntry> > { public:
+     void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+     void clear();                                    // 0x009F9B30 (_List_base::clear, out of line)
+-    ~list_T_009f9c20();
+-};
++    ~_List_base();
++}; typedef _List_base<struct CProfileManager::CProfileTreeEntry, class std::allocator<struct CProfileManager::CProfileTreeEntry> > list_T_009f9c20;
+ }
+ std::list_T_009f9c20::~list_T_009f9c20()

@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventReceivedMoney_CEventReceivedMoney_0084ae00.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventReceivedMoney_CEventReceivedMoney_0084ae00.cpp
+@@ -16,10 +16,10 @@
+     void* m_pItem;                                 // +0x04
+     CBaseIntelligentPointer();                     // 0x00A01B10
+-    void SetPItem(void* item);                     // 0x00A01B90
++    void SetPItem(class CBaseObject * item);                     // 0x00A01B90
+ };
+ 
+ struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
+     virtual void v00();
+-    CIntelligentPointer(void* item) : CBaseIntelligentPointer() { SetPItem(item); }
++    CIntelligentPointer(void* item) : CBaseIntelligentPointer() { SetPItem((class CBaseObject *)(item)); }
+ };
+ 

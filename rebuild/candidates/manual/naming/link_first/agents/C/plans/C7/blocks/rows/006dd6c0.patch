@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/6d/unattributed_CAggregate006dd6c0_006dd6c0.cpp
++++ b/rebuild/src/compiled/00/6d/unattributed_CAggregate006dd6c0_006dd6c0.cpp
+@@ -14,14 +14,16 @@
+ };
+ 
+-struct CMember_00a01c10 {
+-    unsigned char _body[0xd];
+-    ~CMember_00a01c10();                            // 0x00A01C10
++#pragma pack(push,1)
++struct CBaseIntelligentPointer {
++    unsigned char _body[0x9];
++    virtual ~CBaseIntelligentPointer();                            // 0x00A01C10
+ };
++#pragma pack(pop)
+ 
+ struct CAggregate_006dd6c0 {
+     CCreatureActionBase m_first;            // +0 (its destructor is the tail call)
+     unsigned char _gap0[0xa4];
+-    CMember_00a01c10 m_a8;            // +0xa8
+-    CMember_00a01c10 m_b5;            // +0xb5
++    CBaseIntelligentPointer m_a8;            // +0xa8
++    CBaseIntelligentPointer m_b5;            // +0xb5
+     ~CAggregate_006dd6c0();
+ };

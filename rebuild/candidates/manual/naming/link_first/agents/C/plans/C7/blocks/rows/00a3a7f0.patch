@@ -1,0 +1,45 @@
+--- a/rebuild/src/compiled/00/a3/CCompressorZlib_CompressStream_00a3a7f0.cpp
++++ b/rebuild/src/compiled/00/a3/CCompressorZlib_CompressStream_00a3a7f0.cpp
+@@ -1,4 +1,4 @@
+ // CCompressorZlib::CompressStream(void* dest, unsigned long destSize) -- lazily deflateInit the stream at level 9, point the output at the caller's buffer, run deflate() with no flush and return the bytes produced
+-// Leaf: ?CompressStream@CCompressorZlib_Retail@@QAEKPAXK@Z
++// Leaf: ?CompressStream@CCompressorZlib@@QAEKPAXK@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3A7F0, length 80 bytes.
+ // Callees: z_deflateInit_ @ 0x00C021C0 (the deflateInit(strm, level) macro: version string "1.2.1" at
+@@ -8,4 +8,5 @@
+ // +0x54, Compressing +0x55. The two flags are set from one `mov al,1`; the bytes produced are
+ // destSize - avail_out, with destSize kept in edi across the call.
++#define FABLE_RETAIL_CCOMPRESSORZLIB_HPORT_00A3A7F0
+ #include "engine/CCompressorZlib.h"
+ 
+@@ -31,19 +32,19 @@
+     bool          Compressing;                                  // +0x55
+     bool          ErrorFlag;                                    // +0x56
+-    unsigned long CompressStream(void* dest, unsigned long destSize);
+ };
+ 
+ FABLE_STATIC_ASSERT(sizeof(CCompressorZlib_Retail) == 0x58);
+ 
+-unsigned long CCompressorZlib_Retail::CompressStream(void* dest, unsigned long destSize)
++unsigned long CCompressorZlib::CompressStream(void * dest, unsigned long destSize)
+ {
+-    if (!ZlibInitialised) {
+-        deflateInit(&Stream, 9);
+-        ZlibInitialised = true;
+-        Compressing = true;
++    CCompressorZlib_Retail* const self = (CCompressorZlib_Retail*)this;
++    if (!self->ZlibInitialised) {
++        deflateInit(&self->Stream, 9);
++        self->ZlibInitialised = true;
++        self->Compressing = true;
+     }
+-    Stream.next_out = (unsigned char*)dest;
+-    Stream.avail_out = destSize;
+-    z_deflate(&Stream, 0);
+-    return destSize - Stream.avail_out;
++    self->Stream.next_out = (unsigned char*)dest;
++    self->Stream.avail_out = destSize;
++    z_deflate(&self->Stream, 0);
++    return destSize - self->Stream.avail_out;
+ }
+\ No newline at end of file

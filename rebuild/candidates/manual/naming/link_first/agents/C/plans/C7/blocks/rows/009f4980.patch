@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/9f/CScratchBuffer_Lock_009f4980.cpp
++++ b/rebuild/src/compiled/00/9f/CScratchBuffer_Lock_009f4980.cpp
+@@ -7,12 +7,14 @@
+     char flag;            // +0xc
+ 
+-    bool GetRegion(CNavRegion** out);
+ };
++class CScratchBuffer { public: bool Lock(void ** out_); };   // 0x009F4980 (PDB spelling)
+ 
+-bool CNavSwitchableLeafNode::GetRegion(CNavRegion** out)
++bool CScratchBuffer::Lock(void ** out_)
+ {
+-    if (!flag) {
+-        *out = region;
+-        flag = 1;
++    CNavSwitchableLeafNode* const self = (CNavSwitchableLeafNode*)this;
++    CNavRegion** out = (CNavRegion**)out_;
++    if (!self->flag) {
++        *out = self->region;
++        self->flag = 1;
+         return true;
+     }

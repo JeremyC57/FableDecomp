@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65690.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65690.cpp
+@@ -18,5 +18,6 @@
+     CMemoryAreaChunk* PFirstChunk;                 // +0xc1c
+     void ReleaseChunk(CMemoryAreaChunk* chunk);    // 0x00A65390
+-    ~CMemoryAllocatorVariableSize();
++public:
++    virtual ~CMemoryAllocatorVariableSize();   // 0x00A65690
+ };
+ 

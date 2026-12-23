@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac580.cpp
++++ b/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac580.cpp
+@@ -15,5 +15,5 @@
+ 
+ struct CSoundManagerLH {
+-    long GetNextEmitterID();                       // 0x00A3E420 (chunk 687: CSoundManagerLH::GetNextEmitterID; return EmitterCounter++ (+0x50); naming wave 20)
++    long AllocateSampleID();                       // 0x00A3E420 (chunk 687: CSoundManagerLH::GetNextEmitterID; return EmitterCounter++ (+0x50); naming wave 20)
+ };
+ 
+@@ -54,5 +54,5 @@
+     , m_sounds()
+     , m_active(true), m_paused(false), m_finished(false)
+-    , m_number(m_pManager->GetNextEmitterID())
++    , m_number(m_pManager->AllocateSampleID())
+ {
+ }
+\ No newline at end of file

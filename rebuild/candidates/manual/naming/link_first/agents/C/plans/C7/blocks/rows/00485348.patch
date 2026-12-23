@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/48/CPersistContextTransferableComponent_TransferOut_00485348.cpp
++++ b/rebuild/src/compiled/00/48/CPersistContextTransferableComponent_TransferOut_00485348.cpp
+@@ -24,5 +24,5 @@
+     C3DVector DefaultVal;
+     CPersistTraits() : DefaultVal(0.0f, 0.0f, 0.0f) {}
+-    void TransferOut(CPersistContext& context, CCharString& out, const C3DVector* value);   // 0x009E7F90
++    void TransferOut(CPersistContext& context, CCharString& out, C3DVector& value);   // 0x009E7F90
+     void TransferIn(CPersistContext& context, CStringParser& parser, C3DVector* value);     // 0x009E84D0
+ };
+@@ -35,5 +35,5 @@
+ {
+     CPersistTraits<T> traits;
+-    traits.TransferOut(context, out, Object);
++    traits.TransferOut(context, out, *(T*)Object);
+ }
+ 

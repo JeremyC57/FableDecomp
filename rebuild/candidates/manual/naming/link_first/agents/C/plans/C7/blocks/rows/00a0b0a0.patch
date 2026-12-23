@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/a0/CRenderManagerCore_SetViewTransform_00a0b0a0.cpp
++++ b/rebuild/src/compiled/00/a0/CRenderManagerCore_SetViewTransform_00a0b0a0.cpp
+@@ -5,4 +5,5 @@
+ // as dwords, the 0,0,0,1 column stored after the pushes), then IDirect3DDevice9::SetTransform (slot 44, +0xB0) on
+ // PD3DDevice (+0x3CF0).
++#define FABLE_RETAIL_CRENDERMANAGERCORE_HPORT_00A0B0A0
+ #include "engine/CRenderManagerCore.h"
+ 
+@@ -74,11 +75,11 @@
+         m._41 = m41; m._42 = m42; m._43 = m43; m._44 = m44;
+     }
+-    void SetViewTransform(const CMatrix3x4& matrix);
+ };
+ 
+-void CRenderManagerCore_Methods::SetViewTransform(const CMatrix3x4& matrix)
++void CRenderManagerCore::SetViewTransform(class CMatrix3x4 const & matrix)
+ {
++    CRenderManagerCore_Methods* const self = (CRenderManagerCore_Methods*)this;
+     _D3DMATRIX d3dMatrix;
+-    SetD3DMatrix(d3dMatrix, matrix._11, matrix._12, matrix._13, 0.0f,
++    self->SetD3DMatrix(d3dMatrix, matrix._11, matrix._12, matrix._13, 0.0f,
+                             matrix._21, matrix._22, matrix._23, 0.0f,
+                             matrix._31, matrix._32, matrix._33, 0.0f,

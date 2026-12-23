@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/a7/STL_unguardedinsertionsortaux_00a7f060.cpp
++++ b/rebuild/src/compiled/00/a7/STL_unguardedinsertionsortaux_00a7f060.cpp
+@@ -1,4 +1,4 @@
+ // std::__unguarded_insertion_sort_aux(SSwitchableNode* first, SSwitchableNode* last, SSwitchableNode*, CSwitchableNodeLess comp) -- unguarded insertion sort of the 16-byte (unsigned __int64 unique ID, CANavQuadTreeNode*) entries: insert each entry of [first, last) into the sorted run before it
+-// Leaf: ??$__unguarded_insertion_sort_aux@
++// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@U12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@0@00V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A7F060, 58 bytes (+ int3 padding to 64), `ret 8` (/Gr: first in ecx, last in edx; the null value-type
+ //   pointer and the empty comparator's slot on the stack).
+@@ -11,6 +11,5 @@
+ //   node pointer).
+ namespace std {
+-template <class _T1, class _T2> class pair {
+-public:
++template <class _T1, class _T2> struct pair {
+     _T1 first;
+     _T2 second;

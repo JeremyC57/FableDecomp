@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_RenderSubPrimitive_00bad2e0.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_RenderSubPrimitive_00bad2e0.cpp
+@@ -31,5 +31,5 @@
+     unsigned long        m_priorValue;             // +0x04
+ };
+-struct CRenderManagerCoreView {                    // the render manager core @ 0x01436E18 / 0x013CB508
++struct CRenderStateManager {                    // the render manager core @ 0x01436E18 / 0x013CB508
+     unsigned char        _pad0000[0x8];
+     SCapturedRenderState m_captured[0x400];        // +0x0008
+@@ -76,6 +76,6 @@
+     void RestoreCaptureBlock();                    // 0x00A05840
+ };
+-extern CRenderManagerCoreView* g_pRenderStateManager;  // 0x013CB508
+-extern CRenderManagerCoreView* g_pRenderManagerCore;   // 0x01436E18
++extern CRenderStateManager* g_pRenderStateManager;  // 0x013CB508
++extern CRenderStateManager* g_pRenderManagerCore;   // 0x01436E18
+ 
+ FABLE_FORCEINLINE void CTrackedRenderState::Set(unsigned long value)
+@@ -87,5 +87,5 @@
+ extern unsigned long g_renderStateDefault_01396dd0;    // 0x01396DD0
+ 
+-static FABLE_FORCEINLINE void SetState(CTrackedRenderState& state, unsigned long value, CRenderManagerCoreView* core)
++static FABLE_FORCEINLINE void SetState(CTrackedRenderState& state, unsigned long value, CRenderStateManager* core)
+ {
+     if (state.m_value != value) {
+@@ -105,5 +105,5 @@
+ }
+ // the constant-valued sets: the capture mask read into a local (retail ORs into the state-mask register here)
+-static FABLE_FORCEINLINE void SetStateConst(CTrackedRenderState& state, unsigned long value, CRenderManagerCoreView* core)
++static FABLE_FORCEINLINE void SetStateConst(CTrackedRenderState& state, unsigned long value, CRenderStateManager* core)
+ {
+     if (state.m_value != value) {
+@@ -123,5 +123,5 @@
+     }
+ }
+-static FABLE_FORCEINLINE void SetStateV(unsigned long value, CTrackedRenderState& state, CRenderManagerCoreView* core)
++static FABLE_FORCEINLINE void SetStateV(unsigned long value, CTrackedRenderState& state, CRenderStateManager* core)
+ {
+     if (state.m_value != value) {

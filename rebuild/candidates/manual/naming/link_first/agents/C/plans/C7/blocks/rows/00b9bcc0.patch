@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_PreloadPrimitive_00b9bcc0.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_PreloadPrimitive_00b9bcc0.cpp
+@@ -206,9 +206,9 @@
+ };
+ class C3DMesh2;
+-struct CCountedMeshPointer {                       // CCountedPointer<const C3DMesh2>
++template <class> class CCountedPointer; template <> class CCountedPointer<class C3DMesh2 const> { public:                       // CCountedPointer<const C3DMesh2>
+     C3DMesh2* Object;
+     CRefInfo* Info;
+-    CCountedMeshPointer() : Object(0), Info(0) { }
+-    ~CCountedMeshPointer()
++    CCountedPointer() : Object(0), Info(0) { }
++    ~CCountedPointer()
+     {
+         if (Info) {
+@@ -220,5 +220,5 @@
+         }
+     }
+-};
++}; typedef CCountedPointer<class C3DMesh2 const> CCountedMeshPointer;
+ struct CMeshMaterial {                             // 0x30 bytes
+     unsigned char _pad00[0x10];

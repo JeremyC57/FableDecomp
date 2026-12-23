@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/aa/C3DAnimFileSequenceChunk_scalardeletingdestructor_00aafff0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DAnimFileSequenceChunk_scalardeletingdestructor_00aafff0.cpp
+@@ -1,7 +1,7 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class C3DAnimFileSequenceChunk { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++class C3DAnimFileSequenceChunk { public: virtual ~C3DAnimFileSequenceChunk(); void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* C3DAnimFileSequenceChunk::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    this->C3DAnimFileSequenceChunk::~C3DAnimFileSequenceChunk();
+     if (flags & 1) ::operator delete(this);
+     return this;

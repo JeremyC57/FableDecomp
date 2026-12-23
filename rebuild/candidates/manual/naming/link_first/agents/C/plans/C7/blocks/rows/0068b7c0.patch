@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/68/CInputProcessInventoryTradeScreen_ProcessInput_0068b7c0.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessInventoryTradeScreen_ProcessInput_0068b7c0.cpp
+@@ -51,5 +51,5 @@
+     unsigned char  _pad00[0x0c];
+     CMousePosition Position;                       // +0x0C
+-    float GetWheelDelta() const;                   // 0x00A03BB0
++    float GetMouseWheelMovement() const;                   // 0x00A03BB0
+ };
+ class CProcessedInput {
+@@ -216,5 +216,5 @@
+         NUISystem::CManager::GetInstance()->SendEvent(0x19);
+     } else if (IsEventGameAction(GAME_ACTION_SCROLL_MENU, event))
+-        NUISystem::CManager::GetInstance()->ScrollMenu((long)floor(event.GetWheelDelta() * 0.008333334f));
++        NUISystem::CManager::GetInstance()->ScrollMenu((long)floor(event.GetMouseWheelMovement() * 0.008333334f));
+     else
+         return;

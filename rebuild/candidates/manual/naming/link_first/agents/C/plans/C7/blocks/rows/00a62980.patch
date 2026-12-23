@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/a6/CCriticalSectionLock_Lock_00a62980.cpp
++++ b/rebuild/src/compiled/00/a6/CCriticalSectionLock_Lock_00a62980.cpp
+@@ -1,5 +1,6 @@
+-// CCriticalSectionLock_Methods::Lock  @ 00a62980
++// CCriticalSectionLock::Lock  @ 00a62980
+ // Enters the wrapped critical section once (idempotent via a "locked" flag).
+ 
++#define FABLE_RETAIL_CCRITICALSECTIONLOCK_HPORT_00A62980
+ #include "engine/CCriticalSectionLock.h"  // retyped onto the PDB layout; byte parity re-verified
+ #include "engine/Win32Types.h"           // EnterCriticalSection (kernel32 import, IAT 0x0143FE0C)
+@@ -8,11 +9,5 @@
+ //   -> 0143fe0c; engine/Win32Types.h declares it). The pointer object g_pfnEnter (unread data, no table line) is gone.
+ 
+-struct CCriticalSectionLock_Methods : CCriticalSectionLock {
+-    // +0x04 : already-entered flag
+-
+-    void Lock();
+-};
+-
+-void CCriticalSectionLock_Methods::Lock()
++void CCriticalSectionLock::Lock()
+ {
+     if (!Locked)

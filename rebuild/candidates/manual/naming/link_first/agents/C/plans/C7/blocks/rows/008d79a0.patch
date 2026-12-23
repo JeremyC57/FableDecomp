@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeScreamerSuperAttack_OnDeactivate_008d79a0.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeScreamerSuperAttack_OnDeactivate_008d79a0.cpp
+@@ -2,4 +2,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008D79A0, length 73 bytes.
+ // Callees: CModeStandBase::OnDeactivate @ 0x00861D00, CThingAICreature::SuspendAI @ 0x00833A10, CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (three calls), CThing::Kill @ 0x004C9B80. Vtable slot 6 of CModeScreamerSuperAttack. Shape: `this` in esi, advanced to the pointer member (+0x7c) once `this` is dead, the dead bit +0x91 tested, `ret`.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ class CThingAICreature { public:
+     void SuspendAI(bool suspend, void* suspender);   // 0x00833A10 (Ego_r.pdb CThingAICreature::SuspendAI)
+@@ -15,9 +17,5 @@
+     void Kill(bool flag);                          // 0x004C9B80
+ };
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;
+-    CThing* GetPItem() const;                      // 0x00A01B50
+-};
++
+ 
+ struct CModeBase {                                 // CTCCreatureModeManager::CModeBase, vtable 0x012673CC
+@@ -42,6 +40,6 @@
+     if (m_pThing->m_type == 1)
+         ((CThingAICreature*)m_pThing)->SuspendAI(false, this);
+-    if (PTarget.GetPItem() && !PTarget.GetPItem()->m_dead)
+-        PTarget.GetPItem()->Kill(true);
++    if (reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PTarget))->CBaseIntelligentPointer::GetPItem()) && !reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PTarget))->CBaseIntelligentPointer::GetPItem())->m_dead)
++        reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PTarget))->CBaseIntelligentPointer::GetPItem())->Kill(true);
+ }
+ }
+\ No newline at end of file

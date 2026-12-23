@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/78/unattributed_EraseCRetailTree00782f60_00782f60.cpp
++++ b/rebuild/src/compiled/00/78/unattributed_EraseCRetailTree00782f60_00782f60.cpp
+@@ -13,7 +13,7 @@
+ extern "C" void __cdecl free(void* block);
+ 
+-struct CValue_00a01c10 {
++struct CBaseIntelligentPointer {
+     void* m_data;
+-    ~CValue_00a01c10();                             // 0x00A01C10
++    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+ };
+ 
+@@ -25,5 +25,5 @@
+         SNode* right;                      // +0xC (head->right)
+         unsigned char _pad[0x8];
+-        CValue_00a01c10 value;                      // +0x18
++        CBaseIntelligentPointer value;                      // +0x18
+     };
+     SNode* head;                           // +0
+@@ -37,5 +37,5 @@
+ {
+     SNode* victim = Unlink_0042a34e(where, &head->parent, &head->left2, &head->right);
+-    victim->value.~CValue_00a01c10();
++    victim->value.CBaseIntelligentPointer::~CBaseIntelligentPointer();
+     if (victim)
+         free(victim);

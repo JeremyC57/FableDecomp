@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_ProcessLoading_00b2ad90.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_ProcessLoading_00b2ad90.cpp
+@@ -12,4 +12,9 @@
+ // (0x30c apart; which two of the three PDB banks they are is not established), so the header cannot be used and the banks
+ // are modelled at their retail offsets.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_TEXTUREPOOL_RESIZE_PASS30
++#include "engine/CResourceBank.h"
++#include "fable_compiler.h"
+ struct CGraphicDataBank_Calls {
+     unsigned char _body[0x30c];
+@@ -26,5 +31,5 @@
+ void CEngineSurfaceCompositionManager_Retail::ProcessLoading(bool force, double time)
+ {
+-    m_bankAt4FC.ProcessLoading(force, time);
+-    m_bankAt808.ProcessLoading(force, time);
++    reinterpret_cast<CResourceBank*>(&(m_bankAt4FC))->CResourceBank::ProcessLoadingQueue(force, time);
++    reinterpret_cast<CResourceBank*>(&(m_bankAt808))->CResourceBank::ProcessLoadingQueue(force, time);
+ }
+\ No newline at end of file

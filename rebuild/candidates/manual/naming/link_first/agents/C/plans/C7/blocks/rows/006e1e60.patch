@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_CTCDParticleEmitter_006e1e60.cpp
++++ b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_CTCDParticleEmitter_006e1e60.cpp
+@@ -30,8 +30,8 @@
+ };
+ 
+-struct CIntelligentPointer {                                // vptr + PData; destroyed by the base destructor
+-    void* __vftable;
++struct CBaseIntelligentPointer {                                // vptr + PData; destroyed by the base destructor
++
+     void* PData;
+-    ~CIntelligentPointer();                                 // 0x00A01C10 (CBaseIntelligentPointer)
++    virtual ~CBaseIntelligentPointer();                                 // 0x00A01C10 (CBaseIntelligentPointer)
+ };
+ 
+@@ -47,6 +47,6 @@
+     CCharString         EmitterName;                        // +0x0c
+     long                ParticleTypeID;                     // +0x10
+-    CIntelligentPointer PEmitter;                           // +0x14 CIntelligentPointer<NParticleEngine::CParticleEmitter>
+-    CIntelligentPointer PAttachedToThing;                   // +0x1c CIntelligentPointer<CThing>
++    CBaseIntelligentPointer PEmitter;                           // +0x14 CIntelligentPointer<NParticleEngine::CParticleEmitter>
++    CBaseIntelligentPointer PAttachedToThing;                   // +0x1c CIntelligentPointer<CThing>
+     unsigned long       AttachmentFlags;                    // +0x24
+     CCharString         AttachmentPosName;                  // +0x28

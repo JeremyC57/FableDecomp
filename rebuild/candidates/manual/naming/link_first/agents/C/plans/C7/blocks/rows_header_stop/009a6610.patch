@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/9a/CSystemManager_Initialise_009a6610.cpp
++++ b/rebuild/src/compiled/00/9a/CSystemManager_Initialise_009a6610.cpp
+@@ -117,10 +117,10 @@
+ class CDebugManager;
+ class CInputManagerDX : public CInputManager { public: unsigned char _own[0x84 - 0x80]; CInputManagerDX(const CInputManagerInit& init, bool exclusive); };   // 0x00A60050
+-struct CSoundManager { unsigned char _body[0x80]; CSoundManager(const void* init, bool exclusive); };                  // 0x00A3EF00
++struct CSoundManagerLH { unsigned char _body[0x80]; CSoundManagerLH(struct CSoundManagerInit const & init, bool exclusive); };                  // 0x00A3EF00
+ class CFontManager { public: unsigned char _body[0x3c]; CFontManager(const CCharString& bank, const CCharString& streamingBank); };   // 0x009E2E30
+ class CGraphicBankManager { public: unsigned char _body[8]; CGraphicBankManager(); };   // 0x009F8690
+ class CMeshBankManager { public: void* Base0; CDeviceResetCallback ResetCallback; long Pad8; CMeshBankManager(); };   // 0x00A0A110
+ class CProfileManager { public: unsigned char _body[0x78]; CProfileManager(); };   // 0x009F9160
+-struct CPSound : CCountedPointer<CSoundManager> { void Reset(CSoundManager* p); };           // 0x009A72D0
++struct CPSound : CCountedPointer<CSoundManagerLH> { void Reset(CSoundManagerLH* p); };           // 0x009A72D0
+ class CInitBaseClass { public:
+     virtual void v00();
+@@ -277,5 +277,5 @@
+         }
+         if (init.Flags & 0x10)
+-            PSoundManager.Reset(new CSoundManager(init.SoundManagerInit, ExclusiveMode));
++            PSoundManager.Reset(new CSoundManagerLH(*(struct CSoundManagerInit const*)(init.SoundManagerInit), ExclusiveMode));
+         if (!init.FontBankHandle.IsEmpty() || !init.StreamingFontBankHandle.IsEmpty())
+             PFontManager.Reset(new CFontManager(init.FontBankHandle, init.StreamingFontBankHandle));

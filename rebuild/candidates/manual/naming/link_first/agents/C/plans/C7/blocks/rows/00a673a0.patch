@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/a6/CMouse_SetHasInputFocus_00a673a0.cpp
++++ b/rebuild/src/compiled/00/a6/CMouse_SetHasInputFocus_00a673a0.cpp
+@@ -1 +1,7 @@
+-void __stdcall CMouse_SetHasInputFocus(int arg0) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CMOUSE
++#include "stlport/fable_containers.h"
++#include "engine/CBaseClass.h"
++#include "engine/CInputEvent.h"
++#include "engine/CMaintainedEvent.h"
++#include "engine/CMouse.h"
++void CMouse::SetHasInputFocus(bool) {}

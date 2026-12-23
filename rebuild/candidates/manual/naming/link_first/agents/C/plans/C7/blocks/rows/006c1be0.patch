@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/6c/CTCBuyableHouse_CTCBuyableHouse_006c1be0.cpp
++++ b/rebuild/src/compiled/00/6c/CTCBuyableHouse_CTCBuyableHouse_006c1be0.cpp
+@@ -38,8 +38,8 @@
+ };
+ 
+-struct CIntelligentPointer {                // CIntelligentPointer<CThing>
+-    void* __vftable;                        // +0x00
++struct CBaseIntelligentPointer {                // CIntelligentPointer<CThing>
++
+     void* PData;                            // +0x04
+-    ~CIntelligentPointer();                 // 0x00A01C10 (CBaseIntelligentPointer::~CBaseIntelligentPointer)
++    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10 (CBaseIntelligentPointer::~CBaseIntelligentPointer)
+ };
+ 
+@@ -53,8 +53,8 @@
+     long CurrentDressLevel;                 // +0x1c
+     long MaxDressLevel;                     // +0x20
+-    CIntelligentPointer MainSignPost;       // +0x24
+-    CIntelligentPointer DressingSignPost;   // +0x2c
++    CBaseIntelligentPointer MainSignPost;       // +0x24
++    CBaseIntelligentPointer DressingSignPost;   // +0x2c
+     long FrameToNextCheckIfWeNeedToCreateAnything;  // +0x34
+-    CIntelligentPointer WifeLivingHere;     // +0x38
++    CBaseIntelligentPointer WifeLivingHere;     // +0x38
+     bool InitiallySetupDressLevel;          // +0x40
+     long VirtualMoneyBags;                  // +0x44

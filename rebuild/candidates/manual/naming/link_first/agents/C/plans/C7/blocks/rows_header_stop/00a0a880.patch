@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/a0/std_list_T_00a0a880_dtor_00a0a880.cpp
++++ b/rebuild/src/compiled/00/a0/std_list_T_00a0a880_dtor_00a0a880.cpp
+@@ -5,10 +5,11 @@
+ 
+ extern "C" void __cdecl free(void*);
++class CMeshBankManager { public: class CMeshDataBankInfo; };
+ namespace std {
+-struct list_T_00a0a880 {
++template <class> class allocator; template <class, class> class _List_base; template <> class _List_base<class CMeshBankManager::CMeshDataBankInfo, class std::allocator<class CMeshBankManager::CMeshDataBankInfo> > { public:
+     void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+     void clear();                                    // 0x00A0A720 (_List_base::clear, out of line)
+-    ~list_T_00a0a880();
+-};
++    ~_List_base();
++}; typedef _List_base<class CMeshBankManager::CMeshDataBankInfo, class std::allocator<class CMeshBankManager::CMeshDataBankInfo> > list_T_00a0a880;
+ }
+ std::list_T_00a0a880::~list_T_00a0a880()

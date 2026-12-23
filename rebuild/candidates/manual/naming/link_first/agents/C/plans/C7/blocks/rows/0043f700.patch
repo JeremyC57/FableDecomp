@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f700.cpp
++++ b/rebuild/src/compiled/00/43/CLandscapeBackgroundPatch_vectordeletingdestructor_0043f700.cpp
+@@ -6,8 +6,8 @@
+ //   Deleting destructor; no reference found by gtable.py; class not determinable. It calls ~CBaseIntelligentPointer on this, as 40 other deleting destructors do: ??_G of that class and of its one-member wrappers compile alike.
+ //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00a01c10(); void* ScalarDeletingDestructor_0043f700(unsigned flags); };
++struct CBaseIntelligentPointer { virtual ~CBaseIntelligentPointer(); void* ScalarDeletingDestructor_0043f700(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_0043f700(unsigned flags) {
+-    this->Dtor_00a01c10();
++void* CBaseIntelligentPointer::ScalarDeletingDestructor_0043f700(unsigned flags) {
++    this->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+     if (flags & 1) ::operator delete(this);
+     return this;

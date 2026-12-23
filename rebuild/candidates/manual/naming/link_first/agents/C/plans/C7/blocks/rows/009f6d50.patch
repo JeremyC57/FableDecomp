@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/9f/global_PushBackCInputEvent009f6d50_009f6d50.cpp
++++ b/rebuild/src/compiled/00/9f/global_PushBackCInputEvent009f6d50_009f6d50.cpp
+@@ -19,13 +19,13 @@
+ };
+ 
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
++namespace std { struct __false_type { __false_type() { } }; } using std::__false_type;   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
+ 
+-struct CRetailVector_CInputEvent {
++namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class CInputEvent, class std::allocator<class CInputEvent> > { public:
+     CInputEvent* first;
+     CInputEvent* last;
+     CInputEvent* end;
+-    void InsertGrow(CInputEvent* where, const CInputEvent& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x009F6AC0
++    protected: void _M_insert_overflow(CInputEvent* where, const CInputEvent& value, const __false_type& tag, unsigned int count, bool noTail); public:   // 0x009F6AC0
+     void PushBack_CInputEvent_009f6d50(const CInputEvent& value);
+-};
++}; } typedef std::vector<class CInputEvent, class std::allocator<class CInputEvent> > CRetailVector_CInputEvent;
+ 
+ void CRetailVector_CInputEvent::PushBack_CInputEvent_009f6d50(const CInputEvent& value)
+@@ -36,4 +36,4 @@
+     }
+     else
+-        InsertGrow(last, value, SScalarTag(), 1, true);
++        _M_insert_overflow(last, value, __false_type(), (unsigned int)(1), true);
+ }
+\ No newline at end of file

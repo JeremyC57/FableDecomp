@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/a1/CAsyncLoadingMemoryPool_ScalarDeletingDestructor_00a14b40.cpp
++++ b/rebuild/src/compiled/00/a1/CAsyncLoadingMemoryPool_ScalarDeletingDestructor_00a14b40.cpp
+@@ -11,10 +11,10 @@
+ // (operator delete @ 0x00BFE9BC, landed-trusted). Re-emitted per translation unit; this file is the
+ // copy at this address. One of 9 bodies of this shape.
+-struct CBase_00a02db0 {
++struct CHandleBasedMemoryPool {
+     virtual void v00();
+-    ~CBase_00a02db0();                          // 0x00A02DB0
++    virtual ~CHandleBasedMemoryPool();                          // 0x00A02DB0
+ };
+ 
+-struct CAsyncLoadingMemoryPool : CBase_00a02db0 {
++struct CAsyncLoadingMemoryPool : CHandleBasedMemoryPool {
+     virtual ~CAsyncLoadingMemoryPool() { }
+ };

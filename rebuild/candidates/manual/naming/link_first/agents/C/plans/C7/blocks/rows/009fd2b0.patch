@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/9f/CGraphicDataBank_GetTextureType_009fd2b0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicDataBank_GetTextureType_009fd2b0.cpp
+@@ -11,4 +11,6 @@
+ //   with the case-1 result first VC7.1 swaps their registers (ecx/edx) everywhere, although it still emits the
+ //   case-1 constant first. The ETextureType values are the retail constants (names not in the PDB dump).
++#define FABLE_RETAIL_CPIXELFORMAT_HPORT_009E3970
++#define FABLE_RETAIL_CPIXELFORMAT_HPORT_009E3940
+ #include "engine/CPixelFormat.h"
+ 
+@@ -43,7 +45,7 @@
+ {
+     long transparency = header.TransparencyType;
+-    bool uncompressed = !header.PixelFormat.IsCompressed();
++    bool uncompressed = !reinterpret_cast<const CPixelFormat*>(&(header.PixelFormat))->CPixelFormat::IsCompressed();
+     long type1, type2, type3, type4, type0;
+-    if (header.PixelFormat.IsSigned()) {
++    if (reinterpret_cast<const CPixelFormat*>(&(header.PixelFormat))->CPixelFormat::IsSigned()) {
+         type0 = 10; type1 = 10; type2 = 10; type4 = 10; type3 = 10;
+     } else if (param) {

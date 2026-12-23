@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/9f/CGraphicDataBank_CGraphicDataBank_009febc0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicDataBank_CGraphicDataBank_009febc0.cpp
+@@ -17,4 +17,5 @@
+ // Native BankFile110 (ctor9CD480 final ChecksumCacheF8..110), Async164 (ctor9D5F80); donor174/1D8.
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
++namespace std { template <class> class allocator; }
+ struct CBaseClassNonCopyable:CBaseClass {CBaseClassNonCopyable();virtual ~CBaseClassNonCopyable();};
+ struct BankState;struct OutputStream;struct BankTypeCount;struct PointerInfo;
+@@ -48,10 +49,10 @@
+ class CResourceBank:public CBaseClassNonCopyable { public:CResourceBank();virtual ~CResourceBank();unsigned char UntouchedResourceLists[0x78];}; // defaultFW03178950/9FC5F0, dtor9FC690; native124
+ 
+-struct GraphicInfo;
+-struct GraphicInfoFrame:CBaseClass {GraphicInfoFrame();virtual ~GraphicInfoFrame();unsigned short FrameNum;signed char SmallMipmapLevel;void*Data;GraphicInfo*GraphicInfoPtr;}; // VT129C878->A009A0; true BaseClass hierarchy; FW03126720/031267D0
++class CGraphicInfo;
++class CGraphicInfoFrame: public CBaseClass { public:CGraphicInfoFrame();virtual ~CGraphicInfoFrame();unsigned short FrameNum;signed char SmallMipmapLevel;void*Data;CGraphicInfo*GraphicInfoPtr;}; // VT129C878->A009A0; true BaseClass hierarchy; FW03126720/031267D0
+ struct GraphicHeader {unsigned short Width,Height,Depth,FrameWidth,FrameHeight,FrameCount;fable_i32 PixelFormat;unsigned char TransparencyType,MipmapLevels,Flags,Padding;fable_u32 FrameDataSize,CompressedMipmapSizes;};
+-struct GraphicInfo {GraphicInfo();~GraphicInfo(){Bank=0;Frames=0;}GraphicHeader Header;fable_i32 TextureType;void*Bank;fable_i32 Index;GraphicInfoFrame*Frames;}; // actual defaultFW03125A40,dtor03125C20;44 native
+-struct GraphicArray {GraphicInfo*First,*Last,*End;GraphicArray():First(0),Last(0),End(0){}GraphicInfo*erase(GraphicInfo*,GraphicInfo*);void clear(){erase(First,Last);}~GraphicArray(){for(GraphicInfo*end=Last,*p=First;p!=end;++p)p->~GraphicInfo();if(First)free(First);}};
+-struct FrameArray {GraphicInfoFrame*First,*Last,*End;FrameArray():First(0),Last(0),End(0){}GraphicInfoFrame*erase(GraphicInfoFrame*,GraphicInfoFrame*);void clear(){erase(First,Last);}~FrameArray(){for(GraphicInfoFrame*end=Last,*p=First;p!=end;++p)p->~GraphicInfoFrame();if(First)free(First);}};
++class CGraphicInfo { public:CGraphicInfo();~CGraphicInfo(){Bank=0;Frames=0;}GraphicHeader Header;fable_i32 TextureType;void*Bank;fable_i32 Index;CGraphicInfoFrame*Frames;}; // actual defaultFW03125A40,dtor03125C20;44 native
++class CGraphicInfo; namespace std { template <class, class> class vector; template <> class vector<class CGraphicInfo, class std::allocator<class CGraphicInfo> > { public:CGraphicInfo*First,*Last,*End;vector():First(0),Last(0),End(0){}CGraphicInfo*erase(CGraphicInfo*,CGraphicInfo*);void clear(){erase(First,Last);}~vector(){for(CGraphicInfo*end=Last,*p=First;p!=end;++p)p->~CGraphicInfo();if(First)free(First);}}; } typedef std::vector<class CGraphicInfo, class std::allocator<class CGraphicInfo> > GraphicArray;
++class CGraphicInfoFrame; namespace std {  template <> class vector<class CGraphicInfoFrame, class std::allocator<class CGraphicInfoFrame> > { public:CGraphicInfoFrame*First,*Last,*End;vector():First(0),Last(0),End(0){}CGraphicInfoFrame*erase(CGraphicInfoFrame*,CGraphicInfoFrame*);void clear(){erase(First,Last);}~vector(){for(CGraphicInfoFrame*end=Last,*p=First;p!=end;++p)p->~CGraphicInfoFrame();if(First)free(First);}}; } typedef std::vector<class CGraphicInfoFrame, class std::allocator<class CGraphicInfoFrame> > FrameArray;
+ // Retail VC7 vector iterators are raw pointers, returned in EAX, RET8; A00E60/A00ED0.
+ // Newer PDB FW0312A980/0312AE40 confirms vector erase(range), but has newer checked iterator classes.

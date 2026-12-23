@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/7a/CTCBattleCharge_UpdateDirectionOverride_007a7000.cpp
++++ b/rebuild/src/compiled/00/7a/CTCBattleCharge_UpdateDirectionOverride_007a7000.cpp
+@@ -55,5 +55,5 @@
+ };
+ class CInputManager { public:
+-    bool IsJoystickEventInQueue(long type, long a, CInputEvent* event, long player);   // 0x009F4C60
++    bool IsJoystickEventInQueue(enum EInputEventType type, long a, class CInputEvent & event, long player) const;   // 0x009F4C60
+ };
+ class CSystemManager { public:
+@@ -90,5 +90,5 @@
+     CThingPlayerCreature* thing = ParentThing;
+     CInputManager* input = GFGetSystemManager()->InputManager;
+-    if (input->IsJoystickEventInQueue(0x11, 0, &event, thing->GetPlayer().GetJoystickDeviceNumber())) {
++    if (input->IsJoystickEventInQueue((enum EInputEventType)(0x11), 0, event, thing->GetPlayer().GetJoystickDeviceNumber())) {
+         C2DVector stick = event.GetJoystickPosition();
+         if (stick.GetLength() > 0.05f) {

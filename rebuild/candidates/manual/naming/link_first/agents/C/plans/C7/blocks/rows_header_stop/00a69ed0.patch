@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/a6/CPreallocTexturePool_GetTexturesInUse_00a69ed0.cpp
++++ b/rebuild/src/compiled/00/a6/CPreallocTexturePool_GetTexturesInUse_00a69ed0.cpp
+@@ -9,5 +9,5 @@
+ #include "engine/CManagedTextureData.h"                    // Allocated at +0x48 (PDB = retail here)
+ 
+-struct CManagedTextureData_Calls : CManagedTextureData {
++struct CResource : CManagedTextureData {
+     unsigned long GetUnusedFrames() const;                  // CResource::GetUnusedFrames 0x009FBF70
+ };
+@@ -26,5 +26,5 @@
+     unsigned long                                MaxSize;   // +0x40
+     long                                         PoolIndex; // +0x44
+-    CArray<CIVCountedPointer<CManagedTextureData_Calls> > Textures; // +0x48
++    CArray<CIVCountedPointer<CResource> > Textures; // +0x48
+     unsigned long GetTexturesInUse(unsigned long maxUnusedFrames) const;
+ };

@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/9f/CConsole_scalardeletingdestructor_009f0040.cpp
++++ b/rebuild/src/compiled/00/9f/CConsole_scalardeletingdestructor_009f0040.cpp
+@@ -1,14 +1,2 @@
+-class CConsole { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CConsole_dtor(CConsole* console);
+-void operator delete(void*);
+-
+-void* __fastcall CConsole_scalar_deleting_destructor(CConsole* console, int edx_unused, unsigned int flags)
+-{
+-    CConsole_dtor(console);
+-    if (flags & 1)
+-        operator delete(console);
+-    return console;
+-}
+\ No newline at end of file
++// Leaf: ??_GCConsole@@UAEPAXI@Z
++#include "../src/compiled/00/9e/CConsole_CConsole_009ecf30.cpp"

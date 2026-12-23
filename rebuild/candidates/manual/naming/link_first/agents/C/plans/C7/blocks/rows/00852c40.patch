@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleThingLookAtUpperBody_Update_00852c40.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleThingLookAtUpperBody_Update_00852c40.cpp
+@@ -16,4 +16,6 @@
+ // and builds the sum in the frame; operators filling a named `result` local copy it through memory instead. The sum
+ // goes to the owner by integer moves, then the look-at copy.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ #include "engine/C3DVector.h"
+ 
+@@ -75,7 +77,7 @@
+ void CScriptModuleThingLookAtUpperBody::Update()
+ {
+-    if (Thing.GetPItem()) {
+-        C3DVector facing = Thing.GetPItem()->GetPhysicsTC()->GetFacing();
+-        C3DVector focal = Thing.GetPItem()->GetPTCGraphicAppearance()->GetCameraFocalPos(1.0f);
++    if (reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(Thing))->CBaseIntelligentPointer::GetPItem())) {
++        C3DVector facing = reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(Thing))->CBaseIntelligentPointer::GetPItem())->GetPhysicsTC()->GetFacing();
++        C3DVector focal = reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(Thing))->CBaseIntelligentPointer::GetPItem())->GetPTCGraphicAppearance()->GetCameraFocalPos(1.0f);
+         POwner->Position = focal + facing * 1.25f;
+         POwner->LookAt = focal;

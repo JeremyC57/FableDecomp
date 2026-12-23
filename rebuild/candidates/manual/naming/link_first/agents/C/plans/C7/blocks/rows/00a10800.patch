@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/a1/global_WordWrapTokenizeA_00a10800.cpp
++++ b/rebuild/src/compiled/00/a1/global_WordWrapTokenizeA_00a10800.cpp
+@@ -29,5 +29,5 @@
+ extern unsigned int g_uCP;            // 0x01397098
+ 
+-bool __fastcall WordWrap_CanBreakAt(const wchar_t* p, const wchar_t* start);   // 0x00A102B0
++bool __fastcall WordWrap_CanBreakLineAt(unsigned short const *, unsigned short const *);   // 0x00A102B0
+ 
+ int __fastcall WordWrap_TokenizeA(const char* text, char** tokens)
+@@ -51,5 +51,5 @@
+             int remaining = wideLength;
+             do {
+-                if (WordWrap_CanBreakAt(p, 0) || *p == 0) {
++                if (WordWrap_CanBreakLineAt(p, 0) || *p == 0) {
+                     if (tokens != 0) {
+                         int tokenLength = (int)(p - start);

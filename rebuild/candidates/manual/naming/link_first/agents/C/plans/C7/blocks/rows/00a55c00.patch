@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/a5/CFourFlagState_Init_00a55c00.cpp
++++ b/rebuild/src/compiled/00/a5/CFourFlagState_Init_00a55c00.cpp
+@@ -1,13 +1,14 @@
+ // Retail 0x00A55C00. Four adjacent byte flags: the first is set, the other
+ // three cleared. Field names are by offset - their meaning is not established.
+-struct CFourFlagState {
++struct COpenCloseHelper {
+     bool m_flag0;
+     bool m_flag1;
+     bool m_flag2;
+     bool m_flag3;
+-    void Init();
++    void InitOpened();
+ };
+ 
+-void CFourFlagState::Init() {
++void COpenCloseHelper::InitOpened()
++{
+     m_flag0 = true;
+     m_flag1 = false;

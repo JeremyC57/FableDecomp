@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/a6/CKeyboard_ProcessMaintainedEventsFromEvent_00a669e0.cpp
++++ b/rebuild/src/compiled/00/a6/CKeyboard_ProcessMaintainedEventsFromEvent_00a669e0.cpp
+@@ -48,9 +48,11 @@
+     CMaintainedEventList MaintainedEventsList;  // +0x340c
+     CInputManager*       InputManager;          // +0x3410 (retail)
+-    void ProcessMaintainedEventsFromEvent(const CInputEvent& event);
++protected:
++    void ProcessMaintainedEventsFromEvent(class CInputEvent const * event_);   // 0x00A669E0
+ };
+ 
+-void CKeyboard::ProcessMaintainedEventsFromEvent(const CInputEvent& event)
++void CKeyboard::ProcessMaintainedEventsFromEvent(class CInputEvent const * event_)
+ {
++    const CInputEvent& event = (const CInputEvent&)*event_;
+     if (event.GetType() == 1) {
+         MaintainedEventsList.insert(MaintainedEventsList.end());

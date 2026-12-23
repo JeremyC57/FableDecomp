@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/a0/CRenderManagerCore_DrawCurrentBuffersAsIndexedTris_00a0ab50.cpp
++++ b/rebuild/src/compiled/00/a0/CRenderManagerCore_DrawCurrentBuffersAsIndexedTris_00a0ab50.cpp
+@@ -15,6 +15,9 @@
+     void RealiseRenderState();   // 0x00A058C0
+ };
++class CTexture;
+ class CRenderManagerCore : public CRenderStateManager, public CRenderManagerCoreLayout
+ {
++public:
++    void DrawCurrentBuffersAsIndexedTris(class CTexture const ** textures, unsigned long noTextures, unsigned long minVertexIndex, unsigned long vertexCount, unsigned long startIndex, unsigned long triangleCount);   // 0x00A0AB50
+ };
+ 
+@@ -79,11 +82,11 @@
+             TextureStagesInUse = stage + 1;
+     }
+-    void DrawCurrentBuffersAsIndexedTris(CTexture* const* textures, unsigned long noTextures, unsigned long minVertexIndex, unsigned long vertexCount, unsigned long startIndex, unsigned long triangleCount);
+ };
+ 
+-void CRenderManagerCore_Methods::DrawCurrentBuffersAsIndexedTris(CTexture* const* textures, unsigned long noTextures, unsigned long minVertexIndex, unsigned long vertexCount, unsigned long startIndex, unsigned long triangleCount)
++void CRenderManagerCore::DrawCurrentBuffersAsIndexedTris(class CTexture const ** textures, unsigned long noTextures, unsigned long minVertexIndex, unsigned long vertexCount, unsigned long startIndex, unsigned long triangleCount)
+ {
++    CRenderManagerCore_Methods* const self = (CRenderManagerCore_Methods*)this;
+     for (unsigned long i = 0; i < noTextures; ++i)
+-        AttachTextureToStage(i, textures[i]);
++        self->AttachTextureToStage(i, textures[i]);
+     RealiseRenderState();
+     PD3DDevice->DrawIndexedPrimitive(4 /* D3DPT_TRIANGLELIST */, 0, minVertexIndex, vertexCount, startIndex, triangleCount);

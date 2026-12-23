@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CalculateMemoryAllocatedByClient_00a5c850.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPool_CalculateMemoryAllocatedByClient_00a5c850.cpp
+@@ -1,5 +1,5 @@
+ // CSimpleMemoryPool::CalculateMemoryAllocatedByClient() -- bytes handed out: the total block size (CalculateMemoryAllocatedByPool inlined) minus every free area's size plus its 16-byte header
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5C850, length 57 bytes.
+-// Leaf: CalculateMemoryAllocatedByClient
++// Leaf: ?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ
+ // Callees: none (the landed CalculateMemoryAllocatedByPool 0x00A5C5E0 is inlined).
+ // Layout: engine/CSimpleMemoryPool.h (FirstMemoryBlock +4, Root (CArea, opaque in the header) +0x10 with NextFreeArea at
+@@ -7,4 +7,5 @@
+ // Shape: the block walk with an aligned loop head (`lea ebx,[ebx]` filler), the total moved to eax for the free-list
+ // walk, each area subtracted as `eax += -16 - size` (`mov edx,-10h ; sub edx,esi ; add eax,edx`).
++#define FABLE_RETAIL_CSIMPLEMEMORYPOOL_HPORT_00A5C850
+ #include "engine/CSimpleMemoryPool.h"
+ 
+@@ -30,11 +31,11 @@
+         return total;
+     }
+-    unsigned long CalculateMemoryAllocatedByClient();
+ };
+ 
+-unsigned long CSimpleMemoryPool_Methods::CalculateMemoryAllocatedByClient()
++unsigned long CSimpleMemoryPool::CalculateMemoryAllocatedByClient() const
+ {
+-    unsigned long total = CalculateMemoryAllocatedByPool();
+-    for (CArea* area = RootArea().NextFreeArea; area != 0; area = area->NextFreeArea)
++    CSimpleMemoryPool_Methods* const self = (CSimpleMemoryPool_Methods*)this;
++    unsigned long total = self->CalculateMemoryAllocatedByPool();
++    for (CArea* area = self->RootArea().NextFreeArea; area != 0; area = area->NextFreeArea)
+         total -= area->Size + 16;
+     return total;

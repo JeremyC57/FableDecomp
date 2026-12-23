@@ -1,0 +1,4 @@
+subject	question	proposal_or_what_settles_it
+00a47ef0, 00a61d20	~_List_base<T> v. ~list<T>: each has one copy in its unit, so the twin order says nothing; I kept ~_List_base<T> (descriptive), the spelling of the landed siblings	accept, or find a caller in source form that needs ~list
+009f0c40	not an entry: lower twin of 009f0e30, landed with CUnproven placeholders; by the corrected rule it is std::_Rb_tree<CCharString,pair<const CCharString,unsigned long>,..>::erase(iterator)	take it into the kit of 009f0e30 (blocks/rows/009f0e30.patch shows the recipe)
+31 rows in blocks/rows_header_stop	names proven, but the new text needs a nested or changed class (e.g. CVsyncCallbackTimer::CPendingQuery) whose shared header lacks it, so the row models the class locally and the landing gate refuses it	proposal: allow the nested class declaration as an add-only opt-in in the shared header, as done for methods

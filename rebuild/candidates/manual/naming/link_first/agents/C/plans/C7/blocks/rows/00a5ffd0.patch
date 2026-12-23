@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/a5/CInputManagerDX_CInputManagerDX_00a5ffd0.cpp
++++ b/rebuild/src/compiled/00/a5/CInputManagerDX_CInputManagerDX_00a5ffd0.cpp
+@@ -12,12 +12,12 @@
+ // first read into locals, both empty tags homed in the high byte of the `push ecx` frame word).
+ struct SMoveTag { SMoveTag() { } };
+-struct SAllocatorTag { SAllocatorTag() { } };
++namespace std { struct __false_type { __false_type() { } }; } using std::__false_type;
+ struct SCountBlock;
+-struct CJoystickPointer {                          // CCountedPointer<CJoystick>: {object, count block}
++class CJoystick; template <class> class CCountedPointer; template <> class CCountedPointer<class CJoystick> { public:                          // CCountedPointer<CJoystick>: {object, count block}
+     void*        m_pObject;
+     SCountBlock* m_pCount;
+-};
++}; typedef CCountedPointer<class CJoystick> CJoystickPointer;
+ CJoystickPointer* __fastcall Move_00a5fda0(CJoystickPointer* first, CJoystickPointer* last, CJoystickPointer* dest, const SMoveTag& tag, bool overlap);   // 0x00A5FDA0
+-void __fastcall Destroy_009f6750(CJoystickPointer* first, CJoystickPointer* last, const SAllocatorTag& allocator);   // 0x009F6750
++namespace std { template <class _A0> void __fastcall __destroy_aux(_A0, _A0, struct std::__false_type const &); }   // 0x009F6750
+ 
+ class CMouse { public: virtual ~CMouse(); };
+@@ -32,5 +32,5 @@
+         CJoystickPointer* first = m_first;
+         CJoystickPointer* kept = Move_00a5fda0(last, last, first, SMoveTag(), false);
+-        Destroy_009f6750(kept, m_last, SAllocatorTag());
++        std::__destroy_aux<class CCountedPointer<class CJoystick> * >(kept, m_last, __false_type());
+         m_last = kept;
+     }

@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/6a/global_Adjustheap_006a3300.cpp
++++ b/rebuild/src/compiled/00/6a/global_Adjustheap_006a3300.cpp
+@@ -14,5 +14,5 @@
+ // destructor.  The key test is a SIGNED `jge`.  Model as the landed CTCBoss::SetHelperCreature
+ // 0x007AF310 (CBaseIntelligentPointer / CIntelligentPointer<T>).
+-namespace FableHeap_006a3300 {
++
+ 
+ class CThing;
+@@ -23,5 +23,5 @@
+     CThing* m_pItem;                                    // +0x04
+     CBaseIntelligentPointer();                          // 0x00A01B10
+-    ~CBaseIntelligentPointer();                         // 0x00A01C10
++    virtual ~CBaseIntelligentPointer();                         // 0x00A01C10
+     CThing* GetPItem() const;                           // 0x00A01B50
+     void SetPItem(CBaseObject* item);                   // 0x00A01B90
+@@ -69,3 +69,2 @@
+ }
+ 
+-}
+\ No newline at end of file

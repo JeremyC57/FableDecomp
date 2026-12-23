@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/6c/CPersistTraitsCOpinionDeed_TransferOut_006c7960.cpp
++++ b/rebuild/src/compiled/00/6c/CPersistTraitsCOpinionDeed_TransferOut_006c7960.cpp
+@@ -82,5 +82,5 @@
+ template <> struct CPersistTraits<C3DVector> {
+     C3DVector DefaultVal;
+-    void TransferOut(CPersistContext* context, CCharString* out, const C3DVector* value);   // 0x009E7F90
++    void TransferOut(CPersistContext& context, CCharString& out, C3DVector& value);   // 0x009E7F90
+ };
+ template <> struct CPersistTraits<CIntelligentPointer<CThing> > {
+@@ -103,5 +103,5 @@
+     longTraits.TransferOut(context, out, &(*value)->DeedHandle);
+     *out += ",";
+-    vectorTraits.TransferOut(context, out, &(*value)->Position);
++    vectorTraits.TransferOut(*context, *out, *(C3DVector*)&(*value)->Position);
+     *out += ",";
+     long frame = (*value)->IsStillHappening ? CWorld::GetFrame() : (*value)->FrameHappened;

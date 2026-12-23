@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_IsUsable_008d06c0.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_IsUsable_008d06c0.cpp
+@@ -53,9 +53,8 @@
+     }
+ };
+-struct CBaseIntelligentPointer {                   // CIntelligentPointer<CThing>: vptr + item (8 bytes)
+-    void*          m_pVtbl;
+-    void*          m_pItem;
+-    CThing_Retail* GetPItem() const;               // 0x00A01B50
+-};
++#ifndef FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#endif
++#include "engine/CIntelligentPointer.h"   // CBaseIntelligentPointer 0x00A01B10 / B50 / B90 / C10; was the local CBaseIntelligentPointer
+ struct CTCUsable_Retail {
+     unsigned char  _pad00[0x10];
+@@ -70,7 +69,7 @@
+ bool CGameScriptThing::IsUsable() const
+ {
+-    if (PThing.GetPItem() && !PThing.GetPItem()->m_dead) {
++    if (((CThing_Retail*)PThing.GetPItem()) && !((CThing_Retail*)PThing.GetPItem())->m_dead) {
+         const CTCUsable_Retail* usable;
+-        if (PThing.GetPItem()->GetInterface(&usable, 0x0d))
++        if (((CThing_Retail*)PThing.GetPItem())->GetInterface(&usable, 0x0d))
+             return usable->m_usable;
+     }

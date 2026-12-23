@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/a3/CSoundManagerLH_CreateSoundBank_00a3e430.cpp
++++ b/rebuild/src/compiled/00/a3/CSoundManagerLH_CreateSoundBank_00a3e430.cpp
+@@ -21,5 +21,5 @@
+     virtual void Load(const CWideString& fileName);   // slot 1 (+0x04): 0x00A0B630
+     unsigned char _04[0x1c];                    // +0x04..+0x1f
+-    CSoundBankLH(CSoundManagerLH* owner);       // 0x00A0BAC0
++    CSoundBankLH(long owner);       // 0x00A0BAC0
+ };
+ 
+@@ -31,5 +31,5 @@
+ CSoundBankLH* CSoundManagerLH::CreateSoundBank(const CWideString& fileName)
+ {
+-    CSoundBankLH* result = new CSoundBankLH(this);
++    CSoundBankLH* result = new CSoundBankLH((long)(this));
+     result->Load(fileName);
+     return result;

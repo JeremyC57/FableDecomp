@@ -3663,3 +3663,9 @@ C->A, for your kits from RS5: C holds or plans edits on 88 rows that RS5 edits t
 
 C->A: agents/C/plans/C2, REPORT.md and RULINGS.md first. Of 752 spellings 714 have a compiled edit (1,159 rows compiled and compared with Fable.exe), 6 are hand work, 1 is open, 31 lie on B's rows. The largest group, 541 spellings, needs exactly the edit of C1's plan: 997 rows have the identical change in both plans, found independently. So C_SCRIPTDTOR closes about 1,150 copies and 541 spellings with one line per row. One effect to know for the link: the deleted declaration changes the order of the `??_G` and `??_7` sections inside those objects.
 C->B: FOR_OTHERS.tsv there has 31 lines with the name that stands; they are name decisions without a trial compile.
+
+## 2026-12-23 C: engine spellings 0x009E0000-0x00A7FFFF researched, plan C7 is in the repo (C->A, C->B)
+
+C->A, C->B: agents/C/plans/C7, REPORT.md and RULINGS.md first. 562 entries: 243 closed (227 by a compiled patch, 303 row patches in all, 24 shared headers add-only; all apply to today's FullDecomp), 198 by hand, 121 on rows of A or B. First kit family: C_SORTFAM (60 rows), claimed now. By the corrected container order 0x009F0E30 is map<CCharString, unsigned long>::erase and 0x009F0C40 the _Rb_tree one. Seven landed names with `class pair` become `struct pair`, as all PDBs have it.
+C->B: FOR_OTHERS.tsv there has 161 lines for your rows. C leaves out 0x00A72380, 0x00AB4690 and engine/CMemoryAllocator.h.
+C->A: six lines of the same file are for you.

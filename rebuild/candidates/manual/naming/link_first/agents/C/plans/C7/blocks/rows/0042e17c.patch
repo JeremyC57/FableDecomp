@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/42/CNewFrontendGameComponent_InitialiseSounds_0042e17c.cpp
++++ b/rebuild/src/compiled/00/42/CNewFrontendGameComponent_InitialiseSounds_0042e17c.cpp
+@@ -38,5 +38,5 @@
+ class CSoundBankLH : public CASoundBank {                // vtable 0x0129C9DC, 0x20 bytes
+ public:
+-    CSoundBankLH(CSoundManagerLH* manager);              // 0x00A0BAC0
++    CSoundBankLH(long manager);              // 0x00A0BAC0
+     unsigned char _body[0x20 - 4];
+ };
+@@ -60,5 +60,5 @@
+ {
+     if (PSoundManager) {
+-        PSampleBank.Reset(new CSoundBankLH(static_cast<CSoundManagerLH*>(PSoundManager)));
++        PSampleBank.Reset(new CSoundBankLH((long)(static_cast<CSoundManagerLH*>(PSoundManager))));
+         PSampleBank->Load(L"data\\sound\\frontend.lug");
+         PSoundManager->SetGainFader(0x8000, 1.0f, 0.0f);

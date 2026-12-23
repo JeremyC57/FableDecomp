@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_scalardeletingdestructor_00a65c60.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_scalardeletingdestructor_00a65c60.cpp
+@@ -9,8 +9,10 @@
+ // inline them away -- the compiler must emit a real `call`.
+ 
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_HPORT_00A65C60
++#include "engine/CMemoryAllocatorBase.h"
++   // 0x00A66750
+ class CMemoryAllocatorVariableSize
+ { public:
+-    void Destroy();                 // @0x838a00
+-    void FreeSelf();                // @0x4c73b0
++    virtual ~CMemoryAllocatorVariableSize();   // @0x838a00
+     void *ScalarDeletingDestructor(unsigned int flags);
+ };
+@@ -18,7 +20,7 @@
+ void *CMemoryAllocatorVariableSize::ScalarDeletingDestructor(unsigned int flags)
+ {
+-    Destroy();
++    CMemoryAllocatorVariableSize::~CMemoryAllocatorVariableSize();
+     if (flags & 1)
+-        FreeSelf();
++        CMemoryAllocatorBase::operator delete(this);
+     return this;
+ }
+\ No newline at end of file

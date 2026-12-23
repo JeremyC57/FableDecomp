@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/8d/CModeDrained_FrameUpdate_008da890.cpp
++++ b/rebuild/src/compiled/00/8d/CModeDrained_FrameUpdate_008da890.cpp
+@@ -54,11 +54,6 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct BaseIntelligentPointer {
+- IntelligentInfo*PData;
+- BaseIntelligentPointer(); //A01B10, native baseVT129C95C
+- virtual ~BaseIntelligentPointer(); //A01C10
+-};
+-struct IntelligentThingPointer:BaseIntelligentPointer {
+- IntelligentThingPointer(ThingNative*p=0):BaseIntelligentPointer(){((CBaseIntelligentPointer*)this)->SetPItem((CBaseObject*)p);}
++struct IntelligentThingPointer:CBaseIntelligentPointer {
++ IntelligentThingPointer(ThingNative*p=0):CBaseIntelligentPointer(){((CBaseIntelligentPointer*)this)->SetPItem((CBaseObject*)p);}
+  //implicit virtual destructor: VT1238C6C scalar-deleting4A9710 directly calls baseA01C10
+  IntelligentThingPointer&operator=(const IntelligentThingPointer&p){((CBaseIntelligentPointer*)this)->SetPItem((CBaseObject*)(((ThingNative*)((CBaseIntelligentPointer*)&p)->GetPItem())));return*this;}

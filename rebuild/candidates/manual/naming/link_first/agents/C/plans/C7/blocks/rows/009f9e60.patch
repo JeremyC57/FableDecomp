@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/9f/CTexture_GenerateMipmaps_009f9e60.cpp
++++ b/rebuild/src/compiled/00/9f/CTexture_GenerateMipmaps_009f9e60.cpp
+@@ -1,4 +1,4 @@
+ // CTexture::GenerateMipmaps @ 009f9e60
+-// Leaf: ?CTexture_GenerateMipmaps@@YIXPAVCTexture@@HKK@Z
++// Leaf: ?GenerateMipmaps@CTexture@@QAEXKK@Z
+ // thiscall(this, ulong a, ulong b); this in ecx, a=[esp+4], b=[esp+8]; ret 8.
+ // Harness rewrites __fastcall->__fastcall, so add a dummy EDX param to keep
+@@ -6,4 +6,5 @@
+ // body: D3DXFilterTexture(texture, 0 (palette), b (SrcLevel), a (Filter)); __stdcall, callee pops 16 bytes.
+ 
++#define FABLE_RETAIL_CTEXTURE_HPORT_009F9E60
+ #include "engine/CTexture.h"  // retyped onto the PDB layout; byte parity re-verified
+ typedef unsigned long ulong;
+@@ -12,6 +13,9 @@
+ extern "C" long __stdcall D3DXFilterTexture(void* pBaseTexture, const void* pPalette, unsigned int SrcLevel, ulong Filter);   // 0x00BFEFCE d3dx9_25 import thunk
+ 
+-void __fastcall CTexture_GenerateMipmaps(CTexture* texture, int /*edx*/, ulong a, ulong b)
++void CTexture::GenerateMipmaps(unsigned long a_, unsigned long b_)
+ {
++    CTexture* texture = (CTexture*)this;
++    ulong a = (ulong)a_;
++    ulong b = (ulong)b_;
+     D3DXFilterTexture(texture->PD3DTexture, 0, b, a);
+ }
+\ No newline at end of file

@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_UpdateResourceSize_00b2afd0.cpp
++++ b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_UpdateResourceSize_00b2afd0.cpp
+@@ -6,4 +6,5 @@
+ // members before it are 20 bytes each, not 24), hence the `_Retail` view next to engine/CResource.h.
+ // The size is the handle's own 4 bytes plus the referenced block.
++#define FABLE_RETAIL_CRESOURCE_HPORT_009FBF20
+ #include "engine/CResource.h"
+ 
+@@ -29,4 +30,4 @@
+ void CCompositeSurfaceCache_Retail::UpdateResourceSize()
+ {
+-    SetResourceSize(GraphicFrame.FrameData != 0 ? GraphicFrame.FrameData->Sizeof() + sizeof(GraphicFrame) : sizeof(GraphicFrame));
++    reinterpret_cast<CResource*>(this)->CResource::SetResourceSize(GraphicFrame.FrameData != 0 ? GraphicFrame.FrameData->Sizeof() + sizeof(GraphicFrame) : sizeof(GraphicFrame));
+ }
+\ No newline at end of file

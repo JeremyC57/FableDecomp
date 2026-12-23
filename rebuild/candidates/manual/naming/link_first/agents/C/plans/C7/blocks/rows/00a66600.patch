@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_scalardeletingdestructor_00a66600.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_scalardeletingdestructor_00a66600.cpp
+@@ -3,6 +3,8 @@
+ // Leaf: ??_GCMemoryAllocatorFixedSize@@UAEPAXI@Z
+ // Shape: the flag tested before the vtable store, `this` in esi passed in ecx to the release, `ret 4`.
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_HPORT_00A66600
++#include "engine/CMemoryAllocatorBase.h"
+ #include "fable_compiler.h"
+-void __fastcall ReleaseAllocator_00a66750(void* block);   // 0x00A66750: VirtualFree(block, 0, MEM_RELEASE)
++   // 0x00A66750: VirtualFree(block, 0, MEM_RELEASE)
+ 
+ struct CMemoryAllocatorFixedSize {                 // vtable 0x0129DB64
+@@ -10,5 +12,5 @@
+     unsigned char _pad04[0xc30 - 4];
+     FABLE_FORCEINLINE virtual ~CMemoryAllocatorFixedSize() { }
+-    static void operator delete(void* block) { ReleaseAllocator_00a66750(block); }
++    static void operator delete(void* block) { CMemoryAllocatorBase::operator delete(block); }
+ };
+ 

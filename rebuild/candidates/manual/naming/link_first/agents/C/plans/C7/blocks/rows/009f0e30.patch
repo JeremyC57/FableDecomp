@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/9f/unattributed_EraseCRetailTree009f0e30_009f0e30.cpp
++++ b/rebuild/src/compiled/00/9f/unattributed_EraseCRetailTree009f0e30_009f0e30.cpp
+@@ -11,28 +11,11 @@
+ // 0x00BFEA14); the size is decremented and returned (`mov/dec/mov` form). The manifest label
+ // is propagated; the tree is named descriptively. One of 13 bodies of this shape.
++#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+ #include "fable_string.h"
+-extern "C" void __cdecl free(void* block);
++#include "stlport/fable_map.h"
+ 
+-struct CRetailTree_009f0e30 {
+-    struct SNode {
+-        SNode* left;                       // +0
+-        SNode* parent;                     // +4
+-        SNode* left2;                      // +8  (head->left)
+-        SNode* right;                      // +0xC (head->right)
+-        CCharString value;                      // +0x10
+-    };
+-    SNode* head;                           // +0
+-    unsigned long size;                    // +4
+-    unsigned long Erase_CRetailTree_009f0e30(SNode* where);
+-};
+-
+-extern "C" CRetailTree_009f0e30::SNode* __cdecl Unlink_0042a34e(CRetailTree_009f0e30::SNode* where, CRetailTree_009f0e30::SNode** root, CRetailTree_009f0e30::SNode** leftmost, CRetailTree_009f0e30::SNode** rightmost);   // 0x0042A34E
+-
+-unsigned long CRetailTree_009f0e30::Erase_CRetailTree_009f0e30(SNode* where)
+-{
+-    SNode* victim = Unlink_0042a34e(where, &head->parent, &head->left2, &head->right);
+-    victim->value.~CCharString();
+-    if (victim)
+-        free(victim);
+-    return --size;
+-}
+\ No newline at end of file
++typedef std::map<CCharString, unsigned long> TNameToHandle;      // CCodeSectionManager::ShortNameToHandle / LongNameToHandle
++template void TNameToHandle::erase(TNameToHandle::iterator);     // its base-class twin std::_Rb_tree<..>::erase is 0x009F0C40

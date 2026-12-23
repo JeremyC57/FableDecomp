@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/a3/C3DAnimationBlendState_ClearCombinationBlends_00a3c330.cpp
++++ b/rebuild/src/compiled/00/a3/C3DAnimationBlendState_ClearCombinationBlends_00a3c330.cpp
+@@ -9,13 +9,13 @@
+ // Shape: `this` in esi across MakeOwnCopyOfData, the shared block re-read from Data (+4), the vector's two words pushed
+ // last-first and its address formed with `add ecx,0Ch`; the 0-argument caller cannot tail-jump into the `ret 8` callee.
+-struct CCombinationBlend;
++class C3DAnimationStateAlpha;
+ 
+-struct CRetailBlendVector {                         // VC6 Dinkumware vector: three words
+-    CCombinationBlend* m_pFirst;
+-    CCombinationBlend* m_pLast;
+-    CCombinationBlend* m_pEnd;
+-    CCombinationBlend* erase(CCombinationBlend* first, CCombinationBlend* last);   // 0x00A3D3E0
++class C3DAnimationStateAlpha; namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class C3DAnimationStateAlpha, class std::allocator<class C3DAnimationStateAlpha> > { public:                         // VC6 Dinkumware vector: three words
++    C3DAnimationStateAlpha* m_pFirst;
++    C3DAnimationStateAlpha* m_pLast;
++    C3DAnimationStateAlpha* m_pEnd;
++    C3DAnimationStateAlpha* erase(C3DAnimationStateAlpha* first, C3DAnimationStateAlpha* last);   // 0x00A3D3E0
+     void clear() { erase(m_pFirst, m_pLast); }
+-};
++}; } typedef std::vector<class C3DAnimationStateAlpha, class std::allocator<class C3DAnimationStateAlpha> > CRetailBlendVector;
+ 
+ struct CSharedData {                                // C3DAnimationBlendState::CSharedData (0x20 bytes, counted)

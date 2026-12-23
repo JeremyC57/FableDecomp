@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp
++++ b/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp
+@@ -13,5 +13,5 @@
+ 
+ class CSoundManagerLH { public:
+-    long GetNextEmitterID();                       // 0x00A3E420 (chunk 687: CSoundManagerLH::GetNextEmitterID, the post-incremented emitter counter at +0x50; naming wave 20)
++    long AllocateSampleID();                       // 0x00A3E420 (chunk 687: CSoundManagerLH::GetNextEmitterID, the post-incremented emitter counter at +0x50; naming wave 20)
+ };
+ 
+@@ -51,5 +51,5 @@
+     , m_sounds()
+     , m_active(false), m_paused(false), m_finished(false)
+-    , m_number(m_pManager->GetNextEmitterID())
++    , m_number(m_pManager->AllocateSampleID())
+ {
+ }
+\ No newline at end of file

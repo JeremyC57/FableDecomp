@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/a6/CPreallocTexturePool_Allocate_00a69830.cpp
++++ b/rebuild/src/compiled/00/a6/CPreallocTexturePool_Allocate_00a69830.cpp
+@@ -9,4 +9,7 @@
+ // Shape: the head is re-read every pass (the body calls out); the `releasing` flag brackets the owner release and the
+ // resource is returned when it is no longer owned.
++#define FABLE_RETAIL_CRESOURCE_HPORT_009FC4A0
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
+ struct CResourceNode {                                      // intrusive list node / sentinel
+     unsigned char  _pad00[0x10];
+@@ -58,5 +61,5 @@
+         CManagedTextureData* tex = (CManagedTextureData*)m_Head.m_pNext;
+         if (tex != &m_Head && tex) {
+-            tex->SetAsMRU();
++            reinterpret_cast<CResource*>(tex)->CResource::SetAsMRU();
+             if (tex->m_bLoadPending) {
+                 tex->m_bLoadPending = tex->m_pLoadRequest->IsBusy();

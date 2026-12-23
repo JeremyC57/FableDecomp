@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_IsEqualTo_008d46a0.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_IsEqualTo_008d46a0.cpp
+@@ -11,5 +11,5 @@
+     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+ };
+-struct CThing_Retail {
++class CBaseObject { public:
+     unsigned char  _pad00[0x10];
+     unsigned char  m_type;                         // +0x10 (1 = the player creature)
+@@ -26,13 +26,13 @@
+     long GetCurrentStateGroupType();               // 0x006D5AE0 (the label "_Cons_val<...>" is propagated)
+ };
+-struct CIntelligentPointer_Retail {                // 8 bytes: vptr + the pointee link
++struct CBaseIntelligentPointer {                // 8 bytes: vptr + the pointee link
+     virtual void v00();
+     void* m_pItem;
+-    CThing_Retail* GetPItem();                     // 0x00A01B50 (CBaseIntelligentPointer::GetPItem)
++    CBaseObject* GetPItem() const;                     // 0x00A01B50 (CBaseIntelligentPointer::GetPItem)
+ };
+ class CScriptThing { public:
+     virtual void v00();
+     unsigned char             _pad04[8];
+-    CIntelligentPointer_Retail m_thing;            // +0x0c
++    CBaseIntelligentPointer m_thing;            // +0x0c
+ };
+ 

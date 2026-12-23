@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1600.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1600.cpp
+@@ -11,4 +11,5 @@
+ // +0x1E0/+0x1EC/+0x210 (retail CBankFile 0x164 bytes, 12-byte array, 36-byte symbol maps).
+ // Leaf: ??1CParticleDataBank
++#include "engine/CResourceBank.h"
+ extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+ 
+@@ -37,11 +38,8 @@
+     unsigned char _pad04[0x164 - 0x04];
+ }; } using N_009d6490::CBankFile;
+-struct CBankSecondaryBase {                                    // vtable 0x0129F380 in the derived object
+-    virtual ~CBankSecondaryBase();                             // 0x009FC690
+-    unsigned char _pad04[0x7c - 0x04];
+-};
++
+ 
+ namespace NParticleEngine {
+-class CParticleDataBank : public CBankFile, public CBankSecondaryBase {
++class CParticleDataBank : public CBankFile, public CResourceBank {
+ public:
+     CArray<CParticleEmitterInfo> ParticleEmitters;             // +0x1e0

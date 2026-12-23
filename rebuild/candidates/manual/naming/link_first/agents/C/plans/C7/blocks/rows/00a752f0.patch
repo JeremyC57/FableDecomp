@@ -1,0 +1,9 @@
+--- a/rebuild/src/compiled/00/a7/CContainmentVolume_CContainmentVolume_00a752f0.cpp
++++ b/rebuild/src/compiled/00/a7/CContainmentVolume_CContainmentVolume_00a752f0.cpp
+@@ -37,5 +37,5 @@
+     CMovableResourceMemoryPool_Calls* MemoryPool;         // +0x0c
+     virtual void v00();
+-    ~CContainmentVolume();
++    virtual ~CContainmentVolume();
+ };
+ 

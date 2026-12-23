@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_WorldFrameUpdate_00b3b180.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_WorldFrameUpdate_00b3b180.cpp
+@@ -1,10 +1,11 @@
+ // Leaf: ?WorldFrameUpdate@CEngineResourceManager@@UAEX_N@Z
+-struct Sub { char pad[4]; };
+ 
+-void __fastcall Sub_Update(Sub* self);
+ 
++
++
++#include "engine/CResourceBank.h"
+ struct Inner {
+     char pad[0x1ec];
+-    Sub sub;
++    CResourceBank sub;
+ };
+ 
+@@ -20,5 +21,5 @@
+     Inner* p = self->field10;
+     if (p) {
+-        Sub_Update(&p->sub);
++        (&p->sub)->FrameEnd();
+     }
+ }

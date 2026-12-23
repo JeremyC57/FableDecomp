@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/a4/C3DAnimationSequenceData_RelocateData_00a4cd70.cpp
++++ b/rebuild/src/compiled/00/a4/C3DAnimationSequenceData_RelocateData_00a4cd70.cpp
+@@ -8,4 +8,6 @@
+ // the record its +0x1c points to (when non-null) before rebasing its own pointers. The record's class is not
+ // established, so it is named by address and the members by role.
++#define FABLE_RETAIL_C3DANIMATIONSEQUENCEDATA_HPORT_00A4CD70
++#include "engine/C3DAnimationSequenceData.h"
+ struct CAnimationData_00a4cd70 {
+     char* m_pData;                                   // +0x00
+@@ -16,13 +18,13 @@
+     char* m_pBlock24;                                // +0x24
+     char* m_pBlock28;                                // +0x28
+-    void RelocateData(void* oldBase, void* newBase);
+ };
+ 
+-void CAnimationData_00a4cd70::RelocateData(void* oldBase, void* newBase)
++void C3DAnimationSequenceData::RelocateData(void * oldBase, void * newBase)
+ {
+-    if (m_pData != 0)    m_pData    = m_pData    - (long)oldBase + (long)newBase;
+-    if (m_pBlock14 != 0) m_pBlock14 = m_pBlock14 - (long)oldBase + (long)newBase;
+-    if (m_pBlock20 != 0) m_pBlock20 = m_pBlock20 - (long)oldBase + (long)newBase;
+-    if (m_pBlock24 != 0) m_pBlock24 = m_pBlock24 - (long)oldBase + (long)newBase;
+-    if (m_pBlock28 != 0) m_pBlock28 = m_pBlock28 - (long)oldBase + (long)newBase;
++    CAnimationData_00a4cd70* const self = (CAnimationData_00a4cd70*)this;
++    if (self->m_pData != 0)    self->m_pData    = self->m_pData    - (long)oldBase + (long)newBase;
++    if (self->m_pBlock14 != 0) self->m_pBlock14 = self->m_pBlock14 - (long)oldBase + (long)newBase;
++    if (self->m_pBlock20 != 0) self->m_pBlock20 = self->m_pBlock20 - (long)oldBase + (long)newBase;
++    if (self->m_pBlock24 != 0) self->m_pBlock24 = self->m_pBlock24 - (long)oldBase + (long)newBase;
++    if (self->m_pBlock28 != 0) self->m_pBlock28 = self->m_pBlock28 - (long)oldBase + (long)newBase;
+ }
+\ No newline at end of file

@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/9e/global_ResizeCRetailVector009e3580_009e3580.cpp
++++ b/rebuild/src/compiled/00/9e/global_ResizeCRetailVector009e3580_009e3580.cpp
+@@ -13,9 +13,9 @@
+ extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);
+ 
+-struct CRetailVector_009e3580 {
++class CVertexBufferWin32; namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class CVertexBufferWin32 *, class std::allocator<class CVertexBufferWin32 *> > { public:
+     long* first;                      // +0
+     long* last;                       // +4
+     long* end;                        // +8
+-    void InsertN(long* where, unsigned long count, const long& value);   // 0x009E3430
++    void _M_fill_insert(class CVertexBufferWin32 ** where, unsigned int count, class CVertexBufferWin32 *const & value);   // 0x009E3430
+     static long* CopyDown(long* src, long* srcEnd, long* dest)
+     {
+@@ -26,5 +26,5 @@
+     }
+     void Resize_CRetailVector_009e3580(unsigned long n, const long& value);
+-};
++}; } typedef std::vector<class CVertexBufferWin32 *, class std::allocator<class CVertexBufferWin32 *> > CRetailVector_009e3580;
+ 
+ void CRetailVector_009e3580::Resize_CRetailVector_009e3580(unsigned long n, const long& value)
+@@ -33,4 +33,4 @@
+         last = CopyDown(last, last, first + n);   // erase(begin() + n, end())
+     else
+-        InsertN(last, n - (last - first), value);
++        _M_fill_insert((class CVertexBufferWin32 **)(last), (unsigned int)(n - (last - first)), (class CVertexBufferWin32 *const &)(value));
+ }
+\ No newline at end of file

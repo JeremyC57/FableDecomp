@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/9f/CTexture_CalcByteLength_009f9ee0.cpp
++++ b/rebuild/src/compiled/00/9f/CTexture_CalcByteLength_009f9ee0.cpp
+@@ -1,2 +1,5 @@
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_CPIXELFORMAT_CONVERT
++#include "engine/CPixelFormat.h"
+ #include "fable_texture_lifecycle.h"
+ 
+@@ -65,5 +68,5 @@
+ 
+         CPixelFormatByteLengthView pixelFormat;
+-        pixelFormat.Initialise(baseDescription.format00);
++        reinterpret_cast<CPixelFormat*>(&(pixelFormat))->CPixelFormat::Initialise((_D3DFORMAT)(baseDescription.format00));
+         const fable_u32 previousFlags = flags04;
+         const fable_u32 byteCount =

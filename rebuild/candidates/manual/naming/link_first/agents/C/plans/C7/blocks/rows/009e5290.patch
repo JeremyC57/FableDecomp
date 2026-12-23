@@ -1,0 +1,9 @@
+--- a/rebuild/src/compiled/00/9e/CSymbolMap_GetSymbolsFromGroupName_009e5290.cpp
++++ b/rebuild/src/compiled/00/9e/CSymbolMap_GetSymbolsFromGroupName_009e5290.cpp
+@@ -39,5 +39,5 @@
+ struct __false_type { __false_type() {} };
+ 
+-template <class _Tp>
++template <class _Tp> class allocator; template <class _Tp, class _Alloc = allocator<_Tp> >
+ class vector {
+ public:

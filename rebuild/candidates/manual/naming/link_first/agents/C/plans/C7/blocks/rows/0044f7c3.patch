@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/44/CActionUseDef_scalardeletingdestructor_0044f7c3.cpp
++++ b/rebuild/src/compiled/00/44/CActionUseDef_scalardeletingdestructor_0044f7c3.cpp
+@@ -1,2 +1,4 @@
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CResource.h"
+ #pragma optimize("s",on)
+ // vector deleting destructor that first re-seats the vptr (the compiler-generated
+@@ -4,9 +6,9 @@
+ // __fastcall this=ecx, flags=stack (ret 4).
+ extern void* g_vtable[];              // 0x01230BA0
+-class CActionUseDef { public: void** vptr; void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++class CActionUseDef { public: void** vptr; void* ScalarDeletingDestructor(unsigned flags); };
+ void operator delete(void*);
+ void* CActionUseDef::ScalarDeletingDestructor(unsigned flags) {
+     this->vptr = g_vtable;
+-    this->Dtor();
++    ((CResource*)this)->CResource::~CResource();
+     if (flags & 1) operator delete(this);
+     return this;

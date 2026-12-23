@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_IsSneaking_008d0b30.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_IsSneaking_008d0b30.cpp
+@@ -53,9 +53,8 @@
+     }
+ };
+-struct CBaseIntelligentPointer {                   // CIntelligentPointer<CThing>: vptr + item (8 bytes)
+-    void*          m_pVtbl;
+-    void*          m_pItem;
+-    CThing_Retail* GetPItem() const;               // 0x00A01B50
+-};
++#ifndef FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#endif
++#include "engine/CIntelligentPointer.h"   // CBaseIntelligentPointer 0x00A01B10 / B50 / B90 / C10; was the local CBaseIntelligentPointer
+ struct CTCSneak_Retail {
+     unsigned char  _pad00[0x0f];
+@@ -70,7 +69,7 @@
+ bool CGameScriptThing::IsSneaking() const
+ {
+-    if (PThing.GetPItem() && !PThing.GetPItem()->m_dead) {
++    if (((CThing_Retail*)PThing.GetPItem()) && !((CThing_Retail*)PThing.GetPItem())->m_dead) {
+         const CTCSneak_Retail* sneak;
+-        if (PThing.GetPItem()->GetInterface(&sneak, 0x36))
++        if (((CThing_Retail*)PThing.GetPItem())->GetInterface(&sneak, 0x36))
+             return sneak->m_sneaking;
+     }

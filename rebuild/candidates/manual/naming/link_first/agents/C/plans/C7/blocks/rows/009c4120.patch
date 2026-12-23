@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/9c/CFileInstaller_PostFileReadCompletion_009c4120.cpp
++++ b/rebuild/src/compiled/00/9c/CFileInstaller_PostFileReadCompletion_009c4120.cpp
+@@ -83,11 +83,11 @@
+ }
+ 
+-struct SCriticalSection { unsigned char _body[0x18]; };            // RTL_CRITICAL_SECTION
++struct _RTL_CRITICAL_SECTION { unsigned char _body[0x18]; };            // RTL_CRITICAL_SECTION
+ 
+ class CCriticalSectionLock {                        // 8 bytes on the stack
+ public:
+-    SCriticalSection* CriticalSection;
++    _RTL_CRITICAL_SECTION* CriticalSection;
+     bool Locked;
+-    CCriticalSectionLock(SCriticalSection* section, bool tryOnly);  // 0x00A62920
++    CCriticalSectionLock(_RTL_CRITICAL_SECTION& section, bool tryOnly);  // 0x00A62920
+     ~CCriticalSectionLock();                        // 0x00A629A0
+ };
+@@ -149,5 +149,5 @@
+ 
+     void* __vftable;                                // +0x00
+-    SCriticalSection CriticalSection;               // +0x04
++    _RTL_CRITICAL_SECTION CriticalSection;               // +0x04
+     unsigned char BufferChunks[0x0C];               // +0x1C CArray<CBufferChunk>
+     unsigned char* PReadBuffer;                     // +0x28
+@@ -182,5 +182,5 @@
+ void CFileInstaller::PostFileReadCompletion(CActiveRead* read)
+ {
+-    CCriticalSectionLock lock(&CriticalSection, false);
++    CCriticalSectionLock lock(CriticalSection, false);
+     long transferSize = read->TransferSize;
+     read->PActiveFile->NoBytesRead += transferSize;

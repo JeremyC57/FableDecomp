@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/a4/CASuspendableProcess_CheckTermination_00a4b220.cpp
++++ b/rebuild/src/compiled/00/a4/CASuspendableProcess_CheckTermination_00a4b220.cpp
+@@ -11,9 +11,10 @@
+     unsigned char _pad[0x5];
+     unsigned char m_value;                 // +0x5
+-    unsigned char CheckTermination();                   // a byte result: a `bool` return would zero eax first
++public:
++    bool CheckTermination();   // 0x00A4B220
+ };
+ 
+-unsigned char CASuspendableProcess::CheckTermination()
++bool CASuspendableProcess::CheckTermination()
+ {
+-    return m_value != 0;
++    return (bool)(m_value != 0);
+ }
+\ No newline at end of file

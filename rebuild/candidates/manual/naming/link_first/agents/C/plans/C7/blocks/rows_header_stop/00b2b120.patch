@@ -1,0 +1,48 @@
+--- a/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_ReleaseTexture_00b2b120.cpp
++++ b/rebuild/src/compiled/00/b2/CCompositeSurfaceCache_ReleaseTexture_00b2b120.cpp
+@@ -11,4 +11,5 @@
+ // comparison with the owner's limit is unsigned (`jbe`), and the frame handle's address is hoisted
+ // because it is passed by reference and re-read by the inlined size update.
++#define FABLE_RETAIL_CRESOURCE_HPORT_009FBF20
+ #include "engine/CResource.h"
+ 
+@@ -20,20 +21,20 @@
+ };
+ 
+-struct CGraphicFrame_Retail {                                   // engine/CGraphicFrame.h: one pointer
++class CGraphicFrame { public:                                   // engine/CGraphicFrame.h: one pointer
+     CGraphicFrameData* FrameData;
+ };
+ 
+-struct CManagedTexture_Retail {                                 // {vptr, Data}
++class CManagedTexture { public:                                 // {vptr, Data}
+     void* __vftable;
+     void* Data;
+ };
+ 
+-struct CTextureManager_Calls {
+-    bool ReduceMipmapLevel(CGraphicFrame_Retail& frame, CManagedTexture_Retail& texture, unsigned long levels);   // 0x00A69F70
++struct CTextureManager {
++    bool ReduceMipmapLevel(CGraphicFrame& frame, CManagedTexture& texture, unsigned long levels);   // 0x00A69F70
+ };
+ 
+ struct CEngineSurfaceCompositionManager_Retail {
+     unsigned char         _pad0[0x9d4];
+-    CTextureManager_Calls TextureManager;                       // +0x9d4
++    CTextureManager TextureManager;                       // +0x9d4
+     unsigned char         _pad1[0x10cc - 0x9d4 - 1];
+     unsigned long         MinSurfaceSize;                       // +0x10cc (name inferred)
+@@ -45,10 +46,10 @@
+     CEngineSurfaceCompositionManager_Retail* Owner;             // +0x1c
+     unsigned char _morphs[0x2c];                                // +0x20/+0x34 morphs, +0x48 MipmapLevel
+-    CGraphicFrame_Retail   GraphicFrame;                        // +0x4c
+-    CManagedTexture_Retail ManagedTexture;                      // +0x50
++    CGraphicFrame   GraphicFrame;                        // +0x4c
++    CManagedTexture ManagedTexture;                      // +0x50
+     void SetResourceSize(unsigned long size);                   // 0x009FBF20 (CResource)
+     void UpdateResourceSize()                                   // 0x00B2AFD0, inlined here
+     {
+-        SetResourceSize(GraphicFrame.FrameData != 0 ? GraphicFrame.FrameData->Sizeof() + sizeof(GraphicFrame) : sizeof(GraphicFrame));
++        reinterpret_cast<CResource*>(this)->CResource::SetResourceSize(GraphicFrame.FrameData != 0 ? GraphicFrame.FrameData->Sizeof() + sizeof(GraphicFrame) : sizeof(GraphicFrame));
+     }
+     void ReleaseTexture();

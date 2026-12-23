@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/a1/std_list_T_00a17510_dtor_00a17510.cpp
++++ b/rebuild/src/compiled/00/a1/std_list_T_00a17510_dtor_00a17510.cpp
+@@ -5,10 +5,11 @@
+ 
+ extern "C" void __cdecl free(void*);
++class CNavQuadTreeMap;
+ namespace std {
+-struct list_T_00a17510 {
++template <class> class allocator; template <class, class> class _List_base; template <> class _List_base<class CNavQuadTreeMap, class std::allocator<class CNavQuadTreeMap> > { public:
+     void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+     void clear();                                    // 0x00A17390 (_List_base::clear, out of line)
+-    ~list_T_00a17510();
+-};
++    ~_List_base();
++}; typedef _List_base<class CNavQuadTreeMap, class std::allocator<class CNavQuadTreeMap> > list_T_00a17510;
+ }
+ std::list_T_00a17510::~list_T_00a17510()

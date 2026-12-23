@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/a3/CVideoSys_IsFinished_00a3b330.cpp
++++ b/rebuild/src/compiled/00/a3/CVideoSys_IsFinished_00a3b330.cpp
+@@ -39,5 +39,5 @@
+     unsigned char   _pad08[0x20];             // +0x08..+0x27
+     long            State;                    // +0x28 (0 = nothing loaded, 1 playing, 2 paused, 3 stopped)
+-    void WaitForState(long state);            // 0x00A3B0F0
++    void WaitForState(enum _FilterState state);            // 0x00A3B0F0
+     float GetProgress();                      // 0x00A3B2A0
+     unsigned char Stop();                     // 0x00A3B1F0 (defined here so it is inlined)
+@@ -50,5 +50,5 @@
+         return 0;
+     MControl->Stop();
+-    WaitForState(0);
++    WaitForState((enum _FilterState)(0));
+     State = 3;
+     return 1;

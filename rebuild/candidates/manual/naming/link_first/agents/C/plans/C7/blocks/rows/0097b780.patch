@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/97/CAIStateGroupScorpionKing_Cleanup_0097b780.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupScorpionKing_Cleanup_0097b780.cpp
+@@ -15,4 +15,6 @@
+ //   (`CWorld* world = GetPWorld(); world->PCombatManager->Deregister...`, retail `mov ecx,[eax+4Ch]`), and the trap vector's
+ //   operator[] is STLport's `*(begin() + i)` (retail `mov eax,[edi+1Ch] ; lea ecx,[eax+ebp]`; `First[i]` folds to add).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ #include "fable_compiler.h"
+ class CTCBase;
+@@ -102,11 +104,11 @@
+ struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
+     FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
+-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
++    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(other))->CBaseIntelligentPointer::GetPItem())); return *this; }
+ };
+ 
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointerCtor& p)
+ {
+-    if (p.GetPItem() != 0) {
+-        if (!(p.GetPItem()->m_flags91 & 1))
++    if (reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(p))->CBaseIntelligentPointer::GetPItem()) != 0) {
++        if (!(reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(p))->CBaseIntelligentPointer::GetPItem())->m_flags91 & 1))
+             return true;
+     }
+@@ -161,5 +163,5 @@
+     for (unsigned long i = 0; i < TrapThings.size(); ++i) {
+         if (IS_THING_ALIVE(TrapThings[i])) {
+-            CThing* trap = TrapThings[i].GetPItem();
++            CThing* trap = reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(TrapThings[i]))->CBaseIntelligentPointer::GetPItem());
+             if (trap->HasTC(0x7d))
+                 ((CTCTrap*)trap->FindEntry(0x7d)->second)->Reset();

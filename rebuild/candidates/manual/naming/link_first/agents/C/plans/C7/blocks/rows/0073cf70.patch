@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/73/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0073cf70.cpp
++++ b/rebuild/src/compiled/00/73/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0073cf70.cpp
+@@ -3,14 +3,14 @@
+ // (this+0x0 and this+0x8). __fastcall this=ecx. pack(1) pins the offsets.
+ #pragma pack(push,1)
+-struct Part { void Release_00a01c10(); };
++struct CBaseIntelligentPointer { virtual ~CBaseIntelligentPointer(); };
+ struct Pair {
+-    Part first;
+-    char pad[0x7];
+-    Part second;
++    CBaseIntelligentPointer first;
++    char pad[0x4];
++    CBaseIntelligentPointer second;
+     void Destroy();
+ };
+ #pragma pack(pop)
+ void Pair::Destroy() {
+-    this->second.Release_00a01c10();
+-    this->first.Release_00a01c10();
++    this->second.CBaseIntelligentPointer::~CBaseIntelligentPointer();
++    this->first.CBaseIntelligentPointer::~CBaseIntelligentPointer();
+ }
+\ No newline at end of file

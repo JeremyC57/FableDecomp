@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39d80.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39d80.cpp
+@@ -24,5 +24,5 @@
+     long            FilePos;                // +0x0c
+     CWADFile(CBankFileAsync* bank, const CWideString& name, FileAccessType access, unsigned long flags);
+-    void Open(const CWideString& name, FileAccessType access, unsigned long flags);   // 0x00A39CC0
++    virtual void Open(const CWideString& name, FileAccessType access, unsigned long flags);   // 0x00A39CC0
+     virtual CWADFile* Clone();              // slot 14
+ };
+@@ -31,4 +31,4 @@
+     : Bank(bank), Index(0), FilePos(0)
+ {
+-    Open(name, access, flags);
++    CWADFile::Open(name, access, flags);
+ }
+\ No newline at end of file

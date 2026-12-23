@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_SetFriendsWithEverythingFlag_008d0960.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_SetFriendsWithEverythingFlag_008d0960.cpp
+@@ -76,9 +76,8 @@
+     }
+ };
+-struct CBaseIntelligentPointer {                   // CIntelligentPointer<CThing>: vptr + item (8 bytes)
+-    void*          m_pVtbl;
+-    void*          m_pItem;
+-    CThing_Retail* GetPItem() const;               // 0x00A01B50
+-};
++#ifndef FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#endif
++#include "engine/CIntelligentPointer.h"   // CBaseIntelligentPointer 0x00A01B10 / B50 / B90 / C10; was the local CBaseIntelligentPointer
+ struct CTCFriendFlags_Retail {
+     unsigned char  _pad00[0x0c];
+@@ -93,7 +92,7 @@
+ void CGameScriptThing::SetFriendsWithEverythingFlag(bool flag)
+ {
+-    if (PThing.GetPItem() && !PThing.GetPItem()->m_dead) {
++    if (((CThing_Retail*)PThing.GetPItem()) && !((CThing_Retail*)PThing.GetPItem())->m_dead) {
+         CTCFriendFlags_Retail* friends;
+-        if (PThing.GetPItem()->GetInterface(&friends, 0x49))
++        if (((CThing_Retail*)PThing.GetPItem())->GetInterface(&friends, 0x49))
+             friends->m_friendsWithEverything = flag;
+     }

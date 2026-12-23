@@ -1,0 +1,49 @@
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_AllocatePools_00b3b240.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_AllocatePools_00b3b240.cpp
+@@ -17,5 +17,5 @@
+     const CCharString& operator=(const CCharString& other);  // 0x0099EFB0
+ };
+-struct CMemoryPool {
++struct CMovableResourceMemoryPool {
+     unsigned char _pad000[0x28];
+     long          GrowSize;                    // +0x28
+@@ -25,9 +25,9 @@
+     CCharString   Name;                        // +0x448
+     unsigned char _pad44c[0x464 - 0x44c];
+-    CMemoryPool();                             // 0x00A62E20
++    CMovableResourceMemoryPool();                             // 0x00A62E20
+     void Initialise(long bytes, bool a, bool b);   // 0x00A02570
+ };
+ struct CPoolAllocator { unsigned char _pad[0x28]; CPoolAllocator(); };   // 0x009D5EB0
+-struct CMemoryPoolPointer { CMemoryPool* m_pObject; void* m_pCount; void Reset(CMemoryPool* pool); };          // 0x00B3E4A0
++struct CMemoryPoolPointer { CMovableResourceMemoryPool* m_pObject; void* m_pCount; void Reset(CMovableResourceMemoryPool* pool); };          // 0x00B3E4A0
+ struct CAllocatorPointer { CPoolAllocator* m_pObject; void* m_pCount; void Reset(CPoolAllocator* alloc); };     // 0x00B3E510
+ struct CResourceList { void SetMaximumMemory(unsigned long bytes); };   // 0x009FC520 (MaximumMemory +0x28; Ego_r CResourceList)
+@@ -70,5 +70,5 @@
+         long kept = GFFloatToLongNear(scaled);
+         long scratchBytes = (sizes.TextureKB - kept) << 10;
+-        ScratchPool.Reset(new CMemoryPool());
++        ScratchPool.Reset(new CMovableResourceMemoryPool());
+         ScratchPool.m_pObject->Initialise(scratchBytes, false, false);
+         {
+@@ -76,5 +76,5 @@
+             ScratchPool.m_pObject->Name = name;
+         }
+-        StaticPool.Reset(new CMemoryPool());
++        StaticPool.Reset(new CMovableResourceMemoryPool());
+         {
+             CCharString name("Animations");
+@@ -82,5 +82,5 @@
+         }
+         StaticPool.m_pObject->Initialise(sizes.StaticKB << 10, false, false);
+-        IndexPool.Reset(new CMemoryPool());
++        IndexPool.Reset(new CMovableResourceMemoryPool());
+         {
+             CCharString name("Cloth");
+@@ -93,5 +93,5 @@
+         Budgets->DynamicBudget.SetMaximumMemory(sizes.DynamicKB << 10);
+     }
+-    GeneralPool.Reset(new CMemoryPool());
++    GeneralPool.Reset(new CMovableResourceMemoryPool());
+     GeneralPool.m_pObject->Initialise(0x400000, true, false);
+     {

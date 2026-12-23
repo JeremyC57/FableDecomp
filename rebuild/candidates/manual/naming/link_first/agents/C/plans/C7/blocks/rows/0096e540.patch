@@ -1,0 +1,45 @@
+--- a/rebuild/src/compiled/00/96/CAIStateGroupSummonerSummon_IsRunnable_0096e540.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupSummonerSummon_IsRunnable_0096e540.cpp
+@@ -109,20 +109,15 @@
+ };
+ 
+-struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
+-    virtual void v00();
+-    CThing* m_pItem;                            // +0x04
+-    CBaseIntelligentPointerCtor();              // 0x00A01B10
+-    CThing* GetPItem() const;                   // 0x00A01B50
+-    void SetPItem(CThing* item);                // 0x00A01B90
+-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
+-};
+-
++#ifndef FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#endif
++#include "engine/CIntelligentPointer.h"   // CBaseIntelligentPointer 0x00A01B10 / B50 / B90 / C10; was the local CBaseIntelligentPointerCtor
+ // `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
+-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
+-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
+-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
++struct CIntelligentPointerThing : CBaseIntelligentPointer {
++    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(item)); }
++    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+ };
+ 
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointerCtor {
++struct CIntelligentPointerConstThing : CBaseIntelligentPointer {
+     CIntelligentPointerConstThing(CThing* item);    // 0x004A96F0
+ };
+@@ -143,5 +138,5 @@
+ 
+ struct CAIStateGroup_SummonerSummon : CAIStateGroupBase {
+-    CBaseIntelligentPointerCtor PTarget;        // +0x14 CIntelligentPointer<CThing>
++    CBaseIntelligentPointer PTarget;        // +0x14 CIntelligentPointer<CThing>
+     virtual bool IsRunnable();
+ };
+@@ -154,5 +149,5 @@
+             && ((CTCAISummon*)PBrain->PCreature->FindEntryConst(0xFA)->second)->GetNumberCanSummon() != 0) {
+             CIntelligentPointerConstThing converted(target);
+-            PTarget.SetPItem(converted.GetPItem());
++            PTarget.SetPItem((CBaseObject*)(((CThing*)converted.GetPItem())));
+             return true;
+         }

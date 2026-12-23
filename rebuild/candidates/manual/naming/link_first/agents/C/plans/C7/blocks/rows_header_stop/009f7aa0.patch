@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/9f/CRetailListOd009f7aa0_CRetailListOd009f7aa0_009f7aa0.cpp
++++ b/rebuild/src/compiled/00/9f/CRetailListOd009f7aa0_CRetailListOd009f7aa0_009f7aa0.cpp
+@@ -10,5 +10,5 @@
+ extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+ 
+-struct CRetailListOd_009f7aa0 {
++class CVsyncCallbackTimer { public: struct CPendingQuery; }; namespace std { template <class> class allocator; template <class, class> class _List_base; template <> class _List_base<struct CVsyncCallbackTimer::CPendingQuery, class std::allocator<struct CVsyncCallbackTimer::CPendingQuery> > { public:
+     struct SNode {
+         SNode* m_pNext;
+@@ -16,11 +16,11 @@
+     };
+     SNode* m_pHead;                                          // +0x00 sentinel node
+-    void Clear();                                            // 0x009F7830
+-    ~CRetailListOd_009f7aa0();
+-};
++    void clear();                                            // 0x009F7830
++    ~_List_base();
++}; } typedef std::_List_base<struct CVsyncCallbackTimer::CPendingQuery, class std::allocator<struct CVsyncCallbackTimer::CPendingQuery> > CRetailListOd_009f7aa0;
+ 
+ CRetailListOd_009f7aa0::~CRetailListOd_009f7aa0()
+ {
+-    Clear();
++    clear();
+     SNode* head = m_pHead;
+     if (head)

@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/6a/std_uninitializedcopy_006a31d0.cpp
++++ b/rebuild/src/compiled/00/6a/std_uninitializedcopy_006a31d0.cpp
+@@ -17,5 +17,5 @@
+ inline void* operator new(unsigned int, void* where) { return where; }
+ struct __false_type { __false_type() { } };
+-namespace FableCopy_006a31d0 {
++
+ class CThing;
+ class CBaseObject;
+@@ -38,12 +38,12 @@
+ };
+ typedef pair<long, CIntelligentPointer<CThing> > SThingEntry;
+-}
++
+ namespace std {
+-FableCopy_006a31d0::SThingEntry* __fastcall __uninitialized_copy(const FableCopy_006a31d0::SThingEntry* first, const FableCopy_006a31d0::SThingEntry* last,
+-    FableCopy_006a31d0::SThingEntry* result, const __false_type&)
++SThingEntry* __fastcall __uninitialized_copy(const SThingEntry* first, const SThingEntry* last,
++    SThingEntry* result, const __false_type&)
+ {
+-    FableCopy_006a31d0::SThingEntry* cur = result;
++    SThingEntry* cur = result;
+     for (; first != last; ++first, ++cur)
+-        new ((void*)cur) FableCopy_006a31d0::SThingEntry(*first);
++        new ((void*)cur) SThingEntry(*first);
+     return cur;
+ }

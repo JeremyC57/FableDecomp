@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/a2/C3DMeshStats_LoadBinary_00a2f2d0.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshStats_LoadBinary_00a2f2d0.cpp
+@@ -83,5 +83,5 @@
+ };
+ struct CMeshVolumeEntry { unsigned long Key; C3DMeshVolume Value; };
+-struct CMeshVolumeMap {
++struct CMeshVolumeVector {
+     CMeshVolumeEntry* _M_start;            // +0
+     CMeshVolumeEntry* _M_finish;           // +4
+@@ -92,5 +92,5 @@
+     CMeshVolumeEntry* begin() { return _M_start; }
+     CMeshVolumeEntry& operator[](unsigned long n) { return *(begin() + n); }
+-    void resize(unsigned long n);          // 0x00A35580
++    void resize(unsigned int n);          // 0x00A35580
+ };
+ struct CGeneratorArray {
+@@ -111,5 +111,5 @@
+     CPreAllocVectorMap<C3DHelperPoint> HelperPoints;       // +0x38
+     CPreAllocVectorMap<C3DDummyObject> DummyObjects;       // +0x48
+-    CMeshVolumeMap MeshVolumes;                            // +0x58
++    CMeshVolumeVector MeshVolumes;                            // +0x58
+     CGeneratorArray MeshGenerators;                        // +0x68
+     char* PackedNames;                                     // +0x74
+@@ -152,5 +152,5 @@
+     HelperPoints.Sorted = false;
+     in.Read(PackedNames, PackedNamesSize);
+-    MeshVolumes.resize(numVolumes);
++    MeshVolumes.resize((unsigned int)(numVolumes));
+     for (unsigned long i = 0; i < MeshVolumes.size(); ++i) {
+         MeshVolumes[i].Key = in.ReadULong();
+@@ -159,5 +159,5 @@
+     }
+     MeshVolumes.Sorted = false;
+-    MeshGenerators.resize(numGenerators);
++    MeshGenerators.resize((unsigned int)(numGenerators));
+     for (unsigned long j = 0; j < MeshGenerators.size(); ++j)
+         MeshGenerators._M_start[j].LoadBinary((&in));

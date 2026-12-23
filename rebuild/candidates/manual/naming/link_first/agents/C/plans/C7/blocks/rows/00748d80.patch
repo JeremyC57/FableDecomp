@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/74/std_removecopyif_00748d80.cpp
++++ b/rebuild/src/compiled/00/74/std_removecopyif_00748d80.cpp
+@@ -13,4 +13,6 @@
+ // status words through a second induction pointer pair (+8). /Gr: first=ecx, last=edx (spilled to the
+ // `push ecx` slot), result + the empty predicate on the stack (`ret 8`).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ namespace N00748d80 {
+ struct CThing {                                           // retail flag byte only
+@@ -19,10 +21,5 @@
+ };
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    const CThing* m_pItem;                                // +0x04
+-    const CThing* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(const CThing* item);                    // 0x00A01B90
+-};
++
+ template <class T> struct CIntelligentPointer : CBaseIntelligentPointer {
+     virtual void v00();
+@@ -45,5 +42,5 @@
+     bool operator()(const Elem& e) const
+     {
+-        return e.first.GetPItem() == 0 || e.first.GetPItem()->Dead || e.second.DangerStatus == NStealth::DANGER_STATUS_NONE;
++        return reinterpret_cast<const CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(e.first))->CBaseIntelligentPointer::GetPItem()) == 0 || reinterpret_cast<const CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(e.first))->CBaseIntelligentPointer::GetPItem())->Dead || e.second.DangerStatus == NStealth::DANGER_STATUS_NONE;
+     }
+ };

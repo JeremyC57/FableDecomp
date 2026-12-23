@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/9f/CResource_SetAsMRU_009fc4a0.cpp
++++ b/rebuild/src/compiled/00/9f/CResource_SetAsMRU_009fc4a0.cpp
+@@ -12,4 +12,5 @@
+ // NextResource->PrevResource through the members. The store-forwarded PrevResource gives retail's `mov eax,edx` copy.
+ // Tried: ListInsert(prev, next) and a next-first ListInsertBefore helper (both 78 bytes), a prev local (78).
++#define FABLE_RETAIL_CRESOURCE_HPORT_009FC4A0
+ #include "engine/CResource.h"
+ #include "engine/CResourceList.h"
+@@ -28,16 +29,16 @@
+         }
+     }
+-    void SetAsMRU();
+ };
+ 
+-void CResource_Methods::SetAsMRU()
++void CResource::SetAsMRU()
+ {
+-    if (this->ResourceList) {
+-        ListRemove();
+-        CResource* head = reinterpret_cast<CResource*>(this->ResourceList->Head);
+-        this->PrevResource = head->PrevResource;
+-        this->NextResource = head;
+-        this->PrevResource->NextResource = this;
+-        this->NextResource->PrevResource = this;
++    CResource_Methods* const self = (CResource_Methods*)this;
++    if (self->ResourceList) {
++        self->ListRemove();
++        CResource* head = reinterpret_cast<CResource*>(self->ResourceList->Head);
++        self->PrevResource = head->PrevResource;
++        self->NextResource = head;
++        self->PrevResource->NextResource = self;
++        self->NextResource->PrevResource = self;
+     }
+ }
+\ No newline at end of file

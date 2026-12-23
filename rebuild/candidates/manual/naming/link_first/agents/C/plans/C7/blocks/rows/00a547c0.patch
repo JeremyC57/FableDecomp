@@ -1,0 +1,56 @@
+--- a/rebuild/src/compiled/00/a5/STLRbtree_Mcopy_00a547c0.cpp
++++ b/rebuild/src/compiled/00/a5/STLRbtree_Mcopy_00a547c0.cpp
+@@ -1,4 +1,4 @@
+ // std::_Rb_tree::_M_copy(_Rb_tree_node* x, _Rb_tree_node* p) -- STLport structural tree copy: clone x under p, recurse into each right subtree, walk the left spine iteratively; returns the cloned top
+-// Leaf: ?_M_copy@
++// Leaf: ?_M_copy@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@M@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@M@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@M@std@@@2@PAU32@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A547C0, length 207 bytes, `ret 8`.
+ // Callers: itself (0x00A54816, 0x00A54868) and the tree's operator= 0x00A54A90 (landed as CRetailTree_00a547c0::operator=,
+@@ -26,6 +26,5 @@
+ 
+ template <class _T1, class _T2>
+-class pair {
+-public:
++struct pair {
+     _T1 first;
+     _T2 second;
+@@ -34,6 +33,5 @@
+ 
+ template <class _Tp>
+-class less {
+-public:
++struct less {
+     bool operator()(const _Tp& __x, const _Tp& __y) const;
+ };
+@@ -52,4 +50,6 @@
+ };
+ 
++template <class _Pair> struct _Select1st { };
++
+ struct _Rb_tree_node_base {
+     char                _M_color;                    // +0x00
+@@ -64,5 +64,5 @@
+ };
+ 
+-template <class _Key, class _Value, class _Compare, class _Alloc>
++template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+ class _Rb_tree {
+ public:
+@@ -94,7 +94,7 @@
+ };
+ 
+-template <class _Key, class _Value, class _Compare, class _Alloc>
+-typename _Rb_tree<_Key, _Value, _Compare, _Alloc>::_Link_type
+-_Rb_tree<_Key, _Value, _Compare, _Alloc>::_M_copy(_Link_type __x, _Link_type __p)
++template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
++typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type
++_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_copy(_Link_type __x, _Link_type __p)
+ {
+     _Link_type __top = _M_clone_node(__x);
+@@ -118,4 +118,4 @@
+ }
+ 
+-template class _Rb_tree<CCharString, pair<const CCharString, long>, less<CCharString>, allocator<pair<const CCharString, long> > >;
++template class _Rb_tree<CCharString, pair<const CCharString, float>, _Select1st<pair<const CCharString, float> >, less<CCharString>, allocator<pair<const CCharString, float> > >;   // C3DAnimationStats::TimingEvents
+ }
+\ No newline at end of file

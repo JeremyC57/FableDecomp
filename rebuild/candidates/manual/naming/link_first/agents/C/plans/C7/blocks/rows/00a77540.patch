@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/a7/CTCBuyableHouse_MovedInNotification_00a77540.cpp
++++ b/rebuild/src/compiled/00/a7/CTCBuyableHouse_MovedInNotification_00a77540.cpp
+@@ -1,4 +1,4 @@
+ // CTCBuyableHouse::MovedInNotification(const C3DVector& position) -- catalog label; the body reports whether a position is in the object's 12-byte position list (+0x50/+0x54)
+-// Leaf: ContainsPosition
++// Leaf: ?IsActionPoint@CNavQuadTree@@QBE_NABVC2DVector@@@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ //
+@@ -14,4 +14,6 @@
+ // (`xor ecx,ecx ; cmp ; setne cl ; mov al,cl`).
+ 
++#define FABLE_RETAIL_CNAVQUADTREE_HPORT_00A77540
++#include "engine/CNavQuadTree.h"
+ #include "engine/C3DVector.h"
+ 
+@@ -28,10 +30,11 @@
+     C3DVector*    m_end;                            // +0x58
+ 
+-    bool ContainsPosition(const C3DVector& position) const;
+ };
+ 
+-bool CPositionList_00a77540::ContainsPosition(const C3DVector& position) const
++bool CNavQuadTree::IsActionPoint(class C2DVector const & position_) const
+ {
+-    C3DVector* last = m_last;
+-    return FindPosition(m_first, last, position, SRandomAccessTag()) != last;
++    CPositionList_00a77540* const self = (CPositionList_00a77540*)this;
++    const C3DVector& position = (const C3DVector&)position_;
++    C3DVector* last = self->m_last;
++    return FindPosition(self->m_first, last, position, SRandomAccessTag()) != last;
+ }
+\ No newline at end of file

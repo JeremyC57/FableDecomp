@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/9f/CGraphicDataBank_NotifyBankSize_009ff8b0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicDataBank_NotifyBankSize_009ff8b0.cpp
+@@ -1,4 +1,4 @@
+ #include "rebuild_abi.h"
+-struct Sub { void Notify(void* a); };
++class CGraphicInfo; namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class CGraphicInfo, class std::allocator<class CGraphicInfo> > { public: void resize(unsigned int a); }; } typedef std::vector<class CGraphicInfo, class std::allocator<class CGraphicInfo> > Sub;
+ struct C { char p[0x1e0]; Sub s1e0; void Notify(void* a, void* array); };
+-void C::Notify(void* a, void* array){ this->s1e0.Notify(a); }
+\ No newline at end of file
++void C::Notify(void* a, void* array){ this->s1e0.resize((unsigned int)(a)); }
+\ No newline at end of file

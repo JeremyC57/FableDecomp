@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/9f/CResourceBank_AddResource_009fc380.cpp
++++ b/rebuild/src/compiled/00/9f/CResourceBank_AddResource_009fc380.cpp
+@@ -13,4 +13,5 @@
+ // is read straight off the list ([list+10h]) before the head address is formed (a cached `head` local makes the lane
+ // form the address first and hold the link in esi); the links are written through the resource's members.
++#include "engine/CResourceBank.h"
+ #include "fable_compiler.h"
+ #pragma optimize("s", on)
+@@ -37,9 +38,10 @@
+     CResourceList_Methods ResourceList;     // +0x04
+     CResourceList_Methods LoadingQueue;     // +0x40
+-    void AddResource(CResource* resource);
+ };
+ 
+-void CResourceBank_Retail::AddResource(CResource* resource)
++void CResourceBank::AddResource(class CResource & resource_)
+ {
+-    this->ResourceList.AddResource(resource);
++    CResourceBank_Retail* const self = (CResourceBank_Retail*)this;
++    CResource* resource = (CResource*)&resource_;
++    self->ResourceList.AddResource(resource);
+ }
+\ No newline at end of file

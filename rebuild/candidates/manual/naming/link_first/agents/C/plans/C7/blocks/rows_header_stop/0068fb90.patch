@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/68/CInputProcessCombat_ProcessInput_0068fb90.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessCombat_ProcessInput_0068fb90.cpp
+@@ -18,5 +18,5 @@
+ class CInputManager {
+ public:
+-    bool IsJoystickEventInQueue(long type, long device, CInputEvent* event, long player);   // 0x009F4C60
++    bool IsJoystickEventInQueue(enum EInputEventType type, long device, class CInputEvent & event, long player) const;   // 0x009F4C60
+ };
+ extern CInputManager* GPInputManager;                   // 0x013B8388 ?GPInputManager@@3PAVCInputManager@@A
+@@ -25,5 +25,5 @@
+     long GetJoystickDeviceNumber() const;                  // 0x00487510 Ego_r/FableWin ?GetJoystickDeviceNumber@CPlayer@@QBEJXZ (agentNF16: was GetPlayerNumber)
+ };
+-struct CInputEventQueue {
++struct CJoystickPositionTracker {
+     void Push(const CInputEvent& event);           // 0x00A0DFC0
+ };
+@@ -41,5 +41,5 @@
+ class CInputProcessCombat : public CInputProcessGameBase {
+ public:
+-    CInputEventQueue m_joystickEvents;             // +0x28
++    CJoystickPositionTracker m_joystickEvents;             // +0x28
+     unsigned char    _pad2c[0x24];
+     long             m_lastJoystickFrame;          // +0x50
+@@ -53,5 +53,5 @@
+         m_lastJoystickFrame = CWorld::GetFrame();
+         CInputEvent joystickEvent;
+-        if (GPInputManager->IsJoystickEventInQueue(0x11, 0, &joystickEvent, MyPlayer->GetJoystickDeviceNumber()))
++        if (GPInputManager->IsJoystickEventInQueue((enum EInputEventType)(0x11), 0, joystickEvent, MyPlayer->GetJoystickDeviceNumber()))
+             m_joystickEvents.Push(joystickEvent);
+     }

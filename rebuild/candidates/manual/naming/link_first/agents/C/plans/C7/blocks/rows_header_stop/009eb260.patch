@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/9e/CConsole_SendMessageToUser_009eb260.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_SendMessageToUser_009eb260.cpp
+@@ -39,11 +39,11 @@
+ };
+ 
+-struct CConsole_Retail {
++struct CConsole {
+     virtual void v00();
+-    void AddCommandLineToHistory(const CConsoleCommandLine& line);   // 0x009EAF80
++    private: void AddCommandLineToHistory(const CConsoleCommandLine& line); public:   // 0x009EAF80
+     void SendMessageToUser(const CCharString& message);
+ };
+ 
+-void CConsole_Retail::SendMessageToUser(const CCharString& message)
++void CConsole::SendMessageToUser(const CCharString& message)
+ {
+     CConsoleCommandLine line(message);

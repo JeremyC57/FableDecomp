@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/85/CCombatActionBase_FrameUpdate_00859d80.cpp
++++ b/rebuild/src/compiled/00/85/CCombatActionBase_FrameUpdate_00859d80.cpp
+@@ -42,5 +42,9 @@
+ };
+ struct CBaseObjectPointer {void* object;unsigned long refcount;};
+-struct CBaseIntelligentPointer {virtual ~CBaseIntelligentPointer();CBaseObjectPointer* PData;Creature* GetPItem()const;}; //00A01B50
++#ifndef FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#endif
++#include "engine/CIntelligentPointer.h"   // CBaseIntelligentPointer 0x00A01B10 / B50 / B90 / C10; was the local CBaseIntelligentPointer
++ //00A01B50
+ class CCreatureActionBase { public:
+     virtual ~CCreatureActionBase();
+@@ -85,11 +89,11 @@
+     UpdateFacingDirection();ProcessStrikeEvents();
+     if(IsStrikeEventFinishedBeingActive() && !HitThing && !SentMissedEvent){
+-        CTCEntityEvents* events;PCreature.GetPItem()->GetInterface(&events,66);
+-        if(CTCCarrying::IsThingCarryingMeleeWeapon(*reinterpret_cast<CThing const*>(PCreature.GetPItem())))events->AddEvent(new NEntityEvents::CEventAttackedWithMeleeWeaponWithoutHittingAnything);
++        CTCEntityEvents* events;((Creature*)PCreature.GetPItem())->GetInterface(&events,66);
++        if(CTCCarrying::IsThingCarryingMeleeWeapon(*reinterpret_cast<CThing const*>(((Creature*)PCreature.GetPItem()))))events->AddEvent(new NEntityEvents::CEventAttackedWithMeleeWeaponWithoutHittingAnything);
+         else events->AddEvent(new NEntityEvents::CEventAttackedWithBareHandsWithoutHittingAnything);
+         SentMissedEvent=true;
+     }
+     if(FrameUpdatePauseFrames==0)CCreatureActionBase::FrameUpdate();else --FrameUpdatePauseFrames;
+-    if(PCreature.GetPItem()->ThingType==2)ProcessPlayerControl();
++    if(((Creature*)PCreature.GetPItem())->ThingType==2)ProcessPlayerControl();
+     if(IsActionReadyForInterruption()&&!wasReady){ResetMeleeCombatAbilityEffects();HasResetMeleeCombatAbilityEffects=true;}
+ }
+\ No newline at end of file

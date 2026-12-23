@@ -1,0 +1,53 @@
+--- a/rebuild/src/compiled/00/a3/CCompressorZlib_FinishCompressStream_00a3a8c0.cpp
++++ b/rebuild/src/compiled/00/a3/CCompressorZlib_FinishCompressStream_00a3a8c0.cpp
+@@ -1,4 +1,4 @@
+ // CCompressorZlib::FinishCompressStream(void* dest, unsigned long destSize, bool* finished) -- deflate with Z_FINISH into the caller's buffer; at the stream end tear the deflate state down, otherwise flag errors; return the bytes produced
+-// Leaf: ?FinishCompressStream@CCompressorZlib_Retail@@QAEKPAXKPA_N@Z
++// Leaf: ?FinishCompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A3A8C0, 107 bytes (112 with padding).
+ // Callees: z_deflate 0x00C006A0 (flush = Z_FINISH), z_deflateEnd 0x00C00AE0.
+@@ -8,4 +8,5 @@
+ // Shape: `finished` is stored twice on the end path: once right after deflate (VC reuses al == 1 from
+ // the compared result) and again after the teardown; the teardown clears both flags.
++#define FABLE_RETAIL_CCOMPRESSORZLIB_HPORT_00A3A8C0
+ #include "engine/CCompressorZlib.h"
+ 
+@@ -34,25 +35,26 @@
+     bool          Compressing;                                  // +0x55
+     bool          ErrorFlag;                                    // +0x56
+-    unsigned long FinishCompressStream(void* dest, unsigned long destSize, bool* finished);
+ };
+ 
+ FABLE_STATIC_ASSERT(sizeof(CCompressorZlib_Retail) == sizeof(CCompressorZlib)); // engine header: retail STLport 4.6 layout
+ 
+-unsigned long CCompressorZlib_Retail::FinishCompressStream(void* dest, unsigned long destSize, bool* finished)
++unsigned long CCompressorZlib::FinishCompressStream(void * dest, unsigned long destSize, bool & finished_)
+ {
+-    Stream.next_out = (unsigned char*)dest;
+-    Stream.avail_out = destSize;
+-    int result = z_deflate(&Stream, Z_FINISH);
++    CCompressorZlib_Retail* const self = (CCompressorZlib_Retail*)this;
++    bool* finished = (bool*)&finished_;
++    self->Stream.next_out = (unsigned char*)dest;
++    self->Stream.avail_out = destSize;
++    int result = z_deflate(&self->Stream, Z_FINISH);
+     if (result == Z_STREAM_END) {
+         *finished = true;
+-        z_deflateEnd(&Stream);
+-        ZlibInitialised = false;
+-        Compressing = false;
++        z_deflateEnd(&self->Stream);
++        self->ZlibInitialised = false;
++        self->Compressing = false;
+         *finished = true;
+-        return destSize - Stream.avail_out;
++        return destSize - self->Stream.avail_out;
+     }
+     if (result != Z_OK)
+-        ErrorFlag = true;
++        self->ErrorFlag = true;
+     *finished = false;
+-    return destSize - Stream.avail_out;
++    return destSize - self->Stream.avail_out;
+ }
+\ No newline at end of file

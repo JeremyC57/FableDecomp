@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/a0/CRenderManagerCore_Init_00a0a940.cpp
++++ b/rebuild/src/compiled/00/a0/CRenderManagerCore_Init_00a0a940.cpp
+@@ -11,6 +11,7 @@
+ // is re-read after the font call); the pixel format temporary is homed in the dead device-argument slot.
+ // The method is attached through a derived shell because the generated header is a plain layout struct.
+-// Leaf: ?Init@CRenderManagerCore_Init@@QAEXPAUIDirect3DDevice9@@@Z
++// Leaf: ?Init@CRenderManagerCore@@QAEXPAUIDirect3DDevice9@@@Z
+ #define FABLE_RETAIL_CRENDERSTATEMANAGER
++#define FABLE_RETAIL_CRENDERMANAGERCORE_HPORT_00A0A940
+ #include "engine/CRenderManagerCore.h"
+ #include "engine/CRenderStateManager.h"
+@@ -45,9 +46,5 @@
+ };
+ 
+-struct CRenderManagerCore_Init : CRenderManagerCore {
+-    void Init(IDirect3DDevice9* device);
+-};
+-
+-void CRenderManagerCore_Init::Init(IDirect3DDevice9* device)
++void CRenderManagerCore::Init(struct IDirect3DDevice9 * device)
+ {
+     reinterpret_cast<CRenderStateManager*>(this)->Init(device);   // 0x00A07900, the base at +0

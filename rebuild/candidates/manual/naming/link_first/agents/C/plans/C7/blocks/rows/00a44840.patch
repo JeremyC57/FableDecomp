@@ -1,0 +1,9 @@
+--- a/rebuild/src/compiled/00/a4/CSuspendableProcessMicrothread_SuspendSuspendableProcess_00a44840.cpp
++++ b/rebuild/src/compiled/00/a4/CSuspendableProcessMicrothread_SuspendSuspendableProcess_00a44840.cpp
+@@ -26,5 +26,5 @@
+     float TimesliceLength;                         // +0x0c
+     void TerminateProcess();                       // 0x00A4B200
+-    bool CheckTermination() const;                 // 0x00A4B220 (`StopRunning != 0`)
++    bool CheckTermination();                 // 0x00A4B220 (`StopRunning != 0`)
+ };
+ 

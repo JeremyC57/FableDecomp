@@ -1,0 +1,9 @@
+--- a/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskTorch_IsRunnable_0093e8c0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskTorch_IsRunnable_0093e8c0.cpp
+@@ -33,5 +33,5 @@
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    void* GetPItem() const;                     // 0x00A01B50
++    class CBaseObject * GetPItem() const;                     // 0x00A01B50
+     void SetPItem(CBaseObject* item);                  // 0x00A01B90
+ };

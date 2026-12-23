@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/70/COpinionReactionManager_COpinionReactionManager_007004b0.cpp
++++ b/rebuild/src/compiled/00/70/COpinionReactionManager_COpinionReactionManager_007004b0.cpp
+@@ -72,13 +72,13 @@
+ };
+ 
+-struct CBaseIntelligentPointerReal {
++struct CBaseIntelligentPointer {
+     virtual void ip00();
+     void* m_pItem;
+-    CBaseIntelligentPointerReal();                   // 0x00A01B10
++    CBaseIntelligentPointer();                   // 0x00A01B10
+ };
+-struct CIntelligentPointerThing : CBaseIntelligentPointerReal {          // vtable 0x01238C6C
++struct CIntelligentPointerThing : CBaseIntelligentPointer {          // vtable 0x01238C6C
+     virtual void ip00();
+ };
+-struct CIntelligentPointerConstCreature : CBaseIntelligentPointerReal {  // vtable 0x01264BAC
++struct CIntelligentPointerConstCreature : CBaseIntelligentPointer {  // vtable 0x01264BAC
+     virtual void ip00();
+ };

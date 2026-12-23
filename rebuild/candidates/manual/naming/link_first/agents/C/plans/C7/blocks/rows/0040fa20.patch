@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/40/CPersistTraitsCActionInputControl_TransferOut_0040fa20.cpp
++++ b/rebuild/src/compiled/00/40/CPersistTraitsCActionInputControl_TransferOut_0040fa20.cpp
+@@ -60,5 +60,5 @@
+ template <> struct CPersistTraits<C2DVector> {
+     C2DVector DefaultVal;
+-    void TransferOut(CPersistContext* context, CCharString* out, C2DVector* value);   // 0x009E7F00
++    void TransferOut(CPersistContext& context, CCharString& out, C2DVector& value);   // 0x009E7F00
+ };
+ template <> struct CPersistTraits<CActionInputControl> {
+@@ -90,5 +90,5 @@
+         (value.GameAction == 0x3C || value.GameAction == 0x72)) {
+         out += ",";
+-        CPersistTraits<C2DVector>().TransferOut((&context), (&out), &value.ControlDirection);
++        CPersistTraits<C2DVector>().TransferOut(context, out, value.ControlDirection);
+     }
+     out += ")";

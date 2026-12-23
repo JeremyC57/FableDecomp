@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/9f/E2_E2_009f8d60.cpp
++++ b/rebuild/src/compiled/00/9f/E2_E2_009f8d60.cpp
+@@ -1,3 +1,11 @@
+-struct C009f8d60 { int x; void M(int p0, int p1); };
+-// Leaf: ?M@C009f8d60@@QAEXHH@Z
+-void C009f8d60::M(int p0, int p1){ }
+\ No newline at end of file
++struct C009f8d60 { int x;};
++class C2DBoxF;
++class CFontBank;
++class CProfileManager { public: void DrawProfiles(class C2DBoxF const & p0_, class CFontBank const & p1_); };   // 0x009F8D60 (PDB spelling)
++// Leaf: ?DrawProfiles@CProfileManager@@QAEXABVC2DBoxF@@ABVCFontBank@@@Z
++void CProfileManager::DrawProfiles(class C2DBoxF const & p0_, class CFontBank const & p1_)
++{
++    C009f8d60* const self = (C009f8d60*)this;
++    int p0 = *(int*)&p0_;
++    int p1 = *(int*)&p1_;
++ }
+\ No newline at end of file

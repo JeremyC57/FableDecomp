@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/a5/global_ResizeCRetailVector00a5e6a0_00a5e6a0.cpp
++++ b/rebuild/src/compiled/00/a5/global_ResizeCRetailVector00a5e6a0_00a5e6a0.cpp
+@@ -13,9 +13,9 @@
+ extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);
+ 
+-struct CRetailVector_00a5e6a0 {
++class CShaderBase; namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class CShaderBase *, class std::allocator<class CShaderBase *> > { public:
+     long* first;                      // +0
+     long* last;                       // +4
+     long* end;                        // +8
+-    void InsertN(long* where, unsigned long count, const long& value);   // 0x00A5E3B0
++    void _M_fill_insert(class CShaderBase ** where, unsigned int count, class CShaderBase *const & value);   // 0x00A5E3B0
+     static long* CopyDown(long* src, long* srcEnd, long* dest)
+     {
+@@ -26,5 +26,5 @@
+     }
+     void Resize_CRetailVector_00a5e6a0(unsigned long n, const long& value);
+-};
++}; } typedef std::vector<class CShaderBase *, class std::allocator<class CShaderBase *> > CRetailVector_00a5e6a0;
+ 
+ void CRetailVector_00a5e6a0::Resize_CRetailVector_00a5e6a0(unsigned long n, const long& value)
+@@ -33,4 +33,4 @@
+         last = CopyDown(last, last, first + n);   // erase(begin() + n, end())
+     else
+-        InsertN(last, n - (last - first), value);
++        _M_fill_insert((class CShaderBase **)(last), (unsigned int)(n - (last - first)), (class CShaderBase *const &)(value));
+ }
+\ No newline at end of file

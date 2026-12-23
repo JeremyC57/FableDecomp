@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/a3/CClassFactory_ReregisterAllocatedClass_00a37300.cpp
++++ b/rebuild/src/compiled/00/a3/CClassFactory_ReregisterAllocatedClass_00a37300.cpp
+@@ -55,5 +55,4 @@
+     unsigned long NoAllocatedClasses;                       // +0x14
+     CRetailList<CClass_Retail*> ClassList;                  // +0x18
+-    void ReregisterAllocatedClass(CClass_Retail* cls, unsigned long type, bool local); // 0x00A37300
+     // Inlined into both 0x00A37160 and 0x00A37300: drop the factory-wide and per-type counts, then
+     // unlink the class from its type list and from the global class list.
+@@ -73,8 +72,13 @@
+ class CClass;
+ struct CClassFactory_Retail;
+-class CClassFactory { public: protected: void RegisterAllocatedClass(CClass&, long, bool); public: friend struct ::CClassFactory_Retail; };
+-void CClassFactory_Retail::ReregisterAllocatedClass(CClass_Retail* cls, unsigned long type, bool local)
++class CClassFactory { public: protected: void RegisterAllocatedClass(CClass&, long, bool); public: friend struct ::CClassFactory_Retail; public:
++    void MoveAllocatedClassInLists(class CClass & cls_, long type_, bool local);   // 0x00A37300
++};
++void CClassFactory::MoveAllocatedClassInLists(class CClass & cls_, long type_, bool local)
+ {
+-    UnregisterAllocatedClass(cls);
+-    reinterpret_cast<CClassFactory*>(this)->RegisterAllocatedClass(*reinterpret_cast<CClass*>(cls), type, local);
++    CClassFactory_Retail* const self = (CClassFactory_Retail*)this;
++    CClass_Retail* cls = (CClass_Retail*)&cls_;
++    unsigned long type = (unsigned long)type_;
++    self->UnregisterAllocatedClass(cls);
++    reinterpret_cast<CClassFactory*>(self)->RegisterAllocatedClass(*reinterpret_cast<CClass*>(cls), type, local);
+ }
+\ No newline at end of file

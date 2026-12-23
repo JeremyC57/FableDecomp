@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/9f/CGameEventPackage_AddEvent_009f1650.cpp
++++ b/rebuild/src/compiled/00/9f/CGameEventPackage_AddEvent_009f1650.cpp
+@@ -10,9 +10,9 @@
+     unsigned long NoEvents;                  // +0x04
+     CGameEvent    Events[40];                // +0x08
+-    void AddEvent(const CGameEvent& event);
++    void AddEvent(class CGameEvent const * event);
+ };
+ 
+-void CGameEventPackage::AddEvent(const CGameEvent& event)
+-{
++void CGameEventPackage::AddEvent(class CGameEvent const * event_)
++{ class CGameEvent const & event = (class CGameEvent const &)*event_;
+     if (event.Replacement) {
+         for (unsigned long i = 0; i < NoEvents; ++i) {

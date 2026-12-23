@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/a6/CPhysicsMesh_HasContainmentVolume_00a6cbc0.cpp
++++ b/rebuild/src/compiled/00/a6/CPhysicsMesh_HasContainmentVolume_00a6cbc0.cpp
+@@ -45,6 +45,5 @@
+ 
+ namespace std {
+-template <class _T1, class _T2> class pair {
+-public:
++template <class _T1, class _T2> struct pair {
+     _T1 first;
+     _T2 second;
+@@ -60,4 +59,5 @@
+ public:
+     typedef std::pair<K, V> value_type;
++    typedef value_type* iterator;
+     typedef const value_type* const_iterator;
+     value_type* _M_start;                               // +0x00
+@@ -67,8 +67,8 @@
+     bool        Dirty;                                  // +0x0D
+     const_iterator end() const { return _M_finish; }
+-    const_iterator LowerBound(const K& key) const;      // 0x00A6FC40
++    iterator LowerBound(const K& key);      // 0x00A6FC40
+     const_iterator Find(const K& key) const
+     {
+-        const_iterator it = LowerBound(key);
++        const_iterator it = const_cast<CVectorMap*>(this)->LowerBound(key);
+         const_iterator last = end();
+         if (it == last || Compare(key, *it))

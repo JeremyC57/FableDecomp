@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f190.cpp
++++ b/rebuild/src/compiled/00/a2/C3DMeshStats_C3DMeshStats_00a2f190.cpp
+@@ -1,4 +1,4 @@
+ // C3DMeshStats::~C3DMeshStats() -- return the stats block to its handle-based memory pool, destroy and free the generator objects and the mesh-volume map, destroy the name, then the inlined CMovableResource destructor's vtable store
+-// Leaf: ??1C3DMeshStats
++// Leaf: ??1C3DMeshStats@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2F190, length 121 bytes (+ int3 padding).
+ // Label correction: catalogued as CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip (propagated); called by the
+@@ -84,5 +84,6 @@
+     bool                    AnimatedFlag;          // +0x7a
+     virtual void v00();
+-    ~C3DMeshStats();
++public:
++    virtual ~C3DMeshStats();   // 0x00A2F190
+ };
+ 

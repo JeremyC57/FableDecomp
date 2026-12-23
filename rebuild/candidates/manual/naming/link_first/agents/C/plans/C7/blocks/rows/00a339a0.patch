@@ -1,0 +1,59 @@
+--- a/rebuild/src/compiled/00/a3/std_Sortheap_00a339a0.cpp
++++ b/rebuild/src/compiled/00/a3/std_Sortheap_00a339a0.cpp
+@@ -1,4 +1,4 @@
+ // std::_Sort_heap(SDummyObjectPair* first, SDummyObjectPair* last, CKeyPairCompareLess pred) -- Dinkumware _Sort_heap over a (unsigned long, C3DDummyObject) vector: pop the root to the back until one element remains
+-// Leaf: _Sort_heap
++// Leaf: ??$sort_heap@PAU?$pair@KVC3DDummyObject@@@std@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@0V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A339A0, length 205 bytes (+ int3 padding), `ret 4`.
+ // Identity: catalog `_Sort_heap<pair<unsigned long,C3DDummyObject>*,...>`. Consistent with the bytes: stride 0x38
+@@ -11,38 +11,13 @@
+ // copyable C3DDummyObject), `*_Dest = *_First` the trivial assignment (`rep movsd` x14), the value argument
+ // copied from the temporary the same split way; the loop calls _Pop_heap_0 directly.
+-class CMatrix3x4 { public:                         // 48 bytes, trivially copyable
+-    float m_rows[3][4];
+-};
+-class C3DDummyObject { public:                     // 52 bytes (Ego_r.pdb)
+-    CMatrix3x4 Transform;                   // +0x00
+-    long       BoneIndex;                   // +0x30
+-};
+-struct SDummyObjectPair {                   // std::pair<unsigned long, C3DDummyObject> (0x38 bytes)
+-    unsigned long  first;                   // +0x00
+-    C3DDummyObject second;                  // +0x04
+-    SDummyObjectPair(const SDummyObjectPair& other) : first(other.first), second(other.second) { }
+-};
+-struct CKeyPairCompareLess {                // empty, passed by value
+-    bool operator()(const SDummyObjectPair& a, const SDummyObjectPair& b) const { return a.first < b.first; }
+-};
+-
+-void __fastcall _Adjust_heap(SDummyObjectPair* first, int hole, int bottom, SDummyObjectPair value,
+-                             CKeyPairCompareLess pred);   // 0x00A32500
+-
+-inline void _Pop_heap(SDummyObjectPair* first, SDummyObjectPair* last, SDummyObjectPair* dest, SDummyObjectPair value,
+-                      CKeyPairCompareLess pred, int*)
+-{
+-    *dest = *first;
+-    _Adjust_heap(first, 0, int(last - first), value, pred);
+-}
+-
+-inline void _Pop_heap_0(SDummyObjectPair* first, SDummyObjectPair* last, CKeyPairCompareLess pred, SDummyObjectPair*)
+-{
+-    _Pop_heap(first, last - 1, last - 1, SDummyObjectPair(*(last - 1)), pred, (int*)0);
+-}
+-
+-void __fastcall _Sort_heap(SDummyObjectPair* first, SDummyObjectPair* last, CKeyPairCompareLess pred)
+-{
+-    for (; 1 < last - first; --last)
+-        _Pop_heap_0(first, last, pred, (SDummyObjectPair*)0);
+-}
+\ No newline at end of file
++// Form (link names): explicit instantiation of the shared STLport 4.6 header body on the element and comparator of the PDB; the comments above describe the local models it replaced.
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DDummyObject.h"
++#include "engine/CVectorMap.h"
++typedef std::pair<unsigned long, C3DDummyObject> TElem;
++typedef CKeyPairCompareLess<unsigned long, C3DDummyObject> TLess;
++template void __fastcall std::sort_heap(TElem*, TElem*, TLess);

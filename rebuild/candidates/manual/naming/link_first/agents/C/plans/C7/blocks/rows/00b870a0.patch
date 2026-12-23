@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineScreenEffectDisplacementRenderer_CEngineScreenEffectDisplacementRenderer_00b870a0.cpp
+@@ -3,4 +3,5 @@
+ // Owner evidence: vtable 0x012A3A94 slot0 is the deleting destructor 0x00B89050; slots 11 and 13 name this class's resource callbacks.
+ // Actual donor headers are included under *_PDB aliases. The retail view below uses the header's real member names and the PDB's 0x1ac extent; it expands the opaque 0x24 CRenderTarget as CBase plus two standalone CSurface members. CSurface is its own polymorphic COM-surface wrapper (vtable 0x0122F84C), not a CBase subclass: its genuine destructor calls Uninitialise, which releases PD3DSurface and clears the surface state. Genuine virtual destructors on the owner, component, CRenderTarget base, surfaces, and shader hierarchy let VC7.1 emit native destructor-phase vptr stores; shader-data deletion uses their RTTI-verified slot-0 destructors.
++#define FABLE_RETAIL_CRENDERSTATEMANAGER_HPORT_00A05840
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+@@ -189,5 +190,5 @@
+     if (StencilRenderingCaptureBlock.Open) {
+         StencilRenderingCaptureBlock.Open = false;
+-        RestoreCaptureBlockAtGlobal(g_pRenderStateManager_013cb508);
++        reinterpret_cast<CRenderStateManager*>((g_pRenderStateManager_013cb508))->CRenderStateManager::RestoreCaptureBlock();
+     }
+ }
+\ No newline at end of file

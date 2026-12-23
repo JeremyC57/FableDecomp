@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/a4/global_InsertionSortSNamedRecord1400a46680_00a46680.cpp
++++ b/rebuild/src/compiled/00/a4/global_InsertionSortSNamedRecord1400a46680_00a46680.cpp
+@@ -22,5 +22,5 @@
+ };
+ 
+-struct SNamedRecord14 {                          // 20 bytes
++class C3DSkeletalBoneMorph { public:                          // 20 bytes
+     CCharString m_name;                          // +0x00
+     long        m_value;                         // +0x04
+@@ -28,13 +28,13 @@
+ };
+ 
+-typedef bool (__fastcall* SNamedRecordCompare)(const SNamedRecord14& a, const SNamedRecord14& b);
++typedef bool (__fastcall* SNamedRecordCompare)(const C3DSkeletalBoneMorph& a, const C3DSkeletalBoneMorph& b);
+ 
+-void __fastcall __linear_insert(SNamedRecord14* first, SNamedRecord14* last, SNamedRecord14 value, SNamedRecordCompare comp);   // 0x00A46530
++namespace std { template <class _A0, class _A1, class _A2> void __fastcall __linear_insert(_A0, _A0, _A1, _A2); }   // 0x00A46530
+ 
+-void __fastcall InsertionSort_SNamedRecord14_00a46680(SNamedRecord14* first, SNamedRecord14* last, SNamedRecordCompare comp)
++void __fastcall InsertionSort_SNamedRecord14_00a46680(C3DSkeletalBoneMorph* first, C3DSkeletalBoneMorph* last, SNamedRecordCompare comp)
+ {
+     if (first == last)
+         return;
+-    for (SNamedRecord14* i = first + 1; i != last; ++i)
+-        __linear_insert(first, i, *i, comp);
++    for (C3DSkeletalBoneMorph* i = first + 1; i != last; ++i)
++        std::__linear_insert<class C3DSkeletalBoneMorph *, class C3DSkeletalBoneMorph, bool (__fastcall *)(class C3DSkeletalBoneMorph const &, class C3DSkeletalBoneMorph const &) >(first, i, *i, comp);
+ }
+\ No newline at end of file

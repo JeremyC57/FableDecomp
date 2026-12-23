@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_IsStillValid_0090cb80.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_IsStillValid_0090cb80.cpp
+@@ -14,4 +14,6 @@
+ // Engine header names (PDB); the header flattens the base, so the class is modelled locally.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ #include "fable_compiler.h"
+ class CTCBase;
+@@ -62,5 +64,5 @@
+ struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
+     FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
+-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
++    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(other))->CBaseIntelligentPointer::GetPItem())); return *this; }
+ };
+ 
+@@ -84,9 +86,9 @@
+     if (NowRelyingOnGossipee) {
+         PBrain->PCreature->GetTC(TCI_GOSSIP, &PTCGossip);
+-        CThing* other = PTCGossip->PGossipTarget.GetPItem();
++        CThing* other = reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PTCGossip->PGossipTarget))->CBaseIntelligentPointer::GetPItem());
+         if (other != 0 && !other->IsDead()) {
+             other->GetTC(TCI_GOSSIP, &PTCGossipOther);
+             CThing* self = PBrain->PCreature;
+-            if (PTCGossipOther->PGossipTarget.GetPItem() == self)
++            if (reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PTCGossipOther->PGossipTarget))->CBaseIntelligentPointer::GetPItem()) == self)
+                 return true;
+         }

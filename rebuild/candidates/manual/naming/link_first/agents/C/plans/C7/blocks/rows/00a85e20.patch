@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/a8/CNavQuadTree_scalardeletingdestructor_00a85e20.cpp
++++ b/rebuild/src/compiled/00/a8/CNavQuadTree_scalardeletingdestructor_00a85e20.cpp
+@@ -1,12 +1,12 @@
+ class CNavQuadTree { public:
+-    void* vftable;
++    virtual ~CNavQuadTree();
+ };
+ 
+-void __fastcall CNavQuadTree_dtor(CNavQuadTree* tree);
++
+ void operator delete(void*);
+ 
+ void* __fastcall CNavQuadTree_scalar_deleting_destructor(CNavQuadTree* tree, int edx_unused, unsigned int flags)
+ {
+-    CNavQuadTree_dtor(tree);
++    tree->CNavQuadTree::~CNavQuadTree();
+     if (flags & 1)
+         operator delete(tree);

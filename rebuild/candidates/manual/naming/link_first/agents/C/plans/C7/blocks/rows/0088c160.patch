@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088c160.cpp
++++ b/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088c160.cpp
+@@ -16,4 +16,5 @@
+ //   The PDB member Component is a non-const CMainGameComponent* (Ego_r.pdb CAIBrain +0x14), so the const reference is stored through a cast.
+ // Inferred: the `(CMainGameComponent*)&component` store (both PDBs: const CMainGameComponent& parameter, non-const pointer member); same bytes.
++#include "engine/CSuspendableProcessMicrothread.h"
+ class CMainGameComponent;
+ class CWorld;
+@@ -75,12 +76,7 @@
+ };
+ 
+-struct CAIBrainBase                                 // the brain's base class (0x14 bytes)
+-{
+-    virtual void v00();
+-    unsigned char _base[0x10];
+-    CAIBrainBase(long a, long b, float c);          // 0x00A44740
+-};
+ 
+-class CAIBrain : public CAIBrainBase
++
++class CAIBrain : public CSuspendableProcessMicrothread
+ { public:
+     CMainGameComponent* Component;                  // +0x14
+@@ -111,5 +107,5 @@
+ CAIBrain::CAIBrain(const CMainGameComponent& component, CWorld& world, CThingManager& thingManager,
+                    CPlayerManager& playerManager, CThingAICreature& creature, CDefPointer<const CBrainDef> def)
+-    : CAIBrainBase(0, 32000, 0.1f),
++    : CSuspendableProcessMicrothread((bool)(0), 32000, 0.1f),
+       Component((CMainGameComponent*)&component), Creature(&creature), ThingManager(&thingManager), PlayerManager(&playerManager),
+       World(&world), PBrainDef(def), OnKillCalled(false)

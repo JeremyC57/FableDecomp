@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/a2/CPhysicsMeshInfo_GetMesh_00a262b0.cpp
++++ b/rebuild/src/compiled/00/a2/CPhysicsMeshInfo_GetMesh_00a262b0.cpp
+@@ -24,5 +24,7 @@
+     ~CCharString();                                    // 0x0099EAE0
+ };
+-void __fastcall DisplayProgress(const CCharString& text, bool flag, float fraction, bool flag2);   // 0x009E9F40
++namespace NProgressDisplay {
++void __fastcall DisplayProgress(const CCharString& text, float fraction, bool flag, bool flag2);   // 0x009E9F40
++}
+ 
+ class CResourceList;
+@@ -99,5 +101,5 @@
+             BeginLoading();
+         if (!MeshData->FileData->IsFinished()) {
+-            DisplayProgress("Asset Wait: Physics Mesh", false, -1.0f, false);
++            NProgressDisplay::DisplayProgress("Asset Wait: Physics Mesh", -1.0f, false, false);
+             MeshData->FileData->WaitUntilFinished();
+         }

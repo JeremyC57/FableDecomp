@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFlash_OnDeactivate_008df310.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFlash_OnDeactivate_008df310.cpp
+@@ -11,4 +11,6 @@
+ //   ?ExtinguishFlames@CModeJackOfBladesFlash@NCreatureMode@@AAEXXZ): its declaration in the row-local class moved under `private:` (access only,
+ //   in place), so the call binds the AAE spelling the owner row 0x008DCB60 now defines (was ...@NCreatureMode@@QAEXXZ). Nothing else changed.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ class CThingAICreature { public:
+     void SuspendAI(bool suspend, void* suspender);   // 0x00833A10 (Ego_r.pdb CThingAICreature::SuspendAI)
+@@ -27,9 +29,5 @@
+     void Kill(bool flag);                          // 0x004C9B80
+ };
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;
+-    CThing* GetPItem() const;                      // 0x00A01B50
+-};
++
+ 
+ struct CModeBase {                                 // CTCCreatureModeManager::CModeBase, vtable 0x012673CC
+@@ -61,8 +59,8 @@
+ void CModeJackOfBladesFlash::OnDeactivate()
+ {
+-    if (PEmitter.GetPItem() && !PEmitter.GetPItem()->m_dead)
+-        PEmitter.GetPItem()->Kill(true);
+-    if (PSpotLight.GetPItem() && !PSpotLight.GetPItem()->m_dead)
+-        PSpotLight.GetPItem()->Kill(true);
++    if (reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PEmitter))->CBaseIntelligentPointer::GetPItem()) && !reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PEmitter))->CBaseIntelligentPointer::GetPItem())->m_dead)
++        reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PEmitter))->CBaseIntelligentPointer::GetPItem())->Kill(true);
++    if (reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PSpotLight))->CBaseIntelligentPointer::GetPItem()) && !reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PSpotLight))->CBaseIntelligentPointer::GetPItem())->m_dead)
++        reinterpret_cast<CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(&(PSpotLight))->CBaseIntelligentPointer::GetPItem())->Kill(true);
+     ExtinguishFlames();
+     if (PCreature->m_animSuspended)

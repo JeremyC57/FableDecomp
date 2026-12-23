@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/a6/CDirectInputDeviceLists00a61b10_ReleaseAll_00a61a80.cpp
++++ b/rebuild/src/compiled/00/a6/CDirectInputDeviceLists00a61b10_ReleaseAll_00a61a80.cpp
+@@ -1,4 +1,4 @@
+ // CDirectInputDeviceLists_00a61b10::ReleaseAll() -- descriptive name: empty both STLport lists of DirectInput interfaces, second list first: while a list is non-empty, COM Release() the interface in its last element, then pop_back (unlink + free the node)
+-// Leaf: ?ReleaseAll@CDirectInputDeviceLists_00a61b10@@QAEXXZ
++// Leaf: ?ClearAllQueries@CBusyResourceManager@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A61A80, 131 bytes (+13 int3).
+ // Caller: the landed destructor @ 0x00A61B10 (call at 0x00A61B13). Callees: IUnknown::Release (vtable slot 2, __stdcall),
+@@ -126,5 +126,5 @@
+ }   // namespace std
+ 
+-class CDirectInputDeviceLists_00a61b10 {               // CInputManagerDX member at +0x2B0 (0x10 bytes)
++class CBusyResourceManager {               // CInputManagerDX member at +0x2B0 (0x10 bytes)
+ public:
+     std::list<SDirectInputInterfaceEntry> m_devices;   // +0x00
+@@ -132,9 +132,9 @@
+     long          m_enabled;                            // +0x08 (1 after construction)
+     long          m_count;                              // +0x0c (0 after construction)
+-    CDirectInputDeviceLists_00a61b10();
+-    void ReleaseAll();
++    CBusyResourceManager();
++    void ClearAllQueries();
+ };
+ 
+-void CDirectInputDeviceLists_00a61b10::ReleaseAll()
++void CBusyResourceManager::ClearAllQueries()
+ {
+     while (m_effects.size() > 0) {

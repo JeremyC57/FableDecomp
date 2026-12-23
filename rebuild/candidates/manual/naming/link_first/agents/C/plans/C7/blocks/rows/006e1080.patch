@@ -1,0 +1,9 @@
+--- a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_SetPEmitter_006e1080.cpp
++++ b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_SetPEmitter_006e1080.cpp
+@@ -30,5 +30,5 @@
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    void* GetPItem() const;                     // 0x00A01B50
++    class CBaseObject * GetPItem() const;                     // 0x00A01B50
+     void SetPItem(CBaseObject*);                  // 0x00A01B90
+ };

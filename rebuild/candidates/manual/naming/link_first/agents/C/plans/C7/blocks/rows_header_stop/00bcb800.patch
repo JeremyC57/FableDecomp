@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_RenderSubPrimitive_00bcb800.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_RenderSubPrimitive_00bcb800.cpp
+@@ -39,5 +39,5 @@
+     unsigned long        m_priorValue;             // +0x04
+ };
+-struct CRenderManagerCoreView {                    // the render manager core @ 0x01436E18 / 0x013CB508
++struct CRenderStateManager {                    // the render manager core @ 0x01436E18 / 0x013CB508
+     unsigned char        _pad0000[0x8];
+     SCapturedRenderState m_captured[0x400];        // +0x0008
+@@ -89,7 +89,7 @@
+     void RestoreCaptureBlock();                    // 0x00A05840
+ };
+-extern CRenderManagerCoreView* g_pRenderStateManager;  // 0x013CB508
+-extern CRenderManagerCoreView* g_pRenderManagerCore;   // 0x01436E18
+-FABLE_FORCEINLINE void CRenderManagerCoreView::SetTexture(unsigned long stage, IDirect3DBaseTexture9* texture)
++extern CRenderStateManager* g_pRenderStateManager;  // 0x013CB508
++extern CRenderStateManager* g_pRenderManagerCore;   // 0x01436E18
++FABLE_FORCEINLINE void CRenderStateManager::SetTexture(unsigned long stage, IDirect3DBaseTexture9* texture)
+ {
+     if (g_pRenderManagerCore->m_currentTexture[stage] != texture) {
+@@ -108,10 +108,10 @@
+ extern unsigned long g_renderStateDefault_01396dd0;    // 0x01396DD0
+ 
+-static FABLE_FORCEINLINE void SetState(unsigned long value, CTrackedRenderState& state, CRenderManagerCoreView* core)
++static FABLE_FORCEINLINE void SetState(unsigned long value, CTrackedRenderState& state, CRenderStateManager* core)
+ {
+     if (state.m_value != value)
+         core->ChangeState(state, value);
+ }
+-static FABLE_FORCEINLINE void SetStateConst(CTrackedRenderState& state, unsigned long value, CRenderManagerCoreView* core)
++static FABLE_FORCEINLINE void SetStateConst(CTrackedRenderState& state, unsigned long value, CRenderStateManager* core)
+ {
+     if (state.m_value != value) {
+@@ -249,5 +249,5 @@
+     if (g_pEngine_01436e98->m_pGraphicBank->GetFrame(&frame, trail->BankIndex, trail->FrameIndex)) {
+         CTexture* texture = frame.FrameData->PTexture.m_pObject;
+-        CRenderManagerCoreView* core = g_pRenderManagerCore;
++        CRenderStateManager* core = g_pRenderManagerCore;
+         core->SetTexture(0, texture ? texture->m_pD3DTexture : 0);
+         if (core->m_activeTextureCount < 1)

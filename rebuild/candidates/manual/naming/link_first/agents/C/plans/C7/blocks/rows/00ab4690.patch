@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/ab/CVertexShaderInput_scalardeletingdestructor_00ab4690.cpp
++++ b/rebuild/src/compiled/00/ab/CVertexShaderInput_scalardeletingdestructor_00ab4690.cpp
+@@ -1,7 +1,7 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CVertexShaderInput { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++class CVertexShaderInput { public: virtual ~CVertexShaderInput(); void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CVertexShaderInput::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    this->CVertexShaderInput::~CVertexShaderInput();
+     if (flags & 1) ::operator delete(this);
+     return this;

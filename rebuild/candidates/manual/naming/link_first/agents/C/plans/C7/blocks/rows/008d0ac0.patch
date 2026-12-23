@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_GetCurrentScriptPriority_008d0ac0.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_GetCurrentScriptPriority_008d0ac0.cpp
+@@ -54,9 +54,8 @@
+     }
+ };
+-struct CBaseIntelligentPointer {                   // CIntelligentPointer<CThing>: vptr + item (8 bytes)
+-    void*          m_pVtbl;
+-    void*          m_pItem;
+-    CThing_Retail* GetPItem() const;               // 0x00A01B50
+-};
++#ifndef FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#endif
++#include "engine/CIntelligentPointer.h"   // CBaseIntelligentPointer 0x00A01B10 / B50 / B90 / C10; was the local CBaseIntelligentPointer
+ struct CTCScriptControl_Retail {
+     unsigned char  _pad00[0x1c];
+@@ -73,7 +72,7 @@
+ EScriptAIPriority CGameScriptThing::GetCurrentScriptPriority() const
+ {
+-    if (PThing.GetPItem() && !PThing.GetPItem()->m_dead) {
++    if (((CThing_Retail*)PThing.GetPItem()) && !((CThing_Retail*)PThing.GetPItem())->m_dead) {
+         const CTCScriptControl_Retail* control;
+-        if (PThing.GetPItem()->GetInterface(&control, 0x1f))
++        if (((CThing_Retail*)PThing.GetPItem())->GetInterface(&control, 0x1f))
+             return (EScriptAIPriority)control->m_priority;
+     }

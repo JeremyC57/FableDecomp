@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/9f/CInputEventPackage_Save_009f52a0.cpp
++++ b/rebuild/src/compiled/00/9f/CInputEventPackage_Save_009f52a0.cpp
+@@ -1,4 +1,4 @@
+ // CInputEventPackage::Save(CDataOutputStream& stream) const -- write the event count, time stamp, checksum, mouse and joystick positions, then every event with its start time rebased to "now minus start" and a cleared current time
+-// Leaf: Save
++// Leaf: ?Save@CInputEventPackage@@QAEXAAVCAFile@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009F52A0, 234 bytes, `ret 4`.
+ // Callees: the stream's virtual slot 4 (+0x10, Write(data, size, flags)), CInputEvent::CInputEvent(const CInputEvent&) @
+@@ -36,4 +36,5 @@
+     T& operator[](long n) const { return *(m_first + n); }
+ };
++class CAFile;
+ class CInputEventPackage {
+ public:
+@@ -43,9 +44,11 @@
+     C2DVector                  MousePos;           // +0x20
+     C2DVector                  JoystickPos;        // +0x28
+-    void Save(CDataOutputStream& stream) const;
++public:
++    void Save(class CAFile & stream_);   // 0x009F52A0
+ };
+ 
+-void CInputEventPackage::Save(CDataOutputStream& stream) const
++void CInputEventPackage::Save(class CAFile & stream_)
+ {
++    CDataOutputStream& stream = (CDataOutputStream&)stream_;
+     long count = Events.size();
+     stream.Write(&count, 4, 0);

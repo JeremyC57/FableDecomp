@@ -1,0 +1,9 @@
+--- a/rebuild/src/compiled/00/a5/STLvector_resize_00a55670.cpp
++++ b/rebuild/src/compiled/00/a5/STLvector_resize_00a55670.cpp
+@@ -52,5 +52,5 @@
+ }
+ 
+-template <class _Tp>
++template <class _Tp> class allocator; template <class _Tp, class _Alloc = allocator<_Tp> >
+ class vector {
+ public:

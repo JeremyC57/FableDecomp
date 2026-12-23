@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentLookupTexture_CEnvironmentLookupTexture_00885f50.cpp
++++ b/rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentLookupTexture_CEnvironmentLookupTexture_00885f50.cpp
+@@ -72,5 +72,5 @@
+     void Uninitialise();                            // 0x009F2E20
+     bool LoadFromBitmapFileToPreallocatedSurface(const CWideString& filename, unsigned long flags);   // 0x009F2DD0
+-    void CopyToMemory(void* destination, long pitch);   // 0x009F3520
++    void CopyToMemoryAutoUnswizzle(void* destination, long pitch);   // 0x009F3520
+ public:
+     bool InitialiseAsImage(const C2DExtentsI&, const CPixelFormat&, bool);   // 0x009F3230
+@@ -104,5 +104,5 @@
+         Pitch = extents.X * 4;
+         Data = (unsigned char*)operator new[](Pitch * extents.Y);
+-        surface.CopyToMemory(Data, Pitch);
++        surface.CopyToMemoryAutoUnswizzle(Data, Pitch);
+     }
+ }

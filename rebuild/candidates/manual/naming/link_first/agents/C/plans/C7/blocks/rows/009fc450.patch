@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/9f/CResource_SetAsLRU_009fc450.cpp
++++ b/rebuild/src/compiled/00/9f/CResource_SetAsLRU_009fc450.cpp
+@@ -1,4 +1,4 @@
+ // CResource::SetAsLRU() -- move a listed resource to the least-recently-used end: unlink it, then relink it right after its list's head sentinel
+-// Leaf: SetAsLRU
++// Leaf: ?SetAsLRU@CResource@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FC450, length 78 bytes (+2 int3 padding).
+ // Retail bytes:  mov eax,[ecx+8] ; test eax,eax ; je R ; mov eax,[ecx+10h] ; test eax,eax ; je L ; mov edx,[ecx+0Ch] ;
+@@ -15,4 +15,5 @@
+ // Shape: the landed ListRemove (0x009FBFB0) and ListInsert (0x009FBF90) bodies inlined; ResourceList is re-read after
+ // the unlink.
++#define FABLE_RETAIL_CRESOURCE_HPORT_009FC450
+ #include "engine/CResource.h"
+ #include "engine/CResourceList.h"
+@@ -38,13 +39,13 @@
+         }
+     }
+-    void SetAsLRU();
+ };
+ 
+-void CResource_Methods::SetAsLRU()
++void CResource::SetAsLRU()
+ {
+-    if (this->ResourceList) {
+-        ListRemove();
+-        CResource* head = reinterpret_cast<CResource*>(this->ResourceList->Head);
+-        ListInsert(head, head->NextResource);
++    CResource_Methods* const self = (CResource_Methods*)this;
++    if (self->ResourceList) {
++        self->ListRemove();
++        CResource* head = reinterpret_cast<CResource*>(self->ResourceList->Head);
++        self->ListInsert(head, head->NextResource);
+     }
+ }
+\ No newline at end of file

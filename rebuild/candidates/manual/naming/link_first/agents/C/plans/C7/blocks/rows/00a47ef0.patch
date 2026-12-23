@@ -1,0 +1,56 @@
+--- a/rebuild/src/compiled/00/a4/CGuiControlTreePane_SortTreeRecursively_00a47ef0.cpp
++++ b/rebuild/src/compiled/00/a4/CGuiControlTreePane_SortTreeRecursively_00a47ef0.cpp
+@@ -1,4 +1,2 @@
+-#include "rebuild_abi.h"
+-// Leaf: ?dtor_00a47ef0@@YIXPAUTreeList@@@Z
+ // Name: dtor_00a47ef0 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+@@ -8,5 +6,4 @@
+ //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+ //   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+-
+ // Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
+ // __fastcall (modeled as __fastcall this-only), void return.
+@@ -17,36 +14,7 @@
+ // the empty (self-referential) state, then frees the head node itself.
+ // Callee 0x7c8114 is operator delete.
+-
+-class TreeNode
+-{ public:
+-    TreeNode* next;   // +0x0
+-    TreeNode* prev;   // +0x4
+-};
+-
+-struct TreeList
+-{
+-    TreeNode* head;   // +0x0
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void FABLE_FASTCALL dtor_00a47ef0(TreeList* thisptr)
+-{
+-    TreeNode* head = thisptr->head;   // mov eax,[edi]
+-    TreeNode* cur = head->next;       // mov esi,[eax]
+-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
+-    {
+-        TreeNode* n = cur;            // mov eax,esi
+-        cur = cur->next;              // mov esi,[esi]
+-        free(n);    // push eax / call
+-    }
+-
+-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
+-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
+-
+-    TreeNode* h = thisptr->head;      // mov edi,[edi]
+-    if (h != 0)                       // test edi,edi / je
+-    {
+-        free(h);    // push edi / call
+-    }
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++class CSteeringAgent;
++typedef std::vector<const CSteeringAgent*, std::allocator<const CSteeringAgent*> > CAgentVector;   // CNavigatorExternalInterface::AgentLists 0x013D2834 (Ego_r.pdb)
++template std::_List_base<CAgentVector*, std::allocator<CAgentVector*> >::~_List_base();

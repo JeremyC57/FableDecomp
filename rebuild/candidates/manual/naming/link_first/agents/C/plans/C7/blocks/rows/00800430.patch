@@ -1,0 +1,16 @@
+--- a/rebuild/src/compiled/00/80/CPersistContextTransferableComponentC2DVector_TransferOut_00800430.cpp
++++ b/rebuild/src/compiled/00/80/CPersistContextTransferableComponentC2DVector_TransferOut_00800430.cpp
+@@ -22,5 +22,5 @@
+ template <class T> struct CPersistTraits {
+     T DefaultVal;
+-    void TransferOut(CPersistContext& context, CCharString& out, T* value);       // 0x009E7F00 for C2DVector
++    void TransferOut(CPersistContext& context, CCharString& out, T& value);       // 0x009E7F00 for C2DVector
+     void TransferIn(CPersistContext& context, CStringParser& parser, T* value);   // 0x009E81E0 for C2DVector
+ };
+@@ -41,5 +41,5 @@
+ {
+     CPersistTraits<T> traits;
+-    traits.TransferOut(context, out, TransferableValue);
++    traits.TransferOut(context, out, *TransferableValue);
+ }
+ 

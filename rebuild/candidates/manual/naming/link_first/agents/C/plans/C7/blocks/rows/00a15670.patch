@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/a1/CNavigatorManager_CNavigatorManager_00a15670.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorManager_CNavigatorManager_00a15670.cpp
+@@ -2,10 +2,8 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A15670, length 96 bytes.
+ // Callees: 0x00A373B0 (the base constructor; the manifest label is propagated), malloc @ 0x00BFEA0E. Vtable 0x0129CA84 names the class. Shape: `this` in esi, the two mallocs' stack cleanup merged into one `add esp,8`, `ret 0Ch`.
++#define FABLE_RETAIL_CCLASSFACTORY
++#include "engine/CClassFactory.h"
+ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-struct CNavigatorBase_00a373b0 {
+-    virtual void v00();
+-    unsigned char _body[0x18];
+-    CNavigatorBase_00a373b0(long mode);            // 0x00A373B0
+-};
++
+ struct IProvider_00a15670 {
+     virtual void v000(); virtual void v001();
+@@ -25,5 +23,5 @@
+ };
+ 
+-class CNavigatorManager : public CNavigatorBase_00a373b0 { public:   // vtable 0x0129CA84
++class CNavigatorManager : public CClassFactory { public:   // vtable 0x0129CA84
+     void*                 m_pOwner;                // +0x1c
+     long                  m_capacity;              // +0x20
+@@ -31,10 +29,10 @@
+     long                  m_28;                    // +0x28
+     CRetailList<0x10>     m_navigators;            // +0x2c
+-    CNavigatorManager(void* a, void* owner, IProvider_00a15670* provider);
++    CNavigatorManager(unsigned long a, unsigned long * owner, class CNavigatorManagerExternalInterface const & provider);
+ };
+ 
+-CNavigatorManager::CNavigatorManager(void* a, void* owner, IProvider_00a15670* provider)
+-    : CNavigatorBase_00a373b0(5), m_pOwner(owner), m_capacity(800), m_maps(CRetailAllocator()), m_navigators(CRetailAllocator())
+-{
++CNavigatorManager::CNavigatorManager(unsigned long a, unsigned long * owner, class CNavigatorManagerExternalInterface const & provider_)
++: CClassFactory((unsigned char)(5)), m_pOwner(owner), m_capacity(800), m_maps(CRetailAllocator()), m_navigators(CRetailAllocator())
++{ struct IProvider_00a15670 * provider = (struct IProvider_00a15670 *)&provider_;
+     m_28 = provider->GetValue();
+ }
+\ No newline at end of file

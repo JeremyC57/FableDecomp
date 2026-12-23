@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/9e/CConsole_SetHelpBarString_009eb2c0.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_SetHelpBarString_009eb2c0.cpp
+@@ -96,5 +96,5 @@
+     CCharString GetEntry() const { return CurrentEntry; }
+ };
+-struct CConsole_Retail {
++struct CConsole {
+     virtual void v00();
+     unsigned char  _maps[0x18];             // +0x04 KeyBindingMap, +0x10 StringBindingMap
+@@ -102,14 +102,14 @@
+     CBaseClassLine BackCommandLine;         // +0x2c
+     CCharString    HelpBarString;           // +0x3c
+-    CConsoleInputBase* FindInput(const CCharString& name);    // 0x009EB220
++    private: CConsoleInputBase* GetRegisteredConsoleInput(const CCharString& name); public:    // 0x009EB220
+     void SetHelpBarString();
+ };
+ 
+-void CConsole_Retail::SetHelpBarString()
++void CConsole::SetHelpBarString()
+ {
+     CStringParser parser(FrontCommandLine.GetEntry(), 0, CCharString(""), 0);
+     CParsedItem item;
+     if (parser.ReadNextItem(item) && item.Type == 2) {
+-        CConsoleInputBase* input = FindInput(item.GetString());
++        CConsoleInputBase* input = GetRegisteredConsoleInput(item.GetString());
+         if (!(parser.ReadNextItem(item) && item.Type == 1) || item.GetSymbol() == OPEN_BRACKET.GetData()[0]) {
+             if (input) {

@@ -1,0 +1,61 @@
+--- a/rebuild/src/compiled/00/9e/global_SortSElement16009e7e40_009e7e40.cpp
++++ b/rebuild/src/compiled/00/9e/global_SortSElement16009e7e40_009e7e40.cpp
+@@ -1,3 +1,4 @@
+ // SGI sort<SElement16*, Compare>(16-byte elements) -- introsort loop @ 0x009E7D30 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
++// Leaf: ??$sort@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E7E40, oracle length 115 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -11,38 +12,16 @@
+ // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+ // propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
+-#include "fable_compiler.h"
+-struct SElement16 {
+-    unsigned char _body[0x10];
+-};
+-
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-template<class Size> inline Size Lg(Size n)
+-{
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-
+-void __fastcall IntrosortLoop_009e7d30(SElement16* first, SElement16* last, SElement16* valueType, long depthLimit, SCompare comp);   // 0x009E7D30
+-void __fastcall InsertionSort_009e7590(SElement16* first, SElement16* last, SCompare comp);   // 0x009E7590
+-void __fastcall UnguardedInsertionSortAux_009e6d10(SElement16* first, SElement16* last, SElement16* valueType, SCompare comp);   // 0x009E6D10
+-FABLE_FORCEINLINE void FinalInsertionSort(SElement16* first, SElement16* last, SCompare comp)
+-{
+-    if (last - first > 16) {
+-        InsertionSort_009e7590(first, first + 16, comp);
+-        UnguardedInsertionSortAux_009e6d10(first + 16, last, (SElement16*)0, comp);
+-    }
+-    else
+-        InsertionSort_009e7590(first, last, comp);
+-}
+-void __fastcall Sort_SElement16_009e7e40(SElement16* first, SElement16* last, SCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_009e7d30(first, last, (SElement16*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++// Form (link names): explicit instantiation of the shared STLport 4.6 header body on the element and comparator of the PDB; the comments above describe the local models it replaced.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
++#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
++typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> TElem;
++typedef CCompareString<CSymbolMap::CSymbolInfo> TLess;
++template void __fastcall std::sort(TElem*, TElem*, TLess);

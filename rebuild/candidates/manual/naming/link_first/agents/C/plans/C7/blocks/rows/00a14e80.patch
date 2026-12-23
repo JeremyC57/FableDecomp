@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/a1/CNavigatorManager_IsNavigationMapLoaded_00a14e80.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorManager_IsNavigationMapLoaded_00a14e80.cpp
+@@ -11,4 +11,6 @@
+ // build, hence the retail-offset view.
+ 
++#define FABLE_RETAIL_CNAVIGATORMANAGER_HPORT_00A14E80
++#include "engine/CNavigatorManager.h"
+ struct CNavQuadTreeMapNode {
+     CNavQuadTreeMapNode* Next;          // +0x00
+@@ -22,10 +24,10 @@
+     unsigned char        _pad_0x00[0x24];
+     CNavQuadTreeMapNode* QuadTrees_Head;   // +0x24 list sentinel (PDB +0x30)
+-    bool IsNavigationMapLoaded(long mapIndex);
+ };
+ 
+-bool CNavigatorManager_Retail::IsNavigationMapLoaded(long mapIndex)
++bool CNavigatorManager::IsNavigationMapLoaded(long mapIndex) const
+ {
+-    CNavQuadTreeMapNode* head = this->QuadTrees_Head;
++    CNavigatorManager_Retail* const self = (CNavigatorManager_Retail*)this;
++    CNavQuadTreeMapNode* head = self->QuadTrees_Head;
+     for (CNavQuadTreeMapNode* node = head->Next; node != head; node = node->Next) {
+         if (node->Index == mapIndex)
