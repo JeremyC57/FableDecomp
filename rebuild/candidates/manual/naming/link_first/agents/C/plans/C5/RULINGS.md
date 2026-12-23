@@ -7,3 +7,5 @@
 6. 0x00BC64F0 with 0x00BC67D0: one unit, after B has released 0x00BC67D0.
 7. The CreateFile0 / CreateFile1 lines of descriptive_names.tsv are removed in the kit that names CFileManager's methods.
 8. Fault in the blocks (found by builder CB2, 2026-12-23): the class table switch also hides a non-virtual overload that the switch does not declare again. CEngineResourceManager.h: `FrameEnd()` (put back in C_COMP_1). CEngineInternalPrimitiveMeshBase.h: `GetBoundingSphereRadiusWorldSpace() const` (to be put back in C_IPRIM). CNavigatorAStar.h: two `CalculateNavigableWidthOfLine` (open; put them back in the kit that uses the block).
+9. engine/CGraphicFrame.h is free since 2026-12-23 and claimed by C: add-only opt-in for 0x00B2B820; B_OWN_4 comes on top later.
+10. 0x009B0470 (from B): the class table of CDefinitionManager 0x0129B28C has three slots, HEAD's local model writes one (?v00@CResourceList). The third is _purecall: InitAndCompile is pure (both PDBs have the overrides). CResourceList needs the virtual destructor and HandleFailedAllocation, CDefinitionManager the virtual destructor and a pure InitAndCompile. B's plan O2_12 gives 0x009B02E0 the same table.

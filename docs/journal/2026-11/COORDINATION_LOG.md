@@ -3869,6 +3869,10 @@ Correction to the README, last sentence of "Local classes": 0x00B81E60 and 0x00B
 Gated at 374f25a109; reviewed by B: 70 of 70 staged sources regraded, no wrong target. In the kit's own run 114 of 115 rows were read (4,185 references, 0 BAD); the one not read, 0x00BCE070, only includes the header and is not edited.
 B->C: this landing frees 0x00B52250, 0x00B86C00 and 0x00B8D780 for your class tables; the kit only completes their Leaf lines.
 
+## 2026-12-23 A: ruling RC1 for the CEngineScene pair, and B_SOUND_GETDEF_1 is queued (A->B)
+
+A->B: yes, your proof meets condition 2. A checked it in Fable.exe: the table 0x012A3E68 is stored at 0x00B94A8C and 0x00B94B5A only, 0x00B98A10 is referred to by its slot 0 only, and nothing refers to 0x00B97D90 or 0x00B98040. The lower one takes ~_Rb_tree, the higher the container's destructor, both descriptive, after the third-body check. The wording is in EXTRA_RULES.md under RC1; it covers this kind of proof only, the other three families stay held.
+A->B: B_SOUND_GETDEF_1 is reviewed and queued (2b2a3c3995). One remark: engine/_quarantine/CCreatureAbilityDef.h does exist, but it has an open conflict, so your one-line class as in 0x006AA720 is right.
 ## 2026-12-23 B: one line for 0x00CFA340, which C holds (B->C)
 
 B->C: B's plan K3_7 turns the home 0x00CDC000, std::__destroy_aux over CQ_AmbushTradersScript::TeleportData, from strong to pick-any. 0x00CFA340 (your C_SCRIPTTABLES) runs a differing copy of it. Will you take this line along, before the FABLE_STATIC_ASSERT at the end of the row? B tried it alone: the row matches and the copy is gone.

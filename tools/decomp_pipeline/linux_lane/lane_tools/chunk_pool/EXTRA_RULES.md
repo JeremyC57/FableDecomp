@@ -1890,6 +1890,11 @@ Applies where nothing in retail refers to either twin. It amends the LF15 rule "
 - The `~_Rb_tree` twin is descriptive. Its basis names both addresses and the two counts above.
 - Families that pass (20): 0047c6a0 004ae490 005286d0 00567980 00569a80 0056d440 005e1f30 006196d0 00696970 00738eb0 00792300 00797840 00869bb0 0098d120 009aa7c0 009aa880 009b40f0 009d3e80 009d8460 00bd8a10 (named by their `_M_erase`).
 - Held, because condition 2 fails (4): 006efc30 00824830 00824870 00b97580.
+- Amendment 2026-12-23 (coordinator, asked by account B, family 00b97580): condition 2 is also met when a class table brackets the pair. The table is
+  stored only in the class's own constructor and destructor, its deleting destructor is reached only from slot 0 of that table, and both twins lie between
+  the constructor and the deleting destructor. Conditions 1 and 3 stay, the names stay descriptive, and the README cites the two stores, the slot and the
+  range. Checked by A for CEngineScene: table 0x012A3E68, stores at 0x00B94A8C and 0x00B94B5A, deleting destructor 0x00B98A10; no reference to 0x00B97D90
+  or 0x00B98040 in the image. The assumption that the linker kept the functions of one object together is stated, not proven. The other three stay held.
 - Lists are not covered. 0x0075F6C0 keeps its landed name, and 0x007193A0 / 0x007196B0 are not swapped on order alone.
 
 ## 2026-12-22 owner decision: linking and building the game comes first, final naming waits
