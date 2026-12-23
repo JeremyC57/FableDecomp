@@ -1,0 +1,5 @@
+# leaf ??0CAIStateGroup_MinionSitOutside@@QAE@XZ  source_a=yes  
+EQ	EQ	00902122	c	pickany	18	18	n	n	??0CAIStateGroup_MinionSitOnSeat@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAIStateGroup_MinionSitOnSeat@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCAIStateGroup_MinionSitOnSeat@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCAIStateGroup_MinionSitOutside@@UAEPAXI@Z

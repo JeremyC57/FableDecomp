@@ -1,0 +1,3 @@
+008fe4c3.obj ??_7CAIStateGroup_MinionWalkToMarker@@6B@ retail 0128a84c slots 14 OK notes 0
+  0 OK 009014fe ??_ECAIStateGroup_MinionWalkToMarker@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

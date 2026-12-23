@@ -11,4 +11,11 @@ namespace std { template<class T> class allocator {}; template<class V,class T,c
 class CThing; class CBaseIntelligentPointer { public: virtual ~CBaseIntelligentPointer(); CBaseIntelligentPointer(); void* PData; }; template<class T> class CIntelligentPointer:public CBaseIntelligentPointer {};
 enum EHeroAbility {}; enum EButtonHeldState {};
 class CWillButtonHelperTimer { public: long ButtonHeldDownTimer,WillAccumulatedLevel; CIntelligentPointer<CThing> PCreature; EHeroAbility MyAbility; EButtonHeldState CurrentState; std::vector<float> WillPowerUpAccumulatedTimings; float MaxNumberLevels,CurMaxLevels; bool WillIncrementedFlag,UpdateAccLevel,IsAICasting,IsAIHoldingDown; long LevelToCast; ~CWillButtonHelperTimer(); };
-CWillButtonHelperTimer::~CWillButtonHelperTimer() {}
+inline CWillButtonHelperTimer::~CWillButtonHelperTimer() {}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceDestructor(CWillButtonHelperTimer& object) { object.CWillButtonHelperTimer::~CWillButtonHelperTimer(); }
+#pragma inline_depth()
+}

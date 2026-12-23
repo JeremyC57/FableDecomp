@@ -20,6 +20,13 @@ public:
     CAIStateGroup_LightWorkCandle();
 };
 
-CAIStateGroup_LightWorkCandle::CAIStateGroup_LightWorkCandle()
+inline CAIStateGroup_LightWorkCandle::CAIStateGroup_LightWorkCandle()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_LightWorkCandle(); }
+#pragma inline_depth()
 }

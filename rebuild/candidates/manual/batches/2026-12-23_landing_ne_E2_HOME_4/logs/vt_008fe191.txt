@@ -1,0 +1,3 @@
+008fe191.obj ??_7CAIStateGroup_HoverAllAroundTest@@6B@ retail 0128a2c0 slots 14 OK notes 0
+  0 OK 00900cd5 ??_ECAIStateGroup_HoverAllAroundTest@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

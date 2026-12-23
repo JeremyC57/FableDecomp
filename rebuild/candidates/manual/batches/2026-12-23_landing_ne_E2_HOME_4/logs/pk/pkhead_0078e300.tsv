@@ -1,0 +1,9 @@
+# leaf ??0PerCreatureInfo@CTCDivineWrath@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	004d67a6	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NEQ	NEQ	004d6915	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z

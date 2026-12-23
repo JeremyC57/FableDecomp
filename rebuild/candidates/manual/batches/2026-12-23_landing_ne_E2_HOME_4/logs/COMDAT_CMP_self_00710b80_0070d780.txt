@@ -1,0 +1,8 @@
+selection	2	2	same
+size	196	196	same
+value	0	0	same
+bytes	78c16ed3ed0811b7d21c9ecba4e1324db0d92b13	78c16ed3ed0811b7d21c9ecba4e1324db0d92b13	same
+relocs	2	2	same
+  reloc	+14	type 20	??0?$vector@FV?$allocator@F@std@@@std@@QAE@ABV01@@Z
+  reloc	+20	type 20	??0?$vector@VCTransitionBlendAlpha@@V?$allocator@VCTransitionBlendAlpha@@@std@@@std@@QAE@ABV01@@Z
+IDENTICAL

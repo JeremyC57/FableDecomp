@@ -17,7 +17,14 @@
 #define FABLE_RETAIL_CAISTATEGROUP_CREATURERANGEDCOMBATUSEWILLSHIELD_CTOR
 #include "engine/CAIStateGroup_CreatureRangedCombatUseWillShield.h"
 
-CAIStateGroup_CreatureRangedCombatUseWillShield::CAIStateGroup_CreatureRangedCombatUseWillShield()
+inline CAIStateGroup_CreatureRangedCombatUseWillShield::CAIStateGroup_CreatureRangedCombatUseWillShield()
     : CAIStateGroupBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_CreatureRangedCombatUseWillShield(); }
+#pragma inline_depth()
 }

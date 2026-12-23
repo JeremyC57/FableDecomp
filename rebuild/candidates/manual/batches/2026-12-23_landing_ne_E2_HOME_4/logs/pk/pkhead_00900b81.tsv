@@ -1,0 +1,4 @@
+# leaf ??0CAIStateGroup_MinionReactToCrimeFromSleep@@QAE@XZ  source_a=yes  
+EQ	EQ	008fd288	b,c	pickany	19	19	n	n	??1CAIStateGroupBase@@UAE@XZ
+NEQ	NEQ	008fe094	b	pickany	19	19	n	y	??1CAIStateGroup_MinionReactToCrime@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCAIStateGroup_MinionReactToCrimeFromSleep@@UAEPAXI@Z

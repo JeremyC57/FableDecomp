@@ -1,3 +1,4 @@
+// Leaf: ??0CAIStateGroup_BanditGossip@@QAE@XZ
 // CAIStateGroup_BanditGossip::CAIStateGroup_BanditGossip() -- base CAIStateGroupBase() then this class's vtable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008FD3F8, oracle length 18 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -18,7 +19,14 @@ struct CAIStateGroup_BanditGossip : CAIStateGroupBase {
     CAIStateGroup_BanditGossip();
 };
 
-CAIStateGroup_BanditGossip::CAIStateGroup_BanditGossip()
+inline CAIStateGroup_BanditGossip::CAIStateGroup_BanditGossip()
     : CAIStateGroupBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_BanditGossip(); }
+#pragma inline_depth()
 }

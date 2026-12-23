@@ -26,6 +26,13 @@ public:
     CAIStateGroup_VersusEnemyBase();
 };
 
-CAIStateGroup_VersusEnemyBase::CAIStateGroup_VersusEnemyBase()
+inline CAIStateGroup_VersusEnemyBase::CAIStateGroup_VersusEnemyBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_VersusEnemyBase(); }
+#pragma inline_depth()
 }

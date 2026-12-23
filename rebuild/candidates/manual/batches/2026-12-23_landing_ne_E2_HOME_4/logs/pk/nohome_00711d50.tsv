@@ -1,0 +1,6 @@
+??0?$_List_base@VCAnimSet@@@@QAE@ABV?$allocator@VCAnimSet@@@@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@VCAnimSet@@@@V?$allocator@U?$_List_node@VCAnimSet@@@@@@@@QAE@ABV?$allocator@U?$_List_node@VCAnimSet@@@@@@PAU?$_List_node@VCAnimSet@@@@@Z
+??0?$allocator@U?$_List_node@VCAnimSet@@@@@@QAE@XZ
+??0?$allocator@VCAnimSet@@@@QAE@XZ
+??0?$list@VCAnimSet@@@@QAE@ABV?$allocator@VCAnimSet@@@@@Z
+?allocate@?$allocator@U?$_List_node@VCAnimSet@@@@@@QAEPAU?$_List_node@VCAnimSet@@@@I@Z

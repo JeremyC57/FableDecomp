@@ -1,0 +1,3 @@
+008fef8b.obj ??_7CAIStateGroup_PerformAction@@6B@ retail 0128b398 slots 14 OK notes 0
+  0 OK 008fef9d ??_ECAIStateGroup_PerformAction@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

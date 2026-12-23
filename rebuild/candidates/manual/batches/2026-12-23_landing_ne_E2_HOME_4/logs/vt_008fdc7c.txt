@@ -1,0 +1,3 @@
+008fdc7c.obj ??_7CAIStateGroup_LookAtInterestingThings@@6B@ retail 01289bbc slots 14 OK notes 0
+  0 OK 009000a0 ??_ECAIStateGroup_LookAtInterestingThings@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

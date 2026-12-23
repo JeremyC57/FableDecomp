@@ -1,0 +1,3 @@
+008fe5b8.obj ??_7CAIStateGroup_Drunk@@6B@ retail 0128a9a4 slots 14 OK notes 0
+  0 OK 0090198e ??_ECAIStateGroup_Drunk@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

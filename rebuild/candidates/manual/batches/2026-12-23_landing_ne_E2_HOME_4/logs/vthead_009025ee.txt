@@ -1,0 +1,5 @@
+009025ee.obj ??_7CAIStateGroup_RockTroll@@6B@ retail 0128d0a0 slots 1 BAD notes 1
+  0 BAD 00902604 ??_ECAIStateGroup_RockTroll@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 0094d780 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 12, 1 emitted (our table is short)
+GATE2 BAD

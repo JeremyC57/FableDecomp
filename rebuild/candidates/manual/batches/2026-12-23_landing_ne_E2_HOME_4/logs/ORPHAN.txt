@@ -1,0 +1,1 @@
+orphan check: 0 symbols lose their last address

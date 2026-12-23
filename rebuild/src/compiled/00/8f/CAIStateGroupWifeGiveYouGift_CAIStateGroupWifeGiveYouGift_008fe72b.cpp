@@ -17,7 +17,14 @@
 #define FABLE_RETAIL_CAISTATEGROUP_WIFEGIVEYOUGIFT_CTOR
 #include "engine/CAIStateGroup_WifeGiveYouGift.h"
 
-CAIStateGroup_WifeGiveYouGift::CAIStateGroup_WifeGiveYouGift()
+inline CAIStateGroup_WifeGiveYouGift::CAIStateGroup_WifeGiveYouGift()
     : CAIStateGroupBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_WifeGiveYouGift(); }
+#pragma inline_depth()
 }

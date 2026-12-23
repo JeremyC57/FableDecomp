@@ -1,0 +1,3 @@
+009439d0.obj ??_7CAIFilterBase@CAIStateGroupBase@@6B@ retail 0128fd20 slots 1 BAD notes 0
+  0 BAD 00916a50 ??RCAIFilterBase@CAIStateGroupBase@@UBE_NPAVCThing@@@Z want ?Get@CAIFilterBase@@QAE_NXZ
+GATE2 BAD

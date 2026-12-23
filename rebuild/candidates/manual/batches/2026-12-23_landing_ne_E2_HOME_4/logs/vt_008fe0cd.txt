@@ -1,0 +1,3 @@
+008fe0cd.obj ??_7CAIStateGroup_MinionReactToApology@@6B@ retail 0128a19c slots 14 OK notes 0
+  0 OK 00900bd3 ??_ECAIStateGroup_MinionReactToApology@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

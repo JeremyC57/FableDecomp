@@ -1,0 +1,8 @@
+selection	2	2	same
+size	18	18	same
+value	0	0	same
+bytes	8b10958bbd264be6a44a4656b3359749dce4cf5a	8b10958bbd264be6a44a4656b3359749dce4cf5a	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CAIStateGroupBase@@QAE@XZ
+  reloc	+a	type 6	??_7CAIStateGroup_ChickenWander@@6B@
+IDENTICAL

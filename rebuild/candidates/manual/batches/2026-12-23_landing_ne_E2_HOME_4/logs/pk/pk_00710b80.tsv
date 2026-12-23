@@ -1,0 +1,21 @@
+# leaf ??0CAnimSet@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@F@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCTransitionBlendAlpha@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAFFV?$allocator@F@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCTransitionBlendAlpha@@V1@V?$allocator@VCTransitionBlendAlpha@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@F@std@@QAEXPAFI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCTransitionBlendAlpha@@@std@@QAEXPAVCTransitionBlendAlpha@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAF@std@@YAXPAF0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCTransitionBlendAlpha@@@std@@YAXPAVCTransitionBlendAlpha@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@FV?$allocator@F@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCTransitionBlendAlpha@@V?$allocator@VCTransitionBlendAlpha@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAFF@std@@YAXPAF00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCTransitionBlendAlpha@@@std@@YAXPAVCTransitionBlendAlpha@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAF@std@@YAXPAF0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCTransitionBlendAlpha@@V1@@std@@YAXPAVCTransitionBlendAlpha@@00@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@FV?$allocator@F@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCTransitionBlendAlpha@@@std@@YAXPAVCTransitionBlendAlpha@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCTransitionBlendAlpha@@V?$allocator@VCTransitionBlendAlpha@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?ReferenceConstructor@?A0x6057d11e@@YAPAXABVCAnimSet@@@Z

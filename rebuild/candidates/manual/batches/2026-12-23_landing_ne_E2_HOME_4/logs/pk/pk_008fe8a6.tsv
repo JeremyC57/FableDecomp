@@ -1,0 +1,5 @@
+# leaf ??0CAIStateGroup_SkillPractice@@QAE@XZ  source_a=yes  
+EQ	EQ	008fd288	b,c	pickany	19	19	n	n	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	y	??1CAIStateGroup_ApprenticeHero@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCAIStateGroup_SkillPractice@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?ReferenceConstructor@?A0xe9789108@@YAPAXXZ

@@ -1,0 +1,153 @@
+addr       parity           behav  name
+00710b80   RELOCATION_MATCH PASS   CAnimSet
+008fd255   RELOCATION_MATCH PASS   CAIStateGroupBase
+008fd532   RELOCATION_MATCH PASS   CAIStateGroup_MinionHasInformation
+008fd70d   RELOCATION_MATCH PASS   CAIStateGroup_Wander
+008fd7c7   RELOCATION_MATCH PASS   CAIStateGroup_ChickenBeg
+008fd9da   RELOCATION_MATCH PASS   CAIStateGroup_KidHurtSelfRunToMother
+008fde1b   RELOCATION_MATCH PASS   CAIStateGroup_StandStill
+008fe191   RELOCATION_MATCH PASS   CAIStateGroup_HoverAllAroundTest
+008fe29b   RELOCATION_MATCH PASS   CAIStateGroup_TestTestTest
+008fe5b8   RELOCATION_MATCH PASS   CAIStateGroup_Drunk
+008fe6e1   RELOCATION_MATCH PASS   CAIStateGroup_KrakenTentacleRise
+008fe818   RELOCATION_MATCH PASS   CAIStateGroup_MinionGuardGreetPlayer
+008feddb   RELOCATION_MATCH PASS   CAIStateGroup_MinionCuriosity
+008feded   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff19c   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff644   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff704   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ffb88   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009003f6   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900bd3   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900e90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0090194e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00901b37   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00901bf7   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 24
+  00710b80 RELOCATION_MATCH CAnimSet::??0CAnimSet@@QAE@ABV0@@Z
+  008fd255 RELOCATION_MATCH CAIStateGroupBase::??0CAIStateGroupBase@@QAE@XZ
+  008fd532 RELOCATION_MATCH CAIStateGroup_MinionHasInformation::??0CAIStateGroup_MinionHasInformation@@QAE@XZ
+  008fd70d RELOCATION_MATCH CAIStateGroup_Wander::??0CAIStateGroup_Wander@@QAE@XZ
+  008fd7c7 RELOCATION_MATCH CAIStateGroup_ChickenBeg::??0CAIStateGroup_ChickenBeg@@QAE@XZ
+  008fd9da RELOCATION_MATCH CAIStateGroup_KidHurtSelfRunToMother::??0CAIStateGroup_KidHurtSelfRunToMother@@QAE@XZ
+  008fde1b RELOCATION_MATCH CAIStateGroup_StandStill::??0CAIStateGroup_StandStill@@QAE@XZ
+  008fe191 RELOCATION_MATCH CAIStateGroup_HoverAllAroundTest::??0CAIStateGroup_HoverAllAroundTest@@QAE@XZ
+  008fe29b RELOCATION_MATCH CAIStateGroup_TestTestTest::??0CAIStateGroup_TestTestTest@@QAE@XZ
+  008fe5b8 RELOCATION_MATCH CAIStateGroup_Drunk::??0CAIStateGroup_Drunk@@QAE@XZ
+  008fe6e1 RELOCATION_MATCH CAIStateGroup_KrakenTentacleRise::??0CAIStateGroup_KrakenTentacleRise@@QAE@XZ
+  008fe818 RELOCATION_MATCH CAIStateGroup_MinionGuardGreetPlayer::??0CAIStateGroup_MinionGuardGreetPlayer@@QAE@XZ
+  008feddb RELOCATION_MATCH CAIStateGroup_MinionCuriosity::??0CAIStateGroup_MinionCuriosity@@QAE@XZ
+  008feded RELOCATION_MATCH CAIStateGroup_MinionCuriosity::??_GCAIStateGroup_MinionCuriosity@@UAEPAXI@Z
+  008ff19c RELOCATION_MATCH CAIStateGroup_MinionReactToAlert::??_GCAIStateGroup_MinionReactToAlert@@UAEPAXI@Z
+  008ff644 RELOCATION_MATCH CAIStateGroup_Guard::??_GCAIStateGroup_Guard@@UAEPAXI@Z
+  008ff704 RELOCATION_MATCH CAIStateGroup_WanderAroundInitialPos::??_GCAIStateGroup_WanderAroundInitialPos@@UAEPAXI@Z
+  008ffb88 RELOCATION_MATCH CAIStateGroup_KidWanderNearKids::??_GCAIStateGroup_KidWanderNearKids@@UAEPAXI@Z
+  009003f6 RELOCATION_MATCH CAIStateGroup_SeekPerceivedThing::??_GCAIStateGroup_SeekPerceivedThing@@UAEPAXI@Z
+  00900bd3 RELOCATION_MATCH CAIStateGroup_MinionReactToApology::??_GCAIStateGroup_MinionReactToApology@@UAEPAXI@Z
+  00900e90 RELOCATION_MATCH CAIStateGroup_CreatureRangedCombatUseWillShield::??_GCAIStateGroup_CreatureRangedCombatUseWillShield@@UAEPAXI@Z
+  0090194e RELOCATION_MATCH CAIStateGroup_Freeze::??_GCAIStateGroup_Freeze@@UAEPAXI@Z
+  00901b37 RELOCATION_MATCH CAIStateGroup_KrakenTentacleIdle::??_GCAIStateGroup_KrakenTentacleIdle@@UAEPAXI@Z
+  00901bf7 RELOCATION_MATCH CAIStateGroup_WifeGiveYouGift::??_GCAIStateGroup_WifeGiveYouGift@@UAEPAXI@Z
+addr       parity           behav  name
+007beb10   MATCH            PASS   GetType
+008fd459   RELOCATION_MATCH PASS   CAIStateGroup_MinionKidCalledToMother
+008fd5ce   RELOCATION_MATCH PASS   CAIStateGroup_MinionListenToStory
+008fd732   RELOCATION_MATCH PASS   CAIStateGroup_ChickenWander
+008fd880   RELOCATION_MATCH PASS   CAIStateGroup_BirdGroundWander
+008fdc7c   RELOCATION_MATCH PASS   CAIStateGroup_LookAtInterestingThings
+008fde40   RELOCATION_MATCH PASS   CAIStateGroup_BalverineWander
+008fe227   RELOCATION_MATCH PASS   CAIStateGroup_MinionMotherConsoleChild
+008fe4c3   RELOCATION_MATCH PASS   CAIStateGroup_MinionWalkToMarker
+008fe697   RELOCATION_MATCH PASS   CAIStateGroup_KrakenAttack
+008fe706   RELOCATION_MATCH PASS   CAIStateGroup_KrakenTentacleAttack
+008fe83d   RELOCATION_MATCH PASS   CAIStateGroup_MinionGuardBribed
+008fef8b   RELOCATION_MATCH PASS   CAIStateGroup_PerformAction
+008fef6f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff1dc   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff684   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff7c4   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ffc5c   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900484   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900cd5   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900ed0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0090198e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00901b77   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00901d37   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 24
+  007beb10 MATCH NEntityEvents::CEventShotStruck::?GetType@CEventShotStruck@NEntityEvents@@UBE?AW4EEventType@2@XZ
+  008fd459 RELOCATION_MATCH CAIStateGroup_MinionKidCalledToMother::??0CAIStateGroup_MinionKidCalledToMother@@QAE@XZ
+  008fd5ce RELOCATION_MATCH CAIStateGroup_MinionListenToStory::??0CAIStateGroup_MinionListenToStory@@QAE@XZ
+  008fd732 RELOCATION_MATCH CAIStateGroup_ChickenWander::??0CAIStateGroup_ChickenWander@@QAE@XZ
+  008fd880 RELOCATION_MATCH CAIStateGroup_BirdGroundWander::??0CAIStateGroup_BirdGroundWander@@QAE@XZ
+  008fdc7c RELOCATION_MATCH CAIStateGroup_LookAtInterestingThings::??0CAIStateGroup_LookAtInterestingThings@@QAE@XZ
+  008fde40 RELOCATION_MATCH CAIStateGroup_BalverineWander::??0CAIStateGroup_BalverineWander@@QAE@XZ
+  008fe227 RELOCATION_MATCH CAIStateGroup_MinionMotherConsoleChild::??0CAIStateGroup_MinionMotherConsoleChild@@QAE@XZ
+  008fe4c3 RELOCATION_MATCH CAIStateGroup_MinionWalkToMarker::??0CAIStateGroup_MinionWalkToMarker@@QAE@XZ
+  008fe697 RELOCATION_MATCH CAIStateGroup_KrakenAttack::??0CAIStateGroup_KrakenAttack@@QAE@XZ
+  008fe706 RELOCATION_MATCH CAIStateGroup_KrakenTentacleAttack::??0CAIStateGroup_KrakenTentacleAttack@@QAE@XZ
+  008fe83d RELOCATION_MATCH CAIStateGroup_MinionGuardBribed::??0CAIStateGroup_MinionGuardBribed@@QAE@XZ
+  008fef8b RELOCATION_MATCH CAIStateGroup_PerformAction::??0CAIStateGroup_PerformAction@@QAE@XZ
+  008fef6f RELOCATION_MATCH CAIStateGroup_MinionKidCalledToMother::??_GCAIStateGroup_MinionKidCalledToMother@@UAEPAXI@Z
+  008ff1dc RELOCATION_MATCH CAIStateGroup_MinionHasInformation::??_GCAIStateGroup_MinionHasInformation@@UAEPAXI@Z
+  008ff684 RELOCATION_MATCH CAIStateGroup_Wander::??_GCAIStateGroup_Wander@@UAEPAXI@Z
+  008ff7c4 RELOCATION_MATCH CAIStateGroup_ChickenBeg::??_GCAIStateGroup_ChickenBeg@@UAEPAXI@Z
+  008ffc5c RELOCATION_MATCH CAIStateGroup_KidHurtSelfRunToMother::??_GCAIStateGroup_KidHurtSelfRunToMother@@UAEPAXI@Z
+  00900484 RELOCATION_MATCH CAIStateGroup_StandStill::??_GCAIStateGroup_StandStill@@UAEPAXI@Z
+  00900cd5 RELOCATION_MATCH CAIStateGroup_HoverAllAroundTest::??_GCAIStateGroup_HoverAllAroundTest@@UAEPAXI@Z
+  00900ed0 RELOCATION_MATCH CAIStateGroup_TestTestTest::??_GCAIStateGroup_TestTestTest@@UAEPAXI@Z
+  0090198e RELOCATION_MATCH CAIStateGroup_Drunk::??_GCAIStateGroup_Drunk@@UAEPAXI@Z
+  00901b77 RELOCATION_MATCH CAIStateGroup_KrakenTentacleRise::??_GCAIStateGroup_KrakenTentacleRise@@UAEPAXI@Z
+  00901d37 RELOCATION_MATCH CAIStateGroup_MinionGuardGreetPlayer::??_GCAIStateGroup_MinionGuardGreetPlayer@@UAEPAXI@Z
+addr       parity           behav  name
+008ab2b0   RELOCATION_MATCH PASS   Reset
+008fd50d   RELOCATION_MATCH PASS   CAIStateGroup_MinionReactToAlert
+008fd6e8   RELOCATION_MATCH PASS   CAIStateGroup_Guard
+008fd757   RELOCATION_MATCH PASS   CAIStateGroup_WanderAroundInitialPos
+008fd98c   RELOCATION_MATCH PASS   CAIStateGroup_KidWanderNearKids
+008fdde3   RELOCATION_MATCH PASS   CAIStateGroup_SeekPerceivedThing
+008fe0cd   RELOCATION_MATCH PASS   CAIStateGroup_MinionReactToApology
+008fe272   RELOCATION_MATCH PASS   CAIStateGroup_CreatureRangedCombatUseWillShield
+008fe593   RELOCATION_MATCH PASS   CAIStateGroup_Freeze
+008fe6bc   RELOCATION_MATCH PASS   CAIStateGroup_KrakenTentacleIdle
+008fe72b   RELOCATION_MATCH PASS   CAIStateGroup_WifeGiveYouGift
+008fec6b   RELOCATION_MATCH PASS   CAIStateGroup_MinionReactToPlayerInteraction
+008fec80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008fef9d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff33e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff6c4   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff8f2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009000a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009004c4   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900e02   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009014fe   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00901af7   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00901bb7   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00901d77   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 24
+  008ab2b0 RELOCATION_MATCH CCountedPointer<CScriptGameResourceObjectMovieBase>::?Reset@?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAEXPAVCScriptGameResourceObjectMovieBase@@@Z
+  008fd50d RELOCATION_MATCH CAIStateGroup_MinionReactToAlert::??0CAIStateGroup_MinionReactToAlert@@QAE@XZ
+  008fd6e8 RELOCATION_MATCH CAIStateGroup_Guard::??0CAIStateGroup_Guard@@QAE@XZ
+  008fd757 RELOCATION_MATCH CAIStateGroup_WanderAroundInitialPos::??0CAIStateGroup_WanderAroundInitialPos@@QAE@XZ
+  008fd98c RELOCATION_MATCH CAIStateGroup_KidWanderNearKids::??0CAIStateGroup_KidWanderNearKids@@QAE@XZ
+  008fdde3 RELOCATION_MATCH CAIStateGroup_SeekPerceivedThing::??0CAIStateGroup_SeekPerceivedThing@@QAE@XZ
+  008fe0cd RELOCATION_MATCH CAIStateGroup_MinionReactToApology::??0CAIStateGroup_MinionReactToApology@@QAE@XZ
+  008fe272 RELOCATION_MATCH CAIStateGroup_CreatureRangedCombatUseWillShield::??0CAIStateGroup_CreatureRangedCombatUseWillShield@@QAE@XZ
+  008fe593 RELOCATION_MATCH CAIStateGroup_Freeze::??0CAIStateGroup_Freeze@@QAE@XZ
+  008fe6bc RELOCATION_MATCH CAIStateGroup_KrakenTentacleIdle::??0CAIStateGroup_KrakenTentacleIdle@@QAE@XZ
+  008fe72b RELOCATION_MATCH CAIStateGroup_WifeGiveYouGift::??0CAIStateGroup_WifeGiveYouGift@@QAE@XZ
+  008fec6b RELOCATION_MATCH CAIStateGroup_MinionReactToPlayerInteraction::??0CAIStateGroup_MinionReactToPlayerInteraction@@QAE@XZ
+  008fec80 RELOCATION_MATCH CAIStateGroup_MinionReactToPlayerInteraction::??_GCAIStateGroup_MinionReactToPlayerInteraction@@UAEPAXI@Z
+  008fef9d RELOCATION_MATCH CAIStateGroup_PerformAction::??_GCAIStateGroup_PerformAction@@UAEPAXI@Z
+  008ff33e RELOCATION_MATCH CAIStateGroup_MinionListenToStory::??_GCAIStateGroup_MinionListenToStory@@UAEPAXI@Z
+  008ff6c4 RELOCATION_MATCH CAIStateGroup_ChickenWander::??_GCAIStateGroup_ChickenWander@@UAEPAXI@Z
+  008ff8f2 RELOCATION_MATCH CAIStateGroup_BirdGroundWander::??_GCAIStateGroup_BirdGroundWander@@UAEPAXI@Z
+  009000a0 RELOCATION_MATCH CAIStateGroup_LookAtInterestingThings::??_GCAIStateGroup_LookAtInterestingThings@@UAEPAXI@Z
+  009004c4 RELOCATION_MATCH CAIStateGroup_BalverineWander::??_GCAIStateGroup_BalverineWander@@UAEPAXI@Z
+  00900e02 RELOCATION_MATCH CAIStateGroup_MinionMotherConsoleChild::??_GCAIStateGroup_MinionMotherConsoleChild@@UAEPAXI@Z
+  009014fe RELOCATION_MATCH CAIStateGroup_MinionWalkToMarker::??_GCAIStateGroup_MinionWalkToMarker@@UAEPAXI@Z
+  00901af7 RELOCATION_MATCH CAIStateGroup_KrakenAttack::??_GCAIStateGroup_KrakenAttack@@UAEPAXI@Z
+  00901bb7 RELOCATION_MATCH CAIStateGroup_KrakenTentacleAttack::??_GCAIStateGroup_KrakenTentacleAttack@@UAEPAXI@Z
+  00901d77 RELOCATION_MATCH CAIStateGroup_MinionGuardBribed::??_GCAIStateGroup_MinionGuardBribed@@UAEPAXI@Z

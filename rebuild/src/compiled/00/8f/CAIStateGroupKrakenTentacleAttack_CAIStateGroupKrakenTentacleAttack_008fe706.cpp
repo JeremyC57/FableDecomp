@@ -25,7 +25,14 @@ protected:
 };
 FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_KrakenTentacleAttack) == 0x14);
 
-CAIStateGroup_KrakenTentacleAttack::CAIStateGroup_KrakenTentacleAttack()
+inline CAIStateGroup_KrakenTentacleAttack::CAIStateGroup_KrakenTentacleAttack()
     : CAIStateGroupBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_KrakenTentacleAttack(); }
+#pragma inline_depth()
 }

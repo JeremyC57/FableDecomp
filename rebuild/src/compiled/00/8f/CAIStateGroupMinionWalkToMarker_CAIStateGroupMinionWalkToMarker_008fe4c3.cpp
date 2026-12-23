@@ -25,7 +25,14 @@ protected:
 };
 FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionWalkToMarker) == 0x14);
 
-CAIStateGroup_MinionWalkToMarker::CAIStateGroup_MinionWalkToMarker()
+inline CAIStateGroup_MinionWalkToMarker::CAIStateGroup_MinionWalkToMarker()
     : CAIStateGroupBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_MinionWalkToMarker(); }
+#pragma inline_depth()
 }

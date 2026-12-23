@@ -26,7 +26,14 @@ public:
     long                                                DebugGraphicsBlue;  // +0x20
 };
 
-CPhysicsCollisionPointsObject::~CPhysicsCollisionPointsObject()
+inline CPhysicsCollisionPointsObject::~CPhysicsCollisionPointsObject()
 {
 }
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceDestructor(NCameraModes::CPhysicsCollisionPointsObject& object) { object.NCameraModes::CPhysicsCollisionPointsObject::~CPhysicsCollisionPointsObject(); }
+#pragma inline_depth()
 }

@@ -23,7 +23,14 @@ public:
 };
 FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_Wander) == 0x14);
 
-CAIStateGroup_Wander::CAIStateGroup_Wander()
+inline CAIStateGroup_Wander::CAIStateGroup_Wander()
     : CAIStateGroupBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_Wander(); }
+#pragma inline_depth()
 }

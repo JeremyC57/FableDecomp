@@ -1,0 +1,5 @@
+00902122.obj ??_7CAIStateGroup_MinionSitOnSeat@@6B@ retail 0128cfbc slots 1 BAD notes 1
+  0 BAD 00902140 ??_ECAIStateGroup_MinionSitOnSeat@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 0090f690 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 16, 1 emitted (our table is short)
+GATE2 BAD

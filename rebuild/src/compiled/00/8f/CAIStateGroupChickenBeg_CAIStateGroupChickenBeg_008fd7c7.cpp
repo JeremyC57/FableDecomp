@@ -17,7 +17,14 @@
 #define FABLE_RETAIL_CAISTATEGROUP_CHICKENBEG_CTOR
 #include "engine/CAIStateGroup_ChickenBeg.h"
 
-CAIStateGroup_ChickenBeg::CAIStateGroup_ChickenBeg()
+inline CAIStateGroup_ChickenBeg::CAIStateGroup_ChickenBeg()
     : CAIStateGroupBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_ChickenBeg(); }
+#pragma inline_depth()
 }

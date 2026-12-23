@@ -1,0 +1,8 @@
+selection	2	2	same
+size	29	29	same
+value	0	0	same
+bytes	76cf2ea1dc1a0646cad787efeae35ad9ec533f3d	76cf2ea1dc1a0646cad787efeae35ad9ec533f3d	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CResource@@QAE@XZ
+  reloc	+15	type 6	??_7CShoveHaPennyRegionDef@@6B@
+IDENTICAL

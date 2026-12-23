@@ -17,7 +17,14 @@
 #define FABLE_RETAIL_CAISTATEGROUP_MINIONHASINFORMATION_CTOR
 #include "engine/CAIStateGroup_MinionHasInformation.h"
 
-CAIStateGroup_MinionHasInformation::CAIStateGroup_MinionHasInformation()
+inline CAIStateGroup_MinionHasInformation::CAIStateGroup_MinionHasInformation()
     : CAIStateGroupBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_MinionHasInformation(); }
+#pragma inline_depth()
 }

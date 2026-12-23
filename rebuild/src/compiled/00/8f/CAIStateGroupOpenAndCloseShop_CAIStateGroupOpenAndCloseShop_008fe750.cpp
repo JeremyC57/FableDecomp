@@ -28,7 +28,14 @@ public:
 };
 FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_OpenAndCloseShop) == 0x18);
 
-CAIStateGroup_OpenAndCloseShop::CAIStateGroup_OpenAndCloseShop()
+inline CAIStateGroup_OpenAndCloseShop::CAIStateGroup_OpenAndCloseShop()
     : CAIStateGroupBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_OpenAndCloseShop(); }
+#pragma inline_depth()
 }

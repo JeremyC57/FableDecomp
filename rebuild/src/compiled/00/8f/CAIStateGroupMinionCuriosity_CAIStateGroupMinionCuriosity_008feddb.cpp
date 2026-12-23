@@ -26,7 +26,14 @@ public:
 };
 FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionCuriosity) == 0x20);
 
-CAIStateGroup_MinionCuriosity::CAIStateGroup_MinionCuriosity()
+inline CAIStateGroup_MinionCuriosity::CAIStateGroup_MinionCuriosity()
     : CAIStateGroupBase()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CAIStateGroup_MinionCuriosity(); }
+#pragma inline_depth()
 }

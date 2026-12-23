@@ -1,0 +1,169 @@
+addr       parity           behav  name
+00711d50   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+00711d50   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+00711d50   RELOCATION_MATCH PASS   CDelayedAnimation
+00793940   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+00793940   WARN SHARED_HEADER_AVAILABLE CTCUnholyPower (engine/CTCUnholyPower.h)
+00793940   RELOCATION_MATCH PASS   PerCreatureInfo
+0082c370   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0082c370   WARN SHARED_HEADER_AVAILABLE CMiniMapDisplay (engine/CMiniMapDisplay.h)
+0082c370   WARN SHARED_HEADER_AVAILABLE CMarkerInfo (engine/CMarkerInfo.h)
+0082c370   RELOCATION_MATCH PASS   CMarkerInfo
+008fd3f8   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+008fd3f8   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BanditGossip (engine/CAIStateGroup_BanditGossip.h)
+008fd3f8   RELOCATION_MATCH PASS   CAIStateGroup_BanditGossip
+008fe8a6   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ApprenticeHero (engine/CAIStateGroup_ApprenticeHero.h)
+008fe8a6   RELOCATION_MATCH PASS   CAIStateGroup_SkillPractice
+008ff2bb   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_UsesSeat (engine/CAIStateGroup_UsesSeat.h)
+008ff2bb   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitOnSeatBase (engine/CAIStateGroup_MinionSitOnSeatBase.h)
+008ff2bb   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitAtInn (engine/CAIStateGroup_MinionSitAtInn.h)
+008ff2bb   RELOCATION_MATCH PASS   CAIStateGroup_MinionSitAtInn
+008ff720   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EnemyCreatureBase (engine/CAIStateGroup_EnemyCreatureBase.h)
+008ff720   RELOCATION_MATCH PASS   CAIStateGroup_EnemyCreatureBase
+008ff9c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearbyBase (engine/CAIStateGroup_MeleeCombatNearbyBase.h)
+008ff9c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose (engine/CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose.h)
+008ff9c0   RELOCATION_MATCH PASS   CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose
+0090035d   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_TrollBase (engine/CAIStateGroup_TrollBase.h)
+0090035d   RELOCATION_MATCH PASS   CAIStateGroup_TrollBase
+00900b41   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00900b41   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToCrime (engine/CAIStateGroup_MinionReactToCrime.h)
+00900b41   RELOCATION_MATCH PASS   CAIStateGroup_MinionReactToCrime
+009011b8   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_DeedReactionRoot (engine/CAIStateGroup_DeedReactionRoot.h)
+009011b8   RELOCATION_MATCH PASS   CAIStateGroup_DeedReactionRootFromSleep
+009019ea   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EatAtTable (engine/CAIStateGroup_EatAtTable.h)
+009019ea   RELOCATION_MATCH PASS   CAIStateGroup_EatAtTavern
+0090233c   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearbyBase (engine/CAIStateGroup_MeleeCombatNearbyBase.h)
+0090233c   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearby (engine/CAIStateGroup_MeleeCombatNearby.h)
+0090233c   RELOCATION_MATCH PASS   CAIStateGroup_MeleeCombatNearby
+00902c55   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EatAtTable (engine/CAIStateGroup_EatAtTable.h)
+00902c55   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EatAtHome (engine/CAIStateGroup_EatAtHome.h)
+00902c55   RELOCATION_MATCH PASS   CAIStateGroup_EatAtHome
+008ff784   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 15
+  00711d50 RELOCATION_MATCH CAnimateThing::CDelayedAnimation::??0CDelayedAnimation@CAnimateThing@@QAE@XZ
+  00793940 RELOCATION_MATCH CTCUnholyPower::PerCreatureInfo::??0PerCreatureInfo@CTCUnholyPower@@QAE@XZ
+  0082c370 RELOCATION_MATCH CMiniMapDisplay::CMarkerInfo::??0CMarkerInfo@CMiniMapDisplay@@QAE@ABV01@@Z
+  008fd3f8 RELOCATION_MATCH CAIStateGroup_BanditGossip::??0CAIStateGroup_BanditGossip@@QAE@XZ
+  008fe8a6 RELOCATION_MATCH CAIStateGroup_SkillPractice::??0CAIStateGroup_SkillPractice@@QAE@XZ
+  008ff2bb RELOCATION_MATCH CAIStateGroup_MinionSitAtInn::??0CAIStateGroup_MinionSitAtInn@@QAE@XZ
+  008ff720 RELOCATION_MATCH CAIStateGroup_EnemyCreatureBase::??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ
+  008ff9c0 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose::??0CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@QAE@XZ
+  0090035d RELOCATION_MATCH CAIStateGroup_TrollBase::??0CAIStateGroup_TrollBase@@QAE@XZ
+  00900b41 RELOCATION_MATCH CAIStateGroup_MinionReactToCrime::??0CAIStateGroup_MinionReactToCrime@@QAE@XZ
+  009011b8 RELOCATION_MATCH CAIStateGroup_DeedReactionRootFromSleep::??0CAIStateGroup_DeedReactionRootFromSleep@@QAE@XZ
+  009019ea RELOCATION_MATCH CAIStateGroup_EatAtTavern::??0CAIStateGroup_EatAtTavern@@QAE@XZ
+  0090233c RELOCATION_MATCH CAIStateGroup_MeleeCombatNearby::??0CAIStateGroup_MeleeCombatNearby@@QAE@XZ
+  00902c55 RELOCATION_MATCH CAIStateGroup_EatAtHome::??0CAIStateGroup_EatAtHome@@QAE@XZ
+  008ff784 RELOCATION_MATCH CAIStateGroup_ChickenPanic::??_GCAIStateGroup_ChickenPanic@@UAEPAXI@Z
+addr       parity           behav  name
+0078e300   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+0078e300   WARN SHARED_HEADER_AVAILABLE CTCDivineWrath (engine/CTCDivineWrath.h)
+0078e300   RELOCATION_MATCH PASS   PerCreatureInfo
+007d10f0   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+007d10f0   RELOCATION_MATCH PASS   CShoveHaPennyRegionDef
+00850330   WARN SHARED_HEADER_AVAILABLE CPhysicsCollisionPointsObject (engine/CPhysicsCollisionPointsObject.h)
+00850330   RELOCATION_MATCH PASS   ~CPhysicsCollisionPointsObject
+008fd7a2   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ChickenPanic (engine/CAIStateGroup_ChickenPanic.h)
+008fd7a2   RELOCATION_MATCH PASS   CAIStateGroup_ChickenPanic
+008fe940   WARN SHARED_HEADER_AVAILABLE CAIStateGroupInfo (engine/CAIStateGroupInfo.h)
+008fe940   RELOCATION_MATCH PASS   CAIStateGroupInfo
+008ff2ec   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_UsesSeat (engine/CAIStateGroup_UsesSeat.h)
+008ff2ec   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitOnSeatBase (engine/CAIStateGroup_MinionSitOnSeatBase.h)
+008ff2ec   RELOCATION_MATCH PASS   CAIStateGroup_MinionSitAtSchool
+008ff94e   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearbyBase (engine/CAIStateGroup_MeleeCombatNearbyBase.h)
+008ff94e   RELOCATION_MATCH PASS   CAIStateGroup_MeleeCombatNearbyBase
+00900008   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_LightHomeCandle (engine/CAIStateGroup_LightHomeCandle.h)
+00900008   RELOCATION_MATCH PASS   CAIStateGroup_LightHomeCandle
+009003a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_TrollBase (engine/CAIStateGroup_TrollBase.h)
+009003a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EarthTroll (engine/CAIStateGroup_EarthTroll.h)
+009003a0   RELOCATION_MATCH PASS   CAIStateGroup_EarthTroll
+00900b81   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToCrime (engine/CAIStateGroup_MinionReactToCrime.h)
+00900b81   RELOCATION_MATCH PASS   CAIStateGroup_MinionReactToCrimeFromSleep
+009013fa   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_VersusEnemyBase (engine/CAIStateGroup_VersusEnemyBase.h)
+009013fa   RELOCATION_MATCH PASS   CAIStateGroup_VersusEnemyBase
+00902122   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_UsesSeat (engine/CAIStateGroup_UsesSeat.h)
+00902122   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitOnSeatBase (engine/CAIStateGroup_MinionSitOnSeatBase.h)
+00902122   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitOnSeat (engine/CAIStateGroup_MinionSitOnSeat.h)
+00902122   RELOCATION_MATCH PASS   CAIStateGroup_MinionSitOnSeat
+009025ee   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_TrollBase (engine/CAIStateGroup_TrollBase.h)
+009025ee   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_RockTroll (engine/CAIStateGroup_RockTroll.h)
+009025ee   RELOCATION_MATCH PASS   CAIStateGroup_RockTroll
+009439d0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009439d0   RELOCATION_MATCH PASS   ~CAIFilter_ShouldStillBeWorkingInWarehouse
+00901c37   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 15
+  0078e300 RELOCATION_MATCH CTCDivineWrath::PerCreatureInfo::??0PerCreatureInfo@CTCDivineWrath@@QAE@XZ
+  007d10f0 RELOCATION_MATCH CShoveHaPennyRegionDef::??0CShoveHaPennyRegionDef@@QAE@XZ
+  00850330 RELOCATION_MATCH NCameraModes::CPhysicsCollisionPointsObject::??1CPhysicsCollisionPointsObject@NCameraModes@@QAE@XZ
+  008fd7a2 RELOCATION_MATCH CAIStateGroup_ChickenPanic::??0CAIStateGroup_ChickenPanic@@QAE@XZ
+  008fe940 RELOCATION_MATCH CAIStateGroupInfo::??0CAIStateGroupInfo@@QAE@ABV0@@Z
+  008ff2ec RELOCATION_MATCH CAIStateGroup_MinionSitAtSchool::??0CAIStateGroup_MinionSitAtSchool@@QAE@XZ
+  008ff94e RELOCATION_MATCH CAIStateGroup_MeleeCombatNearbyBase::??0CAIStateGroup_MeleeCombatNearbyBase@@QAE@XZ
+  00900008 RELOCATION_MATCH CAIStateGroup_LightHomeCandle::??0CAIStateGroup_LightHomeCandle@@QAE@XZ
+  009003a0 RELOCATION_MATCH CAIStateGroup_EarthTroll::??0CAIStateGroup_EarthTroll@@QAE@XZ
+  00900b81 RELOCATION_MATCH CAIStateGroup_MinionReactToCrimeFromSleep::??0CAIStateGroup_MinionReactToCrimeFromSleep@@QAE@XZ
+  009013fa RELOCATION_MATCH CAIStateGroup_VersusEnemyBase::??0CAIStateGroup_VersusEnemyBase@@QAE@XZ
+  00902122 RELOCATION_MATCH CAIStateGroup_MinionSitOnSeat::??0CAIStateGroup_MinionSitOnSeat@@QAE@XZ
+  009025ee RELOCATION_MATCH CAIStateGroup_RockTroll::??0CAIStateGroup_RockTroll@@QAE@XZ
+  009439d0 RELOCATION_MATCH CAIFilter_ShouldStillBeWorkingInWarehouse::??1CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@XZ
+  00901c37 RELOCATION_MATCH CAIStateGroup_OpenAndCloseShop::??_GCAIStateGroup_OpenAndCloseShop@@UAEPAXI@Z
+addr       parity           behav  name
+00792830   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00792830   WARN SHARED_HEADER_AVAILABLE CWillButtonHelperTimer (engine/CWillButtonHelperTimer.h)
+00792830   RELOCATION_MATCH PASS   ~CWillButtonHelperTimer
+008126b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008126b0   WARN SHARED_HEADER_AVAILABLE CGroupMemberData (engine/CGroupMemberData.h)
+008126b0   RELOCATION_MATCH PASS   CGroupMemberData
+008f0080   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+008f0080   WARN SHARED_HEADER_AVAILABLE Mass (engine/Mass.h)
+008f0080   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008f0080   WARN SHARED_HEADER_AVAILABLE Coin (engine/Coin.h)
+008f0080   RELOCATION_MATCH PASS   operator=
+008fe750   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_OpenAndCloseShop (engine/CAIStateGroup_OpenAndCloseShop.h)
+008fe750   RELOCATION_MATCH PASS   CAIStateGroup_OpenAndCloseShop
+008ff247   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_UsesSeat (engine/CAIStateGroup_UsesSeat.h)
+008ff247   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitOnSeatBase (engine/CAIStateGroup_MinionSitOnSeatBase.h)
+008ff247   RELOCATION_MATCH PASS   CAIStateGroup_MinionSitOnSeatBase
+008ff35a   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_UsesSeat (engine/CAIStateGroup_UsesSeat.h)
+008ff35a   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitOnSeatBase (engine/CAIStateGroup_MinionSitOnSeatBase.h)
+008ff35a   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitAtHome (engine/CAIStateGroup_MinionSitAtHome.h)
+008ff35a   RELOCATION_MATCH PASS   CAIStateGroup_MinionSitAtHome
+008ff98e   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearbyBase (engine/CAIStateGroup_MeleeCombatNearbyBase.h)
+008ff98e   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearby2 (engine/CAIStateGroup_MeleeCombatNearby2.h)
+008ff98e   RELOCATION_MATCH PASS   CAIStateGroup_MeleeCombatNearby2
+0090004b   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_LightHomeCandle (engine/CAIStateGroup_LightHomeCandle.h)
+0090004b   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_LightWorkCandle (engine/CAIStateGroup_LightWorkCandle.h)
+0090004b   RELOCATION_MATCH PASS   CAIStateGroup_LightWorkCandle
+00900720   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeBase (engine/CAIStateGroup_MazeBase.h)
+00900720   RELOCATION_MATCH PASS   CAIStateGroup_MazeBase
+00901178   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_DeedReactionRoot (engine/CAIStateGroup_DeedReactionRoot.h)
+00901178   RELOCATION_MATCH PASS   CAIStateGroup_DeedReactionRoot
+009019aa   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EatAtTable (engine/CAIStateGroup_EatAtTable.h)
+009019aa   RELOCATION_MATCH PASS   CAIStateGroup_EatAtTable
+009021c8   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_UsesSeat (engine/CAIStateGroup_UsesSeat.h)
+009021c8   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitOnSeatBase (engine/CAIStateGroup_MinionSitOnSeatBase.h)
+009021c8   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitOnSeat (engine/CAIStateGroup_MinionSitOnSeat.h)
+009021c8   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitOutside (engine/CAIStateGroup_MinionSitOutside.h)
+009021c8   RELOCATION_MATCH PASS   CAIStateGroup_MinionSitOutside
+00902b74   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_VersusEnemyBase (engine/CAIStateGroup_VersusEnemyBase.h)
+00902b74   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_VersusRockTroll (engine/CAIStateGroup_VersusRockTroll.h)
+00902b74   RELOCATION_MATCH PASS   CAIStateGroup_VersusRockTroll
+00850280   RELOCATION_MATCH PASS   clear
+
+WINS: 14
+  00792830 RELOCATION_MATCH CWillButtonHelperTimer::??1CWillButtonHelperTimer@@QAE@XZ
+  008126b0 RELOCATION_MATCH CGroupMemberData::??0CGroupMemberData@@QAE@ABV0@@Z
+  008f0080 RELOCATION_MATCH Coin::??4Coin@@QAEAAV0@ABV0@@Z
+  008fe750 RELOCATION_MATCH CAIStateGroup_OpenAndCloseShop::??0CAIStateGroup_OpenAndCloseShop@@QAE@XZ
+  008ff247 RELOCATION_MATCH CAIStateGroup_MinionSitOnSeatBase::??0CAIStateGroup_MinionSitOnSeatBase@@QAE@XZ
+  008ff35a RELOCATION_MATCH CAIStateGroup_MinionSitAtHome::??0CAIStateGroup_MinionSitAtHome@@QAE@XZ
+  008ff98e RELOCATION_MATCH CAIStateGroup_MeleeCombatNearby2::??0CAIStateGroup_MeleeCombatNearby2@@QAE@XZ
+  0090004b RELOCATION_MATCH CAIStateGroup_LightWorkCandle::??0CAIStateGroup_LightWorkCandle@@QAE@XZ
+  00900720 RELOCATION_MATCH CAIStateGroup_MazeBase::??0CAIStateGroup_MazeBase@@QAE@XZ
+  00901178 RELOCATION_MATCH CAIStateGroup_DeedReactionRoot::??0CAIStateGroup_DeedReactionRoot@@QAE@XZ
+  009019aa RELOCATION_MATCH CAIStateGroup_EatAtTable::??0CAIStateGroup_EatAtTable@@QAE@XZ
+  009021c8 RELOCATION_MATCH CAIStateGroup_MinionSitOutside::??0CAIStateGroup_MinionSitOutside@@QAE@XZ
+  00902b74 RELOCATION_MATCH CAIStateGroup_VersusRockTroll::??0CAIStateGroup_VersusRockTroll@@QAE@XZ
+  00850280 RELOCATION_MATCH std::list<std::pair<long, std::list<long> > >::?clear@?$_List_base@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@V?$allocator@U?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@@2@@std@@QAEXXZ

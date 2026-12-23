@@ -1,6 +1,6 @@
 // CAIFilter_ShouldStillBeWorkingInWarehouse::~CAIFilter_ShouldStillBeWorkingInWarehouse() -- destroy the creature and task intelligent pointers, then the filter base (its vtable restored)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009439D0, length 27 bytes.
-// Leaf: ??1CAIFilter_ShouldStillBeWorkingInWarehouse
+// Leaf: ??1CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@XZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Label correction: the catalog "_Dest_val<..., std::pair<long, CMusicManager::CRegisteredMusicEntry>>" is propagated.
 // The body destroys two 8-byte intelligent pointers at +0x10 and +0x08 (~CBaseIntelligentPointer @ 0x00A01C10) and then
@@ -35,6 +35,13 @@ public:
     ~CAIFilter_ShouldStillBeWorkingInWarehouse();
 };
 
-CAIFilter_ShouldStillBeWorkingInWarehouse::~CAIFilter_ShouldStillBeWorkingInWarehouse()
+inline CAIFilter_ShouldStillBeWorkingInWarehouse::~CAIFilter_ShouldStillBeWorkingInWarehouse()
 {
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+#pragma inline_depth(0)
+void ReferenceDestructor(CAIFilter_ShouldStillBeWorkingInWarehouse& object) { object.CAIFilter_ShouldStillBeWorkingInWarehouse::~CAIFilter_ShouldStillBeWorkingInWarehouse(); }
+#pragma inline_depth()
 }

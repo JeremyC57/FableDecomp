@@ -68,7 +68,7 @@ public:
     Coin& operator=(const Coin& other);
 };
 
-Coin& Coin::operator=(const Coin& other)
+inline Coin& Coin::operator=(const Coin& other)
 {
     Mass::operator=(other);
     Owned = other.Owned;
@@ -77,4 +77,10 @@ Coin& Coin::operator=(const Coin& other)
     Owner = other.Owner;
     Sound = other.Sound;
     return *this;
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef class Coin & (Coin::*FunctionPtr)(class Coin const &);
+FunctionPtr AddressOfFunction() { return &Coin::operator=; }
 }

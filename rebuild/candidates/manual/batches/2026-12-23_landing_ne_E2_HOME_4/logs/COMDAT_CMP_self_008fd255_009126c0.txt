@@ -1,0 +1,9 @@
+selection	2	2	same
+size	26	26	same
+value	0	0	same
+bytes	2cb6117c334d478bf843e42ba5e36c3b09eda90b	2cb6117c334d478bf843e42ba5e36c3b09eda90b	same
+relocs	3	3	same
+  reloc	+4	type 20	??0CBaseClass@@QAE@XZ
+  reloc	+d	type 6	??_7CAIStateGroupBase@@6B@
+  reloc	+12	type 20	??0CCharString@@QAE@XZ
+IDENTICAL
