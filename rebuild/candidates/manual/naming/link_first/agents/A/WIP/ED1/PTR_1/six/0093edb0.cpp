@@ -1,0 +1,14 @@
+// CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer<CVillageTaskPatrol>(CIntelligentPointer<CVillageTaskPatrol>&) -- converting constructor:
+//   base constructor, this instance's table, then SetPItem(other's item)
+// Leaf: ??$?0VCVillageTaskPatrol@@@?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@AAV?$CIntelligentPointer@VCVillageTaskPatrol@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0093EDB0, 37 bytes. Callees: CBaseIntelligentPointer() 0x00A01B10, GetPItem 0x00A01B50, SetPItem 0x00A01B90;
+//   table 0x0125A8A4.
+// Name: FableWin.pdb has seven instances of this constructor for CVillageTaskBase, one in the object of each task's state group; this row stands
+//   between functions of CVillageTaskPatrol in retail.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+#include "engine/CIntelligentPointer.h"
+class CVillageTaskBase;
+class CVillageTaskPatrol;
+
+template CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer(CIntelligentPointer<CVillageTaskPatrol>&);

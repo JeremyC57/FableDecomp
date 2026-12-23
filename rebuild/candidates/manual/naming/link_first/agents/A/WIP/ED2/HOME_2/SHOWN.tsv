@@ -1,0 +1,48 @@
+home	row	shown
+0041c800	0045d7fe	my emulator run: same, 84 runs, every block ran (home/copy 4/4 4/4), 3 of 3 of the mistakes put in were found
+00431061	006d8f10	my emulator run: same, 89 runs, every block ran (home/copy 5/5 5/5), 11 of 12 of the mistakes put in were found (not found: a wrong +36 lea ecx, [esp + 0xc] before a call; the callee overwrites ecx at once and never reads it)
+00431061	00830fe0	my emulator run: same, 89 runs, every block ran (home/copy 5/5 5/5), 11 of 12 of the mistakes put in were found (not found: a wrong +34 lea ecx, [esp + 0x10] before a call; the callee overwrites ecx at once and never reads it)
+00431102	00520670	my emulator run: same, 89 runs, every block ran (home/copy 5/5 5/5), 11 of 12 of the mistakes put in were found (not found: a wrong +34 lea ecx, [esp + 0x10] before a call; the callee overwrites ecx at once and never reads it)
+00431102	00521620	my emulator run: same, 89 runs, every block ran (home/copy 5/5 5/5), 11 of 12 of the mistakes put in were found (not found: a wrong +34 lea ecx, [esp + 0x10] before a call; the callee overwrites ecx at once and never reads it)
+00431102	00524290	my emulator run: same, 89 runs, every block ran (home/copy 5/5 5/5), 11 of 12 of the mistakes put in were found (not found: a wrong +34 lea ecx, [esp + 0x10] before a call; the callee overwrites ecx at once and never reads it)
+00431102	00524ec0	my emulator run: same, 89 runs, every block ran (home/copy 5/5 5/5), 11 of 12 of the mistakes put in were found (not found: a wrong +34 lea ecx, [esp + 0x10] before a call; the callee overwrites ecx at once and never reads it)
+00431102	00675e20	my emulator run: same, 89 runs, every block ran (home/copy 5/5 5/5), 11 of 12 of the mistakes put in were found (not found: a wrong +36 lea ecx, [esp + 0xc] before a call; the callee overwrites ecx at once and never reads it)
+00431493	00675e20	my emulator run: same, 89 runs, every block ran (home/copy 5/5 5/5), 11 of 11 of the mistakes put in were found
+0043314a	004c84b0	my emulator run: same, 89 runs, every block ran (home/copy 5/5 5/5), 11 of 12 of the mistakes put in were found (not found: a wrong +36 lea ecx, [esp + 0x10] before a call; the callee overwrites ecx at once and never reads it)
+0043314a	004ca390	my emulator run: same, 89 runs, every block ran (home/copy 5/5 5/5), 11 of 12 of the mistakes put in were found (not found: a wrong +36 lea ecx, [esp + 0x10] before a call; the callee overwrites ecx at once and never reads it)
+0043314a	00675e20	my emulator run: same, 89 runs, every block ran (home/copy 5/5 5/5), 11 of 12 of the mistakes put in were found (not found: a wrong +38 lea ecx, [esp + 0xc] before a call; the callee overwrites ecx at once and never reads it)
+00434870	0048e78e	my emulator run: same, 90 runs, every block ran (home/copy 10/10 11/11), 5 of 5 of the mistakes put in were found
+00466813	00675e20	my emulator run: same, 89 runs, every block ran (home/copy 5/5 5/5), 11 of 11 of the mistakes put in were found
+0047bde0	0047c290	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+0047bde0	0047c2e0	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+0047bde0	0047ccd0	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+0047bde0	0047cde0	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+00485400	00485420	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+00485400	004a21f0	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+00485400	00520670	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+00485400	00524ec0	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+00485400	006f9f90	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+00485400	009ad6e0	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+00485400	00a38c20	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+00485400	00b42530	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+00487520	00487aa0	my emulator run: same, 86 runs, every block ran (home/copy 1/1 1/1), 3 of 3 of the mistakes put in were found
+00487520	00487bd0	my emulator run: same, 86 runs, every block ran (home/copy 1/1 1/1), 3 of 3 of the mistakes put in were found
+00487520	004888c0	my emulator run: same, 86 runs, every block ran (home/copy 1/1 1/1), 3 of 3 of the mistakes put in were found
+00487520	00489d40	my emulator run: same, 86 runs, every block ran (home/copy 1/1 1/1), 3 of 3 of the mistakes put in were found
+00487520	0048a210	my emulator run: same, 86 runs, every block ran (home/copy 1/1 1/1), 3 of 3 of the mistakes put in were found
+00487520	0087c580	my emulator run: same, 86 runs, every block ran (home/copy 1/1 1/1), 3 of 3 of the mistakes put in were found
+0050b420	004fdab0	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+0050b420	00502170	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+0052ada0	009967e0	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+0052ada0	00996a40	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+00579c35	005785b3	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+00579c35	005786b5	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+00579c35	00579f3e	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+00579c35	00579f5f	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+006e6b60	006e61a0	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+006f46d0	006f4d00	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+006f4990	006f4d00	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+006f5610	006f5c10	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+006f5650	006f5c10	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+006f5ac0	006f5c10	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row
+0070b930	0070e710	the home's bytes, checked against Fable.exe: every address in it is the home's, only under another name in that row

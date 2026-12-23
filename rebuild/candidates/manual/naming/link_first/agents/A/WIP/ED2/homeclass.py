@@ -36,10 +36,11 @@ for a,n in R:
             if c:
                 key=(c[1],c[2]); r=[CG[key].get(b) for b in ('Ego_r','FableWin')]
                 if all(r):
-                    cp='const &' in u or re.search(r'\((class|struct) [\w:]+ const &\)',u)
+                    ps=u[u.rindex(c[0])+len(c[0]):]; ps=ps[:ps.rindex(')')].strip(); b_=c[1]       # the parameter list; only (), (void) or (const T &) can be the compiler's own
+                    dflt=ps in('','void'); cp=re.fullmatch(r'(class|struct) %s const &'%re.escape(b_),ps) is not None
                     def f(L_):
-                        z=[g for s,g in L_ if (m[1]=='1') or (m[1]=='4') or (('&' in s and c[1].split('::')[-1] in s.split('(')[-1]) if cp else s.endswith('()'))]
-                        return z and all(x=='COMPGEN' for x in z)
+                        z=[g for s,g in L_ if m[1]=='1' or (dflt and m[1]=='0' and s.endswith('()')) or (cp and re.search(r'\(const %s ?&\)$'%re.escape(b_),s))]
+                        return bool(z) and all(x=='COMPGEN' for x in z)
                     if all(f(x) for x in r): k='C'; d='COMPGEN'
         if k=='N': k={'INLINE':'I','LOOK':'O','NONE':'N'}[v]; d='; '.join('%s: %s'%(b,','.join(sorted(s))) for b,s in sorted(o.items()))
     out.append((a,k,d,n))
