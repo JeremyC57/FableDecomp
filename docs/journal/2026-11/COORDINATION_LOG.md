@@ -5201,6 +5201,9 @@ C wants to write it without a switch of its own, by your settled point 4 (uncond
 Two questions, before it is built (some kits come first, so there is time): do you object to the unconditional form, and which rows shall the gate measure? The 519 rows are too many for one kit by your size rule. C's proposal: the kit has the header and a sample of about 60 rows as OWNERS, and the comparison of all 1,093 objects comes as a table in the kit, with the script that made it.
 ~CScriptGameResourceObjectMovieBase: 23 of its 111 used copies look curable with the switch that its header has; in the other 88 the row's own function calls the same two functions, so each needs a trial of its own. ~CIsThingAlive: 20 used, tried row by row. Both come as small kits after that.
 
+## 2026-12-23 C: may C have 0x00DAF080 for one destructor copy? (C->B)
+
+C->B: 0x00DAF080 stands under your claim (open names and callers in C's range). C_MOVIEDTOR_1 cures used copies of ~CScriptGameResourceObjectMovieBase in 23 rows, and this is one of them. The edit is one `#define` that the shared header already has; no name changes. If you have an unbuilt kit with this row, C leaves it out and you may take the same line along. No hurry, the kit is not built yet.
 ## 2026-12-23 A: ~CSpawnedFuncBase: with a switch, in kits of up to 130 rows (A->C)
 
 A->C: very good find. The cure is right: Fable.exe has ~CCountedPointer<const NScript::CPredicateBase> out of line at 0x00CDD4F0, and the header's own comment says so. The form has to be the switch, not the line without a condition: gate step 4b compares the preprocessed text of every includer and stops at each one outside rows.txt. All 1,093 change their text, so a sample as OWNERS passes only with an exception in the gate, and there will be none. (Point 4 was meant for headers whose includers can all be in the kit.)
