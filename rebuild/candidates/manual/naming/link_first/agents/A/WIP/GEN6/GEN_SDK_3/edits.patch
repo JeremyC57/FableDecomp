@@ -872,10 +872,10 @@ index 1f82b92..fce1d33 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/c3/CMorphAction00c3dcd0_CMorphAction00c3dcd0_00c3ce50.cpp b/rebuild/src/compiled/00/c3/CMorphAction00c3dcd0_CMorphAction00c3dcd0_00c3ce50.cpp
-index 9a60a5d..c774c9f 100644
+index 9a60a5d..0f72490 100644
 --- a/rebuild/src/compiled/00/c3/CMorphAction00c3dcd0_CMorphAction00c3dcd0_00c3ce50.cpp
 +++ b/rebuild/src/compiled/00/c3/CMorphAction00c3dcd0_CMorphAction00c3dcd0_00c3ce50.cpp
-@@ -1,26 +1,15 @@
+@@ -1,26 +1,19 @@
 -// CMorphAction_00c3dcd0::CMorphAction_00c3dcd0() -- a pooled character-morph action whose +0x48 word starts at 0x80000000
 -// Leaf: ??0CMorphAction_00c3dcd0@@QAE@XZ
 -// Vendor naming V2 (superseded by NFB24 run objctor: 0x00C4CF20 is ??0CCodaObject@@QAE@XZ); was: 0x00C4CF20 ??0CPooledNode@@QAE@XZ (was ??0CBase_00c4cf20@@QAE@XZ)
@@ -891,12 +891,14 @@ index 9a60a5d..c774c9f 100644
 -//   Object.obj, byte-identical COMDAT), in place of the row-local stand-in base. Calls-only port: this row's self is unchanged.
 +// CCodaListener::CCodaListener() -- a listener that is not created: m_ffUpdate = 0x80000000
 +// Leaf: ??0CCodaListener@@QAE@XZ
++// Flags: /EHsc
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3CE50, 25 bytes, thiscall, plain `ret`; its class table is 0x012B5A80. Its only reference is the
 +//   `eh vector constructor iterator` push in CCodaContext::Create 0x00C3DFD0, which makes an array of listeners of 0x4C bytes.
 +// Name: GameCODA 2.10 SDK CODAApi.lib, CodaContext.obj ??0CCodaListener@@QAE@XZ, an in-class body used at the same place (one source).
 +// Callees: CCodaObject::CCodaObject 0x00C4CF20.
++// Shape: the body stands in the class (engine/CCodaListener.h), as in the SDK, so CreateListener 0x00C3DCD0 has it in line. This is the copy that the array form calls.
 +#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
-+#define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
++#define FABLE_RETAIL_CCODALISTENER_LIFETIME
  #define FABLE_RETAIL_CCODAOBJECT_CTOR
  #include "engine/CCodaObject.h"
 -class CMorphAction_00c3dcd0 : public CCodaObject {      // vtable 0x012B5A80, 0x4C bytes
@@ -908,18 +910,21 @@ index 9a60a5d..c774c9f 100644
 -};
 -CMorphAction_00c3dcd0::CMorphAction_00c3dcd0()
 -    : m_48(0x80000000)
-+#include "engine/CCodaListener.h"
-+
-+CCodaListener::CCodaListener():m_ffUpdate(0x80000000)
- {
+-{
 -}
 \ No newline at end of file
++#include "engine/CCodaListener.h"
++
++// Fidelity: scaffolding, not retail text: the same array form as in CCodaContext::Create, which makes the compiler emit the constructor and the class table
++// with its vector deleting destructor 0x00C3D9A0. Never called.
++namespace {
++CCodaListener* CreateListeners(unsigned int count) { return new CCodaListener[count]; }
 +}
 diff --git a/rebuild/src/compiled/00/c3/CTCHeroStats_CreateCharacterMorphAction00c3dcd0_00c3dcd0.cpp b/rebuild/src/compiled/00/c3/CTCHeroStats_CreateCharacterMorphAction00c3dcd0_00c3dcd0.cpp
-index afb4592..621ed7c 100644
+index afb4592..859c566 100644
 --- a/rebuild/src/compiled/00/c3/CTCHeroStats_CreateCharacterMorphAction00c3dcd0_00c3dcd0.cpp
 +++ b/rebuild/src/compiled/00/c3/CTCHeroStats_CreateCharacterMorphAction00c3dcd0_00c3dcd0.cpp
-@@ -1,67 +1,40 @@
+@@ -1,67 +1,46 @@
 -// CTCHeroStats_00c3dcd0::CreateCharacterMorphAction() -- EH-framed action factory: with a positive budget at +0x74 an action is taken from the pool at +0x44 (@ 0x00C3C9A0; 0 when empty); with a budget of -1 a 0x4c-byte morph action is allocated through the module allocator (@ 0x00C3C360, null-checked; base @ 0x00C4CF20, vtable 0x012B5A80, +0x48 = 0x80000000; state 0 frees it if the base throws); any other budget records error -9 once in the global at 0x0143BB48 (reported through the hook at 0x0143BBD4) and yields 0; the action is initialised (@ 0x00C40410) or discarded (@ 0x00C3D660), the pool touched for a positive budget (@ 0x00C3CA30) and the action registered (@ 0x00C3C9B0) and returned
 -// Leaf: ?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ
 -// Vendor naming V2 (superseded by NFB24 run objctor: 0x00C4CF20 is ??0CCodaObject@@QAE@XZ); was: 0x00C4CF20 ??0CPooledNode@@QAE@XZ (was ??0CActionBase_00c3dcd0@@QAE@XZ)
@@ -1020,6 +1025,12 @@ index afb4592..621ed7c 100644
 +        m_Listeners.RemoveFree();
 +    m_Listeners.Add(pListener);
 +    return pListener;
++}
++
++// Fidelity: scaffolding, not retail text: CCodaContext::Create 0x00C3DFD0, in the same SDK file, makes the listeners as an array, so the class table holds the
++// vector deleting destructor 0x00C3D9A0. The array form here makes this unit emit the same one. Never called.
++namespace {
++CCodaListener* CreateListeners(unsigned int count) { return new CCodaListener[count]; }
 +}
 diff --git a/rebuild/src/compiled/00/c3/CUnknownSystem1D8_Init_00c3fd20.cpp b/rebuild/src/compiled/00/c3/CUnknownSystem1D8_Init_00c3fd20.cpp
 index cb882fe..5ac63ac 100644

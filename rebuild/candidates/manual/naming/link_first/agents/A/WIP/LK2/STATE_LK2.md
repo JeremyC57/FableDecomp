@@ -68,3 +68,4 @@
 - 03:12 (main): build order reversed, 4 workers (BUILD_ORDER=down snapn.sh 4 >> snap2.log) until it meets the landing gate (which compiles upwards from 006f5850); then 2 while a kit is in the gate, 4 when idle. Stop: kill snapn.sh, SIGSTOP build_objs, wait for cl, move complete objects, kill. lp1/obj must stay ($S/warm/orphan_warm.py reads it). Patch 11 = BUILD_ORDER.
 - 03:44 (main): part.sh builds $S/warm/todo.txt (7,279 rows of the gate) first with 6 workers, no nice, upwards; writes $S/warm/todo.done; then goes on by itself with snapn.sh 2 >> snap2.log (nice 15). stopbuild.sh stops a build without loss. 4 workers when the queue is idle.
 - 04:03 part done (7,279 rows; 00a2bd20 is thin), full build goes on with 2 workers.
+- 04:0x (main): part2.sh: todo2 (6 workers), todo3 (4, nice 5), each writes $S/warm/todoN.done, then full build with snap10.sh 4 (nice 10) >> snap2.log; log part2.log.

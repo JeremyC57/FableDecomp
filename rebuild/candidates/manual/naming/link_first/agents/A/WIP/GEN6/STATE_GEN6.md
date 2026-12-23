@@ -69,3 +69,7 @@ What blocks the link: every name INSIDE g_SalCaps (0139c988) and, now that 01224
 - GEN_OPEN_1 handed over: 21 rows, built at af5c8746f3, pre-check 21/21 moves, tests 21/21, leafeq 21/21, no copy gained, ship.sh dry rc 0.
 - CODA kit builds: `both.sh GEN_CODA_1 <keep>/GEN_SDK_3 coda --headers` (mk6 then pre6). The merged tools are on FullDecomp, no tool patch any more. 0x00C3FD20 is hand-staged with /EHsc (CATALOG_EDITS.in).
 - comdat trap: a unit that defines an empty destructor inlines it into its ??_G copy; `#pragma auto_inline(off)` around the definition keeps the copy equal to the landed one (0x00C62E10).
+
+## 04:25 UTC
+- CODA kit, first full build: tests 85/85, leafeq 39/39. Repaired after it: ??0CCodaListener stood twice (0x00C3CE50 strong, inline copy in 0x00C3DCD0), both units now make the listeners as an array (slot = ??_E 0x00C3D9A0); binding of ??_7CSalOutputConfig 0x012B5BA0; residual answers.
+- Follow-up kit GEN_TICK_1 (closes the open name ?Tick@CAudioResources@@UAEXXZ): 0x00C1C110 becomes CAudioResources::Tick on libpk/CAudioResources.h (PManager->UpdatePlaybacks 0x00C11F50, PManager->Owner->... 0x00C092D0), 0x01212460 follows, 0x00C092D0 (CPixelShader_00c092d0::Close) becomes a CSoundSystem member. After the CODA kit, 0x00C092D0 needs a claim.

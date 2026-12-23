@@ -14,6 +14,8 @@
 
 **Compiler flags.** 0x00C3FD20 (CSalPlatform::Create) is built with /EHsc now (CATALOG_EDITS.tsv), as the landed rows of the same SDK object are (0x00C3E3E0, 0x00C3E4F0). Its own code is the same with and without the flag. With it, every copy of a function with a home that the unit emits equals the exe; without it the deleting destructors of CSalOutputConfig and CSalOutputConfigDs do not.
 
+**CCodaListener.** Its constructor 0x00C3CE50 is written in the class, as in the SDK, so CreateListener 0x00C3DCD0 has it in line and the two units do not define it against each other. Both units make an array of listeners in a helper that is never called, as the landed row 0x00C3D9A0 does; with it the class table holds the vector deleting destructor 0x00C3D9A0, as in retail. 0x00C3CE50 is built with /EHsc for the same reason (CATALOG_EDITS.tsv); its own code is the same without. The function changes its selection from NODUPLICATES to ANY by this: a rule 3 home in the confirmed form with the body in a guarded header opt-in and a helper in the row. The copies in 0x00C3DCD0 and 0x01215020 are compared with it in logs/listener_copies.txt.
+
 **Unwind rows.** 16 rows include the source of 0x00C1C110, 0x00C271F0, 0x00C27A60, 0x00C49650 or 0x00C49820 and nothing else. Their objects carry the new callee names of the parent. Only the `// Leaf:` line of 0x012133C0 changes: it names the parent's function now, as in the other unwind rows. 0x01215020 and 0x012160A0 follow parents that are renamed.
 
 **Header edits.** All are switches that are off by default: CSalPlatform.h, CSalMixer.h, CodaPlatformDesc.h, CCodaContext.h, CodaProcessingTypes.h, CodaPositionApi.h, CCodaListener.h and CSalBuffer.h.
@@ -23,6 +25,7 @@
 **Left.**
 - 0x0143BC2C, `?g_pSal@@3PAVCSalPlatform@@A`, keeps other names in rows outside this kit (g_pAudioMaster, g_pCodaSystem, g_pSoundCaps and others). They are no part of CODA.
 - Three names stay in the tables because rows outside this kit still use them: `?GetDefaultSettings@@YGXPAUCDefaultSettings@@@Z` at 0x00C33400 (0x00C1C030, 0x00C1C0B0), `?g_AudioContext@@3UCAudioContext@@A` at 0x0143BDB0 (0x00C57460) and `?g_lastError_0143bb48@@3JA` (0x00C3D090).
+- The class table of CAudioResources (0x012B3290, in 0x00C1C230 and 0x00C1C700) names its slot `Tick`, while 0x00C1C110 stands under a made-up name. That is as at HEAD. The cure needs the row 0x00C092D0 too and comes as a kit of its own.
 - 0x00C599C0 keeps the literal 57.295776f. The exe has it; a draft of this row had 57.29578f.
 
 **Debt.** None.

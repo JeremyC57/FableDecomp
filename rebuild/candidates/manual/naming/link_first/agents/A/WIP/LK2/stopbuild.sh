@@ -1,6 +1,6 @@
 # stops the snapshot build: no new batch, running cl runs end, their complete objects move to obj
 . /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/LK2/chainenv.sh
-for p in $(pgrep -f "bash $L/(snapn|snap|part).sh"); do kill $p; done
+for p in $(pgrep -f "bash $L/(snapn|snap10|snap|part|part2).sh"); do kill $p; done
 P=$(pgrep -f "^python3 $T/probe/build_objs.py"); kill -STOP $P
 for i in $(seq 90); do pgrep -f 'cl\.exe @Z:.*LK2.lp1.src' > /dev/null || break; sleep 1; done
 pgrep -f 'cl\.exe @Z:.*LK2.lp1.src' > /dev/null && { kill -CONT $P; echo "cl still runs, build goes on"; exit 1; }

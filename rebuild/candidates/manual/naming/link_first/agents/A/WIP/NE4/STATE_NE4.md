@@ -87,3 +87,7 @@
 - 00c25e20, 00c25e50 MINE. Main: whole cure (3 thin rows of 00c26010), not a rule 3 change, put the compile test into the README, then hand over. thin sources in $KEEP/EVENT_UPDATE_1/thin
 - 03:48 EVENT rebuild with thin rows started on 7b48d21c42, log $L/kit_event/build2.log; old kit $L/old_event_kit
 - EVENT: finish.sh = whole check chain. Fixing: RENAMED.tsv identity lines of 00c25e20/50 (remove by hand), CPhysicalPlayer local model in 00c27540 -> opt-in FABLE_RETAIL_CPHYSICALPLAYER_UPDATEMANAGERTIME in libpk/CSoundEventGroup.h; then rebuild + finish.sh
+- 00476212 left NE3.txt (account B). EVENT: $KEEP/run_event.sh running, log $L/run_event.log (thin rows + CPhysicalPlayer opt-in)
+- VOLUME inputs complete (KIT, HAND, README_draft, edits.patch); $KEEP/run_kit.sh KIT KEEPFOLDER SUBJECT builds + checks any kit
+- 04:2x EVENT_UPDATE_1 all checks PASS (ship dry rc 0) -> handed over. Running VOLUME: $L/run_volume.log
+- EVENT_UPDATE_1 QUEUED (4aa5ded69f). Order: VOLUME, ITEM_TABLE_1 with class_table.patch on current FullDecomp. CCodaPlayback/CPhysicalPlayer merge: agree rows with GEN6 first (main: 00c271f0 is GEN6's; claims file says GEN5.txt )

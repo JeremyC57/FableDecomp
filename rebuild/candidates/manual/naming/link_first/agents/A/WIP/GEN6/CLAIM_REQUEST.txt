@@ -15,3 +15,12 @@ free: 012164c0 00c336f0 00c3dcd0 00c43570 00c43890 00c43980 00c43a10 00c43b30 00
 held by B (long claim line of 2026-12-22): 00c33590 (needs CODA.m_pSal), 00c1c700 (its caller)
 00c3d310 00c3d3e0 00c3d610 00c3d660 00c40410 00c3ce50 (CODA kit: selves of the CCodaContext / CCodaListener members that the API rows call; no claim anywhere)
 00c62e20	GEN_OPEN_1	held by NE3.txt; its table model refers to the name the kit retires
+00c62bb0	GEN_OPEN_1	one name for the class of the table 012b938c
+00c62df0	GEN_OPEN_1	one name for the class of the table 012b938c
+00c62c20	GEN_OPEN_1	one name for the class of the table 012b938c
+01216480	GEN_OPEN_1	one name for the class of the table 012b938c
+012164a2	GEN_OPEN_1	one name for the class of the table 012b938c
+00c092d0	GEN_TICK_1	CAudioResources::Tick and its callees
+01210b6c	GEN_TICK_1	CAudioResources::Tick and its callees
+00c15c70	GEN_TICK_1	CAudioResources::Tick and its callees
+01211c18	GEN_TICK_1	CAudioResources::Tick and its callees
