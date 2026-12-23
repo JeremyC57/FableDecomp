@@ -1,0 +1,4 @@
+address	module	name	manifest_name_now	manifest_module_now
+00a97850	N3DPrimitive::CTriangleList	~CTriangleList	~CCountedBufferPair_00a97850	CCountedBufferPair_00a97850
+00b49660	CDynamicObjectHeap<56,16>	Alloc	Allocate	CDynamicObjectHeap_56_16
+00b8d0b0	CEngineOcclusionManager	GetResult	ReturnZero_ret8_00b8d0b0	_global
