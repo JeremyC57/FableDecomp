@@ -1,10 +1,10 @@
-// 00cbcfc0 N00cbcfc0::__partial_sort<Element,CKeyPairCompareLess> (STLport; catalog: _Sort_heap<std::_Sort_heap<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,CKeyPairCompareLess<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>)
+// 00cbcfc0 NActiveScriptHeap::__partial_sort<Element,CKeyPairCompareLess> (STLport; catalog: _Sort_heap<std::_Sort_heap<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,CKeyPairCompareLess<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>)
 // Flags: /O2 /Oy /W3 /Gr
 // Leaf: __partial_sort
 // Layout: SGI template iterator stride, comparator dword and ret cleanup from oracle.tsv.
 #include "fable_compiler.h"
 #include <new>
-namespace N00cbcfc0 {
+namespace NActiveScriptHeap {
 
 struct CKeyPairCompareLess {unsigned int State;};
 
@@ -28,14 +28,14 @@ template void __fastcall __partial_sort<Element,CKeyPairCompareLess>(Element*,El
 #include <stdio.h>
 #include <assert.h>
 #include <stddef.h>
-namespace N00cbcfc0 {
+namespace NActiveScriptHeap {
 static int live,deleted;
 struct Payload{unsigned __int64 key;};
 void __fastcall DestroyPayload(void*p){assert(p);--live;++deleted;delete(Payload*)p;}
 void Init(Element&e,unsigned __int64 key){e.Key=key;e.P.Object=new Payload;((Payload*)e.P.Object)->key=key;e.P.Control=new Block;e.P.Control->Count=1;e.P.Control->Destroy=DestroyPayload;e.P.Control->Object=e.P.Object;++live;}
 void Check(Element*first,Element*last){for(;first!=last;++first){assert(first->P.Object&&first->P.Control&&first->P.Control->Count==1);assert(first->P.Control->Object==first->P.Object);assert(((Payload*)first->P.Object)->key==first->Key);}}
 }
-int main(){using namespace N00cbcfc0;assert(sizeof(Element)==16&&sizeof(Pointer)==8&&sizeof(Block)==12&&offsetof(Element,P)==8);CKeyPairCompareLess c;c.State=0;
+int main(){using namespace NActiveScriptHeap;assert(sizeof(Element)==16&&sizeof(Pointer)==8&&sizeof(Block)==12&&offsetof(Element,P)==8);CKeyPairCompareLess c;c.State=0;
 {Element a[8];unsigned __int64 high=((unsigned __int64)1<<32);unsigned __int64 keys[8]={high+4,2,high+2,1,high+1,3,0,high};for(int i=0;i<8;++i)Init(a[i],keys[i]);__partial_sort(a,a+4,a+8,(int*)0,c);for(int j=0;j<4;++j)assert(a[j].Key==(unsigned)j);Check(a,a+8);assert(live==8&&!deleted);
 __partial_sort(a,a+8,a+8,(int*)0,c);for(int k=0;k<4;++k)assert(a[k].Key==(unsigned)k);assert(a[4].Key==high&&a[5].Key==high+1&&a[6].Key==high+2&&a[7].Key==high+4);Check(a,a+8);}
 assert(!live&&deleted==8);

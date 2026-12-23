@@ -1,0 +1,27 @@
+stand-in 006e89b0 -> 006e7fd0 ?GetProngVector@CProng@CDefendingCombatantInfo@@QBE?AVC3DVector@@M@Z | home self ?GetRotatedPosition@CProng@@QAE?AVC3DVector@@M@Z
+stand-in 006ec4f0 -> 006f1360 ??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharS | home self ?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@P6IPAVCCom
+stand-in 006eda80 -> 00747b80 ?SetAsInDanger@CTCStealth@@QAEXPAVCThingCreatureBase@@W4EDangerStatus@ | home self ?SetAsInDanger@CTCStealth@@QAEXABVCThing@@W4EDangerStatus@NStealth@@@Z
+stand-in 006edc50 -> 0049d880 ?GetWorldFrameString@@YI?AVCCharString@@XZ | home self ?GetFrameAsString@CWorld@@SI?AVCCharString@@XZ
+stand-in 00726be0 -> 00727500 ??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInComb | home self ?for_each@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCTh
+stand-in 00757440 -> 0070a3e0 ?ChangeDecal@CTCTextureDecal@@QAEXJAAVCCompositeBlendDesc@@@Z | home self ?ChangeDecal@CTCTextureDecal@@QAEXJABUSDecalData@@@Z
+stand-in 007634e0 -> 00764bc0 ??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@ | home self ?Move_CountedPointer_00764bc0@@YIPAUCCountedPointer@@PAU1@00USIterator
+stand-in 009e73f0 -> 009e6270 ??$__uninitialized_copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMa | home self ??$__uninitialized_copy@PBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMa
+stand-in 009e73f0 -> 009e6270 ??$__uninitialized_copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMa | home self ??$__uninitialized_copy@PBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMa
+stand-in 009e73f0 -> 009e6270 ??$__uninitialized_copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMa | home self ??$__uninitialized_copy@PBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMa
+stand-in 009e73f0 -> 009e6270 ??$__uninitialized_copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMa | home self ??$__uninitialized_copy@PBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMa
+stand-in 009e73f0 -> 009e6270 ??$__uninitialized_copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMa | home self ??$__uninitialized_copy@PBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMa
+stand-in 009e73f0 -> 009e6270 ??$__uninitialized_copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMa | home self ??$__uninitialized_copy@PBU?$pair@VCCharString@@VCSymbolInfo@CSymbolMa
+stand-in 00a6bfc0 -> 009fc5c0 ??1CResourceList@@UAE@XZ | home self ??1CResourceList@@QAE@XZ
+stand-in 00aeef40 -> 00af0710 ?DeleteData@?$CCountedPointer@VCGuiVarTransferBase@@@@SIXPAX@Z | home self ?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXP
+stand-in 00aef1f0 -> 00af0fa0 ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCParticleSystem@NPart | home self ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCGuiVarTransferBase@@
+stand-in 00aefaa0 -> 00af0fa0 ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCParticleSystem@NPart | home self ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCGuiVarTransferBase@@
+stand-in 00b149d0 -> 009950f0 ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ | home self ?Read3DVector@CDataInputStreamReader@@QAE?AVC3DVector@@XZ
+stand-in 00b21160 -> 00b206b0 ?OffsetSplinePositions@CSplineRandomOffsetData@@QAEXXZ | home self ?OffsetSplinePositions@CSplineRandomOffsetData@CPSCSplineBase@NParticl
+stand-in 00b22100 -> 009950f0 ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ | home self ?Read3DVector@CDataInputStreamReader@@QAE?AVC3DVector@@XZ
+stand-in 00b22100 -> 009950f0 ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ | home self ?Read3DVector@CDataInputStreamReader@@QAE?AVC3DVector@@XZ
+stand-in 00b22310 -> 00b20b60 ??4CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEAAV012@A | home self ?CopyFrom@CSplineData_00b20b60@@QAEXPBU1@@Z
+stand-in 00b22310 -> 00b21a00 ??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCardina | home self ??0CSplinePosParamData@@QAE@PAVCCardinalSpline@@@Z
+stand-in 00b22530 -> 00b21a00 ??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCardina | home self ??0CSplinePosParamData@@QAE@PAVCCardinalSpline@@@Z
+stand-in 00b22b40 -> 009950f0 ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ | home self ?Read3DVector@CDataInputStreamReader@@QAE?AVC3DVector@@XZ
+stand-in 00b22b40 -> 00b21c90 ?ReadBinary@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXAA | home self ?ReadBinary@CSplinePosParamData@@QAEXAAVCDataInputStream@@@Z
+CALLTARGETS B_CALLERNAMES_2: 1120 references, 0 BAD, 0 BAD VALUE, 26 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

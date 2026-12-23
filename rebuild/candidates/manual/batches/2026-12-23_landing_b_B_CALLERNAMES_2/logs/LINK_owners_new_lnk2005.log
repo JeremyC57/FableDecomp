@@ -1,0 +1,22 @@
+006e94d0.obj : error LNK2005: "public: class C3DVector __thiscall CDefendingCombatantInfo::CCombatRing::GetAttackerProngVector(class CThingCreatureBase const &)const " (?GetAttackerProngVector@CCombatRing@CDefendingCombatantInfo@@QBE?AVC3DVector@@ABVCThingCreatureBase@@@Z) already defined in 006e89b0.obj
+006e94d0.obj : error LNK2005: "public: float __thiscall CDefendingCombatantInfo::CCombatWheel::GetRingRadius(long)const " (?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z) already defined in 006e89b0.obj
+012141e0.obj : error LNK2005: "public: int __thiscall PKCTRArray::FindValueIndex(class CTypedListBase const *,void const *,int *)const " (?FindValueIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z) already defined in 00c32160.obj
+012141e0.obj : error LNK2005: "public: virtual void * __thiscall PKCTRArray::Find(void *,void const *)" (?Find@PKCTRArray@@UAEPAXPAXPBX@Z) already defined in 00c32160.obj
+012141e0.obj : error LNK2005: "public: virtual void __thiscall PKCTRArray::Add(void *,void *)" (?Add@PKCTRArray@@UAEXPAX0@Z) already defined in 00c32160.obj
+012141e0.obj : error LNK2005: "public: virtual void __thiscall PKCTRArray::Remove(void *,void *)" (?Remove@PKCTRArray@@UAEXPAX0@Z) already defined in 00c32160.obj
+012141e8.obj : error LNK2005: "public: int __thiscall PKCTRArray::FindValueIndex(class CTypedListBase const *,void const *,int *)const " (?FindValueIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z) already defined in 00c32160.obj
+012141e8.obj : error LNK2005: "public: virtual void * __thiscall PKCTRArray::Find(void *,void const *)" (?Find@PKCTRArray@@UAEPAXPAXPBX@Z) already defined in 00c32160.obj
+012141e8.obj : error LNK2005: "public: virtual void __thiscall PKCTRArray::Add(void *,void *)" (?Add@PKCTRArray@@UAEXPAX0@Z) already defined in 00c32160.obj
+012141e8.obj : error LNK2005: "public: virtual void __thiscall PKCTRArray::Remove(void *,void *)" (?Remove@PKCTRArray@@UAEXPAX0@Z) already defined in 00c32160.obj
+012142a2.obj : error LNK2005: "public: int __thiscall PKCTRArray::FindValueIndex(class CTypedListBase const *,void const *,int *)const " (?FindValueIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z) already defined in 00c32160.obj
+012142a2.obj : error LNK2005: "public: virtual void * __thiscall PKCTRArray::Find(void *,void const *)" (?Find@PKCTRArray@@UAEPAXPAXPBX@Z) already defined in 00c32160.obj
+012142a2.obj : error LNK2005: "public: virtual void __thiscall PKCTRArray::Add(void *,void *)" (?Add@PKCTRArray@@UAEXPAX0@Z) already defined in 00c32160.obj
+012142a2.obj : error LNK2005: "public: virtual void __thiscall PKCTRArray::Remove(void *,void *)" (?Remove@PKCTRArray@@UAEXPAX0@Z) already defined in 00c32160.obj
+012142aa.obj : error LNK2005: "public: int __thiscall PKCTRArray::FindValueIndex(class CTypedListBase const *,void const *,int *)const " (?FindValueIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z) already defined in 00c32160.obj
+012142aa.obj : error LNK2005: "public: virtual void * __thiscall PKCTRArray::Find(void *,void const *)" (?Find@PKCTRArray@@UAEPAXPAXPBX@Z) already defined in 00c32160.obj
+012142aa.obj : error LNK2005: "public: virtual void __thiscall PKCTRArray::Add(void *,void *)" (?Add@PKCTRArray@@UAEXPAX0@Z) already defined in 00c32160.obj
+012142aa.obj : error LNK2005: "public: virtual void __thiscall PKCTRArray::Remove(void *,void *)" (?Remove@PKCTRArray@@UAEXPAX0@Z) already defined in 00c32160.obj
+012142b2.obj : error LNK2005: "public: int __thiscall PKCTRArray::FindValueIndex(class CTypedListBase const *,void const *,int *)const " (?FindValueIndex@PKCTRArray@@QBEHPBVCTypedListBase@@PBXPAH@Z) already defined in 00c32160.obj
+012142b2.obj : error LNK2005: "public: virtual void * __thiscall PKCTRArray::Find(void *,void const *)" (?Find@PKCTRArray@@UAEPAXPAXPBX@Z) already defined in 00c32160.obj
+012142b2.obj : error LNK2005: "public: virtual void __thiscall PKCTRArray::Add(void *,void *)" (?Add@PKCTRArray@@UAEXPAX0@Z) already defined in 00c32160.obj
+012142b2.obj : error LNK2005: "public: virtual void __thiscall PKCTRArray::Remove(void *,void *)" (?Remove@PKCTRArray@@UAEXPAX0@Z) already defined in 00c32160.obj

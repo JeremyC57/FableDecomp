@@ -1,5 +1,5 @@
 // CWaterSeaGenerator::LoadSea(CMemoryDataInputStream* stream, CVertexBufferWin32* vertexBuffer, long* vertexCount, CIndexBuffer* indexBuffer, long* polyCount) -- load the background sea mesh: drop both buffers, read the vertex and index counts, then create each buffer and range-decompress its compressed block straight into the locked memory (12-byte vertices, 16-bit indices)
-// Leaf: LoadSea
+// Leaf: ?LoadSea@CWaterSeaGenerator@@QAEXAAVCMemoryDataInputStream@@AAVCVertexBufferWin32@@AAJAAVCIndexBuffer@@2@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE91E0, length 655 bytes, `ret 0x14` (this unused).
 // Callees: CVertexBufferWin32::Uninitialise 0x00A63200 / Initialise 0x00A63150 / Lock 0x00AC20A0 / Unlock 0x00AC20B0;
 //   CIndexBuffer::Uninitialise 0x00AC1EE0 / Initialise 0x00AC1F70 / Lock 0x00AC1FB0 / Unlock 0x00AC1F00; resource manager
@@ -19,20 +19,19 @@
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)
 
-class CDataInputStream { friend class CMemoryDataInputStream;
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
-};
-class CMemoryDataInputStream { public:
+class CDataInputStream {                                // Ego_r.pdb, 24 bytes
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual unsigned long GetPosition();                // slot 2
+protected:
     unsigned long StreamPos;                            // +0x04
     long StreamSize;                                    // +0x08
     const unsigned char* CurrentSourcePtr;              // +0x0c
     unsigned long SourceChunkStreamPos;                 // +0x10
     long SourceChunkBytesRemaining;                     // +0x14
-    const unsigned char* StreamSource;                  // +0x18
-    virtual void v00();
-    virtual void v01();
-    virtual unsigned long GetPosition();                // slot 2
-    void SetPositionAssumeWithinSourceChunk(unsigned long position);  // 0x00993C10
+    void SetPositionAssumeWithinSourceChunk(unsigned long position);  // 0x00993C10 (protected: Ego_r IAE)
+public:
     static FABLE_FORCEINLINE bool IsValidPosition(__int64 p) { return p >= 0 && p <= 0x7fffffff; }
     FABLE_FORCEINLINE void Read(void* dst, long size)
     {
@@ -45,7 +44,7 @@ class CMemoryDataInputStream { public:
             SourceChunkBytesRemaining -= size;
             StreamPos += size;
         } else {
-            ((CDataInputStream*)this)->ReadWithSrcChunkOverflow((unsigned char*)dst, size);
+            ReadWithSrcChunkOverflow((unsigned char*)dst, size);
         }
     }
     FABLE_FORCEINLINE long ReadLong()
@@ -54,6 +53,12 @@ class CMemoryDataInputStream { public:
         Read(&value, 4);
         return value;
     }
+private:
+    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
+};
+class CMemoryDataInputStream : public CDataInputStream {
+    const unsigned char* StreamSource;                  // +0x18
+public:
     FABLE_FORCEINLINE const unsigned char* GetDataAndSkip(long size)
     {
         unsigned long position = GetPosition();

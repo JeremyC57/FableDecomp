@@ -1,0 +1,12 @@
+# leaf ?IsComboSuccess@CAttackHistoryCombo@@QBE_NABUCAttackList@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0const_iterator@CAttackList@@QAE@PBUSAttackNode@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Dconst_iterator@CAttackList@@QBE?AW4EDamageAttribute@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??Fconst_iterator@CAttackList@@QAEAAV01@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0const_reverse_iterator@CAttackList@@QAE@PBUSAttackNode@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Dconst_reverse_iterator@CAttackList@@QBE?AW4EDamageAttribute@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??Econst_reverse_iterator@CAttackList@@QAEAAV01@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??Econst_reverse_iterator@CAttackList@@QAE?AV01@H@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9const_reverse_iterator@CAttackList@@QBE_NABV01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?rbegin@CAttackList@@QBE?AVconst_reverse_iterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?rend@CAttackList@@QBE?AVconst_reverse_iterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@CAttackList@@QBE_NXZ

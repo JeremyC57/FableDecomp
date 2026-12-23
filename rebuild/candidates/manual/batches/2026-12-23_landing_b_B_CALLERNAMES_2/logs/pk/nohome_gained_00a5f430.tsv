@@ -1,0 +1,15 @@
+??$_Construct@PAVCStreamingFontDataBankEntry@@PAV1@@std@@YAXPAPAVCStreamingFontDataBankEntry@@ABQAV1@@Z
+??$_Destroy@PAPAVCStreamingFontDataBankEntry@@@std@@YAXPAPAVCStreamingFontDataBankEntry@@0@Z
+??$__destroy@PAPAVCStreamingFontDataBankEntry@@PAV1@@std@@YAXPAPAVCStreamingFontDataBankEntry@@00@Z
+??$__destroy_aux@PAPAVCStreamingFontDataBankEntry@@@std@@YAXPAPAVCStreamingFontDataBankEntry@@0ABU__true_type@0@@Z
+??$fill_n@PAPAVCStreamingFontDataBankEntry@@IPAV1@@std@@YAPAPAVCStreamingFontDataBankEntry@@PAPAV1@IABQAV1@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__true_type@std@@QAE@XZ
+??A?$CArray@PAVCStreamingFontDataBankEntry@@@@QAEAAPAVCStreamingFontDataBankEntry@@I@Z
+?_M_clear@?$vector@PAVCStreamingFontDataBankEntry@@V?$allocator@PAVCStreamingFontDataBankEntry@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@PAVCStreamingFontDataBankEntry@@V?$allocator@PAVCStreamingFontDataBankEntry@@@std@@@std@@IAEXPAPAVCStreamingFontDataBankEntry@@00@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@PAVCStreamingFontDataBankEntry@@@std@@QAEPAPAVCStreamingFontDataBankEntry@@IPBX@Z
+?deallocate@?$allocator@PAVCStreamingFontDataBankEntry@@@std@@QAEXPAPAVCStreamingFontDataBankEntry@@I@Z
+?push_back@?$vector@PAVCStreamingFontDataBankEntry@@V?$allocator@PAVCStreamingFontDataBankEntry@@@std@@@std@@QAEXABQAVCStreamingFontDataBankEntry@@@Z
+?size@?$vector@PAVCStreamingFontDataBankEntry@@V?$allocator@PAVCStreamingFontDataBankEntry@@@std@@@std@@QBEIXZ

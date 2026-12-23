@@ -6,30 +6,30 @@ static int g_traces, g_breaks;
 static void Trace(int line) { (void)line; ++g_traces; }
 struct CDebugBreak { CDebugBreak() { ++g_breaks; } };
 
-class CUnprovenArrayComparator {
+class CTypedListBase {
 public:
-    virtual int EqualValue(const void* a, const void* b) { return *(const int*)a == *(const int*)b; }
-    virtual int LessValue(const void* a, const void* b) { return *(const int*)a < *(const int*)b; }
-    virtual ~CUnprovenArrayComparator() {}
+    virtual int IsEqual(const void* a, const void* b) { return *(const int*)a == *(const int*)b; }
+    virtual int IsLess(const void* a, const void* b) { return *(const int*)a < *(const int*)b; }
+    virtual ~CTypedListBase() {}
 };
 
 class PKCTRArray {
 public:
     void** Entries; unsigned int Capacity; unsigned int Count;
-    int FindValueIndex(CUnprovenArrayComparator* cmp, const void* key, int* found)
+    int FindValueIndex(CTypedListBase* cmp, const void* key, int* found)
     {
         if (Count == 0) { *found = 0; return 0; }
         int low = 0, high = (int)Count - 1;
         while (low <= high) {
             int mid = (low + high) / 2;
-            if (cmp->EqualValue(key, Entries[mid])) { *found = 1; return mid; }
-            if (cmp->LessValue(key, Entries[mid])) high = mid - 1; else low = mid + 1;
+            if (cmp->IsEqual(key, Entries[mid])) { *found = 1; return mid; }
+            if (cmp->IsLess(key, Entries[mid])) high = mid - 1; else low = mid + 1;
         }
         *found = 0;
         int mid = (low + high) / 2;
-        return cmp->LessValue(key, Entries[mid]) ? mid : mid + 1;
+        return cmp->IsLess(key, Entries[mid]) ? mid : mid + 1;
     }
-    void Remove(CUnprovenArrayComparator* comparator, const void* value)
+    void Remove(CTypedListBase* comparator, const void* value)
     {
         if (value == 0) { Trace(154); CDebugBreak(); }
         int found;
@@ -48,7 +48,7 @@ int main()
     int i;
     for (i = 0; i < 6; ++i) slots[i] = &v[i];
     PKCTRArray a; a.Entries = slots; a.Capacity = 6; a.Count = 6;
-    CUnprovenArrayComparator cmp;
+    CTypedListBase cmp;
     int key = 30;
     a.Remove(&cmp, &key);
     if (a.Count != 5 || *(int*)a.Entries[2] != 40 || *(int*)a.Entries[4] != 60 || g_traces != 0) { std::printf("00c322e0_TEST FAIL\n"); return 1; }

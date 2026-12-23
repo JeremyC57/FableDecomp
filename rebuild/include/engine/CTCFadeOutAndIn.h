@@ -21,6 +21,15 @@ public:
     // Opt-in (row 0x006C3C30): the constructor, out of line in retail. Declaration only: no layout change.
     CTCFadeOutAndIn(CThing& thing);                                      // 0x006C3C30
 #endif
+#ifdef FABLE_RETAIL_CTCFADEOUTANDIN_VIRTUALS
+    // Opt-in (row 0x006C3C30): the overrides in the retail vftable 0x0125DA0C, declared as CTCBase declares the slots (Ego_r.pdb).
+    // Declarations only; overrides, no layout change.
+    virtual void OnRemove();                                             //  2 0x006C3B50
+    virtual bool HasFrameUpdate() const;                                 //  8 0x006C4420
+    virtual void FrameUpdate();                                          //  9 0x006C3F40
+    virtual ETCInterfaceType GetInterfaceType() const;                   // 21 0x006C43F0
+    virtual CCharString GetClassTypeName() const;                        // 22 0x006C4400
+#endif
     void FadeOut(float time, bool);                                      // 0x006C3B70
     void FadeIn(float time, bool);                                       // 0x006C3BD0
     void AddThingToFade(CThing&);                                        // 0x006C3DF0

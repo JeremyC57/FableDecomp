@@ -1,0 +1,15 @@
+??$_Construct@PAUCManagerShadowedSpotLight@CEngineLightingManager@@PAU12@@std@@YAXPAPAUCManagerShadowedSpotLight@CEngineLightingManager@@ABQAU12@@Z
+??$_Destroy@PAPAUCManagerShadowedSpotLight@CEngineLightingManager@@@std@@YAXPAPAUCManagerShadowedSpotLight@CEngineLightingManager@@0@Z
+??$__destroy@PAPAUCManagerShadowedSpotLight@CEngineLightingManager@@PAU12@@std@@YAXPAPAUCManagerShadowedSpotLight@CEngineLightingManager@@00@Z
+??$__destroy_aux@PAPAUCManagerShadowedSpotLight@CEngineLightingManager@@@std@@YAXPAPAUCManagerShadowedSpotLight@CEngineLightingManager@@0ABU__true_type@0@@Z
+??$fill_n@PAPAUCManagerShadowedSpotLight@CEngineLightingManager@@IPAU12@@std@@YAPAPAUCManagerShadowedSpotLight@CEngineLightingManager@@PAPAU12@IABQAU12@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__true_type@std@@QAE@XZ
+??2CManagerShadowedSpotLight@CEngineLightingManager@@SAPAXI@Z
+?_M_clear@?$vector@PAUCManagerShadowedSpotLight@CEngineLightingManager@@V?$allocator@PAUCManagerShadowedSpotLight@CEngineLightingManager@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@PAUCManagerShadowedSpotLight@CEngineLightingManager@@V?$allocator@PAUCManagerShadowedSpotLight@CEngineLightingManager@@@std@@@std@@IAEXPAPAUCManagerShadowedSpotLight@CEngineLightingManager@@00@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@PAUCManagerShadowedSpotLight@CEngineLightingManager@@@std@@QAEPAPAUCManagerShadowedSpotLight@CEngineLightingManager@@IPBX@Z
+?deallocate@?$allocator@PAUCManagerShadowedSpotLight@CEngineLightingManager@@@std@@QAEXPAPAUCManagerShadowedSpotLight@CEngineLightingManager@@I@Z
+?push_back@?$vector@PAUCManagerShadowedSpotLight@CEngineLightingManager@@V?$allocator@PAUCManagerShadowedSpotLight@CEngineLightingManager@@@std@@@std@@QAEXABQAUCManagerShadowedSpotLight@CEngineLightingManager@@@Z
+?size@?$vector@PAUCManagerShadowedSpotLight@CEngineLightingManager@@V?$allocator@PAUCManagerShadowedSpotLight@CEngineLightingManager@@@std@@@std@@QBEIXZ

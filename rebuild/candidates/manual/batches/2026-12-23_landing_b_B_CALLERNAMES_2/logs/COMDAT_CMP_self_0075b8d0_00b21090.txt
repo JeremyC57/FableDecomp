@@ -1,0 +1,11 @@
+selection	2	2	same
+size	276	276	same
+value	0	0	same
+bytes	06ce650275099e5880e94c37721b34bca8f982f5	06ce650275099e5880e94c37721b34bca8f982f5	same
+relocs	5	5	same
+  reloc	+53	type 20	??$_M_allocate_and_copy@PBVC3DVector@@@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEPAVC3DVector@@IPBV2@0@Z
+  reloc	+61	type 20	_free
+  reloc	+ad	type 20	??$__copy@PBVC3DVector@@PAV1@H@std@@YIPAVC3DVector@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+cc	type 20	??$__copy@PBVC3DVector@@PAV1@H@std@@YIPAVC3DVector@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+fc	type 20	??$__uninitialized_copy@PBVC3DVector@@PAV1@@std@@YIPAVC3DVector@@PBV1@0PAV1@ABU__false_type@0@@Z
+IDENTICAL

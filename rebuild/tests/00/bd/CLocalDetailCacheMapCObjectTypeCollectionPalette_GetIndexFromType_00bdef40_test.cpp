@@ -19,8 +19,9 @@ inline void* __cdecl operator new(unsigned int, void* where) { return where; }
 class CLocalDetailObjectCollectionType;
 namespace std {
 struct __true_type { __true_type() { } };
-template <class T> struct allocator { };
-template <class T, class A = allocator<T> > struct vector {  // STLport vector: start, finish, end of storage
+template <class T> class allocator { };
+template <class T, class A = allocator<T> > class vector {  // STLport vector: start, finish, end of storage
+public:
     T* _M_start;
     T* _M_finish;
     T* _M_end_of_storage;

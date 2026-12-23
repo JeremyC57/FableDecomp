@@ -10,30 +10,30 @@ static int fails = 0;
 // 0x012A1A78 slot 1 of CEnginePrimitiveAttachmentManager (rtti-vtables.tsv).
 // Leaf: ?FrameStart@CEnginePrimitiveAttachmentManager
 // Callees: the camera array's reallocating insert @ 0x00B3ABC0 (manifest "Vector_InsertMultipleFill"),
-// CEnginePrimitiveAttachmentManager::UpdatePrimitives(const CArray<CEngineCamera*>&, float) @ 0x00B39FB0, free @ 0x00BFEA14.
+// CEnginePrimitiveAttachmentManager::UpdatePrimitives(const vector<CEngineCamera*>&, float) @ 0x00B39FB0, free @ 0x00BFEA14.
 // Globals: the engine camera pointer @ 0x01436EA0 (its ADDRESS is pushed: push_back takes it by const reference).
 // Shape: FrameStart is first declared by the secondary base CEngineComponent (at +4, see the landed constructor
 // @ 0x00B39F30), so the override runs with `this` at that subobject and reaches the full object with `lea ecx,[esi-4]`.
-// The local array is the retail 12-byte CArray (first/last/end zeroed by its inline constructor); its inline push_back
-// folds the `last != end` test of an empty array into the InsertGrow(last = 0, value, SScalarTag(), 1, true) call (the
+// The local array is the retail 12-byte vector (first/last/end zeroed by its inline constructor); its inline push_back
+// folds the `last != end` test of an empty array into the _M_insert_overflow(last = 0, value, __true_type(), 1, true) call (the
 // empty tag homed in the dead argument slot); the params' first word (the frame time) is passed by value; the array's
 // inline destructor frees the storage.
 extern "C" void __cdecl free(void* block);         // 0x00BFEA14
 
-struct SScalarTag { SScalarTag() { } };           // user constructor: no zero-initialisation of the 1-byte temporary
+struct __true_type { __true_type() { } };           // user constructor: no zero-initialisation of the 1-byte temporary
 
 template <class T>
-class CArray { public:                                    // retail CArray: first / last / end of storage (12 bytes)
+class vector { public:                                    // retail vector: first / last / end of storage (12 bytes)
     T* first;
     T* last;
     T* end;
-    CArray() : first(0), last(0), end(0) { }
-    ~CArray()
+    vector() : first(0), last(0), end(0) { }
+    ~vector()
     {
         if (first)
             free(first);
     }
-    void InsertGrow(T* where, const T& value, const SScalarTag& tag, unsigned long count, bool atEnd);   // 0x00B3ABC0
+    void _M_insert_overflow(T* where, const T& value, const __true_type& tag, unsigned long count, bool atEnd);   // 0x00B3ABC0
     void push_back(const T& value)
     {
         if (last != end) {
@@ -41,15 +41,15 @@ class CArray { public:                                    // retail CArray: firs
             ++last;
         }
         else
-            InsertGrow(last, value, SScalarTag(), 1, true);
+            _M_insert_overflow(last, value, __true_type(), 1, true);
     }
 };
 void* GrowVectorStorage_s7(void* vector, unsigned long count);
 #pragma auto_inline(off)
-// Same-TU body of the vector growth template (InsertGrow, instantiated in retail's TU): reads the value through its const
+// Same-TU body of the vector growth template (_M_insert_overflow, instantiated in retail's TU): reads the value through its const
 // reference into the new storage and never touches the empty tag (the landed push_back idiom).
 template <class T>
-__declspec(noinline) void CArray<T>::InsertGrow(T* where, const T& value, const SScalarTag& tag, unsigned long count, bool atEnd)
+__declspec(noinline) void vector<T>::_M_insert_overflow(T* where, const T& value, const __true_type& tag, unsigned long count, bool atEnd)
 {
     T* p = (T*)GrowVectorStorage_s7(this, count);
     if (p)
@@ -79,13 +79,13 @@ class CEngineComponent { public:                          // secondary base at +
 
 class CEnginePrimitiveAttachmentManager : public CEngineRoot_0099a2f0, public CEngineComponent { public:
     void* AttachedPrimitives;                      // +0x10 (retail STLport list: sentinel pointer)
-    void UpdatePrimitives(const CArray<CEngineCamera*>& cameras, float frameTime);   // 0x00B39FB0
+    void UpdatePrimitives(const vector<CEngineCamera*>& cameras, float frameTime);   // 0x00B39FB0
     virtual void FrameStart(const CEngineComponentParams& params);
 };
 
 void CEnginePrimitiveAttachmentManager::FrameStart(const CEngineComponentParams& params)
 {
-    CArray<CEngineCamera*> cameras;
+    vector<CEngineCamera*> cameras;
     cameras.push_back(g_pEngineCamera_01436ea0);
     UpdatePrimitives(cameras, params.m_frameTime);
 }
@@ -96,14 +96,14 @@ static int g_grow = 0, g_upd = 0; static float g_time = 0; static long g_count =
 CEngineCamera* g_pEngineCamera_01436ea0 = 0;
 void* GrowVectorStorage_s7(void* storage, unsigned long count)
 {
-    ++g_grow; CArray<CEngineCamera*>* v = (CArray<CEngineCamera*>*)storage; long n = v->last - v->first;
+    ++g_grow; vector<CEngineCamera*>* v = (vector<CEngineCamera*>*)storage; long n = v->last - v->first;
     CEngineCamera** s = (CEngineCamera**)malloc((n + count) * sizeof(CEngineCamera*)); if (n) memcpy(s, v->first, n * sizeof(CEngineCamera*));
     v->first = s; v->last = s + n + count; v->end = v->last; return s + n;
 }
 void CEngineRoot_0099a2f0::v00() {}
 void CEngineComponent::v00() {}
 void CEngineComponent::FrameStart(const CEngineComponentParams&) {}
-void CEnginePrimitiveAttachmentManager::UpdatePrimitives(const CArray<CEngineCamera*>& cameras, float frameTime)
+void CEnginePrimitiveAttachmentManager::UpdatePrimitives(const vector<CEngineCamera*>& cameras, float frameTime)
 { ++g_upd; g_time = frameTime; g_count = cameras.last - cameras.first; g_cam0 = g_count > 0 ? cameras.first[0] : 0; CHECK(this != 0); }
 int main()
 {

@@ -5,6 +5,12 @@
 // Identity: both PDB owner records; native vtable012A002C slot17 and neighbouring binary readers/writers.
 // Retail-asm: shared GFFloatToLongNear implements original dword FPU rounding;
 // portable branch retained in existing header; no new machine-code body here.
+// Flags: /Gr
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE   // _M_fill_insert protected, 0x0075BB00
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
 #define FABLE_RETAIL_GFROUNDFLOATNEAR_GROUP_PRODUCT
 #define FABLE_RETAIL_GFUNPACKFLOAT_GROUP_PRODUCT
 #define FABLE_RETAIL_CARRAY

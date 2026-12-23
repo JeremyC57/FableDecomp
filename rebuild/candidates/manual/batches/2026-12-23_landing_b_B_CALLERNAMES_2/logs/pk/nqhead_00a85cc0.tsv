@@ -1,0 +1,4 @@
+00a85420	??$__uninitialized_copy@PAVCNavigationLayer@CNavQuadTree@@PAV12@@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@00ABU__false_type@0@@Z
+00a85560	??$__uninitialized_fill_n@PAVCNavigationLayer@CNavQuadTree@@IV12@@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@IABV12@ABU__false_type@0@@Z
+00a85740	??$__copy_backward@PAVCNavigationLayer@CNavQuadTree@@PAV12@H@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a85810	??$fill@PAVCNavigationLayer@CNavQuadTree@@V12@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@0ABV12@@Z

@@ -1,0 +1,7 @@
+??0CCountedPointerWords@@QAE@XZ
+??0CFontDataBankEntry@@QAE@PAVCFontDataBank@@K@Z
+??0__true_type@@QAE@XZ
+??A?$CRetailPtrVector@PAVCFontDataBankEntry@@@@QAEAAPAVCFontDataBankEntry@@K@Z
+??_GCFontDataBankEntry@@UAEPAXI@Z
+?push_back@?$CRetailPtrVector@PAVCFontDataBankEntry@@@@QAEXABQAVCFontDataBankEntry@@@Z
+?size@?$CRetailPtrVector@PAVCFontDataBankEntry@@@@QBEKXZ

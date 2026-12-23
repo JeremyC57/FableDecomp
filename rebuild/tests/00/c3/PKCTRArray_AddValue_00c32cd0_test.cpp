@@ -15,16 +15,16 @@ static void Hook(const char* m) { ++g_traces; std::strcpy(g_last, m); }
 static void (*g_pfnAssertHook)(const char*) = Hook;
 struct CDebugBreak { CDebugBreak() { ++g_breaks; } };
 struct Cmp {
-    int EqualValue(const void* a, const void* b) { return *(const int*)a == *(const int*)b; }
-    int LessValue(const void* a, const void* b) { return *(const int*)a < *(const int*)b; }
+    int IsEqual(const void* a, const void* b) { return *(const int*)a == *(const int*)b; }
+    int IsLess(const void* a, const void* b) { return *(const int*)a < *(const int*)b; }
 };
 struct PKCTRArray {
     void** Entries; unsigned int Capacity; unsigned int Count; int grows;
     int FindValueIndex(Cmp* c, void* v, int* found)
     {
         unsigned int i = 0;
-        while (i < Count && c->LessValue(Entries[i], v)) ++i;
-        *found = i < Count && c->EqualValue(Entries[i], v);
+        while (i < Count && c->IsLess(Entries[i], v)) ++i;
+        *found = i < Count && c->IsEqual(Entries[i], v);
         return (int)i;
     }
     void ResizeAllocation(unsigned int extra)

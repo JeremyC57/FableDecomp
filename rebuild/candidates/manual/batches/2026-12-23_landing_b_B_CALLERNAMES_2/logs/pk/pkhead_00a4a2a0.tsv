@@ -1,0 +1,4 @@
+# leaf ??$_Destroy_range@USNamedSurfaceEntry@@@std@@YIXPAUSNamedSurfaceEntry@@0ABU?$allocator@USNamedSurfaceEntry@@@0@@Z  source_a=yes  
+EQ	EQ	00b2e870	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCCompositeSurfaceCache@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1SNamedSurfaceEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	81	-	n	n	??_GSNamedSurfaceEntry@@QAEPAXI@Z

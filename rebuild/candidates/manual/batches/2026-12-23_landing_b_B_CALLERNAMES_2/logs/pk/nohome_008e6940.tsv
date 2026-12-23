@@ -1,0 +1,10 @@
+??$GetInterface@VCTCCombat@@@CThing@@QAE_NPAPAVCTCCombat@@J@Z
+??$GetInterface@VCTCSpecialAbilities@@@CThing@@QAE_NPAPAVCTCSpecialAbilities@@J@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+?begin@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+?end@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ

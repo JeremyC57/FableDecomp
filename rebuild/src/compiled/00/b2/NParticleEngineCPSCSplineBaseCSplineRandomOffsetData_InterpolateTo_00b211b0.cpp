@@ -12,6 +12,9 @@
 //   members, the original inline accessors Get/SetTension, Get/SetControlPoints (by-value copy), GetControlPointCount).
 // Shape: `1 - t` in a named float; the previous spline's point count is read into a local first (retail spills the counts
 //   and compares This against it); `PreviousSpline = ThisSpline` is the compiler-generated CCardinalSpline::operator=.
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#include "rebuild_abi.h"
 #include "fable_compiler.h"
 #define FABLE_RETAIL_STLP_VECTOR_C
 #define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	116	116	same
+value	0	0	same
+bytes	81b96f402ed89508802ac8785b57f9e39ac0739c	81b96f402ed89508802ac8785b57f9e39ac0739c	same
+relocs	1	1	same
+  reloc	+6a	type 20	??$__copy_aux@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00ABU__false_type@0@@Z
+IDENTICAL

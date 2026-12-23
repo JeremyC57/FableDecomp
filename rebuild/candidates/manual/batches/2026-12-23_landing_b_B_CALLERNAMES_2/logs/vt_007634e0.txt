@@ -1,0 +1,7 @@
+007634e0.obj ??_7CClosedShapeBase@NShape@@6B@ retail 0126a224 slots 6 BAD notes 1
+  0 BAD 00765080 ??_ECClosedShapeBase@NShape@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+007634e0.obj ??_7CShape@NShape@@6B@ retail 0126a208 slots 6 OK notes 0
+  0 OK 00764fc0 ??_ECShape@NShape@@UAEPAXI@Z ??_G bytes EQ (63)
+007634e0.obj ??_7CSubdivisionTriangle@NShape@@6B@ retail 0126a240 slots 6 BAD notes 1
+  0 BAD 00765370 ??_ECSubdivisionTriangle@NShape@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

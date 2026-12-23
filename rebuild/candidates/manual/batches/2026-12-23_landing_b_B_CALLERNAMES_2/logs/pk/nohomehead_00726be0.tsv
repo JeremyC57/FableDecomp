@@ -1,0 +1,8 @@
+??0?$vector@PAVCThingCreatureBase@@@@QAE@XZ
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0CApplyAdditionalImpulseIfInCombatAndTooClose@@QAE@ABVC3DVector@@MPAVCTCPhysicsBase@@@Z
+??0CThingFilter_IsNot@@QAE@PAVCThing@@@Z
+??1?$vector@PAVCThingCreatureBase@@@@QAE@XZ
+?begin@?$vector@PAVCThingCreatureBase@@@@QBEPAPAVCThingCreatureBase@@XZ
+?end@?$vector@PAVCThingCreatureBase@@@@QBEPAPAVCThingCreatureBase@@XZ

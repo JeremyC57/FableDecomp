@@ -1,5 +1,5 @@
 // std::vector::operator=(const vector<C3DVector>& x) -- assign a vector of 3D vectors (rigid-body bounding vertices and many others)
-// Leaf: ??4?$vector@VC3DVector@@
+// Leaf: ??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0075B8D0, 274 bytes, thiscall `ret 4`, returns this.
 // Label correction: catalog "Std_Vector_Assign" -> STLport 4.x vector<C3DVector>::operator= (the landed
@@ -45,10 +45,10 @@ __declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _R
     }
     return __result;
 }
-template <class T> __declspec(noinline) T* __fastcall __uninitialized_copy(const T* first, const T* last, T* result, const __false_type&)
+template <class InputIter, class ForwardIter> __declspec(noinline) ForwardIter __fastcall __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
 {
     for (; first != last; ++first, ++result)
-        _Construct(result, *first);
+        _Construct(&*result, *first);
     return result;
 }
 #pragma auto_inline(on)
@@ -59,7 +59,7 @@ inline _Tp* __copy_ptrs(const _Tp* __first, const _Tp* __last, _Tp* __result, co
     return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
 }
 
-template<class T> class vector {
+template<class T, class A = allocator<T> > class vector {
 public:
     T* _M_start;                                // +0x00
     T* _M_finish;                               // +0x04
@@ -67,16 +67,9 @@ public:
     allocator<T> _M_alloc() const { return allocator<T>(); }
     unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
     unsigned int capacity() const { return (unsigned int)(_M_end_of_storage - _M_start); }
-#pragma auto_inline(off)
-    // 0x0075B800 (stand-in)
-    template<class ForwardIter>
-    __declspec(noinline) T* _M_allocate_and_copy(unsigned int n, ForwardIter first, ForwardIter last)
-    {
-        T* result = _M_alloc().allocate(n);
-        __uninitialized_copy(first, last, result, __false_type());
-        return result;
-    }
-#pragma auto_inline(on)
+protected:
+    template<class ForwardIter> T* _M_allocate_and_copy(unsigned int n, ForwardIter first, ForwardIter last);   // 0x0075B800
+public:
     void _M_clear()
     {
         _M_alloc().deallocate(_M_start, capacity());
@@ -84,8 +77,8 @@ public:
     vector& operator=(const vector& x);
 };
 
-template<class T>
-vector<T>& vector<T>::operator=(const vector<T>& __x)
+template<class T, class A>
+vector<T, A>& vector<T, A>::operator=(const vector<T, A>& __x)
 {
     if (&__x != this) {
         const unsigned int __xlen = __x.size();

@@ -73,7 +73,7 @@ class CEngineInternalPrimitiveShadowedSpotLight { public:
 inline void* operator new(unsigned int, void* where) { return where; }
 struct __true_type { __true_type() { } };
 
-template <class T> struct CPointerVector {         // STLport vector<T*> (12 bytes)
+template <class T> struct vector {         // STLport vector<T*> (12 bytes)
     T** _M_start;
     T** _M_finish;
     T** _M_end_of_storage;
@@ -93,7 +93,7 @@ void* GrowVectorStorage_s7(void* vector, unsigned long count);
 // Same-TU body of the vector growth member (_M_insert_overflow, instantiated in retail's TU): the new storage receives the value
 // read through its const reference; the empty tag is never touched.
 template <class T>
-__declspec(noinline) void CPointerVector<T>::_M_insert_overflow(T** position, T* const& x, const __true_type& p2, unsigned int fill, bool atEnd)
+__declspec(noinline) void vector<T>::_M_insert_overflow(T** position, T* const& x, const __true_type& p2, unsigned int fill, bool atEnd)
 {
     T** p = (T**)GrowVectorStorage_s7(this, fill);
     if (p)
@@ -103,7 +103,7 @@ __declspec(noinline) void CPointerVector<T>::_M_insert_overflow(T** position, T*
 
 class CEngineLightingManager { public:
     unsigned char                             _pad[0xb8];
-    CPointerVector<CManagerShadowedSpotLight> ShadowedSpotLightList;   // +0xb8
+    vector<CManagerShadowedSpotLight> ShadowedSpotLightList;   // +0xb8
     void AddLightPrimitive(const CEngineInternalPrimitiveShadowedSpotLight& light);
 };
 
@@ -141,7 +141,7 @@ int main()
 {
     static CEngineLightingManager mgr; static unsigned char lightStore[sizeof(CEngineInternalPrimitiveShadowedSpotLight)];
     CEngineInternalPrimitiveShadowedSpotLight& light = *(CEngineInternalPrimitiveShadowedSpotLight*)lightStore;
-    CPointerVector<CManagerShadowedSpotLight>& list = mgr.ShadowedSpotLightList;
+    vector<CManagerShadowedSpotLight>& list = mgr.ShadowedSpotLightList;
     list._M_start = list._M_finish = g_store; list._M_end_of_storage = g_store + 1;
     CObjectEntry* e0 = (CObjectEntry*)g_blocks[0]; CObjectEntry* e1 = (CObjectEntry*)g_blocks[1]; e0->Next = e1; e1->Next = 0;
     LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.FreeList = e0; LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.AllocCount = 0; LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.AllowHeapToGrow = false;

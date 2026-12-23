@@ -1,0 +1,14 @@
+??$_Construct@PBVCLocalDetailObjectCollectionType@@@@YAXPAPBVCLocalDetailObjectCollectionType@@ABQBV0@@Z
+??$__copy_trivial@PBVCLocalDetailObjectCollectionType@@@@YAPAPBVCLocalDetailObjectCollectionType@@PBQBV0@0PAPBV0@@Z
+??0CLocalDetailObjectCollectionType@@QAE@XZ
+??0__true_type@@QAE@XZ
+??1CLocalDetailObjectCollectionType@@UAE@XZ
+?IsValidPosition@CDataInputStream@@SA_N_J@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadLong@CDataInputStream@@QAEJXZ
+?ReadUChar@CDataInputStream@@QAEEXZ
+?begin@?$vector@PBVCLocalDetailObjectCollectionType@@@@QAEPAPBVCLocalDetailObjectCollectionType@@XZ
+?clear@?$vector@PBVCLocalDetailObjectCollectionType@@@@QAEXXZ
+?end@?$vector@PBVCLocalDetailObjectCollectionType@@@@QAEPAPBVCLocalDetailObjectCollectionType@@XZ
+?erase@?$vector@PBVCLocalDetailObjectCollectionType@@@@QAEPAPBVCLocalDetailObjectCollectionType@@PAPBV2@0@Z
+?push_back@?$vector@PBVCLocalDetailObjectCollectionType@@@@QAEXABQBVCLocalDetailObjectCollectionType@@@Z

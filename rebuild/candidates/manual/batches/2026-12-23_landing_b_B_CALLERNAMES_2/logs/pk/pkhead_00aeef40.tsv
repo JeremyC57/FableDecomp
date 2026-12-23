@@ -1,0 +1,10 @@
+# leaf ?Add@CGuiVarTransferStruct@@QAEXPAVCGuiVarTransferBase@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SScalarTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCGuiVarTransferBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCGuiVarTransferBase@@@@QAE@ABV0@@Z
+NEQ	NEQ	00af0710	a,b	pickany	8	11	y	y	?DeleteData@?$CCountedPointer@VCGuiVarTransferBase@@@@SIXPAX@Z
+NEQ	NEQ	00af0fa0	a	pickany	41	218	y	y	?InsertGrow@?$CRetailVector@V?$CCountedPointer@VCGuiVarTransferBase@@@@@@QAEXPAV?$CCountedPointer@VCGuiVarTransferBase@@@@ABV2@ABUSScalarTag@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@?$CRetailVector@V?$CCountedPointer@VCGuiVarTransferBase@@@@@@QAEXABV?$CCountedPointer@VCGuiVarTransferBase@@@@@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0?$CCountedPointer@VCGuiVarTransferBase@@@@QAE@PAVCGuiVarTransferBase@@@Z

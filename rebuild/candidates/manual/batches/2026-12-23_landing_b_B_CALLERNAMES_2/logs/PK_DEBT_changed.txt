@@ -1,0 +1,12 @@
+006f0e10 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+006f0ef0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+00a72dd0 no-home debt copy changed: ??1C3DMeshVolume@@QAE@XZ
+00a85cc0 no-home debt copy changed: ??1?$CArray@PAVCANavQuadTreeNode@@@@QAE@XZ
+00a85cc0 no-home debt copy changed: ??1?$CArray@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@@QAE@XZ
+00a85cc0 no-home debt copy changed: ??1?$CVectorMap@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@@QAE@XZ
+00aef1f0 no-home debt copy changed: ??$_Destroy@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@YAXPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@0@Z
+00aef1f0 no-home debt copy changed: ??$__destroy@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V1@@std@@YAXPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@00@Z
+00aef1f0 no-home debt copy changed: ?_M_clear@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@IAEXXZ
+00aefaa0 no-home debt copy changed: ??$_Destroy@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@YAXPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@0@Z
+00aefaa0 no-home debt copy changed: ??$__destroy@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V1@@std@@YAXPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@00@Z
+00aefaa0 no-home debt copy changed: ?_M_clear@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@IAEXXZ

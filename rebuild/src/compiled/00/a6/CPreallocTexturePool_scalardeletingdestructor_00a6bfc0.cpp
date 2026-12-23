@@ -1,5 +1,5 @@
 // CPreallocTexturePool::`scalar deleting destructor'(unsigned int flags) -- destroy the pool's texture-pointer vector (release every CIVCountedPointer<CManagedTextureData>, free the storage), run the CResourceList base destructor, free the object when bit 0 of flags is set
-// Leaf: ??_GCPreallocTexturePool@@
+// Leaf: ??_GCPreallocTexturePool@@UAEPAXI@Z
 // Grade: RELOCATION_MATCH -- implicit destructor kept (no vtable reset) and inlined into the ??_G because the TU also
 //   destroys a local CPreallocTexturePool
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6BFC0, 64 bytes, `ret 4`. CPreallocTexturePool vtable 0x0129DC50 slot 0.
@@ -48,7 +48,7 @@ public:
 
 namespace std {
 
-class __false_type { public: __false_type() { } };
+struct __false_type { __false_type() { } };
 
 template <class _Tp> class allocator {
 public:

@@ -15,6 +15,12 @@
 //   models replaced by the shared engine/CCardinalSpline.h (the 0x00B211B0 recipe defines; DeleteAllControlPoints, opt-in
 //   FABLE_RETAIL_CCARDINALSPLINE_APPENDCONTROLPOINT): the calls now bind the self rows' STLport spellings vector<C3DVector>::operator=
 //   0x0075B8D0 and vector<C3DVector>::resize 0x0075C040.
+// Flags: /Gr
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE   // _M_fill_insert protected, 0x0075BB00
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
 #include "fable_compiler.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)

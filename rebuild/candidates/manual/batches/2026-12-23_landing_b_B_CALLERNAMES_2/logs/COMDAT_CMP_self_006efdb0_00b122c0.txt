@@ -1,0 +1,6 @@
+selection	2	2	same
+size	50	50	same
+value	0	0	same
+bytes	5e6dfb105949004873447f4a85b18018a3cff95f	5e6dfb105949004873447f4a85b18018a3cff95f	same
+relocs	0	0	same
+IDENTICAL

@@ -43,7 +43,7 @@ class CPersistContext { public:
 };
 
 #include "fable_compiler.h"
-#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
 #define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CARRAY

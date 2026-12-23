@@ -1,0 +1,9 @@
+??$?8VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@PBVCBaseObject@@@Z
+??$_Construct@VCConversationLine@CScriptConversation@@V12@@std@@YAXPAVCConversationLine@CScriptConversation@@ABV12@@Z
+??$find@PAV?$CIntelligentPointer@VCThing@@@@PBVCThing@@@std@@YAPAV?$CIntelligentPointer@VCThing@@@@PAV1@0ABQBVCThing@@@Z
+??0CConversationLine@CScriptConversation@@QAE@ABV01@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+?begin@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+?end@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ

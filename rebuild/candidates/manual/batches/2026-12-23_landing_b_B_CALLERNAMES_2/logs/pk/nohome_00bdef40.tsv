@@ -1,0 +1,16 @@
+??$_Construct@PBVCLocalDetailObjectCollectionType@@PBV1@@std@@YAXPAPBVCLocalDetailObjectCollectionType@@ABQBV1@@Z
+??$_Destroy@PAPBVCLocalDetailObjectCollectionType@@@std@@YAXPAPBVCLocalDetailObjectCollectionType@@0@Z
+??$__destroy@PAPBVCLocalDetailObjectCollectionType@@PBV1@@std@@YAXPAPBVCLocalDetailObjectCollectionType@@00@Z
+??$__destroy_aux@PAPBVCLocalDetailObjectCollectionType@@@std@@YAXPAPBVCLocalDetailObjectCollectionType@@0ABU__true_type@0@@Z
+??$fill_n@PAPBVCLocalDetailObjectCollectionType@@IPBV1@@std@@YAPAPBVCLocalDetailObjectCollectionType@@PAPBV1@IABQBV1@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__true_type@std@@QAE@XZ
+??A?$vector@PBVCLocalDetailObjectCollectionType@@V?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@@std@@QAEAAPBVCLocalDetailObjectCollectionType@@I@Z
+?_M_clear@?$vector@PBVCLocalDetailObjectCollectionType@@V?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@PBVCLocalDetailObjectCollectionType@@V?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@@std@@IAEXPAPBVCLocalDetailObjectCollectionType@@00@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@QAEPAPBVCLocalDetailObjectCollectionType@@IPBX@Z
+?begin@?$vector@PBVCLocalDetailObjectCollectionType@@V?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@@std@@QAEPAPBVCLocalDetailObjectCollectionType@@XZ
+?deallocate@?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@QAEXPAPBVCLocalDetailObjectCollectionType@@I@Z
+?push_back@?$vector@PBVCLocalDetailObjectCollectionType@@V?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@@std@@QAEXABQBVCLocalDetailObjectCollectionType@@@Z
+?size@?$vector@PBVCLocalDetailObjectCollectionType@@V?$allocator@PBVCLocalDetailObjectCollectionType@@@std@@@std@@QBEIXZ

@@ -16,6 +16,8 @@
 //   stlport/fable_containers.h FABLE_RETAIL_STLP_VECTOR_C makes STLport's _vector.c operator= body visible (as in retail, where
 //   _vector.h includes _vector.c): VC7.1 then knows the out-of-line operator= does not capture the local array and keeps its start
 //   pointer in ebx from the loop to the free (declaration-only operator= reloads it: 3784v3779).
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_STLP_VECTOR_C

@@ -20,6 +20,7 @@ class CCharString {
 public:
     void* PStringData;
     CCharString(const CCharString& other);                 // 0x0099EC30
+    ~CCharString();                                        // 0x0099EAE0
 };
 
 #include "engine/CCountedPointer.h"
@@ -41,6 +42,7 @@ template <class _T1, class _T2> struct pair {
     _T2 second;
     pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
 };
+template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
 template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
 template <class _InputIter, class _ForwardIter>
 __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
@@ -62,7 +64,7 @@ template <class _ForwardIterator>
 __declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
 {
     for (; __first != __last; ++__first)
-        __first->first.PStringData = 0;
+        _Destroy(&*__first);
 }
 template <class _ForwardIterator>
 inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last) { __destroy_aux(__first, __last, __false_type()); }

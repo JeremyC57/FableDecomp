@@ -1,0 +1,7 @@
+# leaf ?ResetDefenderAttackPattern@CCombatManager@@QAEXAAUCCombatantInfo@@V?$CDefPointer@VCAttackPatternDef@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$CRetailVector@UCCombatRing@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@VCAttackPatternDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CDefPointer@VCAttackPatternDef@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	006e84e0	b,c	pickany	59	59	n	n	?GetRing@CCombatWheel@@QAEPAUCCombatRing@@J@Z

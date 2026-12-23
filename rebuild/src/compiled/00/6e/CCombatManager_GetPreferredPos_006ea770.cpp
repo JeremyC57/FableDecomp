@@ -1,3 +1,4 @@
+// Leaf: ?GetPreferredPos@CCombatManager@@QBE?AVC3DVector@@ABVCThingCreatureBase@@@Z
 // CCombatManager::GetPreferredPos(const CThingCreatureBase& creature) const -- where a registered attacker should stand: the
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
@@ -42,7 +43,10 @@ class C3DVector { public:
 };
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+#define FABLE_RETAIL_STLP_TREE_MFIND_NOINLINE
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND
 #include "engine/CVectorMap.h"
+#include "stlport/fable_map.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 struct CPhysicsObject {
     unsigned char _pad00[0x0c];
@@ -122,36 +126,13 @@ struct CCombatantInfo {
     CCombatWheel CombatWheel;                         // +0x40
     unsigned char _rest[0x70 - 0x4c];
 };
-struct CCombatantMap {
-    struct node {
-        long colour; node* parent; node* left; node* right;
-        unsigned __int64 key;                         // +0x10
-        CCombatantInfo value;                         // +0x18
-    };
-    node* header;
-    unsigned long count;
-    unsigned long comp;
-    node* find(const unsigned __int64& key) const;    // 0x006F0250
-};
 // same-TU stand-in for the combatant map find (0x006F0250): the STLport _Rb_tree lower-bound walk; VC7.1 then knows the
 // returned node pointer is not derived from the key it was handed.
-__declspec(noinline) CCombatantMap::node* CCombatantMap::find(const unsigned __int64& key) const
-{
-    node* y = header;
-    node* x = header->parent;
-    while (x) {
-        if (!(x->key < key)) { y = x; x = x->left; }
-        else x = x->right;
-    }
-    if (y == header || key < y->key)
-        y = header;
-    return y;
-}
 class CCombatManager { public:
     virtual void v00();
     unsigned char _sequences[0xc];                    // +0x04
-    CCombatantMap Combatants;                         // +0x10
-    const CCombatantInfo& GetCombatantInfo(unsigned __int64 uid) const { return Combatants.find(uid)->value; }
+    std::map<unsigned __int64, CCombatantInfo> Combatants;                         // +0x10
+    const CCombatantInfo& GetCombatantInfo(unsigned __int64 uid) const { return Combatants.find(uid)->second; }
     C3DVector GetPreferredPos(const CThingCreatureBase& creature) const;
 };
 
@@ -164,8 +145,7 @@ C3DVector CCombatManager::GetPreferredPos(const CThingCreatureBase& creature) co
         CPhysicsObject* physics = attacked->PPhysics;
         C3DVector predicted = (physics->Pos - physics->LastPos) * 7.0f + attacked->GetPos();
         if (info.AttackerInfo.CombatWheelRingIndex >= 0) {
-            const CCombatWheel& wheel = attackedInfo.CombatWheel;
-            C3DVector direction = wheel.GetAttackerPlacementVector(creature, *attacked, info.AttackerInfo.CombatWheelRingIndex);
+            C3DVector direction = attackedInfo.CombatWheel.GetAttackerPlacementVector(creature, *attacked, info.AttackerInfo.CombatWheelRingIndex);
             float distance = direction.GetLength();
             direction *= 1.0f / distance;
             CTCCreatureNavigation* navigation = creature.GetTCIfPresent<CTCCreatureNavigation>(7);
@@ -188,7 +168,7 @@ C3DVector CCombatManager::GetPreferredPos(const CThingCreatureBase& creature) co
                 if (distance < 0.0f)
                     distance = 0.0f;
             } while (distance > DELTA_NOTIONAL_ZERO);
-            const_cast<CCombatWheel&>(wheel).SetAttackerProngAsBlocked(creature, const_cast<CAttackingCombatantInfo&>(info.AttackerInfo));
+            const_cast<CCombatWheel&>(attackedInfo.CombatWheel).SetAttackerProngAsBlocked(creature, const_cast<CAttackingCombatantInfo&>(info.AttackerInfo));
             return predicted;
         }
         return creature.GetPos();

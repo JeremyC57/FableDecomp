@@ -1,0 +1,7 @@
+# leaf ?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveShadowedSpotLight@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXXZ
+NEQ	NEQ	00b49ed0	a	pickany	29	216	y	y	?_M_insert_overflow@?$CPointerVector@UCManagerShadowedSpotLight@@@@QAEXPAPAUCManagerShadowedSpotLight@@ABQAU2@ABU__true_type@@I_N@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??2CManagerShadowedSpotLight@@SAPAXI@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$CPointerVector@UCManagerShadowedSpotLight@@@@QAEXABQAUCManagerShadowedSpotLight@@@Z

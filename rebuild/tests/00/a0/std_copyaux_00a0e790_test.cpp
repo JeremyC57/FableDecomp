@@ -32,13 +32,13 @@ template <class T> struct _Deque_iterator {        // STLport deque iterator, 16
     _Deque_iterator(const _Deque_iterator& other) : _M_cur(other._M_cur), _M_first(other._M_first), _M_last(other._M_last), _M_node(other._M_node) { }
 };
 // Same-TU stand-in for __copy (not the retail body).
-void CopyRange_00a0e460(void* out, const void* first, const void* last, const void* result);
+void __copy(void* out, const void* first, const void* last, const void* result);
 #pragma auto_inline(off)
 template <class T> __declspec(noinline) _Deque_iterator<T> __fastcall __copy(_Deque_iterator<T> first, _Deque_iterator<T> last, _Deque_iterator<T> result,
                                                        const random_access_iterator_tag& tag, int* distance)   // 0x00A0E460 stand-in
 {
     _Deque_iterator<T> out;
-    CopyRange_00a0e460(&out, &first, &last, &result);
+    __copy(&out, &first, &last, &result);
     return out;
 }
 #pragma auto_inline(on)
@@ -56,7 +56,7 @@ static unsigned char g_zero[16];
 static C2DVector g_buf[64];
 static C2DVector* g_node[4] = { g_buf, g_buf + 16, g_buf + 32, g_buf + 48 };
 static void* g_seen[3][4];
-void std::CopyRange_00a0e460(void* out, const void* first, const void* last, const void* result)
+void std::__copy(void* out, const void* first, const void* last, const void* result)
 {
     ++g_calls;
     memcpy(g_seen[0], first, 16); memcpy(g_seen[1], last, 16); memcpy(g_seen[2], result, 16);

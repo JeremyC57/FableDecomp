@@ -32,7 +32,7 @@ class CVectorMap { public:                             // retail 16 bytes
 
 struct SMapValue12 { long m_0, m_4, m_8; };    // the map's 12-byte mapped value (pair stride 16, `sar 4` in 0x00A84940)
 
-struct SNavContainerRecord {                    // 40 bytes
+struct CNavigationLayer {                    // 40 bytes
     std::vector<long>          m_first;         // +0x00 (operator= 0x00A80EE0)
     std::vector<unsigned long> m_second;        // +0x0C (operator= 0x00A83D70)
     CVectorMap<long, SMapValue12, CKeyPairCompareLess<long, SMapValue12> > m_map;   // +0x18 (vector operator= 0x00A84940)
@@ -45,15 +45,15 @@ void __fastcall fill(ForwardIter first, ForwardIter last, const T& val)
     for (; first != last; ++first)
         *first = val;
 }
-template void __fastcall fill(SNavContainerRecord*, SNavContainerRecord*, const SNavContainerRecord&);
+template void __fastcall fill(CNavigationLayer*, CNavigationLayer*, const CNavigationLayer&);
 }
 
 int main()
 {
     static long la[2]; static unsigned long ua[2]; static std::pair<long, SMapValue12> pa[2];
-    SNavContainerRecord v[3];
+    CNavigationLayer v[3];
     for (int i = 0; i < 3; ++i) { v[i].m_first._M_start = 0; v[i].m_second._M_start = 0; v[i].m_map.Data._M_start = 0; v[i].m_map.Dirty = false; }
-    SNavContainerRecord val;
+    CNavigationLayer val;
     val.m_first._M_start = la; val.m_first._M_finish = la + 2; val.m_first._M_end_of_storage = la + 2;
     val.m_second._M_start = ua; val.m_second._M_finish = ua + 1; val.m_second._M_end_of_storage = ua + 2;
     val.m_map.Data._M_start = pa; val.m_map.Data._M_finish = pa + 2; val.m_map.Data._M_end_of_storage = pa + 2; val.m_map.Dirty = true;

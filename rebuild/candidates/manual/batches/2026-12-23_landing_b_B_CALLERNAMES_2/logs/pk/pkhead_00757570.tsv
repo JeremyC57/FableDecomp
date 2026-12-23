@@ -1,0 +1,3 @@
+# leaf ?Update@CWound@CTCWound@@QAEXAAVCTCTextureDecal@@@Z  source_a=yes  
+EQ	EQ	007572d0	a	strong	102	102	y	y	?GetWoundStrength@CWound@CTCWound@@QBEMXZ
+EQ	EQ	00757340	a	strong	121	121	y	y	?GetScarStrength@CWound@CTCWound@@QBEMXZ

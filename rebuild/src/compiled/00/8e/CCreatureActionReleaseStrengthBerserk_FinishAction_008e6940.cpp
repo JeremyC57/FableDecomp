@@ -2,6 +2,11 @@
 // Leaf: ?FinishAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail008E6940,291bytes. Native component167 is CTCSpecialAbilities (type getter72D9F0), not CTCBerserk.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
 #include "fable_compiler.h"
 #define CCreatureAction_ReleaseStrengthBerserk CCreatureAction_ReleaseStrengthBerserkPdb
 #include "engine/CCreatureAction_ReleaseStrengthBerserk.h"
@@ -29,27 +34,14 @@ class CThing;class CThingCreatureBase;class CCreatureActionBase;class CTCWeaponT
 #include "engine/C3DVector.h"
 class CSoundPair { public:long first,last;CSoundPair():first(0),last(0){}};
 struct CBaseObjectPointer {CBaseObject* object;unsigned long refcount;};
-struct CBaseIntelligentPointer {
- virtual ~CBaseIntelligentPointer();
- CBaseObjectPointer* PData;
- CBaseIntelligentPointer();
- CBaseObject* GetPItem()const;
- void SetPItem(CBaseObject*);
-};
-template<class T>class CIntelligentPointer:public CBaseIntelligentPointer { public:
- CIntelligentPointer():CBaseIntelligentPointer(){}
- explicit CIntelligentPointer(T* p):CBaseIntelligentPointer(){SetPItem(p);}
- T* operator->()const{return static_cast<T*>(GetPItem());}
- T& operator*()const{return *static_cast<T*>(GetPItem());}
- operator T*()const{return static_cast<T*>(GetPItem());}
- bool IsValid()const{return GetPItem()&&!(static_cast<T*>(GetPItem())->DeadFlags&1);}
-};
+#include "fable_compiler.h"
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
 // Retail DeadFlags91 vs donor ThingStateA1: actual PDB containers add16 bytes before this flag.
 // Creature view adds only the real native SetCurrentAction API; no additional fields touched here.
 class CTCPhysicsBase;struct CDefLookup;
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
 template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
@@ -86,7 +78,6 @@ class CThing:public CBaseObject { public:
     }
 };
 class CThingCreatureBase:public CThing { public:bool SetCurrentAction(const CCreatureActionBase&);}; //006644F0
-struct IntelligentThingVector {CIntelligentPointer<CThing> *Start,*Finish,*End;void PushBack(const CIntelligentPointer<CThing>&);CIntelligentPointer<CThing>* Erase(CIntelligentPointer<CThing>*,CIntelligentPointer<CThing>*);}; //004AD520,004AC0F0
 struct __declspec(novtable) CCreatureActionBase {
     virtual ~CCreatureActionBase();
     virtual void Validate() const;
@@ -193,7 +184,7 @@ struct __declspec(novtable) CCreatureActionBase {
     CCPPointerInfo*  PPreceedingPAnimEntry_Info;
     unsigned char    ActionEvents[0xc];
     unsigned char    CutSceneEvents[0xc];
-    IntelligentThingVector DependentThings;
+    std::vector<CIntelligentPointer<CThing> > DependentThings;
     CCreatureActionBase(const CCreatureActionBase& other); // native copy ctor @0x0062EBC0
     CCreatureActionBase(CThingCreatureBase* creature, const CSoundPair& sounds, long first, long second); // native @0x00693C70
 };
@@ -263,7 +254,7 @@ public:
 // Native first fields agree with PDB CTCSpecialAbilities; CurrentAbility is EHeroAbility, not float.
 class CTCSpecialAbilities { public:void* VPtr;CThing* PThing;long State;bool AbilityMutexLock,UsingBed;long CurrentAbility;};
 // CTCCombat donor AlwaysBlockThings+5C is native+4C; earlier native combat state and vector layouts differ.
-class CTCCombat { public:void* VPtr;CThing* PThing;long State;unsigned char CombatState[0x40];IntelligentThingVector AlwaysBlockThings;};
+class CTCCombat { public:void* VPtr;CThing* PThing;long State;unsigned char CombatState[0x40];std::vector<CIntelligentPointer<CThing> > AlwaysBlockThings;};
 class CCreatureAction_ReleaseStrengthBerserk:public CCombatActionBase { public:
     virtual CCreatureActionBase* Clone()const;
     virtual void Initialise();
@@ -279,12 +270,12 @@ void CCreatureAction_ReleaseStrengthBerserk::FinishAction(){
  if(PCreature->GetInterface(&abilities,167)){abilities->AbilityMutexLock=false;abilities->CurrentAbility=0;}
  CTCCombat* combat;
  if(PCreature->GetInterface(&combat,132)){
-  IntelligentThingVector& dependents=DependentThings;
-  for(CIntelligentPointer<CThing>* it=dependents.Start;it!=dependents.Finish;++it){
-   CThing* thing=*it;
-   if(thing&&!(thing->DeadFlags&1)){CIntelligentPointer<CThing> held(thing);combat->AlwaysBlockThings.PushBack(held);}
+  std::vector<CIntelligentPointer<CThing> >& dependents=DependentThings;
+  for(CIntelligentPointer<CThing>* it=dependents.begin();it!=dependents.end();++it){
+   CThing* thing=it->Get();
+   if(thing&&!(thing->DeadFlags&1)){CIntelligentPointer<CThing> held(thing);combat->AlwaysBlockThings.push_back(held);}
   }
-  dependents.Erase(dependents.Start,dependents.Finish);
+  dependents.erase(dependents.begin(),dependents.end());
  }
  CCombatActionBase::FinishAction();
 }

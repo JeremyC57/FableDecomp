@@ -1,0 +1,11 @@
+??$_Construct@VC3DVector@@V1@@std@@YIXPAVC3DVector@@ABV1@@Z
+??$_Destroy@PAVC3DVector@@@std@@YIXPAVC3DVector@@0@Z
+??$_Destroy@VC3DVector@@@std@@YIXPAVC3DVector@@@Z
+??$__copy_backward_ptrs@PAVC3DVector@@PAV1@@std@@YIPAVC3DVector@@PAV1@00ABU__false_type@0@@Z
+??$__copy_ptrs@PAVC3DVector@@PAV1@@std@@YIPAVC3DVector@@PAV1@00ABU__false_type@0@@Z
+??$__copy_ptrs@PBVC3DVector@@PAV1@@std@@YIPAVC3DVector@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy@PAVC3DVector@@V1@@std@@YIXPAVC3DVector@@00@Z
+??$__destroy_aux@PAVC3DVector@@@std@@YIXPAVC3DVector@@0ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVC3DVector@@IV1@@std@@YIPAVC3DVector@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YIABIABI0@Z
+?IsValidPosition@CDataInputStream@@SI_N_J@Z

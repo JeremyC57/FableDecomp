@@ -1,5 +1,5 @@
-// std::fill(SNavContainerRecord* first, SNavContainerRecord* last, const SNavContainerRecord& val) -- assign val to every 40-byte {vector, vector, vector map} record of [first, last)
-// Leaf: fill
+// std::fill(CNavQuadTree::CNavigationLayer* first, CNavQuadTree::CNavigationLayer* last, const CNavQuadTree::CNavigationLayer& val) -- assign val to every 40-byte {vector, vector, vector map} record of [first, last)
+// Leaf: ??$fill@PAVCNavigationLayer@CNavQuadTree@@V12@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@0ABV12@@Z
 // Retail: Fable.exe @ 0x00A85810, 96 bytes, `ret 4`: __fastcall (first ecx -> esi, last edx -- spilled to the `push ecx`
 // frame word -- and the value reference on the stack -> ebx). Only call site 0x00A85DDD in the vector assign path at
 // 0x00A85CC0 (catalogued Vector_Assign_QuestPersistInfo).
@@ -11,45 +11,16 @@
 // Shape: the record's implicit copy assignment is memberwise: three operator= calls with the source member addresses
 // hoisted out of the loop (ebx, `lea ebp,[ebx+0Ch]`, `lea edi,[ebx+18h]`), nothing for the empty comparator, then
 // the Dirty byte (`mov al,[edi+0Dh] ; mov [esi+25h],al`); `last` re-read from the frame word.
-namespace std {
-template <class T>
-struct vector {                                 // STLport vector: 12 bytes
-    T* _M_start;                                // +0x00
-    T* _M_finish;                               // +0x04
-    T* _M_end_of_storage;                       // +0x08
-    vector<T>& operator=(const vector<T>& x);   // out of line
-};
-template <class T1, class T2>
-struct pair {
-    T1 first;
-    T2 second;
-};
-}
-template <class K, class V>
-class CKeyPairCompareLess { public:
-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
-};
-template <class K, class V, class Compare>
-class CVectorMap { public:                             // retail 16 bytes
-    std::vector<std::pair<K, V> > Data;         // +0x00
-    Compare                       Comparator;   // +0x0C (empty)
-    bool                          Dirty;        // +0x0D
-};
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_CANAVQUADTREENODE
+#define FABLE_RETAIL_CNAVQUADTREE
+#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#include "stlport/fable_containers.h"
+#include "engine/CNavQuadTree.h"
 
-struct SMapValue12 { long m_0, m_4, m_8; };    // the map's 12-byte mapped value (pair stride 16, `sar 4` in 0x00A84940)
-
-struct SNavContainerRecord {                    // 40 bytes
-    std::vector<long>          m_first;         // +0x00 (operator= 0x00A80EE0)
-    std::vector<unsigned long> m_second;        // +0x0C (operator= 0x00A83D70)
-    CVectorMap<long, SMapValue12, CKeyPairCompareLess<long, SMapValue12> > m_map;   // +0x18 (vector operator= 0x00A84940)
-};
-
-namespace std {
-template <class ForwardIter, class T>
-void __fastcall fill(ForwardIter first, ForwardIter last, const T& val)
-{
-    for (; first != last; ++first)
-        *first = val;
-}
-template void __fastcall fill(SNavContainerRecord*, SNavContainerRecord*, const SNavContainerRecord&);
-}
+template void __fastcall std::fill(CNavQuadTree::CNavigationLayer*, CNavQuadTree::CNavigationLayer*, const CNavQuadTree::CNavigationLayer&);

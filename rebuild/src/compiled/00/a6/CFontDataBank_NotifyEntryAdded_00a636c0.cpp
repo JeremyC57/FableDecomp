@@ -16,7 +16,8 @@
 //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
 
 struct CBankFileEntryInfo;
-template <class T> class CArray;
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE   // the growth path stays a call, its body visible in this TU as in retail
+#include "engine/CArray.h"
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 struct CBaseClassNonCopyable : CBaseClass {
@@ -41,40 +42,6 @@ public:
     virtual ~CFontDataBankEntry();
 };
 
-struct __true_type { __true_type() {} };
-inline void* operator new(unsigned int, void* where) { return where; }
-extern void* operator new(unsigned int size);       // 0x00BFEA1A
-
-template <class T> struct CRetailPtrVector {
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    unsigned long size() const { return _M_finish - _M_start; }
-    void _M_insert_overflow(T* position, const T& x, const __true_type&, unsigned long fillLength, bool atEnd);   // 0x00A639E0
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-    T& operator[](unsigned long i) { return _M_start[i]; }
-};
-void* GrowVectorStorage_s7(void* vector, unsigned long count);
-#pragma auto_inline(off)
-// Same-TU body of the vector growth template (_M_insert_overflow, instantiated in retail's TU): reads the value through its const
-// reference into the new storage and never touches the empty tag (the landed push_back idiom).
-template <class T>
-__declspec(noinline) void CRetailPtrVector<T>::_M_insert_overflow(T* position, const T& x, const __true_type& p2, unsigned long fillLength, bool atEnd)
-{
-    T* p = (T*)GrowVectorStorage_s7(this, fillLength);
-    if (p)
-        *p = x;
-    
-}
-#pragma auto_inline(on)
-
 class CBankFile {
 public:
     virtual ~CBankFile();
@@ -85,7 +52,7 @@ protected:
 class CFontDataBank : public CBankFile {
 public:
     unsigned char _pad004[0x11c];
-    CRetailPtrVector<CFontDataBankEntry*> Entries;  // +0x120
+    CArray<CFontDataBankEntry*> Entries;  // +0x120
 protected:
     virtual void NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& info);
 };

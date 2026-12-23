@@ -1,0 +1,6 @@
+# leaf ?AddRenderLayer@CEngine@@AAEAAVCEngineLayerRenderer@@PAV2@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NEQ	NEQ	00b29470	a	pickany	29	216	y	y	?_M_insert_overflow@?$vector@PAVCEngineLayerRenderer@@V?$allocator@PAVCEngineLayerRenderer@@@std@@@std@@QAEXPAPAVCEngineLayerRenderer@@ABQAV3@ABU__true_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@PAVCEngineLayerRenderer@@PAV1@@std@@YAXPAPAVCEngineLayerRenderer@@ABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$vector@PAVCEngineLayerRenderer@@V?$allocator@PAVCEngineLayerRenderer@@@std@@@std@@QAEXABQAVCEngineLayerRenderer@@@Z

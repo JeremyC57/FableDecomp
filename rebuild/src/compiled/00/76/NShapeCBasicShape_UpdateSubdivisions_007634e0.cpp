@@ -12,6 +12,7 @@
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
 #define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22      // _M_allocate_and_copy is protected, as its home 0x0075B800 has it
 // Full shared shape classes and original TestShapes/ConvexShapes/iterators; no subdivisions or triangle aliases.
 // Leaf: ?UpdateSubdivisions@CBasicShape@NShape@@UAEXXZ
 // Flags: /Gr

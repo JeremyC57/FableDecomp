@@ -70351,7 +70351,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af0a60'
-        Module = '_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std'
+        Module = 'std'
         Source = '00/af/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00af0a60.cpp'
         TestSource = '00/af/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00af0a60_test.cpp'
         PassPattern = 'PASS_00af0a60'
@@ -180026,7 +180026,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006efdb0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/6e/global_UninitCopy006efdb0_006efdb0.cpp'
         TestSource = '00/6e/global_UninitCopy006efdb0_006efdb0_test.cpp'
         PassPattern = '006efdb0_TEST PASS'
@@ -195198,7 +195198,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e8520'
-        Module = 'CCombatWheel'
+        Module = 'CDefendingCombatantInfo::CCombatWheel'
         Source = '00/6e/CCombatWheel_GetRing_006e8520.cpp'
         TestSource = '00/6e/CCombatWheel_GetRing_006e8520_test.cpp'
         PassPattern = '006e8520_TEST PASS'
@@ -232058,9 +232058,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbba60'
-        Module = '_global'
+        Module = 'std'
         Source = '00/cb/global_popheap_00cbba60.cpp'
         TestSource = '00/cb/global_popheap_00cbba60_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00cbba60_TEST PASS'
     }
     [pscustomobject]@{
@@ -236752,7 +236753,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e67a0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/6e/global_find_006e67a0.cpp'
         TestSource = '00/6e/global_find_006e67a0_test.cpp'
         PassPattern = '006e67a0_TEST PASS'
@@ -255015,7 +255016,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00757440'
-        Module = 'CWound'
+        Module = 'CTCWound::CWound'
         Source = '00/75/CWound_UpdateDecal_00757440.cpp'
         TestSource = '00/75/CWound_UpdateDecal_00757440_test.cpp'
         PassPattern = '00757440_TEST PASS'
@@ -271486,6 +271487,7 @@ $catalog = @(
         Module = 'NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData'
         Source = '00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_ReadBinary_00b22100.cpp'
         TestSource = '00/b2/NParticleEngineCPSCSplineBaseCSplineRandomOffsetData_ReadBinary_00b22100_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00b22100_TEST PASS'
     }
     [pscustomobject]@{
@@ -275014,7 +275016,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbc470'
-        Module = 'SGI'
+        Module = 'std'
         Source = '00/cb/SGI_SortHeapscript1600cbc470_00cbc470.cpp'
         TestSource = '00/cb/SGI_SortHeapscript1600cbc470_00cbc470_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -276155,7 +276157,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbcfc0'
-        Module = '_Sort_heap<std'
+        Module = 'std'
         Source = '00/cb/Sortheapstd_pairunsignedint64CCountedPointerCActiveEntityScr_00cbcfc0.cpp'
         TestSource = '00/cb/Sortheapstd_pairunsignedint64CCountedPointerCActiveEntityScr_00cbcfc0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -307048,14 +307050,15 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c32160'
-        Module = 'CSortedPtrArray'
+        Module = 'PKCTRArray'
         Source = '00/c3/CSortedPtrArray_FindIndex_00c32160.cpp'
         TestSource = '00/c3/CSortedPtrArray_FindIndex_00c32160_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c32160_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c32220'
-        Module = 'CSortedPtrArray'
+        Module = 'PKCTRArray'
         Source = '00/c3/CSortedPtrArray_FindIndexAlt_00c32220.cpp'
         TestSource = '00/c3/CSortedPtrArray_FindIndexAlt_00c32220_test.cpp'
         PassPattern = '00c32220_TEST PASS'
@@ -316774,7 +316777,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0075b8d0'
-        Module = 'std::vector'
+        Module = 'std::vector<C3DVector>'
         Source = '00/75/stdvector_operator_0075b8d0.cpp'
         TestSource = '00/75/stdvector_operator_0075b8d0_test.cpp'
         PassPattern = '0075b8d0_TEST PASS'
@@ -353294,6 +353297,7 @@ $catalog = @(
         Module = 'std::vector<CNavQuadTree::CNavigationLayer>'
         Source = '00/a8/stdvectorCNavQuadTreeCNavigationLayer_Mfillinsert_00a85cc0.cpp'
         TestSource = '00/a8/stdvectorCNavQuadTreeCNavigationLayer_Mfillinsert_00a85cc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a85cc0_TEST PASS'
     }
     [pscustomobject]@{
@@ -360385,6 +360389,7 @@ $catalog = @(
         Module = 'PKCTRArray'
         Source = '00/c3/PKCTRArray_FindValue_00c32470.cpp'
         TestSource = '00/c3/PKCTRArray_FindValue_00c32470_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c32470_TEST PASS'
     }
     [pscustomobject]@{
@@ -394320,6 +394325,7 @@ $catalog = @(
         Module = 'NParticleEngine::CPSCEmitterGeneric'
         Source = '00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530.cpp'
         TestSource = '00/b1/NParticleEngineCPSCEmitterGeneric_DatabaseSerialise_00b13530_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00b13530_TEST PASS'
     }
     [pscustomobject]@{
@@ -401802,6 +401808,7 @@ $catalog = @(
         Module = 'NBBBMaths::CLinearSpline'
         Source = '00/a5/NBBBMathsCLinearSpline_ProcessPoints_00a58130.cpp'
         TestSource = '00/a5/NBBBMathsCLinearSpline_ProcessPoints_00a58130_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a58130_TEST PASS'
     }
     [pscustomobject]@{

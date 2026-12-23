@@ -1,0 +1,9 @@
+??0C3DVector@@QAE@MMM@Z
+??A?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QBEABVCCombatRing@CDefendingCombatantInfo@@I@Z
+??DC3DVector@@QBE?BV0@M@Z
+??KC3DVector@@QBE?BV0@M@Z
+?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+?GetRadius@CTCPhysicsBase@@QBEMXZ
+?IsOuterRing@CCombatRing@CDefendingCombatantInfo@@QBE_NABVCCombatTypeDef@@@Z
+?begin@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QBEPBVCCombatRing@CDefendingCombatantInfo@@XZ
+?size@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QBEIXZ

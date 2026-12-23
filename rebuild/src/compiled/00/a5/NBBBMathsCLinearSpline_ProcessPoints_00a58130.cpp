@@ -20,12 +20,16 @@
 //   _global::CPSCSplineBase_GenerateCurvePoints is wrong (NAME_FIXES.tsv).
 // Callees: vector<C3DVector>::operator= 0x0075B8D0, _CIacos 0x00BFEBA2 (x2), C3DVector::Rotate(const C3DVector&, float) 0x00A13C60 (x2),
 //   vector<C3DVector>::_M_insert_overflow 0x0066E370 (x2), vector<C3DVector>::insert 0x007653B0 (x2), operator delete 0x00BFEA14.
+// Flags: /Gr
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_C3DVECTOR_ADD_XY_GROUP
 #define FABLE_RETAIL_C3DVECTOR_CROSS_MEMBER_X_GROUP
 #define FABLE_RETAIL_STLP_VECTOR_C
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR_INSERT_OUTOFLINE
+#include "rebuild_abi.h"
 #include "fable_compiler.h"
 #include <math.h>
 #pragma intrinsic(sqrt, acos)

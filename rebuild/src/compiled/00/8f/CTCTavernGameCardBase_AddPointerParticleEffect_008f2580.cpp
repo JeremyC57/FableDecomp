@@ -1,5 +1,5 @@
 // CTCTavernGameCardBase::AddPointerParticleEffect(long particleDef) -- spawns an effect thing at the pointer object, remembers it in the particle-effect list and attaches its emitter to the pointer
-// Leaf: AddPointerParticleEffect
+// Leaf: ?AddPointerParticleEffect@CTCTavernGameCardBase@@QAEXJ@Z
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008F2580, 218 bytes (`ret 4`). Ego_r.pdb
@@ -16,9 +16,12 @@
 //        out-of-line push_back; the emitter comes from a `__forceinline` helper around the unchecked out-parameter
 //        GetInterface, so its uninitialised out pointer, the lookup key and the empty CCharString (a named local in its
 //        own block) all share the dead `particleDef` argument slot (landed twin 0x00670560).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
 #include "fable_compiler.h"
 class CTCBase;
-class CBaseObject;
 #include "engine/C3DVector.h"
 
 #define FABLE_RETAIL_CCHARSTRING
@@ -43,25 +46,11 @@ FABLE_FORCEINLINE CTCDParticleEmitter* GetParticleEmitter(CThing* thing)
     return emitter;
 }
 
-struct CBaseIntelligentPointer {                // 8 bytes: vtable + item pointer
-    virtual void v00();
-    CBaseObject* m_pItem;                       // +4
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    void SetPItem(CBaseObject* item);           // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-};
+#include "fable_compiler.h"
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
 template <class T> struct SRetailAllocProxy {   // STLport _STLP_alloc_proxy: the end-of-storage pointer
     T* _M_data;
-};
-template <class T> struct CRetailVector {       // STLport vector (12 bytes)
-    T* _M_start;
-    T* _M_finish;
-    SRetailAllocProxy<T> _M_end_of_storage;
-    void push_back(const T& value);             // 0x004AD520
 };
 
 class CTCTavernGame { public:
@@ -72,7 +61,7 @@ struct CTCTavernGameCardBase : CTCTavernGame {  // vtable 0x01288294
     unsigned char _pad_0xf0[0x50];
     CThingObject* Pointer;                      // +0x140
     float         PointerScale;                 // +0x144
-    CRetailVector<CIntelligentPointer<CThing> > ParticleEffects;   // +0x148
+    std::vector<CIntelligentPointer<CThing> > ParticleEffects;   // +0x148
     void AddPointerParticleEffect(long particleDef);
 };
 

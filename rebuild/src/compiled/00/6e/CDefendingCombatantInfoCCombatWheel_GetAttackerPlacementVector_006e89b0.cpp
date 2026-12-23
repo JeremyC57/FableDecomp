@@ -38,6 +38,7 @@
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
 #define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_WHEEL
+#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_GETRING_BODY
 #define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PLACEMENTVECTOR
 #define FABLE_RETAIL_CCOMBATRING_ISOUTERRING
 #define FABLE_RETAIL_ASSERT_DEAD_ARM
@@ -61,12 +62,6 @@ float GetPreferredCombatDistanceForAttacker(const CThingCreatureBase& attacker, 
     separation += distance;
     return separation;
 }
-}
-inline const CDefendingCombatantInfo::CCombatRing* CDefendingCombatantInfo::CCombatWheel::GetRing(long index) const
-{
-    if (index >= 0 && (unsigned long)index < CombatRings.size())
-        return &CombatRings[index];
-    return 0;
 }
 C3DVector CDefendingCombatantInfo::CCombatRing::GetAttackerProngVector(const CThingCreatureBase& attacker) const
 {

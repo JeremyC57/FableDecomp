@@ -1,0 +1,17 @@
+# leaf ?GetPreferredPos@CCombatManager@@QBE?AVC3DVector@@ABVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?AV0@M@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetLength@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??XC3DVector@@QAEAAV0@M@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetUID@CThing@@QBE_KXZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CThingFindNavigationLayerAt@@QAE@ABVC3DVector@@@Z
+EQ	EQ	006f0250	a	strong	84	84	y	y	?find@CCombatantMap@@QBEPAUnode@1@AB_K@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetCombatantInfo@CCombatManager@@QBEABUCCombatantInfo@@_K@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+EQ	EQ	004365b0	a,b,c	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	77	-	n	n	??$GetTCIfPresent@VCTCCreatureNavigation@@@CThing@@QBEPAVCTCCreatureNavigation@@J@Z

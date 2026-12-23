@@ -1,0 +1,8 @@
+# leaf ?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QAEPAVC3DVector@@PAVC3DMesh2@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@CBoneScalingArray@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?GetData@CBoneScalingArray@@QAEPAVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CCache@@QAE@PAUSCacheNode@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Citerator@CCache@@QBEPAUSCacheNode@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@CCache@@QBEPAUSCacheNode@@XZ
+EQ	EQ	00b83520	a	strong	71	71	y	y	?TreeFind@CCache@@QAE?AUiterator@1@ABK@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?find@CCache@@QAE?AUiterator@1@ABK@Z

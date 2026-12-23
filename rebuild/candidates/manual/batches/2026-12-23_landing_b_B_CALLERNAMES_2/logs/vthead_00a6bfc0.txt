@@ -1,0 +1,4 @@
+00a6bfc0.obj ??_7CPreallocTexturePool@@6B@ retail 0129dc50 slots 1 BAD notes 0
+  0 OK 00a6bfc0 ??_ECPreallocTexturePool@@UAEPAXI@Z ??_G bytes EQ (64)
+  RETAIL_LONGER next dword 009fc540 is a manifest function start
+GATE2 BAD

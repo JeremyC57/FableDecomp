@@ -1,0 +1,6 @@
+# leaf ?GetAttackVariationMultiplier@CTCHeroExperience@@ABEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@USEntry@CAttackHistoryCombo@@@@QBEPAUSEntry@CAttackHistoryCombo@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@USEntry@CAttackHistoryCombo@@@@QBEPAUSEntry@CAttackHistoryCombo@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCAttackHistoryCombo@@@@QBEPAVCAttackHistoryCombo@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@VCAttackHistoryCombo@@@@QBEPAVCAttackHistoryCombo@@XZ
+NEQ	NEQ	006d7080	a,b	strong	138	146	y	y	?IsComboSuccess@CAttackHistoryCombo@@QBE_NABUCRetailList@@@Z

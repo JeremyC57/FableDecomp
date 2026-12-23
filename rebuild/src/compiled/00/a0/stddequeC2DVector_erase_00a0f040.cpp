@@ -1,5 +1,5 @@
 // std::deque<C2DVector>::erase(iterator first, iterator last) -- STLport deque range erase: the whole deque is a clear(); otherwise shift the shorter side over the gap (copy_backward the front part up, or copy the back part down), destroy the vacated elements, free their node buffers and move the start or finish; returns start + elems_before
-// Leaf: ?erase@?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@
+// Leaf: ?erase@?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@2@U32@0@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A0F040, 663 bytes, thiscall `ret 24h` (hidden result pointer, first, last; the
 //   16-byte iterators by value). Single caller 0x00A0FCE8 (the deque's resize). The catalog label
 //   "RenderList_ProcessIteration" is a guess: the landed deque<C2DVector> model 0x00A0F350 already names this address
@@ -242,15 +242,27 @@ public:
 template <class _ForwardIterator>
 void __fastcall _Destroy(_ForwardIterator __first, _ForwardIterator __last);                        // 0x0048D490
 #pragma auto_inline(off)
-template <class _InputIter, class _OutputIter>
-__declspec(noinline) _OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result)
-{                                                                                 // 0x00A0EB40
-    for (int __n = __last - __first; __n > 0; --__n) {
+template <class _RandomAccessIter, class _OutputIter, class _Distance>
+__declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+                                  const random_access_iterator_tag&, _Distance*)
+{   // 0x00A0E460
+    for (_Distance __n = __last - __first; __n > 0; --__n) {
         *__result = *__first;
         ++__first;
         ++__result;
     }
     return __result;
+}
+
+template <class _InputIter, class _OutputIter>
+__declspec(noinline) _OutputIter __fastcall __copy_aux(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
+{   // 0x00A0E790
+    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+}
+template <class _InputIter, class _OutputIter>
+__declspec(noinline) _OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result)
+{   // 0x00A0EB40
+    return __copy_aux(__first, __last, __result, __false_type());
 }
 template <class _BidirectionalIter1, class _BidirectionalIter2>
 __declspec(noinline) _BidirectionalIter2 __fastcall copy_backward(_BidirectionalIter1 __first, _BidirectionalIter1 __last,
