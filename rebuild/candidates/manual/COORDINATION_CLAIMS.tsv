@@ -3038,3 +3038,4 @@ date	account	item	kind	status	note
 2026-12-23	A	005da680	naming	claimed	NE4: the row orders an export that Fable.exe does not have
 2026-12-23	B	00456da4	naming	claimed	B_LISTNAMES_1: used copy of the range insert 0x00471C19
 2026-12-23	A	00c33120,00c3fd20	naming	claimed	NE4: their deleting destructors call operator delete, retail calls _CodaFree 0x00C3C370
+2026-12-23	B	00a79930,00a79a30,0081ca90,0086cb30,0086e9f0,006755e0,00674d80,006b7290,0075c040,00b1a870	naming	claimed	B_VECHOME_1: vector homes of the original lists with their callers
