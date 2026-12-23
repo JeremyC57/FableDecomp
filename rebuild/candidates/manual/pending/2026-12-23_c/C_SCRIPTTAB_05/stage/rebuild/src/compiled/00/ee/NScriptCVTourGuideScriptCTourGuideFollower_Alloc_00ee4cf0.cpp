@@ -1,0 +1,65 @@
+// NScript::CV_TourGuideScript::CTourGuideFollower::Alloc(CV_TourGuideScript& parent, CScriptDataBase* data, const CScriptThing& me) -- entity-script factory of the "TourGuideFollower" binding: new CTourGuideFollower(parent, data, me) (CEntityScriptBase(*parent.Game, me), ParentClass = &parent, PMasterData = data) handed to a fresh CCountedPointer<CEntityScriptBase>
+// Leaf: ?Alloc@CTourGuideFollower@CV_TourGuideScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00EE4CF0, 145 bytes (+ int3 padding), static `__fastcall` (hidden result
+//   pointer ecx, parent edx, data and me on the stack), `ret 8`, returns the result pointer.
+// Identity: Ego_r.pdb ?Alloc@CTourGuideFollower@CV_TourGuideScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z is exactly the symbol this source emits.
+//   CV_TourGuideScript::Main 0x00EE47B0 (slot 2 of the script vtable 0x012F46B8, which the "V_TourGuide" script's Alloc stores at its CScriptInfoManager::RegisterScripts registration) stores this address as the factory of the CEntityScriptBinding<CV_TourGuideScript> record named "TourGuideFollower" (site 0x00EE4863).
+//   Was landed as _global::Create_CVtable_012f5160 (named by the entity vtable address); same shape as the family-pass F014 Alloc rows.
+// Callees: scalar operator new 0x00BFEA1A (0x20 = sizeof(CTourGuideFollower), then 0x0C for the count block),
+//   CScriptThing::CScriptThing(const CScriptThing&) 0x004ABE90 (Me), and the count block's deleter
+//   0x00CDEE00 (stored, not called: `if (p) p->~CEntityScriptBase()` deleting, `__fastcall`).
+// Data: vtables CEntityScriptBase 0x012C3224 (stored before the Me copy) and CTourGuideFollower 0x012F5160.
+// Layout: Ego_r.pdb CV_TourGuideScript::CTourGuideFollower (32 bytes = the retail new size): ParentClass +0x14, PMasterData +0x18, FollowerSpokenToHeroThisWaypoint +0x1C.
+//   CEntityScriptBase: vptr, Game +0x04, Me +0x08 (Ego_r 20 bytes). The parent's Game is CLevelScriptBase's +0x40.
+// Shape: the PDB ctor (parent, data, me) inlined: base and ParentClass in the init list, PMasterData assigned in the body;
+//   STLport-free counted pointer ctor: Data first, the null test on the argument, the 12-byte {1, deleter, Data} block
+//   read back from Data, three exits (block, failed new, null object).
+class CGameScriptInterfaceBase;
+class CScriptDataBase;
+
+// 0x00CDEE00 is CCountedPointer<T>::DeleteData (engine/CCountedPointer.h; reloc_bindings binds both spellings)
+
+#include "engine/CCountedPointer.h"
+
+
+// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptThing.h"
+
+// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+#include "engine/CEntityScriptBase.h"
+
+// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CLevelScriptBase.h"
+
+namespace NScript {
+class CQ_SunnyvaleMasterData;
+class CV_TourGuideScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+public:
+    class CTourGuideFollower : public CEntityScriptBase {
+    public:
+        CV_TourGuideScript* ParentClass;                // +0x14
+        CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+        bool FollowerSpokenToHeroThisWaypoint;          // +0x1C
+        CTourGuideFollower(CV_TourGuideScript& parent, CScriptDataBase* data, const CScriptThing& me)
+            : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+        {
+            PMasterData = (CQ_SunnyvaleMasterData*)data;
+        }
+        static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TourGuideScript& parent, CScriptDataBase* data, const CScriptThing& me);
+    private:
+    virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
+public:
+    virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+private:
+    virtual void Init();
+};
+};
+
+CCountedPointer<CEntityScriptBase> __fastcall CV_TourGuideScript::CTourGuideFollower::Alloc(CV_TourGuideScript& parent, CScriptDataBase* data, const CScriptThing& me)
+{
+    return CCountedPointer<CEntityScriptBase>(new CTourGuideFollower(parent, data, me));
+}
+}
