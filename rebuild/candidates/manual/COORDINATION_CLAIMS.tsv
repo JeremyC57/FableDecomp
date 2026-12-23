@@ -3203,3 +3203,4 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/CPSCBase.h	naming	claimed	plan K3_3A: add-only opt-in
 2026-12-23	B	rebuild/include/engine/CComponentInstance.h	naming	claimed	plan K3_3A: add-only opt-in
 2026-12-23	B	rebuild/include/engine/CChunkedFileSuperChunk.h	naming	claimed	plan K3_12: add-only opt-in
+2026-12-23	B	00aed1b0,00aed220,00aee180,00aee1e0,00af0650,00af10e0,00af4360,00af4530,00af58a0,00af5900,00af6690,00af7210,00af7730,00af7cc0,00bc67d0,00bf5fe0,00aa83b0	naming	claimed	plans K3_3A, K3_12, K3_14 of the original lists
