@@ -1732,7 +1732,12 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
 ## 2026-12-21 advisor rulings (LF21): ~list / ~_List_base twins, vector::_M_clear access
 - ~list<T> and ~_List_base<T> compile to identical bytes (clear call, then free). For an unreferenced body of that shape whose T is fixed by its callee:
   - a lone row takes ~_List_base<T>;
-  - a byte-twin pair over one callee follows the R-B1-4 order: the lower address takes ~list<T>, the higher ~_List_base<T>;
+  - a byte-twin pair over one callee in ONE unit: the lower address takes ~_List_base<T>, the higher ~list<T> (corrected 2026-12-23; it said the
+    reverse, after R-B1-4). VC7.1 writes a callee before its caller into the object, whatever the flags: the same holds for ~_Rb_tree (lower) and
+    ~map / ~set, for _Rb_tree::clear (lower) and map::clear / set::clear, and for erase. Measured on a trial unit with /O2, /Os, /Ob0, /Ob1 and /GX, and
+    in the landed table: 18 of 18 near ~_List_base / ~list pairs lie so. Two addresses in different units say nothing by their order: there the
+    unit decides (a unit that only destroys a map emits only _Rb_tree::clear). R-B1-4 is withdrawn; its 21 landed pairs, all descriptive, are
+    corrected in one kit of account B;
   - all are descriptive (one-source:callee-list), and the note says the two members are byte-identical.
   - Before each row, check the spelling is not already defined at another address for the same T. If it is, the row takes the other member.
   - If a landed same-T pair whose order a caller fixed contradicts this order, flip it and report.
