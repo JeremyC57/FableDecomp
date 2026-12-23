@@ -1,0 +1,23 @@
+action	symbol	target	witness	note
+delete	??0CFlatNode_00c185b0@@QAE@J@Z	00c32ba0	00c185b0	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c185b0)
+delete	??0CListImpl@@QAE@J@Z	00c185b0	00c10400	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c0a610,00c10400,00c104f0)
+delete	??0CMember_00c185b0@@QAE@PAX@Z	00c185b0	00c0a5c0	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c0a5c0,00c0fdf0,00c0fe90,00c0fee0,00c30400,00c30450,00c304a0)
+delete	??0CNode@@QAE@J@Z	00c185b0	00c304f0	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c304f0,00c305e0,00c306d0)
+delete	??0CNode_00c0a6d0@@QAE@J@Z	00c185b0	00c0a6d0	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c0a6d0)
+delete	??0CSmallNode_00c0edf0@@QAE@J@Z	00c185b0	00c0edf0	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c0edf0)
+delete	??0CTreeNode_00c185b0@@QAE@J@Z	00c194f0	00c185b0	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c185b0)
+delete	??1CListImpl@@QAE@XZ	00c17b10	00c10400	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c10400,00c104f0)
+delete	??1CMember_00c17b10@@QAE@XZ	00c17b10	00c09b70	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c09b70,00c09f30,00c0f580,00c0f780,00c0fe40,00c10320,00c302b0,00c30300,00c30350,00c30550,00c30640,00c30730)
+delete	??1CSmallNode_00c0ece0@@QAE@XZ	00c17b10	00c0ece0	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c0ece0)
+delete	??_7CMorphableNode_00c185b0@@6B@	012b2dec	00c185b0	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c185b0)
+delete	??_7CPixelShaderData@@6B@	012b2dec	00c17b10	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c17b10)
+delete	??_7CPixelShaderDataBase@@6B@	012b2db0	00c17b10	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c17b10)
+delete	??_7CVtable_012b2db0@@6B@	012b2db0	00c17af0	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c17af0)
+delete	??_7T@@6B@	012b2db0	00c17ad0	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c17ad0)
+delete	?Dtor@CPixelShaderData@@QAEXXZ	00c17b10	00c18a20	respell_batch NE3_MORPHABLE_1: every binder of this spelling is respelt (00c18a20)
+add	??1PKCTRMorphable@@UAE@XZ	00c17b10	00c09b70	respell_batch NE3_MORPHABLE_1: the PDB spelling, bound by 00c09b70
+add	??0PKCTRMorphable@@QAE@J@Z	00c185b0	00c0a5c0	respell_batch NE3_MORPHABLE_1: the PDB spelling, bound by 00c0a5c0
+add	??1PKCContainer_00c17b70@@UAE@XZ	00c17ad0	00c17ad0	respell_batch NE3_MORPHABLE_1: the PDB spelling, bound by 00c17ad0
+add	??_GPKCContainer_00c17b70@@UAEPAXI@Z	00c17af0	00c17af0	respell_batch NE3_MORPHABLE_1: the PDB spelling, bound by 00c17af0
+add	??_7PKCTRMorphable@@6B@	012b2dec	00c17b10	respell_batch NE3_MORPHABLE_1: the PDB spelling, bound by 00c17b10
+add	??_GPKCTRMorphable@@UAEPAXI@Z	00c18a20	00c18a20	respell_batch NE3_MORPHABLE_1: the PDB spelling, bound by 00c18a20

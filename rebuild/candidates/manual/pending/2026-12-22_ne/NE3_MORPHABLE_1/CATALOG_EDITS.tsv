@@ -1,0 +1,9 @@
+address	field	old	new
+00c17ad0	Module	_global	PKCContainer_00c17b70
+00c17af0	Module	CVtable_012b2db0	PKCContainer_00c17b70
+00c17b10	Module	CPixelShaderData	PKCTRMorphable
+00c185b0	Module	_unattributed	PKCTRMorphable
+00c18a20	Module	CVtable_012b2dec	PKCTRMorphable
+00c17ad0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c17af0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c18a20	CompilerFlags	-	/O2 /Oy /W3 /EHsc
