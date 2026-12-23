@@ -1,0 +1,5 @@
+Each home stands before the object with its differing copy in rebuild/oracles/link_order.txt, so link.exe takes the home (the first pick-any copy).
+
+$ python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/order_link.py 009b71b0:00ae3c30 00722130:00722270 00722130:007222b0 00722130:00728d10 0057f5e1:00682810 0057f5e1:00685bc0 0057f5e1:006860c0 0057f5e1:00985a60 0057f5e1:00986510 00471a09:005dec70 00471a09:005e0e20 00471a09:005e0e70 00471a09:005e1020 00471a09:005e1820 00471a09:005e18b0 00471a09:005e1cb0 00471a09:005e21f0 00471a09:005e2fb0 00471a09:005e32f0
+objects 55282, pairs 13398, start-up objects 489, known rings 8; in the wrong order now: 0
+exit 0
