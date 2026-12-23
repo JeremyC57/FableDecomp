@@ -1,0 +1,13 @@
+address	head_leaf	new_leaf	map_old	map_new
+00d08790	?Main@CCampHostage2@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ	?Main@CCampHostage2@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+00d8fa30	?Main@CHobbeLeader@@QAEXXZ	?Main@CHobbeLeader@CQ_HobbeCaveScript@NScript@@EAEXXZ	?g_pGameScriptInterface@@3PAUGameCalls@@A	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+00da30b0	??0CQ_MinionClifftopChaseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CQ_MinionClifftopChaseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00daab70	?Alloc@CQ_MinionClifftopChaseScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	?Alloc@CQ_MinionClifftopChaseScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00daabd0	??_GCQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z	??_GCQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+00e57bb0	??0CV_BeggarAndChildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CV_BeggarAndChildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e5d0b0	?Alloc@CV_BeggarAndChildScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	?Alloc@CV_BeggarAndChildScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e5d110	??_GCV_BeggarAndChildScript@NScript@@UAEPAXI@Z	??_GCV_BeggarAndChildScript@NScript@@UAEPAXI@Z
+00e9c360	??0CV_IntroductionToTrophiesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CV_IntroductionToTrophiesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e9fb40	?Alloc@CV_IntroductionToTrophiesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	?Alloc@CV_IntroductionToTrophiesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e9fba0	??_GCV_IntroductionToTrophiesScript@NScript@@UAEPAXI@Z	??_GCV_IntroductionToTrophiesScript@NScript@@UAEPAXI@Z
+00ea0b10	?Main@CKGG_SurpriseBalverine@@QAEXXZ	?Main@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ	?g_pGameScriptInterface@@3PAUGameCalls@@A	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A

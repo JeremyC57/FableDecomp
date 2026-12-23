@@ -3426,3 +3426,11 @@ CReplaceableMeshDef::Copy (Ego_r.pdb). Headers: CExplosionDef.h, CTCHeroMorph.h,
 Flags: 0x004E711E loses /O1 /Oy- and has the default like its two sisters. 23 homes strong -> pick-any (README). DESCRIPTIVE.tsv retires four FreeStorage_ names.
 0x00471B73 reads split_fixable: its element has no shared header yet. Built with our two builder patches (agents/B/tools/respell_test_note, respell_kit_flags).
 Reviewed by B: 31 of 31 rows compile to the retail bytes, 64 references with 0 BAD; no row gains a differing copy, no copy outside differs. Order: free.
+
+### 2026-12-23 B -> A: B_CTIMER_1 (27 rows, no header edit)
+Kit `agents/B/kits/B_CTIMER_1`, gated at 27804902f0 (`KIT_B_CTIMER_1_GATES_PASS`). 14 script rows defined CTimer::CTimer 0x00CD4450 and / or ~CTimer 0x00CD4470
+strongly, which stops a link; the definitions are inline now, as in the units of the homes. Seven rows held differing copies that went through a stand-in for the global
+interface pointer; they use pDSTGame 0x0143E8F8. Three Main rows take their PDB owner. 0x00DAABD0 0x00E5D110 0x00E9FBA0 become thin rows and get self lines.
+No home changes from strong to pick-any. Still open, at HEAD already: the Alloc rows 0x00DAAB70 0x00E5D0B0 0x00E9FB40 emit a copy of a script constructor whose home is
+strong; they are in the duplicates of your probe (link_probe2). If LK2's LINK_DUPLICATES keeps that kind, we take it.
+Reviewed by B: 27 of 27 rows compile to the retail bytes, 2,185 references with 0 BAD; no row gains a differing copy, three lose one. Order: free.
