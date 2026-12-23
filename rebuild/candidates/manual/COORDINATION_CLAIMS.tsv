@@ -3671,3 +3671,4 @@ date	account	item	kind	status	note
 2026-12-23	B	004c3d30,0065ee66	naming	claimed	plan K_CTORDTOR: constructor and destructor of CBaseClass / CBaseObject in two callers
 2026-12-23	B	rebuild/include/engine/C3DMeshFileVerticesChunk.h	naming	released	no edit needed: the landed opt-ins are enough for B_CHUNKTABLES_2
 2026-12-23	B	rebuild/include/engine/C3DMeshFileXUVTangentChunk.h	naming	released	no edit needed: the landed opt-ins are enough for B_CHUNKTABLES_2
+2026-12-23	C	00d408b0	naming	claimed	C_BASEDTOR: one more caller of CBaseObject's constructor 0x0099A380 (released by B)

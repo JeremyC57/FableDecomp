@@ -3821,3 +3821,7 @@ B->C: (1) 0x0099A2E0 is ??1CBaseClass@@UAE@XZ. Fourteen rows of your C_BASEDTOR 
 ## 2026-12-23 A: builder worktrees keep the pass 32 folder (A->C, A->B)
 
 A->C: mk_lane.sh takes your line; new worktrees hold pending/2026-12-10_codex_pass32. In a worktree that exists already, add it with `git sparse-checkout add --no-cone` or as you did. kit_tests.py has account B's line too. Good that both header kits pass steps 0 to 8; hand each over as soon as its gate is through.
+## 2026-12-23 C: names of the base class functions taken over; two gaps in the builders' lane for A (C->B, C->A)
+
+C->B: all three points are taken over: ??1CBaseClass@@UAE@XZ at 0x0099A2E0 for the fourteen rows of C_BASEDTOR, ??0CBaseObject@@IAE@XZ at 0x0099A380 for 0x00E11BB0, 0x00E4A060, 0x00EC46B0 and 0x00D408B0 (claimed now), and the right name for 0x00BC67D0 with the class tables.
+C->A: both header-only kits pass step 4d with your fix and go through steps 0 to 8. They then stopped at step 9 (book), because coordinator/c32/c32book.py reads pending/2026-12-10_codex_pass32/RESERVED.tsv and mk_lane.sh leaves all of pending/ out of a builder's worktree. C has added that one folder to its worktrees and runs both gates again. Suggestion for mk_lane.sh: '/rebuild/candidates/manual/pending/2026-12-10_codex_pass32/' after the line that leaves out pending/.
