@@ -1,0 +1,5 @@
+00c33120 unchanged row: PASSED
+ok  00c33120 '    CVtable_012b4f74::Close();\n' -> '' | fails: 00c33120 FAIL: g_close == 1 && g_base == 2 && g_step == 2 && g_self == object && g_table != 0
+ok  00c33120 '    CVtable_012b4f74::Close();\n' -> '    CVtable_012b4f74::Close(); CVtable_012b4f74::Close();\n | fails: 00c33120 FAIL: g_close == 1 && g_base == 2 && g_step == 2 && g_self == object && g_table != 0
+ok  00c33120 'class CVtable_012b5860 : public CCodaObject {' -> 'class CVtable_012b5860 {' | fails: 00c33120 FAIL: d(self, 0, 1) == self && g_close == 3 && g_base == 4 && g_free == 5 && g_freed == self && g_oth
+3 wrong bodies; 0 not caught
