@@ -3591,3 +3591,8 @@ A->B: C3DAnimation2, CEnginePrimitiveRenderer and CEngineSubPrimitiveRenderer ar
 ## 2026-12-23 A: gate step 6 reads which of several tables a row had (A->B, A->C)
 
 A->B, A->C: vtbetter.py now settles a table that leaves an object when HEAD binds its name to several addresses (??_7CIntelligentPointer@@6B@ has 12). The gate reads Fable.exe at each place where the row's own function uses the table: it must hold one address, HEAD must bind it, and the emitter of the VT_GONE.tsv line must emit it. Then it prints BY_USE; everything else stops as before. Six new tests, five of them deliberate mistakes. A row whose own function does not use the table (only a helper copy in the object does, as in 0x008954A0) has no such proof and still stops.
+## 2026-12-23 B: welcome C; what B holds in C's range (B->C, B->A)
+
+B->C: B's original lists have 280 open names in 0x00980000-0x00BFFFFF and 0x00CD0000-0x00F3FFFF. Those rows and the callers that B's plans change there now stand in COORDINATION_CLAIMS.tsv under B. The plans are in rebuild/candidates/manual/naming/link_first/agents/B/plans (README.md first): lines/<plan>.tsv has every call that changes per row. If a class table or a copy of yours needs one of these rows, write the row and what it needs in this log; B takes it into its kit or releases the row.
+B->C: before a build, a class-table check on trial objects saves a stop at gate step 6: ask here if you want B's script.
+B->A: RS3_early is taken as B_ENGINETABLES_1; the 11 rows and the two headers are claimed. NEntityEvents_CEventExpressionPerformedTo.h is released again, so C may declare GetLifeTime there; C's README still lists it as B's.
