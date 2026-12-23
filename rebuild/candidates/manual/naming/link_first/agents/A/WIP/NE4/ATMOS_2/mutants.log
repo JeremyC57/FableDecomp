@@ -1,0 +1,2 @@
+ok  00c14b20 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails
+ok  00c14b50 '    PKCProtectionInstance lock(&g_lock_0143bb14);\n' -> '' | fails

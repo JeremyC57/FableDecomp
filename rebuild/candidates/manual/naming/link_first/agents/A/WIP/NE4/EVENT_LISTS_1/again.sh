@@ -1,0 +1,3 @@
+# again.sh : tree $L/evT back to the state of $L/atT (NE3_ATMOS_1) for the kit's files, then edit.py
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/NE4.env; cd $L/atT; cp rebuild/include/libpk/*.h $L/evT/rebuild/include/libpk/; cp rebuild/include/engine/*.h $L/evT/rebuild/include/engine/
+for a in $(cut -f1 $KEEP/EVENT_LISTS_1/oldself.tsv) $(cut -f1 $KEEP/EVENT_LISTS_1/funclets.tsv); do for f in rebuild/src/compiled/*/*/*_$a.cpp rebuild/tests/*/*/*_${a}_test.cpp; do [ -e $f ] && cp $f $L/evT/$f; done; done; cd $L/evT; python3 $KEEP/EVENT_LISTS_1/edit.py

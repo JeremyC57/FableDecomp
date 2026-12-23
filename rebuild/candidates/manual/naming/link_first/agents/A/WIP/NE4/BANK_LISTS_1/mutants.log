@@ -102,10 +102,11 @@ ok  00c0fa40 'FindByKey(this, &key)' -> 'FindByKey(m_pImpl, &key)' | fails: 00c0
 ok  00c0fa40 'FindByKey(this, &key)' -> 'FindByKey(this, (const void*)key)' | fails: 00c0fa40 FAIL step 3
 ok  00c0f660 '    return a == b' -> '    return a != b' | fails: 00c0f660 FAIL step 1
 ok  00c0f660 '    return a == b' -> '    return (static_cast<const T*>(a)->*Getter)() == (static | fails: 00c0f660 FAIL step 1
-ok  00c0f680 '    return a < b' -> '    return a > b' | fails: 00c0f680 FAIL step 1
-ok  00c0f680 '    return a < b' -> '    return 0' | fails: 00c0f680 FAIL step 1
-ok  00c0f680 ' != ' -> ' == ' | fails: 00c0f680 FAIL step 1
-ok  00c0f680 '        return (static_cast<const T*>(a)->*Getter)() < (static_cast<c -> '        return (long)(static_cast<const T*>(a)->*Getter)()  | fails: 00c0f680 FAIL step 6
+ok  00c0f680 'return x < y' -> 'return x > y' | fails: 00c0f680 FAIL step 1
+ok  00c0f680 'return x < y' -> 'return 0' | fails: 00c0f680 FAIL step 1
+ok  00c0f680 ' == (y->' -> ' != (y->' | fails: 00c0f680 FAIL step 1
+ok  00c0f680 'return (x->*Getter)() < ' -> 'return (x->*Getter)() > ' | fails: 00c0f680 FAIL step 4
+ok  00c0f680 'return (x->*Getter)() < (y->*Getter)()' -> 'return (long)(x->*Getter)() < (long)(y->*Getter)()' | fails: 00c0f680 FAIL step 6
 ok  00c0f6a0 'return *static_cast<const V*>(key) == (static_cast<const T*>(item)->* -> 'return *static_cast<const V*>(key) != (static_cast<const T* | fails: 00c0f6a0 FAIL step 1
 ok  00c0f6a0 'return *static_cast<const V*>(key) == (static_cast<const T*>(item)->* -> 'return *static_cast<const V*>(key) >= (static_cast<const T* | fails: 00c0f6a0 FAIL step 3
 ok  00c0f6c0 'return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*G -> 'return *static_cast<const V*>(key) <= (static_cast<const T* | fails: 00c0f6c0 FAIL step 1
@@ -157,7 +158,7 @@ ok  00c0f980 '    virtual ~CDriverGroupList() { }' -> '    virtual ~CDriverGroup
 ok  00c0fbc0 '    virtual ~CDriverGroupList() { }' -> '    virtual ~CDriverGroupList() { operator delete(this); }' | fails: 00c0fbc0 FAIL step 1
 ok  00c0f060 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { this->m_pImpl = 0; }' | fails: 00c0f060 FAIL step 1
 ok  00c0f060 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { operator delete(this); }' | fails: 00c0f060 FAIL step 2
-ok  00c0f060 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { delete this->m_pImpl; }' | HANGS
+ok  00c0f060 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { delete this->m_pImpl; }' | fails:     Host version: 6.18.44-fc-v5705
 ok  00c0fdd0 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { operator delete(this); }' | fails: 00c0fdd0 FAIL step 1
 ok  00c0fdd0 '    virtual ~PKCTRKeyedList() { }' -> '    virtual ~PKCTRKeyedList() { this->m_pImpl = 0; }' | fails: 00c0fdd0 FAIL step 2
 ok  00c0f2b0 'MorphToArray(this)' -> 'MorphToTree(this)' | fails: 00c0f2b0 FAIL step 1
@@ -173,4 +174,4 @@ ok  00c0f350 '(index)' -> '(-index)' | fails: 00c0f350 FAIL step 1
 ok  00c0f360 'Reserve(count)' -> 'Reserve(0)' | fails: 00c0f360 FAIL step 1
 ok  00c0f370 'return m_pImpl->GetCount()' -> 'return m_pImpl->GetCount() + 1' | fails: 00c0f370 FAIL step 1
 ok  00c0ef90 'PKCTRList()\n{\n' -> 'PKCTRList()\n{\n    m_pImpl = 0;\n' | fails: 00c0ef90 FAIL step 1
-121 wrong bodies; 0 not caught
+122 wrong bodies; 0 not caught

@@ -42,7 +42,7 @@ ok  00c2c9d0 '(index)' -> '(index + 1)' | fails
 ok  00c2c9d0 'GetItemByIndex(index)' -> 'GetFirst()' | fails
 ok  00c2ca40 'id, e, a, b, c, d' -> 'id, a, b, c, d, e' | fails
 ok  00c2ca40 'Create(this' -> 'Create(0' | fails
-BAD 00c2ca40 '    return static_cast' -> '    static_cast' | DOES NOT COMPILE z:\tmp\claude-0\-home-user-fabledecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\lanes\ne4\mut\tmphjve5t10\t.cpp(21) : error C4716: 'CSoundAtmos::AddToMapSystem' : must return a value 
+ok  00c2ca40 '    return static_cast' -> '    return 0 * static_cast' | fails
 ok  00c2cad0 'm_nextId++' -> 'm_nextId' | fails
 ok  00c2cad0 'm_nextId++' -> 'm_nextId + 0; ++m_pSystem->m_pSoundSystem->EventMa' | fails
 ok  00c2cad0 '&local, a, b' -> '&local, b, a' | fails
@@ -59,14 +59,15 @@ ok  00c2cdc0 '        Add(item);\n' -> '' | fails
 ok  00c2cdc0 '        source->Remove(item);\n        Add(item);' -> '        Add(item);\n        source->Remove(item);\n ' | fails
 ok  00c15540 'source->GetCount() + m_pImpl->GetCount()' -> 'm_pImpl->GetCount()' | fails
 ok  00c15540 '        Add(item);\n' -> '' | fails
-ok  00c2cfe0 '(&m_tree), m_tree(allocator) { }' -> '(&m_tree), m_tree(0) { }' | fails
-ok  00c2cfe0 '(&m_tree), m_tree(allocator) { }' -> '(0), m_tree(allocator) { }' | fails
+ok  00c2cfe0 ': PKCTRUnkeyedList<CSoundAtmosChannel>(&m_tree), m' -> ': PKCTRUnkeyedList<CSoundAtmosChannel>(&m_tree), m' | fails
+ok  00c2cfe0 ': PKCTRUnkeyedList<CSoundAtmosChannel>(&m_tree), m' -> ': PKCTRUnkeyedList<CSoundAtmosChannel>(0), m_tree(' | fails
 ok  00c2d030 '    virtual ~CSoundAtmosChannelList() { }' -> '    virtual ~CSoundAtmosChannelList() { m_tree.~PK' | fails
 ok  00c2d030 '    virtual ~CSoundAtmosChannelList() { }' -> '    virtual ~CSoundAtmosChannelList() { operator d' | fails
 ok  00c2d080 '    virtual ~CSoundAtmosChannelList() { }' -> '    virtual ~CSoundAtmosChannelList() { operator d' | fails
 ok  00c2cd90 '    virtual ~CTypedListBase() { }' -> '    virtual ~CTypedListBase() { ((long*)this)[2] =' | fails
+ok  00c2cd90 '    virtual ~PKCTRUnkeyedList() { }' -> '    virtual ~PKCTRUnkeyedList() { operator delete(' | fails
 ok  00c14ad0 'channel = m_channels.FindBankChannel(bank))' -> 'channel = 0)' | fails
-ok  00c14ad0 'channel->m_pAtmos->DeleteChannel(channel)' -> 'm_atmospheres.GetFirst()->DeleteChannel(channel)' | fails (runs on)
+ok  00c14ad0 'channel->m_pAtmos->DeleteChannel(channel)' -> 'm_atmospheres.GetFirst()->DeleteChannel(channel)' | fails
 ok  00c14ad0 'FindBankChannel(bank); channel;' -> 'GetFirst(); channel;' | fails
 ok  00c38410 'DeleteChannel(this)' -> 'DeleteChannel(0)' | fails
 ok  00c38600 'gain, 0.0f, time' -> 'gain, time, 0.0f' | fails
@@ -108,4 +109,4 @@ ok  00c15420 '    virtual ~PKCTRItemAdapter() { }' -> '    virtual ~PKCTRItemAda
 ok  00c15290 'explicit PKCTRList(PKCContainer_00c17b70* impl) : ' -> 'explicit PKCTRList(PKCContainer_00c17b70* impl) : ' | fails
 ok  00c15160 'PKCTRList<T>::~PKCTRList()\n{\n' -> 'PKCTRList<T>::~PKCTRList()\n{\n    m_pImpl = 0;\n' | fails
 ok  00c15380 '{ ++g_nBase; }' -> '{ ++g_nBase; operator delete(this); }' | fails
-110 wrong bodies; 1 not caught; rows without one: []
+111 wrong bodies; 0 not caught; rows without one: []

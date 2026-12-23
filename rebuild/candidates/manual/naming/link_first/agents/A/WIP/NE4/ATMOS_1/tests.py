@@ -88,16 +88,14 @@ DEF=[('CRampedParam::SetImmediate','void CRampedParam::SetImmediate(float value)
 ('CSoundAtmos::AddToMapSystem','int CSoundAtmos::AddToMapSystem(unsigned int, float, float, float, float, float) { return 0; }'),('CSoundAtmos::DeleteChannel','void CSoundAtmos::DeleteChannel(LHA::CChannel* channel) { Log("DeleteChannel"); g_a[0] = this; g_a[1] = channel; m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); if (m_pSystem) m_pSystem->m_channels.Remove(static_cast<CSoundAtmosChannel*>(channel)); }'),
 ('CSoundAtmosChannel::CSoundAtmosChannel','CSoundAtmosChannel::CSoundAtmosChannel(CSoundAtmos* atmos, CDriverGroup* group, float gain) : m_pAtmos(atmos), m_pGroup(group) { Log("channel"); g_f[0] = gain; }'),('CSoundAtmosChannel::~CSoundAtmosChannel','CSoundAtmosChannel::~CSoundAtmosChannel() { Log("~channel"); }'),('CSoundAtmosChannel::DeleteMe','void CSoundAtmosChannel::DeleteMe() { }'),('CSoundAtmosChannel::SetGain','void CSoundAtmosChannel::SetGain(float, float) { }'),('CSoundAtmosChannel::GetMixerConfiguration','LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration() { return 0; }'),
 ('PKCTRUnkeyedList<T>::TransferAllFrom','template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }'),('PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom','template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }')]
-SYS=CM+'''CSoundAtmosList::CSoundAtmosList() : PKCTRUnkeyedList<CSoundAtmos>(new (m_container) PKCTRRedblackTree(0)) { }
-CSoundAtmosBankChannelList::CSoundAtmosBankChannelList() : PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>(new (m_container) PKCTRRedblackTree(0)) { }
-template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
+SYS=CM+'''template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& bank)
 {
     Log("Find"); for (long i = 0; i < this->GetCount(); ++i) if (*reinterpret_cast<V*>(this->GetItemByIndex(i)->m_pGroup) == bank) return this->GetItemByIndex(i);
     return 0;
 }
 static PKCDeferredBank* NewSystem()      // the system as far as an atmosphere sees it: its two lists and the pointers
 {
-    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList; new (&system->m_channels) CSoundAtmosBankChannelList;
+    PKCDeferredBank* system = static_cast<PKCDeferredBank*>(std::calloc(1, sizeof(PKCDeferredBank))); new (&system->m_atmospheres) CSoundAtmosList(0); new (&system->m_channels) CSoundAtmosBankChannelList(0);
     return system;
 }
 '''
@@ -194,7 +192,7 @@ void CDispatcherA_00c2c7e0::Register(CEvent_00c2c7e0* channel) { Log("first"); g
     list->~CTypedListBase(); if (g_nTrees != 0 || g_treeDead != &raw[2] || g_nFreed) return 1;
     list = new (raw) CSoundAtmosChannelList(0); g_nFreed = 0; delete list; if (g_nTrees != 0 || g_nFreed != 1 || g_freed != raw) return 2;
 ''')
-    for a,C,TB,mk in(('00c2cdc0','CSoundAtmosChannelList','PKCTRUnkeyedList<CSoundAtmosChannel>','new CSoundAtmosChannelList(0)'),('00c15540','CSoundAtmosBankChannelList','PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>','new CSoundAtmosBankChannelList')):
+    for a,C,TB,mk in(('00c2cdc0','CSoundAtmosChannelList','PKCTRUnkeyedList<CSoundAtmosChannel>','new CSoundAtmosChannelList(0)'),('00c15540','CSoundAtmosBankChannelList','PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>','new CSoundAtmosBankChannelList(0)')):
         A(a,'TransferAllFrom reserves room for both counts, moves every channel over in order and leaves the source empty.',NA+NC+'''
     typedef %s TBase; %s* to = %s; %s* from = %s; to->Add(one); from->Add(two); from->Add(three); g_nRoom = -1;
     to->TBase::TransferAllFrom(from); if (g_nRoom != 3 || from->GetCount() != 0 || to->GetCount() != 3 || to->GetItemByIndex(0) != one || to->GetItemByIndex(1) != two || to->GetItemByIndex(2) != three) return 1;

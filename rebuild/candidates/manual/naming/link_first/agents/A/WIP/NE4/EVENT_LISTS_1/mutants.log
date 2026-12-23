@@ -1,0 +1,75 @@
+ok  00c15710 'return a == b' -> 'return a != b' | fails
+ok  00c15710 'return a == b' -> 'return 1' | fails
+ok  00c15730 'return a < b' -> 'return a > b' | fails
+ok  00c15730 'return a < b' -> 'return a <= b' | fails
+ok  00c15730 'return a < b' -> 'return (long)a < (long)b' | fails
+ok  00c15740 '(long)39' -> '(long)44' | fails
+ok  00c15740 '    CDebugBreak();\n' -> '' | fails
+ok  00c15740 'return 0;' -> 'return 1;' | fails
+ok  00c15740 '        if (g_pfnAssertHook)\n' -> '' | fails
+ok  00c15740 '            g_pfnAssertHook(line.m_pchData);' -> '            ;' | fails
+ok  00c15740 '<< "\\n"' -> '<< ""' | fails
+ok  00c157f0 '(long)44' -> '(long)39' | fails
+ok  00c157f0 '    CDebugBreak();\n' -> '' | fails
+ok  00c157f0 'return 0;' -> 'return 1;' | fails
+ok  00c157f0 '        if (g_pfnAssertHook)\n' -> '' | fails
+ok  00c157f0 '            g_pfnAssertHook(line.m_pchData);' -> '            ;' | fails
+ok  00c157f0 '<< "\\n"' -> '<< ""' | fails
+ok  00c156a0 'source->GetCount() + m_pImpl->GetCount()' -> 'source->GetCount()' | fails
+ok  00c156a0 '        Add(item);\n' -> '' | fails
+ok  00c156a0 '        source->Remove(item);\n        Add(item);' -> '        Add(item);\n        source->Remove(item);\n ' | fails
+ok  00c15900 ': PKCTRUnkeyedList<CSoundAtmos>(&m_tree), m_tree(a' -> ': PKCTRUnkeyedList<CSoundAtmos>(&m_tree), m_tree(0' | fails
+ok  00c15900 ': PKCTRUnkeyedList<CSoundAtmos>(&m_tree), m_tree(a' -> ': PKCTRUnkeyedList<CSoundAtmos>(0), m_tree(allocat' | fails
+ok  00c15950 '    virtual ~CSoundAtmosList() { }' -> '    virtual ~CSoundAtmosList() { m_tree.~PKCTRRedb' | fails
+ok  00c15950 '    virtual ~CSoundAtmosList() { }' -> '    virtual ~CSoundAtmosList() { operator delete(t' | fails
+ok  00c159f0 '    virtual ~CSoundAtmosList() { }' -> '    virtual ~CSoundAtmosList() { operator delete(t' | fails
+ok  00c15440 '    virtual ~PKCTRUnkeyedList() { }' -> '    virtual ~PKCTRUnkeyedList() { operator delete(' | fails
+ok  00c15440 '    virtual ~PKCTRUnkeyedList() { }' -> '    virtual ~PKCTRUnkeyedList() { ((long*)this)[2]' | fails
+ok  00c158a0 '    virtual ~PKCTRUnkeyedList() { }' -> '    virtual ~PKCTRUnkeyedList() { operator delete(' | fails
+ok  00c155d0 'return a == b' -> 'return a != b' | fails
+ok  00c155d0 'return a == b' -> 'return 1' | fails
+ok  00c155f0 'return x < y' -> 'return x > y' | fails
+ok  00c155f0 'return x < y' -> 'return 0' | fails
+ok  00c155f0 ' == (y->' -> ' != (y->' | fails
+ok  00c155f0 'return (x->*Getter)() < ' -> 'return (x->*Getter)() > ' | fails
+ok  00c155f0 'return (x->*Getter)() < (y->*Getter)()' -> 'return (long)(x->*Getter)() < (long)(y->*Getter)()' | fails
+ok  00c15620 ') == ' -> ') != ' | fails
+ok  00c15620 '*static_cast<const V*>(key)' -> 'static_cast<V>(const_cast<void*>(key))' | fails
+ok  00c15640 ') < ' -> ') <= ' | fails
+ok  00c15640 ') < ' -> ') > ' | fails
+ok  00c15640 'return *static_cast<const V*>(key) < ' -> 'return (long)*static_cast<const V*>(key) < (long)' | fails
+ok  00c155b0 'FindByKey(this, &key)' -> 'FindByKey(m_pImpl, &key)' | fails
+ok  00c155b0 'FindByKey(this, &key)' -> 'FindByKey(this, key)' | fails
+ok  00c159a0 ': PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBa' -> ': PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBa' | fails
+ok  00c159a0 ': PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBa' -> ': PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBa' | fails
+ok  00c154f0 '    virtual ~CSoundAtmosBankChannelList() { }' -> '    virtual ~CSoundAtmosBankChannelList() { m_tree' | fails
+ok  00c154f0 '    virtual ~CSoundAtmosBankChannelList() { }' -> '    virtual ~CSoundAtmosBankChannelList() { operat' | fails
+ok  00c15660 '    virtual ~CSoundAtmosBankChannelList() { }' -> '    virtual ~CSoundAtmosBankChannelList() { operat' | fails
+ok  00c15170 '    virtual ~PKCTRMultiKeyedList() { }' -> '    virtual ~PKCTRMultiKeyedList() { operator dele' | fails
+ok  00c15170 '    virtual ~PKCTRMultiKeyedList() { }' -> '    virtual ~PKCTRMultiKeyedList() { ((long*)this)' | fails
+ok  00c158e0 '    virtual ~PKCTRMultiKeyedList() { }' -> '    virtual ~PKCTRMultiKeyedList() { operator dele' | fails
+ok  00c2ce30 'return a == b' -> 'return a != b' | fails
+ok  00c2ce30 'return a == b' -> 'return 1' | fails
+ok  00c2ce50 'return a < b' -> 'return a > b' | fails
+ok  00c2ce50 'return a < b' -> 'return a <= b' | fails
+ok  00c2ce50 'return a < b' -> 'return (long)a < (long)b' | fails
+ok  00c2ce60 '(long)39' -> '(long)44' | fails
+ok  00c2ce60 '    CDebugBreak();\n' -> '' | fails
+ok  00c2ce60 'return 0;' -> 'return 1;' | fails
+ok  00c2ce60 '        if (g_pfnAssertHook)\n' -> '' | fails
+ok  00c2ce60 '            g_pfnAssertHook(line.m_pchData);' -> '            ;' | fails
+ok  00c2ce60 '<< "\\n"' -> '<< ""' | fails
+ok  00c2cf10 '(long)44' -> '(long)39' | fails
+ok  00c2cf10 '    CDebugBreak();\n' -> '' | fails
+ok  00c2cf10 'return 0;' -> 'return 1;' | fails
+ok  00c2cf10 '        if (g_pfnAssertHook)\n' -> '' | fails
+ok  00c2cf10 '            g_pfnAssertHook(line.m_pchData);' -> '            ;' | fails
+ok  00c2cf10 '<< "\\n"' -> '<< ""' | fails
+ok  00c2cfc0 '    virtual ~PKCTRUnkeyedList() { }' -> '    virtual ~PKCTRUnkeyedList() { operator delete(' | fails
+ok  00c151a0 'MorphToArray(this)' -> 'MorphToTree(this)' | fails
+ok  00c151b0 'MorphToTree(this)' -> 'MorphToArray(this)' | fails
+ok  00c151c0 'Find(this, item)' -> 'FindByKey(this, item)' | fails
+ok  00c15200 'Add(this, item)' -> 'Remove(this, item)' | fails
+ok  00c15150 'PKCTRList<T>::~PKCTRList()\n{\n' -> 'PKCTRList<T>::~PKCTRList()\n{\n    m_pImpl = 0;\n' | fails
+ok  00c15270 '{ ++g_nBase; }' -> '{ ++g_nBase; operator delete(this); }' | fails
+74 wrong bodies; 0 not caught; rows without one: []

@@ -1,0 +1,9 @@
+address	from	to	rule
+00c154f0	NODUPLICATES	ANY	inline function of a shared header with a harness home; for the coordinator to decide with this kit (README)
+00c15900	NODUPLICATES	ANY	inline function of a shared header with a harness home; for the coordinator to decide with this kit (README)
+00c15950	NODUPLICATES	ANY	inline function of a shared header with a harness home; for the coordinator to decide with this kit (README)
+00c159a0	NODUPLICATES	ANY	inline function of a shared header with a harness home; for the coordinator to decide with this kit (README)
+00c15740	NODUPLICATES	ANY	member of a class template, instantiated in its row; for the coordinator to decide with this kit (README)
+00c157f0	NODUPLICATES	ANY	member of a class template, instantiated in its row; for the coordinator to decide with this kit (README)
+00c2ce60	NODUPLICATES	ANY	member of a class template, instantiated in its row; for the coordinator to decide with this kit (README)
+00c2cf10	NODUPLICATES	ANY	member of a class template, instantiated in its row; for the coordinator to decide with this kit (README)

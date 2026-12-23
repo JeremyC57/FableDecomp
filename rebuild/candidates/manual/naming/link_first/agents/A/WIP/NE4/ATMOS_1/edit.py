@@ -77,6 +77,22 @@ public:
     k='    CSoundAtmos* m_pAtmos; '; assert c.count(k)==1; c=c.replace(k,'    LHA::CBank* const& GetBank() const;                                 // the key of CSoundAtmosBankChannelList: the bank of its driver group; inline in the four comparators\n'+k)
     k='// The two lists of the atmosphere system.'; assert t.count(k)==1; t=t.replace(k,c+'\n'+k)
     open(p,'w',newline='').write(t)
+def lists_final():      # the system's two lists as retail has them; their functions are rows of the next kit
+    p='rebuild/include/libpk/CSoundAtmos.h'; t=rdp(p)
+    def rep(u,v):
+        nonlocal t
+        assert t.count(u)==1,(u,t.count(u)); t=t.replace(u,v)
+    c='    unsigned char m_container[0x28];                                    // +0x08 a PKCTRRedblackTree\n'; assert t.count(c)==2; t=t.replace(c,'    PKCTRRedblackTree m_tree;                                           // +0x08\n')
+    rep('    CSoundAtmosList();\n','    CSoundAtmosList(PKCTRAllocator* allocator) : PKCTRUnkeyedList<CSoundAtmos>(&m_tree), m_tree(allocator) { }                             // 0x00C15900\n    virtual ~CSoundAtmosList() { }                                      // 0x00C15950\n')
+    rep('    CSoundAtmosBankChannelList();\n','    CSoundAtmosBankChannelList(PKCTRAllocator* allocator) : PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>(&m_tree), m_tree(allocator) { }     // 0x00C159A0\n    virtual ~CSoundAtmosBankChannelList() { }                           // 0x00C154F0\n')
+    m=re.search(r'// The two lists of the atmosphere system\.[^\n]*\n',t); t=t.replace(m[0],'// The two lists of the atmosphere system.\n')
+    rep('FABLE_STATIC_ASSERT(sizeof(CFlagOverride) == 12);\n','''#ifdef FABLE_RETAIL_CSOUNDATMOSCHANNEL_GETBANK                          // for the comparators: the group's class
+#include "libpk/CDriverGroup.h"
+inline LHA::CBank* const& CSoundAtmosChannel::GetBank() const { return reinterpret_cast<LHA::CBank* const&>(m_pGroup->m_pBank); }      // the group calls the bank's class CScriptHost, which implements LHA::CBank
+#endif
+FABLE_STATIC_ASSERT(sizeof(CFlagOverride) == 12);
+''')
+    open(p,'w',newline='').write(t)
 C_='CSoundAtmosChannel'
 def lists():    # the forwarders and adapters of the two list instances: only the item class changes
     for a in open(H+'/rows_main.txt').read().split():
@@ -232,19 +248,20 @@ def callers():
     t=t.replace(x,'').replace('#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23\n','#include "libpk/CSoundAtmos.h"      // the atmosphere system at +0x64 (%s; was COptionalHandler_00c08940, a model of this row)\n#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23\n'%K,1)
     for u,v in(('    COptionalHandler_00c08940* m_pOptional;   // +0x64\n','    PKCDeferredBank* m_pAtmosSystem;       // +0x64\n'),('    if (m_pOptional)\n        m_pOptional->Handle(event);\n','    if (m_pAtmosSystem)\n        m_pAtmosSystem->DeleteBankChannels(reinterpret_cast<LHA::CBank*>(event));\n')): assert t.count(u)==1,u; t=t.replace(u,v)
     LEAF[a]=oldleaf(a); wr(a,t)
+NAME={'00c153a0':'PKCTRList<CSoundAtmosChannel>::ForEach','00c15450':'PKCTRList<CSoundAtmos>::ForEach'}
 def funclets():     # comments and Leaf lines that name the parent
     for l in open(H+'/funclets.tsv'):
         f,p=l.split(); g=glob.glob('rebuild/src/compiled/01/21/*_%s.cpp'%f)[0]; t=rdp(g); s=t; o=OLD[p]
         if p in LEAF: t=t.replace(o,LEAF[p])
         for u,v in(('CEventScript::CEventScript','CSoundAtmos::CSoundAtmos'),('~CScriptRoot','LHA::~CAtmos'),('~CEventContainer','~CSoundAtmosChannelList'),('PKCTRList<CEvent>','PKCTRUnkeyedList<CSoundAtmosChannel>'),('script-root interface','atmosphere interface'),('event container','channel list')): t=t.replace(u,v)
         t=re.sub(r'(#include "[^"]*)|\bCEventScript\b',lambda m:m[0] if m[1] else 'CSoundAtmos',t); t=re.sub(r'(#include "[^"]*)|\bCEventContainer\b',lambda m:m[0] if m[1] else 'CSoundAtmosChannelList',t)
-        z=re.search(r"^// (.+?)(?:\(| --)",rd(p),re.M)[1]      # the parent's own first line names it
+        z=NAME.get(p) or re.search(r"^// (.+?)(?:\(| --)",rd(p),re.M)[1]      # the parent's own first line names it
         t=re.sub(r'(EH unwind funclet @ 0x[0-9A-F]{8} of )\S+( \(parent @)',lambda m:m[1]+z+m[2],t)
         if t!=s: open(g,'w',newline='').write(t)
 if __name__=='__main__':
     LEN=collections.defaultdict(int)
     if os.path.exists(H+'/len.tsv'): LEN.update((l.split('\t')[0],int(l.split('\t')[1])) for l in open(H+'/len.tsv'))
     OLD={a:oldleaf(a) for a in open(H+'/rows_main.txt').read().split()}
-    headers(); lists(); rows(); callers(); funclets()
+    headers(); lists_final(); lists(); rows(); callers(); funclets()
     open(H+'/leaf.tsv','w').write(''.join('%s\t%s\n'%x for x in sorted(LEAF.items()))); print(len(LEAF),'rows; missing:',set(OLD)-set(LEAF))
     if os.path.exists(H+'/tests.py'): subprocess.run([sys.executable,H+'/tests.py'],check=True)

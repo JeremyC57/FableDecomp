@@ -3,7 +3,7 @@
 S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/NE4.env; export WINEPREFIX=$S/wine/prefix2; cd $W; T=tools/decomp_pipeline/linux_lane/lane_tools; k=$1; E=$KEEP/$2; D=$L/kit_$k
 exec 9>$L/run_kit.lock; flock -n 9 || { echo "## END another run_kit.sh is still running"; exit 1; }
 CC=(); [ -f $E/CENSUS_OWN ] && CC=(--cache $L/censusroot/census/cache); bash $KEEP/restore.sh; [ -z "$(git status --porcelain -- rebuild)" ] || { echo "## END not clean"; exit 1; }; echo "base $(git log --oneline -1 | cut -c1-90)"
-rm -rf "$L/older_$k"; [ ! -d $KITS/$k ] || mv $KITS/$k $L/older_$k; mkdir -p $D; for f in $k.tsv HAND.tsv NUMBER_SYMBOL.tsv CATALOG_EDITS.tsv HOME_CHANGE.tsv; do [ -f $E/$f ] && cp $E/$f $D/; done
+rm -rf "$L/older_$k"; [ ! -d $KITS/$k ] || mv $KITS/$k $L/older_$k; mkdir -p $D; for f in $k.tsv HAND.tsv NUMBER_SYMBOL.tsv CATALOG_EDITS.tsv HOME_CHANGE.tsv LEAFEQ_SITE.tsv; do [ -f $E/$f ] && cp $E/$f $D/; done
 nice -n 10 python3 $T/naming_batch/respell_batch.py prep $D/$k.tsv $KITS/$k "${CC[@]}" 2>&1 | tail -1 | cut -c1-300
 git apply $E/edits.patch || { echo "## END apply"; exit 1; }
 P1=rebuild/build_candidates.ps1; [ -s $E/CATALOG_EDITS.tsv ] && { python3 $KEEP/cat_apply.py $E/CATALOG_EDITS.tsv || { echo "## END catalog"; exit 1; }; git update-index --assume-unchanged $P1; }   # as mk_cx1.sh

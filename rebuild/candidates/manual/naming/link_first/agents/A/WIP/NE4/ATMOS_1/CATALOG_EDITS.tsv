@@ -28,7 +28,7 @@ address	field	old	new
 00c154a0	Module	_global	PKCTRItemAdapter<CSoundAtmos>
 00c154b0	Module	_gapscan	PKCTRItemAdapter<CSoundAtmos>
 00c154d0	Module	CVtable_012b2888	PKCTRItemAdapter<CSoundAtmos>
-00c15540	Module	_unattributed	CSoundAtmosBankChannelList
+00c15540	Module	_unattributed	PKCTRMultiKeyedList<CSoundAtmosChannel,LHA::CBank *,&CSoundAtmosChannel::GetBank>
 00c2c590	Module	_unattributed	CFlagOverride
 00c2c600	Module	_unattributed	CFlagOverride
 00c2c6e0	Module	CVtable_012b4630	CFlagOverride
@@ -44,8 +44,8 @@ address	field	old	new
 00c2cad0	Module	_unattributed	CSoundAtmos
 00c2cbd0	Module	CEventScript	CSoundAtmos
 00c2cc60	Module	CEventScript	CSoundAtmos
-00c2cd90	Module	PKCTRList<CEvent>	PKCTRList<CSoundAtmosChannel>
-00c2cdc0	Module	_unattributed	CSoundAtmosChannelList
+00c2cd90	Module	PKCTRList<CEvent>	PKCTRUnkeyedList<CSoundAtmosChannel>
+00c2cdc0	Module	_unattributed	PKCTRUnkeyedList<CSoundAtmosChannel>
 00c2cfe0	Module	CVtable_012b46b8	CSoundAtmosChannelList
 00c2d030	Module	CEventContainer	CSoundAtmosChannelList
 00c2d080	Module	CEventContainer	CSoundAtmosChannelList
