@@ -4139,3 +4139,4 @@ date	account	item	kind	status	note
 2026-12-23	A	004ab570	naming	claimed	editor ED1: E1_CLEAR_1, _Rb_tree<long>::clear
 2026-12-23	A	0043027a	naming	claimed	editor ED1: E1_CLEAR_1 (released by B)
 2026-12-23	A	0073ea00,008d70a0,00742a40,00741db0,008ddfb0	naming	claimed	editor ED2: callers and class table slots of 0x0073EAC0 (00741db0 and 008ddfb0 from ED1, with all their list entries)
+2026-12-23	A	0047c6a0,0056de50,00782fe0,0047ae50,007832b0	naming	claimed	editor ED1: E1_TYPED_1, _M_erase of three trees and their callers
