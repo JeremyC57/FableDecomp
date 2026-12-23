@@ -1,0 +1,4 @@
+?GetData@CNode@CBaseList@@QBEPAXXZ
+?GetHeadPositionI@CBaseList@@QBEPAU__POSITION@@XZ
+?GetNextI@CBaseList@@QBEPAXAAPAU__POSITION@@@Z
+?Next@CNode@CBaseList@@QBEPAV12@XZ

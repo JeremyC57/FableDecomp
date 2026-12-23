@@ -1,0 +1,10 @@
+LEAFEQ_EH funclet: label $L400 in HEAD, $L1338 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CSectionLock_00caff70@@QAE@XZ -> ??1CAutoLock@@QAE@XZ
+LEAFEQ_EH map line used: ?GetAt@CNodeList_00caff70@@QAEPAXPAX@Z -> ?GetI@CBaseList@@IBEPAXPAU__POSITION@@@Z
+LEAFEQ_EH map line used: ?GetNext@CNodeList_00caff70@@QAEPAXAAPAX@Z -> ?GetNextI@CBaseList@@IBEPAXAAPAU__POSITION@@@Z
+LEAFEQ_EH map line used: ?Refresh@CEditControlCentre_00caff70@@QAEXXZ -> ?SetTimeAdvise@CCmdQueue@@IAEXXZ
+LEAFEQ_EH map line used: ?RemoveAt@CNodeList_00caff70@@QAEXPAX@Z -> ?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z
+LEAFEQ_EH map line used: ?RemoveTrackNode@CEditControlCentre_00caff70@@QAEJPAUCTrackNode_00caff70@@@Z -> ?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z
+LEAFEQ_EH map line used: __ehhandler$?RemoveTrackNode@CEditControlCentre_00caff70@@QAEJPAUCTrackNode_00caff70@@@Z -> __ehhandler$?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 4 in HEAD, 9 in new
+LEAFEQ PASS (--eh: leaf 194 bytes, 2 tied and 0 named sections, 54 bytes, 15 relocations, 7 map lines used)

@@ -1,0 +1,5 @@
+# leaf ?InitializeFromSource@CAudioDevice_00cadc10@@QAEJPAUISourceInfo_00cadc10@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CSectionLock_00cadc10@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??1CSectionLock_00cadc10@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L363
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?InitializeFromSource@CAudioDevice_00cadc10@@QAEJPAUISourceInfo_00cadc10@@@Z

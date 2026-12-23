@@ -1,0 +1,12 @@
+??0CRefTime@@QAE@XZ
+??0CRefTime@@QAE@_J@Z
+??4CRefTime@@QAEAAV0@ABV0@@Z
+??4CRefTime@@QAEAAV0@_J@Z
+??BCAMEvent@@QBEPAXXZ
+??BCRefTime@@QBE_JXZ
+??YCRefTime@@QAEAAV0@ABV0@@Z
+?Get@?$CGenericList@VCDeferredCommand@@@@QBEPAVCDeferredCommand@@PAVCNode@CBaseList@@@Z
+?GetCount@?$CGenericList@VCDeferredCommand@@@@QBEHXZ
+?GetHeadPosition@?$CGenericList@VCDeferredCommand@@@@QBEPAVCNode@CBaseList@@XZ
+?GetTime@CDeferredCommand@@QAE?AVCRefTime@@XZ
+?Reset@CAMEvent@@QAEXXZ

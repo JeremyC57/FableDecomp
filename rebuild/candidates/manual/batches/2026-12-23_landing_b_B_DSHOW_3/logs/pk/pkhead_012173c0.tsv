@@ -1,0 +1,6 @@
+# leaf ?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CSectionLock_00cb1030@@QAE@PAX@Z
+EQ	EQ	00ca48c0	a	pickany	10	10	y	y	??1CSectionLock_00cb1030@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?RemoveHead@?$CGenericList@VCMsg@@@@QAEPAVCMsg@@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L543
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z

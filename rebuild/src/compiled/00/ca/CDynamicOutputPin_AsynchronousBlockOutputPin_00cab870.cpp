@@ -238,7 +238,7 @@ extern "C" __declspec(dllimport) int __stdcall DuplicateHandle(HANDLE hSourcePro
                                                                HANDLE hTargetProcessHandle, HANDLE* lpTargetHandle,
                                                                unsigned long dwDesiredAccess, int bInheritHandle,
                                                                unsigned long dwOptions);   // IAT 0x0143FE50
-extern "C" long __stdcall AmGetLastErrorToHResult();   // wxutil.cpp, 0x00CB0BC0
+long __stdcall AmGetLastErrorToHResult();   // wxutil.cpp, 0x00CB0BC0
 #define EVENT_MODIFY_STATE 0x0002
 #define VFW_E_PIN_ALREADY_BLOCKED_ON_THIS_THREAD ((long)0x80040293L)
 #define VFW_E_PIN_ALREADY_BLOCKED ((long)0x80040294L)

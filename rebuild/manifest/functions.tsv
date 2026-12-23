@@ -48413,8 +48413,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00caa8d0	GetSyncSource	CBaseMediaFilter	unknown	undefined	0		0			discovered	boundary							
 00caa9c0	Run	CBaseMediaFilter	unknown	undefined	0		0			discovered	boundary							
 00caaac0	~CBaseFilter	CBaseFilter	__thiscall	void	1	CJoystickDX *	1	yes	accepted									
-00caab30	CAudioBank_PauseAllSounds	_global	unknown	undefined	0		0	yes	accepted									
-00caabe0	CAudioBank_ResumeAllSounds	_global	unknown	undefined	0		0	yes	accepted									
+00caab30	Stop	CBaseFilter	unknown	undefined	0		0	yes	accepted									
+00caabe0	Pause	CBaseFilter	unknown	undefined	0		0	yes	accepted									
 00caaca0	Run	CBaseFilter	unknown	undefined	0		0	yes	accepted									
 00caadb0	FindPin	CBaseFilter	unknown	undefined	0		0	yes	accepted									
 00caaea0	Register	CBaseFilter	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -48494,9 +48494,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cada80	put_Rate	CPosPassThru	unknown	undefined	0		0			discovered	gapscan							
 00cadae0	CanSeekForward	CPosPassThru	unknown	undefined	0		0			discovered	gapscan							
 00cadb50	CanSeekBackward	CPosPassThru	unknown	undefined	0		0			discovered	gapscan							
-00cadc10	COM_InitializeFromDispatch	_global	unknown	undefined	0		0	yes	accepted									
+00cadc10	RegisterMediaTime	CRendererPosPassThru	unknown	undefined	0		0	yes	accepted									
 00cadcc0	RegisterMediaTime	CRendererPosPassThru	__fastcall	void	2	CTVertexLandscapeBackground *,ulong	1	yes	accepted									
-00cadd00	ExecuteTask	CThreadedManager::CThreadedManager	unknown	undefined	0		0	yes	accepted									
+00cadd00	GetMediaTime	CRendererPosPassThru	unknown	undefined	0		0	yes	accepted									
 00caddc0	ResetMediaTime	CRendererPosPassThru	__thiscall	undefined	2	CTCGraphicAppearanceMultipleStaticMeshes *,CThing *	0	yes	accepted									
 00caddf0	EOS	CRendererPosPassThru	unknown	undefined	0		0	yes	accepted									
 00cae170	CheckTime	CCmdQueue	unknown	undefined	0		0	yes	accepted									
@@ -48527,10 +48527,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00caf480	~CDeferredCommand	CDeferredCommand	__thiscall	void	1	CVolume *	1	yes	accepted									
 00caf500	CCmdQueue	CCmdQueue	__thiscall	void	1	CV_SingingStonesScript *	1	yes	accepted									
 00caf580	~CCmdQueue	CCmdQueue	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\ca\0x00CAF580_CEngineLandscapePatch_Destructor.cpp				
-00caf680	AllocateTask	CEngineLandscapePatch::CEngineLandscapePatch	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\ca\0x00CAF680_CEngineLandscapePatch_AllocateTask.cpp				
+00caf680	New	CCmdQueue	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\ca\0x00CAF680_CEngineLandscapePatch_AllocateTask.cpp				
 00caf750	SetTimeAdvise	CCmdQueue	unknown	undefined	0		0	yes	accepted									
-00caf820	Set	CLockedUpdater_00caf820	__thiscall	undefined	4	CModifierGraphic *,long,float,CDefPointer<CTextureReplacementDef_const_>	0	yes	accepted									
-00caf890	Open	CEngineProfileLog	__thiscall	void	3	CEngineProfileLog *,CWideString,long	1	yes	accepted									
+00caf820	Run	CCmdQueue	__thiscall	undefined	4	CModifierGraphic *,long,float,CDefPointer<CTextureReplacementDef_const_>	0	yes	accepted									
+00caf890	EndRun	CCmdQueue	__thiscall	void	3	CEngineProfileLog *,CWideString,long	1	yes	accepted									
 00caf8f0	GetDueCommand	CCmdQueue	unknown	undefined	0		0	yes	accepted									
 00cafa10	GetCommandDueFor	CCmdQueue	unknown	undefined	0		0	yes	accepted									
 00cafc40	QueryInterface	CPosPassThru	unknown	undefined	0		0			discovered	gapscan							
@@ -48539,9 +48539,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cafd60	`scalar deleting destructor'	CRendererPosPassThru	unknown	undefined	0		0			discovered	gapscan							
 00cafd70	`scalar deleting destructor'	CLockedAudioObject00cafd90	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ca\CLandscapeBackgroundPatch_vectordeletingdestructor_00cafd70.cpp
 00cafd90	~CLockedAudioObject00cafd90	CLockedAudioObject00cafd90	__thiscall	void	5	CRenderManager2D *,CTVertexRHWColSpecTex1 *,CTVertexRHWColSpecTex1 *,ulong,CTexture *	1	yes	accepted									
-00cafe90	InsertTrackNodeSorted	CEditControlCentre	unknown	undefined	0		0	yes	accepted									
-00caff70	RemoveTrackNode	CEditControlCentre::CEditControlCentre	unknown	undefined	0		0	yes	accepted									
-00cb0040	SetRenderEffect	CEditControlCentre::CEditControlCentre	unknown	undefined	0		0	yes	accepted									
+00cafe90	Insert	CCmdQueue	unknown	undefined	0		0	yes	accepted									
+00caff70	Remove	CCmdQueue	unknown	undefined	0		0	yes	accepted									
+00cb0040	SetSyncSource	CCmdQueue	unknown	undefined	0		0	yes	accepted									
 00cb0160	EnlargedUnsignedDivide	_global	__stdcall	ulong	3	_ULARGE_INTEGER,ulong,ulong *	1	yes	accepted									
 00cb0190	CAMEvent	CAMEvent	unknown	undefined	0		0	yes	accepted									
 00cb01b0	OnReadFinished	CFileInstaller::CActiveFile	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cb\CActiveFile_OnReadFinished_00cb01b0.cpp
@@ -48561,7 +48561,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cb0eb0	TryReceive	CThreadMessage	unknown	undefined	0		0	yes	accepted									
 00cb0f10	Destructor	CFileInstaller::CFileInstaller	unknown	undefined	0		0	yes	accepted									
 00cb0fc0	DefaultThreadProc	CMsgThread	unknown	undefined	0		0	yes	accepted									
-00cb1030	PopReactionQueue	CReactionManager::CReactionManager	unknown	undefined	0		0	yes	accepted									
+00cb1030	GetThreadMsg	CMsgThread	unknown	undefined	0		0	yes	accepted									
 00cb1210	~CNodeCache	CBaseList::CNodeCache	__thiscall	void	1	CEngineLandscapePatch *	1	yes	accepted									
 00cb12e0	SRecord_00cb12e0	SRecord_00cb12e0	__thiscall	undefined	1	CVsyncCallbackTimerInfo *	0	yes	accepted									
 00cb1340	RemoveAll	CBaseList	unknown	undefined	0		0	yes	accepted									

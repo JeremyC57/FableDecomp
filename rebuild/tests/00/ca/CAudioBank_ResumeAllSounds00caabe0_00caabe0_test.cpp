@@ -1,15 +1,42 @@
-#include <cstdio>
-#include <new>
-static int g_l = 0; struct G {}; static G g_g; struct L { void* t; long s; L(void* x) : t(x), s(0) { ++g_l; } ~L() { --g_l; } };
-static int g_res = 0; static long g_fail = 0; struct Sd { virtual void v0() {} virtual void v1() {} virtual void v2() {} virtual void v3() {} virtual void v4() {} virtual long Resume() { ++g_res; return g_fail; } void* h; };
-struct Ls { virtual void v0() {} virtual void v1() {} virtual void v2() {} virtual void v3() {} virtual void v4() {} virtual void v5() {} virtual long Count() { return n; } virtual Sd* At(long i) { return s[i]; } long a, b; long n; Sd* s[3]; };
-struct St { unsigned char p[8]; long state; unsigned char q[0x20]; void* sec; };
-struct Bk : Ls, St { static long Resume(St* st) { L l(st->sec); if (st->state == 0) { Ls& ls = static_cast<Bk&>(*st); long n = ls.Count(); for (long i = 0; i < n; ++i) { Sd* s = ls.At(i); if (s->h) { long r = s->Resume(); if (r < 0) return r; } } } st->state = 1; return 0; } };
-static bool Check() { Bk b; Sd s0, s1, s2; int h; s0.h = &h; s1.h = 0; s2.h = &h; b.n = 3; b.s[0] = &s0; b.s[1] = &s1; b.s[2] = &s2; b.sec = &g_g; b.state = 0; if (Bk::Resume(&b) != 0 || g_res != 2 || b.state != 1) return false; if (Bk::Resume(&b) != 0 || g_res != 2) return false; b.state = 0; g_fail = -3; return Bk::Resume(&b) == -3 && g_res == 3 && b.state == 0 && g_l == 0; }
-
+// Behaviour test of 0x00CAABE0: links with the row's object, the callees are supplied here.
+#include <stdio.h>
+#include <string.h>
+#define FABLE_RETAIL_STRMBASE_TABLES
+#define FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23
+#include "engine/CBasePin.h"
+static int g_fail = 0;
+#define CHECK(c) do { if (!(c)) { g_fail = 1; printf("check failed: line %d\n", __LINE__); } } while (0)
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION* section);
+static bool Free(void* section) { return ((long*)section)[2] == 0 && ((long*)section)[3] == 0; }   // RecursionCount, OwningThread
+struct Pin {                                    // CBasePin's vtable, m_Connected at +0x18
+    virtual void v0() {} virtual void v1() {} virtual void v2() {} virtual void v3() {} virtual void v4() {}
+    virtual long Active() { ++m_active; return m_result; }
+    virtual long Inactive() { ++m_inactive; return m_result; }
+    int m_active, m_inactive; long m_result; int m_pad[2]; void* m_Connected;
+};
+static Pin g_pin[4];
+struct Filter {                                 // CBaseFilter's vtable, m_State +0x14, m_pLock +0x38
+    virtual void v0() {} virtual void v1() {} virtual void v2() {} virtual void v3() {} virtual void v4() {} virtual void v5() {}
+    virtual int GetPinCount() { return 4; }
+    virtual void* GetPin(int n) { return &g_pin[n]; }
+    int m_pad[4]; int m_State; int m_pad2[8]; void* m_pLock; int m_pad3[8];
+};
+static void Reset(Filter& f, int state) { f.m_State = state; for (int i = 0; i < 4; ++i) { g_pin[i].m_active = g_pin[i].m_inactive = 0; g_pin[i].m_result = 0; g_pin[i].m_Connected = &f; } }
 int main()
 {
-    if (!Check()) { std::printf("00caabe0_TEST FAIL\n"); return 1; }
-    std::printf("00caabe0_TEST PASS\n");
+    CHECK((char*)&g_pin[0].m_Connected - (char*)&g_pin[0] == 0x18);
+    static Filter f; CRITICAL_SECTION cs; InitializeCriticalSection(&cs); f.m_pLock = &cs;
+    CHECK((char*)&f.m_State - (char*)&f == 0x14 && (char*)&f.m_pLock - (char*)&f == 0x38);
+    CBaseFilter* p = (CBaseFilter*)&f;
+    Reset(f, 2);
+    CHECK(p->CBaseFilter::Pause() == 0 && f.m_State == 1 && g_pin[0].m_active == 0);               // running: only the state changes
+    Reset(f, 0); g_pin[2].m_Connected = 0; g_pin[0].m_result = 1;
+    CHECK(p->CBaseFilter::Pause() == 0 && f.m_State == 1);
+    CHECK(g_pin[0].m_active == 1 && g_pin[1].m_active == 1 && g_pin[2].m_active == 0 && g_pin[3].m_active == 1 && g_pin[0].m_inactive == 0);
+    Reset(f, 0); g_pin[1].m_result = -7;
+    CHECK(p->CBaseFilter::Pause() == -7 && f.m_State == 0 && g_pin[2].m_active == 0);              // stops at the first error
+    CHECK(Free(&cs));
+    if (g_fail) return 1;
+    printf("00caabe0_TEST PASS\n");
     return 0;
 }

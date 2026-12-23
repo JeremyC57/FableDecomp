@@ -5,4 +5,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x012173C0, oracle length 8 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+// Leaf: ?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/cb/CReactionManager_PopReactionQueue00cb1030_00cb1030.cpp"

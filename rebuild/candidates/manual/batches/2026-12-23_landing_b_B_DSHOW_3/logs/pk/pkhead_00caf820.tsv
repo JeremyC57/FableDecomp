@@ -1,0 +1,9 @@
+# leaf ?Set@CLockedUpdater_00caf820@@QAEJJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Lock@CCritSec@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Unlock@CCritSec@@QAEXXZ
+EQ	EQ	00ca48a0	b	pickany	22	22	n	n	??0CAutoLock@@QAE@PAVCCritSec@@@Z
+EQ	EQ	00ca48c0	b,c	pickany	10	10	n	n	??1CAutoLock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DCoordI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4C2DCoordI@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L973
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Set@CLockedUpdater_00caf820@@QAEJJJ@Z

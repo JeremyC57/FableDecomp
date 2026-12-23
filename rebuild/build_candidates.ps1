@@ -185930,7 +185930,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00caf890'
-        Module = 'CEngineProfileLog'
+        Module = 'CCmdQueue'
         Source = '00/ca/CEngineProfileLog_Open_00caf890.cpp'
         TestSource = '00/ca/CEngineProfileLog_Open_00caf890_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -191114,7 +191114,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cb0040'
-        Module = '_unattributed'
+        Module = 'CCmdQueue'
         Source = '00/cb/unattributed_SetRenderEffect00cb0040_00cb0040.cpp'
         TestSource = '00/cb/unattributed_SetRenderEffect00cb0040_00cb0040_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -191322,7 +191322,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00caab30'
-        Module = '_global'
+        Module = 'CBaseFilter'
         Source = '00/ca/global_CollectPartStatus00caab30_00caab30.cpp'
         TestSource = '00/ca/global_CollectPartStatus00caab30_00caab30_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -192381,7 +192381,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cadd00'
-        Module = '_unattributed'
+        Module = 'CRendererPosPassThru'
         Source = '00/ca/unattributed_ExecuteTask00cadd00_00cadd00.cpp'
         TestSource = '00/ca/unattributed_ExecuteTask00cadd00_00cadd00_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -193369,7 +193369,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cadc10'
-        Module = '_unattributed'
+        Module = 'CRendererPosPassThru'
         Source = '00/ca/unattributed_InitializeFromSource00cadc10_00cadc10.cpp'
         TestSource = '00/ca/unattributed_InitializeFromSource00cadc10_00cadc10_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -193673,7 +193673,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cb1030'
-        Module = 'CReactionManager'
+        Module = 'CMsgThread'
         Source = '00/cb/CReactionManager_PopReactionQueue00cb1030_00cb1030.cpp'
         TestSource = '00/cb/CReactionManager_PopReactionQueue00cb1030_00cb1030_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -194070,7 +194070,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00caf680'
-        Module = 'CEngineLandscapePatch'
+        Module = 'CCmdQueue'
         Source = '00/ca/CEngineLandscapePatch_AllocateTask00caf680_00caf680.cpp'
         TestSource = '00/ca/CEngineLandscapePatch_AllocateTask00caf680_00caf680_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -195272,7 +195272,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00caabe0'
-        Module = 'CAudioBank'
+        Module = 'CBaseFilter'
         Source = '00/ca/CAudioBank_ResumeAllSounds00caabe0_00caabe0.cpp'
         TestSource = '00/ca/CAudioBank_ResumeAllSounds00caabe0_00caabe0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -195280,7 +195280,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00caff70'
-        Module = 'CEditControlCentre'
+        Module = 'CCmdQueue'
         Source = '00/ca/CEditControlCentre_RemoveTrackNode00caff70_00caff70.cpp'
         TestSource = '00/ca/CEditControlCentre_RemoveTrackNode00caff70_00caff70_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -241452,7 +241452,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cafe90'
-        Module = 'CEditControlCentre'
+        Module = 'CCmdQueue'
         Source = '00/ca/CEditControlCentre_InsertTrackNodeSorted_00cafe90.cpp'
         TestSource = '00/ca/CEditControlCentre_InsertTrackNodeSorted_00cafe90_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -255395,7 +255395,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00caf820'
-        Module = 'CLockedUpdater_00caf820'
+        Module = 'CCmdQueue'
         Source = '00/ca/CLockedUpdater00caf820_Set_00caf820.cpp'
         TestSource = '00/ca/CLockedUpdater00caf820_Set_00caf820_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'

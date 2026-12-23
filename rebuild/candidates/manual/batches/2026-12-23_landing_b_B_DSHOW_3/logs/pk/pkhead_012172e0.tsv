@@ -1,0 +1,5 @@
+# leaf ?Open@CEngineProfileLog@@QAEJXZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CCriticalSectionLock_00caf890@@QAE@PAUCRITICAL_SECTION_00caf890@@@Z
+EQ	EQ	00ca48c0	a	pickany	10	10	y	y	??1CCriticalSectionLock_00caf890@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L327
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Open@CEngineProfileLog@@QAEJXZ

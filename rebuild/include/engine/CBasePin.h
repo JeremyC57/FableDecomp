@@ -62,6 +62,7 @@ public:
     // Retail opt-in (B_DSHOW_2, rows 0x00CAB770 and 0x00CAC300): amfilter.h's CHAR overload, 0x00CAB370, and the inline SetReconnectWhenActive.
     CBasePin(char*,CBaseFilter*,CCritSec*,long*,const unsigned short*,PIN_DIRECTION);
     void SetReconnectWhenActive(bool bCanReconnect) { m_bCanReconnectWhenActive = bCanReconnect; }
+    int IsConnected() { return m_Connected != 0; }                           // amfilter.h inline (B_DSHOW_3)
 #endif
     virtual ~CBasePin();
     long __stdcall QueryInterface(const GUID&,void**);

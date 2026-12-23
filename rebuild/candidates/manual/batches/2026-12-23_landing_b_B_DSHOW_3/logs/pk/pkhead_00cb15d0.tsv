@@ -1,0 +1,7 @@
+# leaf ?AddAfterI@CBaseList@@QAEPAU__POSITION@@PAU2@PAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CNode@CBaseList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Next@CNode@CBaseList@@QBEPAV12@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?SetPrev@CNode@CBaseList@@QAEXPAV12@@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetNext@CNode@CBaseList@@QAEXPAV12@@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetData@CNode@CBaseList@@QAEXPAX@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?RemoveFromCache@CNodeCache@CBaseList@@QAEPAVCNode@2@XZ

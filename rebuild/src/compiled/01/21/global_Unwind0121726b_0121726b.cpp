@@ -7,4 +7,6 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121726B, oracle length 11 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0xb) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+// Leaf: ??1CCmdQueue@@UAE@XZ
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/ca/CCmdQueue_CCmdQueue_00caf580.cpp"

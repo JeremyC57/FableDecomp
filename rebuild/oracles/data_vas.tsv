@@ -2814,6 +2814,7 @@ va	section	kind	evidence
 0x012AA084	.rdata	bound	_IID_IMediaEvent (witness 00a3b9d0)
 0x012AA094	.rdata	bound	_IID_IMediaControl (witness 00a3b9d0)
 0x012AA0B4	.rdata	bound	_LIBID_QuartzTypeLib (witness 00cacd90)
+0x012AA3F4	.rdata	bound	_TIME_FORMAT_MEDIA_TIME (witness 00cadd00)
 0x012AAB04	.rdata	bound	_IID_IQualProp (witness 00ca6080)
 0x012AABB4	.rdata	bound	?FORMAT_VideoInfo@@3UGUID@@B (witness 00a3b590)
 0x012AAC24	.rdata	bound	_CLSID_MemoryAllocator (witness 00ca86b0)

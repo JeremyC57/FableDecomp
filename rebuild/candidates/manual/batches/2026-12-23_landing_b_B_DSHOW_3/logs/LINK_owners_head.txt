@@ -1,0 +1,27 @@
+rc=145 LNK2005/LNK1169 lines=26
+00cb13c0.obj : error LNK2005: "public: void * __thiscall CBaseList::GetI(struct __POSITION *)const " (?GetI@CBaseList@@QBEPAXPAU__POSITION@@@Z) already defined in 00cb13a0.obj
+00cb1540.obj : error LNK2005: "public: void * __thiscall CBaseList::GetNextI(struct __POSITION * &)const " (?GetNextI@CBaseList@@QBEPAXAAPAU__POSITION@@@Z) already defined in 00cb1380.obj
+01216e80.obj : error LNK2005: "long __stdcall CollectPartStatus_00caab30(struct CPrimitivePart_00caab30 &)" (?CollectPartStatus_00caab30@@YGJAAUCPrimitivePart_00caab30@@@Z) already defined in 00caab30.obj
+01216ea0.obj : error LNK2005: "public: static long __stdcall CAudioBank_00caabe0::ResumeAllSounds(struct CBankState_00caabe0 *)" (?ResumeAllSounds@CAudioBank_00caabe0@@SGJPAUCBankState_00caabe0@@@Z) already defined in 00caabe0.obj
+01216fa0.obj : error LNK2005: "public: __thiscall CDynamicOutputPin::CDynamicOutputPin(char *,class CBaseFilter *,class CCritSec *,long *,unsigned short const *)" (??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z) already defined in 00cab770.obj
+01216fa8.obj : error LNK2005: "public: __thiscall CDynamicOutputPin::CDynamicOutputPin(char *,class CBaseFilter *,class CCritSec *,long *,unsigned short const *)" (??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z) already defined in 00cab770.obj
+01216fc0.obj : error LNK2005: "protected: long __thiscall CDynamicOutputPin::AsynchronousBlockOutputPin(void *)" (?AsynchronousBlockOutputPin@CDynamicOutputPin@@IAEJPAX@Z) already defined in 00cab870.obj
+012170c0.obj : error LNK2005: "public: __thiscall CDynamicOutputPin::CDynamicOutputPin(unsigned short *,class CBaseFilter *,class CCritSec *,long *,unsigned short const *)" (??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z) already defined in 00cac300.obj
+012170c8.obj : error LNK2005: "public: __thiscall CDynamicOutputPin::CDynamicOutputPin(unsigned short *,class CBaseFilter *,class CCritSec *,long *,unsigned short const *)" (??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z) already defined in 00cac300.obj
+01217160.obj : error LNK2005: "public: long __thiscall CAudioDevice_00cadc10::InitializeFromSource(struct ISourceInfo_00cadc10 *)" (?InitializeFromSource@CAudioDevice_00cadc10@@QAEJPAUISourceInfo_00cadc10@@@Z) already defined in 00cadc10.obj
+01217180.obj : error LNK2005: "public: virtual long __thiscall CRendererPosPassThru::GetMediaTime(__int64 *,__int64 *)" (?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z) already defined in 00cadd00.obj
+01217260.obj : error LNK2005: "public: virtual __thiscall CCmdQueue::~CCmdQueue(void)" (??1CCmdQueue@@UAE@XZ) already defined in 00caf580.obj
+0121726b.obj : error LNK2005: "public: virtual __thiscall CCmdQueue::~CCmdQueue(void)" (??1CCmdQueue@@UAE@XZ) already defined in 00caf580.obj
+01217276.obj : error LNK2005: "public: virtual __thiscall CCmdQueue::~CCmdQueue(void)" (??1CCmdQueue@@UAE@XZ) already defined in 00caf580.obj
+01217281.obj : error LNK2005: "public: virtual __thiscall CCmdQueue::~CCmdQueue(void)" (??1CCmdQueue@@UAE@XZ) already defined in 00caf580.obj
+012172a0.obj : error LNK2005: "public: long __thiscall CEngineLandscapePatch_00caf680::AllocateTask(struct CTask_00caf680 * *,void *,double,void *,void *,void *,void *,void *,void *,void *,void *)" (?AllocateTask@CEngineLandscapePatch_00caf680@@QAEJPAPAUCTask_00caf680@@PAXN11111111@Z) already defined in 00caf680.obj
+012172a8.obj : error LNK2005: "public: long __thiscall CEngineLandscapePatch_00caf680::AllocateTask(struct CTask_00caf680 * *,void *,double,void *,void *,void *,void *,void *,void *,void *,void *)" (?AllocateTask@CEngineLandscapePatch_00caf680@@QAEJPAPAUCTask_00caf680@@PAXN11111111@Z) already defined in 00caf680.obj
+012172c0.obj : error LNK2005: "public: long __thiscall CLockedUpdater_00caf820::Set(long,long)" (?Set@CLockedUpdater_00caf820@@QAEJJJ@Z) already defined in 00caf820.obj
+012172e0.obj : error LNK2005: "public: long __thiscall CEngineProfileLog::Open(void)" (?Open@CEngineProfileLog@@QAEJXZ) already defined in 00caf890.obj
+01217300.obj : error LNK2005: "public: virtual long __thiscall CCmdQueue::GetDueCommand(class CDeferredCommand * *,long)" (?GetDueCommand@CCmdQueue@@UAEJPAPAVCDeferredCommand@@J@Z) already defined in 00caf8f0.obj
+01217320.obj : error LNK2005: "public: virtual long __thiscall CCmdQueue::GetCommandDueFor(__int64,class CDeferredCommand * *)" (?GetCommandDueFor@CCmdQueue@@UAEJ_JPAPAVCDeferredCommand@@@Z) already defined in 00cafa10.obj
+01217340.obj : error LNK2005: "public: long __thiscall CEditControlCentre::InsertTrackNodeSorted(struct CScheduledItem *)" (?InsertTrackNodeSorted@CEditControlCentre@@QAEJPAUCScheduledItem@@@Z) already defined in 00cafe90.obj
+01217360.obj : error LNK2005: "public: long __thiscall CEditControlCentre_00caff70::RemoveTrackNode(struct CTrackNode_00caff70 *)" (?RemoveTrackNode@CEditControlCentre_00caff70@@QAEJPAUCTrackNode_00caff70@@@Z) already defined in 00caff70.obj
+01217380.obj : error LNK2005: "public: long __thiscall CRenderEffectHolder_00cb0040::SetRenderEffect(struct IEffect_00cb0040 *)" (?SetRenderEffect@CRenderEffectHolder_00cb0040@@QAEJPAUIEffect_00cb0040@@@Z) already defined in 00cb0040.obj
+012173c0.obj : error LNK2005: "public: virtual void __thiscall CMsgThread::GetThreadMsg(class CMsg *)" (?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z) already defined in 00cb1030.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_b_B_DSHOW_3\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

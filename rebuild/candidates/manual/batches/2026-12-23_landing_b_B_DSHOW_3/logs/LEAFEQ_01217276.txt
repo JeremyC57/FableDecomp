@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L687 in HEAD, $L1429 in new, at section 1 (.text$x) +0x16
+LEAFEQ_EH map line used: ??1?$CGenericList@UCDeferredCommand@@@@QAE@XZ -> ??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ
+LEAFEQ_EH map line used: ??1CCmdQueue@@UAE@XZ -> ??1CCmdQueue@@UAE@XZ
+LEAFEQ_EH map line used: ?GetNextI@CBaseList@@QBEPAXAAPAUCNode@1@@Z -> ?GetNextI@CBaseList@@IBEPAXAAPAU__POSITION@@@Z
+LEAFEQ_EH map line used: __ehhandler$??1CCmdQueue@@UAE@XZ -> __ehhandler$??1CCmdQueue@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 5 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 251 bytes, 2 tied and 0 named sections, 114 bytes, 23 relocations, 4 map lines used)

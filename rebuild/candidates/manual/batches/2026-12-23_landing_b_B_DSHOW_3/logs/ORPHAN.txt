@@ -1,0 +1,36 @@
+orphan check: 30 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14244 live self addresses added)
+orphan check: 30 symbols lose their last address
+orphan check: 36 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _AmGetLastErrorToHResult@0
+orphan check: preprocessor cache 34 hits, 13 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36 hits (11 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CTask_00caf680@@QAE@PAUCEngineLandscapePatch_00caf680@@JPAJPAXN22222222@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddBefore@?$CGenericList@UCScheduledItem@@@@QAEPAXPAXPAUCScheduledItem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddBeforeI@CBaseList@@QAEPAU__POSITION@@PAU2@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddHeadI@CBaseList@@QAEPAU__POSITION@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddTail@?$CGenericList@UCScheduledItem@@@@QAEPAXPAUCScheduledItem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddTailI@CBaseList@@QAEPAU__POSITION@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateTask@CEngineLandscapePatch_00caf680@@QAEJPAPAUCTask_00caf680@@PAXN11111111@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CollectPartStatus_00caab30@@YGJAAUCPrimitivePart_00caab30@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DoOpen@CEngineProfileLog@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FindI@CBaseList@@QBEPAU__POSITION@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Get@?$CGenericList@UCScheduledItem@@@@QBEPAUCScheduledItem@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAt@CNodeList_00caff70@@QAEPAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetI@CBaseList@@QBEPAXPAU__POSITION@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetI@CBaseList@@QBEPAXPAVCNode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNext@CNodeList_00caff70@@QAEPAXAAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNextI@CBaseList@@QBEPAXAAPAUCNode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNextI@CBaseList@@QBEPAXAAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitializeFromSource@CAudioDevice_00cadc10@@QAEJPAUISourceInfo_00cadc10@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertTrackNodeSorted@CEditControlCentre@@QAEJPAUCScheduledItem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Open@CEngineProfileLog@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Rebuild@CRenderEffectHolder_00cb0040@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Refresh@CEditControlCentre@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Refresh@CEditControlCentre_00caff70@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveAt@CNodeList_00caff70@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveTrackNode@CEditControlCentre_00caff70@@QAEJPAUCTrackNode_00caff70@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResumeAllSounds@CAudioBank_00caabe0@@SGJPAUCBankState_00caabe0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Set@CLockedUpdater_00caf820@@QAEJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetRenderEffect@CRenderEffectHolder_00cb0040@@QAEJPAUIEffect_00cb0040@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CLockedUpdater_00caf820@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  _AmGetLastErrorToHResult@0: 0 landed objects define or reference it, 0 not cleared

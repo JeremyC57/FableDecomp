@@ -1,0 +1,7 @@
+# leaf ?RemoveTrackNode@CEditControlCentre_00caff70@@QAEJPAUCTrackNode_00caff70@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CSectionLock_00caff70@@QAE@PAX@Z
+EQ	EQ	00ca48c0	a	pickany	10	10	y	y	??1CSectionLock_00caff70@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetHeadPosition@CNodeList_00caff70@@QBEPAXXZ
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?Find@CNodeList_00caff70@@QAEPAXPAXAAPAX@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L400
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?RemoveTrackNode@CEditControlCentre_00caff70@@QAEJPAUCTrackNode_00caff70@@@Z

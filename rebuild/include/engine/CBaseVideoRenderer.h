@@ -155,6 +155,9 @@ public:
     inline operator REFERENCE_TIME() const { return m_time; }
     inline CRefTime& operator=(const CRefTime& rt) { m_time = rt.m_time; return *this; }
     inline CRefTime& operator=(const LONGLONG ll) { m_time = ll; return *this; }
+#ifdef FABLE_RETAIL_CREFTIME_ADD
+    inline CRefTime& operator+=(const CRefTime& rt) { m_time += rt.m_time; return *this; }   // expanded by the CCmdQueue rows (B_DSHOW_3)
+#endif
 };
 struct IReferenceClock : IUnknown {
     virtual long __stdcall GetTime(REFERENCE_TIME* pTime) = 0;                                  // 3 (+0x0c)

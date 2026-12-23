@@ -1,0 +1,21 @@
+orphan check: 17 symbols to census (--symbols)
+orphan check: 332 landed candidate objects
+orphan check: preprocessor cache 248 hits, 154 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 332 hits (70 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?AddAfterI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddBeforeI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddHeadI@CBaseList@@IAEPAU__POSITION@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddTailI@CBaseList@@IAEPAU__POSITION@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AmGetLastErrorToHResult@@YGJXZ: 2 landed objects define or reference it, 2 not cleared
+  ?EndRun@CCmdQueue@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FindI@CBaseList@@IBEPAU__POSITION@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetI@CBaseList@@IBEPAXPAU__POSITION@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNextI@CBaseList@@IBEPAXAAPAU__POSITION@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Pause@CBaseFilter@@UAGJXZ: 3 landed objects define or reference it, 3 not cleared
+  ?RegisterMediaTime@CRendererPosPassThru@@QAEJPAUIMediaSample@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Run@CCmdQueue@@UAEJ_J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Stop@CBaseFilter@@UAGJXZ: 3 landed objects define or reference it, 3 not cleared

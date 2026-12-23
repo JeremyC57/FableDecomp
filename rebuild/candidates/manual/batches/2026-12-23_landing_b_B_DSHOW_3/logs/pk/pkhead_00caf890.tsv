@@ -1,0 +1,5 @@
+# leaf ?Open@CEngineProfileLog@@QAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CCriticalSectionLock_00caf890@@QAE@PAUCRITICAL_SECTION_00caf890@@@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??1CCriticalSectionLock_00caf890@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L326
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Open@CEngineProfileLog@@QAEJXZ

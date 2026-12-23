@@ -1,6 +1,6 @@
 // CDynamicOutputPin::Block(DWORD, HANDLE) -- DirectShow BaseClasses (amfilter.cpp, IPinFlowControl): E_INVALIDARG for unknown flags or an event with an unblock; reset a caller event first (a failure returns the last-error HRESULT); AM_PIN_FLOW_CONTROL_BLOCK blocks synchronously (no event) or asynchronously, no flags unblock; S_OK or the failure code
 // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ?Block@CDynamicOutputPin@@UAGJKPAX@Z -- 162 bytes verified against Fable.exe 0x00CAC920
-// Leaf: ?Block@CDynamicOutputPin
+// Leaf: ?Block@CDynamicOutputPin@@UAGJKPAX@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CAC920, 162 bytes (+14 int3), STDMETHODIMP: `this` on the stack is the IPinFlowControl
 // subobject (+0xA0; `add ecx,-0A0h` to reach the pin), `ret 0Ch`.
 // Callees: ResetEvent (IAT 0x0143FED4), AmGetLastErrorToHResult 0x00CB0BC0, SynchronousBlockOutputPin 0x00CAC400,
@@ -380,7 +380,7 @@ protected:
     BOOL m_bPinUsesReadOnlyAllocator;             // +0xD8
 };
 extern "C" __declspec(dllimport) BOOL __stdcall ResetEvent(HANDLE hEvent);   // IAT 0x0143FED4
-extern "C" HRESULT __stdcall AmGetLastErrorToHResult();                     // 0x00CB0BC0 (wxutil.cpp STDAPI)
+HRESULT __stdcall AmGetLastErrorToHResult();                     // 0x00CB0BC0 (wxutil.cpp STDAPI)
 #define AM_PIN_FLOW_CONTROL_BLOCK 0x1
 #define E_INVALIDARG ((HRESULT)0x80070057L)
 

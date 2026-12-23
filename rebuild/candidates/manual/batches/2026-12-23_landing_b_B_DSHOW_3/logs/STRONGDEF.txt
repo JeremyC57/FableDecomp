@@ -1,0 +1,3 @@
+HEAD	00caafc0 (strong) v 0x00CA7B60 (strong): ?Refresh@CEnumPins@@AAGJXZ
+HEAD	00cafa10 (pickany) v 0x00CAE170 (strong): ?CheckTime@CCmdQueue@@QAEHVCRefTime@@H@Z
+HEAD	01217320 (pickany) v 0x00CAE170 (strong): ?CheckTime@CCmdQueue@@QAEHVCRefTime@@H@Z

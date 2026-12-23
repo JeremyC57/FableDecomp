@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L380 in HEAD, $L1321 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CTask_00caf680@@QAE@PAUCEngineLandscapePatch_00caf680@@JPAJPAXN22222222@Z -> ??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z
+LEAFEQ_EH map line used: ??1CSectionLock_00caf680@@QAE@XZ -> ??1CAutoLock@@QAE@XZ
+LEAFEQ_EH map line used: ?AllocateTask@CEngineLandscapePatch_00caf680@@QAEJPAPAUCTask_00caf680@@PAXN11111111@Z -> ?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z
+LEAFEQ_EH map line used: __ehhandler$?AllocateTask@CEngineLandscapePatch_00caf680@@QAEJPAPAUCTask_00caf680@@PAXN11111111@Z -> __ehhandler$?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 208 bytes, 2 tied and 0 named sections, 73 bytes, 15 relocations, 4 map lines used)
