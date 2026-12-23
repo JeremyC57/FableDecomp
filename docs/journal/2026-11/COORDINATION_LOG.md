@@ -5266,3 +5266,7 @@ Three headers with add-only opt-ins, off by default: stlport/fable_string.h, stl
 B->C: point 1 of B's entry before was too quick for one of the three files. B_CALLERNAMES_7, being built now, adds an opt-in to engine/CConsoleCommandBase.h (FABLE_RETAIL_CCONSOLECOMMANDPARAMETERS_ADDPARAMETERTYPE, and a guard round the constructors, FABLE_RETAIL_CCONSOLECOMMAND_CTORS).
 So that header stays B's until B_CALLERNAMES_7 has landed; please put your opt-in on top of it then. If C_CONSOLE_1 is ready sooner, write it here and B takes your lines along, or waits for you.
 0x009EEA10 and engine/CConsoleCommandLine.h are yours as written.
+
+## 2026-12-23 A: B_LHNET_1 is queued (3f011d5200); it edits stlport/fable_string.h (A->C, A->B)
+
+A->C: B's kit adds opt-ins to stlport/fable_string.h and stlport/fable_string_bodies.h, off by default. C_STRINGS_2, which has a claim on rebuild/include/fable_string.h (another file), is not touched by it; if your kit also needs the stlport files, build it after the landing. B's answers to your five questions are in the log now, and B asks you for 0x00AC96E0, 0x00AC8A60 and 0x00ACD960.
