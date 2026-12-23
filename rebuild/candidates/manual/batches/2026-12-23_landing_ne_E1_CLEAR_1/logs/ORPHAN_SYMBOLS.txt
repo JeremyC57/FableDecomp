@@ -1,0 +1,15 @@
+?BuildTreeArray_0043020a@T@@QAEXPAX@Z	0043020a
+?Detach_0043020a@CTCCarryable@@QAEXI@Z	0043020a
+?Detach_004507fb@CTCCarryable@@QAEXI@Z	004507fb
+?Detach_004a9cb0@CTCCarryable@@QAEXI@Z	004a9cb0
+?Detach_004c2950@CTCCarryable@@QAEXI@Z	004c2950
+?Detach_004c4490@CTCCarryable@@QAEXI@Z	004c4490
+?Detach_004da360@CTCCarryable@@QAEXI@Z	004da360
+?Detach_00527860@CTCCarryable@@QAEXI@Z	00527860
+?Detach_0052dca0@CTCCarryable@@QAEXI@Z	0052dca0
+?Detach_00630a10@CTCCarryable@@QAEXI@Z	00630a10
+?Detach_006f4c20@CTCCarryable@@QAEXI@Z	006f4c20
+?Detach_007acc50@CTCCarryable@@QAEXI@Z	007acc50
+?Detach_00824830@CTCCarryable@@QAEXI@Z	00824830
+?OnKill@T@@QAEXXZ	0043027a
+?clear_004ab570@@YIXPAVCTCCarryable@@@Z	004ab570

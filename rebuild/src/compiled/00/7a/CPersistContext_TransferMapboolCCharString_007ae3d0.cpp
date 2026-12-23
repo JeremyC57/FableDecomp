@@ -27,7 +27,7 @@
 //   messages 0x01235404 / 0x012353E0 / 0x012353C0.
 // Layout: CPersistContext per Ego_r.pdb (landed 0x00757160 / 0x00463334 models); CStringParser retail 0x28 bytes; STLport map
 //   node key +0x10, value +0x14, header pointer at the map's +0.
-// Shape: STLport 4.6 map<CCharString, bool> (12 bytes) with map::find / insert / erase / clear inlined over the out-of-line
+// Shape: STLport 4.6 map<CCharString, bool> (12 bytes) with map::find / insert / erase inlined over the out-of-line
 //   tree members. The text save copies the loop iterator into `entry` and reads (*entry).first / .second: VC7.1 then holds
 //   the node in esi across the appends as retail does; reading (*it) off the loop iterator (its address escapes into the
 //   out-of-line operator++) reloads it after every call instead (DIFFER 1100v1104, one callee-saved register short).
@@ -205,7 +205,7 @@ public:
     template <class _KT> iterator find(const _KT& __k) { return iterator(_M_find(__k)); }
     pair<iterator, bool> insert_unique(const value_type& __x);     // 0x007AD060
     size_type erase(const key_type& __x);                          // 0x007ADE60
-    void clear();                                                  // 0x007ADAF0
+    void clear();                                                  // 0x007ACE20
 };
 template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
 class map {                                            // STLport 4.6 (SGI): 12 bytes
@@ -221,7 +221,7 @@ public:
     iterator find(const key_type& __x) { return _M_t.find(__x); }
     pair<iterator, bool> insert(const value_type& __x) { return _M_t.insert_unique(__x); }
     size_type erase(const key_type& __x) { return _M_t.erase(__x); }
-    void clear() { _M_t.clear(); }
+    void clear();                                                  // 0x007ADAF0
 };
 }
 class CMemoryDataInputStream;

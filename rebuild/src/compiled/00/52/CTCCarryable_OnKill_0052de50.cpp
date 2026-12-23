@@ -1,37 +1,15 @@
-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
-// Leaf: OnKill
-// __fastcall, void, modeled as __fastcall(this in ecx).
-//
-// Retail idiom:
-//   esi = this
-//   if (this->m4 != 0) {
-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
-//       this->m0->f4 = 0;
-//       this->m0->fc = this->m0;
-//       this->m4 = 0;
-//   }
+// std::_Rb_tree::clear() -- STLport 4.6: when the tree holds nodes _M_erase 0x0052DCA0 on the root, then the header reset and the count zeroed
+// Leaf: ?clear@?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0052DE50, 51 bytes.
+// Type: that of the landed callee 0x0052DCA0. Pair with 0x0052DFD0, the same bytes over the same callee in one unit: the lower address is
+//   _Rb_tree::clear, the higher the container's clear (EXTRA_RULES, ruling corrected 2026-12-23). STLport instances are in no PDB name set:
+//   descriptive_names.tsv.
+// Was the shared stand-in ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_BODY
+#include "stlport/fable_map.h"
+#include "engine/NUISystem_enums.h"
 
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_0052dca0(unsigned int a);   /* masked __fastcall callee */
-};
-
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
-{
-    if (self->ParentThing != 0) {
-        self->Detach_0052dca0(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
-}
+template void std::_Rb_tree<NUISystem::EEvent, NUISystem::EEvent, std::_Identity<NUISystem::EEvent >, std::less<NUISystem::EEvent >, std::allocator<NUISystem::EEvent > >::clear();

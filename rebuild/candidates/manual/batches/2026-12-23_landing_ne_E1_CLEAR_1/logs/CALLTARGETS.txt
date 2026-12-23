@@ -1,0 +1,5 @@
+stand-in 006096e0 -> 00615820 ??$find@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@?$_Rb_tree@W4ECat | home self ?find@?$_Rb_tree@UCUnprovenKey_00615820@@UCUnprovenValue_00615820@@UCU
+stand-in 006096e0 -> 0047c6a0 ?_M_erase@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pa | home self ?_M_erase@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pa
+stand-in 007ae3d0 -> 007ad270 ??$GFSerialiseMapBinaryOut@_NVCCharString@@U?$less@VCCharString@@@std@ | home self ??$GFSerialiseMapBinaryOut@_NVCCharString@@V?$less@VCCharString@@@std@
+stand-in 007ae3d0 -> 007ab8a0 ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@_N@std@@U?$_Nonconst_ | home self ?Increment@CRetailTreeIterator@@QAEAAU1@XZ
+CALLTARGETS E1_CLEAR_1: 633 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

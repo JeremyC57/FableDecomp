@@ -1,0 +1,7 @@
+selection	2	2	same
+size	51	80	DIFF
+value	0	0	same
+bytes	ec21c8913eff42d0bf15e1d3911735382edcaef3	c3e54264496086f87e5a06c88f8c21dbfa7379b1	DIFF
+relocs	1	2	DIFF
+  reloc	+13	type 20	?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@Z
+DIFFERENT

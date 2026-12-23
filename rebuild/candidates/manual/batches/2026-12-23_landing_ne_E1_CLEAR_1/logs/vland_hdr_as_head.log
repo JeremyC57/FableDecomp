@@ -1,0 +1,51 @@
+addr       parity           behav  name
+0043027a   RELOCATION_MATCH PASS   clear
+004c4cd0   RELOCATION_MATCH PASS   clear
+0052de50   RELOCATION_MATCH PASS   clear
+00638e50   RELOCATION_MATCH PASS   clear
+0067b2e0   RELOCATION_MATCH PASS   clear
+007adaf0   RELOCATION_MATCH PASS   clear
+
+WINS: 6
+  0043027a RELOCATION_MATCH std::_Rb_tree::?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ
+  004c4cd0 RELOCATION_MATCH std::_Rb_tree::?clear@?$_Rb_tree@PAXU?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@U?$_Select1st@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@@std@@QAEXXZ
+  0052de50 RELOCATION_MATCH std::_Rb_tree::?clear@?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAEXXZ
+  00638e50 RELOCATION_MATCH std::set::?clear@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEXXZ
+  0067b2e0 RELOCATION_MATCH std::map::?clear@?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAEXXZ
+  007adaf0 RELOCATION_MATCH std::map::?clear@?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAEXXZ
+addr       parity           behav  name
+004ab570   RELOCATION_MATCH PASS   clear
+00528340   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@Z -> 00527860 labelled '_unattributed::FreeTree_CTreeOwner_00527860'
+00528340   RELOCATION_MATCH PASS   clear
+0052dfd0   RELOCATION_MATCH PASS   clear
+00674790   RELOCATION_MATCH PASS   clear
+006f4cc0   RELOCATION_MATCH PASS   clear
+007ae3d0   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+007ae3d0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+007ae3d0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007ae3d0   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@_N@std@@@2@@std@@QAEAAU01@XZ -> 007ab8a0 labelled 'CRetailTreeIterator::Increment'
+007ae3d0   RELOCATION_MATCH PASS   TransferMap<bool,CCharString>
+
+WINS: 6
+  004ab570 RELOCATION_MATCH std::_Rb_tree::?clear@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ
+  00528340 RELOCATION_MATCH std::_Rb_tree::?clear@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@QAEXXZ
+  0052dfd0 RELOCATION_MATCH std::set::?clear@?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAEXXZ
+  00674790 RELOCATION_MATCH std::map::?clear@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ
+  006f4cc0 RELOCATION_MATCH std::_Rb_tree::?clear@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@QAEXXZ
+  007ae3d0 RELOCATION_MATCH CPersistContext::??$TransferMap@_NVCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@AB_N@Z
+addr       parity           behav  name
+004c3620   RELOCATION_MATCH PASS   clear
+00528b40   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@Z -> 00527860 labelled '_unattributed::FreeTree_CTreeOwner_00527860'
+00528b40   RELOCATION_MATCH PASS   clear
+00630b20   RELOCATION_MATCH PASS   clear
+0067b160   RELOCATION_MATCH PASS   clear
+007ace20   RELOCATION_MATCH PASS   clear
+0082f310   RELOCATION_MATCH PASS   clear
+
+WINS: 6
+  004c3620 RELOCATION_MATCH std::_Rb_tree::?clear@?$_Rb_tree@PAXU?$pair@QAXVCRGBColour@@@std@@U?$_Select1st@U?$pair@QAXVCRGBColour@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXVCRGBColour@@@std@@@2@@std@@QAEXXZ
+  00528b40 RELOCATION_MATCH std::map::?clear@?$map@_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@5@@std@@QAEXXZ
+  00630b20 RELOCATION_MATCH std::_Rb_tree::?clear@?$_Rb_tree@W4ETableSprites@NUISystem@@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@U?$_Select1st@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@4@U?$less@W4ETableSprites@NUISystem@@@4@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@4@@std@@QAEXXZ
+  0067b160 RELOCATION_MATCH std::map::?clear@?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXXZ
+  007ace20 RELOCATION_MATCH std::_Rb_tree::?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAEXXZ
+  0082f310 RELOCATION_MATCH std::set::?clear@?$set@_KU?$less@_K@std@@V?$allocator@_K@2@@std@@QAEXXZ

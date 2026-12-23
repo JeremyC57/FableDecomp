@@ -1,0 +1,20 @@
+orphan check: 15 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14044 live self addresses added)
+orphan check: 15 symbols lose their last address
+orphan check: 10013 landed candidate objects
+orphan check: preprocessor cache 10202 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 10013 hits (189 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?BuildTreeArray_0043020a@T@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_0043020a@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_004507fb@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_004a9cb0@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_004c2950@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_004c4490@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_004da360@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_00527860@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_0052dca0@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_00630a10@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_006f4c20@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_007acc50@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_00824830@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnKill@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear_004ab570@@YIXPAVCTCCarryable@@@Z: 0 landed objects define or reference it, 0 not cleared

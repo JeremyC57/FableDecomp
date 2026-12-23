@@ -1,0 +1,8 @@
+# leaf ?clear@?$map@JV?$CCountedPointer@VCTexture@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@3@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@I@Z
+EQ	EQ	0041bc90	b	pickany	53	53	n	n	??1?$CCountedPointer@VCTexture@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??_G?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??$_Destroy@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@std@@YAXPAU?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@0@@Z
+EQ	EQ	00567980	a,a2,b	pickany	92	92	y	y	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@@Z
+EQ	EQ	005680b0	b,c	pickany	51	51	n	n	?clear@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@@std@@QAEXXZ

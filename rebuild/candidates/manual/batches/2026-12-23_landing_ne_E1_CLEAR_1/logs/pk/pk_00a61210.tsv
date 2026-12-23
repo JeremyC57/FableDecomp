@@ -1,0 +1,6 @@
+# leaf ?clear@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@std@@YAXPAU?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@0@@Z
+EQ	EQ	00a60a00	a,a2,b	pickany	59	59	y	y	?_M_erase@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@2@@Z

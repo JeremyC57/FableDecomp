@@ -61389,28 +61389,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ac190'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/4a/CTCCarryable_OnKill_004ac190.cpp'
         TestSource = '00/4a/CTCCarryable_OnKill_004ac190_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_004AC190_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004adc70'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/4a/CTCCarryable_OnKill_004adc70.cpp'
         TestSource = '00/4a/CTCCarryable_OnKill_004adc70_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_004ADC70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004c3620'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/4c/CTCCarryable_OnKill_004c3620.cpp'
         TestSource = '00/4c/CTCCarryable_OnKill_004c3620_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_004C3620_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004c6790'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/4c/CTCCarryable_OnKill_004c6790.cpp'
         TestSource = '00/4c/CTCCarryable_OnKill_004c6790_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_004C6790_TEST PASS'
@@ -61445,7 +61445,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005284e0'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/52/CTCCarryable_OnKill_005284e0.cpp'
         TestSource = '00/52/CTCCarryable_OnKill_005284e0_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_005284E0_TEST PASS'
@@ -61459,14 +61459,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0052de50'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/52/CTCCarryable_OnKill_0052de50.cpp'
         TestSource = '00/52/CTCCarryable_OnKill_0052de50_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_0052DE50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0052dfd0'
-        Module = '_global'
+        Module = 'std::set'
         Source = '00/52/CTCCarryable_OnKill_0052dfd0.cpp'
         TestSource = '00/52/CTCCarryable_OnKill_0052dfd0_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_0052DFD0_TEST PASS'
@@ -61480,7 +61480,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005537b0'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/55/CTCCarryable_OnKill_005537b0.cpp'
         TestSource = '00/55/CTCCarryable_OnKill_005537b0_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_005537B0_TEST PASS'
@@ -61515,7 +61515,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0056d810'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/56/CTCCarryable_OnKill_0056d810.cpp'
         TestSource = '00/56/CTCCarryable_OnKill_0056d810_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_0056D810_TEST PASS'
@@ -61529,7 +61529,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005e8e10'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/5e/CTCCarryable_OnKill_005e8e10.cpp'
         TestSource = '00/5e/CTCCarryable_OnKill_005e8e10_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_005E8E10_TEST PASS'
@@ -61543,28 +61543,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006199d0'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/61/CTCCarryable_OnKill_006199d0.cpp'
         TestSource = '00/61/CTCCarryable_OnKill_006199d0_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_006199D0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00619c10'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/61/CTCCarryable_OnKill_00619c10.cpp'
         TestSource = '00/61/CTCCarryable_OnKill_00619c10_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_00619C10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00623a40'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/62/CTCCarryable_OnKill_00623a40.cpp'
         TestSource = '00/62/CTCCarryable_OnKill_00623a40_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_00623A40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00630b20'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/63/CTCCarryable_OnKill_00630b20.cpp'
         TestSource = '00/63/CTCCarryable_OnKill_00630b20_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_00630B20_TEST PASS'
@@ -61585,28 +61585,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0067af20'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/67/CTCCarryable_OnKill_0067af20.cpp'
         TestSource = '00/67/CTCCarryable_OnKill_0067af20_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_0067AF20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0067af90'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/67/CTCCarryable_OnKill_0067af90.cpp'
         TestSource = '00/67/CTCCarryable_OnKill_0067af90_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_0067AF90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0067b000'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/67/CTCCarryable_OnKill_0067b000.cpp'
         TestSource = '00/67/CTCCarryable_OnKill_0067b000_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_0067B000_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0067b2e0'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/67/CTCCarryable_OnKill_0067b2e0.cpp'
         TestSource = '00/67/CTCCarryable_OnKill_0067b2e0_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_0067B2E0_TEST PASS'
@@ -61676,7 +61676,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006f4cc0'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/6f/CTCCarryable_OnKill_006f4cc0.cpp'
         TestSource = '00/6f/CTCCarryable_OnKill_006f4cc0_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_006F4CC0_TEST PASS'
@@ -61690,7 +61690,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00739510'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/73/CTCCarryable_OnKill_00739510.cpp'
         TestSource = '00/73/CTCCarryable_OnKill_00739510_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_00739510_TEST PASS'
@@ -61711,7 +61711,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00776ef0'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/77/CTCCarryable_OnKill_00776ef0.cpp'
         TestSource = '00/77/CTCCarryable_OnKill_00776ef0_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_00776EF0_TEST PASS'
@@ -61739,14 +61739,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007ace20'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/7a/CTCCarryable_OnKill_007ace20.cpp'
         TestSource = '00/7a/CTCCarryable_OnKill_007ace20_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_007ACE20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007adaf0'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/7a/CTCCarryable_OnKill_007adaf0.cpp'
         TestSource = '00/7a/CTCCarryable_OnKill_007adaf0_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_007ADAF0_TEST PASS'
@@ -61795,7 +61795,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0082f310'
-        Module = '_global'
+        Module = 'std::set'
         Source = '00/82/CTCCarryable_OnKill_0082f310.cpp'
         TestSource = '00/82/CTCCarryable_OnKill_0082f310_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_0082F310_TEST PASS'
@@ -61816,14 +61816,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008832c0'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/88/CTCCarryable_OnKill_008832c0.cpp'
         TestSource = '00/88/CTCCarryable_OnKill_008832c0_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_008832C0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00883c20'
-        Module = '_global'
+        Module = 'std::set'
         Source = '00/88/CTCCarryable_OnKill_00883c20.cpp'
         TestSource = '00/88/CTCCarryable_OnKill_00883c20_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_00883C20_TEST PASS'
@@ -84561,7 +84561,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0043027a'
-        Module = 'CTCCarryable'
+        Module = 'std::_Rb_tree'
         Source = '00/43/CTCCarryable_OnKill_0043027a.cpp'
         TestSource = '00/43/CTCCarryable_OnKill_0043027a_test.cpp'
         PassPattern = 'PASS_0043027a'
@@ -88616,14 +88616,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ab570'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/4a/CTCCarryable_OnKill_004ab570.cpp'
         TestSource = '00/4a/CTCCarryable_OnKill_004ab570_test.cpp'
         PassPattern = 'PASS_004ab570'
     }
     [pscustomobject]@{
         Address = '004abb90'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/4a/CTCCarryable_OnKill_004abb90.cpp'
         TestSource = '00/4a/CTCCarryable_OnKill_004abb90_test.cpp'
         PassPattern = 'PASS_004abb90'
@@ -88637,7 +88637,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004c4cd0'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/4c/CTCCarryable_OnKill_004c4cd0.cpp'
         TestSource = '00/4c/CTCCarryable_OnKill_004c4cd0_test.cpp'
         PassPattern = 'PASS_004c4cd0'
@@ -88651,14 +88651,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00528340'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/52/CTCCarryable_OnKill_00528340.cpp'
         TestSource = '00/52/CTCCarryable_OnKill_00528340_test.cpp'
         PassPattern = 'PASS_00528340'
     }
     [pscustomobject]@{
         Address = '00528b40'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/52/CTCCarryable_OnKill_00528b40.cpp'
         TestSource = '00/52/CTCCarryable_OnKill_00528b40_test.cpp'
         PassPattern = 'PASS_00528b40'
@@ -88672,28 +88672,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00553ba0'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/55/CTCCarryable_OnKill_00553ba0.cpp'
         TestSource = '00/55/CTCCarryable_OnKill_00553ba0_test.cpp'
         PassPattern = 'PASS_00553ba0'
     }
     [pscustomobject]@{
         Address = '005680b0'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/56/CTCCarryable_OnKill_005680b0.cpp'
         TestSource = '00/56/CTCCarryable_OnKill_005680b0_test.cpp'
         PassPattern = 'PASS_005680b0'
     }
     [pscustomobject]@{
         Address = '00568890'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/56/CTCCarryable_OnKill_00568890.cpp'
         TestSource = '00/56/CTCCarryable_OnKill_00568890_test.cpp'
         PassPattern = 'PASS_00568890'
     }
     [pscustomobject]@{
         Address = '0056dc80'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/56/CTCCarryable_OnKill_0056dc80.cpp'
         TestSource = '00/56/CTCCarryable_OnKill_0056dc80_test.cpp'
         PassPattern = 'PASS_0056dc80'
@@ -88707,84 +88707,84 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005e8f90'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/5e/CTCCarryable_OnKill_005e8f90.cpp'
         TestSource = '00/5e/CTCCarryable_OnKill_005e8f90_test.cpp'
         PassPattern = 'PASS_005e8f90'
     }
     [pscustomobject]@{
         Address = '00615250'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/61/CTCCarryable_OnKill_00615250.cpp'
         TestSource = '00/61/CTCCarryable_OnKill_00615250_test.cpp'
         PassPattern = 'PASS_00615250'
     }
     [pscustomobject]@{
         Address = '006166e0'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/61/CTCCarryable_OnKill_006166e0.cpp'
         TestSource = '00/61/CTCCarryable_OnKill_006166e0_test.cpp'
         PassPattern = 'PASS_006166e0'
     }
     [pscustomobject]@{
         Address = '006240c0'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/62/CTCCarryable_OnKill_006240c0.cpp'
         TestSource = '00/62/CTCCarryable_OnKill_006240c0_test.cpp'
         PassPattern = 'PASS_006240c0'
     }
     [pscustomobject]@{
         Address = '00638e50'
-        Module = '_global'
+        Module = 'std::set'
         Source = '00/63/CTCCarryable_OnKill_00638e50.cpp'
         TestSource = '00/63/CTCCarryable_OnKill_00638e50_test.cpp'
         PassPattern = 'PASS_00638e50'
     }
     [pscustomobject]@{
         Address = '00674790'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/67/CTCCarryable_OnKill_00674790.cpp'
         TestSource = '00/67/CTCCarryable_OnKill_00674790_test.cpp'
         PassPattern = 'PASS_00674790'
     }
     [pscustomobject]@{
         Address = '0067b160'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/67/CTCCarryable_OnKill_0067b160.cpp'
         TestSource = '00/67/CTCCarryable_OnKill_0067b160_test.cpp'
         PassPattern = 'PASS_0067b160'
     }
     [pscustomobject]@{
         Address = '0067b1c0'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/67/CTCCarryable_OnKill_0067b1c0.cpp'
         TestSource = '00/67/CTCCarryable_OnKill_0067b1c0_test.cpp'
         PassPattern = 'PASS_0067b1c0'
     }
     [pscustomobject]@{
         Address = '0067b220'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/67/CTCCarryable_OnKill_0067b220.cpp'
         TestSource = '00/67/CTCCarryable_OnKill_0067b220_test.cpp'
         PassPattern = 'PASS_0067b220'
     }
     [pscustomobject]@{
         Address = '0067b280'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/67/CTCCarryable_OnKill_0067b280.cpp'
         TestSource = '00/67/CTCCarryable_OnKill_0067b280_test.cpp'
         PassPattern = 'PASS_0067b280'
     }
     [pscustomobject]@{
         Address = '006ae460'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/6a/CTCCarryable_OnKill_006ae460.cpp'
         TestSource = '00/6a/CTCCarryable_OnKill_006ae460_test.cpp'
         PassPattern = 'PASS_006ae460'
     }
     [pscustomobject]@{
         Address = '006c3560'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/6c/CTCCarryable_OnKill_006c3560.cpp'
         TestSource = '00/6c/CTCCarryable_OnKill_006c3560_test.cpp'
         PassPattern = 'PASS_006c3560'
@@ -88805,7 +88805,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00708dd0'
-        Module = '_global'
+        Module = 'std::set'
         Source = '00/70/CTCCarryable_OnKill_00708dd0.cpp'
         TestSource = '00/70/CTCCarryable_OnKill_00708dd0_test.cpp'
         PassPattern = 'PASS_00708dd0'
@@ -88819,28 +88819,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007397c0'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/73/CTCCarryable_OnKill_007397c0.cpp'
         TestSource = '00/73/CTCCarryable_OnKill_007397c0_test.cpp'
         PassPattern = 'PASS_007397c0'
     }
     [pscustomobject]@{
         Address = '00769f70'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/76/CTCCarryable_OnKill_00769f70.cpp'
         TestSource = '00/76/CTCCarryable_OnKill_00769f70_test.cpp'
         PassPattern = 'PASS_00769f70'
     }
     [pscustomobject]@{
         Address = '0076a620'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/76/CTCCarryable_OnKill_0076a620.cpp'
         TestSource = '00/76/CTCCarryable_OnKill_0076a620_test.cpp'
         PassPattern = 'PASS_0076a620'
     }
     [pscustomobject]@{
         Address = '007774a0'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/77/CTCCarryable_OnKill_007774a0.cpp'
         TestSource = '00/77/CTCCarryable_OnKill_007774a0_test.cpp'
         PassPattern = 'PASS_007774a0'
@@ -88931,14 +88931,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a61210'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/a6/CTCCarryable_OnKill_00a61210.cpp'
         TestSource = '00/a6/CTCCarryable_OnKill_00a61210_test.cpp'
         PassPattern = 'PASS_00a61210'
     }
     [pscustomobject]@{
         Address = '00a61400'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/a6/CTCCarryable_OnKill_00a61400.cpp'
         TestSource = '00/a6/CTCCarryable_OnKill_00a61400_test.cpp'
         PassPattern = 'PASS_00a61400'

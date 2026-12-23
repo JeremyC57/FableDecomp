@@ -112,13 +112,8 @@ using NUISystem::CViewport;
 typedef CHeroLogBook::CHeroLogBookEntry CHeroLogBookEntry;
 typedef std::map<CHeroLogBookEntry::ECategory, std::vector<CHeroLogBookEntry> > CLogEntries;
 
-// CategoriesList.clear(): retail expands map::clear and calls the tree's clear, an out-of-line COMDAT 0x006166E0, while the
-// entries map's destructor expands the same body inline; declaring that one specialization out of line reproduces both.
-namespace std {
-template<> void _Rb_tree<CHeroLogBookEntry::ECategory, pair<const CHeroLogBookEntry::ECategory, NUISystem::CComponent*>,
-    _Select1st<pair<const CHeroLogBookEntry::ECategory, NUISystem::CComponent*> >, less<CHeroLogBookEntry::ECategory>,
-    allocator<pair<const CHeroLogBookEntry::ECategory, NUISystem::CComponent*> > >::clear();
-}
+// CategoriesList.clear() calls map::clear 0x006166E0, an out-of-line COMDAT, while the entries map's destructor expands the tree's clear inline.
+template<> void std::map<CHeroLogBookEntry::ECategory, NUISystem::CComponent*>::clear();   // 0x006166E0
 
 NUISystem::CComponent* CTCInventoryMap::ConstructLogbookListPC(NUISystem::CComponent* parent)
 {
