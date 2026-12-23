@@ -1,0 +1,4 @@
+address	from	to	rule
+00434870	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): two builds took it from different objects: subtitle_renderer.obj (Ego_d, FableWin), display_engine.obj (Ego_r)
+00485400	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): one object, not the class's own: tc_in_game_menu.obj (Ego_r, FableWin)
+00579c35	NODUPLICATES	ANY	MAY list 2026-12-23 (ED2): compiler-generated in Ego_r.pdb and FableWin.pdb

@@ -1,0 +1,14 @@
+00434870   RELOCATION_MATCH PASS   Update
+00579c35   RELOCATION_MATCH PASS   SExpSpendUndo
+00579e4e   WARN STANDIN_LEAF ??$?0W4EHeroTrainableStatType@@USExpSpendUndo@@@?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@QAE@ABU?$pair@W4EHeroTrainableStatType@@USExpSpendUndo@@@1@@Z (catalog std::pair<EHeroTrainableStatType const, SExpSpendUndo>::pair<EHeroTrainableStatType,SExpSpendUndo>; names another function)
+00579e4e   RELOCATION_MATCH PASS   pair<EHeroTrainableStatType,SExpSpendUndo>
+00597228   RELOCATION_MATCH PASS   AddRegionAndTimeInfo
+0047f58b   RELOCATION_MATCH PASS   AddRegionAndTimeInfo
+00579cde   RELOCATION_MATCH PASS   pair
+00579fd8   RELOCATION_MATCH PASS   _M_insert
+0048e78e   RELOCATION_MATCH PASS   DrawButtonGraphics
+00579e1b   WARN STANDIN_LEAF ??$?0W4EHeroAbility@@USExpSpendUndo@@@?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@QAE@ABU?$pair@W4EHeroAbility@@USExpSpendUndo@@@1@@Z (catalog std::pair<EHeroAbility const, SExpSpendUndo>::pair<EHeroAbility,SExpSpendUndo>; names another function)
+00579e1b   RELOCATION_MATCH PASS   pair<EHeroAbility,SExpSpendUndo>
+0057a060   RELOCATION_MATCH PASS   _M_insert
+00485400   RELOCATION_MATCH PASS   CMemoryDataInputStream
+strict leaf + headers: 11 / 11 MATCH or RELOCATION_MATCH with PASS

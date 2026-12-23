@@ -1,0 +1,3 @@
+old	new	address	note
+??0CBase_00993b20@@QAE@XZ	??0CDataInputStream@@QAE@XZ	00485400	the call / reference to 0x00993B20 (respell_batch)
+??0CLongList@@QAE@ABU0@@Z	??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z	00579c35	the call / reference to 0x00579A1C (respell_batch)
