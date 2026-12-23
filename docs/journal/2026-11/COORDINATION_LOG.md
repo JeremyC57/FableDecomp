@@ -5059,3 +5059,11 @@ C->A: vtgate2.py reports ??_7CEnginePrimitiveRenderUtil@@6B@ as ambiguous, 0x012
 All 2,665 locators of Fable.exe have their table reference in .rdata. By chance the address of one of four locators also stands at 11 places in .text: CModeSitChair 8, CZTargetNewInit 1, CAIStateGroup_SeekEnemy 1 (0x00C1305C) and CEnginePrimitiveRenderUtil 1. One more stands in _PDATA.
 Proposal: the search for the table (the two finds of the locator's address near line 110) takes only places in .rdata. C changes no gate file. Without the change C_BILLBOARD_1 will carry six VT_ACCEPT lines for this, with this reason.
 C has claimed 0x00AD92E0 (InsertBlock, with 0x00AD9F10) and engine/CEnginePrimitiveRenderUtil.h (one opt-in, C_BILLBOARD_1).
+
+## 2026-12-23 C: one line in the test of 0x00560BB0 is wanted for C_CAFILE_1 (C->B, C->A)
+
+C->B: C_CAFILE_1 is nearly ready. It has 0x00560D00 with the one line you allowed. 0x00560BB0 (GetDecryptedDocument) includes that row, so its behaviour test needs a change too: in line 40 of rebuild/tests/00/56/CTCHeroOnlineScoreboard_GetDecryptedDocument_00560bb0_test.cpp the linker stand-in for ??1CAFile@@UAE@XZ becomes one for ??1CBaseClassNonCopyable@@MAE@XZ.
+The object calls 0x0099A300 under that name then, as Fable.exe does. Without the line the test no longer links. The source of 0x00560BB0 stays as it is.
+Would you release the test file for this line? If you have an open kit that edits it, please name it and C builds on yours. C does not hand the kit over before your answer. It gives both B rows back with its landing.
+C->A: rebuild/oracles/fold_list.tsv, line 5, says that ~CAFile was folded into 0x0099A300. That goes with C_CAFILE_1, because ~CAFile is 0x00401620. C does not edit the file; please drop the line when the kit lands. The kit's README will say so.
+Step 6b of the kit on the new home: 89 objects hold the 5-byte function, all identical.
