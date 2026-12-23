@@ -1,0 +1,79 @@
+action	symbol	target	witness	note
+delete	??$DestroyAux@U?$vector@UAttackParticleAndEndPoints@@@@@@YIXPAU?$vector@UAttackParticleAndEndPoints@@@@0ABUFalseType@@@Z	0076bdd0	007674a0	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (007674a0)
+delete	??$DestroyAux@U?$vector@UParticleAndEndPoints@@@@@@YIXPAU?$vector@UParticleAndEndPoints@@@@0ABUFalseType@@@Z	0076bd70	007674a0	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (007674a0)
+delete	??0BaseIntelligentPointer@@QAE@XZ	00a01b10	008da690	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (008da690,008da890)
+delete	??0CBaseIntelligentPointerCtor@@QAE@XZ	00a01b10	0090fb60	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (0090fb60,00937d20,00937f70,0094e6b0,00956b00,009575c0,0095e350,0096f180)
+delete	??0CBaseIntelligentPointerReal@@QAE@XZ	00a01b10	007004b0	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (007004b0)
+delete	??1BaseIntelligentPointer@@UAE@XZ	00a01c10	008da690	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (008da690,008da890)
+delete	??1CBaseIntelligentPointerCtor@@QAE@XZ	00a01c10	0090fb60	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (0090fb60,00937d20,00937f70,0094e6b0,00956b00,009575c0,0095e350,00967180,0096e540,0096f180)
+delete	??4?$vector@UAttackParticleAndEndPoints@@@@QAEAAU0@ABU0@@Z	0076b320	007674a0	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (007674a0)
+delete	??4?$vector@UParticleAndEndPoints@@@@QAEAAU0@ABU0@@Z	0076b1e0	007674a0	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (007674a0)
+delete	??RCThingCompare_BestForTargeting2@@QAE_NABVCTargetPoint@NPlayerTargeting@@0@Z	008098b0	0080bab0	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (0080bab0,0080bd30)
+delete	??RCThingCompare_BestForTargeting2@@QAE_NPAVCThing@@0@Z	008098b0	0080a140	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (0080a140)
+delete	??RCThingFilter_IsInFOV@N00809d60@@QBE_NABUCTargetPoint@NPlayerTargeting@1@@Z	006a7380	00809d60	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (00809d60)
+delete	??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@	01238c6c	006e4bd0	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (006e4bd0)
+delete	??_7?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@FableCopy_006a31d0@@6B@	01238c6c	006a31d0	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (006a31d0)
+delete	??_7?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@6B@	01238c6c	006a3300	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (006a3300)
+delete	??_7CIntelligentPointerConstCreature@@6B@	01264bac	007004b0	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (007004b0)
+rewitness	??_7CIntelligentPointerThing@@6B@	01237f1c	009812c0	respell_batch B_TARGETSORT_1: the witness is respelt; 1 binders remain
+delete	??_7CIntelligentPointerThing@@6B@	0123e7d8	00937d20	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (00937d20,00937f70,0094e6b0,00956b00,0095e350)
+delete	??_7CIntelligentPointerThing@@6B@	0125a858	0090fb60	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (0090fb60)
+delete	??_7CTaskPointer@@6B@	0128b088	0093e8c0	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (0093e8c0)
+delete	??_7CThingConstPointer@N0082c5e0@@6B@	01237f1c	0082c5e0	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (0082c5e0)
+delete	??_7IntelligentThingPointer@@6B@	01238c6c	008da690	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (008da690,008da890)
+delete	?BaseFrameUpdate@ModeDrained@@QAEXXZ	0073ac50	008da890	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (008da890)
+delete	?ComputeValue@CVectorCompare_BestForTargeting@@QBEMMM@Z	007f9480	007f9660	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (007f9660)
+delete	?GetCurrentMode@ModeManager@@QBEAAUModeInterface@@XZ	0073a6e0	008da890	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (008da890)
+rewitness	?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVector@@PAVCRightHandedSet@@M@Z	004c08c0	0080f5e0	respell_batch B_TARGETSORT_1: the witness is respelt; 7 binders remain
+rewitness	?GetJug@CTCTavernBar@@QAE?AUCIntelligentPointerObject@@J@Z	007b9f60	00969470	respell_batch B_TARGETSORT_1: the witness is respelt; 1 binders remain
+delete	?GetPFirstThingInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABUCThingFilter_IsDeadSpouse@@PAPAVCThing@@@Z	0096f260	0096f180	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (0096f180)
+rewitness	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	00a01b50	004884d0	respell_batch: 0x004884D0 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+rewitness	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ	00a01b50	00511bf0	respell_batch: 0x00511BF0 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+rewitness	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ	00a01b50	0090f110	respell_batch B_TARGETSORT_1: the witness is respelt; 1 binders remain
+delete	?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ	00a01b50	0090cb80	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (0090cb80,0090fb60,00930e20,00937d20,00937f70,0094bdf0,0094e6b0,00956b00,009575c0,0095e350,00967180,0096e540,0096f180,0097b780)
+delete	?GetPItem@CIntelligentPointerThing@@QAEPAVCThing@@XZ	00a01b50	00852c40	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (00852c40,00852fd0,00853580)
+delete	?GetPItem@CIntelligentPointer_Retail@@QAEPAUCThing_Retail@@XZ	00a01b50	008d0200	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (008d0200,008d46a0)
+delete	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@QAEMPAVCThing@@@Z	007f9e70	007f9ff0	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (007f9f00,007f9ff0,007fa0e0,007fa160)
+delete	?GetThingCompareMultiplier@CThingCompare_BestForTargeting2@@QBEMPAVCThing@@@Z	007f9e70	007fa450	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (007f9e70,007fa450,007faa20)
+rewitness	?IS_THING_ALIVE@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	004ab8f0	00658f41	respell_batch B_TARGETSORT_1: the witness is respelt; 2 binders remain
+delete	?InitFromThing@CGameScriptThing@@QAEXPAUCThing_Retail@@@Z	008cffe0	008d0200	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (008d0200)
+delete	?Kill@CThing@NCreatureMode@@QAEX_N@Z	004c9b80	008d79a0	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (008d79a0,008df310)
+delete	?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ	00861d00	008d79a0	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (008d79a0)
+delete	?SetPItem@CBaseIntelligentPointerCtor@@QAEXPAVCThing@@@Z	00a01b90	0090fb60	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (0090fb60,00937d20,00937f70,0094e6b0,00956b00,009575c0,0095e350,00967180,0096e540,0096f180)
+delete	?StandDeactivate@ModeScreamer@@QAEXXZ	00861d00	008da690	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (008da690)
+delete	?_Push_heap@FableHeap_006a3300@@YIXPAU?$pair@JU?$CIntelligentPointer@VCThing@FableHeap_006a3300@@@FableHeap_006a3300@@@1@JJU21@UCKeyPairCompareLess@1@@Z	006a2e20	006a3300	respell_batch B_TARGETSORT_1: every binder of this spelling is respelt (006a3300)
+add	??$__push_heap@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z	006a2e20	006a3300	respell_batch B_TARGETSORT_1: the PDB spelling, bound by 006a3300
+add	??$GetDef@VCOpinionReactionManagerDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCOpinionReactionManagerDef@@@@@Z	00701c90	007004b0	respell_batch B_TARGETSORT_1: the PDB spelling, bound by 007004b0
+add	?GetCompareValue@CVectorCompare_BestForTargeting@@ABEMMM@Z	007f9480	007f9480	respell_batch B_TARGETSORT_1: the PDB spelling, bound by 007f9480
+add	??$__median@VCTargetPoint@NPlayerTargeting@@VCThingCompare_BestForTargeting2@@@std@@YIABVCTargetPoint@NPlayerTargeting@@ABV12@00VCThingCompare_BestForTargeting2@@@Z	0080a140	0080a140	respell_batch B_TARGETSORT_1: the PDB spelling, bound by 0080a140
+add	?OnDeactivate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ	008da690	008da690	respell_batch B_TARGETSORT_1: the PDB spelling, bound by 008da690
+add	?FrameUpdate@CModeDrained@NCreatureMode@@UAEXXZ	008da890	008da890	respell_batch B_TARGETSORT_1: the PDB spelling, bound by 008da890
+add	??$FindMostRecentMessage@VCMessageEventFilter_IsMyDeadLeader@@@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventFilter_IsMyDeadLeader@@@Z	0095e6d0	0095e350	respell_batch B_TARGETSORT_1: the PDB spelling, bound by 0095e350
+add	??$GetPFirstThingInRoughArea@VCThingFilter_IsRelatedTo@@$$CBVCThingDeadCreature@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_IsRelatedTo@@PAPBVCThingDeadCreature@@@Z	0096f260	0096f180	respell_batch B_TARGETSORT_1: the PDB spelling, bound by 0096f180
+delete	??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ	00a01b10	006a31d0	B_TARGETSORT_1: every binder of this spelling is respelt (006a31d0)
+delete	??0CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ	00a01b10	006a3300	B_TARGETSORT_1: every binder of this spelling is respelt (006a3300)
+delete	??0CBaseIntelligentPointer@N006e4bd0@@QAE@XZ	00a01b10	006e4bd0	B_TARGETSORT_1: every binder of this spelling is respelt (006e4bd0)
+delete	??0CBaseIntelligentPointer@N0082c5e0@@QAE@XZ	00a01b10	0082c5e0	B_TARGETSORT_1: every binder of this spelling is respelt (0082c5e0)
+delete	??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ	00a01c10	006a3300	B_TARGETSORT_1: every binder of this spelling is respelt (006a3300)
+delete	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABUCMessageEventFilter_IsLeaderDeath@@@Z	0095e6d0	0095e350	B_TARGETSORT_1: every binder of this spelling is respelt (0095e350)
+delete	?GetDef@CDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerReactionDef@@@Z	00701c90	007004b0	B_TARGETSORT_1: every binder of this spelling is respelt (007004b0)
+delete	?GetDef@CDefinitionManager@@QAE_NJPAPAVCThingShotDef@@@Z	0078b230	008c0900	B_TARGETSORT_1: every binder of this spelling is respelt (008c0900 008f3100)
+delete	?GetPItem@CBaseIntelligentPointer@@QBEPAUCThing_Retail@@XZ	00a01b50	008d06c0	B_TARGETSORT_1: every binder of this spelling is respelt (008d06c0 008d0960 008d09d0 008d0a40 008d0ac0 008d0b30)
+delete	?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ	00a01b50	00859d80	B_TARGETSORT_1: every binder of this spelling is respelt (00859d80 00866d80)
+delete	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ	00a01b50	005be119	B_TARGETSORT_1: every binder of this spelling is respelt (005be119 008c0900 008f3100)
+delete	?GetPItem@CBaseIntelligentPointer@@QBEPAXXZ	00a01b50	0065f152	B_TARGETSORT_1: every binder of this spelling is respelt (0065f152 006e1080 00771660 0093e8c0)
+delete	?GetPItem@CBaseIntelligentPointer@FableCopy_006a31d0@@QBEPAVCBaseObject@2@XZ	00a01b50	006a31d0	B_TARGETSORT_1: every binder of this spelling is respelt (006a31d0)
+delete	?GetPItem@CBaseIntelligentPointer@FableHeap_006a3300@@QBEPAVCThing@2@XZ	00a01b50	006a3300	B_TARGETSORT_1: every binder of this spelling is respelt (006a3300)
+delete	?GetPItem@CBaseIntelligentPointer@N006e4bd0@@QBEPAUCBaseObject@2@XZ	00a01b50	006e4bd0	B_TARGETSORT_1: every binder of this spelling is respelt (006e4bd0)
+delete	?GetPItem@CBaseIntelligentPointer@N00748d80@@QBEPBUCThing@2@XZ	00a01b50	00748d80	B_TARGETSORT_1: every binder of this spelling is respelt (00748d80)
+delete	?GetPItem@CBaseIntelligentPointer@N00809d60@@QBEPAUCThing@2@XZ	00a01b50	00809d60	B_TARGETSORT_1: every binder of this spelling is respelt (00809d60)
+delete	?GetPItem@CBaseIntelligentPointer@N0082c5e0@@QBEPAUCBaseObject@2@XZ	00a01b50	0082c5e0	B_TARGETSORT_1: every binder of this spelling is respelt (0082c5e0)
+delete	?GetPItem@CBaseIntelligentPointer@NCreatureMode@@QBEPAUCThing@2@XZ	00a01b50	008d79a0	B_TARGETSORT_1: every binder of this spelling is respelt (008d79a0 008df310)
+delete	?GetShopTC@CTCStockItem@N00809d60@@QBEPAUCTCShop@2@XZ	007f4fc0	00809d60	B_TARGETSORT_1: every binder of this spelling is respelt (00809d60)
+delete	?Init@CTCShotDefinitionBase@@QAEXU?$CDefPointerByValue@VCThingShotDef@@@@PAVCThing@@11MMMPAV?$CDefPointer@VCMeleeCombatAbilityDef@@@@@Z	007c0690	008c0900	B_TARGETSORT_1: every binder of this spelling is respelt (008c0900 008f3100)
+delete	?SetPItem@CBaseIntelligentPointer@FableCopy_006a31d0@@QAEXPAVCBaseObject@2@@Z	00a01b90	006a31d0	B_TARGETSORT_1: every binder of this spelling is respelt (006a31d0)
+delete	?SetPItem@CBaseIntelligentPointer@FableHeap_006a3300@@QAEXPAVCBaseObject@2@@Z	00a01b90	006a3300	B_TARGETSORT_1: every binder of this spelling is respelt (006a3300)
+delete	?SetPItem@CBaseIntelligentPointer@N006e4bd0@@QAEXPAUCBaseObject@2@@Z	00a01b90	006e4bd0	B_TARGETSORT_1: every binder of this spelling is respelt (006e4bd0)
+delete	?SetPItem@CBaseIntelligentPointer@N00748d80@@QAEXPBUCThing@2@@Z	00a01b90	00748d80	B_TARGETSORT_1: every binder of this spelling is respelt (00748d80)
+delete	?SetPItem@CBaseIntelligentPointer@N00809d60@@QAEXPAUCThing@2@@Z	00a01b90	00809d60	B_TARGETSORT_1: every binder of this spelling is respelt (00809d60)
+delete	?SetPItem@CBaseIntelligentPointer@N0082c5e0@@QAEXPAUCBaseObject@2@@Z	00a01b90	0082c5e0	B_TARGETSORT_1: every binder of this spelling is respelt (0082c5e0)
