@@ -1,0 +1,4 @@
+address	section	offset	head_name	new_name
+01213c2c	1	4	??1CString@@QAE@XZ	??1CSubEventName@@QAE@XZ
+01213c3e	1	4	??1CString@@QAE@XZ	??1CSubEventName@@QAE@XZ
+01213c46	1	4	??1CString@@QAE@XZ	??1CSubEventName@@QAE@XZ
