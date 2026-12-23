@@ -1,0 +1,98 @@
+00c147b0	012b2828	2	LHA::CMixerConfiguration
+00c151e0	012b2848	8	PKCTRList<CSoundAtmosChannel>
+00c151e0	012b2968	8	middle list of CSoundAtmosBankChannelList
+00c151e0	012b28d8	8	CSoundAtmosBankChannelList
+00c151e0	012b4670	8	middle list of CSoundAtmosChannelList
+00c151e0	012b46b8	8	CSoundAtmosChannelList
+00c15220	012b2848	11	PKCTRList<CSoundAtmosChannel>
+00c15220	012b2968	11	middle list of CSoundAtmosBankChannelList
+00c15220	012b28d8	11	CSoundAtmosBankChannelList
+00c15220	012b4670	11	middle list of CSoundAtmosChannelList
+00c15220	012b46b8	11	CSoundAtmosChannelList
+00c15230	012b2848	12	PKCTRList<CSoundAtmosChannel>
+00c15230	012b2968	12	middle list of CSoundAtmosBankChannelList
+00c15230	012b28d8	12	CSoundAtmosBankChannelList
+00c15230	012b4670	12	middle list of CSoundAtmosChannelList
+00c15230	012b46b8	12	CSoundAtmosChannelList
+00c15240	012b2848	13	PKCTRList<CSoundAtmosChannel>
+00c15240	012b2968	13	middle list of CSoundAtmosBankChannelList
+00c15240	012b28d8	13	CSoundAtmosBankChannelList
+00c15240	012b4670	13	middle list of CSoundAtmosChannelList
+00c15240	012b46b8	13	CSoundAtmosChannelList
+00c15250	012b2848	14	PKCTRList<CSoundAtmosChannel>
+00c15250	012b2968	14	middle list of CSoundAtmosBankChannelList
+00c15250	012b28d8	14	CSoundAtmosBankChannelList
+00c15250	012b4670	14	middle list of CSoundAtmosChannelList
+00c15250	012b46b8	14	CSoundAtmosChannelList
+00c15260	012b2848	15	PKCTRList<CSoundAtmosChannel>
+00c15260	012b2968	15	middle list of CSoundAtmosBankChannelList
+00c15260	012b28d8	15	CSoundAtmosBankChannelList
+00c15260	012b4670	15	middle list of CSoundAtmosChannelList
+00c15260	012b46b8	15	CSoundAtmosChannelList
+00c152b0	012b2888	5	PKCTRList<CSoundAtmos>
+00c152b0	012b2920	5	middle list of CSoundAtmosList
+00c152b0	012b29b0	5	CSoundAtmosList
+00c152c0	012b2888	6	PKCTRList<CSoundAtmos>
+00c152c0	012b2920	6	middle list of CSoundAtmosList
+00c152c0	012b29b0	6	CSoundAtmosList
+00c152d0	012b2888	7	PKCTRList<CSoundAtmos>
+00c152d0	012b2920	7	middle list of CSoundAtmosList
+00c152d0	012b29b0	7	CSoundAtmosList
+00c152f0	012b2888	8	PKCTRList<CSoundAtmos>
+00c152f0	012b2920	8	middle list of CSoundAtmosList
+00c152f0	012b29b0	8	CSoundAtmosList
+00c15310	012b2888	9	PKCTRList<CSoundAtmos>
+00c15310	012b2920	9	middle list of CSoundAtmosList
+00c15310	012b29b0	9	CSoundAtmosList
+00c15330	012b2888	11	PKCTRList<CSoundAtmos>
+00c15330	012b2920	11	middle list of CSoundAtmosList
+00c15330	012b29b0	11	CSoundAtmosList
+00c15340	012b2888	12	PKCTRList<CSoundAtmos>
+00c15340	012b2920	12	middle list of CSoundAtmosList
+00c15340	012b29b0	12	CSoundAtmosList
+00c15350	012b2888	13	PKCTRList<CSoundAtmos>
+00c15350	012b2920	13	middle list of CSoundAtmosList
+00c15350	012b29b0	13	CSoundAtmosList
+00c15360	012b2888	14	PKCTRList<CSoundAtmos>
+00c15360	012b2920	14	middle list of CSoundAtmosList
+00c15360	012b29b0	14	CSoundAtmosList
+00c15370	012b2888	15	PKCTRList<CSoundAtmos>
+00c15370	012b2920	15	middle list of CSoundAtmosList
+00c15370	012b29b0	15	CSoundAtmosList
+00c15380	012b2888	4	PKCTRList<CSoundAtmos>
+00c153a0	012b2848	10	PKCTRList<CSoundAtmosChannel>
+00c153a0	012b2968	10	middle list of CSoundAtmosBankChannelList
+00c153a0	012b28d8	10	CSoundAtmosBankChannelList
+00c153a0	012b4670	10	middle list of CSoundAtmosChannelList
+00c153a0	012b46b8	10	CSoundAtmosChannelList
+00c15400	012b2888	16	PKCTRList<CSoundAtmos>
+00c15400	012b28c8	0	PKCTRItemAdapter<CSoundAtmosChannel>
+00c15420	012b2888	17	PKCTRList<CSoundAtmos>
+00c15420	012b28c8	1	PKCTRItemAdapter<CSoundAtmosChannel>
+00c15450	012b2888	10	PKCTRList<CSoundAtmos>
+00c15450	012b2920	10	middle list of CSoundAtmosList
+00c15450	012b29b0	10	CSoundAtmosList
+00c154b0	012b28d0	0	PKCTRItemAdapter<CSoundAtmos>
+00c154d0	012b28d0	1	PKCTRItemAdapter<CSoundAtmos>
+00c15540	012b2968	16	middle list of CSoundAtmosBankChannelList
+00c15540	012b28d8	16	CSoundAtmosBankChannelList
+00c2c590	012b4630	0	CFlagOverride
+00c2c600	012b4630	1	CFlagOverride
+00c2c6e0	012b4630	2	CFlagOverride
+00c2c710	012b463c	7	LHA::CAtmos
+00c2c730	012b46fc	5	CSoundAtmos
+00c2c750	012b46fc	0	CSoundAtmos
+00c2c750	012b46b8	17	CSoundAtmosChannelList
+00c2c7e0	012b46fc	1	CSoundAtmos
+00c2c970	012b46fc	3	CSoundAtmos
+00c2c9d0	012b46fc	4	CSoundAtmos
+00c2ca40	012b46fc	6	CSoundAtmos
+00c2cad0	012b46fc	2	CSoundAtmos
+00c2cdc0	012b4670	16	middle list of CSoundAtmosChannelList
+00c2cdc0	012b46b8	16	CSoundAtmosChannelList
+00c2d080	012b46b8	4	CSoundAtmosChannelList
+00c2d0a0	012b46fc	7	CSoundAtmos
+00c38400	012b53b0	2	CSoundAtmosChannel
+00c38410	012b53b0	0	CSoundAtmosChannel
+00c38600	012b53b0	1	CSoundAtmosChannel
+00c38680	012b53b0	3	CSoundAtmosChannel

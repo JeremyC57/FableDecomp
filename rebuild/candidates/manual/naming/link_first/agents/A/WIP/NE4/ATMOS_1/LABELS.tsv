@@ -1,0 +1,58 @@
+address	name	evidence
+00c147b0	LHA::CMixerConfiguration::`scalar deleting destructor'	PDB type records, class LHA::CMixerConfiguration: slot 2 of table 0x012B2828
+00c14ad0	PKCDeferredBank::DeleteBankChannels	descriptive (libpk, no PDB or RTTI): deletes every channel of one bank; called by 0x00C08940 alone
+00c15160	PKCTRList<CSoundAtmos>::~PKCTRList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C15380
+00c151e0	PKCTRList<CSoundAtmosChannel>::Remove	descriptive (libpk, no PDB or RTTI): slot 8 of tables 0x012B2848, 0x012B2968, 0x012B28D8, 0x012B4670, 0x012B46B8
+00c15220	PKCTRList<CSoundAtmosChannel>::GetFirst	descriptive (libpk, no PDB or RTTI): slot 11 of tables 0x012B2848, 0x012B2968, 0x012B28D8, 0x012B4670, 0x012B46B8
+00c15230	PKCTRList<CSoundAtmosChannel>::GetLast	descriptive (libpk, no PDB or RTTI): slot 12 of tables 0x012B2848, 0x012B2968, 0x012B28D8, 0x012B4670, 0x012B46B8
+00c15240	PKCTRList<CSoundAtmosChannel>::GetItemByIndex	descriptive (libpk, no PDB or RTTI): slot 13 of tables 0x012B2848, 0x012B2968, 0x012B28D8, 0x012B4670, 0x012B46B8
+00c15250	PKCTRList<CSoundAtmosChannel>::Reserve	descriptive (libpk, no PDB or RTTI): slot 14 of tables 0x012B2848, 0x012B2968, 0x012B28D8, 0x012B4670, 0x012B46B8
+00c15260	PKCTRList<CSoundAtmosChannel>::GetCount	descriptive (libpk, no PDB or RTTI): slot 15 of tables 0x012B2848, 0x012B2968, 0x012B28D8, 0x012B4670, 0x012B46B8
+00c15290	PKCTRList<CSoundAtmos>::PKCTRList	descriptive (libpk, no PDB or RTTI): stores table 0x012B2888
+00c152b0	PKCTRList<CSoundAtmos>::MorphToArray	descriptive (libpk, no PDB or RTTI): slot 5 of tables 0x012B2888, 0x012B2920, 0x012B29B0
+00c152c0	PKCTRList<CSoundAtmos>::MorphToTree	descriptive (libpk, no PDB or RTTI): slot 6 of tables 0x012B2888, 0x012B2920, 0x012B29B0
+00c152d0	PKCTRList<CSoundAtmos>::Find	descriptive (libpk, no PDB or RTTI): slot 7 of tables 0x012B2888, 0x012B2920, 0x012B29B0
+00c152f0	PKCTRList<CSoundAtmos>::Remove	descriptive (libpk, no PDB or RTTI): slot 8 of tables 0x012B2888, 0x012B2920, 0x012B29B0
+00c15310	PKCTRList<CSoundAtmos>::Add	descriptive (libpk, no PDB or RTTI): slot 9 of tables 0x012B2888, 0x012B2920, 0x012B29B0
+00c15330	PKCTRList<CSoundAtmos>::GetFirst	descriptive (libpk, no PDB or RTTI): slot 11 of tables 0x012B2888, 0x012B2920, 0x012B29B0
+00c15340	PKCTRList<CSoundAtmos>::GetLast	descriptive (libpk, no PDB or RTTI): slot 12 of tables 0x012B2888, 0x012B2920, 0x012B29B0
+00c15350	PKCTRList<CSoundAtmos>::GetItemByIndex	descriptive (libpk, no PDB or RTTI): slot 13 of tables 0x012B2888, 0x012B2920, 0x012B29B0
+00c15360	PKCTRList<CSoundAtmos>::Reserve	descriptive (libpk, no PDB or RTTI): slot 14 of tables 0x012B2888, 0x012B2920, 0x012B29B0
+00c15370	PKCTRList<CSoundAtmos>::GetCount	descriptive (libpk, no PDB or RTTI): slot 15 of tables 0x012B2888, 0x012B2920, 0x012B29B0
+00c15380	PKCTRList<CSoundAtmos>::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B2888
+00c153a0	PKCTRList<CSoundAtmosChannel>::ForEach	descriptive (libpk, no PDB or RTTI): slot 10 of tables 0x012B2848, 0x012B2968, 0x012B28D8, 0x012B4670, 0x012B46B8
+00c153f0	PKCTRItemAdapter<CSoundAtmosChannel>::~PKCTRItemAdapter	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C15420
+00c15400	PKCTRItemAdapter<CSoundAtmosChannel>::Visit	descriptive (libpk, no PDB or RTTI): slot 0 of table 0x012B28C8
+00c15420	PKCTRItemAdapter<CSoundAtmosChannel>::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 1 of table 0x012B28C8
+00c15450	PKCTRList<CSoundAtmos>::ForEach	descriptive (libpk, no PDB or RTTI): slot 10 of tables 0x012B2888, 0x012B2920, 0x012B29B0
+00c154a0	PKCTRItemAdapter<CSoundAtmos>::~PKCTRItemAdapter	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C154D0
+00c154b0	PKCTRItemAdapter<CSoundAtmos>::Visit	descriptive (libpk, no PDB or RTTI): slot 0 of table 0x012B28D0
+00c154d0	PKCTRItemAdapter<CSoundAtmos>::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 1 of table 0x012B28D0
+00c15540	CSoundAtmosBankChannelList::TransferAllFrom	descriptive (libpk, no PDB or RTTI): slot 16 of tables 0x012B2968, 0x012B28D8
+00c2c590	CFlagOverride::SetGainFaderSend	descriptive (libpk, no PDB or RTTI): slot 0 of table 0x012B4630; the slot is named by the type records of LHA::CMixerConfiguration in FableWin.pdb and Ego_r.pdb
+00c2c600	CFlagOverride::SetPitchFaderSend	descriptive (libpk, no PDB or RTTI): slot 1 of table 0x012B4630; the slot is named by the type records of LHA::CMixerConfiguration in FableWin.pdb and Ego_r.pdb
+00c2c6e0	CFlagOverride::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 2 of table 0x012B4630
+00c2c700	LHA::CAtmos::~CAtmos	PDB type records, class LHA::CAtmos: stores table 0x012B463C; the unwind funclets of 0x00C2CBD0 and 0x00C2CC60 jump to it
+00c2c710	LHA::CAtmos::`scalar deleting destructor'	PDB type records, class LHA::CAtmos: slot 7 of table 0x012B463C
+00c2c730	CSoundAtmos::GetMixerConfiguration	descriptive (libpk, no PDB or RTTI): slot 5 of table 0x012B46FC; the slot is named by the type records of LHA::CAtmos in FableWin.pdb and Ego_r.pdb
+00c2c750	CSoundAtmos::DeleteMe	descriptive (libpk, no PDB or RTTI): slot 0 of table 0x012B46FC; the slot is named by the type records of LHA::CAtmos in FableWin.pdb and Ego_r.pdb
+00c2c7e0	CSoundAtmos::NewChannel	descriptive (libpk, no PDB or RTTI): slot 1 of table 0x012B46FC; the slot is named by the type records of LHA::CAtmos in FableWin.pdb and Ego_r.pdb
+00c2c8f0	CSoundAtmos::DeleteChannel	descriptive (libpk, no PDB or RTTI): takes a channel from both parts of the system and deletes it; called by CSoundAtmosChannel::DeleteMe, CSoundAtmos::~CSoundAtmos and PKCDeferredBank::DeleteBankChannels
+00c2c970	CSoundAtmos::GetChannelCount	descriptive (libpk, no PDB or RTTI): slot 3 of table 0x012B46FC; the slot is named by the type records of LHA::CAtmos in FableWin.pdb and Ego_r.pdb
+00c2c9d0	CSoundAtmos::GetChannel	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B46FC; the slot is named by the type records of LHA::CAtmos in FableWin.pdb and Ego_r.pdb
+00c2ca40	CSoundAtmos::AddToMapSystem	descriptive (libpk, no PDB or RTTI): slot 6 of table 0x012B46FC; the slot is named by the type records of LHA::CAtmos in FableWin.pdb and Ego_r.pdb
+00c2cad0	CSoundAtmos::Play	descriptive (libpk, no PDB or RTTI): slot 2 of table 0x012B46FC; the slot is named by the type records of LHA::CAtmos in FableWin.pdb and Ego_r.pdb
+00c2cbd0	CSoundAtmos::CSoundAtmos	descriptive (libpk, no PDB or RTTI): stores table 0x012B46FC; called by 0x00C14C20
+00c2cc60	CSoundAtmos::~CSoundAtmos	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C2D0A0
+00c2cd90	PKCTRList<CSoundAtmosChannel>::~PKCTRList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C2CFC0
+00c2cdc0	CSoundAtmosChannelList::TransferAllFrom	descriptive (libpk, no PDB or RTTI): slot 16 of tables 0x012B4670, 0x012B46B8
+00c2cfe0	CSoundAtmosChannelList::CSoundAtmosChannelList	descriptive (libpk, no PDB or RTTI): stores table 0x012B46B8
+00c2d030	CSoundAtmosChannelList::~CSoundAtmosChannelList	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C2D080
+00c2d080	CSoundAtmosChannelList::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 4 of table 0x012B46B8
+00c2d0a0	CSoundAtmos::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 7 of table 0x012B46FC
+00c38400	CSoundAtmosChannel::GetMixerConfiguration	descriptive (libpk, no PDB or RTTI): slot 2 of table 0x012B53B0; the slot is named by the type records of LHA::CChannel in FableWin.pdb and Ego_r.pdb
+00c38410	CSoundAtmosChannel::DeleteMe	descriptive (libpk, no PDB or RTTI): slot 0 of table 0x012B53B0; the slot is named by the type records of LHA::CChannel in FableWin.pdb and Ego_r.pdb
+00c38470	CSoundAtmosChannel::~CSoundAtmosChannel	descriptive (libpk, no PDB or RTTI): called by the deleting destructor 0x00C38680
+00c38570	CSoundAtmosChannel::CSoundAtmosChannel	descriptive (libpk, no PDB or RTTI): stores table 0x012B53B0; called by CSoundAtmos::NewChannel 0x00C2C7E0
+00c38600	CSoundAtmosChannel::SetGain	descriptive (libpk, no PDB or RTTI): slot 1 of table 0x012B53B0; the slot is named by the type records of LHA::CChannel in FableWin.pdb and Ego_r.pdb
+00c38680	CSoundAtmosChannel::`scalar deleting destructor'	descriptive (libpk, no PDB or RTTI): slot 3 of table 0x012B53B0

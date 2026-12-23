@@ -7,7 +7,7 @@ G=tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit
 [ -e $KD/WITHDRAWN.md ] && { echo "REFUSED: $K is withdrawn by C (WITHDRAWN.md)"; exit 1; }
 cmp -s $KD/land_check.sh $G/land_check.stub.sh || cmp -s $KD/land_check.sh $G/land_check.sh || { echo "REFUSED: $K land_check.sh is not A's stub"; exit 1; }
 grep -q "_GATES_PASS" $KD/logs/land_check.log 2>/dev/null || { echo "REFUSED: no GATES_PASS in $K's log"; exit 1; }
-rows=$(cut -f1 $KD/FILES.tsv | grep -oiE '_[0-9a-f]{8}\.cpp$' | tr 'A-F' 'a-f' | sed 's/^_//; s/\.cpp$//' | sort -u); [ -n "$rows" ] || { echo "REFUSED: no rows parsed from $K's FILES.tsv"; exit 1; }
+rows=$(cut -f1 $KD/FILES.tsv | grep -oiE '_[0-9a-f]{8}\.cpp$' | tr 'A-F' 'a-f' | sed 's/^_//; s/\.cpp$//' | sort -u); [ -n "$rows" ] || { [ -s $KD/ROWS.txt ] || cut -f1 $KD/FILES.tsv | grep -q '^rebuild/src/' || ! cut -f1 $KD/FILES.tsv | grep -q '^rebuild/include/' ; } && [ -z "$rows" ] && { echo "REFUSED: no rows parsed from $K's FILES.tsv and it is no header-only kit"; exit 1; }
 for f in $S/p7_inflight/*.txt; do hit=$(for r in $rows; do grep -qix "$r" $f && echo $r; done); [ -n "$hit" ] && { echo "REFUSED: $K rows in A's in-flight $(basename $f): $hit"; exit 1; }; done
 for r in $rows; do grep -qix "$r" $S/hp_samples/active.txt || echo $r >> $S/hp_samples/active.txt; done
 rm -rf "$S/codex_review/kits/${K:?}"; cp -r $KD $S/codex_review/kits/$K

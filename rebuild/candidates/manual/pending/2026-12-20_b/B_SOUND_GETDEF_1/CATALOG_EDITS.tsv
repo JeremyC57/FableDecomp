@@ -1,0 +1,20 @@
+address	field	old	new
+00c554c0	Module	CVtable_012b8a64	CSalRenderPanDelaySSE2
+00c554f0	Module	CVtable_012b8a78	CSalRenderPanSSE2
+00c55520	Module	CVtable_012b8a8c	CSalRenderDisableSSE2
+00c55550	Module	CVtable_012b8aa0	CSalRenderPanDelayMMX
+00c55580	Module	CVtable_012b8ab4	CSalRenderPanMMX
+00c555b0	Module	CVtable_012b8ac8	CSalRenderDisableMMX
+00c3d8b0	Module	CUnprovenObject_00c3d8b0	CCoda2DSource
+00c3d910	Module	CUnprovenObject_00c3d910	CCoda3DSource
+00c2d9a0	Module	CPersistTraits<CReactionFrequencyTraitsArray>	CAudioFormat
+00a206f0	Module	_global	std
+00a5d4d0	Module	_global	CShaderResource
+00bef810	Module	_global	CVectorMap<long, CCompositeSurfaceInfo, CKeyPairCompareLess<long, CCompositeSurfaceInfo> >
+00bf5ea0	Module	CArray	std::vector<CWaterPatchMesh*>
+00c554c0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c554f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c55520	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c55550	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c55580	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c555b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc

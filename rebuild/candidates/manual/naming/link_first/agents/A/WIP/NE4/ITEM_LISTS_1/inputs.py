@@ -15,6 +15,9 @@ out=[(a,lf[a][0],lf[a][1],a) for a in own if lf[a][0]!=lf[a][1]]
 for a in own: out+=[(a,o,n,T.get(n,'-')) for o,n in P.get(a,[])]
 for f,p in sorted(FUN.items()): out+=[(f,o,n,'-') for o,n in ([tuple(lf[p])] if lf[p][0]!=lf[p][1] else [])+P.get(p,[])]
 out+=[('00c1feb0','?GetKey@CHashedItem@@UBEPBXXZ','?GetKey@CHashedItem@@UBEABKXZ','00c1f690'),('00c1feb0','?GetKey@CHashedItem@@UAEPAXXZ','?GetHash@CHashedItem@@UBEABKXZ','00c1f6a0'),('00c1fed0','?GetKey@CKeyedItem@@UBEPBXXZ','?GetKey@CKeyedItem@@UBEABKXZ','00c1f770'),('00c1fed0','?GetKey@CKeyedItem@@UAEPAXXZ','?GetHash@CKeyedItem@@UBEABKXZ','00c1f780')]   # their unit emits the item table
+V=lambda c:('?Visit@%s@@UAEXPAUCListItem@@@Z'%c,'?Visit@%s@@UAEXPAUCItem@@@Z'%c)      # rows that emit only the class table of a visitor: slot 0 names its Visit, whose parameter is the item
+for a in '00c102b0 00c107a0 00c107d0 00c107e0 00c10800 01211343 0121134b'.split(): out+=[(a,)+V('CValidateKeyedItems')+('00c10790',),(a,)+V('CValidateHashedItems')+('00c107c0',)]
+out+=[('00c10820',)+V('CCollectFreeMatchesA')+('00c10150',),('00c10840',)+V('CCollectFreeMatchesB')+('00c10190',),('00c10860',)+V('CCollectAllItems')+('00c10720',)]
 def w(n,h,L): open(I+'/'+n,'w').write('\t'.join(h.split())+'\n'+''.join('\t'.join(x)+'\n' for x in L))
 w(K+'.tsv','address family kind side route target_spelling owner_rows flags',[(a,'NE4','self','self','hand_port',lf[a][1],a,'') for a in own])
 w('HAND.tsv','owner old new target',out)
