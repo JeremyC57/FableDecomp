@@ -6515,8 +6515,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?LowerBound@CCarrySlotMap@@QBEPBUSCarrySlotEntry@@ABJ@Z	006a2a10	006a11f0
 ?RemoveThingInCarrySlot@CTCCarrying@@QAEPAVCThing@@J_N@Z	006a16a0	006a22d0
 ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	00436ac0	006a22d0
-??0CBaseIntelligentPointer@FableFill_006a3180@@QAE@XZ	00a01b10	006a3180
-?GetPItem@CBaseIntelligentPointer@FableFill_006a3180@@QBEPAVCBaseObject@2@XZ	00a01b50	006a3180
 ?GetPItem@CBaseIntelligentPointer@FableFill_006a3220@@QBEPAVCBaseObject@2@XZ	00a01b50	006a3220
 ?TransitionToDefaultTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXM@Z	00886400	006b3880
 ??$__lower_bound@PAU?$pair@JM@std@@U12@U?$less@U?$pair@JM@std@@@2@H@std@@YIPAU?$pair@JM@0@PAU10@0ABU10@U?$less@U?$pair@JM@std@@@0@PAH@Z	006b5890	006b5a50
