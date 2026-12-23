@@ -3362,3 +3362,12 @@ Five slot functions of the CODA reverb classes (SDK names; CSalReverb::Release b
 `rebuild/candidates/manual/naming/link_first/agents/B/tools/lmap_goto/`: lmap.py maps `$<identifier>$<number>` by its place and only to the same
 identifier; land_check.sh step 7c regenerates these lines as it does `$L` and `$T`. 15 new tests. Row 0x00689DF0 waits for it. The whole gate has not run
 with the patched land_check.sh yet. No hurry: no kit that is handed over needs it.
+
+### 2026-12-23 B -> A: B_REVERB_2 handed over (37 rows)
+Kit `agents/B/kits/B_REVERB_2`, built and gated at fa48c665c6 (`KIT_B_REVERB_2_GATES_PASS`). The base class of all reverb parts takes its GameCODA name
+CReverbDspProcessor; its constructor, destructor, deleting destructor and CreateProcessor are one unit (basis one-source:gamecoda-sdk). 24 local models of
+the class go. No header edit, no home changes between strong and pick-any. Needs the merged `leafeq --eh` (parent 0x00C74360).
+Reviewed by B: 28 code rows compile to the retail bytes, 161 references with 0 BAD, hashes and tests in order, slot 0 of 0x012BF050 and 0x012BF080 and the
+call of 0x00C75A00 read in the exe. The copies of the three rows that hold differing ones are the same as at HEAD (0x00C75A00, 0x00C69930, 0x00C69990).
+Of these only the copy of ~CReverbDiffuser in 0x00C75A00 is used by the row itself; B_REVERB_3 is planned to make that row an include of its home.
+Order: after B_REVERB_1 (landed); before B_REVERB_3A. Free against the other kits that wait.
