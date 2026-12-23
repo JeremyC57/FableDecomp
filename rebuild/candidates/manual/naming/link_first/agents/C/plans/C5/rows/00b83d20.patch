@@ -1,0 +1,54 @@
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationManager_vectordeletingdestructor_00b83d20.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationManager_vectordeletingdestructor_00b83d20.cpp
+@@ -26,15 +26,33 @@
+ // first base's as the tail jump.
+ extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CBaseClassNonCopyable {
+ protected:
+     virtual ~CBaseClassNonCopyable();                                      // 0x0099A300
+ };
+ class CEngineComponent { public:                          // 0x0c bytes
+-    virtual void v01();
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void* m_pOwner;
+     long  m_8;
+-    virtual ~CEngineComponent();                           // 0x00B59730
++    
+ };
+ 
+ class CEnginePrimitiveSimulationInfo;
+@@ -56,8 +74,13 @@
+     CRetailList<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > FullUpdateOnlySimulationInfoList;   // +0x10
+     CRetailList<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > AlwaysUpdateSimulationInfoList;     // +0x14
+     CRetailList<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > PausedSimulationInfoList;           // +0x18
+-    virtual void v01();
+-    ~CEngineSimulationManager();
++    virtual ~CEngineSimulationManager();
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual unsigned long PeekSceneFilterFlags() const;
++    
+ };
+ 
+ CEngineSimulationManager::~CEngineSimulationManager()

@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_scalardeletingdestructor_00a03aa0.cpp
++++ b/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_scalardeletingdestructor_00a03aa0.cpp
+@@ -43,7 +43,14 @@
+     unsigned char    CriticalSection[0x18];        // +0x44c
+     void Uninitialise();                           // 0x00A02190
+     CHandleBasedMemoryPool() { }
++    
+     FABLE_FORCEINLINE virtual ~CHandleBasedMemoryPool() { Uninitialise(); }
++protected:
++    virtual void MoveResource(void*, long, void*, void*, unsigned long);
++    virtual bool CanMoveResource(void*, long);
++    virtual void ValidateResource(void*);
++public:
++
+ };
+ 
+ CHandleBasedMemoryPool* Create_CHandleBasedMemoryPool()

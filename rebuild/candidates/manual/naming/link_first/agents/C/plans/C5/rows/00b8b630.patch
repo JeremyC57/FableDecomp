@@ -1,0 +1,80 @@
+--- a/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp
+@@ -25,11 +25,16 @@
+ // Layout: Ego_r.pdb CEngineBillboardGenerator VertexShader +0x10, PixelShader +0x18; CEngineComponent GlobalPointerAddress +0x04,
+ //   RenderEnabled +0x08, KeepAlive +0x09; CVertexShaderData ReferenceCount +0x10, CPixelShaderData ReferenceCount +0x08. The
+ //   flattened engine headers carry the vptr as a data member, so the polymorphic classes are modelled locally.
++// Types that the virtual functions below name (declarations only)
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CCharString { public:
+     void* PStringData;
+     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+     ~CCharString();                                     // 0x0099EAE0
+ };
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include "engine/CCountedPointer.h"
+ class CVertexShader;
+ class CPixelShader;
+@@ -59,6 +64,10 @@
+ protected:
+     virtual ~CShaderBase() { }
+     virtual CCharString GetDebugName() const;
++private:
++    virtual unsigned long CountReferences() = 0;
++protected:
++    
+ };
+ class CVertexShader : public CShaderBase { public:      // vtable 0x0129B3D0
+     CVertexShaderData* Data;                            // +0x04
+@@ -79,6 +88,10 @@
+         if (Data)
+             Data->Release();
+     }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+ };
+ class CPixelShader : public CShaderBase { public:       // vtable 0x0129A054
+     CPixelShaderData* Data;                             // +0x04
+@@ -99,6 +112,10 @@
+         if (Data)
+             Data->Release();
+     }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+ };
+ class CShaderResource { public:
+     CVertexShader GetVertexShader(const CCharString& name) const;   // 0x00A5D5F0
+@@ -129,6 +146,19 @@
+     unsigned char KeepAlive;                            // +0x09
+     CEngineComponent();                                 // 0x00B59710
+     virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+ };
+ class CEngineBillboardGenerator : public CEnginePrimitiveRenderUtil, public CEngineComponent { public:   // vtables 0x012A3BF4 / 0x012A3BFC
+     CVertexShader VertexShader;                         // +0x10
+@@ -136,6 +166,7 @@
+     CEngineBillboardGenerator();
+     virtual ~CEngineBillboardGenerator();
+     virtual unsigned long PeekSceneFilterFlags() const;
++
+ };
+ CEngineBillboardGenerator::CEngineBillboardGenerator()
+ {

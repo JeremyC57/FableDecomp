@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/a3/CACompressor_CACompressor_00a3aea0.cpp
++++ b/rebuild/src/compiled/00/a3/CACompressor_CACompressor_00a3aea0.cpp
+@@ -12,6 +12,8 @@
+ // WorkspaceSize stored after the resize.
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ 
++// Types that the virtual functions below name (declarations only)
++class CCompressionInfo;
+ struct CByteVector {                                        // retail std::vector<unsigned char> (12 bytes)
+     unsigned char* m_pFirst;
+     unsigned char* m_pLast;
+@@ -20,7 +22,14 @@
+     void resize(unsigned int size, const unsigned char& value);   // 0x00486189
+ };
+ 
+-class CACompressor : public CBaseClass { public:                          // vtable 0x0129B424
++class CACompressor : public CBaseClass {
++public:
++    virtual void CompressAsImage(void*, unsigned long, void*, unsigned long, long, long, long, CCompressionInfo&);
++    virtual void Compress(void*, unsigned long, void*, unsigned long, CCompressionInfo&);
++    virtual void Decompress(void*, unsigned long, void*, unsigned long, CCompressionInfo&);
++    virtual void SetQuality(float);
++private:
++ public:                          // vtable 0x0129B424
+     void*         Workspace;                                // +0x04
+     unsigned long WorkspaceSize;                            // +0x08
+     bool          CompressionOn;                            // +0x0c

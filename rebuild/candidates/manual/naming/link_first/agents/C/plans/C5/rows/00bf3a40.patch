@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/bf/CEngineLandscapePatch_CEngineLandscapePatch_00bf3a40.cpp
++++ b/rebuild/src/compiled/00/bf/CEngineLandscapePatch_CEngineLandscapePatch_00bf3a40.cpp
+@@ -30,6 +30,10 @@
+ 
+ class CMovableResource { public:                          // vtable 0x0129B860
+     virtual ~CMovableResource() { }
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++
+ };
+ 
+ class CEngineLandscapePatch : public CMovableResource { public:  // vtable 0x012A8200
+@@ -37,6 +41,11 @@
+     CCountedResourcePointer m_resource;            // +0x40
+     void Clear();                                  // 0x00BF38F0
+     virtual ~CEngineLandscapePatch();
++private:
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++public:
++
+ };
+ 
+ CEngineLandscapePatch::~CEngineLandscapePatch()

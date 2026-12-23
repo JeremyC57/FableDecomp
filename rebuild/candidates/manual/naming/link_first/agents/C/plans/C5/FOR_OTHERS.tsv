@@ -1,0 +1,94 @@
+row	account	finding
+0099a380	B	??_7CBaseObject@@6B@: this copy of the table is wrong too
+009b02e0	B	??_7CDefinitionManager@@6B@: this copy of the table is wrong too
+009b9270	B	??_7CDefinitionManager@@6B@: this copy of the table is wrong too
+009b9270	B	rename ?CDefinitionManager_scalar_deleting_destructor@@YIPAXPAVCDefinitionManager@@HI@Z -> ??_GCDefinitionManager@@UAEPAXI@Z (only in slot of CDefinitionManager@@6B@; Ego_r FableWin)
+009d6490	B	??_7CBankFileAsync@@6B@: this copy of the table is wrong too
+009edfe0	B	??_7CGenericVar@FableCons_009edfe0@@6B@: the namespace is a stand-in: global CGenericVar, five Init overloads (reverse order); rows held: 009edfe0
+00a0b9a0	B	??_7CSoundBankLH@@6B@: taken by B; rows held: 00a0bac0
+00a0bd00	B	??_7CASoundBank@@6B@: taken by B; note: landed IsSoundEventValid 0x00A0BD20 / IsAtmos 0x00A0BD30, PDB ?IsCriteriaRegistered@CASoundBank@@UBE_NABVCCharString@@@Z / ?IsAtmosBank@CASoundBank@@UBE_NXZ: rename those rows first; rows held: 00a0bd80
+00a224d0	B	??_7CNavigatorAStar@@6B@: this copy of the table is wrong too
+00a2d650	B	??_7CMeshBankStateBlock@@6B@: row 00a2d650 is B's, 00a2d770 includes it; rows held: 00a2d650
+00a44620	B	??_7CSuspendableProcessMicrothread@@6B@: this copy of the table is wrong too
+00a44740	A	??_7CSuspendableProcessMicrothread@@6B@: this copy of the table is wrong too
+00a4eec0	B	??_7C3DAnimation2@@6BC3DAnimationStats@@@: taken by B (RS3_early); rows held: 00a555c0
+00a6bfc0	B	??_7CPreallocTexturePool@@6B@: this copy of the table is wrong too
+00aa4530	B	??_7C3DAnimFileXAllocationSizeChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00aa4530
+00aa46b0	B	??_7C3DAnimFileXSequenceChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00aa46b0 00aa49f0
+00aa49d0	B	rename @C3DAnimFileXSequenceChunk_GetChunkDescription@12 -> ?GetChunkDescription@C3DAnimFileXSequenceChunk@@UBE?BVCCharString@@XZ (only in slot of C3DAnimFileXSequenceChunk@@6B@; Ego_r FableWin)
+00aa76d0	B	??_7CChunkedFileRawDataChunk_Retail@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00aa76d0 00aa7850
+00aa8360	B	??_7CChunkedFileSuperChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00aa8360 00aa83b0 00aa8490
+00aa8490	B	??_7CChunkedFileChunk_Retail@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00aa7590 00aa76d0 00aa7850 00aa83b0 00aa8490
+00aa8490	B	??_7CChunkedFileSuperChunk_Retail@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00aa83b0 00aa8490
+00aa9670	B	??_7C3DMeshFileHelpersChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00aa9650 00aa9670
+00aa9da0	B	??_7C3DMeshFileHelperPointChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00aa9b20 00aa9da0 00aa9e10
+00aa9e10	B	??_7C3DMeshFileDummyObjectChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00aa9e10
+00aaa0c0	B	rename ?CreateNewInstance@C3DMeshFileDummyObjectChunkFactory@@QAEPAUC3DMeshFileChunk@@XZ -> ?CreateNewInstance@C3DMeshFileDummyObjectChunk@@UBEPAVCChunkedFileChunk@@XZ (only in slot of C3DMeshFileDummyObjectChunk@@6B@; Ego_r FableWin)
+00aab110	B	rename ?C3DMeshFileHelpersChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileHelpersChunk@@HI@Z -> ??_GC3DMeshFileHelpersChunk@@UAEPAXI@Z (only in slot of C3DMeshFileHelpersChunk@@6B@; Ego_r FableWin)
+00aab1a0	B	rename ?ScalarDeletingDestructor@C3DMeshFileDummyObjectChunk@@QAEPAXI@Z -> ??_GC3DMeshFileDummyObjectChunk@@UAEPAXI@Z (only in slot of C3DMeshFileDummyObjectChunk@@6B@; Ego_r FableWin)
+00aae0b0	B	??_7C3DAnimFileHelpersChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00aae090 00aae0b0
+00aae170	B	??_7C3DAnimFileTimingEventChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile)
+00aae400	B	??_7C3DAnimFileMovementVectorChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00aae2a0 00aae400
+00aaee70	B	rename ?C3DAnimFileHelpersChunk_scalar_deleting_destructor@@YIPAXPAVC3DAnimFileHelpersChunk@@HI@Z -> ??_GC3DAnimFileHelpersChunk@@UAEPAXI@Z (only in slot of C3DAnimFileHelpersChunk@@6B@; Ego_r FableWin)
+00aaeeb0	B	rename ?C3DAnimFileMovementVectorChunk_scalar_deleting_destructor@@YIPAXPAVC3DAnimFileMovementVectorChunk@@HI@Z -> ??_GC3DAnimFileMovementVectorChunk@@UAEPAXI@Z (only in slot of C3DAnimFileMovementVectorChunk@@6B@; Ego_r FableWin)
+00aaeed0	B	rename ?C3DAnimFileTimingEventChunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z -> ??_GC3DAnimFileTimingEventChunk@@UAEPAXI@Z (only in slot of C3DAnimFileTimingEventChunk@@6B@; Ego_r FableWin)
+00aaf730	B	??_7C3DAnimFileSequenceChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile)
+00aafff0	B	rename ?ScalarDeletingDestructor@C3DAnimFileSequenceChunk@@QAEPAXI@Z -> ??_GC3DAnimFileSequenceChunk@@UAEPAXI@Z (only in slot of C3DAnimFileSequenceChunk@@6B@; Ego_r FableWin)
+00ab0020	B	??_7C3DAnimFileObjectChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile)
+00ab0730	B	??_7C3DAnimFileBoneMaskChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00ab0700 00ab0730 00ab0b50
+00ab0a10	B	rename ?C3DAnimFileObjectChunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z -> ??_GC3DAnimFileObjectChunk@@UAEPAXI@Z (only in slot of C3DAnimFileObjectChunk@@6B@; Ego_r FableWin)
+00abc500	B	??_7C3DMeshFileSmoothingGroupsChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00abc470 00abc4a0 00abc500 00abecb0
+00abc5f0	B	??_7C3DMeshFileUniqueVerticesChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00abc560 00abc590 00abc5f0 00abecf0
+00abc800	B	??_7C3DMeshFileVerticesChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00abc780 00abc7b0 00abc800 00abee10
+00abc8e0	B	??_7C3DMeshFileTrianglesChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00abc860 00abc8e0
+00abd0d0	B	??_7C3DMeshFilePrimitiveChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00abd080 00abd0d0
+00abd150	B	rename ?ReadFromFile@C3DMeshFileVerticesChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z -> ?ReadFromFile@C3DMeshFileVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z (only in slot of C3DMeshFileVerticesChunk@@6B@; Ego_r FableWin)
+00abec70	B	rename ?GetChunkDescription@C3DMeshFileVerticesChunk_Methods@@QBE?AVCCharString@@XZ -> ?GetChunkDescription@C3DMeshFileVerticesChunk@@UBE?BVCCharString@@XZ (only in slot of C3DMeshFileVerticesChunk@@6B@; Ego_r FableWin)
+00abeeb0	B	rename ?ScalarDeletingDestructor@C3DMeshFilePrimitiveChunk@@QAEPAXI@Z -> ??_GC3DMeshFilePrimitiveChunk@@UAEPAXI@Z (only in slot of C3DMeshFilePrimitiveChunk@@6B@; Ego_r FableWin)
+00abfbb0	B	??_7C3DMeshFileMaterialListChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00abfb90 00abfbb0
+00ac03b0	B	??_7C3DMeshFileMaterialExtChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00ac02b0 00ac03b0
+00ac1900	B	rename ?C3DMeshFileMaterialListChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileMaterialListChunk@@HI@Z -> ??_GC3DMeshFileMaterialListChunk@@UAEPAXI@Z (only in slot of C3DMeshFileMaterialListChunk@@6B@; Ego_r FableWin)
+00ac29c0	B	??_7C3DMeshFilePartitionChunkRetail@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00ac29c0
+00ac66e0	B	??_7C3DMeshFileClothChunk@@6B@: CHUNK family: B_CHUNKTABLES_1 (with RS3_chunkedfile); rows held: 00ac66a0 00ac66e0
+00ac69d0	B	rename ?ScalarDeletingDestructor@C3DMeshFileClothChunk@@QAEPAXI@Z -> ??_GC3DMeshFileClothChunk@@UAEPAXI@Z (only in slot of C3DMeshFileClothChunk@@6B@; Ego_r FableWin)
+00af0380	B	??_7CParticleEmitter@NParticleEngine@@6B@: row 00af0380 is in B's plan K3_3A; rows held: 00af0380
+00b33b50	B	??_7CEnginePrimitiveOcclusionGroupManager@@6B@: rows 00b33b50, 00b38780 are B's; rows held: 00b38780
+00b33b50	B	??_7CEnginePrimitiveRenderer@@6BCEngineComponent@@@: taken by B; header claimed by B; rows held: 00b33520 00b38cc0
+00b38cc0	B	rename ?Override_00b38d10@CMulti_00b38d10@@WCGI@AEXXZ -> ??_ECEnginePrimitiveRenderer@@WCGI@AEPAXI@Z (only in slot of CEnginePrimitiveRenderer@@6BCEngineComponent@@@; Ego_r FableWin)
+00b3cb30	B	??_7CEngineResourceManager@@6BCEngineComponent@@@: this copy of the table is wrong too
+00b4ac10	B	??_7CEnginePrimitiveManager2DParticleGroup@@6B@: header engine/CEnginePrimitiveManager2DParticleGroup.h is B's (plan K1_20)
+00b52250	B	??_7CEngineWeatherRenderer@@6B@: this copy of the table is wrong too
+00b5a1d0	B	??_7CEngineScreenEffectColourFilter@@6B@: this copy of the table is wrong too
+00b81e60	B	??_7CEngineClothSimulationMeshBase@@6B@: this copy of the table is wrong too
+00b84030	B	??_7CEngineClothSimulationMeshBase@@6B@: this copy of the table is wrong too
+00b86c00	B	??_7CEngineScreenEffectDisplacementRenderer@@6B@: this copy of the table is wrong too
+00b8d780	B	??_7CEngineOcclusionManager@@6B@: this copy of the table is wrong too
+00b99d90	B	??_7CEnginePrimitiveManagerRepeatedStaticMeshes@@6B@: this copy of the table is wrong too
+00b9ab30	B	??_7CEngineInternalRepeatedStaticMeshNative@@6B@: stand-in of CEngineInternalPrimitiveRepeatedStaticMesh; rows held: 00b9ab30
+00ba7770	B	rename ?CEnginePrimitiveManager2DStaticMeshes_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z -> ?GetSupportedTypes@CEnginePrimitiveManager2DStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z (only in slot of CEnginePrimitiveManager2DStaticMeshes@@6B@; Ego_r FableWin)
+00babf30	B	rename ?CEnginePrimitiveManagerRepeatedZSprites_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z -> ?GetSupportedTypes@CEnginePrimitiveManagerRepeatedZSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z (only in slot of CEnginePrimitiveManagerRepeatedZSprites@@6B@; Ego_r FableWin)
+00bacd10	B	rename ?CEnginePrimitiveOcclusionGroupManager_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z -> ?GetSupportedTypes@CEnginePrimitiveOcclusionGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z (only in slot of CEnginePrimitiveOcclusionGroupManager@@6B@; Ego_r FableWin)
+00bb1600	B	rename ?CEnginePrimitiveManagerSprites_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z -> ?GetSupportedTypes@CEnginePrimitiveManagerSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z (only in slot of CEnginePrimitiveManagerSprites@@6B@; Ego_r FableWin)
+00bb6a30	B	??_7CEnginePrimitiveManagerWeatherMask@@6B@: header engine/CEnginePrimitiveManagerWeatherMask.h is B's (plan K1_20)
+00bb6be0	B	rename ?CEnginePrimitiveManagerWeatherMask_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z -> ?GetSupportedTypes@CEnginePrimitiveManagerWeatherMask@@UBEXAAVCEnginePrimitiveTypeList@@@Z (only in slot of CEnginePrimitiveManagerWeatherMask@@6B@; Ego_r FableWin)
+00bba480	B	??_7CEnginePrimitiveManagerDecal@@6B@: header engine/CEnginePrimitiveManagerDecal.h is B's (plan K1_20)
+00bbac20	B	rename ?CEnginePrimitiveManagerDecal_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z -> ?GetSupportedTypes@CEnginePrimitiveManagerDecal@@UBEXAAVCEnginePrimitiveTypeList@@@Z (only in slot of CEnginePrimitiveManagerDecal@@6B@; Ego_r FableWin)
+00bbcf30	B	rename ?CEnginePrimitiveManagerParticleGroup_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z -> ?GetSupportedTypes@CEnginePrimitiveManagerParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z (only in slot of CEnginePrimitiveManagerParticleGroup@@6B@; Ego_r FableWin)
+00bbea30	B	rename ?CEnginePrimitiveManagerParticleSpriteTrailGroup_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z -> ?GetSupportedTypes@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z (only in slot of CEnginePrimitiveManagerParticleSpriteTrailGroup@@6B@; Ego_r FableWin)
+00bc34d0	B	??_7CEnginePrimitiveManagerParticleMeshGroup@@6B@: this copy of the table is wrong too
+00bc5570	B	??_7CEnginePrimitiveChangerManager@@6B@: header engine/CEnginePrimitiveChangerManager.h is B's (plan K1_20)
+00bc5bc0	B	rename ?CEnginePrimitiveChangerManager_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z -> ?GetSupportedTypes@CEnginePrimitiveChangerManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z (only in slot of CEnginePrimitiveChangerManager@@6B@; Ego_r FableWin)
+00bc61f0	B	??_7CEnginePrimitiveGroupManager@@6B@: header engine/CEnginePrimitiveGroupManager.h is B's (plan K1_20)
+00bc6540	B	rename ?CEnginePrimitiveGroupManager_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z -> ?GetSupportedTypes@CEnginePrimitiveGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z (only in slot of CEnginePrimitiveGroupManager@@6B@; Ego_r FableWin)
+00bc67d0	B	??_7CEngineInternalPrimitiveGroup@@6B@: this copy of the table is wrong too
+00bc67d0	B	rename ?CEngineInternalPrimitiveGroup_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z -> ??_GCEngineInternalPrimitiveGroup@@UAEPAXI@Z (only in slot of CEngineInternalPrimitiveGroup@@6B@; Ego_r FableWin)
+00bc7e90	B	??_7CEnginePrimitiveManagerLines@@6B@: header engine/CEnginePrimitiveManagerLines.h is B's (plan K1_20)
+00bc97c0	B	rename ?CEnginePrimitiveManagerLines_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z -> ?GetSupportedTypes@CEnginePrimitiveManagerLines@@UBEXAAVCEnginePrimitiveTypeList@@@Z (only in slot of CEnginePrimitiveManagerLines@@6B@; Ego_r FableWin)
+00bce030	B	rename ?CEnginePrimitiveManagerFlareSprites_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z -> ?GetSupportedTypes@CEnginePrimitiveManagerFlareSprites@@UBEXAAVCEnginePrimitiveTypeList@@@Z (only in slot of CEnginePrimitiveManagerFlareSprites@@6B@; Ego_r FableWin)
+00bdf6d0	B	rename ?RenderUpdate@CLocalDetailPrimitiveBase@@QAEXHHHHH@Z -> ?RenderUpdate@CLocalDetailPrimitiveBase@@UAEXABVCEngineCamera@@_NKPBVCLocalDetailObjectCollectionType@@M@Z (only in slot of CLocalDetailPrimitiveBase@@6B@ CLocalDetailPrimitiveMesh@@6B@; Ego_r FableWin)
+00bdf720	B	rename __lkfn_00bdf720 -> ??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z (only in slot of CLocalDetailPrimitiveBase@@6B@; Ego_r FableWin)
+00bdfb50	B	??_7CLocalDetailPrimitiveMesh@@6B@: as CLocalDetailPrimitiveBase; rows held: 00bdfd60
+00bdfd60	B	rename ?CLocalDetailPrimitiveMesh_scalar_deleting_destructor@@YIPAXPAUCLocalDetailPrimitiveMesh@@HI@Z -> ??_GCLocalDetailPrimitiveMesh@@UAEPAXI@Z (only in slot of CLocalDetailPrimitiveMesh@@6B@; Ego_r FableWin)
+00be1a80	B	??_7CEngineInternalPrimitive2DParticleGroup@@6B@: this copy of the table is wrong too
+00bfbd80	B	??_7CLocalDetailPrimitiveBase@@6B@: retail has 10 slots: the PDB methods Save, GetMemoryStats, BuildFromSourceMeshes do not exist in retail; rows held: 00bdf720 00bfbc50 00bfbd80
+rebuild/include/engine/C3DAnimation2.h	B	shared header of C3DAnimation2: the switch FABLE_RETAIL_CMOVABLERESOURCE FABLE_RETAIL_BASE_OBJECT FABLE_RETAIL_C3DANIMATION2 would complete its table; trial text in tmp/held_by_B/

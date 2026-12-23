@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineScreenEffectColourFilter_scalardeletingdestructor_00b5bb00.cpp
+@@ -9,10 +9,21 @@
+ 
+ class CEngineInit;
+ 
+-class CEngineScreenEffectColourFilter {
++#define FABLE_RETAIL_CENGINECOMPONENT
++#include "engine/CEngineComponent.h"
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
++class CEngineScreenEffectColourFilter : public CEngineComponent {
+ public:
+     CEngineScreenEffectColourFilter(const CEngineInit&);   // ??0CEngineScreenEffectColourFilter@@QAE@ABVCEngineInit@@@Z
+-    virtual ~CEngineScreenEffectColourFilter();         // 0x00B5A0D0 (??1CEngineScreenEffectColourFilter@@UAE@XZ)
++    virtual ~CEngineScreenEffectColourFilter();
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const;
++
+ };
+ 
+ // TU emitter: the PDB constructor (??0CEngineScreenEffectColourFilter@@QAE@ABVCEngineInit@@@Z) defined with an empty body emits the vtable and with it this

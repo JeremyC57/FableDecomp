@@ -1,0 +1,67 @@
+--- a/rebuild/src/compiled/00/ab/CJoystickDX_CJoystickDX_00ab7850.cpp
++++ b/rebuild/src/compiled/00/ab/CJoystickDX_CJoystickDX_00ab7850.cpp
+@@ -12,9 +12,38 @@
+ class CInputManager;
+ class CInputManagerDX;
+ struct IDirectInputDevice8W;
++// Types that the virtual functions below name (declarations only)
++class C2DVector;
++class CInputEvent;
++class CInputEventScanInfo;
+ class CJoystick {
+ public:
+-    virtual void v00();
++public:
++    class CActiveRumble;
++    class CInitRumble;
++public:
++protected:
++    virtual bool EventScanStart(CInputEventScanInfo*, CInputEvent*) const;
++    virtual bool EventScanNext(CInputEventScanInfo*, CInputEvent*) const;
++    virtual void EventScanEnd(CInputEventScanInfo*) const;
++    virtual float GetXAxis() = 0;
++    virtual float GetYAxis() = 0;
++    virtual float GetXAxis2() = 0;
++    virtual float GetYAxis2() = 0;
++public:
++    virtual void SetAxes(const C2DVector&) = 0;
++    virtual long GetJoystickDeviceNumber() const = 0;
++    virtual ~CJoystick();
++    virtual void Update();
++    virtual void UpdateInsertionsAndRemovals(unsigned long, unsigned long);
++    virtual bool SetExclusiveMode(bool);
++    virtual CJoystick::CActiveRumble* GetRumbleWithID(long) = 0;
++    virtual const CJoystick::CActiveRumble* PeekRumbleWithID(long) const = 0;
++    virtual void Clear();
++    virtual void SetHasInputFocus(bool);
++    virtual void AddRumble(long, const CJoystick::CInitRumble&, bool) = 0;
++    virtual void ClearAllRumbles() = 0;
++
+     unsigned char _base04[0xd18 - 4];              // EventStore .. NoEventScansRunning
+     CJoystick(CInputManager& inputManager, bool exclusiveMode);   // 0x009E43B0
+ };
+@@ -32,7 +61,23 @@
+     bool                  Acquired;                // +0xd3c
+     CInputManagerDX*      InputManagerDX;          // +0xd40
+     CJoystickDX(CInputManagerDX& inputManager, bool exclusiveMode);
+-    virtual bool SetExclusiveMode(bool exclusive); // 0x00AB6DE0
++protected:
++    virtual float GetXAxis();
++    virtual float GetYAxis();
++    virtual float GetXAxis2();
++    virtual float GetYAxis2();
++public:
++    virtual void SetAxes(const C2DVector&);
++    virtual long GetJoystickDeviceNumber() const;
++    virtual ~CJoystickDX();
++    virtual void Update();
++    virtual bool SetExclusiveMode(bool);
++    virtual CJoystick::CActiveRumble* GetRumbleWithID(long);
++    virtual const CJoystick::CActiveRumble* PeekRumbleWithID(long) const;
++    virtual void SetHasInputFocus(bool);
++    virtual void AddRumble(long, const CJoystick::CInitRumble&, bool);
++    virtual void ClearAllRumbles();
++
+ };
+ 
+ CJoystickDX::CJoystickDX(CInputManagerDX& inputManager, bool exclusiveMode)

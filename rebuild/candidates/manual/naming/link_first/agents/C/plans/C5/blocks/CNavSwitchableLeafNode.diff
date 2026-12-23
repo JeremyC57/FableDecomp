@@ -1,0 +1,118 @@
+--- a/rebuild/include/engine/CNavSwitchableLeafNode.h
++++ b/rebuild/include/engine/CNavSwitchableLeafNode.h
+@@ -1,2 +1,11 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
++#ifndef FABLE_RETAIL_VT_CNAVNAVIGABLELEAFNODE
++#define FABLE_RETAIL_VT_CNAVNAVIGABLELEAFNODE
++#endif
++#ifndef FABLE_RETAIL_CNAVSWITCHABLELEAFNODE
++#define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CNAVSWITCHABLELEAFNODE_H
+ #define FABLE_ENGINE_CNAVSWITCHABLELEAFNODE_H
+@@ -11,23 +20,65 @@
+ #include "engine/CNavNavigableLeafNode.h"
+ #include "engine/CVectorMap.h"
++#ifdef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
++class C2DVector;
++class CAFile;
++class CANavQuadTreeNode;
++class CNavRegion;
++enum ENavQuadTreeNodeType;
++namespace std { template<class, class, class, class> class map; template<class, class> class list; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
++#endif
+ class CNavSwitchableLeafNode : public CNavNavigableLeafNode {
++#ifdef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
++public:
++    virtual bool HasNeighbours() const;                                                                                      // slot 3 0x00A76530
++    virtual bool IsNeighbourOf(const CANavQuadTreeNode*) const;                                                              // slot 4 0x00A76C70
++    virtual long GetRegionID() const;                                                                                        // slot 5 0x00A75BE0
++    virtual ENavQuadTreeNodeType GetNodeType() const;                                                                        // slot 6 0x00A84E00
++    virtual const CNavRegion* GetRegion() const;                                                                             // slot 7 0x00A75C00
++    virtual unsigned char GetPreferabilityCost() const;                                                                      // slot 8 0x00A75C10
++    virtual bool IsSwitchable() const;                                                                                       // slot 9 0x00A84E10
++    virtual bool IsSwitchableOn(unsigned __int64) const;                                                                     // slot 10 0x00A84E40
++protected:
++    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&);        // slot 12 0x00A77B80
++    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&); // slot 13 0x00A84E20
++    virtual bool RemoveRegionZero();                                                                                         // slot 14 0x00A84E30
++    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const;              // slot 15 0x00A76550
++    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const; // slot 21 0x00A77C30
++private:
++#endif
+ public:
+ #ifdef FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool HasNeighbours() const;
++#endif
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual long GetRegionID() const;
++#endif
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual ENavQuadTreeNodeType GetNodeType() const;
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode*>&);
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode*>&);
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool RemoveRegionZero();
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const;
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual void SaveToFile(CAFile&, const std::map<const CANavQuadTreeNode*, long>&, bool, const C2DVector&) const;
++#endif
+ public:
+ #endif
+@@ -57,14 +108,24 @@
+     // 0x00A75C10: ?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ (Ego_r.pdb + FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual unsigned char GetPreferabilityCost() const;
++#endif
+     // 0x00A76530: ?HasNeighbours@CNavSwitchableLeafNode@@UBE_NXZ (Ego_r.pdb + FableWin.pdb)
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool HasNeighbours() const;
++#endif
+     // 0x00A84E00: ?GetNodeType@CNavSwitchableLeafNode@@UBE?AW4ENavQuadTreeNodeType@@XZ (FableWin.pdb)
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual ENavQuadTreeNodeType GetNodeType() const;
++#endif
+     // 0x00A84E10: ?IsSwitchable@CNavSwitchableLeafNode@@UBE_NXZ (FableWin.pdb)
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool IsSwitchable() const;
++#endif
+     // 0x00A84E30: ?RemoveRegionZero@CNavSwitchableLeafNode@@MAE_NXZ (FableWin.pdb)
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool RemoveRegionZero();
++#endif
+ public:
+ #endif
+@@ -73,8 +134,12 @@
+     // row 0x00A75C00: ?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual class CNavRegion const * GetRegion() const;
++#endif
+     // row 0x00A84E20: ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(class CNavRegion const * region, class std::list<class CANavQuadTreeNode *, class std::allocator<class CANavQuadTreeNode *> > & a1);
++#endif
+ #endif
+ };

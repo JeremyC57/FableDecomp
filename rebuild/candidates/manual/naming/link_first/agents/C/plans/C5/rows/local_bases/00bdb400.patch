@@ -1,0 +1,46 @@
+--- a/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_CEngineVSConstantLayoutLights_00bdb400.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineVSConstantLayoutLights_CEngineVSConstantLayoutLights_00bdb400.cpp
+@@ -15,14 +15,17 @@
+ //   (interleaved with the temporary's stores), then runs the implicit derived destructor (the out-of-line base dtor only).
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
+ class CShaderConstantRange : public CBaseClass { public:         // vtable 0x0129A04C: a register range {first register, register count}
+     long m_firstRegister;                          // +0x04
+     long m_registerCount;                          // +0x08
+     CShaderConstantRange(long firstRegister, long registerCount) : CBaseClass(), m_firstRegister(firstRegister), m_registerCount(registerCount) { }
+ };
+ 
+-namespace N_00bdbb70 { struct CVertexShaderConstantLayout {               // 0x150 bytes
+-    virtual void v00();
++namespace N_00bdbb70 { struct CVertexShaderConstantLayout : public CBaseClass {               // 0x150 bytes
++    virtual CCharString PeekName() const;
++
+     unsigned char        _pad04[0xc];                          // +0x04 Reserved
+     CShaderConstantRange User;                                 // +0x10
+     unsigned char        _pad1c[0x4c - 0x1c];                  // +0x1c Compression, Ambient, FogColour, CameraPos
+@@ -38,13 +41,20 @@
+     CVertexShaderConstantLayout();                             // 0x00BDBB70
+ }; } using N_00bdbb70::CVertexShaderConstantLayout;
+ 
+-struct CEngineVSConstantLayoutLights : CVertexShaderConstantLayout {   // vtable 0x012A7D24
+-    virtual void v00();
++class CEngineVSConstantLayoutBasic : public CVertexShaderConstantLayout {
++public:
++    virtual CCharString PeekName() const;
++public:
++    CEngineVSConstantLayoutBasic() { }
++};
++struct CEngineVSConstantLayoutLights : public CEngineVSConstantLayoutBasic {   // vtable 0x012A7D24
++    virtual CCharString PeekName() const;
++
+     CEngineVSConstantLayoutLights();
+ };
+ 
+ CEngineVSConstantLayoutLights::CEngineVSConstantLayoutLights()
+-    : CVertexShaderConstantLayout()
++    : CEngineVSConstantLayoutBasic()
+ {
+     ShadowedSpotlightFalloffTransform = CShaderConstantRange(0xf, 3);
+     ShadowedSpotlightAttenuation = CShaderConstantRange(0x24, 1);

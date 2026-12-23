@@ -1,0 +1,52 @@
+--- a/rebuild/src/compiled/00/a1/CNavigatorAStar_CNavigatorAStar_00a1ca70.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorAStar_CNavigatorAStar_00a1ca70.cpp
+@@ -24,6 +24,10 @@
+ class CANavQuadTreeNode;
+ class CSteeringAgent;
+ 
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++enum ENavigatorReturn;
++namespace std { template<class, class> class vector; template<class, class> struct pair; template<class> class allocator; }
+ class C2DVector { public: float X, Y; C2DVector() {} };
+ #include "engine/C3DVector.h"
+ 
+@@ -82,16 +86,31 @@
+     }
+ };
+ 
+-class CNavigatorBase {                                  // 0x24 bytes
+-public:
+-    virtual void v00();
+-    unsigned char _base[0x20];
+-    CNavigatorBase(CNavigatorManager& manager, unsigned long type, const CNavigatorExternalInterface& iface);   // 0x00A47110
+-};
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CNAVIGATORBASE
++#include "engine/CNavigatorBase.h"
+ 
+ class CNavigatorAStar : public CNavigatorBase {         // vtable 0x0129CCCC, 0xC4 bytes
+ public:
+-    virtual void v00();
++    virtual ~CNavigatorAStar();
++    virtual ENavigatorReturn MoveToPos(const C3DVector&, const C3DVector&, float, C3DVector&, bool, bool, bool, bool, bool, bool, float);
++    virtual ENavigatorReturn MoveToPosProximity(const C3DVector&, const C3DVector&, float, float, C3DVector&, bool, bool, bool, bool, bool, bool, float);
++    virtual ENavigatorReturn MoveToNavLineOfSightProximity(const C3DVector&, const C3DVector&, float, float, C3DVector&, bool, bool, bool, bool, bool, bool, float);
++    virtual C3DVector GetRandomNavigablePos(const C3DVector&, float, bool) const;
++    virtual C3DVector GetRandomNavigablePos(const C3DVector&, float, const C2DVector&, float) const;
++    virtual bool GetNearestNavigablePosTo(const C3DVector&, float, C3DVector&) const;
++    virtual bool CanNavigateToPos(const C3DVector&, const C3DVector&, float, bool) const;
++    virtual bool IsNavLineOfSightClear(const C3DVector&, const C3DVector&) const;
++    virtual bool IsNewDestinationGoingToCauseRestart(const C3DVector&, float) const;
++    virtual const C3DVector& GetCurrentDestination() const;
++    virtual void UpdateLastPosition(const C3DVector&);
++    virtual void CalculateRouteFromTo(const C3DVector&, const C3DVector&, std::vector<std::pair<C2DVector,unsigned char>,std::allocator<std::pair<C2DVector,unsigned char> > >&);
++    virtual void InitialiseFromPreCalculatedRoute(const C3DVector&, const std::vector<std::pair<C2DVector,unsigned char>,std::allocator<std::pair<C2DVector,unsigned char> > >&, const C3DVector&);
++    virtual void CreateLineList(std::vector<C3DVector,std::allocator<C3DVector> >&);
++    virtual void Interrupt();
++    virtual void CalculateNavigableWidthOfLine(const C3DVector&, const C3DVector&, float&, float&);
++
+     CStateMap               States;                     // +0x24
+     CNavBlockedQuadTreeNode BlockedStartNode;           // +0x30
+     CNavBlockedQuadTreeNode BlockedEndNode;             // +0x40

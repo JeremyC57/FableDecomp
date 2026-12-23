@@ -1,0 +1,42 @@
+--- a/rebuild/include/engine/CEngineEnvironment.h
++++ b/rebuild/include/engine/CEngineEnvironment.h
+@@ -1,2 +1,11 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEENVIRONMENT
++#ifndef FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#endif
++#ifndef FABLE_RETAIL_CENGINEENVIRONMENT
++#define FABLE_RETAIL_CENGINEENVIRONMENT
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEENVIRONMENT_H
+ #define FABLE_ENGINE_CENGINEENVIRONMENT_H
+@@ -23,14 +32,27 @@
+ #include "engine/C3DVector.h"
+ #endif
++#ifdef FABLE_RETAIL_VT_CENGINEENVIRONMENT
++class CEngineComponentParams;
++#endif
+ class CEngineEnvironment : public CEngineComponent {
++#ifdef FABLE_RETAIL_VT_CENGINEENVIRONMENT
++public:
++    virtual void FrameStart(const CEngineComponentParams&);                                                                  // slot 1 0x00B8C830
++    virtual void WorldFrameUpdate(bool);                                                                                     // slot 7 0x00B8CCF0
++private:
++#endif
+ public:
+ #ifdef FABLE_RETAIL_ENVIRONMENT_FRAMESTART_PASS30
+     // Ego_r and FableWin name the public virtual. Dispatch is slot 1 in the retail environment table.
++#ifndef FABLE_RETAIL_VT_CENGINEENVIRONMENT
+     virtual void FrameStart(const CEngineComponentParams& params);
++#endif
+ #endif
+     CEngineEnvironment();                      // 0x00B8CEE0 ??0CEngineEnvironment@@QAE@XZ
+ #ifdef FABLE_RETAIL_CENGINEENVIRONMENT_WORLDFRAMEUPDATE_PASS26
+     // Pass26 00b8ccf0; Ego_r/FableWin virtual WorldFrameUpdate(bool) override.
++#ifndef FABLE_RETAIL_VT_CENGINEENVIRONMENT
+     virtual void WorldFrameUpdate(bool time_for_full_update);
++#endif
+ #endif
+     virtual unsigned long PeekSceneFilterFlags() const;

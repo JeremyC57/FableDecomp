@@ -1,0 +1,48 @@
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_CEnginePrimitiveManagerSprites_00bacf70.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_CEnginePrimitiveManagerSprites_00bacf70.cpp
+@@ -13,13 +13,42 @@
+ 
+ template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+ class CEngineScene;
+-class CEnginePrimitiveManager { public:
+-    virtual void v00();
++#include "engine/CEnginePrimitiveRenderUtil.h"
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
++class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil { public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType) = 0;
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const = 0;
++    virtual void FrameStart();
++    virtual void FrameEnd();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) = 0;
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++    virtual void RenderNonsortedPrimitives();
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
++
+     CEnginePrimitiveManager(CArray<CEngineScene*>& argument);            // 0x00BACDB0
+ };
+ 
+ class CEnginePrimitiveManagerSprites : public CEnginePrimitiveManager { public:
+-    virtual void v00();
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);
++
+     CEnginePrimitiveManagerSprites(CArray<CEngineScene*>& argument);
+ };
+ 

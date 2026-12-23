@@ -1,0 +1,68 @@
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_CPSCSpline_00b1b350.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCSpline_CPSCSpline_00b1b350.cpp
+@@ -5,14 +5,62 @@
+ // Shape: the stores are not in offset order (+0x3c before +0x34), so they are body assignments in source order rather than an
+ // initialiser list (which VC emits in declaration order); all of them precede the vtable store.
+ // Leaf: ??0CPSCSpline
++#include "engine/CPSCBase.h"
++// Types that the virtual functions below name (declarations only)
++class C3DBoundingSphere;
++class C3DVector;
++class CCharString;
++class CDataInputStream;
++class CDataOutputStream;
++class CEnginePrimitiveHandle;
++class CEnginePrimitivePrepareInfo;
++class CIEngine;
++class CPersistContext;
++class CSymbolMap;
++namespace NParticleEngine { template<class, class> class CParticleUpdateParameters; }
++namespace NParticleEngine { class CEmitterDatabaseSerialiseInfo; }
++namespace NParticleEngine { class CPSCBase; }
++namespace NParticleEngine { class CParticleSystem; }
++namespace NParticleEngine { class CParticleSystemCost; }
++namespace NParticleEngine { enum EPSCSubType; }
++namespace NParticleEngine { enum EPSCType; }
+ namespace NParticleEngine {
+-class CPSCSplineBase { public:
++class CPSCSplineBase : public CPSCBase {
++public:
++    virtual void StartUpdate(const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&);
++    virtual void InterpolateTo(const NParticleEngine::CPSCBase&, const float);
++    virtual void ReadBinary(CDataInputStream&);
++    virtual void WriteBinary(CDataOutputStream&) const;
++    virtual void DatabaseSerialise(CPersistContext&, const NParticleEngine::CEmitterDatabaseSerialiseInfo&);
++    virtual void DatabaseCopy(const NParticleEngine::CPSCBase&);
++    virtual void GetComponentCost(NParticleEngine::CParticleSystemCost&, const NParticleEngine::CParticleSystem&, const float, const float);
++    virtual bool Initialise(CIEngine*, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&);
++    virtual float GetApproximateSplineLength();
++private:
++ public:
+     virtual ~CPSCSplineBase();
+-    unsigned char _body[0x30];                      // +0x04 .. +0x34
++    unsigned char _body[0x28];                      // +0x04 .. +0x34
+     CPSCSplineBase();                               // 0x00B21530
+ };
+ 
+-class CPSCSpline : public CPSCSplineBase { public:
++class CPSCSpline : public CPSCSplineBase {
++public:
++    virtual bool GetUpdateParam(C3DVector&, unsigned long, float, bool, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, unsigned long);
++    virtual NParticleEngine::CPSCBase* DatabaseClone() const;
++    virtual CCharString GetClassTypeName() const;
++    virtual NParticleEngine::EPSCType GetComponentType() const;
++    virtual NParticleEngine::EPSCSubType GetComponentSubType() const;
++    virtual CCharString GetGUIName() const;
++    virtual void StartUpdate(const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&);
++    virtual void CollectUpdateParameters(NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, const unsigned long&);
++    virtual void InterpolateTo(const NParticleEngine::CPSCBase&, const float);
++    virtual void ReadBinary(CDataInputStream&);
++    virtual void WriteBinary(CDataOutputStream&) const;
++    virtual void DatabaseSerialise(CPersistContext&, const NParticleEngine::CEmitterDatabaseSerialiseInfo&);
++    virtual void DatabaseCopy(const NParticleEngine::CPSCBase&);
++    virtual void GetComponentCost(NParticleEngine::CParticleSystemCost&, const NParticleEngine::CParticleSystem&, const float, const float);
++private:
++ public:
+     long m_pointCount;                              // +0x34
+     bool m_looped;                                  // +0x38
+     bool m_dirty;                                   // +0x39

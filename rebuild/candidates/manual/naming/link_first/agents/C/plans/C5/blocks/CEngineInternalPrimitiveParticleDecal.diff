@@ -1,0 +1,36 @@
+--- a/rebuild/include/engine/CEngineInternalPrimitiveParticleDecal.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveParticleDecal.h
+@@ -1,2 +1,17 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEDECAL
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEDECAL_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEDECAL_H
+@@ -14,5 +29,15 @@
+ #include "engine/CRightHandedSet.h"
+ class CEnginePrimitive;
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEDECAL
++class C3DVector;
++class CEnginePrimitive;
++#endif
+ class CEngineInternalPrimitiveParticleDecal : public CEngineInternalPrimitiveBase {
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEDECAL
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BB6CE0
++    virtual bool GetWorldPosition(C3DVector&);                                                                               // slot 15 0x00BB6D50
++private:
++#endif
+ public:
+     C3DVector       WorldPos;                   // +0x48

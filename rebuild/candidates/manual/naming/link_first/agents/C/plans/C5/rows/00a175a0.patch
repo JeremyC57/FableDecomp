@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/a1/CNavigatorManager_scalardeletingdestructor_00a175a0.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorManager_scalardeletingdestructor_00a175a0.cpp
+@@ -14,6 +14,9 @@
+ #define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE   // ~_List_base declared only
+ #include "stlport/fable_containers.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
++// Types that the virtual functions below name (declarations only)
++class CClass;
++class CClassTypeInit;
+ class CBaseClassNonCopyable : public CBaseClass { // vtable 0x0129A7C4
+ protected:
+     CBaseClassNonCopyable();                      // 0x0099A2F0 (FableWin.pdb ??0CBaseClassNonCopyable@@IAE@XZ)
+@@ -23,7 +26,10 @@
+ public:
+     CClassFactory();
+ protected:
+-    virtual ~CClassFactory();                     // 0x00A37360
++    virtual ~CClassFactory();
++    virtual void AddNewClassType(const CClassTypeInit&);
++    virtual void OnCreateClass(CClass&);
++    virtual void OnDeleteClass(CClass&);
+ public:
+     unsigned char _base[0x18];
+ };
+@@ -33,6 +39,9 @@
+ };
+ class CNavigatorManager : public CClassFactory {
+ public:
++    virtual void AddNewClassType(const CClassTypeInit&);
++private:
++public:
+     unsigned long* Seed;                          // +0x1c
+     long NumberOfNodeExaminationsLeftThisFrame;   // +0x20
+     std::list<CNavQuadTreeMap> QuadTrees;         // +0x24

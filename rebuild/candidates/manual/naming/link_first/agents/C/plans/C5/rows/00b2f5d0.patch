@@ -1,0 +1,48 @@
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_vectordeletingdestructor_00b2f5d0.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_vectordeletingdestructor_00b2f5d0.cpp
+@@ -39,6 +39,11 @@
+ void operator delete(void* p);                          // 0x00BFE9BC
+ #include "engine/CCountedPointer.h"
+ #include "engine/CBaseClassNonCopyable.h"
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ namespace std {
+ // STLport 4.6 stl/_alloc.h, stl/_pair.h, stl/_function_base.h, stl/_list.h, stl/_tree.h (the members this row needs; the
+ // malloc-backed allocator of this build: deallocate = free 0x00BFEA14)
+@@ -231,7 +236,20 @@
+ };
+ class CEngineComponent {                                // engine/CEngineComponent.h offsets, 0xC bytes (as landed 0x00B47B50)
+ public:
+-    virtual ~CEngineComponent();                        // 0x00B59730
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void**        GlobalPointerAddress;                 // +0x04
+     bool          RenderEnabled;                        // +0x08
+     unsigned char KeepAlive;                            // +0x09
+@@ -325,6 +343,11 @@
+ public:
+     CEngineSurfaceCompositionManager();
+     virtual ~CEngineSurfaceCompositionManager();
++    virtual unsigned long PeekSceneFilterFlags() const;
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void OnReleaseDefaultPoolResources();
++
+     std::list<CCountedPointer<CCompositeSurfaceCache> >          CachedSurfaces;           // +0x88
+     CGraphicDataBank                                             IntermediateBankFile;     // +0x8c
+     CGraphicDataBank                                             CompletedBankFile;        // +0x398

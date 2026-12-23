@@ -1,0 +1,58 @@
+--- a/rebuild/include/engine/CEnginePrimitiveManager2DSprites.h
++++ b/rebuild/include/engine/CEnginePrimitiveManager2DSprites.h
+@@ -1,2 +1,11 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGER2DSPRITES
++#ifndef FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#endif
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DSPRITES_MANAGER
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DSPRITES_MANAGER
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEPRIMITIVEMANAGER2DSPRITES_H
+ #define FABLE_ENGINE_CENGINEPRIMITIVEMANAGER2DSPRITES_H
+@@ -17,5 +26,25 @@
+ #include "engine/CPixelShader.h"
+ #endif
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGER2DSPRITES
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++#include "engine/EEnginePrimitiveType.h"
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++#endif
+ class CEnginePrimitiveManager2DSprites : public CEnginePrimitiveManager {
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGER2DSPRITES
++public:
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);                                              // slot 5 0x00BAE2D0
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);             // slot 10 0x00BACED0
++protected:
++    virtual void RenderClockPrim(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);               // slot 13 0x00BAFA00
++    virtual void RenderSpritePrim(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);              // slot 14 0x00BB0970
++private:
++#endif
+ public:
+     CEnginePrimitiveManager2DSprites(CArray<CEngineScene*>& scenes);     // 0x00BAD040
+@@ -30,9 +59,17 @@
+     // Render2DPrimitive 0x00BACED0, slot 13 RenderClockPrim 0x00BAFA00, slot 14 RenderSpritePrim 0x00BB0970 (protected, `MAE` in
+     // ?RenderClockPrim@ / ?RenderSpritePrim@CEnginePrimitiveManager2DSprites@@MAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z).
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGER2DSPRITES
+     virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& sub, ERenderPassType pass);
++#endif
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGER2DSPRITES
+     virtual void Render2DPrimitive(CEngineInternalPrimitiveBase& prim, CEngineSubPrimitiveChain& chain, ESubPrimitiveType type);
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGER2DSPRITES
+     virtual void RenderClockPrim(CEngineInternalPrimitiveBase& prim, CEngineSubPrimitiveChain& chain, ESubPrimitiveType type);
++#endif
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGER2DSPRITES
+     virtual void RenderSpritePrim(CEngineInternalPrimitiveBase& prim, CEngineSubPrimitiveChain& chain, ESubPrimitiveType type);
++#endif
+ private:
+     CVertexShader  VertexShader2DSprite;                                 // +0x0c

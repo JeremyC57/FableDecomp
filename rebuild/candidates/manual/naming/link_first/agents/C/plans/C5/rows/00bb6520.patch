@@ -1,0 +1,43 @@
+--- a/rebuild/src/compiled/00/bb/CEngineParticleSimulationRenderData_scalardeletingdestructor_00bb6520.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineParticleSimulationRenderData_scalardeletingdestructor_00bb6520.cpp
+@@ -32,6 +32,10 @@
+ };
+ 
+ class CVertexBufferBase : public CBaseClassNonCopyable {
++    virtual unsigned char* DoLock(unsigned long, unsigned long, unsigned long) = 0;
++    virtual void DoUnlock() = 0;
++    virtual bool DoIsBusy() const = 0;
++    virtual unsigned long DoSizeof() const = 0;
+ public:
+     CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
+     IDirect3DVertexBuffer9*  PVertexBuffer;          // +0x04
+@@ -48,18 +52,27 @@
+         PVertexBuffer = 0;
+         Stride = 0;
+     }
+-    virtual ~CVertexBufferWin32();                   // 0x00B564C0
++    virtual ~CVertexBufferWin32();
++private:
++    virtual unsigned char* DoLock(unsigned long, unsigned long, unsigned long);
++    virtual void DoUnlock();
++    virtual bool DoIsBusy() const;
++    virtual unsigned long DoSizeof() const;
++public:
++
+ };
+ 
+ class CParticleSimulationRenderData : public CBaseClassNonCopyable {
+ public:
+-    virtual bool IsBusy() const = 0;
++    virtual bool IsBusy() const;
++
+ };
+ 
+ class CEngineParticleSimulationRenderData : public CParticleSimulationRenderData {
+ public:
+     CEngineParticleSimulationRenderData();
+     virtual bool IsBusy() const;
++
+     CVertexBufferWin32 VertexBuffers[2];             // +0x04
+     long CurrentVB;                                  // +0x6C
+ };

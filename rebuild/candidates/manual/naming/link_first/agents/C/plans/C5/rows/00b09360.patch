@@ -1,0 +1,79 @@
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_CPSCSingleSprite_00b09360.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_CPSCSingleSprite_00b09360.cpp
+@@ -24,6 +24,24 @@
+ #define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_DEFAULTALIGNMENT
+ #include "engine/CParticleEmitterManager.h"
+ 
++// Types that the virtual functions below name (declarations only)
++class C3DBoundingSphere;
++class C3DVector;
++class CCharString;
++class CDataInputStream;
++class CDataOutputStream;
++class CEnginePrimitiveHandle;
++class CEnginePrimitivePrepareInfo;
++class CIEngine;
++class CPersistContext;
++class CSymbolMap;
++namespace NParticleEngine { template<class, class> class CParticleUpdateParameters; }
++namespace NParticleEngine { class CEmitterDatabaseSerialiseInfo; }
++namespace NParticleEngine { class CPSCBase; }
++namespace NParticleEngine { class CParticleSystem; }
++namespace NParticleEngine { class CParticleSystemCost; }
++namespace NParticleEngine { enum EPSCSubType; }
++namespace NParticleEngine { enum EPSCType; }
+ class CRGBColour { public:
+     unsigned char B;                                // +0
+     unsigned char G;                                // +1
+@@ -47,15 +65,48 @@
+ 
+ #include "engine/CArray.h"
+ 
++#include "engine/CPSCBase.h"
+ namespace NParticleEngine {
+ 
+-class CPSCSplineBase { public:
++class CPSCSplineBase : public CPSCBase {
++public:
++    virtual void StartUpdate(const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&);
++    virtual void InterpolateTo(const NParticleEngine::CPSCBase&, const float);
++    virtual void ReadBinary(CDataInputStream&);
++    virtual void WriteBinary(CDataOutputStream&) const;
++    virtual void DatabaseSerialise(CPersistContext&, const NParticleEngine::CEmitterDatabaseSerialiseInfo&);
++    virtual void DatabaseCopy(const NParticleEngine::CPSCBase&);
++    virtual void GetComponentCost(NParticleEngine::CParticleSystemCost&, const NParticleEngine::CParticleSystem&, const float, const float);
++    virtual bool Initialise(CIEngine*, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&);
++    virtual float GetApproximateSplineLength();
++private:
++ public:
+     virtual ~CPSCSplineBase();
+-    unsigned char _base[0x30];                      // +0x04 CPSCBase part, SplineAnimSpeed, Spline, counted pointers
++    unsigned char _base[0x28];                      // +0x04 CPSCBase part, SplineAnimSpeed, Spline, counted pointers
+     CPSCSplineBase();                               // 0x00B21530
+ };
+ 
+-class CPSCSingleSprite : public CPSCSplineBase { public:          // vtable 0x0129FB84
++class CPSCSingleSprite : public CPSCSplineBase {
++public:
++    virtual NParticleEngine::CPSCBase* DatabaseClone() const;
++    virtual CCharString GetClassTypeName() const;
++    virtual NParticleEngine::EPSCType GetComponentType() const;
++    virtual NParticleEngine::EPSCSubType GetComponentSubType() const;
++    virtual CCharString GetGUIName() const;
++    virtual void Update(NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, bool&);
++    virtual void PreparePrimitives(const float, const CEnginePrimitivePrepareInfo&, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&);
++    virtual void InterpolateTo(const NParticleEngine::CPSCBase&, const float);
++    virtual void ReadBinary(CDataInputStream&);
++    virtual void WriteBinary(CDataOutputStream&) const;
++    virtual void DatabaseSerialise(CPersistContext&, const NParticleEngine::CEmitterDatabaseSerialiseInfo&);
++    virtual void DatabaseCopy(const NParticleEngine::CPSCBase&);
++    virtual bool AddToBoundingSphere(C3DBoundingSphere&, const float, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&);
++    virtual void GetComponentCost(NParticleEngine::CParticleSystemCost&, const NParticleEngine::CParticleSystem&, const float, const float);
++    virtual void EnterTimelineEnd();
++    virtual bool Initialise(CIEngine*, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&);
++    virtual void ClearAllPrimitives(CIEngine*, CEnginePrimitiveHandle&);
++private:
++ public:          // vtable 0x0129FB84
+     long          SpriteBankIndex;                  // +0x34
+     CRGBColour    StartColour;                      // +0x38
+     CRGBColour    MidColour;                        // +0x3c

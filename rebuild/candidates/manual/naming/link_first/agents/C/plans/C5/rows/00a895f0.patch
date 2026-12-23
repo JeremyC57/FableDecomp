@@ -1,0 +1,59 @@
+--- a/rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a895f0.cpp
++++ b/rebuild/src/compiled/00/a8/C3DMesh2_C3DMesh2_00a895f0.cpp
+@@ -19,6 +19,13 @@
+ //   freed and reset to -1 behind a `!= -1` test.
+ // Layout: engine/CMovableResource.h and engine/CMovableResourceMemoryPool.h are flattened records (vptr / bases as data, no
+ //   member functions), so CMovableResource (polymorphic base) and the pool's FreeResource are local declarations.
++// Types that the virtual functions below name (declarations only)
++class C3DAnimationBlendState;
++class C3DAnimationManager;
++class C3DDummyObject;
++class C3DHelperPoint;
++class C3DVector;
++class CMatrix3x4;
+ class CMovableResourceMemoryPool { public:
+     void FreeResource(long handle);                         // 0x00A62ED0
+ };
+@@ -28,12 +35,23 @@
+     CCharStringData* PStringData;
+ };
+ class CMovableResource { public:                            // vtable 0x0129B860
+-    virtual bool CanRelocateData(long handle) const;
+-    virtual void RelocateData(long handle, void* oldAddress, void* newAddress, long size);
++    virtual ~CMovableResource();
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++    
+ };
+ class C3DMeshStats : public CMovableResource {              // vtable 0x0129CF04, retail 0x7C bytes
+ public:
+-    virtual ~C3DMeshStats();                                // 0x00A2F190
++    virtual ~C3DMeshStats();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, C3DAnimationManager&) const = 0;
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&) const = 0;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const = 0;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const = 0;
++
+     CMovableResourceMemoryPool* MemoryPool;                 // +0x04
+     long                        StatsMemoryHandle;          // +0x08
+     CCharString                 Name;                       // +0x0C
+@@ -65,6 +83,15 @@
+ class C3DMesh2 : public C3DMeshStats {                      // vtable 0x0129DEF0
+ public:
+     virtual ~C3DMesh2();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, C3DAnimationManager&) const;
++    virtual C3DVector GetHelperPointPositionAnimated(const C3DHelperPoint&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&) const;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const;
++    virtual void GetDummyObjectPositionAnimated(const C3DDummyObject&, C3DDummyObject&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, C3DAnimationManager&, bool) const;
++    virtual void GetDummyObjectTransformAnimated(const C3DDummyObject&, CMatrix3x4&, const C3DAnimationBlendState&, const C3DAnimationBlendState&, float, C3DAnimationManager&, bool) const;
++
+     long             MemoryHandle;                          // +0x7C
+     long             PrimMemoryHandle;                      // +0x80
+     long             BoneNameMemoryHandle;                  // +0x84

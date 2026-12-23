@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_scalardeletingdestructor_00b3adc0.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_scalardeletingdestructor_00b3adc0.cpp
+@@ -21,6 +21,9 @@
+ //   CEnginePrimitiveAttachmentManager models are gone.
+ // Fidelity: same-TU definition of ~CEnginePrimitiveAttachmentManager (0x00B39F70, the landed row's body) as at HEAD: retail expands the
+ //   destructor into this ??_G, so its body is visible here; the strong ??1 copy was already defined by the HEAD row.
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEATTACHMENTMANAGER
++#define FABLE_RETAIL_VT_CENGINEPRIMITIVEATTACHMENTMANAGER
++#endif
+ #define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER
+ #define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_LIST
+ #include "engine/CEnginePrimitiveAttachmentManager.h"

@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0600.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0600.cpp
+@@ -20,7 +20,10 @@
+ public:
+     CMovableResource() { }
+     virtual ~CMovableResource() { }
+-    virtual void RelocateData(long offset, void* oldBase, void* newBase, long size) = 0;
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++    
+ };
+ 
+ class C4DVector { public: float X, Y, Z, W; };
+@@ -56,7 +59,8 @@
+ 
+     CParticleSimulation();
+     virtual ~CParticleSimulation();
+-    virtual void RelocateData(long offset, void* oldBase, void* newBase, long size);   // 0x00ADFC60
++    virtual void RelocateData(long, void*, void*, long);
++    
+     void Clear();                                           // 0x00ADF1E0
+ };
+ 

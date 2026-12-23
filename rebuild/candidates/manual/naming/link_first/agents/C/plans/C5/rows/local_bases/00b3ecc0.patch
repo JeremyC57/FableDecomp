@@ -1,0 +1,73 @@
+--- a/rebuild/src/compiled/00/b3/CStaticMapBankFile_CStaticMapBankFile_00b3ecc0.cpp
++++ b/rebuild/src/compiled/00/b3/CStaticMapBankFile_CStaticMapBankFile_00b3ecc0.cpp
+@@ -5,15 +5,65 @@
+ // Vtable 0x012A1EE4 is CStaticMapBankFile (rtti-vtables.tsv); the manifest module
+ // CCombatAbilityUseProjectileWeaponDef is a propagated label and wrong.
+ // Shape: `push esi ; mov esi,ecx ; call base ; push 1 ; mov ecx,esi ; mov [esi],vtable ; call setter ; mov eax,esi`.
+-struct CBankFile_Retail {              // engine/CBankFile.h exists but is not used: the retail base is 0x118 bytes; only its ctor and the empty setter are used
+-    virtual void v00();
++// Types that the virtual functions below name (declarations only)
++class CBankFileDataTypeCount;
++class CBankStateBlock;
++class CCharString;
++class CDataOutputStream;
++class CDateAndTime;
++class CWideString;
++template<class> class CArray;
++template<class> class CCountedPointer;
++class CBaseClassNonCopyable {
++public:
++    virtual ~CBaseClassNonCopyable() { }
++    CBaseClassNonCopyable() { }
++};
++struct CBankFile : public CBaseClassNonCopyable {              // engine/CBankFile.h exists but is not used: the retail base is 0x118 bytes; only its ctor and the empty setter are used
++    virtual ~CBankFile();
++    virtual bool OpenReadOnly(const CCharString&, unsigned long);
++    virtual void OpenReadWrite(const CCharString&, unsigned long, unsigned long);
++    virtual bool OpenFileReadOnly(const CWideString&, unsigned long);
++    virtual void OpenFileReadWrite(const CWideString&, unsigned long, unsigned long);
++    virtual void Close();
++    virtual void AddEntryMultipleFiles(const CCharString&, unsigned long, const CArray<CCharString>&, const CCountedPointer<CBankStateBlock>);
++    virtual void Update();
++protected:
++    virtual unsigned long GetDataFormatVersion() = 0;
++    virtual unsigned long AdjustUpdateEntries();
++    virtual void NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&);
++    virtual void NotifyBankOpened();
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryUpdated(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void NotifyPostEntriesLoaded();
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++    virtual bool IsDiskFile(unsigned long, unsigned long);
++    virtual CDateAndTime GetLastModifiedTime(const CCharString&);
++    virtual CCharString GetEnumerationType(unsigned long) const;
++public:
++
+     unsigned char _body[0x118 - 4];
+-    CBankFile_Retail();                                // 0x009D5F80
++    CBankFile();                                // 0x009D5F80
+     void SetIsStaticMap(bool isStaticMap);      // 0x009D5230 (empty body: `ret 4`)
+ };
+ 
+-class CStaticMapBankFile : public CBankFile_Retail { public:
+-    virtual void v00();                         // own vtable 0x012A1EE4
++class CBankFileAsync : public CBankFile {
++public:
++    virtual ~CBankFileAsync() { }
++    virtual bool OpenReadOnly(const CCharString&, unsigned long);
++    virtual void OpenReadWrite(const CCharString&, unsigned long, unsigned long);
++    virtual bool OpenFileReadOnly(const CWideString&, unsigned long);
++    virtual void OpenFileReadWrite(const CWideString&, unsigned long, unsigned long);
++    virtual void Close();
++public:
++    CBankFileAsync() { }
++protected:
++    unsigned char _bodyCBankFileAsync[0x70];
++};
++class CStaticMapBankFile : public CBankFileAsync { public:
++    virtual unsigned long GetDataFormatVersion();
++
+     CStaticMapBankFile();
+ };
+ 

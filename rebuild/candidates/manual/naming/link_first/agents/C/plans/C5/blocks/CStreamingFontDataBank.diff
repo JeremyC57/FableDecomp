@@ -1,0 +1,39 @@
+--- a/rebuild/include/engine/CStreamingFontDataBank.h
++++ b/rebuild/include/engine/CStreamingFontDataBank.h
+@@ -1,2 +1,36 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CSTREAMINGFONTDATABANK
++#ifndef FABLE_ENGINE_CSTREAMINGFONTDATABANK_H
++#define FABLE_ENGINE_CSTREAMINGFONTDATABANK_H
++#include "rebuild_abi.h"
++class CBankStateBlock;
++class CCharString;
++class CDataOutputStream;
++class CDateAndTime;
++template<class> class CArray;
++template<class> class CCountedPointer;
++#ifndef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#endif
++#ifndef FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
++#endif
++#include "engine/CBankFileAsync.h"
++class CStreamingFontDataBank : public CBankFileAsync {
++public:
++    virtual ~CStreamingFontDataBank();                                                                                       // slot 0 0x00A5FA30
++    virtual void Close();                                                                                                    // slot 5 0x00A5F420
++protected:
++    virtual unsigned long GetDataFormatVersion();                                                                            // slot 8 0x00A5EE90
++    virtual unsigned long AdjustUpdateEntries();                                                                             // slot 9 0x00A5EEA0
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);                                        // slot 12 0x00A5F430
++    virtual void NotifyEntryRemoved(unsigned long);                                                                          // slot 14 0x00A5F0B0
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&); // slot 16 0x00A5F0F0
++    virtual bool IsDiskFile(unsigned long, unsigned long);                                                                   // slot 17 0x00A5F9C0
++    virtual CDateAndTime GetLastModifiedTime(const CCharString&);                                                            // slot 18 0x00A5F9D0
++    virtual CCharString GetEnumerationType(unsigned long) const;                                                             // slot 19 0x00A5EF10
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CSTREAMINGFONTDATABANK_H
+ #define FABLE_ENGINE_CSTREAMINGFONTDATABANK_H

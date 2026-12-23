@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/9c/CACompressor_scalardeletingdestructor_009c6f40.cpp
++++ b/rebuild/src/compiled/00/9c/CACompressor_scalardeletingdestructor_009c6f40.cpp
+@@ -15,7 +15,16 @@
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+ #include "engine/CArray.h"
+-class CACompressor : public CBaseClass {                  // 0x1c bytes
++// Types that the virtual functions below name (declarations only)
++class CCompressionInfo;
++class CACompressor : public CBaseClass {
++public:
++    virtual void CompressAsImage(void*, unsigned long, void*, unsigned long, long, long, long, CCompressionInfo&);
++    virtual void Compress(void*, unsigned long, void*, unsigned long, CCompressionInfo&);
++    virtual void Decompress(void*, unsigned long, void*, unsigned long, CCompressionInfo&);
++    virtual void SetQuality(float);
++private:
++                  // 0x1c bytes
+ public:
+     void*                      Workspace;                     // +0x04
+     unsigned long              WorkspaceSize;                 // +0x08

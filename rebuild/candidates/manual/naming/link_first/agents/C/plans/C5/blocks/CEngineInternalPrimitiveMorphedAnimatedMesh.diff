@@ -1,0 +1,26 @@
+--- a/rebuild/include/engine/CEngineInternalPrimitiveMorphedAnimatedMesh.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveMorphedAnimatedMesh.h
+@@ -1,2 +1,23 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMORPHEDANIMATEDMESH
++#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMORPHEDANIMATEDMESH_H
++#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMORPHEDANIMATEDMESH_H
++#include "rebuild_abi.h"
++class CEngineInternalPrimitiveMorphInfo;
++class CEnginePrimitive;
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
++#endif
++#include "engine/CEngineInternalPrimitiveAnimatedMesh.h"
++class CEngineInternalPrimitiveMorphedAnimatedMesh : public CEngineInternalPrimitiveAnimatedMesh {
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BD2B70
++    virtual CEngineInternalPrimitiveMorphInfo* GetMorphInfo();                                                               // slot 32 0x00BD9A30
++    // the destructor is implicit (compiler-made in the PDBs)
++public:   // members: size only
++    unsigned char _body[0x58];
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMORPHEDANIMATEDMESH_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMORPHEDANIMATEDMESH_H

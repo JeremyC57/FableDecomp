@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f70.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f70.cpp
+@@ -11,6 +11,9 @@
+ // Callees: std::_List_base<CEngineInternalAttachedPrimitiveInfo, std::allocator<...> >::clear 0x00B3A760, free 0x00BFEA14,
+ //   ??1CEngineComponent@@UAE@XZ 0x00B59730, ??1CBaseClassNonCopyable@@MAE@XZ 0x0099A300.
+ // Header: engine/CEnginePrimitiveAttachmentManager.h (FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_LIST, new).
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEATTACHMENTMANAGER
++#define FABLE_RETAIL_VT_CENGINEPRIMITIVEATTACHMENTMANAGER
++#endif
+ #define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER
+ #define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_LIST
+ #include "engine/CEnginePrimitiveAttachmentManager.h"

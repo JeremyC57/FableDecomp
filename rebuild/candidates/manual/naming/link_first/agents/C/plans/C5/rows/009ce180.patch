@@ -1,0 +1,53 @@
+--- a/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009ce180.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009ce180.cpp
+@@ -20,6 +20,14 @@
+ #include "engine/CBaseClassNonCopyable.h"                   // ~CBaseClassNonCopyable 0x0099A300
+ #include "engine/CCountedPointer.h"
+ class CCharStringData;
++// Types that the virtual functions below name (declarations only)
++class CBankFileDataTypeCount;
++class CBankStateBlock;
++class CDataOutputStream;
++class CDateAndTime;
++class CWideString;
++template<class> class CArray;
++template<class> class CCountedPointer;
+ class CCharString { public:
+     ~CCharString();                                                      // 0x0099EAE0
+     bool operator<(const CCharString&) const;
+@@ -183,12 +191,29 @@
+ 
+ class CBankFile : public CBaseClassNonCopyable { public:    // vtable 0x0129B54C, 0x110 bytes
+     class CRuntimeData { public: unsigned long Data[3]; };
+-    virtual ~CBankFile();                                                           // slot 0
+-    virtual bool OpenReadOnly(const CCharString& bankHandle, unsigned long flags);  // slot 1
+-    virtual void OpenReadWrite(const CCharString& bankHandle, unsigned long flags, unsigned long alignment);   // slot 2
+-    virtual bool OpenFileReadOnly(const CWideString& filename, unsigned long flags);                          // slot 3
+-    virtual void OpenFileReadWrite(const CWideString& filename, unsigned long flags, unsigned long alignment); // slot 4
+-    virtual void Close();                                                           // slot 5
++    virtual ~CBankFile();
++    virtual bool OpenReadOnly(const CCharString&, unsigned long);
++    virtual void OpenReadWrite(const CCharString&, unsigned long, unsigned long);
++    virtual bool OpenFileReadOnly(const CWideString&, unsigned long);
++    virtual void OpenFileReadWrite(const CWideString&, unsigned long, unsigned long);
++    virtual void Close();
++    virtual void AddEntryMultipleFiles(const CCharString&, unsigned long, const CArray<CCharString>&, const CCountedPointer<CBankStateBlock>);
++    virtual void Update();
++protected:
++    virtual unsigned long GetDataFormatVersion() = 0;
++    virtual unsigned long AdjustUpdateEntries();
++    virtual void NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&);
++    virtual void NotifyBankOpened();
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryUpdated(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void NotifyPostEntriesLoaded();
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++    virtual bool IsDiskFile(unsigned long, unsigned long);
++    virtual CDateAndTime GetLastModifiedTime(const CCharString&);
++    virtual CCharString GetEnumerationType(unsigned long) const;
++public:
++    
+     unsigned long Size;                                     // +0x04
+     CArray<CCharString> Symbols;                            // +0x08
+     CArray<unsigned long> Checksums;                        // +0x14

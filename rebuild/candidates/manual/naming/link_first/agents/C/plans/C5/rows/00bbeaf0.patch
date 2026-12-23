@@ -1,0 +1,63 @@
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleSpriteTrailGroup_CEnginePrimitiveManagerParticleSpriteTrailGroup_00bbeaf0.cpp
+@@ -18,6 +18,7 @@
+ // Name fix (NF189, 2026-11-20, q4566): the row-local CVertexShaderArray / _Vector_base / allocator stand-ins are replaced by the
+ // shared STLport vector<CVertexShader> (stlport/fable_containers.h); its one-argument resize 0x00B6CBD0 is declared only
+ // (FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL), as the stand-in's was.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -32,7 +33,35 @@
+ struct CEngineSceneArray;
+ template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+ class CEngineScene;
+-class CEnginePrimitiveManager { public:                   // 0x0c bytes
++#include "engine/CEnginePrimitiveRenderUtil.h"
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
++class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType) = 0;
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const = 0;
++    virtual void FrameStart();
++    virtual void FrameEnd();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) = 0;
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++    virtual void RenderNonsortedPrimitives();
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
++private:
++ public:                   // 0x0c bytes
+     virtual ~CEnginePrimitiveManager();
+     unsigned char _body[0x8];
+     CEnginePrimitiveManager(CArray<CEngineScene*>& scenes);   // 0x00BACDB0
+@@ -40,7 +69,14 @@
+ class CEnginePrimitiveManagerSpriteTrails;
+ #include "engine/CCountedPointer.h"
+ 
+-class CEnginePrimitiveManagerParticleSpriteTrailGroup : public CEnginePrimitiveManager { public:   // vtable 0x012A5D94
++class CEnginePrimitiveManagerParticleSpriteTrailGroup : public CEnginePrimitiveManager {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);
++private:
++ public:   // vtable 0x012A5D94
+     std::vector<CVertexShader> VertexShadersSpriteTrailPointLights;   // +0x0c
+     CVertexShader      VertexShaderDisplacement;   // +0x18
+     CPixelShader       PixelShader;                // +0x20

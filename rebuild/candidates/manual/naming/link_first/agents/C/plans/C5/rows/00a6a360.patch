@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/a6/CTextureManager_CTextureManager_00a6a360.cpp
++++ b/rebuild/src/compiled/00/a6/CTextureManager_CTextureManager_00a6a360.cpp
+@@ -20,8 +20,11 @@
+     virtual void v00();
+     protected: CBaseClassNonCopyable(); public:                   // 0x0099A2F0
+ };
+-class CResourceList { public:                         // vtable 0x0129C808, 0x3c bytes
+-    virtual void v00();
++#include "engine/CFailedAllocationHandler.h"
++class CResourceList : public CFailedAllocationHandler { public:                         // vtable 0x0129C808, 0x3c bytes
++    virtual ~CResourceList();
++    virtual bool HandleFailedAllocation(unsigned long);
++
+     unsigned char _body[0x3c - 4];
+     CResourceList();                           // 0x009FC570
+ };
+@@ -54,7 +57,7 @@
+     unsigned long                 MaxSize;      // +0x40
+     long                          PoolIndex;    // +0x44
+     CArray<CIVCountedPointer>     Textures;     // +0x48
+-    virtual void v00();
++
+     CPreallocTexturePool() : CResourceList(), Count(0), MaxSize(0), PoolIndex(-1), Textures(0) { }
+ };
+ class CTextureManager : public CBaseClassNonCopyable { public:   // vtable 0x0129DC5C

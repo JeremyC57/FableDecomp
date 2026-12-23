@@ -1,0 +1,114 @@
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babb50.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CEnginePrimitiveManagerRepeatedZSprites_00babb50.cpp
+@@ -31,6 +31,7 @@
+ //   overlay opt-in _ALLOCATEDEPTHBUFFERSURFACE; Ego_r.pdb spellings AllocteMemoryPage (sic) / AllocateTexture / AllocateDepthBufferSurface taking
+ //   C2DExtentsI / CPixelFormat by reference, ESurfaceMultisampleType); the local CPixelFormat / C2DCoordI / _D3DFORMAT moved to
+ //   engine/CPixelFormat.h (FABLE_RETAIL_CPIXELFORMAT: the 8,8,8,8 format is the header's no -1 store constructor), C2DExtentsI.h, Direct3D9Types.h.
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+ #define FABLE_RETAIL_CPIXELFORMAT
+ #define FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_TEXTURES
+@@ -50,6 +51,18 @@
+ struct CEngineSceneArray;
+ template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
+ class CEngineScene;
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++enum EEnginePrimitiveType;
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++namespace NEngineShadowRenderer { class CShadowSceneContext; }
+ class CBaseClassNonCopyable {
+ protected:
+     virtual ~CBaseClassNonCopyable();   // 0x0099A300
+@@ -63,7 +76,14 @@
+         : PosScaleX(1.0f), PosScaleY(1.0f), PosScaleZ(1.0f), PosScaleW(1.0f),
+           PosBiasX(0.0f), PosBiasY(0.0f), PosBiasZ(0.0f), PosBiasW(0.0f) { }
+ };
+-struct CVertexBufferBase : CBaseClassNonCopyable {                 // 0x34 bytes
++struct CVertexBufferBase : CBaseClassNonCopyable {
++private:
++    virtual unsigned char* DoLock(unsigned long, unsigned long, unsigned long) = 0;
++    virtual void DoUnlock() = 0;
++    virtual bool DoIsBusy() const = 0;
++    virtual unsigned long DoSizeof() const = 0;
++public:
++                 // 0x34 bytes
+     IDirect3DVertexBuffer9*  PVertexBuffer;        // +0x04
+     unsigned long            Length;               // +0x08
+     long                     Type;                 // +0x0c
+@@ -72,7 +92,14 @@
+     CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
+ };
+ class CVertexBufferWin32 : public CVertexBufferBase { public:    // vtable 0x0129BA20
+-    virtual void VSlot1();
++    virtual ~CVertexBufferWin32();
++private:
++    virtual unsigned char* DoLock(unsigned long, unsigned long, unsigned long);
++    virtual void DoUnlock();
++    virtual bool DoIsBusy() const;
++    virtual unsigned long DoSizeof() const;
++public:
++
+     CVertexBufferWin32()
+     {
+         PVertexBuffer = 0;
+@@ -106,9 +133,35 @@
+ class CEngineInternalPrimitiveRepeatedZSprite;
+ class C3DMeshInfo;
+ 
+-struct CEnginePrimitiveManagerOcclusionBase {      // 0x20 bytes
++class CEnginePrimitiveRenderUtil {
++public:
++    virtual ~CEnginePrimitiveRenderUtil() { }
++    CEnginePrimitiveRenderUtil() { }
++};
++class CEnginePrimitiveManager : public CEnginePrimitiveRenderUtil {
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType) = 0;
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const = 0;
++    virtual void FrameStart();
++    virtual void FrameEnd();
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) = 0;
++    virtual ERendered RenderPrimitiveToShadowBuffer(CEngineInternalPrimitiveBase&);
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase&, const C3DVector&, unsigned long);
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++    virtual void RenderNonsortedPrimitives();
++    virtual void AddStaticShadowData(CEngineInternalPrimitiveBase&, NEngineShadowRenderer::CShadowSceneContext&);
++public:
++    CEnginePrimitiveManager() { }
++protected:
++    unsigned char _bodyCEnginePrimitiveManager[0x8];
++};
++struct CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager {
++    virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
++      // 0x20 bytes
+     virtual ~CEnginePrimitiveManagerOcclusionBase();
+-    unsigned char _body[0x1c];
++    unsigned char _body[0x14];
+     CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>& scenes);   // 0x00B90270
+     void RegisterEnable(const CCharString& name);  // 0x00BACD80
+ };
+@@ -131,6 +184,14 @@
+     C3DMeshInfo*       CurrentRenderedMesh;        // +0xc0
+     CEnginePrimitiveManagerRepeatedZSprites(CArray<CEngineScene*>& scenes);
+     virtual ~CEnginePrimitiveManagerRepeatedZSprites();
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;
++private:
++    virtual void FrameEnd();
++public:
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);
++    virtual void RenderNonsortedPrimitives();
+ private:
+     void BuildBuffers();                           // 0x00BAA6A0 (Ego_r.pdb + FableWin.pdb ?BuildBuffers@CEnginePrimitiveManagerRepeatedZSprites@@AAEXXZ, private)
+ };

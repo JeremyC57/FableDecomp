@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_CHandleBasedMemoryPool_00a02db0.cpp
++++ b/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_CHandleBasedMemoryPool_00a02db0.cpp
+@@ -26,7 +26,6 @@
+ 
+ #include "engine/CArray.h"
+ 
+-
+ class CFailedAllocationHandler;
+ struct _RTL_CRITICAL_SECTION_DEBUG;
+ struct _RTL_CRITICAL_SECTION {                              // winnt.h, 0x18
+@@ -48,6 +47,12 @@
+     };
+     CHandleBasedMemoryPool();
+     virtual ~CHandleBasedMemoryPool();
++protected:
++    virtual void MoveResource(void*, long, void*, void*, unsigned long);
++    virtual bool CanMoveResource(void*, long);
++    virtual void ValidateResource(void*);
++public:
++
+     void Uninitialise();                                    // 0x00A02190
+     void*                     Buffer;                       // +0x04
+     void*                     UnalignedBuffer;              // +0x08

@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c670.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_CMemoryBlock_00a5c670.cpp
+@@ -8,15 +8,20 @@
+ void __fastcall DeallocateAligned_009f2b20(void* block);   // 0x009F2B20
+ 
+ class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+-    virtual void Destroy(int flags);
+-    virtual void Delete();
++    
++    void Destroy(int flags);
++    virtual ~CIVCountedPointeeBase() { }
++    virtual void Delete() const;
++    
+     unsigned long IVRefCount;                      // +0x04
+     CIVCountedPointeeBase() : IVRefCount(1) { }
+-    ~CIVCountedPointeeBase() { }                   // inline: the vtable store
++    
+ };
+ 
+ namespace CSimpleMemoryPool {
+-struct CMemoryBlock : CIVCountedPointeeBase {      // vtable 0x0129D568
++struct CMemoryBlock : CIVCountedPointeeBase {
++    virtual ~CMemoryBlock();
++      // vtable 0x0129D568
+     void*         m_pData;                         // +0x08
+     bool          m_owned;                         // +0x0c
+     unsigned long m_size;                          // +0x10

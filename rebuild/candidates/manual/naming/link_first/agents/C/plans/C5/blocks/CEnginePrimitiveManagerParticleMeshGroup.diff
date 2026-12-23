@@ -1,0 +1,39 @@
+--- a/rebuild/include/engine/CEnginePrimitiveManagerParticleMeshGroup.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerParticleMeshGroup.h
+@@ -1,2 +1,15 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEMESHGROUP
++#ifndef FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#endif
++#ifndef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#endif
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEMESHGROUP_CLASS
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEMESHGROUP_CLASS
++#endif
++#undef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEMESHGROUP
++#endif
+ #ifndef FABLE_ENGINE_CENGINEPRIMITIVEMANAGERPARTICLEMESHGROUP_H
+ #define FABLE_ENGINE_CENGINEPRIMITIVEMANAGERPARTICLEMESHGROUP_H
+@@ -64,5 +77,20 @@
+ // CEnginePrimitiveManager pure-virtual overrides (Ego_r.pdb names). Members opaque. Needs FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS.
+ #include "engine/CEnginePrimitiveManagerMeshBase.h"
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEMESHGROUP
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++#include "engine/EEnginePrimitiveType.h"
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++#endif
+ class CEnginePrimitiveManagerParticleMeshGroup : public CEnginePrimitiveManagerMeshBase {
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEMESHGROUP
++public:
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType);                                              // slot 5 0x00BC25F0
++private:
++#endif
+ public:
+     CEnginePrimitiveManagerParticleMeshGroup(CArray<CEngineScene*>& scenes);   // 0x00BC34D0

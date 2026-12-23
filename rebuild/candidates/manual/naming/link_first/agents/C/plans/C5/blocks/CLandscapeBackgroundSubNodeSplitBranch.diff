@@ -1,0 +1,31 @@
+--- a/rebuild/include/engine/CLandscapeBackgroundSubNodeSplitBranch.h
++++ b/rebuild/include/engine/CLandscapeBackgroundSubNodeSplitBranch.h
+@@ -1,2 +1,28 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODESPLITBRANCH
++#ifndef FABLE_ENGINE_CLANDSCAPEBACKGROUNDSUBNODESPLITBRANCH_H
++#define FABLE_ENGINE_CLANDSCAPEBACKGROUNDSUBNODESPLITBRANCH_H
++#include "rebuild_abi.h"
++class CLandscapeBackgroundTreeNode;
++enum LANDSCAPE_EDGE_STRIP_SIDE;
++#ifndef FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODEBASE
++#define FABLE_RETAIL_VT_CLANDSCAPEBACKGROUNDSUBNODEBASE
++#endif
++#include "engine/CLandscapeBackgroundSubNodeBase.h"
++class CLandscapeBackgroundSubNodeSplitBranch : public CLandscapeBackgroundSubNodeBase {
++public:
++    virtual void RelocateData(long, void*, void*, long);                                                                     // slot 1 0x00BF8CD0
++    virtual bool IsPatch();                                                                                                  // slot 4 0x00BF8CC0
++    virtual void UpdateTesselation();                                                                                        // slot 5 0x00BF6C80
++    virtual void InvalidateEdge(long, long, long, LANDSCAPE_EDGE_STRIP_SIDE);                                                // slot 6 0x00BF6CD0
++    virtual void OnPostRelocation();                                                                                         // slot 7 0x00BF6D10
++    virtual void OnPostParentRelocation(CLandscapeBackgroundTreeNode*);                                                      // slot 8 0x00BF6D30
++    // the destructor is implicit (compiler-made in the PDBs)
++public:   // members: flat class of this header
++    unsigned char LeftBranch[0xf0];                          // +0x04 CLandscapeBackgroundTreeNode
++    unsigned char RightBranch[0xf0];                         // +0xf4 CLandscapeBackgroundTreeNode
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CLANDSCAPEBACKGROUNDSUBNODESPLITBRANCH_H
+ #define FABLE_ENGINE_CLANDSCAPEBACKGROUNDSUBNODESPLITBRANCH_H

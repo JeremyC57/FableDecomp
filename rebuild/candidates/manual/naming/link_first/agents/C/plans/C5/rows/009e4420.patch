@@ -1,0 +1,50 @@
+--- a/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e4420.cpp
++++ b/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e4420.cpp
+@@ -20,16 +20,45 @@
+ #include "engine/CMaintainedEvent.h"
+ #include "stlport/fable_containers.h"
+ class CInputManager;
++// Types that the virtual functions below name (declarations only)
++class C2DVector;
++class CInputEvent;
++class CInputEventScanInfo;
+ class CJoystick {
+ public:
+-    virtual void v00();
++public:
++    class CActiveRumble;
++    class CInitRumble;
++public:
++protected:
++    virtual bool EventScanStart(CInputEventScanInfo*, CInputEvent*) const;
++    virtual bool EventScanNext(CInputEventScanInfo*, CInputEvent*) const;
++    virtual void EventScanEnd(CInputEventScanInfo*) const;
++    virtual float GetXAxis() = 0;
++    virtual float GetYAxis() = 0;
++    virtual float GetXAxis2() = 0;
++    virtual float GetYAxis2() = 0;
++public:
++    virtual void SetAxes(const C2DVector&) = 0;
++    virtual long GetJoystickDeviceNumber() const = 0;
++    virtual ~CJoystick();
++    virtual void Update();
++    virtual void UpdateInsertionsAndRemovals(unsigned long, unsigned long);
++    virtual bool SetExclusiveMode(bool);
++    virtual CJoystick::CActiveRumble* GetRumbleWithID(long) = 0;
++    virtual const CJoystick::CActiveRumble* PeekRumbleWithID(long) const = 0;
++    virtual void Clear();
++    virtual void SetHasInputFocus(bool);
++    virtual void AddRumble(long, const CJoystick::CInitRumble&, bool) = 0;
++    virtual void ClearAllRumbles() = 0;
++
+     CInputEvent          EventStore[64];           // +0x04
+     CInputManager*       InputManager;             // +0xd04
+     bool                 ExclusiveMode;            // +0xd08
+     std::list<CMaintainedEvent> MaintainedEventsList;     // +0xd0c
+     long                 NoStoredEvents;           // +0xd10
+     long                 NoEventScansRunning;      // +0xd14
+-    ~CJoystick();
++    
+ };
+ 
+ CJoystick::~CJoystick()

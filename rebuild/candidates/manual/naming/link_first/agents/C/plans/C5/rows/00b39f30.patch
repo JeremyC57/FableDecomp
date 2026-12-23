@@ -1,0 +1,50 @@
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f30.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveAttachmentManager_CEnginePrimitiveAttachmentManager_00b39f30.cpp
+@@ -13,15 +13,33 @@
+ // built in a local and the member assigned last.
+ #include <stdlib.h>
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ struct CBaseClassNonCopyable {
+-    virtual void v00();
++    virtual ~CBaseClassNonCopyable();
+ protected:
+     CBaseClassNonCopyable();                     // 0x0099A2F0 ??0CBaseClassNonCopyable@@IAE@XZ (protected)
+ public:
+ };
+ 
+ class CEngineComponent { public:                       // vtable 0x012A2544
+-    virtual void v00();
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     long GlobalPointerAddress;                                   // +0x04
+     bool m_enabled;                             // +0x08
+     bool KeepAlive;                                   // +0x09
+@@ -52,7 +70,10 @@
+ 
+ class CEnginePrimitiveAttachmentManager : public CBaseClassNonCopyable, public CEngineComponent { public:
+     CRetailSTLportList<CEngineInternalAttachedPrimitiveInfo> AttachedPrimitives;   // +0x10
+-    virtual void v01();
++    virtual ~CEnginePrimitiveAttachmentManager();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual unsigned long PeekSceneFilterFlags() const;
++
+     CEnginePrimitiveAttachmentManager();
+ };
+ 

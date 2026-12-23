@@ -1,0 +1,108 @@
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_CPSCUpdateNormal_00b0c9c0.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_CPSCUpdateNormal_00b0c9c0.cpp
+@@ -15,6 +15,24 @@
+ //   (`head = 0 ; node = malloc(16) ; node->next = node->prev = node ; head = node`).
+ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+ 
++// Types that the virtual functions below name (declarations only)
++class C3DBoundingSphere;
++class C3DVector;
++class CCharString;
++class CDataInputStream;
++class CDataOutputStream;
++class CEnginePrimitiveHandle;
++class CEnginePrimitivePrepareInfo;
++class CIEngine;
++class CPersistContext;
++class CSymbolMap;
++namespace NParticleEngine { template<class, class> class CParticleUpdateParameters; }
++namespace NParticleEngine { class CEmitterDatabaseSerialiseInfo; }
++namespace NParticleEngine { class CPSCBase; }
++namespace NParticleEngine { class CParticleSystem; }
++namespace NParticleEngine { class CParticleSystemCost; }
++namespace NParticleEngine { enum EPSCSubType; }
++namespace NParticleEngine { enum EPSCType; }
+ struct CBaseClassNonCopyable {
+     protected:
+     virtual ~CBaseClassNonCopyable();
+@@ -32,7 +50,46 @@
+ namespace NParticleEngine {
+ class CParticleSystem;
+ 
+-class CPSCBase : public CBaseClassNonCopyable { public:          // vtable 0x0129F3F4
++template<class TKey, class TParam> class CParticleUpdateParamCallback : public CBaseClassNonCopyable {
++public:
++    virtual bool GetUpdateParam(C3DVector&, unsigned long, float, bool, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, unsigned long);
++public:
++    CParticleUpdateParamCallback() { }
++};
++class CPSCBase : public CParticleUpdateParamCallback<unsigned long, unsigned long> {
++public:
++    virtual NParticleEngine::CPSCBase* DatabaseClone() const = 0;
++    virtual CCharString GetClassTypeName() const = 0;
++    virtual NParticleEngine::EPSCType GetComponentType() const = 0;
++    virtual NParticleEngine::EPSCSubType GetComponentSubType() const = 0;
++    virtual CCharString GetGUIName() const = 0;
++    virtual void OnCreate();
++    virtual void StartUpdate(const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&);
++    virtual void Update(NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, bool&);
++    virtual void CollectUpdateParameters(NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, const unsigned long&);
++    virtual void TransferUpdateParametersToDialog(const CSymbolMap&);
++    virtual void UpdateAddParticle(NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, C3DVector, C3DVector, float);
++    virtual void PreparePrimitives(const float, const CEnginePrimitivePrepareInfo&, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&);
++    virtual void InterpolateTo(const NParticleEngine::CPSCBase&, const float) = 0;
++    virtual void ReadBinary(CDataInputStream&) = 0;
++    virtual void WriteBinary(CDataOutputStream&) const = 0;
++    virtual void DatabaseSerialise(CPersistContext&, const NParticleEngine::CEmitterDatabaseSerialiseInfo&);
++    virtual void DatabaseCopy(const NParticleEngine::CPSCBase&) = 0;
++    virtual bool AddToBoundingSphere(C3DBoundingSphere&, const float, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&);
++    virtual void GetComponentCost(NParticleEngine::CParticleSystemCost&, const NParticleEngine::CParticleSystem&, const float, const float) = 0;
++    virtual bool GetParticleLifeSecs(float&);
++    virtual bool GetNumberOfParticles(float&, const float);
++    virtual bool GetDecalLifeSecs(float&);
++    virtual bool GetNumberOfDecals(float&, const float);
++    virtual void EnterTimelineEnd();
++    virtual long GetParticleCount();
++    virtual long GetDecalCount();
++    virtual bool Initialise(CIEngine*, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&);
++    virtual void ClearAllPrimitives(CIEngine*, CEnginePrimitiveHandle&);
++    virtual bool GetUserPoint(C3DVector&) const;
++    virtual float GetApproximateSplineLength();
++private:
++ public:          // vtable 0x0129F3F4
+     CParticleSystem* ParticleSystem;               // +0x04
+     bool             UpdateStarted : 1;            // +0x08 bit 0
+     bool             Initialised : 1;              // +0x08 bit 1
+@@ -52,7 +109,31 @@
+     }
+ };
+ 
+-class CPSCUpdateNormal : public CPSCBase { public:               // vtable 0x0129FC1C
++class CPSCUpdateNormal : public CPSCBase {
++public:
++    virtual ~CPSCUpdateNormal();
++    virtual bool GetUpdateParam(C3DVector&, unsigned long, float, bool, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, unsigned long);
++    virtual NParticleEngine::CPSCBase* DatabaseClone() const;
++    virtual CCharString GetClassTypeName() const;
++    virtual NParticleEngine::EPSCType GetComponentType() const;
++    virtual NParticleEngine::EPSCSubType GetComponentSubType() const;
++    virtual CCharString GetGUIName() const;
++    virtual void Update(NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, bool&);
++    virtual void CollectUpdateParameters(NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, const unsigned long&);
++    virtual void UpdateAddParticle(NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, C3DVector, C3DVector, float);
++    virtual void PreparePrimitives(const float, const CEnginePrimitivePrepareInfo&, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&);
++    virtual void InterpolateTo(const NParticleEngine::CPSCBase&, const float);
++    virtual void ReadBinary(CDataInputStream&);
++    virtual void WriteBinary(CDataOutputStream&) const;
++    virtual void DatabaseSerialise(CPersistContext&, const NParticleEngine::CEmitterDatabaseSerialiseInfo&);
++    virtual void DatabaseCopy(const NParticleEngine::CPSCBase&);
++    virtual void GetComponentCost(NParticleEngine::CParticleSystemCost&, const NParticleEngine::CParticleSystem&, const float, const float);
++    virtual bool GetParticleLifeSecs(float&);
++    virtual long GetParticleCount();
++    virtual long GetDecalCount();
++    virtual bool Initialise(CIEngine*, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&);
++private:
++ public:               // vtable 0x0129FC1C
+     unsigned long FadeInEndInteger : 10;           // +0x0c
+     unsigned long FadeOutBeginInteger : 10;
+     unsigned long UseParticleLifeSecs : 1;

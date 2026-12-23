@@ -1,0 +1,72 @@
+--- a/rebuild/src/compiled/00/ab/CMouseDX_CMouseDX_00ab5d00.cpp
++++ b/rebuild/src/compiled/00/ab/CMouseDX_CMouseDX_00ab5d00.cpp
+@@ -15,6 +15,9 @@
+ // LMBOn/MMBOn/RMBOn/Filtering +0x4848, LastUpdateMovement +0x484c, CursorGraphic +0x4858 (CCountedPointer<CSurface>).
+ // Shape: only InputManagerDX and the CursorGraphic counted pointer are initialisers (stored right after the vptr);
+ // the remaining fields are body assignments in retail's store order around the EmptyEventStore call.
++// Types that the virtual functions below name (declarations only)
++class C2DVector;
++class CSurface;
+ class CInputManager { public: };
+ class CInputManagerDX : public CInputManager { public: };
+ class CSurface;
+@@ -64,8 +67,27 @@
+ 
+ CSystemManager* __fastcall GFGetSystemManager();   // 0x009A4EC0
+ 
+-class CMouse { public:                            // vtable 0x0129DBC4, retail 0x3414 bytes
+-    virtual void v00();
++#include "engine/CBaseClassNonCopyable.h"
++class CMouse : public CBaseClassNonCopyable { public:                            // vtable 0x0129DBC4, retail 0x3414 bytes
++    virtual ~CMouse();
++    virtual void GetPos(C2DVector*) const = 0;
++    virtual const C2DVector& PeekPos() const = 0;
++    virtual C2DVector PeekScreenPos() const = 0;
++    virtual void SetPos(const C2DVector*) = 0;
++    virtual void Update() = 0;
++    virtual bool SetExclusiveMode(bool) = 0;
++    virtual void SetInputOn(bool) = 0;
++    virtual void SetRecentringOn(bool) = 0;
++    virtual bool IsRecentringOn() const = 0;
++    virtual void SetDrawCursor(bool) = 0;
++    virtual bool IsDrawingCursor() const = 0;
++    virtual void SetMouseFiltering(bool) = 0;
++    virtual void SetMouseCursor(const CSurface&) = 0;
++    virtual void SetHasInputFocus(bool);
++    virtual bool IsLMBDown() const = 0;
++    virtual bool IsMMBDown() const = 0;
++    virtual bool IsRMBDown() const = 0;
++
+     unsigned char _events[0x3400];         // +0x04 EventStore (256 CInputEvent)
+     long          NoStoredEvents;          // +0x3404
+     long          NoEventScansRunning;     // +0x3408
+@@ -102,9 +124,27 @@
+     bool                   Filtering;                      // +0x484b
+     C3DVector              LastUpdateMovement;             // +0x484c
+     CCountedPointer<CSurface> CursorGraphic;               // +0x4858
+-    virtual void v00();
++    virtual ~CMouseDX();
++    virtual void GetPos(C2DVector*) const;
++    virtual const C2DVector& PeekPos() const;
++    virtual C2DVector PeekScreenPos() const;
++    virtual void SetPos(const C2DVector*);
++    virtual void Update();
++    virtual bool SetExclusiveMode(bool);
++    virtual void SetInputOn(bool);
++    virtual void SetRecentringOn(bool);
++    virtual bool IsRecentringOn() const;
++    virtual void SetDrawCursor(bool);
++    virtual bool IsDrawingCursor() const;
++    virtual void SetMouseFiltering(bool);
++    virtual void SetMouseCursor(const CSurface&);
++    virtual void SetHasInputFocus(bool);
++    virtual bool IsLMBDown() const;
++    virtual bool IsMMBDown() const;
++    virtual bool IsRMBDown() const;
++
+     CMouseDX(CInputManagerDX& manager, bool exclusiveMode);
+-    bool SetExclusiveMode(bool exclusiveMode);             // 0x00AB5710
++    
+ };
+ 
+ CMouseDX::CMouseDX(CInputManagerDX& manager, bool exclusiveMode)

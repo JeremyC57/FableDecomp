@@ -1,0 +1,53 @@
+--- a/rebuild/include/engine/CNavNavigableLeafNode.h
++++ b/rebuild/include/engine/CNavNavigableLeafNode.h
+@@ -1,2 +1,50 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CNAVNAVIGABLELEAFNODE
++#ifndef FABLE_ENGINE_CNAVNAVIGABLELEAFNODE_H
++#define FABLE_ENGINE_CNAVNAVIGABLELEAFNODE_H
++#include "rebuild_abi.h"
++class C2DVector;
++class CAFile;
++class CANavQuadTreeNode;
++class CNavRegion;
++enum ENavQuadTreeNeighbours;
++enum ENavQuadTreeNodeType;
++template<class, int> class CSmallVector;
++namespace std { template<class, class, class, class> class map; template<class, class> class list; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
++#ifndef FABLE_RETAIL_VT_CANAVQUADTREENODE
++#define FABLE_RETAIL_VT_CANAVQUADTREENODE
++#endif
++#include "engine/CANavQuadTreeNode.h"
++class CNavNavigableLeafNode : public CANavQuadTreeNode {
++public:
++    virtual ~CNavNavigableLeafNode();                                                                                        // slot 0
++    virtual const CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours() const;                                          // slot 2
++    virtual CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours();                                                      // slot 1
++    virtual bool HasNeighbours() const;                                                                                      // slot 3
++    virtual bool IsNeighbourOf(const CANavQuadTreeNode*) const;                                                              // slot 4
++    virtual long GetRegionID() const;                                                                                        // slot 5
++    virtual ENavQuadTreeNodeType GetNodeType() const;                                                                        // slot 6
++    virtual const CNavRegion* GetRegion() const;                                                                             // slot 7
++    virtual unsigned char GetPreferabilityCost() const;                                                                      // slot 8
++protected:
++    virtual const CANavQuadTreeNode* GetLeafNodeAt(const C2DVector&) const;                                                  // slot 11
++    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&);        // slot 12
++    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&); // slot 13
++    virtual bool RemoveRegionZero();                                                                                         // slot 14
++    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const;              // slot 15
++    virtual void SetUpNeighboursWithLeaf(ENavQuadTreeNeighbours, CANavQuadTreeNode*);                                        // slot 16
++    virtual void SetUpNeighbours(ENavQuadTreeNeighbours, CANavQuadTreeNode*);                                                // slot 17
++    virtual void RemoveNeighbours();                                                                                         // slot 19
++    virtual void AddToIndexTable(long&, std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&) const; // slot 20
++    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const; // slot 21
++    virtual void ConvertIndexesToPointers(const std::map<long,CANavQuadTreeNode *,std::less<long>,std::allocator<std::pair<long const ,CANavQuadTreeNode *> > >&); // slot 22
++public:   // members: flat class of this header
++    CNavRegion*   PRegion;                                   // +0x10
++    unsigned char Neighbours[0x8];                           // +0x14 CSmallVector<CANavQuadTreeNode_const_*,8>
++    unsigned char PreferabilityCost;                         // +0x1c
++    unsigned char _pad_0x1d[0x3];                            // +0x1d
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CNAVNAVIGABLELEAFNODE_H
+ #define FABLE_ENGINE_CNAVNAVIGABLELEAFNODE_H

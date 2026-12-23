@@ -1,0 +1,46 @@
+--- a/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e43b0.cpp
++++ b/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e43b0.cpp
+@@ -10,6 +10,9 @@
+ // Shape: the event array is the inlined `dec ebx ; jne` vector-constructor loop; the list is a member object whose inline
+ // constructor nulls the node, mallocs it and links it to itself; the flag is assigned in the body (stored last).
+ extern "C" void* __cdecl malloc(unsigned int size);
++// Types that the virtual functions below name (declarations only)
++class C2DVector;
++class CInputEventScanInfo;
+ class CInputEvent {
+ public:
+     unsigned char _data[0x34];
+@@ -33,7 +36,32 @@
+ class CInputManager;
+ class CJoystick {
+ public:
+-    virtual void v00();
++public:
++    class CActiveRumble;
++    class CInitRumble;
++public:
++protected:
++    virtual bool EventScanStart(CInputEventScanInfo*, CInputEvent*) const;
++    virtual bool EventScanNext(CInputEventScanInfo*, CInputEvent*) const;
++    virtual void EventScanEnd(CInputEventScanInfo*) const;
++    virtual float GetXAxis() = 0;
++    virtual float GetYAxis() = 0;
++    virtual float GetXAxis2() = 0;
++    virtual float GetYAxis2() = 0;
++public:
++    virtual void SetAxes(const C2DVector&) = 0;
++    virtual long GetJoystickDeviceNumber() const = 0;
++    virtual ~CJoystick();
++    virtual void Update();
++    virtual void UpdateInsertionsAndRemovals(unsigned long, unsigned long);
++    virtual bool SetExclusiveMode(bool);
++    virtual CJoystick::CActiveRumble* GetRumbleWithID(long) = 0;
++    virtual const CJoystick::CActiveRumble* PeekRumbleWithID(long) const = 0;
++    virtual void Clear();
++    virtual void SetHasInputFocus(bool);
++    virtual void AddRumble(long, const CJoystick::CInitRumble&, bool) = 0;
++    virtual void ClearAllRumbles() = 0;
++
+     CInputEvent          EventStore[64];           // +0x04
+     CInputManager*       InputManager;             // +0xd04
+     bool                 ExclusiveMode;            // +0xd08

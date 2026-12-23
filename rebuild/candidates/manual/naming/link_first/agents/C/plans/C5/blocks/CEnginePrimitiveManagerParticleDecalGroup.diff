@@ -1,0 +1,51 @@
+--- a/rebuild/include/engine/CEnginePrimitiveManagerParticleDecalGroup.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerParticleDecalGroup.h
+@@ -1,2 +1,11 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP
++#ifndef FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#endif
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP_H
+ #define FABLE_ENGINE_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP_H
+@@ -19,5 +28,22 @@
+ class C3DVector;
+ namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }   // 0x01436E14
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++#include "engine/EEnginePrimitiveType.h"
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++#endif
+ class CEnginePrimitiveManagerParticleDecalGroup : public CEnginePrimitiveManager {
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);                                     // slot 1 0x00BB8690
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;                                                         // slot 2 0x00BB8610
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);         // slot 7 0x00BB6DE0
++private:
++#endif
+ public:
+     CEnginePrimitiveManagerParticleDecalGroup(CArray<CEngineScene*>& scenes);   // 0x00BB6E00
+@@ -25,7 +51,13 @@
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP_OVERRIDES
+     // Nested opt-in (wfE7, row 0x00B33B50 `new`s the class): the three CEnginePrimitiveManager pure-virtual overrides (Ego_r.pdb names).
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP
+     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
++#endif
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP
+     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP
+     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
++#endif
+ #endif
+     // Chunk 2045 (row 0x00BB8EF0): the slot-5 override, Ego_r.pdb / FableWin.pdb

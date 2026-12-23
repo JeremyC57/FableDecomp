@@ -1,0 +1,88 @@
+--- a/rebuild/src/compiled/00/be/CEngineInternalPrimitive2DViewport_CEngineInternalPrimitive2DViewport_00be21f0.cpp
++++ b/rebuild/src/compiled/00/be/CEngineInternalPrimitive2DViewport_CEngineInternalPrimitive2DViewport_00be21f0.cpp
+@@ -11,6 +11,22 @@
+ class CGraphicDataBank;
+ class CEnginePrimitiveHandle;
+ 
++// Types that the virtual functions below name (declarations only)
++class C3DBoundingBox;
++class C3DBoundingSphere;
++class C3DVector;
++class CEngineCamera;
++class CEngineFadeDistance;
++class CEngineInternalPrimitiveOcclusionBase;
++class CEngineMeshEffect;
++class CEnginePersistentPrimitiveBase;
++class CEnginePrimitive;
++class CEnginePrimitiveAnimation;
++class CEnginePrimitivePosition;
++class CMatrix3x4;
++enum EEnginePrimitiveStatIndex;
++template<class> class CIVCountedPointer;
++namespace std { template<class, class, class, class> class map; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
+ class C2DBoxF { public:
+     float TLX, TLY, BRX, BRY;
+     C2DBoxF() { }
+@@ -46,10 +62,42 @@
+     CHandleArray() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
+ };
+ 
+-class CEngineInternalPrimitiveBase {
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "engine/CEnginePersistentPrimitiveBase.h"
++class CEngineInternalPrimitiveBase : public CEnginePersistentPrimitiveBase {
+ public:
+-    virtual void v000();
+-    unsigned char _pad04[0x30];
++    virtual ~CEngineInternalPrimitiveBase();
++    virtual void CollectStats(std::map<unsigned long,unsigned long,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,unsigned long> > >&, EEnginePrimitiveStatIndex, unsigned long) const;
++protected:
++    virtual void NotifyReleased(const CEnginePrimitiveHandle&);
++    virtual bool WasRendered() const;
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);
++    virtual unsigned long AddChildPrimitive(const CEnginePrimitive&, unsigned long);
++    virtual void SetChildPrimitive(unsigned long, const CEnginePrimitive&, unsigned long);
++    virtual void SetChildPrimitive(unsigned long, CEnginePrimitiveHandle&, const CEnginePrimitive&, unsigned long);
++    virtual void GetChildPrimitiveHandle(unsigned long, CEnginePrimitiveHandle&);
++    virtual void ClearChildPrimitive(unsigned long);
++    virtual void ClearAllChildPrimitives();
++    virtual CEnginePersistentPrimitiveBase* GetChildPrimitive(unsigned long);
++    virtual CEngineFadeDistance GetFadeDistance() const;
++    virtual void PostRender();
++    virtual bool GetWorldPosition(C3DVector&);
++    virtual bool GetBoundingBoxTransform(CMatrix3x4&);
++    virtual bool GetBoundingBoxWorldSpace(C3DBoundingBox&);
++    virtual bool GetBoundingSphereWorldSpace(C3DBoundingSphere&);
++    virtual bool GetBoundingSphereRadiusWorldSpace(float&);
++    virtual bool IsInsideFrustum(const CEngineCamera&, bool);
++    virtual bool GetObjectTransform(CMatrix3x4&) const;
++    virtual bool SetObjectTransform(const CMatrix3x4&);
++    virtual void SetAnimation(const CEnginePrimitiveAnimation&);
++    virtual void SetPosition(const CEnginePrimitivePosition&);
++    virtual void SetMeshEffect(const CIVCountedPointer<CEngineMeshEffect>&);
++    virtual bool GetMeshEffect(CIVCountedPointer<CEngineMeshEffect>&) const;
++    virtual CEngineInternalPrimitiveOcclusionBase* GetAsOcclusionPrimitive();
++
++    unsigned char _pad04[0x28];
+     unsigned char Enable : 1;                      // +0x34
+     unsigned char NonPersistent : 1;
+     unsigned char OverrideFadeDistance : 1;
+@@ -67,7 +115,15 @@
+     C2DAlphaMaskInfo AlphaMaskInfo;                // +0x64
+     long             Layer;                        // +0x90 EEngine2DLayer
+     CHandleArray     Primitives;                   // +0x94
+-    virtual void v001();
++    virtual void Update(const CEnginePrimitive&, unsigned long);
++    virtual unsigned long AddChildPrimitive(const CEnginePrimitive&, unsigned long);
++    virtual void SetChildPrimitive(unsigned long, const CEnginePrimitive&, unsigned long);
++    virtual void ClearChildPrimitive(unsigned long);
++    virtual void ClearAllChildPrimitives();
++    virtual CEnginePersistentPrimitiveBase* GetChildPrimitive(unsigned long);
++    virtual void PostRender();
++    virtual unsigned long GetRenderLayerMask() const;
++
+     CEngineInternalPrimitive2DViewport();
+ };
+ 

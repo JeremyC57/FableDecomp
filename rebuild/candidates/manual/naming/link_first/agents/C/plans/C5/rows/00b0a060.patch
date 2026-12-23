@@ -1,0 +1,89 @@
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b0a060.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCSplineBase_CPSCSplineBase_00b0a060.cpp
+@@ -31,7 +31,24 @@
+ #include "engine/C3DVector.h"
+ #pragma pack(pop)
+ 
+-
++// Types that the virtual functions below name (declarations only)
++class C3DBoundingSphere;
++class C3DVector;
++class CCharString;
++class CDataInputStream;
++class CDataOutputStream;
++class CEnginePrimitiveHandle;
++class CEnginePrimitivePrepareInfo;
++class CIEngine;
++class CPersistContext;
++class CSymbolMap;
++namespace NParticleEngine { template<class, class> class CParticleUpdateParameters; }
++namespace NParticleEngine { class CEmitterDatabaseSerialiseInfo; }
++namespace NParticleEngine { class CPSCBase; }
++namespace NParticleEngine { class CParticleSystem; }
++namespace NParticleEngine { class CParticleSystemCost; }
++namespace NParticleEngine { enum EPSCSubType; }
++namespace NParticleEngine { enum EPSCType; }
+ class CCardinalSpline {                                 // Ego_r.pdb, 0x14 bytes in retail
+ public:
+     CArray<C3DVector> ControlPoints;                    // +0x00
+@@ -47,13 +64,58 @@
+     virtual bool GetUpdateParam(C3DVector& param, unsigned long index, float time, bool flag,
+                                 const CParticleUpdateParameters<T1, T2>& parameters, unsigned long extra);   // FableWin.pdb
+ };
+-class CPSCBase : public CParticleUpdateParamCallback<unsigned long, unsigned long> {   // Ego_r.pdb, 12 bytes
++class CPSCBase : public CParticleUpdateParamCallback<unsigned long, unsigned long> {
++public:
++    virtual NParticleEngine::CPSCBase* DatabaseClone() const = 0;
++    virtual CCharString GetClassTypeName() const = 0;
++    virtual NParticleEngine::EPSCType GetComponentType() const = 0;
++    virtual NParticleEngine::EPSCSubType GetComponentSubType() const = 0;
++    virtual CCharString GetGUIName() const = 0;
++    virtual void OnCreate();
++    virtual void StartUpdate(const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&);
++    virtual void Update(NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, bool&);
++    virtual void CollectUpdateParameters(NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, const unsigned long&);
++    virtual void TransferUpdateParametersToDialog(const CSymbolMap&);
++    virtual void UpdateAddParticle(NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, C3DVector, C3DVector, float);
++    virtual void PreparePrimitives(const float, const CEnginePrimitivePrepareInfo&, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&);
++    virtual void InterpolateTo(const NParticleEngine::CPSCBase&, const float) = 0;
++    virtual void ReadBinary(CDataInputStream&) = 0;
++    virtual void WriteBinary(CDataOutputStream&) const = 0;
++    virtual void DatabaseSerialise(CPersistContext&, const NParticleEngine::CEmitterDatabaseSerialiseInfo&);
++    virtual void DatabaseCopy(const NParticleEngine::CPSCBase&) = 0;
++    virtual bool AddToBoundingSphere(C3DBoundingSphere&, const float, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&);
++    virtual void GetComponentCost(NParticleEngine::CParticleSystemCost&, const NParticleEngine::CParticleSystem&, const float, const float) = 0;
++    virtual bool GetParticleLifeSecs(float&);
++    virtual bool GetNumberOfParticles(float&, const float);
++    virtual bool GetDecalLifeSecs(float&);
++    virtual bool GetNumberOfDecals(float&, const float);
++    virtual void EnterTimelineEnd();
++    virtual long GetParticleCount();
++    virtual long GetDecalCount();
++    virtual bool Initialise(CIEngine*, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&);
++    virtual void ClearAllPrimitives(CIEngine*, CEnginePrimitiveHandle&);
++    virtual bool GetUserPoint(C3DVector&) const;
++    virtual float GetApproximateSplineLength();
++private:
++   // Ego_r.pdb, 12 bytes
+ public:
+     CParticleSystem* ParticleSystem;                    // +0x04
+     bool             UpdateStarted : 1;                 // +0x08
+     bool             Initialised : 1;                   // +0x08
+ };
+-class CPSCSplineBase : public CPSCBase {                // vtable 0x012A0B14
++class CPSCSplineBase : public CPSCBase {
++public:
++    virtual void StartUpdate(const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&);
++    virtual void InterpolateTo(const NParticleEngine::CPSCBase&, const float);
++    virtual void ReadBinary(CDataInputStream&);
++    virtual void WriteBinary(CDataOutputStream&) const;
++    virtual void DatabaseSerialise(CPersistContext&, const NParticleEngine::CEmitterDatabaseSerialiseInfo&);
++    virtual void DatabaseCopy(const NParticleEngine::CPSCBase&);
++    virtual void GetComponentCost(NParticleEngine::CParticleSystemCost&, const NParticleEngine::CParticleSystem&, const float, const float);
++    virtual bool Initialise(CIEngine*, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&);
++    virtual float GetApproximateSplineLength();
++private:
++                // vtable 0x012A0B14
+ public:
+     class CSplineRandomOffsetData;
+     class CSplinePosParamData;

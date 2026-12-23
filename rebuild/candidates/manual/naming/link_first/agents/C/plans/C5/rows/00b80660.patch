@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/b8/CParticleContext_CParticleContext_00b80660.cpp
++++ b/rebuild/src/compiled/00/b8/CParticleContext_CParticleContext_00b80660.cpp
+@@ -9,13 +9,24 @@
+ // constructor @ 0x0099A2F0 runs, then the compiler stores this class's vtable (0x012A38E0
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+ // bodies of this shape.
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CMatrix3x4;
+ class CBaseClassNonCopyable {
+ protected:
+     virtual ~CBaseClassNonCopyable();   // 0x0099A300
+     CBaseClassNonCopyable();                           // 0x0099A2F0
+ };
+ 
+-class CParticleContext : public CBaseClassNonCopyable { public:
++class CParticleContext : public CBaseClassNonCopyable {
++public:
++    virtual C3DVector GetGravityVector() const = 0;
++    virtual C3DVector GetWindVector() const = 0;
++    virtual void GetDeltaTransform(CMatrix3x4&) const = 0;
++    virtual long GetMaximumIterations() const = 0;
++    virtual float GetMaximumDistanceError() const = 0;
++private:
++ public:
+     CParticleContext();
+ };
+ 

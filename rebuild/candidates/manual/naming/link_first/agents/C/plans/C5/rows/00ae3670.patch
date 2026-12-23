@@ -1,0 +1,41 @@
+--- a/rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleProgram_CParticleProgram_00ae3670.cpp
+@@ -33,7 +33,6 @@
+ 
+ #include "engine/CArray.h"
+ 
+-
+ class C3DVertexBlend2 { public: unsigned long VertexIndex; float BlendValue; };
+ class C3DGroup2 { public:                                     // 16 bytes in retail
+     long BoneIndex;                                           // +0x00
+@@ -57,6 +56,10 @@
+ 
+ class CMovableResource { public:                              // vtable 0x0129B860
+     virtual ~CMovableResource() { }
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++
+ };
+ 
+ class C3DBoundingBox { public: float Min[3]; float Max[3]; };
+@@ -85,7 +88,9 @@
+     bool                        BoundingBoxValid;      // +0x70
+     long                        MemoryHandle;          // +0x74
+     CMovableResourceMemoryPool* MemoryPool;            // +0x78
+-    virtual ~CParticleSimulation() { Clear(); }        // out of line at 0x00AE0630
++    virtual ~CParticleSimulation() { Clear(); }
++    virtual void RelocateData(long, void*, void*, long);
++
+     void Clear();                                      // 0x00ADF1E0
+ };
+ 
+@@ -111,6 +116,8 @@
+     long                            MemoryHandle;          // +0x138
+     CMovableResourceMemoryPool*     MemoryPool;            // +0x13c
+     virtual ~CParticleProgram();
++    virtual void RelocateData(long, void*, void*, long);
++
+     void Clear();                                          // 0x00AE3360
+ };
+ 

@@ -1,0 +1,63 @@
+--- a/rebuild/src/compiled/00/a6/CShaderDataBank_scalardeletingdestructor_00a62860.cpp
++++ b/rebuild/src/compiled/00/a6/CShaderDataBank_scalardeletingdestructor_00a62860.cpp
+@@ -19,8 +19,39 @@
+ #include "fable_compiler.h"
+ extern "C" void __cdecl free(void* block);                                // 0x00BFEA14
+ 
++// Types that the virtual functions below name (declarations only)
++class CBankFileDataTypeCount;
++class CBankStateBlock;
++class CCharString;
++class CDataOutputStream;
++class CDateAndTime;
++class CWideString;
++template<class> class CArray;
++template<class> class CCountedPointer;
+ class CBankFile { public:
+-    virtual ~CBankFile();                                                 // 0x009CE180
++    virtual ~CBankFile();
++    virtual bool OpenReadOnly(const CCharString&, unsigned long);
++    virtual void OpenReadWrite(const CCharString&, unsigned long, unsigned long);
++    virtual bool OpenFileReadOnly(const CWideString&, unsigned long);
++    virtual void OpenFileReadWrite(const CWideString&, unsigned long, unsigned long);
++    virtual void Close();
++    virtual void AddEntryMultipleFiles(const CCharString&, unsigned long, const CArray<CCharString>&, const CCountedPointer<CBankStateBlock>);
++    virtual void Update();
++protected:
++    virtual unsigned long GetDataFormatVersion() = 0;
++    virtual unsigned long AdjustUpdateEntries();
++    virtual void NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&);
++    virtual void NotifyBankOpened();
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryUpdated(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void NotifyPostEntriesLoaded();
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++    virtual bool IsDiskFile(unsigned long, unsigned long);
++    virtual CDateAndTime GetLastModifiedTime(const CCharString&);
++    virtual CCharString GetEnumerationType(unsigned long) const;
++public:
++
+     unsigned char _body[0x10c];                                           // +0x04 .. +0x110
+ };
+ 
+@@ -47,10 +78,19 @@
+     CBankStateBlock    StateBlock;                                        // +0x11c
+     CShaderDataBank() {}
+     private: void CloseShaders(); public:                                           // 0x00A62050; NF296: PDB name, was DeleteShaderEntries
++    
+     FABLE_FORCEINLINE virtual ~CShaderDataBank()
+     {
+         CloseShaders();
+     }
++    virtual void Close();
++protected:
++    virtual unsigned long GetDataFormatVersion();
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++public:
++
+ };
+ 
+ CShaderDataBank* NewShaderDataBank()

@@ -1,0 +1,51 @@
+--- a/rebuild/include/engine/CPSCLight.h
++++ b/rebuild/include/engine/CPSCLight.h
+@@ -1,2 +1,48 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CPSCLIGHT
++#ifndef FABLE_ENGINE_CPSCLIGHT_H
++#define FABLE_ENGINE_CPSCLIGHT_H
++#include "rebuild_abi.h"
++class C3DBoundingSphere;
++class CCharString;
++class CDataInputStream;
++class CDataOutputStream;
++class CEnginePrimitiveHandle;
++class CEnginePrimitivePrepareInfo;
++class CPersistContext;
++namespace NParticleEngine { template<class, class> class CParticleUpdateParameters; }
++namespace NParticleEngine { class CEmitterDatabaseSerialiseInfo; }
++namespace NParticleEngine { class CPSCBase; }
++namespace NParticleEngine { class CParticleSystem; }
++namespace NParticleEngine { class CParticleSystemCost; }
++namespace NParticleEngine { enum EPSCSubType; }
++namespace NParticleEngine { enum EPSCType; }
++#include "engine/CPSCBase.h"
++namespace NParticleEngine {
++class CPSCLight : public CPSCBase {
++public:
++    virtual NParticleEngine::CPSCBase* DatabaseClone() const;                                                                // slot 2 0x00B1AE70
++    virtual CCharString GetClassTypeName() const;                                                                            // slot 3 0x00B1AE00
++    virtual NParticleEngine::EPSCType GetComponentType() const;                                                              // slot 4 0x00B1AE20
++    virtual NParticleEngine::EPSCSubType GetComponentSubType() const;                                                        // slot 5 0x00B1AE30
++    virtual CCharString GetGUIName() const;                                                                                  // slot 6 0x00B1AE40
++    virtual void Update(NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, bool&); // slot 9 0x00B18820
++    virtual void PreparePrimitives(const float, const CEnginePrimitivePrepareInfo&, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&, CEnginePrimitiveHandle&); // slot 13 0x00B19C60
++    virtual void InterpolateTo(const NParticleEngine::CPSCBase&, const float);                                               // slot 14 0x00B18C60
++    virtual void ReadBinary(CDataInputStream&);                                                                              // slot 15 0x00B193D0
++    virtual void WriteBinary(CDataOutputStream&) const;                                                                      // slot 16 0x00B18950
++    virtual void DatabaseSerialise(CPersistContext&, const NParticleEngine::CEmitterDatabaseSerialiseInfo&);                 // slot 17 0x00B1A870
++    virtual void DatabaseCopy(const NParticleEngine::CPSCBase&);                                                             // slot 18 0x00B1A700
++    virtual bool AddToBoundingSphere(C3DBoundingSphere&, const float, NParticleEngine::CParticleSystem&, const NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>&); // slot 19 0x00B18AF0
++    virtual void GetComponentCost(NParticleEngine::CParticleSystemCost&, const NParticleEngine::CParticleSystem&, const float, const float); // slot 20 0x00B187D0
++    virtual void EnterTimelineEnd();                                                                                         // slot 25 0x00B1AE60
++    virtual void Kill();                                                                                                     // slot 32 0x00B19C20
++    // the destructor is implicit (compiler-made in the PDBs)
++public:   // members: size only
++    unsigned char _body[0x6c];
++};
++}
++#endif
++#endif
+ #if defined(FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE) && !defined(FABLE_RETAIL_CPSCLIGHT_NO_CONTAINERS)
+ #ifndef FABLE_ENGINE_CPSCLIGHT_H

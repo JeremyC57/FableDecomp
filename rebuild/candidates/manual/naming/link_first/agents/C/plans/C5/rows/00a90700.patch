@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90700.cpp
++++ b/rebuild/src/compiled/00/a9/C3DPrimitive2_C3DPrimitive2_00a90700.cpp
+@@ -36,8 +36,12 @@
+     C3DTextureStages() : DiffuseTextureStage(-1), BumpTextureStage(-1), UseBlankTextures(false) { }
+ };
+ 
+-class C3DPrimitive2 { public:
+-    virtual void v00();
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#include "engine/CMovableResource.h"
++class C3DPrimitive2 : public CMovableResource { public:
++    virtual ~C3DPrimitive2();
++    virtual void RelocateData(long, void*, void*, long);
++
+     long                                     MaterialIndex;               // +0x04
+     long                                     RepeatingMeshReps;           // +0x08
+     C3DBoundingSphere                        BoundingSphere;              // +0x0c

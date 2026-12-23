@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_CHandleBasedMemoryPool_00a02d20.cpp
++++ b/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_CHandleBasedMemoryPool_00a02d20.cpp
+@@ -39,7 +39,15 @@
+ struct CHeader;
+ struct SCriticalSection { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
+ 
+-class CHandleBasedMemoryPool : public CBaseClassNonCopyable { public:                  // vtable 0x0129C964
++class CHandleBasedMemoryPool : public CBaseClassNonCopyable {
++public:
++    virtual ~CHandleBasedMemoryPool();
++protected:
++    virtual void MoveResource(void*, long, void*, void*, unsigned long);
++    virtual bool CanMoveResource(void*, long);
++    virtual void ValidateResource(void*);
++private:
++ public:                  // vtable 0x0129C964
+     void*                     Buffer;                    // +0x04
+     void*                     UnalignedBuffer;           // +0x08
+     long                      PoolSize;                  // +0x0c

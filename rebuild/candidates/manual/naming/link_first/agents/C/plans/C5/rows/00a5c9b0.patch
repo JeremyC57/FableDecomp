@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_scalardeletingdestructor_00a5c9b0.cpp
++++ b/rebuild/src/compiled/00/a5/CSimpleMemoryPoolCMemoryBlock_scalardeletingdestructor_00a5c9b0.cpp
+@@ -10,11 +10,14 @@
+ };
+ 
+ class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
+-    virtual void Destroy(int flags);
+-    virtual void Delete();
++    
++    void Destroy(int flags);
++    virtual ~CIVCountedPointeeBase() { }
++    virtual void Delete() const;
++    
+     unsigned long IVRefCount;                      // +0x04
+     CIVCountedPointeeBase() : IVRefCount(1) { }
+-    ~CIVCountedPointeeBase() { }                   // inline: the vtable store
++    
+ };
+ 
+ namespace CSimpleMemoryPool {
+@@ -24,7 +27,9 @@
+     unsigned long m_size;                          // +0x10
+     long          m_used;                          // +0x14
+     CMemoryBlock(unsigned long size) : CIVCountedPointeeBase(), m_size(size), m_used(0) { m_pData = AllocateAligned_009f2be0(size, 16); m_owned = true; }   // inline here so `new` pulls the vtable (and the ??_G) into this object
++    
+     FABLE_FORCEINLINE virtual ~CMemoryBlock() { if (m_owned) CMemoryAllocator::DeallocateAligned(m_pData); }
++
+ };
+ }
+ 

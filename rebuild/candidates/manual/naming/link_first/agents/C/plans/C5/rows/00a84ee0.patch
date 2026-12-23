@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_scalardeletingdestructor_00a84ee0.cpp
++++ b/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_scalardeletingdestructor_00a84ee0.cpp
+@@ -10,7 +10,33 @@
+ namespace std { template <class _Tp> class allocator; template <class _Tp, class _Alloc> class vector; }
+ class C2DVector;
+ 
+-class CNavSwitchableLeafNode {
++#define FABLE_RETAIL_VT_CNAVNAVIGABLELEAFNODE
++#include "engine/CNavNavigableLeafNode.h"
++// Types that the virtual functions below name (declarations only)
++class CAFile;
++class CANavQuadTreeNode;
++class CNavRegion;
++enum ENavQuadTreeNeighbours;
++enum ENavQuadTreeNodeType;
++template<class, int> class CSmallVector;
++namespace std { template<class, class, class, class> class map; template<class, class> class list; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
++class CNavSwitchableLeafNode : public CNavNavigableLeafNode {
++public:
++    virtual bool HasNeighbours() const;
++    virtual bool IsNeighbourOf(const CANavQuadTreeNode*) const;
++    virtual long GetRegionID() const;
++    virtual ENavQuadTreeNodeType GetNodeType() const;
++    virtual const CNavRegion* GetRegion() const;
++    virtual unsigned char GetPreferabilityCost() const;
++    virtual bool IsSwitchable() const;
++    virtual bool IsSwitchableOn(unsigned __int64) const;
++protected:
++    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&);
++    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&);
++    virtual bool RemoveRegionZero();
++    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const;
++    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const;
++private:
+ public:
+     CNavSwitchableLeafNode(const C2DVector&, unsigned char, unsigned char, unsigned char, const std::vector<unsigned __int64, std::allocator<unsigned __int64> >&);   // ??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEEABV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+     virtual ~CNavSwitchableLeafNode();                  // 0x00A84F00 (??1CNavSwitchableLeafNode@@UAE@XZ)

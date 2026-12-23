@@ -1,0 +1,29 @@
+--- a/rebuild/include/engine/CEngineInternalPrimitiveParticleMeshGroup.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveParticleMeshGroup.h
+@@ -1,2 +1,11 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEMESHGROUP
++#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP
++#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP
++#endif
++#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEMESHGROUP
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEMESHGROUP
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEMESHGROUP_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEMESHGROUP_H
+@@ -12,5 +21,14 @@
+ #include "engine/CEngineRenderEnums.h"
+ class C3DMeshInfo;
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEMESHGROUP
++class CEnginePrimitive;
++#endif
+ class CEngineInternalPrimitiveParticleMeshGroup : public CEngineInternalPrimitiveParticleGroup {
++#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEMESHGROUP
++public:
++    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BC2400
++    virtual bool PrimTypeMatchesGroup(long);                                                                                 // slot 29 0x00BC2460
++private:
++#endif
+ public:
+     C3DMeshInfo*              MeshInfo;                                  // +0xac

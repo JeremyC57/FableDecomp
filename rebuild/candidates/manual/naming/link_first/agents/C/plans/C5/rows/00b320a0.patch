@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_ResetVisibilityRatios_00b320a0.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_ResetVisibilityRatios_00b320a0.cpp
+@@ -5,15 +5,17 @@
+ // 0x012A12F4 and the argument at +4), the grid's Enumerate @ 0x00B93290 (on each grid; the enumerator by reference; the manifest label is propagated). Shape:
+ // the two-word enumerator lives in the frame; the vector's end is re-read each iteration; the loop head is aligned with `mov edi,edi`; the enumerator has no
+ // destructor of its own (only the base destructor runs: no vtable store).
+-class CBaseClassNonCopyable {
+-protected:
+-    CBaseClassNonCopyable();                                       // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();                                      // 0x0099A300
+-};
++// Types that the virtual functions below name (declarations only)
++class CEngineInternalPrimitiveBase;
++/* CBaseClassNonCopyable: from the shared header */
+ 
+-struct CEngineSceneEnumeratorResetVisibilityRatio : CBaseClassNonCopyable {   // vtable 0x012A12F4
++#define FABLE_RETAIL_VT_CENGINESCENEENUMERATOR
++#include "engine/CEngineSceneEnumerator.h"
++struct CEngineSceneEnumeratorResetVisibilityRatio : public CEngineSceneEnumerator {
++    virtual void ProcessPrimitive(CEngineInternalPrimitiveBase&);
++   // vtable 0x012A12F4
+     void* m_argument;                              // +0x04
+-    CEngineSceneEnumeratorResetVisibilityRatio(void* argument) : CBaseClassNonCopyable(), m_argument(argument) { }
++    CEngineSceneEnumeratorResetVisibilityRatio(void* argument) : CEngineSceneEnumerator(), m_argument(argument) { }
+ };
+ 
+ struct CEngineSceneGrid_00b320a0 {

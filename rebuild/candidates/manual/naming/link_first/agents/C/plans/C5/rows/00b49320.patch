@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/b4/CShaderPointLight_CShaderPointLight_00b49320.cpp
++++ b/rebuild/src/compiled/00/b4/CShaderPointLight_CShaderPointLight_00b49320.cpp
+@@ -10,11 +10,9 @@
+ // re-based with `lea ecx,[esi+N]`). `ret 10h`.
+ // Layout: PDB CShaderPointLight (0x40 bytes): Direction +4, Position +0x10, Colour +0x1c, Intensity +0x2c,
+ // Attenuation +0x30 (Attenuation0/1/2, AttenuationBase).
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                                     // 0x0099A2F0
+-};
++// Types that the virtual functions below name (declarations only)
++class CShaderGenericLight;
++/* CBaseClassNonCopyable: from the shared header */
+ 
+ #include "engine/C3DVector.h"
+ 
+@@ -29,7 +27,10 @@
+     float AttenuationBase;                       // +0x0C
+ };
+ 
+-struct CShaderPointLight : CBaseClassNonCopyable {               // vtable 0x012A2114
++#include "engine/CShaderLight.h"
++struct CShaderPointLight : public CShaderLight {
++    virtual void ConvertToGenericLight(CShaderGenericLight&) const;
++               // vtable 0x012A2114
+     C3DVector               Direction;           // +0x04
+     C3DVector               Position;            // +0x10
+     CRGBFloatColour         Colour;              // +0x1c

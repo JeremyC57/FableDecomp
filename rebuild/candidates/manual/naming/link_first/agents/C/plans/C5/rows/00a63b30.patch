@@ -1,0 +1,68 @@
+--- a/rebuild/src/compiled/00/a6/CFontDataBank_scalardeletingdestructor_00a63b30.cpp
++++ b/rebuild/src/compiled/00/a6/CFontDataBank_scalardeletingdestructor_00a63b30.cpp
+@@ -15,6 +15,14 @@
+ #include "fable_compiler.h"
+ extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+ 
++// Types that the virtual functions below name (declarations only)
++class CBankFileDataTypeCount;
++class CBankStateBlock;
++class CDataOutputStream;
++class CDateAndTime;
++class CWideString;
++template<class> class CArray;
++template<class> class CCountedPointer;
+ class CCharString { public:
+     void* m_pData;
+     CCharString();                                 // 0x0099E4B0
+@@ -22,7 +30,29 @@
+ };
+ 
+ class CBankFile { public:                                 // polymorphic base, 0x110 bytes
+-    virtual ~CBankFile();                          // 0x009CE180
++    virtual ~CBankFile();
++    virtual bool OpenReadOnly(const CCharString&, unsigned long);
++    virtual void OpenReadWrite(const CCharString&, unsigned long, unsigned long);
++    virtual bool OpenFileReadOnly(const CWideString&, unsigned long);
++    virtual void OpenFileReadWrite(const CWideString&, unsigned long, unsigned long);
++    virtual void Close();
++    virtual void AddEntryMultipleFiles(const CCharString&, unsigned long, const CArray<CCharString>&, const CCountedPointer<CBankStateBlock>);
++    virtual void Update();
++protected:
++    virtual unsigned long GetDataFormatVersion() = 0;
++    virtual unsigned long AdjustUpdateEntries();
++    virtual void NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&);
++    virtual void NotifyBankOpened();
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryUpdated(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void NotifyPostEntriesLoaded();
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++    virtual bool IsDiskFile(unsigned long, unsigned long);
++    virtual CDateAndTime GetLastModifiedTime(const CCharString&);
++    virtual CCharString GetEnumerationType(unsigned long) const;
++public:
++
+     unsigned char _body[0x10c];
+     CBankFile();
+ };
+@@ -48,7 +78,19 @@
+     CCharString     m_name;                        // +0x12c
+     private: void CloseFonts(); public:                             // 0x00A633A0
+     CFontDataBank() { }
++    
+     FABLE_FORCEINLINE virtual ~CFontDataBank() { CloseFonts(); }
++    virtual void Close();
++protected:
++    virtual unsigned long GetDataFormatVersion();
++    virtual void NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&);
++    virtual void NotifyEntryRemoved(unsigned long);
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&);
++    virtual bool IsDiskFile(unsigned long, unsigned long);
++    virtual CDateAndTime GetLastModifiedTime(const CCharString&);
++    virtual CCharString GetEnumerationType(unsigned long) const;
++public:
++
+ };
+ 
+ CFontDataBank* Create_CFontDataBank()

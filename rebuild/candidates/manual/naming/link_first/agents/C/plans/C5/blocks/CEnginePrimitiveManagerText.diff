@@ -1,0 +1,47 @@
+--- a/rebuild/include/engine/CEnginePrimitiveManagerText.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerText.h
+@@ -1,2 +1,8 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERTEXT
++#ifndef FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINEPRIMITIVEMANAGERTEXT_H
+ #define FABLE_ENGINE_CENGINEPRIMITIVEMANAGERTEXT_H
+@@ -5,12 +11,35 @@
+ #include "engine/CVertexShader.h"
+ #include "engine/CPixelShader.h"
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERTEXT
++class CEngineInternalPrimitiveBase;
++class CEnginePrimitiveTypeList;
++class CEngineSubPrimitiveBase;
++class CEngineSubPrimitiveChain;
++#include "engine/EEnginePrimitiveType.h"
++enum EEngineRenderLayer;
++enum ERenderPassType;
++enum ERendered;
++enum ESubPrimitiveType;
++#endif
+ class CEnginePrimitiveManagerText:public CEnginePrimitiveManager {
++#ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERTEXT
++public:
++    virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);                                     // slot 1 0x00BC68B0
++    virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;                                                         // slot 2 0x00BC7920
++    virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&);         // slot 7 0x00BC6930
++    virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);             // slot 10 0x00BC7660
++private:
++#endif
+ public:
+ #ifdef FABLE_RETAIL_PROJECT_TEXT_PASS27
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERTEXT
+     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase&,EEngineRenderLayer,CEngineSubPrimitiveChain&);
++#endif
+ #endif
+     virtual void RenderSubPrimitive(CEngineSubPrimitiveBase&,ERenderPassType);
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERTEXT_RENDER2D_PASS32
++#ifndef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERTEXT
+     virtual void Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType);
++#endif
+ #endif
+ private:

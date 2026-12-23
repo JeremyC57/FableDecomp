@@ -1,0 +1,30 @@
+--- a/rebuild/include/engine/CKeyboard.h
++++ b/rebuild/include/engine/CKeyboard.h
+@@ -1,2 +1,27 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CKEYBOARD
++#ifndef FABLE_ENGINE_CKEYBOARD_H
++#define FABLE_ENGINE_CKEYBOARD_H
++#include "rebuild_abi.h"
++class CInputManager;
++class CWideString;
++enum EInputKey;
++#include "engine/CBaseClassNonCopyable.h"
++class CKeyboard : public CBaseClassNonCopyable {
++public:
++    virtual ~CKeyboard();                                                                                                    // slot 0
++    virtual bool Update() = 0;                                                                                               // slot 1 (new)
++    virtual bool SetExclusiveMode(bool) = 0;                                                                                 // slot 2 (new)
++    virtual void SetHasInputFocus(bool);                                                                                     // slot 3 (new)
++    virtual bool GetKeyName(EInputKey, CWideString&) const;                                                                  // slot 4 (new)
++public:   // members: flat class of this header
++    unsigned char  EventStore[0x3400];                       // +0x04 CInputEvent[256]
++    long           NoStoredEvents;                           // +0x3404
++    long           NoEventScansRunning;                      // +0x3408
++    unsigned char  MaintainedEventsList[0x4];                // +0x340c list<CMaintainedEvent,std::allocator<CMaintainedEvent>_>
++    CInputManager* InputManager;                             // +0x3410
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CKEYBOARD_H
+ #define FABLE_ENGINE_CKEYBOARD_H

@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/a4/C3DAnimationStats_C3DAnimationStats_00a4eb50.cpp
++++ b/rebuild/src/compiled/00/a4/C3DAnimationStats_C3DAnimationStats_00a4eb50.cpp
+@@ -15,6 +15,10 @@
+ //   MovementVector +0x12 (retail C3DVector is 1-aligned), TimingEvents +0x20 (STLport tree: header +0x20, count +0x24).
+ extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+ 
++// Types that the virtual functions below name (declarations only)
++class C3DVector;
++class CMatrix3x4;
++class CQuaternion;
+ class CCharString {
+ public:
+     void* PStringData;
+@@ -119,6 +123,12 @@
+ class C3DAnimationStats : public CBaseObject {              // vtable 0x0129D514, 0x2C bytes
+ public:
+     virtual ~C3DAnimationStats();
++    virtual C3DVector GetMovementOffsetAtTime(float) const = 0;
++    virtual C3DVector GetMovementAtTime(float) const = 0;
++    virtual bool HasRotation() const = 0;
++    virtual CQuaternion GetRotationAtTime(float) const = 0;
++    virtual void GetDeltaMovement(CMatrix3x4&, float, float) const = 0;
++
+     EAnimationType AnimType;                                // +0x08
+     float Duration;                                         // +0x0c
+     bool LoopFlag;                                          // +0x10

@@ -1,0 +1,108 @@
+--- a/rebuild/include/engine/CJoystickDX.h
++++ b/rebuild/include/engine/CJoystickDX.h
+@@ -1,2 +1,11 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CJOYSTICKDX
++#ifndef FABLE_RETAIL_VT_CJOYSTICK
++#define FABLE_RETAIL_VT_CJOYSTICK
++#endif
++#ifndef FABLE_RETAIL_CJOYSTICKDX
++#define FABLE_RETAIL_CJOYSTICKDX
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CJOYSTICKDX_H
+ #define FABLE_ENGINE_CJOYSTICKDX_H
+@@ -78,6 +87,27 @@
+ #endif
+ };
++#ifdef FABLE_RETAIL_VT_CJOYSTICKDX
++class C2DVector;
++#endif
+ #pragma pack(push, 1)
+ class CJoystickDX : public CJoystick {
++#ifdef FABLE_RETAIL_VT_CJOYSTICKDX
++protected:
++    virtual float GetXAxis();                                                                                                // slot 3 0x00AB6AD0
++    virtual float GetYAxis();                                                                                                // slot 4 0x00AB6AE0
++    virtual float GetXAxis2();                                                                                               // slot 5 0x00AB6AF0
++    virtual float GetYAxis2();                                                                                               // slot 6 0x00AB6B00
++public:
++    virtual void SetAxes(const C2DVector&);                                                                                  // slot 7 0x00AB78E0
++    virtual long GetJoystickDeviceNumber() const;                                                                            // slot 8 0x00AB7900
++    virtual void Update();                                                                                                   // slot 10 0x00AB78D0
++    virtual bool SetExclusiveMode(bool);                                                                                     // slot 12 0x00AB6DE0
++    virtual CJoystick::CActiveRumble* GetRumbleWithID(long);                                                                 // slot 13 0x00AB7910
++    virtual const CJoystick::CActiveRumble* PeekRumbleWithID(long) const;                                                    // slot 14 0x00AB7920
++    virtual void SetHasInputFocus(bool);                                                                                     // slot 16 0x00AB6D10
++    virtual void AddRumble(long, const CJoystick::CInitRumble&, bool);                                                       // slot 17 0x00AB7930
++    virtual void ClearAllRumbles();                                                                                          // slot 18 0x00AB7940
++private:
++#endif
+ public:
+     virtual ~CJoystickDX();                                  // 0x00AB6A90
+@@ -86,5 +116,7 @@
+     // ?UpdateAcquired@CJoystickDX@@IAEXXZ (out of line at 0x00AB6D60 and expanded in place inside UpdateEvents, so defined
+     // here with the landed row's body) and ?UpdateEvents@CJoystickDX@@IAE_NXZ.
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual void SetHasInputFocus(bool focus);               // slot 16 0x00AB6D10
++#endif
+ protected:
+     void UpdateAcquired()                                    // 0x00AB6D60
+@@ -119,8 +151,16 @@
+     // 0x00AB6B00 vtable 0x0129EA7C slot 6: ?GetYAxis2@CJoystickDX@@MAEMXZ (Ego_r.pdb + FableWin.pdb)
+ protected:
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual float GetXAxis();                                         // 0x00AB6AD0
++#endif
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual float GetYAxis();                                         // 0x00AB6AE0
++#endif
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual float GetXAxis2();                                        // 0x00AB6AF0
++#endif
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual float GetYAxis2();                                        // 0x00AB6B00
++#endif
+ public:
+ #endif
+@@ -132,6 +172,10 @@
+     // 0x00AB7920 vtable 0x0129EA7C slot 14: ?PeekRumbleWithID@CJoystickDX@@UBEPBVCActiveRumble@CJoystick@@J@Z
+ public:
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual CActiveRumble* GetRumbleWithID(long id);                      // 0x00AB7910
++#endif
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual const CActiveRumble* PeekRumbleWithID(long id) const;       // 0x00AB7920
++#endif
+ public:
+ #endif
+@@ -140,5 +184,7 @@
+     // row 0x00AB78E0: ?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z
+ public:
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual void SetAxes(class C2DVector const & v);
++#endif
+ #endif
+ #ifdef FABLE_RETAIL_CJOYSTICKDX_CTOR
+@@ -149,7 +195,13 @@
+ public:
+     CJoystickDX(CInputManagerDX& inputManager, bool exclusiveMode);                       // 0x00AB7850
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual long GetJoystickDeviceNumber() const;                                          // slot 8  0x00AB7900 ?GetJoystickDeviceNumber@CJoystickDX@@UBEJXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual void AddRumble(long id, const CInitRumble& rumble, bool replace);              // slot 17 0x00AB7930 ?AddRumble@CJoystickDX@@UAEXJABVCInitRumble@CJoystick@@_N@Z
++#endif
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual void ClearAllRumbles();                                                        // slot 18 0x00AB7940 ?ClearAllRumbles@CJoystickDX@@UAEXXZ
++#endif
+ #endif
+ #ifdef FABLE_RETAIL_CJOYSTICKDX_ENUMANDINIT
+@@ -157,5 +209,7 @@
+     // ?EnumAndInit@CJoystickDX@@KGHPBUDIDEVICEINSTANCEW@@PAX@Z (protected static, __stdcall, BOOL). Declaration only; no layout change.
+     // Row 0x00AB6DE0 (its port onto this header): the slot 12 override that passes EnumAndInit to IDirectInput8W::EnumDevices.
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual bool SetExclusiveMode(bool exclusive);                                                  // slot 12 0x00AB6DE0
++#endif
+ protected:
+     static int __stdcall EnumAndInit(const struct DIDEVICEINSTANCEW* instance, void* context);   // 0x00AB6B10

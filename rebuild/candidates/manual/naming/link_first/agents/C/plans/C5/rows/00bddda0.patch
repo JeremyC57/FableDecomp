@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_CObjectTypeCollection_00bddda0.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCObjectTypeCollection_CObjectTypeCollection_00bddda0.cpp
+@@ -24,9 +24,10 @@
+ class CMovableResource {                           // vtable 0x0129B860
+ public:
+     virtual ~CMovableResource() {}
+-    virtual void v001();
+-    virtual void v002();
+-    virtual void v003();
++    virtual void RelocateData(long, void*, void*, long) = 0;
++    virtual bool CanRelocateData(long) const;
++    virtual unsigned long Verify() const;
++    
+ };
+ 
+ class CLocalDetailPrimitiveBase {
+@@ -49,7 +50,10 @@
+         CLocalDetailCacheMap*             Map;                      // +0x10
+         CSourceObject*                    SourceObjects;            // +0x14
+         bool                              RenderUpdateNeeded;       // +0x18
+-        virtual ~CObjectTypeCollection();
++    virtual ~CObjectTypeCollection();
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool CanRelocateData(long) const;
++
+     };
+ 
+     class CObjectCacheGroupCollection : public CMovableResource {   // vtable 0x012A7DDC

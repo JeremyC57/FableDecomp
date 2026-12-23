@@ -1,0 +1,85 @@
+--- a/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_vectordeletingdestructor_00b8c790.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_vectordeletingdestructor_00b8c790.cpp
+@@ -32,15 +32,26 @@
+ //   CEngineComponent base with the null-checked adjustment (`test esi,esi ; je -> xor ecx,ecx`), which duplicates the tail.
+ //   The implicit ??1 is emitted, as in retail, by defining the PDB constructor ??0CEngineBillboardGenerator@@QAE@XZ in the TU
+ //   (vtable -> ??_G -> ??1); its empty body here is not retail's (not graded).
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+ #include "engine/CBaseClassNonCopyable.h"
+ struct IDirect3DPixelShader9;
+ struct IDirect3DVertexShader9;
+ struct IDirect3DVertexDeclaration9;
+ struct _D3DVERTEXELEMENT9;
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CEngineComponentLoadNewSceneParams;
++class CEngineComponentParams;
++class CEngineComponentRenderParams;
+ class CShaderBase {
+ protected:
+     CShaderBase() { }
+-    virtual ~CShaderBase() { }                               // ??1CShaderBase@@MAE@XZ
++    virtual ~CShaderBase() { }
++    virtual CCharString GetDebugName() const;
++private:
++    virtual unsigned long CountReferences() = 0;
++protected:
++
+ };
+ class CPixelShaderData {
+     friend class CPixelShader;
+@@ -63,13 +74,21 @@
+ class CPixelShader : public CShaderBase {
+ public:
+     CPixelShader() : Data(0) { }
+-    virtual ~CPixelShader() { if (Data) Data->Release(); }   // ??1CPixelShader@@UAE@XZ
++    virtual ~CPixelShader() { if (Data) Data->Release(); }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+     CPixelShaderData* Data;                                  // +0x04
+ };
+ class CVertexShader : public CShaderBase {
+ public:
+     CVertexShader() : Data(0) { }
+-    virtual ~CVertexShader() { if (Data) Data->Release(); }  // ??1CVertexShader@@UAE@XZ
++    virtual ~CVertexShader() { if (Data) Data->Release(); }
++private:
++    virtual unsigned long CountReferences();
++public:
++
+     CVertexShaderData* Data;                                 // +0x04
+ };
+ class CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable {   // RTTI; vtable never stored here (implicit dtor)
+@@ -79,13 +98,29 @@
+ class CEngineComponent {
+ public:
+     CEngineComponent();
+-    virtual ~CEngineComponent();                             // 0x00B59730 ??1CEngineComponent@@UAE@XZ
++    virtual ~CEngineComponent();
++    virtual void FrameStart(const CEngineComponentParams&);
++    virtual void FrameEnd(const CEngineComponentParams&);
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);
++    virtual void Render(const CEngineComponentRenderParams&);
++    virtual void PreLayerRender(const CEngineComponentRenderParams&);
++    virtual void PostLayerRender(const CEngineComponentRenderParams&);
++    virtual void WorldFrameUpdate(bool);
++    virtual void PausedWorldFrameUpdate();
++    virtual CCharString GetConsoleEnableFunctionName();
++    virtual unsigned long PeekSceneFilterFlags() const = 0;
++    virtual void OnReleaseDefaultPoolResources();
++    virtual bool OnRestoreDefaultPoolResources();
++
+     void**        GlobalPointerAddress;                      // +0x04
+     bool          RenderEnabled;                             // +0x08
+     unsigned char KeepAlive;                                 // +0x09
+ };
+ class CEngineBillboardGenerator : public CEnginePrimitiveRenderUtil, public CEngineComponent {
+ public:
++    virtual unsigned long PeekSceneFilterFlags() const;
++private:
++public:
+     CEngineBillboardGenerator();
+     CVertexShader VertexShader;                              // +0x10
+     CPixelShader  PixelShader;                               // +0x18
