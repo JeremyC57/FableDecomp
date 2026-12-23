@@ -4200,3 +4200,4 @@ date	account	item	kind	status	note
 2026-12-23	B	005130a0,00a787d0,00c46c40,00c46c80	naming	claimed	released by A: 005130a0 (editor ED2) for B_CALLERNAMES_4; 00a787d0 caller of 00a819b0; 00c46c40 (editor ED1) and 00c46c80 callers of 00c466b0
 2026-12-23	B	00c46c60,00c46ca0	naming	claimed	released by A (editor ED1): same class as 00c46c40
 2026-12-23	B	rebuild/include/libpk/PKCWideString.h,rebuild/include/libpk/CSoundEmitter.h	naming	claimed	B_LIBPK_1 (plan K_LIBPK): two new headers
+2026-12-23	B	00cd2ae2,00f37970	naming	claimed	plan K3_7 (kfl): compiler-generated copy constructors turn pick-any
