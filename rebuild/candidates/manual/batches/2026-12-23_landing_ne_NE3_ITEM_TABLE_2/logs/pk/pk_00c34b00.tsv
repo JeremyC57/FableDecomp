@@ -1,0 +1,6 @@
+# leaf ??_GCSingleRowTable@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c1edb0	b,c	pickany	7	7	n	n	??1CItemTable@@UAE@XZ
+EQ	EQ	00c1ede0	b,c	pickany	31	31	n	n	??_GCItemTable@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CItemTable@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CSingleRowTable@@QAE@PAUCItemEmitVftable@@@Z
+NOADDR	NOADDR	-	-	strong	39	-	n	n	?EmitCSingleRowTable@?A0xe8b21651@@YAPAVCSingleRowTable@@XZ

@@ -1,0 +1,4 @@
+# leaf ??0CProfile@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CProfileRoot@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L328
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CProfile@@QAE@XZ

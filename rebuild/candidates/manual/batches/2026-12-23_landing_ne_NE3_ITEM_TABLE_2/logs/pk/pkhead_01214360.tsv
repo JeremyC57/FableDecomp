@@ -1,0 +1,9 @@
+# leaf ??1CEntryList@@UAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c1edb0	a,b,c	pickany	7	7	y	y	??1CItemTable@@UAE@XZ
+EQ	EQ	00c1ede0	b,c	pickany	31	31	n	y	??_GCItemTable@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??1?$CPtrArray@PAVCListEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?Find@?$CPtrArray@PAVCListEntry@@@@QAEJPAVCListEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	?Remove@?$CPtrArray@PAVCListEntry@@@@QAEXPAVCListEntry@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L460
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CEntryList@@UAE@XZ
+EQ	EQ	00c34cb0	b,c	pickany	30	30	n	y	??_GCEntryList@@UAEPAXI@Z

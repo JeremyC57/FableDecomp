@@ -1,0 +1,10 @@
+00c349c0.obj ??_7CItemTable@@6B@ retail 012b3444 slots 12 OK notes 0
+  BOUND 012b3444 from the landed bindings; stored by the instruction at 00c1edb0, 00c1ede8, 00c1f540
+  11 OK 00c1ede0 ??_ECItemTable@@UAEPAXI@Z ??_G by name
+  END next table 012b3474 starts here, stored by the instruction at 00c1f66c
+00c349c0.obj ??_7CSingleRowTable@@6B@ retail 012b4fbc slots 12 OK notes 0
+  BINDING_BY_KIT 012b4fbc: HEAD binds no such name; HEAD's names of this address: ??_7CProfile@@6B@, ??_7CVtable_012b4fbc@@6B@
+  BOUND 012b4fbc from the landed bindings; stored by the instruction at 00c349dd, 00c34ac8
+  11 OK 00c34b00 ??_ECSingleRowTable@@UAEPAXI@Z ??_G by name
+  END next table 012b4fec starts here, stored by the instruction at 00c34b34
+GATE2 OK

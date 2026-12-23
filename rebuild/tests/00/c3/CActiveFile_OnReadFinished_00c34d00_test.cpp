@@ -1,2 +1,19 @@
-#include <stdio.h>
-int main(void){ printf("PASS_00c34d00\n"); return 0; }
+// The destructor frees the block once and clears the pointer; without a block nothing is freed.
+#include "../src/compiled/00/c3/CActiveFile_OnReadFinished_00c34d00.cpp"
+#include <cstdio>
+#include <new>
+// Stand-ins for the functions of other rows: each notes who was called with what.
+struct SNote { int id; const void* self; long a; long b; };
+static SNote g_note[32]; static int g_notes;
+static long Note(int id, const void* self, long a, long b) { if (g_notes < 32) { SNote n = { id, self, a, b }; g_note[g_notes] = n; } ++g_notes; return 0; }
+static bool Was(int i, int id, const void* self, long a, long b) { return i < g_notes && g_note[i].id == id && g_note[i].self == self && g_note[i].a == a && g_note[i].b == b; }
+void __cdecl operator delete[](void* block) { Note(20, block, 0, 0); }
+#define CHECK(x) if (!(x)) { std::printf("00c34d00 FAIL: %s\n", #x); return 1; }
+int main()
+{
+    long data[4] = { 0x10, 0x20, 0x30, 0x40 }; long m[4] = { reinterpret_cast<long>(data), 4, 4, 0x4444 }; CPtrArray<CTableRow*>* rows = reinterpret_cast<CPtrArray<CTableRow*>*>(m);
+    rows->~CPtrArray(); CHECK(m[0] == 0 && m[1] == 4 && m[2] == 4 && g_notes == 1 && Was(0, 20, data, 0, 0));
+    rows->~CPtrArray(); CHECK(g_notes == 1);
+    std::printf("PASS_00c34d00\n");
+    return 0;
+}

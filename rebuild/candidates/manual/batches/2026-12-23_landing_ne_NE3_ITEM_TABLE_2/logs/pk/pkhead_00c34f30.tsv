@@ -1,0 +1,4 @@
+# leaf ?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	?Add@?$CPtrArray@PAVCPlaybackEntry@@@@QAEXPAVCPlaybackEntry@@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L378
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z

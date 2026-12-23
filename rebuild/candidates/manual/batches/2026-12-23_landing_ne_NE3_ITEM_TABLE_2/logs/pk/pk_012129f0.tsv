@@ -1,0 +1,10 @@
+# leaf ??1CNamedItem@@UAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c1edb0	b,c	pickany	7	7	n	n	??1CItemTable@@UAE@XZ
+EQ	EQ	00c1ede0	b,c	pickany	31	31	n	y	??_GCItemTable@@UAEPAXI@Z
+EQ	EQ	00c1ed80	b,c	pickany	7	7	n	n	??1CItem@@UAE@XZ
+EQ	EQ	00c1ed90	b,c	pickany	31	31	n	y	??_GCItem@@UAEPAXI@Z
+EQ	EQ	00c1f540	b,c	pickany	7	7	n	n	??1CSingleItemTable@@UAE@XZ
+EQ	EQ	00c1fea0	a,b,c	pickany	14	14	y	y	??1CHashedItem@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L916
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CNamedItem@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyCNamedItem@?A0x3599792b@@YAXPAUCNamedItem@@@Z

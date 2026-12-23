@@ -1,0 +1,10 @@
+# leaf ??1SPair_00c200d0@@QAE@XZ  source_a=yes  EH funclet slice
+EQ	ADDR_CONFLICT(EQ)	0099a2e0	b	pickany	7	7	y	y	??1CBase@@UAE@XZ
+EQ	EQ	00c1ed80	a	pickany	7	7	y	y	??1CBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	??1CFirst@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L369
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CFirst@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L386
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L389
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1SPair_00c200d0@@QAE@XZ

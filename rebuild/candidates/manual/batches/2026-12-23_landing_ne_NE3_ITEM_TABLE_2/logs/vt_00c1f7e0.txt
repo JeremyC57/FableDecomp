@@ -1,0 +1,6 @@
+00c1f7e0.obj ??_7CVtable_012b34bc@@6B@ retail 012b34bc slots 1 BAD notes 0
+  BOUND 012b34bc from the landed bindings; stored by the instruction at 00c1f80c
+  0 BAD 00c1f830 ?v00@CVtable_012b34bc@@UAEXXZ want ?GetMemberAddress_00c1f830@T@@QAEPAUSub@@XZ
+  RETAIL_LONGER next dword 00c1f840 is a manifest function start
+??_7CVtable_012b34bc_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

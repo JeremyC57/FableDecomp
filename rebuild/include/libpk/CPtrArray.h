@@ -28,6 +28,13 @@ template <class T> struct CPtrArray {
             if (m_data[i]==entry) found=i;
         return found;
     }
+#ifdef FABLE_RETAIL_CPTRARRAY_REMOVE               // the destructors 0x00C34B80, 0x00C34E60 and 0x00C42AD0 expand it; the other callers call it
+    void Remove(T entry) {
+        for (unsigned long i=Find(entry); i<m_count-1; ++i) m_data[i] = m_data[i+1];
+        --m_count;
+    }
+#else
     void Remove(T);
+#endif
 };
 #endif

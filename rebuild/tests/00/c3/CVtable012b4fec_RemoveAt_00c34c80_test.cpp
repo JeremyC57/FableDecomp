@@ -1,32 +1,18 @@
+// Remove hands the entry of the row to the Remove of the array; the column is not read.
+#include "../src/compiled/00/c3/CVtable012b4fec_RemoveAt_00c34c80.cpp"
 #include <cstdio>
-
-// Behaviour model of CEntryList::Remove (0x00C34C80): remove the item at index by value.
-template <class T>
-struct CPtrArray {
-    T* m_data; unsigned int m_capacity; unsigned int m_count;
-    void Grow(unsigned int n) { T* d = new T[m_capacity + n]; for (unsigned int i = 0; i < m_count; ++i) d[i] = m_data[i]; delete[] m_data; m_data = d; m_capacity += n; }
-    unsigned int GetCount() { return m_count; }
-    void Add(T v) { if (m_capacity - m_count == 0) Grow(1); m_data[m_count] = v; ++m_count; }
-    void Remove(T v)
-    {
-        int index = -1;
-        for (int i = (int)m_count - 1; i >= 0 && index < 0; --i) if (m_data[i] == v) index = i;
-        for (unsigned int i = (unsigned int)index; i < m_count - 1; ++i) m_data[i] = m_data[i + 1];
-        --m_count;
-    }
-};
-struct List { CPtrArray<int*> m_items; void Remove(unsigned long index, unsigned long) { m_items.Remove(m_items.m_data[index]); } };
-
+#include <new>
+// Stand-ins for the functions of other rows: each notes who was called with what.
+struct SNote { int id; const void* self; long a; long b; };
+static SNote g_note[32]; static int g_notes;
+static long Note(int id, const void* self, long a, long b) { if (g_notes < 32) { SNote n = { id, self, a, b }; g_note[g_notes] = n; } ++g_notes; return 0; }
+static bool Was(int i, int id, const void* self, long a, long b) { return i < g_notes && g_note[i].id == id && g_note[i].self == self && g_note[i].a == a && g_note[i].b == b; }
+template <class T> void CPtrArray<T>::Remove(T entry) { Note(11, this, reinterpret_cast<long>(entry), 0); --m_count; }
+#define CHECK(x) if (!(x)) { std::printf("00c34c80 FAIL: %s\n", #x); return 1; }
 int main()
 {
-
-    List l; l.m_items.m_data = 0; l.m_items.m_capacity = 0; l.m_items.m_count = 0; int a, b, c;
-    l.m_items.Add(&a); l.m_items.Add(&b); l.m_items.Add(&c);
-    l.Remove(1, 0);
-    if (l.m_items.m_count != 2 || l.m_items.m_data[0] != &a || l.m_items.m_data[1] != &c) { std::printf("00c34c80_TEST FAIL\n"); return 1; }
-    l.Remove(0, 0);
-    if (l.m_items.m_count != 1 || l.m_items.m_data[0] != &c) { std::printf("00c34c80_TEST FAIL\n"); return 1; }
-    delete[] l.m_items.m_data;
+    long data[4] = { 0x10, 0x20, 0x30, 0x40 }; long m[5] = { 0x1111, reinterpret_cast<long>(data), 5, 4, 0x5555 }; CEntryList* table = reinterpret_cast<CEntryList*>(m);
+    table->CEntryList::Remove(2, 77); CHECK(g_notes == 1 && Was(0, 11, m + 1, 0x30, 0) && m[3] == 3);
     std::printf("00c34c80_TEST PASS\n");
     return 0;
 }

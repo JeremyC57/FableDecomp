@@ -1,9 +1,12 @@
-// Leaf: ?ReturnConstant_00c34b20@T@@QAEHH@Z
-// Name: ReturnConstant_00c34b20 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ReturnConstant) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Constant-return member: returns 0x1. __fastcall this=ecx.
-struct T { int ReturnConstant_00c34b20(int a0); };
-int T::ReturnConstant_00c34b20(int a0) { return 0x1; }
+// CEntryList::GetColumnCount(unsigned long row) -- 1: each row has one entry
+// Leaf: ?GetColumnCount@CEntryList@@UAEKK@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C34B20, 8 bytes, `ret 4`. Slot 4 of table 0x012B4FEC.
+// Names: descriptive (libpk has no PDB and no RTTI).
+#define FABLE_RETAIL_CITEM_TABLES
+#define FABLE_RETAIL_CITEM_TABLE_CLASSES
+#include "libpk/CItem.h"
+
+unsigned long CEntryList::GetColumnCount(unsigned long)
+{
+    return 1;
+}

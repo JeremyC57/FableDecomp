@@ -1,54 +1,21 @@
-// Behaviour test for 00c42ad0: CPtrArray::~CPtrArray -- remove the last entry until empty, then free the data
+// The destructor counts down to 0 and frees the array once; without an array nothing is freed.
+#include "../src/compiled/00/c4/CPtrArray_CPtrArray_00c42ad0.cpp"
 #include <cstdio>
-
-static int g_deleted = 0;
-struct CTableEntry { int id; };
-
-template <class T>
-struct CPtrArray {
-    T* m_data;
-    unsigned int m_capacity;
-    unsigned int m_count;
-    int Find(T value)
-    {
-        int index = -1;
-        for (int i = (int)m_count - 1; i >= 0 && index < 0; --i)
-            if (m_data[i] == value)
-                index = i;
-        return index;
-    }
-    void Remove(T value)
-    {
-        for (unsigned int i = Find(value); i < m_count - 1; ++i)
-            m_data[i] = m_data[i + 1];
-        --m_count;
-    }
-    void Destroy()
-    {
-        for (unsigned int count = m_count; count != 0; count = m_count)
-            Remove(m_data[count - 1]);
-        if (m_data) {
-            delete[] m_data;
-            ++g_deleted;
-            m_data = 0;
-        }
-    }
-};
-
+#include <new>
+// Stand-ins for the functions of other rows: each notes who was called with what.
+struct SNote { int id; const void* self; long a; long b; };
+static SNote g_note[32]; static int g_notes;
+static long Note(int id, const void* self, long a, long b) { if (g_notes < 32) { SNote n = { id, self, a, b }; g_note[g_notes] = n; } ++g_notes; return 0; }
+static bool Was(int i, int id, const void* self, long a, long b) { return i < g_notes && g_note[i].id == id && g_note[i].self == self && g_note[i].a == a && g_note[i].b == b; }
+void __cdecl operator delete[](void* block) { Note(20, block, 0, 0); }
+#define CHECK(x) if (!(x)) { std::printf("00c42ad0 FAIL: %s\n", #x); return 1; }
 int main()
 {
-    CTableEntry a = { 1 }, b = { 2 }, c = { 3 };
-    CPtrArray<CTableEntry*> arr;
-    arr.m_data = new CTableEntry*[4];
-    arr.m_capacity = 4;
-    arr.m_count = 4;
-    arr.m_data[0] = &a; arr.m_data[1] = &b; arr.m_data[2] = &a; arr.m_data[3] = &c;   // a duplicate entry
-    arr.Destroy();
-    if (arr.m_count != 0 || arr.m_data != 0 || g_deleted != 1 || a.id != 1 || c.id != 3) { std::printf("00c42ad0_TEST FAIL\n"); return 1; }
-    CPtrArray<CTableEntry*> empty;
-    empty.m_data = 0; empty.m_capacity = 0; empty.m_count = 0;
-    empty.Destroy();
-    if (empty.m_data != 0 || g_deleted != 1) { std::printf("00c42ad0_TEST FAIL\n"); return 1; }
+    long data[4] = { 0x10, 0x20, 0x30, 0x40 }; long m[4] = { reinterpret_cast<long>(data), 6, 4, 0x4444 }; CTableRow* row = reinterpret_cast<CTableRow*>(m);
+    row->CTableRow::~CTableRow();
+    CHECK(m[2] == 0 && m[0] == 0 && m[1] == 6 && m[3] == 0x4444 && g_notes == 1 && Was(0, 20, data, 0, 0));
+    m[0] = 0; m[2] = 0; row->CTableRow::~CTableRow(); CHECK(g_notes == 1);
+    long same[3] = { 0x50, 0x50, 0x60 }; m[0] = reinterpret_cast<long>(same); m[2] = 3; row->CTableRow::~CTableRow(); CHECK(m[2] == 0 && g_notes == 2 && same[0] == 0x50);
     std::printf("00c42ad0_TEST PASS\n");
     return 0;
 }

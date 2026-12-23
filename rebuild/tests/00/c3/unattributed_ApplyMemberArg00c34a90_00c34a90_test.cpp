@@ -1,9 +1,19 @@
+// Remove hands the column to the row at +4; the row number is not read.
+#include "../src/compiled/00/c3/unattributed_ApplyMemberArg00c34a90_00c34a90.cpp"
 #include <cstdio>
-static void* g_v = 0; struct M { void A(void* v) { g_v = v; } }; struct X { unsigned char p[4]; M m; void F(long unused0, void* value) { m.A(value); } };
+#include <new>
+// Stand-ins for the functions of other rows: each notes who was called with what.
+struct SNote { int id; const void* self; long a; long b; };
+static SNote g_note[32]; static int g_notes;
+static long Note(int id, const void* self, long a, long b) { if (g_notes < 32) { SNote n = { id, self, a, b }; g_note[g_notes] = n; } ++g_notes; return 0; }
+static bool Was(int i, int id, const void* self, long a, long b) { return i < g_notes && g_note[i].id == id && g_note[i].self == self && g_note[i].a == a && g_note[i].b == b; }
+void CTableRow::RemoveAt(unsigned long index) { Note(7, this, index, 0); }
+#define CHECK(x) if (!(x)) { std::printf("00c34a90 FAIL: %s\n", #x); return 1; }
 int main()
 {
-    X x; int i; x.F(0, &i); if (g_v != &i) { std::printf("00c34a90_TEST FAIL\n"); return 1; }
-
+    long data[4] = { 0x10, 0x20, 0x30, 0x40 }; long m[5] = { 0x1111, reinterpret_cast<long>(data), 5, 4, 0x5555 }; CSingleRowTable* table = reinterpret_cast<CSingleRowTable*>(m);
+    table->CSingleRowTable::Remove(9, 2); CHECK(g_notes == 1 && Was(0, 7, m + 1, 2, 0));
+    CHECK(m[0] == 0x1111 && m[1] == reinterpret_cast<long>(data) && m[2] == 5 && m[3] == 4 && m[4] == 0x5555);
     std::printf("00c34a90_TEST PASS\n");
     return 0;
 }

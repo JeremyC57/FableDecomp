@@ -1,30 +1,21 @@
+// An existing row refuses with -1; past the end the entry is appended, whatever the row number.
+#include "../src/compiled/00/c3/CVtable012b4fec_InsertAt_00c34c40.cpp"
 #include <cstdio>
-
-// Behaviour model of CEntryList::Insert (0x00C34C40): -1 inside the list, else append.
-template <class T>
-struct CPtrArray {
-    T* m_data; unsigned int m_capacity; unsigned int m_count;
-    void Grow(unsigned int n) { T* d = new T[m_capacity + n]; for (unsigned int i = 0; i < m_count; ++i) d[i] = m_data[i]; delete[] m_data; m_data = d; m_capacity += n; }
-    unsigned int GetCount() { return m_count; }
-    void Add(T v) { if (m_capacity - m_count == 0) Grow(1); m_data[m_count] = v; ++m_count; }
-    void Remove(T v)
-    {
-        int index = -1;
-        for (int i = (int)m_count - 1; i >= 0 && index < 0; --i) if (m_data[i] == v) index = i;
-        for (unsigned int i = (unsigned int)index; i < m_count - 1; ++i) m_data[i] = m_data[i + 1];
-        --m_count;
-    }
-};
-struct List { CPtrArray<int*> m_items; int Insert(unsigned int index, int* item) { if (index < m_items.m_count) return -1; m_items.Add(item); return 0; } };
-
+#include <new>
+// Stand-ins for the functions of other rows: each notes who was called with what.
+struct SNote { int id; const void* self; long a; long b; };
+static SNote g_note[32]; static int g_notes;
+static long Note(int id, const void* self, long a, long b) { if (g_notes < 32) { SNote n = { id, self, a, b }; g_note[g_notes] = n; } ++g_notes; return 0; }
+static bool Was(int i, int id, const void* self, long a, long b) { return i < g_notes && g_note[i].id == id && g_note[i].self == self && g_note[i].a == a && g_note[i].b == b; }
+template <class T> void CPtrArray<T>::Grow(unsigned long extra) { Note(10, this, extra, 0); m_capacity += extra; }
+#define CHECK(x) if (!(x)) { std::printf("00c34c40 FAIL: %s\n", #x); return 1; }
 int main()
 {
-
-    List l; l.m_items.m_data = 0; l.m_items.m_capacity = 0; l.m_items.m_count = 0; int a, b, c;
-    if (l.Insert(0, &a) != 0 || l.Insert(5, &b) != 0) { std::printf("00c34c40_TEST FAIL\n"); return 1; }
-    if (l.Insert(1, &c) != -1 || l.m_items.m_count != 2) { std::printf("00c34c40_TEST FAIL\n"); return 1; }
-    if (l.Insert(2, &c) != 0 || l.m_items.m_data[2] != &c || l.m_items.m_capacity != 3) { std::printf("00c34c40_TEST FAIL\n"); return 1; }
-    delete[] l.m_items.m_data;
+    long data[4] = { 0x10, 0x20, 0x30, 0x40 }; long m[5] = { 0x1111, reinterpret_cast<long>(data), 5, 4, 0x5555 }; CEntryList* table = reinterpret_cast<CEntryList*>(m);
+    CTableEntry* entry = reinterpret_cast<CTableEntry*>(0x99); m[3] = 2;
+    CHECK(table->CEntryList::Insert(0, entry) == -1 && table->CEntryList::Insert(1, entry) == -1 && m[3] == 2 && data[2] == 0x30);
+    CHECK(table->CEntryList::Insert(2, entry) == 0 && m[3] == 3 && data[2] == 0x99 && g_notes == 0);
+    m[2] = 3; CHECK(table->CEntryList::Insert(50, entry) == 0 && m[3] == 4 && data[3] == 0x99 && m[2] == 4 && g_notes == 1 && Was(0, 10, m + 1, 1, 0));
     std::printf("00c34c40_TEST PASS\n");
     return 0;
 }

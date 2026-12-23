@@ -1,0 +1,9 @@
+00c34cb0.obj ??_7CEntryList@@6B@ retail 012b4fec slots 12 OK notes 0
+  BOUND 012b4fec from the landed bindings; stored by the instruction at 00c34b34, 00c34b9d
+  11 OK 00c34cb0 ??_ECEntryList@@UAEPAXI@Z ??_G by name
+  END next table 012b501c starts here, stored by the instruction at 00c34dd4
+00c34cb0.obj ??_7CItemTable@@6B@ retail 012b3444 slots 12 OK notes 0
+  BOUND 012b3444 from the landed bindings; stored by the instruction at 00c1edb0, 00c1ede8, 00c1f540
+  11 OK 00c1ede0 ??_ECItemTable@@UAEPAXI@Z ??_G by name
+  END next table 012b3474 starts here, stored by the instruction at 00c1f66c
+GATE2 OK

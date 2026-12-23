@@ -1,12 +1,12 @@
+// CEntryList::GetByIndex(unsigned long index) -- the entry of the row
 // Leaf: ?GetByIndex@CEntryList@@UAEPAUCTableEntry@@K@Z
-// Retail 0x00C34B70. Slot 7 at 012b4fec. Indexes that same block by one argument, omitting the redundant column. 00c34b30 constructs the list and 00c34b80 destroys it.
-struct CTableEntry;
-struct CEntryList {
-    CTableEntry** m_pItems;                       // +0x4
-    virtual CTableEntry* GetByIndex(unsigned long index);
-};
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C34B70, 13 bytes, `ret 4`. Slot 7 of table 0x012B4FEC.
+// Names: descriptive (libpk has no PDB and no RTTI).
+#define FABLE_RETAIL_CITEM_TABLES
+#define FABLE_RETAIL_CITEM_TABLE_CLASSES
+#include "libpk/CItem.h"
 
 CTableEntry* CEntryList::GetByIndex(unsigned long index)
 {
-    return m_pItems[index];
+    return reinterpret_cast<CTableEntry*>(m_entries.m_data[index]);
 }

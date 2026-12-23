@@ -48,6 +48,7 @@ public:
     virtual void Validate();                                                     // slot 9: 0x00C348F0
     virtual long Find(long key, unsigned long* pRow, unsigned long* pColumn);    // slot 10: 0x00C34930
     virtual ~CItemTable() { }                                                    // slot 11: 0x00C1EDE0; the destructor alone 0x00C1EDB0
+    CItemTable& CopyFrom(CItemTable& source);                                    // 0x00C34870, not virtual
 };
 
 class CSingleItemTable : public CItemTable {        // vtable 0x012B504C, 8 bytes: a table with room for one entry
@@ -66,6 +67,80 @@ public:
                                                                                  // slot 11: 0x00C35190; no declared destructor, the compiler writes 0x00C1F540
     CTableEntry* m_pEntry;                                                       // +0x04
 };
+
+#ifdef FABLE_RETAIL_CITEM_TABLE_CLASSES             // kit NE3_ITEM_TABLE_2: the other three table classes and the row they hold
+#ifndef FABLE_RETAIL_CPTRARRAY_CTOR
+#define FABLE_RETAIL_CPTRARRAY_CTOR
+#endif
+#ifndef FABLE_RETAIL_CPTRARRAY_DTOR
+#define FABLE_RETAIL_CPTRARRAY_DTOR
+#endif
+#include "libpk/CPtrArray.h"
+struct CBlendEntry;                                 // the entry arrays call Grow 0x00C1E640 and Remove 0x00C1E900, which stand under this element type
+
+class CTableRow {                                   // no class table, 12 bytes: the entries of one row, drawn in random order
+public:
+    CTableRow();                                    // 0x00C42A60
+    CTableEntry* PickNext();                        // 0x00C42A70
+    CTableEntry* GetAt(unsigned long index);        // 0x00C42AB0
+    unsigned long GetCount();                       // 0x00C42AC0
+    ~CTableRow();                                   // 0x00C42AD0; its deleting helper 0x00C34CD0
+    void Add(CTableEntry* entry);                   // 0x00C42B50
+    void RemoveAt(unsigned long index);             // 0x00C42B80
+    CPtrArray<CBlendEntry*> m_entries;              // +0x00
+};
+
+class CSingleRowTable : public CItemTable {         // vtable 0x012B4FBC, 0x10 bytes: one row with any number of entries
+public:
+    CSingleRowTable();                                                       // 0x00C34AA0
+#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
+    CSingleRowTable(CItemEmitVftable*) { }                                   // scaffolding, not retail
+#endif
+    virtual unsigned long GetType();                                             // slot 0: 0x00C34AF0
+    virtual long Insert(unsigned long row, CTableEntry* entry);                  // slot 3: 0x00C34A10
+    virtual unsigned long GetColumnCount(unsigned long row);                     // slot 4: 0x00C34A40
+    virtual unsigned long GetRowCount();                                         // slot 5: 0x00C34A50
+    virtual CTableEntry* GetAt(unsigned long row, unsigned long column);         // slot 6: 0x00C34A70
+    virtual CTableEntry* GetByIndex(unsigned long index);                        // slot 7: 0x00C34A80
+    virtual void Remove(unsigned long row, unsigned long column);                // slot 8: 0x00C34A90
+    virtual ~CSingleRowTable();                                              // slot 11: 0x00C34B00 calls 0x00C349C0
+    CTableRow m_row;                                                             // +0x04
+};
+
+class CEntryList : public CItemTable {              // vtable 0x012B4FEC, 0x10 bytes: any number of rows with one entry each
+public:
+    CEntryList();                                                            // 0x00C34B30
+#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
+    CEntryList(CItemEmitVftable*) { }                                        // scaffolding, not retail
+#endif
+    virtual unsigned long GetType();                                             // slot 0: 0x00C34CA0
+    virtual long Insert(unsigned long row, CTableEntry* entry);                  // slot 3: 0x00C34C40
+    virtual unsigned long GetColumnCount(unsigned long row);                     // slot 4: 0x00C34B20
+    virtual unsigned long GetRowCount();                                         // slot 5: 0x00C34B50
+    virtual CTableEntry* GetAt(unsigned long row, unsigned long column);         // slot 6: 0x00C34B60
+    virtual CTableEntry* GetByIndex(unsigned long index);                        // slot 7: 0x00C34B70
+    virtual void Remove(unsigned long row, unsigned long column);                // slot 8: 0x00C34C80
+    virtual ~CEntryList();                                                   // slot 11: 0x00C34CB0 calls 0x00C34B80
+    CPtrArray<CBlendEntry*> m_entries;                                           // +0x04
+};
+
+class CRowTable : public CItemTable {               // vtable 0x012B501C, 0x10 bytes: any number of rows with any number of entries
+public:
+    CRowTable();                                                             // 0x00C34DD0
+#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
+    CRowTable(CItemEmitVftable*) { }                                         // scaffolding, not retail
+#endif
+    virtual unsigned long GetType();                                             // slot 0: 0x00C35040
+    virtual long Insert(unsigned long row, CTableEntry* entry);                  // slot 3: 0x00C34F30
+    virtual unsigned long GetColumnCount(unsigned long row);                     // slot 4: 0x00C34DF0
+    virtual unsigned long GetRowCount();                                         // slot 5: 0x00C34E10
+    virtual CTableEntry* GetAt(unsigned long row, unsigned long column);         // slot 6: 0x00C34E20
+    virtual CTableEntry* GetByIndex(unsigned long index);                        // slot 7: 0x00C34E40
+    virtual void Remove(unsigned long row, unsigned long column);                // slot 8: 0x00C34FF0
+    virtual ~CRowTable();                                                    // slot 11: 0x00C350D0 calls 0x00C34E60
+    CPtrArray<CTableRow*> m_rows;                                                // +0x04
+};
+#endif
 #else
 class CItemTable {                                  // the table interface (vtable 0x012B3444)
 public:
@@ -85,6 +160,7 @@ public:
 };
 #endif
 
+#ifndef FABLE_RETAIL_CITEM_TABLES_ONLY              // set by the item constructors and the destructor that still model their item class (kit NE3_ITEM_TABLE_2)
 struct CItemDispatcher;
 
 #ifdef FABLE_RETAIL_CITEM_TABLES
@@ -261,4 +337,5 @@ struct CIntelligentPointer_00c1fe00 : public CPointerBase_00c1fe00 {  // vtable 
     virtual void Validate();                        // slot 3: 0x00C1FE90
 };
 
+#endif
 #endif

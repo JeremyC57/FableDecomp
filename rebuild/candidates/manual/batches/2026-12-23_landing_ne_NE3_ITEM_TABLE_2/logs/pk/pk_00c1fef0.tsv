@@ -1,0 +1,7 @@
+# leaf ??1CKeyedItem@@UAE@XZ  source_a=yes  
+EQ	EQ	00c1edb0	b,c	pickany	7	7	n	n	??1CItemTable@@UAE@XZ
+EQ	EQ	00c1ede0	b,c	pickany	31	31	n	y	??_GCItemTable@@UAEPAXI@Z
+EQ	EQ	00c1ed80	b,c	pickany	7	7	n	n	??1CItem@@UAE@XZ
+EQ	EQ	00c1ed90	b,c	pickany	31	31	n	y	??_GCItem@@UAEPAXI@Z
+EQ	EQ	00c1f540	b,c	pickany	7	7	n	n	??1CSingleItemTable@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyCKeyedItem@?A0x7d0c2ac6@@YAXPAUCKeyedItem@@@Z

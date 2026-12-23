@@ -1,0 +1,78 @@
+addr       parity           behav  name
+00c200d0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c200d0   WARN RELOC_NAME: ??1CSingleRowTable@@UAE@XZ -> 00c349c0 labelled 'CVtable_012b4fbc::~CVtable_012b4fbc'
+00c200d0   WARN STANDIN_LEAF ??1SPair_00c200d0@@QAE@XZ (catalog _unattributed::SPair_00c200d0; address-only name)
+00c200d0   RELOCATION_MATCH PASS   SPair_00c200d0
+00c34b80   RELOCATION_MATCH PASS   ~CEntryList
+00c34cb0   WARN STANDIN_LEAF ??_GCEntryList@@UAEPAXI@Z (catalog CVtable_012b4fec::`scalar deleting destructor'; names another function)
+00c34cb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c34f30   WARN RELOC_NAME: ??0CTableRow@@QAE@XZ -> 00c42a60 labelled 'CPlaybackEntry::CPlaybackEntry'
+00c34f30   WARN RELOC_NAME: ?Grow@?$CPtrArray@PAVCTableRow@@@@QAEXK@Z -> 00c34d40 labelled 'CUnprovenPointerArray<CUnprovenPointerElement_00C34D40>::Expand'
+00c34f30   WARN STANDIN_LEAF ?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z (catalog CItemGridTable_012b501c::Insert; names another function)
+00c34f30   RELOCATION_MATCH PASS   Insert
+00c35080   MATCH            PASS   Remove
+00c42b50   WARN RELOC_NAME: ?Grow@?$CPtrArray@PAUCBlendEntry@@@@QAEXK@Z -> 00c1e640 labelled 'CUnprovenPointerArray<CUnprovenPointerElement_00C1E640>::Expand'
+00c42b50   WARN STANDIN_LEAF ?Add@CTableRow@@QAEXPAUCTableEntry@@@Z (catalog CUnprovenPtrList_00c42b50::Add; names another function)
+00c42b50   RELOCATION_MATCH PASS   Add
+012128a8   RELOCATION_MATCH PASS   Unwind@012128a8
+01214388   RELOCATION_MATCH PASS   Unwind@01214388
+
+WINS: 8
+  00c200d0 RELOCATION_MATCH _unattributed::??1SPair_00c200d0@@QAE@XZ
+  00c34b80 RELOCATION_MATCH CEntryList::??1CEntryList@@UAE@XZ
+  00c34cb0 RELOCATION_MATCH CVtable_012b4fec::??_GCEntryList@@UAEPAXI@Z
+  00c34f30 RELOCATION_MATCH CItemGridTable_012b501c::?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z
+  00c35080 MATCH CPtrArray::?Remove@?$CPtrArray@PAVCTableRow@@@@QAEXPAVCTableRow@@@Z
+  00c42b50 RELOCATION_MATCH CUnprovenPtrList_00c42b50::?Add@CTableRow@@QAEXPAUCTableEntry@@@Z
+  012128a8 RELOCATION_MATCH _global::Unwind@012128a8
+  01214388 RELOCATION_MATCH _global::Unwind@01214388
+addr       parity           behav  name
+00c34a10   WARN STANDIN_LEAF ?Insert@CSingleRowTable@@UAEJKPAUCTableEntry@@@Z (catalog CVtable_012b4fbc::InsertAt; names another function)
+00c34a10   RELOCATION_MATCH PASS   InsertAt
+00c34c40   WARN RELOC_NAME: ?Grow@?$CPtrArray@PAUCBlendEntry@@@@QAEXK@Z -> 00c1e640 labelled 'CUnprovenPointerArray<CUnprovenPointerElement_00C1E640>::Expand'
+00c34c40   WARN STANDIN_LEAF ?Insert@CEntryList@@UAEJKPAUCTableEntry@@@Z (catalog CVtable_012b4fec::InsertAt; names another function)
+00c34c40   RELOCATION_MATCH PASS   InsertAt
+00c34e20   WARN RELOC_NAME: ?GetAt@CTableRow@@QAEPAUCTableEntry@@K@Z -> 00c42ab0 labelled 'CSmallVector<CANavQuadTreeNode_const*,8>::operator[]'
+00c34e20   WARN STANDIN_LEAF ?GetAt@CRowTable@@UAEPAUCTableEntry@@KK@Z (catalog CItemGridTable_012b501c::GetAt; names another function)
+00c34e20   RELOCATION_MATCH PASS   GetAt
+00c34ff0   WARN RELOC_NAME: ??1CTableRow@@QAE@XZ -> 00c42ad0 labelled 'CPtrArray<CTableEntry *>::~CPtrArray'
+00c34ff0   WARN STANDIN_LEAF ?Remove@CRowTable@@UAEXKK@Z (catalog CItemGridTable_012b501c::Remove; names another function)
+00c34ff0   RELOCATION_MATCH PASS   Remove
+00c42a60   WARN STANDIN_LEAF ??0CTableRow@@QAE@XZ (catalog CPlaybackEntry::CPlaybackEntry; names another function)
+00c42a60   MATCH            PASS   CPlaybackEntry
+00c42b80   WARN STANDIN_LEAF ?RemoveAt@CTableRow@@QAEXK@Z (catalog CUnprovenPtrList_00c42b50::RemoveAt; names another function)
+00c42b80   RELOCATION_MATCH PASS   RemoveAt
+01214360   RELOCATION_MATCH PASS   Unwind@01214360
+0121439d   RELOCATION_MATCH PASS   Unwind@0121439d
+
+WINS: 8
+  00c34a10 RELOCATION_MATCH CVtable_012b4fbc::?Insert@CSingleRowTable@@UAEJKPAUCTableEntry@@@Z
+  00c34c40 RELOCATION_MATCH CVtable_012b4fec::?Insert@CEntryList@@UAEJKPAUCTableEntry@@@Z
+  00c34e20 RELOCATION_MATCH CItemGridTable_012b501c::?GetAt@CRowTable@@UAEPAUCTableEntry@@KK@Z
+  00c34ff0 RELOCATION_MATCH CItemGridTable_012b501c::?Remove@CRowTable@@UAEXKK@Z
+  00c42a60 MATCH CIndexBuffer::??0CTableRow@@QAE@XZ
+  00c42b80 RELOCATION_MATCH CUnprovenPtrList_00c42b50::?RemoveAt@CTableRow@@QAEXK@Z
+  01214360 RELOCATION_MATCH _global::Unwind@01214360
+  0121439d RELOCATION_MATCH _global::Unwind@0121439d
+addr       parity           behav  name
+00c34a50   WARN STANDIN_LEAF ?GetRowCount@CSingleRowTable@@UAEKXZ (catalog CVtable_012b4fbc::IsNotEmpty; names another function)
+00c34a50   RELOCATION_MATCH PASS   IsNotEmpty
+00c34c80   WARN STANDIN_LEAF ?Remove@CEntryList@@UAEXKK@Z (catalog CVtable_012b4fec::RemoveAt; names another function)
+00c34c80   RELOCATION_MATCH PASS   RemoveAt
+00c34e60   WARN RELOC_NAME: ??1CTableRow@@QAE@XZ -> 00c42ad0 labelled 'CPtrArray<CTableEntry *>::~CPtrArray'
+00c34e60   RELOCATION_MATCH PASS   ~CRowTable
+00c35050   WARN RELOC_NAME: ?Grow@?$CPtrArray@PAVCTableRow@@@@QAEXK@Z -> 00c34d40 labelled 'CUnprovenPointerArray<CUnprovenPointerElement_00C34D40>::Expand'
+00c35050   RELOCATION_MATCH PASS   Add
+00c42ad0   WARN STANDIN_LEAF ??1CTableRow@@QAE@XZ (catalog CPtrArray<CTableEntry *>::~CPtrArray; names another function)
+00c42ad0   RELOCATION_MATCH PASS   ~CPtrArray
+012128a0   RELOCATION_MATCH PASS   Unwind@012128a0
+01214380   RELOCATION_MATCH PASS   Unwind@01214380
+
+WINS: 7
+  00c34a50 RELOCATION_MATCH CVtable_012b4fbc::?GetRowCount@CSingleRowTable@@UAEKXZ
+  00c34c80 RELOCATION_MATCH CVtable_012b4fec::?Remove@CEntryList@@UAEXKK@Z
+  00c34e60 RELOCATION_MATCH CRowTable::??1CRowTable@@UAE@XZ
+  00c35050 RELOCATION_MATCH CPtrArray<CPlaybackEntry*>::?Add@?$CPtrArray@PAVCTableRow@@@@QAEXPAVCTableRow@@@Z
+  00c42ad0 RELOCATION_MATCH CPtrArray::??1CTableRow@@QAE@XZ
+  012128a0 RELOCATION_MATCH _global::Unwind@012128a0
+  01214380 RELOCATION_MATCH _global::Unwind@01214380

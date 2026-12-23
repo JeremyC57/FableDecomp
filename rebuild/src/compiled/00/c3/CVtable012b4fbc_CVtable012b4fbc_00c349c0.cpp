@@ -1,31 +1,13 @@
-// CVtable_012b4fbc::~CVtable_012b4fbc() -- EH-framed: own vtable, CMember_00c42ad0 member at +0x4 destroyed out of line, inlined empty CBase_012b3444 destructor
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C349C0, oracle length 73 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset CVtable_012b4fbc::`vftable' ; lea ecx,[esi+0x4] ; mov dword ptr [esp+10h],0 ; call CMember_00c42ad0::~CMember_00c42ad0 ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase_012b3444::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
-// This translation unit was built with C++ exceptions enabled (/EHsc: the fs:[0] frame and the
-// `__ehhandler` funclet, which the lander does not compare), unlike most of the game. Plain
-// destructor: installs this class's vtable (0x012B4FBC), destroys the member at +0x4 through
-// its out-of-line destructor @ 0x00C42AD0 under EH state 0, then the inline empty base destructor
-// stores the base vtable (0x012B3444). Non-virtual destructors keep the lander on `??1`.
-// One of 42 bodies of this shape.
-struct CMember_00c42ad0 {
-    void* m_data;
-    ~CMember_00c42ad0();                             // 0x00C42AD0
-};
+// CSingleRowTable::~CSingleRowTable() -- destroys the row
+// Leaf: ??1CSingleRowTable@@UAE@XZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C349C0, 73 bytes. Called by the deleting destructor 0x00C34B00 (slot 11 of table 0x012B4FBC) and by the owners at 0x00C1F550, 0x00C1FF20 and 0x00C200D0.
+// Shape: written out: the own class table is stored first.
+// Names: descriptive (libpk has no PDB and no RTTI).
+#define FABLE_RETAIL_CITEM_TABLES
+#define FABLE_RETAIL_CITEM_TABLE_CLASSES
+#include "libpk/CItem.h"
 
-struct CBase_012b3444 {
-    virtual void v00();
-    ~CBase_012b3444() { }
-};
-
-struct CVtable_012b4fbc : CBase_012b3444 {
-    CMember_00c42ad0 m_member;                       // +0x4
-    virtual void v00();
-    ~CVtable_012b4fbc();
-};
-
-CVtable_012b4fbc::~CVtable_012b4fbc()
+CSingleRowTable::~CSingleRowTable()
 {
 }

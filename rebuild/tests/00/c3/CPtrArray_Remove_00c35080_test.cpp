@@ -1,40 +1,16 @@
-// Behaviour test for 00c35080: CPtrArray<CPlaybackEntry*>::Remove -- find the last slot holding the value, shift the later entries down one, drop the count
+// Remove takes the last slot with the value out and closes the gap; an absent value still lowers the count.
+#include "../src/compiled/00/c3/CPtrArray_Remove_00c35080.cpp"
 #include <cstdio>
-
-struct CPlaybackEntry { int m_id; };
-
-template <class T>
-struct CPtrArray {
-    T* m_data;
-    unsigned int m_capacity;
-    unsigned int m_count;
-    long Find(T value)
-    {
-        long index = -1;
-        for (long i = (long)m_count - 1; i >= 0 && index < 0; --i)
-            if (m_data[i] == value)
-                index = i;
-        return index;
-    }
-    void Remove(T value)
-    {
-        for (unsigned int i = (unsigned int)Find(value); i < m_count - 1; ++i)
-            m_data[i] = m_data[i + 1];
-        --m_count;
-    }
-};
-
+#include <new>
+#define CHECK(x) if (!(x)) { std::printf("00c35080 FAIL: %s\n", #x); return 1; }
 int main()
 {
-    CPlaybackEntry e[4] = { { 0 }, { 1 }, { 2 }, { 3 } };
-    CPlaybackEntry* store[4] = { &e[0], &e[1], &e[2], &e[3] };
-    CPtrArray<CPlaybackEntry*> arr; arr.m_data = store; arr.m_capacity = 4; arr.m_count = 4;
-    arr.Remove(&e[1]);
-    if (arr.m_count != 3 || store[0] != &e[0] || store[1] != &e[2] || store[2] != &e[3]) { std::printf("00c35080_TEST FAIL\n"); return 1; }
-    arr.Remove(&e[3]);
-    if (arr.m_count != 2 || store[1] != &e[2]) { std::printf("00c35080_TEST FAIL\n"); return 1; }
-    arr.Remove(&e[0]); arr.Remove(&e[2]);
-    if (arr.m_count != 0) { std::printf("00c35080_TEST FAIL\n"); return 1; }
+    long data[4] = { 0x10, 0x20, 0x30, 0x40 }; long m[4] = { reinterpret_cast<long>(data), 4, 4, 0x4444 }; CPtrArray<CTableRow*>* rows = reinterpret_cast<CPtrArray<CTableRow*>*>(m);
+    data[0] = 0x30; rows->Remove(reinterpret_cast<CTableRow*>(0x30));
+    CHECK(m[2] == 3 && data[0] == 0x30 && data[1] == 0x20 && data[2] == 0x40 && m[1] == 4);
+    rows->Remove(reinterpret_cast<CTableRow*>(0x40)); CHECK(m[2] == 2 && data[1] == 0x20);
+    data[0] = 0x10; data[1] = 0x20; data[2] = 0x30; data[3] = 0x40; m[2] = 4; rows->Remove(reinterpret_cast<CTableRow*>(0x10)); CHECK(m[2] == 3 && data[0] == 0x20 && data[1] == 0x30 && data[2] == 0x40);
+    m[2] = 1; rows->Remove(reinterpret_cast<CTableRow*>(0x20)); CHECK(m[2] == 0);
     std::printf("00c35080_TEST PASS\n");
     return 0;
 }

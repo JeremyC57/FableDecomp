@@ -1,33 +1,12 @@
+// GetAt answers the pointer at the index.
+#include "../src/compiled/00/c4/CSmallVectorCANavQuadTreeNode_CSmallVectorNavNodeindexa_00c42ab0.cpp"
 #include <cstdio>
-
-struct CSmallVector_NavNode {
-    void** m_pData;
-};
-
-void* __fastcall CSmallVector_NavNode_index_a(CSmallVector_NavNode* self, void* /*edx*/, unsigned long i)
-{
-    return self->m_pData[i];
-}
-
+#include <new>
+#define CHECK(x) if (!(x)) { std::printf("00c42ab0 FAIL: %s\n", #x); return 1; }
 int main()
 {
-    void* slots[4];
-    slots[0] = (void*)0x1111;
-    slots[1] = (void*)0x2222;
-    slots[2] = (void*)0x3333;
-    slots[3] = (void*)0x4444;
-
-    CSmallVector_NavNode vec;
-    vec.m_pData = slots;
-
-    void* r0 = CSmallVector_NavNode_index_a(&vec, 0, 0);
-    void* r2 = CSmallVector_NavNode_index_a(&vec, 0, 2);
-
-    if (r0 == slots[0] && r2 == slots[2]) {
-        printf("INDEX_A_OK\n");
-    } else {
-        printf("INDEX_A_FAIL\n");
-    }
-
+    long data[4] = { 0x10, 0x20, 0x30, 0x40 }; long m[4] = { reinterpret_cast<long>(data), 6, 4, 0x4444 }; CTableRow* row = reinterpret_cast<CTableRow*>(m);
+    CHECK(row->GetAt(0) == reinterpret_cast<CTableEntry*>(0x10) && row->GetAt(3) == reinterpret_cast<CTableEntry*>(0x40));
+    std::printf("INDEX_A_OK\n");
     return 0;
 }

@@ -1,15 +1,20 @@
-#include <stdio.h>
-struct CTableEntry;
-class CUnprovenTwoLevelCollectionBase_012B3444{public:virtual unsigned long Kind()=0;virtual int UnknownSlot1(){return -1;}virtual int UnknownSlot2(){return -1;}virtual int Add(unsigned int,void*)=0;virtual unsigned long GetColumnCount(unsigned long)=0;virtual unsigned int OuterCount()=0;virtual void* At(unsigned int,unsigned int)=0;virtual CTableEntry* GetByIndex(unsigned long)=0;virtual void Remove(unsigned int,void*)=0;virtual void UnknownTraversal9(){}virtual void UnknownTraversal10(){}virtual ~CUnprovenTwoLevelCollectionBase_012B3444(){};};
-template<class T>class CUnprovenPointerArray12_00C42A60{public:T** Entries;unsigned int Capacity,Count;
-#ifdef _MSC_VER
-__declspec(noinline)
-#endif
-unsigned int GetCount();T* RandomValue();};
-class CRowTable:public CUnprovenTwoLevelCollectionBase_012B3444{public:CUnprovenPointerArray12_00C42A60<CUnprovenPointerArray12_00C42A60<void> > Arrays;virtual unsigned long Kind(){return 0x20200;}virtual int Add(unsigned int,void*){return 0;}virtual unsigned long GetColumnCount(unsigned long);virtual unsigned int OuterCount(){return Arrays.Count;}virtual void* At(unsigned int,unsigned int){return 0;}virtual CTableEntry* GetByIndex(unsigned long);virtual void Remove(unsigned int,void*){};virtual ~CRowTable(){};};
-#pragma auto_inline(off)
-template<class T>unsigned int CUnprovenPointerArray12_00C42A60<T>::GetCount(){return Count;}
-#pragma auto_inline(on)
-unsigned long CRowTable::GetColumnCount(unsigned long index){return Arrays.Entries[index]->GetCount();}
-CTableEntry* CRowTable::GetByIndex(unsigned long){return 0;}static void* expected;static int calls,bad;template<class T>T* CUnprovenPointerArray12_00C42A60<T>::RandomValue(){if(this!=expected)bad=1;++calls;return Count?Entries[Count-1]:0;}
-int main(){CRowTable owner;CUnprovenPointerArray12_00C42A60<void> inner[3];CUnprovenPointerArray12_00C42A60<void>* slots[]={inner+2,inner,inner+1};int values[]={5,7,9};void* entries[]={values,values+1,values+2};owner.Arrays.Entries=slots;owner.Arrays.Count=3;owner.Arrays.Capacity=5;for(unsigned int i=0;i<3;++i){inner[i].Entries=entries;inner[i].Capacity=3;inner[i].Count=i;}CUnprovenTwoLevelCollectionBase_012B3444* base=&owner;for(unsigned int i=0;i<3;++i){expected=slots[i];if(base->GetColumnCount(i)!=slots[i]->Count)goto fail;}if(bad||calls!=0||owner.Arrays.Capacity!=5||owner.Arrays.Count!=3)goto fail;puts("00c34df0_TEST PASS");return 0;fail:puts("00c34df0_TEST FAIL");return 1;}
+// GetColumnCount asks the chosen row for its count.
+#include "../src/compiled/00/c3/CUnprovenTwoLevelCollection00C34DD0_InnerCount_00c34df0.cpp"
+#include <cstdio>
+#include <new>
+// Stand-ins for the functions of other rows: each notes who was called with what.
+struct SNote { int id; const void* self; long a; long b; };
+static SNote g_note[32]; static int g_notes;
+static long Note(int id, const void* self, long a, long b) { if (g_notes < 32) { SNote n = { id, self, a, b }; g_note[g_notes] = n; } ++g_notes; return 0; }
+static bool Was(int i, int id, const void* self, long a, long b) { return i < g_notes && g_note[i].id == id && g_note[i].self == self && g_note[i].a == a && g_note[i].b == b; }
+static unsigned long g_count;
+unsigned long CTableRow::GetCount() { Note(4, this, 0, 0); return g_count; }
+#define CHECK(x) if (!(x)) { std::printf("00c34df0 FAIL: %s\n", #x); return 1; }
+int main()
+{
+    long data[4] = { 0x10, 0x20, 0x30, 0x40 }; long m[5] = { 0x1111, reinterpret_cast<long>(data), 5, 4, 0x5555 }; CRowTable* table = reinterpret_cast<CRowTable*>(m);
+    g_count = 7; CHECK(table->CRowTable::GetColumnCount(2) == 7 && g_notes == 1 && Was(0, 4, reinterpret_cast<void*>(0x30), 0, 0));
+    CHECK(m[0] == 0x1111 && m[1] == reinterpret_cast<long>(data) && m[2] == 5 && m[3] == 4 && m[4] == 0x5555);
+    std::printf("00c34df0_TEST PASS\n");
+    return 0;
+}

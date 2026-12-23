@@ -1,0 +1,9 @@
+# leaf ??1SPair_00c200d0@@QAE@XZ  source_a=yes  
+EQ	EQ	0099a2e0	b	pickany	7	7	n	n	??1CBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	??1CFirst@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L368
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CFirst@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L385
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L388
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1SPair_00c200d0@@QAE@XZ

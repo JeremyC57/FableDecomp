@@ -1,0 +1,4 @@
+# leaf ??1CVtable_012b4fbc@@QAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c1edb0	a	pickany	7	7	y	y	??1CBase_012b3444@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L330
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CVtable_012b4fbc@@QAE@XZ

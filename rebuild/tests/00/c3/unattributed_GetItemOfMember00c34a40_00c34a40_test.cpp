@@ -1,9 +1,20 @@
+// GetColumnCount asks the row at +4 for its count.
+#include "../src/compiled/00/c3/unattributed_GetItemOfMember00c34a40_00c34a40.cpp"
 #include <cstdio>
-struct P { void* p; void* G() { return p; } }; struct X { unsigned char pad[4]; P q; void* F(long) { return q.G(); } };
+#include <new>
+// Stand-ins for the functions of other rows: each notes who was called with what.
+struct SNote { int id; const void* self; long a; long b; };
+static SNote g_note[32]; static int g_notes;
+static long Note(int id, const void* self, long a, long b) { if (g_notes < 32) { SNote n = { id, self, a, b }; g_note[g_notes] = n; } ++g_notes; return 0; }
+static bool Was(int i, int id, const void* self, long a, long b) { return i < g_notes && g_note[i].id == id && g_note[i].self == self && g_note[i].a == a && g_note[i].b == b; }
+static unsigned long g_count;
+unsigned long CTableRow::GetCount() { Note(4, this, 0, 0); return g_count; }
+#define CHECK(x) if (!(x)) { std::printf("00c34a40 FAIL: %s\n", #x); return 1; }
 int main()
 {
-    X x; x.q.p = &x; if (x.F(0) != &x) { std::printf("00c34a40_TEST FAIL\n"); return 1; }
-
+    long data[4] = { 0x10, 0x20, 0x30, 0x40 }; long m[5] = { 0x1111, reinterpret_cast<long>(data), 5, 4, 0x5555 }; CSingleRowTable* table = reinterpret_cast<CSingleRowTable*>(m);
+    g_count = 7; CHECK(table->CSingleRowTable::GetColumnCount(3) == 7 && g_notes == 1 && Was(0, 4, m + 1, 0, 0));
+    CHECK(m[0] == 0x1111 && m[1] == reinterpret_cast<long>(data) && m[2] == 5 && m[3] == 4 && m[4] == 0x5555);
     std::printf("00c34a40_TEST PASS\n");
     return 0;
 }

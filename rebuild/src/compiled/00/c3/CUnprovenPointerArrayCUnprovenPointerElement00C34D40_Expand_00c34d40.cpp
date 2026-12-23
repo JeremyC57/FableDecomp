@@ -1,10 +1,24 @@
-// CUnprovenPointerArray<CUnprovenPointerElement_00C34D40>::Expand(extra) -- grow pointer storage by the requested number of entries.
-// Leaf: ?Expand@?$CUnprovenPointerArray@VCUnprovenPointerElement_00C34D40@@@@QAEXK@Z
-// Identity: descriptive; own Grow helper allocates4*(AllocatedCount+extra), copies exactly AllocatedCount DWORDs, deletes oldarray only when countnonzero, replaces Data and increments AllocatedCount; Count+8 belongs same three-word pointerarray based on own append callers 00C34F30 constructs12-byte object then appends it toowner+4,00C35040 generic append. Original pointer element class and array template/method names unproven; distinct descriptive pointed types avoid repeated one original symbol across independent no-ICF instances. Genuine native pointer new[]/delete[] plus memcpy intrinsics, not STLport or Dinkumware vector fiction.
-// Layout: source-proven pointer elements and three-word Data/AllocatedCount/Count shape, no active header or exact original class/PDB identity. No pointed object fields or size accessed. Numeric capacity is not a fabricated vector finish pointer. Allocation byte count and copied extent preserve retail behavior, including zero additional growth.
+// CPtrArray<CTableRow*>::Grow(unsigned long extra) -- a block with extra more slots, the old pointers copied over
+// Leaf: ?Grow@?$CPtrArray@PAVCTableRow@@@@QAEXK@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C34D40, 90 bytes, `ret 4`. Callers: 0x00C34F30 and 0x00C35050.
+// Shape: the same body as the other two Grow instances; the whole old block is copied, not only the used part.
+// Names: descriptive (libpk has no PDB and no RTTI).
+#define FABLE_RETAIL_CITEM_TABLES
+#define FABLE_RETAIL_CITEM_TABLE_CLASSES
+#include "libpk/CItem.h"
+
 #include <string.h>
-#ifdef _MSC_VER
-void* operator new[](unsigned int);void operator delete[](void*);
-#endif
-class CUnprovenPointerElement_00C34D40;template<class T>class CUnprovenPointerArray{public:T** Data;unsigned long AllocatedCount,Count;void Expand(unsigned long);};template<class T>void CUnprovenPointerArray<T>::Expand(unsigned long extra){T** data=new T*[AllocatedCount+extra];if(AllocatedCount){memcpy(data,Data,AllocatedCount*sizeof(T*));delete[] Data;}Data=data;AllocatedCount+=extra;}
-template void CUnprovenPointerArray<CUnprovenPointerElement_00C34D40>::Expand(unsigned long);
+void* __cdecl operator new[](unsigned int size);
+
+template <class T>
+void CPtrArray<T>::Grow(unsigned long extra)
+{
+    T* data = new T[m_capacity + extra];
+    if (m_capacity) {
+        memcpy(data, m_data, m_capacity * sizeof(T));
+        delete[] m_data;
+    }
+    m_data = data;
+    m_capacity += extra;
+}
+template void CPtrArray<CTableRow*>::Grow(unsigned long);

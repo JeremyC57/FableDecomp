@@ -1,0 +1,36 @@
+orphan check: 32 symbols to census (--symbols)
+orphan check: 208 landed candidate objects
+orphan check: preprocessor cache 257 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 208 hits (49 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CEntryList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CRowTable@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CSingleRowTable@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CTableRow@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$CPtrArray@PAVCTableRow@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSingleRowTable@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTableRow@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEntryList@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCRowTable@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSingleRowTable@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTableRow@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$CPtrArray@PAVCTableRow@@@@QAEXPAVCTableRow@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CTableRow@@QAEXPAUCTableEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyFrom@CItemTable@@QAEAAV1@AAV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAt@CSingleRowTable@@UAEPAUCTableEntry@@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAt@CTableRow@@QAEPAUCTableEntry@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetByIndex@CSingleRowTable@@UAEPAUCTableEntry@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetColumnCount@CEntryList@@UAEKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetColumnCount@CSingleRowTable@@UAEKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@CTableRow@@QAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetRowCount@CEntryList@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetRowCount@CRowTable@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetRowCount@CSingleRowTable@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetType@CEntryList@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetType@CRowTable@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetType@CSingleRowTable@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Grow@?$CPtrArray@PAVCTableRow@@@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CSingleRowTable@@UAEJKPAUCTableEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PickNext@CTableRow@@QAEPAUCTableEntry@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$CPtrArray@PAVCTableRow@@@@QAEXPAVCTableRow@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@CSingleRowTable@@UAEXKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveAt@CTableRow@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared

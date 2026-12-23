@@ -1,19 +1,19 @@
-// Test for 0x00C34E20 CRowTable::GetAt: row lookup through the outer array, column through the row.
+// GetAt asks the chosen row for the column.
+#include "../src/compiled/00/c3/CItemGridTable012b501c_GetAt_00c34e20.cpp"
 #include <cstdio>
-struct CTableEntry { int id; };
-struct CRow { CTableEntry** m_data; unsigned int m_capacity; unsigned int m_count;
-    CTableEntry* GetAt(unsigned int i) { return m_data[i]; } };
-struct CRows { CRow** m_data; unsigned int m_capacity; unsigned int m_count; };
-struct CItemGridTable { CRows m_rows;
-    CTableEntry* GetAt(unsigned int row, unsigned int column) { CRow* entry = m_rows.m_data[row]; return entry->GetAt(column); } };
+#include <new>
+// Stand-ins for the functions of other rows: each notes who was called with what.
+struct SNote { int id; const void* self; long a; long b; };
+static SNote g_note[32]; static int g_notes;
+static long Note(int id, const void* self, long a, long b) { if (g_notes < 32) { SNote n = { id, self, a, b }; g_note[g_notes] = n; } ++g_notes; return 0; }
+static bool Was(int i, int id, const void* self, long a, long b) { return i < g_notes && g_note[i].id == id && g_note[i].self == self && g_note[i].a == a && g_note[i].b == b; }
+CTableEntry* CTableRow::GetAt(unsigned long index) { Note(3, this, index, 0); return reinterpret_cast<CTableEntry*>(0x880); }
+#define CHECK(x) if (!(x)) { std::printf("00c34e20 FAIL: %s\n", #x); return 1; }
 int main()
 {
-    CTableEntry a = {1}, b = {2}, c = {3};
-    CTableEntry* r0[2] = {&a, &b}; CTableEntry* r1[1] = {&c};
-    CRow row0 = {r0, 2, 2}, row1 = {r1, 1, 1};
-    CRow* rows[2] = {&row0, &row1};
-    CItemGridTable t; t.m_rows.m_data = rows; t.m_rows.m_capacity = 2; t.m_rows.m_count = 2;
-    if (t.GetAt(0, 1) != &b || t.GetAt(1, 0) != &c || t.GetAt(0, 0) != &a) { std::printf("00c34e20_TEST FAIL\n"); return 1; }
+    long data[4] = { 0x10, 0x20, 0x30, 0x40 }; long m[5] = { 0x1111, reinterpret_cast<long>(data), 5, 4, 0x5555 }; CRowTable* table = reinterpret_cast<CRowTable*>(m);
+    CHECK(table->CRowTable::GetAt(2, 5) == reinterpret_cast<CTableEntry*>(0x880) && g_notes == 1 && Was(0, 3, reinterpret_cast<void*>(0x30), 5, 0));
+    CHECK(m[0] == 0x1111 && m[1] == reinterpret_cast<long>(data) && m[2] == 5 && m[3] == 4 && m[4] == 0x5555);
     std::printf("00c34e20_TEST PASS\n");
     return 0;
 }

@@ -1,0 +1,16 @@
+00c350d0.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 00c34cd0.obj
+01212680.obj : error LNK2005: "public: __thiscall CVtable_012b3420_Derived_00c1f550::~CVtable_012b3420_Derived_00c1f550(void)" (??1CVtable_012b3420_Derived_00c1f550@@QAE@XZ) already defined in 00c1f550.obj
+01212720.obj : error LNK2005: "public: __thiscall CVtable_012b34bc::CVtable_012b34bc(void *)" (??0CVtable_012b34bc@@QAE@PAX@Z) already defined in 00c1f7e0.obj
+01212740.obj : error LNK2005: "public: __thiscall CVtable_012b34e0::CVtable_012b34e0(void *)" (??0CVtable_012b34e0@@QAE@PAX@Z) already defined in 00c1f8a0.obj
+01212760.obj : error LNK2005: "public: __thiscall CVtable_012b3504::CVtable_012b3504(void *)" (??0CVtable_012b3504@@QAE@PAX@Z) already defined in 00c1f960.obj
+012127a0.obj : error LNK2005: "public: __thiscall CVtable_012b354c::CVtable_012b354c(void *)" (??0CVtable_012b354c@@QAE@PAX@Z) already defined in 00c1fb00.obj
+012127c0.obj : error LNK2005: "public: __thiscall CVtable_012b3570::CVtable_012b3570(void *)" (??0CVtable_012b3570@@QAE@PAX@Z) already defined in 00c1fbe0.obj
+01212840.obj : error LNK2005: "public: __thiscall CVtable_012b3420_Derived_00c1ff20::~CVtable_012b3420_Derived_00c1ff20(void)" (??1CVtable_012b3420_Derived_00c1ff20@@QAE@XZ) already defined in 00c1ff20.obj
+012128a0.obj : error LNK2005: "public: __thiscall SPair_00c200d0::~SPair_00c200d0(void)" (??1SPair_00c200d0@@QAE@XZ) already defined in 00c200d0.obj
+012128a8.obj : error LNK2005: "public: __thiscall SPair_00c200d0::~SPair_00c200d0(void)" (??1SPair_00c200d0@@QAE@XZ) already defined in 00c200d0.obj
+01214330.obj : error LNK2005: "public: __thiscall CVtable_012b4fbc::~CVtable_012b4fbc(void)" (??1CVtable_012b4fbc@@QAE@XZ) already defined in 00c349c0.obj
+01214342.obj : error LNK2005: "public: __thiscall CProfile::CProfile(void)" (??0CProfile@@QAE@XZ) already defined in 00c34aa0.obj
+01214360.obj : error LNK2005: "public: virtual __thiscall CEntryList::~CEntryList(void)" (??1CEntryList@@UAE@XZ) already defined in 00c34b80.obj
+01214380.obj : error LNK2005: "public: virtual __thiscall CRowTable::~CRowTable(void)" (??1CRowTable@@UAE@XZ) already defined in 00c34e60.obj
+01214388.obj : error LNK2005: "public: virtual __thiscall CRowTable::~CRowTable(void)" (??1CRowTable@@UAE@XZ) already defined in 00c34e60.obj
+0121439d.obj : error LNK2005: "public: virtual long __thiscall CRowTable::Insert(unsigned long,struct CTableEntry *)" (?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z) already defined in 00c34f30.obj

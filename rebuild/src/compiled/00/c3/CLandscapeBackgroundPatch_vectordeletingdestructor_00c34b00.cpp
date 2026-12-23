@@ -1,13 +1,17 @@
-// Leaf: ?ScalarDeletingDestructor_00c34b00@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c34b00 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   Deleting destructor held only by the RTTI-less vftable at 0x012B4FBC (slot 11); the landed class name on it, CProfile, is a propagated label (a real PDB class without a vftable, whose constructor is 0x009F8C60), so it is not name evidence; class not determinable.
-//   The class token T is a stand-in.
-struct T { void Dtor_00c349c0(); void* ScalarDeletingDestructor_00c34b00(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c34b00(unsigned flags) {
-    this->Dtor_00c349c0();
-    if (flags & 1) ::operator delete(this);
-    return this;
+// CSingleRowTable::`scalar deleting destructor'(unsigned int flags) -- the destructor, then free the table when bit 0 is set
+// Leaf: ??_GCSingleRowTable@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C34B00, 30 bytes, `ret 4`. Slot 11 of table 0x012B4FBC; calls 0x00C349C0.
+// Names: descriptive (libpk has no PDB and no RTTI).
+#define FABLE_RETAIL_CITEM_TABLES
+#define FABLE_RETAIL_CITEM_TABLE_CLASSES
+#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
+#include "libpk/CItem.h"
+
+namespace {
+// Fidelity: scaffolding, not retail: constructs an object through the header's scaffolding constructor, so that the unit emits the class table and with it the
+// deleting destructor. Never called.
+CSingleRowTable* EmitCSingleRowTable()
+{
+    return new CSingleRowTable(static_cast<CItemEmitVftable*>(0));
+}
 }
