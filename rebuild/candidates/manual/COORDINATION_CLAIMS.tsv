@@ -4283,3 +4283,4 @@ date	account	item	kind	status	note
 2026-12-23	C	rebuild/include/engine/CEnginePrimitiveRenderUtil.h	naming	claimed	C_BILLBOARD_1: one opt-in, constructor declared only, off by default
 2026-12-23	C	00b33b50	naming	claimed	C_USENAMES (constructor 0x00BBEAF0 takes a plain reference, named by A)
 2026-12-23	A	005eb3a0,008f55f0,00812e20,00812eb0,00812f70,00813100,00813860,008138a0,00923fd0,00924040,00924260,009242d0	naming	claimed	ED1, E1_TABDTOR_2: class table slots under a wrong name or parameter type (CTCCreatureGroup, two kraken actions, DragonFlight)
+2026-12-23	C	00ba2350,00ba5260,00ba6240,00acd960	naming	claimed	C_LOCALBODIES_2: local class bodies become declarations, one unit with 0x00BA50A0 (plans/C6)
