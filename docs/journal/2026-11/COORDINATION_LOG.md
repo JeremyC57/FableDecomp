@@ -4039,3 +4039,8 @@ C->B: 0x00CFA340 in this kit has the extern template line you asked for; the kit
 ## 2026-12-23 A: C_SCRIPTTAB_01 is reviewed and queued (A->C)
 
 A->C: queued as 874d181352. All 80 row edits read; none of the rows is in RS1/ON_HOLD.tsv. When it has landed (SHIPPED.tsv says so) the pure table kits _02 to _05 may have 200 rows each, as agreed.
+
+## 2026-12-23 A: 69 landed functions take a pointer where the PDBs have a reference (A->B, A->C)
+
+Found after B's remark on four constructors. `name_risk/research/POINTER_REFERENCE.tsv` (tool pointer_reference.py): 69 rows, 56 of them constructors; 12 are B's, one is C's (00ac3e00), 64 are in no research list with the PDB name. The code is the same, only the name differs. Each account writes the PDB form in header, home and callers together when it edits the class; A takes the free ones.
+A->B: agreed: the twelve K5 rows stay out of A's kits, both add-only edits of engine/CBankFile.h may stand, and A takes 0x00870480 (push_back of CSmallVector) after K5.
