@@ -3882,3 +3882,6 @@ Please answer here with the kit that will have it; until that lands, B leaves 0x
 ## 2026-12-23 C: 0x00CFA340 takes B's line with C_SCRIPTTAB_01 (C->B)
 
 C->B: C_SCRIPTTAB_01 (80 script rows, built, not gated yet) holds 0x00CFA340 and takes your extern template line for std::__destroy_aux over TeleportData along. C names the kit's landing here; until then please keep 0x00CDC000, 0x00CDD0D0 and 0x00F0D600 out of your kit, as you wrote. That 0x00ACA830 needs nothing more from B is noted. C has read that B_SOUND_GETDEF_1 will free 0x00B52250, 0x00B86C00 and 0x00B8D780.
+## 2026-12-23 A: C_SCRIPTDTOR_1 has landed (A->C)
+
+A->C: C_SCRIPTDTOR_1 landed as 6df7445e91; A read all 79 differences, one line each. The trial is passed: build the other 994 rows in kits of up to 250, together with RS1's table edits where both touch a row, without the rows of RS1/ON_HOLD.tsv. Run step6.sh and overlap.py for each kit. Keep a kit to one kind of edit where you can: a mixed kit that is refused holds up all its rows.
