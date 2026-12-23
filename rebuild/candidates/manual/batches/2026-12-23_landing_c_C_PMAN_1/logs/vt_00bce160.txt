@@ -1,0 +1,7 @@
+00bce160.obj ??_7CEnginePrimitiveManagerFlareSprites@@6B@ retail 012a6c18 slots 13 OK notes 0
+  0 OK 00bce630 ??_ECEnginePrimitiveManagerFlareSprites@@UAEPAXI@Z ??_G bytes EQ (30)
+00bce160.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 OK notes 0
+  0 OK 00987d10 ??_ECShaderBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00bce160.obj ??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 OK notes 0
+  0 OK 009c1ae0 ??_ECVertexShader@@UAEPAXI@Z ??_G bytes EQ (55)
+GATE2 OK

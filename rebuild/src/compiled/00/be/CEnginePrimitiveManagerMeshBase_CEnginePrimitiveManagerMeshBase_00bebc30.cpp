@@ -11,19 +11,12 @@
 // Name fix (PLAN3 S2_MBC, Ego_r.pdb / FableWin.pdb, both for both): this constructor and its base constructor CEnginePrimitiveManagerOcclusionBase
 //   0x00B90270 take the scene list as `CArray<CEngineScene*>&` (as S2_PMC); the row passed a stand-in `void*` of the same width, so the bytes are unchanged.
 
-template <class T> class CArray;                  // engine/CArray.h (forward declaration only): the scene list the PDB constructors take
-class CEngineScene;
-struct CEnginePrimitiveManagerOcclusionBase {
-    virtual void v00();
-    CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene*>& argument);            // 0x00B90270
-};
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_PASS22_RENDERUTIL_COMPLETE_ORIGINAL_DECLARATION
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_IMPLICIT_DTOR
+#include "engine/CEnginePrimitiveManagerMeshBase.h"
 
-struct CEnginePrimitiveManagerMeshBase : CEnginePrimitiveManagerOcclusionBase {
-    virtual void v00();
-    CEnginePrimitiveManagerMeshBase(CArray<CEngineScene*>& argument);
-};
-
-CEnginePrimitiveManagerMeshBase::CEnginePrimitiveManagerMeshBase(CArray<CEngineScene*>& argument)
-    : CEnginePrimitiveManagerOcclusionBase(argument)
+CEnginePrimitiveManagerMeshBase::CEnginePrimitiveManagerMeshBase(CArray<CEngineScene*>& scenes)
+    : CEnginePrimitiveManagerOcclusionBase(scenes)
 {
 }

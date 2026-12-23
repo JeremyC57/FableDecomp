@@ -1,0 +1,8 @@
+SELECTION_CHANGE 00987e50 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??4CPixelShader@@QAEXABV0@@Z
+SELECTION_CHANGE 00b4a4a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineLightingManager@@UAEPAXI@Z
+SELECTION_CHANGE 00bb18b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnginePrimitiveManagerSprites@@UAEPAXI@Z
+SELECTION_CHANGE 00bbf1a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAXI@Z
+SELECTION_CHANGE 00bbf1c0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ
+SELECTION_CHANGE 00bc5400 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnginePrimitiveManagerParticleLineGroup@@UAEPAXI@Z
+SELECTION_CHANGE 00beda90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnginePrimitiveManagerMeshBase@@UAEPAXI@Z
+SELECTION_CHANGE summary: 31 rows measured, 24 unchanged, 7 changed, 0 not measured

@@ -16,7 +16,12 @@ template<class K,class V> class CKeyPairCompareLess;
 template<class K,class V,class C> class CVectorMap;
 class CEnginePrimitiveManagerMeshBase : public CEnginePrimitiveManagerOcclusionBase {
 public:
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_IMPLICIT_DTOR
     virtual ~CEnginePrimitiveManagerMeshBase();
+#else
+    // Opt-in (rows 0x00BEBC30 / 0x00BEDA90): the destructor is implicit in retail; the deleting destructor 0x00BEDA90 calls
+    // ~CEnginePrimitiveManagerOcclusionBase 0x00B38590 itself.
+#endif
 #ifdef FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
 // Original Ego_r/FableWin TPI and module916 call sites; private evidence in00ba115c.
  static ERenderMode FABLE_FASTCALL GetAppropriateRenderMode(const C3DMeshMaterial*,unsigned long,unsigned long);
