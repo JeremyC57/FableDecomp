@@ -3458,3 +3458,7 @@ date	account	item	kind	status	note
 2026-12-23	B	009a7b70,009aa880,009aad20,009d4070,009d5a90,009d7670,009d7a90,0098d120,0098d320,00999e50,00999f50,0099a140,0099a1f0,01223d40,0122a4f0,009d8460,009d84a0,012240c0,0122a7c0	naming	claimed	plans O2_11A and O2_11B of the original lists
 2026-12-23	B	00513bf0	naming	claimed	B_CALLERNAMES_6: home of CMapInfo::operator=
 2026-12-23	B	005359a0,0070d580,00667450,008c89d0,00af59a0	naming	released	free for the wrong-call edits of A (name_risk/research/RS5): the kits with these rows have landed
+2026-12-23	B	rebuild/include/engine/CScriptedMapBrush.h	naming	claimed	plans K1_H and K1_15: add-only opt-in
+2026-12-23	B	rebuild/include/engine/CWorldMap.h	naming	claimed	plans K1_H and K1_15: add-only opt-in
+2026-12-23	B	rebuild/include/engine/CTCTextureDecal.h	naming	claimed	plans K1_H and K1_15: add-only opt-in
+2026-12-23	B	rebuild/include/engine/CEngineTextureDecal_STLHelpers.h	naming	claimed	plans K1_H and K1_15: add-only opt-in
