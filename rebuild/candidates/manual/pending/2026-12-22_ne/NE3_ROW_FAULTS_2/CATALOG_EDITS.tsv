@@ -1,0 +1,4 @@
+address	field	old	new
+004fac70	Module	CFourierAnalysis	CGenericException
+0055ad30	Module	CClickable	NUISystem::CClickable
+0055af30	Module	CClickable	NUISystem::CClickable

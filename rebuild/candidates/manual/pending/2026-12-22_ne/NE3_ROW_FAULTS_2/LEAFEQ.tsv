@@ -1,0 +1,19 @@
+address	head_leaf	new_leaf	map_old	map_new
+004fac70	?M@C004fac70@@QAEPAU1@H@Z	??0CGenericException@@QAE@PBD@Z
+00558540	??0CKeyRedefiner@NUISystem@@QAE@J@Z	??0CKeyRedefiner@NUISystem@@QAE@J@Z	??_7CKeyRedefiner@NUISystem@@6BCHoverable@1@@	??_7CKeyRedefiner@NUISystem@@6BCActionParam@1@@
+00558540	??0CKeyRedefiner@NUISystem@@QAE@J@Z	??0CKeyRedefiner@NUISystem@@QAE@J@Z	??_7CKeyRedefiner@NUISystem@@6BCGuiControl@1@@	??_7CKeyRedefiner@NUISystem@@6BCObserver@1@@
+00558540	??0CKeyRedefiner@NUISystem@@QAE@J@Z	??0CKeyRedefiner@NUISystem@@QAE@J@Z	??_7CKeyRedefiner@NUISystem@@6BCComponentRoot@1@@	??_7CKeyRedefiner@NUISystem@@6BCUIInterface@1@@
+005da680	?IncrementNumThingsKilled@CTCWeapon_Methods@@QAEXPAUThing@@@Z	?IncrementNumThingsKilled@CTCWeapon@@QAEXPAVCThing@@@Z
+009bfb30	?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z	?ResetDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreateDeviceParameters@1@@Z	__TI1?AUCD3DFailure@@	__TI2?AVCGenericException@@
+009c0e50	?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z	?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z	__TI1?AUCCreateDeviceFailed@@	__TI2?AVCGenericException@@
+009e90c0	?SetPosition@CMemoryFile@@UAEXJ@Z	?SetPosition@CMemoryFile@@UAEXJ@Z	__TI1?AVCBBBFileException@@	__TI2?AVCBBBFileException@@
+00a44740	??0CSuspendableProcessMicrothread@@QAE@_NJJ@Z	??0CSuspendableProcessMicrothread@@QAE@_NJJ@Z	??0CFibreException@@QAE@PBD@Z	??0CGenericException@@QAE@PBD@Z
+00a44740	??0CSuspendableProcessMicrothread@@QAE@_NJJ@Z	??0CSuspendableProcessMicrothread@@QAE@_NJJ@Z	__TI1?AUCFibreException@@	__TI2?AVCGenericException@@
+00a447d0	?Restart@CSuspendableProcessMicrothread@@UAEXXZ	?Restart@CSuspendableProcessMicrothread@@UAEXXZ	??0CFibreException@@QAE@PBD@Z	??0CGenericException@@QAE@PBD@Z
+00a447d0	?Restart@CSuspendableProcessMicrothread@@UAEXXZ	?Restart@CSuspendableProcessMicrothread@@UAEXXZ	__TI1?AUCFibreException@@	__TI2?AVCGenericException@@
+00a5b020	?SetPosition@CCachedFile@@UAEXJ@Z	?SetPosition@CCachedFile@@UAEXJ@Z	__TI1?AVCBBBFileException@@	__TI2?AVCBBBFileException@@
+00a5b370	?Read@CCachedFile@@UAEXPAXJPAVCASuspendableProcess@@@Z	?Read@CCachedFile@@UAEXPAXJPAVCASuspendableProcess@@@Z	__TI1?AVCBBBFileException@@	__TI2?AVCBBBFileException@@
+00aa79c0	?LoadChunkedFile@CChunkedFileLoader@@IAEXAAVCChunkedFile@@AAVCDataInputStream@@@Z	?LoadChunkedFile@CChunkedFileLoader@@IAEXAAVCChunkedFile@@AAVCDataInputStream@@@Z	__TI1?AUCChunkedFileException@@	__TI2?AVCChunkedFileException@@
+00c064d0	_inflate_table	_inflate_table	?lext@?1??inflate_table@@9@4QBGB	?lext@?1??inflate_table@@9@4QBGB
+00c0e0f0	?Right@CString@@QBE?AV1@H@Z	?Right@CString@@QBE?AV1@H@Z	??_C@_0BE@LELMHEED@Null?5object?5pointer?$AA@	??_C@_0BD@EDEDPIKP@m_pchData?5?$CB?$DN?5NULL?6?$AA@
+00c48860	?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ	?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ	??_C@_0N@DHJKKLCC@MESSAGE?5TEXT?$AA@	??_C@_0DC@FGELOPMA@the?5queue?5is?5out?5of?5step?5with?5th@

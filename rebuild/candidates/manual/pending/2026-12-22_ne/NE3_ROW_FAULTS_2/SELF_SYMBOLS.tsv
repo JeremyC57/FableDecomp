@@ -1,0 +1,4 @@
+004fac70	??0CGenericException@@QAE@PBD@Z	MATCH	??0CGenericException@@QAE@PBD@Z
+0055ad30	?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ	MATCH	?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ
+0055af30	?OnDeactivate@CClickable@NUISystem@@MAEXXZ	RELOCATION_MATCH	?OnDeactivate@CClickable@NUISystem@@MAEXXZ
+005da680	?IncrementNumThingsKilled@CTCWeapon@@QAEXPAVCThing@@@Z	MATCH	?IncrementNumThingsKilled@CTCWeapon@@QAEXPAVCThing@@@Z
