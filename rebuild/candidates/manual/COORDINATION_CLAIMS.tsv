@@ -4293,3 +4293,4 @@ date	account	item	kind	status	note
 2026-12-23	C	00ba6240	naming	released	not in C_LOCALBODIES_2: no form of its local FlushRender fits the unit
 2026-12-23	C	rebuild/include/engine/CLocalDetailCacheMap.h	naming	claimed	C_RES_1: nested class CObjectTypeCollection as an opt-in, off by default (row 0x00BDDDE0)
 2026-12-23	B	rebuild/include/engine/LSocket.h	naming	claimed	B_LHNET_2: one add-only opt-in, FABLE_RETAIL_LSOCKET_OPEN (declarations)
+2026-12-23	B	00709970	naming	claimed	B_CALLERNAMES_5: thin row of 00706e00, slot 0 of the class table 0x01264F0C
