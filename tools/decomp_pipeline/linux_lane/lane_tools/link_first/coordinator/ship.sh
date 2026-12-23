@@ -19,11 +19,10 @@ for f in $(cd $KD/stage && find rebuild/src -name '*.cpp' 2>/dev/null); do
 done
 # (2026-12-23, GEN_TICK_1 changed libpk/CSoundEventManager.h, which account B had claimed, and B_STRONG_31B had to be built again) no kit of ours may replace a
 # header or a row source that B holds. A kit with tag b is B's own. SHIP_CLAIM_OK=1 passes after B has agreed.
-claims_of_b() { git show refs/remotes/origin/FullDecomp-B:rebuild/candidates/manual/COORDINATION_CLAIMS.tsv 2>/dev/null | awk -F'\t' '$2=="B" && $5=="claimed"' > $1.b; [ -s $1.b ] || { echo "no claims of B could be read"; return; }
-  while read -r f; do case "$f" in rebuild/include/*) k=$f;; *) k=$(basename "$f" | grep -oE '[0-9a-f]{8}\.cpp$' | cut -c1-8);; esac
-    [ -n "$k" ] && grep -iF -- "$k" $1.b | awk -F'\t' -v k="$k" '{print k "\t" $1 "\t" $6}'; done < $1; }
-if [ "$T" != b ]; then git fetch -q origin FullDecomp-B; CL=$(mktemp -d); (cd $KD/stage && find rebuild/include rebuild/src -type f 2>/dev/null) > $CL/f; cb=$(claims_of_b $CL/f); rm -r -- "$CL"
-  [ -z "$cb" ] || { echo "$cb" | cut -c1-200 | head -12; echo "STOP: account B has claimed a header or row of this kit (override SHIP_CLAIM_OK=1 after B has agreed)"; [ "$SHIP_CLAIM_OK" = 1 ] || bad=1; }; fi
+if [ "$T" != b ]; then git fetch -q origin FullDecomp-B; CL=$(mktemp -d); (cd $KD/stage && find rebuild/include rebuild/src -type f 2>/dev/null) > $CL/f; CC=rebuild/candidates/manual/COORDINATION_CLAIMS.tsv
+  git show refs/remotes/origin/FullDecomp:$CC > $CL/a; git show refs/remotes/origin/FullDecomp-B:$CC > $CL/b; git show refs/remotes/origin/FullDecomp:tools/decomp_pipeline/linux_lane/lane_tools/link_first/coordinator/claims_of.py > $CL/claims_of.py
+  cb=$(python3 -I $CL/claims_of.py B $CL/f $CL/a $CL/b 2>&1); cr=$?; rm -r -- "$CL"
+  [ $cr = 0 ] || { echo "$cb" | cut -c1-200 | head -12; echo "STOP: account B holds a header or row of this kit, or its claims could not be read (override SHIP_CLAIM_OK=1 after B has agreed)"; [ "$SHIP_CLAIM_OK" = 1 ] || bad=1; }; fi
 # (2026-12-23) a compiler-generated destructor is no rule 3 home (EXTRA_RULES 2026-12-19, owner): SHIP_GENDTOR=<address>, set after review, passes when every
 # differing copy that DIFFCOPY_OK.txt lists belongs to that one home, a destructor, and the README says that it becomes compiler-generated
 gendtor_only() { [ -n "$SHIP_GENDTOR" ] && [ -s $KD/DIFFCOPY_OK.txt ] || return 1; local h; h=$(grep -oE '^- home 0x[0-9A-Fa-f]{8} [^ ]+' $KD/DIFFCOPY_OK.txt)
