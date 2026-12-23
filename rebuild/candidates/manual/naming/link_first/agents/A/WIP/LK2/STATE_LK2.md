@@ -72,3 +72,6 @@
 - 04:56 SNAPSHOT COMPLETE: 55,399 objects, 0 compile failures, tables done (rows 58,956; link set 55,387). full.sh runs the chain on out1, log full.log.
 - 05:06 chain on out1: check_link of finished objects: rows without their function 0, 3 open names (report/LINK_STILL_OPEN.tsv), check_data OK. open_report rc 1: 148 closed without explanation -> look.
 - 05:08 root moved to d9be0fb1bac4df87bd6c90a1ecbf09c1623d8d87 (old pin's tree as plain copy in root_old); carry_run.sh -> lp3 (OLD_ROOT = wt_census fa48c665, read only), then chain on out3, then exe_full. out1/lp1 stay.
+- 05:16 out1: all chain steps OK (0 faults; private names reached 1 of 3450, 3 uses, all equal; B sheet 1251 of 1251 settled). tests running on out1 (tests1.log). carry planning (carry.log).
+- 05:32 FOUND: 26 names with equal copies marked `no duplicates` (cl, out-of-class) -> LNK2005 in a link without /FORCE. gen_cut.py now gives them selection any (duplicates.tsv), check_link.py counts double.tsv as error, test in test_names.py. out1 is WITHOUT that; out3 gets it. Tests repaired: implibs (path through a link), vars, data, names.
+- 05:50 out3 (pin d9be0fb1ba, lp3): CHAIN OK, 0 open names, 0 defined twice, copies lists 0 faults, 1 of 3459 private names reached (3 uses, all equal). 05:56 link of the exe started: EXE=lanes/LK2/exe_full, log exe3.log, no FORCE.

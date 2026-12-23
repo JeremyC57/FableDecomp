@@ -7,7 +7,7 @@ SI={ # stand-ins for the functions of other rows: symbol key -> text
 'GetName':'const CString& CItem::GetName() { return *reinterpret_cast<const CString*>(g_rootName); }',
 'MaxR':'long CItemTable::GetMaxRowCount() { return -71; }','MaxC':'long CItemTable::GetMaxColumnCount() { return -72; }',
 'TVal':'void CItemTable::Validate() { }','TFind':'long CItemTable::Find(long, unsigned long*, unsigned long*) { return 0; }',
-'SCtor':'CSingleItemTable::CSingleItemTable() : m_pEntry(0) { }','SDtor':'CSingleItemTable::~CSingleItemTable() { }',
+'SCtor':'CSingleItemTable::CSingleItemTable() : m_pEntry(0) { }',
 'SType':'unsigned long CSingleItemTable::GetType() { return 81; }','SIns':'long CSingleItemTable::Insert(unsigned long, CTableEntry*) { return 82; }','SCol':'unsigned long CSingleItemTable::GetColumnCount(unsigned long) { return 83; }',
 'SRow':'unsigned long CSingleItemTable::GetRowCount() { return 84; }','SAt':'CTableEntry* CSingleItemTable::GetAt(unsigned long, unsigned long) { return 0; }','SIdx':'CTableEntry* CSingleItemTable::GetByIndex(unsigned long) { return 0; }','SRem':'void CSingleItemTable::Remove(unsigned long, unsigned long) { }'}
 def item(c): return ['const void* %s::GetKey() const { return 0; }'%c,'void* %s::GetKey() { return 0; }'%c,'void %s::Validate() { }'%c,'unsigned long %s::GetKeyType() { return 0; }'%c,'CItemTable* %s::GetTable() { return 0; }'%c,'void %s::Attach(CItemDispatcher*) { }'%c,'void %s::Detach(CItemDispatcher*) { }'%c]
@@ -26,13 +26,14 @@ ST='''struct STable : CItemTable {                            // a table with ev
 };
 '''
 CALL='''struct SCall { };
+static long g_atFree;
 static void* CallSlot(void** table, int slot, void* object, unsigned int flags)    // the deleting destructor through its slot, as the compiler calls it
 {
     union { void* address; void* (SCall::*method)(unsigned int); } u; u.address = table[slot];
     return (reinterpret_cast<SCall*>(object)->*u.method)(flags);
 }
 static int g_freed; static void* g_block;
-void operator delete(void* block) { ++g_freed; g_block = block; }
+void operator delete(void* block) { ++g_freed; g_block = block; g_atFree = *static_cast<long*>(block); }
 '''
 def test(a,what,support,body,inc=''):
     src=glob.glob('rebuild/src/compiled/*/*/*_%s.cpp'%a)[0][len('rebuild/'):]; ts,pp=cat(a)
@@ -72,12 +73,15 @@ for c,ad,gd,s,kt in (('CHashedItem','00c1fea0','00c1feb0',['00c1f690','00c1f6a0'
     CHECK(m[0] == i[0] && m[2] == t[0] && i[0] != t[0]);
     CHECK(m[1] == 0x2222 && m[3] == 0x4444);
 '''%(p,c,c))
-    test(gd,'The deleting destructor of %s destroys, frees only when bit 0 of the flags is set, and returns the object.'%c,si(*ROOT+TAB+SING+['SCtor','SDtor'])+own+'static int g_destroyed; static void* g_seen;\n%s::~%s() { ++g_destroyed; g_seen = this; }\n'%(c,c)+CALL,'''    long m[4]; void** table; int i;
+    test(gd,'The deleting destructor of %s destroys, frees only when bit 0 of the flags is set, and returns the object.'%c,si(*ROOT+TAB+SING+['SCtor'])+own+SN+ST+CALL,'''    long n[1], t[1]; CItem* root = new (n) SNamed; root->CItem::~CItem(); CItemTable* none = new (t) STable; none->CItemTable::~CItemTable();
+    long m[4]; void** table; int i;
     static const unsigned int flags[4] = { 0, 1, 2, 3 };
     for (i = 0; i < 4; ++i) {
         CItem* item = new (m) %s(static_cast<CItemEmitVftable*>(0)); CHECK(item == reinterpret_cast<CItem*>(m)); table = *reinterpret_cast<void***>(m);
-        g_destroyed = g_freed = 0; g_seen = g_block = 0;
-        CHECK(CallSlot(table, 8, m, flags[i]) == m && g_destroyed == 1 && g_seen == m);
+        CHECK(m[0] != n[0] && m[2] != t[0]); m[1] = 0x2222; m[3] = 0x4444;
+        g_freed = 0; g_block = 0; g_atFree = 0;
+        CHECK(CallSlot(table, 8, m, flags[i]) == m && m[0] == n[0] && m[2] == t[0] && m[1] == 0x2222 && m[3] == 0x4444);
+        CHECK(g_atFree == (flags[i] & 1 ? n[0] : 0));
         CHECK(g_freed == static_cast<int>(flags[i] & 1) && g_block == (flags[i] & 1 ? m : 0));
     }
 '''%c)
@@ -91,15 +95,28 @@ for a,c,s,sup,o in (('00c1ed90','CItem',8,si(*ROOT)+SN,'SNamed'),('00c1ede0','CI
         CHECK(g_freed == static_cast<int>(flags[i] & 1) && g_block == (flags[i] & 1 ? m : 0));
     }
 '''%(c,o,c,c,o,s))
-test('00c35190','The deleting destructor of CSingleItemTable destroys, frees only when bit 0 of the flags is set, and returns the object.',si('SCtor',*TAB+SING)+'static int g_destroyed; static void* g_seen;\nCSingleItemTable::~CSingleItemTable() { ++g_destroyed; g_seen = this; }\n'+CALL,'''    long m[2]; int i; static const unsigned int flags[4] = { 0, 1, 2, 3 };
+NAMED=si(*TAB+SING)+'// ... of the item classes and the string.\n'+'\n'.join(item('CHashedItem'))+'\nstatic int g_strings; static void* g_seen;\nCString::~CString() { ++g_strings; g_seen = this; }\nstatic long g_rootName[1];\n'+SI['GetName']+'\n'+SN+ST
+BODY='''    long i[1], t[1]; CItem* item = new (i) SNamed; item->CItem::~CItem(); CItemTable* table = new (t) STable; table->CItemTable::~CItemTable();
+    long m[6] = { 0x1111, 0x2222, 0x3333, 0x4444, 0x5555, 0x6666 };
+    CHECK(sizeof(CNamedItem) == 0x14);
+    reinterpret_cast<CNamedItem*>(m)->CNamedItem::~CNamedItem();
+    CHECK(g_strings == 1 && g_seen == &m[4]);
+    CHECK(m[0] == i[0] && m[2] == t[0] && i[0] != t[0]);
+    CHECK(m[1] == 0x2222 && m[3] == 0x4444 && m[4] == 0x5555 && m[5] == 0x6666);
+'''
+test('00c202f0','~CNamedItem destroys the name once and leaves the root tables of both parts behind; the key and the entry stay.',NAMED,BODY)
+test('012129f0','The funclet belongs to ~CNamedItem 0x00C202F0, whose source it includes: the same test on that unit.',NAMED,BODY)
+test('00c35190','The deleting destructor of CSingleItemTable destroys, frees only when bit 0 of the flags is set, and returns the object.',si('SCtor',*TAB+SING)+ST+CALL,'''    long t[1]; CItemTable* none = new (t) STable; none->CItemTable::~CItemTable();
+    long m[2]; int i; static const unsigned int flags[4] = { 0, 1, 2, 3 };
     for (i = 0; i < 4; ++i) {
         new (m) CSingleItemTable(static_cast<CItemEmitVftable*>(0)); void** table = *reinterpret_cast<void***>(m);
-        g_destroyed = g_freed = 0; g_seen = g_block = 0;
-        CHECK(CallSlot(table, 11, m, flags[i]) == m && g_destroyed == 1 && g_seen == m);
+        CHECK(m[0] != t[0]); m[1] = 0x2222; g_freed = 0; g_block = 0; g_atFree = 0;
+        CHECK(CallSlot(table, 11, m, flags[i]) == m && m[0] == t[0] && m[1] == 0x2222);
+        CHECK(g_atFree == (flags[i] & 1 ? t[0] : 0));
         CHECK(g_freed == static_cast<int>(flags[i] & 1) && g_block == (flags[i] & 1 ? m : 0));
     }
 ''')
-test('00c35170','The constructor sets the class table and clears the entry; nothing behind the 8 bytes changes.',si('SDtor',*TAB+SING),'''    long m[3] = { 0x1111, 0x2222, 0x3333 }; CItemTable* table = new (m) CSingleItemTable;
+test('00c35170','The constructor sets the class table and clears the entry; nothing behind the 8 bytes changes.',si(*TAB+SING),'''    long m[3] = { 0x1111, 0x2222, 0x3333 }; CItemTable* table = new (m) CSingleItemTable;
     CHECK(m[1] == 0 && m[2] == 0x3333);
     CHECK(table->GetType() == 81 && table->GetRowCount() == 84 && table->GetMaxRowCount() == -71);
 ''')

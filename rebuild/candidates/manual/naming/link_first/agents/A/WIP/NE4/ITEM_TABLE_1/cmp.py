@@ -8,7 +8,7 @@ def rd(a,k):
 bad=0
 for a in sys.argv[2:]:
     f=glob.glob(W+'/rebuild/src/compiled/*/*/*_%s.cpp'%a)[0]; leaf=re.search(r'// Leaf: (\S+)',open(f).read())[1]; ob='%s/%s.n.obj'%(D,a)
-    q=subprocess.run([sys.executable,'-I',W+'/tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py',f,ob],capture_output=True,text=True,timeout=100,stdin=subprocess.DEVNULL)
+    q=subprocess.run([sys.executable,'-I',W+'/tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py',f,ob]+(re.findall(r'// Flags: (.+)',open(f).read())[:1] or [''])[0].split(),capture_output=True,text=True,timeout=100,stdin=subprocess.DEVNULL)
     if not os.path.exists(ob): print(a,'NO OBJECT',q.stdout[-500:],q.stderr[-200:]); bad+=1; continue
     b=open(ob,'rb').read(); so,ns=struct.unpack_from('<II',b,8); st=so+18*ns; ho=20+struct.unpack_from('<H',b,16)[0]
     nm=lambda x: b[st+struct.unpack_from('<I',x,4)[0]:].split(b'\0')[0].decode() if x[:4]==b'\0'*4 else x.rstrip(b'\0').decode()

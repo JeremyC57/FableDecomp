@@ -1,0 +1,192 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/hdr_gate.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/hdr_gate.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/hdr_gate.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/hdr_gate.py
+@@ -3,6 +3,9 @@
+ 
+   hdr_gate.py snap  KIT OUT.json   before the kit's files are applied: the warning set of the HEAD text of every staged row source / test
+   hdr_gate.py check KIT OUT.json   after: compare the staged text with the snapshot; exit 1 on a stop
++  hdr_gate.py listed KIT ROWS.txt  after the rows are booked: the rows step 4 regrades with LANDVERIFY_STRICT_HEADERS=1 (ROWS.txt without
++                                   HDR_AS_HEAD.txt, and the landed rows that include them) carry no header warning, and every owner's `// Leaf:` line
++                                   is its symbol of OWNERS.tsv (LANDVERIFY_STRICT_LEAF=1); exit 1 names the rows that step 4 would refuse
+ 
+ Warnings are the verifier's own (tools/decomp_pipeline/verify_and_land.py): `SHARED_HEADER_AVAILABLE <class> (<header>)` from
+ shared_header_redefinitions(), and `GENERIC_STRUCT` for a throwaway struct name where engine/<module>.h exists (sources only, as the
+@@ -98,9 +101,60 @@
+     r = subprocess.run(['git', 'show', 'HEAD:' + p], capture_output=True)
+     return r.stdout.decode('utf-8', 'replace') if r.returncode == 0 else None
+ 
++def as_head(head, new, path, mod):
++    """(listed, gained) of an in-place row: listed = the new text keeps a warning and HEAD's text has every one of them, so the row belongs
++    into HDR_AS_HEAD.txt; gained = the warnings HEAD's text lacks (never listed: step 1e stops them)"""
++    hw, nw = warnings(head, path, mod), warnings(new, path, mod)
++    return bool(nw) and nw <= hw, sorted(nw - hw)
++
++def refused(rows, hah, text_of, includers, pairs=frozenset()):
++    """{address: [warnings]} of the rows the strict regrade of step 4 refuses with HEADER_POLICY. Its rows are ROWS without HAH and every landed
++    row that includes one of them (recheck.py --with-includers; an includer is graded strictly even when HAH names it). text_of(a) gives
++    (text, path, module) or None, includers(addresses) the including rows; a toolchain_library stub is not graded for headers."""
++    strict = [a for a in rows if a not in hah]; out = {}
++    for a in dict.fromkeys(strict + sorted(includers(strict))):
++        x = text_of(a)
++        if x is None or V.purity.classify(x[0]) == 'toolchain_library': continue
++        w = [w for w in sorted(warnings(*x)) if not cleanup_exception(w, a, pairs)]
++        if w: out[a] = w
++    return out
++
++def short_leaves(leaves, text_of):
++    """{address: line} of the owners step 4 refuses with LEAF_MISMATCH: the `// Leaf:` line of the row is not its whole symbol. leaves is
++    {address: symbol} of OWNERS.tsv; anonymous-namespace hashes count as equal; a funclet row (a slice of its parent) is exempt there too"""
++    out = {}
++    for a, sym in leaves.items():
++        x = text_of(a)
++        if x is None or not sym or V.purity.classify(x[0]) == 'toolchain_library' or re.search(r'funclet block offset (0x[0-9a-fA-F]+|\d+)', x[0]): continue
++        m = re.search(r'^//\s*Leaf:\s*(\S+)', x[0], re.M); l = m.group(1) if m else ''
++        if V.anon_norm(l) != V.anon_norm(sym) and not (l.endswith('?A0x') and sym.startswith(l)): out[a] = l or '(no line)'
++    return out
++
++def listed(kit, rowsfile, cat):
++    import naming_status as ns
++    src = {kv['Address'].lower(): p for p, kv in cat[0].items()}
++    p = os.path.join(kit, 'HDR_AS_HEAD.txt'); hah = set(open(p).read().split()) if os.path.exists(p) else set()
++    rows = list(dict.fromkeys(open(rowsfile).read().split()))
++    def text_of(a):
++        q = src.get(a)
++        return (open(q, encoding='utf-8', errors='replace').read(), q, module_of(q, cat)) if q and os.path.exists(q) else None
++    lr = ns.landed_rows()
++    def includers(aa): return {i for a in aa if a in src for i in ns.includers_of(src[a][len('rebuild/src/compiled/'):], lr)} - set(aa)
++    bad = refused(rows, hah, text_of, includers, cleanup_pairs(kit))
++    print('strict headers: %d rows, %d in HDR_AS_HEAD.txt, %d the strict regrade refuses' % (len(rows), len(hah), len(bad)))
++    for a, w in sorted(bad.items()): print('HEADER_POLICY %s: %s%s' % (a, '; '.join(w), '' if a in rows else ' (not a kit row: it includes one)'))
++    p = os.path.join(kit, 'OWNERS.tsv'); own = [l.split('\t') for l in open(p).read().splitlines()[1:]] if os.path.exists(p) else []
++    short = short_leaves({q[0].lower(): q[1] for q in own if len(q) > 1 and q[1]}, text_of)
++    print('strict leaf: %d owners, %d the regrade refuses' % (len(own), len(short)))
++    for a, l in sorted(short.items()): print('LEAF_MISMATCH %s: the // Leaf: line is %s, OWNERS.tsv has the whole symbol' % (a, l))
++    if short and not bad: print('HDR_GATE STOP: write the whole symbol into the // Leaf: line'); sys.exit(1)
++    if bad:
++        print('HDR_GATE STOP: take the shared header, or list a row whose HEAD text has the same warning in HDR_AS_HEAD.txt'); sys.exit(1)
++
+ def main():
+     mode, kit, out = sys.argv[1:4]
+     cat = catalog()
++    if mode == 'listed': return listed(kit, out, cat)
+     if mode == 'snap':
+         snap = {}
+         for p, kind in kit_files(kit):
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+@@ -18,6 +18,7 @@
+ #      (the n13 hole); a new local class with no shared header, or a member added to a headered local model, is a note (HDR_GATE.txt)
+ #   2. new rows: tools/apply_new_rows.py NEW_ROWS.tsv (catalog CRLF, CompilerFlags, manifest line for new starts, oracle), BOUNDS.tsv
+ #      (c32book bounds), MANIFEST_RELABEL.tsv (relabel_tab), GAPS.tsv (manifest-gaps.tsv), c32book flags / manifest checks
++#   2b rows that step 4 would refuse with HEADER_POLICY or LEAF_MISMATCH stop here already, also in a pre-check (kit/hdr_gate.py listed)
+ #   3. tables: TABLE_CHANGES.tsv adds (a pair the tree already has is skipped and counted, so kits land in any order), SELF_SYMBOLS.tsv
+ #      (an address already listed is skipped), DESCRIPTIVE.tsv (add; an address with a line already must carry the same symbol),
+ #      LABELS.tsv -> ghidra_out/labels_advisor_work_<kit>_<day>.tsv
+@@ -185,6 +186,11 @@
+ PY
+ python3 $C32/c32book.py flags $NR || stop flags
+ python3 $C32/c32book.py manifest $NR || stop manifest
++step 2b
++# 2b. (GEN_OPEN_1, 2026-12-23) the header policy of step 4's strict regrade, without a compile, so that a pre-check sees it too: a kit row or a
++#     landed row that includes one keeps a local model of a class with a shared header and HDR_AS_HEAD.txt does not list it, or an
++#     owner's // Leaf: line is not its whole symbol (kit/hdr_gate.py listed)
++python3 $KT/hdr_gate.py listed $NR $L/rows.txt || stop "step 4 would refuse a row (HEADER_POLICY / LEAF_MISMATCH)"
+ step 3
+ # 3. tables
+ python3 - $NR/TABLE_CHANGES.tsv $L/table_changes.tsv <<'PY' || stop table_filter
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/tests/test_hdr_listed.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/tests/test_hdr_listed.py
+new file mode 100644
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/tests/test_hdr_listed.py
+@@ -0,0 +1,61 @@
++#!/usr/bin/env python3
++"""The strict header policy before the regrade: hdr_gate.py refused / as_head / listed (step 2b) and the HDR_AS_HEAD lines of handown.py (GEN_OPEN_1:
++four rows with a local CString passed the pre-check and were refused in step 4). Run from the repository root."""
++import json, os, subprocess, sys, tempfile, unittest
++sys.dont_write_bytecode = True; KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, KIT)
++import hdr_gate as G   # noqa: E402
++HANDOWN = os.path.join(KIT, '..', '..', 'link_first', 'agent_tools', 'CX1', 'handown.py'); PIPE = os.path.join(KIT, '..', '..', '..', '..')
++LOCAL = 'class CString { public:\n    char* m_p;\n};\n'; SHARED = '#include "engine/CString.h"\n'; W = 'SHARED_HEADER_AVAILABLE CString (engine/CString.h)'
++P = lambda a: 'rebuild/src/compiled/00/x_%s.cpp' % a
++class Refused(unittest.TestCase):
++    def run_(self, texts, rows, hah=(), inc=None, pairs=frozenset()):
++        return G.refused(rows, set(hah), lambda a: (texts[a], P(a), '') if a in texts else None,
++                         lambda aa: {i for a in aa for i in (inc or {}).get(a, [])} - set(aa), pairs)
++    A = '00c62c70'; B = '012164c0'
++    def test_local_model_is_refused(self): self.assertEqual(self.run_({self.A: LOCAL}, [self.A]), {self.A: [W]})
++    def test_listed_row_passes(self): self.assertEqual(self.run_({self.A: LOCAL}, [self.A], [self.A]), {})
++    def test_shared_header_passes(self): self.assertEqual(self.run_({self.A: SHARED}, [self.A]), {})
++    def test_class_without_header_passes(self): self.assertEqual(self.run_({self.A: LOCAL.replace('CString', 'CNoSuchClass_x')}, [self.A]), {})
++    def test_includer_is_refused(self): self.assertEqual(self.run_({self.A: SHARED, self.B: LOCAL}, [self.A], (), {self.A: [self.B]}), {self.B: [W]})
++    def test_listed_includer_of_a_strict_row(self): self.assertEqual(self.run_({self.A: SHARED, self.B: LOCAL}, [self.A], [self.B], {self.A: [self.B]}), {self.B: [W]})
++    def test_includer_of_a_listed_row_is_not_strict(self): self.assertEqual(self.run_({self.A: LOCAL, self.B: LOCAL}, [self.A], [self.A], {self.A: [self.B]}), {})
++    def test_cleanup_exception(self): self.assertEqual(self.run_({self.A: LOCAL}, [self.A], pairs={(self.A, 'CString')}), {})
++    def test_library_stub_passes(self):
++        old, G.V.purity.classify = G.V.purity.classify, lambda t: 'toolchain_library'
++        try: self.assertEqual(self.run_({self.A: LOCAL}, [self.A]), {})
++        finally: G.V.purity.classify = old
++    def test_as_head(self):
++        two = LOCAL + LOCAL.replace('CString', 'CEAXBuffer')
++        self.assertEqual(G.as_head(LOCAL, LOCAL + '//\n', P(self.A), ''), (True, []))
++        self.assertEqual(G.as_head(two, LOCAL, P(self.A), ''), (True, [])); self.assertEqual(G.as_head(LOCAL, SHARED, P(self.A), ''), (False, []))
++        self.assertEqual(G.as_head(SHARED, LOCAL, P(self.A), ''), (False, [W])); self.assertFalse(G.as_head(LOCAL, two, P(self.A), '')[0])
++class Leaves(unittest.TestCase):
++    SYM = '?LoadSlave@CMaster@@QAEXPAX@Z'
++    def run_(self, text, sym=SYM): return G.short_leaves({'00c4cab0': sym}, lambda a: (text, P(a), ''))
++    def test_whole(self): self.assertEqual(self.run_('// x\n// Leaf: %s\n' % self.SYM), {})
++    def test_cut_short(self): self.assertEqual(self.run_('// Leaf: ?LoadSlave@CMaster@@\n'), {'00c4cab0': '?LoadSlave@CMaster@@'})
++    def test_missing(self): self.assertEqual(self.run_('// x\n'), {'00c4cab0': '(no line)'})
++    def test_anonymous_namespace(self): self.assertEqual(self.run_('// Leaf: ?f@?A0x11111111@@YAXXZ\n', '?f@?A0x22222222@@YAXXZ'), {})
++    def test_funclet(self): self.assertEqual(self.run_('// Grade: funclet block offset 0x8\n'), {})
++class Tools(unittest.TestCase):
++    """handown.py, then hdr_gate.py listed, in a small repository of three rows"""
++    ROWS = {'00c00010': (LOCAL, LOCAL + '// new\n'), '00c00020': (LOCAL, SHARED), '00c00030': (SHARED, LOCAL)}   # as HEAD, cured, gained
++    def test_chain(self):
++        env = dict(os.environ, PYTHONPATH=os.path.abspath(PIPE), GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t')
++        with tempfile.TemporaryDirectory() as d:
++            w = lambda p, t: (os.makedirs(os.path.dirname(d + '/' + p), exist_ok=True), open(d + '/' + p, 'w').write(t))
++            run = lambda *c: subprocess.run(c, cwd=d, env=env, capture_output=True, text=True)
++            w('rebuild/build_candidates.ps1', '@(\n' + ''.join("    [pscustomobject]@{\n        Address = '%s'\n        Source = '00/x_%s.cpp'\n    }\n" % (a, a) for a in self.ROWS) + ')\n')
++            w('rebuild/oracles/self_symbols.tsv', 'address\tsymbol\tgrade\tleaf\n' + ''.join('%s\t?f_%s@@YAXXZ\tMATCH\tf\n' % (a, a) for a in self.ROWS))
++            w('k/HANDOWN.in', ''.join('%s\t?f_%s@@YAXXZ\t?f_%s@@YAXXZ\n' % (a, a, a) for a in self.ROWS)); os.mkdir(d + '/out')
++            for a, (h, n) in self.ROWS.items(): w(P(a), h); w('k/src/%s.cpp' % a, n)
++            run('git', 'init', '-q'); run('git', 'add', 'rebuild'); self.assertEqual(run('git', 'commit', '-qm', 'x').returncode, 0)
++            r = run(sys.executable, HANDOWN, 'k', 'out'); self.assertEqual(r.returncode, 0, r.stderr)
++            self.assertEqual(open(d + '/out/HDR_AS_HEAD.txt').read(), '00c00010\n'); self.assertIn('00c00030: GAINS ' + W, r.stdout)
++            for a, (h, n) in self.ROWS.items(): w(P(a), '// Leaf: ?f_%s@@YAXXZ\n' % a + n)
++            listed = lambda rows: (w('rows.txt', '\n'.join(rows)), run(sys.executable, os.path.join(KIT, 'hdr_gate.py'), 'listed', 'out', 'rows.txt'))[1]
++            r = listed(['00c00010', '00c00020']); self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
++            r = listed(list(self.ROWS)); self.assertEqual(r.returncode, 1); self.assertIn('HEADER_POLICY 00c00030: ' + W, r.stdout)
++            w(P('00c00020'), '// Leaf: ?f_00c00020@@\n' + SHARED); r = listed(['00c00010', '00c00020']); self.assertEqual(r.returncode, 1); self.assertIn('LEAF_MISMATCH 00c00020', r.stdout)
++            os.remove(d + '/out/HDR_AS_HEAD.txt'); r = listed(['00c00010', '00c00020']); self.assertEqual(r.returncode, 1, r.stderr); self.assertIn('HEADER_POLICY 00c00010', r.stdout)
++if __name__ == '__main__': unittest.main(warnings='ignore')
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/agent_tools/CX1/handown.py b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/agent_tools/CX1/handown.py
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/link_first/agent_tools/CX1/handown.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/link_first/agent_tools/CX1/handown.py
+@@ -7,9 +7,14 @@
+ data pairs are NOT map lines: they come from KDIR/DATA_ADDEND.tsv, which is copied to OUT, and go to RENAME.tsv as notes only).
+ Writes per address: stage copy + FILES `replace` line (HEAD sha1), rows.txt, OWNERS, SELF_SYMBOLS (HEAD grade), RENAMED,
+ LEAFEQ (head_leaf new_leaf callee_old callee_new), RENAME (self, callees, data notes); drops the address's LEFT lines.
++HDR_AS_HEAD.txt gets the address when the new text keeps a shared-header warning and HEAD's text has every one of them (as respell_batch
++does for its own owners); a gained warning is printed and never listed, gate step 1e stops it.
+ Table lines (deletes / adds) stay in KDIR/TABLE_ADD.tsv, residual answers in RESIDUAL_OK.add (mk_cx1 appends both)."""
+ import sys, os, subprocess, hashlib, shutil, collections, json
+ kd, out = sys.argv[1:3]
++sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'coordinator', 'kit'))
++import hdr_gate as HG   # noqa: E402
++cat = HG.catalog()
+ sha = lambda b: hashlib.sha1(b).hexdigest()
+ L = [l.rstrip('\n').split('\t') for l in open(os.path.join(kd, 'HANDOWN.in')) if l.strip() and not l.startswith('#')]
+ by = collections.OrderedDict()
+@@ -43,6 +48,10 @@
+     app('FILES.tsv', [(sp, sha(d), str(d.count(b'\n') + (0 if d.endswith(b'\n') else 1)), 'stage/' + sp, 'replace', sha(hb))])
+     if a not in rows: open(os.path.join(out, 'rows.txt'), 'a').write(a + '\n'); rows.add(a)
+     app('OWNERS.tsv', [(a, new)], 'address\tleaf\n')
++    keep, gained = HG.as_head(hb.decode('utf-8', 'replace'), d.decode('utf-8', 'replace'), sp, HG.module_of(sp, cat))
++    hp_ = os.path.join(out, 'HDR_AS_HEAD.txt')
++    if keep and a not in (open(hp_).read().split() if os.path.exists(hp_) else []): app('HDR_AS_HEAD.txt', [(a,)]); print('handown %s: header warnings as at HEAD, listed in HDR_AS_HEAD.txt' % a)
++    if gained: print('handown %s: GAINS %s (not listed; gate step 1e stops it)' % (a, '; '.join(gained)))
+     if old != new: app('SELF_SYMBOLS.tsv', [(a, new, hg[a][1] if hg[a][1] in ('MATCH', 'RELOCATION_MATCH') else 'RELOCATION_MATCH', new)])
+     if old != new: app('RENAMED.tsv', [(old, a)], 'old_symbol\ttarget\n')   # a binder-only row (self unchanged) renames nothing
+     calls = [q[3:6] for q in qs if len(q) >= 6 and q[3]]

@@ -58990,3 +58990,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cafcb0	CPosPassThru::`vector deleting destructor'`adjustor{8}'	CPosPassThru	unknown	undefined	0		0			discovered	function_partition							
 00418f47	boost::scoped_ptr<CWorld>::get	boost::scoped_ptr<CWorld>	unknown	undefined	0		0			discovered	function_partition							
 00564b80	boost::scoped_ptr<LHNetworkLib::LHHttp2>::get	boost::scoped_ptr<LHNetworkLib::LHHttp2>	unknown	undefined	0		0			discovered	function_partition							
+0042a990	CCharString::operator<	CCharString	unknown	undefined	0		0			discovered	function_partition							

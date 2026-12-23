@@ -19,6 +19,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c1feb0	NE4	self	self	hand_port	??_GCHashedItem@@UAEPAXI@Z	00c1feb0	
 00c1fed0	NE4	self	self	hand_port	??_GCKeyedItem@@UAEPAXI@Z	00c1fed0	
 00c1fef0	NE4	self	self	hand_port	??1CKeyedItem@@UAE@XZ	00c1fef0	
+00c202f0	NE4	self	self	hand_port	??1CNamedItem@@UAE@XZ	00c202f0	
 00c35130	NE4	self	self	hand_port	?GetRowCount@CSingleItemTable@@UAEKXZ	00c35130	
 00c35140	NE4	self	self	hand_port	?GetAt@CSingleItemTable@@UAEPAUCTableEntry@@KK@Z	00c35140	
 00c35150	NE4	self	self	hand_port	?GetByIndex@CSingleItemTable@@UAEPAUCTableEntry@@K@Z	00c35150	
@@ -26,10 +27,10 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c35180	NE4	self	self	hand_port	?GetType@CSingleItemTable@@UAEKXZ	00c35180	
 00c35190	NE4	self	self	hand_port	??_GCSingleItemTable@@UAEPAXI@Z	00c35190	
 00c1f540	NE4	binder	binder	hand_port	??1CSingleItemTable@@UAE@XZ	00c35190	
-00c1fea0	NE4	binder	binder	hand_port	??1CHashedItem@@UAE@XZ	00c1feb0	
+00c1fea0	NE4	binder	binder	hand_port	??1CHashedItem@@UAE@XZ	00c1feb0,012129f0	
 00c1fef0	NE4	binder	binder	hand_port	??1CKeyedItem@@UAE@XZ	00c1fed0	
-012b3420	NE4	binder	binder	hand_port	??_7CItem@@6B@	00c1ed80,00c1ed90	
-012b3444	NE4	binder	binder	hand_port	??_7CItemTable@@6B@	00c1edb0,00c1ede0,00c1f540	
+012b3420	NE4	binder	binder	hand_port	??_7CItem@@6B@	00c1ed80,00c1ed90,00c202f0	
+012b3444	NE4	binder	binder	hand_port	??_7CItemTable@@6B@	00c1edb0,00c1ede0,00c1f540,00c202f0	
 012b504c	NE4	binder	binder	hand_port	??_7CSingleItemTable@@6B@	00c35170	
 00c350f0	NE4	self	self	hand_port	?Insert@CSingleItemTable@@UAEJKPAUCTableEntry@@@Z	00c350f0	
 00c35120	NE4	self	self	hand_port	?GetColumnCount@CSingleItemTable@@UAEKK@Z	00c35120	
