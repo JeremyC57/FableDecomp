@@ -176577,7 +176577,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bc7ab0'
-        Module = '_unattributed'
+        Module = 'CEngineInternalPrimitiveText'
         Source = '00/bc/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_00bc7ab0.cpp'
         TestSource = '00/bc/unattributed_ScalarDeletingDestructorCIVCountedPointeeBaseDer_00bc7ab0_test.cpp'
         PassPattern = '00bc7ab0_TEST PASS'
@@ -347090,7 +347090,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bc7a00'
-        Module = 'CEngineInternalPrimitive2DText'
+        Module = 'CEngineInternalPrimitiveText'
         Source = '00/bc/CEngineInternalPrimitive2DText_CEngineInternalPrimitive2DText_00bc7a00.cpp'
         TestSource = '00/bc/CEngineInternalPrimitive2DText_CEngineInternalPrimitive2DText_00bc7a00_test.cpp'
         PassPattern = '00bc7a00_TEST PASS'

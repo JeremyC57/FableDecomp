@@ -1,0 +1,7 @@
+??1?$CIVCountedPointer@VCEngineMeshEffect@@@@QAE@XZ
+??1?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAE@XZ
+??C?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QBEPAVCEnginePrimitiveSimulationInfo@@XZ
+?IsNull@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QBE_NXZ
+?Release@?$CIVCountedPointer@VCEngineMeshEffect@@@@QAEXXZ
+?Release@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

@@ -1,0 +1,115 @@
+addr       parity           behav  name
+00b9d980   RELOCATION_MATCH PASS   GetBoundingBoxTransform
+00bbea70   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bc4cd0   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bc7a00   RELOCATION_MATCH PASS   ~CEngineInternalPrimitiveText
+00bcc320   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveSpriteTrail@@UAEPAXI@Z (catalog CEngineInternalPrimitiveSpriteTrail::`scalar_deleting_destructor'; names another function)
+00bcc320   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00be2190   RELOCATION_MATCH PASS   RenderSubPrimitive
+00be2540   MATCH            PASS   C2DAlphaMaskInfo
+00bec8b0   RELOCATION_MATCH PASS   CollectStats
+00bbf180   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitiveParticleSpriteTrailGroup::`scalar_deleting_destructor'; names another function)
+00bbf180   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bc3be0   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveParticleMeshGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitiveParticleMeshGroup::`scalar_deleting_destructor'; names another function)
+00bc3be0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bc5f30   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveChanger@@UAEPAXI@Z (catalog CEngineInternalPrimitiveChanger::`scalar_deleting_destructor'; names another function)
+00bc5f30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00be1b30   WARN STANDIN_LEAF ??_GCEngineInternalPrimitive2DParticleGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitive2DParticleGroup::`scalar_deleting_destructor'; names another function)
+00be1b30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 12
+  00b9d980 RELOCATION_MATCH CEngineInternalPrimitiveStaticMesh::?GetBoundingBoxTransform@CEngineInternalPrimitiveStaticMesh@@UAE_NAAVCMatrix3x4@@@Z
+  00bbea70 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteTrailGroup::?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bc4cd0 RELOCATION_MATCH CEnginePrimitiveManagerParticleLineGroup::?CreateInternalPrimitive@CEnginePrimitiveManagerParticleLineGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bc7a00 RELOCATION_MATCH CEngineInternalPrimitiveText::??1CEngineInternalPrimitiveText@@UAE@XZ
+  00bcc320 RELOCATION_MATCH CEngineInternalPrimitiveSpriteTrail::??_GCEngineInternalPrimitiveSpriteTrail@@UAEPAXI@Z
+  00be2190 RELOCATION_MATCH CEnginePrimitive2DViewportManager::?RenderSubPrimitive@CEnginePrimitive2DViewportManager@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+  00be2540 MATCH C2DAlphaMaskInfo::??0C2DAlphaMaskInfo@@QAE@XZ
+  00bec8b0 RELOCATION_MATCH CEngineInternalPrimitiveMeshBase::?CollectStats@CEngineInternalPrimitiveMeshBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z
+  00bbf180 RELOCATION_MATCH CEngineInternalPrimitiveParticleSpriteTrailGroup::??_GCEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEPAXI@Z
+  00bc3be0 RELOCATION_MATCH CEngineInternalPrimitiveParticleMeshGroup::??_GCEngineInternalPrimitiveParticleMeshGroup@@UAEPAXI@Z
+  00bc5f30 RELOCATION_MATCH CEngineInternalPrimitiveChanger::??_GCEngineInternalPrimitiveChanger@@UAEPAXI@Z
+  00be1b30 RELOCATION_MATCH CEngineInternalPrimitive2DParticleGroup::??_GCEngineInternalPrimitive2DParticleGroup@@UAEPAXI@Z
+addr       parity           behav  name
+00bb8690   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bc1420   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bc5b70   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bc5b70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00bc5b70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveChangerManager (engine/CEnginePrimitiveChangerManager.h)
+00bc5b70   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bc7ab0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bcd600   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bcd600   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerWeaponTrails (engine/CEnginePrimitiveManagerWeaponTrails.h)
+00bcd600   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00be21f0   RELOCATION_MATCH PASS   CEngineInternalPrimitive2DViewport
+00be25f0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00be25f0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00be25f0   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+00be25f0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00be25f0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitive2DViewport (engine/CEngineInternalPrimitive2DViewport.h)
+00be25f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ba7ff0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc2100   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc5320   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc7ae0   WARN STANDIN_LEAF ??_GCEngineInternalPrimitive2DText@@UAEPAXI@Z (catalog CEngineInternalPrimitive2DText::`scalar_deleting_destructor'; names another function)
+00bc7ae0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00be1e20   RELOCATION_MATCH PASS   CEnginePrimitive2DViewportManager
+
+WINS: 12
+  00bb8690 RELOCATION_MATCH CEnginePrimitiveManagerParticleDecalGroup::?CreateInternalPrimitive@CEnginePrimitiveManagerParticleDecalGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bc1420 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteGroup::?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bc5b70 RELOCATION_MATCH CEnginePrimitiveChangerManager::?CreateInternalPrimitive@CEnginePrimitiveChangerManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bc7ab0 RELOCATION_MATCH CEngineInternalPrimitiveText::??_GCEngineInternalPrimitiveText@@UAEPAXI@Z
+  00bcd600 RELOCATION_MATCH CEnginePrimitiveManagerWeaponTrails::?CreateInternalPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00be21f0 RELOCATION_MATCH CEngineInternalPrimitive2DViewport::??0CEngineInternalPrimitive2DViewport@@QAE@XZ
+  00be25f0 RELOCATION_MATCH CEngineInternalPrimitive2DViewport::??_GCEngineInternalPrimitive2DViewport@@UAEPAXI@Z
+  00ba7ff0 RELOCATION_MATCH CEngineInternalPrimitiveMeshBase::??_GCEngineInternalPrimitiveMeshBase@@UAEPAXI@Z
+  00bc2100 RELOCATION_MATCH CEngineInternalPrimitiveParticleSprite::??_GCEngineInternalPrimitiveParticleSprite@@UAEPAXI@Z
+  00bc5320 RELOCATION_MATCH CEngineInternalPrimitiveParticleLine::??_GCEngineInternalPrimitiveParticleLine@@UAEPAXI@Z
+  00bc7ae0 RELOCATION_MATCH CEngineInternalPrimitive2DText::??_GCEngineInternalPrimitive2DText@@UAEPAXI@Z
+  00be1e20 RELOCATION_MATCH CEnginePrimitive2DViewportManager::??0CEnginePrimitive2DViewportManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+addr       parity           behav  name
+00bba140   RELOCATION_MATCH PASS   ~CEngineInternalPrimitiveParticleGroup
+00bc3410   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bc68b0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bc68b0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveText (engine/CEngineInternalPrimitiveText.h)
+00bc68b0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerText (engine/CEnginePrimitiveManagerText.h)
+00bc68b0   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bca8b0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bca8b0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveSpriteTrail (engine/CEngineInternalPrimitiveSpriteTrail.h)
+00bca8b0   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00be1a00   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager2DParticleGroup (engine/CEnginePrimitiveManager2DParticleGroup.h)
+00be1a00   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00be24d0   MATCH            PASS   Reset
+00bebc50   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00bebc50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveSimulationInfo (engine/CEnginePrimitiveSimulationInfo.h)
+00bebc50   WARN SHARED_HEADER_AVAILABLE CEngineMeshEffect (engine/CEngineMeshEffect.h)
+00bebc50   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00bebc50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+00bebc50   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+00bebc50   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bebc50   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveOcclusionBase (engine/CEngineInternalPrimitiveOcclusionBase.h)
+00bebc50   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveMeshBase (engine/CEngineInternalPrimitiveMeshBase.h)
+00bebc50   RELOCATION_MATCH PASS   ~CEngineInternalPrimitiveMeshBase
+00bb9960   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc2240   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveParticleSpriteGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitiveParticleSpriteGroup::`scalar_deleting_destructor'; names another function)
+00bc2240   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bc53e0   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveParticleLineGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitiveParticleLineGroup::`scalar_deleting_destructor'; names another function)
+00bc53e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bcde20   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveWeaponTrail@@UAEPAXI@Z (catalog CEngineInternalPrimitiveWeaponTrail::`scalar_deleting_destructor'; names another function)
+00bcde20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00be25d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 12
+  00bba140 RELOCATION_MATCH CEngineInternalPrimitiveParticleGroup::??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ
+  00bc3410 RELOCATION_MATCH CEnginePrimitiveManagerParticleMeshGroup::?CreateInternalPrimitive@CEnginePrimitiveManagerParticleMeshGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bc68b0 RELOCATION_MATCH CEnginePrimitiveManagerText::?CreateInternalPrimitive@CEnginePrimitiveManagerText@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bca8b0 RELOCATION_MATCH CEnginePrimitiveManagerSpriteTrails::?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00be1a00 RELOCATION_MATCH CEnginePrimitiveManager2DParticleGroup::?CreateInternalPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00be24d0 MATCH C2DAlphaMaskInfo::?Reset@C2DAlphaMaskInfo@@QAEXXZ
+  00bebc50 RELOCATION_MATCH CEngineInternalPrimitiveMeshBase::??1CEngineInternalPrimitiveMeshBase@@UAE@XZ
+  00bb9960 RELOCATION_MATCH CEngineInternalPrimitiveParticleDecal::??_GCEngineInternalPrimitiveParticleDecal@@UAEPAXI@Z
+  00bc2240 RELOCATION_MATCH CEngineInternalPrimitiveParticleSpriteGroup::??_GCEngineInternalPrimitiveParticleSpriteGroup@@UAEPAXI@Z
+  00bc53e0 RELOCATION_MATCH CEngineInternalPrimitiveParticleLineGroup::??_GCEngineInternalPrimitiveParticleLineGroup@@UAEPAXI@Z
+  00bcde20 RELOCATION_MATCH CEngineInternalPrimitiveWeaponTrail::??_GCEngineInternalPrimitiveWeaponTrail@@UAEPAXI@Z
+  00be25d0 RELOCATION_MATCH CEnginePrimitive2DViewportManager::??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z

@@ -1,0 +1,5 @@
+00bcd600.obj ??_7CEngineInternalPrimitiveWeaponTrail@@6B@ retail 012a6b24 slots 28 OK notes 0
+  0 OK 00bcde20 ??_ECEngineInternalPrimitiveWeaponTrail@@UAEPAXI@Z ??_G bytes EQ (30)
+00bcd600.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

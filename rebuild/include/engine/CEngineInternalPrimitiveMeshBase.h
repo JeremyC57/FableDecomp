@@ -1,3 +1,9 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
+#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMESHBASE_H
 #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEMESHBASE_H
 // Retail opt-in (Codex pass18): original full hierarchy, fields and native sizes, Ego_r/FableWin TPI.
@@ -16,10 +22,39 @@ class C3DMeshInfo;
 class CEngineRenderInfoMeshBase;
 class CEngineInternalPrimitiveMorphInfo;
 class CEnginePrimitiveSimulationInfo;
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_CALCOBJECTMATRIX
+class C3DVector;
+class CMatrix3x4;
+class CRightHandedSet;
+#endif
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
+class CEngineFadeDistance;
+class CEngineInternalPrimitiveMorphInfo;
+class CEngineMeshEffect;
+class CEngineRenderInfoMeshBase;
+class CMatrix3x4;
+#include "engine/EEnginePrimitiveStatIndex.h"
+template<class> class CIVCountedPointer;
+namespace std { template<class, class, class, class> class map; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
+#endif
 class CEngineInternalPrimitiveMeshBase : public CEngineInternalPrimitiveOcclusionBase {
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
+public:
+    virtual void CollectStats(std::map<unsigned long,unsigned long,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,unsigned long> > >&, EEnginePrimitiveStatIndex, unsigned long) const; // slot 2 0x00BEC8B0
+    virtual CEngineFadeDistance GetFadeDistance() const;                                                                     // slot 13 0x00BEB5C0
+    virtual bool GetBoundingSphereRadiusWorldSpace(float&);                                                                  // slot 19 0x00BA8010
+    virtual void SetMeshEffect(const CIVCountedPointer<CEngineMeshEffect>&);                                                 // slot 25 0x00BA8030
+    virtual bool GetMeshEffect(CIVCountedPointer<CEngineMeshEffect>&) const;                                                 // slot 26 0x00BA8070
+private:
+#endif
 public:
 #ifdef FABLE_RETAIL_MESH_2D_OBJECT_MATRIX_PASS30
  static void FABLE_FASTCALL Calc2DObjectMatrix(CMatrix3x4& matrix, const C3DVector& offset, const C3DVector& world_pos, const CRightHandedSet& rhset, float scale);
+#endif
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_CALCOBJECTMATRIX
+ // Opt-in (rows 0x00BCEA10, 0x00BCF760, 0x00BCF930): Ego_r.pdb / FableWin.pdb
+ // ?CalcObjectMatrix@CEngineInternalPrimitiveMeshBase@@SIXAAVCMatrix3x4@@ABVC3DVector@@ABVCRightHandedSet@@M@Z. A declaration only.
+ static void FABLE_FASTCALL CalcObjectMatrix(CMatrix3x4& matrix, const C3DVector& position, const CRightHandedSet& orientation, float scale);   // 0x00BEBAA0
 #endif
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
  CEngineInternalPrimitiveMeshBase(long type,unsigned long mask):CEngineInternalPrimitiveOcclusionBase(type,mask),MeshInfo(0){}
@@ -37,7 +72,9 @@ public:
  #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_GETMESHEFFECT
  // Opt-in (P4A_MIX1, row 0x00BA8070): the override of CEngineInternalPrimitiveBase's virtual, FableWin.pdb
  // ?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z. A declaration only: no layout change.
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
  virtual bool GetMeshEffect(CIVCountedPointer<CEngineMeshEffect>&)const;
+#endif
  #endif
  #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_RADIUS_INLINE
  // Opt-in (chunk 2032, row 0x00BA6FF0): FableWin.pdb ?GetBoundingSphereRadiusWorldSpace@CEngineInternalPrimitiveMeshBase@@QBEMXZ
@@ -52,7 +89,9 @@ public:
  // Opt-in (PLAN5 agent A, E3, row 0x00BA8010): the virtual bool overload, the override of CEngineInternalPrimitiveBase's slot, Ego_r.pdb +
  // FableWin.pdb ?GetBoundingSphereRadiusWorldSpace@CEngineInternalPrimitiveMeshBase@@UAE_NAAM@Z (SafeBoundingRadius +0x38 times Scale).
  // A declaration only: no new slot, no layout change.
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
  virtual bool GetBoundingSphereRadiusWorldSpace(float&);
+#endif
 #endif
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_GETMAXDRAWDISTANCE
  // Opt-in (egod e07, row 0x00BCF040): Ego_r.pdb / FableWin.pdb ?GetMaxDrawDistance@CEngineInternalPrimitiveMeshBase@@QBEMXZ (Ego_r 0x00AA38B0),

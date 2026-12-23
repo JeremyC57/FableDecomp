@@ -1,31 +1,10 @@
-// CEngineInternalPrimitiveMeshBase::CollectStats forwarder @ 0x00bec8b0
-// Forwards to the member object at this+0x50, which is itself a
-// CEngineInternalPrimitiveMeshBase-like object with a CollectStats method.
-// Retail passes the map& in edx and (statIndex,count) on the stack -> the
-// inner call is __fastcall (ecx=member self, edx=map&).
-
-typedef unsigned long ulong;
-
-struct StatMap { int dummy; };
-enum EEnginePrimitiveStatIndex { EPSI_A = 0 };
-
-class CEngineInternalPrimitiveMeshBase;
-
-// inner CollectStats: __fastcall(member self, map&, statIndex, count)
-void __fastcall Inner_CollectStats(CEngineInternalPrimitiveMeshBase* self,
-                                   StatMap& stats,
-                                   EEnginePrimitiveStatIndex idx,
-                                   ulong count);
-
-class CEngineInternalPrimitiveMeshBase { public:
-    char pad[0x50];
-    CEngineInternalPrimitiveMeshBase* m_inner; // +0x50
-    void CollectStats(StatMap& stats, EEnginePrimitiveStatIndex idx, ulong count);
-};
-
-void CEngineInternalPrimitiveMeshBase::CollectStats(StatMap& stats,
-                                                    EEnginePrimitiveStatIndex idx,
-                                                    ulong count)
+// CEngineInternalPrimitiveMeshBase::CollectStats(stats, stat_index, flags) const -- forwards the primitive's MeshInfo (+0x50) to the static overload 0x00BEC680
+// Leaf: ?CollectStats@CEngineInternalPrimitiveMeshBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z
+// Identity: slot 2 of CEngineInternalPrimitiveMeshBase's vftable 0x012A41D4, inherited by its derived classes' tables; the spelling is in Ego_r.pdb and FableWin.pdb.
+#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEMESHBASE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_COLLECTSTATS
+#include "engine/CEngineInternalPrimitiveMeshBase.h"
+void CEngineInternalPrimitiveMeshBase::CollectStats(std::map<unsigned long,unsigned long>& stats, EEnginePrimitiveStatIndex stat_index, unsigned long flags) const
 {
-    Inner_CollectStats(this->m_inner, stats, idx, count);
+    CollectStats(*MeshInfo, stats, stat_index, flags);
 }

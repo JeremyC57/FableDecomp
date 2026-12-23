@@ -1,3 +1,59 @@
+// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEPARTICLEGROUP
+#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_H
+#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_H
+#include "rebuild_abi.h"
+class C3DBoundingSphere;
+class C3DVector;
+class CEnginePersistentPrimitiveBase;
+class CEnginePrimitive;
+class CEnginePrimitiveHandle;
+#ifndef FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#endif
+#ifndef FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#endif
+#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#endif
+#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
+#endif
+#include "engine/CEngineInternalPrimitiveBase.h"
+class CEngineInternalPrimitiveParticleGroup : public CEngineInternalPrimitiveBase {
+public:
+    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5
+    virtual unsigned long AddChildPrimitive(const CEnginePrimitive&, unsigned long);                                         // slot 6
+    virtual void SetChildPrimitive(unsigned long, const CEnginePrimitive&, unsigned long);                                   // slot 8
+    virtual void SetChildPrimitive(unsigned long, CEnginePrimitiveHandle&, const CEnginePrimitive&, unsigned long);          // slot 7
+    virtual void GetChildPrimitiveHandle(unsigned long, CEnginePrimitiveHandle&);                                            // slot 9
+    virtual void ClearChildPrimitive(unsigned long);                                                                         // slot 10
+    virtual void ClearAllChildPrimitives();                                                                                  // slot 11
+    virtual CEnginePersistentPrimitiveBase* GetChildPrimitive(unsigned long);                                                // slot 12
+    virtual bool GetWorldPosition(C3DVector&);                                                                               // slot 15
+    virtual bool GetBoundingSphereWorldSpace(C3DBoundingSphere&);                                                            // slot 18
+    virtual unsigned long GetRenderLayerMask() const;                                                                        // slot 28 (new)
+    virtual bool PrimTypeMatchesGroup(long);                                                                                 // slot 29 (new)
+    // the destructor is implicit (compiler-made in the PDBs)
+public:   // members: flat class of this header
+    unsigned char Primitives[0x4];                           // +0x48 list<CEnginePrimitiveHandle,std::allocator<CEnginePrimitiveHandle>_>
+    unsigned char PrimitiveIDToIterator[0xc];                // +0x4c CArray<CEngineInternalPrimitiveParticleGroup::CPrimitiveIterator>
+    unsigned char FreePrimitiveIDs[0x4];                     // +0x58 list<long,std::allocator<long>_>
+    unsigned char BSphere[0x10];                             // +0x5c C3DBoundingSphere
+    float         DistanceFromCam;                           // +0x6c
+    unsigned char WorldMat[0x30];                            // +0x70 CMatrix3x4
+    bool          ScreenDisplacement;                        // +0xa0
+    bool          ReadZBuffer;                               // +0xa1
+    unsigned char _pad_0xa2[0x2];                            // +0xa2
+    unsigned char WaterStage[0x4];                           // +0xa4 EEngineEffectWaterStage
+    bool          ZBufferWritable;                           // +0xa8
+    bool          ClipEffectToWeatherMask;                   // +0xa9
+    bool          EnableDithering;                           // +0xaa
+    unsigned char _pad_0xab[0x1];                            // +0xab
+};
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_H
 #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_H
 #if defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP) && !defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_NO_CONTAINERS)

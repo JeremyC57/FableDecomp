@@ -9,4 +9,5 @@
 //   below with no code of its own, and compiled with that unit's catalog flags.
 // Naming kit K02 (PLAN3): was ??_GCIVCountedPointeeBase@@UAEPAXI@Z, a generated copy of another class's deleting destructor
 //   (its Leaf line read `ScalarDeletingDestructor`); its row-local class model is gone with it.
+// Pick-any: ??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the landed emitter 0x0053DCD0's copy (EXTRA_RULES 2026-12-18 pick-any debt)
 #include "../src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CreateInternalPrimitive_00bb8690.cpp"

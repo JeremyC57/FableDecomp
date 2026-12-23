@@ -1,0 +1,7 @@
+00be1e20.obj ??_7CEngineInternalPrimitive2DViewport@@6B@ retail 012a7f14 slots 29 OK notes 0
+  0 OK 00be25f0 ??_ECEngineInternalPrimitive2DViewport@@UAEPAXI@Z ??_G bytes EQ (42)
+00be1e20.obj ??_7CEnginePrimitive2DViewportManager@@6B@ retail 012a7ed8 slots 13 OK notes 0
+  0 OK 00be25d0 ??_ECEnginePrimitive2DViewportManager@@UAEPAXI@Z ??_G bytes EQ (30)
+00be1e20.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

@@ -1,0 +1,35 @@
+orphan check: 31 symbols to census (--symbols)
+orphan check: 9819 landed candidate objects
+orphan check: preprocessor cache 9949 hits, 79 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 9812 hits (209 of them thin rows read from their unit), 7 compiled ($S/orphan_cache)
+  ??0C2DAlphaMaskInfo@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnginePrimitive2DViewportManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??1CEngineInternalPrimitiveMeshBase@@UAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CEngineInternalPrimitiveText@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitive2DParticleGroup@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitive2DText@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitive2DViewport@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveChanger@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveParticleLineGroup@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveParticleMeshGroup@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveParticleSpriteGroup@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveSpriteTrail@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveText@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveWeaponTrail@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddStaticMesh@CEnginePrimitiveManagerStaticMeshesBase@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z: 3 landed objects define or reference it, 3 not cleared
+  ?CollectStats@CEngineInternalPrimitiveMeshBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitive2DViewportManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleDecalGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleLineGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleMeshGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAsOcclusionPrimitive@CEngineInternalPrimitiveOcclusionBase@@UAEPAV1@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetBoundingBoxTransform@CEngineInternalPrimitiveStaticMesh@@UAE_NAAVCMatrix3x4@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetRenderLayerMask@CEngineInternalPrimitive2DViewport@@UBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleMeshGroup@@UAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderPrimitive@CEnginePrimitive2DViewportManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderSubPrimitive@CEnginePrimitive2DViewportManager@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@C2DAlphaMaskInfo@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

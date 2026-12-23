@@ -6,14 +6,5 @@
 //   FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS and FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR leave them implicit: this unit's
 //   ??_GCEnginePrimitive2DViewportManager (EQ at 0x00BE25D0; its Option S thin row follows in kit N1_E1EN) now calls ~CBaseClassNonCopyable 0x0099A300 as retail does.
 //   The constructor's bytes are unchanged.
-#define FABLE_RETAIL_CENGINEPRIMITIVE2DVIEWPORTMANAGER
-#define FABLE_RETAIL_CENGINEPRIMITIVE2DVIEWPORTMANAGER_IMPLICIT_DTOR
-#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR
-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER_SUBPRIMITIVE
-#define FABLE_RETAIL_C2DALPHAMASKINFO_RESET
-#include "engine/CEnginePrimitive2DViewportManager.h"
-CEnginePrimitive2DViewportManager::CEnginePrimitive2DViewportManager(CArray<CEngineScene*>& scenes)
-    : CEnginePrimitiveManager(scenes)
-{
-}
+// Unit: row 0x00BE21F0 holds this function (FableWin has both in engine_primitive_2d_viewport.obj).
+#include "../src/compiled/00/be/CEngineInternalPrimitive2DViewport_CEngineInternalPrimitive2DViewport_00be21f0.cpp"

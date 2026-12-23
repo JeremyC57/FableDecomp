@@ -1,3 +1,12 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
+#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVESTATICMESH
+#endif
+#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DSTATICMESH
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DSTATICMESH
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DSTATICMESH_H
 #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DSTATICMESH_H
 #ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DSTATICMESH
@@ -128,10 +137,30 @@ enum EEngine2DLayer;
 enum EEngine2DLayer { };
 #endif
 class CGraphicDataBank; class CEnginePrimitive; class CEngineCamera; class C3DBoundingBox;
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
+class C3DBoundingBox;
+class C3DBoundingSphere;
+class C3DVector;
+class CEngineCamera;
+class CEnginePrimitive;
+class CMatrix3x4;
+#endif
 class CEngineInternalPrimitive2DStaticMesh : public CEngineInternalPrimitiveStaticMesh {
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
 public:
+    virtual bool GetTransformFrameStart(CMatrix3x4&) const;                                                                  // slot 30 0x00B9D0B0
+    virtual bool GetTransformFrameEnd(CMatrix3x4&) const;                                                                    // slot 31 0x00B9D0D0
+    virtual void CalcInterpolatedObjectTransform(float, bool);                                                               // slot 33 0x00B9D220
+private:
+#endif
+public:
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_CTORS
+    // Opt-in (row 0x00B9E8C0, which expands the constructor); the destructor is implicit (0x00BA81B0 has it expanded, no table store).
+    FABLE_FORCEINLINE CEngineInternalPrimitive2DStaticMesh() : CEngineInternalPrimitiveStaticMesh(ENGINE_PRIMITIVE_2D_STATIC_MESH, 0x80000000) { }
+#else
     CEngineInternalPrimitive2DStaticMesh();
     virtual ~CEngineInternalPrimitive2DStaticMesh();
+#endif
     virtual void Update(const CEnginePrimitive& primitive, unsigned long flags);                             // slot 5  0x00B9DFC0
     virtual bool GetWorldPosition(C3DVector& pos);                                                          // slot 15 0x00B9D040
     virtual bool GetBoundingBoxTransform(CMatrix3x4& transform);                                            // slot 16 0x00B9E290
@@ -140,9 +169,15 @@ public:
     virtual bool IsInsideFrustum(const CEngineCamera& camera, bool flag);                                   // slot 20 0x00B9D060
     virtual bool GetObjectTransform(CMatrix3x4& transform) const;                                           // slot 21 0x00B9D070
     virtual bool SetObjectTransform(const CMatrix3x4& transform);                                           // slot 22 0x00B9D090
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
     virtual bool GetTransformFrameStart(CMatrix3x4& transform) const;                                       // slot 30 0x00B9D0B0
+#endif
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
     virtual bool GetTransformFrameEnd(CMatrix3x4& transform) const;                                         // slot 31 0x00B9D0D0
+#endif
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DSTATICMESH
     virtual void CalcInterpolatedObjectTransform(float interpolate, bool force);                            // slot 33 0x00B9D220
+#endif
     void Initialise();                                                                                      // 0x00B9E120
     bool              Initialised;                                                                          // +0xac
     C2DBoxF           ClipBox;                                                                              // +0xb0

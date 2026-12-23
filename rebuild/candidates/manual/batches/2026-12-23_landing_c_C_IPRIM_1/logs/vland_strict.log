@@ -1,0 +1,58 @@
+addr       parity           behav  name
+00b9c650   MATCH            PASS   GetAsOcclusionPrimitive
+00bb9960   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc2240   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveParticleSpriteGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitiveParticleSpriteGroup::`scalar_deleting_destructor'; names another function)
+00bc2240   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bc5320   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc7ae0   WARN STANDIN_LEAF ??_GCEngineInternalPrimitive2DText@@UAEPAXI@Z (catalog CEngineInternalPrimitive2DText::`scalar_deleting_destructor'; names another function)
+00bc7ae0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00be1b80   MATCH            PASS   GetRenderLayerMask
+00be2260   RELOCATION_MATCH PASS   CreateInternalPrimitive
+
+WINS: 7
+  00b9c650 MATCH CEngineInternalPrimitiveOcclusionBase::?GetAsOcclusionPrimitive@CEngineInternalPrimitiveOcclusionBase@@UAEPAV1@XZ
+  00bb9960 RELOCATION_MATCH CEngineInternalPrimitiveParticleDecal::??_GCEngineInternalPrimitiveParticleDecal@@UAEPAXI@Z
+  00bc2240 RELOCATION_MATCH CEngineInternalPrimitiveParticleSpriteGroup::??_GCEngineInternalPrimitiveParticleSpriteGroup@@UAEPAXI@Z
+  00bc5320 RELOCATION_MATCH CEngineInternalPrimitiveParticleLine::??_GCEngineInternalPrimitiveParticleLine@@UAEPAXI@Z
+  00bc7ae0 RELOCATION_MATCH CEngineInternalPrimitive2DText::??_GCEngineInternalPrimitive2DText@@UAEPAXI@Z
+  00be1b80 MATCH CEngineInternalPrimitive2DViewport::?GetRenderLayerMask@CEngineInternalPrimitive2DViewport@@UBEKXZ
+  00be2260 RELOCATION_MATCH CEnginePrimitive2DViewportManager::?CreateInternalPrimitive@CEnginePrimitive2DViewportManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+addr       parity           behav  name
+00b9c6f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bbf180   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitiveParticleSpriteTrailGroup::`scalar_deleting_destructor'; names another function)
+00bbf180   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bc2460   MATCH            PASS   PrimTypeMatchesGroup
+00bc53e0   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveParticleLineGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitiveParticleLineGroup::`scalar_deleting_destructor'; names another function)
+00bc53e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bcde20   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveWeaponTrail@@UAEPAXI@Z (catalog CEngineInternalPrimitiveWeaponTrail::`scalar_deleting_destructor'; names another function)
+00bcde20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00be1b90   MATCH            PASS   RenderPrimitive
+00be25d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00b9c6f0 RELOCATION_MATCH CEngineInternalPrimitiveOcclusionBase::??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z
+  00bbf180 RELOCATION_MATCH CEngineInternalPrimitiveParticleSpriteTrailGroup::??_GCEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEPAXI@Z
+  00bc2460 MATCH CEngineInternalPrimitiveParticleMeshGroup::?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleMeshGroup@@UAE_NJ@Z
+  00bc53e0 RELOCATION_MATCH CEngineInternalPrimitiveParticleLineGroup::??_GCEngineInternalPrimitiveParticleLineGroup@@UAEPAXI@Z
+  00bcde20 RELOCATION_MATCH CEngineInternalPrimitiveWeaponTrail::??_GCEngineInternalPrimitiveWeaponTrail@@UAEPAXI@Z
+  00be1b90 MATCH CEnginePrimitive2DViewportManager::?RenderPrimitive@CEnginePrimitive2DViewportManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  00be25d0 RELOCATION_MATCH CEnginePrimitive2DViewportManager::??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z
+addr       parity           behav  name
+00ba0fc0   WARN RELOC_NAME: ?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z -> 00bacdd0 labelled 'std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>'
+00ba0fc0   RELOCATION_MATCH PASS   AddStaticMesh
+00bc2100   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc3be0   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveParticleMeshGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitiveParticleMeshGroup::`scalar_deleting_destructor'; names another function)
+00bc3be0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bc5f30   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveChanger@@UAEPAXI@Z (catalog CEngineInternalPrimitiveChanger::`scalar_deleting_destructor'; names another function)
+00bc5f30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00be1b30   WARN STANDIN_LEAF ??_GCEngineInternalPrimitive2DParticleGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitive2DParticleGroup::`scalar_deleting_destructor'; names another function)
+00be1b30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00be1e20   RELOCATION_MATCH PASS   CEnginePrimitive2DViewportManager
+
+WINS: 6
+  00ba0fc0 RELOCATION_MATCH CEnginePrimitiveManagerStaticMeshesBase::?AddStaticMesh@CEnginePrimitiveManagerStaticMeshesBase@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z
+  00bc2100 RELOCATION_MATCH CEngineInternalPrimitiveParticleSprite::??_GCEngineInternalPrimitiveParticleSprite@@UAEPAXI@Z
+  00bc3be0 RELOCATION_MATCH CEngineInternalPrimitiveParticleMeshGroup::??_GCEngineInternalPrimitiveParticleMeshGroup@@UAEPAXI@Z
+  00bc5f30 RELOCATION_MATCH CEngineInternalPrimitiveChanger::??_GCEngineInternalPrimitiveChanger@@UAEPAXI@Z
+  00be1b30 RELOCATION_MATCH CEngineInternalPrimitive2DParticleGroup::??_GCEngineInternalPrimitive2DParticleGroup@@UAEPAXI@Z
+  00be1e20 RELOCATION_MATCH CEnginePrimitive2DViewportManager::??0CEnginePrimitive2DViewportManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z

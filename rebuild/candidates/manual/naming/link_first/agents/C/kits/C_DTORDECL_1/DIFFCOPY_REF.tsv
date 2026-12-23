@@ -1,0 +1,4 @@
+home	row	symbol	reason
+00e241b0	00d02b80	??1CIsThingAlive@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; at HEAD the copy (14 bytes) lacked the store of the base's table 0x012C2FF4. Cures tried: README
+00e241b0	00dc3fc0	??1CIsThingAlive@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; at HEAD the copy (14 bytes) lacked the store of the base's table 0x012C2FF4. Cures tried: README
+00e241b0	00e1b1f0	??1CIsThingAlive@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; at HEAD the copy (14 bytes) lacked the store of the base's table 0x012C2FF4. Cures tried: README

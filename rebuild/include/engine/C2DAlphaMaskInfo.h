@@ -9,6 +9,11 @@
 class CGraphicDataBank;
 class C2DAlphaMaskInfo {
 public:
+#ifdef FABLE_RETAIL_C2DALPHAMASKINFO_RESET_DECL
+    // Opt-in (unit of rows 0x00BE21F0, 0x00BE24D0, 0x00BE2540): declarations only; the unit defines both, as retail's viewport source file does.
+    C2DAlphaMaskInfo();                             // 0x00BE2540
+    void Reset();                                   // 0x00BE24D0 ?Reset@C2DAlphaMaskInfo@@QAEXXZ
+#endif
 #ifdef FABLE_RETAIL_C2DALPHAMASKINFO_RESET
     // Ego_r575bc: pointer-to-const bank; donor02e8ecd0 calls Reset02e8ed10.
     C2DAlphaMaskInfo(){Reset();}
@@ -29,5 +34,5 @@ public:
     bool              MaskObjectsOutsideAlphaMask;  // +0x28
     bool              FilterMask;                   // +0x29
 };
-FABLE_STATIC_ASSERT(sizeof(C2DAlphaMaskInfo) == 0x2C);
+FABLE_STATIC_ASSERT_AT(32, sizeof(C2DAlphaMaskInfo) == 0x2C);
 #endif

@@ -1,0 +1,23 @@
+# leaf ?CreateInternalPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CRetailSTLportList@VCEnginePrimitiveHandle@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CRetailSTLportList@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@UCPrimitiveIterator@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@UCPrimitiveIterator@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAUCPrimitiveIterator@@U1@V?$allocator@UCPrimitiveIterator@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@UCPrimitiveIterator@@@std@@QAEXPAUCPrimitiveIterator@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@UCPrimitiveIterator@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@UCPrimitiveIterator@@@std@@YAXPAUCPrimitiveIterator@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@UCPrimitiveIterator@@V?$allocator@UCPrimitiveIterator@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAUCPrimitiveIterator@@U1@V?$allocator@UCPrimitiveIterator@@@std@@@std@@QAE@ABV?$allocator@UCPrimitiveIterator@@@1@PAUCPrimitiveIterator@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAUCPrimitiveIterator@@@std@@YAXPAUCPrimitiveIterator@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@UCPrimitiveIterator@@V?$allocator@UCPrimitiveIterator@@@std@@@std@@QAE@ABV?$allocator@UCPrimitiveIterator@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAUCPrimitiveIterator@@U1@@std@@YAXPAUCPrimitiveIterator@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@UCPrimitiveIterator@@V?$allocator@UCPrimitiveIterator@@@std@@@std@@QAE@ABV?$allocator@UCPrimitiveIterator@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAUCPrimitiveIterator@@@std@@YAXPAUCPrimitiveIterator@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@UCPrimitiveIterator@@V?$allocator@UCPrimitiveIterator@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@UCPrimitiveIterator@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??1CEngineInternalPrimitiveParticleGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@UCPrimitiveIterator@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	77	-	n	n	??0CEngineInternalPrimitiveParticleGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	??0CEngineInternalPrimitive2DParticleGroup@@QAE@XZ

@@ -42756,10 +42756,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bc6db0	?RenderSubPrimitive@CEnginePrimitiveManagerText@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	CEnginePrimitiveManagerText	__thiscall	void	3	CEnginePrimitiveManagerText *,CEngineSubPrimitiveBase *,ERenderPassType	1	yes	accepted									
 00bc7660	Render2DPrimitive	CEnginePrimitiveManagerText	__thiscall	void	4	CEnginePrimitiveManagerText *,CEngineInternalPrimitiveBase &,CEngineSubPrimitiveChain &,ESubPrimitiveType	1	yes	accepted									
 00bc7920	GetSupportedTypes	CEnginePrimitiveManagerText	__thiscall	void	2	CEnginePrimitiveManagerText *,CEnginePrimitiveTypeList &	1	yes	accepted									
-00bc7a00	~CEngineInternalPrimitive2DText	CEngineInternalPrimitive2DText	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+00bc7a00	~CEngineInternalPrimitiveText	CEngineInternalPrimitiveText	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00bc7a50	CEngineSubPrimitiveText	CEngineSubPrimitiveText	__thiscall	undefined	2	CEngineSubPrimitive2DClockSprite *,CEngineInternalPrimitive2DClockSprite *	0	yes	accepted									
 00bc7a80	`scalar deleting destructor'	CEngineSubPrimitiveText	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted									
-00bc7ab0	ScalarDeletingDestructor_CIVCountedPointeeBase_Derived_00bc7ab0	_unattributed	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
+00bc7ab0	`scalar deleting destructor'	CEngineInternalPrimitiveText	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
 00bc7ae0	`scalar_deleting_destructor'	CEngineInternalPrimitive2DText	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bc\CLandscapeBackgroundPatch_vectordeletingdestructor_00bc7ae0.cpp
 00bc7b00	`scalar deleting destructor'	CEnginePrimitiveManagerText	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bc\CLandscapeBackgroundPatch_vectordeletingdestructor_00bc7b00.cpp
 00bc7b20	~CEnginePrimitiveManagerText	CEnginePrimitiveManagerText	__thiscall	void	1	CEnginePrimitiveManager2DSprites *	1	yes	accepted									

@@ -1,0 +1,26 @@
+moves 23 expected 23
+
+MOVE	00b9c650	rtti_identified	->	agree_pdb	1	?GetAsOcclusionPrimitive@CEngineInternalPrimitiveOcclusionBase@@UAEPAV1@XZ
+MOVE	00b9d980	rtti_identified	->	agree_pdb	1	?GetBoundingBoxTransform@CEngineInternalPrimitiveStaticMesh@@UAE_NAAVCMatrix3x4@@@Z
+MOVE	00bbea70	rtti_identified	->	agree_pdb	1	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+MOVE	00bbf180	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEPAXI@Z
+MOVE	00bc2240	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveParticleSpriteGroup@@UAEPAXI@Z
+MOVE	00bc2460	rtti_identified	->	agree_pdb	1	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleMeshGroup@@UAE_NJ@Z
+MOVE	00bc3410	rtti_identified	->	agree_pdb	1	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleMeshGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+MOVE	00bc3be0	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveParticleMeshGroup@@UAEPAXI@Z
+MOVE	00bc53e0	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveParticleLineGroup@@UAEPAXI@Z
+MOVE	00bc5f30	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveChanger@@UAEPAXI@Z
+MOVE	00bc5f50	split_fixable	->	agree_pdb	1	??1CEngineInternalPrimitiveChanger@@UAE@XZ
+MOVE	00bc7a00	split_fixable	->	agree_pdb	1	??1CEngineInternalPrimitiveText@@UAE@XZ
+MOVE	00bc7ab0	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveText@@UAEPAXI@Z
+MOVE	00bc7ae0	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitive2DText@@UAEPAXI@Z
+MOVE	00bcc320	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveSpriteTrail@@UAEPAXI@Z
+MOVE	00bcc340	split_fixable	->	agree_pdb	1	??1CEngineInternalPrimitiveSpriteTrail@@UAE@XZ
+MOVE	00bcde20	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveWeaponTrail@@UAEPAXI@Z
+MOVE	00be1b30	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitive2DParticleGroup@@UAEPAXI@Z
+MOVE	00be1b80	rtti_identified	->	agree_pdb	1	?GetRenderLayerMask@CEngineInternalPrimitive2DViewport@@UBEKXZ
+MOVE	00be1b90	rtti_identified	->	agree_pdb	1	?RenderPrimitive@CEnginePrimitive2DViewportManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+MOVE	00be21f0	split_fixable	->	agree_pdb	1	??0CEngineInternalPrimitive2DViewport@@QAE@XZ
+MOVE	00be2260	rtti_identified	->	agree_pdb	1	?CreateInternalPrimitive@CEnginePrimitive2DViewportManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+MOVE	00bec8b0	rtti_identified	->	agree_pdb	1	?CollectStats@CEngineInternalPrimitiveMeshBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

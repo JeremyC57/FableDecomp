@@ -11,4 +11,5 @@
 //   it is included below with no code of its own, and compiled with that unit's catalog flags.
 // Naming kit P4A_E1_1 (PLAN3 E1): was ?CEngineInternalPrimitiveOcclusionBase_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveOcclusionBase@@HI@Z, a stand-in model of the deleting destructor
 //   (its Leaf line read `(none)`); the row-local model is gone with it.
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
 #include "../src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_AddStaticMesh_00ba0fc0.cpp"

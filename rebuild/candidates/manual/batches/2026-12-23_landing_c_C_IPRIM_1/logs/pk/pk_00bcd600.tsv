@@ -1,0 +1,8 @@
+# leaf ?CreateInternalPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ	EQ	004664e0	b	pickany	31	31	n	n	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEnginePersistentPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEngineInternalPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0SZeroWords_5c@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CEngineInternalPrimitiveWeaponTrail@@QAE@XZ
+EQ	EQ	00bcde20	b,c	pickany	30	30	n	y	??_GCEngineInternalPrimitiveWeaponTrail@@UAEPAXI@Z

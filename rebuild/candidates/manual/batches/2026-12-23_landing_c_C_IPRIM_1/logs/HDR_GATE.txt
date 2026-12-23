@@ -1,0 +1,15 @@
+NOTE	rebuild/src/compiled/00/bc/CEnginePrimitiveChangerManager_CreateInternalPrimitive_00bc5b70.cpp: 25 declarations added to the local model of CEngineInternalPrimitiveBase, which has a shared header
+NOTE	rebuild/src/compiled/00/bc/CEnginePrimitiveChangerManager_CreateInternalPrimitive_00bc5b70.cpp: 4 declarations added to the local model of CEnginePrimitiveChangerManager, which has a shared header
+NOTE	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerText_CreateInternalPrimitive_00bc68b0.cpp: 25 declarations added to the local model of CEngineInternalPrimitiveBase, which has a shared header
+NOTE	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CreateInternalPrimitive_00bca8b0.cpp: 25 declarations added to the local model of CEngineInternalPrimitiveBase, which has a shared header
+NOTE	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_CreateInternalPrimitive_00bca8b0.cpp: 2 declarations added to the local model of CEngineInternalPrimitiveSpriteTrail, which has a shared header
+NOTE	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CreateInternalPrimitive_00bcd600.cpp: 25 declarations added to the local model of CEngineInternalPrimitiveBase, which has a shared header
+NOTE	rebuild/src/compiled/00/bc/CEnginePrimitiveManagerWeaponTrails_CreateInternalPrimitive_00bcd600.cpp: 3 declarations added to the local model of CEnginePrimitiveManagerWeaponTrails, which has a shared header
+NOTE	rebuild/src/compiled/00/be/CEngineInternalPrimitive2DViewport_scalardeletingdestructor_00be25f0.cpp: 8 declarations added to the local model of CEngineInternalPrimitive2DViewport, which has a shared header
+NOTE	rebuild/src/compiled/00/be/CEngineInternalPrimitive2DViewport_scalardeletingdestructor_00be25f0.cpp: 26 declarations added to the local model of CEngineInternalPrimitiveBase, which has a shared header
+NOTE	rebuild/src/compiled/00/be/CEngineInternalPrimitive2DViewport_scalardeletingdestructor_00be25f0.cpp: 3 declarations added to the local model of CEnginePersistentPrimitiveBase, which has a shared header
+NOTE	rebuild/src/compiled/00/be/CEngineInternalPrimitive2DViewport_scalardeletingdestructor_00be25f0.cpp: 1 declarations added to the local model of CIVCountedPointeeBase, which has a shared header
+NOTE	rebuild/src/compiled/00/be/CEngineInternalPrimitiveMeshBase_CEngineInternalPrimitiveMeshBase_00bebc50.cpp: 27 declarations added to the local model of CEngineInternalPrimitiveBase, which has a shared header
+NOTE	rebuild/src/compiled/00/be/CEngineInternalPrimitiveMeshBase_CEngineInternalPrimitiveMeshBase_00bebc50.cpp: 9 declarations added to the local model of CEngineInternalPrimitiveMeshBase, which has a shared header
+NOTE	rebuild/src/compiled/00/be/CEngineInternalPrimitiveMeshBase_CEngineInternalPrimitiveMeshBase_00bebc50.cpp: 2 declarations added to the local model of CEngineInternalPrimitiveOcclusionBase, which has a shared header
+NOTE	rebuild/src/compiled/00/be/CEngineInternalPrimitiveMeshBase_CEngineInternalPrimitiveMeshBase_00bebc50.cpp: 4 declarations added to the local model of CEnginePersistentPrimitiveBase, which has a shared header

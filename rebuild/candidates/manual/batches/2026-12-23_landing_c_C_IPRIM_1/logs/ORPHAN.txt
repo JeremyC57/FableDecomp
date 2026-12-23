@@ -1,0 +1,28 @@
+orphan check: 22 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 14027 live self addresses added)
+orphan check: 22 symbols lose their last address
+orphan check: 1537 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: @InternalPrimitiveCtor@4
+orphan check: preprocessor cache 1450 hits, 142 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1533 hits (55 of them thin rows read from their unit), 4 compiled ($S/orphan_cache)
+  ??_GCIVCountedPointeeBase_Derived_00bc7ab0@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitive2DParticleGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitive2DParticleGroup@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitive2DText_dtor@@YIXPAUCEngineInternalPrimitive2DText@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitive2DText_scalar_deleting_destructor@@YIPAXPAUCEngineInternalPrimitive2DText@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitive2DViewport_GetRenderLayerMask@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveChanger_dtor@@YIXPAUCEngineInternalPrimitiveChanger@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveChanger_scalar_deleting_destructor@@YIPAXPAUCEngineInternalPrimitiveChanger@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveOcclusionBase_GetAsOcclusionPrimitive@@YIPAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveParticleLineGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveParticleLineGroup@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveParticleMeshGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveParticleMeshGroup@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveParticleSpriteGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveParticleSpriteGroup@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveParticleSpriteTrailGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveParticleSpriteTrailGroup@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveSpriteTrail_dtor@@YIXPAVCEngineInternalPrimitiveSpriteTrail@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveSpriteTrail_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveSpriteTrail@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveWeaponTrail_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveWeaponTrail@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CollectStats@CEngineInternalPrimitiveMeshBase@@QAEXAAUStatMap@@W4EEnginePrimitiveStatIndex@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleMeshGroup_Methods@@QAEPAVCEngineInternalPrimitiveBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup_Methods@@QAEPAVCEngineInternalPrimitiveBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Inner_CollectStats@@YIXPAVCEngineInternalPrimitiveMeshBase@@AAUStatMap@@W4EEnginePrimitiveStatIndex@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleMeshGroup_Methods@@QAE_NH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@CPrimitiveHandleList@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  @InternalPrimitiveCtor@4: 0 landed objects define or reference it, 0 not cleared

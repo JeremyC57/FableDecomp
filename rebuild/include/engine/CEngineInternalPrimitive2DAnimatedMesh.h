@@ -1,3 +1,12 @@
+// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
+#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH
+#endif
+#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
+#endif
+#endif
 #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH_H
 #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH_H
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
@@ -16,10 +25,37 @@ enum EEngine2DLayer;
 #else
 enum EEngine2DLayer { };
 #endif
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
+class C3DMesh2;
+class C3DMeshInfo;
+class CEngineCamera;
+class CEnginePrimitive;
+class CMatrix3x4;
+#endif
 class CEngineInternalPrimitive2DAnimatedMesh : public CEngineInternalPrimitiveAnimatedMesh {
+#ifdef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
+public:
+    virtual void Update(const CEnginePrimitive&, unsigned long);                                                             // slot 5 0x00BD2BC0
+    virtual bool IsInsideFrustum(const CEngineCamera&, bool);                                                                // slot 20 0x00BCEA40
+    virtual bool GetTransformFrameStart(CMatrix3x4&) const;                                                                  // slot 30 0x00BCF760
+    virtual bool GetTransformFrameEnd(CMatrix3x4&) const;                                                                    // slot 31 0x00BCF930
+    virtual void CalcInterpolatedObjectTransform(CMatrix3x4&, float, bool) const;                                            // slot 33 0x00BCF670
+    virtual void InitialiseSimulation(const C3DMeshInfo*, const C3DMesh2&);                                                  // slot 34 0x00BCFDE0
+    virtual unsigned long GetRenderLayerMask() const;                                                                        // slot 35 0x00BCEA30
+private:
+#endif
 public:
 #ifdef FABLE_RETAIL_MESH_2D_OBJECT_MATRIX_PASS30
+#ifndef FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVE2DANIMATEDMESH
  virtual void CalcInterpolatedObjectTransform(CMatrix3x4& dest, float interp, bool use_scaling) const;
+#endif
+#endif
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_CTORS
+ // Opt-in (rows 0x00BD94E0, 0x00BD9710, 0x00BD6B90): both constructors stand in FableWin.pdb only (one PDB).
+ CEngineInternalPrimitive2DAnimatedMesh();                               // 0x00BD94E0
+protected:
+ FABLE_FORCEINLINE CEngineInternalPrimitive2DAnimatedMesh(EEnginePrimitiveType type,unsigned long mask):CEngineInternalPrimitiveAnimatedMesh(type,mask){}
+public:
 #endif
  void Initialise();                                                      // 0x00BCF4F0
  bool Initialised;

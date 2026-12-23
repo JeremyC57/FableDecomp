@@ -1,0 +1,9 @@
+00bc3410.obj ??_7CEngineInternalPrimitiveParticleGroup@@6B@ retail 012a59d4 slots 30 OK notes 0
+  0 OK 00bba1e0 ??_ECEngineInternalPrimitiveParticleGroup@@UAEPAXI@Z ??_G bytes EQ (82)
+00bc3410.obj ??_7CEngineInternalPrimitiveParticleMesh@@6B@ retail 012a6184 slots 29 OK notes 0
+  0 OK 00bc3b20 ??_ECEngineInternalPrimitiveParticleMesh@@UAEPAXI@Z ??_G bytes EQ (31)
+00bc3410.obj ??_7CEngineInternalPrimitiveParticleMeshGroup@@6B@ retail 012a61fc slots 30 OK notes 0
+  0 OK 00bc3be0 ??_ECEngineInternalPrimitiveParticleMeshGroup@@UAEPAXI@Z ??_G bytes EQ (30)
+00bc3410.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
