@@ -1,0 +1,2079 @@
+diff --git a/rebuild/src/compiled/00/42/global_BinarySearchTreeFindByIntKey_0042ae0e.cpp b/rebuild/src/compiled/00/42/global_BinarySearchTreeFindByIntKey_0042ae0e.cpp
+index d5aa95b680..cd7ff3d441 100644
+--- a/rebuild/src/compiled/00/42/global_BinarySearchTreeFindByIntKey_0042ae0e.cpp
++++ b/rebuild/src/compiled/00/42/global_BinarySearchTreeFindByIntKey_0042ae0e.cpp
+@@ -1,28 +1,11 @@
+-#pragma optimize("s",on)
+-
+-struct Node {
+-    Node* m0;
+-    Node* parent;
+-    Node* left;
+-    Node* right;
+-    int   key;
+-};
+-struct Tree {
+-    Node* head;
+-};
+-
+-Node* __fastcall BinarySearchTree_FindByIntKey(Tree* self, void* /*edx*/, int* pkey)
+-{
+-    Node* result = self->head;
+-    Node* cur = result->parent;
+-    while (cur) {
+-        int k = *pkey;
+-        if (cur->key >= k) {
+-            result = cur;
+-            cur = cur->left;
+-        } else {
+-            cur = cur->right;
+-        }
+-    }
+-    return result;
+-}
+\ No newline at end of file
++// std::_Rb_tree of map<NUISystem::CManager::EUsedKeys, long >::_M_lower_bound(const key_type&) const -- STLport 4.6 _tree.c
++// Leaf: ?_M_lower_bound@?$_Rb_tree@W4EUsedKeys@CManager@NUISystem@@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@U?$_Select1st@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@U?$less@W4EUsedKeys@CManager@NUISystem@@@5@V?$allocator@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@2@ABW4EUsedKeys@CManager@NUISystem@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0042AE0E, thiscall `ret 4`; returns the node pointer.
++// Identity: map<NUISystem::CManager::EUsedKeys, long> = NUISystem::CManager::Keys (Ego_r.pdb); callers: its operator[] 0x0042D201 and two lower_bound wrappers.
++// Model: explicit instantiation of the shared stlport/fable_map.h member (form of landed 0x00CD28F4).
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#include "engine/NUISystem_CManager.h"
++#pragma optimize("s", on)
++template std::_Rb_tree_node<std::pair<NUISystem::CManager::EUsedKeys const, long > >* std::_Rb_tree<NUISystem::CManager::EUsedKeys, std::pair<NUISystem::CManager::EUsedKeys const, long >, std::_Select1st<std::pair<NUISystem::CManager::EUsedKeys const, long > >, std::less<NUISystem::CManager::EUsedKeys >, std::allocator<std::pair<NUISystem::CManager::EUsedKeys const, long > > >::_M_lower_bound(NUISystem::CManager::EUsedKeys const&) const;
+diff --git a/rebuild/src/compiled/00/47/global_Distance004753b1_004753b1.cpp b/rebuild/src/compiled/00/47/global_Distance004753b1_004753b1.cpp
+index 289fe6f965..b4aa2e1e8e 100644
+--- a/rebuild/src/compiled/00/47/global_Distance004753b1_004753b1.cpp
++++ b/rebuild/src/compiled/00/47/global_Distance004753b1_004753b1.cpp
+@@ -1,33 +1,21 @@
+-// Distance(const SIterator&, const SIterator&) -- count the __cdecl successor steps @ 0x004292C0 from first to last (size TU)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004753B1, oracle length 35 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[first] ; mov ecx,[last] ; mov eax,[eax] ; push esi ; mov esi,[ecx] ; push edi ; xor edi,edi ; jmp T ; L: push eax ; call Successor ; pop ecx ; inc edi ; T: cmp eax,esi ; jne L ; mov eax,edi ; pop edi ; pop esi ; ret
+-// Bidirectional-iterator distance for a tree: both iterators' nodes are loaded first, the end
+-// node cached, and the loop advances through the __cdecl successor helper @ 0x004292C0, counting
+-// after each step; the size TU cleans the argument with `pop ecx`. The manifest label is
+-// propagated; names are descriptive. One of 8 bodies of this shape.
+-// Callee (DEF56): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c; the table and its self bind that spelling, witness
+-//   0x00595222); called through stlport/fable_map.h (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up ?Successor@@YAPAUSNode@@PAU1@@Z.
+-#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // DEF56: std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
++// Leaf: ??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@0@0@Z
++#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // std::_Rb_global<bool>::_M_increment declared only (0x004292C0)
+ #include "stlport/fable_map.h"
+ #pragma optimize("s", on)
+-
+-struct SNode;
+-
+-struct SIterator {
+-    SNode* m_node;
+-};
+-
+-long __cdecl Distance_004753b1(const SIterator& first, const SIterator& last)
++class CCharString;
++namespace std {
++typedef pair<const CCharString, long> _MapValue;
++typedef _Rb_tree_iterator<_MapValue, _Nonconst_traits<_MapValue> > _MapIterator;
++template <class _InputIterator> int __cdecl distance(const _InputIterator& first, const _InputIterator& last)
+ {
+-    SNode* node = first.m_node;
+-    SNode* end = last.m_node;
+-    long n = 0;
++    _Rb_tree_node_base* node = first._M_node;
++    _Rb_tree_node_base* end = last._M_node;
++    int n = 0;
+     while (node != end) {
+-        node = (SNode*)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)node);
++        node = (_Rb_tree_node_base*)_Rb_global<bool>::_M_increment(node);
+         ++n;
+     }
+     return n;
+-}
+\ No newline at end of file
++}
++template int __cdecl distance<_MapIterator>(const _MapIterator&, const _MapIterator&);
++}
+diff --git a/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_0047547d.cpp b/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_0047547d.cpp
+index 9dc2791b2b..b31c6d7737 100644
+--- a/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_0047547d.cpp
++++ b/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_0047547d.cpp
+@@ -1,22 +1,15 @@
+-// std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >::_M_lower_bound(const CCharString& k) -- STLport: walk down from the root keeping the last node whose key is not less than k (the header when none)
+-// Leaf: _M_lower_bound
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0047547D, 73 bytes, `ret 4` (thiscall: the key by reference; returns the node).
+-// Identity: the catalog's "RBTree_FindNode" is behavioural. The tree is map<CCharString, long> (CPlayerGuiDef::ScriptSprites
+-//   / MiniMapGraphics per Ego_r.pdb; TransferMap<CCharString, long> @ 0x00475026 calls its erase(key) 0x0047536C, whose
+-//   equal_range 0x00475453 calls this and _M_upper_bound 0x004754C6). Node key at +0x10.
+-// Callees: CBasicString<char> compare @ 0x00411570 (__fastcall, the two C strings).
+-// Model: STLport 4.6 `_M_lower_bound` returning _Base_ptr, `while (x) if (!comp(key(x), k)) y = x, x = left; else
+-//   x = right;` with less<CCharString> and CCharString's operator< inlined: same block -> false, null left -> true,
+-//   null right -> false, else the data compare `< 0` (the key's block is read once into ebx).
+-// Shape: size TU (#pragma optimize("s", on)), no frame pointer; the compare's body is visible so the key's block stays in ebx
+-//   (with only a declaration VC reloads it after every call: 69v73).
+-#include "fable_compiler.h"
+-#pragma optimize("s", on)
+-
+-// CBasicString<char>'s character compare @ 0x00411570 (landed body), visible to this TU as in retail's header so VC knows it
+-// writes no memory (the key's block stays hoisted in a register across the calls); never inlined, as retail.
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570
++// std::_Rb_tree<CCharString, pair<const CCharString, long>, ..>::_M_lower_bound(const CCharString&) const -- STLport 4.6 _tree.h
++// Leaf: ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@ABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0047547D, 73 bytes, size-optimised unit.
++// Identity: map<CCharString, long>; its callers are equal_range 0x00475453 and the inlined lower bound in 0x00519230; 0x00514670 / 0x005159E0 hold further call sites.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#pragma optimize("", on)                          // the comparison itself is a speed-optimised copy of 0x00411570
++template <> inline long __fastcall CBasicString<char>::Compare(const char* a, const char* b)
+ {
+     for (;;) {
+         char ca = *a;
+@@ -31,73 +24,8 @@ long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570
+         ++b;
+     }
+ }
+-#pragma auto_inline(on)
+-
+-struct CBasicStringChar {                           // CBasicString<char> (PDB 13 bytes; only the text pointer is read here)
+-    char* PData;                                    // +0x00
+-    FABLE_FORCEINLINE bool operator<(const CBasicStringChar& other) const { return Compare_00411570(PData, other.PData) < 0; }
+-};
+-class CCharStringData { public:                            // the shared string block (PDB 17 bytes: Data, then NoRefs at +0x0D)
+-    CBasicStringChar Data;                          // +0x00
+-};
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;                   // +0x00
+-    FABLE_FORCEINLINE bool operator<(const CCharString& other) const
+-    {
+-        if (other.PStringData == PStringData)
+-            return false;
+-        if (PStringData == 0)
+-            return true;
+-        if (other.PStringData == 0)
+-            return false;
+-        return PStringData->Data < other.PStringData->Data;
+-    }
+-};
+-
+-namespace std {
+-template <class T> struct less {
+-    FABLE_FORCEINLINE bool operator()(const T& a, const T& b) const { return a < b; }
+-};
+-template <class T1, class T2> struct pair {
+-    T1 first;                                       // +0x00
+-    T2 second;                                      // +0x04
+-};
+-struct _Rb_tree_node_base {
+-    bool                _M_color;                   // +0x00
+-    _Rb_tree_node_base* _M_parent;                  // +0x04
+-    _Rb_tree_node_base* _M_left;                    // +0x08
+-    _Rb_tree_node_base* _M_right;                   // +0x0C
+-};
+-template <class Value> struct _Rb_tree_node : _Rb_tree_node_base {
+-    Value _M_value_field;                           // +0x10
+-};
+-
+-template <class Key, class Value, class Compare> class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Rb_tree_node_base* _M_header;                  // +0x00
+-    unsigned int        _M_node_count;              // +0x04
+-    Compare             _M_key_compare;             // +0x08
+-    FABLE_FORCEINLINE _Base_ptr _M_root() const { return _M_header->_M_parent; }
+-    static FABLE_FORCEINLINE const Key& _S_key(_Base_ptr x) { return static_cast<_Rb_tree_node<Value>*>(x)->_M_value_field.first; }
+-    _Base_ptr _M_lower_bound(const Key& k) const;
+-};
+-
+-template <class Key, class Value, class Compare>
+-typename _Rb_tree<Key, Value, Compare>::_Base_ptr _Rb_tree<Key, Value, Compare>::_M_lower_bound(const Key& k) const
+-{
+-    _Base_ptr y = _M_header;                        // last node which is not less than k
+-    _Base_ptr x = _M_root();                        // current node
+-    while (x != 0)
+-        if (!_M_key_compare(_S_key(x), k))
+-            y = x, x = x->_M_left;
+-        else
+-            x = x->_M_right;
+-    return y;
+-}
+-
+-typedef pair<const CCharString, long> _MapValue;
+-template _Rb_tree<CCharString, _MapValue, less<CCharString> >::_Base_ptr
+-    _Rb_tree<CCharString, _MapValue, less<CCharString> >::_M_lower_bound(const CCharString& k) const;
+-}
+\ No newline at end of file
++#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
++#include "engine/CCharStringLessExpanded.h"           // less<CCharString> as retail expands it here
++typedef std::pair<const CCharString, long> CBoundEntry;
++typedef std::_Rb_tree<CCharString, CBoundEntry, std::_Select1st<CBoundEntry>, std::less<CCharString>, std::allocator<CBoundEntry> > CBoundTree;
++template std::_Rb_tree_node<CBoundEntry>* CBoundTree::_M_lower_bound(const CCharString&) const;
+diff --git a/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_00475d07.cpp b/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_00475d07.cpp
+index 0b5a886449..347105543d 100644
+--- a/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_00475d07.cpp
++++ b/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mlowerbound_00475d07.cpp
+@@ -1,24 +1,15 @@
+-// std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >::_M_lower_bound(const CCharString& k) -- STLport: walk down from the root keeping the last node whose key is not less than k (the header when none)
+-// Grade: RELOCATION_MATCH (near-miss retry agent901) -- port of the landed twin 0x0047547D (_Base_ptr-typed walk, size TU, compare body in the TU)
+-// Leaf: ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$less@VCCharString@@@3@@std@@QBEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00475D07, 73 bytes, `ret 4` (thiscall: the key by reference; returns the node).
+-// Twin: byte-identical (relocations aside) to the landed 0x0047547D in another TU; this instance is reached from equal_range @ 0x00475CDD (erase(key) 0x00475BF6 <- TransferMap<CCharString, long> 0x0047550F). The parked speed-form, _Link_type-typed model swapped y/key registers; the landed _Base_ptr-typed size-TU (#pragma optimize("s", on)) model matches.
+-// Identity: the catalog's "RBTree_FindNode" is behavioural. The tree is map<CCharString, long> (CPlayerGuiDef::ScriptSprites
+-//   / MiniMapGraphics per Ego_r.pdb; TransferMap<CCharString, long> @ 0x00475026 calls its erase(key) 0x0047536C, whose
+-//   equal_range 0x00475453 calls this and _M_upper_bound 0x004754C6). Node key at +0x10.
+-// Callees: CBasicString<char> compare @ 0x00411570 (__fastcall, the two C strings).
+-// Model: STLport 4.6 `_M_lower_bound` returning _Base_ptr, `while (x) if (!comp(key(x), k)) y = x, x = left; else
+-//   x = right;` with less<CCharString> and CCharString's operator< inlined: same block -> false, null left -> true,
+-//   null right -> false, else the data compare `< 0` (the key's block is read once into ebx).
+-// Shape: size TU (#pragma optimize("s", on)), no frame pointer; the compare's body is visible so the key's block stays in ebx
+-//   (with only a declaration VC reloads it after every call: 69v73).
+-#include "fable_compiler.h"
+-#pragma optimize("s", on)
+-
+-// CBasicString<char>'s character compare @ 0x00411570 (landed body), visible to this TU as in retail's header so VC knows it
+-// writes no memory (the key's block stays hoisted in a register across the calls); never inlined, as retail.
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570
++// std::_Rb_tree<CCharString, pair<const CCharString, EGameAction>, ..>::_M_lower_bound(const CCharString&) const -- STLport 4.6 _tree.h
++// Leaf: ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@ABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00475D07, 73 bytes, size-optimised unit.
++// Identity: map<CCharString, EGameAction>; its only caller is equal_range 0x00475CDD of the map CPersistContext::TransferMap 0x0047550F loads.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#pragma optimize("", on)                          // the comparison itself is a speed-optimised copy of 0x00411570
++template <> inline long __fastcall CBasicString<char>::Compare(const char* a, const char* b)
+ {
+     for (;;) {
+         char ca = *a;
+@@ -33,73 +24,9 @@ long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570
+         ++b;
+     }
+ }
+-#pragma auto_inline(on)
+-
+-struct CBasicStringChar {                           // CBasicString<char> (PDB 13 bytes; only the text pointer is read here)
+-    char* PData;                                    // +0x00
+-    FABLE_FORCEINLINE bool operator<(const CBasicStringChar& other) const { return Compare_00411570(PData, other.PData) < 0; }
+-};
+-class CCharStringData { public:                            // the shared string block (PDB 17 bytes: Data, then NoRefs at +0x0D)
+-    CBasicStringChar Data;                          // +0x00
+-};
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;                   // +0x00
+-    FABLE_FORCEINLINE bool operator<(const CCharString& other) const
+-    {
+-        if (other.PStringData == PStringData)
+-            return false;
+-        if (PStringData == 0)
+-            return true;
+-        if (other.PStringData == 0)
+-            return false;
+-        return PStringData->Data < other.PStringData->Data;
+-    }
+-};
+-
+-namespace std {
+-template <class T> struct less {
+-    FABLE_FORCEINLINE bool operator()(const T& a, const T& b) const { return a < b; }
+-};
+-template <class T1, class T2> struct pair {
+-    T1 first;                                       // +0x00
+-    T2 second;                                      // +0x04
+-};
+-struct _Rb_tree_node_base {
+-    bool                _M_color;                   // +0x00
+-    _Rb_tree_node_base* _M_parent;                  // +0x04
+-    _Rb_tree_node_base* _M_left;                    // +0x08
+-    _Rb_tree_node_base* _M_right;                   // +0x0C
+-};
+-template <class Value> struct _Rb_tree_node : _Rb_tree_node_base {
+-    Value _M_value_field;                           // +0x10
+-};
+-
+-template <class Key, class Value, class Compare> class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Rb_tree_node_base* _M_header;                  // +0x00
+-    unsigned int        _M_node_count;              // +0x04
+-    Compare             _M_key_compare;             // +0x08
+-    FABLE_FORCEINLINE _Base_ptr _M_root() const { return _M_header->_M_parent; }
+-    static FABLE_FORCEINLINE const Key& _S_key(_Base_ptr x) { return static_cast<_Rb_tree_node<Value>*>(x)->_M_value_field.first; }
+-    _Base_ptr _M_lower_bound(const Key& k) const;
+-};
+-
+-template <class Key, class Value, class Compare>
+-typename _Rb_tree<Key, Value, Compare>::_Base_ptr _Rb_tree<Key, Value, Compare>::_M_lower_bound(const Key& k) const
+-{
+-    _Base_ptr y = _M_header;                        // last node which is not less than k
+-    _Base_ptr x = _M_root();                        // current node
+-    while (x != 0)
+-        if (!_M_key_compare(_S_key(x), k))
+-            y = x, x = x->_M_left;
+-        else
+-            x = x->_M_right;
+-    return y;
+-}
+-
+-typedef pair<const CCharString, long> _MapValue;
+-template _Rb_tree<CCharString, _MapValue, less<CCharString> >::_Base_ptr
+-    _Rb_tree<CCharString, _MapValue, less<CCharString> >::_M_lower_bound(const CCharString& k) const;
+-}
+\ No newline at end of file
++#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
++#include "engine/CCharStringLessExpanded.h"           // less<CCharString> as retail expands it here
++#include "engine/EGameAction.h"
++typedef std::pair<const CCharString, EGameAction> CBoundEntry;
++typedef std::_Rb_tree<CCharString, CBoundEntry, std::_Select1st<CBoundEntry>, std::less<CCharString>, std::allocator<CBoundEntry> > CBoundTree;
++template std::_Rb_tree_node<CBoundEntry>* CBoundTree::_M_lower_bound(const CCharString&) const;
+diff --git a/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_004754c6.cpp b/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_004754c6.cpp
+index eead14bd01..a75cdb3519 100644
+--- a/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_004754c6.cpp
++++ b/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_004754c6.cpp
+@@ -1,20 +1,15 @@
+-// std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >::_M_upper_bound(const CCharString& k) -- STLport: walk down from the root keeping the last node whose key is greater than k (the header when none)
+-// Leaf: _M_upper_bound
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x004754C6, 73 bytes, `ret 4` (thiscall: the key by reference; returns the node).
+-// Identity: the catalog's "RBTree_FindNode" is behavioural. Same map<CCharString, long> tree as _M_lower_bound @ 0x0047547D
+-//   (both called by equal_range @ 0x00475453 for erase(key) @ 0x0047536C). Node key at +0x10.
+-// Callees: CBasicString<char> compare @ 0x00411570 (__fastcall, the two C strings).
+-// Model: STLport 4.6 `_M_upper_bound` returning _Base_ptr, `while (x) if (comp(k, key(x))) y = x, x = left; else
+-//   x = right;` with less<CCharString> and CCharString's operator< inlined (same block -> false, null left -> true,
+-//   null right -> false, else the data compare `< 0`).
+-// Shape: size TU (#pragma optimize("s", on)), no frame pointer; the compare's body is visible so the key's block stays in ebx.
+-#include "fable_compiler.h"
+-#pragma optimize("s", on)
+-
+-// CBasicString<char>'s character compare @ 0x00411570 (landed body), visible to this TU as in retail's header so VC knows it
+-// writes no memory (the key's block stays hoisted in a register across the calls); never inlined, as retail.
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570
++// std::_Rb_tree<CCharString, pair<const CCharString, long>, ..>::_M_upper_bound(const CCharString&) const -- STLport 4.6 _tree.h
++// Leaf: ?_M_upper_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@ABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004754C6, 73 bytes, size-optimised unit.
++// Identity: map<CCharString, long>; its only caller is equal_range 0x00475453.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#pragma optimize("", on)                          // the comparison itself is a speed-optimised copy of 0x00411570
++template <> inline long __fastcall CBasicString<char>::Compare(const char* a, const char* b)
+ {
+     for (;;) {
+         char ca = *a;
+@@ -29,73 +24,8 @@ long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570
+         ++b;
+     }
+ }
+-#pragma auto_inline(on)
+-
+-struct CBasicStringChar {                           // CBasicString<char> (PDB 13 bytes; only the text pointer is read here)
+-    char* PData;                                    // +0x00
+-    FABLE_FORCEINLINE bool operator<(const CBasicStringChar& other) const { return Compare_00411570(PData, other.PData) < 0; }
+-};
+-class CCharStringData { public:                            // the shared string block (PDB 17 bytes: Data, then NoRefs at +0x0D)
+-    CBasicStringChar Data;                          // +0x00
+-};
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;                   // +0x00
+-    FABLE_FORCEINLINE bool operator<(const CCharString& other) const
+-    {
+-        if (other.PStringData == PStringData)
+-            return false;
+-        if (PStringData == 0)
+-            return true;
+-        if (other.PStringData == 0)
+-            return false;
+-        return PStringData->Data < other.PStringData->Data;
+-    }
+-};
+-
+-namespace std {
+-template <class T> struct less {
+-    FABLE_FORCEINLINE bool operator()(const T& a, const T& b) const { return a < b; }
+-};
+-template <class T1, class T2> struct pair {
+-    T1 first;                                       // +0x00
+-    T2 second;                                      // +0x04
+-};
+-struct _Rb_tree_node_base {
+-    bool                _M_color;                   // +0x00
+-    _Rb_tree_node_base* _M_parent;                  // +0x04
+-    _Rb_tree_node_base* _M_left;                    // +0x08
+-    _Rb_tree_node_base* _M_right;                   // +0x0C
+-};
+-template <class Value> struct _Rb_tree_node : _Rb_tree_node_base {
+-    Value _M_value_field;                           // +0x10
+-};
+-
+-template <class Key, class Value, class Compare> class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Rb_tree_node_base* _M_header;                  // +0x00
+-    unsigned int        _M_node_count;              // +0x04
+-    Compare             _M_key_compare;             // +0x08
+-    FABLE_FORCEINLINE _Base_ptr _M_root() const { return _M_header->_M_parent; }
+-    static FABLE_FORCEINLINE const Key& _S_key(_Base_ptr x) { return static_cast<_Rb_tree_node<Value>*>(x)->_M_value_field.first; }
+-    _Base_ptr _M_upper_bound(const Key& k) const;
+-};
+-
+-template <class Key, class Value, class Compare>
+-typename _Rb_tree<Key, Value, Compare>::_Base_ptr _Rb_tree<Key, Value, Compare>::_M_upper_bound(const Key& k) const
+-{
+-    _Base_ptr y = _M_header;                        // last node which is greater than k
+-    _Base_ptr x = _M_root();                        // current node
+-    while (x != 0)
+-        if (_M_key_compare(k, _S_key(x)))
+-            y = x, x = x->_M_left;
+-        else
+-            x = x->_M_right;
+-    return y;
+-}
+-
+-typedef pair<const CCharString, long> _MapValue;
+-template _Rb_tree<CCharString, _MapValue, less<CCharString> >::_Base_ptr
+-    _Rb_tree<CCharString, _MapValue, less<CCharString> >::_M_upper_bound(const CCharString& k) const;
+-}
+\ No newline at end of file
++#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
++#include "engine/CCharStringLessExpanded.h"           // less<CCharString> as retail expands it here
++typedef std::pair<const CCharString, long> CBoundEntry;
++typedef std::_Rb_tree<CCharString, CBoundEntry, std::_Select1st<CBoundEntry>, std::less<CCharString>, std::allocator<CBoundEntry> > CBoundTree;
++template std::_Rb_tree_node<CBoundEntry>* CBoundTree::_M_upper_bound(const CCharString&) const;
+diff --git a/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_00475d50.cpp b/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_00475d50.cpp
+index 7805941961..23f5da7eae 100644
+--- a/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_00475d50.cpp
++++ b/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_Mupperbound_00475d50.cpp
+@@ -1,22 +1,15 @@
+-// std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >::_M_upper_bound(const CCharString& k) -- STLport: walk down from the root keeping the last node whose key is greater than k (the header when none)
+-// Grade: RELOCATION_MATCH (near-miss retry agent901) -- port of the landed twin 0x004754C6 (_Base_ptr-typed walk, size TU, compare body in the TU)
+-// Leaf: ?_M_upper_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$less@VCCharString@@@3@@std@@QBEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00475D50, 73 bytes, `ret 4` (thiscall: the key by reference; returns the node).
+-// Twin: byte-identical (relocations aside) to the landed 0x004754C6 in another TU; this instance is reached from equal_range @ 0x00475CDD (erase(key) 0x00475BF6 <- TransferMap<CCharString, long> 0x0047550F). The parked speed-form, _Link_type-typed model swapped y/key registers; the landed _Base_ptr-typed size-TU (#pragma optimize("s", on)) model matches.
+-// Identity: the catalog's "RBTree_FindNode" is behavioural. Same map<CCharString, long> tree as _M_lower_bound @ 0x0047547D
+-//   (both called by equal_range @ 0x00475453 for erase(key) @ 0x0047536C). Node key at +0x10.
+-// Callees: CBasicString<char> compare @ 0x00411570 (__fastcall, the two C strings).
+-// Model: STLport 4.6 `_M_upper_bound` returning _Base_ptr, `while (x) if (comp(k, key(x))) y = x, x = left; else
+-//   x = right;` with less<CCharString> and CCharString's operator< inlined (same block -> false, null left -> true,
+-//   null right -> false, else the data compare `< 0`).
+-// Shape: size TU (#pragma optimize("s", on)), no frame pointer; the compare's body is visible so the key's block stays in ebx.
+-#include "fable_compiler.h"
+-#pragma optimize("s", on)
+-
+-// CBasicString<char>'s character compare @ 0x00411570 (landed body), visible to this TU as in retail's header so VC knows it
+-// writes no memory (the key's block stays hoisted in a register across the calls); never inlined, as retail.
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570
++// std::_Rb_tree<CCharString, pair<const CCharString, EGameAction>, ..>::_M_upper_bound(const CCharString&) const -- STLport 4.6 _tree.h
++// Leaf: ?_M_upper_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@ABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00475D50, 73 bytes, size-optimised unit.
++// Identity: map<CCharString, EGameAction>; its only caller is equal_range 0x00475CDD of the map CPersistContext::TransferMap 0x0047550F loads.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#pragma optimize("", on)                          // the comparison itself is a speed-optimised copy of 0x00411570
++template <> inline long __fastcall CBasicString<char>::Compare(const char* a, const char* b)
+ {
+     for (;;) {
+         char ca = *a;
+@@ -31,73 +24,9 @@ long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570
+         ++b;
+     }
+ }
+-#pragma auto_inline(on)
+-
+-struct CBasicStringChar {                           // CBasicString<char> (PDB 13 bytes; only the text pointer is read here)
+-    char* PData;                                    // +0x00
+-    FABLE_FORCEINLINE bool operator<(const CBasicStringChar& other) const { return Compare_00411570(PData, other.PData) < 0; }
+-};
+-class CCharStringData { public:                            // the shared string block (PDB 17 bytes: Data, then NoRefs at +0x0D)
+-    CBasicStringChar Data;                          // +0x00
+-};
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;                   // +0x00
+-    FABLE_FORCEINLINE bool operator<(const CCharString& other) const
+-    {
+-        if (other.PStringData == PStringData)
+-            return false;
+-        if (PStringData == 0)
+-            return true;
+-        if (other.PStringData == 0)
+-            return false;
+-        return PStringData->Data < other.PStringData->Data;
+-    }
+-};
+-
+-namespace std {
+-template <class T> struct less {
+-    FABLE_FORCEINLINE bool operator()(const T& a, const T& b) const { return a < b; }
+-};
+-template <class T1, class T2> struct pair {
+-    T1 first;                                       // +0x00
+-    T2 second;                                      // +0x04
+-};
+-struct _Rb_tree_node_base {
+-    bool                _M_color;                   // +0x00
+-    _Rb_tree_node_base* _M_parent;                  // +0x04
+-    _Rb_tree_node_base* _M_left;                    // +0x08
+-    _Rb_tree_node_base* _M_right;                   // +0x0C
+-};
+-template <class Value> struct _Rb_tree_node : _Rb_tree_node_base {
+-    Value _M_value_field;                           // +0x10
+-};
+-
+-template <class Key, class Value, class Compare> class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Rb_tree_node_base* _M_header;                  // +0x00
+-    unsigned int        _M_node_count;              // +0x04
+-    Compare             _M_key_compare;             // +0x08
+-    FABLE_FORCEINLINE _Base_ptr _M_root() const { return _M_header->_M_parent; }
+-    static FABLE_FORCEINLINE const Key& _S_key(_Base_ptr x) { return static_cast<_Rb_tree_node<Value>*>(x)->_M_value_field.first; }
+-    _Base_ptr _M_upper_bound(const Key& k) const;
+-};
+-
+-template <class Key, class Value, class Compare>
+-typename _Rb_tree<Key, Value, Compare>::_Base_ptr _Rb_tree<Key, Value, Compare>::_M_upper_bound(const Key& k) const
+-{
+-    _Base_ptr y = _M_header;                        // last node which is greater than k
+-    _Base_ptr x = _M_root();                        // current node
+-    while (x != 0)
+-        if (_M_key_compare(k, _S_key(x)))
+-            y = x, x = x->_M_left;
+-        else
+-            x = x->_M_right;
+-    return y;
+-}
+-
+-typedef pair<const CCharString, long> _MapValue;
+-template _Rb_tree<CCharString, _MapValue, less<CCharString> >::_Base_ptr
+-    _Rb_tree<CCharString, _MapValue, less<CCharString> >::_M_upper_bound(const CCharString& k) const;
+-}
+\ No newline at end of file
++#pragma optimize("s", on)                         // after the includes (GOTCHAS F519-3)
++#include "engine/CCharStringLessExpanded.h"           // less<CCharString> as retail expands it here
++#include "engine/EGameAction.h"
++typedef std::pair<const CCharString, EGameAction> CBoundEntry;
++typedef std::_Rb_tree<CCharString, CBoundEntry, std::_Select1st<CBoundEntry>, std::less<CCharString>, std::allocator<CBoundEntry> > CBoundTree;
++template std::_Rb_tree_node<CBoundEntry>* CBoundTree::_M_upper_bound(const CCharString&) const;
+diff --git a/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_erase_0047536c.cpp b/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_erase_0047536c.cpp
+index e99bc66434..fec50d38b2 100644
+--- a/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_erase_0047536c.cpp
++++ b/rebuild/src/compiled/00/47/stdRbtreeCCharStringpairconstCCharStringlongSelect1stlessCCharString_erase_0047536c.cpp
+@@ -1,17 +1,4 @@
+-// std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >::erase(const CCharString& k) -- STLport: find the equal range of k, count it, erase it, return the count
+-// Leaf: ?erase@
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0047536C, 69 bytes, `ret 4` (thiscall: the key by reference; returns the count).
+-// Identity: the catalog's "RBTree_TraverseAndCompare" is behavioural. Called from CPersistContext::TransferMap<CCharString,
+-//   long> @ 0x00475026 (landed; "map<CCharString,long> erase(key) 0x0047536C" there) for CPlayerGuiDef's two
+-//   map<CCharString, long> members (Ego_r.pdb ScriptSprites / MiniMapGraphics).
+-// Callees: equal_range(k) @ 0x00475453 (the pair of iterators through the hidden pointer, straight into the local pair),
+-//   distance(const iterator&, const iterator&) @ 0x004753B1 (__cdecl: the _M_increment walk), erase(iterator first,
+-//   iterator last) @ 0x004753D4 (both iterators by value).
+-// Model: STLport 4.6 `size_type erase(const key_type& x) { pair<iterator,iterator> p = equal_range(x); size_type n =
+-//   distance(p.first, p.second); erase(p.first, p.second); return n; }`. The iterator has a user copy constructor, so the
+-//   two by-value arguments are copy-constructed in place (`mov eax,esp ; mov [eax],ecx`), the first into the slot the
+-//   cdecl distance call left behind (`add esp,4`).
+-// Shape: size TU (#pragma optimize("s", on)), ebp frame for the local pair.
++// Leaf: ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEIABVCCharString@@@Z
+ #pragma optimize("s", on)
+ 
+ class CCharString;
+@@ -28,17 +15,21 @@ struct _Rb_tree_node_base {
+     _Rb_tree_node_base* _M_left;                    // +0x08
+     _Rb_tree_node_base* _M_right;                   // +0x0C
+ };
+-template <class Value> struct _Rb_tree_iterator {
++template <class T> class allocator;
++template <class T> struct less;
++template <class P> struct _Select1st;
++template <class V> struct _Nonconst_traits;
++template <class Value, class Traits> struct _Rb_tree_iterator {
+     _Rb_tree_node_base* _M_node;
+     _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
+-    _Rb_tree_iterator(const _Rb_tree_iterator<Value>& it) : _M_node(it._M_node) { }
++    _Rb_tree_iterator(const _Rb_tree_iterator<Value, Traits>& it) : _M_node(it._M_node) { }
+ };
+ 
+ template <class InputIter> int __cdecl distance(const InputIter& first, const InputIter& last);   // 0x004753B1
+ 
+-template <class Key, class Value> class _Rb_tree {
++template <class Key, class Value, class KeyOfValue, class Compare, class Alloc> class _Rb_tree {
+ public:
+-    typedef _Rb_tree_iterator<Value> iterator;
++    typedef _Rb_tree_iterator<Value, _Nonconst_traits<Value> > iterator;
+     _Rb_tree_node_base* _M_header;                  // +0x00
+     unsigned int        _M_node_count;              // +0x04
+     pair<iterator, iterator> equal_range(const Key& k);   // 0x00475453
+@@ -53,5 +44,5 @@ public:
+ };
+ 
+ typedef pair<const CCharString, long> _MapValue;
+-template unsigned int _Rb_tree<CCharString, _MapValue>::erase(const CCharString& x);
+-}
+\ No newline at end of file
++template unsigned int _Rb_tree<CCharString, _MapValue, _Select1st<_MapValue>, less<CCharString>, allocator<_MapValue> >::erase(const CCharString& x);
++}
+diff --git a/rebuild/src/compiled/00/51/CRetailTreeulongkey_find_00513420.cpp b/rebuild/src/compiled/00/51/CRetailTreeulongkey_find_00513420.cpp
+index 5b2e11575a..32bf40558b 100644
+--- a/rebuild/src/compiled/00/51/CRetailTreeulongkey_find_00513420.cpp
++++ b/rebuild/src/compiled/00/51/CRetailTreeulongkey_find_00513420.cpp
+@@ -1,35 +1,11 @@
+-// CRetailTree_ulongkey::find(const unsigned long&) -- lower-bound walk, then end() unless the key matches
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00513420, oracle length 71 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov ecx,[ecx] ; mov eax,[ecx+4] ; test eax,eax ; push esi ; push edi ; mov edi,[esp+10h] ; mov edx,ecx ; je E ; mov esi,[edi] ; L: cmp [eax+10h],esi ; jb R ; mov edx,eax ; mov eax,[eax+8] ; jmp T ; R: mov eax,[eax+0Ch] ; T: test eax,eax ; jne L ; E: cmp edx,ecx ; je H ; mov eax,[edi] ; cmp eax,[edx+10h] ; jae F ; H: (result = head) ; ret 8 ; F: (result = node) ; ret 8
+-// std::map/set::find on the retail tree with an unsigned 32-bit key at +0x10: lower_bound descends
+-// from head->parent (right when node->key < key, else remember the node and go left), then the
+-// result is end() (the head) when nothing was found or key < found->key. The iterator is returned
+-// through the hidden pointer (`ret 8`: result pointer + key reference). One of 14 bodies.
+-struct CRetailTree_ulongkey {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned long key; };
+-    struct iterator { node* current; iterator(node* n) : current(n) { } };
+-    node* head;
+-    unsigned long size;
+-    iterator find(const unsigned long& key);
+-};
+-
+-CRetailTree_ulongkey::iterator CRetailTree_ulongkey::find(const unsigned long& key)
+-{
+-    node* result = head;
+-    node* n = head->parent;
+-    while (n) {
+-        if (!(n->key < key)) {            // Dinkumware _Lbound: `if (!comp(key(node), k))`
+-            result = n;
+-            n = n->left;
+-        }
+-        else
+-            n = n->right;
+-    }
+-    node* found = result;
+-    if (found == head || key < found->key)
+-        found = head;                      // end(): a single return through one pointer keeps retail's block order
+-    return iterator(found);
+-}
+\ No newline at end of file
++// Leaf: ??$find@PAVCThingBuilding@@@?$_Rb_tree@PAVCThingBuilding@@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Select1st@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@1@ABQAVCThingBuilding@@@Z
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++class CThingBuilding;
++class CThingAICreature;
++typedef std::pair<CThingBuilding* const, std::list<CThingAICreature*> > CBuildingValue;
++typedef std::_Rb_tree<CThingBuilding*, CBuildingValue, std::_Select1st<CBuildingValue>, std::less<CThingBuilding*>, std::allocator<CBuildingValue> > CBuildingTree;
++template CBuildingTree::iterator CBuildingTree::find<CThingBuilding*>(CThingBuilding* const&);
+diff --git a/rebuild/src/compiled/00/59/global_BinarySearchTreeFindNode_00593375.cpp b/rebuild/src/compiled/00/59/global_BinarySearchTreeFindNode_00593375.cpp
+index d5aa95b680..cef5088bd6 100644
+--- a/rebuild/src/compiled/00/59/global_BinarySearchTreeFindNode_00593375.cpp
++++ b/rebuild/src/compiled/00/59/global_BinarySearchTreeFindNode_00593375.cpp
+@@ -1,28 +1,13 @@
+-#pragma optimize("s",on)
+-
+-struct Node {
+-    Node* m0;
+-    Node* parent;
+-    Node* left;
+-    Node* right;
+-    int   key;
+-};
+-struct Tree {
+-    Node* head;
+-};
+-
+-Node* __fastcall BinarySearchTree_FindByIntKey(Tree* self, void* /*edx*/, int* pkey)
+-{
+-    Node* result = self->head;
+-    Node* cur = result->parent;
+-    while (cur) {
+-        int k = *pkey;
+-        if (cur->key >= k) {
+-            result = cur;
+-            cur = cur->left;
+-        } else {
+-            cur = cur->right;
+-        }
+-    }
+-    return result;
+-}
+\ No newline at end of file
++// std::_Rb_tree of map<long, NUISystem::CComponent* >::_M_lower_bound(const key_type&) const -- STLport 4.6 _tree.c
++// Leaf: ?_M_lower_bound@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@ABJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00593375, thiscall `ret 4`; returns the node pointer.
++// Identity: map<long, NUISystem::CComponent*>: its operator[] 0x005949C3 (CTCInventory::ItemsMenuEntries, Ego_r.pdb) and two lower_bound wrappers call it.
++// Model: explicit instantiation of the shared stlport/fable_map.h member (form of landed 0x00CD28F4).
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++namespace NUISystem { class CComponent; }
++#pragma optimize("s", on)
++template std::_Rb_tree_node<std::pair<long const, NUISystem::CComponent* > >* std::_Rb_tree<long, std::pair<long const, NUISystem::CComponent* >, std::_Select1st<std::pair<long const, NUISystem::CComponent* > >, std::less<long >, std::allocator<std::pair<long const, NUISystem::CComponent* > > >::_M_lower_bound(long const&) const;
+diff --git a/rebuild/src/compiled/00/81/CVectorMapunsignedlong_UpperBound_00819fd0.cpp b/rebuild/src/compiled/00/81/CVectorMapunsignedlong_UpperBound_00819fd0.cpp
+index f9fafcd836..7e2f643399 100644
+--- a/rebuild/src/compiled/00/81/CVectorMapunsignedlong_UpperBound_00819fd0.cpp
++++ b/rebuild/src/compiled/00/81/CVectorMapunsignedlong_UpperBound_00819fd0.cpp
+@@ -1,50 +1,52 @@
+-// CVectorMap<unsigned_long::UpperBound(const unsigned long& key) const -- binary search of the sorted 12-byte entries for the first entry whose key is above `key`
+-// Leaf: UpperBound
+-// Retail: Fable.exe @ 0x00819FD0, `__fastcall`, `ret 4`, no callees. Instance CVectorMap<unsigned long, SValue8, CKeyPairCompareLess<...> >
+-// (manifest label propagated across byte-identical bodies; the instance is pinned only by the 12-byte entry stride).
+-// Body: the STLport lower/upper_bound len/half walk: count = Last - First (the `0x2AAAAAAB` multiply); while (count > 0) { half = count / 2;
+-// middle = first + half; if (!(key < middle->first)) { first = middle + 1; count -= half + 1; } else count = half; } return first.
+-// Layout: STLport vector {First, Last, EndOfStorage} at +0 (the empty comparator follows it in the real CVectorMap); the
+-// iterator is a plain entry pointer returned in eax. Key compare is unsigned `jae`/`jb`; the key is read once before the loop.
+-// Shape: `count -= half + 1` comes out as `or reg,-1 ; sub ; add` (count += -1 - half).
+-template <class A, class B> struct pair {
+-    A first;
+-    B second;
+-};
+-struct SValue8 {                  // 8-byte mapped value (the propagated CAnimationEntry label is 16 bytes and does not fit the 12-byte stride)
+-    long m_a;
+-    long m_b;
+-};
+-template <class K, class V> class CKeyPairCompareLess { public:
+-    bool operator()(const pair<K, V>& entry, const K& key) const { return entry.first < key; }
+-    bool operator()(const K& key, const pair<K, V>& entry) const { return key < entry.first; }
+-};
+-template <class K, class V, class C> class CVectorMap {
+-public:
+-    typedef pair<K, V> value_type;
+-    value_type* First;                                   // +0x00
+-    value_type* Last;                                    // +0x04
+-    value_type* EndOfStorage;                            // +0x08
+-    value_type* UpperBound(const K& key) const;
+-};
+-template <class K, class V, class C>
+-typename CVectorMap<K, V, C>::value_type* CVectorMap<K, V, C>::UpperBound(const K& key) const
+-{
+-    value_type* first = First;
+-    int count = Last - First;
+-    C comp;
+-    while (count > 0)
+-    {
+-        int half = count / 2;
+-        value_type* middle = first + half;
+-        if (!comp(key, *middle))
+-        {
+-            first = middle + 1;
+-            count -= half + 1;
+-        }
+-        else
+-            count = half;
+-    }
+-    return first;
+-}
+-template class CVectorMap<unsigned long, SValue8, CKeyPairCompareLess<unsigned long, SValue8> >;
+\ No newline at end of file
++// CVectorMap<unsigned long, CSkeletalMorphs::CEntry >::UpperBound(const key&) const -- binary search of the sorted 12-byte entries
++// Leaf: ?UpperBound@?$CVectorMap@KVCEntry@CSkeletalMorphs@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@@QBEPBU?$pair@KVCEntry@CSkeletalMorphs@@@std@@ABK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00819FD0, thiscall `ret 4`; the iterator is a plain pointer in eax.
++// Identity: called by CSkeletalMorphs::GetAllMorphsOfType 0x0081AE50 on Morphs (Ego_r.pdb); FableWin.pdb holds UpperBound const of this map, no non-const one.
++// Model: the shared engine/CVectorMap.h and one explicit instantiation of the member (form of landed 0x0086A980).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_NOINLINE
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CTHING_HASBASEDEF
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_GETTCDRIVER
++#define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CPLAYERMANAGER
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
++#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND_BODY
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTCHeroMorph.h"
++template std::pair<unsigned long, CSkeletalMorphs::CEntry > const* CVectorMap<unsigned long, CSkeletalMorphs::CEntry, CKeyPairCompareLess<unsigned long, CSkeletalMorphs::CEntry> >::UpperBound(unsigned long const&) const;
+diff --git a/rebuild/src/compiled/00/86/CVectorMapunsignedlong_UpperBound_0086a8d0.cpp b/rebuild/src/compiled/00/86/CVectorMapunsignedlong_UpperBound_0086a8d0.cpp
+index 542541ed8a..7ce052a3dc 100644
+--- a/rebuild/src/compiled/00/86/CVectorMapunsignedlong_UpperBound_0086a8d0.cpp
++++ b/rebuild/src/compiled/00/86/CVectorMapunsignedlong_UpperBound_0086a8d0.cpp
+@@ -1,50 +1,11 @@
+-// CVectorMap<unsigned_long::UpperBound(const unsigned long& key) const -- binary search of the sorted 12-byte entries for the first entry whose key is above `key`
+-// Leaf: UpperBound
+-// Retail: Fable.exe @ 0x0086A8D0, `__fastcall`, `ret 4`, no callees. Instance CVectorMap<unsigned long, SValue8, CKeyPairCompareLess<...> >
+-// (manifest label propagated across byte-identical bodies; the instance is pinned only by the 12-byte entry stride).
+-// Body: the STLport lower/upper_bound len/half walk: count = Last - First (the `0x2AAAAAAB` multiply); while (count > 0) { half = count / 2;
+-// middle = first + half; if (!(key < middle->first)) { first = middle + 1; count -= half + 1; } else count = half; } return first.
+-// Layout: STLport vector {First, Last, EndOfStorage} at +0 (the empty comparator follows it in the real CVectorMap); the
+-// iterator is a plain entry pointer returned in eax. Key compare is unsigned `jae`/`jb`; the key is read once before the loop.
+-// Shape: `count -= half + 1` comes out as `or reg,-1 ; sub ; add` (count += -1 - half).
+-template <class A, class B> struct pair {
+-    A first;
+-    B second;
+-};
+-struct SValue8 {                  // 8-byte mapped value (the propagated CAnimationEntry label is 16 bytes and does not fit the 12-byte stride)
+-    long m_a;
+-    long m_b;
+-};
+-template <class K, class V> class CKeyPairCompareLess { public:
+-    bool operator()(const pair<K, V>& entry, const K& key) const { return entry.first < key; }
+-    bool operator()(const K& key, const pair<K, V>& entry) const { return key < entry.first; }
+-};
+-template <class K, class V, class C> class CVectorMap {
+-public:
+-    typedef pair<K, V> value_type;
+-    value_type* First;                                   // +0x00
+-    value_type* Last;                                    // +0x04
+-    value_type* EndOfStorage;                            // +0x08
+-    value_type* UpperBound(const K& key) const;
+-};
+-template <class K, class V, class C>
+-typename CVectorMap<K, V, C>::value_type* CVectorMap<K, V, C>::UpperBound(const K& key) const
+-{
+-    value_type* first = First;
+-    int count = Last - First;
+-    C comp;
+-    while (count > 0)
+-    {
+-        int half = count / 2;
+-        value_type* middle = first + half;
+-        if (!comp(key, *middle))
+-        {
+-            first = middle + 1;
+-            count -= half + 1;
+-        }
+-        else
+-            count = half;
+-    }
+-    return first;
+-}
+-template class CVectorMap<unsigned long, SValue8, CKeyPairCompareLess<unsigned long, SValue8> >;
+\ No newline at end of file
++// CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph >::UpperBound(const key&) const -- binary search of the sorted 12-byte entries
++// Leaf: ?UpperBound@?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@QBEPBU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@ABK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0086A8D0, thiscall `ret 4`; the iterator is a plain pointer in eax.
++// Identity: called by GetRandomTextureMorphs 0x0086B810 (landed, binds this name); FableWin.pdb and Ego_r.pdb hold UpperBound const of this map.
++// Model: the shared engine/CVectorMap.h and one explicit instantiation of the member (form of landed 0x0086A980).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
++#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND_BODY
++#include "engine/CRandomAppearanceMorph.h"
++template std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph > const* CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> >::UpperBound(unsigned long const&) const;
+diff --git a/rebuild/src/compiled/00/88/CRetailTreeulongkey_find_008839e0.cpp b/rebuild/src/compiled/00/88/CRetailTreeulongkey_find_008839e0.cpp
+index 849eada113..71c0dc273e 100644
+--- a/rebuild/src/compiled/00/88/CRetailTreeulongkey_find_008839e0.cpp
++++ b/rebuild/src/compiled/00/88/CRetailTreeulongkey_find_008839e0.cpp
+@@ -1,35 +1,9 @@
+-// CRetailTree_ulongkey::find(const unsigned long&) -- lower-bound walk, then end() unless the key matches
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008839E0, oracle length 71 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov ecx,[ecx] ; mov eax,[ecx+4] ; test eax,eax ; push esi ; push edi ; mov edi,[esp+10h] ; mov edx,ecx ; je E ; mov esi,[edi] ; L: cmp [eax+10h],esi ; jb R ; mov edx,eax ; mov eax,[eax+8] ; jmp T ; R: mov eax,[eax+0Ch] ; T: test eax,eax ; jne L ; E: cmp edx,ecx ; je H ; mov eax,[edi] ; cmp eax,[edx+10h] ; jae F ; H: (result = head) ; ret 8 ; F: (result = node) ; ret 8
+-// std::map/set::find on the retail tree with an unsigned 32-bit key at +0x10: lower_bound descends
+-// from head->parent (right when node->key < key, else remember the node and go left), then the
+-// result is end() (the head) when nothing was found or key < found->key. The iterator is returned
+-// through the hidden pointer (`ret 8`: result pointer + key reference). One of 12 bodies.
+-struct CRetailTree_ulongkey {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned long key; };
+-    struct iterator { node* current; iterator(node* n) : current(n) { } };
+-    node* head;
+-    unsigned long size;
+-    iterator find(const unsigned long& key);
+-};
+-
+-CRetailTree_ulongkey::iterator CRetailTree_ulongkey::find(const unsigned long& key)
+-{
+-    node* result = head;
+-    node* n = head->parent;
+-    while (n) {
+-        if (!(n->key < key)) {            // Dinkumware _Lbound: `if (!comp(key(node), k))`
+-            result = n;
+-            n = n->left;
+-        }
+-        else
+-            n = n->right;
+-    }
+-    node* found = result;
+-    if (found == head || key < found->key)
+-        found = head;                      // end(): a single return through one pointer keeps retail's block order
+-    return iterator(found);
+-}
+\ No newline at end of file
++// Leaf: ??$find@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Identity@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@QBE?AU?$_Rb_tree_iterator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Const_traits@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@1@ABQAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_BODY
++#include "stlport/fable_map.h"
++#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_PROCESSES   // declares CStackEntry
++#include "engine/NScreenEffect_CScreenEffectPriorityStack.h"
++typedef NScreenEffect::CScreenEffectPriorityStack::CStackEntry* CKey;
++typedef std::_Rb_tree<CKey, CKey, std::_Identity<CKey>, std::less<CKey>, std::allocator<CKey> > CKeyTree;
++template CKeyTree::const_iterator CKeyTree::find<CKey>(const CKey&) const;
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByAnyAggressiveSpecialAbilityFrom_008d2d90.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByAnyAggressiveSpecialAbilityFrom_008d2d90.cpp
+index ee57a32f94..e05f53e76e 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByAnyAggressiveSpecialAbilityFrom_008d2d90.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByAnyAggressiveSpecialAbilityFrom_008d2d90.cpp
+@@ -1,5 +1,5 @@
+ // CGameScriptThing::MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString& name) const -- as MsgIsHitByAnySpecialAbilityFrom, but only aggressive abilities (event byte +0x14 set)
+-// Levers: `EventNode* n = 0;` defined before `last`/`current` (loop written `for (n = ...)`), so the join after the conditionally destroyed CScriptThing temporary reloads esi (node) before edi (events): VC7.1 reload order follows variable definition order (as 0x008D19A0)
++// Levers: `EventNode* n = 0;` defined after `last`/`current` (before them until the shared string header came in) (loop written `for (n = ...)`), so the join after the conditionally destroyed CScriptThing temporary reloads esi (node) before edi (events): VC7.1 reload order follows variable definition order (as 0x008D19A0)
+ // Leaf: ?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first); the local's flattened PImp_Data / PImp_Info reads are the header's by-value PImp (CCountedPointer<CScriptThing>) .Data / .Info (+0x04 / +0x08).
+@@ -9,7 +9,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008D2D90, 496 bytes (sibling of the matched MsgIsTriggeredBy 0x008D0C50), `ret 4` (`?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z`).
+ // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, the component LowerBound 0x004365B0 (TC type 0x42, CTCEntityEvents),
+ //   CThing::GetScriptThing 0x004C7E50 (by value), CBasicString<char>::operator==(const char*) 0x004115A0 ("" 0x0122D70E),
+-//   the CCharString compare 0x00411570 (__fastcall, same-TU stand-in), ~CScriptThing 0x004AA840; the static empty
++//   the CCharString compare 0x00411570 (CBasicString<char>::Compare, __fastcall), ~CScriptThing 0x004AA840; the static empty
+ //   CCharString 0x0143E8EC for a handle with no implementation.
+ // Layout: engine/CGameScriptThing.h (PThing +0x0c), engine/CTCEntityEvents.h (Events list +0x0c), engine/CSpawnedFuncBase.h
+ //   (LastScriptFrame +0x18, CurrentScriptFrame +0x1c); retail CThing UsingComponents[2] +0x28, Components +0x44, Dead bit +0x91
+@@ -24,56 +24,14 @@
+ #include "engine/CTCEntityEvents.h"
+ #include "engine/CSpawnedFuncBase.h"
+ 
+-#pragma pack(push, 1)
+-template <class T> class CBasicString { public:                               // CBasicString<char>, 13 bytes
+-    char*         PData;                                // +0x00
+-    unsigned long StringLength;                         // +0x04
+-    unsigned long DataLength : 31;                      // +0x08
+-    bool          UseFastExtend : 1;                    // +0x0c
+-    bool operator==(const char* text) const;            // 0x004115A0
+-};
+-class CCharStringData { public:                                // 17 bytes
+-    CBasicString<char> Data;                              // +0x00
+-    long             NoRefs;                            // +0x0d
+-};
+-#pragma pack(pop)
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
+-{
+-    for (;;) {
+-        char ca = *a;
+-        if (ca == 0 && *b == 0)
+-            return 0;
+-        char cb = *b;
+-        if (ca < cb)
+-            return -1;
+-        if (ca > cb)
+-            return 1;
+-        ++a;
+-        ++b;
+-    }
+-}
+-#pragma auto_inline(on)
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    FABLE_FORCEINLINE bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0)
+-                return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-    FABLE_FORCEINLINE bool operator==(const CCharString& other) const
+-    {
+-        if (PStringData == other.PStringData)
+-            return true;
+-        if (PStringData && other.PStringData && PStringData->Data.StringLength == other.PStringData->Data.StringLength)
+-            return Compare_00411570(PStringData->Data.PData, other.PStringData->Data.PData) ? false : true;
+-        return false;
+-    }
+-};
++// LF7 (link-first, Compare_00411570 family): the local CBasicString / CCharStringData / CCharString model and the made-up
++//   same-TU strong stand-in `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h (FABLE_RETAIL_CCHARSTRING + the guarded body opt-in FABLE_RETAIL_CBASICSTRING_COMPARE_BODY, the 0x00D21B40 form). The
++//   CCharString comparison calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home); the body stays visible (VC7.1 knows the call writes no memory) as a pick-any copy identical to the home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
++#include "fable_string.h"
+ extern CCharString g_EmptyString;                       // 0x0143E8EC
+ 
+ struct CScriptThingImp {                                // vtable view of the pimpl object
+@@ -158,9 +116,9 @@ bool CGameScriptThing::MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharStri
+ {
+     const PointerView* p = reinterpret_cast<const PointerView*>(&PThing);
+     if (p->Get() && !(p->Get()->LifeFlags & 1)) {
+-        EventNode* n = 0;
+         long last = LastFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
+         long current = CurrentFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
++        EventNode* n = 0;
+         CThingNative* thing = p->Get();
+         if (thing->UsingComponents[2] & 4) {
+             CTCEntityEvents* events = thing->GetEvents();
+@@ -176,4 +134,4 @@ bool CGameScriptThing::MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharStri
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByAnyNonAggressiveSpecialAbilityFrom_008d2f80.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByAnyNonAggressiveSpecialAbilityFrom_008d2f80.cpp
+index e5702d8eb1..46853289c2 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByAnyNonAggressiveSpecialAbilityFrom_008d2f80.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByAnyNonAggressiveSpecialAbilityFrom_008d2f80.cpp
+@@ -1,5 +1,5 @@
+ // CGameScriptThing::MsgIsHitByAnyNonAggressiveSpecialAbilityFrom(const CCharString& name) const -- as MsgIsHitByAnySpecialAbilityFrom, but only non-aggressive abilities (event byte +0x14 clear)
+-// Levers: `EventNode* n = 0;` defined before `last`/`current` (loop written `for (n = ...)`), so the join after the conditionally destroyed CScriptThing temporary reloads esi (node) before edi (events): VC7.1 reload order follows variable definition order (as 0x008D19A0)
++// Levers: `EventNode* n = 0;` defined after `last`/`current` (before them until the shared string header came in) (loop written `for (n = ...)`), so the join after the conditionally destroyed CScriptThing temporary reloads esi (node) before edi (events): VC7.1 reload order follows variable definition order (as 0x008D19A0)
+ // Leaf: ?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first); the local's flattened PImp_Data / PImp_Info reads are the header's by-value PImp (CCountedPointer<CScriptThing>) .Data / .Info (+0x04 / +0x08).
+@@ -9,7 +9,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008D2F80, 496 bytes (sibling of the matched MsgIsTriggeredBy 0x008D0C50), `ret 4` (`?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z`).
+ // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, the component LowerBound 0x004365B0 (TC type 0x42, CTCEntityEvents),
+ //   CThing::GetScriptThing 0x004C7E50 (by value), CBasicString<char>::operator==(const char*) 0x004115A0 ("" 0x0122D70E),
+-//   the CCharString compare 0x00411570 (__fastcall, same-TU stand-in), ~CScriptThing 0x004AA840; the static empty
++//   the CCharString compare 0x00411570 (CBasicString<char>::Compare, __fastcall), ~CScriptThing 0x004AA840; the static empty
+ //   CCharString 0x0143E8EC for a handle with no implementation.
+ // Layout: engine/CGameScriptThing.h (PThing +0x0c), engine/CTCEntityEvents.h (Events list +0x0c), engine/CSpawnedFuncBase.h
+ //   (LastScriptFrame +0x18, CurrentScriptFrame +0x1c); retail CThing UsingComponents[2] +0x28, Components +0x44, Dead bit +0x91
+@@ -24,56 +24,14 @@
+ #include "engine/CTCEntityEvents.h"
+ #include "engine/CSpawnedFuncBase.h"
+ 
+-#pragma pack(push, 1)
+-template <class T> class CBasicString { public:                               // CBasicString<char>, 13 bytes
+-    char*         PData;                                // +0x00
+-    unsigned long StringLength;                         // +0x04
+-    unsigned long DataLength : 31;                      // +0x08
+-    bool          UseFastExtend : 1;                    // +0x0c
+-    bool operator==(const char* text) const;            // 0x004115A0
+-};
+-class CCharStringData { public:                                // 17 bytes
+-    CBasicString<char> Data;                              // +0x00
+-    long             NoRefs;                            // +0x0d
+-};
+-#pragma pack(pop)
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
+-{
+-    for (;;) {
+-        char ca = *a;
+-        if (ca == 0 && *b == 0)
+-            return 0;
+-        char cb = *b;
+-        if (ca < cb)
+-            return -1;
+-        if (ca > cb)
+-            return 1;
+-        ++a;
+-        ++b;
+-    }
+-}
+-#pragma auto_inline(on)
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    FABLE_FORCEINLINE bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0)
+-                return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-    FABLE_FORCEINLINE bool operator==(const CCharString& other) const
+-    {
+-        if (PStringData == other.PStringData)
+-            return true;
+-        if (PStringData && other.PStringData && PStringData->Data.StringLength == other.PStringData->Data.StringLength)
+-            return Compare_00411570(PStringData->Data.PData, other.PStringData->Data.PData) ? false : true;
+-        return false;
+-    }
+-};
++// LF7 (link-first, Compare_00411570 family): the local CBasicString / CCharStringData / CCharString model and the made-up
++//   same-TU strong stand-in `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h (FABLE_RETAIL_CCHARSTRING + the guarded body opt-in FABLE_RETAIL_CBASICSTRING_COMPARE_BODY, the 0x00D21B40 form). The
++//   CCharString comparison calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home); the body stays visible (VC7.1 knows the call writes no memory) as a pick-any copy identical to the home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
++#include "fable_string.h"
+ extern CCharString g_EmptyString;                       // 0x0143E8EC
+ 
+ struct CScriptThingImp {                                // vtable view of the pimpl object
+@@ -158,9 +116,9 @@ bool CGameScriptThing::MsgIsHitByAnyNonAggressiveSpecialAbilityFrom(const CCharS
+ {
+     const PointerView* p = reinterpret_cast<const PointerView*>(&PThing);
+     if (p->Get() && !(p->Get()->LifeFlags & 1)) {
+-        EventNode* n = 0;
+         long last = LastFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
+         long current = CurrentFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
++        EventNode* n = 0;
+         CThingNative* thing = p->Get();
+         if (thing->UsingComponents[2] & 4) {
+             CTCEntityEvents* events = thing->GetEvents();
+@@ -176,4 +134,4 @@ bool CGameScriptThing::MsgIsHitByAnyNonAggressiveSpecialAbilityFrom(const CCharS
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByAnySpecialAbilityFrom_008d2bb0.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByAnySpecialAbilityFrom_008d2bb0.cpp
+index 6c95052179..138bb775ee 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByAnySpecialAbilityFrom_008d2bb0.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsHitByAnySpecialAbilityFrom_008d2bb0.cpp
+@@ -1,5 +1,5 @@
+ // CGameScriptThing::MsgIsHitByAnySpecialAbilityFrom(const CCharString& name) const -- whether this live thing was hit by any special ability (entity event 27) during the current script frame interval from a live performer whose script name matches (any for an empty name)
+-// Levers: `EventNode* n = 0;` defined before `last`/`current` (loop written `for (n = ...)`), so the join after the conditionally destroyed CScriptThing temporary reloads esi (node) before edi (events): VC7.1 reload order follows variable definition order (as 0x008D19A0)
++// Levers: `EventNode* n = 0;` defined after `last`/`current` (before them until the shared string header came in) (loop written `for (n = ...)`), so the join after the conditionally destroyed CScriptThing temporary reloads esi (node) before edi (events): VC7.1 reload order follows variable definition order (as 0x008D19A0)
+ // Leaf: ?MsgIsHitByAnySpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first); the local's flattened PImp_Data / PImp_Info reads are the header's by-value PImp (CCountedPointer<CScriptThing>) .Data / .Info (+0x04 / +0x08).
+@@ -9,7 +9,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008D2BB0, 480 bytes (sibling of the matched MsgIsTriggeredBy 0x008D0C50), `ret 4` (`?MsgIsHitByAnySpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z`).
+ // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, the component LowerBound 0x004365B0 (TC type 0x42, CTCEntityEvents),
+ //   CThing::GetScriptThing 0x004C7E50 (by value), CBasicString<char>::operator==(const char*) 0x004115A0 ("" 0x0122D70E),
+-//   the CCharString compare 0x00411570 (__fastcall, same-TU stand-in), ~CScriptThing 0x004AA840; the static empty
++//   the CCharString compare 0x00411570 (CBasicString<char>::Compare, __fastcall), ~CScriptThing 0x004AA840; the static empty
+ //   CCharString 0x0143E8EC for a handle with no implementation.
+ // Layout: engine/CGameScriptThing.h (PThing +0x0c), engine/CTCEntityEvents.h (Events list +0x0c), engine/CSpawnedFuncBase.h
+ //   (LastScriptFrame +0x18, CurrentScriptFrame +0x1c); retail CThing UsingComponents[2] +0x28, Components +0x44, Dead bit +0x91
+@@ -24,56 +24,14 @@
+ #include "engine/CTCEntityEvents.h"
+ #include "engine/CSpawnedFuncBase.h"
+ 
+-#pragma pack(push, 1)
+-template <class T> class CBasicString { public:                               // CBasicString<char>, 13 bytes
+-    char*         PData;                                // +0x00
+-    unsigned long StringLength;                         // +0x04
+-    unsigned long DataLength : 31;                      // +0x08
+-    bool          UseFastExtend : 1;                    // +0x0c
+-    bool operator==(const char* text) const;            // 0x004115A0
+-};
+-class CCharStringData { public:                                // 17 bytes
+-    CBasicString<char> Data;                              // +0x00
+-    long             NoRefs;                            // +0x0d
+-};
+-#pragma pack(pop)
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
+-{
+-    for (;;) {
+-        char ca = *a;
+-        if (ca == 0 && *b == 0)
+-            return 0;
+-        char cb = *b;
+-        if (ca < cb)
+-            return -1;
+-        if (ca > cb)
+-            return 1;
+-        ++a;
+-        ++b;
+-    }
+-}
+-#pragma auto_inline(on)
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    FABLE_FORCEINLINE bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0)
+-                return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-    FABLE_FORCEINLINE bool operator==(const CCharString& other) const
+-    {
+-        if (PStringData == other.PStringData)
+-            return true;
+-        if (PStringData && other.PStringData && PStringData->Data.StringLength == other.PStringData->Data.StringLength)
+-            return Compare_00411570(PStringData->Data.PData, other.PStringData->Data.PData) ? false : true;
+-        return false;
+-    }
+-};
++// LF7 (link-first, Compare_00411570 family): the local CBasicString / CCharStringData / CCharString model and the made-up
++//   same-TU strong stand-in `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h (FABLE_RETAIL_CCHARSTRING + the guarded body opt-in FABLE_RETAIL_CBASICSTRING_COMPARE_BODY, the 0x00D21B40 form). The
++//   CCharString comparison calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home); the body stays visible (VC7.1 knows the call writes no memory) as a pick-any copy identical to the home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
++#include "fable_string.h"
+ extern CCharString g_EmptyString;                       // 0x0143E8EC
+ 
+ struct CScriptThingImp {                                // vtable view of the pimpl object
+@@ -158,9 +116,9 @@ bool CGameScriptThing::MsgIsHitByAnySpecialAbilityFrom(const CCharString& name)
+ {
+     const PointerView* p = reinterpret_cast<const PointerView*>(&PThing);
+     if (p->Get() && !(p->Get()->LifeFlags & 1)) {
+-        EventNode* n = 0;
+         long last = LastFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
+         long current = CurrentFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
++        EventNode* n = 0;
+         CThingNative* thing = p->Get();
+         if (thing->UsingComponents[2] & 4) {
+             CTCEntityEvents* events = thing->GetEvents();
+@@ -176,4 +134,4 @@ bool CGameScriptThing::MsgIsHitByAnySpecialAbilityFrom(const CCharString& name)
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsKnockedOutBy_008d1fd0.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsKnockedOutBy_008d1fd0.cpp
+index 322060b2f2..92612e193e 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsKnockedOutBy_008d1fd0.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsKnockedOutBy_008d1fd0.cpp
+@@ -1,5 +1,5 @@
+ // CGameScriptThing::MsgIsKnockedOutBy(const CCharString& name) const -- whether this live thing received a "knocked out" entity event (type 8) during the current script frame interval from a thing whose script name matches (any for an empty name)
+-// Levers: `EventNode* n = 0;` defined before `last`/`current` (loop written `for (n = ...)`), so the join after the conditionally destroyed CScriptThing temporary reloads esi (node) before edi (events): VC7.1 reload order follows variable definition order (as 0x008D19A0)
++// Levers: `EventNode* n = 0;` defined after `last`/`current` (before them until the shared string header came in) (loop written `for (n = ...)`), so the join after the conditionally destroyed CScriptThing temporary reloads esi (node) before edi (events): VC7.1 reload order follows variable definition order (as 0x008D19A0)
+ // Leaf: ?MsgIsKnockedOutBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first); the local's flattened PImp_Data / PImp_Info reads are the header's by-value PImp (CCountedPointer<CScriptThing>) .Data / .Info (+0x04 / +0x08).
+@@ -9,7 +9,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008D1FD0, 480 bytes (sibling of the matched MsgIsTriggeredBy 0x008D0C50), `ret 4` (`?MsgIsKnockedOutBy@CGameScriptThing@@UBE_NABVCCharString@@@Z`).
+ // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, the component LowerBound 0x004365B0 (TC type 0x42, CTCEntityEvents),
+ //   CThing::GetScriptThing 0x004C7E50 (by value), CBasicString<char>::operator==(const char*) 0x004115A0 ("" 0x0122D70E),
+-//   the CCharString compare 0x00411570 (__fastcall, same-TU stand-in), ~CScriptThing 0x004AA840; the static empty
++//   the CCharString compare 0x00411570 (CBasicString<char>::Compare, __fastcall), ~CScriptThing 0x004AA840; the static empty
+ //   CCharString 0x0143E8EC for a handle with no implementation.
+ // Layout: engine/CGameScriptThing.h (PThing +0x0c), engine/CTCEntityEvents.h (Events list +0x0c), engine/CSpawnedFuncBase.h
+ //   (LastScriptFrame +0x18, CurrentScriptFrame +0x1c); retail CThing UsingComponents[2] +0x28, Components +0x44, Dead bit +0x91
+@@ -24,56 +24,14 @@
+ #include "engine/CTCEntityEvents.h"
+ #include "engine/CSpawnedFuncBase.h"
+ 
+-#pragma pack(push, 1)
+-template <class T> class CBasicString { public:                               // CBasicString<char>, 13 bytes
+-    char*         PData;                                // +0x00
+-    unsigned long StringLength;                         // +0x04
+-    unsigned long DataLength : 31;                      // +0x08
+-    bool          UseFastExtend : 1;                    // +0x0c
+-    bool operator==(const char* text) const;            // 0x004115A0
+-};
+-class CCharStringData { public:                                // 17 bytes
+-    CBasicString<char> Data;                              // +0x00
+-    long             NoRefs;                            // +0x0d
+-};
+-#pragma pack(pop)
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
+-{
+-    for (;;) {
+-        char ca = *a;
+-        if (ca == 0 && *b == 0)
+-            return 0;
+-        char cb = *b;
+-        if (ca < cb)
+-            return -1;
+-        if (ca > cb)
+-            return 1;
+-        ++a;
+-        ++b;
+-    }
+-}
+-#pragma auto_inline(on)
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    FABLE_FORCEINLINE bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0)
+-                return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-    FABLE_FORCEINLINE bool operator==(const CCharString& other) const
+-    {
+-        if (PStringData == other.PStringData)
+-            return true;
+-        if (PStringData && other.PStringData && PStringData->Data.StringLength == other.PStringData->Data.StringLength)
+-            return Compare_00411570(PStringData->Data.PData, other.PStringData->Data.PData) ? false : true;
+-        return false;
+-    }
+-};
++// LF7 (link-first, Compare_00411570 family): the local CBasicString / CCharStringData / CCharString model and the made-up
++//   same-TU strong stand-in `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h (FABLE_RETAIL_CCHARSTRING + the guarded body opt-in FABLE_RETAIL_CBASICSTRING_COMPARE_BODY, the 0x00D21B40 form). The
++//   CCharString comparison calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home); the body stays visible (VC7.1 knows the call writes no memory) as a pick-any copy identical to the home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
++#include "fable_string.h"
+ extern CCharString g_EmptyString;                       // 0x0143E8EC
+ 
+ struct CScriptThingImp {                                // vtable view of the pimpl object
+@@ -149,9 +107,9 @@ bool CGameScriptThing::MsgIsKnockedOutBy(const CCharString& name) const
+ {
+     const PointerView* p = reinterpret_cast<const PointerView*>(&PThing);
+     if (p->Get() && !(p->Get()->LifeFlags & 1)) {
+-        EventNode* n = 0;
+         long last = LastFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
+         long current = CurrentFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
++        EventNode* n = 0;
+         CThingNative* thing = p->Get();
+         if (thing->UsingComponents[2] & 4) {
+             CTCEntityEvents* events = thing->GetEvents();
+@@ -165,4 +123,4 @@ bool CGameScriptThing::MsgIsKnockedOutBy(const CCharString& name) const
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsTalkedToBy_008d19a0.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsTalkedToBy_008d19a0.cpp
+index 1cc221d88c..8f2e43d68b 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsTalkedToBy_008d19a0.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_MsgIsTalkedToBy_008d19a0.cpp
+@@ -1,5 +1,5 @@
+ // CGameScriptThing::MsgIsTalkedToBy(const CCharString& name) const -- whether this live thing received a "talked to" entity event (type 2) during the current script frame interval from a thing whose script name matches (any talker for an empty name)
+-// Levers: `EventNode* n = 0;` defined before `last`/`current` so the join after the conditional ~CScriptThing reloads esi (node) before edi (events): VC7.1 reload order follows variable definition order
++// Levers: `EventNode* n = 0;` defined after `last`/`current` (before them until the shared string header came in) so the join after the conditional ~CScriptThing reloads esi (node) before edi (events): VC7.1 reload order follows variable definition order
+ // Leaf: ?MsgIsTalkedToBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first); the local's flattened PImp_Data / PImp_Info reads are the header's by-value PImp (CCountedPointer<CScriptThing>) .Data / .Info (+0x04 / +0x08).
+@@ -9,7 +9,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008D19A0, 480 bytes (sibling of the matched MsgIsTriggeredBy 0x008D0C50), `ret 4` (`?MsgIsTalkedToBy@CGameScriptThing@@UBE_NABVCCharString@@@Z`).
+ // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, the component LowerBound 0x004365B0 (TC type 0x42, CTCEntityEvents),
+ //   CThing::GetScriptThing 0x004C7E50 (by value), CBasicString<char>::operator==(const char*) 0x004115A0 ("" 0x0122D70E),
+-//   the CCharString compare 0x00411570 (__fastcall, same-TU stand-in), ~CScriptThing 0x004AA840; the static empty
++//   the CCharString compare 0x00411570 (CBasicString<char>::Compare, __fastcall), ~CScriptThing 0x004AA840; the static empty
+ //   CCharString 0x0143E8EC for a handle with no implementation.
+ // Layout: engine/CGameScriptThing.h (PThing +0x0c), engine/CTCEntityEvents.h (Events list +0x0c), engine/CSpawnedFuncBase.h
+ //   (LastScriptFrame +0x18, CurrentScriptFrame +0x1c); retail CThing UsingComponents[2] +0x28, Components +0x44, Dead bit +0x91
+@@ -24,56 +24,14 @@
+ #include "engine/CTCEntityEvents.h"
+ #include "engine/CSpawnedFuncBase.h"
+ 
+-#pragma pack(push, 1)
+-template <class T> class CBasicString { public:                               // CBasicString<char>, 13 bytes
+-    char*         PData;                                // +0x00
+-    unsigned long StringLength;                         // +0x04
+-    unsigned long DataLength : 31;                      // +0x08
+-    bool          UseFastExtend : 1;                    // +0x0c
+-    bool operator==(const char* text) const;            // 0x004115A0
+-};
+-class CCharStringData { public:                                // 17 bytes
+-    CBasicString<char> Data;                              // +0x00
+-    long             NoRefs;                            // +0x0d
+-};
+-#pragma pack(pop)
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
+-{
+-    for (;;) {
+-        char ca = *a;
+-        if (ca == 0 && *b == 0)
+-            return 0;
+-        char cb = *b;
+-        if (ca < cb)
+-            return -1;
+-        if (ca > cb)
+-            return 1;
+-        ++a;
+-        ++b;
+-    }
+-}
+-#pragma auto_inline(on)
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    FABLE_FORCEINLINE bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0)
+-                return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-    FABLE_FORCEINLINE bool operator==(const CCharString& other) const
+-    {
+-        if (PStringData == other.PStringData)
+-            return true;
+-        if (PStringData && other.PStringData && PStringData->Data.StringLength == other.PStringData->Data.StringLength)
+-            return Compare_00411570(PStringData->Data.PData, other.PStringData->Data.PData) ? false : true;
+-        return false;
+-    }
+-};
++// LF7 (link-first, Compare_00411570 family): the local CBasicString / CCharStringData / CCharString model and the made-up
++//   same-TU strong stand-in `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h (FABLE_RETAIL_CCHARSTRING + the guarded body opt-in FABLE_RETAIL_CBASICSTRING_COMPARE_BODY, the 0x00D21B40 form). The
++//   CCharString comparison calls ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home); the body stays visible (VC7.1 knows the call writes no memory) as a pick-any copy identical to the home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
++#include "fable_string.h"
+ extern CCharString g_EmptyString;                       // 0x0143E8EC
+ 
+ struct CScriptThingImp {                                // vtable view of the pimpl object
+@@ -149,9 +107,9 @@ bool CGameScriptThing::MsgIsTalkedToBy(const CCharString& name) const
+ {
+     const PointerView* p = reinterpret_cast<const PointerView*>(&PThing);
+     if (p->Get() && !(p->Get()->LifeFlags & 1)) {
+-        EventNode* n = 0;
+         long last = LastFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
+         long current = CurrentFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
++        EventNode* n = 0;
+         CThingNative* thing = p->Get();
+         if (thing->UsingComponents[2] & 4) {
+             CTCEntityEvents* events = thing->GetEvents();
+@@ -165,4 +123,4 @@ bool CGameScriptThing::MsgIsTalkedToBy(const CCharString& name) const
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9b/CVectorMapunsignedlong_UpperBound_009b2190.cpp b/rebuild/src/compiled/00/9b/CVectorMapunsignedlong_UpperBound_009b2190.cpp
+index baf7f5a857..a07578538b 100644
+--- a/rebuild/src/compiled/00/9b/CVectorMapunsignedlong_UpperBound_009b2190.cpp
++++ b/rebuild/src/compiled/00/9b/CVectorMapunsignedlong_UpperBound_009b2190.cpp
+@@ -1,50 +1,12 @@
+-// CVectorMap<unsigned_long::UpperBound(const unsigned long& key) const -- binary search of the sorted 12-byte entries for the first entry whose key is above `key`
+-// Leaf: UpperBound
+-// Retail: Fable.exe @ 0x009B2190, `__fastcall`, `ret 4`, no callees. Instance CVectorMap<unsigned long, SValue8, CKeyPairCompareLess<...> >
+-// (manifest label propagated across byte-identical bodies; the instance is pinned only by the 12-byte entry stride).
+-// Body: the STLport lower/upper_bound len/half walk: count = Last - First (the `0x2AAAAAAB` multiply); while (count > 0) { half = count / 2;
+-// middle = first + half; if (!(key < middle->first)) { first = middle + 1; count -= half + 1; } else count = half; } return first.
+-// Layout: STLport vector {First, Last, EndOfStorage} at +0 (the empty comparator follows it in the real CVectorMap); the
+-// iterator is a plain entry pointer returned in eax. Key compare is unsigned `jae`/`jb`; the key is read once before the loop.
+-// Shape: `count -= half + 1` comes out as `or reg,-1 ; sub ; add` (count += -1 - half).
+-template <class A, class B> struct pair {
+-    A first;
+-    B second;
+-};
+-struct SValue8 {                  // 8-byte mapped value (the propagated CAnimationEntry label is 16 bytes and does not fit the 12-byte stride)
+-    long m_a;
+-    long m_b;
+-};
+-template <class K, class V> class CKeyPairCompareLess { public:
+-    bool operator()(const pair<K, V>& entry, const K& key) const { return entry.first < key; }
+-    bool operator()(const K& key, const pair<K, V>& entry) const { return key < entry.first; }
+-};
+-template <class K, class V, class C> class CVectorMap {
+-public:
+-    typedef pair<K, V> value_type;
+-    value_type* First;                                   // +0x00
+-    value_type* Last;                                    // +0x04
+-    value_type* EndOfStorage;                            // +0x08
+-    value_type* UpperBound(const K& key) const;
+-};
+-template <class K, class V, class C>
+-typename CVectorMap<K, V, C>::value_type* CVectorMap<K, V, C>::UpperBound(const K& key) const
+-{
+-    value_type* first = First;
+-    int count = Last - First;
+-    C comp;
+-    while (count > 0)
+-    {
+-        int half = count / 2;
+-        value_type* middle = first + half;
+-        if (!comp(key, *middle))
+-        {
+-            first = middle + 1;
+-            count -= half + 1;
+-        }
+-        else
+-            count = half;
+-    }
+-    return first;
+-}
+-template class CVectorMap<unsigned long, SValue8, CKeyPairCompareLess<unsigned long, SValue8> >;
+\ No newline at end of file
++// CVectorMap<unsigned long, CDefClassBase::CSubDefInfo >::UpperBound(const key&) -- binary search of the sorted 12-byte entries
++// Leaf: ?UpperBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009B2190, thiscall `ret 4`; the iterator is a plain pointer in eax.
++// Identity: called by CParentDefClassBase::RemoveSubDef 0x009B0170 and the EraseFromKey body 0x009B5D70, both after the non-const LowerBound 0x009B20D0; FableWin.pdb holds the non-const UpperBound of this map.
++// Model: the shared engine/CVectorMap.h and one explicit instantiation of the member (form of landed 0x008146A0).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CVECTORMAP_PODIUM_UPPERBOUND
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CVectorMap.h"
++template std::pair<unsigned long, CDefClassBase::CSubDefInfo >* CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >::UpperBound(unsigned long const&);
+diff --git a/rebuild/src/compiled/00/9d/TreestdTmaptraitsCCharString_Lbound_009d2ba0.cpp b/rebuild/src/compiled/00/9d/TreestdTmaptraitsCCharString_Lbound_009d2ba0.cpp
+index 7e3b709be0..f9bd1f4d33 100644
+--- a/rebuild/src/compiled/00/9d/TreestdTmaptraitsCCharString_Lbound_009d2ba0.cpp
++++ b/rebuild/src/compiled/00/9d/TreestdTmaptraitsCCharString_Lbound_009d2ba0.cpp
+@@ -1,68 +1,19 @@
+-// _Tree::_Lbound  (retail 0x009aad60)
+-// Standard MSVC7.1 std::_Tree<Traits> lower-bound walk, specialised for a
+-// tree keyed by a CCharString-ish key pointer, compared via a helper at 0x00429950.
+-
+-// Key-compare helper (CCharString::operator< or equivalent): a real C++ member
+-// function taking 'this' in ecx and the single argument on the stack (retail
+-// call site pushes exactly one dword and does not touch edx).
+-class CCharString
+-{ public:
+-    bool Less(CCharString* _Right);
+-};
+-
+-// Node layout matches std::_Tree_nod<Traits>::_Node as used across this binary:
+-//   +0x00 unused-here (reserved / not read by this walk)
+-//   +0x04 _Parent
+-//   +0x08 _Left
+-//   +0x0c _Right
+-//   +0x10 _Myval (here: a CCharString* key, stored inline at the node)
+-struct _Node
+-{
+-    void* _Reserved0;
+-    _Node* _Parent;
+-    _Node* _Left;
+-    _Node* _Right;
+-    CCharString* _Myval;
+-};
+-
+-// The tree object itself: only field used here is _Myhead at +0x00.
+-struct _Tree
+-{
+-    _Node* _Myhead;
+-};
+-
+-// std::_Tree<...>::_Lbound(const CCharString* const& _Keyval) const
+-// thiscall(ecx=this, [esp+4]=&_Keyval) -> eax = node
+-extern "C" _Node* __fastcall Tree_Lbound(_Tree* self, void* /*edx*/, CCharString* const& _Keyval)
+-{
+-    _Node* head = self->_Myhead;
+-    _Node* wherenode = head->_Parent;
+-    if (wherenode != 0)
+-    {
+-        CCharString* keyval = _Keyval;
+-        do
+-        {
+-            CCharString* nodeval = wherenode->_Myval;
+-            bool less;
+-            if (keyval == nodeval)
+-                less = false;
+-            else if (nodeval == 0)
+-                less = true;
+-            else if (keyval == 0)
+-                less = false;
+-            else
+-                less = nodeval->Less(keyval);
+-
+-            if (!less)
+-            {
+-                head = wherenode;
+-                wherenode = wherenode->_Left;
+-            }
+-            else
+-            {
+-                wherenode = wherenode->_Right;
+-            }
+-        } while (wherenode != 0);
+-    }
+-    return head;
+-}
+\ No newline at end of file
++// std::_Rb_tree of map<CCharString, CArray<unsigned long> >::_M_lower_bound(const key_type&) const -- STLport 4.6 _tree.c
++// Leaf: ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@2@ABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009D2BA0, thiscall `ret 4`; returns the node pointer.
++// Identity: map<CCharString, CArray<unsigned long> >: its operator[] 0x009D4810 (landed) binds this name.
++// Model: explicit instantiation of the shared stlport/fable_map.h member (form of landed 0x006BCEC0).
++// Pick-any: the file also emits a 39-byte copy of ??MCCharString@@QBE_NABV0@@Z, the inline operator< of fable_string.h, expanded at every use here. Unreached; identical to the copy in 0x0042D131 at HEAD. One old line of reloc_bindings.tsv (caller 0x009E5120) has the name at 0x009E6530, which is CCharString::FastCompare.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS       // with the next one: less<CCharString>::operator() comes out as its home 0x0042AAB3
++#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "engine/CArray.h"
++template std::_Rb_tree_node<std::pair<CCharString const, CArray<unsigned long> > >* std::_Rb_tree<CCharString, std::pair<CCharString const, CArray<unsigned long> >, std::_Select1st<std::pair<CCharString const, CArray<unsigned long> > >, std::less<CCharString >, std::allocator<std::pair<CCharString const, CArray<unsigned long> > > >::_M_lower_bound(CCharString const&) const;
+diff --git a/rebuild/src/compiled/00/a2/C3DAnimationInfo_GetAnimation_00a26c60.cpp b/rebuild/src/compiled/00/a2/C3DAnimationInfo_GetAnimation_00a26c60.cpp
+index 0441cd0728..06fe6c39f7 100644
+--- a/rebuild/src/compiled/00/a2/C3DAnimationInfo_GetAnimation_00a26c60.cpp
++++ b/rebuild/src/compiled/00/a2/C3DAnimationInfo_GetAnimation_00a26c60.cpp
+@@ -3,10 +3,8 @@
+ //   (?ListRemove@CResource@@AAEXXZ / ?ListInsert@CResource@@AAEXPAV1@0@Z); the row's local CResource declares them private and the
+ //   touch (FableWin.pdb's inline CResource::TouchResource body) is a public inline CResource member, the 0x00A262B0 form (was public
+ //   QAE declarations and a Touch on the derived class).
+-// Grade: RELOCATION_MATCH (retry helper C) -- the instance map's _Rb_tree::find 0x00A2ADC0 given its real same-TU noinline
+-// body behind an inline find() wrapper (the 00b83750 lever), then -- on that base -- Data->Animations read at the call and
+-// at the end() test instead of through a map reference local: retail's early key store into the dead mesh slot and
+-// `lea esi,[eax+1Ch]` (was DIFFER(224v224); either change alone stays DIFFER).
++// Note: the instance map is the STLport map; its member-template find 0x00A2ADC0 stays visible and out of line, because the bytes need its body
++//   (early key store into the dead mesh slot, `lea esi,[eax+1Ch]`). Data->Animations is read at the call and at the end() test.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A26C60, length 224 bytes (`ret 8`: hidden result + mesh).
+ // Ego_r.pdb: ?GetAnimation@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimation2@@@@ABVC3DMesh2@@@Z.
+ // Callees: CResource::ListRemove @ 0x009FBFB0, CResource::ListInsert @ 0x009FBF90, the instance map's find(const unsigned long&)
+@@ -14,9 +12,9 @@
+ // @ 0x00A26AD0 (by value), operator delete @ 0x00BFE9BC.
+ // Model: the landed GetAnimationStats 0x00A269C0 (Data +0xc; CAnimationData : CResource with the inline Touch(); the
+ // instance map at +0x1c, 12 bytes in retail). Shape: the mesh key (+0xe8) copied into a local (homed in the dead mesh
+-// slot) for find() on a map reference local (esi); `it.Node != Header` compared directly; both returns convert CCountedPointer<C3DAnimation2> to the
++// slot) for find() on a map reference local (esi); `it != end()`; both returns convert CCountedPointer<C3DAnimation2> to the
+ // const pointer (copy + add-ref), the built instance through a temporary released after the copy.
+-// Leaf: GetAnimation@C3DAnimationInfo
++// Leaf: ?GetAnimation@C3DAnimationInfo@@QBE?AV?$CCountedPointer@$$CBVC3DAnimation2@@@@ABVC3DMesh2@@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+ class CResourceList;
+ class CResource { public:
+@@ -49,44 +47,12 @@ inline void CResource::Touch()
+         LastUsedFrame = ResourceList->CurrentFrame;
+     }
+ }
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_NOINLINE   // the find's body visible but called out of line (0x00A2ADC0)
++#include "stlport/fable_map.h"
+ #include "engine/CCountedPointer.h"
+ class C3DAnimation2;
+-struct CAnimationNode {                    // STLport _Rb_tree_node<pair<const unsigned long, CCountedPointer<C3DAnimation2> > >
+-    long            _M_color;              // +0x00
+-    CAnimationNode* _M_parent;             // +0x04
+-    CAnimationNode* _M_left;               // +0x08
+-    CAnimationNode* _M_right;              // +0x0c
+-    unsigned long first;                   // +0x10
+-    CCountedPointer<C3DAnimation2> second; // +0x14
+-};
+-struct CAnimationMap {                     // map<unsigned long, CCountedPointer<C3DAnimation2> > (12 bytes in retail)
+-    CAnimationNode* Header;                // +0
+-    unsigned char _rest[8];
+-    struct iterator { CAnimationNode* Node; iterator() {} iterator(CAnimationNode* n) : Node(n) {} };
+-    iterator TreeFind(const unsigned long& key);   // 0x00A2ADC0 (_Rb_tree::find)
+-    iterator find(const unsigned long& key) { return TreeFind(key); }
+-};
+-#pragma auto_inline(off)
+-// Same-TU body of the instance map's _Rb_tree::find 0x00A2ADC0 (the 0x006699C0 shape): lower-bound walk from the root,
+-// then end() unless the key matches.
+-__declspec(noinline) CAnimationMap::iterator CAnimationMap::TreeFind(const unsigned long& key)
+-{
+-    CAnimationNode* result = Header;
+-    CAnimationNode* n = Header->_M_parent;
+-    while (n) {
+-        if (!(n->first < key)) {
+-            result = n;
+-            n = n->_M_left;
+-        }
+-        else
+-            n = n->_M_right;
+-    }
+-    CAnimationNode* found = result;
+-    if (found == Header || key < found->first)
+-        found = Header;
+-    return iterator(found);
+-}
+-#pragma auto_inline(on)
++typedef std::map<unsigned long, CCountedPointer<C3DAnimation2> > CAnimationMap;   // Ego_r.pdb CAnimationData::Animations (12 bytes in retail)
+ struct CAnimationData : CResource {
+     CAnimationMap Animations;              // +0x1c
+ };
+@@ -111,8 +77,8 @@ CCountedPointer<const C3DAnimation2> C3DAnimationInfo::GetAnimation(const C3DMes
+         Data->Touch();
+         unsigned long key = mesh.MeshID;
+         CAnimationMap::iterator it = Data->Animations.find(key);
+-        if (it.Node != Data->Animations.Header)
+-            return it.Node->second;
++        if (it != Data->Animations.end())
++            return it->second;
+     }
+     return BuildAnimationInstance(mesh);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a2/CRetailTreeulongkey_find_00a2adc0.cpp b/rebuild/src/compiled/00/a2/CRetailTreeulongkey_find_00a2adc0.cpp
+index 27963db396..a881996d5c 100644
+--- a/rebuild/src/compiled/00/a2/CRetailTreeulongkey_find_00a2adc0.cpp
++++ b/rebuild/src/compiled/00/a2/CRetailTreeulongkey_find_00a2adc0.cpp
+@@ -1,35 +1,15 @@
+-// CRetailTree_ulongkey::find(const unsigned long&) -- lower-bound walk, then end() unless the key matches
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2ADC0, oracle length 71 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov ecx,[ecx] ; mov eax,[ecx+4] ; test eax,eax ; push esi ; push edi ; mov edi,[esp+10h] ; mov edx,ecx ; je E ; mov esi,[edi] ; L: cmp [eax+10h],esi ; jb R ; mov edx,eax ; mov eax,[eax+8] ; jmp T ; R: mov eax,[eax+0Ch] ; T: test eax,eax ; jne L ; E: cmp edx,ecx ; je H ; mov eax,[edi] ; cmp eax,[edx+10h] ; jae F ; H: (result = head) ; ret 8 ; F: (result = node) ; ret 8
+-// std::map/set::find on the retail tree with an unsigned 32-bit key at +0x10: lower_bound descends
+-// from head->parent (right when node->key < key, else remember the node and go left), then the
+-// result is end() (the head) when nothing was found or key < found->key. The iterator is returned
+-// through the hidden pointer (`ret 8`: result pointer + key reference). One of 14 bodies.
+-struct CRetailTree_ulongkey {
+-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned long key; };
+-    struct iterator { node* current; iterator(node* n) : current(n) { } };
+-    node* head;
+-    unsigned long size;
+-    iterator find(const unsigned long& key);
+-};
+-
+-CRetailTree_ulongkey::iterator CRetailTree_ulongkey::find(const unsigned long& key)
+-{
+-    node* result = head;
+-    node* n = head->parent;
+-    while (n) {
+-        if (!(n->key < key)) {            // Dinkumware _Lbound: `if (!comp(key(node), k))`
+-            result = n;
+-            n = n->left;
+-        }
+-        else
+-            n = n->right;
+-    }
+-    node* found = result;
+-    if (found == head || key < found->key)
+-        found = head;                      // end(): a single return through one pointer keeps retail's block order
+-    return iterator(found);
+-}
+\ No newline at end of file
++// std::_Rb_tree of map<unsigned long, CCountedPointer<C3DAnimation2> >::find<unsigned long>(const unsigned long&) -- STLport 4.6 _tree.h
++// Leaf: ??$find@K@?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@1@ABK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A2ADC0, 71 bytes, `ret 8` (hidden iterator result and the key by reference).
++// Identity: C3DAnimationInfo::CAnimationData::Animations (+0x1C), called by C3DAnimationInfo::GetAnimation 0x00A26C60. The element is read in the exe:
++//   BuildAnimationInstance 0x00A26AD0 stores into the same map (+0x1C, operator[] 0x00A2D810) the counted pointer of an object of 0x7C bytes that
++//   the C3DAnimation2 constructor 0x00A4EE10 built; the tree's _M_insert 0x00A2C4E0 allocates 0x1C-byte nodes (16 + key 4 + counted pointer 8).
++//   Ego_r.pdb has the member with this type, FableWin.pdb the (Dinkumware) find of this map, non-const only.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE
++#include "stlport/fable_map.h"
++#include "engine/CCountedPointer.h"
++class C3DAnimation2;
++typedef std::pair<const unsigned long, CCountedPointer<C3DAnimation2> > CAnimationValue;
++typedef std::_Rb_tree<unsigned long, CAnimationValue, std::_Select1st<CAnimationValue>, std::less<unsigned long>, std::allocator<CAnimationValue> > CAnimationTree;
++template CAnimationTree::iterator CAnimationTree::find<unsigned long>(const unsigned long&);
+diff --git a/rebuild/src/compiled/00/a2/TreestdTmaptraitsCCharString_Lbound_00a2ac30.cpp b/rebuild/src/compiled/00/a2/TreestdTmaptraitsCCharString_Lbound_00a2ac30.cpp
+index 7e3b709be0..e8ce124e6d 100644
+--- a/rebuild/src/compiled/00/a2/TreestdTmaptraitsCCharString_Lbound_00a2ac30.cpp
++++ b/rebuild/src/compiled/00/a2/TreestdTmaptraitsCCharString_Lbound_00a2ac30.cpp
+@@ -1,68 +1,45 @@
+-// _Tree::_Lbound  (retail 0x009aad60)
+-// Standard MSVC7.1 std::_Tree<Traits> lower-bound walk, specialised for a
+-// tree keyed by a CCharString-ish key pointer, compared via a helper at 0x00429950.
+-
+-// Key-compare helper (CCharString::operator< or equivalent): a real C++ member
+-// function taking 'this' in ecx and the single argument on the stack (retail
+-// call site pushes exactly one dword and does not touch edx).
+-class CCharString
+-{ public:
+-    bool Less(CCharString* _Right);
+-};
+-
+-// Node layout matches std::_Tree_nod<Traits>::_Node as used across this binary:
+-//   +0x00 unused-here (reserved / not read by this walk)
+-//   +0x04 _Parent
+-//   +0x08 _Left
+-//   +0x0c _Right
+-//   +0x10 _Myval (here: a CCharString* key, stored inline at the node)
+-struct _Node
+-{
+-    void* _Reserved0;
+-    _Node* _Parent;
+-    _Node* _Left;
+-    _Node* _Right;
+-    CCharString* _Myval;
+-};
+-
+-// The tree object itself: only field used here is _Myhead at +0x00.
+-struct _Tree
+-{
+-    _Node* _Myhead;
+-};
+-
+-// std::_Tree<...>::_Lbound(const CCharString* const& _Keyval) const
+-// thiscall(ecx=this, [esp+4]=&_Keyval) -> eax = node
+-extern "C" _Node* __fastcall Tree_Lbound(_Tree* self, void* /*edx*/, CCharString* const& _Keyval)
+-{
+-    _Node* head = self->_Myhead;
+-    _Node* wherenode = head->_Parent;
+-    if (wherenode != 0)
+-    {
+-        CCharString* keyval = _Keyval;
+-        do
+-        {
+-            CCharString* nodeval = wherenode->_Myval;
+-            bool less;
+-            if (keyval == nodeval)
+-                less = false;
+-            else if (nodeval == 0)
+-                less = true;
+-            else if (keyval == 0)
+-                less = false;
+-            else
+-                less = nodeval->Less(keyval);
+-
+-            if (!less)
+-            {
+-                head = wherenode;
+-                wherenode = wherenode->_Left;
+-            }
+-            else
+-            {
+-                wherenode = wherenode->_Right;
+-            }
+-        } while (wherenode != 0);
+-    }
+-    return head;
+-}
+\ No newline at end of file
++// std::_Rb_tree of map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> >::_M_lower_bound(const key_type&) const -- STLport 4.6 _tree.c
++// Leaf: ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@ABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A2AC30, thiscall `ret 4`; returns the node pointer.
++// Identity: map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> > = CMeshDataBank::LipSyncAnimations (Ego_r.pdb); called by its operator[] 0x00A2E290.
++// Model: explicit instantiation of the shared stlport/fable_map.h member (form of landed 0x006BCEC0).
++// Pick-any: the file also emits a 39-byte copy of ??MCCharString@@QBE_NABV0@@Z, the inline operator< of fable_string.h, expanded at every use here. Unreached; identical to the copy in 0x0042D131 at HEAD. One old line of reloc_bindings.tsv (caller 0x009E5120) has the name at 0x009E6530, which is CCharString::FastCompare.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
++#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
++#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
++#define FABLE_RETAIL_C3DANIMATIONINFO
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_LOCAL_DETAIL_MESH_CTOR_PASS29
++#define FABLE_RETAIL_C3DMESHINFO_RESET
++#define FABLE_RETAIL_C3DMESHINFO_RTTI_DECLS
++#define FABLE_RETAIL_MESH_BOOTSTRAP_BOUNDS_PASS28
++#define FABLE_RETAIL_C3DMESHINFO_DETAILLEVEL
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
++#define FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_C3DMESHINFO_DESTRUCTOR
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS       // with the next one: less<CCharString>::operator() comes out as its home 0x0042AAB3
++#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#include "fable_string.h"
++#include "engine/CMeshDataBank.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++template std::_Rb_tree_node<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> > >* std::_Rb_tree<CCharString, std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> >, std::_Select1st<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> > >, std::less<CCharString >, std::allocator<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry> > > >::_M_lower_bound(CCharString const&) const;
+diff --git a/rebuild/src/compiled/00/cd/STLmapCCharStringunsignedlongSTLlessCCharString_insert_00cd367c.cpp b/rebuild/src/compiled/00/cd/STLmapCCharStringunsignedlongSTLlessCCharString_insert_00cd367c.cpp
+index e9d27fc5cf..6dbbb571df 100644
+--- a/rebuild/src/compiled/00/cd/STLmapCCharStringunsignedlongSTLlessCCharString_insert_00cd367c.cpp
++++ b/rebuild/src/compiled/00/cd/STLmapCCharStringunsignedlongSTLlessCCharString_insert_00cd367c.cpp
+@@ -1,59 +1,10 @@
+-// std::map<CCharString, unsigned long>::insert(iterator position, const value_type& x) -- hinted insert: forward to the tree's insert_unique(position, x) and return its iterator
+-// Leaf: ?insert@?$map@VCCharString@@KU?$less@VCCharString@@@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@@2@U32@ABU?$pair@$$CBVCCharString@@K@2@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00CD367C, 29 bytes, thiscall `ret 0Ch` (hidden result, position, x): `push x ;
+-//   mov edx,position ; push ecx ; mov eax,esp ; push result ; mov [eax],edx ; call 0x00CD3282 ; mov eax,result` -- the
+-//   iterator's user copy constructor copies position into the reserved slot; `this` (the tree _M_t at +0) stays in ecx.
+-// Identity (sweep1, 2026-10-25; FINDINGS chunk 455 "the 'TransferIn'/'FindInsertPos' rows are insert(hint, v)"; hand455
+-//   README callee notes): the only caller is the landed std::map<CCharString, unsigned long>::operator[] 0x00CD39B1 (call at 0x00CD39F9),
+-//   whose `i = insert(i, value_type(k, T()))` binds this Leaf -> 00cd367c in reloc_bindings; the body is STLport 4.6 _map.h
+-//   `insert(iterator, const value_type&) { return _M_t.insert_unique(position, x); }` with insert_unique(iterator, const
+-//   value_type&) at 0x00CD3282 (not landed). The landed CForwarder row was a shape placeholder (manifest label "CPersistTraits<C2DVector>::TransferIn").
+-// Model: the landed operator[] rows' map (three template parameters) and one-parameter _Rb_tree_iterator, so the Leaf is
+-//   the bound one; the tree member is spelled as STLport's _Rb_tree<K, value_type, _Select1st, C, allocator>.
++// Leaf: ?insert@?$map@VCCharString@@W4EScriptActiveStatus@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@2@@2@U32@ABU?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@2@@Z
+ #pragma optimize("s", on)
+ class CCharString;
++#include "engine/EScriptActiveStatus.h"
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
+ namespace std {
+-template <class T> struct less { };
+-template <class T> class allocator { };
+-template <class P> struct _Select1st { };
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-struct _Rb_tree_node_base {
+-    bool                _M_color;
+-    _Rb_tree_node_base* _M_parent;
+-    _Rb_tree_node_base* _M_left;
+-    _Rb_tree_node_base* _M_right;
+-};
+-struct _Rb_tree_base_iterator {
+-    _Rb_tree_node_base* _M_node;
+-};
+-template <class V> struct _Rb_tree_iterator : _Rb_tree_base_iterator {   // one parameter, as the landed operator[] rows spell it
+-    _Rb_tree_iterator(const _Rb_tree_iterator& it) { _M_node = it._M_node; }
+-};
+-template <class K, class V, class KoV, class C, class A> class _Rb_tree {
+-public:
+-    typedef _Rb_tree_iterator<V> iterator;
+-    _Rb_tree_node_base* _M_header;                       // +0x00
+-    unsigned int        _M_node_count;                   // +0x04
+-    C                   _M_key_compare;                  // +0x08
+-    iterator insert_unique(iterator position, const V& v);   // 0x00CD3282
+-};
+-template <class K, class T, class C = less<K> > class map {      // three parameters, as the landed operator[] rows spell it
+-public:
+-    typedef pair<const K, T> value_type;
+-    typedef _Rb_tree<K, value_type, _Select1st<value_type>, C, allocator<value_type> > _Rep_type;
+-    typedef typename _Rep_type::iterator iterator;
+-    _Rep_type _M_t;                                      // +0x00
+-    iterator insert(iterator position, const value_type& x);
+-};
+-template <class K, class T, class C>
+-typename map<K, T, C>::iterator map<K, T, C>::insert(iterator position, const value_type& x)   // _map.h
+-{
+-    return _M_t.insert_unique(position, x);
+-}
+-}
+-namespace std {
+-template map<CCharString, unsigned long >::iterator map<CCharString, unsigned long >::insert(iterator, const value_type&);
++template map<CCharString, EScriptActiveStatus>::iterator
++    map<CCharString, EScriptActiveStatus>::insert(map<CCharString, EScriptActiveStatus>::iterator, const map<CCharString, EScriptActiveStatus>::value_type&);
+ }
+diff --git a/rebuild/src/compiled/00/cd/STLmap_operator_00cd39b1.cpp b/rebuild/src/compiled/00/cd/STLmap_operator_00cd39b1.cpp
+index e8eb3553e8..3dec8bcc01 100644
+--- a/rebuild/src/compiled/00/cd/STLmap_operator_00cd39b1.cpp
++++ b/rebuild/src/compiled/00/cd/STLmap_operator_00cd39b1.cpp
+@@ -1,87 +1,22 @@
+-// std::map::operator[](const CCharString& k) -- STLport subscript of map<CCharString, unsigned long> (size TU): lower_bound, insert (k, 0) when absent, return the value
+-// Leaf: ??A?$map
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00CD39B1, 96 bytes, __fastcall `ret 4`, frame-pointer size TU.
+-// Identity: only caller CRegion::SetMiniMapRegionExitTextOffsetX (0x00CBFAB8) on the global map @ 0x0143E910; the
+-//   manifest type map<CCharString, unsigned long> agrees. Byte twin of the landed 0x0042D131 (same template, other TU).
++// std::map<CCharString, EScriptActiveStatus>::operator[](const CCharString& k) -- STLport 4.6 _map.h (size TU): lower_bound, insert (k, 0) when absent, return the value
++// Leaf: ??A?$map@VCCharString@@W4EScriptActiveStatus@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@4@@std@@QAEAAW4EScriptActiveStatus@@ABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CD39B1, 96 bytes, thiscall `ret 4`, frame-pointer size TU.
++// Identity: only caller SetScriptActiveStatus 0x00CBFAB8 on the global map 0x0143E910, which binds this name. Byte twin of the landed 0x0042D131.
+ // Callees: _M_lower_bound @ 0x00CD2884 (node pointer in eax), less<CCharString>::operator() @ 0x0042AAB3 (landed; its
+ //   `this` is the key_comp() temporary homed in the high byte of the dead `k` slot), CCharString copy ctor @ 0x0099EC30
+ //   / dtor @ 0x0099EAE0, insert(iterator, const value_type&) @ 0x00CD367C (iterator built in its slot, result through
+ //   the dead `k` slot).
+-// Shape: the landed 0x0042D131 source verbatim with this TU's tree helpers: STLport 4.x operator[] under
+-//   optimize("s", on); the functor body is a visible noinline COMDAT that never touches `this` (declared only, the
+-//   temporary takes its own frame word).
+-#include "fable_compiler.h"
++// Model (2026-12-22, kit B_TREE_BOUNDS_1): the shared string and map headers with the macro set of 0x0042D131; was a local map model on unsigned long.
++// Pick-any: the file also emits a 39-byte copy of ??MCCharString@@QBE_NABV0@@Z, the inline operator< of fable_string.h, expanded at every use here. Unreached; identical to the copy in 0x0042D131 at HEAD. One old line of reloc_bindings.tsv (caller 0x009E5120) has the name at 0x009E6530, which is CCharString::FastCompare.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
++#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "engine/EScriptActiveStatus.h"
+ #pragma optimize("s", on)
+ 
+-template <class C> class CBasicString {
+-public:
+-    bool operator<(const CBasicString& other) const;     // 0x00429950
+-};
+-
+-class CCharString
+-{
+-public:
+-    CBasicString<char>* PData;                           // +0x00
+-    CCharString(const CCharString& other);               // 0x0099EC30
+-    ~CCharString();                                      // 0x0099EAE0
+-    FABLE_FORCEINLINE bool operator<(const CCharString& other) const
+-    {
+-        if (other.PData == PData)
+-            return false;
+-        if (PData == 0)
+-            return true;
+-        if (other.PData == 0)
+-            return false;
+-        return *PData < *other.PData;
+-    }
+-};
+-
+-namespace std {
+-template <class T> struct less {
+-    __declspec(noinline) bool operator()(const T& x, const T& y) const { return x < y; }   // 0x0042AAB3 for CCharString
+-};
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const T1& a, const T2& b) : first(a), second(b) {}
+-};
+-struct _Rb_tree_node_base {
+-    bool                _M_color;
+-    _Rb_tree_node_base* _M_parent;
+-    _Rb_tree_node_base* _M_left;
+-    _Rb_tree_node_base* _M_right;
+-};
+-template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
+-    V _M_value_field;                                    // +0x10
+-};
+-struct _Rb_tree_base_iterator {
+-    _Rb_tree_node_base* _M_node;
+-    bool operator==(const _Rb_tree_base_iterator& y) const { return _M_node == y._M_node; }
+-};
+-template <class V> struct _Rb_tree_iterator : _Rb_tree_base_iterator {
+-    _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
+-    _Rb_tree_iterator(const _Rb_tree_iterator& it) { _M_node = it._M_node; }
+-    V& operator*() const { return static_cast<_Rb_tree_node<V>*>(_M_node)->_M_value_field; }
+-};
+-template <class K, class T, class C = less<K> > class map {
+-public:
+-    typedef pair<const K, T> value_type;
+-    typedef _Rb_tree_iterator<value_type> iterator;
+-    _Rb_tree_node_base* _M_header;
+-    unsigned int        _M_node_count;
+-    C                   _M_key_compare;
+-    _Rb_tree_node_base* _M_lower_bound(const K& k) const;        // 0x00CD2884
+-    iterator insert(iterator position, const value_type& v);     // 0x00CD367C
+-    iterator lower_bound(const K& k) { return iterator(_M_lower_bound(k)); }
+-    iterator end() { return iterator(_M_header); }
+-    C key_comp() const { return _M_key_compare; }
+-    T& operator[](const K& k)
+-    {
+-        iterator i = lower_bound(k);
+-        if (i == end() || key_comp()(k, (*i).first))
+-            i = insert(i, value_type(k, T()));
+-        return (*i).second;
+-    }
+-};
+-template unsigned long& map<CCharString, unsigned long>::operator[](const CCharString&);
+-}
+\ No newline at end of file
++template EScriptActiveStatus& std::map<CCharString, EScriptActiveStatus>::operator[](const CCharString&);

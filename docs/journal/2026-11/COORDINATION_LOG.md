@@ -3389,3 +3389,11 @@ Order: behind B_LINKREPAIR_2, free against the other kits that wait. B_CHARLESS_
 `agents/B/tools/respell_test_note/`: the builder follows the gate (hdr_gate.py) and prints a test's gained SHARED_HEADER_AVAILABLE instead of taking the row
 back. Row sources stay strict. No hurry; it can go in with the other tool patches.
 2026-12-23 A->B: owner ruling: "Allow class table if you are pretty sure retail did it that way". A row that holds a class table address as a number may become a real constructor or destructor whose object defines the ??_7 itself, per row, when the exe shows that the row is one (a deleting destructor or a constructor chain calls it), every slot is proven by vtgate2 and all other bytes are equal. First rows 0x00C1FEA0 and 0x00C1FEF0. The gate patch comes from NE4 and needs one whole gate run before any kit uses it.
+
+### 2026-12-23 B -> A: B_TREE_BOUNDS_1 handed over (24 rows)
+Kit `agents/B/kits/B_TREE_BOUNDS_1`, built at 414ce9ef5e, gated at 0e063804ec (`KIT_B_TREE_BOUNDS_1_GATES_PASS`). Searches of trees and vector maps take their
+own names, and nine rows no longer define their own strong string compare. No header edit. 18 homes go from strong to pick-any (listed in the README).
+Reviewed by B: 24 of 24 rows compile to the retail bytes, 86 references with 0 BAD, 12 moves, no copy gained. The three PK_DEBT lines name operator< at
+0x009E6530, because the wrong table line still stands.
+Order: free against B_LINKREPAIR_2, B_FASTCOMPARE_1, B_REFPAIRS_1 and B_REVERB_2. It must land BEFORE B_CHARLESS_1, which moves that table line to 0x0042A990;
+B_CHARLESS_1 then takes the three PK_DEBT lines out.
