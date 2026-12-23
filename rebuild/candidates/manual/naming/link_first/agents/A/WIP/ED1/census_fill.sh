@@ -1,6 +1,6 @@
 #!/bin/bash
 # census_fill.sh KEEPFOLDER... : (after NE4) census entries at the worktree's HEAD, in ED1's private cache, for the rows of the kits' tsv that have none. Clean tree only.
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED1.env; C=$L/censusroot/census; mkdir -p $C/cache $C/logs $C/work; cd $W
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED1.env; export GATE_JOBS=1 ORPHAN_JOBS=1; C=$L/censusroot/census; mkdir -p $C/cache $C/logs $C/work; cd $W
 python3 - "$CENSUS_CACHE" "$C/cache" <<'P'
 import os,sys,shutil
 a,b=sys.argv[1:]; n=0

@@ -6,7 +6,7 @@ def wr(f,s): open(f,'w',encoding='utf-8',errors='surrogateescape',newline='').wr
 def sub(s,o,n,k=1):
     assert s.count(o)==k,(o,s.count(o)); return s.replace(o,n)
 NOTE='// Name: generated, link-only. Nothing in Fable.exe refers to this deleting destructor, and the PDB objects of its neighbours give only candidates.\n//   It calls ~%s on this: the class itself and every class whose first member is a %s compile alike, so the class stays open.\n'
-CS='004133a0 004509f8 004b75e0 004b77e0 006f8fa0 0073d7a0 0077e0a0 009a9940 00a3f730 00a6e570 00cd22a4'.split(); WS='0043dd40'.split(); TS='0043f960 004852d1 005d8135 00a606f0'.split()
+CS='004509f8 004b75e0 004b77e0 006f8fa0 0073d7a0 0077e0a0 009a9940 00a3f730 00a6e570 00cd22a4'.split(); WS='0043dd40'.split(); TS='0043f960 004852d1 005d8135 00a606f0'.split()
 for a in CS+WS:
     c='CCharString' if a in CS else 'CWideString'; f=p(a); s=rd(f); new='ScalarDeletingDestructor_'+a
     old='CLandscapeBackgroundPatch_ScalarDeletingDestructor' if a=='00cd22a4' else 'CLandscapeBackgroundPatch_vector_deleting_destructor'
@@ -44,6 +44,8 @@ int main()
 }
 '''
 CAT=open('rebuild/build_candidates.ps1').read()
+for a in CS+WS+TS:   # the qualified call: the unqualified one makes cl add an unused copy ??_GCCharString / ??_GCWideString
+    c='CCharString' if a in CS else 'CWideString'; f=p(a); t=rd(f); t=sub(t,')->~%s();'%c,')->%s::~%s();'%(c,c)); wr(f,t)
 def pp(a): i=CAT.index("Address = '%s'"%a); return re.search("PassPattern = '([^']*)'",CAT[i:i+900])[1]
 for a in CS+WS+TS:
     n='ScalarDeletingDestructor_'+a; f=p(a,1); assert '_test.cpp' in f

@@ -25,3 +25,26 @@ edit.py [ROOT] makes the edits; trial tree $L/tree2. cop.py ADDR OBJ checks ever
 ## 16:17
 - 0x00458A4F is B's (K1_21): CGlobalDef's three rows left kit 2 (trial texts in CGLOBALDEF/, finding for main). Kit 2 = 34 rows, no header; DTOR_1/ has KIT, MODEL, HAND (empty), edits.patch, README_draft. Build: `run_kit2.sh E1_OWNDTOR_1 DTOR_1 "<subject>"` (knows MODEL.tsv). Census fill first; both kits wait for each other in the one worktree.
 - Kit 1: first build stopped at HDR_GATE LEAF_MISMATCH: HAND lines for rows whose self_symbols name is in the object push out prep's own self pair. mkin.py leaves them out now. Rebuild running since 16:14, log $L/run_S1.log.
+
+## Main, 16:2x: AT MOST ONE COMPILE JOB AT A TIME, with nice, until main says otherwise (machine is full). All checks stay.
+- Kit 1 rebuilt with qualified destructor calls (no more ??_GCCharString copies); log $L/run_S1.log.
+- Kit 3 in preparation: RTREE_1/ (52 rows: ~_Rb_tree / ~map / ~set, texts from RS5 rows/; precedent B_RTREEDTOR_1, ruling R-B1-2). Trial compile $L/t3.sh (log $L/t3.log), only when no build runs. Callers to follow (RS5 USES): 004ae3b0, 00756cc0, 00784180. Lists 00512890 / 005142e0 later (also RS6 G018; callers 0065b598 0065c36e 006d58f0 007bb630).
+
+## Kit 3 RTREE_1, names checked with pairs.py (16:2x)
+- Rule (ruling R-B1-2, B_RTREEDTOR_1): lower body = ~_Rb_tree, higher = the container's destructor, directly behind its constructor. Extra proof: 004ae3b0 (~CSkeletalMorphResourceManager, member is a map) calls the higher body 004ae200.
+- In: 13 trees with exact callee and constructor; 00527950 and 007e8fe0 (constructor directly before, still CUnprovenContainer_); 00738eb0 and 00869bb0 with RS5's name CORRECTED to ??1?$multimap@ (constructors 00739a70, 00869ec0 are multimap; Ego_r CTCCombat +124). Model for multimap: B_RTREEDTOR_15 row 00ad6650.
+- Later: 0047c6a0 004ae490 00569a80 0056de50 005e1f30 00782fe0 (the _M_erase row has no or another name: rename it in the same kit), 004aa650 006f4c20 00824830 (constructor not directly before).
+- Callers in the kit, both free (claim request): 004ae3b0 00756cc0.
+- main: row 0057ae53 (RS6 G002) belongs to account B with all its lines; never in my kits (as 005359a0).
+- 16:4x kit 1 E1_SHARED_1 (23 rows, 004133a0 taken out) sent to main; ship dry stops at 3 local leaf models, main decides. Kit 2 build started.
+- main accepted E1_SHARED_1 (queued). Claimed for me: 00850780, 004ae3b0, 00756cc0. No kit limit now, 40 to 80 rows per kit; one compile job at a time stays. Names by elimination: not used (candidates stay in README).
+- NOTES FOR ED3: header for 004e3c6e cluster (CTCContainerRewardHero.h); CAIStateGroupBase header lines UpdateMain 008fcf30, ClearTerminateFlag 008fcf50; shared home for leaf classes CTCCameraPointFixedDolly / Track / FixedPoint / Scripted.
+- 00458a4f (+00458994 00458a33): B is asked whether it lands them or gives them to me; trial texts CGLOBALDEF/ kept.
+- Gate step 7d prints SELECTION_CHANGE lines: template members and ??_G only in README, other rows with their inline places.
+- 00982db0 (kit 1): asked main for the MAY list, place 00986e30; waits for the answer.
+- 00982db0: on the MAY list (place 00986e8a), queued kit stays. inline_places.py was rewritten: take origin/FullDecomp's version for later rows.
+- 00458a4f, 00458994, 00458a33 are mine now (B released 00458a4f): land the three in one kit with the opt-in in engine/CGlobalDef.h. Implicit ~CGlobalDef only if `link_first/coordinator/tpi_flags.py '^CGlobalDef$' <pdb>` flags it compiler-generated and the other three conditions of the 2026-12-19 rule (EXTRA_RULES) hold; write the four into the README.
+- Kit 2 E1_OWNDTOR_1: precheck pass, tests 34/34, pk_all stops: 33 ??_G copies without a booking (need NOHOME_BOOK.tsv?), ship dry: CByteArrayEnd CByteArrayRange local models in 00a5b710.
+- CGlobalDef (for the next name kit): condition 1 holds: tpi_flags.py says ~CGlobalDef [COMPGEN] in Ego_r.pdb and FableWin.pdb (ctor too). Condition 4: definition_manager.obj in both, slot 0 of 0x01234C8C = 0x00458A33, which calls 0x00458A4F.
+- Kit 2: 00a5b710 now uses engine/CCachedFile.h with opt-in FABLE_RETAIL_CCACHEDFILE_COPY_CTOR_INLINE (no local classes); 31 lines NOHOME_BOOK.tsv; rebuild at 48b3b91d21 running (log run_D1.log).
+- Next kit after RTREE: typed names (grp.py 'typed names', 39 rows: clear() of trees, CVectorMap Sort/Update, CIntelligentPointer from task classes) + CGlobalDef 3 + remaining tree pairs. Leave 008fcf30 (ED3). clear pairs: map lower in 21 of 24, weak, say so.

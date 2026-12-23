@@ -1,0 +1,9 @@
+00737160	?StatGetCombatAbilityDataType@CCombatAbilityBlockingData@@SI?AW4ECombatAbilityDataType@@XZ	listed: unbooked, unreached
+0076d850	??$?8$$CBVCThing@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@PBVCBaseObject@@@Z	listed: unbooked, unreached
+0076d850	??0bidirectional_iterator_tag@std@@QAE@XZ	listed: unbooked, unreached
+0076d850	??0forward_iterator_tag@std@@QAE@XZ	listed: unbooked, unreached
+0076d850	??D?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QBEABV?$CIntelligentPointer@$$CBVCThing@@@@XZ	listed: unbooked, unreached
+0076d850	??E?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEAAU01@XZ	listed: unbooked, unreached
+00850780	?StatGetCameraPointType@CTCCameraPointFixedPoint@@SI?AW4ECameraPointType@@XZ	listed: unbooked, unreached
+0087b7e0	?StatGetCameraPointType@CTCCameraPointFixedDolly@@SI?AW4ECameraPointType@@XZ	listed: unbooked, unreached
+0087b9f0	?StatGetCameraPointType@CTCCameraPointTrack@@SI?AW4ECameraPointType@@XZ	listed: unbooked, unreached

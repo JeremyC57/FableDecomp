@@ -38,7 +38,8 @@ def h_008e72d0(t):   # RS3 F_CAnimFilterBase: the hunk for this row, applied by 
     os.makedirs(d+'/'+os.path.dirname(f)); open(d+'/'+f,'w').write(t)
     subprocess.run(['patch','-s','-p1','-d',d,'-i',os.path.dirname(os.path.abspath(__file__))+'/RS3_008e72d0.diff'],check=True); return open(d+'/'+f).read()
 def rs4(a): return open(S+'/research/RS4/proven/%s.cpp'%a,encoding='utf-8').read().replace('\r\n','\n')
-ALL=sorted(set(M)|set(BODY)|{'009130d0'})
+OUT={'00855260','008e72d0'}   # not in this kit: see STATE_ED2.md
+ALL=sorted((set(M)|set(BODY)|{'009130d0'})-OUT)
 if __name__=='__main__':
   for a in sys.argv[1:] or ALL:
     f=glob.glob('rebuild/src/compiled/*/*/*_%s.cpp'%a); assert len(f)==1; f=f[0]

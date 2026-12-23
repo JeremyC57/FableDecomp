@@ -1,5 +1,4 @@
 address	family	kind	side	route	target_spelling	owner_rows	flags
-004133a0	ED1	self	self	hand_port	?ScalarDeletingDestructor_004133a0@@YIPAXPAXHI@Z	004133a0	
 004509f8	ED1	self	self	hand_port	?ScalarDeletingDestructor_004509f8@@YIPAXPAXHI@Z	004509f8	
 004b75e0	ED1	self	self	hand_port	?ScalarDeletingDestructor_004b75e0@@YIPAXPAXHI@Z	004b75e0	
 004b77e0	ED1	self	self	hand_port	?ScalarDeletingDestructor_004b77e0@@YIPAXPAXHI@Z	004b77e0	

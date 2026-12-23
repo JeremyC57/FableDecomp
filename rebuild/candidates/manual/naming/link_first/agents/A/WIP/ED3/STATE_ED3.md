@@ -16,3 +16,4 @@
   before their includes. Do not copy RS4's finished file for 007865e0 (it holds a HOME_DIFF edit that is not allowed).
 - Gate patch lives in $L/gw/lane_tools/coordinator/kit (eqobj.py, land_check.sh, tests/test_eqobj.py), copies in GATE_EQOBJ/. In the repo tree the gate is untouched.
 - First small kit E3_CTCTAB_1: 38 component constructors, rows.txt in keep; tabkit.sh (build), fintab.sh (checks).
+- main: row 0x005EDA20 (CTCTavernGame::QuitMidGame) belongs to account B now (kit B_IPTR_1): leave it out of my kits.

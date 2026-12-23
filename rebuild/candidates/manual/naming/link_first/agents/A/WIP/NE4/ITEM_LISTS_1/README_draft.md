@@ -27,6 +27,8 @@ Built at BASE with `respell_batch.py prep / build --headers` (row and header edi
 - 0x00C09F30 ??1CItemKeyList: inline in 0x00C10320 and 0x00C104F0; the unwind funclets jump to it
 - 0x00C09B70 ??1CItemList: inline in 0x00C10320, 0x00C10400 and 0x00C104F0; the unwind funclets jump to it
 
+**Other selection changes.** Ten more rows go from NODUPLICATES to ANY and are not in HOME_CHANGE.tsv, because home_change.py does not name them: 0x00C098C0, 0x00C09B60, 0x00C09C90, 0x00C09D00, 0x00C09F80, 0x00C09FF0, 0x00C0A4B0 and 0x00C0A4F0 are members of the class template PKCTRKeyedList, 0x00C09DC0 and 0x00C0A450 are the deleting destructors of the two lists. The new-self check read every copy: 408 identical pick-any copies, 0 debt.
+
 **Units.** 0x00C0A610 holds the five functions of CItemList and its keyed base, 0x00C0A5C0 those of CItemKeyList; the other eight are Option S thin rows. Six rows get `/EHsc` (CATALOG_EDITS.tsv): with it the deleting destructors call the destructor, as retail does.
 
 **Tables as emitted.** The units of 0x00C0A6D0, 0x00C10320, 0x00C10400 and 0x00C104F0 emit seven tables of the family, 0x012B1AB0, 0x012B1B78, 0x012B1BC0, 0x012B1C40, 0x012B1D50, 0x012B1D98 and those of the visitors. Every entry of the six list tables names the landed function at that address (18 slots; compared entry by entry with Fable.exe).
@@ -46,7 +48,7 @@ Outside the kit the tables of two landed rows change with the two getters: 0x00C
 
 **Class tables without type information** (gate step 6, with the kit's name tables). TABLE_CHANGES.tsv has three table names that respell_batch.py does not add by itself: the adapter's 0x012B1C88 and the two keyed bases, 0x012B1D50 and 0x012B1D98. No row bound the last two before (their constructors 0x00C0A490 and 0x00C0A4D0 have no row yet), so vtgate2 says "only the kit binds it" and nothing else against 32 rows. They stand in VT_ACCEPT.tsv, as in NE3_ITEM_TABLE_1 and B_SALREVERB_1; the evidence is the store in the two constructors (0x00C0A499, 0x00C0A4D9), the next table's start after 18 slots, and all 18 slots read and equal (`logs/vtnortti_<row>.txt`). From the next kit on the two names are landed.
 
-**Tracker.** 44 names move (EXPECTED_MOVES.tsv): 9 rows of the two lists, the dispatcher and the action, their two class tables 0x012B1B78 and 0x012B1C40 among them, from split_unknown to agree_descriptive (one address had two or more names); 23 shared stand-ins, 17 of them unwind funclets, get the name of their class or parent; 4 generated link-only names, 2 more rows and 6 unwind funclets become agree_descriptive or agree_std. The constructor 0x00C09DE0 keeps the tracker's label for every PKCTRList constructor (standin) although its self is a real one.
+**Tracker.** 46 lines (two of them new: the tables 0x012B1D50 and 0x012B1D98 enter as agree_unverified, like 0x012B1BC0). 44 names move (EXPECTED_MOVES.tsv): 9 rows of the two lists, the dispatcher and the action, their two class tables 0x012B1B78 and 0x012B1C40 among them, from split_unknown to agree_descriptive (one address had two or more names); 23 shared stand-ins, 17 of them unwind funclets, get the name of their class or parent; 4 generated link-only names, 2 more rows and 6 unwind funclets become agree_descriptive or agree_std. The constructor 0x00C09DE0 keeps the tracker's label for every PKCTRList constructor (standin) although its self is a real one.
 
 ## Landing
 - Queue subject: `land: libpk's two item lists, their dispatcher and visitors work on one item class, CItem, 90 rows (NE3_ITEM_LISTS_1)`

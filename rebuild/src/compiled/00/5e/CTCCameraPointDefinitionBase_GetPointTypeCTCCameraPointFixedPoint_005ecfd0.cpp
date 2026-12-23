@@ -1,13 +1,15 @@
-// CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint** out) -- typed downcast query: if the virtual point-type id is 6, store this in *out and return true
-// Leaf: GetPointType
+// CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointScripted>(CTCCameraPointScripted** out) -- typed downcast query: if the virtual point-type id is 6, store this in *out and return true
+// Leaf: ??$GetPointType@VCTCCameraPointScripted@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointScripted@@@Z
 //
 // Retail 0x005ECFD0, 31 bytes. One instantiation of the CTCCameraPointDefinitionBase::GetPointType<T>
 // template: `mov eax,[esi] ; call [eax+70h]` is the virtual point-type getter (slot 28, 0x70 / 4),
 // compared with the instantiation's type id (6 here), then `*out = this ; return true` or
 // `return false`. The out pointer is the only stack argument (`ret 4`); `this` stays in esi
-// across the virtual call, so it is reused for the store. The manifest label names the
-// CTCCameraPointFixedPoint instantiation on every byte-identical twin; the type id 6 is what this
-// body actually tests (the label is propagated, the T is not proven).
+// across the virtual call, so it is reused for the store.
+// Identity: type id 6 is CAMERA_POINT_TYPE_SCRIPTED (FableWin.pdb ECameraPointType); all three PDBs have this instance in
+// tc_tavern_game.obj (non-const in Ego_r's and FableWin's decorated names), whose functions stand on both sides of it in retail (0x005ECF70, 0x005ED070). Was
+// GetPointType<CTCCameraPointFixedPoint>, a label copied over equal bytes. The shared engine/CTCCameraPointGeneralCase.h has only the
+// const overload, so this row keeps its small local base class.
 // No callees except the virtual slot.
 
 class CTCCameraPointDefinitionBase
@@ -33,10 +35,10 @@ public:
     }
 };
 
-class CTCCameraPointFixedPoint : public CTCCameraPointDefinitionBase
+class CTCCameraPointScripted : public CTCCameraPointDefinitionBase
 {
 public:
     enum { POINT_TYPE_ID = 6 };
 };
 
-template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointFixedPoint>(CTCCameraPointFixedPoint**);
+template bool CTCCameraPointDefinitionBase::GetPointType<CTCCameraPointScripted>(CTCCameraPointScripted**);

@@ -1,0 +1,3 @@
+??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointFixedPoint@@@Z	005ecfd0,00737160,00850780,0087b7e0,0087b9f0
+?FindThingInList@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z	0076d850
+?FindThingInListImpl_0076d760@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@ABUCIteratorTag@@@Z	0076d760

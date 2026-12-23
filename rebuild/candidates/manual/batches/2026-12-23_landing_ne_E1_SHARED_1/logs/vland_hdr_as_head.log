@@ -1,0 +1,36 @@
+addr       parity           behav  name
+0043dd40   RELOCATION_MATCH PASS   ScalarDeletingDestructor_0043dd40
+004b77e0   RELOCATION_MATCH PASS   ScalarDeletingDestructor_004b77e0
+0077e0a0   RELOCATION_MATCH PASS   ScalarDeletingDestructor_0077e0a0
+009e23f0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009e23f0   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009e23f0   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009e23f0   RELOCATION_MATCH PASS   GFYToX
+
+WINS: 4
+  0043dd40 RELOCATION_MATCH _global::?ScalarDeletingDestructor_0043dd40@@YIPAXPAXHI@Z
+  004b77e0 RELOCATION_MATCH _global::?ScalarDeletingDestructor_004b77e0@@YIPAXPAXHI@Z
+  0077e0a0 RELOCATION_MATCH _global::?ScalarDeletingDestructor_0077e0a0@@YIPAXPAXHI@Z
+  009e23f0 RELOCATION_MATCH _global::?GFYToX@@YIMM@Z
+addr       parity           behav  name
+004509f8   RELOCATION_MATCH PASS   ScalarDeletingDestructor_004509f8
+006f8fa0   RELOCATION_MATCH PASS   ScalarDeletingDestructor_006f8fa0
+00982db0   RELOCATION_MATCH PASS   operator()
+00a3f730   RELOCATION_MATCH PASS   ScalarDeletingDestructor_00a3f730
+
+WINS: 4
+  004509f8 RELOCATION_MATCH _global::?ScalarDeletingDestructor_004509f8@@YIPAXPAXHI@Z
+  006f8fa0 RELOCATION_MATCH _global::?ScalarDeletingDestructor_006f8fa0@@YIPAXPAXHI@Z
+  00982db0 RELOCATION_MATCH CThingFilter_IsCreatureType::??RCThingFilter_IsCreatureType@@QBE_NABVCThingCreatureBase@@@Z
+  00a3f730 RELOCATION_MATCH _global::?ScalarDeletingDestructor_00a3f730@@YIPAXPAXHI@Z
+addr       parity           behav  name
+004b75e0   RELOCATION_MATCH PASS   ScalarDeletingDestructor_004b75e0
+0073d7a0   RELOCATION_MATCH PASS   ScalarDeletingDestructor_0073d7a0
+009a9940   RELOCATION_MATCH PASS   ScalarDeletingDestructor_009a9940
+00a6e570   RELOCATION_MATCH PASS   ScalarDeletingDestructor_00a6e570
+
+WINS: 4
+  004b75e0 RELOCATION_MATCH _global::?ScalarDeletingDestructor_004b75e0@@YIPAXPAXHI@Z
+  0073d7a0 RELOCATION_MATCH _global::?ScalarDeletingDestructor_0073d7a0@@YIPAXPAXHI@Z
+  009a9940 RELOCATION_MATCH _global::?ScalarDeletingDestructor_009a9940@@YIPAXPAXHI@Z
+  00a6e570 RELOCATION_MATCH _global::?ScalarDeletingDestructor_00a6e570@@YIPAXPAXHI@Z

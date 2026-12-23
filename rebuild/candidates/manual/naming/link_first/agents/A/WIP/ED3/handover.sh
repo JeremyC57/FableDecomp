@@ -1,4 +1,5 @@
 #!/bin/bash
+[ -n "$1" ] || { echo "KIT missing"; exit 1; }
 # handover.sh KIT : (ED3, from NE4) the builder's checks after PRECHECK_PASS and kit_tests, on the objects the builder kept in <kit>/_work/obj. Changes no tool and no tree file. Log: <kit>/logs/newself_scan.log
 S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED3.env; export WINEPREFIX=$S/wine/prefix2
 T=$W/tools/decomp_pipeline/linux_lane/lane_tools; k=$1; K=$KITS/$k; O=$K/_work/obj; D=$L/ho_$k; rm -rf "$D"; mkdir -p $D/own_head

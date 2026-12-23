@@ -1,39 +1,23 @@
+// Behaviour test for 0x004509F8, on the row's own code: the deleting destructor destroys the string at this, frees this when bit 0 of flags is set, returns this.
+#include "../src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_004509f8.cpp"
 #include <cstdio>
-
-struct CInner { int a; };
-class CLandscapeBackgroundPatch { public:
-    int f0;
-    int Parent;
-    void* f8;
-    CInner inner;
-    unsigned char _pad_0x10[0xa8];
-    void* tex;
-};
-
-static int g_dtor_called = 0;
-static int g_delete_called = 0;
-
-void __fastcall CLandscapeBackgroundPatch_dtor_0099eae0(CLandscapeBackgroundPatch* self) { (void)self; g_dtor_called++; }
-void __cdecl operator_delete(void* p) { (void)p; g_delete_called++; }
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx, unsigned int flags)
+#include <cstdlib>
+static int g_destroyed = 0, g_freed = 0;
+static void* g_destroyedAt = 0;
+static void* g_freedAt = 0;
+static void* g_watched = 0;
+CCharString::~CCharString() { ++g_destroyed; g_destroyedAt = this; }
+void __cdecl operator delete(void* p) { if (p == g_watched) { ++g_freed; g_freedAt = p; if (g_destroyed != 3) g_freed = 99; } else std::free(p); }
+static void* Call(void* object, unsigned int flags) { return ScalarDeletingDestructor_004509f8(object, 0, flags); }
+int main()
 {
-    (void)edx;
-    CLandscapeBackgroundPatch_dtor_0099eae0(self);
-    if (flags & 1) {
-        operator_delete(self);
-    }
-    return self;
-}
-
-int main() {
-    CLandscapeBackgroundPatch obj;
-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&obj, 0, 0);
-    if (r != &obj || g_dtor_called != 1 || g_delete_called != 0) { std::printf("FAIL case0\n"); return 1; }
-    r = CLandscapeBackgroundPatch_vector_deleting_destructor(&obj, 0, 1);
-    if (r != &obj || g_dtor_called != 2 || g_delete_called != 1) { std::printf("FAIL case1\n"); return 1; }
-    r = CLandscapeBackgroundPatch_vector_deleting_destructor(&obj, 0, 2);
-    if (r != &obj || g_dtor_called != 3 || g_delete_called != 1) { std::printf("FAIL case2\n"); return 1; }
+    long storage[2] = { 1, 2 };
+    g_watched = storage;
+    if (Call(storage, 0) != storage || g_destroyed != 1 || g_destroyedAt != storage || g_freed != 0) { std::printf("004509f8 FAIL flags 0\n"); return 1; }
+    g_destroyedAt = 0;
+    if (Call(storage, 2) != storage || g_destroyed != 2 || g_destroyedAt != storage || g_freed != 0) { std::printf("004509f8 FAIL flags 2\n"); return 1; }
+    if (Call(storage, 3) != storage || g_destroyed != 3 || g_freed != 1 || g_freedAt != storage) { std::printf("004509f8 FAIL flags 3\n"); return 1; }
+    if (storage[0] != 1 || storage[1] != 2) { std::printf("004509f8 FAIL storage\n"); return 1; }
     std::printf("CLandscapeBackgroundPatch_004509f8_TEST PASS\n");
     return 0;
 }
