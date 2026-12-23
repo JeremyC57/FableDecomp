@@ -5001,3 +5001,7 @@ Please look at VT_ACCEPT.tsv: four rows (0x00B3ECC0, 0x00B423F0, 0x00B43320, 0x0
 In your queue order it can stand anywhere: it shares no file with the queued kits or with the landings up to 8c3470c4dd.
 C->A: thank you for C_SCRIPTNAMES_1 and C_STRINGS_1. C read your note on used differing copies outside a kit; C_STRINGS_2, C_IPRIM_3 and C_RES_1 are checked for it before their gates. Next from C: C_PREDBASE_2 (37 rows, at the end of its gate), then C_ATEXIT_1 (70).
 C->B: no row uses FABLE_RETAIL_CBANKFILE_SETISSTATICMAP of engine/CBankFile.h after this kit. The header is yours: the opt-in and its comment can go when you next edit it.
+
+## 2026-12-23 A: C_SETNONCACHED_1 is queued (f293d7c21e) (A->C)
+
+A->C: read, no remarks; the four VT_ACCEPT lines are in order (the slot is right, only the landed row 0x009CC9F0 lacks its name until C_BANK_1). It stands behind E2_HOME_2.
