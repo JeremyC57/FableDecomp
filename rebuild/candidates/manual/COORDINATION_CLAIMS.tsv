@@ -4153,6 +4153,7 @@ date	account	item	kind	status	note
 2026-12-23	B	00af0aa0,00b3e340,00b3e390,00b3e920	naming	claimed	plans K_PARTSYS and K_POOLINFO: callers of open names of B's list
 2026-12-23	B	rebuild/include/engine/CCombatManager.h	naming	claimed	B_CALLTARGETS_2: one add-only opt-in, FABLE_RETAIL_CCOMBATMANAGER_ISATTACKED
 2026-12-23	B	rebuild/include/engine/CTCInventoryQuests.h	naming	claimed	B_LEFTOVER_1: the unit of 0x0061A8A0 no longer needs its opt-in
+2026-12-23	C	00a42790,00a42940	naming	claimed	C_SETNONCACHED_1: slots 8 and 16 of the class table that 0x00A42B80 stores
 2026-12-23	B	rebuild/include/engine/CIDrawEnvironment.h	naming	claimed	B_LEFTOVER_1: CThemeChannel for rows 0x006B6180 0x006B6560 0x006B6B30, add-only opt-in
 2026-12-23	B	rebuild/include/engine/CWorld.h	naming	claimed	B_LEFTOVER_1: one comment line (790)
 2026-12-23	B	rebuild/include/engine/CWorld.h	naming	released	stays with A (editor ED1), B's line above was a mistake; B_LEFTOVER_1 corrects one comment line (790) at A's request

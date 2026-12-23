@@ -1,0 +1,4 @@
+symbol	shape	source	note
+??_GCDisplacedTrader@CQ_BreakSiegeScript@NScript@@UAEPAXI@Z	addr:00d1fd00	C_SCRIPTTAB_02	slot 0 of the class table these rows store (reached by the leaf through the ??_E alias): 0x00D1FC30; gate step 5 grades the copy at 0x00D1FD00
+??_GCHTE_Audience@CQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z	addr:00d6b560	C_SCRIPTTAB_02	slot 0 of the class table these rows store (reached by the leaf through the ??_E alias): 0x00D6B180; gate step 5 grades the copy at 0x00D6B560
+??_GCHTG_Boss@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z	addr:00d729b0	C_SCRIPTTAB_02	slot 0 of the class table these rows store (reached by the leaf through the ??_E alias): 0x00D724D0; gate step 5 grades the copy at 0x00D729B0
