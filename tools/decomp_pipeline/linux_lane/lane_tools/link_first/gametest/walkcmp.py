@@ -9,7 +9,7 @@ def rd(f):
         k=(w[2],w[3]); s=int(w[0])
         if last is not None and k!=last: t0.append(s)
         last=k; h=next((x for x in w[5:] if x.startswith('6ba ')),None)
-        if h: R.append((s,)+tuple(map(float,h.split()[1:])))
+        if h: R.append((s,)+tuple(map(float,h.split()[1:4])))
     return R,t0
 (A,a),(B,b)=rd(sys.argv[1]),rd(sys.argv[2]); n=min(len(a),len(b)); print('turning points',a,b)
 ta,tb=a[n-1],b[n-1]; X={s-ta:p for s,*p in A if s>=ta}; Y={s-tb:p for s,*p in B if s>=tb}; C=sorted(set(X)&set(Y)); D=[(k,max(abs(p-q) for p,q in zip(X[k],Y[k]))) for k in C]
