@@ -1,0 +1,40 @@
+address	field	old	new
+00673f90	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00674d80	CompilerFlags	-	/O2 /Oy /W3 /Gr
+006755e0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+006b7290	Module	_global	CArray<NEnvironmentInternal::CEnvironmentThemePriorityStack>
+0075bb00	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0081b220	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0081b220	Module	CVectorMap<unsigned long,CSkeletalMorphs::CEntry,CKeyPairCompareLess<unsigned long,CSkeletalMorphs::CEntry> >	CSkeletalMorphs
+0081d8a0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0086bb60	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0086bc10	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0086bfb0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0086cc50	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0086cc50	Module	std::vector	std::vector<std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> >
+0086d6c0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0086d740	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0086d740	Module	CVectorMap	CVectorMap<long, CRandomAppearanceMorph::CSkeletalMorph>
+0086e5c0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+009db700	CompilerFlags	-	/O2 /Oy /W3 /Gr
+009db810	CompilerFlags	-	/O2 /Oy /W3 /Gr
+009dbae0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+009dbd10	CompilerFlags	-	/O2 /Oy /W3 /Gr
+009dc030	CompilerFlags	-	/O2 /Oy /W3 /Gr
+009dc2c0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+009e1750	CompilerFlags	-	/O2 /Oy /W3 /Gr
+009e1870	CompilerFlags	-	/O2 /Oy /W3 /Gr
+009e1870	Module	_global	std::vector<CQuickDrawTriInfo>
+00a734d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a734d0	Module	std::vector	std::vector<std::pair<long, C3DMeshVolume> >
+00a737b0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a737b0	Module	C3DAnimFile	CVectorMap<long, C3DMeshVolume>
+00a79930	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a79a30	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a82380	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a82380	Module	std::vector	std::vector<std::pair<unsigned __int64, bool> >
+00a82480	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a82480	Module	std::vector	std::vector<std::pair<unsigned __int64, CANavQuadTreeNode*> >
+00a83770	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a837e0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a837e0	Module	CVectorMap	CVectorMap<unsigned __int64, CANavQuadTreeNode*>
