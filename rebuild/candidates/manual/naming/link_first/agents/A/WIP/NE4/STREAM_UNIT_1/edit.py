@@ -100,3 +100,91 @@ t=t.replace(a,'''// Identity: Ego_r.pdb and FableWin.pdb, lib_data_stream.obj Re
 // Callees: Flush 0x00994520 (thiscall, this already in ecx); CAFile::Write (slot 4, no process) and CAFile::SetPosition (slot 5).
 ''')
 open(p,'w').write(t)
+# the four input-stream slots with stand-in names (tables 0x0129A6B0 and 0x0129A758)
+open(row('00405fa0'),'w').write('''// CDataInputStream::GetPosition() const -- the stream's position
+// Leaf: ?GetPosition@CDataInputStream@@UBEKXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00405FA0, 4 bytes; slot 2 of the input stream tables 0x01236764, 0x0129A6B0, 0x0129A730 and 0x0129A758, its only
+//   references.
+// Identity: Ego_r.pdb and FableWin.pdb. The class defines it inline (engine/CDataInputStream.h); retail kept one copy of it.
+// TU: Option S thin row of 0x00993B50, the lib_data_stream unit, which emits it pick-any through the class tables its constructors store. Kit
+//   NE3_STREAM_UNIT_1 retires the stand-in class that held it. Included below with no code of its own.
+'''+U)
+def body(a,start,new,*L):
+    p=row(a); t=open(p).read(); i=t.index(start); t=t[:i]+new
+    for x,y in L: assert t.count(x)==1,(a,x); t=t.replace(x,y)
+    open(p,'w').write(t)
+body('00995fb0','#define FABLE_RETAIL_CAFILE_ERRORCALLBACK','''#include "rebuild_abi.h"
+#define FABLE_RETAIL_CAFILE_ERRORCALLBACK   // CAFile::m_errorCallback 0x013BC9FC
+#include "engine/CAFile.h"
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE
+#include "engine/CArray.h"
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
+#include "engine/CDataInputStream.h"
+
+extern "C" int __cdecl lzo1x_decompress_asm_fast(const unsigned char* src, unsigned int srcLen, unsigned char* dst,
+                                        unsigned int* dstLen, void* work);   // 0x00C069D0
+
+void CDataInputStream::ReadCompressed(void* data, long size)
+{
+    if (size > 0) {
+        long compressedSize = ReadSWORD();
+        if (compressedSize == -1)
+            compressedSize = ReadSLONG();
+        if (compressedSize > 0) {
+            CArray<unsigned char> buffer(compressedSize);
+            Read(buffer.GetAsCArray(), compressedSize);
+            unsigned int written = size;
+            lzo1x_decompress_asm_fast(buffer.GetAsCArray(), compressedSize, (unsigned char*)data, &written, 0);
+            if (written != (unsigned int)(size - 3)) {
+                CAFile::DoErrorCallback();
+            }
+            Read((unsigned char*)data + size - 3, 3);
+        } else
+            Read(data, size);
+    }
+}
+''',('// Leaf: ?ReadCompressed@\n','// Leaf: ?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z\n'),
+ ('// (Ego_r.pdb ?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z is virtual; modelled non-virtually through CDataInputStream_Methods as the landed ReadZlibCompressed)\n','// (Ego_r.pdb and FableWin.pdb; slot 4 of the input stream tables. On the shared class since kit NE3_STREAM_UNIT_1, as ReadZlibCompressed 0x00996230)\n'))
+body('00994d20','#include "fable_compiler.h"','''#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CWIDESTRING_ADDCHAR
+#include "fable_string.h"
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
+#include "engine/CDataInputStream.h"
+
+CWideString CDataInputStream::ReadNullTerminatedWString()
+{
+    CWideString text;
+    for (;;) {
+        wchar_t c;
+        Read(&c, 2);
+        if (c == 0)
+            break;
+        text += c;
+    }
+    return text;
+}
+''',('// Leaf: ReadNullTerminatedWString\n','// Leaf: ?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ\n// Identity: Ego_r.pdb and FableWin.pdb; slot 7 of the input stream tables. On the shared class since kit NE3_STREAM_UNIT_1.\n'))
+body('00994a40','#define FABLE_RETAIL_CACOMPRESSOR','''// Leaf: ?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z
+// On the shared class since kit NE3_STREAM_UNIT_1 (Ego_r.pdb and FableWin.pdb; slot 10 of table 0x0129A758); was a row-local copy of the layout.
+#define FABLE_RETAIL_CACOMPRESSOR
+#define FABLE_RETAIL_CCOMPRESSORZLIB
+#define FABLE_RETAIL_CCOMPRESSORZLIB_STREAM
+#include "engine/CCompressorZlib.h"
+#define FABLE_RETAIL_CAFILE_ERRORCALLBACK   // CAFile::m_errorCallback 0x013BC9FC
+#include "engine/CAFile.h"
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CCOMPRESSEDMEMORYDATAINPUTSTREAM
+#include "engine/CCompressedMemoryDataInputStream.h"
+
+void CCompressedMemoryDataInputStream::InternalReadUnbuffered(unsigned char* dest, long size)
+{
+    bool endOfStream = false;
+    unsigned long bytesProduced = Compressor->DecompressStream(dest, size, endOfStream);
+    if (bytesProduced != (unsigned long)size)
+        CAFile::DoErrorCallback();
+}
+''')

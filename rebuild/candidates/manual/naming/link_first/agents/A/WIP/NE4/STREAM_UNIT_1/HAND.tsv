@@ -21,3 +21,7 @@ owner	old	new	target
 00994510	?CBufferedFileDataOutputStream_GetPosition@@YIHPBE@Z	?GetPosition@CBufferedFileDataOutputStream@@UBEKXZ	00994510
 00994870	?Write@CBufferedFileDataOutputStream_Methods@@QAEXPBXJ@Z	?Write@CBufferedFileDataOutputStream@@UAEXPBXJ@Z	00994870
 00994870	?FlushBuffer@CBufferedFileDataOutputStream_Methods@@QAEXXZ	?Flush@CBufferedFileDataOutputStream@@QAEXXZ	00994520
+00405fa0	?GetPosition@CDataInputStream_Methods@@QAEKXZ	?GetPosition@CDataInputStream@@UBEKXZ	00405fa0
+00995fb0	?ReadCompressed@CDataInputStream_Methods@@QAEXPAXJ@Z	?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z	00995fb0
+00994d20	?ReadNullTerminatedWString@CDataInputStreamReader@@QAE?AVCWideString@@XZ	?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ	00994d20
+00994a40	?InternalReadUnbuffered@CCompressedMemoryDataInputStream_Retail@@QAEXPAEJ@Z	?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z	00994a40

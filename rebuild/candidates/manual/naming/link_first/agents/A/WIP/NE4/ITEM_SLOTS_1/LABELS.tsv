@@ -1,0 +1,52 @@
+address	name	evidence
+00c1f830	CKeyedRowItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 0 of vtable 0x012B34BC: answers the address of the key at +4; read as the const overload, slot 1 has the same body
+00c1f840	CKeyedRowItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 1 of vtable 0x012B34BC: answers the address of the key at +4; read as the plain overload, slot 0 has the same body
+00c1f850	CKeyedRowItem::GetTable	descriptive (libpk, no PDB or RTTI): slot 5 of vtable 0x012B34BC: answers the table member at +8
+00c1f860	CKeyedRowItem::GetKeyType	descriptive (libpk, no PDB or RTTI): slot 4 of vtable 0x012B34BC: answers the kind of key, 1
+00c1f870	CKeyedRowItem::Validate	descriptive (libpk, no PDB or RTTI): slot 3 of vtable 0x012B34BC: calls Validate of the table GetTable answers
+00c1f880	CKeyedRowItem::Attach	descriptive (libpk, no PDB or RTTI): slot 6 of vtable 0x012B34BC: adds the item to the dispatcher's own list
+00c1f890	CKeyedRowItem::Detach	descriptive (libpk, no PDB or RTTI): slot 7 of vtable 0x012B34BC: takes the item out of the dispatcher's own list
+00c1f8f0	CKeyedListItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 0 of vtable 0x012B34E0: answers the address of the key at +4; read as the const overload, slot 1 has the same body
+00c1f900	CKeyedListItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 1 of vtable 0x012B34E0: answers the address of the key at +4; read as the plain overload, slot 0 has the same body
+00c1f910	CKeyedListItem::GetTable	descriptive (libpk, no PDB or RTTI): slot 5 of vtable 0x012B34E0: answers the table member at +8
+00c1f920	CKeyedListItem::GetKeyType	descriptive (libpk, no PDB or RTTI): slot 4 of vtable 0x012B34E0: answers the kind of key, 1
+00c1f930	CKeyedListItem::Validate	descriptive (libpk, no PDB or RTTI): slot 3 of vtable 0x012B34E0: calls Validate of the table GetTable answers
+00c1f940	CKeyedListItem::Attach	descriptive (libpk, no PDB or RTTI): slot 6 of vtable 0x012B34E0: adds the item to the dispatcher's own list
+00c1f950	CKeyedListItem::Detach	descriptive (libpk, no PDB or RTTI): slot 7 of vtable 0x012B34E0: takes the item out of the dispatcher's own list
+00c1f9b0	CKeyedTableItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 0 of vtable 0x012B3504: answers the address of the key at +4; read as the const overload, slot 1 has the same body
+00c1f9c0	CKeyedTableItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 1 of vtable 0x012B3504: answers the address of the key at +4; read as the plain overload, slot 0 has the same body
+00c1f9d0	CKeyedTableItem::GetTable	descriptive (libpk, no PDB or RTTI): slot 5 of vtable 0x012B3504: answers the table member at +8
+00c1f9e0	CKeyedTableItem::GetKeyType	descriptive (libpk, no PDB or RTTI): slot 4 of vtable 0x012B3504: answers the kind of key, 1
+00c1f9f0	CKeyedTableItem::Validate	descriptive (libpk, no PDB or RTTI): slot 3 of vtable 0x012B3504: calls Validate of the table GetTable answers
+00c1fa00	CKeyedTableItem::Attach	descriptive (libpk, no PDB or RTTI): slot 6 of vtable 0x012B3504: adds the item to the dispatcher's own list
+00c1fa10	CKeyedTableItem::Detach	descriptive (libpk, no PDB or RTTI): slot 7 of vtable 0x012B3504: takes the item out of the dispatcher's own list
+00c1fa70	CHashedRowItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 0 of vtable 0x012B3528: answers the address of the key at +4; read as the const overload, slot 1 has the same body
+00c1fa80	CHashedRowItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 1 of vtable 0x012B3528: answers the address of the key at +4; read as the plain overload, slot 0 has the same body
+00c1fa90	CHashedRowItem::GetTable	descriptive (libpk, no PDB or RTTI): slot 5 of vtable 0x012B3528: answers the table member at +8
+00c1faa0	CHashedRowItem::GetKeyType	descriptive (libpk, no PDB or RTTI): slot 4 of vtable 0x012B3528: answers the kind of key, 2
+00c1fab0	CHashedRowItem::Validate	descriptive (libpk, no PDB or RTTI): slot 3 of vtable 0x012B3528: calls Validate of the table GetTable answers
+00c1fac0	CHashedRowItem::Attach	descriptive (libpk, no PDB or RTTI): slot 6 of vtable 0x012B3528: adds the item to the dispatcher's name-hash index at +0x10
+00c1fae0	CHashedRowItem::Detach	descriptive (libpk, no PDB or RTTI): slot 7 of vtable 0x012B3528: takes the item out of the dispatcher's name-hash index at +0x10
+00c1fb50	CHashedListItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 0 of vtable 0x012B354C: answers the address of the key at +4; read as the const overload, slot 1 has the same body
+00c1fb60	CHashedListItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 1 of vtable 0x012B354C: answers the address of the key at +4; read as the plain overload, slot 0 has the same body
+00c1fb70	CHashedListItem::GetTable	descriptive (libpk, no PDB or RTTI): slot 5 of vtable 0x012B354C: answers the table member at +8
+00c1fb80	CHashedListItem::GetKeyType	descriptive (libpk, no PDB or RTTI): slot 4 of vtable 0x012B354C: answers the kind of key, 2
+00c1fb90	CHashedListItem::Validate	descriptive (libpk, no PDB or RTTI): slot 3 of vtable 0x012B354C: calls Validate of the table GetTable answers
+00c1fba0	CHashedListItem::Attach	descriptive (libpk, no PDB or RTTI): slot 6 of vtable 0x012B354C: adds the item to the dispatcher's name-hash index at +0x10
+00c1fbc0	CHashedListItem::Detach	descriptive (libpk, no PDB or RTTI): slot 7 of vtable 0x012B354C: takes the item out of the dispatcher's name-hash index at +0x10
+00c1fc30	CHashedTableItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 0 of vtable 0x012B3570: answers the address of the key at +4; read as the const overload, slot 1 has the same body
+00c1fc40	CHashedTableItem::GetKey	descriptive (libpk, no PDB or RTTI): slot 1 of vtable 0x012B3570: answers the address of the key at +4; read as the plain overload, slot 0 has the same body
+00c1fc50	CHashedTableItem::GetTable	descriptive (libpk, no PDB or RTTI): slot 5 of vtable 0x012B3570: answers the table member at +8
+00c1fc60	CHashedTableItem::GetKeyType	descriptive (libpk, no PDB or RTTI): slot 4 of vtable 0x012B3570: answers the kind of key, 2
+00c1fc70	CHashedTableItem::Validate	descriptive (libpk, no PDB or RTTI): slot 3 of vtable 0x012B3570: calls Validate of the table GetTable answers
+00c1fc80	CHashedTableItem::Attach	descriptive (libpk, no PDB or RTTI): slot 6 of vtable 0x012B3570: adds the item to the dispatcher's name-hash index at +0x10
+00c1fca0	CHashedTableItem::Detach	descriptive (libpk, no PDB or RTTI): slot 7 of vtable 0x012B3570: takes the item out of the dispatcher's name-hash index at +0x10
+00c1fd30	CNamedRowItem::GetKeyType	descriptive (libpk, no PDB or RTTI): slot 4 of vtable 0x012B3594: answers the kind of key, 3
+00c1fd40	CNamedRowItem::GetName	descriptive (libpk, no PDB or RTTI): slot 2 of vtable 0x012B3594: answers the name the item keeps at +0x18; overrides CItem::GetName
+00c1fd50	CNamedRowItem::Validate	descriptive (libpk, no PDB or RTTI): slot 3 of vtable 0x012B3594: calls Validate of the table GetTable answers
+00c1fdd0	CNamedListItem::GetKeyType	descriptive (libpk, no PDB or RTTI): slot 4 of vtable 0x012B35B8: answers the kind of key, 3
+00c1fde0	CNamedListItem::GetName	descriptive (libpk, no PDB or RTTI): slot 2 of vtable 0x012B35B8: answers the name the item keeps at +0x18; overrides CItem::GetName
+00c1fdf0	CNamedListItem::Validate	descriptive (libpk, no PDB or RTTI): slot 3 of vtable 0x012B35B8: calls Validate of the table GetTable answers
+00c1fe70	CNamedTableItem::GetKeyType	descriptive (libpk, no PDB or RTTI): slot 4 of vtable 0x012B35DC: answers the kind of key, 3
+00c1fe80	CNamedTableItem::GetName	descriptive (libpk, no PDB or RTTI): slot 2 of vtable 0x012B35DC: answers the name the item keeps at +0x18; overrides CItem::GetName
+00c1fe90	CNamedTableItem::Validate	descriptive (libpk, no PDB or RTTI): slot 3 of vtable 0x012B35DC: calls Validate of the table GetTable answers

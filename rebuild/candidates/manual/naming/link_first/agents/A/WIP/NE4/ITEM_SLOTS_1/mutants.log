@@ -1,0 +1,208 @@
+00c1f830 unchanged row: PASSED
+00c1f840 unchanged row: PASSED
+00c1f850 unchanged row: PASSED
+00c1f860 unchanged row: PASSED
+00c1f870 unchanged row: PASSED
+00c1f880 unchanged row: PASSED
+00c1f890 unchanged row: PASSED
+00c1f8f0 unchanged row: PASSED
+00c1f900 unchanged row: PASSED
+00c1f910 unchanged row: PASSED
+00c1f920 unchanged row: PASSED
+00c1f930 unchanged row: PASSED
+00c1f940 unchanged row: PASSED
+00c1f950 unchanged row: PASSED
+00c1f9b0 unchanged row: PASSED
+00c1f9c0 unchanged row: PASSED
+00c1f9d0 unchanged row: PASSED
+00c1f9e0 unchanged row: PASSED
+00c1f9f0 unchanged row: PASSED
+00c1fa00 unchanged row: PASSED
+00c1fa10 unchanged row: PASSED
+00c1fa70 unchanged row: PASSED
+00c1fa80 unchanged row: PASSED
+00c1fa90 unchanged row: PASSED
+00c1faa0 unchanged row: PASSED
+00c1fab0 unchanged row: PASSED
+00c1fac0 unchanged row: PASSED
+00c1fae0 unchanged row: PASSED
+00c1fb50 unchanged row: PASSED
+00c1fb60 unchanged row: PASSED
+00c1fb70 unchanged row: PASSED
+00c1fb80 unchanged row: PASSED
+00c1fb90 unchanged row: PASSED
+00c1fba0 unchanged row: PASSED
+00c1fbc0 unchanged row: PASSED
+00c1fc30 unchanged row: PASSED
+00c1fc40 unchanged row: PASSED
+00c1fc50 unchanged row: PASSED
+00c1fc60 unchanged row: PASSED
+00c1fc70 unchanged row: PASSED
+00c1fc80 unchanged row: PASSED
+00c1fca0 unchanged row: PASSED
+00c1fd30 unchanged row: PASSED
+00c1fd40 unchanged row: PASSED
+00c1fd50 unchanged row: PASSED
+00c1fdd0 unchanged row: PASSED
+00c1fde0 unchanged row: PASSED
+00c1fdf0 unchanged row: PASSED
+00c1fe70 unchanged row: PASSED
+00c1fe80 unchanged row: PASSED
+00c1fe90 unchanged row: PASSED
+ok  00c1f830 '&m_key' -> '&m_table' | fails: 00c1f830 FAIL: static_cast<const void*>(item->CKeyedRowItem::GetKey()) == &m[1]
+ok  00c1f830 'return &m_key' -> 'return *(void**)&m_key' | fails: 00c1f830 FAIL: static_cast<const void*>(item->CKeyedRowItem::GetKey()) == &m[1]
+ok  00c1f840 '&m_key' -> '&m_table' | fails: 00c1f840 FAIL: static_cast<const void*>(item->CKeyedRowItem::GetKey()) == &m[1]
+ok  00c1f840 'return &m_key' -> 'return *(void**)&m_key' | fails: 00c1f840 FAIL: static_cast<const void*>(item->CKeyedRowItem::GetKey()) == &m[1]
+ok  00c1f850 'return &m_table' -> 'return 0' | fails: 00c1f850 FAIL: static_cast<const void*>(item->CKeyedRowItem::GetTable()) == &m[2]
+ok  00c1f850 'return &m_table' -> 'return reinterpret_cast<CItemTable*>(this)' | fails: 00c1f850 FAIL: static_cast<const void*>(item->CKeyedRowItem::GetTable()) == &m[2]
+ok  00c1f860 'return 1' -> 'return 2' | fails: 00c1f860 FAIL: reinterpret_cast<CKeyedRowItem*>(m)->CKeyedRowItem::GetKeyType() == 1
+ok  00c1f860 'return 1' -> 'return reinterpret_cast<const unsigned long*>(this)[1]' | fails: 00c1f860 FAIL: reinterpret_cast<CKeyedRowItem*>(m)->CKeyedRowItem::GetKeyType() == 1
+ok  00c1f870 'GetTable()->Validate();' -> 'GetTable();' | fails: 00c1f870 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1f870 'GetTable()->Validate();' -> 'GetTable()->Validate(); GetTable()->Validate();' | fails: 00c1f870 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1f870 'GetTable()->Validate();' -> '' | fails: 00c1f870 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1f870 'GetTable()->Validate();' -> 'GetTable()->GetRowCount();' | fails: 00c1f870 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1f880 'dispatcher->Add(this);' -> 'dispatcher->Remove(this);' | fails: 00c1f880 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f880 'dispatcher->Add(this);' -> 'dispatcher->m_names.Add(this);' | fails: 00c1f880 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f880 'dispatcher->Add(this);' -> '' | fails: 00c1f880 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f880 'dispatcher->Add(this);' -> 'dispatcher->Add(this); dispatcher->Add(this);' | fails: 00c1f880 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f880 'dispatcher->Add(this);' -> 'dispatcher->Add(reinterpret_cast<CItem*>(dispatcher));' | fails: 00c1f880 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f890 'dispatcher->Remove(this);' -> 'dispatcher->Add(this);' | fails: 00c1f890 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f890 'dispatcher->Remove(this);' -> 'dispatcher->m_names.Remove(this);' | fails: 00c1f890 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f890 'dispatcher->Remove(this);' -> '' | fails: 00c1f890 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f890 'dispatcher->Remove(this);' -> 'dispatcher->Remove(this); dispatcher->Remove(this);' | fails: 00c1f890 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f890 'dispatcher->Remove(this);' -> 'dispatcher->Remove(reinterpret_cast<CItem*>(dispatcher));' | fails: 00c1f890 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f8f0 '&m_key' -> '&m_table' | fails: 00c1f8f0 FAIL: static_cast<const void*>(item->CKeyedListItem::GetKey()) == &m[1]
+ok  00c1f8f0 'return &m_key' -> 'return *(void**)&m_key' | fails: 00c1f8f0 FAIL: static_cast<const void*>(item->CKeyedListItem::GetKey()) == &m[1]
+ok  00c1f900 '&m_key' -> '&m_table' | fails: 00c1f900 FAIL: static_cast<const void*>(item->CKeyedListItem::GetKey()) == &m[1]
+ok  00c1f900 'return &m_key' -> 'return *(void**)&m_key' | fails: 00c1f900 FAIL: static_cast<const void*>(item->CKeyedListItem::GetKey()) == &m[1]
+ok  00c1f910 'return &m_table' -> 'return 0' | fails: 00c1f910 FAIL: static_cast<const void*>(item->CKeyedListItem::GetTable()) == &m[2]
+ok  00c1f910 'return &m_table' -> 'return reinterpret_cast<CItemTable*>(this)' | fails: 00c1f910 FAIL: static_cast<const void*>(item->CKeyedListItem::GetTable()) == &m[2]
+ok  00c1f920 'return 1' -> 'return 2' | fails: 00c1f920 FAIL: reinterpret_cast<CKeyedListItem*>(m)->CKeyedListItem::GetKeyType() == 1
+ok  00c1f920 'return 1' -> 'return reinterpret_cast<const unsigned long*>(this)[1]' | fails: 00c1f920 FAIL: reinterpret_cast<CKeyedListItem*>(m)->CKeyedListItem::GetKeyType() == 1
+ok  00c1f930 'GetTable()->Validate();' -> 'GetTable();' | fails: 00c1f930 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1f930 'GetTable()->Validate();' -> 'GetTable()->Validate(); GetTable()->Validate();' | fails: 00c1f930 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1f930 'GetTable()->Validate();' -> '' | fails: 00c1f930 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1f930 'GetTable()->Validate();' -> 'GetTable()->GetRowCount();' | fails: 00c1f930 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1f940 'dispatcher->Add(this);' -> 'dispatcher->Remove(this);' | fails: 00c1f940 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f940 'dispatcher->Add(this);' -> 'dispatcher->m_names.Add(this);' | fails: 00c1f940 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f940 'dispatcher->Add(this);' -> '' | fails: 00c1f940 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f940 'dispatcher->Add(this);' -> 'dispatcher->Add(this); dispatcher->Add(this);' | fails: 00c1f940 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f940 'dispatcher->Add(this);' -> 'dispatcher->Add(reinterpret_cast<CItem*>(dispatcher));' | fails: 00c1f940 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f950 'dispatcher->Remove(this);' -> 'dispatcher->Add(this);' | fails: 00c1f950 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f950 'dispatcher->Remove(this);' -> 'dispatcher->m_names.Remove(this);' | fails: 00c1f950 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f950 'dispatcher->Remove(this);' -> '' | fails: 00c1f950 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f950 'dispatcher->Remove(this);' -> 'dispatcher->Remove(this); dispatcher->Remove(this);' | fails: 00c1f950 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f950 'dispatcher->Remove(this);' -> 'dispatcher->Remove(reinterpret_cast<CItem*>(dispatcher));' | fails: 00c1f950 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1f9b0 '&m_key' -> '&m_table' | fails: 00c1f9b0 FAIL: static_cast<const void*>(item->CKeyedTableItem::GetKey()) == &m[1]
+ok  00c1f9b0 'return &m_key' -> 'return *(void**)&m_key' | fails: 00c1f9b0 FAIL: static_cast<const void*>(item->CKeyedTableItem::GetKey()) == &m[1]
+ok  00c1f9c0 '&m_key' -> '&m_table' | fails: 00c1f9c0 FAIL: static_cast<const void*>(item->CKeyedTableItem::GetKey()) == &m[1]
+ok  00c1f9c0 'return &m_key' -> 'return *(void**)&m_key' | fails: 00c1f9c0 FAIL: static_cast<const void*>(item->CKeyedTableItem::GetKey()) == &m[1]
+ok  00c1f9d0 'return &m_table' -> 'return 0' | fails: 00c1f9d0 FAIL: static_cast<const void*>(item->CKeyedTableItem::GetTable()) == &m[2]
+ok  00c1f9d0 'return &m_table' -> 'return reinterpret_cast<CItemTable*>(this)' | fails: 00c1f9d0 FAIL: static_cast<const void*>(item->CKeyedTableItem::GetTable()) == &m[2]
+ok  00c1f9e0 'return 1' -> 'return 2' | fails: 00c1f9e0 FAIL: reinterpret_cast<CKeyedTableItem*>(m)->CKeyedTableItem::GetKeyType() == 1
+ok  00c1f9e0 'return 1' -> 'return reinterpret_cast<const unsigned long*>(this)[1]' | fails: 00c1f9e0 FAIL: reinterpret_cast<CKeyedTableItem*>(m)->CKeyedTableItem::GetKeyType() == 1
+ok  00c1f9f0 'GetTable()->Validate();' -> 'GetTable();' | fails: 00c1f9f0 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1f9f0 'GetTable()->Validate();' -> 'GetTable()->Validate(); GetTable()->Validate();' | fails: 00c1f9f0 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1f9f0 'GetTable()->Validate();' -> '' | fails: 00c1f9f0 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1f9f0 'GetTable()->Validate();' -> 'GetTable()->GetRowCount();' | fails: 00c1f9f0 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fa00 'dispatcher->Add(this);' -> 'dispatcher->Remove(this);' | fails: 00c1fa00 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1fa00 'dispatcher->Add(this);' -> 'dispatcher->m_names.Add(this);' | fails: 00c1fa00 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1fa00 'dispatcher->Add(this);' -> '' | fails: 00c1fa00 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1fa00 'dispatcher->Add(this);' -> 'dispatcher->Add(this); dispatcher->Add(this);' | fails: 00c1fa00 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1fa00 'dispatcher->Add(this);' -> 'dispatcher->Add(reinterpret_cast<CItem*>(dispatcher));' | fails: 00c1fa00 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1fa10 'dispatcher->Remove(this);' -> 'dispatcher->Add(this);' | fails: 00c1fa10 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1fa10 'dispatcher->Remove(this);' -> 'dispatcher->m_names.Remove(this);' | fails: 00c1fa10 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1fa10 'dispatcher->Remove(this);' -> '' | fails: 00c1fa10 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1fa10 'dispatcher->Remove(this);' -> 'dispatcher->Remove(this); dispatcher->Remove(this);' | fails: 00c1fa10 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1fa10 'dispatcher->Remove(this);' -> 'dispatcher->Remove(reinterpret_cast<CItem*>(dispatcher));' | fails: 00c1fa10 FAIL: g_calls == 1 && g_list == &lists[0] && g_item == item && g_others == 0
+ok  00c1fa70 '&m_hash' -> '&m_table' | fails: 00c1fa70 FAIL: static_cast<const void*>(item->CHashedRowItem::GetKey()) == &m[1]
+ok  00c1fa70 'return &m_hash' -> 'return *(void**)&m_hash' | fails: 00c1fa70 FAIL: static_cast<const void*>(item->CHashedRowItem::GetKey()) == &m[1]
+ok  00c1fa80 '&m_hash' -> '&m_table' | fails: 00c1fa80 FAIL: static_cast<const void*>(item->CHashedRowItem::GetKey()) == &m[1]
+ok  00c1fa80 'return &m_hash' -> 'return *(void**)&m_hash' | fails: 00c1fa80 FAIL: static_cast<const void*>(item->CHashedRowItem::GetKey()) == &m[1]
+ok  00c1fa90 'return &m_table' -> 'return 0' | fails: 00c1fa90 FAIL: static_cast<const void*>(item->CHashedRowItem::GetTable()) == &m[2]
+ok  00c1fa90 'return &m_table' -> 'return reinterpret_cast<CItemTable*>(this)' | fails: 00c1fa90 FAIL: static_cast<const void*>(item->CHashedRowItem::GetTable()) == &m[2]
+ok  00c1faa0 'return 2' -> 'return 3' | fails: 00c1faa0 FAIL: reinterpret_cast<CHashedRowItem*>(m)->CHashedRowItem::GetKeyType() == 2
+ok  00c1faa0 'return 2' -> 'return reinterpret_cast<const unsigned long*>(this)[1]' | fails: 00c1faa0 FAIL: reinterpret_cast<CHashedRowItem*>(m)->CHashedRowItem::GetKeyType() == 2
+ok  00c1fab0 'GetTable()->Validate();' -> 'GetTable();' | fails: 00c1fab0 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fab0 'GetTable()->Validate();' -> 'GetTable()->Validate(); GetTable()->Validate();' | fails: 00c1fab0 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fab0 'GetTable()->Validate();' -> '' | fails: 00c1fab0 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fab0 'GetTable()->Validate();' -> 'GetTable()->GetRowCount();' | fails: 00c1fab0 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fac0 'dispatcher->m_names.Add(this);' -> 'dispatcher->m_names.Remove(this);' | fails: 00c1fac0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fac0 'dispatcher->m_names.Add(this);' -> 'dispatcher->Add(this);' | fails: 00c1fac0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fac0 'dispatcher->m_names.Add(this);' -> '' | fails: 00c1fac0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fac0 'dispatcher->m_names.Add(this);' -> 'dispatcher->m_names.Add(this); dispatcher->m_names.Add(this | fails: 00c1fac0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fac0 'dispatcher->m_names.Add(this);' -> 'dispatcher->m_names.Add(reinterpret_cast<CItem*>(dispatcher | fails: 00c1fac0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fae0 'dispatcher->m_names.Remove(this);' -> 'dispatcher->m_names.Add(this);' | fails: 00c1fae0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fae0 'dispatcher->m_names.Remove(this);' -> 'dispatcher->Remove(this);' | fails: 00c1fae0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fae0 'dispatcher->m_names.Remove(this);' -> '' | fails: 00c1fae0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fae0 'dispatcher->m_names.Remove(this);' -> 'dispatcher->m_names.Remove(this); dispatcher->m_names.Remov | fails: 00c1fae0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fae0 'dispatcher->m_names.Remove(this);' -> 'dispatcher->m_names.Remove(reinterpret_cast<CItem*>(dispatc | fails: 00c1fae0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fb50 '&m_hash' -> '&m_table' | fails: 00c1fb50 FAIL: static_cast<const void*>(item->CHashedListItem::GetKey()) == &m[1]
+ok  00c1fb50 'return &m_hash' -> 'return *(void**)&m_hash' | fails: 00c1fb50 FAIL: static_cast<const void*>(item->CHashedListItem::GetKey()) == &m[1]
+ok  00c1fb60 '&m_hash' -> '&m_table' | fails: 00c1fb60 FAIL: static_cast<const void*>(item->CHashedListItem::GetKey()) == &m[1]
+ok  00c1fb60 'return &m_hash' -> 'return *(void**)&m_hash' | fails: 00c1fb60 FAIL: static_cast<const void*>(item->CHashedListItem::GetKey()) == &m[1]
+ok  00c1fb70 'return &m_table' -> 'return 0' | fails: 00c1fb70 FAIL: static_cast<const void*>(item->CHashedListItem::GetTable()) == &m[2]
+ok  00c1fb70 'return &m_table' -> 'return reinterpret_cast<CItemTable*>(this)' | fails: 00c1fb70 FAIL: static_cast<const void*>(item->CHashedListItem::GetTable()) == &m[2]
+ok  00c1fb80 'return 2' -> 'return 3' | fails: 00c1fb80 FAIL: reinterpret_cast<CHashedListItem*>(m)->CHashedListItem::GetKeyType() == 2
+ok  00c1fb80 'return 2' -> 'return reinterpret_cast<const unsigned long*>(this)[1]' | fails: 00c1fb80 FAIL: reinterpret_cast<CHashedListItem*>(m)->CHashedListItem::GetKeyType() == 2
+ok  00c1fb90 'GetTable()->Validate();' -> 'GetTable();' | fails: 00c1fb90 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fb90 'GetTable()->Validate();' -> 'GetTable()->Validate(); GetTable()->Validate();' | fails: 00c1fb90 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fb90 'GetTable()->Validate();' -> '' | fails: 00c1fb90 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fb90 'GetTable()->Validate();' -> 'GetTable()->GetRowCount();' | fails: 00c1fb90 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fba0 'dispatcher->m_names.Add(this);' -> 'dispatcher->m_names.Remove(this);' | fails: 00c1fba0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fba0 'dispatcher->m_names.Add(this);' -> 'dispatcher->Add(this);' | fails: 00c1fba0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fba0 'dispatcher->m_names.Add(this);' -> '' | fails: 00c1fba0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fba0 'dispatcher->m_names.Add(this);' -> 'dispatcher->m_names.Add(this); dispatcher->m_names.Add(this | fails: 00c1fba0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fba0 'dispatcher->m_names.Add(this);' -> 'dispatcher->m_names.Add(reinterpret_cast<CItem*>(dispatcher | fails: 00c1fba0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fbc0 'dispatcher->m_names.Remove(this);' -> 'dispatcher->m_names.Add(this);' | fails: 00c1fbc0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fbc0 'dispatcher->m_names.Remove(this);' -> 'dispatcher->Remove(this);' | fails: 00c1fbc0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fbc0 'dispatcher->m_names.Remove(this);' -> '' | fails: 00c1fbc0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fbc0 'dispatcher->m_names.Remove(this);' -> 'dispatcher->m_names.Remove(this); dispatcher->m_names.Remov | fails: 00c1fbc0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fbc0 'dispatcher->m_names.Remove(this);' -> 'dispatcher->m_names.Remove(reinterpret_cast<CItem*>(dispatc | fails: 00c1fbc0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fc30 '&m_hash' -> '&m_table' | fails: 00c1fc30 FAIL: static_cast<const void*>(item->CHashedTableItem::GetKey()) == &m[1]
+ok  00c1fc30 'return &m_hash' -> 'return *(void**)&m_hash' | fails: 00c1fc30 FAIL: static_cast<const void*>(item->CHashedTableItem::GetKey()) == &m[1]
+ok  00c1fc40 '&m_hash' -> '&m_table' | fails: 00c1fc40 FAIL: static_cast<const void*>(item->CHashedTableItem::GetKey()) == &m[1]
+ok  00c1fc40 'return &m_hash' -> 'return *(void**)&m_hash' | fails: 00c1fc40 FAIL: static_cast<const void*>(item->CHashedTableItem::GetKey()) == &m[1]
+ok  00c1fc50 'return &m_table' -> 'return 0' | fails: 00c1fc50 FAIL: static_cast<const void*>(item->CHashedTableItem::GetTable()) == &m[2]
+ok  00c1fc50 'return &m_table' -> 'return reinterpret_cast<CItemTable*>(this)' | fails: 00c1fc50 FAIL: static_cast<const void*>(item->CHashedTableItem::GetTable()) == &m[2]
+ok  00c1fc60 'return 2' -> 'return 3' | fails: 00c1fc60 FAIL: reinterpret_cast<CHashedTableItem*>(m)->CHashedTableItem::GetKeyType() == 2
+ok  00c1fc60 'return 2' -> 'return reinterpret_cast<const unsigned long*>(this)[1]' | fails: 00c1fc60 FAIL: reinterpret_cast<CHashedTableItem*>(m)->CHashedTableItem::GetKeyType() == 2
+ok  00c1fc70 'GetTable()->Validate();' -> 'GetTable();' | fails: 00c1fc70 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fc70 'GetTable()->Validate();' -> 'GetTable()->Validate(); GetTable()->Validate();' | fails: 00c1fc70 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fc70 'GetTable()->Validate();' -> '' | fails: 00c1fc70 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fc70 'GetTable()->Validate();' -> 'GetTable()->GetRowCount();' | fails: 00c1fc70 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fc80 'dispatcher->m_names.Add(this);' -> 'dispatcher->m_names.Remove(this);' | fails: 00c1fc80 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fc80 'dispatcher->m_names.Add(this);' -> 'dispatcher->Add(this);' | fails: 00c1fc80 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fc80 'dispatcher->m_names.Add(this);' -> '' | fails: 00c1fc80 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fc80 'dispatcher->m_names.Add(this);' -> 'dispatcher->m_names.Add(this); dispatcher->m_names.Add(this | fails: 00c1fc80 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fc80 'dispatcher->m_names.Add(this);' -> 'dispatcher->m_names.Add(reinterpret_cast<CItem*>(dispatcher | fails: 00c1fc80 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fca0 'dispatcher->m_names.Remove(this);' -> 'dispatcher->m_names.Add(this);' | fails: 00c1fca0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fca0 'dispatcher->m_names.Remove(this);' -> 'dispatcher->Remove(this);' | fails: 00c1fca0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fca0 'dispatcher->m_names.Remove(this);' -> '' | fails: 00c1fca0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fca0 'dispatcher->m_names.Remove(this);' -> 'dispatcher->m_names.Remove(this); dispatcher->m_names.Remov | fails: 00c1fca0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fca0 'dispatcher->m_names.Remove(this);' -> 'dispatcher->m_names.Remove(reinterpret_cast<CItem*>(dispatc | fails: 00c1fca0 FAIL: g_calls == 1 && g_list == &lists[1] && g_item == item && g_others == 0
+ok  00c1fd30 'return 3' -> 'return 1' | fails: 00c1fd30 FAIL: reinterpret_cast<CNamedRowItem*>(m)->CNamedRowItem::GetKeyType() == 3
+ok  00c1fd30 'return 3' -> 'return reinterpret_cast<const unsigned long*>(this)[1]' | fails: 00c1fd30 FAIL: reinterpret_cast<CNamedRowItem*>(m)->CNamedRowItem::GetKeyType() == 3
+ok  00c1fd40 'return m_name' -> 'return reinterpret_cast<const CString&>(m_table)' | fails: 00c1fd40 FAIL: static_cast<const void*>(&item->CNamedRowItem::GetName()) == &m[6]
+ok  00c1fd40 'return m_name' -> 'return **reinterpret_cast<const CString**>(&m_table)' | fails: 00c1fd40 FAIL: static_cast<const void*>(&item->CNamedRowItem::GetName()) == &m[6]
+ok  00c1fd50 'GetTable()->Validate();' -> 'GetTable();' | fails: 00c1fd50 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fd50 'GetTable()->Validate();' -> 'GetTable()->Validate(); GetTable()->Validate();' | fails: 00c1fd50 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fd50 'GetTable()->Validate();' -> '' | fails: 00c1fd50 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fd50 'GetTable()->Validate();' -> 'GetTable()->GetRowCount();' | fails: 00c1fd50 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fdd0 'return 3' -> 'return 1' | fails: 00c1fdd0 FAIL: reinterpret_cast<CNamedListItem*>(m)->CNamedListItem::GetKeyType() == 3
+ok  00c1fdd0 'return 3' -> 'return reinterpret_cast<const unsigned long*>(this)[1]' | fails: 00c1fdd0 FAIL: reinterpret_cast<CNamedListItem*>(m)->CNamedListItem::GetKeyType() == 3
+ok  00c1fde0 'return m_name' -> 'return reinterpret_cast<const CString&>(m_table)' | fails: 00c1fde0 FAIL: static_cast<const void*>(&item->CNamedListItem::GetName()) == &m[6]
+ok  00c1fde0 'return m_name' -> 'return **reinterpret_cast<const CString**>(&m_table)' | fails: 00c1fde0 FAIL: static_cast<const void*>(&item->CNamedListItem::GetName()) == &m[6]
+ok  00c1fdf0 'GetTable()->Validate();' -> 'GetTable();' | fails: 00c1fdf0 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fdf0 'GetTable()->Validate();' -> 'GetTable()->Validate(); GetTable()->Validate();' | fails: 00c1fdf0 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fdf0 'GetTable()->Validate();' -> '' | fails: 00c1fdf0 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fdf0 'GetTable()->Validate();' -> 'GetTable()->GetRowCount();' | fails: 00c1fdf0 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fe70 'return 3' -> 'return 1' | fails: 00c1fe70 FAIL: reinterpret_cast<CNamedTableItem*>(m)->CNamedTableItem::GetKeyType() == 3
+ok  00c1fe70 'return 3' -> 'return reinterpret_cast<const unsigned long*>(this)[1]' | fails: 00c1fe70 FAIL: reinterpret_cast<CNamedTableItem*>(m)->CNamedTableItem::GetKeyType() == 3
+ok  00c1fe80 'return m_name' -> 'return reinterpret_cast<const CString&>(m_table)' | fails: 00c1fe80 FAIL: static_cast<const void*>(&item->CNamedTableItem::GetName()) == &m[6]
+ok  00c1fe80 'return m_name' -> 'return **reinterpret_cast<const CString**>(&m_table)' | fails: 00c1fe80 FAIL: static_cast<const void*>(&item->CNamedTableItem::GetName()) == &m[6]
+ok  00c1fe90 'GetTable()->Validate();' -> 'GetTable();' | fails: 00c1fe90 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fe90 'GetTable()->Validate();' -> 'GetTable()->Validate(); GetTable()->Validate();' | fails: 00c1fe90 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fe90 'GetTable()->Validate();' -> '' | fails: 00c1fe90 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+ok  00c1fe90 'GetTable()->Validate();' -> 'GetTable()->GetRowCount();' | fails: 00c1fe90 FAIL: g_asked == 1 && g_item == &item && g_validated == 1 && g_table == &table && g_others == 0
+156 wrong bodies; 0 not caught

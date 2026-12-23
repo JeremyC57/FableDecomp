@@ -11,7 +11,7 @@ t=g('rebuild/oracles/reloc_bindings.tsv'); c=g(K+'/TABLE_CHANGES.tsv')[1:]; d={(
 for q in c:
     if q[0] in('add','replace') and (q[1].split(' -> ')[-1],q[2]) not in h: n.append([q[1].split(' -> ')[-1]]+q[2:5]); h.add((n[-1][0],n[-1][1]))
 open(X+'/w/rebuild/oracles/reloc_bindings.tsv','w',encoding='utf-8',errors='surrogateescape').write('\n'.join('\t'.join(q) for q in n)+'\n')
-open(X+'/selfs.tsv','w').write(''.join('\t'.join(q[:2])+'\n' for q in g(K+'/SELF_SYMBOLS.tsv')[1:]))
+open(X+'/selfs.tsv','w').write(''.join('\t'.join(q[:2])+'\n' for q in g(K+'/SELF_SYMBOLS.tsv')))
 P
 t=0; bad=0; for f in $O/*.new.obj; do a=$(basename $f .new.obj); [ "$(llvm-objdump -t $f | grep -cF '??_7')" -gt 0 ] || continue; t=$((t+1)); export VTG_EXTRA=$X/selfs.tsv VTG_HEAD_BINDINGS=$R/rebuild/oracles/reloc_bindings.tsv
   W=$X/w timeout 300 python3 -B $C/vtgate2.py $f 2>&1 | grep -v '^VTG_EXTRA' | sed "s/^$a\.new\.obj/$a.obj/" > $X/vt_$a.expected; v=$(tail -1 $X/vt_$a.expected); [ "$v" = "GATE2 OK" ] && continue

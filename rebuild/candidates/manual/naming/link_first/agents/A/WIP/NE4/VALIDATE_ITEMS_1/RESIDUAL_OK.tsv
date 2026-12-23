@@ -1,0 +1,2 @@
+symbol	reason
+?OnRightUnclicked@CClickable@@QAEXXZ	every hit is NUISystem::CClickable::OnRightUnclicked 0x0055AD30 (?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ, both PDBs), its overrides 0x0053D140 and 0x0054DB40, or a test copy of that class; none is 0x00C102B0, which nothing in Fable.exe refers to

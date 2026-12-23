@@ -1,0 +1,25 @@
+== check_exe
+header 16 fields, different 0; the entry point is row 00401067: yes
+sections of retail: .text 00401000 14858408 bytes, in the file 14860288, .rdata 0122d000 1337420 bytes, in the file 1339392, .data 01374000 829860 bytes, in the file 278528, .idata 0143f000 13586 bytes, in the file 16384, _PDATA 01443000 138908 bytes, in the file 139264, .rsrc 01465000 25724 bytes, in the file 28672; file 16666624 bytes
+sections of build: .text 00401000 15705273 bytes, in the file 15708160, .rdata 012fc000 1481688 bytes, in the file 1482752, .data 01466000 1291888 bytes, in the file 282624, _PDATA 015a2000 115544 bytes, in the file 118784, .rsrc 015bf000 21008 bytes, in the file 24576; file 17620992 bytes
+resources 11 of 11; imports 409 from 15 DLLs, retail 422 from 16; not in retail 0, not in the build 13
+  not in the build: d3dx9_25.dll D3DXLoadVolumeFromMemory
+  not in the build: imm32.dll ImmSetOpenStatus
+  not in the build: imm32.dll ImmSimulateHotKey
+  not in the build: kernel32.dll EnumResourceNamesA
+  not in the build: kernel32.dll GetVersionExW
+  not in the build: kernel32.dll OutputDebugStringA
+  not in the build: kernel32.dll lstrcmpiW
+  not in the build: msvcr71.dll _ismbcspace
+  not in the build: msvcr71.dll _mbspbrk
+  not in the build: oleaut32.dll #2
+  not in the build: oleaut32.dll #6
+  not in the build: user32.dll wsprintfW
+  not in the build: user32.dll wvsprintfW
+start-up pointers 490, retail 490; in retail's order: yes
+uses 479732: code, equal code 36622, code, right 2738, data without a length 387, data, equal 103825, import, right 1636, library data, equal 18, no address in retail 2794, row, equal code 872, row, right 330858
+rows 58461 of 58461 in the exe, 90 functions from libraries, other bytes 0; things compared 26539, different: none
+words passed over behind variables of data.obj, zero in the build and not in retail: 88585
+EXE OK
+   rc 0, 23 s
+== exe_size

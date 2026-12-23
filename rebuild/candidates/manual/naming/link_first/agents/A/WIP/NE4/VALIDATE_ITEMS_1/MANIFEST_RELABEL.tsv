@@ -1,0 +1,8 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c102b0	CItemDispatcher	ValidateAllItems	OnRightUnclicked	CClickable
+00c10790	CValidateKeyedItems	Visit	CallSlot3_00c10790	_global
+00c107a0	CValidateKeyedItems	~CValidateKeyedItems	SetMemberConst_00c107a0	_global
+00c107e0	CValidateKeyedItems	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b262c
+00c107c0	CValidateHashedItems	Visit	CallSlot3_00c107c0	_global
+00c107d0	CValidateHashedItems	~CValidateHashedItems	SetMemberConst_00c107d0	_global
+00c10800	CValidateHashedItems	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b2634

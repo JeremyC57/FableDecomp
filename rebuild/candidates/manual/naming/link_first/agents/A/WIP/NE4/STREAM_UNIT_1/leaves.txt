@@ -3,3 +3,7 @@
 00993b50 ??0CDataInputStream@@QAE@PBEJJ@Z ??0CDataInputStream@@QAE@PBEJJ@Z
 00994510 ?CBufferedFileDataOutputStream_GetPosition@@YIHPBE@Z ?GetPosition@CBufferedFileDataOutputStream@@UBEKXZ
 00994870 ?Write@CBufferedFileDataOutputStream_Methods@@QAEXPBXJ@Z ?Write@CBufferedFileDataOutputStream@@UAEXPBXJ@Z
+00405fa0 ?GetPosition@CDataInputStream_Methods@@QAEKXZ ?GetPosition@CDataInputStream@@UBEKXZ
+00995fb0 ?ReadCompressed@CDataInputStream_Methods@@QAEXPAXJ@Z ?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z
+00994d20 ?ReadNullTerminatedWString@CDataInputStreamReader@@QAE?AVCWideString@@XZ ?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ
+00994a40 ?InternalReadUnbuffered@CCompressedMemoryDataInputStream_Retail@@QAEXPAEJ@Z ?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z

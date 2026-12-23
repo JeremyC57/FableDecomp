@@ -21,3 +21,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00994510	NE4	self	self	hand_port	?GetPosition@CBufferedFileDataOutputStream@@UBEKXZ	00994510	
 00994870	NE4	self	self	hand_port	?Write@CBufferedFileDataOutputStream@@UAEXPBXJ@Z	00994870	
 00994520	NE4	binder	binder	hand_port	?Flush@CBufferedFileDataOutputStream@@QAEXXZ	00994870	
+00405fa0	NE4	self	self	hand_port	?GetPosition@CDataInputStream@@UBEKXZ	00405fa0	
+00995fb0	NE4	self	self	hand_port	?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z	00995fb0	
+00994d20	NE4	self	self	hand_port	?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ	00994d20	
+00994a40	NE4	self	self	hand_port	?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z	00994a40	

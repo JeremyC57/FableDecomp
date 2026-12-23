@@ -18,6 +18,26 @@ index 83de23bdb1..982b0b3337 100644
      virtual void SetPosition(unsigned long);                              // slot 1 0x00994500 ?SetPosition@CBufferedFileDataOutputStream@@UAEXK@Z
      virtual unsigned long GetPosition() const;                            // slot 2 0x00994510 ?GetPosition@CBufferedFileDataOutputStream@@UBEKXZ
      virtual void Close();                                                 // slot 3 0x00994810 ?Close@CBufferedFileDataOutputStream@@UAEXXZ
+diff --git a/rebuild/src/compiled/00/40/CDataInputStream_GetPosition_00405fa0.cpp b/rebuild/src/compiled/00/40/CDataInputStream_GetPosition_00405fa0.cpp
+index 1ecc6dee26..53de1b1064 100644
+--- a/rebuild/src/compiled/00/40/CDataInputStream_GetPosition_00405fa0.cpp
++++ b/rebuild/src/compiled/00/40/CDataInputStream_GetPosition_00405fa0.cpp
+@@ -1,7 +1,8 @@
+-// Leaf: ?GetPosition@CDataInputStream_Methods@@QAEKXZ
+-#include "engine/CDataInputStream.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct CDataInputStream_Methods : CDataInputStream {
+-    unsigned long GetPosition();
+-};
+-unsigned long CDataInputStream_Methods::GetPosition(){ return this->StreamPos; }
+-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?GetPosition@CDataInputStream@@UBEKXZ); evidence: RTTI vtable slot + PDB name set.
++// CDataInputStream::GetPosition() const -- the stream's position
++// Leaf: ?GetPosition@CDataInputStream@@UBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00405FA0, 4 bytes; slot 2 of the input stream tables 0x01236764, 0x0129A6B0, 0x0129A730 and 0x0129A758, its only
++//   references.
++// Identity: Ego_r.pdb and FableWin.pdb. The class defines it inline (engine/CDataInputStream.h); retail kept one copy of it.
++// TU: Option S thin row of 0x00993B50, the lib_data_stream unit, which emits it pick-any through the class tables its constructors store. Kit
++//   NE3_STREAM_UNIT_1 retires the stand-in class that held it. Included below with no code of its own.
++#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
 diff --git a/rebuild/src/compiled/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0.cpp b/rebuild/src/compiled/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0.cpp
 index cc5ec8b6f3..a3822ebb13 100644
 --- a/rebuild/src/compiled/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0.cpp
@@ -217,6 +237,54 @@ index 169aa69959..b0cb4ca9e9 100644
 +// TU: Option S thin row of 0x00993B50, the lib_data_stream unit, which emits it pick-any through the vtable that the constructor 0x009944A0 stores. Kit
 +//   NE3_STREAM_UNIT_1 retires the empty stand-in constructor that emitted the table here. Included below with no code of its own.
 +#include "../src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp"
+diff --git a/rebuild/src/compiled/00/99/CCompressedMemoryDataInputStream_InternalReadUnbuffered_00994a40.cpp b/rebuild/src/compiled/00/99/CCompressedMemoryDataInputStream_InternalReadUnbuffered_00994a40.cpp
+index 6d99475e68..be7ddce6c7 100644
+--- a/rebuild/src/compiled/00/99/CCompressedMemoryDataInputStream_InternalReadUnbuffered_00994a40.cpp
++++ b/rebuild/src/compiled/00/99/CCompressedMemoryDataInputStream_InternalReadUnbuffered_00994a40.cpp
+@@ -9,31 +9,23 @@
+ // NF176 (2026-11-20, q5003): the CCompressorZlib_Calls stand-in is gone: the compressor is the shared engine/CCompressorZlib.h class
+ //   (FABLE_RETAIL_CACOMPRESSOR / _CCOMPRESSORZLIB / _STREAM), whose Ego_r.pdb / FableWin.pdb DecompressStream takes the end-of-stream flag
+ //   by reference: 0x00A3A840 binds ?DecompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z (was ?DecompressStream@CCompressorZlib_Calls@@QAEKPAXKPA_N@Z).
++// Leaf: ?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z
++// On the shared class since kit NE3_STREAM_UNIT_1 (Ego_r.pdb and FableWin.pdb; slot 10 of table 0x0129A758); was a row-local copy of the layout.
+ #define FABLE_RETAIL_CACOMPRESSOR
+ #define FABLE_RETAIL_CCOMPRESSORZLIB
+ #define FABLE_RETAIL_CCOMPRESSORZLIB_STREAM
+ #include "engine/CCompressorZlib.h"
+-#define FABLE_RETAIL_CAFILE_ERRORCALLBACK   // NF37: CAFile::m_errorCallback 0x013BC9FC (FableWin/Ego_r ?m_errorCallback@CAFile@@0P6IXXZA)
++#define FABLE_RETAIL_CAFILE_ERRORCALLBACK   // CAFile::m_errorCallback 0x013BC9FC
+ #include "engine/CAFile.h"
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CCOMPRESSEDMEMORYDATAINPUTSTREAM
+ #include "engine/CCompressedMemoryDataInputStream.h"
+ 
+-
+-#define FABLE_ASSERT(cond) do { if (!(cond)) { CAFile::DoErrorCallback(); } } while (0)
+-
+-struct CCompressedMemoryDataInputStream_Retail {
+-    virtual void v00();
+-    unsigned char          _state[0x14];                        // +0x04..+0x17 (CDataStream)
+-    unsigned char*         Buffer;                              // +0x18
+-    long                   BufferSize;                          // +0x1c
+-    CCompressorZlib*       Compressor_ptr;                      // +0x20
+-    void InternalReadUnbuffered(unsigned char* dest, long size);
+-};
+-
+-FABLE_STATIC_ASSERT(sizeof(CCompressedMemoryDataInputStream_Retail) == sizeof(CCompressedMemoryDataInputStream));
+-
+-void CCompressedMemoryDataInputStream_Retail::InternalReadUnbuffered(unsigned char* dest, long size)
++void CCompressedMemoryDataInputStream::InternalReadUnbuffered(unsigned char* dest, long size)
+ {
+     bool endOfStream = false;
+-    unsigned long bytesProduced = Compressor_ptr->DecompressStream(dest, size, endOfStream);
+-    FABLE_ASSERT(bytesProduced == (unsigned long)size);
+-}
+\ No newline at end of file
++    unsigned long bytesProduced = Compressor->DecompressStream(dest, size, endOfStream);
++    if (bytesProduced != (unsigned long)size)
++        CAFile::DoErrorCallback();
++}
 diff --git a/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp b/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp
 index ce58cb8cbe..2fc621714d 100644
 --- a/rebuild/src/compiled/00/99/CDataInputStream_CDataInputStream_00993b50.cpp
@@ -278,6 +346,229 @@ index ce58cb8cbe..2fc621714d 100644
  // 0x00995DC0: the two scalars are stored before the vtable store; the scoped pointer's null store sinks below it (a member object).
  CCompressedMemoryDataInputStream::CCompressedMemoryDataInputStream()
      : Buffer(0), BufferSize(0)
+diff --git a/rebuild/src/compiled/00/99/CDataInputStream_ReadCompressed_00995fb0.cpp b/rebuild/src/compiled/00/99/CDataInputStream_ReadCompressed_00995fb0.cpp
+index 719ef5eb9d..a9d4c6b18b 100644
+--- a/rebuild/src/compiled/00/99/CDataInputStream_ReadCompressed_00995fb0.cpp
++++ b/rebuild/src/compiled/00/99/CDataInputStream_ReadCompressed_00995fb0.cpp
+@@ -1,6 +1,6 @@
+ // CDataInputStream::ReadCompressed(void* data, long size) -- read a block written by WriteCompressed: a short compressed byte count (-1 escapes to a long), the compressed bytes into a scratch buffer, LZSS-decompress all but the last three bytes into data, then read those three raw; an uncompressed block (count <= 0) is read straight into data
+-// Leaf: ?ReadCompressed@
+-// (Ego_r.pdb ?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z is virtual; modelled non-virtually through CDataInputStream_Methods as the landed ReadZlibCompressed)
++// Leaf: ?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z
++// (Ego_r.pdb and FableWin.pdb; slot 4 of the input stream tables. On the shared class since kit NE3_STREAM_UNIT_1, as ReadZlibCompressed 0x00996230)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00995FB0, length 629 bytes (+ int3 padding), `ret 8` (virtual).
+ // Callees: CDataInputStream::ReadWithSrcChunkOverflow(unsigned char*, long) @ 0x00993CA0 (landed),
+ //          vector<unsigned char>(n) @ 0x00514E20, lzo1x_decompress_asm_fast(src, srcLen, dst, &dstLen, work) @ 0x00C069D0
+@@ -9,53 +9,25 @@
+ // Shape: the CByteArray / inline Read / ReadLong models of the landed ReadZlibCompressed 0x00996230; the short count
+ //   comes from an inline ReadShort() widened with movsx; the decompressed length starts as `size` and the assertion
+ //   fires unless it came out as size - 3.
+-#define FABLE_RETAIL_CAFILE_ERRORCALLBACK   // NF37: CAFile::m_errorCallback 0x013BC9FC (FableWin/Ego_r ?m_errorCallback@CAFile@@0P6IXXZA)
++#include "rebuild_abi.h"
++#define FABLE_RETAIL_CAFILE_ERRORCALLBACK   // CAFile::m_errorCallback 0x013BC9FC
+ #include "engine/CAFile.h"
+-#include "fable_compiler.h"
+-#define FABLE_CDATAINPUTSTREAM_FRIEND struct CDataInputStream_Methods   // reaches the private CDataInputStream::ReadWithSrcChunkOverflow (0x00993CA0)
+-#include "engine/CDataInputStream.h"
+-
+-extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-#pragma intrinsic(memcpy)
+-extern "C" int __cdecl lzo1x_decompress_asm_fast(const unsigned char* src, unsigned int srcLen, unsigned char* dst,
+-                                        unsigned int* dstLen, void* work);   // 0x00C069D0
+-
+-// NF93 (q11297): the local CByteArray model replaced by engine/CArray.h: CArray<unsigned char> (FableWin ??0?$CArray@E@@QAE@I@Z 0x00514E20,
+-//   out of line; Ego_d types these buffers CArray<unsigned char>), the null-tested release, GetAsCArray (the start, or its own address).
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE
+ #include "engine/CArray.h"
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
++#include "engine/CDataInputStream.h"
+ 
+-struct CDataInputStream_Methods : CDataInputStream {
+-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)
+-    {
+-        if (size <= 0)
+-            return;
+-        __int64 newPosition = (__int64)(StreamPos + size);
+-        if (!IsValidPosition(newPosition))
+-            return;
+-        if (size <= SourceChunkBytesRemaining) {
+-            memcpy(buffer, CurrentSourcePtr, size);
+-            CurrentSourcePtr = (unsigned char*)CurrentSourcePtr + size;
+-            SourceChunkBytesRemaining -= size;
+-            StreamPos += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-    FABLE_FORCEINLINE long ReadLong() { long value; Read(&value, sizeof(value)); return value; }
+-    FABLE_FORCEINLINE short ReadShort() { short value; Read(&value, sizeof(value)); return value; }
+-    void ReadCompressed(void* data, long size);
+-};
++extern "C" int __cdecl lzo1x_decompress_asm_fast(const unsigned char* src, unsigned int srcLen, unsigned char* dst,
++                                        unsigned int* dstLen, void* work);   // 0x00C069D0
+ 
+-void CDataInputStream_Methods::ReadCompressed(void* data, long size)
++void CDataInputStream::ReadCompressed(void* data, long size)
+ {
+     if (size > 0) {
+-        long compressedSize = ReadShort();
++        long compressedSize = ReadSWORD();
+         if (compressedSize == -1)
+-            compressedSize = ReadLong();
++            compressedSize = ReadSLONG();
+         if (compressedSize > 0) {
+             CArray<unsigned char> buffer(compressedSize);
+             Read(buffer.GetAsCArray(), compressedSize);
+@@ -68,4 +40,4 @@ void CDataInputStream_Methods::ReadCompressed(void* data, long size)
+         } else
+             Read(data, size);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/99/CDataInputStream_ReadNullTerminatedWString_00994d20.cpp b/rebuild/src/compiled/00/99/CDataInputStream_ReadNullTerminatedWString_00994d20.cpp
+index 608383384e..fe6b466533 100644
+--- a/rebuild/src/compiled/00/99/CDataInputStream_ReadNullTerminatedWString_00994d20.cpp
++++ b/rebuild/src/compiled/00/99/CDataInputStream_ReadNullTerminatedWString_00994d20.cpp
+@@ -1,5 +1,6 @@
+ // CDataInputStream::ReadNullTerminatedWString() -- read 16-bit characters one at a time until a zero one, appending each to a wide string, and return it by value
+-// Leaf: ReadNullTerminatedWString
++// Leaf: ?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ
++// Identity: Ego_r.pdb and FableWin.pdb; slot 7 of the input stream tables. On the shared class since kit NE3_STREAM_UNIT_1.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00994D20, length 155 bytes (`ret 4`: the hidden result pointer).
+ // Callees: CWideString::CWideString() @ 0x0099AED0 (manifest "CCharString::CCharString" is propagated),
+ // CDataInputStream::ReadWithSrcChunkOverflow(unsigned char*, long) @ 0x00993CA0 (landed) when the current chunk holds
+@@ -10,49 +11,22 @@
+ // uninitialised local (an out-of-range read leaves it as it was) passed by value as a whole dword; the string is a named
+ // local copied into the hidden result at the end (no NRVO) and then destroyed; the zero test compares the slot in
+ // memory (`cmp word ptr [esp+8],0`). wchar_t is `unsigned short` (no /Zc:wchar_t in the retail build).
+-#include "fable_compiler.h"
+-#define FABLE_CDATAINPUTSTREAM_FRIEND struct CDataInputStreamReader   // reaches the private CDataInputStream::ReadWithSrcChunkOverflow (0x00993CA0)
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CWIDESTRING_ADDCHAR
++#include "fable_string.h"
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
+ #include "engine/CDataInputStream.h"
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-#pragma intrinsic(memcpy)
+ 
+-class CWideString {
+-public:
+-    void* PStringData;
+-    CWideString();                                  // 0x0099AED0
+-    CWideString(const CWideString& other);          // 0x0099B720
+-    ~CWideString();                                 // 0x0099B510
+-    const CWideString& operator+=(unsigned short c);      // 0x0099B9A0
+-};
+-
+-struct CDataInputStreamReader : CDataInputStream {   // the engine layout plus the retail member functions
+-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)
+-    {
+-        __int64 newPosition = (__int64)(StreamPos + size);
+-        if (!IsValidPosition(newPosition))
+-            return;
+-        if (SourceChunkBytesRemaining >= size) {
+-            memcpy(buffer, CurrentSourcePtr, size);
+-            CurrentSourcePtr = (unsigned char*)CurrentSourcePtr + size;
+-            SourceChunkBytesRemaining -= size;
+-            StreamPos += size;
+-        }
+-        else
+-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-    CWideString ReadNullTerminatedWString();
+-};
+-
+-CWideString CDataInputStreamReader::ReadNullTerminatedWString()
++CWideString CDataInputStream::ReadNullTerminatedWString()
+ {
+     CWideString text;
+     for (;;) {
+-        unsigned short c;
++        wchar_t c;
+         Read(&c, 2);
+         if (c == 0)
+             break;
+         text += c;
+     }
+     return text;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/40/CDataInputStream_GetPosition_00405fa0_test.cpp b/rebuild/tests/00/40/CDataInputStream_GetPosition_00405fa0_test.cpp
+index ce8762ed9f..06f6c14dab 100644
+--- a/rebuild/tests/00/40/CDataInputStream_GetPosition_00405fa0_test.cpp
++++ b/rebuild/tests/00/40/CDataInputStream_GetPosition_00405fa0_test.cpp
+@@ -1,2 +1,60 @@
+-#include <stdio.h>
+-int main(){ printf("OK_00405fa0"); return 0; }
+\ No newline at end of file
++// Behaviour test for CDataInputStream::GetPosition (0x00405FA0); runs the unit's own code through slot 2 of the class table that the constructor stores.
++#include "../src/compiled/00/40/CDataInputStream_GetPosition_00405fa0.cpp"      // the row's own code
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <new>
++static int g_bases, g_unbases, g_strings, g_allocations, g_positions, g_others, g_step, g_destroyed, g_deleted;
++static const char* g_text; static long g_textLength; static const void* g_string; static unsigned int g_size; static void* g_self; static void* g_freed;
++CBaseClass::CBaseClass() { }
++CBaseClass::~CBaseClass() { }
++CBaseClassNonCopyable::CBaseClassNonCopyable() { ++g_bases; }
++CBaseClassNonCopyable::~CBaseClassNonCopyable() { ++g_unbases; }
++CCharString::CCharString(const char* text, long length) { ++g_strings; g_string = this; g_text = text; g_textLength = length; }
++CCharString::CCharString(const CCharString&) { ++g_others; }
++CCharString::~CCharString() { }
++void* __cdecl operator new[](unsigned int size) { ++g_allocations; g_size = size; return std::malloc(size); }
++void __cdecl operator delete[](void* p) { std::free(p); }
++void __cdecl operator delete(void* p) { g_deleted = ++g_step; g_freed = p; }
++CBufferedFileDataOutputStream::~CBufferedFileDataOutputStream() { g_destroyed = ++g_step; g_self = this; }
++// the other functions the unit's class tables name; nothing here calls them
++void CBufferedFileDataOutputStream::SetPosition(unsigned long) { ++g_others; }
++unsigned long CBufferedFileDataOutputStream::GetPosition() const { return ++g_others; }
++void CBufferedFileDataOutputStream::Close() { ++g_others; }
++void CBufferedFileDataOutputStream::Write(const void*, long) { ++g_others; }
++void CMemoryDataOutputStream::SetPosition(unsigned long) { ++g_others; }
++unsigned long CMemoryDataOutputStream::GetPosition() const { return ++g_others; }
++void CMemoryDataOutputStream::Close() { ++g_others; }
++void CMemoryDataOutputStream::Write(const void*, long) { ++g_others; }
++void CDataInputStream::Close() { ++g_others; }
++void CDataInputStream::CopyTo(CDataOutputStream&, unsigned long) { ++g_others; }
++void CDataInputStream::InternalReadNextSourceChunk(const unsigned char*&, long&) { ++g_others; }
++void CDataInputStream::InternalReadUnbuffered(unsigned char*, long) { ++g_others; }
++bool CDataInputStream::NeedsBufferedRead(long) { ++g_others; return false; }
++void CDataInputStream::ReadCompressed(void*, long) { ++g_others; }
++void CDataInputStream::ReadZlibCompressed(void*, long) { ++g_others; }
++CCharString CDataInputStream::ReadNullTerminatedString() { throw ++g_others; }
++CWideString CDataInputStream::ReadNullTerminatedWString() { throw ++g_others; }
++void CDataInputStream::SetPosition(unsigned long) { ++g_others; }
++void CCompressedMemoryDataInputStream::InternalReadNextSourceChunk(const unsigned char*&, long&) { ++g_others; }
++void CCompressedMemoryDataInputStream::InternalReadUnbuffered(unsigned char*, long) { ++g_others; }
++bool CCompressedMemoryDataInputStream::NeedsBufferedRead(long) { ++g_others; return false; }
++void CCompressedMemoryDataInputStream::SetPosition(unsigned long) { ++g_others; }
++struct SFile {                                              // a class table of its own: slot 7 answers the position, slot 9 the length
++    virtual long Slot0() { ++g_others; return 1; } virtual long Slot1() { ++g_others; return 1; } virtual long Slot2() { ++g_others; return 1; }
++    virtual long Slot3() { ++g_others; return 1; } virtual long Slot4() { ++g_others; return 1; } virtual long Slot5() { ++g_others; return 1; }
++    virtual long Slot6() { ++g_others; return 1; } virtual long Slot7() { ++g_positions; return 4096; } virtual long Slot8() { ++g_others; return 1; }
++    virtual long Slot9() { ++g_others; return 9999; }
++};
++#define CHECK(x) if (!(x)) { std::printf("00405fa0 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    static unsigned char data[4]; static long object[6]; CDataInputStream* stream = new (object) CDataInputStream(data, 77, 4);
++    typedef unsigned long (__fastcall *SPosition)(void* self);
++    SPosition position = reinterpret_cast<SPosition*>(object[0])[2];
++    CHECK(position(stream) == 0);
++    object[1] = 5678;                                       // StreamPos; the size beside it stays 77
++    CHECK(position(stream) == 5678 && object[2] == 77 && g_others == 0);
++    std::printf("OK_00405fa0\n");
++    return 0;
++}
 diff --git a/rebuild/tests/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0_test.cpp b/rebuild/tests/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0_test.cpp
 index 0479ca624a..12275c771b 100644
 --- a/rebuild/tests/00/99/CBufferedFileDataOutputStream_CBufferedFileDataOutputStream_009944a0_test.cpp
@@ -523,4 +814,258 @@ index ac92e577af..f0cc7ca58f 100644
 +    CHECK(d(self, 0, 1) == room && g_destroyed == 2 && g_self == room && g_unbases == 2 && g_deleted == 3 && g_freed == room && g_others == 0);
 +    std::printf("PASS_009971e0\n");
 +    return 0;
++}
+diff --git a/rebuild/tests/00/99/CCompressedMemoryDataInputStream_InternalReadUnbuffered_00994a40_test.cpp b/rebuild/tests/00/99/CCompressedMemoryDataInputStream_InternalReadUnbuffered_00994a40_test.cpp
+index 460a740027..1ce7eb476a 100644
+--- a/rebuild/tests/00/99/CCompressedMemoryDataInputStream_InternalReadUnbuffered_00994a40_test.cpp
++++ b/rebuild/tests/00/99/CCompressedMemoryDataInputStream_InternalReadUnbuffered_00994a40_test.cpp
+@@ -1,23 +1,24 @@
++// Behaviour test for CCompressedMemoryDataInputStream::InternalReadUnbuffered (0x00994A40); runs the row's own code: the compressor at +0x20 unpacks into the
++// caller's block; a wrong count calls the error callback, when one is installed.
++#define FABLE_RETAIL_CAFILE_SETCALLBACKS   // CAFile::SetErrorCallback, for this test
++#include "../src/compiled/00/99/CCompressedMemoryDataInputStream_InternalReadUnbuffered_00994a40.cpp"      // the row's own code
+ #include <cstdio>
+-#include <stddef.h>
+-static int g_asserts = 0; static void __cdecl AssertHook() { ++g_asserts; }
+-void (__cdecl* g_pfnAssertionFailed)() = AssertHook;
+-#define FABLE_ASSERT(cond) do { if (!(cond)) { if (g_pfnAssertionFailed != 0) g_pfnAssertionFailed(); } } while (0)
+-static unsigned long g_produce = 0; static void* g_dest = 0; static unsigned long g_destSize = 0;
+-struct CCompressorZlib_Calls { unsigned long DecompressStream(void* dest, unsigned long destSize, bool* endOfStream) { g_dest = dest; g_destSize = destSize; *endOfStream = false; return g_produce; } };
+-struct CCompressedMemoryDataInputStream_Retail {
+-    virtual void v00() { }
+-    unsigned char _state[0x14]; unsigned char* Buffer; long BufferSize; CCompressorZlib_Calls* Compressor_ptr;
+-    void InternalReadUnbuffered(unsigned char* dest, long size) { bool endOfStream = false; unsigned long bytesProduced = Compressor_ptr->DecompressStream(dest, size, &endOfStream); FABLE_ASSERT(bytesProduced == (unsigned long)size); }
+-};
++#include <cstring>
++#define CHECK(x) if (!(x)) { std::printf("00994a40 FAIL: %s\n", #x); return 1; }
++CAFile::ErrorCallbackType CAFile::m_errorCallback;
++static long g_errors, g_calls; static unsigned long g_produce, g_size; static void* g_to; static void* g_self; static bool g_end;
++static unsigned char out[16]; static void __fastcall OnError() { ++g_errors; }
++void CCompressedMemoryDataInputStream::SetPosition(unsigned long size) { CCompressedMemoryDataInputStream::InternalReadUnbuffered(out, size); }   // the way in: the method is private
++unsigned long CCompressorZlib::DecompressStream(void* to, unsigned long size, bool& end) { ++g_calls; g_self = this; g_to = to; g_size = size; g_end = end; end = true; return g_produce; }
+ int main()
+ {
+-    CCompressorZlib_Calls z; CCompressedMemoryDataInputStream_Retail s; s.Compressor_ptr = &z; unsigned char out[16];
+-    g_produce = 16; s.InternalReadUnbuffered(out, 16);
+-    if (g_dest != out || g_destSize != 16 || g_asserts != 0) { std::printf("00994a40_TEST FAIL\n"); return 1; }
+-    g_produce = 15; s.InternalReadUnbuffered(out, 16);
+-    if (g_asserts != 1) { std::printf("00994a40_TEST FAIL\n"); return 1; }
+-    g_pfnAssertionFailed = 0; s.InternalReadUnbuffered(out, 16);
+-    if (g_asserts != 1) { std::printf("00994a40_TEST FAIL\n"); return 1; }
+-    std::printf("00994a40_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    static long object[9]; static char zlib[4]; object[8] = reinterpret_cast<long>(zlib);
++    CCompressedMemoryDataInputStream* stream = reinterpret_cast<CCompressedMemoryDataInputStream*>(object);
++    CAFile::SetErrorCallback(OnError); g_end = true;
++    g_produce = 16; stream->CCompressedMemoryDataInputStream::SetPosition(16);
++    CHECK(g_calls == 1 && g_self == zlib && g_to == out && g_size == 16 && !g_end && g_errors == 0);
++    g_produce = 15; stream->CCompressedMemoryDataInputStream::SetPosition(16); CHECK(g_errors == 1);
++    CAFile::SetErrorCallback(0); stream->CCompressedMemoryDataInputStream::SetPosition(16); CHECK(g_errors == 1 && g_calls == 3);
++    std::printf("00994a40_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/99/CDataInputStream_ReadCompressed_00995fb0_test.cpp b/rebuild/tests/00/99/CDataInputStream_ReadCompressed_00995fb0_test.cpp
+index 841953b7ff..27d2eeeada 100644
+--- a/rebuild/tests/00/99/CDataInputStream_ReadCompressed_00995fb0_test.cpp
++++ b/rebuild/tests/00/99/CDataInputStream_ReadCompressed_00995fb0_test.cpp
+@@ -1,80 +1,52 @@
+-// Behaviour test for CDataInputStream::ReadCompressed (0x00995FB0): a short count (-1 escapes to a long count);
+-// a positive count reads that many compressed bytes, decompresses size-3 bytes into data (asserting otherwise) and
+-// reads the final three bytes raw; a count <= 0 reads size raw bytes; size <= 0 reads nothing.
++// Behaviour test for CDataInputStream::ReadCompressed (0x00995FB0); runs the row's own code: a short count (-1 escapes to a long one), a positive count
++// reads that many bytes, unpacks size - 3 of them and reads the last three raw; a count of 0 or less reads the block raw; a size of 0 reads nothing.
++#define FABLE_RETAIL_CAFILE_SETCALLBACKS   // CAFile::SetErrorCallback, for this test
++#include "../src/compiled/00/99/CDataInputStream_ReadCompressed_00995fb0.cpp"      // the row's own code
+ #include <cstdio>
+ #include <cstring>
+ #include <cstdlib>
+-
+-static int g_asserts = 0;
+-static void AssertHook() { ++g_asserts; }
+-static void (*g_pfnAssertionFailed)() = AssertHook;
+-
+-// test decompressor: "decompresses" by copying the source bytes, each incremented by one
+-static int Decompress(const unsigned char* src, unsigned int srcLen, unsigned char* dst, unsigned int* dstLen, void*)
+-{
++static long g_overflows; static const unsigned char* g_next;       // the source behind the current chunk
++void CDataInputStream::ReadWithSrcChunkOverflow(unsigned char* to, long size) { ++g_overflows; std::memcpy(to, g_next, size); g_next += size; StreamPos += size; }
++struct SStream {                                            // the six dwords of the object: table, position, size, source, chunk position, bytes left
++    long m[6];
++    SStream(const void* source, long size) { std::memset(m, 0, sizeof m); m[2] = m[5] = size; m[3] = reinterpret_cast<long>(source); }
++    CDataInputStream& Get() { return reinterpret_cast<CDataInputStream&>(*this); }
++};
++#define CHECK(x) if (!(x)) { std::printf("00995fb0 FAIL: %s\n", #x); return 1; }
++template<class T> CArray<T>::CArray(unsigned int n) : std::vector<T>(n) { }
++CAFile::ErrorCallbackType CAFile::m_errorCallback;
++static long g_errors, g_unpacked; static unsigned int g_packed, g_wanted; static void* g_work;
++static void __fastcall OnError() { ++g_errors; }
++extern "C" int __cdecl lzo1x_decompress_asm_fast(const unsigned char* src, unsigned int srcLen, unsigned char* dst, unsigned int* dstLen, void* work)
++{                                                           // "unpacks" by adding one to each byte
++    ++g_unpacked; g_packed = srcLen; g_wanted = *dstLen; g_work = work;
+     for (unsigned int i = 0; i < srcLen; ++i) dst[i] = (unsigned char)(src[i] + 1);
+-    *dstLen = srcLen;
+-    return 0;
++    *dstLen = srcLen; return 0;
+ }
+-
+-struct Stream {
+-    unsigned long StreamPos;
+-    unsigned char* CurrentSourcePtr;
+-    long SourceChunkBytesRemaining;
+-    void Read(void* buffer, long size)
+-    {
+-        if (size <= 0) return;
+-        if (size <= SourceChunkBytesRemaining) {
+-            std::memcpy(buffer, CurrentSourcePtr, size);
+-            CurrentSourcePtr += size;
+-            SourceChunkBytesRemaining -= size;
+-            StreamPos += size;
+-        }
+-    }
+-    void ReadCompressed(void* data, long size)
+-    {
+-        if (size > 0) {
+-            short s; Read(&s, 2);
+-            long compressedSize = s;
+-            if (compressedSize == -1) { int l; Read(&l, 4); compressedSize = l; }
+-            if (compressedSize > 0) {
+-                unsigned char* buffer = (unsigned char*)std::malloc(compressedSize);
+-                Read(buffer, compressedSize);
+-                unsigned int written = size;
+-                Decompress(buffer, compressedSize, (unsigned char*)data, &written, 0);
+-                if (written != (unsigned int)(size - 3)) {
+-                    if (g_pfnAssertionFailed != 0) g_pfnAssertionFailed();
+-                }
+-                Read((unsigned char*)data + size - 3, 3);
+-                std::free(buffer);
+-            } else
+-                Read(data, size);
+-        }
+-    }
+-};
+-
++#define READ(s, n) (std::memset(out, 0x55, sizeof out), s.Get().CDataInputStream::ReadCompressed(out, n))
+ int main()
+ {
+-    unsigned char a[] = { 2, 0, 10, 20, 7, 8, 9 };          // count 2, two compressed bytes, three raw
+-    Stream s = { 0, a, sizeof a };
+-    unsigned char out[5] = { 0, 0, 0, 0, 0 };
+-    s.ReadCompressed(out, 5);
+-    if (out[0] != 11 || out[1] != 21 || out[2] != 7 || out[3] != 8 || out[4] != 9 || g_asserts != 0 || s.StreamPos != 7) {
+-        std::printf("00995fb0_TEST FAIL\n"); return 1;
+-    }
+-    unsigned char b[] = { 0xff, 0xff, 1, 0, 0, 0, 40, 5, 6, 7 };   // escaped count 1 -> one byte, size 5 expects 2: assert
+-    Stream t = { 0, b, sizeof b };
+-    s.StreamPos = 0;
+-    t.ReadCompressed(out, 5);
+-    if (out[0] != 41 || out[2] != 5 || out[4] != 7 || g_asserts != 1 || t.StreamPos != 10) {
+-        std::printf("00995fb0_TEST FAIL\n"); return 1;
+-    }
+-    unsigned char c[] = { 0, 0, 1, 2, 3 };                   // count 0: raw block
+-    Stream u = { 0, c, sizeof c };
+-    u.ReadCompressed(out, 3);
+-    if (out[0] != 1 || out[1] != 2 || out[2] != 3 || u.StreamPos != 5) { std::printf("00995fb0_TEST FAIL\n"); return 1; }
+-    u.ReadCompressed(out, 0);
+-    if (u.StreamPos != 5) { std::printf("00995fb0_TEST FAIL\n"); return 1; }
++    unsigned char out[12]; CAFile::SetErrorCallback(OnError);
++    static const unsigned char a[] = { 2, 0, 10, 20, 7, 8, 9, 99 };
++    SStream s(a, sizeof a); READ(s, 5);
++    CHECK(std::memcmp(out, "\x0b\x15\x07\x08\x09\x55", 6) == 0 && g_unpacked == 1 && g_packed == 2 && g_wanted == 5 && g_work == 0);
++    CHECK(g_errors == 0 && s.m[1] == 7 && s.m[5] == 1 && s.m[3] == reinterpret_cast<long>(a + 7) && g_overflows == 0);
++    static const unsigned char b[] = { 0xff, 0xff, 1, 0, 0, 0, 40, 5, 6, 7 };   // the long count; one byte unpacked where two are expected: an error
++    SStream t(b, sizeof b); READ(t, 5);
++    CHECK(out[0] == 41 && out[1] == 0x55 && out[2] == 5 && out[4] == 7 && g_packed == 1 && g_errors == 1 && t.m[1] == 10);
++    static const unsigned char c[] = { 0, 0, 1, 2, 3 };                          // count 0: raw
++    SStream u(c, sizeof c); READ(u, 3);
++    CHECK(std::memcmp(out, "\x01\x02\x03\x55", 4) == 0 && g_unpacked == 2 && u.m[1] == 5);
++    static const unsigned char d[] = { 0xfe, 0xff, 4, 5 };                       // any other negative count: raw as well
++    SStream v(d, sizeof d); READ(v, 2);
++    CHECK(std::memcmp(out, "\x04\x05\x55", 3) == 0 && g_unpacked == 2 && v.m[1] == 4);
++    static const unsigned char e[] = { 0, 0, 6 };                                // a size of one is read too
++    SStream y(e, sizeof e); READ(y, 1);
++    CHECK(out[0] == 6 && out[1] == 0x55 && y.m[1] == 3);
++    SStream w(a, sizeof a); READ(w, 0); READ(w, -1);                             // nothing asked: nothing read
++    CHECK(w.m[1] == 0 && w.m[5] == 8 && out[0] == 0x55 && g_unpacked == 2);
++    SStream x(a, 4); g_next = a + 4; READ(x, 5);                                 // the chunk ends behind the packed bytes
++    CHECK(std::memcmp(out, "\x0b\x15\x07\x08\x09\x55", 6) == 0 && g_overflows == 1 && x.m[1] == 7 && x.m[5] == 0 && g_errors == 1);
+     std::printf("00995fb0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/99/CDataInputStream_ReadNullTerminatedWString_00994d20_test.cpp b/rebuild/tests/00/99/CDataInputStream_ReadNullTerminatedWString_00994d20_test.cpp
+index 165e2d1d44..e4ca4be170 100644
+--- a/rebuild/tests/00/99/CDataInputStream_ReadNullTerminatedWString_00994d20_test.cpp
++++ b/rebuild/tests/00/99/CDataInputStream_ReadNullTerminatedWString_00994d20_test.cpp
+@@ -1,42 +1,36 @@
+-// Behaviour test for 0x00994d20 CDataInputStream::ReadNullTerminated(W)String: characters of 2 byte(s) are appended until a zero
+-// one; the stream position advances past the terminator, and a short chunk is served by the overflow reader.
++// Behaviour test for CDataInputStream::ReadNullTerminatedWString (0x00994D20); runs the row's own code: 16-bit characters are appended up to a zero one,
++// which is read too; characters behind the current chunk come from the overflow reader; the text is returned as a copy and the local one destroyed.
++#include "../src/compiled/00/99/CDataInputStream_ReadNullTerminatedWString_00994d20.cpp"      // the row's own code
+ #include <cstdio>
+ #include <cstring>
+-typedef unsigned short TChar;
+-struct CString {
+-    TChar m_text[64]; int m_len;
+-    CString() : m_len(0) { m_text[0] = 0; }
+-    CString& operator+=(TChar c) { m_text[m_len++] = c; m_text[m_len] = 0; return *this; }
++#include <cstdlib>
++static long g_overflows; static const unsigned char* g_next;       // the source behind the current chunk
++void CDataInputStream::ReadWithSrcChunkOverflow(unsigned char* to, long size) { ++g_overflows; std::memcpy(to, g_next, size); g_next += size; StreamPos += size; }
++struct SStream {                                            // the six dwords of the object: table, position, size, source, chunk position, bytes left
++    long m[6];
++    SStream(const void* source, long size) { std::memset(m, 0, sizeof m); m[2] = m[5] = size; m[3] = reinterpret_cast<long>(source); }
++    CDataInputStream& Get() { return reinterpret_cast<CDataInputStream&>(*this); }
+ };
+-static int g_overflow = 0;
+-struct CStream {
+-    unsigned int StreamPos; const unsigned char* CurrentSourcePtr; int SourceChunkBytesRemaining;
+-    const unsigned char* m_next;
+-    void ReadWithSrcChunkOverflow(unsigned char* buffer, int size) { ++g_overflow; std::memcpy(buffer, m_next, size); m_next += size; StreamPos += size; }
+-    static bool IsValidPosition(long long p) { return p >= 0 && p <= 0x7fffffff; }
+-    void Read(void* buffer, int size)
++#define CHECK(x) if (!(x)) { std::printf("00994d20 FAIL: %s\n", #x); return 1; }
++static wchar_t g_text[2][16]; static int g_length[2], g_used, g_built, g_copied, g_destroyed; static CWideString* g_object[2];
++static int Find(const void* p) { return p == g_object[0] ? 0 : 1; }
++CWideString::CWideString() { ++g_built; g_length[g_used] = 0; g_object[g_used++] = this; }
++CWideString::CWideString(const CWideString& other) { int f = Find(&other); ++g_copied; std::memcpy(g_text[g_used], g_text[f], sizeof g_text[0]); g_length[g_used] = g_length[f]; g_object[g_used++] = this; }
++CWideString::~CWideString() { ++g_destroyed; }
++const CWideString& CWideString::operator+=(wchar_t character) { int f = Find(this); g_text[f][g_length[f]++] = character; return *this; }
++int main()
++{
++    static const wchar_t a[] = { L'A', 0x0142, L'C', 0, L'x' }; SStream s(a, sizeof a);
+     {
+-        long long np = (long long)(unsigned int)(StreamPos + size);
+-        if (!IsValidPosition(np)) return;
+-        if (SourceChunkBytesRemaining >= size) {
+-            std::memcpy(buffer, CurrentSourcePtr, size);
+-            CurrentSourcePtr += size; SourceChunkBytesRemaining -= size; StreamPos += size;
+-        } else ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
++        CWideString r = s.Get().CDataInputStream::ReadNullTerminatedWString();
++        CHECK(g_built == 1 && g_copied == 1 && g_destroyed == 1 && g_object[1] == &r);
++        CHECK(g_length[1] == 3 && g_text[1][0] == L'A' && g_text[1][1] == 0x0142 && g_text[1][2] == L'C' && s.m[1] == 8 && s.m[5] == 2 && g_overflows == 0);
+     }
+-    CString ReadNullTerminated()
++    static const wchar_t b[] = { L'Q', L'R', 0 }; SStream t(b, 3); g_next = reinterpret_cast<const unsigned char*>(b + 1); g_used = 0;   // one character and a half in the chunk
+     {
+-        CString text;
+-        for (;;) { TChar c; Read(&c, 2); if (c == 0) break; text += c; }
+-        return text;
++        CWideString r = t.Get().CDataInputStream::ReadNullTerminatedWString();
++        CHECK(g_length[1] == 2 && g_text[1][0] == L'Q' && g_text[1][1] == L'R' && g_overflows == 2 && t.m[1] == 6 && t.m[5] == 1);
+     }
+-};
+-int main()
+-{
+-    TChar chunk[3] = { 'A', 'B', 'C' };
+-    TChar rest[2] = { 'D', 0 };
+-    CStream s; s.StreamPos = 0; s.CurrentSourcePtr = (const unsigned char*)chunk; s.SourceChunkBytesRemaining = sizeof(chunk); s.m_next = (const unsigned char*)rest;
+-    CString r = s.ReadNullTerminated();
+-    if (r.m_len != 4 || r.m_text[0] != 'A' || r.m_text[3] != 'D' || g_overflow != 2 || s.StreamPos != 5 * 2) { std::printf("00994d20_TEST FAIL\n"); return 1; }
+     std::printf("00994d20_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
 +}

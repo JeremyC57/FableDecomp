@@ -1,0 +1,9 @@
+00c102b0 ?OnRightUnclicked@CClickable@@QAEXXZ ?ValidateAllItems@CItemDispatcher@@QAEXXZ
+00c10790 ?CallSlot3_00c10790@@YGXPAUIObject@@@Z ?Visit@CValidateKeyedItems@@UAEXPAUCListItem@@@Z
+00c107c0 ?CallSlot3_00c107c0@@YGXPAUIObject@@@Z ?Visit@CValidateHashedItems@@UAEXPAUCListItem@@@Z
+00c107a0 ??1T@@QAE@XZ ??1CValidateKeyedItems@@UAE@XZ
+00c107d0 ??1T@@QAE@XZ ??1CValidateHashedItems@@UAE@XZ
+00c107e0 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z ??_GCValidateKeyedItems@@UAEPAXI@Z
+00c10800 ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z ??_GCValidateHashedItems@@UAEPAXI@Z
+00c10400 ?RunAllItems@CItemDispatcher@@QAEXXZ ?RunAllItems@CItemDispatcher@@QAEXXZ
+00c10770 ??1CCollectAllItems@@UAE@XZ ??1CCollectAllItems@@UAE@XZ

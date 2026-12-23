@@ -99,3 +99,6 @@
 - LINK_DUPLICATES.tsv done (32 names, none reached, control ok). Extras all delivered. Wait for the third link request / next snapshot (then 397f976288 CharString check).
 - NEW: main orders the THIRD LINK (origin/FullDecomp now, carry.sh, chain, link to lanes/LK2/exe_third, keep exe_second; 2 compile jobs, nice; check 3 texts PC_RING..; row_data --all; CharString 397f976288; report by SubagentHandback: sha256, map, rows.tsv, counts vs second link).
 - 09:3x root moved to 83b8c40e2a; carry4.sh (lp1+wt_census -> lp4), log carry4.log; then chain on out4, exe -> exe_third
+- third.sh waits for carry4 and then runs chain (out4) and link (exe_third), log third.log
+- 10:20 exe_third linked, EXE OK 0 errors. Now row_data --all, texts, CharString, counts, exetests, report.
+- 10:3x third link done: exe_third/build.exe sha d8e42e38ff89, 0 errors, row_data 0 differences, texts right, CharString row at 0042A990 (nothing in retail calls it). Final report by SubagentHandback. root worktree kept at 83b8c40e2a.
