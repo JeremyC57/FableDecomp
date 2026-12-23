@@ -390,6 +390,8 @@ step 4p
 python3 $KT/einit_proc_anchor.py $NR $L || stop "einit proc anchors (EINIT_PROC.txt, EINIT_THUNKS.txt): a line the objects or tables do not bear out"
 step 5
 # 5. pk_all
+# PK_LEAF_INDEX (2026-12-23): the names of the landed rows without a self_symbols line, read once for this gate (after steps 1-4 wrote the kit's texts)
+export PK_LEAF_INDEX=$PWD/$L/pk_leaf_index.tsv; case $L in /*) PK_LEAF_INDEX=$L/pk_leaf_index.tsv;; esac; rm -f $PK_LEAF_INDEX
 # PK_DEBT (EXTRA_RULES 2026-11-24, extended to respells / header ports by the 2026-12-15 ruling): a gained NEQ copy listed for this address is
 # excused only when tools/comdat_cmp.py finds it object-identical (selection, size, bytes, relocation symbols) to the HEAD emitter's copy
 pkdebt() { [ -s $NR/PK_DEBT.tsv ] || return 0; : > $L/pk/gained_$1.kept; while IFS=$'\t' read t sym; do e=$(awk -F'\t' -v a=$1 -v s="$sym" '$1""==a"" && $2==s{print $3}' $NR/PK_DEBT.tsv | head -1)
