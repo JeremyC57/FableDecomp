@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00bdf6d0	B6	self	self	hand_port	?RenderUpdate@CLocalDetailPrimitiveBase@@UAEXABVCEngineCamera@@_NKPBVCLocalDetailObjectCollectionType@@M@Z	00bdf6d0	
+00bdf720	B6	self	self	hand_port	??_GCLocalDetailPrimitiveBase@@UAEPAXI@Z	00bdf720	
+00bdfd60	B6	self	self	hand_port	??_GCLocalDetailPrimitiveMesh@@UAEPAXI@Z	00bdfd60	

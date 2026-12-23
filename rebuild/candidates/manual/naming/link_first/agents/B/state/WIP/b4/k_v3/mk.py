@@ -1,5 +1,7 @@
 import re
 B='/opt/fable_lane/p9_b4/'; W=B+'w2/'
+D='class %s;'
+D='class %s;'; P=''
 exec(open(B+'k_v3/src1.py').read().split("LEN={")[0].split("# type, clear")[1].split('\n',1)[1])
 V=lambda t: 'std::vector<%s%s>'%(t,' ' if t.endswith('>') else '')
 R={}

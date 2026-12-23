@@ -1,0 +1,55 @@
+005f79bd new MATCH | head MATCH | flags  | NEQ gained - | NEQ kept 0 
+005f7c13 new MATCH | head MATCH | flags  | NEQ gained - | NEQ kept 0 
+005f8220 new MATCH | head MATCH | flags  | NEQ gained - | NEQ kept 0 
+004cfa10 new MATCH | head MATCH | flags  | NEQ gained - | NEQ kept 0 
+004cfa70 new MATCH | head MATCH | flags  | NEQ gained - | NEQ kept 0 
+00593800 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+0059382b new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+005924d0 new MATCH | head MATCH | flags  | NEQ gained - | NEQ kept 0 
+005924f4 new MATCH | head MATCH | flags  | NEQ gained - | NEQ kept 0 
+0057f658 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+0057f683 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+005f9495 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+005f9633 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+004d1360 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+00594d36 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+00593f39 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+00580a7b new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+006cac20 new MATCH | head MATCH | flags  | NEQ gained - | NEQ kept 0 
+009ca530 new MATCH | head MATCH | flags  | NEQ gained - | NEQ kept 0 
+009cac00 new MATCH | head MATCH | flags  | NEQ gained - | NEQ kept 0 
+009c9cc0 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+009ca190 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+009f6c00 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+009f6c90 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+009f6e00 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+006d3770 new RELOCATION_MATCH | head RELOCATION_MATCH | flags /O2 /Oy /W3 /Gr | NEQ gained - | NEQ kept 0 
+006d37b0 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+006fb1c0 new RELOCATION_MATCH | head RELOCATION_MATCH | flags /O2 /Oy /W3 /Gr | NEQ gained - | NEQ kept 0 
+006fb200 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+0086ab10 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+0086ab50 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+0076f780 new MATCH | head MATCH | flags  | NEQ gained - | NEQ kept 0 
+0076f7d0 new MATCH | head MATCH | flags  | NEQ gained - | NEQ kept 0 
+0076f700 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+0076f740 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+006cb010 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+009cb5c0 new RELOCATION_MATCH | head RELOCATION_MATCH | flags /O2 /Oy /W3 /Gr | NEQ gained - | NEQ kept 0 
+009cad20 new RELOCATION_MATCH | head RELOCATION_MATCH | flags /O2 /Oy /W3 /Gr | NEQ gained - | NEQ kept 0 
+009f6ed0 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+006d4680 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+006d4750 new RELOCATION_MATCH | head RELOCATION_MATCH | flags /O2 /Oy /W3 /Gr | NEQ gained - | NEQ kept 0 
+006fc130 new RELOCATION_MATCH | head RELOCATION_MATCH | flags /O2 /Oy /W3 /Gr | NEQ gained - | NEQ kept 0 
+0086d370 new RELOCATION_MATCH | head RELOCATION_MATCH | flags /O2 /Oy /W3 /Gr | NEQ gained - | NEQ kept 0 
+007700d0 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+007704a0 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+009efa50 new RELOCATION_MATCH | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+005657c0 new DIFFER(81v78) | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+00566430 new DIFFER(83v82) | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+00567350 new DIFFER(49v51) | head RELOCATION_MATCH | flags  | NEQ gained - | NEQ kept 0 
+00568fc0 new RELOCATION_MATCH | head RELOCATION_MATCH | flags /O2 /Oy /W3 /Gr | NEQ gained - | NEQ kept 0 
+0086d530 new RELOCATION_MATCH | head RELOCATION_MATCH | flags /O2 /Oy /W3 /Gr | NEQ gained - | NEQ kept 0 
+0086d870 new DIFFER(67v66) | head RELOCATION_MATCH | flags  | NEQ gained ['??0?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearance'] | NEQ kept 0 
+0086d8c0 new DIFFER(67v63) | head RELOCATION_MATCH | flags  | NEQ gained ['??0?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearance'] | NEQ kept 0 
+0086e3b0 new RELOCATION_MATCH | head RELOCATION_MATCH | flags /O2 /Oy /W3 /Gr | NEQ gained - | NEQ kept 0 
+0086e4b0 new RELOCATION_MATCH | head RELOCATION_MATCH | flags /O2 /Oy /W3 /Gr | NEQ gained - | NEQ kept 0 

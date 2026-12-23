@@ -1,0 +1,55 @@
+#include <cstdio>
+
+struct CTextureRenderer {
+    void* vftable;
+    int destroyed;
+};
+
+static int g_freed = 0;
+static CTextureRenderer* g_last_dtor = 0;
+
+void __fastcall CTextureRenderer_dtor(CTextureRenderer* renderer)
+{
+    g_last_dtor = renderer;
+    renderer->destroyed = 1;
+}
+
+void operator delete(void* p)
+{
+    g_freed = 1;
+    (void)p;
+}
+
+void* __fastcall CTextureRenderer_scalar_deleting_destructor(CTextureRenderer* renderer, int edx_unused, unsigned int flags)
+{
+    CTextureRenderer_dtor(renderer);
+    if (flags & 1)
+        operator delete(renderer);
+    return renderer;
+}
+
+int main()
+{
+    CTextureRenderer a;
+    a.destroyed = 0;
+    g_freed = 0;
+    g_last_dtor = 0;
+    void* r = CTextureRenderer_scalar_deleting_destructor(&a, 0, 0);
+    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+        std::printf("FAIL no-free path\n");
+        return 1;
+    }
+
+    CTextureRenderer b;
+    b.destroyed = 0;
+    g_freed = 0;
+    g_last_dtor = 0;
+    void* r2 = CTextureRenderer_scalar_deleting_destructor(&b, 0, 1);
+    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+        std::printf("FAIL free path\n");
+        return 1;
+    }
+
+    std::printf("CLandscapeBackgroundPatch_00a3bdc0_TEST PASS\n");
+    return 0;
+}

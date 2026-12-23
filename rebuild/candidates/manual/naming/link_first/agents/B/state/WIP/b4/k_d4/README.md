@@ -58,6 +58,7 @@ Three new headers: engine/CEnumPins.h, engine/CMemAllocator.h (with CBaseAllocat
 **The lock's destructor (0x00CA48C0) and 0x00CA98E0.** 0x00CA48C0 was landed as ~CScopedSectionLock, a descriptive name; its own vendor proof says ??1CAutoLock@@QAE@XZ. Nothing but unwind funclets jumps to it. Two of the kit's funclets, 0x01216AD0 and 0x01216AD8, name it ~CAutoLock, and the funclet 0x01216D00 named it ~CAutoLock_00ca98e0, so the address would have had three names.
 0x00CA48C0 now includes 0x00CA6A30, whose object emits it (Option S, as the constructor 0x00CA48A0 does with 0x00CA7210). It keeps its Leaf, Retail, Vendor-proof, Library and Identity lines and its grade; `logs/lib_verify_00ca48c0.txt` proves the vendor claim again. It goes from strong to pick-any.
 0x00CA98E0, CDynamicOutputPin::StartUsingOutputPin, had local models of the class and of the lock. It uses engine/CDynamicOutputPin.h as that header is. Its call to 0x00CB0BC0 gets the vendor object's name, ?AmGetLastErrorToHResult@@YGJXZ, instead of LastErrorToHResult_00ca98e0. The row 0x00CB0BC0 itself is landed as _AmGetLastErrorToHResult@0 and is not in this kit (see Left). 0x01216D00 includes 0x00CA98E0 and gets comment lines only.
+One funclet still uses the old name: 0x012172C0, of 0x00CAF820 (see Left).
 
 **Self lines of five funclet rows.** 0x01216AD0, 0x01216AD8, 0x01216C00, 0x01216E60 and 0x01217020 had the old names of their parents in self_symbols.tsv; the lines get the parents' new names (SELF_SYMBOLS.tsv). SELF_MULTI_OK.tsv names these pairs of a function and its funclets, and 0x00CA7210 with its two. SELF_MULTI_OK.tsv has one entry for each of five names that stand at more than one address:
 - ?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z: 0x00CA6A30 is the function, 0x01216AD0 and 0x01216AD8 its unwind funclets.
@@ -96,6 +97,7 @@ Seven deleting destructors include the unit that stores their class's table: 0x0
 
 **Left.** 0x00A3B510, the constructor of CTextureRenderer: its own model of the class declares no destructor, so its copy of ??_GCTextureRenderer destroys only the base part. If a link took that copy instead of the home's, the texture renderer would be destroyed without ~CTextureRenderer. One declaration in the row's model makes the copy equal to the home and leaves the constructor's bytes as they are (tried, not in this kit).
 0x00CB0BC0, AmGetLastErrorToHResult: landed as extern "C", while its vendor proof has the C++ name. Seven more landed rows call it under two other spellings. All of them go into the next DirectShow kit.
+0x00CAF820, landed as CLockedUpdater_00caf820::Set: its vendor proof is CCmdQueue::Run (ctlutil.cpp). It has a local lock class CScopedSectionLock, so its funclet 0x012172C0 binds 0x00CA48C0 under that old name. The class has no shared header yet; it goes into the next DirectShow kit too.
 
 **Old names in the text of other rows (RESIDUAL_OK.tsv).** The old names of 0x00CA8590 and 0x00CA8EC0 were T::Get, a text that 23 landed rows outside the kit have too. The objects of all 23 were compiled: none contains either symbol (`logs/residual_get.txt`), and reloc_bindings.tsv has no line for them.
 

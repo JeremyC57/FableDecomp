@@ -1,0 +1,17 @@
+address	name	evidence
+00454467	std::vector<CDegradableInfo>::operator=	STLport 4.6 operator= of this vector; CDegradableDef::operator= 0x00454434 calls it for Degradations (Ego_r.pdb)
+004545ca	std::vector<CDegradableInfo>::_M_clear	called only by operator= or _M_insert_overflow of this vector; CDegradableDef::operator= 0x00454434 calls it for Degradations (Ego_r.pdb)
+00456389	std::vector<CTextureReplacementDef::CEntry>::_M_clear	called only by operator= or _M_insert_overflow of this vector; CTextureReplacementDef::Copy 0x00456244 calls it for Entries (Ego_r.pdb)
+0045bbb7	std::vector<CRGBColour>::_M_clear	called only by operator= or _M_insert_overflow of this vector; def copies call it for their colour vectors (0x0046CE2D five times, 0x0045A159, 0x0082CAC0, 0x0082CD00)
+0046117a	std::vector<CReverbEnvironmentEntry>::_M_clear	called only by operator= or _M_insert_overflow of this vector; CSoundDef::operator= 0x00460A61 calls it for ReverbEnvironmentEntries (Ego_r.pdb)
+0046324a	std::vector<std::pair<EReactionSpeechType, long> >::_M_clear	called only by operator= or _M_insert_overflow of this vector; CSimVoice::operator= 0x0046313E calls it for the map Voices (Ego_r.pdb)
+004940e3	std::vector<CSubtitleRenderer::CEmbeddedHighlight>::_M_clear	called only by operator= or _M_insert_overflow of this vector; the element is that of CSubtitleRenderer::EmbeddedHighlights (Ego_r.pdb)
+004e3088	std::vector<CExplosionRing>::_M_clear	called only by operator= or _M_insert_overflow of this vector; CExplosionDef::operator= 0x004E2ECF calls it for ExplosionRings (Ego_r.pdb)
+004e5f70	std::vector<CEngineGraphic>::operator=	STLport 4.6 operator= of this vector; CReplaceableMeshDef::Copy 0x004E5F51 calls it for Meshes.Vector (Ego_r.pdb)
+004e60ca	std::vector<CEngineGraphic>::_M_clear	called only by operator= or _M_insert_overflow of this vector; CReplaceableMeshDef::Copy 0x004E5F51 calls it for Meshes.Vector (Ego_r.pdb)
+004e6f74	std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >::operator=	STLport 4.6 operator= of this vector; CHeroMorphDef::operator= 0x004E6F0B calls it at +0x28, TextureMorphs (Ego_r.pdb), whose element of 24 bytes is copied as a word and five words
+004e70c1	std::vector<std::pair<EHeroMorphType, CTextureMorphEntry> >::_M_clear	called only by operator= or _M_insert_overflow of this vector; CHeroMorphDef::operator= 0x004E6F0B calls it at +0x28, TextureMorphs (Ego_r.pdb), whose element of 24 bytes is copied as a word and five words
+004e711e	std::vector<std::pair<EHeroMorphType, CParticleMorphs::CEntry> >::operator=	STLport 4.6 operator= of this vector; CHeroMorphDef::operator= 0x004E6F0B calls it at +0x48 and +0x58, ParticleMorphs and IdleParticleMorphs (Ego_r.pdb); the element has 40 bytes
+004e72c8	std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >::operator=	STLport 4.6 operator= of this vector; CHeroMorphDef::operator= 0x004E6F0B calls it at +0x38, SkeletalMorphs (Ego_r.pdb), whose element of 12 bytes is copied as a word and two words
+004e740f	std::vector<std::pair<unsigned long, CSkeletalMorphs::CEntry> >::_M_clear	called only by operator= or _M_insert_overflow of this vector; CHeroMorphDef::operator= 0x004E6F0B calls it at +0x38, SkeletalMorphs (Ego_r.pdb), whose element of 12 bytes is copied as a word and two words
+004f962f	std::vector<std::pair<EAttackHistoryType, EDamageAttribute> >::_M_clear	called only by operator= or _M_insert_overflow of this vector; the element is that of CAttackHistoryCombo::AttackCombo (Ego_r.pdb)
