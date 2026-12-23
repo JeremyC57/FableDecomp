@@ -2937,3 +2937,4 @@ date	account	item	kind	status	note
 2026-12-23	B	0046fee9,0046ffd0,0057713f,00579ef5,00579f8a,00769420,00769ac0,00769c70,0076aae0,0076aec0,0076be30,0076c000,00abea40,00ac41d0	naming	claimed	B_RESIZE_1: vector resize, erase and particle sort instances
 2026-12-23	B	rebuild/include/engine/CAppearanceModifierGraphics.h	naming	claimed	B_RESIZE_1: add-only opt-in, declaration of TransferBinaryIn
 2026-12-23	B	rebuild/include/engine/C3DGroup2.h	naming	claimed	B_RESIZE_1: add-only opt-in, declaration of Resize
+2026-12-23	B	rebuild/include/engine/CEngineInternalPrimitiveSprite.h	naming	claimed	B_PRIMHANDLE_4: add-only opt-in FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_CTOR
