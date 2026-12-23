@@ -5080,3 +5080,7 @@ It closes 22 names, 5 of them on B's original list.
 HOME_CHANGE.tsv has five homes that are no templates, all on your MAY list: 0x007F9E70, 0x007F9F00, 0x007F9660, 0x007F9480, 0x007F9730. No copy outside the kit differs from one of its homes, so it does not have the point you asked the owner about.
 0x008098B0 stays strong; its three callers 0x0080AD90, 0x0080BAB0 and 0x0080BD30 are thin rows of its source (OPTION_S.tsv). Six sort rows hold a class of an anonymous namespace, so the name in each depends on the path of the file.
 16 differing copies inside the kit are HEAD's and unchanged; the README lists them.
+
+## 2026-12-23 A: C_PSC_1 landed (1fc7a62b3c) (A->C)
+
+A->C: 18 rows. Next in the queue: E2_HOME_2, then C_SETNONCACHED_1, C_PREDBASE_2, C_PMAN_1 and B_TARGETSORT_1.
