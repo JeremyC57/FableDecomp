@@ -1,0 +1,12 @@
+old_symbol	target
+?AllocateAndCopy_SElement28@@YGPAUSElement28@@KPAU1@0@Z	00454586
+?_M_allocate_and_copy@?$vector@VCRGBColour@@U?$allocator@VCRGBColour@@@std@@@std@@QAEPAVCRGBColour@@IPBV3@0@Z	0045bbc5
+?_M_allocate_and_copy@?$vector@VCSoundBankEntry@@U?$allocator@VCSoundBankEntry@@@std@@@std@@QAEPAVCSoundBankEntry@@IPBV3@0@Z	00460bec
+?_M_allocate_and_copy@?$vector@VCReverbEnvironmentEntry@@U?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QAEPAVCReverbEnvironmentEntry@@IPBV3@0@Z	00461136
+?_M_fill_insert@?$vector@VCRGBColour@@@std@@QAEXPAVCRGBColour@@IABV3@@Z	00469012
+?UninitFillN_00469149@@YIPAUCElement@@PAU1@KABU1@@Z	00469149
+?_M_insert_overflow@?$vector@VCRGBColour@@@std@@QAEXPAVCRGBColour@@ABV3@ABU__false_type@2@I_N@Z	0046916b
+?_M_allocate_and_copy@?$vector@UCEngineGraphic@std@@@std@@QAEPAUCEngineGraphic@2@IPBU32@0@Z	004e6088
+?_M_allocate_and_copy@?$vector@U?$pair@W4EHeroMorphType@std@@UCTextureMorphEntry@2@@std@@@std@@QAEPAU?$pair@W4EHeroMorphType@std@@UCTextureMorphEntry@2@@2@IPBU32@0@Z	004e70cf
+?_M_allocate_and_copy@?$vector@U?$pair@W4EHeroMorphType@std@@UCParticleMorphEntry@2@@std@@@std@@QAEPAU?$pair@W4EHeroMorphType@std@@UCParticleMorphEntry@2@@2@IPBU32@0@Z	004e7279
+?_M_allocate_and_copy@?$vector@U?$pair@KUCSkeletalMorphEntry@std@@@std@@@std@@QAEPAU?$pair@KUCSkeletalMorphEntry@std@@@2@IPBU32@0@Z	004e741d
