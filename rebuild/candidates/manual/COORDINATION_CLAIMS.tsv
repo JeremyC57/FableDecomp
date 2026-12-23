@@ -2895,3 +2895,4 @@ date	account	item	kind	status	note
 2026-12-23	B	00c33590,00c1c700	naming	released	to A (GEN6): the CODA global kit; research sheet CODA_OUTPUTCONFIG
 2026-12-23	B	00c3ea60,00c3ea80,00c59960,00c599c0	naming	released	to A (GEN6), with 00c33590 and 00c1c700
 2026-12-23	B	00460aca,00460d75,00460eb5	naming	claimed	B_VECCLEAR_3: assignments CSoundDef::operator= calls, and their _M_clear
+2026-12-23	B	00cd4450,00cd4470,00d08790,00d51520,00d56790,00d83fa0,00db5330,00de6c20,00deb280,00df2f90,00e02e50,00e0f8a0,00e10e60,00e11670,00e7c8e0,00d00050,00d8fa30,00daabd0,00e5d110,00e96110,00e9fba0,00ea0b10	naming	claimed	B_CTIMER_1: one constructor and destructor of CTimer instead of 13 strong copies
