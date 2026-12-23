@@ -1,0 +1,2 @@
+start	length	name	evidence
+00401620	5	CAFile::~CAFile	C_CAFILE_1: jmp 0x0099A300 (~CBaseClassNonCopyable) between int3 padding, inside the manifest gap after 0x004014A0; the run 0x00401600..0x00401660 is main.obj's run of CAFile / CDiskFileWin32 inline functions in FableWin.pdb (procs 54..63)
