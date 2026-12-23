@@ -1906,3 +1906,8 @@ stays in step 7c; in LEAFEQ.tsv it is a stop. The parent's map lines count for t
 - `LEAFEQ_SITE.tsv` (address, section, offset, head_name, new_name): one relocation in a funclet of the row's parent whose old name stood for two retail functions; the target is decoded from Fable.exe.
   (Coordinator, 2026-12-22: also in another funclet of the same parent, because all of them share one `.text$x` and each funclet row compares it whole. The proof is the same at that place: opcode, place and target read in the exe. Never in the handler.)
 Details: `rebuild/candidates/manual/naming/link_first/agents/B/tools/funclet_eh/README.md`; tests: `naming_batch/test_leafeq_eh.py`.
+
+## 2026-12-23 coordinator: filling the orphan cache after a restart
+Gate step 3d (orphan_check.py) compiles every candidate row once when `$S/orphan_cache` is empty: B_REFPAIRS_1 had 28,228 candidates, about 80 minutes. `link_first/coordinator/orphan_warm.py OBJDIR compare`,
+then `fill`, takes the names from the objects of a snapshot build (`link_first/probe/build_objs.py`) instead. Run it in the tree the objects were built from. The key is the gate's own, computed with
+orphan_check.py's own functions, so a row that differs in the gate's tree is still compiled there. `compare` must show 0 DIFF first (2026-12-23: 4,559 rows, 0).
