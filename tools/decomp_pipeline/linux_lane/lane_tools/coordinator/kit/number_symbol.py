@@ -9,6 +9,14 @@ A line is accepted (accept) only when
   4. the symbol has one address in reloc_bindings.tsv after the kit, and it is the number;
   5. the symbol is an undefined external of the new object, or a constant the object defines itself: then its section is initialised, read-only and no
      code, nothing in the constant is relocated, Fable.exe keeps it in a read-only section, and all its bytes are equal there (first 0x00C1C220).
+  5b. or a class table (??_7) the object defines itself, only with leafeq --class-table VERDICT, the output of coordinator/vtgate2.py for the row's new object
+     (land_check step 6). The verdict ends with GATE2 OK, so every table of the object was found and proven; one line of it names the table, at the number,
+     with our count of slots, OK and no open note. The row has no line in the kit's VT_ACCEPT.tsv. The section is initialised, read-only and no code, and
+     every word of the table is a DIR32 slot without an addend, so no byte stands outside the slots. That each slot goes to retail's function and
+     that the table ends where retail's ends is vtgate2's own check. Without --class-table such a symbol is refused.
+     Owner, 2026-12-23: "Allow class table if you are pretty sure retail did it that way". So the line needs the fifth column, evidence: the address of the
+     deleting destructor in Fable.exe that calls the row (deleting_destructor: every instruction is compared). The new source writes the row as a destructor
+     (??1), and the number is the operand of a store into the object (store). No other proof is known to this tool; every other form is refused.
 An accepted place is taken out of the comparison (HEAD's field is read as zero with that relocation); everything else is compared by leafeq as always.
 Never with leafeq --eh: an EH funclet row takes no line. Anonymous-namespace hashes are not compared (objeq_rename.N).
 The builder (naming_batch/respell_batch.py) and the gate (land_check step 7d) use the same functions. Commands:
@@ -20,20 +28,24 @@ import os, re, struct, sys
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 from objeq_rename import N
 from leafeq_site import bindings, retail
+EVIDENCE = 'evidence'   # the optional fifth column: only for a class table, and then required
 FILE, HEAD, DIR32 = 'NUMBER_SYMBOL.tsv', ['address', 'offset', 'number', 'symbol'], 6
+class Line(tuple): evidence = ''   # (address, offset, number, symbol)
 def read(kit):
     """([(address, offset, number, symbol)], errors) of the kit's file; no file is no line"""
     p = os.path.join(kit, FILE)
     if not os.path.exists(p): return [], []
     L = open(p, encoding='utf-8').read().splitlines(); out, bad = [], []
-    if not L or L[0].split('\t') != HEAD: bad.append('%s: the header is not %s' % (FILE, ', '.join(HEAD)))
+    if not L or L[0].split('\t') not in (HEAD, HEAD + [EVIDENCE]): bad.append('%s: the header is not %s' % (FILE, ', '.join(HEAD)))
     for l in L[1:]:
-        q = [x.strip() for x in l.split('\t')]
+        q = [x.strip() for x in l.split('\t')]; e = q.pop() if len(q) == 5 and L[0].split('\t')[4:] == [EVIDENCE] else ''
         if len(q) != 4 or not re.fullmatch('[0-9a-f]{8}', q[0]) or not re.fullmatch('(0x)?[0-9a-f]+', q[1]) or not re.fullmatch('[0-9a-f]{8}', q[2]) or not q[3] or ' ' in q[3]:
             bad.append('%s: not a line of address, offset, number, symbol: %s' % (FILE, l[:160])); continue
         x = (q[0], int(q[1], 16), q[2], N(q[3]))
         if any(y[0] == x[0] and abs(y[1] - x[1]) < 4 for y in out): bad.append('%s: two lines for one place: %s +0x%x' % (FILE, x[0], x[1]))
-        out.append(x)
+        if x[3].startswith('??_7') and not re.fullmatch('[0-9a-f]{8}', e): bad.append('%s: %s +0x%x: a class table needs the evidence column: the deleting destructor in Fable.exe that calls the row' % (FILE, x[0], x[1]))
+        if e and not x[3].startswith('??_7'): bad.append('%s: %s +0x%x: the evidence column is for a class table only' % (FILE, x[0], x[1]))
+        x = Line(x); x.evidence = e; out.append(x)
     return out, bad
 def options(kit, row, exe, table, eh=''):
     """(the leafeq options of the row, reason): [] when the file does not name it"""
@@ -49,6 +61,37 @@ def writable(exe, va):
         vs, v, rs, _ = struct.unpack_from('<IIII', d, pe + 24 + op + 40 * i + 8)
         if v <= r < v + max(vs, rs): return bool(struct.unpack_from('<I', d, pe + 24 + op + 40 * i + 36)[0] & 0x80000000)
     return True
+def deleting_destructor(exe, ev, row, table):
+    """True when the 30 bytes at ev are VC7.1's scalar deleting destructor whose first call goes to the row and whose second goes to operator delete"""
+    c = retail(exe, ev, 30); b = bindings(table).get('??3@YAXPAX@Z', ())
+    if not c or len(c) != 30 or c[:4] + c[8:17] + c[21:] != bytes.fromhex('568bf1e8' 'f644240801740956e8' '83c4048bc65ec20400'): return False
+    f = lambda k: '%08x' % ((ev + k + 4 + struct.unpack_from('<i', c, k)[0]) & 0xffffffff)
+    return f(4) == row and f(17) in b
+def store(exe, at):
+    """True when the four bytes at `at` are the operand of `mov dword ptr [reg + d], imm32` (C7 /0; no scaled index, no plain address)"""
+    for k, md in ((2, 0), (3, 1), (6, 2)):
+        c = retail(exe, at - k, 2)
+        if c and len(c) == 2 and c[0] == 0xc7 and c[1] >> 3 == md << 3 and c[1] & 7 not in ((4, 5) if md == 0 else (4,)): return True
+    return False
+def class_table(secs, syms, y, exe, va, vt, kit, row, at, ev, nl, table):
+    """(what to print, reason) for a class table y that the new object defines itself; vt: the file with vtgate2's output for that object"""
+    s = secs[y['sec'] - 1]; a = y['value']; name = N(y['name'])
+    if not re.fullmatch(r'\?\?1[^@?].*', nl): return '', 'the new source does not write the row as a destructor: %s' % nl[:120]
+    if not store(exe, at): return '', 'Fable.exe does not store the number into an object there'
+    if not re.fullmatch('[0-9a-f]{8}', ev) or not deleting_destructor(exe, int(ev, 16), row, table): return '', 'Fable.exe has no deleting destructor at 0x%s that calls the row' % (ev or '?')
+    if not vt or not os.path.exists(vt): return '', 'the new object defines this class table, and there is no verdict of vtgate2 (--class-table)'
+    if s['ch'] & 0xa0000020 or not s['ch'] & 0x40: return '', 'the class table does not stand in a read-only section of initialised data'
+    e = min([z['value'] for z in syms.values() if z['sec'] == y['sec'] and z['value'] > a] + [s['size']]); n = (e - a) // 4
+    if n < 1 or (e - a) % 4 or sorted((o, t) for o, _, t in s['rel'] if a - 4 < o < e) != [(a + 4 * i, DIR32) for i in range(n)]: return '', 'the class table has bytes that are no slot'
+    if s['raw'][a:e] != bytes(e - a): return '', 'a slot of the class table holds an addend'
+    if writable(exe, va): return '', 'Fable.exe has the class table in a section that can be written'
+    p = os.path.join(kit, 'VT_ACCEPT.tsv')
+    if os.path.exists(p) and any(l.split('\t')[0].strip().lower() == row for l in open(p, encoding='utf-8')): return '', 'the row has a line in VT_ACCEPT.tsv: its class tables are not proven slot by slot'
+    t = [l.split() for l in open(vt, encoding='utf-8', errors='replace') if l.strip()]
+    if not t or t[-1] != ['GATE2', 'OK']: return '', 'vtgate2 does not end with GATE2 OK for this object'
+    w = [q[2:] for q in t if len(q) > 2 and N(q[1]) == name and q[2] == 'retail']
+    if w != [['retail', '%08x' % va, 'slots', str(n), 'OK', 'notes', '0']]: return '', 'vtgate2 does not prove this class table at 0x%08x with %d slots and no note: %s' % (va, n, '; '.join(' '.join(q)[:120] for q in w) or 'no line')
+    return ', a class table of the object: %d slots, vtgate2 OK, deleting destructor 0x%s' % (n, ev), ''
 def constant(secs, syms, y, exe, va):
     """(what to print, reason) for a symbol y that the new object defines itself: only a constant with Fable.exe's bytes"""
     s = secs[y['sec'] - 1]; a = y['value']
@@ -65,7 +108,7 @@ def constant(secs, syms, y, exe, va):
 def start(secs, syms, leaf):
     """(section number, place) of the leaf"""
     d = [y for y in syms.values() if N(y['name']) == leaf and y['sec'] > 0]; assert len(d) == 1, (leaf, len(d)); return d[0]['sec'], d[0]['value']
-def accept(kit, row, exe, table, h, n, hl, nl):
+def accept(kit, row, exe, table, h, n, hl, nl, vt=''):
     """({(HEAD offset, new offset): symbol}, lines to print, errors) for the row. h, n: objeq_rename.coff of HEAD's and the new object; hl, nl: the leaves"""
     L, bad = read(kit); L = [x for x in L if x[0] == row]; ok, out = {}, []
     if not L: return ok, out, bad
@@ -73,7 +116,8 @@ def accept(kit, row, exe, table, h, n, hl, nl):
     def end(o, k, a): return min([y['value'] for y in o[1].values() if y['sec'] == k and y['value'] > a and y['cls'] in (2, 3) and y['name'][:1] not in '.$'] + [o[0][k - 1]['size']])
     def near(o, k, p): return [(q, t, o[1][i]) for q, i, t in o[0][k - 1]['rel'] if abs(q - p) < 4]
     he, ne = end(h, hk, ha), end(n, nk, na)
-    for _, off, num, sym in L:
+    for x in L:
+        _, off, num, sym = x; ev = x.evidence
         w = []; v = int(num, 16); hp, np = ha + off, na + off
         if hp + 4 > he or np + 4 > ne: bad.append('%s: %s +0x%x: outside the row\'s function' % (FILE, row, off)); continue
         if h[0][hk - 1]['raw'][hp:hp + 4] != struct.pack('<I', v): w.append('HEAD\'s object does not hold 0x%s there' % num)
@@ -87,7 +131,7 @@ def accept(kit, row, exe, table, h, n, hl, nl):
         elif N(r[0][2]['name']) != sym: w.append('the new object names %s there, not %s' % (N(r[0][2]['name']), sym))
         else:
             y = r[0][2]
-            if y['sec'] > 0: note, why = constant(*n, y, exe, v)
+            if y['sec'] > 0: note, why = class_table(*n, y, exe, v, vt, kit, row, int(row, 16) + off, ev, nl, table) if sym.startswith('??_7') else constant(*n, y, exe, v)
             else: why = '' if (y['sec'], y['value'], y['cls']) == (0, 0, 2) else 'the symbol is no undefined external of the new object (an absolute, common or weak one)'
             if why: w.append('%s: %s' % (sym, why))
         if n[0][nk - 1]['raw'][np:np + 4] != bytes(4): w.append('the field of the new object holds an addend')
@@ -113,7 +157,7 @@ def used(kit, logs):
     for row, off, num, sym in L:
         t = rd(logs, 'LEAFEQ_%s.txt' % row).splitlines(); p = 'LEAFEQ_NUMBER_SYMBOL %s +0x%x: 0x%s -> %s' % (row, off, num, sym)
         if row not in rows: bad.append('%s: %s is no row of the kit (rows.txt)' % (FILE, row))
-        elif sum(l == p or l.startswith(p + ', a constant of the object: ') for l in t) != 1 or not t[-1].startswith('LEAFEQ PASS ('): bad.append('%s: %s +0x%x: the line was not used' % (FILE, row, off))
+        elif sum(l == p or l.startswith((p + ', a constant of the object: ', p + ', a class table of the object: ')) for l in t) != 1 or not t[-1].startswith('LEAFEQ PASS ('): bad.append('%s: %s +0x%x: the line was not used' % (FILE, row, off))
         else: k += 1
     for x in bad: print(x)
     print('%s: %d of %d lines used' % (FILE, k, len(L))); return 1 if bad else 0

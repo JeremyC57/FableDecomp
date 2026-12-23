@@ -1,6 +1,7 @@
 """namers.py (2026-12-22): which catalog rows name a function or class, for orphan_check.py and strongdef_check.py.
 
-The rows whose source names a token, or includes (directly or through other headers) a header under rebuild/include that names it. Both checks used to run
+The rows whose source names a token, or includes (directly or through other headers) a header under rebuild/include that names it, or includes the .cpp of
+such a row (thin rows, 2026-12-23). Both checks used to run
 `grep -r` over the 59,000 sources and 3,400 headers several times for every token. Here one grep reads the include lines and one grep finds all the tokens of
 a call, so prime(all tokens) followed by namers(tok) reads the tree twice in total. The answers are the old ones (test_namers.py compares them with the greps)."""
 import collections, os, re, subprocess, tempfile
@@ -40,5 +41,8 @@ class Namers:
         while new:
             new = {os.path.basename(f) for h in new for f in gh.get(h, ())} - hs; hs |= new
         for h in hs: files |= gs.get(h, set())
+        new = files   # a thin row (an EH funclet, a second function of one unit) only includes another row's .cpp: it names what that file names
+        while new:
+            new = set().union(*[gs.get(os.path.basename(f), set()) for f in new]) - files; files |= new
         self.done[tok] = set().union(*[self.bysrc.get(f, set()) for f in files]) if files else set()
         return self.done[tok]

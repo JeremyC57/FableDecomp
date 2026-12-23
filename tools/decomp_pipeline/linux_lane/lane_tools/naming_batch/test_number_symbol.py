@@ -2,6 +2,7 @@
 """test_number_symbol.py: NUMBER_SYMBOL.tsv (kit/number_symbol.py), a retail address typed in as a number that becomes a named symbol.
   A  leafeq.py --number-symbol on small COFF objects and a small image written here: one passing pair, then one change per condition, each with its reason
   C  a constant the new object defines itself (first 0x00C1C220)
+  T  a class table the new object defines itself, with vtgate2's verdict
   G  the commands land_check step 7d calls (options, grade, used), and that it calls them
   B  the builder: leafeq_plan without a pair, the table lines it adds, the same function and options as the gate
 No compiler. Run: python3 test_number_symbol.py [-v]"""
@@ -110,6 +111,66 @@ class Constant(Case):
         self.refused(self.c(ch=0xc0301040), 'can be written: a variable of its own'); self.refused(self.c(ch=0x60501020), 'not as initialised data'); self.refused(self.c(ch=0x40301080), 'not as initialised data')
         self.refused(self.c(x=exe(CNUM, rdata=0xc0000040, name='w.exe')), 'Fable.exe has it in a section that can be written')
     def test_a_relocation_in_it(self): self.refused(self.c(rel=[(4, '?Other@@3HA', 6)]), 'with a relocation inside')
+VT, VNUM, SLOTS = '??_7CItem@@6B@', '00402080', ('?a@CItem@@UAEXXZ', '?b@CItem@@UAEXXZ')
+class ClassTable(Case):
+    OK = 'n.obj %s retail %s slots 2 OK notes 0' % (VT, VNUM); DTOR, EV = '??1CItem@@QAE@XZ', '00401040'
+    STORE = b'\xc7\x01' + V(VNUM) + b'\xc3'; DEL, ODEL = '??3@YAXPAX@Z', '00401080'
+    def ddtor(self, row=ROW, dele=ODEL): e = int(self.EV, 16); r = lambda k, t: struct.pack('<i', int(t, 16) - e - k - 4); return bytes.fromhex('568bf1e8') + r(4, row) + bytes.fromhex('f644240801740956e8') + r(17, dele) + bytes.fromhex('83c4048bc65ec20400')
+    def image(self, code=None, dd=None, **k):
+        p = exe(VNUM, name='t.exe', code=self.STORE if code is None else code, **k); d = bytearray(open(p, 'rb').read()); o = 0x400 + int(self.EV, 16) - 0x401000; b = self.ddtor() if dd is None else dd; d[o:o + len(b)] = b; open(p, 'wb').write(d); return p
+    def fn(self, field, rel, leaf=LEAF): return [dict(name='.text', ch=TEXT, raw=b'\xc7\x01' + field + b'\xc3', rel=rel, sel=1)], [(leaf, 1, 0, 2, 0x20)]
+    REL = [(0, '??_R4CItem@@6B@', 6), (4, SLOTS[0], 6), (8, SLOTS[1], 6)]   # the locator, then the slots, as the compiler lays them out
+    def obj(self, ch=0x40301040, raw=bytes(12), rel=REL):
+        s, y = self.fn(bytes(4), [(2, VT, 6)], self.leaf); s.append(dict(name='.rdata', ch=ch, raw=raw, rel=list(rel), sel=2)); return s, y + [(VT, 2, 4, 2, 0)] + [(q, 0, 0, 2, 0) for q in SLOTS + ('??_R4CItem@@6B@',)]
+    def verdict(self, *l): p = os.path.join(TMP, 'vt.txt'); open(p, 'w').write('\n'.join(l) + '\n'); return p
+    def c(self, vt=None, accept=None, x=None, b=((VT, VNUM),), ev=EV, leaf=DTOR, **k):
+        self.leaf = leaf; b = tuple(b) + ((self.DEL, self.ODEL),); d = kit((ROW, '2', VNUM, VT, ev), h='\t'.join(NS.HEAD + ['evidence'])); v = self.verdict(self.OK, 'GATE2 OK') if vt is None else vt
+        if accept: open(d + '/VT_ACCEPT.tsv', 'w').write('address\tverdict\n' + accept)
+        return self.go(d, h=self.fn(V(VNUM), []), n=self.obj(**k), x=x or self.image(), b=b, opts=['--class-table', v] if v else (), leaf=leaf)
+    def test_accepted(self):
+        w = 'LEAFEQ_NUMBER_SYMBOL %s +0x2: 0x%s -> %s, a class table of the object: 2 slots, vtgate2 OK, deleting destructor 0x%s' % (ROW, VNUM, VT, self.EV); self.passes(self.c(), w); self.passes(self.c(accept='00401020\tx\n'), w)
+        self.passes(self.c(vt=self.verdict(self.OK, 'n.obj ??_7Other@@6B@ retail 00402100 slots 3 OK notes 1', '  2 OK 00401000 ?x@@YAXXZ NOTE unbound slot', 'GATE2 OK')), w)
+    def test_no_verdict(self):
+        for v in ('', os.path.join(TMP, 'none')): self.refused(self.c(vt=v), 'there is no verdict of vtgate2')
+    def test_the_whole_object(self):
+        for l in ((self.OK,), (self.OK, 'GATE2 BAD'), ('GATE2 OK', self.OK), ('%s retail vftable not found' % VT, 'GATE2 BAD'), (self.OK, '??_7CBase@@6B@ retail vftable not found', 'GATE2 BAD')): self.refused(self.c(vt=self.verdict(*l)), 'does not end with GATE2 OK')
+        p = os.path.join(TMP, 'vt0.txt'); open(p, 'w').close(); self.refused(self.c(vt=p), 'does not end with GATE2 OK')
+    def test_the_line_of_the_table(self):
+        for a, b in ((' OK ', ' BAD '), (VNUM, '00402084'), ('slots 2', 'slots 3'), ('notes 0', 'notes 1'), (VT, '??_7CItemX@@6B@'), ('notes 0', 'notes 0 x')): self.refused(self.c(vt=self.verdict(self.OK.replace(a, b), 'GATE2 OK')), 'vtgate2 does not prove this class table at 0x%s with 2 slots' % VNUM)
+        self.refused(self.c(vt=self.verdict(self.OK, self.OK, 'GATE2 OK')), 'does not prove this class table'); self.refused(self.c(vt=self.verdict('GATE2 OK')), 'no note: no line')
+    def test_vt_accept(self): self.refused(self.c(accept=ROW + '\tx\n'), 'a line in VT_ACCEPT.tsv')
+    def test_the_binding(self): self.refused(self.c(b=()), 'stands for no address after the kit'); self.refused(self.c(b=((VT, VNUM), (VT, OTHER))), 'stands for %s %s after the kit' % (VNUM, OTHER))
+    def test_the_section(self):
+        for ch in (0xc0301040, 0x60301040, 0x40301060, 0x40301080): self.refused(self.c(ch=ch), 'read-only section of initialised data')
+        self.refused(self.c(x=self.image(rdata=0xc0000040)), 'in a section that can be written')
+    def test_evidence_is_needed(self):
+        for e in ('', '40104', 'x', '0x401040'): r = self.c(ev=e); self.assertEqual(r[0], 1, r[1]); self.assertIn('a class table needs the evidence column', r[1])
+        d = kit((ROW, '2', VNUM, VT)); self.assertIn('a class table needs the evidence column', NS.read(d)[1][0]); self.assertIn('a class table needs', NS.options(d, ROW, 'x', 'b')[1])
+        h = '\t'.join(NS.HEAD + ['evidence']); self.assertIn('for a class table only', NS.read(kit(LINE + (self.EV,), h=h))[1][0]); self.assertEqual(NS.read(kit(LINE + ('',), h=h))[1], []); self.assertTrue(NS.read(kit(LINE + ('',)))[1])
+    def test_the_deleting_destructor(self):
+        w = 'no deleting destructor at 0x%s that calls the row' % self.EV; g = self.ddtor()
+        self.refused(self.c(x=self.image(dd=self.ddtor(row='00401014'))), w); self.refused(self.c(x=self.image(dd=self.ddtor(dele='00401084'))), w); self.refused(self.c(ev='00401041'), 'at 0x00401041'); self.refused(self.c(ev=OTHER), 'at 0x' + OTHER); self.refused(self.c(ev='00500000'), 'at 0x00500000')
+        for i in [k for k in range(30) if not 4 <= k < 8 and not 17 <= k < 21]: self.assertFalse(NS.deleting_destructor(self.image(dd=g[:i] + bytes([g[i] ^ 1]) + g[i + 1:]), int(self.EV, 16), ROW, table(((self.DEL, self.ODEL),))), i)
+        f = lambda *b: NS.deleting_destructor(self.image(), int(self.EV, 16), ROW, table(b)); self.assertTrue(f((self.DEL, self.ODEL))); self.assertFalse(f((self.DEL, OTHER))); self.assertFalse(f())
+    def test_a_destructor(self):
+        for l in ('??0CItem@@QAE@XZ', '?Get@CThing@@QAEXXZ', '??_GCItem@@UAEPAXI@Z'): self.refused(self.c(leaf=l), 'does not write the row as a destructor')
+        self.assertIn('LEAFEQ PASS (', self.c(leaf='??1COther@@UAE@XZ')[1])   # a base's table in the destructor of a derived class
+    def test_a_store(self):
+        p = lambda c: NS.store(self.image(code=c), int(ROW, 16) + len(c) - 4); n = V(VNUM)
+        for c in (b'\xc7\x01', b'\xc7\x06', b'\xc7\x41\x08', b'\xc7\x86\0\1\0\0'): self.assertTrue(p(c + n), c)
+        for c in (b'\xb8', b'\x68', b'\x90\xb8', b'\x81\x01', b'\xc7\x05\0\0\0\0', b'\xc7\x05', b'\xc7\x04\x24', b'\xc7\x04', b'\xc7\x44\x24\x08', b'\xc7\x44\x24', b'\xc7\xc1', b'\xc7\x09', b'\xc7\x49\x08', b'\xc6\x01'): self.assertFalse(p(c + n), c)
+        self.refused(self.c(x=self.image(code=b'\x90\xb8' + n + b'\xc3')), 'does not store the number into an object')
+    def test_only_slots(self):
+        R = self.REL
+        for k in (dict(rel=R[:2]), dict(rel=R[:2] + [(8, SLOTS[1], 20)]), dict(rel=R[:2] + [(7, SLOTS[1], 6)]), dict(rel=R + [(2, SLOTS[1], 6)]), dict(raw=bytes(14)), dict(raw=bytes(16)), dict(raw=bytes(4), rel=R[:1])): self.refused(self.c(**k), 'bytes that are no slot')
+        self.refused(self.c(raw=bytes(8) + b'\x04\0\0\0'), 'holds an addend')
+    def test_only_a_class_table(self):   # the verdict helps no other symbol
+        n = new(); n[0].append(dict(name='.rdata', ch=0x40301040, raw=bytes(12), rel=self.REL, sel=0)); n[1][2] = (SYM, 2, 4, 3, 0); n[1].extend((q, 0, 0, 2, 0) for q in SLOTS + ('??_R4CItem@@6B@',))
+        self.refused(self.go(n=n, opts=['--class-table', self.verdict(self.OK, 'GATE2 OK')]), 'with a relocation inside')
+    def test_used_and_gate(self):
+        d = kit((ROW, '2', VNUM, VT, self.EV), h='\t'.join(NS.HEAD + ['evidence'])); l = tempfile.mkdtemp(dir=TMP); open(l + '/LEAFEQ_%s.txt' % ROW, 'w').write('LEAFEQ_NUMBER_SYMBOL %s +0x2: 0x%s -> %s, a class table of the object: 2 slots, vtgate2 OK\nLEAFEQ PASS (x)\n' % (ROW, VNUM, VT))
+        with contextlib.redirect_stdout(io.StringIO()): self.assertEqual(NS.main(['used', d, l]), 0)
+        t = open(os.path.join(KT, 'land_check.sh'), encoding='utf-8').read(); self.assertLess(t.index('python3 $LC/vtgate2.py $o > $L/vt_$a.txt'), t.index('NS="$NS --class-table $L/vt_$a.txt"')); self.assertLess(t.index('NS="$NS --class-table $L/vt_$a.txt"'), t.index('LEQ="$LEQ $NS"'))
 class Gate(unittest.TestCase):
     def main(self, *a):
         b = io.StringIO()
@@ -136,6 +197,15 @@ class Gate(unittest.TestCase):
         self.assertIn('|| stop "leafeq $a: $NS"', g); self.assertEqual(re.findall(r'[^\n;]*\$FABLE_EXE[^\n;]*', g), [' ln -sfn "$FABLE_EXE" $L/own_leq/exe']); self.assertRegex(g, r'number_symbol\.py grade "\$\{hg:-none\}" "\$\{ng:-none\}" \$L/LEAFEQ_\$a\.txt \|\| stop '); e = g[i('done < $L/own_leq/plan.tsv'):]; self.assertIn('$KT/number_symbol.py used $NR $L', e); self.assertIn('stop "NUMBER_SYMBOL.tsv"', e)
         self.assertTrue(re.search(r"^if \[ -f \$NR/NUMBER_SYMBOL\.tsv \]; then python3 \$KT/number_symbol\.py used", e, re.M))   # also when the kit has no LEAFEQ.tsv line at all
 class Builder(unittest.TestCase):
+    def test_class_table_option(self):
+        r = tempfile.mkdtemp(dir=TMP); d = tempfile.mkdtemp(dir=TMP); [os.makedirs(r + x) for x in ('/rebuild/oracles', '/tools', '/co')]; w = lambda p, t: open(r + p, 'w').write(t); w('/rebuild/oracles/self_symbols.tsv', 's\n'); w('/rebuild/oracles/reloc_bindings.tsv', 'head\n'); w('/after', 'after\n')
+        w('/co/vtgate2.py', 'import os, sys\nE = os.environ; o = E["W"] + "/rebuild/oracles/"\nprint(*[open(p).read().strip() for p in (o + "reloc_bindings.tsv", o + "self_symbols.tsv", E["VTG_EXTRA"], E["VTG_HEAD_BINDINGS"])], sys.argv[1])\nprint("GATE2 OK")\n')
+        old = RB.ROOT, RB.CO; RB.ROOT, RB.CO = r, r + '/co'
+        try:
+            self.assertEqual(RB.class_table_option(d, ROW, 'o.obj', [(ROW, 1, NUM, NAME)], r + '/after', [], ''), [])
+            for _ in (0, 1): o = RB.class_table_option(d, ROW, 'o.obj', [(ROW, 1, NUM, NAME), (ROW, 8, VNUM, VT)], r + '/after', [(ROW, 'x')], r + '/rebuild/oracles/reloc_bindings.tsv'); self.assertEqual(o[0], '--class-table'); self.assertEqual(open(o[1]).read(), 'after s %s\tx head o.obj\nGATE2 OK\n' % ROW)
+        finally: RB.ROOT, RB.CO = old
+        self.assertEqual(open(r + '/rebuild/oracles/reloc_bindings.tsv').read(), 'head\n')   # the tree itself is not changed
     def test_plan(self):
         S = '?s@@YAXXZ'; self.assertEqual(RB.leafeq_plan([], S), (None, [])); self.assertEqual(RB.leafeq_plan([], S, True), ((S, S), [])); self.assertEqual(RB.leafeq_plan([], '', True), (None, []))
         self.assertEqual(RB.leafeq_plan([(S, 'n', dict(self='y'))], S, True), ((S, 'n'), [])); self.assertEqual(RB.leafeq_plan([('a', 'b', {})], S, True), ((S, S), [('a', 'b')]))

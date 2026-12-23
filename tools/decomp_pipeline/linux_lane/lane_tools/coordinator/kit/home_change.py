@@ -2,7 +2,8 @@
 """home_change.py <kit> <measure.tsv> <STRONGDEF.txt> : the kit file HOME_CHANGE.tsv (address, from, to, rule), one line per row whose own COMDAT selection
 changes on purpose from NODUPLICATES (a strong home) to ANY (pick-any), with the rule that allows it.
 The file only states a change; for now it may hold these rows and nothing else: the five reverb rows (EXTRA_RULES 2026-12-22: the owner lets these five
-land in the compiler-generated form, and such a function is pick-any), and 0x00C09B70 ~CItemList of kit GEN_CTR_1 (EXTRA_RULES "Inline-dtor header opt-in +
+land in the compiler-generated form, and such a function is pick-any), the four libpk item destructors (EXTRA_RULES 2026-12-23: the same answer for
+these four), and 0x00C09B70 ~CItemList of kit GEN_CTR_1 (EXTRA_RULES "Inline-dtor header opt-in +
 DEFDTOR harness home: confirmed": a user-written destructor, inline in the shared header, all copies equal).
 land_check runs this before step 7d. measure.tsv: address, HEAD object, new object, head leaf, new leaf, for the rows of the file. It stops when a
 line is malformed, names a row that is not in the kit's rows.txt, does not fit the selections measured in the two objects, or when the
@@ -11,6 +12,7 @@ import os, re, sys
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 FILE = 'HOME_CHANGE.tsv'
 MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RULES 2026-12-22, five reverb rows
+       '00c1f540', '00c1fea0', '00c1fef0', '00c202f0',   # EXTRA_RULES 2026-12-23, four libpk item destructors
        '00c09b70')   # ~CItemList, inline-dtor header opt-in with a harness home (kit GEN_CTR_1)
 NAMES = {0: 'NONE', 1: 'NODUPLICATES', 2: 'ANY', 3: 'SAME_SIZE', 4: 'EXACT_MATCH', 5: 'ASSOCIATIVE', 6: 'LARGEST'}
 def name(sel): return NAMES.get(sel, str(sel))

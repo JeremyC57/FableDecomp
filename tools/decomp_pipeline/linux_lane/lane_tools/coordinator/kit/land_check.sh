@@ -610,7 +610,7 @@ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; ln -sfn 
     if [ -n "$EH" ] && [ -f $NR/LEAFEQ_SITE.tsv ]; then git show HEAD:rebuild/oracles/reloc_bindings.tsv > $L/own_leq/bind_head.tsv || stop "reloc_bindings at HEAD"
       LEQ="$EH --site $a $L/own_leq/exe $L/own_leq/bind_head.tsv rebuild/oracles/reloc_bindings.tsv $DA"; fi
     # NUMBER_SYMBOL.tsv (address, offset, number, symbol): a retail address the row's code holds as a number becomes a named symbol (kit/number_symbol.py); no EH funclet row
-    if [ -f $NR/NUMBER_SYMBOL.tsv ]; then NS=$(python3 $KT/number_symbol.py options $NR $a $L/own_leq/exe rebuild/oracles/reloc_bindings.tsv "$EH" 2>&1) || stop "leafeq $a: $NS"; LEQ="$LEQ $NS"; fi
+    if [ -f $NR/NUMBER_SYMBOL.tsv ]; then NS=$(python3 $KT/number_symbol.py options $NR $a $L/own_leq/exe rebuild/oracles/reloc_bindings.tsv "$EH" 2>&1) || stop "leafeq $a: $NS"; [ -z "$NS" ] || [ ! -f $L/vt_$a.txt ] || NS="$NS --class-table $L/vt_$a.txt"; LEQ="$LEQ $NS"; fi   # step 6 wrote vt_<addr>.txt for the row's object
     python3 $KT/leafeq.py $LEQ $L/own_head/$a.obj $L/own_leq/$a.obj "$hl" "$nl" $L/own_leq/map_$a.tsv > $L/LEAFEQ_$a.txt 2>&1 || { cat $L/LEAFEQ_$a.txt; stop "leafeq $a"; }
     if grep -q '^LEAFEQ_NUMBER_SYMBOL [0-9a-f]\{8\} ' $L/LEAFEQ_$a.txt; then   # the one accept that may take a row from MATCH to RELOCATION_MATCH
       ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
