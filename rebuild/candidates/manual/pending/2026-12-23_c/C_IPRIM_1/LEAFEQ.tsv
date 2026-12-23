@@ -1,0 +1,37 @@
+address	head_leaf	new_leaf	map_old	map_new
+00b9c6f0	??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z	??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z
+00b9d980	?CEngineInternalPrimitiveStaticMesh_GetBoundingBoxTransform@@YI_NPAVCEngineInternalPrimitiveStaticMesh@@HAAVCMatrix3x4@@@Z	?GetBoundingBoxTransform@CEngineInternalPrimitiveStaticMesh@@UAE_NAAVCMatrix3x4@@@Z
+00ba0fc0	?AddStaticMesh@CEnginePrimitiveManagerStaticMeshesBase@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z	?AddStaticMesh@CEnginePrimitiveManagerStaticMeshesBase@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z
+00bb8690	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleDecalGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleDecalGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bb9960	??_GCEngineInternalPrimitiveParticleDecal@@UAEPAXI@Z	??_GCEngineInternalPrimitiveParticleDecal@@UAEPAXI@Z
+00bba140	??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ	??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ	?clear@CPrimitiveHandleList@@QAEXXZ	?clear@?$_List_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ
+00bbea70	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup_Methods@@QAEPAVCEngineInternalPrimitiveBase@@J@Z	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bbf180	?CEngineInternalPrimitiveParticleSpriteTrailGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveParticleSpriteTrailGroup@@HI@Z	??_GCEngineInternalPrimitiveParticleSpriteTrailGroup@@UAEPAXI@Z
+00bc1420	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bc2100	??_GCEngineInternalPrimitiveParticleSprite@@UAEPAXI@Z	??_GCEngineInternalPrimitiveParticleSprite@@UAEPAXI@Z
+00bc2240	?CEngineInternalPrimitiveParticleSpriteGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveParticleSpriteGroup@@HI@Z	??_GCEngineInternalPrimitiveParticleSpriteGroup@@UAEPAXI@Z
+00bc3410	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleMeshGroup_Methods@@QAEPAVCEngineInternalPrimitiveBase@@J@Z	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleMeshGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bc3be0	?CEngineInternalPrimitiveParticleMeshGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveParticleMeshGroup@@HI@Z	??_GCEngineInternalPrimitiveParticleMeshGroup@@UAEPAXI@Z
+00bc4cd0	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleLineGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleLineGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bc5320	??_GCEngineInternalPrimitiveParticleLine@@UAEPAXI@Z	??_GCEngineInternalPrimitiveParticleLine@@UAEPAXI@Z
+00bc53e0	?CEngineInternalPrimitiveParticleLineGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveParticleLineGroup@@HI@Z	??_GCEngineInternalPrimitiveParticleLineGroup@@UAEPAXI@Z
+00bc5b70	?CreateInternalPrimitive@CEnginePrimitiveChangerManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	?CreateInternalPrimitive@CEnginePrimitiveChangerManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bc5f30	?CEngineInternalPrimitiveChanger_scalar_deleting_destructor@@YIPAXPAUCEngineInternalPrimitiveChanger@@HI@Z	??_GCEngineInternalPrimitiveChanger@@UAEPAXI@Z	?CEngineInternalPrimitiveChanger_dtor@@YIXPAUCEngineInternalPrimitiveChanger@@@Z	??1CEngineInternalPrimitiveChanger@@UAE@XZ
+00bc68b0	?CreateInternalPrimitive@CEnginePrimitiveManagerText@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	?CreateInternalPrimitive@CEnginePrimitiveManagerText@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bc7a00	??1CEngineInternalPrimitive2DText@@UAE@XZ	??1CEngineInternalPrimitiveText@@UAE@XZ
+00bc7ab0	??_GCIVCountedPointeeBase_Derived_00bc7ab0@@UAEPAXI@Z	??_GCEngineInternalPrimitiveText@@UAEPAXI@Z
+00bc7ae0	?CEngineInternalPrimitive2DText_scalar_deleting_destructor@@YIPAXPAUCEngineInternalPrimitive2DText@@HI@Z	??_GCEngineInternalPrimitive2DText@@UAEPAXI@Z	?CEngineInternalPrimitive2DText_dtor@@YIXPAUCEngineInternalPrimitive2DText@@@Z	??1CEngineInternalPrimitiveText@@UAE@XZ
+00bca8b0	?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bcc320	?CEngineInternalPrimitiveSpriteTrail_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveSpriteTrail@@HI@Z	??_GCEngineInternalPrimitiveSpriteTrail@@UAEPAXI@Z	?CEngineInternalPrimitiveSpriteTrail_dtor@@YIXPAVCEngineInternalPrimitiveSpriteTrail@@@Z	??1CEngineInternalPrimitiveSpriteTrail@@UAE@XZ
+00bcd600	?CreateInternalPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	?CreateInternalPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bcde20	?CEngineInternalPrimitiveWeaponTrail_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveWeaponTrail@@HI@Z	??_GCEngineInternalPrimitiveWeaponTrail@@UAEPAXI@Z
+00be1a00	?CreateInternalPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	?CreateInternalPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00be1b30	?CEngineInternalPrimitive2DParticleGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitive2DParticleGroup@@HI@Z	??_GCEngineInternalPrimitive2DParticleGroup@@UAEPAXI@Z
+00be1e20	??0CEnginePrimitive2DViewportManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitive2DViewportManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00be2190	?RenderSubPrimitive@CEnginePrimitive2DViewportManager@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	?RenderSubPrimitive@CEnginePrimitive2DViewportManager@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+00be21f0	??0CEngineInternalPrimitive2DViewport@@QAE@XZ	??0CEngineInternalPrimitive2DViewport@@QAE@XZ
+00be24d0	?Reset@C2DAlphaMaskInfo@@QAEXXZ	?Reset@C2DAlphaMaskInfo@@QAEXXZ
+00be2540	??0C2DAlphaMaskInfo@@QAE@XZ	??0C2DAlphaMaskInfo@@QAE@XZ
+00be25d0	??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z	??_GCEnginePrimitive2DViewportManager@@UAEPAXI@Z
+00be25f0	??_GCEngineInternalPrimitive2DViewport@@UAEPAXI@Z	??_GCEngineInternalPrimitive2DViewport@@UAEPAXI@Z
+00bebc50	??1CEngineInternalPrimitiveMeshBase@@UAE@XZ	??1CEngineInternalPrimitiveMeshBase@@UAE@XZ

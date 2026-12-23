@@ -1,0 +1,19 @@
+action	symbol	target	witness	note
+delete	??1CBase_0099a2e0@@QAE@XZ	0099a2e0	00a006e0	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (00a006e0,00ba7f40)
+delete	??1ScriptResource@@QAE@XZ	007e74d0	00d408b0	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (00d408b0,00e11bb0,00e4a060,00ec46b0)
+delete	?Dtor@CASoundEmitter@@QAEXXZ	0099a2e0	00aab9a0	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (00aab9a0)
+delete	?Dtor@CASoundReceiver@@QAEXXZ	0099a2e0	00aacf70	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (00aacf70)
+delete	?Dtor@CActionEventBase@@QAEXXZ	0099a2e0	006953c0	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (006953c0)
+delete	?Dtor@CActionEventCameraShake@@QAEXXZ	0099a2e0	006954d0	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (006954d0)
+delete	?Dtor@CActionEventShot@@QAEXXZ	0099a2e0	006955b0	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (006955b0)
+delete	?Dtor@CActionEventSound@@QAEXXZ	0099a2e0	00695540	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (00695540)
+delete	?Dtor@CMessageBase@@QAEXXZ	0099a2e0	004c7000	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (004c7000)
+delete	?Dtor@CMessageClearPrimitives@@QAEXXZ	0099a2e0	004cb780	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (004cb780)
+delete	?Dtor@CMessageOnMeshReplaced@@QAEXXZ	0099a2e0	007a6be0	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (007a6be0)
+delete	?Dtor@CMessageOnPickup@@QAEXXZ	0099a2e0	005d9f50	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (005d9f50)
+delete	?Dtor@CParticleUpdateParamDesc@@QAEXXZ	0099a2e0	006e1ad0	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (006e1ad0)
+delete	?Dtor@CSoundReceiverLH@@QAEXXZ	0099a2e0	00aad0d0	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (00aad0d0)
+delete	?InitializeCBaseObject@ScriptResource@@QAEXXZ	0099a380	00d408b0	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (00d408b0,00e11bb0,00e4a060,00ec46b0)
+delete	?ResourceVTable@@3QBEB	0127094c	00d408b0	respell_batch C_BASEDTOR_1: every binder of this spelling is respelt (00d408b0,00e11bb0,00e4a060,00ec46b0)
+add	??1CSharedOwner_00a006e0@@UAE@XZ	00a006e0	00a006e0	respell_batch C_BASEDTOR_1: the PDB spelling, bound by 00a006e0
+add	??1CBase_0099a2e0_Derived_00ba7f40@@UAE@XZ	00ba7f40	00ba7f40	respell_batch C_BASEDTOR_1: the PDB spelling, bound by 00ba7f40

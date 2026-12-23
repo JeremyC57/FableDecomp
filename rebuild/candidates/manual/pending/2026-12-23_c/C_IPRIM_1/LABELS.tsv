@@ -1,0 +1,3 @@
+address	name	evidence
+00bc7ab0	CEngineInternalPrimitiveText::`scalar deleting destructor'	slot 0 of the class table 0x012A676C (RTTI CEngineInternalPrimitiveText); Ego_r / FableWin ??_GCEngineInternalPrimitiveText@@UAEPAXI@Z
+00bc7a00	CEngineInternalPrimitiveText::~CEngineInternalPrimitiveText	FableWin ??1CEngineInternalPrimitiveText@@UAE@XZ (compgen=1 in both PDBs); called only by the deleting destructor 0x00BC7AE0 of the derived CEngineInternalPrimitive2DText, expanded in the class's own 0x00BC7AB0

@@ -1,0 +1,13 @@
+address	head_leaf	new_leaf	map_old	map_new
+00d408b0	?Main@CSpeedFriend@CQ_GuildTrainingScript@NScript@@EAEXXZ	?Main@CSpeedFriend@CQ_GuildTrainingScript@NScript@@EAEXXZ	?InitializeCBaseObject@ScriptResource@@QAEXXZ	??0CBaseObject@@IAE@XZ
+00d408b0	?Main@CSpeedFriend@CQ_GuildTrainingScript@NScript@@EAEXXZ	?Main@CSpeedFriend@CQ_GuildTrainingScript@NScript@@EAEXXZ	??1ScriptResource@@QAE@XZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+00d408b0	?Main@CSpeedFriend@CQ_GuildTrainingScript@NScript@@EAEXXZ	?Main@CSpeedFriend@CQ_GuildTrainingScript@NScript@@EAEXXZ	?ResourceVTable@@3QBEB	??_7CScriptGameResourceObjectScriptedThingBase@@6B@
+00e11bb0	?Main@CQueenHornet@CQ_WaspBossScript@NScript@@EAEXXZ	?Main@CQueenHornet@CQ_WaspBossScript@NScript@@EAEXXZ	?InitializeCBaseObject@ScriptResource@@QAEXXZ	??0CBaseObject@@IAE@XZ
+00e11bb0	?Main@CQueenHornet@CQ_WaspBossScript@NScript@@EAEXXZ	?Main@CQueenHornet@CQ_WaspBossScript@NScript@@EAEXXZ	??1ScriptResource@@QAE@XZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+00e11bb0	?Main@CQueenHornet@CQ_WaspBossScript@NScript@@EAEXXZ	?Main@CQueenHornet@CQ_WaspBossScript@NScript@@EAEXXZ	?ResourceVTable@@3QBEB	??_7CScriptGameResourceObjectScriptedThingBase@@6B@
+00e4a060	?Main@CReluctantTrader@CV_BanditTollScript@NScript@@EAEXXZ	?Main@CReluctantTrader@CV_BanditTollScript@NScript@@EAEXXZ	?InitializeCBaseObject@ScriptResource@@QAEXXZ	??0CBaseObject@@IAE@XZ
+00e4a060	?Main@CReluctantTrader@CV_BanditTollScript@NScript@@EAEXXZ	?Main@CReluctantTrader@CV_BanditTollScript@NScript@@EAEXXZ	??1ScriptResource@@QAE@XZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+00e4a060	?Main@CReluctantTrader@CV_BanditTollScript@NScript@@EAEXXZ	?Main@CReluctantTrader@CV_BanditTollScript@NScript@@EAEXXZ	?ResourceVTable@@3QBEB	??_7CScriptGameResourceObjectScriptedThingBase@@6B@
+00ec46b0	?Main@CRTFE_Sparrow@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ	?Main@CRTFE_Sparrow@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ	?InitializeCBaseObject@ScriptResource@@QAEXXZ	??0CBaseObject@@IAE@XZ
+00ec46b0	?Main@CRTFE_Sparrow@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ	?Main@CRTFE_Sparrow@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ	??1ScriptResource@@QAE@XZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+00ec46b0	?Main@CRTFE_Sparrow@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ	?Main@CRTFE_Sparrow@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ	?ResourceVTable@@3QBEB	??_7CScriptGameResourceObjectScriptedThingBase@@6B@
