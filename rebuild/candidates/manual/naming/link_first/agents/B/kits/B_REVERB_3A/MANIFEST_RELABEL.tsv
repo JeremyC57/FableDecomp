@@ -1,0 +1,42 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c69660	CFloatFilter	CFloatFilter	CDspGain	CDspGain
+00c69680	CFloatFilter	~CFloatFilter	~CDspGain	CDspGain
+00c696a0	CFloatFilter	`scalar deleting destructor'	`scalar deleting destructor'	CDspGain
+00c69720	CFloatEcho	CFloatEcho	CReverbDelay	CReverbDelay
+00c69740	CFloatEcho	~CFloatEcho	~CReverbDelay	CReverbDelay
+00c69780	CFloatEcho	`scalar deleting destructor'	`scalar deleting destructor'	CReverbDelay
+00c697a0	CFloatPitch	CFloatPitch	CReverbPreDelay	CReverbPreDelay
+00c697c0	CFloatPitch	~CFloatPitch	~CReverbPreDelay	CReverbPreDelay
+00c69800	CFloatPitch	`scalar deleting destructor'	`scalar deleting destructor'	CReverbPreDelay
+00c69870	CFloatReverbConstants	~CFloatReverbConstants	~CVtable_012b9584	CVtable_012b9584
+00c698b0	CFloatReverbConstants	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b9584
+00c69880	CFloatReflection	CFloatReflection	CCombFilter	CCombFilter
+00c698a0	CFloatReflection	~CFloatReflection	~CCombFilter	CCombFilter
+00c699f0	CFloatReflection	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b9588
+00c698d0	CFloatShortReverbModule	CFloatShortReverbModule	CReverbFilterTap	CReverbFilterTap
+00c69930	CFloatShortReverbModule	~CFloatShortReverbModule	~CReverbFilterTap	CReverbFilterTap
+00c69a10	CFloatShortReverbModule	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b958c
+00c69990	CFloatLongReverbModule	~CFloatLongReverbModule	~CReverbDiffuserStage	CReverbDiffuserStage
+00c6a280	CFloatShortReverb	CFloatShortReverb	CReverbTapBank	CReverbTapBank
+00c6a2e0	CFloatShortReverb	~CFloatShortReverb	~CReverbTapBank	CReverbTapBank
+00c6a3b0	CFloatShortReverb	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012b9590
+00c6a340	CFloatLongReverb	~CFloatLongReverb	~CReverbDiffuser	CReverbDiffuser
+00c75530	CFloatLongReverbModule	CFloatLongReverbModule	CReverbDiffuserStage	CReverbDiffuserStage
+00c75590	CFloatLongReverbModule	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012bf07c
+00c75980	CFloatLongReverb	CFloatLongReverb	CReverbDiffuser	CReverbDiffuser
+00c75a00	CFloatLongReverb	`scalar deleting destructor'	`scalar deleting destructor'	CReverbDiffuser
+00c6a650	CFloatReverbDspEngine	CFloatReverbDspEngine	CReverbProcessor	CReverbProcessor
+00c6a780	CFloatReverbDspEngine	~CFloatReverbDspEngine	~CReverbProcessor	CReverbProcessor
+00c6a9f0	CFloatReverbDspEngine	`scalar deleting destructor'	`scalar deleting destructor'	CReverbProcessor
+00c6a3d0	CFloatReverbDspEngine	Destroy	Shutdown	CReverbProcessor
+00c6a8b0	CFloatReverbDspEngine	Create	BeginScript	NScript::CQ_GuildTrainingSkillScript
+00c77440	CReverbDspEngine	CReverbDspEngine	CVtable_012bf0c8	CVtable_012bf0c8
+00c775a0	CReverbDspEngine	~CReverbDspEngine	~CVtable_012bf0c8	CVtable_012bf0c8
+00c77650	CReverbDspEngine	`scalar deleting destructor'	`scalar deleting destructor'	CVtable_012bf0c8
+00c77410	CReverbDspEngine	StartFading	sub_00c77410	_gapscan
+00c77430	CReverbDspEngine	StopFading	sub_00c77430	_gapscan
+00c77470	CReverbDspEngine	DestroyParameterBuffers	ReleaseBlock	CVtable_012bf0c8
+00c775e0	CReverbDspEngine	CreateParameterBuffers	AllocatePlanes	CMixerStream
+00c774a0	CReverbDspEngine	Commit	SetSettings	CVtable_012bf0c8
+00c774f0	CReverbDspEngine	Process	CommitAndProcess_00c774f0	CVtable_012bf0c8
+00c77590	CReverbDspEngine	Clear	sub_00c77590	_global
