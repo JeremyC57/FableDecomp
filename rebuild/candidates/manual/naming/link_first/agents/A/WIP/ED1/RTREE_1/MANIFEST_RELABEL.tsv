@@ -33,3 +33,4 @@ address	module	name	manifest_name_now	manifest_module_now
 00739ab0	std::multimap	~multimap	~CRetailTree_erase00738eb0	CRetailTree_erase00738eb0
 00869e70	std::_Rb_tree	~_Rb_tree	~CRetailTree_erase00869bb0	CRetailTree_erase00869bb0
 00869f00	std::multimap	~multimap	~CRetailTree_erase00869bb0	CRetailTree_erase00869bb0
+004c3550	std::_List_base	~_List_base	StdList_Clear_004c3550	_global

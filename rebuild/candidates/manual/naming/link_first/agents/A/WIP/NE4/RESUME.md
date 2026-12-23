@@ -32,3 +32,6 @@ respell_batch.py: site_options(...) near line 800 lacks the `if target` filter o
 - Waiting for the machine: you will get a message.
 - 0x00C123B0 is done by account B (CPooledResource::Deactivate 0x00C26580); not yours any more.
 - NE3_ITEM_LISTS_1 landed a0565b2b09.
+- 0x00C17400 (yours) must call 0x00C17740 as ?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ, not ?GetChecked@CBankDataOwner@@...; finished text by B: agents/B/state/FOR_NE4/00c17400.cpp. B lands 0x00C17740 itself; do this row early, in the bank class kit.
+- 2026-12-23 17:40: 0x00C17400 is account B's now (kit K_LIBPK, with 0x00C17740 and 0x00C37C90 0x00C379F0 0x00C37F10 0x00C37F20). Do NOT do it; the note above is void. Take it out of the bank class kit; if the class name (CStreamSoundBank) matters there, bind B's landed name.
+- 2026-12-23 17:50: CStreamSoundBank (class of table 0x012B25A8, now CScriptHost) stays on NE4's list as ONE change: libpk/CScriptHost.h with all its rows, 0x00C17400 included, after K_LIBPK (account B) has landed. This replaces the 17:40 line's last sentence.
