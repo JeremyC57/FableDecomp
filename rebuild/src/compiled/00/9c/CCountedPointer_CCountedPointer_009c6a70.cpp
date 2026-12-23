@@ -7,6 +7,7 @@
 //   CCountedPointer<CCreatureActionBase> 0x00695880), T the nested class of engine/CFileInstaller.h: Ego_r.pdb 0x00B149F0 + FableWin.pdb
 //   0x0304CAB0 ??0?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@QAE@PBVCFileInfo@CFileInstaller@@@Z; its landed caller AddFile
 //   0x009C47A0 already binds this symbol.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (const CFileInstaller::CFileInfo 0x009C6640): only declared here
 #include "engine/CCountedPointer.h"
 #include "engine/CFileInstaller.h"
 

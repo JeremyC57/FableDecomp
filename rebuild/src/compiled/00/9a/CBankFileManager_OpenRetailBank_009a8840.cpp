@@ -18,6 +18,7 @@
 // Stream reads are the __forceinline CDataInputStream::Read / ReadULONG (the 64-bit position range test before the chunk copy).
 // Layout: fable_retail_banks.h retail branch (FABLE_RETAIL_CBANKFILEMANAGER), engine/CDiskFileWin32.h default ctor
 // (FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR), fable_threaded_file.h retail CThreadedFile (FABLE_RETAIL_CTHREADEDFILE).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CThreadedFile 0x009A9040): only declared here
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CAFILE

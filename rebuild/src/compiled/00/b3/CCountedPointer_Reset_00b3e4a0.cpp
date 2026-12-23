@@ -5,6 +5,7 @@
 //   ?Reset@?$CCountedPointer@VCMovableResourceMemoryPool@@@@QAEXPAVCMovableResourceMemoryPool@@@Z; the body stores CCountedPointer<CMovableResourceMemoryPool>::DeleteData 0x00B3E070 (FAM10, row MATCH) as the count block's DeleteFunc.
 // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
 //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CMovableResourceMemoryPool 0x00B3E070): only declared here
 #include "engine/CCountedPointer.h"
 class CMovableResourceMemoryPool;
 template void CCountedPointer<CMovableResourceMemoryPool>::Reset(CMovableResourceMemoryPool*);

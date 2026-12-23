@@ -25,6 +25,7 @@
 // self row's explicit instantiation), FindContainedBank takes both outputs by reference (Ego_r.pdb, as the landed 0x009A7F80 Leaf), the
 // manager is NBankFileManager::GBankFileManager (both PDBs name its initializer / atexit destructor), the threaded-file getter is FableWin.pdb
 // NBankFileManager::CRetailBank::GetThreadedFile (inline, QAE) and the path is Ego_r.pdb CBankFile::GetBankPathname (QBE).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CThreadedFile 0x009A9040): only declared here
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTHREADEDFILE

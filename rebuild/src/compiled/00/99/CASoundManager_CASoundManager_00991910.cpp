@@ -20,6 +20,7 @@
 // null test feeds Reset; the counted pointer's operator-> re-reads Data for each use.
 // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
 //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CResourceBank 0x00991E00): only declared here
 #include <stddef.h>
 
 void* __cdecl operator new(size_t size);       // 0x00BFEA1A

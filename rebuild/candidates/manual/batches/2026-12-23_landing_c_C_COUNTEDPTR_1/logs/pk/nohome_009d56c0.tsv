@@ -1,0 +1,8 @@
+??0?$CCountedPointer@VCRetailBank@NBankFileManager@@@@QAE@XZ
+??0?$CCountedPointer@VCThreadedFile@@@@QAE@ABV0@@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??C?$CCountedPointer@VCRetailBank@NBankFileManager@@@@QBEPAVCRetailBank@NBankFileManager@@XZ
+??C?$CCountedPointer@VCThreadedFile@@@@QBEPAVCThreadedFile@@XZ
+?GetThreadedFile@CRetailBank@NBankFileManager@@QAE?AV?$CCountedPointer@VCThreadedFile@@@@XZ
+?ReleaseData@?$CCountedPointer@VCThreadedFile@@@@QAEXXZ
+?ShareData@?$CCountedPointer@VCThreadedFile@@@@QAEXPAVCThreadedFile@@PAVCCPPointerInfo@@@Z

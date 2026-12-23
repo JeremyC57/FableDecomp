@@ -1,5 +1,5 @@
 // CLipSyncDataBank::CLipSyncDataBank() -- CBankFile base, empty Entries, null resource bank / phoneme bank, SkipUpdate false, clear the static-map flag, then ResourceBank takes a new CResourceBank
-// Leaf: ??0CLipSyncDataBank
+// Leaf: ??0CLipSyncDataBank@@QAE@XZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe 0x00A42B80, 118 bytes (plain `ret`). Vtable 0x0129D3D4 = CLipSyncDataBank (rtti-vtables); only
 // caller 0x00991B17.
@@ -14,6 +14,7 @@
 // (CCountedPointer<CResourceBank>) +0x170, SkipUpdate +0x178, PhonemeBank (CPhonemeDataBank*) +0x17C. The PDB's
 // CCountedPointer<CSpeechAnalyser> SpeechAnalyser (PDB +0x1F0) is absent from the retail object.
 // Shape: one shared zero register (ebx); the setter's false is that register; the new-expression's null test feeds Reset.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CResourceBank 0x00991E00): only declared here
 #include <stddef.h>
 void* __cdecl operator new(size_t size);            // 0x00BFEA1A
 namespace N_009d5f80 { struct CBankFile {

@@ -29,6 +29,7 @@ public:
 
 struct CCountBlock;
 
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (NParticleEngine::CParticleEmitterDatabase 0x00AECCA0, NParticleEngine::CParticleEmitterManager 0x00AECA50, NParticleEngine::CPSCManager 0x00AECBF0): only declared here
 #include "engine/CCountedPointer.h"
 
 namespace NParticleEngine {

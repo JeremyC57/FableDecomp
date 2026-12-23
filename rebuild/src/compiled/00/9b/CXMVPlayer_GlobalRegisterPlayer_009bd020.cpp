@@ -20,6 +20,7 @@
 // arguments are built in their stack slots right to left (`push ecx ; mov ecx,esp ; push -1 ; push lit`) after the
 // two bools (false, true); the handle and the flag are stored after the call.
 
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CCodeSectionManager 0x00413300): only declared here
 #include "fable_compiler.h"
 class CCharString {
 public:

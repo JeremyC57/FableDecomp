@@ -1,0 +1,13 @@
+# leaf ?OpenReadOnly@CBankFileAsync@@UAE_NABVCCharString@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCThreadedFile@@@@QAE@ABV0@@Z
+EQ	EQ	009a9c40	a,b	pickany	53	53	y	y	??1?$CCountedPointer@VCThreadedFile@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCThreadedFile@@@@QBEPAVCThreadedFile@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCRetailBank@NBankFileManager@@@@QAE@XZ
+EQ	EQ	009a9d60	a,b	pickany	53	53	y	y	??1?$CCountedPointer@VCRetailBank@NBankFileManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCRetailBank@NBankFileManager@@@@QBEPAVCRetailBank@NBankFileManager@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCThreadedFile@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCThreadedFile@@@@QAEXPAVCThreadedFile@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?GetThreadedFile@CRetailBank@NBankFileManager@@QAE?AV?$CCountedPointer@VCThreadedFile@@@@XZ
+EQ	EQ	009d6fd0	a,b	pickany	72	72	y	y	??4?$CCountedPointer@VCThreadedFile@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	009a9c80	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCThreadedFile@@@@QAEXPAVCThreadedFile@@@Z

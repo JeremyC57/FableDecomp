@@ -1,0 +1,15 @@
+??0?$CCountedPointer@VCParticleProgram@@@@QAE@XZ
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1?$CArray@VC3DVertexBlend2@@@@QAE@XZ
+??1?$CCountedPointer@$$CBVC3DMeshFileGroupChunk@@@@QAE@XZ
+??1?$CCountedPointer@VCParticleProgram@@@@QAE@XZ
+??1C3DGroup2@@QAE@XZ
+??1CDataInputStream@@UAE@XZ
+??1CMemoryDataInputStream@@UAE@XZ
+??4?$CCountedPointer@$$CBVC3DMeshFileGroupChunk@@@@QAEAAV0@ABV0@@Z
+??C?$CCountedPointer@VCParticleProgram@@@@QBEPAVCParticleProgram@@XZ
+?GetData@?$CArray@E@@QBEPBXXZ
+?ReleaseData@?$CCountedPointer@$$CBVC3DMeshFileGroupChunk@@@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCParticleProgram@@@@QAEXXZ
+?ShareData@?$CCountedPointer@$$CBVC3DMeshFileGroupChunk@@@@QAEXPBVC3DMeshFileGroupChunk@@PAVCCPPointerInfo@@@Z
+?size@?$CArray@E@@QBEKXZ

@@ -1,0 +1,8 @@
+# leaf ?Initialise@NParticleEngine@@YIXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCPSCManager@NParticleEngine@@@@QAEXXZ
+EQ	EQ	00aeccc0	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@QAEXPAVCParticleEmitterDatabase@NParticleEngine@@@Z
+EQ	EQ	00aecac0	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@QAEXPAVCParticleEmitterManager@NParticleEngine@@@Z
+EQ	EQ	00aecc30	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCPSCManager@NParticleEngine@@@@QAEXPAVCPSCManager@NParticleEngine@@@Z

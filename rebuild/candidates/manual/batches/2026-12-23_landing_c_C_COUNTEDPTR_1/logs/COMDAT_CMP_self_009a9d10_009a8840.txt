@@ -1,0 +1,8 @@
+selection	2	2	same
+size	78	78	same
+value	0	0	same
+bytes	e6a964226ad5ffca74d9255d0260ac0910e35a1e	e6a964226ad5ffca74d9255d0260ac0910e35a1e	same
+relocs	2	2	same
+  reloc	+10	type 20	??2@YAPAXI@Z
+  reloc	+26	type 6	?DeleteData@?$CCountedPointer@VCRetailBank@NBankFileManager@@@@SIXPAX@Z
+IDENTICAL

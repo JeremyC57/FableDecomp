@@ -7,6 +7,7 @@
 //   (Ego_r keeps Reset out of line for every T); the only landed referencer 0x00AF12A0 calls it on EmitterTemplate
 //   (CCountedPointer<NParticleEngine::CParticleEmitter>) and already binds this spelling; the stored deleter 0x00AE91D0 is the
 //   CParticleEmitter DeleteData. Now the shared engine/CCountedPointer.h Reset, explicitly instantiated (the 0x00834E40 recipe).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (NParticleEngine::CParticleEmitter 0x00AE91D0): only declared here
 #include "engine/CCountedPointer.h"
 namespace NParticleEngine { class CParticleEmitter; }
 template void CCountedPointer<NParticleEngine::CParticleEmitter>::Reset(NParticleEngine::CParticleEmitter*);

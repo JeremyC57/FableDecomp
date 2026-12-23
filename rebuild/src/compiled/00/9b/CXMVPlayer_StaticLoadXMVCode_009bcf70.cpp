@@ -16,6 +16,7 @@
 // static members).
 // Shape: `if (count == 0) Get().LoadSection(handle); ++count;` -- the increment is the shared tail (`inc dword ptr`).
 
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CCodeSectionManager 0x00413300): only declared here
 #include "fable_compiler.h"
 class CCharString {
 public:

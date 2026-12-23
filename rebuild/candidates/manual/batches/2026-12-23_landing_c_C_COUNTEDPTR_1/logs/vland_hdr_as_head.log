@@ -1,0 +1,74 @@
+addr       parity           behav  name
+00991910   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00991910   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00991910   WARN SHARED_HEADER_AVAILABLE CResourceBank (engine/CResourceBank.h)
+00991910   WARN SHARED_HEADER_AVAILABLE CSoundManagerInit (engine/CSoundManagerInit.h)
+00991910   WARN SHARED_HEADER_AVAILABLE CASoundManager (engine/CASoundManager.h)
+00991910   RELOCATION_MATCH PASS   CASoundManager
+009bcfc0   WARN SHARED_HEADER_AVAILABLE CCodeSectionManager (engine/CCodeSectionManager.h)
+009bcfc0   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+009bcfc0   WARN SHARED_HEADER_AVAILABLE CXMVPlayer (engine/CXMVPlayer.h)
+009bcfc0   RELOCATION_MATCH PASS   StaticReleaseXMVCode
+00a454f0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a454f0   RELOCATION_MATCH PASS   C3DSkeletalMorphParameter
+00ae8c30   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00ae8c30   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00ae8c30   WARN SHARED_HEADER_AVAILABLE CParticleEmitterDatabase (engine/CParticleEmitterDatabase.h)
+00ae8c30   RELOCATION_MATCH PASS   CreateEmitterTemplate
+
+WINS: 4
+  00991910 RELOCATION_MATCH CASoundManager::??0CASoundManager@@QAE@ABUCSoundManagerInit@@_N@Z
+  009bcfc0 RELOCATION_MATCH CXMVPlayer::?StaticReleaseXMVCode@CXMVPlayer@@SIXXZ
+  00a454f0 RELOCATION_MATCH C3DSkeletalMorphParameter::??0C3DSkeletalMorphParameter@@QAE@ABVC3DSkeletalMorphTarget@@0@Z
+  00ae8c30 RELOCATION_MATCH NParticleEngine::CParticleEmitterDatabase::?CreateEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@AAJ@Z
+addr       parity           behav  name
+009b0470   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+009b0470   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009b0470   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009b0470   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+009b0470   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009b0470   RELOCATION_MATCH PASS   CDefinitionManager
+009bd020   WARN SHARED_HEADER_AVAILABLE CCodeSectionManager (engine/CCodeSectionManager.h)
+009bd020   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+009bd020   WARN SHARED_HEADER_AVAILABLE CXMVPlayer (engine/CXMVPlayer.h)
+009bd020   RELOCATION_MATCH PASS   GlobalRegisterPlayer
+00a455a0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a455a0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a455a0   RELOCATION_MATCH PASS   C3DSkeletalMorphParameter
+00aebe20   WARN SHARED_HEADER_AVAILABLE CParticleEmitterDatabase (engine/CParticleEmitterDatabase.h)
+00aebe20   WARN SHARED_HEADER_AVAILABLE CParticleEmitterManager (engine/CParticleEmitterManager.h)
+00aebe20   RELOCATION_MATCH PASS   Initialise
+
+WINS: 4
+  009b0470 RELOCATION_MATCH CDefinitionManager::??0CDefinitionManager@@QAE@ABVCWideString@@P6IXABVCCharString@@@Z@Z
+  009bd020 RELOCATION_MATCH CXMVPlayer::?GlobalRegisterPlayer@CXMVPlayer@@SIXXZ
+  00a455a0 RELOCATION_MATCH C3DSkeletalMorphParameter::??0C3DSkeletalMorphParameter@@QAE@ABVC3DSkeletalMorphTarget@@@Z
+  00aebe20 RELOCATION_MATCH NParticleEngine::?Initialise@NParticleEngine@@YIXXZ
+addr       parity           behav  name
+009bcf70   WARN SHARED_HEADER_AVAILABLE CCodeSectionManager (engine/CCodeSectionManager.h)
+009bcf70   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+009bcf70   WARN SHARED_HEADER_AVAILABLE CXMVPlayer (engine/CXMVPlayer.h)
+009bcf70   RELOCATION_MATCH PASS   StaticLoadXMVCode
+00a42b80   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a42b80   WARN SHARED_HEADER_AVAILABLE CResourceBank (engine/CResourceBank.h)
+00a42b80   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a42b80   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBank (engine/CLipSyncDataBank.h)
+00a42b80   WARN RELOC_NAME: ?SetIsStaticMap@CBankFile@N_009d5f80@@QAEX_N@Z -> 009d5230 labelled '_global::Nop_ret4_009d5230'
+00a42b80   RELOCATION_MATCH PASS   CLipSyncDataBank
+00ac3e00   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00ac3e00   WARN SHARED_HEADER_AVAILABLE C3DVertexBlend2 (engine/C3DVertexBlend2.h)
+00ac3e00   WARN SHARED_HEADER_AVAILABLE C3DGroup2 (engine/C3DGroup2.h)
+00ac3e00   WARN SHARED_HEADER_AVAILABLE CParticleProgram (engine/CParticleProgram.h)
+00ac3e00   WARN SHARED_HEADER_AVAILABLE C3DMeshFileClothChunk (engine/C3DMeshFileClothChunk.h)
+00ac3e00   WARN SHARED_HEADER_AVAILABLE C3DClothPrimitive (engine/C3DClothPrimitive.h)
+00ac3e00   RELOCATION_MATCH PASS   C3DClothPrimitive
+00af4ee0   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00af4ee0   WARN SHARED_HEADER_AVAILABLE CComponentInstance (engine/CComponentInstance.h)
+00af4ee0   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00af4ee0   RELOCATION_MATCH PASS   DatabaseCopy
+
+WINS: 4
+  009bcf70 RELOCATION_MATCH CXMVPlayer::?StaticLoadXMVCode@CXMVPlayer@@SIXXZ
+  00a42b80 RELOCATION_MATCH CLipSyncDataBank::??0CLipSyncDataBank@@QAE@XZ
+  00ac3e00 RELOCATION_MATCH C3DClothPrimitive::??0C3DClothPrimitive@@QAE@PBVC3DMeshFileClothChunk@@@Z
+  00af4ee0 RELOCATION_MATCH NParticleEngine::CParticleSystem::?DatabaseCopy@CParticleSystem@NParticleEngine@@QAEXABV12@@Z

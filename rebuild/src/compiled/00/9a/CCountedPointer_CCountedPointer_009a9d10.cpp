@@ -7,6 +7,7 @@
 //   `CCountedPointer<CRetailBank> bank(new CRetailBank)` (0x009A89BE), which binds this spelling. The stored deleter 0x009A90B0 is now
 //   the relocation CCountedPointer<NBankFileManager::CRetailBank>::DeleteData (no catalog row; the only referencer is this row).
 // Member: the in-class (T*) constructor of engine/CCountedPointer.h, emitted out of line as its own COMDAT (the 0x00695880 recipe).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (NBankFileManager::CRetailBank 0x009A90B0): only declared here
 #include "engine/CCountedPointer.h"
 namespace NBankFileManager { class CRetailBank; }
 template CCountedPointer<NBankFileManager::CRetailBank>::CCountedPointer(NBankFileManager::CRetailBank*);

@@ -89,6 +89,7 @@ class CSymbolMap { public:                                    // 0x24 bytes
     void UpdateDirty() const;                          // 0x009E5C30 (Ego_r.pdb / FableWin.pdb)
 };
 struct SCountBlock;
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CSymbolMap 0x009B0E90): only declared here
 #include "engine/CCountedPointer.h"
 class CResourceList { public:                                 // the manager's base (0x40 bytes with the vptr)
     virtual void v00();

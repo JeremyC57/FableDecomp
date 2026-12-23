@@ -1,0 +1,4 @@
+# leaf ?Reset@?$CCountedPointer@VCFontManager@@@@QAEXPAVCFontManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCFontManager@@@@QAEXXZ
+NEQ	NEQ	009a6c10	a,b	pickany	8	11	y	y	?DeleteData@?$CCountedPointer@VCFontManager@@@@SIXPAX@Z

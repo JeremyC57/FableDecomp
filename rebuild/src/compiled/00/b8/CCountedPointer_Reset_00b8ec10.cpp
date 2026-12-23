@@ -16,6 +16,8 @@
 //   ?DeleteData@?$CCountedPointer@VCVertexBufferWin32@@@@SIXPAX@Z 0x00B8E690 (`if (p) p->~T()` through slot 0: CVertexBufferWin32 is
 //   polymorphic), the vertex-buffer TU next to the map<ulong, CCountedPointer<CVertexBufferWin32> > helpers 0x00B8DA80 / 0x00B8F470.
 //   The Reset family shape of engine/CCountedPointer.h (0x008AB2B0 and 197 more), explicitly instantiated.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CVertexBufferWin32 0x00B8E690): only declared here
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CVertexBufferWin32 0x00B8E770)
 #include "engine/CCountedPointer.h"
 class CVertexBufferWin32;
 template void CCountedPointer<CVertexBufferWin32>::Reset(CVertexBufferWin32*);

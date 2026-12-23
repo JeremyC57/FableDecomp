@@ -5,6 +5,7 @@
 //   ?Reset@?$CCountedPointer@VCParticleSimulation@@@@QAEXPAVCParticleSimulation@@@Z; the body stores CCountedPointer<CParticleSimulation>::DeleteData 0x00B825D0 (FAM10, row MATCH) as the count block's DeleteFunc.
 // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
 //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CParticleSimulation 0x00B825D0): only declared here
 #include "engine/CCountedPointer.h"
 class CParticleSimulation;
 template void CCountedPointer<CParticleSimulation>::Reset(CParticleSimulation*);

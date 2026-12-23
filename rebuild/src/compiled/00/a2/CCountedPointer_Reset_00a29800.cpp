@@ -5,6 +5,7 @@
 //   ?Reset@?$CCountedPointer@VC3DAnimationManager@@@@QAEXPAVC3DAnimationManager@@@Z; the body stores CCountedPointer<C3DAnimationManager>::DeleteData 0x00A281B0 (FAM10, row MATCH) as the count block's DeleteFunc.
 // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
 //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (C3DAnimationManager 0x00A281B0): only declared here
 #include "engine/CCountedPointer.h"
 class C3DAnimationManager;
 template void CCountedPointer<C3DAnimationManager>::Reset(C3DAnimationManager*);

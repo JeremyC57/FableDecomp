@@ -5,6 +5,7 @@
 //   ?Reset@?$CCountedPointer@VCDriveManager@@@@QAEXPAVCDriveManager@@@Z; the body stores CCountedPointer<CDriveManager>::DeleteData 0x009A6C20 (FAM10, row MATCH) as the count block's DeleteFunc.
 // Shape: engine/CCountedPointer.h Reset: ReleaseData expanded (its trailing Data store is dead), Data = data, then the count block
 //   for a non-null data re-reads Data through `this`; a failed new leaves Info 0.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CDriveManager 0x009A6C20): only declared here
 #include "engine/CCountedPointer.h"
 class CDriveManager;
 template void CCountedPointer<CDriveManager>::Reset(CDriveManager*);

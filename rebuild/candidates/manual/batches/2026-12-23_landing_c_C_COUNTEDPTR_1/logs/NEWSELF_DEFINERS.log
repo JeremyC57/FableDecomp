@@ -1,0 +1,32 @@
+orphan check: 28 symbols to census (--symbols)
+orphan check: 34984 landed candidate objects
+orphan check: preprocessor cache 35366 hits, 368 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34788 hits (750 of them thin rows read from their unit), 196 compiled ($S/orphan_cache)
+  ??0?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@QAE@PBVCFileInfo@CFileInstaller@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0?$CCountedPointer@VCDiskFileWin32@@@@QAE@PAVCDiskFileWin32@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CCountedPointer@VCRetailBank@NBankFileManager@@@@QAE@PAVCRetailBank@NBankFileManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CASoundManager@@QAE@ABUCSoundManagerInit@@_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CreateEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@AAJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Initialise@NParticleEngine@@YIXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?InitialiseFromMeshFileData@C3DPrimitive2@@QAE_NABVC3DMeshFilePrimitiveChunk@@_NKKAAVCScopedMemoryHandle@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OpenFileReadOnly@CBankFileAsync@@UAE_NABVCWideString@@K@Z: 4 landed objects define or reference it, 4 not cleared
+  ?OpenReadOnly@CBankFileAsync@@UAE_NABVCCharString@@K@Z: 4 landed objects define or reference it, 4 not cleared
+  ?Reset@?$CCountedPointer@VC3DAnimationManager@@@@QAEXPAVC3DAnimationManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VC3DMeshStripifier@@@@QAEXPAVC3DMeshStripifier@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VC3DQuadricBasedMeshOptimiser@@@@QAEXPAVC3DQuadricBasedMeshOptimiser@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCCRCSymbolMap@@@@QAEXPAVCCRCSymbolMap@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCDiskFileWin32@@@@QAEXPAVCDiskFileWin32@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?Reset@?$CCountedPointer@VCDisplayManager@@@@QAEXPAVCDisplayManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCDriveManager@@@@QAEXPAVCDriveManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCFontManager@@@@QAEXPAVCFontManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCGraphicBankManager@@@@QAEXPAVCGraphicBankManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCInputManager@@@@QAEXPAVCInputManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCMeshBankManager@@@@QAEXPAVCMeshBankManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCMovableResourceMemoryPool@@@@QAEXPAVCMovableResourceMemoryPool@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEXPAVCParticleEmitter@NParticleEngine@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCParticleSimulation@@@@QAEXPAVCParticleSimulation@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Reset@?$CCountedPointer@VCSurface@@@@QAEXPAVCSurface@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCTextureManager@@@@QAEXPAVCTextureManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCThreadedFile@@@@QAEXPAVCThreadedFile@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Reset@?$CCountedPointer@VCVertexBufferWin32@@@@QAEXPAVCVertexBufferWin32@@@Z: 2 landed objects define or reference it, 2 not cleared

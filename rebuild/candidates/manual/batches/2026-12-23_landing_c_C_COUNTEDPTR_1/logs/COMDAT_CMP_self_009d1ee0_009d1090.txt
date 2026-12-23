@@ -1,0 +1,9 @@
+selection	2	2	same
+size	103	103	same
+value	0	0	same
+bytes	e34dd84e24c89cb69d81a76de6ca43a67942e6d9	e34dd84e24c89cb69d81a76de6ca43a67942e6d9	same
+relocs	3	3	same
+  reloc	+1f	type 20	??3@YAXPAX@Z
+  reloc	+3a	type 20	??2@YAPAXI@Z
+  reloc	+50	type 6	?DeleteData@?$CCountedPointer@VCDiskFileWin32@@@@SIXPAX@Z
+IDENTICAL

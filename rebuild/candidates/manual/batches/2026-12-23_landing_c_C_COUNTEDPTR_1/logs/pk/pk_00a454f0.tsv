@@ -1,0 +1,14 @@
+# leaf ??0C3DSkeletalMorphParameter@@QAE@ABVC3DSkeletalMorphTarget@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??4C3DSkeletalMorphTarget@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	y	??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QBEPAVCShared@C3DSkeletalMorphParameter@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@VC3DSkeletalBoneMorph@@@@QAE@PAVC3DSkeletalBoneMorph@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Vector_base@VC3DSkeletalBoneMorph@@@@QAE@XZ
+EQ	EQ	00a47060	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEXPAVCShared@C3DSkeletalMorphParameter@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CBoneMorphArray@@QAE@XZ
+EQ	EQ	00a44e60	b	pickany	23	23	n	n	??0C3DSkeletalMorphTarget@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0CShared@C3DSkeletalMorphParameter@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	y	??_GC3DSkeletalMorphParameter@@UAEPAXI@Z

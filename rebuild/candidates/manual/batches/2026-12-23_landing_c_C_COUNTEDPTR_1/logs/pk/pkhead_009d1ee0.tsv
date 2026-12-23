@@ -1,0 +1,4 @@
+# leaf ?Reset@?$CCountedPointer@VCDiskFileWin32@@@@QAEXPAVCDiskFileWin32@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCDiskFileWin32@@@@QAEXXZ
+NEQ	NEQ	009a9030	a,b	pickany	8	11	y	y	?DeleteData@?$CCountedPointer@VCDiskFileWin32@@@@SIXPAX@Z

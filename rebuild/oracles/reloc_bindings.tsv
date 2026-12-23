@@ -47443,3 +47443,6 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ??_7?$PKCTRItemAdapter@UCItem@@@@6B@	012b1c88	00c0a0a0
 ??_7?$PKCTRKeyedList@UCItem@@K$1??_9@$BA@AE@@6B@	012b1d50	00c0a4b0
 ??_7?$PKCTRKeyedList@UCItem@@K$1??_9@$B3AE@@6B@	012b1d98	00c0a4f0
+??0C3DSkeletalMorphParameter@@QAE@ABVC3DSkeletalMorphTarget@@0@Z	00a454f0	00a454f0
+?InitialiseFromMeshFileData@C3DPrimitive2@@QAE_NABVC3DMeshFilePrimitiveChunk@@_NKKAAVCScopedMemoryHandle@@@Z	00a91640	00a91640
+?Reset@?$CCountedPointer@VCMovableResourceMemoryPool@@@@QAEXPAVCMovableResourceMemoryPool@@@Z	00b3e4a0	00b3e4a0

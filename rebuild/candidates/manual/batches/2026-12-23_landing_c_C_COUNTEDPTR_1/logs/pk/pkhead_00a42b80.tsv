@@ -1,0 +1,9 @@
+# leaf ??0CLipSyncDataBank@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCResourceBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCResourceBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@VCLipSyncDataBankEntry@@@@QAE@PAVCLipSyncDataBankEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCResourceBank@@@@QAEXXZ
+NEQ	NEQ	00991e00	a2,b	pickany	8	11	n	y	?DeleteData@?$CCountedPointer@VCResourceBank@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VCLipSyncDataBankEntry@@@@QAE@XZ
+EQ	EQ	00992170	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCResourceBank@@@@QAEXPAVCResourceBank@@@Z

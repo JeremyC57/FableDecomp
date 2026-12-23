@@ -1,0 +1,9 @@
+# leaf ??0CASoundManager@@QAE@ABUCSoundManagerInit@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCResourceBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCResourceBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCResourceBank@@@@QBEPAVCResourceBank@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CSTLportVector@VCSoundBankEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCResourceBank@@@@QAEXXZ
+EQ	EQ	00992170	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCResourceBank@@@@QAEXPAVCResourceBank@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCASoundManager@@UAEPAXI@Z

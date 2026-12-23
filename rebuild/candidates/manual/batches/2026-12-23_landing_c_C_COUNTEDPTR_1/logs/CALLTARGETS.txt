@@ -1,0 +1,13 @@
+stand-in 00a42b80 -> 009d5f80 ??0CBankFile@N_009d5f80@@QAE@XZ | home self ??0CBankFileAsync@@QAE@XZ
+stand-in 00a42b80 -> 009d5230 ?SetIsStaticMap@CBankFile@N_009d5f80@@QAEX_N@Z | home self ?M@C009d5230@@QAEXH@Z
+stand-in 00a454f0 -> 00a46790 ??4CBoneMorphArray@@QAEAAU0@ABU0@@Z | home self ??4?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@
+stand-in 00a454f0 -> 00a46790 ??4CBoneMorphArray@@QAEAAU0@ABU0@@Z | home self ??4?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@
+stand-in 00a455a0 -> 00a46790 ??4?$CArray@VC3DSkeletalBoneMorph@@@@QAEAAV0@ABV0@@Z | home self ??4?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@
+stand-in 00a91640 -> 00aa7ea0 ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEKPBD@Z | home self ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEJPBD@Z
+stand-in 00a91640 -> 00aa7ea0 ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEKPBD@Z | home self ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEJPBD@Z
+stand-in 00ac3e00 -> 00aa7ea0 ?CountSubChunksOfType@C3DMeshFileClothChunk@@QBEKPBD@Z | home self ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEJPBD@Z
+stand-in 00ac3e00 -> 00ae3330 ?ReserveGroups@CParticleProgram@@QAEXK@Z | home self ?ReserveBoth@CVectorPairOwner_00ae3330@@QAEXK@Z
+stand-in 00ae8c30 -> 00aea880 ??$sort@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngin | home self ?Sort_SElement12_00aea880@@YIXPAUSElement12@@0USCompare@@@Z
+stand-in 00aebe20 -> 00ae8bf0 ??0CParticleEmitterDatabase@NParticleEngine@@QAE@XZ | home self ??0CParticleEmitterDatabase@@QAE@XZ
+stand-in 00af4ee0 -> 00af7a10 ?resize@?$vector@USComponentEntry@NParticleEngine@@@NParticleEngine@@Q | home self ?resize@CComponentInstanceVector@@QAEXI@Z
+CALLTARGETS C_COUNTEDPTR_1: 376 references, 0 BAD, 0 BAD VALUE, 12 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

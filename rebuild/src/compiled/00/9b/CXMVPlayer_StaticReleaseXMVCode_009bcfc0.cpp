@@ -17,6 +17,7 @@
 // Shape: `if (--count == 0) Get().UnloadSection(handle);` (`dec dword ptr ; jne`), then a signed clamp
 // `if (count < 0) count = 0;` re-reading the count (`jge` over an immediate store).
 
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CCodeSectionManager 0x00413300): only declared here
 #include "fable_compiler.h"
 class CCharString {
 public:

@@ -7,6 +7,7 @@
 //   CCountedPointer<CDiskFileWin32>) already bind this spelling. The deleter 0x009A9030 is CCountedPointer<CDiskFileWin32>::DeleteData
 //   (catalog name; FableWin.pdb ?DeleteData@?$CCountedPointer@VCDiskFileWin32@@@@SIXPAX@Z), as the (T*) ctor 0x009A9B60 stores it.
 // Shape: engine/CCountedPointer.h Reset (the 0x00834E40 / 0x009A9C80 recipe).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CDiskFileWin32 0x009A9030): only declared here
 #include "engine/CCountedPointer.h"
 class CDiskFileWin32;
 template void CCountedPointer<CDiskFileWin32>::Reset(CDiskFileWin32*);

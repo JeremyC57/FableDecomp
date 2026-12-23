@@ -1,0 +1,61 @@
+addr       parity           behav  name
+009a6fd0   RELOCATION_MATCH PASS   Reset
+009a7260   RELOCATION_MATCH PASS   Reset
+009a8840   RELOCATION_MATCH PASS   OpenRetailBank
+009a9d10   RELOCATION_MATCH PASS   CCountedPointer
+009d56c0   RELOCATION_MATCH PASS   OpenReadOnly
+00a01aa0   RELOCATION_MATCH PASS   Reset
+00a29fc0   RELOCATION_MATCH PASS   Reset
+00af1860   RELOCATION_MATCH PASS   Reset
+00b82a50   RELOCATION_MATCH PASS   Reset
+
+WINS: 9
+  009a6fd0 RELOCATION_MATCH CCountedPointer<CDisplayManager>::?Reset@?$CCountedPointer@VCDisplayManager@@@@QAEXPAVCDisplayManager@@@Z
+  009a7260 RELOCATION_MATCH CCountedPointer<CMeshBankManager>::?Reset@?$CCountedPointer@VCMeshBankManager@@@@QAEXPAVCMeshBankManager@@@Z
+  009a8840 RELOCATION_MATCH CBankFileManager::?OpenRetailBank@CBankFileManager@@QAEXABVCWideString@@_N@Z
+  009a9d10 RELOCATION_MATCH CCountedPointer<NBankFileManager::CRetailBank>::??0?$CCountedPointer@VCRetailBank@NBankFileManager@@@@QAE@PAVCRetailBank@NBankFileManager@@@Z
+  009d56c0 RELOCATION_MATCH CBankFileAsync::?OpenReadOnly@CBankFileAsync@@UAE_NABVCCharString@@K@Z
+  00a01aa0 RELOCATION_MATCH CCountedPointer<CCRCSymbolMap>::?Reset@?$CCountedPointer@VCCRCSymbolMap@@@@QAEXPAVCCRCSymbolMap@@@Z
+  00a29fc0 RELOCATION_MATCH CCountedPointer<C3DMeshStripifier>::?Reset@?$CCountedPointer@VC3DMeshStripifier@@@@QAEXPAVC3DMeshStripifier@@@Z
+  00af1860 RELOCATION_MATCH CCountedPointer<NParticleEngine::CParticleEmitter>::?Reset@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEXPAVCParticleEmitter@NParticleEngine@@@Z
+  00b82a50 RELOCATION_MATCH CCountedPointer<CParticleSimulation>::?Reset@?$CCountedPointer@VCParticleSimulation@@@@QAEXPAVCParticleSimulation@@@Z
+addr       parity           behav  name
+009a7180   RELOCATION_MATCH PASS   Reset
+009a7340   RELOCATION_MATCH PASS   Reset
+009a9b60   RELOCATION_MATCH PASS   CCountedPointer
+009c6a70   RELOCATION_MATCH PASS   CCountedPointer
+009d5820   RELOCATION_MATCH PASS   OpenFileReadOnly
+00a29800   RELOCATION_MATCH PASS   Reset
+00a91640   RELOCATION_MATCH PASS   InitialiseFromMeshFileData
+00af6010   RELOCATION_MATCH PASS   Reset
+00b8ec10   RELOCATION_MATCH PASS   Reset
+
+WINS: 9
+  009a7180 RELOCATION_MATCH CCountedPointer<CInputManager>::?Reset@?$CCountedPointer@VCInputManager@@@@QAEXPAVCInputManager@@@Z
+  009a7340 RELOCATION_MATCH CCountedPointer<CFontManager>::?Reset@?$CCountedPointer@VCFontManager@@@@QAEXPAVCFontManager@@@Z
+  009a9b60 RELOCATION_MATCH CCountedPointer<CDiskFileWin32>::??0?$CCountedPointer@VCDiskFileWin32@@@@QAE@PAVCDiskFileWin32@@@Z
+  009c6a70 RELOCATION_MATCH CCountedPointer<const CFileInstaller::CFileInfo>::??0?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@QAE@PBVCFileInfo@CFileInstaller@@@Z
+  009d5820 RELOCATION_MATCH CBankFileAsync::?OpenFileReadOnly@CBankFileAsync@@UAE_NABVCWideString@@K@Z
+  00a29800 RELOCATION_MATCH CCountedPointer<C3DAnimationManager>::?Reset@?$CCountedPointer@VC3DAnimationManager@@@@QAEXPAVC3DAnimationManager@@@Z
+  00a91640 RELOCATION_MATCH C3DPrimitive2::?InitialiseFromMeshFileData@C3DPrimitive2@@QAE_NABVC3DMeshFilePrimitiveChunk@@_NKKAAVCScopedMemoryHandle@@@Z
+  00af6010 RELOCATION_MATCH CCountedPointer<NParticleEngine::CPSCBase>::?Reset@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@@Z
+  00b8ec10 RELOCATION_MATCH CCountedPointer<CVertexBufferWin32>::?Reset@?$CCountedPointer@VCVertexBufferWin32@@@@QAEXPAVCVertexBufferWin32@@@Z
+addr       parity           behav  name
+009a71f0   RELOCATION_MATCH PASS   Reset
+009a73d0   RELOCATION_MATCH PASS   Reset
+009a9c80   RELOCATION_MATCH PASS   Reset
+009d1ee0   RELOCATION_MATCH PASS   Reset
+00a002e0   RELOCATION_MATCH PASS   Reset
+00a29f50   RELOCATION_MATCH PASS   Reset
+00ab5e80   RELOCATION_MATCH PASS   Reset
+00b3e4a0   RELOCATION_MATCH PASS   Reset
+
+WINS: 8
+  009a71f0 RELOCATION_MATCH CCountedPointer<CGraphicBankManager>::?Reset@?$CCountedPointer@VCGraphicBankManager@@@@QAEXPAVCGraphicBankManager@@@Z
+  009a73d0 RELOCATION_MATCH CCountedPointer<CDriveManager>::?Reset@?$CCountedPointer@VCDriveManager@@@@QAEXPAVCDriveManager@@@Z
+  009a9c80 RELOCATION_MATCH CCountedPointer<CThreadedFile>::?Reset@?$CCountedPointer@VCThreadedFile@@@@QAEXPAVCThreadedFile@@@Z
+  009d1ee0 RELOCATION_MATCH CCountedPointer<CDiskFileWin32>::?Reset@?$CCountedPointer@VCDiskFileWin32@@@@QAEXPAVCDiskFileWin32@@@Z
+  00a002e0 RELOCATION_MATCH CCountedPointer<CTextureManager>::?Reset@?$CCountedPointer@VCTextureManager@@@@QAEXPAVCTextureManager@@@Z
+  00a29f50 RELOCATION_MATCH CCountedPointer<C3DQuadricBasedMeshOptimiser>::?Reset@?$CCountedPointer@VC3DQuadricBasedMeshOptimiser@@@@QAEXPAVC3DQuadricBasedMeshOptimiser@@@Z
+  00ab5e80 RELOCATION_MATCH CCountedPointer<CSurface>::?Reset@?$CCountedPointer@VCSurface@@@@QAEXPAVCSurface@@@Z
+  00b3e4a0 RELOCATION_MATCH CCountedPointer<CMovableResourceMemoryPool>::?Reset@?$CCountedPointer@VCMovableResourceMemoryPool@@@@QAEXPAVCMovableResourceMemoryPool@@@Z
