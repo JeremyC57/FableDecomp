@@ -1,48 +1,11 @@
-// CPersistTraits<float>::TransferBinaryIn(CMemoryDataInputStream*, float*) -- binary persist read of one float
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0040EFB0, 109 bytes (+3 int3 padding). Callee: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0.
-// Shape: the empty traits object is `this` (ecx, never read); the stream and the output arrive on the
-// stack (`ret 8`). The inlined CMemoryDataInputStream::Read widens `position + 4` to __int64 (the
-// zero high dword is materialised in eax) and rejects it outside [0, 0x7FFFFFFF]; with 4 bytes
-// left in the current chunk it copies the dword from the chunk pointer (+0xC) into the local
-// `value` (homed in the dead stream-argument slot), else it defers to ReadWithSrcChunkOverflow.
-// The value is read as a float (`fld dword`) and stored through the x87 stack (`fstp dword`);
-// every exit (range fail, overflow read, fast path) ends in `fld value ; fstp [out]`.
-// The stream uses engine/CMemoryDataInputStream.h with an inline Read (the header's `position` is
-// long; the sum is taken unsigned, matching retail's zero high dword: xor eax,eax, not cdq).
-#include "fable_compiler.h"
+// Leaf: ?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
+#define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY
 #include "engine/CMemoryDataInputStream.h"
-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
-#pragma intrinsic(memcpy)
-
-class CDataInputStream { friend struct CMemoryDataInputStreamReader;
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
-};
-struct CMemoryDataInputStreamReader : CMemoryDataInputStream {
-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 newPosition) { return newPosition >= 0 && newPosition <= 0x7fffffff; }
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)((unsigned long)position + size);
-        if (!IsValidPosition(newPosition))
-            return;
-        if (chunkLength >= size) {
-            memcpy(buffer, (const void*)chunkBase, size);
-            chunkBase += size;
-            chunkLength -= size;
-            position += size;
-        }
-        else
-            ((CDataInputStream*)this)->ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-};
-
-
-template <class T> struct CPersistTraits {
-    void TransferBinaryIn(CMemoryDataInputStreamReader* stream, T* out) const;
-};
-
-template <> void CPersistTraits<float>::TransferBinaryIn(CMemoryDataInputStreamReader* stream, float* out) const
-{
-    float value;
-    stream->Read(&value, sizeof(value));
-    *out = value;
-}
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+template void CPersistTraits<float>::TransferBinaryIn(CMemoryDataInputStream&, float&);

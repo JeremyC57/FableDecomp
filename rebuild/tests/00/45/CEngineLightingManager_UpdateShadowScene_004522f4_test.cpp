@@ -1,82 +1,46 @@
-// Behaviour test for 0x004522F4 CEngineLightingManager::UpdateShadowScene (NF413): links the row object (the function is declared
-// here, not defined) and checks the scope marker text (retail's pooled "") and the mode routing (2: holder, 3: sink, other: none).
+// Behaviour test of CPersistContext::Transfer<CDefIndex> (0x004522F4): the CRC text, then the binary read (mode 2) or write (mode 3); nothing in any other mode.
+// The three callees are recording stand-ins under their retail names.
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CDEFINDEX_INLINE_DEFAULT_CTOR
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistContext.h"
+#include "engine/CDefIndex.h"
+#include "engine/CPersistTraits.h"
 #include <cstdio>
+#include <cstring>
 
-// NF413: the row spells retail's literal now, so compare the text it passes, not an address.
-static bool RetailTextEquals(const void* p, const char* want)
+static int g_crc = 0, g_in = 0, g_out = 0;
+static const void* g_stream = 0;
+static const CDefIndex* g_value = 0;
+static long g_written = 0;
+
+void CPersistContext::CheckCRC(const char* text) { if (text != 0 && text[0] == 0) ++g_crc; }                       // 0x00404500
+void CDataOutputStream::WriteSLONG(long value) { ++g_out; g_stream = this; g_written = value; }                   // 0x00993EB0
+template <> void CPersistTraits<CDefIndex>::TransferBinaryIn(CMemoryDataInputStream& stream, CDefIndex& value)    // 0x00452335
 {
-    const char* s = (const char*)p;
-    if (s == 0) return false;
-    while (*want != 0) { if (*s != *want) return false; ++s; ++want; }
-    return *s == 0;
+    ++g_in; g_stream = &stream; g_value = &value;
 }
 
-struct CShadowArg { int tag; };
-
-static int g_consumed = 0;
-static CShadowArg* g_consumedArg = 0;
-struct CShadowSink {
-    void Consume(CShadowArg* a);   // the row's callee, defined here
-};
-void CShadowSink::Consume(CShadowArg* a) { g_consumed++; g_consumedArg = a; }
-
-class CEngineLightingManager { public:
-    char pad0[0x18];
-    int  mode;      // +0x18
-    char pad1c[0x24-0x1c];
-    void* obj24;    // +0x24
-    void* obj28;    // +0x28
-};
-
-static int g_handled = 0;
-static void* g_seenArg = 0;
-static void* g_seenObj = 0;
-struct CLocalHolder {
-    int v;
-    void Handle(void* arg, void* obj);   // the row's callee, defined here
-};
-void CLocalHolder::Handle(void* arg, void* obj) { g_handled++; g_seenArg = arg; g_seenObj = obj; }
-
-static int g_scopeCalls = 0;
-static const void* g_scopeTag = 0;
-extern "C" void __stdcall EnterShadowScope(void* tag) { g_scopeTag = tag; g_scopeCalls++; }
-
-void __fastcall CEngineLightingManager_UpdateShadowScene(CEngineLightingManager* self, void* edx, CShadowArg** ppArg);   // linked from the row object
-
-static void reset() { g_scopeCalls = 0; g_scopeTag = 0; g_handled = 0; g_seenArg = 0; g_seenObj = 0; g_consumed = 0; g_consumedArg = 0; }
-
-int main() {
-    CShadowArg arg; arg.tag = 7;
-    CShadowArg* pArg = &arg;
-
-    // mode == 2 : local.Handle(obj24, ppArg)
-    CEngineLightingManager m2; m2.mode = 2;
-    void* fake24 = (void*)0x1234;
-    m2.obj24 = fake24; m2.obj28 = 0;
-    reset();
-    CEngineLightingManager_UpdateShadowScene(&m2, 0, &pArg);
-    if (g_scopeCalls != 1 || !RetailTextEquals(g_scopeTag, "")) { std::printf("FAIL scope m2\n"); return 1; }
-    if (g_handled != 1 || g_seenArg != fake24) { std::printf("FAIL m2 arg\n"); return 1; }
-    if (g_seenObj != (void*)&pArg) { std::printf("FAIL m2 obj\n"); return 1; }
-    if (g_consumed != 0) { std::printf("FAIL m2 consumed\n"); return 1; }
-
-    // mode == 3 : sink->Consume(*ppArg)
-    CShadowSink sink;
-    CEngineLightingManager m3; m3.mode = 3;
-    m3.obj24 = 0; m3.obj28 = &sink;
-    reset();
-    CEngineLightingManager_UpdateShadowScene(&m3, 0, &pArg);
-    if (g_scopeCalls != 1 || !RetailTextEquals(g_scopeTag, "")) { std::printf("FAIL scope m3\n"); return 1; }
-    if (g_consumed != 1 || g_consumedArg != pArg || g_handled != 0) { std::printf("FAIL m3\n"); return 1; }
-
-    // other mode : only scope enter, no routing
-    CEngineLightingManager m0; m0.mode = 0;
-    m0.obj24 = 0; m0.obj28 = 0;
-    reset();
-    CEngineLightingManager_UpdateShadowScene(&m0, 0, &pArg);
-    if (g_scopeCalls != 1 || !RetailTextEquals(g_scopeTag, "")) { std::printf("FAIL scope m0\n"); return 1; }
-    if (g_consumed != 0 || g_handled != 0) { std::printf("FAIL m0 routed\n"); return 1; }
-
+int main()
+{
+    static unsigned char context[0x200], input[0x100], output[0x100];
+    CPersistContext& persist = *reinterpret_cast<CPersistContext*>(context);
+    *reinterpret_cast<void**>(context + 0x24) = input;            // PLoadStream
+    *reinterpret_cast<void**>(context + 0x28) = output;           // PSaveStream
+    long word = 0x12345;
+    CDefIndex& index = reinterpret_cast<CDefIndex&>(word);
+    for (long mode = 0; mode < 5; ++mode) {
+        g_crc = g_in = g_out = 0; g_stream = 0; g_value = 0; g_written = 0;
+        *reinterpret_cast<long*>(context + 0x18) = mode;          // Mode
+        persist.Transfer<CDefIndex>(index);
+        bool ok = g_crc == 1 && g_in == (mode == 2) && g_out == (mode == 3);
+        if (mode == 2) ok = ok && g_stream == input && g_value == &index;
+        if (mode == 3) ok = ok && g_stream == output && g_written == 0x12345;
+        if (!ok || word != 0x12345) { std::printf("FAIL mode %ld\n", mode); return 1; }
+    }
     std::printf("CEngineLightingManager_004522f4_TEST PASS\n");
     return 0;
 }

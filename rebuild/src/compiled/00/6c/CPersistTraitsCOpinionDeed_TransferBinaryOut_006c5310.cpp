@@ -1,71 +1,61 @@
-// CPersistTraits<COpinionDeed*>::TransferBinaryOut(CDataOutputStream*, COpinionDeed* const*) -- write a hero opinion deed: type, handle, position, frame, crime flags, extra data and the target thing's UID
-// Leaf: ?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXPAVCDataOutputStream@@PBQAVCOpinionDeed@@@Z
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x006C5310, 201 bytes, `ret 8` (__fastcall, the empty traits `this` is unused).
-// Callees: CDataOutputStream::WriteLong @ 0x00993EB0, Write3DVector @ 0x00993FD0, WriteEBOOL @ 0x00993E30,
-//   WriteUInt64 @ 0x00993EC0 (manifest "WriteCBYTE"); CWorld::GetFrame @ 0x0049D870 (manifest "GFGetPreMainMemoryUsed",
-//   a propagated label: it returns the frame global 0x013B89BC); CBaseIntelligentPointer ctor @ 0x00A01B10, GetPItem
-//   @ 0x00A01B50, dtor @ 0x00A01C10; CIntelligentPointer vtable 0x01238C6C.
-// Layout (PDB COpinionDeed, 0x28 bytes): DeedType +0, DeedHandle +4, Position +8, FrameHappened +0x14, PTarget
-//   (CIntelligentPointer<CThing>, 8 bytes) +0x18, WasSearchingForWitnesses +0x20, IsStillHappening +0x21,
-//   IsCrimeReportedToVillage +0x22, IsCrime +0x23, ExtraData +0x24. No engine header exists; local model.
-// Shape: the frame written is the live frame while the deed is still happening (`IsStillHappening ? GFGetCurrentFrame()
-//   : FrameHappened`). The target goes through a local CPersistTraits<CIntelligentPointer<CThing> > (8 bytes: its
-//   default value is an intelligent pointer -- inline ctor = base ctor call + derived vtable store, implicit dtor = base
-//   dtor call) whose TransferBinaryOut is inlined (the out-of-line copy is 0x006C52D0): UniqueID (+0x18 of the thing)
-//   or 0 for an empty pointer. Speed-optimised (default) TU.
-#include "engine/CDataOutputStream.h"
-
-#include "engine/C3DVector.h"
-
-class CWorld { public: static long __fastcall GetFrame(); };                           // 0x0049D870
-
-#include "engine/CThing.h"
-
-class CBaseObject;
+// Leaf: ?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCDataOutputStream@@AAPAVCOpinionDeed@@@Z
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPARSEDITEM
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
+#define FABLE_RETAIL_GFSERIALISEVECTORBINARYIN
+#define FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT
+#define FABLE_RETAIL_POST_DEED_PASS29
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CPERSISTTRAITS_CINTELLIGENTPOINTER_CTHING_BINARY
+#define FABLE_RETAIL_CPERSISTTRAITS_SCALAR_BINARYIN_SPEED_COPIES
+#define FABLE_RETAIL_CPERSISTTRAITS_COPINIONDEED_BINARY
+#define FABLE_RETAIL_CPERSISTTRAITS_PAIR
+#define FABLE_RETAIL_CPERSISTTRAITS_PAIR_BINARY
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#include "fable_string.h"
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CDataOutputStream.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
 #include "engine/CIntelligentPointer.h"
-
-class COpinionDeed { public:
-    long                               DeedType;                    // +0x00 EOpinionDeedType
-    long                               DeedHandle;                  // +0x04
-    C3DVector                          Position;                    // +0x08
-    long                               FrameHappened;               // +0x14
-    CIntelligentPointer<CThing>  PTarget;                     // +0x18
-    bool                               WasSearchingForWitnesses;    // +0x20
-    bool                               IsStillHappening;            // +0x21
-    bool                               IsCrimeReportedToVillage;    // +0x22
-    bool                               IsCrime;                     // +0x23
-    long                               ExtraData;                   // +0x24
-    long GetFrameHappened() const { return IsStillHappening ? CWorld::GetFrame() : FrameHappened; }
-};
-
-template<class T> struct CPersistTraits;
-template<class T> struct CPersistTraits<CIntelligentPointer<T> > {
-    CIntelligentPointer<T> DefaultVal;
-    void TransferBinaryOut(CDataOutputStream* stream, const CIntelligentPointer<T>* value)
-    {
-        unsigned __int64 uid = 0;
-        if (((CThing*)value->GetPItem()) != 0)
-            uid = ((CThing*)value->GetPItem())->GetUniqueID();
-        ((CDataOutputStream*)stream)->WriteUHUGE(uid);
-    }
-};
-template<> struct CPersistTraits<COpinionDeed*> {
-    void TransferBinaryOut(CDataOutputStream* stream, COpinionDeed* const* value);
-};
-
-void CPersistTraits<COpinionDeed*>::TransferBinaryOut(CDataOutputStream* stream, COpinionDeed* const* value)
+#include "engine/CThing.h"
+#include "engine/CWorld.h"
+#include "engine/COpinionDeed.h"
+#include "engine/CPersistTraits.h"
+void CPersistTraits<COpinionDeed*>::TransferBinaryOut(CDataOutputStream& os, COpinionDeed*& value)
 {
-    CDataOutputStream* out = (CDataOutputStream*)stream;
-    out->WriteSLONG((*value)->DeedType);
-    out->WriteSLONG((*value)->DeedHandle);
-    out->Write3DVector((*value)->Position);
-    out->WriteSLONG((*value)->GetFrameHappened());
-    out->WriteEBOOL((*value)->IsCrimeReportedToVillage);
-    out->WriteEBOOL((*value)->IsCrime);
-    out->WriteSLONG((*value)->ExtraData);
-    CPersistTraits<CIntelligentPointer<CThing> > traits;
-    traits.TransferBinaryOut(stream, &(*value)->PTarget);
+    os.WriteSLONG(value->DeedType);
+    os.WriteSLONG(value->DeedHandle);
+    os.Write3DVector(value->Position);
+    os.WriteSLONG(value->IsStillHappening ? CWorld::GetFrame() : value->FrameHappened);
+    os.WriteEBOOL(value->IsCrimeReportedToVillage);
+    os.WriteEBOOL(value->IsCrime);
+    os.WriteSLONG(value->ExtraData);
+    CPersistTraits<CIntelligentPointer<CThing> > pointer_traits;
+    pointer_traits.TransferBinaryOut(os, reinterpret_cast<CIntelligentPointer<CThing>&>(value->PTarget));
 }
+void CPersistTraits<COpinionDeed*>::TransferBinaryIn(CMemoryDataInputStream& is, COpinionDeed*& value)
+{
+    value = new COpinionDeed(static_cast<EOpinionDeedType>(0), 0, C3DVector(0.0f, 0.0f, 0.0f), 0, false, false, 0);
+    value->DeedType = static_cast<EOpinionDeedType>(is.ReadSLONG());
+    value->DeedHandle = is.ReadSLONG();
+    value->Position = is.Read3DVector();
+    value->FrameHappened = is.ReadSLONG();
+    value->IsStillHappening = false;
+    value->IsCrimeReportedToVillage = is.ReadEBOOL();
+    value->IsCrime = is.ReadEBOOL();
+    value->ExtraData = is.ReadSLONG();
+    CPersistTraits<CIntelligentPointer<CThing> > pointer_traits;
+    pointer_traits.TransferBinaryIn(is, reinterpret_cast<CIntelligentPointer<CThing>&>(value->PTarget));
+}
+template void FABLE_FASTCALL GFSerialiseVectorBinaryOut<std::pair<long, COpinionDeed*> >(CDataOutputStream& os, std::vector<std::pair<long, COpinionDeed*> , std::allocator<std::pair<long, COpinionDeed*> > >& vec);
+template void FABLE_FASTCALL GFSerialiseVectorBinaryIn<std::pair<long, COpinionDeed*> >(CMemoryDataInputStream& is, std::vector<std::pair<long, COpinionDeed*> , std::allocator<std::pair<long, COpinionDeed*> > >& vec);

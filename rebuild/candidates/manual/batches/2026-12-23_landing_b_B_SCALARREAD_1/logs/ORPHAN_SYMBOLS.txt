@@ -1,0 +1,16 @@
+??$GFSerialiseVectorBinaryOut@U?$pair@JPAVCOpinionDeed@@@std@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@@Z	006c7ba0
+?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAPAUCShadowArg@@@Z	004522f4
+?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z	00993eb0
+?GFSerialiseVectorBinaryIn_CRGBColour_004e89f7@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	004e89f7
+?Handle@CLocalHolder@@QAEXPAX0@Z	00452335
+?TransferBinaryIn@?$CPersistTraits@M@@QAEXPAUCMemoryDataInputStreamReader@@PAM@Z	0040efb0
+?TransferBinaryIn@?$CPersistTraits@M@@QBEXPAUCMemoryDataInputStreamReader@@PAM@Z	0040efb0
+?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXPAVCMemoryDataInputStream@@PAPAVCOpinionDeed@@@Z	006c88d0
+?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QBEXAAUCMemoryDataInputStreamReader@@PAPAVCOpinionDeed@@@Z	006c88d0
+?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCDataInputStream@@AAVCDefIndex@@@Z	00452335
+?TransferBinaryIn_00452335@@YGXPAVCMemoryDataInputStream@@PAUSPersistValue4@@@Z	00452335
+?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QBEXAAUCDataOutputStreamWriter@@PBQAVCOpinionDeed@@@Z	006c5310
+?TransferBinary_004e8997@CPersistContext@@QAEXPAUSValue@@@Z	004e8997
+?resize@?$vector@M@std@@QAEXIABM@Z	00442770
+?resize@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@QAEXI@Z	006c9d50
+_EnterShadowScope@4	00404500

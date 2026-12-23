@@ -1,0 +1,8 @@
+# leaf ??$GFSerialiseVectorBinaryOut@U?$pair@JPAVCOpinionDeed@@@std@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@@Z  source_a=yes  
+NEQ	NEQ	006c5310	a	strong	19	201	y	y	?TransferBinaryOut@?$CPersistTraits@PAVCOpinionDeed@@@@QBEXAAUCDataOutputStreamWriter@@PBQAVCOpinionDeed@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@U?$pair@JPAVCOpinionDeed@@@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@PAVCOpinionDeed@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@QAEPAU?$pair@JPAVCOpinionDeed@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	?TransferBinaryOut@?$CPersistTraits@U?$pair@JPAVCOpinionDeed@@@std@@@@QBEXAAUCDataOutputStreamWriter@@PBU?$pair@JPAVCOpinionDeed@@@std@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@U?$pair@JPAVCOpinionDeed@@@std@@@std@@QAEAAU?$pair@JPAVCOpinionDeed@@@1@I@Z

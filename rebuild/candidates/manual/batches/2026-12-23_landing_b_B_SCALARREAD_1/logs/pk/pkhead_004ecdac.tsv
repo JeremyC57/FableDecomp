@@ -1,0 +1,12 @@
+# leaf ??$GFSerialiseMapBinaryIn@MW4EOpinionAttitudeType@@U?$less@W4EOpinionAttitudeType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	96	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NEQ	NEQ	0040efb0	a,b,c	strong	99	109	y	y	?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??0?$CPersistTraits@M@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$CPersistTraits@M@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CPersistTraits@W4EOpinionAttitudeType@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$CPersistTraits@W4EOpinionAttitudeType@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?clear@?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?insert@?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@2@@std@@_N@2@ABU?$pair@$$CBW4EOpinionAttitudeType@@M@2@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$pair@W4EOpinionAttitudeType@@M@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??$?0W4EOpinionAttitudeType@@M@?$pair@$$CBW4EOpinionAttitudeType@@M@std@@QAE@ABU?$pair@W4EOpinionAttitudeType@@M@1@@Z

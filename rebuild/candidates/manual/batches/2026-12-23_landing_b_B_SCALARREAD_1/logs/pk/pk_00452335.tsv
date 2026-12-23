@@ -1,0 +1,5 @@
+# leaf ?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefIndex@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CDefIndex@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ

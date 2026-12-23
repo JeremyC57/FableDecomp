@@ -1,0 +1,3 @@
+stand-in 00464d23 -> 00442770 ?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z | home self ?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z
+stand-in 006c88d0 -> 009950f0 ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ | home self ?Read3DVector@CDataInputStreamReader@@QAE?AVC3DVector@@XZ
+CALLTARGETS B_SCALARREAD_1: 162 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

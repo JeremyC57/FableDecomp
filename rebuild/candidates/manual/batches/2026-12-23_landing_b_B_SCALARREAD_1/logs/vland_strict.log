@@ -1,0 +1,17 @@
+addr       parity           behav  name
+004616d6   RELOCATION_MATCH PASS   less<EObjectAugmentationType> >
+00830fe0   RELOCATION_MATCH PASS   SerialiseGameState
+
+WINS: 2
+  004616d6 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@MW4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EObjectAugmentationType@@MU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@@Z
+  00830fe0 RELOCATION_MATCH CThingAICreature::?SerialiseGameState@CThingAICreature@@UAE_NAAVCPersistContext@@@Z
+addr       parity           behav  name
+0046190a   RELOCATION_MATCH PASS   less<EDamageAttribute> >
+
+WINS: 1
+  0046190a RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@MW4EDamageAttribute@@U?$less@W4EDamageAttribute@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@@Z
+addr       parity           behav  name
+00466889   RELOCATION_MATCH PASS   less<EHeroTrainableStatType> >
+
+WINS: 1
+  00466889 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@MW4EHeroTrainableStatType@@U?$less@W4EHeroTrainableStatType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@@Z

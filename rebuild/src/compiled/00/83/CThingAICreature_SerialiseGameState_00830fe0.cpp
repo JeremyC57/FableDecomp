@@ -1,8 +1,6 @@
-// CThingAICreature::SerialiseGameState(CPersistContext& context) -- after the base creature serialise, persist the relationship block (home/work buildings, father, mother, spouse as saved UIDs), the initial position, the overriding brain name and the ten AI flag bits
-// Grade: RELOCATION_MATCH
 // Leaf: ?SerialiseGameState@CThingAICreature@@UAE_NAAVCPersistContext@@@Z
-// Retail: 0x00830FE0, 1504 bytes, virtual thiscall.
 // Flags: none
+#define FABLE_RETAIL_CPERSISTTRAITS_SCALAR_BINARYIN_SPEED_COPIES
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
@@ -43,15 +41,6 @@
 
 // Inline-budget: The original same-TU float trait reader has a retail
 // out-of-line COMDAT at 0x0040EFB0. Make its lack of object access visible.
-#ifdef _MSC_VER
-__declspec(noinline)
-#endif
-void CPersistTraits<float>::TransferBinaryIn(CMemoryDataInputStream& stream, float& value)
-{
-    float tval;
-    stream.Read(&tval, sizeof(tval));
-    value = tval;
-}
 
 bool CThingAICreature::SerialiseGameState(CPersistContext& context)
 {

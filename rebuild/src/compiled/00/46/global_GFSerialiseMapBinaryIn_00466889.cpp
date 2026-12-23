@@ -1,5 +1,6 @@
 // GFSerialiseMapBinaryIn<float, EHeroTrainableStatType, less<EHeroTrainableStatType> >(CMemoryDataInputStream& stream, map<EHeroTrainableStatType, float>& out) -- binary persist read of a map: clear it, read the entry count, then per entry read the key and the float and insert the pair
 // Leaf: ??$GFSerialiseMapBinaryIn@MW4EHeroTrainableStatType@@U?$less@W4EHeroTrainableStatType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@@Z
+// Form: the optimize pragmas stand after the last include and SPEED_COPIES is on, as in the graded 0045dadb / 0045c95a; the scalar reader copies then are speed-mode like their homes.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00466889, 176 bytes, `__fastcall` (ecx = stream, edx = map), plain `ret`, frame pointer.
 // Identity (probable): its key reader 0x00463DCB is bound ?TransferBinaryIn@?$CPersistTraits@W4EHeroTrainableStatType@@@@...; caller 0x00466813 / 0x00674C10.
 // Callees: map::clear() 0x00450EDF (out of line), CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0 (count slow path),
@@ -14,12 +15,11 @@
 //   / NF61 0x0045DF5E pattern: retail stream models, CPersistTraits, stlport/fable_map.h map with STLP_TREE_CLEAR_OUTOFLINE); the
 //   local std::map / CPersistTraits / stream-reader models are gone. The insert now binds NF58's _Rb_tree::insert_unique and the
 //   self leaf is the PDB-form spelling (CMemoryDataInputStream&, 4-argument STLport map).
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTTRAITS_SCALAR_BINARYIN_SPEED_COPIES
 #define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
 #define FABLE_RETAIL_GFSERIALISEMAPBINARYIN
 #define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
@@ -29,5 +29,7 @@
 #include "stlport/fable_map.h"
 #include "engine/EHeroTrainableStatType.h"
 #include "engine/CPersistTraits.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 
 template void FABLE_FASTCALL GFSerialiseMapBinaryIn<float, EHeroTrainableStatType, std::less<EHeroTrainableStatType> >(CMemoryDataInputStream& is, std::map<EHeroTrainableStatType, float, std::less<EHeroTrainableStatType>, std::allocator<std::pair<const EHeroTrainableStatType, float > > >& m);

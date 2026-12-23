@@ -1,0 +1,10 @@
+rc=145 LNK2005/LNK1169 lines=9
+0045f360.obj : error LNK2005: "public: void __thiscall CPersistTraits<float>::TransferBinaryIn(class CMemoryDataInputStream &,float &)" (?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z) already defined in 0045dadb.obj
+004616d6.obj : error LNK2005: "public: void __thiscall CPersistTraits<float>::TransferBinaryIn(class CMemoryDataInputStream &,float &)" (?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z) already defined in 0045dadb.obj
+0046190a.obj : error LNK2005: "public: void __thiscall CPersistTraits<float>::TransferBinaryIn(class CMemoryDataInputStream &,float &)" (?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z) already defined in 0045dadb.obj
+00466889.obj : error LNK2005: "public: void __thiscall CPersistTraits<float>::TransferBinaryIn(class CMemoryDataInputStream &,float &)" (?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z) already defined in 0045dadb.obj
+004e6801.obj : error LNK2005: "public: void __thiscall CPersistTraits<float>::TransferBinaryIn(class CMemoryDataInputStream &,float &)" (?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z) already defined in 0045dadb.obj
+004e6a9c.obj : error LNK2005: "public: void __thiscall CPersistTraits<float>::TransferBinaryIn(class CMemoryDataInputStream &,float &)" (?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z) already defined in 0045dadb.obj
+004ecdac.obj : error LNK2005: "public: void __thiscall CPersistTraits<float>::TransferBinaryIn(class CMemoryDataInputStream &,float &)" (?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z) already defined in 0045dadb.obj
+00830fe0.obj : error LNK2005: "public: void __thiscall CPersistTraits<float>::TransferBinaryIn(class CMemoryDataInputStream &,float &)" (?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z) already defined in 0045dadb.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_b_B_SCALARREAD_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -1,41 +1,29 @@
-#pragma optimize("s",on)
-// Leaf: UpdateShadowScene
-// CEngineLightingManager::UpdateShadowScene @ 004522f4
-struct CShadowArg;
+// CPersistContext::Transfer<CDefIndex>(CDefIndex& value) -- binary-only, unnamed CDefIndex transfer: CRC check, then load or save by mode
+// Leaf: ??$Transfer@VCDefIndex@@@CPersistContext@@QAEXAAVCDefIndex@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004522F4.
+// Form: the landed sibling 0x00431020 (Transfer<unsigned long>) with CDefIndex; replaces a model with fake lighting names.
+#include "fable_compiler.h"
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CDEFINDEX_INLINE_DEFAULT_CTOR
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistContext.h"
+#include "engine/CDefIndex.h"
+#include "engine/CPersistTraits.h"
 
-struct CShadowSink {
-    void Consume(CShadowArg* a); // thiscall
-};
-
-class CEngineLightingManager { public:
-    char pad0[0x18];
-    int  mode;      // +0x18
-    char pad1c[0x24-0x1c];
-    void* obj24;    // +0x24
-    void* obj28;    // +0x28 (CShadowSink*)
-};
-
-struct CLocalHolder {
-    int v; // [ebp-4]
-    void Handle(void* arg, void* obj); // thiscall (push arg then push obj)
-};
-
-extern "C" void __stdcall EnterShadowScope(void* tag);
-
-// Literal (NF413, 2026-11-25): HEAD pushed the address of an extern int data symbol that reloc_bindings.tsv bound to 0x0122D70E, retail's one pooled ""
-//   (00 at 0x0122D70E, NUL-preceded); it is now that literal.
-void __fastcall CEngineLightingManager_UpdateShadowScene(CEngineLightingManager* self, void* edx, CShadowArg** ppArg)
+template <> void CPersistContext::Transfer<CDefIndex>(CDefIndex& value)
 {
-    (void)edx;
-    EnterShadowScope((void*)"");
-    CLocalHolder local;
-    local.v = 0;
-    switch (self->mode) {
-    case 2:
-        local.Handle(self->obj24, ppArg);
+    CheckCRC("");
+    CPersistTraits<CDefIndex> traits;
+    switch (Mode) {
+    case MODE_LOAD_BINARY:
+        traits.TransferBinaryIn(*PLoadStream, value);
         break;
-    case 3:
-        ((CShadowSink*)self->obj28)->Consume(*ppArg);
+    case MODE_SAVE_BINARY:
+        traits.TransferBinaryOut(*PSaveStream, value);
         break;
     }
 }

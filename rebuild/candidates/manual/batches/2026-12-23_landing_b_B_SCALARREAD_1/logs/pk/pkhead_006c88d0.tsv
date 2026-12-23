@@ -1,0 +1,12 @@
+# leaf ?TransferBinaryIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXPAVCMemoryDataInputStream@@PAPAVCOpinionDeed@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?Read@?$CPersistTraits@J@@SAJPAVCMemoryDataInputStream@@@Z
+NOADDR	NOADDR	-	-	pickany	102	-	n	n	?Read@?$CPersistTraits@_N@@SA_NPAVCMemoryDataInputStream@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ
