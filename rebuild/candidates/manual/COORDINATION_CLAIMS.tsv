@@ -3350,3 +3350,10 @@ date	account	item	kind	status	note
 2026-12-23	B	rebuild/include/engine/NShape_STLHelpers.h	naming	claimed	plan O2_10: add-only opt-in
 2026-12-23	B	rebuild/include/stlport/fable_map.h	naming	claimed	plan O2_10: add-only opt-in, only if no row form works
 2026-12-23	B	0051a2f0,007f9f00,007f9ff0,007fa0e0,007fa160,007fa450,007faa20,007fac80,0080ac10,00756d00,007b4f20,007b5030,00b12ef0	naming	claimed	B_CALLERNAMES_4, plans O2_9 and O2_10 of the original lists
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveManagerDecal.h	naming	claimed	plan K1_20: declarations only
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveManagerWeatherMask.h	naming	claimed	plan K1_20: declarations only
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveManagerLines.h	naming	claimed	plan K1_20: declarations only
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveManagerWeaponTrails.h	naming	claimed	plan K1_20: declarations only
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveChangerManager.h	naming	claimed	plan K1_20: declarations only
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveGroupManager.h	naming	claimed	plan K1_20: declarations only
+2026-12-23	B	rebuild/include/engine/CEnginePrimitiveManager2DParticleGroup.h	naming	claimed	plan K1_20: declarations only
