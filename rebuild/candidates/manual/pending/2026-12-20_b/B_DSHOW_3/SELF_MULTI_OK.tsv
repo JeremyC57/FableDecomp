@@ -1,0 +1,20 @@
+symbol	address	reason
+?Stop@CBaseFilter@@UAGJXZ	01216e80	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CAAB30.
+?Stop@CBaseFilter@@UAGJXZ	00caab30	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CAAB30.
+?Pause@CBaseFilter@@UAGJXZ	01216ea0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CAABE0.
+?Pause@CBaseFilter@@UAGJXZ	00caabe0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CAABE0.
+?RegisterMediaTime@CRendererPosPassThru@@QAEJPAUIMediaSample@@@Z	01217160	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CADC10.
+?RegisterMediaTime@CRendererPosPassThru@@QAEJPAUIMediaSample@@@Z	00cadc10	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CADC10.
+?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z	012172a0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CAF680.
+?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z	00caf680	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CAF680.
+?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z	012172a8	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CAF680.
+?Run@CCmdQueue@@UAEJ_J@Z	012172c0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CAF820.
+?Run@CCmdQueue@@UAEJ_J@Z	00caf820	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CAF820.
+?EndRun@CCmdQueue@@UAEJXZ	012172e0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CAF890.
+?EndRun@CCmdQueue@@UAEJXZ	00caf890	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CAF890.
+?Insert@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z	01217340	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CAFE90.
+?Insert@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z	00cafe90	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CAFE90.
+?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z	01217360	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CAFF70.
+?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z	00caff70	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CAFF70.
+?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z	01217380	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CB0040.
+?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z	00cb0040	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00CB0040.
