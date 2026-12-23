@@ -3068,3 +3068,5 @@ date	account	item	kind	status	note
 2026-12-23	B	0093a080	naming	claimed	B_IPTR_1: last caller of 0x00930D20 under another name
 2026-12-23	B	rebuild/include/engine/CAIStateGroup_MinionGuardReactToPlayerWithWeapon.h	naming	claimed	B_IPTR_1: add-only opt-in, three private member declarations
 2026-12-23	B	007a16f0,008023a0,007a0d90	naming	claimed	B_STLHOMES_1: lightning beams and their callers
+2026-12-23	B	rebuild/include/engine/CIntelligentPointer.h	naming	claimed	B_STLHOMES_1: add-only opt-in, off by default
+2026-12-23	B	rebuild/include/engine/CTCTargetingPlayer.h	naming	claimed	B_STLHOMES_1: add-only opt-in, off by default
