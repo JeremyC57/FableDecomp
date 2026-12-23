@@ -26,7 +26,7 @@ engine/CTCBulletTime.h: opt-in `FABLE_RETAIL_CTCBULLETTIME_DTOR_DECL`, off by de
 Copies of the constructor equal 0x0041BE50, as before.
 
 **Names.** No row changes its name, no caller edit, no home changes its kind. 0x0041BE50 and 0x0041C4A0 stay strong; every row that holds a copy of them held one before.
-The rows whose name stood only in their `// Leaf:` line get a line in self_symbols.tsv, and ten rows a line in reloc_bindings.tsv, as the builder writes them. Names and leaves are unchanged.
+The rows whose name stood only in their `// Leaf:` line get a line in self_symbols.tsv, and eight rows a line in reloc_bindings.tsv, as the builder writes them. (Account A at landing, 2026-12-23: the two lines of `_$E1` in reloc_bindings.tsv are taken out. The name exists once per file, so it can have no single address there; the self lines in self_symbols.tsv keep it.) Names and leaves are unchanged.
 SELF_MULTI_OK.tsv has four lines: `_$E1` (0x0121F590, 0x0121F5C0) and `_$E2` (0x01229FC0, 0x0122A010) are compiler names of file-static initialisers and atexit functions, one per translation unit, as in the 119 rows that carry such a self at HEAD.
 
 **Proof.** Every row grades as before, and its function equals HEAD's (LEAFEQ.tsv). The tests are unchanged.

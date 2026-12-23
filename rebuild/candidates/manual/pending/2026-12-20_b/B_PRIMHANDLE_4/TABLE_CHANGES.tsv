@@ -7,5 +7,3 @@ add	?OnAppearanceDraw@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UA
 add	?OnAppearanceDraw@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z	007e15c0	007e15c0	respell_batch B_PRIMHANDLE_4: the PDB spelling, bound by 007e15c0
 add	??_GCEngineInternalAttachedPrimitive@@UAEPAXI@Z	00b3acd0	00b3acd0	respell_batch B_PRIMHANDLE_4: the PDB spelling, bound by 00b3acd0
 add	?AddSprite@CEnginePrimitiveManagerSprites@@QAE?AVCEnginePrimitiveHandle@@PAVCTexture@@ABVC3DVector@@MMMW4EEnginePrimitiveBlendMode@@E_N3MM3@Z	00bae160	00bae160	respell_batch B_PRIMHANDLE_4: the PDB spelling, bound by 00bae160
-add	_$E1	0121f590	0121f590	respell_batch B_PRIMHANDLE_4: the PDB spelling, bound by 0121f590
-add	_$E1	0121f5c0	0121f5c0	respell_batch B_PRIMHANDLE_4: the PDB spelling, bound by 0121f5c0
