@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+00da5f40	-	-	-	behaviour test does not link with the new text: the test names a stand-in for ?v00@CPredicateBase, the class table now names ??RCIsThingAlive and ?Clone@CIsThingAlive, for which the test has none. The row comes in C_PREDBASE_2 with the two stand-ins added to its test
